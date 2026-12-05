@@ -1,3 +1,15 @@
+// Page-view counts for Fresh with GoatCounter (gisfresh.goatcounter.com): no cookies and no personal data.
+// Only on the live site.
+(() => {
+  if (!/^(www\.)?gisfresh\.me$/.test(location.hostname)) return;
+  if (document.querySelector('script[data-goatcounter]')) return;
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://gc.zgo.at/count.js';
+  s.dataset.goatcounter = 'https://gisfresh.goatcounter.com/count';
+  (document.head || document.documentElement).appendChild(s);
+})();
+
 (() => {
   "use strict";
   const key = "fresh:gis-points:v1";
@@ -17,6 +29,7 @@
     ["biology", "Biology", "biology.html", "Complete a revision lesson"],
     ["chemistry", "Chemistry", "chemistry.html", "Mark a lecture done"],
     ["physics", "Physics", "physics.html", "Mark a topic understood"],
+    ["coordinated-science", "Coordinated Science", "coordinated-science/", "Answer a Coordinated Science question", "IGCSE Coordinated Science"],
     ["computer-science", "Computer Science", "igcse-cs/", "Answer an IGCSE Computer Science question", "PyQuest", "IGCSE Computer Science"],
     ["design-and-technology", "Design & Technology", "design-and-technology/", "Answer a question or finish a lesson in Blueprint", "RM Revise", "Design and Technology", "Blueprint"],
     ["geography", "Geography", "geography.html", "Complete a quick practice"],

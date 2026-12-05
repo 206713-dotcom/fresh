@@ -70,10 +70,17 @@ test('service worker takes over immediately and never serves a stale HTML shell'
   assert.ok(sw.includes('/\\?v=/.test(url.search)') && sw.includes('/\\.(?:js|css)$/i.test(path)'));
   assert.match(sw, /fresh = fetch\(request\)/);
   assert.match(sw, /if \(hit\) return hit/);
-  /* registration is a best-effort, versioned tag */
-  assert.match(html, /<script defer src="site\/sw-register\.js\?v=biz-SW4"/);
-  assert.match(html, /<script defer src="site\/app\.js\?v=biz-T9"/);
-  assert.match(read('learn/site/sw-register.js'), /register\('\.\.\/sw\.js\?v=biz-SW4', \{ scope: '\.\.\/' \}\)\.catch/);
+  /* registration is a best-effort, versioned tag; read the CURRENT biz-SW tag
+     from the repo so cache bumps (biz-SW8 -> biz-SW9 -> ...) do not break it */
+  const registerJs = read('learn/site/sw-register.js');
+  const htmlTag = html.match(/<script defer src="site\/sw-register\.js\?v=(biz-SW[\w-]+)"/);
+  const jsTag = registerJs.match(/register\('\.\.\/sw\.js\?v=(biz-SW[\w-]+)', \{ scope: '\.\.\/' \}\)\.catch/);
+  assert.ok(htmlTag, 'learn/index.html must tag sw-register.js with a biz-SW version');
+  assert.ok(jsTag, 'sw-register.js must register ../sw.js with a biz-SW version');
+  assert.equal(jsTag[1], htmlTag[1], 'the biz-SW tag in sw-register.js must match learn/index.html');
+  assert.match(html, /<script defer src="site\/app\.js\?v=mint-1"/);
+  assert.ok(html.includes('site/sw-register.js?v=' + htmlTag[1]), 'html uses the current biz-SW tag');
+  assert.ok(registerJs.includes('../sw.js?v=' + jsTag[1]), 'sw-register.js uses the current biz-SW tag');
 });
 
 test('the lesson-practice URL fetched by the site exists at the runtime data path', () => {

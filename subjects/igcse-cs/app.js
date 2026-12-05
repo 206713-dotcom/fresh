@@ -1,12 +1,19 @@
-import {practiceSections, practiceView} from './exam/view.mjs';
+import {practiceSections, practiceView} from './exam/view.mjs?v=editor';
 import {PAPER1} from './content-p1.js';
 import {PAPER2} from './content-p2.js';
 import {TOOLS, mountTool} from './tools.js';
 import {buildTerms, termsPage, mountTerms} from './terms.js';
 import {mountFx} from './fx.js';
 import {revisePage, mountRevise, dueCount} from './revise.js';
+import {SCENES, mountScene, unmountScene} from './scenes.js';
+import {SIMS, mountSim} from './sims.js';
+import {diagramFor} from './diagrams.js';
+import {testsPage, mountTests} from './tests.js';
 
 const TOPICS = [...PAPER1, ...PAPER2];
+const ALLTOOLS = [...SIMS, ...TOOLS];
+// which simulation or calculator fits each lesson
+const TRY = {'1.1': ['convert', 'add', 'twos'], '1.2': ['filesize'], '1.3': ['filesize'], '2.1': [], '2.2': ['errors'], '2.3': ['encrypt'], '3.1': ['fde'], '7.3': ['sort'], '7.6': ['sort'], '10.1': ['gates'], '10.2': ['gates'], '10.3': ['logic'], '10.4': ['logic'], '10.5': ['logic']};
 const SUBJECT = 'Computer Science';
 const SYLLABUS = 'https://www.cambridgeinternational.org/Images/697167-2026-2028-syllabus.pdf';
 const STORE_KEY = 'fresh:igcse-cs:v1';
@@ -74,91 +81,184 @@ function parse() {
   }
   if (parts[0] === 'exam') return {page: 'exam', section: Object.hasOwn(practiceSections, parts[1]) ? parts[1] : 'pseudocode'};
   if (parts[0] === 'revise') return {page: 'revise'};
+  if (parts[0] === 'test') return {page: 'test'};
   if (parts[0] === 'terms') return {page: 'terms', view: parts[1] || 'topic', f: parts[2] || ''};
-  if (parts[0] === 'tools') return {page: 'tools', tool: TOOLS.find(x => x.id === parts[1])?.id || TOOLS[0].id};
+  if (parts[0] === 'tools') return {page: 'tools', tool: ALLTOOLS.find(x => x.id === parts[1])?.id || ALLTOOLS[0].id};
   return {page: 'home'};
 }
 const href = (...p) => '#/' + p.map(encodeURIComponent).join('/');
 
 /* ---------------- shell ---------------- */
 function shell(body) {
-  const nav = paper => TOPICS.filter(t => t.paper === paper).map(t => {
-    const s = topicStats(t), on = route.topic === t.id;
-    return `<a class="side-link ${on ? 'on' : ''}" href="${href('topic', t.id)}" ${on ? 'aria-current="page"' : ''}>
-      <span class="side-num">${esc(t.id)}</span><span class="side-text">${esc(t.title)}</span>
-      <span class="side-ring" style="--p:${s.mastery}" title="${s.mastery}% mastery"></span></a>`;
-  }).join('');
-  return `<div class="layout">
-    <aside class="side" aria-label="Topics">
-      <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">0478</span><span><strong>IGCSE CS</strong><small>Cambridge 2026–2028</small></span></a>
-      <a class="side-link ${route.page === 'home' ? 'on' : ''}" href="#/"><span class="side-num">⌂</span><span class="side-text">Overview</span></a>
-      <a class="side-link side-rv ${route.page === 'revise' ? 'on' : ''}" href="${href('revise')}"><span class="side-num">⚡</span><span class="side-text">Revision</span>${(n => n ? `<span class="side-badge due">${n} due</span>` : '')(dueCount(TOPICS))}</a>
-      <a class="side-link side-kt ${route.page === 'terms' ? 'on' : ''}" href="${href('terms')}"><span class="side-num">{}</span><span class="side-text">Key terms</span><span class="side-badge">${buildTerms(TOPICS).length}</span></a>
-      <p class="side-head">Paper 1 · Computer systems</p>${nav(1)}
-      <p class="side-head">Paper 2 · Algorithms & programming</p>${nav(2)}
-      <p class="side-head">Practise</p>
-      <a class="side-link ${route.page === 'tools' ? 'on' : ''}" href="${href('tools')}"><span class="side-num">⚙</span><span class="side-text">Interactive tools</span></a>
-      <a class="side-link ${route.page === 'exam' ? 'on' : ''}" href="${href('exam')}" ${route.page === 'exam' ? 'aria-current="page"' : ''}><span class="side-num">✎</span><span class="side-text">Exam Practice Desk</span></a>
-      <a class="side-link" href="${SYLLABUS}" target="_blank" rel="noopener noreferrer"><span class="side-num">↗</span><span class="side-text">Official syllabus</span></a>
-    </aside>
+  if (route.page === 'home') return `<main id="main" class="main main-home${shell.enter ? ' enter' : ''}" tabindex="-1">${body}</main>`;
+  // a top bar like Quilio's: no list of chapters, just the places to go (topics are on the overview and each topic page)
+  const cur = route.page === 'topic' ? TOPICS.find(t => t.id === route.topic) : null;
+  const link = (h, label, on, extra = '') => `<a class="tb-link ${on ? 'on' : ''}" href="${h}" ${on ? 'aria-current="page"' : ''}>${label}${extra}</a>`;
+  const due = dueCount(TOPICS);
+  return `<div class="layout layout-top">
+    <header class="topbar">
+      <a class="brand" href="#/"><span><strong>IGCSE Computer Science</strong><small>Cambridge 0478 · 2026–2028</small></span></a>
+      <nav class="tb-nav" aria-label="Computer Science">
+        ${link('#/', 'Overview', false)}
+        ${link('#topics', '<i class="tb-dot p1"></i>Paper 1', cur && cur.paper === 1)}
+        ${link('#topics', '<i class="tb-dot p2"></i>Paper 2', cur && cur.paper === 2)}
+        ${link(href('revise'), 'Revision', route.page === 'revise', due ? `<span class="tb-badge">${due}</span>` : '')}
+        ${link(href('terms'), 'Key terms', route.page === 'terms')}
+        ${link(href('tools'), 'Simulations', route.page === 'tools')}
+        ${link(href('test'), 'Tests', route.page === 'test')}
+        ${link(href('exam'), 'Exam desk', route.page === 'exam')}
+      </nav>
+    </header>
     <main id="main" class="main${shell.enter ? ' enter' : ''}" tabindex="-1">${body}</main>
   </div>`;
 }
 
 /* ---------------- home ---------------- */
+const ICON = {sort: '▥', gates: '⊃', fde: '⟳', errors: '✓', encrypt: '🔑', convert: '⇄', add: '+', twos: '±', filesize: '▤', logic: '∧'};
+let oneQ = null, oneD = null;
+function newOneQ() { const t = TOPICS[(Math.random() * TOPICS.length) | 0]; oneQ = {t: t.id, i: (Math.random() * t.questions.length) | 0, pick: null}; }
+function newOneD() { const all = buildTerms(TOPICS); oneD = all[(Math.random() * all.length) | 0]; }
+function oneQHtml() {
+  const t = topicById(oneQ.t), q = t.questions[oneQ.i], done = oneQ.pick != null;
+  return `<p class="eyebrow">One question</p><h2>Can you get this one?</h2>
+    <p class="lp-q">${inline(q.q).replace(/\n/g, '<br>')}</p>${codeBlock(q.code, 'code')}
+    <p class="fine">Topic ${esc(t.id)} · ${esc(t.title)}</p>
+    <div class="options">${q.options.map((o, k) => `<button type="button" class="option ${done && k === q.correct ? 'right' : done && k === oneQ.pick ? 'wrong' : ''}" data-oq="${k}" ${done ? 'disabled' : ''}><span class="letter">${'ABCD'[k]}</span><span>${inline(o)}</span></button>`).join('')}</div>
+    ${done ? `<div class="feedback ${oneQ.pick === q.correct ? 'good' : 'hint'}"><strong>${oneQ.pick === q.correct ? 'Correct!' : `The answer is ${'ABCD'[q.correct]}.`}</strong> ${inline(q.why)}</div>` : ''}
+    <div class="row"><button class="btn btn-small btn-quiet" type="button" data-oq-next>Another question</button><a class="btn btn-small btn-quiet" href="${href('test')}">All tests →</a></div>`;
+}
+function oneDHtml() {
+  const d = oneD;
+  return `<p class="eyebrow">One definition</p><h2>Learn a key term.</h2>
+    <div class="lp-def"><small>Definition</small><strong>${esc(d.term)}</strong><p>${inline(d.def)}</p></div>
+    <p class="fine">Topic ${esc(d.t.id)} · ${esc(d.s.id)} ${esc(d.s.title)} · <a href="${href('topic', d.t.id, 'learn', d.s.id)}">Read the lesson</a></p>
+    <div class="row"><button class="btn btn-small btn-quiet" type="button" data-od-next>Another term</button><a class="btn btn-small btn-quiet" href="${href('terms')}">All key terms →</a></div>`;
+}
+function paintOne() {
+  const a = app.querySelector('#lp-oq'), b = app.querySelector('#lp-od');
+  if (a) a.innerHTML = oneQHtml();
+  if (b) b.innerHTML = oneDHtml();
+}
+
 function home() {
+  if (!oneQ) newOneQ();
+  if (!oneD) newOneD();
+  home.scene ||= 'binary';
+  const sc = SCENES.find(x => x.id === home.scene);
   const all = TOPICS.map(topicStats);
   const totQ = all.reduce((n, s) => n + s.q, 0), cor = all.reduce((n, s) => n + s.correct, 0);
   const totO = all.reduce((n, s) => n + s.objs, 0), tick = all.reduce((n, s) => n + s.ticked, 0);
   const totW = all.reduce((n, s) => n + s.wTotal, 0), wd = all.reduce((n, s) => n + s.wDone, 0);
+  const secs = TOPICS.reduce((n, t) => n + t.subtopics.length, 0), terms = buildTerms(TOPICS).length;
   const overall = Math.round(all.reduce((n, s) => n + s.mastery, 0) / all.length);
   const last = store.last && topicById(store.last.topic);
   const weakest = TOPICS.map((t, i) => [t, all[i]]).filter(([, s]) => s.correct > 0 || s.ticked > 0).sort((a, b) => a[1].mastery - b[1].mastery)[0];
+  const paperSecs = p => TOPICS.filter(t => t.paper === p).reduce((n, t) => n + t.subtopics.length, 0);
   const card = t => {
     const s = topicStats(t);
-    return `<a class="topic-card" href="${href('topic', t.id)}">
+    return `<a class="topic-card t-${esc(t.id)}" href="${href('topic', t.id)}">
       <div class="topic-card-top"><span class="topic-emoji" aria-hidden="true">${esc(t.emoji || '📘')}</span><span class="chip">Topic ${esc(t.id)}</span></div>
       <h3>${esc(t.title)}</h3><p>${esc(t.subtitle)}</p>
       <div class="meter" aria-label="${s.mastery}% mastery"><span style="width:${s.mastery}%"></span></div>
-      <div class="topic-card-foot"><span>${t.subtopics.length} sections · ${s.q} questions</span><strong>${s.mastery}%</strong></div></a>`;
+      <div class="topic-card-foot"><span>${t.subtopics.length} lessons · ${s.q} questions</span><strong>${s.mastery}%</strong></div></a>`;
   };
-  return `<section class="hero" data-fx="net">
+  const nav = [['#topics', 'Topics'], [href('revise'), 'Revision'], [href('terms'), 'Key terms'], [href('tools'), 'Simulations'], [href('test'), 'Tests'], [href('exam'), 'Exam desk']];
+  return `<div class="lp">
+  <nav class="lp-nav" aria-label="IGCSE Computer Science">
+    <a class="brand" href="#/"><span><strong>IGCSE CS</strong><small>Cambridge 2026–2028</small></span></a>
+    <div class="lp-pills">${nav.map(([h, l]) => `<a href="${h}">${l}</a>`).join('')}</div>
+  </nav>
+
+  <section class="hero lp-hero" data-fx="net">
     <canvas class="fx-canvas" aria-hidden="true"></canvas>
-    <div class="hero-copy">
+    <div class="lp-copy">
       <p class="eyebrow">Cambridge IGCSE · 0478 · Exams 2026–2028</p>
       <h1>Computer Science,<br><em>one objective at a time.</em></h1>
-      <p class="lead">Every syllabus point broken into clear notes, fully worked examples, exam-style questions with explanations, mark-scheme practice and hands-on tools.</p>
+      <p class="lead">All ten syllabus topics in order. Every idea explained, run live and tested, with every mark accounted for.</p>
+      <div class="lp-levels">
+        <a href="#topics"><i class="dot p1"></i><strong>Paper 1</strong><small>Computer systems</small><em>6 topics · ${paperSecs(1)} lessons</em></a>
+        <a href="#topics"><i class="dot p2"></i><strong>Paper 2</strong><small>Algorithms, programming &amp; logic</small><em>4 topics · ${paperSecs(2)} lessons</em></a>
+        <a href="${href('tools')}"><i class="dot sim"></i><strong>Simulations</strong><small>Run it yourself</small><em>${ALLTOOLS.length} live tools</em></a>
+        <a href="${href('exam')}"><i class="dot desk"></i><strong>Exam desk</strong><small>Pseudocode, SQL, scenarios</small><em>15-mark practice</em></a>
+      </div>
       <div class="hero-actions">
-        ${last ? `<a class="btn btn-sun" href="${href('topic', last.id, store.last.tab || 'learn', store.last.sub || '')}">Continue: ${esc(last.title)} →</a>` : `<a class="btn btn-sun" href="${href('topic', '1')}">Start with Topic 1 →</a>`}
-        <a class="btn" href="${href('exam')}">Exam Practice Desk</a>
-        <a class="btn btn-rv" href="${href('revise')}">⚡ Revise with flashcards</a>
-        <a class="btn btn-kt" href="${href('terms')}"><span aria-hidden="true">{ }</span> ${buildTerms(TOPICS).length} key terms</a>
+        ${last ? `<a class="btn btn-sun" href="${href('topic', last.id, store.last.tab || 'learn', store.last.sub || '')}">Continue: ${esc(last.title)} →</a>` : `<a class="btn btn-sun" href="${href('topic', '1')}">Start learning →</a>`}
+        <a class="btn btn-ghost" href="${href('test')}">Level test</a>
+        <a class="btn btn-ghost" href="${href('revise')}">⚡ Flashcards</a>
       </div>
     </div>
-    <div class="hero-stats">
-      <div class="ring" style="--p:${overall}"><div><strong>${overall}%</strong><small>overall</small></div></div>
-      <ul>
-        <li><strong>${cor}</strong><span>/ ${totQ} questions correct</span></li>
-        <li><strong>${tick}</strong><span>/ ${totO} objectives ticked</span></li>
-        <li><strong>${wd}</strong><span>/ ${totW} written answers marked</span></li>
-      </ul>
+    <div class="lp-scene">
+      <div class="lp-scene-head"><strong class="lp-scene-name">${esc(sc.name)}</strong><small>One big idea from the course, drawn live.</small></div>
+      <div class="lp-scene-stage"><canvas aria-label="Live animation" role="img"></canvas></div>
+      <div class="lp-scene-chips" role="group" aria-label="Choose a live scene">${SCENES.map(x => `<button type="button" data-scene="${x.id}" aria-pressed="${x.id === sc.id}">${esc(x.name)}</button>`).join('')}</div>
+      <details class="lp-what"><summary>What you are looking at</summary><p>${esc(sc.what)}</p></details>
+      <a class="lp-scene-go" href="${href('topic', sc.topic)}">Learn it in Topic ${esc(sc.topic)} →</a>
     </div>
   </section>
-  ${weakest ? `<div class="callout callout-focus"><strong>Suggested focus:</strong> ${esc(weakest[0].title)} is your lowest-scoring topic so far (${weakest[1].mastery}%). <a href="${href('topic', weakest[0].id, 'practice')}">Practise it →</a></div>` : ''}
-  <section class="paper"><div class="paper-head"><h2>Paper 1 <span>Computer systems</span></h2><p>Theory paper · 1 h 45 min · 75 marks</p></div>
-    <div class="topic-grid">${TOPICS.filter(t => t.paper === 1).map(card).join('')}</div></section>
-  <section class="paper"><div class="paper-head"><h2>Paper 2 <span>Algorithms, programming & logic</span></h2><p>Problem-solving paper · 1 h 45 min · 75 marks · includes a 15-mark scenario</p></div>
-    <div class="topic-grid">${TOPICS.filter(t => t.paper === 2).map(card).join('')}</div></section>
-  <section class="how">
-    <h2>How to use this site</h2>
-    <ol>
-      <li><strong>Learn</strong> each section and tick the objectives you can genuinely do without notes.</li>
-      <li><strong>Practise</strong> the multiple-choice questions — read the explanation even when you are right.</li>
-      <li><strong>Write</strong> full answers, then mark yourself against the mark scheme point by point.</li>
-      <li><strong>Flash</strong> through the key terms until definitions come out word-perfect.</li>
+
+  <ul class="lp-stats" aria-label="What is inside">
+    <li><strong data-count="${TOPICS.length}">${TOPICS.length}</strong><span>topics, numbered as the syllabus</span></li>
+    <li><strong data-count="${secs}">${secs}</strong><span>lessons</span></li>
+    <li><strong data-count="${totQ}">${totQ}</strong><span>practice questions</span></li>
+    <li><strong data-count="${totW}">${totW}</strong><span>written questions with mark schemes</span></li>
+    <li><strong data-count="${terms}">${terms}</strong><span>key terms</span></li>
+    <li><strong data-count="${ALLTOOLS.length}">${ALLTOOLS.length}</strong><span>simulations &amp; tools</span></li>
+  </ul>
+
+  <section class="lp-me">
+    <div class="ring" style="--p:${overall}"><div><strong>${overall}%</strong><small>overall</small></div></div>
+    <ul>
+      <li><strong>${cor}</strong><span>/ ${totQ} questions correct</span></li>
+      <li><strong>${tick}</strong><span>/ ${totO} objectives ticked</span></li>
+      <li><strong>${wd}</strong><span>/ ${totW} written answers marked</span></li>
+    </ul>
+    <p>${weakest ? `<strong>Suggested focus:</strong> ${esc(weakest[0].title)} is your lowest topic so far (${weakest[1].mastery}%). <a href="${href('topic', weakest[0].id, 'practice')}">Practise it →</a>` : 'Your progress is saved in this browser. Tick objectives, answer questions and mark written answers to fill the rings.'}</p>
+  </section>
+
+  <section class="lp-sims">
+    <p class="eyebrow">Simulations</p>
+    <h2>Do not just read about it. Run it.</h2>
+    <p class="lp-sub">Step a bubble sort, switch logic gates, follow an instruction through the CPU, corrupt a byte and catch the error.</p>
+    <div class="lp-sim-grid">${ALLTOOLS.map(x => `<a class="tool-card t-${esc(x.topic || {logic: 10}[x.id] || 1)}" href="${href('tools', x.id)}"><span class="tool-ico" aria-hidden="true">${esc(ICON[x.id] || '⚙')}</span><strong>${esc(x.name)}</strong><small>${esc(x.blurb || 'A calculator that shows every step of the working.')}</small></a>`).join('')}</div>
+  </section>
+
+  <section class="lp-duo">
+    <div class="card lp-one" id="lp-oq">${oneQHtml()}</div>
+    <div class="card lp-one" id="lp-od">${oneDHtml()}</div>
+  </section>
+
+  <section class="lp-path" id="topics">
+    <p class="eyebrow">Ten topics, two papers</p>
+    <h2>Start where you are.</h2>
+    <p class="lp-sub">Not sure where that is? <a href="${href('test')}">Take the level test</a>.</p>
+    <section class="paper"><div class="paper-head"><h2>Paper 1 <span>Computer systems</span></h2><p>Theory paper · 1 h 45 min · 75 marks</p></div>
+      <div class="topic-grid">${TOPICS.filter(t => t.paper === 1).map(card).join('')}</div></section>
+    <section class="paper"><div class="paper-head"><h2>Paper 2 <span>Algorithms, programming &amp; logic</span></h2><p>Problem-solving paper · 1 h 45 min · 75 marks · includes a 15-mark scenario</p></div>
+      <div class="topic-grid">${TOPICS.filter(t => t.paper === 2).map(card).join('')}</div></section>
+  </section>
+
+  <a class="cs-desk-launch" href="${href('exam')}">
+    <span class="cs-desk-icon" aria-hidden="true">&gt;_</span>
+    <span><strong>Exam Practice Desk</strong><small>Practise pseudocode, 15-mark scenarios, trace tables, SQL and more.</small></span>
+    <span class="cs-desk-arrow" aria-hidden="true">→</span>
+  </a>
+
+  <section class="how lp-how">
+    <h2>How a topic works</h2>
+    <ol class="lp-steps">
+      <li><strong>Learn</strong><span>Notes for every objective, worked examples step by step, and a simulation where one fits.</span></li>
+      <li><strong>Practise</strong><span>Multiple-choice questions with a hint when you miss and a full explanation when you get there.</span></li>
+      <li><strong>Write</strong><span>Exam-style answers marked against the mark scheme, point by point.</span></li>
+      <li><strong>Test</strong><span>Timed tests from the topics you choose; weak topics come back as flashcards.</span></li>
     </ol>
-    <p class="fine">Original practice material, not official Cambridge questions. Progress is saved in this browser only. Marks shown on the home page are a guide to your practice, not a predicted grade.</p>
-  </section>`;
+    <p class="fine">Original practice material, not official Cambridge questions. Progress is saved in this browser only. Marks are a guide to your practice, not a predicted grade.</p>
+  </section>
+
+  <footer class="lp-foot">
+    <a href="#topics">All topics</a><a href="${href('revise')}">Flashcards</a><a href="${href('terms')}">Key terms</a><a href="${href('tools')}">Simulations</a><a href="${href('test')}">Tests</a><a href="${href('exam')}">Exam desk</a>
+    <a href="${SYLLABUS}" target="_blank" rel="noopener noreferrer">Official syllabus ↗</a><a href="../pyquest/">Learn Python</a><a href="../../#subjects">All Fresh subjects</a>
+  </footer>
+  </div>`;
 }
 
 /* ---------------- topic ---------------- */
@@ -168,13 +268,13 @@ function topicPage() {
   save();
   const tabs = [['learn', 'Learn'], ['practice', `Practice · ${t.questions.length}`], ['written', `Written · ${t.written.length}`], ['cards', 'Flashcards']];
   const idx = TOPICS.indexOf(t), prev = TOPICS[idx - 1], next = TOPICS[idx + 1];
-  return `<header class="topic-head">
+  return `<header class="topic-head banner t-${esc(t.id)}">
     <p class="crumbs"><a href="#/">Overview</a> / Paper ${t.paper} / Topic ${esc(t.id)}</p>
     <div class="topic-title"><span class="topic-emoji big" aria-hidden="true">${esc(t.emoji || '📘')}</span><div><h1>${esc(t.title)}</h1><p>${esc(t.summary)}</p></div>
       <div class="ring small" style="--p:${s.mastery}"><div><strong>${s.mastery}%</strong></div></div></div>
     <nav class="tabs" aria-label="Topic sections">${tabs.map(([id, label]) => `<a href="${href('topic', t.id, id)}" class="${route.tab === id ? 'on' : ''}" ${route.tab === id ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
   </header>
-  <div class="tab-body">${route.tab === 'learn' ? learn(t) : route.tab === 'practice' ? practice(t) : route.tab === 'written' ? written(t) : cards(t)}</div>
+  <div class="tab-body t-${esc(t.id)}">${route.tab === 'learn' ? learn(t) : route.tab === 'practice' ? practice(t) : route.tab === 'written' ? written(t) : cards(t)}</div>
   <nav class="pager">${prev ? `<a href="${href('topic', prev.id)}">← ${esc(prev.id)}. ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a href="${href('topic', next.id)}">${esc(next.id)}. ${esc(next.title)} →</a>` : ''}</nav>`;
 }
 
@@ -189,6 +289,8 @@ function learn(t) {
     }).join('')}</nav>
     <article class="notes">
       <h2><span>${esc(sub.id)}</span> ${esc(sub.title)}</h2>
+      <div class="lesson-bar" title="Lesson ${i + 1} of ${t.subtopics.length}"><span style="--w:${Math.round((i + 1) / t.subtopics.length * 100)}%"></span></div>
+      ${diagramFor(sub.id)}
       <section class="objectives"><h3>You should be able to…</h3><ul>${sub.objectives.map((o, k) => {
         const key = `${sub.id}:${k}`;
         return `<li><label><input type="checkbox" data-obj="${esc(key)}" ${store.obj[key] ? 'checked' : ''}><span>${inline(o)}</span></label></li>`;
@@ -202,6 +304,7 @@ function learn(t) {
         <p class="answer" hidden><strong>Answer:</strong> ${inline(w.answer)}</p>
         <div class="row"><button class="btn btn-small" type="button" data-step>Show next step</button><button class="btn btn-small btn-quiet" type="button" data-allsteps>Show all</button></div>
       </section>`).join('')}
+      ${(TRY[sub.id] || []).length ? `<section class="try-it"><p class="eyebrow">Try it yourself</p><div class="try-row">${TRY[sub.id].map(id => ALLTOOLS.find(x => x.id === id)).filter(Boolean).map(x => `<a class="try-card" href="${href('tools', x.id)}"><span aria-hidden="true">${esc(ICON[x.id] || '⚙')}</span><strong>${esc(x.name)}</strong><small>${esc(x.blurb || 'Shows the working, step by step.')}</small></a>`).join('')}</div></section>` : ''}
       <div class="tip-grid">
         ${(sub.mistakes || []).length ? `<section class="callout callout-warn"><h3>Common mistakes</h3><ul>${sub.mistakes.map(m => `<li>${inline(m)}</li>`).join('')}</ul></section>` : ''}
         ${(sub.examTips || []).length ? `<section class="callout callout-tip"><h3>Exam technique</h3><ul>${sub.examTips.map(m => `<li>${inline(m)}</li>`).join('')}</ul></section>` : ''}
@@ -286,11 +389,13 @@ function cards(t) {
   <p class="fine center">Shortcut: space to flip, ← still learning, → knew it.</p>`;
 }
 
-/* ---------------- tools ---------------- */
+/* ---------------- simulations & tools ---------------- */
 function toolsPage() {
-  return `<header class="topic-head"><p class="crumbs"><a href="#/">Overview</a> / Tools</p>
-    <div class="topic-title"><span class="topic-emoji big" aria-hidden="true">⚙️</span><div><h1>Interactive tools</h1><p>Check your working on the calculation-style questions. Each tool shows the method, not just the answer.</p></div></div>
-    <nav class="tabs">${TOOLS.map(x => `<a href="${href('tools', x.id)}" class="${route.tool === x.id ? 'on' : ''}">${esc(x.name)}</a>`).join('')}</nav></header>
+  const tab = x => `<a href="${href('tools', x.id)}" class="${route.tool === x.id ? 'on' : ''}" ${route.tool === x.id ? 'aria-current="page"' : ''}>${esc(x.name)}</a>`;
+  return `<header class="topic-head"><p class="crumbs"><a href="#/">Overview</a> / Simulations &amp; tools</p>
+    <div class="topic-title"><span class="topic-emoji big" aria-hidden="true">${esc(ICON[route.tool] || '⚙️')}</span><div><h1>Simulations &amp; tools</h1><p>Run the ideas yourself, then check your working on calculation questions. Every tool shows the method, not just the answer.</p></div></div>
+    <p class="tool-group">Simulations</p><nav class="tabs" aria-label="Simulations">${SIMS.map(tab).join('')}</nav>
+    <p class="tool-group">Calculators</p><nav class="tabs" aria-label="Calculators">${TOOLS.map(tab).join('')}</nav></header>
   <section class="card tool" id="tool-root"></section>`;
 }
 
@@ -298,12 +403,12 @@ function toolsPage() {
 function render(focus = false) {
   route = parse();
   shell.enter = focus;
-  const body = route.page === 'exam' ? practiceView(route.section) : route.page === 'topic' ? topicPage() : route.page === 'tools' ? toolsPage() : route.page === 'terms' ? termsPage(TOPICS, route.view, route.f) : route.page === 'revise' ? revisePage() : home();
+  const body = route.page === 'exam' ? practiceView(route.section) : route.page === 'topic' ? topicPage() : route.page === 'tools' ? toolsPage() : route.page === 'terms' ? termsPage(TOPICS, route.view, route.f) : route.page === 'revise' ? revisePage() : route.page === 'test' ? testsPage() : home();
   app.innerHTML = shell(body);
   if (route.page === 'exam') {
     const work = document.getElementById('cs-practice-work');
     const section = route.section;
-    import('./exam/practice.mjs').then(({mountPractice}) => {
+    import('./exam/practice.mjs?v=editor').then(({mountPractice}) => {
       if (!work.isConnected) return;
       work.replaceChildren();
       mountPractice(work, section);
@@ -313,12 +418,15 @@ function render(focus = false) {
   }
   if (route.page === 'terms') mountTerms(app, () => render());
   if (route.page === 'revise') mountRevise(app, TOPICS, () => TOPICS.map(t => [t.id, topicStats(t).mastery]).sort((a, b) => a[1] - b[1]).map(x => x[0]), (n, label, claim) => earn(n, label, claim));
+  if (route.page === 'test') mountTests(app, TOPICS, (tid, qi) => { const key = `${tid}:${qi}`; if (!store.mcq[key]) { store.mcq[key] = 1; save(); earn(3, 'IGCSE question correct', 'mcq/' + key); } });
+  if (route.page === 'home') mountScene(app.querySelector('.lp-scene'), home.scene); else unmountScene();
   mountFx(app, focus);
-  if (route.page === 'tools') mountTool(route.tool, document.getElementById('tool-root'));
+  if (route.page === 'tools') { const root = document.getElementById('tool-root'); if (SIMS.some(x => x.id === route.tool)) mountSim(route.tool, root); else mountTool(route.tool, root); }
   // on narrow screens the sidebar is a horizontal strip: keep the current item visible
-  const active = app.querySelector('.side-link.on');
+  const active = app.querySelector('.tb-link.on');
   if (active && matchMedia('(max-width: 980px)').matches) { const bar = active.parentElement; bar.scrollLeft = active.offsetLeft - (bar.clientWidth - active.offsetWidth) / 2; }
-  document.title = (route.page === 'exam' ? 'Exam Practice Desk · ' : route.page === 'topic' ? topicById(route.topic).title + ' · ' : route.page === 'tools' ? 'Tools · ' : route.page === 'terms' ? 'Key terms · ' : route.page === 'revise' ? 'Revision · ' : '') + 'IGCSE Computer Science | Fresh';
+  document.title = (route.page === 'exam' ? 'Exam Practice Desk · ' : route.page === 'topic' ? topicById(route.topic).title + ' · ' : route.page === 'tools' ? 'Simulations & tools · ' : route.page === 'test' ? 'Tests · ' : route.page === 'terms' ? 'Key terms · ' : route.page === 'revise' ? 'Revision · ' : '') + 'IGCSE Computer Science | Fresh';
+  if (route.page === 'home' && location.hash === '#topics') { const el = document.getElementById('topics'); if (el) { el.scrollIntoView({block: 'start'}); return; } }
   if (focus) { window.scrollTo({top: 0}); document.getElementById('main')?.focus({preventScroll: true}); }
 }
 window.addEventListener('hashchange', () => render(true));
@@ -340,6 +448,13 @@ app.addEventListener('click', async e => {
   const t = route.topic && topicById(route.topic);
   const el = sel => e.target.closest(sel);
   let x;
+  if ((x = el('[data-scene]'))) { home.scene = x.dataset.scene; const box = app.querySelector('.lp-scene'), sc = SCENES.find(z => z.id === home.scene);
+    box.querySelectorAll('[data-scene]').forEach(b => b.setAttribute('aria-pressed', String(b === x)));
+    box.querySelector('.lp-scene-name').textContent = sc.name; box.querySelector('.lp-what p').textContent = sc.what; box.querySelector('.lp-scene-go').href = href('topic', sc.topic);
+    box.querySelector('.lp-scene-go').textContent = `Learn it in Topic ${sc.topic} →`; mountScene(box, home.scene); return; }
+  if ((x = el('[data-oq]'))) { if (oneQ.pick == null) { oneQ.pick = Number(x.dataset.oq); const q = topicById(oneQ.t).questions[oneQ.i]; if (oneQ.pick === q.correct) { const key = `${oneQ.t}:${oneQ.i}`; if (!store.mcq[key]) { store.mcq[key] = 1; save(); if (await earn(3, 'IGCSE question correct', 'mcq/' + key)) toast('+3 GIS Points'); } } paintOne(); } return; }
+  if (el('[data-oq-next]')) { newOneQ(); paintOne(); return; }
+  if (el('[data-od-next]')) { newOneD(); paintOne(); return; }
   if ((x = el('[data-step]'))) {
     const box = x.closest('[data-worked]'), hidden = box.querySelector('.steps li[hidden]');
     if (hidden) hidden.hidden = false;

@@ -195,9 +195,10 @@
 .ctl .seg button { height: auto; min-height: 32px; padding: 6px 12px; border-radius: 10px; white-space: normal; text-align: left; line-height: 1.3; background: #fff; border: 1px solid var(--line); }
 .ctl .seg button.is-on { background: var(--fresh, #203e32); color: #e4eeb2; border-color: transparent; }
 
-/* key terms in the notes: tap for the glossary definition */
+/* Key terms in the notes. */
 .kt { font: inherit; color: var(--ink); background: linear-gradient(transparent 58%, rgba(207, 224, 138, .75) 58%); border: 0; padding: 0 1px; cursor: help; border-bottom: 1px dashed var(--hue); }
-.kt:hover, .kt:focus-visible { background: rgba(207, 224, 138, .75); outline: none; }
+.kt:hover, .kt:focus-visible { background: rgba(207, 224, 138, .75); }
+.kt:focus-visible { outline: 2px solid var(--hue); outline-offset: 2px; }
 .kt-plain { font-weight: 600; color: var(--ink); }
 .kt-pop { position: absolute; z-index: 60; padding: 14px 16px 14px; border-radius: 14px; background: #fff; box-shadow: 0 18px 40px -16px rgba(19, 44, 39, .45); border: 1px solid var(--line); display: grid; gap: 6px; }
 .kt-pop b { font: 500 18px/1.2 var(--display); color: var(--ink); padding-right: 24px; }
@@ -282,29 +283,37 @@ html { scroll-padding-top: calc(var(--bar-h, var(--bar)) + 14px); }
   .course-links { grid-column: 1 / -1; grid-row: 2; }
   .course-bar .search { min-width: 0; }
 }
-/* phones: brand and search on one row, the tabs on one scrolling row with More always in reach */
-@media (max-width: 580px) {
-  .course-bar { grid-template-columns: auto minmax(0, 1fr); padding: max(6px, env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 6px calc(10px + env(safe-area-inset-left)); gap: 6px 10px; }
-  .course-brand { gap: 6px; font-size: 13.5px; }
+/* Keep the primary study links visible on phones. Mocks and Checklist move into More. */
+.course-menu .course-compact-link { display: none; }
+@media (max-width: 620px) {
+  .course-bar {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: max(6px, env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 6px calc(10px + env(safe-area-inset-left));
+    gap: 5px 10px;
+  }
+  .course-brand { gap: 6px; }
+  .course-bar .course-brand a:last-child { font-size: clamp(16px, 4.6vw, 19px); }
   .course-brand img { width: 26px; height: 26px; }
   .course-bar .search { max-width: none; }
-  .course-bar .search input { font-size: 16px; }
-  .course-links {
-    flex-wrap: nowrap; gap: 4px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none;
-    margin-inline: calc(-10px - env(safe-area-inset-left)) calc(-10px - env(safe-area-inset-right));
-    padding-inline: calc(10px + env(safe-area-inset-left)) 0;
+  .course-bar .search svg { left: 9px; }
+  .course-bar .search input { font-size: 16px; padding-inline: 30px 8px; }
+  .course-bar .results {
+    position: fixed; inset-inline: calc(10px + env(safe-area-inset-left)) calc(10px + env(safe-area-inset-right));
+    top: calc(var(--bar-h, 96px) + 4px); width: auto;
+    max-height: min(60dvh, calc(100dvh - var(--bar-h, 96px) - 16px));
   }
-  .course-links::-webkit-scrollbar { display: none; }
-  .course-links .tool { flex: none; padding-inline: 11px; font-size: 14px; }
-  .course-more {
-    position: sticky; right: 0; flex: none; margin-left: auto;
-    padding: 0 calc(10px + env(safe-area-inset-right)) 0 14px;
-    z-index: 1;
+  .course-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 4px; }
+  .course-links > .tool, .course-more summary { justify-content: center; min-height: 44px; padding-inline: 5px; font-size: clamp(12px, 3.9vw, 14px); }
+  .course-links > .course-wide-link { display: none; }
+  .course-menu .course-compact-link { display: block; }
+  .course-menu {
+    z-index: 4; max-height: calc(100dvh - var(--bar-h, 96px) - 14px);
+    overflow-y: auto; overscroll-behavior: contain;
   }
-  .course-menu a { padding-block: 12px; }
+  .course-menu a, .course-menu .course-compact-link { display: flex; align-items: center; min-height: 44px; }
 }
 /* phones on their side: one slim row (logo, scrolling tabs, search) so the page keeps most of the short screen */
-@media (max-height: 520px) and (orientation: landscape) and (max-width: 1180px) {
+@media (max-height: 520px) and (orientation: landscape) and (min-width: 621px) and (max-width: 1180px) {
   .course-bar { grid-template-columns: auto minmax(0, 1fr) minmax(150px, 220px); gap: 10px; padding-block: max(5px, env(safe-area-inset-top)) 5px; }
   .course-brand a + a { display: none; }
   .course-links { grid-column: 2; grid-row: 1; flex-wrap: nowrap; gap: 3px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
@@ -313,7 +322,7 @@ html { scroll-padding-top: calc(var(--bar-h, var(--bar)) + 14px); }
   .course-more { position: sticky; right: 0; flex: none; margin-left: auto; padding-left: 14px; z-index: 1; }
 }
 /* the tabs fade out under More (a separate layer, so the fixed menu is not tied to it) */
-@media (max-width: 580px), (max-height: 520px) and (orientation: landscape) and (max-width: 1180px) {
+@media (max-height: 520px) and (orientation: landscape) and (min-width: 621px) and (max-width: 1180px) {
   .course-more::before {
     content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background: linear-gradient(90deg, rgba(251, 253, 233, 0), rgba(251, 253, 233, .92) 14px);
@@ -339,6 +348,8 @@ html { scroll-padding-top: calc(var(--bar-h, var(--bar)) + 14px); }
 .cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 /* a link beside a page title keeps its own width instead of stretching across the page */
 .page-head > .chip { justify-self: start; }
+.marking-settings > summary { display: none; }
+.dg-live-head, .dg-stage, .dg-page .lm-pick { min-width: 0; }
 /* key-term cards in a row keep their text at the top instead of spreading it out */
 .def-item { align-content: start; }
 /* long diagram names wrap instead of running off the screen */
@@ -374,6 +385,44 @@ html { scroll-padding-top: calc(var(--bar-h, var(--bar)) + 14px); }
 
 /* phones */
 @media (max-width: 620px) {
+  .page { padding-top: 20px; }
+  .page-head { margin-bottom: 18px; }
+  .page-head h1 { font-size: clamp(29px, 7.5vw, 42px); }
+  .marking-settings { margin-bottom: 12px; }
+  .marking-settings > summary {
+    display: inline-flex; gap: 10px; list-style: none; align-items: center; cursor: pointer;
+    width: 100%; min-height: 44px; margin-bottom: 6px;
+  }
+  .marking-settings > summary::-webkit-details-marker { display: none; }
+  .marking-settings > summary::after {
+    content: ""; width: 6px; height: 6px; margin-inline-start: auto; transform: rotate(45deg);
+    border: solid currentColor; border-width: 0 1.5px 1.5px 0;
+  }
+  .marking-settings[open] > summary::after { transform: rotate(225deg); }
+  .marking-settings .ai-card { margin-bottom: 0; }
+  .ai-card { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px; }
+  .ai-card .ai-ico { display: none; }
+  .ai-main h3 { font-size: 19px; }
+  .ai-main label { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; }
+  .ai-main label input { flex: none; margin: 0; }
+  .ai-act .btn { min-height: 44px; }
+  #prMode, #prCh, #prMarks { width: 100%; }
+  #prMode:not([hidden]), #prCh:not([hidden]), #prMarks:not([hidden]) {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px;
+  }
+  #prCh:not([hidden]), #prMarks:not([hidden]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  :is(#prMode, #prCh, #prMarks) button { justify-content: center; white-space: normal; height: auto; min-height: 44px; padding: 6px; line-height: 1.25; }
+  #prTopic { width: 100%; min-height: 44px; }
+  .wq { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+  .wq-row :is(.btn, .chip) { height: auto; min-height: 44px; white-space: normal; padding-block: 6px; }
+  .wq-status:not(:empty) { flex-basis: 100%; }
+  .first-look { font-size: 17.5px; padding: 14px; }
+  .notes th { white-space: normal; }
+  .notes .syllabus-table :is(th, td) { overflow-wrap: anywhere; }
+  .dg-page .dg-tabs { margin-inline: 0; padding-inline: 0; max-width: 100%; }
+  .econ-lesson-video .ev-controls .ev-track { flex-basis: 100%; order: 2; }
+  .econ-lesson-video .ev-controls .ev-status { order: 3; }
+  .econ-lesson-video .ev-controls button { min-height: 44px; }
   .topic { grid-template-columns: minmax(0, 1fr); }
   .topic-no { grid-auto-flow: column; justify-content: start; align-items: center; gap: 10px; padding: 10px 16px; border-right: 0; border-bottom: 1px solid var(--line-2); }
   .topic-no b { font-size: 28px; } .topic-no svg { width: 26px; height: 26px; }
@@ -421,7 +470,7 @@ html { scroll-padding-top: calc(var(--bar-h, var(--bar)) + 14px); }
   .crumbs { margin-bottom: 8px; }
   .rail a { min-height: 44px; align-items: center; }
   .live-note summary, .scroll-cue, .hm-foot a, .hm-note a, .course-menu a { min-height: 44px; display: inline-flex; align-items: center; }
-  .course-menu a { display: flex; }
+  .course-menu a:not(.course-compact-link) { display: flex; }
   .opts button, .fcx-deck { min-height: 44px; }
   .kt-x::after { content: ""; position: absolute; inset: -8px; }
   .econ-lesson-video .ev-controls button { min-height: 44px; padding-inline: 12px; }

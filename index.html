@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#12291f">
 <title>IGCSE study hub | Fresh</title>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="home.css?v=14">
+<link rel="stylesheet" href="home.css?v=15">
 <link rel="icon" href="fresh.svg" type="image/svg+xml">
 <script defer src="search.js?v=2"></script>
 <script defer src="home.js?v=15"></script>
@@ -39,7 +39,7 @@
           <input id="finder-input" type="search" name="q" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Biology, 0478, flashcards…" aria-describedby="finder-hint">
           <button class="finder-go" type="submit">Find</button>
         </div>
-        <p class="finder-hint" id="finder-hint">Search by subject, syllabus code or feature, or <a href="#subjects">browse all <span data-count="total">15</span> subjects</a>.</p>
+        <p class="finder-hint" id="finder-hint">Search by subject, syllabus code or feature, or <a href="#subjects">browse all <span data-count="total">16</span> subjects</a>.</p>
         <div class="finder-results" id="finder-results" aria-live="polite"></div>
       </form>
       <div class="home-points-area">
@@ -58,7 +58,7 @@
     <div class="hero-art" aria-hidden="true">
       <div class="art-orbit"></div>
       <div class="art-tile"><img src="fresh.svg" width="192" height="192" alt=""></div>
-      <span class="art-index"><b data-count="total">15</b><span>subjects in<br>one place</span></span>
+      <span class="art-index"><b data-count="total">16</b><span>subjects in<br>one place</span></span>
     </div>
   </div>
 </section>
@@ -69,7 +69,7 @@
       <h2 id="directory-title">What are you studying?</h2>
       <p class="section-lede">Each subject opens its own study site with lessons, practice and tools. Your progress stays on this device.</p>
     </div>
-    <span class="count" id="count" aria-live="polite">15 subjects</span>
+    <span class="count" id="count" aria-live="polite">17 subjects</span>
   </div>
   <div class="filters" hidden>
     <label class="dir-search"><span class="dir-search-label">Search subjects</span><input type="search" id="search" autocomplete="off" spellcheck="false" placeholder="Try biology or 0610"></label>
@@ -131,6 +131,24 @@
     <p>Explain motion, energy and electricity with worked examples.</p>
     <span class="card-link">Start revising <span aria-hidden="true">→</span></span>
     <span class="card-tags"><span>Topics</span><span>Practicals</span><span>Tests</span></span>
+  </a>
+</li>
+<li class="card science" data-group="science" data-aliases="coordinated science|co-ordinated sciences|co-ordinated science|double award|combined science|0654">
+  <a href="subjects/coordinated-science/index.html">
+    <span class="card-top"><span class="symbol" aria-hidden="true">✦</span><span class="code">0654</span></span>
+    <h3>Coordinated Science</h3>
+    <p>Biology, chemistry and physics for the double award, at Core or Extended.</p>
+    <span class="card-link">Start revising <span aria-hidden="true">→</span></span>
+    <span class="card-tags"><span>3 sciences</span><span>Core / Extended</span><span>Tests</span></span>
+  </a>
+</li>
+<li class="card science" data-group="science" data-aliases="pe|igcse pe|physical education|sport|sports science|fitness">
+  <a href="subjects/physical-education.html">
+    <span class="card-top"><span class="symbol" aria-hidden="true">PE</span><span class="code">0413</span></span>
+    <h3>IGCSE PE</h3>
+    <p>Revise Cambridge 0413 with theory notes, a knowledge check and practical coursework guidance.</p>
+    <span class="card-link">Start revising <span aria-hidden="true">→</span></span>
+    <span class="card-tags"><span>Revision notes</span><span>Quick practice</span></span>
   </a>
 </li>
 <li class="card technology" data-group="technology" data-aliases="cs|computing|igcse computer science|0478|algorithms|pseudocode|binary|logic gates">
@@ -241,6 +259,20 @@
         <canvas class="bb-canvas" data-bb-canvas></canvas>
         <p class="bb-read"><span data-bb-read>Riemann sum, n = 32</span><b data-bb-val></b></p>
       </figure>
+    </div>
+  </div>
+</section>
+<section class="xc-home" id="extracurricular" aria-labelledby="xc-home-title">
+  <div class="wrap">
+    <div class="xc-home-card">
+      <div class="xc-home-copy">
+        <p class="xc-home-kicker"><span aria-hidden="true"></span>Clubs and activities</p>
+        <h2 id="xc-home-title">Extracurricular</h2>
+        <p class="xc-home-lede">Get properly good at something beyond the timetable, at your own pace. Starting with chess: play, then learn why the moves work.</p>
+        <div class="xc-home-item"><span class="xc-home-mark" aria-hidden="true">♞</span><span><b>FreshChess</b><small>Openings, gambits and tactics on a live board</small></span><em>Coming soon</em></div>
+        <a class="xc-home-go" href="https://junyi-chai.github.io/fresh-extracurricular/">Open Extracurricular <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="xc-home-board" aria-hidden="true"><span class="xc-home-knight">♞</span></div>
     </div>
   </div>
 </section>

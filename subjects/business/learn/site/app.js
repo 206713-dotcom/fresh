@@ -248,7 +248,7 @@
   function vBoard() {
     document.title = 'EcBiz Business';
     const last = BY[store.get('biz.last', '')];
-    view.innerHTML = `<div class="page"><header class="page-head"><p class="kicker">Cambridge IGCSE Business Studies</p><h1>Six sections, one straight path.</h1><p>Pick a section, then a lesson. Every lesson has the notes, a one-page sheet, key points, the arguments for and against, key terms and questions for its part of the syllabus.</p></header>
+    view.innerHTML = `<div class="page"><header class="page-head"><p class="kicker">Cambridge IGCSE Business</p><h1>Six sections, one straight path.</h1><p>Pick a section, then a lesson. Every lesson has the notes, a one-page sheet, key points, the arguments for and against, key terms and questions for its part of the syllabus.</p></header>
       ${last ? `<div class="resume panel"><div><span class="kicker">Carry on where you stopped</span><b>${last.num} · ${esc(last.title)}</b></div><a class="btn small" href="#${last.id}">Open lesson ${ARROW}</a></div>` : ''}
       <div class="sec-rows">${SECS.map(T => { const d = T.lessons.filter(L => done.has(L.id)).length; return `<section class="sec-row panel" style="${hue(T)}"><a class="sec-row-head" href="#${T.hash}"><span class="sec-num">${T.n}</span><span><small>Section ${T.n}</small><b>${esc(T.title)}</b><em>${esc(T.desc)}</em></span><span class="sec-ring" style="--p:${Math.round(d / T.lessons.length * 100)}"><i>${d}/${T.lessons.length}</i></span></a><div class="sec-tiles">${T.lessons.map(L => `<a class="sec-tile${done.has(L.id) ? ' is-done' : ''}" href="#${L.id}"><b>${L.num}</b><span>${esc(L.title)}</span>${done.has(L.id) ? `<i class="tick is-done">${TICK}</i>` : Models.has(L.id) ? '<i class="live-dot">Live</i>' : ''}</a>`).join('')}</div></section>`; }).join('')}</div>
       <div class="toolrow" style="margin-top:22px">${TOOLS.map(t => `<a class="toolcard panel" href="${t[0]}"><b>${t[1]}</b><span>${t[2]}</span></a>`).join('')}</div></div>`;
@@ -347,7 +347,7 @@
   function vPractice(paper) {
     document.title = 'Exam practice · EcBiz Business';
     const P = Object.assign({ unit: '1', at: {}, q: '' }, store.get('biz.pr', {}));
-    view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Exam practice']])}<header class="page-head"><p class="kicker">Cambridge IGCSE Business Studies</p><h1>Exam practice</h1><p>Every practice case, in one place. Write your answers and the local AI marks them on your device using the Cambridge rules for knowledge, application, analysis and evaluation, then shows you how to reach full marks.</p></header>
+    view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Exam practice']])}<header class="page-head"><p class="kicker">Cambridge IGCSE Business</p><h1>Exam practice</h1><p>Every practice case, in one place. Write your answers and the local AI marks them on your device using the Cambridge rules for knowledge, application, analysis and evaluation, then shows you how to reach full marks.</p></header>
       <div id="prBank">
       <div id="prAi"></div>
       <div class="quiz-top pr-top"><span class="seg" id="prPaper"><a class="${paper === 1 ? 'is-on' : ''}" href="#practice">Paper 1 · <span id="prN1">cases</span></a><a class="${paper === 2 ? 'is-on' : ''}" href="#practice/p2">Paper 2 · <span id="prN2">case studies</span></a></span><span class="quiz-score" id="prCount"></span></div>
@@ -527,7 +527,7 @@
      stays fetch-free. render() returns a cleanup function, which belongs to the router's cleanup list. */
   function vPastPapers() {
     document.title = 'Verified past papers · EcBiz Business';
-    view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['#tools', 'Tools'], ['', 'Verified past papers']])}<header class="page-head"><p class="kicker">Cambridge IGCSE Business Studies</p><h1>Verified past papers</h1><p>Real Cambridge questions with their official mark schemes. Browse by paper and session, then open a question for the case context and links to the original PDFs.</p></header><div id="pastPapers"><p class="def-wait">Loading the past papers…</p></div></div>`;
+    view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['#tools', 'Tools'], ['', 'Verified past papers']])}<header class="page-head"><p class="kicker">Cambridge IGCSE Business</p><h1>Verified past papers</h1><p>Real Cambridge questions with their official mark schemes. Browse by paper and session, then open a question for the case context and links to the original PDFs.</p></header><div id="pastPapers"><p class="def-wait">Loading the past papers…</p></div></div>`;
     if (window.BizPastPapers && typeof window.BizPastPapers.render === 'function') {
       const stop = window.BizPastPapers.render($('#pastPapers'));
       if (typeof stop === 'function') cleanups.push(stop);
@@ -564,7 +564,23 @@
       </div>
     </section>`;
   }
-  function vModels() { document.title = 'Live models · EcBiz Business'; const all = Models.all(); view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Live models']])}<header class="page-head"><h1>Live models</h1><p>All ${all.length} live models on one page. Each one turns a Business formula or diagram into something you can change.</p></header><nav class="lm-pick panel"><div class="lm-list">${all.map(m => `<button type="button" class="chip" data-jump="sim-${m.name}">${esc(m.title)}</button>`).join('')}</div></nav>${all.map(m => `<div class="sim-item" id="sim-${m.name}" data-m="${m.name}"><div></div>${m.lectures.filter(id => BY[id]).length ? `<p class="hm-note">In the notes: ${m.lectures.filter(id => BY[id]).map(id => `<a href="#${id}">${BY[id].num} · ${esc(BY[id].title)}</a>`).join(' · ')}</p>` : ''}</div>`).join('')}</div>`; Models.clear(); $$('.sim-item', view).forEach(el => Models.mount(el.dataset.m, el.firstChild)); }
+  function vModels() {
+    document.title = 'Live models · EcBiz Business';
+    const all = Models.all();
+    view.innerHTML = `<div class="page dg-page">${crumbs([['#business', 'Business'], ['', 'Live models']])}<header class="page-head"><h1>Live models</h1><p>${all.length} live models. Each one turns a Business formula or diagram into something you can change: pick one, move the controls and watch the numbers follow.</p></header>
+      <section class="dg-live panel" aria-label="Live model"><div class="dg-tabs" role="group" aria-label="Choose a live model">${all.map((m, i) => `<button type="button" class="chip${i ? '' : ' is-on'}" data-sim="${m.name}">${esc(m.title)}</button>`).join('')}</div><div class="dg-stage" id="dgStage"></div><p class="dg-used" id="dgUsed"></p></section></div>`;
+    const stage = $('#dgStage'), used = $('#dgUsed');
+    const show = name => {
+      Models.clear();
+      stage.innerHTML = '<div></div>';
+      Models.mount(name, stage.firstChild);
+      const m = all.find(x => x.name === name), ls = m.lectures.filter(id => BY[id]).slice(0, 4);
+      used.innerHTML = ls.length ? `<span>In the notes:</span> ${ls.map(id => `<a href="#${id}">${BY[id].num} · ${esc(BY[id].title)}</a>`).join('')}` : '';
+      $$('[data-sim]', view).forEach(b => b.classList.toggle('is-on', b.dataset.sim === name));
+    };
+    $('.dg-tabs', view).addEventListener('click', e => { const b = e.target.closest('[data-sim]'); if (b) show(b.dataset.sim); });
+    show(all[0].name);
+  }
   function vFilms() {
     document.title = 'Videos · EcBiz Business';
     view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Videos']])}<header class="page-head"><h1>Concept videos</h1><p><span id="vidCount">…</span> narrated, animated videos: <span id="vidTopicCount">…</span> topic videos and <span id="vidSyllabusCount">…</span> syllabus point videos, with narration and quick questions inside. Captions are available on the topic videos. Press play on any of them to watch it here.</p></header><div id="vidList"><p class="def-wait">Loading the videos…</p></div></div>`;
@@ -613,7 +629,7 @@
   }
   function vCards() {
     document.title = 'Flashcards · EcBiz Business';
-    cleanups.push(FreshCards.mount(view, { storeKey: 'biz.cards', kicker: 'Cambridge IGCSE Business Studies', crumbs: crumbs([['#business', 'Business'], ['', 'Flashcards']]), cards: cardList(),
+    cleanups.push(FreshCards.mount(view, { storeKey: 'biz.cards', kicker: 'Cambridge IGCSE Business', crumbs: crumbs([['#business', 'Business'], ['', 'Flashcards']]), cards: cardList(),
       decks: SECS.map(T => ({ key: 's' + T.n, label: T.title, short: 'Section ' + T.n, hue: `var(--ch${T.i})` })),
       onRecall: (c, before) => { if (before === 'new') points(1, 'Flashcard recalled', 'biz-card:' + c.id); } }));
   }

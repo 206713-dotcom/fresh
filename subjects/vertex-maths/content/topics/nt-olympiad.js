@@ -82,7 +82,7 @@ export default {
         title: 'The order of an element',
         body: [
           'The **order** of $a$ mod $n$, $\\operatorname{ord}_n(a)$, is the smallest $d \\ge 1$ with $a^d \\equiv 1$. **Key lemma**: $a^k \\equiv 1$ if and only if $d \\mid k$. (Write $k = qd + r$ with $0 \\le r < d$; then $a^r \\equiv 1$, so $r = 0$ by minimality.)',
-          'So the order divides $\\varphi(n)$, and for a prime it divides $p - 1$. To find it, test only the divisors of $p - 1$, and it is enough to check $\\tfrac{p - 1}{q}$ for each prime $q \\mid p - 1$.',
+          'So the order divides $\\varphi(n)$, and for a prime it divides $p - 1$. To find it, test only the divisors of $p - 1$; to show the order is exactly $p - 1$, it is enough to check that $a^{(p - 1)/q} \\not\\equiv 1$ for each prime $q \\mid p - 1$.',
           'The decimal of $\\tfrac1p$ repeats in blocks of length $\\operatorname{ord}_p(10)$: $\\tfrac{1}{41} = 0.\\overline{02439}$, since $10^5 - 1 = 99\\,999 = 41 \\times 2439$.'
         ],
         formula: 'a^k \\equiv 1 \\pmod n \\iff \\operatorname{ord}_n(a) \\mid k'

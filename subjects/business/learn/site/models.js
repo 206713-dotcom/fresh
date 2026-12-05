@@ -4,9 +4,9 @@
   'use strict';
   const TAU = Math.PI * 2, M = {}, kills = new Set(); let uid = 0;
   const reduce = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const C = { g: '#2f6b4f', p: '#e8875a', ink: '#132c27', ink2: '#3d5a4c', ink3: '#4f6759', gold: '#8a6800', lav: '#8a6ee6', red: '#d64545', blue: '#4f86c6', line: 'rgba(19,44,39,.14)', lime: '#cfe08a' };
+  const C = { g: '#2f7a55', p: '#b8672f', ink: '#142a23', ink2: '#3f5a50', ink3: '#4f6759', gold: '#8a6800', lav: '#6a5a9a', red: '#c2483c', blue: '#3c7298', line: 'rgba(20,42,35,.12)', lime: '#cfe2b0' };
   const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), f0 = x => Math.round(x).toLocaleString('en-GB'), f1 = x => (Math.round(x * 10) / 10).toFixed(1), f2 = x => (Math.round(x * 100) / 100).toFixed(2);
-  const money = x => (x < 0 ? '−$' : '$') + f0(Math.abs(x));
+  const money = x => (x < 0 ? '−£' : '£') + f0(Math.abs(x));
   function cv(canvas, h) { const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.max(280, canvas.clientWidth || canvas.parentElement.clientWidth || 600); canvas.style.height = h + 'px'; canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); const g = canvas.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return { g, w, h }; }
   function loop(canvas, step) {
     let on = false, raf = 0, last = 0, dead = false; const still = reduce();
@@ -28,13 +28,19 @@
   const out = (body, k, v) => { const o = body.querySelector(`[data-out="${k}"]`); if (o) o.textContent = v; };
   function plot(g, w, h, xl, yl, pad = { l: 52, r: 24, t: 22, b: 36 }) {
     const X = u => pad.l + u * (w - pad.l - pad.r), Y = v => h - pad.b - v * (h - pad.t - pad.b);
-    g.clearRect(0, 0, w, h); g.strokeStyle = C.ink2; g.lineWidth = 1.6; g.beginPath(); g.moveTo(X(0), Y(1.02)); g.lineTo(X(0), Y(0)); g.lineTo(X(1.02), Y(0)); g.stroke();
-    txt(g, yl, X(0) - 6, Y(1.05), C.ink2, 12, 'left'); txt(g, xl, X(1.02), Y(0) + 22, C.ink2, 12, 'right');
+    g.clearRect(0, 0, w, h);
+    g.save(); g.strokeStyle = 'rgba(47,122,85,.08)'; g.lineWidth = 1; g.beginPath();
+    for (let i = 1; i < 5; i++) { g.moveTo(X(i / 5), Y(0)); g.lineTo(X(i / 5), Y(1)); g.moveTo(X(0), Y(i / 5)); g.lineTo(X(1), Y(i / 5)); }
+    g.stroke(); g.strokeStyle = C.ink2; g.fillStyle = C.ink2; g.lineWidth = 1.6; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.beginPath(); g.moveTo(X(0), Y(1.03)); g.lineTo(X(0), Y(0)); g.lineTo(X(1.03), Y(0)); g.stroke();
+    g.beginPath(); g.moveTo(X(0), Y(1.03) - 7); g.lineTo(X(0) - 4, Y(1.03) + 1); g.lineTo(X(0) + 4, Y(1.03) + 1); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(X(1.03) + 7, Y(0)); g.lineTo(X(1.03) - 1, Y(0) - 4); g.lineTo(X(1.03) - 1, Y(0) + 4); g.closePath(); g.fill(); g.restore();
+    txt(g, yl, X(0) + 10, Y(1.04), C.ink2, 12, 'left', 600); txt(g, xl, X(1.03), Y(0) + 22, C.ink2, 12, 'right', 600);
     return { X, Y };
   }
   function txt(g, s, x, y, col = C.ink, px = 13, al = 'left', w = 500) { g.fillStyle = col; g.font = `${w} ${px}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y); }
-  function ln(g, P, x1, y1, x2, y2, col, w = 3, dash) { g.save(); g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; if (dash) g.setLineDash(dash); g.beginPath(); g.moveTo(P.X(x1), P.Y(y1)); g.lineTo(P.X(x2), P.Y(y2)); g.stroke(); g.restore(); }
-  function dot(g, P, x, y, col = C.gold, r = 5) { g.fillStyle = col; g.beginPath(); g.arc(P.X(x), P.Y(y), r, 0, TAU); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke(); }
+  function ln(g, P, x1, y1, x2, y2, col, w = 3, dash) { g.save(); g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; if (dash) g.setLineDash(dash); g.beginPath(); g.moveTo(P.X(x1), P.Y(y1)); g.lineTo(P.X(x2), P.Y(y2)); g.stroke(); g.restore(); }
+  function dot(g, P, x, y, col = C.gold, r = 5) { const px = P.X(x), py = P.Y(y); g.save(); g.globalAlpha = 0.16; g.fillStyle = col; g.beginPath(); g.arc(px, py, r * 2.3, 0, TAU); g.fill(); g.restore(); g.fillStyle = '#fff'; g.beginPath(); g.arc(px, py, r + 2, 0, TAU); g.fill(); g.fillStyle = col; g.beginPath(); g.arc(px, py, r, 0, TAU); g.fill(); }
   function bar(g, x, y0, y1, w, col, a = 1, r = 6) { const top = Math.min(y0, y1), hh = Math.abs(y1 - y0); g.save(); g.globalAlpha = a; g.fillStyle = col; g.beginPath(); g.roundRect ? g.roundRect(x - w / 2, top, w, Math.max(1, hh), r) : g.rect(x - w / 2, top, w, hh); g.fill(); g.restore(); }
   const ease = (o, k, target, dt) => { o[k] += (target - o[k]) * cl(dt * 7); return o[k]; };
 
@@ -44,12 +50,12 @@
     const S = { price: 250, mat: 100 };
     body.innerHTML = `<div class="fig-split"><canvas></canvas><div class="ctl">${slider('Selling price', 50, 400, 5, 250, 'price')}${slider('Bought-in materials', 10, 300, 5, 100, 'mat')}<div class="read"></div></div></div>`;
     const c = body.querySelector('canvas'), { g, w, h } = cv(c, 300), read = body.querySelector('.read'), sh = { p: 250, m: 100 };
-    function ui() { out(body, 'price', '$' + S.price); out(body, 'mat', '$' + S.mat); const av = S.price - S.mat;
-      read.innerHTML = `<span>Added value per item</span><span class="big">${money(av)}</span><span class="eqn">$${S.price} − $${S.mat} = ${money(av)}</span><span>${av <= 0 ? 'The product sells for no more than its inputs cost: no value is being added.' : `That is ${Math.round(av / S.price * 100)}% of the selling price. Branding, quality, packaging or convenience can raise the price customers will pay.`}</span>`; }
+    function ui() { out(body, 'price', '£' + S.price); out(body, 'mat', '£' + S.mat); const av = S.price - S.mat;
+      read.innerHTML = `<span>Added value per item</span><span class="big">${money(av)}</span><span class="eqn">£${S.price} − £${S.mat} = ${money(av)}</span><span>${av <= 0 ? 'The product sells for no more than its inputs cost: no value is being added.' : `That is ${Math.round(av / S.price * 100)}% of the selling price. Branding, quality, packaging or convenience can raise the price customers will pay.`}</span>`; }
     const L = loop(c, dt => { const p = ease(sh, 'p', S.price, dt), m = ease(sh, 'm', S.mat, dt); g.clearRect(0, 0, w, h); const base = h - 34, top = 22, k = (base - top) / 400, bx = w * 0.32, bw = Math.min(120, w * 0.22);
-      txt(g, 'Bought-in materials', bx, base + 18, C.ink2, 12, 'center'); bar(g, bx, base, base - m * k, bw, C.p, 0.9); txt(g, '$' + Math.round(m), bx, base - m * k - 12, C.p, 14, 'center', 700);
-      const x2 = Math.min(w * 0.68, w - bw / 2 - 86); txt(g, 'Selling price', x2, base + 18, C.ink2, 12, 'center'); bar(g, x2, base, base - Math.min(p, m) * k, bw, C.p, 0.35, 0); if (p > m) { bar(g, x2, base - m * k, base - p * k, bw, C.g, 0.9, 0); txt(g, 'Added value', x2 + bw / 2 + 8, base - (m + p) / 2 * k, C.g, 13, 'left', 700); txt(g, '$' + Math.round(p - m), x2, base - (m + p) / 2 * k, '#fff', 15, 'center', 700); }
-      txt(g, '$' + Math.round(p), x2, base - p * k - 12, C.ink, 14, 'center', 700); g.strokeStyle = C.ink3; g.setLineDash([3, 4]); g.beginPath(); g.moveTo(bx + bw / 2, base - m * k); g.lineTo(x2 - bw / 2, base - m * k); g.stroke(); g.setLineDash([]); });
+      txt(g, 'Bought-in materials', bx, base + 18, C.ink2, 12, 'center'); bar(g, bx, base, base - m * k, bw, C.p, 0.9); txt(g, '£' + Math.round(m), bx, base - m * k - 12, C.p, 14, 'center', 700);
+      const x2 = Math.min(w * 0.68, w - bw / 2 - 86); txt(g, 'Selling price', x2, base + 18, C.ink2, 12, 'center'); bar(g, x2, base, base - Math.min(p, m) * k, bw, C.p, 0.35, 0); if (p > m) { bar(g, x2, base - m * k, base - p * k, bw, C.g, 0.9, 0); txt(g, 'Added value', x2 + bw / 2 + 8, base - (m + p) / 2 * k, C.g, 13, 'left', 700); txt(g, '£' + Math.round(p - m), x2, base - (m + p) / 2 * k, '#fff', 15, 'center', 700); }
+      txt(g, '£' + Math.round(p), x2, base - p * k - 12, C.ink, 14, 'center', 700); g.strokeStyle = C.ink3; g.setLineDash([3, 4]); g.beginPath(); g.moveTo(bx + bw / 2, base - m * k); g.lineTo(x2 - bw / 2, base - m * k); g.stroke(); g.setLineDash([]); });
     wire(body, S, ui, L); ui();
   };
 
@@ -60,9 +66,9 @@
     body.innerHTML = `<div class="fig-split"><canvas></canvas><div class="ctl">${slider('Price per unit', 10, 40, 1, 20, 'price')}${slider('Variable cost per unit', 2, 30, 1, 8, 'vc')}${slider('Fixed costs', 1000, 12000, 500, 6000, 'fc')}${slider('Expected sales (units)', 0, 1500, 50, 800, 'q')}<div class="read"></div></div></div>`;
     const c = body.querySelector('canvas'), { g, w, h } = cv(c, 340), read = body.querySelector('.read'), sh = { p: 20, v: 8, f: 6000 };
     const QMAX = 1500, MMAX = 40000;
-    function ui() { out(body, 'price', '$' + S.price); out(body, 'vc', '$' + S.vc); out(body, 'fc', money(S.fc)); out(body, 'q', f0(S.q)); const cu = S.price - S.vc, be = cu > 0 ? S.fc / cu : Infinity, pr = S.price * S.q - (S.fc + S.vc * S.q);
-      read.innerHTML = cu <= 0 ? '<span>Break-even output</span><span class="big">Never</span><span>The price does not cover the variable cost of each unit, so every extra sale makes the loss bigger.</span>' : `<span>Break-even output</span><span class="big">${f0(Math.ceil(be))} units</span><span class="eqn">${money(S.fc)} ÷ ($${S.price} − $${S.vc}) = ${f0(Math.ceil(be))}</span><span><b>Contribution per unit:</b> $${cu}</span><span><b>Margin of safety:</b> ${S.q >= be ? f0(S.q - Math.ceil(be)) + ' units' : 'none: expected sales are below break-even'}</span><span><b>${pr >= 0 ? 'Profit' : 'Loss'} at ${f0(S.q)} units:</b> ${money(Math.abs(pr))}</span>`; }
-    const L = loop(c, dt => { const p = ease(sh, 'p', S.price, dt), v = ease(sh, 'v', S.vc, dt), f = ease(sh, 'f', S.fc, dt), P = plot(g, w, h, 'Output (units)', '$'), y = m => m / MMAX, x = q => q / QMAX;
+    function ui() { out(body, 'price', '£' + S.price); out(body, 'vc', '£' + S.vc); out(body, 'fc', money(S.fc)); out(body, 'q', f0(S.q)); const cu = S.price - S.vc, be = cu > 0 ? S.fc / cu : Infinity, pr = S.price * S.q - (S.fc + S.vc * S.q);
+      read.innerHTML = cu <= 0 ? '<span>Break-even output</span><span class="big">Never</span><span>The price does not cover the variable cost of each unit, so every extra sale makes the loss bigger.</span>' : `<span>Break-even output</span><span class="big">${f0(Math.ceil(be))} units</span><span class="eqn">${money(S.fc)} ÷ (£${S.price} − £${S.vc}) = ${f0(Math.ceil(be))}</span><span><b>Contribution per unit:</b> £${cu}</span><span><b>Margin of safety:</b> ${S.q >= be ? f0(S.q - Math.ceil(be)) + ' units' : 'none: expected sales are below break-even'}</span><span><b>${pr >= 0 ? 'Profit' : 'Loss'} at ${f0(S.q)} units:</b> ${money(Math.abs(pr))}</span>`; }
+    const L = loop(c, dt => { const p = ease(sh, 'p', S.price, dt), v = ease(sh, 'v', S.vc, dt), f = ease(sh, 'f', S.fc, dt), P = plot(g, w, h, 'Output (units)', '£'), y = m => m / MMAX, x = q => q / QMAX;
       [10000, 20000, 30000, 40000].forEach(m => txt(g, (m / 1000) + 'k', P.X(0) - 8, P.Y(y(m)), C.ink3, 11, 'right'));
       ln(g, P, 0, y(f), 1, y(f), C.ink3, 2, [6, 5]); txt(g, 'Fixed costs', P.X(1), P.Y(y(f)) + 12, C.ink3, 12, 'right', 600);
       const tcEnd = Math.min(1, (MMAX - f) / v / QMAX), trEnd = Math.min(1, MMAX / p / QMAX);
@@ -83,7 +89,7 @@
     const c = body.querySelector('canvas'), { g, w, h } = cv(c, 320), read = body.querySelector('.read'), sh = { q: 30 };
     const ac = u => 0.18 + 0.65 * Math.pow(u - 0.6, 2) / 0.36 * (u < 0.6 ? 1 : 0.9);
     function ui() { const u = S.q / 100; out(body, 'q', u < 0.15 ? 'small' : u < 0.45 ? 'growing' : u < 0.7 ? 'large' : 'very large'); const zone = u < 0.55 ? 0 : u < 0.65 ? 1 : 2;
-      read.innerHTML = `<span>Average cost per unit</span><span class="big">$${f2(ac(u) * 20)}</span><span><b>${zone === 0 ? 'Economies of scale' : zone === 1 ? 'Lowest average cost' : 'Diseconomies of scale'}</b></span>${zone === 0 ? `<span style="font-size:13.5px">${ECON.map(e => '• ' + e).join('<br>')}</span>` : zone === 2 ? `<span style="font-size:13.5px">${DIS.map(e => '• ' + e).join('<br>')}</span>` : '<span>Growing further would start to raise average cost again.</span>'}`; }
+      read.innerHTML = `<span>Average cost per unit</span><span class="big">£${f2(ac(u) * 20)}</span><span><b>${zone === 0 ? 'Economies of scale' : zone === 1 ? 'Lowest average cost' : 'Diseconomies of scale'}</b></span>${zone === 0 ? `<span style="font-size:13.5px">${ECON.map(e => '• ' + e).join('<br>')}</span>` : zone === 2 ? `<span style="font-size:13.5px">${DIS.map(e => '• ' + e).join('<br>')}</span>` : '<span>Growing further would start to raise average cost again.</span>'}`; }
     const L = loop(c, dt => { const u = ease(sh, 'q', S.q, dt) / 100, P = plot(g, w, h, 'Scale of production', 'Average cost');
       g.save(); g.globalAlpha = 0.08; g.fillStyle = C.g; g.fillRect(P.X(0), P.Y(1), P.X(0.6) - P.X(0), P.Y(0) - P.Y(1)); g.fillStyle = C.red; g.fillRect(P.X(0.6), P.Y(1), P.X(1) - P.X(0.6), P.Y(0) - P.Y(1)); g.restore();
       txt(g, 'Economies of scale', P.X(0.3), P.Y(0.95), C.g, 12.5, 'center', 700); txt(g, 'Diseconomies', P.X(0.8), P.Y(0.95), C.red, 12.5, 'center', 700);
@@ -96,14 +102,14 @@
   M.cashFlow = function (root) {
     const body = frame(root, 'Cash-flow forecast', 'Closing balance = opening balance + cash in − cash out, and each month’s closing balance is the next month’s opening balance. Giving customers credit delays the cash in.');
     const S = { open: 2000, sales: 6000, credit: 50, costs: 5200, kit: 1 };
-    body.innerHTML = `<div class="fig-split"><canvas></canvas><div class="ctl">${slider('Opening balance', 0, 6000, 250, 2000, 'open')}${slider('Sales each month', 2000, 10000, 250, 6000, 'sales')}${slider('Sales paid a month later', 0, 100, 10, 50, 'credit')}${slider('Cash out each month', 2000, 9000, 100, 5200, 'costs')}${seg([[1, 'Buy a $4,000 machine in month 2'], [0, 'No machine']], 1, 'kit')}<div class="read"></div></div></div>`;
+    body.innerHTML = `<div class="fig-split"><canvas></canvas><div class="ctl">${slider('Opening balance', 0, 6000, 250, 2000, 'open')}${slider('Sales each month', 2000, 10000, 250, 6000, 'sales')}${slider('Sales paid a month later', 0, 100, 10, 50, 'credit')}${slider('Cash out each month', 2000, 9000, 100, 5200, 'costs')}${seg([[1, 'Buy a £4,000 machine in month 2'], [0, 'No machine']], 1, 'kit')}<div class="read"></div></div></div>`;
     const c = body.querySelector('canvas'), { g, w, h } = cv(c, 340), read = body.querySelector('.read'), sh = [0, 0, 0, 0, 0, 0];
     const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
     const rows = () => { let bal = S.open; return MON.map((m, i) => { const cin = S.sales * (1 - S.credit / 100) + (i ? S.sales * S.credit / 100 : 0), cout = S.costs + (S.kit && i === 1 ? 4000 : 0), o = bal; bal = o + cin - cout; return { m, o, cin, cout, net: cin - cout, close: bal }; }); };
     function ui() { out(body, 'open', money(S.open)); out(body, 'sales', money(S.sales)); out(body, 'credit', S.credit + '%'); out(body, 'costs', money(S.costs)); const R = rows(), low = R.reduce((a, r) => r.close < a.close ? r : a, R[0]);
       read.innerHTML = `<span>Lowest closing balance</span><span class="big" style="color:${low.close < 0 ? C.red : 'inherit'}">${money(low.close)}</span><span>${low.close < 0 ? `In <b>${low.m}</b> the business would need an <b>overdraft</b> of ${money(-low.close)}. It could chase customers to pay sooner, delay paying suppliers or lease the machine instead.` : 'The balance stays positive all six months.'}</span><span><b>June closing balance:</b> ${money(R[5].close)}</span>`; }
     const L = loop(c, dt => { const R = rows(); g.clearRect(0, 0, w, h); const pad = { l: 56, r: 14, t: 20, b: 34 }, lo = -10000, hi = 12000, Y = v => pad.t + (hi - v) / (hi - lo) * (h - pad.t - pad.b), cw = (w - pad.l - pad.r) / 6;
-      [-10000, -5000, 0, 5000, 10000].forEach(v => { g.strokeStyle = v ? C.line : C.ink2; g.lineWidth = v ? 1 : 1.6; g.beginPath(); g.moveTo(pad.l, Y(v)); g.lineTo(w - pad.r, Y(v)); g.stroke(); txt(g, (v < 0 ? '−' : '') + '$' + Math.abs(v / 1000) + 'k', pad.l - 8, Y(v), C.ink3, 11, 'right'); });
+      [-10000, -5000, 0, 5000, 10000].forEach(v => { g.strokeStyle = v ? C.line : C.ink2; g.lineWidth = v ? 1 : 1.6; g.beginPath(); g.moveTo(pad.l, Y(v)); g.lineTo(w - pad.r, Y(v)); g.stroke(); txt(g, (v < 0 ? '−' : '') + '£' + Math.abs(v / 1000) + 'k', pad.l - 8, Y(v), C.ink3, 11, 'right'); });
       const small = w < 480;
       R.forEach((r, i) => { sh[i] += (r.close - sh[i]) * cl(dt * 7); const x = pad.l + cw * (i + 0.5), v = cl(sh[i], lo, hi); bar(g, x, Y(0), Y(v), cw * 0.5, v < 0 ? C.red : C.g, 0.9, 5); txt(g, r.m, x, h - 16, C.ink2, 12, 'center', 600);
         /* On a phone the six balances are wider than their column: stagger alternate labels. */

@@ -29,7 +29,7 @@
     if (!d) return KT + `<p class="pempty">Full notes for this topic are being written. Until then, the lesson tab has the idea, the derivation and the hidden assumptions${WL.tutor ? ', and Einstein, the AI tutor, can explain any part in your own words' : ''}.</p>`;
     const mode = noteMode(id), D = deepAll();
     const deepOut = (i) => { const c = D[id + ':' + i]; return c ? `<div class="ndeep" id="nd-${i}"><div class="ndeep-body">${WL.tutor && WL.tutor.md ? WL.tutor.md(c.t) : esc(c.t)}</div><p class="ndeep-foot">Written by Einstein for this section. It can be wrong: check it against the notes. <button type="button" class="linkbtn" data-ndeep-del="${i}">Remove</button></p></div>` : `<div class="ndeep" id="nd-${i}" hidden></div>`; };
-    const sec = (x, i) => `<section class="nsec" id="ns-${i + 1}"><h3><span class="nnum" aria-hidden="true">${i + 1}</span>${pr(x.h)}</h3>${(x.p || []).map((q) => `<p>${pr(q)}</p>`).join('')}${WL.geo ? WL.geo.fig(id + ':s' + i) : ''}${x.eq ? `<div class="tex">\\[${esc(x.eq)}\\]</div>` : ''}${(x.after || []).map((q) => `<p>${pr(q)}</p>`).join('')}${x.list ? `<ul>${x.list.map((q) => `<li>${pr(q)}</li>`).join('')}</ul>` : ''}${x.box ? `<p class="nbox"><span class="nbox-k">Remember</span>${pr(x.box)}</p>` : ''}${x.warn ? `<p class="nbox nwarn"><span class="nbox-k">Watch out</span>${pr(x.warn)}</p>` : ''}
+    const sec = (x, i) => `<section class="nsec${x.beyond ? ' nbeyond-s' : ''}" id="ns-${i + 1}"${x.cam ? ' data-cam="1"' : ''}><h3><span class="nnum" aria-hidden="true">${i + 1}</span>${pr(x.h)}${x.beyond ? `<span class="nbeyond">${esc(x.beyond)}</span>` : ''}</h3>${(x.p || []).map((q) => `<p>${pr(q)}</p>`).join('')}${WL.geo ? WL.geo.fig(id + ':s' + i) : ''}${x.eq ? `<div class="tex">\\[${esc(x.eq)}\\]</div>` : ''}${(x.after || []).map((q) => `<p>${pr(q)}</p>`).join('')}${x.list ? `<ul>${x.list.map((q) => `<li>${pr(q)}</li>`).join('')}</ul>` : ''}${x.box ? `<p class="nbox"><span class="nbox-k">Remember</span>${pr(x.box)}</p>` : ''}${x.warn ? `<p class="nbox nwarn"><span class="nbox-k">Watch out</span>${pr(x.warn)}</p>` : ''}
       ${WL.ai ? `<button type="button" class="ndeep-b" data-ndeep="${i}" aria-controls="nd-${i}"${D[id + ':' + i] ? ' hidden' : ''}><span class="emark" aria-hidden="true">E</span>Go deeper with Einstein</button>${deepOut(i)}` : ''}</section>`;
     const S = d.sec || [];
     const toc = [...S.map((x, i) => [`ns-${i + 1}`, `${i + 1}. ${pr(x.h)}`]), d.eqs ? ['ns-eq', 'Equations'] : null, d.how ? ['ns-how', 'Method'] : null, d.sum ? ['ns-recall', 'Recall'] : null].filter(Boolean);
@@ -142,7 +142,7 @@
     genOf(id).forEach((g) => out.push({ key: g.key, src: 'g', q: g.q, pts: g.pts, marks: g.pts.length, a: g.a || '' }));
     return out;
   }
-  const MPM = (id) => { const sh = (stageOf(id).short || '') + ' ' + (stageOf(id).name || ''); return /KS3/i.test(sh) ? 1 : /GCSE|IGCSE|Foundation/i.test(sh) ? 1.05 : /A.?level|Further|AS\b/i.test(sh) ? 1.3 : 1.8; };
+  const MPM = (id) => { const sh = (stageOf(id).short || '') + ' ' + (stageOf(id).name || ''); return /KS3/i.test(sh) ? 1 : /GCSE|IGCSE|Foundation/i.test(sh) ? 1 : /A.?level|Further|AS\b/i.test(sh) ? 1.2 : 1.8; };   // Cambridge: 0625 Paper 4 is 80 marks in 75 min; 9702 Paper 4 is 100 marks in 2 h
   const CW = /^(Calculate|Find|Show that|Show|Explain|Estimate|Determine|Describe|Derive|Sketch|Compare|Suggest|State|Prove|Deduce|Evaluate|Use|Predict|Discuss)\b/i;
   const cmdWord = (it) => { const m = String(it.q).replace(/^\(?[a-z]\)\s*/i, '').match(CW); if (m) return m[1][0].toUpperCase() + m[1].slice(1).toLowerCase(); return /\d/.test(it.a) ? 'Calculate' : 'Explain'; };
   const xScore = (it, ticks) => { const t = (ticks || []).filter(Boolean).length; return it.marks === it.pts.length ? t : Math.round((it.marks * t) / it.pts.length); };
@@ -187,14 +187,15 @@
   function practiceHTML(id, n) {
     const P = (NOTES[id] || {}).probs || [], X = extras(id), A = pAns(id);
     const core = P.map((q, i) => [i, q]).filter(([, q]) => !isExamQ(q)), ex = examItems(id), M = ex.reduce((a, x) => a + x.marks, 0);
-    let mode = 'core'; try { mode = localStorage.getItem('wl-pm') === 'exam' ? 'exam' : 'core'; } catch (e) {}
-    if (!core.length && !X.length) mode = 'exam';
+    const NX = WL.xq ? WL.xq.count(id) : 0;   /* Cambridge exam-style questions (js/tw-xq.js) */
+    let mode = 'core'; try { const m = localStorage.getItem('wl-pm'); mode = m === 'exam' ? 'exam' : m === 'xq' && NX ? 'xq' : 'core'; } catch (e) {}
+    if (!core.length && !X.length) mode = NX ? 'xq' : 'exam';
     let h = '<div class="practice">' + (WL.mistakes ? WL.mistakes.topicLine(id) : '');
     if (P.length || X.length) {
       const nCore = core.length + X.length, nW = X.length + core.filter(([, q]) => WL.grade.kind(q) === 'written').length;
       h += `<div class="pmode" role="tablist" aria-label="Kind of practice">
           <button type="button" role="tab" data-pm="core" aria-selected="${mode === 'core'}"><b>Topic questions</b><small>${nCore}</small></button>
-          <button type="button" role="tab" data-pm="exam" aria-selected="${mode === 'exam'}"><b>Exam paper</b><small>${ex.length} questions · ${M} marks</small></button></div>
+          <button type="button" role="tab" data-pm="exam" aria-selected="${mode === 'exam'}"><b>Exam paper</b><small>${ex.length} questions · ${M} marks</small></button>${NX ? `<button type="button" role="tab" data-pm="xq" aria-selected="${mode === 'xq'}"><b>Past-paper style</b><small>${NX} Cambridge-style questions</small></button>` : ''}</div>
         <div class="ppanel" data-pp="core"${mode === 'core' ? '' : ' hidden'}>
         <div class="qz-bar"><div class="qz-chips" role="group" aria-label="Difficulty"></div><p class="pscore" id="pscore">${scoreLine(id)}</p></div>
         <nav class="qz-nav" aria-label="Questions"></nav>`;
@@ -208,9 +209,11 @@
       const QC = WL.qgen ? WL.qgen.count(id) : { plain: 0, exam: 0 };
       if (QC.plain) h += `<section class="endless" data-endless><div class="endless-h"><div><h3 class="plevel">Endless practice</h3><p class="sec-sub">${QC.plain} kinds of question with new numbers every time, each with its worked solution.</p></div><button type="button" class="btn" data-endless-new>New question</button></div><div class="endless-q" id="endless-q"></div><p class="endless-tally" id="endless-tally">${tallyLine(A.endless)}</p></section>`;
       h += `${moreHTML(id)}${quizHTML(n.quiz)}</div>
-        <div class="ppanel" data-pp="exam"${mode === 'exam' ? '' : ' hidden'}>${examHTML(id, n)}</div>`;
-    } else h += '<p class="pempty">A problem set for this topic is being written.</p>' + quizHTML(n.quiz);
+        <div class="ppanel" data-pp="exam"${mode === 'exam' ? '' : ' hidden'}>${examHTML(id, n)}</div>${NX ? `<div class="ppanel" data-pp="xq"${mode === 'xq' ? '' : ' hidden'}><div class="xq-host" data-xq="${id}"></div></div>` : ''}`;
+    } else if (NX) h += `<div class="xq-host" data-xq="${id}"></div>` + quizHTML(n.quiz);
+    else h += '<p class="pempty">A problem set for this topic is being written.</p>' + quizHTML(n.quiz);
     h += '</div>';
+    if (NX) setTimeout(() => WL.xq.mountAll(document), 0);
     return h;
   }
   const tallyLine = (e) => (e && e.n ? `Endless practice so far: ${e.ok} right out of ${e.n}.` : '');
@@ -463,7 +466,7 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
       return false;
     }
     const pm = t.closest('[data-pm]');
-    if (pm) { const k = pm.dataset.pm; try { localStorage.setItem('wl-pm', k); } catch (er) {} $$('[data-pm]', view).forEach((b) => b.setAttribute('aria-selected', b === pm)); $$('[data-pp]', view).forEach((p) => { p.hidden = p.dataset.pp !== k; if (!p.hidden) typeset(p); }); return true; }
+    if (pm) { const k = pm.dataset.pm; try { localStorage.setItem('wl-pm', k); } catch (er) {} $$('[data-pm]', view).forEach((b) => b.setAttribute('aria-selected', b === pm)); $$('[data-pp]', view).forEach((p) => { p.hidden = p.dataset.pp !== k; if (!p.hidden) typeset(p); }); if (k === 'xq' && WL.xq) WL.xq.mountAll(view); return true; }
     const cf = t.closest('button[data-conf]');
     if (cf) { const c = cf.closest('.pcq'), on = cf.getAttribute('aria-pressed') !== 'true'; $$('[data-conf]', c).forEach((b) => b.setAttribute('aria-pressed', b === cf && on)); if (on) c.dataset.cf = cf.dataset.conf; else delete c.dataset.cf; return true; }
     const xc = t.closest('.exq2'), xs = t.closest('[data-xstart]');
@@ -698,7 +701,7 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
         <canvas id="hero-galaxy" role="img" aria-label="A twistor: circles of light on nested tori, each linked once with every other"></canvas>
         <div class="hh-in">
           <div class="hh-copy">
-            <p class="hh-kicker">Physics, from Key Stage 3 to A-Level</p>
+            <p class="hh-kicker">Physics, from Key Stage 3 to Cambridge AS &amp; A Level</p>
             <h1>Physics, untangled.</h1>
             <p class="hh-line">Every idea visualised, every equation derived, and a “why?” waiting on every step.</p>
             <div class="cta"><a class="btn primary" href="#physics">${any ? 'Continue' : 'Start'} physics</a><a class="btn ghost" href="#spot" data-jump="spot">Just show me something</a></div>
@@ -723,9 +726,9 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
         <ol class="pathline">${WL.stages.map((st) => stop('physics', st)).join('')}</ol>
       </section>
       <section class="block paths revise">
-        <div class="section-h second"><h2>Revise for GCSE and A-level</h2><a href="#practicals">All required practicals</a></div>
+        <div class="section-h second"><h2>Revise for IGCSE and AS &amp; A Level</h2><a href="#practicals">All practicals</a></div>
         <div class="revband">
-          <a class="revcard" href="#practicals"><canvas class="revcv" data-revstill="g6" aria-hidden="true"></canvas><span class="olyband-k">Required practicals · AQA</span><b>Run every required practical yourself</b><span>${WL.labs ? WL.labs.list.length : 22} experiments on a virtual bench: read the scales, record, plot, get your value. Then exam questions on it and a write-up${WL.ai ? ', marked by Einstein' : ' with a mark scheme'}.</span></a>
+          <a class="revcard" href="#practicals"><canvas class="revcv" data-revstill="g6" aria-hidden="true"></canvas><span class="olyband-k">Practicals · Cambridge Papers 5, 6 and 3</span><b>Run every practical yourself</b><span>${WL.labs ? WL.labs.list.length : 22} experiments on a virtual bench: read the scales, record, plot, get your value. Then exam questions on it and a write-up${WL.ai ? ', marked by Einstein' : ' with a mark scheme'}.</span></a>
           <a class="revcard" href="#test"><svg class="revcv" viewBox="0 0 380 220" aria-hidden="true"><rect x="0" y="0" width="380" height="220" rx="10" fill="#07101f"/><circle cx="300" cy="78" r="44" fill="none" stroke="rgba(124,200,255,0.18)" stroke-width="7"/><path d="M300 34 A44 44 0 1 1 258.2 91.6" fill="none" stroke="#ffc56b" stroke-width="7" stroke-linecap="round"/><text x="300" y="86" text-anchor="middle" fill="#e8eef8" font-family="Jost, sans-serif" font-size="24">38:12</text>${[0, 1, 2, 3, 4].map((k) => `<rect x="${30}" y="${36 + k * 34}" width="${160 - k * 14}" height="10" rx="5" fill="rgba(124,200,255,${0.5 - k * 0.07})"/><rect x="${30}" y="${50 + k * 34}" width="${110 - k * 9}" height="6" rx="3" fill="rgba(201,210,226,0.18)"/>`).join('')}</svg><span class="olyband-k">Timed tests</span><b>Build a test from the topics you know</b><span>Choose topics, how many questions and how long. No hints until the end; then every answer is marked and your weak topics come back to review sooner.</span></a>
         </div>
       </section>
@@ -836,7 +839,7 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
         <span class="hb-n">${k.d ? `<b>${k.d}</b> of ${k.all} understood` : `<b>${k.all}</b> topics`}</span></a></li>`;
     }).join('');
     const lede = trId === 'physics'
-      ? `${word} stages, from the first lessons at school to A-Level. Start at the one that matches where you are: every topic shows what it builds on, so you can always step back.`
+      ? `${word} stages, from the first lessons at school to Cambridge AS & A Level. Start at the one that matches where you are: every topic shows what it builds on, so you can always step back.`
       : `${word} stages of the mathematics physics is written in, from rearranging a formula to the methods of a fourth-year course. Start where you are; each physics topic links to the maths it needs.`;
     view.innerHTML = `
       <section class="hub">
@@ -869,6 +872,9 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
     typeset(path);
     document.title = `${tr.name} · Twistor`;
   }
+  /* Cambridge edition: the numbered syllabus topic a lesson belongs to (IGCSE 0625, AS & A Level 9702) */
+  const camUnit = (id) => { const C = WL.cam, n = nodes[id]; if (!C || !n || !C.units[n.stage]) return null; return C.units[n.stage].find((u) => u.ids.includes(id)) || null; };
+  const camUnitName = (id) => { const u = camUnit(id); return u ? `${u.n} ${u.name}` : ''; };
   function renderTrack(trId, sid) {
     const tr = TR[trId]; setNav(trId); loadLS();
     {   // a bare track link returns to the stage last opened, or to the overview for someone who has not started
@@ -879,7 +885,8 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
     const nx = nextUp(trId), st = tr.stages.find((x) => x.id === sid) || tr.stages.find((x) => x.id === nodes[nx].stage) || tr.stages[0], si = tr.stages.indexOf(st);
     const ids = tr.order.filter((id) => nodes[id].stage === st.id), k = stageStats(trId, st.id), prevS = tr.stages[si - 1], nextS = tr.stages[si + 1];
     const tabs = `<a class="st-all" href="#${trId}-stages"><b>All stages</b><small>${doneIn(tr.order)}/${tr.order.length}</small></a>` + tr.stages.map((x) => { const q = stageStats(trId, x.id); return `<a href="#${tr.stageHash}${x.id}" style="--hue:${x.hue}"${x.id === st.id ? ' aria-current="page"' : ''}><b>${esc(x.short)}</b><small>${q.d}/${q.all}</small></a>`; }).join('');
-    const groups = []; ids.forEach((id) => { const s = nodes[id].strand; let g = groups.find((x) => x.s === s); if (!g) groups.push((g = { s, ids: [] })); g.ids.push(id); });
+    const CU = WL.cam && WL.cam.units[st.id];
+    const groups = []; ids.forEach((id) => { const u = CU && camUnit(id), s = u ? u.key : nodes[id].strand; let g = groups.find((x) => x.s === s); if (!g) groups.push((g = { s, ids: [], u })); g.ids.push(id); });
     const okey = trId + ':' + st.id, saved = (store.get('wl-open', {}) || {})[okey];
     const nxHere = ids.find((id) => !done.has(id));
     const openG = (g) => (saved ? saved.includes(g.s) : nxHere ? g.ids.includes(nxHere) : false);
@@ -889,15 +896,16 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
       const bits = ['<span class="tk">Lecture</span>', n.anim && !n.stub ? '<span>Live sim</span>' : '', NOTES[id] ? '<span>Notes</span>' : '', np ? `<span${sc.tried ? ' class="tp"' : ''}>${sc.tried ? `Practice ${sc.ok}/${np}` : `${np} problems`}</span>` : ''].filter(Boolean).join('');
       return `<li class="trow${u ? ' done' : ''}${id === nxHere ? ' next' : ''}">
         <label class="ucheck"><input type="checkbox" data-u="${id}"${u ? ' checked' : ''}><span class="ubox" aria-hidden="true"></span><span class="sr">Understood: ${esc(n.title)}</span></label>
-        <a class="tlink" href="#t-${id}"><span class="tt">${esc(n.title)}</span><span class="ts">${pr(n.summary)}</span></a>
+        <a class="tlink" href="#t-${id}"><span class="tt">${esc(n.title)}${WL.cam && WL.cam.ref[id] ? ` <small class="camref-s">${esc(WL.cam.ref[id].split(' · ')[1] || '')}</small>` : ''}</span><span class="ts">${pr(n.summary)}</span></a>
         <span class="tmeta">${id === nxHere ? '<em class="tnext">Next up</em>' : ''}${isDue(id) ? '<em class="tdue">Review due</em>' : ''}${bits}</span>
       </li>`;
     };
     const gsum = (gids) => { const d = doneIn(gids), N = gids.length; return d === N ? 'All understood' : d ? `${N - d} to go` : `${N} topic${N > 1 ? 's' : ''}`; };
     const grp = (g) => {
-      const sd = tr.strands.find((s) => s.id === g.s) || { name: g.s, colour: '#888' }, d = doneIn(g.ids), N = g.ids.length;
-      return `<details class="sgroup${d === N ? ' full' : ''}" data-s="${g.s}" style="--lane:${sd.colour}"${openG(g) ? ' open' : ''}>
-        <summary><span class="sg-ic">${sicon(g.s)}</span><span class="sg-name"><b>${esc(sd.name)}</b><small class="sg-sub">${gsum(g.ids)}</small></span>
+      const sk = g.u ? g.u.strand : g.s, sd = tr.strands.find((s) => s.id === sk) || { name: g.s, colour: '#888' }, d = doneIn(g.ids), N = g.ids.length;
+      const lvl = g.u && g.u.level && (g === groups.find((x) => x.u && x.u.level === g.u.level)) ? `<h3 class="camlvl">${g.u.level === 'AS' ? 'AS Level · topics 1–11' : 'A Level · topics 12–25'}</h3>` : '';
+      return `${lvl}<details class="sgroup${d === N ? ' full' : ''}" data-s="${g.s}" style="--lane:${sd.colour}"${openG(g) ? ' open' : ''}>
+        <summary><span class="sg-ic">${g.u ? `<b class="camn">${esc(g.u.n)}</b>` : sicon(g.s)}</span><span class="sg-name"><b>${esc(g.u ? g.u.name : sd.name)}</b><small class="sg-sub">${gsum(g.ids)}</small></span>
           <span class="sg-dots" aria-hidden="true">${g.ids.map((id) => `<i${done.has(id) ? ' class="on"' : ''}></i>`).join('')}</span>
           <span class="sg-n"><b>${d}</b>/${N}</span><span class="sg-chev" aria-hidden="true"></span></summary>
         <ol class="trows">${g.ids.map(row).join('')}</ol></details>`;
@@ -905,7 +913,7 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
     const side = trId === 'physics'
       ? `<h3>Maths needed for ${esc(st.short)}</h3><ul>${st.maths.map(([a, b]) => `<li><b>${pr(a)}</b><span>${pr(b)}</span></li>`).join('')}</ul>`
       : `<h3>Physics that uses ${esc(st.short)} maths</h3><div class="mchips">${[...new Set(ids.flatMap((id) => usedIn[id] || []))].map((p) => `<a class="mchip" href="#t-${p}" style="--lane:${strandOf(p).colour}">${esc(nodes[p].title)} <small>${esc(stageOf(p).short)}</small></a>`).join('') || '<span class="muted">Used throughout.</span>'}</div>`;
-    const meta = (q) => `${ring(q.all ? q.d / q.all : 0, st.hue, 40)}<span>${q.d} of ${q.all} topics understood · ${groups.length} big topics</span>`;
+    const meta = (q) => `${ring(q.all ? q.d / q.all : 0, st.hue, 40)}<span>${q.d} of ${q.all} topics understood · ${CU ? `${groups.length} syllabus topics` : `${groups.length} big topics`}</span>`;
     view.innerHTML = `
       <nav class="stabs" aria-label="Stages">${tabs}</nav>
       <header class="sbanner sb-compact" style="--hue:${st.hue}">
@@ -917,7 +925,7 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
           <div class="sb-meta" id="sb-meta">${meta(k)}</div>
         </div>
       </header>
-      ${nxHere ? `<a class="upnext" href="#t-${nxHere}" style="--lane:${strandOf(nxHere).colour}"><span class="un-l">Up next</span><span class="un-t"><b>${esc(nodes[nxHere].title)}</b><small>${esc(strandOf(nxHere).name)} · ${pr(nodes[nxHere].summary)}</small></span><span class="un-go">Open</span></a>`
+      ${nxHere ? `<a class="upnext" href="#t-${nxHere}" style="--lane:${strandOf(nxHere).colour}"><span class="un-l">Up next</span><span class="un-t"><b>${esc(nodes[nxHere].title)}</b><small>${esc(camUnitName(nxHere) || strandOf(nxHere).name)} · ${pr(nodes[nxHere].summary)}</small></span><span class="un-go">Open</span></a>`
         : `<p class="allgood">Every topic in this stage is marked understood. Reviews will bring each one back at widening gaps${nextS ? `. The next stage is <a href="#${tr.stageHash}${nextS.id}">${esc(nextS.name)}</a>` : ''}.</p>`}
       <div class="rgrid">
         <div class="groups">
@@ -1146,10 +1154,10 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
       : `<div class="card"><h3>Used in physics</h3>${(usedIn[id] || []).length ? `<div class="mchips">${usedIn[id].map((p) => `<a class="mchip" href="#t-${p}" style="--lane:${strandOf(p).colour}">${esc(nodes[p].title)} <small>${esc(stageOf(p).short)}</small></a>`).join('')}</div>` : '<p class="muted">Underpins much of what follows.</p>'}${(n.maths || []).length ? `<h4>You’ll need</h4><ul>${n.maths.map(([a, b]) => `<li class="mi"><b>${pr(a)}</b>${b ? `<span>${pr(b)}</span>` : ''}</li>`).join('')}</ul>` : ''}</div>`;
     view.innerHTML = `
       <header class="thead" style="--lane:${sd.colour};--hue:${st.hue}">
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="#${tr.id}">${esc(tr.name)}</a><span>›</span><a href="#${tr.stageHash}${st.id}">${esc(st.short)}</a><span>›</span><span>${esc(sd.name)}</span></nav>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="#${tr.id}">${esc(tr.name)}</a><span>›</span><a href="#${tr.stageHash}${st.id}">${esc(st.short)}</a><span>›</span><span>${esc(camUnitName(id) || sd.name)}</span></nav>
         <div class="thead-row">
           <div>
-            <span class="tag"><i></i>${esc(sd.name)} · ${esc(st.name)}</span>
+            <span class="tag"><i></i>${esc(camUnitName(id) || sd.name)} · ${esc(st.name)}</span>${WL.cam && WL.cam.ref[id] ? `<span class="camref" title="Cambridge syllabus reference">${esc(WL.cam.ref[id])}</span>` : ''}
             <h1>${esc(n.title)}</h1>
             <p class="lede">${pr(n.summary)}</p>
           </div>

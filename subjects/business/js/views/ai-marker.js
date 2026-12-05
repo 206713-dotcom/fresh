@@ -92,7 +92,7 @@
   var KNOWLEDGE_TERMS = [
     "fixed costs", "variable costs", "fixed cost", "variable cost", "revenue", "profit",
     "break-even", "margin of safety", "market segmentation", "niche market", "mass market",
-    "economies of scale", "diseconomies of scale", "product life cycle", "price elasticity",
+    "economies of scale", "diseconomies of scale", "product life cycle",
     "demand", "supply", "equilibrium", "sole trader", "unlimited liability", "limited liability",
     "partnership", "private limited company", "public limited company", "plc", "ltd",
     "joint venture", "franchise", "franchisee", "franchisor", "quality control", "quality assurance",
@@ -151,7 +151,7 @@
     "interest rate", "tax", "tariff", "recession", "sustainability", "export", "import",
     "factors of production", "land", "labour", "labor", "capital", "enterprise", "primary sector",
     "secondary sector", "tertiary sector", "industrialization", "joint venture", "franchise",
-    "market research", "segmentation", "elasticity", "promotion", "distribution", "e-commerce",
+    "market research", "segmentation", "promotion", "distribution", "e-commerce",
     "delegation", "batch production", "flow production", "job production", "automation", "kaizen",
     "current ratio", "gross profit", "net profit", "inventory", "qualitative", "quantitative",
     "competitiveness", "unit cost", "customer loyalty", "market share", "target market", "continuity",
@@ -3983,7 +3983,7 @@
           '<div id="ec-ai-file-notice" class="ec-banner" hidden>Open this page over HTTP/HTTPS (GitHub Pages, Netlify or python -m http.server) to use the browser AI — browsers block ES module imports and the Cache API on file:// URLs.</div>' +
           '<details class="ec-detail"><summary>Optional: question text, case facts &amp; model answer (improve accuracy)</summary>' +
             '<p><label>Question text<br><input id="ec-ai-q" type="text" style="width:100%;padding:8px" placeholder="e.g. Explain two benefits of division of labour…"></label></p>' +
-            '<p><label>Case facts for application (comma separated)<br><input id="ec-ai-app" type="text" style="width:100%;padding:8px" placeholder="e.g. mill, loggers, $250,000, 4%"></label></p>' +
+            '<p><label>Case facts for application (comma separated)<br><input id="ec-ai-app" type="text" style="width:100%;padding:8px" placeholder="e.g. mill, loggers, £250,000, 4%"></label></p>' +
             '<p><label>Case main stem<br><textarea id="ec-ai-case" class="ec-answer" rows="3" placeholder="Paste the case scenario facts…"></textarea></label></p>' +
             '<p><label>Model answer / mark scheme extract<br><textarea id="ec-ai-model" class="ec-answer" rows="3" placeholder="Paste the official model answer or key mark-scheme points…"></textarea></label></p>' +
           '</details>' +

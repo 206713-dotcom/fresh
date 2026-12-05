@@ -1,0 +1,102 @@
+/* IGCSE CS: visual layer. Each topic gets its own accent colour, topic pages open on a banner,
+   and lessons gain "Picture it" diagrams. Loaded last. Static CSS only: no new animation loops. */
+.t-1 { --tc: #2bb3a3; --tc-soft: #dcf5f1; }
+.t-2 { --tc: #3a8dde; --tc-soft: #e0eefb; }
+.t-3 { --tc: #7b61ff; --tc-soft: #ebe7ff; }
+.t-4 { --tc: #c45ad6; --tc-soft: #f6e5f9; }
+.t-5 { --tc: #e0587a; --tc-soft: #fce6ec; }
+.t-6 { --tc: #e8813a; --tc-soft: #fdeddf; }
+.t-7 { --tc: #c9a227; --tc-soft: #f8f0d4; }
+.t-8 { --tc: #43a85a; --tc-soft: #e2f4e6; }
+.t-9 { --tc: #1f9bb8; --tc-soft: #ddf2f7; }
+.t-10 { --tc: #5368d9; --tc-soft: #e5e9fb; }
+
+/* topic cards on the landing page */
+.cs-igcse .topic-card[class*="t-"] { border-top: 3px solid var(--tc); }
+.cs-igcse .topic-card[class*="t-"] .topic-emoji { background: var(--tc-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 25%, transparent); }
+.cs-igcse .topic-card[class*="t-"] .chip { background: var(--tc-soft); color: color-mix(in srgb, var(--tc) 75%, #000); }
+.cs-igcse .topic-card[class*="t-"] .meter span { background: var(--tc); }
+.cs-igcse .topic-card[class*="t-"]:hover { border-color: var(--tc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tc) 22%, transparent), var(--shadow-lg); }
+
+/* topic banner */
+.cs-igcse .topic-head.banner {
+  position: relative; overflow: hidden; isolation: isolate;
+  margin: 0 0 6px; padding: clamp(18px, 3vw, 30px) clamp(18px, 3vw, 32px) 0; border-radius: 24px;
+  background:
+    radial-gradient(520px 260px at 100% 0%, color-mix(in srgb, var(--tc) 45%, transparent), transparent 70%),
+    radial-gradient(360px 200px at 0% 100%, color-mix(in srgb, var(--tc) 18%, transparent), transparent 70%),
+    linear-gradient(150deg, #16213a, #0b1020);
+  color: #e8eef8; box-shadow: 0 24px 50px -30px rgba(11, 16, 32, .7);
+}
+.cs-igcse .topic-head.banner::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5;
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, .2) 1px, transparent 1.5px), linear-gradient(90deg, transparent 49.6%, color-mix(in srgb, var(--tc) 35%, transparent) 49.6% 50.4%, transparent 50.4%);
+  background-size: 22px 22px, 120px 60px;
+  -webkit-mask-image: linear-gradient(100deg, transparent 35%, #000 90%); mask-image: linear-gradient(100deg, transparent 35%, #000 90%);
+}
+.cs-igcse .topic-head.banner .crumbs, .cs-igcse .topic-head.banner .crumbs a { color: #9fb0c9; }
+.cs-igcse .topic-head.banner h1 { color: #fff; }
+.cs-igcse .topic-head.banner .topic-title p { color: #c3cee0; }
+.cs-igcse .topic-head.banner .topic-emoji.big { background: rgba(255, 255, 255, .08); box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 0 34px -6px var(--tc); }
+.cs-igcse .topic-head.banner .ring.small { background: conic-gradient(var(--tc) calc(var(--p) * 1%), rgba(255, 255, 255, .14) 0); }
+.cs-igcse .topic-head.banner .ring.small > div { background: #121a2e; }
+.cs-igcse .topic-head.banner .ring.small strong { color: #fff; }
+.cs-igcse .topic-head.banner .tabs { margin: 22px 0 0; padding: 0; gap: 2px; background: none; border-radius: 0; }
+.cs-igcse .topic-head.banner .tabs a { padding: 11px 16px; border-radius: 12px 12px 0 0; color: #aebad0; }
+.cs-igcse .topic-head.banner .tabs a:hover { color: #fff; background: rgba(255, 255, 255, .06); }
+.cs-igcse .topic-head.banner .tabs a.on { background: var(--bg, #f4f5f1); color: var(--ink); box-shadow: inset 0 3px 0 var(--tc); }
+.cs-igcse .topic-head.banner + .tab-body { padding-top: 22px; }
+
+/* lesson accents */
+.cs-igcse .tab-body[class*="t-"] .notes > h2 span { color: var(--tc); }
+.cs-igcse .tab-body[class*="t-"] .sub-nav a.on { box-shadow: inset 3px 0 0 var(--tc), var(--shadow); }
+.cs-igcse .tab-body[class*="t-"] .sub-nav a.on span { color: var(--tc); }
+.cs-igcse .tab-body[class*="t-"] .note { border-left: 3px solid color-mix(in srgb, var(--tc) 55%, transparent); }
+.cs-igcse .tab-body[class*="t-"] .note-num { background: var(--tc); }
+.cs-igcse .tab-body[class*="t-"] .note:hover .note-num { background: color-mix(in srgb, var(--tc) 75%, #000); }
+.cs-igcse .tab-body[class*="t-"] .objectives { background: linear-gradient(180deg, var(--tc-soft), var(--paper) 80%); border-color: color-mix(in srgb, var(--tc) 25%, transparent); }
+.cs-igcse .tab-body[class*="t-"] .terms dl > div { border-left: 3px solid var(--tc); }
+.cs-igcse .tab-body[class*="t-"] .terms dt { color: color-mix(in srgb, var(--tc) 70%, #000); }
+.cs-igcse .tab-body[class*="t-"] .dots i.now { background: var(--tc); }
+.cs-igcse .lesson-bar { height: 5px; margin: -6px 0 18px; border-radius: 99px; background: rgba(11, 16, 32, .08); overflow: hidden; }
+.cs-igcse .lesson-bar span { display: block; height: 100%; width: var(--w); border-radius: inherit; background: linear-gradient(90deg, var(--tc, #3ef0b0), color-mix(in srgb, var(--tc, #3ef0b0) 60%, #fff)); }
+
+/* Picture it diagrams */
+.picture { margin: 0 0 18px; padding: 18px clamp(14px, 2.4vw, 24px) 16px; border-radius: 18px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.picture figcaption { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font: 700 17px/1.3 var(--sans); color: var(--ink); }
+.picture figcaption span { padding: 3px 9px; border-radius: 999px; background: var(--tc, #3ef0b0); color: #fff; font: 800 10.5px/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+.picture > p { margin: 10px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+.dg { display: block; width: 100%; height: auto; max-height: 300px; font: 600 14px/1 var(--sans); }
+.dg text { fill: var(--ink, #111a2b); }
+.dg text.s { font-size: 11.5px; font-weight: 500; fill: var(--muted, #5b6475); }
+.dg text.k { font-size: 12px; font-weight: 600; fill: var(--muted, #5b6475); }
+.dg text.h { font-size: 14.5px; font-weight: 800; }
+.dg text.m { font: 700 15px/1 var(--c-mono, var(--mono)); }
+.dg text.big { font: 800 20px/1 var(--c-mono, var(--mono)); }
+.dg .b rect, .dg .b path { fill: #f6f8fb; stroke: #cfd6e1; stroke-width: 1.5; }
+.dg .a rect, .dg .a path, .dg .a circle { fill: var(--tc-soft, #dcf6f1); stroke: var(--tc, #14b8a6); stroke-width: 2; }
+.dg .c rect, .dg .c circle { fill: #fff4d6; stroke: #e0a92e; stroke-width: 1.5; }
+.dg .bad rect, .dg .bad circle { fill: #fde8e8; stroke: #e5484d; stroke-width: 2; }
+.dg .hl rect { fill: #fff9e6; stroke: #e0a92e; stroke-width: 1.5; }
+.dg .l line, .dg .l path, .dg .w line, .dg .w path, .dg .axis, .dg .brace path { stroke: #8a97ab; stroke-width: 2; fill: none; stroke-linecap: round; }
+.dg .l polygon { fill: #8a97ab; }
+.dg .l.bus line { stroke: var(--tc, #14b8a6); stroke-width: 3; }
+.dg .l.bus polygon { fill: var(--tc, #14b8a6); }
+.dg .gate path, .dg .gate circle { fill: var(--tc-soft, #dcf6f1); stroke: var(--tc, #14b8a6); stroke-width: 2.2; }
+.dg .gate path.open { fill: none; }
+.dg path.open { fill: none; }
+.dg .wave { fill: none; stroke: #9aa6b8; stroke-width: 2; }
+.dg .samp line { stroke: var(--tc, #14b8a6); stroke-width: 2; opacity: .55; }
+.dg .samp circle { fill: var(--tc, #14b8a6); }
+.dg .okband rect { fill: var(--tc-soft, #dcf6f1); stroke: none; }
+
+@media (max-width: 560px) {
+  .cs-igcse .topic-head.banner { border-radius: 18px; }
+  .cs-igcse .topic-head.banner .tabs { overflow-x: auto; flex-wrap: nowrap; }
+  .dg { font-size: 15px; }
+}
+
+/* simulation and calculator cards take their topic's colour */
+.cs-igcse .lp-sim-grid .tool-card[class*="t-"] { border-top: 3px solid var(--tc); }
+.cs-igcse .lp-sim-grid .tool-card[class*="t-"] .tool-ico { background: linear-gradient(145deg, #121a2e, #0b1020); color: var(--tc); box-shadow: 0 0 0 1px color-mix(in srgb, var(--tc) 35%, transparent), 0 8px 18px -10px var(--tc); }
+.cs-igcse .lp-sim-grid .tool-card[class*="t-"]:hover { border-color: var(--tc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tc) 22%, transparent), var(--shadow); }

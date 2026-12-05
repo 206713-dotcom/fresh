@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Test your recall and see why each answer is right.">
+  <title>Multiple-choice quiz | Fresh PE</title>
+  <link rel="icon" href="../../fresh.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../gis-points.css?v=6">
+  <link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
+  <link rel="stylesheet" href="study.css?v=3">
+  <script defer src="../../gis-points.js?v=9"></script>
+  <script defer type="module" src="study.js"></script>
+</head>
+<body class="pe">
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="fresh-subject-bar" aria-label="Fresh navigation">
+    <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
+    <a class="fresh-subject-title" href="../physical-education.html">Fresh PE</a>
+    <a class="fresh-subject-action" href="../../#subjects">All subjects</a>
+  </nav>
+  <nav class="pe-nav" aria-label="Physical Education sections">
+    <div class="wrap">
+      <a href="../physical-education.html">Overview</a>
+<a href="learn.html">Theory lessons</a>
+<a href="quiz.html" aria-current="page">Multiple-choice quiz</a>
+<a href="written.html">Longer answers</a>
+<a href="coursework.html">Coursework advice</a>
+    </div>
+  </nav>
+  <main id="main" class="wrap">
+    <header class="pe-heading">
+      <p class="pe-kicker">Paper 1 · Recall</p>
+      <h1>Multiple-choice quiz</h1>
+      <p>Check your understanding before moving on to longer answers.</p>
+    </header>
+    <section id="practice" class="pe-panel pe-practice" aria-labelledby="practice-title">
+      <h2 id="practice-title">Knowledge check</h2>
+      <p>Build a practice set from 3,000 generated questions, with scenario variants and explanations for every answer.</p>
+      <noscript><p>Enable JavaScript for the scored quiz, or use the <a href="learn.html">theory lessons</a> and <a href="written.html">written questions</a>.</p></noscript>
+      <form id="quiz-setup" class="pe-controls" hidden>
+        <label>Lesson <select id="quiz-topic"><option value="all">All lessons</option></select></label>
+        <label>Questions per set <select id="quiz-size"><option value="10">10</option><option value="20">20</option><option value="30">30</option></select></label>
+        <button class="pe-button" type="submit">Start new set</button>
+      </form>
+      <p id="quiz-set" class="pe-bank-status" role="status"></p>
+      <form id="pe-quiz" hidden>
+        <div id="quiz-questions" class="pe-questions"></div>
+        <div class="pe-actions">
+          <button class="pe-button" type="submit">Check answers</button>
+          <button class="pe-button pe-secondary" type="reset">Reset quiz</button>
+        </div>
+        <p id="quiz-result" class="pe-result" role="status" tabindex="-1"></p>
+      </form>
+    </section>
+  </main>
+  <footer class="wrap pe-footer">
+    <span>Fresh · Independent IGCSE revision</span>
+    <a href="../../privacy.html">Privacy notice</a>
+  </footer>
+</body>
+</html>

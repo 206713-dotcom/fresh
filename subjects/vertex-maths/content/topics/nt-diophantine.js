@@ -442,8 +442,8 @@ export default {
             : `Positive integers $x$ and $y$ satisfy $${a}x + ${b}y = ${c}$. What is the ${kind === 1 ? 'smallest' : 'largest'} possible value of $x + y$?`,
           answer: {type: 'number', value: ans},
           hint: `Find one solution by working modulo $${Math.min(a, b)}$, then write the general solution.`,
-          solution: [`Mod $${b}$: $${a}x \\equiv ${c}$, that is $${a % b}x \\equiv ${c % b}$, so $x \\equiv ${x0 % b} \\pmod{${b}}$. The smallest positive solution is $(${x0}, ${y0})$, and the general solution is $x = ${x0} + ${b}t$, $y = ${y0} - ${a}t$.`,
-            `$y > 0$ needs $t \\le ${sols.length - 1}$, so $t = 0, 1, \\dots, ${sols.length - 1}$, ending at $(${x1}, ${y1})$.`,
+          solution: [`Mod $${b}$: $${a}x \\equiv ${c}$, that is $${a % b === 1 ? '' : a % b}x \\equiv ${c % b}$, so $x \\equiv ${x0 % b} \\pmod{${b}}$. The smallest positive solution is $(${x0}, ${y0})$, and the general solution is $x = ${x0} + ${b}t$, $y = ${y0} - ${a}t$.`,
+            `$y > 0$ needs $t \\le ${sols.length - 1}$, so $t = 0, 1, ${sols.length > 3 ? '\\dots, ' : ''}${sols.length - 1}$, ending at $(${x1}, ${y1})$.`,
             kind === 0 ? `That is $${sols.length}$ pairs.` : `Each step changes $x + y$ by $${b} - ${a} = ${b - a}$, so the ${kind === 1 ? 'smallest' : 'largest'} value is at an end: $${ans}$.`]};
       }
     },

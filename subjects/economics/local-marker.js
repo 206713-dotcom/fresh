@@ -5,8 +5,8 @@ const ecbizMarking = (() => {
   function questionData(id) {
     if (!id.startsWith('mock-')) {
       if (!practiceReady) {
-        for (const { id, q, marks, case: context, scheme, note, options } of questions) {
-          if (!options) banks.set(id, { prompt: q, marks, context, scheme, note });
+        for (const { id, q, marks, case: context, scheme, note, options, calculation, sourceItems } of questions) {
+          if (!options) banks.set(id, { prompt: q, marks, context, scheme, note, calculation, sourceItems });
         }
         practiceReady = true;
       }
@@ -30,7 +30,9 @@ const ecbizMarking = (() => {
   }
 
   const status = document.querySelector('#marking-status');
-  const trainedMarkerURL = new URL('trained-marker.js?v=23', document.currentScript.src);
+  const trainedMarkerURL = new URL('economics-written-marker.mjs?v=instant-examiner-1', document.currentScript.src);
+  const calculationURL = new URL('calculation-marker.mjs?v=1', document.currentScript.src);
+  const sourceItemsURL = new URL('source-item-marker.mjs?v=1', document.currentScript.src);
   const workerURL = new URL('local-marker-worker.js', document.currentScript.src);
   const pending = new Map();
   let queue = Promise.resolve();
@@ -49,7 +51,25 @@ const ecbizMarking = (() => {
     }
   }
 
-  async function evaluate(question, answer, image, report) {
+  async function evaluate(question, answer, image, report, useInstant = false) {
+    if (!image && question?.sourceItems) {
+      const { markSourceItems } = await import(sourceItemsURL);
+      const result = markSourceItems(question, answer);
+      if (result) return result;
+    }
+    if (!image && question?.calculation) {
+      const { markCalculation } = await import(calculationURL);
+      const result = markCalculation(question, answer);
+      if (result) return result;
+    }
+    if (useInstant) {
+      if (!image) {
+        const marker = await import(trainedMarkerURL);
+        const instant = marker.markInstant(question, answer);
+        if (instant) return instant;
+      }
+      throw new Error(window.EconPractice.unavailableInstant);
+    }
     if (!image) {
       const progress = message => {
         if (question) {
@@ -171,16 +191,17 @@ const ecbizMarking = (() => {
     if (!question?.scheme || response.length > 8000 || (!response && !image) || (image && !question.diagram)) {
       return Promise.reject(new Error('Check the question, answer length or diagram and try again.'));
     }
-    const listedGrade = !image && gradeListedItems(question, response);
+    const listedGrade = !image && !question.sourceItems && gradeListedItems(question, response);
     if (listedGrade) {
       const checked = gradeListedItems(question, listedGrade.modelResponse);
       return Promise.resolve({...listedGrade, modelResponseVerified:checked?.score === question.marks});
     }
-    const key = JSON.stringify([id, response, image]);
+    const useInstant = window.EconPractice?.usesInstantExaminer(question.marks) === true;
+    const key = JSON.stringify([id, response, image, useInstant]);
     if (!pending.has(key)) {
       report?.('Waiting for the on-device marker…');
       const request = enqueue(async () => {
-        const result = await evaluate(question, response, image, report);
+        const result = await evaluate(question, response, image, report, useInstant);
         if (!image) return result;
         try {
           return await withTextMarker(marker => marker.review(question, '', result, message => report?.(message)));
@@ -199,6 +220,13 @@ const ecbizMarking = (() => {
     const request = queue.then(operation);
     queue = request.catch(() => {});
     return request;
+  }
+
+  async function requestModelAnswer(id, report) {
+    const question = questionData(id);
+    if (!question?.scheme || question.diagram) return '';
+    const result = await enqueue(() => withTextMarker(marker => marker.generateModelAnswer(question, report)));
+    return modelAnswer(result, question.marks);
   }
 
   const download = document.querySelector('#marking-download-start');
@@ -271,7 +299,8 @@ const ecbizMarking = (() => {
     const scoreBar = Number.isInteger(result.score) && Number.isInteger(marks) && marks > 0 && result.score >= 0 && result.score <= marks
       ? '<progress class="review-score-bar" value="' + result.score + '" max="' + marks + '" aria-hidden="true"></progress>' : '';
     return '<div class="review-summary" data-feedback-layout="tidy"><div class="review-heading"><h3>Feedback</h3>' +
-      (result.provisional ? '<span class="review-status">Provisional AI mark</span>' : '') +
+      (result.instant ? '<span class="review-status">Instant Examiner · provisional</span>' :
+        result.provisional ? '<span class="review-status">Provisional AI mark</span>' : '') +
       (result.band && result.band !== 'point-based' ? '<span class="review-status">Band ' + escapeHtml(result.band) + '</span>' : '') +
       '</div><div class="review-score"><div class="review-score-line"><strong>' + escapeHtml(result.score) +
       '<span> / ' + escapeHtml(marks) + '</span></strong><span>marks</span></div>' + scoreBar + '</div></div>' +
@@ -283,15 +312,15 @@ const ecbizMarking = (() => {
       disclosure('Answer plan from the mark scheme', plan ? '<div class="mark-scheme">' + escapeHtml(plan) + '</div>' : '');
   }
 
-  function modelAnswer(result, marks) {
+  function modelAnswer(result, marks, id) {
     if (!result) return '';
     const verified = result.modelResponseVerified === true && !result.diagram;
     const guidance = result.diagram && result.modelResponse;
     if (!result.modelResponse || (!guidance && !verified)) {
-      return result.reviewUnavailable && !result.diagram
-        ? '<p class="muted">A full-mark model response could not be verified. Use the mark scheme to review the required points.</p>' : '';
+      return id && !result.diagram && Number.isInteger(result.score)
+        ? window.EconPractice?.modelAnswerAction(id) || '' : '';
     }
-    const title = guidance ? 'How to draw the diagram' : 'Model response';
+    const title = guidance ? 'How to draw the diagram' : 'Model answer';
     const note = verified ? '<p><strong>Checked by the Economics marker · ' +
       escapeHtml(marks) + ' / ' + escapeHtml(marks) + '</strong></p>' : '';
     const paragraphs = result.modelResponse.split(/\n\s*\n/).map(part =>
@@ -306,6 +335,6 @@ const ecbizMarking = (() => {
       (prompt.note ? '<p>' + escapeHtml(prompt.note) + '</p>' : '') + '</div></details>';
   }
 
-  return { grade, feedback, scheme, modelAnswer, reviewReason:markReviewReason, blank: { score: 0, feedback: 'No answer submitted.' } };
+  return { grade, feedback, scheme, modelAnswer, requestModelAnswer, reviewReason:markReviewReason, blank: { score: 0, feedback: 'No answer submitted.' } };
 })();
 

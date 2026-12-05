@@ -33,7 +33,7 @@
       <div class="privacy-intro-copy">
         <p class="eyebrow"><span aria-hidden="true"></span>Privacy &amp; your data</p>
         <h1>Privacy <em>notice</em></h1>
-        <p class="privacy-lead">Fresh has no accounts, no analytics and no cookies. Your progress stays in the browser you use, and the optional AI marking runs on your own device.</p>
+        <p class="privacy-lead">Fresh has no accounts and no cookies, and it only counts page visits anonymously. Your progress stays in the browser you use, and the optional AI marking runs on your own device.</p>
         <small>Last updated <time datetime="2026-12-02">2 December 2026</time></small>
       </div>
       <aside class="privacy-summary" aria-labelledby="summary-title">
@@ -42,7 +42,7 @@
           <li><a href="#about"><b>No account</b><span>You don’t sign in or give your name to use Fresh.</span></a></li>
           <li><a href="#progress"><b>Saved on your device</b><span>Progress, drafts and settings stay in your browser. The Fresh team can’t see them.</span></a></li>
           <li><a href="#ai"><b>AI runs on your device</b><span>Model files download once. Your answers are marked in your browser and not sent anywhere.</span></a></li>
-          <li><a href="#services"><b>No tracking</b><span>No analytics, no ads and no cookies. GitHub Pages hosts the site.</span></a></li>
+          <li><a href="#services"><b>No tracking</b><span>Anonymous visit counts only. No ads and no cookies. GitHub Pages hosts the site.</span></a></li>
           <li><a href="#questions"><b>Contact by Google Form</b><span>Add an email only if you want a reply.</span></a></li>
           <li><a href="#controls"><b>You’re in control</b><span>Clear the site’s data in your browser to delete everything.</span></a></li>
         </ul>
@@ -156,7 +156,7 @@
 
         <section aria-labelledby="services">
           <h2 id="services">Hosting and outside services</h2>
-          <p><strong>Fresh has no analytics, no advertising and no tracking scripts, and it doesn’t set cookies.</strong> When your browser asks another service for a file, that service can see connection information such as your IP address and browser type. Each service manages its own logs.</p>
+          <p><strong>Fresh has no advertising and no tracking scripts, and it doesn’t set cookies.</strong> To see which pages are used, Fresh counts page visits with <a href="https://www.goatcounter.com/">GoatCounter</a>. It records the page address, the site you came from, your browser, screen size and approximate country. It does not use cookies, does not store your IP address and cannot identify you. When your browser asks another service for a file, that service can see connection information such as your IP address and browser type. Each service manages its own logs.</p>
           <ul class="privacy-list privacy-services">
             <li><strong>Hosting.</strong> GitHub Pages delivers every page and file of Fresh, including the recorded narration. GitHub may log visitors’ IP addresses and request details. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages data collection</a></li>
             <li><strong>Fonts and sounds.</strong> Business Studies, the Literature Study Desk and Since 1958 load fonts from Google Fonts. The optional background sounds in the Business Studies study space play from Google. <a href="https://policies.google.com/privacy">Google privacy policy</a></li>
@@ -238,7 +238,7 @@
           <tr role="row"><th scope="row" role="rowheader">Business AI notice</th><td role="cell">Counts of pasted versus typed characters and the typing rate are held in a <code>WeakMap</code> in page memory for the current visit only. The note is display-only and never affects the score.</td></tr>
           <tr role="row"><th scope="row" role="rowheader">PyQuest and Firebase</th><td role="cell">The Firebase modules (auth, cloud progress, leaderboard, help desk, social) are inactive. <code>firebase-config.js</code> is empty, the local edition is forced on, and the page CSP is <code>connect-src 'self'</code>. The optional remote AI hint endpoints are disabled in the same way.</td></tr>
           <tr role="row"><th scope="row" role="rowheader">Quilio homework</th><td role="cell">Homework is encoded in the link. Students give no name and hand in a screenshot through the school’s own LMS. The optional Google Apps Script results hand-in is not configured (<code>QUILIO_SYNC</code> is empty), so Quilio makes no network requests for homework.</td></tr>
-          <tr role="row"><th scope="row" role="rowheader">Third parties</th><td role="cell">GitHub Pages (hosting). Google Fonts (Business Studies, Literature Study Desk, Since 1958). Google-hosted ambient sounds (an optional Business feature). Wikimedia Commons (one History image). Hugging Face, jsDelivr and GitHub (AI files on use). Google Forms (contact). No analytics, advertising or tracking scripts.</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Third parties</th><td role="cell">GitHub Pages (hosting). Google Fonts (Business Studies, Literature Study Desk, Since 1958). Google-hosted ambient sounds (an optional Business feature). Wikimedia Commons (one History image). Hugging Face, jsDelivr and GitHub (AI files on use). Google Forms (contact). GoatCounter (anonymous page-visit counts, no cookies). No advertising or tracking scripts.</td></tr>
           <tr role="row"><th scope="row" role="rowheader">Cookies</th><td role="cell">Fresh sets no cookies. An older Business Studies build only reads and deletes legacy <code>ecbiz_*</code> cookies, moving them into <code>localStorage</code>.</td></tr>
           <tr role="row"><th scope="row" role="rowheader">Speech</th><td role="cell">Recorded narration is served from the site. Other narration uses <code>speechSynthesis</code>. Where a page prefers an online or “Natural” voice, the browser vendor may process the lesson text. Student answers are not spoken to a remote service.</td></tr>
           <tr role="row"><th scope="row" role="rowheader">Contact</th><td role="cell">Contact is by Google Forms only: one per subject plus a general form. The fields are topic, page, message and an optional email for replies. Responses go to the Fresh team’s Google account and are used only to fix mistakes and reply.</td></tr>

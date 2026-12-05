@@ -194,7 +194,7 @@
       '<span class="am-status" data-am-wc></span></div>' +
       '<details class="am-context"' + (p.questionText || p.caseMainStem || p.modelAnswer ? ' open' : '') + '><summary>Optional: question text, case facts and model answer (improve accuracy)</summary><div>' +
       '<label class="am-label">Question text<input id="ec-ai-q" type="text" data-am-q value="' + esc(p.questionText || '') + '" placeholder="e.g. Explain two benefits of division of labour…"></label>' +
-      '<label class="am-label">Case facts for application (comma separated)<input id="ec-ai-app" type="text" data-am-app value="' + esc(Array.isArray(p.validAppWords) ? p.validAppWords.join(', ') : (p.validAppWords || '')) + '" placeholder="e.g. mill, loggers, $250,000, 4%"></label>' +
+      '<label class="am-label">Case facts for application (comma separated)<input id="ec-ai-app" type="text" data-am-app value="' + esc(Array.isArray(p.validAppWords) ? p.validAppWords.join(', ') : (p.validAppWords || '')) + '" placeholder="e.g. mill, loggers, £250,000, 4%"></label>' +
       '<label class="am-label">Case main stem<textarea id="ec-ai-case" data-am-case rows="3" placeholder="Paste the case scenario facts…">' + esc(p.caseMainStem || '') + '</textarea></label>' +
       '<label class="am-label">Model answer / mark scheme extract<textarea id="ec-ai-model" data-am-model rows="3" placeholder="Paste the official model answer or key mark-scheme points…">' + esc(p.modelAnswer || '') + '</textarea></label>' +
       '</div></details>' +

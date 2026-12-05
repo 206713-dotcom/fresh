@@ -1302,9 +1302,9 @@ export const PAPER2 = [
         "q": "Why is the program development life cycle described as iterative?",
         "options": [
           "Stages can be repeated, e.g. returning to coding after testing finds an error",
-          "Testing is always done before coding",
-          "The analysis stage uses loops",
-          "Each stage is only ever done once"
+          "Testing is always done before coding, so that errors are found early",
+          "The analysis stage uses loops, so the algorithm repeats",
+          "Each stage is only ever done once, in a fixed order from start to finish"
         ],
         "correct": 0,
         "hint": "Think about what happens when a test fails.",
@@ -1341,9 +1341,9 @@ export const PAPER2 = [
         "sub": "7.2",
         "q": "In a structure diagram, what does a box on a lower level represent?",
         "options": [
-          "A decision with two possible outcomes",
+          "A decision with two possible outcomes, Yes or No",
           "A smaller sub-task that is part of the box above it",
-          "A variable used by the program",
+          "A variable used by the program and its data type",
           "The order in which data is stored"
         ],
         "correct": 1,
@@ -1488,8 +1488,8 @@ export const PAPER2 = [
         "q": "This algorithm should output the numbers 1 to 10. What is wrong with it?",
         "code": "FOR Count ← 0 TO 10\n    OUTPUT Count\nNEXT Count",
         "options": [
-          "It outputs 1 to 9",
-          "It never stops",
+          "It outputs only the numbers 1 to 9",
+          "It never stops, because the loop is infinite",
           "Nothing – it outputs 1 to 10",
           "It outputs 0 to 10, which is 11 numbers"
         ],
@@ -1510,6 +1510,113 @@ export const PAPER2 = [
         "correct": 1,
         "hint": "Look at which statements are inside the IF.",
         "why": "Positive ← Positive + 1 has been placed after ENDIF, so it runs on every pass, giving 20 whatever is entered. It should be moved inside the IF, after THEN."
+      },
+      {
+        "sub": "7.1",
+        "q": "Which task is carried out in the DESIGN stage of the program development life cycle?",
+        "options": [
+          "Identifying the requirements of the users",
+          "Producing structure diagrams, flowcharts and pseudocode for the solution",
+          "Writing the program code and testing each module as it is written",
+          "Running the complete program with test data to check that it works"
+        ],
+        "correct": 1,
+        "hint": "Design comes after the problem is understood but before any code is written.",
+        "why": "In design, the solution is planned using structure diagrams, flowcharts and pseudocode. Identifying requirements is analysis; writing code with iterative testing of modules is coding; testing the complete program with test data is the testing stage."
+      },
+      {
+        "sub": "7.2",
+        "q": "A team building a school library system splits it into “Manage members”, “Manage loans” and “Search catalogue”, and then splits “Manage loans” into “Issue book” and “Return book”. What is this, and how is it usually shown?",
+        "options": [
+          "Abstraction, shown in a flowchart",
+          "Decomposition, shown in a trace table",
+          "Abstraction, shown in a structure diagram",
+          "Decomposition, shown in a structure diagram"
+        ],
+        "correct": 3,
+        "hint": "Is detail being removed, or is the problem being broken into parts?",
+        "why": "Breaking a system into sub-systems, and those into smaller sub-systems, is decomposition, and the hierarchy is shown in a structure diagram. Abstraction removes unnecessary detail; a flowchart shows the steps of an algorithm; a trace table records variable values while an algorithm runs."
+      },
+      {
+        "sub": "7.3",
+        "q": "A bubble sort sorts the list 7, 3, 9, 1, 5 into ascending order. It stops after the first pass in which no swaps are made. How many passes are made in total?",
+        "options": [
+          "4",
+          "3",
+          "5",
+          "2"
+        ],
+        "correct": 0,
+        "hint": "Write the list out after every pass, and remember the pass that confirms the list is sorted.",
+        "why": "Pass 1: 3, 7, 1, 5, 9 (3 swaps). Pass 2: 3, 1, 5, 7, 9 (2 swaps). Pass 3: 1, 3, 5, 7, 9 (1 swap). Pass 4 makes no swaps, so the sort stops. The list is sorted after 3 passes, but the algorithm only knows this when a whole pass makes no swaps, so 4 passes are made."
+      },
+      {
+        "sub": "7.4",
+        "q": "A year of birth is entered as 2100. It passes a presence check, a type check and a length check. Which check should reject it?",
+        "options": [
+          "A format check",
+          "A check digit",
+          "A range check",
+          "Double entry verification"
+        ],
+        "correct": 2,
+        "hint": "The value is present, numeric and four digits long. What is wrong with it?",
+        "why": "A range check makes sure the value lies between sensible limits, such as 1900 and the current year, so 2100 is rejected. A four-digit format check would accept it, check digits are for codes such as barcodes, and double entry only confirms the same value was typed twice."
+      },
+      {
+        "sub": "7.5",
+        "q": "A program accepts a whole number of guests from 1 to 12 inclusive. Which set gives normal, extreme and abnormal test data, in that order?",
+        "options": [
+          "1, 6, 12",
+          "6, 13, 0",
+          "6, 12, \"six\"",
+          "12, 6, -1"
+        ],
+        "correct": 2,
+        "hint": "Extreme data is still accepted; abnormal data must be rejected.",
+        "why": "6 is normal, 12 is extreme (the largest value accepted) and \"six\" is abnormal (the wrong data type). 1, 6, 12 is extreme, normal, extreme. In 6, 13, 0 both 13 and 0 are rejected, so there is no extreme value. 12, 6, -1 has the right types of data but in the wrong order."
+      },
+      {
+        "sub": "7.6",
+        "q": "What is output by this algorithm?",
+        "code": "X ← 1\nY ← 0\nWHILE X < 20 DO\n    Y ← Y + X\n    X ← X * 3\nENDWHILE\nOUTPUT X, \" \", Y",
+        "options": [
+          "27 13",
+          "9 13",
+          "27 40",
+          "9 4"
+        ],
+        "correct": 0,
+        "hint": "Trace X and Y after every pass, and check the condition at the top of the loop each time.",
+        "why": "Pass 1: Y = 1, X = 3. Pass 2: Y = 4, X = 9. Pass 3 (9 < 20): Y = 13, X = 27. Now 27 < 20 is false, so the loop ends and 27 13 is output. 27 40 adds 27 to Y even though the loop has stopped; 9 13 shows X before its last update."
+      },
+      {
+        "sub": "7.6",
+        "q": "What is output by this algorithm?",
+        "code": "Num ← 6\nCount ← 0\nREPEAT\n    IF Num MOD 2 = 0\n      THEN\n        Num ← Num DIV 2\n      ELSE\n        Num ← 3 * Num + 1\n    ENDIF\n    Count ← Count + 1\nUNTIL Num = 1\nOUTPUT Count",
+        "options": [
+          "7",
+          "9",
+          "16",
+          "8"
+        ],
+        "correct": 3,
+        "hint": "Write down each new value of Num and count how many times the loop body runs.",
+        "why": "Num goes 6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1, which is 8 changes, so Count = 8. 7 misses one step and 9 counts the starting value as well; 16 is the largest value Num reaches, not the number of passes."
+      },
+      {
+        "sub": "7.7",
+        "q": "This algorithm should output the largest of 10 positive numbers. Which change corrects it?",
+        "code": "01 Largest ← 0\n02 FOR Count ← 1 TO 10\n03     INPUT Number\n04     IF Number < Largest\n05       THEN\n06         Largest ← Number\n07     ENDIF\n08 NEXT Count\n09 OUTPUT Largest",
+        "options": [
+          "Line 01 should be Largest ← 10",
+          "Line 04 should be IF Number > Largest",
+          "Line 02 should be FOR Count ← 0 TO 10",
+          "Line 09 should be OUTPUT Number"
+        ],
+        "correct": 1,
+        "hint": "Trace it with a few positive numbers. Does Largest ever change?",
+        "why": "With <, a positive number is never less than 0, so Largest is never updated and 0 is always output. Using > replaces Largest whenever a bigger number is found. Starting Largest at 0 is fine because all the numbers are positive; 0 TO 10 would input 11 numbers; OUTPUT Number would output only the last number."
       }
     ],
     "written": [
@@ -1590,6 +1697,30 @@ export const PAPER2 = [
           "Verification checks that data has been entered accurately / matches the original",
           "Verification example: double entry – the email is typed twice and the two entries compared (or a visual check)"
         ]
+      },
+      {
+        "sub": "7.1",
+        "q": "A program is needed to record and display the results of a school sports day. Describe what happens in the analysis stage and in the design stage of the program development life cycle for this program.",
+        "marks": 4,
+        "markScheme": [
+          "Analysis: the problem and the requirements are identified, e.g. which events, results and house points are needed",
+          "Analysis: abstraction is used to remove details that are not needed, e.g. what the competitors wear",
+          "Analysis: decomposition breaks the problem into smaller parts, e.g. enter results, calculate points, display table",
+          "Design: the solution is planned using structure diagrams, flowcharts and/or pseudocode",
+          "Design: the inputs, processes, outputs and storage needed are decided"
+        ]
+      },
+      {
+        "sub": "7.2",
+        "q": "An online cinema ticket system lets customers choose a film, choose seats, pay, and receive a confirmation. Draw a structure diagram for this system with three levels.",
+        "marks": 4,
+        "markScheme": [
+          "Top level: one box for the whole system, e.g. “Cinema ticket system”",
+          "Second level: at least three suitable sub-systems, e.g. Choose film, Choose seats, Take payment, Send confirmation",
+          "Third level: at least one sub-system broken down further, e.g. Take payment → Enter card details, Validate card, Confirm payment",
+          "Boxes joined by lines in a hierarchy, with each lower box being part of the box above it"
+        ],
+        "model": "Cinema ticket system\n├── Choose film\n│   ├── Show film list\n│   └── Select showing time\n├── Choose seats\n│   ├── Show seat plan\n│   └── Reserve seats\n├── Take payment\n│   ├── Enter card details\n│   ├── Validate card\n│   └── Confirm payment\n└── Send confirmation\n    └── Email e-ticket"
       }
     ]
   },
@@ -2617,8 +2748,8 @@ export const PAPER2 = [
         "sub": "8.1a",
         "q": "Which is the best reason for using a constant called VatRate instead of typing 0.2 throughout a program?",
         "options": [
-          "Constants make the program run faster",
-          "Constants can be changed by the user while the program runs",
+          "Constants make the program run faster, because the computer does not need to look them up",
+          "Constants can be changed by the user while the program runs, so the rate can be updated easily",
           "Constants use less memory than variables",
           "The value only needs changing in one place and cannot be changed accidentally while the program runs"
         ],
@@ -2751,9 +2882,9 @@ export const PAPER2 = [
         "q": "Which statement about a local variable is true?",
         "options": [
           "It can only be accessed within the subroutine where it is declared",
-          "It must have the same name as a global variable",
-          "It can be used anywhere in the program",
-          "It keeps its value after the program ends"
+          "It must have the same name as a global variable in the program",
+          "It can be used anywhere in the program, including other subroutines",
+          "It keeps its value after the program ends, ready for the next run"
         ],
         "correct": 0,
         "hint": "Local = inside the subroutine.",
@@ -2824,6 +2955,117 @@ export const PAPER2 = [
         "correct": 1,
         "hint": "Reading uses READFILE.",
         "why": "READFILE followed by the file name and the variable reads the next line. WRITEFILE would write Line to the file, and INPUT reads from the keyboard."
+      },
+      {
+        "sub": "8.1a",
+        "q": "What is the value of X after this statement is executed?",
+        "code": "X ← (17 DIV 5) * 2 + (17 MOD 5)",
+        "options": [
+          "7",
+          "8.8",
+          "8",
+          "3"
+        ],
+        "correct": 2,
+        "hint": "DIV gives the whole-number part of a division; MOD gives the remainder.",
+        "why": "17 DIV 5 = 3, so (3) * 2 = 6. 17 MOD 5 = 2, so X = 6 + 2 = 8. 7 swaps DIV and MOD (2 * 2 + 3); 8.8 uses ordinary division (3.4 * 2 + 2); 3 wrongly divides 17 by 5 * 2."
+      },
+      {
+        "sub": "8.1b",
+        "q": "What is output by this pseudocode?",
+        "code": "Total ← 0\nFOR Outer ← 1 TO 4\n    FOR Inner ← Outer TO 4\n        Total ← Total + 1\n    NEXT Inner\nNEXT Outer\nOUTPUT Total",
+        "options": [
+          "16",
+          "10",
+          "4",
+          "6"
+        ],
+        "correct": 1,
+        "hint": "The start value of the inner loop changes on each pass of the outer loop.",
+        "why": "The inner loop runs 4 times when Outer = 1, then 3, 2 and 1 times, so Total = 4 + 3 + 2 + 1 = 10. 16 assumes the inner loop always runs 4 times; 6 would come from starting the inner loop at Outer + 1; 4 counts only the outer loop."
+      },
+      {
+        "sub": "8.1c",
+        "q": "What is output by this pseudocode?",
+        "code": "Word ← \"Computer\"\nResult ← \"\"\nFOR Index ← LENGTH(Word) TO 1 STEP -2\n    Result ← Result & SUBSTRING(Word, Index, 1)\nNEXT Index\nOUTPUT UCASE(Result)",
+        "options": [
+          "EUMC",
+          "RETUPMOC",
+          "OPTR",
+          "RTPO"
+        ],
+        "correct": 3,
+        "hint": "LENGTH(\"Computer\") is 8. Which positions does the loop visit?",
+        "why": "Index takes the values 8, 6, 4, 2, giving the letters r, t, p, o, which are joined in that order and converted to upper case: RTPO. EUMC uses positions 7, 5, 3, 1; RETUPMOC is the whole word reversed (STEP -1); OPTR reverses the order in which the letters are added."
+      },
+      {
+        "sub": "8.1d",
+        "q": "What is output by this pseudocode?",
+        "code": "DECLARE Total : INTEGER\n\nPROCEDURE Twice(Amount : INTEGER)\n    DECLARE Total : INTEGER\n    Total ← Amount * 2\nENDPROCEDURE\n\nTotal ← 5\nCALL Twice(Total)\nOUTPUT Total",
+        "options": [
+          "5",
+          "10",
+          "15",
+          "0"
+        ],
+        "correct": 0,
+        "hint": "Inside the procedure, which Total is being changed?",
+        "why": "The procedure declares its own local variable called Total, so Total ← Amount * 2 changes only the local copy (10), which is lost when the procedure ends. The global Total is never changed, so 5 is output. 10 assumes the global variable was changed."
+      },
+      {
+        "sub": "8.2",
+        "q": "What is output by this pseudocode?",
+        "code": "DECLARE Grid : ARRAY[1:3, 1:3] OF INTEGER\nFOR Row ← 1 TO 3\n    FOR Col ← 1 TO 3\n        Grid[Row, Col] ← Row * Col\n    NEXT Col\nNEXT Row\nTotal ← 0\nFOR Index ← 1 TO 3\n    Total ← Total + Grid[Index, 4 - Index]\nNEXT Index\nOUTPUT Total",
+        "options": [
+          "10",
+          "14",
+          "36",
+          "9"
+        ],
+        "correct": 0,
+        "hint": "List the three elements that are added: Grid[1, 3], then …",
+        "why": "The elements added are Grid[1, 3] = 3, Grid[2, 2] = 4 and Grid[3, 1] = 3, so Total = 10. 14 adds the other diagonal, Grid[1, 1] + Grid[2, 2] + Grid[3, 3] = 1 + 4 + 9; 36 is the total of the whole grid."
+      },
+      {
+        "sub": "8.2",
+        "q": "The array Nums[1:5] holds 3, 8, 1, 6, 4. What does it hold after this code has run?",
+        "code": "FOR Index ← 1 TO 4\n    Nums[Index] ← Nums[Index + 1]\nNEXT Index",
+        "options": [
+          "8, 1, 6, 4, 3",
+          "3, 3, 3, 3, 3",
+          "4, 4, 4, 4, 4",
+          "8, 1, 6, 4, 4"
+        ],
+        "correct": 3,
+        "hint": "Each element is overwritten by the one to its right. Is anything put into Nums[5]?",
+        "why": "Each element is copied one place to the left: Nums[1] ← 8, Nums[2] ← 1, Nums[3] ← 6, Nums[4] ← 4. Nums[5] is never changed, so it still holds 4. The 3 is overwritten and lost, so this is not a rotation (8, 1, 6, 4, 3). Running the loop from 4 down to 1 would give 4, 4, 4, 4, 4."
+      },
+      {
+        "sub": "8.3",
+        "q": "Why should a program use CLOSEFILE after it has finished writing to a file?",
+        "options": [
+          "To delete the contents of the file ready for next time",
+          "To make sure all the data is saved and the file is released so other programs can use it",
+          "To encrypt the file so that it cannot be read by other users",
+          "To move back to the first line so that it can be read straight away without opening it again"
+        ],
+        "correct": 1,
+        "hint": "What could go wrong if the file were left open?",
+        "why": "Closing the file makes sure all the data has been written to storage and releases the file so it can be opened again by this or another program. Closing does not delete or encrypt anything, and a file must be opened again (FOR READ) before it can be read."
+      },
+      {
+        "sub": "8.3",
+        "q": "The text file Colours.txt contains three lines: Red, Blue, Green. What does it contain after this code has run?",
+        "code": "OPENFILE \"Colours.txt\" FOR READ\nREADFILE \"Colours.txt\", First\nREADFILE \"Colours.txt\", Second\nCLOSEFILE \"Colours.txt\"\nOPENFILE \"Colours.txt\" FOR WRITE\nWRITEFILE \"Colours.txt\", Second\nWRITEFILE \"Colours.txt\", First\nCLOSEFILE \"Colours.txt\"",
+        "options": [
+          "Blue, Red, Green",
+          "Red, Blue, Green, Blue, Red",
+          "Blue, Red",
+          "Green, Blue, Red"
+        ],
+        "correct": 2,
+        "hint": "What happens to a file’s existing contents when it is opened FOR WRITE?",
+        "why": "First = \"Red\" and Second = \"Blue\". Opening a file FOR WRITE starts it again from empty, so the old lines (including Green) are lost, and only Blue then Red are written. Keeping Green, or adding to the end of the old lines, would need the data to be kept and written back."
       }
     ],
     "written": [
@@ -2915,6 +3157,33 @@ export const PAPER2 = [
           "Function used in an expression, e.g. OUTPUT Largest(X, Y) (not with CALL)"
         ],
         "model": "FUNCTION Largest(A : INTEGER, B : INTEGER) RETURNS INTEGER\n    IF A > B\n      THEN\n        RETURN A\n      ELSE\n        RETURN B\n    ENDIF\nENDFUNCTION\n\nOUTPUT Largest(X, Y)"
+      },
+      {
+        "sub": "8.1a",
+        "q": "A sports club program stores the following data. Give the most appropriate data type for each: (a) the number of members, (b) the average age of the members, (c) a member’s grade letter, e.g. B, (d) whether a member has paid the annual fee, (e) the club’s postcode, e.g. KL 50480.",
+        "marks": 5,
+        "markScheme": [
+          "(a) Integer",
+          "(b) Real",
+          "(c) Char",
+          "(d) Boolean",
+          "(e) String – it contains letters and a space, and no calculations are done with it"
+        ]
+      },
+      {
+        "sub": "8.2",
+        "q": "The arrays Names[1:30] and Scores[1:30] hold the names and test scores of 30 students; Names[n] and Scores[n] belong to the same student. Write pseudocode that outputs the name of every student who achieved the highest score (there may be more than one), and then outputs how many students scored above the mean score.",
+        "marks": 6,
+        "markScheme": [
+          "Loops through all 30 elements (e.g. FOR Index ← 1 TO 30)",
+          "Highest initialised suitably (e.g. to Scores[1] or -1) and updated using >",
+          "Running total of the scores, and mean calculated as Total / 30 after the loop",
+          "A second loop, after the highest is known, outputs Names[Index] for EVERY score equal to the highest",
+          "Counts the scores that are greater than the mean",
+          "Outputs the count after the loop",
+          "Uses the same index for Names and Scores"
+        ],
+        "model": "DECLARE Index : INTEGER\nDECLARE Highest : INTEGER\nDECLARE Total : INTEGER\nDECLARE AboveCount : INTEGER\nDECLARE Mean : REAL\nHighest ← Scores[1]\nTotal ← 0\nFOR Index ← 1 TO 30\n    Total ← Total + Scores[Index]\n    IF Scores[Index] > Highest\n      THEN\n        Highest ← Scores[Index]\n    ENDIF\nNEXT Index\nMean ← Total / 30\nAboveCount ← 0\nFOR Index ← 1 TO 30\n    IF Scores[Index] = Highest\n      THEN\n        OUTPUT Names[Index]\n    ENDIF\n    IF Scores[Index] > Mean\n      THEN\n        AboveCount ← AboveCount + 1\n    ENDIF\nNEXT Index\nOUTPUT \"Number above the mean: \", AboveCount"
       }
     ]
   },
@@ -3768,10 +4037,10 @@ export const PAPER2 = [
         "sub": "9.4",
         "q": "What is wrong with the clause WHERE Genre = 'Racing' OR 'Sports'?",
         "options": [
-          "OR cannot be used in SQL",
-          "Text values must not be in quotes",
+          "OR cannot be used in SQL, so the two conditions must be split up",
+          "Text values must not be in quotes in a WHERE clause",
           "The second condition is missing the field name: it should be OR Genre = 'Sports'",
-          "It should use AND instead of OR"
+          "It should use AND instead of OR to combine the two conditions"
         ],
         "correct": 2,
         "hint": "Each side of OR must be a full condition.",
@@ -3803,6 +4072,117 @@ export const PAPER2 = [
         "correct": 0,
         "hint": "One clause chooses the fields; another chooses the records.",
         "why": "WHERE gives the condition that each record must meet. SELECT chooses which fields (columns) are shown, FROM names the table and ORDER BY only sorts."
+      },
+      {
+        "sub": "9.1",
+        "q": "How many fields and how many records are there in the FLIGHTS table?",
+        "code": "Table: FLIGHTS\nFlightID  Destination  Airline  Seats  Price   Direct\nF01       Paris        SkyJet   180    89.50   TRUE\nF02       Rome         AirBlue  150    120.00  FALSE\nF03       Madrid       SkyJet   200    75.00   TRUE\nF04       Berlin       Nordic   120    99.99   TRUE\nF05       Paris        AirBlue  160    110.00  FALSE\nF06       Oslo         Nordic   90     145.00  TRUE\nF07       Rome         SkyJet   180    95.00   TRUE\nF08       Lisbon       AirBlue  140    82.50   FALSE",
+        "options": [
+          "8 fields and 6 records",
+          "6 fields and 9 records",
+          "48 fields and 8 records",
+          "6 fields and 8 records"
+        ],
+        "correct": 3,
+        "hint": "Fields are columns and records are rows. Is the row of headings a record?",
+        "why": "There are 6 columns (FlightID, Destination, Airline, Seats, Price, Direct), so 6 fields, and 8 rows of data, so 8 records. The heading row holds field names, not data, so it is not a record; 48 is the number of individual data items."
+      },
+      {
+        "sub": "9.1",
+        "q": "Which field and data type pairing for the FLIGHTS table is NOT appropriate?",
+        "code": "Table: FLIGHTS\nFlightID  Destination  Airline  Seats  Price   Direct\nF01       Paris        SkyJet   180    89.50   TRUE\nF02       Rome         AirBlue  150    120.00  FALSE\nF03       Madrid       SkyJet   200    75.00   TRUE\nF04       Berlin       Nordic   120    99.99   TRUE\nF05       Paris        AirBlue  160    110.00  FALSE\nF06       Oslo         Nordic   90     145.00  TRUE\nF07       Rome         SkyJet   180    95.00   TRUE\nF08       Lisbon       AirBlue  140    82.50   FALSE",
+        "options": [
+          "Seats – integer",
+          "Price – real",
+          "FlightID – integer",
+          "Direct – Boolean"
+        ],
+        "correct": 2,
+        "hint": "Look carefully at what the values in each field contain.",
+        "why": "FlightID values such as F01 contain a letter, so they must be stored as text/alphanumeric, not integer. Seats is a whole number (integer), Price has decimals (real), and Direct is TRUE or FALSE (Boolean)."
+      },
+      {
+        "sub": "9.2",
+        "q": "Which field in the FLIGHTS table is the most suitable primary key?",
+        "code": "Table: FLIGHTS\nFlightID  Destination  Airline  Seats  Price   Direct\nF01       Paris        SkyJet   180    89.50   TRUE\nF02       Rome         AirBlue  150    120.00  FALSE\nF03       Madrid       SkyJet   200    75.00   TRUE\nF04       Berlin       Nordic   120    99.99   TRUE\nF05       Paris        AirBlue  160    110.00  FALSE\nF06       Oslo         Nordic   90     145.00  TRUE\nF07       Rome         SkyJet   180    95.00   TRUE\nF08       Lisbon       AirBlue  140    82.50   FALSE",
+        "options": [
+          "FlightID",
+          "Destination",
+          "Airline",
+          "Price"
+        ],
+        "correct": 0,
+        "hint": "The values must be unique now AND for every record added in the future.",
+        "why": "FlightID is designed to identify each flight uniquely. Destination and Airline already repeat (Paris, SkyJet). Every Price in the table happens to be different at the moment, but two flights could easily have the same price in future, so it cannot be guaranteed unique."
+      },
+      {
+        "sub": "9.2",
+        "q": "A school database uses Surname as the primary key of its STUDENTS table. What problem will this cause?",
+        "options": [
+          "Surnames are too long to be used in a primary key, which must be short and numeric",
+          "Two students with the same surname cannot both be stored, because each record must be uniquely identified",
+          "A text field can never be used as a primary key, so it must be changed to a number field",
+          "It will stop the table being sorted into alphabetical order of surname"
+        ],
+        "correct": 1,
+        "hint": "What must be true of every value in a primary key field?",
+        "why": "A primary key must be unique for every record, and surnames are often shared, so the second student with the same surname would be rejected. Text fields can be primary keys (e.g. a StudentID such as S0123), and the choice of key does not stop sorting."
+      },
+      {
+        "sub": "9.3",
+        "q": "Which record appears in the FIRST row of the output of this query?",
+        "code": "Table: FLIGHTS\nFlightID  Destination  Airline  Seats  Price   Direct\nF01       Paris        SkyJet   180    89.50   TRUE\nF02       Rome         AirBlue  150    120.00  FALSE\nF03       Madrid       SkyJet   200    75.00   TRUE\nF04       Berlin       Nordic   120    99.99   TRUE\nF05       Paris        AirBlue  160    110.00  FALSE\nF06       Oslo         Nordic   90     145.00  TRUE\nF07       Rome         SkyJet   180    95.00   TRUE\nF08       Lisbon       AirBlue  140    82.50   FALSE\n\nSELECT FlightID, Destination\nFROM FLIGHTS\nWHERE Airline = 'SkyJet'\nORDER BY Price;",
+        "options": [
+          "F07 Rome",
+          "F01 Paris",
+          "F03 Madrid",
+          "F06 Oslo"
+        ],
+        "correct": 2,
+        "hint": "Find the SkyJet flights first. With no ASC or DESC, which way does ORDER BY sort?",
+        "why": "SkyJet flights are F01 (89.50), F03 (75.00) and F07 (95.00). ORDER BY sorts in ascending order unless DESC is given, so the cheapest, F03 Madrid, comes first. F07 Rome would be first with DESC; F01 Paris is first only in the original table order; F06 is a Nordic flight."
+      },
+      {
+        "sub": "9.3",
+        "q": "How many records are returned by this query?",
+        "code": "Table: FLIGHTS\nFlightID  Destination  Airline  Seats  Price   Direct\nF01       Paris        SkyJet   180    89.50   TRUE\nF02       Rome         AirBlue  150    120.00  FALSE\nF03       Madrid       SkyJet   200    75.00   TRUE\nF04       Berlin       Nordic   120    99.99   TRUE\nF05       Paris        AirBlue  160    110.00  FALSE\nF06       Oslo         Nordic   90     145.00  TRUE\nF07       Rome         SkyJet   180    95.00   TRUE\nF08       Lisbon       AirBlue  140    82.50   FALSE\n\nSELECT Destination\nFROM FLIGHTS\nWHERE Seats >= 160;",
+        "options": [
+          "3",
+          "2",
+          "8",
+          "4"
+        ],
+        "correct": 3,
+        "hint": "Does >= include 160 itself?",
+        "why": "Flights with 160 or more seats are F01 (180), F03 (200), F05 (160) and F07 (180), so 4 records are returned. 3 leaves out F05, treating >= as >. The query returns one record per matching flight, even though Paris appears twice."
+      },
+      {
+        "sub": "9.4",
+        "q": "What is returned by this query?",
+        "code": "Table: FLIGHTS\nFlightID  Destination  Airline  Seats  Price   Direct\nF01       Paris        SkyJet   180    89.50   TRUE\nF02       Rome         AirBlue  150    120.00  FALSE\nF03       Madrid       SkyJet   200    75.00   TRUE\nF04       Berlin       Nordic   120    99.99   TRUE\nF05       Paris        AirBlue  160    110.00  FALSE\nF06       Oslo         Nordic   90     145.00  TRUE\nF07       Rome         SkyJet   180    95.00   TRUE\nF08       Lisbon       AirBlue  140    82.50   FALSE\n\nSELECT COUNT(*)\nFROM FLIGHTS\nWHERE Airline = 'AirBlue' OR Price < 90;",
+        "options": [
+          "5",
+          "6",
+          "1",
+          "3"
+        ],
+        "correct": 0,
+        "hint": "A record is counted once if EITHER condition is true.",
+        "why": "AirBlue flights are F02, F05 and F08. Flights under 90 are F01, F03 and F08. F08 meets both conditions but is counted only once: F01, F02, F03, F05, F08 = 5. 6 counts F08 twice; 1 is the answer with AND (only F08)."
+      },
+      {
+        "sub": "9.4",
+        "q": "What is returned by this query?",
+        "code": "Table: FLIGHTS\nFlightID  Destination  Airline  Seats  Price   Direct\nF01       Paris        SkyJet   180    89.50   TRUE\nF02       Rome         AirBlue  150    120.00  FALSE\nF03       Madrid       SkyJet   200    75.00   TRUE\nF04       Berlin       Nordic   120    99.99   TRUE\nF05       Paris        AirBlue  160    110.00  FALSE\nF06       Oslo         Nordic   90     145.00  TRUE\nF07       Rome         SkyJet   180    95.00   TRUE\nF08       Lisbon       AirBlue  140    82.50   FALSE\n\nSELECT SUM(Seats)\nFROM FLIGHTS\nWHERE Destination = 'Paris' OR Destination = 'Rome';",
+        "options": [
+          "4",
+          "670",
+          "340",
+          "0"
+        ],
+        "correct": 1,
+        "hint": "Add up the Seats of every flight to either city.",
+        "why": "Paris flights have 180 and 160 seats; Rome flights have 150 and 180. 180 + 160 + 150 + 180 = 670. 4 is the number of matching flights (COUNT), 340 is Paris only, and 0 would be returned with AND, because no flight has two destinations."
       }
     ],
     "written": [
@@ -3879,6 +4259,31 @@ export const PAPER2 = [
           "Length check on GameID – exactly 4 characters",
           "Type check on Stock – must be an integer"
         ]
+      },
+      {
+        "sub": "9.2",
+        "q": "A sports centre stores court bookings in a table with the fields MemberName, CourtNumber, BookingDate and StartTime. Explain why none of these fields would be suitable as the primary key, and suggest a suitable primary key.",
+        "marks": 3,
+        "markScheme": [
+          "A member can make many bookings, so MemberName values repeat",
+          "Each court is booked many times, and many bookings share a date or start time, so these fields repeat too",
+          "A primary key must have a unique value for every record",
+          "Add a new field, e.g. BookingID, with a unique value for each booking"
+        ]
+      },
+      {
+        "sub": "9.3",
+        "q": "Using the FLIGHTS table, write an SQL query to display the Destination and Price of every direct flight, with the most expensive first. State the first row of the output.",
+        "code": "Table: FLIGHTS\nFlightID  Destination  Airline  Seats  Price   Direct\nF01       Paris        SkyJet   180    89.50   TRUE\nF02       Rome         AirBlue  150    120.00  FALSE\nF03       Madrid       SkyJet   200    75.00   TRUE\nF04       Berlin       Nordic   120    99.99   TRUE\nF05       Paris        AirBlue  160    110.00  FALSE\nF06       Oslo         Nordic   90     145.00  TRUE\nF07       Rome         SkyJet   180    95.00   TRUE\nF08       Lisbon       AirBlue  140    82.50   FALSE",
+        "marks": 5,
+        "markScheme": [
+          "SELECT Destination, Price",
+          "FROM FLIGHTS",
+          "WHERE Direct = TRUE",
+          "ORDER BY Price DESC",
+          "First row: Oslo 145.00"
+        ],
+        "model": "SELECT Destination, Price\nFROM FLIGHTS\nWHERE Direct = TRUE\nORDER BY Price DESC;\n\nFirst row: Oslo  145.00"
       }
     ]
   },
@@ -5250,6 +5655,110 @@ export const PAPER2 = [
         "correct": 3,
         "hint": "\"Either … but not both\".",
         "why": "XOR outputs 1 when exactly one input is 1. OR would also sound the buzzer when both switches are pressed."
+      },
+      {
+        "sub": "10.1",
+        "q": "For X = A AND (NOT B), which inputs give X = 1?",
+        "options": [
+          "A = 1, B = 0",
+          "A = 0, B = 1",
+          "A = 1, B = 1",
+          "A = 0, B = 0"
+        ],
+        "correct": 0,
+        "hint": "Both inputs to the AND gate must be 1.",
+        "why": "AND needs both of its inputs to be 1: A = 1 and NOT B = 1, so B = 0. With B = 1, NOT B is 0 and X = 0; with A = 0, X = 0 whatever B is."
+      },
+      {
+        "sub": "10.1",
+        "q": "The output of a two-input OR gate is 0. What can you conclude about its inputs?",
+        "options": [
+          "At least one input is 0",
+          "Exactly one input is 1",
+          "Both inputs are 0",
+          "Both inputs are 1"
+        ],
+        "correct": 2,
+        "hint": "How many 1s does it take to make an OR gate output 1?",
+        "why": "An OR gate outputs 1 if at least one input is 1, so an output of 0 means neither input is 1: both are 0. “At least one input is 0” is true but not enough, because 0 and 1 would give an output of 1."
+      },
+      {
+        "sub": "10.2",
+        "q": "Both inputs of a NAND gate are connected to the same input A. What is the output?",
+        "options": [
+          "Always 1",
+          "Always 0",
+          "A",
+          "NOT A"
+        ],
+        "correct": 3,
+        "hint": "Work out the output when A = 0 and when A = 1.",
+        "why": "If A = 0 the gate receives 0 and 0, so NAND gives 1. If A = 1 it receives 1 and 1, so NAND gives 0. The output is always the opposite of A, so the gate behaves as a NOT gate."
+      },
+      {
+        "sub": "10.3",
+        "q": "A and B are the inputs to a NAND gate (output P). B and C are the inputs to an OR gate (output Q). P and Q are the inputs to an AND gate with output X. Which expression is correct?",
+        "options": [
+          "X = (A AND B) NAND (B OR C)",
+          "X = (A NAND B) AND (B OR C)",
+          "X = (A NAND B) OR (B AND C)",
+          "X = A NAND (B AND (B OR C))"
+        ],
+        "correct": 1,
+        "hint": "Write P and Q separately first, then combine them with the final gate.",
+        "why": "P = A NAND B and Q = B OR C, and the final gate is AND, so X = (A NAND B) AND (B OR C). The first option uses NAND as the final gate, the second swaps the OR and AND gates, and the last feeds A straight into the final gate."
+      },
+      {
+        "sub": "10.3",
+        "q": "For X = (A NOR B) XOR (B AND C), which input combination gives X = 1?",
+        "options": [
+          "A = 0, B = 1, C = 0",
+          "A = 0, B = 1, C = 1",
+          "A = 1, B = 0, C = 1",
+          "A = 1, B = 1, C = 0"
+        ],
+        "correct": 1,
+        "hint": "Work out each bracket separately for each option, then apply XOR.",
+        "why": "For A = 0, B = 1, C = 1: A NOR B = 0 and B AND C = 1, and 0 XOR 1 = 1. In each of the other options both brackets are 0 (for example 0, 1, 0 gives NOR = 0 and AND = 0), and 0 XOR 0 = 0."
+      },
+      {
+        "sub": "10.4",
+        "q": "For X = (A OR B) AND (NOT (B AND C)), in how many rows of the 8-row truth table is X = 1?",
+        "options": [
+          "3",
+          "5",
+          "6",
+          "4"
+        ],
+        "correct": 3,
+        "hint": "X = 1 needs A OR B = 1, and B and C must not both be 1.",
+        "why": "A OR B = 1 in 6 rows (all except 000 and 001). Of these, B AND C = 1 in 011 and 111, which must be removed. That leaves 010, 100, 101 and 110: 4 rows. 6 forgets the NOT (B AND C) part."
+      },
+      {
+        "sub": "10.5",
+        "q": "An alarm A sounds if the door is opened (D = 1) while the system is switched on (S = 1), or if a window is broken (W = 1) at any time. Which expression is correct?",
+        "options": [
+          "A = D AND (S OR W)",
+          "A = (D OR S) AND W",
+          "A = (D AND S) OR W",
+          "A = (D XOR S) OR W"
+        ],
+        "correct": 2,
+        "hint": "“At any time” means one input works on its own.",
+        "why": "The door only matters when the system is on, so D AND S are grouped; a broken window sounds the alarm on its own, so it is ORed: (D AND S) OR W. D AND (S OR W) would ignore a broken window unless the door were open."
+      },
+      {
+        "sub": "10.5",
+        "q": "A machine M runs only if exactly one of two operators is pressing their start button (P = 1 or Q = 1) and the safety guard is closed. The guard input G is 1 when the guard is open. Which expression is correct?",
+        "options": [
+          "M = (P XOR Q) AND (NOT G)",
+          "M = (P OR Q) AND (NOT G)",
+          "M = (P XOR Q) AND G",
+          "M = (P XOR Q) OR (NOT G)"
+        ],
+        "correct": 0,
+        "hint": "“Exactly one” and “closed” are the key phrases.",
+        "why": "Exactly one button pressed is P XOR Q, and the guard is closed when G = 0, which is NOT G. Both must be true, so they are joined by AND. OR in the first bracket would also allow both buttons; using G would run the machine with the guard open."
       }
     ],
     "written": [
@@ -5315,6 +5824,66 @@ export const PAPER2 = [
           "(b) Rows 110, 111: X = 0, 0"
         ],
         "model": "X = (A AND B) NOR (B XOR C)\n\nA  B  C  P = A AND B  Q = B XOR C  X = P NOR Q\n0  0  0       0            0            1\n0  0  1       0            1            0\n0  1  0       0            1            0\n0  1  1       0            0            1\n1  0  0       0            0            1\n1  0  1       0            1            0\n1  1  0       1            1            0\n1  1  1       1            0            0"
+      },
+      {
+        "sub": "10.1",
+        "q": "Complete the truth table for P = NOT (A AND B) and Q = (NOT A) AND (NOT B). State whether P and Q are equivalent, and explain your answer.",
+        "table": {
+          "head": [
+            "A",
+            "B",
+            "P = NOT (A AND B)",
+            "Q = (NOT A) AND (NOT B)"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "",
+              ""
+            ],
+            [
+              "0",
+              "1",
+              "",
+              ""
+            ],
+            [
+              "1",
+              "0",
+              "",
+              ""
+            ],
+            [
+              "1",
+              "1",
+              "",
+              ""
+            ]
+          ]
+        },
+        "marks": 4,
+        "markScheme": [
+          "P column: 1, 1, 1, 0",
+          "Q column: 1, 0, 0, 0",
+          "P and Q are not equivalent",
+          "They give different outputs when exactly one input is 1 (rows 01 and 10)"
+        ],
+        "model": "A  B  P  Q\n0  0  1  1\n0  1  1  0\n1  0  1  0\n1  1  0  0\n\nNot equivalent: P = 1 but Q = 0 for inputs 01 and 10."
+      },
+      {
+        "sub": "10.3",
+        "q": "In a logic circuit, A and B are the inputs to an XOR gate (output P). C is the input to a NOT gate (output Q). P and Q are the inputs to an AND gate (output R). R and A are the inputs to an OR gate whose output is X. (a) Write the logic expression for X. (b) State the value of X when A = 0, B = 1, C = 0, and when A = 0, B = 1, C = 1. (c) State the value of X whenever A = 1, and explain why.",
+        "marks": 5,
+        "markScheme": [
+          "(a) A XOR B for P, and NOT C for Q",
+          "(a) The two joined by AND: (A XOR B) AND (NOT C)",
+          "(a) X = ((A XOR B) AND (NOT C)) OR A, with correct brackets",
+          "(b) A = 0, B = 1, C = 0 gives X = 1",
+          "(b) A = 0, B = 1, C = 1 gives X = 0",
+          "(c) X = 1, because A is an input to the final OR gate, so its output is 1 whatever R is"
+        ],
+        "model": "X = ((A XOR B) AND (NOT C)) OR A\n\nA = 0, B = 1, C = 0: P = 1, Q = 1, R = 1, X = 1\nA = 0, B = 1, C = 1: P = 1, Q = 0, R = 0, X = 0"
       }
     ]
   }

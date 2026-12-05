@@ -991,7 +991,7 @@
       html += '<div style="width:2px;height:.7rem;background:#cbd5e1;"></div>';
       html += '<div style="width:100%;padding:.6rem;border:2px dashed #fb7185;border-radius:.7rem;background:rgba(255,241,242,.6);display:flex;align-items:center;justify-content:space-between;font-size:.7rem;color:#9f1239;">' +
         '<span style="display:flex;align-items:center;gap:.5rem;"><span style="font-size:1rem;">✂️</span><strong>DELAYERED LAYER:</strong> Middle Supervisors &amp; Deputy Managers Removed</span>' +
-        '<span style="font:650 .58rem/1 var(--font-mono,monospace);background:#fecdd3;padding:.2rem .4rem;border-radius:.3rem;">Wage Overhead Saved ($$$)</span></div>';
+        '<span style="font:650 .58rem/1 var(--font-mono,monospace);background:#fecdd3;padding:.2rem .4rem;border-radius:.3rem;">Wage Overhead Saved (£££)</span></div>';
       html += '<div style="width:2px;height:.7rem;background:#cbd5e1;"></div>';
       html += '<div style="width:100%;padding:.65rem;border-radius:.7rem;background:var(--surface-practice,rgba(241,245,249,.8));border:1px solid #cbd5e1;text-align:center;font-size:.7rem;color:var(--surface-text,#334155);">' +
         'Remaining Managers now directly supervise wider frontline teams!' +
@@ -1065,7 +1065,7 @@
           '<line x1="50" y1="230" x2="680" y2="230" stroke="#CBD5E1" stroke-width="2" />' +
           '<line x1="50" y1="20" x2="50" y2="230" stroke="#CBD5E1" stroke-width="2" />' +
           '<line x1="50" y1="180" x2="680" y2="180" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4" />' +
-          '<text x="56" y="176" font-size="10" fill="#94a3b8" font-family="monospace">Break-even / Profit = $0</text>' +
+          '<text x="56" y="176" font-size="10" fill="#94a3b8" font-family="monospace">Break-even / Profit = £0</text>' +
           '<line x1="180" y1="20" x2="180" y2="230" stroke="#F1F5F9" stroke-width="2" stroke-dasharray="3 3" />' +
           '<line x1="330" y1="20" x2="330" y2="230" stroke="#F1F5F9" stroke-width="2" stroke-dasharray="3 3" />' +
           '<line x1="490" y1="20" x2="490" y2="230" stroke="#F1F5F9" stroke-width="2" stroke-dasharray="3 3" />' +
@@ -1153,7 +1153,7 @@
     return '<div style="' + VIS.grid4 + '">' +
       '<div style="' + VIS.whiteCard + ';text-align:center;">' +
         '<span style="' + VIS.monoLabel + '">Contribution / Unit</span>' +
-        '<span style="font:700 1.15rem/1.2 var(--font-mono,monospace);color:var(--surface-text,#0F2042);">$' + d.contribution + '</span>' +
+        '<span style="font:700 1.15rem/1.2 var(--font-mono,monospace);color:var(--surface-text,#0F2042);">£' + d.contribution + '</span>' +
         '<span style="' + VIS.tinyText + ';display:block;">Price − Variable</span></div>' +
       '<div style="' + VIS.whiteCard + ';text-align:center;">' +
         '<span style="' + VIS.monoLabel + '">Break-Even Output</span>' +
@@ -1165,19 +1165,19 @@
         '<span style="' + VIS.tinyText + ';display:block;">Current − Break-Even</span></div>' +
       '<div style="' + VIS.whiteCard + ';text-align:center;">' +
         '<span style="' + VIS.monoLabel + '">Profit / (Loss)</span>' +
-        '<span style="font:700 1.15rem/1.2 var(--font-mono,monospace);color:' + (d.profitOrLoss >= 0 ? '#059669' : '#e11d48') + ';">$' + fmt(d.profitOrLoss) + '</span>' +
+        '<span style="font:700 1.15rem/1.2 var(--font-mono,monospace);color:' + (d.profitOrLoss >= 0 ? '#059669' : '#e11d48') + ';">£' + fmt(d.profitOrLoss) + '</span>' +
         '<span style="' + VIS.tinyText + ';display:block;">Total Rev − Total Cost</span></div>' +
     '</div>';
   }
 
   function breakEvenChartHtml(d) {
     var s = '';
-    s += '<svg viewBox="0 0 ' + d.W + ' ' + d.H + '" style="width:100%;height:auto;" role="img" aria-label="Break-even chart. Total cost line starts at $' + fmt(d.be.fixedCosts) + ' fixed costs and rises by $' + d.be.variableCost + ' per unit. Total revenue line rises by $' + d.be.sellingPrice + ' per unit. Break-even at ' + fmt(d.breakEvenUnits) + ' units.">';
+    s += '<svg viewBox="0 0 ' + d.W + ' ' + d.H + '" style="width:100%;height:auto;" role="img" aria-label="Break-even chart. Total cost line starts at £' + fmt(d.be.fixedCosts) + ' fixed costs and rises by £' + d.be.variableCost + ' per unit. Total revenue line rises by £' + d.be.sellingPrice + ' per unit. Break-even at ' + fmt(d.breakEvenUnits) + ' units.">';
     s += '<polygon points="' + d.lossPoly + '" fill="#FEE2E2" opacity="0.75" />';
     s += '<polygon points="' + d.profitPoly + '" fill="#DCFCE7" opacity="0.75" />';
     d.yTicks.forEach(function (tick) {
       s += '<line x1="' + d.padL + '" y1="' + r2(d.y(tick)) + '" x2="' + (d.W - d.padR) + '" y2="' + r2(d.y(tick)) + '" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4" />';
-      s += '<text x="' + (d.padL - 6) + '" y="' + r2(d.y(tick) + 3.5) + '" font-size="9" text-anchor="end" fill="#94a3b8" font-family="monospace">$' + fmt(Math.round(tick / 1000)) + 'k</text>';
+      s += '<text x="' + (d.padL - 6) + '" y="' + r2(d.y(tick) + 3.5) + '" font-size="9" text-anchor="end" fill="#94a3b8" font-family="monospace">£' + fmt(Math.round(tick / 1000)) + 'k</text>';
     });
     s += '<line x1="' + d.padL + '" y1="' + r2(d.y(0)) + '" x2="' + (d.W - d.padR) + '" y2="' + r2(d.y(0)) + '" stroke="#94A3B8" stroke-width="2" />';
     s += '<line x1="' + d.padL + '" y1="' + d.padT + '" x2="' + d.padL + '" y2="' + r2(d.y(0)) + '" stroke="#94A3B8" stroke-width="2" />';
@@ -1228,9 +1228,9 @@
         '<button type="button" data-act="be-reset" style="color:#2563eb;background:none;border:0;font:700 .7rem/1 var(--font-mono,monospace);cursor:pointer;text-decoration:underline;">Reset</button>' +
       '</div>' +
       '<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;">' +
-        breakEvenSlider('fixedCosts', 'Fixed Costs:', '$' + fmt(be.fixedCosts), 5000, 40000, 1000, be.fixedCosts, '#2563eb') +
-        breakEvenSlider('sellingPrice', 'Selling Price / unit:', '$' + be.sellingPrice, 30, 100, 1, be.sellingPrice, '#059669') +
-        breakEvenSlider('variableCost', 'Variable Cost / unit:', '$' + be.variableCost, 5, be.sellingPrice - 1, 1, be.variableCost, '#d97706') +
+        breakEvenSlider('fixedCosts', 'Fixed Costs:', '£' + fmt(be.fixedCosts), 5000, 40000, 1000, be.fixedCosts, '#2563eb') +
+        breakEvenSlider('sellingPrice', 'Selling Price / unit:', '£' + be.sellingPrice, 30, 100, 1, be.sellingPrice, '#059669') +
+        breakEvenSlider('variableCost', 'Variable Cost / unit:', '£' + be.variableCost, 5, be.sellingPrice - 1, 1, be.variableCost, '#d97706') +
         breakEvenSlider('currentOutput', 'Current Output:', fmt(be.currentOutput) + ' units', 0, Math.max(3000, Math.ceil(d.breakEvenExact * 2.5)), 50, be.currentOutput, '#7c3aed') +
       '</div></div>';
 
@@ -1253,9 +1253,9 @@
     var d = breakEvenCompute();
     var be = d.be;
     var labels = {
-      fixedCosts: '$' + fmt(be.fixedCosts),
-      sellingPrice: '$' + be.sellingPrice,
-      variableCost: '$' + be.variableCost,
+      fixedCosts: '£' + fmt(be.fixedCosts),
+      sellingPrice: '£' + be.sellingPrice,
+      variableCost: '£' + be.variableCost,
       currentOutput: fmt(be.currentOutput) + ' units'
     };
     Object.keys(labels).forEach(function (k) {

@@ -16,7 +16,8 @@ const goodFont = 'Source+Serif+4:opsz,wght@8..60,400..700';
 test('404 and legacy pages load the working Google Fonts stylesheet', () => {
   for (const [name, html] of pages) {
     assert.ok(!html.includes(badFont), `${name} still has the malformed italic Source Serif 4 request`);
-    assert.ok(html.includes(goodFont), `${name} is missing the working Source Serif 4 request`);
+    // legacy.html is now only a redirect to the study site and loads no fonts
+    if (name !== 'legacy.html') assert.ok(html.includes(goodFont), `${name} is missing the working Source Serif 4 request`);
   }
 });
 

@@ -4110,7 +4110,7 @@ PAGES.topics={t:'All topics',html:()=>{let n=0;const IDX={};try{searchIndex().fo
   tpQ.oninput=filt;tpP.onclick=e=>{const b=e.target.closest('button');if(!b)return;pp=b.dataset.p;tpP.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));filt();};}};
 
 /* ================= PRIVACY: notice, first-visit banner, delete my data ================= */
-const PRIV_UPDATED='25 November 2026';
+const PRIV_UPDATED='5 December 2026';
 const Privacy={
  groups(){const all=Object.keys(localStorage).filter(k=>/^rm/.test(k));const has=re=>all.filter(k=>re.test(k));
   return [
@@ -4125,16 +4125,16 @@ const Privacy={
   if(ids.includes('progress')||ids.includes('class')||ids.includes('admin')){location.hash='privacy';location.reload();}else{toast('Deleted');route();}},
  notice(){try{if(localStorage.getItem('rm_privacy_ok'))return;}catch(e){return;}if(document.getElementById('privbar'))return;
   const b=document.createElement('div');b.id='privbar';b.setAttribute('role','region');b.setAttribute('aria-label','Privacy');
-  b.innerHTML=`<p><b>Your data stays on this device.</b> RM Revise has no accounts, no cookies, no tracking and no adverts. Your progress is saved in this browser only, and you can delete it at any time.</p><div class="pb-a"><a class="btn ghost sm" href="#privacy">Privacy notice</a><button class="btn sm" id="pbOk">Got it</button></div>`;
+  b.innerHTML=`<p><b>Your data stays on this device.</b> RM Revise has no accounts, no cookies and no adverts. Page visits are only counted anonymously. Your progress is saved in this browser only, and you can delete it at any time.</p><div class="pb-a"><a class="btn ghost sm" href="#privacy">Privacy notice</a><button class="btn sm" id="pbOk">Got it</button></div>`;
   document.body.appendChild(b);document.getElementById('pbOk').onclick=()=>{try{localStorage.setItem('rm_privacy_ok','1');}catch(e){}b.remove();};
   b.querySelector('a').addEventListener('click',()=>{});}};
 
-PAGES.privacy={t:'Privacy',html:()=>`${head('About','Privacy notice',`Short version: everything you do on RM Revise is saved in your own browser and nowhere else. No accounts, no cookies, no tracking, no adverts. Last updated ${PRIV_UPDATED}.`)}
+PAGES.privacy={t:'Privacy',html:()=>`${head('About','Privacy notice',`Short version: everything you do on RM Revise is saved in your own browser and nowhere else. No accounts, no cookies, no adverts. Page visits are only counted anonymously. Last updated ${PRIV_UPDATED}.`)}
  <div class="privgrid">
- <div class="card"><h3 style="margin-top:0">What is saved, and where</h3><p>Only in this browser, on this device, using its built-in storage (localStorage). RM Revise has no server or database, and nothing you do is sent to the website, to the school, or to anyone else.</p>
+ <div class="card"><h3 style="margin-top:0">What is saved, and where</h3><p>Only in this browser, on this device, using its built-in storage (localStorage). RM Revise has no server or database, and your progress is never sent to the website, to the school, or to anyone else.</p>
   <ul class="plist"><li><b>Your progress</b>: syllabus ticks, lessons done, quiz and challenge scores, written-question marks, sketches.</li><li><b>Your game stats</b>: XP, streak, cosmetics, and the display name you pick.</li><li><b>Friends you add</b>: their card (display name, avatar, scores).</li><li><b>Class updates</b> you open: your teacher's announcements, goals, questions and class board.</li></ul>
   <p class="small muted">Tip: use a nickname as your display name. RM Revise never asks for your real name, email, student number or password.</p></div>
- <div class="card"><h3 style="margin-top:0">What is not collected</h3><ul class="plist"><li>No sign-in, email address, student number or password.</li><li>No cookies, analytics, tracking pixels or adverts.</li><li>No location, camera, microphone or contacts.</li><li>No outside services: the fonts and the 3D library are part of the site, so your browser does not contact Google or any other company while you revise.</li></ul>
+ <div class="card"><h3 style="margin-top:0">What is not collected</h3><ul class="plist"><li>No sign-in, email address, student number or password.</li><li>No cookies, tracking pixels or adverts.</li><li>Page visits are counted with GoatCounter, as on every Fresh page: the page address, the site you came from, your browser, screen size and approximate country. It sets no cookies, does not store your IP address and cannot identify you.</li><li>No location, camera, microphone or contacts.</li><li>The fonts and the 3D library are part of the site, so your browser does not contact Google while you revise.</li></ul>
   <p class="small muted">The only outside links are to Cambridge (syllabus and past papers), and those open only when you click them.</p></div>
  <div class="card"><h3 style="margin-top:0">Links you share</h3><ul class="plist"><li><b>Sync link</b>: holds a copy of your progress so you can open it on your other devices. The data sits after the # in the link, and browsers never send that part to a website. Keep it private: anyone with it can copy your progress, though they can't change yours.</li><li><b>Card link</b>: holds only your display name, avatar and scores. Share it with people you want on your leaderboard.</li><li><b>Class board</b>: your teacher only sees your card if you send it to them yourself.</li></ul>
   <p class="small muted">A link you have already sent is a copy. Deleting data here cannot recall it, so ask the person to remove you (friends can tap your name, then "Remove from my leaderboard").</p></div>

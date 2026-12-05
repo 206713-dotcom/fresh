@@ -1692,7 +1692,7 @@
         'official Cambridge portals and Google Drive storage links.</p>' +
         '<div class="' + CLS.archiveStripLinks + '">' +
           stripLink("https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-business-0264/", "Cambridge 0264 Qualification Portal") +
-          stripLink("https://pastpapers.papacambridge.com/papers/caie/igcse-business-studies-0450", "PapaCambridge 0450 Archive") +
+          stripLink("https://pastpapers.papacambridge.com/papers/caie/igcse-business-studies-0450", "Old past papers archive (PapaCambridge, 0450)") +
         '</div></div>';
       root.innerHTML = html;
     }
@@ -3758,7 +3758,7 @@
       '<text x="540" y="180" text-anchor="end" fill="#97532b" font-size="9" font-weight="700">Total cost</text>',
       "Break-even chart showing revenue, total cost and the break-even point");
     var fields = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem;margin-bottom:.8rem">';
-    var labels = [["fixed", "Fixed costs ($)"], ["price", "Price per unit ($)"], ["variable", "Variable cost/unit ($)"], ["volume", "Current output (units)"]];
+    var labels = [["fixed", "Fixed costs (£)"], ["price", "Price per unit (£)"], ["variable", "Variable cost/unit (£)"], ["volume", "Current output (units)"]];
     for (var i = 0; i < labels.length; i++) {
       fields += '<label style="font:650 .7rem/1.4 var(--font-mono,monospace);color:#64748b">' + labels[i][1] +
         '<input type="number" min="0" step="any" value="' + h(be[labels[i][0]]) + '" data-be="' + labels[i][0] +
@@ -3768,10 +3768,10 @@
     return '<p style="' + SD_STYLE.intro + '"><strong>Break-even output = fixed costs ÷ contribution per unit.</strong> Change the numbers to see how the break-even point and profit change.</p>' +
       fields +
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem">' +
-        '<div style="' + SD_STYLE.card + '"><div style="font:650 .68rem var(--font-mono,monospace);color:#64748b">CONTRIBUTION / UNIT</div><div style="font-size:1.4rem;font-weight:800">$' + fmt(contribution) + '</div><div style="font-size:.72rem;color:#64748b">price − variable cost</div></div>' +
+        '<div style="' + SD_STYLE.card + '"><div style="font:650 .68rem var(--font-mono,monospace);color:#64748b">CONTRIBUTION / UNIT</div><div style="font-size:1.4rem;font-weight:800">£' + fmt(contribution) + '</div><div style="font-size:.72rem;color:#64748b">price − variable cost</div></div>' +
         '<div style="' + SD_STYLE.card + '"><div style="font:650 .68rem var(--font-mono,monospace);color:#64748b">BREAK-EVEN OUTPUT</div><div style="font-size:1.4rem;font-weight:800">' + fmt(units) + ' units</div><div style="font-size:.72rem;color:#64748b">fixed ÷ contribution</div></div>' +
         '<div style="' + SD_STYLE.card + '"><div style="font:650 .68rem var(--font-mono,monospace);color:#64748b">MARGIN OF SAFETY</div><div style="font-size:1.4rem;font-weight:800">' + fmt(volume - units) + ' units</div><div style="font-size:.72rem;color:#64748b">current output − break-even</div></div>' +
-        '<div style="' + SD_STYLE.card + '"><div style="font:650 .68rem var(--font-mono,monospace);color:#64748b">PROFIT AT OUTPUT</div><div style="font-size:1.4rem;font-weight:800;color:' + (profit >= 0 ? "#047857" : "#be123c") + '">$' + fmt(profit) + '</div><div style="font-size:.72rem;color:#64748b">revenue − total cost</div></div>' +
+        '<div style="' + SD_STYLE.card + '"><div style="font:650 .68rem var(--font-mono,monospace);color:#64748b">PROFIT AT OUTPUT</div><div style="font-size:1.4rem;font-weight:800;color:' + (profit >= 0 ? "#047857" : "#be123c") + '">£' + fmt(profit) + '</div><div style="font-size:.72rem;color:#64748b">revenue − total cost</div></div>' +
       '</div>' + chart;
   }
   function sdFinanceContent() {

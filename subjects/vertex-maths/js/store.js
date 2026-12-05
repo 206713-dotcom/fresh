@@ -58,7 +58,7 @@ export const SETTING_OPTIONS = Object.freeze({
 });
 export const DEFAULT_SETTINGS = Object.freeze({theme: 'system', captionSize: 'm', captions: true, speed: 1, pauseAtTry: false, reduceMotion: false});
 
-/** The 12 badges. `icon` is a generic icon name for ui.js icon(). */
+/** The badges (MathQuest's 12 and six for competition practice). `icon` is a generic icon name for ui.js icon(). */
 export const BADGES = deepFreeze([
   {id: 'first-correct', name: 'First steps', description: 'Answer a practice question correctly.', icon: 'check'},
   {id: 'correct-100', name: 'Century', description: 'Answer 100 practice questions correctly.', icon: 'target'},
@@ -71,7 +71,13 @@ export const BADGES = deepFreeze([
   {id: 'streak-7', name: 'Week strong', description: 'Meet your daily goal 7 days in a row.', icon: 'flame'},
   {id: 'streak-30', name: 'Unstoppable', description: 'Meet your daily goal 30 days in a row.', icon: 'flame'},
   {id: 'mistake-cleared', name: 'Fixed it', description: 'Clear a question from your mistakes notebook.', icon: 'refresh'},
-  {id: 'night-owl', name: 'Night owl', description: 'Earn XP between 10 pm and 4 am.', icon: 'moon'}
+  {id: 'night-owl', name: 'Night owl', description: 'Earn XP between 10 pm and 4 am.', icon: 'moon'},
+  {id: 'contest-10', name: 'Contender', description: 'Solve or review 10 contest problems.', icon: 'medal'},
+  {id: 'contest-50', name: 'Problem hunter', description: 'Solve or review 50 contest problems.', icon: 'trophy'},
+  {id: 'mock-first', name: 'Exam conditions', description: 'Finish a paper in the contest simulator.', icon: 'clock'},
+  {id: 'mock-full', name: 'Full distance', description: 'Finish a full-length simulator paper.', icon: 'target'},
+  {id: 'mock-80', name: 'Top of the paper', description: 'Score 80% or more on a full-length simulator paper.', icon: 'star'},
+  {id: 'daily-7', name: 'Daily habit', description: 'Do the Daily five 7 days in a row.', icon: 'flame'}
 ]);
 const BADGE_IDS = new Set(BADGES.map(b => b.id));
 
@@ -111,7 +117,7 @@ const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
 const int = (v, lo, hi) => (finite(v) ? clamp(Math.round(v), lo, hi) : lo);
 const ID_RE = /^[A-Za-z0-9_][\w-]{0,79}$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-const CLAIM_RE = /^mq2:\S{1,300}$/;
+const CLAIM_RE = new RegExp(`^${CLAIM_PREFIX}\\S{1,300}$`);
 const MISTAKE_RE = /^\S{1,200}$/;
 /** A topic id (also safe as an object key). */
 const isId = k => typeof k === 'string' && k !== '__proto__' && ID_RE.test(k);
@@ -386,8 +392,52 @@ const BADGE_RULES = {
   'streak-7': (s, ctx) => streakDays(s, ctx) >= 7,
   'streak-30': (s, ctx) => streakDays(s, ctx) >= 30,
   'mistake-cleared': (s, ctx) => !!ctx.events.cleared,
-  'night-owl': (s, ctx) => !!ctx.events.night
+  'night-owl': (s, ctx) => !!ctx.events.night,
+  'contest-10': () => contestDone() >= 10,
+  'contest-50': () => contestDone() >= 50,
+  'mock-first': () => mockPapers().length > 0,
+  'mock-full': () => mockPapers().some(a => !a.short && a.paperId !== 'daily' && a.paperId !== 'sprint'),
+  'mock-80': () => mockPapers().some(a => !a.short && a.paperId !== 'daily' && a.paperId !== 'sprint' && a.max && a.score / a.max >= 0.8),
+  'daily-7': () => dailyRun() >= 7
 };
+
+/**
+ * Records kept under their own keys that backups carry too: contest problems, proof notes and Lab setups
+ * (v1's key), simulator papers and speed-drill bests. An unfinished simulator paper is not included.
+ */
+export const EXTRA_KEYS = Object.freeze(['vertex-maths-progress-v1', 'vertex.v2.mocks', 'vertex.v2.drills', 'vertex.v2.cards', 'vertex.v2.notes', 'vertex.v2.times']);
+function readExtras() {
+  const out = {};
+  for (const k of EXTRA_KEYS) { try { const v = JSON.parse(globalThis.localStorage?.getItem(k) ?? 'null'); if (v && typeof v === 'object') out[k] = v; } catch { /* skip */ } }
+  return out;
+}
+function writeExtras(extras) {
+  if (!isObj(extras)) return;
+  for (const k of EXTRA_KEYS) {
+    const v = extras[k];
+    const okShape = k === 'vertex.v2.mocks' ? Array.isArray(v) : isObj(v);
+    if (!okShape) continue;
+    try { globalThis.localStorage?.setItem(k, JSON.stringify(v)); } catch { /* storage full or blocked */ }
+  }
+  // Clean restored contest progress (drops unknown problem ids etc.) without loading the bank up front.
+  if (isObj(extras['vertex-maths-progress-v1'])) import('./contest-progress.js').then(cp => cp.update(() => {})).catch(() => {});
+}
+
+// Competition badges read the contest-problem and simulator records (their own storage keys).
+const readKey = k => { try { return JSON.parse(globalThis.localStorage?.getItem(k) ?? 'null'); } catch { return null; } };
+function contestDone() {
+  const c = readKey('vertex-maths-progress-v1')?.completed;
+  return c && typeof c === 'object' ? Object.keys(c).length : 0;
+}
+function mockPapers() { const h = readKey('vertex.v2.mocks'); return Array.isArray(h) ? h : []; }
+/** Longest run of consecutive days with a Daily five. */
+function dailyRun() {
+  const day = t => { const d = new Date(t); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; };
+  const days = [...new Set(mockPapers().filter(a => a.paperId === 'daily').map(a => day(a.at)))].sort((a, b) => a - b);
+  let best = 0, run = 0;
+  days.forEach((d, i) => { run = i && d === days[i - 1] + 1 ? run + 1 : 1; best = Math.max(best, run); });
+  return best;
+}
 
 /** Award any badges newly earned in draft `d`; returns the BADGES entries awarded. */
 function awardBadges(d, ctx) {
@@ -969,7 +1019,7 @@ export function createStore(options = {}) {
     },
 
     /**
-     * Claim GIS Points once (claim is prefixed with 'mq2:' unless it already is).
+     * Claim GIS Points once (claim is prefixed with CLAIM_PREFIX unless it already is).
      * @returns {number} points sent to the wallet (0 when already claimed or no wallet)
      */
     claimPoints(amount, label, claim) {
@@ -1077,7 +1127,7 @@ export function createStore(options = {}) {
     },
 
     /** The backup file text: {app:'MathQuest', v:2, exported, data}. */
-    backup: () => JSON.stringify({app: SUBJECT, v: 2, exported: new Date(now()).toISOString(), data: persisted()}),
+    backup: () => JSON.stringify({app: SUBJECT, v: 2, exported: new Date(now()).toISOString(), data: persisted(), extras: readExtras()}),
 
     /**
      * Restore a backup file's text. v2 files replace the state (validated); v1 files
@@ -1094,6 +1144,7 @@ export function createStore(options = {}) {
       if (file.v === 2 || (file.v === undefined && file.data.v === 2)) {
         // Gear was paid for with points that backups do not carry: a restore keeps every copy owned now.
         commit({...file.data, gear: mergeGear(state.gear, own(file.data, 'gear'))});
+        writeExtras(own(file, 'extras'));
         return {ok: true, version: 2};
       }
       if (file.v === 1 || file.v === undefined) {

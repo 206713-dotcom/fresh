@@ -19,6 +19,10 @@ function setRow(label, desc, control, id) {
   return h('div', {class: 'set-row'}, h('div', {class: 'set-text'}, h('span', {class: 'set-label', id}, label), desc ? h('span', {class: 'set-desc muted small'}, desc) : null), control);
 }
 
+import {history as mockHistory, dailyStatus, paperById} from '../mock.js';
+import {PROBLEMS} from '../../data/problems.js';
+import * as cp from '../contest-progress.js';
+
 export async function render(view, ctx) {
   const {store} = ctx;
   ctx.setTitle('Me');
@@ -57,6 +61,43 @@ export async function render(view, ctx) {
       h('div', {class: 'card card-pad me-course'},
         h('p', {class: 'eyebrow'}, 'Level'), h('h2', null, course ? courseLabel(course) : 'No level chosen'),
         h('button', {type: 'button', class: 'btn btn-secondary btn-sm', on: {click: () => ctx.openCourse()}}, course ? 'Change level' : 'Choose a level'))));
+
+    // the last 14 days of XP
+    const today = new Date();
+    const days14 = Array.from({length: 14}, (_, i) => { const d = new Date(today); d.setDate(d.getDate() - 13 + i); return d; });
+    const key = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const vals = days14.map(d => s.days?.[key(d)] || 0);
+    const top = Math.max(st.goal, ...vals);
+    root.append(h('section', {class: 'section', 'aria-labelledby': 'act-h'},
+      h('div', {class: 'section-head'}, h('h2', {id: 'act-h'}, 'Last 14 days'), h('span', {class: 'muted small tnum'}, `${vals.reduce((a, v) => a + v, 0)} XP · goal ${st.goal} a day`)),
+      h('div', {class: 'card card-pad me-act'},
+        h('ol', {class: 'me-bars', 'aria-label': 'XP earned each day for the last 14 days'}, days14.map((d, i) => h('li', {title: `${d.toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short'})}: ${vals[i]} XP`},
+          h('span', {class: `me-bar${vals[i] >= st.goal ? ' is-goal' : ''}`, style: `height:${Math.max(vals[i] ? 6 : 2, Math.round(vals[i] / top * 100))}%`}),
+          h('span', {class: 'me-day muted'}, d.toLocaleDateString('en-GB', {weekday: 'narrow'})),
+          h('span', {class: 'sr-only'}, `${d.toLocaleDateString('en-GB', {weekday: 'long'})}: ${vals[i]} XP`)))),
+        h('span', {class: 'me-goal', style: `bottom:${Math.round(st.goal / top * 100)}%`, 'aria-hidden': 'true'}))));
+
+    // competition practice: contest problems, simulator papers, Daily five
+    const mocks = mockHistory();
+    const daily = dailyStatus();
+    const solved = PROBLEMS.filter(p => cp.statusOf(p.id)).length;
+    const bestBy = {};
+    let times = {};
+    try { times = JSON.parse(localStorage.getItem('vertex.v2.times') || '{}') || {}; } catch { /* ignore */ }
+    const byId = new Map(PROBLEMS.map(p => [p.id, p]));
+    const fastest = Object.entries(times).filter(([id, ms]) => byId.has(id) && ms > 0).map(([id, ms]) => [byId.get(id), ms]).sort((a, b) => a[1] - b[1]).slice(0, 5);
+    for (const m of mocks) { const k = m.paperId; const v = m.score / m.max; if (!(bestBy[k] >= v)) bestBy[k] = v; }
+    root.append(h('section', {class: 'section', 'aria-labelledby': 'comp-me-h'},
+      h('div', {class: 'section-head'}, h('h2', {id: 'comp-me-h'}, 'Competition practice'), h('a', {class: 'section-link', href: '#/mock'}, 'Contest simulator', icon('chevron', 16))),
+      h('div', {class: 'me-stats'},
+        h('div', {class: 'card card-pad me-stat'}, icon('medal', 22), h('strong', {class: 'tnum'}, `${solved} / ${PROBLEMS.length}`), h('span', {class: 'muted small'}, 'contest problems done')),
+        h('div', {class: 'card card-pad me-stat'}, icon('clock', 22), h('strong', {class: 'tnum'}, String(mocks.length)), h('span', {class: 'muted small'}, 'mock papers sat')),
+        h('div', {class: 'card card-pad me-stat'}, icon('flame', 22), h('strong', {class: 'tnum'}, plural(daily.streak, 'day')), h('span', {class: 'muted small'}, 'Daily five streak'))),
+      Object.keys(bestBy).length ? h('ul', {class: 'card card-pad ct-next me-best'}, Object.entries(bestBy).map(([id, v]) => h('li', null,
+        h('a', {href: '#/mock'}, h('span', null, paperById(id)?.name ?? id), h('span', {class: 'muted small tnum'}, `best ${Math.round(v * 100)}%`))))) : null,
+      fastest.length ? h('div', null, h('h3', {class: 'me-sub'}, 'Fastest timed solves'),
+        h('ul', {class: 'card card-pad ct-next me-best'}, fastest.map(([p, ms]) => h('li', null,
+          h('a', {href: `#/problem/${p.id}`}, h('span', null, p.title), h('span', {class: 'muted small tnum'}, `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`)))))) : null));
 
     // avatar and gear
     const worn = buffs(s.gear).filter(b => b.item);
@@ -103,7 +144,7 @@ export async function render(view, ctx) {
         toggle({id: 'set-motion', label: 'Reduce motion', desc: 'Turn off animations and celebrations.', checked: set.reduceMotion, onChange: v => store.setSetting('reduceMotion', v)}))));
 
     // data
-    const file = h('input', {type: 'file', accept: 'application/json,.json', class: 'sr-only', id: 'restore-file', tabindex: '-1'});
+    const file = h('input', {type: 'file', accept: 'application/json,.json', class: 'sr-only', id: 'restore-file', tabindex: '-1', 'aria-label': 'Choose a Vertex Maths backup file to restore'});
     const msg = h('p', {class: 'data-msg small', role: 'status'});
     file.addEventListener('change', async () => {
       const f = file.files?.[0];
@@ -118,7 +159,7 @@ export async function render(view, ctx) {
     const imported = s.importedV1;
     root.append(h('section', {class: 'section', 'aria-labelledby': 'data-h'}, h('div', {class: 'section-head'}, h('h2', {id: 'data-h'}, 'Your data')),
       h('div', {class: 'card settings'},
-        setRow('Download a backup', 'Save your progress as a file to keep it safe or move it to another browser.',
+        setRow('Download a backup', 'Save your progress as a file to keep it safe or move it to another browser: topics, tests, contest problems, proof notes, simulator papers and drill scores.',
           h('button', {type: 'button', class: 'btn btn-secondary btn-sm', on: {click: () => { downloadText('Vertex-Maths-progress.json', store.backup()); toast('Backup downloaded', {tone: 'good'}); }}}, icon('download', 16), 'Download'), 'd-backup'),
         setRow('Download a progress report', 'A spreadsheet (CSV) of your topics and level tests, in the same format as other Fresh subjects. Share it with a teacher if you like.',
           h('button', {type: 'button', class: 'btn btn-secondary btn-sm', on: {click: async () => {

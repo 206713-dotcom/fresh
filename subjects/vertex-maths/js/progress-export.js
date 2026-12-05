@@ -2,6 +2,9 @@
 // columns Subject, Activity, Item, Status, Answer, Details, Updated at; file fresh-mathquest-progress-<date>.csv.
 import {topicMeta, COURSES, courseLabel, TRACKS} from './catalog.js';
 import {status} from './mastery.js';
+import {PROBLEMS} from '../data/problems.js';
+import * as cp from './contest-progress.js';
+import {history as mockHistory, paperById} from './mock.js';
 
 const STATUS = {new: 'Not started', gap: 'Gap', developing: 'Developing', secure: 'Secure', mastered: 'Mastered'};
 const iso = ms => Number.isFinite(ms) && ms > 0 ? new Date(ms).toISOString() : '';
@@ -25,8 +28,20 @@ export function progressRecords(state) {
       const g = r.grade || {};
       const details = [`${r.n ?? r.responses?.length ?? 0} questions`, g.low && g.high ? `likely ${g.low} to ${g.high}` : '',
         r.track && TRACKS[r.track] ? `recommended ${TRACKS[r.track].tag}` : ''].filter(Boolean).join('; ');
-      rows.push(['Level test', courseLabel(COURSES[courseId]), g.best ? `Grade ${g.best} (rough estimate)` : '', '', details, iso(r.at)]);
+      rows.push(['Level test', courseLabel(COURSES[courseId]), g.best ? `${g.best} standard (rough estimate)` : '', '', details, iso(r.at)]);
     }
+  }
+  // Contest problems solved (or proofs reviewed) and simulator papers.
+  const prog = cp.get();
+  for (const p of PROBLEMS) {
+    const c = prog.completed?.[p.id];
+    if (!c) continue;
+    const marks = (prog.scores?.[p.id] || []).length ? `self-marked proof` : '';
+    rows.push(['Contest problem', `${p.title} (${p.track})`, c.status === 'solved' ? 'Solved' : 'Proof reviewed', '', [p.level, marks].filter(Boolean).join('; '), iso(c.time)]);
+  }
+  for (const m of mockHistory()) {
+    rows.push(['Mock paper', `${paperById(m.paperId)?.name ?? m.paperId}${m.short ? ' (short)' : ''}`, `${m.score} / ${m.max}`, '',
+      `${m.correct} correct, ${m.wrong} wrong, ${m.blank} blank`, iso(m.at)]);
   }
   return rows;
 }

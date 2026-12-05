@@ -123,7 +123,7 @@
       "labels": [
         "Labour, transport, materials, utilities",
         "Government incentives count too",
-        "Site A: $300,000 labour, $80,000 transport"
+        "Site A: £300,000 labour, £80,000 transport"
       ],
       "elements": [
         {
@@ -183,7 +183,7 @@
       ],
       "chart": {},
       "narration": {
-        "text": "Quantitative factors can be measured in money. Labour costs, transport to market, raw material delivery, utilities and government incentives all have price tags. At the port site, labour is 300,000 dollars, transport 80,000, materials 40,000 and utilities 60,000, with a 30,000 dollar incentive. Watch each cost label drop into a column and a total counter begin adding them up before any decision is made.",
+        "text": "Quantitative factors can be measured in money. Labour costs, transport to market, raw material delivery, utilities and government incentives all have price tags. At the port site, labour is 300,000 pounds, transport 80,000, materials 40,000 and utilities 60,000, with a 30,000 pound incentive. Watch each cost label drop into a column and a total counter begin adding them up before any decision is made.",
         "words": 64,
         "wpm": 137.1,
         "captions": [
@@ -200,7 +200,7 @@
           {
             "in": 34.062,
             "out": 42.812,
-            "text": "At the port site, labour is 300,000 dollars, transport 80,000, materials 40,000 and utilities 60,000, with a 30,000 dollar incentive."
+            "text": "At the port site, labour is 300,000 pounds, transport 80,000, materials 40,000 and utilities 60,000, with a 30,000 pound incentive."
           },
           {
             "in": 42.812,
@@ -316,7 +316,7 @@
       "labels": [
         "300,000 + 80,000 = 380,000",
         "+ 40,000 + 60,000 = 480,000",
-        "480,000 - 30,000 = $450,000"
+        "480,000 - 30,000 = £450,000"
       ],
       "elements": [
         {
@@ -329,7 +329,7 @@
           "id": "running_a",
           "from": 0,
           "to": 480000,
-          "prefix": "$",
+          "prefix": "£",
           "label": "Before incentive"
         },
         {
@@ -343,14 +343,14 @@
           "type": "result_tile",
           "id": "total_a",
           "value": 450000,
-          "prefix": "$",
+          "prefix": "£",
           "label": "Site A annual cost"
         }
       ],
       "visual_beats": [
         {
           "at_sec": 80,
-          "directive": "Labour and transport tiles stack to 380,000 dollars"
+          "directive": "Labour and transport tiles stack to 380,000 pounds"
         },
         {
           "at_sec": 90,
@@ -362,12 +362,12 @@
         },
         {
           "at_sec": 111,
-          "directive": "The total settles on 450,000 dollars a year"
+          "directive": "The total settles on 450,000 pounds a year"
         }
       ],
       "chart": {},
       "narration": {
-        "text": "Let's total the port site, called Site A, using annual costs. Labour 300,000 dollars plus transport 80,000 gives 380,000. Add raw material delivery of 40,000 to reach 420,000. Add utilities of 60,000 to reach 480,000. Now subtract the government incentive of 30,000, leaving 450,000 dollars a year. Watch five cost tiles stack in the column, with the green incentive tile flipping the total down to 450,000. That is the number to beat.",
+        "text": "Let's total the port site, called Site A, using annual costs. Labour 300,000 pounds plus transport 80,000 gives 380,000. Add raw material delivery of 40,000 to reach 420,000. Add utilities of 60,000 to reach 480,000. Now subtract the government incentive of 30,000, leaving 450,000 pounds a year. Watch five cost tiles stack in the column, with the green incentive tile flipping the total down to 450,000. That is the number to beat.",
         "words": 72,
         "wpm": 135.0,
         "captions": [
@@ -379,7 +379,7 @@
           {
             "in": 84.889,
             "out": 88.444,
-            "text": "Labour 300,000 dollars plus transport 80,000 gives 380,000."
+            "text": "Labour 300,000 pounds plus transport 80,000 gives 380,000."
           },
           {
             "in": 88.444,
@@ -394,7 +394,7 @@
           {
             "in": 95.556,
             "out": 100.889,
-            "text": "Now subtract the government incentive of 30,000, leaving 450,000 dollars a year."
+            "text": "Now subtract the government incentive of 30,000, leaving 450,000 pounds a year."
           },
           {
             "in": 100.889,
@@ -418,9 +418,9 @@
       "camera_motion": "rise_with_the_second_column_then_pan_to_the_saving_badge",
       "title": "Total Annual Cost at Site B",
       "labels": [
-        "Labour $360,000, transport $20,000",
-        "Materials $70,000, utilities $50,000",
-        "Site A is $50,000 cheaper today"
+        "Labour £360,000, transport £20,000",
+        "Materials £70,000, utilities £50,000",
+        "Site A is £50,000 cheaper today"
       ],
       "elements": [
         {
@@ -433,7 +433,7 @@
           "id": "running_b",
           "from": 0,
           "to": 500000,
-          "prefix": "$",
+          "prefix": "£",
           "label": "Site B annual cost"
         },
         {
@@ -446,7 +446,7 @@
           "type": "saving_badge",
           "id": "badge",
           "value": 50000,
-          "prefix": "$",
+          "prefix": "£",
           "label": "Site A saving"
         }
       ],
@@ -465,12 +465,12 @@
         },
         {
           "at_sec": 139,
-          "directive": "A 50,000 dollar saving badge appears on Site A"
+          "directive": "A 50,000 pound saving badge appears on Site A"
         }
       ],
       "chart": {},
       "narration": {
-        "text": "Now let us total the city site, called Site B, carefully. Labour 360,000, transport 20,000, materials 70,000 and utilities 50,000, with no incentive. Add them: 360,000 plus 20,000 is 380,000; plus 70,000 is 450,000; plus 50,000 gives 500,000 dollars. Site A is 50,000 dollars cheaper. Watch the second column rise to 500,000, with a 50,000 dollar saving badge on Site A based on today's demand.",
+        "text": "Now let us total the city site, called Site B, carefully. Labour 360,000, transport 20,000, materials 70,000 and utilities 50,000, with no incentive. Add them: 360,000 plus 20,000 is 380,000; plus 70,000 is 450,000; plus 50,000 gives 500,000 pounds. Site A is 50,000 pounds cheaper. Watch the second column rise to 500,000, with a 50,000 pound saving badge on Site A based on today's demand.",
         "words": 65,
         "wpm": 139.3,
         "captions": [
@@ -487,17 +487,17 @@
           {
             "in": 121.908,
             "out": 128.8,
-            "text": "Add them: 360,000 plus 20,000 is 380,000; plus 70,000 is 450,000; plus 50,000 gives 500,000 dollars."
+            "text": "Add them: 360,000 plus 20,000 is 380,000; plus 70,000 is 450,000; plus 50,000 gives 500,000 pounds."
           },
           {
             "in": 128.8,
             "out": 131.385,
-            "text": "Site A is 50,000 dollars cheaper."
+            "text": "Site A is 50,000 pounds cheaper."
           },
           {
             "in": 131.385,
             "out": 140,
-            "text": "Watch the second column rise to 500,000, with a 50,000 dollar saving badge on Site A based on today's demand."
+            "text": "Watch the second column rise to 500,000, with a 50,000 pound saving badge on Site A based on today's demand."
           }
         ]
       }
@@ -511,15 +511,15 @@
       "camera_motion": "stretch_the_transport_tile_then_swap_the_two_total_icons",
       "title": "When Demand Shifts, Costs Shift",
       "labels": [
-        "Site A transport rises to $140,000",
-        "Increase of $60,000",
-        "Site A now costs $510,000"
+        "Site A transport rises to £140,000",
+        "Increase of £60,000",
+        "Site A now costs £510,000"
       ],
       "elements": [
         {
           "type": "cost_label",
           "id": "new_transport",
-          "label": "Transport now $140,000",
+          "label": "Transport now £140,000",
           "value": 140000,
           "color": "#D9822B"
         },
@@ -528,21 +528,21 @@
           "id": "recalc_a",
           "from": 450000,
           "to": 510000,
-          "prefix": "$",
+          "prefix": "£",
           "label": "Site A recalculated"
         },
         {
           "type": "result_tile",
           "id": "new_winner",
           "value": 500000,
-          "prefix": "$",
+          "prefix": "£",
           "label": "Site B unchanged"
         },
         {
           "type": "gap_marker",
           "id": "gap",
           "value": 10000,
-          "prefix": "$",
+          "prefix": "£",
           "label": "Site B cheaper by",
           "color": "#1B8A5A"
         }
@@ -550,11 +550,11 @@
       "visual_beats": [
         {
           "at_sec": 140,
-          "directive": "The transport tile grows from 80,000 to 140,000 dollars"
+          "directive": "The transport tile grows from 80,000 to 140,000 pounds"
         },
         {
           "at_sec": 150,
-          "directive": "The increase badge reads 60,000 dollars"
+          "directive": "The increase badge reads 60,000 pounds"
         },
         {
           "at_sec": 161,
@@ -567,7 +567,7 @@
       ],
       "chart": {},
       "narration": {
-        "text": "Now demand shifts toward the capital city. Serving that market from the port becomes costlier: Site A's transport rises from 80,000 to 140,000 dollars, an increase of 60,000. Recalculate Site A: 300,000 plus 140,000 plus 40,000 plus 60,000 minus 30,000 equals 510,000 dollars. Site B stays at 500,000, so it is now 10,000 dollars cheaper. Watch the transport tile grow and the totals swap places as customers move closer to the city.",
+        "text": "Now demand shifts toward the capital city. Serving that market from the port becomes costlier: Site A's transport rises from 80,000 to 140,000 pounds, an increase of 60,000. Recalculate Site A: 300,000 plus 140,000 plus 40,000 plus 60,000 minus 30,000 equals 510,000 pounds. Site B stays at 500,000, so it is now 10,000 pounds cheaper. Watch the transport tile grow and the totals swap places as customers move closer to the city.",
         "words": 72,
         "wpm": 135.0,
         "captions": [
@@ -579,17 +579,17 @@
           {
             "in": 143.111,
             "out": 152.444,
-            "text": "Serving that market from the port becomes costlier: Site A's transport rises from 80,000 to 140,000 dollars, an increase of 60,000."
+            "text": "Serving that market from the port becomes costlier: Site A's transport rises from 80,000 to 140,000 pounds, an increase of 60,000."
           },
           {
             "in": 152.444,
             "out": 159.111,
-            "text": "Recalculate Site A: 300,000 plus 140,000 plus 40,000 plus 60,000 minus 30,000 equals 510,000 dollars."
+            "text": "Recalculate Site A: 300,000 plus 140,000 plus 40,000 plus 60,000 minus 30,000 equals 510,000 pounds."
           },
           {
             "in": 159.111,
             "out": 164.444,
-            "text": "Site B stays at 500,000, so it is now 10,000 dollars cheaper."
+            "text": "Site B stays at 500,000, so it is now 10,000 pounds cheaper."
           },
           {
             "in": 164.444,
@@ -691,7 +691,7 @@
       "camera_motion": "split_wipe_from_a_cost_bar_to_three_qualitative_panels",
       "title": "Numbers Guide, But Do Not Settle",
       "labels": [
-        "City site saves $10,000 a year",
+        "City site saves £10,000 a year",
         "Port may offer cheaper land and skills",
         "Quality of life and environment matter"
       ],
@@ -712,7 +712,7 @@
           "type": "saving_badge",
           "id": "saving",
           "value": 10000,
-          "prefix": "$",
+          "prefix": "£",
           "label": "Annual saving"
         },
         {
@@ -725,7 +725,7 @@
       "visual_beats": [
         {
           "at_sec": 200,
-          "directive": "A green bar shows the 10,000 dollar annual saving"
+          "directive": "A green bar shows the 10,000 pound annual saving"
         },
         {
           "at_sec": 209,
@@ -742,7 +742,7 @@
       ],
       "chart": {},
       "narration": {
-        "text": "Should Frostvale choose purely on cost? After the demand shift, the city site saves 10,000 dollars a year. Yet the port may offer skilled workers and cheaper land, while the city brings higher wages and tighter rules. Watch a split screen: a green saving badge on one side, amber quality of life and environment icons on the other. So cost guides the choice, but it does not settle it alone.",
+        "text": "Should Frostvale choose purely on cost? After the demand shift, the city site saves 10,000 pounds a year. Yet the port may offer skilled workers and cheaper land, while the city brings higher wages and tighter rules. Watch a split screen: a green saving badge on one side, amber quality of life and environment icons on the other. So cost guides the choice, but it does not settle it alone.",
         "words": 70,
         "wpm": 150.0,
         "captions": [
@@ -754,7 +754,7 @@
           {
             "in": 202.4,
             "out": 207.2,
-            "text": "After the demand shift, the city site saves 10,000 dollars a year."
+            "text": "After the demand shift, the city site saves 10,000 pounds a year."
           },
           {
             "in": 207.2,
@@ -783,9 +783,9 @@
       "camera_motion": "stretch_the_transport_pipe_then_zoom_into_the_widening_gap",
       "title": "Apply It: A Bigger Transport Shock",
       "labels": [
-        "Transport now $160,000 at Site A",
-        "Site A total becomes $530,000",
-        "Gap over Site B is $30,000"
+        "Transport now £160,000 at Site A",
+        "Site A total becomes £530,000",
+        "Gap over Site B is £30,000"
       ],
       "elements": [
         {
@@ -799,14 +799,14 @@
           "id": "final_total",
           "from": 510000,
           "to": 530000,
-          "prefix": "$",
+          "prefix": "£",
           "label": "Site A total"
         },
         {
           "type": "gap_marker",
           "id": "final_gap",
           "value": 30000,
-          "prefix": "$",
+          "prefix": "£",
           "label": "Gap over Site B",
           "color": "#C0392B"
         },
@@ -814,14 +814,14 @@
           "type": "result_tile",
           "id": "answer",
           "value": 30000,
-          "prefix": "$",
+          "prefix": "£",
           "label": "Difference"
         }
       ],
       "visual_beats": [
         {
           "at_sec": 228,
-          "directive": "The transport pipe stretches by another 20,000 dollars"
+          "directive": "The transport pipe stretches by another 20,000 pounds"
         },
         {
           "at_sec": 234,
@@ -829,16 +829,16 @@
         },
         {
           "at_sec": 241,
-          "directive": "A red gap bar grows above the 500,000 dollar column"
+          "directive": "A red gap bar grows above the 500,000 pound column"
         },
         {
           "at_sec": 247,
-          "directive": "A 30,000 dollar answer tile glows"
+          "directive": "A 30,000 pound answer tile glows"
         }
       ],
       "chart": {},
       "narration": {
-        "text": "Apply the idea. If Site A's transport rose to 160,000 dollars instead of 140,000, by how much would its total exceed Site B's? Add 20,000 to 510,000 for 530,000. That is 30,000 above 500,000. Watch the transport tile stretch and the cost gap widen on screen.",
+        "text": "Apply the idea. If Site A's transport rose to 160,000 pounds instead of 140,000, by how much would its total exceed Site B's? Add 20,000 to 510,000 for 530,000. That is 30,000 above 500,000. Watch the transport tile stretch and the cost gap widen on screen.",
         "words": 46,
         "wpm": 138.0,
         "captions": [
@@ -850,7 +850,7 @@
           {
             "in": 229.304,
             "out": 238.0,
-            "text": "If Site A's transport rose to 160,000 dollars instead of 140,000, by how much would its total exceed Site B's?"
+            "text": "If Site A's transport rose to 160,000 pounds instead of 140,000, by how much would its total exceed Site B's?"
           },
           {
             "in": 238.0,
@@ -872,15 +872,15 @@
     }
   ],
   "recap_quiz": {
-    "question": "With transport at $160,000, Site A's total cost rises to $530,000. How much more is that than Site B's $500,000?",
+    "question": "With transport at £160,000, Site A's total cost rises to £530,000. How much more is that than Site B's £500,000?",
     "options": [
-      "$10,000",
-      "$20,000",
-      "$30,000",
-      "$50,000"
+      "£10,000",
+      "£20,000",
+      "£30,000",
+      "£50,000"
     ],
     "correct_index": 2,
-    "visual_explanation": "Two cost columns animate side by side; the port column climbs from 510,000 to 530,000 dollars while a red gap bar stretches to 30,000 above the city column."
+    "visual_explanation": "Two cost columns animate side by side; the port column climbs from 510,000 to 530,000 pounds while a red gap bar stretches to 30,000 above the city column."
   },
   "targets": {
     "browser": "js/views/videos.js :: CanvasSceneRenderer (native, no dependencies)",

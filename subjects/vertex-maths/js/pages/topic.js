@@ -1,6 +1,6 @@
 // Topic page: header (breadcrumb, chips, mastery), tabs Watch / Learn / Practise / Quick check,
 // and a sidebar with mastery, prerequisite links and key facts. Stub topics show the v1 summary.
-import {h, icon, clear, meter, STATUS, statusChip, ring, showRewards, toast, throttle, fmtDur, relDay} from '../ui.js';
+import {h, icon, clear, meter, STATUS, statusChip, ring, showRewards, toast, throttle, fmtDur, relDay, uiPrefs} from '../ui.js';
 import {rich, texBlock, texWrap} from '../tex.js';
 import {COURSES, courseUnit, unitName, tierLabel, graph, topicMeta, unitStrand, STRANDS} from '../catalog.js';
 import {status as masteryStatus} from '../mastery.js';
@@ -9,6 +9,15 @@ import {TABS, href} from '../router.js';
 import {mountPractice, mountQuickCheck} from '../components/practice.js';
 import {levelBadge} from '../components/question.js';
 import {topicStatus} from '../components/progress.js';
+// The contest problem bank is big, so it loads after the page shows (the two cards that use it fill in then).
+let bankP = null;
+const bank = () => (bankP ??= Promise.all([import('../../data/problems.js'), import('../contest-progress.js')]).then(([d, cp]) => ({PROBLEMS: d.PROBLEMS, cp})).catch(e => { bankP = null; throw e; }));
+/** A node that is replaced by build(bank) once the bank loads (or removed if build returns nothing). */
+function later(build) {
+  const slot = h('span', {hidden: true});
+  bank().then(b => { if (slot.isConnected || slot.parentNode) slot.replaceWith(build(b) || ''); }).catch(() => slot.remove());
+  return slot;
+}
 
 const TAB_LABEL = {watch: 'Watch', learn: 'Learn', practise: 'Practise', check: 'Quick check'};
 const TAB_SHORT = {check: 'Check'};
@@ -81,7 +90,7 @@ function renderLearn(panel, topic, meta) {
       h('h2', {html: rich(sec.title)}),
       (Array.isArray(sec.body) ? sec.body : [sec.body]).filter(Boolean).map(p => h('p', {html: rich(p)})),
       sec.formula ? h('div', {class: 'formula', html: texBlock(sec.formula)}) : null,
-      sec.tip ? h('aside', {class: 'tip'}, h('span', {class: 'tip-icon'}, icon('bulb', 18)), h('div', null, h('strong', null, 'Tip '), h('span', {html: rich(sec.tip)}))) : null));
+      sec.tip ? h('div', {class: 'tip', role: 'note'}, h('span', {class: 'tip-icon'}, icon('bulb', 18)), h('div', null, h('strong', null, 'Tip '), h('span', {html: rich(sec.tip)}))) : null));
   }
   const facts = L.keyFacts || meta.keyFacts || [];
   if (facts.length) {
@@ -101,6 +110,7 @@ function renderLearn(panel, topic, meta) {
         h('p', {class: 'mk-right'}, h('span', {class: 'mk-icon'}, icon('check', 16)), h('span', null, h('span', {class: 'sr-only'}, 'Instead: '), h('span', {html: rich(m.right)}))),
         m.why ? h('p', {class: 'mk-why muted'}, h('strong', null, 'Why: '), h('span', {html: rich(m.why)})) : null)))));
   }
+  if (out.length) out.push(myNotes(topic.id));
   if (!out.length) out.push(h('div', {class: 'empty-state'}, icon('book', 28), h('h2', null, 'Notes are on their way'), h('p', {class: 'muted'}, 'The written notes for this topic are being finished. Watch the video in the meantime.')));
   panel.append(h('div', {class: 'learn'}, out));
 }
@@ -199,6 +209,8 @@ export async function render(view, ctx) {
     meta.stub ? null : masteryCard,
     h('section', {class: 'card card-pad'}, h('h2', {class: 'side-h'}, 'Builds on'), linkList(requires, s0, 'Nothing — a good place to start.')),
     h('section', {class: 'card card-pad'}, h('h2', {class: 'side-h'}, 'Leads to'), linkList(dependents, s0, 'This topic is a final step.')),
+    contestProblemsCard(meta.id),
+    labCard(meta.id),
     facts.length ? h('section', {class: 'card card-pad side-facts'}, h('h2', {class: 'side-h'}, 'Key facts'),
       h('ul', {class: 'mini-facts'}, facts.map(f => h('li', null, h('span', {class: 'small muted', html: rich(f.label)}), h('span', {class: 'mf-tex', html: texWrap(f.tex)}))))) : null);
   if (!meta.stub) drawMastery();
@@ -249,7 +261,11 @@ export async function render(view, ctx) {
   function nudges() {
     return h('div', {class: 'nudges'},
       parts.learn ? h('a', {class: 'nudge', href: href('topic', {id, tab: 'learn'})}, h('span', {class: 'nudge-icon'}, icon('book', 20)), h('span', null, h('strong', null, 'After watching: Learn'), h('span', {class: 'muted small'}, 'Key facts, worked examples and common mistakes')), icon('chevron', 18)) : null,
-      parts.practise ? h('a', {class: 'nudge', href: href('topic', {id, tab: 'practise'})}, h('span', {class: 'nudge-icon'}, icon('target', 20)), h('span', null, h('strong', null, 'Then: Practise'), h('span', {class: 'muted small'}, 'Questions at your level, checked properly')), icon('chevron', 18)) : null);
+      parts.practise ? h('a', {class: 'nudge', href: href('topic', {id, tab: 'practise'})}, h('span', {class: 'nudge-icon'}, icon('target', 20)), h('span', null, h('strong', null, 'Then: Practise'), h('span', {class: 'muted small'}, 'Questions at your level, checked properly')), icon('chevron', 18)) : null,
+      later(({PROBLEMS, cp}) => {
+        const first = PROBLEMS.filter(p => p.topicId === id && p.format !== 'proof' && !cp.statusOf(p.id)).sort((a, b) => ['Warm-up', 'Intermediate', 'Challenge'].indexOf(a.level) - ['Warm-up', 'Intermediate', 'Challenge'].indexOf(b.level))[0];
+        return first ? h('a', {class: 'nudge', href: `#/problem/${first.id}`}, h('span', {class: 'nudge-icon'}, icon('medal', 20)), h('span', null, h('strong', null, 'Finally: a real contest problem'), h('span', {class: 'muted small'}, `${first.title} · ${first.track}`)), icon('chevron', 18)) : null;
+      }));
   }
 
   async function renderWatch(panel) {
@@ -352,3 +368,59 @@ export async function render(view, ctx) {
   };
 }
 
+
+/** Contest problems from the bank that use this topic's idea (easiest first), with solved ticks. */
+function contestProblemsCard(id) {
+  return later(({PROBLEMS, cp}) => contestCard(id, PROBLEMS, cp));
+}
+function contestCard(id, PROBLEMS, cp) {
+  const order = ['Warm-up', 'Intermediate', 'Challenge'];
+  const list = PROBLEMS.filter(p => p.topicId === id).sort((a, b) => order.indexOf(a.level) - order.indexOf(b.level));
+  if (!list.length) return null;
+  return h('section', {class: 'card card-pad tp-contest'}, h('h2', {class: 'side-h'}, icon('medal', 16), 'Contest problems'),
+    h('ul', {class: 'tp-cp'}, list.slice(0, 6).map(p => {
+      const done = cp.statusOf(p.id);
+      return h('li', null, h('a', {href: `#/problem/${p.id}`},
+        h('span', {class: `tp-cp-tick${done ? ' is-done' : ''}`, 'aria-hidden': 'true'}, done ? icon('check', 12) : null),
+        h('span', null, p.title, h('span', {class: 'muted small'}, ` · ${p.track} · ${p.level}`)),
+        done ? h('span', {class: 'sr-only'}, ' (done)') : null));
+    })),
+    h('p', {class: 'muted small'}, list.length > 6 ? `${list.length - 6} more: ` : '', h('a', {href: '#/problems', on: {click: () => uiPrefs.set('problemFilters', {topicId: id})}}, `all ${list.length} in the problem bank`), '.'));
+}
+
+/** Maths Lab visuals for each topic (the Lab's own keys). */
+const LAB_FOR = {
+  'al-ratios': ['ratios'], 'nt-factors': ['divisibility'], 'ge-circles': ['inscribed'], 'al-equations': ['equations'], 'ge-similarity': ['similarity'],
+  'al-sequences': ['sequences', 'tilings'], 'nt-modular': ['modular', 'timescircle'], 'ge-areas': ['circles', 'pick'], 'co-counting': ['counting'],
+  'co-probability': ['probability', 'dicesum'], 'ge-coordinates': ['coordinates'], 'al-polynomials': ['polynomials'], 'al-inequalities': ['inequalities'],
+  'pr-invariants': ['invariants'], 'pr-induction': ['proof'], 'co-combinations': ['pascalmod'], 'nt-digits': ['lastdigit'],
+  'nt-bases': ['bases'], 'al-complex': ['complexpow'], 'co-recursion': ['tilings'], 'al-quadratics': ['parabola'], 'ge-trig': ['unitcircle'],
+  'co-games': ['takeaway'], 'nt-diophantine': ['lattice'], 'co-pie': ['venn'], 'ge-angles': ['polygon'], 'al-absolute': ['absval'], 'ge-3d': ['paintedcube'],
+  'co-graphs': ['handshakes'], 'co-pigeonhole': ['pigeons']
+};
+function labCard(id) {
+  const keys = LAB_FOR[id];
+  if (!keys) return null;
+  return h('section', {class: 'card card-pad tp-lab'}, h('h2', {class: 'side-h'}, icon('flask', 16), 'Explore in the Maths Lab'),
+    h('p', {class: 'muted small'}, 'Move the sliders and watch the idea respond.'),
+    h('div', {class: 'btn-row'}, keys.map((k, i) => h('a', {class: `btn ${i ? 'btn-ghost' : 'btn-secondary'} btn-sm`, href: `#/lab/${k}`}, icon('flask', 16), i ? 'Another visual' : 'Open the Lab'))));
+}
+
+const NOTES_KEY = 'vertex.v2.notes';
+/** Your own notes on a topic (saved as you type, in this browser and in backups). */
+function myNotes(id) {
+  let all = {};
+  try { all = JSON.parse(localStorage.getItem(NOTES_KEY) || '{}') || {}; } catch { all = {}; }
+  const ta = h('textarea', {class: 'input tp-notes', id: `notes-${id}`, rows: '5', maxlength: '6000', placeholder: 'Tricks to remember, a problem that caught you out, a question to ask…'});
+  ta.value = typeof all[id] === 'string' ? all[id] : '';
+  const status = h('span', {class: 'muted small', role: 'status'}, ta.value ? 'Saved in this browser.' : '');
+  // A textarea prints only its visible rows, so paper gets a plain copy of the whole note.
+  const printCopy = h('div', {class: 'tp-notes-print', 'aria-hidden': 'true'}, ta.value);
+  ta.addEventListener('input', () => {
+    printCopy.textContent = ta.value;
+    try { const cur = JSON.parse(localStorage.getItem(NOTES_KEY) || '{}') || {}; if (ta.value.trim()) cur[id] = ta.value; else delete cur[id]; localStorage.setItem(NOTES_KEY, JSON.stringify(cur)); status.textContent = 'Saved in this browser.'; }
+    catch { status.textContent = 'Your browser is not saving notes right now.'; }
+  });
+  return h('section', {class: 'learn-sec tp-mine'}, h('h2', null, h('label', {for: `notes-${id}`}, 'My notes')), ta, printCopy, status,
+    h('div', {class: 'btn-row no-print'}, h('button', {type: 'button', class: 'btn btn-ghost btn-sm', on: {click: () => print()}}, icon('download', 16), 'Print these notes or save as PDF')));
+}

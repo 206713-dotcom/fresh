@@ -5,7 +5,7 @@
 <script src="../../gis-points.js?v=9"></script>
 <script src="../../fresh-class.js?v=1" data-subject="economics" defer></script>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: blob: data:; media-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob: https://gc.zgo.at; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://gisfresh.goatcounter.com; font-src 'self' data:; connect-src 'self' https: blob: data:; media-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="../../fresh.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="EcBiz Economics: Cambridge IGCSE Economics 0455 notes, diagrams, worked examples, key terms, flashcards and questions, with exam practice and local AI marking.">
@@ -13,15 +13,15 @@
 <link rel="stylesheet" href="site/fonts.css?v=econ-13">
 <link rel="stylesheet" href="site/app.css?v=econ-13">
 <link rel="stylesheet" href="site/base.css?v=econ-13">
-<link rel="stylesheet" href="site/econ.css?v=responsive-2">
+<link rel="stylesheet" href="site/econ.css?v=responsive-1">
 <link rel="stylesheet" href="site/daily-revision.css?v=1">
 <link rel="stylesheet" href="revision-tools.css?v=study-layout-1">
 <link rel="stylesheet" href="study-tools.css?v=study-layout-1">
 <link rel="stylesheet" href="answer-review.css?v=feedback-layout-1">
 <link rel="stylesheet" href="games-guis.css?v=native-tools-1">
 <link rel="stylesheet" href="site/tools.css?v=paper-source-1">
-<link rel="stylesheet" href="site/lesson-models.css?v=1">
-<link rel="stylesheet" href="site/lesson-video.css?v=cue-visuals-1">
+<link rel="stylesheet" href="site/lesson-models.css?v=mint-1">
+<link rel="stylesheet" href="site/lesson-video.css?v=time-controls-1">
 <link rel="stylesheet" href="../ecbiz-intro.css?v=1">
 <script>
 /* The entrance film plays when you open Economics from Fresh (#enter), or on the first visit of a session with no address. */
@@ -31,7 +31,7 @@
 </script>
 <script defer src="../ecbiz-intro.js?v=1" data-subject="economics"></script>
 <link rel="stylesheet" href="../science-loading.css?v=1">
-<link rel="stylesheet" href="site/theme.css?v=press-1">
+<link rel="stylesheet" href="site/theme.css?v=mint-7">
 </head>
 <body>
 <div id="ebIntro" aria-hidden="true"><div id="ebIntroSky"></div><canvas id="ebIntroGL"></canvas><p id="ebIntroCap"><b></b><span></span></p><button type="button" id="ebIntroSkip" tabindex="-1">Skip</button></div>
@@ -42,15 +42,17 @@
     <a href="#start">EcBiz Economics</a>
   </div>
   <nav class="course-links" aria-label="Economics">
-    <a class="tool" href="#start">Home</a>
+    <a class="tool course-wide-link" href="#start">Home</a>
     <a class="tool" href="#economics">Lessons</a>
     <a class="tool tool-practice" href="#practice">Practice</a>
     <a class="tool" href="#flashcards">Flashcards</a>
-    <a class="tool" href="#tool/revision-test">Mocks</a>
-    <a class="tool" href="#tool/revision-checklist">Checklist</a>
+    <a class="tool course-wide-link" href="#tool/revision-test">Mocks</a>
+    <a class="tool course-wide-link" href="#tool/revision-checklist">Checklist</a>
     <details class="course-more" id="course-more">
       <summary class="tool">More</summary>
       <div class="course-menu">
+        <a class="course-compact-link" href="#tool/revision-test">Mocks</a>
+        <a class="course-compact-link" href="#tool/revision-checklist">Checklist</a>
         <a href="#models">Diagrams</a>
         <a href="#films">Worked examples</a>
         <a href="#terms">Key terms</a>
@@ -89,11 +91,18 @@
     <div class="start-copy">
       <p class="eyebrow">Cambridge IGCSE Economics · 0455</p>
       <h1>EcBiz <em>Economics</em></h1>
+      <p class="lede">Clear notes, live diagrams and exam practice for every part of the syllabus.</p>
       <div class="start-cta">
         <a class="btn" href="#tool/revision-review">Revise today <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn ghost" href="#economics">Browse lessons</a>
         <a class="btn ghost" href="#practice">Start practice</a>
       </div>
+      <nav class="start-picks" aria-label="Jump in">
+        <a href="#economics"><b>Lessons</b><small>Six chapters, step by step</small></a>
+        <a href="#models"><b>Diagrams</b><small>Move the curves yourself</small></a>
+        <a href="#flashcards"><b>Flashcards</b><small>Key terms in minutes</small></a>
+        <a href="#tool/revision-test"><b>Mocks</b><small>Timed, exam style</small></a>
+      </nav>
     </div>
   </div>
   <div class="start-foot">
@@ -118,25 +127,26 @@
 <main id="view" tabindex="-1" hidden></main>
 
 <script src="site/shims.js?v=econ-13"></script>
-<script src="catalog.js"></script>
+<script src="catalog.js?v=mint-1"></script>
 <script src="lesson-points.js"></script>
 <script src="flashcard-decks.js"></script>
 <script src="explanations.js"></script>
 <script src="note-visuals.js?v=study-layout-1"></script>
 <script src="syllabus-notes.js"></script>
 <script src="syllabus-visuals.js"></script>
-<script src="site/market.js?v=econ-13"></script>
-<script src="site/practice.js?v=daily-revision-1"></script>
+<script src="site/market.js?v=mint-13"></script>
+<script src="site/practice.js?v=responsive-1"></script>
 <script src="../fresh-cards.js?v=3"></script>
 <script src="site/routes.js?v=native-tools-1"></script>
-<script src="site/tools.js?v=practice-bookmarks-1"></script>
+<script src="site/tools.js?v=instant-examiner-1"></script>
 <script src="site/lesson-video-cases.js?v=1"></script>
 <script src="site/lesson-video-diagrams.js?v=1"></script>
 <script src="site/lesson-video-motion.js?v=cue-visuals-1"></script>
-<script src="site/lesson-video.js?v=prerecorded-1"></script>
+<script src="site/lesson-video.js?v=time-controls-1"></script>
 <script src="site/lesson-models.js?v=1"></script>
-<script src="site/lesson-model-player.js?v=1"></script>
+<script src="site/lesson-model-player.js?v=mint-1"></script>
 <script src="site/lesson-checks.js?v=1"></script>
-<script src="site/app.js?v=revision-reliability-1"></script>
+<script src="site/models.js?v=mint-2"></script>
+<script src="site/app.js?v=responsive-1"></script>
 </body>
 </html>

@@ -1,0 +1,67 @@
+/* Twistor — Cambridge edition: syllabus references, syllabus topics on the stage pages, beyond-syllabus notes. */
+.camref { display: inline-block; margin-left: 10px; padding: 3px 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--lane, #58C4DD) 55%, transparent); color: var(--lane, #58C4DD); font-size: 12.5px; font-weight: 600; letter-spacing: .02em; font-variant-numeric: tabular-nums; vertical-align: 1px; white-space: nowrap; }
+.camref-s { margin-left: 6px; font-size: 12px; font-weight: 500; opacity: .62; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.camlvl { margin: 22px 2px 8px; font-size: 14px; font-weight: 600; letter-spacing: .01em; color: var(--t-soft, var(--ink)); }
+.groups > .camlvl:first-of-type { margin-top: 6px; }
+.sg-ic .camn { font-size: 15px; font-weight: 700; color: var(--lane); font-variant-numeric: tabular-nums; }
+.nbeyond { align-self: center; margin-left: 2px; padding: 2px 9px; border-radius: 999px; background: rgba(240, 172, 95, .14); color: #F0AC5F; font-size: 12px; font-weight: 600; letter-spacing: .01em; white-space: nowrap; }
+html[data-theme="light"] .nbeyond { background: rgba(199, 141, 70, .14); color: #8a5a1c; }
+.nsec.nbeyond-s > :not(h3) { opacity: .86; }
+
+/* ---------- Past-paper style questions (js/tw-xq.js) ---------- */
+.pmode:has(> button:nth-child(3)) { grid-template-columns: repeat(3, 1fr); }
+.xq-intro { font-family: var(--f-text); font-size: 15px; line-height: 1.55; color: var(--dim); max-width: 74ch; margin: 0 0 14px; }
+.xq-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; margin-bottom: 8px; }
+.xq-lv { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; }
+.xq-lv button { border: 0; background: none; color: var(--dim); font: inherit; font-size: 15px; padding: 7px 16px; border-radius: 999px; cursor: pointer; }
+.xq-lv button small { opacity: .7; margin-left: 3px; font-variant-numeric: tabular-nums; }
+.xq-lv button[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+.xq-ty { display: flex; flex-wrap: wrap; gap: 6px; }
+.xq-ty button { border: 1px solid var(--line); background: none; color: var(--dim); font: inherit; font-size: 13.5px; padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+.xq-ty button[aria-pressed="true"] { border-color: var(--accent); color: var(--ink); }
+.xq-ty button small { opacity: .65; font-variant-numeric: tabular-nums; }
+.xq-score { font-size: 14.5px; color: var(--dim); margin: 6px 0 4px; }
+.xq-score b { color: var(--ink); font-size: 18px; font-weight: 600; }
+.xq-list { list-style: none; margin: 0; padding: 0; }
+.xqc { padding: 22px 0 20px; border-bottom: 1px solid var(--line); }
+.xqc header { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+.xq-n { font-family: var(--f-display); font-size: 20px; }
+.xq-tag { font-size: 13px; color: var(--dim); border: 1px solid var(--line); border-radius: 999px; padding: 0 9px; }
+.xq-m { margin-left: auto; font-family: var(--f-text); font-weight: 600; color: var(--ink); }
+.xqp-q .xq-m { margin-left: 6px; }
+.xq-got { font-size: 13.5px; font-weight: 600; color: var(--hi); border-radius: 999px; padding: 1px 9px; background: color-mix(in srgb, var(--hi) 14%, transparent); }
+.xq-got.full { color: var(--good); background: color-mix(in srgb, var(--good) 14%, transparent); }
+.xq-stem, .xqp-q { font-family: var(--f-text); font-size: 17px; line-height: 1.62; max-width: 76ch; }
+.xq-stem p { margin: 0 0 10px; }
+.xq-fig { margin: 8px 0 14px; color: var(--ink); max-width: 560px; }
+.xq-fig svg { width: 100%; height: auto; display: block; }
+.xq-opts { display: grid; gap: 8px; margin: 10px 0 4px; max-width: 720px; }
+.xq-o { display: grid; grid-template-columns: 30px 1fr; align-items: center; gap: 10px; text-align: left; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: none; color: var(--ink); font: 16px/1.5 var(--f-text); cursor: pointer; }
+.xq-o b { font-family: var(--f-display); font-weight: 500; color: var(--dim); }
+.xq-o:hover:not(:disabled) { border-color: var(--accent); }
+.xq-o:disabled { cursor: default; opacity: .72; }
+.xq-o.right { opacity: 1; border-color: var(--good); background: color-mix(in srgb, var(--good) 12%, transparent); }
+.xq-o.wrong { opacity: 1; border-color: var(--bad, #fc6255); background: color-mix(in srgb, var(--bad, #fc6255) 10%, transparent); }
+.xq-why { margin-top: 10px; padding: 12px 16px; background: var(--well); border-radius: 10px; font-family: var(--f-text); font-size: 15.5px; line-height: 1.6; }
+.xq-why p { margin: 0 0 6px; }
+.xqp { margin-top: 16px; }
+.xqp-q { margin: 0 0 8px; }
+.xqp-in { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 8px; }
+.xqp-in input { width: 190px; background: var(--input); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font: 16px var(--f-text); color: var(--ink); }
+.xqp-in input:focus { outline: none; border-color: var(--accent); }
+.xq-u { font-family: var(--f-text); color: var(--dim); }
+.xq-fb .ok { color: var(--good); font-weight: 600; }
+.xq-fb .no { color: var(--hi); }
+.xqp textarea { width: 100%; min-height: 84px; resize: vertical; background: var(--input); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: 15.5px/1.55 var(--f-text); color: var(--ink); margin: 2px 0 6px; }
+.xqp textarea:focus { outline: none; border-color: var(--accent); }
+.xqp-ms { margin-top: 8px; padding: 12px 16px; background: var(--well); border-radius: 10px; }
+.xqp-msh { margin: 0 0 6px; font-weight: 500; }
+.xqp-msh small { font-weight: 400; color: var(--dim); margin-left: 6px; }
+.xqp-ms ol { margin: 0; padding: 0; list-style: none; }
+.xqp-ms li { padding: 5px 0; border-top: 1px solid var(--line); }
+.xqp-ms li:first-child { border-top: 0; }
+.xqp-ms label { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; cursor: pointer; font-family: var(--f-text); font-size: 15.5px; line-height: 1.55; }
+.xqp-ms input { margin-top: 5px; width: 16px; height: 16px; accent-color: var(--good); }
+.xq-a, .xq-w { font-family: var(--f-text); font-size: 15.5px; line-height: 1.6; margin: 10px 0 0; }
+.xq-foot { margin-top: 16px; }
+@media (max-width: 640px) { .pmode:has(> button:nth-child(3)) { grid-template-columns: 1fr 1fr; } .xq-lv button { padding: 7px 11px; } }

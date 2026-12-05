@@ -217,3 +217,21 @@
   .science-card-content .science-app { font-size: .875rem; }
   .science-art { min-height: 8.6rem; }
 }
+
+/* Coordinated Science: a full-width card under the three sciences, with three overlapping strand circles */
+.coordsci-card { grid-column: 1 / -1; flex-direction: row; }
+.coordsci-card .science-art { flex: 0 0 38%; }
+.coordsci-card .science-card-content { justify-content: center; }
+.coordsci-art { min-height: 11rem; background: radial-gradient(ellipse at 30% 30%, #fff6df, transparent 60%), radial-gradient(ellipse at 80% 80%, #e4e2fb, transparent 60%), #e6f2e2; }
+.trio { position: relative; width: 9.5rem; height: 8.5rem; }
+.trio i { position: absolute; width: 5.6rem; height: 5.6rem; border-radius: 50%; mix-blend-mode: multiply; opacity: .85; }
+.trio i:nth-child(1) { left: 0; top: 0; background: #8fd0a2; }
+.trio i:nth-child(2) { right: 0; top: 0; background: #f4b98a; }
+.trio i:nth-child(3) { left: 1.95rem; bottom: 0; background: #b3afef; }
+@media (max-width: 620px) {
+  .coordsci-card { flex-direction: column; }
+  .coordsci-card .science-art { flex: none; }
+}
+@media (min-width: 621px) and (max-height: 520px) and (orientation: landscape) {
+  .science-subjects > .coordsci-card { grid-column: 1 / -1; flex-direction: row; }
+}

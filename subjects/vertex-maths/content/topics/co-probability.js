@@ -379,9 +379,9 @@ export default {
         const ask = ['both are ' + c1, 'they are the same colour', 'they are different colours'][kind];
         const num = [rr, rr + bb, mix][kind];
         const sol = [
-          kind === 0 ? `$P(${c1}, ${c1}) = ${fraw(a, N)} \\times ${fraw(a - 1, N - 1)} = ${fraw(rr, tot)}$.`
+          kind === 0 ? `$P(\\text{${c1}, ${c1}}) = ${fraw(a, N)} \\times ${fraw(a - 1, N - 1)} = ${fraw(rr, tot)}$.`
             : kind === 1 ? `$P(\\text{both ${c1}}) = ${fraw(a, N)} \\times ${fraw(a - 1, N - 1)} = ${fraw(rr, tot)}$ and $P(\\text{both ${c2}}) = ${fraw(b, N)} \\times ${fraw(b - 1, N - 1)} = ${fraw(bb, tot)}$.`
-              : `$P(${c1} \\text{ then } ${c2}) = ${fraw(a, N)} \\times ${fraw(b, N - 1)}$ and $P(${c2} \\text{ then } ${c1}) = ${fraw(b, N)} \\times ${fraw(a, N - 1)}$, each $${fraw(a * b, tot)}$.`,
+              : `$P(\\text{${c1} then ${c2}}) = ${fraw(a, N)} \\times ${fraw(b, N - 1)}$ and $P(\\text{${c2} then ${c1}}) = ${fraw(b, N)} \\times ${fraw(a, N - 1)}$, each $${fraw(a * b, tot)}$.`,
           `So the probability is $${fraw(num, tot)} = ${fx(num, tot)}$.`
         ];
         return {
