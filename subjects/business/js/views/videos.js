@@ -5229,7 +5229,7 @@
     }
     /* Direct fetch with a version query so newly synthesized clips are picked
        up immediately instead of serving a stale cached index. */
-    fetch("./data/video_audio_index.json?v=6").then(function (r) {
+    fetch("./data/video_audio_index.json?v=7").then(function (r) {
       if (!r.ok) throw new Error("audio index unavailable");
       return r.json();
     }).then(function (index) {

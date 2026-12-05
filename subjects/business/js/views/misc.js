@@ -3768,10 +3768,10 @@
     return '<p style="' + SD_STYLE.intro + '"><strong>Break-even output = fixed costs ÷ contribution per unit.</strong> Change the numbers to see how the break-even point and profit change.</p>' +
       fields +
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem">' +
-        '<div style="' + SD_STYLE.card + '"><div style="font:650 .68rem var(--font-mono,monospace);color:#64748b">CONTRIBUTION / UNIT</div><div style="font-size:1.4rem;font-weight:800">$' + fmt(contribution) + '</div><div style="font-size:.72rem;color:#64748b">price − variable cost</div></div>' +
+        '<div style="' + SD_STYLE.card + '"><div style="font:650 .68rem var(--font-mono,monospace);color:#64748b">CONTRIBUTION / UNIT</div><div style="font-size:1.4rem;font-weight:800">£' + fmt(contribution) + '</div><div style="font-size:.72rem;color:#64748b">price − variable cost</div></div>' +
         '<div style="' + SD_STYLE.card + '"><div style="font:650 .68rem var(--font-mono,monospace);color:#64748b">BREAK-EVEN OUTPUT</div><div style="font-size:1.4rem;font-weight:800">' + fmt(units) + ' units</div><div style="font-size:.72rem;color:#64748b">fixed ÷ contribution</div></div>' +
         '<div style="' + SD_STYLE.card + '"><div style="font:650 .68rem var(--font-mono,monospace);color:#64748b">MARGIN OF SAFETY</div><div style="font-size:1.4rem;font-weight:800">' + fmt(volume - units) + ' units</div><div style="font-size:.72rem;color:#64748b">current output − break-even</div></div>' +
-        '<div style="' + SD_STYLE.card + '"><div style="font:650 .68rem var(--font-mono,monospace);color:#64748b">PROFIT AT OUTPUT</div><div style="font-size:1.4rem;font-weight:800;color:' + (profit >= 0 ? "#047857" : "#be123c") + '">$' + fmt(profit) + '</div><div style="font-size:.72rem;color:#64748b">revenue − total cost</div></div>' +
+        '<div style="' + SD_STYLE.card + '"><div style="font:650 .68rem var(--font-mono,monospace);color:#64748b">PROFIT AT OUTPUT</div><div style="font-size:1.4rem;font-weight:800;color:' + (profit >= 0 ? "#047857" : "#be123c") + '">£' + fmt(profit) + '</div><div style="font-size:.72rem;color:#64748b">revenue − total cost</div></div>' +
       '</div>' + chart;
   }
   function sdFinanceContent() {

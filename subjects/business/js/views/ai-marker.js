@@ -3983,7 +3983,7 @@
           '<div id="ec-ai-file-notice" class="ec-banner" hidden>Open this page over HTTP/HTTPS (GitHub Pages, Netlify or python -m http.server) to use the browser AI — browsers block ES module imports and the Cache API on file:// URLs.</div>' +
           '<details class="ec-detail"><summary>Optional: question text, case facts &amp; model answer (improve accuracy)</summary>' +
             '<p><label>Question text<br><input id="ec-ai-q" type="text" style="width:100%;padding:8px" placeholder="e.g. Explain two benefits of division of labour…"></label></p>' +
-            '<p><label>Case facts for application (comma separated)<br><input id="ec-ai-app" type="text" style="width:100%;padding:8px" placeholder="e.g. mill, loggers, $250,000, 4%"></label></p>' +
+            '<p><label>Case facts for application (comma separated)<br><input id="ec-ai-app" type="text" style="width:100%;padding:8px" placeholder="e.g. mill, loggers, £250,000, 4%"></label></p>' +
             '<p><label>Case main stem<br><textarea id="ec-ai-case" class="ec-answer" rows="3" placeholder="Paste the case scenario facts…"></textarea></label></p>' +
             '<p><label>Model answer / mark scheme extract<br><textarea id="ec-ai-model" class="ec-answer" rows="3" placeholder="Paste the official model answer or key mark-scheme points…"></textarea></label></p>' +
           '</details>' +

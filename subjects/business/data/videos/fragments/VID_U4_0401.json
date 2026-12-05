@@ -41,7 +41,7 @@
             "color": "#E8A33D",
             "from": 1500,
             "to": 3000,
-            "prefix": "$"
+            "prefix": "£"
           },
           {
             "type": "rent_bill_card",
@@ -172,7 +172,7 @@
             "color": "#E8A33D",
             "from": 0,
             "to": 3000,
-            "prefix": "$"
+            "prefix": "£"
           },
           {
             "type": "formula_panel",
@@ -312,7 +312,7 @@
             "color": "#16A085",
             "from": 1500,
             "to": 4500,
-            "prefix": "$"
+            "prefix": "£"
           },
           {
             "type": "animated_counter",
@@ -321,7 +321,7 @@
             "color": "#1F6FEB",
             "from": 0,
             "to": 4.5,
-            "prefix": "$"
+            "prefix": "£"
           }
         ],
         "camera_motion": "zoom_out_from_bar_to_division_step",
@@ -459,7 +459,7 @@
             "color": "#C0392B",
             "from": 0,
             "to": 180,
-            "prefix": "$"
+            "prefix": "£"
           },
           {
             "type": "decision_door",
@@ -680,7 +680,7 @@
             "color": "#2E8B57",
             "from": 0,
             "to": 4.5,
-            "prefix": "$"
+            "prefix": "£"
           }
         ],
         "camera_motion": "zoom_into_the_correct_option_then_pull_back",

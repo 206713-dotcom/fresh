@@ -301,7 +301,7 @@
                 "color": "#1F6FEB",
                 "from": 0,
                 "to": 480,
-                "prefix": "$"
+                "prefix": "£"
               },
               {
                 "type": "cost_bar",
@@ -310,7 +310,7 @@
                 "color": "#C0392B",
                 "from": 0,
                 "to": 170,
-                "prefix": "$"
+                "prefix": "£"
               },
               {
                 "type": "animated_counter",
@@ -319,7 +319,7 @@
                 "color": "#2E8B57",
                 "from": 0,
                 "to": 310,
-                "prefix": "$"
+                "prefix": "£"
               },
               {
                 "type": "formula_panel",
@@ -844,7 +844,7 @@
                 "color": "#16A085",
                 "from": 2,
                 "to": 4.5,
-                "prefix": "$"
+                "prefix": "£"
               }
             ],
             "camera_motion": "rising_tracking_shot_up_the_value_ladder",
@@ -1302,7 +1302,7 @@
                   1.2,
                   3.8
                 ],
-                "prefix": "$",
+                "prefix": "£",
                 "suffix": "m"
               },
               {
@@ -1312,7 +1312,7 @@
                 "color": "#6C3483",
                 "from": 0.4,
                 "to": 1.1,
-                "prefix": "$",
+                "prefix": "£",
                 "suffix": "m"
               }
             ],
@@ -2464,7 +2464,7 @@
                 "color": "#E8A33D",
                 "from": 0,
                 "to": 800,
-                "prefix": "$"
+                "prefix": "£"
               }
             ],
             "camera_motion": "zoom_into_the_decision_node_as_pressure_lines_pull",
@@ -8185,7 +8185,7 @@
                 "target": "fixed_cost",
                 "from": 0,
                 "to": 2000,
-                "prefix": "$"
+                "prefix": "£"
               },
               {
                 "type": "chart_ghost",
@@ -8255,7 +8255,7 @@
                 "target": "total_cost",
                 "from": 2000,
                 "to": 4000,
-                "prefix": "$"
+                "prefix": "£"
               },
               {
                 "type": "loaf_icons",
@@ -8396,7 +8396,7 @@
                 "id": "contribution",
                 "from": 0,
                 "to": 4,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Contribution per loaf"
               },
               {
@@ -8629,14 +8629,14 @@
                 "type": "cost_tile",
                 "id": "tc",
                 "value": 4000,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Total cost"
               },
               {
                 "type": "revenue_tile",
                 "id": "tr",
                 "value": 6000,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Total revenue"
               },
               {
@@ -8713,7 +8713,7 @@
                 "type": "result_tile",
                 "id": "profit_700",
                 "value": 800,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Profit at 700"
               }
             ],
@@ -9210,7 +9210,7 @@
                 "type": "cost_tile",
                 "id": "cost",
                 "value": 1200,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Weekly rework cost"
               }
             ],
@@ -9275,7 +9275,7 @@
                 "type": "cost_tile",
                 "id": "new_cost",
                 "value": 480,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Weekly rework cost"
               },
               {
@@ -9283,14 +9283,14 @@
                 "id": "saving",
                 "from": 0,
                 "to": 720,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Weekly saving"
               },
               {
                 "type": "annual_tile",
                 "id": "annual",
                 "value": 36000,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Saving over 50 weeks"
               }
             ],
@@ -9797,7 +9797,7 @@
                 "id": "running_a",
                 "from": 0,
                 "to": 480000,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Before incentive"
               },
               {
@@ -9811,7 +9811,7 @@
                 "type": "result_tile",
                 "id": "total_a",
                 "value": 450000,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Site A annual cost"
               }
             ],
@@ -9874,7 +9874,7 @@
                 "id": "running_b",
                 "from": 0,
                 "to": 500000,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Site B annual cost"
               },
               {
@@ -9887,7 +9887,7 @@
                 "type": "saving_badge",
                 "id": "badge",
                 "value": 50000,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Site A saving"
               }
             ],
@@ -9952,21 +9952,21 @@
                 "id": "recalc_a",
                 "from": 450000,
                 "to": 510000,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Site A recalculated"
               },
               {
                 "type": "result_tile",
                 "id": "new_winner",
                 "value": 500000,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Site B unchanged"
               },
               {
                 "type": "gap_marker",
                 "id": "gap",
                 "value": 10000,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Site B cheaper by",
                 "color": "#1B8A5A"
               }
@@ -10100,7 +10100,7 @@
                 "type": "saving_badge",
                 "id": "saving",
                 "value": 10000,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Annual saving"
               },
               {
@@ -10163,14 +10163,14 @@
                 "id": "final_total",
                 "from": 510000,
                 "to": 530000,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Site A total"
               },
               {
                 "type": "gap_marker",
                 "id": "final_gap",
                 "value": 30000,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Gap over Site B",
                 "color": "#C0392B"
               },
@@ -10178,7 +10178,7 @@
                 "type": "result_tile",
                 "id": "answer",
                 "value": 30000,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Difference"
               }
             ],
@@ -14101,7 +14101,7 @@
                 "label": "Hourly wage counter",
                 "from_": 8,
                 "to": 10,
-                "prefix": "$",
+                "prefix": "£",
                 "color": "#C00000"
               },
               {
@@ -14116,7 +14116,7 @@
                 "label": "Cocoa price counter",
                 "from_": 1800,
                 "to": 2100,
-                "prefix": "$",
+                "prefix": "£",
                 "color": "#BF8F00"
               },
               {

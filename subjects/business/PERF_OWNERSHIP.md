@@ -1,6 +1,6 @@
 # EcBiz performance build — file ownership (binding)
 
-Repo root: `C:/Users/jayde/Documents/GitHub/fresh/`
+Repo root: the repository root (all paths below are relative to it).
 Shared/merge files are edited ONLY by the orchestrator after builders finish.
 
 ## PA — narration converter

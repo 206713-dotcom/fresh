@@ -71,9 +71,9 @@ test('service worker takes over immediately and never serves a stale HTML shell'
   assert.match(sw, /fresh = fetch\(request\)/);
   assert.match(sw, /if \(hit\) return hit/);
   /* registration is a best-effort, versioned tag */
-  assert.match(html, /<script defer src="site\/sw-register\.js\?v=biz-SW6"/);
+  assert.match(html, /<script defer src="site\/sw-register\.js\?v=biz-SW7"/);
   assert.match(html, /<script defer src="site\/app\.js\?v=mint-1"/);
-  assert.match(read('learn/site/sw-register.js'), /register\('\.\.\/sw\.js\?v=biz-SW6', \{ scope: '\.\.\/' \}\)\.catch/);
+  assert.match(read('learn/site/sw-register.js'), /register\('\.\.\/sw\.js\?v=biz-SW7', \{ scope: '\.\.\/' \}\)\.catch/);
 });
 
 test('the lesson-practice URL fetched by the site exists at the runtime data path', () => {

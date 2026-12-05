@@ -1054,7 +1054,7 @@
 
   function breakEvenChartHtml(d) {
     var s = "";
-    s += '<svg viewBox="0 0 ' + d.W + " " + d.H + '" style="width:100%;height:auto;" role="img" aria-label="Break-even chart. Total cost line starts at £' + fmt(d.be.fixedCosts) + ' fixed costs and rises by $' + d.be.variableCost + ' per unit. Total revenue line rises by $' + d.be.sellingPrice + ' per unit. Break-even at ' + fmt(d.breakEvenUnits) + ' units.">';
+    s += '<svg viewBox="0 0 ' + d.W + " " + d.H + '" style="width:100%;height:auto;" role="img" aria-label="Break-even chart. Total cost line starts at £' + fmt(d.be.fixedCosts) + ' fixed costs and rises by £' + d.be.variableCost + ' per unit. Total revenue line rises by £' + d.be.sellingPrice + ' per unit. Break-even at ' + fmt(d.breakEvenUnits) + ' units.">';
     s += '<polygon points="' + d.lossPoly + '" fill="#FEE2E2" opacity="0.75" />';
     s += '<polygon points="' + d.profitPoly + '" fill="#DCFCE7" opacity="0.75" />';
     d.yTicks.forEach(function (tick) {

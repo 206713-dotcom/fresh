@@ -53,7 +53,7 @@
           "target": "fixed_cost",
           "from": 0,
           "to": 2000,
-          "prefix": "$"
+          "prefix": "£"
         },
         {
           "type": "chart_ghost",
@@ -142,7 +142,7 @@
           "target": "total_cost",
           "from": 2000,
           "to": 4000,
-          "prefix": "$"
+          "prefix": "£"
         },
         {
           "type": "loaf_icons",
@@ -335,7 +335,7 @@
           "id": "contribution",
           "from": 0,
           "to": 4,
-          "prefix": "$",
+          "prefix": "£",
           "label": "Contribution per loaf"
         },
         {
@@ -619,14 +619,14 @@
           "type": "cost_tile",
           "id": "tc",
           "value": 4000,
-          "prefix": "$",
+          "prefix": "£",
           "label": "Total cost"
         },
         {
           "type": "revenue_tile",
           "id": "tr",
           "value": 6000,
-          "prefix": "$",
+          "prefix": "£",
           "label": "Total revenue"
         },
         {
@@ -732,7 +732,7 @@
           "type": "result_tile",
           "id": "profit_700",
           "value": 800,
-          "prefix": "$",
+          "prefix": "£",
           "label": "Profit at 700"
         }
       ],

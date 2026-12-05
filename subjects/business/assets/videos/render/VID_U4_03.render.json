@@ -410,7 +410,7 @@
           "type": "cost_tile",
           "id": "cost",
           "value": 1200,
-          "prefix": "$",
+          "prefix": "£",
           "label": "Weekly rework cost"
         }
       ],
@@ -496,7 +496,7 @@
           "type": "cost_tile",
           "id": "new_cost",
           "value": 480,
-          "prefix": "$",
+          "prefix": "£",
           "label": "Weekly rework cost"
         },
         {
@@ -504,14 +504,14 @@
           "id": "saving",
           "from": 0,
           "to": 720,
-          "prefix": "$",
+          "prefix": "£",
           "label": "Weekly saving"
         },
         {
           "type": "annual_tile",
           "id": "annual",
           "value": 36000,
-          "prefix": "$",
+          "prefix": "£",
           "label": "Saving over 50 weeks"
         }
       ],
