@@ -1,7 +1,7 @@
 // Page-view counts for Fresh with GoatCounter (gisfresh.goatcounter.com): no cookies and no personal data.
-// Only on the live site, and not on RM Revise (Design & Technology), whose own privacy page promises no analytics.
+// Only on the live site.
 (() => {
-  if (!/^(www\.)?gisfresh\.me$/.test(location.hostname) || /\/subjects\/design-and-technology\//.test(location.pathname)) return;
+  if (!/^(www\.)?gisfresh\.me$/.test(location.hostname)) return;
   if (document.querySelector('script[data-goatcounter]')) return;
   const s = document.createElement('script');
   s.async = true;
