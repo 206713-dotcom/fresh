@@ -357,3 +357,10 @@
 .cd-plan li { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 9px; background: var(--panel-2); }
 .badge-new { background: var(--accent-soft-2); color: var(--accent-text); }
 .mk-challenge { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 40px 22px; max-width: 640px; margin: 0 auto; } .mk-challenge h1 { margin: 0; } .mk-challenge p { margin: 0; }
+.news { margin: 16px 0; border-left: 4px solid var(--accent); }
+.news h2 { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 1.1rem; }
+.news-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.news-list a { display: flex; gap: 10px; align-items: flex-start; padding: 10px; border-radius: 10px; background: var(--panel-2); color: inherit; text-decoration: none; height: 100%; }
+.news-list a:hover { background: var(--accent-soft); }
+.news-list strong { display: block; }
+.news-ic { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--chalk); color: #c9f587; }

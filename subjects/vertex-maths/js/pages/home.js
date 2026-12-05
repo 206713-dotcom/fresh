@@ -2,6 +2,7 @@
 // video spotlight, units grid (with unit checks) and "How MathQuest works". First visit (no course) shows a
 // friendly course chooser instead.
 import {h, icon, ring, plural, fmtDate, fmtDur, uiPrefs, relDay} from '../ui.js';
+import {VERSION} from '../config.js';
 import {COURSES, courseLabel, courseTopics, courseUnit, unitName} from '../catalog.js';
 import {compileVideo, createStage} from '../video/engine.js';
 import {coursePicker, courseShort} from '../components/course.js';
@@ -216,6 +217,8 @@ export async function render(view, ctx) {
       course ? ctas : null),
     heroBoard(ctx));
   view.append(hero);
+  const news = whatsNew();
+  if (news) view.append(news);
 
   if (!course) {
     view.append(h('section', {class: 'card card-pad onboard', 'aria-labelledby': 'choose-h'},
@@ -334,4 +337,22 @@ function startChecklist(s) {
       h('span', {class: 'st-tick', 'aria-hidden': 'true'}, ok ? icon('check', 14) : null),
       ok || !link ? h('span', null, label) : h('a', {href: link}, label),
       h('span', {class: 'sr-only'}, ok ? ' (done)' : ' (to do)')))));
+}
+
+/** What's new in this release, until dismissed. */
+function whatsNew() {
+  if (uiPrefs.get('seenNews') === VERSION) return null;
+  const items = [
+    ['clock', 'Contest simulator', 'Timed AMC, AIME and UKMT-style papers, scored with the real rules.', '#/mock'],
+    ['flame', 'Daily five', 'Five questions a day, the same for everyone at your level.', '#/mock'],
+    ['bolt', 'Speed drill', '60-second rounds of squares, powers, primes and triples.', '#/drill'],
+    ['book', '12 new topics', 'Bases, logs, complex numbers, graphs, games, 3D, transformations, centres and more.', '#/topics'],
+    ['medal', `${Math.floor(PROBLEMS.length / 10) * 10}+ contest problems`, 'Hand-written problems with hints, solutions and an IMO-style proof rubric.', '#/problems']
+  ];
+  const box = h('section', {class: 'card card-pad news', 'aria-labelledby': 'news-h'},
+    h('div', {class: 'card-head'}, h('h2', {id: 'news-h'}, icon('sparkles', 18), ` New in Vertex Maths ${VERSION}`),
+      h('button', {type: 'button', class: 'btn btn-ghost btn-sm', on: {click: () => { uiPrefs.set('seenNews', VERSION); box.remove(); }}}, icon('x', 16), 'Dismiss')),
+    h('ul', {class: 'news-list'}, items.map(([ic, t, x, link]) => h('li', null, h('a', {href: link},
+      h('span', {class: 'news-ic'}, icon(ic, 18)), h('span', null, h('strong', null, t), h('span', {class: 'muted small'}, x)))))));
+  return box;
 }
