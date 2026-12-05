@@ -38,11 +38,11 @@ Keep chemistry and biology terms in English.
 - Narration is recorded audio with readable captions under the video, a short phrase at a time.
 
 ### Mathematics
-- Keep the original hub page format (track cards). No "Made by" credit.
-- The maths hub (subjects/mathematics.html) has two tracks: Elements and Competition Maths (Vertex Maths, kept by the owner's choice). Elements replaces Fresh Mathematics and the MathQuest IGCSE track: subjects/igcse-maths.html sends old links to Elements' IGCSE course, and the old folders (subjects/mathematics, subjects/mathquest) stay in the repo but are not linked from the hub.
+- Mathematics on Fresh (subjects/mathematics.html) is only a choice between two sites, side by side: Elements and Vertex Maths (kept by the owner's choice). No hero, track cards or quick revision on it. No "Made by" credit.
+- Elements replaces Fresh Mathematics and MathQuest: subjects/igcse-maths.html sends old links to Elements' IGCSE course and subjects/competition-maths.html to Vertex Maths. The old folders (subjects/mathematics, subjects/mathquest) stay in the repo but are not linked.
 - Elements (subjects/elements) is blue and has its own opening film; the old plain-format rule no longer applies to it.
-- Elements is a calm study site (the owner's choice, replacing the earlier black Apple-style look as too glaring): a soft grey page with white cards, a pale blue band behind each page's title, dark ink text, blue only for things you can press and for progress, SF Pro on Apple devices and bundled Inter elsewhere, sticky local navigation. No gradient text, glows, hover lifts, pure black or pure white areas, and nothing moves or plays sound unless the student asks.
-- Lectures are drawn on a slate board in chalk colours (`COL` in js/el-lecture.js). `chalk()` there turns the older bright colours and glows in the lecture files into chalk, so new lectures should just use `COL`.
+- Elements is styled like an Apple product page (the owner's choice): black with light grey reading sections, SF Pro on Apple devices and bundled Inter elsewhere, sticky local navigation, bento tiles. Black is fine; light is what glared (the owner's words): no points of light behind the pages, no glows or glowing shadows, and nothing moves or plays sound unless the student asks. Each course header shows the course's still line drawing.
+- Lectures are drawn on a black board in chalk colours (`COL` in js/el-lecture.js). `chalk()` there turns the older bright colours and glows in the lecture files into chalk, so new lectures should just use `COL`.
 - Elements follows Cambridge IGCSE 0580 (Book I) and Pearson Edexcel 9MA0 and 9FM0 (Books II and III). Every lesson has a lecture of about 17 minutes, drawn live and voiced by the browser, so they need no audio files.
   - Three lectures are drawn by hand (HAND in js/el-app.js). The rest are js/lectures/<id>.js files calling `EL.lec.compose(...)` from js/el-lectkit.js, which builds the lecture from the lesson's notes, its authored hook, ideas and worked examples, and its practice generator.
   - When changing lectures or the kit, bump `V` in js/el-app.js and `el-app.js?v=` in index.html.

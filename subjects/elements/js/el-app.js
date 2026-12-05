@@ -7,7 +7,7 @@
   const HAND = { 'ig-quadratic': 18, 'ma-diff1': 17, 'fm-complex1': 17 };
   const LECTURES = (EL.lectureIds = EL.topics.map((t) => t.id));
   const LEN = new Proxy(HAND, { get: (o, k) => o[k] || 17 });
-  const V = (EL.V = '9');
+  const V = (EL.V = '10');
 
   /* written exercises for the lessons a generator cannot mark (proofs and constructions) */
   EL.written = {
@@ -166,7 +166,7 @@
         <a class="td" href="#study/review"><span class="td-k">Due for review</span><span class="td-v">${due} lesson${due === 1 ? '' : 's'}</span></a>
         <a class="td" href="#plan"><span class="td-k">Today’s plan</span><span class="td-v">${plan ? (pt.length ? `${pd} of ${pt.length} done` : 'Rest day') : 'No plan yet'}</span></a>
       </div>
-      <div class="quick"><a class="pill" href="#study">Random question</a><a class="pill quiet" href="#test">Start a test</a><a class="pill quiet" href="#plan">${plan ? 'Open my plan' : 'Make a plan'}</a></div>`;
+      <div class="quick"><a class="pill" href="#study">Random question</a><a class="pill glass" href="#test">Start a test</a><a class="pill glass" href="#plan">${plan ? 'Open my plan' : 'Make a plan'}</a></div>`;
   }
   function home(view) {
     const last = EL.P.last && EL.byId[EL.P.last], chosen = EL.my.chosen(), shown = chosen ? EL.books.filter((b) => EL.my.has(b.id)) : EL.books;
@@ -201,7 +201,7 @@
       <section class="ax-lect" id="ax-lect" aria-labelledby="lect-h">
         <div class="ax-split">
           <div class="ax-copy">
-            <h2 class="ax-h2" id="lect-h">Lectures, drawn live</h2>
+            <h2 class="ax-h2" id="lect-h">Lectures,<br>drawn live.</h2>
             <p class="ax-p">Every curve is drawn as it is explained, every formula builds itself from the line above, and the lecture stops so you can try the question first.</p>
             <ul class="lect-links">${Object.keys(HAND).map((id) => { const t = EL.byId[id]; return `<li><a href="#t/${id}/watch"><span class="ll-t">${esc(t.title)} ${chev}</span><span class="ll-k">${esc(book(t.b).short)} · ${LEN[id]} minutes</span></a></li>`; }).join('')}</ul>
           </div>
@@ -214,7 +214,7 @@
       <section class="ax-prac" id="ax-prac" aria-labelledby="prac-h">
         <div class="ax-split">
           <div class="ax-copy">
-            <h2 class="ax-h2" id="prac-h">Practice that never runs out</h2>
+            <h2 class="ax-h2" id="prac-h">Practice that<br>never runs out.</h2>
             <p class="ax-p">Numbers are checked by value. Algebra is checked by testing your expression at random points, so any correct form is right.</p>
           </div>
           <div class="ax-demo" aria-hidden="true"><div class="demo-card"><p class="demo-k">An example question</p><div class="demo-q"></div><div class="demo-in"><span class="demo-type"></span></div><p class="demo-fb">Right.</p></div></div>
@@ -252,12 +252,12 @@
       <header class="cp" id="cp">
         <span class="cp-art" aria-hidden="true">${ART[b]}</span>
         <p class="cp-k">${esc(B.board)}</p>
-        <h1 class="cp-t">${esc(B.title)}</h1>
+        <h1 class="cp-t">${esc(B.title)}.</h1>
         <p class="cp-sub">${esc(B.blurb)}</p>
         <div class="cp-row">
           <a class="pill" href="#t/${n.id}">${c.begun ? 'Continue' : 'Start'}: Lesson ${EL.num(n.id)}</a>
           <div class="cp-prog"><span class="cp-bar" aria-hidden="true"><i style="width:${((c.qed / c.n) * 100).toFixed(1)}%"></i></span><span>${c.qed} of ${c.n} lessons mastered</span></div>
-          ${EL.my.chosen() && !EL.my.has(b) ? '<button type="button" class="pill quiet" id="cp-add">Add to my courses</button>' : ''}
+          ${EL.my.chosen() && !EL.my.has(b) ? '<button type="button" class="pill glass" id="cp-add">Add to my courses</button>' : ''}
         </div>
       </header>
       <div class="cb">
