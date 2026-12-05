@@ -19,12 +19,13 @@
   function pick() { const vs = S ? S.getVoices() : []; best = vs.filter(v => score(v) >= 0).sort((a, b) => score(b) - score(a))[0] || null; return best; }
   function get() {
     if (!S || !U) return Promise.resolve(null);
+    if (best || pick()) return Promise.resolve(best);
     if (ready) return ready;
+    // iPad and iPhone can take a while to list their voices: never remember "no voice", try again next time
     return (ready = new Promise(ok => {
-      if (pick()) return ok(best);
-      const done = () => { S.removeEventListener && S.removeEventListener('voiceschanged', done); ok(pick()); };
+      const done = () => { S.removeEventListener && S.removeEventListener('voiceschanged', done); ready = null; ok(pick()); };
       if (S.addEventListener) S.addEventListener('voiceschanged', done); else S.onvoiceschanged = done;
-      setTimeout(() => ok(pick()), 1500);
+      setTimeout(done, 1500);
     }));
   }
   // what the narrator says for the symbols a script may contain
@@ -39,13 +40,15 @@
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { }
     if (unlocked || !S || !U) return;
     unlocked = true;
-    try { const u = new U(' '); u.volume = 0; u.rate = 10; S.speak(u); } catch (e) { }
+    try { const u = new U('Fresh'); u.volume = 0; u.rate = 2; S.speak(u); } catch (e) { }   // a real word: iOS ignores blank text
   }
   ['touchend', 'click', 'keydown'].forEach(t => window.addEventListener(t, unlock, true));
+  get();   // start listing voices now, so a tap on Play can speak straight away
 
   let alive = null;
+  // When the voice is already known this runs synchronously, so a call made inside a tap speaks inside that tap (iOS needs that).
   function speak(text, rate) {
-    return get().then(v => new Promise((ok, no) => {
+    const run = v => new Promise((ok, no) => {
       if (!v) return ok();
       const go = () => {
         try {
@@ -55,9 +58,11 @@
           S.speak(u);
         } catch (e) { no(e); }
       };
-      // Safari often drops an utterance spoken right after cancel(), so only cancel when something is playing, then wait a beat
-      if (S.speaking || S.pending) { S.cancel(); setTimeout(go, 80); } else go();
-    }));
+      // Safari often drops an utterance spoken right after cancel(), so only cancel our own earlier line, then wait a beat.
+      // (The silent unlock word is left to finish: cancelling it would push this line outside the tap.)
+      if (alive) { alive = null; S.cancel(); setTimeout(go, 80); } else go();
+    });
+    return (best || pick()) ? run(best) : get().then(run);
   }
   function stop() { alive = null; try { if (S) S.cancel(); } catch (e) { } }
   window.BeyondVoice = { get, speak, stop, say, supported: !!(S && U), name: () => best ? best.name : '' };

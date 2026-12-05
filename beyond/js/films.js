@@ -486,7 +486,9 @@
     function set(on) {
       playing = on; if (on) { if (activeStop && activeStop !== stopMe) activeStop(); activeStop = stopMe; } else hush();
       pp.textContent = on ? '❚❚' : '▶'; pp.setAttribute('aria-label', on ? 'Pause' : 'Play'); root.classList.toggle('is-playing', on);
-      if (on) { started = true; if (T >= f.dur - 0.05) T = 0; big.hidden = true; last = lastDraw = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); } else cancelAnimationFrame(raf);
+      if (on) { started = true; if (T >= f.dur - 0.05) T = 0; big.hidden = true;
+        // start the narration inside the tap itself: iPhone and iPad only allow speech that begins in a tap
+        if (narr && V && V.supported) { const i = sceneAt(T); spoken = i; speaking = true; spokeAt = performance.now(); const my = ++token, fin = () => { if (my === token) speaking = false; }; V.speak(f.scenes[i].say || '', rate).then(fin, fin); } last = lastDraw = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); } else cancelAnimationFrame(raf);
     }
     function stopMe() { if (playing) set(false); }
     const jump = d => { started = true; T = cl(T + d, 0, f.dur); hush(); big.hidden = true; draw(); };
