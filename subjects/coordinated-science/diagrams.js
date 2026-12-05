@@ -214,6 +214,146 @@ export const DIAGRAMS = {
     pl.forEach(([n, r], i) => { x += i === 4 ? 70 : i > 4 ? 64 : 36; g += `<circle class="${i < 4 ? 'rock' : 'giant'}" cx="${x}" cy="80" r="${r}"/>` + txt(x, i % 2 ? 140 : 40, n, 'k'); });
     return g + txt(200, 165, 'rocky', 's') + txt(470, 165, 'gas giants', 's');
   })(), 'The Sun and the eight planets in order from Mercury to Neptune')},
+
+  /* ---------------- more biology ---------------- */
+  'B3.1': {title: 'Diffusion', caption: 'Particles move randomly, so there is a net movement from a region of higher concentration to a region of lower concentration, down a concentration gradient. Diffusion needs no energy from respiration.', svg: svg(215, (() => {
+    let g = `<g class="b"><rect x="20" y="36" width="600" height="120" rx="14"/></g><line class="dash" x1="320" y1="40" x2="320" y2="152"/>`;
+    for (let k = 0; k < 22; k++) g += dot(45 + (k * 47) % 250, 52 + (k * 29) % 90, 6);
+    for (let k = 0; k < 5; k++) g += dot(360 + (k * 61) % 230, 60 + (k * 37) % 80, 6);
+    return g + txt(170, 26, 'higher concentration', 'h') + txt(470, 26, 'lower concentration', 'h') + arr(230, 180, 410, 180, 'l big') + txt(320, 206, 'net movement down the concentration gradient', 'k');
+  })(), 'Many particles on the left, few on the right, with an arrow showing net movement to the right')},
+
+  'B6.2': {title: 'Inside a leaf', caption: 'Light passes through the transparent upper epidermis to the palisade mesophyll, where most chloroplasts are. Air spaces in the spongy mesophyll let carbon dioxide reach the cells; stomata, opened and closed by guard cells, let gases in and out.', svg: svg(265, (() => {
+    let g = `<g class="c"><rect x="30" y="18" width="400" height="7" rx="3"/></g>`;
+    for (let k = 0; k < 10; k++) g += `<g class="b"><rect x="${30 + k * 40}" y="27" width="40" height="22" rx="4"/></g>`;
+    for (let k = 0; k < 13; k++) g += `<g class="cell"><rect x="${32 + k * 30.5}" y="52" width="28" height="70" rx="9"/></g>` + [66, 86, 106].map(y => `<g class="chloro"><ellipse cx="${46 + k * 30.5}" cy="${y}" rx="7" ry="4"/></g>`).join('');
+    [[60, 145], [110, 170], [165, 140], [215, 182], [280, 150], [330, 178], [390, 148], [410, 185], [70, 188], [140, 196], [365, 196]].forEach(([x, y]) => { g += `<g class="cell"><ellipse cx="${x}" cy="${y}" rx="22" ry="15"/></g>`; });
+    g += `<g class="b"><rect x="30" y="210" width="190" height="22" rx="4"/><rect x="270" y="210" width="160" height="22" rx="4"/></g>`;
+    g += `<g class="chloro"><ellipse cx="232" cy="221" rx="11" ry="12"/><ellipse cx="258" cy="221" rx="11" ry="12"/></g>`;
+    const lab = (y, ty, s) => `<g class="l"><line x1="436" y1="${y}" x2="462" y2="${ty - 4}"/></g>` + txt(468, ty, s, 'k', 'start');
+    return g + lab(21, 22, 'waxy cuticle') + lab(38, 46, 'upper epidermis') + lab(86, 90, 'palisade mesophyll') + lab(165, 160, 'spongy mesophyll') + lab(221, 214, 'lower epidermis')
+      + `<g class="l"><line x1="245" y1="236" x2="245" y2="248"/></g>` + txt(245, 260, 'stoma between two guard cells', 'k');
+  })(), 'Cross-section of a leaf showing cuticle, epidermis, palisade and spongy mesophyll and a stoma')},
+
+  'B7.2': {title: 'The digestive system in order', caption: 'Food passes mouth → oesophagus → stomach → small intestine → large intestine → anus. Digestion is completed and soluble products are absorbed in the small intestine; water is absorbed in both the small and large intestine.', svg: svg(245,
+    box(20, 30, 170, 56, 'Mouth', 'a', 'chewing; amylase') + box(235, 30, 170, 56, 'Oesophagus', 'a', 'peristalsis') + box(450, 30, 170, 56, 'Stomach', 'a', 'protease; acid')
+    + box(450, 140, 170, 56, 'Small intestine', 'hl', 'digestion and absorption') + box(235, 140, 170, 56, 'Large intestine', 'a', 'water absorbed') + box(20, 140, 170, 56, 'Anus', 'a', 'egestion of faeces')
+    + arr(190, 58, 233, 58) + arr(405, 58, 448, 58) + arr(535, 86, 535, 138) + arr(450, 168, 407, 168) + arr(235, 168, 192, 168)
+    + txt(320, 230, 'The liver (bile) and the pancreas (enzymes) both feed into the first part of the small intestine.', 'k'),
+    'Flow from mouth to oesophagus, stomach, small intestine, large intestine and anus')},
+
+  'B8.3': {title: 'The transpiration stream', caption: 'Water enters root hair cells by osmosis, moves up the xylem, evaporates from the surfaces of mesophyll cells into the air spaces and diffuses out through the stomata. Transpiration is faster when it is hotter, windier or less humid.', svg: svg(190,
+    [['soil water', 'in the soil'], ['root hair', 'by osmosis'], ['xylem', 'up root and stem'], ['mesophyll', 'water evaporates'], ['stomata', 'vapour diffuses out']].map(([a, b], i) => box(8 + i * 128, 50, 112, 62, a, i === 2 ? 'hl' : 'a', b)).join('')
+    + [0, 1, 2, 3].map(i => arr(120 + i * 128, 81, 134 + i * 128, 81)).join('')
+    + txt(320, 30, 'water moves one way: from the soil, through the plant, into the air', 'k') + txt(320, 160, 'Faster when it is hotter, windier or less humid.', 'h'),
+    'Water path from soil to root hair, xylem, mesophyll and out through stomata')},
+
+  'B9.3': {title: 'Arteries, veins and capillaries', caption: 'Arteries carry blood at high pressure, so they have thick, muscular, elastic walls and a narrow lumen. Veins carry blood at low pressure: thin walls, a wide lumen and valves to stop backflow. Capillary walls are one cell thick, so substances diffuse in and out quickly.', svg: svg(225,
+    `<circle class="art" cx="110" cy="95" r="62"/><circle class="lumen" cx="110" cy="95" r="20"/>`
+    + `<circle class="vein" cx="320" cy="95" r="62"/><circle class="lumen" cx="320" cy="95" r="48"/><path class="valve" d="M285 70 Q320 100 320 112 M355 70 Q320 100 320 112"/>`
+    + `<circle class="art" cx="530" cy="95" r="18"/><circle class="lumen" cx="530" cy="95" r="14"/>`
+    + txt(110, 186, 'Artery', 'h') + txt(110, 206, 'thick muscular wall, narrow lumen', 's')
+    + txt(320, 186, 'Vein', 'h') + txt(320, 206, 'thin wall, wide lumen, valves', 's')
+    + txt(530, 186, 'Capillary', 'h') + txt(530, 206, 'wall one cell thick', 's'),
+    'Cross-sections of an artery, a vein with a valve and a capillary')},
+
+  'B11.1': {title: 'Gas exchange in an alveolus', caption: 'Oxygen diffuses from the air in the alveolus into the blood; carbon dioxide diffuses from the blood into the alveolus. Many alveoli give a large surface area; thin walls give a short diffusion distance; a good blood supply and ventilation keep the concentration gradients steep.', svg: svg(230,
+    `<circle class="alv" cx="200" cy="115" r="85"/>` + txt(200, 112, 'air in the', 'k') + txt(200, 128, 'alveolus', 'k')
+    + `<g class="red"><rect x="310" y="15" width="56" height="200" rx="28"/></g>` + txt(338, 226, 'capillary', 's')
+    + arr(255, 85, 330, 85, 'l big') + txt(292, 74, 'O₂', 'h') + arr(330, 150, 255, 150) + txt(292, 172, 'CO₂', 'h')
+    + ['many alveoli: large surface area', 'thin walls: short distance', 'good blood supply', 'ventilation keeps air fresh'].map((s, i) => txt(392, 62 + i * 36, '• ' + s, 'k', 'start')).join(''),
+    'An alveolus next to a capillary with oxygen moving into the blood and carbon dioxide moving out')},
+
+  'B13.1': {title: 'A reflex arc', caption: 'A reflex action is automatic and fast. Receptors detect the stimulus; the impulse travels along a sensory neurone to a relay neurone in the spinal cord, then along a motor neurone to an effector (a muscle or gland), which brings about the response.', svg: svg(225,
+    box(20, 28, 180, 56, 'Stimulus', 'c', 'e.g. a hot object') + box(230, 28, 180, 56, 'Receptor', 'a', 'in the skin') + box(440, 28, 180, 56, 'Sensory neurone', 'a', 'impulse to the CNS')
+    + box(440, 130, 180, 56, 'Relay neurone', 'hl', 'in the spinal cord') + box(230, 130, 180, 56, 'Motor neurone', 'a', 'impulse to the muscle') + box(20, 130, 180, 56, 'Effector', 'a', 'muscle contracts')
+    + arr(200, 56, 228, 56) + arr(410, 56, 438, 56) + arr(530, 84, 530, 128) + arr(440, 158, 412, 158) + arr(230, 158, 202, 158)
+    + txt(110, 212, 'Response: hand pulled away', 'h'),
+    'Stimulus to receptor, sensory neurone, relay neurone, motor neurone and effector')},
+
+  'B17.2': {title: 'Natural selection', caption: 'Individuals in a population vary. More offspring are produced than can survive, so they compete. Those better adapted are more likely to survive and reproduce, passing on their alleles; over many generations the population changes.', svg: svg(140,
+    [['Variation', 'in the population'], ['Competition', 'for food, mates'], ['Survival', 'best adapted live'], ['Reproduction', 'pass on alleles'], ['Change', 'over generations']].map(([a, b], i) => box(4 + i * 128, 28, 112, 66, a, i === 2 ? 'hl' : 'a', b)).join('')
+    + [0, 1, 2, 3].map(i => arr(116 + i * 128, 61, 130 + i * 128, 61)).join('')
+    + txt(320, 126, 'Extended: antibiotic-resistant bacteria arise this way.', 'k'),
+    'Five steps of natural selection from variation to the next generation')},
+
+  /* ---------------- more chemistry ---------------- */
+  'C2.3': {title: 'Isotopes of chlorine', caption: 'Isotopes are atoms of the same element with the same number of protons but different numbers of neutrons. They have the same electronic configuration, so they react in the same way.', svg: svg(200,
+    [[40, '35', '18'], [340, '37', '20']].map(([x, A, n]) => `<g class="a"><rect x="${x}" y="20" width="260" height="130" rx="14"/></g>` + txt(x + 70, 70, A, 'm', 'end') + txt(x + 70, 110, '17', 'm', 'end') + txt(x + 76, 100, 'Cl', 'huge', 'start')
+      + txt(x + 185, 58, `chlorine-${A}`, 'h') + txt(x + 185, 84, '17 protons', 'k') + txt(x + 185, 104, `${n} neutrons`, 'k') + txt(x + 185, 124, '17 electrons', 'k')).join('')
+    + txt(320, 182, 'Same proton number (17), different nucleon number (35 and 37).', 'k'),
+    'Chlorine-35 and chlorine-37 with their protons, neutrons and electrons')},
+
+  'C2.5': {title: 'A covalent bond: water', caption: 'In a covalent bond two atoms share a pair of electrons. In water the oxygen atom shares one pair with each hydrogen atom, so oxygen has 8 outer electrons and each hydrogen has 2. Only the outer shells are drawn.', svg: svg(230, (() => {
+    const x = (cx, cy) => `<g class="xx"><line x1="${cx - 5}" y1="${cy - 5}" x2="${cx + 5}" y2="${cy + 5}"/><line x1="${cx + 5}" y1="${cy - 5}" x2="${cx - 5}" y2="${cy + 5}"/></g>`;
+    let g = `<circle class="shell" cx="320" cy="115" r="60"/><circle class="shell" cx="228" cy="115" r="46"/><circle class="shell" cx="412" cy="115" r="46"/>`;
+    g += txt(320, 124, 'O', 'big') + txt(220, 124, 'H', 'big') + txt(420, 124, 'H', 'big');
+    g += [[268, 104], [372, 104], [310, 58], [330, 58], [310, 172], [330, 172]].map(([a, b]) => dot(a, b, 5, 'e')).join('');
+    g += x(268, 128) + x(372, 128);
+    return g + txt(320, 218, '● oxygen electrons   × hydrogen electrons', 'k');
+  })(), 'Dot-and-cross diagram of a water molecule')},
+
+  'C7.3': {title: 'Making a soluble salt', caption: 'Add an excess of an insoluble base (or metal or carbonate) to warm acid so all the acid reacts. Filter off the excess solid, heat the filtrate until crystals start to form, then leave it to cool and crystallise. Filter, wash and dry the crystals.', svg: svg(185,
+    [['1. React', 'excess base + warm acid'], ['2. Filter', 'remove excess solid'], ['3. Heat', 'until crystals start'], ['4. Cool', 'filter, wash, dry']].map(([a, b], i) => box(8 + i * 157, 30, 140, 70, a, i === 3 ? 'hl' : 'a', b)).join('')
+    + [0, 1, 2].map(i => arr(148 + i * 157, 65, 163 + i * 157, 65)).join('')
+    + txt(320, 140, 'copper(II) oxide + sulfuric acid → copper(II) sulfate + water', 'm'),
+    'Four steps to make a soluble salt from an insoluble base and an acid')},
+
+  'C11.5': {title: 'Alkane and alkene', caption: 'Alkanes such as ethane have only single C–C bonds: they are saturated. Alkenes such as ethene have a C=C double bond: they are unsaturated and turn bromine water from orange to colourless.', svg: svg(215, (() => {
+    const b = (x1, y1, x2, y2, o = 0) => { const d = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / d, uy = (y2 - y1) / d; return `<g class="l"><line x1="${(x1 + ux * 13).toFixed(1)}" y1="${(y1 + uy * 13 + o).toFixed(1)}" x2="${(x2 - ux * 13).toFixed(1)}" y2="${(y2 - uy * 13 + o).toFixed(1)}"/></g>`; };
+    const at = (x, y, s) => txt(x, y + 6, s, 'big');
+    let g = at(130, 100, 'C') + at(200, 100, 'C') + at(70, 100, 'H') + at(260, 100, 'H') + at(130, 45, 'H') + at(130, 155, 'H') + at(200, 45, 'H') + at(200, 155, 'H');
+    g += b(130, 100, 200, 100) + b(70, 100, 130, 100) + b(200, 100, 260, 100) + b(130, 45, 130, 100) + b(130, 100, 130, 155) + b(200, 45, 200, 100) + b(200, 100, 200, 155);
+    g += at(450, 100, 'C') + at(520, 100, 'C') + at(400, 55, 'H') + at(400, 145, 'H') + at(570, 55, 'H') + at(570, 145, 'H');
+    g += b(450, 100, 520, 100, -5) + b(450, 100, 520, 100, 5) + b(400, 55, 450, 100) + b(400, 145, 450, 100) + b(520, 100, 570, 55) + b(520, 100, 570, 145);
+    return g + txt(165, 190, 'ethane, C₂H₆: single bonds only', 'k') + txt(485, 190, 'ethene, C₂H₄: one C=C double bond', 'k');
+  })(), 'Displayed formulas of ethane and ethene')},
+
+  'C12.4': {title: 'Choosing a separation method', caption: 'Pick the method from what you need to separate: an insoluble solid from a liquid by filtration; a dissolved solid by crystallisation; the solvent by simple distillation; liquids that mix by fractional distillation; coloured substances by chromatography.', svg: svg(250,
+    [['insoluble solid from a liquid', 'filtration'], ['dissolved solid from a solution', 'crystallisation'], ['solvent from a solution', 'simple distillation'], ['liquids that mix (miscible)', 'fractional distillation'], ['coloured substances, e.g. dyes', 'chromatography']]
+      .map(([a, m], i) => box(20, 12 + i * 47, 330, 38, a, 'b') + arr(352, 31 + i * 47, 396, 31 + i * 47) + box(400, 12 + i * 47, 220, 38, m, 'a')).join(''),
+    'Five kinds of mixture matched to filtration, crystallisation, simple and fractional distillation and chromatography')},
+
+  /* ---------------- more physics ---------------- */
+  'P1.5': {title: 'Load–extension graph (Extended)', caption: 'For a spring, extension is proportional to load up to the limit of proportionality: the graph is a straight line through the origin. The spring constant k = F ÷ x. Beyond the limit the line curves.', svg: svg(230,
+    axes(80, 20, 480, 170, 'extension / m', 'load / N') + `<path class="curve" d="M80 190 L380 74 Q450 50 550 42"/>` + dot(380, 74, 6)
+    + `<g class="l"><line x1="330" y1="46" x2="372" y2="68"/></g>` + txt(300, 40, 'limit of proportionality', 'k') + txt(300, 160, 'straight line: load ∝ extension', 'k'),
+    'A straight line through the origin that curves after the limit of proportionality')},
+
+  'P1.6': {title: 'Where the energy goes: a filament lamp', caption: 'Energy is conserved: 100 J in means 100 J out. Only 10 J is transferred usefully as light; 90 J is wasted heating the surroundings. Efficiency = useful energy output ÷ total energy input × 100% = 10%.', svg: svg(225,
+    `<g class="a"><rect x="30" y="60" width="262" height="100"/><rect x="290" y="60" width="300" height="10"/></g><g class="c"><path d="M290 70 H370 A90 90 0 0 1 460 160 V215 H370 V160 H290 Z"/></g>`
+    + txt(160, 106, 'electrical energy in', 'h') + txt(160, 126, '100 J', 'big') + txt(450, 50, 'light (useful) 10 J', 'k') + txt(470, 196, 'thermal (wasted) 90 J', 'k', 'start'),
+    'An energy flow diagram: 100 J in, 10 J light out and 90 J wasted as heat')},
+
+  'P2.3': {title: 'Conduction, convection and radiation', caption: 'Conduction: energy passes through a solid as particles vibrate (and, in metals, free electrons move). Convection: in liquids and gases, warmer fluid expands, becomes less dense and rises; cooler fluid sinks. Radiation: infrared waves need no medium.', svg: svg(220,
+    `<g class="b"><rect x="10" y="10" width="200" height="170" rx="12"/><rect x="220" y="10" width="200" height="170" rx="12"/><rect x="430" y="10" width="200" height="170" rx="12"/></g>`
+    + `<g class="c"><rect x="30" y="75" width="160" height="34" rx="6"/></g>` + [0, 1, 2, 3, 4, 5, 6, 7].map(k => dot(45 + k * 19, 92, 6)).join('') + arr(40, 132, 180, 132, 'l big') + txt(110, 156, 'vibrations passed along', 's')
+    + `<g class="vac"><rect x="250" y="45" width="140" height="115" rx="10"/></g>` + arr(320, 145, 320, 62, 'l big') + arr(270, 62, 270, 145) + arr(370, 62, 370, 145) + txt(320, 30, 'hot rises, cool sinks', 's') + txt(320, 172, 'heat', 'k')
+    + `<circle class="sun" cx="470" cy="95" r="24"/>` + [72, 95, 118].map(y => `<path class="wave" d="M505 ${y} q 8 -8 16 0 t 16 0 t 16 0 t 16 0 t 16 0 t 16 0"/>`).join('') + txt(530, 160, 'infrared: no medium needed', 's')
+    + txt(110, 208, 'Conduction', 'h') + txt(320, 208, 'Convection', 'h') + txt(530, 208, 'Radiation', 'h'),
+    'Three panels: a heated rod, a convection current in water and the Sun radiating infrared')},
+
+  'P3.2': {title: 'Refraction through a glass block', caption: 'Light slows down as it enters glass and bends towards the normal; it speeds up as it leaves and bends away from the normal. The angle of incidence i and angle of refraction r are measured from the normal. Refractive index n = sin i ÷ sin r (Extended).', svg: svg(240,
+    `<g class="glass"><rect x="200" y="70" width="240" height="100"/></g><line class="dash" x1="280" y1="30" x2="280" y2="110"/><line class="dash" x1="340" y1="130" x2="340" y2="210"/>`
+    + arr(200, 10, 279, 69, 'l ra') + arr(280, 70, 339, 169, 'l ra') + arr(340, 170, 420, 230, 'l ra')
+    + txt(266, 52, 'i', 'h') + txt(290, 106, 'r', 'h') + txt(292, 30, 'normal', 'k', 'start') + txt(560, 50, 'air', 'k') + txt(400, 150, 'glass', 'k')
+    + txt(452, 110, 'bends towards the normal', 'k', 'start') + txt(452, 200, 'bends away as it leaves', 'k', 'start'),
+    'A ray bending towards the normal entering a glass block and away from it leaving')},
+
+  'P4.5': {title: 'A transformer (Extended)', caption: 'An alternating current in the primary coil makes a changing magnetic field in the soft iron core, which induces an alternating e.m.f. in the secondary coil. Vp ÷ Vs = Np ÷ Ns: more turns on the secondary gives a step-up transformer.', svg: svg(235, (() => {
+    let g = `<path class="core" fill-rule="evenodd" d="M200 30h240v170H200z M240 70h160v90H240z"/>` + txt(320, 120, 'soft iron core', 'k');
+    for (let k = 0; k < 5; k++) g += `<line class="coil" x1="188" y1="${52 + k * 30}" x2="252" y2="${64 + k * 30}"/>`;
+    for (let k = 0; k < 10; k++) g += `<line class="coil" x1="388" y1="${42 + k * 15.5}" x2="452" y2="${52 + k * 15.5}"/>`;
+    return g + txt(100, 96, 'primary coil', 'h') + txt(100, 118, 'Np turns, Vp', 'k') + txt(100, 140, 'a.c. in', 'k')
+      + txt(545, 96, 'secondary coil', 'h') + txt(545, 118, 'Ns turns, Vs', 'k') + txt(545, 140, 'more turns: step-up', 'k') + txt(320, 226, 'Vp ÷ Vs = Np ÷ Ns', 'm');
+  })(), 'A transformer with few turns on the primary coil and more on the secondary coil')},
+
+  'P5.1': {title: 'Nuclide notation', caption: 'The nucleon number A (top) is the number of protons plus neutrons; the proton number Z (bottom) is the number of protons. Neutrons = A − Z, so carbon-14 has 6 protons and 8 neutrons.', svg: svg(190,
+    txt(330, 70, '14', 'big', 'end') + txt(330, 128, '6', 'big', 'end') + txt(338, 118, 'C', 'huge', 'start')
+    + arr(440, 58, 336, 62) + txt(446, 54, 'nucleon number A', 'h', 'start') + txt(446, 74, 'protons + neutrons', 'k', 'start')
+    + arr(196, 122, 304, 122) + txt(190, 118, 'proton number Z', 'h', 'end') + txt(190, 138, 'number of protons', 'k', 'end')
+    + txt(320, 176, 'carbon-14: 6 protons, 14 − 6 = 8 neutrons', 'k'),
+    'Carbon-14 written in nuclide notation with the nucleon and proton numbers labelled')},
 };
 
 export function diagramFor(subId) {

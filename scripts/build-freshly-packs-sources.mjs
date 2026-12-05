@@ -516,6 +516,14 @@ async function coordinatedScience(ROOT, R) {
   }
   for (const t of T) for (const w of t.written || []) P.add('ms', `${w.q} [${w.marks}]`, `${t.title}. Mark scheme (any ${w.marks}): ${list(w.markScheme).join('; ')}.`, u(t, 'written'));
   for (const t of T) for (const q of t.questions || []) P.add('q', q.q, `${t.title}. Answer: ${sentence(q.options[q.correct])} ${q.why || ''}`, u(t, 'practice', q.sub));
+  // practicals.js: exam papers and practicals, at #/practicals/<id>
+  const { PAPERS, PRACTICALS } = await R.imp('subjects/coordinated-science/practicals.js');
+  const up = id => C + '#/practicals' + (id ? '/' + encodeURIComponent(id) : '');
+  for (const p of PAPERS) P.add('point', `Coordinated Science ${p.code}: ${p.name}`, [p.tier, p.time, p.marks != null && p.marks + ' marks', p.weight, p.what].filter(Boolean).join('. ') + '.', up());
+  for (const p of PRACTICALS) {
+    P.add('point', `Practical: ${p.title}`, `${p.aim} Method: ${joinS(p.method)}`, up(p.id));
+    for (const x of p.exam || []) P.add('qa', x.q, `${p.title}. ${x.a}`, up(p.id));
+  }
   return P.done();
 }
 

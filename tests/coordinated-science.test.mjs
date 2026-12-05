@@ -60,3 +60,48 @@ for (const [file, name, letter] of STRANDS) {
     for (const [k, n] of keys.entries()) assert.ok(n >= total * 0.15, `answer ${'ABCD'[k]} is correct in only ${n} of ${total} questions: spread the keys over A–D`);
   });
 }
+
+async function allSubIds() {
+  const ids = new Set();
+  for (const [file, name] of STRANDS) {
+    const mod = await import(new URL(file, DIR).href);
+    for (const tp of mod[name]) for (const s of tp.subtopics) ids.add(s.id);
+  }
+  return ids;
+}
+
+test('calculators: Mr from a formula, and lesson links point at real lessons', async () => {
+  const {mr, TRY, TOOLS} = await import(new URL('tools.js', DIR).href);
+  assert.equal(mr('CaCO3').total, 100);
+  assert.equal(mr('Ca(OH)2').total, 74);
+  assert.equal(mr('(NH4)2SO4').total, 132);
+  assert.equal(mr('H2O').total, 18);
+  assert.throws(() => mr('Xy2'));
+  assert.throws(() => mr('Ca(OH2'));
+  const ids = await allSubIds();
+  for (const [sub, tools] of Object.entries(TRY)) {
+    assert.ok(ids.has(sub), `TRY links to missing lesson ${sub}`);
+    for (const id of tools) assert.ok(TOOLS.some(x => x.id === id), `unknown tool ${id}`);
+  }
+});
+
+test('practicals follow the schema and link to real lessons', async t => {
+  if (!fs.existsSync(new URL('practicals.js', DIR))) { t.skip('practicals.js not written yet'); return; }
+  const {PAPERS, SKILLS, PRACTICALS} = await import(new URL('practicals.js', DIR).href);
+  const ids = await allSubIds(), seen = new Set();
+  assert.ok(PAPERS.length === 6, 'six papers');
+  for (const p of PAPERS) assert.ok(str(p.code) && str(p.name), 'paper needs code and name');
+  for (const s of SKILLS) assert.ok(str(s.h) && s.points.every(str), 'skill group needs a heading and points');
+  assert.ok(PRACTICALS.length >= 12, 'at least 12 practicals');
+  for (const p of PRACTICALS) {
+    const at = `practical ${p.id}`;
+    assert.match(p.id, /^[a-z0-9-]+$/, `${at}: id`);
+    assert.ok(!seen.has(p.id), `${at}: duplicate id`); seen.add(p.id);
+    assert.ok(['bio', 'chem', 'phys'].includes(p.strand), `${at}: strand`);
+    assert.ok(ids.has(p.sub), `${at}: lesson ${p.sub} does not exist`);
+    assert.ok(str(p.title) && str(p.aim), `${at}: title and aim`);
+    assert.ok(p.method.length >= 3 && p.method.every(str), `${at}: method steps`);
+    if (p.variables) assert.ok(str(p.variables.ind) && str(p.variables.dep), `${at}: variables`);
+    assert.ok(p.exam.length >= 1 && p.exam.every(x => str(x.q) && str(x.a)), `${at}: exam questions`);
+  }
+});

@@ -39,7 +39,7 @@ function punnett() {
 
 /* ---------------- moles and Mr ---------------- */
 const AR = {H: 1, He: 4, Li: 7, C: 12, N: 14, O: 16, F: 19, Ne: 20, Na: 23, Mg: 24, Al: 27, Si: 28, P: 31, S: 32, Cl: 35.5, Ar: 40, K: 39, Ca: 40, Cr: 52, Mn: 55, Fe: 56, Cu: 64, Zn: 65, Br: 80, Ag: 108, I: 127, Ba: 137, Pb: 207};
-function mr(formula) {
+export function mr(formula) {
   const s = formula.replace(/\s+/g, '');
   let i = 0;
   const parts = [];

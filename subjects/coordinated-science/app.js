@@ -11,6 +11,7 @@ import {testsPage, mountTests} from './tests.js';
 import {SCENES, mountScene, unmountScene} from './scenes.js';
 import {diagramFor} from './diagrams.js';
 import {TOOLS, TRY, mountTool, presetEquation} from './tools.js';
+import {practicalsPage, practicalFor, PRACTICALS} from './practicals-page.js';
 
 const TOPICS = [...BIO.map(t => ({...t, strand: 'bio'})), ...CHEM.map(t => ({...t, strand: 'chem'})), ...PHYS.map(t => ({...t, strand: 'phys'}))];
 const STRANDS = {
@@ -89,6 +90,7 @@ function parse() {
   }
   if (parts[0] === 'revise') return {page: 'revise'};
   if (parts[0] === 'test') return {page: 'test'};
+  if (parts[0] === 'practicals') return {page: 'practicals', id: parts[1] || ''};
   if (parts[0] === 'tools') return {page: 'tools', tool: TOOLS.find(x => x.id === parts[1])?.id || TOOLS[0].id, from: parts[2] || ''};
   if (parts[0] === 'terms') return {page: 'terms', view: parts[1] || 'topic', f: parts[2] || ''};
   return {page: 'home', anchor: parts[0] || ''};
@@ -114,6 +116,7 @@ function shell(body) {
       <a class="side-link side-kt ${route.page === 'terms' ? 'on' : ''}" href="${href('terms')}"><span class="side-num">Aa</span><span class="side-text">Key terms</span><span class="side-badge">${buildTerms(TOPICS).length}</span></a>
       <a class="side-link ${route.page === 'test' ? 'on' : ''}" href="${href('test')}"><span class="side-num">⏱</span><span class="side-text">Tests</span></a>
       <a class="side-link ${route.page === 'tools' ? 'on' : ''}" href="${href('tools')}"><span class="side-num">±</span><span class="side-text">Calculators</span></a>
+      <a class="side-link ${route.page === 'practicals' ? 'on' : ''}" href="${href('practicals')}"><span class="side-num">⚗</span><span class="side-text">Practicals and papers</span><span class="side-badge">${PRACTICALS.length}</span></a>
       ${Object.entries(STRANDS).map(([k, v]) => `<p class="side-head">${v.icon} ${v.name}</p>${nav(k)}`).join('')}
       <p class="side-head">Go deeper</p>
       ${Object.values(STRANDS).map(v => `<a class="side-link" href="${v.href}"><span class="side-num">↗</span><span class="side-text">${esc(v.site)} (${v.name})</span></a>`).join('')}
@@ -234,8 +237,8 @@ function home() {
   </section>`).join('')}
 
   <section class="lp-tools">
-    <p class="eyebrow">Try it yourself</p><h2>Three calculators that show the working.</h2>
-    <div class="tool-cards">${TOOLS.map(tl => `<a class="tool-card s-${tl.strand}" href="${href('tools', tl.id)}"><span class="tool-ico" aria-hidden="true">${tl.icon}</span><strong>${esc(tl.name)}</strong><small>${esc(tl.blurb)}</small></a>`).join('')}</div>
+    <p class="eyebrow">Try it yourself</p><h2>Practicals, and calculators that show the working.</h2>
+    <div class="tool-cards"><a class="tool-card s-test" href="${href('practicals')}"><span class="tool-ico" aria-hidden="true">🧪</span><strong>Practicals and papers</strong><small>${PRACTICALS.length} practicals with method, variables and safety, plus what each exam paper looks like.</small></a>${TOOLS.map(tl => `<a class="tool-card s-${tl.strand}" href="${href('tools', tl.id)}"><span class="tool-ico" aria-hidden="true">${tl.icon}</span><strong>${esc(tl.name)}</strong><small>${esc(tl.blurb)}</small></a>`).join('')}</div>
   </section>
 
   <section class="how lp-how">
@@ -250,7 +253,7 @@ function home() {
   </section>
 
   <footer class="lp-foot">
-    <a href="#/bio">Biology</a><a href="#/chem">Chemistry</a><a href="#/phys">Physics</a><a href="${href('revise')}">Flashcards</a><a href="${href('terms')}">Key terms</a><a href="${href('test')}">Tests</a><a href="${href('tools')}">Calculators</a>
+    <a href="#/bio">Biology</a><a href="#/chem">Chemistry</a><a href="#/phys">Physics</a><a href="${href('revise')}">Flashcards</a><a href="${href('terms')}">Key terms</a><a href="${href('test')}">Tests</a><a href="${href('tools')}">Calculators</a><a href="${href('practicals')}">Practicals</a>
     <a href="${SYLLABUS}" target="_blank" rel="noopener noreferrer">Official syllabus ↗</a><a href="../science.html">Fresh Science</a><a href="../../#subjects">All Fresh subjects</a>
   </footer>
   </div>`;
@@ -303,6 +306,7 @@ function learn(t) {
         ${(sub.mistakes || []).length ? `<section class="callout callout-warn"><h3>Common mistakes</h3><ul>${sub.mistakes.map(m => `<li>${inline(m)}</li>`).join('')}</ul></section>` : ''}
         ${(sub.examTips || []).length ? `<section class="callout callout-tip"><h3>Exam technique</h3><ul>${sub.examTips.map(m => `<li>${inline(m)}</li>`).join('')}</ul></section>` : ''}
       </div>
+      ${practicalFor(sub.id).map(p => `<a class="try-tool s-${p.strand}" href="${href('practicals', p.id)}"><span aria-hidden="true">🧪</span><span><strong>Practical: ${esc(p.title)}</strong><small>Method, variables, safety and exam questions.</small></span><b aria-hidden="true">→</b></a>`).join('')}
       ${(TRY[sub.id] || []).map(id => { const tl = TOOLS.find(x => x.id === id); return `<a class="try-tool s-${tl.strand}" href="${href('tools', id, sub.id)}"><span aria-hidden="true">${tl.icon}</span><span><strong>Try it yourself: ${esc(tl.name)}</strong><small>${esc(tl.blurb)}</small></span><b aria-hidden="true">→</b></a>`; }).join('')}
       <div class="next-row">
         ${subQs ? `<a class="btn" href="${href('topic', t.id, 'practice', sub.id)}">Practise ${subQs} questions on ${esc(sub.id)}</a>` : ''}
@@ -398,7 +402,7 @@ function toolsPage() {
 function render(focus = false) {
   route = parse();
   shell.enter = focus;
-  const body = route.page === 'topic' ? topicPage() : route.page === 'terms' ? termsPage(TOPICS, route.view, route.f) : route.page === 'revise' ? revisePage() : route.page === 'test' ? testsPage() : route.page === 'tools' ? toolsPage() : home();
+  const body = route.page === 'topic' ? topicPage() : route.page === 'terms' ? termsPage(TOPICS, route.view, route.f) : route.page === 'revise' ? revisePage() : route.page === 'test' ? testsPage() : route.page === 'tools' ? toolsPage() : route.page === 'practicals' ? practicalsPage(route.id, href, id => href('topic', id.split('.')[0], 'learn', id)) : home();
   app.innerHTML = shell(body);
   if (route.page === 'terms') mountTerms(app, () => render());
   if (route.page === 'revise') mountRevise(app, TOPICS, () => TOPICS.map(t => [t.id, topicStats(t).mastery]).sort((a, b) => a[1] - b[1]).map(x => x[0]), (n, label, claim) => earn(n, label, claim));
@@ -408,7 +412,7 @@ function render(focus = false) {
   mountFx(app, focus);
   const active = app.querySelector('.side-link.on');
   if (active && matchMedia('(max-width: 980px)').matches) { const bar = active.parentElement; bar.scrollLeft = active.offsetLeft - (bar.clientWidth - active.offsetWidth) / 2; }
-  document.title = (route.page === 'topic' ? topicById(route.topic).title + ' · ' : route.page === 'terms' ? 'Key terms · ' : route.page === 'revise' ? 'Flashcards · ' : route.page === 'test' ? 'Tests · ' : route.page === 'tools' ? 'Calculators · ' : '') + 'IGCSE Coordinated Science | Fresh';
+  document.title = (route.page === 'topic' ? topicById(route.topic).title + ' · ' : route.page === 'terms' ? 'Key terms · ' : route.page === 'revise' ? 'Flashcards · ' : route.page === 'test' ? 'Tests · ' : route.page === 'tools' ? 'Calculators · ' : route.page === 'practicals' ? 'Practicals · ' : '') + 'IGCSE Coordinated Science | Fresh';
   if (route.page === 'home' && route.anchor && STRANDS[route.anchor]) { const el = document.getElementById(route.anchor); if (el) { el.scrollIntoView({block: 'start'}); return; } }
   if (focus) { window.scrollTo({top: 0}); document.getElementById('main')?.focus({preventScroll: true}); }
 }
