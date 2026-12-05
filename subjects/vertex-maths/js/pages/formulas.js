@@ -27,6 +27,7 @@ export async function render(view, ctx) {
         h('p', {class: 'lead'}, course ? `Key facts, formulas and tricks for ${courseShort(course.id)}, grouped by unit. Print it as a one-page revision sheet.` : 'Key facts, formulas and tricks from every topic, grouped by unit.')),
       factCount ? printBtn : null),
     factCount ? h('div', {class: 'filters card no-print'}, h('div', {class: 'filters-row'}, h('div', {class: 'input-icon'}, icon('search', 18), q), h('span', {class: 'muted small tnum'}, plural(factCount, 'fact')))) : null,
+    numbersToKnow(),
     list].filter(Boolean));
 
   if (!factCount) {
@@ -62,4 +63,30 @@ export async function render(view, ctx) {
   q.addEventListener('input', draw);
   draw();
   return null;
+}
+
+const isPrime = n => { for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return n > 1; };
+/** Facts contests expect you to know instantly (printable, with a link to the speed drill). */
+function numbersToKnow() {
+  const table = (head, rows) => h('table', {class: 'ntk-table'}, h('thead', null, h('tr', null, head.map(x => h('th', {scope: 'col'}, x)))),
+    h('tbody', null, rows.map(r => h('tr', null, r.map((c, i) => (i ? h('td', {class: 'tnum'}, String(c)) : h('th', {scope: 'row', class: 'tnum'}, String(c))))))));
+  const sq = Array.from({length: 15}, (_, i) => i + 11).map(n => [n, n * n]);
+  const pw = Array.from({length: 12}, (_, i) => i + 1).map(e => [e, 2 ** e, e <= 7 ? 3 ** e : '', e <= 5 ? 5 ** e : '']);
+  const primes = Array.from({length: 99}, (_, i) => i + 2).filter(isPrime);
+  return h('section', {class: 'fs-unit card card-pad ntk', 'aria-labelledby': 'ntk-h'},
+    h('div', {class: 'card-head'}, h('h2', {id: 'ntk-h'}, 'Numbers to know'), h('a', {class: 'btn btn-ghost btn-sm no-print', href: '#/drill'}, icon('bolt', 16), 'Practise in the speed drill')),
+    h('div', {class: 'ntk-grid'},
+      h('div', null, h('h3', null, 'Squares'), table(['n', 'n²'], sq)),
+      h('div', null, h('h3', null, 'Powers'), table(['n', '2ⁿ', '3ⁿ', '5ⁿ'], pw)),
+      h('div', null,
+        h('h3', null, `The ${primes.length} primes below 100`), h('p', {class: 'ntk-primes tnum'}, primes.join(', ')),
+        h('h3', null, 'Pythagorean triples'), h('p', {class: 'tnum'}, '3-4-5 · 5-12-13 · 8-15-17 · 7-24-25 · 20-21-29 · 9-40-41 · 12-35-37 (and multiples)'),
+        h('h3', null, 'Factorials'), h('p', {class: 'tnum'}, Array.from({length: 10}, (_, i) => `${i + 1}! = ${[1, 2, 6, 24, 120, 720, 5040, 40320, 362880, 3628800][i]}`).join(' · ')),
+        h('h3', null, 'Divisibility tests'),
+        h('ul', {class: 'ntk-list'},
+          h('li', null, '3 and 9: the digit sum is divisible by 3 or 9.'),
+          h('li', null, '4: the last two digits; 8: the last three digits.'),
+          h('li', null, '11: the alternating digit sum is divisible by 11.'),
+          h('li', null, '7, 11, 13: 1001 = 7 × 11 × 13, so abcabc is divisible by all three.')),
+        h('h3', null, 'Handy values'), h('p', {class: 'tnum'}, '√2 ≈ 1.414 · √3 ≈ 1.732 · π ≈ 3.1416 · 1/7 = 0.142857… · 2¹⁰ = 1024 ≈ 10³'))));
 }
