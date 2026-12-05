@@ -69,12 +69,92 @@
   /* within 2% of the expected value. The tolerance is relative only: an absolute floor (1e-12 here until session 26) made every
      atomic-scale number, and 0, match any expected value below it, so 0 J passed for a photon energy of 3.97 × 10⁻¹⁹ J */
   const close = (a, b) => (b === 0 ? Math.abs(a) < 1e-12 : Math.abs(a - b) <= 0.02 * Math.abs(b));
+
+  /* ---------- units ----------
+     The unit written after a number (N/cm, m s^-2, kWh, MeV, g/cm³) is read as powers of the SI base units and a factor,
+     so an answer in any consistent unit is compared with the model answer in the model answer's unit: 0.5 N/cm is 50 N/m,
+     as a Cambridge examiner would accept. A number with no unit is taken to be in the model answer's unit. A unit of the
+     wrong kind (N for a spring constant) is reported, not converted. Everything after a slash is "per": J/kg K = J/(kg K). */
+  const DIM = (m, kg, s, A, K, mol) => [m, kg, s, A, K, mol];
+  const UN = {
+    m: [1, DIM(1, 0, 0, 0, 0, 0)], g: [1e-3, DIM(0, 1, 0, 0, 0, 0)], s: [1, DIM(0, 0, 1, 0, 0, 0)], A: [1, DIM(0, 0, 0, 1, 0, 0)], K: [1, DIM(0, 0, 0, 0, 1, 0)], mol: [1, DIM(0, 0, 0, 0, 0, 1)],
+    N: [1, DIM(1, 1, -2, 0, 0, 0)], J: [1, DIM(2, 1, -2, 0, 0, 0)], W: [1, DIM(2, 1, -3, 0, 0, 0)], Pa: [1, DIM(-1, 1, -2, 0, 0, 0)], C: [1, DIM(0, 0, 1, 1, 0, 0)],
+    V: [1, DIM(2, 1, -3, -1, 0, 0)], 'Ω': [1, DIM(2, 1, -3, -2, 0, 0)], ohm: [1, DIM(2, 1, -3, -2, 0, 0)], Hz: [1, DIM(0, 0, -1, 0, 0, 0)], T: [1, DIM(0, 1, -2, -1, 0, 0)],
+    Wb: [1, DIM(2, 1, -2, -1, 0, 0)], F: [1, DIM(-2, -1, 4, 2, 0, 0)], H: [1, DIM(2, 1, -2, -2, 0, 0)], eV: [1.602176634e-19, DIM(2, 1, -2, 0, 0, 0)], Bq: [1, DIM(0, 0, -1, 0, 0, 0)], Gy: [1, DIM(2, 0, -2, 0, 0, 0)], Sv: [1, DIM(2, 0, -2, 0, 0, 0)],
+    h: [3600, DIM(0, 0, 1, 0, 0, 0)], min: [60, DIM(0, 0, 1, 0, 0, 0)], day: [86400, DIM(0, 0, 1, 0, 0, 0)], days: [86400, DIM(0, 0, 1, 0, 0, 0)], yr: [3.156e7, DIM(0, 0, 1, 0, 0, 0)], year: [3.156e7, DIM(0, 0, 1, 0, 0, 0)], years: [3.156e7, DIM(0, 0, 1, 0, 0, 0)],
+    L: [1e-3, DIM(3, 0, 0, 0, 0, 0)], l: [1e-3, DIM(3, 0, 0, 0, 0, 0)], t: [1000, DIM(0, 1, 0, 0, 0, 0)], kWh: [3.6e6, DIM(2, 1, -2, 0, 0, 0)], Wh: [3600, DIM(2, 1, -2, 0, 0, 0)],
+    rad: [1, DIM(0, 0, 0, 0, 0, 0)], ly: [9.461e15, DIM(1, 0, 0, 0, 0, 0)], AU: [1.496e11, DIM(1, 0, 0, 0, 0, 0)], pc: [3.086e16, DIM(1, 0, 0, 0, 0, 0)], atm: [101325, DIM(-1, 1, -2, 0, 0, 0)], bar: [1e5, DIM(-1, 1, -2, 0, 0, 0)]
+  };
+  const PRE = [['da', 10], ['Y', 1e24], ['Z', 1e21], ['E', 1e18], ['P', 1e15], ['T', 1e12], ['G', 1e9], ['M', 1e6], ['k', 1e3], ['h', 1e2], ['d', 0.1], ['c', 0.01], ['m', 1e-3], ['µ', 1e-6], ['μ', 1e-6], ['u', 1e-6], ['n', 1e-9], ['p', 1e-12], ['f', 1e-15]];
+  /* one symbol, with or without a prefix: km, MeV, µA; or symbols run together: Nm, Ns, kgm */
+  function atom(b) {
+    if (UN[b]) return UN[b];
+    for (const [p, f] of PRE) if (b.length > p.length && b.startsWith(p) && UN[b.slice(p.length)]) { const u = UN[b.slice(p.length)]; return [f * u[0], u[1]]; }
+    for (let i = b.length - 1; i > 0; i--) { const L = atom1(b.slice(0, i)); if (L) { const R = atom(b.slice(i)); if (R) return [L[0] * R[0], L[1].map((x, k) => x + R[1][k])]; } }
+    return null;
+  }
+  function atom1(b) { if (UN[b]) return UN[b]; for (const [p, f] of PRE) if (b.length > p.length && b.startsWith(p) && UN[b.slice(p.length)]) { const u = UN[b.slice(p.length)]; return [f * u[0], u[1]]; } return null; }
+  function unitOf(str) {
+    const s = norm(str).replace(/\s*\^\s*/g, '^').replace(/[*]/g, ' ').replace(/\s*\/\s*/g, ' / ').replace(/[()]/g, ' ').trim();
+    if (!s) return null;
+    let sign = 1, f = 1; const d = DIM(0, 0, 0, 0, 0, 0);
+    for (const tk of s.split(/\s+/)) {
+      if (tk === '/' || tk === 'per') { sign = -1; continue; }
+      const m = /^(.+?)(?:\^?(-?\d+))?$/.exec(tk); if (!m) return null;
+      const u = atom(m[1]); if (!u) return null;
+      const e = sign * (m[2] != null ? +m[2] : 1);
+      f *= Math.pow(u[0], e); u[1].forEach((x, k) => (d[k] += x * e));
+    }
+    return { f, d, s };
+  }
+  const sameDim = (a, b) => a.d.every((x, k) => x === b.d[k]);
+  /* numbers with the unit written after each one (null if none could be read) */
+  function numsU(s) {
+    const t0 = norm(s), t1 = t0.replace(/([a-zA-Zµμ°Ω)\]])(\s*\^\s*-?\d+)/g, (m, a, b) => a + b.replace(/[\d-]/g, '§'));
+    const out = [], re = /(-?\d+(?:\.\d+)?|-?\.\d+)\s*(?:(?:\*|x)\s*10\s*\^\s*\(?\s*(-?\d+)\s*\)?|e(-?\d+)(?![\d.]))?|\b10\s*\^\s*\(?\s*(-?\d+)\)?/g;
+    let m;
+    while ((m = re.exec(t1))) {
+      const v = m[4] != null ? Math.pow(10, +m[4]) : parseFloat(m[1] + 'e' + (m[2] != null ? +m[2] : m[3] != null ? +m[3] : 0));
+      if (isNaN(v)) continue;
+      const tail = t0.slice(re.lastIndex).split(/[,;=\n]|\band\b|\bor\b|\bthen\b/)[0].trim().split(/\s+/).map((w) => w.replace(/[.,:;!?]+$/, '')).filter(Boolean);
+      let u = null;
+      if (tail.length && !/^[-\d.]/.test(tail[0])) for (let n = Math.min(tail.length, 5); n > 0 && !u; n--) { u = unitOf(tail.slice(0, n).join(' ')); if (u) u.s = tail.slice(0, n).join(' ').replace(/\^(-?\d+)/g, (m, x) => sup(x).replace('-', '⁻')); }
+      out.push({ v, u });
+    }
+    return out;
+  }
+  /* is a typed value (with its unit) the expected value (with its unit)? 'ok', 'conv' (right once converted), 'clash'
+     (the number matches but the unit is of the wrong kind) or false */
+  function sameVal(g, e) {
+    if (g.u && e.u) {
+      if (sameDim(g.u, e.u)) { const r = g.u.f / e.u.f; return close(g.v * r, e.v) ? (Math.abs(r - 1) > 1e-9 ? 'conv' : 'ok') : false; }
+      return close(g.v, e.v) ? 'clash' : false;
+    }
+    if (g.u && !e.u) return close(g.v, e.v) ? 'ok' : Math.abs(g.u.f - 1) > 1e-9 && close(g.v * g.u.f, e.v) ? 'conv' : false;
+    return close(g.v, e.v) ? 'ok' : false;
+  }
   function numberCheck(p, ans) {
-    const given = nums(p.q || ''), exp = nums(p.a || '').filter((e) => !given.some((g) => close(g, e)) || Math.abs(e) > 1e3);
+    const given = nums(p.q || ''), exp = numsU(p.a || '').filter((e) => !given.some((g) => close(g, e.v)) || Math.abs(e.v) > 1e3);
     if (!exp.length) return null;
-    const got = nums(ans);
-    const hits = exp.filter((e) => got.some((g) => close(g, e)));
-    return { ok: hits.length === exp.length, hits: hits.length, of: exp.length };
+    const got = numsU(ans), conv = [], clash = [];
+    let ok = 0, hits = 0;
+    exp.forEach((e) => {
+      let best = false, bg = null;
+      got.forEach((g) => { const r = sameVal(g, e); if (r && (best === false || best === 'clash' || (best === 'conv' && r === 'ok'))) { best = r; bg = g; } });
+      if (best) hits++;
+      if (best === 'ok' || best === 'conv') ok++;
+      if (best === 'conv') conv.push([bg, e]);
+      if (best === 'clash') clash.push([bg, e]);
+    });
+    return { ok: ok === exp.length, hits, of: exp.length, conv, clash };
+  }
+  const fmtN = (v) => (Math.abs(v) >= 1e5 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(2).replace(/e\+?(-?)(\d+)/, (m, s, d) => ' × 10' + sup((s ? '-' : '') + d).replace('-', '⁻')) : String(+v.toPrecision(3)));
+  /* a sentence for an answer accepted after converting its unit, or for a number whose unit is of the wrong kind */
+  function unitNote(nc) {
+    if (!nc) return '';
+    if (nc.clash && nc.clash.length) { const [g, e] = nc.clash[0]; return `The number is right, but ${g.u.s} is not a unit of this quantity: the answer is in ${e.u.s}.`; }
+    if (nc.conv && nc.conv.length) { const [g, e] = nc.conv[0]; return e.u ? `Right: ${fmtN(g.v)} ${g.u.s} is ${fmtN((g.v * g.u.f) / e.u.f)} ${e.u.s}.` : ''; }
+    return '';
   }
 
   /* ---------- problem type ---------- */
@@ -131,6 +211,7 @@
   /* the one expected number the answer misses, against the last number the student wrote that matches nothing expected */
   function diagnose(p, ans) {
     if (!p || kind(p) !== 'numeric') return '';
+    const un = unitNote(numberCheck(p, ans)); if (/^The number is right/.test(un)) return un;
     const given = nums(p.q || ''), exp = nums(p.a || '').filter((e) => !given.some((g) => close(g, e)) || Math.abs(e) > 1e3);
     if (!exp.length) return '';
     const got = nums(ans), missed = exp.filter((e) => !got.some((g) => close(g, e)));
@@ -172,7 +253,7 @@ ${String(ans).slice(0, 2500)}
   /* check(problem, answer, {topic, signal}) → {verdict, feedback, found, missing, via, note} */
   async function check(p, ans, o = {}) {
     const L = local(p, ans);
-    if (kind(p) === 'numeric' && L.num && L.num.ok && !mixed(p)) return { verdict: 'correct', found: [], missing: [], via: 'numbers', note: 'Your number matches the model answer.' };
+    if (kind(p) === 'numeric' && L.num && L.num.ok && !mixed(p)) return { verdict: 'correct', found: [], missing: [], via: 'numbers', note: unitNote(L.num) || 'Your number matches the model answer.' };
     const dg = L.num && !L.num.ok ? diagnose(p, ans) : '', withDg = (r) => { if (dg && r.verdict !== 'correct') { r.diag = dg; r.note = dg + (r.note && !/^Checked by key words/.test(r.note) ? ' ' + r.note : ''); } return r; };
     if (!WL.ai) return withDg(Object.assign({}, L, { via: 'keywords', note: 'Checked by key words.' }));
     try {
@@ -193,5 +274,5 @@ ${String(ans).slice(0, 2500)}
     }
   }
 
-  WL.grade = { check, local, kind, mixed, keyIdeas, nums, numberCheck, diagnose, slip };
+  WL.grade = { check, local, kind, mixed, keyIdeas, nums, numsU, unitOf, numberCheck, diagnose, slip, unitNote };
 })();

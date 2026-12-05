@@ -705,7 +705,7 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
             <h1>Physics, untangled.</h1>
             <p class="hh-line">Every idea visualised, every equation derived, and a “why?” waiting on every step.</p>
             <div class="cta"><a class="btn primary" href="#physics">${any ? 'Continue' : 'Start'} physics</a><a class="btn ghost" href="#spot" data-jump="spot">Just show me something</a></div>
-            <p class="hh-meta"><b>${TR.physics.order.length + TR.maths.order.length}</b> topics, ${nDer >= TR.physics.order.length + TR.maths.order.length ? 'each with a lecture of ten minutes or more, notes, a derivation and practice' : `a lecture of ten minutes or more for each, <b>${nDer}</b> derivations`}${WL.ai ? ', and new questions from Einstein whenever you finish a set' : ''}.</p>
+            <p class="hh-meta"><b>${TR.physics.order.length + TR.maths.order.length}</b> topics, ${nDer >= TR.physics.order.length + TR.maths.order.length ? 'each with a lecture of about seventeen minutes, notes, a derivation and practice' : `a lecture of ten minutes or more for each, <b>${nDer}</b> derivations`}${WL.ai ? ', and new questions from Einstein whenever you finish a set' : ''}.</p>
           </div>
         </div>
         <p class="hh-cap">A twistor, as Roger Penrose draws it: light rays that twist round each other, frozen at one instant into circles on nested tori, each linked once with every other.</p>
@@ -713,7 +713,7 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
       <section class="block how" aria-labelledby="how-h">
         <div class="section-h"><h2 id="how-h">How a topic works</h2></div>
         <ol class="howsteps">
-          <li><b>Watch</b><span>A narrated lecture of ten minutes or more, drawn on the board: the question, the experiment, each idea with a worked example, and problems to try.</span></li>
+          <li><b>Watch</b><span>A narrated lecture of about seventeen minutes, drawn on the board: the question, the experiment, each idea with a worked example, and problems to try.</span></li>
           <li><b>Read</b><span>New to the topic? A step-by-step guide with worked examples and quick checks, then the summary notes.</span></li>
           <li><b>Derive</b><span>The result built line by line, and every line has its own “Why?”.</span></li>
           <li><b>Practise</b><span>Answer in numbers or in words and have it checked at once.</span></li>
@@ -995,7 +995,7 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
         <span class="lk">New here? Start in three steps</span>
         <ol class="lsteps">
           <li><b>Find your level.</b> A few quick questions with number answers show which stage fits you. About three minutes. <a href="#level">Start the check</a></li>
-          <li><b>Watch the lecture.</b> Every topic opens with a narrated lecture of ten minutes or more, with pauses to try things yourself.</li>
+          <li><b>Watch the lecture.</b> Every topic opens with a narrated lecture of about seventeen minutes, which stops so you can try each problem first.</li>
           <li><b>Practise.</b> Answers are checked as soon as you send them${WL.tutor ? ', and Einstein, the AI tutor, can explain any step' : ''}.</li>
         </ol>
         <span class="lnew-go"><a class="btn small primary" href="#level">Find my level</a><a class="btn small" href="#physics-stages">Choose a physics stage</a></span>

@@ -271,7 +271,7 @@
     const $ = (s) => host.querySelector(s);
     const cv = $('.lx-cv'), stage = $('.lx-stage'), texL = $('.lx-tex'), cap = $('.lx-cap'), range = $('.lx-scrub input'), timeL = $('.lx-time'), playB = $('.lx-play'), big = $('.lx-big'), askEl = $('.lx-ask');
     const ctx = cv.getContext('2d'), g = board(ctx);
-    let started = false, G = 0, playing = false, raf = 0, last = 0, wall = 0, scI = -1, texEls = [], spokenBeat = -1, voice = true, rate = 1, asked = new Set(), held = 0;
+    let started = false, G = 0, playing = false, raf = 0, last = 0, wall = 0, scI = -1, texEls = [], spokenBeat = -1, voice = true, rate = 1, asked = new Set(), held = 0, lastLxs = '';
     const synth = window.speechSynthesis;
     let voiceObj = null;
     const pickVoice = () => { if (!synth) return; const v = synth.getVoices(); voiceObj = v.find((x) => /en-GB/i.test(x.lang) && /Google|Natural|Daniel|Serena|Libby|Sonia/i.test(x.name)) || v.find((x) => /en-GB/i.test(x.lang)) || v.find((x) => /^en/i.test(x.lang)) || null; };
@@ -311,24 +311,20 @@
     function render() {
       const r = stage.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
-      stage.style.setProperty('--lxs', (r.width / 1600).toFixed(4));
-      const zoom = (z) => ctx.setTransform((z * w) / 1600, 0, 0, (z * h) / 900, ((800 - 800 * z) * w) / 1600, ((450 - 450 * z) * h) / 900);
+      const lxs = (r.width / 1600).toFixed(4); if (lxs !== lastLxs) { lastLxs = lxs; stage.style.setProperty('--lxs', lxs); }
       ctx.setTransform(w / 1600, 0, 0, h / 900, 0, 0);
       /* before the first play, the finished title card stands in as the poster */
       const poster = !started && G < 0.05, GG = poster ? Math.min(5.4, P.scenes[0].T - 0.1) : G;
       const k = locate(GG); if (k !== scI) enterScene(k);
       const s = P.scenes[k], t = GG - s.g0, S = sceneState(s, t);
       g.clear();
-      /* a slow push-in on every scene, like a camera on a dolly */
-      const z = 1 + 0.03 * EL.clamp(t / s.T, 0, 1);
+      /* the board never zooms or drifts: text scaled a little every frame is redrawn on a shifting pixel grid and shimmers */
       if (k > 0 && !s.chStart && t < 0.6 && Math.abs(GG - lastG) < 1.5) {
-        const p = P.scenes[k - 1]; zoom(1.03); ctx.save(); ctx.globalAlpha = 1 - EL.ease(t / 0.6);
+        const p = P.scenes[k - 1]; ctx.save(); ctx.globalAlpha = 1 - EL.ease(t / 0.6);
         try { p.sc.draw && p.sc.draw(g, sceneState(p, p.T)); } catch (e) {} ctx.restore();
-        zoom(z); ctx.save(); ctx.globalAlpha = EL.ease(t / 0.6); try { s.sc.draw && s.sc.draw(g, S); } catch (e) { console.warn(e); } ctx.restore();
-      } else { zoom(z); try { s.sc.draw && s.sc.draw(g, S); } catch (e) { console.warn(e); } }
-      ctx.setTransform(w / 1600, 0, 0, h / 900, 0, 0);
+        ctx.save(); ctx.globalAlpha = EL.ease(t / 0.6); try { s.sc.draw && s.sc.draw(g, S); } catch (e) { console.warn(e); } ctx.restore();
+      } else { try { s.sc.draw && s.sc.draw(g, S); } catch (e) { console.warn(e); } }
       if (s.chStart && t < 3.2) chapterCard(g, s, t, s.ch + 1);
-      texL.style.transform = `scale(${z.toFixed(4)})`;
       const smooth = Math.abs(GG - lastG) < 1.5 && playing;
       lastG = GG;
       texEls.forEach((x) => {

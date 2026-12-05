@@ -1337,9 +1337,10 @@
     return { q: `$X$ has probability density function $f(x) = \\dfrac{2x}{${a * a}}$ for $0 \\le x \\le ${a}$. Find the median of $X$, to 3 s.f.`, how: sf3, nums: [m], a: EL.sig(m, 3) + '', sol: [`F(m) = \\dfrac{m^2}{${a * a}} = \\tfrac12`, `m = \\dfrac{${a}}{\\sqrt2} = ${EL.sig(m, 4)}`] };
   };
   G['fs2-combo'] = (r) => {
-    const m1 = r.int(20, 60), s1 = r.int(2, 8), m2 = r.int(15, 55), s2 = r.int(2, 8), mean = m1 - m2, vv = s1 * s1 + s2 * s2, v = 1 - Phi(-mean / Math.sqrt(vv));
-    return { q: `$X \\sim N(${m1}, ${s1 * s1})$ and $Y \\sim N(${m2}, ${s2 * s2})$ are independent. Find $P(X > Y)$, to 3 decimal places.`, how: dp(3), nums: [v], tol: 6e-4, a: rd(v, 3) + '',
-      sol: [`X - Y \\sim N(${mean}, ${s1 * s1} + ${s2 * s2}) = N(${mean}, ${vv})`, `P(X - Y > 0) = P\\left(Z > \\dfrac{0 - ${sq(mean)}}{\\sqrt{${vv}}}\\right) = ${rd(v, 4)}`] };
+    /* the difference of the means stays within 1.8 standard deviations, so the answer is never a bare 0.000 or 1.000 */
+    const s1 = r.int(2, 8), s2 = r.int(2, 8), vv = s1 * s1 + s2 * s2, lim = Math.floor(1.8 * Math.sqrt(vv)), mean = r.int(-lim, lim), m1 = r.int(25, 60), m2 = m1 - mean, z = -mean / Math.sqrt(vv), v = 1 - Phi(z);
+    return { q: `$X \\sim N(${m1}, ${s1 * s1})$ and $Y \\sim N(${m2}, ${s2 * s2})$ are independent. Find $P(X > Y)$, to 3 decimal places.`, how: dp(3), nums: [v], tol: 6e-4, a: EL.round(v, 3).toFixed(3),
+      sol: [`X - Y \\sim N(${mean}, ${s1 * s1} + ${s2 * s2}) = N(${mean}, ${vv})`, `P(X - Y > 0) = P\\left(Z > \\dfrac{0 - ${sq(mean)}}{\\sqrt{${vv}}}\\right) = P(Z > ${rd(z, 3)})`, `= ${EL.round(v, 3).toFixed(3)}`] };
   };
   G['fs2-est'] = (r) => {
     const xb = r.int(200, 900) / 10, sd = r.int(20, 80) / 10, n = r.pick([16, 25, 36, 49, 64, 100]), [z, pc] = r.pick([[1.6449, 90], [1.96, 95], [2.5758, 99]]), h = (z * sd) / Math.sqrt(n);
@@ -1557,6 +1558,25 @@
   const tidyQ = (q) => (typeof q === 'string' ? q.replace(/\$[^$]+\$/g, (m) => tidy(m)) : q);
   EL.tidyTex = tidy;
 
+  /* an answer rounded to the precision asked for keeps its trailing zeros: 3.10 to 2 decimal places, not 3.1.
+     Only the number that ends an answer or a step changes (the result after an equals sign, before any units), and
+     only when it was rounded: an exact answer such as x = -3 may be given exactly, as on a mark scheme. */
+  const shown = (w, o) => { const v = Math.abs(w); if (o.dp != null) return EL.round(v, o.dp).toFixed(o.dp); const s = v.toPrecision(o.sf); return /e/.test(s) ? null : s; };
+  const padAns = (t, o, step) => {
+    if (typeof t !== 'string' || (o.dp == null && !o.sf) || !Array.isArray(o.nums)) return t;
+    const want = o.nums.filter(Number.isFinite).map((w) => ({ w: Math.abs(w), s: shown(w, o) })).filter((x) => x.s);
+    if (!want.length) return t;
+    const end = step ? /(?<![\w.^_{\\(])(\d+(?:\.\d+)?)((?:\s|\\ |\^\\circ|°|\\%|\\text\{[^}]*\}|\^\{?-?\d+\}?|\\right\)|\))*)$/ : /(?<![\w.^_{\\])(\d+(?:\.\d+)?)((?:\s|\\ |\^\\circ|°|\\%|\\text\{[^}]*\}|\^\{?-?\d+\}?|\\right\)|\))*)$/;
+    return t.split(/(,|;|\\text\{ (?:or|and) \}|\\quad|\\qquad)/).map((seg) => {
+      if (step && !/=|\\approx/.test(seg) && !/^(?:\s|\\ |-|\\text\{[^}]*\})*\d+(?:\.\d+)?[^\d]*$/.test(seg)) return seg;
+      return seg.replace(end, (m, num, tail) => {
+        const v = +num, hit = want.find((x) => Math.abs(v - +x.s) <= 1e-9 * Math.max(1, v) && x.s.length > num.length && Math.abs(v - x.w) > 1e-9 * Math.max(1, x.w));
+        return hit ? hit.s + tail : m;
+      });
+    }).join('');
+  };
+  EL.padAns = padAns;
+
   /* record the precision each hint asks for, so an answer rounded to it is always accepted */
   Object.keys(G).forEach((id) => {
     const f = G[id]; if (!f) return;
@@ -1567,6 +1587,7 @@
         const s = /(\d) significant figure|(\d) s\.f\./.exec(h), d = /(\d) decimal place|(\d) d\.p\./.exec(h);
         if (s) o.sf = +(s[1] || s[2]); else if (d) o.dp = +(d[1] || d[2]);
       }
+      o.a = padAns(o.a, o); if (Array.isArray(o.sol)) o.sol = o.sol.map((l) => padAns(l, o, true));
       return o;
     };
   });

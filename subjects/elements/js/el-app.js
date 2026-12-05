@@ -7,7 +7,7 @@
   const HAND = { 'ig-quadratic': 18, 'ma-diff1': 17, 'fm-complex1': 17 };
   const LECTURES = (EL.lectureIds = EL.topics.map((t) => t.id));
   const LEN = new Proxy(HAND, { get: (o, k) => o[k] || 17 });
-  const V = (EL.V = '16');
+  const V = (EL.V = '18');
 
   /* written exercises for the lessons a generator cannot mark (proofs and constructions) */
   EL.written = {
@@ -195,8 +195,8 @@
       <section class="hm-how" aria-labelledby="how-h">
         <h2 class="ax-h2 ax-c" id="how-h">How a lesson works.</h2>
         <ol class="flow">
-          <li><b>Watch</b><span>A seventeen-minute lecture drawn on the board, which stops so you can try each question first. Every lesson has one.</span></li>
-          <li><b>Learn</b><span>The key ideas on one page, worked examples you reveal one step at a time, and the usual trap.</span></li>
+          <li><b>Watch</b><span>One question to think about first, then a seventeen-minute lecture drawn on the board, which stops so you can try each question first.</span></li>
+          <li><b>Learn</b><span>Think first again, then the key ideas, every formula taken apart, worked examples, one exam question solved in full, and the usual trap.</span></li>
           <li><b>Practise</b><span>Fresh questions every time, checked as you type them, each with a full worked solution.</span></li>
           <li><b>Master</b><span>Eight answers at 80% or better, and the lesson is marked ∎. Your progress stays in this browser.</span></li>
         </ol>
@@ -339,11 +339,31 @@
         <ol class="keys">${t.k.map((k) => `<li>${EL.mtext(k)}</li>`).join('')}</ol></div>${after}`;
       return;
     }
-    pane.innerHTML = `<div class="lec-host" id="lec-host"><p class="loading">Setting up the board…</p></div><p class="lec-note">The narration uses your browser’s own voice. Turn it off with Voice and follow the captions instead. Space pauses; the arrow keys skip five seconds.</p>${after}`;
-    EL.loadLecture(t.id).then(() => {
-      if (!document.getElementById('lec-host')) return;
-      lecture = EL.lec.mount($('#lec-host'), t.id, { onPlay: () => { EL.act.lecture(true); EL.rev.add(t.id); }, onPause: () => EL.act.lecture(false) });
-    }).catch(() => { $('#lec-host').innerHTML = '<p class="loading">The lecture could not be loaded. Check your connection and reload the page.</p>'; });
+    pane.innerHTML = `<div class="tf-slot" id="tf-w"></div><div class="lec-host" id="lec-host"><p class="loading">Setting up the board…</p></div><p class="lec-note">The narration uses your browser’s own voice. Turn it off with Voice and follow the captions instead. Space pauses; the arrow keys skip five seconds.</p>${after}`;
+    const host = $('#lec-host'), note = $('.lec-note', pane), slot = $('#tf-w');
+    const loaded = EL.loadLecture(t.id);
+    let tf = null, mounted = false;
+    /* the lecture is built once the student has thought first; a click on "Start the lecture" starts it playing */
+    const mount = (play) => {
+      if (mounted || !host.isConnected) return; mounted = true;
+      lecture = EL.lec.mount(host, t.id, { onPlay: () => { EL.act.lecture(true); EL.rev.add(t.id); }, onPause: () => EL.act.lecture(false), onEnd: () => tf && tf.open() });
+      if (play) lecture.play();
+    };
+    const fail = () => { if (host.isConnected) host.innerHTML = '<p class="loading">The lecture could not be loaded. Check your connection and reload the page.</p>'; };
+    EL.deep.load(t.id).then((d) => {
+      if (!host.isConnected) return;
+      const q = d && d.tw;
+      if (q && EL.deep.said(t.id, 'w') == null) {
+        host.hidden = note.hidden = true;
+        tf = EL.deep.think(slot, t.id, 'w', q, { go: 'Start the lecture', check: 'Check your answer', onGo: () => {
+          host.hidden = note.hidden = false;
+          if (EL.lec.all[t.id]) mount(true); else loaded.then(() => mount(false), fail);
+        } });
+      } else {
+        if (q) tf = EL.deep.think(slot, t.id, 'w', q, {});
+        loaded.then(() => mount(false), fail);
+      }
+    });
   }
 
   /* Learn: the lesson's opening, each key idea with its explanation and a picture from the lecture, worked examples
@@ -351,26 +371,34 @@
   function learn(pane, t, after) {
     pane.innerHTML = '<p class="loading">Opening the notes…</p>';
     const ready = HAND[t.id] ? Promise.resolve(null) : EL.loadLecture(t.id).then(() => (EL.lec.specs || {})[t.id] || null, () => null);
-    ready.then((Lz) => { if (pane.isConnected) learnPage(pane, t, Lz, after); });
+    Promise.all([ready, EL.deep.load(t.id)]).then(([Lz, dz]) => { if (pane.isConnected) learnPage(pane, t, Lz, after, dz); });
   }
-  function learnPage(pane, t, Lz, after) {
+  function learnPage(pane, t, Lz, after, dz) {
     const gen = EL.gens[t.id], wr = EL.written[t.id];
     const seed = [...t.id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
     const authored = Lz && Lz.examples && Lz.examples.length ? Lz.examples.map((e) => ({ q: e.q, sol: e.steps, a: e.a })) : null;
     const ex = authored ? authored.slice(0, 4) : gen ? [gen(EL.rng(seed + 1)), gen(EL.rng(seed + 2))] : [];
     /* a picture for the first idea, and for any later idea the lecture draws differently */
     const words = (Lz && Lz.ideas) || [], hasViz = (i) => !!(Lz && ((Lz.iv && Lz.iv[i]) || (i === 0 && Lz.viz)));
-    const checks = gen ? [EL.genAt(t.id, seed + 101, 1) || EL.genAt(t.id, seed + 101, 0), EL.genAt(t.id, seed + 307, 2) || EL.genAt(t.id, seed + 307, 0)].filter(Boolean) : [];
+    const setSeed = (seed + ((Date.now() / 864e5) | 0) * 7919) >>> 0, hasSet = practiceSet(t, setSeed).length > 0;
+    const gate = !!(dz && dz.tl) && EL.deep.said(t.id, 'l') == null;
     pane.innerHTML = `
+      ${dz && dz.tl ? '<div class="tf-slot" id="tf-l"></div>' : ''}
+      <div class="notes" id="notes"${gate ? ' hidden' : ''}>
       ${Lz && Lz.hook ? `<p class="hook">${EL.mtext(esc(Lz.hook))}</p>` : ''}
       <h2 class="sec-t">Key ideas</h2>
       <ol class="ideas">${t.k.map((k, i) => `<li class="card idea${hasViz(i) ? ' has-viz' : ''}"><span class="idea-n">${i + 1}</span><div class="idea-m"><div class="idea-b">${EL.mtext(k)}</div>${words[i] ? `<p class="idea-x">${EL.mtext(esc(words[i]))}</p>` : ''}</div>${hasViz(i) ? `<canvas class="idea-viz" data-i="${i}" aria-hidden="true"></canvas>` : ''}</li>`).join('')}</ol>
+      ${dz && dz.f && dz.f.length ? `<h2 class="sec-t">Formulas, taken apart</h2><p class="sec-p">What every part means, where the formula comes from, and when to use it.</p>${EL.deep.formulas(dz.f)}` : ''}
       ${ex.length ? `<h2 class="sec-t">Worked examples</h2><p class="sec-p">Try each one first. Then reveal the working a step at a time.</p>
         ${ex.map((q, n) => `<div class="card ex" data-n="${n}"><p class="ex-k">Example ${n + 1}</p><div class="ex-q">${EL.mtext(q.q)}</div><ol class="ex-s">${q.sol.map((s) => `<li hidden>${EL.tex(s, true)}</li>`).join('')}<li class="ex-a" hidden>Answer: ${EL.tex(q.a)}</li></ol><button type="button" class="ax-link dark ex-go">Show the first step ${chev}</button></div>`).join('')}` : ''}
       ${!gen && wr ? `<h2 class="sec-t">A worked example</h2><div class="card ex"><div class="ex-q">${EL.mtext(wr[0].q)}</div><details><summary>Show a model answer</summary><div class="wq-a">${EL.mtext(wr[0].a)}</div></details></div>` : ''}
-      ${checks.length ? `<h2 class="sec-t">Check yourself</h2><p class="sec-p">Two quick questions on the ideas above. They count towards mastering the lesson.</p>${checks.map((_, i) => `<div class="qslot" id="ck-${i}"></div>`).join('')}` : ''}
+      ${dz && dz.s ? `<h2 class="sec-t">Solved in full</h2><p class="sec-p">An exam-style question with the reason for every step. Try it on paper first.</p>${EL.deep.solved(dz.s)}` : ''}
+      ${hasSet ? `<h2 class="sec-t">Check yourself</h2><p class="sec-p">Fifteen questions, one at a time, from easy to exam-style. The last three come from earlier lessons, so you keep those fresh too. Each answer is checked straight away.</p><div class="pset" id="pset"></div>` : ''}
       ${t.x ? `<h2 class="sec-t">Watch out</h2><aside class="card trap"><p>${EL.mtext(t.x)}</p></aside>` : ''}
-      ${after}`;
+      ${after}
+      </div>`;
+    if (dz && dz.tl) EL.deep.think($('#tf-l', pane), t.id, 'l', dz.tl, { go: 'Show the notes', onGo: () => { $('#notes', pane).hidden = false; } });
+    EL.deep.wire(pane);
     $$('.ex', pane).forEach((card) => {
       const go = $('.ex-go', card); if (!go) return;
       go.onclick = () => {
@@ -380,7 +408,7 @@
         if (!left) go.hidden = true; else go.innerHTML = (left === 1 ? 'Show the answer ' : 'Show the next step ') + chev;
       };
     });
-    checks.forEach((it, i) => EL.qcard($('#ck-' + i), it, { num: `Check ${i + 1}`, link: false, uid: 'ck' + i, save: true, onDone: (sc, it2) => { EL.record(it2, sc); refreshSteps(t.id); } }));
+    if (hasSet) pset($('#pset', pane), t, setSeed);
     /* each picture is drawn once it scrolls into view, and again if its size changes */
     const cvs = $$('.idea-viz', pane);
     if (cvs.length && EL.lec.ideaStill) {
@@ -392,6 +420,48 @@
     /* reaching the bottom of Learn marks the notes as read */
     const end = $('.nextstep', pane);
     watchIn([end], (e) => { if (e[0].isIntersecting && !EL.P.r[t.id]) { EL.P.r[t.id] = 1; EL.save(); EL.rev.add(t.id); refreshSteps(t.id); } }, { threshold: 1 });
+  }
+  /* Check yourself: fifteen questions from easy to exam-style (five Easy, five Medium, two Hard), then three from earlier
+     lessons in the course, those due for review first. Answering from memory is what makes it stick (retrieval
+     practice); mixing in older topics makes you choose the method yourself (interleaving) and brings them back after
+     a gap (spacing). A new set each day. */
+  function practiceSet(t, seed) {
+    const own = (d, k) => (EL.gens[t.id] ? EL.genAt(t.id, seed + k * 101, d) || EL.genAt(t.id, seed + k * 101, 0) : null) || EL.xq.at(t.id, d, seed + k * 101);
+    const items = [];
+    for (let k = 0; k < 12; k++) { const d = k < 5 ? 1 : k < 10 ? 2 : 3; const it = d === 3 ? EL.xq.at(t.id, 3, seed + k * 977) || own(2, k) : own(d, k); if (it) items.push(it); }
+    if (!items.length) return items;
+    const book = EL.ofBook(t.b), before = book.slice(0, Math.max(0, book.indexOf(t))).map((x) => x.id).reverse();
+    const usable = (id) => !!(EL.gens[id] || EL.xq.at(id, 2, 1));
+    const pool = [...new Set([...EL.rev.due().filter((id) => id !== t.id && EL.byId[id].b === t.b), ...before.filter((id) => EL.rev.has(id)), ...before])].filter(usable);
+    for (let k = 0; k < 3; k++) {
+      const id = pool[k], s2 = seed + 5003 * (k + 1);
+      const it = id ? (EL.gens[id] ? EL.genAt(id, s2, 2) || EL.genAt(id, s2, 0) : EL.xq.at(id, 2, s2)) : own(3, 12 + k);
+      if (it) items.push(Object.assign({}, it, { mix: !!id }));
+    }
+    return items;
+  }
+  function pset(box, t, seed, round = 0) {
+    const items = practiceSet(t, seed + round * 104729), n = items.length, res = [];
+    box.innerHTML = `<div class="pset-top"><p class="pset-n" aria-live="polite"></p><div class="dots" aria-hidden="true">${items.map(() => '<i></i>').join('')}</div></div><div class="pset-q"></div>`;
+    const dot = (i, ok) => { const d = $$('.dots i', box)[i]; if (d) d.className = ok ? 'y' : 'n'; };
+    const end = () => {
+      const right = res.filter(Boolean).length;
+      $('.pset-n', box).textContent = `Done: ${right} of ${n} right`;
+      $('.pset-q', box).innerHTML = `<p class="pset-end">${right === n ? 'Every one right.' : right >= n * 0.8 ? 'A strong set.' : 'Worth another go tomorrow.'} Any you missed stay in My mistakes, under Plan, until you get them right.</p><button type="button" class="pill pset-again">Try a new set</button>`;
+      $('.pset-again', box).onclick = () => { pset(box, t, seed, round + 1); box.scrollIntoView({ block: 'start', behavior: EL.reduced() ? 'auto' : 'smooth' }); };
+    };
+    const show = async (i) => {
+      const it = items[i], slot = $('.pset-q', box);
+      $('.pset-n', box).textContent = `Question ${i + 1} of ${n}${it.mix ? ', from an earlier lesson' : ''}`;
+      slot.innerHTML = '<p class="loading">Finding the question…</p>';
+      try { await EL.itemReady(it); } catch (e) {}
+      if (!box.isConnected) return;
+      const card = EL.qcard(slot, it, { link: !!it.mix, uid: 'ps', save: true, focus: i > 0, next: i + 1 < n ? 'Next question' : 'See how you did',
+        onDone: (sc, it2) => { res[i] = EL.record(it2, sc); dot(i, res[i]); refreshSteps(t.id); },
+        onNext: () => (i + 1 < n ? show(i + 1) : end()) });
+      if (!card) { res[i] = false; return i + 1 < n ? show(i + 1) : end(); }
+    };
+    show(0);
   }
   function refreshSteps(id) {
     const sp = steps(id);
@@ -476,16 +546,16 @@
       $('#q-sol').innerHTML = `<p class="sol-h">Worked solution</p>${q.sol.map((s) => `<div class="sol-l">${EL.tex(s, true)}</div>`).join('')}<p class="sol-a">Answer: ${EL.tex(q.a)}</p>`;
       $('#q-sol').hidden = false; $('#q-show').hidden = true; $('#q-next').hidden = false; $('#q-next').focus({ preventScroll: true });
     }
-    const check = (src) => EL.checkPart({ n: q.nums, e: q.expr, vars: q.vars, tol: q.tol, sf: q.sf, dp: q.dp, ord: q.ordered, diffConst: q.diffConst }, src);
+    const part = () => ({ n: q.nums, e: q.expr, vars: q.vars, tol: q.tol, sf: q.sf, dp: q.dp, ord: q.ordered, diffConst: q.diffConst, q: q.q });
     $('#q-form').onsubmit = (e) => {
       e.preventDefault(); const v = $('#q-in').value.trim(); if (!v || $('#q-in').disabled) return;
-      const ok = check(v); tries++;
+      const ok = EL.checkPart(part(), v), why = ok ? '' : EL.diagnose(part(), v); tries++;
       if (ok || tries >= 2) {
         record(ok && tries === 1); $('#q-in').disabled = true;
         if (ok && tries === 1) { sheet.classList.remove('won'); void sheet.offsetWidth; sheet.classList.add('won'); }
-        $('#q-fb').innerHTML = ok ? `<p class="fb ok">${tries === 1 ? 'Right.' : 'Right on the second try, scored as a miss.'}</p>` : `<p class="fb no">Not this time. The answer is ${EL.tex(q.a)}.</p>`;
+        $('#q-fb').innerHTML = ok ? `<p class="fb ok">${tries === 1 ? 'Right.' : 'Right on the second try, scored as a miss.'}${EL.ansNote(part(), v)}</p>` : `<p class="fb no">Not this time.${why ? ' ' + why : ''} The answer is ${EL.tex(q.a)}.</p>`;
         solution();
-      } else $('#q-fb').innerHTML = '<p class="fb try">Not quite. Check your working and try once more.</p>';
+      } else $('#q-fb').innerHTML = `<p class="fb try">Not quite. ${why || 'Check your working.'} Try once more.</p>`;
     };
     $('#q-show').onclick = () => { if (!$('#q-in').disabled) { record(false); $('#q-in').disabled = true; } solution(); };
     $('#q-next').onclick = fresh;

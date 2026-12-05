@@ -75,7 +75,13 @@
     return x;
   }
   const tidyQ = (q) => (typeof q === 'string' && EL.tidyTex ? q.replace(/\$[^$]+\$/g, (t) => EL.tidyTex(t)) : q);
-  const tidyPart = (p) => Object.assign({}, p, { q: tidyQ(p.q), a: EL.tidyTex && typeof p.a === 'string' ? EL.tidyTex(p.a) : p.a, ms: p.ms ? p.ms.map(tidyQ) : p.ms });
+  /* a rounded answer keeps the zeros its precision asks for (3.10, not 3.1), in the answer and the mark scheme */
+  const padPart = (p) => {
+    if (!EL.padAns || !p.n || (p.dp == null && !p.sf)) return p;
+    const o = { nums: p.n, dp: p.dp, sf: p.sf };
+    return Object.assign(p, { a: EL.padAns(p.a, o), ms: p.ms && p.ms.map((l) => String(l).replace(/\$([^$]+)\$/g, (m, t) => '$' + EL.padAns(t, o, true) + '$')) });
+  };
+  const tidyPart = (p) => padPart(Object.assign({}, p, { q: tidyQ(p.q), a: EL.tidyTex && typeof p.a === 'string' ? EL.tidyTex(p.a) : p.a, ms: p.ms ? p.ms.map(tidyQ) : p.ms }));
   /* a generated question at a level, in a lesson: a past-paper template when there is one, otherwise one built from the
      practice generator */
   X.at = (id, d, seed) => {
@@ -237,11 +243,13 @@
       if (why) el.querySelector('.qp-fb').innerHTML = why;
       selfMark(i);
     }
+    /* the part with its question in full, so the feedback can read what was asked */
+    const asked = (i) => Object.assign({}, parts[i], { q: [single ? stem : '', parts[i].q].filter(Boolean).join(' ') });
     /* right first time earns every mark; right on the second try loses one */
-    const right = (i) => {
-      const p = parts[i], m = p.m || 1, second = st.tries[i] > 1, el = P[i];
+    const right = (i, v) => {
+      const p = parts[i], m = p.m || 1, second = st.tries[i] > 1, el = P[i], note = v ? EL.ansNote(p, v) : '';
       st.got[i] = second ? Math.max(0, m - 1) : m; st.auto[i] = true; el.classList.add('ok');
-      el.querySelector('.qp-fb').innerHTML = `<p class="fb ok">${second ? `Right on the second try: ${st.got[i]} of ${m} mark${m > 1 ? 's' : ''}.` : `Right: ${m} mark${m > 1 ? 's' : ''}.`}</p>`;
+      el.querySelector('.qp-fb').innerHTML = `<p class="fb ok">${second ? `Right on the second try: ${st.got[i]} of ${m} mark${m > 1 ? 's' : ''}.` : `Right: ${m} mark${m > 1 ? 's' : ''}.`}${note}</p>`;
       const inp = el.querySelector('.q-in'); if (inp) inp.disabled = true; const b = el.querySelector('.qp-f .pill'); if (b) b.disabled = true;
       const ms = el.querySelector('.qp-ms'); ms.innerHTML = msHtml(p); ms.hidden = false;
     };
@@ -251,9 +259,10 @@
         f.onsubmit = (e) => {
           e.preventDefault(); const inp = f.querySelector('.q-in'), v = inp.value.trim(); if (!v || inp.disabled) return;
           st.ans[i] = v; st.tries[i]++;
-          if (checkPart(parts[i], v)) { right(i); finish(); }
-          else if (st.tries[i] >= 2) reveal(i, `<p class="fb no">Not this time. Compare your working with the mark scheme and give yourself any method marks you earned.</p>`);
-          else el.querySelector('.qp-fb').innerHTML = '<p class="fb try">Not quite. Check your working and try once more.</p>';
+          if (checkPart(parts[i], v)) { right(i, v); finish(); return; }
+          const why = EL.diagnose(asked(i), v);
+          if (st.tries[i] >= 2) reveal(i, `<p class="fb no">Not this time.${why ? ' ' + why : ''} Compare your working with the mark scheme and give yourself any method marks you earned.</p>`);
+          else el.querySelector('.qp-fb').innerHTML = `<p class="fb try">Not quite. ${why || 'Check your working.'} Try once more.</p>`;
         };
       });
       const sh = card.querySelector('.qc-show');
@@ -268,7 +277,7 @@
       P.forEach((el, i) => {
         const p = parts[i], a = autoP(p), m = p.m || 1;
         if (a && st.got[i] == null) { if (checkPart(p, st.ans[i])) { st.got[i] = m; st.auto[i] = true; } else st.got[i] = 0; }
-        if (a) el.querySelector('.qp-fb').innerHTML = st.auto[i] ? `<p class="fb ok">Right: ${m} mark${m > 1 ? 's' : ''}.</p>` : st.ans[i] ? `<p class="fb no">Your answer, ${esc(st.ans[i])}, is not right. If your working earned method marks, give them to yourself below.</p>` : '<p class="fb no">No answer given.</p>';
+        if (a) { const why = !st.auto[i] && st.ans[i] ? EL.diagnose(asked(i), st.ans[i]) : ''; el.querySelector('.qp-fb').innerHTML = st.auto[i] ? `<p class="fb ok">Right: ${m} mark${m > 1 ? 's' : ''}.</p>` : st.ans[i] ? `<p class="fb no">Your answer, ${esc(st.ans[i])}, is not right.${why ? ' ' + why : ''} If your working earned method marks, give them to yourself below.</p>` : '<p class="fb no">No answer given.</p>'; }
         if (st.auto[i]) el.classList.add('ok');
         const ms = el.querySelector('.qp-ms'); ms.innerHTML = msHtml(p); ms.hidden = false;
         const inp = el.querySelector('.q-in'); if (inp) inp.disabled = true;
