@@ -1,0 +1,1050 @@
+/* Elements — the three courses and their lessons, in the order the exam boards and textbooks use.
+   IGCSE follows the Cambridge IGCSE Mathematics 0580 syllabus (Extended, 2025–2027): every topic code E1.1–E9.7, in order.
+   A Level follows Pearson Edexcel 9MA0 chapter by chapter (Pure, Statistics and Mechanics, Year 1 then Year 2).
+   Further follows Pearson Edexcel 9FM0 chapter by chapter: Core Pure 1 and 2, then all eight optional papers.
+   Each lesson: course, unit, id, title, reference, symbol, one-line summary, key ideas, and the usual trap. */
+(function () {
+  const EL = (window.EL = window.EL || {});
+  const R = String.raw;
+
+  EL.books = [
+    { id: 'ig', n: 'I', short: 'IGCSE', title: 'IGCSE Mathematics', board: 'Cambridge IGCSE 0580 · Extended', sym: '√',
+      blurb: 'Every topic of the 0580 Extended syllabus, E1.1 to E9.7, in syllabus order.' },
+    { id: 'ma', n: 'II', short: 'A Level', title: 'A Level Mathematics', board: 'Pearson Edexcel 9MA0', sym: '∫',
+      blurb: 'Pure, Statistics and Mechanics, chapter by chapter as in the Pearson Year 1 and Year 2 textbooks.' },
+    { id: 'fm', n: 'III', short: 'Further', title: 'A Level Further Mathematics', board: 'Pearson Edexcel 9FM0', sym: 'ℂ',
+      blurb: 'Core Pure 1 and 2, then all eight optional papers, chapter by chapter as in the Pearson textbooks.' }
+  ];
+
+  EL.chapters = {
+    ig: [['num', 'Number'], ['alg', 'Algebra and graphs'], ['coord', 'Coordinate geometry'], ['geo', 'Geometry'], ['mens', 'Mensuration'], ['trig', 'Trigonometry'], ['vec', 'Transformations and vectors'], ['prob', 'Probability'], ['stat', 'Statistics']],
+    ma: [['p1', 'Pure · Year 1'], ['s1', 'Statistics · Year 1'], ['m1', 'Mechanics · Year 1'], ['p2', 'Pure · Year 2'], ['s2', 'Statistics · Year 2'], ['m2', 'Mechanics · Year 2']],
+    fm: [['cp1', 'Core Pure 1'], ['cp2', 'Core Pure 2'], ['fp1', 'Further Pure 1 · Paper 3A'], ['fp2', 'Further Pure 2 · Paper 4A'], ['fs1', 'Further Statistics 1 · Paper 3B'], ['fs2', 'Further Statistics 2 · Paper 4B'],
+      ['fm1', 'Further Mechanics 1 · Paper 3C'], ['fm2', 'Further Mechanics 2 · Paper 4C'], ['d1', 'Decision Mathematics 1 · Paper 3D'], ['d2', 'Decision Mathematics 2 · Paper 4D']]
+  };
+
+  const T = [];
+  const t = (b, ch, id, title, ref, sym, s, k, x) => T.push({ b, ch, id, title, ref, sym, s, k, x });
+
+  /* ===================== IGCSE · Cambridge 0580 Extended ===================== */
+  t('ig', 'num', 'ig-types', 'Types of number and sets', 'E1.1–E1.2', 'ℕ', 'Natural numbers, integers, primes, factors and multiples, HCF and LCM, rational and irrational numbers, and sets with Venn diagrams.', [
+    R`Every whole number above 1 is a product of primes in exactly one way: $360 = 2^3 \times 3^2 \times 5$.`,
+    R`HCF: the lowest power of each common prime. LCM: the highest power of every prime that appears. For $360$ and $84 = 2^2 \times 3 \times 7$: HCF $= 12$, LCM $= 2520$.`,
+    R`Rational numbers can be written $\frac pq$ with integers $p$ and $q \ne 0$; recurring decimals are rational, while $\sqrt 2$ and $\pi$ are irrational.`,
+    R`Set notation: $n(A)$, $A \cup B$, $A \cap B$, $A'$, $\varnothing$, $\mathscr E$; $x \in A$ means $x$ is an element of $A$, and $A \subseteq B$ means every element of $A$ is in $B$.`,
+    R`In a Venn diagram, fill the intersection first, then the rest of each set, then the region outside.`
+  ], R`1 is not prime, and $\frac{22}{7}$ is only an approximation to $\pi$.`);
+  t('ig', 'num', 'ig-fdp', 'Powers, roots, fractions and decimals', 'E1.3–E1.6', '¾', 'Squares, cubes and roots, converting between fractions, decimals and percentages, ordering, and the four operations.', [
+    R`Squares $1, 4, 9, 16, \dots$ and cubes $1, 8, 27, 64, \dots$; $\sqrt{144} = 12$ and $\sqrt[3]{125} = 5$.`,
+    R`A recurring decimal as a fraction: if $x = 0.\dot 4\dot 5$ then $100x - x = 45$, so $x = \frac{45}{99} = \frac{5}{11}$.`,
+    R`To order fractions, decimals and percentages, write them all as decimals first; use $<$, $\le$, $>$ and $\ge$.`,
+    R`Divide by a fraction by multiplying by its reciprocal: $\frac23 \div \frac45 = \frac23 \times \frac54 = \frac56$.`,
+    R`Order of operations: brackets, then indices, then division and multiplication, then addition and subtraction.`
+  ], R`Mixed numbers must be made improper before multiplying or dividing: $1\frac12 \times 1\frac12 = \frac94$, not $1\frac14$.`);
+  t('ig', 'num', 'ig-stdform', 'Indices and standard form', 'E1.7–E1.8', '10ⁿ', 'The laws of indices with zero, negative and fractional powers, and writing and calculating with numbers in standard form.', [
+    R`$a^m \times a^n = a^{m+n}$, $\;a^m \div a^n = a^{m-n}$, $\;(a^m)^n = a^{mn}$.`,
+    R`$a^0 = 1$, $\;a^{-n} = \dfrac{1}{a^n}$, $\;a^{\frac1n} = \sqrt[n]{a}$, $\;a^{\frac mn} = \left(\sqrt[n]{a}\right)^m$; so $27^{\frac23} = 3^2 = 9$.`,
+    R`Standard form is $A \times 10^n$ with $1 \le A < 10$ and $n$ an integer: $0.000\,72 = 7.2 \times 10^{-4}$.`,
+    R`To multiply, multiply the $A$ parts and add the powers, then readjust: $(3 \times 10^4)(5 \times 10^3) = 15 \times 10^7 = 1.5 \times 10^8$.`,
+    R`To add or subtract, write both numbers with the same power of 10 first.`
+  ], R`$2^{-3} = \frac18$, not $-8$; and $34 \times 10^5$ is not in standard form (it is $3.4 \times 10^6$).`);
+  t('ig', 'num', 'ig-accuracy', 'Estimation and limits of accuracy', 'E1.9–E1.10', '≈', 'Rounding to decimal places and significant figures, estimating, and upper and lower bounds, including bounds of calculations.', [
+    R`Estimate by rounding to 1 significant figure: $\dfrac{48.7 \times 3.1}{0.52} \approx \dfrac{50 \times 3}{0.5} = 300$.`,
+    R`A length of 7.3 cm to 1 d.p. lies in $7.25 \le l < 7.35$: half a unit of accuracy each way.`,
+    R`The maximum of $a + b$ or $ab$ uses both upper bounds; the maximum of $a - b$ is the upper bound of $a$ minus the lower bound of $b$.`,
+    R`The maximum of $\dfrac ab$ is the upper bound of $a$ over the lower bound of $b$.`
+  ], R`The upper bound of 7.3 (to 1 d.p.) is 7.35, not 7.34 or 7.349.`);
+  t('ig', 'num', 'ig-ratio', 'Ratio, proportion and rates', 'E1.11–E1.12', ':', 'Simplifying ratios, sharing in a ratio, direct proportion, and rates such as speed, density and pressure.', [
+    R`Share 60 in the ratio $2:3$: there are 5 parts, each 12, giving 24 and 36.`,
+    R`Unitary method: if 5 pens cost 3.40, one costs 0.68 and 8 cost 5.44.`,
+    R`$\text{speed} = \dfrac{\text{distance}}{\text{time}}$, $\;\text{density} = \dfrac{\text{mass}}{\text{volume}}$, $\;\text{pressure} = \dfrac{\text{force}}{\text{area}}$.`,
+    R`Convert units first: $72\ \text{km/h} = \dfrac{72\,000\ \text{m}}{3600\ \text{s}} = 20\ \text{m/s}$.`
+  ], R`Average speed is total distance ÷ total time, not the mean of the speeds.`);
+  t('ig', 'num', 'ig-percent', 'Percentages, calculators, time and money', 'E1.13–E1.16', '%', 'Percentage change, reverse percentages, simple and compound interest, using a calculator, time and money.', [
+    R`An increase of $r\%$ multiplies by $1 + \frac{r}{100}$; a decrease multiplies by $1 - \frac{r}{100}$.`,
+    R`Percentage change $= \dfrac{\text{change}}{\text{original}} \times 100\%$.`,
+    R`Reverse percentage: after a 20% rise the price is 96, so the original price was $96 \div 1.2 = 80$.`,
+    R`Simple interest $I = \dfrac{PRT}{100}$; compound interest gives $P\left(1 + \frac{r}{100}\right)^n$.`,
+    R`Time: 2 h 45 min $= 2.75$ h. Currency: multiply by the exchange rate to convert.`
+  ], R`A rise of 20% then a fall of 20% does not return to the start: $1.2 \times 0.8 = 0.96$.`);
+  t('ig', 'num', 'ig-growth', 'Exponential growth and decay', 'E1.17', 'eˣ', 'Repeated percentage change, depreciation and growth, using a multiplier raised to a power.', [
+    R`Growth by $r\%$ a year for $n$ years: $A = P\left(1 + \frac{r}{100}\right)^n$; decay: $A = P\left(1 - \frac{r}{100}\right)^n$.`,
+    R`The multiplier says it all: $\times 1.035$ is 3.5% growth and $\times 0.85$ is 15% decay.`,
+    R`To find when a value passes a target, try whole numbers of years.`,
+    R`Half-life: the time for a decaying quantity to halve.`
+  ], R`Compound growth is not $P$ plus $n$ lots of $r\%$ of $P$; that is simple interest.`);
+  t('ig', 'num', 'ig-surds', 'Surds', 'E1.18', '√', 'Simplifying surds and rationalising the denominator.', [
+    R`$\sqrt{ab} = \sqrt a\sqrt b$: $\sqrt{72} = \sqrt{36}\sqrt 2 = 6\sqrt 2$.`,
+    R`Collect like surds: $3\sqrt 2 + 5\sqrt 2 = 8\sqrt 2$, but $\sqrt 2 + \sqrt 3$ does not simplify.`,
+    R`Rationalise: $\dfrac{6}{\sqrt 3} = \dfrac{6\sqrt 3}{3} = 2\sqrt 3$.`,
+    R`With two terms, use the conjugate: $\dfrac{1}{3 + \sqrt 2} = \dfrac{3 - \sqrt 2}{9 - 2} = \dfrac{3 - \sqrt 2}{7}$.`
+  ], R`$\sqrt{a + b} \ne \sqrt a + \sqrt b$: $\sqrt{9 + 16} = 5$, not 7.`);
+
+  t('ig', 'alg', 'ig-manip', 'Algebraic manipulation', 'E2.1–E2.2', 'x²', 'Substituting, expanding brackets, factorising (including quadratics and the difference of two squares) and completing the square.', [
+    R`Expand: $(x + 3)(x - 5) = x^2 - 2x - 15$ and $(2x - 1)^2 = 4x^2 - 4x + 1$.`,
+    R`Factorise $x^2 + bx + c$ with two numbers that multiply to $c$ and add to $b$: $x^2 + x - 12 = (x + 4)(x - 3)$.`,
+    R`Difference of two squares: $a^2 - b^2 = (a - b)(a + b)$.`,
+    R`For $ax^2 + bx + c$, split the middle term: $6x^2 + 7x - 3$ has $6 \times (-3) = -18 = 9 \times (-2)$, giving $(3x - 1)(2x + 3)$.`,
+    R`Complete the square: $x^2 + 6x + 2 = (x + 3)^2 - 7$.`
+  ], R`$(x + 3)^2 \ne x^2 + 9$: the middle term $6x$ is easy to lose.`);
+  t('ig', 'alg', 'ig-algfrac', 'Algebraic fractions and indices', 'E2.3–E2.4', '÷', 'Simplifying, adding, multiplying and dividing algebraic fractions, and the laws of indices with letters.', [
+    R`Factorise first, then cancel common factors: $\dfrac{x^2 - 9}{x^2 + 3x} = \dfrac{(x - 3)(x + 3)}{x(x + 3)} = \dfrac{x - 3}{x}$.`,
+    R`Add over a common denominator: $\dfrac2x + \dfrac{3}{x + 1} = \dfrac{2(x + 1) + 3x}{x(x + 1)} = \dfrac{5x + 2}{x(x + 1)}$.`,
+    R`Divide by multiplying by the reciprocal of the second fraction.`,
+    R`Indices with letters: $(2x^3)^4 = 16x^{12}$ and $\left(\dfrac{27x^6}{8}\right)^{\frac13} = \dfrac{3x^2}{2}$.`,
+    R`Solve index equations by matching bases: $4^x = 32 \Rightarrow 2^{2x} = 2^5 \Rightarrow x = \frac52$.`
+  ], R`Cancel factors, never terms: $\dfrac{x + 3}{x}$ is not 3.`);
+  t('ig', 'alg', 'ig-linear', 'Linear and simultaneous equations', 'E2.5', '=', 'Linear and fractional equations, changing the subject, and simultaneous equations, including one linear and one quadratic.', [
+    R`Do the same to both sides; with fractions, multiply every term by the common denominator first.`,
+    R`Change the subject: $v^2 = u^2 + 2as \Rightarrow s = \dfrac{v^2 - u^2}{2a}$. If the new subject appears twice, collect those terms and factorise.`,
+    R`Simultaneous linear equations: match the coefficients of one letter, then add or subtract to eliminate it (or substitute).`,
+    R`One linear and one quadratic: substitute the linear equation into the quadratic, solve, then find the partner values.`
+  ], R`When you multiply an equation through, multiply every term, on both sides.`);
+  t('ig', 'alg', 'ig-quadratic', 'Quadratic equations', 'E2.5', '±', 'Solving quadratic equations by factorising, completing the square and the formula, and forming them from problems.', [
+    R`Make one side zero, then factorise: $x^2 - x - 6 = 0 \Rightarrow (x - 3)(x + 2) = 0 \Rightarrow x = 3$ or $x = -2$.`,
+    R`The formula: $x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$; give answers to the accuracy asked.`,
+    R`Completing the square: $x^2 + 6x - 1 = 0 \Rightarrow (x + 3)^2 = 10 \Rightarrow x = -3 \pm \sqrt{10}$.`,
+    R`In word problems, reject solutions that make no sense, such as a negative length.`
+  ], R`$x^2 = 4x$ has two solutions; dividing both sides by $x$ loses $x = 0$.`);
+  t('ig', 'alg', 'ig-ineq', 'Inequalities', 'E2.6', '<', 'Solving linear inequalities, showing them on a number line, and regions defined by inequalities on a graph.', [
+    R`Solve like an equation, but reverse the sign when you multiply or divide by a negative: $-2x < 6 \Rightarrow x > -3$.`,
+    R`On a number line, a filled circle means the end point is included ($\le$, $\ge$); an open circle means it is not.`,
+    R`On a graph, draw each boundary (solid for $\le$, $\ge$, broken for $<$, $>$) and shade as the question asks.`,
+    R`The integers satisfying $-2 < x \le 3$ are $-1, 0, 1, 2, 3$.`
+  ], R`Dividing by a negative reverses the inequality; forgetting this gives the opposite region.`);
+  t('ig', 'alg', 'ig-seq', 'Sequences', 'E2.7', 'uₙ', 'Continuing patterns and finding the nth term of linear, quadratic, cubic and exponential sequences.', [
+    R`Linear: a constant difference $d$; the $n$th term is $dn + (u_1 - d)$. For $5, 8, 11, \dots$ it is $3n + 2$.`,
+    R`Quadratic: a constant second difference $2a$; the $n$th term is $an^2 + bn + c$.`,
+    R`Exponential: a constant ratio $r$; the $n$th term is $u_1 r^{n-1}$, so $3, 6, 12, \dots$ is $3 \times 2^{n-1}$.`,
+    R`Simple cubic sequences come from $n^3$: $2, 9, 28, 65, \dots$ is $n^3 + 1$.`
+  ], R`In a quadratic sequence, the coefficient of $n^2$ is half the second difference.`);
+  t('ig', 'alg', 'ig-prop', 'Proportion', 'E2.8', '∝', 'Direct and inverse proportion, written as equations with a constant of proportion.', [
+    R`$y \propto x^2$ means $y = kx^2$; $\;y \propto \dfrac{1}{\sqrt x}$ means $y = \dfrac{k}{\sqrt x}$.`,
+    R`Find $k$ from one pair of values, then use the equation.`,
+    R`If $y \propto x^2$ and $x$ doubles, $y$ is multiplied by 4; if $y \propto \frac1x$ and $x$ doubles, $y$ halves.`
+  ], R`"Inversely proportional to the square of $x$" is $y = \dfrac{k}{x^2}$.`);
+  t('ig', 'alg', 'ig-practical', 'Graphs in practical situations', 'E2.9', 'v', 'Travel and conversion graphs, gradients as rates, and the area under a speed–time graph as distance.', [
+    R`On a distance–time graph the gradient is the speed; a horizontal line means the object is stationary.`,
+    R`On a speed–time graph the gradient is the acceleration and the area under the graph is the distance travelled.`,
+    R`Split the area into triangles, rectangles and trapezia: a trapezium has area $\frac12(a + b)h$.`,
+    R`Conversion graphs are straight lines through the origin when the quantities are in proportion.`
+  ], R`On a speed–time graph a horizontal line means constant speed, not standing still.`);
+  t('ig', 'alg', 'ig-graphs', 'Graphs of functions', 'E2.10–E2.11', 'f', 'Drawing, recognising and sketching linear, quadratic, cubic, reciprocal and exponential graphs, and solving equations with them.', [
+    R`Shapes: $y = x^2$ (a parabola), $y = x^3$ (a cubic), $y = \frac1x$ (two branches with asymptotes on the axes), $y = 2^x$ (through $(0, 1)$).`,
+    R`To solve $f(x) = g(x)$ graphically, read the $x$-coordinates where the graphs cross.`,
+    R`To solve $x^2 - 3x - 1 = 0$ with the graph of $y = x^2 - 2x + 1$, draw $y = x + 2$ and read where it crosses the curve.`,
+    R`Estimate the gradient of a curve at a point by drawing a tangent there.`,
+    R`A sketch shows the shape, the intercepts with the axes and the turning points.`
+  ], R`Join plotted points with a smooth curve, not straight segments.`);
+  t('ig', 'alg', 'ig-diff', 'Differentiation', 'E2.12', "f'", 'The gradient function of $ax^n$, gradients of curves, and finding and classifying turning points.', [
+    R`$\dfrac{d}{dx}\left(ax^n\right) = anx^{n-1}$: $\;y = 2x^3 - 5x + 4 \Rightarrow \dfrac{dy}{dx} = 6x^2 - 5$.`,
+    R`The gradient at a point: substitute its $x$-coordinate into $\dfrac{dy}{dx}$.`,
+    R`Turning points: solve $\dfrac{dy}{dx} = 0$, then find $y$.`,
+    R`Classify them with the second derivative: $\dfrac{d^2y}{dx^2} > 0$ is a minimum, $< 0$ a maximum.`
+  ], R`A constant differentiates to 0, and $5x$ to 5.`);
+  t('ig', 'alg', 'ig-func', 'Functions', 'E2.13', 'g∘f', 'Function notation, domain and range, inverse functions and composite functions.', [
+    R`$f(x) = 2x + 3$ means $f(4) = 11$.`,
+    R`$fg(x)$ means apply $g$ first, then $f$: if $g(x) = x^2$ then $fg(x) = 2x^2 + 3$.`,
+    R`Inverse: write $y = f(x)$, swap $x$ and $y$, rearrange: $f^{-1}(x) = \dfrac{x - 3}{2}$.`,
+    R`$f^{-1}f(x) = x$: the inverse undoes the function.`
+  ], R`$f^{-1}(x)$ is not $\dfrac{1}{f(x)}$.`);
+
+  t('ig', 'coord', 'ig-lines', 'Coordinates, gradient, length and midpoint', 'E3.1–E3.4', 'm', 'Plotting points, drawing straight-line graphs, the gradient between two points, and the length and midpoint of a line segment.', [
+    R`Gradient $m = \dfrac{y_2 - y_1}{x_2 - x_1}$: rise over run.`,
+    R`Midpoint $= \left(\dfrac{x_1 + x_2}{2}, \dfrac{y_1 + y_2}{2}\right)$.`,
+    R`Length $= \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$, by Pythagoras.`,
+    R`To draw $y = 2x - 1$, use a table of values, or plot the intercept and step out the gradient.`
+  ], R`Subtract the coordinates in the same order on the top and the bottom of the gradient.`);
+  t('ig', 'coord', 'ig-lineq', 'Equations of lines, parallel and perpendicular', 'E3.5–E3.7', '∥', 'Finding the equation of a straight line, and parallel and perpendicular lines, including perpendicular bisectors.', [
+    R`$y = mx + c$: gradient $m$, $y$-intercept $c$. Rearrange $3x + 2y = 6$ as $y = -\frac32x + 3$.`,
+    R`Through $(x_1, y_1)$ with gradient $m$: $y - y_1 = m(x - x_1)$.`,
+    R`Parallel lines have equal gradients; perpendicular gradients multiply to $-1$: $m_2 = -\dfrac{1}{m_1}$.`,
+    R`The perpendicular bisector of $AB$ passes through the midpoint of $AB$ with the perpendicular gradient.`
+  ], R`The gradient perpendicular to $\frac23$ is $-\frac32$, not $-\frac23$.`);
+
+  t('ig', 'geo', 'ig-construct', 'Geometrical terms, constructions and scale drawings', 'E4.1–E4.3', '⌒', 'The vocabulary of angles, shapes and solids, constructing triangles with ruler and compasses, nets, scale drawings and bearings.', [
+    R`Construct a triangle from its three sides with ruler and compasses, and leave the construction arcs showing.`,
+    R`A scale of $1 : 50\,000$ means 1 cm on the map is $50\,000$ cm, which is 0.5 km.`,
+    R`Bearings are measured clockwise from north and written with three figures: $045^\circ$.`,
+    R`The back bearing differs by $180^\circ$: if $A$ to $B$ is $070^\circ$, then $B$ to $A$ is $250^\circ$.`
+  ], R`Measure a bearing from the north line at the point you are travelling from.`);
+  t('ig', 'geo', 'ig-similar', 'Similarity', 'E4.4', '∼', 'Similar shapes, scale factors for length, area and volume, and showing triangles are similar.', [
+    R`Similar shapes have equal angles and corresponding lengths in the same ratio $k$.`,
+    R`Areas scale by $k^2$ and volumes by $k^3$.`,
+    R`Similar solids with volumes 27 and 64 have length factor $\sqrt[3]{\frac{64}{27}} = \frac43$ and area factor $\frac{16}{9}$.`,
+    R`Two triangles are similar if two angles of one equal two angles of the other.`
+  ], R`Do not use the length scale factor for areas or volumes.`);
+  t('ig', 'geo', 'ig-angles', 'Symmetry and angles', 'E4.5–E4.6', '∠', 'Line and rotational symmetry, angle facts, angles with parallel lines, and angles in polygons.', [
+    R`Angles on a straight line sum to $180^\circ$, around a point to $360^\circ$, in a triangle to $180^\circ$ and in a quadrilateral to $360^\circ$.`,
+    R`With parallel lines: alternate angles are equal, corresponding angles are equal, co-interior angles sum to $180^\circ$.`,
+    R`An $n$-sided polygon's interior angles sum to $(n - 2) \times 180^\circ$; its exterior angles sum to $360^\circ$.`,
+    R`A regular polygon with exterior angle $24^\circ$ has $360 \div 24 = 15$ sides.`,
+    R`Symmetry: lines of symmetry and the order of rotational symmetry; planes of symmetry in solids.`
+  ], R`Give reasons with the proper words: "alternate angles", not "Z angles".`);
+  t('ig', 'geo', 'ig-circles', 'Circle theorems', 'E4.7–E4.8', '○', 'Angles in circles, cyclic quadrilaterals, the alternate segment theorem, and properties of tangents and chords.', [
+    R`The angle at the centre is twice the angle at the circumference on the same arc; the angle in a semicircle is $90^\circ$.`,
+    R`Angles in the same segment are equal; opposite angles of a cyclic quadrilateral sum to $180^\circ$.`,
+    R`A tangent is perpendicular to the radius at the point of contact; two tangents from a point are equal in length.`,
+    R`Alternate segment theorem: the angle between a tangent and a chord equals the angle in the alternate segment.`,
+    R`The perpendicular from the centre to a chord bisects the chord.`
+  ], R`The angle at the centre must stand on the same arc as the angle at the circumference.`);
+
+  t('ig', 'mens', 'ig-area', 'Units, area and circles', 'E5.1–E5.3', 'πr²', 'Converting units of measure, perimeters and areas of 2D shapes, and circumferences, arcs and sectors.', [
+    R`$1\ \text{m}^2 = 10\,000\ \text{cm}^2$, $\;1\ \text{m}^3 = 1\,000\,000\ \text{cm}^3$, $\;1\ \text{litre} = 1000\ \text{cm}^3$.`,
+    R`Triangle $\frac12bh$, parallelogram $bh$, trapezium $\frac12(a + b)h$.`,
+    R`Circle: $C = 2\pi r$ and $A = \pi r^2$.`,
+    R`Arc length $= \dfrac{\theta}{360} \times 2\pi r$ and sector area $= \dfrac{\theta}{360} \times \pi r^2$.`
+  ], R`Area units convert by the square of the length factor: $1\ \text{cm}^2 = 100\ \text{mm}^2$, not 10.`);
+  t('ig', 'mens', 'ig-volume', 'Surface area and volume', 'E5.4–E5.5', 'V', 'Surface area and volume of prisms, cylinders, pyramids, cones and spheres, and of compound shapes and frustums.', [
+    R`Prism volume $=$ cross-section area $\times$ length; cylinder $V = \pi r^2h$.`,
+    R`Pyramid $V = \frac13 \times \text{base area} \times h$; cone $V = \frac13\pi r^2h$ with curved surface $\pi rl$.`,
+    R`Sphere $V = \frac43\pi r^3$ and surface area $4\pi r^2$.`,
+    R`Frustum: the large cone minus the small cone, using similar triangles for the missing height.`
+  ], R`The cone's curved surface uses the slant height $l$, not the vertical height.`);
+
+  t('ig', 'trig', 'ig-pyth', 'Pythagoras and right-angled triangles', 'E6.1–E6.2', 'a²+b²', "Pythagoras' theorem, sine, cosine and tangent in right-angled triangles, and angles of elevation and depression.", [
+    R`$a^2 + b^2 = c^2$, where $c$ is the hypotenuse.`,
+    R`$\sin\theta = \dfrac{\text{opp}}{\text{hyp}}$, $\;\cos\theta = \dfrac{\text{adj}}{\text{hyp}}$, $\;\tan\theta = \dfrac{\text{opp}}{\text{adj}}$.`,
+    R`For an angle, use the inverse: $\theta = \tan^{-1}\frac{5}{12} = 22.6^\circ$.`,
+    R`Elevation is measured up from the horizontal, depression down from it.`
+  ], R`Check your calculator is in degrees.`);
+  t('ig', 'trig', 'ig-trigfun', 'Exact values and trigonometric functions', 'E6.3–E6.4', '∿', 'Exact values at $0^\circ$, $30^\circ$, $45^\circ$, $60^\circ$ and $90^\circ$, the graphs of sine, cosine and tangent, and solving equations from $0^\circ$ to $360^\circ$.', [
+    R`$\sin 30^\circ = \frac12$, $\cos 30^\circ = \frac{\sqrt3}{2}$, $\tan 45^\circ = 1$, $\tan 60^\circ = \sqrt3$; the rest come from the two special triangles.`,
+    R`$y = \sin x$ and $y = \cos x$ have period $360^\circ$ and range $-1$ to $1$; $y = \tan x$ has period $180^\circ$.`,
+    R`$\sin x = \sin(180^\circ - x)$ and $\cos x = \cos(360^\circ - x)$.`,
+    R`$\sin x = 0.5$ for $0^\circ \le x \le 360^\circ$ gives $x = 30^\circ$ or $150^\circ$.`
+  ], R`$\cos x = 0.3$ has two solutions between $0^\circ$ and $360^\circ$; the calculator gives only one.`);
+  t('ig', 'trig', 'ig-sincos', 'Non-right-angled triangles', 'E6.5', '△', 'The sine rule, the cosine rule, the area $\\frac12ab\\sin C$, and the ambiguous case.', [
+    R`Sine rule: $\dfrac{a}{\sin A} = \dfrac{b}{\sin B} = \dfrac{c}{\sin C}$, for a side and its opposite angle.`,
+    R`Cosine rule: $a^2 = b^2 + c^2 - 2bc\cos A$; for an angle, $\cos A = \dfrac{b^2 + c^2 - a^2}{2bc}$.`,
+    R`Area $= \frac12ab\sin C$, with $C$ the angle between sides $a$ and $b$.`,
+    R`Ambiguous case: an angle from the sine rule may be $B$ or $180^\circ - B$.`
+  ], R`With two sides and the angle between them, use the cosine rule; the sine rule cannot start.`);
+  t('ig', 'trig', 'ig-3d', 'Pythagoras and trigonometry in 3D', 'E6.6', '⬚', 'Lengths and angles in cuboids, pyramids and other solids, including the angle between a line and a plane.', [
+    R`The diagonal of a cuboid is $\sqrt{a^2 + b^2 + c^2}$.`,
+    R`Find a right-angled triangle that lies in a plane, draw it flat, and work in it.`,
+    R`The angle between a line and a plane is the angle between the line and its projection on the plane.`,
+    R`For a pyramid with its apex above the centre of the base, use half the base diagonal.`
+  ], R`Draw the triangle you are using; the angle with the base is not the angle with an edge.`);
+
+  t('ig', 'vec', 'ig-transform', 'Transformations', 'E7.1', '↻', 'Reflections, rotations, enlargements (including fractional and negative scale factors) and translations, and describing them fully.', [
+    R`Reflection: give the mirror line, e.g. $y = -x$.`,
+    R`Rotation: give the centre, the angle and the direction.`,
+    R`Enlargement: give the centre and the scale factor; a negative factor puts the image on the other side of the centre.`,
+    R`Translation: give the column vector, e.g. $\begin{pmatrix} 3 \\ -2 \end{pmatrix}$.`
+  ], R`A full description of a rotation needs the centre, the angle and the direction.`);
+  t('ig', 'vec', 'ig-vectors', 'Vectors and vector geometry', 'E7.2–E7.4', '→', 'Column vectors, adding and scaling vectors, magnitude, position vectors, and proofs with vectors.', [
+    R`$\begin{pmatrix} a \\ b \end{pmatrix} + \begin{pmatrix} c \\ d \end{pmatrix} = \begin{pmatrix} a + c \\ b + d \end{pmatrix}$ and $k\begin{pmatrix} a \\ b \end{pmatrix} = \begin{pmatrix} ka \\ kb \end{pmatrix}$.`,
+    R`Magnitude: $\left|\begin{pmatrix} a \\ b \end{pmatrix}\right| = \sqrt{a^2 + b^2}$.`,
+    R`$\overrightarrow{AB} = \mathbf b - \mathbf a$, using position vectors.`,
+    R`Parallel vectors are multiples of each other; $A$, $B$ and $C$ are collinear if $\overrightarrow{AB} = k\overrightarrow{BC}$.`
+  ], R`$\overrightarrow{AB} = \mathbf b - \mathbf a$, not $\mathbf a - \mathbf b$.`);
+
+  t('ig', 'prob', 'ig-prob', 'Probability and expected frequency', 'E8.1–E8.2', 'P', 'The probability scale, the probability of an event not happening, relative frequency from experiments, and expected frequency.', [
+    R`$0 \le P(A) \le 1$, and $P(\text{not } A) = 1 - P(A)$.`,
+    R`Relative frequency $= \dfrac{\text{successes}}{\text{trials}}$; it estimates the probability, better with more trials.`,
+    R`Expected frequency $= n \times P(A)$: in 300 rolls, a six is expected $300 \times \frac16 = 50$ times.`,
+    R`With equally likely outcomes, $P(A) = \dfrac{\text{favourable outcomes}}{\text{all outcomes}}$.`
+  ], R`Expected frequency is a long-run average, not a guarantee.`);
+  t('ig', 'prob', 'ig-combined', 'Combined events', 'E8.3', '⋀', 'Sample spaces, Venn diagrams and tree diagrams for combined events, with and without replacement.', [
+    R`Independent events: $P(A \text{ and } B) = P(A) \times P(B)$.`,
+    R`Mutually exclusive events: $P(A \text{ or } B) = P(A) + P(B)$.`,
+    R`On a tree diagram, multiply along the branches and add the branches that give the outcome.`,
+    R`Without replacement the second probabilities change: from 5 red and 3 blue, $P(\text{two red}) = \frac58 \times \frac47 = \frac{5}{14}$.`
+  ], R`"At least one" is usually quickest as $1 - P(\text{none})$.`);
+  t('ig', 'prob', 'ig-condprob', 'Conditional probability', 'E8.4', '|', 'The probability of an event given that another has happened, from Venn diagrams, tree diagrams and tables.', [
+    R`"Given that $B$ has happened" means you restrict to $B$, then find the fraction of $B$ that is also $A$.`,
+    R`From a two-way table: $P(A \text{ given } B) = \dfrac{n(A \cap B)}{n(B)}$.`,
+    R`On a tree diagram, the second-stage branches are already conditional probabilities.`,
+    R`30 students; 12 play chess and 5 of those also play go: $P(\text{go given chess}) = \frac{5}{12}$.`
+  ], R`$P(A \text{ given } B)$ and $P(B \text{ given } A)$ have different denominators.`);
+
+  t('ig', 'stat', 'ig-averages', 'Data, averages and spread', 'E9.1–E9.3', 'x̄', 'Types of data, tally and two-way tables, the mean, median, mode, range, quartiles and interquartile range, including grouped data.', [
+    R`Data are discrete (counted) or continuous (measured).`,
+    R`Mean $= \dfrac{\sum fx}{\sum f}$; for grouped data use the class midpoints, which gives an estimate.`,
+    R`The median is the middle value in order; the modal class is the one with the highest frequency.`,
+    R`Interquartile range $= Q_3 - Q_1$: a spread that ignores extreme values.`,
+    R`Compare two distributions with an average and a measure of spread, in context.`
+  ], R`The mean of grouped data is only an estimate, because the midpoints stand in for the values.`);
+  t('ig', 'stat', 'ig-charts', 'Charts, diagrams and scatter graphs', 'E9.4–E9.5', '⫶', 'Bar charts, pie charts, pictograms, stem-and-leaf diagrams, and scatter diagrams with correlation and lines of best fit.', [
+    R`Pie chart angle $= \dfrac{\text{frequency}}{\text{total}} \times 360^\circ$.`,
+    R`A stem-and-leaf diagram keeps the data and shows its shape; always include a key.`,
+    R`Correlation can be positive, negative or none; it does not show that one thing causes the other.`,
+    R`Draw a line of best fit by eye through the middle of the points, and use it only within the data's range.`
+  ], R`Estimating far outside the data (extrapolation) is unreliable.`);
+  t('ig', 'stat', 'ig-cumfreq', 'Cumulative frequency', 'E9.6', '∑f', 'Drawing cumulative frequency diagrams and estimating the median, quartiles, percentiles and interquartile range from them.', [
+    R`Plot each cumulative frequency at the upper class boundary and join the points with a smooth curve.`,
+    R`For $n$ values: the median is at $\frac n2$, the lower quartile at $\frac n4$, the upper quartile at $\frac{3n}{4}$.`,
+    R`The 90th percentile is at $0.9n$.`,
+    R`"How many are more than 40?": read the cumulative frequency at 40 and subtract it from the total.`
+  ], R`Plot at the upper boundary of each class, not at its midpoint.`);
+  t('ig', 'stat', 'ig-histo', 'Histograms', 'E9.7', '▥', 'Histograms with unequal class widths, frequency density, and finding frequencies from a histogram.', [
+    R`Frequency density $= \dfrac{\text{frequency}}{\text{class width}}$; the height of each bar is the frequency density.`,
+    R`The area of each bar is the frequency.`,
+    R`To estimate the frequency in part of a class, take that fraction of the bar's area.`,
+    R`There are no gaps between bars, because the data are continuous.`
+  ], R`With unequal widths, a taller bar does not mean a larger frequency; compare areas.`);
+
+  /* ===================== A Level · Pearson Edexcel 9MA0 ===================== */
+  t('ma', 'p1', 'ma-algebra', 'Algebraic expressions', 'Pure Year 1 · Ch 1', 'aⁿ', 'Index laws, expanding brackets, factorising, negative and fractional indices, surds and rationalising denominators.', [
+    R`$a^m \times a^n = a^{m+n}$, $\;(a^m)^n = a^{mn}$, $\;a^{-m} = \dfrac{1}{a^m}$, $\;a^{\frac mn} = \sqrt[n]{a^m}$.`,
+    R`Multiply every term by every term: $(x + 2)(x^2 - 3x + 1) = x^3 - x^2 - 5x + 2$.`,
+    R`Factorise fully: take out the common factor first, then look for a quadratic or a difference of two squares: $x^3 - 9x = x(x - 3)(x + 3)$.`,
+    R`$\sqrt{ab} = \sqrt a\sqrt b$, and $\dfrac{1}{\sqrt a + \sqrt b} = \dfrac{\sqrt a - \sqrt b}{a - b}$.`
+  ], R`$(a + b)^2 \ne a^2 + b^2$ and $\sqrt{a + b} \ne \sqrt a + \sqrt b$.`);
+  t('ma', 'p1', 'ma-quad', 'Quadratics', 'Pure Year 1 · Ch 2', 'Δ', 'Solving quadratic equations, completing the square, functions, quadratic graphs and the discriminant, and modelling with quadratics.', [
+    R`Completing the square: $ax^2 + bx + c = a\left(x + \frac{b}{2a}\right)^2 + c - \frac{b^2}{4a}$; the turning point of $y = (x - p)^2 + q$ is $(p, q)$.`,
+    R`The formula: $x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$.`,
+    R`The discriminant $b^2 - 4ac$: $> 0$ two distinct real roots, $= 0$ one repeated root, $< 0$ no real roots.`,
+    R`Hidden quadratics: $x^4 - 5x^2 + 4 = 0$ is a quadratic in $x^2$.`,
+    R`A quadratic model has its maximum or minimum at the turning point.`
+  ], R`For no real roots you need $b^2 - 4ac < 0$; keep the inequality the right way round when you solve for a constant.`);
+  t('ma', 'p1', 'ma-ineq', 'Equations and inequalities', 'Pure Year 1 · Ch 3', '≤', 'Simultaneous equations (linear and quadratic), their graphs, linear and quadratic inequalities, and regions.', [
+    R`Linear and quadratic: substitute the linear equation into the quadratic; the number of solutions is the number of intersections.`,
+    R`If the resulting quadratic has discriminant $< 0$ the line and curve do not meet; $= 0$ means the line is a tangent.`,
+    R`Quadratic inequality: find the critical values, sketch, then read the region: $x^2 - x - 6 > 0 \Rightarrow x < -2$ or $x > 3$.`,
+    R`In set notation: $\{x : x < -2\} \cup \{x : x > 3\}$.`,
+    R`Regions: a dotted boundary for a strict inequality, a solid one otherwise.`
+  ], R`Multiplying by something that might be negative can reverse an inequality; multiply by a square instead.`);
+  t('ma', 'p1', 'ma-graphs', 'Graphs and transformations', 'Pure Year 1 · Ch 4', '↕', 'Cubic, quartic and reciprocal graphs, points of intersection, translations and stretches.', [
+    R`$y = (x - a)(x - b)(x - c)$ crosses the $x$-axis at $a$, $b$ and $c$; a repeated root touches the axis.`,
+    R`$y = \frac kx$ and $y = \frac{k}{x^2}$ have asymptotes $x = 0$ and $y = 0$.`,
+    R`$y = f(x) + a$ moves up $a$; $y = f(x + a)$ moves left $a$.`,
+    R`$y = af(x)$ is a vertical stretch by $a$; $y = f(ax)$ is a horizontal stretch by $\frac1a$.`,
+    R`$y = -f(x)$ reflects in the $x$-axis and $y = f(-x)$ in the $y$-axis.`
+  ], R`$f(x + 2)$ moves the graph left by 2, not right.`);
+  t('ma', 'p1', 'ma-coord', 'Straight line graphs', 'Pure Year 1 · Ch 5', 'm', 'Equations of straight lines, parallel and perpendicular lines, lengths and areas, and modelling with straight lines.', [
+    R`$y - y_1 = m(x - x_1)$; the general form is $ax + by + c = 0$ with integers.`,
+    R`Parallel lines have equal gradients; perpendicular lines have $m_1m_2 = -1$.`,
+    R`Distance $= \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$; with perpendicular lines this gives areas of triangles.`,
+    R`In a linear model the gradient is a rate of change and the intercept is the starting value.`
+  ], R`In $ax + by + c = 0$ the gradient is $-\frac ab$, not $a$.`);
+  t('ma', 'p1', 'ma-circles', 'Circles', 'Pure Year 1 · Ch 6', '○', 'Midpoints and perpendicular bisectors, the equation of a circle, intersections, tangents, chords, and circles through three points.', [
+    R`A circle with centre $(a, b)$ and radius $r$: $(x - a)^2 + (y - b)^2 = r^2$.`,
+    R`Complete the square: $x^2 + y^2 - 6x + 4y - 3 = 0 \Rightarrow (x - 3)^2 + (y + 2)^2 = 16$.`,
+    R`The tangent at a point is perpendicular to the radius there.`,
+    R`The perpendicular bisector of a chord passes through the centre.`,
+    R`A line meets a circle twice, once (a tangent) or not at all: substitute and use the discriminant.`
+  ], R`In $(x - 3)^2 + (y + 2)^2 = 16$ the centre is $(3, -2)$ and the radius is 4, not 16.`);
+  t('ma', 'p1', 'ma-poly', 'Algebraic methods', 'Pure Year 1 · Ch 7', '÷', 'Algebraic fractions, dividing polynomials, the factor theorem, and proof by deduction, exhaustion and counter-example.', [
+    R`Simplify algebraic fractions by factorising and cancelling common factors.`,
+    R`Divide by $(x - a)$ by long division. Factor theorem: $(x - a)$ is a factor of $f(x)$ exactly when $f(a) = 0$.`,
+    R`To factorise a cubic, find a root among the factors of the constant term, then divide.`,
+    R`Proof by deduction starts from known facts; proof by exhaustion checks every case; one counter-example disproves a statement.`,
+    R`End a proof with its conclusion: "so $n^2 + n$ is even for every integer $n$."`
+  ], R`Checking examples is not a proof; a counter-example only disproves.`);
+  t('ma', 'p1', 'ma-binomial', 'The binomial expansion', 'Pure Year 1 · Ch 8', '(ⁿᵣ)', "Pascal's triangle, factorial notation, the binomial coefficients, and expanding $(a + bx)^n$ for positive integers $n$.", [
+    R`$\binom nr = \dfrac{n!}{r!(n - r)!}$: the entries of Pascal's triangle.`,
+    R`$(a + b)^n = a^n + \binom n1a^{n-1}b + \binom n2a^{n-2}b^2 + \cdots + b^n$.`,
+    R`The term in $x^r$ in $(a + bx)^n$ is $\binom nr a^{n-r}(bx)^r$.`,
+    R`Approximate with the first few terms: $(1.01)^{10} \approx 1 + 10(0.01) + 45(0.01)^2 = 1.1045$.`
+  ], R`Keep the coefficient inside the bracket: in $(2 - 3x)^5$ the $x^2$ term uses $(-3x)^2 = 9x^2$.`);
+  t('ma', 'p1', 'ma-trigratio', 'Trigonometric ratios', 'Pure Year 1 · Ch 9', '△', 'The cosine rule, the sine rule, areas of triangles, solving triangles, and the graphs of sine, cosine and tangent.', [
+    R`$a^2 = b^2 + c^2 - 2bc\cos A$, $\;\dfrac{a}{\sin A} = \dfrac{b}{\sin B}$, and area $= \frac12ab\sin C$.`,
+    R`Ambiguous case: $\sin B = k$ gives $B$ or $180^\circ - B$; check whether both fit.`,
+    R`$\sin\theta = \sin(180^\circ - \theta)$, $\;\cos\theta = \cos(360^\circ - \theta)$, $\;\tan\theta = \tan(180^\circ + \theta)$.`,
+    R`Trigonometric graphs transform like any other: $y = \sin(x + 30^\circ)$ moves left by $30^\circ$.`
+  ], R`An obtuse angle from the sine rule is easy to miss; test $180^\circ - B$ too.`);
+  t('ma', 'p1', 'ma-trig1', 'Trigonometric identities and equations', 'Pure Year 1 · Ch 10', '≡', 'Angles in all four quadrants, exact values, $\\sin^2\\theta + \\cos^2\\theta \\equiv 1$, $\\tan\\theta \\equiv \\frac{\\sin\\theta}{\\cos\\theta}$, and solving trigonometric equations.', [
+    R`Use the unit circle to find every solution in the interval, not just the calculator's.`,
+    R`$\sin^2\theta + \cos^2\theta \equiv 1$ and $\tan\theta \equiv \dfrac{\sin\theta}{\cos\theta}$.`,
+    R`For $\sin 2\theta = \frac12$ on $0 \le \theta < 360^\circ$, solve for $2\theta$ on $0 \le 2\theta < 720^\circ$, then halve.`,
+    R`Quadratics in a trigonometric function: $2\cos^2\theta - \cos\theta - 1 = 0 \Rightarrow (2\cos\theta + 1)(\cos\theta - 1) = 0$.`
+  ], R`Never divide by $\cos\theta$ or $\sin\theta$ without checking the solutions where it is zero.`);
+  t('ma', 'p1', 'ma-vectors', 'Vectors', 'Pure Year 1 · Ch 11', '→', 'Vectors in two dimensions: magnitude and direction, position vectors, solving geometric problems, and modelling.', [
+    R`$|a\mathbf i + b\mathbf j| = \sqrt{a^2 + b^2}$; the direction comes from $\tan\theta = \frac ba$ and a sketch.`,
+    R`A unit vector: $\hat{\mathbf a} = \dfrac{\mathbf a}{|\mathbf a|}$.`,
+    R`$\overrightarrow{AB} = \mathbf b - \mathbf a$, and the distance $AB = |\mathbf b - \mathbf a|$.`,
+    R`Parallel vectors are multiples; in geometry, compare the coefficients of two non-parallel vectors.`,
+    R`Velocity is a vector and speed is its magnitude.`
+  ], R`The angle a vector makes with $\mathbf i$ depends on its quadrant; sketch it.`);
+  t('ma', 'p1', 'ma-diff1', 'Differentiation', 'Pure Year 1 · Ch 12', 'dy/dx', 'Gradients of curves, differentiation from first principles, differentiating $x^n$, tangents and normals, increasing and decreasing functions, stationary points, and modelling.', [
+    R`$f'(x) = \lim\limits_{h \to 0} \dfrac{f(x + h) - f(x)}{h}$: the gradient of the chord as the chord shrinks to a tangent.`,
+    R`$\dfrac{d}{dx}\left(x^n\right) = nx^{n-1}$ for any real $n$; rewrite roots and fractions as powers first.`,
+    R`Tangent gradient $f'(a)$; normal gradient $-\dfrac{1}{f'(a)}$.`,
+    R`$f'(x) > 0$ means increasing. Stationary points where $f'(x) = 0$; classify them with $f''(x)$.`,
+    R`Optimisation: write the quantity in one variable, differentiate, set to zero, and check it is a maximum or minimum.`
+  ], R`Rewrite $\dfrac{1}{x^2}$ as $x^{-2}$ before differentiating; the derivative is $-2x^{-3}$.`);
+  t('ma', 'p1', 'ma-int1', 'Integration', 'Pure Year 1 · Ch 13', '∫', 'Integrating $x^n$, indefinite integrals, finding functions, definite integrals, and areas under curves and between curves and lines.', [
+    R`$\displaystyle\int x^n\,dx = \frac{x^{n+1}}{n + 1} + c$ for $n \ne -1$.`,
+    R`Use a point on the curve to find $c$.`,
+    R`$\displaystyle\int_a^b f(x)\,dx = F(b) - F(a)$.`,
+    R`An area below the $x$-axis comes out negative: integrate each part separately and add the sizes.`,
+    R`Area between a line and a curve: $\displaystyle\int(\text{top} - \text{bottom})\,dx$.`
+  ], R`An indefinite integral needs $+\,c$.`);
+  t('ma', 'p1', 'ma-explog', 'Exponentials and logarithms', 'Pure Year 1 · Ch 14', 'ln', 'Exponential functions, $e^x$, logarithms and their laws, solving equations, and modelling with exponentials and logarithms.', [
+    R`$\log_a x = n \iff a^n = x$; $\;\ln x = \log_e x$.`,
+    R`$\log a + \log b = \log ab$, $\;\log a - \log b = \log\frac ab$, $\;\log a^n = n\log a$.`,
+    R`$\dfrac{d}{dx}\left(e^{kx}\right) = ke^{kx}$: the rate of change is proportional to the value.`,
+    R`$3^x = 20 \Rightarrow x = \dfrac{\ln 20}{\ln 3}$.`,
+    R`$y = ab^x \Rightarrow \log y = \log a + x\log b$: a straight line of $\log y$ against $x$.`
+  ], R`$\log(a + b) \ne \log a + \log b$.`);
+
+  t('ma', 's1', 'ma-sampling', 'Data collection', 'Statistics Year 1 · Ch 1', '⊂', 'Populations and samples, sampling methods, types of data, and the large data set.', [
+    R`A census uses the whole population; a sample is quicker and cheaper but may not represent it.`,
+    R`Random sampling: simple random, systematic, stratified. Non-random: quota, opportunity.`,
+    R`Stratified sampling takes each group in proportion to its size.`,
+    R`Data are qualitative or quantitative, and discrete or continuous.`,
+    R`Know the large data set's variables, units and limitations.`
+  ], R`Opportunity sampling is quick but not random, and likely to be biased.`);
+  t('ma', 's1', 'ma-spread', 'Measures of location and spread', 'Statistics Year 1 · Ch 2', 'σ', 'The mean, median and mode, quartiles and percentiles, variance and standard deviation, and coding.', [
+    R`$\bar x = \dfrac{\sum x}{n}$ or $\dfrac{\sum fx}{\sum f}$; estimate the median of grouped data by interpolation.`,
+    R`$\sigma^2 = \dfrac{\sum x^2}{n} - \bar x^2$, and the standard deviation $\sigma$ is its square root.`,
+    R`$S_{xx} = \sum x^2 - \dfrac{\left(\sum x\right)^2}{n}$, so $\sigma^2 = \dfrac{S_{xx}}{n}$.`,
+    R`Coding $y = \dfrac{x - a}{b}$: $\;\bar x = a + b\bar y$ and $\sigma_x = b\sigma_y$.`
+  ], R`Adding a constant does not change the spread, so the $a$ in coding does not affect $\sigma$.`);
+  t('ma', 's1', 'ma-repr', 'Representations of data', 'Statistics Year 1 · Ch 3', '▭', 'Outliers, box plots, cumulative frequency, histograms, and comparing data.', [
+    R`An outlier is often more than $1.5 \times \text{IQR}$ beyond a quartile (use the rule the question gives).`,
+    R`A box plot shows the minimum, $Q_1$, the median, $Q_3$, the maximum and any outliers.`,
+    R`In a histogram, area is proportional to frequency: frequency density $= \dfrac{\text{frequency}}{\text{class width}}$.`,
+    R`Compare two data sets with a measure of location and a measure of spread, in context.`
+  ], R`Histogram bar heights are frequency densities, not frequencies.`);
+  t('ma', 's1', 'ma-corr1', 'Correlation', 'Statistics Year 1 · Ch 4', 'r', 'Correlation in scatter diagrams, the regression line $y = a + bx$, and interpreting its coefficients.', [
+    R`Correlation is positive, negative or absent, and it does not imply causation.`,
+    R`The regression line of $y$ on $x$ is $y = a + bx$, where $b$ is the change in $y$ per unit of $x$.`,
+    R`Predict $y$ from $x$ only within the range of the data (interpolation).`,
+    R`The explanatory variable goes on the $x$-axis and the response variable on the $y$-axis.`
+  ], R`Do not use the line of $y$ on $x$ to predict $x$ from $y$.`);
+  t('ma', 's1', 'ma-prob', 'Probability', 'Statistics Year 1 · Ch 5', 'P', 'Calculating probabilities, Venn diagrams, mutually exclusive and independent events, and tree diagrams.', [
+    R`$P(A \cup B) = P(A) + P(B) - P(A \cap B)$.`,
+    R`Mutually exclusive: $P(A \cap B) = 0$. Independent: $P(A \cap B) = P(A)P(B)$.`,
+    R`Tree diagrams: multiply along the branches, add between them.`,
+    R`Venn diagrams with probabilities or frequencies: the regions add up to 1 (or to the total).`
+  ], R`Independent and mutually exclusive are different: events with non-zero probabilities cannot be both.`);
+  t('ma', 's1', 'ma-binom', 'Statistical distributions', 'Statistics Year 1 · Ch 6', 'B(n,p)', 'Probability distributions of discrete random variables, the binomial distribution, and cumulative probabilities.', [
+    R`A probability distribution lists every value with its probability; the probabilities sum to 1.`,
+    R`$X \sim B(n, p)$: a fixed number of independent trials, two outcomes, constant probability $p$.`,
+    R`$P(X = r) = \binom nr p^r(1 - p)^{n-r}$.`,
+    R`Cumulative: $P(X \le r)$ from tables or a calculator, and $P(X \ge r) = 1 - P(X \le r - 1)$.`
+  ], R`$P(X > 3) = 1 - P(X \le 3)$, not $1 - P(X \le 2)$.`);
+  t('ma', 's1', 'ma-hyp', 'Hypothesis testing', 'Statistics Year 1 · Ch 7', 'H₀', 'Hypotheses, critical values and critical regions, and one- and two-tailed tests for a binomial proportion.', [
+    R`$H_0: p = p_0$ against $H_1: p > p_0$ or $p < p_0$ (one-tailed), or $p \ne p_0$ (two-tailed).`,
+    R`Assume $H_0$, find the probability of the observed value or a more extreme one, and compare it with the significance level.`,
+    R`The critical region holds the values that would reject $H_0$; its probability is the actual significance level.`,
+    R`In a two-tailed test, split the significance level equally between the tails.`,
+    R`Conclude in context and without certainty: "there is sufficient evidence to suggest the proportion has increased".`
+  ], R`Use the probability of the result or one more extreme, not $P(X = x)$ alone.`);
+
+  t('ma', 'm1', 'ma-model', 'Modelling in mechanics', 'Mechanics Year 1 · Ch 8', 'kg', 'Constructing a model, modelling assumptions, quantities and units, and working with vectors.', [
+    R`Particle: the mass acts at a point. Light: no mass. Inextensible: no stretch. Smooth: no friction.`,
+    R`SI units: metres, kilograms and seconds; force in newtons, $1\ \text{N} = 1\ \text{kg m s}^{-2}$.`,
+    R`Scalars have size only; vectors (displacement, velocity, acceleration, force) also have direction.`,
+    R`Weight $= mg$, with $g = 9.8\ \text{m s}^{-2}$.`
+  ], R`Mass (kg) and weight (N) are different quantities.`);
+  t('ma', 'm1', 'ma-kinematics', 'Constant acceleration', 'Mechanics Year 1 · Ch 9', 'suvat', 'Displacement–time and velocity–time graphs, the constant acceleration formulae, and vertical motion under gravity.', [
+    R`$v = u + at$, $\;s = ut + \frac12at^2$, $\;v^2 = u^2 + 2as$, $\;s = \frac{(u + v)t}{2}$, $\;s = vt - \frac12at^2$.`,
+    R`List $s$, $u$, $v$, $a$ and $t$: any three give the other two.`,
+    R`On a velocity–time graph the gradient is the acceleration and the area is the displacement.`,
+    R`Under gravity alone $a = 9.8\ \text{m s}^{-2}$ downwards; choose a positive direction and keep to it.`
+  ], R`A ball thrown upwards has $a = -9.8$ (with up positive), even at the top where $v = 0$.`);
+  t('ma', 'm1', 'ma-forces', 'Forces and motion', 'Mechanics Year 1 · Ch 10', 'F=ma', "Force diagrams, Newton's laws, resolving forces, connected particles, and pulleys.", [
+    R`Newton's second law: $F = ma$, where $F$ is the resultant force.`,
+    R`Draw every force: weight, normal reaction, tension or thrust, friction.`,
+    R`Resolve in the direction of motion and perpendicular to it.`,
+    R`Connected particles: write $F = ma$ for each particle, or for the whole system, and solve.`,
+    R`Over a smooth pulley, a light inextensible string has the same tension on both sides.`
+  ], R`Weight is $mg$ newtons; using the mass in place of the weight is the commonest slip.`);
+  t('ma', 'm1', 'ma-varacc', 'Variable acceleration', 'Mechanics Year 1 · Ch 11', 'd/dt', 'Functions of time, using differentiation and integration in kinematics, maxima and minima, and deriving the constant acceleration formulae.', [
+    R`$v = \dfrac{ds}{dt}$ and $a = \dfrac{dv}{dt} = \dfrac{d^2s}{dt^2}$.`,
+    R`$s = \displaystyle\int v\,dt$ and $v = \int a\,dt$; use the initial conditions to find the constants.`,
+    R`Maximum velocity when $\dfrac{dv}{dt} = 0$.`,
+    R`For the distance travelled, find where $v = 0$: the particle may change direction.`
+  ], R`The suvat formulae need constant acceleration; when it varies, use calculus.`);
+
+  t('ma', 'p2', 'ma-partial', 'Algebraic methods', 'Pure Year 2 · Ch 1', '⅟', 'Proof by contradiction, algebraic fractions, partial fractions, and algebraic division.', [
+    R`Proof by contradiction: assume the opposite, deduce something impossible, and conclude the statement is true.`,
+    R`Classic proofs: $\sqrt 2$ is irrational, and there are infinitely many primes.`,
+    R`Partial fractions: $\dfrac{5x + 1}{(x - 1)(x + 2)} \equiv \dfrac{2}{x - 1} + \dfrac{3}{x + 2}$.`,
+    R`A repeated factor $(x - a)^2$ needs $\dfrac{A}{x - a} + \dfrac{B}{(x - a)^2}$.`,
+    R`For an improper fraction, divide first so the numerator has lower degree than the denominator.`
+  ], R`With $(x - a)^2$ you need both $\frac{A}{x - a}$ and $\frac{B}{(x - a)^2}$.`);
+  t('ma', 'p2', 'ma-functions', 'Functions and graphs', 'Pure Year 2 · Ch 2', '|x|', 'The modulus function, functions and mappings, composite and inverse functions, $y = |f(x)|$ and $y = f(|x|)$, and combining transformations.', [
+    R`$|x| = x$ for $x \ge 0$ and $-x$ for $x < 0$; solve $|2x - 1| = 5$ as $2x - 1 = \pm 5$.`,
+    R`A function is one-to-one or many-to-one; only one-to-one functions have inverses.`,
+    R`$fg(x)$ applies $g$ first. The domain of $f^{-1}$ is the range of $f$.`,
+    R`$y = |f(x)|$ reflects the parts below the $x$-axis; $y = f(|x|)$ copies the right half onto the left.`,
+    R`Combine transformations one at a time, in the right order.`
+  ], R`The graph of $f^{-1}$ is the reflection of $f$ in $y = x$, not in an axis.`);
+  t('ma', 'p2', 'ma-series', 'Sequences and series', 'Pure Year 2 · Ch 3', 'Σ', 'Arithmetic and geometric sequences and series, the sum to infinity, sigma notation, recurrence relations, and modelling.', [
+    R`Arithmetic: $u_n = a + (n - 1)d$, $\;S_n = \frac n2[2a + (n - 1)d]$.`,
+    R`Geometric: $u_n = ar^{n-1}$, $\;S_n = \dfrac{a(1 - r^n)}{1 - r}$.`,
+    R`Sum to infinity: $S_\infty = \dfrac{a}{1 - r}$, when $|r| < 1$.`,
+    R`Recurrence relations $u_{n+1} = f(u_n)$ give increasing, decreasing or periodic sequences.`
+  ], R`$S_\infty$ exists only when $|r| < 1$.`);
+  t('ma', 'p2', 'ma-binomial2', 'Binomial expansion', 'Pure Year 2 · Ch 4', '(1+x)ⁿ', 'Expanding $(1 + x)^n$ and $(a + bx)^n$ for any rational $n$, the range of validity, and using partial fractions.', [
+    R`$(1 + x)^n = 1 + nx + \dfrac{n(n - 1)}{2!}x^2 + \dfrac{n(n - 1)(n - 2)}{3!}x^3 + \cdots$, valid for $|x| < 1$.`,
+    R`$(a + bx)^n = a^n\left(1 + \frac bax\right)^n$, valid for $|x| < \left|\frac ab\right|$.`,
+    R`$\sqrt{1 + x} \approx 1 + \frac12x - \frac18x^2$.`,
+    R`Split into partial fractions first, then expand each part.`
+  ], R`Take out $a^n$, not $a$, when you factor the bracket.`);
+  t('ma', 'p2', 'ma-radians', 'Radians', 'Pure Year 2 · Ch 5', 'rad', 'Radian measure, arc length, areas of sectors and segments, and small-angle approximations.', [
+    R`$\pi$ radians $= 180^\circ$.`,
+    R`Arc length $s = r\theta$ and sector area $A = \frac12r^2\theta$, with $\theta$ in radians.`,
+    R`Segment area $= \frac12r^2(\theta - \sin\theta)$.`,
+    R`Small angles: $\sin\theta \approx \theta$, $\;\tan\theta \approx \theta$, $\;\cos\theta \approx 1 - \frac{\theta^2}{2}$.`
+  ], R`Use radians in $s = r\theta$ and in the small-angle approximations.`);
+  t('ma', 'p2', 'ma-trigfun', 'Trigonometric functions', 'Pure Year 2 · Ch 6', 'sec', 'Secant, cosecant and cotangent, their graphs, the identities with $\\sec^2$ and $\\operatorname{cosec}^2$, and the inverse trigonometric functions.', [
+    R`$\sec\theta = \dfrac{1}{\cos\theta}$, $\;\operatorname{cosec}\theta = \dfrac{1}{\sin\theta}$, $\;\cot\theta = \dfrac{1}{\tan\theta}$.`,
+    R`$1 + \tan^2\theta \equiv \sec^2\theta$ and $1 + \cot^2\theta \equiv \operatorname{cosec}^2\theta$ (divide $\sin^2\theta + \cos^2\theta \equiv 1$ through).`,
+    R`$\arcsin$, $\arccos$ and $\arctan$ have restricted domains so that they are functions: $\arcsin x \in \left[-\frac\pi2, \frac\pi2\right]$.`,
+    R`Prove an identity by working on one side until it becomes the other.`
+  ], R`$\sec\theta$ is $\dfrac{1}{\cos\theta}$, not $\cos^{-1}\theta$.`);
+  t('ma', 'p2', 'ma-trig2', 'Trigonometry and modelling', 'Pure Year 2 · Ch 7', 'R cos', 'The addition and double-angle formulae, $a\\cos\\theta + b\\sin\\theta$ as $R\\cos(\\theta - \\alpha)$, and modelling with trigonometric functions.', [
+    R`$\sin(A \pm B) = \sin A\cos B \pm \cos A\sin B$ and $\cos(A \pm B) = \cos A\cos B \mp \sin A\sin B$.`,
+    R`$\sin 2A = 2\sin A\cos A$ and $\cos 2A = \cos^2 A - \sin^2 A = 2\cos^2 A - 1 = 1 - 2\sin^2 A$.`,
+    R`$a\cos\theta + b\sin\theta = R\cos(\theta - \alpha)$ with $R = \sqrt{a^2 + b^2}$ and $\tan\alpha = \frac ba$.`,
+    R`The maximum of $R\cos(\theta - \alpha)$ is $R$, at $\theta = \alpha$.`
+  ], R`Expand $R\cos(\theta - \alpha)$ and compare coefficients; guessing the sign of $\alpha$ is the usual error.`);
+  t('ma', 'p2', 'ma-param', 'Parametric equations', 'Pure Year 2 · Ch 8', '(x,y)(t)', 'Curves defined parametrically, converting to Cartesian form, sketching, points of intersection, and modelling.', [
+    R`$x = f(t)$ and $y = g(t)$: each value of $t$ gives a point.`,
+    R`Eliminate $t$ for the Cartesian equation, using identities for trigonometric parameters: $x = 3\cos t$, $y = 3\sin t$ gives $x^2 + y^2 = 9$.`,
+    R`The domain and range of the Cartesian form come from the allowed values of $t$.`,
+    R`Intersections: substitute the parametric equations into the other curve's equation.`
+  ], R`Restrict the Cartesian equation to the values the parameter actually allows.`);
+  t('ma', 'p2', 'ma-diff2', 'Differentiation', 'Pure Year 2 · Ch 9', "y'", 'Derivatives of trigonometric, exponential and logarithmic functions, the chain, product and quotient rules, parametric and implicit differentiation, concavity, and rates of change.', [
+    R`$\dfrac{d}{dx}\sin x = \cos x$, $\;\dfrac{d}{dx}\cos x = -\sin x$, $\;\dfrac{d}{dx}e^x = e^x$, $\;\dfrac{d}{dx}\ln x = \dfrac1x$, with $x$ in radians.`,
+    R`Chain $\dfrac{dy}{dx} = \dfrac{dy}{du}\dfrac{du}{dx}$; product $(uv)' = u'v + uv'$; quotient $\left(\dfrac uv\right)' = \dfrac{u'v - uv'}{v^2}$.`,
+    R`Parametric: $\dfrac{dy}{dx} = \dfrac{dy/dt}{dx/dt}$. Implicit: $\dfrac{d}{dx}\left(y^2\right) = 2y\dfrac{dy}{dx}$.`,
+    R`Convex where $f''(x) > 0$, concave where $f''(x) < 0$; a point of inflection is where the concavity changes.`
+  ], R`In the quotient rule the order of subtraction matters: $u'v - uv'$.`);
+  t('ma', 'p2', 'ma-numeric', 'Numerical methods', 'Pure Year 2 · Ch 10', '≈', 'Locating roots by a change of sign, iteration, the Newton–Raphson method, and applications to modelling.', [
+    R`If $f$ is continuous and $f(a)$, $f(b)$ have opposite signs, there is a root between $a$ and $b$.`,
+    R`Iteration $x_{n+1} = g(x_n)$ from a rearrangement of $f(x) = 0$; staircase and cobweb diagrams show convergence.`,
+    R`Newton–Raphson: $x_{n+1} = x_n - \dfrac{f(x_n)}{f'(x_n)}$.`,
+    R`Methods can fail: a discontinuity can fake a sign change, and Newton–Raphson fails where $f'(x) = 0$.`
+  ], R`A sign change proves a root only for a continuous function: $\frac1x$ changes sign at 0 with no root.`);
+  t('ma', 'p2', 'ma-int2', 'Integration', 'Pure Year 2 · Ch 11', '∫', 'Standard integrals, the reverse chain rule, trigonometric identities, substitution, integration by parts, partial fractions, areas, the trapezium rule and differential equations.', [
+    R`$\displaystyle\int e^{kx}\,dx = \frac1ke^{kx} + c$, $\;\int\frac1x\,dx = \ln|x| + c$, $\;\int\cos kx\,dx = \frac1k\sin kx + c$.`,
+    R`$\displaystyle\int\frac{f'(x)}{f(x)}\,dx = \ln|f(x)| + c$.`,
+    R`By parts: $\displaystyle\int u\frac{dv}{dx}\,dx = uv - \int v\frac{du}{dx}\,dx$.`,
+    R`Trapezium rule: $\displaystyle\int_a^b y\,dx \approx \frac h2\left[y_0 + 2(y_1 + \cdots + y_{n-1}) + y_n\right]$.`,
+    R`Separable differential equations: $\displaystyle\int\frac{1}{g(y)}\,dy = \int f(x)\,dx$.`
+  ], R`With a substitution, change the limits (or change back to $x$) before evaluating.`);
+  t('ma', 'p2', 'ma-vectors3d', 'Vectors', 'Pure Year 2 · Ch 12', 'xyz', 'Three-dimensional coordinates and vectors, magnitude and direction, solving geometric problems, and applications to mechanics.', [
+    R`The distance between $(x_1, y_1, z_1)$ and $(x_2, y_2, z_2)$ is $\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}$.`,
+    R`$|a\mathbf i + b\mathbf j + c\mathbf k| = \sqrt{a^2 + b^2 + c^2}$.`,
+    R`The angle $\theta_x$ with the $x$-axis has $\cos\theta_x = \dfrac{a}{|\mathbf v|}$.`,
+    R`In geometric problems, compare the coefficients of non-parallel vectors.`
+  ], R`In three dimensions you need three non-coplanar vectors to describe every point.`);
+
+  t('ma', 's2', 'ma-corr', 'Regression, correlation and hypothesis testing', 'Statistics Year 2 · Ch 1', 'ρ', 'Exponential models in regression, measuring correlation with the product moment correlation coefficient, and testing for zero correlation.', [
+    R`If $y = ab^x$, then $\log y = \log a + x\log b$: a linear regression of $\log y$ on $x$.`,
+    R`The product moment correlation coefficient $r$ lies between $-1$ and $1$ and measures linear correlation.`,
+    R`Test $H_0: \rho = 0$ against $H_1: \rho > 0$, $\rho < 0$ or $\rho \ne 0$ with the critical value for the sample size.`,
+    R`Conclude in context: "there is evidence of positive correlation between …".`
+  ], R`$r$ measures linear association only; a strong curved relationship can have $r$ near 0.`);
+  t('ma', 's2', 'ma-condprob', 'Conditional probability', 'Statistics Year 2 · Ch 2', 'P(A|B)', 'Set notation, conditional probability, Venn diagrams, the conditional probability formula, and tree diagrams.', [
+    R`$P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}$.`,
+    R`For independent events, $P(A \mid B) = P(A)$.`,
+    R`$P(A \cap B) = P(A \mid B)P(B)$: the multiplication along a tree's branches.`,
+    R`Read regions such as $P(A' \cap B)$ and $P(A \cup B')$ from a Venn diagram.`
+  ], R`$P(A \mid B)$ and $P(B \mid A)$ have different denominators.`);
+  t('ma', 's2', 'ma-normal', 'The normal distribution', 'Statistics Year 2 · Ch 3', 'N(μ,σ²)', 'The normal distribution, the standard normal $Z$, finding $\\mu$ and $\\sigma$, the normal approximation to the binomial, and hypothesis tests for the mean.', [
+    R`$X \sim N(\mu, \sigma^2)$ is symmetric about $\mu$: about 68% lies within $\sigma$, 95% within $2\sigma$, 99.7% within $3\sigma$.`,
+    R`Standardise: $Z = \dfrac{X - \mu}{\sigma}$, with $Z \sim N(0, 1)$.`,
+    R`To find $\mu$ or $\sigma$, use the inverse normal for each condition and solve.`,
+    R`$B(n, p) \approx N(np, np(1 - p))$ for large $n$ with $p$ near $\frac12$, with a continuity correction.`,
+    R`The sample mean $\bar X \sim N\left(\mu, \dfrac{\sigma^2}{n}\right)$: the basis of tests for a population mean.`
+  ], R`$N(\mu, \sigma^2)$ takes the variance: if $\sigma = 3$, write $N(\mu, 9)$.`);
+
+  t('ma', 'm2', 'ma-moments', 'Moments', 'Mechanics Year 2 · Ch 4', 'M', 'Moments, resultant moments, equilibrium, centres of mass, and tilting.', [
+    R`The moment of a force about a point is the force times the perpendicular distance from the point to its line of action.`,
+    R`In equilibrium the resultant force is zero and the resultant moment about every point is zero.`,
+    R`A uniform rod's weight acts at its midpoint.`,
+    R`On the point of tilting, the reaction at the other support is zero.`
+  ], R`Take moments about a point where an unknown force acts, to remove it from the equation.`);
+  t('ma', 'm2', 'ma-friction', 'Forces and friction', 'Mechanics Year 2 · Ch 5', 'μ', 'Resolving forces, inclined planes, and friction: $F \\le \\mu R$, limiting friction, and motion on rough planes.', [
+    R`On a plane inclined at $\alpha$, the weight has components $mg\sin\alpha$ down the slope and $mg\cos\alpha$ into it.`,
+    R`Friction $F \le \mu R$, with $F = \mu R$ when moving or on the point of moving (limiting).`,
+    R`Friction opposes the motion, or the tendency to move.`,
+    R`Resolve parallel and perpendicular to the plane, and find $R$ first.`
+  ], R`$R$ is not always $mg$: on a slope, or with a force pulling at an angle, find it by resolving.`);
+  t('ma', 'm2', 'ma-projectiles', 'Projectiles', 'Mechanics Year 2 · Ch 6', '⌒', 'Horizontal projection, horizontal and vertical components, projection at any angle, and the projectile formulae.', [
+    R`Horizontally the velocity is constant, $u\cos\alpha$; vertically the acceleration is $g$ downwards, starting from $u\sin\alpha$.`,
+    R`On level ground: time of flight $\dfrac{2u\sin\alpha}{g}$, greatest height $\dfrac{u^2\sin^2\alpha}{2g}$, range $\dfrac{u^2\sin 2\alpha}{g}$.`,
+    R`The path is a parabola: $y = x\tan\alpha - \dfrac{gx^2}{2u^2\cos^2\alpha}$.`,
+    R`At the top the vertical velocity is zero, so the speed there is $u\cos\alpha$.`
+  ], R`Time links the two directions; find it from the vertical motion first.`);
+  t('ma', 'm2', 'ma-appforces', 'Applications of forces', 'Mechanics Year 2 · Ch 7', '⊥', 'Static particles, modelling with statics, friction and static particles, static rigid bodies, dynamics on inclined planes, and connected particles.', [
+    R`In equilibrium, resolve in two perpendicular directions: each resultant is zero.`,
+    R`A ladder against a smooth wall: resolve horizontally and vertically, and take moments about the foot.`,
+    R`Limiting equilibrium: $F = \mu R$ and the body is about to move; decide which way friction acts.`,
+    R`Connected particles on rough planes: $F = ma$ for each particle, with friction opposing the motion.`
+  ], R`Friction at the foot of a ladder acts towards the wall, against the tendency to slip.`);
+  t('ma', 'm2', 'ma-furtherkin', 'Further kinematics', 'Mechanics Year 2 · Ch 8', 'ṙ', 'Vectors in kinematics, vector methods with projectiles, variable acceleration in one and two dimensions, and differentiating and integrating vectors.', [
+    R`Constant acceleration in vector form: $\mathbf v = \mathbf u + \mathbf at$ and $\mathbf r = \mathbf r_0 + \mathbf ut + \frac12\mathbf at^2$.`,
+    R`$\mathbf v = \dfrac{d\mathbf r}{dt}$ and $\mathbf a = \dfrac{d\mathbf v}{dt}$: differentiate each component.`,
+    R`Integrate component by component, with a constant vector from the initial conditions.`,
+    R`Speed is $|\mathbf v|$, and the direction of motion is the direction of $\mathbf v$.`
+  ], R`The constant of integration is a vector, not a number.`);
+
+  /* ===================== Further · Pearson Edexcel 9FM0 ===================== */
+  t('fm', 'cp1', 'fm-complex1', 'Complex numbers', 'Core Pure 1 · Ch 1', 'i', 'Imaginary and complex numbers, multiplying and dividing, complex conjugates, roots of quadratic equations, and solving cubic and quartic equations.', [
+    R`$i^2 = -1$; $z = a + bi$ has real part $a$ and imaginary part $b$.`,
+    R`Divide by multiplying top and bottom by the conjugate: $\dfrac{3 + i}{1 - 2i} = \dfrac{(3 + i)(1 + 2i)}{5} = \dfrac{1 + 7i}{5}$.`,
+    R`$zz^* = a^2 + b^2$, a real number.`,
+    R`Non-real roots of a polynomial with real coefficients come in conjugate pairs.`,
+    R`From a root $2 + i$: $(x - 2 - i)(x - 2 + i) = x^2 - 4x + 5$ is a factor.`
+  ], R`$\sqrt{-4} = 2i$; the rule $\sqrt a\sqrt b = \sqrt{ab}$ fails when $a$ and $b$ are both negative.`);
+  t('fm', 'cp1', 'fm-argand', 'Argand diagrams', 'Core Pure 1 · Ch 2', 'arg', 'Argand diagrams, modulus and argument, modulus–argument form, and loci and regions in the Argand diagram.', [
+    R`$|z| = \sqrt{a^2 + b^2}$; $\arg z$ is the angle from the positive real axis, with $-\pi < \arg z \le \pi$.`,
+    R`$z = r(\cos\theta + i\sin\theta)$; multiplying multiplies the moduli and adds the arguments.`,
+    R`$|z - z_1| = r$ is a circle centred at $z_1$; $|z - z_1| = |z - z_2|$ is the perpendicular bisector of $z_1z_2$.`,
+    R`$\arg(z - z_1) = \theta$ is a half-line from $z_1$, not including $z_1$.`
+  ], R`Find the argument from a sketch: $-1 - i$ has argument $-\frac{3\pi}{4}$, not $\frac\pi4$.`);
+  t('fm', 'cp1', 'fm-series', 'Series', 'Core Pure 1 · Ch 3', 'Σ', 'Sums of natural numbers, of squares and of cubes, and using them to sum other series.', [
+    R`$\displaystyle\sum_{r=1}^n r = \tfrac12n(n + 1)$, $\;\sum_{r=1}^n r^2 = \tfrac16n(n + 1)(2n + 1)$, $\;\sum_{r=1}^n r^3 = \tfrac14n^2(n + 1)^2$.`,
+    R`Split sums: $\sum(ar^2 + br) = a\sum r^2 + b\sum r$, and $\sum_{r=1}^n 1 = n$.`,
+    R`$\displaystyle\sum_{r=k}^n f(r) = \sum_{r=1}^n f(r) - \sum_{r=1}^{k-1} f(r)$.`,
+    R`Factorise the final expression fully.`
+  ], R`$\sum_{r=1}^n 5 = 5n$, not 5.`);
+  t('fm', 'cp1', 'fm-roots', 'Roots of polynomials', 'Core Pure 1 · Ch 4', 'αβγ', 'Roots of quadratic, cubic and quartic equations, expressions involving the roots, and equations with transformed roots.', [
+    R`$ax^2 + bx + c = 0$: $\;\alpha + \beta = -\dfrac ba$, $\;\alpha\beta = \dfrac ca$.`,
+    R`$ax^3 + bx^2 + cx + d = 0$: $\;\sum\alpha = -\frac ba$, $\;\sum\alpha\beta = \frac ca$, $\;\alpha\beta\gamma = -\frac da$.`,
+    R`$\alpha^2 + \beta^2 = (\alpha + \beta)^2 - 2\alpha\beta$.`,
+    R`For roots $2\alpha$, $2\beta$, …: substitute $x = \frac w2$ into the original equation.`
+  ], R`The signs alternate: for a quartic, $\alpha\beta\gamma\delta = +\frac ea$.`);
+  t('fm', 'cp1', 'fm-volumes', 'Volumes of revolution', 'Core Pure 1 · Ch 5', 'πy²', 'Volumes of revolution about the $x$-axis and the $y$-axis, and modelling with volumes of revolution.', [
+    R`About the $x$-axis: $V = \pi\displaystyle\int_a^b y^2\,dx$.`,
+    R`About the $y$-axis: $V = \pi\displaystyle\int_c^d x^2\,dy$.`,
+    R`Compound solids: add or subtract volumes (a cone is a rotated line).`,
+    R`Model objects such as vases and bowls by rotating a curve.`
+  ], R`Square $y$ before integrating: $\pi\int y^2\,dx$, not $\pi\left(\int y\,dx\right)^2$.`);
+  t('fm', 'cp1', 'fm-matrices', 'Matrices', 'Core Pure 1 · Ch 6', '[ ]', 'Matrix addition and multiplication, determinants, inverting $2 \\times 2$ and $3 \\times 3$ matrices, and solving systems of equations.', [
+    R`Multiply rows by columns; in general $AB \ne BA$.`,
+    R`$\det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc$, and the inverse is $\dfrac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$.`,
+    R`A singular matrix has determinant 0 and no inverse.`,
+    R`$(AB)^{-1} = B^{-1}A^{-1}$.`,
+    R`Three linear equations in three unknowns have a unique solution, none, or infinitely many: three planes meeting at a point, not at all, or in a line.`
+  ], R`$(AB)^{-1}$ reverses the order: $B^{-1}A^{-1}$.`);
+  t('fm', 'cp1', 'fm-lintrans', 'Linear transformations', 'Core Pure 1 · Ch 7', 'M', 'Linear transformations in two and three dimensions: reflections, rotations, enlargements and stretches, successive transformations, and invariant points and lines.', [
+    R`The columns of the matrix are the images of $\mathbf i$ and $\mathbf j$ (and $\mathbf k$).`,
+    R`Anticlockwise rotation by $\theta$: $\begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}$.`,
+    R`$\det M$ is the area scale factor; a negative determinant reverses orientation.`,
+    R`$MN$ means apply $N$ first, then $M$.`,
+    R`Invariant points satisfy $M\mathbf x = \mathbf x$; an invariant line maps onto itself.`
+  ], R`In $MN$, the transformation $N$ happens first.`);
+  t('fm', 'cp1', 'fm-proof', 'Proof by induction', 'Core Pure 1 · Ch 8', 'n+1', 'Proof by mathematical induction for sums of series, divisibility, and powers of matrices.', [
+    R`Basis: show the statement is true for $n = 1$.`,
+    R`Assumption: assume it is true for $n = k$.`,
+    R`Inductive step: show that it is then true for $n = k + 1$.`,
+    R`Conclusion: it is true for $n = 1$, and true for $k$ implies true for $k + 1$, so it is true for all $n \in \mathbb Z^+$.`,
+    R`Divisibility: show $f(k + 1) - m f(k)$ is a multiple of the divisor.`
+  ], R`The conclusion is part of the proof and earns marks; write it in full.`);
+  t('fm', 'cp1', 'fm-vectors', 'Vectors', 'Core Pure 1 · Ch 9', 'r=a+λb', 'Equations of lines and planes, the scalar product, angles between lines and planes, intersections, and perpendicular distances.', [
+    R`Line: $\mathbf r = \mathbf a + \lambda\mathbf b$. Plane: $\mathbf r \cdot \mathbf n = \mathbf a \cdot \mathbf n$.`,
+    R`$\mathbf a \cdot \mathbf b = |\mathbf a||\mathbf b|\cos\theta$; perpendicular vectors have $\mathbf a \cdot \mathbf b = 0$.`,
+    R`The angle between a line and a plane: $\sin\theta = \dfrac{|\mathbf b \cdot \mathbf n|}{|\mathbf b||\mathbf n|}$.`,
+    R`Skew lines are neither parallel nor meeting.`,
+    R`Perpendicular distances: from a point to a plane, from a point to a line, and between two lines.`
+  ], R`The angle between a line and a plane uses $\sin$ with the normal (it is $90^\circ$ minus the angle to the normal).`);
+
+  t('fm', 'cp2', 'fm-complex2', 'Complex numbers', 'Core Pure 2 · Ch 1', 'e^iθ', "Exponential form, multiplying and dividing, de Moivre's theorem, trigonometric identities, sums of series, and $n$th roots.", [
+    R`$e^{i\theta} = \cos\theta + i\sin\theta$, so $z = re^{i\theta}$.`,
+    R`de Moivre: $(\cos\theta + i\sin\theta)^n = \cos n\theta + i\sin n\theta$.`,
+    R`With $|z| = 1$: $\;z^n + z^{-n} = 2\cos n\theta$ and $z^n - z^{-n} = 2i\sin n\theta$.`,
+    R`The $n$th roots of unity $e^{2k\pi i/n}$ are the vertices of a regular $n$-gon, and they sum to 0.`,
+    R`For $z^n = w$, find one root, then add $\frac{2\pi}{n}$ to its argument each time.`
+  ], R`There are $n$ distinct $n$th roots; do not stop at the first.`);
+  t('fm', 'cp2', 'fm-maclaurin', 'Series', 'Core Pure 2 · Ch 2', 'f⁽ⁿ⁾(0)', 'The method of differences, higher derivatives, Maclaurin series, and series expansions of compound functions.', [
+    R`Method of differences: write the term as $f(r) - f(r + 1)$; nearly everything cancels in the sum.`,
+    R`Maclaurin: $f(x) = f(0) + f'(0)x + \dfrac{f''(0)}{2!}x^2 + \cdots + \dfrac{f^{(r)}(0)}{r!}x^r + \cdots$.`,
+    R`$e^x = 1 + x + \frac{x^2}{2!} + \cdots$, $\;\ln(1 + x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \cdots$, $\;\sin x = x - \frac{x^3}{3!} + \cdots$, $\;\cos x = 1 - \frac{x^2}{2!} + \cdots$.`,
+    R`For compound functions, substitute into a known series or multiply series together.`
+  ], R`$\ln(1 + x)$ is valid only for $-1 < x \le 1$.`);
+  t('fm', 'cp2', 'fm-calc', 'Methods in calculus', 'Core Pure 2 · Ch 3', '∫₀^∞', 'Improper integrals, the mean value of a function, differentiating and integrating with inverse trigonometric functions, and partial fractions.', [
+    R`Improper integral: replace the awkward limit by $t$, integrate, and let $t \to \infty$ (or towards the asymptote).`,
+    R`The mean value of $f$ on $[a, b]$ is $\dfrac{1}{b - a}\displaystyle\int_a^b f(x)\,dx$.`,
+    R`$\dfrac{d}{dx}\arcsin x = \dfrac{1}{\sqrt{1 - x^2}}$ and $\dfrac{d}{dx}\arctan x = \dfrac{1}{1 + x^2}$.`,
+    R`$\displaystyle\int\frac{1}{a^2 + x^2}\,dx = \frac1a\arctan\frac xa + c$ and $\displaystyle\int\frac{1}{\sqrt{a^2 - x^2}}\,dx = \arcsin\frac xa + c$.`,
+    R`Partial fractions with a quadratic factor can give arctan terms.`
+  ], R`An improper integral may diverge; show the limit rather than substituting $\infty$.`);
+  t('fm', 'cp2', 'fm-volumes2', 'Volumes of revolution', 'Core Pure 2 · Ch 4', 'π∫y²', 'Volumes of revolution with exponential, trigonometric and hyperbolic functions, parametric curves, and modelling.', [
+    R`$V = \pi\displaystyle\int y^2\,dx$ with harder integrands: $\pi\int\sin^2x\,dx = \frac\pi2\int(1 - \cos 2x)\,dx$.`,
+    R`Parametric, about the $x$-axis: $V = \pi\displaystyle\int y^2\frac{dx}{dt}\,dt$, with limits in $t$.`,
+    R`Parametric, about the $y$-axis: $V = \pi\displaystyle\int x^2\frac{dy}{dt}\,dt$.`,
+    R`For regions between curves, subtract the inner volume from the outer one.`
+  ], R`In the parametric formula, change the limits to values of $t$.`);
+  t('fm', 'cp2', 'fm-polar', 'Polar coordinates', 'Core Pure 2 · Ch 5', 'r(θ)', 'Polar coordinates and equations, sketching curves, the area enclosed by a polar curve, and tangents parallel and perpendicular to the initial line.', [
+    R`$x = r\cos\theta$, $\;y = r\sin\theta$, $\;r^2 = x^2 + y^2$.`,
+    R`Sketch $r = a(1 + \cos\theta)$, a cardioid, by tabulating $r$ at key values of $\theta$.`,
+    R`Area $= \dfrac12\displaystyle\int_\alpha^\beta r^2\,d\theta$.`,
+    R`Tangent parallel to the initial line where $\dfrac{d}{d\theta}(r\sin\theta) = 0$; perpendicular where $\dfrac{d}{d\theta}(r\cos\theta) = 0$.`
+  ], R`Square $r$ before integrating, and take care where $r$ would be negative.`);
+  t('fm', 'cp2', 'fm-hyper', 'Hyperbolic functions', 'Core Pure 2 · Ch 6', 'cosh', 'Definitions, inverse hyperbolic functions, identities, solving equations, and differentiating and integrating hyperbolic functions.', [
+    R`$\sinh x = \dfrac{e^x - e^{-x}}{2}$, $\;\cosh x = \dfrac{e^x + e^{-x}}{2}$, $\;\tanh x = \dfrac{\sinh x}{\cosh x}$.`,
+    R`$\cosh^2x - \sinh^2x \equiv 1$.`,
+    R`$\operatorname{arsinh}x = \ln\left(x + \sqrt{x^2 + 1}\right)$ and $\operatorname{arcosh}x = \ln\left(x + \sqrt{x^2 - 1}\right)$ for $x \ge 1$.`,
+    R`$\dfrac{d}{dx}\sinh x = \cosh x$ and $\dfrac{d}{dx}\cosh x = \sinh x$.`,
+    R`$\displaystyle\int\frac{1}{\sqrt{x^2 + a^2}}\,dx = \operatorname{arsinh}\frac xa + c$.`
+  ], R`$\cosh^2x - \sinh^2x = 1$ has a minus sign where the trigonometric identity has a plus.`);
+  t('fm', 'cp2', 'fm-de', 'Methods in differential equations', 'Core Pure 2 · Ch 7', 'y″', 'First-order equations with an integrating factor, and second-order homogeneous and non-homogeneous equations with constant coefficients.', [
+    R`$\dfrac{dy}{dx} + P(x)y = Q(x)$: multiply by $e^{\int P\,dx}$, and the left side becomes $\dfrac{d}{dx}\left(ye^{\int P\,dx}\right)$.`,
+    R`For $ay'' + by' + cy = 0$, solve the auxiliary equation $am^2 + bm + c = 0$.`,
+    R`Distinct real roots: $Ae^{m_1x} + Be^{m_2x}$. Repeated: $(A + Bx)e^{mx}$. Complex $p \pm qi$: $e^{px}(A\cos qx + B\sin qx)$.`,
+    R`Non-homogeneous: general solution $=$ complementary function $+$ particular integral.`,
+    R`Use the boundary conditions to find $A$ and $B$.`
+  ], R`If the trial particular integral is already in the complementary function, multiply it by $x$.`);
+  t('fm', 'cp2', 'fm-demodel', 'Modelling with differential equations', 'Core Pure 2 · Ch 8', 'ẍ', 'Modelling with first-order equations, simple harmonic motion, damped and forced oscillations, and coupled first-order systems.', [
+    R`Simple harmonic motion: $\ddot x = -\omega^2x$, so $x = A\cos\omega t + B\sin\omega t$ with period $\dfrac{2\pi}{\omega}$.`,
+    R`Damping, $\ddot x + k\dot x + \omega^2x = 0$: heavy if $k^2 > 4\omega^2$, critical if equal, light (decaying oscillations) if less.`,
+    R`Forced oscillations: the particular integral gives the long-term motion.`,
+    R`Coupled systems $\dot x = ax + by$, $\dot y = cx + dy$: differentiate one equation and substitute to get a second-order equation.`
+  ], R`Decide the type of damping from the discriminant of the auxiliary equation.`);
+
+  t('fm', 'fp1', 'fp1-vectors', 'Vectors', 'Further Pure 1 · Ch 1', '×', 'The vector product and its geometric meaning, the scalar triple product, and lines in the form $(\\mathbf r - \\mathbf a) \\times \\mathbf b = \\mathbf 0$.', [
+    R`$\mathbf a \times \mathbf b = |\mathbf a||\mathbf b|\sin\theta\,\hat{\mathbf n}$ is perpendicular to both; $\mathbf b \times \mathbf a = -\mathbf a \times \mathbf b$.`,
+    R`$\mathbf a \times \mathbf b = (a_2b_3 - a_3b_2,\ a_3b_1 - a_1b_3,\ a_1b_2 - a_2b_1)$.`,
+    R`Area of a triangle $= \frac12|\mathbf a \times \mathbf b|$; of a parallelogram $= |\mathbf a \times \mathbf b|$.`,
+    R`Volume of a parallelepiped $= |\mathbf a \cdot (\mathbf b \times \mathbf c)|$; of a tetrahedron $= \frac16|\mathbf a \cdot (\mathbf b \times \mathbf c)|$.`
+  ], R`The vector product is not commutative: swapping the order changes the sign.`);
+  t('fm', 'fp1', 'fp1-conics1', 'Conic sections 1', 'Further Pure 1 · Ch 2', 'y²=4ax', 'Parametric equations, the parabola, the rectangular hyperbola, and tangents and normals to them.', [
+    R`Parabola $y^2 = 4ax$: parameters $(at^2, 2at)$, focus $(a, 0)$, directrix $x = -a$.`,
+    R`Every point on a parabola is equally far from the focus and the directrix.`,
+    R`Rectangular hyperbola $xy = c^2$: parameters $\left(ct, \frac ct\right)$.`,
+    R`Find tangents and normals by differentiating, implicitly or parametrically.`
+  ], R`The directrix of $y^2 = 4ax$ is $x = -a$, not $x = a$.`);
+  t('fm', 'fp1', 'fp1-conics2', 'Conic sections 2', 'Further Pure 1 · Ch 3', 'e', 'Ellipses and hyperbolas, eccentricity, foci and directrices, and tangents and normals.', [
+    R`Ellipse $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1$: parameters $(a\cos\theta, b\sin\theta)$; $b^2 = a^2(1 - e^2)$ with $e < 1$.`,
+    R`Hyperbola $\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = 1$: parameters $(a\cosh t, b\sinh t)$; $b^2 = a^2(e^2 - 1)$ with $e > 1$.`,
+    R`Foci at $(\pm ae, 0)$ and directrices $x = \pm\frac ae$.`,
+    R`Focus–directrix property: the distance to the focus is $e$ times the distance to the directrix.`
+  ], R`The formulae for $b^2$ differ by a sign between the ellipse and the hyperbola.`);
+  t('fm', 'fp1', 'fp1-ineq', 'Inequalities', 'Further Pure 1 · Ch 4', '≷', 'Algebraic and graphical methods for inequalities, including rational functions and the modulus.', [
+    R`Never multiply by an expression whose sign you do not know; multiply by its square instead.`,
+    R`Or bring everything to one side over a common denominator and use a sign table.`,
+    R`The critical values are where the numerator or the denominator is zero.`,
+    R`For modulus inequalities, sketch both sides, find where they cross, and read off the region.`
+  ], R`A value that makes the denominator zero is never part of the solution.`);
+  t('fm', 'fp1', 'fp1-tform', 'The t-formulae', 'Further Pure 1 · Ch 5', 't', 'The $t$-formulae with $t = \\tan\\frac\\theta2$, proving identities and solving equations with them, and modelling.', [
+    R`$\sin\theta = \dfrac{2t}{1 + t^2}$, $\;\cos\theta = \dfrac{1 - t^2}{1 + t^2}$, $\;\tan\theta = \dfrac{2t}{1 - t^2}$, where $t = \tan\frac\theta2$.`,
+    R`Substituting turns $a\cos\theta + b\sin\theta = c$ into a quadratic in $t$.`,
+    R`Check $\theta = \pi$ (and odd multiples) separately, where $t$ is undefined.`,
+    R`The same substitution helps with some integrals.`
+  ], R`Solutions at $\theta = \pi$ are lost by the substitution; test them directly.`);
+  t('fm', 'fp1', 'fp1-taylor', 'Taylor series', 'Further Pure 1 · Ch 6', 'f(a+x)', 'Taylor series about $x = a$, finding limits with series, and series solutions of differential equations.', [
+    R`$f(x) = f(a) + f'(a)(x - a) + \dfrac{f''(a)}{2!}(x - a)^2 + \cdots$.`,
+    R`Use it to approximate near $x = a$ when a Maclaurin series about 0 is no use, such as $\ln x$ near $x = 1$.`,
+    R`Limits: expand the top and the bottom, cancel, then let $x \to a$.`,
+    R`Series solutions: differentiate the equation repeatedly to find $y''(a)$, $y'''(a)$, …`
+  ], R`Expand in powers of $(x - a)$, not of $x$.`);
+  t('fm', 'fp1', 'fp1-calc', 'Methods in calculus', 'Further Pure 1 · Ch 7', "L'H", "Leibniz's theorem, L'Hôpital's rule, and the Weierstrass substitution.", [
+    R`Leibniz: $\dfrac{d^n}{dx^n}(uv) = \displaystyle\sum_{r=0}^n\binom nr u^{(n-r)}v^{(r)}$.`,
+    R`L'Hôpital: if $\frac{f(a)}{g(a)} = \frac00$, then $\lim\dfrac{f(x)}{g(x)} = \lim\dfrac{f'(x)}{g'(x)}$, when that limit exists.`,
+    R`Weierstrass substitution: $t = \tan\frac x2$ and $dx = \dfrac{2}{1 + t^2}\,dt$.`
+  ], R`L'Hôpital needs an indeterminate form, $\frac00$ or $\frac\infty\infty$; check before applying it.`);
+  t('fm', 'fp1', 'fp1-numeric', 'Numerical methods', 'Further Pure 1 · Ch 8', 'h', "Euler's method for first- and second-order differential equations, the midpoint method, and Simpson's rule.", [
+    R`Euler: $y_{r+1} \approx y_r + h\left(\dfrac{dy}{dx}\right)_r$.`,
+    R`Midpoint method: $y_{r+1} \approx y_{r-1} + 2h\left(\dfrac{dy}{dx}\right)_r$.`,
+    R`Second order: $\left(\dfrac{d^2y}{dx^2}\right)_0 \approx \dfrac{y_1 - 2y_0 + y_{-1}}{h^2}$.`,
+    R`Simpson's rule: $\displaystyle\int_a^b y\,dx \approx \frac h3\left[y_0 + 4(y_1 + y_3 + \cdots) + 2(y_2 + y_4 + \cdots) + y_n\right]$, with $n$ even.`
+  ], R`Simpson's rule needs an even number of strips.`);
+  t('fm', 'fp1', 'fp1-reducible', 'Reducible differential equations', 'Further Pure 1 · Ch 9', 'y=vx', 'Using a given substitution to reduce first- and second-order differential equations to standard forms.', [
+    R`$y = vx$ gives $\dfrac{dy}{dx} = v + x\dfrac{dv}{dx}$, turning homogeneous equations into separable ones.`,
+    R`$z = y^{1-n}$ turns $\dfrac{dy}{dx} + Py = Qy^n$ into a linear equation.`,
+    R`$x = e^u$ turns $ax^2\dfrac{d^2y}{dx^2} + bx\dfrac{dy}{dx} + cy = f(x)$ into one with constant coefficients.`,
+    R`Substitute back to give the answer in the original variables.`
+  ], R`Differentiate the substitution with the product rule: $\frac{d}{dx}(vx) = v + x\frac{dv}{dx}$.`);
+
+  t('fm', 'fp2', 'fp2-number', 'Number theory', 'Further Pure 2 · Ch 1', 'mod', "Divisibility, the Euclidean algorithm and Bézout's identity, modular arithmetic, Fermat's little theorem, divisibility tests, and counting.", [
+    R`Euclidean algorithm: $\gcd(a, b) = \gcd(b, a \bmod b)$.`,
+    R`Bézout: there are integers $x$, $y$ with $ax + by = \gcd(a, b)$.`,
+    R`$a \equiv b \pmod n$ means $n \mid (a - b)$; congruences can be added and multiplied.`,
+    R`Fermat: if $p$ is prime and $p \nmid a$, then $a^{p-1} \equiv 1 \pmod p$.`,
+    R`Counting: $n!$ arrangements, $\binom nr$ selections, with restrictions handled case by case.`
+  ], R`Divide a congruence by $k$ only when $\gcd(k, n) = 1$.`);
+  t('fm', 'fp2', 'fp2-groups', 'Groups', 'Further Pure 2 · Ch 2', 'G', "The group axioms, Cayley tables, the order of an element, subgroups, Lagrange's theorem, and isomorphism.", [
+    R`A group has closure, associativity, an identity, and an inverse for every element.`,
+    R`The order of $g$ is the least $n$ with $g^n = e$.`,
+    R`Lagrange: the order of a subgroup divides the order of the group.`,
+    R`A cyclic group is generated by a single element.`,
+    R`Isomorphic groups have the same structure: a bijection that preserves the operation.`
+  ], R`Check every axiom; matrices under multiplication may include singular ones with no inverse.`);
+  t('fm', 'fp2', 'fp2-complex', 'Complex numbers', 'Further Pure 2 · Ch 3', 'w=f(z)', 'Loci and regions in the Argand diagram, and transformations of the complex plane.', [
+    R`$\arg\left(\dfrac{z - a}{z - b}\right) = \theta$ is an arc of a circle through $a$ and $b$ (end points excluded).`,
+    R`$|z - a| = k|z - b|$ with $k \ne 1$ is a circle.`,
+    R`For $w = f(z)$, write $z$ in terms of $w$ and substitute into the locus of $z$.`,
+    R`$w = \frac1z$ maps circles and lines to circles and lines.`
+  ], R`An argument locus is an arc, not the whole circle.`);
+  t('fm', 'fp2', 'fp2-recur', 'Recurrence relations', 'Further Pure 2 · Ch 4', 'uₙ₊₂', 'Forming and solving first- and second-order linear recurrence relations, and proving closed forms by induction.', [
+    R`$u_{n+1} = au_n + b$: the general solution is $Aa^n$ plus a particular solution.`,
+    R`$u_{n+2} + pu_{n+1} + qu_n = 0$: auxiliary equation $m^2 + pm + q = 0$; roots $\alpha$, $\beta$ give $A\alpha^n + B\beta^n$, a repeated root $(A + Bn)\alpha^n$.`,
+    R`Non-homogeneous: add a particular solution of the same form as the right-hand side.`,
+    R`Fibonacci: $F_n = \dfrac{\phi^n - \psi^n}{\sqrt 5}$.`
+  ], R`If the trial particular solution solves the homogeneous equation, multiply it by $n$.`);
+  t('fm', 'fp2', 'fp2-matrix', 'Matrix algebra', 'Further Pure 2 · Ch 5', 'λ', 'Eigenvalues and eigenvectors, reducing matrices to diagonal form, and the Cayley–Hamilton theorem.', [
+    R`$M\mathbf v = \lambda\mathbf v$: solve $\det(M - \lambda I) = 0$ for $\lambda$, then find each $\mathbf v$.`,
+    R`$M = PDP^{-1}$ with the eigenvectors as the columns of $P$, so $M^n = PD^nP^{-1}$.`,
+    R`A symmetric matrix has orthogonal eigenvectors; normalise them and $P^{-1} = P^{\mathrm T}$.`,
+    R`Cayley–Hamilton: a matrix satisfies its own characteristic equation; use it for $M^{-1}$ and for powers.`
+  ], R`The order of eigenvalues in $D$ must match the order of eigenvectors in $P$.`);
+  t('fm', 'fp2', 'fp2-integ', 'Integration techniques', 'Further Pure 2 · Ch 6', 'Iₙ', 'Reduction formulae, arc length, and the area of a surface of revolution.', [
+    R`Reduction formulae: integrate by parts to relate $I_n$ to $I_{n-1}$ or $I_{n-2}$.`,
+    R`Arc length $s = \displaystyle\int\sqrt{1 + \left(\frac{dy}{dx}\right)^2}\,dx = \int\sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2}\,dt$.`,
+    R`Surface area about the $x$-axis: $S = 2\pi\displaystyle\int y\,ds$.`,
+    R`Hyperbolic substitutions often tidy the square roots.`
+  ], R`In the surface area formula, $ds$ carries the square root; it is not just $dx$.`);
+
+  t('fm', 'fs1', 'fs1-drv', 'Discrete random variables', 'Further Statistics 1 · Ch 1', 'E(X)', 'Expected values, variance, the expected value of a function of $X$, and the mean and variance of the binomial distribution.', [
+    R`$E(X) = \sum xP(X = x)$ and $E(g(X)) = \sum g(x)P(X = x)$.`,
+    R`$\operatorname{Var}(X) = E(X^2) - [E(X)]^2$.`,
+    R`$E(aX + b) = aE(X) + b$ and $\operatorname{Var}(aX + b) = a^2\operatorname{Var}(X)$.`,
+    R`$B(n, p)$ has mean $np$ and variance $np(1 - p)$.`
+  ], R`$\operatorname{Var}(aX + b) = a^2\operatorname{Var}(X)$: the $b$ disappears and $a$ is squared.`);
+  t('fm', 'fs1', 'fs1-poisson', 'Poisson distributions', 'Further Statistics 1 · Ch 2', 'Po(λ)', 'The Poisson distribution, modelling with it, adding Poisson variables, and approximating the binomial.', [
+    R`$X \sim \text{Po}(\lambda)$: $P(X = x) = \dfrac{e^{-\lambda}\lambda^x}{x!}$, with mean and variance both $\lambda$.`,
+    R`Events occur singly, independently and at a constant average rate.`,
+    R`Rates scale: 3 per hour means $\text{Po}(6)$ for 2 hours.`,
+    R`Independent $X \sim \text{Po}(\lambda)$ and $Y \sim \text{Po}(\mu)$ give $X + Y \sim \text{Po}(\lambda + \mu)$.`,
+    R`$B(n, p) \approx \text{Po}(np)$ when $n$ is large and $p$ is small.`
+  ], R`Scale $\lambda$ to the interval in the question before calculating.`);
+  t('fm', 'fs1', 'fs1-geom', 'Geometric and negative binomial distributions', 'Further Statistics 1 · Ch 3', 'Geo(p)', 'The geometric and negative binomial distributions, and their means and variances.', [
+    R`$X \sim \text{Geo}(p)$, the trial of the first success: $P(X = x) = (1 - p)^{x-1}p$, $\;E(X) = \frac1p$, $\;\operatorname{Var}(X) = \dfrac{1 - p}{p^2}$.`,
+    R`$P(X > x) = (1 - p)^x$.`,
+    R`Negative binomial, the trial of the $r$th success: $P(X = x) = \binom{x - 1}{r - 1}p^r(1 - p)^{x-r}$, $\;E(X) = \frac rp$, $\;\operatorname{Var}(X) = \dfrac{r(1 - p)}{p^2}$.`
+  ], R`The last trial must be a success, which is why the coefficient is $\binom{x - 1}{r - 1}$.`);
+  t('fm', 'fs1', 'fs1-hyp', 'Hypothesis testing', 'Further Statistics 1 · Ch 4', 'H₀', 'Tests for the mean of a Poisson distribution and for the parameter of a geometric distribution, critical regions, and actual significance levels.', [
+    R`$H_0: \lambda = \lambda_0$ against $H_1: \lambda > \lambda_0$ (or $<$, $\ne$), with $X \sim \text{Po}(\lambda_0)$ under $H_0$.`,
+    R`The critical region is the most extreme values whose total probability is at most the significance level.`,
+    R`The actual significance level is $P(X \text{ in the critical region})$ under $H_0$.`,
+    R`Geometric: a success after few trials suggests $p$ is larger.`
+  ], R`For a discrete distribution the actual significance level is usually below the nominal one.`);
+  t('fm', 'fs1', 'fs1-clt', 'Central limit theorem', 'Further Statistics 1 · Ch 5', 'X̄', 'The central limit theorem, and using it to approximate the distribution of a sample mean.', [
+    R`For a large sample from any distribution with mean $\mu$ and variance $\sigma^2$: $\bar X \approx N\left(\mu, \dfrac{\sigma^2}{n}\right)$.`,
+    R`For a Poisson mean: $\bar X \approx N\left(\lambda, \frac\lambda n\right)$.`,
+    R`The approximation improves as $n$ grows.`
+  ], R`$\operatorname{Var}(\bar X) = \frac{\sigma^2}{n}$, so its standard deviation is $\frac{\sigma}{\sqrt n}$.`);
+  t('fm', 'fs1', 'fs1-chi', 'Chi-squared tests', 'Further Statistics 1 · Ch 6', 'χ²', 'Goodness of fit, degrees of freedom, testing distributions, and contingency tables.', [
+    R`$X^2 = \displaystyle\sum\frac{(O - E)^2}{E}$, compared with a $\chi^2_\nu$ critical value.`,
+    R`Combine classes so that every expected frequency is at least 5.`,
+    R`Degrees of freedom $=$ number of classes $- 1 -$ number of parameters estimated.`,
+    R`$r \times c$ contingency table: $E = \dfrac{\text{row total} \times \text{column total}}{\text{grand total}}$ and $\nu = (r - 1)(c - 1)$.`
+  ], R`Combine classes before counting the degrees of freedom.`);
+  t('fm', 'fs1', 'fs1-pgf', 'Probability generating functions', 'Further Statistics 1 · Ch 7', 'G(t)', 'Probability generating functions, those of the standard distributions, the mean and variance from them, and sums of independent variables.', [
+    R`$G_X(t) = E(t^X) = \sum P(X = x)t^x$, and $G_X(1) = 1$.`,
+    R`$E(X) = G'(1)$ and $\operatorname{Var}(X) = G''(1) + G'(1) - [G'(1)]^2$.`,
+    R`$\text{Po}(\lambda)$: $e^{\lambda(t - 1)}$. $\;B(n, p)$: $(1 - p + pt)^n$. $\;\text{Geo}(p)$: $\dfrac{pt}{1 - (1 - p)t}$.`,
+    R`For independent $X$ and $Y$: $G_{X+Y}(t) = G_X(t)G_Y(t)$.`
+  ], R`The variance formula has $+G'(1)$; forgetting it is the usual slip.`);
+  t('fm', 'fs1', 'fs1-quality', 'Quality of tests', 'Further Statistics 1 · Ch 8', 'β', 'Type I and Type II errors, the size of a test, and the power function.', [
+    R`Type I error: rejecting $H_0$ when it is true; its probability is the size of the test.`,
+    R`Type II error: accepting $H_0$ when it is false.`,
+    R`Power $= 1 - P(\text{Type II error}) = P(\text{reject } H_0 \text{ when } H_1 \text{ is true})$.`,
+    R`Power depends on the true value of the parameter; the power function shows how.`
+  ], R`$P(\text{Type II error})$ uses the true, alternative, value of the parameter.`);
+
+  t('fm', 'fs2', 'fs2-regress', 'Linear regression', 'Further Statistics 2 · Ch 1', 'ŷ', 'Least squares regression, residuals, and the residual sum of squares.', [
+    R`$y = a + bx$ with $b = \dfrac{S_{xy}}{S_{xx}}$ and $a = \bar y - b\bar x$.`,
+    R`$S_{xy} = \sum xy - \dfrac{\sum x\sum y}{n}$.`,
+    R`Residual $=$ observed $y$ $-$ predicted $y$; a residual plot shows whether a linear model is suitable.`,
+    R`$\text{RSS} = S_{yy} - \dfrac{\left(S_{xy}\right)^2}{S_{xx}}$.`
+  ], R`The regression line passes through $(\bar x, \bar y)$; use that to check your line.`);
+  t('fm', 'fs2', 'fs2-corr', 'Correlation', 'Further Statistics 2 · Ch 2', 'rₛ', "The product moment correlation coefficient, Spearman's rank correlation coefficient, and hypothesis tests for zero correlation.", [
+    R`$r = \dfrac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}$.`,
+    R`Spearman: rank both variables, then $r_s = 1 - \dfrac{6\sum d^2}{n(n^2 - 1)}$.`,
+    R`Use the PMCC for bivariate normal data, and Spearman for ranks or a non-linear relationship that is monotonic.`,
+    R`Test with the critical value for the sample size and significance level.`
+  ], R`Tied ranks take the mean of the ranks they share.`);
+  t('fm', 'fs2', 'fs2-cont', 'Continuous distributions', 'Further Statistics 2 · Ch 3', 'f(x)', 'Probability density functions, cumulative distribution functions, the mean, variance, median, mode and percentiles, and the continuous uniform distribution.', [
+    R`$\displaystyle\int f(x)\,dx = 1$ over the whole range, and $P(a < X < b) = \int_a^b f(x)\,dx$.`,
+    R`$F(x) = \displaystyle\int_{-\infty}^x f(t)\,dt$; the median $m$ has $F(m) = 0.5$.`,
+    R`$E(X) = \displaystyle\int xf(x)\,dx$ and $\operatorname{Var}(X) = \int x^2f(x)\,dx - \mu^2$.`,
+    R`The mode is where $f$ is greatest.`,
+    R`Uniform on $[a, b]$: mean $\frac{a + b}{2}$, variance $\frac{(b - a)^2}{12}$.`
+  ], R`For a continuous variable $P(X = a) = 0$, so $<$ and $\le$ give the same probability.`);
+  t('fm', 'fs2', 'fs2-combo', 'Combinations of random variables', 'Further Statistics 2 · Ch 4', 'aX±bY', 'Sums and differences of independent normal variables, and linear combinations of them.', [
+    R`$E(aX \pm bY) = aE(X) \pm bE(Y)$.`,
+    R`For independent variables, $\operatorname{Var}(aX \pm bY) = a^2\operatorname{Var}(X) + b^2\operatorname{Var}(Y)$: the variances always add.`,
+    R`A linear combination of independent normal variables is normal.`,
+    R`$X_1 + X_2 + X_3$ (three separate observations) is not $3X$: their variances are $3\sigma^2$ and $9\sigma^2$.`
+  ], R`Variances add even for a difference.`);
+  t('fm', 'fs2', 'fs2-est', 'Estimation, confidence intervals and tests', 'Further Statistics 2 · Ch 5', 'CI', 'Estimators, bias and standard error, confidence intervals for a mean, and tests for the difference between two means, using a normal distribution.', [
+    R`An unbiased estimator has expectation equal to the parameter; $S^2 = \dfrac{1}{n - 1}\sum(x - \bar x)^2$ is unbiased for $\sigma^2$.`,
+    R`The standard error of $\bar X$ is $\dfrac{\sigma}{\sqrt n}$.`,
+    R`A 95% confidence interval for $\mu$: $\bar x \pm 1.96\dfrac{\sigma}{\sqrt n}$.`,
+    R`$\bar X - \bar Y \sim N\left(\mu_x - \mu_y, \dfrac{\sigma_x^2}{n_x} + \dfrac{\sigma_y^2}{n_y}\right)$.`
+  ], R`Once calculated, a 95% interval either contains $\mu$ or not; it is 95% of such intervals that do.`);
+  t('fm', 'fs2', 'fs2-hyp', 'Further hypothesis tests', 'Further Statistics 2 · Ch 6', 'σ²', 'Confidence intervals and hypothesis tests for a variance, and tests for the ratio of two variances.', [
+    R`For a normal population, $\dfrac{(n - 1)S^2}{\sigma^2} \sim \chi^2_{n-1}$.`,
+    R`A confidence interval for $\sigma^2$ is $\left(\dfrac{(n - 1)s^2}{\chi^2_{\text{upper}}}, \dfrac{(n - 1)s^2}{\chi^2_{\text{lower}}}\right)$.`,
+    R`Under $H_0: \sigma_1^2 = \sigma_2^2$, $\;\dfrac{S_1^2}{S_2^2} \sim F_{n_1 - 1, n_2 - 1}$; put the larger variance on top.`
+  ], R`The interval for $\sigma^2$ is not symmetric about $s^2$.`);
+  t('fm', 'fs2', 'fs2-t', 'Confidence intervals and tests using the t-distribution', 'Further Statistics 2 · Ch 7', 't', 'The $t$-distribution, intervals and tests for a mean with unknown variance, paired tests, and the difference between two means.', [
+    R`With $\sigma$ unknown and a normal population: $T = \dfrac{\bar X - \mu}{S/\sqrt n} \sim t_{n-1}$.`,
+    R`Confidence interval: $\bar x \pm t_{n-1}\dfrac{s}{\sqrt n}$.`,
+    R`Paired $t$-test: work with the differences and test $H_0: \mu_d = 0$.`,
+    R`Two samples with a common variance: $s_p^2 = \dfrac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2}$.`
+  ], R`With $\sigma$ estimated from a small sample, use $t$ with $n - 1$ degrees of freedom, not the normal.`);
+
+  t('fm', 'fm1', 'fm1-momentum', 'Momentum and impulse', 'Further Mechanics 1 · Ch 1', 'mv', 'Momentum in one and two dimensions, impulse, the impulse–momentum principle, and conservation of momentum.', [
+    R`Momentum $= m\mathbf v$; impulse $\mathbf I = m\mathbf v - m\mathbf u$, which is $\mathbf Ft$ for a constant force.`,
+    R`In a collision, the total momentum before equals the total momentum after.`,
+    R`In two dimensions, work with vectors.`,
+    R`Impulse is measured in N s and momentum in kg m s$^{-1}$.`
+  ], R`Keep one positive direction; a velocity the other way is negative.`);
+  t('fm', 'fm1', 'fm1-work', 'Work, energy and power', 'Further Mechanics 1 · Ch 2', 'W', 'Work done, kinetic and potential energy, the work–energy principle, and power.', [
+    R`Work done by a constant force $=$ force $\times$ distance moved in its direction.`,
+    R`Kinetic energy $\frac12mv^2$; gravitational potential energy $mgh$.`,
+    R`Work–energy principle: the work done by non-conservative forces equals the change in mechanical energy.`,
+    R`Power $= Fv$; at maximum speed the driving force equals the resistance.`
+  ], R`Work against friction is $\mu R \times d$, with $R$ found by resolving, not always $mg$.`);
+  t('fm', 'fm1', 'fm1-elastic', 'Elastic strings and springs', 'Further Mechanics 1 · Ch 3', 'λ', "Hooke's law, problems in equilibrium and in motion, and elastic potential energy.", [
+    R`Hooke's law: $T = \dfrac{\lambda x}{l}$, with modulus of elasticity $\lambda$ and natural length $l$.`,
+    R`Elastic potential energy $= \dfrac{\lambda x^2}{2l}$.`,
+    R`A spring can be compressed (a thrust); a string can only be stretched.`,
+    R`Include elastic potential energy in energy equations.`
+  ], R`$x$ is the extension, not the stretched length.`);
+  t('fm', 'fm1', 'fm1-coll1', 'Elastic collisions in one dimension', 'Further Mechanics 1 · Ch 4', 'e', "Direct impact, Newton's law of restitution, loss of kinetic energy, and successive impacts.", [
+    R`Restitution: speed of separation $= e \times$ speed of approach, with $0 \le e \le 1$.`,
+    R`Combine it with conservation of momentum to find the velocities after impact.`,
+    R`Against a fixed wall, the rebound speed is $e$ times the approach speed.`,
+    R`Kinetic energy is lost unless $e = 1$.`,
+    R`For successive impacts, check whether a further collision happens.`
+  ], R`Use velocities with signs; separation and approach are relative speeds.`);
+  t('fm', 'fm1', 'fm1-coll2', 'Elastic collisions in two dimensions', 'Further Mechanics 1 · Ch 5', '∠', 'Oblique impact with a smooth plane, oblique impact of smooth spheres, and loss of kinetic energy.', [
+    R`At a smooth wall, the velocity component parallel to the wall is unchanged.`,
+    R`The perpendicular component reverses and is multiplied by $e$.`,
+    R`Spheres: momentum and restitution along the line of centres; the perpendicular components are unchanged.`,
+    R`Find the deflection from the new components.`
+  ], R`Restitution applies only along the line of centres (or perpendicular to the wall).`);
+
+  t('fm', 'fm2', 'fm2-circular', 'Circular motion', 'Further Mechanics 2 · Ch 1', 'ω', 'Angular speed, acceleration towards the centre, horizontal circles including conical pendulums and banked tracks, and vertical circles.', [
+    R`$v = r\omega$; the acceleration towards the centre is $r\omega^2 = \dfrac{v^2}{r}$.`,
+    R`Horizontal circles: resolve vertically (no acceleration) and horizontally ($F = mr\omega^2$).`,
+    R`Vertical circles: energy for the speed, and $F = \frac{mv^2}{r}$ towards the centre at the point.`,
+    R`A particle on a string leaves the circle when the tension falls to zero.`
+  ], R`The centripetal force is not an extra force; it is the resultant of the forces drawn.`);
+  t('fm', 'fm2', 'fm2-com1', 'Centres of mass of plane figures', 'Further Mechanics 2 · Ch 2', 'x̄', 'Centres of mass of particles, uniform laminas and frameworks, composite laminas, and laminas in equilibrium.', [
+    R`$\bar x = \dfrac{\sum mx}{\sum m}$ and $\bar y = \dfrac{\sum my}{\sum m}$.`,
+    R`Standard results: a triangle at its centroid; a semicircular lamina $\dfrac{4r}{3\pi}$ from the centre; an arc $\dfrac{r\sin\alpha}{\alpha}$.`,
+    R`Composite shapes: treat each part as a particle at its centre of mass, and subtract holes.`,
+    R`A freely suspended lamina hangs with its centre of mass below the point of suspension.`
+  ], R`Frameworks use the masses of the rods (proportional to length), not areas.`);
+  t('fm', 'fm2', 'fm2-com2', 'Further centres of mass', 'Further Mechanics 2 · Ch 3', '∫xy', 'Centres of mass by calculus, uniform and non-uniform bodies, rigid bodies in equilibrium, and toppling and sliding.', [
+    R`Lamina under $y = f(x)$: $\;\bar x = \dfrac{\int xy\,dx}{\int y\,dx}$ and $\bar y = \dfrac{\frac12\int y^2\,dx}{\int y\,dx}$.`,
+    R`Solid of revolution about the $x$-axis: $\bar x = \dfrac{\int\pi xy^2\,dx}{\int\pi y^2\,dx}$.`,
+    R`A solid hemisphere has its centre of mass $\frac38r$ from the plane face; a solid cone $\frac14h$ from the base.`,
+    R`On a slope, a body topples if its centre of mass passes beyond the edge before it slides.`
+  ], R`Compare the conditions for toppling and sliding; whichever is reached first happens.`);
+  t('fm', 'fm2', 'fm2-kin', 'Kinematics', 'Further Mechanics 2 · Ch 4', 'v dv/dx', 'Acceleration as a function of time, of displacement, and of velocity.', [
+    R`$a = f(t)$: integrate with respect to $t$.`,
+    R`$a = f(x)$: use $a = v\dfrac{dv}{dx} = \dfrac{d}{dx}\left(\tfrac12v^2\right)$.`,
+    R`$a = f(v)$: use $\dfrac{dv}{dt} = f(v)$ or $v\dfrac{dv}{dx} = f(v)$, and separate the variables.`,
+    R`Use the initial conditions for the constants.`
+  ], R`Choose the form of $a$ that matches the variables in the question.`);
+  t('fm', 'fm2', 'fm2-dyn', 'Dynamics', 'Further Mechanics 2 · Ch 5', 'F(x)', "Motion under a variable force, Newton's law of gravitation, simple harmonic motion, and oscillations on springs and strings.", [
+    R`Variable force: $F = ma$ with $a = v\frac{dv}{dx}$ or $\frac{dv}{dt}$ as appropriate.`,
+    R`Gravitation: force $\propto \dfrac{1}{x^2}$ from the centre of the Earth, with $\dfrac{k}{R^2} = mg$ at the surface.`,
+    R`SHM: $\ddot x = -\omega^2x$, $\;v^2 = \omega^2(a^2 - x^2)$, period $\dfrac{2\pi}{\omega}$, $\;x = a\sin(\omega t + \alpha)$.`,
+    R`Particles on springs or strings oscillate about their equilibrium position.`
+  ], R`In SHM, measure $x$ from the centre of oscillation, not from the fixed point.`);
+
+  t('fm', 'd1', 'd1-algo', 'Algorithms', 'Decision Mathematics 1 · Ch 1', '⟳', 'Using and understanding algorithms, flow charts, bubble sort, quick sort, bin packing, and the order of an algorithm.', [
+    R`Bubble sort: compare neighbours and swap; each pass fixes the last unsorted item.`,
+    R`Quick sort: choose the middle item as the pivot, split into two lists, and repeat on each.`,
+    R`Bin packing: first-fit and first-fit decreasing; lower bound $= \left\lceil\dfrac{\text{total size}}{\text{bin size}}\right\rceil$.`,
+    R`Order: if the run time is proportional to $n^2$, doubling $n$ multiplies the time by 4.`
+  ], R`The lower bound for bin packing need not be achievable.`);
+  t('fm', 'd1', 'd1-graphs', 'Graphs and networks', 'Decision Mathematics 1 · Ch 2', 'V,E', 'Modelling with graphs, the language of graphs, special graphs, matrices for graphs, and planarity.', [
+    R`A graph has vertices joined by edges; a network has weights on its edges.`,
+    R`The degree of a vertex is the number of edges at it; the degrees add up to twice the number of edges.`,
+    R`Walks, paths, cycles and trees; connected, simple, complete ($K_n$ has $\frac12n(n - 1)$ edges) and bipartite graphs.`,
+    R`Adjacency matrices and distance matrices.`,
+    R`Planar graphs and the planarity algorithm.`
+  ], R`The number of odd vertices is always even.`);
+  t('fm', 'd1', 'd1-algos', 'Algorithms on graphs', 'Decision Mathematics 1 · Ch 3', 'MST', "Kruskal's and Prim's algorithms, Prim on a distance matrix, Dijkstra's algorithm, and Floyd's algorithm.", [
+    R`Kruskal: add the shortest remaining arc that does not make a cycle.`,
+    R`Prim: grow a tree from a vertex, adding the shortest arc to a new vertex; it runs on a distance matrix.`,
+    R`Dijkstra: shortest routes from one vertex, making labels permanent in order of distance.`,
+    R`Floyd: shortest routes between all pairs, updating distance and route tables.`
+  ], R`Dijkstra finds routes from the start vertex only; trace the route back from the end.`);
+  t('fm', 'd1', 'd1-route', 'Route inspection', 'Decision Mathematics 1 · Ch 4', 'Euler', 'Eulerian and semi-Eulerian graphs, and the route inspection algorithm.', [
+    R`Eulerian (every vertex even): a closed route through every edge exactly once.`,
+    R`Semi-Eulerian (exactly two odd vertices): start at one odd vertex and finish at the other.`,
+    R`Route inspection: pair the odd vertices so that the repeated shortest routes are as short as possible.`,
+    R`Route length $=$ total of all edges $+$ the repeated routes.`
+  ], R`List every pairing of the odd vertices before choosing.`);
+  t('fm', 'd1', 'd1-tsp', 'The travelling salesman problem', 'Decision Mathematics 1 · Ch 5', 'TSP', 'The classical and practical problems, upper bounds by nearest neighbour, lower bounds by deleting a vertex, and tour improvement.', [
+    R`Practical problem: visit every vertex at least once; use a table of least distances to make it classical.`,
+    R`Upper bound: the nearest neighbour algorithm; keep the shortest tour found.`,
+    R`Lower bound: delete a vertex, find the minimum spanning tree of the rest, and add the two shortest arcs to the deleted vertex.`,
+    R`The optimal tour lies between the best lower bound and the best upper bound.`
+  ], R`Keep the largest lower bound and the smallest upper bound.`);
+  t('fm', 'd1', 'd1-lp', 'Linear programming', 'Decision Mathematics 1 · Ch 6', 'max P', 'Formulating problems, graphical solutions, the objective line and vertex methods, and integer solutions.', [
+    R`Define the decision variables, then write the objective function and the constraints.`,
+    R`Draw each constraint and identify the feasible region.`,
+    R`The optimum is at a vertex: slide the objective line, or test every vertex.`,
+    R`For integer solutions, test the integer points near the optimal vertex.`
+  ], R`Check which side of each line is feasible before shading.`);
+  t('fm', 'd1', 'd1-simplex', 'The simplex algorithm', 'Decision Mathematics 1 · Ch 7', '▦', 'Slack variables, the simplex tableau, the simplex method, two-stage simplex, and the big-M method.', [
+    R`Slack variables turn $\le$ constraints into equations.`,
+    R`Pivot column: the most negative entry in the objective row. Pivot row: the smallest non-negative ratio $\theta$.`,
+    R`Divide the pivot row by the pivot, then clear the rest of the pivot column with row operations.`,
+    R`Stop when the objective row has no negative entries.`,
+    R`$\ge$ constraints need surplus and artificial variables: two-stage simplex or the big-M method.`
+  ], R`Ignore zero and negative entries of the pivot column when taking ratios.`);
+  t('fm', 'd1', 'd1-cpa', 'Critical path analysis', 'Decision Mathematics 1 · Ch 8', 'float', 'Activity networks, dummies, early and late event times, critical activities, float, Gantt charts, and scheduling.', [
+    R`Forward pass: early event time $=$ the largest (early time $+$ duration) over activities into the event.`,
+    R`Backward pass: late event time $=$ the smallest (late time $-$ duration) over activities out of it.`,
+    R`Total float $=$ late finish $-$ early start $-$ duration; critical activities have zero float.`,
+    R`Lower bound on workers $= \left\lceil\dfrac{\text{total activity time}}{\text{project time}}\right\rceil$.`
+  ], R`Dummies carry dependencies only and have zero duration.`);
+
+  t('fm', 'd2', 'd2-transport', 'Transportation problems', 'Decision Mathematics 2 · Ch 1', '⇄', 'The north-west corner method, shadow costs and improvement indices, the stepping-stone method, and linear programming formulation.', [
+    R`Balance supply and demand, adding a dummy if needed.`,
+    R`Initial solution by the north-west corner method; a non-degenerate solution uses $m + n - 1$ cells.`,
+    R`Shadow costs: $R_i + K_j = C_{ij}$ in the used cells; improvement index $I_{ij} = C_{ij} - R_i - K_j$.`,
+    R`A negative index means the cost can fall: bring that cell in round a stepping-stone cycle.`
+  ], R`With fewer than $m + n - 1$ used cells, put a zero in an empty cell to remove degeneracy.`);
+  t('fm', 'd2', 'd2-alloc', 'Allocation problems', 'Decision Mathematics 2 · Ch 2', '▤', 'The Hungarian algorithm, using a dummy, maximum profit allocation, incomplete data, and linear programming formulation.', [
+    R`Reduce each row by its least entry, then each column.`,
+    R`Cover the zeros with the fewest lines; if there are $n$ lines, an allocation is possible.`,
+    R`Otherwise subtract the least uncovered value from the uncovered cells and add it to the cells covered twice.`,
+    R`To maximise, subtract every entry from the largest first; add a dummy row or column if unbalanced.`
+  ], R`Read the allocation from the zeros; the reduced numbers are not the costs.`);
+  t('fm', 'd2', 'd2-flows1', 'Flows in networks 1', 'Decision Mathematics 2 · Ch 3', 'cut', 'Flows and capacities, cuts, finding an initial flow, flow-augmenting routes, and the maximum flow–minimum cut theorem.', [
+    R`The flow in an arc cannot exceed its capacity, and flow is conserved at every vertex except the source and the sink.`,
+    R`The capacity of a cut adds the arcs from the source side to the sink side; arcs crossing back count zero.`,
+    R`Flow-augmenting routes increase the flow, using backward arcs to reduce flow where needed.`,
+    R`Maximum flow $=$ minimum cut.`
+  ], R`Arcs crossing a cut from the sink side to the source side add nothing to its capacity.`);
+  t('fm', 'd2', 'd2-flows2', 'Flows in networks 2', 'Decision Mathematics 2 · Ch 4', 'S,T', 'Lower capacities, multiple sources and sinks, and vertices with restricted capacity.', [
+    R`With lower capacities, an arc must carry at least its lower value.`,
+    R`In a cut, a backward arc subtracts its lower capacity.`,
+    R`Several sources or sinks: add a supersource or supersink, joined by arcs of suitable capacity.`,
+    R`A vertex with a capacity: split it into two vertices joined by an arc of that capacity.`
+  ], R`With lower capacities, a backward arc in a cut subtracts its lower capacity.`);
+  t('fm', 'd2', 'd2-dp', 'Dynamic programming', 'Decision Mathematics 2 · Ch 5', '⇶', 'Shortest and longest path problems, minimax and maximin problems, and dynamic programming in table form.', [
+    R`Bellman's principle: any part of an optimal route is itself optimal.`,
+    R`Work back from the end, stage by stage, recording the best value from each state.`,
+    R`Minimax: minimise the largest arc used; maximin: maximise the smallest.`,
+    R`Lay the table out by stage, state, action and value.`
+  ], R`Keep only the best value at each state, but record the action that gives it.`);
+  t('fm', 'd2', 'd2-games', 'Game theory', 'Decision Mathematics 2 · Ch 6', 'v', 'Play-safe strategies, zero-sum games, dominance, optimal mixed strategies, and games as linear programs.', [
+    R`Play safe: the row player maximises the row minimum; the column player minimises the column maximum.`,
+    R`A stable solution (saddle point) exists when the two are equal.`,
+    R`Dominance: remove a row or column that is always worse for its player.`,
+    R`For $2 \times n$ games, find the optimal mixed strategy and the value graphically.`,
+    R`Larger games: formulate as a linear program and use the simplex method.`
+  ], R`For the column player, dominance is judged on their gains, the negatives of the entries.`);
+  t('fm', 'd2', 'd2-recur', 'Recurrence relations', 'Decision Mathematics 2 · Ch 7', 'uₙ', 'Forming recurrence relations, and solving first- and second-order linear recurrence relations.', [
+    R`$u_{n+1} = au_n + b$ with $a \ne 1$: $\;u_n = Aa^n + \dfrac{b}{1 - a}$.`,
+    R`Second order: distinct roots of the auxiliary equation give $A\alpha^n + B\beta^n$; a repeated root gives $(A + Bn)\alpha^n$.`,
+    R`A particular solution takes the form of the right-hand side.`,
+    R`Use the first terms to find the constants.`
+  ], R`Check your formula against the first few terms.`);
+  t('fm', 'd2', 'd2-decision', 'Decision analysis', 'Decision Mathematics 2 · Ch 8', 'EMV', 'Decision trees, expected monetary value, utility, and optimal decisions.', [
+    R`Decision nodes (squares), chance nodes (circles), and payoffs at the ends.`,
+    R`Work from right to left: expected values at chance nodes, the best option at decision nodes.`,
+    R`$\text{EMV} = \sum(\text{probability} \times \text{payoff})$.`,
+    R`Utility captures attitudes to risk that the EMV alone misses.`
+  ], R`Record which branch you chose at each decision node, not just its value.`);
+
+  EL.topics = T;
+  EL.byId = Object.fromEntries(T.map((x) => [x.id, x]));
+  EL.ofBook = (b) => T.filter((x) => x.b === b);
+  T.forEach((x) => { if (!EL.chapters[x.b].some((c) => c[0] === x.ch)) throw new Error('Unknown unit ' + x.ch + ' for ' + x.id); });
+  /* lesson numbers: unit.lesson within the course, e.g. 2.5 */
+  EL.unitOf = (id) => { const x = EL.byId[id]; return EL.chapters[x.b].findIndex((c) => c[0] === x.ch); };
+  EL.num = (id) => { const x = EL.byId[id], u = EL.unitOf(id), list = EL.ofBook(x.b).filter((y) => y.ch === x.ch); return (u + 1) + '.' + (list.indexOf(x) + 1); };
+})();
