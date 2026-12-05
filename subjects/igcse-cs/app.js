@@ -1,15 +1,15 @@
 import {practiceSections, practiceView} from './exam/view.mjs?v=editor';
 import {PAPER1} from './content-p1.js';
-import {PAPER2} from './content-p2.js';
+import {PAPER2} from './content-p2.js?v=2';
 import {TOOLS, mountTool} from './tools.js?v=cs-4';
-import {buildTerms, termsPage, mountTerms} from './terms.js';
+import {buildTerms, termsPage, mountTerms} from './terms.js?v=2';
 import {mountFx} from './fx.js';
-import {revisePage, mountRevise, dueCount} from './revise.js?v=2';
+import {revisePage, mountRevise, dueCount} from './revise.js?v=3';
 import {SCENES, mountScene, unmountScene} from './scenes.js';
 import {SIMS, mountSim} from './sims.js?v=cs-4';
 import {diagramFor} from './diagrams.js?v=4';
-import {figuresAt, hasFigures} from './figures.js?v=1';
-import {testsPage, mountTests} from './tests.js';
+import {figuresAt, hasFigures} from './figures.js?v=2';
+import {testsPage, mountTests} from './tests.js?v=2';
 
 const TOPICS = [...PAPER1, ...PAPER2];
 const ALLTOOLS = [...SIMS, ...TOOLS];
@@ -90,7 +90,7 @@ const MOD = {media: null, activities: null}, MOD_STATE = {};
 function need(name) {
   if (MOD_STATE[name]) return MOD[name];
   MOD_STATE[name] = 'loading';
-  import(`./${name}.js?v=cs-3`).then(m => { MOD[name] = m; MOD_STATE[name] = 'ok'; }, () => { MOD_STATE[name] = 'failed'; })
+  import(`./${name}.js?v=cs-4`).then(m => { MOD[name] = m; MOD_STATE[name] = 'ok'; }, () => { MOD_STATE[name] = 'failed'; })
     .finally(() => { if ((name === 'media' && route.page === 'topic' && route.tab === 'learn') || (name === 'activities' && route.page === 'activities')) render(); });
   return null;
 }
@@ -147,26 +147,29 @@ const href = (...p) => '#/' + p.map(encodeURIComponent).join('/');
 
 /* ---------------- shell ---------------- */
 function shell(body) {
-  if (route.page === 'home') return `<main id="main" class="main main-home${shell.enter ? ' enter' : ''}" tabindex="-1">${body}</main>`;
-  // a dark "IDE" title bar: a wordmark with its course path, then the places to go as editor-style tabs
+  // one light bar on every page, as in Quilio: the papers on the left, the places to go on the right
+  const home = route.page === 'home';
   const cur = route.page === 'topic' ? TOPICS.find(t => t.id === route.topic) : null;
   const link = (h, label, on, extra = '', title = '') => `<a class="tb-link ${on ? 'on' : ''}" href="${h}" ${on ? 'aria-current="page"' : ''}${title ? ` title="${title}"` : ''}>${label}${extra}</a>`;
   const due = dueCount(TOPICS);
-  return `<div class="layout layout-top">
-    <header class="topbar cs-bar">
-      <a class="brand" href="#/"><span><strong>IGCSE Computer Science</strong><small>~/cambridge/0478 · 2026–28</small></span></a>
-      <nav class="tb-nav" aria-label="Computer Science">
-        ${link('#/', 'Overview', false)}
+  const bar = `<header class="topbar cs-bar">
+      <nav class="tb-nav cs-papers" aria-label="Papers">
+        ${link('#/', 'Overview', home)}
         ${link('#topics', '<i class="tb-dot p1"></i>Paper 1', cur && cur.paper === 1)}
         ${link('#topics', '<i class="tb-dot p2"></i>Paper 2', cur && cur.paper === 2)}
-        ${link(href('revise'), 'Revision', route.page === 'revise', due ? `<span class="tb-badge">${due}</span>` : '')}
+      </nav>
+      <nav class="cs-tools" aria-label="Computer Science">
+        ${link(href('revise'), 'Flashcards', route.page === 'revise', due ? `<span class="tb-badge">${due}</span>` : '')}
         ${link(href('terms'), 'Key terms', route.page === 'terms')}
         ${link(href('tools'), 'Simulations', route.page === 'tools')}
         ${link(href('test'), 'Tests', route.page === 'test')}
         ${link(href('exam'), 'Exam desk', route.page === 'exam')}
         ${link(href('activities'), 'Class activities', route.page === 'activities', '', 'Class activities for teachers')}
       </nav>
-    </header>
+    </header>`;
+  if (home) return `${bar}<main id="main" class="main main-home${shell.enter ? ' enter' : ''}" tabindex="-1">${body}</main>`;
+  return `<div class="layout layout-top">
+    ${bar}
     <main id="main" class="main${shell.enter ? ' enter' : ''}" tabindex="-1">${body}</main>
   </div>`;
 }
@@ -220,13 +223,7 @@ function home() {
       <div class="meter" aria-label="${s.mastery}% mastery"><span style="width:${s.mastery}%"></span></div>
       <div class="topic-card-foot"><span>${t.subtopics.length} lessons · ${s.q} questions</span><strong>${s.mastery}%</strong></div></a>`;
   };
-  const nav = [['#topics', 'Topics'], [href('revise'), 'Revision'], [href('terms'), 'Key terms'], [href('tools'), 'Simulations'], [href('test'), 'Tests'], [href('exam'), 'Exam desk'], [href('activities'), 'Class activities']];
   return `<div class="lp">
-  <nav class="lp-nav" aria-label="IGCSE Computer Science">
-    <a class="brand" href="#/"><span><strong>IGCSE CS</strong><small>Cambridge 2026–2028</small></span></a>
-    <div class="lp-pills">${nav.map(([h, l]) => `<a href="${h}">${l}</a>`).join('')}</div>
-  </nav>
-
   <section class="hero lp-hero" data-fx="net">
     <canvas class="fx-canvas" aria-hidden="true"></canvas>
     <div class="lp-copy">
@@ -321,7 +318,7 @@ function home() {
 
 /* ---------------- topic: an editor window ---------------- */
 // Explorer (topics as folders, lessons as files) | editor tabs (Learn / Practice / Written / Flashcards) over the document | status bar
-const fileName = s => `${s.id}.md`;
+const fileName = s => s.id;
 const objDone = s => s.objectives.filter((_, k) => store.obj[`${s.id}:${k}`]).length;
 function explorer(t) {
   const fileTab = route.tab === 'practice' ? 'practice' : 'learn';
@@ -334,7 +331,7 @@ function explorer(t) {
     return `<li class="t-${esc(x.id)}${open ? ' open' : ''}"><a class="ide-folder" href="${href('topic', x.id)}" ${open ? 'aria-expanded="true"' : ''}><span class="ide-caret" aria-hidden="true"></span><span class="ide-fid">${pad2(x.id)}</span><span class="ide-fname">${esc(x.title)}</span></a>${files}</li>`;
   };
   const paper = p => `<p class="ide-group">Paper ${p}</p><ul class="ide-tree">${TOPICS.filter(x => x.paper === p).map(folder).join('')}</ul>`;
-  return `<aside class="ide-side" aria-label="Explorer"><p class="ide-side-h">Explorer</p>${paper(1)}${paper(2)}</aside>`;
+  return `<aside class="ide-side" aria-label="Topics"><p class="ide-side-h">Topics</p>${paper(1)}${paper(2)}</aside>`;
 }
 
 function topicPage() {
@@ -347,7 +344,8 @@ function topicPage() {
   const where = route.tab === 'learn' && sub ? `Lesson ${esc(sub.id)} · ${t.subtopics.indexOf(sub) + 1} of ${t.subtopics.length}` : route.tab === 'practice' ? (sub ? `Practice · ${esc(sub.id)}` : 'Practice · all sections') : route.tab === 'written' ? 'Written answers' : 'Flashcards';
   const pagerCard = (x, dir) => x ? `<a class="cs-pager-card ${dir}" href="${href('topic', x.id)}"><small>${dir === 'prev' ? '← Previous topic' : 'Next topic →'}</small><strong><span>${pad2(x.id)}</span>${esc(x.title)}</strong></a>` : '<span></span>';
   return `<header class="topic-head cs-head t-${esc(t.id)}">
-    <p class="crumbs"><a href="#/">Overview</a> / Paper ${t.paper} / Topic ${esc(t.id)}</p>
+    <p class="crumbs"><a href="#/">Computer Science</a><span>Paper ${t.paper}</span><span>Topic ${esc(t.id)}</span></p>
+    <p class="kicker">Paper ${t.paper} · Topic ${esc(t.id)}</p>
     <div class="topic-title"><div><h1>${esc(t.title)}</h1><p>${esc(t.summary)}</p></div>
       <div class="ring small" style="--p:${s.mastery}"><div><strong>${s.mastery}%</strong></div></div></div>
     <p class="cs-head-links"><a href="${href('activities', t.id, 'match')}">Class activities</a></p>
@@ -380,7 +378,6 @@ function learn(t) {
   const tags = [`Lesson ${i + 1} of ${t.subtopics.length}`, `${mins} min read`, `${sub.notes.length} sections`, subQs ? `${subQs} questions` : ''].filter(Boolean);
   return `<div class="learn">
     <article class="notes">
-      <p class="doc-path" aria-hidden="true">paper-${t.paper} / topic-${pad2(t.id)} / <b>${esc(fileName(sub))}</b></p>
       <h2><span>${esc(sub.id)}</span> ${esc(sub.title)}</h2>
       <p class="doc-tags">${tags.map(x => `<span>${esc(x)}</span>`).join('')}${film ? '<span class="tag-film">Film</span>' : ''}</p>
       <div class="lesson-bar" title="Lesson ${i + 1} of ${t.subtopics.length}"><span style="--w:${Math.round((i + 1) / t.subtopics.length * 100)}%"></span></div>
@@ -449,20 +446,26 @@ function practice(t) {
 }
 
 let drafts = {};
+// Written answers are marked on the student's device by ../local-marker.js: key words at once, then the local AI
+// (the one Chemistry uses) checks the points they missed, if the student has downloaded it.
+const marker = window.LocalMarker || {mount() {}, note: () => '',   // if that script did not load, the mark scheme is still there to read
+  block: ({points, model}) => `<details class="lm-scheme"><summary>Mark scheme</summary><ul class="lm-pts is-plain">${points.map(p => `<li><span class="lm-pt">${p}</span></li>`).join('')}</ul>${model}</details>`};
+marker.mount({topics: TOPICS, saved: async (key, r) => {
+  const first = store.written[key] == null;
+  store.written[key] = r.score; save();
+  if (first && await earn(10, 'IGCSE written answer marked', 'written/' + key)) toast(`Saved ${r.score}/${r.max} · +10 GIS Points`);
+  else toast(`Saved ${r.score}/${r.max}`);
+  if (!document.activeElement?.matches('textarea')) render();   // not while the next answer is being typed
+}});
 function written(t) {
-  return `<p class="intro">Write your answer as you would in the exam, then open the mark scheme and tick each point you genuinely made. Be strict — examiners are.</p>
+  return `<p class="intro">Write your answer as you would in the exam, then press Mark my answer. You can open the mark scheme at any time.</p>${marker.note()}
   ${t.written.map((w, i) => {
     const key = `${t.id}:${i}`, score = store.written[key];
     return `<section class="card written" id="w-${i}">
       <div class="quiz-top"><span class="chip">${esc(w.sub)}</span><span class="marks">[${w.marks} mark${w.marks > 1 ? 's' : ''}]</span></div>
       <h2>${inline(w.q).replace(/\n/g, '<br>')}</h2>${codeBlock(w.code, 'given')}${table(w.table)}
       <textarea rows="${Math.min(14, 3 + w.marks)}" data-draft="${esc(key)}" placeholder="Your answer…" aria-label="Your answer">${esc(drafts[key] || '')}</textarea>
-      <details data-scheme="${esc(key)}" ${score != null ? 'open' : ''}><summary>Mark scheme</summary>
-        <p class="fine">Tick each creditworthy point in your answer (maximum ${w.marks}).</p>
-        <ul class="scheme">${w.markScheme.map((m, k) => `<li><label><input type="checkbox" data-mark="${esc(key)}" value="${k}"><span>${inline(m)}</span></label></li>`).join('')}</ul>
-        ${w.model ? codeBlock(w.model, 'model answer') : ''}
-        <div class="row"><button class="btn btn-small" type="button" data-score="${esc(key)}" data-max="${w.marks}">Save my mark</button>${score != null ? `<span class="score">Last mark: <strong>${score}/${w.marks}</strong></span>` : ''}</div>
-      </details>
+      ${marker.block({key, w, points: w.markScheme.map(inline), model: w.model ? codeBlock(w.model, 'model answer') : '', saved: score})}
     </section>`;
   }).join('')}`;
 }
@@ -478,22 +481,24 @@ function cards(t) {
   const known = terms.filter(knows).length, pct = Math.round(known / terms.length * 100);
   const subs = t.subtopics.filter(s => (s.keyTerms || []).length);
   const dot = x => `<i class="fcx-dot ${knows(x) ? 'known' : 'learning'}"></i>${knows(x) ? 'Known' : 'Still learning'}`;
-  const ring = `<div class="fcx-ring" style="--p:${pct}"><b>${pct}%</b><span>known</span></div>`;
+  const ring = `<div class="fcx-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="52"/>${pct ? `<circle class="arc m" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="${pct} 100"/>` : ''}</svg><div><b>${pct}%</b><span>known</span></div></div>`;
   const progress = `<section class="fcx-progress" aria-label="Your flashcard progress">
-    <div class="fcx-sum">${ring}<div class="fcx-stats"><div><b>${known}</b><span><i class="fcx-dot known"></i>Known</span></div><div><b>${terms.length - known}</b><span><i class="fcx-dot learning"></i>Still learning</span></div></div></div>
+    <div class="fcx-side"><div class="fcx-sum">${ring}<div class="fcx-stats"><div><b>${known}</b><span><i class="fcx-dot known"></i>Known</span></div><div><b>${terms.length - known}</b><span><i class="fcx-dot learning"></i>Still learning</span></div></div></div>
+      <p class="fcx-note">${known} of ${terms.length} key terms known in this topic. Pick a lesson to study only its terms.</p></div>
     <div class="fcx-decks">${subs.map(s => { const list = terms.filter(x => x.s === s.id), k = list.filter(knows).length;
-      return `<button type="button" class="fcx-deck${deck.sub === s.id ? ' on' : ''}" data-deck="sub:${esc(s.id)}" aria-pressed="${deck.sub === s.id}"><span class="fcx-dn"><b>${esc(fileName(s))}</b><small>${esc(s.title || '')}</small></span><span class="fcx-bar"><i style="width:${k / list.length * 100}%"></i></span><span class="fcx-dc">${k}/${list.length}</span></button>`; }).join('')}</div>
+      return `<button type="button" class="fcx-deck${deck.sub === s.id ? ' on' : ''}" data-deck="sub:${esc(s.id)}" aria-pressed="${deck.sub === s.id}"><span class="fcx-dn"><b>Lesson ${esc(s.id)}</b><small>${esc(s.title || '')}</small></span><span class="fcx-bar" aria-hidden="true"><i style="width:${k / list.length * 100}%"></i></span><span class="fcx-dc">${k}/${list.length}</span></button>`; }).join('')}</div>
   </section>`;
   let stage;
-  if (deck.at >= deck.order.length) stage = `<div class="fcx-done">${ring}<h2>Deck finished</h2><p>You know ${known} of ${terms.length} terms in this topic.</p>
-    <div class="fcx-rate"><button class="fcx-go" type="button" data-deck="again">Study unknown terms</button><button class="fcx-chip" type="button" data-deck="all">Restart full deck</button></div></div>`;
+  if (deck.at >= deck.order.length) stage = `<div class="fcx-done">${ring}<h2>Deck finished.</h2><p>You know ${known} of ${terms.length} key terms in this topic.</p>
+    <div class="fcx-rate"><button class="fcx-go" type="button" data-deck="again">Study unknown terms</button><button class="fcx-chip big" type="button" data-deck="all">Restart full deck</button></div></div>`;
   else {
-    const c = terms[deck.order[deck.at]], n = `${deck.at + 1} / ${deck.order.length}`;
-    stage = `<button type="button" class="fcx-big${deck.flipped ? ' is-back' : ''}" data-flip aria-label="${deck.flipped ? 'Definition shown: flip back' : 'Flip to see the definition'}"><span class="fcx-file"><span>${esc(c.s)}.md</span><span>${n}</span></span>${deck.flipped
-      ? `<small>// definition</small><span class="fcx-def">${inline(c.v)}</span><span class="fcx-meta">${esc(c.k)}</span>`
-      : `<small>// key term</small><span class="fcx-term">${esc(c.k)}</span><span class="fcx-meta">${dot(c)}</span><small class="fcx-hint">Say the definition out loud, then flip</small>`}</button>
-    <div class="fcx-rate">${deck.flipped ? '<button class="fcx-r again" type="button" data-deck="miss">Still learning</button><button class="fcx-r good" type="button" data-deck="know">I knew it</button>' : '<button class="fcx-go" type="button" data-flip>Flip card</button>'}</div>
-    <p class="fcx-keys">Space to flip · ← still learning · → knew it</p>`;
+    const c = terms[deck.order[deck.at]], n = `${deck.at + 1} of ${deck.order.length}`;
+    stage = `<button type="button" class="fcx-big${deck.flipped ? ' is-back' : ''}" data-flip aria-label="${deck.flipped ? 'Definition shown: flip back' : 'Flip to see the definition'}">
+      <span class="fcx-face fcx-front"><small class="fcx-kick">Key term · ${n}</small><span class="fcx-term">${esc(c.k)}</span><span class="fcx-meta">${dot(c)} · Lesson ${esc(c.s)}</span><small class="fcx-hint">Say the definition out loud, then flip</small></span>
+      <span class="fcx-face fcx-back"><small class="fcx-kick">Definition · ${n}</small><span class="fcx-def">${inline(c.v)}</span><span class="fcx-meta">${esc(c.k)} · Lesson ${esc(c.s)}</span></span></button>
+    <div class="fcx-rate" data-when="back"${deck.flipped ? '' : ' hidden'}><button class="fcx-r hard" type="button" data-deck="miss"><b>Still learning</b></button><button class="fcx-r good" type="button" data-deck="know"><b>I knew it</b></button></div>
+    <div class="fcx-rate" data-when="front"${deck.flipped ? ' hidden' : ''}><button class="fcx-go" type="button" data-flip>Flip card</button></div>
+    <p class="fcx-keys"><kbd>Space</kbd> flip <i>·</i> <kbd>←</kbd> still learning <i>·</i> <kbd>→</kbd> knew it</p>`;
   }
   return `<div class="fcx">${progress}
   <section class="fcx-study" aria-label="Study cards">
@@ -501,14 +506,14 @@ function cards(t) {
     <div class="fcx-stage">${stage}</div>
   </section>
   <section class="fcx-gallery" aria-label="All cards"><h2>All cards</h2><p>Tap a card to see its definition.</p>
-    <div class="fcx-grid">${terms.map(x => `<button type="button" class="fcx-tile ${knows(x) ? 'known' : 'learning'}" data-tile aria-expanded="false"><span class="fcx-tag">${dot(x)}</span><b>${esc(x.k)}</b><span class="fcx-back">${inline(x.v)}</span><small>${esc(x.s)}.md</small></button>`).join('')}</div></section>
+    <div class="fcx-grid">${terms.map(x => `<button type="button" class="fcx-tile ${knows(x) ? 'known' : 'learning'}" data-tile aria-expanded="false"><span class="fcx-tag">${dot(x)}</span><b>${esc(x.k)}</b><span class="fcx-back">${inline(x.v)}</span><small>Lesson ${esc(x.s)}</small></button>`).join('')}</div></section>
   </div>`;
 }
 
 /* ---------------- simulations & tools ---------------- */
 function toolsPage() {
   const tab = x => `<a href="${href('tools', x.id)}" class="${route.tool === x.id ? 'on' : ''}" ${route.tool === x.id ? 'aria-current="page"' : ''}>${esc(x.name)}</a>`;
-  return `<header class="topic-head"><p class="crumbs"><a href="#/">Overview</a> / Simulations &amp; tools</p>
+  return `<header class="topic-head"><p class="crumbs"><a href="#/">Computer Science</a><span>Simulations &amp; tools</span></p>
     <div class="topic-title"><span class="topic-emoji big" aria-hidden="true">${esc(ICON[route.tool] || ALLTOOLS.find(x => x.id === route.tool)?.icon || '⚙️')}</span><div><h1>Simulations &amp; tools</h1><p>Run the ideas yourself, then check your working on calculation questions. Every tool shows the method, not just the answer.</p></div></div>
     <p class="tool-group">Simulations</p><nav class="tabs" aria-label="Simulations">${SIMS.map(tab).join('')}</nav>
     <p class="tool-group">Calculators</p><nav class="tabs" aria-label="Calculators">${TOOLS.map(tab).join('')}</nav></header>
@@ -520,7 +525,7 @@ function activitiesView() {
   const m = need('activities');
   if (m) { try { return m.activitiesPage(TOPICS, route.topic, route.kind, href, route.rest); } catch { /* fall through to the message */ } }
   const failed = MOD_STATE.activities === 'failed';
-  return `<header class="topic-head"><p class="crumbs"><a href="#/">Overview</a> / Class activities</p>
+  return `<header class="topic-head"><p class="crumbs"><a href="#/">Computer Science</a><span>Class activities</span></p>
     <div class="topic-title"><div><h1>Class activities</h1><p>${failed ? 'Class activities could not load. Reload the page to try again.' : 'Loading class activities…'}</p></div></div></header>`;
 }
 
@@ -612,17 +617,6 @@ app.addEventListener('click', async e => {
   }
   if (el('[data-next]') || el('[data-skip]')) { quiz.at++; quiz.choice = null; quiz.wrong = []; quiz.solved = false; render(); return; }
   if (el('[data-restart]')) { quiz.key = ''; render(); return; }
-  if ((x = el('[data-score]'))) {
-    const key = x.dataset.score, max = Number(x.dataset.max);
-    const draft = (drafts[key] || '').trim();
-    if (draft.split(/\s+/).filter(Boolean).length < 4) { toast('Write your answer first — at least a few words.'); app.querySelector(`[data-draft="${CSS.escape(key)}"]`)?.focus(); return; }
-    const ticked = app.querySelectorAll(`[data-mark="${CSS.escape(key)}"]:checked`).length;
-    const first = store.written[key] == null;
-    store.written[key] = Math.min(max, ticked); save();
-    if (first && await earn(10, 'IGCSE written answer marked', 'written/' + key)) toast(`Saved ${store.written[key]}/${max} · +10 GIS Points`);
-    else toast(`Saved ${store.written[key]}/${max}`);
-    render(); return;
-  }
   // flashcards on a topic's Flashcards tab (the revise page flips its own cards in revise.js)
   if (route.page === 'topic' && route.tab === 'cards') {
     if ((x = el('[data-tile]'))) { x.setAttribute('aria-expanded', String(x.classList.toggle('is-flip'))); return; }
@@ -630,7 +624,15 @@ app.addEventListener('click', async e => {
     if ((x = el('[data-deck]'))) { deckAction(t, x.dataset.deck); return; }
   }
 });
-function flipCard() { deck.flipped = !deck.flipped; render(); app.querySelector('.fcx-big')?.focus({preventScroll: true}); }
+function flipCard() {
+  // both faces are already on the card, so a flip only swaps which one shows
+  const el = app.querySelector('.fcx-big'); if (!el) return;
+  deck.flipped = !deck.flipped;
+  el.classList.toggle('is-back', deck.flipped); el.classList.remove('fcx-turn'); void el.offsetWidth; el.classList.add('fcx-turn');
+  el.setAttribute('aria-label', deck.flipped ? 'Definition shown: flip back' : 'Flip to see the definition');
+  app.querySelectorAll('.fcx-stage [data-when]').forEach(x => { x.hidden = (x.dataset.when === 'back') !== deck.flipped; });
+  el.focus({preventScroll: true});
+}
 function deckAction(t, action) {
   const terms = deckTerms(t), all = () => terms.map((_, i) => i);
   if (action === 'know' || action === 'miss') {

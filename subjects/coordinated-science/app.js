@@ -4,16 +4,16 @@
 import {BIO} from './content-bio.js';
 import {CHEM} from './content-chem.js';
 import {PHYS} from './content-phys.js';
-import {buildTerms, termsPage, mountTerms} from './terms.js';
+import {buildTerms, termsPage, mountTerms} from './terms.js?v=2';
 import {mountFx} from './fx.js';
-import {revisePage, mountRevise, dueCount} from './revise.js?v=2';
-import {testsPage, mountTests} from './tests.js';
-import {SCENES, mountScene, unmountScene} from './scenes.js';
+import {revisePage, mountRevise, dueCount} from './revise.js?v=3';
+import {testsPage, mountTests} from './tests.js?v=2';
+import {SCENES, mountScene, unmountScene} from './scenes.js?v=2';
 import {diagramFor} from './diagrams.js?v=4';
 import {TOOLS, TRY, mountTool, presetEquation} from './tools.js?v=2';
 import {mountSim} from './sims.js?v=2';
 import {mediaFor, mountMedia, hasMedia} from './media.js?v=2';
-import {practicalsPage, practicalFor, PRACTICALS} from './practicals-page.js';
+import {practicalsPage, practicalFor, PRACTICALS} from './practicals-page.js?v=2';
 
 const TOPICS = [...BIO.map(t => ({...t, strand: 'bio'})), ...CHEM.map(t => ({...t, strand: 'chem'})), ...PHYS.map(t => ({...t, strand: 'phys'}))];
 const STRANDS = {
@@ -126,7 +126,6 @@ const href = (...p) => '#/' + p.map(encodeURIComponent).join('/');
 /* ---------------- shell ---------------- */
 const tierSwitch = () => `<div class="tier" role="group" aria-label="Which tier are you taking?"><button type="button" data-tier="core" aria-pressed="${!EXT()}">Core</button><button type="button" data-tier="ext" aria-pressed="${EXT()}">Extended</button></div>`;
 function shell(body) {
-  if (route.page === 'home') return `<main id="main" class="main main-home${shell.enter ? ' enter' : ''}" tabindex="-1">${body}</main>`;
   // a top bar like Quilio's: no list of chapters, just the places to go (topics are on the overview and each topic page)
   const cur = route.page === 'topic' ? topicById(route.topic) : null;
   const link = (h, label, on, extra = '') => `<a class="tb-link ${on ? 'on' : ''}" href="${h}" ${on ? 'aria-current="page"' : ''}>${label}${extra}</a>`;
@@ -137,8 +136,7 @@ function shell(body) {
     prac: '<path d="M4 20h16M6 20V9l6-5 6 5v11"/><path d="M10 20v-6h4v6"/>',
   };
   const tool = (h, key, label, on, extra = '') => `<a class="q-tool ${on ? 'is-on' : ''}" href="${h}" title="${label}" ${on ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[key]}</svg><span>${label}</span>${extra}</a>`;
-  return `<div class="layout layout-top">
-    <header class="topbar qbar">
+  const bar = `<header class="topbar qbar">
       <label class="q-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
         <input type="search" list="q-lessons" placeholder="Search lessons" aria-label="Search lessons" data-qsearch autocomplete="off"></label>
       <datalist id="q-lessons">${TOPICS.flatMap(x => x.subtopics.map(y => `<option value="${esc(y.id)} · ${esc(y.title)}"></option>`)).join('')}</datalist>
@@ -150,9 +148,13 @@ function shell(body) {
         ${tool(href('practicals'), 'prac', 'Practicals', route.page === 'practicals')}
       </nav>
       <span class="grow"></span>
-      <nav class="q-tabs tb-nav" aria-label="Sciences">${link('#/', 'Overview', false)}${Object.entries(STRANDS).map(([k, v]) => link('#/' + k, `<i class="tb-dot s-${k}"></i>${v.name}`, cur && cur.strand === k)).join('')}</nav>
+      <nav class="q-tabs tb-nav" aria-label="Sciences">${link('#/', 'Overview', route.page === 'home')}${Object.entries(STRANDS).map(([k, v]) => link('#/' + k, `<i class="tb-dot s-${k}"></i>${v.name}`, cur && cur.strand === k)).join('')}</nav>
       ${tierSwitch()}
-    </header>
+    </header>`;
+  // the same bar on the overview as on every other page
+  if (route.page === 'home') return `${bar}<main id="main" class="main main-home${shell.enter ? ' enter' : ''}" tabindex="-1">${body}</main>`;
+  return `<div class="layout layout-top">
+    ${bar}
     <main id="main" class="main${shell.enter ? ' enter' : ''}" tabindex="-1">${body}</main>
   </div>`;
 }
@@ -199,11 +201,6 @@ function home() {
   const weakest = TOPICS.map((t, i) => [t, all[i]]).filter(([, s]) => s.correct > 0 || s.ticked > 0).sort((a, b) => a[1].mastery - b[1].mastery)[0];
   const by = k => TOPICS.filter(t => t.strand === k);
   return `<div class="lp">
-  <nav class="lp-nav" aria-label="Coordinated Science">
-    <a class="brand" href="#/"><span><strong>Coordinated Science</strong><small>Cambridge IGCSE · Double Award</small></span></a>
-    <div class="lp-pills"><a href="#/bio">Biology</a><a href="#/chem">Chemistry</a><a href="#/phys">Physics</a><a href="${href('revise')}">Flashcards</a><a href="${href('terms')}">Key terms</a><a href="${href('test')}">Tests</a></div>
-  </nav>
-
   <section class="hero lp-hero">
     <div class="lp-copy">
       <p class="eyebrow">Cambridge IGCSE · Co-ordinated Sciences 0654</p>
@@ -305,7 +302,7 @@ function topicPage() {
   if (route.tab === 'learn') return `<div class="tab-body s-${t.strand}">${learn(t, s)}</div>
   <nav class="pager">${prev ? `<a href="${href('topic', prev.id)}">← ${esc(prev.id)}. ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a href="${href('topic', next.id)}">${esc(next.id)}. ${esc(next.title)} →</a>` : ''}</nav>`;
   return `<header class="topic-head s-${t.strand}">
-    <p class="crumbs"><a href="#/">Overview</a> / <a href="#/${t.strand}">${v.name}</a> / ${esc(t.id)}</p>
+    <p class="crumbs"><a href="#/">Coordinated Science</a><span><a href="#/${t.strand}">${v.name}</a></span><span>${esc(t.id)}</span></p>
     <div class="topic-title"><span class="topic-emoji big" aria-hidden="true">${esc(t.emoji || v.icon)}</span><div><h1>${esc(t.title)}</h1><p>${esc(t.summary)}</p></div>
       <div class="ring small" style="--p:${s.mastery}"><div><strong>${s.mastery}%</strong></div></div></div>
     <nav class="tabs" aria-label="Topic sections">${tabs.map(([id, label]) => `<a href="${href('topic', t.id, id)}" class="${route.tab === id ? 'on' : ''}" ${route.tab === id ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
@@ -403,22 +400,28 @@ function practice(t) {
 }
 
 const drafts = {};
+// Written answers are marked on the student's device by ../local-marker.js: key words at once, then the local AI
+// (the one Chemistry uses) checks the points they missed, if the student has downloaded it.
+const marker = window.LocalMarker || {mount() {}, note: () => '',   // if that script did not load, the mark scheme is still there to read
+  block: ({points, model}) => `<details class="lm-scheme"><summary>Mark scheme</summary><ul class="lm-pts is-plain">${points.map(p => `<li><span class="lm-pt">${p}</span></li>`).join('')}</ul>${model}</details>`};
+marker.mount({topics: TOPICS, saved: async (key, r) => {
+  const first = store.written[key] == null;
+  store.written[key] = r.score; save();
+  if (first && await earn(10, 'IGCSE written answer marked', 'written/' + key)) toast(`Saved ${r.score}/${r.max} · +10 GIS Points`);
+  else toast(`Saved ${r.score}/${r.max}`);
+  if (!document.activeElement?.matches('textarea')) render();   // not while the next answer is being typed
+}});
 function written(t) {
   const list = wIdx(t);
   if (!list.length) return '<p class="empty">No written questions at your tier for this topic yet.</p>';
-  return `<p class="intro">Write your answer as you would in the exam, then open the mark scheme and tick each point you genuinely made. Be strict: examiners are.</p>
+  return `<p class="intro">Write your answer as you would in the exam, then press Mark my answer. You can open the mark scheme at any time.</p>${marker.note()}
   ${list.map(i => {
     const w = t.written[i], key = `${t.id}:${i}`, score = store.written[key];
     return `<section class="card written" id="w-${i}">
       <div class="quiz-top"><span class="chip">${esc(w.sub)}</span>${w.sup ? '<span class="chip chip-sup">Extended</span>' : ''}<span class="marks">[${w.marks} mark${w.marks > 1 ? 's' : ''}]</span></div>
       <h2>${inline(w.q).replace(/\n/g, '<br>')}</h2>${codeBlock(w.code, 'data')}${table(w.table)}
       <textarea rows="${Math.min(14, 3 + w.marks)}" data-draft="${esc(key)}" placeholder="Your answer…" aria-label="Your answer">${esc(drafts[key] || '')}</textarea>
-      <details ${score != null ? 'open' : ''}><summary>Mark scheme</summary>
-        <p class="fine">Tick each creditworthy point in your answer (maximum ${w.marks}).</p>
-        <ul class="scheme">${w.markScheme.map((m, k) => `<li><label><input type="checkbox" data-mark="${esc(key)}" value="${k}"><span>${inline(m)}</span></label></li>`).join('')}</ul>
-        ${w.model ? `<div class="model"><p class="eyebrow">Model answer</p>${prose(w.model)}</div>` : ''}
-        <div class="row"><button class="btn btn-small" type="button" data-score="${esc(key)}" data-max="${w.marks}">Save my mark</button>${score != null ? `<span class="score">Last mark: <strong>${score}/${w.marks}</strong></span>` : ''}</div>
-      </details>
+      ${marker.block({key, w, points: w.markScheme.map(inline), model: w.model ? `<div class="model"><p class="eyebrow">Model answer</p>${prose(w.model)}</div>` : '', saved: score})}
     </section>`;
   }).join('')}`;
 }
@@ -434,22 +437,24 @@ function cards(t) {
   const known = terms.filter(knows).length, pct = Math.round(known / terms.length * 100);
   const subs = t.subtopics.filter(s => (s.keyTerms || []).length);
   const dot = x => `<i class="fcx-dot ${knows(x) ? 'known' : 'learning'}"></i>${knows(x) ? 'Known' : 'Still learning'}`;
-  const ring = `<div class="fcx-ring" style="--p:${pct}"><b>${pct}%</b><span>known</span></div>`;
+  const ring = `<div class="fcx-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="52"/>${pct ? `<circle class="arc m" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="${pct} 100"/>` : ''}</svg><div><b>${pct}%</b><span>known</span></div></div>`;
   const progress = `<section class="fcx-progress" aria-label="Your flashcard progress">
-    <div class="fcx-sum">${ring}<div class="fcx-stats"><div><b>${known}</b><span><i class="fcx-dot known"></i>Known</span></div><div><b>${terms.length - known}</b><span><i class="fcx-dot learning"></i>Still learning</span></div></div></div>
+    <div class="fcx-side"><div class="fcx-sum">${ring}<div class="fcx-stats"><div><b>${known}</b><span><i class="fcx-dot known"></i>Known</span></div><div><b>${terms.length - known}</b><span><i class="fcx-dot learning"></i>Still learning</span></div></div></div>
+      <p class="fcx-note">${known} of ${terms.length} key terms known in this topic. Pick a lesson to study only its terms.</p></div>
     <div class="fcx-decks">${subs.map(s => { const list = terms.filter(x => x.s === s.id), k = list.filter(knows).length;
-      return `<button type="button" class="fcx-deck${deck.sub === s.id ? ' on' : ''}" data-deck="sub:${esc(s.id)}" aria-pressed="${deck.sub === s.id}"><span class="fcx-dn"><b>${esc(s.id)}</b><small>${esc(s.title || '')}</small></span><span class="fcx-bar"><i style="width:${k / list.length * 100}%"></i></span><span class="fcx-dc">${k}/${list.length}</span></button>`; }).join('')}</div>
+      return `<button type="button" class="fcx-deck${deck.sub === s.id ? ' on' : ''}" data-deck="sub:${esc(s.id)}" aria-pressed="${deck.sub === s.id}"><span class="fcx-dn"><b>Lesson ${esc(s.id)}</b><small>${esc(s.title || '')}</small></span><span class="fcx-bar" aria-hidden="true"><i style="width:${k / list.length * 100}%"></i></span><span class="fcx-dc">${k}/${list.length}</span></button>`; }).join('')}</div>
   </section>`;
   let stage;
-  if (deck.at >= deck.order.length) stage = `<div class="fcx-done">${ring}<h2>Deck finished</h2><p>You know ${known} of ${terms.length} terms in this topic.</p>
-    <div class="fcx-rate"><button class="fcx-go" type="button" data-deck="again">Study unknown terms</button><button class="fcx-chip" type="button" data-deck="all">Restart full deck</button></div></div>`;
+  if (deck.at >= deck.order.length) stage = `<div class="fcx-done">${ring}<h2>Deck finished.</h2><p>You know ${known} of ${terms.length} key terms in this topic.</p>
+    <div class="fcx-rate"><button class="fcx-go" type="button" data-deck="again">Study unknown terms</button><button class="fcx-chip big" type="button" data-deck="all">Restart full deck</button></div></div>`;
   else {
-    const c = terms[deck.order[deck.at]], n = `${deck.at + 1} / ${deck.order.length}`;
-    stage = `<button type="button" class="fcx-big${deck.flipped ? ' is-back' : ''}" data-flip aria-label="${deck.flipped ? 'Definition shown: flip back' : 'Flip to see the definition'}">${deck.flipped
-      ? `<small>Definition · ${n}</small><span class="fcx-def">${inline(c.v)}</span><span class="fcx-meta">${esc(c.k)} · ${esc(c.s)}</span>`
-      : `<small>Key term · ${n}</small><span class="fcx-term">${esc(c.k)}</span><span class="fcx-meta">${dot(c)} · ${esc(c.s)}</span><small class="fcx-hint">Say the definition out loud, then flip</small>`}</button>
-    <div class="fcx-rate">${deck.flipped ? '<button class="fcx-r again" type="button" data-deck="miss">Still learning</button><button class="fcx-r good" type="button" data-deck="know">I knew it</button>' : '<button class="fcx-go" type="button" data-flip>Flip card</button>'}</div>
-    <p class="fcx-keys">Space to flip · ← still learning · → knew it</p>`;
+    const c = terms[deck.order[deck.at]], n = `${deck.at + 1} of ${deck.order.length}`;
+    stage = `<button type="button" class="fcx-big${deck.flipped ? ' is-back' : ''}" data-flip aria-label="${deck.flipped ? 'Definition shown: flip back' : 'Flip to see the definition'}">
+      <span class="fcx-face fcx-front"><small class="fcx-kick">Key term · ${n}</small><span class="fcx-term">${esc(c.k)}</span><span class="fcx-meta">${dot(c)} · Lesson ${esc(c.s)}</span><small class="fcx-hint">Say the definition out loud, then flip</small></span>
+      <span class="fcx-face fcx-back"><small class="fcx-kick">Definition · ${n}</small><span class="fcx-def">${inline(c.v)}</span><span class="fcx-meta">${esc(c.k)} · Lesson ${esc(c.s)}</span></span></button>
+    <div class="fcx-rate" data-when="back"${deck.flipped ? '' : ' hidden'}><button class="fcx-r hard" type="button" data-deck="miss"><b>Still learning</b></button><button class="fcx-r good" type="button" data-deck="know"><b>I knew it</b></button></div>
+    <div class="fcx-rate" data-when="front"${deck.flipped ? ' hidden' : ''}><button class="fcx-go" type="button" data-flip>Flip card</button></div>
+    <p class="fcx-keys"><kbd>Space</kbd> flip <i>·</i> <kbd>←</kbd> or <kbd>1</kbd> still learning <i>·</i> <kbd>→</kbd> or <kbd>2</kbd> knew it</p>`;
   }
   return `<div class="fcx">${progress}
   <section class="fcx-study" aria-label="Study cards">
@@ -457,7 +462,7 @@ function cards(t) {
     <div class="fcx-stage">${stage}</div>
   </section>
   <section class="fcx-gallery" aria-label="All cards"><h2>All cards</h2><p>Tap a card to see its definition.</p>
-    <div class="fcx-grid">${terms.map(x => `<button type="button" class="fcx-tile ${knows(x) ? 'known' : 'learning'}" data-tile aria-expanded="false"><span class="fcx-tag">${dot(x)}</span><b>${esc(x.k)}</b><span class="fcx-back">${inline(x.v)}</span><small>${esc(x.s)}</small></button>`).join('')}</div></section>
+    <div class="fcx-grid">${terms.map(x => `<button type="button" class="fcx-tile ${knows(x) ? 'known' : 'learning'}" data-tile aria-expanded="false"><span class="fcx-tag">${dot(x)}</span><b>${esc(x.k)}</b><span class="fcx-back">${inline(x.v)}</span><small>Lesson ${esc(x.s)}</small></button>`).join('')}</div></section>
   </div>`;
 }
 
@@ -465,7 +470,7 @@ function cards(t) {
 function toolsPage() {
   const tl = TOOLS.find(x => x.id === route.tool), back = route.from && topicById(route.from.split('.')[0]);
   if (tl.id === 'equations' && route.from) presetEquation(route.from);
-  return `<header class="page-head s-${tl.strand}"><p class="crumbs"><a href="#/">Overview</a> / Simulations</p><h1>Simulations &amp; calculators</h1><p>Change one thing at a time and watch what happens, then check your working on calculation questions.</p></header>
+  return `<header class="page-head s-${tl.strand}"><p class="crumbs"><a href="#/">Coordinated Science</a><span>Simulations</span></p><h1>Simulations &amp; calculators</h1><p>Change one thing at a time and watch what happens, then check your working on calculation questions.</p></header>
   ${[['Simulations', TOOLS.filter(x => x.sim)], ['Calculators', TOOLS.filter(x => !x.sim)]].map(([h, list]) => `<p class="tool-group">${h}</p><nav class="chips tool-tabs" aria-label="${h}">${list.map(x => `<a href="${href('tools', x.id)}" class="${x.id === tl.id ? 'on' : ''}" ${x.id === tl.id ? 'aria-current="page"' : ''}>${x.icon} ${esc(x.name)}</a>`).join('')}</nav>`).join('')}
   <section class="tool s-${tl.strand}${tl.sim ? ' is-sim' : ''}"><h2>${tl.icon} ${esc(tl.name)}</h2><p class="fine">${esc(tl.blurb)}</p><div id="tool-root"></div></section>
   ${back ? `<p><a class="btn btn-quiet" href="${href('topic', back.id, 'learn', route.from)}">← Back to ${esc(route.from)}</a></p>` : `<p><a class="btn btn-quiet" href="${href('topic', tl.topic)}">Learn the topic: ${esc(topicById(tl.topic).title)} →</a></p>`}`;
@@ -559,17 +564,6 @@ app.addEventListener('click', async e => {
   }
   if (el('[data-next]') || el('[data-skip]')) { quiz.at++; quiz.choice = null; quiz.wrong = []; quiz.solved = false; render(); return; }
   if (el('[data-restart]')) { quiz.key = ''; render(); return; }
-  if ((x = el('[data-score]'))) {
-    const key = x.dataset.score, max = Number(x.dataset.max);
-    const draft = (drafts[key] || '').trim();
-    if (draft.split(/\s+/).filter(Boolean).length < 4) { toast('Write your answer first: at least a few words.'); app.querySelector(`[data-draft="${CSS.escape(key)}"]`)?.focus(); return; }
-    const ticked = app.querySelectorAll(`[data-mark="${CSS.escape(key)}"]:checked`).length;
-    const first = store.written[key] == null;
-    store.written[key] = Math.min(max, ticked); save();
-    if (first && await earn(10, 'IGCSE written answer marked', 'written/' + key)) toast(`Saved ${store.written[key]}/${max} · +10 GIS Points`);
-    else toast(`Saved ${store.written[key]}/${max}`);
-    render(); return;
-  }
   // flashcards on a topic's Flashcards tab (the revise page flips its own cards in revise.js)
   if (route.page === 'topic' && route.tab === 'cards') {
     if ((x = el('[data-tile]'))) { x.setAttribute('aria-expanded', String(x.classList.toggle('is-flip'))); return; }
@@ -577,7 +571,15 @@ app.addEventListener('click', async e => {
     if ((x = el('[data-deck]'))) { deckAction(t, x.dataset.deck); return; }
   }
 });
-function flipCard() { deck.flipped = !deck.flipped; render(); app.querySelector('.fcx-big')?.focus({preventScroll: true}); }
+function flipCard() {
+  // both faces are already on the card, so a flip only swaps which one shows
+  const el = app.querySelector('.fcx-big'); if (!el) return;
+  deck.flipped = !deck.flipped;
+  el.classList.toggle('is-back', deck.flipped); el.classList.remove('fcx-turn'); void el.offsetWidth; el.classList.add('fcx-turn');
+  el.setAttribute('aria-label', deck.flipped ? 'Definition shown: flip back' : 'Flip to see the definition');
+  app.querySelectorAll('.fcx-stage [data-when]').forEach(x => { x.hidden = (x.dataset.when === 'back') !== deck.flipped; });
+  el.focus({preventScroll: true});
+}
 function deckAction(t, action) {
   const terms = deckTerms(t), all = () => terms.map((_, i) => i);
   if (action === 'know' || action === 'miss') {

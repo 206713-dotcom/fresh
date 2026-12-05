@@ -489,7 +489,7 @@ function printHTML(topic, set, href) {
 function indexHTML(topics, href) {
   return `<div class="ac ac-index">
     <header class="ac-head">
-      <p class="crumbs"><a href="#/">Overview</a> / Class activities</p>
+      <p class="crumbs"><a href="#/">Computer Science</a><span>Class activities</span></p>
       <p class="ac-eyebrow">For teachers</p>
       <h1 class="ac-title">Class activities</h1>
       <p class="ac-lead">Set a self-marking activity in a minute. Students open your link, work through it on their own device, then screenshot their score page.</p>
@@ -517,7 +517,7 @@ function builderHTML(topics, topic, href) {
   const subs = topic.subtopics.map(s => s.id), len = 1, kinds = KINDS.map(k => k.id);
   return `<div class="ac ac-build t-${esc(topic.id)}" data-ac-topic="${esc(topic.id)}" data-ac-mode="build">
     <header class="ac-head">
-      <p class="crumbs"><a href="#/">Overview</a> / <a href="${href('activities')}">Class activities</a> / Topic ${esc(topic.id)}</p>
+      <p class="crumbs"><a href="#/">Computer Science</a><span><a href="${href('activities')}">Class activities</a></span><span>Topic ${esc(topic.id)}</span></p>
       <p class="ac-eyebrow">Class activities · for teachers</p>
       <h1 class="ac-title"><span class="ac-num">${esc(topic.id)}</span> ${esc(topic.title)}</h1>
       <nav class="ac-topics" aria-label="Choose a topic">${topics.map(t => `<a class="t-${esc(t.id)}${t === topic ? ' on' : ''}" href="${href('activities', t.id)}" title="${esc(t.title)}" aria-label="Topic ${esc(t.id)}: ${esc(t.title)}"${t === topic ? ' aria-current="page"' : ''}>${esc(t.id)}</a>`).join('')}</nav>

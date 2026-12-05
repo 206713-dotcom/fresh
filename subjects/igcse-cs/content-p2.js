@@ -3438,7 +3438,7 @@ export const PAPER2 = [
           },
           {
             "h": "Choosing a primary key",
-            "body": "To pick a primary key, look for a field that will **always** be different for every record, both now and in the future. ID numbers or codes (`StudentID`, `GameID`, `OrderNumber`) are designed for exactly this.\n\nBe careful with fields that just happen to be unique in a small sample. In the GAMES table every title is currently different, but `Title` is still a poor choice because a different game could share a name in future. Fields such as `Genre`, `Price`, `Stock` and `ReleaseDate` already contain repeated values, and names and dates of birth are very likely to repeat. If a table has no suitable field, a new ID field is added."
+            "body": "To pick a primary key, look for a field that will **always** be different for every record, both now and in the future. ID numbers or codes (`StudentID`, `GameID`, `OrderNumber`) are designed for exactly this.\n\nBe careful with fields that just happen to be unique in a small sample. In the GAMES table every title is currently different, but `Title` is still a poor choice because a different game could share a name in future. Fields such as `Genre` and `Multiplayer` already contain repeated values, a `Price`, `Stock` or `ReleaseDate` could easily repeat as more games are added, and names and dates of birth are very likely to repeat. If a table has no suitable field, a new ID field is added."
           }
         ],
         "keyTerms": [

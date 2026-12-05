@@ -67,7 +67,7 @@
 .picture figcaption span { padding: 3px 9px; border-radius: 999px; background: var(--tc, #3ef0b0); color: #fff; font: 800 10.5px/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
 .picture > p { margin: 10px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
 .dg { display: block; width: 100%; height: auto; max-height: 300px; font: 600 14px/1 var(--sans); }
-.dg text { fill: var(--ink, #111a2b); }
+.dg:not(.fg) text { fill: var(--ink, #111a2b); }
 .dg text.s { font-size: 11.5px; font-weight: 500; fill: var(--muted, #5b6475); }
 .dg text.k { font-size: 12px; font-weight: 600; fill: var(--muted, #5b6475); }
 .dg text.h { font-size: 14.5px; font-weight: 800; }
