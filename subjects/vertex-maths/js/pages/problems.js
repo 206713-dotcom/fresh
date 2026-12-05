@@ -252,6 +252,7 @@ function one(view, ctx) {
       h('div', {class: 'btn-row pq-help'}, hintBtn, solBtn),
       hintList, sol),
     proofBox,
+    similar(p),
     topic ? h('aside', {class: 'card card-pad pq-topic'},
       h('span', {class: 'resume-icon'}, icon('film', 22)),
       h('div', null, h('p', {class: 'eyebrow'}, 'The idea behind this problem'), h('h2', null, topic.title), topic.summary ? h('p', {class: 'muted', html: rich(topic.summary)}) : null,
@@ -285,4 +286,21 @@ function rubric(p) {
   paint();
   return h('details', {class: 'pq-mark'}, h('summary', null, 'Mark your proof out of 7 (like the IMO) ', total),
     h('p', {class: 'muted small'}, 'Read the worked proof first, then tick only what your own written proof does.'), list);
+}
+
+/** Up to four other problems on the same topic, unsolved first, nearest in difficulty. */
+function similar(p) {
+  const lv = LEVELS.indexOf(p.level);
+  const list = PROBLEMS.filter(x => x.topicId === p.topicId && x.id !== p.id)
+    .sort((a, b) => (!!cp.statusOf(a.id) - !!cp.statusOf(b.id)) || Math.abs(LEVELS.indexOf(a.level) - lv) - Math.abs(LEVELS.indexOf(b.level) - lv))
+    .slice(0, 4);
+  if (!list.length) return null;
+  return h('section', {class: 'card card-pad pq-similar', 'aria-labelledby': 'pq-sim'},
+    h('h2', {class: 'side-h', id: 'pq-sim'}, icon('medal', 16), 'Similar problems'),
+    h('ul', {class: 'tp-cp'}, list.map(x => {
+      const done = cp.statusOf(x.id);
+      return h('li', null, h('a', {href: href('problem', {id: x.id})},
+        h('span', {class: `tp-cp-tick${done ? ' is-done' : ''}`, 'aria-hidden': 'true'}, done ? icon('check', 12) : null),
+        h('span', null, x.title, h('span', {class: 'muted small'}, ` · ${x.track} · ${x.level}`))));
+    })));
 }

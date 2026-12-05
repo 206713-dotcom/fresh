@@ -322,3 +322,4 @@
 .dr-in { max-width: 280px; font-size: 1.6rem; text-align: center; min-height: 58px; }
 .dr-fb { min-height: 1.5em; margin: 0; font-weight: 600; }
 .dr-fb.is-wrong { color: var(--warn-ink); }
+.pq-similar { margin-top: 16px; } .pq-similar .side-h { display: flex; align-items: center; gap: 6px; }

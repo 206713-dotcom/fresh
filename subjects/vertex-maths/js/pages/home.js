@@ -45,6 +45,9 @@ function contestSection(s) {
           h('div', null, h('strong', null, 'IMO prep'), h('p', {class: 'muted small'}, 'Learn to write a proof, then take on official papers.')),
           h('a', {class: 'btn btn-secondary btn-sm', href: '#/imo'}, icon('pen', 16), 'Open')),
         h('div', {class: 'feat-imo'},
+          h('div', null, h('strong', null, 'Speed drill'), h('p', {class: 'muted small'}, '60 seconds of squares, powers, primes and triples.')),
+          h('a', {class: 'btn btn-secondary btn-sm', href: '#/drill'}, icon('bolt', 16), 'Play')),
+        h('div', {class: 'feat-imo'},
           h('div', null, h('strong', null, 'Contest simulator'), h('p', {class: 'muted small'}, 'Timed AMC, UKMT and AIME-style papers, scored with real rules.')),
           h('a', {class: 'btn btn-secondary btn-sm', href: '#/mock'}, icon('clock', 16), 'Sit a paper')))));
 }
