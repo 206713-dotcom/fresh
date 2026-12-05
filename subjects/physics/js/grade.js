@@ -170,6 +170,7 @@
   const SYN = { series: 'series', parallel: 'parallel', maximum: 'max', highest: 'max', greatest: 'max', peak: 'max', minimum: 'min', lowest: 'min', smallest: 'min', initial: 'start', starting: 'start', beginning: 'start' };
   const KO_LAB = { 직렬: 'series', 병렬: 'parallel', 나란히: 'parallel', 지구: 'earth', 달: 'moon', 왼쪽: 'left', 오른쪽: 'right', 꼭대기: 'top', 바닥: 'bottom', 수평: 'horizontal', 수직: 'vertical', 처음: 'start', 시작: 'start', 최대: 'max', 최소: 'min' };
   const UWORDS = new Set('metre metres meter meters second seconds newton newtons joule joules watt watts volt volts amp amps ampere amperes ohm ohms kilogram kilograms gram grams kelvin hertz pascal pascals coulomb coulombs degree degrees percent minute minutes hour hours centimetre centimetres millimetre millimetres kilometre kilometres'.split(' '));
+  const HEDGE = new Set('maybe perhaps possibly probably likely guess guessing either else otherwise alternatively unsure sure think'.split(' '));   // words that hedge a guess do not name a part
   const PART_RE = /\(\s*([a-h]|i{1,3}|iv|vi{0,3})\s*\)|(?:^|(?<=[\s;,]))([a-h])\)(?=\s)/gi;
   const SEPS = /[;\n]|,(?!\d)|\.(?=\s|$)|\b(?:and|or|but|while|whereas|against|versus|vs|then|so|therefore|hence|giving)\b/gi;
   const TOK = /@part_[a-z0-9]+|#[-\d.e+]+/g;
@@ -187,7 +188,7 @@
         if (KO_LAB[b]) out.add(KO_LAB[b]); else Object.entries(KO_LAB).forEach(([k, e]) => { if (k.length > 1 && b.includes(k)) out.add(e); });
         return;
       }
-      if (STOP.has(w) || UWORDS.has(w)) return;
+      if (STOP.has(w) || UWORDS.has(w) || HEDGE.has(w)) return;
       out.add(SYN[w] || stem(w));
     });
     return out;
