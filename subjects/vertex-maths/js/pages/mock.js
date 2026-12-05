@@ -294,11 +294,12 @@ function run(view, ctx) {
     const {store} = ctx;
     // Every answered question counts as practice for its topic: mastery and XP move, and a wrong answer goes
     // into the mistakes notebook for spaced review. Right answers pass no question id, so they never pay the
-    // per-question practice points a second time; the paper itself pays once a day.
+    // per-question practice points a second time; the paper itself pays once a day. A hand-written problem
+    // answered wrong comes back on the Review page a day later, as it does from the problem bank.
     d.items.forEach((it, i) => {
       const ok = s.perItem[i].ok;
       if (ok === null) return;
-      if (it.kind === 'bank') { if (ok) { const p = PROBLEMS.find(x => x.id === it.id); if (p) cp.complete(p, 'solved'); } return; }
+      if (it.kind === 'bank') { const p = PROBLEMS.find(x => x.id === it.id); if (p) { if (ok) cp.complete(p, 'solved'); else cp.miss(p); } return; }
       try {
         store.recordPractice({topic: it.topic, qid: ok ? null : it.id, generated: it.kind === 'gen', correct: ok, firstTry: true,
           level: it.level, typed: paper.style !== 'choice', q: {kind: it.kind, id: it.id, seed: it.seed}});
