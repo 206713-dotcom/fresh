@@ -14,6 +14,7 @@ import {rich} from '../tex.js';
 import {CONTESTS, PROBLEMS} from '../../data/problems.js';
 import * as cp from '../contest-progress.js';
 import {dailyCard} from './mock.js';
+import {history as mockHistory} from '../mock.js';
 
 /** Today's featured contest problem: an unsolved one, the same all day. */
 function featured() {
@@ -267,6 +268,8 @@ export async function render(view, ctx) {
       h('a', {class: 'btn btn-primary', href: '#/test'}, 'Start the level test', icon('arrow', 18)));
   view.append(h('div', {class: 'home-row'}, today, testCard));
   view.append(dailyCard(ctx));
+  const ck = startChecklist(s);
+  if (ck) view.append(ck);
 
   // ---- continue watching: the store's video.at picks the latest; the old per-viewer 'lastVideo' hint
   // (written by earlier versions) only matters for progress saved before video.at existed
@@ -311,3 +314,24 @@ export async function render(view, ctx) {
   if (rep) view.append(h('p', {class: 'muted small home-foot'}, `Last level test: ${fmtDate(rep.at)} · ${plural(rep.n, 'question')}.`));
 }
 
+
+/** First steps for a new student; hidden once every step is done. */
+function startChecklist(s) {
+  const recs = Object.values(s.topics || {});
+  const steps = [
+    ['Choose your level', !!s.courseId, null],
+    ['Take the level test', Object.values(s.tests || {}).some(l => l.length), '#/test'],
+    ['Watch a topic video to the end', recs.some(r => (r.video?.pct ?? 0) >= 0.9), '#/topics'],
+    ['Master a topic', recs.some(r => r.mastered), '#/path'],
+    ['Do a Daily five or sit a mock paper', mockHistory().length > 0, '#/mock'],
+    ['Solve a contest problem', PROBLEMS.some(p => cp.statusOf(p.id)), '#/problems']
+  ];
+  const done = steps.filter(x => x[1]).length;
+  if (done === steps.length) return null;
+  return h('section', {class: 'card card-pad start-list', 'aria-labelledby': 'st-h'},
+    h('div', {class: 'card-head'}, h('h2', {id: 'st-h'}, 'Start here'), h('span', {class: 'muted small tnum'}, `${done} of ${steps.length} done`)),
+    h('ol', {class: 'st-steps'}, steps.map(([label, ok, link]) => h('li', {class: ok ? 'is-done' : ''},
+      h('span', {class: 'st-tick', 'aria-hidden': 'true'}, ok ? icon('check', 14) : null),
+      ok || !link ? h('span', null, label) : h('a', {href: link}, label),
+      h('span', {class: 'sr-only'}, ok ? ' (done)' : ' (to do)')))));
+}
