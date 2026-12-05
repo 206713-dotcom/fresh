@@ -1,6 +1,7 @@
 /* Elements — the entrance: a dance of higher dimensions, topology and special functions.
-   One WebGL2 renderer on the page's #stage canvas, no libraries. Eight mathematical objects, drawn in fine lines on a
-   dark ground, keep moving; the camera glides between them on one smooth spline, circling each in turn:
+   One WebGL2 renderer on the page's #stage canvas, no libraries; the objects themselves are built in el-art.js. Eight
+   mathematical objects, drawn in fine lines on a dark ground (or in inks on white), keep moving; the camera glides
+   between them on one smooth spline, circling each in turn:
      1 Hopf fibration       the 3-sphere made of circles, any two linked once; turning in four dimensions
      2 Spherical harmonics  standing waves Y(ℓ, m) on a sphere, each melting into the next
      3 Trefoil knot         the (2, 3) torus knot as a rope of strands winding round it
@@ -12,23 +13,17 @@
    Lines are anti-aliased ribbons whose width follows depth; lines away from the focus widen and fade (depth of field)
    and far ones fade out. Calm on purpose: a dark ground, no glow, no flashes. Fewer pixels if frames are slow; one
    still picture for people who ask for reduced motion.
-   API: EL.journey.start(canvas, { box, shift }) → { supported, play(), stop(), end(), outro(done), resize(), shift(x),
-        seek(t) }; EL.journey.music() plays a short chord (only when the student has turned music on). */
+   API: EL.journey.start(canvas, { box, shift, light }) → { supported, play(), stop(), end(), outro(done), resize(),
+        shift(x), seek(t), theme(light) }; EL.journey.music() plays a short chord (only when the student has turned music
+        on). */
 (function () {
   'use strict';
   const EL = (window.EL = window.EL || {});
   const J = (EL.journey = EL.journey || {});
+  const A = EL.art, { clamp, smooth, smoother, add, sub, scl, dot, cross, norm, hx } = A.v, { mul, T4, persp, look } = A.m;
   const REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const PI = Math.PI, TAU = PI * 2, PHI = (1 + Math.sqrt(5)) / 2;
-  const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
-  const smooth = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
-  const smoother = (x) => { x = clamp(x, 0, 1); return x * x * x * (x * (6 * x - 15) + 10); };
-  const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-  const scl = (a, s) => [a[0] * s, a[1] * s, a[2] * s], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-  const norm = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+  const PI = Math.PI, TAU = PI * 2;
   const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-  const hx = (s) => [1, 3, 5].map((k) => parseInt(s.slice(k, k + 2), 16) / 255);
   const wrap = (x, p) => { x = ((x % p) + p) % p; return x > p / 2 ? x - p : x; };
 
   /* ---------- what the captions say ---------- */
@@ -43,96 +38,6 @@
     { name: 'Riemann zeta', acc: '255,214,130', eq: `ζ(½ + ${I('it')})`, line: 'Traced as t rises. Only the gold curve, σ = ½, passes through zero; the Riemann hypothesis says every non-trivial zero lies on it.' },
     { name: 'Calabi–Yau', acc: '200,170,255', eq: `${I('z')}${SB('1')}${SP('5')} + ${I('z')}${SB('2')}${SP('5')} = 1`, line: 'A slice of a six-dimensional shape from string theory, projected into three dimensions and turning in four.' }
   ]);
-
-  /* ---------- the lines of each object (12 numbers a segment: its two ends, and colour, lightness, family, order) ---------- */
-  function Lines() { this.a = []; }
-  Lines.prototype.seg = function (p, q, x) { this.a.push(p[0], p[1], p[2], p[3] || 0, q[0], q[1], q[2], q[3] || 0, x[0], x[1], x[2] || 0, x[3] || 0); };
-  Lines.prototype.poly = function (n, at, x) { let p = at(0); for (let k = 1; k <= n; k++) { const q = at(k / n); this.seg(p, q, x); p = q; } };
-  const n4 = (q) => { const l = Math.hypot(q[0], q[1], q[2], q[3]); return q.map((v) => v / l); };
-
-  function hopf() {
-    const L = new Lines(), TH = [0.38, 0.82, 1.26, 1.7];
-    TH.forEach((th, i) => {
-      const c = Math.cos(th / 2), s = Math.sin(th / 2), light = 0.8 + 0.12 * i;
-      for (let j = 0; j < 16; j++) {
-        const lam = (j * TAU) / 16 + i * 0.2;
-        L.poly(120, (u) => { const ps = u * TAU; return [c * Math.cos(ps), c * Math.sin(ps), s * Math.cos(ps - lam), s * Math.sin(ps - lam)]; }, [lam / TAU, light]);
-      }
-    });
-    return L.a;
-  }
-  function cell600() {
-    const V = [], L = new Lines();
-    for (let i = 0; i < 4; i++) for (const s of [1, -1]) { const v = [0, 0, 0, 0]; v[i] = s; V.push(v); }
-    for (let k = 0; k < 16; k++) V.push([0, 1, 2, 3].map((b) => ((k >> b) & 1 ? 0.5 : -0.5)));
-    const base = [PHI / 2, 0.5, 1 / (2 * PHI), 0], perms = [];
-    const P = (a, l) => { if (l === a.length) { perms.push(a.slice()); return; } for (let i = l; i < a.length; i++) { [a[l], a[i]] = [a[i], a[l]]; P(a, l + 1); [a[l], a[i]] = [a[i], a[l]]; } };
-    P([0, 1, 2, 3], 0);
-    const odd = (p) => { let c = 0; for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) if (p[i] > p[j]) c++; return c % 2; };
-    for (const p of perms.filter((p) => !odd(p))) for (let s = 0; s < 8; s++) { const v = [0, 0, 0, 0]; for (let j = 0; j < 4; j++) v[p[j]] = j < 3 && (s >> j) & 1 ? -base[j] : base[j]; V.push(v); }
-    for (let a = 0; a < V.length; a++) for (let b = a + 1; b < V.length; b++) {
-      if (Math.abs(Math.hypot(V[a][0] - V[b][0], V[a][1] - V[b][1], V[a][2] - V[b][2], V[a][3] - V[b][3]) - 1 / PHI) > 1e-6) continue;
-      L.poly(10, (u) => n4(V[a].map((x, k) => x + (V[b][k] - x) * u)), [0, 1]);
-    }
-    return L.a;
-  }
-  function calabiYau() {
-    const L = new Lines(), cp = (r, i, p) => { const m = Math.pow(Math.hypot(r, i), p), a = Math.atan2(i, r) * p; return [m * Math.cos(a), m * Math.sin(a)]; };
-    for (let k1 = 0; k1 < 5; k1++) for (let k2 = 0; k2 < 5; k2++) {
-      const a1 = (TAU * k1) / 5, a2 = (TAU * k2) / 5;
-      const at = (x, y) => {
-        const ch = cp(Math.cosh(x) * Math.cos(y), Math.sinh(x) * Math.sin(y), 0.4), sh = cp(Math.cosh(x) * Math.sin(y), -Math.sinh(x) * Math.cos(y), 0.4);
-        return [ch[0] * Math.cos(a1) - ch[1] * Math.sin(a1), ch[0] * Math.sin(a1) + ch[1] * Math.cos(a1), sh[0] * Math.cos(a2) - sh[1] * Math.sin(a2), sh[0] * Math.sin(a2) + sh[1] * Math.cos(a2)];
-      };
-      const c = (k1 * 5 + k2) / 25;
-      for (let j = 0; j <= 7; j++) { const y = (j / 7) * (PI / 2); L.poly(24, (u) => at(-1.1 + 2.2 * u, y), [c, 1]); }
-      for (let j = 0; j <= 8; j++) { const x = -1.1 + (2.2 * j) / 8; L.poly(16, (u) => at(x, (u * PI) / 2), [c, 0.85]); }
-    }
-    return L.a;
-  }
-  function klein() {
-    const L = new Lines();
-    for (let j = 0; j < 20; j++) { const v = (j * TAU) / 20; L.poly(120, (u) => [u * PI, v, 0, 0], [0, 1, 0]); }
-    for (let j = 0; j < 26; j++) { const u = (j * PI) / 26; L.poly(64, (s) => [u, s * TAU, 0, 0], [0, 0.8, 1]); }
-    return L.a;
-  }
-  function harmonics() {
-    const L = new Lines();
-    for (let j = 1; j < 24; j++) { const th = (j * PI) / 24; L.poly(96, (u) => [th, u * TAU, 0, 0], [0, 1]); }
-    for (let j = 0; j < 32; j++) { const ph = (j * TAU) / 32; L.poly(64, (u) => [u * PI, ph, 0, 0], [0, 0.85]); }
-    return L.a;
-  }
-  function drum() {
-    const L = new Lines();
-    for (let j = 1; j <= 14; j++) { const r = j / 14; L.poly(72, (u) => [r, u * TAU, 0, 0], [0, j === 14 ? 1.15 : 1]); }
-    for (let j = 0; j < 36; j++) { const th = (j * TAU) / 36; L.poly(20, (u) => [u, th, 0, 0], [0, 0.8]); }
-    return L.a;
-  }
-  function rope() {
-    const L = new Lines();
-    for (let j = 0; j < 16; j++) L.poly(360, (u) => [u * TAU, (j * TAU) / 16, 0, 0], [j % 2, 1]);
-    return L.a;
-  }
-  /* ζ(s) by the Dirichlet eta series with Borwein's acceleration (n = 60: about 1e-10 here) */
-  function zeta(sr, si) {
-    const n = 60, d = [1]; let t = 1;
-    for (let i = 1; i <= n; i++) { t *= (4 * (n + i - 1) * (n - i + 1)) / (2 * i * (2 * i - 1)); d.push(d[i - 1] + t); }
-    let er = 0, ei = 0;
-    for (let k = 0; k < n; k++) { const c = ((k % 2 ? -1 : 1) * (d[k] - d[n])) / d[n], l = Math.log(k + 1), m = Math.exp(-sr * l); er -= c * m * Math.cos(si * l); ei += c * m * Math.sin(si * l); }
-    const m2 = Math.exp((1 - sr) * Math.LN2), dr = 1 - m2 * Math.cos(si * Math.LN2), di = m2 * Math.sin(si * Math.LN2), q = dr * dr + di * di;
-    return [(er * dr + ei * di) / q, (ei * dr - er * di) / q];
-  }
-  const ZEROS = [14.134725, 21.022040, 25.010858, 30.424876, 32.935062, 37.586178, 40.918719, 43.327073, 48.005151, 49.773832];
-  function zetaLines() {
-    const L = new Lines(), T = 50, Y = (t) => (t - 25) * 0.3, S = 1.9;
-    for (const [sg, c, l] of [[0.3, 0, 0.6], [0.7, 0, 0.6], [0.5, 1, 1.1]]) {
-      let p = null, pt = 0;
-      for (let k = 0; k <= 1000; k++) { const t = (k / 1000) * T, z = zeta(sg, t), q = [z[0] * S, Y(t), z[1] * S]; if (p) L.seg(p, q, [c, l, pt / T]); p = q; pt = t; }
-    }
-    L.poly(40, (u) => [0, Y(u * T), 0], [0.5, 0.45, 0]);
-    for (const z of ZEROS) L.poly(32, (u) => [0.38 * Math.cos(u * TAU), Y(z), 0.38 * Math.sin(u * TAU)], [1, 1.1, z / T]);
-    return L.a;
-  }
 
   /* ---------- how each kind of object turns its numbers into points (GLSL) ---------- */
   const KINDS = {
@@ -234,62 +139,27 @@ void main() {
 precision highp float;
 in vec4 v_col; in vec3 v_d; out vec4 o;
 void main() { float a = v_col.a * (1.0 - smoothstep(v_d.y - 0.5 * v_d.z, v_d.y + 0.5 * v_d.z, abs(v_d.x))); o = vec4(v_col.rgb * a, a); }`;
-  /* the ground: a deep blue fading to black at the edges, faintly tinted by the object in view; dithered so it never bands */
+  /* the ground: deep blue fading to black at the edges (or white fading to a pale grey), faintly tinted by the object in
+     view; dithered so it never bands */
   const VQ = `#version 300 es
 void main() { vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2)) * 2.0 - 1.0; gl_Position = vec4(p, 0.0, 1.0); }`;
   const FS_BG = `#version 300 es
 precision highp float;
-uniform vec2 u_res; uniform float u_shift; uniform vec3 u_tint; out vec4 o;
+uniform vec2 u_res; uniform float u_shift, u_tk; uniform vec3 u_tint, u_c0, u_c1; out vec4 o;
 float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 void main() {
   vec2 q = (gl_FragCoord.xy / u_res - vec2(0.5 + 0.5 * u_shift, 0.5)) * vec2(u_res.x / u_res.y, 1.0);
   float r = length(q);
-  vec3 c = mix(vec3(0.030, 0.042, 0.080), vec3(0.006, 0.008, 0.016), smoothstep(0.0, 1.15, r)) + u_tint * 0.045 * (1.0 - smoothstep(0.0, 0.9, r));
+  vec3 c = mix(u_c0, u_c1, smoothstep(0.0, 1.15, r));
+  c = mix(c, u_tint, u_tk * (1.0 - smoothstep(0.0, 0.9, r)));
   o = vec4(c + (hash(gl_FragCoord.xy) - 0.5) / 255.0, 1.0);
 }`;
 
-  /* ---------- 4×4 matrices, column-major ---------- */
-  const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o; };
-  const T4 = (p) => new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, p[0], p[1], p[2], 1]);
-  const RX = (a) => { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1]); };
-  const RY = (a) => { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1]); };
-  const RZ = (a) => { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]); };
-  /* a turn of 4D space: by a in the plane of axes i, j and by b in the plane of axes k, l */
-  const R4 = (i, j, a, k, l, b) => { const m = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]), ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
-    m[i * 4 + i] = ca; m[j * 4 + j] = ca; m[i * 4 + j] = sa; m[j * 4 + i] = -sa; m[k * 4 + k] = cb; m[l * 4 + l] = cb; m[k * 4 + l] = sb; m[l * 4 + k] = -sb; return m; };
-  function persp(fy, asp, n, f, shift) { const t = 1 / Math.tan(fy / 2); return new Float32Array([t / asp, 0, 0, 0, 0, t, 0, 0, -shift, 0, (f + n) / (n - f), -1, 0, 0, (2 * f * n) / (n - f), 0]); }
-  function look(e, c, up) { const z = norm(sub(e, c)), x = norm(cross(up, z)), y = cross(z, x); return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]); }
-
-  /* ---------- the eight objects: where they stand, how they are drawn, and how they move ----------
-     h: height of the centre; dist: how far the camera keeps; el: camera heights coming in, passing, leaving */
-  const SH_STATES = [[2, 0], [3, 2], [4, -3], [5, 1], [6, 4], [3, -1], [4, 2], [5, -4], [6, 0], [4, 4]];
-  const shK = SH_STATES.map(([l, m]) => {
-    const am = Math.abs(m), f = (n) => { let r = 1; for (let k = 2; k <= n; k++) r *= k; return r; };
-    const K = Math.sqrt(((2 * l + 1) / (4 * PI)) * (f(l - am) / f(l + am))) * (m ? Math.SQRT2 : 1);
-    const P = (x) => { let pmm = 1, s = Math.sqrt(1 - x * x), fct = 1; for (let i = 1; i <= am; i++) { pmm *= -fct * s; fct += 2; } if (l === am) return pmm; let p1 = x * (2 * am + 1) * pmm; if (l === am + 1) return p1; let pl = 0; for (let n = am + 2; n <= l; n++) { pl = (x * (2 * n - 1) * p1 - (n + am - 1) * pmm) / (n - am); pmm = p1; p1 = pl; } return pl; };
-    let mx = 0; for (let i = 0; i <= 90; i++) for (let j = 0; j < 48; j++) { const th = (i / 90) * PI, ph = (j / 48) * TAU, e = m > 0 ? Math.cos(am * ph) : m < 0 ? Math.sin(am * ph) : 1; mx = Math.max(mx, Math.abs(K * P(Math.cos(th)) * e)); }
-    return K / mx;
-  });
-  const FIGS = [
-    { kind: 's3', lines: hopf, k: 3.1, alpha: 0.78, pal: ['#62d6cf', '#7c8dff', '#c98bff', '#ffb98a'], cyc: 1, h: 0, dist: 25, el: [2, 5, 7],
-      set: (U, t) => { U.m4('u_r4', mul(R4(2, 3, 0.35 * t, 0, 1, 0.12 * t), R4(0, 3, 0.28 * Math.sin(0.13 * t), 1, 2, 0.2 * Math.sin(0.09 * t)))); U.f('u_pw', 1); U.f('u_rmax', 3.2); U.f('u_cw', 0); return mul(RX(0.5), RY(0.05 * t)); } },
-    { kind: 'sh', lines: harmonics, k: 5.2, alpha: 0.7, pal: ['#5ea8ff', '#9cc8ff', '#ffd0a4', '#ff9e6e'], cyc: 0, h: 2, dist: 19, el: [6, 1, -2],
-      set: (U, t) => { const p = t / 2.6, k = Math.floor(p), s = smoother((p - k - 0.45) / 0.55), n = SH_STATES.length, a = ((k % n) + n) % n, b = (a + 1) % n, A = SH_STATES[a], B = SH_STATES[b];
-        U.i4('u_lm', A[0], A[1], B[0], B[1]); U.f2('u_kn', shK[a], shK[b]); U.f('u_s', s); return mul(RY(0.18 * t), RX(0.35)); } },
-    { kind: 'rope', lines: rope, k: 2.2, alpha: 0.85, pal: ['#9fc3ff', '#cfe0ff', '#ffe2a6', '#f4bd5c'], cyc: 0, h: -1, dist: 24, el: [-3, 2, 6],
-      set: (U, t) => { U.f('u_sp', 0.5 * t); U.f('u_tw', 3); U.f('u_rho', 0.42); return mul(RY(0.12 * t), RX(0.55 + 0.2 * Math.sin(0.1 * t))); } },
-    { kind: 's3', lines: cell600, k: 4, alpha: 0.6, pal: ['#6fd0ff', '#7f9cff', '#b08cff', '#f3b8ff'], cyc: 0, h: 1, dist: 23, el: [4, 0, 3],
-      set: (U, t) => { U.m4('u_r4', R4(0, 3, 0.13 * t, 1, 2, 0.21 * t)); U.f('u_pw', 1.18); U.f('u_rmax', 9); U.f('u_cw', 1); return RY(0.03 * t); } },
-    { kind: 'drum', lines: drum, k: 7, alpha: 0.85, pal: ['#4f8dff', '#a9c8ff', '#ffd3b6', '#ff9878'], cyc: 0, h: -3, dist: 25, el: [10, 8, 11],
-      set: (U, t) => { const e = (ph) => 0.15 + 0.85 * Math.pow(0.5 + 0.5 * Math.sin(0.23 * t + ph), 3);
-        U.f4('u_wt', e(0) * Math.cos(0.55 * 5.5201 * t), e(1.6) * Math.cos(0.55 * 5.1356 * t), e(3.2) * Math.cos(0.55 * 7.0156 * t), e(4.7) * Math.cos(0.55 * 9.761 * t)); return RY(0.06 * t); } },
-    { kind: 'klein', lines: klein, k: 2.4, alpha: 0.75, pal: ['#59d2c3', '#5fa8ff', '#8f86ff', '#c792ff'], cyc: 0, h: 0, dist: 21, el: [1, 4, 2],
-      set: (U, t) => { U.f('u_gv', 0.25 * t); U.f('u_gu', 0.12 * t); return mul(RY(0.15 * t), RZ(0.25)); } },
-    { kind: 'zeta', lines: zetaLines, k: 1, alpha: 0.9, pal: ['#6385c4', '#9fb5de', '#ffdc92', '#ffc35a'], cyc: 0, h: 1, dist: 24, el: [3, 6, 8],
-      set: (U, t, rel) => { U.f('u_rev', smooth((rel + 1.5) / 8)); return RY(0.1 * t); } },
-    { kind: 'c2', lines: calabiYau, k: 4.2, alpha: 0.55, pal: ['#6cd3ff', '#8f7dff', '#ff8fc8', '#ffc77d'], cyc: 1, h: 2, dist: 24, el: [5, 2, 3],
-      set: (U, t) => { U.m4('u_r4', R4(0, 2, 0.07 * t, 1, 3, 0.05 * t)); U.f('u_al', 0.5 + 0.18 * t); return mul(RY(0.08 * t), RX(0.3)); } }
-  ];
+  /* ---------- the eight objects (defined in el-art.js) and where each stands: h, the height of its centre; dist, how far
+     the camera keeps; el, the camera's height coming in, passing and leaving ---------- */
+  const STAGE = [['hopf', 0, 25, [2, 5, 7]], ['sh', 2, 19, [6, 1, -2]], ['rope', -1, 24, [-3, 2, 6]], ['cell600', 1, 23, [4, 0, 3]],
+    ['drum', -3, 25, [10, 8, 11]], ['klein', 0, 21, [1, 4, 2]], ['zeta', 1, 24, [3, 6, 8]], ['cy', 2, 24, [5, 2, 3]]];
+  const FIGS = STAGE.map(([name, h, dist, el]) => Object.assign({ name, h, dist, el }, A.FIG[name]));
 
   /* ---------- the camera: one closed spline through three points by each object (in, past, out), looking at the object
      while it passes; between two objects it pulls back and up so both are in view, turning from one to the next ---------- */
@@ -344,18 +214,22 @@ void main() {
     let figs;
     try {
       figs = FIGS.map((f) => {
-        const data = new Float32Array(f.lines()), vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+        const data = A.segments(f.name), vao = gl.createVertexArray(); gl.bindVertexArray(vao);
         gl.bindBuffer(gl.ARRAY_BUFFER, cornerB); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indexB);
         const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
         [1, 2, 3].forEach((loc, k) => { gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 4, gl.FLOAT, false, 48, k * 16); gl.vertexAttribDivisor(loc, 1); });
         gl.bindVertexArray(null);
-        return { ...f, vao, n: data.length / 12, palF: new Float32Array(f.pal.flatMap(hx)), tint: hx(f.pal[1]) };
+        return { ...f, vao, n: data.length / 12 };
       });
     } catch (e) { return no; }
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indexB); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array([0, 1, 2, 2, 1, 3]), gl.STATIC_DRAW);
 
-    let dpr = Math.min(window.devicePixelRatio || 1, innerWidth < 700 ? 1.5 : 1.75), W = 1, H = 1, shift = ui.shift || 0;
+    let dpr = Math.min(window.devicePixelRatio || 1, innerWidth < 700 ? 1.5 : 1.75), W = 1, H = 1, shift = ui.shift || 0, light = !!ui.light;
+    /* on a white screen the same hues are drawn as darker inks */
+    function paint() { figs.forEach((f) => { const P = A.colours(f.name, light); f.palF = new Float32Array(P.flat()); f.tint = P[1]; }); }
+    const acc = (s) => (light ? A.ink(s.split(',').map((v) => v / 255)).map((v) => Math.round(v * 255)).join(',') : s);
+    paint();
     function resize() { W = Math.max(1, Math.round(cv.clientWidth * dpr)); H = Math.max(1, Math.round(cv.clientHeight * dpr)); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } gl.viewport(0, 0, W, H); }
     resize();
 
@@ -364,7 +238,7 @@ void main() {
     function caption(i) {
       if (!box_ || i === capNow) return; capNow = i; clearTimeout(capT); box_.classList.add('out');
       if (i < 0) return;
-      capT = setTimeout(() => { const s = STOPS[i]; box_.style.setProperty('--acc', s.acc); box_.innerHTML = `<p class="gf-name">${s.name}</p><p class="gf-eq">${s.eq}</p><p class="gf-line">${s.line}</p>`; box_.classList.remove('out'); }, 380);
+      capT = setTimeout(() => { const s = STOPS[i]; box_.style.setProperty('--acc', acc(s.acc)); box_.innerHTML = `<p class="gf-name">${s.name}</p><p class="gf-eq">${s.eq}</p><p class="gf-line">${s.line}</p>`; box_.classList.remove('out'); }, 380);
     }
 
     /* ---------- the pointer looks around a little (mouse only) ---------- */
@@ -388,7 +262,8 @@ void main() {
 
       gl.disable(gl.BLEND);
       gl.useProgram(PB.p); gl.uniform2f(PB.u('u_res'), W, H); gl.uniform1f(PB.u('u_shift'), shift);
-      gl.uniform3fv(PB.u('u_tint'), mix(figs[tg.i].tint, figs[tg.j].tint, tg.s));
+      gl.uniform3fv(PB.u('u_tint'), mix(figs[tg.i].tint, figs[tg.j].tint, tg.s)); gl.uniform1f(PB.u('u_tk'), light ? 0.035 : 0.045);
+      gl.uniform3fv(PB.u('u_c0'), light ? [1, 1, 1] : [0.03, 0.042, 0.08]); gl.uniform3fv(PB.u('u_c1'), light ? [0.925, 0.94, 0.965] : [0.006, 0.008, 0.016]);
       gl.bindVertexArray(empty); gl.drawArrays(gl.TRIANGLES, 0, 3);
 
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -397,7 +272,9 @@ void main() {
         const rel = wrap(t - i * CYCLE, PER), fade = smooth((rel + TR) / (TR + 0.4)) * (1 - smooth((rel - SW + 0.4) / (TR + 0.4)));
         if (fade < 0.003) return;
         const P = PK[f.kind]; gl.useProgram(P.p);
-        const M = mul(T4(CEN[i]), f.set(P, t, rel));
+        const U = f.u(t, rel);
+        for (const k in U) { const v = U[k], ty = A.UTYPE[k]; if (ty === 'i4') P.i4(k, v[0], v[1], v[2], v[3]); else if (ty === 'f2') P.f2(k, v[0], v[1]); else if (ty === 'f4') P.f4(k, v[0], v[1], v[2], v[3]); else if (v.length === 16) P.m4(k, v); else P.f(k, v); }
+        const M = mul(T4(CEN[i]), f.model(t));
         P.m4('u_m', M); P.m4('u_vp', VP); P.f2('u_res', W, H); P.f('u_w', wpx); P.f('u_focus', focus); P.f('u_ap', 9 * dpr);
         P.f('u_fade', fade * f.alpha); P.f('u_k', f.k); P.f('u_fogA', 40); P.f('u_fogB', 120); P.f('u_cyc', f.cyc);
         gl.uniform3fv(P.u('u_pal'), f.palF);
@@ -430,6 +307,8 @@ void main() {
       end() { alive = false; api.stop(); removeEventListener('pointermove', onMove); clearTimeout(capT); },
       /* for checks: jump to a moment of the film (seconds) and draw */
       seek(time) { t = time; frame(); },
+      /* switch between the dark and the white screen */
+      theme(l) { light = !!l; paint(); if (box_ && capNow >= 0) box_.style.setProperty('--acc', acc(STOPS[capNow].acc)); if (REDUCED || !raf) frame(); },
       get t() { return t; }, PER, CYCLE, SW, NF
     };
     if (REDUCED) { t = 4; frame(); }

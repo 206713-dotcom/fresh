@@ -13,6 +13,20 @@
   EL.easeOut = (t) => { t = EL.clamp(t, 0, 1); return 1 - Math.pow(1 - t, 3); };
   EL.reduced = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- the screen: dark (the default) or white, chosen by the student and kept in this browser.
+     The page head sets it before anything is drawn; changing it tells the drawings and the film (event 'el-theme'). ---------- */
+  EL.theme = {
+    get: () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'),
+    set(t) {
+      const root = document.documentElement, meta = document.querySelector('meta[name="theme-color"]');
+      if (t === 'light') root.dataset.theme = 'light'; else delete root.dataset.theme;
+      try { localStorage.setItem('el-theme', t === 'light' ? 'light' : 'dark'); } catch (e) {}
+      if (meta) meta.content = t === 'light' ? '#ffffff' : '#051634';
+      document.dispatchEvent(new CustomEvent('el-theme', { detail: EL.theme.get() }));
+    },
+    toggle() { EL.theme.set(EL.theme.get() === 'light' ? 'dark' : 'light'); }
+  };
+
   /* ---------- seeded random numbers (mulberry32) ---------- */
   EL.rng = function (seed) {
     let a = (seed >>> 0) || 1;

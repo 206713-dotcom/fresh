@@ -1,0 +1,74 @@
+/* Elements — the white screen. The student chooses dark (the default) or white with the sun / moon button in the bar
+   or on the start screen (EL.theme in el-core.js; the page head sets <html data-theme="light"> before anything is
+   drawn). On white, the black parts of the pages turn white and the light grey reading sections stay as they are. The
+   lecture board and the calculator panel stay dark on both screens, like a screen inside the page. */
+
+/* the sun shows on the dark screen (press for white), the moon on the white one (press for dark) */
+.i-moon { display: none; }
+:root[data-theme="light"] .i-sun { display: none; }
+:root[data-theme="light"] .i-moon { display: inline; }
+
+:root[data-theme="light"] {
+  --txt: #1d1d1f; --gray: #6e6e73; --tile: #f5f5f7; --tile2: #ececf0;
+  --blue: #0071e3; --cyan: #0a7cc0;
+  --grad: linear-gradient(180deg, #1d1d1f 30%, #3a6fd2 100%);
+}
+:root[data-theme="light"] body { background: #fff; }
+:root[data-theme="light"] body.nostage { background: radial-gradient(120% 80% at 50% 20%, #eaf1ff 0%, #ffffff 60%) fixed; }
+:root[data-theme="light"] #stage { background: #fff; }
+
+/* parts that stay dark on both screens */
+:root[data-theme="light"] :is(.tl, .lx-stage, .ax-board, .lx:fullscreen) { --txt: #f5f5f7; --gray: #86868b; --tile: #161617; --tile2: #1d1d1f; --blue: #2997ff; --cyan: #64d2ff; color: var(--txt); }
+
+/* the start screen */
+:root[data-theme="light"] .gate { background: radial-gradient(90% 120% at 0% 50%, rgba(255,255,255,.84) 0%, rgba(255,255,255,.45) 42%, rgba(255,255,255,0) 70%); }
+:root[data-theme="light"] body.gated.nostage .gate { background: radial-gradient(120% 80% at 70% 40%, #e6efff 0%, #f6f8fc 60%, #fff 100%); }
+@media (max-width: 900px) {
+  :root[data-theme="light"] .gate { background: linear-gradient(180deg, rgba(255,255,255,.86) 0%, rgba(255,255,255,.45) 46%, rgba(255,255,255,0) 62%, rgba(255,255,255,.7) 100%); }
+}
+:root[data-theme="light"] .gate-name { color: rgba(29,29,31,.85); }
+:root[data-theme="light"] .gate-ic { background: rgba(0,0,0,.06); }
+:root[data-theme="light"] .gate-ic:hover { background: rgba(0,0,0,.1); }
+:root[data-theme="light"] .gate-sub { color: rgba(29,29,31,.72); }
+:root[data-theme="light"] .gate-load { background: rgba(0,0,0,.08); }
+:root[data-theme="light"] .gf-name { color: rgba(29,29,31,.6); }
+:root[data-theme="light"] .gf-eq { text-shadow: 0 1px 10px rgba(255,255,255,.95); }
+:root[data-theme="light"] .gf-line { color: rgba(29,29,31,.86); text-shadow: 0 1px 12px rgba(255,255,255,.95); }
+:root[data-theme="light"] .gate-what summary { color: rgba(29,29,31,.7); }
+:root[data-theme="light"] .gate-what summary:hover { color: #000; }
+:root[data-theme="light"] .gate-what[open] { background: rgba(255,255,255,.92); box-shadow: 0 12px 40px rgba(0,0,0,.12), 0 0 0 1px rgba(0,0,0,.06); }
+
+/* the bar */
+:root[data-theme="light"] .gn { background: rgba(255,255,255,.82); border-bottom-color: rgba(0,0,0,.08); }
+:root[data-theme="light"] .gn-links a { color: rgba(29,29,31,.72); }
+:root[data-theme="light"] .gn-links a:hover, :root[data-theme="light"] .gn-links a.on { color: #000; }
+:root[data-theme="light"] .gn-sep { background: rgba(0,0,0,.14); }
+:root[data-theme="light"] .gn-tools .tb-b, :root[data-theme="light"] .gn-search { color: rgba(29,29,31,.72); }
+:root[data-theme="light"] .gn-tools .tb-b:hover, :root[data-theme="light"] .gn-search:hover { color: #000; background: rgba(0,0,0,.06); }
+
+/* buttons and tiles that sit on the page itself */
+:root[data-theme="light"] .pill.glass { background: rgba(0,0,0,.045); box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+:root[data-theme="light"] .pill.glass:hover { background: rgba(0,0,0,.075); }
+:root[data-theme="light"] .td { background: rgba(245,245,247,.82); box-shadow: inset 0 0 0 1px rgba(0,0,0,.05); }
+:root[data-theme="light"] .td:hover { background: #ececf0; }
+:root[data-theme="light"] .choose-s { color: rgba(29,29,31,.72); }
+:root[data-theme="light"] .cc { box-shadow: inset 0 0 0 1px rgba(0,0,0,.05); }
+:root[data-theme="light"] .cc-add { background: transparent; box-shadow: inset 0 0 0 1.5px rgba(0,0,0,.12); }
+:root[data-theme="light"] .cc-add:hover { background: rgba(0,0,0,.03); }
+:root[data-theme="light"] .cc-bar, :root[data-theme="light"] .cp-bar { background: rgba(0,0,0,.08); }
+:root[data-theme="light"] :is(.cc-art, .cp-art) svg * { stroke: rgba(29,29,31,.45); }
+:root[data-theme="light"] :is(.cc-art, .cp-art) .a { stroke: var(--blue); }
+:root[data-theme="light"] :is(.cc-art, .cp-art) .g { stroke: rgba(29,29,31,.14); }
+:root[data-theme="light"] :is(.cc-art, .cp-art) .d { fill: var(--cyan); stroke: none; }
+:root[data-theme="light"] .ph-tabs a { color: rgba(29,29,31,.75); box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+:root[data-theme="light"] .ph-tabs a:hover { color: #000; background: rgba(0,0,0,.05); }
+:root[data-theme="light"] .ph-tabs a[aria-current] { background: #1d1d1f; color: #fff; }
+
+/* a lesson's steps: the one you are on is dark */
+:root[data-theme="light"] .step:hover { background: #e3e3e8; }
+:root[data-theme="light"] .step-i { border-color: rgba(29,29,31,.3); }
+:root[data-theme="light"] .step.on { background: #1d1d1f; color: #fff; }
+:root[data-theme="light"] .step.on small { color: rgba(255,255,255,.7); }
+:root[data-theme="light"] .step.on:not(.done) .step-i { border-color: #fff; }
+:root[data-theme="light"] .lb.tab-watch { background: #fff; }
+:root[data-theme="light"] .pn { background: #fff; border-top-color: rgba(0,0,0,.08); }

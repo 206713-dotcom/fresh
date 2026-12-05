@@ -6,7 +6,9 @@
   const EL = window.EL, $ = EL.$, $$ = EL.$$, esc = EL.esc, chev = '<span class="chev" aria-hidden="true">›</span>';
   const P = (EL.pages = {});
   const book = (id) => EL.books.find((b) => b.id === id);
-  const head = (k, t, sub, extra = '') => `<header class="ph" id="ph"><div class="ph-in"><p class="ph-k">${k}</p><h1 class="ph-t">${t}</h1>${sub ? `<p class="ph-sub">${sub}</p>` : ''}${extra}</div></header>`;
+  /* each page's header has a still line drawing from the film at its right (el-art.js) */
+  const ART = { 'Your courses': 'courses', Study: 'study', Review: 'review', Tests: 'tests', 'Test result': 'tests', Plan: 'plan', 'Question set': 'sets', Practise: 'sets', Activity: 'activity' };
+  const head = (k, t, sub, extra = '') => `<header class="ph" id="ph"><canvas class="ph-art" data-art="${ART[k] || 'study'}" aria-hidden="true"></canvas><div class="ph-in"><p class="ph-k">${k}</p><h1 class="ph-t">${t}</h1>${sub ? `<p class="ph-sub">${sub}</p>` : ''}${extra}</div></header>`;
   const body = (html) => `<div class="pb"><div class="pb-in">${html}</div></div>`;
   const mine = () => (EL.my.courses().length ? EL.my.courses() : EL.books.map((b) => b.id));
   EL.studied = (id) => !!(EL.P.r[id] || (EL.P.w[id] || 0) > 60 || (EL.P.p[id] && EL.P.p[id][1]) || EL.rev.has(id));
