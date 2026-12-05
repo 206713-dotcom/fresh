@@ -60,8 +60,10 @@
   XQ.check = (p, src) => {
     const T = inUnit(src, p.u) || tokens(src), W = p.n || []; if (T.length < W.length) return false;
     if (W.length === 1) return okOne(T[T.length > 1 && p.last ? T.length - 1 : 0], W[0], p);
-    if (p.ord) return W.every((w, i) => okOne(T[i], w, p));
-    const used = new Set(); return W.every((w) => { const i = T.findIndex((t, j) => !used.has(j) && okOne(t, w, p)); if (i < 0) return false; used.add(i); return true; });
+    /* a value that answers none of the numbers asked is a guess, and a list with a guess in it does not score */
+    const noGuess = (used) => T.every((t, j) => used.has(j) || W.some((w) => okOne(t, w, p)));
+    if (p.ord) return W.every((w, i) => okOne(T[i], w, p)) && noGuess(new Set(W.map((w, i) => i)));
+    const used = new Set(); return W.every((w) => { const i = T.findIndex((t, j) => !used.has(j) && okOne(t, w, p)); if (i < 0) return false; used.add(i); return true; }) && noGuess(used);
   };
 
   /* ---------- the paper each kind of question is like ---------- */

@@ -169,7 +169,7 @@
     src = String(src).trim(); if (!src) return false;
     if (p.e) {
       const s = src.replace(/^\s*[a-z]\s*(\(\s*[a-z]\s*\))?\s*=/i, '').replace(/^\s*(f'|dy\/dx)\s*\(?x?\)?\s*=/i, '').replace(p.diffConst ? /\+\s*c\s*$/i : /$^/, '');
-      if (EL.sameExpr(s, p.e, p.vars || ['x'])) return true;
+      if (EL.sameExpr(s, p.e, p.vars || ['x'])) return !EL.formIssue(p, s);
       if (p.diffConst) { const f = EL.parse(s), g = EL.parse(p.e); if (!f || !g) return false; const d = []; for (const x of [0.4, 0.9, 1.3, 1.8]) { try { d.push(f({ x }) - g({ x })); } catch (e) { return false; } } return d.every((v) => isFinite(v) && Math.abs(v - d[0]) < 1e-6); }
       return false;
     }
@@ -249,7 +249,7 @@
     const right = (i, v) => {
       const p = parts[i], m = p.m || 1, second = st.tries[i] > 1, el = P[i], note = v ? EL.ansNote(p, v) : '';
       st.got[i] = second ? Math.max(0, m - 1) : m; st.auto[i] = true; el.classList.add('ok');
-      el.querySelector('.qp-fb').innerHTML = `<p class="fb ok">${second ? `Right on the second try: ${st.got[i]} of ${m} mark${m > 1 ? 's' : ''}.` : `Right: ${m} mark${m > 1 ? 's' : ''}.`}${note}</p>`;
+      el.querySelector('.qp-fb').innerHTML = `<p class="fb ok">${second ? `Right on the second try: ${st.got[i]} of ${m} mark${m > 1 ? 's' : ''}, because a second try costs one mark (an exam gives no second chance).` : `Right: ${m} mark${m > 1 ? 's' : ''}.`}${note}</p>`;
       const inp = el.querySelector('.q-in'); if (inp) inp.disabled = true; const b = el.querySelector('.qp-f .pill'); if (b) b.disabled = true;
       const ms = el.querySelector('.qp-ms'); ms.innerHTML = msHtml(p); ms.hidden = false;
     };
@@ -259,7 +259,7 @@
         f.onsubmit = (e) => {
           e.preventDefault(); const inp = f.querySelector('.q-in'), v = inp.value.trim(); if (!v || inp.disabled) return;
           st.ans[i] = v; st.tries[i]++;
-          if (checkPart(parts[i], v)) { right(i, v); finish(); return; }
+          if (checkPart(asked(i), v)) { right(i, v); finish(); return; }
           const why = EL.diagnose(asked(i), v);
           if (st.tries[i] >= 2) reveal(i, `<p class="fb no">Not this time.${why ? ' ' + why : ''} Compare your working with the mark scheme and give yourself any method marks you earned.</p>`);
           else el.querySelector('.qp-fb').innerHTML = `<p class="fb try">Not quite. ${why || 'Check your working.'} Try once more.</p>`;
@@ -276,7 +276,7 @@
     function mark() {
       P.forEach((el, i) => {
         const p = parts[i], a = autoP(p), m = p.m || 1;
-        if (a && st.got[i] == null) { if (checkPart(p, st.ans[i])) { st.got[i] = m; st.auto[i] = true; } else st.got[i] = 0; }
+        if (a && st.got[i] == null) { if (checkPart(asked(i), st.ans[i])) { st.got[i] = m; st.auto[i] = true; } else st.got[i] = 0; }
         if (a) { const why = !st.auto[i] && st.ans[i] ? EL.diagnose(asked(i), st.ans[i]) : ''; el.querySelector('.qp-fb').innerHTML = st.auto[i] ? `<p class="fb ok">Right: ${m} mark${m > 1 ? 's' : ''}.</p>` : st.ans[i] ? `<p class="fb no">Your answer, ${esc(st.ans[i])}, is not right.${why ? ' ' + why : ''} If your working earned method marks, give them to yourself below.</p>` : '<p class="fb no">No answer given.</p>'; }
         if (st.auto[i]) el.classList.add('ok');
         const ms = el.querySelector('.qp-ms'); ms.innerHTML = msHtml(p); ms.hidden = false;

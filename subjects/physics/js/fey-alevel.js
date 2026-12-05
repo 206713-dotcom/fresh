@@ -101,9 +101,9 @@ WL.fy('al-energy', [
 WL.fy('al-equilibrium', [
   'A ladder against a smooth wall is safe when steep and slides out when its foot is too far from the wall. The danger depends on the angle, not just the weight.',
   'For balance, the forces must cancel and the turning effects about any point must cancel. A smooth wall can only push horizontally, so the floor has to supply both the upward push and a sideways friction force. The shallower the ladder, the more friction it needs.',
-  'Take moments about the foot: the wall’s push N_w × L sin θ must balance the weight W × (L/2) cos θ, so N_w = (W/2) cot θ. Friction must equal N_w and can be at most μW, so the ladder slips when cot θ > 2μ.',
+  'Take moments about the foot: the wall’s push N_w × L sin θ must balance the weight W × (L/2) cos θ, so N_w = (W/2) cot θ. Friction must equal N_w. The wall is smooth, so it gives no upward push and the floor carries the whole weight W; friction can then be at most μW, so the ladder slips when cot θ > 2μ.',
   'With μ = 0.4 the ladder slips once cot θ > 0.8, below about 51° from the ground. The usual safety rule of one out for every four up (about 75°) leaves a wide margin.',
-  'A person climbing changes everything: their weight higher up the ladder raises the friction needed, which is why ladders often slip as you near the top.'
+  'A person climbing changes everything: their weight higher up the ladder raises the friction needed, which is why ladders often slip as you near the top. A rough wall helps: with friction μ_w there too, the ladder slips only when tan θ < (1 − μμ_w)/2μ.'
 ]);
 WL.fy('al-fluids', [
   'A hot-air balloon rises, a helium balloon rises faster, and a submarine can hover at any depth.',
@@ -151,7 +151,7 @@ WL.fy('al-materials', [
   'A thin steel guitar string holds a tension of about 70 N and stretches only a few millimetres along its whole length, while a rubber band the same thickness doubles its length under a few newtons.',
   '**Stress**, force per area, is what the material feels at each point; **strain**, the fractional stretch, is how it responds. Their ratio, the **Young modulus**, belongs to the material, not the object: steel’s bonds are about a hundred thousand times stiffer than rubber’s tangled chains.',
   'Dividing by area and length removes the object’s size. A rod twice as thick has twice as many bonds sharing the load; a rod twice as long has twice as many bonds in a row, each stretching the same. So E = σ/ε measures the stiffness of the bonds themselves.',
-  'Steel has E ≈ 200 GPa. A 1 mm diameter wire, 2 m long, holding 50 kg: σ = 490 / 7.85 × 10⁻⁷ ≈ 6.2 × 10⁸ Pa, strain 3.1 × 10⁻³, so it stretches about 6 mm.',
+  'Steel has E ≈ 200 GPa. A 1 mm diameter piano wire (high-tensile steel), 2 m long, holding 50 kg: σ = 490 / 7.85 × 10⁻⁷ ≈ 6.2 × 10⁸ Pa, strain 3.1 × 10⁻³, so it stretches about 6 mm. A mild-steel wire would not: it yields at about 250 MPa and would stretch for good. Every steel has nearly the same E; what differs is how much stress it takes before it yields.',
   'Beyond the elastic limit metals flow plastically as defects move through them. And rubber’s stiffness comes from entropy, its chains uncoiling, not from stretched bonds, which is why rubber gets stiffer when heated.'
 ]);
 WL.fy('al-medical', [

@@ -101,9 +101,10 @@
     const mode = r.int(0, 2);
     if (mode === 0) { const p = r.nz(-9, 9), q = r.nz(-9, 9), a = r() < 0.3 ? 2 : 1;
       /* a(x - p/a ...) keep simple: (ax - p)(x - q) */
-      const co = [a, -(p + a * q), p * q];
+      /* factorised completely: 2x^2 + 10x + 8 = 2(x + 4)(x + 1), never (2x + 8)(x + 1) */
+      const co = [a, -(p + a * q), p * q], g = EL.gcd(a, p), f1 = P([a / g, -p / g]);
       return { q: `Solve $${P(co)} = 0$ by factorising.`, how: nums, nums: [p / a, q], a: `x = ${F(p, a)} \\text{ or } x = ${q}`,
-        sol: [`${P(co)} = (${P([a, -p])})(${P([1, -q])})`, `${P([a, -p])} = 0 \\Rightarrow x = ${F(p, a)}`, `${P([1, -q])} = 0 \\Rightarrow x = ${q}`] }; }
+        sol: [`${P(co)} = ${g > 1 ? g : ''}(${f1})(${P([1, -q])})`, `${f1} = 0 \\Rightarrow x = ${F(p, a)}`, `${P([1, -q])} = 0 \\Rightarrow x = ${q}`] }; }
     if (mode === 1) { const b = r.nz(-6, 6) * 2, c = r.int(-9, 9);
       return { q: `Write $${P([1, b, c])}$ in the form $(x + p)^2 + q$. Type $p$ then $q$.`, how: 'Type p, q separated by a comma.', nums: [b / 2, c - b * b / 4], ordered: true, a: `(x ${b < 0 ? '-' : '+'} ${Math.abs(b / 2)})^2 ${c - b * b / 4 < 0 ? '-' : '+'} ${Math.abs(c - b * b / 4)}`,
         sol: [`\\text{Halve the coefficient of } x: p = ${b / 2}`, `q = ${c} - ${b / 2}^2 = ${c - b * b / 4}`] }; }

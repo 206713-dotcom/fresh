@@ -328,7 +328,7 @@
       await EL.bank.load(R.items.filter((it) => it.k === 'bank').map((it) => it.q.split(':')[0]));
       const st = R.items.map((it, i) => {
         const x = EL.qOf(it), s = R.st[i] || { ans: x.p.map(() => ''), got: x.p.map(() => null), auto: x.p.map(() => false), tries: x.p.map(() => 0) };
-        x.p.forEach((p, j) => { if (s.got[j] != null) return; if (p.n || p.e) { if (EL.checkPart(p, s.ans[j])) { s.got[j] = p.m || 1; s.auto[j] = true; } else s.got[j] = 0; } });
+        x.p.forEach((p, j) => { if (s.got[j] != null) return; if (p.n || p.e) { if (EL.checkPart(Object.assign({}, p, { q: [x.p.length === 1 ? x.q : '', p.q].filter(Boolean).join(' ') }), s.ans[j])) { s.got[j] = p.m || 1; s.auto[j] = true; } else s.got[j] = 0; } });
         return s;
       });
       const res = { when: EL.day(), at: R.at, title: R.title, b: R.cfg.b, ids: R.cfg.ids, d: R.cfg.d, calc: R.cfg.calc, lim: R.lim, used: Math.min(R.lim || 1e9, Math.round((Date.now() - R.at) / 1000)), timeUp, items: R.items, st };

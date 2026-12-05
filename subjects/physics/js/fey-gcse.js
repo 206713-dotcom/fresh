@@ -91,6 +91,13 @@ WL.fy('gcse-lenses', [
   'A lens with f = 10 cm and an object 15 cm away: 1/v = 1/10 − 1/15 = 1/30, so the image is 30 cm away, twice the size and inverted. With the object at 5 cm, 1/v = 1/10 − 1/5 = −1/10: a virtual image 10 cm away on the object’s side, twice the size.',
   'Real lenses do not bring every colour, or every ray, to the same point (chromatic and spherical aberration), and the thin-lens formula assumes rays close to the axis.'
 ]);
+WL.fy('gcse-magnets', [
+  'A fridge magnet holds a sheet of paper against the door but ignores a copper coin, and a compass needle swings to point north wherever you carry it.',
+  'Think of iron as made of tiny magnetised regions, called domains, pointing every which way, so their effects cancel. A magnet nearby makes the domains that point along its field grow and the others shrink, so the iron becomes a magnet itself, with its near end the opposite pole, and it is pulled in. Copper has no domains, so nothing happens.',
+  'Why do like poles repel? At this level it is a fact found by experiment, and the field is defined to fit it: the field’s direction is the push on a north pole, so field lines leave a north pole. Deeper down, all magnetism comes from moving charges and from the spin of electrons.',
+  'The Earth’s field is about 50 μT. A fridge magnet gives about 5 mT at its surface, a hundred times more, and a strong neodymium magnet about 0.5 T: ten thousand times the Earth’s field. That is why a compass close to a magnet ignores north.',
+  'The domain picture does not say where each domain’s magnetism comes from: the spin of electrons, a quantum property with no everyday explanation. It also leaves out the fact that an electric current makes a magnetic field, which is how electromagnets work.'
+]);
 WL.fy('gcse-magnetism', [
   'A loose wire carrying a current jumps sideways between the poles of a magnet. Reverse the current and it jumps the other way.',
   'The moving charges in the wire feel a sideways push from the magnetic field, at right angles both to the field and to the current. The wire’s own field adds to the magnet’s on one side and cancels it on the other, and the wire is pushed towards the weaker side: the **motor effect**.',

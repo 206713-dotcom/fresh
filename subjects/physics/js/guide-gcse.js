@@ -446,7 +446,7 @@ WL.gd('gcse-waves', {
       'A wave carries energy without carrying matter: the water in a ripple only bobs up and down while the ripple travels on.'
     ], { n: 0, c: ['A wave has a period of 0.25 s. What is its frequency?', 'f = 1 ÷ T = 1 ÷ 0.25 = 4.0 Hz.'] }],
     ['The wave equation', [
-      'In one period T the wave moves forward one wavelength λ, so its speed is λ ÷ T, which is fλ. The speed is usually set by the medium; the frequency is set by the source.'
+      'In one period T the wave moves forward one wavelength λ, so its speed is λ ÷ T, which is fλ. The speed is set by the medium and the frequency by the source; for some waves, such as deep-water waves, the speed also depends on the frequency (dispersion).'
     ], { n: 1, e: 'v = f\\,\\lambda', x: ['Ripples in a tank have a wavelength of 2.0 cm and a frequency of 15 Hz. How fast do they travel?', ['Convert: λ = 0.020 m.', 'v = f × λ = 15 × 0.020 = 0.30 m/s.'], '0.30 m/s'], c: ['A mobile phone signal travels at 3.0 × 10⁸ m/s with a frequency of 900 MHz. What is its wavelength?', 'λ = v ÷ f = 3.0 × 10⁸ ÷ 9.0 × 10⁸ = 0.33 m.'] }],
     ['Transverse and longitudinal', [
       'In a **transverse** wave the oscillations are at right angles to the direction of travel: light and all electromagnetic waves, ripples on water, waves on a rope, seismic S-waves.',
@@ -578,7 +578,7 @@ WL.gd('gcse-sound', {
     ['Ultrasound', [
       '**Ultrasound** is sound above 20 kHz. Its short wavelength gives fine detail. Ships use it in sonar to find the depth of the sea and shoals of fish; engineers use it to find hidden cracks in metal.',
       'Doctors send pulses into the body; echoes from each boundary between tissues build up the picture, without the ionising radiation of X-rays, which is why it is safe for scanning unborn babies.'
-    ], { n: 4, x: ['A medical scanner uses 2.0 MHz ultrasound. Sound travels at 1500 m/s in soft tissue. What is the wavelength, and how long does an echo take to return from a boundary 6.0 cm deep?', ['λ = v ÷ f = 1500 ÷ 2 000 000 = 0.00075 m = 0.75 mm.', 'There and back: t = 2 × 0.060 ÷ 1500 = 0.000080 s.'], '0.75 mm; 80 microseconds'], c: ['Why is ultrasound, not X-rays, used to check on an unborn baby?', 'Ultrasound is not ionising, so it does not damage the baby’s cells.'] }]
+    ], { n: 4, x: ['A medical scanner uses 2.0 MHz ultrasound. Sound travels at 1540 m/s in soft tissue. What is the wavelength, and how long does an echo take to return from a boundary 6.0 cm deep?', ['λ = v ÷ f = 1540 ÷ 2 000 000 = 0.00077 m = 0.77 mm.', 'There and back: t = 2 × 0.060 ÷ 1540 = 0.000078 s.'], '0.77 mm; 78 microseconds'], c: ['Why is ultrasound, not X-rays, used to check on an unborn baby?', 'Ultrasound is not ionising, so it does not damage the baby’s cells.'] }]
   ],
   m: [
     ['Forgetting to halve for an echo.', 'The sound covers the distance twice: there and back.'],
