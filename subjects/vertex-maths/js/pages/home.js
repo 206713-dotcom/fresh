@@ -13,6 +13,7 @@ import {GOAL} from '../store.js';
 import {rich} from '../tex.js';
 import {CONTESTS, PROBLEMS} from '../../data/problems.js';
 import * as cp from '../contest-progress.js';
+import {dailyCard} from './mock.js';
 
 /** Today's featured contest problem: an unsolved one, the same all day. */
 function featured() {
@@ -42,7 +43,10 @@ function contestSection(s) {
         h('ul', {class: 'chip-list'}, CONTESTS.map(x => h('li', null, h('a', {class: 'chip chip-outline', href: href('contest', {id: x.id})}, x.name)))),
         h('div', {class: 'feat-imo'},
           h('div', null, h('strong', null, 'IMO prep'), h('p', {class: 'muted small'}, 'Learn to write a proof, then take on official papers.')),
-          h('a', {class: 'btn btn-secondary btn-sm', href: '#/imo'}, icon('pen', 16), 'Open')))));
+          h('a', {class: 'btn btn-secondary btn-sm', href: '#/imo'}, icon('pen', 16), 'Open')),
+        h('div', {class: 'feat-imo'},
+          h('div', null, h('strong', null, 'Contest simulator'), h('p', {class: 'muted small'}, 'Timed AMC, UKMT and AIME-style papers, scored with real rules.')),
+          h('a', {class: 'btn btn-secondary btn-sm', href: '#/mock'}, icon('clock', 16), 'Sit a paper')))));
 }
 
 /** Unit cells of the n-th odd layer (the L-shape that turns an (n−1)² square into n²). */
@@ -259,6 +263,7 @@ export async function render(view, ctx) {
       h('p', {class: 'muted'}, 'A 15–20 minute adaptive test. It recommends a level, estimates your award band and builds your study path.'),
       h('a', {class: 'btn btn-primary', href: '#/test'}, 'Start the level test', icon('arrow', 18)));
   view.append(h('div', {class: 'home-row'}, today, testCard));
+  view.append(dailyCard(ctx));
 
   // ---- continue watching: the store's video.at picks the latest; the old per-viewer 'lastVideo' hint
   // (written by earlier versions) only matters for progress saved before video.at existed

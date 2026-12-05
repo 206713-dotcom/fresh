@@ -42,6 +42,9 @@ export const PAPERS = [
   {id: 'aime', name: 'AIME', contest: 'aime', level: 'senior', questions: 15, minutes: 180, style: 'integer',
     tiers: ['contest', 'advanced', 'olympiad'], ramp: [0.6, 2.9],
     scoring: {correct: 1, blank: 0, wrong: 0}, rules: '15 questions in 3 hours. Every answer is an integer from 0 to 999. 1 point each.'},
+  {id: 'daily', name: 'Daily five', contest: null, level: null, questions: 5, minutes: 10, style: 'typed',
+    tiers: null, ramp: [-1, 1.2], daily: true,
+    scoring: {correct: 1, blank: 0, wrong: 0}, rules: 'Five typed-answer questions in 10 minutes. The same paper for everyone at your level today; a new one tomorrow.'},
   {id: 'sprint', name: 'Sprint', contest: null, level: null, questions: 10, minutes: 15, style: 'typed',
     tiers: null, ramp: [-1, 1.6],
     scoring: {correct: 1, blank: 0, wrong: 0}, rules: '10 typed-answer questions in 15 minutes, getting harder as you go. A quick warm-up at your level.'}
@@ -50,9 +53,17 @@ export const paperById = id => PAPERS.find(p => p.id === id) ?? null;
 
 /** The short version of a paper: 10 questions (AIME 5), time scaled, same ramp and scoring. */
 export function paperShape(paper, short) {
-  if (!short || paper.id === 'sprint') return {n: paper.questions, minutes: paper.minutes};
+  if (!short || paper.id === 'sprint' || paper.daily) return {n: paper.questions, minutes: paper.minutes};
   const n = paper.style === 'integer' ? 5 : 10;
   return {n, minutes: Math.max(10, Math.round(paper.minutes * n / paper.questions))};
+}
+
+/** The scoring rules in words, for a paper of n questions. */
+export function scoringText(paper, n) {
+  if (paper.marks) { const k = Math.round(n * 0.6); return `Questions 1–${k} score 5 marks and ${k + 1}–${n} score 6. No penalty for a wrong answer.`; }
+  if (paper.scoring.blank) return `${paper.scoring.correct} points for a correct answer, ${paper.scoring.blank} for a blank, 0 for a wrong answer, so guessing is a choice.`;
+  if (paper.style === 'integer') return 'Every answer is an integer from 0 to 999. 1 point each.';
+  return '1 point each. No penalty for a wrong answer.';
 }
 
 /** Marks for question i (0-based) of a paper of n questions. */
@@ -135,7 +146,7 @@ export function buildPaper(paper, topics, {seed = Date.now() >>> 0, short = fals
   const r = new R(`mock|${paper.id}|${seed}`);
   const {n, minutes} = paperShape(paper, short);
   let ramp = paper.ramp;
-  if (paper.id === 'sprint' && level) ramp = {junior: [-1.8, 0.2], intermediate: [-1, 1.2], senior: [0, 2.2], olympiad: [0.8, 2.9]}[level] ?? ramp;
+  if ((paper.id === 'sprint' || paper.daily) && level) ramp = {junior: [-1.8, 0.2], intermediate: [-1, 1.2], senior: [0, 2.2], olympiad: [0.8, 2.9]}[level] ?? ramp;
   const pool = [];
   for (const {meta, module} of topics) {
     if (paper.tiers && !paper.tiers.includes(meta.tier)) continue;
@@ -225,3 +236,19 @@ export function saveResult(result) {
 export const readDraft = () => { const d = readJSON(DRAFT_KEY, null); return d && Array.isArray(d.items) && paperById(d.paperId) ? d : null; };
 export const writeDraft = d => writeJSON(DRAFT_KEY, d);
 export const clearDraft = () => { try { localStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ } };
+
+/** The local date (YYYY-MM-DD) of a timestamp. */
+export const dayOf = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+/** Today's Daily five seed for a level: the same paper for everyone at that level today. */
+export const dailySeed = (level, t = Date.now()) => `daily|${dayOf(t)}|${level || 'any'}`;
+/** Daily five: today's result (if done) and the streak of consecutive days done, ending today or yesterday. */
+export function dailyStatus(t = Date.now()) {
+  const days = new Set(history().filter(a => a.paperId === 'daily').map(a => dayOf(a.at)));
+  const today = dayOf(t);
+  let streak = 0;
+  const d = new Date(t);
+  if (!days.has(today)) d.setDate(d.getDate() - 1);
+  while (days.has(dayOf(d.getTime()))) { streak++; d.setDate(d.getDate() - 1); }
+  const todays = history().find(a => a.paperId === 'daily' && dayOf(a.at) === today) ?? null;
+  return {doneToday: days.has(today), streak, today: todays};
+}

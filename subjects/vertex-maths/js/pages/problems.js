@@ -4,13 +4,14 @@
 //                           proof notes for olympiad problems, a link to the topic that teaches the idea
 import {h, icon, clear, plural, toast, celebrate, uiPrefs} from '../ui.js';
 import {rich} from '../tex.js';
+import {check, kindHint} from '../check.js';
 import {CONTESTS, AREAS, PROBLEMS} from '../../data/problems.js';
 import {topicMeta} from '../catalog.js';
 import {href} from '../router.js';
 import * as cp from '../contest-progress.js';
 
 export const LEVELS = ['Warm-up', 'Intermediate', 'Challenge'];
-const FORMAT_LABEL = {choice: 'Multiple choice', integer: 'Integer answer', proof: 'Written proof'};
+const FORMAT_LABEL = {choice: 'Multiple choice', integer: 'Integer answer', exact: 'Exact answer', proof: 'Written proof'};
 const AREA_TONE = {algebra: 'violet', combinatorics: 'amber', geometry: 'mint', number: 'sky'};
 const CONTEST_BY_ID = new Map(CONTESTS.map(c => [c.id, c]));
 const XP_SOLVE = 15, XP_REVIEW = 10;
@@ -144,9 +145,10 @@ function one(view, ctx) {
       });
       form.append(group);
     } else {
-      const inp = h('input', {class: 'input pq-input', id: 'pq-int', inputmode: 'numeric', autocomplete: 'off', maxlength: '12', 'aria-describedby': 'pq-fmt'});
+      const exact = p.format === 'exact';
+      const inp = h('input', {class: 'input pq-input', id: 'pq-int', inputmode: exact ? 'text' : 'numeric', autocomplete: 'off', maxlength: exact ? '60' : '12', 'aria-describedby': 'pq-fmt'});
       form.append(h('label', {class: 'pq-label', for: 'pq-int'}, 'Your answer'), inp,
-        h('span', {class: 'muted small', id: 'pq-fmt'}, p.contest === 'aime' ? 'An integer from 0 to 999' : 'A whole number'));
+        h('span', {class: 'muted small', id: 'pq-fmt'}, exact ? `${kindHint(p.answer)} — fractions like 7/3, surds like 2sqrt(3), π as pi` : p.contest === 'aime' ? 'An integer from 0 to 999' : 'A whole number'));
       pick = () => inp.value;
     }
     form.append(h('div', {class: 'btn-row'}, h('button', {type: 'submit', class: 'btn btn-primary'}, icon('check', 18), 'Check answer')), feedback);
@@ -156,6 +158,10 @@ function one(view, ctx) {
       if (p.format === 'choice') {
         if (pick === null) { feedback.className = 'pq-feedback'; feedback.textContent = 'Choose an answer first.'; return; }
         correct = pick === p.answer;
+      } else if (p.format === 'exact') {
+        const res = check(p.answer, String(pick()));
+        if (res.invalid) { feedback.className = 'pq-feedback'; feedback.textContent = res.feedback || 'Enter an exact value.'; return; }
+        correct = !!res.correct;
       } else {
         const raw = String(pick()).trim().replace(/^[−–]/, '-').replace(/[\s,]/g, '');
         const ok = /^-?\d+$/.test(raw) && (p.contest !== 'aime' || /^\d{1,3}$/.test(raw));

@@ -19,6 +19,10 @@ function setRow(label, desc, control, id) {
   return h('div', {class: 'set-row'}, h('div', {class: 'set-text'}, h('span', {class: 'set-label', id}, label), desc ? h('span', {class: 'set-desc muted small'}, desc) : null), control);
 }
 
+import {history as mockHistory, dailyStatus, paperById} from '../mock.js';
+import {PROBLEMS} from '../../data/problems.js';
+import * as cp from '../contest-progress.js';
+
 export async function render(view, ctx) {
   const {store} = ctx;
   ctx.setTitle('Me');
@@ -57,6 +61,21 @@ export async function render(view, ctx) {
       h('div', {class: 'card card-pad me-course'},
         h('p', {class: 'eyebrow'}, 'Level'), h('h2', null, course ? courseLabel(course) : 'No level chosen'),
         h('button', {type: 'button', class: 'btn btn-secondary btn-sm', on: {click: () => ctx.openCourse()}}, course ? 'Change level' : 'Choose a level'))));
+
+    // competition practice: contest problems, simulator papers, Daily five
+    const mocks = mockHistory();
+    const daily = dailyStatus();
+    const solved = PROBLEMS.filter(p => cp.statusOf(p.id)).length;
+    const bestBy = {};
+    for (const m of mocks) { const k = m.paperId; const v = m.score / m.max; if (!(bestBy[k] >= v)) bestBy[k] = v; }
+    root.append(h('section', {class: 'section', 'aria-labelledby': 'comp-me-h'},
+      h('div', {class: 'section-head'}, h('h2', {id: 'comp-me-h'}, 'Competition practice'), h('a', {class: 'section-link', href: '#/mock'}, 'Contest simulator', icon('chevron', 16))),
+      h('div', {class: 'me-stats'},
+        h('div', {class: 'card card-pad me-stat'}, icon('medal', 22), h('strong', {class: 'tnum'}, `${solved} / ${PROBLEMS.length}`), h('span', {class: 'muted small'}, 'contest problems done')),
+        h('div', {class: 'card card-pad me-stat'}, icon('clock', 22), h('strong', {class: 'tnum'}, String(mocks.length)), h('span', {class: 'muted small'}, 'mock papers sat')),
+        h('div', {class: 'card card-pad me-stat'}, icon('flame', 22), h('strong', {class: 'tnum'}, plural(daily.streak, 'day')), h('span', {class: 'muted small'}, 'Daily five streak'))),
+      Object.keys(bestBy).length ? h('ul', {class: 'card card-pad ct-next me-best'}, Object.entries(bestBy).map(([id, v]) => h('li', null,
+        h('a', {href: '#/mock'}, h('span', null, paperById(id)?.name ?? id), h('span', {class: 'muted small tnum'}, `best ${Math.round(v * 100)}%`))))) : null));
 
     // avatar and gear
     const worn = buffs(s.gear).filter(b => b.item);

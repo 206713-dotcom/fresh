@@ -9,6 +9,8 @@ import {TABS, href} from '../router.js';
 import {mountPractice, mountQuickCheck} from '../components/practice.js';
 import {levelBadge} from '../components/question.js';
 import {topicStatus} from '../components/progress.js';
+import {PROBLEMS} from '../../data/problems.js';
+import * as cp from '../contest-progress.js';
 
 const TAB_LABEL = {watch: 'Watch', learn: 'Learn', practise: 'Practise', check: 'Quick check'};
 const TAB_SHORT = {check: 'Check'};
@@ -199,6 +201,7 @@ export async function render(view, ctx) {
     meta.stub ? null : masteryCard,
     h('section', {class: 'card card-pad'}, h('h2', {class: 'side-h'}, 'Builds on'), linkList(requires, s0, 'Nothing — a good place to start.')),
     h('section', {class: 'card card-pad'}, h('h2', {class: 'side-h'}, 'Leads to'), linkList(dependents, s0, 'This topic is a final step.')),
+    contestProblemsCard(meta.id),
     facts.length ? h('section', {class: 'card card-pad side-facts'}, h('h2', {class: 'side-h'}, 'Key facts'),
       h('ul', {class: 'mini-facts'}, facts.map(f => h('li', null, h('span', {class: 'small muted', html: rich(f.label)}), h('span', {class: 'mf-tex', html: texWrap(f.tex)}))))) : null);
   if (!meta.stub) drawMastery();
@@ -352,3 +355,19 @@ export async function render(view, ctx) {
   };
 }
 
+
+/** Contest problems from the bank that use this topic's idea (easiest first), with solved ticks. */
+function contestProblemsCard(id) {
+  const order = ['Warm-up', 'Intermediate', 'Challenge'];
+  const list = PROBLEMS.filter(p => p.topicId === id).sort((a, b) => order.indexOf(a.level) - order.indexOf(b.level));
+  if (!list.length) return null;
+  return h('section', {class: 'card card-pad tp-contest'}, h('h2', {class: 'side-h'}, icon('medal', 16), 'Contest problems'),
+    h('ul', {class: 'tp-cp'}, list.slice(0, 6).map(p => {
+      const done = cp.statusOf(p.id);
+      return h('li', null, h('a', {href: `#/problem/${p.id}`},
+        h('span', {class: `tp-cp-tick${done ? ' is-done' : ''}`, 'aria-hidden': 'true'}, done ? icon('check', 12) : null),
+        h('span', null, p.title, h('span', {class: 'muted small'}, ` · ${p.track} · ${p.level}`)),
+        done ? h('span', {class: 'sr-only'}, ' (done)') : null));
+    })),
+    list.length > 6 ? h('p', {class: 'muted small'}, `${list.length - 6} more in the `, h('a', {href: '#/problems'}, 'problem bank'), '.') : null);
+}
