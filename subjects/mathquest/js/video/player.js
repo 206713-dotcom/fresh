@@ -27,7 +27,10 @@ export function fmtTime(t) {
  * `narration`: 'auto' (fetch <base><id>.json), false (skip, e.g. when the catalogue says none exists),
  * or an already-loaded narration object. → {timeline, audioSrc|null, json|null, reason}
  */
-export async function loadNarration(topicId, video, {base = 'media/narration/', narration = 'auto', timeoutMs = 6000} = {}) {
+// The narration MP3s live in a separate repo (Junyi-chai/fresh-media) so Fresh stays under the 1 GB GitHub Pages limit;
+// the small timing files (<id>.json, .vtt) stay here in media/narration/.
+const AUDIO_HOST = 'https://junyi-chai.github.io/fresh-media/mathquest/narration/';
+export async function loadNarration(topicId, video, {base = 'media/narration/', audioBase = base === 'media/narration/' ? AUDIO_HOST : base, narration = 'auto', timeoutMs = 6000} = {}) {
   const estimate = () => compileVideo(video, null);
   if (narration === false || !topicId) return {timeline: estimate(), audioSrc: null, json: null, reason: 'disabled'};
   let json = narration && typeof narration === 'object' ? narration : null;
@@ -49,7 +52,7 @@ export async function loadNarration(topicId, video, {base = 'media/narration/', 
       return {timeline: estimate(), audioSrc: null, json, reason: 'stale'};
     }
     // The narration hash in the URL: regenerated narration is a new URL, so no cache can pair it with an old mp3.
-    return {timeline: compileVideo(video, json), audioSrc: `${base}${topicId}.mp3?h=${encodeURIComponent(String(json.hash).slice(0, 16))}`, json, reason: 'ok'};
+    return {timeline: compileVideo(video, json), audioSrc: `${audioBase}${topicId}.mp3?h=${encodeURIComponent(String(json.hash).slice(0, 16))}`, json, reason: 'ok'};
   } catch {
     return {timeline: estimate(), audioSrc: null, json: null, reason: 'error'};
   }
