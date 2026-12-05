@@ -9,6 +9,7 @@ import {SITE, SUPPORT, VERSION} from './config.js';
 import {mountSearch} from './components/search.js';
 import {openCourseDialog, courseShort} from './components/course.js';
 import {renderAvatar} from './avatar.js';
+import {missed as missedContest} from './contest-progress.js';
 
 const params = new URLSearchParams(location.search);
 const E2E = params.has('e2e');
@@ -68,7 +69,7 @@ function dueCount(s = store.get()) {
   const now = Date.now();
   const topics = dueCards(s.review, now).length;
   const mistakes = Object.values(s.mistakes || {}).filter(m => m.due <= now).length;
-  return topics + mistakes;
+  return topics + mistakes + missedContest(now).filter(m => m.due).length;
 }
 
 function refreshChrome() {

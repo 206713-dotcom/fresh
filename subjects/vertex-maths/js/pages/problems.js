@@ -186,6 +186,7 @@ function one(view, ctx) {
           toast('Problem solved', {tone: 'good', detail: `+${r.xp || XP_SOLVE} XP · GIS Points for a first solve`});
         }
       } else {
+        cp.miss(p);
         feedback.className = 'pq-feedback is-wrong';
         feedback.replaceChildren(icon('x', 18), h('span', null, 'Not quite. Try again, or open a hint.'));
       }

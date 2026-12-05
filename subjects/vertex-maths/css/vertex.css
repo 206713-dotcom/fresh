@@ -347,3 +347,4 @@
 .filters-row select.input { max-width: 100%; }
 .filters .seg { flex-wrap: wrap; max-width: 100%; }
 @media (max-width: 560px) { .filters-row select.input { flex: 1 1 100%; } }
+.tp-cp-tick.is-due { background: var(--amber-soft); border-color: var(--amber); color: var(--amber-ink); } .rv-cp { margin: 0; }
