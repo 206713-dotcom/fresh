@@ -375,3 +375,4 @@
 .fc-back { font-size: 1.25rem; padding: 16px 20px; border-radius: var(--radius-sm); background: var(--accent-soft); max-width: 100%; overflow-x: auto; }
 .fc-grade { justify-content: center; }
 .fc-link { margin-top: auto; color: var(--muted); }
+.tp-notes { min-height: 120px; padding: 12px 14px; line-height: 1.6; resize: vertical; margin-bottom: 6px; }

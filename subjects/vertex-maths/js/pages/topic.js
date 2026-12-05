@@ -103,6 +103,7 @@ function renderLearn(panel, topic, meta) {
         h('p', {class: 'mk-right'}, h('span', {class: 'mk-icon'}, icon('check', 16)), h('span', null, h('span', {class: 'sr-only'}, 'Instead: '), h('span', {html: rich(m.right)}))),
         m.why ? h('p', {class: 'mk-why muted'}, h('strong', null, 'Why: '), h('span', {html: rich(m.why)})) : null)))));
   }
+  if (out.length) out.push(myNotes(topic.id));
   if (!out.length) out.push(h('div', {class: 'empty-state'}, icon('book', 28), h('h2', null, 'Notes are on their way'), h('p', {class: 'muted'}, 'The written notes for this topic are being finished. Watch the video in the meantime.')));
   panel.append(h('div', {class: 'learn'}, out));
 }
@@ -386,4 +387,19 @@ function labCard(id) {
   return h('section', {class: 'card card-pad tp-lab'}, h('h2', {class: 'side-h'}, icon('flask', 16), 'Explore in the Maths Lab'),
     h('p', {class: 'muted small'}, 'Move the sliders and watch the idea respond.'),
     h('div', {class: 'btn-row'}, keys.map((k, i) => h('a', {class: `btn ${i ? 'btn-ghost' : 'btn-secondary'} btn-sm`, href: `#/lab/${k}`}, icon('flask', 16), i ? 'Another visual' : 'Open the Lab'))));
+}
+
+const NOTES_KEY = 'vertex.v2.notes';
+/** Your own notes on a topic (saved as you type, in this browser and in backups). */
+function myNotes(id) {
+  let all = {};
+  try { all = JSON.parse(localStorage.getItem(NOTES_KEY) || '{}') || {}; } catch { all = {}; }
+  const ta = h('textarea', {class: 'input tp-notes', id: `notes-${id}`, rows: '5', maxlength: '6000', placeholder: 'Tricks to remember, a problem that caught you out, a question to ask…'});
+  ta.value = typeof all[id] === 'string' ? all[id] : '';
+  const status = h('span', {class: 'muted small', role: 'status'}, ta.value ? 'Saved in this browser.' : '');
+  ta.addEventListener('input', () => {
+    try { const cur = JSON.parse(localStorage.getItem(NOTES_KEY) || '{}') || {}; if (ta.value.trim()) cur[id] = ta.value; else delete cur[id]; localStorage.setItem(NOTES_KEY, JSON.stringify(cur)); status.textContent = 'Saved in this browser.'; }
+    catch { status.textContent = 'Your browser is not saving notes right now.'; }
+  });
+  return h('section', {class: 'learn-sec'}, h('h2', null, h('label', {for: `notes-${id}`}, 'My notes')), ta, status);
 }
