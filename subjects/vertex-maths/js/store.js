@@ -111,7 +111,7 @@ const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
 const int = (v, lo, hi) => (finite(v) ? clamp(Math.round(v), lo, hi) : lo);
 const ID_RE = /^[A-Za-z0-9_][\w-]{0,79}$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-const CLAIM_RE = /^mq2:\S{1,300}$/;
+const CLAIM_RE = new RegExp(`^${CLAIM_PREFIX}\\S{1,300}$`);
 const MISTAKE_RE = /^\S{1,200}$/;
 /** A topic id (also safe as an object key). */
 const isId = k => typeof k === 'string' && k !== '__proto__' && ID_RE.test(k);
@@ -969,7 +969,7 @@ export function createStore(options = {}) {
     },
 
     /**
-     * Claim GIS Points once (claim is prefixed with 'mq2:' unless it already is).
+     * Claim GIS Points once (claim is prefixed with CLAIM_PREFIX unless it already is).
      * @returns {number} points sent to the wallet (0 when already claimed or no wallet)
      */
     claimPoints(amount, label, claim) {

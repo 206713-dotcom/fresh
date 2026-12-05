@@ -54,7 +54,7 @@ function fillIcons(scope = document) {
 }
 
 const NAV_OF = {home: 'home', topics: 'topics', topic: 'topics', 'unit-check': 'topics', test: 'test', 'test-run': 'test', 'test-result': 'test', path: 'path', review: 'review', formulas: 'formulas', gear: 'gear', me: 'me',
-  problems: 'problems', problem: 'problems', competitions: 'competitions', contest: 'competitions', imo: 'imo', lab: 'lab'};
+  problems: 'problems', problem: 'problems', mock: 'mock', 'mock-run': 'mock', 'mock-result': 'mock', competitions: 'competitions', contest: 'competitions', imo: 'imo', lab: 'lab'};
 
 function markNav(name) {
   const key = NAV_OF[name] || 'home';
@@ -203,7 +203,10 @@ const LOADERS = {
   competitions: () => import('./pages/competitions.js'),
   contest: () => import('./pages/competitions.js'),
   imo: () => import('./pages/imo.js'),
-  lab: () => import('./pages/lab.js')
+  lab: () => import('./pages/lab.js'),
+  mock: () => import('./pages/mock.js'),
+  'mock-run': () => import('./pages/mock.js'),
+  'mock-result': () => import('./pages/mock.js')
 };
 
 let current = null;     // {route, page, cleanups}

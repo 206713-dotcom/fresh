@@ -1,5 +1,7 @@
 // Vertex Maths contest directory and problem bank (carried over from Vertex Maths v1, ids unchanged so
 // saved progress and GIS Points claims still match). Each problem links to the v2 topic that teaches its idea.
+import {PROBLEMS_NUMBER_ALGEBRA} from './problems-na.js';
+import {PROBLEMS_COMB_GEOM} from './problems-cg.js';
 export const AREAS = {
  "algebra": {
   "name": "Algebra",
@@ -290,7 +292,8 @@ export const CONTESTS = [
  }
 ];
 
-export const PROBLEMS = [
+
+const V1_PROBLEMS = [
  {
   "id": "amc-stickers",
   "contest": "amc",
@@ -2115,3 +2118,6 @@ export const PROBLEMS = [
   "topicId": "pr-induction"
  }
 ];
+
+/** Every problem: v1's (ids unchanged) and the v2 additions. */
+export const PROBLEMS = [...V1_PROBLEMS, ...PROBLEMS_NUMBER_ALGEBRA, ...PROBLEMS_COMB_GEOM];
