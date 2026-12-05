@@ -195,6 +195,16 @@ function one(view, ctx) {
     });
     if (status() === 'solved') solved();
     answerBox = form;
+    if (p.format === 'choice') {
+      // A–E choose an answer, Enter checks it (not while typing in a field).
+      const keys = e => {
+        if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input:not([type=radio]), textarea, select')) return;
+        const k = 'ABCDE'.indexOf(e.key.toUpperCase());
+        if (k >= 0 && k < p.choices.length) { e.preventDefault(); const r = form.querySelector(`#ch-${k}`); r.checked = true; r.dispatchEvent(new Event('change')); r.focus(); }
+      };
+      document.addEventListener('keydown', keys);
+      ctx.onCleanup(() => document.removeEventListener('keydown', keys));
+    }
   }
 
   // ---- proof notes

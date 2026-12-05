@@ -8,7 +8,7 @@ import {href} from '../router.js';
 import * as cp from '../contest-progress.js';
 
 const AREA_TONE = {algebra: 'violet', combinatorics: 'amber', geometry: 'mint', number: 'sky'};
-const PROOF_TOPICS = ['pr-induction', 'pr-invariants', 'al-functional', 'nt-olympiad', 'al-inequalities', 'co-pigeonhole', 'ge-circles'];
+const PROOF_TOPICS = ['pr-induction', 'pr-invariants', 'al-functional', 'nt-olympiad', 'al-inequalities', 'co-pigeonhole', 'co-games', 'co-graphs', 'ge-circles', 'ge-centres'];
 
 export async function render(view, ctx) {
   ctx.setTitle('IMO prep');

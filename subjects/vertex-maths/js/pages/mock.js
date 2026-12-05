@@ -257,6 +257,7 @@ function run(view, ctx) {
       h('div', {class: 'btn-row mk-move'},
         h('button', {type: 'button', class: 'btn btn-ghost', disabled: d.at === 0, on: {click: () => show(d.at - 1)}}, icon('chevron-left', 18), 'Previous'),
         paper.style === 'choice' && d.answers[d.at] !== null ? h('button', {type: 'button', class: 'btn btn-ghost', on: {click: () => { d.answers[d.at] = null; save(); show(d.at); drawNav(); }}}, 'Clear answer') : null,
+        (() => { const nxt = d.answers.findIndex((x, j) => j !== d.at && (x === null || x === '')); return nxt >= 0 ? h('button', {type: 'button', class: 'btn btn-ghost', on: {click: () => show(nxt)}}, `Next unanswered (${nxt + 1})`) : null; })(),
         d.at < n - 1 ? h('button', {type: 'button', class: 'btn btn-primary', on: {click: () => show(d.at + 1)}}, 'Next', icon('chevron', 18))
           : h('button', {type: 'button', class: 'btn btn-primary', on: {click: () => finish(false)}}, icon('check', 18), 'Finish paper'))));
     drawNav();
