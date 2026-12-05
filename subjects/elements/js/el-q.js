@@ -27,7 +27,7 @@
 
   /* ---------- generated exam questions ---------- */
   /* the courses with templates written as past-paper questions, one file each, loaded with the first question */
-  X.files = ['am'];
+  X.files = ['am', 'ig'];
   /* small helpers for writing templates */
   const sgn = (v) => (v === 0 ? '' : v < 0 ? `- ${Math.abs(v)}` : `+ ${v}`);
   const fr = (v) => { if (Number.isInteger(v)) return String(v); for (let d = 2; d <= 1000; d++) { const n = Math.round(v * d); if (Math.abs(n / d - v) < 1e-9) return EL.frac(n, d); } return String(EL.round(v, 4)); };
@@ -45,6 +45,12 @@
     fact: (n) => { let v = 1; for (let i = 2; i <= n; i++) v *= i; return v; },
     /* written with a thin space between thousands */
     big: (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\\,'),
+    /* in running text, outside TeX: a narrow no-break space between thousands */
+    bigT: (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f'),
+    /* 3 significant figures as written on a paper, keeping zeros: 10.0, 7.90, 1520 */
+    p3: (v) => (Math.abs(v) >= 100 ? String(EL.sig(v, 3)) : Number(v).toPrecision(3)),
+    /* 1 or 2 decimal places, keeping zeros: 25.0 */
+    f1: (v) => EL.round(v, 1).toFixed(1), f2: (v) => EL.round(v, 2).toFixed(2),
     vec: (x, y) => { let s = ''; if (x) s += (x < 0 ? '-' : '') + (Math.abs(x) === 1 ? '' : fr(Math.abs(x))) + '\\mathbf i'; if (y) s += (s ? (y < 0 ? ' - ' : ' + ') : y < 0 ? '-' : '') + (Math.abs(y) === 1 ? '' : fr(Math.abs(y))) + '\\mathbf j'; return s || '\\mathbf 0'; }
   };
   const xLoading = {};
@@ -134,7 +140,7 @@
     return { d, t: it.t, gen: q, q: '', tm: d, p: [{ q: q.q, m: d, n: q.nums, e: q.expr, vars: q.vars, tol: q.tol, sf: q.sf, dp: q.dp, ord: q.ordered, diffConst: q.diffConst, a: q.a, steps: q.sol, how: q.how }] };
   }
   /* a one-part question keeps its part's fields at the top level */
-  const one = (x) => ({ q: '', m: x.m, n: x.n, e: x.e, vars: x.vars, tol: x.tol, sf: x.sf, dp: x.dp, ord: x.ord, diffConst: x.diffConst, a: x.a, ms: x.ms, how: x.how });
+  const one = (x) => ({ q: '', m: x.m, n: x.n, e: x.e, vars: x.vars, tol: x.tol, pm: x.pm, sf: x.sf, dp: x.dp, ord: x.ord, diffConst: x.diffConst, a: x.a, ms: x.ms, how: x.how });
   /* any item as { d, t, tm, q (stem), f, c, p: [parts] } */
   EL.qOf = (it) => {
     const x = it.k === 'bank' ? B.q[it.q] : fromGen(it); if (!x) return null;
@@ -161,7 +167,7 @@
       if (p.diffConst) { const f = EL.parse(s), g = EL.parse(p.e); if (!f || !g) return false; const d = []; for (const x of [0.4, 0.9, 1.3, 1.8]) { try { d.push(f({ x }) - g({ x })); } catch (e) { return false; } } return d.every((v) => isFinite(v) && Math.abs(v - d[0]) < 1e-6); }
       return false;
     }
-    if (p.n) return EL.checkNums({ nums: p.n, sf: p.sf, dp: p.dp, tol: p.tol, ordered: p.ord }, src);
+    if (p.n) return EL.checkNums({ nums: p.n, sf: p.sf, dp: p.dp, tol: p.tol, pm: p.pm, ordered: p.ord }, src);
     return false;
   }
   EL.checkPart = checkPart;

@@ -2,7 +2,7 @@
    papers. Each template builds its numbers so the answers come out as they would on a real paper, then writes the
    parts, marks and mark scheme. Original questions: nothing is copied from past papers. */
 (function () {
-  const X = EL.xq, { P, F, fr, sg, sq, tm, sqr, lin, C, fact, rd, sig, vec } = X.H;
+  const X = EL.xq, { P, F, fr, sg, sq, tm, sqr, lin, C, fact, rd, sig, vec, p3 } = X.H;
   const pq = 'Type p, then q, separated by a comma.', two = 'Type both values, separated by a comma.', s3 = 'Give your answer to 3 significant figures.';
   const co = (cf) => (cf === 1 ? '' : cf === -1 ? '-' : fr(cf));
   /* y = mx + c, with no '+ 0' */
@@ -23,7 +23,7 @@
         { q: `The range of $f$ is $f(x) > p$. Write down $p$.`, m: 1, n: [c], a: `f(x) > ${c}`, ms: [`$f(x) > ${c}$ [B1]`] },
         { q: `Find $f^{-1}(x)$.`, m: 2, e: `ln(x+${-c})/${k}`, a: `f^{-1}(x) = ${k === 1 ? '' : `\\frac{1}{${k}}`}\\ln(x + ${-c})`, ms: [`$${co(k)}x = \\ln(y + ${-c})$ or equivalent, after swapping [M1]`, `$f^{-1}(x) = ${k === 1 ? '' : `\\frac{1}{${k}}`}\\ln(x + ${-c})$ [A1]`] },
         { q: `State the domain of $f^{-1}$. It is $x > q$: type $q$.`, m: 1, n: [c], a: `x > ${c}`, ms: [`$x > ${c}$ [B1]`] },
-        { q: `Solve $f(x) = ${m}$. ${s3}`, m: 2, n: [x0], sf: 3, a: `x = ${sig(x0, 3)}`, ms: [`$e^{${co(k)}x} = ${m - c}$ [M1]`, `$x = ${k === 1 ? '' : `\\frac{1}{${k}}`}\\ln ${m - c} = ${sig(x0, 3)}$ [A1]`] }] };
+        { q: `Solve $f(x) = ${m}$. ${s3}`, m: 2, n: [x0], sf: 3, a: `x = ${p3(x0)}`, ms: [`$e^{${co(k)}x} = ${m - c}$ [M1]`, `$x = ${k === 1 ? '' : `\\frac{1}{${k}}`}\\ln ${m - c} = ${p3(x0)}$ [A1]`] }] };
     } }
   ]);
 
@@ -118,7 +118,7 @@
         return { q: `The line $y = ${P([m, c])}$ meets the circle $x^2 + y^2 = ${R2}$ at the points $A$ and $B$.`, p: [
           { q: `Find the $x$-coordinates of $A$ and $B$.`, m: 4, n: [A[0], B[0]], a: `x = ${A[0]}, \\ x = ${B[0]}`, ms: [`$x^2 + (${P([m, c])})^2 = ${R2}$ [M1]`, `$${P([1 + m * m, 2 * m * c, c * c - R2])} = 0$ [A1]`, `Solves [M1]`, `$x = ${A[0]}$, $x = ${B[0]}$ [A1]`] },
           { q: `Find the coordinates of the midpoint of $AB$.`, m: 2, n: M, ord: true, how: 'Type the x- and y-coordinates, separated by a comma.', a: `(${fr(M[0])}, ${fr(M[1])})`, ms: [`Finds both $y$-coordinates, $${A[1]}$ and $${B[1]}$ [M1]`, `$(${fr(M[0])}, ${fr(M[1])})$ [A1]`] },
-          { q: `Find the length of $AB$. ${s3}`, m: 2, n: [len], sf: 3, a: String(sig(len, 3)), ms: [`$\\sqrt{${(A[0] - B[0]) ** 2} + ${(A[1] - B[1]) ** 2}}$ [M1]`, `$${sig(len, 3)}$ [A1]`] }] };
+          { q: `Find the length of $AB$. ${s3}`, m: 2, n: [len], sf: 3, a: p3(len), ms: [`$\\sqrt{${(A[0] - B[0]) ** 2} + ${(A[1] - B[1]) ** 2}}$ [M1]`, `$${p3(len)}$ [A1]`] }] };
       }
       return null;
     } }
@@ -145,16 +145,16 @@
     { k: 'a', d: 2, c: 1, g: (r) => {
       const N0 = r.pick([200, 300, 500, 800]), k = r.pick([0.1, 0.2, 0.25, 0.4]), t1 = r.int(2, 6), N1 = N0 * Math.exp(k * t1), M = N0 * r.int(3, 8), tM = Math.log(M / N0) / k, t2 = r.int(2, 8), rate = k * N0 * Math.exp(k * t2);
       return { q: `The number of bacteria, $N$, after $t$ hours is given by $N = ${N0}e^{${k}t}$.`, p: [
-        { q: `Find $N$ when $t = ${t1}$. Give your answer to the nearest whole number.`, m: 1, n: [Math.round(N1)], tol: 0.6, a: String(Math.round(N1)), ms: [`$${Math.round(N1)}$ [B1]`] },
-        { q: `Find the time taken for $N$ to reach $${M}$. ${s3}`, m: 3, n: [tM], sf: 3, a: `${sig(tM, 3)} \\text{ hours}`, ms: [`$e^{${k}t} = ${M / N0}$ [M1]`, `$t = \\dfrac{\\ln ${M / N0}}{${k}}$ [M1]`, `$${sig(tM, 3)}$ [A1]`] },
-        { q: `Find the rate at which $N$ is increasing when $t = ${t2}$. ${s3}`, m: 2, n: [rate], sf: 3, a: `${sig(rate, 3)} \\text{ per hour}`, ms: [`$\\frac{dN}{dt} = ${rd(k * N0, 2)}e^{${k}t}$ [M1]`, `$${sig(rate, 3)}$ [A1]`] }] };
+        { q: `Find $N$ when $t = ${t1}$. Give your answer to the nearest whole number.`, m: 1, n: [Math.round(N1)], dp: 0, a: String(Math.round(N1)), ms: [`$${Math.round(N1)}$ [B1]`] },
+        { q: `Find the time taken for $N$ to reach $${M}$. ${s3}`, m: 3, n: [tM], sf: 3, a: `${p3(tM)} \\text{ hours}`, ms: [`$e^{${k}t} = ${M / N0}$ [M1]`, `$t = \\dfrac{\\ln ${M / N0}}{${k}}$ [M1]`, `$${p3(tM)}$ [A1]`] },
+        { q: `Find the rate at which $N$ is increasing when $t = ${t2}$. ${s3}`, m: 2, n: [rate], sf: 3, a: `${p3(rate)} \\text{ per hour}`, ms: [`$\\frac{dN}{dt} = ${rd(k * N0, 2)}e^{${k}t}$ [M1]`, `$${p3(rate)}$ [A1]`] }] };
     } },
     { k: 'b', d: 3, c: 1, g: (r) => {
       const A = r.int(2, 6), k = r.pick([1, 2, 0.5, 3]), c = -r.int(3, 12), x0 = Math.log(-c / A) / k, kt = k === 0.5 ? '\\frac{x}{2}' : `${co(k)}x`;
       if (-c === A) return null;
       return { q: `A curve has equation $y = ${A}e^{${kt}} ${sg(c)}$.`, p: [
         { q: `Find the $y$-coordinate of the point where the curve meets the $y$-axis.`, m: 1, n: [A + c], a: String(A + c), ms: [`$${A + c}$ [B1]`] },
-        { q: `Find the exact $x$-coordinate of the point where the curve meets the $x$-axis, then give it to 3 significant figures. Type the 3 significant figure value.`, m: 3, n: [x0], sf: 3, a: `x = ${k === 1 ? '' : k === 0.5 ? '2' : `\\frac{1}{${k}}`}\\ln ${fr(-c / A)} = ${sig(x0, 3)}`, ms: [`$e^{${kt}} = ${fr(-c / A)}$ [M1]`, `$x = ${k === 1 ? '' : k === 0.5 ? '2' : `\\frac{1}{${k}}`}\\ln ${fr(-c / A)}$ [A1]`, `$${sig(x0, 3)}$ [A1]`] },
+        { q: `Find the exact $x$-coordinate of the point where the curve meets the $x$-axis, then give it to 3 significant figures. Type the 3 significant figure value.`, m: 3, n: [x0], sf: 3, a: `x = ${k === 1 ? '' : k === 0.5 ? '2' : `\\frac{1}{${k}}`}\\ln ${fr(-c / A)} = ${p3(x0)}`, ms: [`$e^{${kt}} = ${fr(-c / A)}$ [M1]`, `$x = ${k === 1 ? '' : k === 0.5 ? '2' : `\\frac{1}{${k}}`}\\ln ${fr(-c / A)}$ [A1]`, `$${p3(x0)}$ [A1]`] },
         { q: `Write down the equation of the asymptote. It is $y = c$: type $c$.`, m: 1, n: [c], a: `y = ${c}`, ms: [`$y = ${c}$ [B1]`] }] };
     } }
   ]);
@@ -182,15 +182,15 @@
     { k: 'a', d: 2, c: 1, g: (r) => {
       const n = r.pick([2, 3, 1.5, -1, 0.5, 2.5]), c = r.pick([0.2, 0.4, 0.6, 0.8, 1.1]), X1 = r.int(1, 3) / 10, X2 = X1 + r.int(4, 6) / 10, Y1 = rd(n * X1 + c, 2), Y2 = rd(n * X2 + c, 2), A = 10 ** c, x5 = r.int(2, 9), y5 = A * x5 ** n;
       return { q: `Variables $x$ and $y$ are such that $y = Ax^n$, where $A$ and $n$ are constants. When $\\lg y$ is plotted against $\\lg x$, a straight line is obtained passing through the points $(${X1}, ${Y1})$ and $(${rd(X2, 1)}, ${Y2})$.`, p: [
-        { q: `Find the value of $n$ and the value of $A$. Type $n$ then $A$, giving $A$ to 3 significant figures.`, m: 4, n: [n, A], ord: true, sf: 3, how: 'Type n, then A, separated by a comma.', a: `n = ${n}, \\ A = ${sig(A, 3)}`, ms: [`$\\lg y = n\\lg x + \\lg A$ [B1]`, `$n = \\dfrac{${Y2} - ${sq(Y1)}}{${rd(X2, 1)} - ${X1}} = ${n}$ [M1, A1]`, `$\\lg A = ${c}$, so $A = ${sig(A, 3)}$ [A1]`] },
-        { q: `Find the value of $y$ when $x = ${x5}$. ${s3}`, m: 2, n: [y5], sf: 3, a: String(sig(y5, 3)), ms: [`$y = ${sig(A, 3)} \\times ${x5}^{${n}}$ [M1]`, `$${sig(y5, 3)}$ [A1]`] }] };
+        { q: `Find the value of $n$ and the value of $A$. Type $n$ then $A$, giving $A$ to 3 significant figures.`, m: 4, n: [n, A], ord: true, sf: 3, how: 'Type n, then A, separated by a comma.', a: `n = ${n}, \\ A = ${p3(A)}`, ms: [`$\\lg y = n\\lg x + \\lg A$ [B1]`, `$n = \\dfrac{${Y2} - ${sq(Y1)}}{${rd(X2, 1)} - ${X1}} = ${n}$ [M1, A1]`, `$\\lg A = ${c}$, so $A = ${p3(A)}$ [A1]`] },
+        { q: `Find the value of $y$ when $x = ${x5}$. ${s3}`, m: 2, n: [y5], sf: 3, a: p3(y5), ms: [`$y = ${p3(A)} \\times ${x5}^{${n}}$ [M1]`, `$${p3(y5)}$ [A1]`] }] };
     } },
     { k: 'b', d: 3, c: 1, g: (r) => {
       const k = r.pick([0.3, 0.5, -0.4, 0.8, -0.2]), A = r.pick([2, 3, 4, 5, 8]), x1 = r.int(1, 3), x2 = x1 + r.int(2, 4), Y1 = rd(k * x1 + Math.log(A), 2), Y2 = rd(k * x2 + Math.log(A), 2);
       const kk = (Y2 - Y1) / (x2 - x1), lnA = Y1 - kk * x1, AA = Math.exp(lnA), yv = r.int(10, 40), xv = (Math.log(yv) - lnA) / kk;
       return { q: `Variables $x$ and $y$ are such that $y = Ae^{kx}$. The graph of $\\ln y$ against $x$ is a straight line through $(${x1}, ${Y1})$ and $(${x2}, ${Y2})$.`, p: [
         { q: `Find the value of $k$ and the value of $A$. Type $k$ then $A$, to 2 significant figures.`, m: 4, n: [kk, AA], ord: true, sf: 2, tol: 0.03, how: 'Type k, then A, separated by a comma.', a: `k = ${sig(kk, 2)}, \\ A = ${sig(AA, 2)}`, ms: [`$\\ln y = kx + \\ln A$ [B1]`, `$k = \\dfrac{${Y2} - ${sq(Y1)}}{${x2} - ${x1}}$ [M1]`, `$\\ln A = ${rd(lnA, 3)}$ [M1]`, `$k = ${sig(kk, 2)}$, $A = ${sig(AA, 2)}$ [A1]`] },
-        { q: `Find the value of $x$ when $y = ${yv}$. ${s3}`, m: 2, n: [xv], sf: 3, tol: 0.02, a: String(sig(xv, 3)), ms: [`$\\ln ${yv} = ${sig(kk, 3)}x + ${rd(lnA, 3)}$ [M1]`, `$x = ${sig(xv, 3)}$ [A1]`] }] };
+        { q: `Find the value of $x$ when $y = ${yv}$. ${s3}`, m: 2, n: [xv], pm: Math.max(0.02, Math.abs(xv) * 0.01), a: p3(xv), ms: [`$\\ln ${yv} = ${p3(kk)}x + ${rd(lnA, 3)}$ [M1]`, `$x = ${p3(xv)}$ [A1]`] }] };
     } }
   ]);
 
@@ -212,7 +212,7 @@
         const a = r.int(-3, 3), b = r.int(-3, 3), A = [A0[0] + a, A0[1] + b], B = [B0[0] + a, B0[1] + b], c = A[1] - m * A[0], len = Math.hypot(A[0] - B[0], A[1] - B[1]);
         return { q: `The line $y = ${P([m, c])}$ meets the circle $${sqr('x', a)} + ${sqr('y', b)} = ${R2}$ at the points $A$ and $B$.`, p: [
           { q: `Find the $x$-coordinates of $A$ and $B$.`, m: 4, n: [A[0], B[0]], a: `x = ${A[0]}, \\ x = ${B[0]}`, ms: [`Substitutes $y = ${P([m, c])}$ into the circle [M1]`, `Correct three-term quadratic [A1]`, `Solves [M1]`, `$x = ${A[0]}$, $x = ${B[0]}$ [A1]`] },
-          { q: `Find the length of the chord $AB$. ${s3}`, m: 2, n: [len], sf: 3, a: String(sig(len, 3)), ms: [`Uses both points in the distance formula [M1]`, `$${sig(len, 3)}$ [A1]`] }] };
+          { q: `Find the length of the chord $AB$. ${s3}`, m: 2, n: [len], sf: 3, a: p3(len), ms: [`Uses both points in the distance formula [M1]`, `$${p3(len)}$ [A1]`] }] };
       }
       return null;
     } }
@@ -222,15 +222,15 @@
     { k: 'a', d: 2, c: 1, g: (r) => {
       const R = r.int(5, 14), th = r.pick([0.8, 1.2, 1.4, 1.6, 2, 2.2]), arc = R * th, seg = 0.5 * R * R * (th - Math.sin(th)), chord = 2 * R * Math.sin(th / 2), per = arc + chord;
       return { q: `The points $A$ and $B$ lie on a circle with centre $O$ and radius $${R}$ cm. Angle $AOB = ${th}$ radians. The minor segment is the region between the chord $AB$ and the minor arc $AB$.`, p: [
-        { q: `Find the length of the minor arc $AB$.`, m: 1, n: [arc], tol: 0.01, a: `${rd(arc, 3)} \\text{ cm}`, ms: [`$${R} \\times ${th} = ${rd(arc, 3)}$ [B1]`] },
-        { q: `Find the area of the minor segment. ${s3}`, m: 3, n: [seg], sf: 3, a: `${sig(seg, 3)} \\text{ cm}^2`, ms: [`Sector $\\frac12(${R})^2(${th})$ [M1]`, `Triangle $\\frac12(${R})^2\\sin ${th}$ [M1]`, `$${sig(seg, 3)}$ [A1]`] },
-        { q: `Find the perimeter of the minor segment. ${s3}`, m: 3, n: [per], sf: 3, a: `${sig(per, 3)} \\text{ cm}`, ms: [`Chord $2(${R})\\sin ${rd(th / 2, 2)}$, or the cosine rule [M1]`, `Adds the arc [M1]`, `$${sig(per, 3)}$ [A1]`] }] };
+        { q: `Find the length of the minor arc $AB$.`, m: 1, n: [arc], a: `${rd(arc, 3)} \\text{ cm}`, ms: [`$${R} \\times ${th} = ${rd(arc, 3)}$ [B1]`] },
+        { q: `Find the area of the minor segment. ${s3}`, m: 3, n: [seg], sf: 3, a: `${p3(seg)} \\text{ cm}^2`, ms: [`Sector $\\frac12(${R})^2(${th})$ [M1]`, `Triangle $\\frac12(${R})^2\\sin ${th}$ [M1]`, `$${p3(seg)}$ [A1]`] },
+        { q: `Find the perimeter of the minor segment. ${s3}`, m: 3, n: [per], sf: 3, a: `${p3(per)} \\text{ cm}`, ms: [`Chord $2(${R})\\sin ${rd(th / 2, 2)}$, or the cosine rule [M1]`, `Adds the arc [M1]`, `$${p3(per)}$ [A1]`] }] };
     } },
     { k: 'b', d: 3, c: 1, g: (r) => {
       const R = r.int(8, 15), rr = r.int(3, R - 3), th = r.pick([0.6, 0.9, 1.2, 1.5, 1.8]), area = 0.5 * (R * R - rr * rr) * th, per = (R + rr) * th + 2 * (R - rr);
       return { q: `$OAB$ is a sector of a circle with centre $O$ and radius $${R}$ cm. $OCD$ is a sector of a circle with centre $O$ and radius $${rr}$ cm, where $C$ lies on $OA$ and $D$ lies on $OB$. The region $ABDC$ between the two arcs has area $${rd(area, 2)}$ cm$^2$.`, p: [
-        { q: `Find angle $AOB$ in radians.`, m: 2, n: [th], tol: 0.002, a: `${th}`, ms: [`$\\frac12(${R}^2 - ${rr}^2)\\theta = ${rd(area, 2)}$ [M1]`, `$\\theta = ${th}$ [A1]`] },
-        { q: `Find the perimeter of the region $ABDC$.`, m: 3, n: [per], tol: 0.02, a: `${rd(per, 2)} \\text{ cm}`, ms: [`Both arcs: $${R}\\theta$ and $${rr}\\theta$ [M1]`, `Adds $2 \\times ${R - rr}$ [M1]`, `$${rd(per, 2)}$ [A1]`] }] };
+        { q: `Find angle $AOB$ in radians.`, m: 2, n: [th], a: `${th}`, ms: [`$\\frac12(${R}^2 - ${rr}^2)\\theta = ${rd(area, 2)}$ [M1]`, `$\\theta = ${th}$ [A1]`] },
+        { q: `Find the perimeter of the region $ABDC$.`, m: 3, n: [per], a: `${rd(per, 2)} \\text{ cm}`, ms: [`Both arcs: $${R}\\theta$ and $${rr}\\theta$ [M1]`, `Adds $2 \\times ${R - rr}$ [M1]`, `$${rd(per, 2)}$ [A1]`] }] };
     } }
   ]);
 
@@ -331,7 +331,7 @@
       const vA = [r.nz(-6, 6), r.nz(-6, 6)], vB = [r.nz(-6, 6), r.nz(-6, 6)], T0 = r.int(2, 5), rA = [r.int(-10, 10), r.int(-10, 10)], rB = [rA[0] + T0 * (vA[0] - vB[0]), rA[1] + T0 * (vA[1] - vB[1])], sp = Math.hypot(...vA), T1 = r.int(1, 4), pA = [rA[0] + T1 * vA[0], rA[1] + T1 * vA[1]];
       if (vA[0] === vB[0] && vA[1] === vB[1]) return null;
       return { q: `At time $t = 0$ particle $A$ is at the point with position vector $(${vec(...rA)})$ m and particle $B$ is at $(${vec(...rB)})$ m. $A$ moves with constant velocity $(${vec(...vA)})$ m s$^{-1}$ and $B$ with constant velocity $(${vec(...vB)})$ m s$^{-1}$.`, p: [
-        { q: `Find the speed of $A$. ${s3}`, m: 1, n: [sp], sf: 3, a: `${sig(sp, 3)} \\text{ m s}^{-1}`, ms: [`$\\sqrt{${vA[0] ** 2} + ${vA[1] ** 2}} = ${sig(sp, 3)}$ [B1]`] },
+        { q: `Find the speed of $A$. ${s3}`, m: 1, n: [sp], sf: 3, a: `${p3(sp)} \\text{ m s}^{-1}`, ms: [`$\\sqrt{${vA[0] ** 2} + ${vA[1] ** 2}} = ${p3(sp)}$ [B1]`] },
         { q: `Find the position vector of $A$ when $t = ${T1}$. Type its components.`, m: 2, n: pA, ord: true, how: 'Type the i and j components, separated by a comma.', a: vec(...pA), ms: [`$(${vec(...rA)}) + ${T1}(${vec(...vA)})$ [M1]`, `$${vec(...pA)}$ [A1]`] },
         { q: `Show that $A$ and $B$ collide, and find the time at which they do.`, m: 3, n: [T0], a: `t = ${T0}`, ms: [`Position vectors at time $t$ for both [M1]`, `Equates both components and finds the same $t$ [M1]`, `$t = ${T0}$ [A1]`] }] };
     } }
@@ -364,8 +364,8 @@
     { k: 'b', d: 3, c: 1, g: (r) => {
       const dr = r.pick([0.1, 0.2, 0.05, 0.3]), R = r.int(3, 10), dV = 4 * Math.PI * R * R * dr, h = r.pick([0.01, 0.02, 0.05]), dVs = 4 * Math.PI * R * R * h;
       return { q: `The radius, $r$ cm, of a sphere is increasing at a constant rate of $${dr}$ cm s$^{-1}$. The volume of a sphere is $V = \\frac43\\pi r^3$.`, p: [
-        { q: `Find the rate at which the volume is increasing when $r = ${R}$. ${s3}`, m: 3, n: [dV], sf: 3, a: `${sig(dV, 3)} \\text{ cm}^3\\text{ s}^{-1}`, ms: [`$\\frac{dV}{dr} = 4\\pi r^2$ [B1]`, `$\\frac{dV}{dt} = 4\\pi(${R})^2 \\times ${dr}$ [M1]`, `$${sig(dV, 3)}$ [A1]`] },
-        { q: `Use differentiation to find the approximate increase in $V$ when $r$ increases from $${R}$ to $${rd(R + h, 2)}$. ${s3}`, m: 2, n: [dVs], sf: 3, a: String(sig(dVs, 3)), ms: [`$\\delta V \\approx 4\\pi(${R})^2 \\times ${h}$ [M1]`, `$${sig(dVs, 3)}$ [A1]`] }] };
+        { q: `Find the rate at which the volume is increasing when $r = ${R}$. ${s3}`, m: 3, n: [dV], sf: 3, a: `${p3(dV)} \\text{ cm}^3\\text{ s}^{-1}`, ms: [`$\\frac{dV}{dr} = 4\\pi r^2$ [B1]`, `$\\frac{dV}{dt} = 4\\pi(${R})^2 \\times ${dr}$ [M1]`, `$${p3(dV)}$ [A1]`] },
+        { q: `Use differentiation to find the approximate increase in $V$ when $r$ increases from $${R}$ to $${rd(R + h, 2)}$. ${s3}`, m: 2, n: [dVs], sf: 3, a: p3(dVs), ms: [`$\\delta V \\approx 4\\pi(${R})^2 \\times ${h}$ [M1]`, `$${p3(dVs)}$ [A1]`] }] };
     } }
   ]);
 
@@ -381,7 +381,7 @@
       return sq2 ? { q: '', p: [
         { q: `Find $\\frac{d}{dx}(x^2\\ln x)$.`, m: 2, e: `2x*ln(x)+x`, a: `2x\\ln x + x`, ms: [`Product rule [M1]`, `$2x\\ln x + x$ [A1]`] },
         { q: `Hence find $\\int x\\ln x\\,dx$.`, m: 3, e: `0.5*x^2*ln(x)-0.25*x^2`, diffConst: true, a: `\\frac12x^2\\ln x - \\frac14x^2 + c`, ms: [`$\\int (2x\\ln x + x)\\,dx = x^2\\ln x$ [M1]`, `$2\\int x\\ln x\\,dx = x^2\\ln x - \\frac{x^2}{2}$ [M1]`, `$\\frac12x^2\\ln x - \\frac14x^2 + c$ [A1]`] },
-        { q: `Hence evaluate $\\int_1^{e} x\\ln x\\,dx$, giving your answer in terms of $e$, then to 3 significant figures. Type the 3 significant figure value.`, m: 2, n: [(Math.E ** 2 + 1) / 4], sf: 3, a: `\\frac{e^2 + 1}{4} = ${sig((Math.E ** 2 + 1) / 4, 3)}`, ms: [`Substitutes both limits [M1]`, `$\\frac{e^2 + 1}{4}$ [A1]`] }] }
+        { q: `Hence evaluate $\\int_1^{e} x\\ln x\\,dx$, giving your answer in terms of $e$, then to 3 significant figures. Type the 3 significant figure value.`, m: 2, n: [(Math.E ** 2 + 1) / 4], sf: 3, a: `\\frac{e^2 + 1}{4} = ${p3((Math.E ** 2 + 1) / 4)}`, ms: [`Substitutes both limits [M1]`, `$\\frac{e^2 + 1}{4}$ [A1]`] }] }
         : { q: '', p: [
         { q: `Find $\\frac{d}{dx}(x\\ln x)$.`, m: 2, e: `ln(x)+1`, a: `\\ln x + 1`, ms: [`Product rule [M1]`, `$\\ln x + 1$ [A1]`] },
         { q: `Hence find $\\int \\ln x\\,dx$.`, m: 2, e: `x*ln(x)-x`, diffConst: true, a: `x\\ln x - x + c`, ms: [`$\\int (\\ln x + 1)\\,dx = x\\ln x$ [M1]`, `$x\\ln x - x + c$ [A1]`] },
@@ -401,8 +401,8 @@
       const A = r.int(4, 12), k = r.pick([0.5, 1, 2]), T = r.int(1, 3), a0 = -A * k, disp = (A / k) * (1 - Math.exp(-k * T)), vT = r.int(1, A - 1), tv = Math.log(A / vT) / k, kt = k === 1 ? '-t' : k === 0.5 ? '-\\frac{t}{2}' : `-${k}t`;
       return { q: `A particle starts from $O$ and moves in a straight line with velocity $v = ${A}e^{${kt}}$ m s$^{-1}$ at time $t$ seconds.`, p: [
         { q: `Find the acceleration of the particle when $t = 0$.`, m: 2, n: [a0], a: `${a0} \\text{ m s}^{-2}`, ms: [`$a = ${rd(-A * k, 3)}e^{${kt}}$ [M1]`, `$${a0}$ [A1]`] },
-        { q: `Find the displacement of the particle from $O$ when $t = ${T}$. ${s3}`, m: 3, n: [disp], sf: 3, a: `${sig(disp, 3)} \\text{ m}`, ms: [`$s = -${rd(A / k, 3)}e^{${kt}} + c$ [M1]`, `$c = ${rd(A / k, 3)}$ from $s = 0$ at $t = 0$ [M1]`, `$${sig(disp, 3)}$ [A1]`] },
-        { q: `Find the time when the velocity is $${vT}$ m s$^{-1}$. ${s3}`, m: 2, n: [tv], sf: 3, a: `${sig(tv, 3)} \\text{ s}`, ms: [`$e^{${kt}} = ${fr(vT / A)}$ [M1]`, `$${sig(tv, 3)}$ [A1]`] }] };
+        { q: `Find the displacement of the particle from $O$ when $t = ${T}$. ${s3}`, m: 3, n: [disp], sf: 3, a: `${p3(disp)} \\text{ m}`, ms: [`$s = -${rd(A / k, 3)}e^{${kt}} + c$ [M1]`, `$c = ${rd(A / k, 3)}$ from $s = 0$ at $t = 0$ [M1]`, `$${p3(disp)}$ [A1]`] },
+        { q: `Find the time when the velocity is $${vT}$ m s$^{-1}$. ${s3}`, m: 2, n: [tv], sf: 3, a: `${p3(tv)} \\text{ s}`, ms: [`$e^{${kt}} = ${fr(vT / A)}$ [M1]`, `$${p3(tv)}$ [A1]`] }] };
     } }
   ]);
 })();

@@ -74,7 +74,9 @@
     s = s.replace(/\b(m|km|rad) (s|h)\s*\$\^\{-1\}\$/g, (m, a, b) => ({ m: 'metres per second', km: 'kilometres per hour', rad: 'radians per second' }[a])).replace(/\bm s\s*\$\^\{-2\}\$/g, 'metres per second squared');
     s = s.replace(/\$\$([^$]+)\$\$|\$([^$]+)\$/g, (m, a, b) => ' ' + LEC.speak(a || b) + ' ');
     s = s.replace(/&#36;\s*([\d.,]+)/g, '$1 dollars').replace(/&#\d+;/g, ' ').replace(/\bm\/s\b/g, 'metres per second').replace(/\bkm\/h\b/g, 'kilometres per hour');
-    s = s.replace(/(\d)\s+(kg|km|cm|mm|kW|N|J|W|m|s)(?=[\s.,;:)]|$)/g, (m, d, u) => `${d} ${UNIT[u]}`);
+    /* "3 s.f." is three significant figures, not three seconds */
+    s = s.replace(/\bs\.\s?f\./g, 'significant figures').replace(/\bd\.\s?p\./g, 'decimal places');
+    s = s.replace(/(\d)\s+(kg|km|cm|mm|kW|N|J|W|m|s)(?=[\s,;:)]|\.(?![a-zA-Z])|$)/g, (m, d, u) => `${d} ${UNIT[u]}`);
     return s.replace(/\s+([,.;:?])/g, '$1').replace(/\s+/g, ' ').trim();
   };
   /* questions written for the Practise tab end with typing instructions, which a lecture does not need */
