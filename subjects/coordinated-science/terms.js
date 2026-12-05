@@ -2,7 +2,6 @@
 // with search, a self-test mode and links back to the notes they come from.
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const inline = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-const hex = n => '0x' + n.toString(16).toUpperCase().padStart(3, '0');
 const href = (...p) => '#/' + p.map(encodeURIComponent).join('/');
 const plain = s => String(s).normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
@@ -22,7 +21,7 @@ export const ui = {q: '', test: false};
 
 function card(x) {
   return `<article class="kt-card" data-kt="${x.n}" style="--h:${({bio: 140, chem: 26, phys: 245})[x.t.strand] ?? 200}">
-    <header><span class="kt-id">${hex(x.n)}</span><a class="kt-src" href="${href('topic', x.t.id, 'learn', x.s.id)}" title="${esc(x.s.title)}">${esc(x.s.id)} ↗</a></header>
+    <header><a class="kt-src" href="${href('topic', x.t.id, 'learn', x.s.id)}" title="${esc(x.s.title)}">${esc(x.s.id)} ↗</a></header>
     <h4 class="kt-term" data-scr>${esc(x.term)}</h4>
     <p class="kt-def">${inline(x.def)}</p>
     <button class="kt-peek" type="button" data-peek>Show definition</button>
@@ -33,13 +32,13 @@ const grid = xs => `<div class="kt-grid">${xs.map(card).join('')}</div>`;
 function sectionTopic(t, xs) {
   const subs = [...new Set(xs.map(x => x.s))];
   return `<section class="kt-sec" data-sec>
-    <h3 class="kt-h"><span class="kt-cm">${esc(t.id)}</span> <span class="kt-emoji" aria-hidden="true">${esc(t.emoji || '📘')}</span> ${esc(t.title)} <span class="kt-count">{ ${xs.length} }</span></h3>
+    <h3 class="kt-h"><span class="kt-cm">${esc(t.id)}</span> <span class="kt-emoji" aria-hidden="true">${esc(t.emoji || '📘')}</span> ${esc(t.title)} <span class="kt-count">${xs.length} terms</span></h3>
     <p class="kt-subs">${subs.map(s => `<a class="kt-pill" href="${href('terms', 'lecture', s.id)}">${esc(s.id)} ${esc(s.title)}</a>`).join('')}</p>
     ${grid(xs)}</section>`;
 }
 function sectionLecture(s, t, xs) {
   return `<section class="kt-sec" data-sec>
-    <h3 class="kt-h"><span class="kt-cm">${esc(s.id)}</span> ${esc(s.title)} <span class="kt-count">{ ${xs.length} }</span></h3>
+    <h3 class="kt-h"><span class="kt-cm">${esc(s.id)}</span> ${esc(s.title)} <span class="kt-count">${xs.length} terms</span></h3>
     <p class="kt-subs"><a class="kt-pill ghost" href="${href('topic', t.id, 'learn', s.id)}">Open the notes for ${esc(s.id)} →</a></p>
     ${grid(xs)}</section>`;
 }
@@ -59,7 +58,7 @@ export function termsPage(TOPICS, view, f) {
     const groups = new Map();
     for (const x of sorted) { const L = /[a-z]/.test(plain(x.term)[0]) ? plain(x.term)[0].toUpperCase() : '#'; if (!groups.has(L)) groups.set(L, []); groups.get(L).push(x); }
     body = `<nav class="kt-rail" aria-label="Jump to letter">${[...groups.keys()].map(L => `<a href="#kt-${L}" data-jump="kt-${L}">${L}</a>`).join('')}</nav>`
-      + [...groups].map(([L, g]) => `<section class="kt-sec" data-sec id="kt-${L}"><h3 class="kt-h kt-letter"><span class="kt-cm">&gt;</span> ${L} <span class="kt-count">{ ${g.length} }</span></h3>${grid(g)}</section>`).join('');
+      + [...groups].map(([L, g]) => `<section class="kt-sec" data-sec id="kt-${L}"><h3 class="kt-h kt-letter">${L} <span class="kt-count">${g.length} terms</span></h3>${grid(g)}</section>`).join('');
   } else if (view === 'lecture') {
     const subs = [];
     for (const t of TOPICS) for (const s of t.subtopics) { const g = xs.filter(x => x.s === s); if (g.length) subs.push(sectionLecture(s, t, g)); }
@@ -70,14 +69,10 @@ export function termsPage(TOPICS, view, f) {
 
   const lectures = TOPICS.flatMap(t => t.subtopics.map(s => [s, t]));
   const scope = topic ? `${topic.id} · ${topic.title}` : sub ? `${sub[0].id} · ${sub[0].title}` : 'every topic';
-  return `<section class="kt-hero kt-sci">
-    <div class="kt-hero-copy">
-      <p class="eyebrow">Vocabulary is half the marks</p>
-      <h1>Key <em>terms</em></h1>
-      <p class="lead">Every definition on the site in one place, across biology, chemistry and physics. Learn them word-perfect: mark schemes reward the exact wording.</p>
-      <p class="kt-sci-count"><b data-count="${all.length}">${all.length}</b> terms · <b>${TOPICS.length}</b> topics · <b>${lectures.length}</b> lessons</p>
-    </div>
-  </section>
+  return `<header class="topic-head kt-head"><p class="crumbs"><a href="#/">Coordinated Science</a><span>Key terms</span></p>
+    <div class="topic-title"><div><h1>Key terms</h1>
+      <p>Every definition on the site in one place: ${all.length} terms from ${TOPICS.length} topics and ${lectures.length} lessons across biology, chemistry and physics. Learn them word-perfect: mark schemes reward the exact wording.</p></div></div>
+  </header>
   <div class="kt-tools" role="search">
     <nav class="kt-views" aria-label="Group terms">${VIEWS.map(([id, label]) => `<a href="${href('terms', id, ...(f ? [f] : []))}" class="${view === id ? 'on' : ''}" ${view === id ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
     <label class="kt-search"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search ${all.length} terms…" value="${esc(ui.q)}" data-ktq aria-label="Search key terms"><kbd>/</kbd></label>
@@ -85,7 +80,7 @@ export function termsPage(TOPICS, view, f) {
       <option value="">All topics &amp; lectures</option>
       ${TOPICS.map(t => `<optgroup label="${esc(t.id)} · ${esc(t.title)}"><option value="${esc(t.id)}" ${topic === t ? 'selected' : ''}>${esc(t.id)}: all ${esc(t.title)}</option>${t.subtopics.map(s => `<option value="${esc(s.id)}" ${sub && sub[0] === s ? 'selected' : ''}>${esc(s.id)} ${esc(s.title)}</option>`).join('')}</optgroup>`).join('')}
     </select></label>
-    <button class="kt-test ${ui.test ? 'on' : ''}" type="button" data-kttest aria-pressed="${ui.test}">${ui.test ? '◉ Test mode on' : '○ Test me'}</button>
+    <button class="kt-test ${ui.test ? 'on' : ''}" type="button" data-kttest aria-pressed="${ui.test}">${ui.test ? 'Test mode on' : 'Test me'}</button>
   </div>
   <p class="kt-status" aria-live="polite"><span data-ktn>${xs.length}</span> terms from ${esc(scope)}${ui.test ? ' · definitions hidden: say each one out loud, then tap to check' : ''}</p>
   <div class="kt-body ${ui.test ? 'testing' : ''}" data-view="${view}">${body || '<p class="empty">No key terms here.</p>'}</div>

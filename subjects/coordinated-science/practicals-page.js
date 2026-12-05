@@ -16,7 +16,7 @@ export function practicalsPage(id, href, subHref) {
 }
 
 function all(href) {
-  return `<header class="page-head s-test"><p class="crumbs"><a href="#/">Overview</a> / Practicals and papers</p><h1>Practicals and papers</h1>
+  return `<header class="page-head s-test"><p class="crumbs"><a href="#/">Coordinated Science</a><span>Practicals and papers</span></p><h1>Practicals and papers</h1>
     <p>What each paper looks like, the skills the practical papers test, and ${PRACTICALS.length} core practicals with method, variables, safety and exam questions.</p></header>
   ${PAPERS.length ? `<section class="papers"><h2>Your papers</h2><p class="fine">Core candidates take Papers 1 and 3; Extended candidates take Papers 2 and 4. Everyone also takes one practical paper: 5 or 6.</p>
     <div class="paper-grid">${PAPERS.map(x => `<article class="paper ${/ext/i.test(x.tier) ? 'is-ext' : /core/i.test(x.tier) ? 'is-core' : ''}"><p class="eyebrow">${esc(x.code)}${x.tier ? ` · ${esc(x.tier)}` : ''}</p><h3>${esc(x.name)}</h3>
@@ -32,7 +32,7 @@ function one(p, href, subHref) {
   const [icon, name] = NAME[p.strand] || ['', ''];
   const same = PRACTICALS.filter(x => x.strand === p.strand), i = same.indexOf(p), prev = same[i - 1], next = same[i + 1];
   const v = p.variables;
-  return `<header class="page-head s-${p.strand}"><p class="crumbs"><a href="#/">Overview</a> / <a href="${href('practicals')}">Practicals</a> / ${esc(name)}</p>
+  return `<header class="page-head s-${p.strand}"><p class="crumbs"><a href="#/">Coordinated Science</a><span><a href="${href('practicals')}">Practicals</a></span><span>${esc(name)}</span></p>
     <h1>${icon} ${esc(p.title)}</h1><p>${inline(p.aim)}</p></header>
   <div class="prac s-${p.strand}">
     <div class="prac-side">

@@ -1,19 +1,22 @@
 import {practiceSections, practiceView} from './exam/view.mjs?v=editor';
 import {PAPER1} from './content-p1.js';
-import {PAPER2} from './content-p2.js';
-import {TOOLS, mountTool} from './tools.js';
-import {buildTerms, termsPage, mountTerms} from './terms.js';
+import {PAPER2} from './content-p2.js?v=2';
+import {TOOLS, mountTool} from './tools.js?v=cs-4';
+import {buildTerms, termsPage, mountTerms} from './terms.js?v=2';
 import {mountFx} from './fx.js';
-import {revisePage, mountRevise, dueCount} from './revise.js';
+import {revisePage, mountRevise, dueCount} from './revise.js?v=3';
 import {SCENES, mountScene, unmountScene} from './scenes.js';
-import {SIMS, mountSim} from './sims.js';
-import {diagramFor} from './diagrams.js';
-import {testsPage, mountTests} from './tests.js';
+import {SIMS, mountSim} from './sims.js?v=cs-4';
+import {diagramFor} from './diagrams.js?v=4';
+import {figuresAt, hasFigures} from './figures.js?v=2';
+import {testsPage, mountTests} from './tests.js?v=2';
 
 const TOPICS = [...PAPER1, ...PAPER2];
 const ALLTOOLS = [...SIMS, ...TOOLS];
 // which simulation or calculator fits each lesson
 const TRY = {'1.1': ['convert', 'add', 'twos'], '1.2': ['filesize'], '1.3': ['filesize'], '2.1': [], '2.2': ['errors'], '2.3': ['encrypt'], '3.1': ['fde'], '7.3': ['sort'], '7.6': ['sort'], '10.1': ['gates'], '10.2': ['gates'], '10.3': ['logic'], '10.4': ['logic'], '10.5': ['logic']};
+// simulations that name their own lessons (subs) are added to those lessons, first in the row
+for (const x of SIMS) for (const id of x.subs || []) if (!(TRY[id] ||= []).includes(x.id)) TRY[id].unshift(x.id);
 const SUBJECT = 'Computer Science';
 const SYLLABUS = 'https://www.cambridgeinternational.org/Images/697167-2026-2028-syllabus.pdf';
 const STORE_KEY = 'fresh:igcse-cs:v1';
@@ -24,21 +27,74 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '
 const inline = t => esc(t)
   .replace(/`([^`]+)`/g, '<code>$1</code>')
   .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-const prose = t => String(t ?? '').split(/\n{2,}/).map(block => {
-  // group "- item" lines into lists, everything else into paragraphs
-  let html = '', para = [], items = [];
-  const flushP = () => { if (para.length) html += `<p>${para.map(inline).join('<br>')}</p>`; para = []; };
-  const flushL = () => { if (items.length) html += `<ul class="note-list">${items.map(i => `<li>${inline(i)}</li>`).join('')}</ul>`; items = []; };
+// notes use a light markdown; each kind of block gets its own look (cs-look.css): an opening definition,
+// "**Limitation**: …" key ideas, "**Label:** text" lists, numbered steps and bold-only sub-headings
+const prose = t => String(t ?? '').split(/\n{2,}/).map((block, bi) => {
+  let html = '', para = [], items = [], steps = [];
+  const flushP = () => {
+    if (!para.length) return;
+    const txt = para.map(inline).join('<br>');
+    const def = bi === 0 && !html && /^\*\*[^*]+\*\*\s+(is|are|means)\b/.test(para[0]);
+    const key = !def && para.length === 1 && /^\*\*[^*]{2,40}\*\*:\s/.test(para[0]);
+    html += key ? `<p class="n-key">${txt.replace(/^<strong>([^<]+)<\/strong>:\s*(\w)?/, (m, l, c) => `<b class="lbl">${l}</b>${c ? c.toUpperCase() : ''}`)}</p>`
+      : `<p${def ? ' class="n-def"' : ''}>${txt}</p>`;
+    para = [];
+  };
+  const flushL = () => {
+    if (!items.length) return;
+    const lab = items.every(i => /^\*\*[^*]+(:\*\*|\*\*:)/.test(i));
+    html += lab ? `<ul class="note-list n-labels">${items.map(i => { const m = i.match(/^\*\*([^*]+?):?\*\*:?\s*(.*)$/); return `<li><b>${inline(m[1])}</b><span>${inline(m[2].replace(/^[a-z]/, c => c.toUpperCase()))}</span></li>`; }).join('')}</ul>`
+      : `<ul class="note-list">${items.map(i => `<li>${inline(i)}</li>`).join('')}</ul>`;
+    items = [];
+  };
+  const flushS = () => { if (steps.length) html += `<ol class="n-steps">${steps.map(i => `<li>${inline(i)}</li>`).join('')}</ol>`; steps = []; };
   for (const line of block.split('\n')) {
-    const m = line.match(/^\s*[-•]\s+(.*)$/);
-    if (m) { flushP(); items.push(m[1]); } else { flushL(); if (line.trim()) para.push(line); }
+    const sub = line.match(/^\s*\*\*([^*]{2,60}?):?\*\*:?\s*$/);
+    if (sub) { flushP(); flushL(); flushS(); html += `<h4 class="n-sub">${inline(sub[1])}</h4>`; continue; }
+    const m = line.match(/^\s*[-•]\s+(.*)$/), n = line.match(/^\s*\d+[.)]\s+(.*)$/);
+    if (m) { flushP(); flushS(); items.push(m[1]); } else if (n) { flushP(); flushL(); steps.push(n[1]); } else { flushL(); flushS(); if (line.trim()) para.push(line); }
   }
-  flushP(); flushL();
+  flushP(); flushL(); flushS();
   return html;
 }).join('');
 const table = t => t && Array.isArray(t.head) ? `<div class="table-wrap"><table><thead><tr>${t.head.map(h => `<th>${inline(h)}</th>`).join('')}</tr></thead><tbody>${(t.rows || []).map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
-const codeBlock = (code, lang) => code ? `<figure class="code"><figcaption>${esc(lang || 'example')}</figcaption><pre><code>${esc(code)}</code></pre></figure>` : '';
+// code blocks look like an editor pane: line numbers, and keywords, strings and comments in colour
+const KW_UP = new Set('IF THEN ELSE ENDIF CASE OF OTHERWISE ENDCASE FOR TO STEP NEXT WHILE DO ENDWHILE REPEAT UNTIL DECLARE CONSTANT INPUT OUTPUT PROCEDURE ENDPROCEDURE FUNCTION ENDFUNCTION RETURNS RETURN CALL AND OR NOT MOD DIV TRUE FALSE INTEGER REAL STRING CHAR BOOLEAN ARRAY OPENFILE READFILE WRITEFILE CLOSEFILE READ WRITE APPEND SELECT FROM WHERE ORDER BY ASC DESC SUM COUNT LENGTH LCASE UCASE SUBSTRING ROUND RANDOM'.split(' '));
+const KW_PY = new Set('if elif else for while in range def return print input and or not True False None import from break continue int float str len'.split(' '));
+function highlight(line, lang) {
+  const py = lang === 'python', nums = /^(pseudocode|python|sql)$/.test(lang);
+  const re = py ? /(#.*$)|("[^"\n]*"|'[^'\n]*')|\b([A-Za-z_]\w*)\b|\b(\d+(?:\.\d+)?)\b/g : /(\/\/.*$)|("[^"\n]*"|'[^'\n]*')|\b([A-Za-z_]\w*)\b|\b(\d+(?:\.\d+)?)\b/g;
+  let out = '', last = 0, m;
+  while ((m = re.exec(line))) {
+    const [all, cm, str, word, num] = m;
+    out += esc(line.slice(last, m.index));
+    if (cm) out += `<span class="tk-c">${esc(cm)}</span>`;
+    else if (str) out += `<span class="tk-s">${esc(str)}</span>`;
+    else if (word) out += (py ? KW_PY : KW_UP).has(word) ? `<span class="tk-k">${word}</span>` : esc(word);
+    else out += nums ? `<span class="tk-n">${num}</span>` : num;
+    last = m.index + all.length;
+  }
+  return out + esc(line.slice(last));
+}
+const codeBlock = (code, lang) => {
+  if (!code) return '';
+  const l = String(lang || 'example').toLowerCase(), plain = l === 'text';
+  const lines = String(code).replace(/\n+$/, '').split('\n');
+  return `<figure class="code"><figcaption><span class="code-lang">${esc(lang || 'example')}</span></figcaption><pre><code>${lines.map(x => `<span class="cl">${plain ? esc(x) : highlight(x, l)}</span>`).join('')}</code></pre></figure>`;
+};
 const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const pad2 = n => String(n).padStart(2, '0');
+
+/* films (media.js) and class activities (activities.js) load on first use; if a file is missing the site carries on without it */
+const MOD = {media: null, activities: null}, MOD_STATE = {};
+function need(name) {
+  if (MOD_STATE[name]) return MOD[name];
+  MOD_STATE[name] = 'loading';
+  import(`./${name}.js?v=cs-4`).then(m => { MOD[name] = m; MOD_STATE[name] = 'ok'; }, () => { MOD_STATE[name] = 'failed'; })
+    .finally(() => { if ((name === 'media' && route.page === 'topic' && route.tab === 'learn') || (name === 'activities' && route.page === 'activities')) render(); });
+  return null;
+}
+const media = () => need('media');
 const topicById = id => TOPICS.find(t => t.id === id);
 
 function toast(msg) {
@@ -83,6 +139,7 @@ function parse() {
   if (parts[0] === 'revise') return {page: 'revise'};
   if (parts[0] === 'test') return {page: 'test'};
   if (parts[0] === 'terms') return {page: 'terms', view: parts[1] || 'topic', f: parts[2] || ''};
+  if (parts[0] === 'activities') return {page: 'activities', topic: topicById(parts[1])?.id, kind: topicById(parts[1]) ? parts[2] : undefined, rest: topicById(parts[1]) && parts[2] ? parts.slice(3) : []};
   if (parts[0] === 'tools') return {page: 'tools', tool: ALLTOOLS.find(x => x.id === parts[1])?.id || ALLTOOLS[0].id};
   return {page: 'home'};
 }
@@ -90,25 +147,29 @@ const href = (...p) => '#/' + p.map(encodeURIComponent).join('/');
 
 /* ---------------- shell ---------------- */
 function shell(body) {
-  if (route.page === 'home') return `<main id="main" class="main main-home${shell.enter ? ' enter' : ''}" tabindex="-1">${body}</main>`;
-  // a top bar like Quilio's: no list of chapters, just the places to go (topics are on the overview and each topic page)
+  // one light bar on every page, as in Quilio: the papers on the left, the places to go on the right
+  const home = route.page === 'home';
   const cur = route.page === 'topic' ? TOPICS.find(t => t.id === route.topic) : null;
-  const link = (h, label, on, extra = '') => `<a class="tb-link ${on ? 'on' : ''}" href="${h}" ${on ? 'aria-current="page"' : ''}>${label}${extra}</a>`;
+  const link = (h, label, on, extra = '', title = '') => `<a class="tb-link ${on ? 'on' : ''}" href="${h}" ${on ? 'aria-current="page"' : ''}${title ? ` title="${title}"` : ''}>${label}${extra}</a>`;
   const due = dueCount(TOPICS);
-  return `<div class="layout layout-top">
-    <header class="topbar">
-      <a class="brand" href="#/"><span><strong>IGCSE Computer Science</strong><small>Cambridge 0478 · 2026–2028</small></span></a>
-      <nav class="tb-nav" aria-label="Computer Science">
-        ${link('#/', 'Overview', false)}
+  const bar = `<header class="topbar cs-bar">
+      <nav class="tb-nav cs-papers" aria-label="Papers">
+        ${link('#/', 'Overview', home)}
         ${link('#topics', '<i class="tb-dot p1"></i>Paper 1', cur && cur.paper === 1)}
         ${link('#topics', '<i class="tb-dot p2"></i>Paper 2', cur && cur.paper === 2)}
-        ${link(href('revise'), 'Revision', route.page === 'revise', due ? `<span class="tb-badge">${due}</span>` : '')}
+      </nav>
+      <nav class="cs-tools" aria-label="Computer Science">
+        ${link(href('revise'), 'Flashcards', route.page === 'revise', due ? `<span class="tb-badge">${due}</span>` : '')}
         ${link(href('terms'), 'Key terms', route.page === 'terms')}
         ${link(href('tools'), 'Simulations', route.page === 'tools')}
         ${link(href('test'), 'Tests', route.page === 'test')}
         ${link(href('exam'), 'Exam desk', route.page === 'exam')}
+        ${link(href('activities'), 'Class activities', route.page === 'activities', '', 'Class activities for teachers')}
       </nav>
-    </header>
+    </header>`;
+  if (home) return `${bar}<main id="main" class="main main-home${shell.enter ? ' enter' : ''}" tabindex="-1">${body}</main>`;
+  return `<div class="layout layout-top">
+    ${bar}
     <main id="main" class="main${shell.enter ? ' enter' : ''}" tabindex="-1">${body}</main>
   </div>`;
 }
@@ -162,13 +223,7 @@ function home() {
       <div class="meter" aria-label="${s.mastery}% mastery"><span style="width:${s.mastery}%"></span></div>
       <div class="topic-card-foot"><span>${t.subtopics.length} lessons · ${s.q} questions</span><strong>${s.mastery}%</strong></div></a>`;
   };
-  const nav = [['#topics', 'Topics'], [href('revise'), 'Revision'], [href('terms'), 'Key terms'], [href('tools'), 'Simulations'], [href('test'), 'Tests'], [href('exam'), 'Exam desk']];
   return `<div class="lp">
-  <nav class="lp-nav" aria-label="IGCSE Computer Science">
-    <a class="brand" href="#/"><span><strong>IGCSE CS</strong><small>Cambridge 2026–2028</small></span></a>
-    <div class="lp-pills">${nav.map(([h, l]) => `<a href="${h}">${l}</a>`).join('')}</div>
-  </nav>
-
   <section class="hero lp-hero" data-fx="net">
     <canvas class="fx-canvas" aria-hidden="true"></canvas>
     <div class="lp-copy">
@@ -219,7 +274,7 @@ function home() {
     <p class="eyebrow">Simulations</p>
     <h2>Do not just read about it. Run it.</h2>
     <p class="lp-sub">Step a bubble sort, switch logic gates, follow an instruction through the CPU, corrupt a byte and catch the error.</p>
-    <div class="lp-sim-grid">${ALLTOOLS.map(x => `<a class="tool-card t-${esc(x.topic || {logic: 10}[x.id] || 1)}" href="${href('tools', x.id)}"><span class="tool-ico" aria-hidden="true">${esc(ICON[x.id] || '⚙')}</span><strong>${esc(x.name)}</strong><small>${esc(x.blurb || 'A calculator that shows every step of the working.')}</small></a>`).join('')}</div>
+    <div class="lp-sim-grid">${ALLTOOLS.map(x => `<a class="tool-card t-${esc(x.topic || {logic: 10}[x.id] || 1)}" href="${href('tools', x.id)}"><span class="tool-ico" aria-hidden="true">${esc(ICON[x.id] || x.icon || '⚙')}</span><strong>${esc(x.name)}</strong><small>${esc(x.blurb || 'A calculator that shows every step of the working.')}</small></a>`).join('')}</div>
   </section>
 
   <section class="lp-duo">
@@ -255,47 +310,84 @@ function home() {
   </section>
 
   <footer class="lp-foot">
-    <a href="#topics">All topics</a><a href="${href('revise')}">Flashcards</a><a href="${href('terms')}">Key terms</a><a href="${href('tools')}">Simulations</a><a href="${href('test')}">Tests</a><a href="${href('exam')}">Exam desk</a>
+    <a href="#topics">All topics</a><a href="${href('revise')}">Flashcards</a><a href="${href('terms')}">Key terms</a><a href="${href('tools')}">Simulations</a><a href="${href('test')}">Tests</a><a href="${href('exam')}">Exam desk</a><a href="${href('activities')}">Class activities</a>
     <a href="${SYLLABUS}" target="_blank" rel="noopener noreferrer">Official syllabus ↗</a><a href="../pyquest/">Learn Python</a><a href="../../#subjects">All Fresh subjects</a>
   </footer>
   </div>`;
 }
 
-/* ---------------- topic ---------------- */
+/* ---------------- topic: an editor window ---------------- */
+// Explorer (topics as folders, lessons as files) | editor tabs (Learn / Practice / Written / Flashcards) over the document | status bar
+const fileName = s => s.id;
+const objDone = s => s.objectives.filter((_, k) => store.obj[`${s.id}:${k}`]).length;
+function explorer(t) {
+  const fileTab = route.tab === 'practice' ? 'practice' : 'learn';
+  const folder = x => {
+    const open = x.id === t.id;
+    const files = open ? `<ul class="ide-files">${x.subtopics.map(s => {
+      const on = (route.tab === 'learn' || route.tab === 'practice') && route.sub === s.id;
+      return `<li><a class="ide-file ${on ? 'on' : ''}" href="${href('topic', x.id, fileTab, s.id)}" ${on ? 'aria-current="page"' : ''}><span class="ide-fid">${esc(fileName(s))}</span><span class="ide-fname">${esc(s.title)}</span><small data-objcount="${esc(s.id)}">${objDone(s)}/${s.objectives.length}</small></a></li>`;
+    }).join('')}</ul>` : '';
+    return `<li class="t-${esc(x.id)}${open ? ' open' : ''}"><a class="ide-folder" href="${href('topic', x.id)}" ${open ? 'aria-expanded="true"' : ''}><span class="ide-caret" aria-hidden="true"></span><span class="ide-fid">${pad2(x.id)}</span><span class="ide-fname">${esc(x.title)}</span></a>${files}</li>`;
+  };
+  const paper = p => `<p class="ide-group">Paper ${p}</p><ul class="ide-tree">${TOPICS.filter(x => x.paper === p).map(folder).join('')}</ul>`;
+  return `<aside class="ide-side" aria-label="Topics"><p class="ide-side-h">Topics</p>${paper(1)}${paper(2)}</aside>`;
+}
+
 function topicPage() {
   const t = topicById(route.topic), s = topicStats(t);
   store.last = {topic: t.id, tab: route.tab, sub: route.sub === 'all' ? '' : route.sub};
   save();
-  const tabs = [['learn', 'Learn'], ['practice', `Practice · ${t.questions.length}`], ['written', `Written · ${t.written.length}`], ['cards', 'Flashcards']];
+  const tabs = [['learn', 'Learn', ''], ['practice', 'Practice', t.questions.length], ['written', 'Written', t.written.length], ['cards', 'Flashcards', t.subtopics.reduce((n, x) => n + (x.keyTerms || []).length, 0)]];
   const idx = TOPICS.indexOf(t), prev = TOPICS[idx - 1], next = TOPICS[idx + 1];
-  return `<header class="topic-head banner t-${esc(t.id)}">
-    <p class="crumbs"><a href="#/">Overview</a> / Paper ${t.paper} / Topic ${esc(t.id)}</p>
-    <div class="topic-title"><span class="topic-emoji big" aria-hidden="true">${esc(t.emoji || '📘')}</span><div><h1>${esc(t.title)}</h1><p>${esc(t.summary)}</p></div>
+  const sub = t.subtopics.find(x => x.id === route.sub);
+  const where = route.tab === 'learn' && sub ? `Lesson ${esc(sub.id)} · ${t.subtopics.indexOf(sub) + 1} of ${t.subtopics.length}` : route.tab === 'practice' ? (sub ? `Practice · ${esc(sub.id)}` : 'Practice · all sections') : route.tab === 'written' ? 'Written answers' : 'Flashcards';
+  const pagerCard = (x, dir) => x ? `<a class="cs-pager-card ${dir}" href="${href('topic', x.id)}"><small>${dir === 'prev' ? '← Previous topic' : 'Next topic →'}</small><strong><span>${pad2(x.id)}</span>${esc(x.title)}</strong></a>` : '<span></span>';
+  return `<header class="topic-head cs-head t-${esc(t.id)}">
+    <p class="crumbs"><a href="#/">Computer Science</a><span>Paper ${t.paper}</span><span>Topic ${esc(t.id)}</span></p>
+    <p class="kicker">Paper ${t.paper} · Topic ${esc(t.id)}</p>
+    <div class="topic-title"><div><h1>${esc(t.title)}</h1><p>${esc(t.summary)}</p></div>
       <div class="ring small" style="--p:${s.mastery}"><div><strong>${s.mastery}%</strong></div></div></div>
-    <nav class="tabs" aria-label="Topic sections">${tabs.map(([id, label]) => `<a href="${href('topic', t.id, id)}" class="${route.tab === id ? 'on' : ''}" ${route.tab === id ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
+    <p class="cs-head-links"><a href="${href('activities', t.id, 'match')}">Class activities</a></p>
   </header>
-  <div class="tab-body t-${esc(t.id)}">${route.tab === 'learn' ? learn(t) : route.tab === 'practice' ? practice(t) : route.tab === 'written' ? written(t) : cards(t)}</div>
-  <nav class="pager">${prev ? `<a href="${href('topic', prev.id)}">← ${esc(prev.id)}. ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a href="${href('topic', next.id)}">${esc(next.id)}. ${esc(next.title)} →</a>` : ''}</nav>`;
+  <div class="ide t-${esc(t.id)}">
+    ${explorer(t)}
+    <div class="ide-main">
+      <nav class="ide-tabs" aria-label="Topic sections">${tabs.map(([id, label, n]) => `<a href="${href('topic', t.id, id)}" class="${route.tab === id ? 'on' : ''}" ${route.tab === id ? 'aria-current="page"' : ''}><i class="ide-ico ico-${id}" aria-hidden="true"></i>${label}${n !== '' ? `<span class="ide-count">${n}</span>` : ''}</a>`).join('')}</nav>
+      <div class="ide-doc tab-body t-${esc(t.id)}">${route.tab === 'learn' ? learn(t) : route.tab === 'practice' ? practice(t) : route.tab === 'written' ? written(t) : cards(t)}</div>
+      <footer class="ide-status" aria-label="Topic progress">
+        <span class="st-strong">Paper ${t.paper} · Topic ${esc(t.id)}</span>
+        <span>${where}</span>
+        <span class="st-right">Objectives <b data-objtotal>${s.ticked}/${s.objs}</b></span>
+        <span>Questions <b>${s.correct}/${s.q}</b></span>
+        <span>Written <b>${s.wDone}/${s.wTotal}</b></span>
+        <span>Mastery <b>${s.mastery}%</b></span>
+      </footer>
+    </div>
+  </div>
+  <nav class="pager cs-pager" aria-label="Topics">${pagerCard(prev, 'prev')}${pagerCard(next, 'next')}</nav>`;
 }
 
 function learn(t) {
   const sub = t.subtopics.find(x => x.id === route.sub) || t.subtopics[0];
   const i = t.subtopics.indexOf(sub), nextSub = t.subtopics[i + 1];
   const subQs = t.questions.filter(q => q.sub === sub.id).length;
+  const words = sub.notes.reduce((n, x) => n + String(x.body || '').split(/\s+/).length, 0) + (sub.worked || []).reduce((n, w) => n + w.steps.join(' ').split(/\s+/).length, 0);
+  const mins = Math.max(1, Math.round(words / 180));
+  const m = media(), film = !!m?.hasMedia?.(sub.id);
+  const tags = [`Lesson ${i + 1} of ${t.subtopics.length}`, `${mins} min read`, `${sub.notes.length} sections`, subQs ? `${subQs} questions` : ''].filter(Boolean);
   return `<div class="learn">
-    <nav class="sub-nav" aria-label="Sections">${t.subtopics.map(x => {
-      const done = x.objectives.filter((_, k) => store.obj[`${x.id}:${k}`]).length;
-      return `<a href="${href('topic', t.id, 'learn', x.id)}" class="${x.id === sub.id ? 'on' : ''}"><span>${esc(x.id)}</span>${esc(x.title)}<small>${done}/${x.objectives.length}</small></a>`;
-    }).join('')}</nav>
     <article class="notes">
       <h2><span>${esc(sub.id)}</span> ${esc(sub.title)}</h2>
+      <p class="doc-tags">${tags.map(x => `<span>${esc(x)}</span>`).join('')}${film ? '<span class="tag-film">Film</span>' : ''}</p>
       <div class="lesson-bar" title="Lesson ${i + 1} of ${t.subtopics.length}"><span style="--w:${Math.round((i + 1) / t.subtopics.length * 100)}%"></span></div>
-      ${diagramFor(sub.id)}
       <section class="objectives"><h3>You should be able to…</h3><ul>${sub.objectives.map((o, k) => {
         const key = `${sub.id}:${k}`;
         return `<li><label><input type="checkbox" data-obj="${esc(key)}" ${store.obj[key] ? 'checked' : ''}><span>${inline(o)}</span></label></li>`;
       }).join('')}</ul><p class="fine">Tick an objective only when you could explain it to a friend without looking.</p></section>
-      ${sub.notes.map((n, k) => `<section class="note"><h3><span class="note-num">${k + 1}</span>${esc(n.h)}</h3>${prose(n.body)}${codeBlock(n.code, n.lang)}${table(n.table)}</section>`).join('')}
+      ${m?.mediaFor ? m.mediaFor(sub.id) || '' : ''}
+      ${hasFigures(sub.id) ? '' : diagramFor(sub.id)}
+      ${sub.notes.map((n, k) => `<section class="note"><h3><span class="note-num">${pad2(k + 1)}</span>${esc(n.h)}</h3>${prose(n.body)}${codeBlock(n.code, n.lang)}${table(n.table)}${figuresAt(sub.id, k)}</section>`).join('')}
       ${sub.keyTerms?.length ? `<section class="terms"><h3>Key terms <a class="terms-all" href="${href('terms', 'lecture', sub.id)}">Open in Key terms →</a></h3><dl>${sub.keyTerms.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${inline(v)}</dd></div>`).join('')}</dl></section>` : ''}
       ${(sub.worked || []).map((w, k) => `<section class="worked" data-worked>
         <p class="eyebrow">Worked example ${k + 1}</p><h3>${inline(w.q)}</h3>${codeBlock(w.code, 'given')}
@@ -304,10 +396,10 @@ function learn(t) {
         <p class="answer" hidden><strong>Answer:</strong> ${inline(w.answer)}</p>
         <div class="row"><button class="btn btn-small" type="button" data-step>Show next step</button><button class="btn btn-small btn-quiet" type="button" data-allsteps>Show all</button></div>
       </section>`).join('')}
-      ${(TRY[sub.id] || []).length ? `<section class="try-it"><p class="eyebrow">Try it yourself</p><div class="try-row">${TRY[sub.id].map(id => ALLTOOLS.find(x => x.id === id)).filter(Boolean).map(x => `<a class="try-card" href="${href('tools', x.id)}"><span aria-hidden="true">${esc(ICON[x.id] || '⚙')}</span><strong>${esc(x.name)}</strong><small>${esc(x.blurb || 'Shows the working, step by step.')}</small></a>`).join('')}</div></section>` : ''}
+      ${(TRY[sub.id] || []).length ? `<section class="try-it"><p class="eyebrow">Try it yourself</p><div class="try-row">${TRY[sub.id].map(id => ALLTOOLS.find(x => x.id === id)).filter(Boolean).map(x => `<a class="try-card" href="${href('tools', x.id)}"><span aria-hidden="true">${esc(ICON[x.id] || x.icon || '⚙')}</span><strong>${esc(x.name)}</strong><small>${esc(x.blurb || 'Shows the working, step by step.')}</small></a>`).join('')}</div></section>` : ''}
       <div class="tip-grid">
-        ${(sub.mistakes || []).length ? `<section class="callout callout-warn"><h3>Common mistakes</h3><ul>${sub.mistakes.map(m => `<li>${inline(m)}</li>`).join('')}</ul></section>` : ''}
-        ${(sub.examTips || []).length ? `<section class="callout callout-tip"><h3>Exam technique</h3><ul>${sub.examTips.map(m => `<li>${inline(m)}</li>`).join('')}</ul></section>` : ''}
+        ${(sub.mistakes || []).length ? `<section class="callout callout-warn"><h3>Common mistakes</h3><ul>${sub.mistakes.map(x => `<li>${inline(x)}</li>`).join('')}</ul></section>` : ''}
+        ${(sub.examTips || []).length ? `<section class="callout callout-tip"><h3>Exam technique</h3><ul>${sub.examTips.map(x => `<li>${inline(x)}</li>`).join('')}</ul></section>` : ''}
       </div>
       <div class="next-row">
         ${subQs ? `<a class="btn" href="${href('topic', t.id, 'practice', sub.id)}">Practise ${subQs} questions on ${esc(sub.id)}</a>` : ''}
@@ -354,57 +446,99 @@ function practice(t) {
 }
 
 let drafts = {};
+// Written answers are marked on the student's device by ../local-marker.js: key words at once, then the local AI
+// (the one Chemistry uses) checks the points they missed, if the student has downloaded it.
+const marker = window.LocalMarker || {mount() {}, note: () => '',   // if that script did not load, the mark scheme is still there to read
+  block: ({points, model}) => `<details class="lm-scheme"><summary>Mark scheme</summary><ul class="lm-pts is-plain">${points.map(p => `<li><span class="lm-pt">${p}</span></li>`).join('')}</ul>${model}</details>`};
+marker.mount({topics: TOPICS, saved: async (key, r) => {
+  const first = store.written[key] == null;
+  store.written[key] = r.score; save();
+  if (first && await earn(10, 'IGCSE written answer marked', 'written/' + key)) toast(`Saved ${r.score}/${r.max} · +10 GIS Points`);
+  else toast(`Saved ${r.score}/${r.max}`);
+  if (!document.activeElement?.matches('textarea')) render();   // not while the next answer is being typed
+}});
 function written(t) {
-  return `<p class="intro">Write your answer as you would in the exam, then open the mark scheme and tick each point you genuinely made. Be strict — examiners are.</p>
+  return `<p class="intro">Write your answer as you would in the exam, then press Mark my answer. You can open the mark scheme at any time.</p>${marker.note()}
   ${t.written.map((w, i) => {
     const key = `${t.id}:${i}`, score = store.written[key];
     return `<section class="card written" id="w-${i}">
       <div class="quiz-top"><span class="chip">${esc(w.sub)}</span><span class="marks">[${w.marks} mark${w.marks > 1 ? 's' : ''}]</span></div>
       <h2>${inline(w.q).replace(/\n/g, '<br>')}</h2>${codeBlock(w.code, 'given')}${table(w.table)}
       <textarea rows="${Math.min(14, 3 + w.marks)}" data-draft="${esc(key)}" placeholder="Your answer…" aria-label="Your answer">${esc(drafts[key] || '')}</textarea>
-      <details data-scheme="${esc(key)}" ${score != null ? 'open' : ''}><summary>Mark scheme</summary>
-        <p class="fine">Tick each creditworthy point in your answer (maximum ${w.marks}).</p>
-        <ul class="scheme">${w.markScheme.map((m, k) => `<li><label><input type="checkbox" data-mark="${esc(key)}" value="${k}"><span>${inline(m)}</span></label></li>`).join('')}</ul>
-        ${w.model ? codeBlock(w.model, 'model answer') : ''}
-        <div class="row"><button class="btn btn-small" type="button" data-score="${esc(key)}" data-max="${w.marks}">Save my mark</button>${score != null ? `<span class="score">Last mark: <strong>${score}/${w.marks}</strong></span>` : ''}</div>
-      </details>
+      ${marker.block({key, w, points: w.markScheme.map(inline), model: w.model ? codeBlock(w.model, 'model answer') : '', saved: score})}
     </section>`;
   }).join('')}`;
 }
 
-let deck = {key: '', order: [], at: 0, flipped: false};
+// Flashcards: progress per lesson, one study card, then every card in a gallery (same layout as Coordinated Science)
+let deck = {key: '', order: [], at: 0, flipped: false, sub: ''};
+const deckTerms = t => t.subtopics.flatMap(s => (s.keyTerms || []).map(([k, v]) => ({k, v, s: s.id})));
 function cards(t) {
-  const terms = t.subtopics.flatMap(s => (s.keyTerms || []).map(([k, v]) => ({k, v, s: s.id})));
-  if (deck.key !== t.id) deck = {key: t.id, order: terms.map((_, i) => i), at: 0, flipped: false};
+  const terms = deckTerms(t);
+  if (deck.key !== t.id) deck = {key: t.id, order: terms.map((_, i) => i), at: 0, flipped: false, sub: ''};
   if (!terms.length) return '<p class="empty">No key terms for this topic yet.</p>';
-  const known = terms.filter(x => store.cards[`${t.id}:${x.k}`]).length;
-  if (deck.at >= deck.order.length) return `<section class="card done-card"><h2>Deck finished</h2><p>You know ${known} of ${terms.length} terms.</p><div class="row"><button class="btn" type="button" data-deck="again">Study unknown terms</button><button class="btn btn-quiet" type="button" data-deck="all">Restart full deck</button></div></section>`;
-  const c = terms[deck.order[deck.at]];
-  return `<div class="deck-head"><span>Card ${deck.at + 1} of ${deck.order.length}</span><span>${known}/${terms.length} known</span><button class="btn btn-small btn-quiet" type="button" data-deck="shuffle">Shuffle</button></div>
-  <button type="button" class="flash ${deck.flipped ? 'flipped' : ''}" data-flip aria-label="Flip card">
-    <span class="flash-face front"><small>${esc(c.s)} · define</small><strong>${esc(c.k)}</strong><em>Say the definition out loud, then flip</em></span>
-    <span class="flash-face back"><small>${esc(c.k)}</small><span>${inline(c.v)}</span></span>
-  </button>
-  <div class="row center">${deck.flipped ? `<button class="btn btn-quiet" type="button" data-deck="miss">Still learning</button><button class="btn" type="button" data-deck="know">I knew it ✓</button>` : `<button class="btn" type="button" data-flip>Flip card</button>`}</div>
-  <p class="fine center">Shortcut: space to flip, ← still learning, → knew it.</p>`;
+  const knows = x => !!store.cards[`${t.id}:${x.k}`];
+  const known = terms.filter(knows).length, pct = Math.round(known / terms.length * 100);
+  const subs = t.subtopics.filter(s => (s.keyTerms || []).length);
+  const dot = x => `<i class="fcx-dot ${knows(x) ? 'known' : 'learning'}"></i>${knows(x) ? 'Known' : 'Still learning'}`;
+  const ring = `<div class="fcx-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="52"/>${pct ? `<circle class="arc m" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="${pct} 100"/>` : ''}</svg><div><b>${pct}%</b><span>known</span></div></div>`;
+  const progress = `<section class="fcx-progress" aria-label="Your flashcard progress">
+    <div class="fcx-side"><div class="fcx-sum">${ring}<div class="fcx-stats"><div><b>${known}</b><span><i class="fcx-dot known"></i>Known</span></div><div><b>${terms.length - known}</b><span><i class="fcx-dot learning"></i>Still learning</span></div></div></div>
+      <p class="fcx-note">${known} of ${terms.length} key terms known in this topic. Pick a lesson to study only its terms.</p></div>
+    <div class="fcx-decks">${subs.map(s => { const list = terms.filter(x => x.s === s.id), k = list.filter(knows).length;
+      return `<button type="button" class="fcx-deck${deck.sub === s.id ? ' on' : ''}" data-deck="sub:${esc(s.id)}" aria-pressed="${deck.sub === s.id}"><span class="fcx-dn"><b>Lesson ${esc(s.id)}</b><small>${esc(s.title || '')}</small></span><span class="fcx-bar" aria-hidden="true"><i style="width:${k / list.length * 100}%"></i></span><span class="fcx-dc">${k}/${list.length}</span></button>`; }).join('')}</div>
+  </section>`;
+  let stage;
+  if (deck.at >= deck.order.length) stage = `<div class="fcx-done">${ring}<h2>Deck finished.</h2><p>You know ${known} of ${terms.length} key terms in this topic.</p>
+    <div class="fcx-rate"><button class="fcx-go" type="button" data-deck="again">Study unknown terms</button><button class="fcx-chip big" type="button" data-deck="all">Restart full deck</button></div></div>`;
+  else {
+    const c = terms[deck.order[deck.at]], n = `${deck.at + 1} of ${deck.order.length}`;
+    stage = `<button type="button" class="fcx-big${deck.flipped ? ' is-back' : ''}" data-flip aria-label="${deck.flipped ? 'Definition shown: flip back' : 'Flip to see the definition'}">
+      <span class="fcx-face fcx-front"><small class="fcx-kick">Key term · ${n}</small><span class="fcx-term">${esc(c.k)}</span><span class="fcx-meta">${dot(c)} · Lesson ${esc(c.s)}</span><small class="fcx-hint">Say the definition out loud, then flip</small></span>
+      <span class="fcx-face fcx-back"><small class="fcx-kick">Definition · ${n}</small><span class="fcx-def">${inline(c.v)}</span><span class="fcx-meta">${esc(c.k)} · Lesson ${esc(c.s)}</span></span></button>
+    <div class="fcx-rate" data-when="back"${deck.flipped ? '' : ' hidden'}><button class="fcx-r hard" type="button" data-deck="miss"><b>Still learning</b></button><button class="fcx-r good" type="button" data-deck="know"><b>I knew it</b></button></div>
+    <div class="fcx-rate" data-when="front"${deck.flipped ? ' hidden' : ''}><button class="fcx-go" type="button" data-flip>Flip card</button></div>
+    <p class="fcx-keys"><kbd>Space</kbd> flip <i>·</i> <kbd>←</kbd> still learning <i>·</i> <kbd>→</kbd> knew it</p>`;
+  }
+  return `<div class="fcx">${progress}
+  <section class="fcx-study" aria-label="Study cards">
+    <div class="fcx-row"><span class="fcx-count"><b>${deck.sub ? esc(deck.sub) + ' terms' : deck.order.length < terms.length ? 'Unknown terms' : 'All terms'}</b> · ${known}/${terms.length} known</span>${deck.sub || deck.order.length < terms.length ? '<button class="fcx-chip" type="button" data-deck="all">All terms</button>' : ''}<button class="fcx-chip" type="button" data-deck="shuffle">Shuffle</button></div>
+    <div class="fcx-stage">${stage}</div>
+  </section>
+  <section class="fcx-gallery" aria-label="All cards"><h2>All cards</h2><p>Tap a card to see its definition.</p>
+    <div class="fcx-grid">${terms.map(x => `<button type="button" class="fcx-tile ${knows(x) ? 'known' : 'learning'}" data-tile aria-expanded="false"><span class="fcx-tag">${dot(x)}</span><b>${esc(x.k)}</b><span class="fcx-back">${inline(x.v)}</span><small>Lesson ${esc(x.s)}</small></button>`).join('')}</div></section>
+  </div>`;
 }
 
 /* ---------------- simulations & tools ---------------- */
 function toolsPage() {
   const tab = x => `<a href="${href('tools', x.id)}" class="${route.tool === x.id ? 'on' : ''}" ${route.tool === x.id ? 'aria-current="page"' : ''}>${esc(x.name)}</a>`;
-  return `<header class="topic-head"><p class="crumbs"><a href="#/">Overview</a> / Simulations &amp; tools</p>
-    <div class="topic-title"><span class="topic-emoji big" aria-hidden="true">${esc(ICON[route.tool] || '⚙️')}</span><div><h1>Simulations &amp; tools</h1><p>Run the ideas yourself, then check your working on calculation questions. Every tool shows the method, not just the answer.</p></div></div>
+  return `<header class="topic-head"><p class="crumbs"><a href="#/">Computer Science</a><span>Simulations &amp; tools</span></p>
+    <div class="topic-title"><span class="topic-emoji big" aria-hidden="true">${esc(ICON[route.tool] || ALLTOOLS.find(x => x.id === route.tool)?.icon || '⚙️')}</span><div><h1>Simulations &amp; tools</h1><p>Run the ideas yourself, then check your working on calculation questions. Every tool shows the method, not just the answer.</p></div></div>
     <p class="tool-group">Simulations</p><nav class="tabs" aria-label="Simulations">${SIMS.map(tab).join('')}</nav>
     <p class="tool-group">Calculators</p><nav class="tabs" aria-label="Calculators">${TOOLS.map(tab).join('')}</nav></header>
   <section class="card tool" id="tool-root"></section>`;
+}
+
+/* ---------------- class activities (activities.js) ---------------- */
+function activitiesView() {
+  const m = need('activities');
+  if (m) { try { return m.activitiesPage(TOPICS, route.topic, route.kind, href, route.rest); } catch { /* fall through to the message */ } }
+  const failed = MOD_STATE.activities === 'failed';
+  return `<header class="topic-head"><p class="crumbs"><a href="#/">Computer Science</a><span>Class activities</span></p>
+    <div class="topic-title"><div><h1>Class activities</h1><p>${failed ? 'Class activities could not load. Reload the page to try again.' : 'Loading class activities…'}</p></div></div></header>`;
 }
 
 /* ---------------- render & events ---------------- */
 function render(focus = false) {
   route = parse();
   shell.enter = focus;
-  const body = route.page === 'exam' ? practiceView(route.section) : route.page === 'topic' ? topicPage() : route.page === 'tools' ? toolsPage() : route.page === 'terms' ? termsPage(TOPICS, route.view, route.f) : route.page === 'revise' ? revisePage() : route.page === 'test' ? testsPage() : home();
+  const body = route.page === 'exam' ? practiceView(route.section) : route.page === 'activities' ? activitiesView() : route.page === 'topic' ? topicPage() : route.page === 'tools' ? toolsPage() : route.page === 'terms' ? termsPage(TOPICS, route.view, route.f) : route.page === 'revise' ? revisePage() : route.page === 'test' ? testsPage() : home();
+  document.body.classList.toggle('cs-ide', route.page !== 'home');
+  document.body.classList.toggle('ac-focus', route.page === 'activities' && route.kind === 'do');
   app.innerHTML = shell(body);
+  if (route.page === 'topic' && route.tab === 'learn') try { MOD.media?.mountMedia?.(app); } catch { /* films are optional */ }
+  if (route.page === 'activities' && MOD.activities) try { MOD.activities.mountActivities(app, TOPICS, route.topic, route.kind, route.rest); } catch { /* activities are optional */ }
   if (route.page === 'exam') {
     const work = document.getElementById('cs-practice-work');
     const section = route.section;
@@ -425,7 +559,10 @@ function render(focus = false) {
   // on narrow screens the sidebar is a horizontal strip: keep the current item visible
   const active = app.querySelector('.tb-link.on');
   if (active && matchMedia('(max-width: 980px)').matches) { const bar = active.parentElement; bar.scrollLeft = active.offsetLeft - (bar.clientWidth - active.offsetWidth) / 2; }
-  document.title = (route.page === 'exam' ? 'Exam Practice Desk · ' : route.page === 'topic' ? topicById(route.topic).title + ' · ' : route.page === 'tools' ? 'Simulations & tools · ' : route.page === 'test' ? 'Tests · ' : route.page === 'terms' ? 'Key terms · ' : route.page === 'revise' ? 'Revision · ' : '') + 'IGCSE Computer Science | Fresh';
+  // the same for the lesson files, which become a sideways strip on narrow screens
+  const file = app.querySelector('.ide-file.on');
+  if (file && matchMedia('(max-width: 980px)').matches) { const strip = file.closest('.ide-files'); strip.scrollLeft = file.parentElement.offsetLeft - 12; }
+  document.title = (route.page === 'exam' ? 'Exam Practice Desk · ' : route.page === 'topic' ? topicById(route.topic).title + ' · ' : route.page === 'tools' ? 'Simulations & tools · ' : route.page === 'test' ? 'Tests · ' : route.page === 'terms' ? 'Key terms · ' : route.page === 'revise' ? 'Revision · ' : route.page === 'activities' ? (route.topic ? `Class activities · ${topicById(route.topic).title} · ` : 'Class activities · ') : '') + 'IGCSE Computer Science | Fresh';
   if (route.page === 'home' && location.hash === '#topics') { const el = document.getElementById('topics'); if (el) { el.scrollIntoView({block: 'start'}); return; } }
   if (focus) { window.scrollTo({top: 0}); document.getElementById('main')?.focus({preventScroll: true}); }
 }
@@ -436,8 +573,10 @@ app.addEventListener('change', e => {
   if (o) {
     if (o.checked) store.obj[o.dataset.obj] = 1; else delete store.obj[o.dataset.obj];
     save();
-    const counter = app.querySelector('.sub-nav a.on small'), boxes = app.querySelectorAll('[data-obj]');
+    const sid = o.dataset.obj.split(':')[0], counter = app.querySelector(`[data-objcount="${CSS.escape(sid)}"]`), boxes = app.querySelectorAll('[data-obj]');
     if (counter) counter.textContent = `${[...boxes].filter(b => b.checked).length}/${boxes.length}`;
+    const total = app.querySelector('[data-objtotal]'), t = topicById(route.topic);
+    if (total && t) { const st = topicStats(t); total.textContent = `${st.ticked}/${st.objs}`; }
   }
 });
 app.addEventListener('input', e => {
@@ -478,24 +617,27 @@ app.addEventListener('click', async e => {
   }
   if (el('[data-next]') || el('[data-skip]')) { quiz.at++; quiz.choice = null; quiz.wrong = []; quiz.solved = false; render(); return; }
   if (el('[data-restart]')) { quiz.key = ''; render(); return; }
-  if ((x = el('[data-score]'))) {
-    const key = x.dataset.score, max = Number(x.dataset.max);
-    const draft = (drafts[key] || '').trim();
-    if (draft.split(/\s+/).filter(Boolean).length < 4) { toast('Write your answer first — at least a few words.'); app.querySelector(`[data-draft="${CSS.escape(key)}"]`)?.focus(); return; }
-    const ticked = app.querySelectorAll(`[data-mark="${CSS.escape(key)}"]:checked`).length;
-    const first = store.written[key] == null;
-    store.written[key] = Math.min(max, ticked); save();
-    if (first && await earn(10, 'IGCSE written answer marked', 'written/' + key)) toast(`Saved ${store.written[key]}/${max} · +10 GIS Points`);
-    else toast(`Saved ${store.written[key]}/${max}`);
-    render(); return;
+  // flashcards on a topic's Flashcards tab (the revise page flips its own cards in revise.js)
+  if (route.page === 'topic' && route.tab === 'cards') {
+    if ((x = el('[data-tile]'))) { x.setAttribute('aria-expanded', String(x.classList.toggle('is-flip'))); return; }
+    if (el('[data-flip]')) { flipCard(); return; }
+    if ((x = el('[data-deck]'))) { deckAction(t, x.dataset.deck); return; }
   }
-  if (el('[data-flip]')) { deck.flipped = !deck.flipped; render(); return; }
-  if ((x = el('[data-deck]'))) { deckAction(t, x.dataset.deck); return; }
 });
+function flipCard() {
+  // both faces are already on the card, so a flip only swaps which one shows
+  const el = app.querySelector('.fcx-big'); if (!el) return;
+  deck.flipped = !deck.flipped;
+  el.classList.toggle('is-back', deck.flipped); el.classList.remove('fcx-turn'); void el.offsetWidth; el.classList.add('fcx-turn');
+  el.setAttribute('aria-label', deck.flipped ? 'Definition shown: flip back' : 'Flip to see the definition');
+  app.querySelectorAll('.fcx-stage [data-when]').forEach(x => { x.hidden = (x.dataset.when === 'back') !== deck.flipped; });
+  el.focus({preventScroll: true});
+}
 function deckAction(t, action) {
-  const terms = t.subtopics.flatMap(s => (s.keyTerms || []).map(([k]) => k));
+  const terms = deckTerms(t), all = () => terms.map((_, i) => i);
   if (action === 'know' || action === 'miss') {
-    const term = terms[deck.order[deck.at]];
+    const term = terms[deck.order[deck.at]]?.k;
+    if (term == null) return;
     if (action === 'know') store.cards[`${t.id}:${term}`] = 1; else delete store.cards[`${t.id}:${term}`];
     save(); deck.at++; deck.flipped = false;
   } else if (action === 'shuffle') {
@@ -503,15 +645,23 @@ function deckAction(t, action) {
     for (let i = rest.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [rest[i], rest[j]] = [rest[j], rest[i]]; }
     deck.order = [...deck.order.slice(0, deck.at), ...rest]; deck.flipped = false;
   } else if (action === 'again') {
-    deck.order = terms.map((k, i) => [k, i]).filter(([k]) => !store.cards[`${t.id}:${k}`]).map(([, i]) => i); deck.at = 0; deck.flipped = false;
-    if (!deck.order.length) { toast('You know every term in this topic.'); deck.order = terms.map((_, i) => i); }
-  } else if (action === 'all') { deck.order = terms.map((_, i) => i); deck.at = 0; deck.flipped = false; }
+    deck.order = all().filter(i => !store.cards[`${t.id}:${terms[i].k}`]); deck.at = 0; deck.flipped = false; deck.sub = '';
+    if (!deck.order.length) { toast('You know every term in this topic.'); deck.order = all(); }
+  } else if (action === 'all') { deck.order = all(); deck.at = 0; deck.flipped = false; deck.sub = ''; }
+  else if (action.startsWith('sub:')) {
+    // one lesson's own deck; picking it again goes back to the whole topic
+    const id = action.slice(4);
+    deck.sub = deck.sub === id ? '' : id; deck.order = all().filter(i => !deck.sub || terms[i].s === deck.sub); deck.at = 0; deck.flipped = false;
+  }
   render();
+  if (action !== 'shuffle') app.querySelector('.fcx-study')?.scrollIntoView({block: 'nearest'});
+  if (action === 'know' || action === 'miss') app.querySelector('.fcx-big')?.focus({preventScroll: true});
 }
 document.addEventListener('keydown', e => {
   if (route.page !== 'topic' || route.tab !== 'cards' || e.target.closest('input,textarea,select')) return;
   const t = topicById(route.topic);
-  if (e.key === ' ') { e.preventDefault(); deck.flipped = !deck.flipped; render(); }
+  // Space on a focused control presses that control; anywhere else it flips the card
+  if (e.key === ' ') { if (e.target.closest('button:not(.fcx-big),a')) return; e.preventDefault(); if (deck.at < deck.order.length) flipCard(); }
   else if (deck.flipped && e.key === 'ArrowRight') deckAction(t, 'know');
   else if (deck.flipped && e.key === 'ArrowLeft') deckAction(t, 'miss');
 });

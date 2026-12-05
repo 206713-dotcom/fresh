@@ -4,15 +4,16 @@
 import {BIO} from './content-bio.js';
 import {CHEM} from './content-chem.js';
 import {PHYS} from './content-phys.js';
-import {buildTerms, termsPage, mountTerms} from './terms.js';
+import {buildTerms, termsPage, mountTerms} from './terms.js?v=2';
 import {mountFx} from './fx.js';
-import {revisePage, mountRevise, dueCount} from './revise.js';
-import {testsPage, mountTests} from './tests.js';
-import {SCENES, mountScene, unmountScene} from './scenes.js';
-import {diagramFor} from './diagrams.js';
-import {TOOLS, TRY, mountTool, presetEquation} from './tools.js';
-import {mountSim} from './sims.js';
-import {practicalsPage, practicalFor, PRACTICALS} from './practicals-page.js';
+import {revisePage, mountRevise, dueCount} from './revise.js?v=3';
+import {testsPage, mountTests} from './tests.js?v=2';
+import {SCENES, mountScene, unmountScene} from './scenes.js?v=2';
+import {diagramFor} from './diagrams.js?v=4';
+import {TOOLS, TRY, mountTool, presetEquation} from './tools.js?v=2';
+import {mountSim} from './sims.js?v=2';
+import {mediaFor, mountMedia, hasMedia} from './media.js?v=2';
+import {practicalsPage, practicalFor, PRACTICALS} from './practicals-page.js?v=2';
 
 const TOPICS = [...BIO.map(t => ({...t, strand: 'bio'})), ...CHEM.map(t => ({...t, strand: 'chem'})), ...PHYS.map(t => ({...t, strand: 'phys'}))];
 const STRANDS = {
@@ -28,17 +29,41 @@ const app = document.getElementById('app');
 /* ---------------- helpers ---------------- */
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const inline = t => esc(t)
-  .replace(/`([^`]+)`/g, '<code>$1</code>')
-  .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-const prose = t => String(t ?? '').split(/\n{2,}/).map(block => {
-  let html = '', para = [], items = [];
-  const flushP = () => { if (para.length) html += `<p>${para.map(inline).join('<br>')}</p>`; para = []; };
-  const flushL = () => { if (items.length) html += `<ul class="note-list">${items.map(i => `<li>${inline(i)}</li>`).join('')}</ul>`; items = []; };
-  for (const line of block.split('\n')) {
-    const m = line.match(/^\s*[-•]\s+(.*)$/);
-    if (m) { flushP(); items.push(m[1]); } else { flushL(); if (line.trim()) para.push(line); }
+  .replace(/`([^`]+)`/g, (m, c) => `<span class="ieq">${c}</span>`)
+  .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+  .replace(/ → /g, ' <span class="arr" aria-label="leads to">→</span> ');
+// an equation written in the notes as `a = b / c` is set as a real fraction when that is all the right-hand side holds
+const vars = h => h.replace(/(^|[\s(>])((?:Δ)?[A-Za-zλρθ](?:[a-z₀-₉]?)?)(?=$|[\s)²³<,])/g, (m, a, v) => /^[a-zA-Z]{2,}$/.test(v) && !/^(Ek|Ep|v[a-z]?)$/.test(v) ? m : `${a}<i class="var">${v}</i>`);
+const eqHtml = src => {
+  const e = esc(src.trim()), m = e.match(/^([^=]+?)\s*=\s*([^=()]+?)\s+(?:\/|÷)\s+([^=()÷/]+)$/);
+  if (m && !/[+\-−×]/.test(m[2] + m[3])) return `${vars(m[1])} <i class="op">=</i> <span class="frac"><span>${vars(m[2])}</span><span>${vars(m[3])}</span></span>`;
+  return vars(e).replace(/ (÷|×|=|\+|−) /g, ' <i class="op">$1</i> ');
+};
+const CALL = /^(Note|Remember|Exam tip|Tip|Careful|Warning|Hint|Key point)\b:?\s*/i;
+// notes are written in a light markdown; each kind of block gets its own look
+const prose = t => String(t ?? '').split(/\n{2,}/).map((block, bi) => {
+  const b = block.trim();
+  if (!b) return '';
+  const eqs = b.match(/^`([^`]+)`(?:\s+(so|or|and)\s+`([^`]+)`)?\s*(\(.+\))?$/);
+  if (eqs) return `<div class="eq-card"><div class="eq-main">${eqHtml(eqs[1])}${eqs[3] ? `<span class="eq-so">${eqs[2]}</span>${eqHtml(eqs[3])}` : ''}</div>${eqs[4] ? `<div class="eq-units">${inline(eqs[4].slice(1, -1))}</div>` : ''}</div>`;
+  const call = b.match(CALL);
+  if (call && !/\n\s*[-•\d]/.test(b)) { const k = call[1].toLowerCase().startsWith('exam') ? 'exam' : /careful|warning/i.test(call[1]) ? 'warn' : 'note';
+    return `<aside class="n-call n-${k}"><b class="lbl">${esc(call[1].replace(/^\w/, c => c.toUpperCase()))}</b><p>${inline(/:\s*$/.test(call[0]) ? b.slice(call[0].length).replace(/^\w/, c => c.toUpperCase()) : b)}</p></aside>`; }
+  let html = '', para = [], items = [], steps = [];
+  const flushP = () => { if (para.length) { const txt = para.map(inline).join('<br>'), def = bi === 0 && !html && /^\*\*[^*]+\*\*\s+(is|are|means)\b/.test(para[0]);
+    const key = !def && para.length === 1 && /^\*\*[^*]{2,40}\*\*:\s/.test(para[0]);
+    html += key ? `<p class="n-key">${txt.replace(/^<strong>([^<]+)<\/strong>:\s*(\w)?/, (m, l, c) => `<b class="lbl">${l}</b>${c ? c.toUpperCase() : ''}`)}</p>` : `<p${def ? ' class="n-def"' : ''}>${txt}</p>`; } para = []; };
+  const flushL = () => { if (items.length) { const lab = items.every(i => /^\*\*[^*]+(:\*\*|\*\*:)/.test(i));
+    html += lab ? `<ul class="note-list n-labels">${items.map(i => { const m = i.match(/^\*\*([^*]+?):?\*\*:?\s*(.*)$/); return `<li><b>${inline(m[1])}</b><span>${inline(m[2].replace(/^[a-z]/, c => c.toUpperCase()))}</span></li>`; }).join('')}</ul>`
+      : `<ul class="note-list">${items.map(i => `<li>${inline(i)}</li>`).join('')}</ul>`; } items = []; };
+  const flushS = () => { if (steps.length) html += `<ol class="n-steps">${steps.map(i => `<li>${inline(i)}</li>`).join('')}</ol>`; steps = []; };
+  for (const line of b.split('\n')) {
+    const m = line.match(/^\s*[-•]\s+(.*)$/), n = line.match(/^\s*\d+[.)]\s+(.*)$/);
+    const sub = line.match(/^\s*\*\*([^*]{2,60}?):?\*\*:?\s*$/);
+    if (sub) { flushP(); flushL(); flushS(); html += `<h4 class="n-sub">${inline(sub[1])}</h4>`; continue; }
+    if (m) { flushP(); flushS(); items.push(m[1]); } else if (n) { flushP(); flushL(); steps.push(n[1]); } else { flushL(); flushS(); if (line.trim()) para.push(line); }
   }
-  flushP(); flushL();
+  flushP(); flushL(); flushS();
   return html;
 }).join('');
 const table = t => t && Array.isArray(t.head) ? `<div class="table-wrap"><table><thead><tr>${t.head.map(h => `<th>${inline(h)}</th>`).join('')}</tr></thead><tbody>${(t.rows || []).map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
@@ -101,25 +126,35 @@ const href = (...p) => '#/' + p.map(encodeURIComponent).join('/');
 /* ---------------- shell ---------------- */
 const tierSwitch = () => `<div class="tier" role="group" aria-label="Which tier are you taking?"><button type="button" data-tier="core" aria-pressed="${!EXT()}">Core</button><button type="button" data-tier="ext" aria-pressed="${EXT()}">Extended</button></div>`;
 function shell(body) {
-  if (route.page === 'home') return `<main id="main" class="main main-home${shell.enter ? ' enter' : ''}" tabindex="-1">${body}</main>`;
   // a top bar like Quilio's: no list of chapters, just the places to go (topics are on the overview and each topic page)
   const cur = route.page === 'topic' ? topicById(route.topic) : null;
   const link = (h, label, on, extra = '') => `<a class="tb-link ${on ? 'on' : ''}" href="${h}" ${on ? 'aria-current="page"' : ''}>${label}${extra}</a>`;
   const due = dueCount(TOPICS);
-  return `<div class="layout layout-top">
-    <header class="topbar">
-      <a class="brand" href="#/"><span><strong>Coordinated Science</strong><small>Cambridge IGCSE · Double Award</small></span></a>
-      <nav class="tb-nav" aria-label="Coordinated Science">
-        ${link('#/', 'Overview', false)}
-        ${Object.entries(STRANDS).map(([k, v]) => link('#/' + k, `<i class="tb-dot s-${k}"></i>${v.name}`, cur && cur.strand === k)).join('')}
-        ${link(href('revise'), 'Flashcards', route.page === 'revise', due ? `<span class="tb-badge">${due}</span>` : '')}
-        ${link(href('terms'), 'Key terms', route.page === 'terms')}
-        ${link(href('test'), 'Tests', route.page === 'test')}
-        ${link(href('tools'), 'Simulations', route.page === 'tools')}
-        ${link(href('practicals'), 'Practicals', route.page === 'practicals')}
+  const IC = {
+    cards: '<path d="M4 7h11v12H4z"/><path d="M8 4h12v12"/>', terms: '<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>',
+    test: '<circle cx="12" cy="13" r="7"/><path d="M12 9v4l3 2M10 3h4"/>', sims: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 14h9"/>',
+    prac: '<path d="M4 20h16M6 20V9l6-5 6 5v11"/><path d="M10 20v-6h4v6"/>',
+  };
+  const tool = (h, key, label, on, extra = '') => `<a class="q-tool ${on ? 'is-on' : ''}" href="${h}" title="${label}" ${on ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[key]}</svg><span>${label}</span>${extra}</a>`;
+  const bar = `<header class="topbar qbar">
+      <label class="q-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+        <input type="search" list="q-lessons" placeholder="Search lessons" aria-label="Search lessons" data-qsearch autocomplete="off"></label>
+      <datalist id="q-lessons">${TOPICS.flatMap(x => x.subtopics.map(y => `<option value="${esc(y.id)} · ${esc(y.title)}"></option>`)).join('')}</datalist>
+      <nav class="q-tools" aria-label="Revision tools">
+        ${tool(href('revise'), 'cards', 'Flashcards', route.page === 'revise', due ? `<i class="tb-badge">${due}</i>` : '')}
+        ${tool(href('terms'), 'terms', 'Key terms', route.page === 'terms')}
+        ${tool(href('test'), 'test', 'Tests', route.page === 'test')}
+        ${tool(href('tools'), 'sims', 'Simulations', route.page === 'tools')}
+        ${tool(href('practicals'), 'prac', 'Practicals', route.page === 'practicals')}
       </nav>
+      <span class="grow"></span>
+      <nav class="q-tabs tb-nav" aria-label="Sciences">${link('#/', 'Overview', route.page === 'home')}${Object.entries(STRANDS).map(([k, v]) => link('#/' + k, `<i class="tb-dot s-${k}"></i>${v.name}`, cur && cur.strand === k)).join('')}</nav>
       ${tierSwitch()}
-    </header>
+    </header>`;
+  // the same bar on the overview as on every other page
+  if (route.page === 'home') return `${bar}<main id="main" class="main main-home${shell.enter ? ' enter' : ''}" tabindex="-1">${body}</main>`;
+  return `<div class="layout layout-top">
+    ${bar}
     <main id="main" class="main${shell.enter ? ' enter' : ''}" tabindex="-1">${body}</main>
   </div>`;
 }
@@ -165,20 +200,7 @@ function home() {
   const last = store.last && topicById(store.last.topic);
   const weakest = TOPICS.map((t, i) => [t, all[i]]).filter(([, s]) => s.correct > 0 || s.ticked > 0).sort((a, b) => a[1].mastery - b[1].mastery)[0];
   const by = k => TOPICS.filter(t => t.strand === k);
-  const card = t => {
-    const s = topicStats(t);
-    return `<a class="topic-card s-${t.strand}" href="${href('topic', t.id)}">
-      <div class="topic-card-top"><span class="topic-emoji" aria-hidden="true">${esc(t.emoji || STRANDS[t.strand].icon)}</span><span class="chip">${esc(t.id)}</span></div>
-      <h3>${esc(t.title)}</h3><p>${esc(t.subtitle)}</p>
-      <div class="meter" aria-label="${s.mastery}% mastery"><span style="width:${s.mastery}%"></span></div>
-      <div class="topic-card-foot"><span>${t.subtopics.length} lessons · ${s.q} questions</span><strong>${s.mastery}%</strong></div></a>`;
-  };
   return `<div class="lp">
-  <nav class="lp-nav" aria-label="Coordinated Science">
-    <a class="brand" href="#/"><span><strong>Coordinated Science</strong><small>Cambridge IGCSE · Double Award</small></span></a>
-    <div class="lp-pills"><a href="#/bio">Biology</a><a href="#/chem">Chemistry</a><a href="#/phys">Physics</a><a href="${href('revise')}">Flashcards</a><a href="${href('terms')}">Key terms</a><a href="${href('test')}">Tests</a></div>
-  </nav>
-
   <section class="hero lp-hero">
     <div class="lp-copy">
       <p class="eyebrow">Cambridge IGCSE · Co-ordinated Sciences 0654</p>
@@ -213,6 +235,25 @@ function home() {
     <li><strong>3</strong><span>full Fresh science sites to go deeper</span></li>
   </ul>
 
+  <section class="q-board" aria-label="Every topic, in syllabus order">
+    <div class="q-board-head"><p class="eyebrow">The syllabus</p><h2>Every topic, in order.</h2></div>
+    <div class="q-cols">${Object.entries(STRANDS).map(([k, v]) => { const ts = by(k), ss = ts.map(topicStats), m = Math.round(ss.reduce((n, x) => n + x.mastery, 0) / ss.length);
+      return `<div class="q-col s-${k}" id="${k}">
+        <div class="q-col-head"><span class="q-col-ico" aria-hidden="true">${v.icon}</span><div><h3>${v.name}</h3><small>${v.letter}1–${v.letter}${ts.length} · ${ts.reduce((n, t) => n + t.subtopics.length, 0)} lessons</small></div><b>${m}%</b></div>
+        <div class="q-col-meter" aria-label="${m}% mastery"><i style="width:${m}%"></i></div>
+        <ol>${ts.map((t, i) => `<li><a href="${href('topic', t.id)}"><b>${esc(t.id)}</b><span>${esc(t.title)}</span><i>${ss[i].mastery ? ss[i].mastery + '%' : t.subtopics.length + ' lessons'}</i></a></li>`).join('')}</ol>
+        <a class="q-col-more" href="${v.href}">Go deeper in ${esc(v.site)} →</a>
+      </div>`; }).join('')}</div>
+  </section>
+
+  <nav class="q-toolrow" aria-label="Revision tools">
+    <a href="${href('revise')}"><b>Flashcards</b><span>Spaced repetition that brings weak terms back.</span></a>
+    <a href="${href('terms')}"><b>Key terms</b><span>${terms} definitions, searchable by topic.</span></a>
+    <a href="${href('test')}"><b>Tests</b><span>A level test and timed tests you build.</span></a>
+    <a href="${href('tools')}"><b>Simulations</b><span>Change one thing and watch what happens.</span></a>
+    <a href="${href('practicals')}"><b>Practicals</b><span>Method, variables, safety and exam questions.</span></a>
+  </nav>
+
   <section class="lp-me">
     <div class="ring" style="--p:${overall}"><div><strong>${overall}%</strong><small>overall</small></div></div>
     <ul>
@@ -227,12 +268,6 @@ function home() {
     <div class="card lp-one" id="lp-oq">${oneQHtml()}</div>
     <div class="card lp-one" id="lp-od">${oneDHtml()}</div>
   </section>
-
-  ${Object.entries(STRANDS).map(([k, v]) => `<section class="lp-path s-${k}" id="${k}">
-    <div class="lp-strand-head"><div><p class="eyebrow">${v.icon} ${v.name} · ${v.letter}1 to ${v.letter}${by(k).length}</p><h2>${v.name}, in syllabus order.</h2></div>
-      <a class="lp-deeper" href="${v.href}"><strong>Go deeper in ${esc(v.site)} →</strong><small>${esc(v.more)}</small></a></div>
-    <div class="topic-grid">${by(k).map(card).join('')}</div>
-  </section>`).join('')}
 
   <section class="lp-tools">
     <p class="eyebrow">Try it yourself</p><h2>Live simulations, practicals, and calculators that show the working.</h2>
@@ -264,8 +299,10 @@ function topicPage() {
   save();
   const tabs = [['learn', 'Learn'], ['practice', `Practice · ${s.q}`], ['written', `Written · ${s.wTotal}`], ['cards', 'Flashcards']];
   const same = TOPICS.filter(x => x.strand === t.strand), idx = same.indexOf(t), prev = same[idx - 1], next = same[idx + 1];
+  if (route.tab === 'learn') return `<div class="tab-body s-${t.strand}">${learn(t, s)}</div>
+  <nav class="pager">${prev ? `<a href="${href('topic', prev.id)}">← ${esc(prev.id)}. ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a href="${href('topic', next.id)}">${esc(next.id)}. ${esc(next.title)} →</a>` : ''}</nav>`;
   return `<header class="topic-head s-${t.strand}">
-    <p class="crumbs"><a href="#/">Overview</a> / <a href="#/${t.strand}">${v.name}</a> / ${esc(t.id)}</p>
+    <p class="crumbs"><a href="#/">Coordinated Science</a><span><a href="#/${t.strand}">${v.name}</a></span><span>${esc(t.id)}</span></p>
     <div class="topic-title"><span class="topic-emoji big" aria-hidden="true">${esc(t.emoji || v.icon)}</span><div><h1>${esc(t.title)}</h1><p>${esc(t.summary)}</p></div>
       <div class="ring small" style="--p:${s.mastery}"><div><strong>${s.mastery}%</strong></div></div></div>
     <nav class="tabs" aria-label="Topic sections">${tabs.map(([id, label]) => `<a href="${href('topic', t.id, id)}" class="${route.tab === id ? 'on' : ''}" ${route.tab === id ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
@@ -275,22 +312,37 @@ function topicPage() {
   <nav class="pager">${prev ? `<a href="${href('topic', prev.id)}">← ${esc(prev.id)}. ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a href="${href('topic', next.id)}">${esc(next.id)}. ${esc(next.title)} →</a>` : ''}</nav>`;
 }
 
-function learn(t) {
+function learn(t, st = topicStats(t)) {
   const sub = t.subtopics.find(x => x.id === route.sub) || t.subtopics[0];
   const i = t.subtopics.indexOf(sub), nextSub = t.subtopics[i + 1];
   const subQs = qIdx(t).filter(k => t.questions[k].sub === sub.id).length;
-  const ob = objs(sub), nSup = (sub.supplement || []).length;
-  return `<div class="learn">
-    <nav class="sub-nav" aria-label="Lessons">${t.subtopics.map(x => {
-      const o = objs(x), done = o.filter(y => store.obj[y.key]).length;
-      return `<a href="${href('topic', t.id, 'learn', x.id)}" class="${x.id === sub.id ? 'on' : ''}"><span>${esc(x.id)}</span>${esc(x.title)}<small>${done}/${o.length}</small></a>`;
-    }).join('')}</nav>
-    <article class="notes">
-      <h2><span>${esc(sub.id)}</span> ${esc(sub.title)}</h2>
-      <div class="lesson-bar" title="Lesson ${i + 1} of ${t.subtopics.length}"><span style="--w:${Math.round((i + 1) / t.subtopics.length * 100)}%"></span></div>
+  const ob = objs(sub), nSup = (sub.supplement || []).length, v = STRANDS[t.strand];
+  const shown = sub.notes.filter(n => EXT() || !n.sup), words = shown.reduce((a, n) => a + String(n.body || '').split(/\s+/).length, 0);
+  const film = hasMedia(sub.id), live = (TRY[sub.id] || []).some(id => TOOLS.find(x => x.id === id)?.sim);
+  const prevSub = t.subtopics[i - 1];
+  return `<div class="learn q-lecture">
+    <aside class="q-rail" aria-label="Lessons in this topic"><div class="q-rail-box">
+      <h4>${esc(t.id)} · Topic</h4>
+      ${t.subtopics.map(x => { const o = objs(x), done = o.length && o.every(y => store.obj[y.key]);
+        return `<a href="${href('topic', t.id, 'learn', x.id)}" class="${x.id === sub.id ? 'is-on' : ''}${done ? ' is-done' : ''}" ${x.id === sub.id ? 'aria-current="page"' : ''}><b>${esc(x.id)}</b><span>${esc(x.title)}</span></a>`; }).join('')}
+      <h4>Go to</h4>
+      <a href="${href('topic', t.id, 'practice')}"><b>✓</b><span>Practice · ${st.q}</span></a>
+      <a href="${href('topic', t.id, 'written')}"><b>✎</b><span>Written · ${st.wTotal}</span></a>
+      <a href="${href('topic', t.id, 'cards')}"><b>⇆</b><span>Flashcards</span></a>
+      <a href="#/${t.strand}"><b>↩</b><span>All ${esc(v.name.toLowerCase())} topics</span></a>
+    </div></aside>
+    <article class="notes q-sheet">
+      <nav class="q-crumbs" aria-label="You are here"><a href="#/">Coordinated Science</a><span><a href="#/${t.strand}">${esc(v.name)}</a></span><span><a href="${href('topic', t.id)}">${esc(t.id)} ${esc(t.title)}</a></span><span>${esc(sub.id)}</span></nav>
+      <header class="q-head">
+        <div class="q-tags"><span class="q-tag">${esc(sub.id)}</span><span>${Math.max(2, Math.round(words / 200))} min read</span><span>${shown.length} sections</span>${subQs ? `<span>${subQs} questions</span>` : ''}${film ? '<span class="film-dot">Film</span>' : ''}${live ? '<span class="live-dot">Live</span>' : ''}</div>
+        <h1>${esc(sub.title)}</h1>
+        <div class="q-first"><b class="lbl">First look</b>${esc(t.summary)}</div>
+      </header>
+      ${shown.length > 1 ? `<div class="q-chips">${shown.map((n, k) => `<button type="button" class="q-chip" data-jump="${k}">${k + 1}. ${esc(n.h)}</button>`).join('')}</div>` : ''}
       ${diagramFor(sub.id)}
-      <section class="objectives"><h3>You should be able to…</h3><ul>${ob.map(x => `<li class="${x.sup ? 'is-sup' : ''}"><label><input type="checkbox" data-obj="${esc(x.key)}" ${store.obj[x.key] ? 'checked' : ''}><span>${x.sup ? supTag + ' ' : ''}${inline(x.o)}</span></label></li>`).join('')}</ul>
-        <p class="fine">Tick an objective only when you could explain it to a friend without looking.${EXT() && nSup ? ' Points marked S are Supplement (Extended only).' : ''}${!EXT() && nSup ? ` ${nSup} Supplement point${nSup > 1 ? 's are' : ' is'} hidden: switch to Extended to see ${nSup > 1 ? 'them' : 'it'}.` : ''}</p></section>
+      <details class="objectives q-obj" ${ob.length <= 4 ? 'open' : ''}><summary><span class="q-obj-h">You should be able to…</span><span class="q-obj-n"><b>${ob.filter(x => store.obj[x.key]).length}</b>/${ob.length} ticked</span><i class="q-obj-bar" style="--v:${ob.length ? Math.round(100 * ob.filter(x => store.obj[x.key]).length / ob.length) : 0}%"></i></summary><ul>${ob.map(x => `<li class="${x.sup ? 'is-sup' : ''}"><label><input type="checkbox" data-obj="${esc(x.key)}" ${store.obj[x.key] ? 'checked' : ''}><span>${x.sup ? supTag + ' ' : ''}${inline(x.o)}</span></label></li>`).join('')}</ul>
+        <p class="fine">Tick an objective only when you could explain it to a friend without looking.${EXT() && nSup ? ' Points marked S are Supplement (Extended only).' : ''}${!EXT() && nSup ? ` ${nSup} Supplement point${nSup > 1 ? 's are' : ' is'} hidden: switch to Extended to see ${nSup > 1 ? 'them' : 'it'}.` : ''}</p></details>
+      ${mediaFor(sub.id)}
       ${(TRY[sub.id] || []).map(id => TOOLS.find(x => x.id === id)).filter(tl => tl.sim).map(tl => `<section class="live-sim s-${tl.strand}" data-live="${tl.id}"><header><span class="live-dot">Live</span><strong>${esc(tl.name)}</strong><a href="${href('tools', tl.id, sub.id)}">Full screen →</a></header><div class="live-root"></div></section>`).join('')}
       ${sub.notes.filter(n => EXT() || !n.sup).map((n, k) => `<section class="note ${n.sup ? 'is-sup' : ''}"><h3><span class="note-num">${k + 1}</span>${esc(n.h)}${n.sup ? ` ${supTag}` : ''}</h3>${prose(n.body)}${codeBlock(n.code, n.lang)}${table(n.table)}</section>`).join('')}
       ${sub.keyTerms?.length ? `<section class="terms"><h3>Key terms <a class="terms-all" href="${href('terms', 'lecture', sub.id)}">Open in Key terms →</a></h3><dl>${sub.keyTerms.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${inline(v)}</dd></div>`).join('')}</dl></section>` : ''}
@@ -307,10 +359,8 @@ function learn(t) {
       </div>
       ${practicalFor(sub.id).map(p => `<a class="try-tool s-${p.strand}" href="${href('practicals', p.id)}"><span aria-hidden="true">🧪</span><span><strong>Practical: ${esc(p.title)}</strong><small>Method, variables, safety and exam questions.</small></span><b aria-hidden="true">→</b></a>`).join('')}
       ${(TRY[sub.id] || []).map(id => TOOLS.find(x => x.id === id)).filter(tl => !tl.sim).map(tl => { const id = tl.id; return `<a class="try-tool s-${tl.strand}" href="${href('tools', id, sub.id)}"><span aria-hidden="true">${tl.icon}</span><span><strong>Try it yourself: ${esc(tl.name)}</strong><small>${esc(tl.blurb)}</small></span><b aria-hidden="true">→</b></a>`; }).join('')}
-      <div class="next-row">
-        ${subQs ? `<a class="btn" href="${href('topic', t.id, 'practice', sub.id)}">Practise ${subQs} questions on ${esc(sub.id)}</a>` : ''}
-        ${nextSub ? `<a class="btn btn-quiet" href="${href('topic', t.id, 'learn', nextSub.id)}">Next: ${esc(nextSub.id)} ${esc(nextSub.title)} →</a>` : `<a class="btn btn-quiet" href="${href('topic', t.id, 'written')}">Try the written questions →</a>`}
-      </div>
+      ${subQs ? `<a class="q-practise" href="${href('topic', t.id, 'practice', sub.id)}"><span><small>Check yourself</small><strong>Practise ${subQs} questions on ${esc(sub.id)}</strong></span><b aria-hidden="true">→</b></a>` : ''}
+      <nav class="q-nav">${prevSub ? `<a href="${href('topic', t.id, 'learn', prevSub.id)}"><small>Previous</small>${esc(prevSub.id)} ${esc(prevSub.title)}</a>` : `<a href="#/${t.strand}"><small>Back to</small>All ${esc(v.name.toLowerCase())} topics</a>`}${nextSub ? `<a href="${href('topic', t.id, 'learn', nextSub.id)}"><small>Next</small>${esc(nextSub.id)} ${esc(nextSub.title)}</a>` : `<a href="${href('topic', t.id, 'written')}"><small>Next</small>Written questions on ${esc(t.id)}</a>`}</nav>
     </article>
   </div>`;
 }
@@ -350,48 +400,77 @@ function practice(t) {
 }
 
 const drafts = {};
+// Written answers are marked on the student's device by ../local-marker.js: key words at once, then the local AI
+// (the one Chemistry uses) checks the points they missed, if the student has downloaded it.
+const marker = window.LocalMarker || {mount() {}, note: () => '',   // if that script did not load, the mark scheme is still there to read
+  block: ({points, model}) => `<details class="lm-scheme"><summary>Mark scheme</summary><ul class="lm-pts is-plain">${points.map(p => `<li><span class="lm-pt">${p}</span></li>`).join('')}</ul>${model}</details>`};
+marker.mount({topics: TOPICS, saved: async (key, r) => {
+  const first = store.written[key] == null;
+  store.written[key] = r.score; save();
+  if (first && await earn(10, 'IGCSE written answer marked', 'written/' + key)) toast(`Saved ${r.score}/${r.max} · +10 GIS Points`);
+  else toast(`Saved ${r.score}/${r.max}`);
+  if (!document.activeElement?.matches('textarea')) render();   // not while the next answer is being typed
+}});
 function written(t) {
   const list = wIdx(t);
   if (!list.length) return '<p class="empty">No written questions at your tier for this topic yet.</p>';
-  return `<p class="intro">Write your answer as you would in the exam, then open the mark scheme and tick each point you genuinely made. Be strict: examiners are.</p>
+  return `<p class="intro">Write your answer as you would in the exam, then press Mark my answer. You can open the mark scheme at any time.</p>${marker.note()}
   ${list.map(i => {
     const w = t.written[i], key = `${t.id}:${i}`, score = store.written[key];
     return `<section class="card written" id="w-${i}">
       <div class="quiz-top"><span class="chip">${esc(w.sub)}</span>${w.sup ? '<span class="chip chip-sup">Extended</span>' : ''}<span class="marks">[${w.marks} mark${w.marks > 1 ? 's' : ''}]</span></div>
       <h2>${inline(w.q).replace(/\n/g, '<br>')}</h2>${codeBlock(w.code, 'data')}${table(w.table)}
       <textarea rows="${Math.min(14, 3 + w.marks)}" data-draft="${esc(key)}" placeholder="Your answer…" aria-label="Your answer">${esc(drafts[key] || '')}</textarea>
-      <details ${score != null ? 'open' : ''}><summary>Mark scheme</summary>
-        <p class="fine">Tick each creditworthy point in your answer (maximum ${w.marks}).</p>
-        <ul class="scheme">${w.markScheme.map((m, k) => `<li><label><input type="checkbox" data-mark="${esc(key)}" value="${k}"><span>${inline(m)}</span></label></li>`).join('')}</ul>
-        ${w.model ? `<div class="model"><p class="eyebrow">Model answer</p>${prose(w.model)}</div>` : ''}
-        <div class="row"><button class="btn btn-small" type="button" data-score="${esc(key)}" data-max="${w.marks}">Save my mark</button>${score != null ? `<span class="score">Last mark: <strong>${score}/${w.marks}</strong></span>` : ''}</div>
-      </details>
+      ${marker.block({key, w, points: w.markScheme.map(inline), model: w.model ? `<div class="model"><p class="eyebrow">Model answer</p>${prose(w.model)}</div>` : '', saved: score})}
     </section>`;
   }).join('')}`;
 }
 
-let deck = {key: '', order: [], at: 0, flipped: false};
+// Flashcards, laid out like Fresh Biology's: progress, one study card, then every card in a gallery
+let deck = {key: '', order: [], at: 0, flipped: false, sub: ''};
+const deckTerms = t => t.subtopics.flatMap(s => (s.keyTerms || []).map(([k, v]) => ({k, v, s: s.id})));
 function cards(t) {
-  const terms = t.subtopics.flatMap(s => (s.keyTerms || []).map(([k, v]) => ({k, v, s: s.id})));
-  if (deck.key !== t.id) deck = {key: t.id, order: terms.map((_, i) => i), at: 0, flipped: false};
+  const terms = deckTerms(t);
+  if (deck.key !== t.id) deck = {key: t.id, order: terms.map((_, i) => i), at: 0, flipped: false, sub: ''};
   if (!terms.length) return '<p class="empty">No key terms for this topic yet.</p>';
-  const known = terms.filter(x => store.cards[`${t.id}:${x.k}`]).length;
-  if (deck.at >= deck.order.length) return `<section class="card done-card"><h2>Deck finished</h2><p>You know ${known} of ${terms.length} terms.</p><div class="row"><button class="btn" type="button" data-deck="again">Study unknown terms</button><button class="btn btn-quiet" type="button" data-deck="all">Restart full deck</button></div></section>`;
-  const c = terms[deck.order[deck.at]];
-  return `<div class="deck-head"><span>Card ${deck.at + 1} of ${deck.order.length}</span><span>${known}/${terms.length} known</span><button class="btn btn-small btn-quiet" type="button" data-deck="shuffle">Shuffle</button></div>
-  <button type="button" class="flash ${deck.flipped ? 'flipped' : ''}" data-flip aria-label="Flip card">
-    <span class="flash-face front"><small>${esc(c.s)} · define</small><strong>${esc(c.k)}</strong><em>Say the definition out loud, then flip</em></span>
-    <span class="flash-face back"><small>${esc(c.k)}</small><span>${inline(c.v)}</span></span>
-  </button>
-  <div class="row center">${deck.flipped ? `<button class="btn btn-quiet" type="button" data-deck="miss">Still learning</button><button class="btn" type="button" data-deck="know">I knew it ✓</button>` : `<button class="btn" type="button" data-flip>Flip card</button>`}</div>
-  <p class="fine center">Shortcut: space to flip, ← still learning, → knew it.</p>`;
+  const knows = x => !!store.cards[`${t.id}:${x.k}`];
+  const known = terms.filter(knows).length, pct = Math.round(known / terms.length * 100);
+  const subs = t.subtopics.filter(s => (s.keyTerms || []).length);
+  const dot = x => `<i class="fcx-dot ${knows(x) ? 'known' : 'learning'}"></i>${knows(x) ? 'Known' : 'Still learning'}`;
+  const ring = `<div class="fcx-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="52"/>${pct ? `<circle class="arc m" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="${pct} 100"/>` : ''}</svg><div><b>${pct}%</b><span>known</span></div></div>`;
+  const progress = `<section class="fcx-progress" aria-label="Your flashcard progress">
+    <div class="fcx-side"><div class="fcx-sum">${ring}<div class="fcx-stats"><div><b>${known}</b><span><i class="fcx-dot known"></i>Known</span></div><div><b>${terms.length - known}</b><span><i class="fcx-dot learning"></i>Still learning</span></div></div></div>
+      <p class="fcx-note">${known} of ${terms.length} key terms known in this topic. Pick a lesson to study only its terms.</p></div>
+    <div class="fcx-decks">${subs.map(s => { const list = terms.filter(x => x.s === s.id), k = list.filter(knows).length;
+      return `<button type="button" class="fcx-deck${deck.sub === s.id ? ' on' : ''}" data-deck="sub:${esc(s.id)}" aria-pressed="${deck.sub === s.id}"><span class="fcx-dn"><b>Lesson ${esc(s.id)}</b><small>${esc(s.title || '')}</small></span><span class="fcx-bar" aria-hidden="true"><i style="width:${k / list.length * 100}%"></i></span><span class="fcx-dc">${k}/${list.length}</span></button>`; }).join('')}</div>
+  </section>`;
+  let stage;
+  if (deck.at >= deck.order.length) stage = `<div class="fcx-done">${ring}<h2>Deck finished.</h2><p>You know ${known} of ${terms.length} key terms in this topic.</p>
+    <div class="fcx-rate"><button class="fcx-go" type="button" data-deck="again">Study unknown terms</button><button class="fcx-chip big" type="button" data-deck="all">Restart full deck</button></div></div>`;
+  else {
+    const c = terms[deck.order[deck.at]], n = `${deck.at + 1} of ${deck.order.length}`;
+    stage = `<button type="button" class="fcx-big${deck.flipped ? ' is-back' : ''}" data-flip aria-label="${deck.flipped ? 'Definition shown: flip back' : 'Flip to see the definition'}">
+      <span class="fcx-face fcx-front"><small class="fcx-kick">Key term · ${n}</small><span class="fcx-term">${esc(c.k)}</span><span class="fcx-meta">${dot(c)} · Lesson ${esc(c.s)}</span><small class="fcx-hint">Say the definition out loud, then flip</small></span>
+      <span class="fcx-face fcx-back"><small class="fcx-kick">Definition · ${n}</small><span class="fcx-def">${inline(c.v)}</span><span class="fcx-meta">${esc(c.k)} · Lesson ${esc(c.s)}</span></span></button>
+    <div class="fcx-rate" data-when="back"${deck.flipped ? '' : ' hidden'}><button class="fcx-r hard" type="button" data-deck="miss"><b>Still learning</b></button><button class="fcx-r good" type="button" data-deck="know"><b>I knew it</b></button></div>
+    <div class="fcx-rate" data-when="front"${deck.flipped ? ' hidden' : ''}><button class="fcx-go" type="button" data-flip>Flip card</button></div>
+    <p class="fcx-keys"><kbd>Space</kbd> flip <i>·</i> <kbd>←</kbd> or <kbd>1</kbd> still learning <i>·</i> <kbd>→</kbd> or <kbd>2</kbd> knew it</p>`;
+  }
+  return `<div class="fcx">${progress}
+  <section class="fcx-study" aria-label="Study cards">
+    <div class="fcx-row"><span class="fcx-count"><b>${deck.sub ? esc(deck.sub) + ' terms' : deck.order.length < terms.length ? 'Unknown terms' : 'All terms'}</b> · ${known}/${terms.length} known</span>${deck.sub || deck.order.length < terms.length ? '<button class="fcx-chip" type="button" data-deck="all">All terms</button>' : ''}<button class="fcx-chip" type="button" data-deck="shuffle">Shuffle</button></div>
+    <div class="fcx-stage">${stage}</div>
+  </section>
+  <section class="fcx-gallery" aria-label="All cards"><h2>All cards</h2><p>Tap a card to see its definition.</p>
+    <div class="fcx-grid">${terms.map(x => `<button type="button" class="fcx-tile ${knows(x) ? 'known' : 'learning'}" data-tile aria-expanded="false"><span class="fcx-tag">${dot(x)}</span><b>${esc(x.k)}</b><span class="fcx-back">${inline(x.v)}</span><small>Lesson ${esc(x.s)}</small></button>`).join('')}</div></section>
+  </div>`;
 }
 
 /* ---------------- calculators ---------------- */
 function toolsPage() {
   const tl = TOOLS.find(x => x.id === route.tool), back = route.from && topicById(route.from.split('.')[0]);
   if (tl.id === 'equations' && route.from) presetEquation(route.from);
-  return `<header class="page-head s-${tl.strand}"><p class="crumbs"><a href="#/">Overview</a> / Simulations</p><h1>Simulations &amp; calculators</h1><p>Change one thing at a time and watch what happens, then check your working on calculation questions.</p></header>
+  return `<header class="page-head s-${tl.strand}"><p class="crumbs"><a href="#/">Coordinated Science</a><span>Simulations</span></p><h1>Simulations &amp; calculators</h1><p>Change one thing at a time and watch what happens, then check your working on calculation questions.</p></header>
   ${[['Simulations', TOOLS.filter(x => x.sim)], ['Calculators', TOOLS.filter(x => !x.sim)]].map(([h, list]) => `<p class="tool-group">${h}</p><nav class="chips tool-tabs" aria-label="${h}">${list.map(x => `<a href="${href('tools', x.id)}" class="${x.id === tl.id ? 'on' : ''}" ${x.id === tl.id ? 'aria-current="page"' : ''}>${x.icon} ${esc(x.name)}</a>`).join('')}</nav>`).join('')}
   <section class="tool s-${tl.strand}${tl.sim ? ' is-sim' : ''}"><h2>${tl.icon} ${esc(tl.name)}</h2><p class="fine">${esc(tl.blurb)}</p><div id="tool-root"></div></section>
   ${back ? `<p><a class="btn btn-quiet" href="${href('topic', back.id, 'learn', route.from)}">← Back to ${esc(route.from)}</a></p>` : `<p><a class="btn btn-quiet" href="${href('topic', tl.topic)}">Learn the topic: ${esc(topicById(tl.topic).title)} →</a></p>`}`;
@@ -407,6 +486,10 @@ function render(focus = false) {
   if (route.page === 'revise') mountRevise(app, TOPICS, () => TOPICS.map(t => [t.id, topicStats(t).mastery]).sort((a, b) => a[1] - b[1]).map(x => x[0]), (n, label, claim) => earn(n, label, claim));
   if (route.page === 'test') mountTests(app, TOPICS, (tid, qi) => { const key = `${tid}:${qi}`; if (!store.mcq[key]) { store.mcq[key] = 1; save(); earn(3, 'IGCSE question correct', 'mcq/' + key); } }, EXT);
   if (route.page === 'tools') mountTool(route.tool, app);
+  mountMedia(app);
+  app.querySelectorAll('[data-jump]').forEach(b => { b.onclick = () => { const n = app.querySelectorAll('.notes > .note')[+b.dataset.jump]; if (n) n.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}); }; });
+  const qs = app.querySelector('[data-qsearch]');
+  if (qs) qs.onchange = () => { const id = qs.value.split(' · ')[0].trim(), tp = TOPICS.find(x => x.subtopics.some(y => y.id === id)); if (tp) location.hash = href('topic', tp.id, 'learn', id); };
   app.querySelectorAll('[data-live]').forEach(el => mountSim(el.dataset.live, el.querySelector('.live-root')));
   if (route.page === 'home') mountScene(app.querySelector('.lp-scene'), home.scene); else unmountScene();
   mountFx(app, focus);
@@ -425,6 +508,9 @@ app.addEventListener('change', e => {
     save();
     const counter = app.querySelector('.sub-nav a.on small'), boxes = app.querySelectorAll('[data-obj]');
     if (counter) counter.textContent = `${[...boxes].filter(b => b.checked).length}/${boxes.length}`;
+    const n = [...boxes].filter(b => b.checked).length, sum = app.querySelector('.q-obj summary');
+    if (sum) { sum.querySelector('.q-obj-n b').textContent = n; sum.querySelector('.q-obj-bar').style.setProperty('--v', `${Math.round(100 * n / boxes.length)}%`); }
+    const rail = app.querySelector('.q-rail a.is-on'); if (rail) rail.classList.toggle('is-done', n === boxes.length);
   }
 });
 app.addEventListener('input', e => {
@@ -478,24 +564,27 @@ app.addEventListener('click', async e => {
   }
   if (el('[data-next]') || el('[data-skip]')) { quiz.at++; quiz.choice = null; quiz.wrong = []; quiz.solved = false; render(); return; }
   if (el('[data-restart]')) { quiz.key = ''; render(); return; }
-  if ((x = el('[data-score]'))) {
-    const key = x.dataset.score, max = Number(x.dataset.max);
-    const draft = (drafts[key] || '').trim();
-    if (draft.split(/\s+/).filter(Boolean).length < 4) { toast('Write your answer first: at least a few words.'); app.querySelector(`[data-draft="${CSS.escape(key)}"]`)?.focus(); return; }
-    const ticked = app.querySelectorAll(`[data-mark="${CSS.escape(key)}"]:checked`).length;
-    const first = store.written[key] == null;
-    store.written[key] = Math.min(max, ticked); save();
-    if (first && await earn(10, 'IGCSE written answer marked', 'written/' + key)) toast(`Saved ${store.written[key]}/${max} · +10 GIS Points`);
-    else toast(`Saved ${store.written[key]}/${max}`);
-    render(); return;
+  // flashcards on a topic's Flashcards tab (the revise page flips its own cards in revise.js)
+  if (route.page === 'topic' && route.tab === 'cards') {
+    if ((x = el('[data-tile]'))) { x.setAttribute('aria-expanded', String(x.classList.toggle('is-flip'))); return; }
+    if (el('[data-flip]')) { flipCard(); return; }
+    if ((x = el('[data-deck]'))) { deckAction(t, x.dataset.deck); return; }
   }
-  if (el('[data-flip]')) { deck.flipped = !deck.flipped; render(); return; }
-  if ((x = el('[data-deck]'))) { deckAction(t, x.dataset.deck); return; }
 });
+function flipCard() {
+  // both faces are already on the card, so a flip only swaps which one shows
+  const el = app.querySelector('.fcx-big'); if (!el) return;
+  deck.flipped = !deck.flipped;
+  el.classList.toggle('is-back', deck.flipped); el.classList.remove('fcx-turn'); void el.offsetWidth; el.classList.add('fcx-turn');
+  el.setAttribute('aria-label', deck.flipped ? 'Definition shown: flip back' : 'Flip to see the definition');
+  app.querySelectorAll('.fcx-stage [data-when]').forEach(x => { x.hidden = (x.dataset.when === 'back') !== deck.flipped; });
+  el.focus({preventScroll: true});
+}
 function deckAction(t, action) {
-  const terms = t.subtopics.flatMap(s => (s.keyTerms || []).map(([k]) => k));
+  const terms = deckTerms(t), all = () => terms.map((_, i) => i);
   if (action === 'know' || action === 'miss') {
-    const term = terms[deck.order[deck.at]];
+    const term = terms[deck.order[deck.at]]?.k;
+    if (term == null) return;
     if (action === 'know') store.cards[`${t.id}:${term}`] = 1; else delete store.cards[`${t.id}:${term}`];
     save(); deck.at++; deck.flipped = false;
   } else if (action === 'shuffle') {
@@ -503,17 +592,25 @@ function deckAction(t, action) {
     for (let i = rest.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [rest[i], rest[j]] = [rest[j], rest[i]]; }
     deck.order = [...deck.order.slice(0, deck.at), ...rest]; deck.flipped = false;
   } else if (action === 'again') {
-    deck.order = terms.map((k, i) => [k, i]).filter(([k]) => !store.cards[`${t.id}:${k}`]).map(([, i]) => i); deck.at = 0; deck.flipped = false;
-    if (!deck.order.length) { toast('You know every term in this topic.'); deck.order = terms.map((_, i) => i); }
-  } else if (action === 'all') { deck.order = terms.map((_, i) => i); deck.at = 0; deck.flipped = false; }
+    deck.order = all().filter(i => !store.cards[`${t.id}:${terms[i].k}`]); deck.at = 0; deck.flipped = false; deck.sub = '';
+    if (!deck.order.length) { toast('You know every term in this topic.'); deck.order = all(); }
+  } else if (action === 'all') { deck.order = all(); deck.at = 0; deck.flipped = false; deck.sub = ''; }
+  else if (action.startsWith('sub:')) {
+    // a lesson's own deck; picking it again goes back to the whole topic
+    const id = action.slice(4);
+    deck.sub = deck.sub === id ? '' : id; deck.order = all().filter(i => !deck.sub || terms[i].s === deck.sub); deck.at = 0; deck.flipped = false;
+  }
   render();
+  if (action !== 'shuffle') app.querySelector('.fcx-study')?.scrollIntoView({block: 'nearest'});
+  if (action === 'know' || action === 'miss') app.querySelector('.fcx-big')?.focus({preventScroll: true});
 }
 document.addEventListener('keydown', e => {
   if (route.page !== 'topic' || route.tab !== 'cards' || e.target.closest('input,textarea,select')) return;
   const t = topicById(route.topic);
-  if (e.key === ' ') { e.preventDefault(); deck.flipped = !deck.flipped; render(); }
-  else if (deck.flipped && e.key === 'ArrowRight') deckAction(t, 'know');
-  else if (deck.flipped && e.key === 'ArrowLeft') deckAction(t, 'miss');
+  // Space on a focused control presses that control; anywhere else it flips the card
+  if (e.key === ' ') { if (e.target.closest('button:not(.fcx-big),a')) return; e.preventDefault(); if (deck.at < deck.order.length) flipCard(); }
+  else if (deck.flipped && (e.key === 'ArrowRight' || e.key === '2')) deckAction(t, 'know');
+  else if (deck.flipped && (e.key === 'ArrowLeft' || e.key === '1')) deckAction(t, 'miss');
 });
 
 render(true);

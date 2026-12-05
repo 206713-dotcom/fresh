@@ -48,7 +48,7 @@ function particles(g, t) {
   const pts = [[0, 0], [4, .3], [5.5, .3], [9.5, .7], [11, .7], [15, 1]], X = s2 => gx + s2 / 15 * gw, Y = v => gy + gh - 10 - v * (gh - 30);
   g.strokeStyle = 'rgba(217, 119, 43, .3)'; g.lineWidth = 3; g.beginPath(); pts.forEach(([a, b], i) => i ? g.lineTo(X(a), Y(b)) : g.moveTo(X(a), Y(b))); g.stroke();
   g.strokeStyle = C.chem; g.beginPath(); let last = pts[0];
-  for (let i = 0; i < pts.length; i++) { const [a, b] = pts[i]; if (a <= cyc) { i ? g.lineTo(X(a), Y(b)) : g.moveTo(X(a), Y(b)); last = pts[i]; } else { const [a0, b0] = pts[i - 1]; const v = b0 + (b - b0) * (cyc - a0) / (a - a0); g.lineTo(X(cyc), Y(v)); last = [cyc, v]; break; } }
+  for (let i = 0; i < pts.length; i++) { const [a, b] = pts[i]; if (a <= cyc || !i) { i ? g.lineTo(X(a), Y(b)) : g.moveTo(X(a), Y(b)); last = pts[i]; } else { const [a0, b0] = pts[i - 1]; const v = b0 + (b - b0) * (cyc - a0) / (a - a0); g.lineTo(X(cyc), Y(v)); last = [cyc, v]; break; } }
   g.stroke(); dot(g, X(last[0]), Y(last[1]), 6, C.chem);
   txt(g, 'melting point', gx + gw - 2, Y(.3) - 10, {size: 10, color: C.dim, align: 'right'}); txt(g, 'boiling point', gx + gw - 2, Y(.7) - 10, {size: 10, color: C.dim, align: 'right'});
 }

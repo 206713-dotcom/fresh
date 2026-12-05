@@ -1,5 +1,8 @@
 // "Picture it" diagrams for Coordinated Science lessons: labelled SVG, no images or scripts.
 // Colours come from CSS (sci.css) so each diagram picks up its strand colour.
+import {BIO_DG} from './diagrams-bio.js?v=2';
+import {CHEM_DG} from './diagrams-chem.js?v=2';
+import {PHYS_DG} from './diagrams-phys.js?v=2';
 const W = 640;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const box = (x, y, w, h, label, cls = 'b', sub = '') => `<g class="${cls}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/><text x="${x + w / 2}" y="${y + h / 2 + (sub ? -3 : 5)}" text-anchor="middle">${esc(label)}</text>${sub ? `<text class="s" x="${x + w / 2}" y="${y + h / 2 + 14}" text-anchor="middle">${esc(sub)}</text>` : ''}</g>`;
@@ -796,6 +799,6 @@ export const DIAGRAMS = {
 };
 
 export function diagramFor(subId) {
-  const d = DIAGRAMS[subId];
-  return d ? `<figure class="picture"><figcaption><span>Picture it</span>${esc(d.title)}</figcaption>${d.svg}<p>${esc(d.caption)}</p></figure>` : '';
+  const d = BIO_DG[subId] || CHEM_DG[subId] || PHYS_DG[subId] || DIAGRAMS[subId];
+  return d ? `<figure class="picture"><figcaption><span>Picture it</span>${esc(d.title)}</figcaption>${d.svg.includes('dg2') ? `<div class="dg-scroll">${d.svg}</div><small class="dg-hint" aria-hidden="true">Swipe sideways to see the whole picture</small>` : d.svg}<p>${esc(d.caption)}</p></figure>` : '';
 }

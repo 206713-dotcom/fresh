@@ -1,0 +1,146 @@
+/* The Flashcards page (revise.js), route #/revise. Loaded after flash.css, which holds the shared parts
+   (panel, ring, counts, deck rows, study card, rating pills). This file adds what only this page has:
+   the page heading, the round builder, the deck groups, answer choices, and the end-of-round list.
+   The same file serves IGCSE Computer Science and Coordinated Science. */
+
+body.sky .main > #rv-root { max-width: 1180px; scroll-margin-top: 96px; }
+body.sky .fcx-page { gap: 22px; padding-bottom: 36px; }
+body.sky .fcx-page.rvx-play, body.sky .fcx-page.rvx-done { max-width: 800px; }
+
+/* ---------- heading ---------- */
+body.sky .fcx-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin: 0; font: 400 14.5px/1.3 var(--q-display); color: var(--q-ink-2); }
+body.sky .fcx-crumbs a { color: inherit; text-decoration: none; border-radius: 4px; }
+body.sky .fcx-crumbs a:hover { color: var(--q-ink); text-decoration: underline; text-underline-offset: 3px; }
+body.sky .fcx-crumbs [aria-current] { color: var(--q-ink); }
+body.sky .fcx-head { display: grid; gap: 12px; margin: 2px 0 6px; }
+body.sky .fcx-kicker { display: flex; align-items: center; gap: 10px; margin: 0; font: 500 14.5px/1.3 var(--q-display); letter-spacing: .02em; color: var(--accent-2); }
+body.sky .fcx-kicker::before { content: ""; flex: none; width: 24px; height: 2px; border-radius: 2px; background: var(--accent); }
+body.sky .fcx-head h1 { margin: 0; font: 300 clamp(42px, 6.2cqw, 68px)/1.02 var(--q-display); letter-spacing: -.022em; color: var(--q-ink); }
+body.sky .fcx-lead { margin: 0; max-width: 58ch; font: 400 clamp(17px, 1.7cqw, 19.5px)/1.55 var(--q-body); color: var(--q-ink-2); text-wrap: pretty; }
+
+/* ---------- round builder (left of the panel, under the ring and counts) ---------- */
+body.sky .rvx-build { display: grid; gap: 18px; margin-top: 4px; padding-top: 24px; border-top: 1px solid var(--q-line); min-width: 0; }
+body.sky .rvx-build h2, body.sky .rvx-col-h h2 { margin: 0; font: 400 21px/1.2 var(--q-display); letter-spacing: -.005em; color: var(--q-ink); }
+body.sky .rvx-modes { display: grid; gap: 8px; }
+body.sky .rvx-mode {
+  display: grid; grid-template-columns: 40px minmax(0, 1fr) 20px; align-items: center; gap: 13px; width: 100%; padding: 10px 14px 10px 10px;
+  border: 1px solid var(--q-line); border-radius: 14px; background: #fff; color: var(--q-ink); font-family: var(--q-display); text-align: left; cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+body.sky .rvx-mode:hover { border-color: color-mix(in srgb, var(--accent) 55%, #fff); }
+body.sky .rvx-mode.on { border-color: var(--accent); background: color-mix(in srgb, var(--tint) 46%, #fff); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 13%, transparent); }
+body.sky .rvx-ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: var(--tint); color: var(--accent-2); transition: background-color .15s ease, color .15s ease; }
+body.sky .rvx-ico svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+body.sky .rvx-mode.on .rvx-ico { background: var(--accent); color: #fff; }
+body.sky .rvx-mt { display: grid; gap: 2px; min-width: 0; }
+body.sky .rvx-mt b { font: 500 15.5px/1.25 var(--q-display); color: var(--q-ink); }
+body.sky .rvx-mt small { font: 400 13.5px/1.3 var(--q-display); color: var(--q-ink-2); overflow-wrap: anywhere; }
+body.sky .rvx-radio { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--q-ink) 26%, #fff); background: #fff; }
+body.sky .rvx-mode.on .rvx-radio { border-color: var(--accent); background: radial-gradient(circle, var(--accent) 0 5px, #fff 5.6px); }
+
+body.sky .rvx-opts { display: grid; gap: 14px; }
+body.sky .rvx-opt { display: grid; gap: 7px; min-width: 0; }
+body.sky .rvx-opt > span { font: 500 13.5px/1.2 var(--q-display); color: var(--q-ink-2); }
+body.sky .rvx-seg { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--q-ink) 7%, #fff); }
+body.sky .rvx-seg button {
+  flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 10px; border: 0; border-radius: 999px;
+  background: none; color: var(--q-ink-2); font: 500 14px/1 var(--q-display); white-space: nowrap; cursor: pointer; transition: background-color .15s ease, color .15s ease;
+}
+body.sky .rvx-seg button:hover { color: var(--q-ink); }
+body.sky .rvx-seg button.on { background: #fff; color: var(--q-ink); box-shadow: 0 1px 2px color-mix(in srgb, var(--q-ink) 22%, transparent); }
+body.sky .rvx-seg.multi button.on::before { content: ""; width: 9px; height: 5px; margin-top: -3px; border: solid var(--accent); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+body.sky .rvx-start { width: 100%; min-height: 54px; font-size: 16.5px; }
+body.sky .rvx-build .fcx-keys { margin-top: -6px; }
+
+/* ---------- your decks (right of the panel) ---------- */
+body.sky .rvx-col { display: grid; gap: 20px; align-content: start; }
+body.sky .rvx-col-h { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 20px; padding: 0 14px; }
+body.sky .rvx-col-h p { margin: 4px 0 0; font: 400 15px/1.45 var(--q-body); color: var(--q-ink-2); }
+body.sky .rvx-col-h .rvx-key { display: flex; gap: 16px; font: 400 13.5px/1.2 var(--q-display); }
+body.sky .rvx-key span { display: inline-flex; align-items: center; }
+body.sky .rvx-grp { display: grid; gap: 6px; min-width: 0; }
+body.sky .rvx-grp h3 { display: flex; align-items: center; gap: 9px; margin: 0; padding: 0 14px 8px; border-bottom: 1px solid var(--q-line); font: 500 15px/1.2 var(--q-display); letter-spacing: 0; color: var(--q-ink); }
+body.sky .rvx-grp h3 i { flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--fk); }
+body.sky .rvx-grp h3 small { margin-left: auto; font: 400 13.5px/1.2 var(--q-display); color: var(--q-ink-2); font-variant-numeric: tabular-nums; }
+body.sky .rvx-foot { display: none; }
+
+/* ---------- a round ---------- */
+body.sky .rvx-top { display: flex; align-items: center; gap: 14px; width: 100%; }
+body.sky .rvx-bar { flex: 1; height: 8px; min-width: 40px; border-radius: 99px; overflow: hidden; background: var(--fc-track); }
+body.sky .rvx-bar i { display: block; height: 100%; border-radius: inherit; background: var(--fk); transition: width .35s ease; }
+body.sky .rvx-n { min-width: 56px; text-align: right; font: 500 14.5px/1 var(--q-display); color: var(--q-ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* the back of a question card: the answer, why, the mark scheme */
+body.sky .rvx-ans { display: flex; align-items: flex-start; justify-content: center; gap: 11px; max-width: 46ch; font: 500 clamp(18px, 2.9cqw, 21px)/1.4 var(--q-display); color: #fff; text-align: left; overflow-wrap: anywhere; }
+body.sky .rvx-ans i { flex: none; display: grid; place-items: center; width: 26px; height: 26px; margin-top: 1px; border-radius: 50%; background: var(--fc-good); }
+body.sky .rvx-ans i::after { content: ""; width: 11px; height: 6px; border: solid #fff; border-width: 0 0 2.2px 2.2px; transform: translateY(-1.5px) rotate(-45deg); }
+body.sky .rvx-why { display: block; width: 100%; max-width: 50ch; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .16); font: 400 16px/1.6 var(--q-body); color: rgba(255, 255, 255, .88); text-align: left; overflow-wrap: anywhere; }
+body.sky .rvx-why b { display: block; margin-bottom: 4px; font: 600 13px/1.3 var(--q-display); letter-spacing: .06em; color: color-mix(in srgb, var(--fc-learn) 62%, #fff); }
+body.sky .rvx-ms { display: grid; gap: 10px; width: 100%; max-width: 50ch; font: 400 16.5px/1.5 var(--q-body); color: #fff; text-align: left; }
+body.sky .rvx-ms > span { position: relative; padding-left: 26px; overflow-wrap: anywhere; }
+body.sky .rvx-ms > span::before { content: ""; position: absolute; left: 3px; top: .42em; width: 11px; height: 6px; border: solid color-mix(in srgb, var(--fc-good) 55%, #fff); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+
+/* answer choices under a question card */
+body.sky .rvx-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: min(680px, 100%); }
+body.sky .rvx-choice {
+  display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-width: 0; min-height: 58px; padding: 10px 14px 10px 12px;
+  border: 1px solid var(--q-line); border-radius: 14px; background: #fff; color: var(--q-ink); font: 400 15.5px/1.4 var(--q-display); text-align: left; cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+body.sky .rvx-choice > span { overflow-wrap: anywhere; }
+body.sky .rvx-choice code { padding: 1px 5px; border-radius: 5px; background: color-mix(in srgb, var(--q-ink) 7%, #fff); font: 500 .9em/1.4 var(--q-mono); }
+body.sky .rvx-choice b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--tint); color: var(--accent-2); font: 600 13.5px/1 var(--q-display); }
+body.sky .rvx-choice:hover:not(:disabled) { border-color: var(--accent); background: color-mix(in srgb, var(--tint) 34%, #fff); }
+body.sky .rvx-choice:disabled { cursor: default; }
+body.sky .rvx-choice.right { border-color: color-mix(in srgb, var(--fc-good) 60%, #fff); background: color-mix(in srgb, var(--fc-good) 9%, #fff); }
+body.sky .rvx-choice.right b { background: var(--fc-good); color: #fff; }
+body.sky .rvx-choice.wrong { border-color: color-mix(in srgb, var(--fc-bad) 55%, #fff); background: color-mix(in srgb, var(--fc-bad) 8%, #fff); }
+body.sky .rvx-choice.wrong b { background: var(--fc-bad); color: #fff; }
+body.sky .rvx-choice.dim { color: var(--q-ink-2); background: color-mix(in srgb, var(--q-ink) 3%, #fff); }
+body.sky .rvx-choice.dim b { background: color-mix(in srgb, var(--q-ink) 7%, #fff); color: var(--q-ink-2); }
+body.sky .rvx-choice > i { font: 700 16px/1 var(--q-display); font-style: normal; color: var(--fc-good-ink); }
+body.sky .rvx-choice.wrong > i { color: var(--fc-bad-ink); }
+
+/* ---------- end of a round ---------- */
+body.sky .rvx-score { grid-template-columns: repeat(3, minmax(0, auto)); gap: 12px clamp(22px, 6cqw, 48px); justify-content: center; margin: 8px 0 4px; padding: 18px clamp(18px, 5cqw, 40px); border-radius: 14px; background: color-mix(in srgb, var(--tint) 40%, #fff); border: 1px solid var(--q-line); }
+body.sky .rvx-score div { justify-items: center; }
+body.sky .rvx-missed { width: min(600px, 100%); margin-top: 10px; text-align: left; }
+body.sky .rvx-missed h3 { margin: 0 0 8px; padding: 0 4px; font: 500 16px/1.3 var(--q-display); letter-spacing: 0; color: var(--q-ink); }
+body.sky .rvx-missed ul { margin: 0; padding: 0; list-style: none; border: 1px solid var(--q-line); border-radius: 14px; overflow: hidden; }
+body.sky .rvx-missed li + li { border-top: 1px solid var(--q-line); }
+body.sky .rvx-missed a { display: grid; grid-template-columns: minmax(44px, auto) minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 13px 16px; color: var(--q-ink); font: 400 15px/1.4 var(--q-display); text-decoration: none; transition: background-color .15s ease; }
+body.sky .rvx-missed a:hover { background: color-mix(in srgb, var(--tint) 46%, #fff); }
+body.sky .rvx-missed a:focus-visible { outline-offset: -3px; }
+body.sky .rvx-missed a b { font: 600 13.5px/1.2 var(--q-display); color: var(--accent-2); font-variant-numeric: tabular-nums; }
+body.sky .rvx-missed a span { overflow-wrap: anywhere; }
+body.sky .rvx-missed a i { font-style: normal; color: var(--q-ink-3); }
+body.sky .rvx-missed small { display: block; margin: 8px 4px 0; font: 400 13.5px/1.3 var(--q-display); color: var(--q-ink-2); }
+
+/* ---------- narrower ---------- */
+/* beside a long deck list the round builder stays in view; on a short screen it is pinned by its bottom edge so Start stays reachable (--side-h is set by revise.js) */
+@container fcx (min-width: 901px) { body.sky .rvx-setup .fcx-side { position: sticky; top: min(88px, calc(100vh - var(--side-h, 3000px) - 24px)); } }
+@container fcx (max-width: 900px) {
+  body.sky .rvx-foot { display: block; margin-top: 4px; }
+  body.sky .rvx-col-h { padding: 0 2px; }
+  body.sky .rvx-grp h3 { padding-inline: 2px; }
+}
+@container fcx (max-width: 620px) {
+  body.sky .rvx-choices { grid-template-columns: minmax(0, 1fr); }
+  body.sky .rvx-choice { min-height: 52px; }
+}
+@container fcx (max-width: 520px) {
+  body.sky .fcx-head h1 { font-size: 40px; }
+  body.sky .rvx-seg button { padding: 0 6px; font-size: 13.5px; }
+  body.sky .rvx-top { gap: 10px; }
+  body.sky .rvx-n { min-width: 0; }
+  body.sky .rvx-score { width: 100%; }
+  body.sky .rvx-done .fcx-rate > * { flex: 1 1 100%; }
+  body.sky .rvx-missed a { gap: 10px; padding: 12px; }
+}
+/* while a round is on, the floating buttons step aside on phones so they do not cover the rating pills */
+@media (max-width: 760px) {
+  body.rv-playing > div:not(#freshly-root)[style*="position: fixed"], body.rv-playing > div:not(#freshly-root)[style*="position:fixed"], body.rv-playing .gisp-floating { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.sky .rvx-mode, body.sky .rvx-ico, body.sky .rvx-seg button, body.sky .rvx-choice, body.sky .rvx-bar i, body.sky .rvx-missed a { transition: none; }
+}

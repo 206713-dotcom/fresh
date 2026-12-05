@@ -1,0 +1,355 @@
+/* IGCSE Computer Science on top of sky-skin.css: the Quilio (chemistry) look in Computer Science's teal.
+   A clear sky, one light bar, page titles straight on the sky, a panel of topics beside a white lesson sheet.
+   Code keeps a dark screen, as Quilio's films do. One accent family (teal) everywhere; each topic's own colour (--tc)
+   is only used for small marks: numbers, the active line, meters.
+   Static colours and borders only: no blur, no motion added. Loaded after ../sky-skin.css. */
+
+body.sky.cs-igcse {
+  --ide-bar: #06241e; --ide-bar-2: #0b3a30; --ide-line: rgba(5, 42, 34, .1); --ide-line-2: rgba(5, 42, 34, .16);
+  --ide-side: #f3faf8; --ide-tabs: #e9f6f2; --ide-status: var(--tint);
+  --ide-mono: var(--q-display); --side-w: 264px; --sheet: rgba(255, 255, 255, .96);
+}
+@media (min-width: 1400px) { body.sky.cs-igcse { --side-w: 284px; } }
+
+/* ---------- the bar: papers on the left, places to go on the right ---------- */
+body.sky.cs-igcse .topbar.cs-bar { min-height: 60px; gap: 12px; padding: 8px clamp(14px, 3vw, 26px); }
+body.sky.cs-igcse .cs-bar .cs-papers { flex: none; margin: 0; }
+body.sky.cs-igcse .cs-tools { display: flex; align-items: center; gap: 2px; min-width: 0; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+body.sky.cs-igcse .cs-tools::-webkit-scrollbar { display: none; }
+body.sky.cs-igcse .cs-tools .tb-link.on { background: #fff; color: var(--q-ink); box-shadow: var(--shadow-sm); }
+body.sky.cs-igcse .cs-bar .tb-dot.p1 { background: #0ea5a4; }
+body.sky.cs-igcse .cs-bar .tb-dot.p2 { background: #65a30d; }
+body.sky.cs-igcse .cs-bar .tb-badge { background: var(--accent); color: #fff; }
+@media (max-width: 1020px) {
+  body.sky.cs-igcse .topbar.cs-bar { flex-wrap: wrap; row-gap: 6px; padding: 8px 12px; }
+  body.sky.cs-igcse .cs-bar .cs-papers { order: 0; flex: 0 1 auto; max-width: 100%; }
+  body.sky.cs-igcse .cs-tools { order: 3; flex: 1 1 100%; margin: 0 -4px; }
+}
+
+/* ---------- page heads: straight on the sky, left like Quilio's ---------- */
+body.sky.cs-igcse .layout-top .main > .topic-head, body.sky.cs-igcse .ts > .topic-head { text-align: left; padding-top: 6px; margin-bottom: 24px; }
+body.sky.cs-igcse :is(.topic-head, .ac-head) .crumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 14px; font: 400 14px/1.4 var(--q-display); letter-spacing: 0; text-transform: none; color: var(--q-ink-3); }
+body.sky.cs-igcse :is(.topic-head, .ac-head) .crumbs a { font: inherit; color: var(--q-ink-2); text-decoration: none; }
+body.sky.cs-igcse :is(.topic-head, .ac-head) .crumbs a:hover { color: var(--accent); }
+body.sky.cs-igcse :is(.topic-head, .ac-head) .crumbs span::before { content: "›"; margin-right: 6px; color: var(--q-ink-3); }
+body.sky.cs-igcse .topic-head .kicker { margin: 0 0 6px; font: 500 12px/1.4 var(--q-display); letter-spacing: .14em; text-transform: uppercase; color: color-mix(in srgb, var(--tc, var(--accent)) 62%, #000); }
+body.sky.cs-igcse .topic-head .topic-title { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; }
+body.sky.cs-igcse .topic-head .topic-title > div:not(.ring) { display: block; }
+body.sky.cs-igcse .topic-head h1 { margin: 0 0 10px; font: 300 clamp(34px, 4.4vw, 56px)/1.05 var(--q-display); letter-spacing: -.015em; }
+body.sky.cs-igcse .topic-head .topic-title p, body.sky.cs-igcse .topic-head > p:not(.crumbs):not(.kicker):not(.cs-head-links):not(.tool-group) { margin: 0; max-width: 44em; font: 400 18px/1.5 var(--q-body); color: var(--q-ink-2); }
+body.sky.cs-igcse .topic-head .ring.small { position: static; }
+body.sky.cs-igcse .topic-head .ring.small > div { background: #fff; }
+body.sky.cs-igcse .topic-head .tabs { margin-left: 0; margin-right: 0; }
+body.sky.cs-igcse .tool-group { text-align: left; }
+body.sky.cs-igcse .tool-tabs { justify-content: flex-start; }
+body.sky.cs-igcse .cs-head { margin-bottom: 20px; }
+body.sky.cs-igcse .cs-head-links { margin: 16px 0 0; }
+body.sky.cs-igcse .cs-head-links a { display: inline-flex; align-items: center; height: 34px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--q-line); background: #fff;
+  color: var(--q-ink-2); font: 500 14px/1 var(--q-display); text-decoration: none; }
+body.sky.cs-igcse .cs-head-links a:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 640px) { body.sky.cs-igcse .topic-head .topic-title { grid-template-columns: minmax(0, 1fr); } body.sky.cs-igcse .topic-head .topic-title p { font-size: 16.5px; } }
+
+/* ---------- a topic: the list of topics beside the lesson sheet ---------- */
+body.sky.cs-igcse .ide { display: grid; grid-template-columns: var(--side-w) minmax(0, 1fr); gap: clamp(16px, 2vw, 26px); align-items: start; }
+body.sky.cs-igcse .ide-main { min-width: 0; display: flex; flex-direction: column; }
+
+/* the topics panel */
+body.sky.cs-igcse .ide-side { min-width: 0; padding: 14px 10px 12px; background: var(--glass); border: 1px solid var(--edge); border-radius: 16px; box-shadow: var(--q-shadow); }
+@media (min-width: 981px) {
+  body.sky.cs-igcse .ide-side { position: sticky; top: 76px; max-height: calc(100vh - 92px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(5, 42, 34, .2) transparent; }
+}
+body.sky.cs-igcse .ide-side-h { display: none; }
+body.sky.cs-igcse .ide-group { margin: 6px 10px 6px; font: 500 11.5px/1.2 var(--q-display); letter-spacing: .14em; text-transform: uppercase; color: var(--q-ink-3); }
+body.sky.cs-igcse .ide-tree + .ide-group { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--q-line); }
+body.sky.cs-igcse .ide-tree, body.sky.cs-igcse .ide-files { list-style: none; margin: 0; padding: 0; }
+body.sky.cs-igcse .ide-folder, body.sky.cs-igcse .ide-file { display: grid; align-items: baseline; gap: 8px; border-radius: 9px; text-decoration: none; color: var(--q-ink); }
+body.sky.cs-igcse .ide-folder { grid-template-columns: 26px minmax(0, 1fr); padding: 8px 10px; font: 400 15px/1.3 var(--q-display); }
+body.sky.cs-igcse .ide-folder:hover, body.sky.cs-igcse .ide-file:hover { background: rgba(255, 255, 255, .8); }
+body.sky.cs-igcse .ide-caret { display: none; }
+body.sky.cs-igcse .ide-folder .ide-fid { font: 500 14px/1.3 var(--q-display); font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--tc, var(--accent)) 72%, #000); }
+body.sky.cs-igcse .ide-tree > li.open > .ide-folder { font-weight: 500; }
+body.sky.cs-igcse .ide-files { margin: 2px 0 8px 22px; padding: 0 0 0 8px; border-left: 2px solid color-mix(in srgb, var(--tc, var(--accent)) 28%, #fff); }
+body.sky.cs-igcse .ide-file { grid-template-columns: 30px minmax(0, 1fr) auto; padding: 7px 10px; font: 400 14.5px/1.3 var(--q-display); color: var(--q-ink-2); }
+body.sky.cs-igcse .ide-file .ide-fid { font: 500 13.5px/1.3 var(--q-display); font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--tc, var(--accent)) 72%, #000); }
+body.sky.cs-igcse .ide-file small { font: 400 12px/1 var(--q-display); font-variant-numeric: tabular-nums; color: var(--q-ink-3); }
+body.sky.cs-igcse .ide-file.on { background: #fff; color: var(--q-ink); font-weight: 500; box-shadow: inset 3px 0 0 var(--tc, var(--accent)), var(--shadow-sm); }
+body.sky.cs-igcse .ide-fname { min-width: 0; overflow-wrap: anywhere; }
+
+/* Learn / Practice / Written / Flashcards: one capsule above the sheet */
+body.sky.cs-igcse .ide-tabs { align-self: flex-start; display: flex; gap: 2px; max-width: 100%; margin: 0 0 14px; padding: 4px; border-radius: 14px; background: var(--glass); border: 1px solid var(--edge); box-shadow: var(--shadow-sm);
+  overflow-x: auto; scrollbar-width: none; }
+body.sky.cs-igcse .ide-tabs::-webkit-scrollbar { display: none; }
+body.sky.cs-igcse .ide-tabs a { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border-radius: 10px;
+  color: var(--q-ink-2); font: 500 15px/1 var(--q-display); text-decoration: none; white-space: nowrap; }
+body.sky.cs-igcse .ide-tabs a:hover { background: var(--tint); color: var(--q-ink); }
+body.sky.cs-igcse .ide-tabs a.on { background: var(--accent); color: #fff; box-shadow: 0 6px 14px -8px var(--accent); }
+body.sky.cs-igcse .ide-count { font: 400 12.5px/1 var(--q-display); font-variant-numeric: tabular-nums; color: var(--q-ink-3); }
+body.sky.cs-igcse .ide-tabs a.on .ide-count { color: rgba(255, 255, 255, .8); }
+body.sky.cs-igcse .ide-ico { display: none; }
+
+/* the sheet */
+body.sky.cs-igcse .ide-doc { flex: 1; min-width: 0; padding: clamp(20px, 2.8vw, 40px) clamp(16px, 3.4vw, 50px) clamp(26px, 3vw, 42px);
+  background: var(--sheet); border: 1px solid var(--edge); border-radius: 16px; box-shadow: var(--q-shadow); }
+body.sky.cs-igcse .ide .learn { display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px; }
+body.sky.cs-igcse .ide .learn > .toc { display: none; }
+@media (min-width: 1400px) {
+  body.sky.cs-igcse .ide .learn.has-toc { grid-template-columns: minmax(0, 1fr) 216px; }
+  body.sky.cs-igcse .ide .learn.has-toc > .toc { display: block; position: sticky; top: 84px; padding: 0 0 0 18px; border: 0; border-left: 1px solid var(--q-line); border-radius: 0; background: none; box-shadow: none; }
+}
+body.sky.cs-igcse .ide .toc p { margin: 2px 0 8px 10px; font-size: 0; }
+body.sky.cs-igcse .ide .toc p::before { content: "In this lesson"; font: 500 11.5px/1.2 var(--q-display); letter-spacing: .14em; text-transform: uppercase; color: var(--q-ink-3); }
+body.sky.cs-igcse .ide .toc button { font-size: 14px; border-radius: 8px; }
+body.sky.cs-igcse .ide .toc button.on { background: var(--tint); box-shadow: inset 3px 0 0 var(--k); }
+
+body.sky.cs-igcse .ide-doc .notes { max-width: 860px; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
+body.sky.cs-igcse .ide-doc .notes > h2 { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin: 0 0 12px; font: 300 clamp(30px, 3.3vw, 44px)/1.08 var(--q-display); letter-spacing: -.015em; }
+body.sky.cs-igcse .ide-doc .notes > h2 span { padding: 5px 12px; border-radius: 999px; background: var(--tint); color: var(--accent-2); font: 500 14px/1.2 var(--q-display); letter-spacing: .02em; }
+body.sky.cs-igcse .doc-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 0 0 16px; }
+body.sky.cs-igcse .doc-tags span { font: 400 14px/1.4 var(--q-display); color: var(--q-ink-2); }
+body.sky.cs-igcse .doc-tags .tag-film { font-weight: 500; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+body.sky.cs-igcse .doc-tags .tag-film::before { content: "▶ "; font-size: 10px; }
+body.sky.cs-igcse .ide-doc .lesson-bar { height: 6px; margin: 0 0 24px; border-radius: 99px; background: rgba(5, 42, 34, .1); overflow: hidden; }
+body.sky.cs-igcse .ide-doc .lesson-bar span { border-radius: 99px; background: var(--k); }
+
+
+/* objectives: a checklist panel with a mono header */
+body.sky.cs-igcse .ide-doc .notes .objectives { padding: 18px 20px 14px; border: 0; border-radius: 14px; background: color-mix(in srgb, var(--k) 8%, #fff); }
+body.sky.cs-igcse .ide-doc .notes .objectives h3 { font: 500 11.5px/1.4 var(--q-display); letter-spacing: .14em; color: color-mix(in srgb, var(--k) 70%, #000); }
+body.sky.cs-igcse .ide-doc .notes .objectives label:hover { background: #fff; }
+
+/* sections: a numbered heading over each */
+body.sky.cs-igcse .ide-doc .notes .note { margin: 22px 0 0; padding: 24px 0 2px; border-top: 1px solid var(--ide-line); }
+body.sky.cs-igcse .ide-doc .notes .note h3 { display: flex; gap: 12px; align-items: baseline; }
+body.sky.cs-igcse .ide-doc .notes .note-num { flex: none; font: 300 1.15em/1 var(--q-display); font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--k) 78%, #000); }
+
+/* lesson text blocks: definition, key idea, labelled list, steps, sub-heading (built by prose() in app.js) */
+body.sky.cs-igcse .ide-doc .notes .note p.n-def { margin: 6px 0 16px; padding: 14px 18px; border-left: 3px solid var(--k); border-radius: 4px 12px 12px 4px; background: color-mix(in srgb, var(--k) 8%, #fff); font-size: 1.06em; }
+body.sky.cs-igcse .ide-doc .notes .note p.n-key { margin: 14px 0; padding: 12px 16px; border: 1px solid var(--ide-line); border-radius: 10px; background: #fff; box-shadow: 0 8px 20px -18px rgba(5, 42, 34, .5); }
+body.sky.cs-igcse .ide-doc .notes .note p.n-key .lbl { display: block; margin: 0 0 4px; font: 500 11.5px/1.3 var(--q-display); letter-spacing: .14em; text-transform: uppercase; color: color-mix(in srgb, var(--k) 70%, #000); }
+body.sky.cs-igcse .ide-doc .notes .note h4.n-sub { display: flex; align-items: center; gap: 10px; margin: 22px 0 8px; font: 500 17px/1.3 var(--q-display); color: var(--q-ink); }
+body.sky.cs-igcse .ide-doc .notes .note h4.n-sub::after { content: ""; flex: 1; height: 1px; background: var(--ide-line); }
+body.sky.cs-igcse .ide-doc .notes .note ul.n-labels { padding: 0; margin: 12px 0; list-style: none; border: 1px solid var(--ide-line); border-radius: 10px; overflow: hidden; background: #fff; }
+body.sky.cs-igcse .ide-doc .notes .note ul.n-labels li { display: grid; grid-template-columns: minmax(120px, 30%) 1fr; gap: 14px; margin: 0; padding: 10px 16px; border-top: 1px solid var(--ide-line); }
+body.sky.cs-igcse .ide-doc .notes .note ul.n-labels li::before { content: none; display: none; }
+body.sky.cs-igcse .ide-doc .notes .note ul.n-labels li:first-child { border-top: 0; }
+body.sky.cs-igcse .ide-doc .notes .note ul.n-labels li:nth-child(even) { background: #fafcfb; }
+body.sky.cs-igcse .ide-doc .notes .note ul.n-labels b { font: 500 15.5px/1.5 var(--q-display); color: color-mix(in srgb, var(--k) 62%, #000); }
+body.sky.cs-igcse .ide-doc .notes .note ol.n-steps { counter-reset: st; margin: 14px 0; padding: 0; list-style: none; }
+body.sky.cs-igcse .ide-doc .notes .note ol.n-steps li { counter-increment: st; position: relative; margin: 0; padding: 2px 0 14px 46px; }
+body.sky.cs-igcse .ide-doc .notes .note ol.n-steps li::before { content: counter(st); position: absolute; left: 0; top: 0; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--k) 14%, #fff); color: color-mix(in srgb, var(--k) 70%, #000); font: 500 14px/1 var(--q-display); }
+body.sky.cs-igcse .ide-doc .notes .note ol.n-steps li:not(:last-child)::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 2px; width: 2px; background: color-mix(in srgb, var(--k) 20%, #fff); }
+@media (max-width: 640px) {
+  body.sky.cs-igcse .ide-doc .notes .note ul.n-labels li { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* code: an editor pane with line numbers and light syntax colours */
+body.sky.cs-igcse .code { margin: 16px 0; border-radius: 10px; background: var(--ide-bar); border: 1px solid #000; box-shadow: 0 14px 30px -22px rgba(0, 0, 0, .55); }
+body.sky.cs-igcse .code figcaption { padding: 0 14px; min-height: 34px; background: var(--ide-bar-2); color: rgba(225, 245, 238, .78); font: 500 11.5px/1 var(--q-mono); text-transform: none; letter-spacing: 0; border-bottom: 1px solid rgba(0, 0, 0, .4); }
+body.sky.cs-igcse .code figcaption::before { width: 7px; height: 7px; background: #ff6b5f; box-shadow: 11px 0 0 #ffc54a, 22px 0 0 #43c463; margin-right: 24px; }
+body.sky.cs-igcse .code-lang { padding: 9px 12px; margin: 0 0 -1px; background: var(--ide-bar); border-top: 2px solid var(--c-mint, #7ef3c5); color: #fff; }
+body.sky.cs-igcse .code pre { padding: 12px 16px 14px 0; color: #e3f4ee; font: 14px/1.65 var(--q-mono); }
+body.sky.cs-igcse .code code { counter-reset: ln; display: block; min-width: max-content; }
+body.sky.cs-igcse .code .cl { display: block; min-height: 1.65em; padding-left: 52px; position: relative; white-space: pre; }
+body.sky.cs-igcse .code .cl::before { counter-increment: ln; content: counter(ln); position: absolute; left: 0; width: 36px; text-align: right; color: rgba(225, 245, 238, .28); user-select: none; -webkit-user-select: none; }
+body.sky.cs-igcse .code .tk-k { color: #7ef3c5; font-weight: 600; }
+body.sky.cs-igcse .code .tk-s { color: #ffd27a; }
+body.sky.cs-igcse .code .tk-n { color: #67e8f9; }
+body.sky.cs-igcse .code .tk-c { color: #7d9e95; font-style: italic; }
+
+/* key terms in a lesson: a two-column glossary */
+body.sky.cs-igcse .ide-doc .notes .terms { padding: 0; margin: 28px 0 0; background: #fff; border: 1px solid var(--ide-line); border-radius: 14px; overflow: hidden; }
+body.sky.cs-igcse .ide-doc .notes .terms h3 { margin: 0; padding: 11px 16px; background: var(--ide-side); border-bottom: 1px solid var(--ide-line); font: 500 11.5px/1.4 var(--q-display); letter-spacing: .14em; color: color-mix(in srgb, var(--k) 70%, #000); }
+body.sky.cs-igcse .ide-doc .notes .terms h3 .terms-all { letter-spacing: 0; text-transform: none; font: 500 13.5px/1.2 var(--q-display); }
+body.sky.cs-igcse .ide-doc .notes .terms dl { display: block; }
+body.sky.cs-igcse .ide-doc .notes .terms dl > div, body.sky.cs-igcse .tab-body[class*="t-"] .notes .terms dl > div {
+  display: grid; grid-template-columns: minmax(150px, 30%) minmax(0, 1fr); gap: 18px; padding: 11px 16px; margin: 0; background: none; border: 0; border-radius: 0; border-top: 1px solid var(--ide-line); }
+body.sky.cs-igcse .ide-doc .notes .terms dl > div:first-child { border-top: 0; }
+body.sky.cs-igcse .ide-doc .notes .terms dl > div:nth-child(even) { background: #fafcfb; }
+body.sky.cs-igcse .ide-doc .notes .terms dt { margin: 0; font: 600 15px/1.45 var(--q-display); color: var(--q-ink); }
+body.sky.cs-igcse .ide-doc .notes .terms dd { margin: 0; font: 15px/1.55 var(--q-body); color: var(--q-ink-2); }
+
+/* worked examples, callouts, try-it */
+body.sky.cs-igcse .ide-doc .notes .worked { border: 1px solid var(--ide-line); border-left: 3px solid var(--k); border-radius: 4px 14px 14px 4px; background: color-mix(in srgb, var(--k) 4%, #fff); }
+body.sky.cs-igcse .ide-doc .callout { border-radius: 14px; box-shadow: none; border: 1px solid var(--ide-line); }
+body.sky.cs-igcse .ide-doc .try-card { border-radius: 14px; box-shadow: none; border: 1px solid var(--ide-line); }
+body.sky.cs-igcse .ide-doc .picture { border-radius: 14px; box-shadow: none; }
+
+/* practice, written, flashcards inside the document */
+body.sky.cs-igcse .ide-doc .chips { margin: 0 0 18px; }
+body.sky.cs-igcse .ide-doc .card.quiz, body.sky.cs-igcse .ide-doc .card.written, body.sky.cs-igcse .ide-doc .done-card { border: 1px solid var(--ide-line); border-radius: 14px; box-shadow: none; }
+body.sky.cs-igcse .ide-doc .option { border-radius: 10px; }
+body.sky.cs-igcse .ide-doc .option .letter { border-radius: 6px; font-family: var(--q-mono); }
+body.sky.cs-igcse .flash-face { border: 1px solid var(--ide-line); border-radius: 14px; }
+/* the front of a card is a dark editor screen (the light skin had turned it white with white text) */
+body.sky.cs-igcse .flash .front { background: var(--c-editor-bg); border-color: #000; color: #fff; }
+body.sky.cs-igcse .flash .front small { color: var(--c-mint, #7ef3c5); }
+body.sky.cs-igcse .flash .front strong { color: #fff; font-family: var(--q-display); font-weight: 400; }
+body.sky.cs-igcse .flash .front em { color: rgba(225, 245, 238, .62); }
+body.sky.cs-igcse .ide-doc > .intro { margin-top: 0; }
+
+/* where you are and how far: a quiet strip under the sheet */
+body.sky.cs-igcse .ide-status { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin: 12px 0 0; padding: 10px 18px; border-radius: 12px; background: var(--glass-2); border: 1px solid var(--edge);
+  color: var(--q-ink-2); font: 400 13.5px/1.3 var(--q-display); font-variant-numeric: tabular-nums; }
+body.sky.cs-igcse .ide-status span { white-space: nowrap; }
+body.sky.cs-igcse .ide-status .st-strong { font-weight: 500; color: var(--q-ink); }
+body.sky.cs-igcse .ide-status .st-right { margin-left: auto; }
+body.sky.cs-igcse .ide-status b { font-weight: 500; color: var(--q-ink); }
+
+/* previous / next topic */
+body.sky.cs-igcse .cs-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; padding: 0; border: 0; }
+body.sky.cs-igcse .cs-pager-card { display: grid; gap: 6px; padding: 14px 18px; border: 1px solid var(--edge); border-radius: 14px; background: var(--glass); box-shadow: var(--shadow-sm); color: var(--q-ink); text-decoration: none; }
+body.sky.cs-igcse .cs-pager-card:hover { background: #fff; border-color: var(--accent); }
+body.sky.cs-igcse .cs-pager-card.next { text-align: right; }
+body.sky.cs-igcse .cs-pager-card small { font: 500 11.5px/1.2 var(--q-display); letter-spacing: .1em; text-transform: uppercase; color: var(--q-ink-3); }
+body.sky.cs-igcse .cs-pager-card strong { font: 500 17px/1.3 var(--q-display); }
+body.sky.cs-igcse .cs-pager-card strong span { margin-right: 8px; font: 500 15px/1 var(--q-display); color: var(--accent); }
+
+/* ---------- tablet and phone ---------- */
+@media (max-width: 980px) {
+  body.sky.cs-igcse .ide { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  /* the panel becomes one row of this topic's lessons */
+  body.sky.cs-igcse .ide-side { padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
+  body.sky.cs-igcse .ide-group, body.sky.cs-igcse .ide-tree > li:not(.open) { display: none; }
+  body.sky.cs-igcse .ide-tree > li.open > .ide-folder { display: none; }
+  body.sky.cs-igcse .ide-files { display: flex; gap: 6px; margin: 0; padding: 2px; border: 0; overflow-x: auto; scrollbar-width: none; }
+  body.sky.cs-igcse .ide-files::-webkit-scrollbar { display: none; }
+  body.sky.cs-igcse .ide-files > li { flex: none; }
+  body.sky.cs-igcse .ide-file { grid-template-columns: auto auto auto; padding: 8px 13px; border-radius: 999px; border: 1px solid var(--edge); background: var(--glass); max-width: 260px; }
+  body.sky.cs-igcse .ide-fname { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  body.sky.cs-igcse .ide-file.on { background: #fff; box-shadow: inset 0 -2px 0 var(--tc, var(--accent)), var(--shadow-sm); }
+}
+@media (max-width: 640px) {
+  body.sky.cs-igcse .topbar.cs-bar { position: static; }
+  body.sky.cs-igcse .ide-tabs a { height: 36px; padding: 0 12px; font-size: 14px; }
+  body.sky.cs-igcse .ide-doc { padding: 20px 16px 26px; border-radius: 14px; }
+  body.sky.cs-igcse .ide-doc .notes { padding: 0; }
+  body.sky.cs-igcse .ide-doc .notes > h2 { font-size: 29px; }
+  body.sky.cs-igcse .ide-doc .notes .terms dl > div, body.sky.cs-igcse .tab-body[class*="t-"] .notes .terms dl > div { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  body.sky.cs-igcse .code .cl { padding-left: 40px; }
+  body.sky.cs-igcse .code .cl::before { width: 26px; }
+  body.sky.cs-igcse .code pre { font-size: 13px; }
+  body.sky.cs-igcse .ide-status .st-right { margin-left: 0; }
+  body.sky.cs-igcse .cs-pager { grid-template-columns: minmax(0, 1fr); }
+  body.sky.cs-igcse .cs-pager-card.next { text-align: left; }
+}
+
+/* ---------- Key terms page: a two-column glossary (term | definition) ---------- */
+body.sky.cs-igcse .kt-tools { gap: 10px; padding: 10px; border-radius: 16px; background: var(--glass); border: 1px solid var(--edge); box-shadow: var(--q-shadow); }
+body.sky.cs-igcse .kt-views { padding: 4px; border-radius: 12px; background: color-mix(in srgb, var(--q-ink) 6%, transparent); }
+body.sky.cs-igcse .kt-views a { padding: 9px 14px; border-radius: 9px; color: var(--q-ink-2); font: 500 14px/1 var(--q-display); letter-spacing: 0; text-transform: none; }
+body.sky.cs-igcse .kt-views a.on { background: var(--accent); color: #fff; box-shadow: 0 6px 14px -8px var(--accent); }
+body.sky.cs-igcse .kt-search { border-radius: 999px; border: 1px solid var(--q-line); background: #fff; padding: 0 14px; }
+body.sky.cs-igcse .kt-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+body.sky.cs-igcse .kt-search span { color: var(--q-ink-3); }
+body.sky.cs-igcse .kt-search input { font: 400 15px var(--q-display); color: var(--q-ink); }
+body.sky.cs-igcse .kt-search kbd { font-family: var(--q-display); }
+body.sky.cs-igcse .kt-filter select { border-radius: 999px; border: 1px solid var(--q-line); background-color: #fff; font: 400 14.5px var(--q-display); color: var(--q-ink); padding: 0 14px; }
+body.sky.cs-igcse .kt-test { border-radius: 999px; border: 1px solid transparent; background: var(--amber); color: #2a1c00; font: 500 14.5px/1 var(--q-display); padding: 0 18px; }
+body.sky.cs-igcse .kt-test.on { background: var(--q-ink); color: #fff; }
+body.sky.cs-igcse .kt-status { margin: 16px 4px 0; font: 400 14px/1.5 var(--q-display); color: var(--q-ink-2); }
+body.sky.cs-igcse .kt-status span { color: var(--q-ink); font-weight: 500; }
+body.sky.cs-igcse .kt-h { align-items: baseline; gap: 4px 12px; font: 400 24px/1.25 var(--q-display); color: var(--q-ink); }
+body.sky.cs-igcse .kt-cm { font: 500 12px/1.4 var(--q-display); letter-spacing: .14em; text-transform: uppercase; color: color-mix(in srgb, var(--tc, var(--accent)) 62%, #000); }
+body.sky.cs-igcse .kt-count { font: 400 14px/1.4 var(--q-display); color: var(--q-ink-3); }
+body.sky.cs-igcse .kt-letter { font: 300 36px/1 var(--q-display); }
+body.sky.cs-igcse .kt-pill { font-family: var(--q-display); }
+body.sky.cs-igcse .kt-card::before { background: var(--tc, var(--accent)); }
+body.sky.cs-igcse .kt-card::after { content: none; }
+body.sky.cs-igcse .kt-card:hover { border-color: var(--accent); }
+body.sky.cs-igcse .kt-card header { font: 500 13px/1 var(--q-display); }
+body.sky.cs-igcse .kt-src { background: var(--tint); color: var(--accent-2); }
+body.sky.cs-igcse .kt-src:hover { background: var(--accent); color: #fff; }
+body.sky.cs-igcse .kt-grid { grid-template-columns: minmax(0, 1fr); gap: 10px 16px; }
+@media (min-width: 1000px) { body.sky.cs-igcse .kt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+body.sky.cs-igcse .kt-card { display: grid; grid-template-columns: minmax(130px, 36%) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 18px; align-content: start;
+  padding: 12px 16px 12px 18px; border-radius: 10px; border: 1px solid var(--ide-line); box-shadow: none; }
+body.sky.cs-igcse .kt-card header { grid-column: 1; grid-row: 1; justify-content: flex-start; gap: 8px; margin: 0 0 6px; }
+body.sky.cs-igcse .kt-card .kt-term { grid-column: 1; grid-row: 2; margin: 0; font: 600 15.5px/1.35 var(--q-display); color: var(--q-ink); }
+body.sky.cs-igcse .kt-card .kt-def { grid-column: 2; grid-row: 1 / span 3; align-self: center; font-size: 15px; line-height: 1.55; color: var(--q-ink-2); }
+body.sky.cs-igcse .kt-body.testing .kt-card .kt-peek { grid-column: 1; grid-row: 3; align-self: start; }
+@media (max-width: 560px) {
+  body.sky.cs-igcse .kt-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  body.sky.cs-igcse .kt-card header, body.sky.cs-igcse .kt-card .kt-term, body.sky.cs-igcse .kt-card .kt-def, body.sky.cs-igcse .kt-body.testing .kt-card .kt-peek { grid-column: 1; grid-row: auto; }
+  body.sky.cs-igcse .kt-card .kt-def { margin-top: 4px; }
+}
+
+/* overview: the sideways list of places scrolls without showing a scrollbar */
+body.sky.cs-igcse .lp-pills { scrollbar-width: none; }
+body.sky.cs-igcse .lp-pills::-webkit-scrollbar { display: none; }
+
+/* class activity (student page): keep the floating Game and GIS Points buttons off the score card students screenshot */
+body.sky.cs-igcse.ac-focus > div:not(#freshly-root)[style*="position: fixed"], body.sky.cs-igcse.ac-focus > div:not(#freshly-root)[style*="position:fixed"], body.sky.cs-igcse.ac-focus .gisp-floating { display: none !important; }
+
+/* lesson figures (figures.js): a figure sits under the note it explains */
+body.sky.cs-igcse .ide-doc .notes .note .picture.fig { margin: 18px 0 6px; }
+body.sky.cs-igcse .ide-doc .picture.fig .dg { padding: clamp(10px, 1.6vw, 18px); max-height: none; background: #fff; }
+body.sky.cs-igcse .ide-doc .picture.fig figcaption { padding: 10px 16px; font-size: 16px; background: var(--ide-side); }
+body.sky.cs-igcse .ide-doc .picture.fig figcaption span { border-radius: 999px; background: var(--accent); color: #fff; font: 500 11px/1.6 var(--q-display); letter-spacing: .1em; text-transform: uppercase; }
+body.sky.cs-igcse .ide-doc .picture.fig > p { padding: 10px 16px 12px; font-size: 15px; }
+
+/* ---------- one colour family: teal for Paper 1, blue for Paper 2 (Quilio gives each stage one hue the same way) ---------- */
+body.sky.cs-igcse { --p1: #0c9a8a; --p1-soft: #dcf5f1; --p2: #2a78d6; --p2-soft: #e2eefb; }
+body.sky.cs-igcse :is(.t-1, .t-2, .t-3, .t-4, .t-5, .t-6) { --tc: var(--p1); --tc-soft: var(--p1-soft); }
+body.sky.cs-igcse :is(.t-7, .t-8, .t-9, .t-10) { --tc: var(--p2); --tc-soft: var(--p2-soft); }
+body.sky.cs-igcse .tb-dot.p1, body.sky.cs-igcse .cs-bar .tb-dot.p1, body.sky.cs-igcse .dot.p1 { background: var(--p1); }
+body.sky.cs-igcse .tb-dot.p2, body.sky.cs-igcse .cs-bar .tb-dot.p2, body.sky.cs-igcse .dot.p2 { background: var(--p2); }
+body.sky.cs-igcse .dot.sim { background: var(--accent); }
+body.sky.cs-igcse .dot.desk { background: var(--amber); }
+body.sky.cs-igcse .ring strong { font-family: var(--q-display); font-weight: 500; letter-spacing: 0; }
+
+/* ---------- overview: the words sit straight on the sky, as on Quilio's first page ---------- */
+body.sky.cs-igcse .main-home { padding-top: clamp(18px, 2.6vw, 34px); }
+body.sky.cs-igcse .main-home > * { max-width: 1360px; }
+body.sky.cs-igcse .lp-hero { padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; overflow: visible; }
+body.sky.cs-igcse .lp-hero .eyebrow { margin: 0 0 10px; font: 500 12px/1.4 var(--q-display); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
+body.sky.cs-igcse .lp-hero h1 { margin: 0 0 14px; font: 300 clamp(36px, 4.6vw, 60px)/1.05 var(--q-display); letter-spacing: -.018em; }
+body.sky.cs-igcse .lp-hero h1 em { font-weight: 300; color: inherit; -webkit-text-fill-color: currentColor; }
+body.sky.cs-igcse .lp-copy > p.lead { max-width: 34em; }
+body.sky.cs-igcse .lp-levels a { background: #fff; }
+body.sky.cs-igcse .lp-scene { box-shadow: var(--q-shadow-lg); }
+body.sky.cs-igcse .lp-foot { font-family: var(--q-display); font-weight: 500; }
+body.sky.cs-igcse .lp-foot a { color: var(--accent-2); }
+body.sky.cs-igcse .lp-def strong, body.sky.cs-igcse .lp-me li strong { font-family: var(--q-display); font-weight: 500; }
+
+/* the ten topics: Paper 1 in two rows of three, Paper 2 in one row of four; a card reads like Quilio's lecture cards */
+body.sky.cs-igcse .paper-head h2 { font: 300 clamp(28px, 3vw, 38px)/1.1 var(--q-display); letter-spacing: -.012em; }
+body.sky.cs-igcse .paper-head h2 span { font: italic 400 .62em/1.2 var(--q-body); color: var(--q-ink-2); margin-left: 6px; }
+body.sky.cs-igcse .topic-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+@media (min-width: 1100px) {
+  body.sky.cs-igcse .paper:first-of-type .topic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body.sky.cs-igcse .paper + .paper .topic-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+body.sky.cs-igcse .topic-card { background: #fff; border-top: 3px solid var(--tc); border-radius: 16px; }
+body.sky.cs-igcse .topic-card h3 { font: 400 21px/1.25 var(--q-display); color: var(--q-ink); }
+body.sky.cs-igcse .topic-card .chip { background: var(--tc-soft); color: color-mix(in srgb, var(--tc) 62%, #000); font: 500 13px/1.2 var(--q-display); }
+body.sky.cs-igcse .topic-card-foot strong { font: 500 14px/1 var(--q-display); font-variant-numeric: tabular-nums; color: var(--q-ink-2); }
+
+/* inside a topic, the active tab and the lesson chip take the paper's colour */
+body.sky.cs-igcse .ide .ide-tabs a.on { background: var(--tc, var(--accent)); box-shadow: 0 6px 14px -8px var(--tc, var(--accent)); }
+body.sky.cs-igcse .ide .ide-doc .notes > h2 span { background: var(--tc-soft, var(--tint)); color: color-mix(in srgb, var(--tc, var(--accent)) 62%, #000); }
+body.sky.cs-igcse .ide .doc-tags .tag-film { color: color-mix(in srgb, var(--tc, var(--accent)) 80%, #000); }
+body.sky.cs-igcse .topic-head .ring.small { background: conic-gradient(var(--tc, var(--accent)) calc(var(--p) * 1%), rgba(5, 42, 34, .12) 0); }
+
+/* ---------- Exam desk: the same page head and white cards as everywhere else ---------- */
+body.sky.cs-igcse .cs-practice .cs-hero { padding: 6px 0 0; margin: 0 0 22px; background: none; border: 0; border-radius: 0; box-shadow: none; color: var(--q-ink); }
+body.sky.cs-igcse .cs-practice .cs-hero > p:first-child { margin: 0 0 6px; font: 500 12px/1.4 var(--q-display); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
+body.sky.cs-igcse .cs-practice .cs-hero h1 { margin: 0 0 10px; font: 300 clamp(34px, 4.4vw, 56px)/1.05 var(--q-display); letter-spacing: -.015em; color: var(--q-ink); }
+body.sky.cs-igcse .cs-practice .cs-hero > p:last-child { margin: 0; max-width: 44em; font: 400 18px/1.5 var(--q-body); color: var(--q-ink-2); }
+body.sky.cs-igcse .cs-desk-settings, body.sky.cs-igcse .cs-practice .cs-card { background: var(--sheet); border: 1px solid var(--edge); border-radius: 16px; box-shadow: var(--q-shadow); }
+body.sky.cs-igcse .cs-desk-settings label { font-weight: 500; }
+body.sky.cs-igcse .cs-desk-settings select { border-radius: 10px; border-color: var(--q-line); }
+body.sky.cs-igcse .cs-practice .cs-tabs a { border-radius: 12px; border-color: var(--edge); background: var(--glass); color: var(--q-ink-2); font-weight: 500; box-shadow: var(--shadow-sm); }
+body.sky.cs-igcse .cs-practice .cs-tabs a:hover { background: #fff; color: var(--q-ink); border-color: var(--accent); }
+body.sky.cs-igcse .cs-practice .cs-tabs a[aria-current] { background: var(--accent); border-color: var(--accent); color: #fff; }
+body.sky.cs-igcse .cs-practice .cs-card h2 { font: 400 26px/1.2 var(--q-display); letter-spacing: -.01em; color: var(--q-ink); }
+body.sky.cs-igcse .cs-practice .cs-action { border-radius: 999px; border-color: transparent; background: var(--q-ink); color: #fff; font-weight: 500; }
+body.sky.cs-igcse .cs-practice .cs-action:hover:not(:disabled) { background: var(--accent-2); }
+body.sky.cs-igcse .cs-question-position { font: 400 14px/1.4 var(--q-display); font-variant-numeric: tabular-nums; color: var(--q-ink-2); }
+
+/* Cambridge pseudocode writes >=, <= and <> as two characters: never merge them into one glyph */
+body.sky.cs-igcse :is(pre, code, kbd, samp, .dg text, .dg tspan) { font-variant-ligatures: none; }
+
+/* Class activities index: the same page head as every other page */
+body.sky.cs-igcse .ac-index .ac-head .ac-title { font: 300 clamp(34px, 4.4vw, 56px)/1.05 var(--q-display); letter-spacing: -.02em; margin: 0 0 14px; }
+body.sky.cs-igcse .ac-index .ac-head .ac-lead { font: 400 18px/1.5 var(--q-body); max-width: 44em; }
+body.sky.cs-igcse .ac-head .ac-eyebrow { color: var(--q-ink-2); }
