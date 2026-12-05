@@ -1594,7 +1594,8 @@ WL.lecMeta = [{"id":"calculus","title":"Calculus: the derivative and the integra
   const HEADS = ['what you notice', 'the picture', 'why it has to be so', 'a rough number', 'what the picture leaves out'];
   const flpHTML = (id) => {
     const ch = WL.flp ? WL.flp.forTopic(id) : [];
-    return ch.length ? `<p class="fyn-flp">Read Feynman on this, free at Caltech: ${ch.slice(0, 3).map((c) => `<a href="${esc(c.url)}" target="_blank" rel="noopener">Vol. ${c.v}, ch. ${c.n}, ${esc(c.t)}</a>`).join('; ')}.</p>` : '';
+    const own = 'These Feynman notes are written for this site in his manner, not quoted from him.';
+    return `<p class="fyn-flp">${own}${ch.length ? ` Read Feynman himself on this, free at Caltech: ${ch.slice(0, 3).map((c) => `<a href="${esc(c.url)}" target="_blank" rel="noopener">Vol. ${c.v}, ch. ${c.n}, ${esc(c.t)}</a>`).join('; ')}.` : ''}</p>`;
   };
   const aside = (d, i, extra) => `<aside class="fyn fyn-${KEYS[i]}" aria-label="Feynman: ${HEADS[i]}"><p class="fyn-k">Feynman: ${HEADS[i]}</p><p class="fyn-t">${pr(d[i])}</p>${extra || ''}</aside>`;
 
