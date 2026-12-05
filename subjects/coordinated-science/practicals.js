@@ -250,7 +250,7 @@ export const PRACTICALS = [
    ]},
 
   {id: 'diffusion-agar', strand: 'bio', sub: 'B3.1', title: 'Diffusion and surface area (Supplement)',
-   aim: '(Supplement) Investigate how the surface area to volume ratio of a block affects the time for a substance to diffuse into it.',
+   aim: 'Investigate how the surface area to volume ratio of a block affects the time for a substance to diffuse into it.',
    apparatus: ['Block of agar made with dilute sodium hydroxide and phenolphthalein (pink)', 'Scalpel, ruler, white tile', 'Dilute hydrochloric acid, beakers', 'Forceps, stop-clock'],
    method: [
      'Cut the pink agar into cubes with sides of 1 cm, 2 cm and 3 cm, measuring carefully on a white tile.',
