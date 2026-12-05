@@ -494,6 +494,31 @@ async function computerScience(ROOT, R) {
   return P.done();
 }
 
+/* ---------- Coordinated Science (IGCSE 0654) ---------- */
+async function coordinatedScience(ROOT, R) {
+  const C = 'subjects/coordinated-science/index.html', P = collector(ROOT, 'Coordinated Science', { site: 'IGCSE Coordinated Science' });
+  const { BIO } = await R.imp('subjects/coordinated-science/content-bio.js'), { CHEM } = await R.imp('subjects/coordinated-science/content-chem.js'), { PHYS } = await R.imp('subjects/coordinated-science/content-phys.js');
+  const T = [...BIO, ...CHEM, ...PHYS];
+  // app.js parse(): #/topic/<id>/<learn|practice|written|cards>/<subtopic id>
+  const u = (t, tab, sub) => C + '#/topic/' + [t.id, tab, sub].filter(Boolean).map(encodeURIComponent).join('/');
+  for (const t of T) for (const s of t.subtopics) for (const [k, d] of s.keyTerms || []) P.add('def', k, d, u(t, 'learn', s.id));
+  for (const t of T) {
+    P.add('point', `${t.id} ${t.title}`, `${t.title}: ${sentence(t.subtitle)} ${t.summary}`, u(t));
+    for (const s of t.subtopics) {
+      const us = u(t, 'learn', s.id);
+      if ((s.objectives || []).length) P.add('point', `${s.id} ${s.title}: what you need to know (Core)`, joinS(s.objectives), us);
+      if ((s.supplement || []).length) P.add('point', `${s.id} ${s.title}: Supplement (Extended only)`, joinS(s.supplement), us);
+      for (const n of s.notes || []) P.add('note', `${s.id} ${s.title}: ${n.h}`, texts(n.body).join(' '), us);
+      if ((s.examTips || []).length) P.add('point', `${s.id} ${s.title}: exam tips`, joinS(s.examTips), us);
+      if ((s.mistakes || []).length) P.add('point', `${s.id} ${s.title}: common mistakes`, joinS(s.mistakes), us);
+      for (const w of s.worked || []) P.add('qa', w.q, `${s.title}. Working: ${joinS(w.steps)}${w.answer ? ' Answer: ' + sentence(texts(w.answer).join(' ')) : ''}`, us);
+    }
+  }
+  for (const t of T) for (const w of t.written || []) P.add('ms', `${w.q} [${w.marks}]`, `${t.title}. Mark scheme (any ${w.marks}): ${list(w.markScheme).join('; ')}.`, u(t, 'written'));
+  for (const t of T) for (const q of t.questions || []) P.add('q', q.q, `${t.title}. Answer: ${sentence(q.options[q.correct])} ${q.why || ''}`, u(t, 'practice', q.sub));
+  return P.done();
+}
+
 /* ---------- Python (PyQuest) ---------- */
 async function python(ROOT, R) {
   const Y = 'subjects/pyquest/index.html', P = collector(ROOT, 'Python', { site: 'PyQuest', opts: { dollar: true } });
@@ -619,6 +644,7 @@ export async function buildSources(ROOT, opts = {}) {
     ['sat', 'SAT', () => sat(ROOT, R)],
     ['since-1958', 'Since 1958: Beyond', () => beyond(ROOT, R)],
     ['computer-science', 'Computer Science', () => computerScience(ROOT, R)],
+    ['coordinated-science', 'Coordinated Science', () => coordinatedScience(ROOT, R)],
     ['python', 'Python', () => python(ROOT, R)],
     ['mathematics', 'Mathematics', () => mathematics(ROOT, R)],
     ['history', 'History', () => history(ROOT, R)],

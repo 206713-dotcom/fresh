@@ -17,6 +17,7 @@
     ["biology", "Biology", "biology.html", "Complete a revision lesson"],
     ["chemistry", "Chemistry", "chemistry.html", "Mark a lecture done"],
     ["physics", "Physics", "physics.html", "Mark a topic understood"],
+    ["coordinated-science", "Coordinated Science", "coordinated-science/", "Answer a Coordinated Science question", "IGCSE Coordinated Science"],
     ["computer-science", "Computer Science", "igcse-cs/", "Answer an IGCSE Computer Science question", "PyQuest", "IGCSE Computer Science"],
     ["design-and-technology", "Design & Technology", "design-and-technology/", "Answer a question or finish a lesson in Blueprint", "RM Revise", "Design and Technology", "Blueprint"],
     ["geography", "Geography", "geography.html", "Complete a quick practice"],
