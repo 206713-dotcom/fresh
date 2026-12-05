@@ -97,7 +97,7 @@ export const PROBLEMS_COMB_GEOM = [
     contest: 'amc', track: 'AMC 8', topic: 'geometry', topicId: 'ge-3d',
     level: 'Intermediate', format: 'choice',
     title: 'Holes in a cube',
-    prompt: 'A 3 × 3 × 3 cube is built from 27 unit cubes. The unit cube in the centre of each of the six faces is removed; the unit cube at the very centre of the large cube stays in place. What is the surface area of the solid that remains?',
+    prompt: 'A 3 × 3 × 3 cube is built from 27 unit cubes. The unit cube in the centre of each of the six faces is removed; the unit cube at the very centre of the large cube stays where it is (imagine it held in place). What is the total surface area of all the cubes that remain, counting every exposed face?',
     choices: ['48', '54', '72', '78', '84'],
     answer: 3,
     hints: ['Start from the surface area of the full cube, 54.', 'When one face-centre cube is removed, how many unit squares of surface disappear and how many new ones appear?'],
@@ -154,7 +154,7 @@ export const PROBLEMS_COMB_GEOM = [
       'Up to 600 there are 150 multiples of 4, 120 of 5 and 100 of 6.',
       'Pairs use lowest common multiples: lcm(4, 5) = 20 gives 30, lcm(4, 6) = 12 gives 50 and lcm(5, 6) = 30 gives 20. All three: lcm(4, 5, 6) = 60 gives 10.',
       'By inclusion–exclusion, 150 + 120 + 100 − 30 − 50 − 20 + 10 = 280 integers are divisible by at least one of them, so 600 − 280 = 320 are divisible by none.',
-      'Using 24 instead of 12 gives 300, and using 120 instead of 60 gives 325.'
+      'Using 24 instead of 12 and 120 instead of 60 (multiplying instead of taking lowest common multiples) gives 300, and using 120 instead of 60 alone gives 325.'
     ]
   },
   {
@@ -343,7 +343,7 @@ export const PROBLEMS_COMB_GEOM = [
       'The centres are 1 + 2 = 3, 1 + 3 = 4 and 2 + 3 = 5 apart, a right-angled triangle. Put the radius-1 centre at (0, 0), the radius-2 centre at (3, 0) and the radius-3 centre at (0, 4).',
       'If the small circle has centre (x, y) and radius ρ, then x² + y² = (1 + ρ)², (x − 3)² + y² = (2 + ρ)² and x² + (y − 4)² = (3 + ρ)². Subtracting the first equation from the others gives x = 1 − ρ/3 and y = 1 − ρ/2.',
       'Substituting into the first equation and clearing fractions gives 23ρ² + 132ρ − 36 = 0, that is (23ρ − 6)(ρ + 6) = 0. So ρ = 6/23.',
-      'The other root, 6, is the radius of the large circle that surrounds and touches all three.'
+      'The other root, −6, corresponds to the circle of radius 6 that surrounds and touches all three.'
     ]
   },
 
