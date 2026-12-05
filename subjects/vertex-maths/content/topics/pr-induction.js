@@ -608,7 +608,7 @@ export default {
             do: [{draw: [{vector: [[8, 0.25], [11, 0.25]], color: 'yellow'}, {vector: [[9, 0.9], [12, 0.9]], color: 'yellow'}, {vector: [[10, 1.55], [13, 1.55]], color: 'yellow'}]},
               {draw: [{point: [11, 0], color: 'blue'}, {point: [12, 0], color: 'blue'}, {point: [13, 0], color: 'blue'}]}]},
           {say: 'And again, from those to the next three. The step uses a case three back, not just the one before, so this is strong induction.',
-            do: [{draw: [{vector: [[11, 0.25], [14, 0.25]], color: 'yellow'}, {vector: [[12, 0.9], [15, 0.9]], color: 'yellow'}, {vector: [[13, 1.55], [16, 1.55]], color: 'yellow'}]},
+            do: [{draw: [{vector: [[11, 0.25], [14, 0.25]], color: 'yellow'}, {vector: [[12, 0.9], [15, 0.9]], color: 'yellow'}, {vector: [[13, 1.55], [16, 1.55]], color: 'yellow'}, {vector: [[14, 2.2], [17, 2.2]], color: 'yellow'}]},
               {draw: [{point: [14, 0], color: 'blue'}, {point: [15, 0], color: 'blue'}, {point: [16, 0], color: 'blue'}, {point: [17, 0], color: 'blue'}]},
               {math: 'n = (n - 3) + 3', id: 'b'}]},
           {say: 'Because the step reaches back three, you need three base cases. With only eight checked, nine and ten would never be covered.',
