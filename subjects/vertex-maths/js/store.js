@@ -405,7 +405,7 @@ const BADGE_RULES = {
  * Records kept under their own keys that backups carry too: contest problems, proof notes and Lab setups
  * (v1's key), simulator papers and speed-drill bests. An unfinished simulator paper is not included.
  */
-export const EXTRA_KEYS = Object.freeze(['vertex-maths-progress-v1', 'vertex.v2.mocks', 'vertex.v2.drills']);
+export const EXTRA_KEYS = Object.freeze(['vertex-maths-progress-v1', 'vertex.v2.mocks', 'vertex.v2.drills', 'vertex.v2.cards']);
 function readExtras() {
   const out = {};
   for (const k of EXTRA_KEYS) { try { const v = JSON.parse(globalThis.localStorage?.getItem(k) ?? 'null'); if (v && typeof v === 'object') out[k] = v; } catch { /* skip */ } }

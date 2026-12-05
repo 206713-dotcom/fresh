@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.398
+In every triangle, certain triples of lines always meet at a single point. These are the triangle centres.
+
+2
+00:00:06.798 --> 00:00:16.807
+Medians meet at the centroid. Angle bisectors meet at the incentre. Perpendicular bisectors meet at the circumcentre. Altitudes meet at the orthocentre.
+
+3
+00:00:17.207 --> 00:00:24.065
+A median joins a vertex to the midpoint of the opposite side. Draw all three, and they meet at the centroid, G.
+
+4
+00:00:24.465 --> 00:00:30.086
+The centroid cuts each median in the ratio two to one, with the long part next to the vertex.
+
+5
+00:00:30.486 --> 00:00:33.980
+In coordinates it is simply the average of the three vertices.
+
+6
+00:00:34.380 --> 00:00:39.396
+And the three medians cut the triangle into six small triangles, all with the same area.
+
+7
+00:00:39.796 --> 00:00:48.941
+Here is the thirteen, fourteen, fifteen triangle. The angle bisectors meet at the incentre, the centre of the circle that touches all three sides.
+
+8
+00:00:49.341 --> 00:00:55.849
+Join the incentre to the corners. That makes three triangles, each with height r, on bases a, b and c.
+
+9
+00:00:56.249 --> 00:01:03.485
+The semi perimeter is twenty one, and Heron gives area eighty four. So r is eighty four over twenty one, which is four.
+
+10
+00:01:03.885 --> 00:01:13.584
+The two tangents from each corner are equal. So the incircle touches B C at a distance s minus b from B: twenty one minus fifteen, which is six.
+
+11
+00:01:13.984 --> 00:01:19.573
+For a right triangle there is a shortcut: r is half of the two legs minus the hypotenuse.
+
+12
+00:01:19.973 --> 00:01:27.343
+The perpendicular bisectors of the sides meet at the circumcentre O, the centre of the circle through all three vertices.
+
+13
+00:01:27.743 --> 00:01:35.155
+Its radius is a b c over four times the area. That comes from the sine rule and the formula one half b c sine A.
+
+14
+00:01:35.555 --> 00:01:42.155
+For our triangle, thirteen times fourteen times fifteen over three hundred and thirty six is sixty five eighths.
+
+15
+00:01:42.555 --> 00:01:47.586
+In a right triangle the hypotenuse is a diameter, so R is half the hypotenuse.
+
+16
+00:01:47.986 --> 00:01:50.669
+The three altitudes meet at the orthocentre, H.
+
+17
+00:01:51.336 --> 00:01:58.462
+Now add the centroid G and the circumcentre O. Remarkably, all three lie on one straight line, the Euler line.
+
+18
+00:01:58.862 --> 00:02:06.941
+G sits between them, and H G is exactly twice G O. In vector form, H equals A plus B plus C minus two O.
+
+19
+00:02:07.341 --> 00:02:13.526
+Your turn. A triangle has circumcentre one, two and orthocentre seven, eight. Where is its centroid?
+
+20
+00:02:21.926 --> 00:02:26.982
+G is one third of the way from O to H. Add one third of six, six to one, two.
+
+21
+00:02:27.382 --> 00:02:34.675
+A cevian joins a vertex to a point on the opposite side. When three cevians meet at one point, their ratios are linked.
+
+22
+00:02:35.075 --> 00:02:43.617
+Go round the triangle: A to F over F to B, times B to D over D to C, times C to E over E to A. The product is one.
+
+23
+00:02:44.017 --> 00:02:51.769
+Example. B D to D C is two to three, and C E to E A is four to five. Then A F over F B is fifteen eighths.
+
+24
+00:02:52.169 --> 00:03:00.777
+The converse is true too. If the product is one, the three cevians must meet. That is why the medians are concurrent: each ratio is one.
+
+25
+00:03:01.177 --> 00:03:10.758
+Mass points turn ratios into weights. D divides B C in the ratio one to two, and E is the midpoint of A C. Where do A D and B E cross?
+
+26
+00:03:11.158 --> 00:03:17.984
+Balance B C at D. The heavier mass sits nearer, so B gets two and C gets one. D carries the total, three.
+
+27
+00:03:18.384 --> 00:03:22.832
+E is the midpoint of A C, so A needs the same mass as C, which is one.
+
+28
+00:03:23.232 --> 00:03:30.756
+P balances A against D, so the distances are in the inverse ratio of the masses. A P to P D is three to one.
+
+29
+00:03:31.156 --> 00:03:35.443
+Your turn. Using the same masses, find the ratio B P to P E.
+
+30
+00:03:42.843 --> 00:03:48.862
+E carries one plus one, which is two, and B carries two. So B P to P E is one to one.
+
+31
+00:03:49.262 --> 00:03:57.620
+Menelaus is Ceva's twin. A straight line that cuts the three side lines, one of them extended, gives the same product of ratios.
+
+32
+00:03:58.020 --> 00:04:05.554
+With A F to F B two to one and C E to E A three to one, B D over D C is one sixth. D lies beyond B.
+
+33
+00:04:05.954 --> 00:04:13.937
+A classic. Join each vertex to the point one third of the way along the next side. The three cevians enclose a small triangle.
+
+34
+00:04:14.337 --> 00:04:22.823
+Mass points show that each cevian is cut in the ratio three to three to one. Each corner triangle is two sevenths, so the middle is one seventh.
+
+35
+00:04:23.223 --> 00:04:31.535
+Three traps. The centroid splits medians two to one, not in half. Heavier masses sit nearer the balance point. And keep r and R apart.
+
+36
+00:04:31.935 --> 00:04:39.695
+To recap. The centroid is the average of the vertices. Area is r s. The circumradius is a b c over four K.
+
+37
+00:04:40.095 --> 00:04:47.079
+For cevians, use Ceva, Menelaus and mass points, then shared heights for areas. Now try the practice questions.

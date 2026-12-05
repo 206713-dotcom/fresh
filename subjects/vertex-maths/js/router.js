@@ -33,7 +33,7 @@ export function parseHash(hash) {
       if (b === 'run' && !c) return {name: 'test-run', params: {}, path};
       if (b === 'result' && /^\d{1,2}$/.test(c || '') && !d) return {name: 'test-result', params: {n: Number(c)}, path};
       return home;
-    case 'path': case 'review': case 'formulas': case 'gear': case 'me': case 'competitions': case 'imo': case 'drill':
+    case 'path': case 'review': case 'formulas': case 'gear': case 'me': case 'competitions': case 'imo': case 'drill': case 'cards':
       return b ? home : {name: a, params: {}, path};
     case 'problems':
       if (c) return home;

@@ -41,6 +41,7 @@ const PAGES = [
   {title: 'Maths Lab', href: '#/lab', words: 'lab interactive visual explore'},
   {title: 'Level test', href: '#/test', words: 'level test placement diagnostic adaptive'},
   {title: 'Contest toolkit', href: '#/formulas', words: 'toolkit formulas formula sheet key facts'},
+  {title: 'Flashcards', href: '#/cards', words: 'flashcards cards key facts memorise remember formulas revision'},
   {title: 'Speed drill', href: '#/drill', words: 'speed drill mental arithmetic squares powers primes quick fire timed'},
   {title: 'Review', href: '#/review', words: 'review spaced mistakes notebook'}
 ];

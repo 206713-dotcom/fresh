@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.301
+The absolute value of a number is its distance from zero. So the absolute value of x minus three is the distance from x to three.
+
+2
+00:00:08.701 --> 00:00:14.855
+So when it equals five, x is five steps from three, in either direction. x is eight or minus two.
+
+3
+00:00:15.255 --> 00:00:21.039
+An inequality becomes an interval. At most five from three means anywhere from minus two to eight.
+
+4
+00:00:21.439 --> 00:00:33.564
+Two equal absolute values mean two equal distances. The absolute value of x plus two equals that of x minus six when x is the midpoint of minus two and six: x is two.
+
+5
+00:00:33.964 --> 00:00:45.658
+With a harder inside, split into cases. The absolute value of two x minus five equals x plus one, so two x minus five is either x plus one, or minus x plus one.
+
+6
+00:00:46.058 --> 00:00:52.287
+The first case gives x equals six. The second gives three x equals four, so x is four thirds.
+
+7
+00:00:52.687 --> 00:00:58.486
+Now check. The right side equals an absolute value, so it cannot be negative. Here both pass.
+
+8
+00:00:58.886 --> 00:01:10.888
+Here is why the check matters. For two x minus five equals x minus four, the same steps give x equals one and x equals three. But then x minus four is negative, so neither works.
+
+9
+00:01:11.288 --> 00:01:18.639
+Your turn. Solve the absolute value of x minus one, plus the absolute value of x plus two, equals seven.
+
+10
+00:01:27.039 --> 00:01:36.950
+Between minus two and one the sum is always three, so nothing there. To the right, two x plus one is seven, so x is three. To the left, x is minus four.
+
+11
+00:01:37.350 --> 00:01:42.813
+Where should you stand to make your total distance to one, four, six and ten as small as possible?
+
+12
+00:01:43.213 --> 00:01:53.122
+Each term is a V shape, so the sum is made of straight pieces. A step to the right adds one for every point on your left, and saves one for every point on your right.
+
+13
+00:01:53.522 --> 00:02:02.053
+So walk towards the side with more points, and stop when they balance. That is the median. With four points, anywhere between the middle two is best.
+
+14
+00:02:02.453 --> 00:02:09.749
+The minimum pairs the points from the outside in: from one to ten is nine, from four to six is two. The total is eleven.
+
+15
+00:02:10.149 --> 00:02:20.101
+Graphs of absolute values are made of straight lines. The absolute value of x plus the absolute value of y equals three is a square, standing on its corner.
+
+16
+00:02:20.501 --> 00:02:26.774
+In the first quadrant it is just the line x plus y equals three. The other quadrants are mirror images.
+
+17
+00:02:27.174 --> 00:02:34.940
+Both diagonals have length six, so the area is half of six times six: eighteen. In general, the area is two k squared.
+
+18
+00:02:35.340 --> 00:02:44.187
+Find the area between the graph of the absolute value of x minus one, plus the absolute value of x minus three, and the line y equals six.
+
+19
+00:02:44.587 --> 00:02:54.019
+Between one and three the graph is flat, at height two. Outside, it climbs with slope two, and meets the line at x equals minus one and x equals five.
+
+20
+00:02:54.419 --> 00:03:02.558
+The region is a trapezium. Its parallel sides are six and two, and its height is four. So the area is four times four: sixteen.
+
+21
+00:03:02.958 --> 00:03:13.200
+The floor of x is the greatest integer that is at most x. Its graph is a staircase. Careful with negatives: the floor of minus two point three is minus three.
+
+22
+00:03:13.600 --> 00:03:19.581
+Every number splits into its floor, which is an integer, plus a fractional part between zero and one.
+
+23
+00:03:19.981 --> 00:03:30.717
+Solve x times the floor of x equals 28, for positive x. Call the floor n. Then x is 28 over n, and it lies between n and n plus one.
+
+24
+00:03:31.117 --> 00:03:39.380
+Only n equals five works: 25 is at most 28, and 28 is less than 30. So x is 28 over five.
+
+25
+00:03:39.780 --> 00:03:49.163
+Floors count things. Up to n, there are floor of n over k multiples of k. So up to 1000 there are 142 multiples of seven.
+
+26
+00:03:49.563 --> 00:03:58.940
+How many zeros end 100 factorial? Each zero needs a factor five. Count the multiples of five, then count the multiples of twenty five again.
+
+27
+00:03:59.340 --> 00:04:06.365
+Your turn. In the list of floor of k squared over twenty, for k from one to twenty, how many different numbers appear?
+
+28
+00:04:14.765 --> 00:04:25.916
+Up to k equals ten the jumps are at most one, so all of zero to five appear: six values. After that every jump is more than one, giving ten new values. Sixteen in all.
+
+29
+00:04:26.316 --> 00:04:36.077
+Two traps. The floor of a negative number rounds down, away from zero. And an absolute value can never equal a negative number, so check every case.
+
+30
+00:04:36.477 --> 00:04:43.575
+To recap. Read the absolute value of x minus a as a distance. Split at the critical points and check each case.
+
+31
+00:04:43.975 --> 00:04:57.408
+Sums of distances are least at the median. The shape with absolute x plus absolute y equal to k has area two k squared. And for floors, write x as n plus f. Now try the practice questions.

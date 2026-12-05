@@ -55,7 +55,7 @@ function fillIcons(scope = document) {
 }
 
 const NAV_OF = {home: 'home', topics: 'topics', topic: 'topics', 'unit-check': 'topics', test: 'test', 'test-run': 'test', 'test-result': 'test', path: 'path', review: 'review', formulas: 'formulas', gear: 'gear', me: 'me',
-  problems: 'problems', problem: 'problems', mock: 'mock', 'mock-run': 'mock', 'mock-result': 'mock', 'mock-print': 'mock', 'mock-challenge': 'mock', drill: 'drill', competitions: 'competitions', contest: 'competitions', imo: 'imo', lab: 'lab'};
+  problems: 'problems', problem: 'problems', mock: 'mock', 'mock-run': 'mock', 'mock-result': 'mock', 'mock-print': 'mock', 'mock-challenge': 'mock', drill: 'drill', cards: 'formulas', competitions: 'competitions', contest: 'competitions', imo: 'imo', lab: 'lab'};
 
 function markNav(name) {
   const key = NAV_OF[name] || 'home';
@@ -210,7 +210,8 @@ const LOADERS = {
   'mock-result': () => import('./pages/mock.js'),
   'mock-print': () => import('./pages/mock.js'),
   'mock-challenge': () => import('./pages/mock.js'),
-  drill: () => import('./pages/drill.js')
+  drill: () => import('./pages/drill.js'),
+  cards: () => import('./pages/cards.js')
 };
 
 let current = null;     // {route, page, cleanups}

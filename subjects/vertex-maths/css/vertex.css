@@ -368,3 +368,10 @@
   .subbar { display: none !important; }
   body > div[style*="position:fixed"], body > div[style*="position: fixed"] { display: none !important; }   /* site-wide floating buttons */
 }
+/* flashcards */
+.fc { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 28px 22px; text-align: center; border-top: 4px solid var(--tone, var(--accent)); min-height: 340px; }
+.fc-top { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+.fc-q { font-size: clamp(1.2rem, 3vw, 1.6rem); font-weight: 700; margin: 12px 0 0; max-width: 34ch; }
+.fc-back { font-size: 1.25rem; padding: 16px 20px; border-radius: var(--radius-sm); background: var(--accent-soft); max-width: 100%; overflow-x: auto; }
+.fc-grade { justify-content: center; }
+.fc-link { margin-top: auto; color: var(--muted); }

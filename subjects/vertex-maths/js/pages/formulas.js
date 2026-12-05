@@ -25,7 +25,7 @@ export async function render(view, ctx) {
     h('header', {class: 'page-head'},
       h('div', null, h('h1', null, 'Contest toolkit'),
         h('p', {class: 'lead'}, course ? `Key facts, formulas and tricks for ${courseShort(course.id)}, grouped by unit. Print it as a one-page revision sheet.` : 'Key facts, formulas and tricks from every topic, grouped by unit.')),
-      factCount ? printBtn : null),
+      factCount ? h('div', {class: 'btn-row'}, h('a', {class: 'btn btn-primary', href: '#/cards'}, icon('layers', 18), 'Practise as flashcards'), printBtn) : null),
     factCount ? h('div', {class: 'filters card no-print'}, h('div', {class: 'filters-row'}, h('div', {class: 'input-icon'}, icon('search', 18), q), h('span', {class: 'muted small tnum'}, plural(factCount, 'fact')))) : null,
     numbersToKnow(),
     list].filter(Boolean));

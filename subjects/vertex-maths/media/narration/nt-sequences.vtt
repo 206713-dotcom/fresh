@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.018
+Take the Fibonacci numbers: one, one, two, three, five, eight, and so on. Keep only their remainders on division by three.
+
+2
+00:00:08.418 --> 00:00:17.770
+Each remainder depends only on the two before it, and there are only nine possible pairs. So some pair must come back, and then everything after it repeats.
+
+3
+00:00:18.170 --> 00:00:23.954
+Here the starting pair, one and one, returns after eight steps. So the remainders have period eight.
+
+4
+00:00:24.354 --> 00:00:31.663
+The rule can be run backwards, since each term is the next minus the one after. That is why the cycle starts right at the beginning.
+
+5
+00:00:32.063 --> 00:00:42.624
+What is the last digit of F 2025? Last digits are remainders mod ten, and modulo ten the Fibonacci period is sixty, the Pisano period.
+
+6
+00:00:43.024 --> 00:00:52.167
+2025 is sixty times 33, plus 45. So F 2025 ends in the same digit as F 45.
+
+7
+00:00:52.567 --> 00:01:05.694
+Even quicker: F n is even when three divides n, and a multiple of five when five divides n. 45 is a multiple of fifteen, so F 45 is a multiple of ten. The last digit is zero.
+
+8
+00:01:06.094 --> 00:01:10.361
+Your turn. What is the remainder when F 100 is divided by three?
+
+9
+00:01:17.761 --> 00:01:24.478
+The period is eight, and 100 is eight times twelve, plus four. F 4 is three, so the remainder is zero.
+
+10
+00:01:24.878 --> 00:01:34.547
+Euclid’s algorithm: the gcd of two numbers does not change if you subtract a multiple of one from the other. Keep going until one number is zero.
+
+11
+00:01:34.947 --> 00:01:46.601
+Fibonacci numbers copy this exactly. Neighbouring Fibonacci numbers share no factor, and the gcd of F m and F n is the Fibonacci number at the gcd of m and n.
+
+12
+00:01:47.001 --> 00:01:57.016
+So the gcd of F 60 and F 84 is F 12, which is 144. Not twelve: twelve only tells us which Fibonacci number.
+
+13
+00:01:57.416 --> 00:02:04.823
+Numbers of the form two to the n, minus one, behave the same way. Their gcd is two to the gcd, minus one.
+
+14
+00:02:05.223 --> 00:02:10.615
+Let a n be n squared plus 30. How large can the gcd of two neighbouring terms be?
+
+15
+00:02:11.015 --> 00:02:15.599
+A common divisor divides the difference, and the difference is just two n plus one.
+
+16
+00:02:15.999 --> 00:02:26.548
+Now get rid of n. Four times a n, minus two n plus one times two n minus one, leaves exactly 121. So d divides 121.
+
+17
+00:02:26.948 --> 00:02:44.607
+Can d equal 121? We need 121 to divide two n plus one, so try n equals 60. Then a 60 is 121 times 30, and a 61 is 121 times 31. Yes, the maximum is 121.
+
+18
+00:02:45.007 --> 00:02:54.990
+When is one to the n, plus two to the n, plus three to the n, plus four to the n, a multiple of five? Mod five, each power repeats with period dividing four.
+
+19
+00:02:55.390 --> 00:03:04.813
+So check n from one to four. The sums are 10, 30, 100 and 354. Mod five, that is zero, zero, zero and four.
+
+20
+00:03:05.213 --> 00:03:14.120
+So five divides the sum unless four divides n. From one to 100, that is 100 minus 25, which is 75 values.
+
+21
+00:03:14.520 --> 00:03:23.633
+Odd powers have a shortcut. a plus b divides a to the n plus b to the n whenever n is odd, because a is minus b, modulo a plus b.
+
+22
+00:03:24.033 --> 00:03:32.177
+Your turn. What is the remainder when three to the 2025, plus four to the 2025, is divided by seven?
+
+23
+00:03:39.577 --> 00:03:44.138
+Three plus four is seven, and the exponent is odd. So the remainder is zero.
+
+24
+00:03:44.538 --> 00:03:53.673
+Add the digits of a number, then the digits of that, until one digit is left. Because ten is one mod nine, every step keeps the remainder mod nine.
+
+25
+00:03:54.073 --> 00:04:05.717
+So the final digit is the remainder mod nine, with nine in place of zero. For seven to the 2025: powers of seven mod nine go seven, four, one, and repeat.
+
+26
+00:04:06.117 --> 00:04:14.157
+2025 is a multiple of three, so seven to the 2025 is one mod nine. Its digital root is one.
+
+27
+00:04:14.557 --> 00:04:20.870
+Fermat’s little theorem: for a prime p, p divides n to the p, minus n, for every whole number n.
+
+28
+00:04:21.270 --> 00:04:33.627
+Take n to the five, minus n. Five divides it, by Fermat. Mod three, n cubed is n, so n to the five is n again. Mod two, n squared is n. So two, three and five all divide it.
+
+29
+00:04:34.027 --> 00:04:42.526
+Is thirty the largest? Put n equal to two: two to the five, minus two, is exactly thirty. So nothing bigger can divide every value.
+
+30
+00:04:42.926 --> 00:04:51.117
+In general, a prime p divides n to the k, minus n, for every n exactly when p minus one divides k minus one.
+
+31
+00:04:51.517 --> 00:04:59.074
+Two traps. First, a period is found, not guessed. Fibonacci last digits repeat every sixty terms, not every ten.
+
+32
+00:04:59.474 --> 00:05:08.700
+Second, when the index is a multiple of the period, you land on the last term of the cycle. Number the positions one to L, not zero to L minus one.
+
+33
+00:05:09.100 --> 00:05:19.337
+To recap. Recursive sequences repeat modulo m, so reduce the index by the period. Pisano periods: three for two, eight for three, sixty for ten.
+
+34
+00:05:19.737 --> 00:05:27.080
+Fibonacci gcds follow Euclid on the indices. For neighbouring terms, divide the difference and eliminate n.
+
+35
+00:05:27.480 --> 00:05:37.466
+Power sums cycle, digit sums keep the remainder mod nine, and Fermat gives the fixed divisors of n to the k, minus n. Now try the practice questions.
