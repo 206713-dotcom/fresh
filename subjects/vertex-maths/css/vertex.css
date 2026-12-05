@@ -342,3 +342,8 @@
 .ntk-list { margin: 0 0 14px; padding-left: 18px; display: grid; gap: 4px; }
 @media (max-width: 860px) { .ntk-grid { grid-template-columns: 1fr 1fr; } .ntk-grid > :last-child { grid-column: 1 / -1; } }
 @media print { .ntk { break-after: page; } }
+/* narrow screens: let filter rows and segmented controls shrink and wrap */
+.filters > * { min-width: 0; }
+.filters-row select.input { max-width: 100%; }
+.filters .seg { flex-wrap: wrap; max-width: 100%; }
+@media (max-width: 560px) { .filters-row select.input { flex: 1 1 100%; } }
