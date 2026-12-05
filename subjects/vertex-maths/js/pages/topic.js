@@ -1,6 +1,6 @@
 // Topic page: header (breadcrumb, chips, mastery), tabs Watch / Learn / Practise / Quick check,
 // and a sidebar with mastery, prerequisite links and key facts. Stub topics show the v1 summary.
-import {h, icon, clear, meter, STATUS, statusChip, ring, showRewards, toast, throttle, fmtDur, relDay} from '../ui.js';
+import {h, icon, clear, meter, STATUS, statusChip, ring, showRewards, toast, throttle, fmtDur, relDay, uiPrefs} from '../ui.js';
 import {rich, texBlock, texWrap} from '../tex.js';
 import {COURSES, courseUnit, unitName, tierLabel, graph, topicMeta, unitStrand, STRANDS} from '../catalog.js';
 import {status as masteryStatus} from '../mastery.js';
@@ -370,7 +370,7 @@ function contestProblemsCard(id) {
         h('span', null, p.title, h('span', {class: 'muted small'}, ` · ${p.track} · ${p.level}`)),
         done ? h('span', {class: 'sr-only'}, ' (done)') : null));
     })),
-    list.length > 6 ? h('p', {class: 'muted small'}, `${list.length - 6} more in the `, h('a', {href: '#/problems'}, 'problem bank'), '.') : null);
+    h('p', {class: 'muted small'}, list.length > 6 ? `${list.length - 6} more: ` : '', h('a', {href: '#/problems', on: {click: () => uiPrefs.set('problemFilters', {topicId: id})}}, `all ${list.length} in the problem bank`), '.'));
 }
 
 /** Maths Lab visuals for each topic (the Lab's own keys). */

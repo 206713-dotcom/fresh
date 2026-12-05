@@ -6,7 +6,7 @@ import {h, icon, clear, plural, toast, celebrate, uiPrefs} from '../ui.js';
 import {rich} from '../tex.js';
 import {check, kindHint} from '../check.js';
 import {CONTESTS, AREAS, PROBLEMS} from '../../data/problems.js';
-import {topicMeta} from '../catalog.js';
+import {topicMeta, allTopics} from '../catalog.js';
 import {href} from '../router.js';
 import * as cp from '../contest-progress.js';
 
@@ -24,6 +24,7 @@ export function filterProblems(f) {
   const words = norm(f.q).split(' ').filter(Boolean);
   return PROBLEMS.filter(p => (!f.contest || p.contest === f.contest)
     && (!f.area || p.topic === f.area)
+    && (!f.topicId || p.topicId === f.topicId)
     && (!f.level || p.level === f.level)
     && (!f.format || p.format === f.format)
     && (!f.status || (f.status === 'done' ? !!cp.statusOf(p.id) : !cp.statusOf(p.id)))
@@ -48,7 +49,7 @@ export async function render(view, ctx) {
 
 function list(view, ctx) {
   const saved = uiPrefs.get('problemFilters', {}) || {};
-  const f = {contest: '', area: saved.area || '', level: saved.level || '', format: saved.format || '', status: saved.status || '', q: ''};
+  const f = {contest: '', area: saved.area || '', topicId: saved.topicId || '', level: saved.level || '', format: saved.format || '', status: saved.status || '', q: ''};
   f.contest = CONTEST_BY_ID.has(ctx.params.contest) ? ctx.params.contest : '';
   const contest = CONTEST_BY_ID.get(f.contest);
   ctx.setTitle(contest ? `${contest.name} problems` : 'Contest problems', contest ? [{label: 'Contest problems', href: '#/problems'}] : []);
@@ -57,11 +58,13 @@ function list(view, ctx) {
   const results = h('div', {class: 'pb-list'});
   const count = h('span', {class: 'muted small tnum', role: 'status'});
   const q = h('input', {type: 'search', class: 'input', placeholder: 'Search problems', 'aria-label': 'Search problems', autocomplete: 'off'});
-  const keep = () => uiPrefs.set('problemFilters', {area: f.area, level: f.level, format: f.format, status: f.status});
+  const keep = () => uiPrefs.set('problemFilters', {area: f.area, topicId: f.topicId, level: f.level, format: f.format, status: f.status});
   const contestSel = select('Competition', f.contest, [['', 'All competitions'], ...CONTESTS.map(c => [c.id, c.name])], v => ctx.go(href('problems', {contest: v || null})));
   const areaSel = select('Area', f.area, [['', 'All areas'], ...Object.entries(AREAS).map(([k, a]) => [k, a.name])], v => { f.area = v; keep(); draw(); });
   const levelSel = select('Difficulty', f.level, [['', 'All difficulties'], ...LEVELS.map(l => [l, l])], v => { f.level = v; keep(); draw(); });
   const formatSel = select('Answer type', f.format, [['', 'All answer types'], ...Object.entries(FORMAT_LABEL)], v => { f.format = v; keep(); draw(); });
+  const used = new Set(PROBLEMS.map(p => p.topicId));
+  const topicSel = select('Topic', f.topicId, [['', 'All topics'], ...allTopics().filter(t => used.has(t.id)).map(t => [t.id, t.title])], v => { f.topicId = v; keep(); draw(); });
   const statusSel = select('Status', f.status, [['', 'Solved and unsolved'], ['todo', 'Not done yet'], ['done', 'Done']], v => { f.status = v; keep(); draw(); });
 
   function draw() {
@@ -72,7 +75,7 @@ function list(view, ctx) {
     if (!shown.length) {
       results.append(h('div', {class: 'card card-pad empty-state'}, icon('search', 28), h('h2', null, 'No matching problems'),
         h('p', {class: 'muted'}, 'Try another competition, area or difficulty.'),
-        h('button', {type: 'button', class: 'btn btn-secondary', on: {click: () => { Object.assign(f, {area: '', level: '', format: '', status: '', q: ''}); q.value = ''; areaSel.value = levelSel.value = formatSel.value = statusSel.value = ''; keep(); draw(); }}}, 'Clear filters')));
+        h('button', {type: 'button', class: 'btn btn-secondary', on: {click: () => { Object.assign(f, {area: '', topicId: '', level: '', format: '', status: '', q: ''}); q.value = ''; areaSel.value = topicSel.value = levelSel.value = formatSel.value = statusSel.value = ''; keep(); draw(); }}}, 'Clear filters')));
       return;
     }
     results.append(h('ol', {class: 'pb-grid'}, shown.map(p => {
@@ -105,7 +108,7 @@ function list(view, ctx) {
         }}}, icon('sparkles', 18), 'Surprise me'))),
     h('div', {class: 'filters card'},
       h('div', {class: 'filters-row'}, h('div', {class: 'input-icon'}, icon('search', 18), q), contestSel),
-      h('div', {class: 'filters-row'}, areaSel, levelSel, formatSel, statusSel, count)),
+      h('div', {class: 'filters-row'}, areaSel, topicSel, levelSel, formatSel, statusSel, count)),
     results].filter(Boolean));
   draw();
   return null;
