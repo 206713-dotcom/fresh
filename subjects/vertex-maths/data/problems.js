@@ -501,7 +501,7 @@ const V1_PROBLEMS = [
    "The semiperimeter is (89 + 65)/2 = 77. Splitting the triangle into three triangles with bases along the sides and height 12 shows that its area is 12 × 77 = 924."
   ],
   "lesson": "circles",
-  "topicId": "ge-areas"
+  "topicId": "ge-centres"
  },
  {
   "id": "aime-cubes",
@@ -550,7 +550,7 @@ const V1_PROBLEMS = [
    "Their angular difference is 240° − 110° = 130°, which is the smaller angle."
   ],
   "lesson": "similarity",
-  "topicId": "ge-similarity"
+  "topicId": "ge-angles"
  },
  {
   "id": "ukmt-jug",
@@ -628,7 +628,7 @@ const V1_PROBLEMS = [
    "The corresponding pairs are (7, 42), (8, 24), (9, 18), (10, 15) and (12, 12). Each satisfies the factored equation, which is equivalent to the original equation for these positive values."
   ],
   "lesson": "divisibility",
-  "topicId": "nt-factors"
+  "topicId": "nt-diophantine"
  },
  {
   "id": "imo-inequality",
@@ -759,7 +759,7 @@ const V1_PROBLEMS = [
    "A and H′ lie on opposite sides of BC, so the opposite angles ∠BAC and ∠BH′C being supplementary makes quadrilateral ABH′C cyclic. Thus H′ lies on the circumcircle of ABC."
   ],
   "lesson": "circles",
-  "topicId": "ge-areas"
+  "topicId": "ge-centres"
  },
  {
   "id": "imo-divisibility",
@@ -824,7 +824,7 @@ const V1_PROBLEMS = [
    "Therefore p ≡ 1 modulo 3."
   ],
   "lesson": "modular",
-  "topicId": "nt-modular"
+  "topicId": "nt-olympiad"
  },
  {
   "id": "kangaroo-fold",
@@ -851,7 +851,7 @@ const V1_PROBLEMS = [
    "The first unfold reflects the hole across the horizontal fold, giving two holes. The second unfold reflects both across the vertical fold. Since the punch was strictly inside the folded square, none of the holes coincide. There are 4 holes."
   ],
   "lesson": "coordinates",
-  "topicId": "ge-coordinates"
+  "topicId": "ge-transform"
  },
  {
   "id": "kangaroo-cards",
@@ -900,7 +900,7 @@ const V1_PROBLEMS = [
    "Their product is the constant term, so c = 3 × 6 = 18."
   ],
   "lesson": "polynomials",
-  "topicId": "al-polynomials"
+  "topicId": "al-quadratics"
  },
  {
   "id": "euclid-circles",
@@ -997,7 +997,7 @@ const V1_PROBLEMS = [
    "The large cube has 12 edges, giving 12 × 2 = 24 small cubes."
   ],
   "lesson": "counting",
-  "topicId": "co-counting"
+  "topicId": "ge-3d"
  },
  {
   "id": "aus-remainders",
@@ -1039,7 +1039,7 @@ const V1_PROBLEMS = [
    "By the pigeonhole principle, two of the eleven integers have the same odd part. Write them as 2ᵃm and 2ᵇm, with a < b since the integers are distinct. The second is 2<sup>b−a</sup> times the first, so the first divides the second."
   ],
   "lesson": "counting",
-  "topicId": "co-counting"
+  "topicId": "co-pigeonhole"
  },
  {
   "id": "usamo-reciprocals",
@@ -1339,7 +1339,7 @@ const V1_PROBLEMS = [
    "The largest angle has four parts, so it measures 80°."
   ],
   "lesson": "similarity",
-  "topicId": "ge-similarity"
+  "topicId": "ge-angles"
  },
  {
   "id": "similarity-shadow",
@@ -1610,7 +1610,7 @@ const V1_PROBLEMS = [
    "Along the tangent direction, their separation is PQ. The Pythagorean theorem gives PQ² + 3² = 13², so PQ² = 160."
   ],
   "lesson": "circles",
-  "topicId": "ge-areas"
+  "topicId": "ge-circles"
  },
  {
   "id": "counting-friends",
@@ -1767,7 +1767,7 @@ const V1_PROBLEMS = [
    "There are 64 equally likely outcomes, so the reduced probability is 21/64 and m + n = 85."
   ],
   "lesson": "probability",
-  "topicId": "co-probability"
+  "topicId": "co-recursion"
  },
  {
   "id": "coordinates-distance",
@@ -1867,7 +1867,7 @@ const V1_PROBLEMS = [
    "The reciprocal sum is (r + s)/(rs) = 7/10."
   ],
   "lesson": "polynomials",
-  "topicId": "al-polynomials"
+  "topicId": "al-quadratics"
  },
  {
   "id": "polynomials-cubes",
@@ -1956,7 +1956,7 @@ const V1_PROBLEMS = [
   ],
   "solution": [
    "For positive x, y and z, expand (x + y + z)(1/x + 1/y + 1/z). It is 3 plus three pairs of reciprocal ratios. Each pair is at least 2 by (x − y)² ≥ 0 and its analogues, so the product is at least 9, with equality exactly when x = y = z.",
-   "Set x = b + c, y = c + a and z = a + b. Their sum is 2S. Therefore S(1/x + 1/y + 1/z) ≥ 9/2.",
+   "Let S = a + b + c and set x = b + c, y = c + a and z = a + b. Their sum is 2S. Therefore S(1/x + 1/y + 1/z) ≥ 9/2.",
    "The sum in the question equals S(1/x + 1/y + 1/z) − 3, so it is at least 3/2. Equality is equivalent to x = y = z, or a = b = c."
   ],
   "lesson": "inequalities",

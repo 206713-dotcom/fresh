@@ -141,7 +141,31 @@ function one(view, ctx) {
 
   // ---- answer
   const feedback = h('p', {class: 'pq-feedback', role: 'status', 'aria-live': 'polite'});
-  const solved = () => { feedback.className = 'pq-feedback is-right'; feedback.replaceChildren(icon('check', 18), h('span', null, 'Solved. Open the worked solution to compare methods.')); };
+  // Optional stopwatch for pacing: start it, solve, and the time is kept (fastest per problem, this browser).
+  let started = 0, swTimer = 0;
+  const swOut = h('span', {class: 'tnum pq-sw-time'}, '0:00');
+  const swBtn = h('button', {type: 'button', class: 'btn btn-ghost btn-sm', 'aria-pressed': 'false'}, icon('clock', 16), h('span', null, 'Time me'));
+  const fmt = ms => { const t = Math.floor(ms / 1000); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
+  const bestTimes = () => { try { return JSON.parse(localStorage.getItem('vertex.v2.times') || '{}') || {}; } catch { return {}; } };
+  swBtn.addEventListener('click', () => {
+    if (started) { clearInterval(swTimer); started = 0; swBtn.setAttribute('aria-pressed', 'false'); swBtn.querySelector('span').textContent = 'Time me'; return; }
+    started = Date.now(); swBtn.setAttribute('aria-pressed', 'true'); swBtn.querySelector('span').textContent = 'Stop';
+    swTimer = setInterval(() => { swOut.textContent = fmt(Date.now() - started); }, 500);
+  });
+  ctx.onCleanup(() => clearInterval(swTimer));
+  const best0 = bestTimes()[p.id];
+  const stopwatch = h('span', {class: 'pq-sw'}, swBtn, swOut, best0 ? h('span', {class: 'muted small'}, `best ${fmt(best0)}`) : null);
+  const solved = () => {
+    let extra = '';
+    if (started) {
+      const ms = Date.now() - started;
+      clearInterval(swTimer); started = 0; swOut.textContent = fmt(ms); swBtn.setAttribute('aria-pressed', 'false'); swBtn.querySelector('span').textContent = 'Time me';
+      const all = bestTimes(); const prev = all[p.id];
+      if (!prev || ms < prev) { all[p.id] = ms; try { localStorage.setItem('vertex.v2.times', JSON.stringify(all)); } catch { /* ignore */ } }
+      extra = ` Solved in ${fmt(ms)}${prev && ms < prev ? ' — a new best!' : ''}.`;
+    }
+    feedback.className = 'pq-feedback is-right'; feedback.replaceChildren(icon('check', 18), h('span', null, `Solved.${extra} Open the worked solution to compare methods.`));
+  };
   let answerBox = null;
   if (!isProof) {
     const form = h('form', {class: 'pq-answer', novalidate: true});
@@ -262,7 +286,7 @@ function one(view, ctx) {
       h('h1', {id: 'pq-h'}, p.title),
       h('p', {class: 'pq-prompt', html: html(p.prompt)}),
       answerBox,
-      h('div', {class: 'btn-row pq-help'}, hintBtn, solBtn),
+      h('div', {class: 'btn-row pq-help'}, hintBtn, solBtn, isProof ? null : stopwatch),
       hintList, sol),
     proofBox,
     similar(p),
