@@ -6,7 +6,7 @@
   const reduce = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const C = { g: '#2f7a55', p: '#b8672f', ink: '#142a23', ink2: '#3f5a50', ink3: '#4f6759', gold: '#8a6800', lav: '#6a5a9a', red: '#c2483c', blue: '#3c7298', line: 'rgba(20,42,35,.12)', lime: '#cfe2b0' };
   const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), f0 = x => Math.round(x).toLocaleString('en-GB'), f1 = x => (Math.round(x * 10) / 10).toFixed(1), f2 = x => (Math.round(x * 100) / 100).toFixed(2);
-  const money = x => (x < 0 ? '−$' : '$') + f0(Math.abs(x));
+  const money = x => (x < 0 ? '−£' : '£') + f0(Math.abs(x));
   function cv(canvas, h) { const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.max(280, canvas.clientWidth || canvas.parentElement.clientWidth || 600); canvas.style.height = h + 'px'; canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); const g = canvas.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return { g, w, h }; }
   function loop(canvas, step) {
     let on = false, raf = 0, last = 0, dead = false; const still = reduce();
@@ -50,12 +50,12 @@
     const S = { price: 250, mat: 100 };
     body.innerHTML = `<div class="fig-split"><canvas></canvas><div class="ctl">${slider('Selling price', 50, 400, 5, 250, 'price')}${slider('Bought-in materials', 10, 300, 5, 100, 'mat')}<div class="read"></div></div></div>`;
     const c = body.querySelector('canvas'), { g, w, h } = cv(c, 300), read = body.querySelector('.read'), sh = { p: 250, m: 100 };
-    function ui() { out(body, 'price', '$' + S.price); out(body, 'mat', '$' + S.mat); const av = S.price - S.mat;
-      read.innerHTML = `<span>Added value per item</span><span class="big">${money(av)}</span><span class="eqn">$${S.price} − $${S.mat} = ${money(av)}</span><span>${av <= 0 ? 'The product sells for no more than its inputs cost: no value is being added.' : `That is ${Math.round(av / S.price * 100)}% of the selling price. Branding, quality, packaging or convenience can raise the price customers will pay.`}</span>`; }
+    function ui() { out(body, 'price', '£' + S.price); out(body, 'mat', '£' + S.mat); const av = S.price - S.mat;
+      read.innerHTML = `<span>Added value per item</span><span class="big">${money(av)}</span><span class="eqn">£${S.price} − £${S.mat} = ${money(av)}</span><span>${av <= 0 ? 'The product sells for no more than its inputs cost: no value is being added.' : `That is ${Math.round(av / S.price * 100)}% of the selling price. Branding, quality, packaging or convenience can raise the price customers will pay.`}</span>`; }
     const L = loop(c, dt => { const p = ease(sh, 'p', S.price, dt), m = ease(sh, 'm', S.mat, dt); g.clearRect(0, 0, w, h); const base = h - 34, top = 22, k = (base - top) / 400, bx = w * 0.32, bw = Math.min(120, w * 0.22);
-      txt(g, 'Bought-in materials', bx, base + 18, C.ink2, 12, 'center'); bar(g, bx, base, base - m * k, bw, C.p, 0.9); txt(g, '$' + Math.round(m), bx, base - m * k - 12, C.p, 14, 'center', 700);
+      txt(g, 'Bought-in materials', bx, base + 18, C.ink2, 12, 'center'); bar(g, bx, base, base - m * k, bw, C.p, 0.9); txt(g, '£' + Math.round(m), bx, base - m * k - 12, C.p, 14, 'center', 700);
       const x2 = Math.min(w * 0.68, w - bw / 2 - 86); txt(g, 'Selling price', x2, base + 18, C.ink2, 12, 'center'); bar(g, x2, base, base - Math.min(p, m) * k, bw, C.p, 0.35, 0); if (p > m) { bar(g, x2, base - m * k, base - p * k, bw, C.g, 0.9, 0); txt(g, 'Added value', x2 + bw / 2 + 8, base - (m + p) / 2 * k, C.g, 13, 'left', 700); txt(g, '$' + Math.round(p - m), x2, base - (m + p) / 2 * k, '#fff', 15, 'center', 700); }
-      txt(g, '$' + Math.round(p), x2, base - p * k - 12, C.ink, 14, 'center', 700); g.strokeStyle = C.ink3; g.setLineDash([3, 4]); g.beginPath(); g.moveTo(bx + bw / 2, base - m * k); g.lineTo(x2 - bw / 2, base - m * k); g.stroke(); g.setLineDash([]); });
+      txt(g, '£' + Math.round(p), x2, base - p * k - 12, C.ink, 14, 'center', 700); g.strokeStyle = C.ink3; g.setLineDash([3, 4]); g.beginPath(); g.moveTo(bx + bw / 2, base - m * k); g.lineTo(x2 - bw / 2, base - m * k); g.stroke(); g.setLineDash([]); });
     wire(body, S, ui, L); ui();
   };
 
@@ -66,9 +66,9 @@
     body.innerHTML = `<div class="fig-split"><canvas></canvas><div class="ctl">${slider('Price per unit', 10, 40, 1, 20, 'price')}${slider('Variable cost per unit', 2, 30, 1, 8, 'vc')}${slider('Fixed costs', 1000, 12000, 500, 6000, 'fc')}${slider('Expected sales (units)', 0, 1500, 50, 800, 'q')}<div class="read"></div></div></div>`;
     const c = body.querySelector('canvas'), { g, w, h } = cv(c, 340), read = body.querySelector('.read'), sh = { p: 20, v: 8, f: 6000 };
     const QMAX = 1500, MMAX = 40000;
-    function ui() { out(body, 'price', '$' + S.price); out(body, 'vc', '$' + S.vc); out(body, 'fc', money(S.fc)); out(body, 'q', f0(S.q)); const cu = S.price - S.vc, be = cu > 0 ? S.fc / cu : Infinity, pr = S.price * S.q - (S.fc + S.vc * S.q);
-      read.innerHTML = cu <= 0 ? '<span>Break-even output</span><span class="big">Never</span><span>The price does not cover the variable cost of each unit, so every extra sale makes the loss bigger.</span>' : `<span>Break-even output</span><span class="big">${f0(Math.ceil(be))} units</span><span class="eqn">${money(S.fc)} ÷ ($${S.price} − $${S.vc}) = ${f0(Math.ceil(be))}</span><span><b>Contribution per unit:</b> $${cu}</span><span><b>Margin of safety:</b> ${S.q >= be ? f0(S.q - Math.ceil(be)) + ' units' : 'none: expected sales are below break-even'}</span><span><b>${pr >= 0 ? 'Profit' : 'Loss'} at ${f0(S.q)} units:</b> ${money(Math.abs(pr))}</span>`; }
-    const L = loop(c, dt => { const p = ease(sh, 'p', S.price, dt), v = ease(sh, 'v', S.vc, dt), f = ease(sh, 'f', S.fc, dt), P = plot(g, w, h, 'Output (units)', '$'), y = m => m / MMAX, x = q => q / QMAX;
+    function ui() { out(body, 'price', '£' + S.price); out(body, 'vc', '£' + S.vc); out(body, 'fc', money(S.fc)); out(body, 'q', f0(S.q)); const cu = S.price - S.vc, be = cu > 0 ? S.fc / cu : Infinity, pr = S.price * S.q - (S.fc + S.vc * S.q);
+      read.innerHTML = cu <= 0 ? '<span>Break-even output</span><span class="big">Never</span><span>The price does not cover the variable cost of each unit, so every extra sale makes the loss bigger.</span>' : `<span>Break-even output</span><span class="big">${f0(Math.ceil(be))} units</span><span class="eqn">${money(S.fc)} ÷ (£${S.price} − £${S.vc}) = ${f0(Math.ceil(be))}</span><span><b>Contribution per unit:</b> £${cu}</span><span><b>Margin of safety:</b> ${S.q >= be ? f0(S.q - Math.ceil(be)) + ' units' : 'none: expected sales are below break-even'}</span><span><b>${pr >= 0 ? 'Profit' : 'Loss'} at ${f0(S.q)} units:</b> ${money(Math.abs(pr))}</span>`; }
+    const L = loop(c, dt => { const p = ease(sh, 'p', S.price, dt), v = ease(sh, 'v', S.vc, dt), f = ease(sh, 'f', S.fc, dt), P = plot(g, w, h, 'Output (units)', '£'), y = m => m / MMAX, x = q => q / QMAX;
       [10000, 20000, 30000, 40000].forEach(m => txt(g, (m / 1000) + 'k', P.X(0) - 8, P.Y(y(m)), C.ink3, 11, 'right'));
       ln(g, P, 0, y(f), 1, y(f), C.ink3, 2, [6, 5]); txt(g, 'Fixed costs', P.X(1), P.Y(y(f)) + 12, C.ink3, 12, 'right', 600);
       const tcEnd = Math.min(1, (MMAX - f) / v / QMAX), trEnd = Math.min(1, MMAX / p / QMAX);
@@ -89,7 +89,7 @@
     const c = body.querySelector('canvas'), { g, w, h } = cv(c, 320), read = body.querySelector('.read'), sh = { q: 30 };
     const ac = u => 0.18 + 0.65 * Math.pow(u - 0.6, 2) / 0.36 * (u < 0.6 ? 1 : 0.9);
     function ui() { const u = S.q / 100; out(body, 'q', u < 0.15 ? 'small' : u < 0.45 ? 'growing' : u < 0.7 ? 'large' : 'very large'); const zone = u < 0.55 ? 0 : u < 0.65 ? 1 : 2;
-      read.innerHTML = `<span>Average cost per unit</span><span class="big">$${f2(ac(u) * 20)}</span><span><b>${zone === 0 ? 'Economies of scale' : zone === 1 ? 'Lowest average cost' : 'Diseconomies of scale'}</b></span>${zone === 0 ? `<span style="font-size:13.5px">${ECON.map(e => '• ' + e).join('<br>')}</span>` : zone === 2 ? `<span style="font-size:13.5px">${DIS.map(e => '• ' + e).join('<br>')}</span>` : '<span>Growing further would start to raise average cost again.</span>'}`; }
+      read.innerHTML = `<span>Average cost per unit</span><span class="big">£${f2(ac(u) * 20)}</span><span><b>${zone === 0 ? 'Economies of scale' : zone === 1 ? 'Lowest average cost' : 'Diseconomies of scale'}</b></span>${zone === 0 ? `<span style="font-size:13.5px">${ECON.map(e => '• ' + e).join('<br>')}</span>` : zone === 2 ? `<span style="font-size:13.5px">${DIS.map(e => '• ' + e).join('<br>')}</span>` : '<span>Growing further would start to raise average cost again.</span>'}`; }
     const L = loop(c, dt => { const u = ease(sh, 'q', S.q, dt) / 100, P = plot(g, w, h, 'Scale of production', 'Average cost');
       g.save(); g.globalAlpha = 0.08; g.fillStyle = C.g; g.fillRect(P.X(0), P.Y(1), P.X(0.6) - P.X(0), P.Y(0) - P.Y(1)); g.fillStyle = C.red; g.fillRect(P.X(0.6), P.Y(1), P.X(1) - P.X(0.6), P.Y(0) - P.Y(1)); g.restore();
       txt(g, 'Economies of scale', P.X(0.3), P.Y(0.95), C.g, 12.5, 'center', 700); txt(g, 'Diseconomies', P.X(0.8), P.Y(0.95), C.red, 12.5, 'center', 700);
@@ -102,7 +102,7 @@
   M.cashFlow = function (root) {
     const body = frame(root, 'Cash-flow forecast', 'Closing balance = opening balance + cash in − cash out, and each month’s closing balance is the next month’s opening balance. Giving customers credit delays the cash in.');
     const S = { open: 2000, sales: 6000, credit: 50, costs: 5200, kit: 1 };
-    body.innerHTML = `<div class="fig-split"><canvas></canvas><div class="ctl">${slider('Opening balance', 0, 6000, 250, 2000, 'open')}${slider('Sales each month', 2000, 10000, 250, 6000, 'sales')}${slider('Sales paid a month later', 0, 100, 10, 50, 'credit')}${slider('Cash out each month', 2000, 9000, 100, 5200, 'costs')}${seg([[1, 'Buy a $4,000 machine in month 2'], [0, 'No machine']], 1, 'kit')}<div class="read"></div></div></div>`;
+    body.innerHTML = `<div class="fig-split"><canvas></canvas><div class="ctl">${slider('Opening balance', 0, 6000, 250, 2000, 'open')}${slider('Sales each month', 2000, 10000, 250, 6000, 'sales')}${slider('Sales paid a month later', 0, 100, 10, 50, 'credit')}${slider('Cash out each month', 2000, 9000, 100, 5200, 'costs')}${seg([[1, 'Buy a £4,000 machine in month 2'], [0, 'No machine']], 1, 'kit')}<div class="read"></div></div></div>`;
     const c = body.querySelector('canvas'), { g, w, h } = cv(c, 340), read = body.querySelector('.read'), sh = [0, 0, 0, 0, 0, 0];
     const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
     const rows = () => { let bal = S.open; return MON.map((m, i) => { const cin = S.sales * (1 - S.credit / 100) + (i ? S.sales * S.credit / 100 : 0), cout = S.costs + (S.kit && i === 1 ? 4000 : 0), o = bal; bal = o + cin - cout; return { m, o, cin, cout, net: cin - cout, close: bal }; }); };

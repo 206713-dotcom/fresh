@@ -140,7 +140,7 @@
       c.fillStyle = cutCol(col); c.fillRect(-s * .22, s * .24, s * .44, s * .56); c.fillRect(-s * .7, s * .1, s * .32, s * .3); c.fillRect(s * .38, s * .1, s * .32, s * .3);
     },
     pin: function (c, s, col) { c.fillStyle = col; c.beginPath(); c.arc(0, -s * .3, s * .62, Math.PI * .82, Math.PI * 2.18); c.lineTo(0, s * .92); c.closePath(); c.fill(); c.fillStyle = cutCol(col); c.beginPath(); c.arc(0, -s * .3, s * .24, 0, 6.283); c.fill(); },
-    coinF: function (c, s, col) { c.fillStyle = col; c.beginPath(); c.arc(0, 0, s, 0, 6.283); c.fill(); c.strokeStyle = cutCol(col); c.lineWidth = s * .1; c.beginPath(); c.arc(0, 0, s * .74, 0, 6.283); c.stroke(); rawText(c, "$", 0, s * .06, Math.round(s * 1.15), cutCol(col), 900, "center"); },
+    coinF: function (c, s, col) { c.fillStyle = col; c.beginPath(); c.arc(0, 0, s, 0, 6.283); c.fill(); c.strokeStyle = cutCol(col); c.lineWidth = s * .1; c.beginPath(); c.arc(0, 0, s * .74, 0, 6.283); c.stroke(); rawText(c, "£", 0, s * .06, Math.round(s * 1.15), cutCol(col), 900, "center"); },
     tools: function (c, s, col) { c.strokeStyle = col; c.lineWidth = s * .24; c.lineCap = "round"; c.beginPath(); c.moveTo(-s * .8, s * .8); c.lineTo(s * .45, -s * .45); c.stroke(); c.fillStyle = col; c.beginPath(); c.arc(s * .58, -s * .58, s * .4, 0, 6.283); c.fill(); c.fillStyle = cutCol(col); c.beginPath(); c.arc(s * .7, -s * .7, s * .16, 0, 6.283); c.fill(); },
     star: function (c, s, col) { c.fillStyle = col; c.beginPath(); for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? s * .45 : s; c.lineTo(Math.cos(a) * r, Math.sin(a) * r); } c.closePath(); c.fill(); },
     truckF: function (c, s, col) { c.fillStyle = col; rr(c, -s, -s * .55, s * 1.25, s * 1.05, s * .12); c.fill(); rr(c, s * .3, -s * .15, s * .7, s * .65, s * .14); c.fill(); c.fillStyle = cutCol(col); c.fillRect(s * .45, -s * .02, s * .3, s * .22); c.fillStyle = col; c.beginPath(); c.arc(-s * .5, s * .62, s * .24, 0, 6.283); c.arc(s * .62, s * .62, s * .24, 0, 6.283); c.fill(); c.fillStyle = cutCol(col); c.beginPath(); c.arc(-s * .5, s * .62, s * .1, 0, 6.283); c.arc(s * .62, s * .62, s * .1, 0, 6.283); c.fill(); },
@@ -189,8 +189,8 @@
     return ["bulbF", "chartF", "people", "gearF", "globeF"][i % 5];
   }
   var CYCLE5 = ["accent", "good", "warn", "accent2", "bad"];
-  function money(v) { var s = Math.abs(v) >= 1000 ? Math.abs(v).toLocaleString("en-US") : String(Math.abs(v)); return (v < 0 ? "-" : "") + "$" + s; }
-  function usd(v) { return "$" + v.toLocaleString("en-US"); }
+  function money(v) { var s = Math.abs(v) >= 1000 ? Math.abs(v).toLocaleString("en-US") : String(Math.abs(v)); return (v < 0 ? "-" : "") + "£" + s; }
+  function usd(v) { return "£" + v.toLocaleString("en-US"); }
   function wfBars(steps, fmt, extra) { var o = { steps: steps, fmt: fmt }; if (extra) for (var k in extra) o[k] = extra[k]; return { wf: o }; }
   function splitHead(s) { var m = String(s).match(/^([^:]{2,34}):\s*(.+)$/); return m ? { h: m[1], b: m[2] } : { h: "", b: String(s) }; }
   function fade(c, a, fn) { if (a <= 0) return; c.save(); c.globalAlpha *= Math.min(1, a); fn(); c.restore(); }
@@ -239,12 +239,12 @@
     vals.forEach(function (d) { mx = Math.max(mx, d.v); mn = Math.min(mn, d.v); });
     var span = mx - mn || 1, Tp = R.y + 60, B = R.y + R.h - 56, Hh = B - Tp, zero = Tp + mx / span * Hh, bw = Math.min(110, (R.w - 60) / n - 30), gap = (R.w - 60 - bw * n) / n;
     if (mn < 0) { c.fillStyle = hexA(P.bad, .07); c.fillRect(R.x + 30, zero, R.w - 30, B - zero + 10); }
-    line(c, R.x + 30, zero, R.x + R.w, zero, hexA(P.ink, .6), 2); T(c, "$0", R.x + 24, zero - 12, 13, P.muted, 700, "right");
+    line(c, R.x + 30, zero, R.x + R.w, zero, hexA(P.ink, .6), 2); T(c, "£0", R.x + 24, zero - 12, 13, P.muted, 700, "right");
     vals.forEach(function (d, i) {
       var a = stage(p, i, n), x = R.x + 40 + gap / 2 + i * (bw + gap), h = Math.abs(d.v) / span * Hh * a, col = d.v < 0 ? P.bad : P.good;
       var y = d.v >= 0 ? zero - h : zero;
       if (h > .5) { c.fillStyle = barFill(c, x, y, bw, h, col); rr(c, x, y, bw, h, 8); c.fill(); }
-      fade(c, a * 1.5, function () { T(c, (d.v < 0 ? "-$" : "$") + Math.abs(d.v / 1000) + "k", x + bw / 2, d.v >= 0 ? y - 16 : y + h + 16, 18, P.ink, 850, "center"); });
+      fade(c, a * 1.5, function () { T(c, (d.v < 0 ? "-£" : "£") + Math.abs(d.v / 1000) + "k", x + bw / 2, d.v >= 0 ? y - 16 : y + h + 16, 18, P.ink, 850, "center"); });
       T(c, d.l, x + bw / 2, R.y + R.h - 14, 14, P.muted, 750, "center");
     });
     if (o.note) T(c, o.note, R.x + R.w / 2, R.y + 18, 16, P.warn, 800, "center", R.w - 20);
@@ -255,7 +255,7 @@
   function dBreakEven(c, R, p, o) {
     var fc = o.fc != null ? o.fc : 2000, vc = o.vc != null ? o.vc : 2, pr = o.pr != null ? o.pr : 6;
     var maxQ = o.maxQ || 1000, maxV = o.maxV || Math.max(6000, fc * 3);
-    var cur = o.cur || "$", unit = o.unit || "loaves";
+    var cur = o.cur || "£", unit = o.unit || "loaves";
     var L = R.x + 92, Rr = R.x + R.w - 16, Tp = R.y + 42, B = R.y + R.h - 68;
     var bq = fc / (pr - vc), brev = bq * pr, all = !!o.static;
     function X(q) { return L + q / maxQ * (Rr - L); }
@@ -628,7 +628,7 @@
   function dLiability(c, R, p, o) {
     var cy = R.y + R.h / 2 - 34, bx = R.x + R.w * .56, t = ease(p * 2);
     box(c, bx, cy - 104, 270, 208, hexA(C("accent"), .14), C("accent"), 20); T(c, o.biz, bx + 135, cy - 76, 16, C("accent"), 850, "center", 250);
-    pic(c, "factory", bx + 135, cy - 8, 34, C("accent")); T(c, "Business debts: $100,000", bx + 135, cy + 74, 15, P.bad, 850, "center", 250);
+    pic(c, "factory", bx + 135, cy - 8, 34, C("accent")); T(c, "Business debts: £100,000", bx + 135, cy + 74, 15, P.bad, 850, "center", 250);
     for (var i = 0; i < o.owners; i++) {
       var oy = cy - (o.owners - 1) * 56 + i * 112, ox = R.x + 84;
       dot(c, ox, oy - 10, 34, hexA(P.warn, .15)); pic(c, "person", ox, oy - 10, 22, C("warn")); T(c, o.ownerLabel, ox, oy + 40, 13, P.muted, 700, "center", 150);
@@ -808,8 +808,8 @@
     cardBox(c, cx - 196, R.y + R.h - 146, 392, 106, C("warn"), 20); pic(c, "factory", cx - 134, R.y + R.h - 93, 26, C("warn"));
     T(c, "Subsidiary", cx + 30, R.y + R.h - 110, 20, P.muted, 800, "center"); T(c, "Vantara Assembly Works", cx + 30, R.y + R.h - 74, 20, P.ink, 900, "center", 250);
     fade(c, t, function () {
-      arrow(c, cx - 90, R.y + 134, cx - 90, R.y + R.h - 154, C("good"), 8); T(c, "$2m capital flows down", cx - 114, R.y + R.h / 2, 22, C("good"), 900, "right");
-      arrow(c, cx + 90, R.y + R.h - 154, cx + 90, R.y + 134, C("warn"), 8); T(c, "$600,000 profit returns", cx + 114, R.y + R.h / 2, 22, C("warn"), 900, "left");
+      arrow(c, cx - 90, R.y + 134, cx - 90, R.y + R.h - 154, C("good"), 8); T(c, "£2m capital flows down", cx - 114, R.y + R.h / 2, 22, C("good"), 900, "right");
+      arrow(c, cx + 90, R.y + R.h - 154, cx + 90, R.y + 134, C("warn"), 8); T(c, "£600,000 profit returns", cx + 114, R.y + R.h / 2, 22, C("warn"), 900, "left");
     });
   }
 
@@ -944,14 +944,14 @@
   /* ================================================================ scene specs
      Concept diagrams keyed "VIDEO_ID:sceneIndex", with the numbers from each scene's script (ported from the workspace player). */
   var TEACH = {
-    "VID_U1_01:1": { choice: { from: "One batch of resin", chosen: ["Custom deck", "$480"], forgone: ["Tail-pads", "$180"], note: "Opportunity cost = $180 (the forgone option)" } },
+    "VID_U1_01:1": { choice: { from: "One batch of resin", chosen: ["Custom deck", "£480"], forgone: ["Tail-pads", "£180"], note: "Opportunity cost = £180 (the forgone option)" } },
     "VID_U1_01:2": { hub: { center: "Factors of production", items: [{ l: "Land", s: "natural resources", i: "field", c: "good" }, { l: "Labour", s: "human effort", i: "person", c: "accent" }, { l: "Capital", s: "man-made resources", i: "factory", c: "warn" }, { l: "Enterprise", s: "risk-taking organiser", i: "bulb", c: "accent2" }] } },
-    "VID_U1_01:4": { wf: { steps: [{ l: "Selling price", v: 480, t: "total", c: "accent" }, { l: "Bought-in materials", v: 170, t: "down", c: "bad" }, { l: "Added value", t: "total", c: "good" }], fmt: function (v) { return "$" + v; } } },
+    "VID_U1_01:4": { wf: { steps: [{ l: "Selling price", v: 480, t: "total", c: "accent" }, { l: "Bought-in materials", v: 170, t: "down", c: "bad" }, { l: "Added value", t: "total", c: "good" }], fmt: function (v) { return "£" + v; } } },
     "VID_U1_02:0": { chain: { items: [{ l: "Primary", s: "extract resources", i: "field", c: "good" }, { l: "Secondary", s: "make goods", i: "factory", c: "warn" }, { l: "Tertiary", s: "provide services", i: "shop", c: "accent" }] } },
     "VID_U1_02:1": { chain: { hl: 0, items: [{ l: "Primary: Bramblefield Farms", s: "raw milk", i: "field", c: "good", tag: "farming, mining, forestry" }, { l: "Secondary", s: "manufacturing", i: "factory", c: "warn" }, { l: "Tertiary", s: "services", i: "shop", c: "accent" }] } },
     "VID_U1_02:2": { chain: { hl: 1, items: [{ l: "Primary", s: "raw milk", i: "field", c: "good" }, { l: "Secondary: Meadowline Dairy", s: "milk to cheese, yoghurt", i: "factory", c: "warn", tag: "goods are tangible" }, { l: "Tertiary", s: "services", i: "shop", c: "accent" }] } },
     "VID_U1_02:3": { chain: { hl: 2, items: [{ l: "Primary", s: "raw milk", i: "field", c: "good" }, { l: "Secondary", s: "cheese made", i: "factory", c: "warn" }, { l: "Tertiary: Harbourmart", s: "retail, banking, transport", i: "shop", c: "accent", tag: "services are intangible" }] } },
-    "VID_U1_02:4": { chain: { note: "Value is added at every stage: $2.00, $3.20, $4.50", items: [{ l: "Farm milk", i: "field", c: "good", price: "$2.00" }, { l: "Dairy sells cheese", i: "factory", c: "warn", price: "$3.20", add: "+$1.20" }, { l: "Shop sells", i: "shop", c: "accent", price: "$4.50", add: "+$1.30" }] } },
+    "VID_U1_02:4": { chain: { note: "Value is added at every stage: £2.00, £3.20, £4.50", items: [{ l: "Farm milk", i: "field", c: "good", price: "£2.00" }, { l: "Dairy sells cheese", i: "factory", c: "warn", price: "£3.20", add: "+£1.20" }, { l: "Shop sells", i: "shop", c: "accent", price: "£4.50", add: "+£1.30" }] } },
     "VID_U1_04:1": { liab: { biz: "Sole trader business", owners: 1, ownerLabel: "The owner", wall: false, result: "Unlimited liability: debts can reach the owner's savings" } },
     "VID_U1_04:2": { liab: { biz: "Partnership", owners: 2, ownerLabel: "Partner", wall: false, result: "Partners share skills, profit and unlimited liability" } },
     "VID_U1_04:3": { liab: { biz: "Private limited company (Ltd)", owners: 2, ownerLabel: "Shareholder", wall: true, result: "Limited liability: shareholders risk only their investment" } },
@@ -967,19 +967,19 @@
     "VID_U2_03:1": { funnel: { stages: [{ l: "Job analysis" }, { l: "Job description" }, { l: "Person specification" }, { l: "Advertise" }, { l: "Applications", n: "48" }, { l: "Shortlist", n: "4" }, { l: "Interview" }, { l: "Offer", n: "1 hire" }] } },
     "VID_U2_04:1": { loop: { barrier: 1, barrierLabel: "Barrier: noise, jargon, overload", nodes: [{ l: "Sender encodes", i: "person", c: "accent" }, { l: "Message via channel", i: "bars", c: "warn" }, { l: "Receiver decodes", i: "person", c: "good" }, { l: "Feedback", i: "bulb", c: "accent2" }] } },
     "VID_U2_04:4": { loop: { barrier: 1, barrierLabel: "Barriers break the loop", nodes: [{ l: "Sender", i: "person", c: "accent" }, { l: "Message", i: "bars", c: "warn" }, { l: "Receiver", i: "person", c: "good" }, { l: "Feedback", i: "bulb", c: "accent2" }] } },
-    "VID_U3_01:2": { donut: { share: 0.2, sub: "market share", a: "Verdant Crunch $1.6m", b: "Total market $8m" } },
+    "VID_U3_01:2": { donut: { share: 0.2, sub: "market share", a: "Verdant Crunch £1.6m", b: "Total market £8m" } },
     "VID_U3_01:4": { hub: { center: "Segmenting a market", items: [{ l: "Age", i: "people", c: "accent" }, { l: "Gender", i: "person", c: "accent2" }, { l: "Income", i: "coinF", c: "warn" }, { l: "Location", i: "pin", c: "good" }, { l: "Lifestyle", i: "star", c: "bad" }] } },
     "VID_U3_03:0": { hub: { center: "The marketing mix", items: [{ l: "Product", s: "design, brand, packaging", i: "bulb", c: "accent" }, { l: "Price", s: "what customers pay", i: "coinF", c: "warn" }, { l: "Place", s: "distribution", i: "truckF", c: "good" }, { l: "Promotion", s: "advertising, offers", i: "star", c: "accent2" }] } },
     "VID_U3_04:2": { hub: { center: "The four Ps", items: [{ l: "Product", i: "bulb", c: "accent" }, { l: "Price", i: "coinF", c: "warn" }, { l: "Place", i: "truckF", c: "good" }, { l: "Promotion", i: "star", c: "accent2" }] } },
     "VID_U3_03:2": { curve: { yl: "Sales (units)", xl: "Time", bands: [{ x0: 0, x1: .22, l: "Introduction", c: "accent" }, { x0: .22, x1: .5, l: "Growth", c: "good" }, { x0: .5, x1: .76, l: "Maturity", c: "warn" }, { x0: .76, x1: 1, l: "Decline", c: "bad" }], curves: [{ c: "accent", f: function (u) { return .95 * Math.exp(-Math.pow((u - .58) / .27, 2)) + .03; } }], marks: [{ x: .1, y: .1, l: "2k", c: "accent", at: .4, dy: -18 }, { x: .38, y: .6, l: "9k", c: "good", at: .5, dy: -18 }, { x: .6, y: .95, l: "14k", c: "warn", at: .6, dy: -18 }, { x: .88, y: .38, l: "6k", c: "bad", at: .7, dy: -18 }] } },
     "VID_U3_03:3": { curve: { yl: "Sales (units)", xl: "Time", bands: [{ x0: 0, x1: .22, l: "Introduction", c: "accent" }, { x0: .22, x1: .5, l: "Growth", c: "good" }, { x0: .5, x1: .76, l: "Maturity", c: "warn" }, { x0: .76, x1: 1, l: "Decline", c: "bad" }], curves: [{ c: "muted", dash: 1, f: function (u) { return .95 * Math.exp(-Math.pow((u - .58) / .27, 2)) + .03; }, l: "without action", lx: .92, ly: 22 }, { c: "good", delay: .4, f: function (u) { var b = .95 * Math.exp(-Math.pow((u - .58) / .27, 2)) + .03; return u < .66 ? b : Math.max(b, Math.min(.9, b + .45 * ease((u - .66) / .1))); }, l: "with extension strategy", lx: .86, ly: -20 }] } },
     "VID_U3_03:5": { curve: { yl: "Price", xl: "Time after launch", bands: [{ x0: 0, x1: .5, l: "Launch", c: "accent" }, { x0: .5, x1: 1, l: "Later", c: "good" }], curves: [{ c: "accent", f: function (u) { return .22 + .25 * u; }, l: "Penetration: low start, share", lx: .7, ly: 22 }, { c: "warn", delay: .3, f: function (u) { return .88 - .38 * ease(u * 1.1); }, l: "Skimming: high start", lx: .3, ly: -20 }] } },
-    "VID_U4_02:1": { wf: { steps: [{ l: "Fixed cost", v: 2000, t: "up", c: "muted" }, { l: "Variable: 1,000 x $2", v: 2000, t: "up", c: "warn" }, { l: "Total cost", t: "total", c: "accent" }] } },
+    "VID_U4_02:1": { wf: { steps: [{ l: "Fixed cost", v: 2000, t: "up", c: "muted" }, { l: "Variable: 1,000 x £2", v: 2000, t: "up", c: "warn" }, { l: "Total cost", t: "total", c: "accent" }] } },
     "VID_U4_02:2": { curve: { yl: "Average cost per unit", xl: "Output (scale of production)", bands: [{ x0: 0, x1: .5, l: "Economies of scale", c: "good" }, { x0: .5, x1: 1, l: "Diseconomies of scale", c: "bad" }], curves: [{ c: "accent", f: function (u) { return .2 + 2.2 * Math.pow(u - .5, 2); } }], marks: [{ x: .5, y: .2, l: "lowest average cost", c: "accent", at: .7, dy: 26 }] } },
-    "VID_U4_02:3": { wf: { steps: [{ l: "Variable cost", v: 2, t: "up", c: "warn" }, { l: "Contribution", v: 4, t: "up", c: "good" }, { l: "Selling price", t: "total", c: "accent" }], fmt: function (v) { return "$" + v; } } },
-    "VID_U4_02:4": { be: { fc: 2000, vc: 2, pr: 6, maxQ: 1000, maxV: 6000, cur: "$", unit: "loaves", xlabel: "Loaves sold (output)" } },
-    "VID_U4_02:5": { be: { fc: 2000, vc: 2, pr: 6, maxQ: 1000, maxV: 6000, cur: "$", unit: "loaves", xlabel: "Loaves sold (output)", static: true, profit: true } },
-    "VID_U4_02:6": { be: { fc: 2000, vc: 2, pr: 6, maxQ: 1000, maxV: 6000, cur: "$", unit: "loaves", xlabel: "Loaves sold (output)", static: true, mos: true, actualQ: 700 } },
+    "VID_U4_02:3": { wf: { steps: [{ l: "Variable cost", v: 2, t: "up", c: "warn" }, { l: "Contribution", v: 4, t: "up", c: "good" }, { l: "Selling price", t: "total", c: "accent" }], fmt: function (v) { return "£" + v; } } },
+    "VID_U4_02:4": { be: { fc: 2000, vc: 2, pr: 6, maxQ: 1000, maxV: 6000, cur: "£", unit: "loaves", xlabel: "Loaves sold (output)" } },
+    "VID_U4_02:5": { be: { fc: 2000, vc: 2, pr: 6, maxQ: 1000, maxV: 6000, cur: "£", unit: "loaves", xlabel: "Loaves sold (output)", static: true, profit: true } },
+    "VID_U4_02:6": { be: { fc: 2000, vc: 2, pr: 6, maxQ: 1000, maxV: 6000, cur: "£", unit: "loaves", xlabel: "Loaves sold (output)", static: true, mos: true, actualQ: 700 } },
     "VID_U4_0403:2": { be: { fc: 24000, vc: 9, pr: 15, maxQ: 8000, maxV: 120000, cur: "£", unit: "bottles", xlabel: "Output (bottles)", zones: false } },
     "VID_U4_0403:4": { be: { fc: 24000, vc: 9, pr: 15, maxQ: 8000, maxV: 120000, cur: "£", unit: "bottles", xlabel: "Output (bottles)", static: true, zones: true, zoneLabels: true } },
     "VID_U4_0403:5": { be: { fc: 24000, vc: 9, pr: 15, maxQ: 8000, maxV: 120000, cur: "£", unit: "bottles", xlabel: "Output (bottles)", static: true, mos: true, actualQ: 5500 } },
@@ -987,16 +987,16 @@
     "VID_U4_04:0": { map: { note: "Which site minimises total annual cost?" } },
     "VID_U4_04:2": { map: { note: "Qualitative: skills, reputation, quality of life" } },
     "VID_U4_04:3": { wf: { max: 520000, steps: [{ l: "Labour", v: 300000, t: "up", c: "accent" }, { l: "Transport", v: 80000, t: "up", c: "warn" }, { l: "Materials", v: 40000, t: "up", c: "accent2" }, { l: "Utilities", v: 60000, t: "up", c: "good" }, { l: "Incentive", v: 30000, t: "down", c: "bad" }, { l: "Site A total", t: "total", c: "accent" }] } },
-    "VID_U4_04:4": { wf: { max: 520000, ref: { v: 450000, l: "Site A: $450,000" }, steps: [{ l: "Labour", v: 360000, t: "up", c: "accent" }, { l: "Transport", v: 20000, t: "up", c: "warn" }, { l: "Materials", v: 70000, t: "up", c: "accent2" }, { l: "Utilities", v: 50000, t: "up", c: "good" }, { l: "Site B total", t: "total", c: "accent" }] } },
-    "VID_U4_04:5": { wf: { max: 560000, ref: { v: 500000, l: "Site B: $500,000" }, steps: [{ l: "Labour", v: 300000, t: "up", c: "accent" }, { l: "Transport now 140k", v: 140000, t: "up", c: "bad" }, { l: "Materials", v: 40000, t: "up", c: "accent2" }, { l: "Utilities", v: 60000, t: "up", c: "good" }, { l: "Incentive", v: 30000, t: "down", c: "muted" }, { l: "Site A now", t: "total", c: "accent" }] } },
+    "VID_U4_04:4": { wf: { max: 520000, ref: { v: 450000, l: "Site A: £450,000" }, steps: [{ l: "Labour", v: 360000, t: "up", c: "accent" }, { l: "Transport", v: 20000, t: "up", c: "warn" }, { l: "Materials", v: 70000, t: "up", c: "accent2" }, { l: "Utilities", v: 50000, t: "up", c: "good" }, { l: "Site B total", t: "total", c: "accent" }] } },
+    "VID_U4_04:5": { wf: { max: 560000, ref: { v: 500000, l: "Site B: £500,000" }, steps: [{ l: "Labour", v: 300000, t: "up", c: "accent" }, { l: "Transport now 140k", v: 140000, t: "up", c: "bad" }, { l: "Materials", v: 40000, t: "up", c: "accent2" }, { l: "Utilities", v: 60000, t: "up", c: "good" }, { l: "Incentive", v: 30000, t: "down", c: "muted" }, { l: "Site A now", t: "total", c: "accent" }] } },
     "VID_U5_02:2": { signed: { vals: [{ l: "Month 1", v: 16000 }, { l: "Month 2", v: 11000 }], note: "Closing cash balance each month" } },
     "VID_U5_02:3": { signed: { vals: [{ l: "Month 1", v: 16000 }, { l: "Month 2", v: 11000 }, { l: "Month 3", v: 1000 }, { l: "Month 4", v: -4000 }], note: "Month 4 goes negative: a cash shortfall" } },
     "VID_U5_03:1": { wf: { steps: [{ l: "Revenue", v: 120000, t: "total", c: "accent" }, { l: "Cost of sales", v: 45000, t: "down", c: "bad" }, { l: "Gross profit", t: "total", c: "good" }] } },
     "VID_U5_03:2": { wf: { steps: [{ l: "Gross profit", v: 75000, t: "total", c: "good" }, { l: "Expenses", v: 38000, t: "down", c: "bad" }, { l: "Profit", t: "total", c: "accent" }] } },
     "VID_U5_03:3": { wf: { steps: [{ l: "Profit", v: 37000, t: "total", c: "accent" }, { l: "Tax", v: 7000, t: "down", c: "bad" }, { l: "Dividends", v: 10000, t: "down", c: "warn" }, { l: "Retained profit", t: "total", c: "good" }] } },
-    "VID_U5_04:1": { bal: { lt: "Assets", rt: "Liabilities + equity", left: [{ l: "Non-current", v: 180000, c: "accent" }, { l: "Current", v: 50000, c: "good" }], right: [], tilt0: -0.16, tiltEnd: -0.16, scale: 230000, note: "Total assets $230,000" } },
-    "VID_U5_04:2": { bal: { lt: "Assets $230k", rt: "Liabilities $110k", left: [{ l: "Non-current", v: 180000, c: "accent" }, { l: "Current", v: 50000, c: "good" }], right: [{ l: "Non-current liab.", v: 70000, c: "warn" }, { l: "Current liab.", v: 40000, c: "bad" }], tilt0: -0.16, tiltEnd: -0.12, scale: 230000, note: "Gap of $120,000: equity still to be added" } },
-    "VID_U5_04:3": { bal: { lt: "Total assets $230k", rt: "Liabilities + equity $230k", left: [{ l: "Non-current", v: 180000, c: "accent" }, { l: "Current", v: 50000, c: "good" }], right: [{ l: "Non-current liab.", v: 70000, c: "warn" }, { l: "Current liab.", v: 40000, c: "bad" }, { l: "Equity", v: 120000, c: "accent2" }], tilt0: -0.12, tiltEnd: 0, scale: 230000, note: "Balanced: assets = liabilities + equity" } },
+    "VID_U5_04:1": { bal: { lt: "Assets", rt: "Liabilities + equity", left: [{ l: "Non-current", v: 180000, c: "accent" }, { l: "Current", v: 50000, c: "good" }], right: [], tilt0: -0.16, tiltEnd: -0.16, scale: 230000, note: "Total assets £230,000" } },
+    "VID_U5_04:2": { bal: { lt: "Assets £230k", rt: "Liabilities £110k", left: [{ l: "Non-current", v: 180000, c: "accent" }, { l: "Current", v: 50000, c: "good" }], right: [{ l: "Non-current liab.", v: 70000, c: "warn" }, { l: "Current liab.", v: 40000, c: "bad" }], tilt0: -0.16, tiltEnd: -0.12, scale: 230000, note: "Gap of £120,000: equity still to be added" } },
+    "VID_U5_04:3": { bal: { lt: "Total assets £230k", rt: "Liabilities + equity £230k", left: [{ l: "Non-current", v: 180000, c: "accent" }, { l: "Current", v: 50000, c: "good" }], right: [{ l: "Non-current liab.", v: 70000, c: "warn" }, { l: "Current liab.", v: 40000, c: "bad" }, { l: "Equity", v: 120000, c: "accent2" }], tilt0: -0.12, tiltEnd: 0, scale: 230000, note: "Balanced: assets = liabilities + equity" } },
     "VID_U6_01:1": { curve: { yl: "Output (GDP)", xl: "Time", bands: [{ x0: 0, x1: .25, l: "Growth", c: "good" }, { x0: .25, x1: .5, l: "Boom", c: "warn" }, { x0: .5, x1: .75, l: "Recession", c: "bad" }, { x0: .75, x1: 1, l: "Slump", c: "accent2" }], curves: [{ c: "muted", dash: 1, f: function () { return .5; }, l: "trend", lx: .05, ly: -14 }, { c: "accent", f: function (u) { return .5 + .36 * Math.sin(u * 6.283 - .8); } }] } },
     "VID_U6_02:1": { wf: { steps: [{ l: "Private cost: treatment", v: 150000, t: "up", c: "accent" }, { l: "External cost: harm to town", v: 400000, t: "up", c: "bad" }, { l: "Social cost", t: "total", c: "accent2" }] } },
     "VID_U6_02:3": { pillars: { roof: "SUSTAINABLE DEVELOPMENT", items: [{ l: "Economic", s: "profit", i: "coin", c: "warn" }, { l: "Social", s: "fairness", i: "people", c: "accent" }, { l: "Environmental", s: "care", i: "field", c: "good" }] } },
@@ -1007,34 +1007,34 @@
   };
   var TEACH2 = {
     "VID_U1_01:3": { chain: { note: "Output rises from 4 to 10 decks a week", items: [{ l: "Shape", i: "tools", c: "accent" }, { l: "Resin", i: "factory", c: "warn" }, { l: "Sand", i: "gearF", c: "good" }, { l: "Pack", i: "cartF", c: "accent2" }] } },
-    "VID_U1_01:5": { pairs: { la: "Before", lb: "After", pairs: [{ l: "Added value per deck", a: 310, b: 360, pre: "$" }] } },
-    "VID_U1_01:7": wfBars([{ l: "Price", v: 520, t: "total", c: "accent" }, { l: "Bought-in materials", v: 200, t: "down", c: "bad" }, { l: "Added value", t: "total", c: "good" }], function (v) { return "$" + v; }),
+    "VID_U1_01:5": { pairs: { la: "Before", lb: "After", pairs: [{ l: "Added value per deck", a: 310, b: 360, pre: "£" }] } },
+    "VID_U1_01:7": wfBars([{ l: "Price", v: 520, t: "total", c: "accent" }, { l: "Bought-in materials", v: 200, t: "down", c: "bad" }, { l: "Added value", t: "total", c: "good" }], function (v) { return "£" + v; }),
     "VID_U1_01:0": { cols: [{ h: "Need", b: "Essential for survival", i: "shieldF" }, { h: "Want", b: "Not essential for survival", i: "bulbF" }, { h: "Scarcity", b: "Unlimited wants, scarce resources", i: "scale" }] },
     "VID_U1_02:5": { curve: { yl: "Share of jobs", xl: "Time", bands: [{ x0: 0, x1: .4, l: "Industrialisation", c: "warn" }, { x0: .4, x1: 1, l: "De-industrialisation", c: "accent2" }], curves: [{ c: "good", f: function (u) { return .55 - .4 * ease(u * 1.2); }, l: "Primary", lx: .9, ly: 20 }, { c: "warn", delay: .3, f: function (u) { return .15 + .32 * Math.sin(Math.min(1, u * 1.2) * 3.0); }, l: "Secondary", lx: .5, ly: -22 }, { c: "accent", delay: .5, f: function (u) { return .2 + .5 * ease(u); }, l: "Tertiary (services)", lx: .88, ly: -20 }] } },
     "VID_U1_03:2": { hub: { center: "Business size", items: [{ l: "Employees", s: "number of staff", i: "people", c: "accent" }, { l: "Output / sales", s: "value or volume", i: "chartF", c: "good" }, { l: "Capital employed", s: "money invested", i: "coinF", c: "warn" }] } },
-    "VID_U1_03:3": { pairs: { la: "Launch", lb: "Later", pairs: [{ l: "Staff", a: 40, b: 120 }, { l: "Sales", a: 1.2, b: 3.8, pre: "$", suf: "m" }, { l: "Capital employed", a: 0.4, b: 1.1, pre: "$", suf: "m" }] } },
+    "VID_U1_03:3": { pairs: { la: "Launch", lb: "Later", pairs: [{ l: "Staff", a: 40, b: 120 }, { l: "Sales", a: 1.2, b: 3.8, pre: "£", suf: "m" }, { l: "Capital employed", a: 0.4, b: 1.1, pre: "£", suf: "m" }] } },
     "VID_U1_04:0": { hub: { center: "Business forms", items: [{ l: "Sole trader", i: "person", c: "accent" }, { l: "Partnership", i: "people", c: "warn" }, { l: "Private Ltd", i: "shop", c: "good" }, { l: "Public Plc", i: "bankF", c: "accent2" }, { l: "Franchise", i: "cartF", c: "bad" }, { l: "Joint venture", i: "globeF", c: "accent" }, { l: "Public corporation", i: "factory", c: "warn" }] } },
     "VID_U1_05:0": { hub: { center: "Objectives", items: [{ l: "Survival", i: "shieldF", c: "accent" }, { l: "Profit", i: "coinF", c: "warn" }, { l: "Growth", i: "chartF", c: "good" }, { l: "Market share", i: "globeF", c: "accent2" }, { l: "CSR", i: "people", c: "bad" }] } },
     "VID_U1_05:1": { smart: [{ k: "S", h: "Specific", t: "patient meal rating" }, { k: "M", h: "Measurable", t: "70% to 85%" }, { k: "A", h: "Achievable", t: "train the team, two menus" }, { k: "T", h: "Time-bound", t: "twelve months" }] },
     "VID_U1_05:5": { chain: { note: "Objectives change as the firm matures", items: [{ l: "Start: survival", i: "shieldF", c: "accent" }, { l: "Next: growth", i: "chartF", c: "good" }, { l: "Later: market share", i: "globeF", c: "warn" }] } },
     "VID_U2_01:0": wfBars([{ l: "Target tops per day", v: 200, t: "total", c: "accent" }, { l: "Missing (absence 12%)", v: 40, t: "down", c: "bad" }, { l: "Actual tops per day", t: "total", c: "good" }], function (v) { return String(v); }),
-    "VID_U2_01:2": { chain: { note: "160 tops x $0.40 = $64 a day", items: [{ l: "Time the seam", i: "clock", c: "accent" }, { l: "Standard: 20 tops/hour", i: "chartF", c: "warn" }, { l: "Piece rate $0.40", i: "coinF", c: "good" }, { l: "160 tops = $64", i: "cartF", c: "accent2" }] } },
+    "VID_U2_01:2": { chain: { note: "160 tops x £0.40 = £64 a day", items: [{ l: "Time the seam", i: "clock", c: "accent" }, { l: "Standard: 20 tops/hour", i: "chartF", c: "warn" }, { l: "Piece rate £0.40", i: "coinF", c: "good" }, { l: "160 tops = £64", i: "cartF", c: "accent2" }] } },
     "VID_U2_01:5": { chain: { items: [{ l: "Because: repetitive seams", i: "gearF", c: "bad" }, { l: "Therefore: rotation and recognition", i: "people", c: "warn" }, { l: "So: higher effort and output", i: "chartF", c: "good" }] } },
     "VID_U2_01:6": { pairs: { la: "Before", lb: "After trial", pairs: [{ l: "Output (tops)", a: 160, b: 215 }, { l: "Absence", a: 12, b: 7, suf: "%" }, { l: "Waste", a: 8, b: 4, suf: "%" }] } },
     "VID_U2_02:0": { org: true },
     "VID_U2_02:3": { chain: { note: "Responsibility stays with the manager", items: [{ l: "Plan", i: "doc", c: "accent" }, { l: "Organise", i: "people", c: "good" }, { l: "Coordinate", i: "gearF", c: "warn" }, { l: "Command", i: "bulbF", c: "accent2" }, { l: "Control", i: "shieldF", c: "bad" }] } },
     "VID_U2_02:4": { pairs: { la: "Before", lb: "After", pairs: [{ l: "Staff", a: 40, b: 32 }] } },
-    "VID_U2_02:6": { pairs: { la: "Before union", lb: "After agreement", pairs: [{ l: "Hourly pay", a: 12.0, b: 12.6, pre: "$" }] } },
+    "VID_U2_02:6": { pairs: { la: "Before union", lb: "After agreement", pairs: [{ l: "Hourly pay", a: 12.0, b: 12.6, pre: "£" }] } },
     "VID_U2_02:8": { pairs: { la: "Start of year", lb: "End of year", pairs: [{ l: "Approval days", a: 6, b: 1 }, { l: "Staff", a: 40, b: 32 }, { l: "Daily consignments", a: 120, b: 134 }] } },
-    "VID_U2_03:2": { pairs: { la: "Internal hire", lb: "External hire", pairs: [{ l: "Days to fill", a: 12, b: 35 }, { l: "Training cost", a: 600, b: 2400, pre: "$" }] } },
+    "VID_U2_03:2": { pairs: { la: "Internal hire", lb: "External hire", pairs: [{ l: "Days to fill", a: 12, b: 35 }, { l: "Training cost", a: 600, b: 2400, pre: "£" }] } },
     "VID_U2_03:3": { funnel: { stages: [{ l: "48 CVs received", n: "48" }, { l: "Shortlisted", n: "12" }, { l: "References and tests", n: "" }, { l: "Interviews", n: "4" }, { l: "Offer matched to person spec", n: "1" }] } },
     "VID_U2_03:5": wfBars([{ l: "Induction", v: 200, t: "total", c: "accent" }, { l: "On-the-job", v: 600, t: "total", c: "warn" }, { l: "Off-the-job", v: 2400, t: "total", c: "bad" }], usd),
-    "VID_U2_03:6": { pairs: { la: "External route", lb: "Internal route (Priya)", pairs: [{ l: "Training cost", a: 2400, b: 600, pre: "$" }, { l: "Days to start", a: 35, b: 12 }] } },
-    "VID_U2_04:3": wfBars([{ l: "Meeting", v: 0, t: "total", c: "good" }, { l: "Email", v: 0.02, t: "total", c: "accent" }, { l: "Text", v: 0.05, t: "total", c: "warn" }, { l: "Letter", v: 0.85, t: "total", c: "bad" }], function (v) { return "$" + v.toFixed(2); }),
+    "VID_U2_03:6": { pairs: { la: "External route", lb: "Internal route (Priya)", pairs: [{ l: "Training cost", a: 2400, b: 600, pre: "£" }, { l: "Days to start", a: 35, b: 12 }] } },
+    "VID_U2_04:3": wfBars([{ l: "Meeting", v: 0, t: "total", c: "good" }, { l: "Email", v: 0.02, t: "total", c: "accent" }, { l: "Text", v: 0.05, t: "total", c: "warn" }, { l: "Letter", v: 0.85, t: "total", c: "bad" }], function (v) { return "£" + v.toFixed(2); }),
     "VID_U2_04:6": { pairs: { la: "Before", lb: "After new handover", pairs: [{ l: "Missed callbacks a day", a: 18, b: 4 }, { l: "Complaints", a: 6, b: 2, suf: "%" }, { l: "Resolution", a: 58, b: 74, suf: "%" }] } },
     "VID_U3_01:1": { loop: { nodes: [{ l: "Customer need", i: "people", c: "accent" }, { l: "Product made", i: "factory", c: "warn" }, { l: "Satisfaction", i: "check", c: "good" }, { l: "Loyalty", i: "star", c: "accent2" }] } },
     "VID_U3_01:5": { hub: { center: "Spending shifts", items: [{ l: "Income, age, tech", i: "coinF", c: "accent" }, { l: "Fashion, climate", i: "chartF", c: "warn" }, { l: "Rivals respond", i: "people", c: "bad" }] } },
-    "VID_U3_01:6": { donut: { share: 0.2, sub: "of packs sold", a: "400,000 sold = $1.6m", b: "2,000,000 in market" } },
+    "VID_U3_01:6": { donut: { share: 0.2, sub: "of packs sold", a: "400,000 sold = £1.6m", b: "2,000,000 in market" } },
     "VID_U3_02:1": { cols: [{ h: "Primary", b: "Original, direct data (fieldwork)", i: "people" }, { h: "Secondary", b: "Data already collected (desk research)", i: "doc" }] },
     "VID_U3_02:4": { samp: { mode: "random", title: "Random sample: everyone has an equal chance", note: "Quota sampling instead fixes the mix by group" } },
     "VID_U3_02:5": { samp: { mode: "bias", title: "A biased sample", note: "Bias ruins reliability: check size and data age" } },
@@ -1042,24 +1042,24 @@
     "VID_U3_03:1": { hub: { center: "Product", items: [{ l: "Brand image", s: "distinguishes rivals", i: "star", c: "accent" }, { l: "Packaging", s: "protects and promotes", i: "cartF", c: "warn" }, { l: "New products", s: "win buyers", i: "bulbF", c: "good" }] } },
     "VID_U3_03:6": { chain: { note: "Direct keeps control; indirect widens reach", items: [{ l: "Producer", i: "factory", c: "accent" }, { l: "Wholesaler", i: "truckF", c: "warn" }, { l: "Retailer", i: "shop", c: "good" }, { l: "Buyer", i: "people", c: "accent2" }] } },
     "VID_U3_04:1": { funnel: { stages: [{ l: "Target: eco-focused households" }, { l: "Positioning: affordable, trustworthy" }, { l: "Awareness", n: "" }, { l: "Interest", n: "" }, { l: "Loyalty", n: "" }] } },
-    "VID_U3_04:3": wfBars([{ l: "Home revenue", v: 2000000, t: "up", c: "accent" }, { l: "New country adds", v: 600000, t: "up", c: "good" }, { l: "Total", t: "total", c: "accent2" }], function (v) { return "$" + (v / 1000000).toFixed(1) + "m"; }),
+    "VID_U3_04:3": wfBars([{ l: "Home revenue", v: 2000000, t: "up", c: "accent" }, { l: "New country adds", v: 600000, t: "up", c: "good" }, { l: "Total", t: "total", c: "accent2" }], function (v) { return "£" + (v / 1000000).toFixed(1) + "m"; }),
     "VID_U4_01:1": { frac: { top: { l: "Total output", v: "1,200 frames" }, bottom: { l: "Number of workers", v: "20 workers" }, op: "divided by", res: "60", rl: "frames per worker" } },
     "VID_U4_01:2": { iconr: { rows: [{ title: "LABOUR-INTENSIVE", people: 20, machines: 2, ratio: "10 workers per machine" }, { title: "CAPITAL-INTENSIVE", people: 8, machines: 16, ratio: "0.5 workers per machine" }] } },
     "VID_U4_01:3": { chain: { items: [{ l: "Lean: fewer inputs, less waste", i: "shieldF", c: "accent" }, { l: "Just in time: stock arrives when needed", i: "truckF", c: "warn" }, { l: "Kaizen: continuous improvement", i: "chartF", c: "good" }] } },
     "VID_U4_01:4": { hub: { center: "Seven wastes", items: [{ l: "Overproduction", i: "factory", c: "bad" }, { l: "Waiting", i: "clock", c: "warn" }, { l: "Transport", i: "truckF", c: "accent" }, { l: "Over-processing", i: "gearF", c: "accent2" }, { l: "Inventory", i: "cartF", c: "good" }, { l: "Motion", i: "people", c: "warn" }, { l: "Defects", i: "cross", c: "bad" }] } },
     "VID_U4_01:5": { chain: { items: [{ l: "Job: one bespoke frame", i: "tools", c: "accent" }, { l: "Batch: ten red, then ten blue", i: "cartF", c: "warn" }, { l: "Flow: continuous high-volume line", i: "factory", c: "good" }] } },
     "VID_U4_01:6": { chain: { items: [{ l: "CAD: design on screen", i: "doc", c: "accent" }, { l: "CAM: computer-controlled machines", i: "gearF", c: "warn" }, { l: "Automation: minimal human control", i: "factory", c: "good" }] } },
-    "VID_U4_02:0": wfBars([{ l: "Rent a month (fixed)", v: 2000, t: "total", c: "muted" }, { l: "Flour and energy per loaf", v: 2, t: "total", c: "warn" }, { l: "Price per loaf", v: 6, t: "total", c: "good" }], function (v) { return "$" + v.toLocaleString("en-US"); }, { max: 2400 }),
-    "VID_U4_02:8": { be: { fc: 2400, vc: 2, pr: 6, maxQ: 1000, maxV: 7200, cur: "$", unit: "loaves", xlabel: "Loaves sold (output)", static: true } },
+    "VID_U4_02:0": wfBars([{ l: "Rent a month (fixed)", v: 2000, t: "total", c: "muted" }, { l: "Flour and energy per loaf", v: 2, t: "total", c: "warn" }, { l: "Price per loaf", v: 6, t: "total", c: "good" }], function (v) { return "£" + v.toLocaleString("en-US"); }, { max: 2400 }),
+    "VID_U4_02:8": { be: { fc: 2400, vc: 2, pr: 6, maxQ: 1000, maxV: 7200, cur: "£", unit: "loaves", xlabel: "Loaves sold (output)", static: true } },
     "VID_U4_03:1": { qc: true },
     "VID_U4_03:2": { chain: { items: [{ l: "TQM: quality is everyone's job", i: "people", c: "accent" }, { l: "Kaizen loops every week", i: "chartF", c: "warn" }, { l: "Quality circles fix defects at source", i: "shieldF", c: "good" }] } },
     "VID_U4_03:3": wfBars([{ l: "Northgate defects", v: 5, t: "total", c: "bad" }, { l: "Gap to close", v: 4, t: "down", c: "warn" }, { l: "Industry leader", t: "total", c: "good" }], function (v) { return v + "%"; }),
-    "VID_U4_03:4": { frac: { top: { l: "Defective units a week (5% of 2,000)", v: "100 units" }, bottom: { l: "Rework cost each", v: "$12" }, op: "multiplied by", res: "$1,200", rl: "failure cost a week" } },
+    "VID_U4_03:4": { frac: { top: { l: "Defective units a week (5% of 2,000)", v: "100 units" }, bottom: { l: "Rework cost each", v: "£12" }, op: "multiplied by", res: "£1,200", rl: "failure cost a week" } },
     "VID_U4_03:5": wfBars([{ l: "Before (100 defects)", v: 1200, t: "total", c: "bad" }, { l: "Saving", v: 720, t: "down", c: "good" }, { l: "After (40 defects)", t: "total", c: "accent" }], usd),
     "VID_U4_03:6": { cols: [{ h: "Internal failure", b: "Scrap and rework", i: "factory" }, { h: "External failure", b: "Returns and lost goodwill", i: "people" }, { h: "Prevention", b: "Stops defects upstream", i: "shieldF" }] },
     "VID_U4_04:1": wfBars([{ l: "Labour", v: 300000, t: "up", c: "accent" }, { l: "Transport", v: 80000, t: "up", c: "warn" }, { l: "Materials", v: 40000, t: "up", c: "accent2" }, { l: "Utilities", v: 60000, t: "up", c: "good" }, { l: "Site A before incentive", t: "total", c: "muted" }], usd, { max: 520000 }),
     "VID_U4_04:6": { map: { chosen: 1, note: "Buyers cluster near the capital: the cheaper site changes" } },
-    "VID_U4_04:8": wfBars([{ l: "Labour", v: 300000, t: "up", c: "accent" }, { l: "Transport now 160k", v: 160000, t: "up", c: "bad" }, { l: "Materials", v: 40000, t: "up", c: "accent2" }, { l: "Utilities", v: 60000, t: "up", c: "good" }, { l: "Incentive", v: 30000, t: "down", c: "muted" }, { l: "Site A now", t: "total", c: "accent" }], usd, { max: 600000, ref: { v: 500000, l: "Site B: $500,000" } }),
+    "VID_U4_04:8": wfBars([{ l: "Labour", v: 300000, t: "up", c: "accent" }, { l: "Transport now 160k", v: 160000, t: "up", c: "bad" }, { l: "Materials", v: 40000, t: "up", c: "accent2" }, { l: "Utilities", v: 60000, t: "up", c: "good" }, { l: "Incentive", v: 30000, t: "down", c: "muted" }, { l: "Site A now", t: "total", c: "accent" }], usd, { max: 600000, ref: { v: 500000, l: "Site B: £500,000" } }),
     "VID_U5_01:1": { hub: { center: "Why finance?", items: [{ l: "Start-up capital", i: "coinF", c: "accent" }, { l: "Expansion, new technology", i: "factory", c: "warn" }, { l: "Short term: under a year", i: "clock", c: "good" }, { l: "Long term: over a year", i: "bankF", c: "accent2" }] } },
     "VID_U5_01:2": wfBars([{ l: "Moulding machine", v: 50000, t: "up", c: "accent" }, { l: "Stock", v: 12000, t: "up", c: "warn" }, { l: "Total need", t: "total", c: "bad" }], usd),
     "VID_U5_01:3": wfBars([{ l: "Owner's savings", v: 10000, t: "up", c: "accent" }, { l: "Retained profit", v: 12000, t: "up", c: "good" }, { l: "Sale of trailer", v: 3000, t: "up", c: "warn" }, { l: "Internal total", t: "total", c: "accent2" }], usd),
@@ -1070,15 +1070,15 @@
     "VID_U5_03:5": wfBars([{ l: "Revenue", v: 120000, t: "total", c: "accent" }, { l: "Costs take", v: 83000, t: "down", c: "bad" }, { l: "Profit", t: "total", c: "good" }], usd),
     "VID_U5_03:7": wfBars([{ l: "Revenue", v: 120000, t: "total", c: "accent" }, { l: "Cost of sales", v: 45000, t: "down", c: "bad" }, { l: "Expenses", v: 38000, t: "down", c: "bad" }, { l: "Tax", v: 7000, t: "down", c: "warn" }, { l: "Dividends", v: 10000, t: "down", c: "warn" }, { l: "Retained profit", t: "total", c: "good" }], usd),
     "VID_U5_04:0": { bal: { lt: "Assets", rt: "Liabilities + equity", left: [], right: [], tilt0: 0, tiltEnd: 0, scale: 230000, note: "Assets on the left, liabilities and equity on the right" } },
-    "VID_U5_04:4": { frac: { top: { l: "Total assets", v: "$230,000" }, bottom: { l: "Current liabilities", v: "$40,000" }, op: "minus", res: "$190,000", rl: "capital employed" } },
-    "VID_U5_04:5": { frac: { top: { l: "Current assets", v: "$50,000" }, bottom: { l: "Current liabilities", v: "$40,000" }, op: "divided by", res: "1.25 : 1", rl: "current ratio", barTitle: "Acid-test: remove inventory ($24,000)", bar: [26000, 50000, "Without inventory $26,000", "Current assets $50,000"] } },
-    "VID_U5_04:7": { bal: { lt: "Total assets $230k", rt: "Liabilities + equity $230k", left: [{ l: "Non-current", v: 180000, c: "accent" }, { l: "Current", v: 50000, c: "good" }], right: [{ l: "Non-current liab.", v: 70000, c: "warn" }, { l: "Current liab.", v: 40000, c: "bad" }, { l: "Equity", v: 120000, c: "accent2" }], tilt0: 0, tiltEnd: 0, scale: 230000, note: "Assets = liabilities + equity" } },
+    "VID_U5_04:4": { frac: { top: { l: "Total assets", v: "£230,000" }, bottom: { l: "Current liabilities", v: "£40,000" }, op: "minus", res: "£190,000", rl: "capital employed" } },
+    "VID_U5_04:5": { frac: { top: { l: "Current assets", v: "£50,000" }, bottom: { l: "Current liabilities", v: "£40,000" }, op: "divided by", res: "1.25 : 1", rl: "current ratio", barTitle: "Acid-test: remove inventory (£24,000)", bar: [26000, 50000, "Without inventory £26,000", "Current assets £50,000"] } },
+    "VID_U5_04:7": { bal: { lt: "Total assets £230k", rt: "Liabilities + equity £230k", left: [{ l: "Non-current", v: 180000, c: "accent" }, { l: "Current", v: 50000, c: "good" }], right: [{ l: "Non-current liab.", v: 70000, c: "warn" }, { l: "Current liab.", v: 40000, c: "bad" }, { l: "Equity", v: 120000, c: "accent2" }], tilt0: 0, tiltEnd: 0, scale: 230000, note: "Assets = liabilities + equity" } },
     "VID_U5_05:0": wfBars([{ l: "Revenue", v: 200000, t: "total", c: "accent" }, { l: "Cost of sales", v: 120000, t: "down", c: "bad" }, { l: "Expenses", v: 50000, t: "down", c: "warn" }, { l: "Profit", t: "total", c: "good" }], usd),
-    "VID_U5_05:1": { frac: { top: { l: "Current assets", v: "$90,000" }, bottom: { l: "Current liabilities", v: "$60,000" }, op: "divided by", res: "1.50 : 1", rl: "current ratio", barTitle: "Assets cover liabilities 1.5 times", bar: [60000, 90000, "Liabilities $60,000", "Assets $90,000"] } },
-    "VID_U5_05:2": { frac: { top: { l: "Current assets minus stock", v: "$90,000 - $18,000" }, bottom: { l: "Current liabilities", v: "$60,000" }, op: "divided by", res: "1.20 : 1", rl: "acid-test ratio", barTitle: "Stock removed", bar: [60000, 72000, "Liabilities $60,000", "Assets without stock $72,000"] } },
-    "VID_U5_05:3": { frac: { top: { l: "Gross profit", v: "$80,000" }, bottom: { l: "Revenue", v: "$200,000" }, op: "divided by, x 100", res: "40.00%", rl: "gross profit margin", barTitle: "40% of each sales dollar", bar: [80000, 200000, "Gross profit", "Revenue"] } },
-    "VID_U5_05:4": { frac: { top: { l: "Profit", v: "$30,000" }, bottom: { l: "Revenue", v: "$200,000" }, op: "divided by, x 100", res: "15.00%", rl: "profit margin", barTitle: "15% of each sales dollar", bar: [30000, 200000, "Profit", "Revenue"] } },
-    "VID_U5_05:5": { frac: { top: { l: "Profit", v: "$30,000" }, bottom: { l: "Capital employed", v: "$240,000" }, op: "divided by, x 100", res: "12.50%", rl: "ROCE", barTitle: "Return on every dollar invested", bar: [30000, 240000, "Profit", "Capital employed"] } },
+    "VID_U5_05:1": { frac: { top: { l: "Current assets", v: "£90,000" }, bottom: { l: "Current liabilities", v: "£60,000" }, op: "divided by", res: "1.50 : 1", rl: "current ratio", barTitle: "Assets cover liabilities 1.5 times", bar: [60000, 90000, "Liabilities £60,000", "Assets £90,000"] } },
+    "VID_U5_05:2": { frac: { top: { l: "Current assets minus stock", v: "£90,000 - £18,000" }, bottom: { l: "Current liabilities", v: "£60,000" }, op: "divided by", res: "1.20 : 1", rl: "acid-test ratio", barTitle: "Stock removed", bar: [60000, 72000, "Liabilities £60,000", "Assets without stock £72,000"] } },
+    "VID_U5_05:3": { frac: { top: { l: "Gross profit", v: "£80,000" }, bottom: { l: "Revenue", v: "£200,000" }, op: "divided by, x 100", res: "40.00%", rl: "gross profit margin", barTitle: "40% of each sales pound", bar: [80000, 200000, "Gross profit", "Revenue"] } },
+    "VID_U5_05:4": { frac: { top: { l: "Profit", v: "£30,000" }, bottom: { l: "Revenue", v: "£200,000" }, op: "divided by, x 100", res: "15.00%", rl: "profit margin", barTitle: "15% of each sales pound", bar: [30000, 200000, "Profit", "Revenue"] } },
+    "VID_U5_05:5": { frac: { top: { l: "Profit", v: "£30,000" }, bottom: { l: "Capital employed", v: "£240,000" }, op: "divided by, x 100", res: "12.50%", rl: "ROCE", barTitle: "Return on every pound invested", bar: [30000, 240000, "Profit", "Capital employed"] } },
     "VID_U5_05:6": { pairs: { la: "Liquidity (ratio)", lb: "Profitability (%)", pairs: [{ l: "Current 1.50 | Acid-test 1.20", a: 1.5, b: 1.2 }, { l: "Margins 40% and 15%", a: 40, b: 15, suf: "%" }, { l: "ROCE", a: 12.5, b: 12.5, suf: "%" }] } },
     "VID_U6_01:0": { curve: { yl: "Output (GDP)", xl: "Time", bands: [{ x0: 0, x1: .25, l: "Growth", c: "good" }, { x0: .25, x1: .5, l: "Boom", c: "warn" }, { x0: .5, x1: .75, l: "Recession", c: "bad" }, { x0: .75, x1: 1, l: "Slump", c: "accent2" }], curves: [{ c: "accent", f: function (u) { return .5 + .36 * Math.sin(u * 6.283 - .8); } }] } },
     "VID_U6_01:4": { chain: { items: [{ l: "Corporation tax cut: more retained profit", i: "bankF", c: "accent" }, { l: "Income tax cut: more disposable income", i: "coinF", c: "warn" }, { l: "Spending creates demand", i: "chartF", c: "good" }] } },
@@ -1086,8 +1086,8 @@
     "VID_U6_01:7": { hub: { center: "Downturn response", items: [{ l: "Cut overtime, delay expansion", i: "clock", c: "accent" }, { l: "Change product mix", i: "bulbF", c: "warn" }, { l: "Negotiate supplier terms", i: "doc", c: "good" }, { l: "Keep training for recovery", i: "people", c: "accent2" }] } },
     "VID_U6_02:0": { cols: [{ h: "Private costs", b: "Paid by the factory", i: "coinF" }, { h: "Third-party harms", b: "Pollution, noise, congestion", i: "cross" }, { h: "Third-party gains", b: "Jobs, skills, local trade", i: "check" }] },
     "VID_U6_02:2": wfBars([{ l: "Private benefit: productivity", v: 120000, t: "up", c: "accent" }, { l: "External benefit: community skills", v: 200000, t: "up", c: "good" }, { l: "Social benefit", t: "total", c: "accent2" }], usd),
-    "VID_U6_02:4": wfBars([{ l: "Wages $8 to $10 (50 weeks)", v: 480000, t: "up", c: "accent" }, { l: "Cocoa $1,800 to $2,100 a tonne", v: 600000, t: "up", c: "warn" }, { l: "Extra cost of the ethical choice", t: "total", c: "bad" }], usd),
-    "VID_U6_02:5": wfBars([{ l: "Annual sales", v: 5000000, t: "total", c: "accent" }, { l: "8% lost to boycott", v: 400000, t: "down", c: "bad" }, { l: "Sales after campaign", t: "total", c: "warn" }], function (v) { return "$" + (v / 1000000).toFixed(1) + "m"; }),
+    "VID_U6_02:4": wfBars([{ l: "Wages £8 to £10 (50 weeks)", v: 480000, t: "up", c: "accent" }, { l: "Cocoa £1,800 to £2,100 a tonne", v: 600000, t: "up", c: "warn" }, { l: "Extra cost of the ethical choice", t: "total", c: "bad" }], usd),
+    "VID_U6_02:5": wfBars([{ l: "Annual sales", v: 5000000, t: "total", c: "accent" }, { l: "8% lost to boycott", v: 400000, t: "down", c: "bad" }, { l: "Sales after campaign", t: "total", c: "warn" }], function (v) { return "£" + (v / 1000000).toFixed(1) + "m"; }),
     "VID_U6_03:2": { parent: true },
     "VID_U6_03:8": { fx: { a: "$400", b: "? pounds", rate: "$1 = 0.75, then 0.60", rate2: "recalculate the bill", note: "At 0.75: 300 pounds. At 0.60: 240 pounds", nc: "accent" } }
   };

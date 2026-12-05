@@ -38,17 +38,17 @@ test('Maslow: the pyramid spec keeps five levels, base first', () => {
 test('break-even: the topic video carries the documented numbers', () => {
   for (const key of ['VID_U4_02:4', 'VID_U4_02:5', 'VID_U4_02:6']) {
     const line = specLine(key);
-    assert.match(line, /fc: 2000/, `${key} fixed cost $2,000`);
-    assert.match(line, /vc: 2/, `${key} variable cost $2 per loaf`);
-    assert.match(line, /pr: 6/, `${key} price $6 per loaf`);
+    assert.match(line, /fc: 2000/, `${key} fixed cost £2,000`);
+    assert.match(line, /vc: 2/, `${key} variable cost £2 per loaf`);
+    assert.match(line, /pr: 6/, `${key} price £6 per loaf`);
     assert.match(line, /maxQ: 1000/, `${key} output to 1,000 loaves`);
-    assert.match(line, /cur: "\$"/, `${key} dollars`);
+    assert.match(line, /cur: "£"/, `${key} pounds`);
     assert.match(line, /unit: "loaves"/, `${key} loaves`);
   }
-  assert.match(specLine('VID_U4_02:5'), /profit: true/, 'scene 6 shows the $2,000 profit bracket');
+  assert.match(specLine('VID_U4_02:5'), /profit: true/, 'scene 6 shows the £2,000 profit bracket');
   assert.match(specLine('VID_U4_02:6'), /mos: true, actualQ: 700/, 'scene 7 shows a 200-loaf margin of safety');
-  assert.match(specLine('VID_U4_02:8'), /fc: 2400/, 'the recap scene raises fixed costs to $2,400');
-  assert.match(specLine('VID_U4_02:8'), /maxV: 7200/, 'the recap y-axis reaches $7.2k');
+  assert.match(specLine('VID_U4_02:8'), /fc: 2400/, 'the recap scene raises fixed costs to £2,400');
+  assert.match(specLine('VID_U4_02:8'), /maxV: 7200/, 'the recap y-axis reaches £7.2k');
 });
 
 test('break-even: the syllabus video uses £24,000 / £9 / £15 and 4,000 bottles', () => {

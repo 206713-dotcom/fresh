@@ -31,9 +31,9 @@
       "camera_motion": "smooth_zoom_into_the_cost_breakdown",
       "title": "Stonehaven's Break-Even Question",
       "labels": [
-        "Rent: $2,000 a month",
-        "Flour and energy: $2 per loaf",
-        "Price: $6 per loaf"
+        "Rent: £2,000 a month",
+        "Flour and energy: £2 per loaf",
+        "Price: £6 per loaf"
       ],
       "elements": [
         {
@@ -68,7 +68,7 @@
         },
         {
           "at_sec": 8,
-          "directive": "Coins stack up to 2,000 dollars for rent"
+          "directive": "Coins stack up to 2,000 pounds for rent"
         },
         {
           "at_sec": 16,
@@ -81,19 +81,19 @@
       ],
       "chart": {},
       "narration": {
-        "text": "At Stonehaven Bakehouse, ovens cost 2,000 dollars a month whether they bake one loaf or one thousand. Each loaf uses two dollars of flour and energy. The manager asks: how many loaves must we sell before the bakery stops losing money? Watch coins fill a fixed-cost stack, a variable-cost pipe grow with every loaf, and a break-even line appear.",
+        "text": "At Stonehaven Bakehouse, ovens cost 2,000 pounds a month whether they bake one loaf or one thousand. Each loaf uses two pounds of flour and energy. The manager asks: how many loaves must we sell before the bakery stops losing money? Watch coins fill a fixed-cost stack, a variable-cost pipe grow with every loaf, and a break-even line appear.",
         "words": 59,
         "wpm": 147.5,
         "captions": [
           {
             "in": 0.0,
             "out": 6.915,
-            "text": "At Stonehaven Bakehouse, ovens cost 2,000 dollars a month whether they bake one loaf or one thousand."
+            "text": "At Stonehaven Bakehouse, ovens cost 2,000 pounds a month whether they bake one loaf or one thousand."
           },
           {
             "in": 6.915,
             "out": 10.576,
-            "text": "Each loaf uses two dollars of flour and energy."
+            "text": "Each loaf uses two pounds of flour and energy."
           },
           {
             "in": 10.576,
@@ -117,9 +117,9 @@
       "camera_motion": "pan_along_three_horizontal_pipes_then_focus_on_the_total_counter",
       "title": "Fixed, Variable and Total Cost Pipes",
       "labels": [
-        "Fixed cost stays $2,000",
-        "Variable cost: $2 each",
-        "At 1,000 loaves, total cost: $4,000"
+        "Fixed cost stays £2,000",
+        "Variable cost: £2 each",
+        "At 1,000 loaves, total cost: £4,000"
       ],
       "elements": [
         {
@@ -154,46 +154,46 @@
       "visual_beats": [
         {
           "at_sec": 24,
-          "directive": "Fixed pipe holds a constant 2,000 dollar level"
+          "directive": "Fixed pipe holds a constant 2,000 pound level"
         },
         {
           "at_sec": 33,
-          "directive": "Loaves drop into the variable pipe and it rises by 2 dollars each"
+          "directive": "Loaves drop into the variable pipe and it rises by 2 pounds each"
         },
         {
           "at_sec": 42,
-          "directive": "At 1,000 loaves the variable pipe reads 2,000 dollars"
+          "directive": "At 1,000 loaves the variable pipe reads 2,000 pounds"
         },
         {
           "at_sec": 51,
-          "directive": "Both pipes merge and the total counter lands on 4,000 dollars"
+          "directive": "Both pipes merge and the total counter lands on 4,000 pounds"
         }
       ],
       "chart": {},
       "narration": {
-        "text": "Fixed costs do not vary in the short run with output: rent stays 2,000 dollars. Variable costs rise directly with output: two dollars for every loaf. At 1,000 loaves, variable cost is 1,000 times 2, which equals 2,000 dollars. Total cost is fixed plus variable, so 2,000 plus 2,000 gives 4,000 dollars. Watch the blue pipe hold steady, the orange pipe climb, and the total counter reach 4,000.",
+        "text": "Fixed costs do not vary in the short run with output: rent stays 2,000 pounds. Variable costs rise directly with output: two pounds for every loaf. At 1,000 loaves, variable cost is 1,000 times 2, which equals 2,000 pounds. Total cost is fixed plus variable, so 2,000 plus 2,000 gives 4,000 pounds. Watch the blue pipe hold steady, the orange pipe climb, and the total counter reach 4,000.",
         "words": 68,
         "wpm": 145.7,
         "captions": [
           {
             "in": 24.0,
             "out": 30.176,
-            "text": "Fixed costs do not vary in the short run with output: rent stays 2,000 dollars."
+            "text": "Fixed costs do not vary in the short run with output: rent stays 2,000 pounds."
           },
           {
             "in": 30.176,
             "out": 34.706,
-            "text": "Variable costs rise directly with output: two dollars for every loaf."
+            "text": "Variable costs rise directly with output: two pounds for every loaf."
           },
           {
             "in": 34.706,
             "out": 40.059,
-            "text": "At 1,000 loaves, variable cost is 1,000 times 2, which equals 2,000 dollars."
+            "text": "At 1,000 loaves, variable cost is 1,000 times 2, which equals 2,000 pounds."
           },
           {
             "in": 40.059,
             "out": 45.412,
-            "text": "Total cost is fixed plus variable, so 2,000 plus 2,000 gives 4,000 dollars."
+            "text": "Total cost is fixed plus variable, so 2,000 plus 2,000 gives 4,000 pounds."
           },
           {
             "in": 45.412,
@@ -259,7 +259,7 @@
         },
         {
           "at_sec": 61,
-          "directive": "Three descending points pulse as average cost falls to 4 dollars and 50 cents"
+          "directive": "Three descending points pulse as average cost falls to 4 pounds and 50 pence"
         },
         {
           "at_sec": 70,
@@ -267,12 +267,12 @@
         },
         {
           "at_sec": 79,
-          "directive": "The fourth point pulses at 5 dollars and 50 cents as communication problems appear"
+          "directive": "The fourth point pulses at 5 pounds and 50 pence as communication problems appear"
         }
       ],
       "chart": {},
       "narration": {
-        "text": "Long-run average cost often falls, then rises. For a larger bakery, 400 loaves cost 3,200 dollars, so average is 8 dollars. At 800 loaves, total cost is 4,000 dollars, giving 5 dollars average. At 1,200 loaves it is 5,400 dollars, so 4 dollars and 50 cents. But at 1,600 loaves, total cost reaches 8,800 dollars, pushing average back to 5 dollars and 50 cents. Watch the U-curve dip and climb.",
+        "text": "Long-run average cost often falls, then rises. For a larger bakery, 400 loaves cost 3,200 pounds, so average is 8 pounds. At 800 loaves, total cost is 4,000 pounds, giving 5 pounds average. At 1,200 loaves it is 5,400 pounds, so 4 pounds and 50 pence. But at 1,600 loaves, total cost reaches 8,800 pounds, pushing average back to 5 pounds and 50 pence. Watch the U-curve dip and climb.",
         "words": 70,
         "wpm": 150.0,
         "captions": [
@@ -284,22 +284,22 @@
           {
             "in": 54.8,
             "out": 60.4,
-            "text": "For a larger bakery, 400 loaves cost 3,200 dollars, so average is 8 dollars."
+            "text": "For a larger bakery, 400 loaves cost 3,200 pounds, so average is 8 pounds."
           },
           {
             "in": 60.4,
             "out": 65.2,
-            "text": "At 800 loaves, total cost is 4,000 dollars, giving 5 dollars average."
+            "text": "At 800 loaves, total cost is 4,000 pounds, giving 5 pounds average."
           },
           {
             "in": 65.2,
             "out": 70.4,
-            "text": "At 1,200 loaves it is 5,400 dollars, so 4 dollars and 50 cents."
+            "text": "At 1,200 loaves it is 5,400 pounds, so 4 pounds and 50 pence."
           },
           {
             "in": 70.4,
             "out": 77.6,
-            "text": "But at 1,600 loaves, total cost reaches 8,800 dollars, pushing average back to 5 dollars and 50 cents."
+            "text": "But at 1,600 loaves, total cost reaches 8,800 pounds, pushing average back to 5 pounds and 50 pence."
           },
           {
             "in": 77.6,
@@ -318,9 +318,9 @@
       "camera_motion": "slow_push_into_the_formula_then_out_to_the_axis_marker",
       "title": "Break-Even Output = Fixed Cost / Contribution",
       "labels": [
-        "Price $6 minus variable cost $2",
-        "Contribution: $4 per loaf",
-        "$2,000 / $4 = 500 loaves",
+        "Price £6 minus variable cost £2",
+        "Contribution: £4 per loaf",
+        "£2,000 / £4 = 500 loaves",
         "Break-even: total revenue equals total cost"
       ],
       "elements": [
@@ -362,7 +362,7 @@
         },
         {
           "at_sec": 98,
-          "directive": "The contribution tile flips to 4 dollars per loaf"
+          "directive": "The contribution tile flips to 4 pounds per loaf"
         },
         {
           "at_sec": 107,
@@ -371,7 +371,7 @@
       ],
       "chart": {},
       "narration": {
-        "text": "Break-even output is fixed costs divided by price minus variable cost per unit. At Stonehaven, price is 6 dollars and variable cost is 2 dollars, so contribution is 4 dollars per loaf. Divide fixed costs of 2,000 by 4 and the answer is 500 loaves. Watch the formula appear, the numbers drop into place, and a glowing marker stop at 500 on the output axis. At that point profit is zero.",
+        "text": "Break-even output is fixed costs divided by price minus variable cost per unit. At Stonehaven, price is 6 pounds and variable cost is 2 pounds, so contribution is 4 pounds per loaf. Divide fixed costs of 2,000 by 4 and the answer is 500 loaves. Watch the formula appear, the numbers drop into place, and a glowing marker stop at 500 on the output axis. At that point profit is zero.",
         "words": 71,
         "wpm": 152.1,
         "captions": [
@@ -383,7 +383,7 @@
           {
             "in": 85.127,
             "out": 92.62,
-            "text": "At Stonehaven, price is 6 dollars and variable cost is 2 dollars, so contribution is 4 dollars per loaf."
+            "text": "At Stonehaven, price is 6 pounds and variable cost is 2 pounds, so contribution is 4 pounds per loaf."
           },
           {
             "in": 92.62,
@@ -412,15 +412,15 @@
       "camera_motion": "draw_axes_then_trace_each_line_before_pulsing_the_crossing",
       "title": "Building the Full Break-Even Chart",
       "labels": [
-        "Axes: 0 to 1,000 loaves, 0 to $6,000",
-        "Total cost rises from $2,000",
-        "Intersection: 500 loaves, $3,000"
+        "Axes: 0 to 1,000 loaves, 0 to £6,000",
+        "Total cost rises from £2,000",
+        "Intersection: 500 loaves, £3,000"
       ],
       "elements": [
         {
           "type": "chart_axes",
           "id": "axes",
-          "label": "Output and dollars"
+          "label": "Output and pounds"
         },
         {
           "type": "chart_line",
@@ -478,7 +478,7 @@
         },
         {
           "at_sec": 120,
-          "directive": "The blue fixed-cost line draws flat at 2,000 dollars"
+          "directive": "The blue fixed-cost line draws flat at 2,000 pounds"
         },
         {
           "at_sec": 132,
@@ -486,7 +486,7 @@
         },
         {
           "at_sec": 143,
-          "directive": "The crossing pulses red with a label of 500 loaves and 3,000 dollars"
+          "directive": "The crossing pulses red with a label of 500 loaves and 3,000 pounds"
         }
       ],
       "chart": {
@@ -549,11 +549,11 @@
           "x": 500,
           "y": 3000,
           "color": "#C0392B",
-          "label": "Break-even: 500 loaves, $3,000"
+          "label": "Break-even: 500 loaves, £3,000"
         }
       },
       "narration": {
-        "text": "Now build the full break-even chart. The horizontal axis shows output from zero to 1,000 loaves; the vertical axis shows dollars from zero to 6,000. A blue fixed-cost line sits flat at 2,000. An orange total-cost line starts at 2,000 and climbs by 2 dollars per loaf, reaching 4,000 at 1,000 loaves. A green revenue line starts at zero and climbs by 6 dollars per loaf, reaching 6,000. They cross exactly at 500 loaves and 3,000 dollars. Watch each line draw itself, then the crossing point pulse red.",
+        "text": "Now build the full break-even chart. The horizontal axis shows output from zero to 1,000 loaves; the vertical axis shows pounds from zero to 6,000. A blue fixed-cost line sits flat at 2,000. An orange total-cost line starts at 2,000 and climbs by 2 pounds per loaf, reaching 4,000 at 1,000 loaves. A green revenue line starts at zero and climbs by 6 pounds per loaf, reaching 6,000. They cross exactly at 500 loaves and 3,000 pounds. Watch each line draw itself, then the crossing point pulse red.",
         "words": 88,
         "wpm": 146.7,
         "captions": [
@@ -565,7 +565,7 @@
           {
             "in": 110.455,
             "out": 118.227,
-            "text": "The horizontal axis shows output from zero to 1,000 loaves; the vertical axis shows dollars from zero to 6,000."
+            "text": "The horizontal axis shows output from zero to 1,000 loaves; the vertical axis shows pounds from zero to 6,000."
           },
           {
             "in": 118.227,
@@ -575,17 +575,17 @@
           {
             "in": 121.5,
             "out": 129.273,
-            "text": "An orange total-cost line starts at 2,000 and climbs by 2 dollars per loaf, reaching 4,000 at 1,000 loaves."
+            "text": "An orange total-cost line starts at 2,000 and climbs by 2 pounds per loaf, reaching 4,000 at 1,000 loaves."
           },
           {
             "in": 129.273,
             "out": 135.818,
-            "text": "A green revenue line starts at zero and climbs by 6 dollars per loaf, reaching 6,000."
+            "text": "A green revenue line starts at zero and climbs by 6 pounds per loaf, reaching 6,000."
           },
           {
             "in": 135.818,
             "out": 139.5,
-            "text": "They cross exactly at 500 loaves and 3,000 dollars."
+            "text": "They cross exactly at 500 loaves and 3,000 pounds."
           },
           {
             "in": 139.5,
@@ -604,9 +604,9 @@
       "camera_motion": "rise_with_the_vertical_guide_then_zoom_into_the_profit_bar",
       "title": "Reading Profit at 1,000 Loaves",
       "labels": [
-        "Total cost at 1,000: $4,000",
-        "Revenue at 1,000: $6,000",
-        "Profit: $2,000"
+        "Total cost at 1,000: £4,000",
+        "Revenue at 1,000: £6,000",
+        "Profit: £2,000"
       ],
       "elements": [
         {
@@ -652,12 +652,12 @@
         },
         {
           "at_sec": 171,
-          "directive": "A 2,000 dollar profit tile pops out of the band"
+          "directive": "A 2,000 pound profit tile pops out of the band"
         }
       ],
       "chart": {},
       "narration": {
-        "text": "Read the chart at 1,000 loaves. Total cost is 2,000 fixed plus 2,000 variable, giving 4,000 dollars. Total revenue is 1,000 times 6, giving 6,000 dollars. Revenue exceeds cost by 2,000 dollars, so the bakery makes a 2,000 dollar profit. Above 500 loaves it earns a profit; below 500 it makes a loss. Watch a vertical guide rise at 1,000, and a green profit bar grow between the two lines.",
+        "text": "Read the chart at 1,000 loaves. Total cost is 2,000 fixed plus 2,000 variable, giving 4,000 pounds. Total revenue is 1,000 times 6, giving 6,000 pounds. Revenue exceeds cost by 2,000 pounds, so the bakery makes a 2,000 pound profit. Above 500 loaves it earns a profit; below 500 it makes a loss. Watch a vertical guide rise at 1,000, and a green profit bar grow between the two lines.",
         "words": 70,
         "wpm": 150.0,
         "captions": [
@@ -669,17 +669,17 @@
           {
             "in": 146.4,
             "out": 150.8,
-            "text": "Total cost is 2,000 fixed plus 2,000 variable, giving 4,000 dollars."
+            "text": "Total cost is 2,000 fixed plus 2,000 variable, giving 4,000 pounds."
           },
           {
             "in": 150.8,
             "out": 154.4,
-            "text": "Total revenue is 1,000 times 6, giving 6,000 dollars."
+            "text": "Total revenue is 1,000 times 6, giving 6,000 pounds."
           },
           {
             "in": 154.4,
             "out": 160.0,
-            "text": "Revenue exceeds cost by 2,000 dollars, so the bakery makes a 2,000 dollar profit."
+            "text": "Revenue exceeds cost by 2,000 pounds, so the bakery makes a 2,000 pound profit."
           },
           {
             "in": 160.0,
@@ -751,12 +751,12 @@
         },
         {
           "at_sec": 199,
-          "directive": "An 800 dollar profit tile settles above the band"
+          "directive": "An 800 pound profit tile settles above the band"
         }
       ],
       "chart": {},
       "narration": {
-        "text": "Margin of safety is actual output minus break-even output. Stonehaven expects to sell 700 loaves, so 700 minus 500 equals 200 loaves of safety. Sales could fall by 200 loaves before a loss appears. At 700 loaves, revenue is 4,200 dollars and total cost is 3,400 dollars, leaving 800 dollars profit. Watch the 700 marker move left toward 500, with a 200-loaf safety band shrinking between them.",
+        "text": "Margin of safety is actual output minus break-even output. Stonehaven expects to sell 700 loaves, so 700 minus 500 equals 200 loaves of safety. Sales could fall by 200 loaves before a loss appears. At 700 loaves, revenue is 4,200 pounds and total cost is 3,400 pounds, leaving 800 pounds profit. Watch the 700 marker move left toward 500, with a 200-loaf safety band shrinking between them.",
         "words": 67,
         "wpm": 143.6,
         "captions": [
@@ -778,7 +778,7 @@
           {
             "in": 186.209,
             "out": 193.313,
-            "text": "At 700 loaves, revenue is 4,200 dollars and total cost is 3,400 dollars, leaving 800 dollars profit."
+            "text": "At 700 loaves, revenue is 4,200 pounds and total cost is 3,400 pounds, leaving 800 pounds profit."
           },
           {
             "in": 193.313,
@@ -886,15 +886,15 @@
       "camera_motion": "vertical_slide_of_the_fixed_line_then_zoom_on_the_new_crossing",
       "title": "Apply It: Higher Fixed Costs",
       "labels": [
-        "Fixed costs rise to $2,400",
-        "Price $6, variable cost $2",
-        "Contribution stays $4"
+        "Fixed costs rise to £2,400",
+        "Price £6, variable cost £2",
+        "Contribution stays £4"
       ],
       "elements": [
         {
           "type": "cost_pipe",
           "id": "new_fixed",
-          "label": "Fixed cost jumps to $2,400",
+          "label": "Fixed cost jumps to £2,400",
           "color": "#2E5FA3"
         },
         {
@@ -918,11 +918,11 @@
       "visual_beats": [
         {
           "at_sec": 228,
-          "directive": "The fixed line jumps from 2,000 to 2,400 dollars"
+          "directive": "The fixed line jumps from 2,000 to 2,400 pounds"
         },
         {
           "at_sec": 234,
-          "directive": "Contribution stays at 4 dollars per loaf"
+          "directive": "Contribution stays at 4 pounds per loaf"
         },
         {
           "at_sec": 241,
@@ -935,19 +935,19 @@
       ],
       "chart": {},
       "narration": {
-        "text": "If fixed costs rise to 2,400 dollars and price stays 6 dollars with variable cost 2 dollars, what is the new break-even output? Contribution remains 4 dollars, so divide 2,400 by 4. The answer is 600 loaves. Watch the fixed-cost line jump up and the crossing slide from 500 to 600.",
+        "text": "If fixed costs rise to 2,400 pounds and price stays 6 pounds with variable cost 2 pounds, what is the new break-even output? Contribution remains 4 pounds, so divide 2,400 by 4. The answer is 600 loaves. Watch the fixed-cost line jump up and the crossing slide from 500 to 600.",
         "words": 51,
         "wpm": 153.0,
         "captions": [
           {
             "in": 228.0,
             "out": 237.02,
-            "text": "If fixed costs rise to 2,400 dollars and price stays 6 dollars with variable cost 2 dollars, what is the new break-even output?"
+            "text": "If fixed costs rise to 2,400 pounds and price stays 6 pounds with variable cost 2 pounds, what is the new break-even output?"
           },
           {
             "in": 237.02,
             "out": 240.549,
-            "text": "Contribution remains 4 dollars, so divide 2,400 by 4."
+            "text": "Contribution remains 4 pounds, so divide 2,400 by 4."
           },
           {
             "in": 240.549,
@@ -964,7 +964,7 @@
     }
   ],
   "recap_quiz": {
-    "question": "Fixed costs rise to $2,400 while price stays $6 and variable cost stays $2. What is the new break-even output?",
+    "question": "Fixed costs rise to £2,400 while price stays £6 and variable cost stays £2. What is the new break-even output?",
     "options": [
       "500 loaves",
       "600 loaves",
@@ -972,7 +972,7 @@
       "1,200 loaves"
     ],
     "correct_index": 1,
-    "visual_explanation": "The blue fixed-cost line jumps from 2,000 to 2,400 dollars; the revenue and total-cost lines now cross at a pulsing marker labelled 600 loaves, with the old 500 marker fading."
+    "visual_explanation": "The blue fixed-cost line jumps from 2,000 to 2,400 pounds; the revenue and total-cost lines now cross at a pulsing marker labelled 600 loaves, with the old 500 marker fading."
   },
   "targets": {
     "browser": "js/views/videos.js :: CanvasSceneRenderer (native, no dependencies)",

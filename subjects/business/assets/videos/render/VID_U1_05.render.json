@@ -419,12 +419,12 @@
       "visual_type": "animated_scenario_hook",
       "layout": "central_decision_node_with_four_competing_pressure_lines",
       "camera_motion": "zoom_into_the_decision_node_as_pressure_lines_pull",
-      "title": "Worked Conflict: A Fifty-Cent Pay Rise",
+      "title": "Worked Conflict: A Fifty-pence Pay Rise",
       "labels": [
-        "40 staff x 40 hours x $0.50 = $800/week",
+        "40 staff x 40 hours x £0.50 = £800/week",
         "Staff: valued, better meal quality",
         "Patients: fewer complaints",
-        "Shareholders: profit falls $800"
+        "Shareholders: profit falls £800"
       ],
       "elements": [
         {
@@ -454,7 +454,7 @@
         {
           "type": "animated_counter",
           "id": "cost",
-          "label": "Weekly cost $800",
+          "label": "Weekly cost £800",
           "color": "#E8A33D",
           "from": 0,
           "to": 800,
@@ -464,7 +464,7 @@
       "visual_beats": [
         {
           "at_sec": 104,
-          "directive": "Show the forty by forty by fifty cents multiplication"
+          "directive": "Show the forty by forty by fifty pence multiplication"
         },
         {
           "at_sec": 113,
@@ -472,12 +472,12 @@
         },
         {
           "at_sec": 123,
-          "directive": "Tilt the decision node as profit falls by eight hundred dollars"
+          "directive": "Tilt the decision node as profit falls by eight hundred pounds"
         }
       ],
       "chart": {},
       "narration": {
-        "text": "Here is a conflict map. Wardwell Hospital Catering employs forty kitchen staff. Giving each worker fifty cents more per hour for forty hours costs eight hundred dollars a week. Because staff feel valued, therefore meal quality improves and patients complain less. So the hospital renews the contract. However, profit falls by the same eight hundred dollars, so shareholders want a smaller pay rise. Watch the pressure lines pull in opposite directions around the decision.",
+        "text": "Here is a conflict map. Wardwell Hospital Catering employs forty kitchen staff. Giving each worker fifty pence more per hour for forty hours costs eight hundred pounds a week. Because staff feel valued, therefore meal quality improves and patients complain less. So the hospital renews the contract. However, profit falls by the same eight hundred pounds, so shareholders want a smaller pay rise. Watch the pressure lines pull in opposite directions around the decision.",
         "words": 74,
         "wpm": 148.0,
         "captions": [
@@ -494,7 +494,7 @@
           {
             "in": 108.865,
             "out": 115.757,
-            "text": "Giving each worker fifty cents more per hour for forty hours costs eight hundred dollars a week."
+            "text": "Giving each worker fifty pence more per hour for forty hours costs eight hundred pounds a week."
           },
           {
             "in": 115.757,
@@ -509,7 +509,7 @@
           {
             "in": 123.054,
             "out": 129.541,
-            "text": "However, profit falls by the same eight hundred dollars, so shareholders want a smaller pay rise."
+            "text": "However, profit falls by the same eight hundred pounds, so shareholders want a smaller pay rise."
           },
           {
             "in": 129.541,

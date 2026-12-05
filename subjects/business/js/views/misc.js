@@ -3758,7 +3758,7 @@
       '<text x="540" y="180" text-anchor="end" fill="#97532b" font-size="9" font-weight="700">Total cost</text>',
       "Break-even chart showing revenue, total cost and the break-even point");
     var fields = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem;margin-bottom:.8rem">';
-    var labels = [["fixed", "Fixed costs ($)"], ["price", "Price per unit ($)"], ["variable", "Variable cost/unit ($)"], ["volume", "Current output (units)"]];
+    var labels = [["fixed", "Fixed costs (£)"], ["price", "Price per unit (£)"], ["variable", "Variable cost/unit (£)"], ["volume", "Current output (units)"]];
     for (var i = 0; i < labels.length; i++) {
       fields += '<label style="font:650 .7rem/1.4 var(--font-mono,monospace);color:#64748b">' + labels[i][1] +
         '<input type="number" min="0" step="any" value="' + h(be[labels[i][0]]) + '" data-be="' + labels[i][0] +

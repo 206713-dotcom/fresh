@@ -24,7 +24,7 @@
      fetch path directly here to avoid depending on app.js load order; the cache key is shared. */
   var QB = {};
   function loadSection(n) {
-    return QB[n] || (QB[n] = fetch('../data/mcq-section' + n + '.json?v=biz-T3')
+    return QB[n] || (QB[n] = fetch('../data/mcq-section' + n + '.json?v=biz-T4')
       .then(function (r) { if (!r.ok) throw new Error('section' + n + ' ' + r.status); return r.json(); })
       .then(function (a) {
         var MASTERY = window.BizMcqMastery;

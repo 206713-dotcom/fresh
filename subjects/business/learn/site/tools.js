@@ -1005,7 +1005,7 @@
       <section class="panel bt-pad bt-marker"><div class="bt-row-between"><label class="bt-inline">Question type <select class="bt-input" data-bt-type>${QTYPES.map(t => `<option value="${t[0]}"${t[0] === 'paper1_8m' ? ' selected' : ''}>${t[1]}</option>`).join('')}</select></label><button type="button" class="chip" data-bt="example">Use a real question</button></div>
         <label class="bt-label">Question <span class="bt-muted">(optional, but it makes the marking more accurate)</span><input type="text" class="bt-input" data-bt-qtext placeholder="For example: Explain two benefits of division of labour for this business."></label>
         <details class="bt-box" data-bt-more><summary>Case facts, case study and model answer (optional)</summary>
-          <label class="bt-label">Case facts for application, separated by commas<input type="text" class="bt-input" data-bt-app placeholder="For example: mill, loggers, $250,000, 4%"></label>
+          <label class="bt-label">Case facts for application, separated by commas<input type="text" class="bt-input" data-bt-app placeholder="For example: mill, loggers, £250,000, 4%"></label>
           <label class="bt-label">Case study<textarea class="bt-ta" data-bt-case rows="4" placeholder="Paste the case facts…"></textarea></label>
           <label class="bt-label">Model answer or mark scheme extract<textarea class="bt-ta" data-bt-model rows="3" placeholder="Paste the official model answer or key mark scheme points…"></textarea></label></details>
         <label class="bt-label">Your answer<textarea class="bt-ta" data-bt-answer rows="10" placeholder="Paste your full exam answer here (2 to 12 marks)…"></textarea></label>

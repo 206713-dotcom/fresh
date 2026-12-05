@@ -1,145 +1,73 @@
-# Narration audit — clips that need re-recording
+# Narration audit — final state after the pounds pass
 
-**Result: 1 genuine item, affecting 2 clips out of 825 (86 videos).**
-Everything else — arithmetic, numbers on screen, definitions, and Cambridge 0264
-terminology — came back clean. The evidence for each "clean" claim is below, with counts.
-
-There is **no pre-existing list to copy.** The repo contains no re-record flags, no
-`REPLACEMENTS` file and no `NEEDS RE-RECORD` marker (checked; see "Why there was no list
-to copy"). This document is therefore the audit that establishes the list, not a copy of one.
-
----
+**Result: 88 clips re-recorded in Kokoro `af_heart` (the only approved voice); 0 manual re-records; 1 clip deliberately kept as dollars because it is a real exchange-rate case.**
 
 ## How this list was made
 
-Every check was run over all **86 videos** (25 in `data/videos_manifest.json` + 61 in
-`data/syllabus_videos.json`) and all **825 scenes** (one narration clip per scene).
+The original audit covered all **825** narration clips across 86 videos (25 topic films plus 61 syllabus-point films): clip-to-script word counts, scene word counts, MP3 existence, arithmetic and label/spoken number checks, 0264 terminology, and the five drawn-diagram concepts. The currency pass rescanned every caption, scene script, question bank, chart label and dev script for `$`, "dollar(s)" and "cent(s)"; each candidate was checked against exchange-rate / US-dollar and official-Cambridge exceptions before conversion. The audio backlog was built from the spoken scripts that said "dollar(s)" (plus the stale term in `VID_U3_0302/10`), rendered one batch at a time with Kokoro `af_heart`, and checked against the 15% duration guard. The full evidence is in `C:/Users/jayde/AppData/Local/Temp/pounds-notes/` (inventory, per-agent notes, audio results and audits).
 
-| # | Check | Scope | Result |
-|---|-------|-------|--------|
-| 1 | Clip ↔ script word count (`words` in `data/video_audio_index.json` vs the scene's `voiceover_script`) | 825 clips | **0 mismatches** — no clip was recorded from stale text |
-| 2 | Scene `word_count` field vs computed word count | 825 scenes | **0 mismatches** |
-| 3 | Clip files exist at `assets/videos/audio/<VIDEO>/<scene>.mp3` | 825 clips | **825 present, 0 missing** |
-| 4 | Stated arithmetic — every sentence containing an operator ("plus", "minus", "times", "divided by", "per cent", "leaves", "gives", "total") recomputed | 262 sentences | **0 contradictions** |
-| 5 | Arithmetic printed in `on_screen_labels` (e.g. `300,000 + 80,000 = 380,000`) | 8 explicit equations | **0 errors** |
-| 6 | Label numbers vs spoken numbers (near-miss scan, >8% band) | 1,656 label numbers → 40 near-misses reviewed | **0 contradictions** (all 40 explained: rounding, range bands, step numbers, or parser artefacts) |
-| 7 | Definitions — every sentence containing "is / are / means / refers to / defined as" for a syllabus term | 167 + 73 sentences read | **0 wrong definitions** |
-| 8 | Cambridge 0264 terminology | all scripts | **1 issue** (below) |
-| 9 | The five drawn-diagram concepts vs their narration | Maslow, break-even, Ansoff, Boston, PPF | **Maslow ✓, break-even ✓**; Ansoff, Boston and PPF have **no narration** (not covered by any of the 86 videos) → not applicable |
+The old audit's "on-screen text that says the same thing" section (line refs ~19847 / 20233 / 20265) is removed: those on-screen titles/labels/recap options were already corrected in the repo, and this pass verified that all text and VTT files say **price skimming**, not *market skimming*. The old scene-10 entry is closed below. `dev/` scripts were also cleaned so a future re-render cannot bring the old term back.
 
-### Arithmetic spot-check (the worked examples)
+## What was re-recorded
 
-Recomputed by hand and by script; all consistent:
+Voice: Kokoro `af_heart`, q8 CPU, via `tools/render-narration.js`; MP3 encoded with `ffmpeg-static` `-c:a libmp3lame -q:a 6`, 24 kHz mono (same sample rate, loudness and no loudness filter as the existing library — proven against unchanged `VID_U4_0403/2`). Every clip's new duration was checked against the old one; none moved more than 15%. Caption cue timings, `data/video_audio_index.json` durations and `data/video_captions_index.json` were updated for every clip, with `.gz` siblings regenerated and round-trip verified.
 
-- Added value: 480 − 170 = 310 · 310 + 50 = 360 · 520 − 200 = 320 · 300 − 60 = 240 · 3.60 − 1.50 = 2.10
-- Break-even (Highland Flask): 15 − 9 = 6 · 24,000 ÷ 6 = 4,000 · 5,500 − 4,000 = 1,500 · 24,000 ÷ 12 = 2,000 · 18,000 ÷ 6 = 3,000
-- Break-even (Stonehaven): 1,000 × 2 = 2,000 · 2,000 + 2,000 = 4,000 · 6 − 2 = 4 · 2,000 ÷ 4 = 500 · 700 − 500 = 200 · 700 × 6 = 4,200 · 2,000 + 1,400 = 3,400 · 2,400 ÷ 4 = 600
-- Economies of scale: 3,200/400 = 8 · 4,000/800 = 5 · 5,400/1,200 = 4.50 · 8,800/1,600 = 5.50
-- Maslow / Taylor / Herzberg video: 200 − 160 = 40 (12% absence = 24, plus 8% waste = 16) · 160 × 0.40 = 64 · 215 × 0.40 = 86 · 215 − 160 = 55 · 12 − 7 = 5 points · 8 → 4 halved
-- Location: 300 + 80 + 40 + 60 − 30 = 450 · 360 + 20 + 70 + 50 = 500 · 300 + 140 + 40 + 60 − 30 = 510 · 530 − 500 = 30
-- Income statement: 120 − 45 = 75 · 75 − 38 = 37 · 37 − 7 = 30 · 30 − 10 = 20 · 10,000 − 6,400 = 3,600
-- Ratios: 50/40 = 1.25 · (50 − 24)/40 = 0.65 · 80/200 = 40% · 30/200 = 15% · 30/240 = 12.5% · 300/480 = 62.5% · 90/480 = 18.75%
-- Tax / VAT / FX: 80,000 × 25% = 20,000 · 80,000 − 15,200 = 64,800 · 600 × 1.20 = 720 · 600 × 1.25 = 750 · 400 × 0.75 = 300 · 300 ÷ 0.6 = 500 · 440 × 0.75 = 330
+| Video | Scenes re-recorded |
+|---|---|
+| VID_U1_01 | 2, 5, 8 |
+| VID_U1_02 | 5 |
+| VID_U1_03 | 4 |
+| VID_U1_05 | 5 |
+| VID_U2_01 | 3, 7, 9 |
+| VID_U2_02 | 4, 7, 9 |
+| VID_U2_03 | 3, 5, 6, 7, 9 |
+| VID_U2_04 | 4 |
+| VID_U3_01 | 3, 7 |
+| VID_U3_02 | 7 |
+| VID_U3_0102 | 6, 7, 9, 10 |
+| VID_U3_0304 | 5, 7, 8, 9 |
+| VID_U3_04 | 4, 5, 7 |
+| VID_U3_0302 | **10 — term fix: spoken "market skimming" → "price skimming"** (`assets/videos/audio/VID_U3_0302/10.mp3`) |
+| VID_U4_02 | 1, 2, 3, 4, 5, 6, 7, 9 |
+| VID_U4_03 | 1, 5, 6 |
+| VID_U4_04 | 2, 4, 5, 6, 8, 9 |
+| VID_U4_0401 | 1, 2, 3, 4, 5, 6, 7, 8, 10 |
+| VID_U5_01 | 3, 4, 5, 7 |
+| VID_U5_02 | 3, 4, 6, 7 |
+| VID_U5_03 | 2, 3, 4, 6 |
+| VID_U5_04 | 2, 3, 4, 5 |
+| VID_U5_05 | 1, 2, 3, 4, 6 |
+| VID_U6_01 | 3 |
+| VID_U6_02 | 2, 3, 5, 6, 9 |
+| VID_U6_0202 | 4 |
+| VID_U6_03 | 3 (scene 6 kept, see below) |
 
-### Terminology spot-check (0264)
+### Closed: the two old scene entries
 
-- **0** uses of the old terms "balance sheet" and "profit and loss account". The scripts use
-  the 0264 terms: **"statement of financial position"** (5 scenes) and **"income statement"**
-  (6 scenes).
-- "limited liability" / "unlimited liability" used 12 / 7 times, never inverted
-  (sole trader & ordinary partnership = unlimited; Ltd & Plc shareholders = limited).
-- "break-even output", "contribution per unit", "market share", "working capital",
-  "capital employed", "current ratio", "acid-test ratio", "gross profit margin", "profit margin",
-  "ROCE", "social cost", "external cost", "tariff", "quota", "redundancy" vs "dismissal",
-  "span of control", "chain of command", "delayering", "delegation", "job/batch/flow production",
-  "lean production", "kaizen", "just-in-time", "quality control", "quality assurance",
-  "economies/diseconomies of scale", "market segmentation", "primary/secondary research",
-  "globalisation", "multinational", "stakeholder" — all defined and used correctly.
-- British spelling throughout (labour 33 / labor 0; organisation 24 / organization 0; etc.).
+- `VID_U3_0302/5` — already re-recorded in the previous pass; now says "price skimming".
+- `VID_U3_0302/10` — **DONE in this pass** (recap quiz). Text and VTT already said "price skimming"; the stale spoken term is gone. Please listen to this clip first.
 
----
+### Deliberately NOT re-recorded
 
-## The list
+- `VID_U6_03/6` — genuine exchange-rate scene ("one dollar buys seventy five pence" / "one dollar to seventy five pence"). Kept as dollars in audio, text and VTT. It was briefly rendered as pounds during the parallel pass; the original MP3 and wording were restored.
 
-| Video | Scene | Clip to replace | What is wrong | Corrected script (ready to read out) |
-|-------|-------|-----------------|---------------|--------------------------------------|
-| `VID_U3_0302` — *Five Ways to Set a Price, and How to Justify One* | 5 | `assets/videos/audio/VID_U3_0302/5.mp3` — **DONE (re-recorded 2026-12-04, Kokoro af_heart, 25.25s; audio now says "Price skimming")** | The clip says **"Market skimming"**. The Cambridge 0264 term is **"price skimming"** — the term used by this site's own glossary (`data/glossary.json`), its syllabus data (`data/syllabus-static.json`, `data/lessons.json`) and the sibling video `VID_U3_03` scene 6 ("Price skimming sets a high price…"). "Market skimming" is the only outlier in the library. | "**Price skimming** does the opposite. Bramley launches the PureLoop at thirty-two pounds, aiming at fans who want the gadget first, and every one of those sales leaves eighteen pounds. Rivals copy the design within a year, so the price steps down to twenty-four pounds, then twenty-one, collecting each group of buyers as it falls. Skimming earns quickly but can look overpriced and invites competition." |
-| `VID_U3_0302` — *Five Ways to Set a Price, and How to Justify One* | 10 | `assets/videos/audio/VID_U3_0302/10.mp3` | Same term in the recap quiz: the spoken option is **"market skimming"**. | "Time to test yourself. A firm launches a unique smart kettle with no direct competition. Early buyers queue and happily pay, design money still has to come back, and copies are expected within a year. Which method fits the launch: penetration pricing, **price skimming**, cost-plus pricing or dynamic pricing? Weigh uniqueness first, then watch the right card light up." |
+### Manual re-records
 
-Both clips are 64 and 59 words, and the corrected lines are the same length, so
-`words` in `data/video_audio_index.json` does not change — only the audio and the
-recorded duration change.
+None. No clip exceeded the ±15% duration guard, so no backup had to be kept.
 
-### On-screen text that says the same thing (change it in the same pass)
+## Kept as dollars (with file and reason)
 
-The narration is the wrong side here (the screen uses the same non-standard term), so these
-are **not** edited by this audit — they are listed so the re-record and the screen change land
-together. Exact locations in `data/syllabus_videos.json`:
+- **Exchange rate / US-dollar context:** `data/paper1.json` + `data/paper1.sections/*` (188 unique scenarios, e.g. `P1_U6_SET_02`, `P1_U3_SET_69`, `P1_SET_5320`), `data/paper2.json` + `data/paper2.sections/*` (126 unique, e.g. `P2_SET_103`, `P2_SET_108`), `data/mcq-section1..6.json` (exchange-rate / "per dollar" / US buyer questions), `data/mcq-section3.json` and `data/mcq-section6.json` options such as "Market skimming" as a **pricing-strategy term** (not money), `assets/videos/render/VID_U6_03.render.json` scene 6, `videos/6.2.4-exchange-rates.html`, `js/views/videos.js` + `learn/site/views/videos.js` + `learn/site/vplayer.js` FX rate cards ("US dollars" vs "UK pounds"), `learn/site/town.js` FX lines (`$1 = €…`, "dollar stronger/weaker"), `learn/site/models.js` exchange-rate model text, `data/glossary.json` FX example context, `data/syllabus-static.json` one FX example, `dev/voice_source.json` / `dev/voice_run2.json` / `dev/FULL_SCRIPT.md` FX sentence lines, `learn/data/lesson-practice.json` + `learn/site/data/lesson-practice.json` the matching kept FX scenarios.
+- **Official Cambridge material (never edited):** `data/verified-questions.json`, `data/verified-p1-cases.json`, `data/verified-p2-cases.json`, `data/other-paper2-cases.json`, `tests/fixtures/*` except the marker-accuracy fixture (updated only for the same currency swap), and the Cambridge 0264 syllabus wording inside `data/syllabus-static.json`.
+- **Non-currency `$` (never edited):** JS `$(...)`, `$$(...)`, `${template}`, regex anchors/`$1` back-references, `/^\d+$/`, LaTeX `$…$`, and price-variable names in `vplayer.js`, `js/views/videos.js`, `learn/site/*.js`, `js/views/*.js`.
+- Residual counts and the full kept-id lists from each subagent are in `C:/Users/jayde/AppData/Local/Temp/pounds-notes/T1.md` … `T11.md`, `A1.md` … `A10.md`.
 
-- line 19847 `"on_screen_title": "Market Skimming: Start High, Step Down"` → `"Price Skimming: Start High, Step Down"`
-- line 20233 animation element `"label": "Market skimming"` (the green answer card) → `"Price skimming"`
-- line 20265 recap-quiz option `"Market skimming, setting a high launch price and lowering it later"` → `"Price skimming, setting a high launch price and lowering it later"`
-- metadata only (not shown to learners): `syllabus_concepts_tagged` entries `"market skimming"` at lines 19907, 20049, 20257 → `"price skimming"`
+## Verification
 
-Note: `VID_U3_0302` is **not** one of the five diagram videos, so this does not collide with
-the diagram edits in the same file.
-
----
-
-## Categories that came back clean (stated explicitly, not padded)
-
-- **Arithmetic: 0 errors.** 262 operator-bearing sentences recomputed; 8 label equations
-  verified; every worked example in the library balances.
-- **Numbers on screen: 0 contradictions.** 1,656 label numbers cross-checked against the
-  spoken numbers; the 40 near-misses were all explained.
-- **Definitions: 0 wrong.** 240 definition sentences read against 0264.
-- **Old-syllabus terminology: 0 uses** of "balance sheet" / "profit and loss account".
-- **Five diagram concepts:** Maslow's five levels are named and ordered correctly
-  (physiological → safety → social → esteem → self-actualisation) in both narration and the
-  drawn spec; break-even values (£24,000 fixed, £9 variable, £15 price, £6 contribution,
-  4,000 units, £60,000 revenue at break-even) match the narration and the chart spec exactly.
-  **Currency question resolved:** the break-even figures are pounds sterling (£), not dollars —
-  confirmed by the corrected `VID_U4_0403` narration, captions and on-screen chart.
-  Ansoff, Boston and PPF are **not narrated in any of the 86 videos**, so there is nothing to
-  re-record for them.
-- **Clip coverage: 0 missing.** All 825 `.mp3` clips exist, one per scene.
-
----
-
-## Why there was no list to copy
-
-Confirmed by direct inspection (so this is evidence, not an assumption):
-
-- `dev/audio_conversion_report.json` is a **WAV→WebM conversion report only**: keys are
-  `generatedAt, finishedAt, ffmpeg, settings, audioDir, expectedClips, discoveredClips, counts,
-  totals, failures, samples, pass`; `counts` = `{converted: 825, skipped: 0, reencoded: 0,
-  verified: 825, failed: 0}`; `failures: []`. **No re-record flags.**
-- No file anywhere in the subject matches `*replacement*` (`find . -iname "*replacement*"` → empty).
-- No literal `NEEDS RE-RECORD` / `needs re-record` string in any `.md`, `.json`, `.js`, `.mjs`
-  or `.txt` in the subject (case-sensitive and case-insensitive greps both empty).
-- Word-count comparison for all 825 clips: **0 mismatches**, so no clip was recorded from an
-  older version of its script.
-
-(Also noted, not a narration defect: the checked-in `dev/convert_narration.js` emits `.webm`,
-but the player fetches `.mp3` — `learn/site/vplayer.js:1310` rewrites every clip URL to `.mp3`.
-The `.mp3` files are what actually play.)
-
----
+- Currency-only diff audit: 505 changed text files, 0 non-currency differences (normalising the intended term fix, query bumps, VTT retiming, `gzBytes` metadata and line endings). Re-rendered MP3s verified by duration/hash, not by the audit.
+- Structural checks: 340 JSON files parse, 146 `.gz` siblings round-trip, 66 local refs in `learn/index.html` exist, 825 MP3s match the audio index (max delta 0.08 s), 4,380 VTT cues monotonic and within their video duration.
+- Tests: baseline had 5 failing entries (Economics marker expectation, business copy-calibration git ENOENT, three `freshly` metadata failures). Final has the same 5 plus `freshly.test.mjs:292` — *the freshly packs hash is stale because Business content changed; regenerating `freshly/packs/` is outside this task's scope and was not done.* No Business test regressed.
 
 ## What a human must do
 
-1. **Edit the two scripts** — replace the `voiceover_script` text for `VID_U3_0302` scenes 5
-   and 10 with the corrected sentences above ("price skimming"), and apply the four on-screen
-   text changes listed in the previous section.
-2. **Re-record those two clips with the same voice** — Kokoro `af_heart`, the same settings as
-   `tools/video_voice.py` (24 kHz, speed 1.0), same file names
-   (`assets/videos/audio/VID_U3_0302/5.*` and `10.*`). Either synthesise just those two, or run
-   `python tools/video_voice.py --force` and let the `--check` pass rebuild
-   `data/video_audio_index.json` with the new durations.
-3. **Encode to `.mp3`** into the same folder (`<scene>.mp3`) — that is the format the player
-   fetches (`learn/site/vplayer.js:1310`). `node dev/convert_narration.js` produces `.webm`,
-   which the player no longer prefers; keep it only if you also want the webm sidecar in step.
-4. **Refresh `data/video_audio_index.json` durations** for those two scenes if you re-synthesise
-   them individually, because the player uses `clip.duration` to time each scene.
-
-That is the whole job: **two clips**, same voice, same names, one term changed.
+Listen to every re-recorded clip, starting with **`VID_U3_0302/10`** (the price-skimming term fix), then a handful from each unit. Voice quality was verified objectively (same Kokoro voice, sample rate, loudness and duration range), but **not by ear**.

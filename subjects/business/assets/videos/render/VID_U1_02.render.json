@@ -385,28 +385,28 @@
       "camera_motion": "rising_tracking_shot_up_the_value_ladder",
       "title": "Worked Chain: One Kilogram of Cheese",
       "labels": [
-        "Farm milk: $2.00",
-        "Dairy sells cheese: $3.20",
-        "Shop sells: $4.50",
+        "Farm milk: £2.00",
+        "Dairy sells cheese: £3.20",
+        "Shop sells: £4.50",
         "Value grows at each stage"
       ],
       "elements": [
         {
           "type": "value_step",
           "id": "farm_step",
-          "label": "Primary $2.00",
+          "label": "Primary £2.00",
           "color": "#2E8B57"
         },
         {
           "type": "value_step",
           "id": "dairy_step",
-          "label": "Secondary $3.20",
+          "label": "Secondary £3.20",
           "color": "#1F6FEB"
         },
         {
           "type": "value_step",
           "id": "shop_step",
-          "label": "Tertiary $4.50",
+          "label": "Tertiary £4.50",
           "color": "#E8A33D"
         },
         {
@@ -422,20 +422,20 @@
       "visual_beats": [
         {
           "at_sec": 104,
-          "directive": "Light the farm step at two dollars"
+          "directive": "Light the farm step at two pounds"
         },
         {
           "at_sec": 113,
-          "directive": "Raise the dairy step to three dollars twenty"
+          "directive": "Raise the dairy step to three pounds twenty"
         },
         {
           "at_sec": 123,
-          "directive": "Raise the shop step to four dollars fifty and show the gaps"
+          "directive": "Raise the shop step to four pounds fifty and show the gaps"
         }
       ],
       "chart": {},
       "narration": {
-        "text": "Follow one kilogram of cheese through the chain. Bramblefield Farms supplies raw milk worth two dollars. Meadowline Dairy pays that, processes the milk and sells the cheese to Harbourmart Grocers for three dollars twenty. The dairy has added one dollar twenty. Because the grocer then sells to a shopper for four dollars fifty, it adds one dollar thirty more. Therefore the same product passes through primary, secondary and tertiary stages, and value grows at each step.",
+        "text": "Follow one kilogram of cheese through the chain. Bramblefield Farms supplies raw milk worth two pounds. Meadowline Dairy pays that, processes the milk and sells the cheese to Harbourmart Grocers for three pounds twenty. The dairy has added one pound twenty. Because the grocer then sells to a shopper for four pounds fifty, it adds one pound thirty more. Therefore the same product passes through primary, secondary and tertiary stages, and value grows at each step.",
         "words": 76,
         "wpm": 152.0,
         "captions": [
@@ -447,22 +447,22 @@
           {
             "in": 107.158,
             "out": 110.316,
-            "text": "Bramblefield Farms supplies raw milk worth two dollars."
+            "text": "Bramblefield Farms supplies raw milk worth two pounds."
           },
           {
             "in": 110.316,
             "out": 117.421,
-            "text": "Meadowline Dairy pays that, processes the milk and sells the cheese to Harbourmart Grocers for three dollars twenty."
+            "text": "Meadowline Dairy pays that, processes the milk and sells the cheese to Harbourmart Grocers for three pounds twenty."
           },
           {
             "in": 117.421,
             "out": 120.184,
-            "text": "The dairy has added one dollar twenty."
+            "text": "The dairy has added one pound twenty."
           },
           {
             "in": 120.184,
             "out": 127.289,
-            "text": "Because the grocer then sells to a shopper for four dollars fifty, it adds one dollar thirty more."
+            "text": "Because the grocer then sells to a shopper for four pounds fifty, it adds one pound thirty more."
           },
           {
             "in": 127.289,

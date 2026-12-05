@@ -99,8 +99,8 @@
         text(names[i], x, cy + ch * 0.25, cols[i], Math.round(17 * s), 'center', a, 700); text(eg[i], x, cy + ch * 0.25 + 20 * s, K.cream, Math.round(12 * s), 'center', a * 0.75, 500);
         // the value so far, as a growing pile of coins
         const n = Math.max(1, Math.round(vals[i] * cl(a * 1.1))), r = 15 * s, base = Y(0.08);
-        stack(x, base, n, r, a); pill('Worth $' + vals[i], x, Y(-0.04), K.gold, a, Math.round(13 * s), i === 2);
-        if (i) htext('+$' + (vals[i] - vals[i - 1]), (xs[i - 1] + x) / 2, Y(0.06) - 6 * s, K.gold, Math.round(13 * s), 'center', a * 0.9, 700);
+        stack(x, base, n, r, a); pill('Worth £' + vals[i], x, Y(-0.04), K.gold, a, Math.round(13 * s), i === 2);
+        if (i) htext('+£' + (vals[i] - vals[i - 1]), (xs[i - 1] + x) / 2, Y(0.06) - 6 * s, K.gold, Math.round(13 * s), 'center', a * 0.9, 700);
       });
       for (let i = 0; i < 2; i++) arrow(xs[i] + 30 * s, Y(0.06) - 22 * s, xs[i + 1] - 30 * s, Y(0.06) - 22 * s, K.gold, a * 0.35, 1.5);
     }
@@ -117,8 +117,8 @@
       for (let x = x0; x <= x0 + w + 6; x += 6) g.lineTo(x, lvl + Math.sin(x * 0.045 + t * 2.2) * 3 * s);
       g.lineTo(x0 + w + 6, zero); g.closePath(); g.fill(); g.globalAlpha = a * 0.7; g.strokeStyle = fill; g.lineWidth = 2; g.beginPath();
       for (let x = x0; x <= x0 + w + 6; x += 6) { const yy = lvl + Math.sin(x * 0.045 + t * 2.2) * 3 * s; x === x0 ? g.moveTo(x, yy) : g.lineTo(x, yy); } g.stroke(); g.restore();
-      line(x0 - 14, zero, x0 + w + 14, zero, K.cream, 1.5, a * 0.7, [4, 5]); text('$0', x0 - 20, zero, K.cream, 12, 'right', a * 0.75, 600);
-      const amt = Math.round(Math.abs(bal) * 200) * 100; pill(neg ? 'Overdraft  −$' + amt.toLocaleString('en-GB') : 'Cash in the bank  $' + amt.toLocaleString('en-GB'), cx, bot + 26 * s, neg ? K.red : K.lime, a, Math.round(13 * s), true);
+      line(x0 - 14, zero, x0 + w + 14, zero, K.cream, 1.5, a * 0.7, [4, 5]); text('£0', x0 - 20, zero, K.cream, 12, 'right', a * 0.75, 600);
+      const amt = Math.round(Math.abs(bal) * 200) * 100; pill(neg ? 'Overdraft  −£' + amt.toLocaleString('en-GB') : 'Cash in the bank  £' + amt.toLocaleString('en-GB'), cx, bot + 26 * s, neg ? K.red : K.lime, a, Math.round(13 * s), true);
       pill('Profit is not cash: timing matters', X(0.5), Y(1.08), K.gold, a, Math.round(13 * s));
       const chei = 50 * s; let cwid = cardW('Customers', 'Sales, loans, owners’ capital', s, box.w * 0.2);
       // in: customers
@@ -135,7 +135,7 @@
 
     // ---------- 3. break-even: the loss and profit areas shaded, a moving output that reads off the gap ----------
     function drawBreakeven(t, a) {
-      if (a < 0.02) return; const s = sc(); axes(a, 'Output (units)', 'Costs and revenue ($)');
+      if (a < 0.02) return; const s = sc(); axes(a, 'Output (units)', 'Costs and revenue (£)');
       const FC = 0.3, vc = 0.45, p = 0.85, be = FC / (p - vc), q = 0.08 + ((Math.sin(t * 0.5 - 1.2) + 1) / 2) * 0.9;
       g.save(); g.globalAlpha = a * 0.12; g.fillStyle = K.red; g.beginPath(); g.moveTo(X(0), Y(0)); g.lineTo(X(be), Y(p * be)); g.lineTo(X(0), Y(FC)); g.closePath(); g.fill();
       g.fillStyle = K.lime; g.globalAlpha = a * 0.14; g.beginPath(); g.moveTo(X(be), Y(p * be)); g.lineTo(X(1), Y(p)); g.lineTo(X(1), Y(FC + vc)); g.closePath(); g.fill(); g.restore();
@@ -146,7 +146,7 @@
       const rv = p * q, tc = FC + vc * q, prof = rv >= tc, col = prof ? K.lime : K.red;
       line(X(q), Y(Math.min(rv, tc)), X(q), Y(0), K.cream, 1.2, a * 0.5, [3, 5]);
       line(X(q), Y(rv), X(q), Y(tc), col, 5, a); dot(X(q), Y(rv), 4, K.lime, a); dot(X(q), Y(tc), 4, K.peach, a);
-      const gap = Math.round(Math.abs(rv - tc) * 100) * 100; pill((prof ? 'Profit $' : 'Loss $') + gap.toLocaleString('en-GB'), X(q) + (q > 0.75 ? -70 : 70) * s, Y((rv + tc) / 2), col, a, Math.round(12 * s), true);
+      const gap = Math.round(Math.abs(rv - tc) * 100) * 100; pill((prof ? 'Profit £' : 'Loss £') + gap.toLocaleString('en-GB'), X(q) + (q > 0.75 ? -70 : 70) * s, Y((rv + tc) / 2), col, a, Math.round(12 * s), true);
       glow(X(be), Y(p * be), 26, light ? 'rgba(201,154,46,.4)' : 'rgba(243,215,122,.7)', a); dot(X(be), Y(p * be), 6, K.gold, a);
       line(X(be), Y(p * be), X(be), Y(0), K.gold, 1.5, a * 0.7, [3, 5]); pill('Break-even', X(be), Y(0) + 22, K.gold, a, 12);
     }

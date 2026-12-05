@@ -122,9 +122,9 @@
       "title": "Opportunity Cost: The Next Best Alternative",
       "labels": [
         "One batch of resin, two possible uses",
-        "Deck: $480",
-        "Tail-pads: $180",
-        "Opportunity cost = $180, not money spent"
+        "Deck: £480",
+        "Tail-pads: £180",
+        "Opportunity cost = £180, not money spent"
       ],
       "elements": [
         {
@@ -136,13 +136,13 @@
         {
           "type": "product_card",
           "id": "deck",
-          "label": "Custom deck $480",
+          "label": "Custom deck £480",
           "color": "#1F6FEB"
         },
         {
           "type": "product_card",
           "id": "pads",
-          "label": "Tail-pads $180",
+          "label": "Tail-pads £180",
           "color": "#16A085"
         },
         {
@@ -168,7 +168,7 @@
       ],
       "chart": {},
       "narration": {
-        "text": "Opportunity cost is the value of the next best alternative given up when a choice is made. Cobalt Cove Boards has one batch of resin. It can paint a custom deck for four hundred eighty dollars, or make tail-pads for one hundred eighty dollars. Because the resin has one use, choosing the deck means giving up the tail-pads. Therefore its opportunity cost is one hundred eighty dollars.",
+        "text": "Opportunity cost is the value of the next best alternative given up when a choice is made. Cobalt Cove Boards has one batch of resin. It can paint a custom deck for four hundred eighty pounds, or make tail-pads for one hundred eighty pounds. Because the resin has one use, choosing the deck means giving up the tail-pads. Therefore its opportunity cost is one hundred eighty pounds.",
         "words": 67,
         "wpm": 154.6,
         "captions": [
@@ -185,7 +185,7 @@
           {
             "in": 35.701,
             "out": 43.075,
-            "text": "It can paint a custom deck for four hundred eighty dollars, or make tail-pads for one hundred eighty dollars."
+            "text": "It can paint a custom deck for four hundred eighty pounds, or make tail-pads for one hundred eighty pounds."
           },
           {
             "in": 43.075,
@@ -195,7 +195,7 @@
           {
             "in": 48.507,
             "out": 52,
-            "text": "Therefore its opportunity cost is one hundred eighty dollars."
+            "text": "Therefore its opportunity cost is one hundred eighty pounds."
           }
         ]
       }
@@ -393,16 +393,16 @@
       "camera_motion": "smooth_zoom_into_the_subtraction_and_result_counter",
       "title": "Worked Example: Added Value at Cobalt Cove Boards",
       "labels": [
-        "Selling price: $480",
-        "Bought-in materials: $170",
-        "Added value = $310",
+        "Selling price: £480",
+        "Bought-in materials: £170",
+        "Added value = £310",
         "Wages are not deducted"
       ],
       "elements": [
         {
           "type": "price_bar",
           "id": "price",
-          "label": "Selling price $480",
+          "label": "Selling price £480",
           "color": "#1F6FEB",
           "from": 0,
           "to": 480,
@@ -411,7 +411,7 @@
         {
           "type": "cost_bar",
           "id": "materials",
-          "label": "Bought-in materials $170",
+          "label": "Bought-in materials £170",
           "color": "#C0392B",
           "from": 0,
           "to": 170,
@@ -449,7 +449,7 @@
       ],
       "chart": {},
       "narration": {
-        "text": "Added value is the difference between the selling price and the cost of bought-in materials and components. Watch the numbers appear at Cobalt Cove Boards. A custom deck sells for four hundred eighty dollars. The fibreglass, resin and tail-pad kit bought in from suppliers cost one hundred seventy dollars. Subtract bought-in materials only: four hundred eighty minus one hundred seventy equals three hundred ten dollars of added value. Wages are not deducted here.",
+        "text": "Added value is the difference between the selling price and the cost of bought-in materials and components. Watch the numbers appear at Cobalt Cove Boards. A custom deck sells for four hundred eighty pounds. The fibreglass, resin and tail-pad kit bought in from suppliers cost one hundred seventy pounds. Subtract bought-in materials only: four hundred eighty minus one hundred seventy equals three hundred ten pounds of added value. Wages are not deducted here.",
         "words": 73,
         "wpm": 146.0,
         "captions": [
@@ -466,17 +466,17 @@
           {
             "in": 114.274,
             "out": 117.973,
-            "text": "A custom deck sells for four hundred eighty dollars."
+            "text": "A custom deck sells for four hundred eighty pounds."
           },
           {
             "in": 117.973,
             "out": 124.137,
-            "text": "The fibreglass, resin and tail-pad kit bought in from suppliers cost one hundred seventy dollars."
+            "text": "The fibreglass, resin and tail-pad kit bought in from suppliers cost one hundred seventy pounds."
           },
           {
             "in": 124.137,
             "out": 131.945,
-            "text": "Subtract bought-in materials only: four hundred eighty minus one hundred seventy equals three hundred ten dollars of added value."
+            "text": "Subtract bought-in materials only: four hundred eighty minus one hundred seventy equals three hundred ten pounds of added value."
           },
           {
             "in": 131.945,
@@ -498,7 +498,7 @@
         "Stronger brand image",
         "Better quality and graphics",
         "Better service and packaging",
-        "Added value $310 to $360"
+        "Added value £310 to £360"
       ],
       "elements": [
         {
@@ -520,7 +520,7 @@
         {
           "type": "animated_counter",
           "id": "new_price",
-          "label": "Price rises by $50",
+          "label": "Price rises by £50",
           "color": "#16A085"
         }
       ],
@@ -531,7 +531,7 @@
         },
         {
           "at_sec": 142,
-          "directive": "Raise the price bar by fifty dollars"
+          "directive": "Raise the price bar by fifty pounds"
         },
         {
           "at_sec": 150,
@@ -540,7 +540,7 @@
       ],
       "chart": {},
       "narration": {
-        "text": "The workshop can increase added value in several ways. A stronger brand image lets Cobalt Cove Boards charge more. Better quality and hand-painted resin graphics justify a higher price. Improved customer service and smarter packaging add perceived value. Negotiating a lower material cost widens the gap too. Here a fifty-dollar price rise lifts added value from three hundred ten to three hundred sixty dollars.",
+        "text": "The workshop can increase added value in several ways. A stronger brand image lets Cobalt Cove Boards charge more. Better quality and hand-painted resin graphics justify a higher price. Improved customer service and smarter packaging add perceived value. Negotiating a lower material cost widens the gap too. Here a fifty-pound price rise lifts added value from three hundred ten to three hundred sixty pounds.",
         "words": 64,
         "wpm": 147.7,
         "captions": [
@@ -572,7 +572,7 @@
           {
             "in": 153.094,
             "out": 160,
-            "text": "Here a fifty-dollar price rise lifts added value from three hundred ten to three hundred sixty dollars."
+            "text": "Here a fifty-pound price rise lifts added value from three hundred ten to three hundred sixty pounds."
           }
         ]
       }
@@ -678,16 +678,16 @@
       "camera_motion": "zoom_into_the_correct_option_then_pull_back",
       "title": "Recap: Calculate and Apply Added Value",
       "labels": [
-        "Price: $520",
-        "Bought-in materials: $200",
-        "Added value: $320",
+        "Price: £520",
+        "Bought-in materials: £200",
+        "Added value: £320",
         "Name one way to raise it"
       ],
       "elements": [
         {
           "type": "quiz_card",
           "id": "question",
-          "label": "Sells for $520, materials $200",
+          "label": "Sells for £520, materials £200",
           "color": "#0B1F3A"
         },
         {
@@ -699,7 +699,7 @@
         {
           "type": "animated_counter",
           "id": "answer",
-          "label": "Added value $320",
+          "label": "Added value £320",
           "color": "#2E8B57"
         }
       ],
@@ -719,7 +719,7 @@
       ],
       "chart": {},
       "narration": {
-        "text": "Let's check your understanding. Cobalt Cove Boards sells a deck for five hundred twenty dollars and buys in materials worth two hundred dollars. Added value is the selling price minus bought-in materials, so the answer is three hundred twenty dollars. It is not profit, because wages and rent are still paid from it. Which option shows the added value, and name one way to increase it? Choose carefully, then watch the bar animate.",
+        "text": "Let's check your understanding. Cobalt Cove Boards sells a deck for five hundred twenty pounds and buys in materials worth two hundred pounds. Added value is the selling price minus bought-in materials, so the answer is three hundred twenty pounds. It is not profit, because wages and rent are still paid from it. Which option shows the added value, and name one way to increase it? Choose carefully, then watch the bar animate.",
         "words": 73,
         "wpm": 146.0,
         "captions": [
@@ -731,12 +731,12 @@
           {
             "in": 191.644,
             "out": 199.452,
-            "text": "Cobalt Cove Boards sells a deck for five hundred twenty dollars and buys in materials worth two hundred dollars."
+            "text": "Cobalt Cove Boards sells a deck for five hundred twenty pounds and buys in materials worth two hundred pounds."
           },
           {
             "in": 199.452,
             "out": 206.438,
-            "text": "Added value is the selling price minus bought-in materials, so the answer is three hundred twenty dollars."
+            "text": "Added value is the selling price minus bought-in materials, so the answer is three hundred twenty pounds."
           },
           {
             "in": 206.438,
@@ -758,15 +758,15 @@
     }
   ],
   "recap_quiz": {
-    "question": "Cobalt Cove Boards sells a deck for $520 and buys in materials worth $200. What is its added value?",
+    "question": "Cobalt Cove Boards sells a deck for £520 and buys in materials worth £200. What is its added value?",
     "options": [
-      "$320",
-      "$520",
-      "$200",
-      "$720"
+      "£320",
+      "£520",
+      "£200",
+      "£720"
     ],
     "correct_index": 0,
-    "visual_explanation": "A $520 price bar animates in, a $170-high red segment is replaced by a $200 bought-in-materials segment, and the remaining $320 segment lights up green while a small label reminds viewers that wages are not deducted."
+    "visual_explanation": "A £520 price bar animates in, a £170-high red segment is replaced by a £200 bought-in-materials segment, and the remaining £320 segment lights up green while a small label reminds viewers that wages are not deducted."
   },
   "targets": {
     "browser": "js/views/videos.js :: CanvasSceneRenderer (native, no dependencies)",
