@@ -54,6 +54,10 @@ function contestSection(s) {
           h('a', {class: 'btn btn-secondary btn-sm', href: '#/mock'}, icon('clock', 16), 'Sit a paper')))));
 }
 
+const PEOPLE = Array.from({length: 5}, (_, i) => [Math.round(Math.cos(Math.PI / 2 + 2 * Math.PI * i / 5) * 1000) / 1000, Math.round(Math.sin(Math.PI / 2 + 2 * Math.PI * i / 5) * 1000) / 1000]);
+const PAIRS = [];
+for (let a = 0; a < 5; a++) for (let b = a + 1; b < 5; b++) PAIRS.push([a, b]);
+
 /** Unit cells of the n-th odd layer (the L-shape that turns an (n−1)² square into n²). */
 function layer(n, color) {
   const cells = [];
@@ -85,13 +89,31 @@ export const HERO = {
       {say: 'A picture is a proof.', do: [{box: 'eq'},
         {text: 'The first $n$ odd numbers add up to $n^2$.', tone: 'accent'}]}
     ]
+  }, {
+    chapter: 'Handshakes',
+    layout: 'split',
+    figure: {view: [-1.4, 1.4, -1.35, 1.35], equal: true},
+    beats: [
+      {say: 'Five people shake hands.', do: [{title: 'Counting handshakes'}, {draw: PEOPLE.map((p, i) => ({point: p, color: 'yellow', id: `h${i}`}))}, {math: '5 \\text{ people}', id: 'hp'}]},
+      {say: 'Everyone meets everyone once.', do: [{draw: PAIRS.map(([a, b], k) => ({seg: [PEOPLE[a], PEOPLE[b]], color: 'blue', id: `s${k}`}))}, {math: '\\frac{5 \\times 4}{2} = 10', id: 'hc'}]},
+      {say: 'Ten handshakes.', do: [{box: 'hc'}, {text: 'Each handshake has two people, so halve $5 \\times 4$.', tone: 'accent'}]}
+    ]
+  }, {
+    chapter: 'Three, four, five',
+    layout: 'split',
+    figure: {view: [-4.6, 7.6, -4.4, 7.8], equal: true},
+    beats: [
+      {say: 'A right-angled triangle.', do: [{title: 'Squares on the sides'}, {draw: {poly: [[0, 0], [4, 0], [0, 3]], color: 'white', id: 't'}}]},
+      {say: 'Squares on its sides.', do: [{draw: [{poly: [[0, 0], [4, 0], [4, -4], [0, -4]], color: 'blue', fill: true, id: 'q4'}, {poly: [[0, 0], [0, 3], [-3, 3], [-3, 0]], color: 'yellow', fill: true, id: 'q3'}, {poly: [[4, 0], [0, 3], [3, 7], [7, 4]], color: 'pink', fill: true, id: 'q5'}]}, {math: '9 + 16 = 25', id: 'py'}]},
+      {say: 'The two small squares fill the big one.', do: [{box: 'py'}, {text: '$3^2 + 4^2 = 5^2$', tone: 'accent'}]}
+    ]
   }]
 };
 
 function heroBoard(ctx) {
   const box = h('div', {class: 'hero-board', 'aria-hidden': 'true'});
   const toggle = h('button', {type: 'button', class: 'hero-pause', 'aria-label': 'Pause the animation', title: 'Pause the animation'}, icon('pause', 16));
-  const wrap = h('figure', {class: 'hero-figure'}, box, toggle, h('figcaption', {class: 'sr-only'}, 'A silent animation: square tiles are added in L-shaped layers of 1, 3, 5 and 7, showing that 1 + 3 + 5 + 7 = 4 squared.'));
+  const wrap = h('figure', {class: 'hero-figure'}, box, toggle, h('figcaption', {class: 'sr-only'}, 'A silent animation in three parts: square tiles added in L-shaped layers show that 1 + 3 + 5 + 7 = 4 squared; five dots joined in every way make 10 lines; squares drawn on the sides of a 3-4-5 triangle show 9 + 16 = 25.'));
   let stage = null, raf = 0, io = null, visible = true, userPaused = false, t0 = 0, phase = 0;
   const reduce = document.documentElement.classList.contains('reduce-motion') || matchMedia('(prefers-reduced-motion: reduce)').matches;
   queueMicrotask(() => {
