@@ -2,7 +2,7 @@
 // chip, review badge), the router and per-route page modules (loaded on demand).
 import {createStore} from './store.js';
 import {createRouter, href, legacyHash} from './router.js';
-import {h, iconSvg, toast, clear} from './ui.js';
+import {h, iconSvg, toast, clear, openDialog} from './ui.js';
 import {COURSES} from './catalog.js';
 import {dueCards} from './review.js';
 import {SITE, SUPPORT, VERSION} from './config.js';
@@ -138,6 +138,13 @@ function setupChrome() {
       e.preventDefault();
       openSearch();
     }
+    if (e.key === '?' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+      if (document.querySelector('dialog[open]')) return;
+      e.preventDefault();
+      showShortcuts();
+    }
   });
   setDrawer(false, {focus: false});
 
@@ -174,6 +181,17 @@ function setupChrome() {
   if (ver) ver.textContent = `${SITE.name} v${VERSION}`;
   refreshChrome();
   setInterval(refreshChrome, 60000);
+}
+/** The keyboard shortcuts, in a dialog ("?"). */
+const SHORTCUTS = [
+  ['/', 'Search topics, pages and contest problems'], ['?', 'Show these shortcuts'],
+  ['Space or K', 'Video: play and pause'], ['← →', 'Video: back or forward 5 seconds · Simulator: previous or next question'],
+  ['A – E', 'Choose an answer (contest problems and simulator papers)'], ['Enter', 'Check an answer, or go to the next question'],
+  ['Space', 'Flashcards: flip the card'], ['← / →', 'Flashcards: didn’t know it / knew it']
+];
+function showShortcuts() {
+  openDialog({title: 'Keyboard shortcuts', body: h('dl', {class: 'kb-list'}, SHORTCUTS.map(([k, x]) => h('div', null, h('dt', null, h('kbd', null, k)), h('dd', null, x)))),
+    actions: [{label: 'Close', kind: 'primary', value: null}]});
 }
 function openSearch() {
   root.classList.add('search-open');

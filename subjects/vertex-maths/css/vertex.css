@@ -376,3 +376,7 @@
 .fc-grade { justify-content: center; }
 .fc-link { margin-top: auto; color: var(--muted); }
 .tp-notes { min-height: 120px; padding: 12px 14px; line-height: 1.6; resize: vertical; margin-bottom: 6px; }
+.kb-list { display: grid; gap: 8px; margin: 0; }
+.kb-list div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: baseline; }
+.kb-list dd { margin: 0; }
+.kb-list kbd { display: inline-block; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--line-strong); background: var(--panel-2); font: 600 0.85rem ui-monospace, monospace; }
