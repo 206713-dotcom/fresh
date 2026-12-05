@@ -137,7 +137,7 @@ export async function render(view, ctx) {
         toggle({id: 'set-motion', label: 'Reduce motion', desc: 'Turn off animations and celebrations.', checked: set.reduceMotion, onChange: v => store.setSetting('reduceMotion', v)}))));
 
     // data
-    const file = h('input', {type: 'file', accept: 'application/json,.json', class: 'sr-only', id: 'restore-file', tabindex: '-1'});
+    const file = h('input', {type: 'file', accept: 'application/json,.json', class: 'sr-only', id: 'restore-file', tabindex: '-1', 'aria-label': 'Choose a Vertex Maths backup file to restore'});
     const msg = h('p', {class: 'data-msg small', role: 'status'});
     file.addEventListener('change', async () => {
       const f = file.files?.[0];

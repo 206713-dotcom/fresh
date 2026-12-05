@@ -171,7 +171,7 @@ export default {
       question: 'From a pile of stones, a move removes $1$, $3$ or $4$ stones; whoever takes the last stone wins. For how many starting sizes $n$ with $1 \\le n \\le 50$ does the second player win?',
       steps: [
         {text: 'No simple formula is obvious, so build a table of losing (L) and winning (W) positions from $0$. A position is L when every move ($-1$, $-3$, $-4$) lands on W.', tex: '\\begin{array}{c|cccccccccc} n & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\\\ \\hline & L & W & L & W & W & W & W & L & W & L \\end{array}'},
-        {text: 'The pattern of positions $0$ to $6$ repeats with period $7$: whether $n$ is losing depends only on positions $n - 1$, $n - 3$, $n - 4$, which lie within the previous seven. So the losing positions are $n \\equiv 0$ or $2 \\pmod 7$.'},
+        {text: 'The pattern of positions $0$ to $6$ repeats with period $7$: whether $n$ is losing depends only on the four positions before it, and positions $7$ to $10$ (L, W, L, W) repeat positions $0$ to $3$, so from there on everything repeats. So the losing positions are $n \\equiv 0$ or $2 \\pmod 7$.'},
         {text: 'Count in $1, \\dots, 50$: the multiples of $7$ give $7$ values ($7, 14, \\dots, 49$), and $n \\equiv 2$ gives another $7$ ($2, 9, \\dots, 44$; the next one, $51$, is too big).', tex: '7 + 7 = 14'},
         {text: 'The second player wins exactly from a losing starting position.'}
       ],
@@ -234,7 +234,7 @@ export default {
     },
     {
       wrong: 'On a $9 \\times 9$ board where players alternately place dominoes, the second player wins by mirroring through the centre.',
-      right: 'Mirroring fails there: a domino covering the centre square is its own mirror image, so the copy is illegal.',
+      right: 'Mirroring fails there: a domino covering the centre square overlaps its own mirror image, so the copy is illegal.',
       why: 'A mirror strategy must always produce a legal move. With a central square (or any move that meets its own reflection) the copying player can get stuck.'
     },
     {

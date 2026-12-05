@@ -83,7 +83,7 @@ function renderLearn(panel, topic, meta) {
       h('h2', {html: rich(sec.title)}),
       (Array.isArray(sec.body) ? sec.body : [sec.body]).filter(Boolean).map(p => h('p', {html: rich(p)})),
       sec.formula ? h('div', {class: 'formula', html: texBlock(sec.formula)}) : null,
-      sec.tip ? h('aside', {class: 'tip'}, h('span', {class: 'tip-icon'}, icon('bulb', 18)), h('div', null, h('strong', null, 'Tip '), h('span', {html: rich(sec.tip)}))) : null));
+      sec.tip ? h('div', {class: 'tip', role: 'note'}, h('span', {class: 'tip-icon'}, icon('bulb', 18)), h('div', null, h('strong', null, 'Tip '), h('span', {html: rich(sec.tip)}))) : null));
   }
   const facts = L.keyFacts || meta.keyFacts || [];
   if (facts.length) {

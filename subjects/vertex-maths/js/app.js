@@ -193,6 +193,23 @@ function showShortcuts() {
   openDialog({title: 'Keyboard shortcuts', body: h('dl', {class: 'kb-list'}, SHORTCUTS.map(([k, x]) => h('div', null, h('dt', null, h('kbd', null, k)), h('dd', null, x)))),
     actions: [{label: 'Close', kind: 'primary', value: null}]});
 }
+/**
+ * Wide maths (formulas, key facts, solutions) scrolls sideways inside its box. A box that really
+ * overflows gets a tab stop, so keyboard users can scroll it too (WCAG: scrollable region focusable).
+ */
+const SCROLLERS = '.fs-fact, .kf, .formula, .tex-display, .ex-step-body, .mistake p, .solution, .ans-prompt, .mini-facts li, .fc-back';
+function markScrollable() {
+  for (const el of document.querySelectorAll(`#main :is(${SCROLLERS})`)) {
+    const over = el.scrollWidth > el.clientWidth;
+    if (over && !el.hasAttribute('tabindex')) el.tabIndex = 0;
+    else if (!over && el.getAttribute('tabindex') === '0') el.removeAttribute('tabindex');
+  }
+}
+let scrollTimer = 0;
+const queueMark = () => { clearTimeout(scrollTimer); scrollTimer = setTimeout(markScrollable, 250); };
+if (typeof MutationObserver === 'function') new MutationObserver(queueMark).observe(document.getElementById('main'), {childList: true, subtree: true});
+addEventListener('resize', queueMark);
+
 function openSearch() {
   root.classList.add('search-open');
   search.focus();

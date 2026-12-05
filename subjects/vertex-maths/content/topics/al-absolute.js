@@ -673,7 +673,7 @@ export default {
         chapter: 'Solving by cases',
         layout: 'board',
         beats: [
-          {say: 'With a harder inside, split into cases. The absolute value of two x minus five equals x plus one, so two x minus five is either x plus one, or minus x plus one.',
+          {say: 'With a harder inside, split into cases. The absolute value of two x minus five equals x plus one, so two x minus five is either x plus one, or minus the whole of x plus one.',
             do: [{title: 'Cases'}, {math: '|2x - 5| = x + 1', id: 'q'}, {math: '2x - 5 = x + 1 \\quad\\text{or}\\quad 2x - 5 = -(x + 1)', id: 'c'}]},
           {say: 'The first case gives x equals six. The second gives three x equals four, so x is four thirds.',
             do: [{math: 'x = 6 \\quad\\text{or}\\quad x = \\tfrac43', id: 's'}]},

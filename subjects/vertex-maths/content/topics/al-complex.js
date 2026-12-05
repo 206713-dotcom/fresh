@@ -558,7 +558,7 @@ export default {
         const terms = [];
         for (let k = 0; k <= n && terms.length < 3; k += mod) terms.push(`\\dbinom{${n}}{${k}}`);
         const last = n - (n % mod);
-        const sum = `${terms.join(' + ')} + \\dots + \\dbinom{${n}}{${last}}`;
+        const sum = last < mod * terms.length ? terms.join(' + ') : `${terms.join(' + ')} + \\dots + \\dbinom{${n}}{${last}}`;
         const story = r.chance(0.4);
         const prompt = story
           ? `How many subsets of a set with $${n}$ elements have a number of elements that is a multiple of $${mod}$ (counting the empty set)?`

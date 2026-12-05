@@ -347,7 +347,7 @@ export default {
       prompt: 'A simple graph with $10$ vertices can be drawn in the plane with no crossing edges. What is the largest number of edges it can have?',
       answer: {type: 'number', value: 24},
       hint: 'Each face has at least $3$ edges and each edge borders at most $2$ faces. Combine with Euler’s formula.',
-      solution: ['For a maximal planar graph every face is a triangle, so $3F \\le 2E$ in general.', 'With $V - E + F = 2$ this gives $E \\le 3V - 6 = 24$.', 'This is achieved when every face is a triangle, for example by an $8$-cycle with one extra vertex inside and one outside, each joined to all $8$ cycle vertices: $8 + 16 = 24$ edges. So the answer is $24$.']
+      solution: ['Every face has at least $3$ edges and each edge borders at most $2$ faces, so $3F \\le 2E$.', 'With $V - E + F = 2$ this gives $E \\le 3V - 6 = 24$.', 'This is achieved when every face is a triangle, for example by an $8$-cycle with one extra vertex inside and one outside, each joined to all $8$ cycle vertices: $8 + 16 = 24$ edges. So the answer is $24$.']
     },
     {
       id: 'p13', level: 2, calc: false,
