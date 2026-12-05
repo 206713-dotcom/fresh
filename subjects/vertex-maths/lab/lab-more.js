@@ -190,7 +190,7 @@
       const angle = inside ? 180 - arc / 2 : arc / 2;
       return {
         inside,
-        stats: [['∠AOB at the centre', `${arc}°`], ['∠APB', `${displayNumber(angle)}°`], ['P is on the', inside ? 'minor arc' : 'major arc']],
+        stats: [['∠AOB at the centre', `${arc}°`], ['∠APB', `${displayNumber(angle)}°`], ['P is on the', arc === 180 ? 'a semicircle' : (inside === (arc < 180)) ? 'minor arc' : 'major arc']],
         note: inside ? `P is on the arc between A and B, so APB is the other angle of a cyclic quadrilateral: 180° − ${arc}°/2 = ${displayNumber(angle)}°.` : `P is on the opposite arc, so ∠APB = ½ × ${arc}° = ${displayNumber(angle)}°, wherever P goes on that arc.`
       };
     },
@@ -346,10 +346,15 @@
         note: `With a = 0 there is no x² term: y = ${q} is a horizontal line, not a parabola. Move a away from 0.`};
       const b = -2 * a * p, c = a * p * p + q, disc = b * b - 4 * a * c;
       const roots = disc < 0 ? [] : disc === 0 ? [p] : [p - Math.sqrt(-q / a), p + Math.sqrt(-q / a)];
-      const fmt = v => (Number.isInteger(v) ? String(v) : v.toFixed(2));
+      const fmt = v => (Number.isInteger(v) ? String(v) : String(+v.toFixed(2)));
+      const expanded = (a, b, c) => {
+        const lead = a === 1 ? 'x²' : a === -1 ? '−x²' : `${fmt(a).replace('-', '−')}x²`;
+        const term = (v, x) => (v === 0 ? '' : ` ${v < 0 ? '−' : '+'} ${Math.abs(v) === 1 && x ? '' : fmt(Math.abs(v))}${x}`);
+        return lead + term(b, 'x') + term(c, '');
+      };
       return {
         a, roots,
-        stats: [['Expanded', `${fmt(a)}x² ${b < 0 ? '−' : '+'} ${fmt(Math.abs(b))}x ${c < 0 ? '−' : '+'} ${fmt(Math.abs(c))}`], ['Vertex', `(${p}, ${q})`], ['Discriminant', fmt(disc)]],
+        stats: [['Expanded', expanded(a, b, c)], ['Vertex', `(${p}, ${q})`], ['Discriminant', fmt(disc)]],
         note: `Expanding gives b² − 4ac = −4aq = ${fmt(disc)}. ${disc > 0 ? `Positive: two roots, x = ${roots.map(fmt).join(' and ')}, symmetric about x = ${p}.` : disc === 0 ? `Zero: the vertex sits on the axis, one repeated root x = ${p}.` : `Negative: the parabola never reaches the axis, so there are no real roots.`} ${a > 0 ? `a > 0, so the least value of y is ${q}.` : `a < 0, so the greatest value of y is ${q}.`}`
       };
     },
@@ -362,7 +367,7 @@
       ctx.strokeStyle = darkBlue; ctx.lineWidth = 2.5; ctx.beginPath();
       for (let i = 0; i <= 220; i++) { const x = -11 + i * 0.1, y = a * (x - p) ** 2 + q; i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y)); }
       ctx.stroke();
-      ctx.fillStyle = red; ctx.beginPath(); ctx.arc(X(p), Y(q), 5, 0, 2 * Math.PI); ctx.fill();
+      if (a) { ctx.fillStyle = red; ctx.beginPath(); ctx.arc(X(p), Y(q), 5, 0, 2 * Math.PI); ctx.fill(); }
       ctx.fillStyle = green; for (const r of roots) { ctx.beginPath(); ctx.arc(X(r), Y(0), 5, 0, 2 * Math.PI); ctx.fill(); }
     }
   };
@@ -379,7 +384,7 @@
       const sign = v => (v < -1e-9 ? '−' : '');
       return {
         c, sn,
-        stats: [['cos θ', ex ? `${sign(c)}${ex[0]}` : c.toFixed(3)], ['sin θ', ex ? `${sign(sn)}${ex[1]}` : sn.toFixed(3)], ['tan θ', Math.abs(c) < 1e-9 ? 'undefined' : (sn / c).toFixed(3)]],
+        stats: [['cos θ', ex ? `${sign(c)}${ex[0]}` : c.toFixed(3)], ['sin θ', ex ? `${sign(sn)}${ex[1]}` : sn.toFixed(3)], ['tan θ', Math.abs(c) < 1e-9 ? 'undefined' : Math.abs(sn / c) < 5e-4 ? '0' : (sn / c).toFixed(3)]],
         note: `θ = ${deg}° ${deg % 90 === 0 ? 'lies on an axis' : `is in quadrant ${Math.floor(deg / 90) + 1}`}: cos θ is ${c > 1e-9 ? 'positive' : c < -1e-9 ? 'negative' : 'zero'} and sin θ is ${sn > 1e-9 ? 'positive' : sn < -1e-9 ? 'negative' : 'zero'}. The reference angle is ${ref}°: the same sizes, with signs from the quadrant.`
       };
     },
@@ -437,7 +442,7 @@
       return {
         pts,
         stats: [['gcd(a, b)', g], [`Does ${g} divide ${c}?`, c % g === 0 ? 'yes' : 'no'], ['Solutions with x, y ≥ 0', pts.length]],
-        note: c % g ? `${g} divides ${a}x + ${b}y for all whole x and y, but not ${c}, so there are no whole-number solutions at all.` : pts.length ? `Non-negative solutions: ${pts.map(([x, y]) => `(${x}, ${y})`).join(', ')}. From one solution the next is (x + ${b / g}, y − ${a / g}): x steps by b/gcd and y by a/gcd.` : `gcd(a, b) divides c, so whole-number solutions exist, but here every one has x or y negative.`
+        note: c % g ? `${g} divides ${a}x + ${b}y for all whole x and y, but not ${c}, so there are no whole-number solutions at all.` : pts.length ? `Non-negative solutions: ${pts.slice(0, 8).map(([x, y]) => `(${x}, ${y})`).join(', ')}${pts.length > 8 ? `, … (${pts.length} in all)` : ''}. From one solution the next is (x + ${b / g}, y − ${a / g}): x steps by b/gcd and y by a/gcd.` : `gcd(a, b) divides c, so whole-number solutions exist, but here every one has x or y negative.`
       };
     },
     paint({ctx, width, height}, {a, b, c}, {pts}) {
@@ -449,7 +454,7 @@
       ctx.strokeStyle = mutedInk; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(xMax), Y(0)); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(0), Y(yMax)); ctx.stroke();
       ctx.strokeStyle = darkBlue; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(X(0), Y(c / b)); ctx.lineTo(X(c / a), Y(0)); ctx.stroke();
       ctx.font = '600 11px system-ui, sans-serif'; ctx.textAlign = 'center';
-      for (const [x, y] of pts) { ctx.fillStyle = red; ctx.beginPath(); ctx.arc(X(x), Y(y), 5, 0, 2 * Math.PI); ctx.fill(); ctx.fillStyle = ink; ctx.fillText(`(${x}, ${y})`, X(x) + 4, Y(y) - 10); }
+      for (const [x, y] of pts) { ctx.fillStyle = red; ctx.beginPath(); ctx.arc(X(x), Y(y), pts.length > 12 ? 3 : 5, 0, 2 * Math.PI); ctx.fill(); if (pts.length <= 8) { ctx.fillStyle = ink; ctx.fillText(`(${x}, ${y})`, X(x) + 4, Y(y) - 10); } }
       ctx.textAlign = 'start';
     }
   };

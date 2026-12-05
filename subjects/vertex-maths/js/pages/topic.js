@@ -11,7 +11,7 @@ import {levelBadge} from '../components/question.js';
 import {topicStatus} from '../components/progress.js';
 // The contest problem bank is big, so it loads after the page shows (the two cards that use it fill in then).
 let bankP = null;
-const bank = () => (bankP ??= Promise.all([import('../../data/problems.js'), import('../contest-progress.js')]).then(([d, cp]) => ({PROBLEMS: d.PROBLEMS, cp})));
+const bank = () => (bankP ??= Promise.all([import('../../data/problems.js'), import('../contest-progress.js')]).then(([d, cp]) => ({PROBLEMS: d.PROBLEMS, cp})).catch(e => { bankP = null; throw e; }));
 /** A node that is replaced by build(bank) once the bank loads (or removed if build returns nothing). */
 function later(build) {
   const slot = h('span', {hidden: true});
@@ -414,10 +414,13 @@ function myNotes(id) {
   const ta = h('textarea', {class: 'input tp-notes', id: `notes-${id}`, rows: '5', maxlength: '6000', placeholder: 'Tricks to remember, a problem that caught you out, a question to ask…'});
   ta.value = typeof all[id] === 'string' ? all[id] : '';
   const status = h('span', {class: 'muted small', role: 'status'}, ta.value ? 'Saved in this browser.' : '');
+  // A textarea prints only its visible rows, so paper gets a plain copy of the whole note.
+  const printCopy = h('div', {class: 'tp-notes-print', 'aria-hidden': 'true'}, ta.value);
   ta.addEventListener('input', () => {
+    printCopy.textContent = ta.value;
     try { const cur = JSON.parse(localStorage.getItem(NOTES_KEY) || '{}') || {}; if (ta.value.trim()) cur[id] = ta.value; else delete cur[id]; localStorage.setItem(NOTES_KEY, JSON.stringify(cur)); status.textContent = 'Saved in this browser.'; }
     catch { status.textContent = 'Your browser is not saving notes right now.'; }
   });
-  return h('section', {class: 'learn-sec tp-mine'}, h('h2', null, h('label', {for: `notes-${id}`}, 'My notes')), ta, status,
+  return h('section', {class: 'learn-sec tp-mine'}, h('h2', null, h('label', {for: `notes-${id}`}, 'My notes')), ta, printCopy, status,
     h('div', {class: 'btn-row no-print'}, h('button', {type: 'button', class: 'btn btn-ghost btn-sm', on: {click: () => print()}}, icon('download', 16), 'Print these notes or save as PDF')));
 }

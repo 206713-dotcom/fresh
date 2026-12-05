@@ -72,11 +72,22 @@ function dueCount(s = store.get()) {
 }
 // Contest problems answered wrong a day or more ago and still unsolved. Read straight from storage, so the
 // app shell does not have to load the whole problem bank (contest-progress.js imports it) on every page.
+let contestCleaned = false;
 function contestDue(now) {
+  const n = rawContestDue(now);
+  // Stale ids (a renamed problem, an old backup) would inflate the count: once there is anything to count,
+  // let contest-progress.js clean the record in idle time, then redraw the badge.
+  if (n && !contestCleaned) {
+    contestCleaned = true;
+    (globalThis.requestIdleCallback || setTimeout)(() => import('./contest-progress.js').then(cp => { cp.update(() => {}); refreshChrome(); }).catch(() => {}));
+  }
+  return n;
+}
+function rawContestDue(now) {
   try {
     const p = JSON.parse(localStorage.getItem('vertex-maths-progress-v1') || 'null');
     const done = p?.completed || {};
-    return Object.entries(p?.misses || {}).filter(([id, t]) => !done[id] && Number.isSafeInteger(t) && now - t >= 864e5).length;
+    return Object.entries(p?.misses || {}).filter(([id, t]) => !done[id] && Number.isSafeInteger(t) && t >= 0 && now - t >= 864e5).length;
   } catch { return 0; }
 }
 

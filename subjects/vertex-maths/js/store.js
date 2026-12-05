@@ -419,6 +419,8 @@ function writeExtras(extras) {
     if (!okShape) continue;
     try { globalThis.localStorage?.setItem(k, JSON.stringify(v)); } catch { /* storage full or blocked */ }
   }
+  // Clean restored contest progress (drops unknown problem ids etc.) without loading the bank up front.
+  if (isObj(extras['vertex-maths-progress-v1'])) import('./contest-progress.js').then(cp => cp.update(() => {})).catch(() => {});
 }
 
 // Competition badges read the contest-problem and simulator records (their own storage keys).

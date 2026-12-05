@@ -104,7 +104,7 @@ function list(view, ctx) {
       h('div', {class: 'pb-head-side'},
         h('div', {class: 'pb-score card card-pad'}, h('strong', {class: 'tnum'}, `${done} / ${PROBLEMS.length}`), h('span', {class: 'muted small'}, 'solved or reviewed')),
         h('button', {type: 'button', class: 'btn btn-secondary', on: {click: () => {
-          const pool = filterProblems({...f, status: 'todo'});
+          const pool = filterProblems(f.status === 'missed' ? f : {...f, status: 'todo'});
           const list = pool.length ? pool : filterProblems(f);
           if (list.length) ctx.go(href('problem', {id: list[Math.floor(Math.random() * list.length)].id}));
         }}}, icon('sparkles', 18), 'Surprise me'),
@@ -155,14 +155,15 @@ function one(view, ctx) {
   });
   ctx.onCleanup(() => clearInterval(swTimer));
   const best0 = bestTimes()[p.id];
-  const stopwatch = h('span', {class: 'pq-sw'}, swBtn, swOut, best0 ? h('span', {class: 'muted small'}, `best ${fmt(best0)}`) : null);
+  const bestEl = h('span', {class: 'muted small'}, best0 ? `best ${fmt(best0)}` : '');
+  const stopwatch = h('span', {class: 'pq-sw'}, swBtn, swOut, bestEl);
   const solved = () => {
     let extra = '';
     if (started) {
       const ms = Date.now() - started;
       clearInterval(swTimer); started = 0; swOut.textContent = fmt(ms); swBtn.setAttribute('aria-pressed', 'false'); swBtn.querySelector('span').textContent = 'Time me';
       const all = bestTimes(); const prev = all[p.id];
-      if (!prev || ms < prev) { all[p.id] = ms; try { localStorage.setItem('vertex.v2.times', JSON.stringify(all)); } catch { /* ignore */ } }
+      if (!prev || ms < prev) { all[p.id] = ms; bestEl.textContent = `best ${fmt(ms)}`; try { localStorage.setItem('vertex.v2.times', JSON.stringify(all)); } catch { /* ignore */ } }
       extra = ` in ${fmt(ms)}${prev && ms < prev ? ', a new best' : ''}`;
     }
     feedback.className = 'pq-feedback is-right'; feedback.replaceChildren(icon('check', 18), h('span', null, `Solved${extra}. Open the worked solution to compare methods.`));
