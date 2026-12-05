@@ -1411,3 +1411,131 @@ html:has(body.fresh-home) { scroll-padding-top: 64px; background: #0e211b; }
   .fresh-home .footer-base { font-size: .875rem; }
   .fresh-home .home-points-guide { min-height: 46px; }
 }
+
+/* ---------- 7. Extracurricular: clubs and activities, light green and calm ---------- */
+.fresh-home .xc-home { padding-block: 0 clamp(3.5rem, 7vw, 6rem); background: var(--paper); }
+.fresh-home .xc-home-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  align-items: center;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  padding: clamp(1.75rem, 4.5vw, 3.5rem);
+  border: 1px solid #cfe2c6;
+  border-radius: 1.75rem;
+  color: #1d3b2e;
+  background:
+    radial-gradient(30rem 22rem at 85% 10%, #fffbe1 0%, transparent 65%),
+    radial-gradient(28rem 20rem at 0% 110%, #cfe7c1 0%, transparent 70%),
+    linear-gradient(160deg, #f3faef 0%, #e4f1dc 100%);
+  box-shadow: 0 34px 70px -46px #3f735399, inset 0 1px 0 #ffffff;
+}
+.fresh-home .xc-home-card::before {
+  content: '';
+  position: absolute;
+  inset: auto -10% -45% 30%;
+  z-index: -1;
+  height: 80%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #b9d9ac66, transparent);
+  animation: xc-home-drift 16s ease-in-out infinite alternate;
+}
+@keyframes xc-home-drift { to { translate: -20% -12%; } }
+.fresh-home .xc-home-kicker {
+  display: inline-flex; align-items: center; gap: .55rem;
+  margin: 0 0 1rem; padding: .35rem .8rem .35rem .6rem;
+  border: 1px solid #3f735333; border-radius: 999px; background: #ffffffa6;
+  color: #3f7353; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+}
+.fresh-home .xc-home-kicker span { width: .5rem; height: .5rem; border-radius: 50%; background: #e9c46a; box-shadow: 0 0 0 4px #e9c46a40; }
+.fresh-home .xc-home h2 {
+  margin: 0;
+  font-family: inherit;
+  font-size: clamp(2.6rem, 6vw, 4.8rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.055em;
+  padding-bottom: .06em;
+  background: linear-gradient(100deg, #1d3b2e 25%, #3f7353 60%, #7fb07c 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.fresh-home .xc-home-lede { max-width: 34rem; margin: 1rem 0 0; color: #4f6a5c; font-size: 1.05rem; line-height: 1.6; }
+.fresh-home .xc-home-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .85rem;
+  max-width: 34rem;
+  margin: 1.5rem 0 1.6rem;
+  padding: .8rem 1rem .8rem .8rem;
+  min-height: 44px;
+  border: 1px solid #cfe2c6;
+  border-radius: 1rem;
+  background: #ffffffb8;
+  color: inherit;
+  text-decoration: none;
+  transition: translate .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.fresh-home .xc-home-item:hover { translate: 0 -2px; border-color: #7fa784; box-shadow: 0 14px 28px -20px #1d3b2e99; }
+.fresh-home .xc-home-item:focus-visible { outline: 3px solid #3f7353; outline-offset: 2px; }
+.fresh-home .xc-home-mark { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: .8rem; background: #1d3b2e; color: #f4f9f1; font-size: 1.5rem; }
+.fresh-home .xc-home-item b { display: block; font-size: 1.02rem; font-weight: 800; }
+.fresh-home .xc-home-item small { display: block; margin-top: .1rem; color: #4f6a5c; font-size: .82rem; }
+.fresh-home .xc-home-item em { color: #3f7353; font-size: .72rem; font-style: normal; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+.fresh-home .xc-home-go {
+  display: inline-flex; align-items: center; gap: .5rem;
+  min-height: 46px; padding: .8rem 1.25rem; border-radius: 999px;
+  background: #1d3b2e; color: #f4f9f1; font-weight: 800; text-decoration: none;
+  box-shadow: 0 16px 30px -18px #1d3b2ecc;
+  transition: translate .25s ease, background-color .25s ease;
+}
+.fresh-home .xc-home-go:hover { translate: 0 -2px; background: #26503d; }
+.fresh-home .xc-home-go span { transition: translate .25s ease; }
+.fresh-home .xc-home-go:hover span { translate: 3px 0; }
+/* a little board where a knight walks a loop of L-shaped hops */
+.fresh-home .xc-home-board {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 360px);
+  aspect-ratio: 1;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: repeating-conic-gradient(#9cc490 0 25%, #f2f8ee 0 50%) 0 0 / 25% 25%;
+  box-shadow: 0 26px 50px -28px #1d3b2e99, 0 0 0 8px #ffffff8c;
+  rotate: -4deg;
+}
+.fresh-home .xc-home-knight {
+  position: absolute;
+  left: 0; top: 0;
+  display: grid; place-items: center;
+  width: 12.5%; height: 12.5%;
+  color: #fbfdf7;
+  font-size: clamp(1.4rem, 3.2vw, 2.3rem);
+  line-height: 1;
+  text-shadow: 0 0 1px #1d3b2e, 0 0 1px #1d3b2e, 0 2px 0 #1d3b2e, 0 6px 10px #1d3b2e55;
+  translate: 100% 200%;
+  animation: xc-home-hop 14s cubic-bezier(.6, 0, .3, 1) infinite;
+}
+.fresh-home .xc-home-knight::after { content: ''; position: absolute; inset: 8%; z-index: -1; border-radius: 30%; background: #e9c46a66; }
+@keyframes xc-home-hop {
+  0.00%, 7.75% { translate: 100% 200%; }
+  12.50%, 20.25% { translate: 300% 100%; }
+  25.00%, 32.75% { translate: 500% 200%; }
+  37.50%, 45.25% { translate: 600% 400%; }
+  50.00%, 57.75% { translate: 500% 600%; }
+  62.50%, 70.25% { translate: 300% 700%; }
+  75.00%, 82.75% { translate: 100% 600%; }
+  87.50%, 95.25% { translate: 0% 400%; }
+  100% { translate: 100% 200%; }
+}
+@media (max-width: 760px) {
+  .fresh-home .xc-home-card { grid-template-columns: 1fr; }
+  .fresh-home .xc-home-board { width: min(84%, 280px); rotate: -2deg; }
+  .fresh-home .xc-home-item em { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fresh-home .xc-home-card::before, .fresh-home .xc-home-knight { animation: none; }
+}
