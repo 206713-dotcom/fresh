@@ -10,6 +10,7 @@ import {R} from './gen.js';
 import {check, answerText, answerTex} from './check.js';
 import {questionPool} from './topics.js';
 import {itemB} from './cat.js';
+import {PROBLEMS} from '../data/problems.js';
 
 export const MOCK_KEY = 'vertex.v2.mocks';
 export const DRAFT_KEY = 'vertex.v2.mock-draft';
@@ -42,6 +43,10 @@ export const PAPERS = [
   {id: 'aime', name: 'AIME', contest: 'aime', level: 'senior', questions: 15, minutes: 180, style: 'integer',
     tiers: ['contest', 'advanced', 'olympiad'], ramp: [0.6, 2.9],
     scoring: {correct: 1, blank: 0, wrong: 0}, rules: '15 questions in 3 hours. Every answer is an integer from 0 to 999. 1 point each.'},
+  {id: 'bank-mc', name: 'Problem bank paper', contest: null, level: null, questions: 15, minutes: 45, style: 'choice', choices: 5, source: 'bank',
+    scoring: {correct: 1, blank: 0, wrong: 0}, rules: 'Hand-written problems from the Vertex problem bank (AMC, UKMT, Kangaroo and Australian style), easiest first.'},
+  {id: 'bank-aime', name: 'Problem bank AIME', contest: null, level: null, questions: 8, minutes: 90, style: 'integer', source: 'bank',
+    scoring: {correct: 1, blank: 0, wrong: 0}, rules: 'Hand-written AIME-style problems from the Vertex problem bank, easiest first. Answers are integers from 0 to 999.'},
   {id: 'daily', name: 'Daily five', contest: null, level: null, questions: 5, minutes: 10, style: 'typed',
     tiers: null, ramp: [-1, 1.2], daily: true,
     scoring: {correct: 1, blank: 0, wrong: 0}, rules: 'Five typed-answer questions in 10 minutes. The same paper for everyone at your level today; a new one tomorrow.'},
@@ -145,6 +150,7 @@ function itemChoices(q, r) {
 export function buildPaper(paper, topics, {seed = Date.now() >>> 0, short = false, level = null} = {}) {
   const r = new R(`mock|${paper.id}|${seed}`);
   const {n, minutes} = paperShape(paper, short);
+  if (paper.source === 'bank') return buildBankPaper(paper, r, {n, minutes, seed, short});
   let ramp = paper.ramp;
   if ((paper.id === 'sprint' || paper.daily) && level) ramp = {junior: [-1.8, 0.2], intermediate: [-1, 1.2], senior: [0, 2.2], olympiad: [0.8, 2.9]}[level] ?? ramp;
   const pool = [];
@@ -182,6 +188,21 @@ export function buildPaper(paper, topics, {seed = Date.now() >>> 0, short = fals
     if (paper.style === 'choice') Object.assign(item, itemChoices(q, r));
     items.push(item);
   }
+  return {paperId: paper.id, seed, short, started: Date.now(), minutes, items};
+}
+
+const LEVEL_ORDER = ['Warm-up', 'Intermediate', 'Challenge'];
+/** A paper of hand-written problems from the bank: choice problems (or AIME integers), easiest first. */
+function buildBankPaper(paper, r, {n, minutes, seed, short}) {
+  const pool = PROBLEMS.filter(p => (paper.style === 'integer' ? p.contest === 'aime' && p.format === 'integer' : p.format === 'choice' && p.choices?.length === 5));
+  const picked = r.shuffle([...pool]).slice(0, n).sort((a, b) => LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level));
+  const items = picked.map((p, i) => ({
+    key: `bank|${p.id}`, kind: 'bank', id: p.id, seed: 0, topic: p.topicId, unit: {number: 'number', algebra: 'algebra', combinatorics: 'combinatorics', geometry: 'geometry'}[p.topic] ?? 'proof',
+    topicTitle: p.track, level: LEVEL_ORDER.indexOf(p.level) + 1, b: 0, html: true, prompt: p.prompt, figure: null,
+    answer: paper.style === 'integer' ? {type: 'number', value: p.answer} : null, solution: p.solution, hint: p.hints?.[0] ?? '',
+    marks: marksFor(paper, i, n),
+    ...(paper.style === 'choice' ? {choices: p.choices.map(c => ({html: c})), correct: p.answer} : {})
+  }));
   return {paperId: paper.id, seed, short, started: Date.now(), minutes, items};
 }
 

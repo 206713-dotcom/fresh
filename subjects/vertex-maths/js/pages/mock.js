@@ -8,6 +8,8 @@ import {kindHint} from '../check.js';
 import {drawFigureStatic} from '../video/figure.js';
 import {COURSES, UNITS, STRANDS, allTopics, topicMeta} from '../catalog.js';
 import {loadTopic} from '../topics.js';
+import {PROBLEMS} from '../../data/problems.js';
+import * as cp from '../contest-progress.js';
 import {href} from '../router.js';
 import {localDate} from '../store.js';
 import {PAPERS, paperById, paperShape, buildPaper, scoreAttempt, correctText, history, saveResult, readDraft, writeDraft, clearDraft, dailySeed, dailyStatus, scoringText} from '../mock.js';
@@ -22,7 +24,7 @@ const fmtClock = ms => {
   const hh = Math.floor(s / 3600), mm = Math.floor((s % 3600) / 60), ss = s % 60;
   return (hh ? `${hh}:${String(mm).padStart(2, '0')}` : String(mm)) + ':' + String(ss).padStart(2, '0');
 };
-const choiceHtml = c => (c.tex ? texHtml(`\\displaystyle ${c.tex}`) : rich(c.rich ?? c.text ?? ''));
+const choiceHtml = c => (c.html != null ? c.html : c.tex ? texHtml(`\\displaystyle ${c.tex}`) : rich(c.rich ?? c.text ?? ''));
 
 export async function render(view, ctx) {
   const name = ctx.route.name;
@@ -61,12 +63,12 @@ function landing(view, ctx) {
       start.addEventListener('click', () => begin(p, short, ctx, start));
       grid.append(h('article', {class: `card mk-card${mine ? ' is-mine' : ''}`},
         h('div', {class: 'mk-top'},
-          h('span', {class: 'mk-badge'}, p.contest === 'ukmt' ? 'UKMT' : p.contest === 'amc' ? 'MAA' : p.contest === 'aime' ? 'MAA' : 'Vertex'),
+          h('span', {class: 'mk-badge'}, p.source === 'bank' ? 'Hand-written' : p.contest === 'ukmt' ? 'UKMT' : p.contest === 'amc' ? 'MAA' : p.contest === 'aime' ? 'MAA' : 'Vertex'),
           p.level ? h('span', {class: 'chip chip-sm chip-muted'}, LEVEL_NAME[p.level]) : h('span', {class: 'chip chip-sm chip-muted'}, 'Any level'),
           mine && p.id !== 'sprint' ? h('span', {class: 'chip chip-sm chip-accent'}, 'Your level') : null),
         h('h2', null, p.name, p.contest === 'ukmt' ? h('span', {class: 'muted mk-sub'}, ' (UKMT style)') : null),
         h('p', {class: 'mk-facts tnum'}, icon('list', 15), plural(n, 'question'), h('span', {'aria-hidden': 'true'}, ' · '), icon('clock', 15), `${minutes} min`),
-        h('p', {class: 'muted small'}, (p.id === 'sprint' ? 'Typed answers, getting harder as you go. ' : p.style === 'choice' ? (p.contest === 'ukmt' ? 'UKMT style, 5 choices each. ' : '5 choices each. ') : '') + scoringText(p, n)),
+        p.source === 'bank' ? h('p', {class: 'muted small'}, `${p.rules} ${scoringText(p, n)}`) : h('p', {class: 'muted small'}, (p.id === 'sprint' ? 'Typed answers, getting harder as you go. ' : p.style === 'choice' ? (p.contest === 'ukmt' ? 'UKMT style, 5 choices each. ' : '5 choices each. ') : '') + scoringText(p, n)),
         h('div', {class: 'mk-foot'}, best >= 0 ? h('span', {class: 'muted small tnum'}, `Best ${Math.round(best * 100)}%`) : h('span', {class: 'muted small'}, 'Not tried yet'),
           h('span', {class: 'btn-row'}, h('a', {class: 'btn btn-ghost btn-sm', href: `#/mock/print/${p.id}${short ? '-short' : ''}`, title: 'A printable paper with an answer key'}, icon('download', 16), h('span', {class: 'sr-only'}, `Print a ${p.name} paper`), 'Print'), start))));
     }
@@ -171,7 +173,7 @@ async function begin(paper, short, ctx, btn) {
   btn.disabled = true;
   btn.replaceChildren(icon('refresh', 16), 'Building…');
   try {
-    const metas = allTopics().filter(m => !paper.tiers || paper.tiers.includes(m.tier));
+    const metas = paper.source === 'bank' ? [] : allTopics().filter(m => !paper.tiers || paper.tiers.includes(m.tier));
     const topics = [];
     for (const meta of metas) { try { topics.push({meta, module: await loadTopic(meta.id)}); } catch { /* offline: skip */ } }
     const level = ctx.store.get().courseId;
@@ -250,7 +252,7 @@ function run(view, ctx) {
     flag.addEventListener('click', () => { d.flags[d.at] = !d.flags[d.at]; save(); show(d.at); drawNav(); });
     slot.append(h('article', {class: 'card card-pad mk-q'},
       h('div', {class: 'mk-qhead'}, h('span', {class: 'mk-qn tnum'}, `Question ${d.at + 1} of ${n}`), h('span', {class: 'chip chip-sm chip-muted tnum'}, plural(it.marks, 'mark')), h('span', {class: 'run-spacer'}), flag),
-      h('div', {class: 'mk-prompt', html: rich(it.prompt)}), figure, answerEl,
+      h('div', {class: 'mk-prompt', html: it.html ? it.prompt : rich(it.prompt)}), figure, answerEl,
       h('div', {class: 'btn-row mk-move'},
         h('button', {type: 'button', class: 'btn btn-ghost', disabled: d.at === 0, on: {click: () => show(d.at - 1)}}, icon('chevron-left', 18), 'Previous'),
         paper.style === 'choice' && d.answers[d.at] !== null ? h('button', {type: 'button', class: 'btn btn-ghost', on: {click: () => { d.answers[d.at] = null; save(); show(d.at); drawNav(); }}}, 'Clear answer') : null,
@@ -282,6 +284,7 @@ function run(view, ctx) {
     d.items.forEach((it, i) => {
       const ok = s.perItem[i].ok;
       if (ok === null) return;
+      if (it.kind === 'bank') { if (ok) { const p = PROBLEMS.find(x => x.id === it.id); if (p) cp.complete(p, 'solved'); } return; }
       try {
         store.recordPractice({topic: it.topic, qid: ok ? null : it.id, generated: it.kind === 'gen', correct: ok, firstTry: true,
           level: it.level, typed: paper.style !== 'choice', q: {kind: it.kind, id: it.id, seed: it.seed}});
@@ -366,14 +369,14 @@ function reviewItem(paper, it, i) {
   const right = correctText(paper, it);
   const givenHtml = it.ok === null ? '<em>blank</em>' : paper.style === 'choice' ? `${LETTERS[it.given]}: ${choiceHtml(it.choices[it.given])}` : rich(String(it.given));
   const rightHtml = paper.style === 'choice' ? `${right.letter}: ${choiceHtml(it.choices[it.correct])}` : (right.tex ? texHtml(right.tex) : rich(right.text));
-  const sol = h('div', {class: 'reveal', hidden: true}, h('ol', {class: 'solution'}, (it.solution || []).map(s => h('li', {html: rich(s)}))));
+  const sol = h('div', {class: 'reveal', hidden: true}, h('ol', {class: 'solution'}, (it.solution || []).map(s => h('li', {html: it.html ? s : rich(s)}))));
   const solBtn = h('button', {type: 'button', class: 'btn btn-ghost btn-sm', 'aria-expanded': 'false'}, icon('eye', 16), 'Worked solution');
   solBtn.addEventListener('click', () => { sol.hidden = !sol.hidden; solBtn.setAttribute('aria-expanded', String(!sol.hidden)); });
   let figure = null;
   if (it.figure) { figure = h('div', {class: 'q-figure'}); try { drawFigureStatic(figure, it.figure); } catch { figure = null; } }
   return h('li', {class: `ans ${it.ok ? 'is-right' : 'is-wrong'}`},
     h('div', {class: 'ans-head'}, h('span', {class: 'ans-n tnum'}, String(i + 1)), outcome, h('span', {class: 'muted small tnum'}, `${it.got} / ${it.marks}`), h('span', {class: 'run-spacer'}), h('span', {class: 'muted small'}, it.topicTitle)),
-    h('div', {class: 'ans-prompt', html: rich(it.prompt)}), figure,
+    h('div', {class: 'ans-prompt', html: it.html ? it.prompt : rich(it.prompt)}), figure,
     h('dl', {class: 'ans-dl'},
       h('div', null, h('dt', null, 'Your answer'), h('dd', {html: givenHtml})),
       h('div', null, h('dt', null, 'Correct answer'), h('dd', {html: rightHtml}))),
@@ -418,7 +421,7 @@ async function printable(view, ctx) {
         let figure = null;
         if (it.figure) { figure = h('div', {class: 'q-figure mkp-fig'}); try { drawFigureStatic(figure, it.figure); } catch { figure = null; } }
         return h('li', {class: 'mkp-q'},
-          h('div', {class: 'mkp-prompt', html: rich(it.prompt)}),
+          h('div', {class: 'mkp-prompt', html: it.html ? it.prompt : rich(it.prompt)}),
           h('span', {class: 'mkp-marks'}, `[${plural(it.marks, 'mark')}]`), figure,
           paper.style === 'choice'
             ? h('ol', {class: 'mkp-choices'}, it.choices.map((c, k) => h('li', null, h('strong', null, `${LETTERS[k]} `), h('span', {html: choiceHtml(c)}))))
