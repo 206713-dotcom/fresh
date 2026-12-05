@@ -278,3 +278,4 @@
 .me-stat .ic { color: var(--accent-text); }
 .me-stat strong { font-size: 1.4rem; }
 .me-best { margin-top: 12px; }
+.search-opt-icon { display: grid; place-items: center; width: 22px; color: var(--accent-text); flex: none; }

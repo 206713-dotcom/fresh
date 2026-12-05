@@ -15,7 +15,7 @@ import {PAPERS, paperById, paperShape, buildPaper, scoreAttempt, correctText, hi
 const LEVEL_NAME = {junior: 'Junior', intermediate: 'Intermediate', senior: 'Senior'};
 const UNIT_TONE = u => STRANDS[UNITS[u]?.strand]?.tone || 'violet';
 const LETTERS = 'ABCDE';
-const XP_PER_CORRECT = 4, POINTS = 10;
+const POINTS = 10;
 
 const fmtClock = ms => {
   const s = Math.max(0, Math.ceil(ms / 1000));
@@ -246,10 +246,18 @@ function run(view, ctx) {
     saveResult(res);
     clearDraft();
     const {store} = ctx;
-    if (s.correct) {
-      store.awardXP(s.correct * XP_PER_CORRECT, 'mock contest');
-      store.claimPoints(POINTS, `Mock contest · ${paper.name}`, `mock:${paper.id}:${localDate(Date.now())}`);
-    }
+    // Every answered question counts as practice for its topic: mastery and XP move, and a wrong answer goes
+    // into the mistakes notebook for spaced review. Right answers pass no question id, so they never pay the
+    // per-question practice points a second time; the paper itself pays once a day.
+    d.items.forEach((it, i) => {
+      const ok = s.perItem[i].ok;
+      if (ok === null) return;
+      try {
+        store.recordPractice({topic: it.topic, qid: ok ? null : it.id, generated: it.kind === 'gen', correct: ok, firstTry: true,
+          level: it.level, typed: paper.style !== 'choice', q: {kind: it.kind, id: it.id, seed: it.seed}});
+      } catch (e) { console.warn(e); }
+    });
+    if (s.correct) store.claimPoints(POINTS, `Mock contest · ${paper.name}`, `mock:${paper.id}:${localDate(Date.now())}`);
     if (timeUp) toast('Time is up', {detail: 'Your paper has been marked.'});
     if (s.score / s.max >= 0.6) celebrate();
     ctx.go('#/mock/result/0', {replace: true});
