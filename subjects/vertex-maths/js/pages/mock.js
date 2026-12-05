@@ -31,6 +31,7 @@ export async function render(view, ctx) {
   if (name === 'mock-run') return run(view, ctx);
   if (name === 'mock-result') return result(view, ctx);
   if (name === 'mock-print') return printable(view, ctx);
+  if (name === 'mock-challenge') return challenge(view, ctx);
   return landing(view, ctx);
 }
 
@@ -168,7 +169,7 @@ function historySection(past) {
     })));
 }
 
-async function begin(paper, short, ctx, btn) {
+async function begin(paper, short, ctx, btn, {seed = null, level: forced = null} = {}) {
   if (readDraft() && !(await confirmDialog({title: 'Start a new paper?', text: 'You have a paper in progress. Starting a new one discards it.', confirm: 'Start new paper', danger: true}))) return;
   btn.disabled = true;
   btn.replaceChildren(icon('refresh', 16), 'Building…');
@@ -176,10 +177,10 @@ async function begin(paper, short, ctx, btn) {
     const metas = paper.source === 'bank' ? [] : allTopics().filter(m => !paper.tiers || paper.tiers.includes(m.tier));
     const topics = [];
     for (const meta of metas) { try { topics.push({meta, module: await loadTopic(meta.id)}); } catch { /* offline: skip */ } }
-    const level = ctx.store.get().courseId;
-    const built = buildPaper(paper, topics, {short, level, ...(paper.daily ? {seed: dailySeed(level)} : {})});
+    const level = forced || ctx.store.get().courseId;
+    const built = buildPaper(paper, topics, {short, level, ...(paper.daily ? {seed: dailySeed(level)} : seed !== null ? {seed} : {})});
     if (!built || !built.items.length) throw new Error('no items');
-    writeDraft({...built, answers: built.items.map(() => null), flags: built.items.map(() => false), at: 0});
+    writeDraft({...built, level, answers: built.items.map(() => null), flags: built.items.map(() => false), at: 0});
     ctx.go('#/mock/run');
   } catch (e) {
     console.warn(e);
@@ -271,7 +272,7 @@ function run(view, ctx) {
     done = true;
     const s = scoreAttempt(paper, d.items, d.answers);
     const used = Math.min(Date.now(), end) - d.started;
-    const res = {paperId: paper.id, short: !!d.short, at: Date.now(), minutes: d.minutes, used, score: s.score, max: s.max,
+    const res = {paperId: paper.id, short: !!d.short, seed: typeof d.seed === 'number' ? d.seed : null, level: d.level ?? null, at: Date.now(), minutes: d.minutes, used, score: s.score, max: s.max,
       correct: s.correct, wrong: s.wrong, blank: s.blank, byUnit: s.byUnit, timeUp: !!timeUp,
       items: d.items.map((it, i) => ({prompt: it.prompt, figure: it.figure, choices: it.choices, correct: it.correct, answer: it.answer, solution: it.solution,
         topic: it.topic, topicTitle: it.topicTitle, unit: it.unit, marks: it.marks, given: d.answers[i], ok: s.perItem[i].ok, got: s.perItem[i].got}))};
@@ -356,6 +357,7 @@ function result(view, ctx) {
         weakest && weakTopic ? h('p', {class: 'muted small'}, `Weakest unit: ${UNITS[weakest[0]]?.name}. Most missed topic: `, h('a', {href: href('topic', {id: weakTopic})}, topicMeta(weakTopic)?.title ?? weakTopic), '.') : null)) : null,
     h('div', {class: 'btn-row result-actions'},
       h('a', {class: 'btn btn-primary', href: '#/mock'}, icon('refresh', 18), 'Another paper'),
+      challengeButton(a),
       weakTopic ? h('a', {class: 'btn btn-secondary', href: href('topic', {id: weakTopic, tab: 'practise'})}, icon('target', 18), 'Practise the topic I missed most') : null),
     h('section', {class: 'section', 'aria-labelledby': 'mr-r'},
       h('div', {class: 'section-head'}, h('h2', {id: 'mr-r'}, 'Review every question')),
@@ -435,5 +437,51 @@ async function printable(view, ctx) {
         }))));
   }
   draw();
+  return null;
+}
+
+// ------------------------------------------------------------------------------------------ challenge
+
+/** A link that rebuilds exactly this paper (same seed) for a friend, with your score on it. */
+function challengeLink(a) {
+  const token = [a.paperId, a.short ? 1 : 0, a.level || 'x', Math.round(a.score * 10), a.max].join('_');
+  return `${location.origin}${location.pathname}#/mock/challenge/${token}/${a.seed}`;
+}
+function challengeButton(a) {
+  const p = paperById(a.paperId);
+  if (!p || p.daily || typeof a.seed !== 'number') return null;
+  const b = h('button', {type: 'button', class: 'btn btn-secondary'}, icon('arrow', 18), 'Challenge a friend');
+  b.addEventListener('click', async () => {
+    const url = challengeLink(a);
+    const text = `I scored ${a.score} / ${a.max} on a ${p.name} paper in Vertex Maths. Can you beat it?`;
+    try {
+      if (navigator.share) await navigator.share({title: 'Vertex Maths challenge', text, url});
+      else { await navigator.clipboard.writeText(`${text} ${url}`); toast('Challenge link copied', {tone: 'good', detail: 'Send it to a friend: they get exactly the same questions.'}); }
+    } catch { prompt('Copy this challenge link:', url); }
+  });
+  return b;
+}
+
+/** #/mock/challenge/<paper>_<short>_<level>_<score×10>_<max>/<seed>: sit the same paper a friend sat. */
+function challenge(view, ctx) {
+  ctx.setTitle('Challenge', [{label: 'Contest simulator', href: '#/mock'}]);
+  const [pid, sh, lv, sc, mx] = String(ctx.params.token).split('_');
+  const paper = paperById(pid);
+  if (!paper || paper.daily) {
+    view.append(h('div', {class: 'empty-state'}, h('h1', null, 'This challenge link does not work'), h('a', {class: 'btn btn-primary', href: '#/mock'}, 'Contest simulator')));
+    return null;
+  }
+  const short = sh === '1';
+  const {n, minutes} = paperShape(paper, short);
+  const theirs = Number.isFinite(Number(sc)) && Number(mx) > 0 ? `${Number(sc) / 10} / ${Number(mx)}` : null;
+  const go = h('button', {type: 'button', class: 'btn btn-primary btn-lg'}, icon('play', 20), 'Take the challenge');
+  go.addEventListener('click', () => begin(paper, short, ctx, go, {seed: ctx.params.seed, level: COURSES[lv] ? lv : null}));
+  view.append(h('section', {class: 'card card-pad mk-challenge'},
+    h('span', {class: 'mk-flame is-lit'}, icon('trophy', 26)),
+    h('p', {class: 'eyebrow'}, 'You have been challenged'),
+    h('h1', null, `${paper.name}${short ? ' · short paper' : ''}`),
+    h('p', {class: 'lead'}, theirs ? `Your friend scored ${theirs}. You get exactly the same ${plural(n, 'question')} and ${minutes} minutes.` : `Exactly the same ${plural(n, 'question')} your friend sat, in ${minutes} minutes.`),
+    h('p', {class: 'muted small'}, scoringText(paper, n)),
+    go));
   return null;
 }

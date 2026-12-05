@@ -49,6 +49,7 @@ export function parseHash(hash) {
       if (b === 'run' && !c) return {name: 'mock-run', params: {}, path};
       if (b === 'result' && /^\d{1,2}$/.test(c || '') && !d) return {name: 'mock-result', params: {n: Number(c)}, path};
       if (b === 'print' && c && !d) return {name: 'mock-print', params: {paper: c}, path};
+      if (b === 'challenge' && c && /^\d{1,10}$/.test(d || '')) return {name: 'mock-challenge', params: {token: c, seed: Number(d)}, path};
       return home;
     case 'lab':
       if (c) return home;
