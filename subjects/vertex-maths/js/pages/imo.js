@@ -48,6 +48,7 @@ export async function render(view, ctx) {
           h('span', {class: 'ct-foot muted small tnum'}, `${done} of ${plural(list.length, 'proof')} reviewed`, icon('chevron', 16)));
       }))),
 
+    proofGuide(),
     h('section', {class: 'section', 'aria-labelledby': 'imo-p'},
       h('div', {class: 'section-head'}, h('h2', {id: 'imo-p'}, 'From practice to past papers')),
       h('ol', {class: 'how'},
@@ -56,4 +57,30 @@ export async function render(view, ctx) {
           ['Simulate an IMO day', 'Pick one day from a past paper. Give yourself 4 hours 30 minutes for three problems and write full proofs. Review the problems you left unfinished.']]
           .map(([t, x], i) => h('li', {class: 'how-step'}, h('span', {class: 'how-icon'}, icon(['bulb', 'pen', 'clock'][i], 22)), h('span', {class: 'how-num', 'aria-hidden': 'true'}, String(i + 1)), h('h3', null, t), h('p', null, x)))))].filter(Boolean));
   return null;
+}
+
+/** A short guide to writing a proof, plus your self-marks so far. */
+function proofGuide() {
+  const scores = Object.values(cp.get().scores || {});
+  const W = {idea: 2, steps: 2, cases: 2, end: 1};
+  const marks = scores.map(v => v.reduce((a, k) => a + (W[k] || 0), 0));
+  const avg = marks.length ? marks.reduce((a, b) => a + b, 0) / marks.length : null;
+  return h('section', {class: 'section', 'aria-labelledby': 'imo-g'},
+    h('div', {class: 'section-head'}, h('h2', {id: 'imo-g'}, 'How to write a proof'),
+      avg !== null ? h('span', {class: 'muted small tnum'}, `Your self-marks: average ${avg.toFixed(1)} / 7 over ${plural(marks.length, 'proof')}`) : null),
+    h('div', {class: 'mk-strat'},
+      h('div', {class: 'card card-pad'}, h('h3', null, 'A shape that works'),
+        h('ol', {class: 'mk-tips'},
+          h('li', null, h('strong', null, 'Claim. '), 'Say exactly what you will prove, in your own words.'),
+          h('li', null, h('strong', null, 'Set-up. '), 'Name everything: “Let n be…”, “Suppose, for contradiction, that…”.'),
+          h('li', null, h('strong', null, 'Argument. '), 'One idea per line. Each line follows from the ones before, and you say why.'),
+          h('li', null, h('strong', null, 'Cases. '), 'If you split into cases, say why the cases cover everything, then do each one.'),
+          h('li', null, h('strong', null, 'Conclusion. '), 'End with the statement you set out to prove, and stop.'))),
+      h('div', {class: 'card card-pad'}, h('h3', null, 'Where marks are lost'),
+        h('ul', {class: 'mk-tips'},
+          h('li', null, 'Checking examples is not a proof: “it works for n = 1, 2, 3” proves nothing about n = 4.'),
+          h('li', null, '“Clearly” and “obviously” often hide the hardest step. Write that step out.'),
+          h('li', null, 'Proving the converse instead of the statement, or assuming what you want to show.'),
+          h('li', null, 'Forgetting the equality case of an inequality, or the case where a number is 0 or negative.'),
+          h('li', null, 'On every proof problem, use “Mark your proof out of 7” after reading the worked proof.')))));
 }

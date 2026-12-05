@@ -13,7 +13,7 @@ const okTime = v => Number.isSafeInteger(v) && v >= 0;
 /** A clean copy of a stored v1 progress object (unknown problems and bad values are dropped; visuals are kept as they are for the Lab to validate). */
 export function normalize(raw) {
   const s = isObj(raw) ? raw : {};
-  const out = {completed: {}, notes: {}, lessons: {}, visuals: {}, lastProblem: '', lastLabTopic: ''};
+  const out = {completed: {}, notes: {}, lessons: {}, visuals: {}, scores: {}, lastProblem: '', lastLabTopic: ''};
   for (const [id, e] of Object.entries(isObj(s.completed) ? s.completed : {})) {
     const f = FORMAT.get(id);
     if (!f || !isObj(e)) continue;
@@ -21,6 +21,7 @@ export function normalize(raw) {
     if (e.status === want) out.completed[id] = {status: want, time: okTime(e.time) ? e.time : 0};
   }
   for (const [id, n] of Object.entries(isObj(s.notes) ? s.notes : {})) if (FORMAT.get(id) === 'proof' && typeof n === 'string') out.notes[id] = n.slice(0, 8000);
+  for (const [id, v] of Object.entries(isObj(s.scores) ? s.scores : {})) if (FORMAT.get(id) === 'proof' && Array.isArray(v) && v.every(x => typeof x === 'string' && x.length < 20) && v.length <= 8) out.scores[id] = v;
   for (const [k, t] of Object.entries(isObj(s.lessons) ? s.lessons : {})) if (/^[a-z]{2,20}$/.test(k) && okTime(t) && t > 0) out.lessons[k] = t;
   for (const [k, v] of Object.entries(isObj(s.visuals) ? s.visuals : {})) if (/^[a-z]{2,20}$/.test(k) && isObj(v)) out.visuals[k] = v;
   if (typeof s.lastProblem === 'string' && FORMAT.has(s.lastProblem)) out.lastProblem = s.lastProblem;

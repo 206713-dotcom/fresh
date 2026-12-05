@@ -203,7 +203,8 @@ function one(view, ctx) {
     notes.addEventListener('input', () => { cp.update(s => { s.notes[p.id] = notes.value; }); saved.textContent = cp.saving() ? 'Notes saved in this browser.' : 'Notes last while this tab is open.'; });
     proofBox = h('section', {class: 'card card-pad pq-proof'},
       h('h2', {class: 'side-h'}, icon('pen', 18), 'Write your proof'),
-      h('label', {class: 'pq-label', for: 'pq-notes'}, 'Your proof notes'), notes, saved);
+      h('label', {class: 'pq-label', for: 'pq-notes'}, 'Your proof notes'), notes, saved,
+      rubric(p));
   }
 
   // ---- hints (one at a time) and solution
@@ -262,4 +263,26 @@ function one(view, ctx) {
       h('a', {class: 'btn btn-ghost', href: href('problems', {contest: null})}, icon('list', 18), 'All problems'),
       next ? h('a', {class: 'btn btn-secondary', href: href('problem', {id: next})}, 'Next problem', icon('chevron', 18)) : h('span'))].filter(Boolean));
   return null;
+}
+
+/** IMO-style self-marking out of 7: tick what your written proof really does, after reading the worked proof. */
+export const RUBRIC = [
+  ['idea', 2, 'Finds the key idea (the invariant, the right substitution, the useful construction)'],
+  ['steps', 2, 'Justifies every step, with no “clearly” hiding a gap'],
+  ['cases', 2, 'Covers every case, including the edge cases'],
+  ['end', 1, 'Proves exactly what was asked and states the conclusion']
+];
+function rubric(p) {
+  const chosen = new Set(cp.get().scores?.[p.id] || []);
+  const total = h('strong', {class: 'tnum'});
+  const paint = () => { const n = RUBRIC.reduce((a, [k, w]) => a + (chosen.has(k) ? w : 0), 0); total.textContent = `${n} / 7`; };
+  const list = h('ul', {class: 'pq-rubric'}, RUBRIC.map(([k, w, label]) => {
+    const id = `rb-${k}`;
+    const box = h('input', {type: 'checkbox', id, checked: chosen.has(k)});
+    box.addEventListener('change', () => { box.checked ? chosen.add(k) : chosen.delete(k); cp.update(s => { s.scores[p.id] = [...chosen]; }); paint(); });
+    return h('li', null, box, h('label', {for: id}, label), h('span', {class: 'muted small tnum'}, `+${w}`));
+  }));
+  paint();
+  return h('details', {class: 'pq-mark'}, h('summary', null, 'Mark your proof out of 7 (like the IMO) ', total),
+    h('p', {class: 'muted small'}, 'Read the worked proof first, then tick only what your own written proof does.'), list);
 }

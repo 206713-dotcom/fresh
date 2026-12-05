@@ -299,3 +299,10 @@
 .pw-steps li { position: relative; display: flex; flex-direction: column; gap: 2px; padding-left: 36px; counter-increment: pw; }
 .pw-steps li::before { content: counter(pw); position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-text); font-weight: 750; font-size: 0.8rem; }
 .pw-steps li:not(:last-child)::after { content: ''; position: absolute; left: 11.5px; top: 26px; bottom: -12px; width: 1px; background: var(--line-strong); }
+.pq-mark { margin-top: 8px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--panel-2); }
+.pq-mark summary { cursor: pointer; font-weight: 650; display: flex; align-items: center; gap: 8px; }
+.pq-mark summary strong { margin-left: auto; color: var(--accent-text); }
+.pq-mark p { margin: 8px 0; }
+.pq-rubric { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.pq-rubric li { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: start; }
+.pq-rubric input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--accent); }
