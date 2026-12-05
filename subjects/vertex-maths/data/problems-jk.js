@@ -167,7 +167,7 @@ export const PROBLEMS_JUNIOR = [
     solution: [
       'Write the list in order as a, b, 7, d, e. The total is 5 × 6 = 30. For 8 to be the mode it must appear at least twice, and only d and e can be 8, so d = e = 8.',
       'Then a + b = 30 − 7 − 16 = 7. Also a and b must be different, otherwise there would be a second mode. To make the range big we want a as small as possible, so a = 1 and b = 6.',
-      'The list 1, 6, 7, 8, 8 has range 8 − 1 = 7. (Allowing a = 0 gives 8, but 0 is not positive.)'
+      'The list 1, 6, 7, 8, 8 has range 8 − 1 = 7. (Taking a = 0 and b = 7 would give 8, but 0 is not positive, and 7 would then be a second mode.)'
     ]
   },
   {
@@ -529,13 +529,13 @@ export const PROBLEMS_JUNIOR = [
     contest: 'ukmt', track: 'UKMT Intermediate', topic: 'combinatorics', topicId: 'co-probability', level: 'Intermediate', format: 'choice',
     title: 'Three rolls going up',
     prompt: 'A fair six-sided die is rolled three times. What is the probability that each number rolled is larger than the one before?',
-    choices: ['1/36', '5/54', '1/6', '5/27', '7/36'],
+    choices: ['1/36', '5/54', '1/6', '5/27', '7/27'],
     answer: 1,
     hints: ['There are 6 × 6 × 6 = 216 equally likely outcomes.', 'Each set of three different numbers can be rolled in increasing order in only one way.'],
     solution: [
       'There are 6<sup>3</sup> = 216 equally likely outcomes.',
       'A strictly increasing outcome uses three different numbers, and each choice of three different numbers from 1 to 6 gives exactly one increasing order. There are C(6, 3) = 20 such choices.',
-      'The probability is 20/216 = 5/54. (Answering 1/6 assumes the three numbers are always different. Allowing equal neighbours gives 56/216 = 7/36.)'
+      'The probability is 20/216 = 5/54. (Answering 1/6 assumes the three numbers are always different. Allowing equal neighbours gives 56/216 = 7/27.)'
     ]
   },
   {
@@ -579,7 +579,7 @@ export const PROBLEMS_JUNIOR = [
     solution: [
       'Each fold doubles the number of layers, so after three folds there are 2 × 2 × 2 = 8 layers.',
       'The cut goes through all 8 layers, so when the strip is unfolded it has been cut at 8 different points along its length.',
-      'A strip cut at 8 points falls into 8 + 1 = 9 pieces. (The folds hold no pieces together because the cut misses them.)'
+      'A strip cut at 8 points falls into 8 + 1 = 9 pieces. (It is not 2 × 8 = 16: the cut misses the folds, so neighbouring layers stay joined at the folds.)'
     ]
   },
   {
@@ -643,7 +643,7 @@ export const PROBLEMS_JUNIOR = [
     contest: 'kangaroo', track: 'Math Kangaroo', topic: 'algebra', topicId: 'al-ratios', level: 'Intermediate', format: 'choice',
     title: 'A clock that runs fast',
     prompt: 'An ordinary clock with hands gains 4 minutes every hour. It is set to the correct time at 6 am on a Monday. When does it next show the correct time?',
-    choices: ['Thursday 6 pm', 'Sunday 6 pm', 'Monday 6 am', 'Monday 6 pm', 'Tuesday 6 am'],
+    choices: ['Thursday 6 pm', 'Sunday 6 pm', 'the next Monday, 6 am', 'the next Monday, 6 pm', 'the next Tuesday, 6 am'],
     answer: 3,
     hints: ['A clock with hands looks right again once it is a whole 12 hours ahead.', 'How many hours does it take to gain 12 hours?'],
     solution: [
@@ -712,7 +712,7 @@ export const PROBLEMS_JUNIOR = [
     id: 'jk-kang-three-views',
     contest: 'kangaroo', track: 'Math Kangaroo', topic: 'geometry', topicId: 'ge-3d', level: 'Challenge', format: 'choice',
     title: 'Three full views',
-    prompt: 'A 3 × 3 × 3 cube is made of 27 small cubes glued together. Some small cubes are removed, but looking straight at the front, straight down from the top, or straight at the right-hand side, you still see a complete 3 × 3 square with no gaps. What is the largest number of small cubes that can be removed?',
+    prompt: 'A 3 × 3 × 3 cube is made of 27 small cubes. Some small cubes are removed and the others stay exactly where they were, even if they no longer touch each other face to face. Looking straight at the front, straight down from the top, or straight at the right-hand side, you still see a complete 3 × 3 square with no gaps. What is the largest number of small cubes that can be removed?',
     choices: ['9', '12', '15', '18', '20'],
     answer: 3,
     hints: ['Looking from the front, each of the 9 squares you see needs at least one cube behind it.', 'Try keeping one cube in each front-to-back line, arranged so that each row and column of every layer is also covered.'],
