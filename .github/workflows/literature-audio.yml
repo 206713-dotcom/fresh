@@ -1,0 +1,61 @@
+name: Record Literature lessons
+on:
+  push:
+    branches: [codex/render-literature-audio]
+    paths: ['.github/workflows/literature-audio.yml', '.literature-narration/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      matrix:
+        batch: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /.literature-narration/
+            /english-study-desk/set-text-storyboards.js
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Record Kokoro narration
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+        run: |
+          npm install --no-save --no-audit --no-fund kokoro-js@1.2.1
+          node .literature-narration/render.mjs ${{ matrix.batch }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: literature-audio-${{ matrix.batch }}
+          path: recordings/*
+          if-no-files-found: error
+  gather:
+    needs: render
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: /.literature-narration/
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: literature-audio-*
+          path: .literature-narration/recordings
+          merge-multiple: true
+      - name: Stage recordings for publishing
+        run: |
+          test "$(find .literature-narration/recordings -name '*.mp3' | wc -l)" -eq 34
+          test "$(find .literature-narration/recordings -name '*.json' | wc -l)" -eq 34
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f .literature-narration/recordings
+          git commit -m 'Generate all 34 Literature narration tracks'
+          git push origin HEAD:refs/heads/codex/literature-audio-rendered
