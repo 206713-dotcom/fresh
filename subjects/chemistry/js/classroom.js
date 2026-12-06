@@ -1055,7 +1055,7 @@ Any questions, just reply to this email.` });
   let starterP = null;
   function vStarter(v) {
     v.innerHTML = `<div class="page cr teach">${crumbs(['For teachers', 'Starter'])}${teachNav('teach-starter')}<p class="cr-wait">Loading…</p></div>`;
-    (starterP || (starterP = Promise.all([load('js/starter-bank.js?v=3'), load('js/starter.js?v=3')]))).then(() => { if (location.hash === '#teach-starter') window.Starter.page(v); })
+    (starterP || (starterP = Promise.all([load('js/starter-bank.js?v=3'), load('js/starter.js?v=5')]))).then(() => { if (location.hash === '#teach-starter') window.Starter.page(v); })
       .catch(() => { starterP = null; v.innerHTML = `<div class="page cr teach">${crumbs(['For teachers', 'Starter'])}${teachNav('teach-starter')}<p class="t-err">The starter maker did not load. Check your connection and reload the page.</p></div>`; });
   }
   window.Classroom = { kit: { crumbs, teachNav, poolFor, resolve, myHW }, teach: (v, h) => { const open = () => h === 'teach-results' ? (SYNC() ? vResults(v) : vHistory(v)) : h === 'teach-admin' ? vAdmin(v) : h === 'teach-starter' ? vStarter(v) : vTeach(v); if (teachOk()) open(); else vGate(v, open); }, hw: vHW, mistakes: vMistakes, leave: () => { HW = null; } };

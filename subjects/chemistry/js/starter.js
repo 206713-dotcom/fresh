@@ -1,6 +1,6 @@
 /* Quilio · For teachers · 3 · Starter (#teach-starter)
-   A short starter for the beginning of a lesson: 1 to 6 questions to put on the board, then Answer reveal shows the full
-   mark scheme. Questions come from the lectures the teacher picks (like homework), from a Practice set, or from a homework
+   A short starter for the beginning of a lesson: 1 to 6 questions to put on the board, then Show answers opens the full mark
+   scheme for every question at the bottom. Questions come from the lectures the teacher picks (like homework), from a Practice set, or from a homework
    they have already set. Quilio mixes lecture questions, exam-style (Level Test) questions and questions written only for
    starters (js/starter-bank.js), and mixes the kinds too. Nothing is saved or sent: it is for showing in class.
    Loaded only when the page is opened (classroom.js). Uses Classroom.kit for the shared teacher-page pieces. */
@@ -72,7 +72,7 @@
     if (!S.stage) S.stage = (GC.IDX.stages.find(x => x.id === 'igcse') || GC.IDX.stages[0]).id;
     if (!S.topic) S.topic = (topics().find(t => t.stage.id === S.stage) || topics()[0]).hash;
     v.innerHTML = `<div class="page cr teach st-page">${kit.crumbs(['For teachers', 'Starter'])}${kit.teachNav('teach-starter')}
-      <header class="page-head"><p class="kicker">For teachers · for the board</p><h1>Make a lesson starter</h1><p>One to six questions to put up at the start of a lesson. Choose where they come from, make the starter, and press <b>Answer reveal</b> when the class is ready to mark. Nothing is saved or sent.</p></header>
+      <header class="page-head"><p class="kicker">For teachers · for the board</p><h1>Make a lesson starter</h1><p>One to six questions to put up at the start of a lesson. Choose where they come from, make the starter, and press <b>Show answers</b> at the bottom when the class is ready to mark. Nothing is saved or sent.</p></header>
       <ol class="t-steps">
         <li class="panel t-step"><h2><i>1</i>Where should the questions come from?</h2>
           <div class="cr-seg">${[['lec', 'Lectures I choose'], ['set', 'A practice set'], ['hw', 'A homework I set']].map(([k, t]) => `<button type="button" class="chip${S.from === k ? ' is-on' : ''}" data-st="from" data-v="${k}">${t}</button>`).join('')}</div>
@@ -149,7 +149,7 @@
     if (k === 'c') { const a = q.a, why = q.y || q.w || '';
       return `<p class="st-ans"><b>Answer: ${LET[a]}</b> · ${il(q.o[a])}</p>${why ? `<p class="st-why">${il(why)}</p>` : ''}<p class="st-mk">1 mark for ${LET[a]} only.</p>`; }
     if (k === 'n') {
-      const norm = x => String(x).replace(/[−–]/g, '-').replace(/\s+/g, ''), ans = (Array.isArray(q.a) ? q.a : [q.a]).filter((x, i, a) => a.findIndex(y => norm(y) === norm(x)) === i), u = q.u || '';
+      const norm = x => String(x).replace(/[−–]/g, '-').replace(/\s+/g, ''), ans = (Array.isArray(q.a) ? q.a : [q.a]).map(x => String(x).replace(/^-(?=\d)/, '−')).filter((x, i, a) => a.findIndex(y => norm(y) === norm(x)) === i), u = q.u || '';
       const steps = q.st || (q.w ? [q.w] : []);
       return `<p class="st-ans"><b>Answer: ${il(String(ans[0]))}${u ? ' ' + esc(u) : ''}</b>${ans.length > 1 ? ` <span class="st-also">(also accept ${ans.slice(1).map(x => il(String(x))).join(', ')})</span>` : ''}</p>
         ${steps.length ? `<ol class="st-steps">${steps.map(s => { const mm = /^([MACB]\d)\s+(.*)$/.exec(s); return `<li>${mm ? `<b class="st-m">${mm[1]}</b>${il(mm[2])}` : il(s)}</li>`; }).join('')}</ol>` : ''}
@@ -162,11 +162,12 @@
   function show(qs) {
     const out = $('#stOut'); if (!out) return;
     const total = qs.reduce((a, it) => a + marks(it), 0), tps = [...new Set(qs.map(it => GC.BY[it.src] && GC.BY[it.src].topic).filter(Boolean))];
-    out.innerHTML = `<section class="panel st-board" aria-label="Starter">
+    out.innerHTML = `<section class="st-board" aria-label="Starter">
       <header class="st-head"><div><p class="kicker">${esc(tps.map(T => `${T.stage.label} ${T.n} · ${T.title}`).join(' / '))}</p><h2>Starter</h2></div><p class="st-tot">${GC.plural(qs.length, 'question')} · ${GC.plural(total, 'mark')}</p></header>
-      <ol class="st-qs">${qs.map((it, n) => `<li class="st-q"><div class="st-qh"><b class="st-no">${n + 1}</b><span class="t-kind">${KN[kindOf(it)]}</span><span class="st-mks">[${GC.plural(marks(it), 'mark')}]</span></div>${qBody(it)}
-        <div class="st-ms" hidden><h3>Mark scheme</h3>${scheme(it)}</div></li>`).join('')}</ol>
-      <div class="st-tools"><button type="button" class="btn" data-st="reveal" aria-expanded="false">Answer reveal</button><button type="button" class="btn ghost" data-st="again">Another starter</button><button type="button" class="btn ghost" data-st="full">Full screen</button></div>
+      <ol class="st-qs">${qs.map((it, n) => `<li class="st-q"><div class="st-qh"><b class="st-no">${n + 1}</b><span class="t-kind">${KN[kindOf(it)]}</span><span class="st-mks">[${GC.plural(marks(it), 'mark')}]</span></div>${qBody(it)}</li>`).join('')}</ol>
+      <div class="st-tools"><button type="button" class="btn" data-st="reveal" aria-expanded="false" aria-controls="stAns">Show answers</button><button type="button" class="btn ghost" data-st="again">Another starter</button><button type="button" class="btn ghost" data-st="full">Full screen</button></div>
+      <section class="st-answers" id="stAns" hidden aria-label="Answers"><h2>Answers</h2>
+        <ol class="st-ans-list">${qs.map((it, n) => `<li class="st-ms"><h3><b class="st-no">${n + 1}</b>Mark scheme · ${GC.plural(marks(it), 'mark')}</h3>${scheme(it)}</li>`).join('')}</ol></section>
     </section>`;
     if (window.renderMathIn) try { window.renderMathIn(out); } catch (e) { }
   }
@@ -181,7 +182,7 @@
       else if (a === 'clear') { S.lec.clear(); S.pick.clear(); drawFrom(); drawQ(); }
       else if (a === 'mode') { S.mode = b.dataset.v; $$('[data-st="mode"]').forEach(x => x.classList.toggle('is-on', x === b)); drawQ(); }
       else if (a === 'make' || a === 'again') make();
-      else if (a === 'reveal') { const open = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', open); b.textContent = open ? 'Hide answers' : 'Answer reveal'; $$('.st-ms', v).forEach(x => { x.hidden = !open; }); if (open) { const f = $('.st-ms', v); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } }
+      else if (a === 'reveal') { const open = b.getAttribute('aria-expanded') !== 'true', box = $('#stAns', v); b.setAttribute('aria-expanded', open); b.textContent = open ? 'Hide answers' : 'Show answers'; if (box) { box.hidden = !open; if (open) box.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
       else if (a === 'full') { const el = $('.st-board', v); if (!el) return; if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen().catch(() => { }); }
     });
     v.addEventListener('change', e => {
