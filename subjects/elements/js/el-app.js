@@ -262,7 +262,7 @@
           <a class="pill" href="#t/${n.id}">${c.begun ? 'Continue' : 'Start'}: Lesson ${EL.num(n.id)}</a>
           <div class="cp-prog"><span class="cp-bar" aria-hidden="true"><i style="width:${((c.qed / c.n) * 100).toFixed(1)}%"></i></span><span>${c.qed} of ${c.n} lessons mastered</span></div>
           ${EL.my.chosen() && !EL.my.has(b) ? '<button type="button" class="pill glass" id="cp-add">Add to my courses</button>' : ''}
-          ${b === 'ig' ? '<a class="pill glass" href="#frequency">Past-paper frequency</a>' : ''}
+          ${b === 'ig' ? '<a class="pill glass" href="#frequency">Check how important a concept is</a>' : ''}
         </div>
       </header>
       <div class="cb">
@@ -569,7 +569,7 @@
       <header class="cp">
         <p class="cp-k">Cambridge IGCSE Mathematics · 0580</p>
         <h1 class="cp-t">Past-paper frequency.</h1>
-        <p class="cp-sub">Rank concepts by past-paper marks and practise the individual question parts that tested them.</p>
+        <p class="cp-sub">Check how important a concept is in the actual exam and how many marks it has been worth in recent years’ papers.</p>
         <div class="cp-row"><a class="pill glass" href="#book/ig">Back to IGCSE Mathematics</a></div>
       </header>
       <section class="frequency" aria-label="Skill frequency">
@@ -610,3 +610,4 @@
   document.addEventListener('click', (e) => { if (e.target.closest('.el-theme-b')) EL.theme.toggle(); });
   document.addEventListener('DOMContentLoaded', () => { themeButtons(); gate(); if (!document.body.classList.contains('gated')) route(); });
 })();
+
