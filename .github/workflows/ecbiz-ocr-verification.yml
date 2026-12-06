@@ -51,11 +51,6 @@ jobs:
       - name: Verify and commit generated OCR runtime
         shell: bash
         run: |
-          node --test subjects/economics/tests/model-answers.test.mjs
-          if [[ -f subjects/economics/tests/photo-camera.test.cjs ]]; then
-            "$RUNNER_TEMP/ecbiz/node_modules/.bin/playwright" install --with-deps chromium webkit
-            ECON_VERIFY_LOCAL_AI=1 NODE_PATH="$RUNNER_TEMP/ecbiz/node_modules" node subjects/economics/tests/photo-camera.test.cjs
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add subjects/economics/site/ocr
@@ -63,3 +58,8 @@ jobs:
             git commit -m "Bundle Economics OCR runtime and on-device models"
             git push origin HEAD
           fi
+      - name: Check camera, OCR and the real Economics AI
+        run: |
+          node --test subjects/economics/tests/model-answers.test.mjs
+          "$RUNNER_TEMP/ecbiz/node_modules/.bin/playwright" install --with-deps chromium webkit
+          ECON_VERIFY_LOCAL_AI=1 NODE_PATH="$RUNNER_TEMP/ecbiz/node_modules" node subjects/economics/tests/photo-camera.test.cjs

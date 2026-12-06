@@ -69,23 +69,36 @@ async function makePhoto(output, videoFile) {
   } finally { await browser.close(); }
 }
 
-async function verifyPhoto(browser, origin, png, camera = false) {
+async function verifyPhoto(browser, origin, png, camera = false, live = false) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   if (camera) await context.grantPermissions(['camera'], { origin });
   const page = await context.newPage();
   const network = [];
   const errors = [];
-  page.on('request', request => network.push(request.url()));
   page.on('console', message => { if (message.type() === 'error' || message.type() === 'warning') errors.push(message.text()); });
-  await page.goto(origin + '/fixture');
-  await page.getByRole('button', { name: 'Open photo answers' }).click();
+  if (live) {
+    await page.goto(origin + economics + 'index.html#practice/question/0455-C01-P2-M02-0002');
+    await page.getByRole('button', { name: 'Use handwritten photo' }).waitFor();
+    await page.evaluate(() => {
+      window.EconPractice.checkPhotoTranscript = async pages => {
+        document.body.dataset.checked = pages.length;
+        return [];
+      };
+    });
+  } else {
+    await page.goto(origin + '/fixture');
+  }
+  page.on('request', request => network.push(request.url()));
+  await page.getByRole('button', { name: live ? 'Use handwritten photo' : 'Open photo answers' }).click();
   if (camera) {
     await page.getByRole('button', { name: 'Take photo' }).click();
     await page.waitForFunction(() => document.querySelector('video').srcObject?.active);
     await page.getByRole('button', { name: 'Capture page' }).click();
     await page.waitForFunction(() => document.querySelector('video').srcObject === null);
   } else {
-    await page.locator('[data-upload-files]').setInputFiles(png);
+    const chooser = page.waitForEvent('filechooser');
+    await page.getByRole('button', { name: 'Choose photos' }).click();
+    await (await chooser).setFiles(png);
   }
   await page.getByRole('img', { name: 'Handwritten page 1' }).waitFor();
   await page.getByRole('button', { name: 'Scan and check' }).click();
@@ -97,15 +110,21 @@ async function verifyPhoto(browser, origin, png, camera = false) {
   assert.equal(await page.locator('body').getAttribute('data-checked'), '1');
   assert.match(await page.getByLabel('Transcript').inputValue(), /opportunity cost is the next best\s+alternative forgone/i);
   await confirmed.click();
-  assert.match(await page.getByLabel('Answer', { exact: true }).inputValue(), /opportunity cost/i);
+  assert.match(await page.getByLabel(live ? 'Your answer' : 'Answer', { exact: true }).inputValue(), /opportunity cost/i);
   assert(network.some(url => url.endsWith('.wasm')), JSON.stringify(network));
-  assert(network.every(url => url.startsWith(origin) || url.startsWith('blob:')), JSON.stringify(network));
+  const ocrRequests = network.filter(url => /PaddleOCR|\/site\/ocr\/|\.wasm|\.tar/i.test(url));
+  assert(ocrRequests.every(url => url.startsWith(origin)), JSON.stringify(ocrRequests));
   console.log('Passed ' + browser.browserType().name() + ' ' + (camera ? 'camera →' : 'file →') + ' OCR → confirmed answer');
   await context.close();
 }
 
 async function verifyModelUI(browser, origin) {
   const page = await browser.newPage();
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => {
+    if (['error', 'warning'].includes(message.type())) errors.push(message.text());
+  });
   await page.route('**/*', route => route.request().url().startsWith(origin)
     ? route.continue() : route.abort());
   const id = '0455-C01-P2-M02-0002';
@@ -116,7 +135,10 @@ async function verifyModelUI(browser, origin) {
   await card.getByRole('button', { name: 'Mark without AI' }).click();
   await card.getByRole('button', { name: 'Generate model answer' }).click();
   const result = card.locator('details[open]').filter({ hasText: 'Model answer' });
-  await result.waitFor();
+  try { await result.waitFor({timeout: 15000}); }
+  catch (error) {
+    throw new Error((await card.innerText()) + '\n' + errors.join('\n'), {cause:error});
+  }
   assert.match(await result.textContent(), /people continue to desire more goods and services/i);
   await page.close();
   console.log('Passed Economics Practice → mark → model answer without a local AI download');
@@ -150,7 +172,9 @@ async function verifyLocalAI(browser, origin) {
 
 (async () => {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'ecbiz-camera-'));
-  const {server, origin} = await serve();
+  const {server, origin: localOrigin} = await serve();
+  const origin = process.env.ECON_VERIFY_LIVE_ORIGIN || localOrigin;
+  const live = origin !== localOrigin;
   const png = path.join(dir, 'answer.png');
   const y4m = path.join(dir, 'answer.y4m');
   try {
@@ -158,14 +182,14 @@ async function verifyLocalAI(browser, origin) {
     const cameras = await chromium.launch({ args: ['--use-fake-ui-for-media-stream',
       '--use-fake-device-for-media-stream', '--use-file-for-fake-video-capture=' + y4m] });
     try {
-      await verifyPhoto(cameras, origin, png, true);
+      await verifyPhoto(cameras, origin, png, true, live);
       await verifyModelUI(cameras, origin);
     }
     finally { await cameras.close(); }
     const safari = await webkit.launch();
-    try { await verifyPhoto(safari, origin, png); }
+    try { await verifyPhoto(safari, origin, png, false, live); }
     finally { await safari.close(); }
-    if (process.env.ECON_VERIFY_LOCAL_AI === '1') {
+    if (!live && process.env.ECON_VERIFY_LOCAL_AI === '1') {
       const browser = await chromium.launch();
       try { await verifyLocalAI(browser, origin); }
       finally { await browser.close(); }

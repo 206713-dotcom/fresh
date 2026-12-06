@@ -285,6 +285,10 @@ const ecbizMarking = (() => {
 
   const genericFeedbackAdvice = /Use the question’s mark scheme to identify the relevant points and the links you need to explain\./i;
 
+  function reviewReason(result, answer) {
+    return typeof markReviewReason === 'function' ? markReviewReason(result, answer) : '';
+  }
+
   function feedback(result, marks, answer, shownScheme = '') {
     const paragraphs = value => value.split(/\n\s*\n/).map(part => '<p>' +
       escapeHtml(part).replace(/\n/g, '<br>') + '</p>').join('');
@@ -309,7 +313,7 @@ const ecbizMarking = (() => {
       ? '' : uniqueNotes(result.feedback);
     const strengths = evidence ? '' : uniqueNotes(coaching?.strengths);
     const plan = result.modelPlan && feedbackTextKey(result.modelPlan) !== feedbackTextKey(shownScheme) ? result.modelPlan : '';
-    const reason = markReviewReason(result,answer);
+    const reason = reviewReason(result, answer);
     const reviewFlag = reason && (result.reviewNote || reason !== 'See the mark scheme for the points to include.') &&
       uniqueNotes(reason);
     const scoreBar = Number.isInteger(result.score) && Number.isInteger(marks) && marks > 0 && result.score >= 0 && result.score <= marks
@@ -351,7 +355,7 @@ const ecbizMarking = (() => {
       (prompt.note ? '<p>' + escapeHtml(prompt.note) + '</p>' : '') + '</div></details>';
   }
 
-  return { grade, feedback, scheme, modelAnswer, requestModelAnswer, reviewReason:markReviewReason, blank: { score: 0, feedback: 'No answer submitted.' } };
+  return { grade, feedback, scheme, modelAnswer, requestModelAnswer, reviewReason, blank: { score: 0, feedback: 'No answer submitted.' } };
 })();
 
 
