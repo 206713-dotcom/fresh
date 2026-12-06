@@ -24,13 +24,13 @@ jobs:
         shell: bash
         run: |
           base="$PWD/subjects/economics/site/ocr"
-          if [[ -s "$base/runtime/paddleocr.mjs" && -s "$base/models/en_PP-OCRv5_mobile_rec.tar" ]]; then exit 0; fi
+          if [[ -s "$base/runtime/paddleocr.mjs" && -s "$base/runtime/ort-wasm-simd-threaded.jsep.wasm" && -s "$base/models/en_PP-OCRv5_mobile_rec.tar" ]]; then exit 0; fi
           mkdir -p "$base/runtime" "$base/models"
           cd "$RUNNER_TEMP/ecbiz"
           npm ls onnxruntime-web --all
           printf '%s\n' 'export { PaddleOCR } from "@paddleocr/paddleocr-js";' > entry.mjs
           ./node_modules/.bin/esbuild entry.mjs --bundle --minify --format=esm --platform=browser --external:fs --external:path --legal-comments=external --outfile="$base/runtime/paddleocr.mjs"
-          cp node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.{mjs,wasm} "$base/runtime/"
+          cp node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded{,.jsep}.{mjs,wasm} "$base/runtime/"
           mkdir -p "$base/licenses"
           for package in @paddleocr/paddleocr-js @techstark/opencv-js onnxruntime-web clipper-lib js-yaml; do
             for license in "node_modules/$package"/LICENSE* "node_modules/$package"/NOTICE*; do
