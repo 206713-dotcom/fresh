@@ -171,7 +171,7 @@ export async function mountFrequency(panel) {
     <div class="frequency-filters">
       <label>Find a concept <input type="search" name="skill" placeholder="e.g. quadratics"></label>
       <label>Tier <select name="tier"><option value="extended">Extended</option><option value="core">Core</option></select></label>
-      <label>Exam format <select name="period"><option value="all">2018–2025</option><option value="current">2025 format</option><option value="legacy">2018–2024</option></select></label>
+      <label>Years <select name="period"><option value="all">2018–2025</option><option value="current">2025 format</option><option value="legacy">2018–2024</option></select></label>
       <label>Paper <select name="component"></select></label>
     </div>
     <details class="frequency-coverage">
