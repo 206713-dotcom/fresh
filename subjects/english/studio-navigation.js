@@ -9,7 +9,9 @@
   function showView(navigate = false) {
     const target = document.getElementById(location.hash.slice(1));
     const requested = panels.find(panel => panel.contains(target));
-    const active = root.hasAttribute('data-exam-active')
+    const active = root.hasAttribute('data-paper-active')
+      ? document.getElementById('paper-mocks')
+      : root.hasAttribute('data-exam-active')
       ? document.getElementById('practice')
       : requested ?? document.getElementById('reading-room');
     for (const panel of panels) panel.hidden = panel !== active;
@@ -43,5 +45,5 @@
 
   showView();
   window.addEventListener('hashchange', () => showView(true));
-  new MutationObserver(() => showView()).observe(root, {attributes:true, attributeFilter:['data-exam-active']});
+  new MutationObserver(() => showView()).observe(root, {attributes:true, attributeFilter:['data-exam-active','data-paper-active']});
 })();

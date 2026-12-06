@@ -1,0 +1,306 @@
+{
+ "id": "m4",
+ "title": "Mock paper 4",
+ "q": [
+  {
+   "l": "ofm-1-2",
+   "q": "A student finds $g$ from $g = 4\\pi^2L/T^2$ with a pendulum of length $L = (1.000 \\pm 0.002)\\ \\text{m}$ and period about $2.0\\ \\text{s}$. She times $N$ complete oscillations, and the total time has an uncertainty of $\\pm0.1\\ \\text{s}$. Adding fractional uncertainties, what is the smallest $N$ for which the percentage uncertainty in $g$ is no more than $0.50\\%$?",
+   "o": [
+    "$17$",
+    "$20$",
+    "$34$",
+    "$67$"
+   ],
+   "a": 2,
+   "y": "$\\dfrac{\\Delta g}{g} = \\dfrac{\\Delta L}{L} + 2\\dfrac{\\Delta T}{T}$, with $\\dfrac{\\Delta L}{L} = 0.20\\%$ and $\\dfrac{\\Delta T}{T} = \\dfrac{0.1}{2.0N}$ (the uncertainty of the total time is shared by $N$ periods). So $0.20\\% + \\dfrac{0.1}{N}\\times100\\% \\le 0.50\\%$, giving $N \\ge 33.3$, so $N = 34$. $17$ forgets that $T$ is squared, $20$ ignores the uncertainty in $L$, and $67$ doubles the stated timing uncertainty, which already covers both start and stop."
+  },
+  {
+   "l": "ofm-2-2",
+   "q": "A ball is projected up a plane inclined at $30^\\circ$ to the horizontal, from a point on the plane, in the vertical plane containing the line of greatest slope. It strikes the plane at right angles. At what angle above the horizontal was it projected? (Air resistance is negligible.)",
+   "o": [
+    "$40.9^\\circ$",
+    "$49.1^\\circ$",
+    "$60.0^\\circ$",
+    "$70.9^\\circ$"
+   ],
+   "a": 3,
+   "y": "Use axes along and perpendicular to the plane, where gravity has components $-g\\sin\\alpha$ and $-g\\cos\\alpha$. Launching at angle $\\beta$ to the plane, the flight time is $t = \\dfrac{2u\\sin\\beta}{g\\cos\\alpha}$, and striking at right angles means the velocity along the plane is zero then: $u\\cos\\beta = g\\sin\\alpha\\,t$, so $\\tan\\beta = \\dfrac{1}{2\\tan\\alpha} = 0.866$ and $\\beta = 40.9^\\circ$. Above the horizontal this is $40.9^\\circ + 30^\\circ = 70.9^\\circ$. $40.9^\\circ$ is measured from the plane, $49.1^\\circ$ is the launch angle for landing at the top of the path ($\\tan\\theta = 2\\tan\\alpha$), and $60.0^\\circ$ is the launch angle for maximum range."
+  },
+  {
+   "l": "ofm-3-2",
+   "q": "A small ball of mass $m$ rests on top of a large ball of mass $3m$, and the pair is dropped from rest so that the bottom of the large ball falls $1.00\\ \\text{m}$ to the floor. The large ball rebounds elastically from the floor and at once meets the falling small ball head-on; the coefficient of restitution between the balls is $0.80$. Neglecting the balls' sizes, how high above the point of collision does the small ball rise?",
+   "o": [
+    "$2.56\\ \\text{m}$",
+    "$2.89\\ \\text{m}$",
+    "$4.00\\ \\text{m}$",
+    "$6.76\\ \\text{m}$"
+   ],
+   "a": 1,
+   "y": "Just before the balls collide the large ball moves up at $v = \\sqrt{2gh}$ and the small one down at $v$. The centre-of-mass velocity is $\\dfrac{3mv - mv}{4m} = \\dfrac v2$ upward; relative to it the small ball approaches at $\\tfrac32v$ and leaves at $e\\times\\tfrac32v = 1.2v$. Its final velocity is $0.5v + 1.2v = 1.7v$, so it rises $1.7^2h = 2.89\\ \\text{m}$. $4.00\\ \\text{m}$ takes the collision as elastic, $2.56\\ \\text{m}$ multiplies the elastic height by $e^2$, and $6.76\\ \\text{m}$ treats the large ball as infinitely heavy, $(1 + 2e)^2h$."
+  },
+  {
+   "l": "ofm-4-1",
+   "q": "With its engine off, a car of mass $1000\\ \\text{kg}$ coasts down a hill that drops $1$ m for every $10$ m along the road and reaches a terminal speed of $30\\ \\text{m s}^{-1}$. The only resistance is air drag proportional to speed squared. What power must the engine deliver to drive the car up the same hill at a steady $20\\ \\text{m s}^{-1}$?",
+   "o": [
+    "$8.72\\ \\text{kW}$",
+    "$10.9\\ \\text{kW}$",
+    "$19.6\\ \\text{kW}$",
+    "$28.3\\ \\text{kW}$"
+   ],
+   "a": 3,
+   "y": "Coasting at terminal speed, drag balances the weight component: $k\\times30^2 = mg\\sin\\theta = 1000\\times9.81\\times0.10 = 981\\ \\text{N}$. At $20\\ \\text{m s}^{-1}$ the drag is $981\\times(20/30)^2 = 436\\ \\text{N}$, and going uphill the engine must supply $981 + 436 = 1417\\ \\text{N}$, so $P = 1417\\times20 = 28.3\\ \\text{kW}$. $19.6\\ \\text{kW}$ ignores drag, $8.72\\ \\text{kW}$ ignores the slope, and $10.9\\ \\text{kW}$ lets the drag help the car up the hill."
+  },
+  {
+   "l": "ofm-5-1",
+   "q": "A small block slides without friction down a ramp into a vertical circular loop of radius $R$. A symmetric section at the top of the loop is missing: the gap subtends $90^\\circ$ at the centre ($45^\\circ$ either side of the vertical). From what height above the bottom of the loop must the block be released from rest so that it flies across the gap and re-enters the loop on the far side?",
+   "o": [
+    "$2.06R$",
+    "$2.21R$",
+    "$2.41R$",
+    "$2.50R$"
+   ],
+   "a": 2,
+   "y": "The block leaves the track at angle $\\varphi = 45^\\circ$ from the top, at height $R(1 + \\cos\\varphi)$, moving along the tangent at $45^\\circ$ above the horizontal. To land at the symmetric point its range must equal the chord $2R\\sin\\varphi$: $\\dfrac{v^2\\sin2\\varphi}{g} = 2R\\sin\\varphi$, so $v^2 = \\dfrac{gR}{\\cos\\varphi} = 1.414gR$. Energy then gives $h = \\dfrac{v^2}{2g} + R(1 + \\cos\\varphi) = 0.707R + 1.707R = 2.41R$. $2.50R$ is the usual condition for a complete loop, $2.21R$ uses $v^2 = gR$ at the gap, and $2.06R$ takes the range as $R\\sin\\varphi$."
+  },
+  {
+   "l": "ofm-6-2",
+   "q": "A satellite in a circular orbit of radius $7.00\\times10^{6}\\ \\text{m}$ about the Earth (mass $5.97\\times10^{24}\\ \\text{kg}$) moves to a circular orbit of radius $1.40\\times10^{7}\\ \\text{m}$ using two short engine burns. The first puts it on an elliptical orbit whose nearest and farthest points from the Earth are at the two radii; the second, at the farthest point, makes the orbit circular. What is the sum of the two increases in speed?",
+   "o": [
+    "$0.98\\ \\text{km s}^{-1}$",
+    "$1.17\\ \\text{km s}^{-1}$",
+    "$2.15\\ \\text{km s}^{-1}$",
+    "$2.21\\ \\text{km s}^{-1}$"
+   ],
+   "a": 2,
+   "y": "Circular speeds: $v_1 = \\sqrt{GM/r_1} = 7542\\ \\text{m s}^{-1}$ and $v_2 = \\sqrt{GM/r_2} = 5333\\ \\text{m s}^{-1}$. On the ellipse, angular momentum ($r_1v_p = r_2v_a$) and energy conservation give $v_p = v_1\\sqrt{\\dfrac{2r_2}{r_1 + r_2}} = 8709\\ \\text{m s}^{-1}$ and $v_a = v_p/2 = 4355\\ \\text{m s}^{-1}$. The burns add $8709 - 7542 = 1167$ and $5333 - 4355 = 979\\ \\text{m s}^{-1}$, a total of $2.15\\ \\text{km s}^{-1}$, although the final speed is lower than the first. $2.21\\ \\text{km s}^{-1}$ is $v_1 - v_2$, and $1.17$ and $0.98\\ \\text{km s}^{-1}$ are the single burns."
+  },
+  {
+   "l": "ofm-7-2",
+   "q": "A uniform solid sphere and a thin hoop are released from rest side by side at the top of a slope inclined at $40^\\circ$ to the horizontal. The coefficient of friction between each body and the slope is $0.30$ (static and kinetic). What is the ratio of the time the hoop takes to reach the bottom to the time the sphere takes?",
+   "o": [
+    "$1.00$",
+    "$1.05$",
+    "$1.11$",
+    "$1.20$"
+   ],
+   "a": 1,
+   "y": "Rolling without slipping needs $\\mu \\ge \\dfrac{\\tan\\theta}{1 + mR^2/I}$: $\\tfrac27\\tan40^\\circ = 0.240$ for the sphere, which therefore rolls, with $a = \\tfrac57g\\sin40^\\circ = 4.50\\ \\text{m s}^{-2}$; but $\\tfrac12\\tan40^\\circ = 0.420$ for the hoop, which therefore slips, with $a = g(\\sin40^\\circ - 0.30\\cos40^\\circ) = 4.05\\ \\text{m s}^{-2}$. For the same distance from rest $t \\propto 1/\\sqrt a$, so the ratio is $\\sqrt{4.50/4.05} = 1.05$. $1.20$ assumes the hoop rolls ($a = \\tfrac12g\\sin\\theta$), $1.11$ is the ratio of accelerations, not times, and $1.00$ assumes both slip."
+  },
+  {
+   "l": "ofm-9-1",
+   "q": "A steel rod ($0.40\\ \\text{m}$, Young modulus $2.0\\times10^{11}\\ \\text{Pa}$, expansivity $1.2\\times10^{-5}\\ \\text{K}^{-1}$) and a brass rod ($0.60\\ \\text{m}$, $1.0\\times10^{11}\\ \\text{Pa}$, $1.9\\times10^{-5}\\ \\text{K}^{-1}$) of equal cross-section are joined end to end and fitted, unstressed, between two rigid walls. Both are warmed by $40\\ \\text{K}$. How far does the junction between them move?",
+   "o": [
+    "$0.030\\ \\text{mm}$",
+    "$0.162\\ \\text{mm}$",
+    "$0.192\\ \\text{mm}$",
+    "$0.456\\ \\text{mm}$"
+   ],
+   "a": 0,
+   "y": "The walls stop the total length changing, so one compressive stress $\\sigma$ (the same force and area) cancels the free expansion: $\\sigma\\left(\\dfrac{0.40}{2.0\\times10^{11}} + \\dfrac{0.60}{1.0\\times10^{11}}\\right) = (1.2\\times0.40 + 1.9\\times0.60)\\times10^{-5}\\times40$, so $\\sigma = 8.1\\times10^{7}\\ \\text{Pa}$. The steel would expand $0.192\\ \\text{mm}$ and is compressed $\\sigma L/E = 0.162\\ \\text{mm}$, so it lengthens by $0.030\\ \\text{mm}$ and the junction moves $0.030\\ \\text{mm}$ towards the brass (the brass shortens by the same amount). $0.192\\ \\text{mm}$ and $0.456\\ \\text{mm}$ are the free expansions of steel and brass, and $0.162\\ \\text{mm}$ is the steel's compression alone."
+  },
+  {
+   "l": "ofm-11-2",
+   "q": "One mole of an ideal diatomic gas ($\\gamma = 1.40$) at $300\\ \\text{K}$ is compressed adiabatically and reversibly to one-eighth of its volume, then cooled at constant volume back to $300\\ \\text{K}$. What is the total work done on the gas?",
+   "o": [
+    "$3230\\ \\text{J}$",
+    "$5180\\ \\text{J}$",
+    "$8090\\ \\text{J}$",
+    "$11300\\ \\text{J}$"
+   ],
+   "a": 2,
+   "y": "Adiabatic compression: $T_2 = 300\\times8^{0.4} = 689\\ \\text{K}$, and since $Q = 0$ the work done on the gas equals the rise in internal energy, $C_V(T_2 - T_1) = \\tfrac52\\times8.31\\times389 = 8090\\ \\text{J}$. The cooling at constant volume does no work (it only removes $8090\\ \\text{J}$ of heat), so the total work is $8090\\ \\text{J}$, although the gas ends at its starting temperature. $5180\\ \\text{J}$ is $RT\\ln8$, the work along the isothermal between the same end states, $11300\\ \\text{J}$ uses $C_p$, and $3230\\ \\text{J}$ uses $nR\\Delta T$."
+  },
+  {
+   "l": "ofm-12-1",
+   "q": "A thin flat plate, black on both faces, is in space at the Earth's distance from the Sun, $1.50\\times10^{11}\\ \\text{m}$, with its normal at $60^\\circ$ to the direction of the sunlight. It absorbs on one face and radiates from both. Taking the Sun as a black body of radius $6.96\\times10^{8}\\ \\text{m}$ and surface temperature $5800\\ \\text{K}$, what is the plate's equilibrium temperature?",
+   "o": [
+    "$279\\ \\text{K}$",
+    "$320\\ \\text{K}$",
+    "$332\\ \\text{K}$",
+    "$395\\ \\text{K}$"
+   ],
+   "a": 0,
+   "y": "The solar intensity at the plate is $S = \\sigma T_\\odot^4(R_\\odot/d)^2 = 1380\\ \\text{W m}^{-2}$. Per unit area the plate absorbs $S\\cos60^\\circ$ and radiates $2\\sigma T^4$, so $T = \\left(\\dfrac{1380\\times0.5}{2\\times5.67\\times10^{-8}}\\right)^{1/4} = 279\\ \\text{K}$, the same as a fast-spinning black sphere, which absorbs over $\\pi r^2$ and radiates from $4\\pi r^2$. $332\\ \\text{K}$ ignores the tilt (letting the plate radiate from one face only gives the same), $320\\ \\text{K}$ uses $\\sin60^\\circ$ for $\\cos60^\\circ$, and $395\\ \\text{K}$ puts the Sun's diameter in place of its radius, which makes $S$ four times too large; ignoring both the tilt and the back face gives the same $395\\ \\text{K}$."
+  },
+  {
+   "l": "ofm-13-1",
+   "q": "A point charge of $+5.0\\ \\text{nC}$ sits $4.0\\ \\text{cm}$ from the centre of a thick conducting spherical shell (inner radius $6.0\\ \\text{cm}$, outer radius $10.0\\ \\text{cm}$) that carries a net charge of $-3.0\\ \\text{nC}$. Point P is $20\\ \\text{cm}$ from the centre of the shell, on the opposite side from the point charge. What is the electric field strength at P?",
+   "o": [
+    "$450\\ \\text{N C}^{-1}$",
+    "$674\\ \\text{N C}^{-1}$",
+    "$1120\\ \\text{N C}^{-1}$",
+    "$1800\\ \\text{N C}^{-1}$"
+   ],
+   "a": 0,
+   "y": "The inner surface carries $-5.0\\ \\text{nC}$, arranged so that the field in the metal is zero, so the outer surface carries $-3.0 + 5.0 = +2.0\\ \\text{nC}$. The conductor screens the outside from where the point charge is, so the outer charge spreads uniformly and acts as if at the centre: $E = \\dfrac{8.99\\times10^9\\times2.0\\times10^{-9}}{0.20^2} = 450\\ \\text{N C}^{-1}$. $1120\\ \\text{N C}^{-1}$ uses the point charge alone, $674\\ \\text{N C}^{-1}$ the shell's charge alone, and $1800\\ \\text{N C}^{-1}$ adds their magnitudes."
+  },
+  {
+   "l": "ofm-14-1",
+   "q": "A $100\\ \\text{pF}$ air-filled parallel-plate capacitor is charged by a $60\\ \\text{V}$ battery and disconnected. Its plate separation is then slowly increased to four times its original value, and it is reconnected to the same battery the same way round. How much energy is dissipated as heat in the connecting wires when it is reconnected?",
+   "o": [
+    "$4.05\\times10^{-7}\\ \\text{J}$",
+    "$5.40\\times10^{-7}\\ \\text{J}$",
+    "$6.75\\times10^{-7}\\ \\text{J}$",
+    "$8.10\\times10^{-7}\\ \\text{J}$"
+   ],
+   "a": 0,
+   "y": "After the separation $C' = 25\\ \\text{pF}$ with $Q = 6.0\\ \\text{nC}$, so $V' = 240\\ \\text{V}$ and $U = 7.20\\times10^{-7}\\ \\text{J}$. Reconnected, it falls to $60\\ \\text{V}$ ($Q = 1.5\\ \\text{nC}$, $U = 0.45\\times10^{-7}\\ \\text{J}$), pushing $4.5\\ \\text{nC}$ back through the battery, which gains $4.5\\times10^{-9}\\times60 = 2.70\\times10^{-7}\\ \\text{J}$. Heat $= 7.20 - 0.45 - 2.70 = 4.05\\times10^{-7}\\ \\text{J}$, which equals $\\tfrac12C'(V' - V)^2$. $6.75\\times10^{-7}\\ \\text{J}$ forgets the energy taken by the battery, $8.10\\times10^{-7}\\ \\text{J}$ drops the $\\tfrac12$, and $5.40\\times10^{-7}\\ \\text{J}$ is the work done in separating the plates."
+  },
+  {
+   "l": "ofm-15-1",
+   "q": "A resistor is connected across a constant voltage. Its resistance is $R_0(1 + \\alpha\\theta)$, where $\\theta$ is its temperature above the surroundings and $\\alpha = 4.0\\times10^{-3}\\ \\text{K}^{-1}$, and at $\\theta = 0$ it dissipates $100\\ \\text{W}$. It loses heat at $0.50\\ \\text{W}$ per kelvin above the surroundings. What is its steady temperature rise?",
+   "o": [
+    "$111\\ \\text{K}$",
+    "$131\\ \\text{K}$",
+    "$200\\ \\text{K}$",
+    "$1000\\ \\text{K}$"
+   ],
+   "a": 1,
+   "y": "At constant voltage $P = \\dfrac{V^2}{R_0(1 + \\alpha\\theta)} = \\dfrac{100}{1 + 0.004\\theta}$, and in the steady state this equals $0.50\\theta$. So $0.002\\theta^2 + 0.50\\theta - 100 = 0$, giving $\\theta = \\dfrac{-0.50 + \\sqrt{0.25 + 0.80}}{0.004} = 131\\ \\text{K}$ (the power has fallen to $65.6\\ \\text{W}$). $200\\ \\text{K}$ ignores the rise in resistance, $111\\ \\text{K}$ uses the resistance at $200\\ \\text{K}$ in one step, and $1000\\ \\text{K}$ treats the current, not the voltage, as constant."
+  },
+  {
+   "l": "ofm-16-1",
+   "q": "Twelve identical cells, each of emf $1.50\\ \\text{V}$ and internal resistance $0.50\\ \\Omega$, are to be connected as identical rows in parallel, each row being cells in series, to drive current through a $1.5\\ \\Omega$ resistor. All twelve cells must be used. What is the greatest power that can be delivered to the resistor?",
+   "o": [
+    "$8.64\\ \\text{W}$",
+    "$11.5\\ \\text{W}$",
+    "$13.5\\ \\text{W}$",
+    "$27.0\\ \\text{W}$"
+   ],
+   "a": 2,
+   "y": "With $s$ cells per row and $p$ rows ($sp = 12$) the battery has emf $1.50s$ and internal resistance $0.50s/p$. The load gets the most power when the internal resistance matches it: $0.50s/p = 1.5$, i.e. $s = 3p$, so $s = 6$, $p = 2$, with emf $9.0\\ \\text{V}$, current $9.0/3.0 = 3.0\\ \\text{A}$ and power $I^2R = 3.0^2\\times1.5 = 13.5\\ \\text{W}$. $27.0\\ \\text{W}$ is $EI$, the power the cells give out in all, half of which heats their own internal resistance; $8.64\\ \\text{W}$ is all twelve in series ($18\\ \\text{V}$ across $6.0 + 1.5\\ \\Omega$), as is $3$ in each of $4$ rows; $11.5\\ \\text{W}$ is $4$ in each of $3$ rows."
+  },
+  {
+   "l": "ofm-17-1",
+   "q": "A square wire loop of side $0.10\\ \\text{m}$ and mass $0.050\\ \\text{kg}$ (spread evenly round its sides) hangs from a horizontal frictionless hinge along its top side, in a uniform vertical magnetic field of $0.50\\ \\text{T}$. When a current of $2.0\\ \\text{A}$ flows round it, the loop swings to a new equilibrium. What angle does the loop then make with the vertical?",
+   "o": [
+    "$11.5^\\circ$",
+    "$22.2^\\circ$",
+    "$24.1^\\circ$",
+    "$39.2^\\circ$"
+   ],
+   "a": 1,
+   "y": "Only the bottom side has a force with a moment about the hinge: $F = IaB = 0.10\\ \\text{N}$, horizontal, with moment $IaB\\cdot a\\cos\\theta$ at deflection $\\theta$ (the forces on the two hanging sides act along the hinge). The weight acts at the loop's centre, $a/2$ below the hinge, with moment $mg\\tfrac a2\\sin\\theta$. So $\\tan\\theta = \\dfrac{2IaB}{mg} = \\dfrac{0.20}{0.4905} = 0.408$ and $\\theta = 22.2^\\circ$. $11.5^\\circ$ puts the weight at the bottom side, $39.2^\\circ$ also gives the top side a moment, although its force acts at the hinge, and $24.1^\\circ$ writes $\\sin\\theta$ for $\\tan\\theta$."
+  },
+  {
+   "l": "ofm-18-1",
+   "q": "A flat circular coil of $200$ turns and radius $5.0\\ \\text{cm}$ spins at $50$ revolutions per second about a vertical diameter, at a place where the Earth's magnetic field is $5.0\\times10^{-5}\\ \\text{T}$ directed at $60^\\circ$ below the horizontal. What is the peak emf induced in the coil?",
+   "o": [
+    "$12.3\\ \\text{mV}$",
+    "$21.4\\ \\text{mV}$",
+    "$24.7\\ \\text{mV}$",
+    "$49.3\\ \\text{mV}$"
+   ],
+   "a": 0,
+   "y": "The vertical component of the field lies along the axis of rotation, so its flux through the coil never changes; only the horizontal component $B\\cos60^\\circ = 2.5\\times10^{-5}\\ \\text{T}$ induces an emf. Peak emf $= NAB_h\\omega = 200\\times\\pi(0.050)^2\\times2.5\\times10^{-5}\\times2\\pi\\times50 = 12.3\\ \\text{mV}$. $21.4\\ \\text{mV}$ uses the vertical component, $24.7\\ \\text{mV}$ the whole field, and $49.3\\ \\text{mV}$ takes the radius as $10\\ \\text{cm}$."
+  },
+  {
+   "l": "ofm-19-2",
+   "q": "A series circuit of a $10\\ \\Omega$ resistor, a $0.10\\ \\text{H}$ inductor and a $10\\ \\mu\\text{F}$ capacitor is driven by a sinusoidal supply of variable frequency. At what frequency does the current lead the supply voltage by $45^\\circ$?",
+   "o": [
+    "$151\\ \\text{Hz}$",
+    "$159\\ \\text{Hz}$",
+    "$167\\ \\text{Hz}$",
+    "$1590\\ \\text{Hz}$"
+   ],
+   "a": 0,
+   "y": "The current leads by $45^\\circ$ when the circuit is capacitive with $X_C - X_L = R$: $\\dfrac{1}{\\omega C} - \\omega L = 10$, i.e. $0.10\\omega^2 + 10\\omega - 10^5 = 0$, so $\\omega = 951\\ \\text{rad s}^{-1}$ and $f = 151\\ \\text{Hz}$, just below resonance. $159\\ \\text{Hz}$ is the resonant frequency (phase zero), $167\\ \\text{Hz}$ is where the current lags by $45^\\circ$, and $1590\\ \\text{Hz}$ sets $X_C = R$ and forgets the inductor."
+  },
+  {
+   "l": "ofm-19-2",
+   "q": "A coil draws $2.0\\ \\text{A}$ rms from a $100\\ \\text{V}$ rms, $50\\ \\text{Hz}$ supply, and the current lags the voltage by $60^\\circ$. What capacitance placed in series with the coil makes the current in phase with the supply voltage?",
+   "o": [
+    "$63.7\\ \\mu\\text{F}$",
+    "$73.5\\ \\mu\\text{F}$",
+    "$127\\ \\mu\\text{F}$",
+    "$462\\ \\mu\\text{F}$"
+   ],
+   "a": 1,
+   "y": "The coil's impedance is $Z = 100/2.0 = 50\\ \\Omega$, with $R = Z\\cos60^\\circ = 25\\ \\Omega$ and $X_L = Z\\sin60^\\circ = 43.3\\ \\Omega$. In phase means resonance, $X_C = X_L$: $C = \\dfrac{1}{2\\pi\\times50\\times43.3} = 73.5\\ \\mu\\text{F}$ (the current then rises to $100/25 = 4.0\\ \\text{A}$). $63.7\\ \\mu\\text{F}$ sets $X_C = Z$, $127\\ \\mu\\text{F}$ uses $X_L = Z\\cos60^\\circ$, and $462\\ \\mu\\text{F}$ uses $50\\ \\text{rad s}^{-1}$ for $\\omega$."
+  },
+  {
+   "l": "ofm-20-1",
+   "q": "A U-tube of uniform bore has one vertical arm and one straight arm inclined at $30^\\circ$ to the horizontal. It holds a liquid column of total length $0.60\\ \\text{m}$ measured along the tube. The liquid is disturbed and oscillates along the tube. What is the period of the oscillation? (Ignore viscosity and surface tension.)",
+   "o": [
+    "$0.90\\ \\text{s}$",
+    "$1.10\\ \\text{s}$",
+    "$1.14\\ \\text{s}$",
+    "$1.27\\ \\text{s}$"
+   ],
+   "a": 3,
+   "y": "Move the liquid a distance $x$ along the tube towards the vertical arm: that surface rises $x$ and the other falls $x\\sin30^\\circ$, so the levels differ by $x(1 + \\sin30^\\circ)$ and the restoring force is $\\rho gAx(1.5)$. The moving mass is $\\rho AL$, so $\\omega^2 = \\dfrac{1.5g}{L}$ and $T = 2\\pi\\sqrt{\\dfrac{0.60}{1.5\\times9.81}} = 1.27\\ \\text{s}$. $1.10\\ \\text{s}$ is the answer for two vertical arms, $1.14\\ \\text{s}$ uses $\\cos30^\\circ$, and $0.90\\ \\text{s}$ takes the fall in the sloping arm as $x/\\sin30^\\circ$."
+  },
+  {
+   "l": "ofm-21-1",
+   "q": "A string of length $2.0\\ \\text{m}$ and mass per unit length $0.010\\ \\text{kg m}^{-1}$, under tension $100\\ \\text{N}$, is fixed at both ends and vibrates in its second harmonic with an amplitude of $5.0\\ \\text{mm}$ at the antinodes. What is the total energy of the vibration?",
+   "o": [
+    "$3.08\\ \\text{mJ}$",
+    "$6.17\\ \\text{mJ}$",
+    "$12.3\\ \\text{mJ}$",
+    "$24.7\\ \\text{mJ}$"
+   ],
+   "a": 2,
+   "y": "$v = \\sqrt{T/\\mu} = 100\\ \\text{m s}^{-1}$ and $\\lambda = L = 2.0\\ \\text{m}$, so $f = 50\\ \\text{Hz}$ and $\\omega = 314\\ \\text{rad s}^{-1}$. When the string passes through straight, all the energy is kinetic, and an element at $x$ has its maximum speed $\\omega A|\\sin kx|$; the average of $\\sin^2$ along the string is $\\tfrac12$, so $E = \\tfrac12\\mu\\omega^2A^2\\cdot\\tfrac L2 = \\tfrac14\\times0.010\\times314^2\\times(5.0\\times10^{-3})^2\\times2.0 = 12.3\\ \\text{mJ}$. $24.7\\ \\text{mJ}$ gives every point the antinode amplitude, $6.17\\ \\text{mJ}$ averages over time as well, and $3.08\\ \\text{mJ}$ uses the fundamental frequency."
+  },
+  {
+   "l": "ofm-22-1",
+   "q": "Two identical steel wires, each of cross-sectional area $1.0\\ \\text{mm}^2$, are clamped between rigid supports with a tension of $100\\ \\text{N}$, and each sounds $256\\ \\text{Hz}$ in its fundamental. One wire is warmed by $1.0\\ \\text{K}$, the supports staying fixed. Steel has Young modulus $2.0\\times10^{11}\\ \\text{Pa}$ and expansivity $1.2\\times10^{-5}\\ \\text{K}^{-1}$. What beat frequency do the two wires now give?",
+   "o": [
+    "$1.5\\ \\text{Hz}$",
+    "$3.1\\ \\text{Hz}$",
+    "$6.1\\ \\text{Hz}$",
+    "$12\\ \\text{Hz}$"
+   ],
+   "a": 1,
+   "y": "The warmed wire cannot expand, so its tension falls by $EA\\alpha\\Delta T = 2.0\\times10^{11}\\times1.0\\times10^{-6}\\times1.2\\times10^{-5}\\times1.0 = 2.4\\ \\text{N}$, to $97.6\\ \\text{N}$. Since $f \\propto \\sqrt T$, its frequency becomes $256\\sqrt{0.976} = 252.9\\ \\text{Hz}$, and the beat frequency is $256 - 252.9 = 3.1\\ \\text{Hz}$. $6.1\\ \\text{Hz}$ takes $f \\propto T$, $12\\ \\text{Hz}$ takes $f \\propto T^2$, and $1.5\\ \\text{Hz}$ halves the difference, confusing the beat frequency with the frequency of the envelope."
+  },
+  {
+   "l": "ofm-23-1",
+   "q": "A thin glass lens ($n = 1.50$) has focal length $20.0\\ \\text{cm}$ in air. It is used under water ($n = 1.33$), with an object $30.0\\ \\text{cm}$ from the lens, also under water. What image does it form?",
+   "o": [
+    "real, $60.0\\ \\text{cm}$ from the lens",
+    "real, $235\\ \\text{cm}$ from the lens",
+    "virtual, $21.7\\ \\text{cm}$ from the lens",
+    "virtual, $48.7\\ \\text{cm}$ from the lens"
+   ],
+   "a": 3,
+   "y": "By the lensmaker's equation the focal length scales with $1/(n_{\\text{rel}} - 1)$: $f_w = 20.0\\times\\dfrac{1.50 - 1}{1.50/1.33 - 1} = 78.2\\ \\text{cm}$. The object is now inside the focal length: $\\dfrac1v = \\dfrac1{78.2} - \\dfrac1{30.0}$ gives $v = -48.7\\ \\text{cm}$, a virtual image $48.7\\ \\text{cm}$ from the lens on the object's side. $60.0\\ \\text{cm}$ keeps the focal length in air, $235\\ \\text{cm}$ multiplies it by $1.33$, and $21.7\\ \\text{cm}$ adds $1/u$ instead of subtracting it."
+  },
+  {
+   "l": "ofm-24-1",
+   "q": "A wedge is formed between a glass plate of refractive index $1.50$ on top and a flat plate of index $1.70$ below, touching along one edge and separated by a wire of diameter $0.050\\ \\text{mm}$ at $10.0\\ \\text{cm}$ from that edge. The wedge is filled with oil of index $1.60$ and viewed from above in reflected light of wavelength $600\\ \\text{nm}$ at normal incidence. What is seen at the line of contact, and how far apart are the fringes?",
+   "o": [
+    "dark; fringes $0.375\\ \\text{mm}$ apart",
+    "dark; fringes $0.600\\ \\text{mm}$ apart",
+    "bright; fringes $0.600\\ \\text{mm}$ apart",
+    "bright; fringes $0.375\\ \\text{mm}$ apart"
+   ],
+   "a": 3,
+   "y": "Both reflections, glass ($1.50$) to oil ($1.60$) and oil to the lower plate ($1.70$), go into a denser medium, so both have a phase change of $\\pi$ and they cancel: where the thickness is zero the two waves are in phase and the contact line is bright. Neighbouring fringes differ in oil thickness by $\\lambda/2n$, so their spacing is $\\dfrac{\\lambda}{2n\\theta}$ with $\\theta = 0.050/100 = 5.0\\times10^{-4}$: $\\dfrac{600\\times10^{-9}}{2\\times1.60\\times5.0\\times10^{-4}} = 0.375\\ \\text{mm}$. \"Dark\" carries over the rule for an air wedge, and $0.600\\ \\text{mm}$ is the spacing for air."
+  },
+  {
+   "l": "ofm-25-2",
+   "q": "A beam of neutrons (mass $1.67\\times10^{-27}\\ \\text{kg}$) from a moderator falls on a crystal whose atomic planes are $0.200\\ \\text{nm}$ apart. First-order Bragg reflection picks out the neutrons for which the angle between the beam and the planes is $21.4^\\circ$. These neutrons move at the root-mean-square speed of neutrons in thermal equilibrium with the moderator. What is the temperature of the moderator?",
+   "o": [
+    "$298\\ \\text{K}$",
+    "$448\\ \\text{K}$",
+    "$895\\ \\text{K}$",
+    "$1190\\ \\text{K}$"
+   ],
+   "a": 0,
+   "y": "Bragg's law in first order gives $\\lambda = 2d\\sin\\theta = 2\\times0.200\\times\\sin21.4^\\circ = 0.146\\ \\text{nm}$, so $p = h/\\lambda = 4.54\\times10^{-24}\\ \\text{kg m s}^{-1}$. At the rms speed the kinetic energy is $\\dfrac{p^2}{2m} = \\tfrac32k_BT$, so $T = \\dfrac{p^2}{3mk_B} = \\dfrac{h^2}{3mk_B\\lambda^2} = 298\\ \\text{K}$, room temperature. $448\\ \\text{K}$ takes the kinetic energy as $k_BT$, $895\\ \\text{K}$ takes it as $\\tfrac12k_BT$, and $1190\\ \\text{K}$ uses $\\lambda = d\\sin\\theta$, dropping the $2$ from Bragg's law."
+  },
+  {
+   "l": "ofm-26-2",
+   "q": "A sample starts with equal numbers of nuclei of two radioactive isotopes: A, with half-life $2.0\\ \\text{h}$, and B, with half-life $6.0\\ \\text{h}$. Both decay to stable products. After how long are the activities of A and B equal?",
+   "o": [
+    "$2.38\\ \\text{h}$",
+    "$3.00\\ \\text{h}$",
+    "$4.75\\ \\text{h}$",
+    "$6.34\\ \\text{h}$"
+   ],
+   "a": 2,
+   "y": "Activity is $\\lambda N$, so with equal numbers A starts three times as active ($\\lambda_A/\\lambda_B = 3$). The activities are equal when $\\lambda_AN_0e^{-\\lambda_At} = \\lambda_BN_0e^{-\\lambda_Bt}$, i.e. $e^{(\\lambda_A - \\lambda_B)t} = 3$, with $\\lambda_A - \\lambda_B = \\ln2\\left(\\tfrac12 - \\tfrac16\\right) = 0.231\\ \\text{h}^{-1}$: $t = \\dfrac{\\ln3}{0.231} = 4.75\\ \\text{h}$. $3.00\\ \\text{h}$ uses $\\ln2$ for $\\ln3$ (it is when B has twice as many nuclei left), $2.38\\ \\text{h}$ adds the decay constants, and $6.34\\ \\text{h}$ treats the difference of the half-lives, $4\\ \\text{h}$, as a half-life."
+  }
+ ]
+}

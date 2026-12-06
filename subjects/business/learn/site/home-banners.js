@@ -27,7 +27,6 @@
     review: '#tool/review',
     mocks: '#tool/mocks',
     focus: '#tool/focus',
-    avatar: '#tool/avatar',
     achievements: '#tool/achievements',
     themes: '#tool/themes'
   };

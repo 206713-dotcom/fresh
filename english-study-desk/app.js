@@ -107,11 +107,17 @@ function progress() {
   const question = recent && timedTopics[recent.topic]?.questions[recent.question];
   const practicePanel = panel("Writing review",'<p id="next-improvement"></p>'+(question?'<p>'+link("#timed/"+recent.topic+"/"+recent.question,question.prompt)+'</p>': '<p>'+link("#timed","Try a writing question")+'</p>'));
 
+  const revisions = Object.entries(saved.paragraphRevisions || {}).flatMap(([id, records]) => {
+    const [topic, number] = id.split("/");
+    const prompt = timedTopics[topic]?.questions[number]?.prompt;
+    return prompt && records.length ? [link("#timed/" + id, prompt) + " · " + records.length + " saved"] : [];
+  });
+  const revisionPanel = revisions.length ? panel("Paragraph revisions",list(revisions)) : "";
   const count = saved.lessons.length;
   const recallScores = Object.entries(recallTopics).filter(([id])=>saved.scores["recall/"+id]!==undefined);
   const recallPanel = recallScores.length ? panel("Text and poetry recall scores",list(recallScores.map(([id,topic])=>
     link("#mcq/"+id,topic.title)+" · "+saved.scores["recall/"+id]+" / "+topic.questions.length))) : "";
-  return practicePanel+recallPanel+panel("Lesson progress",'<p>'+count+' of '+lessons.length+' lessons completed.</p><progress aria-label="Completed lessons" max="'+lessons.length+'" value="'+count+'"></progress>'+ (count?list(saved.lessons.map(id=>lesson(id)).filter(Boolean).map(l=>link("#lesson/"+l[1],l[2]))):'<p><a href="#lessons">Choose a lesson to get started</a>.</p>'))+
+  return practicePanel+revisionPanel+recallPanel+panel("Lesson progress",'<p>'+count+' of '+lessons.length+' lessons completed.</p><progress aria-label="Completed lessons" max="'+lessons.length+'" value="'+count+'"></progress>'+ (count?list(saved.lessons.map(id=>lesson(id)).filter(Boolean).map(l=>link("#lesson/"+l[1],l[2]))):'<p><a href="#lessons">Choose a lesson to get started</a>.</p>'))+
     panel("Best quiz scores",list(categories.map(c=>link("#practice/"+c.id,c.title)+" · "+(saved.scores[c.id]===undefined?"Awaiting first attempt":saved.scores[c.id]+" / "+quizzes[c.id].length)))+'<p>'+(storageFailed?"Browser storage is unavailable. Progress will last for this session.":"Progress and study activity are stored in this browser.")+'</p><p>Lessons opened: '+(saved.activity.lessonViews||0)+' · Quizzes submitted: '+(saved.activity.quizSubmissions||0)+'</p>');
 }
 
@@ -174,7 +180,7 @@ function updateExamYear(event) {
   saved.examYear = Number(event.target.value);
   persist();
   render();
-  $(/^#(?:syllabus|anthology)/.test(location.hash) ? "#page .exam-year" : "#home-exam-year .exam-year").focus();
+  $(/^#(?:syllabus|anthology|texts)/.test(location.hash) ? "#page .exam-year" : "#home-exam-year .exam-year").focus();
 }
 
 function render() {
@@ -217,8 +223,11 @@ function render() {
   if (route==="timed") wireTimed(detail === undefined ? sub : sub+"/"+detail);
   if (route==="anthology") wireAnthology();
   if (route==="reference") wireWritingReference();
-  if (guide) wireSetTextPlayer(sub);
-  if (route==="syllabus" || route==="anthology") $("#page .exam-year").onchange = updateExamYear;
+  if (guide) {
+    wireSetTextPlayer(sub);
+    wireSetTextCoverage(sub);
+  }
+  if (route==="syllabus" || route==="anthology" || route==="texts") $("#page .exam-year").onchange = updateExamYear;
   if (route==="progress") $("#next-improvement").textContent = saved.improvement || "Save an improvement after reviewing a response.";
 }
 function wireQuiz(category,questions = quizzes[category]) {

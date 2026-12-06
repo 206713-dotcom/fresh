@@ -14,14 +14,14 @@
 .photo-answer-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .photo-answer-pages {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  grid-template-columns: 1fr;
   gap: 1rem;
   padding-inline-start: 1.5rem;
 }
 .photo-answer-pages:empty { display: none; }
 .photo-answer-pages img { display: block; width: 100%; max-height: 22rem; object-fit: contain; margin-bottom: .4rem; }
 .photo-answer-content textarea { width: 100%; box-sizing: border-box; }
-.photo-answer-content [data-scan-flags] { max-height: 10rem; overflow: auto; overflow-wrap: anywhere; }
+.photo-answer-content [data-scan-flags] { max-height: 38dvh; overflow: auto; overflow-wrap: anywhere; }
 .photo-answer-dialog [hidden], [data-wq-instant][hidden] { display: none; }
 
 .photo-answer-camera { margin-top: .75rem; }

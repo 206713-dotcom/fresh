@@ -1,11 +1,13 @@
 import { groupedQuestions, setupClearWriting, setupNewQuestion } from './question-controls.mjs?v=question-bank';
 import { countWords, papers, rubricVersion, tasks } from './practice.mjs?v=section-bank';
-import { setupLearningTools, setupNotebook, setupReadingLab, updateMetrics } from './learning.mjs?v=integrated-tools';
+import { setupLearningTools, setupNotebook, setupReadingLab, updateMetrics } from './learning.mjs?v=notebook-followup';
 import { read, write as writeStorage } from './storage.mjs';
-import { setupWorkshop } from './workshop.mjs?v=question-bank';
+import { setupWorkshop } from './workshop.mjs?v=notebook-followup';
 import { setupTechniqueQuiz } from './technique-quiz.mjs?v=expanded';
 import { wireSectionQuiz } from './section-quiz.mjs?v=integrated';
 import { readAttempt, timeRemaining } from './exam.mjs';
+import { mountSelfMark } from './self-mark.mjs';
+import { mountPaperMocks } from './paper-mocks.mjs';
 
 const get = id => document.getElementById(id);
 const select = get('task');
@@ -20,6 +22,14 @@ let remaining;
 let deadline;
 let interval;
 let attempt;
+let notebook;
+
+const photoPanel = get('desk-photo-import');
+const photoButton = get('desk-photo');
+photoPanel.innerHTML = AnswerPhotoImport.markup('desk-ocr');
+const resetPhoto = AnswerPhotoImport.wire(photoPanel, photoButton, editor, () => attempt ?? task);
+photoButton.hidden = false;
+window.addEventListener('hashchange', resetPhoto);
 
 function write(key, value, messageTarget = storage) {
   writeStorage(key, value, messageTarget);
@@ -30,6 +40,8 @@ groupedQuestions(select, tasks, exercise => [
   exercise.id,
   exercise.group ? exercise.title : exercise.number + ' · ' + exercise.title,
 ]);
+
+const showSelfMark = mountSelfMark(get('self-mark-checks'), editor, read, write);
 
 function updateWords() {
   const count = countWords(editor.value);
@@ -307,6 +319,7 @@ function requestAI(mode) {
         appendText(item,'strong',name+' · '+mark+'/'+max);
         appendText(item,'p',comment);
         if (evidence) appendText(item,'blockquote',evidence);
+        notebook.addFeedbackAction(item, task, { name, evidence, comment, nextStep });
         destination.append(item);
       }
       appendText(destination,'p','Next step · '+nextStep);
@@ -335,7 +348,9 @@ function showAttempt() {
   select.disabled = Boolean(attempt);
   get('desk-new-question').disabled = select.disabled;
   editor.readOnly = Boolean(attempt && !active);
+  resetPhoto();
   get('desk-clear').disabled = editor.readOnly;
+  showSelfMark(task, attempt);
   editor.spellcheck = !attempt;
   editor.setAttribute('autocorrect', attempt ? 'off' : 'on');
   get('exam-start').hidden = Boolean(attempt);
@@ -348,7 +363,7 @@ function showAttempt() {
     ? 'Timed attempt in progress. Submit it to unlock examples and feedback.'
     : attempt
       ? 'Attempt submitted. Review your response or return to your saved practice draft.'
-      : 'Exam-style attempts start with a blank answer and a running timer. Your practice draft is kept.';
+      : 'Timed question attempts start with a blank answer. Your practice draft is kept.';
   if (active) {
     deadline = attempt.endsAt;
     interval = setInterval(updateClock, 250);
@@ -370,6 +385,7 @@ function submitAttempt() {
 }
 
 get('exam-start').addEventListener('click', () => {
+  if (document.documentElement.hasAttribute('data-paper-active')) return;
   write('last-practice', task.id, null);
   attempt = { task:task.id, answer:'', endsAt:Date.now() + task.timing * 60_000, submittedAt:null };
   get('analysis').open = false;
@@ -421,7 +437,8 @@ setupWorkshop(read, write);
 setupTechniqueQuiz({read,write});
 wireSectionQuiz(get('mcq-bank'),'language',query.get('section'),'mcq-');
 setupReadingLab(read, write);
-setupNotebook(read, write, () => task.id);
+notebook = setupNotebook(read, write, () => task.id);
+mountPaperMocks(get('paper-mock-app'), read, write, examActive);
 
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href]');

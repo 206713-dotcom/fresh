@@ -8,8 +8,7 @@ Pipelines: Paddle (PP-OCRv5 det + en rec) vs Paddle boxes + TrOCR.
 This is a test tool, not a feature. It measures the correction burden of two
 handwriting OCR pipelines on the same photo: how many words a human has to fix,
 how long each pipeline takes, and which output is easier to use. A run means 5-10
-real handwritten Business answers, photographed with a phone. It does not grade
-accuracy against a ground truth and does not upload anything.
+real handwritten Business answers, photographed with a phone. Paste an exact line-by-line reference into the benchmark to score both raw readings. The reference stays in the current page and is not uploaded.
 
 ## 2. Before you start
 
@@ -130,7 +129,7 @@ page persists it. If models re-download, IndexedDB caching is broken.
 
 ## 10. Known limits
 
-- No server and no accuracy ground truth - this compares correction effort only.
+- Reference lines count as missed or unreadable when no in-order OCR line matches within 40% character edits. Number and symbol matches are exact and in order.
 - Single-thread wasm: the host sends no COOP/COEP headers.
 - TrOCR reports no confidence score; Paddle scores are not comparable to it.
 - Nothing is uploaded anywhere; all inference is local.

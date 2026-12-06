@@ -112,9 +112,9 @@ function referenceVideoCard([slug,title,description,transcript]) {
     <h3 id="video-${slug}">${title}</h3>
     <p>${description}</p>
     <video controls playsinline preload="none" poster="${base}.webp" aria-labelledby="video-${slug}" width="960" height="540">
-      <source src="${base}.mp4" type="video/mp4">
+      <source src="${base}.mp4?v=narration-1" type="video/mp4">
       <track kind="captions" label="English" srclang="en" src="${base}.vtt">
-      <a href="${base}.mp4">Download the video</a>
+      <a href="${base}.mp4?v=narration-1">Download the video</a>
     </video>
     <details><summary>Read transcript</summary>
       ${transcript.map(paragraph=>`<p>${paragraph}</p>`).join("")}

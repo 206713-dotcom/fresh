@@ -1,4 +1,4 @@
-const setTextWorkerURL = new URL("set-text-narration.js?v=shots-1", document.currentScript.src);
+const setTextMedia = "https://raw.githubusercontent.com/206713-dotcom/fresh/741a8d0e3ff6d796750a4bb3a169b324398ff5ed/.literature-narration/recordings/";
 let stopSetTextPlayer = () => {};
 
 function setTextLabel(guide, entry) {
@@ -94,45 +94,46 @@ function wireSetTextPlayer(id) {
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
   const drama = guide.unit === "Scene";
-  const cached = new Map();
-  const queued = new Map();
-  const timings = new Map();
-  const chapters = guide.entries.map((entry) =>
-    setTextStoryboards[id][entry[0]].map((art, shotIndex) => {
-      const text = art[3].split(/(?<=[.!?])\s+/);
-      const key = entry[0] + "/" + shotIndex;
-      let duration = 0;
-      const starts = text.map((sentence) => {
-        const start = duration;
-        duration += sentence.split(/\s+/).length / 2.45 + .35;
-        return start;
-      });
-      return { key, art, silent: { text, starts, duration } };
-    }));
-  const shotsByKey = new Map(chapters.flat().map((shot) => [shot.key, shot]));
-  let worker, context, node, currentTrack, captionIndex, frameId;
-  let chapter = 0, shotIndex = 0, offset = 0, started = 0, attempt = 0;
-  let playing = false, waiting = false, finished = false, closed = false, resumeAfterSeek = false;
-  let lastPaint = -Infinity;
+  const audio = new Audio();
+  audio.preload = "auto";
+  const warmed = new Map();
+  const chapters = guide.entries.map((entry) => {
+    const shots = setTextStoryboards[id][entry[0]];
+    const recording = setTextRecordings[id][entry[0]];
+    const starts = [];
+    const cues = [];
+    let duration = 0;
+    recording.points.forEach((part, i) => {
+      starts.push(duration);
+      const sentences = shots[i][3].split(/(?<=[.!?])\s+/);
+      part.starts.forEach((offset, j) => cues.push({ start: duration + offset, text: sentences[j] }));
+      duration += part.duration;
+    });
+    return { shots, parts: recording.points, cues, starts, duration, url: setTextMedia + recording.key + ".mp3" };
+  });
 
-  const shots = () => chapters[chapter];
-  const shot = () => shots()[shotIndex];
-  const clock = () => currentTrack?.buffer ? context.currentTime : performance.now() / 1000;
-  const elapsed = () => Math.min(currentTrack.duration, offset + Math.max(0, clock() - started));
-  const durationOf = (item) => mute.checked ? item.silent.duration : timings.get(item.key) ?? item.silent.duration;
+  let chapter = 0, position = 0, anchor = 0, ticket = 0, frameId, prefetch;
+  let narrated = false, playing = false, starting = false, closed = false, finished = false, resumeSeek = false, failed = false;
+  let activeShot = -1, activeCue = -1, lastPaint = -Infinity;
+  const lesson = () => chapters[chapter];
+  const now = () => performance.now() / 1000;
+  const latestIndex = (items, value, start) => {
+    const next = items.findIndex((item) => start(item) > value);
+    return next < 0 ? items.length - 1 : Math.max(0, next - 1);
+  };
+
+  function elapsed() {
+    if (!playing) return position;
+    const value = narrated ? audio.currentTime : now() - anchor;
+    return Math.min(lesson().duration, value);
+  }
 
   function stop() {
-    attempt += 1;
-    if (playing) offset = elapsed();
-    playing = false;
-    waiting = false;
+    position = elapsed();
+    ticket++;
+    playing = starting = false;
     cancelAnimationFrame(frameId);
-    if (node) {
-      node.onended = null;
-      node.stop();
-      node.disconnect();
-      node = null;
-    }
+    audio.pause();
   }
 
   function timestamp(seconds) {
@@ -140,248 +141,234 @@ function wireSetTextPlayer(id) {
     return `${Math.floor(value / 60)}:${String(value % 60).padStart(2, "0")}`;
   }
 
-  function paint(value) {
-    if (reducedMotion.matches) {
-      setTextArt.paint(canvas, shot().art, drama, 0, .55);
-      return;
-    }
-    const { art, silent } = shot();
-    const track = currentTrack || silent;
-    const duration = track.duration;
-    const cue = art[4];
-    // Anchor important gestures to the sentence that describes them.
-    const pivot = cue === undefined ? duration / 2 :
-      (track.starts[cue] + (track.starts[cue + 1] ?? duration)) / 2;
-    const progress = value <= pivot ? .5 * value / pivot :
-      .5 + .5 * (value - pivot) / (duration - pivot);
-    setTextArt.paint(canvas, art, drama, value, Math.min(1, progress));
+  function updateButton() {
+    playButton.textContent = playing ? "Pause" : starting ? "Cancel loading" : finished ? "Play again" : position ? "Resume" : "Play video";
   }
 
-  function renderPosition(value) {
-    const durations = shots().map(durationOf);
-    const total = durations.reduce((sum, length) => sum + length, 0);
-    const position = Math.min(value, durations[shotIndex]) +
-      durations.slice(0, shotIndex).reduce((sum, length) => sum + length, 0);
-    const display = timestamp(position) + " / " + timestamp(total);
-    range.value = Math.round(position / total * 1000);
+  function draw(value) {
+    const { shots, parts, starts } = lesson();
+    const art = shots[activeShot];
+    const current = parts[activeShot];
+    const offset = Math.max(0, value - starts[activeShot]);
+    const cue = art[4];
+    const pivot = cue === undefined ? current.duration / 2 :
+      (current.starts[cue] + (current.starts[cue + 1] ?? current.duration)) / 2;
+    const progress = offset <= pivot ? .5 * offset / pivot :
+      .5 + .5 * (offset - pivot) / (current.duration - pivot);
+    setTextArt.paint(canvas, art, drama, reducedMotion.matches ? 0 : offset,
+      reducedMotion.matches ? .55 : Math.min(1, progress));
+  }
+
+  function renderPosition(value, repaint = false) {
+    const { starts, cues, duration, shots } = lesson();
+    const shot = latestIndex(starts, value, (start) => start);
+    const cue = latestIndex(cues, value, (item) => item.start);
+    if (shot !== activeShot) {
+      activeShot = shot;
+      focus.textContent = shots[shot][2];
+      [...shotList.children].forEach((button, i) => {
+        if (i === shot) button.setAttribute("aria-current", "step");
+        else button.removeAttribute("aria-current");
+      });
+      repaint = true;
+    }
+    if (cue !== activeCue) {
+      activeCue = cue;
+      captions.textContent = cues[cue].text;
+    }
+    range.value = Math.round(value / duration * 1000);
+    const display = timestamp(value) + " / " + timestamp(duration);
     if (time.textContent !== display) {
-      range.setAttribute("aria-valuetext", timestamp(position));
+      range.setAttribute("aria-valuetext", timestamp(value));
       time.textContent = display;
     }
-    const track = currentTrack || shot().silent;
-    const nextCaption = track.starts.findIndex((start) => start > value);
-    const currentCaption = nextCaption < 0 ? track.starts.length - 1 : Math.max(0, nextCaption - 1);
-    if (captionIndex !== currentCaption) {
-      captionIndex = currentCaption;
-      captions.textContent = track.text[currentCaption];
+    if (repaint || (!reducedMotion.matches && now() - lastPaint >= .032)) {
+      draw(value);
+      lastPaint = now();
     }
   }
 
-  function renderScene(chapterChanged) {
+  function renderChapter() {
     const entry = guide.entries[chapter];
     number.textContent = setTextLabel(guide, entry);
     title.textContent = entry[1];
-    focus.textContent = shot().art[2];
-    if (chapterChanged) {
-      jump.value = String(chapter);
-      back.disabled = chapter === 0;
-      next.disabled = chapter === chapters.length - 1;
-      shotList.replaceChildren(...shots().map(({ art }, i) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = art[2];
-        button.onclick = () => select(chapter, i, playing || waiting);
-        return button;
-      }));
+    jump.value = String(chapter);
+    back.disabled = chapter === 0;
+    next.disabled = chapter === chapters.length - 1;
+    shotList.replaceChildren(...lesson().shots.map((shot, i) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = shot[2];
+      button.onclick = () => seek(lesson().starts[i], playing || starting);
+      return button;
+    }));
+    activeShot = activeCue = -1;
+    renderPosition(position, true);
+  }
+
+  function loadChapter() {
+    if (prefetch?.chapter !== chapter + 1) {
+      prefetch?.controller.abort();
+      prefetch = null;
     }
-    [...shotList.children].forEach((button, i) => {
-      if (shotIndex === i) button.setAttribute("aria-current", "step");
-      else button.removeAttribute("aria-current");
+    failed = false;
+    audio.src = warmed.get(chapter) || lesson().url;
+    audio.load();
+    // A loaded blob remains valid for the selected audio element until it is replaced.
+    for (const [index, url] of warmed) {
+      if (index >= chapter && index <= chapter + 1) continue;
+      URL.revokeObjectURL(url);
+      warmed.delete(index);
+    }
+  }
+
+  function warmNext() {
+    const index = chapter + 1;
+    if (!chapters[index] || warmed.has(index) || prefetch?.chapter === index) return;
+    const controller = new AbortController();
+    prefetch = { chapter: index, controller };
+    fetch(chapters[index].url, { signal: controller.signal }).then((response) => {
+      if (!response.ok) throw new Error("Narration prefetch failed");
+      return response.blob();
+    }).then((blob) => {
+      if (!closed && !controller.signal.aborted) warmed.set(index, URL.createObjectURL(blob));
+    }).catch(() => {}).finally(() => {
+      if (prefetch?.controller === controller) prefetch = null;
     });
-    captionIndex = undefined;
-    paint(offset);
-    renderPosition(offset);
-  }
-
-  function updateButton() {
-    playButton.textContent = playing ? "Pause" : waiting ? "Cancel loading" : finished ? "Play again" : offset ? "Resume" : "Play video";
-  }
-
-  function resetWorker(message) {
-    worker?.terminate();
-    worker = null;
-    for (const request of queued.values()) {
-      clearTimeout(request.timeout);
-      request.reject(new Error(message));
-    }
-    queued.clear();
-  }
-
-  function getAudioWorker() {
-    if (worker) return worker;
-    worker = new Worker(setTextWorkerURL, { type: "module" });
-    worker.onmessage = ({ data }) => {
-      const request = queued.get(data.index);
-      if (!request) return;
-      if (data.progress) {
-        if (waiting && shot().key === data.index) status.textContent = data.progress;
-        return;
-      }
-      queued.delete(data.index);
-      clearTimeout(request.timeout);
-      try {
-        if (data.error) throw new Error(data.error);
-        const buffer = context.createBuffer(1, data.audio.length, data.sampleRate);
-        buffer.copyToChannel(data.audio, 0);
-        const track = { buffer, text: shotsByKey.get(data.index).silent.text, starts: data.starts, duration: buffer.duration };
-        timings.set(data.index, track.duration);
-        cached.set(data.index, track);
-        if (cached.size > 8) cached.delete(cached.keys().next().value);
-        request.resolve(track);
-      } catch (error) {
-        request.reject(error);
-      }
-    };
-    worker.onerror = () => resetWorker("Narration worker could not start.");
-    return worker;
-  }
-
-  function prepare(item) {
-    if (cached.has(item.key)) return Promise.resolve(cached.get(item.key));
-    if (queued.has(item.key)) return queued.get(item.key).promise;
-    const reader = getAudioWorker();
-    const request = {};
-    request.promise = new Promise((resolve, reject) => Object.assign(request, { resolve, reject }));
-    request.timeout = setTimeout(() => resetWorker("Narration timed out."), 90000);
-    queued.set(item.key, request);
-    reader.postMessage({ index: item.key, text: item.silent.text });
-    return request.promise;
   }
 
   function advance() {
-    if (shotIndex + 1 < shots().length) select(chapter, shotIndex + 1, true);
-    else if (chapter + 1 < chapters.length) select(chapter + 1, 0, true);
+    if (chapter + 1 < chapters.length) select(chapter + 1, true);
     else {
       stop();
+      position = lesson().duration;
       finished = true;
+      renderPosition(position, true);
       updateButton();
-      renderPosition(currentTrack.duration);
     }
   }
 
-  function animate(now = performance.now()) {
+  function animate() {
     if (!playing) return;
     const value = elapsed();
     renderPosition(value);
-    if (!reducedMotion.matches && now - lastPaint >= 32) {
-      paint(value);
-      lastPaint = now;
-    }
-    if (value >= currentTrack.duration) advance();
+    if (mute.checked && value >= lesson().duration) advance();
     else frameId = requestAnimationFrame(animate);
   }
 
+  function startClock(withNarration) {
+    narrated = withNarration;
+    starting = false;
+    playing = true;
+    anchor = now() - position;
+    status.textContent = "";
+    updateButton();
+    animate();
+  }
+
+  function failPlayback() {
+    stop();
+    failed = true;
+    status.textContent = "Couldn’t load the narration. Try Play again.";
+    updateButton();
+  }
+
   async function play() {
-    if (waiting || playing) {
+    if (playing || starting) {
       stop();
       status.textContent = "";
       updateButton();
       return;
     }
-    if (finished) select(0, 0, false);
-    const ticket = ++attempt;
+    if (finished) select(0);
+    if (position >= lesson().duration) position = 0;
+    if (mute.checked) {
+      startClock(false);
+      return;
+    }
+    const id = ++ticket;
+    if (failed) loadChapter();
+    starting = true;
+    updateButton();
     try {
-      if (!mute.checked) {
-        const Audio = window.AudioContext || window.webkitAudioContext;
-        context ||= new Audio();
-        await context.resume();
-      }
-      if (closed || ticket !== attempt) return;
-      waiting = true;
-      status.textContent = mute.checked ? "" : "Preparing narration for this shot…";
-      updateButton();
-      const track = mute.checked ? shot().silent : await prepare(shot());
-      if (closed || ticket !== attempt) return;
-
-      waiting = false;
-      currentTrack = track;
-      if (offset >= track.duration) offset = 0;
-      status.textContent = "";
-      captionIndex = undefined;
-      started = clock();
-      if (track.buffer) {
-        node = context.createBufferSource();
-        node.buffer = track.buffer;
-        node.connect(context.destination);
-        node.onended = () => { if (ticket === attempt && playing) advance(); };
-        node.start(started, offset);
-        const upcoming = shots()[shotIndex + 1] || chapters[chapter + 1]?.[0];
-        if (upcoming) void prepare(upcoming).catch(() => {});
-      }
-      playing = true;
-      lastPaint = -Infinity;
-      updateButton();
-      animate();
+      if (Math.abs(audio.currentTime - position) > .01) audio.currentTime = position;
+      await audio.play();
+      if (closed || id !== ticket) return;
+      startClock(true);
+      warmNext();
     } catch {
-      if (closed || ticket !== attempt) return;
-      stop();
-      status.textContent = "Narration is unavailable. Retry Play video or select Play without audio.";
-      updateButton();
+      if (!closed && id === ticket) failPlayback();
     }
   }
 
-  function select(nextChapter, nextShot, continuePlaying, position = 0) {
+  audio.onwaiting = () => {
+    if (starting || (playing && !mute.checked)) status.textContent = "Loading narration…";
+  };
+  audio.onplaying = () => {
+    if (!mute.checked) status.textContent = "";
+  };
+  audio.onended = () => { if (playing && !mute.checked) advance(); };
+  audio.onerror = () => { if (!mute.checked && (starting || playing)) failPlayback(); };
+
+  function select(index, playAfter = false) {
     stop();
-    const chapterChanged = chapter !== nextChapter;
-    chapter = nextChapter;
-    shotIndex = nextShot;
-    offset = position;
+    chapter = index;
+    position = 0;
     finished = false;
-    currentTrack = mute.checked ? shot().silent : cached.get(shot().key);
     status.textContent = "";
-    renderScene(chapterChanged);
+    loadChapter();
+    renderChapter();
     updateButton();
-    if (continuePlaying) void play();
+    if (playAfter) void play();
+  }
+
+  function seek(value, playAfter) {
+    stop();
+    position = value;
+    finished = false;
+    status.textContent = "";
+    renderPosition(value, true);
+    updateButton();
+    if (playAfter) void play();
   }
 
   playButton.onclick = play;
-  back.onclick = () => select(chapter - 1, 0, playing || waiting);
-  next.onclick = () => select(chapter + 1, 0, playing || waiting);
-  find("[data-replay]").onclick = () => select(chapter, 0, true);
-  jump.onchange = () => select(Number(jump.value), 0, playing || waiting);
+  back.onclick = () => select(chapter - 1, playing || starting);
+  next.onclick = () => select(chapter + 1, playing || starting);
+  find("[data-replay]").onclick = () => seek(0, true);
+  jump.onchange = () => select(Number(jump.value), playing || starting);
   showCaptions.onchange = () => { captions.hidden = !showCaptions.checked; };
   mute.onchange = () => {
-    const oldTrack = currentTrack || shot().silent;
-    const fraction = (playing ? elapsed() : offset) / oldTrack.duration;
-    select(chapter, shotIndex, playing || waiting, fraction * durationOf(shot()));
+    const restart = playing || starting;
+    stop();
+    if (restart) void play();
   };
   range.oninput = () => {
-    const lengths = shots().map(durationOf);
-    let position = Number(range.value) / 1000 * lengths.reduce((a,b) => a + b, 0);
-    let slot = 0;
-    while (slot + 1 < lengths.length && position >= lengths[slot]) position -= lengths[slot++];
-    resumeAfterSeek ||= playing || waiting;
-    select(chapter, slot, false, position);
+    resumeSeek ||= playing || starting;
+    seek(Number(range.value) / 1000 * lesson().duration, false);
   };
   range.onchange = () => {
-    if (resumeAfterSeek) void play();
-    resumeAfterSeek = false;
+    if (resumeSeek) void play();
+    resumeSeek = false;
   };
   view.onclick = play;
   document.querySelectorAll("[data-watch]").forEach((button) => {
     button.onclick = () => {
       root.scrollIntoView({ block: "start" });
       playButton.focus({ preventScroll: true });
-      select(Number(button.dataset.watch), 0, true);
+      select(Number(button.dataset.watch), true);
     };
   });
 
-  renderScene(true);
+  select(0);
   stopSetTextPlayer = () => {
     closed = true;
     stop();
-    resetWorker("Video closed.");
-    if (context) void context.close();
+    prefetch?.controller.abort();
+    audio.removeAttribute("src");
+    audio.load();
+    for (const url of warmed.values()) URL.revokeObjectURL(url);
+    warmed.clear();
     stopSetTextPlayer = () => {};
   };
 }

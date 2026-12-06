@@ -59,60 +59,92 @@
 
   /* ---------- OFM mock: 25 multiple-choice questions in 60 minutes, marked at the end ----------
      Routes: #mock · #mock/<course> · #mock/<course>/<part>. The questions are the C: questions of one part (one STPM semester),
-     drawn at random each time. Nothing is marked until the end (or until time runs out); then every question is reviewed. */
+     drawn at random each time; #mock/<course>/m<n> is one of the fixed, hard full-syllabus papers in data/mocks/. Nothing is
+     marked until the end (or until time runs out); then every question is reviewed. */
   const MOCK_N = 25, MOCK_MIN = 60;
   let mockTimer = 0; window.addEventListener('hashchange', () => { clearInterval(mockTimer); mockTimer = 0; });
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  // the fixed, hard papers (data/mocks/): the same paper on every device, the whole syllabus, with the data booklet beside it
+  let mocksP = null;
+  const mocks = () => (mocksP = mocksP || fetch('data/mocks/index.json?v=1').then(r => r.ok ? r.json() : { papers: [] }).catch(() => ({ papers: [] })));
+  const DATA = [['g', '9.81\\ \\text{m s}^{-2}'], ['G', '6.67\\times10^{-11}\\ \\text{N m}^2\\,\\text{kg}^{-2}'], ['k = \\tfrac{1}{4\\pi\\varepsilon_0}', '8.99\\times10^{9}\\ \\text{N m}^2\\,\\text{C}^{-2}'], ['\\varepsilon_0', '8.85\\times10^{-12}\\ \\text{F m}^{-1}'], ['\\mu_0', '4\\pi\\times10^{-7}\\ \\text{H m}^{-1}'], ['e', '1.60\\times10^{-19}\\ \\text{C}'], ['m_e', '9.11\\times10^{-31}\\ \\text{kg}'], ['m_p', '1.67\\times10^{-27}\\ \\text{kg}'], ['u', '1.66\\times10^{-27}\\ \\text{kg} = 931.5\\ \\text{MeV}/c^2'], ['h', '6.63\\times10^{-34}\\ \\text{J s}'], ['c', '3.00\\times10^{8}\\ \\text{m s}^{-1}'], ['N_A', '6.02\\times10^{23}\\ \\text{mol}^{-1}'], ['k_B', '1.38\\times10^{-23}\\ \\text{J K}^{-1}'], ['R', '8.31\\ \\text{J K}^{-1}\\,\\text{mol}^{-1}'], ['\\sigma', '5.67\\times10^{-8}\\ \\text{W m}^{-2}\\,\\text{K}^{-4}']];
   function mock(view, h) {
     const [, cid, pid] = h.split('/'), courses = G().IDX.stages.filter(S => S.mock), S = courses.find(x => x.id === cid) || (courses.length === 1 ? courses[0] : null);
     document.title = 'OFM mock · Fresh Beyond'; clearInterval(mockTimer);
     const best = store.get('bx.mock', {});
     if (!S) { view.innerHTML = `<div class="page ps">${G().crumbs([['', 'Mock papers']])}<header class="page-head"><h1>Mock papers</h1><p>${courses.length ? 'Choose a course.' : 'No course has mock papers yet.'}</p></header><div class="ps-topics">${courses.map(c => `<a class="panel ps-topic" href="#mock/${c.id}"><b>${esc(c.label)}</b></a>`).join('')}</div></div>`; return; }
+    if (/^m\d+$/.test(pid || '')) return fixed(view, S, pid, h);
     const P = S.parts.find(p => p.id === pid);
     if (!P) {
-      view.innerHTML = `<div class="page ps">${G().crumbs([['#' + S.hash, S.label], ['', 'OFM mock']])}<header class="page-head"><p class="kicker">${esc(S.label)}</p><h1>OFM mock</h1><p>OFM rounds 1 and 2 are papers of ${MOCK_N} multiple-choice questions in ${MOCK_MIN} minutes. Choose a part: the questions are drawn at random from its lectures, and nothing is marked until you finish.</p></header>
+      view.innerHTML = `<div class="page ps">${G().crumbs([['#' + S.hash, S.label], ['', 'OFM mock']])}<header class="page-head"><p class="kicker">${esc(S.label)}</p><h1>OFM mock</h1><p>OFM rounds 1 and 2 are papers of ${MOCK_N} multiple-choice questions in ${MOCK_MIN} minutes on the STPM syllabus.</p></header>
+        <section id="mockPapers"></section>
+        <h2 class="ps-h">Quick mock from one semester</h2><p class="fine">The questions are drawn at random from one part's lectures each time, and nothing is marked until you finish.</p>
         ${S.parts.length ? `<div class="ps-sets">${S.parts.map((p, k) => { const b = best[S.id + '/' + p.id]; return `<a class="panel ps-set" href="#mock/${S.id}/${p.id}"><b>${esc((S.partTitles || {})[p.id] || 'Part ' + (k + 1))}</b><span>${MOCK_N} questions · ${MOCK_MIN} minutes</span>${b ? `<em>Best: ${b.got}/${b.n}</em>` : ''}</a>`; }).join('')}</div>` : '<div class="panel empty"><h2>Being written</h2><p>The mock papers appear when the lectures are ready.</p></div>'}</div>`;
+      mocks().then(ix => {
+        const host = view.querySelector('#mockPapers'), list = (ix.papers || []).filter(x => (ix.course || 'ofm') === S.id); if (!host || !list.length) return;
+        host.innerHTML = `<h2 class="ps-h">Full mock papers</h2><p class="fine">${list.length} fixed papers at the hard end of round 2, each across the whole syllabus (Semesters 1 to 3), the same paper on every device. Every question has a worked explanation once you finish.</p>
+          <div class="ps-sets">${list.map(x => { const b = best[S.id + '/' + x.id]; return `<a class="panel ps-set" href="#mock/${S.id}/${x.id}"><b>${esc(x.title)}</b><span>${MOCK_N} questions · ${MOCK_MIN} minutes${x.sub ? ' · ' + esc(x.sub) : ''}</span>${b ? `<em>Best: ${b.got}/${b.n}</em>` : ''}</a>`; }).join('')}</div>`;
+      });
       return;
     }
     view.innerHTML = `<div class="page ps"><p class="fine">Setting the paper…</p></div>`;
     const Ls = S.all.filter(L => L.part === P.id);
     G().lectData(Ls).then(() => {
       if (location.hash !== '#mock/' + S.id + '/' + P.id) return;
-      const pool = Ls.flatMap(L => { const r = G().REC[L.id]; return r ? r.c.map((q, i) => ({ L, q, i })) : []; }), paper = shuffle(pool).slice(0, MOCK_N), title = (S.partTitles || {})[P.id] || 'Mock';
+      const pool = Ls.flatMap(L => { const r = G().REC[L.id]; return r ? r.c.map((q, i) => ({ L, q, i })) : []; }), paper = shuffle(pool).slice(0, MOCK_N);
       if (!paper.length) { view.innerHTML = `<div class="page ps"><div class="panel empty"><h2>No questions yet</h2><p>This part's lectures are still being written.</p><a class="btn" href="#mock/${S.id}">Back</a></div></div>`; return; }
-      const picks = new Array(paper.length).fill(-1), end = Date.now() + MOCK_MIN * 60000;
-      view.innerHTML = `<div class="page ps mock">${G().crumbs([['#' + S.hash, S.label], ['#mock/' + S.id, 'OFM mock'], ['', title]])}
-        <header class="page-head"><p class="kicker">OFM mock · ${esc(title)}</p><h1>${paper.length} questions, ${MOCK_MIN} minutes</h1><p>Choose one answer for each question; you can change your mind until you finish. Nothing is marked until the end.</p></header>
-        <div class="mock-bar panel" role="status"><span class="mock-time" id="mockTime">${clock(MOCK_MIN * 60)}</span><span id="mockDone">0 of ${paper.length} answered</span><nav class="mock-nav" aria-label="Questions">${paper.map((x, k) => `<a href="#mock/${S.id}/${P.id}" data-mq="${k}">${k + 1}</a>`).join('')}</nav><button type="button" class="btn small" data-mock="finish">Finish and mark</button></div>
-        <div class="sheet ps-sheet"><div class="quiz">${paper.map((x, k) => `<div class="q mock-q" id="mq-${k}" data-mi="${k}"><div class="q-top"><p>${G().inline(x.q.q)}</p><span class="q-meta"><i>1 mark</i></span></div><div class="opts">${x.q.o.map((o, j) => `<button type="button" data-mo="${j}" aria-pressed="false"><i>${'ABCDE'[j]}</i><span>${G().inline(o)}</span></button>`).join('')}</div><div class="fb" hidden></div></div>`).join('')}</div></div>
-        <div class="ps-end" id="mockEnd"></div></div>`;
-      const page = view.querySelector('.mock'), left = () => Math.max(0, Math.round((end - Date.now()) / 1000));
-      const tickT = () => { const t = left(), el = document.getElementById('mockTime'); if (!el) { clearInterval(mockTimer); return; } el.textContent = clock(t); el.classList.toggle('is-low', t < 300); if (!t) finish(true); };
-      mockTimer = setInterval(tickT, 1000);
-      let finished = false;
-      function finish(timeUp) {
-        if (finished) return; finished = true; clearInterval(mockTimer);
-        let got = 0;
-        paper.forEach((x, k) => {
-          const el = document.getElementById('mq-' + k), ok = picks[k] === x.q.a; if (ok) got++; el.dataset.res = ok ? '1' : '0';
-          el.querySelectorAll('.opts button').forEach((b, j) => { b.disabled = true; b.setAttribute('aria-pressed', 'false'); if (j === x.q.a) b.classList.add('is-right'); else if (j === picks[k]) b.classList.add('is-wrong'); });
-          const fb = el.querySelector('.fb'); fb.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'no');
-          fb.innerHTML = `<b>${ok ? 'Correct.' : picks[k] < 0 ? 'Not answered.' : 'Not quite.'}</b> ${x.q.y ? G().inline(x.q.y) : ''} <a href="#${x.L.id}">${esc(x.L.code)} · ${esc(x.L.title)}</a>`;
-        });
-        const key = S.id + '/' + P.id, b = best[key]; if (!b || got > b.got) { best[key] = { got, n: paper.length, at: Date.now() }; store.set('bx.mock', best); }
-        const used = MOCK_MIN * 60 - left(); if (got) G().reward(10, 'OFM mock completed', 'mock:' + key + ':' + new Date().toISOString().slice(0, 10));
-        document.getElementById('mockEnd').innerHTML = `<section class="panel ps-done"><p class="kicker">${timeUp ? 'Time is up' : 'Paper marked'}</p><h2>${got} / ${paper.length}</h2><p>${Math.round(got / paper.length * 100)}% · ${clock(used)} used${b ? ` · best before: ${b.got}/${b.n}` : ''}. Every question is reviewed above, with a link to its lecture.</p><div class="hm-row"><a class="btn" href="#mock/${S.id}/${P.id}" data-mock="again">Another paper</a><a class="chip" href="#mock/${S.id}">Choose another part</a></div></section>`;
-        const fbtn = page.querySelector('[data-mock="finish"]'); fbtn.disabled = true; fbtn.textContent = 'Marked'; document.getElementById('mockEnd').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-      page.addEventListener('click', e => {
-        const o = e.target.closest('[data-mo]');
-        if (o && !finished) { const el = o.closest('.mock-q'), k = +el.dataset.mi; picks[k] = +o.dataset.mo; el.querySelectorAll('[data-mo]').forEach(b => b.setAttribute('aria-pressed', String(b === o))); page.querySelectorAll('.mock-nav a')[k].classList.add('is-on'); document.getElementById('mockDone').textContent = `${picks.filter(p => p >= 0).length} of ${paper.length} answered`; return; }
-        const n = e.target.closest('[data-mq]'); if (n) { e.preventDefault(); const t = document.getElementById('mq-' + n.dataset.mq); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-        const f = e.target.closest('[data-mock="finish"]');
-        if (f && !finished) { const un = picks.filter(p => p < 0).length; if (un && !f.dataset.sure) { f.dataset.sure = '1'; f.textContent = `${un} unanswered: press again to finish`; setTimeout(() => { if (f.isConnected && !finished) { delete f.dataset.sure; f.textContent = 'Finish and mark'; } }, 4000); return; } finish(false); return; }
-        if (e.target.closest('[data-mock="again"]')) { e.preventDefault(); mock(view, h); }
+      run(view, h, S, P.id, (S.partTitles || {})[P.id] || 'Mock', paper, '');
+    });
+  }
+  function fixed(view, S, id, h) {
+    view.innerHTML = `<div class="page ps"><p class="fine">Setting the paper…</p></div>`;
+    mocks().then(ix => {
+      const x = (ix.papers || []).find(p => p.id === id);
+      if (!x) { view.innerHTML = `<div class="page ps"><div class="panel empty"><h2>No such paper</h2><a class="btn" href="#mock/${S.id}">Back</a></div></div>`; return; }
+      return fetch('data/mocks/' + x.file + '?v=' + (ix.v || 1)).then(r => r.json()).then(p => {
+        if (location.hash !== '#' + h) return;
+        const lec = id => S.all.find(L => L.id === id) || S.all[0];
+        const paper = p.q.map((q, i) => ({ L: lec(q.l), q, i }));
+        const data = `<details class="panel mock-data"><summary>Data (constants you may use)</summary><dl>${DATA.map(([k, v]) => `<div><dt>${G().inline('$' + k + '$')}</dt><dd>${G().inline('$' + v + '$')}</dd></div>`).join('')}</dl></details>`;
+        run(view, h, S, id, x.title, paper, data);
       });
+    }).catch(() => { view.innerHTML = `<div class="page ps"><div class="panel empty"><h2>The paper could not be loaded</h2><a class="btn" href="#mock/${S.id}">Back</a></div></div>`; });
+  }
+  // sit a paper: timed, nothing marked until the end (or until time runs out), then every question reviewed
+  function run(view, h, S, id, title, paper, extra) {
+    const picks = new Array(paper.length).fill(-1), end = Date.now() + MOCK_MIN * 60000, here = `#mock/${S.id}/${id}`;
+    view.innerHTML = `<div class="page ps mock">${G().crumbs([['#' + S.hash, S.label], ['#mock/' + S.id, 'OFM mock'], ['', title]])}
+      <header class="page-head"><p class="kicker">OFM mock · ${esc(title)}</p><h1>${paper.length} questions, ${MOCK_MIN} minutes</h1><p>Choose one answer for each question; you can change your mind until you finish. Nothing is marked until the end.</p></header>
+      ${extra}
+      <div class="mock-bar panel" role="status"><span class="mock-time" id="mockTime">${clock(MOCK_MIN * 60)}</span><span id="mockDone">0 of ${paper.length} answered</span><nav class="mock-nav" aria-label="Questions">${paper.map((x, k) => `<a href="${here}" data-mq="${k}">${k + 1}</a>`).join('')}</nav><button type="button" class="btn small" data-mock="finish">Finish and mark</button></div>
+      <div class="sheet ps-sheet"><div class="quiz">${paper.map((x, k) => `<div class="q mock-q" id="mq-${k}" data-mi="${k}"><div class="q-top"><p>${G().inline(x.q.q)}</p><span class="q-meta"><i>1 mark</i></span></div><div class="opts">${x.q.o.map((o, j) => `<button type="button" data-mo="${j}" aria-pressed="false"><i>${'ABCDE'[j]}</i><span>${G().inline(o)}</span></button>`).join('')}</div><div class="fb" hidden></div></div>`).join('')}</div></div>
+      <div class="ps-end" id="mockEnd"></div></div>`;
+    const page = view.querySelector('.mock'), left = () => Math.max(0, Math.round((end - Date.now()) / 1000));
+    const tickT = () => { const t = left(), el = document.getElementById('mockTime'); if (!el) { clearInterval(mockTimer); return; } el.textContent = clock(t); el.classList.toggle('is-low', t < 300); if (!t) finish(true); };
+    mockTimer = setInterval(tickT, 1000);
+    let finished = false;
+    function finish(timeUp) {
+      if (finished) return; finished = true; clearInterval(mockTimer);
+      const best = store.get('bx.mock', {}); let got = 0;
+      paper.forEach((x, k) => {
+        const el = document.getElementById('mq-' + k), ok = picks[k] === x.q.a; if (ok) got++; el.dataset.res = ok ? '1' : '0';
+        el.querySelectorAll('.opts button').forEach((b, j) => { b.disabled = true; b.setAttribute('aria-pressed', 'false'); if (j === x.q.a) b.classList.add('is-right'); else if (j === picks[k]) b.classList.add('is-wrong'); });
+        const fb = el.querySelector('.fb'); fb.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'no');
+        fb.innerHTML = `<b>${ok ? 'Correct.' : picks[k] < 0 ? 'Not answered.' : 'Not quite.'}</b> ${x.q.y ? G().inline(x.q.y) : ''} <a href="#${x.L.id}">${esc(x.L.code)} · ${esc(x.L.title)}</a>`;
+      });
+      const key = S.id + '/' + id, b = best[key]; if (!b || got > b.got) { best[key] = { got, n: paper.length, at: Date.now() }; store.set('bx.mock', best); }
+      const used = MOCK_MIN * 60 - left(); if (got) G().reward(10, 'OFM mock completed', 'mock:' + key + ':' + new Date().toISOString().slice(0, 10));
+      document.getElementById('mockEnd').innerHTML = `<section class="panel ps-done"><p class="kicker">${timeUp ? 'Time is up' : 'Paper marked'}</p><h2>${got} / ${paper.length}</h2><p>${Math.round(got / paper.length * 100)}% · ${clock(used)} used${b ? ` · best before: ${b.got}/${b.n}` : ''}. Every question is reviewed above, with a link to its lecture.</p><div class="hm-row"><a class="btn" href="${here}" data-mock="again">${/^m\d+$/.test(id) ? 'Sit this paper again' : 'Another paper'}</a><a class="chip" href="#mock/${S.id}">Choose another paper</a></div></section>`;
+      const fbtn = page.querySelector('[data-mock="finish"]'); fbtn.disabled = true; fbtn.textContent = 'Marked'; document.getElementById('mockEnd').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    page.addEventListener('click', e => {
+      const o = e.target.closest('[data-mo]');
+      if (o && !finished) { const el = o.closest('.mock-q'), k = +el.dataset.mi; picks[k] = +o.dataset.mo; el.querySelectorAll('[data-mo]').forEach(b => b.setAttribute('aria-pressed', String(b === o))); page.querySelectorAll('.mock-nav a')[k].classList.add('is-on'); document.getElementById('mockDone').textContent = `${picks.filter(p => p >= 0).length} of ${paper.length} answered`; return; }
+      const n = e.target.closest('[data-mq]'); if (n) { e.preventDefault(); const t = document.getElementById('mq-' + n.dataset.mq); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+      const f = e.target.closest('[data-mock="finish"]');
+      if (f && !finished) { const un = picks.filter(p => p < 0).length; if (un && !f.dataset.sure) { f.dataset.sure = '1'; f.textContent = `${un} unanswered: press again to finish`; setTimeout(() => { if (f.isConnected && !finished) { delete f.dataset.sure; f.textContent = 'Finish and mark'; } }, 4000); return; } finish(false); return; }
+      if (e.target.closest('[data-mock="again"]')) { e.preventDefault(); mock(view, h); }
     });
   }
   function page(view, h) {

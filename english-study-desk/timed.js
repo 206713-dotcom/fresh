@@ -145,22 +145,7 @@ function timedView() {
     </div>
     <textarea id="timed-answer" rows="10" aria-describedby="draft-status"></textarea>
     <div id="photo-import">
-      <input type="file" accept="image/jpeg,image/png,image/webp" hidden>
-      <p role="status" class="photo-import-status"></p>
-      <div data-ocr-preview hidden>
-        <label for="ocr-transcript">Check and edit the transcription</label>
-        <textarea id="ocr-transcript" rows="6"></textarea>
-        <div class="actions">
-          <button class="secondary" type="button" data-correct-photo>Suggest OCR fixes with local AI</button>
-          <button class="secondary" type="button" data-insert-photo disabled>Add to response</button>
-        </div>
-        <p class="timed-meta">AI suggestions can be wrong. Compare them with your photo, especially quotations. The first use may download the same model used for marking.</p>
-        <div data-ocr-suggestion hidden>
-          <label for="ocr-suggestion">Suggested transcription</label>
-          <textarea id="ocr-suggestion" rows="6" readonly></textarea>
-          <button class="secondary" type="button" data-use-suggestion>Use suggested text</button>
-        </div>
-      </div>
+      ${AnswerPhotoImport.markup("ocr", true)}
     </div>
     <div class="timed-controls">
       <div class="actions" id="clock-controls">
@@ -185,6 +170,7 @@ function timedView() {
       <label for="practice-target">What will you improve next time?</label><input id="practice-target" maxlength="240">
       <button class="secondary" id="save-target" type="button">Save improvement</button>
       <p id="target-status" role="status"></p>
+      ${paragraphRevisionView()}
     </section>
     ${markingView()}
     ${selfMarkingView()}
@@ -213,7 +199,8 @@ function wireTimed(section) {
   const status = $("#timer-status");
   const prompt = $("#timed-prompt");
   const draftId = () => session.topic + "/" + session.question;
-  const resetPhoto = wireLiteraturePhotoImport($("#photo-import"), $("#pick-answer-photo"), editor, draftId);
+  const resetPhoto = AnswerPhotoImport.wire($("#photo-import"), $("#pick-answer-photo"), editor, draftId, suggestOcrCorrections);
+  const resetRevision = wireParagraphRevision(editor, draftId);
   const currentItem = () => timedTopics[session.topic].questions[session.question];
   const taskCount = () => timedTopics[session.topic].taskCount;
   const poemReader = $("#poem-reader");
@@ -285,6 +272,7 @@ function wireTimed(section) {
 
   function showQuestion() {
     resetPhoto();
+    resetRevision();
     const poetry = session.topic === "poetry";
     const questions = timedTopics[session.topic].questions;
     const question = questions[session.question];

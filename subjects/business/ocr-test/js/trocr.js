@@ -74,17 +74,8 @@ function errText(err) {
 // Handing it a path relative to the page (same directory tree) takes the
 // local branch and loads everything correctly.
 function modelsPath() {
-  const absolute = MODELS_URL.href;
-  try {
-    const pageBase = new URL('./', document.baseURI);
-    if (MODELS_URL.origin === pageBase.origin && MODELS_URL.pathname.startsWith(pageBase.pathname)) {
-      const rel = MODELS_URL.pathname.slice(pageBase.pathname.length);
-      if (rel) return rel;
-    }
-  } catch (e) {
-    /* no document (worker/node) - fall back to the absolute URL */
-  }
-  return absolute;
+  // A same-origin pathname works from the prototype and from subject pages.
+  return MODELS_URL.pathname;
 }
 
 function configureEnv(api, wasmPaths) {

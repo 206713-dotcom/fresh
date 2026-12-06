@@ -1,0 +1,229 @@
+import { timeRemaining } from './exam.mjs';
+import { paperMocks } from './paper-mock-data.mjs';
+import { countWords, papers } from './practice.mjs?v=section-bank';
+
+const duration = 120 * 60 * 1000;
+const storageKey = paper => 'paper-mock:' + paper.id;
+
+function readPaper(read, paper) {
+  try {
+    const value = JSON.parse(read(storageKey(paper)));
+    if (Number.isFinite(value?.endsAt) && (value.submittedAt === null || Number.isFinite(value.submittedAt)) &&
+        value.answers && typeof value.answers === 'object' && value.marks && typeof value.marks === 'object') return value;
+  } catch {}
+  return null;
+}
+
+export function mountPaperMocks(host, read, write, questionExamActive) {
+  host.innerHTML = `
+    <p>Fresh practice papers for the 2027–2029 format. Each paper has 80 marks and one two-hour timer.</p>
+    <div class="actions">
+      <label>Choose a paper <select data-paper></select></label>
+      <button type="button" data-start>Start paper</button>
+      <button type="button" data-submit hidden>Submit paper</button>
+    </div>
+    <p data-paper-status role="status"></p>
+    <div data-paper-workspace hidden>
+      <div class="actions">
+        <label>Question <select data-question></select></label>
+        <span data-clock role="timer" aria-label="Paper time remaining"></span>
+        <span data-paper-progress></span>
+      </div>
+      <div class="workspace">
+        <article class="panel">
+          <h3 data-question-title></h3><p data-question-prompt class="paper-text"></p>
+          <fieldset data-composition hidden><legend>Choose one composition title</legend></fieldset>
+          <div data-paper-sources></div>
+        </article>
+        <article class="panel">
+          <label for="mock-paper-answer">Your response</label>
+          <textarea id="mock-paper-answer" rows="12" maxlength="9000"></textarea>
+          <output data-paper-words for="mock-paper-answer"></output>
+          <button type="button" data-paper-photo>Import answer photo</button>
+          <div data-paper-photo-import></div>
+          <details data-paper-review hidden>
+            <summary>Review this answer</summary>
+            <p data-paper-guidance></p>
+            <p><a data-paper-specimen>Cambridge specimen mark scheme</a></p>
+            <label>My estimated mark <input data-paper-mark type="number" min="0" step="1"></label>
+            <output data-paper-total></output>
+          </details>
+        </article>
+      </div>
+    </div>`;
+  const get = selector => host.querySelector(selector);
+  const paperSelect = get('[data-paper]');
+  const questionSelect = get('[data-question]');
+  const start = get('[data-start]');
+  const submit = get('[data-submit]');
+  const editor = get('#mock-paper-answer');
+  const status = get('[data-paper-status]');
+  const photoPanel = get('[data-paper-photo-import]');
+  const photoButton = get('[data-paper-photo]');
+  photoPanel.innerHTML = AnswerPhotoImport.markup('mock-ocr');
+  const resetPhoto = AnswerPhotoImport.wire(photoPanel, photoButton, editor,
+    () => paper.id + ':' + (attempt?.endsAt || '') + ':' + question.id);
+  const review = get('[data-paper-review]');
+  const mark = get('[data-paper-mark]');
+  const clock = get('[data-clock]');
+  const attempts = new Map(paperMocks.map(paper => [paper.id, readPaper(read, paper)]));
+  let paper = paperMocks[0];
+  let attempt;
+  let question = paper.questions[0];
+  let interval;
+  paperSelect.append(...paperMocks.map(item => new Option(item.title, item.id)));
+
+  function active() {
+    return attempt?.submittedAt === null;
+  }
+  function save(message) {
+    write(storageKey(paper), JSON.stringify(attempt), message);
+  }
+  function showWords() {
+    const words = countWords(editor.value);
+    const guidance = question.limit
+      ? ' / ' + question.limit + ' words' + (words > question.limit ? ' · Over limit' : '')
+      : ' words' + (question.target ? ' · Target ' + question.target : '');
+    get('[data-paper-words]').textContent = words + guidance;
+  }
+  function showProgress() {
+    const answered = paper.questions.filter(item => attempt.answers[item.id]?.trim() &&
+      (!item.options || Number.isInteger(attempt.composition))).length;
+    get('[data-paper-progress]').textContent = answered + '/' + paper.questions.length + ' answered';
+    const total = Object.values(attempt.marks).reduce((sum, value) => sum + value, 0);
+    get('[data-paper-total]').textContent = 'Estimated total: ' + total + '/80';
+  }
+
+  function showQuestion() {
+    question = paper.questions.find(item => item.id === questionSelect.value) || paper.questions[0];
+    get('[data-question-title]').textContent = question.title + ' · ' + question.marks + ' marks';
+    get('[data-question-prompt]').textContent = question.prompt || 'Write one composition.';
+    const options = get('[data-composition]');
+    options.hidden = !question.options;
+    options.replaceChildren(options.firstElementChild, ...(question.options || []).map((text,index) => {
+      const label = document.createElement('label');
+      const radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.name = 'mock-composition';
+      radio.checked = attempt.composition === index;
+      radio.disabled = !active();
+      radio.addEventListener('change', () => {
+        if (!active() || !timeRemaining(attempt.endsAt)) return;
+        attempt.composition = index;
+        save();
+        showProgress();
+      });
+      label.append(radio, ' ' + text);
+      return label;
+    }));
+    const sourceIds = question.source === 'both' ? Object.keys(paper.sources) : question.source ? [question.source] : [];
+    get('[data-paper-sources]').replaceChildren(...sourceIds.map(id => {
+      const heading = document.createElement('summary');
+      heading.textContent = 'Text ' + id;
+      const passage = document.createElement('p');
+      passage.className = 'source paper-text';
+      passage.textContent = paper.sources[id];
+      const section = document.createElement('details');
+      section.open = true;
+      section.append(heading, passage);
+      return section;
+    }));
+    editor.value = attempt.answers[question.id] || '';
+    editor.readOnly = !active();
+    editor.spellcheck = false;
+    resetPhoto();
+    photoButton.hidden = !active();
+    review.hidden = active();
+    review.open = false;
+    get('[data-paper-guidance]').textContent = question.review;
+    get('[data-paper-specimen]').href = papers[paper.id === 'reading' ? 0 : 1].markScheme;
+    mark.max = question.marks;
+    mark.value = attempt.marks[question.id] ?? '';
+    showWords();
+    showProgress();
+  }
+
+  function finish(timedOut) {
+    if (!active()) return;
+    attempt.submittedAt = Math.min(Date.now(), attempt.endsAt);
+    if (location.hash !== '#paper-mocks') history.replaceState(null, '', '#paper-mocks');
+    save();
+    showPaper();
+    status.textContent = timedOut ? 'Time is up. Your saved answers were submitted.' : 'Paper submitted. Review your responses and enter your estimated marks.';
+    review.open = true;
+  }
+
+  function tick() {
+    const seconds = timeRemaining(attempt.endsAt);
+    clock.textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+    if (!seconds) finish(true);
+  }
+
+  function showPaper() {
+    clearInterval(interval);
+    const previousQuestion = questionSelect.value;
+    attempt = attempts.get(paper.id);
+    const running = active();
+    document.documentElement.toggleAttribute('data-paper-active', running);
+    paperSelect.disabled = running;
+    get('[data-paper-workspace]').hidden = !attempt;
+    start.hidden = running;
+    start.textContent = attempt ? 'Start a new attempt' : 'Start paper';
+    submit.hidden = !running;
+    clock.hidden = !running;
+    status.textContent = attempt && !running ? 'Submitted attempt · review your answers below.' : '';
+    paperSelect.value = paper.id;
+    questionSelect.replaceChildren(...paper.questions.map(item => new Option(item.title + ' · ' + item.marks + ' marks', item.id)));
+    if (paper.questions.some(item => item.id === previousQuestion)) questionSelect.value = previousQuestion;
+    if (attempt) showQuestion();
+    if (running) {
+      interval = setInterval(tick, 250);
+      tick();
+    }
+  }
+
+  paperSelect.onchange = () => {
+    paper = paperMocks.find(item => item.id === paperSelect.value);
+    showPaper();
+  };
+  questionSelect.onchange = showQuestion;
+  start.onclick = () => {
+    if (questionExamActive()) {
+      status.textContent = 'Submit your timed question attempt before starting a full paper.';
+      return;
+    }
+    if (active()) return;
+    if (attempt && !window.confirm('Start a new attempt and replace the saved attempt for this paper?')) return;
+    attempt = { answers: {}, marks: {}, endsAt: Date.now() + duration, submittedAt: null };
+    attempts.set(paper.id, attempt);
+    questionSelect.value = paper.questions[0].id;
+    save();
+    showPaper();
+    editor.focus();
+  };
+  submit.onclick = () => {
+    if (window.confirm('Submit this paper? You can review your answers after submission.')) finish(false);
+  };
+  editor.addEventListener('input', () => {
+    if (!active()) return;
+    if (!timeRemaining(attempt.endsAt)) {
+      finish(true);
+      return;
+    }
+    attempt.answers[question.id] = editor.value;
+    save();
+    showWords();
+    showProgress();
+  });
+  mark.addEventListener('change', () => {
+    if (active()) return;
+    if (!mark.value) delete attempt.marks[question.id];
+    else if (mark.validity.valid) attempt.marks[question.id] = mark.valueAsNumber;
+    else mark.value = attempt.marks[question.id] ?? '';
+    save();
+    showProgress();
+  });
+  const running = paperMocks.find(item => attempts.get(item.id)?.submittedAt === null);
+  if (running) paper = running;
+  showPaper();
+}
