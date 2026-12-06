@@ -61,7 +61,8 @@
     } }
   ]);
 
-  const stdf = (v, s = 3) => { let e = Math.floor(Math.log10(Math.abs(v))), m = Number((v / 10 ** e).toPrecision(s)); if (Math.abs(m) >= 10) { m = Number((m / 10).toPrecision(s)); e++; } return `${m} \\times 10^{${e}}`; };
+  // standard form; pad keeps the zeros of an answer rounded to s significant figures (4.60, not 4.6)
+  const stdf = (v, s = 3, pad) => { let e = Math.floor(Math.log10(Math.abs(v))), m = Number((v / 10 ** e).toPrecision(s)); if (Math.abs(m) >= 10) { m = Number((m / 10).toPrecision(s)); e++; } return `${pad ? m.toPrecision(s) : m} \\times 10^{${e}}`; };
   X.add('ig-stdform', [
     { k: 'a', d: 2, c: 0, g: (r) => {
       const b = r.pick([2, 3, 5, 7]), p = r.int(4, 9), q = r.nz(-5, 5), s = r.int(2, 6), k = p + q - s;
@@ -77,7 +78,7 @@
       const m = rd(r.int(110, 990) / 100, 2), e = -r.int(22, 26), M = r.pick([2, 5, 12, 25, 60, 150]), n = M / (m * 10 ** e);
       const d = rd(r.int(15, 60) / 10, 1), de = r.int(8, 9), t = (d * 10 ** de) / (3 * 10 ** 5) / 60;
       return { q: '', p: [
-        { q: `The mass of one atom of an element is $${m} \\times 10^{${e}}$ grams. Calculate the number of atoms in ${M} grams of the element. Give your answer in standard form, correct to 3 significant figures.`, m: 2, n: [n], sf: 3, how: 'Type standard form like 4.81 x 10^23.', a: stdf(n), ms: [`$${M} \\div (${m} \\times 10^{${e}})$ [M1]`, `$${stdf(n)}$ [A1]`] },
+        { q: `The mass of one atom of an element is $${m} \\times 10^{${e}}$ grams. Calculate the number of atoms in ${M} grams of the element. Give your answer in standard form, correct to 3 significant figures.`, m: 2, n: [n], sf: 3, how: 'Type standard form like 4.81 x 10^23.', a: stdf(n, 3, true), ms: [`$${M} \\div (${m} \\times 10^{${e}})$ [M1]`, `$${stdf(n, 3, true)}$ [A1]`] },
         { q: `Light travels at $3 \\times 10^5$ km per second. The distance from a planet to its star is $${d} \\times 10^{${de}}$ km. Calculate the time, in minutes, that light takes to travel this distance. ${s3}`, m: 3, n: [t], sf: 3, a: `${p3(t)} \\text{ minutes}`, ms: [`$${d} \\times 10^{${de}} \\div (3 \\times 10^5)$ [M1]`, `$\\div 60$ [M1]`, `$${p3(t)}$ [A1]`] }] };
     } }
   ]);

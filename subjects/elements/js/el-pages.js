@@ -328,7 +328,8 @@
       await EL.bank.load(R.items.filter((it) => it.k === 'bank').map((it) => it.q.split(':')[0]));
       const st = R.items.map((it, i) => {
         const x = EL.qOf(it), s = R.st[i] || { ans: x.p.map(() => ''), got: x.p.map(() => null), auto: x.p.map(() => false), tries: x.p.map(() => 0) };
-        x.p.forEach((p, j) => { if (s.got[j] != null) return; if (p.n || p.e) { if (EL.checkPart(Object.assign({}, p, { q: [x.p.length === 1 ? x.q : '', p.q].filter(Boolean).join(' ') }), s.ans[j])) { s.got[j] = p.m || 1; s.auto[j] = true; } else s.got[j] = 0; } });
+        /* a wrong answer keeps the method marks its working earns (js/el-q.js), never all of them */
+        x.p.forEach((p, j) => { if (s.got[j] != null) return; if (p.n || p.e) { const qt = [x.p.length === 1 ? x.q : '', p.q].filter(Boolean).join(' '); if (EL.checkPart(Object.assign({}, p, { q: qt }), s.ans[j])) { s.got[j] = p.m || 1; s.auto[j] = true; } else s.got[j] = Math.min(EL.methodMarks(p, (s.work || [])[j], [x.q, p.q].filter(Boolean).join(' ')).got, Math.max(0, (p.m || 1) - 1)); } });
         return s;
       });
       const res = { when: EL.day(), at: R.at, title: R.title, b: R.cfg.b, ids: R.cfg.ids, d: R.cfg.d, calc: R.cfg.calc, lim: R.lim, used: Math.min(R.lim || 1e9, Math.round((Date.now() - R.at) / 1000)), timeUp, items: R.items, st };
@@ -480,7 +481,11 @@
       <section class="card chart" aria-labelledby="c1"><h2 class="card-h" id="c1">Minutes on Elements each day</h2><div class="ch" id="ch-time"></div></section>
       <section class="card chart" aria-labelledby="c2"><h2 class="card-h" id="c2">Questions answered each day</h2><div class="ch" id="ch-q"></div></section>
       <section class="card chart" aria-labelledby="c3"><h2 class="card-h" id="c3">Time by course</h2><div id="ac-by"></div></section>
-      <details class="card tbl"><summary>Show the numbers as a table</summary><div id="ac-tbl"></div></details>`);
+      <details class="card tbl"><summary>Show the numbers as a table</summary><div id="ac-tbl"></div></details>
+      <section class="card" aria-labelledby="c4"><h2 class="card-h" id="c4">Keep your progress</h2><div id="ac-keep"></div></section>`);
+    /* a backup file of everything Elements keeps in this browser (../../fresh-tools.js) */
+    const KEEP = { site: 'elements', name: 'Elements', prefixes: ['el-'], btn: 'pill', btn2: 'btn ghost' };
+    if (window.FreshBackup) { const k = $('#ac-keep'); k.innerHTML = FreshBackup.card(KEEP); FreshBackup.wire(k, KEEP); }
     const draw = () => {
       const D = EL.act.days(range), tot = D.reduce((s, d) => s + d.s, 0), q = D.reduce((s, d) => s + (d.q || 0), 0), c = D.reduce((s, d) => s + (d.c || 0), 0), today = EL.act.get(EL.day());
       const mastered = EL.topics.filter((t) => EL.state(t.id) === 'qed').length;

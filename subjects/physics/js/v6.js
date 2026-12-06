@@ -1335,7 +1335,7 @@ WL.lecMeta = [{"id":"calculus","title":"Calculus: the derivative and the integra
   let loadP = null;
   const load = () => {
     if (WL.lec && WL.lec.Player) return Promise.resolve();
-    if (!loadP) loadP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'js/lectures.js'; s.onload = () => res(); s.onerror = () => { loadP = null; rej(new Error('load')); }; document.head.appendChild(s); });
+    if (!loadP) loadP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'js/lectures.js?v=2'; s.onload = () => res(); s.onerror = () => { loadP = null; rej(new Error('load')); }; document.head.appendChild(s); });
     return loadP;
   };
   const texWait = () => new Promise((res) => { const t0 = Date.now(); const go = () => (WL.texReady && WL.texReady()) || Date.now() - t0 > 10000 ? res() : setTimeout(go, 150); go(); });
@@ -1583,7 +1583,7 @@ WL.lecMeta = [{"id":"calculus","title":"Calculus: the derivative and the integra
   function loadFile(st) {
     if (!st) return Promise.reject(new Error('no stage'));
     return loading[st] || (loading[st] = new Promise((res, rej) => {
-      const s = document.createElement('script'); s.src = 'js/fey-' + st + '.js'; s.async = true;
+      const s = document.createElement('script'); s.src = 'js/fey-' + st + '.js?v=2'; s.async = true;
       s.onload = () => res(); s.onerror = () => rej(new Error('fey file'));
       document.head.appendChild(s);
     }));
@@ -1744,7 +1744,7 @@ WL.lecMeta = [{"id":"calculus","title":"Calculus: the derivative and the integra
   let pageP = null;
   const need = () => pageP || (pageP = new Promise((res, rej) => {
     if (WL.actPage) { res(); return; }
-    const s = document.createElement('script'); s.src = 'js/activity.js'; s.async = true;
+    const s = document.createElement('script'); s.src = 'js/activity.js?v=2'; s.async = true;
     s.onload = () => res(); s.onerror = () => { pageP = null; rej(new Error('load')); }; document.head.appendChild(s);
   }));
   WL.pages = WL.pages || {};
@@ -1968,10 +1968,12 @@ WL.lecMeta = [{"id":"calculus","title":"Calculus: the derivative and the integra
   window.addEventListener('hashchange', hide);
 })();
 /* Twistor — a lecture for every topic. The site's live lecture engine (js/lectures.js) draws and narrates a lecture
-   compiled from the topic's own checked material: the question it answers, the experiment (the live animation, or the
-   "See it" part of the topic's film), each idea with its equation, a worked example and a quick check, the derivation
-   on the board with the reason for every line, why it has to be so, where it breaks, common mistakes, problems with a
-   pause to try them, and a summary. Every lecture runs about seventeen minutes, as on Elements: after the core, it keeps
+   compiled from the topic's own checked material, on a black chalk board as on Elements: the question it answers, the
+   experiment (the live animation, or the "See it" part of the topic's film), each idea with its equation (the topic's
+   symbols keep one chalk colour throughout) and the working the voice says written as it is said, the derivation on
+   the board with the reason for every line, why it has to be so, where it breaks, each common mistake written out and
+   struck through before what to do instead, problems with a try-it-first ring, multiple-choice checks as four cards,
+   exam questions with their M1/A1/B1 mark schemes, a quick-fire round and a summary. Every lecture runs about seventeen minutes, as on Elements: after the core, it keeps
    teaching from the topic's own material until it is long enough (problems to try first, the concept questions as
    pause-and-predict checks, exam-style questions with their mark schemes, and the derivation if a visual lecture left it
    out), and it stops at each one so the student tries it first. Page: #tl-<topic id>.
@@ -2025,204 +2027,356 @@ WL.lecMeta = [{"id":"calculus","title":"Calculus: the derivative and the integra
   const fitTex = (r, src, size, maxW) => { const z = r.texSize(src, size); return z && z.w > maxW ? Math.max(14, size * maxW / z.w) : size; };
   const DIM = 'rgba(236,236,236,0.62)';
 
-  /* ---------- pieces of a board ---------- */
-  function head(r, S, kick, title) {
-    const C = WL.C, a = S.in(0.05, 0.6), t = uni(title);
-    if (kick) r.txt(kick, 60, 44, { size: 15, sans: true, c: C.yellow, a });
-    r.txt(t, 60, 82, { size: fitTxt(t, 30, 840), c: C.ink, a });
-    r.line(60, 106, 60 + 120 * S.in(0.2, 0.8), 106, { c: C.blue, w: 2 });
+  /* ---------- the board, as on Elements ----------
+     Words are drawn in the system sans at a size that reads on the screen in use (r.k is CSS px per board unit, set by
+     the player: on a phone the board is about a third of its size, so the type grows and lines are wrapped at the size
+     drawn, and the oldest lines leave a full board). The board carries what the voice does not say in the same words:
+     the equation, the working, the claim, the options; the spoken sentences are the captions under the board. */
+  const BS = '-apple-system, "SF Pro Text", "Segoe UI", Roboto, "IBM Plex Sans", system-ui, sans-serif';
+  const rs = (r, base, cap = 1.8) => { const k = r.k || 1; return base * k >= 11.5 ? base : Math.min(base * cap, 11.5 / k); };
+  const WM = new Map();
+  function wrapB(text, size, maxW, bold) {
+    const key = `${size.toFixed(1)}|${maxW}|${bold ? 1 : 0}|${text}`; let L = WM.get(key); if (L) return L;
+    mc.font = `${bold ? '600 ' : ''}${size}px ${BS}`; L = []; let cur = '';
+    String(text).split(' ').forEach((w) => { const t = cur ? cur + ' ' + w : w; if (cur && mc.measureText(t).width > maxW) { L.push(cur); cur = w; } else cur = t; });
+    if (cur) L.push(cur);
+    if (WM.size > 4000) WM.clear(); WM.set(key, L); return L;
   }
-  /* a ring that fills while the lecture waits for you to think */
-  function pauseRing(r, S, k, x, y, label) {
-    if (k >= S.B.length) return;
-    const C = WL.C, a = S.at(k, 0.5) * (k + 1 < S.B.length ? 1 - S.at(k + 1, 0.4) : 1); if (a <= 0.01) return;
-    const f = Math.max(0, Math.min(1, S.since(k) / (S.D[k] || 6)));
-    r.circle(x, y, 13, { c: C.yellow, w: 3, p: f, a: a * 0.9 });
-    r.txt(label, x + 26, y + 1, { size: 18, sans: true, c: C.yellow, a });
+  const lineH = (size) => size * 1.36;
+  /* a paragraph on the board, y the middle of its first line; returns the height it took */
+  function para(r, text, x, y, maxW, o = {}) {
+    const size = rs(r, o.size || 24, o.cap), L = wrapB(uni(text), size, maxW, o.bold), lh = lineH(size), n = Math.min(L.length, o.max || 99);
+    for (let i = 0; i < n; i++) r.txt(i === n - 1 && n < L.length ? L[i].replace(/\s*\S*$/, ' …') : L[i], x, y + i * lh, { size, c: o.c, a: o.a, align: o.align, bold: o.bold, nofit: true });
+    return n * lh;
+  }
+  const paraH = (r, text, maxW, o = {}) => { const size = rs(r, o.size || 24, o.cap); return Math.min(wrapB(uni(text), size, maxW, o.bold).length, o.max || 99) * lineH(size); };
+  const small = (r) => (r.k || 1) < 0.6;
+  function head(r, S, kick, title) {
+    const C = WL.C, a = S.in(0.05, 0.6), t = uni(title), ks = rs(r, 15), ts0 = rs(r, 30, 1.5);
+    if (kick) r.txt(kick, 54, 36, { size: ks, c: C.blue, bold: true, a, nofit: true });
+    mc.font = `600 ${ts0}px ${BS}`; const w = mc.measureText(t).width, ts = w > 852 ? Math.max((ts0 * 852) / w, rs(r, 17)) : ts0;
+    const y = 36 + ks * 0.9 + ts * 0.85;
+    r.txt(t, 54, y, { size: ts, bold: true, a, nofit: true });
+    return y + ts * 0.95;
+  }
+  /* Elements' "try it first" ring: it empties while the lecture waits, the seconds left in the middle */
+  function ring(r, S, k, x, y, label, col) {
+    if (k < 0 || k >= S.B.length) return;
+    const C = WL.C, c = col || C.yellow, a = S.at(k, 0.4) * (k + 1 < S.B.length ? 1 - S.at(k + 1, 0.4) : 1); if (a <= 0.01) return;
+    const T = S.D[k] || 6, f = Math.max(0, Math.min(1, S.since(k) / T)), R = 38;
+    r.circle(x, y, R, { c: 'rgba(236,236,236,0.16)', w: 7, a });
+    r.circle(x, y, R, { c, w: 7, p: Math.max(0.001, 1 - f), a });
+    r.txt(String(Math.max(1, Math.ceil(T * (1 - f)))), x, y + 1, { size: rs(r, 28, 1.4), bold: true, c, align: 'center', a, nofit: true });
+    if (label) r.txt(label, x, y - R - rs(r, 20), { size: rs(r, 18), bold: true, c, align: 'center', a, nofit: true });
+  }
+  /* where a block of height h starts so that it sits in the middle of the board below the heading */
+  const mid = (top, h, bottom = 516) => Math.max(top, top + (bottom - top - h) / 2);
+  /* the first board lines that still fit when the newest must show: heights h, the newest at index last */
+  const fitFrom = (h, last, avail) => { let tot = 0, i = last; for (; i >= 0; i--) { if (tot + h[i] > avail && i < last) break; tot += h[i]; } return i + 1; };
+
+  /* ---------- fixed colours for a topic's symbols ----------
+     The four symbols a topic uses most keep one chalk colour in every equation of its lecture (gold, cyan, pink,
+     green), so m, v or F can be followed from line to line. Letters inside \text{} and units after a number are not
+     symbols. */
+  const PAL = ['#f0c650', '#70c6f4', '#e3688c', '#5ccf8f'];
+  const GREEK = new Set('alpha beta gamma delta epsilon varepsilon theta lambda mu nu rho sigma tau phi varphi omega Delta Phi Omega Sigma'.split(' '));
+  function subAt(t, j) {
+    if (t[j] !== '_') return { s: '', j };
+    if (t[j + 1] === '{') { let d = 1, k = j + 2; while (k < t.length && d) { if (t[k] === '{') d++; else if (t[k] === '}') d--; k++; } return { s: t.slice(j, k), j: k }; }
+    return { s: t.slice(j, j + 2), j: j + 2 };
+  }
+  function texSyms(tex) {
+    const t = String(tex || ''), out = []; let i = 0;
+    const unitAfterNumber = (i) => /\d\s*(?:\\[,;:!]|~|\s)*$/.test(t.slice(Math.max(0, i - 12), i));
+    while (i < t.length) {
+      const c = t[i];
+      if (c === '\\') {
+        const m = /^\\([A-Za-z]+)/.exec(t.slice(i)); if (!m) { i += 2; continue; }
+        if (/^(text|mathrm|mathbf|operatorname|textbf|textit|mbox|begin|end|label|color|textcolor|htmlClass)$/.test(m[1])) {
+          let j = i + m[0].length; while (t[j] === ' ') j++;
+          for (let g = 0; g < (m[1] === 'textcolor' ? 2 : 1); g++) { if (t[j] === '{') { let d = 1; j++; while (j < t.length && d) { if (t[j] === '{') d++; else if (t[j] === '}') d--; j++; } } }
+          i = j; continue;
+        }
+        if (GREEK.has(m[1])) { const sb = subAt(t, i + m[0].length); out.push({ s: '\\' + m[1] + sb.s, i, j: sb.j }); i = sb.j; continue; }
+        i += m[0].length; continue;
+      }
+      if (/[A-Za-z]/.test(c)) { const sb = subAt(t, i + 1); if (!unitAfterNumber(i)) out.push({ s: c + sb.s, i, j: sb.j }); i = sb.j; continue; }
+      i++;
+    }
+    return out;
+  }
+  function symColours(texs) {
+    const n = {}; texs.filter(Boolean).forEach((t) => texSyms(t).forEach((x) => (n[x.s] = (n[x.s] || 0) + 1)));
+    const M = {}; Object.entries(n).filter(([s, k]) => k >= 2 && s !== 'd').sort((a, b) => b[1] - a[1]).slice(0, 4).forEach(([s], i) => (M[s] = PAL[i]));
+    return M;
+  }
+  function paintTex(tex, M) {
+    if (!tex || !M || !Object.keys(M).length) return tex || '';
+    let out = '', at = 0; const t = String(tex);
+    texSyms(t).forEach((x) => { if (!M[x.s]) return; out += t.slice(at, x.i) + `{\\color{${M[x.s]}}{${t.slice(x.i, x.j)}}}`; at = x.j; });
+    return out + t.slice(at);
+  }
+  /* sums and equations inside a sentence ("so v = √(2 × 9.8 × 5) ≈ 10 m/s"), to write on the board as they are said */
+  function mathBits(s) {
+    const out = [];
+    String(s).replace(/[.!?]+$/, '').split(/,\s+|;\s+|:\s+|\s+(?:so|and|which|giving)\s+/).forEach((ch) => {
+      const e = ch.search(/\s[=≈]\s|[=≈]/); if (e < 0) return;
+      const left = ch.slice(0, e).trim().split(/\s+/), keep = [left.pop()];
+      while (left.length && /^[\dA-Za-zα-ωΑ-ΩΔ√½¼¾²³⁻¹°()×÷·/^_.+−-]{1,6}$/.test(left[left.length - 1]) && !/^[a-z]{3,}$/.test(left[left.length - 1])) keep.unshift(left.pop());
+      const m = (keep.join(' ') + ' ' + ch.slice(e).trim()).trim();
+      if (m.length >= 5 && m.length <= 56 && /[\dA-Za-z]/.test(m)) out.push(m);
+    });
+    return out.slice(0, 2);
+  }
+
+  /* the topic's own live animation in a box on the board, on the board's clock (an animation that must be stepped from
+     its start is left to its own chapter); its words are sized for the box as shown */
+  function demoBox(r, S, n, box) {
+    const A = n && n.anim; if (!A || typeof A.draw !== 'function' || A.stateful) return false;
+    const dur = A.duration || 12, c = r.ctx, P = {}; (A.params || []).forEach((p) => (P[p.id] = p.value));
+    const t0 = r.t, p0 = r.p, st0 = r.state, k0 = r.k;
+    if (r._ibox !== n.id) { r._ibox = n.id; r._ist = {}; r.p = P; r.state = r._ist; if (A.setup) try { A.setup(r); } catch (e) {} }
+    r.p = P; r.state = r._ist; r.t = Math.min(dur, S.w % (dur + 2)); r.k = (k0 || 1) * (box.w / 960);
+    c.save(); c.beginPath(); c.rect(box.x, box.y, box.w, box.h); c.clip(); c.translate(box.x, box.y); c.scale(box.w / 960, box.h / 540);
+    try { A.draw(r, r.t, 0); } catch (e) {}
+    c.restore(); r.t = t0; r.p = p0; r.state = st0; r.k = k0;
+    r.rr(box.x, box.y, box.w, box.h, 12, { c: 'rgba(236,236,236,0.18)', w: 1.2 });
+    return true;
   }
 
   /* ---------- scenes ---------- */
   function titleScene(n, stage) {
-    const T = uni(strip(n.title)), sub = wrap(uni(strip(n.summary)), 22, 760).slice(0, 3);
+    const T = uni(strip(n.title));
     return { say: [`${strip(n.title)}.`, `A lecture at ${stage || 'this'} level. ${strip(n.summary)}`], tail: 0.6,
       draw(r, S) {
-        const C = WL.C, b = 0.35 + 0.65 * S.in(0.3, 1.2);
-        r.txt(stage ? `Lecture · ${stage}` : 'Lecture', 480, 168, { size: 16, sans: true, align: 'center', c: C.yellow });
-        r.txt(T, 480, 228, { size: fitTxt(T, 46, 860), align: 'center' });
-        r.line(480 - 210 * b, 268, 480 + 210 * b, 268, { c: C.blue, w: 2.5 });
-        sub.forEach((L, i) => r.txt(L, 480, 314 + i * 31, { size: 22, align: 'center', c: C.greyB }));
+        const C = WL.C, p = S.in(0.3, 2.4);
+        /* drawn once behind the title, then still: a turning arrow and the wave it traces, the picture behind every
+           oscillation and wave in physics */
+        r.alpha(0.55, () => {
+          const cx = 214, cy = 410, R = 58, ang = 2 * Math.PI * 1.25 * p;
+          r.circle(cx, cy, R, { c: C.blue, w: 2, p: Math.min(1, p * 1.6) });
+          if (p > 0) r.line(cx, cy, cx + R * Math.cos(-ang), cy + R * Math.sin(-ang), { c: C.yellow, w: 2.5 });
+          const pts = []; for (let i = 0; i <= 120 * p; i++) { const u = i / 120; pts.push([cx + R + 40 + u * 560, cy - R * Math.sin(u * 2 * Math.PI * 1.25)]); }
+          if (pts.length > 1) r.poly(pts, { c: C.yellow, w: 2.5 });
+        });
+        mc.font = `600 56px ${BS}`; const w = mc.measureText(T).width, sz = w > 860 ? (56 * 860) / w : 56;
+        r.txt(T, 480, 176, { size: sz, bold: true, align: 'center', a: S.in(0.2, 1) });
+        r.txt(stage || 'Twistor', 480, 236, { size: rs(r, 22), bold: true, c: C.blue, align: 'center', a: S.in(0.8, 1), nofit: true });
+        r.txt('Twistor · a lecture on the board', 480, 270, { size: rs(r, 17), c: DIM, align: 'center', a: S.in(1.2, 1), nofit: true });
       } };
   }
-  /* sentences on the board, the one being read in full ink; a long passage runs over several boards */
+  /* an idea on the board: its equation large, the idea in a sentence, and the working the voice says, written as it
+     is said; a long passage runs over several boards */
   function textScenes(kick, title, list, o = {}) {
-    const size = 23, lh = 33, maxW = 840, cap = o.tex ? 6 : 9;
-    const blocks = list.map((s) => ({ s, lines: wrap(uni(s), size, maxW) }));
-    const groups = []; let cur = [], n = 0;
-    blocks.forEach((b) => { if (cur.length && n + b.lines.length > cap) { groups.push(cur); cur = []; n = 0; } cur.push(b); n += b.lines.length; });
-    if (cur.length) groups.push(cur);
+    const all = (list || []).map(strip).filter(Boolean), groups = [];
+    for (let i = 0; i < all.length; i += 6) groups.push(all.slice(i, i + 6));
+    if (!groups.length) groups.push([]);
+    const tex = o.tex ? paintTex(o.tex, o.paint) : '', note = o.note ? strip(o.note) : '';
     return groups.map((grp, gi) => {
-      const last = gi === groups.length - 1, texK = last && o.tex ? grp.length : -1;
-      const say = grp.map((x) => x.s);
+      const say = grp.slice(), texK = gi === groups.length - 1 && o.tex ? say.length : -1;
       if (texK >= 0) say.push(o.texSay || `In symbols: ${tSpeak(o.tex)}.`);
-      return { nocap: true, say,
+      const bits = []; grp.forEach((s, k) => mathBits(s).forEach((m) => bits.push([k, m])));
+      const claim = note || grp[0] || '';
+      return { say,
         draw(r, S) {
-          const C = WL.C, K = WL.lec.K;
-          head(r, S, kick, title + (gi ? ', continued' : ''));
-          let y = 140;
-          grp.forEach((x, k) => {
-            const a = S.at(k, 0.55);
-            if (a > 0) { const c = S.b === k ? C.ink : DIM; x.lines.forEach((L, i) => r.txt(L, 60, y + i * lh + (1 - a) * 5, { size, c, a })); }
-            y += x.lines.length * lh + 9;
-          });
-          if (texK >= 0) {
-            const a = S.at(texK, 0.6); if (a > 0) {
-              const sz = fitTex(r, o.tex, 34, 790), yy = Math.min(Math.max(y + 46, 330), 452);
-              r.rr(80, yy - 50, 800, 100, 12, { c: C.blue, w: 1.6, fill: '#0f141c', fa: 0.9, a });
-              K.tex(r, S, texK, o.tex, 480, yy, { size: sz });
-            }
+          const C = WL.C, K = WL.lec.K, top = head(r, S, kick, title + (gi ? ', continued' : '')) + 16;
+          if (!tex && o.demo && !small(r) && o.demo.anim && !o.demo.anim.stateful) {
+            const box = { x: 40, y: Math.max(top, 140), w: 470, h: 264 }, a = S.at(0, 0.8);
+            r.alpha(a, () => demoBox(r, S, o.demo, box));
+            if (claim) { const h = paraH(r, claim, 360, { size: 24, max: 8 }); para(r, claim, 548, Math.max(top, 272 - h / 2) + lineH(rs(r, 24)) / 2, 360, { size: 24, max: 8, a }); }
+            const sb = bits.filter(([k]) => S.b >= k).slice(-2);
+            sb.forEach(([k, m], i) => r.txt(uni(m), 275, 448 + i * 40, { size: rs(r, 26, 1.4), serif: true, align: 'center', c: i === sb.length - 1 ? C.ink : DIM, a: S.at(k, 0.6, 0.4), nofit: true }));
+            return;
           }
+          const cmax = small(r) && tex ? 3 : 5, ch = claim ? paraH(r, claim, 760, { size: 27, max: cmax }) + 30 : 0, bl = rs(r, 48);
+          const nb = Math.min(3, bits.length), H = (tex ? 112 : 0) + ch + (ch ? 34 : 0) + nb * bl + (say.length > 1 ? 30 : 0);
+          let y = mid(top, H);
+          if (tex) { K.tex(r, S, 0, tex, 480, y + 48, { size: fitTex(r, tex, 48, 840), dl: 0.2 }); y += 112; }
+          if (claim) {
+            const a = S.at(0, 0.6);
+            if (a > 0) { r.rr(80, y, 800, ch, 14, { c: C.blue, w: 1.3, fill: '#06111a', fa: 0.75, a: a * 0.9 }); para(r, claim, 480, y + 15 + lineH(rs(r, 27)) / 2, 760, { size: 27, max: cmax, align: 'center', a }); }
+            y += ch + 34;
+          }
+          const room = Math.max(0, Math.floor((516 - y) / bl)), shown = bits.filter(([k]) => S.b >= k).slice(-Math.min(3, room));
+          shown.forEach(([k, m], i) => r.txt(uni(m), 480, y + bl / 2 + i * bl, { size: rs(r, 31, 1.4), serif: true, align: 'center', c: i === shown.length - 1 ? C.ink : DIM, a: S.at(k, 0.6, 0.4), nofit: true }));
+          y += nb * bl;
+          /* how far the voice has gone through this board */
+          if (say.length > 1) { const n = say.length, x0 = 480 - (n - 1) * 9; for (let i = 0; i < n; i++) r.dot(x0 + i * 18, Math.min(y + 14, 520), { r: i === S.b ? 4.5 : 3, c: i <= S.b ? C.blue : 'rgba(236,236,236,0.25)', a: S.at(0, 0.6) }); }
         } };
     });
   }
+  /* a list, one point at a time, numbered in chalk circles; the oldest points leave a full board */
   function listScenes(kick, title, items, o = {}) {
-    const size = 21, lh = 29, maxW = 800;
-    const blocks = items.map((s) => ({ s: strip(s), lines: wrap(uni(strip(s)), size, maxW) })), groups = []; let cur = [], n = 0;
-    blocks.forEach((b) => { if (cur.length && n + b.lines.length > 10) { groups.push(cur); cur = []; n = 0; } cur.push(b); n += b.lines.length + 0.4; });
-    if (cur.length) groups.push(cur);
+    const all = (items || []).map(strip).filter(Boolean), groups = [];
+    for (let i = 0; i < all.length; i += 4) groups.push(all.slice(i, i + 4));
     return groups.map((grp, gi) => {
       const off = gi === 0 && o.intro ? 1 : 0;
-      return { nocap: true, say: (off ? [o.intro] : []).concat(grp.map((x) => x.s)),
+      return { say: (off ? [o.intro] : []).concat(grp),
         draw(r, S) {
-          const C = WL.C;
-          head(r, S, kick, title + (gi ? ', continued' : ''));
-          let y = 146;
-          grp.forEach((x, k) => {
-            const a = S.at(k + off, 0.55);
-            if (a > 0) { r.dot(66, y, { r: 4.5, c: col(o.dot || 'blue'), a }); const c = S.b === k + off ? C.ink : DIM; x.lines.forEach((L, i) => r.txt(L, 86, y + i * lh, { size, c, a })); }
-            y += x.lines.length * lh + 12;
-          });
-        } };
-    });
-  }
-  /* a worked example or a problem: the question, a pause to try it, the working line by line, the answer boxed */
-  function exampleScenes(kick, ex, o = {}) {
-    const q = strip(ex[0]), steps = (ex[1] || []).map(strip).filter(Boolean), ans = strip(ex[2] || '');
-    const qL = wrap(uni(q), 23, 840), sL = steps.map((s) => wrap(uni(s), 21, 790)), aL = ans ? wrap(uni('Answer: ' + ans), 21, 760) : [];
-    const parts = []; let cur = [], used = 0, budget = Math.max(3, 9 - qL.length - (o.pause ? 1 : 0));
-    sL.forEach((L, i) => { if (cur.length && used + L.length > budget) { parts.push(cur); cur = []; used = 0; budget = 8; } cur.push(i); used += L.length; });
-    parts.push(cur);
-    if (aL.length && cur.length && used + aL.length + 1 > budget) parts.push([]);
-    const prompt = o.prompt || 'Try it yourself before I go on.';
-    return parts.map((idx, pi) => {
-      const first = pi === 0, last = pi === parts.length - 1, say = [];
-      if (first) { say.push(`${o.say || 'A worked example.'} ${q}`); if (o.pause) say.push([prompt, o.pause]); }
-      const s0 = say.length; idx.forEach((i) => say.push(steps[i]));
-      const ak = last && ans ? say.length : -1; if (ak >= 0) say.push(`So the answer is: ${ans}`);
-      const sc = { nocap: true, say,
-        draw(r, S) {
-          const C = WL.C;
-          head(r, S, kick, o.title || 'Worked example');
-          let y = 140;
-          if (first) qL.forEach((L) => { r.txt(L, 60, y, { size: 23, c: C.ink, a: S.at(0, 0.6) }); y += 33; });
-          else wrap(uni(q), 17, 840, SANS).slice(0, 2).forEach((L) => { r.txt(L, 60, y, { size: 17, sans: true, c: C.dim }); y += 24; });
-          y += 16;
-          if (first && o.pause) { pauseRing(r, S, 1, 80, y + 4, 'Pause here and try it yourself'); if (S.b <= 1) return; }
-          idx.forEach((i, k) => {
-            const kk = s0 + k, a = S.at(kk, 0.55);
-            if (a > 0) { r.txt(String(i + 1), 64, y, { size: 16, sans: true, c: C.teal, a }); sL[i].forEach((l, j) => r.txt(l, 92, y + j * 30, { size: 21, c: S.b === kk ? C.ink : 'rgba(236,236,236,0.72)', a })); }
-            y += sL[i].length * 30 + 8;
-          });
-          if (ak >= 0) {
-            const a = S.at(ak, 0.6);
-            if (a > 0) { r.rr(70, y + 2, 820, 20 + aL.length * 30, 10, { c: C.yellow, w: 1.8, fill: '#16140c', fa: 0.6, a }); aL.forEach((l, j) => r.txt(l, 88, y + 26 + j * 30, { size: 21, c: C.ink, a })); }
+          const C = WL.C, dc = col(o.dot || 'blue'), top = head(r, S, kick, title + (gi ? ', continued' : '')) + 22, size = 25, gap = rs(r, 20);
+          const all = grp.map((x) => paraH(r, x, 760, { size, max: 4 }) + gap), total = all.reduce((s2, h) => s2 + h, 0);
+          const vis = grp.map((x, k) => k).filter((k) => S.b >= k + off || (k === 0 && S.t > 0.3 && !off));
+          if (!vis.length) return;
+          const hs = vis.map((k) => all[k]), first = fitFrom(hs, hs.length - 1, 516 - top);
+          let y = first ? top : mid(top, total);
+          for (let i = first; i < vis.length; i++) {
+            const k = vis[i], kk = k + off, a = S.at(kk, 0.55), cy = y + lineH(rs(r, size)) / 2;
+            r.circle(80, cy, rs(r, 15, 1.4), { c: dc, w: 2.2, a });
+            r.txt(String(gi * 4 + k + 1), 80, cy + 1, { size: rs(r, 15, 1.6), bold: true, c: dc, align: 'center', a, nofit: true });
+            para(r, grp[k], 112, cy, 760, { size, max: 4, a, c: S.b === kk ? C.ink : DIM });
+            y += hs[i];
           }
         } };
-      if (first && o.pause) sc.stop = { k: 1, off: beatLen(prompt) };
-      return sc;
     });
   }
-  function checkScene(kick, c) {
-    const q = strip(c[0]), a = strip(c[1]), qL = wrap(uni(q), 25, 780), aL = wrap(uni(a), 21, 760);
-    const prompt = 'Think about it for a moment.';
-    return { nocap: true, stop: { k: 1, off: beatLen(prompt) }, say: [`Quick check. ${q}`, [prompt, 4.5], `Here is the answer. ${a}`],
+  /* a common mistake written out, struck through once it is said, and what to do instead */
+  function mistakeScenes(items) {
+    const L = (items || []).filter((x) => x && x[0] && x[1]);
+    return L.map(([w0, r0], i) => {
+      const w = strip(w0), ok = strip(r0);
+      return { say: [`${i ? 'Another common mistake' : 'A common mistake'}: ${w}`, `Instead: ${ok}`],
+        draw(r, S) {
+          const C = WL.C, size = 27, sz = rs(r, size), lh = lineH(sz), ln = wrapB(uni(w), sz, 760).slice(0, 4), a = S.at(0, 0.55);
+          const top = head(r, S, 'Common mistakes', `Mistake ${i + 1} of ${L.length}`) + 28;
+          let y = mid(top, ln.length * lh + rs(r, 34) + paraH(r, ok, 760, { size, max: 5 }));
+          r.txt('✗', 76, y + lh / 2, { size: rs(r, 28), c: C.red, bold: true, align: 'center', a, nofit: true });
+          ln.forEach((l, j) => r.txt(l, 104, y + lh / 2 + j * lh, { size: sz, c: 'rgba(236,236,236,0.85)', a, nofit: true }));
+          const p = S.at(1, 0.9);
+          if (p > 0) { mc.font = `${sz}px ${BS}`; ln.forEach((l, j) => { const q = Math.max(0, Math.min(1, p * ln.length - j)); if (q > 0) r.line(100, y + lh / 2 + j * lh + 1, 100 + (mc.measureText(l).width + 8) * q, y + lh / 2 + j * lh + 3, { c: C.red, w: 3 }); }); }
+          y += ln.length * lh + rs(r, 34);
+          const b = S.at(1, 0.6);
+          if (b > 0) { r.txt('✓', 76, y + lh / 2, { size: rs(r, 28), c: C.green, bold: true, align: 'center', a: b, nofit: true }); para(r, ok, 104, y + lh / 2, 760, { size, max: 5, a: b }); }
+        } };
+    });
+  }
+  /* a worked example, a problem or an exam part: the question, a pause to try it (the lecture stops there), the working
+     line by line (mark-scheme points keep their M1, A1 and B1), the answer boxed */
+  function exampleScenes(kick, ex, o = {}) {
+    const q = strip(ex[0]), steps = (ex[1] || []).map(strip).filter(Boolean), ans = strip(ex[2] || '');
+    const prompt = o.prompt || 'Try it yourself before I go on.', say = [`${o.say || 'A worked example.'} ${q}`];
+    if (o.pause) say.push([prompt, o.pause]);
+    const s0 = say.length; steps.forEach((s) => say.push(s.replace(/^((?:[ABCM]\d\s*)+)/, (m) => m.trim().split(/\s+/).join(' and ') + ': ')));
+    const ak = ans ? say.length : -1; if (ans) say.push(`So the answer is: ${ans}`);
+    const tagOf = (s) => { const m = /^((?:[ABCM]\d\s*)+)/.exec(s); return m ? [m[1].trim(), s.slice(m[0].length)] : [null, s]; };
+    const sc = { say,
       draw(r, S) {
-        const C = WL.C;
-        head(r, S, kick, 'Quick check');
-        qL.forEach((L, i) => r.txt(L, 480, 176 + i * 36, { size: 25, align: 'center', a: S.at(0, 0.6) }));
-        const y0 = 176 + qL.length * 36 + 30;
-        pauseRing(r, S, 1, 380, y0 + 6, 'Think, then answer');
+        const C = WL.C; let y = head(r, S, kick, o.title || 'Worked example') + 12;
+        const working = S.b >= s0, qs = working ? 19 : 25, qmax = working ? (small(r) ? 1 : 2) : 6;
+        y += para(r, q, 56, y + lineH(rs(r, qs)) / 2, 848, { size: qs, max: qmax, c: working ? DIM : C.ink, a: S.at(0, 0.6) }) + rs(r, 16);
+        if (o.pause && S.b <= 1) { ring(r, S, 1, 480, Math.min(y + 74, 452), 'Try it first'); return; }
+        const size = 22, lh = lineH(rs(r, size)), endH = ak >= 0 && S.b >= ak ? paraH(r, 'Answer: ' + ans, 780, { size: 23, max: 3, bold: true }) + 40 : 0;
+        const shown = []; for (let k = 0; k < steps.length; k++) if (S.b >= s0 + k) shown.push(k);
+        const hs = shown.map((k) => paraH(r, tagOf(steps[k])[1], 760, { size, max: 4 }) + rs(r, 8)), first = shown.length ? fitFrom(hs, hs.length - 1, 520 - y - endH) : 0;
+        for (let i = first; i < shown.length; i++) {
+          const k = shown[i], kk = s0 + k, a = S.at(kk, 0.55), cy = y + lh / 2, [tag, txt] = tagOf(steps[k]);
+          if (tag) { mc.font = `600 ${rs(r, 15, 1.6)}px ${BS}`; const tw = mc.measureText(tag).width + 14; r.rr(58, cy - rs(r, 13, 1.6), tw, rs(r, 26, 1.6), 6, { c: C.yellow, w: 1.4, fill: '#141208', fa: 0.8, a }); r.txt(tag, 58 + tw / 2, cy + 1, { size: rs(r, 15, 1.6), bold: true, c: C.yellow, align: 'center', a, nofit: true }); }
+          else r.txt(String(k + 1), 72, cy, { size: rs(r, 16, 1.6), bold: true, c: C.blue, align: 'center', a, nofit: true });
+          para(r, txt, tag ? 132 : 96, cy, tag ? 724 : 760, { size, max: 4, a, c: S.b === kk ? C.ink : DIM });
+          y += hs[i];
+        }
+        if (ak >= 0) { const a = S.at(ak, 0.6); if (a > 0) { const h = endH - 40; r.rr(70, y + 6, 820, h + 22, 10, { c: C.yellow, w: 2, fill: '#141208', fa: 0.85, a }); para(r, 'Answer: ' + ans, 92, y + 17 + lineH(rs(r, 23)) / 2, 780, { size: 23, max: 3, a, bold: true }); } }
+      } };
+    if (o.pause) sc.stop = { k: 1, off: beatLen(prompt) };
+    return [sc];
+  }
+  function checkScene(kick, c) {
+    const q = strip(c[0]), a = strip(c[1]), prompt = 'Think about it for a moment.';
+    return { stop: { k: 1, off: beatLen(prompt) }, say: [`Quick check. ${q}`, [prompt, 4.5], `Here is the answer. ${a}`],
+      draw(r, S) {
+        const C = WL.C, top = head(r, S, kick, 'Quick check') + 22; let y = mid(top, paraH(r, q, 800, { size: 27, max: 5 }) + 150);
+        y += para(r, q, 480, y + lineH(rs(r, 27)) / 2, 800, { size: 27, max: 5, align: 'center', a: S.at(0, 0.6) }) + rs(r, 28);
+        ring(r, S, 1, 480, Math.min(y + 50, 460), '');
         const e = S.at(2, 0.6);
-        if (e > 0) { r.rr(110, y0 - 22, 740, aL.length * 30 + 30, 10, { c: C.green, w: 1.6, fill: '#0e1610', fa: 0.6, a: e }); aL.forEach((L, i) => r.txt(L, 480, y0 - 4 + i * 30 + 8, { size: 21, align: 'center', a: e })); }
+        if (e > 0) { const h = paraH(r, a, 740, { size: 23, max: 5 }); r.rr(100, y, 760, h + 26, 12, { c: C.green, w: 1.8, fill: '#07140c', fa: 0.85, a: e }); para(r, a, 480, y + 13 + lineH(rs(r, 23)) / 2, 740, { size: 23, max: 5, align: 'center', a: e }); }
       } };
   }
-  /* a multiple-choice question: the question and options with a pause to choose (the lecture stops there), then the right
-     option, picked out, and why it is right */
+  /* a multiple-choice question: the options as four cards, a pause to choose (the lecture stops there), then the right
+     card, picked out, and why it is right */
   function mcqScenes(kick, title, q, opts, k, why) {
     const Lt = 'ABCD', qs = plainTex(strip(q)), os = (opts || []).map((o) => plainTex(strip(o))), ws = plainTex(strip(why || ''));
-    const qL = wrap(uni(qs), 22, 840), oL = os.map((o, i) => wrap(uni(o), 19, 760)), qS = wrap(uni(qs), 17, 840, SANS).slice(0, 2), wL = wrap(uni(ws), 19, 800);
     const prompt = 'Choose your answer before I go on.';
-    const opt = (r, S, y, hi, a) => {
-      const C = WL.C;
-      oL.forEach((L, i) => {
-        const good = hi && i === k, c = hi ? (good ? C.ink : 'rgba(236,236,236,0.38)') : C.ink;
-        if (good) r.rr(64, y - 22, 836, L.length * 27 + 16, 9, { c: C.green, w: 1.6, fill: '#0e1610', fa: 0.6, a });
-        r.txt(Lt[i], 80, y, { size: 18, sans: true, c: good ? C.green : C.teal, a });
-        L.forEach((l, j) => r.txt(l, 110, y + j * 27, { size: 19, c, a }));
-        y += L.length * 27 + 14;
+    const gridH = (r) => { const one = small(r), tw = one ? 760 : 338, rows = one ? os.map((o, i) => [i]) : [[0, 1], [2, 3]]; return rows.reduce((s2, row) => s2 + Math.max(...row.map((i) => (os[i] != null ? paraH(r, os[i], tw, { size: 22, max: 4 }) : 0))) + rs(r, 22) + 12, 0); };
+    const grid = (r, y, reveal, a) => {
+      const C = WL.C, size = 22, one = small(r), cw = one ? 848 : 418, tw = one ? 760 : 338, lh = lineH(rs(r, size));
+      const rows = one ? os.map((o, i) => [i]) : [[0, 1], [2, 3]];
+      rows.forEach((row) => {
+        const hs = row.map((i) => (os[i] != null ? paraH(r, os[i], tw, { size, max: 4 }) : 0)), h = Math.max(...hs) + rs(r, 22);
+        row.forEach((i, j) => {
+          if (os[i] == null) return;
+          const x = 56 + j * (cw + 12), good = reveal && i === k, f = reveal && !good ? 0.45 : 1;
+          r.rr(x, y, cw, h, 12, { c: good ? C.green : 'rgba(236,236,236,0.24)', w: good ? 2.4 : 1.3, fill: good ? '#07140c' : '#0b0b0b', fa: 0.85, a: a * f });
+          r.circle(x + 30, y + h / 2, rs(r, 15, 1.5), { c: good ? C.green : C.blue, w: 2, a: a * f });
+          r.txt(good ? '✓' : Lt[i], x + 30, y + h / 2 + 1, { size: rs(r, 16, 1.6), bold: true, c: good ? C.green : C.blue, align: 'center', a: a * f, nofit: true });
+          para(r, os[i], x + (one ? 66 : 58), y + (h - hs[j]) / 2 + lh / 2, tw, { size, max: 4, a: a * f });
+        });
+        y += h + 12;
       });
       return y;
     };
-    const ask = { nocap: true, stop: { k: 1, off: beatLen(prompt) }, say: [`${kick === 'Exam practice' ? 'An exam-style question.' : 'Quick check.'} ${qs} ${os.map((o, i) => `${Lt[i]}: ${o}.`).join(' ')}`, [prompt, 5]],
+    const ask = { stop: { k: 1, off: beatLen(prompt) }, say: [`${kick === 'Exam practice' ? 'An exam-style question.' : 'Quick check.'} ${qs} ${os.map((o, i) => `${Lt[i]}: ${o}.`).join(' ')}`, [prompt, 5]],
       draw(r, S) {
-        head(r, S, kick, title);
-        let y = 146; qL.forEach((L) => { r.txt(L, 60, y, { size: 22, c: WL.C.ink, a: S.at(0, 0.6) }); y += 31; });
-        y = opt(r, S, y + 18, false, S.at(0, 0.8));
-        pauseRing(r, S, 1, 80, Math.min(y + 8, 500), 'Choose an answer');
+        const top = head(r, S, kick, title) + 12, qw = small(r) ? 720 : 760; let y = mid(top, paraH(r, qs, qw, { size: 25, max: 5 }) + rs(r, 18) + gridH(r));
+        y += para(r, qs, 56, y + lineH(rs(r, 25)) / 2, qw, { size: 25, max: 5, a: S.at(0, 0.6) }) + rs(r, 18);
+        grid(r, y, false, S.at(0, 0.8));
+        ring(r, S, 1, 884, 74, '');
       } };
-    const ans = { nocap: true, say: [`The answer is ${Lt[k]}: ${os[k] || ''}.`].concat(ws ? sents(ws) : []),
+    const ans = { say: [`The answer is ${Lt[k]}: ${os[k] || ''}.`].concat(ws ? sents(ws) : []),
       draw(r, S) {
-        const C = WL.C;
-        head(r, S, kick, title + ': the answer');
-        let y = 140; qS.forEach((L) => { r.txt(L, 60, y, { size: 17, sans: true, c: C.dim }); y += 24; });
-        y = opt(r, S, y + 26, true, 1);
-        const a = S.at(1, 0.6); if (a > 0 && wL.length) wL.slice(0, Math.max(1, Math.floor((520 - y) / 26))).forEach((L, j) => r.txt(L, 60, y + 8 + j * 26, { size: 19, c: C.greyB, a }));
+        const C = WL.C; let y = head(r, S, kick, title + ': the answer') + 12;
+        y += para(r, qs, 56, y + lineH(rs(r, 18)) / 2, 848, { size: 18, max: small(r) ? 1 : 2, c: DIM }) + rs(r, 14);
+        y = grid(r, y, true, 1) + 6;
+        const a = S.at(1, 0.6); if (a > 0 && ws && y < 500) para(r, ws, 56, y + lineH(rs(r, 20)) / 2, 848, { size: 20, max: Math.max(1, Math.floor((530 - y) / lineH(rs(r, 20)))), c: C.greyB, a });
       } };
     return [ask, ans];
   }
-  /* the derivation, two lines of working to a board: what the step does, the equation, and why it is allowed */
-  function derivationScenes(n) {
+  /* the derivation on the board, two steps to a board (one on a phone): what the step does, the equation written in
+     the topic's colours, and why it is allowed under the step being explained */
+  function derivationScenes(n, paint) {
     const all = (n.steps || []).map((s, i) => [s, i]).filter(([s]) => s && s.tex), out = [];
     for (let i0 = 0; i0 < all.length; i0 += 2) {
       const grp = all.slice(i0, i0 + 2).map(([s]) => s), idx = all.slice(i0, i0 + 2).map(([, i]) => i), say = [], bk = [];
       grp.forEach((s, k) => { const ks = say.length; say.push(`Step ${i0 + k + 1}. ${strip(s.say || '')}`); let kw = -1; if (s.why) { kw = say.length; say.push(`Why? ${strip(s.why)}`); } bk.push([ks, kw]); });
-      const sayL = grp.map((s) => wrap(uni(strip(s.say || '')), 18, 800, SANS).slice(0, 2));
-      const whyL = grp.map((s) => (s.why ? wrap(uni('Why? ' + strip(s.why)), 16, 790, SANS).slice(0, 3) : []));
+      const texs = grp.map((s) => paintTex(s.tex, paint));
       out.push({ nocap: true, say, dsteps: idx.map((i, k) => [i, bk[k][0]]),
         draw(r, S) {
-          const C = WL.C, K = WL.lec.K;
-          head(r, S, 'The derivation', i0 ? 'The derivation, continued' : 'Deriving it on the board');
+          const C = WL.C, K = WL.lec.K; let y = head(r, S, 'The derivation', i0 ? 'The derivation, continued' : 'Deriving it on the board') + 18;
           grp.forEach((s, k) => {
-            const y = 148 + k * 184, [ks, kw] = bk[k], a = S.at(ks, 0.5); if (a <= 0) return;
-            r.txt(String(i0 + k + 1), 64, y, { size: 16, sans: true, c: C.teal, a });
-            sayL[k].forEach((L, j) => r.txt(L, 92, y + j * 24, { size: 18, sans: true, c: S.b === ks ? C.ink : C.greyB, a }));
-            const ty = y + sayL[k].length * 24 + 30;
-            K.tex(r, S, ks, s.tex, 92, ty, { size: fitTex(r, s.tex, 30, 790), align: 'left', dl: 0.3 });
-            if (kw >= 0) {
-              const w = S.at(kw, 0.5);
-              if (w > 0) whyL[k].forEach((L, j) => r.txt(L, 92, ty + 42 + j * 21, { size: 16, sans: true, c: C.teal, a: w }));
-              if (S.b === kw) K.hl(r, S, kw, 84, ty - 27, 812, 54, { c: C.yellow });
-            }
+            const [ks, kw] = bk[k], a = S.at(ks, 0.5); if (a <= 0) return;
+            const cur = S.b >= ks && (k === grp.length - 1 || S.b < bk[k + 1][0]);
+            if (small(r) && !cur) return;
+            const cy = y + lineH(rs(r, 19)) / 2;
+            r.circle(72, cy, rs(r, 14, 1.5), { c: C.blue, w: 2, a });
+            r.txt(String(i0 + k + 1), 72, cy + 1, { size: rs(r, 15, 1.6), bold: true, c: C.blue, align: 'center', a, nofit: true });
+            const sh = para(r, strip(s.say || ''), 100, cy, 790, { size: 19, max: 2, c: cur ? C.greyB : DIM, a });
+            const tsz = fitTex(r, texs[k], 38, 800), th = Math.max(40, ((r.texSize && r.texSize(texs[k], tsz)) || { h: 40 }).h), ty = y + sh + 12 + th / 2;
+            K.tex(r, S, ks, texs[k], 100, ty, { size: tsz, align: 'left', dl: 0.3, a: cur ? 1 : 0.5 });
+            let yy = ty + th / 2 + 18;
+            if (kw >= 0 && cur) { const w = S.at(kw, 0.5); if (w > 0) yy += para(r, strip(s.why), 100, yy, 790, { size: 18, max: 3, c: C.blue, a: w }); }
+            y = yy + 24;
           });
         } });
     }
-    if (n.result) out.push({ nocap: true, say: [`Putting it together: ${tSpeak(n.result)}.`, 'That is the result. Everything else in this topic is a way of using it.'],
-      draw(r, S) {
-        const C = WL.C, K = WL.lec.K, a = S.at(0, 0.6);
-        head(r, S, 'The derivation', 'The result');
-        if (a > 0) { r.rr(70, 206, 820, 130, 14, { c: C.yellow, w: 2.2, fill: '#16140c', fa: 0.5, a }); K.tex(r, S, 0, n.result, 480, 271, { size: fitTex(r, n.result, 36, 760) }); }
-        const b = S.at(1, 0.6); if (b > 0) r.txt('Everything else in this topic is a way of using it.', 480, 388, { size: 20, sans: true, align: 'center', c: C.greyB, a: b });
-      } });
+    if (n.result) {
+      const res = paintTex(n.result, paint);
+      out.push({ say: [`Putting it together: ${tSpeak(n.result)}.`, 'That is the result. Everything else in this topic is a way of using it.'],
+        draw(r, S) {
+          const C = WL.C, K = WL.lec.K, a = S.at(0, 0.6); head(r, S, 'The derivation', 'The result');
+          if (a > 0) { r.rr(70, 196, 820, 136, 14, { c: C.yellow, w: 2.2, fill: '#141208', fa: 0.6, a }); K.tex(r, S, 0, res, 480, 264, { size: fitTex(r, res, 40, 760) }); }
+          const b = S.at(1, 0.6); if (b > 0) para(r, 'Everything else in this topic is a way of using it.', 480, 384, 800, { size: 20, align: 'center', c: C.greyB, a: b });
+        } });
+    }
     return out;
+  }
+  /* quick fire: short questions, ten seconds each, then the answer */
+  function quickScenes(ps) {
+    return ps.map((p, i) => ({ say: [`Quick fire ${i + 1}. ${strip(p.q)}`, 10, `Answer: ${strip(p.a)}.`, 0.6],
+      draw(r, S) {
+        const C = WL.C, top = head(r, S, 'Quick fire', `${i + 1} of ${ps.length}`) + 24; let y = mid(top, paraH(r, strip(p.q), 800, { size: 28, max: 6 }) + 150);
+        y += para(r, strip(p.q), 480, y + lineH(rs(r, 28)) / 2, 800, { size: 28, max: 6, align: 'center', a: S.at(0, 0.6) }) + rs(r, 26);
+        ring(r, S, 1, 480, Math.min(y + 48, 460), '', C.blue);
+        const e = S.at(2, 0.6);
+        if (e > 0) { const h = paraH(r, strip(p.a), 720, { size: 26, max: 3, bold: true }); r.rr(110, y, 740, h + 26, 12, { c: C.yellow, w: 2, fill: '#141208', fa: 0.85, a: e }); para(r, strip(p.a), 480, y + 13 + lineH(rs(r, 26)) / 2, 720, { size: 26, max: 3, align: 'center', bold: true, a: e }); }
+      } }));
   }
   /* the topic's own live animation, its timeline kept in step with the narration */
   function demoScene(n) {
@@ -2305,6 +2459,7 @@ WL.lecMeta = [{"id":"calculus","title":"Calculus: the derivative and the integra
     const steps = (g && g.s) || [], chapters = [];
     /* a visual lecture (js/tw-viz.js, js/viz/*.js), where one has been made: its chapters replace the text ones */
     const V = WL.vizLoad ? await WL.vizLoad(id).catch(() => null) : null, skip = new Set((V && V.skip) || []);
+    const paint = symColours([...((notes && notes.eqs) || []).map((e) => e[0]), ...((notes && notes.sec) || []).map((x) => x.eq), ...(n.steps || []).map((x) => x && x.tex), n.result, ...steps.map((x) => x && x[2] && x[2].e)]);
     /* 1. the question */
     const hook = g && g.h ? sents(g.h) : sents(n.idea || n.summary);
     const ch1 = [titleScene(n, st.name || '')];
@@ -2318,34 +2473,35 @@ WL.lecMeta = [{"id":"calculus","title":"Calculus: the derivative and the integra
     if (V) V.chapters.forEach(([name, list]) => chapters.push([name, list]));
     else if (steps.length) steps.forEach(([h, ps, o]) => {
       o = o || {}; const sc = [], name = strip(h);
-      sc.push(...textScenes('The idea', name, (ps || []).flatMap(sents), { tex: o.e }));
+      sc.push(...textScenes('The idea', name, (ps || []).flatMap(sents), { tex: o.e, paint, demo: n }));
       if (o.x) sc.push(...exampleScenes(name, o.x, { pause: 4 }));
       if (o.c) sc.push(checkScene(name, o.c));
       chapters.push([name, sc]);
     });
-    else if (notes && notes.sec) notes.sec.forEach((x) => chapters.push([strip(x.h), textScenes('The idea', strip(x.h), (x.p || []).flatMap(sents).concat(x.box ? sents(x.box) : []), { tex: x.eq })]));
+    else if (notes && notes.sec) notes.sec.forEach((x) => chapters.push([strip(x.h), textScenes('The idea', strip(x.h), (x.p || []).flatMap(sents).concat(x.box ? sents(x.box) : []), { tex: x.eq, note: x.box, paint, demo: n })]));
     /* 4. the derivation (a visual lecture that draws its own may leave it out; it comes back if the lecture is short) */
-    const deriv = ['The derivation', skip.has('derivation') ? [] : derivationScenes(n)];
+    const deriv = ['The derivation', skip.has('derivation') ? [] : derivationScenes(n, paint)];
     chapters.push(deriv);
     /* 5. why it has to be so */
     const why = [];
-    if (fy && fy[1]) why.push(...textScenes('Why it has to be so', 'The picture', sents(fy[1])));
-    if (fy && fy[2]) why.push(...textScenes('Why it has to be so', 'Why it must be so', sents(fy[2])));
-    if (fy && fy[3]) why.push(...textScenes('Why it has to be so', 'A rough number', sents(fy[3])));
+    if (fy && fy[1]) why.push(...textScenes('Why it has to be so', 'The picture', sents(fy[1]), { paint }));
+    if (fy && fy[2]) why.push(...textScenes('Why it has to be so', 'Why it must be so', sents(fy[2]), { paint }));
+    if (fy && fy[3]) why.push(...textScenes('Why it has to be so', 'A rough number', sents(fy[3]), { paint }));
     chapters.push(['Why it has to be so', why]);
     /* 6. where it breaks */
     const brk = [], asm = (n.assumptions || n.dassume || []).map(strip).filter(Boolean);
     if (asm.length) brk.push(...listScenes('Where it breaks', 'What we assumed', asm, { intro: 'Every result rests on assumptions. Here are the ones this one needs.', dot: 'gold' }));
-    if (fy && fy[4]) brk.push(...textScenes('Where it breaks', 'What the picture leaves out', sents(fy[4])));
+    if (fy && fy[4]) brk.push(...textScenes('Where it breaks', 'What the picture leaves out', sents(fy[4]), { paint }));
     chapters.push(['Where it breaks', brk]);
     /* 7. common mistakes */
-    chapters.push(['Common mistakes', g && g.m && g.m.length ? listScenes('Common mistakes', 'Mistakes to avoid', g.m.map(([a, b]) => `${strip(a)} ${strip(b)}`), { intro: 'Now the mistakes students make most often here, and what to do instead.', dot: 'red' }) : []]);
+    chapters.push(['Common mistakes', g && g.m && g.m.length ? mistakeScenes(g.m) : []]);
     /* 8. solving problems: medium ones first, then hard, then the rest */
     const solve = [];
     if (notes && notes.how && notes.how.length) solve.push(...listScenes('Solving problems', 'How to attack a problem', notes.how, { intro: 'When you meet a problem on this topic, work through these steps.' }));
     const rank = (l) => (l === 2 ? 0 : l === 3 ? 1 : 2);
     const probs = ((notes && notes.probs) || []).filter((p) => p && p.q && p.a && (p.s || []).length).map((p, i) => [p, i]).sort((a, b) => rank(a[0].l) - rank(b[0].l) || a[1] - b[1]).map((x) => x[0]);
-    let pk = 0; const addProblem = () => { const p = probs[pk++]; if (p) solve.push(...problemScenes(p, pk)); return !!p; };
+    const used = new Set(); let pk = 0, np = 0;
+    const addProblem = () => { while (pk < probs.length && used.has(probs[pk])) pk++; const p = probs[pk++]; if (!p) return false; used.add(p); solve.push(...problemScenes(p, ++np)); return true; };
     addProblem(); addProblem();
     chapters.push(['Solving problems', solve]);
     /* 9. check your understanding: the topic's concept questions, a pause to choose before the answer */
@@ -2360,10 +2516,15 @@ WL.lecMeta = [{"id":"calculus","title":"Calculus: the derivative and the integra
     let xk = 0; const addExam = () => {
       const x = xqs[xk++]; if (!x) return false;
       if (x.t === 'mcq') exam.push(...mcqScenes('Exam practice', `Multiple choice, ${['easy', 'medium', 'hard'][(x.d || 2) - 1] || 'medium'}`, x.q, x.o, x.k, x.w));
-      else (x.p || []).filter((p) => p.ms && p.ms.length).slice(0, 2).forEach((p, j) => exam.push(...exampleScenes('Exam practice', [plainTex(`${j ? '' : strip(x.q) + ' '}${strip(p.q)} [${p.m} mark${p.m > 1 ? 's' : ''}]`), p.ms.map((m) => plainTex(strip(m)).replace(/^(?:[ABCM]\d\s*)+/, '')), p.a ? plainTex(strip(p.a)) : ''], { title: 'An exam-style question', say: j ? 'The next part.' : 'An exam-style question.', pause: 6, prompt: 'Try it first: write your answer, then press play for the mark scheme.' })));
+      else (x.p || []).filter((p) => p.ms && p.ms.length).slice(0, 2).forEach((p, j) => exam.push(...exampleScenes('Exam practice', [plainTex(`${j ? '' : strip(x.q) + ' '}${strip(p.q)} [${p.m} mark${p.m > 1 ? 's' : ''}]`), p.ms.map((m) => plainTex(strip(m))), p.a ? plainTex(strip(p.a)) : ''], { title: 'An exam-style question', say: j ? 'The next part.' : 'An exam-style question.', pause: 6, prompt: 'Try it first: write your answer, then press play for the mark scheme.' })));
       return true;
     };
     chapters.push(['Exam practice', exam]);
+    /* quick fire: the short questions, ten seconds each */
+    const quickPool = ((notes && notes.probs) || []).filter((p) => p && p.q && p.a && p.l === 1 && strip(p.a).length <= 48 && strip(p.q).length <= 230), quick = [];
+    let qk = 0; const addQuick = () => { while (qk < quickPool.length && used.has(quickPool[qk])) qk++; const p = quickPool[qk++]; if (!p) return false; used.add(p); quick.push(p); return true; };
+    for (let k = 0; k < 3; k++) addQuick();
+    const qfCh = ['Quick fire', []]; chapters.push(qfCh);
     /* 9. summary */
     const sum = [];
     if (V && V.summary) sum.push(...V.summary);
@@ -2376,9 +2537,10 @@ WL.lecMeta = [{"id":"calculus","title":"Calculus: the derivative and the integra
           head(r, S, 'Summary', 'The equations to keep');
           E.forEach(([t, m], i) => {
             const x = 70 + (i % 2) * 420, y = 172 + Math.floor(i / 2) * 112, a = S.at(i + 1, 0.55); if (a <= 0) return;
-            r.rr(x, y - 44, 400, 96, 10, { c: S.b === i + 1 ? C.yellow : C.blueE, w: 1.4, fill: '#0f141c', fa: 0.7, a });
-            K.tex(r, S, i + 1, t, x + 200, y - 8, { size: fitTex(r, t, 26, 370) });
-            r.txt(wrap(uni(strip(m)), 14, 370, SANS)[0] || '', x + 200, y + 32, { size: 14, sans: true, align: 'center', c: C.dim, a });
+            const pt = paintTex(t, paint);
+            r.rr(x, y - 44, 400, 96, 10, { c: S.b === i + 1 ? C.yellow : 'rgba(236,236,236,0.22)', w: 1.4, fill: '#0b0b0b', fa: 0.8, a });
+            K.tex(r, S, i + 1, pt, x + 200, y - 8, { size: fitTex(r, pt, 26, 370) });
+            r.txt(wrapB(uni(strip(m)), rs(r, 14, 1.6), 370)[0] || '', x + 200, y + 32, { size: rs(r, 14, 1.6), align: 'center', c: C.dim, a, nofit: true });
           });
         } });
     }
@@ -2392,9 +2554,11 @@ WL.lecMeta = [{"id":"calculus","title":"Calculus: the derivative and the integra
     chapters.push(['Summary', sum]);
     /* about seventeen minutes: problems, checks and exam questions in turn until it is long enough, then the derivation */
     let secs = secsOf(chapters), guard = 0;
-    const adders = [addProblem, addCheck, addExam]; let ai = 0, dead = 0;
-    while (secs < MIN_SECS && dead < adders.length && guard++ < 60) { if (adders[ai++ % adders.length]()) { dead = 0; secs = secsOf(chapters); } else dead++; }
-    if (secs < MIN_SECS && !deriv[1].length) { deriv[1] = derivationScenes(n); secs = secsOf(chapters); }
+    const adders = [addProblem, addCheck, addExam, addQuick]; let ai = 0, dead = 0;
+    const qfSync = () => { qfCh[1] = quickScenes(quick); };
+    qfSync();
+    while (secs < MIN_SECS && dead < adders.length && guard++ < 60) { if (adders[ai++ % adders.length]()) { dead = 0; qfSync(); secs = secsOf(chapters); } else dead++; }
+    if (secs < MIN_SECS && !deriv[1].length) { deriv[1] = derivationScenes(n, paint); secs = secsOf(chapters); }
     const spec = { id: 't-' + id, title: strip(n.title), sub: strip(n.summary), level: st.name || '', topics: [id], thumb: [0, 3], refs: [], chapters: chapters.filter(([, l]) => l.length) };
     spec.secs = secsOf(spec.chapters);
     cache[id] = spec; SECS[id] = spec.secs; KEPT.push(id);
@@ -2451,6 +2615,7 @@ WL.lecMeta = [{"id":"calculus","title":"Calculus: the derivative and the integra
           <button type="button" class="btn small ghost" data-tl-note>Add a note here</button>
           <label class="tl-stop"><input type="checkbox" data-tl-stop${stopOn() ? ' checked' : ''}> Stop at each problem so I can try it</label>
           <a class="btn small ghost" href="#t-${id}">Open the topic page</a>
+          ${window.FreshReport ? '<button type="button" class="btn small ghost" data-tl-rep>Report a mistake</button>' : ''}
         </div>
         <p class="tl-paused" role="status" hidden></p>
         <form class="tl-noteform" hidden><label for="tl-nt">Your note at <span data-tl-at>0:00</span></label><textarea id="tl-nt" rows="2" maxlength="1000" placeholder="What you want to remember from this moment"></textarea><div class="row"><button type="submit" class="btn small primary">Save the note</button><button type="button" class="btn small ghost" data-tl-cancel>Cancel</button></div></form>
@@ -2506,6 +2671,7 @@ WL.lecMeta = [{"id":"calculus","title":"Calculus: the derivative and the integra
           const b = e.target.closest('[data-g]'); if (b) { P.seekG(+b.dataset.g); P.play(); host.scrollIntoView({ block: 'nearest', behavior: WL.reduced ? 'auto' : 'smooth' }); return; }
           if (e.target.closest('[data-tl-note]')) { P.pause(); noteG = P.g; form.hidden = false; ta.value = ''; view.querySelector('[data-tl-at]').textContent = mmss(noteG); ta.focus(); return; }
           if (e.target.closest('[data-tl-cancel]')) { form.hidden = true; return; }
+          if (e.target.closest('[data-tl-rep]') && window.FreshReport) { P.pause(); FreshReport.open('physics', `Twistor · lecture “${spec.title}” at ${mmss(P.g)}`); return; }
           const del = e.target.closest('[data-tl-del]'); if (del) { const o = nget(); o[spec.id] = (o[spec.id] || []).filter((x) => String(x.at) !== del.dataset.tlDel); nput(o); drawNotes(); return; }
           if (e.target.closest('[data-tl-ask]') && WL.tutor) {
             const s = PL.scenes[P.si], ch = PL.chapters[s.ci];
@@ -3845,6 +4011,26 @@ WL.lecMeta = [{"id":"calculus","title":"Calculus: the derivative and the integra
   WL.pages.today = { match: (h) => h === 'today' || h === 'today-mix', nav: 'study', render(h, view) { round(view, h === 'today-mix'); } };
   const D = (WL.desk = { badge, dueCounts, minutes, breakdown, nextDue, when, nextLesson, build, interleave, cqShare: 0.5, cur: () => (R ? R.Q[R.k] || null : null) });   // cqShare: how often a due topic is checked with a concept question
 })();
+/* Twistor — studies of what helps (A/B tests), kept in this browser. A study puts this browser at random, for good,
+   in group A (the usual way) or group B (one thing done differently). What it measures stays here: the Activity page
+   shows the student their group, their result and an anonymous code (only the group and the numbers) that they can
+   choose to send to a teacher, who can then compare the groups. Nothing is sent by the page, and a student in group B
+   can go back to the usual way at any time.
+   Study "pretest": do Think first questions before a lecture help? Group B answers the same questions only after it;
+   both groups are compared on the questions answered after the lecture. */
+(function () {
+  const WL = (window.WL = window.WL || {});
+  const KEY = 'wl-ab';
+  const get = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } };
+  const put = (o) => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} };
+  WL.ab = {
+    /* this browser's group in a study, given the first time it is asked for; 'out' (left the study) reads as A */
+    arm(id) { const o = get(); if (o[id] === 'out') return 'A'; if (o[id] !== 'A' && o[id] !== 'B') { o[id] = Math.random() < 0.5 ? 'A' : 'B'; o[id + '@'] = Date.now(); put(o); } return o[id]; },
+    seen(id) { return get()[id] || null; },
+    since(id) { return +get()[id + '@'] || 0; },
+    leave(id) { const o = get(); o[id] = 'out'; put(o); }
+  };
+})();
 /* Twistor — concept checks ("Think first").
    Two multiple-choice questions per school physics topic, written around the ideas people most often get wrong there.
    The learner answers them before the lecture (a prediction: nothing is marked), then again after it, when each option
@@ -3953,9 +4139,10 @@ WL.lecMeta = [{"id":"calculus","title":"Calculus: the derivative and the integra
         ${qsHTML(Q, 'res', { sel: st.post, pre: st.pre, locked: true, reveal: true })}
         ${miss ? `<p class="cc-foot">${miss === 1 ? 'The question you missed comes' : 'The questions you missed come'} back in tomorrow’s review, until the idea holds.</p>` : n0 != null && n0 < n1 ? '<p class="cc-foot">That change is the point of the lecture. Both ideas come back in your reviews.</p>' : ''}
       </section>`;
-    } else if (st.pre || st.skip || done) {
+    } else if (st.pre || st.skip || done || (WL.ab && WL.ab.arm('pretest') === 'B')) {
       const again = !!st.pre;
       if (again) a = '<p class="cc-locked">Your answers are locked in. The lecture deals with both questions, and you answer them again after it.</p>';
+      else if (!st.skip && !done && WL.ab && WL.ab.arm('pretest') === 'B') a = '<p class="cc-locked">In a Fresh study, this browser answers the concept check after the lecture, not before it. <a href="#activity">About the study</a></p>';
       const show = open || (again && watched);
       b = `<section class="cc cc-post${show ? '' : ' is-shut'}" aria-labelledby="cc-h-post">
         <div class="cc-head"><h3 id="cc-h-post">${again ? 'Now answer again' : 'Check your understanding'}</h3><p>${again ? `The same ${Q.length === 1 ? 'question' : 'questions'}. Has the lecture changed your mind?` : `${nWord(Q.length)} on the ideas people most often get wrong in this topic.`}</p></div>
@@ -4007,6 +4194,13 @@ WL.lecMeta = [{"id":"calculus","title":"Calculus: the derivative and the integra
     render(id, root);
   }
   /* before and after, over every topic answered both times */
+  /* every topic answered after its lecture since this browser joined the pretest study, whether or not the questions
+     came before it too (so the groups are compared as they were given, not by what each student chose) */
+  function study() {
+    const T = store().t, t0 = WL.ab ? WL.ab.since('pretest') : 0; let topics = 0, n = 0, post = 0;
+    Object.keys(T).forEach((id) => { const x = T[id]; if (!x.post || !x.nq || !N()[id] || (x.t1 || 0) < t0) return; topics++; n += x.nq; post += x.n1 || 0; });
+    return { topics, n, post };
+  }
   function summary() {
     const T = store().t; let topics = 0, n = 0, pre = 0, post = 0;
     Object.keys(T).forEach((id) => { const x = T[id]; if (!x.pre || !x.post || !x.nq || !N()[id]) return; topics++; n += x.nq; pre += x.n0 || 0; post += x.n1 || 0; });
@@ -4023,7 +4217,7 @@ WL.lecMeta = [{"id":"calculus","title":"Calculus: the derivative and the integra
     else if (k === chosen) { label.classList.add('is-wrong'); label.insertAdjacentHTML('beforeend', '<span class="cc-mark" role="img" aria-label="your answer, not right">✗</span>'); }
   }
   const slot = (which) => `<div class="cc-slot" data-cc="${which}"></div>`;
-  WL.concept = { has, load, get, ensure, ready, prob, grade, pick, mount, lectureDone, summary, slot, state, reveal, L };
+  WL.concept = { has, load, get, ensure, ready, prob, grade, pick, mount, lectureDone, summary, study, slot, state, reveal, L };
 })();
 /* Twistor — practice pager. The topic questions are shown one at a time, the way exam-question sites lay them out:
    difficulty chips (Easy / Medium / Hard), a numbered navigator that shows which are answered and how, one question

@@ -462,7 +462,7 @@
   if (G.top !== G || G.__freshlyLoaded) return;   // never inside frames (Economics' tools open old pages in frames)
   G.__freshlyLoaded = true;
 
-  const VERSION = '11';
+  const VERSION = '12';
   const me = document.currentScript || document.getElementById('freshly-boot') || document.querySelector('script[src*="freshly/freshly.js"]');
   if (!me || !me.src) return;
   const BASE = new URL('./', me.src);           // …/freshly/
@@ -611,15 +611,50 @@
     maybeNudge();
   }
 
-  /* ---------- on touch phones the floating buttons step aside while you read down the page ---------- */
-  let lastY = 0, tucked = false;
+  /* ---------- on touch phones the floating buttons step aside while you read down the page, and whenever they
+     would cover one of the page's own controls (a tab, a play button, a link) where the page has stopped ---------- */
+  let lastY = 0, tucked = false, scrollTuck = false, covered = false;
   const smallMQ = matchMedia('(max-width: 760px) and (pointer: coarse)');
+  const CTRL = 'a[href], button, summary, input, select, textarea, label, [role="button"], [role="tab"], [tabindex]:not([tabindex="-1"])';
+  // where a fixed button sits when it is showing (its position whether or not it has stepped aside)
+  function home(el) {
+    const w = el.offsetWidth, ht = el.offsetHeight; if (!w || !ht) return null;
+    const cs = getComputedStyle(el), vw = document.documentElement.clientWidth || innerWidth, vh = innerHeight;
+    const l = cs.left !== 'auto' ? parseFloat(cs.left) : vw - parseFloat(cs.right) - w, t = cs.top !== 'auto' ? parseFloat(cs.top) : vh - parseFloat(cs.bottom) - ht;
+    return isFinite(l) && isFinite(t) ? { l, t, r: l + w, b: t + ht } : null;
+  }
+  // a control of the page (not one in a fixed bar, which place() already keeps clear) under any of these boxes
+  function controlUnder(boxes, skip) {
+    for (const r of boxes) {
+      if (!r) continue;
+      for (const x of [r.l + 8, (r.l + r.r) / 2, r.r - 8]) for (const y of [r.t + 8, (r.t + r.b) / 2, r.b - 8]) {
+        let list = [];
+        try { list = document.elementsFromPoint(x, y); } catch (e) { }
+        for (const el of list) {
+          if (el === host || el === document.body || el === document.documentElement || (skip && skip.contains(el))) continue;
+          const c = el.closest && el.closest(CTRL);
+          if (c && !fixedAncestor(c)) return true;
+          break;
+        }
+      }
+    }
+    return false;
+  }
+  function checkCover() {
+    const g = document.querySelector('.gisp-floating');
+    const now = smallMQ.matches && !!launcher && !(panel && !panel.hidden) && controlUnder([home(launcher), g && home(g)], g);
+    if (now !== covered) { covered = now; applyTuck(); }
+  }
+  function applyTuck() {
+    const want = scrollTuck || covered;
+    if (want !== tucked) { tucked = want; document.documentElement.classList.toggle('fresh-tuck', tucked); if (host) host.classList.toggle('is-tucked', tucked); if (tucked) dropNudge(); }
+  }
   function tuck() {
     const y = scrollY, small = smallMQ.matches;
     const nearEnd = y + innerHeight > document.documentElement.scrollHeight - 140;
-    const want = small && !(panel && !panel.hidden) && !nearEnd && y > 160 && y > lastY + 4 ? true : (y < lastY - 4 || nearEnd || !small || (panel && !panel.hidden) ? false : tucked);
+    scrollTuck = small && !(panel && !panel.hidden) && !nearEnd && y > 160 && y > lastY + 4 ? true : (y < lastY - 4 || nearEnd || !small || (panel && !panel.hidden) ? false : scrollTuck);
     lastY = y;
-    if (want !== tucked) { tucked = want; document.documentElement.classList.toggle('fresh-tuck', tucked); if (host) host.classList.toggle('is-tucked', tucked); }
+    applyTuck();
   }
 
   /* ---------- placement: bottom-left, above any bottom tab bar, beside any left rail ---------- */
@@ -632,6 +667,7 @@
   }
   function place() {
     if (!host || !launcher) return;
+    checkCover();
     const vw = document.documentElement.clientWidth || innerWidth, vh = innerHeight;
     const gap = vw < 640 ? 12 : 16;
     let lift = 0, shift = 0;
@@ -689,17 +725,23 @@
     if (nudge) { nudge.style.setProperty('--fy-bottom', bottom + 'px'); nudge.style.setProperty('--fy-left', left + 'px'); }
   }
 
-  function maybeNudge() {
+  // The hello waits while the page shows its own guide or a dialog, while the buttons have stepped aside, and while
+  // it would cover one of the page's controls (a lecture's play button), and tries again a little later.
+  function maybeNudge(tries = 0) {
     const s = store.read(); if (s.nudged || msgs.length) return;
     setTimeout(() => {
       if (!panel.hidden || store.read().nudged) return;
-      store.write({ nudged: true });
+      const later = () => { if (tries < 15) maybeNudge(tries + 1); };
+      if (tucked || document.querySelector('[aria-modal="true"], dialog[open]')) return later();
       nudge = h('div', { class: 'fy-nudge', role: 'status' }, h('span', { text: 'Hi, I’m Freshly! Ask me where anything is on Fresh.' }),
         h('button', { type: 'button', class: 'fy-nudge-x', 'aria-label': 'Dismiss', onclick: () => dropNudge() }, svg(ICON.close)));
       nudge.addEventListener('click', e => { if (!e.target.closest('.fy-nudge-x')) { dropNudge(); toggle(true); } });
       shadow.append(nudge); lastPlace = ''; place();
+      const r = nudge.getBoundingClientRect();
+      if (controlUnder([{ l: r.left, t: r.top, r: r.right, b: r.bottom }])) { dropNudge(); return later(); }
+      store.write({ nudged: true });
       setTimeout(dropNudge, 9000);
-    }, 3500);
+    }, tries ? 4000 : 3500);
   }
   function dropNudge() { if (nudge) { nudge.remove(); nudge = null; } }
 

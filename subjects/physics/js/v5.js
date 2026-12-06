@@ -268,7 +268,7 @@ const TX = (() => {
   function restore(sp) { if (sp.dataset.raw != null) { sp.innerHTML = sp.dataset.raw; sp.removeAttribute('data-tex'); } }
   function flush() {
     sched = 0; if (!pend.size) return;
-    if (!ready()) { window.addEventListener('wl-tex-ready', flush, { once: true }); return; }
+    if (!ready()) { window.addEventListener('wl-tex-ready', flush, { once: true }); if (window.__mjLoad) window.__mjLoad(); return; }
     const L = [...pend].filter((x) => x.isConnected); pend.clear(); if (!L.length) return;
     const run = () => MathJax.typesetPromise(L).then(() => { L.forEach((sp) => { if (sp.querySelector('mjx-merror, [data-mjx-error]') || /\\\(/.test(sp.textContent)) restore(sp); }); fitMx(L); }).catch(() => L.forEach(restore));
     MathJax.startup.promise = (MathJax.startup.promise || Promise.resolve()).then(run, run);

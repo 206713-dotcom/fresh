@@ -88,6 +88,44 @@
     return any ? got : null;
   };
 
+  /* ---------- method marks from the working ----------
+     Cambridge gives C1 and M1 for a right equation or substitution even when the answer is wrong, B1 for a value
+     stated, and A1 for a right value that follows them. A numerical part can be answered with its working, one step
+     per line; when the answer is still wrong after the second try, each mark-scheme point found in the working is
+     ticked: a C1, M1 or B1 by any value it writes that the question does not give (or the value of a sum it writes:
+     3.0/0.030 gives 100), an A1 only by the value it arrives at, written out, after its C1 or M1. The student can
+     change any tick. */
+  const nearV = (a, b) => isFinite(a) && isFinite(b) && Math.abs(a - b) <= 1e-9 + 0.006 * Math.abs(b);
+  function arith(src) {
+    const t = String(src).replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/[−–]/g, '-').replace(/\s+/g, '');
+    if (!/\d/.test(t) || /[^-+*/^().\d]/.test(t)) return NaN;
+    let i = 0;
+    const num = () => { const m = /^\d*\.?\d+(?:e[-+]?\d+)?/.exec(t.slice(i)); if (!m) throw 0; i += m[0].length; return +m[0]; };
+    const atom = () => { if (t[i] === '(') { i++; const v = expr(); if (t[i++] !== ')') throw 0; return v; } if (t[i] === '-') { i++; return -atom(); } return num(); };
+    const pow = () => { const b = atom(); if (t[i] === '^') { i++; return Math.pow(b, pow()); } return b; };
+    const term = () => { let v = pow(); while (t[i] === '*' || t[i] === '/') { const o = t[i++], w = pow(); v = o === '*' ? v * w : v / w; } return v; };
+    const expr = () => { let v = term(); while (t[i] === '+' || t[i] === '-') { const o = t[i++], w = term(); v = o === '+' ? v + w : v - w; } return v; };
+    try { const v = expr(); return i === t.length ? v : NaN; } catch (e) { return NaN; }
+  }
+  const numsOf = (s) => (WL.grade && WL.grade.nums ? WL.grade.nums(s) : (String(s).match(/-?\d+(?:\.\d+)?/g) || []).map(Number));
+  XQ.methodTicks = function (p, work, qText) {
+    const G = numsOf(qText), given = (v) => G.some((g) => nearV(g, v)), said = [], sums = [];
+    String(work || '').split(/\n|;/).forEach((ln) => { numsOf(ln).forEach((n) => said.push(n)); ln.split(/=|≈|,/).forEach((sd) => { const v = arith(sd); if (isFinite(v)) sums.push(v); }); });
+    const all = said.concat(sums); let mOK = true;
+    return (p.ms || []).map((line) => {
+      const m = /^\s*((?:[ABCM]\d\s*)+)/.exec(line), kind = m ? m[1].trim()[0] : '', body = m ? line.slice(m[0].length) : line;
+      const plain = body.replace(/\$/g, '').replace(/\\(?:times|cdot)/g, '*').replace(/\\[a-zA-Z]+/g, ' ').replace(/[{}]/g, '');
+      const vals = numsOf(plain).filter((v) => !given(v)); plain.split(/=|≈/).forEach((sd) => { const v = arith(sd); if (isFinite(v) && !given(v)) vals.push(v); });
+      const L = numsOf(plain), key = L.length ? L[L.length - 1] : null;
+      let ok = false;
+      if (kind === 'A') ok = key != null && !given(key) && mOK && said.some((w) => nearV(w, key));
+      else if (kind) ok = vals.some((v) => all.some((w) => nearV(w, v)));
+      if (kind === 'M' || kind === 'C') mOK = ok || !vals.length;
+      return ok;
+    });
+  };
+
+  const REP = '<p class="xq-rep"><button type="button" class="linkbtn" data-rep>Report a mistake</button></p>';
   /* ---------- one question ---------- */
   function card(id, x, k, n) {
     const rec = recOf(id, k), m = marksOf(x), got = gotOf(x, rec);
@@ -97,18 +135,18 @@
       const sel = rec.sel;
       const opts = x.o.map((o, i) => `<button type="button" class="xq-o${sel != null ? (i === x.k ? ' right' : i === sel ? ' wrong' : '') : ''}" data-o="${i}"${sel != null ? ' disabled' : ''}><b>${'ABCD'[i]}</b><span>${pr(o)}</span></button>`).join('');
       return `<li class="xqc" data-k="${k}">${head}${stem}<div class="xq-opts">${opts}</div>
-        <div class="xq-why"${sel != null ? '' : ' hidden'}><p><b>${sel === x.k ? 'Right.' : `The answer is ${'ABCD'[x.k]}.`}</b> ${pr(x.w || '')}</p><button type="button" class="linkbtn" data-redo>Try again later</button></div></li>`;
+        <div class="xq-why"${sel != null ? '' : ' hidden'}><p><b>${sel === x.k ? 'Right.' : `The answer is ${'ABCD'[x.k]}.`}</b> ${pr(x.w || '')}</p><button type="button" class="linkbtn" data-redo>Try again later</button></div>${REP}</li>`;
     }
     const parts = (x.p || []).map((p, j) => {
       const r = (rec.p || {})[j] || {}, L = x.p.length > 1 ? `<b>(${'abcdefgh'[j]})</b> ` : '';
       const input = p.n
-        ? `<div class="xqp-in"><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Answer to part ${j + 1}" placeholder="Your answer" value="${esc(r.v || '')}"${r.ok ? ' disabled' : ''}>${p.u ? `<span class="xq-u">${pr(p.u)}</span>` : ''}<button type="button" class="btn small" data-chk="${j}"${r.ok ? ' disabled' : ''}>Check</button><span class="xq-fb" aria-live="polite">${r.ok ? '<span class="ok">Right</span>' : r.v ? '<span class="no">Not yet</span>' : ''}</span></div>`
+        ? `<div class="xqp-in"><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Answer to part ${j + 1}" placeholder="Your answer" value="${esc(r.v || '')}"${r.ok ? ' disabled' : ''}>${p.u ? `<span class="xq-u">${pr(p.u)}</span>` : ''}<button type="button" class="btn small" data-chk="${j}"${r.ok ? ' disabled' : ''}>Check</button><span class="xq-fb" aria-live="polite">${r.ok ? '<span class="ok">Right</span>' : r.v ? '<span class="no">Not yet</span>' : ''}</span></div>`.replace(/<\/div>$/, '') + `</div><label class="sr" for="xw-${k}-${j}">Working for part ${j + 1}</label><textarea class="xqp-work" id="xw-${k}-${j}" rows="2" spellcheck="false" placeholder="Working, one step per line (optional: it can earn C1 and M1 marks)"${r.ok ? ' disabled' : ''}>${esc(r.w || '')}</textarea>`
         : `<textarea rows="3" aria-label="Answer to part ${j + 1}" placeholder="Write your answer, then open the mark scheme">${esc(r.v || '')}</textarea>`;
       const open = r.ok || r.ms;
-      const ms = `<div class="xqp-ms"${open ? '' : ' hidden'}><p class="xqp-msh">Mark scheme <small>${p.n ? 'tick the marks your working earns' : 'tick each point your answer makes'}</small></p><ol>${(p.ms || []).map((s, i) => `<li><label><input type="checkbox" data-t="${j}:${i}"${(r.ok || (r.ticks && r.ticks[i])) ? ' checked' : ''}${r.ok ? ' disabled' : ''}><span>${pr(s)}</span></label></li>`).join('')}</ol>${p.a ? `<p class="xq-a"><b>Answer</b> ${pr(p.a)}</p>` : ''}${p.w ? `<p class="xq-w"><b>Why</b> ${pr(p.w)}</p>` : ''}</div>`;
+      const ms = `<div class="xqp-ms"${open ? '' : ' hidden'}><p class="xqp-msh">Mark scheme <small>${p.n ? (r.auto && !r.ok ? 'the marks found in your working are ticked; change any you disagree with' : 'tick the marks your working earns') : 'tick each point your answer makes'}</small></p><ol>${(p.ms || []).map((s, i) => `<li><label><input type="checkbox" data-t="${j}:${i}"${(r.ok || (r.ticks && r.ticks[i])) ? ' checked' : ''}${r.ok ? ' disabled' : ''}><span>${pr(s)}</span></label></li>`).join('')}</ol>${p.a ? `<p class="xq-a"><b>Answer</b> ${pr(p.a)}</p>` : ''}${p.w ? `<p class="xq-w"><b>Why</b> ${pr(p.w)}</p>` : ''}</div>`;
       return `<div class="xqp" data-j="${j}"><p class="xqp-q">${L}${pr(p.q)} <span class="xq-m">[${p.m}]</span></p>${input}<button type="button" class="linkbtn" data-ms="${j}"${open ? ' hidden' : ''}>Show the mark scheme</button>${ms}</div>`;
     }).join('');
-    return `<li class="xqc" data-k="${k}">${head}${stem}${parts}</li>`;
+    return `<li class="xqc" data-k="${k}">${head}${stem}${parts}${REP}</li>`;
   }
 
   /* ---------- the panel ---------- */
@@ -142,12 +180,16 @@
         const ty = t.closest('[data-ty]'); if (ty) { ui.ty = ty.dataset.ty; const A = all(); A._ui = ui; save(A); redraw(true); return; }
         const c = t.closest('.xqc'); const k = c ? +c.dataset.k : -1, x = list[k];
         const o = t.closest('[data-o]'); if (o && x) { const rec = recOf(id, k); if (rec.sel != null) return; rec.sel = +o.dataset.o; setRec(id, k, rec); if (WL.app && WL.app.review) WL.app.review(id, rec.sel === x.k); redraw(true); return; }
+        /* the question's reference goes to the Physics contact form (../../fresh-tools.js) */
+        if (t.closest('[data-rep]') && x && window.FreshReport) { const nd = ((WL.app && WL.app.nodes) || {})[id] || {}; FreshReport.open('physics', `Twistor · ${String(nd.title || id).replace(/<[^>]+>/g, '')} · exam-style question ${k + 1} (${id}:${k}): ${String(x.q || (x.p && x.p[0] && x.p[0].q) || '').replace(/<[^>]+>|\$/g, '').slice(0, 90)}`); return; }
         if (t.closest('[data-redo]') && x) { const rec = recOf(id, k); delete rec.sel; setRec(id, k, rec); redraw(true); return; }
         const ch = t.closest('[data-chk]'); if (ch && x) {
           const j = +ch.dataset.chk, p = x.p[j], inp = c.querySelector(`.xqp[data-j="${j}"] input[type=text]`), v = inp ? inp.value : '';
           if (!v.trim()) { inp && inp.focus(); return; }
           const rec = recOf(id, k); rec.p = rec.p || {}; const r = rec.p[j] = rec.p[j] || {}; r.v = v; r.tries = (r.tries || 0) + 1; r.ok = XQ.check(p, v);
-          if (r.ok) r.ticks = (p.ms || []).map(() => true); else if (r.tries >= 2) r.ms = true;
+          const wk = c.querySelector(`.xqp[data-j="${j}"] .xqp-work`); if (wk) r.w = wk.value;
+          if (r.ok) r.ticks = (p.ms || []).map(() => true);
+          else if (r.tries >= 2) { r.ms = true; if (String(r.w || '').trim()) { r.ticks = XQ.methodTicks(p, r.w, `${x.q || ''} ${p.q || ''}`); r.auto = true; } }
           setRec(id, k, rec); if (WL.app && WL.app.review) WL.app.review(id, !!r.ok); redraw(true); return;
         }
         const ms = t.closest('[data-ms]'); if (ms && x) { const j = +ms.dataset.ms, rec = recOf(id, k); rec.p = rec.p || {}; const r = rec.p[j] = rec.p[j] || {}; r.ms = true; const ta = c.querySelector(`.xqp[data-j="${j}"] textarea`); if (ta) r.v = ta.value; setRec(id, k, rec); redraw(true); return; }
@@ -160,7 +202,7 @@
         const x = list[k], got = gotOf(x, rec), m = marksOf(x), tag = c.querySelector('.xq-got');
         if (tag) { tag.textContent = `${got}/${m}`; tag.classList.toggle('full', got === m); } else if (got != null) c.querySelector('header').insertAdjacentHTML('beforeend', `<span class="xq-got${got === m ? ' full' : ''}">${got}/${m}</span>`);
       };
-      host.addEventListener('input', (e) => { const ta = e.target.closest('textarea'); if (!ta) return; const c = ta.closest('.xqc'), j = +ta.closest('.xqp').dataset.j, k = +c.dataset.k, rec = recOf(id, k); rec.p = rec.p || {}; const r = rec.p[j] = rec.p[j] || {}; r.v = ta.value; setRec(id, k, rec); });
+      host.addEventListener('input', (e) => { const ta = e.target.closest('textarea'); if (!ta) return; const c = ta.closest('.xqc'), j = +ta.closest('.xqp').dataset.j, k = +c.dataset.k, rec = recOf(id, k); rec.p = rec.p || {}; const r = rec.p[j] = rec.p[j] || {}; if (ta.matches('.xqp-work')) r.w = ta.value; else r.v = ta.value; setRec(id, k, rec); });
       host.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('.xqp-in input')) { e.preventDefault(); const b = e.target.parentElement.querySelector('[data-chk]'); if (b) b.click(); } });
     });
   }

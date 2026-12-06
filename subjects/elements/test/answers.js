@@ -13,7 +13,7 @@ for (const f of fs.readdirSync(D + 'js/bank').filter((f) => f !== 'index.js')) v
 const N = +process.argv[2] || 12;
 const typedNum = (p) => p.n.map((w) => {
   if (p.dp != null) { const r = EL.round(w, p.dp); return Math.abs(r - w) < 1e-9 * Math.max(1, Math.abs(w)) ? String(+w.toFixed(10)) : r.toFixed(p.dp); }
-  if (p.sf) { const s = w.toPrecision(p.sf); return /e/.test(s) ? String(Number(s)) : s; }
+  if (p.sf) { const s = w.toPrecision(p.sf); return /e/.test(s) ? s.replace(/e\+?/, ' x 10^') : s; }   // 4.60 x 10^24, zeros kept
   return String(+w.toPrecision(12));
 }).join(', ');
 const VERB = /\b(factori[sz]e|expand|multiply out|simplify)\b/i;
