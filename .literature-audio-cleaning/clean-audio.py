@@ -11,8 +11,8 @@ import numpy as np
 FFMPEG = get_ffmpeg_exe()
 SAMPLE_RATE = 24000
 FILTER = (
-    "highpass=f=85,afftdn=nr=14:nf=-46:tn=1:gs=8,"
-    "agate=threshold=0.011:ratio=2.4:range=0.08:attack=5:release=120"
+    "highpass=f=85,afftdn=nr=19:nf=-38:gs=10,"
+    "agate=threshold=0.022:ratio=2.4:range=0.10:attack=4:release=48"
 )
 
 
@@ -38,7 +38,8 @@ def denoise(path, cleaned, original):
         start = max(range(center - 4800, center + 4800, window),
                     key=lambda i: np.dot(dry[i:i+window], dry[i:i+window]))
         scores = np.correlate(filtered[start-guard:start+window+guard], dry[start:start+window], mode="valid")
-        shifts.append(int(scores.argmax()) - guard)
+        search = scores[guard + 570:guard + 631]
+        shifts.append(int(search.argmax()) + 570)
     lag = int(median(shifts))
     if lag >= 0:
         aligned = filtered[lag:lag+len(dry)]
