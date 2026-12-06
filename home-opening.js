@@ -92,6 +92,7 @@
     // It lands when the subjects sheet has come about two fifths of the way up the screen
     end = Math.max(220, stageTop + box.height - innerHeight * .62);
     cube.classList.add('is-placed');
+    window.FreshRoll = Object.assign(window.FreshRoll || {}, { stage, along, size, end });
   }
 
   function paint() {
@@ -120,6 +121,7 @@
     body.style.transform = `rotate3d(.45, .2, 1, ${spin.toFixed(2)}deg) rotateX(${(PITCH + tilt[1]).toFixed(2)}deg) rotateY(${(YAW + tilt[0]).toFixed(2)}deg)`;
     stage.style.setProperty('--p', progress.toFixed(3));
     stage.classList.toggle('is-resting', live && progress === 0);
+    window.FreshRoll?.paint?.(progress, at, size, live, tilt);
   }
 
   function schedule() {

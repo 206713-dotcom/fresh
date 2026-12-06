@@ -1,0 +1,22 @@
+/* Fresh homepage: the Fresh mascot riding the falling logo cube (home-mascot.js).
+   Each pose is a pre-drawn picture; only one is shown, and only transforms and opacity change. */
+.fresh-home .roll-char { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; will-change: transform; transform-origin: 50% 80%; }
+.fresh-home .roll-char.is-placed { visibility: visible; }
+.fresh-home .roll-char-in { position: absolute; inset: 0; transform-origin: 50% 93%; }
+.fresh-home .roll-char img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; user-select: none; -webkit-user-select: none; }
+.fresh-home .roll-char.is-sit .roll-char-sit,
+.fresh-home .roll-char.is-hang .roll-char-hang,
+.fresh-home .roll-char.is-stand .roll-char-stand,
+.fresh-home .roll-char.is-fall .roll-char-fall1 { opacity: 1; }
+/* Falling: the arms flap between two pictures */
+.fresh-home .roll-char.is-fall .roll-char-fall2 { animation: char-flap .3s steps(1) infinite; }
+@keyframes char-flap { 50% { opacity: 1; } }
+/* at rest it bobs with the cube, so it stays in its seat */
+.fresh-home .roll-stage.is-resting .roll-char-in { animation: roll-bob 5.5s ease-in-out infinite; }
+/* Landing: squash, stretch, settle */
+.fresh-home .roll-char.is-land .roll-char-in { animation: char-land .6s cubic-bezier(.3, .7, .4, 1); }
+@keyframes char-land { 0% { scale: 1 1; } 16% { scale: 1.14 .76; } 42% { scale: .95 1.07; } 68% { scale: 1.03 .97; } 100% { scale: 1 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fresh-home .roll-char-in, .fresh-home .roll-char img { animation: none !important; }
+}
