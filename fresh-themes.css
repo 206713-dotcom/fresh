@@ -1,0 +1,114 @@
+/* Fresh Shop themes. Only loaded when a student wears a theme other than the default (gis-points.js sets
+   html[data-fresh-theme] in the page head). The default Fresh colours and the Fresh logo are never changed:
+   without the attribute nothing here applies, and no rule touches the logo images.
+   1. Palettes   2. Fresh's own pages (homepage, GIS Points, Shop, About, Privacy)
+   3. Shared parts on every subject site (GIS Points button and panel, subject header bar)   4. Winter snow */
+
+/* ---------- 1. Palettes ---------- */
+html[data-fresh-theme="ocean"] {
+  --ft-night: #08192a; --ft-forest: #0f2a40; --ft-brand: #173d5c; --ft-brand-2: #1f4e74; --ft-moss: #3f6f8f;
+  --ft-lime: #bfe3f2; --ft-peach: #f2c46d; --ft-cream: #eef6fa; --ft-sage: #8fb3c7; --ft-deep: #0d2438;
+  --ft-paper: #edf3f7; --ft-paper-2: #e1eaf1; --ft-card: #fbfdfe; --ft-ink: #13263a; --ft-muted: #44596b;
+  --ft-rule: #cfdbe5; --ft-rule-2: #e5ecf2; --ft-on-dark: #eef6fb; --ft-on-dark-2: #b9cfdf; --ft-hero: #1d6fa8;
+}
+html[data-fresh-theme="sunset"] {
+  --ft-night: #1f0f17; --ft-forest: #2e1621; --ft-brand: #4a2231; --ft-brand-2: #5e2c3e; --ft-moss: #8a4a52;
+  --ft-lime: #ffd6a8; --ft-peach: #f27d5b; --ft-cream: #fbeee4; --ft-sage: #c79a8e; --ft-deep: #2a1520;
+  --ft-paper: #f8efe9; --ft-paper-2: #f0e2d9; --ft-card: #fffbf8; --ft-ink: #2b1820; --ft-muted: #6a4b52;
+  --ft-rule: #e8d3c8; --ft-rule-2: #f4e8e0; --ft-on-dark: #fdf1e8; --ft-on-dark-2: #e3c3b4; --ft-hero: #c4553f;
+}
+html[data-fresh-theme="xmas"] {
+  --ft-night: #2a0a0d; --ft-forest: #3d1014; --ft-brand: #5e1418; --ft-brand-2: #7a1c21; --ft-moss: #3f7a4a;
+  --ft-lime: #f3e2b0; --ft-peach: #e0b04a; --ft-cream: #fbf3e1; --ft-sage: #8fb59a; --ft-deep: #3a0f13;
+  --ft-paper: #f7f1e6; --ft-paper-2: #efe4d2; --ft-card: #fffcf5; --ft-ink: #2a1414; --ft-muted: #5d4a44;
+  --ft-rule: #e5d6c0; --ft-rule-2: #f2e9da; --ft-on-dark: #fff6e8; --ft-on-dark-2: #e8cdbb; --ft-hero: #b3242b;
+}
+html[data-fresh-theme="frost"] {
+  --ft-night: #0e1c33; --ft-forest: #16294a; --ft-brand: #1d3557; --ft-brand-2: #284a73; --ft-moss: #4f7aa6;
+  --ft-lime: #e6f1fa; --ft-peach: #9cc6e4; --ft-cream: #f1f7fc; --ft-sage: #a9c2d8; --ft-deep: #142844;
+  --ft-paper: #eef4fa; --ft-paper-2: #e2ebf4; --ft-card: #fbfdff; --ft-ink: #14223a; --ft-muted: #4a5a70;
+  --ft-rule: #d2deea; --ft-rule-2: #e7eef5; --ft-on-dark: #f2f7fc; --ft-on-dark-2: #bccde0; --ft-hero: #5a8fc8;
+}
+
+/* ---------- 2. Fresh's own pages: their colour tokens take the theme's ---------- */
+html[data-fresh-theme] :is(body.fresh-home, body.earn-guide, body.shop-page, body.about, body.privacy-body) {
+  --night: var(--ft-night); --forest: var(--ft-forest); --brand: var(--ft-brand); --moss: var(--ft-moss);
+  --lime: var(--ft-lime); --peach: var(--ft-peach); --cream: var(--ft-cream); --sage: var(--ft-sage);
+  --deep: var(--ft-deep); --paper: var(--ft-paper); --paper-2: var(--ft-paper-2); --card: var(--ft-card);
+  --ink: var(--ft-ink); --muted: var(--ft-muted); --rule: var(--ft-rule); --on-dark: var(--ft-on-dark);
+  --on-dark-2: var(--ft-on-dark-2); --on-dark-muted: var(--ft-on-dark-2);
+  --green: var(--ft-brand); --green-2: var(--ft-brand-2); --leaf: var(--ft-moss); --white: var(--ft-card);
+  --line: var(--ft-rule); --line-soft: var(--ft-rule-2);
+}
+html[data-fresh-theme]:has(body.fresh-home) { background: var(--ft-night); }
+html[data-fresh-theme] .fresh-home .site-header:not(.is-top) { background-color: var(--ft-night); }
+html[data-fresh-theme] :is(.earn-guide, .shop-page, .about, .privacy-body) .site-header { background-color: color-mix(in srgb, var(--ft-night) 93%, transparent); }
+/* the homepage sky keeps its shape and takes the theme's colour */
+html[data-fresh-theme] .fresh-home .hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(60rem 40rem at 75% 45%, var(--ft-hero), var(--ft-night));
+  mix-blend-mode: color;
+  opacity: .9;
+  pointer-events: none;
+}
+html[data-fresh-theme] .fresh-home :is(.home-points, .home-shop) { background: color-mix(in srgb, var(--ft-night) 80%, transparent); }
+html[data-fresh-theme] .fresh-home :is(.home-points, .home-shop):hover { background: var(--ft-brand); }
+/* the sunlit banners at the top of the GIS Points, About and Privacy pages */
+html[data-fresh-theme] :is(.earn-intro, .ab-hero, .privacy-intro) {
+  background:
+    radial-gradient(20rem 20rem at var(--sun-x) var(--sun-y), color-mix(in srgb, var(--ft-lime) 20%, transparent), transparent 70%),
+    radial-gradient(46rem 34rem at var(--sun-x) var(--sun-y), var(--ft-moss), transparent 70%),
+    radial-gradient(40rem 26rem at 0% 100%, color-mix(in srgb, var(--ft-peach) 9%, transparent), transparent 70%),
+    linear-gradient(170deg, var(--ft-brand-2) 0%, var(--ft-deep) 55%, var(--ft-night) 100%);
+}
+html[data-fresh-theme] .shop-stage { background: radial-gradient(120% 80% at 50% 30%, var(--ft-brand-2), var(--ft-deep)); }
+
+/* ---------- 3. Every page: the GIS Points button and panel, and the subject header bar ---------- */
+html[data-fresh-theme] .gisp-button:not(.home-points) { background: var(--ft-cream); border-color: var(--ft-sage); color: var(--ft-ink); }
+html[data-fresh-theme] .gisp-button:not(.home-points):hover { background: var(--ft-paper-2); }
+html[data-fresh-theme] .gisp-star { color: var(--ft-moss); }
+html[data-fresh-theme] .gisp-dialog { background: var(--ft-card); border-color: var(--ft-rule); color: var(--ft-ink); }
+html[data-fresh-theme] .gisp-dialog::backdrop { background: color-mix(in srgb, var(--ft-night) 60%, transparent); }
+html[data-fresh-theme] .gisp-dialog :is(h2, h3) { color: var(--ft-ink); }
+html[data-fresh-theme] .gisp-dialog p { color: var(--ft-muted); }
+html[data-fresh-theme] .gisp-balance > div { background: var(--ft-paper); border-color: var(--ft-rule); }
+html[data-fresh-theme] .gisp-balance strong, html[data-fresh-theme] .gisp-dialog li b,
+html[data-fresh-theme] .gisp-dialog footer a, html[data-fresh-theme] .gisp-subject-table a { color: var(--ft-brand-2); }
+html[data-fresh-theme] .gisp-views button[aria-pressed="true"] { background: var(--ft-paper-2); border-color: var(--ft-sage); color: var(--ft-ink); }
+html[data-fresh-theme] .gisp-shop { background: linear-gradient(100deg, var(--ft-deep), var(--ft-brand-2)); border-color: var(--ft-sage); color: var(--ft-on-dark); }
+html[data-fresh-theme] .gisp-dialog .gisp-shop small { color: var(--ft-on-dark-2); }
+html[data-fresh-theme] .gisp-shop-go { color: var(--ft-lime); }
+html[data-fresh-theme] .fresh-subject-bar { background: var(--ft-paper); border-bottom-color: var(--ft-rule); color: var(--ft-brand); }
+html[data-fresh-theme] ::selection { background: var(--ft-lime); color: var(--ft-ink); }
+
+/* ---------- 4. Winter themes: a little snow drifting down (one layer, moved by the graphics card) ---------- */
+html:is([data-fresh-theme="xmas"], [data-fresh-theme="frost"])::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: -260px;
+  height: calc(100vh + 260px);
+  z-index: 2147483000;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2.4px 2.4px at 30px 40px, #fffffff0 60%, transparent),
+    radial-gradient(1.8px 1.8px at 120px 160px, #ffffffd0 60%, transparent),
+    radial-gradient(2.8px 2.8px at 200px 90px, #ffffffe0 60%, transparent),
+    radial-gradient(1.6px 1.6px at 75px 220px, #ffffffc0 60%, transparent),
+    radial-gradient(2.2px 2.2px at 240px 200px, #ffffffd8 60%, transparent);
+  background-size: 260px 260px;
+  opacity: .8;
+  animation: ft-snow 14s linear infinite;
+}
+html[data-fresh-theme="frost"]::after { opacity: .65; }
+@keyframes ft-snow { from { transform: translateY(0); } to { transform: translateY(260px); } }
+@media (prefers-reduced-motion: reduce) {
+  html:is([data-fresh-theme="xmas"], [data-fresh-theme="frost"])::after { animation: none; }
+}
+@media print {
+  html[data-fresh-theme]::after { display: none; }
+}

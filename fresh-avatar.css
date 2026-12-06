@@ -1,0 +1,131 @@
+/* Fresh Shop avatar (fresh-shop.js): a few CSS 3D boxes. Size it with --fa-size on the host; one unit is --u.
+   Light: about 60 small faces, one transform animated, paused when off screen and when motion is reduced. */
+.fa {
+  --fa-size: 120px;
+  --u: calc(var(--fa-size) / 30);
+  --ink: #1d2b26;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--fa-size);
+  height: var(--fa-size);
+  perspective: calc(var(--u) * 140);
+  perspective-origin: 50% 35%;
+  vertical-align: middle;
+}
+.fa[data-motion="spin"] { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.fa.fa-held { cursor: grabbing; }
+.fa b, .fa i { display: block; position: absolute; left: 0; top: 0; margin: 0; }
+.fa-stage, .fa-rig, .fa-box { transform-style: preserve-3d; }
+.fa-stage { position: absolute; left: 50%; top: calc(50% + var(--u) * 4); transform: rotateX(-12deg); }
+.fa-rig { position: absolute; left: 0; top: 0; transform: rotateY(-28deg); }
+.fa-shadow {
+  width: calc(var(--u) * 13); height: calc(var(--u) * 7);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #0b1a1438, transparent);
+  transform: translate(-50%, -50%) translateY(calc(var(--u) * 8.6)) rotateX(90deg);
+}
+
+/* boxes: --w, --h, --d in units, centred on --x, --y, --z (y points down) */
+.fa-box { transform: translate3d(calc(var(--x) * var(--u)), calc(var(--y) * var(--u)), calc(var(--z) * var(--u))) rotateZ(var(--rz, 0deg)); }
+.fa-box > i { backface-visibility: hidden; background-color: var(--fc); }
+.fa-f, .fa-k { width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); }
+.fa-r, .fa-l { width: calc(var(--d) * var(--u)); height: calc(var(--h) * var(--u)); }
+.fa-t, .fa-m { width: calc(var(--w) * var(--u)); height: calc(var(--d) * var(--u)); }
+.fa-f { transform: translate(-50%, -50%) translateZ(calc(var(--d) * var(--u) / 2)); }
+.fa-k { transform: translate(-50%, -50%) rotateY(180deg) translateZ(calc(var(--d) * var(--u) / 2)); }
+.fa-r { transform: translate(-50%, -50%) rotateY(90deg) translateZ(calc(var(--w) * var(--u) / 2)); }
+.fa-l { transform: translate(-50%, -50%) rotateY(-90deg) translateZ(calc(var(--w) * var(--u) / 2)); }
+.fa-t { transform: translate(-50%, -50%) rotateX(90deg) translateZ(calc(var(--h) * var(--u) / 2)); }
+.fa-m { transform: translate(-50%, -50%) rotateX(-90deg) translateZ(calc(var(--h) * var(--u) / 2)); }
+/* light from the top left */
+.fa-box > .fa-t { background-color: color-mix(in srgb, var(--fc) 80%, #fff); }
+.fa-box > .fa-l { background-color: color-mix(in srgb, var(--fc) 92%, #fff); }
+.fa-box > .fa-r { background-color: color-mix(in srgb, var(--fc) 82%, #000); }
+.fa-box > .fa-k { background-color: color-mix(in srgb, var(--fc) 76%, #000); }
+.fa-box > .fa-m { background-color: color-mix(in srgb, var(--fc) 62%, #000); }
+
+/* the body */
+.fa-body, .fa-arm { --fc: var(--fa-c); }
+.fa-head { --fc: color-mix(in srgb, var(--fa-c) 50%, #fff); }
+.fa-leg { --fc: color-mix(in srgb, var(--fa-c) 50%, var(--ink)); }
+.fa-head > .fa-f {
+  background-image:
+    radial-gradient(circle at 33% 46%, var(--ink) calc(var(--u) * .72), transparent calc(var(--u) * .78)),
+    radial-gradient(circle at 67% 46%, var(--ink) calc(var(--u) * .72), transparent calc(var(--u) * .78)),
+    radial-gradient(circle at 35% 43%, #fff calc(var(--u) * .2), transparent calc(var(--u) * .24)),
+    radial-gradient(circle at 69% 43%, #fff calc(var(--u) * .2), transparent calc(var(--u) * .24)),
+    radial-gradient(ellipse at 21% 63%, #f2879166 calc(var(--u) * .9), transparent calc(var(--u) * 1.1)),
+    radial-gradient(ellipse at 79% 63%, #f2879166 calc(var(--u) * .9), transparent calc(var(--u) * 1.1));
+}
+.fa-head > .fa-f::after {
+  content: ""; position: absolute; left: 50%; top: 61%;
+  width: calc(var(--u) * 2.6); height: calc(var(--u) * 1.3);
+  border: calc(var(--u) * .42) solid var(--ink); border-top: 0;
+  border-radius: 0 0 calc(var(--u) * 1.4) calc(var(--u) * 1.4);
+  transform: translateX(-50%);
+  box-sizing: border-box;
+}
+.fa[data-hat="hat-antlers"] .fa-head > .fa-f::after { top: 66%; }
+
+/* hats */
+.fa-stem { --fc: #3f7d4e; }
+.fa-leaf { --fc: #7cc35a; }
+.fa[data-hat="hat-cap"] .fa-hat { --fc: #e0563b; }
+.fa[data-hat="hat-cap"] .fa-dark { --fc: #b8402a; }
+.fa[data-hat="hat-beanie"] .fa-hat { --fc: #2a8f86; }
+.fa[data-hat="hat-beanie"] .fa-band { --fc: #22766f; }
+.fa[data-hat="hat-beanie"] .fa-pom { --fc: #f4efe3; }
+.fa[data-hat="hat-grad"] .fa-hat { --fc: #22282a; }
+.fa-tassel { --fc: #e8b923; }
+.fa[data-hat="hat-crown"] .fa-hat { --fc: #e9b824; }
+.fa[data-hat="hat-santa"] .fa-hat { --fc: #c8282d; }
+.fa-fur, .fa[data-hat="hat-santa"] .fa-pom { --fc: #f6f4ee; }
+.fa-antler { --fc: #8a5a2e; }
+.fa-nose { --fc: #d7262b; }
+
+/* extras */
+.fa-phones { --fc: #26323a; }
+.fa-cup { --fc: #e45d50; }
+.fa-scarf { --fc: #c8282d; }
+.fa-scarf > i { background-image: repeating-linear-gradient(90deg, transparent 0 calc(var(--u) * 1.1), #2e7d4a calc(var(--u) * 1.1) calc(var(--u) * 1.7)); }
+.fa-flat { transform: translate3d(calc(var(--x) * var(--u)), calc(var(--y) * var(--u)), calc(var(--z) * var(--u))) translate(-50%, -50%); }
+.fa-glasses { width: calc(var(--u) * 8.4); height: calc(var(--u) * 2.6); background: linear-gradient(var(--ink), var(--ink)) center 35% / calc(var(--u) * 1.4) calc(var(--u) * .4) no-repeat; }
+.fa-glasses::before, .fa-glasses::after {
+  content: ""; position: absolute; top: 0; width: calc(var(--u) * 3.5); height: 100%;
+  border: calc(var(--u) * .4) solid var(--ink); border-radius: calc(var(--u) * .9);
+  background: #ffffff38; box-sizing: border-box;
+}
+.fa-glasses::before { left: 0; }
+.fa-glasses::after { right: 0; }
+.fa-bowtie {
+  width: calc(var(--u) * 4.4); height: calc(var(--u) * 2.2);
+  background: radial-gradient(circle, #8f1d22 calc(var(--u) * .55), transparent calc(var(--u) * .6)), #c8282d;
+  clip-path: polygon(0 0, 50% 38%, 100% 0, 100% 100%, 50% 62%, 0 100%);
+}
+.fa-gem { width: calc(var(--u) * 1.5); height: calc(var(--u) * 1.5); background: #d7262b; transform: translate3d(calc(var(--x) * var(--u)), calc(var(--y) * var(--u)), calc(var(--z) * var(--u))) translate(-50%, -50%) rotate(45deg); }
+.fa-lights {
+  width: calc(var(--u) * 7.1); height: calc(var(--u) * 2.6);
+  background:
+    radial-gradient(circle at 10% 30%, #ffd84d calc(var(--u) * .5), transparent calc(var(--u) * .56)),
+    radial-gradient(circle at 30% 62%, #ff5a5f calc(var(--u) * .5), transparent calc(var(--u) * .56)),
+    radial-gradient(circle at 50% 72%, #5ad17a calc(var(--u) * .5), transparent calc(var(--u) * .56)),
+    radial-gradient(circle at 70% 62%, #5ab4ff calc(var(--u) * .5), transparent calc(var(--u) * .56)),
+    radial-gradient(circle at 90% 30%, #ffd84d calc(var(--u) * .5), transparent calc(var(--u) * .56));
+}
+.fa-lights::before {
+  content: ""; position: absolute; left: 0; top: -40%; width: 100%; height: 100%;
+  border-bottom: calc(var(--u) * .2) solid #1f3a2a; border-radius: 0 0 50% 50%;
+  box-sizing: border-box; z-index: -1;
+}
+
+/* motion */
+.fa[data-motion="spin"] .fa-rig { animation: fa-spin 16s linear infinite; animation-delay: var(--fa-delay, 0s); }
+.fa[data-motion="sway"] .fa-rig { animation: fa-sway 5s ease-in-out infinite alternate; }
+.fa.fa-held .fa-rig { animation: none; transform: rotateY(var(--fa-ry, -28deg)); }
+.fa.fa-off .fa-rig { animation-play-state: paused; }
+@keyframes fa-spin { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
+@keyframes fa-sway { from { transform: rotateY(-42deg); } to { transform: rotateY(-8deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .fa[data-motion] .fa-rig { animation: none; }
+}
