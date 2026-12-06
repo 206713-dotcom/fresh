@@ -1,6 +1,7 @@
 /* Fresh homepage: the Fresh mascot and the falling logo cube (home-mascot.js).
    Each pose is a pre-drawn picture and only one shows at a time; only transforms and opacity ever change. */
-.fresh-home .fresh-mascot { position: absolute; left: 0; top: 0; z-index: 15; overflow: clip; pointer-events: none; will-change: transform; transform-origin: 50% 60%; }
+.fresh-home .fresh-mascot-layer { position: absolute; left: 0; top: 0; z-index: 15; width: 100%; height: 0; overflow-x: clip; pointer-events: none; }
+.fresh-home .fresh-mascot { position: absolute; left: 0; top: 0; overflow: clip; pointer-events: none; will-change: transform; transform-origin: 50% 60%; }
 .fresh-home .fresh-mascot[hidden] { display: none; }
 .fresh-home .fm-in { position: absolute; inset: 0; transform-origin: 50% 90%; }
 .fresh-home .fm-in img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; user-select: none; -webkit-user-select: none; }

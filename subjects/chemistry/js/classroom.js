@@ -318,7 +318,6 @@
         <li class="panel t-step"><h2><i>3</i>Name it and send it</h2>
           <div class="t-form"><label>Title<input id="tTitle" type="text" placeholder="e.g. Atomic structure homework"></label>
             <label>Class<input id="tClass" type="text" placeholder="e.g. Class A" value="${esc(prof.cl || '')}"></label>
-            <label>Your name<input id="tBy" type="text" placeholder="e.g. Ms Rivera" value="${esc(prof.by || '')}"></label>
             <label>Due date<input id="tDue" type="date" min="${today()}"></label>
             <label>Quilio Tutor during this homework<select id="tTutor"><option value="">Off (students can't use it)</option><option value="h">Hints only (no answers)</option></select></label></div>
           <button type="button" class="btn" data-t="make">Make the homework link ${ARROW}</button><div id="tOut"></div></li></ol>
@@ -355,7 +354,7 @@
     else { // share the questions out across the lectures, then mix the levels about 6 upper Extended : 3 core : 1 foundation
       refs = RV.mixAcross(await poolFor([...T.lec]), T.n).map(ref); }
     const Ls = [...T.lec].map(id => GC.BY[id]), t = $('#tTitle').value.trim() || (Ls.length === 1 ? `${Ls[0].stage.label} ${Ls[0].code} ${Ls[0].title}` : `${Ls[0].stage.label} ${Ls[0].code} to ${Ls[Ls.length - 1].code}`) + ' homework';
-    const P = { v: 1, id: rid(), t, by: $('#tBy').value.trim(), cl: $('#tClass').value.trim(), due: $('#tDue').value || '', it: refs }; if ($('#tTutor') && $('#tTutor').value) P.tu = $('#tTutor').value;
+    const P = { v: 1, id: rid(), t, by: '', cl: $('#tClass').value.trim(), due: $('#tDue').value || '', it: refs }; if ($('#tTutor') && $('#tTutor').value) P.tu = $('#tTutor').value;
     let tc = '', regErr = '';
     if (SYNC()) { const tp = tcParts(myTC());
       if (!tp || !store.get('gc.teach.name', '')) { $('#tOut').innerHTML = '<p class="t-err">First type your teacher code at the top of this page (step 0), then press this button again.</p>'; const t0 = $('#tcUse'); if (t0) { t0.scrollIntoView({ behavior: 'smooth', block: 'center' }); t0.focus(); } return; }
@@ -861,7 +860,7 @@ Any questions, just reply to this email.` });
       <h4>The kinds of question</h4><ul class="tips"><li><b>Multiple choice</b>: 1 mark. Quilio records which option each student chose, so you can see the popular wrong answer.</li><li><b>Calculation</b>: students type a number; units and rounding are handled. They can open the worked solution, which is recorded as 👁.</li><li><b>Written</b>: marked against the mark scheme's key points, with the examiner's key words shown afterwards. Treat the mark as a guide.</li></ul>` },
     { t: 'Step 3: name and send', show: '.t-step:nth-child(3)', h: `<h3>Step 3 · Name it and make the link</h3>
       <ol class="do"><li><b>Title</b>: leave it empty and Quilio names it from the lectures (for example <i>IGCSE 2.4 to 2.5 homework</i>), or type your own.</li>
-        <li><b>Class</b> (for example <i>10M</i>) and <b>Your name</b> (for example <i>Mr Lee</i>): students see these at the top. Quilio remembers them for next time.</li>
+        <li><b>Class</b> (for example <i>10M</i>): students see it at the top. Quilio remembers it for next time.</li>
         <li><b>Due date</b>: optional. Students see a "Due Fri 5 Dec" badge, and anyone who finishes after that date is marked <i>late</i> in your results.</li>
         <li>Click ${ui('Make the homework link →')}. A green box appears with your link.</li></ol>
       <h4>The buttons in the green box</h4><ol class="do"><li>${ui('Copy the question text')}: copies the instructions for students with the link inside, ready to paste into Classroom.</li><li>${uil('Share to Google Classroom')}: opens Classroom with the link already attached (next step).</li><li>${uil('Preview as a student')}: opens exactly what your students will see. Try a question!</li><li>${uil('Print a paper copy')}: a worksheet with answer lines and a mark scheme at the back.</li></ol>
@@ -992,7 +991,7 @@ Any questions, just reply to this email.` });
       s1, s2,
       { t: 'Step 3: name and send', show: '.t-step:nth-child(3)', h: `<h3>Step 3 · Name it and make the link</h3>
         <ol class="do"><li><b>Title</b>: leave it empty and Quilio names it from the lectures (for example <i>IGCSE 2.4 to 2.5 homework</i>), or type your own.</li>
-          <li><b>Class</b> (for example <i>10M</i>) and <b>Your name</b> (for example <i>Mr Lee</i>): students see these at the top and on their report. Quilio remembers them for next time.</li>
+          <li><b>Class</b> (for example <i>10M</i>): students see it at the top and on their report. Quilio remembers it for next time.</li>
           <li><b>Due date</b>: optional. Students see a “Due Fri 5 Dec” badge, and their report says <i>on time</i> or <i>late</i>.</li>
           <li>Click ${ui('Make the homework link →')}. A green box appears with your link.</li></ol>
         <h4>The buttons in the green box</h4><ol class="do"><li>${ui('Copy link')}: the homework link on its own.</li><li>${ui('Copy the instructions')}: instructions for students with the link inside, ready to paste into Classroom.</li><li>${uil('Share to Google Classroom')}: opens Classroom with the link already attached.</li><li>${uil('Preview as a student')}: opens exactly what your students will see.</li><li>${uil('Print a paper copy')}: a worksheet for students without a device.</li></ol>` },
@@ -1010,7 +1009,7 @@ Any questions, just reply to this email.` });
           <li>On the report the questions are numbered <b>#1, #2… in your order</b>, the same as in Homework history, so every screenshot lines up with your list.</li>
           <li>They take a screenshot (the report tells them how on each kind of device), attach it on Classroom and press <b>Turn in</b>.</li></ol>` },
       { t: 'Homework history', show: '.cr-nav', h: `<h3>Homework history</h3><p class="lead">Open ${uil('2 · Homework history')} at the top of the teacher pages. Every homework you have set is there, newest first.</p>
-        <ul class="tips"><li>For each one: the title, class and your name, <b>when you assigned it</b>, <b>when it is due</b> (and how many days are left or how long ago it was), the lectures it covers and the Quilio Tutor setting.</li>
+        <ul class="tips"><li>For each one: the title and class, <b>when you assigned it</b>, <b>when it is due</b> (and how many days are left or how long ago it was), the lectures it covers and the Quilio Tutor setting.</li>
           <li>Press <b>See all questions</b> for the full list, numbered #1, #2… like your students' reports, with the type and marks of each question.</li>
           <li>${ui('Copy link')}, ${ui('Copy the instructions')}, ${uil('Share to Google Classroom')}, ${uil('Preview as a student')} and ${uil('Print')} work just like in the green box. ${uil('Remove')} takes it off the list (the link itself keeps working).</li>
           <li>Use the search box to find a homework by title, class or lecture.</li>

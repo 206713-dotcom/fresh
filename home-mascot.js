@@ -31,6 +31,7 @@
   let fallX = 0;
   let fallY = 0;
   let fallV = 0;
+  let fallS = 1;        // its size while falling: small enough to fit in the right margin
   let ticking = 0;
   let lastTime = 0;
 
@@ -45,7 +46,11 @@
     el.innerHTML = '<div class="fm-in">' + FRAMES.map((name) =>
       `<img class="fm-${name}" src="assets/home/mascot/${name}.webp?v=2" alt="" draggable="false" decoding="async">`).join('') +
       '</div><span class="fm-wind"><i></i><i></i><i></i></span>';
-    document.body.append(el);
+    // a layer the width of the screen that clips sideways, so the mascot near the right edge never makes the page scroll sideways
+    const layer = document.createElement('div');
+    layer.className = 'fresh-mascot-layer';
+    layer.append(el);
+    document.body.append(layer);
     measure();
     addEventListener('scroll', kick, { passive: true });
     addEventListener('resize', () => { measure(); kick(); }, { passive: true });
@@ -53,8 +58,15 @@
     return true;
   }
 
+  // The right edge of the page's content (the subject cards), so the falling mascot can keep to the margin beside it
+  const content = document.querySelector('#subjects .wrap, .directory .wrap, main .wrap');
+  let contentRight = 0;
   function measure() {
     headerH = header ? header.getBoundingClientRect().height : 64;
+    if (content) {
+      const box = content.getBoundingClientRect();
+      contentRight = box.right - (parseFloat(getComputedStyle(content).paddingRight) || 0);
+    } else contentRight = innerWidth * .9;
   }
 
   function show(next) {
@@ -73,8 +85,8 @@
       el.classList.add('is-jolt');
     }
   }
-  function place(x, y, rot) {
-    el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
+  function place(x, y, rot, scale = 1) {
+    el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)` + (scale !== 1 ? ` scale(${scale.toFixed(3)})` : '');
   }
 
   function draw() {
@@ -97,7 +109,7 @@
 
     if (!live || p < SIT) {
       setMode('sit'); show('sit');
-      place(sit[0], sit[1], 0, false);
+      place(sit[0], sit[1], 0);
       return;
     }
     if (p < CATCH) {
@@ -111,7 +123,7 @@
       const y = sit[1] + (grip[1] - sit[1]) * e - .55 * size * arc;
       setMode('turn');
       show(t < .3 ? 't0' : 't' + clamp(Math.floor((t - .3) / .6 * 5), 0, 4));
-      place(x, y, side * 14 * arc, false);
+      place(x, y, side * 14 * arc);
       return;
     }
     // Hanging on until the edge has gone up under the header. Once it has let go it stays fallen
@@ -122,14 +134,15 @@
     if (p < 1 || edgeOnScreen > headerH) {
       if (gone) stopFall();
       setMode('hang'); show('hangA');
-      place(grip[0], grip[1], 0, false);
+      place(grip[0], grip[1], 0);
       return;
     }
     // Let go. From here it falls down the page on its own, in real time, whether or not the page scrolls:
     // stop scrolling and it drops out of sight below the screen, all the way to the bottom of the page.
     fallX = grip[0];
     fallY = grip[1];
-    fallV = 0;
+    fallV = -560;        // it is flung up and out to the right as its hands slip off
+    fallS = 1;
     lastTime = 0;
     setMode('fall'); show('fallA');
     run();
@@ -140,7 +153,8 @@
   const footer = document.querySelector('.site-footer, body > footer, footer');
   function floor() {
     const bottom = footer ? footer.getBoundingClientRect().bottom + scrollY : document.documentElement.scrollHeight;
-    return bottom - lastFa;
+    // the picture shrinks about a point 60% of the way down it, so its scaled box ends exactly at the bottom
+    return bottom - (.6 + .4 * fallS) * lastFa;
   }
 
   function step(now) {
@@ -149,6 +163,18 @@
     const dt = Math.min(.05, (now - (lastTime || now)) / 1000);
     lastTime = now;
     const goal = floor();
+    // Out to the right edge of the screen, beside the subject cards, shrinking to fit the margin there
+    // (on narrow screens part of it hangs off the edge rather than covering the cards)
+    const fa = lastFa;
+    const margin = Math.max(0, innerWidth - contentRight);
+    const scaleTo = clamp((margin - 10) / (.6 * fa), .42, 1);
+    fallS += (scaleTo - fallS) * (1 - Math.exp(-dt * 6));
+    const half = .3 * fa * fallS;                       // half the width of the picture's drawing, at this size
+    const over = Math.max(0, 2 * half - (margin - 10));  // how much will not fit in the margin
+    // asleep at the bottom it lies wider, and nothing is beside it, so it lies fully in view
+    const centreTo = (mode === 'lie' || fallY >= goal) ? innerWidth + scrollX - 12 - .45 * fa * fallS : innerWidth + scrollX - 6 - half + over;
+    const xTo = centreTo - fa / 2;
+    fallX += (xTo - fallX) * (1 - Math.exp(-dt * 4.5));
     if (fallY < goal) {
       // gravity, up to a top speed, so the fall down a long page takes a few seconds
       fallV = Math.min(fallV + 1800 * dt, 1500);
@@ -160,8 +186,8 @@
       fallV = 0;
       setMode('lie'); show('lie');
     }
-    place(fallX, fallY, 0, false);
-    if (mode === 'fall') run();
+    place(fallX, fallY, 0, fallS);
+    if (mode === 'fall' || Math.abs(fallX - xTo) > .5 || Math.abs(fallS - scaleTo) > .002) run();
     else lastTime = 0;
   }
   function run() {
