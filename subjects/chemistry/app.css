@@ -946,19 +946,30 @@ html.rv-on.qpt-dock .rv { right: clamp(420px, 44vw, 760px); }
 .st-src { font: 500 12px/1.3 var(--display); padding: 3px 9px; border-radius: 999px; justify-self: start; white-space: nowrap; background: #eef3f9; color: #3a5878; }
 .st-src.s-new { background: var(--sun-tint); color: #8a4b00; } .st-src.s-lt { background: var(--good-tint); color: var(--good); }
 @media (max-width: 620px) { .st-picks .t-qrow { grid-template-columns: 22px auto 1fr; } }
-.st-board { margin-top: 30px; display: grid; gap: 26px; scroll-margin-top: 90px; }   /* straight on the sky-blue page, no card */
-.st-board:fullscreen { overflow: auto; padding: 40px 6vw; background: linear-gradient(180deg, #cfe8ff, #eef7ff); font-size: 1.15em; }
-.st-head { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; border-bottom: 2px solid var(--ink); padding-bottom: 12px; }
-.st-head h2 { font-size: clamp(38px, 5vw, 60px); line-height: 1; letter-spacing: -.02em; } .st-head .kicker { font: 500 12.5px var(--display); letter-spacing: .12em; color: var(--accent-2); text-transform: uppercase; margin-bottom: 6px; }
-.st-tot { font: 500 15px var(--display); color: var(--ink-2); }
-.st-qs { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; counter-reset: none; }
-.st-q { display: grid; gap: 12px; padding-bottom: 22px; border-bottom: 1px solid rgba(10, 40, 80, .14); } .st-q:last-child { border-bottom: 0; padding-bottom: 0; }
-.st-qh { display: flex; align-items: center; gap: 10px; } .st-no { width: 38px; height: 38px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font: 600 18px var(--display); flex: none; }
-.st-mks { margin-left: auto; font: 500 14px var(--display); color: var(--ink-3); }
-.st-qt { font: 400 clamp(18px, 1.7vw, 22px)/1.5 var(--body); }
-.st-opts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; }
-.st-opts li { display: flex; gap: 10px; align-items: baseline; padding: 10px 14px; border: 1px solid rgba(255, 255, 255, .95); border-radius: 12px; background: rgba(255, 255, 255, .62); font: 400 clamp(16px, 1.5vw, 19px)/1.4 var(--body); }
-.st-opts b { font: 600 16px var(--display); color: var(--accent-2); }
+/* the starter: straight on the sky-blue page, no card. --stz scales the text so every question fits on one screen
+   (js/starter.js), and --n (the number of questions) sets the room between them: more questions, tighter spacing */
+.st-board { --stz: 1; --gap: calc((52px - var(--n, 4) * 6px) * var(--stz)); margin-top: 14px; display: grid; gap: 22px; scroll-margin-top: 80px; }
+.st-fit { display: grid; gap: var(--gap); }
+.st-present-go { display: flex; justify-content: center; margin-top: 26px; } .st-present-go .btn span { font-size: 1.1em; }
+.st-head { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; border-bottom: 2px solid var(--ink); padding-bottom: calc(10px * var(--stz)); }
+.st-head h2 { font-size: calc(clamp(36px, 4.6vw, 56px) * var(--stz)); line-height: 1; letter-spacing: -.02em; } .st-head .kicker { font: 500 calc(12.5px * var(--stz)) var(--display); letter-spacing: .12em; color: var(--accent-2); text-transform: uppercase; margin-bottom: 6px; }
+.st-tot { font: 500 calc(15px * var(--stz)) var(--display); color: var(--ink-2); }
+.st-qs { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap); }
+.st-q { display: grid; gap: calc(8px * var(--stz)); padding-bottom: var(--gap); border-bottom: 1px solid rgba(10, 40, 80, .14); } .st-q:last-child { border-bottom: 0; padding-bottom: 0; }
+.st-qh { display: flex; align-items: center; gap: 10px; } .st-no { width: calc(36px * var(--stz)); height: calc(36px * var(--stz)); border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font: 600 calc(17px * var(--stz)) var(--display); flex: none; }
+.st-board .t-kind { font-size: calc(12px * var(--stz)); }
+.st-mks { margin-left: auto; font: 500 calc(14px * var(--stz)) var(--display); color: var(--ink-3); }
+.st-qt { font: 400 calc(clamp(18px, 1.7vw, 22px) * var(--stz))/1.45 var(--body); }
+.st-opts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: calc(8px * var(--stz)); }
+.st-opts li { display: flex; gap: 10px; align-items: baseline; padding: calc(8px * var(--stz)) 14px; border: 1px solid rgba(255, 255, 255, .95); border-radius: 12px; background: rgba(255, 255, 255, .62); font: 400 calc(clamp(16px, 1.5vw, 19px) * var(--stz))/1.35 var(--body); }
+.st-opts b { font: 600 calc(16px * var(--stz)) var(--display); color: var(--accent-2); }
+.st-tools { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+/* Show to students: the starter alone on the whole screen, over the header, Freshly, Game and GIS Points */
+.st-layer { position: fixed; inset: 0; z-index: 2147483000; overflow: auto; background: linear-gradient(180deg, #9fd0fb 0%, #cfe8ff 45%, #eef7ff 100%); padding: 24px clamp(20px, 5vw, 80px); }
+.st-layer .st-board { margin: 0 auto; max-width: 1500px; }
+html.st-presenting, html.st-presenting body { overflow: hidden; }
+.st-close { position: fixed; top: 14px; right: 18px; z-index: 1; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .75); color: var(--ink); font: 400 28px/1 var(--display); cursor: pointer; }
+.st-close:hover { background: #fff; }
 .st-answers { display: grid; gap: 14px; scroll-margin-top: 90px; } .st-answers h2 { font-size: clamp(28px, 3.4vw, 40px); border-bottom: 2px solid var(--good); padding-bottom: 8px; }
 .st-ans-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .st-ms { display: grid; gap: 8px; padding: 14px 18px; border-radius: 14px; background: rgba(227, 246, 236, .92); border: 1px solid #bfe6cf; }
@@ -968,7 +979,6 @@ html.rv-on.qpt-dock .rv { right: clamp(420px, 44vw, 760px); }
 .st-steps, .st-pts { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .st-steps li, .st-pts li { display: flex; gap: 10px; align-items: baseline; font: 400 16px/1.5 var(--body); }
 .st-m { flex: none; min-width: 30px; text-align: center; padding: 1px 7px; border-radius: 8px; background: #fff; border: 1px solid #bfe6cf; font: 600 13px var(--display); color: var(--good); }
-.st-tools { display: flex; flex-wrap: wrap; gap: 10px; }
 /* class results */
 .t-paste { padding: 16px; display: grid; gap: 10px; margin-bottom: 26px; }
 .t-paste textarea { min-height: 120px; resize: vertical; border-radius: 12px; border: 1px solid var(--line); padding: 12px 14px; font: 400 13px/1.45 var(--mono); background: #fff; }

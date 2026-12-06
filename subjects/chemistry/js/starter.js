@@ -159,17 +159,65 @@
     return `<p class="st-mk"><b>${GC.plural(m, 'mark')}</b>${any && any < pts.length ? `: any ${any} of these points` : pts.length > m ? `: any ${m} of these points` : ': one for each point'}</p>
       <ol class="st-pts">${pts.map(p => `<li><b class="st-m">1</b>${il(p)}</li>`).join('')}</ol>${q.a ? `<p class="st-model"><b>Model answer:</b> ${il(q.a)}</p>` : ''}`;
   }
-  function show(qs) {
-    const out = $('#stOut'); if (!out) return;
+  // the starter itself: the same markup on the page and in the full-screen view for the class
+  function board(qs, present) {
     const total = qs.reduce((a, it) => a + marks(it), 0), tps = [...new Set(qs.map(it => GC.BY[it.src] && GC.BY[it.src].topic).filter(Boolean))];
-    out.innerHTML = `<section class="st-board" aria-label="Starter">
-      <header class="st-head"><div><p class="kicker">${esc(tps.map(T => `${T.stage.label} ${T.n} · ${T.title}`).join(' / '))}</p><h2>Starter</h2></div><p class="st-tot">${GC.plural(qs.length, 'question')} · ${GC.plural(total, 'mark')}</p></header>
-      <ol class="st-qs">${qs.map((it, n) => `<li class="st-q"><div class="st-qh"><b class="st-no">${n + 1}</b><span class="t-kind">${KN[kindOf(it)]}</span><span class="st-mks">[${GC.plural(marks(it), 'mark')}]</span></div>${qBody(it)}</li>`).join('')}</ol>
-      <div class="st-tools"><button type="button" class="btn" data-st="reveal" aria-expanded="false" aria-controls="stAns">Show answers</button><button type="button" class="btn ghost" data-st="again">Another starter</button><button type="button" class="btn ghost" data-st="full">Full screen</button></div>
-      <section class="st-answers" id="stAns" hidden aria-label="Answers"><h2>Answers</h2>
+    return `<section class="st-board${present ? ' is-present' : ''}" aria-label="Starter" style="--n:${qs.length}">
+      <div class="st-fit">
+        <header class="st-head"><div><p class="kicker">${esc(tps.map(T => `${T.stage.label} ${T.n} · ${T.title}`).join(' / '))}</p><h2>Starter</h2></div><p class="st-tot">${GC.plural(qs.length, 'question')} · ${GC.plural(total, 'mark')}</p></header>
+        <ol class="st-qs">${qs.map((it, n) => `<li class="st-q"><div class="st-qh"><b class="st-no">${n + 1}</b><span class="t-kind">${KN[kindOf(it)]}</span><span class="st-mks">[${GC.plural(marks(it), 'mark')}]</span></div>${qBody(it)}</li>`).join('')}</ol>
+        <div class="st-tools"><button type="button" class="btn" data-st="reveal" aria-expanded="false">Show answers</button>${present ? '' : '<button type="button" class="btn ghost" data-st="again">Another starter</button>'}</div>
+      </div>
+      <section class="st-answers" hidden aria-label="Answers"><h2>Answers</h2>
         <ol class="st-ans-list">${qs.map((it, n) => `<li class="st-ms"><h3><b class="st-no">${n + 1}</b>Mark scheme · ${GC.plural(marks(it), 'mark')}</h3>${scheme(it)}</li>`).join('')}</ol></section>
     </section>`;
+  }
+  // Every question on one screen: the fewer the questions, the more room between them (--n in app.css);
+  // then the text is scaled down just enough that the title, all the questions and the answers button fit the height given
+  function fit(b, room) {
+    const box = $('.st-fit', b); if (!box) return;
+    let lo = .55, hi = b.classList.contains('is-present') ? 1.6 : 1.15;
+    b.style.setProperty('--stz', hi); if (box.getBoundingClientRect().height <= room) return;
+    for (let k = 0; k < 9; k++) { const mid = (lo + hi) / 2; b.style.setProperty('--stz', mid.toFixed(3)); if (box.getBoundingClientRect().height <= room) lo = mid; else hi = mid; }
+    b.style.setProperty('--stz', lo.toFixed(3));
+  }
+  const headerH = () => { const h = document.querySelector('.bar, header'); return h ? h.getBoundingClientRect().height : 64; };
+  function show(qs) {
+    const out = $('#stOut'); if (!out) return;
+    out.innerHTML = `<div class="st-present-go"><button type="button" class="btn" data-st="present">Show to students <span aria-hidden="true">⤢</span></button></div>${board(qs, false)}`;
     if (window.renderMathIn) try { window.renderMathIn(out); } catch (e) { }
+    fit($('.st-board', out), innerHeight - headerH() - 24);
+  }
+
+  /* ---------- Show to students: only the starter, on the whole screen (no header, Freshly, Game or GIS Points) ---------- */
+  let layer = null;
+  function present() {
+    if (!S.shown || layer) return;
+    layer = document.createElement('div');
+    layer.className = 'st-layer'; layer.setAttribute('role', 'dialog'); layer.setAttribute('aria-modal', 'true'); layer.setAttribute('aria-label', 'Starter for the class');
+    layer.innerHTML = `<button type="button" class="st-close" data-st="close" aria-label="Close (Esc)">×</button>${board(S.shown, true)}`;
+    document.body.append(layer); document.documentElement.classList.add('st-presenting');
+    if (window.renderMathIn) try { window.renderMathIn(layer); } catch (e) { }
+    const refit = () => { const b = layer && $('.st-board', layer); if (b && $('.st-answers', b).hidden) fit(b, innerHeight - 48); };
+    refit();
+    layer.addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (!b) return;
+      if (b.dataset.st === 'close') close(); else if (b.dataset.st === 'reveal') reveal(b, layer); });
+    layer._refit = refit; addEventListener('resize', refit);
+    if (layer.requestFullscreen) layer.requestFullscreen().then(() => setTimeout(refit, 120)).catch(() => { });
+    $('.st-close', layer).focus();
+  }
+  function close() {
+    if (!layer) return; removeEventListener('resize', layer._refit);
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => { });
+    layer.remove(); layer = null; document.documentElement.classList.remove('st-presenting');
+    const go = $('[data-st="present"]'); if (go) go.focus();
+  }
+  addEventListener('keydown', e => { if (e.key === 'Escape' && layer) close(); });
+  document.addEventListener('fullscreenchange', () => { if (layer && !document.fullscreenElement) close(); });
+  function reveal(b, root) {
+    const open = b.getAttribute('aria-expanded') !== 'true', box = $('.st-answers', root);
+    b.setAttribute('aria-expanded', open); b.textContent = open ? 'Hide answers' : 'Show answers';
+    if (box) { box.hidden = !open; if (open) box.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   }
 
   /* ---------- clicks ---------- */
@@ -182,8 +230,8 @@
       else if (a === 'clear') { S.lec.clear(); S.pick.clear(); drawFrom(); drawQ(); }
       else if (a === 'mode') { S.mode = b.dataset.v; $$('[data-st="mode"]').forEach(x => x.classList.toggle('is-on', x === b)); drawQ(); }
       else if (a === 'make' || a === 'again') make();
-      else if (a === 'reveal') { const open = b.getAttribute('aria-expanded') !== 'true', box = $('#stAns', v); b.setAttribute('aria-expanded', open); b.textContent = open ? 'Hide answers' : 'Show answers'; if (box) { box.hidden = !open; if (open) box.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
-      else if (a === 'full') { const el = $('.st-board', v); if (!el) return; if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen().catch(() => { }); }
+      else if (a === 'reveal') reveal(b, $('#stOut', v));
+      else if (a === 'present') present();
     });
     v.addEventListener('change', e => {
       const t = e.target; if (!t.closest || !t.closest('.st-page')) return;
@@ -195,6 +243,7 @@
       else if (t.id === 'stSet') { S.set = +t.value; drawQ(); }
       else if (t.id === 'stHw') { S.hw = t.value; drawQ(); }
     });
+    addEventListener('resize', () => { const b = $('#stOut .st-board'); if (b && location.hash === '#teach-starter') fit(b, innerHeight - headerH() - 24); });
     v.addEventListener('input', e => { if (e.target.id !== 'stSearch') return; S.q = e.target.value; const pos = e.target.selectionStart; drawFrom(); const s = $('#stSearch'); if (s) { s.focus(); s.setSelectionRange(pos, pos); } });
   }
 
