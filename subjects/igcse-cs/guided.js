@@ -163,8 +163,20 @@ function draw() {
 }
 
 const head = () => `<header class="topic-head gp-head"><p class="crumbs"><a href="#/">Computer Science</a><span>Guided practice</span></p>
-  <h1>Guided practice</h1>
-  <p class="intro">Questions from your chosen topics, one after another, for as long as you like. Each answer updates your scores, and the next question aims at your weakest lessons. The local AI on your device marks written answers.</p></header>`;
+  <div class="gp-title"><div><h1>Guided practice</h1>
+    <p class="gp-lede">Exam questions with no end. Every answer updates your scores, and the next question goes for your weakest lesson.</p></div>
+    <p class="gp-ai ${ai.phase === 'ready' ? 'on' : ''}"><i aria-hidden="true"></i>${ai.phase === 'ready' ? 'Local AI ready: written answers are marked on this device' : 'Needs the local AI'}</p></div></header>`;
+
+/* A "Table: …" block at the top of a question's code (a database table, then the SQL) is drawn as a real table */
+function codeAndTable(code) {
+  const lines = String(code || '').split('\n');
+  if (!/^\s*Table\b/i.test(lines[0] || '')) return H.codeBlock(code, /^\s*SELECT\b/im.test(code || '') ? 'sql' : 'code');
+  let end = lines.findIndex((l, i) => i > 0 && !l.trim()); if (end < 0) end = lines.length;
+  const rows = lines.slice(1, end).map(l => l.trim().split(/\s{2,}/));
+  const rest = lines.slice(end).join('\n').trim();
+  return `<figure class="gp-table"><figcaption>${esc(lines[0].trim())}</figcaption>${H.table({head: rows[0] || [], rows: rows.slice(1)})}</figure>` +
+    (rest ? H.codeBlock(rest, /^\s*SELECT\b/im.test(rest) ? 'sql' : 'code') : '');
+}
 
 function lockPage() {
   const A = engine(), size = A && window.FreshAIModel?.size ? Math.round(window.FreshAIModel.size / 1e6) : 400;
@@ -174,8 +186,12 @@ function lockPage() {
         <div class="gp-dl"><button type="button" class="btn" data-gp="dl">Download the local AI</button><button type="button" class="btn btn-quiet btn-small" data-gp="cancel" hidden>Cancel</button></div>
         <div class="gp-bar" hidden><i></i></div><p class="gp-meter gp-muted" aria-live="polite"></p>
         <p class="gp-muted">Best on Wi-Fi. Nothing you write leaves your device.</p>`;
-  return head() + `<section class="card gp-lock"><span class="gp-lock-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.3v2"/></svg></span>
-    <div><h2>${ai.phase === 'checking' ? 'Checking for the local AI…' : 'Download the local AI to start'}</h2>${ai.phase === 'checking' ? '' : body}</div></section>`;
+  const how = [['Pick your topics', 'Any mix of the 10 topics, Paper 1, Paper 2 or all of them. Multiple choice, written answers and code to trace.'],
+    ['It finds your weak spots', 'Each answer updates a score for its lesson. The next question goes for the lesson you know least, and questions you got wrong come back a few turns later.'],
+    ['The AI marks what you write', 'Written answers are checked against every mark-scheme point by the AI on your device, so you see which points you made.']];
+  return head() + `<section class="card gp-lock"><div class="gp-lock-main"><span class="gp-lock-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.3v2"/></svg></span>
+    <h2>${ai.phase === 'checking' ? 'Checking for the local AI…' : 'Download the local AI to start'}</h2>${ai.phase === 'checking' ? '' : body}</div>
+    <ol class="gp-how">${how.map(([h, p]) => `<li><b>${h}</b><span>${p}</span></li>`).join('')}</ol></section>`;
 }
 function paintLock() {
   if (!box?.isConnected || ai.phase === 'ready') return;
@@ -205,12 +221,13 @@ function side() {
 
 function question() {
   const {item, why} = cur, sub = subs.get(item.sub), t = T.find(x => x.id === item.t), [cls, text] = WHY[why] || WHY.mix;
-  const top = `<div class="quiz-top"><span class="gp-why ${cls}">${text}</span><span class="marks">[${item.marks} mark${item.marks > 1 ? 's' : ''}]</span></div>
-    <p class="gp-where"><span class="chip">${esc(item.sub)}</span> ${esc(sub?.title || '')} <span class="gp-muted">· Topic ${esc(t.id)}: ${esc(t.title)}</span></p>`;
+  const kind = item.kind === 'mcq' ? 'Multiple choice' : item.kind === 'output' ? 'Trace the code' : 'Written answer';
+  const top = `<div class="gp-top"><span class="gp-why ${cls}">${text}</span><span class="gp-kind">${kind} · ${item.marks} mark${item.marks > 1 ? 's' : ''}</span></div>
+    <p class="gp-where"><span class="chip">${esc(item.sub)}</span><span><b>${esc(sub?.title || '')}</b> <span class="gp-muted">Topic ${esc(t.id)}: ${esc(t.title)}</span></span></p>`;
   let body = '';
   if (item.kind === 'mcq') {
     const q = item.q;
-    body = `<h2 tabindex="-1">${H.inline(q.q).replace(/\n/g, '<br>')}</h2>${H.codeBlock(q.code, 'code')}
+    body = `<h2 tabindex="-1">${H.inline(q.q).replace(/\n/g, '<br>')}</h2>${q.code ? codeAndTable(q.code) : ''}
       <div class="options" role="radiogroup">${q.options.map((o, k) => `<button type="button" role="radio" aria-checked="${cur.pick === k}" class="option ${cur.done && k === q.correct ? 'right' : cur.done && k === cur.pick ? 'wrong' : ''}" data-gp-opt="${k}" ${cur.done ? 'disabled' : ''}><span class="letter">${'ABCD'[k]}</span><span>${H.inline(o)}</span></button>`).join('')}</div>
       ${cur.done ? `<div class="gp-fb ${cur.pick === q.correct ? 'ok' : 'no'}"><b>${cur.pick === q.correct ? 'Correct.' : `Not quite. The answer is ${'ABCD'[q.correct]}.`}</b> ${H.inline(q.why)}</div>` : ''}`;
   } else if (item.kind === 'output') {
@@ -232,11 +249,12 @@ function question() {
 
 function writtenResult(w) {
   const r = cur.result;
-  if (!r) return '<p class="gp-marking" role="status"><span class="gp-spin" aria-hidden="true"></span>Marking your answer…</p>';
+  if (!r) return '<p class="gp-marking" role="status"><span class="gp-spin" aria-hidden="true"></span>The local AI is reading your answer, one mark-scheme point at a time…</p>';
   const who = p => p.by === 'ai' ? 'local AI' : p.by === 'rules' ? 'fair-play rule' : 'key words';
-  const by = r.via === 'ai' ? 'Marked by the local AI on your device, after key words.' : r.via === 'rules' ? 'Fair-play rule: ' + r.reason : 'Marked by key words on your device. ' + (r.reason || '');
-  return `<div class="gp-fb ${r.score >= r.max ? 'ok' : r.score ? 'part' : 'no'}"><b>${r.score}/${r.max} marks.</b> ${esc(by)}${cur.busy ? ' <span class="gp-muted">The local AI is checking the points key words missed…</span>' : ''}</div>
-    <ul class="gp-pts">${r.points.map(p => `<li class="${p.hit ? 'hit' : ''}"><i aria-hidden="true">${p.hit ? '✓' : '·'}</i><span>${H.inline(p.text)}</span>${cur.busy ? '' : `<small>${p.hit ? who(p) : 'not given'}</small>`}</li>`).join('')}</ul>
+  const by = r.via === 'ai' ? 'Marked by the local AI on your device: it checked every mark-scheme point.' : r.via === 'rules' ? 'Fair-play rule: ' + r.reason : 'Marked by key words on your device. ' + (r.reason || '');
+  const said = p => p.by === 'ai' ? (p.hit ? 'AI: found' : 'AI: not found') : p.hit ? who(p) : 'not found';
+  return `<div class="gp-fb ${r.score >= r.max ? 'ok' : r.score ? 'part' : 'no'}"><b>${r.score}/${r.max} marks.</b> ${esc(by)}</div>
+    <ul class="gp-pts">${r.points.map(p => `<li class="${p.hit ? 'hit' : ''}"><i aria-hidden="true">${p.hit ? '✓' : '·'}</i><span>${H.inline(p.text)}</span><small>${said(p)}</small></li>`).join('')}</ul>
     ${w.model && !cur.busy ? `<details class="gp-model"><summary>Model answer</summary>${H.codeBlock(w.model, 'model answer')}</details>` : ''}`;
 }
 
@@ -296,12 +314,10 @@ async function markWritten() {
   if (!answer) { mine.empty = true; draw(); box.querySelector('[data-gp-ans]')?.focus(); return; }
   mine.empty = false;
   const subject = LM.subjectOf ? (markWritten.subject ||= LM.subjectOf(T)) : undefined;
-  mine.busy = true;
-  mine.result = await LM.mark(w, answer, {subject, why: ''});
-  draw();
-  if (!mine.result.flag && mine.result.score < mine.result.max && A) {
-    try { mine.result = await LM.mark(w, answer, {subject, complete: A.complete}); } catch { /* the key-word result stands */ }
-  }
+  // the local AI decides every point (this section opens only once it is downloaded); key words only stand in if it fails
+  mine.busy = true; mine.result = null; draw();
+  try { mine.result = await LM.mark(w, answer, {subject, complete: A ? A.complete : undefined, reader: 'cs', aiAll: true}); }
+  catch { mine.result = await LM.mark(w, answer, {subject, why: ''}); }
   mine.busy = false; mine.done = true;
   record(mine.item, mine.result.score);
   if (mine.result.via !== 'rules') H.onWritten(`${mine.item.t}:${mine.item.i}`, mine.result);
