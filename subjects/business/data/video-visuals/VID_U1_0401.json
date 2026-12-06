@@ -1,0 +1,240 @@
+{
+  "schema": 1,
+  "video_id": "VID_U1_0401",
+  "scenes": {
+    "1": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "One owner, full control",
+              "s": "Amara makes every decision quickly",
+              "c": "accent"
+            },
+            {
+              "l": "Keeps all the profit",
+              "s": "the profit stays with the owner",
+              "c": "good"
+            },
+            {
+              "l": "Easy to set up",
+              "s": "the accounts stay private",
+              "c": "accent2"
+            },
+            {
+              "l": "Unlimited liability",
+              "s": "her savings and home are at risk",
+              "c": "bad"
+            },
+            {
+              "l": "Carries every cost alone",
+              "s": "no one else shares the costs",
+              "c": "warn"
+            }
+          ],
+          "note": "The business and the owner are the same in law"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "",
+            "Advantage",
+            "Disadvantage"
+          ],
+          "rows": [
+            {
+              "l": "Capital",
+              "cells": [
+                {
+                  "t": "Extra capital from partners",
+                  "c": "good",
+                  "hl": true
+                },
+                {
+                  "t": "Unlimited liability remains",
+                  "c": "bad",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Skills and work",
+              "cells": [
+                "Skills and work shared",
+                "Disagreements slow decisions"
+              ]
+            },
+            {
+              "l": "Partnership deed",
+              "cells": [
+                "Records each partner's rights and share",
+                {
+                  "t": "Profit has to be shared",
+                  "c": "warn"
+                }
+              ]
+            }
+          ],
+          "note": "Partners share the capital, the work and the profit"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Register as Ltd",
+              "s": "a private limited company",
+              "tag": "step 1",
+              "c": "accent"
+            },
+            {
+              "l": "Separate legal entity",
+              "s": "owns property, makes contracts in its own name",
+              "tag": "step 2",
+              "c": "accent2"
+            },
+            {
+              "l": "Shareholders",
+              "s": "liability limited to what they invested",
+              "tag": "step 3",
+              "c": "good"
+            },
+            {
+              "l": "Shares sold privately",
+              "s": "but the accounts are filed in public",
+              "tag": "step 4",
+              "c": "warn"
+            }
+          ],
+          "note": "The owners' personal assets are protected"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "Stage 1",
+              "l": "Sole trader",
+              "s": "the bakery starts here",
+              "c": "accent"
+            },
+            {
+              "when": "Stage 2",
+              "l": "Partnership",
+              "s": "a change of form as it grows",
+              "c": "accent2"
+            },
+            {
+              "when": "Stage 3",
+              "l": "Private ltd",
+              "s": "shown as Ltd",
+              "c": "warn"
+            },
+            {
+              "when": "Stage 4",
+              "l": "Public ltd",
+              "s": "shown as PLC, shares sold to the public",
+              "c": "good"
+            }
+          ],
+          "note": "More capital as it grows, but a PLC faces costly setup and strict public disclosure"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "",
+            {
+              "h": "Franchisor",
+              "c": "accent"
+            },
+            {
+              "h": "Franchisee",
+              "c": "accent2"
+            }
+          ],
+          "rows": [
+            {
+              "l": "Role",
+              "cells": [
+                "Owns the brand",
+                "Runs the business"
+              ]
+            },
+            {
+              "l": "Provides",
+              "cells": [
+                {
+                  "t": "Brand, training and methods",
+                  "c": "accent",
+                  "hl": true
+                },
+                {
+                  "t": "Initial fee, then a royalty",
+                  "c": "warn",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Gains",
+              "cells": [
+                {
+                  "t": "Fast growth, no own capital",
+                  "c": "good"
+                },
+                {
+                  "t": "Customers who trust the brand",
+                  "c": "good"
+                }
+              ]
+            }
+          ],
+          "note": "The chain grows fast without spending its own capital"
+        }
+      },
+      "layout": "full"
+    },
+    "8": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Trade for a social goal",
+              "s": "social or environmental, not only profit",
+              "tag": "mission",
+              "c": "accent"
+            },
+            {
+              "l": "Reinvest the surplus",
+              "s": "most of it goes back into the mission",
+              "tag": "surplus",
+              "c": "good"
+            },
+            {
+              "l": "Serve the community",
+              "s": "Amara trains young people leaving care",
+              "tag": "support",
+              "c": "accent2"
+            }
+          ],
+          "note": "Loyal community support, but social goals can raise costs"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

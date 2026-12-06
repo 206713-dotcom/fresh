@@ -1,0 +1,255 @@
+{
+  "schema": 1,
+  "video_id": "VID_U2_02",
+  "scenes": {
+    "2": {
+      "spec": {
+        "title": "Span of control = subordinates per manager",
+        "matrix": {
+          "cols": [
+            "",
+            "Narrow span",
+            "Wide span: 8 loaders"
+          ],
+          "rows": [
+            {
+              "l": "Support",
+              "cells": [
+                {
+                  "t": "Close support",
+                  "c": "good"
+                },
+                {
+                  "t": "Less time per person",
+                  "c": "warn"
+                }
+              ]
+            },
+            {
+              "l": "Cost",
+              "cells": [
+                {
+                  "t": "Adds cost",
+                  "c": "bad"
+                },
+                {
+                  "t": "Saves cost",
+                  "c": "good"
+                }
+              ]
+            },
+            {
+              "l": "Decisions",
+              "cells": [
+                {
+                  "t": "Slows decisions",
+                  "c": "bad"
+                },
+                {
+                  "t": "Faster decisions",
+                  "c": "good"
+                }
+              ]
+            }
+          ],
+          "note": "Eight loaders is the largest span that still allows a daily safety check"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Plan, organise, coordinate, command, control",
+              "s": "the manager's five functions",
+              "c": "accent"
+            },
+            {
+              "l": "Delegate the authority",
+              "s": "the shift leader may approve overtime up to £500",
+              "c": "warn"
+            },
+            {
+              "l": "Responsibility stays with the manager",
+              "s": "authority moves down the arrow; responsibility does not",
+              "c": "good"
+            },
+            {
+              "l": "Clear guidelines",
+              "s": "stop two shift leaders setting different limits",
+              "c": "accent2"
+            }
+          ],
+          "note": "Delegation develops staff and speeds decisions"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Staff before downsizing",
+              "v": 40,
+              "c": "muted"
+            },
+            {
+              "l": "Posts removed",
+              "v": 8,
+              "c": "bad",
+              "sub": "the paperwork is automated"
+            },
+            {
+              "l": "Staff after downsizing",
+              "v": 32,
+              "c": "good",
+              "hl": true,
+              "sub": "redundancy, not dismissal"
+            }
+          ],
+          "labelW": 280,
+          "note": "Redundancy removes a job; dismissal concerns conduct or capability"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "",
+            "Autocratic",
+            "Democratic",
+            "Laissez-faire"
+          ],
+          "rows": [
+            {
+              "l": "Who decides",
+              "cells": [
+                {
+                  "t": "The manager alone",
+                  "c": "accent",
+                  "hl": true
+                },
+                "Team consulted first",
+                "Capable staff decide"
+              ]
+            },
+            {
+              "l": "In practice",
+              "cells": [
+                "Orders reach the loader in seconds",
+                "Debate, then the manager chooses",
+                "Broad objectives, staff organise"
+              ]
+            },
+            {
+              "l": "Best when",
+              "cells": [
+                "Urgent, high risk",
+                "Time to consult",
+                "Skilled staff"
+              ]
+            }
+          ],
+          "note": "The style must fit urgency, risk and skill"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "",
+            "Members",
+            "The depot"
+          ],
+          "rows": [
+            {
+              "l": "Hourly pay",
+              "cells": [
+                {
+                  "t": "£12.00 to £12.60",
+                  "c": "good",
+                  "hl": true
+                },
+                {
+                  "t": "Wage costs rise",
+                  "c": "bad"
+                }
+              ]
+            },
+            {
+              "l": "Voice",
+              "cells": [
+                {
+                  "t": "Reps meet the manager monthly",
+                  "c": "good"
+                },
+                {
+                  "t": "Clearer communication",
+                  "c": "good"
+                }
+              ]
+            },
+            {
+              "l": "Disputes",
+              "cells": [
+                {
+                  "t": "Support in disputes",
+                  "c": "good"
+                },
+                {
+                  "t": "Industrial action can stop deliveries",
+                  "c": "bad"
+                }
+              ]
+            }
+          ],
+          "note": "Both sides must prepare evidence"
+        }
+      },
+      "layout": "full"
+    },
+    "8": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "1 day",
+              "l": "Route change approval",
+              "s": "down from 6 days",
+              "c": "good",
+              "delta": "-5 days"
+            },
+            {
+              "v": "32",
+              "l": "Staff after redundancy",
+              "s": "down from 40",
+              "c": "warn"
+            },
+            {
+              "v": "8",
+              "l": "Loaders per supervisor",
+              "s": "each supervisor coaches eight",
+              "c": "accent"
+            },
+            {
+              "v": "134",
+              "l": "Consignments a day",
+              "s": "up from 120",
+              "c": "good",
+              "delta": "+14"
+            }
+          ],
+          "note": "One decision creates both a benefit and a cost"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

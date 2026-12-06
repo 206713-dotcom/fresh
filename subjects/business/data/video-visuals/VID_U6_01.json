@@ -1,0 +1,251 @@
+{
+  "schema": 1,
+  "video_id": "VID_U6_01",
+  "scenes": {
+    "1": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Stage",
+            "Demand and cash",
+            "Output and jobs"
+          ],
+          "rows": [
+            {
+              "l": "Growth",
+              "cells": [
+                {
+                  "t": "Orders rise",
+                  "c": "good",
+                  "hl": true
+                },
+                "Extra shifts added"
+              ]
+            },
+            {
+              "l": "Boom",
+              "cells": [
+                {
+                  "t": "Demand is strong",
+                  "c": "good"
+                },
+                {
+                  "t": "Wages climb, workers scarce",
+                  "c": "warn"
+                }
+              ]
+            },
+            {
+              "l": "Recession",
+              "cells": [
+                {
+                  "t": "Falling orders",
+                  "c": "bad"
+                },
+                "Spare capacity"
+              ]
+            },
+            {
+              "l": "Slump",
+              "cells": [
+                {
+                  "t": "A fight for cash",
+                  "c": "bad"
+                },
+                {
+                  "t": "Deep cuts, job losses",
+                  "c": "bad",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "Demand, output and employment move together, and the loop repeats"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Inflation: average prices rise",
+              "s": "the index climbs from 100 to 105, so £100 buys less",
+              "c": "warn"
+            },
+            {
+              "l": "Employment supports demand",
+              "s": "tight labour pushes wages up",
+              "c": "good"
+            },
+            {
+              "l": "Unemployment weakens demand",
+              "s": "willing workers cannot find jobs, so fewer bikes sell",
+              "c": "bad"
+            },
+            {
+              "l": "Higher material costs squeeze margin",
+              "s": "unless Brambledon raises prices, which may cost sales",
+              "c": "accent2"
+            }
+          ]
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "GDP",
+              "s": "total output of goods and services in one year",
+              "tag": "output",
+              "c": "accent"
+            },
+            {
+              "l": "Growth",
+              "s": "real GDP increases",
+              "tag": "rising",
+              "c": "good"
+            },
+            {
+              "l": "Recession",
+              "s": "two consecutive quarters of negative growth",
+              "tag": "falling",
+              "c": "bad"
+            },
+            {
+              "l": "Brambledon plans stock",
+              "s": "watches the figures before ordering",
+              "tag": "firm",
+              "c": "warn"
+            }
+          ],
+          "note": "Two falling quarters: the new frame line is delayed"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Fiscal lever",
+            "Effect on Brambledon",
+            "The catch"
+          ],
+          "rows": [
+            {
+              "l": "Corporation tax",
+              "cells": [
+                {
+                  "t": "Comes out of retained profit, so less to invest",
+                  "c": "bad"
+                },
+                "A lower rate leaves more cash for the firm"
+              ]
+            },
+            {
+              "l": "Income tax",
+              "cells": [
+                {
+                  "t": "Cuts disposable income, so fewer bikes sold",
+                  "c": "bad"
+                },
+                "A lower rate leaves less for public services"
+              ]
+            },
+            {
+              "l": "Public spending",
+              "cells": [
+                {
+                  "t": "More spending can create orders",
+                  "c": "good",
+                  "hl": true
+                },
+                {
+                  "t": "Competes for scarce resources, pushing costs up",
+                  "c": "bad"
+                }
+              ]
+            }
+          ],
+          "note": "Fiscal policy: tax and spending to influence demand"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "flow": {
+          "vertical": true,
+          "steps": [
+            {
+              "l": "Interest rate",
+              "s": "Brambledon's loan rate rises from 3% to 7%",
+              "tag": "rate",
+              "c": "bad"
+            },
+            {
+              "l": "Loan and repayments",
+              "s": "borrowing costs rise; repayments take more profit, so the workshop is postponed",
+              "tag": "firm",
+              "c": "warn"
+            },
+            {
+              "l": "Consumer spending",
+              "s": "customers face dearer credit too, so spending falls",
+              "tag": "customers",
+              "c": "accent"
+            },
+            {
+              "l": "Orders and jobs",
+              "s": "the effect runs along the supply chain",
+              "tag": "supply chain",
+              "c": "accent2"
+            }
+          ],
+          "note": "Lower rates would reverse both effects"
+        }
+      },
+      "layout": "full"
+    },
+    "7": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Cut overtime and delay expansion",
+              "s": "orders fell and cash is tight, so this protects cash",
+              "c": "accent"
+            },
+            {
+              "l": "Change the product mix",
+              "s": "cheaper commuter bikes, aimed at students",
+              "c": "warn"
+            },
+            {
+              "l": "Negotiate supplier terms",
+              "s": "eases the pressure on cash",
+              "c": "good"
+            },
+            {
+              "l": "Keep training for recovery",
+              "s": "may recover faster when growth returns",
+              "c": "accent2"
+            },
+            {
+              "l": "Cutting costs preserves the firm",
+              "s": "but deep cuts can damage quality and morale",
+              "c": "bad"
+            }
+          ],
+          "note": "Match spending to the stage of the cycle"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

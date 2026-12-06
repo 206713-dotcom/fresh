@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "video_id": "VID_U5_04",
+  "scenes": {
+    "1": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Non-current assets",
+              "v": 180000,
+              "c": "accent",
+              "sub": "property and machinery"
+            },
+            {
+              "l": "Inventory",
+              "v": 24000,
+              "c": "accent2",
+              "sub": "shampoos and brushes"
+            },
+            {
+              "l": "Trade receivables",
+              "v": 16000,
+              "c": "warn",
+              "sub": "cash within one year"
+            },
+            {
+              "l": "Cash",
+              "v": 10000,
+              "c": "good",
+              "sub": "held at the bank"
+            }
+          ],
+          "prefix": "£",
+          "note": "Non-current £180,000 + current £50,000 = total assets £230,000"
+        }
+      }
+    },
+    "2": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Non-current liabilities",
+              "v": 70000,
+              "c": "warn",
+              "sub": "bank loan for equipment"
+            },
+            {
+              "l": "Trade payables",
+              "v": 30000,
+              "c": "bad",
+              "sub": "owed to suppliers"
+            },
+            {
+              "l": "Bank overdraft",
+              "v": 10000,
+              "c": "bad",
+              "sub": "short-term debt"
+            }
+          ],
+          "prefix": "£",
+          "max": 230000,
+          "ref": { "v": 230000, "l": "Total assets £230,000" },
+          "note": "Total liabilities £110,000: the gap of £120,000 is equity still to be added"
+        }
+      }
+    },
+    "3": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "£40,000",
+              "l": "Current liabilities",
+              "s": "suppliers and overdraft",
+              "c": "bad"
+            },
+            {
+              "v": "£70,000",
+              "l": "Non-current liabilities",
+              "s": "bank loan",
+              "c": "warn"
+            },
+            {
+              "v": "£120,000",
+              "l": "Equity",
+              "s": "invested by the owners",
+              "c": "accent2"
+            },
+            {
+              "v": "£230,000",
+              "l": "Liabilities plus equity",
+              "s": "equals total assets",
+              "c": "good"
+            }
+          ],
+          "note": "£40,000 + £70,000 + £120,000 = £230,000: the scale levels perfectly"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "£50,000",
+              "l": "Current assets",
+              "s": "stock, receivables, cash",
+              "c": "accent"
+            },
+            {
+              "v": "£40,000",
+              "l": "Current liabilities",
+              "s": "due within one year",
+              "c": "bad"
+            },
+            {
+              "v": "£10,000",
+              "l": "Working capital",
+              "s": "£50,000 minus £40,000",
+              "c": "good"
+            },
+            {
+              "v": "£190,000",
+              "l": "Capital employed",
+              "s": "£230,000 minus £40,000",
+              "c": "accent2"
+            }
+          ],
+          "note": "Check: £180,000 of non-current assets + £10,000 working capital = £190,000"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "",
+            "Current Ratio",
+            "Acid-Test Ratio"
+          ],
+          "rows": [
+            {
+              "l": "Assets counted",
+              "cells": [
+                "£50,000 current assets",
+                { "t": "£26,000, stock removed", "c": "warn" }
+              ]
+            },
+            {
+              "l": "Divided by",
+              "cells": [
+                "£40,000 current liabilities",
+                "£40,000 current liabilities"
+              ]
+            },
+            {
+              "l": "Ratio",
+              "cells": [
+                { "t": "1.25:1", "c": "good", "hl": true },
+                { "t": "0.65:1", "c": "bad", "hl": true }
+              ]
+            }
+          ],
+          "note": "Stock is 48% of current assets (£24,000 of £50,000), so liquid cover is weaker"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

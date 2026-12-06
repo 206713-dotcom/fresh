@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "video_id": "VID_U1_0302",
+  "scenes": {
+    "1": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Number of employees",
+              "s": "the most common measure",
+              "tag": "method 1",
+              "c": "accent"
+            },
+            {
+              "l": "Value of output or sales",
+              "s": "price multiplied by units",
+              "tag": "method 2",
+              "c": "accent2"
+            },
+            {
+              "l": "Volume of output or sales",
+              "s": "physical units alone",
+              "tag": "method 3",
+              "c": "warn"
+            },
+            {
+              "l": "Capital employed",
+              "s": "money tied up in the business",
+              "tag": "method 4",
+              "c": "good"
+            }
+          ],
+          "note": "Profit is not a method of measuring business size"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "6",
+              "l": "Copperfield staff",
+              "s": "the stall runs on six people",
+              "c": "accent"
+            },
+            {
+              "v": "60",
+              "l": "Granite staff",
+              "s": "on two shifts",
+              "c": "accent2"
+            },
+            {
+              "v": "£8,000",
+              "l": "Copperfield capital",
+              "s": "coffee machine and trailer",
+              "c": "accent"
+            },
+            {
+              "v": "£4,000,000",
+              "l": "Granite capital",
+              "s": "machines and buildings",
+              "c": "accent2"
+            }
+          ],
+          "note": "On both rulers the factory dwarfs the stall"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "title": "Value of sales = price multiplied by units sold",
+        "hbars": {
+          "items": [
+            {
+              "l": "Granite Gear Works",
+              "v": 6000000,
+              "c": "accent",
+              "hl": true,
+              "sub": "300,000 gears at £20"
+            },
+            {
+              "l": "Copperfield Coffee",
+              "v": 550000,
+              "c": "warn",
+              "sub": "220,000 cups at £2.50"
+            }
+          ],
+          "prefix": "£",
+          "note": "Over ten times bigger than the stall on this ruler"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Staff: Granite 10 times bigger",
+              "s": "the headcount ruler favours the factory",
+              "c": "accent"
+            },
+            {
+              "l": "Sales value: nearly 11 times bigger",
+              "s": "the sales ruler also favours the factory",
+              "c": "accent2"
+            },
+            {
+              "l": "Volume: almost level",
+              "s": "220,000 cups against 300,000 gears",
+              "c": "warn"
+            }
+          ],
+          "note": "One method makes a business look giant while another calls it modest"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Business",
+            {
+              "h": "Sales",
+              "c": "accent"
+            },
+            {
+              "h": "Profit",
+              "c": "good"
+            }
+          ],
+          "rows": [
+            {
+              "l": "Copperfield Coffee",
+              "cells": [
+                {
+                  "t": "£550,000",
+                  "hl": true
+                },
+                "£10,000"
+              ]
+            },
+            {
+              "l": "Driftwood Deli",
+              "cells": [
+                "£300,000",
+                {
+                  "t": "£45,000",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "The larger business by sales earned the smaller profit: profit is not a size measure"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Business",
+            "Staff",
+            "What it shows"
+          ],
+          "rows": [
+            {
+              "l": "Games studio",
+              "cells": [
+                "40 staff",
+                "May earn more than the supermarket"
+              ]
+            },
+            {
+              "l": "Supermarket",
+              "cells": [
+                {
+                  "t": "40,000 staff",
+                  "hl": true
+                },
+                "Headcount flatters the store"
+              ]
+            },
+            {
+              "l": "Machine-run factory",
+              "cells": [
+                "Few staff",
+                "Enormous by value"
+              ]
+            }
+          ],
+          "note": "Each measure works best inside one industry; comparing across industries misleads"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

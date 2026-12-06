@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "video_id": "VID_U3_0104",
+  "scenes": {
+    "1": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Age",
+              "s": "buyers from sixteen to over sixty",
+              "c": "accent"
+            },
+            {
+              "l": "Income",
+              "s": "what people earn and can spend",
+              "c": "accent2"
+            },
+            {
+              "l": "Location",
+              "s": "region, city or countryside, climate",
+              "c": "good"
+            },
+            {
+              "l": "Gender",
+              "s": "guides fit and sizing",
+              "c": "warn"
+            },
+            {
+              "l": "Lifestyle",
+              "s": "how people spend free time",
+              "c": "accent"
+            }
+          ],
+          "note": "Market segmentation: groups of buyers with similar needs"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "16 to 24",
+              "v": 4000,
+              "c": "accent",
+              "sub": "bright, cheap shells"
+            },
+            {
+              "l": "25 to 39",
+              "v": 7000,
+              "c": "accent2"
+            },
+            {
+              "l": "40 to 59",
+              "v": 6000,
+              "c": "good"
+            },
+            {
+              "l": "60 and over",
+              "v": 3000,
+              "c": "warn",
+              "sub": "warmth and easy zips"
+            }
+          ],
+          "note": "Each band buys differently; all four total 20,000 buyers"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Budget customers",
+              "v": 385000,
+              "c": "warn",
+              "sub": "11,000 × £35 each"
+            },
+            {
+              "l": "Mid tier",
+              "v": 450000,
+              "c": "accent",
+              "sub": "6,000 × £75 each"
+            },
+            {
+              "l": "Premium",
+              "v": 480000,
+              "c": "good",
+              "hl": true,
+              "sub": "3,000 × £160 each"
+            }
+          ],
+          "prefix": "£",
+          "note": "Smallest group, biggest revenue"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Wet west",
+              "s": "western Scotland: heavy waterproof shells",
+              "tag": "rain",
+              "c": "accent"
+            },
+            {
+              "l": "Dry east",
+              "s": "flat eastern counties: light windbreakers",
+              "tag": "wind",
+              "c": "warn"
+            },
+            {
+              "l": "City trips",
+              "s": "short journeys: jackets that pack away",
+              "tag": "travel",
+              "c": "accent2"
+            }
+          ],
+          "note": "Weather, terrain and travel differ, so each branch stocks differently"
+        }
+      },
+      "layout": "full"
+    },
+    "7": {
+      "spec": {
+        "funnel": {
+          "stages": [
+            {
+              "l": "All customers",
+              "n": "20,000"
+            },
+            {
+              "l": "Age 25 to 39",
+              "n": "7,000"
+            },
+            {
+              "l": "City dwellers",
+              "n": "4,600"
+            },
+            {
+              "l": "Daily runners",
+              "n": "2,800"
+            }
+          ]
+        }
+      },
+      "layout": "split"
+    },
+    "8": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "£266,000",
+              "l": "Segment revenue",
+              "s": "2,800 × £95",
+              "c": "accent"
+            },
+            {
+              "v": "£190,000",
+              "l": "Extra cost",
+              "s": "separate range and stock",
+              "c": "bad"
+            },
+            {
+              "v": "£76,000",
+              "l": "Above extra cost",
+              "s": "revenue minus cost",
+              "c": "good"
+            }
+          ],
+          "note": "Revenue exceeds the extra cost, so the segment pays"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

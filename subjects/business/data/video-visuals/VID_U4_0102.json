@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "video_id": "VID_U4_0102",
+  "scenes": {
+    "1": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Mix to the customer's spec",
+              "s": "one skilled cake maker",
+              "tag": "job 1",
+              "c": "accent"
+            },
+            {
+              "l": "Bake the single cake",
+              "s": "nothing is repeated",
+              "c": "accent2"
+            },
+            {
+              "l": "Final icing",
+              "s": "same maker start to finish",
+              "tag": "handed over",
+              "c": "good"
+            }
+          ],
+          "note": "Customised and high quality, but a high unit cost and slow output"
+        }
+      },
+      "layout": "split"
+    },
+    "2": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "Run 1",
+              "l": "120 vanilla cupcakes",
+              "s": "one set quantity of identical units",
+              "c": "accent"
+            },
+            {
+              "when": "Changeover",
+              "l": "Pipes and trays re-set",
+              "s": "costs time; part-finished batches wait in store",
+              "c": "warn"
+            },
+            {
+              "when": "Run 2",
+              "l": "120 chocolate cupcakes",
+              "s": "lower cost than job production",
+              "c": "good"
+            }
+          ],
+          "note": "Specialist equipment is shared across batches"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Mixer",
+              "s": "dough mixed non-stop",
+              "c": "accent"
+            },
+            {
+              "l": "Oven",
+              "s": "baked at steady volume",
+              "c": "warn"
+            },
+            {
+              "l": "Wrapper",
+              "s": "6,000 rolls a day",
+              "c": "good"
+            }
+          ],
+          "note": "Lowest cost per unit, but one breakdown stops the whole line"
+        }
+      },
+      "layout": "split"
+    },
+    "4": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Method",
+            "Job",
+            "Batch",
+            "Flow"
+          ],
+          "rows": [
+            {
+              "l": "Output",
+              "cells": [
+                "One unit at a time",
+                "Groups of identical units",
+                "Continuous output"
+              ]
+            },
+            {
+              "l": "Customisation",
+              "cells": [
+                {
+                  "t": "Fully customised",
+                  "c": "good",
+                  "hl": true
+                },
+                "Identical units per batch",
+                "Standard units, little variety"
+              ]
+            },
+            {
+              "l": "Cost per unit",
+              "cells": [
+                {
+                  "t": "Highest",
+                  "c": "bad",
+                  "hl": true
+                },
+                "Moderate",
+                {
+                  "t": "Lowest",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "As volume rises, customisation and flexibility fall"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "£139",
+              "l": "One wedding cake",
+              "s": "£55 ingredients + £84 labour",
+              "c": "bad"
+            },
+            {
+              "v": "£0.90",
+              "l": "Per cupcake",
+              "s": "£108 batch cost ÷ 120",
+              "c": "warn"
+            },
+            {
+              "v": "£0.21",
+              "l": "Per roll",
+              "s": "£1,260 ÷ 6,000 rolls",
+              "c": "good"
+            }
+          ],
+          "note": "The set-up cost is shared across more units"
+        }
+      },
+      "layout": "full"
+    },
+    "8": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "How standardised is the product?",
+              "s": "identical units, or a one-off design?",
+              "c": "accent"
+            },
+            {
+              "l": "How many units each day?",
+              "s": "6,000 identical rolls every day",
+              "c": "accent2"
+            },
+            {
+              "l": "Is demand steady?",
+              "s": "demand is reliable",
+              "c": "good"
+            },
+            {
+              "l": "Can the business afford the set-up cost?",
+              "s": "can it be paid for up front?",
+              "c": "warn"
+            }
+          ],
+          "note": "Standard product, high volume, steady demand: flow production wins"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

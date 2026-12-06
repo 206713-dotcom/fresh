@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "video_id": "VID_U1_0501",
+  "scenes": {
+    "1": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Give the whole shop direction",
+              "s": "effort goes one way instead of scattering",
+              "c": "accent"
+            },
+            {
+              "l": "Put several goals in order",
+              "s": "survival, profit, growth and market share all want attention",
+              "c": "accent2"
+            },
+            {
+              "l": "Turn a wish into a target",
+              "s": "something you can work to and check later",
+              "c": "good"
+            }
+          ],
+          "note": "An objective is a target the business works towards"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Goal",
+            "Survival",
+            "Profit"
+          ],
+          "rows": [
+            {
+              "l": "What it means",
+              "cells": [
+                {
+                  "t": "Cover the costs, stay open",
+                  "c": "accent",
+                  "hl": true
+                },
+                "Keep a surplus after costs"
+              ]
+            },
+            {
+              "l": "When it leads",
+              "cells": [
+                {
+                  "t": "Sales fall, losses pile up",
+                  "c": "warn",
+                  "hl": true
+                },
+                "Wants more left each month"
+              ]
+            },
+            {
+              "l": "Each day",
+              "cells": [
+                "Every bill watched closely",
+                {
+                  "t": "Bigger amount left",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "Two objectives, two very different moods"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Two steady years",
+              "s": "the sales line holds level",
+              "tag": "before",
+              "c": "accent"
+            },
+            {
+              "l": "Customers come less often",
+              "s": "bills stay the same size",
+              "tag": "the drop",
+              "c": "warn"
+            },
+            {
+              "l": "Survival takes over",
+              "s": "profit stops being the goal",
+              "tag": "new goal",
+              "c": "accent2"
+            },
+            {
+              "l": "Cover the costs",
+              "s": "spending waits, waste trimmed",
+              "tag": "the aim",
+              "c": "good"
+            }
+          ],
+          "note": "The doors stay open"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "£71,000",
+              "l": "Last year's sales",
+              "s": "the starting point",
+              "c": "muted"
+            },
+            {
+              "v": "£80,000",
+              "l": "This year's target",
+              "s": "a written goal",
+              "c": "accent"
+            },
+            {
+              "v": "£86,000",
+              "l": "Actual sales",
+              "s": "target beaten",
+              "c": "good",
+              "delta": "+£6,000"
+            }
+          ],
+          "note": "Without a written goal there is nothing to compare the number with"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "Year 1",
+              "l": "One shop, three staff",
+              "s": "sales of £48,000",
+              "c": "accent"
+            },
+            {
+              "when": "Year 3",
+              "l": "Two shops, six staff",
+              "s": "sales of £71,000, so £23,000 more",
+              "c": "good"
+            }
+          ],
+          "note": "Growth is written down and checked against last year"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "One long bar",
+              "s": "every cake sold in the city",
+              "tag": "market",
+              "c": "accent"
+            },
+            {
+              "l": "Bramble's slice",
+              "s": "rival bakeries hold the rest",
+              "tag": "one slice",
+              "c": "accent2"
+            },
+            {
+              "l": "The slice grows",
+              "s": "the whole market stays the same size",
+              "tag": "share",
+              "c": "good"
+            }
+          ],
+          "note": "Market share is the part of total market sales one business holds"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

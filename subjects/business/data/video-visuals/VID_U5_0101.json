@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "video_id": "VID_U5_0101",
+  "scenes": {
+    "1": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Deposit on the shop rent",
+              "v": 6000,
+              "c": "accent"
+            },
+            {
+              "l": "Ovens and mixer",
+              "v": 11000,
+              "c": "accent2"
+            },
+            {
+              "l": "Licences, insurance, first stock",
+              "v": 5000,
+              "c": "warn"
+            },
+            {
+              "l": "Total start-up capital",
+              "v": 22000,
+              "c": "good",
+              "hl": true,
+              "sub": "before trading begins"
+            }
+          ],
+          "prefix": "£",
+          "note": "Without it the bakery never opens: the first need for finance"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "",
+            {
+              "h": "Long-term need",
+              "c": "accent"
+            },
+            {
+              "h": "Short-term need",
+              "c": "good"
+            }
+          ],
+          "rows": [
+            {
+              "l": "How long it lasts",
+              "cells": [
+                {
+                  "t": "More than a year",
+                  "c": "accent",
+                  "hl": true
+                },
+                {
+                  "t": "Less than a year",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Typical examples",
+              "cells": [
+                "Growth, equipment, new technology",
+                "Stock, wages, supplier bills"
+              ]
+            },
+            {
+              "l": "Size and timing",
+              "cells": [
+                "Large and planned",
+                "Smaller, but every week"
+              ]
+            }
+          ],
+          "note": "Long-term needs are large and planned; short-term needs arrive every week"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "Year 0",
+              "l": "Start-up capital",
+              "s": "shop, ovens and licences",
+              "c": "accent"
+            },
+            {
+              "when": "Year 1",
+              "l": "Working capital",
+              "s": "trading while customers pay late",
+              "c": "good"
+            },
+            {
+              "when": "Year 3",
+              "l": "Replace the oven",
+              "s": "the first oven wears out",
+              "c": "warn"
+            },
+            {
+              "when": "Year 4",
+              "l": "Online ordering",
+              "s": "new technology",
+              "c": "accent2"
+            },
+            {
+              "when": "Year 5",
+              "l": "Second unit",
+              "s": "expansion",
+              "c": "accent"
+            }
+          ],
+          "note": "The need for finance never stops"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "£8,000",
+              "l": "Current assets",
+              "s": "£4,200 + £2,600 + £1,200",
+              "c": "accent"
+            },
+            {
+              "v": "£3,500",
+              "l": "Current liabilities",
+              "s": "owed to suppliers",
+              "c": "bad"
+            },
+            {
+              "v": "£4,500",
+              "l": "Working capital",
+              "s": "current assets minus liabilities",
+              "c": "good"
+            }
+          ],
+          "note": "Priya has £4,500 of working capital tied up in day-to-day trading"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Second unit",
+              "v": 30000,
+              "c": "accent",
+              "sub": "expansion"
+            },
+            {
+              "l": "Replace the oven",
+              "v": 14000,
+              "c": "warn",
+              "sub": "the worn-out oven"
+            },
+            {
+              "l": "Online ordering system",
+              "v": 6000,
+              "c": "accent2",
+              "sub": "new technology"
+            },
+            {
+              "l": "Working capital",
+              "v": 4500,
+              "c": "good",
+              "hl": true,
+              "sub": "needed every week"
+            }
+          ],
+          "prefix": "£",
+          "note": "Long-term sums are large and occasional; short-term sums are smaller but constant"
+        }
+      },
+      "layout": "full"
+    },
+    "7": {
+      "spec": {
+        "flow": {
+          "vertical": true,
+          "steps": [
+            {
+              "l": "No money for flour",
+              "s": "working capital has run out",
+              "tag": "step 1",
+              "c": "bad"
+            },
+            {
+              "l": "The ovens stay cold",
+              "s": "there is nothing to bake",
+              "c": "bad"
+            },
+            {
+              "l": "Cafes buy bread elsewhere",
+              "s": "the orders are missed",
+              "c": "warn"
+            },
+            {
+              "l": "Supplier bills pile up",
+              "s": "and get paid late",
+              "c": "warn"
+            },
+            {
+              "l": "Trust falls",
+              "s": "buyers and suppliers lose faith",
+              "c": "accent"
+            }
+          ],
+          "note": "A busy bakery can still get into trouble when money is not there on the day a bill falls due"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

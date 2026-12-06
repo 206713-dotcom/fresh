@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "video_id": "VID_U3_0307",
+  "scenes": {
+    "1": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "More sales",
+              "s": "the business reaches customers who never saw the product before",
+              "c": "accent"
+            },
+            {
+              "l": "Risk spread",
+              "s": "home demand may fall while demand in the new country holds up",
+              "c": "good"
+            },
+            {
+              "l": "Not one market",
+              "s": "the business is not relying on one market for all its orders",
+              "c": "accent2"
+            }
+          ],
+          "note": "Two main advantages: more sales and risk spread across markets"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Home orders slow",
+              "s": "orders in the home market slow down for a while",
+              "tag": "home",
+              "c": "warn"
+            },
+            {
+              "l": "Overseas orders continue",
+              "s": "customers in the new country are still buying",
+              "tag": "overseas",
+              "c": "good"
+            },
+            {
+              "l": "Both markets together",
+              "s": "a dip in one place does not stop the whole business",
+              "tag": "both",
+              "c": "accent"
+            }
+          ],
+          "note": "Risk is spread, not removed: less dependent on one set of customers"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "",
+            "At home",
+            "In the new country"
+          ],
+          "rows": [
+            {
+              "l": "Taste",
+              "cells": [
+                "a flavour sells well",
+                {
+                  "t": "may not appeal",
+                  "c": "bad",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Words and symbols",
+              "cells": [
+                "understood as intended",
+                {
+                  "t": "understood differently",
+                  "c": "bad",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Buying habits",
+              "cells": [
+                "routines match the business",
+                {
+                  "t": "may not match yours",
+                  "c": "bad",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "Miss these and sales can disappoint; entry costs may be wasted"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Home market known",
+              "s": "managers understand their own market well",
+              "c": "good"
+            },
+            {
+              "l": "The gap overseas",
+              "s": "they know little about local customers, local habits and local rules",
+              "c": "bad"
+            },
+            {
+              "l": "Decisions get harder",
+              "s": "demand or costs may be misjudged",
+              "c": "warn"
+            },
+            {
+              "l": "Find out before entering",
+              "s": "discover what the business does not know",
+              "c": "accent"
+            }
+          ],
+          "note": "Get reliable local advice: mistakes can be expensive"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Check the rules",
+              "s": "product standards, labelling and permissions to sell",
+              "tag": "before shipping",
+              "c": "accent"
+            },
+            {
+              "l": "Send the bars",
+              "s": "only what that country allows",
+              "tag": "entry",
+              "c": "accent2"
+            },
+            {
+              "l": "Labels or standards wrong",
+              "s": "goods may be stopped, delayed or returned",
+              "tag": "the cost",
+              "c": "bad"
+            }
+          ],
+          "note": "Checking takes time and money; skipping it can cost far more"
+        }
+      },
+      "layout": "full"
+    },
+    "7": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Enough extra sales?",
+              "s": "does the new country bring enough extra sales",
+              "tag": "check 1",
+              "c": "accent"
+            },
+            {
+              "l": "Adapt to culture?",
+              "s": "can the business adapt to local culture",
+              "tag": "check 2",
+              "c": "accent2"
+            },
+            {
+              "l": "Know the market?",
+              "s": "do managers understand the market well enough",
+              "tag": "check 3",
+              "c": "warn"
+            },
+            {
+              "l": "Meet legal rules?",
+              "s": "can the business meet the legal requirements",
+              "tag": "check 4",
+              "c": "good"
+            }
+          ],
+          "note": "If any stage fails, pause and fix the gap before entering"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

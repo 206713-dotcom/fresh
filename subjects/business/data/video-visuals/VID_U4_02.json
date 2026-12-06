@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "video_id": "VID_U4_02",
+  "scenes": {
+    "1": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Fixed cost",
+              "v": 2000,
+              "c": "muted",
+              "sub": "rent: same in the short run"
+            },
+            {
+              "l": "Variable cost",
+              "v": 2000,
+              "c": "warn",
+              "sub": "1,000 loaves at £2 each"
+            },
+            {
+              "l": "Total cost",
+              "v": 4000,
+              "c": "accent",
+              "hl": true,
+              "sub": "fixed plus variable"
+            }
+          ],
+          "prefix": "£",
+          "max": 4500,
+          "labelW": 250,
+          "note": "Fixed £2,000 plus variable £2,000 gives total cost £4,000"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "series": {
+          "series": [
+            {
+              "l": "Average cost",
+              "c": "accent",
+              "values": [8, 5, 4.5, 5.5]
+            }
+          ],
+          "xlabels": ["400", "800", "1,200", "1,600"],
+          "ymax": 8,
+          "yprefix": "£",
+          "ydecimals": 0,
+          "yl": "Long-run average cost",
+          "xl": "Output (loaves)",
+          "values": false,
+          "dots": true,
+          "marks": [
+            {
+              "s": 0,
+              "i": 2,
+              "l": "Lowest: £4.50",
+              "c": "good"
+            }
+          ],
+          "note": "At 1,600 loaves the average climbs back to £5.50"
+        }
+      },
+      "layout": "split"
+    },
+    "3": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Price £6 − variable cost £2",
+              "s": "each loaf adds £4",
+              "tag": "contribution",
+              "c": "good"
+            },
+            {
+              "l": "Fixed cost ÷ contribution",
+              "s": "£2,000 ÷ £4",
+              "tag": "formula",
+              "c": "accent"
+            },
+            {
+              "l": "500 loaves",
+              "s": "break-even output",
+              "tag": "answer",
+              "c": "accent2"
+            }
+          ],
+          "note": "At 500 loaves profit is zero: revenue equals total cost"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "be": {
+          "fc": 2000,
+          "vc": 2,
+          "pr": 6,
+          "maxQ": 1000,
+          "maxV": 6000,
+          "cur": "£",
+          "unit": "loaves",
+          "xlabel": "Loaves sold (output)",
+          "ylabel": "Costs and revenue (£)",
+          "zones": false
+        }
+      },
+      "layout": "split"
+    },
+    "6": {
+      "spec": {
+        "be": {
+          "fc": 2000,
+          "vc": 2,
+          "pr": 6,
+          "maxQ": 1000,
+          "maxV": 6000,
+          "cur": "£",
+          "unit": "loaves",
+          "xlabel": "Loaves sold (output)",
+          "ylabel": "Costs and revenue (£)",
+          "static": true,
+          "mos": true,
+          "actualQ": 700,
+          "profit": true,
+          "profitQ": 700
+        }
+      },
+      "layout": "split"
+    }
+  }
+}

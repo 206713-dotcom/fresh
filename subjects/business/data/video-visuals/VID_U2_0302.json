@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "video_id": "VID_U2_0302",
+  "scenes": {
+    "1": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "The sender",
+              "s": "an instruction too fast, with no quantity or deadline",
+              "c": "accent"
+            },
+            {
+              "l": "The message",
+              "s": "technical words a new starter has never heard",
+              "c": "accent2"
+            },
+            {
+              "l": "The place",
+              "s": "mixers, hot ovens and two shops across town",
+              "c": "warn"
+            },
+            {
+              "l": "The receiver",
+              "s": "icing doughnuts, and not listening",
+              "c": "warn"
+            },
+            {
+              "l": "The volume",
+              "s": "about 90 messages a week, so the key one is never read",
+              "c": "bad"
+            }
+          ],
+          "note": "Barriers sit in five places, from the sender to sheer volume"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "The note",
+            "Jargon",
+            "Plain words"
+          ],
+          "rows": [
+            {
+              "l": "Words used",
+              "cells": [
+                "lame, crumb, hydration",
+                {
+                  "t": "cut the tops, chill, look inside",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Who understands it",
+              "cells": [
+                {
+                  "t": "experienced bakers only",
+                  "c": "bad"
+                },
+                {
+                  "t": "any new starter",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "What happens",
+              "cells": [
+                {
+                  "t": "the message never arrives",
+                  "c": "bad"
+                },
+                "the job gets done"
+              ]
+            }
+          ],
+          "note": "Jargon: technical language only experienced bakers share"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "January",
+              "l": "One shop, six staff",
+              "s": "every instruction shouted across one bench",
+              "c": "good"
+            },
+            {
+              "when": "May",
+              "l": "Second shop opens",
+              "s": "four more staff, teams stop seeing each other",
+              "c": "warn"
+            },
+            {
+              "when": "August",
+              "l": "Four new starters",
+              "s": "two with limited English; messages move to the phone",
+              "c": "bad"
+            }
+          ],
+          "note": "Growth spreads people, multiplies messages and shrinks checking time"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "60",
+              "l": "Buns ordered",
+              "s": "for the café by eleven",
+              "c": "accent"
+            },
+            {
+              "v": "6",
+              "l": "Buns baked",
+              "s": "the new starter heard six",
+              "c": "bad"
+            },
+            {
+              "v": "54",
+              "l": "Buns short",
+              "s": "60 minus 6",
+              "c": "warn"
+            },
+            {
+              "v": "£135",
+              "l": "Sales lost",
+              "s": "54 × £2.50 a bun",
+              "c": "bad"
+            }
+          ],
+          "note": "Then overtime, a complaint and a late delivery"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "series": {
+          "series": [
+            {
+              "l": "Wrong orders a month",
+              "c": "good",
+              "values": [
+                40,
+                22,
+                14,
+                5
+              ]
+            }
+          ],
+          "xlabels": [
+            "March",
+            "Number, time",
+            "Briefing",
+            "Cards, feedback"
+          ],
+          "ymax": 40,
+          "ymin": 0,
+          "ydecimals": 0,
+          "yl": "Wrong orders",
+          "xl": "Each fix added",
+          "marks": [
+            {
+              "s": 0,
+              "i": 0,
+              "l": "40 in March",
+              "c": "bad"
+            }
+          ],
+          "note": "Same staff, same ovens: fewer barriers, fewer mistakes"
+        }
+      },
+      "layout": "full"
+    },
+    "7": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Jargon",
+              "s": "plain words, then a check on understanding",
+              "c": "accent"
+            },
+            {
+              "l": "Distance between shops",
+              "s": "a short daily briefing at each end, plus written confirmation",
+              "c": "accent2"
+            },
+            {
+              "l": "Noise",
+              "s": "quiet conversations, or notes fixed where the work happens",
+              "c": "warn"
+            },
+            {
+              "l": "Limited English",
+              "s": "translation and picture cards",
+              "c": "warn"
+            },
+            {
+              "l": "Overload",
+              "s": "fewer messages, sent only to people who must act",
+              "c": "good"
+            }
+          ]
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

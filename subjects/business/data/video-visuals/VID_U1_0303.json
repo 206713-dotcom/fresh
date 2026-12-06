@@ -1,0 +1,217 @@
+{
+  "schema": 1,
+  "video_id": "VID_U1_0303",
+  "scenes": {
+    "2": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            {
+              "h": ""
+            },
+            {
+              "h": "Internal growth",
+              "c": "accent"
+            },
+            {
+              "h": "External growth",
+              "c": "accent2"
+            }
+          ],
+          "rows": [
+            {
+              "l": "Comes from",
+              "cells": [
+                {
+                  "t": "Own operations",
+                  "c": "accent",
+                  "hl": true
+                },
+                {
+                  "t": "Combining with another firm",
+                  "c": "accent2"
+                }
+              ]
+            },
+            {
+              "l": "How it happens",
+              "cells": [
+                "Second shift, new products, new markets",
+                "A merger or a takeover"
+              ]
+            },
+            {
+              "l": "Speed",
+              "cells": [
+                "Gradual, at Maya's own pace",
+                {
+                  "t": "Almost overnight",
+                  "c": "warn"
+                }
+              ]
+            }
+          ],
+          "note": "External growth costs far more than growing slowly"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "series": {
+          "series": [
+            {
+              "l": "Bikes built a week",
+              "c": "accent",
+              "values": [
+                40,
+                55,
+                70
+              ]
+            }
+          ],
+          "xlabels": [
+            "Start",
+            "Cargo e-bike",
+            "Leeds couriers"
+          ],
+          "ymax": 80,
+          "yl": "Bikes a week",
+          "xl": "Internal growth, step by step",
+          "marks": [
+            {
+              "s": 0,
+              "i": 1,
+              "l": "55 after the e-bike",
+              "c": "accent2"
+            }
+          ],
+          "note": "Forty plus fifteen plus fifteen gives seventy, and she bought no other business"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Gear supplier",
+              "s": "one stage back from Kestrel",
+              "tag": "backward",
+              "c": "accent2"
+            },
+            {
+              "l": "Kestrel builds the bikes",
+              "s": "Pedal Forge is at this same stage",
+              "tag": "same stage",
+              "c": "accent"
+            },
+            {
+              "l": "Bike shops",
+              "s": "one stage forward, closer to buyers",
+              "tag": "forward",
+              "c": "accent2"
+            },
+            {
+              "l": "Riders at the end",
+              "s": "the customers",
+              "c": "muted"
+            }
+          ],
+          "vertical": true,
+          "note": "Same stage is horizontal; a different stage is vertical"
+        }
+      },
+      "layout": "full"
+    },
+    "7": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Bigger firm costs",
+              "s": "more finance, managers, premises",
+              "tag": "cost",
+              "c": "warn"
+            },
+            {
+              "l": "Extra layers appear",
+              "s": "between owner and benches",
+              "c": "accent2"
+            },
+            {
+              "l": "Messages take longer",
+              "s": "answers return slowly",
+              "c": "accent"
+            },
+            {
+              "l": "Decisions slow down",
+              "s": "standards slip as workers drift",
+              "c": "bad"
+            }
+          ],
+          "note": "Seventy bikes a week may force a second workshop; the personal touch sold the first forty"
+        }
+      },
+      "layout": "full"
+    },
+    "8": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Hand-built frames need personal skill",
+              "s": "a bigger output would spoil the appeal",
+              "c": "accent"
+            },
+            {
+              "l": "A tiny group of local riders",
+              "s": "that demand cannot support expansion",
+              "c": "accent2"
+            },
+            {
+              "l": "The owner wants a different life",
+              "s": "time for her family and control",
+              "c": "warn"
+            },
+            {
+              "l": "Finance for growth cannot be found",
+              "s": "the money simply is not there",
+              "c": "bad"
+            }
+          ]
+        }
+      },
+      "layout": "full"
+    },
+    "9": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "Year 1",
+              "l": "Cargo e-bike and second shift",
+              "s": "internal growth: a new product",
+              "c": "accent"
+            },
+            {
+              "when": "Year 2",
+              "l": "Courier firms in Leeds",
+              "s": "internal growth: a new market",
+              "c": "accent2"
+            },
+            {
+              "when": "Year 3",
+              "l": "Buys the bike shops",
+              "s": "external growth at a later stage",
+              "c": "good"
+            }
+          ],
+          "note": "Same firm, three different reasons behind three choices"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

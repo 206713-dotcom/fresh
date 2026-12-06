@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "video_id": "VID_U5_0502",
+  "scenes": {
+    "1": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Current assets",
+              "v": 80000,
+              "c": "accent",
+              "hl": true,
+              "sub": "cash, receivables, inventory"
+            },
+            {
+              "l": "Current liabilities",
+              "v": 50000,
+              "c": "bad",
+              "sub": "bills due within the year"
+            }
+          ],
+          "max": 90000,
+          "prefix": "£",
+          "note": "Liquidity: can the business pay each short-term debt as it falls due?"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "£80,000",
+              "l": "Current assets",
+              "s": "cash, receivables, inventory",
+              "c": "accent"
+            },
+            {
+              "v": "£50,000",
+              "l": "Current liabilities",
+              "s": "bills due within the year",
+              "c": "bad"
+            },
+            {
+              "v": "1.6 : 1",
+              "l": "Current ratio",
+              "s": "£80,000 divided by £50,000",
+              "c": "good"
+            }
+          ],
+          "note": "Above 1 : 1, Rillside owns more short-term resources than it owes"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "Today",
+              "l": "Cash",
+              "s": "pays wages at once",
+              "c": "good"
+            },
+            {
+              "when": "About 30 days",
+              "l": "Receivables",
+              "s": "trade customers pay",
+              "c": "warn"
+            },
+            {
+              "when": "About 90 days",
+              "l": "Inventory",
+              "s": "bikes and frames sell",
+              "c": "bad"
+            }
+          ],
+          "note": "How fast an asset becomes cash is what liquidity measures"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Current ratio",
+              "v": 1.6,
+              "c": "accent",
+              "hl": true,
+              "sub": "all current assets"
+            },
+            {
+              "l": "Acid test",
+              "v": 0.76,
+              "c": "bad",
+              "sub": "inventory taken out"
+            }
+          ],
+          "decimals": 2,
+          "suffix": " : 1",
+          "max": 2,
+          "ref": {
+            "v": 1,
+            "l": "1 : 1"
+          },
+          "note": "Below 1 : 1, inventory must be sold before every debt can be paid"
+        }
+      }
+    },
+    "5": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Measure",
+            "Rillside Cycles",
+            "Pine Line Coffee"
+          ],
+          "rows": [
+            {
+              "l": "Current ratio",
+              "cells": [
+                {
+                  "t": "1.6 : 1",
+                  "c": "accent"
+                },
+                {
+                  "t": "1.8 : 1",
+                  "c": "accent"
+                }
+              ]
+            },
+            {
+              "l": "Acid test",
+              "cells": [
+                {
+                  "t": "0.76 : 1",
+                  "c": "bad",
+                  "hl": true
+                },
+                {
+                  "t": "1.4 : 1",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Inventory",
+              "cells": [
+                "£42,000",
+                "Little"
+              ]
+            },
+            {
+              "l": "Held mostly as",
+              "cells": [
+                "Inventory",
+                "Cash"
+              ]
+            }
+          ],
+          "note": "Inventory drives the gap between the two ratios"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "series": {
+          "series": [
+            {
+              "l": "Acid test",
+              "c": "good",
+              "values": [
+                0.76,
+                1
+              ]
+            },
+            {
+              "l": "Current ratio",
+              "c": "accent",
+              "values": [
+                1.6,
+                1.6
+              ]
+            }
+          ],
+          "xlabels": [
+            "Before",
+            "After clearance"
+          ],
+          "ymin": 0,
+          "ymax": 2,
+          "ydecimals": 2,
+          "values": false,
+          "yl": "Ratio to 1",
+          "marks": [
+            {
+              "s": 0,
+              "i": 0,
+              "l": "0.76 : 1",
+              "c": "bad",
+              "dy": 24
+            },
+            {
+              "s": 0,
+              "i": 1,
+              "l": "1.00 : 1",
+              "c": "good",
+              "dy": -24
+            }
+          ],
+          "note": "£12,000 of inventory becomes cash; current assets stay £80,000"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

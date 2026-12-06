@@ -1,0 +1,239 @@
+{
+  "schema": 1,
+  "video_id": "VID_U5_0501",
+  "scenes": {
+    "1": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Measure",
+            "Alderleaf Tea",
+            "Brackwell Markets"
+          ],
+          "rows": [
+            {
+              "l": "Profit",
+              "cells": [
+                "£90,000",
+                "£240,000"
+              ]
+            },
+            {
+              "l": "Sales",
+              "cells": [
+                "£480,000",
+                "£2,400,000"
+              ]
+            },
+            {
+              "l": "Kept per £1 of sales",
+              "cells": [
+                {
+                  "t": "18.75p",
+                  "c": "good",
+                  "hl": true
+                },
+                {
+                  "t": "10p",
+                  "c": "bad",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "Brackwell's profit is nearly three times bigger; Alderleaf keeps more of every pound"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Revenue",
+              "s": "£480,000 of tea sales",
+              "c": "accent"
+            },
+            {
+              "l": "Less cost of sales",
+              "s": "tea, tins and cartons: £180,000",
+              "c": "bad"
+            },
+            {
+              "l": "Gross profit",
+              "s": "£300,000 remains",
+              "c": "accent2"
+            },
+            {
+              "l": "Less expenses",
+              "s": "rent, wages, advertising: £210,000",
+              "c": "bad"
+            },
+            {
+              "l": "Profit",
+              "s": "£90,000",
+              "c": "good"
+            }
+          ],
+          "note": "Both ratios come from the same funnel of numbers"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "title": "Gross profit margin = gross profit / revenue x 100",
+        "flow": {
+          "steps": [
+            {
+              "l": "Divide by revenue",
+              "s": "£300,000 / £480,000 = 0.625",
+              "tag": "step 1",
+              "c": "accent"
+            },
+            {
+              "l": "Multiply by 100",
+              "s": "0.625 x 100",
+              "tag": "step 2",
+              "c": "warn"
+            },
+            {
+              "l": "Gross profit margin",
+              "s": "62.5%",
+              "tag": "result",
+              "c": "good"
+            }
+          ],
+          "note": "62.5p kept from every £1 of sales before expenses"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "title": "ROCE = profit / capital employed x 100",
+        "hbars": {
+          "items": [
+            {
+              "l": "Alderleaf",
+              "v": 25,
+              "c": "accent",
+              "hl": true,
+              "sub": "£90,000 on £360,000"
+            },
+            {
+              "l": "Brackwell",
+              "v": 20,
+              "c": "warn",
+              "sub": "£240,000 on £1,200,000"
+            }
+          ],
+          "suffix": "%",
+          "max": 30,
+          "note": "A bigger return from every pound invested"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "series": {
+          "series": [
+            {
+              "l": "Profit margin",
+              "c": "good",
+              "values": [
+                18.75,
+                22
+              ]
+            },
+            {
+              "l": "ROCE",
+              "c": "warn",
+              "values": [
+                25,
+                20
+              ]
+            }
+          ],
+          "xlabels": [
+            "Year 1",
+            "Year 2"
+          ],
+          "ymin": 0,
+          "ymax": 30,
+          "ysuffix": "%",
+          "ydecimals": 1,
+          "values": false,
+          "marks": [
+            {
+              "s": 0,
+              "i": 1,
+              "l": "22%",
+              "c": "good",
+              "dy": -24
+            },
+            {
+              "s": 1,
+              "i": 1,
+              "l": "20%",
+              "c": "warn",
+              "dy": 22
+            }
+          ],
+          "note": "Profit up, but capital up faster, so ROCE falls to 20%"
+        }
+      },
+      "layout": "split"
+    },
+    "7": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Ratio",
+            "Alderleaf",
+            "Brackwell"
+          ],
+          "rows": [
+            {
+              "l": "Gross profit margin",
+              "cells": [
+                {
+                  "t": "62.5%",
+                  "c": "good",
+                  "hl": true
+                },
+                "45%"
+              ]
+            },
+            {
+              "l": "Profit margin",
+              "cells": [
+                {
+                  "t": "18.75%",
+                  "c": "good",
+                  "hl": true
+                },
+                "10%"
+              ]
+            },
+            {
+              "l": "ROCE",
+              "cells": [
+                {
+                  "t": "25%",
+                  "c": "good",
+                  "hl": true
+                },
+                "20%"
+              ]
+            }
+          ],
+          "note": "Ratios make a tiny firm and a chain comparable"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

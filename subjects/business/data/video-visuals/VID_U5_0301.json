@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "video_id": "VID_U5_0301",
+  "scenes": {
+    "1": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "£18,000",
+              "l": "Total revenue",
+              "s": "sales at the bakehouse",
+              "c": "accent"
+            },
+            {
+              "v": "£14,500",
+              "l": "Total costs",
+              "s": "flour, butter, wages, rent, energy",
+              "c": "bad"
+            },
+            {
+              "v": "£3,500",
+              "l": "Profit",
+              "s": "what remains after every cost",
+              "c": "good"
+            }
+          ],
+          "note": "Subtract every cost from revenue: £18,000 - £14,500 = £3,500"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Month",
+            "Revenue",
+            "Total costs",
+            "Result"
+          ],
+          "rows": [
+            {
+              "l": "March",
+              "cells": [
+                "£18,000",
+                "£14,500",
+                {
+                  "t": "£3,500 profit",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "April (butter shortage)",
+              "cells": [
+                "£18,000",
+                {
+                  "t": "£21,000",
+                  "c": "bad"
+                },
+                {
+                  "t": "£3,000 loss",
+                  "c": "bad",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "Costs, not sales, decide the result"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Sales revenue arrives",
+              "s": "money from sales comes in",
+              "tag": "first",
+              "c": "accent"
+            },
+            {
+              "l": "Pay every cost",
+              "s": "suppliers, staff, rent, energy",
+              "tag": "then",
+              "c": "warn"
+            },
+            {
+              "l": "Settle with lenders",
+              "s": "if the business borrowed",
+              "tag": "after",
+              "c": "accent2"
+            },
+            {
+              "l": "Profit appears",
+              "s": "only the last link",
+              "tag": "last",
+              "c": "good"
+            }
+          ],
+          "note": "Break one link and Priya earns nothing at all"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "",
+            "Kept profit",
+            "Bank loan"
+          ],
+          "rows": [
+            {
+              "l": "Money used",
+              "cells": [
+                {
+                  "t": "£3,500 buys a second oven",
+                  "c": "good",
+                  "hl": true
+                },
+                "Borrowed cash"
+              ]
+            },
+            {
+              "l": "Interest",
+              "cells": [
+                {
+                  "t": "None",
+                  "c": "good",
+                  "hl": true
+                },
+                {
+                  "t": "Charged",
+                  "c": "bad"
+                }
+              ]
+            },
+            {
+              "l": "Permission",
+              "cells": [
+                "Priya decides",
+                "Bank must approve"
+              ]
+            }
+          ],
+          "note": "Internal finance needs no interest and no bank permission"
+        }
+      },
+      "layout": "full"
+    },
+    "7": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Owners, banks and investors",
+              "s": "all watch profit before they commit funds",
+              "c": "accent"
+            },
+            {
+              "l": "Steady profit looks safe",
+              "s": "a safe place to put money",
+              "c": "good"
+            },
+            {
+              "l": "Easy to raise cash",
+              "s": "money for a second shop",
+              "c": "good"
+            },
+            {
+              "l": "No profit, no investors",
+              "s": "hard to convince anyone to invest",
+              "c": "bad"
+            }
+          ],
+          "note": "Profit decides whether outside money arrives"
+        }
+      },
+      "layout": "full"
+    },
+    "8": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Revenue pours into the funnel",
+              "s": "the wide top",
+              "c": "accent"
+            },
+            {
+              "l": "Ingredients take a slice",
+              "s": "the first level",
+              "c": "warn"
+            },
+            {
+              "l": "Wages take a slice",
+              "s": "the next level",
+              "c": "warn"
+            },
+            {
+              "l": "Rent and bills take a slice",
+              "s": "the last level",
+              "c": "warn"
+            },
+            {
+              "l": "Nothing left means a loss",
+              "s": "the bakehouse cannot cover it",
+              "c": "bad"
+            }
+          ],
+          "note": "Her savings run out, so profit is essential, not optional"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

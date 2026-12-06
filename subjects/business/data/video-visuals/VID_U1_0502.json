@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "video_id": "VID_U1_0502",
+  "scenes": {
+    "1": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Family",
+            "Where they stand",
+            "Who belongs"
+          ],
+          "rows": [
+            {
+              "l": "Internal",
+              "cells": [
+                {
+                  "t": "Inside the business",
+                  "c": "accent",
+                  "hl": true
+                },
+                "Owners, shareholders, managers, employees"
+              ]
+            },
+            {
+              "l": "External",
+              "cells": [
+                {
+                  "t": "Outside, but affected",
+                  "c": "accent2",
+                  "hl": true
+                },
+                "Customers, suppliers, banks, government and the local community"
+              ]
+            }
+          ],
+          "firstW": 200,
+          "note": "Shareholders are owners of a limited company"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Owners and shareholders",
+              "s": "expect profit, regular dividends and a rising share price",
+              "c": "accent"
+            },
+            {
+              "l": "Managers",
+              "s": "want a strong salary, status and recognition",
+              "c": "warn"
+            },
+            {
+              "l": "Employees",
+              "s": "want fair pay, safe conditions and job security",
+              "c": "good"
+            }
+          ],
+          "note": "Same bakery, three separate wish lists."
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "External group",
+            "What they want",
+            "When prices are cut"
+          ],
+          "rows": [
+            {
+              "l": "Customers",
+              "cells": [
+                "Quality goods, low prices, choice, service",
+                {
+                  "t": "Cheap bread: delighted",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Suppliers",
+              "cells": [
+                "Steady orders, fair prices, paid on time",
+                {
+                  "t": "Flour price squeezed: hurt",
+                  "c": "bad",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "firstW": 220,
+          "note": "One decision can reward one group and punish another."
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "£8,000",
+              "l": "Wage costs rise",
+              "s": "8 staff x £1,000 = £8,000",
+              "c": "bad"
+            },
+            {
+              "v": "£8,000",
+              "l": "Dividends wanted",
+              "s": "shareholders' claim on the money",
+              "c": "accent"
+            },
+            {
+              "v": "£8,000",
+              "l": "Profit falls",
+              "s": "if prices and sales stay the same",
+              "c": "warn"
+            }
+          ],
+          "note": "Both sides cannot win."
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Pay rise refused",
+              "s": "the bakery says no",
+              "c": "accent"
+            },
+            {
+              "l": "Two bakers resign",
+              "s": "fewer skilled hands",
+              "c": "warn"
+            },
+            {
+              "l": "Loaves late, quality slips",
+              "s": "regulars drift to a rival cafe",
+              "c": "bad"
+            },
+            {
+              "l": "Revenue falls",
+              "s": "profit and dividends fall",
+              "c": "accent2"
+            }
+          ],
+          "note": "One staff grievance became a customer and owner problem."
+        }
+      },
+      "layout": "full"
+    },
+    "8": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "Monday",
+              "l": "Owners announce the hub",
+              "s": "a larger bakehouse out of town",
+              "c": "accent"
+            },
+            {
+              "when": "Then",
+              "l": "Staff and supplier move",
+              "s": "staff hope for promotion; bigger flour orders",
+              "c": "good"
+            },
+            {
+              "when": "Meanwhile",
+              "l": "Bank readies a loan",
+              "s": "neighbours object to extra delivery traffic",
+              "c": "warn"
+            },
+            {
+              "when": "Month end",
+              "l": "Council weighs the plan",
+              "s": "the authority decides",
+              "c": "accent2"
+            }
+          ],
+          "note": "Every stakeholder acted, so each one shaped the outcome."
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

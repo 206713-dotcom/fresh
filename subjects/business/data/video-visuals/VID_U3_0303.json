@@ -1,0 +1,238 @@
+{
+  "schema": 1,
+  "video_id": "VID_U3_0303",
+  "scenes": {
+    "1": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            {
+              "h": "Route"
+            },
+            {
+              "h": "Who is involved",
+              "c": "accent"
+            },
+            {
+              "h": "What they do"
+            }
+          ],
+          "rows": [
+            {
+              "l": "Direct",
+              "cells": [
+                "Maker to customer",
+                {
+                  "t": "Sells straight to the buyer",
+                  "c": "accent",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Retailer",
+              "cells": [
+                "Maker, shop, customer",
+                "Buys goods and sells to the public"
+              ]
+            },
+            {
+              "l": "Wholesaler",
+              "cells": [
+                "Maker, wholesaler, shops",
+                "Buys in bulk and breaks bulk"
+              ]
+            },
+            {
+              "l": "Agent",
+              "cells": [
+                "Maker and agent",
+                "Arranges sales, owns no goods"
+              ]
+            }
+          ],
+          "note": "The right route affects cost, control and customer reach"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Direct: the maker deals with the customer",
+              "s": "a website or a market stall",
+              "c": "accent"
+            },
+            {
+              "l": "Control of price and the full margin",
+              "s": "no retailer or wholesaler takes a share",
+              "c": "good"
+            },
+            {
+              "l": "Feedback first hand",
+              "s": "the workshop hears the buyer directly",
+              "c": "good"
+            },
+            {
+              "l": "Workload lands on the workshop",
+              "s": "packing, delivery, returns, questions",
+              "c": "bad"
+            },
+            {
+              "l": "Distant buyers are slow and costly",
+              "s": "reaching them yourself takes time and money",
+              "c": "bad"
+            }
+          ],
+          "note": "The big advantage is control; the disadvantage is workload"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Harbour Lamps",
+              "s": "sells the lamps to the shop",
+              "tag": "maker",
+              "c": "accent"
+            },
+            {
+              "l": "The retailer",
+              "s": "displays the lamps and reaches shoppers",
+              "tag": "shop",
+              "c": "warn"
+            },
+            {
+              "l": "The public",
+              "s": "buys the lamps in store",
+              "tag": "customer",
+              "c": "good"
+            }
+          ],
+          "note": "The shop takes a margin; the reach is usually worth it"
+        }
+      },
+      "layout": "split"
+    },
+    "4": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Harbour Lamps",
+              "s": "sells one large order",
+              "tag": "maker",
+              "c": "accent"
+            },
+            {
+              "l": "Wholesaler",
+              "s": "buys it and stores the lamps",
+              "tag": "storage",
+              "c": "warn"
+            },
+            {
+              "l": "Breaks bulk",
+              "s": "smaller lots for many shops",
+              "tag": "split",
+              "c": "accent2"
+            },
+            {
+              "l": "The shops",
+              "s": "get shop-sized orders",
+              "tag": "retail",
+              "c": "good"
+            }
+          ],
+          "note": "Saves time and storage, but takes its own margin and sits between maker and customer"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "£40",
+              "l": "Producer price",
+              "s": "what the shop pays Harbour Lamps",
+              "c": "accent"
+            },
+            {
+              "v": "£10",
+              "l": "Retailer margin",
+              "s": "covers the shop's costs and profit",
+              "c": "warn"
+            },
+            {
+              "v": "£50",
+              "l": "Shop price",
+              "s": "what the customer pays",
+              "c": "good"
+            }
+          ],
+          "note": "£40 + £10 = £50: one margin only, because no wholesaler is used"
+        }
+      },
+      "layout": "full"
+    },
+    "8": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            {
+              "h": "Option"
+            },
+            {
+              "h": "What it would do"
+            },
+            {
+              "h": "Verdict",
+              "c": "accent"
+            }
+          ],
+          "rows": [
+            {
+              "l": "Direct selling",
+              "cells": [
+                "Packing and posting for twenty shops",
+                {
+                  "t": "Overloads the owner",
+                  "c": "bad"
+                }
+              ]
+            },
+            {
+              "l": "Agent",
+              "cells": [
+                "One more layer on each sale",
+                {
+                  "t": "Little gain",
+                  "c": "warn"
+                }
+              ]
+            },
+            {
+              "l": "Wholesaler",
+              "cells": [
+                "Buys in bulk, stores, breaks bulk",
+                {
+                  "t": "Best fit",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "A margin is lost, but the owner is freed to make more lamps"
+        }
+      },
+      "layout": "split"
+    }
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "video_id": "VID_U2_0202",
+  "scenes": {
+    "1": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Plan",
+              "s": "set the targets and decide what to do next",
+              "c": "accent"
+            },
+            {
+              "l": "Organise",
+              "s": "arrange the people, equipment and money",
+              "c": "accent2"
+            },
+            {
+              "l": "Coordinate",
+              "s": "link everyone so the parts fit together",
+              "c": "warn"
+            },
+            {
+              "l": "Command",
+              "s": "get the team moving in that direction",
+              "c": "good"
+            },
+            {
+              "l": "Control",
+              "s": "check results against the plan",
+              "c": "bad"
+            }
+          ],
+          "note": "A loop, not a list: controlling sends the plan round again"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "First",
+              "l": "Set the target",
+              "s": "900 loaves by Friday",
+              "c": "accent"
+            },
+            {
+              "when": "A week ahead",
+              "l": "Forecast, then order",
+              "s": "0.5 kg a loaf, so 450 kg of flour",
+              "c": "warn"
+            },
+            {
+              "when": "Friday",
+              "l": "Flour arrives first",
+              "s": "before the ovens are needed",
+              "c": "good"
+            }
+          ],
+          "note": "Planning looks forward, not back"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "What",
+            "Rota written",
+            "No rota"
+          ],
+          "rows": [
+            {
+              "l": "Bakers",
+              "cells": [
+                "3 early, 2 late",
+                "Nobody rostered"
+              ]
+            },
+            {
+              "l": "Ovens",
+              "cells": [
+                "Both booked",
+                {
+                  "t": "Ovens cool",
+                  "c": "bad",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Result",
+              "cells": [
+                {
+                  "t": "The plan happens",
+                  "c": "good",
+                  "hl": true
+                },
+                {
+                  "t": "Loaves wait",
+                  "c": "bad"
+                }
+              ]
+            }
+          ],
+          "note": "Same plan, different organising"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "One weekly plan",
+              "s": "sent to every team",
+              "c": "accent"
+            },
+            {
+              "l": "Baking, drivers, shops",
+              "s": "all work from the same plan",
+              "c": "warn"
+            },
+            {
+              "l": "Vans meet the bread",
+              "s": "they arrive as the loaves leave the ovens",
+              "c": "good"
+            },
+            {
+              "l": "No duplication",
+              "s": "nothing cancelled gets baked",
+              "c": "accent2"
+            }
+          ],
+          "note": "Good coordination stops small clashes becoming late deliveries"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Say what to bake, and in what order",
+              "s": "clear instructions for each shift",
+              "c": "accent"
+            },
+            {
+              "l": "Explain the deadline",
+              "s": "why the coffee shop order matters",
+              "c": "warn"
+            },
+            {
+              "l": "Answer questions",
+              "s": "as the shift goes on",
+              "c": "accent2"
+            },
+            {
+              "l": "Repeat when it gets busy",
+              "s": "the kitchen is loud and fast",
+              "c": "good"
+            }
+          ],
+          "note": "Without commanding, the best written plan stays on the wall"
+        }
+      },
+      "layout": "full"
+    },
+    "8": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "900",
+              "l": "Planned loaves",
+              "s": "the target set in advance",
+              "c": "accent"
+            },
+            {
+              "v": "780",
+              "l": "Actually baked",
+              "s": "measured against the plan",
+              "c": "warn"
+            },
+            {
+              "v": "120",
+              "l": "Loaves short",
+              "s": "one oven was out of service",
+              "c": "bad"
+            },
+            {
+              "v": "2",
+              "l": "Extra shifts",
+              "s": "60 loaves a shift closes the gap",
+              "c": "good"
+            }
+          ],
+          "note": "Controlling: measure, find the cause, correct it"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

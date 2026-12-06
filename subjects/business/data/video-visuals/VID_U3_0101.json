@@ -1,0 +1,235 @@
+{
+  "schema": 1,
+  "video_id": "VID_U3_0101",
+  "scenes": {
+    "1": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Ask buyers questions",
+              "s": "simple questions at the stall",
+              "tag": "step 1",
+              "c": "accent"
+            },
+            {
+              "l": "Watch what sells",
+              "s": "which bottles sell out, which stay",
+              "tag": "step 2",
+              "c": "accent2"
+            },
+            {
+              "l": "Write the need down",
+              "s": "slim, leak-proof, easy while cycling",
+              "tag": "step 3",
+              "c": "warn"
+            },
+            {
+              "l": "Make an offer that fits",
+              "s": "match the product to the written need",
+              "tag": "step 4",
+              "c": "good"
+            }
+          ],
+          "note": "A need written down clearly tells the business what to build"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "",
+            { "h": "Old wide bottle", "c": "bad" },
+            { "h": "New slim bottle", "c": "good" }
+          ],
+          "rows": [
+            {
+              "l": "The design",
+              "cells": [
+                "Wide shape kept",
+                {
+                  "t": "Narrower, sealed, one-hand lid",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Nadia's test",
+              "cells": [
+                {
+                  "t": "Too wide for the bike cage",
+                  "c": "bad"
+                },
+                {
+                  "t": "Fits the bike cage",
+                  "c": "good"
+                }
+              ]
+            },
+            {
+              "l": "What happened",
+              "cells": [
+                {
+                  "t": "Stays unsold",
+                  "c": "bad",
+                  "hl": true
+                },
+                {
+                  "t": "Pays £18, buys two",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "Marketing only works when the offer matches the need"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Buys once",
+              "s": "the bottle survives a year of commutes",
+              "c": "accent"
+            },
+            {
+              "l": "Lid cracks",
+              "s": "Terra Tumbler posts a free spare",
+              "c": "warn"
+            },
+            {
+              "l": "Trust grows",
+              "s": "the free fix earns her trust",
+              "c": "good"
+            },
+            {
+              "l": "Joins the loyalty card",
+              "s": "the card rewards repeat buyers",
+              "c": "accent2"
+            },
+            {
+              "l": "Recommends the firm",
+              "s": "to her cycling club",
+              "c": "good"
+            }
+          ],
+          "note": "Browsers become buyers, buyers become regulars who keep coming back"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "series": {
+          "series": [
+            {
+              "l": "Repeat buyers",
+              "c": "good",
+              "values": [
+                6,
+                11,
+                19,
+                28
+              ]
+            }
+          ],
+          "xlabels": [
+            "Month 1",
+            "Month 2",
+            "Month 3",
+            "Month 4"
+          ],
+          "ymax": 28,
+          "yl": "Repeat buyers within eight weeks",
+          "xl": "Months",
+          "marks": [
+            {
+              "s": 0,
+              "i": 1,
+              "l": "Loyalty card launched",
+              "c": "warn"
+            }
+          ],
+          "note": "22 extra regulars in four months"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "flow": {
+          "vertical": true,
+          "steps": [
+            {
+              "l": "Write down names, sizes, colours",
+              "s": "returning customers are greeted properly",
+              "tag": "know them",
+              "c": "accent"
+            },
+            {
+              "l": "Message when a delivery lands",
+              "s": "text the people who asked for it",
+              "tag": "in touch",
+              "c": "accent2"
+            },
+            {
+              "l": "The customer feels known",
+              "s": "so trust grows",
+              "tag": "trust",
+              "c": "good"
+            },
+            {
+              "l": "First brand they think of",
+              "s": "talk goes on for minutes, not seconds",
+              "tag": "result",
+              "c": "warn"
+            }
+          ],
+          "note": "Relationships are the bridge between one sale and a lifetime of them"
+        }
+      },
+      "layout": "full"
+    },
+    "7": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "2022",
+              "l": "Hot coffee on a long commute",
+              "s": "a bottle that keeps drinks hot",
+              "c": "accent"
+            },
+            {
+              "when": "2024",
+              "l": "Slim shape for cyclists",
+              "s": "fits the bike cage",
+              "c": "accent2"
+            },
+            {
+              "when": "2026",
+              "l": "Far less plastic waste",
+              "s": "less single-use plastic",
+              "c": "good"
+            },
+            {
+              "when": "Next",
+              "l": "Refill stops and repairs",
+              "s": "Ada is testing both now",
+              "c": "warn"
+            }
+          ],
+          "note": "Anticipating change means acting before the need shifts"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}
