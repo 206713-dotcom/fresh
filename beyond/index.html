@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://gisfresh.goatcounter.com; font-src 'self' data:; connect-src 'self' https://gisfresh.goatcounter.com; media-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://gisfresh.goatcounter.com; font-src 'self' data:; connect-src 'self' https://gisfresh.goatcounter.com; media-src 'self' blob: https://junyi-chai.github.io; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a1914">
 <meta name="description" content="Fresh Beyond: university mathematics and olympiad physics (OFM, towards IPhO), with full notes, proofs and derivations, narrated films, live labs and questions marked as you type.">
@@ -12,7 +12,7 @@
 <script src="../gis-points.js?v=9"></script>
 <link rel="stylesheet" href="fonts.css?v=b3">
 <link rel="stylesheet" href="katex-core.css?v=b3">
-<link rel="stylesheet" href="app.css?v=b5">
+<link rel="stylesheet" href="app.css?v=b6">
 <script>
 /* The opening plays once per browser session, only at Beyond's front door (no address, #start or #enter): never for a deep
    link to a lecture or practice page, and never for people who ask for reduced motion. */
@@ -40,6 +40,7 @@
   <button type="button" class="icon-btn search-btn" id="searchBtn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
   <nav class="tools" aria-label="Study tools">
     <a class="tool" href="#films" data-tool="films" title="Films"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m10 9.5 5 2.5-5 2.5z"/></svg><span>Films</span></a>
+    <a class="tool" href="#videos" data-tool="videos" title="Video lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m10 8.8 5 3.2-5 3.2z"/></svg><span>Videos</span></a>
     <a class="tool" href="#practice-sets" data-tool="practice-sets" title="Practice sets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5h10a2 2 0 0 1 2 2v13H7a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2z"/><path d="M9 9h6M9 12.5h6M9 16h3"/></svg><span>Practice</span></a>
     <a class="tool" href="#flashcards" data-tool="flashcards" title="Flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="13" height="12" rx="2"/><path d="M7.5 4.5h11a2 2 0 0 1 2 2v9"/></svg><span>Flashcards</span></a>
     <a class="tool" href="#record" data-tool="record" title="Tracker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v4h4"/><path d="M12 7.5V12l3 2"/></svg><span>Tracker</span></a>
@@ -57,7 +58,9 @@
 <script defer src="js/films.js?v=b6"></script>
 <script defer src="js/labs.js?v=b4"></script>
 <script defer src="js/hero.js?v=b4"></script>
-<script defer src="js/app.js?v=b5"></script>
+<script defer src="js/vl-core.js?v=b1"></script>
+<script defer src="js/video-lessons.js?v=b1"></script>
+<script defer src="js/app.js?v=b6"></script>
 <script defer src="js/revise.js?v=b4"></script>
 <script defer src="js/practice-sets.js?v=b4"></script>
 <script defer src="js/intro.js?v=b4"></script>
