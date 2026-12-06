@@ -49,14 +49,16 @@
     ai = asAI(A.state());
     A.on(s => {
       const was = ai.phase; ai = asAI(s); if (!live()) return;
-      if (ai.phase === 'ready' && was !== 'ready') { warm(); draw(); }
+      if (ai.phase === 'ready' && was !== 'ready') draw();
       else if (ai.phase !== 'ready') { if (was === 'ready' || !$('.gp-lock', root)) draw(); else paintLock(); }
     });
-    A.check().then(saved => { if (saved) { ai = { phase: 'ready' }; warm(); } else if (ai.phase === 'checking') ai = { phase: 'missing' }; if (live()) draw(); },
+    A.check().then(saved => { if (saved) ai = { phase: 'ready' }; else if (ai.phase === 'checking') ai = { phase: 'missing' }; if (live()) draw(); },
       () => { if (ai.phase === 'checking') ai = { phase: 'missing' }; if (live()) draw(); });
   }
   // start the model while the student reads the first question, so the first written answer is not slow
-  function warm() { const A = engine(); if (A && !A.ready()) A.load().catch(() => { }); }
+  /* The model (about 400 MB) is read into memory when the student starts a written answer, not when the page opens:
+     loading it takes seconds (much longer without a fast graphics chip) and the page and multiple choice do not need it. */
+  function warm() { const A = engine(); if (A && !A.ready() && A.state().phase !== 'loading') A.load().catch(() => { }); }
 
   /* ---------------- the questions of one level ---------------- */
   function loadStage() {
@@ -305,7 +307,8 @@
     root.addEventListener('click', onClick);
     root.addEventListener('input', e => { if (cur && e.target.matches('[data-gp-ans]')) cur.draft = e.target.value; });
     root.addEventListener('keydown', onKey);
-    watchAI(); if (ai.phase === 'ready') warm();
+    root.addEventListener('focusin', e => { if (ai.phase === 'ready' && e.target.matches('textarea')) warm(); });
+    watchAI();
     draw();
   }
   window.Guided = { page };
