@@ -281,7 +281,7 @@
      Only a hash of the password is in this file. To change the password, replace TEACH_HASH with
      the SHA-256 of 'quilio-teach·' + the new password (everyone then has to type the new one).
      ===================================================================== */
-  const TEACH_HASH = '2060dc88287a056cff6ea04425533bc7d92cb5a14263dfd53cbec41ff944f796';
+  const TEACH_HASH = '5c964ac7252b96e3a3910313682743c0bcb4a511b74471e2a09ff8fccf9329eb';
   const teachOk = () => store.get('gc.teach.ok', '') === TEACH_HASH;
   function vGate(v, then) {
     document.title = 'Teachers only · Quilio';
