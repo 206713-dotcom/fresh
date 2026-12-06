@@ -24,6 +24,22 @@ test('all written Practice questions have an answer without a local AI download'
   }
 });
 
+test('legacy written mock questions have worked responses without a model download', async () => {
+  const source = await read('revision-lab.js');
+  const start = source.indexOf('const revisionPaper2 =');
+  const end = source.indexOf('const revisionSources', start);
+  const groups = vm.runInNewContext(source.slice(start, end) + '\nrevisionPaper2');
+  for (const [groupIndex, group] of groups.entries()) {
+    for (const [partIndex, [marks, prompt, scheme]] of group.parts.entries()) {
+      if (groupIndex === 0 && partIndex === 3) continue; // The diagram has a separate marker.
+      const id = 'mock-' + groupIndex + '-' + partIndex;
+      const result = await marker.generateModelAnswer({id, marks, prompt, scheme, context:group.stimulus});
+      assert.match(result?.modelResponse ?? '', /[.!?]$/, id);
+      assert.doesNotMatch(result.modelResponse, /Award \d|Credit the/, id);
+    }
+  }
+});
+
 test('revision, successful verification and worked-answer fallback use the question-specific content', async () => {
   const source = (await read('trained-marker.js'))
     .replace(/^import\s+\{[\s\S]*?\}\s+from\s+[^\n]+/m, '')
