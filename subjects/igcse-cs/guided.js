@@ -167,7 +167,19 @@ function draw() {
 const head = () => `<header class="topic-head gp-head"><p class="crumbs"><a href="#/">Computer Science</a><span>Guided practice</span></p>
   <div class="gp-title"><div><h1>Guided practice</h1>
     <p class="gp-lede">Exam questions with no end. Every answer updates your scores, and the next question goes for your weakest lesson.</p></div>
-    <p class="gp-ai ${ai.phase === 'ready' ? 'on' : ''}"><i aria-hidden="true"></i>${ai.phase === 'ready' ? 'Local AI ready: written answers are marked on this device' : 'Needs the local AI'}</p></div></header>`;
+    ${badge()}</div></header>`;
+
+// whether the local AI is downloaded, at the top of the page: questions open only once it is
+function badge() {
+  const pct = ai.total ? Math.min(100, Math.round(ai.loaded / ai.total * 100)) : 0;
+  const [cls, html] = ai.phase === 'ready' ? ['on', '<b>Local AI downloaded.</b> Written answers are marked on this device.']
+    : ai.phase === 'checking' ? ['', 'Checking for the local AI…']
+      : ai.phase === 'downloading' ? ['busy', `<b>Downloading the local AI…</b> ${pct}%`]
+        : ai.phase === 'verifying' ? ['busy', '<b>Checking the download…</b>']
+          : ai.phase === 'none' || ai.phase === 'blocked' ? ['off', '<b>The local AI cannot run on this device.</b>']
+            : ['off', '<b>Local AI not downloaded.</b> Download it to start answering. <button type="button" class="btn btn-small" data-gp="dl">Download</button>'];
+  return `<p class="gp-ai ${cls}" role="status"><i aria-hidden="true"></i><span>${html}</span></p>`;
+}
 
 /* A "Table: …" block at the top of a question's code (a database table, then the SQL) is drawn as a real table */
 function codeAndTable(code) {
@@ -199,7 +211,8 @@ function lockPage() {
 }
 function paintLock() {
   if (!box?.isConnected || ai.phase === 'ready') return;
-  const q = s => box.querySelector(s), dl = q('[data-gp="dl"]'), cancel = q('[data-gp="cancel"]'), bar = q('.gp-bar'), meter = q('.gp-meter');
+  const top = box.querySelector('.gp-ai'); if (top) top.outerHTML = badge();
+  const lock = box.querySelector('.gp-lock') || box, q = s => lock.querySelector(s), dl = q('[data-gp="dl"]'), cancel = q('[data-gp="cancel"]'), bar = q('.gp-bar'), meter = q('.gp-meter');
   if (!dl) return;
   const busy = ai.phase === 'downloading' || ai.phase === 'verifying';
   dl.hidden = busy; cancel.hidden = ai.phase !== 'downloading'; bar.hidden = !busy;

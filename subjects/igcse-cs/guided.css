@@ -6,9 +6,14 @@
 .gp-title { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 28px; }
 .gp-head h1 { margin: 0 0 10px; }
 .gp-head .gp-lede { margin: 0; max-width: 36em; font: 400 18px/1.5 var(--q-body, inherit); color: var(--q-ink-2, var(--muted)); }
-.gp-ai { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 4px; padding: 9px 15px; border-radius: 999px; background: rgba(255, 255, 255, .72); box-shadow: 0 0 0 1px rgba(5, 42, 34, .08); font-size: 13.5px; font-weight: 600; color: var(--ink); }
-.gp-ai i { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+.gp-ai { display: block; width: fit-content; max-width: 100%; box-sizing: border-box; margin: 0 0 4px; padding: 7px 8px 7px 15px; line-height: 1.5; border-radius: 999px; background: rgba(255, 255, 255, .72); box-shadow: 0 0 0 1px rgba(5, 42, 34, .08); font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.gp-ai i { display: inline-block; margin-right: 9px; vertical-align: 1px; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
 .gp-ai.on i { background: var(--green); box-shadow: 0 0 0 4px rgba(22, 163, 74, .16); }
+.gp-ai.off i { background: var(--rose); }
+.gp-ai.busy i { background: var(--amber); }
+.gp-ai span { font-weight: 500; }
+.gp-ai .btn { margin: 2px 0 2px 8px; }
+.gp-ai:not(:has(.btn)) { padding-right: 15px; }
 .gp-muted { color: var(--muted); }
 .gp-small { font-size: 13px; }
 .gp-grid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 26px; align-items: start; }
