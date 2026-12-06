@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "video_id": "VID_U2_0203",
+  "scenes": {
+    "1": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Owner decides alone",
+              "s": "sets the plan and the order of jobs",
+              "c": "accent"
+            },
+            {
+              "l": "Instructions go one way",
+              "s": "downwards: each worker told what to do",
+              "c": "accent2"
+            },
+            {
+              "l": "Staff are told, not asked",
+              "s": "no staff input asked for",
+              "c": "warn"
+            }
+          ],
+          "note": "Clear instructions and fast decisions, but skilled workers resent being left out"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Criterion",
+            "Autocratic",
+            "Democratic"
+          ],
+          "rows": [
+            {
+              "l": "Who decides",
+              "cells": [
+                { "t": "One person decides", "c": "warn" },
+                { "t": "Manager consults, group agrees", "c": "good", "hl": true }
+              ]
+            },
+            {
+              "l": "Direction of ideas",
+              "cells": [
+                "Downwards, to the team",
+                { "t": "Up as well as down", "c": "accent", "hl": true }
+              ]
+            },
+            {
+              "l": "Effect on the team",
+              "cells": [
+                "Team carries it out",
+                "Commitment and better ideas"
+              ]
+            }
+          ],
+          "note": "Democratic builds commitment and better ideas, but consulting fifteen people takes time"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "flow": {
+          "vertical": true,
+          "steps": [
+            {
+              "l": "Manager sets the target only",
+              "s": "then leaves staff to decide how to reach it",
+              "tag": "style",
+              "c": "accent"
+            },
+            {
+              "l": "Suits the two senior designers",
+              "s": "they know the machines and have worked there for years",
+              "tag": "skilled",
+              "c": "good"
+            },
+            {
+              "l": "Their own ideas get used",
+              "s": "they take ownership of the finish",
+              "tag": "gain",
+              "c": "accent2"
+            },
+            {
+              "l": "Risk: nobody checks the detail",
+              "s": "without skill or self-discipline, deadlines slip",
+              "tag": "risk",
+              "c": "bad"
+            }
+          ],
+          "note": "Hands-off suits skilled, self-disciplined staff; without them, deadlines slip"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "09:00",
+              "l": "Pipe bursts",
+              "s": "above the finishing bay, no meeting",
+              "c": "bad"
+            },
+            {
+              "when": "09:05",
+              "l": "Machines covered",
+              "s": "wet work moved to the dry bay",
+              "c": "warn"
+            },
+            {
+              "when": "09:10",
+              "l": "Two fitters clear up",
+              "s": "within ten minutes of the burst",
+              "c": "good"
+            }
+          ],
+          "note": "In an emergency, or with brand new staff, autocratic direction is the quickest safe answer"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Autocratic",
+              "v": 12,
+              "c": "accent",
+              "sub": "12 decisions \u00d7 1 hour"
+            },
+            {
+              "l": "Democratic",
+              "v": 24,
+              "c": "good",
+              "sub": "4 decisions \u00d7 6 hours"
+            }
+          ],
+          "suffix": " hours",
+          "max": 24,
+          "note": "Speed is not the same as quality: the fitters accepted the slower decisions far more readily"
+        }
+      },
+      "layout": "full"
+    },
+    "8": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Staff skill and self-motivation",
+              "s": "experienced makers can handle freedom, new starters need guidance",
+              "c": "accent"
+            },
+            {
+              "l": "Urgency of the decision",
+              "s": "a flooded workshop needs one voice",
+              "c": "warn"
+            },
+            {
+              "l": "Agreement needed from staff",
+              "s": "a change everyone carries out works better when they advise first",
+              "c": "good"
+            }
+          ],
+          "note": "The filters reveal the fitting style"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

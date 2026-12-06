@@ -1,0 +1,203 @@
+{
+  "schema": 1,
+  "video_id": "VID_U3_0305",
+  "scenes": {
+    "1": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Choose the film",
+              "s": "tonight's showtime in the app",
+              "c": "accent"
+            },
+            {
+              "l": "Pick two seats",
+              "s": "on the screen map",
+              "c": "accent2"
+            },
+            {
+              "l": "Pay by card",
+              "s": "payment goes through",
+              "c": "warn"
+            },
+            {
+              "l": "E-ticket code",
+              "s": "the scanner reads it at the door",
+              "c": "good"
+            }
+          ],
+          "note": "Seats sell before the box office opens, with no queue and no counter staff"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Example",
+            "What it means",
+            "At Aurora"
+          ],
+          "rows": [
+            {
+              "l": "Online shopping",
+              "cells": [
+                {
+                  "t": "Order goods from a website",
+                  "c": "accent",
+                  "hl": true
+                },
+                "Popcorn buckets and gift cards"
+              ]
+            },
+            {
+              "l": "Online ticketing",
+              "cells": [
+                "Seats, coaches or events",
+                "Cinema seats booked ahead"
+              ]
+            },
+            {
+              "l": "Banking",
+              "cells": [
+                {
+                  "t": "Check a balance and pay bills",
+                  "c": "accent2",
+                  "hl": true
+                },
+                "On a computer or a phone"
+              ]
+            }
+          ],
+          "note": "Internet banking uses a computer; mobile banking does the same jobs on a phone"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "02:00",
+              "l": "Tickets sell",
+              "s": "while the town sleeps",
+              "c": "accent"
+            },
+            {
+              "when": "07:30",
+              "l": "Supplier paid",
+              "s": "balance checked in the banking app",
+              "c": "accent2"
+            },
+            {
+              "when": "12:00",
+              "l": "Gift card order",
+              "s": "an order lands at noon",
+              "c": "warn"
+            },
+            {
+              "when": "20:40",
+              "l": "Seats booked",
+              "s": "from two towns away",
+              "c": "good"
+            }
+          ],
+          "note": "Ecommerce trading never pauses for a break"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "App open",
+              "v": 168,
+              "c": "accent",
+              "hl": true,
+              "sub": "24 hours x 7 days"
+            },
+            {
+              "l": "Counter open",
+              "v": 84,
+              "c": "muted",
+              "sub": "12 hours x 7 days"
+            }
+          ],
+          "suffix": " hours",
+          "max": 180,
+          "note": "84 extra trading hours a week, and buyers reached well beyond the town"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Convenience",
+              "s": "buy from the sofa at any hour, no travel or parking",
+              "c": "accent"
+            },
+            {
+              "l": "Choice",
+              "s": "more films, seats and products than a shelf holds",
+              "c": "accent2"
+            },
+            {
+              "l": "Comparison",
+              "s": "two rival prices are a few taps apart",
+              "c": "warn"
+            },
+            {
+              "l": "Reviews",
+              "s": "confidence from other buyers",
+              "c": "good"
+            }
+          ],
+          "note": "The code or parcel arrives without a journey"
+        }
+      },
+      "layout": "full"
+    },
+    "8": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Seat map freezes",
+              "s": "at the busiest hour",
+              "tag": "cause",
+              "c": "bad"
+            },
+            {
+              "l": "Rival app wins",
+              "s": "an impatient customer books there",
+              "tag": "effect",
+              "c": "warn"
+            },
+            {
+              "l": "Sale lost, trust slips",
+              "s": "reputation damaged",
+              "tag": "result",
+              "c": "bad"
+            },
+            {
+              "l": "Break the chain",
+              "s": "test the site, secure payments, fast replies",
+              "tag": "fix",
+              "c": "good"
+            }
+          ],
+          "note": "Customers helped quickly often return, and the chain runs the other way"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

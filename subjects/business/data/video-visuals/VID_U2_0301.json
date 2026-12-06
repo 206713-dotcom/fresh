@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "video_id": "VID_U2_0301",
+  "scenes": {
+    "1": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Clear instructions",
+              "s": "staff finish the right jobs, so fewer mistakes waste ingredients",
+              "c": "accent"
+            },
+            {
+              "l": "Fast updates",
+              "s": "the two shops coordinate deliveries, so orders arrive on time",
+              "c": "accent2"
+            },
+            {
+              "l": "Priya listens",
+              "s": "her bakers' ideas solve problems sooner",
+              "c": "good"
+            },
+            {
+              "l": "Shared targets",
+              "s": "staff understand what the business is aiming for, so it motivates them",
+              "c": "accent2"
+            }
+          ]
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Priya shares targets",
+              "s": "weekly targets with her two shop managers",
+              "tag": "owner",
+              "c": "accent"
+            },
+            {
+              "l": "Managers explain tasks",
+              "s": "to bakers and drivers",
+              "tag": "down",
+              "c": "accent2"
+            },
+            {
+              "l": "Staff report low stock",
+              "s": "staff tell managers when stock runs low",
+              "tag": "up",
+              "c": "good"
+            },
+            {
+              "l": "Colleagues check in",
+              "s": "a driver checks with a shop before leaving",
+              "tag": "across",
+              "c": "accent"
+            }
+          ],
+          "note": "Internal communication links everyone who works in the business"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Criterion",
+            "Internal",
+            "External"
+          ],
+          "rows": [
+            {
+              "l": "Who it involves",
+              "cells": [
+                "Employees and managers",
+                "Customers, suppliers, bank"
+              ]
+            },
+            {
+              "l": "Examples",
+              "cells": [
+                "Weekly targets, tasks",
+                "Flour emails, orders, loan letter"
+              ]
+            },
+            {
+              "l": "Effect",
+              "cells": [
+                {
+                  "t": "Runs the team",
+                  "c": "accent",
+                  "hl": true
+                },
+                {
+                  "t": "Builds relationships beyond it",
+                  "c": "accent2",
+                  "hl": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Criterion",
+            "Email",
+            "Face-to-face"
+          ],
+          "rows": [
+            {
+              "l": "Strength",
+              "cells": [
+                {
+                  "t": "Cheap, fast, keeps a record",
+                  "c": "good",
+                  "hl": true
+                },
+                {
+                  "t": "Builds trust, instant questions",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Weakness",
+              "cells": [
+                {
+                  "t": "Ignored, misread, tone lost",
+                  "c": "bad"
+                },
+                {
+                  "t": "Nothing written down",
+                  "c": "bad"
+                }
+              ]
+            },
+            {
+              "l": "Best for",
+              "cells": [
+                "A record the reader can check later",
+                "Sensitive topics, like a performance concern"
+              ]
+            }
+          ]
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Criterion",
+            "Phone call",
+            "Video conference"
+          ],
+          "rows": [
+            {
+              "l": "Strength",
+              "cells": [
+                {
+                  "t": "Connects in seconds",
+                  "c": "good",
+                  "hl": true
+                },
+                {
+                  "t": "Faces and shared documents",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Weakness",
+              "cells": [
+                {
+                  "t": "No visuals",
+                  "c": "bad"
+                },
+                {
+                  "t": "Needs devices and a stable connection",
+                  "c": "bad"
+                }
+              ]
+            },
+            {
+              "l": "Best for",
+              "cells": [
+                "Quick checks with suppliers",
+                "Teams in different cities solving problems"
+              ]
+            }
+          ],
+          "note": "Neither method is best always: judge the message first"
+        }
+      },
+      "layout": "full"
+    },
+    "7": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "8 a.m.",
+              "l": "Emails read and answered",
+              "s": "replies to a customer complaint",
+              "c": "accent"
+            },
+            {
+              "when": "9 a.m.",
+              "l": "Supplier phoned",
+              "s": "about tomorrow's flour delivery",
+              "c": "accent2"
+            },
+            {
+              "when": "10 a.m.",
+              "l": "Team gathers",
+              "s": "five-minute chat about the wedding cake",
+              "c": "good"
+            },
+            {
+              "when": "2 p.m.",
+              "l": "Report emailed",
+              "s": "weekly report to the bank",
+              "c": "accent2"
+            }
+          ],
+          "note": "One day, many methods"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

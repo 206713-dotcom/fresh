@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "video_id": "VID_U3_0302",
+  "scenes": {
+    "1": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Unit cost",
+              "s": "£14 in materials and labour",
+              "c": "warn"
+            },
+            {
+              "l": "Add a 50% mark-up",
+              "s": "half of £14 is £7",
+              "c": "accent"
+            },
+            {
+              "l": "Selling price",
+              "s": "£14 + £7 = £21",
+              "c": "good"
+            }
+          ],
+          "note": "Quick and covers costs, but never asks what buyers will pay or what rivals charge"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Ridge Flask",
+              "v": 18,
+              "c": "muted"
+            },
+            {
+              "l": "Vantage",
+              "v": 21,
+              "c": "accent",
+              "hl": true
+            },
+            {
+              "l": "Tidal",
+              "v": 24,
+              "c": "muted"
+            }
+          ],
+          "prefix": "£",
+          "max": 30,
+          "ref": {
+            "v": 21,
+            "l": "Average rival price £21"
+          },
+          "note": "Matching £21 avoids a price war, but a copied price can sit below your own cost"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "£21",
+              "l": "Standard price",
+              "s": "what the market already pays",
+              "c": "muted"
+            },
+            {
+              "v": "£16",
+              "l": "Launch price",
+              "s": "PureLoop at launch",
+              "c": "accent"
+            },
+            {
+              "v": "£2",
+              "l": "Left on each bottle",
+              "s": "£16 price minus £14 cost",
+              "c": "warn"
+            }
+          ],
+          "note": "Share climbs fast, but profit is thin and a price rise later upsets buyers"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "series": {
+          "series": [
+            {
+              "l": "Launch price",
+              "c": "accent",
+              "values": [
+                32,
+                24,
+                21
+              ]
+            }
+          ],
+          "xlabels": [
+            "Launch",
+            "After a year",
+            "Later"
+          ],
+          "ymax": 40,
+          "yprefix": "£",
+          "yl": "Price per bottle",
+          "xl": "Time after launch",
+          "marks": [
+            {
+              "s": 0,
+              "i": 0,
+              "l": "£18 left on each early sale",
+              "c": "good"
+            }
+          ],
+          "note": "Skimming earns quickly, but can look overpriced and invites competition"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "8 weeks out",
+              "l": "£45 a seat",
+              "s": "the cheapest fare",
+              "c": "good"
+            },
+            {
+              "when": "4 weeks out",
+              "l": "£95 a seat",
+              "s": "price moves with demand",
+              "c": "warn"
+            },
+            {
+              "when": "Day before",
+              "l": "£180 a seat",
+              "s": "the highest fare",
+              "c": "bad"
+            }
+          ],
+          "note": "Pennine Air fills planes and earns more on busy days, but passengers who compare receipts can feel cheated"
+        }
+      },
+      "layout": "full"
+    },
+    "7": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Unit cost sets the floor",
+              "s": "a price below it loses money",
+              "c": "bad"
+            },
+            {
+              "l": "Rival prices",
+              "s": "what the shelf already charges",
+              "c": "warn"
+            },
+            {
+              "l": "Uniqueness and price sensitivity",
+              "s": "how unique the product is, how sensitive buyers are",
+              "c": "accent"
+            },
+            {
+              "l": "The objective",
+              "s": "share, quick profit or filling capacity",
+              "c": "good"
+            }
+          ],
+          "note": "Every filter removes methods that cannot work: for the PureLoop, skimming survives"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

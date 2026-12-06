@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "video_id": "VID_U4_01",
+  "scenes": {
+    "1": {
+      "spec": {
+        "frac": {
+          "top": { "l": "Total output", "v": "1,200 frames" },
+          "bottom": { "l": "Labour input: number of workers", "v": "20 workers" },
+          "op": "divided by",
+          "res": "60",
+          "rl": "frames per worker"
+        }
+      },
+      "layout": "split"
+    },
+    "2": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Compared",
+            { "h": "Labour-intensive", "c": "warn" },
+            { "h": "Capital-intensive", "c": "good" }
+          ],
+          "rows": [
+            {
+              "l": "Workers",
+              "cells": [
+                { "t": "20", "c": "warn" },
+                { "t": "8", "c": "good" }
+              ]
+            },
+            {
+              "l": "Machines",
+              "cells": [
+                { "t": "2" },
+                { "t": "16" }
+              ]
+            },
+            {
+              "l": "Ratio",
+              "cells": [
+                { "t": "10 workers per machine", "c": "warn", "hl": true },
+                { "t": "1 worker per 2 machines", "c": "good", "hl": true }
+              ]
+            }
+          ],
+          "note": "Capital intensity can lift output per worker, but each machine must be paid for"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Lean production",
+              "s": "fewer inputs and less waste of materials, time and effort",
+              "c": "accent"
+            },
+            {
+              "l": "Just in time",
+              "s": "tubing delivered when needed, so storage space shrinks",
+              "c": "warn"
+            },
+            {
+              "l": "Kaizen",
+              "s": "continuous improvement: worker suggestions adjust the jig each week",
+              "c": "good"
+            }
+          ],
+          "note": "Fewer resources are tied up, so unit costs fall"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "matrix": {
+          "cols": ["Waste", "What it costs at Riverbend"],
+          "rows": [
+            {
+              "l": "Overproduction",
+              "cells": [{ "t": "unsold frames stack up", "c": "bad" }]
+            },
+            {
+              "l": "Waiting",
+              "cells": [{ "t": "welders sit idle", "c": "bad" }]
+            },
+            {
+              "l": "Transport",
+              "cells": [{ "t": "parts dragged across the floor", "c": "bad" }]
+            },
+            {
+              "l": "Over-processing",
+              "cells": [{ "t": "hidden joints polished", "c": "bad" }]
+            },
+            {
+              "l": "Inventory",
+              "cells": [{ "t": "stock piles up", "c": "bad" }]
+            },
+            {
+              "l": "Motion",
+              "cells": [{ "t": "reaching and walking", "c": "bad" }]
+            },
+            {
+              "l": "Defects",
+              "cells": [{ "t": "frames sent back for rework", "c": "bad" }]
+            }
+          ],
+          "note": "Every waste adds cost without adding value; remove one at a time"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Method",
+            { "h": "What it makes", "c": "accent" },
+            { "h": "At Riverbend", "c": "accent" }
+          ],
+          "rows": [
+            {
+              "l": "Job production",
+              "cells": [
+                "One bespoke item",
+                { "t": "a custom frame measured, cut and welded alone", "hl": true }
+              ]
+            },
+            {
+              "l": "Batch production",
+              "cells": [
+                "A quantity of one design, then another",
+                { "t": "ten red frames, then ten blue", "hl": true }
+              ]
+            },
+            {
+              "l": "Flow production",
+              "cells": [
+                "Large volumes, run continuously",
+                { "t": "frames down an automated line without stopping", "hl": true }
+              ]
+            }
+          ],
+          "note": "Because volume and variety differ, the right method changes"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "CAD",
+              "s": "engineers draw and modify the frame on screen",
+              "tag": "design",
+              "c": "accent"
+            },
+            {
+              "l": "CAM",
+              "s": "computer-controlled machines cut and weld it",
+              "tag": "make",
+              "c": "warn"
+            },
+            {
+              "l": "Automation",
+              "s": "the line runs with minimal human control",
+              "tag": "run",
+              "c": "good"
+            }
+          ],
+          "note": "Output becomes more consistent, though software failures can stop everything"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "video_id": "VID_U5_02",
+  "scenes": {
+    "1": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Cash inflows",
+              "s": "sums received: cafe takings",
+              "c": "good"
+            },
+            {
+              "l": "Cash outflows",
+              "s": "sums paid: wages, rent, ingredients",
+              "c": "bad"
+            },
+            {
+              "l": "Net cash flow",
+              "s": "inflows minus outflows each period",
+              "c": "accent"
+            },
+            {
+              "l": "Opening balance",
+              "s": "cash at the start of the period",
+              "c": "warn"
+            },
+            {
+              "l": "Closing balance",
+              "s": "cash at the end of the period",
+              "c": "accent2"
+            }
+          ],
+          "note": "Closing balance = opening balance + net cash flow"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "£",
+            "Month 1",
+            "Month 2"
+          ],
+          "rows": [
+            {
+              "l": "Opening balance",
+              "cells": [
+                "£8,000",
+                "£16,000"
+              ]
+            },
+            {
+              "l": "Cash inflows",
+              "cells": [
+                "£30,000",
+                "£26,000"
+              ]
+            },
+            {
+              "l": "Cash outflows",
+              "cells": [
+                "£22,000",
+                "£31,000"
+              ]
+            },
+            {
+              "l": "Net cash flow",
+              "cells": [
+                {
+                  "t": "+£8,000",
+                  "c": "good",
+                  "hl": true
+                },
+                {
+                  "t": "-£5,000",
+                  "c": "bad",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Closing balance",
+              "cells": [
+                {
+                  "t": "£16,000",
+                  "c": "accent"
+                },
+                {
+                  "t": "£11,000",
+                  "c": "accent"
+                }
+              ]
+            }
+          ],
+          "note": "The balance rises, then dips: £16,000 then £11,000"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "series": {
+          "series": [
+            {
+              "l": "Closing balance",
+              "c": "accent",
+              "values": [
+                16000,
+                11000,
+                1000,
+                -4000
+              ]
+            }
+          ],
+          "xlabels": [
+            "Month 1",
+            "Month 2",
+            "Month 3",
+            "Month 4"
+          ],
+          "ymin": -8000,
+          "ymax": 24000,
+          "yprefix": "£",
+          "ydecimals": 0,
+          "values": false,
+          "yl": "Closing balance",
+          "xl": "Months",
+          "marks": [
+            {
+              "s": 0,
+              "i": 3,
+              "l": "shortfall",
+              "c": "bad",
+              "dy": -24
+            }
+          ],
+          "note": "Net flows: +£8,000, -£5,000, -£10,000, -£5,000 = -£12,000; £8,000 minus £12,000 = -£4,000"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Credit sales become trade receivables",
+              "s": "customers owe money; no coins arrive yet",
+              "c": "accent"
+            },
+            {
+              "l": "Inventory ties up cash",
+              "s": "extra coffee beans sit before they are sold",
+              "c": "warn"
+            },
+            {
+              "l": "Payments fall due immediately",
+              "s": "suppliers, wages and rent must be paid now",
+              "c": "bad"
+            }
+          ],
+          "note": "Profit measures performance over a period; cash measures survival this week"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Cash buys inventory",
+              "s": "coins go out first",
+              "tag": "start",
+              "c": "accent"
+            },
+            {
+              "l": "Inventory into production",
+              "s": "and service delivery",
+              "tag": "stage 2",
+              "c": "warn"
+            },
+            {
+              "l": "Sales create receivables",
+              "s": "customers owe the cafe",
+              "tag": "stage 3",
+              "c": "accent2"
+            },
+            {
+              "l": "Customers pay: cash returns",
+              "s": "the cycle closes",
+              "tag": "cash back",
+              "c": "good"
+            }
+          ],
+          "note": "Working capital = £20,000 - £15,000 = £5,000; too little risks insolvency, too much sits idle"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

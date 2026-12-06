@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "video_id": "VID_U2_0103",
+  "scenes": {
+    "1": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Fewer mistakes",
+              "s": "less wasted coffee and fewer refunds",
+              "c": "good"
+            },
+            {
+              "l": "Tasks finish faster",
+              "s": "and every cup tastes the same",
+              "c": "accent"
+            },
+            {
+              "l": "Supervisor corrects less",
+              "s": "more time serving customers",
+              "c": "accent2"
+            },
+            {
+              "l": "New roaster or new menu",
+              "s": "without the morning falling apart",
+              "c": "good"
+            }
+          ],
+          "note": "Training pays the business: fewer mistakes, less waste"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Where it shows",
+            "Ferngate",
+            "Nova"
+          ],
+          "rows": [
+            {
+              "l": "The work itself",
+              "cells": [
+                {
+                  "t": "Safe and done properly",
+                  "c": "good",
+                  "hl": true
+                },
+                "Knows exactly what to do"
+              ]
+            },
+            {
+              "l": "Range of tasks",
+              "cells": [
+                "Covers a wider range",
+                "Skills she can use anywhere"
+              ]
+            },
+            {
+              "l": "A busy morning",
+              "cells": [
+                "Needs less correcting",
+                {
+                  "t": "Confident, not frightened",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "Ferngate gains a safer team; Nova gains confidence and skills"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Tour the roastery",
+              "s": "and the fire exits",
+              "tag": "step 1",
+              "c": "accent"
+            },
+            {
+              "l": "Meet the team",
+              "s": "the people she will work with",
+              "tag": "step 2",
+              "c": "accent2"
+            },
+            {
+              "l": "Duties and hours",
+              "s": "collect the uniform too",
+              "tag": "step 3",
+              "c": "good"
+            },
+            {
+              "l": "Till login",
+              "s": "and the house rules",
+              "tag": "step 4",
+              "c": "warn"
+            }
+          ],
+          "note": "Induction turns a stranger into someone who knows where everything is"
+        }
+      },
+      "layout": "split"
+    },
+    "5": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Ben demonstrates",
+              "s": "the cleaning routine",
+              "tag": "step 1",
+              "c": "accent"
+            },
+            {
+              "l": "Nova tries it",
+              "s": "herself, on shift",
+              "tag": "step 2",
+              "c": "accent2"
+            },
+            {
+              "l": "Ben corrects",
+              "s": "as she goes",
+              "tag": "step 3",
+              "c": "warn"
+            },
+            {
+              "l": "Serving customers",
+              "s": "on her own by lunchtime",
+              "tag": "step 4",
+              "c": "good"
+            }
+          ],
+          "note": "Learning by doing, or coaching: the real work carries on while she learns"
+        }
+      },
+      "layout": "full"
+    },
+    "7": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "£90",
+              "l": "Course fee",
+              "s": "for each of the four staff",
+              "c": "accent"
+            },
+            {
+              "v": "£360",
+              "l": "Course fees",
+              "s": "4 staff x £90",
+              "c": "accent2"
+            },
+            {
+              "v": "£60",
+              "l": "Travel",
+              "s": "added to the fees",
+              "c": "warn"
+            },
+            {
+              "v": "£420",
+              "l": "Cash out",
+              "s": "leaves the till",
+              "c": "bad"
+            }
+          ],
+          "note": "None of the four is behind the counter while they sit in class"
+        }
+      },
+      "layout": "full"
+    },
+    "9": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "First",
+              "l": "Induction",
+              "s": "Nova is safe and settled",
+              "c": "accent"
+            },
+            {
+              "when": "Then",
+              "l": "On-the-job coaching",
+              "s": "skill at the machine, week after week",
+              "c": "accent2"
+            },
+            {
+              "when": "Later",
+              "l": "Off-the-job course",
+              "s": "brings something genuinely new",
+              "c": "good"
+            }
+          ],
+          "note": "A routine job suits learning by doing; a new technique suits the classroom"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

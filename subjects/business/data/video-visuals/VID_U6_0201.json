@@ -1,0 +1,213 @@
+{
+  "schema": 1,
+  "video_id": "VID_U6_0201",
+  "scenes": {
+    "1": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Buy inputs",
+              "s": "materials from one country",
+              "tag": "inputs",
+              "c": "accent"
+            },
+            {
+              "l": "Produce abroad",
+              "s": "factories in another country",
+              "tag": "production",
+              "c": "accent2"
+            },
+            {
+              "l": "Sell worldwide",
+              "s": "customers in many countries",
+              "tag": "sales",
+              "c": "good"
+            }
+          ],
+          "note": "Events in one place are felt in another"
+        }
+      },
+      "layout": "split"
+    },
+    "2": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Transport improved",
+              "s": "giant container ships, faster aircraft, modern ports",
+              "c": "accent"
+            },
+            {
+              "l": "Freight got cheaper",
+              "s": "goods move more cheaply and reliably",
+              "c": "warn"
+            },
+            {
+              "l": "Communication changed",
+              "s": "the internet, email and video calls",
+              "c": "accent2"
+            },
+            {
+              "l": "Contact became instant",
+              "s": "coordinate suppliers and customers at low cost",
+              "c": "good"
+            }
+          ],
+          "note": "Two big forces pushed globalisation forward"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Force",
+            "What changed",
+            "Effect on the firm"
+          ],
+          "rows": [
+            {
+              "l": "Free trade agreements",
+              "cells": [
+                {
+                  "t": "Fewer tariffs and quotas",
+                  "c": "accent",
+                  "hl": true
+                },
+                "Goods flow more freely; trade expands"
+              ]
+            },
+            {
+              "l": "Newly industrialised countries",
+              "cells": [
+                {
+                  "t": "Factories and rising incomes",
+                  "c": "accent2",
+                  "hl": true
+                },
+                "Low-cost production and huge new markets"
+              ]
+            }
+          ],
+          "note": "Two more forces deepened the links between economies"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Price before the tariff",
+              "v": 100,
+              "c": "muted",
+              "sub": "a coffee shipment"
+            },
+            {
+              "l": "Price after a 10% tariff",
+              "v": 110,
+              "c": "bad",
+              "hl": true,
+              "sub": "ten percent added"
+            }
+          ],
+          "prefix": "£",
+          "max": 130,
+          "note": "A 10% tariff adds £10: the import price becomes £110"
+        }
+      },
+      "layout": "split"
+    },
+    "6": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Limit set",
+              "s": "5,000 tonnes a year",
+              "tag": "quota",
+              "c": "accent"
+            },
+            {
+              "l": "Supply shrinks",
+              "s": "no more can enter",
+              "tag": "market",
+              "c": "warn"
+            },
+            {
+              "l": "Price rises",
+              "s": "imported coffee is scarcer",
+              "tag": "prices",
+              "c": "bad"
+            },
+            {
+              "l": "Home roasters gain",
+              "s": "customers lose choice",
+              "tag": "effect",
+              "c": "accent2"
+            }
+          ]
+        }
+      },
+      "layout": "split"
+    },
+    "7": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Criterion",
+            "Tariff",
+            "Quota",
+            {
+              "h": "Both",
+              "c": "warn"
+            }
+          ],
+          "rows": [
+            {
+              "l": "What it does",
+              "cells": [
+                "A tax on imports",
+                "Caps how many come in",
+                {
+                  "t": "Cut foreign competition",
+                  "c": "warn",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Effect on price",
+              "cells": [
+                "Import price rises",
+                "Supply shrinks, price rises",
+                {
+                  "t": "Prices usually go up",
+                  "c": "warn",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Effect on Meridian",
+              "cells": [
+                "Home roasters compete more easily",
+                "Home roasters gain market share",
+                {
+                  "t": "Still must compete on cost and quality",
+                  "c": "good"
+                }
+              ]
+            }
+          ],
+          "note": "Meridian faces a smaller, pricier import threat"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

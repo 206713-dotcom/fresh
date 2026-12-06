@@ -1,0 +1,233 @@
+{
+  "schema": 1,
+  "video_id": "VID_U4_03",
+  "scenes": {
+    "1": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Point of difference",
+            "Quality control",
+            "Quality assurance"
+          ],
+          "rows": [
+            {
+              "l": "When quality is checked",
+              "cells": [
+                "At the end of the process",
+                {
+                  "t": "At each stage",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "At Northgate",
+              "cells": [
+                "Inspection gate rejects bad assemblies",
+                "Standards set throughout the process"
+              ]
+            },
+            {
+              "l": "Waste",
+              "cells": [
+                {
+                  "t": "Waste has already happened",
+                  "c": "bad",
+                  "hl": true
+                },
+                {
+                  "t": "Stopped before it happens",
+                  "c": "good"
+                }
+              ]
+            }
+          ],
+          "note": "The gate catches defects; the loop of checks prevents them"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Total quality management",
+              "s": "quality is everyone's responsibility",
+              "c": "accent"
+            },
+            {
+              "l": "Kaizen",
+              "s": "continuous improvement by eliminating waste, jig tweaked weekly",
+              "c": "warn"
+            },
+            {
+              "l": "Quality circles",
+              "s": "workers solve defects at their source",
+              "c": "good"
+            }
+          ],
+          "note": "Problems are caught early, so fewer faulty units reach the gate"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Northgate starts",
+              "v": 5,
+              "c": "bad",
+              "hl": true,
+              "sub": "defect rate"
+            },
+            {
+              "l": "Gap to close",
+              "v": 4,
+              "c": "warn",
+              "sub": "points to the leader"
+            },
+            {
+              "l": "Industry leader",
+              "v": 1,
+              "c": "good",
+              "sub": "best assembler"
+            }
+          ],
+          "suffix": "%",
+          "max": 5,
+          "note": "That gap sets a target rather than a guess"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "2,000",
+              "l": "Assemblies a week",
+              "s": "Northgate's output",
+              "c": "accent"
+            },
+            {
+              "v": "100",
+              "l": "Defective units",
+              "s": "2,000 \u00d7 5%",
+              "c": "bad"
+            },
+            {
+              "v": "\u00a31,200",
+              "l": "Rework bill a week",
+              "s": "100 \u00d7 \u00a312 each",
+              "c": "warn"
+            }
+          ],
+          "note": "So the weekly rework bill is \u00a31,200"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Point of difference",
+            "Before quality assurance",
+            "After quality assurance"
+          ],
+          "rows": [
+            {
+              "l": "Defect rate",
+              "cells": [
+                {
+                  "t": "5%",
+                  "c": "bad"
+                },
+                {
+                  "t": "2%",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Defective units a week",
+              "cells": [
+                {
+                  "t": "100",
+                  "c": "bad"
+                },
+                {
+                  "t": "40",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Rework cost a week",
+              "cells": [
+                {
+                  "t": "\u00a31,200",
+                  "c": "bad"
+                },
+                {
+                  "t": "\u00a3480",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Saved a week",
+              "cells": [
+                "\u2014",
+                {
+                  "t": "\u00a3720",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "\u00a3720 a week saved, which is \u00a336,000 across 50 working weeks"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Prevention and appraisal",
+              "s": "spent to stop failures happening",
+              "tag": "upstream",
+              "c": "good"
+            },
+            {
+              "l": "Internal failure",
+              "s": "scrap and rework before delivery",
+              "tag": "before",
+              "c": "bad"
+            },
+            {
+              "l": "External failure",
+              "s": "returns, guarantee claims, lost goodwill",
+              "tag": "after",
+              "c": "warn"
+            }
+          ],
+          "note": "Prevention stops defects upstream"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

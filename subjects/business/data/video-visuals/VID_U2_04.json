@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "video_id": "VID_U2_04",
+  "scenes": {
+    "1": {
+      "spec": {
+        "loop": {
+          "barrier": 1,
+          "barrierLabel": "Noise barrier blocks the channel",
+          "nodes": [
+            { "l": "Sender encodes", "i": "person", "c": "accent" },
+            { "l": "Message travels", "i": "bars", "c": "warn" },
+            { "l": "Receiver decodes", "i": "person", "c": "good" },
+            { "l": "Feedback", "i": "bulb", "c": "accent2" }
+          ]
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Three splits",
+            "One side",
+            "The other side"
+          ],
+          "rows": [
+            {
+              "l": "Verbal or non-verbal",
+              "cells": [
+                { "t": "Speech", "c": "accent", "hl": true },
+                "Gestures, facial expression, body language"
+              ]
+            },
+            {
+              "l": "Formal or informal",
+              "cells": [
+                { "t": "Official channels", "c": "warn", "hl": true },
+                "Grows through conversation"
+              ]
+            },
+            {
+              "l": "Internal or external",
+              "cells": [
+                { "t": "Same organisation", "c": "good", "hl": true },
+                "Customers, suppliers, investors, public"
+              ]
+            }
+          ],
+          "note": "Audience and purpose should shape the medium"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Channel",
+            "Plus",
+            "Minus"
+          ],
+          "rows": [
+            {
+              "l": "Meeting",
+              "cells": [
+                { "t": "Instant feedback", "c": "good" },
+                "Travel time"
+              ]
+            },
+            {
+              "l": "Email",
+              "cells": [
+                { "t": "£0.02, written record", "c": "accent", "hl": true },
+                "Invites overload"
+              ]
+            },
+            {
+              "l": "Text",
+              "cells": [
+                { "t": "£0.05, quick", "c": "accent" },
+                "Too short for detail"
+              ]
+            },
+            {
+              "l": "Letter",
+              "cells": [
+                { "t": "£0.85, formal external notice", "c": "accent" },
+                "Slow"
+              ]
+            }
+          ],
+          "note": "Each method trades speed, cost, reach and record"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Physical noise",
+              "s": "200 calls an hour on the call floor",
+              "c": "warn"
+            },
+            {
+              "l": "Language",
+              "s": "unfamiliar words",
+              "c": "accent"
+            },
+            {
+              "l": "Jargon",
+              "s": "\"SLA breach\" means little without explanation",
+              "c": "bad"
+            },
+            {
+              "l": "Cultural",
+              "s": "how directly a refusal is worded",
+              "c": "accent2"
+            }
+          ],
+          "note": "Each barrier breaks the loop at a different point, so each needs a different fix"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Plain language",
+              "s": "define the jargon",
+              "tag": "fix 1",
+              "c": "accent"
+            },
+            {
+              "l": "Short numbered steps",
+              "s": "not a 27-page manual",
+              "tag": "fix 2",
+              "c": "warn"
+            },
+            {
+              "l": "Right channel",
+              "s": "a diagram needs a screen",
+              "tag": "fix 3",
+              "c": "accent2"
+            },
+            {
+              "l": "Read-back",
+              "s": "the receiver repeats it back",
+              "tag": "fix 4",
+              "c": "good"
+            }
+          ],
+          "note": "Feedback turns a one-way send into shared understanding"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "18 \u2192 4",
+              "l": "Missed callbacks a day",
+              "s": "digital checklist, 5 min briefing",
+              "c": "good",
+              "delta": "\u221214 a day"
+            },
+            {
+              "v": "6% \u2192 2%",
+              "l": "Complaint rate",
+              "s": "two shifts, one checklist",
+              "c": "accent",
+              "delta": "\u22124 pts"
+            },
+            {
+              "v": "58% \u2192 74%",
+              "l": "First contact resolution",
+              "s": "read-back box on the checklist",
+              "c": "good",
+              "delta": "+16 pts"
+            }
+          ],
+          "note": "Every dashboard metric moves as the loop closes"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

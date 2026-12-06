@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "video_id": "VID_U2_0204",
+  "scenes": {
+    "1": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "The work to be done falls",
+              "s": "fewer bags to make",
+              "tag": "cause",
+              "c": "accent"
+            },
+            {
+              "l": "Fewer jobs are needed",
+              "s": "the work no longer needs them",
+              "c": "warn"
+            },
+            {
+              "l": "Jobs are removed, not filled",
+              "s": "the posts disappear",
+              "c": "bad"
+            },
+            {
+              "l": "The business spends less",
+              "s": "fewer wages paid each week",
+              "tag": "result",
+              "c": "good"
+            }
+          ],
+          "note": "Downsizing is planned, often in stages: fewer staff, fewer bags, fewer machines"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "flow": {
+          "vertical": true,
+          "steps": [
+            {
+              "l": "The biggest customer halves its order",
+              "s": "half as many bags are wanted",
+              "tag": "cause",
+              "c": "warn"
+            },
+            {
+              "l": "The factory has less work to do",
+              "s": "fewer bags to make each week",
+              "c": "accent"
+            },
+            {
+              "l": "Sewing lines finish early",
+              "s": "staff paid for hours the orders no longer need",
+              "c": "accent2"
+            },
+            {
+              "l": "The workforce shrinks to fit demand",
+              "s": "fewer people are needed",
+              "tag": "result",
+              "c": "good"
+            }
+          ],
+          "note": "Staff are paid for hours the orders no longer need, so the workforce matches real demand"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Manual cutters",
+              "v": 12,
+              "c": "warn",
+              "sub": "12 people once ran them"
+            },
+            {
+              "l": "Automated cutting table",
+              "v": 2,
+              "c": "accent",
+              "hl": true,
+              "sub": "needs only 2 operators"
+            }
+          ],
+          "max": 12,
+          "note": "Ten operator jobs go: wages are money paid out every single week"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "15%",
+              "l": "of 120 jobs removed",
+              "s": "15% of 120 = 18 jobs",
+              "c": "accent"
+            },
+            {
+              "v": "18 jobs",
+              "l": "cut: 10 cutting, 5 sewing, 3 packing",
+              "s": "the roles that go",
+              "c": "bad"
+            },
+            {
+              "v": "£6,120",
+              "l": "saved every week",
+              "s": "18 × £340 average wage",
+              "c": "good"
+            },
+            {
+              "v": "102",
+              "l": "employees after the cuts",
+              "s": "120 less the 18 jobs",
+              "c": "accent2"
+            }
+          ]
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Less work, or machines instead of people",
+              "s": "the job itself is no longer needed",
+              "c": "warn"
+            },
+            {
+              "l": "So the role closes",
+              "s": "eighteen roles at Trenton Tote have disappeared",
+              "c": "bad"
+            },
+            {
+              "l": "Eighteen people leave",
+              "s": "each one is made redundant",
+              "c": "accent"
+            },
+            {
+              "l": "Redundancy is about the job",
+              "s": "not about how well someone behaves",
+              "c": "good"
+            }
+          ],
+          "note": "The job has gone, so the person leaves through redundancy"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Worker",
+            "Priya Raman",
+            "Danny Whitfield"
+          ],
+          "rows": [
+            {
+              "l": "Service",
+              "cells": [
+                "9 years",
+                "3 years"
+              ]
+            },
+            {
+              "l": "Runs the automated table",
+              "cells": [
+                {
+                  "t": "Yes, already does",
+                  "c": "good",
+                  "hl": true
+                },
+                "No: manual cutters only"
+              ]
+            },
+            {
+              "l": "The one cutting role left",
+              "cells": [
+                "On that automated table",
+                "Not on that table"
+              ]
+            }
+          ],
+          "note": "Ten cutting jobs vanish: two people, one job, so the owner must decide and justify it"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

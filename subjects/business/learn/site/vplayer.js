@@ -952,13 +952,11 @@
   function numFmt(v, o) {
     o = o || {};
     if (typeof v === "string") return v;
-    var n = Number(v) || 0, d = o.decimals || 0, s;
-    if (d) s = n.toFixed(d);
-    else {
-      var neg = n < 0, a = Math.abs(Math.round(n));
-      s = (o.thousands === false ? String(a) : a.toLocaleString("en-US"));
-      if (neg) s = "-" + s;
-    }
+    var n = Number(v) || 0, d = o.decimals || 0, neg = n < 0;
+    var fixed = d ? Math.abs(n).toFixed(d) : String(Math.round(Math.abs(n)));
+    var parts = fixed.split(".");
+    if (o.thousands !== false) parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    var s = (neg ? "-" : "") + parts.join(".");
     return (o.prefix || "") + s + (o.suffix || "");
   }
   function niceMax(v) {
@@ -1058,7 +1056,7 @@
     }
     line(c, L, Tp - 6, L, B, P.ink, 2); line(c, L, B, Rr, B, P.ink, 2);
     if (o.yl) T(c, o.yl, R.x, R.y + 12, 17, P.ink, 800, "left", Rr - L);
-    if (o.xl) T(c, o.xl, Rr, B + 42, 16, P.muted, 700, "right", Rr - L);
+    if (o.xl) T(c, o.xl, R.x, B + 42, 16, P.muted, 700, "left", Rr - L);
     var lx = R.x;
     for (i = 0; i < series.length && series.length > 1; i++) {
       var lc = C(series[i].c || CYCLE5[i % 5]);
@@ -1093,15 +1091,18 @@
       if (o.dots && t > .98) for (var dj = 0; dj < n; dj++) dot(c, X(dj), Y(Number(sv.values[dj]) || 0), 5, col);
       if (t > .97 && o.values !== false && series.length <= 2) {
         var lv = Number(sv.values[n - 1]) || 0;
-        T(c, numFmt(lv, o), Rr, Y(lv) - 18, 16, col, 850, "right", 130);
+        T(c, numFmt(lv, { prefix: o.yprefix, suffix: o.ysuffix, decimals: o.ydecimals }), Rr, Y(lv) - 18, 16, col, 850, "right", 130);
       }
     });
     (o.marks || []).forEach(function (m) {
       var s = series[m.s || 0]; if (!s || m.i == null) return;
-      var mv = Number(s.values[m.i]) || 0, col = C(m.c || s.c || "accent");
+      var mv = Number(s.values[m.i]) || 0, col = C(m.c || s.c || "accent"), mw = 200;
+      setFont(c, 16, 850);
+      var lw = Math.min(mw - 10, c.measureText(String(m.l || "")).width);
+      var lx = Math.max(L + lw / 2, Math.min(Rr - lw / 2, X(m.i)));
       if (p > (m.at == null ? 0 : m.at)) fade(c, ease((p - (m.at == null ? 0 : m.at)) * 4), function () {
         dot(c, X(m.i), Y(mv), 12, hexA(col, .3)); dot(c, X(m.i), Y(mv), 7, col);
-        T(c, m.l, X(m.i), Y(mv) + (m.dy || -24), 16, col, 850, "center", 190);
+        T(c, m.l, lx, Math.max(Tp + 12, Math.min(B - 12, Y(mv) + (m.dy || -24))), 16, col, 850, "center", lw + 6);
       });
     });
     if (o.note) noteText(c, o.note, R.x + R.w / 2, R.y + R.h - 14, R.w - 20, P.warn);
@@ -1143,7 +1144,7 @@
         if (i < n - 1) fade(c, t, function () { arrow(c, x + w + 5, y + hh / 2, x + w + gap - 5, y + hh / 2, hexA(P.ink, .55), 3); });
       });
     } else {
-      var rowH = Math.min(104, (R.h - 20 - noteH) / n), gap2 = 10;
+      var gap2 = 10, rowH = Math.min(104, (R.h - 20 - noteH - gap2 * (n - 1)) / n);
       var top = R.y + 10 + Math.max(0, (R.h - 20 - noteH - (rowH * n + gap2 * (n - 1))) / 2);
       steps.forEach(function (s, i) {
         var y = top + i * (rowH + gap2), t = stage(p, i, n), col = C(s.c || CYCLE5[i % 5]);
@@ -1227,7 +1228,7 @@
         T(c, String(it.v), x + w / 2, y + h * .38, vs, col, 900, "center", w - 38);
         lines(c, it.l, x + w / 2, y + h * .62, w - 44, 19, P.ink, 800, "center", 2);
         if (it.s) T(c, it.s, x + w / 2, y + h - 24, 16, P.muted, 650, "center", w - 36);
-        if (it.delta) T(c, it.delta, x + w - 18, y + 20, 16, P.good, 850, "right", w / 2);
+        if (it.delta) T(c, it.delta, x + w - 18, y + 20, 16, C(it.deltac || (it.c === "bad" ? "bad" : "good")), 850, "right", w / 2);
         c.restore();
       });
     });
@@ -1240,12 +1241,14 @@
     var items = o.items || [], n = items.length;
     if (!n) return;
     var noteH = o.note ? 38 : 0, gap = 18, w = (R.w - gap * (n - 1)) / n;
-    var railY = R.y + 88, cardY = railY + 44;
     var lfs = items.map(function (it) { return fitLines(c, it.l, w - 28, 3, 20, 16, 850); });
     var sfs = items.map(function (it) { return it.s ? fitLines(c, it.s, w - 32, 3, 17, 16, 650) : null; });
     var inner = 0;
     lfs.forEach(function (lf, k) { inner = Math.max(inner, lf.lines.length * (lf.size + 4) + (sfs[k] ? 10 + sfs[k].lines.length * (sfs[k].size + 4) : 0)); });
-    var h = Math.min(230, Math.max(120, inner + 76), R.y + R.h - noteH - 12 - cardY);
+    var h = Math.min(230, Math.max(120, inner + 76), R.y + R.h - noteH - 12 - (R.y + 132));
+    /* centre the rail + card block so a short timeline does not hug the header */
+    var off = Math.max(0, (R.h - noteH - 12 - (h + 78)) / 2);
+    var railY = R.y + 34 + off, cardY = railY + 44;
     line(c, R.x + 12, railY, R.x + R.w - 12, railY, hexA(P.ink, .2), 3);
     items.forEach(function (it, i) {
       var cx = R.x + w / 2 + i * (w + gap), t = stage(p, i, n), col = C(it.c || CYCLE5[i % 5]);

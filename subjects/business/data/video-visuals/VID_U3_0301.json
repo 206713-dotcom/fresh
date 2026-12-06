@@ -1,0 +1,211 @@
+{
+  "schema": 1,
+  "video_id": "VID_U3_0301",
+  "scenes": {
+    "1": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Brand image",
+              "s": "what customers think and feel about a brand",
+              "c": "accent"
+            },
+            {
+              "l": "Built on quality and reliability",
+              "s": "plus a clear identity: easy to spot, easy to trust",
+              "c": "good"
+            },
+            {
+              "l": "Loyalty and a premium price",
+              "s": "buyers pay again and recommend it to friends",
+              "c": "accent2"
+            },
+            {
+              "l": "Weak image",
+              "s": "the drink is invisible beside louder rivals",
+              "c": "bad"
+            }
+          ],
+          "note": "Image keeps repeat sales when competition grows"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Protect the drink",
+              "s": "a strong, sealed bottle stops damage and spills",
+              "tag": "job 1",
+              "c": "accent"
+            },
+            {
+              "l": "Stand out on the shelf",
+              "s": "colour and shape make it recognisable at a glance",
+              "tag": "job 2",
+              "c": "warn"
+            },
+            {
+              "l": "Inform the shopper",
+              "s": "the label carries the brand name and the information",
+              "tag": "job 3",
+              "c": "accent2"
+            }
+          ],
+          "note": "The brown bottle fails job 2: the rival's can is easier to notice"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "Introduction",
+              "l": "Sales start low",
+              "s": "costs are high: buyers must be told",
+              "c": "accent"
+            },
+            {
+              "when": "Growth",
+              "l": "Sales climb quickly",
+              "s": "profit begins to arrive",
+              "c": "good"
+            },
+            {
+              "when": "Maturity",
+              "l": "Sales peak",
+              "s": "fierce competition, profit starts to slip",
+              "c": "warn"
+            },
+            {
+              "when": "Decline",
+              "l": "Sales and profit fall",
+              "s": "tastes change or rivals win customers",
+              "c": "bad"
+            }
+          ],
+          "note": "The curve rises, flattens, then drops"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Shape of the curve",
+            "Stage",
+            "Orchard Fizz"
+          ],
+          "rows": [
+            {
+              "l": "Steep upward slope",
+              "cells": [
+                {
+                  "t": "Growth",
+                  "c": "good"
+                },
+                "Was there in year two"
+              ]
+            },
+            {
+              "l": "Flat top",
+              "cells": [
+                {
+                  "t": "Maturity",
+                  "c": "warn"
+                },
+                {
+                  "t": "Sits here now",
+                  "c": "warn",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Sustained downward slope",
+              "cells": [
+                {
+                  "t": "Decline",
+                  "c": "bad"
+                },
+                "Next if nothing changes"
+              ]
+            }
+          ],
+          "note": "Horizontal axis time, vertical axis sales: read the shape first, then respond"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "New markets",
+              "s": "gyms and cafes",
+              "c": "accent"
+            },
+            {
+              "l": "New use",
+              "s": "promote Orchard Fizz as a mixer",
+              "c": "accent2"
+            },
+            {
+              "l": "Adapt the product or packaging",
+              "s": "brown bottle swapped for a bright recyclable can",
+              "c": "good"
+            },
+            {
+              "l": "More advertising",
+              "s": "raise advertising and sales promotion spending",
+              "c": "warn"
+            }
+          ],
+          "note": "Each route aims to lift sales and delay decline"
+        }
+      },
+      "layout": "full"
+    },
+    "8": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Flat sales at maturity",
+              "s": "the brown bottle is the visible problem",
+              "tag": "problem",
+              "c": "bad"
+            },
+            {
+              "l": "Bright recyclable can",
+              "s": "adapt the packaging: far less cost than a new product",
+              "tag": "choose",
+              "c": "accent"
+            },
+            {
+              "l": "New use as a mixer",
+              "s": "promote it, supported by more advertising",
+              "tag": "add",
+              "c": "accent2"
+            },
+            {
+              "l": "Monitor sales",
+              "s": "rivals may copy the idea",
+              "tag": "check",
+              "c": "warn"
+            }
+          ],
+          "note": "It attacks the shelf problem and keeps the existing brand name"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

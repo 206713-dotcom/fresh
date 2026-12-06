@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "video_id": "VID_U3_0102",
+  "scenes": {
+    "1": {
+      "spec": {
+        "reveal": {
+          "items": [
+            { "l": "Incomes rise", "s": "buyers trade up to costlier watches", "c": "good" },
+            { "l": "Cost of living bites", "s": "buyers trade down or delay", "c": "warn" },
+            { "l": "Tastes move demand", "s": "a health trend lifts fitness features", "c": "accent" },
+            { "l": "Other prices, weather, seasons", "s": "all shift spending too", "c": "accent2" }
+          ],
+          "note": "Consumer spending patterns: what households buy, and how often"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "One buyer",
+            { "h": "Then", "c": "muted" },
+            { "h": "Now", "c": "accent" }
+          ],
+          "rows": [
+            {
+              "l": "What she wants",
+              "cells": [
+                "A basic step counter",
+                { "t": "Heart rate, sleep tracking, messages", "c": "accent", "hl": true }
+              ]
+            },
+            {
+              "l": "How she buys",
+              "cells": [
+                "Tries it on, pays in a shop",
+                "Compares prices online first"
+              ]
+            },
+            {
+              "l": "Ridgeline's range",
+              "cells": [
+                { "t": "The older model", "c": "warn" },
+                { "t": "Still the older model", "c": "bad", "hl": true }
+              ]
+            }
+          ],
+          "note": "Her spending has not stopped, it has moved somewhere else"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "timeline": {
+          "items": [
+            { "when": "Year 1", "l": "Step counters sell well", "s": "the simple model is enough", "c": "accent" },
+            { "when": "Year 3", "l": "Heart rate asked for", "s": "buyers expect the feature", "c": "accent2" },
+            { "when": "Year 4", "l": "Sleep tracking expected", "s": "no sleep tracking looks outdated", "c": "warn" },
+            { "when": "Year 5", "l": "Many new brands arrive", "s": "many sell only online", "c": "bad" }
+          ],
+          "note": "Every change moves customers' money from one product to another"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "flow": {
+          "vertical": true,
+          "steps": [
+            { "l": "Setting up online costs far less", "s": "no shop rent to pay", "tag": "entry cost", "c": "accent" },
+            { "l": "New brands enter quickly", "s": "more sellers chase similar buyers", "tag": "new rivals", "c": "accent" },
+            { "l": "Comparison sites show every price", "s": "loyal customers become switchers", "tag": "switching", "c": "accent2" },
+            { "l": "Price cuts follow, margins shrink", "s": "rivals fight for the same buyers", "tag": "price war", "c": "bad" }
+          ],
+          "note": "A growing market absorbs rivals; a slow-growing one turns them into threats"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "title": "Market share = business sales revenue ÷ total market sales revenue × 100",
+        "stat": {
+          "items": [
+            { "v": "£2.4m", "l": "Ridgeline sales revenue", "s": "the business's own sales", "c": "accent" },
+            { "v": "£20m", "l": "Total market sales revenue", "s": "every brand together", "c": "muted" },
+            { "v": "12%", "l": "Market share", "s": "Ridgeline's grip on the market", "c": "good" }
+          ],
+          "note": "£2.4m ÷ £20m = 0.12, and 0.12 × 100 = 12%"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "",
+            { "h": "Last year", "c": "muted" },
+            { "h": "This year", "c": "accent" }
+          ],
+          "rows": [
+            {
+              "l": "Sales revenue",
+              "cells": [
+                "£2.4m",
+                { "t": "£2.5m", "c": "good", "hl": true }
+              ]
+            },
+            {
+              "l": "Total market",
+              "cells": [
+                "£20m",
+                "£25m"
+              ]
+            },
+            {
+              "l": "Market share",
+              "cells": [
+                { "t": "12%", "c": "accent", "hl": true },
+                { "t": "10%", "c": "bad", "hl": true }
+              ]
+            }
+          ],
+          "note": "Sales up, market share down"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}
