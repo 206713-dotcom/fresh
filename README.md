@@ -172,6 +172,14 @@ From the repository root, start a local HTTP server with Python 3 and open [loca
 python -m http.server 8000
 ```
 
+To use **Show practice PDF** in Elements, start the practice PDF server instead. Install PyMuPDF with `python -m pip install PyMuPDF`, then pass the path to a local folder of Cambridge IGCSE Mathematics (0580) question papers. Keep that folder outside the website. The server recognizes Cambridge filenames such as `0580_m25_qp_42.pdf`.
+
+```sh
+python tools/maths-packs.py --papers-dir /path/to/question-papers --port 8002
+```
+
+Open [Past-paper frequency](http://127.0.0.1:8002/subjects/elements/#frequency), expand a concept, and choose **Show practice PDF**. The pack follows the selected tier, years, and paper filters and includes question excerpts from the topic index.
+
 To assemble the static site and run the Biology regression checks with a current Node.js version, use the following commands. The tests check routing, study data, points and build output.
 
 ```sh

@@ -179,11 +179,13 @@ export async function mountFrequency(panel) {
       <p>Rankings and topic practice use the papers marked Topic indexed below. Papers awaiting topic review are available in the archive.</p>
       <p>Each question part uses its printed mark value. For a part tagged with several concepts, we divide the marks evenly between them for the ranking. A concept’s share uses the full marks available in the selected papers. Questions on removed topics stay outside the rankings.</p>
       <p>Expand a concept to see its question parts. Each reference opens the source at the relevant page when available.</p>
+      ${canPreview ? '<p>Choose Show practice PDF under a concept to view its combined question excerpts.</p>' : ''}
       <p>May/June 2020 papers were published for practice. The exams were cancelled, so these papers are outside the rankings.</p>
       <ul></ul>
     </details>
     <div class="frequency-toolbar">
       <p class="frequency-status" role="status"></p>
+      ${local && !canPreview ? '<p class="frequency-meta">To open combined practice PDFs, start this preview with tools/maths-packs.py.</p>' : ''}
     </div>
     <div class="frequency-results"></div>`;
 
