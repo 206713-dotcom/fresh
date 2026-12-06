@@ -25,7 +25,7 @@
   min-height: calc(100vh + var(--sheet));
   min-height: calc(100svh + var(--sheet));
   margin: calc(-1 * (var(--header-h) + 1px + env(safe-area-inset-top))) 0 0;
-  padding: calc(var(--header-h) + 1px + env(safe-area-inset-top)) 0 calc(var(--sheet) + .5rem);
+  padding: calc(var(--header-h) + 1px + env(safe-area-inset-top)) 0 calc(var(--sheet) + clamp(1rem, 3vh, 2.25rem));
   overflow: clip;
   color: var(--on-dark);
   background:
@@ -41,13 +41,12 @@
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: 24px;
   align-items: center;
-  min-height: min(520px, calc(100svh - var(--header-h) - 160px));
 }
 .fresh-home .opening-copy {
   position: relative;
   z-index: 2;
   grid-column: 1 / 8;
-  padding-block: clamp(2rem, 5vw, 3.5rem) 0;
+  padding-block: clamp(1.5rem, 3.5vw, 2.75rem) .5rem;
 }
 .fresh-home .opening h1 {
   margin: 0;
@@ -78,11 +77,13 @@
 .fresh-home .browse-link:hover { color: var(--lime); }
 .fresh-home .browse-link span { color: var(--lime); font-size: 1.2rem; line-height: 1; }
 
-/* ---------- the rolling cube ---------- */
+/* ---------- the rolling cube ----------
+   The cube's track runs below all the text, right across the screen, so it never rolls over any words. */
 .fresh-home .roll-art {
-  --cube-size: clamp(72px, 10vw, 168px);
+  --cube-size: clamp(64px, 8.5vw, 140px);
   --lane-height: calc(1.42 * var(--cube-size) + 32px);
   position: relative;
+  margin: 0 clamp(0px, 3vw - 12px, 48px);
   z-index: 1;
   height: var(--lane-height);
   pointer-events: none;
@@ -119,7 +120,6 @@
   position: absolute;
   inset: auto 20px 16px;
   border-top: 1px solid #c3d3c64d;
-  clip-path: inset(0 0 0 var(--ground-mask, 0px));
 }
 .fresh-home .roll-cube {
   position: absolute;
@@ -152,19 +152,6 @@
   .fresh-home .roll-fallback { position: absolute; display: block; right: 20px; bottom: 16px; width: var(--cube-size); height: var(--cube-size); }
 }
 
-/* Wide screens: the lane sits beside the copy and stays under the header while the cube rolls */
-@media (min-width: 761px) {
-  .fresh-home .roll-art {
-    --overlap: 300px;
-    --ground-mask: min(30vw, 250px);
-    margin-top: calc(-1 * var(--overlap));
-    height: calc(var(--overlap) + var(--lane-height));
-  }
-  .fresh-home .roll-art.is-rolling .roll-lane {
-    position: sticky;
-    top: calc(var(--header-h) + 1px + env(safe-area-inset-top));
-  }
-}
 /* Big screens: a larger headline, search box and buttons */
 @media (min-width: 1200px) {
   .fresh-home .opening-copy { grid-column: 1 / 9; }
@@ -180,5 +167,6 @@
 @media (max-width: 760px) {
   .fresh-home .opening-inner { display: block; min-height: 0; }
   .fresh-home .opening-copy { padding-block: 1.5rem 1rem; }
+  .fresh-home .roll-art { --cube-size: clamp(48px, 14vw, 72px); }
   .fresh-home .opening h1 { font-size: clamp(2.7rem, 12vw, 3.6rem); }
 }
