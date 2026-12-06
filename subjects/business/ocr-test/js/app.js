@@ -13,6 +13,7 @@ import { createPaddleRecognizer, REC_MODEL_URL, REC_DICT_URL } from './paddle-re
 import { loadTransformers, createTrOcrReader } from './trocr.js';
 import { runSequential, sortReadingOrder } from './line-runner.js';
 import { mountCompare } from './compare.js';
+import { mountBenchmark } from './benchmark.js';
 import { fetchBytesCached, saveResult, loadResult, cacheStats } from './storage.js';
 
 const VENDOR_ORT = new URL('../assets/vendor/ort/', import.meta.url).href;
@@ -61,6 +62,14 @@ const compare = mountCompare(el.compareRoot, {
     }
   },
 });
+
+const resetBenchmark = mountBenchmark(document.getElementById('ocr-benchmark'), () => state.result);
+
+function resetComparison() {
+  state.result = null;
+  compare.reset();
+  resetBenchmark();
+}
 
 /* ---------- status helpers ---------- */
 
@@ -335,8 +344,7 @@ bindImageInput(el.file, {
     state.file = file;
     state.prepared = prepared;
     state.boxes = null;
-    state.result = null;
-    compare.reset();
+    resetComparison();
     el.run.disabled = true;
     el.clear.disabled = false;
 
@@ -361,7 +369,7 @@ bindImageInput(el.file, {
 el.run.addEventListener('click', () => {
   if (!state.prepared) return;
   state.boxes = null;
-  compare.reset();
+  resetComparison();
   runPipelines();
 });
 
@@ -369,14 +377,13 @@ el.clear.addEventListener('click', () => {
   if (state.abort) state.abort.abort();
   state.prepared = null;
   state.boxes = null;
-  state.result = null;
   el.canvas.hidden = true;
   el.badge.hidden = true;
   if (el.photoEmpty) el.photoEmpty.hidden = false;
   el.file.value = '';
   el.run.disabled = true;
   el.clear.disabled = true;
-  compare.reset();
+  resetComparison();
   setStatus('Cleared. Take another photo.', 'idle');
   setProgress(null);
   el.logImage.textContent = '-';

@@ -1,28 +1,14 @@
 const wireLiteraturePhotoImport = (() => {
-  const sdkUrl = "https://cdn.jsdelivr.net/npm/@paddleocr/paddleocr-js@0.4.2/+esm";
-  let reader;
-
-  async function readPhoto(file, onReading) {
-    reader ??= import(sdkUrl).then(({ PaddleOCR }) => PaddleOCR.create({
-      lang: "en",
-      ocrVersion: "PP-OCRv6",
-      ortOptions: {
-        backend: "wasm",
-        numThreads: 1,
-        wasmPaths: "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.26.0/dist/"
-      }
-    })).catch((error) => {
-      reader = undefined;
-      throw error;
-    });
-    const ocr = await reader;
-    onReading();
-    const [result] = await ocr.predict(file);
-    return result.items.map(({ text }) => text.trim()).filter(Boolean).join("\n");
-  }
+  const photoTools = new URL('../photo-ocr/', document.currentScript.src);
 
   function wirePhotoImport(panel, picker, editor, getDraftId) {
     const fileInput = panel.querySelector("input[type=file]");
+    const workspace = panel.querySelector("[data-photo-workspace]");
+    const editorHost = workspace.querySelector("[data-photo-editor]");
+    const review = workspace.querySelector("[data-photo-review]");
+    const scan = workspace.querySelector("[data-scan-photo]");
+    const cancel = workspace.querySelector("[data-cancel-photo]");
+    const retry = workspace.querySelector("[data-handwriting-retry]");
     const preview = panel.querySelector("[data-ocr-preview]");
     const transcript = preview.querySelector("textarea");
     const insert = preview.querySelector("[data-insert-photo]");
@@ -32,7 +18,10 @@ const wireLiteraturePhotoImport = (() => {
     const useSuggestion = suggestion.querySelector("[data-use-suggestion]");
     const status = panel.querySelector("[role=status]");
     let request = 0;
-    let busy = false;
+    let loading = false;
+    let controller;
+    let photo;
+    let photoUrl;
     let draftId;
     let correcting = false;
 
@@ -44,53 +33,106 @@ const wireLiteraturePhotoImport = (() => {
 
     function reset() {
       request++;
+      controller?.abort();
+      controller = undefined;
+      if (photoUrl) URL.revokeObjectURL(photoUrl);
+      photoUrl = photo = undefined;
+      loading = false;
+      workspace.hidden = true;
+      editorHost.replaceChildren();
+      review.replaceChildren();
+      scan.textContent = "Scan photo text";
+      scan.disabled = retry.disabled = transcript.readOnly = false;
+      retry.checked = false;
       fileInput.value = "";
       transcript.value = "";
       clearSuggestion();
       preview.hidden = true;
       insert.disabled = true;
-      picker.disabled = busy;
+      picker.disabled = false;
       status.textContent = "";
     }
 
     picker.addEventListener("click", () => fileInput.click());
+    cancel.addEventListener("click", () => {
+      reset();
+      picker.focus();
+    });
     fileInput.addEventListener("change", async () => {
       const file = fileInput.files[0];
-      if (!file || busy) return;
+      if (!file) return;
       reset();
-      if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 12 * 1024 * 1024) {
+      if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || !file.size || file.size > 12 * 1024 * 1024) {
         status.textContent = "Choose a JPG, PNG or WebP photo under 12 MB.";
         return;
       }
       const activeRequest = ++request;
       draftId = getDraftId();
-      const current = () => panel.isConnected && request === activeRequest && getDraftId() === draftId;
-      busy = true;
-      picker.disabled = true;
-      preview.hidden = true;
-      transcript.value = "";
-      clearSuggestion();
-      status.textContent = "Downloading the photo reader if needed. Your photo stays on this device.";
+      const url = URL.createObjectURL(file);
+      photoUrl = url;
+      loading = picker.disabled = true;
 
       try {
-        const text = await readPhoto(file, () => {
-          if (current()) status.textContent = "Reading your photo on this device…";
+        const { createPhotoEditor } = await import(new URL("photo-editor.mjs", photoTools));
+        const prepared = await createPhotoEditor(url, "Answer photo", () => {
+          request++;
+          review.replaceChildren();
+          preview.hidden = true;
+          clearSuggestion();
+          status.textContent = "Photo updated. Scan again to read the text.";
+        });
+        if (request !== activeRequest || !panel.isConnected || getDraftId() !== draftId) return;
+        photo = prepared;
+        editorHost.replaceChildren(photo.root);
+        workspace.hidden = false;
+        status.textContent = "Crop or rotate the photo if needed, then scan it.";
+        scan.focus();
+      } catch {
+        if (request === activeRequest) {
+          reset();
+          status.textContent = "This photo could not be opened. Try a clear JPEG or PNG.";
+        }
+      } finally {
+        if (request === activeRequest) loading = picker.disabled = false;
+      }
+    });
+
+    scan.addEventListener("click", async () => {
+      if (!photo || loading || controller || getDraftId() !== draftId) return;
+      const activeRequest = ++request;
+      controller = new AbortController();
+      const { signal } = controller;
+      const current = () => !signal.aborted && panel.isConnected && request === activeRequest && getDraftId() === draftId;
+      const report = message => { if (current()) status.textContent = message; };
+      scan.disabled = retry.disabled = picker.disabled = true;
+      transcript.readOnly = insert.disabled = true;
+      photo.setDisabled(true);
+      clearSuggestion();
+      correct.disabled = true;
+
+      try {
+        const { scanPhotos, transcriptOf, renderScanReview } = await import(new URL("scan.mjs", photoTools));
+        const { pages, retryFailed } = await scanPhotos([photo.render()], {
+          signal, report, retryHandwriting: retry.checked
         });
         if (!current()) return;
-        if (!text.trim()) {
-          status.textContent = "No text found. Try a brighter, sharper photo of one page.";
-          return;
-        }
-        transcript.value = text;
-        clearSuggestion();
-        insert.disabled = false;
+        transcript.value = transcriptOf(pages);
+        renderScanReview(review, pages);
         preview.hidden = false;
-        status.textContent = "Check the transcription before adding it to your response.";
+        scan.textContent = "Rescan photo text";
+        const message = transcript.value.trim() ? "Check and edit the transcription before adding it to your response." :
+          "No text was read. Try a brighter, sharper photo, or type the text below.";
+        report(message + (retryFailed ? " The handwriting reader was unavailable." : ""));
       } catch {
-        if (current()) status.textContent = "Could not read this photo. Check your connection for the model download or try a different image.";
+        report("Could not scan this photo. Try again or choose a clearer image.");
       } finally {
-        busy = false;
-        picker.disabled = false;
+        if (!signal.aborted) {
+          controller = undefined;
+          scan.disabled = retry.disabled = picker.disabled = transcript.readOnly = false;
+          photo.setDisabled(false);
+          insert.disabled = !transcript.value.trim();
+          clearSuggestion();
+        }
       }
     });
 
@@ -103,7 +145,7 @@ const wireLiteraturePhotoImport = (() => {
 
     correct.addEventListener("click", async () => {
       const source = transcript.value;
-      if (correcting || preview.hidden || !source.trim()) return;
+      if (controller || correcting || preview.hidden || !source.trim()) return;
       const activeRequest = ++request;
       const current = () => panel.isConnected && request === activeRequest && getDraftId() === draftId;
       const report = (message) => { if (current()) status.textContent = message; };
@@ -124,7 +166,7 @@ const wireLiteraturePhotoImport = (() => {
           ? error.message : "AI corrections could not be completed. You can still edit the transcription.");
       } finally {
         correcting = false;
-        correct.disabled = !transcript.value.trim();
+        correct.disabled = Boolean(controller) || !transcript.value.trim();
       }
     });
 

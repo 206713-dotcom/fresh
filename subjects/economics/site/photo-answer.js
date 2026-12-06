@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const ocrReader = new URL('ocr/browser-reader.mjs?v=1', document.currentScript.src);
+  const photoTools = new URL('../../../photo-ocr/', document.currentScript.src);
   const maxPages = 4;
   const maxLength = 8000;
   let active;
@@ -32,17 +32,21 @@
             <button type="button" class="chip" data-camera-close>Close camera</button>
           </div>
         </section>
-        <ol class="photo-answer-pages" aria-label="Pages in reading order"></ol>
         <p role="status" data-scan-status aria-live="polite"></p>
-        <section data-review hidden>
-          <p>Compare the transcript with your photos, including numbers, symbols and any missing lines.</p>
-          <ul data-scan-flags hidden></ul>
-          <label class="field">Transcript<textarea rows="8" maxlength="${maxLength}" data-transcript></textarea></label>
-        </section>
+        <div class="photo-ocr-review">
+          <ol class="photo-answer-pages" aria-label="Pages in reading order"></ol>
+          <section data-review hidden>
+            <label class="field">Check and edit the transcript<textarea rows="10" maxlength="${maxLength}" data-transcript></textarea></label>
+            <div data-scan-flags></div>
+          </section>
+        </div>
+        <label data-retry-option hidden><input type="checkbox" data-handwriting-retry>
+          Retry difficult handwriting with a second local reader (about 64 MB on first use)
+        </label>
         <p data-existing hidden>Confirming the transcript will replace the text currently in the answer box.</p>
         <div class="photo-answer-actions">
-          <button type="button" class="btn small" data-scan hidden>Scan and check</button>
-          <button type="button" class="btn small" data-confirm hidden>Confirm transcript</button>
+          <button type="button" class="btn small" data-scan hidden>Scan photo text</button>
+          <button type="button" class="btn small" data-confirm hidden>Use text in answer</button>
           <button type="button" class="chip" data-close>Cancel</button>
         </div>
       </div>`;
@@ -61,10 +65,12 @@
     const flags = get('[data-scan-flags]');
     const transcript = get('[data-transcript]');
     const list = get('.photo-answer-pages');
+    const retry = get('[data-handwriting-retry]');
+    const retryOption = get('[data-retry-option]');
     const pages = [];
     let controller;
     let busy = false;
-    let lines;
+    let loading = false;
     let cameraOpen = false;
     let cameraRequest = 0;
     let stream;
@@ -89,41 +95,38 @@
     get('[data-existing]').hidden = !answer.value.trim();
 
     function renderPages() {
-      list.replaceChildren(...pages.map(({ url }, index) => {
+      list.replaceChildren(...pages.map(({ editor, url }, index) => {
         const item = document.createElement('li');
-        const image = document.createElement('img');
-        image.src = url;
-        image.alt = 'Handwritten page ' + (index + 1);
+        editor.setDisabled(busy || loading);
         const remove = document.createElement('button');
         remove.type = 'button';
         remove.className = 'chip';
         remove.textContent = 'Remove page ' + (index + 1);
-        remove.disabled = busy;
+        remove.disabled = busy || loading;
         remove.onclick = () => {
-          URL.revokeObjectURL(pages.splice(index, 1)[0].url);
+          pages.splice(index, 1);
+          URL.revokeObjectURL(url);
           resetScan();
         };
-        item.append(image, remove);
+        item.append(editor.root, remove);
         return item;
       }));
-      scan.hidden = !pages.length || !confirm.hidden;
-      scan.disabled = busy || cameraOpen;
-      camera.disabled = upload.disabled = busy || cameraOpen || pages.length >= maxPages;
+      scan.hidden = retryOption.hidden = !pages.length;
+      scan.disabled = retry.disabled = busy || loading || cameraOpen;
+      camera.disabled = upload.disabled = busy || loading || cameraOpen || pages.length >= maxPages;
     }
 
-    function resetScan(message = '') {
-      lines = undefined;
+    function resetScan(message = '', pagesChanged = true) {
       status.textContent = message;
       review.hidden = confirm.hidden = true;
       transcript.value = '';
       flags.replaceChildren();
-      flags.hidden = true;
-      scan.textContent = 'Scan and check';
-      renderPages();
+      scan.textContent = 'Scan photo text';
+      if (pagesChanged) renderPages();
     }
 
-    function addPages(files) {
-      if (!files.length || busy || !dialog.open) return;
+    async function addPages(files) {
+      if (!files.length || busy || loading || !dialog.open) return;
       if (pages.length + files.length > maxPages) {
         status.textContent = 'Add up to four photos per answer.';
         return;
@@ -132,8 +135,39 @@
         status.textContent = 'Choose image files under 20 MB each.';
         return;
       }
-      pages.push(...files.map(file => ({url: URL.createObjectURL(file)})));
-      resetScan('Ready to scan. You can add more pages in reading order.');
+      loading = true;
+      renderPages();
+      const additions = [];
+      let message = 'Ready to scan. You can crop or rotate each page first.';
+      try {
+        const { createPhotoEditor } = await import(new URL('photo-editor.mjs', photoTools));
+        for (const file of files) {
+          const url = URL.createObjectURL(file);
+          try {
+            const editor = await createPhotoEditor(url, 'Answer photo', () =>
+              resetScan('Photo updated. Scan again to read the text.', false));
+            additions.push({ url, editor });
+          } catch (error) {
+            URL.revokeObjectURL(url);
+            throw error;
+          }
+        }
+        if (dialog.open) pages.push(...additions);
+      } catch {
+        message = 'A photo could not be opened. Try a clear JPEG or PNG.';
+      } finally {
+        for (const page of additions) {
+          if (!pages.includes(page)) URL.revokeObjectURL(page.url);
+        }
+        loading = false;
+        if (dialog.open) {
+          if (pages.some(page => additions.includes(page))) resetScan(message);
+          else {
+            status.textContent = message;
+            renderPages();
+          }
+        }
+      }
     }
 
     upload.onclick = () => uploadFiles.click();
@@ -144,7 +178,7 @@
     };
 
     camera.onclick = async () => {
-      if (cameraOpen || busy || pages.length >= maxPages) return;
+      if (cameraOpen || busy || loading || pages.length >= maxPages) return;
       cameraOpen = true;
       preview.hidden = false;
       const request = ++cameraRequest;
@@ -195,43 +229,46 @@
     };
 
     scan.onclick = async () => {
-      if (busy || cameraOpen || !pages.length) return;
+      if (busy || loading || cameraOpen || !pages.length) return;
       busy = true;
+      confirm.disabled = transcript.readOnly = true;
       controller = new AbortController();
       const { signal } = controller;
       const report = message => { if (!signal.aborted) status.textContent = message; };
       renderPages();
       try {
-        if (!lines) {
-          lines = await readPages(pages, report, signal);
-          transcript.value = lines.map(page => page.map(line => line.text).join('\n')).join('\n\n');
-          review.hidden = false;
-          transcript.readOnly = true;
-        }
-        if (signal.aborted) return;
-        if (transcript.value.length > maxLength) {
-          resetScan('This scan is too long. Photograph just this answer and try again.');
+        const { scanPhotos, transcriptOf, renderScanReview } = await import(new URL('scan.mjs', photoTools));
+        const { pages: scanned, retryFailed } = await scanPhotos(pages.map(({ editor }) => editor.render()), {
+          signal, report, retryHandwriting: retry.checked
+        });
+        const text = transcriptOf(scanned);
+        if (text.length > maxLength) {
+          report('This scan is too long. Crop to just this answer and scan again.');
           return;
         }
-        report('Checking for likely scan errors with the local AI…');
-        const issues = await window.EconPractice.checkPhotoTranscript(lines, report, signal);
-        if (signal.aborted) return;
-        showFlags(flags, lines, issues);
-        confirm.hidden = false;
-        report(issues.length || !flags.hidden ? 'Scan checked. Review the highlighted lines before confirming.' :
-          'Scan checked. Compare the transcript with the photos before confirming.');
-      } catch (error) {
-        if (signal.aborted) return;
-        if (lines) {
-          showFlags(flags, lines, []);
-          confirm.hidden = false;
-          report('Compare the transcript with your photos. Low-confidence lines are highlighted. The optional AI scan check was unavailable.');
-        } else {
-          report(error.message || 'The photos could not be read. Try again.');
+        transcript.value = text;
+        review.hidden = confirm.hidden = false;
+        renderScanReview(flags, scanned);
+        scan.textContent = 'Rescan photo text';
+        let message = text ? 'Check the text against your photos, then edit or use it in your answer.' :
+          'No text was read. Try a closer, sharper photo, or type the text below.';
+        if (retryFailed) message += ' The handwriting reader was unavailable.';
+        if (text && window.EconPractice?.state?.() === 'ready') {
+          try {
+            const checks = scanned.map(page => page.lines);
+            const issues = await window.EconPractice.checkPhotoTranscript(checks, report, signal);
+            if (signal.aborted) return;
+            renderScanReview(flags, scanned, issues);
+          } catch {
+            message += ' The optional AI scan check was unavailable.';
+          }
         }
+        report(message);
+      } catch {
+        report('The photos could not be scanned. Try again, or choose a sharper photo.');
       } finally {
         if (!signal.aborted) {
-          transcript.readOnly = confirm.hidden;
+          transcript.readOnly = confirm.disabled = false;
           busy = false;
           renderPages();
         }
@@ -254,6 +291,7 @@
       answer.value = value;
       replace?.();
       close();
+      answer.focus();
     };
     get('[data-close]').onclick = close;
     dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });
@@ -278,55 +316,6 @@
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.drawImage(image, 0, 0, canvas.width, canvas.height);
     return canvas;
-  }
-
-  async function readPages(pages, report, signal) {
-    report('Loading the on-device photo reader…');
-    const { createPhotoReader } = await import(ocrReader);
-    const ocr = await createPhotoReader(signal);
-    const output = [];
-    try {
-      for (const [index, { url }] of pages.entries()) {
-        signal.throwIfAborted();
-        report('Reading page ' + (index + 1) + ' of ' + pages.length + '…');
-        await new Promise(resolve => setTimeout(resolve, 0));
-        let result;
-        try {
-          const img = new Image();
-          img.src = url;
-          await img.decode();
-          const canvas = imageCanvas(img, img.naturalWidth, img.naturalHeight);
-          signal.throwIfAborted();
-          result = await ocr.read(canvas);
-        } catch {
-          throw new Error('Page ' + (index + 1) + ' could not be opened or scanned. Try a clear JPEG or PNG.');
-        }
-        const lines = result.filter(item => item.text?.trim())
-          .map(item => ({ text: item.text.trim(), score: item.confidence }));
-        if (!lines.length) throw new Error('No handwriting was found on page ' + (index + 1) + '. Try a closer, sharper photo.');
-        output.push(lines);
-      }
-      return output;
-    } finally {
-      await ocr.close();
-    }
-  }
-
-  function showFlags(list, pages, issues) {
-    list.replaceChildren();
-    let number = 0;
-    for (const [page, lines] of pages.entries()) {
-      for (const [index, line] of lines.entries()) {
-        const quotes = issues.filter(issue => issue.line === number).map(issue => '“' + issue.quote + '”');
-        number++;
-        if (line.score >= 0.84 && !quotes.length) continue;
-        const item = document.createElement('li');
-        item.textContent = 'Page ' + (page + 1) + ', line ' + (index + 1) + ' · ' +
-          (quotes.length ? 'Check ' + quotes.join(', ') : 'Low OCR confidence') + ' · ' + line.text;
-        list.append(item);
-      }
-    }
-    list.hidden = !list.childElementCount;
   }
 
   document.addEventListener('click', event => {
