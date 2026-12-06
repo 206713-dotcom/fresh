@@ -8,7 +8,7 @@ import {revisePage, mountRevise, dueCount} from './revise.js?v=3';
 import {SCENES, mountScene, unmountScene} from './scenes.js';
 import {SIMS, mountSim} from './sims.js?v=cs-4';
 import {diagramFor} from './diagrams.js?v=4';
-import {guidedPage, mountGuided} from './guided.js?v=3';
+import {guidedPage, mountGuided} from './guided.js?v=4';
 import {figuresAt, hasFigures} from './figures.js?v=2';
 import {testsPage, mountTests} from './tests.js?v=2';
 

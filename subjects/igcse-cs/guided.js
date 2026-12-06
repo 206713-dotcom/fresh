@@ -33,13 +33,14 @@ function watchAI() {
     const was = ai.phase;
     ai = s.saved || s.phase === 'ready' ? {phase: 'ready'} : {phase: s.phase, loaded: s.loaded, total: s.total, error: s.error};
     if (!box?.isConnected) return;
-    if (ai.phase === 'ready' && was !== 'ready') { warm(); draw(); }
+    if (ai.phase === 'ready' && was !== 'ready') draw();
     else if (ai.phase !== 'ready') paintLock();
   });
-  A.check().then(saved => { ai = saved ? {phase: 'ready'} : {phase: 'missing'}; if (saved) warm(); if (box?.isConnected) draw(); }, () => { ai = {phase: 'missing'}; if (box?.isConnected) draw(); });
+  A.check().then(saved => { ai = saved ? {phase: 'ready'} : {phase: 'missing'}; if (box?.isConnected) draw(); }, () => { ai = {phase: 'missing'}; if (box?.isConnected) draw(); });
 }
-// start the model while the student reads the first question, so the first written answer is not slow
-function warm() { const A = engine(); if (A && !A.ready()) A.load().catch(() => {}); }
+// start the model (about 400 MB) when the student starts a written answer, not when the page opens: loading it takes
+// seconds, much longer without a fast graphics chip, and the page and multiple choice do not need it
+function warm() { const A = engine(); if (A && !A.ready() && A.state().phase !== 'loading') A.load().catch(() => {}); }
 
 /* ---------------- the question pool ---------------- */
 function buildPool() {
@@ -151,6 +152,7 @@ export function mountGuided(root, TOPICS, hooks) {
   box.onclick = click;
   box.oninput = e => { if (e.target.matches('[data-gp-ans]') && cur) cur.draft = e.target.value; };
   box.onkeydown = key;
+  box.onfocusin = e => { if (ai.phase === 'ready' && e.target.matches('textarea')) warm(); };
   if (ai.phase === 'checking') watchAI();
   draw();
 }
