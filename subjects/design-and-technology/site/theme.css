@@ -112,3 +112,15 @@ html[data-dl-theme]:not([data-dl-theme=""]) .fresh-subject-bar.dt-bar, html[data
 @media (min-width: 960px) and (max-height: 780px) { .rail-nav { gap: 1px; padding-top: 8px; } .rail-nav a, .rail-search { padding: 7px 4px 6px; } }
 /* phones: two shop items side by side instead of one huge card each */
 @media (max-width: 640px) { .dl-shopgrid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; } }
+
+/* themes, stronger: the dark navy parts (paper bars, buttons, tables, the workshop cards, the check box) take the theme's own dark colour */
+html[data-dl-theme="sunset"] { --tdk: #7c2d12; --tdk2: #9a3412; }
+html[data-dl-theme="violet"] { --tdk: #3b0764; --tdk2: #5b21b6; }
+html[data-dl-theme="carbon"] { --tdk: #0b0f14; --tdk2: #1f2937; }
+html[data-dl-theme="gold"] { --tdk: #713f12; --tdk2: #854d0e; }
+html[data-dl-theme]:not([data-dl-theme=""]) :is(.check, .lab-card, .wq-marks, .wl-m, .clock, .chip[aria-pressed="true"]) { background-color: var(--tdk); border-color: var(--tdk); }
+html[data-dl-theme]:not([data-dl-theme=""]) .reg-paper { background-color: var(--tdk); background-image: linear-gradient(100deg, var(--tdk), var(--tdk2)); }
+html[data-dl-theme]:not([data-dl-theme=""]) .reg-paper small { color: color-mix(in srgb, #fff 70%, var(--blue-l)); }
+html[data-dl-theme]:not([data-dl-theme=""]) :is(.btn, .yr button[aria-checked="true"], .tbl thead th) { background: linear-gradient(180deg, var(--tdk2), var(--tdk)); border-color: var(--tdk); }
+html[data-dl-theme]:not([data-dl-theme=""]) .btn.ghost { background: var(--paper); color: var(--tdk); border-color: var(--tdk); }
+html[data-dl-theme]:not([data-dl-theme=""]) .rail-nav a.is-on { border-color: var(--line-2); color: var(--blue-d); }
