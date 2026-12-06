@@ -50,6 +50,9 @@
 }
 @keyframes fm-snore { 0% { translate: 0 0; opacity: 0; } 25% { opacity: 1; } 100% { translate: -10px -36px; opacity: 0; scale: 1.5; } }
 
+/* no mascot on phones */
+@media (max-width: 760px) { .fresh-home .fresh-mascot-layer { display: none; } }
+
 @media (prefers-reduced-motion: reduce) {
   .fresh-home .fresh-mascot *, .fresh-home .fresh-mascot::after { animation: none !important; }
 }

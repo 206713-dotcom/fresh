@@ -20,6 +20,7 @@
   // The cube's front bottom edge, from its top left corner, as fractions of its side (turned as in home-opening.css)
   const EDGE = [.34, 1.02];
   const header = document.querySelector('.site-header');
+  const phone = matchMedia('(max-width: 760px)');
   let el = null;
   let frame = '';
   let mode = '';
@@ -91,7 +92,9 @@
 
   function draw() {
     if (!el) return;
-    const off = !R.stage || R.stage.classList.contains('is-off');
+    // no mascot at all on phones (the owner's choice); the cube stays
+    const off = !R.stage || R.stage.classList.contains('is-off') || phone.matches;
+    if (off) stopFall();
     el.hidden = off;
     if (off) return;
     const size = R.size;
