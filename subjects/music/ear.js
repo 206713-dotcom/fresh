@@ -63,7 +63,7 @@ const DRILLS={
 let ear={drill:'intervals',level:'easy',q:null,answered:false,right:0,asked:0,streak:0};
 function earPage(){
  const best=readEar();
- return '<article class="inner sr-page sr-gym"><a href="#home" class="small">Score Room home</a><h1>Ear gym</h1><p class="lede">Paper 1 is a listening paper, so train your ears. Pick a drill, press play, then answer. Each sound is a recorded instrument.</p>'+
+ return '<article class="inner sr-page sr-gym"><h1>Ear gym</h1><p class="lede">Paper 1 is a listening paper, so train your ears. Pick a drill, press play, then answer. Each sound is a recorded instrument.</p>'+
  '<div class="sr-gym-grid"><nav class="sr-drills" aria-label="Drills">'+Object.entries(DRILLS).map(([k,d])=>'<button type="button" data-drill="'+k+'" aria-pressed="'+(k===ear.drill)+'"><strong>'+d.name+'</strong><span>'+d.sub+'</span>'+(best[k]?'<em>Best streak '+best[k]+'</em>':'')+'</button>').join('')+'</nav>'+
  '<section class="sr-stage" aria-live="polite"><div class="sr-stage-top"><h2 id="ear-prompt"></h2><div id="ear-level"></div></div><button type="button" class="sr-play" id="ear-play" aria-label="Play the example"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><p class="small muted" id="ear-hint">Press play. You can play it as many times as you like.</p>'+
  '<div class="sr-opts" id="ear-opts"></div><div id="ear-feedback"></div><div class="row sr-stage-foot"><span id="ear-score" class="small"></span><button type="button" class="secondary" id="ear-next">Next question</button></div></section></div>'+
@@ -113,7 +113,7 @@ const MINORS=['A','E','B','F♯','C♯','G♯','D♯','B♭','F','C','G','D'];
 const DEG=[['I',0,'maj'],['ii',2,'min'],['iii',4,'min'],['IV',5,'maj'],['V',7,'maj'],['vi',9,'min'],['vii°',11,'dim']];
 let desk={clef:'treble',key:0,quiz:null,qRight:0,qAsked:0};
 function deskPage(){
- return '<article class="inner sr-page sr-desk"><a href="#home" class="small">Score Room home</a><h1>Theory desk</h1><p class="lede">Play the keyboard and watch the note land on the staff. Then build chords in any key and find key signatures on the circle of fifths.</p>'+
+ return '<article class="inner sr-page sr-desk"><h1>Theory desk</h1><p class="lede">Play the keyboard and watch the note land on the staff. Then build chords in any key and find key signatures on the circle of fifths.</p>'+
  '<section class="panel sr-desk-staff"><div class="row"><h2>Keyboard and staff</h2><label class="small">Clef <select id="desk-clef"><option value="treble">Treble</option><option value="bass">Bass</option><option value="alto">Alto</option></select></label><button type="button" class="secondary" id="desk-quiz">Name that note</button></div>'+
  '<div id="desk-staff"></div><p id="desk-read" class="sr-read" aria-live="polite">'+KB_HINT+'</p><div id="desk-kb"></div></section>'+
  '<section class="panel"><div class="row"><h2>Chords in a key</h2><label class="small">Key <select id="desk-key">'+KEYS.map(([n],i)=>'<option value="'+i+'">'+n+' major</option>').join('')+'</select></label></div>'+

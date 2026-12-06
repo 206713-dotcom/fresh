@@ -180,7 +180,7 @@ const ERAS=[
 function timelinePage(){
  const min=600,max=2026,span=max-min;
  const band=ERAS.map(e=>'<button type="button" class="sr-era" data-era="'+e.id+'" style="--c:'+e.color+';flex:'+Math.max(9,(e.to-e.from)/span*100)+'"><strong>'+e.name+'</strong><span>'+e.from+'–'+(e.to===2026?'now':e.to)+'</span></button>').join('');
- return '<article class="inner sr-page"><a href="#home" class="small">Score Room home</a><h1>Periods of Western music</h1><p class="lede">Six periods in order, from plainchant to film scores. Pick one to see what it sounds like and who wrote it. Baroque, Classical and Romantic are Areas of study 1 to 3.</p>'+
+ return '<article class="inner sr-page"><h1>Periods of Western music</h1><p class="lede">Six periods in order, from plainchant to film scores. Pick one to see what it sounds like and who wrote it. Baroque, Classical and Romantic are Areas of study 1 to 3.</p>'+
  '<div class="sr-eras" role="group" aria-label="Periods">'+band+'</div><div id="era-detail" aria-live="polite"></div>'+
  '<section class="sr-compare"><h2>Spot the period in three questions</h2><ol><li><strong>Is there a harpsichord or organ filling in chords throughout?</strong> Probably Baroque.</li><li><strong>Are the phrases short, balanced and clearly answered, with a light, clear texture?</strong> Probably Classical.</li><li><strong>Is the orchestra big, the harmony chromatic and the tempo flexible?</strong> Probably Romantic.</li></ol><p class="small muted">Then check with one more clue each: instruments, texture and dynamics.</p></section></article>';
 }
@@ -214,7 +214,7 @@ const WORLD=[
   rec:['bandoneon'],demos:[['clave32','Son clave 3–2','Three strokes in the first bar, two in the second.'],['habanera','The habanera rhythm','Dotted quaver, semiquaver, quaver, quaver in 2/4.']]}
 ];
 function worldPage(){
- return '<article class="inner sr-page"><a href="#home" class="small">Score Room home</a><h1>World traditions</h1><p class="lede">The non-Western music in Areas 5 and 6: what to listen for, real recordings, and the scales and rhythm cycles to play yourself.</p>'+
+ return '<article class="inner sr-page"><h1>World traditions</h1><p class="lede">The non-Western music in Areas 5 and 6: what to listen for, real recordings, and the scales and rhythm cycles to play yourself.</p>'+
  '<nav class="sr-tabs" aria-label="Traditions">'+WORLD.map(w=>'<a data-jump href="#world-'+w.id+'" style="--c:'+w.color+'">'+w.name.split(' (')[0]+'</a>').join('')+'</nav>'+
  WORLD.map(w=>'<section class="sr-world" id="world-'+w.id+'" style="--c:'+w.color+'"><header><h2>'+w.name+'</h2><p>'+w.where+' · <a href="#'+w.area+'">Area '+AREAS[w.area].n+'</a></p></header><dl>'+w.facts.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>'+
   '<div class="sr-demos">'+w.demos.map(([k,t,d])=>'<div class="sr-demo"><button type="button" data-world="'+k+'">▶ '+t+'</button><p class="small muted">'+d+'</p></div>').join('')+'</div>'+
@@ -266,7 +266,7 @@ const GLOSS=[
 ];
 function glossaryPage(){
  const groups=[...new Set(GLOSS.map(g=>g[0]))];
- return '<article class="inner sr-page"><a href="#home" class="small">Score Room home</a><h1>Glossary</h1><p class="lede">'+GLOSS.length+' terms the exam expects you to use, grouped by element. Press ▶ to hear an example made for that term.</p>'+
+ return '<article class="inner sr-page"><h1>Glossary</h1><p class="lede">'+GLOSS.length+' terms the exam expects you to use, grouped by element. Press ▶ to hear an example made for that term.</p>'+
  '<div class="row"><input type="search" id="gloss-search" placeholder="Find a term, e.g. ostinato" aria-label="Find a term"><span class="small muted" id="gloss-count" aria-live="polite"></span></div>'+
  '<nav class="sr-tabs" aria-label="Elements">'+groups.map(g=>'<a href="#gl-'+g.replace(/\W+/g,'-')+'" data-jump>'+g+'</a>').join('')+'</nav>'+
  groups.map(g=>'<section class="sr-gloss" id="gl-'+g.replace(/\W+/g,'-')+'"><h2>'+g+'</h2><dl>'+GLOSS.filter(x=>x[0]===g).map(([,t,d,h])=>'<div data-term="'+(t+' '+d).toLowerCase()+'"><dt>'+t+(h?' <button type="button" class="sr-mini" data-hear="'+h+'" aria-label="Hear '+t+'">▶</button>':'')+'</dt><dd>'+d+'</dd></div>').join('')+'</dl></section>').join('')+'</article>';

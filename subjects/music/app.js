@@ -200,7 +200,7 @@ function quiz(l){
 function lessonPage(l){
  const index=lessons.indexOf(l);
  const area=AREAS[l.id];
- return '<div class="path"'+(area?' style="--c:'+area.color+'"':'')+'><aside class="sidenav" aria-label="Chapter list"><a href="#home">All chapters</a>'+lessons.map(item=>'<a href="#'+item.id+'" '+(l===item?'aria-current="page"':'')+'>'+item.title+'</a>').join('')+'</aside><article class="lesson"><a href="#home" class="small">All chapters</a><p class="eyebrow">'+(area?'Area of study '+area.n+' · '+area.years:l.group)+'</p><h1>'+l.title+'</h1><p class="lede">'+l.intro.replace(/^Area \d · /,'')+'</p>'+(area?'<p class="sr-focus"><span>Focus</span> '+area.focus+'</p>':'')+studyCards(l)+(area?areaExtras(l):'')+widget(l.widget)+'<p id="audio-status" class="muted small" aria-live="polite"></p><details><summary>Sources &amp; wider listening</summary>'+sourceLinks(l.refs)+'</details>'+quiz(l)+'<div class="row quiz-actions">'+(index>0?'<a class="button secondary" href="#'+lessons[index-1].id+'">Previous chapter</a>':'')+(lessons[index+1]?'<a class="button" href="#'+lessons[index+1].id+'">Next chapter</a>':'<a class="button" href="#exam">Exam preparation</a>')+'</div></article></div>';
+ return '<div class="path"'+(area?' style="--c:'+area.color+'"':'')+'><aside class="sidenav" aria-label="Chapter list"><a href="#learn">All chapters</a>'+lessons.map(item=>'<a href="#'+item.id+'" '+(l===item?'aria-current="page"':'')+'>'+item.title+'</a>').join('')+'</aside><article class="lesson"><p class="eyebrow">'+(area?'Area of study '+area.n+' · '+area.years:l.group)+'</p><h1>'+l.title+'</h1><p class="lede">'+l.intro.replace(/^Area \d · /,'')+'</p>'+(area?'<p class="sr-focus"><span>Focus</span> '+area.focus+'</p>':'')+studyCards(l)+(area?areaExtras(l):'')+widget(l.widget)+'<p id="audio-status" class="muted small" aria-live="polite"></p><details><summary>Sources &amp; wider listening</summary>'+sourceLinks(l.refs)+'</details>'+quiz(l)+'<div class="row quiz-actions">'+(index>0?'<a class="button secondary" href="#'+lessons[index-1].id+'">Previous chapter</a>':'')+(lessons[index+1]?'<a class="button" href="#'+lessons[index+1].id+'">Next chapter</a>':'<a class="button" href="#exam">Exam preparation</a>')+'</div></article></div>';
 }
 function lab(){
  return '<article class="inner"><p class="eyebrow">Play &amp; compare</p><h1>Listening lab</h1><p class="lede">Train one skill at a time with recorded piano and percussion sounds, then try it on a full performance.</p><div class="labgrid">'+['staff','scales','rhythm','cadences','dance'].map(widget).join('')+'<section class="panel"><h3>Real instruments &amp; performances</h3>'+sourceLinks(['orchestra','spring','handelAudio','mozartAudio','riverAudio','maqam'])+'</section></div><p id="audio-status" class="small muted" aria-live="polite"></p></article>';
@@ -215,35 +215,43 @@ function exam(){
  '<section class="panel"><h3>Practise with Cambridge materials</h3><p>Use the current specimen paper with its insert and audio. Mark it afterwards and record whether each lost mark came from an unfamiliar term, a missed listening cue or a vague description.</p>'+sourceLinks(['papers','specimen','cam','update'])+'</section></article>';
 }
 function render(){
- const id=location.hash.slice(1);
- if(id==='main'){main.focus();return;}
+ const full=location.hash.slice(1);
+ if(full==='main'){main.focus();return;}
+ // a dot opens one part of a page: #ear.intervals, #glossary.cadence
+ const [id,part]=full.split(/\.(.+)/);
  selections={};
  stopSound();
  stopExploration();
+ simCleanup();
  const l=lessons.find(item=>item.id===id);
  const studioRoutes={
-  explore:[explorationHome],review:[reviewPage,setupReview],eras:[periodPage,setupPeriods],mock:[mockPage,setupMock],instruments:[instrumentPage,setupInstruments],ensembles:[ensemblePage,setupEnsembles],
+  'explore':[explorationHome],review:[reviewPage,setupReview],eras:[periodPage,setupPeriods],mock:[mockPage,setupMock],instruments:[instrumentPage,setupInstruments],ensembles:[ensemblePage,setupEnsembles],
   challenges:[challengePage,setupChallenges],examcoach:[examCoachPage,setupExamCoach],repertoire:[repertoirePage,setupRepertoire],
-  ear:[earPage,setupEar],desk:[deskPage,setupDesk],timeline:[timelinePage,setupTimeline],world:[worldPage],glossary:[glossaryPage,setupGlossary]
+  ear:[earPage,setupEar],desk:[deskPage,setupDesk],timeline:[timelinePage,setupTimeline],world:[worldPage],glossary:[glossaryPage,setupGlossary],
+  notation:[notationPage,setupNotation],forms:[formsPage,setupForms],composing:[composingPage],performing:[performingPage],technique:[techniquePage],sims:[simsPage],
+  learn:[()=>sectionPage('learn')],areas:[()=>sectionPage('areas')],listen:[()=>sectionPage('listen')],create:[()=>sectionPage('create')]
  };
- const extraTitles={ear:'Ear gym',desk:'Theory desk',timeline:'Periods',world:'World traditions',glossary:'Glossary'};
+ if(SIMS[id])studioRoutes[id]=[SIMS[id].page,SIMS[id].setup];
+ if(id==='ear'&&part&&DRILLS[part])ear.drill=part;
  const studio=Object.hasOwn(studioRoutes,id)?studioRoutes[id]:null;
- document.title=(l?.title || extraTitles[id] || explorePages[id]?.[0] || ({lab:'Listening lab',practice:'Practice',compose:'Compose',exam:'Exam preparation',sources:'Sources'})[id] || 'IGCSE Music')+' · Score Room';
- main.innerHTML=studio?studio[0]():l?lessonPage(l):id==='lab'?lab():id==='practice'?practicePage():id==='compose'?composePage():id==='exam'?exam():id==='sources'?'<article class="inner"><h1>Sources</h1><p>Cambridge defines the exam scope. The other references support the theory lessons, instrument guides and listening examples.</p>'+sourceLinks(Object.keys(sources))+'</article>':home();
- const navId=extraTitles[id]?(['ear','desk'].includes(id)?id:'home'):['review','practice'].includes(id)?'practice':studio?'explore':id==='lab'?'ear':l||!id?'home':id;
- document.querySelectorAll('header nav a').forEach(a=>{if(a.hash==='#'+navId)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
- const navNow=document.querySelector('header nav [aria-current]');if(navNow)navNow.parentElement.scrollTo({left:navNow.offsetLeft-navNow.parentElement.offsetLeft-12});
- if(!l&&!studio&&!['lab','practice','compose','exam','sources'].includes(id))setupHub();
+ const sectionName=SECTIONS[id]?.name;
+ document.title=(l?.title || sectionName || pageName(id) || explorePages[id]?.[0] || ({lab:'Listening lab',exam:'Exam',sources:'Sources'})[id] || 'IGCSE Music')+' · Score Room';
+ const page=studio?studio[0]():l?lessonPage(l):id==='lab'?lab():id==='practice'?practicePage():id==='compose'?composePage():id==='exam'?sectionPage('exam')+exam():id==='sources'?'<article class="inner"><h1>Sources</h1><p>Cambridge defines the exam scope. The other references support the theory lessons, instrument guides and listening examples.</p>'+sourceLinks(Object.keys(sources))+'</article>':home();
+ const trail=crumbs(id);
+ main.innerHTML=trail?'<div class="trail">'+trail+'</div>'+page:page;
+ main.classList.toggle('is-home',!id||id==='home');
+ navUpdate(id);
+ if(!id||id==='home')setupHub();
  updateStaff();
  studio?.[1]?.();
  if(id==='practice')setupPractice();
  if(id==='compose')setupComposition();
- const search=document.querySelector('#search');
- if(search)search.addEventListener('input',()=>document.querySelector('#chapters').innerHTML=chapterList(search.value));
+ if(id==='glossary'&&part){const q=document.querySelector('#gloss-search');if(q){q.value=part;q.dispatchEvent(new Event('input'));}}
  const clefSelect=document.querySelector('#clef');
  if(clefSelect)clefSelect.addEventListener('change',()=>{staffClef=clefSelect.value;staffPosition=0;updateStaff();});
  if(id)main.focus({preventScroll:true});
- scrollTo(0,0);
+ const spot=part&&document.getElementById(({notation:'nt-',forms:'fm-'})[id]+part);
+ if(spot)spot.scrollIntoView();else scrollTo(0,0);
 }
 main.addEventListener('click',event=>{
  const button=event.target.closest('button');
@@ -291,4 +299,5 @@ main.addEventListener('click',event=>{
  }
 });
 window.addEventListener('hashchange',render);
+searchSetup();
 render();

@@ -6,13 +6,13 @@ const SR=(()=>{
  const anchors={piano:[36,48,60,72,84],harpsichord:[48,60,72],violin:[48,60,72],viola:[48,60,72],cello:[48,60,72],flute:[48,60,72],clarinet:[48,60,72],trumpet:[48,60,72],guitar:[48,60,72],sitar:[48,60,72]};
  const range={piano:[21,108],harpsichord:[41,89],violin:[55,100],viola:[48,88],cello:[36,76],flute:[60,96],clarinet:[50,91],trumpet:[54,84],guitar:[40,84],sitar:[48,84]};
  const names={piano:'Piano',harpsichord:'Harpsichord',violin:'Violin',viola:'Viola',cello:'Cello',flute:'Flute',clarinet:'Clarinet',trumpet:'Trumpet',guitar:'Guitar',sitar:'Sitar'};
- const buffers=new Map();
- let ctx=null,master=null,live=[],token=0,timers=[];
+ const buffers=new Map(),ready=new Map();
+ let an=null,ctx=null,master=null,live=[],token=0,timers=[];
  function context(){
   if(!ctx){
    const A=window.AudioContext||window.webkitAudioContext;
    if(!A)return null;
-   ctx=new A();
+   ctx=new A({latencyHint:'interactive'});
    master=ctx.createGain();master.gain.value=.9;
    const comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;
    master.connect(comp).connect(ctx.destination);
@@ -29,7 +29,8 @@ const SR=(()=>{
   if(!buffers.has(id)){
    const c=context();
    const p=fetch(MEDIA+'sample-'+id+'.mp3').then(r=>{if(!r.ok)throw Error('missing');return r.arrayBuffer();})
-    .then(b=>new Promise((ok,no)=>c.decodeAudioData(b,ok,no))).catch(e=>{buffers.delete(id);throw e;});
+    
+    .then(b=>new Promise((ok,no)=>c.decodeAudioData(b,ok,no))).then(buf=>{ready.set(id,buf);return buf;}).catch(e=>{buffers.delete(id);throw e;});
    buffers.set(id,p);
   }
   return buffers.get(id);
@@ -89,7 +90,28 @@ const SR=(()=>{
   timers.forEach(clearTimeout);timers=[];
   live.forEach(s=>{try{s.stop();}catch{}});live=[];
  }
- const note=(midi,inst='piano',dur=1.2,vol=.6)=>play([{t:0,midi,dur,inst,vol}],{keep:true});
+ // A single note sounds at once: decoded samples are kept, so nothing is awaited.
+ // A sample still loading plays the moment it arrives; one that fails plays as a soft synth tone.
+ function note(midi,inst='piano',dur=1.2,vol=.6){
+  const c=context();if(!c)return;
+  const id=sampleId(inst,midi),buf=ready.get(id);
+  if(buf){voice(c,buf,inst,midi,c.currentTime+.003,dur,vol);return;}
+  const asked=performance.now();
+  load(id).then(b=>{if(performance.now()-asked<400)voice(c,b,inst,midi,c.currentTime+.003,dur,vol);})
+   .catch(()=>voice(c,null,inst,midi,c.currentTime+.003,dur,vol*.6));
+ }
+ // Fetch and decode the samples an instrument needs before anyone presses a key.
+ function warm(inst='piano'){if(!context())return;(anchors[inst]||[]).forEach(m=>load(sampleId(inst,m)).catch(()=>{}));}
+ // Wake the audio on the first touch anywhere, so the first note is not late either.
+ ['pointerdown','keydown'].forEach(t=>addEventListener(t,()=>{if(ctx&&ctx.state==='suspended')ctx.resume().catch(()=>{});},{capture:true,passive:true}));
+ // For loops and sequencers: schedule one sound at an exact audio time (seconds, from now()).
+ function hit(midi,inst,when,dur=.4,vol=.55,cents=0){const c=context();if(!c)return;const id=sampleId(inst,midi);voice(c,ready.get(id)||null,inst,midi,Math.max(when,c.currentTime),dur,vol,cents);if(!ready.has(id))load(id).catch(()=>{});}
+ const now=()=>ctx?ctx.currentTime:0;
+ // The shared output, for sounds a page builds itself (drums, oscillators): they then share the limiter and the analyser.
+ const out=()=>(context(),master);
+ // Track sources a page starts itself, so stop() silences them too.
+ const track=src=>{live.push(src);src.addEventListener('ended',()=>{live=live.filter(s=>s!==src);});};
+ function analyser(){const c=context();if(!c)return null;if(!an){an=c.createAnalyser();an.fftSize=2048;master.connect(an);}return an;}
 
  // ---------- pitch names and the staff
  const SHARP=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
@@ -146,6 +168,7 @@ const SR=(()=>{
   const whites=[],blacks=[];
   for(let m=from;m<=to;m++)(SHARP[m%12].length>1?blacks:whites).push(m);
   const wW=100/whites.length;
+  warm(inst());
   let html='<div class="sr-kb" role="group" aria-label="Piano keyboard">';
   whites.forEach((m,i)=>{
    const sp=spell(m),comp=keysFor?.[m];
@@ -170,5 +193,5 @@ const SR=(()=>{
  const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
  const pick=a=>a[Math.floor(Math.random()*a.length)];
  const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- return {context,play,stop,note,spell,spellUp,staff,keyboard,computerKeys,shuffle,pick,esc,names,range,SHARP,FLAT,PCS,LET,MEDIA};
+ return {context,play,stop,note,warm,analyser,hit,now,out,track,spell,spellUp,staff,keyboard,computerKeys,shuffle,pick,esc,names,range,SHARP,FLAT,PCS,LET,MEDIA};
 })();
