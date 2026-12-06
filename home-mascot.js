@@ -71,7 +71,7 @@
     let worn = null;
     try { worn = shop && shop.read().equipped; } catch {}
     av = null;
-    R.headroom = 0;
+    let top = LEAF;
     if (worn && OWN.some((kind) => worn[kind] !== shop.start[kind])) {
       av = document.createElement('span');
       av.className = 'fm-av';
@@ -80,13 +80,14 @@
       av.removeAttribute('role');
       av.removeAttribute('aria-label');
       ownFace = worn.face;
-      // A hat taller than the leaf needs room above it: home-opening.js starts the cube that much lower
-      let top = LEAF;
       for (const piece of av.querySelectorAll('.fa-hg > .fa-box')) {
         top = Math.min(top, parseFloat(piece.style.getPropertyValue('--y')) - parseFloat(piece.style.getPropertyValue('--h')) / 2);
       }
-      R.headroom = (LEAF - top) * FA / 31;   // as a share of the cube's side (the avatar's box is 31 units)
     }
+    // How far the sitting mascot reaches above the cube's box, in cube sides, hat included. home-opening.js starts
+    // the cube low enough for all of it to sit below the header, so the menu never runs across its head.
+    // (The avatar's box is 31 units; its neck is 21.4 units down when it sits; 1.3 more for the top seen from above.)
+    R.rise = FEET * FA - .05 - (21.4 + top - 1.3) * FA / 31;
     if (el) mount();
   }
   function mount() {
