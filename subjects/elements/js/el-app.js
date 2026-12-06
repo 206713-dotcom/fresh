@@ -180,6 +180,7 @@
           <p class="ax-tag">Maths, from first principles.</p>
           <p class="hm-sub">Choose your course. Every lesson has a lecture, notes with worked examples, and practice that never runs out.</p>
           ${chosen ? todayHtml() : `<div class="choose"><p class="choose-t">Start by choosing your courses.</p><p class="choose-s">IGCSE, Add Maths, A Level, Further, or any mix. It is saved in this browser, and you can change it any time.</p><a class="pill" href="#courses">Choose my courses</a></div>`}
+          <div class="quick"><a class="pill glass" href="#frequency/am">Add Maths past-paper frequency</a></div>
           ${last ? `<a class="resume" href="#t/${last.id}"><span class="resume-b"><span class="resume-k">Continue where you left off</span><span class="resume-t">${esc(book(last.b).short)}, lesson ${EL.num(last.id)}: ${esc(last.title)}</span></span>${chev}</a>` : ''}
           <div class="courses${shown.length < 3 ? ' few' : ''}">${shown.map((b) => { const c = counts(b.id), n = nextIn(b.id); return `
             <a class="cc" href="#book/${b.id}">
@@ -262,7 +263,8 @@
           <a class="pill" href="#t/${n.id}">${c.begun ? 'Continue' : 'Start'}: Lesson ${EL.num(n.id)}</a>
           <div class="cp-prog"><span class="cp-bar" aria-hidden="true"><i style="width:${((c.qed / c.n) * 100).toFixed(1)}%"></i></span><span>${c.qed} of ${c.n} lessons mastered</span></div>
           ${EL.my.chosen() && !EL.my.has(b) ? '<button type="button" class="pill glass" id="cp-add">Add to my courses</button>' : ''}
-          ${b === 'ig' || b === 'am' ? `<a class="pill glass" href="#frequency${b === 'am' ? '/am' : ''}">Check how important a concept is</a>` : ''}
+          ${b === 'ig' ? '<a class="pill glass" href="#frequency">Check how important a concept is</a>' : ''}
+          ${b === 'am' ? '<a class="pill glass" href="#frequency/am">Past-paper frequency</a>' : ''}
         </div>
       </header>
       <div class="cb">
