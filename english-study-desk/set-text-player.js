@@ -1,4 +1,4 @@
-const setTextWorkerURL = new URL("set-text-narration.js?v=shots-1", document.currentScript.src);
+const setTextNarrationURL = new URL("narration/", document.currentScript.src);
 let stopSetTextPlayer = () => {};
 
 function setTextLabel(guide, entry) {
@@ -46,8 +46,8 @@ function setTextGuideView(id) {
       <label class="set-text-option"><input type="checkbox" data-show-captions checked> Captions</label>
       <label class="set-text-option">Narration
         <select data-voice>
-          <option value="device">Device voice (quick start)</option>
-          <option value="economics">Economics voice (buffer first)</option>
+          <option value="recorded">Narration</option>
+          <option value="device">Device voice</option>
         </select>
       </label>
       <label class="set-text-option"><input type="checkbox" data-mute> Play without audio</label>
@@ -103,7 +103,6 @@ function wireSetTextPlayer(id) {
   const drama = guide.unit === "Scene";
   const speech = window.speechSynthesis;
   const cached = new Map();
-  const queued = new Map();
   const chapters = guide.entries.map((entry) => setTextStoryboards[id][entry[0]].map((art, i) => {
     const text = art[3].split(/(?<=[.!?])\s+/);
     let duration = 0;
@@ -132,7 +131,7 @@ function wireSetTextPlayer(id) {
   }
 
   const estimated = chapters.map((shots) => timeline(shots));
-  let worker, context, source, preparation, frameId, deviceTimer;
+  let context, source, preparation, frameId, deviceTimer;
   let chapter = 0, position = 0, anchor = 0, ticket = 0, activeShot = -1, activeCue = -1;
   let playing = false, pending = false, closed = false, finished = false, resumeSeek = false;
   let track = estimated[chapter], lastPaint = -Infinity;
@@ -262,57 +261,34 @@ function wireSetTextPlayer(id) {
     else frameId = requestAnimationFrame(animate);
   }
 
-  function resetWorker(message) {
-    worker?.terminate();
-    worker = null;
-    for (const request of queued.values()) request.reject(new Error(message));
-    queued.clear();
+  function cancelPreparation() {
+    preparation?.controller.abort();
+    preparation = null;
   }
 
   function prepareChapter(index) {
     if (cached.has(index)) return Promise.resolve(cached.get(index));
     if (preparation?.index === index) return preparation.promise;
-    if (preparation) resetWorker("Changed chapter.");
-    if (!worker) {
-      worker = new Worker(setTextWorkerURL, { type: "module" });
-      worker.onerror = () => resetWorker("Narration worker could not start.");
-      worker.onmessage = ({ data }) => {
-        const request = queued.get(data.index);
-        if (!request) return;
-        if (data.progress) {
-          if (chapter === request.chapter && mode() === "economics" && pending) status.textContent = data.progress;
-          return;
-        }
-        queued.delete(data.index);
-        if (data.error) request.reject(new Error(data.error));
-        else request.resolve(data);
-      };
-    }
-
-    let completed = 0;
-    const jobs = chapters[index].map((shot) => new Promise((resolve, reject) => {
-      queued.set(shot.key, { chapter: index, resolve, reject });
-      worker.postMessage({ index: shot.key, text: shot.text });
-    }).then((part) => {
-      completed++;
-      if (pending && chapter === index && mode() === "economics") {
-        status.textContent = `Buffering Economics voice (${completed}/${chapters[index].length})…`;
+    cancelPreparation();
+    const controller = new AbortController();
+    const { signal } = controller;
+    const chapterNumber = guide.entries[index][0];
+    const load = async extension => {
+      const url = new URL(`${id}/${chapterNumber}.${extension}?v=1`, setTextNarrationURL);
+      const response = await fetch(url, { signal });
+      if (!response.ok) throw new Error("Narration could not load.");
+      return extension === "json" ? response.json() : response.arrayBuffer();
+    };
+    const deadline = setTimeout(() => controller.abort(), 30000);
+    const promise = Promise.all([load("json"), load("mp3")]).then(async ([tracks, bytes]) => {
+      const shots = chapters[index];
+      if (!Array.isArray(tracks) || tracks.length !== shots.length ||
+          tracks.some((part, i) => part.starts?.length !== shots[i].text.length || !(part.duration > 0))) {
+        throw new Error("Narration timing does not match the storyboard.");
       }
-      return part;
-    }));
-
-    const deadline = setTimeout(() => resetWorker("Narration timed out."), 120000);
-    const promise = Promise.all(jobs).then((parts) => {
-      const rate = parts[0].sampleRate;
-      const frames = parts.reduce((sum, part) => sum + part.audio.length, 0);
-      const buffer = context.createBuffer(1, frames, rate);
-      let offset = 0;
-      const tracks = parts.map((part) => {
-        buffer.copyToChannel(part.audio, 0, offset);
-        offset += part.audio.length;
-        return { starts: part.starts, duration: part.audio.length / rate };
-      });
-      const ready = timeline(chapters[index], tracks, buffer);
+      const buffer = await context.decodeAudioData(bytes);
+      if (signal.aborted) throw new Error("Narration request cancelled.");
+      const ready = timeline(shots, tracks, buffer);
       cached.set(index, ready);
       if (cached.size > 4) cached.delete(cached.keys().next().value);
       return ready;
@@ -320,14 +296,23 @@ function wireSetTextPlayer(id) {
       clearTimeout(deadline);
       if (preparation?.promise === promise) preparation = null;
     });
-    preparation = { index, promise };
+    preparation = { index, controller, promise };
     return promise;
+  }
+
+  function translatePosition(from, to, value) {
+    if (from === to) return value;
+    const index = latestIndex(from.cues, value, cue => cue.start);
+    const cue = from.cues[index];
+    const target = to.cues[index];
+    const fraction = Math.max(0, Math.min(1, (value - cue.start) / (cue.end - cue.start)));
+    return target.start + (target.end - target.start) * fraction;
   }
 
   function speechError(id) {
     if (id !== ticket) return;
     stop();
-    status.textContent = "Device narration is unavailable. Choose Economics voice or play without audio.";
+    status.textContent = "Device narration is unavailable. Choose Narration or play without audio.";
     updateButton();
   }
 
@@ -337,8 +322,9 @@ function wireSetTextPlayer(id) {
       return;
     }
     const voices = speech.getVoices();
-    const preferred = voices.find((item) => item.localService && item.lang === "en-US") ||
-      voices.find((item) => item.localService && /^en\b/i.test(item.lang));
+    const localEnglish = voices.filter(item => item.localService && /^en\b/i.test(item.lang));
+    const preferred = localEnglish.find(item => /enhanced|premium|natural/i.test(item.name)) ||
+      localEnglish.find(item => item.lang === "en-GB") || localEnglish[0];
     const first = latestIndex(track.cues, position, (item) => item.start);
     position = track.cues[first].start;
     status.textContent = "Starting device narration…";
@@ -346,7 +332,8 @@ function wireSetTextPlayer(id) {
     updateButton();
     utterances = track.cues.slice(first).map((cue, i) => {
       const utterance = new window.SpeechSynthesisUtterance(cue.text);
-      utterance.lang = preferred?.lang || "en-US";
+      utterance.lang = preferred?.lang || "en-GB";
+      utterance.rate = .94;
       if (preferred) utterance.voice = preferred;
       utterance.onstart = () => {
         if (id !== ticket) return;
@@ -388,18 +375,19 @@ function wireSetTextPlayer(id) {
       return;
     }
     try {
-      if (mode() === "economics") {
+      if (mode() === "recorded") {
         const Audio = window.AudioContext || window.webkitAudioContext;
         context ||= new Audio();
-        const fraction = position / track.duration;
+        const previousTrack = track;
         pending = true;
-        status.textContent = "Buffering Economics voice…";
+        status.textContent = "Loading narration…";
         updateButton();
         await context.resume();
         if (closed || id !== ticket) return;
-        track = await prepareChapter(chapter);
+        const loaded = await prepareChapter(chapter);
         if (closed || id !== ticket) return;
-        position = fraction * track.duration;
+        position = Math.min(loaded.buffer.duration - .001, translatePosition(previousTrack, loaded, position));
+        track = loaded;
         source = context.createBufferSource();
         source.buffer = track.buffer;
         renderPosition(position, true);
@@ -417,19 +405,16 @@ function wireSetTextPlayer(id) {
     } catch {
       if (closed || id !== ticket) return;
       stop();
-      status.textContent = "Economics narration is unavailable. Select Device voice for quick playback.";
+      status.textContent = "Narration could not load. Try again, use Device voice, or play without audio.";
       updateButton();
     }
   }
 
   function select(index, playAfter = false) {
     stop();
-    if (preparation && preparation.index !== index) {
-      preparation = null;
-      resetWorker("Changed chapter.");
-    }
+    if (preparation && preparation.index !== index) cancelPreparation();
     chapter = index;
-    track = mode() === "economics" && cached.has(index) ? cached.get(index) : estimated[index];
+    track = mode() === "recorded" && cached.has(index) ? cached.get(index) : estimated[index];
     position = 0;
     finished = false;
     status.textContent = "";
@@ -451,13 +436,10 @@ function wireSetTextPlayer(id) {
   function changeVoice() {
     const restart = playing || pending;
     stop();
-    const fraction = position / track.duration;
-    track = mode() === "economics" && cached.has(chapter) ? cached.get(chapter) : estimated[chapter];
-    if (mode() !== "economics" && preparation) {
-      preparation = null;
-      resetWorker("Changed narration mode.");
-    }
-    seek(fraction * track.duration, restart);
+    const previousTrack = track;
+    track = mode() === "recorded" && cached.has(chapter) ? cached.get(chapter) : estimated[chapter];
+    if (mode() !== "recorded") cancelPreparation();
+    seek(translatePosition(previousTrack, track, position), restart);
   }
 
   playButton.onclick = play;
@@ -484,12 +466,12 @@ function wireSetTextPlayer(id) {
     };
   });
 
-  if (!speech || !window.SpeechSynthesisUtterance) voice.value = "economics";
+  voice.querySelector('[value="device"]').disabled = !speech || !window.SpeechSynthesisUtterance;
   renderChapter();
   stopSetTextPlayer = () => {
     closed = true;
     stop();
-    resetWorker("Video closed.");
+    cancelPreparation();
     if (context) void context.close();
     stopSetTextPlayer = () => {};
   };
