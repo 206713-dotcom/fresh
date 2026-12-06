@@ -242,16 +242,23 @@
 
   // Draw the avatar into host. look: item ids by slot (missing slots: what the student wears).
   // options.motion: "spin" (turns slowly, drag to turn), "sway" (rocks gently) or "none" (still).
+  // options.backdrop: false draws the character alone, with no backdrop tile, frame or rounded
+  // box behind it (the boss arena needs the character on its own, over its own scene).
   function avatar(host, look, options = {}) {
     ensureStyles();
     const worn = lookOf(look);
     const colour = byId.get(worn.colour) || byId.get(START.colour);
     const motion = options.motion || "none";
+    const backdrop = options.backdrop !== false;
     // drawn again (trying something on): carry on turning from where it was
     if (motion === "spin" && host.querySelector(".fa-rig")) host.style.setProperty("--fa-delay", spinDelay(angle(host)));
     host.classList.add("fa");
     host.dataset.motion = motion;
-    for (const kind of ["face", "outfit", "hat", "extra", "pet", "frame"]) host.dataset[kind] = worn[kind];
+    host.dataset.bare = backdrop ? "0" : "1";
+    for (const kind of ["face", "outfit", "hat", "extra", "pet", "frame"]) {
+      // no backdrop: the frame slot is what paints the tile, so it must not be set at all
+      host.dataset[kind] = kind === "frame" && !backdrop ? "frame-none" : worn[kind];
+    }
     host.style.setProperty("--fa-c", colour.c);
     host.setAttribute("role", "img");
     host.setAttribute("aria-label", options.label || describe(worn));
@@ -259,8 +266,11 @@
       flat("fa-face", 0, -4.1, 4.53, '<i class="fa-eye"></i><i class="fa-eye fa-eye-r"></i><i class="fa-mouth"></i>') +
       (HATS[worn.hat] || HATS["hat-none"])() + (HEAD_EXTRAS[worn.extra] || (() => ""))();
     const pet = PETS[worn.pet] ? group("fa-pet", 8.8, 0, .6, PETS[worn.pet]()) : "";
+    // Legs hang from a hip group each (fa-leg-l / fa-leg-r) so a limb animation turns them on
+    // the hip joint instead of spinning the box about its own middle.
     host.innerHTML = '<span class="fa-stage"><b class="fa-shadow"></b><span class="fa-rig">' +
-      mirror(s => box("fa-leg", 2.4, 2.6, 2.8, s * 1.8, 6.7, 0) + box("fa-shoe", 2.8, 1.2, 3.6, s * 1.8, 8.4, .35)) +
+      mirror(s => group(s < 0 ? "fa-leg-l" : "fa-leg-r", s * 1.8, 5.4, 0,
+        box("fa-leg", 2.4, 2.6, 2.8, 0, 1.3, 0) + box("fa-shoe", 2.8, 1.2, 3.6, 0, 3, .35))) +
       box("fa-body", 7, 6, 5, 0, 2.5, 0) + flat("fa-of", 0, 2.5, 2.53) +
       mirror(s => group(s < 0 ? "fa-arm-l" : "fa-arm-r", s * 4.6, .1, 0,
         box("fa-arm", 2, 4.4, 2.6, 0, 2.1, 0) + box("fa-hand", 1.8, 1.4, 2.2, 0, 4.9, 0))) +

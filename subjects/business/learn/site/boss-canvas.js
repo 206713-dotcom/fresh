@@ -42,11 +42,17 @@
   var GROUND_Y = 230;
   var CANVAS_W = 760;
   var CANVAS_H = 270;
+  var BOSS_X = CANVAS_W - 110;    /* where the boss stands */
+  var BOSS_Y = GROUND_Y - 85;
+  var BOSS_LUNGE_MS = 620;        /* wind-up + lunge when the boss fires */
+  var BOSS_OUTRO_MS = 1200;       /* defeat / victory animation after the fight ends */
 
   /* Verified on disk: all three files exist in subjects/business/assets/.
-   * These URLs are correct relative to subjects/business/learn/index.html. */
+   * These URLs are correct relative to subjects/business/learn/index.html.
+   * The Kraken is the cut-out (transparent background, cropped to the character); the painted
+   * 1536x1024 original is never loaded, so the boss can never appear as a rectangle again. */
   var ART = {
-    kraken: '../assets/boss-kraken-CYEgYL7e.webp',
+    kraken: '../assets/boss-kraken-cut.webp',
     desk: '../assets/study-desk-CKSFKB68.webp',
     session: '../assets/study-session-CoD4ngfB.webp'
   };
@@ -405,10 +411,88 @@
     /* The player is the student's Fresh avatar from the main site, a real DOM box sitting
        over the canvas (fresh-shop.js draws it in CSS, not pixels), moved every frame.
        Two classes: fresh-avatar.css sets .fa{position:relative} and is injected later. */
-    '.bb-arena-wrap .bb-avatar{position:absolute;left:0;top:0;z-index:2;pointer-events:none;transform-origin:50% 50%;will-change:transform}',
+    '.bb-arena-wrap .bb-avatar{position:absolute;left:0;top:0;z-index:2;pointer-events:none;transform-origin:50% 50%;will-change:transform;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}',
     '.bb-arena-wrap .bb-avatar[hidden]{display:none}',
     /* the boss stands on the right, so the player squares up to it instead of facing the camera */
-    '.bb-arena-wrap .bb-avatar .fa-stage{transform:rotateX(-12deg) rotateY(65deg)}',
+    '.bb-arena-wrap .bb-avatar .fa-stage{transform:rotateX(-6deg) rotateY(46deg)}',
+    /* the character stands on the arena floor: the canvas draws its ground shadow, so the
+       avatar's own soft ellipse (which belongs to the shop tile) is switched off here */
+    '.bb-arena-wrap .bb-avatar .fa-shadow{display:none}',
+    /* ---- player limb animation (arms, legs, head, body, pet) ------------------------------
+       Each limb hangs from a 0x0 joint group (fa-arm-l/r at the shoulder, fa-leg-l/r at the
+       hip, fa-hg at the neck, fa-pet beside the feet), so a rotation turns it on the joint.
+       Poses are declared flat so they survive prefers-reduced-motion; the looping motion is
+       added again only when motion is welcome. */
+    '.bb-arena-wrap .bb-avatar[data-anim="run"] .fa-leg-l{rotate:x 22deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="run"] .fa-leg-r{rotate:x -22deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="run"] .fa-arm-l{rotate:x -28deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="run"] .fa-arm-r{rotate:x 28deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="jump"] .fa-leg-l{rotate:x 36deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="jump"] .fa-leg-r{rotate:x 24deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="jump"] .fa-arm-l{rotate:z 134deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="jump"] .fa-arm-r{rotate:z -134deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="shoot"] .fa-arm-r{rotate:z -104deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="shoot"] .fa-arm-l{rotate:x -16deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="hit"] .fa-arm-l{rotate:z 56deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="hit"] .fa-arm-r{rotate:z -56deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="hit"] .fa-hg{rotate:x -15deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="win"] .fa-arm-l{rotate:z 148deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="win"] .fa-arm-r{rotate:z -148deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="lose"] .fa-rig{rotate:z 12deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="lose"] .fa-hg{rotate:x 22deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="lose"] .fa-arm-l{rotate:z 7deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="lose"] .fa-arm-r{rotate:z -7deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="lose"] .fa-leg-l{rotate:x -8deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="lose"] .fa-leg-r{rotate:x 8deg}',
+    '@media (prefers-reduced-motion: no-preference){' +
+      '.bb-arena-wrap .bb-avatar .fa-eye{animation:bb-fa-blink 4.8s infinite}' +
+      '.bb-arena-wrap .bb-avatar .fa-eye-r{animation-delay:.12s}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="idle"] .fa-stage{animation:bb-fa-idle 3.2s ease-in-out infinite}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="idle"] .fa-body{animation:bb-fa-breathe 3.2s ease-in-out infinite}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="idle"] .fa-arm-l{animation:bb-fa-sway 3.4s ease-in-out infinite}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="idle"] .fa-arm-r{animation:bb-fa-sway 3.4s ease-in-out infinite reverse}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="idle"] .fa-hg{animation:bb-fa-nod 4.6s ease-in-out infinite}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="idle"] .fa-pet{animation:bb-fa-pet 2.6s ease-in-out infinite}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="run"] .fa-stage{animation:bb-fa-runbob .52s ease-in-out infinite}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="run"] .fa-leg-l{animation:bb-fa-leg .52s ease-in-out infinite}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="run"] .fa-leg-r{animation:bb-fa-leg .52s ease-in-out infinite reverse}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="run"] .fa-arm-l{animation:bb-fa-armswing .52s ease-in-out infinite reverse}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="run"] .fa-arm-r{animation:bb-fa-armswing .52s ease-in-out infinite}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="run"] .fa-pet{animation:bb-fa-pet .52s ease-in-out infinite}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="jump"] .fa-stage{animation:bb-fa-tuck .55s ease-out}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="shoot"] .fa-arm-r{animation:bb-fa-recoil .3s ease-out}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="shoot"] .fa-stage{animation:bb-fa-kick .3s ease-out}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="hit"] .fa-stage{animation:bb-fa-flinch .45s ease-out}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="hit"] .fa-rig{animation:bb-fa-reel .45s ease-out}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="win"] .fa-stage{animation:bb-fa-hop 1.1s ease-in-out infinite}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="win"] .fa-arm-l{animation:bb-fa-cheer-l .9s ease-in-out infinite}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="win"] .fa-arm-r{animation:bb-fa-cheer-r .9s ease-in-out infinite}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="win"] .fa-pet{animation:bb-fa-pet .7s ease-in-out infinite}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="lose"] .fa-stage{animation:bb-fa-slump 1s ease-out both}' +
+    '}',
+    '@keyframes bb-fa-idle{0%,100%{translate:0 0}50%{translate:0 calc(var(--u) * -.55)}}',
+    '@keyframes bb-fa-breathe{0%,100%{scale:1 1 1}50%{scale:1.02 1.04 1}}',
+    '@keyframes bb-fa-sway{0%,100%{rotate:x -7deg}50%{rotate:x 9deg}}',
+    '@keyframes bb-fa-nod{0%,100%{rotate:z -3deg}50%{rotate:z 3deg}}',
+    '@keyframes bb-fa-pet{0%,60%,100%{transform:translateY(0)}75%{transform:translateY(calc(var(--u) * -1.2))}}',
+    '@keyframes bb-fa-blink{0%,92%,100%{scale:1 1}95%{scale:1 .1}}',
+    '@keyframes bb-fa-runbob{0%,100%{translate:0 0}50%{translate:0 calc(var(--u) * -.75)}}',
+    '@keyframes bb-fa-leg{0%,100%{rotate:x 24deg}50%{rotate:x -24deg}}',
+    '@keyframes bb-fa-armswing{0%,100%{rotate:x -30deg}50%{rotate:x 30deg}}',
+    '@keyframes bb-fa-tuck{0%{translate:0 0}45%{translate:0 calc(var(--u) * -.9)}100%{translate:0 0}}',
+    '@keyframes bb-fa-recoil{0%{rotate:z -104deg}30%{rotate:z -130deg}100%{rotate:z -104deg}}',
+    '@keyframes bb-fa-kick{0%,100%{translate:0 0}40%{translate:calc(var(--u) * -.55) 0}}',
+    '@keyframes bb-fa-flinch{0%,100%{translate:0 0}25%{translate:calc(var(--u) * -1.3) calc(var(--u) * .3)}60%{translate:calc(var(--u) * .5) 0}}',
+    '@keyframes bb-fa-reel{0%,100%{rotate:z 0deg}30%{rotate:z -9deg}}',
+    '@keyframes bb-fa-hop{0%,100%{translate:0 0}50%{translate:0 calc(var(--u) * -1.7)}}',
+    '@keyframes bb-fa-cheer-l{0%,100%{rotate:z 148deg}50%{rotate:z 116deg}}',
+    '@keyframes bb-fa-cheer-r{0%,100%{rotate:z -148deg}50%{rotate:z -116deg}}',
+    '@keyframes bb-fa-slump{0%{translate:0 0}100%{translate:0 calc(var(--u) * 1.4)}}',
+    /* the info bar shows the student's own face instead of the old scholar emoji */
+    '.bb-face-slot{display:inline-flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px;overflow:hidden;border-radius:50%;background:rgba(19,44,39,.08)}',
+    '.bb-face-slot .fa{--fa-size:42px;transform:translateY(-8px)}',
+    '.bb-face-slot .fa-stage{transform:rotateX(-6deg) rotateY(0deg)!important}',
+    '.bb-arena-wrap.bb-paused .bb-avatar *{animation-play-state:paused!important}',
     '.bb-canvas:focus-visible{outline:2px solid #38bdf8;outline-offset:-3px}',
     '.bb-floats{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:20;overflow:hidden}',
     '.bb-float{position:absolute;font:800 14px var(--display,inherit);text-shadow:0 2px 4px #000}',
@@ -989,6 +1073,7 @@
     st.destroyed = true;
     if (st.game) jumpEnd(st);
     stopLoop(st);
+    stopOutro(st);
     clearQuestionTimer(st);
     clearFloats(st);
     closeFlagDialog(st, true);
@@ -1001,6 +1086,7 @@
   function showScreen(st, screen) {
     if (st.game) jumpEnd(st);
     stopLoop(st);
+    stopOutro(st);
     clearQuestionTimer(st);
     clearFloats(st);
     closeFlagDialog(st, true);
@@ -1120,7 +1206,6 @@
     out.push('</div><p class="bb-hint">' + esc(diff.description) + '</p>');
     out.push('<div class="bb-sel-match"><span>' + esc(boss.icon) + ' <strong>' + esc(boss.name) + '</strong></span><span>' + boss.maxHp + ' HP</span></div>');
     out.push('<div class="bb-lobby-actions">' +
-      '<button type="button" class="bb-btn" data-act="wardrobe">' + ico('palette', 15) + ' Wardrobe</button>' +
       (st.stage > 1 ? '<button type="button" class="bb-btn" data-act="boss" data-stage="1">' + ico('rotate', 15) + ' Select Stage 1</button>' : '') +
       '<button type="button" class="bb-btn" data-act="review">' + ico('clipboard-list', 15) + ' Review mistakes (' + reviewList().length + ')</button>' +
       '</div></section></div>');
@@ -1226,6 +1311,7 @@
       player: { x: 80, y: 190, vy: 0, isJumping: false, width: 38, height: 48, rotation: 0 },
       lastQuestion: now(), lastBossAttack: now(),
       invincibleUntil: 0, shake: 0, flash: 0,
+      startedAt: now(), hitUntil: 0, lungeUntil: 0, endedAt: 0,
       jetpackActive: false, jetpackEnd: 0, jetpackCooldownEnd: 0,
       holdStart: 0, holdTriggered: false, holdSource: '', pendingSalvo: 0,
       question: null, selected: -1, qTimer: 0, feedback: null, pendingAction: null,
@@ -1283,6 +1369,7 @@
       if (!st.avatarPainted) return;
       st.avatarPainted = false;
       paintAvatar(st);
+      paintFace(st);
     }
     function onShopStorage(e) { if (!e.key || e.key === 'fresh:shop:v1') repaintAvatar(); }
     window.addEventListener('fresh:shop-change', repaintAvatar);
@@ -1423,7 +1510,7 @@
         '<span>' + (isQuestion ? 'Question round' : 'Next question in ' + eta + 's') + '</span></div></div>');
 
     out.push('<div class="bb-player"><div class="bb-player-id">' +
-      '<span aria-hidden="true">' + esc(char.icon) + '</span><div><b>' + esc(char.name) + '</b>' +
+      '<span class="bb-face-slot" data-bb-face aria-hidden="true"></span><div><b>' + esc(char.name) + '</b>' +
       '<small>(' + esc(armour.name) + ' · takes ' + armour.damagePerHit + ' dmg) · HP: ' + g.playerHp + ' / ' + g.maxPlayerHp + '</small></div></div>' +
       '<div class="bb-player-meta"><div class="bb-player-hp" aria-label="Player health"><i style="width:' + hpPct + '%"></i></div>' +
       '<span>Ammo: ' + g.ammo + '/' + g.maxAmmo + '</span>' +
@@ -1433,6 +1520,12 @@
 
     var hudHtml = out.join('');
     if (hudHtml !== st._hudHtml) { bar.innerHTML = hudHtml; st._hudHtml = hudHtml; }
+    /* the info bar shows a small face crop of the student's own avatar, not the old emoji */
+    var faceSlot = bar.querySelector('[data-bb-face]');
+    if (faceSlot) {
+      faceSlot.appendChild(faceHost(st));
+      if (!st.facePainted) withShop(function () { paintFace(st); });
+    }
     var jetHost = st.content.querySelector('#eb-jetstat');
     if (jetHost) {
       var jetHtml = '';
@@ -1624,12 +1717,13 @@
         '<div class="bb-overlay-actions">' +
           '<button type="button" data-act="ascend" class="bb-btn main">Ascend to Stage ' + (g.stage + 1) + ' (Harder Boss) ' + ico('chevron-right', 15) + '</button>' +
           '<button type="button" data-act="retry" class="bb-btn">↺ Replay Stage ' + g.stage + '</button>' +
-          '<button type="button" data-act="wardrobe" class="bb-btn">Spend GIS Points in Wardrobe 🎨</button>' +
           '</div></div>';
     }
 
     qbox.innerHTML = qhtml;
     box.innerHTML = html;
+    /* the card is only on screen when it has something to say (pause, defeat, victory) */
+    box.hidden = !html;
     var wrap = st.content.querySelector('#eb-arena');
     if (wrap) { if (questionRound) wrap.setAttribute('hidden', 'hidden'); else wrap.removeAttribute('hidden'); }
     syncControls(st);
@@ -1757,6 +1851,7 @@
     if (g.ammo <= 0) { addFloat(st, 'NO AMMO! Press [R] to Refill 🎯', 150, 100, '#fbbf24'); return; }
     g.ammo--;
     var p = g.player;
+    st.shootUntil = now() + 300;   /* the avatar raises an arm at the boss */
     g.shots.push({ x: p.x + p.width, y: p.y + 18, vx: 14, color: '#38bdf8', id: Math.random() });
     sShoot(st);
     renderHud(st);
@@ -1854,6 +1949,156 @@
   /* Canvas loop and sprites                                              */
   /* ------------------------------------------------------------------ */
 
+  /* The arena backdrop is drawn by the battle loop and again by the short outro that plays
+     after the fight ends (the loop stops then, but the characters still have to finish their
+     victory and defeat animation). */
+  function drawArenaBackdrop(st, ctx, ts, reduce) {
+    var g = st.game;
+    if (!g) return;
+    ctx.fillStyle = g.sky; ctx.fillRect(0, 0, CANVAS_W, GROUND_Y);
+    ctx.fillStyle = g.floor; ctx.fillRect(0, GROUND_Y, CANVAS_W, CANVAS_H - GROUND_Y);
+    /* study-desk.webp: faint arena backdrop; parallax only when motion is allowed. */
+    if (hasImage(art.desk)) {
+      var dx = reduce ? 0 : (ts / 60) % 18;
+      ctx.save(); ctx.globalAlpha = 0.16;
+      ctx.drawImage(art.desk, -dx, 0, CANVAS_W + 18, GROUND_Y);
+      ctx.restore();
+    }
+    ctx.strokeStyle = 'rgba(244,117,129,0.22)'; ctx.lineWidth = 1;
+    var off = reduce ? 0 : (ts / 20) % 30;
+    for (var i = -30; i < CANVAS_W + 30; i += 30) {
+      ctx.beginPath(); ctx.moveTo(i - off, GROUND_Y); ctx.lineTo(i - off - 25, CANVAS_H); ctx.stroke();
+    }
+    ctx.strokeStyle = '#ef647c'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, GROUND_Y); ctx.lineTo(CANVAS_W, GROUND_Y); ctx.stroke();
+  }
+
+  /* The player: the student's own Fresh avatar, drawn as DOM over the canvas, plus its
+     ground shadow. The limb animation runs in CSS (see ensureStyle) from data-anim. */
+  function drawPlayer(st, ctx, g, ts, t, reduce, flying) {
+    var p = g.player;
+    ctx.save();
+    ctx.translate(p.x + p.width / 2, p.y + p.height / 2);
+    ctx.rotate(p.rotation);
+    /* Invincibility is shown as a steady dim sprite under reduced motion. */
+    if (t < g.invincibleUntil) ctx.globalAlpha = reduce ? 0.6 : (Math.sin(t / 40) > 0 ? 0.35 : 0.85);
+    var bob = p.isJumping || reduce ? 0 : Math.sin(ts / 80) * 2;
+    /* the player is the student's Fresh avatar; the drawn scholar is only the fallback
+       for the moment before fresh-shop.js has finished loading */
+    if (!placeAvatar(st, p, bob, true, t < g.invincibleUntil)) drawScholar(ctx, bob);
+    if (hasJetpack()) drawJetpack(ctx, bob, flying, reduce);
+    ctx.restore();
+    var altitude = Math.max(0, GROUND_Y - p.height - p.y);
+    var shadowScale = Math.max(0.28, 1 - altitude / 180);
+    ctx.save();
+    ctx.fillStyle = 'rgba(0,0,0,' + (0.35 * shadowScale).toFixed(2) + ')';
+    ctx.beginPath();
+    ctx.ellipse(p.x + p.width / 2, GROUND_Y + 4, 16 * shadowScale, 5 * shadowScale, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.restore();
+  }
+
+  /* Boss pose for this frame: entrance drop, idle breathing and sway, wind-up lunge when it
+     fires, a shake while it is being hit, and the defeat collapse. Pure maths on one sprite,
+     so it costs nothing and holds 60fps. */
+  function bossPose(g, t, reduce) {
+    var a = { x: 0, y: 0, rot: 0, scale: 1, alpha: 1, flash: false };
+    if (!g) return a;
+    if (!reduce) {
+      var age = t - (g.startedAt || t);
+      if (age < 650) {
+        var e = clamp(age / 650, 0, 1), ease = 1 - Math.pow(1 - e, 3);
+        a.scale = 0.55 + 0.45 * ease;
+        a.y = -22 * (1 - ease);
+        a.alpha = 0.15 + 0.85 * ease;
+      }
+      a.y += Math.sin(t / 640) * 3.4;
+      a.rot = Math.sin(t / 1450) * 0.05;
+      a.scale *= 1 + Math.sin(t / 900) * 0.014;
+      if (g.lungeUntil && g.lungeUntil > t) {
+        var k = clamp(1 - (g.lungeUntil - t) / BOSS_LUNGE_MS, 0, 1);
+        var punch = Math.sin(k * Math.PI);
+        a.x = -30 * punch; a.rot -= 0.1 * punch; a.scale *= 1 + 0.06 * punch;
+      }
+      if (g.flash > 0 || (g.hitUntil && g.hitUntil > t)) {
+        a.x += Math.sin(t / 22) * 5;
+        a.rot += Math.sin(t / 18) * 0.05;
+      }
+    }
+    a.flash = g.flash > 0;
+    if (g.state === 'victory') {
+      var dead = clamp((t - (g.endedAt || t)) / 900, 0, 1);
+      a.scale *= 1 - 0.88 * dead;
+      a.rot += reduce ? 0 : dead * Math.PI * 1.7;
+      a.alpha = 1 - dead;
+      a.y += dead * 12;
+    } else if (g.state === 'gameover') {
+      var loom = clamp((t - (g.endedAt || t)) / 900, 0, 1);
+      if (!reduce) a.scale *= 1 + 0.08 * loom;
+    }
+    return a;
+  }
+
+  /* The boss is a character on its own: the cut-out (or the drawn glyph for the bosses that
+     have no artwork) with a soft ground shadow under it. Never a rectangular picture. */
+  function drawBoss(st, ctx, g, ts, t, reduce) {
+    var a = bossPose(g, t, reduce);
+    var useArt = g.stage % BOSSES.length === 1 && hasImage(art.kraken);
+    var groundY = GROUND_Y + 2;
+    var sc = Math.max(0.35, a.scale);
+
+    ctx.save();
+    ctx.fillStyle = 'rgba(0,0,0,' + (0.34 * a.alpha * sc).toFixed(2) + ')';
+    ctx.beginPath();
+    ctx.ellipse(BOSS_X + a.x, groundY + 4, 62 * sc, 9 * sc, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    ctx.globalAlpha = a.alpha;
+    ctx.translate(BOSS_X + a.x, groundY + a.y);
+    ctx.rotate(a.rot);
+    ctx.scale(a.scale, a.scale);
+    if (a.flash) ctx.filter = 'brightness(2.4) saturate(.35)';
+    if (useArt) {
+      var nw = art.kraken.naturalWidth || 1, nh = art.kraken.naturalHeight || 1;
+      var bh = 146, bw = bh * nw / nh;
+      if (bw > 220) { bw = 220; bh = bw * nh / nw; }   /* never spill out of the arena */
+      ctx.drawImage(art.kraken, -bw / 2, -bh, bw, bh);
+    } else {
+      ctx.font = '92px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      ctx.fillText(g.boss.icon, 0, 0);
+    }
+    ctx.restore();
+    if (g.flash > 0) g.flash--;
+  }
+
+  /* After victory or defeat the fight loop stops, but the characters still finish their pose.
+     This short loop keeps drawing the scene for BOSS_OUTRO_MS, then hands over to the overlay. */
+  function startOutro(st) {
+    stopLoop(st);
+    var g = st.game, canvas = st.canvas, ctx = st.ctx;
+    if (!g || !canvas || !ctx || st.destroyed) return;
+    stopOutro(st);
+    var end = now() + BOSS_OUTRO_MS;
+    function step(ts) {
+      st.outro = 0;
+      var gg = st.game;
+      if (!gg || st.destroyed || st.screen !== 'battle') return;
+      var t = now();
+      ctx.save();
+      drawArenaBackdrop(st, ctx, ts, st.reduce);
+      drawPlayer(st, ctx, gg, ts, t, st.reduce, false);
+      drawBoss(st, ctx, gg, ts, t, st.reduce);
+      ctx.restore();
+      if (t < end) st.outro = requestAnimationFrame(step);
+    }
+    st.outro = requestAnimationFrame(step);
+  }
+  function stopOutro(st) {
+    if (st.outro) { cancelAnimationFrame(st.outro); st.outro = 0; }
+    if (st.outroTimer) { clearTimeout(st.outroTimer); st.outroTimer = 0; }
+  }
+
   function startLoop(st) {
     var g = st.game;
     if (!g || st.screen !== 'battle' || g.state !== 'playing' || st.raf || st.destroyed) return;
@@ -1883,22 +2128,7 @@
     } else g.shake = 0;
     if (g.ghostHp > g.bossHp) g.ghostHp = Math.max(g.bossHp, g.ghostHp - 1.8 * dt);
 
-    ctx.fillStyle = g.sky; ctx.fillRect(0, 0, CANVAS_W, GROUND_Y);
-    ctx.fillStyle = g.floor; ctx.fillRect(0, GROUND_Y, CANVAS_W, CANVAS_H - GROUND_Y);
-    /* study-desk.webp: faint arena backdrop; parallax only when motion is allowed. */
-    if (hasImage(art.desk)) {
-      var dx = reduce ? 0 : (ts / 60) % 18;
-      ctx.save(); ctx.globalAlpha = 0.16;
-      ctx.drawImage(art.desk, -dx, 0, CANVAS_W + 18, GROUND_Y);
-      ctx.restore();
-    }
-    ctx.strokeStyle = 'rgba(244,117,129,0.22)'; ctx.lineWidth = 1;
-    var off = reduce ? 0 : (ts / 20) % 30;
-    for (i = -30; i < CANVAS_W + 30; i += 30) {
-      ctx.beginPath(); ctx.moveTo(i - off, GROUND_Y); ctx.lineTo(i - off - 25, CANVAS_H); ctx.stroke();
-    }
-    ctx.strokeStyle = '#ef647c'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(0, GROUND_Y); ctx.lineTo(CANVAS_W, GROUND_Y); ctx.stroke();
+    drawArenaBackdrop(st, ctx, ts, reduce);
 
     var p = g.player;
     var flying = g.jetpackActive && t < g.jetpackEnd;
@@ -1922,42 +2152,20 @@
         p.y = GROUND_Y - p.height; p.vy = 0; p.isJumping = false; p.rotation = 0;
       } else p.rotation = p.vy * 0.03;
     }
+    /* the avatar runs whenever its feet actually move (walk cycle); the arena keeps p.x fixed
+       today, so this also feeds the run-in on entrance */
+    if (st.lastPX != null && Math.abs(p.x - st.lastPX) > 0.05) st.moveUntil = t + 160;
+    st.lastPX = p.x;
 
-    ctx.save();
-    ctx.translate(p.x + p.width / 2, p.y + p.height / 2);
-    ctx.rotate(p.rotation);
-    /* Invincibility is shown as a steady dim sprite under reduced motion. */
-    if (t < g.invincibleUntil) ctx.globalAlpha = reduce ? 0.6 : (Math.sin(t / 40) > 0 ? 0.35 : 0.85);
-    var bob = p.isJumping || reduce ? 0 : Math.sin(ts / 80) * 2;
-    /* the player is the student's Fresh avatar; the drawn scholar is only the fallback
-       for the moment before fresh-shop.js has finished loading */
-    if (!placeAvatar(st, p, bob, true, t < g.invincibleUntil)) drawScholar(ctx, bob);
-    if (hasJetpack()) drawJetpack(ctx, bob, flying, reduce);
-    ctx.restore();
-    var altitude = Math.max(0, GROUND_Y - p.height - p.y);
-    var shadowScale = Math.max(0.28, 1 - altitude / 180);
-    ctx.save();
-    ctx.fillStyle = 'rgba(0,0,0,' + (0.35 * shadowScale).toFixed(2) + ')';
-    ctx.beginPath();
-    ctx.ellipse(p.x + p.width / 2, GROUND_Y + 4, 16 * shadowScale, 5 * shadowScale, 0, 0, Math.PI * 2);
-    ctx.fill(); ctx.restore();
+    drawPlayer(st, ctx, g, ts, t, reduce, flying);
 
-    var bossX = CANVAS_W - 95;
-    var bossY = GROUND_Y - 85 + (reduce ? 0 : Math.sin(ts / 250) * 8);
-    ctx.save();
-    /* Hit flash is disabled under prefers-reduced-motion. */
-    if (g.flash > 0 && !reduce) { ctx.shadowColor = '#ffffff'; ctx.shadowBlur = 25; }
-    if (g.flash > 0) g.flash--;
-    if (g.stage % BOSSES.length === 1 && hasImage(art.kraken)) {
-      ctx.drawImage(art.kraken, bossX - 68, bossY - 34, 136, 136);
-    } else {
-      ctx.font = '68px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(g.boss.icon, bossX, bossY + 30);
-    }
-    ctx.restore();
+    drawBoss(st, ctx, g, ts, t, reduce);
+
+    var bossX = BOSS_X, bossY = BOSS_Y;
 
     if (t - g.lastBossAttack >= g.cadence()) {
       g.lastBossAttack = t;
+      g.lungeUntil = t + BOSS_LUNGE_MS;
       sBossAttack(st);
       spawnAttack(st);
       if (g.diff === 'nightmare' && Math.random() < 0.2) g.pendingSalvo = t + 1400;
@@ -1980,6 +2188,7 @@
             pHurt.y < bHit.y + bHit.h && pHurt.y + pHurt.h > bHit.y) {
           g.attacks.splice(i, 1);
           g.invincibleUntil = t + 850;
+          st.hitUntil = t + 520;   /* the avatar flinches */
           sHit(st);
           var armour = getArmour(), dmg = armour.damagePerHit;
           if (g.playerHp - dmg > 0) {
@@ -2022,7 +2231,7 @@
         sBossHurt(st);
         var hitDamage = Math.round(18 * studyBonus().damage);
         g.bossHp = Math.max(0, g.bossHp - hitDamage);
-        g.flash = reduce ? 0 : 3; g.score += 35;
+        g.flash = reduce ? 0 : 3; g.hitUntil = t + 280; g.score += 35;
         addFloat(st, '-' + hitDamage + ' Hit!', bossX - 20, bossY - 20, '#38bdf8');
         if (g.bossHp <= 0) { finishStage(st); ctx.restore(); return; }
         continue;
@@ -2098,8 +2307,8 @@
   /* fresh-shop.js turns any host element into the avatar the student wears, and injects
      fresh-avatar.css itself. It sits at the repo root, above the subject folders, and is
      fetched the first time a battle arena opens — never on a plain page load. */
-  var SHOP_SRC = '../../../fresh-shop.js?v=2';
-  var AVATAR_UNITS = 66;   /* avatar box height in canvas units (the player box is 48) */
+  var SHOP_SRC = '../../../fresh-shop.js?v=3';
+  var AVATAR_UNITS = 99;   /* avatar box height in canvas units (the player box is 48) */
   var shopState = 0, shopWaiters = [];
 
   function withShop(fn) {
@@ -2133,13 +2342,49 @@
     return host;
   }
 
+  /* a small face crop of the student's own avatar for the info bar (replaces the old emoji) */
+  function faceHost(st) {
+    if (st.faceHost) return st.faceHost;
+    var host = document.createElement('div');
+    host.className = 'bb-face';
+    host.setAttribute('aria-hidden', 'true');
+    st.faceHost = host;
+    paintFace(st);
+    return host;
+  }
+  function paintFace(st) {
+    var host = st.faceHost;
+    if (!host || !window.FreshShop || !window.FreshShop.avatar) return false;
+    try { window.FreshShop.avatar(host, null, { motion: 'none', backdrop: false }); } catch (e) { return false; }
+    st.facePainted = true;
+    return true;
+  }
+
   /* paint once: the worn look only changes in the main shop, never mid battle */
   function paintAvatar(st) {
     var host = avatarHost(st);
     if (!host || !window.FreshShop || !window.FreshShop.avatar) return false;
-    try { window.FreshShop.avatar(host, null, { motion: 'none' }); } catch (e) { return false; }
+    /* backdrop:false — the character alone. No tile, frame, rounded box or shop backdrop behind
+       it: the arena behind the avatar is the battle scene, never a card. Outfit, hat, extras and
+       pet are all still worn and drawn. */
+    try { window.FreshShop.avatar(host, null, { motion: 'none', backdrop: false }); } catch (e) { return false; }
     st.avatarPainted = true;
+    if (!st.avatarBorn) st.avatarBorn = now();
     return true;
+  }
+
+  /* Which pose the avatar is in. The limb keyframes live in the injected stylesheet below. */
+  function avatarPose(st, p) {
+    var g = st.game, t = now();
+    if (!g) return 'idle';
+    if (g.state === 'victory') return 'win';
+    if (g.state === 'gameover') return 'lose';
+    if (t < (st.shootUntil || 0)) return 'shoot';
+    if (t < (st.hitUntil || 0)) return 'hit';
+    if (p.isJumping) return 'jump';
+    if (t < (st.moveUntil || 0)) return 'run';
+    if (st.avatarBorn && t - st.avatarBorn < 620) return 'run';   /* runs in from the left */
+    return 'idle';
   }
 
   /* Keep it on the player's feet. One transform per frame, written only when it changes. */
@@ -2154,13 +2399,18 @@
     if (host.hidden) host.hidden = false;
     var k = (st.canvas && st.canvas.clientWidth ? st.canvas.clientWidth : CANVAS_W) / CANVAS_W;
     var size = AVATAR_UNITS * k;
-    var t = 'translate3d(' + ((p.x + p.width / 2) * k - size / 2).toFixed(1) + 'px,' +
+    /* entrance: the avatar runs in from the left edge over 620ms (visual only, p.x never moves) */
+    var run = st.avatarBorn ? clamp((now() - st.avatarBorn) / 620, 0, 1) : 1;
+    var slide = run < 1 ? -1 * (1 - run) * (1 - run) * 150 : 0;
+    var t = 'translate3d(' + (((p.x + p.width / 2) * k - size / 2) + slide * k).toFixed(1) + 'px,' +
       ((p.y + p.height) * k - size + bob * k).toFixed(1) + 'px,0) rotate(' + (p.rotation || 0).toFixed(3) + 'rad)';
     if (t !== st.avatarT) { st.avatarT = t; host.style.transform = t; }
     var s = size.toFixed(1) + 'px';
     if (s !== st.avatarS) { st.avatarS = s; host.style.setProperty('--fa-size', s); }
     var o = dim ? '0.45' : '1';
     if (o !== st.avatarO) { st.avatarO = o; host.style.opacity = o; }
+    var pose = avatarPose(st, p);
+    if (pose !== st.avatarAnim) { st.avatarAnim = pose; host.dataset.anim = pose; }
     return true;
   }
 
@@ -2449,7 +2699,7 @@
       } else {
         g.reviveUsed = true; g.reviveCorrect = 0;
         text = 'REVIVE FAILED — the trial needs ' + REVIVE_REQUIRED + ' correct in a row. ' + q.explanation;
-        action = function () { g.question = null; g.feedback = null; g.state = 'gameover'; renderOverlay(st); };
+        action = function () { g.question = null; g.feedback = null; endGame(st); };
       }
       g.feedback = { isCorrect: correct, text: text };
       g.pendingAction = action;
@@ -2474,13 +2724,14 @@
       if (award) earn(award, 'Boss Battle answer', claim);
       syncCoins(st);
       g.score += Math.round(300 * mult);
-      g.shake = 10; g.flash = 8;
+      g.shake = 10; g.flash = 8; g.hitUntil = now() + 320;
       text = 'You dealt ' + damage + ' damage. ' + (award ? '+' + award + ' GIS Points. ' : '') +
         (added ? 'You earned an extra life. ' : '') + q.explanation;
       action = function () { if (g.bossHp <= 0) finishStage(st); else returnToFight(st); };
       sCrit(st);
     } else {
       g.streak = 0;
+      st.hitUntil = now() + 520;
       var raw = 40, mitigated = Math.max(5, raw - (30 - getArmour().damagePerHit));
       g.playerHp = Math.max(0, g.playerHp - mitigated);
       text = (idx === -1 ? 'Time ran out.' : 'Incorrect.') +
@@ -2492,7 +2743,7 @@
           g.lives--; g.playerHp = g.maxPlayerHp; g.invincibleUntil = now() + 1200;
           returnToFight(st);
           addFloat(st, 'Extra life used', 150, 100, '#10b981');
-        } else { g.question = null; g.feedback = null; g.state = 'gameover'; renderOverlay(st); }
+        } else { g.question = null; g.feedback = null; endGame(st); }
       };
       sHit(st);
     }
@@ -2547,21 +2798,47 @@
     syncCoins(st);
     g.score += Math.round((600 + g.stage * 180) * mult);
     g.state = 'victory'; g.question = null; g.feedback = null;
+    g.endedAt = now();
     clearQuestionTimer(st); stopLoop(st);
-    renderOverlay(st); renderHud(st); celebrate(st);
+    renderHud(st); startOutro(st);
+    /* let the boss collapse and the avatar celebrate before the result card covers the arena */
+    outroThen(st, function () { renderOverlay(st); celebrate(st); });
   }
   function endGame(st) {
     var g = st.game;
-    if (!g) return;
+    if (!g || g.state === 'gameover') return;
     jumpEnd(st);
     g.state = 'gameover'; g.question = null; g.feedback = null;
-    clearQuestionTimer(st); stopLoop(st); renderOverlay(st);
+    g.endedAt = now();
+    clearQuestionTimer(st); stopLoop(st);
+    /* the defeat animation plays in the arena: clear any question round and show it again */
+    if (st.content) {
+      var qbox = st.content.querySelector('#eb-question');
+      if (qbox) qbox.innerHTML = '';
+      var wrap = st.content.querySelector('#eb-arena');
+      if (wrap) wrap.removeAttribute('hidden');
+    }
+    startOutro(st);
+    outroThen(st, function () { renderOverlay(st); });
+  }
+  /* the result card waits for the defeat / victory animation to play out */
+  function outroThen(st, fn) {
+    if (st.outroTimer) clearTimeout(st.outroTimer);
+    st.outroTimer = setTimeout(function () {
+      st.outroTimer = 0;
+      if (st.destroyed || st.screen !== 'battle') return;
+      fn();
+    }, 820);
   }
   function pauseBattle(st) {
     var g = st.game;
     if (!g || g.state !== 'playing') return;
     g.pausedAt = now(); jumpEnd(st); g.state = 'paused';
-    stopLoop(st); clearQuestionTimer(st); renderOverlay(st);
+    stopLoop(st); clearQuestionTimer(st);
+    /* freeze the avatar's limb animation with the arena */
+    var wrap = st.content && st.content.querySelector('#eb-arena');
+    if (wrap) wrap.classList.add('bb-paused');
+    renderOverlay(st);
   }
   function resumeBattle(st) {
     var g = st.game;
@@ -2570,14 +2847,14 @@
     g.lastQuestion += paused; g.lastBossAttack += paused; g.invincibleUntil += paused;
     if (g.jetpackActive) g.jetpackEnd += paused;
     if (g.jetpackCooldownEnd > g.pausedAt) g.jetpackCooldownEnd += paused;
+    var wrap = st.content && st.content.querySelector('#eb-arena');
+    if (wrap) wrap.classList.remove('bb-paused');
     g.state = 'playing'; renderOverlay(st); startLoop(st);
   }
-
   /* ------------------------------------------------------------------ */
   /* Action dispatcher                                                    */
   /* ------------------------------------------------------------------ */
 
-  function openWardrobe() { go('#tool/open=avatar'); }
   function handleAction(st, act, node, e) {
     var g = st.game, id = node.getAttribute('data-id');
     switch (act) {
@@ -2586,7 +2863,6 @@
       case 'shop': showScreen(st, 'shop'); return;
       case 'review': showScreen(st, 'review'); return;
       case 'mcq': go('#quiz'); return;
-      case 'wardrobe': openWardrobe(); return;
       case 'retrybank':
         st.bankError = '';
         if (st.content) st.content.innerHTML = '<p class="def-wait">Retrying the question bank…</p>';
