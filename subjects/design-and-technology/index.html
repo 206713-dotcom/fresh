@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#e9f3fd">
 <title>Blueprint · Fresh Design &amp; Technology</title>
 <link rel="stylesheet" href="site/app.css?v=5">
-<link rel="stylesheet" href="site/labs.css?v=5">
+<link rel="stylesheet" href="site/labs.css?v=6">
 <script>
 /* The entrance film plays when you open Design & Technology from Fresh (#enter), or on the first visit of a session with no address. */
 (function () { var h = location.hash.slice(1), seen = false, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -23,10 +23,31 @@
   var e = typeof u.equipped === 'string' ? JSON.parse(u.equipped || '{}') : (u.equipped || {}), id = e.theme; if (!id) return;
   var it = (d.shop || []).filter(function (x) { return x.id === id; })[0], v = it ? it.value : String(id).replace(/^th_/, '');
   if (/^[a-z0-9-]+$/.test(v)) document.documentElement.setAttribute('data-dl-theme', v); } catch (e) {} })();
+/* free holiday looks: on by themselves during each holiday, on top of whatever colour theme the student wears
+   (Gold + Christmas = Golden Christmas). Dates: Malaysian calendar; Hari Raya and Deepavali are the official estimates. */
+window.DTHol = (function () {
+  var L = [
+    { id: 'christmas', name: 'Christmas', greet: 'Merry Christmas', when: '1 to 26 December', r: function (y) { return [[y, 12, 1, y, 12, 26]]; } },
+    { id: 'newyear', name: 'New Year', greet: 'Happy New Year', when: '30 December to 3 January', r: function (y) { return [[y, 12, 30, y + 1, 1, 3], [y - 1, 12, 30, y, 1, 3]]; } },
+    { id: 'cny', name: 'Chinese New Year', greet: 'Gong Xi Fa Cai', when: 'a week before to the 15th day', d: { 2027: [2, 6], 2028: [1, 26], 2029: [2, 13], 2030: [2, 3] }, b: 5, a: 15 },
+    { id: 'raya', name: 'Hari Raya', greet: 'Selamat Hari Raya', when: 'a few days before to two weeks after', d: { 2027: [3, 10], 2028: [2, 27], 2029: [2, 15], 2030: [2, 5] }, b: 3, a: 14 },
+    { id: 'deepavali', name: 'Deepavali', greet: 'Happy Deepavali', when: 'the week around Deepavali', d: { 2026: [11, 8], 2027: [10, 28], 2028: [10, 17], 2029: [11, 5], 2030: [10, 26] }, b: 4, a: 3 },
+    { id: 'halloween', name: 'Halloween', greet: 'Happy Halloween', when: '24 to 31 October', r: function (y) { return [[y, 10, 24, y, 10, 31]]; } }
+  ];
+  var DAY = 864e5, at = function (y, m, d) { return new Date(y, m - 1, d).getTime(); };
+  function spans(h, y) { if (h.r) return h.r(y); var x = h.d[y]; if (!x) return []; var c = at(y, x[0], x[1]); return [[c - h.b * DAY, c + h.a * DAY]]; }
+  function live(h, t) { var y = new Date(t).getFullYear(); return [y - 1, y, y + 1].some(function (yy) { return spans(h, yy).some(function (s) { var a = s.length > 2 ? at(s[0], s[1], s[2]) : s[0], b = s.length > 2 ? at(s[3], s[4], s[5]) + DAY - 1 : s[1] + DAY - 1; return t >= a && t <= b; }); }); }
+  function next(h, t) { var y = new Date(t).getFullYear(), best = null; [y, y + 1].forEach(function (yy) { spans(h, yy).forEach(function (s) { var a = s.length > 2 ? at(s[0], s[1], s[2]) : s[0]; if (a > t && (best === null || a < best)) best = a; }); }); return best; }
+  function pref() { try { return localStorage.getItem('dt.holiday') || 'auto'; } catch (e) { return 'auto'; } }
+  function current(t) { t = t || Date.now(); var p = pref(); if (p === 'off') return null; for (var i = 0; i < L.length; i++) if (live(L[i], t)) return L[i]; return null; }
+  function apply() { var h = current(), r = document.documentElement; if (h) r.setAttribute('data-dl-holiday', h.id); else r.removeAttribute('data-dl-holiday'); return h; }
+  apply();
+  return { list: L, current: current, live: live, next: next, pref: pref, setPref: function (v) { try { localStorage.setItem('dt.holiday', v); } catch (e) { } return apply(); }, apply: apply };
+})();
 </script>
 <link rel="stylesheet" href="../science-loading.css?v=1">
 <link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
-<link rel="stylesheet" href="site/theme.css?v=3">
+<link rel="stylesheet" href="site/theme.css?v=4">
 </head>
 <body>
 <div id="intro" aria-hidden="true"><canvas id="introCanvas"></canvas><p id="introCap"><b></b><span></span></p><button type="button" id="introSkip" tabindex="-1">Skip</button></div>
@@ -82,6 +103,6 @@
 <script defer src="../fresh-cards.js?v=3"></script>
 <script defer src="config.js"></script>
 <script defer src="site/intro.js?v=1"></script>
-<script type="module" src="site/app.js?v=9"></script>
+<script type="module" src="site/app.js?v=10"></script>
 </body>
 </html>
