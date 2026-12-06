@@ -321,6 +321,7 @@ function vMe(name, arg) {
   const wpct = wq.length ? Math.round(wq.reduce((a, q) => { const x = W[q.id][W[q.id].length - 1]; return a + x.score / Math.max(1, x.max); }, 0) / wq.length * 100) : 0;
   const n = window.FreshCards ? window.FreshCards.summary(KEYS.cards, cardsNow().map(c => c.id)) : { mastered: 0, learning: 0, due: 0 };
   view.innerHTML = `<div class="page">${head('Me', 'Your record', `Everything here is saved on this device only. Exam year: <b>${esc(EDITIONS[ed()].label)}</b>.`)}
+    <nav class="me-quick" aria-label="Points and rewards"><a href="#me/shop"><b>Shop</b><span>Avatars, frames, titles</span></a><a href="#me/shop/theme" class="mq-themes"><b>Themes</b><span><i data-t="sunset"></i><i data-t="violet"></i><i data-t="carbon"></i><i data-t="gold"></i> colour the whole site</span></a><a href="#me/leaderboard"><b>Leaderboard</b><span>You, friends and your class</span></a></nav>
     <div class="rec-grid">
       <a class="rec" href="#learn"><span class="kicker">Lesson sheets</span><b>${L.filter(l => R[l.id]).length} / ${L.length}</b><span>done</span></a>
       <a class="rec" href="#practise/mcq"><span class="kicker">Quick questions</span><b>${right} / ${tried.length}</b><span>right last time · ${qs.length} in the bank</span></a>
@@ -393,7 +394,7 @@ function route(keepScroll) {
     else if (a === 'revise') { nav = 'revise'; vRevise(view, b || '', c); }
     else if (a === 'films') { nav = 'films'; vFilms(b); }
     else if (a === 'lab' || a === 'workshop') { nav = 'lab'; vLab(b, c); }
-    else if (a === 'me') { nav = 'me'; vMe(b, c); }
+    else if (a === 'me') { nav = b === 'shop' ? 'shop' : b === 'leaderboard' ? 'ranks' : 'me'; vMe(b, c); }
     else if (a === 'search') { vSearch(h.slice(7)); }
     else if (a === 'lesson' && D.byId[b]) { nav = 'learn'; vLesson(D.byId[b]); }
     else if (D.byId[h]) { nav = 'learn'; if (inEd(D.byId[h])) vLesson(D.byId[h]); else notThisYear(D.byId[h]); }
