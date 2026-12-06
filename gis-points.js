@@ -343,7 +343,7 @@
   if (window.top === window && !document.getElementById("freshly-boot")) {
     const helper = document.createElement("script");
     helper.id = "freshly-boot";
-    helper.src = new URL("freshly/freshly.js?v=11", home).href;
+    helper.src = new URL("freshly/freshly.js?v=12", home).href;
     (document.head || document.documentElement).append(helper);
   }
 

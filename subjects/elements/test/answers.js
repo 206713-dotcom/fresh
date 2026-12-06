@@ -1,0 +1,56 @@
+/* Elements: the answer checker against every question. Run from the repo root:  node subjects/elements/test/answers.js [seeds]
+   For each generated practice question, each past-paper style template and each written bank question:
+   1. the model answer, typed as a student would (rounded as asked, the written answer's TeX as typed), must be accepted;
+   2. where the question asks to factorise, expand or simplify, a copy of the question's own expression must be refused.
+   Run it after changing el-core.js, el-q.js, el-practice.js, js/xq or js/bank. Exit code 1 if anything fails. */
+global.window = global; global.document = { createElement: () => ({}), head: { appendChild() {} } };
+global.location = { href: '' }; global.addEventListener = () => {}; global.localStorage = { getItem: () => null, setItem: () => {} };
+const fs = require('fs'), vm = require('vm'), path = require('path'), D = path.join(__dirname, '..') + '/';
+global.katex = require(D + 'katex/katex.min.js');
+for (const f of ['js/el-core.js', 'js/el-curriculum.js', 'js/el-practice.js', 'js/el-q.js']) vm.runInThisContext(fs.readFileSync(D + f, 'utf8'), { filename: f });
+for (const f of fs.readdirSync(D + 'js/xq')) vm.runInThisContext(fs.readFileSync(D + 'js/xq/' + f, 'utf8'), { filename: f });
+for (const f of fs.readdirSync(D + 'js/bank').filter((f) => f !== 'index.js')) vm.runInThisContext(fs.readFileSync(D + 'js/bank/' + f, 'utf8'), { filename: f });
+const N = +process.argv[2] || 12;
+const typedNum = (p) => p.n.map((w) => {
+  if (p.dp != null) { const r = EL.round(w, p.dp); return Math.abs(r - w) < 1e-9 * Math.max(1, Math.abs(w)) ? String(+w.toFixed(10)) : r.toFixed(p.dp); }
+  if (p.sf) { const s = w.toPrecision(p.sf); return /e/.test(s) ? s.replace(/e\+?/, ' x 10^') : s; }   // 4.60 x 10^24, zeros kept
+  return String(+w.toPrecision(12));
+}).join(', ');
+const VERB = /\b(factori[sz]e|expand|multiply out|simplify)\b/i;
+const fails = {}, seen = { model: 0, copy: 0 };
+const fail = (k, id, msg) => { (fails[k] = fails[k] || []).push(id + ': ' + msg); };
+function test(id, p, qtext) {
+  const part = Object.assign({}, p, { q: qtext });
+  if (p.n && p.n.length && p.n.every(Number.isFinite)) {
+    seen.model++; const v = typedNum(p);
+    if (!EL.checkPart(part, v)) fail('model answer refused', id, `${v}  (dp ${p.dp}, sf ${p.sf}, tol ${p.tol}) ${qtext.slice(0, 70)}`);
+  }
+  if (p.e) {
+    const typed = p.a ? EL.texToTyped(p.a).replace(/^[a-z](\([a-z]\))?=/i, '') : '';
+    const ok = typed && EL.parse(typed) && EL.sameExpr(typed, p.e, p.vars || ['x']);
+    seen.model++;
+    if (ok && !EL.checkPart(part, typed)) fail('model answer refused', id, `${typed}  [${EL.formIssue(part, typed)}]  ${qtext.slice(0, 70)}`);
+    const m = VERB.exec(qtext);
+    if (m) {
+      const after = qtext.slice(m.index), x = /\$([^$]+)\$/.exec(after);
+      if (x) {
+        const copy = EL.texToTyped(x[1].replace(/\\displaystyle/g, '')).replace(/=.*$/, '');
+        if (EL.parse(copy) && EL.sameExpr(copy, p.e, p.vars || ['x'])) { seen.copy++; if (EL.checkPart(part, copy)) fail('copy of the question accepted', id, `${copy}  ${qtext.slice(0, 70)}`); }
+      }
+    }
+  }
+}
+for (const id of Object.keys(EL.gens)) for (let s = 1; s <= N * 4; s++) {
+  let q; try { q = EL.gens[id](EL.rng(s * 104729 + 17)); } catch (e) { fail('generator error', id, String(e)); break; }
+  if (q) test(id + ':gen.' + s, { n: q.nums, e: q.expr, vars: q.vars, tol: q.tol, sf: q.sf, dp: q.dp, ord: q.ordered, pm: q.pm, diffConst: q.diffConst, a: q.a }, q.q);
+}
+for (const id of Object.keys(EL.byId)) for (const t of EL.xq.T[id] || []) for (let s = 1; s <= N; s++) {
+  const qid = `${id}:x${t.k}.${s * 7919}`, x = EL.bank.q[qid]; if (!x) continue;
+  (x.p || [x]).forEach((p, j) => test(qid + '#' + j, p, [x.p && x.p.length > 1 ? '' : x.q, p.q].filter(Boolean).join(' ')));
+}
+for (const [qid, x] of Object.entries(EL.bank.q)) if (!/:x/.test(qid)) (x.p || [x]).forEach((p, j) => test(qid + '#' + j, p, [x.p && x.p.length > 1 ? '' : x.q, p.q].filter(Boolean).join(' ')));
+console.log(`model answers tried ${seen.model}, question copies tried ${seen.copy}`);
+let bad = 0;
+for (const [k, list] of Object.entries(fails)) { bad += list.length; console.log(`\n${k}: ${list.length}`); list.slice(0, 12).forEach((l) => console.log('  ' + l)); }
+console.log(bad ? `\n${bad} problems` : '\nall good');
+process.exit(bad ? 1 : 0);

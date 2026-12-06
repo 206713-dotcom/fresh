@@ -116,7 +116,7 @@
       <p class="pcq-q">${pr(p.q)}</p>${figFor(id, key, p)}
       <textarea rows="${kind === 'written' ? 3 : 1}" placeholder="${ph}" aria-label="Your answer to problem ${num}" spellcheck="${kind === 'written'}">${esc((rec && rec.t) || '')}</textarea>
       <div class="conf" role="group" aria-label="How sure are you before checking?"><span>How sure?</span><button type="button" data-conf="1" aria-pressed="false">Guessing</button><button type="button" data-conf="2" aria-pressed="false">Fairly sure</button><button type="button" data-conf="3" aria-pressed="false">Certain</button></div>
-      <div class="pcq-act"><button type="button" class="btn primary" data-check>Check answer</button>${(p.s && p.s.length > 1) || (p.k && p.k.length) ? '<button type="button" class="btn ghost" data-hint>Hint</button>' : ''}<button type="button" class="btn ghost" data-sol aria-expanded="false">Model answer</button><span class="pcq-kbd">Ctrl + Enter to check</span></div>
+      <div class="pcq-act"><button type="button" class="btn primary" data-check>Check answer</button>${(p.s && p.s.length > 1) || (p.k && p.k.length) ? '<button type="button" class="btn ghost" data-hint>Hint</button>' : ''}<button type="button" class="btn ghost" data-sol aria-expanded="false">Model answer</button>${window.FreshReport ? '<button type="button" class="linkbtn pcq-rep" data-rep>Report a mistake</button>' : ''}<span class="pcq-kbd">Ctrl + Enter to check</span></div>
       <ol class="pcq-hints" hidden></ol>
       <div class="pcq-fb" role="status" aria-live="polite"${rec && rec.v ? '' : ' hidden'}>${rec && rec.v ? fbHTML(rec) : ''}</div>
       <div class="pcq-sol" hidden>${p.a ? `<p class="pans"><b>Answer</b> ${pr(p.a)}</p>` : ''}${p.s && p.s.length ? `<ol class="psol">${p.s.map((x) => `<li>${pr(x)}</li>`).join('')}</ol>` : ''}${p.k && p.k.length ? `<p class="pkeys"><b>Key ideas</b> ${p.k.map((x) => esc(x.split('|')[0])).join(' · ')}</p>` : ''}</div>
@@ -490,6 +490,8 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
     const c = card(t); if (!c) return false;
     const key = c.dataset.i, p = getProb(id, key);
     if (t.closest('[data-check]')) { checkProb(c, id, n); return true; }
+    /* the question's reference goes to the Physics contact form (../../fresh-tools.js) */
+    if (t.closest('[data-rep]') && window.FreshReport) { const tx = (v) => String(v || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); FreshReport.open('physics', `Twistor · ${tx(n.title)} · practice question ${key}: ${tx(p && p.q).slice(0, 90)}`); return true; }
     if (t.closest('[data-hint]')) {
       const box = c.querySelector('.pcq-hints'), steps = p.s && p.s.length > 1 ? p.s.slice(0, -1) : (p.k || []).map((x) => 'Think about: ' + x.split('|')[0]);
       const shown = box.children.length;
@@ -611,7 +613,7 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
   function typeset(el) {
     if (!el) return; if (WL.mathify) WL.mathify(el);
     if (window.__mjReady && window.MathJax && MathJax.typesetPromise) { const run = () => MathJax.typesetPromise([el]).then(() => fitTex(el)).catch(() => {}); MathJax.startup.promise = (MathJax.startup.promise || Promise.resolve()).then(run, run); }
-    else (window.__mjQueue = window.__mjQueue || []).push(el);
+    else { (window.__mjQueue = window.__mjQueue || []).push(el); if (window.__mjLoad && /\$|\\\(|\\\[/.test(el.textContent || '')) window.__mjLoad(); }
   }
   let scenes = [];
   const killScenes = () => { scenes.forEach((s) => s.destroy()); scenes = []; };

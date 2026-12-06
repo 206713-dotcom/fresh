@@ -62,6 +62,8 @@
     s = s.replace(/\\([a-z]+)(?![a-zA-Z])/g, (m, a) => (GREEK.includes(a) ? ' ' + a.replace(/^var/, '') + ' ' : ' '));
     s = s.replace(/\|([^|]{1,30})\|/g, ' the modulus of $1 ');
     s = s.replace(/\b([PEGF])\s*\(/g, ' $1 of (').replace(/\b([fgh])\s*'\s*\(/g, ' $1 dash of (').replace(/\b([fgh])\s*\(/g, ' $1 of (').replace(/'/g, ' dash ');
+    /* a number, a lone letter or a bracket written against a bracket multiplies it: 4(2^x) is "4 times 2 to the power x" */
+    s = s.replace(/(\d)\s*\(/g, '$1 times (').replace(/\)\s*\(/g, ') times (').replace(/(?<![A-Za-z\\])([a-zA-Z])\s*\(/g, '$1 times (');
     s = s.replace(/\\\\/g, ' ; ').replace(/&/g, ' , ').replace(/\\[{}]/g, ' ').replace(/\\[a-zA-Z]+/g, ' ');
     s = s.replace(/(\d)\s*!/g, '$1 factorial ').replace(/=/g, ' equals ').replace(/\+/g, ' plus ').replace(/[−–-]/g, ' minus ').replace(/×|\*/g, ' times ').replace(/÷/g, ' divided by ');
     s = s.replace(/≤/g, ' is at most ').replace(/≥/g, ' is at least ').replace(/</g, ' is less than ').replace(/>/g, ' is more than ').replace(/±/g, ' plus or minus ').replace(/\//g, ' over ');
