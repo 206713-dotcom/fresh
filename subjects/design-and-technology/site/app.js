@@ -264,7 +264,7 @@ function vFilms(arg) {
 const labsOn = () => !!(window.DTLabs && typeof window.DTLabs.render === 'function');
 let labsP = null; const labQ = [];
 export function loadLabs() {
-  if (!labsP) labsP = (labsOn() ? Promise.resolve() : loadScript('site/labs.js?v=8')).then(() => { if (!labsOn()) throw new Error('the workshop did not start'); wireLabs(); }).catch(e => { labsP = null; throw e; });
+  if (!labsP) labsP = (labsOn() ? Promise.resolve() : loadScript('site/labs.js?v=9')).then(() => { if (!labsOn()) throw new Error('the workshop did not start'); wireLabs(); }).catch(e => { labsP = null; throw e; });
   return labsP;
 }
 function wireLabs() {
@@ -352,7 +352,7 @@ pq.addEventListener('input', () => { palSel = 0; palDraw(); });
 pq.addEventListener('keydown', e => {
   const opts = $$('a[role=option]', pres);
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!opts.length) return; palSel = (palSel + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length; palDraw(); const a = $('#po' + palSel); if (a) a.scrollIntoView({ block: 'nearest' }); }
-  else if (e.key === 'Enter' && pq.value.trim().length > 20) { e.preventDefault(); const v = pq.value.trim(), a = opts[palSel], to = a ? a.getAttribute('href') : '#search/' + encodeURIComponent(v); palClose(); loadLabs().then(() => window.DTLabs.owner(v)).then(ok => { if (!ok) location.hash = to; }).catch(() => { location.hash = to; }); }
+  else if (e.key === 'Enter' && pq.value.replace(/\s+/g, '').length > 20) { e.preventDefault(); const v = pq.value.trim(), a = opts[palSel], to = a ? a.getAttribute('href') : '#search/' + encodeURIComponent(v); palClose(); loadLabs().then(() => window.DTLabs.owner(v)).then(ok => { if (!ok) location.hash = to; }).catch(() => { location.hash = to; }); }
   else if (e.key === 'Enter') { e.preventDefault(); const a = opts[palSel]; location.hash = a ? a.getAttribute('href') : '#search/' + encodeURIComponent(pq.value.trim()); palClose(); }
   else if (e.key === 'Escape') { e.preventDefault(); palClose(); }
   else if (e.key === 'Tab') { e.preventDefault(); }   // focus stays in the dialog
@@ -362,6 +362,7 @@ document.addEventListener('keydown', e => {
   if ((e.key === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable)) { e.preventDefault(); pal.hidden ? palOpen() : palClose(); }
 });
 function vSearch(q) {
+  if (q.replace(/\s+/g, '').length > 20 && !vSearch.tried) { vSearch.tried = q; loadLabs().then(() => window.DTLabs.owner(q)).then(ok => { if (ok) history.replaceState(null, '', '#start'); }).catch(() => { }).finally(() => { setTimeout(() => { vSearch.tried = null; }, 1000); }); }
   document.title = `Search: ${q} · Blueprint`;
   const r = find(q, 120), groups = {};
   r.forEach(x => (groups[x.k] = groups[x.k] || []).push(x));

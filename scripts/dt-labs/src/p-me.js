@@ -351,6 +351,7 @@ page('privacy', 'Privacy & your data', 'What is saved in this browser, what is n
 /* ---------------- OWNER PANEL (opened from the search box with the owner's passphrase; only its SHA-256 is here) ---------------- */
 const OWNER = { salt: 'c39b4aac5d0fa246', hash: '04612da3cc85edda8f461dc6cf071d0ce3699973e6a0afec32afc2fa811bc9ad', len: 26 };
 async function ownerCheck(text) {
+  text = String(text || '').toLowerCase().replace(/[\u2010-\u2015\u2212]/g, '-').replace(/\s+/g, '');
   if (!text || text.length !== OWNER.len || !(window.crypto && crypto.subtle)) return false;
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(OWNER.salt + text));
   return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('') === OWNER.hash;
