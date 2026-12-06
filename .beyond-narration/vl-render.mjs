@@ -2,7 +2,7 @@
 // (<id>.json: the script's signature, each scene's length and each sentence's start and end, so captions and drawings
 // follow the voice exactly). The voice is the one in Quilio's short films: Kokoro af_heart at speed 1.0.
 // Each sentence is spoken on its own, trimmed of the model's edge silence, and laid out with even pauses; the whole track
-// is filtered (rumble removed), loudness-normalised in two passes (−16 LUFS, peaks under −2.5 dBTP before encoding, so phone and laptop
+// is filtered (rumble removed), loudness-normalised in two passes (−16 LUFS, then limited to −3 dB so the MP3 never clips; phone and laptop
 // speakers carry it) and encoded as 24 kHz mono 48 kb/s MP3, like the short films.
 // Setup once: bash .beyond-narration/setup.sh (or point KOKORO at a folder with deps/ and models/ from it).
 // Run: node .beyond-narration/vl-render.mjs <id> [<id> ...]      (THREADS=4 by default)
@@ -66,7 +66,7 @@ if (ids.length) {
     // two-pass loudness normalisation: measure, then apply linearly (no pumping), then encode
     const pre = 'highpass=f=70,lowpass=f=11000';
     const meas = measure(wav, pre);
-    const af = `${pre},loudnorm=I=-16:TP=-2.5:LRA=11:measured_I=${meas.input_i}:measured_TP=${meas.input_tp}:measured_LRA=${meas.input_lra}:measured_thresh=${meas.input_thresh}:offset=${meas.target_offset}:linear=true`;
+    const af = `${pre},loudnorm=I=-16:TP=-2.5:LRA=11:measured_I=${meas.input_i}:measured_TP=${meas.input_tp}:measured_LRA=${meas.input_lra}:measured_thresh=${meas.input_thresh}:offset=${meas.target_offset}:linear=true,alimiter=limit=0.7:attack=5:release=60:level=0`;
     execFileSync(FFMPEG, ['-nostdin', '-loglevel', 'error', '-y', '-i', wav, '-af', af, '-map_metadata', '-1', '-ac', '1', '-ar', String(RATE), '-c:a', 'libmp3lame', '-b:a', '48k', mp3]);
     rmSync(wav, { force: true });
     writeFileSync(OUT + id + '.json', JSON.stringify({ sig, voice: VOICE, speed: SPEED, d, s }) + '\n');

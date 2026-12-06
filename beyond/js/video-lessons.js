@@ -10,8 +10,8 @@
   'use strict';
   const Core = window.BVLCore;
   // lessons that are ready, with their length in minutes (the hub shows it before anything is loaded)
-  const READY = { 'ofm-13-1': 14, 'ofm-13-2': 14, 'ofm-14-1': 14, 'ofm-15-1': 14, 'ofm-16-1': 14, 'ofm-16-2': 14, 'ofm-17-1': 14, 'ofm-17-2': 14, 'ofm-18-1': 14, 'ofm-19-1': 14, 'ofm-19-2': 14 };
-  const V = 'v1';
+  const READY = { 'ofm-13-1': 12, 'ofm-13-2': 13, 'ofm-14-1': 13, 'ofm-15-1': 13, 'ofm-16-1': 12, 'ofm-16-2': 13, 'ofm-17-1': 12, 'ofm-17-2': 12, 'ofm-18-1': 12, 'ofm-19-1': 13, 'ofm-19-2': 13 };
+  const V = 'v2';
   // the recordings live in the fresh-media repo (same paths as here), served beside the site; a local copy is used while testing
   const MEDIA = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? '' : 'https://junyi-chai.github.io/fresh-media/beyond/';
   const W = 960, H = 540, TAU = Math.PI * 2, FRAME = 1000 / 30;
