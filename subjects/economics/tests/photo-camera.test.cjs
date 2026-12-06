@@ -19,12 +19,14 @@ const fixture = `<!doctype html><meta charset="utf-8">
   document.querySelector('#open').onclick = () =>
     window.EconPhotoAnswer.open(document.querySelector('textarea'));
 </script>`;
+const csp = "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob: https://gc.zgo.at";
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript',
-  '.css': 'text/css', '.wasm': 'application/wasm', '.tar': 'application/x-tar' };
+  '.css': 'text/css', '.wasm': 'application/wasm', '.onnx': 'application/octet-stream' };
 
 async function serve() {
   const server = http.createServer(async (request, response) => {
     const { pathname } = new URL(request.url, 'http://localhost');
+    response.setHeader('Content-Security-Policy', csp);
     if (pathname === '/fixture') {
       response.writeHead(200, { 'Content-Type': 'text/html' }).end(fixture);
       return;
