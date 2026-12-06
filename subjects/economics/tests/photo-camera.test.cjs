@@ -152,6 +152,13 @@ async function verifyLocalAI(browser, origin) {
   await page.goto(origin + '/fixture');
   const result = await page.evaluate(async base => {
     const status = text => console.log('ECBIZ TEST ' + text);
+    const { Wllama } = await import('https://cdn.jsdelivr.net/npm/@wllama/wllama@3.13.0/esm/index.js');
+    const complete = Wllama.prototype.createChatCompletion;
+    Wllama.prototype.createChatCompletion = async function (options) {
+      const reply = await complete.call(this, options);
+      status('Synthetic test output ' + JSON.stringify(reply.choices?.[0]?.message?.content));
+      return reply;
+    };
     const marker = await import(base + 'economics-written-marker.mjs?v=worked-answers-2');
     await marker.prepare({backend:'wasm', label:'Chromium browser test', report:status});
     try {
