@@ -113,7 +113,7 @@
 
   /* ---------- small pieces ---------- */
   function crumbs(list) { return `<nav class="crumbs" aria-label="Breadcrumb"><a href="#start">Beyond</a>${list.map(p => `<span>${p[0] ? `<a href="${p[0]}">${esc(p[1])}</a>` : esc(p[1])}</span>`).join('')}</nav>`; }
-  const tagsOf = L => `${window.Films && Films.has(L.id) ? '<span class="dot-film">Film</span>' : ''}${window.Labs && Labs.kinds(L).length ? '<span class="dot-lab">Lab</span>' : ''}`;
+  const tagsOf = L => `${window.BVL && BVL.has(L.id) ? '<span class="dot-film">Video</span>' : window.Films && Films.has(L.id) ? '<span class="dot-film">Film</span>' : ''}${window.Labs && Labs.kinds(L).length ? '<span class="dot-lab">Lab</span>' : ''}`;
   const lectRow = l => `<li><a href="#${l.id}" class="${done.has(l.id) ? 'is-done' : ''}${l.missing ? ' is-soon' : ''}"><span class="tick">${TICK}</span><b>${esc(l.code)}</b><span>${esc(l.title)}</span><i>${l.missing ? 'being written' : tagsOf(l) || `${l.mins || ''}${l.mins ? ' min' : ''}`}</i></a></li>`;
   const resumeCard = () => { const last = BY[store.get('bx.last', '')]; return last ? `<div class="resume panel"><div><span class="kicker">Carry on where you stopped</span><b>${esc(last.stage.label)} ${esc(last.code)} · ${esc(last.title)}</b></div><a class="btn small" href="#${last.id}">Open lecture ${ARROW}</a></div>` : ''; };
 
@@ -317,7 +317,7 @@
     if (!rec) { $('#firstLook').innerHTML = `<span class="lbl">Being written</span>This lecture is still being written. It will appear here as soon as it is ready. <a href="#${S.hash}">Back to the course map</a>.`; return; }
     CUR = { L, rec }; window.dispatchEvent(new Event('gc-view'));
     const isDone = done.has(L.id), kinds = window.Labs ? Labs.kinds(L) : [], films = window.Films ? Films.of(L.id) : [];
-    $('#lTags').innerHTML = `${plural(L.ns, 'section')} · ${plural(L.q, 'question')}${L.wx ? ' · ' + plural(L.wx, 'worked example') : ''}${films.length ? ' · <span class="dot-film">Film</span>' : ''}${kinds.length ? ' · <span class="dot-lab">Lab</span>' : ''}`;
+    $('#lTags').innerHTML = `${plural(L.ns, 'section')} · ${plural(L.q, 'question')}${L.wx ? ' · ' + plural(L.wx, 'worked example') : ''}${window.BVL && BVL.has(L.id) ? ' · <span class="dot-film">Video</span>' : films.length ? ' · <span class="dot-film">Film</span>' : ''}${kinds.length ? ' · <span class="dot-lab">Lab</span>' : ''}`;
     $('#firstLook').innerHTML = `<span class="lbl">First look</span>${inline(rec.s)}`;
     const toc = L.secs.map((x, i) => `<a href="#${L.id}" data-sec="${i + 1}"><i>${i + 1}</i><span>${inline(x)}</span></a>`).join('') + `<a href="#${L.id}" data-jump="formulas" class="toc-x">Formulas and watch-outs</a><a href="#${L.id}" data-jump="questions" class="toc-x">Questions (${L.q})</a>`;
     $('#tocBox').innerHTML = `<h4>In this lecture</h4>${toc}<div class="toc-tools"><button type="button" class="chip" data-act="folds" aria-pressed="false">Open all proofs</button><button type="button" class="chip" data-act="print">Print</button></div>`;
@@ -325,7 +325,7 @@
     const nProof = rec.b.filter(b => b[0] === 'h3' && /^(proof|going deeper)\b/i.test(b[1])).length;
     $('#lectBody').innerHTML = `
       <div class="lect-actions"><button type="button" class="chip" data-jump="questions">Jump to the questions ↓</button>${nProof ? '<button type="button" class="chip" data-act="folds" aria-pressed="false">Open all proofs</button>' : ''}<span id="resumeAt"></span></div>
-      ${window.BVL ? BVL.banner(L.id) : ''}${films.map((f, i) => `<div class="film-host" data-film="${i}"></div>`).join('')}
+      ${window.BVL && BVL.has(L.id) ? '<div class="vl-embed" data-vl></div>' : ''}${films.map((f, i) => `<div class="film-host" data-film="${i}"></div>`).join('')}
       <div class="notes" id="notes">${blocks(rec.b)}</div>
       ${kinds.length ? `<section class="block" id="labs"><h2>Explore it</h2><p class="sub">Live, on your device. Drag, slide and type your own functions.</p>${kinds.map(kd => `<div class="lab-host" data-lab="${kd}"></div>`).join('')}</section>` : ''}
       <section class="block" id="formulas">${rec.f.length ? `<h2>Formulas to know</h2><div class="formulas">${rec.f.map(f => `<div><span class="f-eq">${fTex(f[0], f[2])}</span><span>${inline(f[1])}</span></div>`).join('')}</div>` : ''}
@@ -334,6 +334,7 @@
       <div class="done-row"><p>${isDone ? 'You have finished this lecture.' : 'Read it, tried the questions, understood it?'}</p><button type="button" class="btn small${isDone ? ' ghost' : ''}" data-act="done">${isDone ? 'Done ✓ (undo)' : 'Mark as done'}</button></div>
       <nav class="lect-nav" aria-label="Lectures">${prev ? `<a href="#${prev.id}"><small>Previous</small><b>${esc(prev.code)} · ${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.id}"><small>Next</small><b>${esc(next.code)} · ${esc(next.title)}</b></a>` : `<a href="#${S.hash}"><small>End of ${esc(S.label)}</small><b>Back to the course map</b></a>`}</nav>`;
     $$('[data-film]', view).forEach(el => cleanups.push(Films.mount(el, films[+el.dataset.film])));
+    $$('[data-vl]', view).forEach(el => cleanups.push(BVL.embed(el, L.id)));
     $$('.lab-host', view).forEach(el => cleanups.push(Labs.mount(el, el.dataset.lab, { arg: el.dataset.arg, L })));
     reading(L);
   }
