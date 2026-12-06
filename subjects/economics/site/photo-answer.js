@@ -1,7 +1,12 @@
 (function () {
   'use strict';
 
-  const sdkUrl = 'https://cdn.jsdelivr.net/npm/@paddleocr/paddleocr-js@0.4.2/+esm';
+  const sdkUrl = 'https://cdn.jsdelivr.net/npm/@paddleocr/paddleocr-js@0.4.2/dist/index.mjs';
+  const wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.24.3/dist/';
+  const modelHost = 'https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/';
+  const modelMirror = 'https://huggingface.co/PaddlePaddle/';
+  const detectionModel = 'PP-OCRv5_mobile_det';
+  const recognitionModel = 'en_PP-OCRv5_mobile_rec';
   const maxPages = 4;
   const maxLength = 8000;
   let active;
@@ -183,23 +188,97 @@
     dialog.showModal();
   }
 
+  async function getModelFile(url, signal) {
+    const request = new AbortController();
+    const cancel = () => request.abort();
+    signal.addEventListener('abort', cancel, { once: true });
+    const timeout = setTimeout(cancel, 45000);
+    try {
+      signal.throwIfAborted();
+      const response = await fetch(url, { signal: request.signal, credentials: 'omit' });
+      if (!response.ok) throw new Error('Model download returned HTTP ' + response.status);
+      return await response.blob();
+    } finally {
+      clearTimeout(timeout);
+      signal.removeEventListener('abort', cancel);
+    }
+  }
+
+  function modelArchive(files) {
+    // PaddleOCR.js accepts uncompressed ustar archives containing these two files.
+    const encoder = new TextEncoder();
+    const block = 512;
+    const chunks = [];
+    for (const [name, file] of files) {
+      const header = new Uint8Array(block);
+      const write = (value, offset) => header.set(encoder.encode(value), offset);
+      const octal = (value, digits) => value.toString(8).padStart(digits, '0') + '\0';
+      write(name, 0);
+      write('0000644\0' + '0000000\0' + '0000000\0', 100);
+      write(octal(file.size, 11), 124);
+      write(octal(0, 11), 136);
+      write('        0', 148);
+      write('ustar\0' + '00', 257);
+      write(octal(header.reduce((sum, byte) => sum + byte, 0), 6) + ' ', 148);
+      chunks.push(header, file, new Uint8Array((block - file.size % block) % block));
+    }
+    return new Blob([...chunks, new Uint8Array(block * 2)]);
+  }
+
+  async function getModel(name, signal) {
+    try {
+      return await getModelFile(modelHost + name + '_onnx_infer.tar', signal);
+    } catch {
+      signal.throwIfAborted();
+      const base = modelMirror + name + '_onnx/resolve/main/';
+      const names = ['inference.onnx', 'inference.yml'];
+      const files = await Promise.all(names.map(name => getModelFile(base + name, signal)));
+      return modelArchive(names.map((name, index) => [name, files[index]]));
+    }
+  }
+
+  async function startOcr(report, signal) {
+    let PaddleOCR;
+    try {
+      ({ PaddleOCR } = await import(sdkUrl));
+    } catch (error) {
+      console.warn('Economics OCR engine import failed', error);
+      throw new Error('The OCR engine could not load. Reload the page and check your connection.');
+    }
+    signal.throwIfAborted();
+    report('Loading the handwriting recognition models…');
+    let assets;
+    try {
+      assets = await Promise.all([getModel(detectionModel, signal), getModel(recognitionModel, signal)]);
+    } catch (error) {
+      signal.throwIfAborted();
+      console.warn('Economics OCR model download failed', error);
+      throw new Error('The handwriting models could not download. Check your connection and retry.');
+    }
+    signal.throwIfAborted();
+    const urls = assets.map(asset => URL.createObjectURL(asset));
+    try {
+      const ocr = await PaddleOCR.create({
+        textDetectionModelName: detectionModel,
+        textDetectionModelAsset: { url: urls[0] },
+        textRecognitionModelName: recognitionModel,
+        textRecognitionModelAsset: { url: urls[1] },
+        textRecognitionBatchSize: 2,
+        ortOptions: { backend: 'wasm', numThreads: 1, wasmPaths }
+      });
+      return ocr;
+    } catch (error) {
+      signal.throwIfAborted();
+      console.warn('Economics OCR runtime initialization failed', error);
+      throw new Error('The handwriting engine could not start. Reload the page or try another browser.');
+    } finally {
+      urls.forEach(url => URL.revokeObjectURL(url));
+    }
+  }
+
   async function readPages(pages, report, signal) {
     report('Loading PaddleOCR…');
-    let ocr;
-    try {
-      const { PaddleOCR } = await import(sdkUrl);
-      signal.throwIfAborted();
-      ocr = await PaddleOCR.create({
-        lang: 'en',
-        ocrVersion: 'PP-OCRv5',
-        textRecognitionBatchSize: 2,
-        ortOptions: { backend: 'wasm', numThreads: 1 }
-      });
-      signal.throwIfAborted();
-    } catch {
-      await ocr?.dispose();
-      throw new Error('PaddleOCR could not load. Check your connection and try again.');
-    }
+    const ocr = await startOcr(report, signal);
     const output = [];
     try {
       for (const [index, { url }] of pages.entries()) {
@@ -277,3 +356,4 @@
     closeIn: form => { if (active && form.contains(active.answer)) active.close(); }
   };
 })();
+

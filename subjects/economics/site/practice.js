@@ -4,7 +4,7 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const para = s => String(s || '').split(/\n\s*\n/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
   const BASE = new URL('./', location.href);   // the page lives in subjects/economics/
-  const MARKER = new URL('economics-written-marker.mjs?v=photo-answer-1', BASE).href, CACHE = new URL('marking-model-cache.js?v=2', BASE).href;
+  const MARKER = new URL('economics-written-marker.mjs?v=answer-repair-1', BASE).href, CACHE = new URL('marking-model-cache.js?v=2', BASE).href;
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   const instantPreferenceKey = 'ecbiz-economics-instant-examiner';
   let instantSelected = store.get(instantPreferenceKey, false) === true;
@@ -225,8 +225,11 @@
       const wasFocused = document.activeElement === button;
       action.remove();
       if (wasFocused) summary?.focus();
-    } catch {
-      status.textContent = 'The local AI couldn’t verify a model answer. Try again or use the mark scheme.';
+    } catch (error) {
+      console.warn('Economics model answer could not be displayed', error);
+      const scheme = action.closest('[data-wq]')?.querySelector('.wq-scheme');
+      if (scheme) scheme.hidden = false;
+      status.textContent = 'The answer guide could not open. Use the mark scheme to review this question.';
     } finally {
       button.disabled = false;
     }
@@ -277,3 +280,4 @@
   check();
   window.EconPractice = { panelHtml, mountPanel, cardHtml, sourceHtml, mark, resultHtml, wire, download, saved, saveAttempt, withMarker, checkPhotoTranscript, modelAnswerAction, usesInstantExaminer, unavailableInstant, state: () => state };
 })();
+
