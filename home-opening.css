@@ -19,6 +19,11 @@
   --display: "Bodoni Moda", Georgia, "Times New Roman", serif;
   position: relative;
   isolation: isolate;
+  /* Fills the first screen: the subjects sheet starts just below the fold */
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh + var(--sheet));
+  min-height: calc(100svh + var(--sheet));
   margin: calc(-1 * (var(--header-h) + 1px + env(safe-area-inset-top))) 0 0;
   padding: calc(var(--header-h) + 1px + env(safe-area-inset-top)) 0 calc(var(--sheet) + .5rem);
   overflow: clip;
@@ -28,7 +33,9 @@
     radial-gradient(36rem 26rem at 0% 110%, #f6bb8314, transparent 70%),
     linear-gradient(170deg, #17372c 0%, #10271f 60%, var(--night) 100%);
 }
+.fresh-home .opening > .wrap { flex: 1; display: flex; flex-direction: column; }
 .fresh-home .opening-inner {
+  flex: 1;
   position: relative;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
