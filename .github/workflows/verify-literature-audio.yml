@@ -17,7 +17,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - uses: actions/checkout@v4
         with:
-          ref: codex/literature-prerecorded-voice
+          ref: codex/clean-literature-audio
           path: site
           sparse-checkout: |
             /english-study-desk/
