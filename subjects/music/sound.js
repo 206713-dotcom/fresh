@@ -25,12 +25,23 @@ const SR=(()=>{
   return list.reduce((a,b)=>Math.abs(b-midi)<Math.abs(a-midi)?b:a);
  }
  function sampleId(inst,midi){return inst==='clave'||inst==='woodblock'?inst:inst+'-'+anchor(inst,midi);}
+ // Some recordings (the piano, woodblock and clave) start with up to half a second of near-silence before the
+ // attack. Find where the sound really starts, so a key sounds the moment it is pressed.
+ const onsets=new WeakMap();
+ function onset(buf){
+  const d=buf.getChannelData(0),n=d.length;let peak=0;
+  for(let i=0;i<n;i++){const a=Math.abs(d[i]);if(a>peak)peak=a;}
+  const lim=peak*.08;let i=0;while(i<n&&Math.abs(d[i])<lim)i++;
+  return Math.max(0,i/buf.sampleRate-.004);
+ }
+ // seconds of silence to skip at the start of a decoded buffer (cached)
+ const skipOf=buf=>{if(!onsets.has(buf))onsets.set(buf,onset(buf));return onsets.get(buf);};
  function load(id){
   if(!buffers.has(id)){
    const c=context();
    const p=fetch(MEDIA+'sample-'+id+'.mp3').then(r=>{if(!r.ok)throw Error('missing');return r.arrayBuffer();})
     
-    .then(b=>new Promise((ok,no)=>c.decodeAudioData(b,ok,no))).then(buf=>{ready.set(id,buf);return buf;}).catch(e=>{buffers.delete(id);throw e;});
+    .then(b=>new Promise((ok,no)=>c.decodeAudioData(b,ok,no))).then(buf=>{onsets.set(buf,onset(buf));ready.set(id,buf);return buf;}).catch(e=>{buffers.delete(id);throw e;});
    buffers.set(id,p);
   }
   return buffers.get(id);
@@ -44,12 +55,13 @@ const SR=(()=>{
  function voice(c,buf,inst,midi,at,dur,vol,cents=0){
   const g=c.createGain();
   const perc=inst==='clave'||inst==='woodblock';
-  let src;
+  let src,skip=0;
   if(buf){
    src=c.createBufferSource();src.buffer=buf;
    const rate=perc?2**(cents/1200):2**((midi-anchor(inst,midi)+cents/100)/12);
    src.playbackRate.value=rate;
-   dur=Math.min(dur,buf.duration/rate);
+   skip=onsets.get(buf)||0;
+   dur=Math.min(dur,(buf.duration-skip)/rate);
   }else{
    src=c.createOscillator();src.type=perc?'square':'triangle';
    src.frequency.value=perc?(midi>70?1800:1100):440*2**((midi-69+cents/100)/12);
@@ -61,7 +73,7 @@ const SR=(()=>{
   g.gain.setValueAtTime(vol,at+Math.max(attack,dur-release));
   g.gain.linearRampToValueAtTime(0,at+dur);
   src.connect(g).connect(master);
-  src.start(at);src.stop(at+dur+.02);
+  if(buf)src.start(at,skip);else src.start(at);src.stop(at+dur+.02);
   live.push(src);
   src.onended=()=>{live=live.filter(s=>s!==src);try{src.disconnect();g.disconnect();}catch{}};
  }
@@ -193,5 +205,5 @@ const SR=(()=>{
  const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
  const pick=a=>a[Math.floor(Math.random()*a.length)];
  const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- return {context,play,stop,note,warm,analyser,hit,now,out,track,spell,spellUp,staff,keyboard,computerKeys,shuffle,pick,esc,names,range,SHARP,FLAT,PCS,LET,MEDIA};
+ return {context,skip:skipOf,play,stop,note,warm,analyser,hit,now,out,track,spell,spellUp,staff,keyboard,computerKeys,shuffle,pick,esc,names,range,SHARP,FLAT,PCS,LET,MEDIA};
 })();

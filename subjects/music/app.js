@@ -115,7 +115,8 @@ async function play(frames,spacing,sound='piano',durations=[]){
    const time=start+i*spacing;
    const pitched=!percussion(name);
    const wanted=pitched?spacing*units:spacing*.93;
-   const length=Math.min(wanted,source.buffer.duration/rate);
+   const skip=SR.skip(source.buffer);
+   const length=Math.min(wanted,(source.buffer.duration-skip)/rate);
    const strength=pitched?(i%8===0?1:i%4===0?.94:.86):1;
    const volume=(name==='woodblock'&&midi===76?.77:.60)*strength/Math.sqrt(frame.length);
    const attack=Math.min(pitched?.024:.004,length*.12);
@@ -130,7 +131,7 @@ async function play(frames,spacing,sound='piano',durations=[]){
     activeNotes=activeNotes.filter(note=>note!==source);source.disconnect();level.disconnect();
     if(request===playbackRequest&&!activeNotes.length&&status)status.textContent='Example finished.';
    };
-   source.start(time);source.stop(time+length+.005);
+   source.start(time,skip);source.stop(time+length+.005);
   }));
   if(status)status.textContent='Playing example';
  }catch{if(request===playbackRequest&&status)status.textContent='Playback failed. Tap Play to try again.';}
