@@ -1,0 +1,4 @@
+# Freshly packs are one line of JSON whose byte size is listed in freshly/packs/index.json:
+# keep them LF on every checkout so the size matches on Windows too
+freshly/packs/*.json text eol=lf
+freshly/index.json text eol=lf
