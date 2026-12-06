@@ -10,11 +10,14 @@
 <title>IGCSE study hub | Fresh</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="home.css?v=16">
+<link rel="stylesheet" href="home-opening.css?v=1">
+<link rel="preload" href="assets/home/fonts/bodoni-moda-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fresh-avatar.css?v=2" data-fresh-avatar-css>
 <link rel="icon" href="fresh.svg" type="image/svg+xml">
 <script defer src="search.js?v=2"></script>
 <script defer src="home.js?v=15"></script>
 <script defer src="fresh-shop.js?v=2"></script>
+<script defer src="home-opening.js?v=1"></script>
 </head>
 <body class="fresh-home">
 <a class="skip" href="#main">Skip to content</a>
@@ -29,10 +32,11 @@
   </nav>
 </header>
 <main id="main">
-<section class="hero" aria-labelledby="hero-title">
-  <div class="wrap hero-inner">
-    <div class="hero-copy">
-      <h1 id="hero-title">A fresh take<br>on <em>revision.</em></h1>
+<section class="opening" aria-labelledby="hero-title">
+  <div class="wrap">
+  <div class="opening-inner">
+    <div class="opening-copy">
+      <h1 id="hero-title">IGCSE revision<br><em>in focus.</em></h1>
       <p class="hero-lede">Clear notes, practice questions and interactive tools for <span data-count="igcse">13</span> IGCSE subjects, plus <span data-count="extras">Python and the Digital SAT</span>.</p>
       <form class="finder" role="search" action="#subjects" data-finder>
         <label class="finder-label" for="finder-input">Find your subject</label>
@@ -60,12 +64,23 @@
         </a>
         <a class="home-points-guide" href="points.html">How to earn points</a>
       </div>
+      <a class="browse-link" href="#subjects">Browse subjects <span aria-hidden="true">↓</span></a>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="art-orbit"></div>
-      <div class="art-tile"><img src="fresh.svg" width="192" height="192" alt=""></div>
-      <span class="art-index"><b data-count="total">16</b><span>subjects in<br>one place</span></span>
+  </div>
+  <div class="roll-art" data-roll-art aria-hidden="true">
+    <div class="roll-lane">
+      <div class="roll-ground"></div>
+      <div class="roll-world"><div class="roll-cube"><div class="roll-body">
+        <span class="roll-face roll-face-front"><svg viewBox="0 0 64 64"><path fill="#f6efd8" d="M16 18h31l-6 8H25v8h13l-6 8h-7v8h-9z"/><path fill="#e4eeb2" d="M37 35h12l-8 13H29z"/><path fill="#f6bb83" d="M46 15h7l-4 6h-7z"/></svg></span>
+        <span class="roll-face roll-face-back"></span>
+        <span class="roll-face roll-face-right"></span>
+        <span class="roll-face roll-face-left"></span>
+        <span class="roll-face roll-face-top"></span>
+        <span class="roll-face roll-face-bottom"></span>
+      </div></div></div>
+      <img class="roll-fallback" src="fresh.svg" width="128" height="128" alt="">
     </div>
+  </div>
   </div>
 </section>
 <section class="directory" id="subjects" aria-labelledby="directory-title">

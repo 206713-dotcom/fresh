@@ -1,0 +1,147 @@
+/* Fresh homepage opening: a serif headline and a Fresh cube that tumbles along a line as the page scrolls.
+   The rolling cube comes from the homepage redesign by 206302-ship-it (huanghl0829-bit/fresh), recoloured in the Fresh palette.
+   The search box, GIS Points and Shop keep their home.css styles. */
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("assets/home/fonts/bodoni-moda-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("assets/home/fonts/bodoni-moda-latin-500-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+}
+
+.fresh-home .opening {
+  --display: "Bodoni Moda", Georgia, "Times New Roman", serif;
+  position: relative;
+  isolation: isolate;
+  margin: calc(-1 * (var(--header-h) + 1px + env(safe-area-inset-top))) 0 0;
+  padding: calc(var(--header-h) + 1px + env(safe-area-inset-top)) 0 calc(var(--sheet) + .5rem);
+  overflow: clip;
+  color: var(--on-dark);
+  background:
+    radial-gradient(46rem 30rem at 82% 30%, #2f584766, transparent 68%),
+    radial-gradient(36rem 26rem at 0% 110%, #f6bb8314, transparent 70%),
+    linear-gradient(170deg, #17372c 0%, #10271f 60%, var(--night) 100%);
+}
+.fresh-home .opening-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  align-items: center;
+  min-height: min(520px, calc(100svh - var(--header-h) - 160px));
+}
+.fresh-home .opening-copy {
+  position: relative;
+  z-index: 2;
+  grid-column: 1 / 8;
+  padding-block: clamp(2rem, 5vw, 3.5rem) 0;
+}
+.fresh-home .opening h1 {
+  margin: 0;
+  color: var(--cream);
+  font: 700 clamp(3.4rem, 6.6vw, 6rem)/.96 var(--display);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.fresh-home .opening h1 em { display: inline-block; color: var(--lime); font-style: italic; font-weight: 500; }
+.fresh-home .opening .hero-lede {
+  max-width: 30rem;
+  margin: 1.4rem 0 0;
+  color: var(--on-dark-2);
+  font-size: 1.06rem;
+  line-height: 1.55;
+}
+.fresh-home .browse-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  min-height: 44px;
+  margin-top: .6rem;
+  color: var(--on-dark);
+  font-weight: 700;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.fresh-home .browse-link:hover { color: var(--lime); }
+.fresh-home .browse-link span { color: var(--lime); font-size: 1.2rem; line-height: 1; }
+
+/* ---------- the rolling cube ---------- */
+.fresh-home .roll-art {
+  --cube-size: clamp(64px, 9vw, 128px);
+  --lane-height: calc(1.42 * var(--cube-size) + 32px);
+  position: relative;
+  z-index: 1;
+  height: var(--lane-height);
+  pointer-events: none;
+}
+.fresh-home .roll-lane { position: relative; width: 100%; height: var(--lane-height); }
+.fresh-home .roll-world {
+  position: absolute;
+  left: calc(100% - 20px - 1.111 * var(--cube-size));
+  bottom: 16px;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: rotateY(-20deg);
+}
+.fresh-home .roll-ground {
+  position: absolute;
+  inset: auto 20px 16px;
+  border-top: 1px solid #c3d3c64d;
+  clip-path: inset(0 0 0 var(--ground-mask, 0px));
+}
+.fresh-home .roll-cube {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: var(--cube-size);
+  height: var(--cube-size);
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+}
+.fresh-home .roll-body { position: absolute; inset: 0; transform-style: preserve-3d; }
+.fresh-home .roll-face { position: absolute; inset: 0; backface-visibility: hidden; }
+/* Fresh logo green, lit from the top left */
+.fresh-home .roll-face-front { background: var(--brand); transform: translateZ(calc(var(--cube-size) / 2)); box-shadow: inset 0 0 0 1px #e4eeb21f; }
+.fresh-home .roll-face-back { background: #1a3529; transform: rotateY(180deg) translateZ(calc(var(--cube-size) / 2)); }
+.fresh-home .roll-face-right { background: #152c23; transform: rotateY(90deg) translateZ(calc(var(--cube-size) / 2)); }
+.fresh-home .roll-face-left { background: #1c392d; transform: rotateY(-90deg) translateZ(calc(var(--cube-size) / 2)); }
+.fresh-home .roll-face-top { background: #2e5644; transform: rotateX(90deg) translateZ(calc(var(--cube-size) / 2)); }
+.fresh-home .roll-face-bottom { background: #142a21; transform: rotateX(-90deg) translateZ(calc(var(--cube-size) / 2)); }
+.fresh-home .roll-face svg { display: block; width: 100%; height: 100%; }
+.fresh-home .roll-fallback { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .fresh-home .roll-cube {
+    transform: translate3d(calc(-1 * var(--roll-x, 0) * var(--cube-size)), calc(-1 * var(--roll-y, 0) * var(--cube-size)), 0)
+      rotateZ(var(--roll-angle, 0deg));
+  }
+}
+@supports not (transform-style: preserve-3d) {
+  .fresh-home .roll-world { display: none; }
+  .fresh-home .roll-fallback { position: absolute; display: block; right: 20px; bottom: 16px; width: var(--cube-size); height: var(--cube-size); }
+}
+
+/* Wide screens: the lane sits beside the copy and stays under the header while the cube rolls */
+@media (min-width: 761px) {
+  .fresh-home .roll-art {
+    --overlap: 300px;
+    --ground-mask: min(30vw, 250px);
+    margin-top: calc(-1 * var(--overlap));
+    height: calc(var(--overlap) + var(--lane-height));
+  }
+  .fresh-home .roll-art.is-rolling .roll-lane {
+    position: sticky;
+    top: calc(var(--header-h) + 1px + env(safe-area-inset-top));
+  }
+}
+@media (max-width: 760px) {
+  .fresh-home .opening-inner { display: block; min-height: 0; }
+  .fresh-home .opening-copy { padding-block: 1.5rem 1rem; }
+  .fresh-home .opening h1 { font-size: clamp(2.7rem, 12vw, 3.6rem); }
+}

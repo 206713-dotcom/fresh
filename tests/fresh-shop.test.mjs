@@ -218,7 +218,11 @@ test('the Shop button is in the GIS Points panel on every page, and on the homep
   const home = read('index.html');
   assert.match(home, /<a class="home-shop" href="shop\.html">[\s\S]*data-fresh-avatar="sway"[\s\S]*<span>Shop<\/span>/);
   assert.match(home, /<script defer src="fresh-shop\.js\?v=\d+"><\/script>/);
-  assert.match(home, /<img src="fresh\.svg" width="192" height="192" alt="">/, 'the homepage logo is unchanged');
+  assert.match(home, /<a class="brand" href="index\.html"><img src="fresh\.svg"/, 'the header logo is unchanged');
+  // The opening's rolling cube wears the Fresh logo, drawn with the same paths as fresh.svg
+  const face = home.match(/<span class="roll-face roll-face-front">([\s\S]*?)<\/span>/);
+  assert.ok(face, 'the rolling cube has a front face');
+  for (const d of read('fresh.svg').match(/ d="[^"]+"/g)) assert.ok(face[1].includes(d), `the cube's logo has the path${d}`);
 });
 
 test('shop.html: a back-to-Fresh button, the shared points script and only local files', () => {
