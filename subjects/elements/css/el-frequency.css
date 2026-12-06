@@ -13,6 +13,7 @@
   border-radius: 24px;
   background: var(--tile);
 }
+.frequency-filters--single-tier { grid-template-columns: 2fr 1fr 1.45fr; }
 .frequency-filters label {
   display: grid;
   min-width: 0;
@@ -144,6 +145,7 @@
 
 @media (max-width: 760px) {
   .frequency-filters { grid-template-columns: 1fr 1fr; }
+  .frequency-filters--single-tier label:first-child { grid-column: 1 / -1; }
   .frequency-topic-summary { grid-template-columns: minmax(0, 1fr) 10px; }
   .frequency-topic-summary .frequency-meta { grid-area: 2 / 1; }
   .frequency-topic-summary::after { grid-area: 1 / 2; }

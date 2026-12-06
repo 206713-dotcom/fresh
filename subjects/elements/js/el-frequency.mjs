@@ -6,11 +6,13 @@ const paperOrder = (a, b) => b.year - a.year
   || Object.keys(sessions).indexOf(b.session) - Object.keys(sessions).indexOf(a.session)
   || a.variant.localeCompare(b.variant);
 
-function archivePapers() {
+function archivePapers(addMaths) {
   const papers = [];
+  const paperNumbers = addMaths ? ['1', '2'] : [...components.core, ...components.extended];
   for (let year = 2018; year <= 2025; year++) {
     for (const session of Object.keys(sessions)) {
-      for (const component of ['1', '2', '3', '4']) {
+      if (addMaths && year === 2018 && session === 'mar') continue;
+      for (const component of paperNumbers) {
         for (const variant of session === 'mar' ? ['2'] : ['1', '2', '3']) {
           papers.push({ year, session, variant: component + variant });
         }
@@ -47,11 +49,16 @@ function link(text, href) {
   return node;
 }
 
-function paperLabel(paper) {
-  return sessions[paper.session] + ' ' + paper.year + ' · 0580/' + paper.variant;
+function paperLabel(paper, syllabus) {
+  return sessions[paper.session] + ' ' + paper.year + ' · ' + syllabus + '/' + paper.variant;
 }
 
-function paperUrl(paper, type, page) {
+function paperUrl(paper, type, syllabus, page) {
+  if (syllabus === '0606') {
+    const session = { mar: 'm', jun: 's', nov: 'w' }[paper.session];
+    return 'https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0606_'
+      + session + paper.year % 100 + '_' + type + '_' + paper.variant + '.pdf' + (page ? '#page=' + page : '');
+  }
   if (paper.session !== 'mar') {
     const session = paper.session === 'jun' ? 's' : 'w';
     return 'https://papers.xtremepape.rs/CAIE/IGCSE/Mathematics%20%280580%29/0580_'
@@ -93,12 +100,13 @@ function bandFor(marks, total) {
   return marks ? 'low' : 'unseen';
 }
 
-function questionRow({ paper, ref, marks, page, credit }) {
+function questionRow({ paper, ref, marks, page, credit }, syllabus) {
   const row = element('li', '', 'frequency-question');
-  const target = link('Q' + ref, paperUrl(paper, 'qp', page));
-  target.setAttribute('aria-label', 'Question ' + ref + ', ' + paperLabel(paper));
+  const label = paperLabel(paper, syllabus);
+  const target = link('Q' + ref, paperUrl(paper, 'qp', syllabus, page));
+  target.setAttribute('aria-label', 'Question ' + ref + ', ' + label);
   const detail = plural(marks, 'mark') + (credit < marks ? ' · ' + fmt(credit) + ' credited to this concept' : '');
-  row.append(target, element('span', paperLabel(paper), 'frequency-meta'), element('span', detail));
+  row.append(target, element('span', label, 'frequency-meta'), element('span', detail));
   return row;
 }
 
@@ -128,7 +136,7 @@ function packViewer(code, name, filters) {
   area.append(button, container);
   return area;
 }
-function skillRow({ skill: [code, name, lesson], topic, stats }, total, packFilters) {
+function skillRow({ skill: [code, name, lesson], topic, stats }, total, syllabus, packFilters) {
   const row = element('li', '', 'frequency-skill');
   const details = element('details', '', 'frequency-refs');
   details.dataset.code = code;
@@ -146,40 +154,45 @@ function skillRow({ skill: [code, name, lesson], topic, stats }, total, packFilt
   if (parts) {
     if (packFilters) body.append(packViewer(code, name, packFilters));
     const questions = element('ul', '', 'frequency-question-list');
-    for (const question of stats.questions) questions.append(questionRow(question));
+    for (const question of stats.questions) questions.append(questionRow(question, syllabus));
     body.append(questions);
   } else {
     body.append(element('p', 'No matching past questions in this selection.', 'frequency-meta'));
   }
-  if (lesson) body.append(link('Open Elements lesson', '#t/' + lesson));
+  if (lesson) body.append(link(syllabus === '0606' ? 'Open Add Maths lesson' : 'Open Elements lesson', '#t/' + lesson));
   details.append(summary, body);
   row.append(details);
   return row;
 }
 
-export async function mountFrequency(panel) {
-  const response = await fetch(new URL('../data/reviewed-papers.json?v=3', import.meta.url));
+export async function mountFrequency(panel, course) {
+  const addMaths = course === 'am';
+  const syllabus = addMaths ? '0606' : '0580';
+  const dataset = addMaths ? 'reviewed-papers-0606.json?v=2' : 'reviewed-papers.json?v=3';
+  const response = await fetch(new URL('../data/' + dataset, import.meta.url));
   if (!response.ok) throw new Error('Reviewed papers HTTP ' + response.status);
   const data = await response.json();
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   const canPreview = local && await fetch('/__fresh_maths_pack/status')
-    .then(result => result.ok && result.headers.get('Content-Type')?.startsWith('application/json'))
+    .then(result => result.ok && result.headers.get('Content-Type')?.startsWith('application/json') ? result.json() : null)
+    .then(status => status?.syllabuses?.includes(syllabus) ?? (syllabus === '0580' && status?.enabled))
     .catch(() => false);
   if (!panel.isConnected) return;
 
   panel.innerHTML = `
-    <div class="frequency-filters">
+    <div class="frequency-filters${addMaths ? ' frequency-filters--single-tier' : ''}">
       <label>Find a concept <input type="search" name="skill" placeholder="e.g. quadratics"></label>
-      <label>Tier <select name="tier"><option value="extended">Extended</option><option value="core">Core</option></select></label>
-      <label>Years <select name="period"><option value="all">2018–2025</option><option value="current">2025 format</option><option value="legacy">2018–2024</option></select></label>
+      ${addMaths ? '' : '<label>Tier <select name="tier"><option value="extended">Extended</option><option value="core">Core</option></select></label>'}
+      <label>Years <select name="period"><option value="all">2018–2025</option><option value="current">2025 format</option><option value="legacy">2018–2024</option>${addMaths ? Array.from({ length: 7 }, (_, i) => 2024 - i).map(year => `<option value="${year}">${year}</option>`).join('') : ''}</select></label>
       <label>Paper <select name="component"></select></label>
     </div>
     <details class="frequency-coverage">
       <summary>Which papers are included and how marks are counted</summary>
       <p>Rankings and topic practice use the papers marked Topic indexed below. Papers awaiting topic review are available in the archive.</p>
       <p>Each question part uses its printed mark value. For a part tagged with several concepts, we divide the marks evenly between them for the ranking. A concept’s share uses the full marks available in the selected papers. Questions on removed topics stay outside the rankings.</p>
+      ${addMaths ? '<p>The index covers a sample of papers across all eight years. Paper 1 became non-calculator in 2025. The rankings exclude standalone questions on retired topics such as matrices and indices and surds. <a href="https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf">Cambridge 0606 syllabus</a></p>' : ''}
       <p>Expand a concept to see its question parts. Each reference opens the source at the relevant page when available.</p>
-      ${canPreview ? '<p>Choose Show practice PDF under a concept to view its combined question excerpts.</p>' : ''}
+      ${canPreview ? '<p>Choose Show practice PDF under a concept to view the matching question parts in one PDF. The pack follows the selected years and paper.</p>' : ''}
       <p>May/June 2020 papers were published for practice. The exams were cancelled, so these papers are outside the rankings.</p>
       <ul></ul>
     </details>
@@ -196,19 +209,31 @@ export async function mountFrequency(panel) {
   const status = panel.querySelector('.frequency-status');
   const coverage = panel.querySelector('.frequency-coverage ul');
   const results = panel.querySelector('.frequency-results');
-  const archive = archivePapers();
-  const catalogue = Object.entries(data.topics).flatMap(([topic, skills]) => skills.map(skill => ({ topic, skill })));
+  const archive = archivePapers(addMaths);
+  const catalogue = Object.entries(data.topics).flatMap(([topic, skills]) => skills.map(skill => {
+    const [code, name, lessonId] = skill;
+    if (!addMaths) return { topic, skill, keywords: name + ' ' + topic + ' ' + code };
+    const lesson = window.EL.byId[lessonId];
+    const unit = window.EL.chapters.am.find(([id]) => id === lesson.ch)[1];
+    return {
+      topic: unit,
+      skill: [code, lesson.title, lessonId],
+      keywords: [lesson.title, unit, lesson.ref, lesson.s, code].join(' '),
+    };
+  }));
+  const paperNumbers = () => addMaths ? ['1', '2'] : components[tier.value];
   let openGroups = new Set(['high']);
   let wasSearching = false;
 
   function setComponents() {
     const previous = component.value;
     component.replaceChildren(new Option('All papers', ''));
-    for (const paper of components[tier.value]) {
-      const format = period.value === 'current' ? (paper < '3' ? ' · Non-calculator' : ' · Calculator') : '';
+    for (const paper of paperNumbers()) {
+      const nonCalculator = addMaths ? paper === '1' : paper < '3';
+      const format = period.value === 'current' ? (nonCalculator ? ' · Non-calculator' : ' · Calculator') : '';
       component.append(new Option('Paper ' + paper + format, paper));
     }
-    if (components[tier.value].includes(previous)) component.value = previous;
+    if (paperNumbers().includes(previous)) component.value = previous;
   }
 
   function render() {
@@ -218,8 +243,14 @@ export async function mountFrequency(panel) {
     const openSkills = new Set([...results.querySelectorAll('.frequency-refs[open]')].map(skill => skill.dataset.code));
     const query = search.value.trim().toLowerCase();
     const words = query ? query.split(/\s+/) : [];
-    const matchesFilters = paper => components[tier.value].includes(paper.variant[0])
-      && (period.value === 'all' || (period.value === 'current' ? paper.year >= 2025 : paper.year < 2025))
+    const matchesPeriod = paper => {
+      if (period.value === 'all') return true;
+      if (period.value === 'current') return paper.year === 2025;
+      if (period.value === 'legacy') return paper.year < 2025;
+      return paper.year === Number(period.value);
+    };
+    const matchesFilters = paper => paperNumbers().includes(paper.variant[0])
+      && matchesPeriod(paper)
       && (!component.value || paper.variant[0] === component.value);
     const archiveSelection = archive.filter(matchesFilters);
     const papers = data.papers.filter(paper => matchesFilters(paper) && !(paper.year === 2020 && paper.session === 'jun'))
@@ -228,12 +259,12 @@ export async function mountFrequency(panel) {
     const total = papers.reduce((sum, paper) => sum + paper.maxMarks, 0);
     const { bySkill, taggedMarks } = tally(papers);
     const ranked = catalogue
-      .filter(({ topic, skill: [code, name] }) => (tier.value !== 'core' || code.startsWith('C') || bySkill.has(code))
-        && words.every(word => (name + ' ' + topic + ' ' + code).toLowerCase().includes(word)))
+      .filter(({ keywords, skill: [code] }) => (tier?.value !== 'core' || code.startsWith('C') || bySkill.has(code))
+        && words.every(word => keywords.toLowerCase().includes(word)))
       .map(entry => ({ ...entry, stats: bySkill.get(entry.skill[0]) }))
       .sort((a, b) => (b.stats?.marks ?? 0) - (a.stats?.marks ?? 0) || a.skill[1].localeCompare(b.skill[1]));
 
-    const packFilters = canPreview ? { tier: tier.value, period: period.value, component: component.value } : null;
+    const packFilters = canPreview ? { syllabus, tier: tier?.value ?? 'extended', period: period.value, component: component.value } : null;
     const groups = document.createDocumentFragment();
     for (const [key, title, description] of bands) {
       const entries = ranked.filter(entry => bandFor(entry.stats?.marks ?? 0, total) === key);
@@ -246,7 +277,7 @@ export async function mountFrequency(panel) {
         plural(entries.length, 'concept') + ' · ' + description, 'frequency-meta'));
       const list = element('ol', '', 'frequency-skills');
       for (const entry of entries) {
-        const row = skillRow(entry, total, packFilters);
+        const row = skillRow(entry, total, syllabus, packFilters);
         row.firstElementChild.open = openSkills.has(entry.skill[0]);
         list.append(row);
       }
@@ -263,13 +294,14 @@ export async function mountFrequency(panel) {
       const item = element('li');
       const reviewed = indexed.has(paperKey(paper));
       const cancelled = paper.year === 2020 && paper.session === 'jun';
-      item.append(link(paperLabel(paper), reviewed ? paperUrl(paper, 'qp') : archiveUrl(paper)),
+      const questionPaper = reviewed || addMaths ? paperUrl(paper, 'qp', syllabus) : archiveUrl(paper);
+      item.append(link(paperLabel(paper, syllabus), questionPaper),
         reviewed ? ' · Topic indexed · ' : cancelled ? ' · Practice only (exam cancelled)' : ' · Topic review pending');
-      if (reviewed) item.append(link('Mark scheme', paperUrl(paper, 'ms')));
+      if (reviewed) item.append(link('Mark scheme', paperUrl(paper, 'ms', syllabus)));
       return item;
     }));
   }
-  for (const select of [tier, period]) select.addEventListener('change', () => {
+  for (const select of [tier, period].filter(Boolean)) select.addEventListener('change', () => {
     setComponents();
     render();
   });

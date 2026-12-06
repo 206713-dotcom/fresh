@@ -70,7 +70,7 @@
     const g = $('#gate'); if (!g) return;
     let asked = false, seen = false;
     try { asked = sessionStorage.getItem('el-film') === '1'; sessionStorage.removeItem('el-film'); seen = sessionStorage.getItem('el-in') === '1'; } catch (e) {}
-    if (!asked && (seen || location.hash === '#frequency')) { g.remove(); return; }
+    if (!asked && (seen || location.hash.split('/')[0] === '#frequency')) { g.remove(); return; }
     g.hidden = false;
     document.body.classList.add('gated');
     const enter = $('#gate-enter'), msg = $('#gate-msg'), load = $('#gate-load'), snd = $('#gate-sound');
@@ -262,7 +262,7 @@
           <a class="pill" href="#t/${n.id}">${c.begun ? 'Continue' : 'Start'}: Lesson ${EL.num(n.id)}</a>
           <div class="cp-prog"><span class="cp-bar" aria-hidden="true"><i style="width:${((c.qed / c.n) * 100).toFixed(1)}%"></i></span><span>${c.qed} of ${c.n} lessons mastered</span></div>
           ${EL.my.chosen() && !EL.my.has(b) ? '<button type="button" class="pill glass" id="cp-add">Add to my courses</button>' : ''}
-          ${b === 'ig' ? '<a class="pill glass" href="#frequency">Check how important a concept is</a>' : ''}
+          ${b === 'ig' || b === 'am' ? `<a class="pill glass" href="#frequency${b === 'am' ? '/am' : ''}">Check how important a concept is</a>` : ''}
         </div>
       </header>
       <div class="cb">
@@ -564,22 +564,24 @@
   }
 
   /* ---------- router ---------- */
-  function frequencyPage(view) {
+  function frequencyPage(view, course) {
+    const addMaths = course === 'am';
     view.innerHTML = `
       <header class="cp">
-        <p class="cp-k">Cambridge IGCSE Mathematics · 0580</p>
+        <p class="cp-k">Cambridge IGCSE ${addMaths ? 'Additional Mathematics · 0606' : 'Mathematics · 0580'}</p>
         <h1 class="cp-t">Past-paper frequency.</h1>
         <p class="cp-sub">Check how important a concept is in the actual exam and how many marks it has been worth in recent years’ papers.</p>
-        <div class="cp-row"><a class="pill glass" href="#book/ig">Back to IGCSE Mathematics</a></div>
+        <div class="cp-row"><a class="pill glass" href="#book/${addMaths ? 'am' : 'ig'}">${addMaths ? 'Back to Add Maths' : 'Back to IGCSE Mathematics'}</a></div>
       </header>
       <section class="frequency" aria-label="Skill frequency">
         <p class="frequency-status" role="status">Loading reviewed papers…</p>
       </section>`;
     const panel = $('.frequency', view);
-    import('./el-frequency.mjs?v=7')
-      .then(({ mountFrequency }) => mountFrequency(panel))
+    import('./el-frequency.mjs?v=9')
+      .then(({ mountFrequency }) => mountFrequency(panel, course))
       .catch(() => {
-        $('.frequency-status', panel).textContent = 'The reviewed papers could not load. Reload the page to try again.';
+        const status = $('.frequency-status', panel);
+        if (status) status.textContent = 'The reviewed papers could not load. Reload the page to try again.';
       });
   }
 
@@ -591,7 +593,7 @@
     let sec = '';
     if (h[0] === 'book' && book(h[1])) bookPage(view, h[1]);
     else if (h[0] === 't' && EL.byId[h[1]]) topicPage(view, h[1], h[2]);
-    else if (h[0] === 'frequency') { sec = 'frequency'; frequencyPage(view); }
+    else if (h[0] === 'frequency') { sec = 'frequency'; frequencyPage(view, h[1]); }
     else if (PAGE_T[h[0]] && EL.pages[h[0]]) { sec = h[0]; EL.pages[h[0]](view, h[1], h[2], h[3]); }
     else home(view);
     const cur = h[0] === 'book' ? h[1] : h[0] === 't' && EL.byId[h[1]] ? EL.byId[h[1]].b : '';
