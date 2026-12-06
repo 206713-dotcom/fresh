@@ -17,7 +17,7 @@
   const FIRST = 0.95, EACH = 0.17;            // when the notes land
   const SWEEP = 2.5, SWEEP_LEN = 0.75;        // the light that plays them
   const WORD = 2.95, END = 4.3;
-  const LIME = '#e0f29e', LILAC = '#cdbcf0';
+  const LIME = '#ffd27a', LILAC = '#c9d3f5';
   const clamp = (v) => Math.max(0, Math.min(1, v));
   const out = (v) => 1 - Math.pow(1 - clamp(v), 3);
 
@@ -51,12 +51,12 @@
       const sweep = clamp((t - SWEEP) / SWEEP_LEN), head = x0 - 60 + (width + 120) * sweep;
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = '#191326';
+      ctx.fillStyle = '#0e1530';
       ctx.fillRect(0, 0, W, H);
       // the spotlight comes up
       const glow = ctx.createRadialGradient(W / 2, mid, 0, W / 2, mid, Math.max(W, H) * 0.62);
-      glow.addColorStop(0, `rgba(111,83,184,${0.5 * out(t / 1.5)})`);
-      glow.addColorStop(1, 'rgba(111,83,184,0)');
+      glow.addColorStop(0, `rgba(60,84,180,${0.5 * out(t / 1.5)})`);
+      glow.addColorStop(1, 'rgba(60,84,180,0)');
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, W, H);
 
@@ -90,9 +90,9 @@
       // the light that plays the phrase
       if (sweep > 0 && sweep < 1) {
         const band = ctx.createLinearGradient(head - 90, 0, head + 20, 0);
-        band.addColorStop(0, 'rgba(224,242,158,0)');
-        band.addColorStop(0.85, 'rgba(224,242,158,0.26)');
-        band.addColorStop(1, 'rgba(224,242,158,0)');
+        band.addColorStop(0, 'rgba(255,210,122,0)');
+        band.addColorStop(0.85, 'rgba(255,210,122,0.26)');
+        band.addColorStop(1, 'rgba(255,210,122,0)');
         ctx.fillStyle = band;
         ctx.fillRect(head - 90, mid - gap * 4.4, 110, gap * 8.8);
       }
@@ -110,7 +110,7 @@
         }
         ctx.globalAlpha = land;
         ctx.fillStyle = ctx.strokeStyle = lit > 0.5 ? LIME : '#fff';
-        if (lit > 0.5) { ctx.shadowColor = 'rgba(224,242,158,0.75)'; ctx.shadowBlur = gap * 0.9; }
+        if (lit > 0.5) { ctx.shadowColor = 'rgba(255,210,122,0.75)'; ctx.shadowBlur = gap * 0.9; }
         ctx.save();
         ctx.translate(n.x, y); ctx.rotate(-0.33);
         ctx.beginPath(); ctx.ellipse(0, 0, gap * 0.64, gap * 0.45, 0, 0, Math.PI * 2); ctx.fill();

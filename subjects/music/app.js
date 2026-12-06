@@ -98,7 +98,7 @@ async function play(frames,spacing,sound='piano',durations=[]){
  const anchor=({midi,sound:name})=>Math.max(name==='piano'?36:48,Math.min(name==='piano'?84:72,Math.round(midi/12)*12));
  const sampleId=value=>percussion(value.sound)?value.sound:value.sound+'-'+anchor(value);
  try{
-  audio ||= new Audio();
+  audio ||= SR.context()||new Audio();
   const enable=audio.resume();
   const entries=await Promise.all([...new Set(frames.flat().map(value=>sampleId(event(value,0))))].map(async id=>[id,await decodeSample(id)]));
   await enable;
@@ -137,6 +137,7 @@ async function play(frames,spacing,sound='piano',durations=[]){
 }
 function stopSound(){
  playbackRequest++;
+ SR.stop();
  activeNotes.forEach(note=>{try{note.stop();}catch{}});
  activeNotes=[];
 }
@@ -190,10 +191,7 @@ function quickLinks(){
   '<a href="#'+id+'"><strong>'+title+' <span aria-hidden="true">↗</span></strong><small>'+description+'</small></a>').join('')+'</nav>';
 }
 function home(){
- const count=lessons.filter(l=>saved[l.id]).length;
- const next=lessons.find(l=>!saved[l.id])??lessons[0];
- return '<section class="hero"><div class="hero-copy"><p class="eyebrow">Cambridge IGCSE Music 0410 · 2026–2028</p><h1>Score Room</h1><p>Learn to read the score, hear the detail and explain what makes the music work.</p><a class="button" href="#'+next.id+'">'+(count&&count<lessons.length?'Continue studying':count?'Review staff notation':'Start with staff notation')+'</a> <a class="explore-hero-link" href="#explore">Explore interactive rooms</a></div><div class="hero-art">'+heroArt()+'</div></section>'+
- quickLinks()+'<div class="tools" id="chapter-list"><h2>Revision chapters</h2><div class="progress"><progress aria-label="Chapters practised" value="'+count+'" max="'+lessons.length+'"></progress>'+count+'/'+lessons.length+' practised</div><input type="search" id="search" aria-label="Search chapters" placeholder="Search notes or topics"></div><div id="chapters">'+cardList()+'</div>';
+ return hubHome();
 }
 function quiz(l){
  return '<section class="quiz" id="chapter-quiz"><h2>Chapter questions</h2><div class="row"><button id="chapter-new" class="secondary">New question set</button><a href="#review">Review my answers</a></div>'+(chapterSets.get(l.id)||l.practice).map(([q,opts],i)=>'<section class="panel"><p id="question-'+i+'"><strong>'+(i+1)+'. '+q+'</strong></p><div class="answers" role="group" aria-labelledby="question-'+i+'">'+opts.map((o,j)=>'<button type="button" data-question="'+i+'" data-option="'+j+'" aria-pressed="false">'+o+'</button>').join('')+'</div><div class="feedback" id="feedback-'+i+'" aria-live="polite"></div></section>').join('')+
@@ -201,7 +199,8 @@ function quiz(l){
 }
 function lessonPage(l){
  const index=lessons.indexOf(l);
- return '<div class="path"><aside class="sidenav" aria-label="Chapter list"><a href="#home">All chapters</a>'+lessons.map(item=>'<a href="#'+item.id+'" '+(l===item?'aria-current="page"':'')+'>'+item.title+'</a>').join('')+'</aside><article class="lesson"><a href="#home" class="small">All chapters</a><p class="eyebrow">'+l.group+'</p><h1>'+l.title+'</h1><p class="lede">'+l.intro+'</p>'+studyCards(l)+widget(l.widget)+'<p id="audio-status" class="muted small" aria-live="polite"></p><details><summary>Sources &amp; wider listening</summary>'+sourceLinks(l.refs)+'</details>'+quiz(l)+'<div class="row quiz-actions">'+(index>0?'<a class="button secondary" href="#'+lessons[index-1].id+'">Previous chapter</a>':'')+(lessons[index+1]?'<a class="button" href="#'+lessons[index+1].id+'">Next chapter</a>':'<a class="button" href="#exam">Exam preparation</a>')+'</div></article></div>';
+ const area=AREAS[l.id];
+ return '<div class="path"'+(area?' style="--c:'+area.color+'"':'')+'><aside class="sidenav" aria-label="Chapter list"><a href="#home">All chapters</a>'+lessons.map(item=>'<a href="#'+item.id+'" '+(l===item?'aria-current="page"':'')+'>'+item.title+'</a>').join('')+'</aside><article class="lesson"><a href="#home" class="small">All chapters</a><p class="eyebrow">'+(area?'Area of study '+area.n+' · '+area.years:l.group)+'</p><h1>'+l.title+'</h1><p class="lede">'+l.intro.replace(/^Area \d · /,'')+'</p>'+(area?'<p class="sr-focus"><span>Focus</span> '+area.focus+'</p>':'')+studyCards(l)+(area?areaExtras(l):'')+widget(l.widget)+'<p id="audio-status" class="muted small" aria-live="polite"></p><details><summary>Sources &amp; wider listening</summary>'+sourceLinks(l.refs)+'</details>'+quiz(l)+'<div class="row quiz-actions">'+(index>0?'<a class="button secondary" href="#'+lessons[index-1].id+'">Previous chapter</a>':'')+(lessons[index+1]?'<a class="button" href="#'+lessons[index+1].id+'">Next chapter</a>':'<a class="button" href="#exam">Exam preparation</a>')+'</div></article></div>';
 }
 function lab(){
  return '<article class="inner"><p class="eyebrow">Play &amp; compare</p><h1>Listening lab</h1><p class="lede">Train one skill at a time with recorded piano and percussion sounds, then try it on a full performance.</p><div class="labgrid">'+['staff','scales','rhythm','cadences','dance'].map(widget).join('')+'<section class="panel"><h3>Real instruments &amp; performances</h3>'+sourceLinks(['orchestra','spring','handelAudio','mozartAudio','riverAudio','maqam'])+'</section></div><p id="audio-status" class="small muted" aria-live="polite"></p></article>';
@@ -224,18 +223,23 @@ function render(){
  const l=lessons.find(item=>item.id===id);
  const studioRoutes={
   explore:[explorationHome],review:[reviewPage,setupReview],eras:[periodPage,setupPeriods],mock:[mockPage,setupMock],instruments:[instrumentPage,setupInstruments],ensembles:[ensemblePage,setupEnsembles],
-  challenges:[challengePage,setupChallenges],examcoach:[examCoachPage,setupExamCoach],repertoire:[repertoirePage,setupRepertoire]
+  challenges:[challengePage,setupChallenges],examcoach:[examCoachPage,setupExamCoach],repertoire:[repertoirePage,setupRepertoire],
+  ear:[earPage,setupEar],desk:[deskPage,setupDesk],timeline:[timelinePage,setupTimeline],world:[worldPage],glossary:[glossaryPage,setupGlossary]
  };
+ const extraTitles={ear:'Ear gym',desk:'Theory desk',timeline:'Periods',world:'World traditions',glossary:'Glossary'};
  const studio=Object.hasOwn(studioRoutes,id)?studioRoutes[id]:null;
- document.title=(l?.title || explorePages[id]?.[0] || ({lab:'Listening lab',practice:'Practice',compose:'Compose',exam:'Exam preparation',sources:'Sources'})[id] || 'IGCSE Music')+' · Score Room';
+ document.title=(l?.title || extraTitles[id] || explorePages[id]?.[0] || ({lab:'Listening lab',practice:'Practice',compose:'Compose',exam:'Exam preparation',sources:'Sources'})[id] || 'IGCSE Music')+' · Score Room';
  main.innerHTML=studio?studio[0]():l?lessonPage(l):id==='lab'?lab():id==='practice'?practicePage():id==='compose'?composePage():id==='exam'?exam():id==='sources'?'<article class="inner"><h1>Sources</h1><p>Cambridge defines the exam scope. The other references support the theory lessons, instrument guides and listening examples.</p>'+sourceLinks(Object.keys(sources))+'</article>':home();
- document.querySelectorAll('header nav a').forEach(a=>{if(a.hash==='#'+(id==='review'?'review':studio?'explore':l||!id?'home':id))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+ const navId=extraTitles[id]?(['ear','desk'].includes(id)?id:'home'):['review','practice'].includes(id)?'practice':studio?'explore':id==='lab'?'ear':l||!id?'home':id;
+ document.querySelectorAll('header nav a').forEach(a=>{if(a.hash==='#'+navId)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+ const navNow=document.querySelector('header nav [aria-current]');if(navNow)navNow.parentElement.scrollTo({left:navNow.offsetLeft-navNow.parentElement.offsetLeft-12});
+ if(!l&&!studio&&!['lab','practice','compose','exam','sources'].includes(id))setupHub();
  updateStaff();
  studio?.[1]?.();
  if(id==='practice')setupPractice();
  if(id==='compose')setupComposition();
  const search=document.querySelector('#search');
- if(search)search.addEventListener('input',()=>document.querySelector('#chapters').innerHTML=cardList(search.value));
+ if(search)search.addEventListener('input',()=>document.querySelector('#chapters').innerHTML=chapterList(search.value));
  const clefSelect=document.querySelector('#clef');
  if(clefSelect)clefSelect.addEventListener('change',()=>{staffClef=clefSelect.value;staffPosition=0;updateStaff();});
  if(id)main.focus({preventScroll:true});
