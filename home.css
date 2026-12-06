@@ -336,6 +336,27 @@ html:has(body.fresh-home) { scroll-padding-top: 64px; background: #0e211b; }
   text-shadow: 0 1px 10px #0b1c16cc;
 }
 .fresh-home .home-points-guide:hover { color: var(--lime); }
+/* the Shop, beside GIS Points: the student's avatar (fresh-shop.js) rocks gently in its tile */
+.fresh-home .home-shop {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 52px;
+  padding: .2rem .95rem .2rem .2rem;
+  border: 1px solid #e4eeb240;
+  border-radius: .9rem;
+  background: #10251fcc;
+  color: var(--on-dark);
+  font-weight: 750;
+  text-decoration: none;
+  box-shadow: 0 14px 30px -18px #000000b3;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.fresh-home .home-shop:hover { background: #1d3b30; border-color: #e4eeb280; text-decoration: none; }
+.fresh-home .home-shop-avatar { --fa-size: 48px; display: block; width: 48px; height: 48px; border-radius: .7rem; background: #e4eeb21f; }
+.fresh-home .home-shop-label > span, .fresh-home .home-shop-label small { display: block; }
+.fresh-home .home-shop-label > span { font-size: .95rem; }
+.fresh-home .home-shop-label small { margin-top: .1rem; color: var(--on-dark-2); font-size: .74rem; font-weight: 500; }
 
 /* 2c. Logo and orbits. The tile keeps its original look; home.js adds the chips around it.
    Depth inside the art: far chips (1) < logo tile (2) < near chips (4) < subject count (5). */
