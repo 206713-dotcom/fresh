@@ -279,16 +279,17 @@
   /* =====================================================================
      TEACHERS ONLY: the teacher pages ask for the teacher password once on each device.
      Only a hash of the password is in this file. To change the password, replace TEACH_HASH with
-     the SHA-256 of 'quilio-teach·' + the new password (everyone then has to type the new one).
+     the SHA-256 of 'quilio-teach·' + the new password in lower case (everyone then has to type the new one).
+     Capitals and spaces do not matter: what is typed is lower-cased and trimmed before it is checked.
      ===================================================================== */
-  const TEACH_HASH = '5c964ac7252b96e3a3910313682743c0bcb4a511b74471e2a09ff8fccf9329eb';
+  const TEACH_HASH = 'f025fd65b0867e98162f62f9701d2a7e36025fc114c0b110423dd11f999451cf';
   const teachOk = () => store.get('gc.teach.ok', '') === TEACH_HASH;
   function vGate(v, then) {
     document.title = 'Teachers only · Quilio';
     v.innerHTML = `<div class="page cr teach"><div class="panel t-gate"><div class="t-lock">🔒</div><h1>Teachers only</h1><p>This part of Quilio is for teachers: setting homework and keeping a history of it. Type the teacher password to continue.</p>
       <div class="t-link"><input id="gateIn" type="password" autocomplete="current-password" placeholder="Teacher password" aria-label="Teacher password"><button type="button" class="btn" data-gate="go">Unlock ${ARROW}</button></div><p class="t-msg" id="gateMsg" aria-live="polite"></p>
       <p class="t-gate-small">You only need to do this once on each device. Not a teacher? <a href="#chemistry">Go back to the lectures</a>.</p></div></div>`;
-    const go = async () => { const val = $('#gateIn').value; if (!val) return; let h = '';
+    const go = async () => { const val = $('#gateIn').value.trim().toLowerCase(); if (!val) return; let h = '';
       try { h = await sha('quilio-teach·' + val); } catch (e) { $('#gateMsg').innerHTML = '<b class="t-warn">This browser cannot check the password. Try Chrome, Edge or Safari.</b>'; return; }
       if (h === TEACH_HASH) { store.set('gc.teach.ok', h); then(); } else { $('#gateMsg').innerHTML = '<b class="t-warn">That is not the teacher password.</b>'; $('#gateIn').select(); } };
     $('[data-gate="go"]').addEventListener('click', go); $('#gateIn').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
