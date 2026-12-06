@@ -16,7 +16,7 @@
   const doc = typeof document !== 'undefined' ? document : null;
   const AI = () => root.QuilioAI || null;       // ../chemistry/js/ai-engine.js
   const QM = () => root.QuilioMarker || null;   // ../chemistry/js/ai-marker.js
-  const TIMEOUT = 25000;
+  const TIMEOUT = 25000, TIMEOUT_ALL = 60000;
   const YES_AT = 0.8;   // Quilio's measured line between a point that is really made and a look-alike
   const FRAC = 0.6;     // how much of a point's key words an answer needs
 
@@ -337,24 +337,65 @@
   // a mark-scheme point as a claim the AI can check: without its part letter and mark codes
   const claimOf = p => String(p).replace(/^\s*\((?:[a-h]|[ivx]{1,4})\)\s*/i, '').replace(/\s*\((?:[ABCM]\d|ecf[^)]*)\)|\s*\[[^\]]*\b(?:ecf|allow|accept)\b[^\]]*\]/g, '').trim();
   const NO_AI = 'The local AI is not downloaded on this device.';
+  /* Computer Science's own question to the model. Chemistry's (QuilioMarker.promptFor) talks about chemistry and needs
+     0.8 to say yes, which turned down most correct CS points. Measured with the real model on 65 hand-labelled CS
+     claims: Chemistry's question found 16 of 37 made points, this one 29, with 2 false marks in 28. A claim is checked
+     on its main clause ("X, so Y" asks about X; "e.g." examples dropped), since a student who makes the point rarely
+     words the reason the same. The small model loses points in a long answer, so a point it does not find in the
+     whole answer is asked again of each sentence (split). */
+  const CS = (() => {
+    const SYS = 'You check one claim against a student\'s computer science answer. Answer yes only if the student\'s answer says the claim (in any words). ' +
+      'A claim with "/" is made if any one of its alternatives is made. Ignore "e.g." examples in the claim. If the claim is missing, different, or reversed, answer no. Reply with JSON only: {"made":"yes"} or {"made":"no"}.';
+    const SHOTS = [
+      ['An SSD is much faster than a hard disk.', 'SSD has no moving parts', 'no'],
+      ['Solid state drives do not have any parts that move.', 'SSD has no moving parts / more durable', 'yes'],
+      ['Lossy compression keeps all of the original data.', 'lossy compression permanently removes some data', 'no'],
+      ['It uses a parity bit.', 'the receiver counts the 1s and checks they match the agreed parity', 'no'],
+      ['Both computers use one shared key to lock and unlock the message.', 'the same key is used to encrypt and decrypt the data', 'yes'],
+      ['Hexadecimal is used because it is easier.', 'hex is shorter so fewer errors are made when copying it', 'no'],
+      ['A higher resolution image has more pixels so the file takes more space.', 'more pixels increases the file size', 'yes']];
+    const PRE = '{"made":"', clean = s => String(s == null ? '' : s).replace(/<\|/g, '<').replace(/"""/g, '"').replace(/\s+/g, ' ').trim();
+    const clip = (s, n) => s.length > n ? s.slice(0, n) + '…' : s;
+    const turn = (a, c) => '<|im_start|>user\nStudent\'s answer: """' + a + '"""\nClaim: ' + c + '\nDoes the student\'s answer say this claim?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n' + PRE;
+    const HEAD = '<|im_start|>system\n' + SYS + '<|im_end|>\n' + SHOTS.map(x => turn(x[0], x[1]) + x[2] + '"}<|im_end|>\n').join('');
+    const core = c => c.replace(/,\s*(so|which|because)\b.*$/i, '').replace(/,?\s*e\.g\.?.*$/i, '').trim();
+    return { yesAt: 0.55, split: true,
+      promptFor: (q, answer, claim) => HEAD + turn(clip(clean(answer), 1500), clip(clean(core(claim)), 300)),
+      pYes: t => QM().pYes(t), readVerdict: t => QM().readVerdict(t) };
+  })();
+  const READERS = { cs: CS };
+  const readerOf = o => { const r = o && o.reader; return typeof r === 'string' ? (QM() ? READERS[r] : null) : r || QM(); };
   const localAI = s => String(s || '').replace(/Chemistry AI/g, 'local AI');
   function deadlineError() { return Object.assign(new Error('The local AI took too long'), { name: 'TimeoutError' }); }
   const failReason = e => e && e.name === 'TimeoutError' ? 'The local AI took too long, so key words were used.'
     : e && e.name === 'ReadError' ? 'The local AI’s replies could not be read, so key words were used.'
       : 'The local AI could not run' + (e && e.message ? ' (' + localAI(e.message).slice(0, 80) + ')' : '') + ', so key words were used.';
+  // an answer's sentences, for asking about one at a time (at most 12: the rest stay with the last)
+  function sentences(a) {
+    const s = String(a || '').split(/(?<=[.!?;])\s+|\n+/).map(x => x.trim()).filter(x => x.length > 3);
+    return s.length > 12 ? s.slice(0, 11).concat(s.slice(11).join(' ')) : s;
+  }
   // ask about each point in turn (Quilio's question, Quilio's reading of the reply); stop when the marks are reached
   async function askPoints(w, answer, list, o, need) {
-    const M = o.reader || QM(), limit = o.timeoutMs || TIMEOUT, ac = typeof AbortController === 'function' ? new AbortController() : null;
+    const M = readerOf(o), at = M.yesAt || YES_AT, limit = o.timeoutMs || (o.aiAll ? TIMEOUT_ALL : TIMEOUT), ac = typeof AbortController === 'function' ? new AbortController() : null;
     let timer = null, readable = 0, yes = 0;
     const out = new Map();
     const stop = new Promise((_, no) => { timer = setTimeout(() => { try { if (ac) ac.abort(); } catch (e) { } no(deadlineError()); }, Math.max(0, limit)); });
     stop.catch(() => { });
     try {
+      const parts = M.split ? sentences(answer) : [];
       for (const it of list) {
         if (yes >= need) break;
-        const r = await Promise.race([Promise.resolve().then(() => o.complete(M.promptFor(w.q, answer, claimOf(it.point)), { max_tokens: 3, stop: ['"', '}', '\n'], logprobs: 10, signal: ac && ac.signal })), stop]);
-        const py = r && typeof r === 'object' ? M.pYes(r.top) : null;
-        const v = py != null ? py >= YES_AT : M.readVerdict(r && typeof r === 'object' && 'text' in r ? r.text : r);
+        const ask = text => Promise.race([Promise.resolve().then(() => o.complete(M.promptFor(w.q, text, claimOf(it.point)), { max_tokens: 3, stop: ['"', '}', '\n'], logprobs: 10, signal: ac && ac.signal })), stop]);
+        const r = await ask(answer);
+        let py = r && typeof r === 'object' ? M.pYes(r.top) : null;
+        // not found in the whole answer: ask each sentence on its own, stop at the first that makes the point
+        if (py != null && py < at && parts.length > 1) for (const part of parts) {
+          const r2 = await ask(part), p2 = r2 && typeof r2 === 'object' ? M.pYes(r2.top) : null;
+          if (p2 != null && p2 > py) py = p2;
+          if (py >= at) break;
+        }
+        const v = py != null ? py >= at : M.readVerdict(r && typeof r === 'object' && 'text' in r ? r.text : r);
         if (v !== null) readable++;
         out.set(it.i, v === true); if (v === true) yes++;
       }
@@ -364,19 +405,31 @@
   }
 
   /* ================= marking a written answer =================
-     mark(w, answer, { complete, timeoutMs, why, subject }) -> { score, max, via: 'ai' | 'keywords' | 'rules', reason, flag,
+     mark(w, answer, { complete, timeoutMs, why, subject, reader, aiAll }) -> { score, max, via: 'ai' | 'keywords' | 'rules', reason, flag,
        points: [{ text, hit, by: 'keywords' | 'ai' | 'rules', asked }], ms, aiReady }
-     complete(prompt, opts) is the engine (QuilioAI.complete). Without it, the key-word result is the result. */
+     complete(prompt, opts) is the engine (QuilioAI.complete). Without it, the key-word result is the result.
+     reader: the question to the model ('cs', or QuilioMarker's by default). aiAll: the AI decides every point, key words
+     only stand in if the AI fails (Computer Science); otherwise the AI checks only the points the key words missed. */
   async function mark(w, answer, o) {
     o = o || {}; const t0 = Date.now(), base = instant(w, answer, o), max = w.marks, zero = ZERO.has(base.flag);
     const points = w.markScheme.map((p, i) => ({ text: p, hit: base.hits[i], by: zero ? 'rules' : 'keywords', asked: false }));
     const done = (via, reason) => ({ score: Math.min(max, count(points.map(p => p.hit))), max, via, reason: reason || '', flag: base.flag, points, ms: Date.now() - t0, aiReady: typeof o.complete === 'function' });
     if (zero) return done('rules', base.reason);
+    if (o.aiAll && typeof o.complete === 'function' && readerOf(o)) {
+      try {
+        const out = await askPoints(w, answer, w.markScheme.map((p, i) => ({ i, point: p })), o, Infinity);
+        out.forEach((v, i) => { points[i].asked = true; points[i].by = 'ai'; points[i].hit = v; });
+        return done('ai', '');
+      } catch (e) {
+        points.forEach((p, i) => { p.hit = base.hits[i]; p.by = 'keywords'; p.asked = false; });
+        return done('keywords', failReason(e));
+      }
+    }
     if (base.flag) return done('keywords', base.reason);
     const need = max - base.score;
     if (need <= 0) return done('keywords', 'Every mark was found by key words.');
     if (typeof o.complete !== 'function') return done('keywords', o.why != null ? o.why : NO_AI);
-    const M = o.reader || QM(); if (!M || !M.promptFor) return done('keywords', 'The local AI is not on this page.');
+    const M = readerOf(o); if (!M || !M.promptFor) return done('keywords', 'The local AI is not on this page.');
     // short schemes: every missed point is asked about (own words often share no key word); long ones: the points the answer touches, nearest first
     const list = w.markScheme.map((p, i) => ({ i, point: p, near: base.near[i] })).filter(it => !points[it.i].hit && (w.markScheme.length <= 4 || it.near > 0)).sort((a, b) => b.near - a.near);
     if (!list.length) return done('keywords', 'None of the missing points is mentioned, so the AI had nothing to check.');
@@ -425,7 +478,7 @@
   const who = p => p.by === 'ai' ? 'local AI' : p.by === 'rules' ? 'fair-play rule' : 'key words';
   const CHECK = ' Check your answer against the mark scheme as well.';
   function byLine(r) {
-    if (r.via === 'ai') return `<p class="lm-by is-ai">${ICON}<span><b>Marked by local AI on your device.</b> Key words gave the first marks, then the AI checked the points they missed.</span></p>`;
+    if (r.via === 'ai') return `<p class="lm-by is-ai">${ICON}<span><b>Marked by local AI on your device.</b> ${S.o.aiAll ? 'The AI checked every mark-scheme point.' : 'Key words gave the first marks, then the AI checked the points they missed.'}</span></p>`;
     if (r.via === 'rules') return `<p class="lm-by">${ICON}<span><b>Fair-play rule.</b> ${esc(r.reason)}</span></p>`;
     if (r.flag || r.score >= r.max || r.aiReady) return `<p class="lm-by">${ICON}<span><b>Marked by key words on your device.</b> ${esc(r.reason)}${r.score >= r.max ? '' : CHECK}</span></p>`;
     return `<p class="lm-by">${ICON}<span><b>Quick marking by key words.</b> ${esc(r.reason)}${CHECK}</span></p>`;
@@ -444,7 +497,7 @@
     const r = S.results.get(it.key), busy = S.busy.has(it.key), open = r && r.via !== 'rules', msg = S.msg === it.key;
     return `<div class="lm-row"><button class="btn btn-small" type="button" data-lm="mark"${busy ? ' disabled' : ''}>${r ? 'Mark again' : 'Mark my answer'}</button>` +
       (!r && it.saved != null ? `<span class="lm-last">Last mark: <b>${esc(it.saved)}/${esc(it.w.marks)}</b></span>` : '') + `</div>` +
-      `<div class="lm-out" role="status">${r ? resultHtml(it, r, busy) : msg ? `<p class="lm-by">${ICON}<span>${esc(RULE.blank)}</span></p>` : ''}</div>` +
+      `<div class="lm-out" role="status">${r ? resultHtml(it, r, busy) : busy ? `<p class="lm-by lm-pending">${ICON}<span><i class="lm-spin" aria-hidden="true"></i>The local AI is reading your answer, one mark-scheme point at a time…</span></p>` : msg ? `<p class="lm-by">${ICON}<span>${esc(RULE.blank)}</span></p>` : ''}</div>` +
       (open ? '' : `<details class="lm-scheme"><summary>Mark scheme</summary>${anyOf(it)}${schemeHtml(it, null)}${it.model ? `<div class="lm-model">${it.model}</div>` : ''}</details>`);
   }
   function block(it) { S.items.set(it.key, it); kick(); return `<div class="lm" data-lm-key="${esc(it.key)}">${inner(it)}</div>`; }
@@ -463,11 +516,21 @@
     if (!answer.trim()) { S.results.delete(k); S.msg = k; repaint(k); if (ta) ta.focus(); return; }
     S.msg = null;
     const av = availability(), A = engine();
+    if (av.use && S.o.aiAll) {
+      // the site asks for the AI to decide every point: no key-word result first
+      S.busy.add(k); S.results.delete(k); repaint(k);
+      let r;
+      try { r = await mark(it.w, answer, { subject: subject(), complete: A.complete, reader: S.o.reader, aiAll: true }); }
+      catch (e) { r = Object.assign(await mark(it.w, answer, { subject: subject() }), { reason: failReason(e) }); }
+      S.busy.delete(k); S.results.set(k, r); repaint(k, true);
+      if (r.via !== 'rules' && typeof S.o.saved === 'function') { try { await S.o.saved(k, r); } catch (e) { } repaint(k, true); }
+      return;
+    }
     let r = await mark(it.w, answer, { subject: subject(), why: av.why });
     if (av.use && !r.flag && r.score < r.max) {
       S.busy.add(k); S.results.set(k, r); repaint(k);
       const quick = r;
-      try { r = await mark(it.w, answer, { subject: subject(), complete: A.complete }); } catch (e) { r = Object.assign({}, quick, { reason: failReason(e) }); }
+      try { r = await mark(it.w, answer, { subject: subject(), complete: A.complete, reader: S.o.reader }); } catch (e) { r = Object.assign({}, quick, { reason: failReason(e) }); }
       S.busy.delete(k);
     }
     S.results.set(k, r); repaint(k, true);
@@ -488,7 +551,7 @@
     dl.hidden = true; cancel.hidden = true; bar.hidden = true; meter.hidden = true;
     if (ready) {
       t.textContent = 'Marked by local AI on your device.';
-      s.textContent = 'Key words give marks at once, then the AI checks the points they missed. Nothing you write leaves this device.' + (st.phase === 'loading' ? ' Starting the AI…' : '');
+      s.textContent = (S.o.aiAll ? 'The AI checks every mark-scheme point in your answer.' : 'Key words give marks at once, then the AI checks the points they missed.') + ' Nothing you write leaves this device.' + (st.phase === 'loading' ? ' Starting the AI…' : '');
     } else if (busy) {
       t.textContent = st.phase === 'verifying' ? 'Checking the download…' : 'Downloading the local AI…';
       s.textContent = 'Answers are marked by key words until it is ready.';

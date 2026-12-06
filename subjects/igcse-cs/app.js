@@ -1,6 +1,6 @@
 import {practiceSections, practiceView} from './exam/view.mjs?v=editor';
-import {PAPER1} from './content-p1.js';
-import {PAPER2} from './content-p2.js?v=2';
+import {PAPER1} from './content-p1.js?v=2';
+import {PAPER2} from './content-p2.js?v=3';
 import {TOOLS, mountTool} from './tools.js?v=cs-4';
 import {buildTerms, termsPage, mountTerms} from './terms.js?v=2';
 import {mountFx} from './fx.js';
@@ -8,6 +8,7 @@ import {revisePage, mountRevise, dueCount} from './revise.js?v=3';
 import {SCENES, mountScene, unmountScene} from './scenes.js';
 import {SIMS, mountSim} from './sims.js?v=cs-4';
 import {diagramFor} from './diagrams.js?v=4';
+import {guidedPage, mountGuided} from './guided.js?v=5';
 import {figuresAt, hasFigures} from './figures.js?v=2';
 import {testsPage, mountTests} from './tests.js?v=2';
 
@@ -138,6 +139,7 @@ function parse() {
   if (parts[0] === 'exam') return {page: 'exam', section: Object.hasOwn(practiceSections, parts[1]) ? parts[1] : 'pseudocode'};
   if (parts[0] === 'revise') return {page: 'revise'};
   if (parts[0] === 'test') return {page: 'test'};
+  if (parts[0] === 'guided') return {page: 'guided'};
   if (parts[0] === 'terms') return {page: 'terms', view: parts[1] || 'topic', f: parts[2] || ''};
   if (parts[0] === 'activities') return {page: 'activities', topic: topicById(parts[1])?.id, kind: topicById(parts[1]) ? parts[2] : undefined, rest: topicById(parts[1]) && parts[2] ? parts.slice(3) : []};
   if (parts[0] === 'tools') return {page: 'tools', tool: ALLTOOLS.find(x => x.id === parts[1])?.id || ALLTOOLS[0].id};
@@ -163,6 +165,7 @@ function shell(body) {
         ${link(href('terms'), 'Key terms', route.page === 'terms')}
         ${link(href('tools'), 'Simulations', route.page === 'tools')}
         ${link(href('test'), 'Tests', route.page === 'test')}
+        ${link(href('guided'), 'Guided practice', route.page === 'guided')}
         ${link(href('exam'), 'Exam desk', route.page === 'exam')}
         ${link(href('activities'), 'Class activities', route.page === 'activities', '', 'Class activities for teachers')}
       </nav>
@@ -450,7 +453,7 @@ let drafts = {};
 // (the one Chemistry uses) checks the points they missed, if the student has downloaded it.
 const marker = window.LocalMarker || {mount() {}, note: () => '',   // if that script did not load, the mark scheme is still there to read
   block: ({points, model}) => `<details class="lm-scheme"><summary>Mark scheme</summary><ul class="lm-pts is-plain">${points.map(p => `<li><span class="lm-pt">${p}</span></li>`).join('')}</ul>${model}</details>`};
-marker.mount({topics: TOPICS, saved: async (key, r) => {
+marker.mount({topics: TOPICS, reader: 'cs', aiAll: true, saved: async (key, r) => {
   const first = store.written[key] == null;
   store.written[key] = r.score; save();
   if (first && await earn(10, 'IGCSE written answer marked', 'written/' + key)) toast(`Saved ${r.score}/${r.max} · +10 GIS Points`);
@@ -533,7 +536,7 @@ function activitiesView() {
 function render(focus = false) {
   route = parse();
   shell.enter = focus;
-  const body = route.page === 'exam' ? practiceView(route.section) : route.page === 'activities' ? activitiesView() : route.page === 'topic' ? topicPage() : route.page === 'tools' ? toolsPage() : route.page === 'terms' ? termsPage(TOPICS, route.view, route.f) : route.page === 'revise' ? revisePage() : route.page === 'test' ? testsPage() : home();
+  const body = route.page === 'exam' ? practiceView(route.section) : route.page === 'activities' ? activitiesView() : route.page === 'topic' ? topicPage() : route.page === 'tools' ? toolsPage() : route.page === 'terms' ? termsPage(TOPICS, route.view, route.f) : route.page === 'revise' ? revisePage() : route.page === 'test' ? testsPage() : route.page === 'guided' ? guidedPage() : home();
   document.body.classList.toggle('cs-ide', route.page !== 'home');
   document.body.classList.toggle('ac-focus', route.page === 'activities' && route.kind === 'do');
   app.innerHTML = shell(body);
@@ -553,6 +556,9 @@ function render(focus = false) {
   if (route.page === 'terms') mountTerms(app, () => render());
   if (route.page === 'revise') mountRevise(app, TOPICS, () => TOPICS.map(t => [t.id, topicStats(t).mastery]).sort((a, b) => a[1] - b[1]).map(x => x[0]), (n, label, claim) => earn(n, label, claim));
   if (route.page === 'test') mountTests(app, TOPICS, (tid, qi) => { const key = `${tid}:${qi}`; if (!store.mcq[key]) { store.mcq[key] = 1; save(); earn(3, 'IGCSE question correct', 'mcq/' + key); } });
+  if (route.page === 'guided') mountGuided(app, TOPICS, {inline, codeBlock, table,
+    onMcq: (tid, qi) => { const key = `${tid}:${qi}`; if (!store.mcq[key]) { store.mcq[key] = 1; save(); earn(3, 'IGCSE question correct', 'mcq/' + key); } },
+    onWritten: async (key, r) => { const first = store.written[key] == null; store.written[key] = r.score; save(); if (first && await earn(10, 'IGCSE written answer marked', 'written/' + key)) toast('+10 GIS Points'); }});
   if (route.page === 'home') mountScene(app.querySelector('.lp-scene'), home.scene); else unmountScene();
   mountFx(app, focus);
   if (route.page === 'tools') { const root = document.getElementById('tool-root'); if (SIMS.some(x => x.id === route.tool)) mountSim(route.tool, root); else mountTool(route.tool, root); }
@@ -562,7 +568,7 @@ function render(focus = false) {
   // the same for the lesson files, which become a sideways strip on narrow screens
   const file = app.querySelector('.ide-file.on');
   if (file && matchMedia('(max-width: 980px)').matches) { const strip = file.closest('.ide-files'); strip.scrollLeft = file.parentElement.offsetLeft - 12; }
-  document.title = (route.page === 'exam' ? 'Exam Practice Desk · ' : route.page === 'topic' ? topicById(route.topic).title + ' · ' : route.page === 'tools' ? 'Simulations & tools · ' : route.page === 'test' ? 'Tests · ' : route.page === 'terms' ? 'Key terms · ' : route.page === 'revise' ? 'Revision · ' : route.page === 'activities' ? (route.topic ? `Class activities · ${topicById(route.topic).title} · ` : 'Class activities · ') : '') + 'IGCSE Computer Science | Fresh';
+  document.title = (route.page === 'exam' ? 'Exam Practice Desk · ' : route.page === 'topic' ? topicById(route.topic).title + ' · ' : route.page === 'tools' ? 'Simulations & tools · ' : route.page === 'test' ? 'Tests · ' : route.page === 'guided' ? 'Guided practice · ' : route.page === 'terms' ? 'Key terms · ' : route.page === 'revise' ? 'Revision · ' : route.page === 'activities' ? (route.topic ? `Class activities · ${topicById(route.topic).title} · ` : 'Class activities · ') : '') + 'IGCSE Computer Science | Fresh';
   if (route.page === 'home' && location.hash === '#topics') { const el = document.getElementById('topics'); if (el) { el.scrollIntoView({block: 'start'}); return; } }
   if (focus) { window.scrollTo({top: 0}); document.getElementById('main')?.focus({preventScroll: true}); }
 }
