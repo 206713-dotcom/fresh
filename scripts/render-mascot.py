@@ -8,9 +8,10 @@ from PIL import Image
 # arms raised out to the sides, clear of the head: shoulders moved out, then turned up
 UP = lambda l, r, stretch=1, out=6.2: (f'.fa-arm-l{{--x:-{out}!important;rotate:z {l}deg;scale:1 {stretch}}} '
                                         f'.fa-arm-r{{--x:{out}!important;rotate:z {r}deg;scale:1 {stretch}}}')
+# sitting: legs out in front. Each leg and shoe is placed from its hip (fa-leg-l / fa-leg-r in fresh-shop.js, 5.4 units down)
 SIT = ('.fa-stage{translate:0 calc(var(--u)*2)} '
-       '.fa-leg{transform:translate3d(calc(var(--x)*var(--u)),calc(var(--u)*5.6),calc(var(--u)*2.4)) rotateX(-90deg)!important} '
-       '.fa-shoe{transform:translate3d(calc(var(--x)*var(--u)),calc(var(--u)*5.1),calc(var(--u)*4.4)) rotateX(-90deg)!important} '
+       '.fa-leg{transform:translate3d(0,calc(var(--u)*.2),calc(var(--u)*2.4)) rotateX(-90deg)!important} '
+       '.fa-shoe{transform:translate3d(0,calc(var(--u)*-.3),calc(var(--u)*4.4)) rotateX(-90deg)!important} '
        '.fa-arm-l,.fa-arm-r{rotate:x -38deg}')
 KICK = lambda s: (f'.fa-leg:nth-of-type(1),.fa-shoe:nth-of-type(2){{--y-off:{s}}}')
 # name: (yaw, face, extra css)
