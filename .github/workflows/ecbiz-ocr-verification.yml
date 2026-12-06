@@ -1,44 +1,53 @@
-name: EcBiz OCR under the production security policy
+name: EcBiz verify live camera and answers
 on:
   push:
     branches: [codex/ecbiz-camera-ocr-worked-answers]
 permissions:
-  contents: write
+  contents: read
 jobs:
   verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: codex/ecbiz-ocr-production-policy
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Build the WASM-only OCR reader and extract model assets
-        shell: bash
+      - name: Check model answer coverage
+        run: node --test subjects/economics/tests/model-answers.test.mjs
+      - name: Install browser test runner
         run: |
-          npm install --prefix "$RUNNER_TEMP/ecbiz" --no-audit --no-fund paddleocr@1.2.1 onnxruntime-web@1.24.3 js-yaml@4.1.1 esbuild@0.25.12 playwright@1.56.1
-          base="$PWD/subjects/economics/site/ocr"
-          cd "$RUNNER_TEMP/ecbiz"
-          printf '%s\n' 'export { PaddleOcrService, parseRecognitionDictionary } from "paddleocr";' 'import * as ort from "onnxruntime-web/wasm"; export {ort};' > entry.mjs
-          ./node_modules/.bin/esbuild entry.mjs --bundle --minify --format=esm --platform=browser --legal-comments=external --outfile="$base/runtime/paddleocr-csp.mjs"
-          tar -xOf "$base/models/PP-OCRv5_mobile_det.tar" inference.onnx > "$base/models/PP-OCRv5_mobile_det.onnx"
-          tar -xOf "$base/models/en_PP-OCRv5_mobile_rec.tar" inference.onnx > "$base/models/en_PP-OCRv5_mobile_rec.onnx"
-          tar -xOf "$base/models/en_PP-OCRv5_mobile_rec.tar" inference.yml > rec.yml
-          node -e 'const yaml = require("js-yaml");const {PostProcess} = yaml.load(require("node:fs").readFileSync("rec.yml", "utf8")); process.stdout.write(PostProcess.character_dict.join("\n") + "\n");' > "$base/models/en_PP-OCRv5_mobile_rec.txt"
-          for license in node_modules/paddleocr/LICENSE*; do
-            if [[ -f "$license" ]]; then cp "$license" "$base/licenses/paddleocr-ts-LICENSE"; fi
-          done
-      - name: Save the browser runtime to the verification branch
-        shell: bash
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add subjects/economics/site/ocr
-          if ! git diff --cached --quiet; then
-            git commit -m "Package the CSP-compatible Economics OCR runtime"
-            git push origin HEAD
-          fi
-      - name: Exercise capture, upload, OCR and Practice in Chromium and WebKit
-        run: |
+          npm install --prefix "$RUNNER_TEMP/ecbiz" --no-audit --no-fund playwright@1.56.1
           "$RUNNER_TEMP/ecbiz/node_modules/.bin/playwright" install --with-deps chromium webkit
-          NODE_PATH="$RUNNER_TEMP/ecbiz/node_modules" node subjects/economics/tests/photo-camera.test.cjs
+      - name: Exercise the deployed Economics page
+        shell: bash
+        run: |
+          base='https://gisfresh.me'
+          temp="$RUNNER_TEMP/econ-live.html"
+          for i in {1..24}; do
+            if curl --fail --silent --show-error --max-time 15 "$base/subjects/economics/index.html?ocr-policy=$i" -o "$temp" && grep -q 'photo-answer.js?v=camera-ocr-4' "$temp" && grep -q 'tools.js?v=worked-answers-4' "$temp"; then
+              echo "Production Economics HTML has the camera and model-answer changes"
+              ECON_VERIFY_LIVE_ORIGIN="$base" NODE_PATH="$RUNNER_TEMP/ecbiz/node_modules" node subjects/economics/tests/photo-camera.test.cjs
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "The production page did not serve the expected scripts"
+          exit 1
+  model:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: codex/ecbiz-ocr-production-policy
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run the actual Economics model under the production script policy
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ecbiz" --no-audit --no-fund playwright@1.56.1
+          "$RUNNER_TEMP/ecbiz/node_modules/.bin/playwright" install --with-deps chromium
+          ECON_VERIFY_LOCAL_AI=only NODE_PATH="$RUNNER_TEMP/ecbiz/node_modules" node subjects/economics/tests/photo-camera.test.cjs
