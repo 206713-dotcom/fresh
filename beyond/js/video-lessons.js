@@ -304,7 +304,7 @@
 
   /* ---------- the player ---------- */
   let stopActive = null;
-  function player(root, v, id) {
+  function player(root, v, id, opt) {
     const S = v.scenes, KEY = 'bx.vl.pos.' + id, picks = {};
     root.innerHTML = `<div class="vl-player film"><div class="film-stage vl-stage" tabindex="0" role="group" aria-roledescription="video" aria-label="Video lesson: ${esc(v.title)}. Space plays or pauses; the arrow keys skip 10 seconds."><canvas width="${W}" height="${H}" aria-hidden="true"></canvas><div class="fm-ov vl-ov" aria-hidden="true"></div><button type="button" class="film-big" aria-label="Play the video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><div class="vl-try" hidden><p><b>Your turn.</b> Take as long as you need.</p><button type="button" class="btn small vl-go">Show me ▶</button></div></div>
       <div class="vl-cap" aria-live="off"><span></span></div>
@@ -407,7 +407,7 @@
     ccB.addEventListener('click', () => { cc = !cc; store.set('bx.vl.cc', cc); tog(ccB, cc); capEl.hidden = !cc; capNow = null; draw(); });
     stopB.addEventListener('click', () => { stopTry = !stopTry; store.set('bx.vl.stop', stopTry); tog(stopB, stopTry); });
     $('.vl-fs').addEventListener('click', () => { const el = $('.vl-player'); if (document.fullscreenElement) document.exitFullscreen(); else { const p = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen ? el.webkitRequestFullscreen() : null; if (p && p.then) p.then(() => { try { screen.orientation.lock('landscape').catch(() => { }); } catch (e) { } }, () => { }); } });
-    const onKey = e => { const tg = e.target || {}; if (!root.isConnected || e.ctrlKey || e.metaKey || e.altKey) return; if (tg !== stage && (/^(input|textarea|select|button|a|summary)$/i.test(tg.tagName || '') || tg.isContentEditable)) return; if (e.key === ' ' || e.key === 'k') { e.preventDefault(); toggle(); } else if (e.key === 'ArrowRight') seek(T + 10); else if (e.key === 'ArrowLeft') seek(T - 10); };
+    const onKey = e => { const tg = e.target || {}; if (!root.isConnected || e.ctrlKey || e.metaKey || e.altKey) return; if (opt && opt.local && !root.contains(tg)) return; if (tg !== stage && (/^(input|textarea|select|button|a|summary)$/i.test(tg.tagName || '') || tg.isContentEditable)) return; if (e.key === ' ' || e.key === 'k') { e.preventDefault(); toggle(); } else if (e.key === 'ArrowRight') seek(T + 10); else if (e.key === 'ArrowLeft') seek(T - 10); };
     document.addEventListener('keydown', onKey);
     const onVis = () => { if (document.hidden && playing) set(false); }; document.addEventListener('visibilitychange', onVis);
     let ro = null; if (window.ResizeObserver) { ro = new ResizeObserver(() => { if (!playing) draw(); }); ro.observe(c); }
@@ -454,6 +454,17 @@
     hub(view);
   }
   const stop = () => { if (current) { current.stop(); current = null; } };
+  // a lecture page plays its video where its film used to be (keys work only inside the player there)
+  function embed(host, id) {
+    let dead = false, me = null;
+    host.innerHTML = '<p class="cr-wait">Loading the video lesson…</p>';
+    load(id).then(raw => withAudio(id, raw)).then(v => {
+      if (dead || !host.isConnected) return;
+      host.innerHTML = `<div class="vl-main"></div><p class="vl-embed-more"><a href="#video/${id}">Open the video lesson with its chapters ›</a></p>`;
+      if (current) current.stop(); me = current = player(host.firstChild, v, id, { local: 1 });
+    }).catch(() => { if (!dead) host.innerHTML = banner(id); });
+    return () => { dead = true; if (me) { me.stop(); if (current === me) current = null; } };
+  }
   const banner = id => READY[id] ? `<a class="panel vl-banner" href="#video/${id}"><span class="vl-play" aria-hidden="true">▶</span><span><b>Watch the video lesson</b><small>${READY[id]} minutes, narrated, with worked examples, questions and an exam-style question</small></span></a>` : '';
-  window.BVL = { cur: () => current, add, load, page, stop, banner, has: id => !!READY[id], READY, KIT, _prepare: Core.prepare, _overlay: overlay, _paint: paintItems, _player: player };
+  window.BVL = { cur: () => current, add, load, page, stop, banner, embed, has: id => !!READY[id], READY, KIT, _prepare: Core.prepare, _overlay: overlay, _paint: paintItems, _player: player };
 })();

@@ -577,3 +577,4 @@ main#view:focus, main#view:focus-visible { outline: none; }
   .vl-try { font-size: 13px; gap: 8px; padding: 6px 6px 6px 14px; } .vl-try .btn { min-height: 40px; padding: 0 14px; }
   .vl-fit { inset: 5% 4% 7% 4.5%; } .vl-fit.has-fig { right: 41%; }
 }
+.vl-embed { margin: 0 0 22px; } .vl-embed-more { margin: 8px 2px 0; font-size: .92em; }
