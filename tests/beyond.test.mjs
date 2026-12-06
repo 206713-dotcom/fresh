@@ -20,9 +20,14 @@ test('the content checker passes once content exists', { skip: !written.length &
   assert.match(r.stdout, /No problems/);
 });
 
-test('no external requests: the CSP is self-only and nothing is loaded from another host', () => {
+test('no external requests: the CSP allows only the media and visit-counter hosts, and nothing else is loaded from another host', () => {
   const html = read('index.html');
-  assert.match(html, /default-src 'self'/); assert.match(html, /connect-src 'self';/); assert.match(html, /script-src 'self' 'unsafe-inline';/);
+  // two outside hosts only: the fresh-media site for MP3 narration and GoatCounter for anonymous visit counts
+  const OK = new Set(["'self'", "'unsafe-inline'", "'none'", 'data:', 'blob:', 'https://junyi-chai.github.io', 'https://gisfresh.goatcounter.com', 'https://gc.zgo.at']);
+  const csp = (html.match(/Content-Security-Policy" content="([^"]*)"/) || [])[1] || '';
+  assert.match(csp, /default-src 'self'/);
+  for (const d of csp.split(';').map(x => x.trim()).filter(Boolean)) for (const v of d.split(/\s+/).slice(1)) assert.ok(OK.has(v), `CSP ${d.split(' ')[0]} allows only known sources, not ${v}`);
+  assert.match(csp, /media-src 'self' blob: https:\/\/junyi-chai\.github\.io/, 'narration audio may come from fresh-media');
   assert.doesNotMatch(html, /(?:src|href)="https?:/, 'no external src or href');
   for (const f of readdirSync(path.join(B, 'js')).filter(f => f.endsWith('.js') && f !== 'katex.min.js')) {
     const s = read('js/' + f);

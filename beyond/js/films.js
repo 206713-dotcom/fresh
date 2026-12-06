@@ -29,7 +29,7 @@
   function load(parts) {
     return Promise.all([...new Set(parts)].map(p => fetch(`films/${p}.json?v=b3`).then(r => r.ok ? r.json() : null).catch(() => null))).then(list => {
       FILMS = []; BYL = {};
-      list.forEach(d => { if (!d || !Array.isArray(d.films)) return; d.films.forEach(f => { if (!f || !f.lecture || !Array.isArray(f.scenes)) return; const g = prep(f); if (!g.scenes.length) return; FILMS.push(g); (BYL[g.lecture] = BYL[g.lecture] || []).push(g); }); });
+      list.forEach(d => { if (!d || !Array.isArray(d.films)) return; d.films.forEach(f => { if (!f || !f.lecture || !Array.isArray(f.scenes) || (window.BVL && BVL.has(f.lecture))) return; /* a lecture with a video lesson shows that instead */ const g = prep(f); if (!g.scenes.length) return; FILMS.push(g); (BYL[g.lecture] = BYL[g.lecture] || []).push(g); }); });
       return FILMS;
     });
   }

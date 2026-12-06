@@ -5,8 +5,8 @@ const ecbizMarking = (() => {
   function questionData(id) {
     if (!id.startsWith('mock-')) {
       if (!practiceReady) {
-        for (const { id, q, marks, case: context, scheme, note, options, calculation, sourceItems } of questions) {
-          if (!options) banks.set(id, { prompt: q, marks, context, scheme, note, calculation, sourceItems });
+        for (const { id, q, marks, case: context, scheme, note, model, options, calculation, sourceItems } of questions) {
+          if (!options) banks.set(id, { prompt: q, marks, context, scheme, note, model, calculation, sourceItems });
         }
         practiceReady = true;
       }
@@ -30,7 +30,7 @@ const ecbizMarking = (() => {
   }
 
   const status = document.querySelector('#marking-status');
-  const trainedMarkerURL = new URL('economics-written-marker.mjs?v=photo-answer-1', document.currentScript.src);
+  const trainedMarkerURL = new URL('economics-written-marker.mjs?v=answer-repair-1', document.currentScript.src);
   const calculationURL = new URL('calculation-marker.mjs?v=1', document.currentScript.src);
   const sourceItemsURL = new URL('source-item-marker.mjs?v=1', document.currentScript.src);
   const workerURL = new URL('local-marker-worker.js', document.currentScript.src);
@@ -225,8 +225,22 @@ const ecbizMarking = (() => {
   async function requestModelAnswer(id, report) {
     const question = questionData(id);
     if (!question?.scheme || question.diagram) return '';
-    const result = await enqueue(() => withTextMarker(marker => marker.generateModelAnswer(question, report)));
-    return modelAnswer(result, question.marks);
+    let result;
+    if (question.calculation) {
+      const { markCalculation } = await import(calculationURL);
+      result = markCalculation(question, '');
+    } else if (question.sourceItems) {
+      const { markSourceItems } = await import(sourceItemsURL);
+      result = markSourceItems(question, '');
+    }
+    if (!result?.modelResponse) {
+      try {
+        result = await enqueue(() => withTextMarker(marker => marker.generateModelAnswer(question, report)));
+      } catch (error) {
+        console.warn('Economics model answer module unavailable', error);
+      }
+    }
+    return modelAnswer(result || {modelAnswerGuide: [question.scheme, question.note].filter(Boolean).join('\n\n')}, question.marks);
   }
 
   const download = document.querySelector('#marking-download-start');
@@ -316,11 +330,16 @@ const ecbizMarking = (() => {
     if (!result) return '';
     const verified = result.modelResponseVerified === true && !result.diagram;
     const guidance = result.diagram && result.modelResponse;
-    if (!result.modelResponse || (!guidance && !verified)) {
+    if (result.modelAnswerGuide) {
+      return '<details class="review-disclosure" open><summary>Answer guide from the mark scheme</summary>' +
+        '<div class="review-disclosure-body"><p>This guide lists the points and reasoning the question rewards.</p>' +
+        '<div class="mark-scheme">' + escapeHtml(result.modelAnswerGuide).replace(/\n/g, '<br>') + '</div></div></details>';
+    }
+    if (!result.modelResponse || (!guidance && !verified && !result.modelResponseExample)) {
       return id && !result.diagram && Number.isInteger(result.score)
         ? window.EconPractice?.modelAnswerAction(id) || '' : '';
     }
-    const title = guidance ? 'How to draw the diagram' : 'Model answer';
+    const title = guidance ? 'How to draw the diagram' : result.modelResponseExample ? 'Worked example' : 'Model answer';
     const note = verified ? '<p><strong>Checked by the Economics marker · ' +
       escapeHtml(marks) + ' / ' + escapeHtml(marks) + '</strong></p>' : '';
     const paragraphs = result.modelResponse.split(/\n\s*\n/).map(part =>
@@ -337,4 +356,5 @@ const ecbizMarking = (() => {
 
   return { grade, feedback, scheme, modelAnswer, requestModelAnswer, reviewReason:markReviewReason, blank: { score: 0, feedback: 'No answer submitted.' } };
 })();
+
 

@@ -88,9 +88,9 @@ test('Practice runs the workspaces’ own markers, loaded from their original fi
   const biz = read('subjects/business/learn/site/practice.js'), econ = read('subjects/economics/site/practice.js');
   assert.match(biz, /'\.\.\/js\/views\/ai-marker\.js/, 'Business loads the workspace marker');
   // the marker files are owned by the Economics workspace: Practice loads them as they are, whatever their version
-  assert.match(econ, /'trained-marker\.js\?v=\d+'/, 'Economics loads the workspace marker');
+  assert.match(econ, /'economics-written-marker\.mjs\?v=[\w-]+'/, 'Economics loads the workspace marker');
   assert.match(econ, /'marking-model-cache\.js\?v=\d+'/, 'Economics checks the shared model cache');
-  assert.ok(existsSync(path.join(root, 'subjects/economics/trained-marker.js')) && existsSync(path.join(root, 'subjects/economics/marking-model-cache.js')), 'the marker files stay in the workspace');
+  assert.ok(existsSync(path.join(root, 'subjects/economics/economics-written-marker.mjs')) && existsSync(path.join(root, 'subjects/economics/marking-model-cache.js')), 'the marker files stay in the workspace');
   for (const page of ['subjects/business/learn/index.html', 'subjects/economics/index.html']) {
     const html = read(page);
     // Practice is a main entry in the top bar, not tucked away in a menu
