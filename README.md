@@ -25,6 +25,15 @@ Fresh is a student-led organisation. These are the people who run it and the peo
 
 Since 1958 was made by Team Concinendial: Semin Cheon (Managing Head), Ian Lee (Team Leader) and Junyi Chai (Advisor for mobile experience). The full list, site by site, is under [Who built what](#who-built-what).
 
+## Two repositories
+
+Fresh is split across two repositories so the site stays under the GitHub Pages 1 GB limit:
+
+- **[206713-dotcom/fresh](https://github.com/206713-dotcom/fresh)** (this one): every page, script, style and data file, served at gisfresh.me.
+- **[Junyi-chai/fresh-media](https://github.com/Junyi-chai/fresh-media)**: every MP3 (narration and sound), served at https://junyi-chai.github.io/fresh-media/. Each file sits at the same path it would have here, for example `subjects/chemistry/audio/vl/igcse-t1.mp3`.
+
+New MP3s go in fresh-media, not here. Their timing and caption files (JSON, VTT) stay here.
+
 ## Why we built Fresh
 
 Revision can involve finding notes in one place, looking for practice in another, and keeping track of what you have already understood somewhere else. Fresh brings those steps together. Students contribute the subjects they know, and the hub gives each project a place alongside the others. Our aim is for someone to find a topic and start practising without setting up an account.
