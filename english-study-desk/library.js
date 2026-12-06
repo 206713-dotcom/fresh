@@ -1,9 +1,6 @@
 const textLibrary = {
   hullabaloo:{
     author:"Kiran Desai", type:"Prose", years:[2026,2027,2028],
-    overview:"Sampath escapes everyday life in Shahkot, only to discover that other people can turn his retreat into a public spectacle.",
-    characters:"Sampath wants space from the town’s expectations. Mr Chawla sees an opportunity in his son’s reputation. Kulfi approaches the orchard through her fascination with food.",
-    themes:"Freedom and expectation, the making of a reputation, and the gap between private desire and public interpretation.",
     moments:[
       ["Sampath moves to the tree","The orchard offers physical space and distance from town. Contrast the freedom of the move with the growing presence of visitors. The same setting changes meaning as more people claim a stake in it."],
       ["The monkeys become a public problem","Compare how different groups react to the monkeys. Desai’s shifting attention makes a problem at the orchard expose competing priorities across Shahkot."]
@@ -11,9 +8,6 @@ const textLibrary = {
   },
   midsummer:{
     author:"William Shakespeare", type:"Drama", years:[2026,2027],
-    overview:"Lovers, fairies and amateur actors cross paths in the forest, where mistakes about love and identity become visible to the audience.",
-    characters:"Hermia resists the marriage her father demands. Oberon and Puck intervene in the lovers’ lives. Bottom’s confidence carries the mechanicals’ performance through its mishaps.",
-    themes:"Love and perception, authority and freedom, transformation, and the audience’s role in making theatre.",
     moments:[
       ["Puck mistakes Lysander for Demetrius","The audience can recognise the error as it happens. Describe how the gap between intention and action shapes the comedy of the next scene."],
       ["The mechanicals perform Pyramus and Thisbe","Consider their explanations of props and staging alongside the court’s interruptions. Shakespeare lets two audiences experience the same performance at once."]
@@ -58,13 +52,13 @@ function textsView(id) {
   if (Object.hasOwn(textLibrary,id)) {
     const book = textLibrary[id];
     const topic = timedTopics[id];
-    return panel(topic.title,"<p>"+book.author+" · "+book.type+"</p><p>"+book.overview+"</p>"+textEligibility(book))+
-      panel("Characters","<p>"+book.characters+"</p>")+panel("Themes","<p>"+book.themes+"</p>")+
+    return `<p class="set-text-byline">${book.author} · ${book.type} · ${textEligibility(book)}</p>`+
+      setTextGuideView(id)+
       panel("Key moments",book.moments.map(([title,analysis])=>"<h3>"+title+"</h3><p>"+analysis+"</p>").join(""))+
       panel("Practice questions",list(topic.questions.slice(0,topic.taskCount).map((q,index)=>link("#timed/"+id+"/"+index,q.prompt))));
   }
   return '<div class="cards text-library">'+Object.entries(textLibrary).map(([key,book])=>
-    '<a class="card" href="#texts/'+key+'"><span class="tile blue">'+icon("book")+'</span><h3>'+timedTopics[key].title+'</h3><p>'+book.author+' · '+book.type+'</p>'+textEligibility(book)+'</a>'
+    '<a class="card" href="#texts/'+key+'"><span class="tile blue">'+icon("book")+'</span><h3>'+timedTopics[key].title+'</h3><p>'+book.author+' · '+book.type+'<br>'+setTextGuides[key].entries.length+(book.type === "Prose" ? ' chapters' : ' scenes')+' · illustrated video guide</p>'+textEligibility(book)+'</a>'
   ).join("")+'</div>';
 }
 

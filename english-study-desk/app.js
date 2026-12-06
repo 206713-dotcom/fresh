@@ -178,12 +178,14 @@ function updateExamYear(event) {
 }
 
 function render() {
+  stopSetTextPlayer();
   clearInterval(timerInterval);
   const [raw, sub, detail] = location.hash.slice(1).split("/");
   const route = raw === "lesson" && lesson(sub) ? "lesson" : Object.hasOwn(titles,raw) ? raw : "home";
   const currentLesson = route === "lesson" ? lesson(sub) : null;
   const category = ["practice","lessons"].includes(route) ? cat(sub) : null;
-  const title = currentLesson?.[2] || category?.title || titles[route];
+  const guide = route === "texts" && Object.hasOwn(setTextGuides, sub) ? setTextGuides[sub] : null;
+  const title = currentLesson?.[2] || category?.title || guide?.title || titles[route];
   document.title = route==="home" ? "English Study Desk | Cambridge IGCSE Literature (0475)" : title+" | English Study Desk";
   document.querySelectorAll(".nav nav a").forEach(a=>{
     if (a.hash==="#"+(route==="lesson"?"lessons":["timed","quotes"].includes(route)?"practice":route)) a.setAttribute("aria-current","page");
@@ -198,9 +200,9 @@ function render() {
   if (route === "home") return;
   const trail = currentLesson
     ? " / "+link("#lessons","Lessons")+" / "+link("#lessons/"+currentLesson[0],cat(currentLesson[0]).title)
-    : category ? " / "+link("#"+route,titles[route]) : "";
+    : category || guide ? " / "+link("#"+route,titles[route]) : "";
   if (currentLesson) count("lessonViews");
-  $("#page").innerHTML = '<div class="crumb" aria-label="Breadcrumb">'+link("#home","Home")+trail+' / '+title+'</div><h1 class="page-title" tabindex="-1">'+title+'</h1><p class="intro">'+(descriptions[route]||"")+'</p>'+
+  $("#page").innerHTML = '<div class="crumb" aria-label="Breadcrumb">'+link("#home","Home")+trail+' / '+title+'</div><h1 class="page-title" tabindex="-1">'+title+'</h1>'+(guide ? '' : '<p class="intro">'+(descriptions[route] || '')+'</p>')+
     (currentLesson ? lessonView(sub) : views[route](["skills","texts","mcq"].includes(route) ? sub : category?.id));
   if (currentLesson) $("#complete").onclick = () => {
     saved.lessons.push(sub);
@@ -215,6 +217,7 @@ function render() {
   if (route==="timed") wireTimed(detail === undefined ? sub : sub+"/"+detail);
   if (route==="anthology") wireAnthology();
   if (route==="reference") wireWritingReference();
+  if (guide) wireSetTextPlayer(sub);
   if (route==="syllabus" || route==="anthology") $("#page .exam-year").onchange = updateExamYear;
   if (route==="progress") $("#next-improvement").textContent = saved.improvement || "Save an improvement after reviewing a response.";
 }
@@ -248,7 +251,7 @@ const search = $("#search");
 const dialog = $("#search-dialog");
 const index = [
   ...Object.entries(titles).map(([id,title])=>[id,title,descriptions[id]||""]),
-  ...Object.keys(textLibrary).map(id=>["texts/"+id,timedTopics[id].title,textLibrary[id].author]),
+  ...Object.keys(textLibrary).map(id=>["texts/"+id,timedTopics[id].title,textLibrary[id].author+" plot characters themes chapters scenes analysis video"]),
   ...Object.entries(anthologySets).flatMap(([id,set])=>set.poems.map(([author,title],i)=>["timed/"+id+"/"+i,title,author+" Songs of Ourselves "+set.title])),
   ["mcq/bank","Literature question bank","Multiple-choice poetry prose drama unseen"],
   ...Object.entries(recallTopics).map(([id,topic])=>["mcq/"+id,topic.title+" quiz","MCQ recall multiple choice"]),
