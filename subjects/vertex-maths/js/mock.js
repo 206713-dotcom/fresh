@@ -212,7 +212,7 @@ function buildBankPaper(paper, r, {n, minutes, seed, short}) {
   const picked = r.shuffle([...pool]).slice(0, n).sort((a, b) => LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level));
   const items = picked.map((p, i) => ({
     key: `bank|${p.id}`, kind: 'bank', id: p.id, seed: 0, topic: p.topicId, unit: {number: 'number', algebra: 'algebra', combinatorics: 'combinatorics', geometry: 'geometry'}[p.topic] ?? 'proof',
-    topicTitle: p.track, level: LEVEL_ORDER.indexOf(p.level) + 1, b: 0, html: true, prompt: p.prompt, figure: null,
+    topicTitle: p.track, level: LEVEL_ORDER.indexOf(p.level) + 1, b: 0, html: true, prompt: p.prompt, figure: p.figure ?? null,
     answer: p.format === 'exact' ? p.answer : p.format === 'integer' ? {type: 'number', value: p.answer} : null, solution: p.solution, hint: p.hints?.[0] ?? '',
     marks: marksFor(paper, i, n),
     ...(paper.style === 'choice' ? {choices: p.choices.map(c => ({html: c})), correct: p.answer} : {})

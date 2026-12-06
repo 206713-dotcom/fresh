@@ -39,3 +39,18 @@ one object in an array exported from a file in `data/` (`problems-na.js`, `probl
 - **Levels.** Warm-up ≈ first third of the paper, Intermediate ≈ middle, Challenge ≈ last few questions.
 - **Hints nudge; solutions teach.** UK English (factorise, colour, maths).
 - Only edit your own data file. Do not change ids in other files.
+
+## Figures (optional)
+
+A problem may carry `figure`, in the same format as topic questions (`js/video/figure.js`, drawn with
+`drawFigureStatic`): `{view: [xmin, xmax, ymin, ymax], equal: true, items: [...]}` in maths coordinates (y up).
+Items: `{seg: [[x1, y1], [x2, y2]]}`, `{poly: [[x, y], …], fill: true}`, `{circle: [[cx, cy], r]}`,
+`{point: [x, y], label: '$A$', anchor: 'sw'}`, `{label: [x, y], text: '$10$', anchor: 'n'}`,
+`{angle: …}` and others listed in `ITEM_TYPES`; options `color` (blue, yellow, pink, green, orange, white,
+muted) and `dashed`. Labels are LaTeX in `$…$`.
+
+- Add a figure only where a contest paper would print one, or where the words are hard to picture.
+- Draw it to scale from the problem's own numbers, so lengths and angles that look equal are equal.
+  Never draw so that the picture gives the answer away, and never mark a value the solver must find.
+- Use `equal: true` for geometry so circles stay round. Keep views tight (a margin of about 10%).
+- `node tools/check-problems.mjs` checks the figure's shape and item types.

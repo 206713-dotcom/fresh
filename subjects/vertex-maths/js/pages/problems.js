@@ -9,11 +9,18 @@ import {CONTESTS, AREAS, PROBLEMS} from '../../data/problems.js';
 import {topicMeta, allTopics} from '../catalog.js';
 import {href} from '../router.js';
 import * as cp from '../contest-progress.js';
+import {drawFigureStatic} from '../video/figure.js';
 
 export const LEVELS = ['Warm-up', 'Intermediate', 'Challenge'];
 const FORMAT_LABEL = {choice: 'Multiple choice', integer: 'Integer answer', exact: 'Exact answer', proof: 'Written proof'};
 const AREA_TONE = {algebra: 'violet', combinatorics: 'amber', geometry: 'mint', number: 'sky'};
 const CONTEST_BY_ID = new Map(CONTESTS.map(c => [c.id, c]));
+/** A problem's diagram (same figure format as topic questions), or null. */
+function problemFigure(p, cls = 'q-figure pq-figure') {
+  if (!p.figure || typeof p.figure !== 'object') return null;
+  const box = h('div', {class: cls});
+  try { drawFigureStatic(box, p.figure); return box; } catch (e) { console.warn('Figure failed', e); return null; }
+}
 const XP_SOLVE = 15, XP_REVIEW = 10;
 
 /** Problem text is trusted, authored HTML (it uses <sup> for powers). */
@@ -287,6 +294,7 @@ function one(view, ctx) {
         h('span', {class: 'pq-pos muted small tnum'}, `${at + 1} of ${ids.length}`)),
       h('h1', {id: 'pq-h'}, p.title),
       h('p', {class: 'pq-prompt', html: html(p.prompt)}),
+      problemFigure(p),
       answerBox,
       h('div', {class: 'btn-row pq-help'}, hintBtn, solBtn, isProof ? null : stopwatch),
       hintList, sol),
@@ -358,7 +366,7 @@ function printList(view, ctx) {
       h('div', {class: 'mkp-title'}, h('h2', null, 'Vertex Maths — contest problems'), h('p', {class: 'mkp-name'}, 'Name ______________________________   Date ______________')),
       h('ol', {class: 'mkp-qs'}, list.map(p => h('li', {class: 'mkp-q'},
         h('p', {class: 'muted small'}, `${p.track} · ${p.level}`),
-        h('div', {class: 'mkp-prompt', html: html(p.prompt)}),
+        h('div', {class: 'mkp-prompt', html: html(p.prompt)}), problemFigure(p, 'q-figure mkp-fig'),
         p.format === 'choice' ? h('ol', {class: 'mkp-choices'}, p.choices.map((c, k) => h('li', null, h('strong', null, `${'ABCDE'[k]} `), h('span', {html: html(c)})))) : h('p', {class: 'mkp-line'}, p.format === 'proof' ? 'Write a full proof.' : 'Answer: ____________________')))),
       h('section', {class: 'mkp-key'}, h('h2', null, 'Answer key'),
         h('ol', null, list.map(p => h('li', null, h('strong', null, p.title), ' — ', p.format === 'exact' ? h('span', {html: html(p.solution[p.solution.length - 1])}) : answer(p)))))) : null);
