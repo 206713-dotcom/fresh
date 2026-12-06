@@ -3,7 +3,7 @@ const explorePages={
  explore:['Explore','Choose a room and listen, compare or play.'],
  eras:['Period rooms','Step into three musical settings, listen from the room and try a playing technique.'],
  mock:['Exam-style listening','Work through longer listening questions with marks, answer space and a marking guide.'],
- instruments:['Instrument gallery','Turn the models around, spot the construction details and compare timbres.'],
+ instruments:['Instrument gallery','Find each part on a labelled drawing, turn the 3D model and compare timbres.'],
  ensembles:['Ensemble studio','Mix the parts yourself. Isolate one instrument, then hear how the parts work together.'],
  challenges:['Listening challenges','Identify a timbre, place a piece in an era and explain the evidence you heard.'],
  examcoach:['Paper 1 coach','Use Cambridge’s specimen materials alongside original drills and guided marking.'],
@@ -79,10 +79,16 @@ function setupInstruments(){
   const backdrop=group==='Hindustani'||group==='Chinese sizhu'?3:model==='keyboard'?0:2;
   const collection=constructionReferences[selectedInstrument];
   const type=galleryReferenceOnly.has(selectedInstrument)?'Collection reference':recording==='iowa'?'Recorded instrument notes':recording?'Real performance excerpt':'Sampled approximation';
-  details.innerHTML='<section class="gallery-model gallery-backdrop-'+backdrop+'"><div class="viewer-label"><strong>'+name+'</strong><span>Drag to orbit · Arrow keys also work</span></div><canvas width="880" height="450" tabindex="0" aria-label="'+name+' model. Use arrow keys to rotate."></canvas><div class="row model-tools"><button data-view="turn">Rotate</button><button data-view="tilt">Tilt</button><button data-view="zoom">Zoom</button><button data-view="reset">Reset view</button></div></section>'+
+  const modelHtml='<section class="gallery-model gallery-backdrop-'+backdrop+'"><div class="viewer-label"><strong>'+name+'</strong><span>Drag to orbit · Arrow keys also work</span></div><canvas width="880" height="450" tabindex="0" aria-label="'+name+' model. Use arrow keys to rotate."></canvas><div class="row model-tools"><button data-view="turn">Rotate</button><button data-view="tilt">Tilt</button><button data-view="zoom">Zoom</button><button data-view="reset">Reset view</button></div></section>';
+  // the drawn atlas picture comes first when there is one; the 3D model opens on request
+  const drawn=typeof atlasCard==='function'&&atlasCard(selectedInstrument,name,group);
+  details.innerHTML=(drawn||modelHtml)+
    (scan?'<section class="panel specimen-box"><div class="row"><button class="secondary" data-specimen="scan">View detailed 3D specimen</button>'+(reference?'<button class="secondary" data-specimen="photo">View reference photo</button>':'')+'</div><div id="specimen-view"></div><p class="small">'+ext(scan[2],scan[1])+'</p></section>':'')+
    '<section class="panel instrument-caption"><p class="eyebrow">'+group+' · '+type+'</p><h2>'+name+'</h2><p>'+description+'</p><p class="small"><strong>Look for</strong> '+parts+'</p><div class="row">'+(galleryReferenceOnly.has(selectedInstrument)?'':'<button id="instrument-play">▶ Hear '+name.toLowerCase()+'</button>')+listeningLink(link)+'</div><div class="clip-player"></div><p class="small muted room-status" role="status"></p>'+(recording?'<p class="small">'+listeningLink(recording)+'</p>':'')+(collection?'<p class="small">'+ext(collection[1],collection[0])+'</p>':'')+'</section>';
-  mountModel(details.querySelector('canvas'),model);
+  if(drawn){
+   const open=details.querySelector('[data-model3d]');
+   if(open)open.onclick=()=>{details.querySelector('.atlas-card').outerHTML=modelHtml;mountModel(details.querySelector('canvas'),model);};
+  }else mountModel(details.querySelector('canvas'),model);
   if(reference){
    details.querySelector('#specimen-view').innerHTML='<figure><img src="images/violin-reference.webp" alt="Wooden violin and bow viewed at an angle"><figcaption>Violin reference photograph</figcaption></figure>';
   }

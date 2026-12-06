@@ -108,11 +108,11 @@ function chapterAlternates(id){
  });
 }
 function newChapterSet(lesson,previous){
- const pool=[...lesson.practice,...chapterAlternates(lesson.id)];
+ const pool=[...lesson.practice,...chapterAlternates(lesson.id),...(typeof BANK!=='undefined'&&BANK[lesson.id]||[])];
  const excluded=new Set(previous?.map(q=>q[0]));
  const available=pool.filter(q=>!excluded.has(q[0]));
- return shuffle(available).slice(0,3).map(([question,options,right,reason])=>{
+ return shuffle(available).slice(0,3).map(([question,options,right,reason,extra])=>{
   const mixed=shuffle(options);
-  return [question,mixed,mixed.indexOf(options[right]),reason];
+  return [question,mixed,mixed.indexOf(options[right]),reason,extra];
  });
 }

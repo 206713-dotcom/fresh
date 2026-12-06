@@ -21,7 +21,7 @@ function hubHome(){
  const next=lessons.find(l=>!saved[l.id])??lessons[0];
  return '<section class="home-hero"><div class="home-copy"><p class="eyebrow">Cambridge IGCSE Music 0410</p><h1>Score Room</h1><p class="lede">Read the score, hear the detail and explain what makes music work. Everything here plays the moment you press it.</p>'+
   '<nav class="stage-pick" aria-label="Sections">'+Object.entries(SECTIONS).map(([k,s])=>'<a href="#'+k+'" style="--hue:'+HUE[k]+'"><b>'+s.name+'</b><i>'+sectionCount(k)+'</i></a>').join('')+'</nav>'+
-  '<div class="start-cta"><a class="btn" href="#'+next.id+'">'+(done?'Continue: '+next.title:'Start learning')+'</a><a class="btn ghost" href="#ear">Train your ear</a></div></div>'+
+  '<div class="start-cta"><a class="btn" href="#'+next.id+'">'+(done?'Continue: '+next.title:'Start learning')+'</a><a class="btn ghost" href="#quiz">Quiz yourself</a><a class="btn ghost" href="#ear">Train your ear</a></div></div>'+
   '<div class="home-play panel"><div class="play-head"><p class="kicker">Try it</p><button type="button" class="sr-link" id="hub-tune">▶ Hear a tune</button></div><div id="hub-staff"></div><p id="hub-read" aria-live="polite">Press any key. Each one is a recorded piano note, shown on the grand staff.</p><div id="hub-kb"></div></div></section>'+
  '<section class="home-block"><div class="tiles">'+[
    ['desk','Theory desk','Keyboard, staff, chords in any key and the circle of fifths.','Learn','desk'],

@@ -19,6 +19,7 @@ const ICON={
  mock:'M5 4h14v16H5zM9 8h6M9 12h6M9 16h3',
  coach:'M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9L9.5 8z',
  practice:'M5 12l4 4 10-10',
+ quiz:'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01',
  technique:'M4 6h16M4 12h10M4 18h7M17 15l3 3-3 3'
 };
 const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(ICON[k]||ICON.score)+'"/></svg>';
@@ -32,7 +33,7 @@ const SECTIONS={
  create:{name:'Create',h:'Compose, perform, then explain your choices.',lede:'Components 2 and 3 are 60% of the grade. Plan your pieces, write and hear your own score, and find music to perform.',
   cards:[['compose','Compose','Write on a grand staff, add parts and hear them.','compose'],['composing','Composing guide','From the brief to the final score, step by step.','score'],['performing','Performing guide','Choosing pieces, rehearsing and recording.','perform'],['repertoire','Sheet music library','Solo and ensemble pieces, Grades 1–6.','score']]},
  exam:{name:'Exam',h:'Know the papers, then practise them.',lede:'Paper 1 Listening is 40% of the grade and the only written paper. Learn how its questions work, then practise under exam conditions.',
-  cards:[['mock','Exam-style listening','Four extracts, 43 marks, with mark schemes.','mock'],['technique','Exam technique','Command words, timing and model answers.','technique'],['examcoach','Paper 1 coach','Cambridge’s specimen with worked feedback.','coach'],['review','Question Bank','Every answer you have given, to review.','review']]}
+  cards:[['quiz','Quiz room','Hundreds of questions on every chapter, in rounds of ten.','quiz'],['mock','Exam-style listening','Four extracts, 43 marks, with mark schemes.','mock'],['technique','Exam technique','Command words, timing and model answers.','technique'],['examcoach','Paper 1 coach','Cambridge’s specimen with worked feedback.','coach']]}
 };
 // Which section a page belongs to
 function sectionOf(id){
@@ -44,10 +45,10 @@ function sectionOf(id){
  if(['timeline','world','eras','ensembles'].includes(base))return 'areas';
  if(['ear','lab','sims','instruments','challenges','explore'].includes(base)||base.startsWith('sim-'))return 'listen';
  if(['compose','composing','performing','repertoire'].includes(base))return 'create';
- if(['mock','examcoach','practice','review','technique'].includes(base))return 'exam';
+ if(['mock','examcoach','practice','review','technique','quiz'].includes(base))return 'exam';
  return '';
 }
-const PAGE_NAMES={desk:'Theory desk',notation:'Notation guide',forms:'Forms and structure',glossary:'Glossary',timeline:'Periods',world:'World traditions',ear:'Ear gym',lab:'Listening lab',sims:'Simulations',composing:'Composing guide',performing:'Performing guide',technique:'Exam technique',practice:'Practice questions',review:'Question Bank',compose:'Compose',sources:'Sources'};
+const PAGE_NAMES={quiz:'Quiz room',desk:'Theory desk',notation:'Notation guide',forms:'Forms and structure',glossary:'Glossary',timeline:'Periods',world:'World traditions',ear:'Ear gym',lab:'Listening lab',sims:'Simulations',composing:'Composing guide',performing:'Performing guide',technique:'Exam technique',practice:'Practice questions',review:'Question Bank',compose:'Compose',sources:'Sources'};
 function pageName(id){
  const base=String(id).split('.')[0];
  return lessons.find(x=>x.id===base)?.title||PAGE_NAMES[base]||(typeof SIMS!=='undefined'&&SIMS[base]?.name)||explorePages[base]?.[0]||'';
@@ -67,7 +68,7 @@ function sectionPage(key){
  if(key==='areas')cols=list('The seven areas',AREA_ORDER.map(id=>[id,lessons.find(l=>l.id===id).title,AREAS[id].years,AREAS[id].color,AREAS[id].n]))+list('Focus works and starting points',AREA_ORDER.map(id=>[id,AREAS[id].focus,lessons.find(l=>l.id===id).title,AREAS[id].color,AREAS[id].n]))+list('Periods in order',ERAS.map((e,i)=>['timeline',e.name,e.from+'–'+(e.to===2026?'now':e.to),e.color,i+1]));
  if(key==='listen')cols=list('Ear gym drills',Object.entries(DRILLS).map(([k,d],i)=>['ear.'+k,d.name,d.sub,'',i+1]))+list('Simulations',Object.entries(SIMS).map(([k,v],i)=>[k,v.name,v.sub,'',i+1]))+list('Listening rooms',['eras','instruments','ensembles','challenges'].map((k,i)=>[k,explorePages[k][0],explorePages[k][1],'',i+1]));
  if(key==='create')cols=list('Composing, step by step',COMPOSE_STEPS.map((c,i)=>['composing',c[0],c[1].split('. ')[0]+'.','',i+1]))+list('Tools for composing',[['sim-chords','Chord looper','Try progressions and improvise over them.'],['sim-beats','Beat lab','Build grooves in any metre.'],['sim-form','Form builder','Arrange sections and hear the shape.'],['compose','Compose','Write and hear your own score.']].map((x,i)=>[...x,'',i+1]))+list('Performing',PERFORM_STEPS.map((p,i)=>['performing',p[0],'','',i+1]));
- if(key==='exam')cols=list('The three components',[['technique','Paper 1 · Listening','40% · about 1 h 15 min · 70 marks'],['performing','Component 2 · Performing','30% · coursework · 50 marks'],['composing','Component 3 · Composing','30% · coursework · 50 marks']].map((x,i)=>[...x,'',i+1]))+list('Exam technique',TECHNIQUE.map((t,i)=>['technique',t[0],'','',i+1]))+list('Practise',[['mock','Exam-style listening','Four extracts with mark schemes'],['examcoach','Paper 1 coach','The official specimen, guided'],['practice','Practice questions','Mixed topics with explanations'],['challenges','Listening challenges','Mystery timbres, era and style']].map((x,i)=>[...x,'',i+1]));
+ if(key==='exam')cols=list('The three components',[['technique','Paper 1 · Listening','40% · about 1 h 15 min · 70 marks'],['performing','Component 2 · Performing','30% · coursework · 50 marks'],['composing','Component 3 · Composing','30% · coursework · 50 marks']].map((x,i)=>[...x,'',i+1]))+list('Exam technique',TECHNIQUE.map((t,i)=>['technique',t[0],'','',i+1]))+list('Practise',[['quiz','Quiz room','Rounds of ten on any chapter'],['mock','Exam-style listening','Four extracts with mark schemes'],['examcoach','Paper 1 coach','The official specimen, guided'],['practice','Practice questions','Mixed topics with explanations'],['challenges','Listening challenges','Mystery timbres, era and style']].map((x,i)=>[...x,'',i+1]));
  return '<article class="hub-page"><p class="kicker">Score Room · '+s.name+'</p><h1>'+s.h+'</h1><p class="lede">'+s.lede+'</p>'+
   '<div class="feature-row">'+s.cards.map(([h,t,d,ic])=>'<a href="#'+h+'">'+icon(ic)+'<strong>'+t+'</strong><small>'+d+'</small></a>').join('')+'</div>'+
   '<div class="map-cols">'+cols+'</div></article>';
@@ -87,7 +88,7 @@ function buildIndex(){
  const out=[];
  lessons.forEach(l=>out.push({t:l.title,d:l.intro.replace(/^Area \d · /,''),h:l.id,k:l.group==='Areas of study'?'Area of study':'Chapter',x:l.cards.map(c=>c[0]+' '+c[1]).join(' ')}));
  Object.entries(SECTIONS).forEach(([k,s])=>{out.push({t:s.name,d:s.h,h:k,k:'Section'});s.cards.forEach(([h,t,d])=>out.push({t,d,h,k:'Page'}));});
- [['desk','Theory desk'],['ear','Ear gym'],['sims','Simulations'],['practice','Practice questions'],['exam','Exam overview'],['sources','Sources'],['explore','All rooms']].forEach(([h,t])=>out.push({t,d:'',h,k:'Page'}));
+ [['quiz','Quiz room'],['desk','Theory desk'],['ear','Ear gym'],['sims','Simulations'],['practice','Practice questions'],['exam','Exam overview'],['sources','Sources'],['explore','All rooms']].forEach(([h,t])=>out.push({t,d:'',h,k:'Page'}));
  Object.entries(SIMS).forEach(([h,v])=>out.push({t:v.name,d:v.sub,h,k:'Simulation'}));
  Object.entries(DRILLS).forEach(([k,d])=>out.push({t:d.name+' drill',d:d.sub,h:'ear.'+k,k:'Ear gym'}));
  GLOSS.forEach(([g,t,d])=>out.push({t,d,h:'glossary.'+t.toLowerCase(),k:'Term · '+g}));
