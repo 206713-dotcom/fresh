@@ -987,6 +987,7 @@
             saveDraft();
             const wc = body.querySelector('[data-bt-wc="' + CSS.escape(partId) + '"]');
             if (wc) wc.textContent = words(ta.value) + ' words';
+            ta.dispatchEvent(new Event('input', { bubbles: true }));
           } });
           if (window.BizPhotoAnswer) openPhoto();
           else {
