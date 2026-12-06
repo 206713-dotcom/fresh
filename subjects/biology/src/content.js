@@ -37,3 +37,7 @@ lessons.push(...classificationLessons);questions.push(...classificationQuestions
 // GIS year-plan notes (Learn) and the GIS glossary, written to Cambridge 0610 mark-scheme wording.
 lessons.push(...gisLessons)
 {const have=new Set(gisGlossary.map(g=>g.term.toLowerCase()));for(let i=glossary.length-1;i>=0;i--)if(have.has(glossary[i].term.toLowerCase()))glossary.splice(i,1);glossary.push(...gisGlossary)}
+
+// Multiple-choice options are written with the right answer first. Show them in a fixed order that spreads the right answer
+// evenly over A, B, C and D. Option ids stay the same, so marking and saved answers are unchanged.
+{const h=s=>[...s].reduce((a,c)=>(Math.imul(a,31)+c.charCodeAt(0))>>>0,7);questions.filter(q=>q.type==='mcq'&&Array.isArray(q.options)&&q.options.length===4).sort((a,b)=>h(a.id)-h(b.id)||(a.id<b.id?-1:1)).forEach((q,i)=>{const right=q.options.find(o=>o.id===q.correct);if(!right)return;const rest=q.options.filter(o=>o!==right);rest.splice(i%4,0,right);q.options=rest})}
