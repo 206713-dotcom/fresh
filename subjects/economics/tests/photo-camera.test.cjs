@@ -166,6 +166,7 @@ async function verifyLocalAI(browser, origin) {
   }, origin + economics);
   assert(Array.isArray(result.flags));
   assert.match(result.response?.modelResponse ?? '', /wants|desire/i);
+  assert.equal(result.response.modelResponseGenerated, true, JSON.stringify(result.response));
   await page.close();
   console.log('Passed local WASM AI → transcript check → model answer with actual Economics weights');
 }
@@ -178,6 +179,12 @@ async function verifyLocalAI(browser, origin) {
   const png = path.join(dir, 'answer.png');
   const y4m = path.join(dir, 'answer.y4m');
   try {
+    if (process.env.ECON_VERIFY_LOCAL_AI === 'only') {
+      const browser = await chromium.launch();
+      try { await verifyLocalAI(browser, origin); }
+      finally { await browser.close(); }
+      return;
+    }
     await makePhoto(png, y4m);
     const cameras = await chromium.launch({ args: ['--use-fake-ui-for-media-stream',
       '--use-fake-device-for-media-stream', '--use-file-for-fake-video-capture=' + y4m] });

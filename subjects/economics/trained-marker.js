@@ -1367,13 +1367,14 @@ function reviewStandard(question) {
   return 'State each required economic point and explain its effect using a clear cause-and-effect link. Use any data or context the question specifically requires.';
 }
 
-async function generateReviewText(system, input, maxTokens, example) {
+async function generateReviewText(system, input, maxTokens, example, responseFormat) {
   const response = await engine.createChatCompletion({
     messages: [{ role: 'system', content: system }, ...(example || []), {
       role: 'user', content: (typeof input === 'string' ? input : JSON.stringify(input)).replace(/</g, '\\u003c')
     }],
     temperature: 0,
-    max_tokens: maxTokens
+    max_tokens: maxTokens,
+    ...(responseFormat ? { response_format: responseFormat } : {})
   });
   return response.choices[0]?.message?.content?.trim() ?? '';
 }
@@ -1648,11 +1649,23 @@ const verifiedModelAnswers = new WeakMap();
 
 function parseModelJson(text) {
   const content = text.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
-  for (const match of content.matchAll(/\{[^{}]*\}/g)) {
-    try { return JSON.parse(match[0]); } catch { /* keep looking for a complete object */ }
-  }
-  return undefined;
+  const start = content.indexOf('{');
+  const end = content.lastIndexOf('}');
+  if (start < 0 || end < start) return undefined;
+  try { return JSON.parse(content.slice(start, end + 1)); } catch { return undefined; }
 }
+
+function modelJsonFormat(name, properties) {
+  return {
+    type: 'json_schema',
+    json_schema: {name, strict: true, schema: {
+      type: 'object', properties, required: Object.keys(properties), additionalProperties: false
+    }}
+  };
+}
+
+const sampleAnswerFormat = modelJsonFormat('economics_model_answer', {answer: {type:'string'}});
+const answerAuditFormat = modelJsonFormat('economics_answer_check', {fullMarks: {type:'boolean'}, fix: {type:'string'}});
 
 async function auditModelAnswer(question, answer) {
   const instruction = 'Review this Cambridge IGCSE Economics model answer. Compare it with the actual question and mark scheme. ' +
@@ -1665,7 +1678,7 @@ async function auditModelAnswer(question, answer) {
     { role: 'user', content: '{"question":"Define opportunity cost.","marks":2,"scheme":"Next best alternative forgone.","candidate":"The cost of a choice."}' },
     { role: 'assistant', content: '{"fullMarks":false,"fix":"Specify that it is the next best alternative given up."}' }
   ];
-  const result = parseModelJson(await deadline(generateReviewText(instruction, input, 160, example),
+  const result = parseModelJson(await deadline(generateReviewText(instruction, input, 160, example, answerAuditFormat),
     90000, 'Checking the model answer'));
   return { verified: result?.fullMarks === true, fix: typeof result?.fix === 'string' ? result.fix.slice(0, 500) : '' };
 }
@@ -1689,11 +1702,15 @@ export async function generateModelAnswer(question, report = () => {}) {
   const discussion = question.marks === 8;
   const write = 'Write the response a well-prepared Cambridge IGCSE Economics student would give. ' +
     'Answer the exact question and use the supplied source data or working where needed. Use the mark scheme to cover the relevant points. ' +
-    'Return only prose, with no commentary or mark allocations. ' +
+    'Return one JSON object with the field answer. Write the answer as prose, with no commentary or mark allocations. ' +
     (discussion
       ? 'Use three or four paragraphs and about 150 to 220 words. Develop arguments on both sides and finish with a reasoned conditional judgement.'
       : 'Use the appropriate depth for the marks and command word. Make the economic reasoning explicit.');
   const input = {question: question.prompt, marks: question.marks, source: question.context, scheme: question.scheme, note: question.note};
+  const writingExample = [
+    {role:'user', content:'{"question":"Define productivity.","marks":2,"scheme":"Output (1) per unit of input (1)."}'},
+    {role:'assistant', content:'{"answer":"Productivity is the amount of output produced per unit of input."}'}
+  ];
   let previous;
   let usableDraft;
   try {
@@ -1702,11 +1719,16 @@ export async function generateModelAnswer(question, report = () => {}) {
       report(attempt ? 'Revising the model answer…' : 'Writing a model answer…');
       const content = await deadline(generateReviewText(write, {
         ...input, referenceExample: example?.modelResponse, previous
-      }, discussion ? 420 : question.marks === 6 ? 290 : 180), 120000, 'Writing the model answer');
-      const candidate = content.replace(/<think>[\s\S]*?<\/think>/gi, '').trim()
-        .replace(/^(?:#{1,6}\s*)?(?:\*{1,2})?(?:model (?:response|answer)|answer)(?:\*{1,2})?\s*:\s*/i, '');
-      const answer = acceptedModelResponse(candidate);
-      if (!answer || !/[.!?]$/.test(answer)) continue;
+      }, discussion ? 480 : question.marks === 6 ? 320 : 200, writingExample, sampleAnswerFormat),
+      120000, 'Writing the model answer');
+      const parsed = parseModelJson(content);
+      const candidate = (typeof parsed?.answer === 'string' ? parsed.answer : content)
+        .replace(/<think>[\s\S]*?<\/think>/gi, '').trim().replace(/\*\*/g, '')
+        .replace(/^(?:#{1,6}\s*)?(?:model (?:response|answer)|answer)\s*:\s*/i, '');
+      if (/^[{[]/.test(candidate)) continue;
+      const clean = acceptedModelResponse(candidate);
+      if (clean.split(/\s+/).length < (discussion ? 100 : 5)) continue;
+      const answer = /[.!?]$/.test(clean) ? clean : clean + '.';
       if (discussion && !isDevelopedModelDiscussion(answer)) {
         previous = { answer, fix: 'Develop both sides in separate paragraphs, then add a reasoned judgement in its own paragraph.' };
         continue;
@@ -1715,11 +1737,11 @@ export async function generateModelAnswer(question, report = () => {}) {
       const exact = exactModelDefinition(question, answer);
       const audit = exact?.score === question.marks ? {verified:true} : await auditModelAnswer(question, answer);
       if (audit.verified) {
-        const result = {modelResponse: answer, modelResponseVerified: true};
+        const result = {modelResponse: answer, modelResponseVerified: true, modelResponseGenerated: true};
         verifiedModelAnswers.set(question, result);
         return result;
       }
-      if (!audit.fix) usableDraft = {modelResponse: answer, modelResponseDraft: true};
+      if (!audit.fix) usableDraft = {modelResponse: answer, modelResponseDraft: true, modelResponseGenerated: true};
       previous = {answer, fix: audit.fix || 'Make each point relevant and show all reasoning the scheme requires.'};
     }
   } catch (error) {

@@ -1,4 +1,4 @@
-name: EcBiz live production verification
+name: EcBiz verify generated model answer
 on:
   push:
     branches: [codex/ecbiz-camera-ocr-worked-answers]
@@ -10,27 +10,12 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install browser test runner
+      - name: Run tests and verify that the deployed weights generate an answer
         run: |
+          node --test subjects/economics/tests/model-answers.test.mjs
           npm install --prefix "$RUNNER_TEMP/ecbiz" --no-audit --no-fund playwright@1.56.1
-          "$RUNNER_TEMP/ecbiz/node_modules/.bin/playwright" install --with-deps chromium webkit
-      - name: Wait for the production deploy and exercise Fresh
-        shell: bash
-        run: |
-          base='https://gisfresh.me'
-          temp="$RUNNER_TEMP/econ-live.html"
-          for i in {1..18}; do
-            if curl --fail --silent --show-error --max-time 15 "$base/subjects/economics/index.html?deploy=60c9cce2-$i" -o "$temp" && grep -q 'photo-answer.js?v=camera-ocr-3' "$temp" && grep -q 'tools.js?v=worked-answers-3' "$temp"; then
-              echo "Production Economics HTML has the camera and model-answer changes"
-              ECON_VERIFY_LIVE_ORIGIN="$base" NODE_PATH="$RUNNER_TEMP/ecbiz/node_modules" node subjects/economics/tests/photo-camera.test.cjs
-              exit 0
-            fi
-            sleep 10
-          done
-          echo "The production page did not serve the expected scripts"
-          exit 1
+          "$RUNNER_TEMP/ecbiz/node_modules/.bin/playwright" install --with-deps chromium
+          ECON_VERIFY_LOCAL_AI=only NODE_PATH="$RUNNER_TEMP/ecbiz/node_modules" node subjects/economics/tests/photo-camera.test.cjs
