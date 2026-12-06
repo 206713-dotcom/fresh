@@ -81,6 +81,8 @@ export function setupReadingLab(read, write) {
   const collection = new Map([...originals, ...labPassages].map(item => [item.id, item]));
   const selector = get('lab-passage');
   selector.append(...Array.from(collection.values(), item => new Option(item.title, item.id)));
+  const requestedPassage = new URLSearchParams(location.search).get('passage');
+  if (collection.has(requestedPassage)) selector.value = requestedPassage;
   const questions = get('lab-questions');
   const questionPool = labPassages.flatMap(item => item.questions.map((_, index) => ({ passage:item.id, index })));
   let currentQuestion;
@@ -287,8 +289,18 @@ export function setupNotebook(read, write, currentTask) {
       const row = document.createElement('li');
       const objective = objectives.find(([id]) => id === item.skill);
       const task = tasks.find(entry => entry.id === item.task);
-      const link = element('a','Practise this skill');
-      link.href = 'english-language.html?task=' + encodeURIComponent(objective[2]) + '#practice';
+      const reading = {
+        R1:'lab-tide-clock', R2:'lab-tide-clock', R3:'lab-bus-detour', R4:'lab-tide-clock', R5:'lab-seed-library'
+      };
+      const writing = { W1:'narrative-choice', W2:'descriptive', W3:'descriptive', W4:'directed', W5:'narrative-choice' };
+      const links = element('div', '');
+      links.className = 'actions';
+      const link = element('a', item.skill in reading ? 'Practise in the Reading Lab' : 'Practise in the Skills Map');
+      link.href = item.skill in reading ? '?passage=' + reading[item.skill] + '#reading-lab' :
+        '?skill=' + writing[item.skill] + '#workshop';
+      const desk = element('a', 'Try a timed question');
+      desk.href = '?task=' + encodeURIComponent(objective[2]) + '#practice';
+      links.append(link, desk);
       const buttons = document.createElement('div');
       buttons.className = 'actions';
       buttons.append(action(item.resolved ? 'Reopen note' : 'Mark as resolved', () => {
@@ -310,14 +322,17 @@ export function setupNotebook(read, write, currentTask) {
       original.textContent = item.excerpt;
       const comparison = document.createElement('div');
       comparison.className = 'journal-comparison';
-      for (const [label, text] of [['Original excerpt', original], ['What I’ll change', element('p',item.next)]]) {
+      const columns = [['Original excerpt', original]];
+      if (item.feedback) columns.push(['Feedback', element('p',item.feedback)]);
+      columns.push(['What I’ll change', element('p',item.next)]);
+      for (const [label, text] of columns) {
         const column = document.createElement('div');
         column.append(element('strong',label),text);
         comparison.append(column);
       }
-      const taskContext = element('p','Practice task when saved · ' + task.title);
+      const taskContext = element('p','Practice task when saved · ' + (task?.title || item.task));
       taskContext.className = 'note';
-      row.append(header,comparison,taskContext,link,buttons);
+      row.append(header,comparison,taskContext,links,buttons);
       return row;
     }) : [element('li',filter.value === 'all' ? 'Saved notes will appear here.' : 'No notes match this filter.')]));
   }
@@ -335,6 +350,36 @@ export function setupNotebook(read, write, currentTask) {
     save();
   });
   render();
+
+  function addFeedbackAction(host, task, feedback) {
+    const choices = objectives.filter(([id]) => task.objectives.includes(id));
+    if (!choices.length) return;
+    const group = document.createElement('div');
+    group.className = 'actions';
+    const label = element('label', 'Objective ');
+    const objective = document.createElement('select');
+    objective.append(...choices.map(([id,title]) => new Option(id + ' · ' + title,id)));
+    const prefix = /^(reading|writing)/i.exec(feedback.name)?.[1][0].toUpperCase();
+    if (prefix) objective.value = (choices.find(([id]) => id.startsWith(prefix)) || choices[0])[0];
+    label.append(objective);
+    const message = element('span', '');
+    message.setAttribute('role','status');
+    const saveFeedback = action('Save feedback to notebook', () => {
+      const skill = objective.value;
+      const original = (feedback.evidence || feedback.comment).slice(0,600);
+      const change = feedback.nextStep.slice(0,600);
+      if (records.some(item => item.task === task.id && item.skill === skill && item.excerpt === original && item.next === change)) {
+        message.textContent = 'This feedback is already in your notebook.';
+        return;
+      }
+      records.unshift({ id:crypto.randomUUID(), task:task.id, skill, excerpt:original, feedback:feedback.comment.slice(0,600), next:change, resolved:false });
+      write('mistakes',JSON.stringify(records),message);
+      render();
+    });
+    group.append(label,saveFeedback,message);
+    host.append(group);
+  }
+  return { addFeedbackAction };
 }
 
 export function setupTheme(read, write) {

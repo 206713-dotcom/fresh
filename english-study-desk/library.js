@@ -52,12 +52,12 @@ function textsView(id) {
   if (Object.hasOwn(textLibrary,id)) {
     const book = textLibrary[id];
     const topic = timedTopics[id];
-    return `<p class="set-text-byline">${book.author} · ${book.type} · ${textEligibility(book)}</p>`+
-      setTextGuideView(id)+
+    return examYearPicker()+`<p class="set-text-byline">${book.author} · ${book.type} · ${textEligibility(book)}</p>`+
+      setTextCoverageView(id)+setTextGuideView(id)+
       panel("Key moments",book.moments.map(([title,analysis])=>"<h3>"+title+"</h3><p>"+analysis+"</p>").join(""))+
       panel("Practice questions",list(topic.questions.slice(0,topic.taskCount).map((q,index)=>link("#timed/"+id+"/"+index,q.prompt))));
   }
-  return '<div class="cards text-library">'+Object.entries(textLibrary).map(([key,book])=>
+  return examYearPicker()+'<div class="cards text-library">'+Object.entries(textLibrary).map(([key,book])=>
     '<a class="card" href="#texts/'+key+'"><span class="tile blue">'+icon("book")+'</span><h3>'+timedTopics[key].title+'</h3><p>'+book.author+' · '+book.type+'<br>'+setTextGuides[key].entries.length+(book.type === "Prose" ? ' chapters' : ' scenes')+' · illustrated video guide</p>'+textEligibility(book)+'</a>'
   ).join("")+'</div>';
 }
@@ -84,4 +84,54 @@ function updateResume() {
   resume.href = "#timed/"+topic+"/"+question;
   resume.textContent = entry ? "Resume draft" : "Try a poetry question";
   if (entry) $("#home-progress").textContent = timedTopics[topic].questions[question].prompt;
+}
+
+function setTextCoverageView(id) {
+  const guide = setTextGuides[id];
+  const essayLinks = timedTopics[id].questions.slice(0,timedTopics[id].taskCount)
+    .map((item,index) => link("#timed/" + id + "/" + index, item.scope || item.skill));
+  return panel("Study coverage for " + saved.examYear, `
+    <p>${textEligibility(textLibrary[id])} · ${guide.entries.length} ${guide.unit.toLowerCase()}s with notes, recall, extract practice and an essay prompt.</p>
+    <label for="coverage-unit">Choose a ${guide.unit.toLowerCase()}</label>
+    <select id="coverage-unit">${guide.entries.map((entry,index) =>
+      `<option value="${index}">${setTextLabel(guide,entry)} · ${entry[1]}</option>`).join("")}</select>
+    <div id="coverage-content"></div>
+    <h3>Whole-text essays</h3>${list(essayLinks)}
+    <p>${link("#mcq/"+id,"Take the whole-text recall quiz")}</p>`);
+}
+
+function wireSetTextCoverage(id) {
+  const guide = setTextGuides[id];
+  const select = $("#coverage-unit");
+  const host = $("#coverage-content");
+  function show() {
+    const [unit, title,,, summary, phrase, analysis] = guide.entries[select.value];
+    const label = setTextLabel(guide, [unit]);
+    const essay = guide.unit === "Scene"
+      ? "How does Shakespeare make the change in relationships or expectations in " + label + " striking on stage?"
+      : "How does Desai make the central event of Chapter " + unit + " change your view of a character or of the town?";
+    const key = id + "/" + unit;
+    host.innerHTML = `<h3>${title}</h3>
+      <details><summary>Read the notes</summary><p>${summary}</p></details>
+      <details><summary>Try a recall question</summary><p>What changes in this ${guide.unit.toLowerCase()}, and what causes it?</p>
+        <details><summary>Check against the summary</summary><p>${summary}</p></details></details>
+      <details><summary>Practise extract analysis</summary><p>Open this ${guide.unit.toLowerCase()} in your copy of the text.</p>
+        ${phrase ? `<blockquote>${phrase}</blockquote>` : ""}<p>${analysis}</p>
+        <label>Write a short analysis<textarea rows="3" maxlength="4000" data-coverage-draft="extract"></textarea></label></details>
+      <details><summary>Plan an essay on this part of the text</summary><p>${essay}</p>
+        <p>Choose two details from this part and one connection to elsewhere in the text.</p>
+        <label>Plan your response<textarea rows="4" maxlength="4000" data-coverage-draft="essay"></textarea></label></details>`;
+    for (const field of host.querySelectorAll("[data-coverage-draft]")) {
+      const draftKey = key + "/" + field.dataset.coverageDraft;
+      field.value = saved.coverageDrafts?.[draftKey] || "";
+      field.onchange = () => {
+        saved.coverageDrafts ??= {};
+        if (field.value.trim()) saved.coverageDrafts[draftKey] = field.value;
+        else delete saved.coverageDrafts[draftKey];
+        persist();
+      };
+    }
+  }
+  select.onchange = show;
+  show();
 }

@@ -94,6 +94,8 @@ export function setupWorkshop(read, write) {
   photoButton.hidden = false;
   window.addEventListener('hashchange', resetPhoto);
   groupedQuestions(select, cases, item => [item.group ?? 'Core exercises', item.id, item.title]);
+  const requested = new URLSearchParams(location.search).get('skill');
+  if (cases.some(item => item.id === requested)) select.value = requested;
 
   const steps = [...document.querySelectorAll('[data-map-step]')];
   function showStep(step, focus = false) {

@@ -170,6 +170,7 @@ function timedView() {
       <label for="practice-target">What will you improve next time?</label><input id="practice-target" maxlength="240">
       <button class="secondary" id="save-target" type="button">Save improvement</button>
       <p id="target-status" role="status"></p>
+      ${paragraphRevisionView()}
     </section>
     ${markingView()}
     ${selfMarkingView()}
@@ -199,6 +200,7 @@ function wireTimed(section) {
   const prompt = $("#timed-prompt");
   const draftId = () => session.topic + "/" + session.question;
   const resetPhoto = AnswerPhotoImport.wire($("#photo-import"), $("#pick-answer-photo"), editor, draftId, suggestOcrCorrections);
+  const resetRevision = wireParagraphRevision(editor, draftId);
   const currentItem = () => timedTopics[session.topic].questions[session.question];
   const taskCount = () => timedTopics[session.topic].taskCount;
   const poemReader = $("#poem-reader");
@@ -270,6 +272,7 @@ function wireTimed(section) {
 
   function showQuestion() {
     resetPhoto();
+    resetRevision();
     const poetry = session.topic === "poetry";
     const questions = timedTopics[session.topic].questions;
     const question = questions[session.question];
