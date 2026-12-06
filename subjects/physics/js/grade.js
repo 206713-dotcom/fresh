@@ -14,7 +14,9 @@
       .replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)/g, (m) => '^' + [...m].map((c) => SUP[c]).join(''))
       .replace(/[₀₁₂₃₄₅₆₇₈₉]/g, (c) => SUB[c])
       .normalize('NFKC').replace(/[−–—]/g, '-').replace(/[×⋅·]/g, '*')
-      .replace(/\*\*(.+?)\*\*/g, '$1');
+      .replace(/\*\*(.+?)\*\*/g, '$1')
+      .replace(/\^\s*\{([^{}]*)\}/g, '^($1)')                                                   // 10^{14} is 10^(14)
+      .replace(/(?<![\d.])\d{1,3}(?:[ ,]\d{3})+(?!\d|\.\d)/g, (m) => m.replace(/[ ,]/g, ''));   // 14 000 and 14,000 are 14000
   }
   const STOP = new Set(('a an the of to in on at for and or but is are was were be been being it its this that these those with as by from into onto than then so such can could would should will may might must do does did has have had not no yes each every any some all more most less least very just also only same other which who whom whose what when where why how there here their they them he she his her we our you your i me my one two three about over under up down out off again both own too use used using uses gives give given giving makes make made making get gets got becomes become goes go going larger smaller bigger greater lower higher large small big much many way thing things value values answer answers because therefore hence thus since while whereas if unless still even per eg ie etc show shows shown find found equal equals equation part case cases term terms form point points need needs means mean meaning get let say said like times time stays stay keeps keep remains remain whole another same either neither around through across within without upon onto via near far fact'.split(' ')));
   const stem = (w) => w.replace(/'s$/, '').replace(/(ization|isation)$/, 'ize').replace(/(ies)$/, 'y').replace(/(ingly|edly|ing|ed|ly)$/, '').replace(/(sses)$/, 'ss').replace(/([^s])s$/, '$1').replace(/e$/, '');
@@ -55,9 +57,9 @@
 
   /* ---------- numbers ---------- */
   function nums(s) {
-    let t = norm(s).replace(/([a-zA-Zµμ°Ω)\]])\s*\^\s*-?\d+/g, '$1')      // drop unit powers such as m/s^2
+    let t = norm(s).replace(/([a-zA-Zµμ°Ω)\]])\s*\^\s*\(?-?\d+\)?/g, '$1')      // drop unit powers such as m/s^2
       .replace(/(?<![*x]\s*)(?<![\d.])\b10\s*\^\s*\(?\s*(-?\d+)(?:\s*\))?/g, '1e$1');   // a bare power of ten
-    const out = [], re = /(-?\d+(?:\.\d+)?|-?\.\d+)\s*(?:(?:\*|x)\s*10\s*\^\s*\(?\s*(-?\d+)\s*\)?|e(-?\d+)(?![\d.]))?|\b10\s*\^\s*\(?\s*(-?\d+)\)?/g;
+    const out = [], re = NUM_RE();
     let m;
     while ((m = re.exec(t))) {
       if (m[4] != null) { out.push(Math.pow(10, +m[4])); continue; }
@@ -66,6 +68,9 @@
     }
     return out;
   }
+  /* a number, with an optional power of ten (a bare 10^11 is one number); a digit glued to a letter (v1, R2) is a
+     subscript, not a number */
+  const NUM_RE = () => /(?<![A-Za-z_])(-?\d+(?:\.\d+)?|-?\.\d+)(?!\d|\.\d|\s*\^)\s*(?:(?:\*|x)\s*10\s*\^\s*\(?\s*([-+]?\d+)\s*\)?|e([-+]?\d+)(?![\d.]))?|\b10\s*\^\s*\(?\s*([-+]?\d+)\)?/g;
   /* within 2% of the expected value. The tolerance is relative only: an absolute floor (1e-12 here until session 26) made every
      atomic-scale number, and 0, match any expected value below it, so 0 J passed for a photon energy of 3.97 × 10⁻¹⁹ J */
   const close = (a, b) => (b === 0 ? Math.abs(a) < 1e-12 : Math.abs(a - b) <= 0.02 * Math.abs(b));
@@ -95,7 +100,7 @@
   }
   function atom1(b) { if (UN[b]) return UN[b]; for (const [p, f] of PRE) if (b.length > p.length && b.startsWith(p) && UN[b.slice(p.length)]) { const u = UN[b.slice(p.length)]; return [f * u[0], u[1]]; } return null; }
   function unitOf(str) {
-    const s = norm(str).replace(/\s*\^\s*/g, '^').replace(/[*]/g, ' ').replace(/\s*\/\s*/g, ' / ').replace(/[()]/g, ' ').trim();
+    const s = norm(str).replace(/\s*\^\s*/g, '^').replace(/\^\(\s*(-?\d+)\s*\)/g, '^$1').replace(/[*]/g, ' ').replace(/\s*\/\s*/g, ' / ').replace(/[()]/g, ' ').trim();
     if (!s) return null;
     let sign = 1, f = 1; const d = DIM(0, 0, 0, 0, 0, 0);
     for (const tk of s.split(/\s+/)) {
@@ -108,53 +113,242 @@
     return { f, d, s };
   }
   const sameDim = (a, b) => a.d.every((x, k) => x === b.d[k]);
-  /* numbers with the unit written after each one (null if none could be read) */
-  function numsU(s) {
-    const t0 = norm(s), t1 = t0.replace(/([a-zA-Zµμ°Ω)\]])(\s*\^\s*-?\d+)/g, (m, a, b) => a + b.replace(/[\d-]/g, '§'));
-    const out = [], re = /(-?\d+(?:\.\d+)?|-?\.\d+)\s*(?:(?:\*|x)\s*10\s*\^\s*\(?\s*(-?\d+)\s*\)?|e(-?\d+)(?![\d.]))?|\b10\s*\^\s*\(?\s*(-?\d+)\)?/g;
+  /* numbers with the unit written after each one (null if none could be read), and where each sits in the text */
+  function numsAt(t0) {
+    const t1 = t0.replace(/([a-zA-Zµμ°Ω)\]])(\s*\^\s*\(?-?\d+\)?)/g, (m, a, b) => a + b.replace(/[\d-]/g, '§'));
+    const out = [], re = NUM_RE();
     let m;
     while ((m = re.exec(t1))) {
       const v = m[4] != null ? Math.pow(10, +m[4]) : parseFloat(m[1] + 'e' + (m[2] != null ? +m[2] : m[3] != null ? +m[3] : 0));
       if (isNaN(v)) continue;
-      const tail = t0.slice(re.lastIndex).split(/[,;=\n]|\band\b|\bor\b|\bthen\b/)[0].trim().split(/\s+/).map((w) => w.replace(/[.,:;!?]+$/, '')).filter(Boolean);
-      let u = null;
-      if (tail.length && !/^[-\d.]/.test(tail[0])) for (let n = Math.min(tail.length, 5); n > 0 && !u; n--) { u = unitOf(tail.slice(0, n).join(' ')); if (u) u.s = tail.slice(0, n).join(' ').replace(/\^(-?\d+)/g, (m, x) => sup(x).replace('-', '⁻')); }
-      out.push({ v, u });
+      const seg = t0.slice(re.lastIndex).split(/[,;=\n]|\band\b|\bor\b|\bthen\b/)[0];
+      const tail = seg.trim().split(/\s+/).map((w) => w.replace(/[.,:;!?]+$/, '')).filter(Boolean);
+      let u = null, n0 = 0;
+      if (tail.length && !/^[-\d.]/.test(tail[0])) for (let n = Math.min(tail.length, 5); n > 0 && !u; n--) { u = unitOf(tail.slice(0, n).join(' ')); if (u) { u.s = tail.slice(0, n).join(' ').replace(/\^\(?(-?\d+)\)?/g, (mm, x) => sup(x).replace('-', '⁻')); n0 = n; } }
+      let end = re.lastIndex;
+      if (n0) { const mm = new RegExp('^\\s*(?:\\S+\\s+){' + (n0 - 1) + '}\\S+').exec(seg); if (mm) end += mm[0].replace(/[.,:;!?]+$/, '').length; }
+      out.push({ v, u, txt: m[4] != null ? '1' : m[1], at: m.index, end });
     }
     return out;
+  }
+  const numsU = (s) => numsAt(norm(s));
+  /* the significant figures a typed number shows: 1.50 has 3; 1500 has 2, 3 or 4 (its trailing zeros may or may not count) */
+  function sigRange(txt) {
+    const t = String(txt || '').replace(/^[-+]/, ''), d = t.replace('.', '').replace(/^0+/, '');
+    if (!d) return [1, 1];
+    return t.includes('.') ? [d.length, d.length] : [Math.max(1, d.replace(/0+$/, '').length), d.length];
+  }
+  const roundSig = (x, n) => (x === 0 ? 0 : Number(x.toPrecision(n)));
+  /* is v the value e rounded to the figures typed (at least 2, as Cambridge accepts 2 or 3)? 1500 J for 1470 J */
+  function roundsTo(v, e, txt) {
+    const [lo, hi] = sigRange(txt);
+    for (let n = Math.max(2, lo); n <= Math.max(2, hi); n++) if (Math.abs(roundSig(e, n) - v) <= 1e-9 * Math.max(1, Math.abs(v))) return true;
+    return false;
   }
   /* is a typed value (with its unit) the expected value (with its unit)? 'ok', 'conv' (right once converted), 'clash'
      (the number matches but the unit is of the wrong kind) or false */
   function sameVal(g, e) {
+    /* right within 2%, or the expected value rounded to the figures the student typed */
+    const same = (v, w) => close(v, w) ? 'ok' : roundsTo(v, w, g.txt) ? 'round' : false;
     if (g.u && e.u) {
-      if (sameDim(g.u, e.u)) { const r = g.u.f / e.u.f; return close(g.v * r, e.v) ? (Math.abs(r - 1) > 1e-9 ? 'conv' : 'ok') : false; }
-      return close(g.v, e.v) ? 'clash' : false;
+      if (sameDim(g.u, e.u)) { const r = e.u.f / g.u.f, k = same(g.v, e.v * r); return k && Math.abs(r - 1) > 1e-9 ? (k === 'round' ? 'round' : 'conv') : k; }
+      return same(g.v, e.v) ? 'clash' : false;
     }
-    if (g.u && !e.u) return close(g.v, e.v) ? 'ok' : Math.abs(g.u.f - 1) > 1e-9 && close(g.v * g.u.f, e.v) ? 'conv' : false;
-    return close(g.v, e.v) ? 'ok' : false;
+    if (g.u && !e.u) return same(g.v, e.v) || (Math.abs(g.u.f - 1) > 1e-9 && same(g.v * g.u.f, e.v) ? 'conv' : false);
+    const k = same(g.v, e.v); return k && e.u ? (k === 'round' ? 'bare-round' : 'bare') : k;
   }
-  function numberCheck(p, ans) {
-    const given = nums(p.q || ''), exp = numsU(p.a || '').filter((e) => !given.some((g) => close(g, e.v)) || Math.abs(e.v) > 1e3);
-    if (!exp.length) return null;
-    const got = numsU(ans), conv = [], clash = [];
-    let ok = 0, hits = 0;
-    exp.forEach((e) => {
-      let best = false, bg = null;
-      got.forEach((g) => { const r = sameVal(g, e); if (r && (best === false || best === 'clash' || (best === 'conv' && r === 'ok'))) { best = r; bg = g; } });
-      if (best) hits++;
-      if (best === 'ok' || best === 'conv') ok++;
-      if (best === 'conv') conv.push([bg, e]);
-      if (best === 'clash') clash.push([bg, e]);
+  /* ---------- the parts of an answer ----------
+     An answer with several numbers is read as parts: each number with its unit, and the words round it that say which
+     part it answers ("in series", "on the Moon", "k =", "(b)", "at 25 °C"). The student's numbers are matched to the
+     model answer's parts by those words first, then by the kind of unit, then in the order the question asks for them
+     where the model answer's parts are named, so two right values attached to the wrong parts do not count as right.
+     In the student's answer, a number inside a calculation (2.0 ÷ 40 = …) is working and a number given in the question
+     is a label; a value that answers no part and has no words of its own is a guess, and an answer with a guess in it
+     cannot score full marks. */
+  const PHR = [[/\bend[\s-]+to[\s-]+end\b|\bone\s+(?:below|under|beneath|after)\s+(?:the\s+)?other\b|\bin\s+a\s+(?:chain|line)\b/gi, ' series '],
+    [/\bside[\s-]+by[\s-]+side\b|\bnext\s+to\s+each\s+other\b|\bbeside\s+each\s+other\b/gi, ' parallel ']];
+  const SYN = { series: 'series', parallel: 'parallel', maximum: 'max', highest: 'max', greatest: 'max', peak: 'max', minimum: 'min', lowest: 'min', smallest: 'min', initial: 'start', starting: 'start', beginning: 'start' };
+  const KO_LAB = { 직렬: 'series', 병렬: 'parallel', 나란히: 'parallel', 지구: 'earth', 달: 'moon', 왼쪽: 'left', 오른쪽: 'right', 꼭대기: 'top', 바닥: 'bottom', 수평: 'horizontal', 수직: 'vertical', 처음: 'start', 시작: 'start', 최대: 'max', 최소: 'min' };
+  const UWORDS = new Set('metre metres meter meters second seconds newton newtons joule joules watt watts volt volts amp amps ampere amperes ohm ohms kilogram kilograms gram grams kelvin hertz pascal pascals coulomb coulombs degree degrees percent minute minutes hour hours centimetre centimetres millimetre millimetres kilometre kilometres'.split(' '));
+  const HEDGE = new Set('maybe perhaps possibly probably likely guess guessing either else otherwise alternatively unsure sure think'.split(' '));   // words that hedge a guess do not name a part
+  const PART_RE = /\(\s*([a-h]|i{1,3}|iv|vi{0,3})\s*\)|(?:^|(?<=[\s;,]))([a-h])\)(?=\s)/gi;
+  const SEPS = /[;\n]|,(?!\d)|\.(?=\s|$)|\b(?:and|or|but|while|whereas|against|versus|vs|then|so|therefore|hence|giving)\b/gi;
+  const TOK = /@part_[a-z0-9]+|#[-\d.e+]+/g;
+  const vkey = (v) => '#' + String(+(+v).toPrecision(3));
+  /* the words that name a part: "in series", "k =", "(b)", "#25" for a value given in the question; Korean too */
+  function labelWords(t) {
+    let x = norm(t);
+    PHR.forEach(([re, w]) => (x = x.replace(re, w)));
+    const out = new Set(), lo = x.toLowerCase(), plain = lo.replace(TOK, ' ');
+    (lo.match(TOK) || []).forEach((w) => out.add(w));
+    (plain.match(/(?<![a-z\d])[a-zα-ω][a-z\d]?\s*=/g) || []).forEach((w) => out.add('=' + w.replace(/\s*=$/, '')));
+    (plain.match(/[a-z][a-z'-]+|[가-힣]+/g) || []).forEach((w) => {
+      if (/^[가-힣]/.test(w)) {
+        const b = w.replace(/(?:에서는|에서|에는|에|의|은|는|이|가|을|를|과|와|으로|로)$/, '');
+        if (KO_LAB[b]) out.add(KO_LAB[b]); else Object.entries(KO_LAB).forEach(([k, e]) => { if (k.length > 1 && b.includes(k)) out.add(e); });
+        return;
+      }
+      if (STOP.has(w) || UWORDS.has(w) || HEDGE.has(w)) return;
+      out.add(SYN[w] || stem(w));
     });
-    return { ok: ok === exp.length, hits, of: exp.length, conv, clash };
+    return out;
+  }
+  /* the numbers of an answer that answer something, each with its unit and the words that name it. For the model answer
+     (expect null) that is every number not given in the question; for the student's, every number that is neither
+     working nor a given value */
+  function readParts(src, given, expect) {
+    const T = norm(src).replace(PART_RE, (m, a, b) => ` ; @part_${(a || b).toLowerCase()} `), N = numsAt(T), model = !expect;
+    N.forEach((n) => {
+      n.given = given.some((g) => close(g, n.v)) && (model ? Math.abs(n.v) <= 1e3 : !expect.some((e) => { const r = sameVal(n, e); return r && r !== 'clash'; }));
+      const before = T.slice(0, n.at), after = T.slice(n.end);
+      n.work = !model && !n.given && (/(?:[\p{L}\p{N})\]]\s*[+*/÷^]|\d\s*-)\s*$/u.test(before) || /^\s*(?:[+*/÷^=]|-\s*\d|→|=>|->)/.test(after) || /^[\s,]*(?:so|therefore|hence|thus|giving|which gives)\b/i.test(after));
+    });
+    const C = N.filter((n) => !n.given && !n.work);
+    C.work = N.filter((n) => n.work);
+    const mask = (x, y) => { let t = T.slice(x, y); N.filter((n) => (n.given || n.work) && n.at >= x && n.end <= y).sort((a, b) => b.at - a.at).forEach((n) => { t = t.slice(0, n.at - x) + (n.given ? ' ' + vkey(n.v) + ' ' : ' ') + t.slice(n.end - x); }); return t; };
+    const segs = [], sr = new RegExp(SEPS.source, 'gi'); let a = 0, mm;
+    while ((mm = sr.exec(T))) { if (C.some((n) => mm.index >= n.at && mm.index < n.end)) continue; segs.push([a, mm.index]); a = mm.index + mm[0].length; }
+    segs.push([a, T.length]);
+    /* in each segment, the words before the first number name it if there are any ("series: 2.5 cm"); if not, the words
+       after each number name it ("10 cm in series"). A segment with no number passes its words on to the next */
+    let carry = '', carryD = '';
+    segs.forEach(([x, y]) => {
+      const cs = C.filter((n) => n.at >= x && n.at < y);
+      if (!cs.length) { carry += ' ' + mask(x, y); carryD += ' ' + T.slice(x, y); return; }
+      const P = [], D = []; let k = x;
+      cs.forEach((n) => { P.push(mask(k, n.at)); D.push(T.slice(k, n.at)); k = Math.min(Math.max(n.end, k), y); });
+      P.push(mask(k, y)); D.push(T.slice(k, y));
+      P[0] = carry + ' ' + P[0]; D[0] = carryD + ' ' + D[0]; carry = carryD = '';
+      const pre = labelWords(P[0]).size > 0, last = cs.length - 1;
+      cs.forEach((n, i) => {
+        const pick = (A) => (pre ? [A[i]].concat(i === last ? [A[i + 1]] : []) : [A[i + 1]].concat(i === 0 ? [A[0]] : [])).join(' ');
+        n.lab = labelWords(pick(P)); n.ld = pick(D);
+      });
+    });
+    /* "17 and 12 m/s": a bare number written just before a number with a unit takes that unit */
+    if (model || expect.every((e) => e.u)) C.forEach((n, i) => { const nx = C[i + 1]; if (!n.u && nx && nx.u && /^[\s,;&]*(?:and|or)?[\s,;&]*$/i.test(T.slice(n.end, nx.at))) { n.u = nx.u; n.inh = true; } });
+    return C;
+  }
+  const RANK = { ok: 5, conv: 4, round: 3, bare: 2, 'bare-round': 1, clash: 0 };
+  const dimKey = (u) => (u ? u.d.join(',') : '');
+  const right = (r) => !!r && r !== 'clash';
+  const sameQ = (a, b) => (a.u && b.u ? sameDim(a.u, b.u) && close(a.v * a.u.f, b.v * b.u.f) : !a.u && !b.u && close(a.v, b.v));
+  function numberCheck(p, ans) {
+    const given = nums(p.q || ''), E = [];
+    readParts(p.a || '', given, null).forEach((e) => {
+      const twin = E.find((x) => sameQ(e, x));       // the same quantity twice (3.97 × 10⁻¹⁹ J = 2.48 eV) is one part
+      if (twin) { twin.lab = new Set([...twin.lab, ...e.lab]); return; }
+      E.push(e);
+    });
+    if (!E.length) return null;
+    /* parts of the same kind (two lengths) are told apart by their words; if every one has words of its own, the order
+       of the question also tells them apart */
+    const G = {};
+    E.forEach((e, i) => { e.i = i; e.g = dimKey(e.u); (G[e.g] = G[e.g] || []).push(e); });
+    Object.values(G).forEach((g) => {
+      const common = g.length > 1 ? [...g[0].lab].filter((w) => g.every((e) => e.lab.has(w))) : [];
+      g.forEach((e) => (e.disc = new Set([...e.lab].filter((w) => !common.includes(w)))));
+      const ord = g.length > 1 && g.every((e) => e.disc.size);
+      g.forEach((e) => (e.ord = ord));
+    });
+    const S = readParts(ans, given, E), own = E.map(() => -1), how = E.map(() => '');
+    /* 1. by the words that name the part */
+    S.forEach((s, j) => {
+      let best = -1, bs = 0, tie = false;
+      E.forEach((e, i) => { if (!e.disc.size || (s.u && e.u && !sameDim(s.u, e.u))) return; let sc = 0; s.lab.forEach((w) => { if (e.disc.has(w)) sc++; }); if (sc > bs) { bs = sc; best = i; tie = false; } else if (sc && sc === bs) tie = true; });
+      if (best < 0 || tie) return;
+      if (own[best] < 0) { own[best] = j; how[best] = 'label'; s.part = best; } else s.again = best;
+    });
+    const free = (g) => E.filter((e) => own[e.i] < 0 && (g == null || e.g === g));
+    /* 2. by value, among parts whose place is not fixed by words */
+    S.forEach((s, j) => {
+      if (s.part != null || s.again != null) return;
+      let best = null, br = -1;
+      free(s.u ? dimKey(s.u) : null).filter((e) => !e.ord).forEach((e) => { const r = sameVal(s, e); if (right(r) && RANK[r] > br) { br = RANK[r]; best = e; } });
+      if (best) { own[best.i] = j; how[best.i] = 'value'; s.part = best.i; }
+    });
+    /* 3. what is left, in the order of the question: first numbers whose unit is of a kind still to be answered, then
+       bare numbers (any part), and last a unit of a kind no part has, so that its clash is reported */
+    const put = (s, j, F) => { if (s.part != null || s.again != null || !F.length) return; own[F[0].i] = j; how[F[0].i] = 'order'; s.part = F[0].i; };
+    S.forEach((s, j) => { if (s.u) put(s, j, free(dimKey(s.u))); });
+    S.forEach((s, j) => { if (!s.u) put(s, j, free(null)); });
+    S.forEach((s, j) => { if (s.u) put(s, j, free(null)); });
+    /* 4. a part still unanswered may be answered inside the working (π/2 rad, ×4, 2 × mean power) */
+    (S.work || []).forEach((w) => { const e = free(null).find((x) => right(sameVal(w, x))); if (e) { const j = S.push(w) - 1; own[e.i] = j; how[e.i] = 'working'; w.part = e.i; w.lab = new Set(); } });
+    const parts = E.map((e, i) => { const s = own[i] >= 0 ? S[own[i]] : null; return { e, s, r: s ? sameVal(s, e) : false, how: how[i] }; });
+    const conv = [], clash = [], bare = [], round = [];
+    parts.forEach(({ e, s, r }) => {
+      if (r === 'conv') conv.push([s, e]);
+      if (r === 'clash') clash.push([s, e]);
+      if (r === 'round' || r === 'bare-round') round.push([s, e]);
+      if (r === 'bare' || r === 'bare-round') bare.push([s, e]);
+    });
+    /* a value given for one part that is the value of another */
+    const swap = [];
+    parts.forEach((x, i) => { if (!x.s || right(x.r)) return; const k = E.findIndex((e, kk) => kk !== i && right(sameVal(x.s, e))); if (k >= 0) swap.push([i, k, x.how]); });
+    const labelSwap = swap.some(([, , h]) => h === 'label'), order = !!swap.length && !labelSwap;
+    /* values that answer nothing: a second, different value for a part, or a value with no words of its own (a guess) */
+    const extra = [];
+    S.forEach((s) => {
+      if (s.part != null) return;
+      if (s.again != null) { if (!right(sameVal(s, E[s.again]))) extra.push(s); return; }
+      if (parts.some((x) => right(x.r) && right(sameVal(s, x.e)))) return;      // the same value again, perhaps in another unit
+      if (!s.lab.size) extra.push(s);
+    });
+    const nOk = parts.filter((x) => right(x.r)).length, hits = parts.filter((x) => x.r).length;
+    /* a number with no unit counts in full where the question names the unit ("in N/m", "in joules") */
+    const named = bare.filter(([, e]) => !unitAsked(p.q, e.u));
+    return { ok: nOk === E.length && !extra.length, hits, of: E.length, got: S.length, conv, clash, round, bare: named, parts, swap, labelSwap, order, extra };
+  }
+  /* what to call a part in feedback: its own words ("in series", "k", "(b)"), or its place */
+  const ORD = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth'];
+  function partName(e, n) {
+    const t = String(e.ld || '').replace(/@part_([a-z0-9]+)/g, 'part ($1)').replace(/\b(?:about|approximately|approx|roughly|around|nearly|almost|only|just|so|the answer is|answer)\b/gi, ' ')
+      .replace(/^[\s:=,;.()-]+|[\s:=,;.(-]+$/g, '').replace(/\s+/g, ' ').trim();
+    if (e.disc && e.disc.size && t && /[A-Za-z가-힣]/.test(t) && t.length <= 40) return t;
+    return n > 1 ? `the ${ORD[e.i] || 'next'} value${e.u ? ' (in ' + e.u.s + ')' : ''}` : 'your value';
+  }
+  const fmtS = (s) => fmtN(s.v) + (s.u && !s.inh ? ' ' + s.u.s : '');
+  /* feedback on the parts: which are right, which to check, which are missing, and why a list of guesses or values
+     attached to the wrong parts cannot score */
+  function partsNote(nc) {
+    if (!nc || !nc.parts) return '';
+    const P = nc.parts, n = P.length, nm = (x) => partName(x.e, n), out = [];
+    if (nc.labelSwap) {
+      const [i, k] = nc.swap.find(([, , h]) => h === 'label'), mutual = nc.swap.some(([a, b]) => a === k && b === i);
+      out.push(mutual ? `The values for ${nm(P[i])} and ${nm(P[k])} are the wrong way round.` : `What you gave for ${nm(P[i])} is the value for ${nm(P[k])}.`);
+    } else if (nc.order) {
+      out.push(`${n === 2 ? 'Both values are right' : 'The values are right'}, but not in the order the question asks for them. Label each one: ${P.map((x) => nm(x) + ' …').join('; ')}.`);
+    } else if (n > 1 && !nc.ok) {
+      const ok = P.filter((x) => right(x.r)), bad = P.filter((x) => x.s && !right(x.r)), miss = P.filter((x) => !x.s);
+      if (ok.length && (bad.length || miss.length)) out.push(`Right: ${ok.map(nm).join(', ')}.`);
+      if (bad.length) {
+        const w = bad[0], gv = w.s.u && w.e.u && sameDim(w.s.u, w.e.u) ? (w.s.v * w.s.u.f) / w.e.u.f : w.s.v;
+        const why = w.r === 'clash' ? `The number is right, but ${w.s.u.s} is not a unit of this quantity: the answer is in ${w.e.u.s}.` : slip(gv, w.e.v);
+        out.push(`Check ${bad.map(nm).join(' and ')}${why ? ': ' + why.charAt(0).toLowerCase() + why.slice(1) : '.'}`);
+      }
+      if (miss.length) out.push(`Missing: ${miss.map(nm).join(', ')}.`);
+    }
+    if (nc.extra.length) out.push(`You gave more values than the question asks for: ${nc.extra.map(fmtS).join(', ')} ${nc.extra.length === 1 ? 'answers' : 'answer'} nothing it asks. Give one value for each part; a list of guesses cannot score full marks.`);
+    return out.join(' ');
+  }
+  const NAMES = { J: 'joule', N: 'newton', m: 'metre', s: 'second', W: 'watt', V: 'volt', A: 'amp', 'Ω': 'ohm', Pa: 'pascal', Hz: 'hertz', kg: 'kilogram', g: 'gram', K: 'kelvin', C: 'coulomb', T: 'tesla', eV: 'electronvolt' };
+  function unitAsked(q, u) {
+    if (!u || !u.s) return false;
+    const t = norm(q || ''), esc2 = u.s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
+    if (new RegExp('(?:\\bin|\\(|per)\\s*' + esc2 + '(?![A-Za-z])').test(t)) return true;
+    const nm = NAMES[u.s]; return !!(nm && new RegExp('\\bin\\s+(?:kilo|mega|milli|micro)?' + nm + 's?\\b', 'i').test(t));
   }
   const fmtN = (v) => (Math.abs(v) >= 1e5 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(2).replace(/e\+?(-?)(\d+)/, (m, s, d) => ' × 10' + sup((s ? '-' : '') + d).replace('-', '⁻')) : String(+v.toPrecision(3)));
   /* a sentence for an answer accepted after converting its unit, or for a number whose unit is of the wrong kind */
   function unitNote(nc) {
     if (!nc) return '';
     if (nc.clash && nc.clash.length) { const [g, e] = nc.clash[0]; return `The number is right, but ${g.u.s} is not a unit of this quantity: the answer is in ${e.u.s}.`; }
-    if (nc.conv && nc.conv.length) { const [g, e] = nc.conv[0]; return e.u ? `Right: ${fmtN(g.v)} ${g.u.s} is ${fmtN((g.v * g.u.f) / e.u.f)} ${e.u.s}.` : ''; }
-    return '';
+    if (nc.bare && nc.bare.length) { const us = [...new Set(nc.bare.map(([, e]) => e.u.s))]; return nc.bare.length > 1 ? `The numbers are right; now give their units: ${us.join(' and ')}.` : `The number is right; now give its unit: ${us[0]}.`; }
+    const out = [];
+    if (nc.conv && nc.conv.length) { const [g, e] = nc.conv[0]; if (e.u) out.push(`Right: ${fmtN(g.v)} ${g.u.s} is ${fmtN((g.v * g.u.f) / e.u.f)} ${e.u.s}.`); }
+    if (nc.round && nc.round.length) { const [, e] = nc.round[0]; out.push(`${out.length ? 'And' : 'Right'} to ${sigRange(nc.round[0][0].txt)[0] < 2 ? 2 : sigRange(nc.round[0][0].txt)[0]} significant figures; more exactly, ${fmtN(e.v)}${e.u ? ' ' + e.u.s : ''}.`); }
+    return out.join(' ');
   }
 
   /* ---------- problem type ---------- */
@@ -169,7 +363,7 @@
     const found = k.filter((t) => termHit(t, st, at)), missing = k.filter((t) => !found.includes(t));
     const cov = k.length ? found.length / k.length : 0, num = numberCheck(p, ans), wc = words(ans).length;
     let verdict;
-    if (kind(p) === 'numeric' && num) verdict = num.ok ? (mixed(p) && cov < 0.4 ? 'partial' : 'correct') : num.hits ? 'partial' : 'incorrect';
+    if (kind(p) === 'numeric' && num) verdict = num.ok ? (mixed(p) && cov < 0.4 ? 'partial' : num.bare.length ? 'partial' : 'correct') : num.hits || num.order ? 'partial' : 'incorrect';
     else verdict = cov >= 0.6 && wc >= 4 ? 'correct' : cov >= 0.3 ? 'partial' : 'incorrect';
     return { verdict, cov, found, missing, num, keys: k };
   }
@@ -211,7 +405,10 @@
   /* the one expected number the answer misses, against the last number the student wrote that matches nothing expected */
   function diagnose(p, ans) {
     if (!p || kind(p) !== 'numeric') return '';
-    const un = unitNote(numberCheck(p, ans)); if (/^The number is right/.test(un)) return un;
+    const nc = numberCheck(p, ans), pn = nc && nc.of > 1 ? partsNote(nc) : '', un = unitNote(nc);
+    if (pn) return pn;
+    if (/^The numbers? (is|are) right/.test(un)) return un;
+    const pg = partsNote(nc); if (pg) return pg;
     const given = nums(p.q || ''), exp = nums(p.a || '').filter((e) => !given.some((g) => close(g, e)) || Math.abs(e) > 1e3);
     if (!exp.length) return '';
     const got = nums(ans), missed = exp.filter((e) => !got.some((g) => close(g, e)));
@@ -237,7 +434,7 @@ Return only JSON: {"verdict":"correct|partial|incorrect","score":0.0-1.0,"found"
     return `Topic: ${topic || ''}
 Question: ${p.q}
 Model answer: ${p.a || '(see solution)'}
-${p.s && p.s.length ? 'Worked solution:\n' + p.s.map((x, i) => `${i + 1}. ${x}`).join('\n') + '\n' : ''}${k.length ? 'Key ideas: ' + k.map((x) => x.split('|')[0]).join('; ') + '\n' : ''}${nc ? `Automatic number check: ${nc.ok ? 'every number in the model answer appears in the student answer' : nc.hits + ' of ' + nc.of + ' numbers from the model answer appear'} (this cannot judge reasoning or words).\n` : ''}Level: ${['', 'Foundation', 'Core', 'Stretch'][p.l || 2]}
+${p.s && p.s.length ? 'Worked solution:\n' + p.s.map((x, i) => `${i + 1}. ${x}`).join('\n') + '\n' : ''}${k.length ? 'Key ideas: ' + k.map((x) => x.split('|')[0]).join('; ') + '\n' : ''}${nc ? `Automatic number check: ${nc.ok ? 'every part of the model answer is matched by a number in the student answer' : nc.hits + ' of ' + nc.of + ' parts of the model answer are matched'}${nc.labelSwap ? '; the student attached right values to the wrong parts' : ''}${nc.order ? '; the values are right but in the wrong order and not labelled' : ''}${nc.extra && nc.extra.length ? '; the student also listed values that answer nothing (guesses)' : ''} (this cannot judge reasoning or words).\n` : ''}Level: ${['', 'Foundation', 'Core', 'Stretch'][p.l || 2]}
 Student's answer:
 """
 ${String(ans).slice(0, 2500)}
@@ -252,10 +449,14 @@ ${String(ans).slice(0, 2500)}
 
   /* check(problem, answer, {topic, signal}) → {verdict, feedback, found, missing, via, note} */
   async function check(p, ans, o = {}) {
-    const L = local(p, ans);
-    if (kind(p) === 'numeric' && L.num && L.num.ok && !mixed(p)) return { verdict: 'correct', found: [], missing: [], via: 'numbers', note: unitNote(L.num) || 'Your number matches the model answer.' };
-    const dg = L.num && !L.num.ok ? diagnose(p, ans) : '', withDg = (r) => { if (dg && r.verdict !== 'correct') { r.diag = dg; r.note = dg + (r.note && !/^Checked by key words/.test(r.note) ? ' ' + r.note : ''); } return r; };
-    if (!WL.ai) return withDg(Object.assign({}, L, { via: 'keywords', note: 'Checked by key words.' }));
+    const L = local(p, ans), num = kind(p) === 'numeric' ? L.num : null;
+    if (num && num.ok && !mixed(p)) return { verdict: num.bare.length ? 'partial' : 'correct', found: [], missing: [], via: 'numbers', note: unitNote(num) || 'Your number matches the model answer.' };
+    const dg = num && !num.ok ? diagnose(p, ans) : '', withDg = (r) => { if (dg && r.verdict !== 'correct') { r.diag = dg; r.note = dg + (r.note && !/^Checked by key words/.test(r.note) ? ' ' + r.note : ''); } return r; };
+    /* a number question is marked by its numbers, part by part, when no AI is reachable */
+    const byNumbers = (why) => ({ verdict: L.verdict, found: [], missing: [], via: 'numbers', diag: dg, note: (dg || (num.got ? 'Your numbers do not match the model answer yet: check each value and its unit.' : 'There is no number in your answer to check.')) + (why ? ' ' + why : '') });
+    /* values attached to the wrong parts, or guesses, cannot be marked right by anyone */
+    const cap = (r) => { if (num && !num.ok && (num.labelSwap || num.order || num.extra.length) && r.verdict === 'correct') r.verdict = 'partial'; if (num && num.labelSwap && !num.hits) r.verdict = 'incorrect'; return r; };
+    if (!WL.ai) return num && !mixed(p) ? byNumbers('') : withDg(Object.assign({}, L, { via: 'keywords', note: 'Checked by key words.' }));
     try {
       const r = await WL.ai.ask(SYS, [{ role: 'user', content: prompt(p, ans, o.topic) }], { json: true, signal: o.signal });
       const v = parse(r.text);
@@ -267,12 +468,14 @@ ${String(ans).slice(0, 2500)}
         if (feedback) feedback = 'To make it airtight: ' + feedback;
       }
       if (v.verdict === 'incorrect' && keysCount) note = 'The key words are there, but the statement they make is not right.';
-      return withDg({ verdict, feedback, found: (v.found || []).slice(0, 4), missing, via: WL.ai.label(r.p), note, score: v.score });
+      return cap(withDg({ verdict, feedback, found: (v.found || []).slice(0, 4), missing, via: WL.ai.label(r.p), note, score: v.score }));
     } catch (e) {
       if (e && e.name === 'AbortError') throw e;
-      return withDg(Object.assign({}, L, { via: 'keywords', note: `AI marking was not available (${(e && e.message) || 'no connection'}), so this was checked by key words.`, found: L.found, missing: L.missing }));
+      const why = `AI marking was not available (${(e && e.message) || 'no connection'})`;
+      if (num && !mixed(p)) return byNumbers(why + ', so this was checked by its numbers.');
+      return withDg(Object.assign({}, L, { via: 'keywords', note: why + ', so this was checked by key words.', found: L.found, missing: L.missing }));
     }
   }
 
-  WL.grade = { check, local, kind, mixed, keyIdeas, nums, numsU, unitOf, numberCheck, diagnose, slip, unitNote };
+  WL.grade = { check, local, kind, mixed, keyIdeas, nums, numsU, unitOf, numberCheck, partsNote, diagnose, slip, unitNote };
 })();

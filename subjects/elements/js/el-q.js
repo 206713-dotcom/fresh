@@ -139,6 +139,79 @@
   const MARKS = /\[((?:d?M|A|B|E|SC)\d(?:ft)?(?:[ ,]+(?:d?M|A|B|E|SC)\d(?:ft)?)*)\]/g;
   const msLine = (s) => EL.mtext(String(s).replace(MARKS, (m, c) => '\u0002' + c + '\u0003')).replace(/\u0002([^\u0003]*)\u0003/g, (m, c) => `<span class="mk">${esc(c)}</span>`);
   const hintOf = (p) => (p.e ? 'Type an expression, e.g. 3x^2 - 2x + 1.' : p.sf ? `Give your answer to ${p.sf} significant figures.` : p.dp != null ? `Give your answer to ${p.dp} decimal place${p.dp === 1 ? '' : 's'}.` : p.n && p.n.length > 1 ? 'Type each value, separated by commas.' : 'Fractions like 3/4 and roots like sqrt(2) are fine.');
+  /* ---------- method marks from the working ----------
+     A Cambridge examiner gives M1 and B1 for a right step even when the answer is wrong, and A1 for a right value that
+     follows its method mark. A part can be answered with its working, one step per line. Each point of the mark scheme
+     is looked for in the working by its numbers: the value a step arrives at (12 − 7 = 5 arrives at 5) and the other
+     values it writes, leaving out numbers the question gives. A point found earns its marks; an A1 needs the method
+     mark before it. A point with nothing to look for (words, or only the question's numbers) is left for the student
+     to judge. Every line with = in the working is checked as well: a line whose sides do not agree is named.
+     A generated question has no mark scheme: each step of its worked solution found in the working is worth a method
+     mark, up to one less than the part is worth. */
+  const near = (a, b) => isFinite(a) && isFinite(b) && Math.abs(a - b) <= 1e-9 + 0.006 * Math.abs(b);
+  const numsIn = (t) => (String(t).replace(/(\d)[\s,](?=\d{3}\b)/g, '$1').match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+  const val = (typed) => { const f = EL.parse(typed); if (!f) return NaN; try { return f({}); } catch (e) { return NaN; } };
+  /* the numbers a line of a mark scheme or worked solution writes, and the value it arrives at */
+  function texVals(body) {
+    const all = [], segs = String(body).split('$'); let key = null;
+    segs.forEach((seg, i) => {
+      if (i % 2 === 0) { numsIn(seg).forEach((n) => all.push(n)); if (seg.trim()) { const L = numsIn(seg); if (L.length) key = L[L.length - 1]; } return; }
+      const sides = seg.split(/=|\\approx|\\Rightarrow|\\implies|\\therefore/);
+      sides.forEach((sd) => { const t = EL.texToTyped(sd); numsIn(t).forEach((n) => all.push(n)); const v = val(t); if (isFinite(v)) all.push(v); });
+      const last = EL.texToTyped(sides[sides.length - 1]), v = val(last); key = isFinite(v) ? v : (numsIn(last).pop() ?? key);
+    });
+    return { all, key };
+  }
+  /* the values in the student's working: the numbers it states, and, for method marks only, the value of every sum it
+     writes (5 for 12 − 7): a sum written without its value shows the method, not the answer */
+  function workVals(work) {
+    const said = [], sums = [];
+    String(work || '').split(/\n|;/).forEach((ln) => {
+      const t = ln.replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/[−–]/g, '-').replace(/√/g, 'sqrt');
+      t.split(/=|≈|→|=>|,|\bor\b|\band\b/i).forEach((piece) => {
+        numsIn(piece).forEach((n) => said.push(n));
+        const v = val(piece.replace(/^[^0-9(.-]*?(?=[0-9(.-])/, '')); if (isFinite(v)) sums.push(v);
+      });
+    });
+    return { said, all: said.concat(sums) };
+  }
+  /* a line whose sides are numbers that do not agree */
+  function lineNotes(work) {
+    const out = [];
+    String(work || '').split('\n').forEach((ln, k) => {
+      if (!/=/.test(ln)) return;
+      const sides = ln.replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/[−–]/g, '-').replace(/√/g, 'sqrt').split('=').map((x) => x.trim()).filter(Boolean);
+      const v = sides.map((x) => (/[a-df-oq-z]/i.test(x.replace(/sqrt|pi|ln|log|sin|cos|tan/gi, '')) ? NaN : val(x)));
+      for (let j = 1; j < v.length; j++) if (isFinite(v[j - 1]) && isFinite(v[j]) && !near(v[j], v[j - 1]) && !near(v[j - 1], v[j])) { out.push(`Line ${k + 1}: ${sides[j - 1]} is ${+v[j - 1].toPrecision(6)}, not ${sides[j]}.`); break; }
+    });
+    return out;
+  }
+  EL.methodMarks = function (p, work, qText) {
+    const W = workVals(work), G = numsIn(qText), given = (v) => G.some((g) => near(g, v)), pts = [];
+    const found = (ev, L = W.all) => ev.some((v) => L.some((w) => near(w, v)));
+    if (p.ms && p.ms.length) {
+      let mOK = true;
+      p.ms.forEach((line) => {
+        const tags = []; String(line).replace(MARKS, (m, c) => { c.split(/[ ,]+/).forEach((t) => tags.push(t)); return ''; });
+        if (!tags.length) return;
+        const body = String(line).replace(MARKS, '').trim(), V = texVals(body), key = V.key != null && !given(V.key) ? V.key : null, ev = V.all.filter((v) => !given(v));
+        tags.forEach((tag) => {
+          const kind = tag.replace(/^d/, '').replace(/\d.*$/, ''), n = +(/\d+/.exec(tag) || [1])[0];
+          let st = 'self';
+          if (kind === 'M' || kind === 'B') { const E = key != null ? [key, ...ev] : ev; if (E.length) st = found(E) ? 'got' : 'miss'; }
+          else if (kind === 'A') { if (key != null) st = found([key], W.said) && mOK ? 'got' : 'miss'; }
+          if (kind === 'M') mOK = st !== 'miss';
+          pts.push({ tag, body, st, n });
+        });
+      });
+    } else if (p.steps && p.steps.length > 1) {
+      p.steps.slice(0, -1).forEach((stp) => { const V = texVals('$' + stp + '$'); if (V.key != null && !given(V.key)) pts.push({ tag: 'M1', body: '$' + stp + '$', st: found([V.key], W.said) ? 'got' : 'miss', n: 1 }); });
+      const cap = Math.max(0, (p.m || 1) - 1); let k = 0; pts.forEach((x) => { if (x.st === 'got' && k++ >= cap) x.st = 'miss'; });
+    }
+    return { pts, got: pts.filter((x) => x.st === 'got').reduce((s2, x) => s2 + x.n, 0), lines: lineNotes(work), any: !!String(work || '').trim() };
+  };
+  const mmHtml = (mm) => !mm.any ? '' : `<div class="mm"><p class="mm-h">From your working</p>${mm.pts.length ? `<ul>${mm.pts.map((x) => `<li class="mm-${x.st}"><span class="mk">${esc(x.tag)}</span><span class="mm-s" aria-label="${x.st === 'got' ? 'earned' : x.st === 'miss' ? 'not found' : 'judge it yourself'}">${x.st === 'got' ? '✓' : x.st === 'miss' ? '✗' : '?'}</span><span class="mm-b">${EL.mtext(x.body)}</span></li>`).join('')}</ul>` : ''}${mm.lines.map((l) => `<p class="mm-l">${esc(l)}</p>`).join('')}</div>`;
+
   /* a generated question, dressed as a one-part question */
   function fromGen(it) {
     const g = EL.gens[it.t]; if (!g) return null;
@@ -169,7 +242,7 @@
     src = String(src).trim(); if (!src) return false;
     if (p.e) {
       const s = src.replace(/^\s*[a-z]\s*(\(\s*[a-z]\s*\))?\s*=/i, '').replace(/^\s*(f'|dy\/dx)\s*\(?x?\)?\s*=/i, '').replace(p.diffConst ? /\+\s*c\s*$/i : /$^/, '');
-      if (EL.sameExpr(s, p.e, p.vars || ['x'])) return true;
+      if (EL.sameExpr(s, p.e, p.vars || ['x'])) return !EL.formIssue(p, s);
       if (p.diffConst) { const f = EL.parse(s), g = EL.parse(p.e); if (!f || !g) return false; const d = []; for (const x of [0.4, 0.9, 1.3, 1.8]) { try { d.push(f({ x }) - g({ x })); } catch (e) { return false; } } return d.every((v) => isFinite(v) && Math.abs(v - d[0]) < 1e-6); }
       return false;
     }
@@ -185,6 +258,7 @@
     if (!x) { host.innerHTML = '<p class="qc-miss">This question could not be found.</p>'; return null; }
     const lesson = EL.byId[x.t], parts = x.p || [one(x)], stem = x.q;
     const mode = o.mode || 'practise', st = o.state || { ans: parts.map(() => ''), got: parts.map(() => null), auto: parts.map(() => false), tries: parts.map(() => 0) };
+    st.work = st.work || parts.map(() => '');
     const single = parts.length === 1;
     const autoP = (p) => !!(p.n || p.e);
     host.innerHTML = `
@@ -195,14 +269,14 @@
           ${o.link !== false && lesson ? `<a class="qc-t" href="#t/${lesson.id}/learn">${esc(EL.num(lesson.id))} ${esc(lesson.title)}</a>` : ''}
           <span class="qc-mk">${x.tm} mark${x.tm > 1 ? 's' : ''}</span>
           ${x.c === 0 && lesson && (lesson.b === 'ig' || lesson.b === 'am') ? '<span class="qc-nc" title="In the exam, this would be on the non-calculator paper">Non-calculator</span>' : ''}
-          <span class="qc-tools">${EL.tools ? EL.tools.buttons() : ''}${o.save !== false ? `<button type="button" class="tb-b qc-save" aria-haspopup="true" title="Save to a question set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Save</span></button>` : ''}</span>
+          <span class="qc-tools">${EL.tools ? EL.tools.buttons() : ''}${window.FreshReport ? '<button type="button" class="tb-b qc-rep" title="Report a mistake in this question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4.5M6 4.5h10.5l-1.8 3.75 1.8 3.75H6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Report</span></button>' : ''}${o.save !== false ? `<button type="button" class="tb-b qc-save" aria-haspopup="true" title="Save to a question set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Save</span></button>` : ''}</span>
         </header>
         ${stem && !single ? `<div class="qc-stem">${EL.mtext(stem)}</div>` : ''}
         ${x.f ? `<figure class="qc-fig">${x.f}</figure>` : ''}
         <ol class="qc-parts${single ? ' one' : ''}">${parts.map((p, i) => `
           <li class="qp" data-i="${i}">
             <div class="qp-q">${label(i, parts.length) ? `<span class="qp-l">${label(i, parts.length)}</span>` : ''}<div class="qp-t">${EL.mtext(single ? [stem, p.q].filter(Boolean).join(' ') : p.q)}</div><span class="qp-m">[${p.m || 1}]</span></div>
-            ${autoP(p) ? `<form class="qp-f" autocomplete="off"><label class="sr" for="qi-${o.uid || ''}${i}">Answer${label(i, parts.length) ? ' to part ' + label(i, parts.length) : ''}</label><input class="q-in" id="qi-${o.uid || ''}${i}" spellcheck="false" placeholder="Your answer" value="${esc(st.ans[i] || '')}">${mode === 'practise' ? '<button class="pill" type="submit">Check</button>' : ''}</form><p class="qp-how">${esc(p.how || hintOf(p))}</p>` : mode === 'test' ? '<p class="qp-how">Work this part on paper. You will mark it yourself against the mark scheme at the end.</p>' : ''}
+            ${autoP(p) ? `<form class="qp-f" autocomplete="off"><label class="sr" for="qi-${o.uid || ''}${i}">Answer${label(i, parts.length) ? ' to part ' + label(i, parts.length) : ''}</label><input class="q-in" id="qi-${o.uid || ''}${i}" spellcheck="false" placeholder="Your answer" value="${esc(st.ans[i] || '')}">${mode === 'practise' ? '<button class="pill" type="submit">Check</button>' : ''}</form><label class="sr" for="qw-${o.uid || ''}${i}">Working</label><textarea class="q-work" id="qw-${o.uid || ''}${i}" rows="2" spellcheck="false" placeholder="Working, one step per line (optional: it can earn method marks)">${esc((st.work || [])[i] || '')}</textarea><p class="qp-how">${esc(p.how || hintOf(p))}</p>` : mode === 'test' ? '<p class="qp-how">Work this part on paper. You will mark it yourself against the mark scheme at the end.</p>' : ''}
             <div class="qp-fb" aria-live="polite"></div>
             <div class="qp-ms" hidden></div>
             <div class="qp-self" hidden></div>
@@ -235,13 +309,22 @@
       box.innerHTML = `<span class="sm-k">Your marks for ${label(i, parts.length) ? 'part ' + label(i, parts.length) : 'this question'}</span><span class="sm-b" role="group">${Array.from({ length: m + 1 }, (_, k) => `<button type="button" data-k="${k}" aria-pressed="${st.got[i] === k}">${k}</button>`).join('')}</span>`;
       box.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; st.got[i] = +b.dataset.k; box.querySelectorAll('button').forEach((z) => z.setAttribute('aria-pressed', z === b)); if (o.onChange) o.onChange(); finish(); };
     }
+    /* the method marks the working earns when the answer is not right (never every mark: the answer is part of it) */
+    function method(i) {
+      const p = parts[i], el = P[i], w = el.querySelector('.q-work'); if (w) st.work[i] = w.value;
+      const mm = EL.methodMarks(p, st.work[i], [stem, p.q].filter(Boolean).join(' '));
+      if (mm.any && st.got[i] == null) st.got[i] = Math.min(mm.got, Math.max(0, (p.m || 1) - 1));
+      return mmHtml(mm);
+    }
     function reveal(i, why) {
       const p = parts[i], el = P[i];
       const ms = el.querySelector('.qp-ms'); ms.innerHTML = msHtml(p); ms.hidden = false;
       const inp = el.querySelector('.q-in'); if (inp) inp.disabled = true;
       const btn = el.querySelector('.qp-f .pill'); if (btn) btn.disabled = true;
-      if (why) el.querySelector('.qp-fb').innerHTML = why;
+      const mh = autoP(p) ? method(i) : '';
+      if (why || mh) el.querySelector('.qp-fb').innerHTML = (why || '') + mh;
       selfMark(i);
+      if (st.got[i] != null) finish();
     }
     /* the part with its question in full, so the feedback can read what was asked */
     const asked = (i) => Object.assign({}, parts[i], { q: [single ? stem : '', parts[i].q].filter(Boolean).join(' ') });
@@ -249,7 +332,7 @@
     const right = (i, v) => {
       const p = parts[i], m = p.m || 1, second = st.tries[i] > 1, el = P[i], note = v ? EL.ansNote(p, v) : '';
       st.got[i] = second ? Math.max(0, m - 1) : m; st.auto[i] = true; el.classList.add('ok');
-      el.querySelector('.qp-fb').innerHTML = `<p class="fb ok">${second ? `Right on the second try: ${st.got[i]} of ${m} mark${m > 1 ? 's' : ''}.` : `Right: ${m} mark${m > 1 ? 's' : ''}.`}${note}</p>`;
+      el.querySelector('.qp-fb').innerHTML = `<p class="fb ok">${second ? `Right on the second try: ${st.got[i]} of ${m} mark${m > 1 ? 's' : ''}, because a second try costs one mark (an exam gives no second chance).` : `Right: ${m} mark${m > 1 ? 's' : ''}.`}${note}</p>`;
       const inp = el.querySelector('.q-in'); if (inp) inp.disabled = true; const b = el.querySelector('.qp-f .pill'); if (b) b.disabled = true;
       const ms = el.querySelector('.qp-ms'); ms.innerHTML = msHtml(p); ms.hidden = false;
     };
@@ -259,9 +342,9 @@
         f.onsubmit = (e) => {
           e.preventDefault(); const inp = f.querySelector('.q-in'), v = inp.value.trim(); if (!v || inp.disabled) return;
           st.ans[i] = v; st.tries[i]++;
-          if (checkPart(parts[i], v)) { right(i, v); finish(); return; }
+          if (checkPart(asked(i), v)) { right(i, v); finish(); return; }
           const why = EL.diagnose(asked(i), v);
-          if (st.tries[i] >= 2) reveal(i, `<p class="fb no">Not this time.${why ? ' ' + why : ''} Compare your working with the mark scheme and give yourself any method marks you earned.</p>`);
+          if (st.tries[i] >= 2) reveal(i, `<p class="fb no">Not this time.${why ? ' ' + why : ''} Any method marks your working earned are counted below; check them against the mark scheme and change them if you need to.</p>`);
           else el.querySelector('.qp-fb').innerHTML = `<p class="fb try">Not quite. ${why || 'Check your working.'} Try once more.</p>`;
         };
       });
@@ -271,13 +354,16 @@
       const mo = card.querySelector('.qc-more');
       if (mo) mo.onclick = async () => { const it2 = X.like(x); if (!it2) return; await EL.itemReady(it2); EL.qcard(host, it2, Object.assign({}, o, { state: undefined, focus: true })); host.scrollIntoView({ block: 'nearest', behavior: EL.reduced() ? 'auto' : 'smooth' }); };
     }
-    if (mode === 'test') P.forEach((el, i) => { const inp = el.querySelector('.q-in'); if (inp) { inp.addEventListener('input', () => { st.ans[i] = inp.value; if (o.onChange) o.onChange(); }); el.querySelector('.qp-f').onsubmit = (e) => e.preventDefault(); } });
+    if (mode === 'test') P.forEach((el, i) => { const inp = el.querySelector('.q-in'); if (inp) { inp.addEventListener('input', () => { st.ans[i] = inp.value; if (o.onChange) o.onChange(); }); el.querySelector('.qp-f').onsubmit = (e) => e.preventDefault(); } const w = el.querySelector('.q-work'); if (w) w.addEventListener('input', () => { st.work[i] = w.value; if (o.onChange) o.onChange(); }); });
     /* after a test: answers checked, mark schemes out, the rest marked by hand */
     function mark() {
       P.forEach((el, i) => {
         const p = parts[i], a = autoP(p), m = p.m || 1;
-        if (a && st.got[i] == null) { if (checkPart(p, st.ans[i])) { st.got[i] = m; st.auto[i] = true; } else st.got[i] = 0; }
-        if (a) { const why = !st.auto[i] && st.ans[i] ? EL.diagnose(asked(i), st.ans[i]) : ''; el.querySelector('.qp-fb').innerHTML = st.auto[i] ? `<p class="fb ok">Right: ${m} mark${m > 1 ? 's' : ''}.</p>` : st.ans[i] ? `<p class="fb no">Your answer, ${esc(st.ans[i])}, is not right.${why ? ' ' + why : ''} If your working earned method marks, give them to yourself below.</p>` : '<p class="fb no">No answer given.</p>'; }
+        let mh = '';
+        if (a && st.got[i] == null && checkPart(asked(i), st.ans[i])) { st.got[i] = m; st.auto[i] = true; }
+        if (a && !st.auto[i]) { mh = method(i); if (st.got[i] == null) st.got[i] = 0; }
+        if (a) { const why = !st.auto[i] && st.ans[i] ? EL.diagnose(asked(i), st.ans[i]) : ''; el.querySelector('.qp-fb').innerHTML = (st.auto[i] ? `<p class="fb ok">Right: ${m} mark${m > 1 ? 's' : ''}.</p>` : st.ans[i] ? `<p class="fb no">Your answer, ${esc(st.ans[i])}, is not right.${why ? ' ' + why : ''} Method marks your working earned are counted below; change them if you need to.</p>` : '<p class="fb no">No answer given.</p>') + mh; }
+        const w = el.querySelector('.q-work'); if (w) w.disabled = true;
         if (st.auto[i]) el.classList.add('ok');
         const ms = el.querySelector('.qp-ms'); ms.innerHTML = msHtml(p); ms.hidden = false;
         const inp = el.querySelector('.q-in'); if (inp) inp.disabled = true;
@@ -286,6 +372,9 @@
       if (done()) finish();
     }
     if (mode === 'review') mark();
+    /* reporting a mistake: the question's reference goes to the Mathematics contact form (../../fresh-tools.js) */
+    const rp = card.querySelector('.qc-rep');
+    if (rp) rp.onclick = () => FreshReport.open('mathematics', `Elements · ${lesson ? EL.num(lesson.id) + ' ' + lesson.title : x.t} · question ${it.k === 'bank' ? it.q : `${it.t}:${it.s}`}`);
     /* saving to a set */
     const sv = card.querySelector('.qc-save');
     if (sv) sv.onclick = (e) => { e.stopPropagation(); EL.saveMenu(sv, it.k === 'bank' ? { k: 'bank', q: it.q } : { k: 'gen', t: it.t, s: it.s }); };

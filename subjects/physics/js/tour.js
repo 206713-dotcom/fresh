@@ -123,6 +123,7 @@
       else if (act === 'go') close();   // the link itself navigates
     });
     addEventListener('resize', queue); addEventListener('scroll', queue, true); document.addEventListener('keydown', onKey, true);
+    addEventListener('hashchange', close, { once: true });   // a tour belongs to its page: leaving it (to a lecture, say) ends it
     show(0, 1);
     return true;
   }

@@ -160,19 +160,104 @@
     if (got.length !== q.nums.length || got.some((x) => !isFinite(x))) return false;
     const t = q.tol || 1e-3;
     const near = (p, g, w) => {
-      if (Math.abs(g - w) <= 1e-9 + Math.abs(w) * 1e-6) return true;
       const m = /^[-+]?(\d*)(?:\.(\d*))?(?:e[-+]?\d+)?$/i.exec(p.replace(/[\s()]/g, '')), digits = m ? m[1] + (m[2] || '') : '';
       const same = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b));
+      /* an exact form (3/4, sqrt(2), 2pi) that agrees closely is right whatever precision is asked */
+      if (!m) return Math.abs(g - w) <= 1e-9 + Math.abs(w) * 1e-6;
       /* q.pm: within plus or minus this much, for answers read from a graph or worked from rounded values */
       if (q.pm != null) return Math.abs(g - w) <= q.pm + 1e-9;
-      /* the rounded answer itself (trailing zeros optional), or any longer answer that rounds to it */
-      if (q.sf) { const want = Number(w.toPrecision(q.sf)); return !!digits && (same(g, want) || (digits.replace(/^0+/, '').length >= q.sf && same(Number(g.toPrecision(q.sf)), want))); }
-      if (q.dp != null) { const want = EL.round(w, q.dp); return !!digits && (same(g, want) || ((m[2] || '').length >= q.dp && same(EL.round(g, q.dp), want))); }
+      /* to decimal places: exactly that many, as a mark scheme wants (3.10, not 3.1 or 3.097); an answer that is
+         exactly a shorter number (x = -3, or 2.5) may be typed as it is */
+      if (q.dp != null) { const want = EL.round(w, q.dp); if (same(w, want) && same(g, w)) return true; return (m[2] || '').length === q.dp && same(g, want); }
+      /* to significant figures: at least that many, rounding to the answer (more accurate is fine) */
+      if (q.sf) { const want = Number(w.toPrecision(q.sf)); if (same(w, want) && same(g, w)) return true; return digits.replace(/^0+/, '').length >= q.sf && same(Number(g.toPrecision(q.sf)), want); }
+      if (Math.abs(g - w) <= 1e-9 + Math.abs(w) * 1e-6) return true;
       return Math.abs(g - w) <= Math.max(t, Math.abs(w) * t * 0.5);
     };
     if (q.ordered) return got.every((g, k) => near(ps[k], g, q.nums[k]));
     const used = q.nums.map(() => false);
     return got.every((g, k) => { const j = q.nums.findIndex((w, i) => !used[i] && near(ps[k], g, w)); if (j < 0) return false; used[j] = true; return true; });
+  };
+
+  /* ---------- the form an answer must take ----------
+     An expression can equal the answer and still not answer the question: (x + 2)(x + 3) equals x² + 5x + 6 but is not
+     expanded, and a copy of the question is always "equal". formIssue reads what the question asks for (factorise,
+     expand, simplify) and says why the typed form does not do it, or returns ''. Brackets of a function (sqrt(x)), of
+     a power (x^(-1/2)) and around a lone number are not counted as brackets to expand. */
+  const normX = (s) => String(s).toLowerCase().replace(/\s+/g, '').replace(/[×·]/g, '*').replace(/[−–]/g, '-').replace(/\*\*/g, '^').replace(/π/g, 'pi').replace(/√/g, 'sqrt');
+  const FNAMES = /(?:arcsin|arccos|arctan|cosec|sinh|cosh|tanh|sqrt|cbrt|sin|cos|tan|sec|cot|csc|log|exp|abs|ln)(?=\()/g;
+  /* the top-level pieces of s, split at + and - that are not signs (not first, not after ^ * / or an opening bracket) */
+  function topSplit(s) {
+    const out = []; let d = 0, cur = '';
+    for (let i = 0; i < s.length; i++) {
+      const c = s[i];
+      if (c === '(' || c === '[') d++; else if (c === ')' || c === ']') d--;
+      if (d === 0 && (c === '+' || c === '-') && i > 0 && !'^*/(['.includes(s[i - 1])) { out.push(cur); cur = c === '-' ? '-' : ''; continue; }
+      cur += c;
+    }
+    out.push(cur); return out.filter((x) => x !== '' && x !== '+');
+  }
+  /* hide the brackets that are not there to be expanded: a function's, a power's, and one round a lone number */
+  const hideBr = (s) => { let t = s; for (let k = 0; k < 4; k++) t = t.replace(FNAMES, '§').replace(/§\(([^()]*)\)/g, '§[$1]').replace(/\^\(([^()]*)\)/g, '^[$1]').replace(/\((-?[\d.]+(?:\/[\d.]+)?)\)/g, '[$1]'); return t; };
+  /* a monomial: sign, a whole-number coefficient, then letters with powers (2x^2y, -x, 7) */
+  const MONO = /^([+-]?)(\d*)((?:[a-z](?:\^\d+)?)*)$/;
+  const monoOf = (t) => { const m = MONO.exec(t.replace(/\*/g, '')); if (!m) return null; const v = {}; (m[3].match(/[a-z](?:\^\d+)?/g) || []).forEach((x) => { v[x[0]] = (v[x[0]] || 0) + (x.length > 1 ? +x.slice(2) : 1); }); return { c: m[2] === '' ? 1 : +m[2], v }; };
+  /* how many non-constant factors a product shows: x and each bracket with a letter in it count once, a power n times */
+  function nFactors(s, vars) {
+    let n = 0, d = 0, i = 0; const t = hideBr(s);
+    while (i < t.length) {
+      const c = t[i];
+      if (c === '(' && d === 0) {
+        let j = i, k = 0; for (; j < t.length; j++) { if (t[j] === '(') k++; else if (t[j] === ')') { k--; if (!k) break; } }
+        const inner = t.slice(i + 1, j), pw = /^\^(\d+)/.exec(t.slice(j + 1));
+        if (vars.some((v) => inner.includes(v))) n += pw ? +pw[1] : 1;
+        i = j + 1 + (pw ? pw[0].length : 0); continue;
+      }
+      if (vars.includes(c)) { const pw = /^\^(\d+)/.exec(t.slice(i + 1)); n += pw ? +pw[1] : 1; i += 1 + (pw ? pw[0].length : 0); continue; }
+      i++;
+    }
+    return n;
+  }
+  /* TeX of a written answer as typed: \dfrac{a}{b} → (a)/(b), x^{2} → x^(2) */
+  EL.texToTyped = (t) => { let x = String(t || ''); for (let k = 0; k < 4; k++) x = x.replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, '($1)/($2)').replace(/\\sqrt\{([^{}]*)\}/g, 'sqrt($1)').replace(/\^\{([^{}]*)\}/g, '^($1)').replace(/_\{[^{}]*\}/g, ''); return x.replace(/\\left|\\right/g, '').replace(/\\(?:text|mathrm|operatorname)\{([^{}]*)\}/g, '$1').replace(/\\(?:times|cdot)/g, '*').replace(/\\pi/g, 'pi').replace(/\\(ln|sin|cos|tan|sec|cot|log|exp)/g, '$1').replace(/\\[,;:! ]/g, '').replace(/[{}]/g, '').replace(/\s+/g, ''); };
+  EL.formIssue = function (p, src) {
+    const q = String(p.q || ''), vars = p.vars || ['x'];
+    const t = normX(src).replace(/^[a-z](\([a-z]\))?=/, '');
+    const asks = /\bfactori[sz]/i.test(q) ? 'factorise' : /\b(expand|multiply out)\b/i.test(q) ? 'expand' : /\bsimplify\b/i.test(q) ? 'simplify' : '';
+    if (!asks || !t) return '';
+    const want = p.a ? normX(EL.texToTyped(p.a)).replace(/^[a-z](\([a-z]\))?=/, '') : '';
+    if (asks === 'factorise') {
+      const body = t.replace(/^-/, '');
+      if (topSplit(hideBr(body)).length > 1) return 'Factorise it: write it as a product, such as (x + a)(x + b), not as a sum of terms.';
+      if (!/\(/.test(hideBr(body))) return want && /\(/.test(want) ? 'Write it as a product of brackets.' : '';
+      /* a bracket that can still be divided by a number or a letter */
+      const H = hideBr(body); let d = 0, st = -1;
+      for (let i = 0; i < H.length; i++) {
+        if (H[i] === '(') { if (!d) st = i; d++; } else if (H[i] === ')') { d--; if (!d) {
+          const inner = H.slice(st + 1, i), terms = topSplit(inner); if (terms.length < 2) continue;
+          const ms = terms.map(monoOf); if (ms.some((m) => !m)) continue;
+          const g = ms.reduce((a, m) => EL.gcd(a, m.c), 0);
+          if (g > 1) return `Not fully factorised: take the common factor ${g} out of (${inner.replace(/\[/g, '(').replace(/\]/g, ')')}).`;
+          const common = vars.filter((v) => ms.every((m) => m.v[v]));
+          if (common.length) return `Not fully factorised: take the common factor ${common.join('')} out of (${inner.replace(/\[/g, '(').replace(/\]/g, ')')}).`;
+        } }
+      }
+      if (want && /\(/.test(want) && nFactors(body, vars) < nFactors(want.replace(/^-/, ''), vars)) return 'Not fully factorised: one of your factors can be factorised again.';
+      return '';
+    }
+    const polyWant = !want || !/[()]/.test(hideBr(want).replace(/\[[^\]]*\]/g, ''));
+    if (asks === 'expand' || polyWant) {
+      const H = hideBr(t);
+      if (/[()]/.test(H.replace(/\[[^\]]*\]/g, ''))) return asks === 'expand' ? 'Expand it: multiply out every bracket and collect like terms.' : 'Simplify it fully: there should be no brackets left.';
+      const terms = topSplit(H), sigs = terms.map((x) => { const m = monoOf(x.replace(/\[[^\]]*\]/g, '')); return m ? Object.keys(m.v).sort().map((k) => k + m.v[k]).join('') : null; });
+      if (terms.some((x) => vars.some((v) => (x.replace(/\[[^\]]*\]|§/g, '').match(new RegExp(v, 'g')) || []).length > 1))) return 'Simplify fully: each term should have each letter once, with its powers combined.';
+      const seen = new Set(); for (const g of sigs) { if (g == null) continue; if (seen.has(g)) return 'Collect like terms: two of your terms are the same kind.'; seen.add(g); }
+      return '';
+    }
+    /* a fraction or a function: no bracket left raised to a power, and no more letters than the simplest form needs */
+    if (/\)\^/.test(hideBr(t)) && !(want && /\)\^/.test(hideBr(want)))) return 'Simplify it fully: work out the power of the bracket.';
+    const count = (x) => { const y = x.replace(FNAMES, '').replace(/pi|e(?![a-z])/g, ''); return vars.reduce((n, v) => n + (y.match(new RegExp(v, 'g')) || []).length, 0); };
+    return want && count(t) > count(want) ? 'Simplify it fully: it can still be cancelled or combined further.' : '';
   };
 
   /* ---------- why an answer is wrong ----------
@@ -216,7 +301,11 @@
   }
   EL.diagnose = function (p, src) {
     src = String(src || '').trim(); if (!src || !p) return '';
-    if (p.e) return diagExpr(p, src);
+    if (p.e) {
+      const s0 = src.replace(/^\s*[a-z]\s*(\(\s*[a-z]\s*\))?\s*=/i, '').replace(/^\s*(f'|dy\/dx)\s*\(?x?\)?\s*=/i, '');
+      if (EL.sameExpr(s0, p.e, p.vars || ['x'])) { const f = EL.formIssue(p, s0); if (f) return f; }
+      return diagExpr(p, src);
+    }
     const want = (p.n || []).filter(Number.isFinite); if (!want.length) return '';
     const { ps, got } = EL.readNums(src), q = String(p.q || '');
     if (!got.length || got.some((g) => !isFinite(g))) return 'I could not read that answer. Type numbers such as <b>2.5</b>, <b>-3</b>, <b>3/4</b> or <b>sqrt(2)</b>, separated by commas.';
@@ -233,6 +322,7 @@
       if (exact && ps.every((s) => /^[-+]?\d*\.\d+$/.test(s.replace(/\s/g, '')))) return 'The value is right, but the question asks for an exact answer: leave it as a surd, a fraction or in terms of π, for example <b>sqrt(14) - 3</b> or <b>3/4</b>, not a decimal.';
       if (p.ord && !got.every((g, k) => near(g, want[k]))) return 'Right values, wrong order: type them in the order the question asks for.';
       if (p.dp != null && ps.some((s) => decs(s) < p.dp)) return `Nearly: give your answer to ${p.dp} decimal place${p.dp === 1 ? '' : 's'}.`;
+      if (p.dp != null && ps.some((s) => decs(s) > p.dp)) return `Right value, but round it to ${p.dp} decimal place${p.dp === 1 ? '' : 's'}: the question asks for exactly that many.`;
       if (p.sf && ps.some((s) => sigs(s) < p.sf)) return `Nearly: give your answer to ${p.sf} significant figures.`;
       const trunc = got.some((g) => want.some((w) => { const k = p.dp != null ? p.dp : p.sf ? p.sf - 1 - Math.floor(Math.log10(Math.abs(w) || 1)) : null; if (k == null) return false; const m = Math.pow(10, k), t = Math.trunc(w * m) / m; return Math.abs(g - t) < 1e-9 * Math.max(1, Math.abs(t)) && Math.abs(EL.round(w, k) - t) > 1e-12; }));
       if (trunc) return 'That is cut off, not rounded: look at the next digit, and round up if it is 5 or more.';

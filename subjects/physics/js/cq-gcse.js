@@ -172,6 +172,15 @@
     o: ['Sound that is too quiet to hear', 'Sound that travels faster than ordinary sound', 'Sound with a frequency above about 20 000 Hz, too high for humans to hear', 'A kind of electromagnetic wave'],
     a: 2, w: ['It is the frequency, not the loudness, that puts it beyond hearing.', 'It travels at the same speed as any other sound in the same material.', '', 'Ultrasound is a sound wave and needs a medium, unlike electromagnetic waves.'],
     e: 'Human hearing runs from about 20 Hz to 20 000 Hz. Sound above that range is ultrasound; it is used for scanning because it partly reflects at boundaries inside the body.' } ],
+'gcse-magnets': [
+  { q: 'You bring the north pole of a magnet near one end of an unmagnetised iron nail, and then the south pole near the same end. What happens?',
+    o: ['Attracted, then repelled', 'Repelled, then attracted', 'Attracted both times', 'Nothing happens either time'],
+    a: 2, w: ['Repulsion needs two magnets. The nail is not a magnet until the magnet makes it one.', 'An unmagnetised nail is never repelled: the magnet first turns its near end into the opposite pole.', '', 'Iron is a magnetic material, so a magnet always affects it.'],
+    e: 'Either pole induces the opposite pole in the near end of the nail, and unlike poles attract. So the nail is attracted both times: induced magnetism always attracts.' },
+  { q: 'Which test shows for certain that a steel bar is a magnet?',
+    o: ['One end of it attracts a steel paper clip', 'One end of it is attracted by a known magnet', 'One end of it is repelled by a known magnet', 'It conducts electricity'],
+    a: 2, w: ['If the clip were magnetised it would cling to an unmagnetised bar too: attraction needs only one of the two to be a magnet, so it cannot say which.', 'A magnet attracts any magnetic material, magnetised or not, so attraction proves nothing.', '', 'Every metal conducts electricity, magnetised or not.'],
+    e: 'Only a magnet can be repelled by another magnet. Attraction happens with any magnetic material, because the known magnet induces magnetism in it.' } ],
 'gcse-magnetism': [
   { q: 'A straight wire carrying a current lies along the direction of a magnetic field (parallel to the field lines). What is the force on the wire?',
     o: ['The largest it can be', 'Zero', 'Half of the largest value', 'It depends only on the current'],

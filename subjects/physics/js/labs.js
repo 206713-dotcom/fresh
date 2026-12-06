@@ -2189,6 +2189,74 @@ const microPart = (name, intro, from) => ({ key: 'd', name, sim: 'micro', seedFr
   stat: 'dd', statNote: (m) => `So the cross-sectional area is A = πd²/4 = ${sf((Math.PI * (m * 1e-3) ** 2) / 4, 3)} m². The zero reading has been subtracted from every wire reading.`,
   plots: [] });
 
+/* --- Cambridge IGCSE: focal length of a converging lens on an optical bench ---
+   Side view above: a lamp lighting an F-shaped hole at 0 cm, the lens and a white screen on a metre rule.
+   Below: the screen face on, with the image the lens really throws there. Every point of the object spreads into a
+   disc of light whose radius is a·|1 − v·(1/f − 1/u)| (a, the lens radius), so the picture blurs as a real one does
+   and looks sharp over a small range of screen positions; the student has to judge where. */
+SIMS.lens = {
+  title: 'A converging lens on an optical bench', time: false,
+  tip: 'Drag the lens to set the object distance u. Then drag the screen towards and away from the lens until the image is as sharp as you can make it, and record.',
+  recHint: 'Each press records u and v, measured from the centre of the lens.',
+  init(S) { S.f = 12.5 + 2.5 * S.R(); S.xl = 30; S.xs = 75; },
+  pose(S) { S.xl = 26; S.xs = S.xl + this.vt(S); },
+  X: (cm) => 70 + cm * 6.4,
+  P(S) { return 1 / S.f - 1 / S.xl; },                                      // 1/v for the sharp image (≤ 0: no real image)
+  vt(S) { const P = this.P(S); return P > 0 ? 1 / P : Infinity; },
+  blur(S) { return 2.0 * Math.abs(1 - (S.xs - S.xl) * this.P(S)); },          // disc radius on the screen, cm (lens radius 2.0 cm)
+  draw(g, S) {
+    const X = this.X, ay = 112, u = S.xl, v = S.xs - S.xl;
+    K.bench(g, 196); K.ruler(g, X(0), 172, 100 * 6.4, { from: 0, to: 100, minor: 1, mid: 5, major: 10, h: 24, lab: (t) => String(t), fs: 9 });
+    K.text(g, 'cm', X(100) + 6, 186, { size: 9.5, color: C.dim });
+    // the lamp and the F-shaped hole at 0 cm
+    K.box(g, X(0) - 40, ay - 30, 38, 60, { r: 4, fill: '#3a3f4a', stroke: '#596173' }); K.box(g, X(0) - 3, ay - 26, 6, 52, { r: 1, fill: '#d9d4c4' });
+    g.save(); g.fillStyle = C.photon; g.fillRect(X(0) - 2, ay - 9, 4, 13); g.restore();
+    K.text(g, 'lamp and object', X(0) - 20, ay - 42, { size: 10, align: 'center', color: C.dim });
+    K.line(g, X(0) - 21, ay + 30, X(0) - 21, 172, '#596173', 3);
+    // a faint beam from the object to the lens
+    g.save(); g.globalAlpha = 0.07; g.fillStyle = C.photon; g.beginPath(); g.moveTo(X(0), ay); g.lineTo(X(u), ay - 14); g.lineTo(X(u), ay + 14); g.closePath(); g.fill(); g.restore();
+    // the lens in its holder
+    const lx = X(u), hotL = S.hot === 'lens';
+    K.glow(g, hotL, () => { g.save(); g.beginPath(); g.ellipse(lx, ay, 5, 15, 0, 0, Math.PI * 2); g.fillStyle = C.glass; g.fill(); g.strokeStyle = hotL ? C.field : C.glassE; g.lineWidth = 1.4; g.stroke(); g.restore(); });
+    K.box(g, lx - 6, ay + 15, 12, 6, { r: 1, fill: '#4b576b' }); K.line(g, lx, ay + 21, lx, 172, '#596173', 3); K.grip(g, lx, ay - 32, 'h', hotL);
+    K.text(g, 'lens', lx, ay - 50, { size: 10, align: 'center', color: C.dim });
+    // the screen
+    const sx = X(S.xs), hotS = S.hot === 'scr';
+    K.glow(g, hotS, () => K.box(g, sx - 3, ay - 34, 6, 68, { r: 1.5, fill: '#e9e7e1', stroke: hotS ? C.field : '#9aa6b8' }));
+    K.line(g, sx, ay + 34, sx, 172, '#596173', 3); K.grip(g, sx, ay - 46, 'h', hotS);
+    K.text(g, 'screen', sx, ay - 64, { size: 10, align: 'center', color: C.dim });
+    K.text(g, `u = ${fx(u, 1)} cm`, (X(0) + lx) / 2, 150, { size: 11.5, align: 'center', color: C.text, w: 500 });
+    K.text(g, `v = ${fx(v, 1)} cm`, (lx + sx) / 2, 150, { size: 11.5, align: 'center', color: C.text, w: 500 });
+    // the screen face on, 16 px per cm: the image is the object turned upside down and round, scaled by v/u
+    const cx = 380, cy = 318, W = 320, H = 168, k = 16, m = v / u, r = this.blur(S) * k;
+    K.box(g, cx - W / 2, cy - H / 2, W, H, { r: 3, fill: '#2a2a2c', stroke: '#4a4c52' });
+    K.text(g, 'The screen, seen from the front', cx, cy - H / 2 - 12, { size: 10.5, align: 'center', color: C.dim });
+    g.save(); g.beginPath(); g.rect(cx - W / 2, cy - H / 2, W, H); g.clip(); g.globalCompositeOperation = 'lighter';
+    const F = [[-0.15, -1, 0.3, 2], [-0.15, -1, 1.0, 0.3], [-0.15, -0.15, 0.7, 0.3]];   // the F-shaped hole, 2.0 cm tall (cm, y down)
+    const b = Math.min(1, 1.15 / Math.max(m, 0.4)), shape = (ox, oy) => F.forEach(([x, y, w, h]) => g.rect(ox - (x + w) * m * k, oy - (y + h) * m * k, w * m * k, h * m * k));
+    if (r < 0.5) { g.fillStyle = `rgba(255,232,180,${b})`; g.beginPath(); shape(cx, cy); g.fill(); }
+    else if ('filter' in g) {   // a blur of about the disc's size, measured in the canvas's own pixels
+      const T = g.getTransform ? g.getTransform() : { a: 1, b: 0 }; g.filter = `blur(${(0.55 * r * Math.hypot(T.a, T.b)).toFixed(2)}px)`;
+      g.fillStyle = `rgba(255,232,180,${b})`; g.beginPath(); shape(cx, cy); g.fill(); g.filter = 'none';
+    } else {                     // no canvas filters: spread copies over the disc instead
+      const N = Math.min(90, 16 + Math.round(r * 3)); g.fillStyle = `rgba(255,232,180,${(b / N).toFixed(4)})`;
+      for (let i = 0; i < N; i++) { const d = r * Math.sqrt((i + 0.5) / N), th = i * 2.39996; g.beginPath(); shape(cx + d * Math.cos(th), cy + d * Math.sin(th)); g.fill(); }
+    }
+    g.restore();
+    if (!isFinite(this.vt(S)) || S.xl + this.vt(S) > 100) K.speech(g, 560, 236, 'No sharp image on this bench: move the lens further from the object', C.warn);
+  },
+  handles(S) { const X = this.X; return [
+    { id: 'lens', x: X(S.xl) - 14, y: 70, w: 28, h: 100, drag: (S, x) => { S.xl = clamp(Math.round(((x - 70) / 6.4) * 10) / 10, 8, Math.min(70, S.xs - 5)); } },
+    { id: 'scr', x: X(S.xs) - 12, y: 60, w: 24, h: 110, drag: (S, x) => { S.xs = clamp(Math.round(((x - 70) / 6.4) * 10) / 10, S.xl + 5, 100); } }]; },
+  controls: (S) => [
+    { k: 'u', type: 'range', label: 'Object to lens, u', min: 8, max: 70, step: 0.1, get: (S) => S.xl, set: (S, v) => { S.xl = Math.min(v, S.xs - 5); }, fmt: (v) => fx(v, 1) + ' cm' },
+    { k: 'v', type: 'range', label: 'Lens to screen, v', min: 5, max: 92, step: 0.1, get: (S) => S.xs - S.xl, set: (S, v) => { S.xs = Math.min(100, S.xl + v); }, fmt: (v) => fx(v, 1) + ' cm' }
+  ],
+  readouts: (S) => [['u', `${fx(S.xl, 1)} cm`], ['v', `${fx(S.xs - S.xl, 1)} cm`]],
+  record(S) { return { u: +S.xl.toFixed(1), v: +(S.xs - S.xl).toFixed(1), _f: { blur: SIMS.lens.blur(S) } }; },
+  checks(S, D) { const f = D.filter((r) => r._f); return f.length ? [['The image was sharp when you recorded', f.filter((r) => r._f.blur < 0.06).length >= 0.8 * f.length, 'A blurred image means the screen was not at the image: v is too big or too small. Move the screen both ways through the sharp position and settle in the middle.']] : []; }
+};
+
 /* ---------- GCSE ---------- */
 PRACS.push({
   id: 'g1', lv: 'gcse', n: 1, title: 'Specific heat capacity', short: 'Heat a metal block and find the energy each kilogram needs per degree.', topics: ['gcse-shc', 'gcse-energy'],
@@ -2498,6 +2566,67 @@ PRACS.push({
   ],
   wr: 'Write a conclusion and an evaluation. Rank the surfaces as emitters with your readings, explain the ranking, and evaluate how well the temperature and distance were controlled.',
   wri: ['Ranking with readings: matt black highest, shiny silver lowest', 'Explanation: emissivity of the surface', 'White versus black: visible colour versus infrared emissivity', 'Cooling water; distance; repeats in a different order']
+});
+
+PRACS.push({
+  id: 'g11', lv: 'gcse', n: 11, title: 'Period of a pendulum', short: 'Time many swings of a pendulum and find how its period depends on its length.', topics: ['gcse-measurement'],
+  aim: 'Investigate how the period of a simple pendulum depends on its length.',
+  eqs: [RW`T = \frac{t}{n}`],
+  idea: 'One oscillation is a full swing there and back. Your reaction time when you start and stop the stopwatch is about the same however many oscillations you time, so timing many of them and dividing makes its effect on the period much smaller. For small swings the period depends on the length but not on the mass of the bob: T² is proportional to l, and the gradient of T² against l is 4π²/g.',
+  kit: ['A pendulum bob on a thread, held in a split cork by a clamp stand', 'A metre rule', 'A stopwatch reading to 0.01 s', 'A marker (a pin in a cork) at the lowest point of the swing'],
+  method: ['Measure the length l from the bottom of the split cork to the centre of the bob.', 'Pull the bob aside a small distance (less than about 10°) and let go.', 'Start the stopwatch as the bob passes the marker, time 10 or 20 complete oscillations, and stop it as the bob passes the marker going the same way.', 'Work out the period T = t / n. Repeat the timing and take the mean.', 'Repeat for at least five lengths, and plot T² against l.'],
+  vars: { iv: 'The length l', dv: 'The period T', cv: ['The same bob', 'A small amplitude'] },
+  safety: ['Clamp the stand firmly, or weigh down its base, so it cannot tip.', 'Keep clear of the swinging bob.'],
+  errs: { r: ['Your reaction time starting and stopping the stopwatch.', 'Miscounting the oscillations.'], s: ['Measuring the length to the top or bottom of the bob instead of its centre.', 'Large swings, which take slightly longer.'], fix: ['Time 20 oscillations and divide.', 'Start and stop as the bob passes the marker, where it moves fastest.', 'Repeat each timing and take the mean.'] },
+  parts: [{ key: 'main', name: 'Length and period', sim: 'pend',
+    cols: [{ k: 'L', h: 'Length', s: 'l', u: 'm', dp: 2 }, { k: 'n', h: 'Oscillations', s: 'n', dp: 0 }, { k: 't', h: 'Time', s: 't', u: 's', dp: 2 }],
+    der: [{ k: 'T', h: 'Period', s: 'T', u: 's', dp: 2, f: (r) => r.t / r.n }, { k: 'T2', h: 'T²', s: 'T²', u: 's²', dp: 2, f: (r) => (r.t / r.n) ** 2 }],
+    iv: 'L', need: 5, span: [0.2, 1.4], rep: true,
+    truth: () => ({ g: 9.81, label: 'Accepted value' }),
+    plots: [
+      { x: 'L', y: 'T2', ok: true, fit: 'line', why: 'T² against l: a straight line through the origin shows that T² is proportional to l. Its gradient is 4π²/g.', res: (f) => [{ key: 'g', name: 'Acceleration of free fall', sym: 'g', v: (4 * Math.PI * Math.PI) / f.m, u: 'm/s²' }] },
+      { x: 'L', y: 'T', ok: false, fit: 'none', why: 'T against l rises but curves: T is not proportional to l. Square the periods and plot T² against l to get a straight line.' }
+    ] }],
+  qs: [
+    { q: 'A student times 20 complete oscillations of a pendulum and records 31.4 s. Calculate the period T.', m: 1, pts: ['T = 31.4 / 20 = 1.57 s.'], a: '1.57 s' },
+    { q: 'Explain why the student times 20 oscillations rather than one.', m: 2, pts: ['The error from reaction time in starting and stopping the stopwatch is about the same for one oscillation as for twenty.', 'Dividing the time by 20 makes that error twenty times smaller in T.'] },
+    { q: 'Describe how the student should measure the length l of the pendulum.', m: 2, pts: ['From the point of suspension (the bottom of the split cork) to the centre of the bob.', 'With the rule vertical, reading each end with the eye level with it (avoiding parallax).'] },
+    { q: 'Suggest why the stopwatch is started and stopped as the bob passes a marker at the lowest point of its swing.', m: 2, pts: ['The bob moves fastest there.', 'So the moment it passes is easier to judge than at the end of a swing, where it is briefly still.'] },
+    { q: 'State two variables, other than the length, that should be kept the same.', m: 2, pts: ['The amplitude: keep the swings small.', 'The mass of the bob: use the same bob.'] },
+    { q: 'The graph of T² against l is a straight line through the origin. State what this shows.', m: 1, pts: ['T² is directly proportional to l.'] }
+  ],
+  wr: 'Write a conclusion and an evaluation. State how the period depends on the length, give your value of g from the gradient and compare it with 9.81 m/s², and explain one source of error and how you reduced it.',
+  wri: ['T increases with l; T² proportional to l', 'g = 4π²/gradient, compared with 9.81 m/s²', 'Reaction time: many oscillations, the marker at the centre', 'Small amplitude; length to the centre of the bob; repeats']
+});
+PRACS.push({
+  id: 'g12', lv: 'gcse', n: 12, title: 'Focal length of a converging lens', short: 'Focus an image on a screen and find the focal length from the object and image distances.', topics: ['gcse-lenses'],
+  aim: 'Find the focal length of a converging lens by measuring object and image distances.',
+  eqs: [RW`f = \frac{u\,v}{u + v}`],
+  idea: 'An object further from a converging lens than its focal length gives a real image that can be caught on a screen. With the screen where the image is sharpest, v is the image distance, and each pair of u and v gives f = uv/(u + v). A quick first estimate: focus a distant window onto the screen, and the lens-to-screen distance is close to f.',
+  kit: ['A lamp behind a card with an F-shaped hole, the object', 'A converging lens in a holder', 'A white screen', 'A metre rule or optical bench'],
+  method: ['Estimate f first by focusing a distant window onto the screen.', 'Put the lens a distance u from the object, longer than your estimate of f.', 'Move the screen towards and away from the lens through the sharpest image, and settle in the middle of the positions where it looks sharp.', 'Measure v from the centre of the lens to the screen.', 'Repeat for at least five values of u, and work out f for each.'],
+  vars: { iv: 'The object distance u', dv: 'The image distance v', cv: ['The same lens', 'The object, lens and screen upright, with their centres at the same height'] },
+  safety: ['The lamp gets hot: do not touch it while it is on.', 'Keep cables tidy in a darkened room.'],
+  errs: { r: ['Judging where the image is sharpest: it looks sharp over a small range of positions.'], s: ['Measuring to the edge of the lens holder instead of the centre of the lens.', 'An object or screen that is not upright.'], fix: ['Approach the sharp position from both sides and take the middle.', 'Darken the room.', 'Repeat each value of u and take the mean of v.'] },
+  parts: [{ key: 'main', name: 'Object and image distances', sim: 'lens',
+    cols: [{ k: 'u', h: 'Object distance', s: 'u', u: 'cm', dp: 1 }, { k: 'v', h: 'Image distance', s: 'v', u: 'cm', dp: 1 }],
+    der: [{ k: 'fu', h: 'Focal length', s: 'f', u: 'cm', dp: 1, f: (r) => (r.u * r.v) / (r.u + r.v) }, { k: 'ru', h: '1/u', s: '1/u', u: 'cm⁻¹', dp: 4, f: (r) => 1 / r.u }, { k: 'rv', h: '1/v', s: '1/v', u: 'cm⁻¹', dp: 4, f: (r) => 1 / r.v }, { k: 'sm', h: 'u + v', s: 'u + v', u: 'cm', dp: 1, f: (r) => r.u + r.v }, { k: 'pr', h: 'uv', s: 'uv', u: 'cm²', dp: 0, f: (r) => r.u * r.v }],
+    iv: 'u', need: 5, span: [15, 60],
+    truth: (S) => ({ f: S.f, label: 'True focal length of this lens' }),
+    plots: [
+      { x: 'sm', y: 'pr', ok: true, fit: 'origin', why: 'uv against u + v: a straight line through the origin, because uv = f(u + v). The gradient is f.', res: (f) => [{ key: 'f', name: 'Focal length', sym: 'f', v: f.m, u: 'cm' }] },
+      { x: 'ru', y: 'rv', ok: true, fit: 'line', why: '1/v against 1/u: a straight line of gradient −1, because 1/v = 1/f − 1/u. It meets the 1/v axis at 1/f.', res: (f) => [{ key: 'f', name: 'Focal length', sym: 'f', v: 1 / f.c, u: 'cm', rel: f.c ? Math.abs(f.sc / f.c) : 0 }] },
+      { x: 'u', y: 'v', ok: false, fit: 'none', why: 'v against u is a curve: as u grows, v falls towards f. It does not give f directly; plot uv against u + v, or 1/v against 1/u.' }
+    ] }],
+  qs: [
+    { q: 'An object is 30.0 cm from a converging lens. A sharp image forms on a screen 21.5 cm from the lens. Calculate the focal length using f = uv/(u + v).', m: 2, pts: ['f = (30.0 × 21.5) / (30.0 + 21.5).', 'f = 12.5 cm.'], a: '12.5 cm' },
+    { q: 'It is hard to decide exactly where the image is sharpest. Describe how to find the best position of the screen.', m: 2, pts: ['Move the screen towards and away from the lens through the sharp image, from both sides.', 'Take the middle of the range of positions where the image looks sharp (in a darkened room).'] },
+    { q: 'Explain why focusing the image of a distant window onto the screen gives a quick estimate of f.', m: 2, pts: ['Rays from a very distant object arrive almost parallel.', 'Parallel rays are brought to a focus at the principal focus, so the lens-to-screen distance is about f.'] },
+    { q: 'State two precautions that make the measurements of u and v more accurate.', m: 2, pts: ['Measure u and v to the centre of the lens, not to the edge of its holder.', 'Keep the object, lens and screen upright (perpendicular to the bench), with their centres at the same height.'] },
+    { q: 'When the lens is moved very close to the object, no sharp image can be found on the screen, wherever it is placed. Explain why.', m: 2, pts: ['The object is at or inside the principal focus (u ≤ f).', 'The rays leaving the lens do not converge, so no real image forms; the image is virtual.'] }
+  ],
+  wr: 'Write a conclusion and an evaluation. Give your focal length, from the mean of f = uv/(u + v) or from a graph, and compare it with the true value. Explain how you judged the sharpest image and one source of error, with an improvement.',
+  wri: ['f with its unit, from the mean or a gradient, compared with the true value', 'Sharpest image: through it from both sides, the middle of the range', 'Judging sharpness (random); measuring to the lens holder (systematic)', 'Repeats; a wider range of u; a darkened room']
 });
 
 /* ---------- A-level ---------- */

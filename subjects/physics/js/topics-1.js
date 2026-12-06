@@ -283,7 +283,7 @@
       { say: 'No friction: all lost GPE becomes KE.', tex: R`mgh = \tfrac12 m v^2 \;\Longrightarrow\; v = \sqrt{2gh}`, why: 'm cancels, so a heavy bob and a light bob reach the same speed at the bottom.' }
     ],
     result: R`E_k = \tfrac12 mv^2, \qquad E_p = mgh, \qquad E_k + E_p = \text{const}`,
-    assumptions: ['Step 3 assumed a constant force. With calculus the result holds for any force: ∫F dx = ∫m v dv = ½mv² (work–energy theorem).', 'mgh assumes g is constant: fine near the ground, wrong for satellites, where you need −GMm/r.', 'For a pendulum, the string tension does no work because it is always perpendicular to the motion. That hidden fact is why energy alone gives the speed.', 'The animation integrates the full equation θ¨ = −(g/L) sin θ numerically, so the total bar stays level only because energy is genuinely conserved.']
+    assumptions: ['Step 3 assumed a constant force. With calculus the result holds for any force: ∫F dx = ∫m v dv = ½mv² (work–energy theorem).', 'mgh assumes g is constant: fine near the ground, wrong for satellites, where you need −GMm/r.', 'For a pendulum, the string tension does no work because it is always perpendicular to the motion. That hidden fact is why energy alone gives the speed.', 'v = √(2gh) is for something that slides or falls. A rolling ball also spins, and the spin takes a share: mgh = ½mv² + ½Iω² with v = ωr gives v = √(2gh/(1 + I/mr²)). A solid ball has I = ⅖mr², so v = √(10gh/7), about 15% slower; still the same for every mass and every slope, as long as it rolls without slipping.', 'The animation integrates the full equation θ¨ = −(g/L) sin θ numerically, so the total bar stays level only because energy is genuinely conserved.']
   });
 
   WL.topic({
