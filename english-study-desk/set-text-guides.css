@@ -155,3 +155,26 @@
 @media (prefers-reduced-motion: reduce) {
   .set-text-film * { scroll-behavior: auto; }
 }
+.set-text-shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: .35rem;
+  width: 100%;
+}
+.set-text-shots button {
+  padding: .4rem .55rem;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--line, #adbabf);
+  border-radius: .6rem;
+  font: inherit;
+  font-size: .82rem;
+  cursor: pointer;
+}
+.set-text-shots button[aria-current="step"] {
+  background: var(--film-bg);
+  color: #fff9ee;
+  border-color: var(--film-edge);
+}
+.set-text-transcript { margin-top: .75rem; }
+.set-text-transcript p { margin: .1rem .8rem .85rem; }

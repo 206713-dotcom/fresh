@@ -6,13 +6,25 @@ const setTextArt = (() => {
   const CREAM = "#fff1ce";
   const BLUE = "#85b8cc";
 
-  function paint(canvas, motif, drama, phase = 0) {
+  function paint(canvas, shot, drama, phase = 0, progress = 0) {
+    const [motif, action] = shot;
+    const move = (start, end, from, to) => {
+      const fraction = Math.min(1, Math.max(0, (progress - start) / (end - start)));
+      return from + (to - from) * fraction * fraction * (3 - 2 * fraction);
+    };
+    const wave = (speed = 1, offset = 0) => phase ? Math.sin(phase * speed + offset) : 0;
+    const motion = (...names) => names.includes(action);
+    const pursuit = motion("pursue", "raid", "escape");
+    const camera = move(0, 1, 1, motion("reveal", "spell", "claim", "discover") ? 1.11 : 1.035);
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     const { width, height } = canvas;
     ctx.clearRect(0, 0, width, height);
     ctx.save();
     ctx.scale(width / 640, height / 320);
+    ctx.translate(320, 151);
+    ctx.scale(camera, camera);
+    ctx.translate(-320, -151);
     ctx.lineJoin = "round";
     ctx.lineCap = "round";
 
@@ -61,15 +73,17 @@ const setTextArt = (() => {
       ctx.restore();
     }
 
-    function person(x, y, scale, clothes, facing = 1, skin = "#b97758") {
+    function person(x, y, scale, clothes, facing = 1, walking = 0) {
       ctx.save();
       ctx.translate(x, y);
       ctx.scale(facing * scale, scale);
+      const skin = "#b97758";
       oval(0, 78, 27, 6, "#192d35");
-      path([[-15,20],[-27,71],[-7,72],[1,47],[9,72],[27,72],[14,20]], DARK);
+      path([[-12,22],[-21+walking,71]], null, DARK, 12);
+      path([[11,22],[22-walking,71]], null, DARK, 12);
       path([[-10,-30],[-24,-12],[-25,29],[18,29],[22,-13],[11,-30]], clothes);
-      path([[16,-21],[28,-1],[43,-7]], null, clothes, 8);
-      oval(45,-7,5,5,skin);
+      path([[16,-21],[28,-1],[43-walking,-7+walking]], null, clothes, 8);
+      oval(45-walking,-7+walking,5,5,skin);
       oval(0,-46,16,19,skin);
       oval(-6,-54,13,12,DARK,-.4);
       oval(7,-46,2,2,DARK);
@@ -81,6 +95,7 @@ const setTextArt = (() => {
       ctx.translate(x, y);
       ctx.scale(scale, scale);
       path([[-22,0],[-8,-63],[-20,-104],[-68,-143],[-59,-151],[-12,-122],[-5,-167],[10,-167],[11,-112],[53,-151],[63,-143],[16,-85],[22,0]], "#735649");
+      ctx.rotate(wave(1.7) * .022);
       [[-63,-145,47,33],[-32,-172,49,38],[14,-171,49,45],[65,-153,46,28],
         [45,-187,39,29],[-65,-175,38,24],[0,-209,44,21]].forEach(([cx,cy,rx,ry],i) => {
         oval(cx, cy, rx, ry, i % 3 === 0 ? color : (i % 3 === 1 ? "#427e65" : "#2e655b"));
@@ -96,7 +111,7 @@ const setTextArt = (() => {
       ctx.scale(scale, scale);
       ctx.beginPath();
       ctx.moveTo(19,22);
-      ctx.bezierCurveTo(89,56,94,-47,53,-41);
+      ctx.bezierCurveTo(89,56,94,-47+wave(5)*15,53,-41+wave(5)*15);
       ctx.strokeStyle = "#b5b4ae";
       ctx.lineWidth = 7;
       ctx.stroke();
@@ -147,8 +162,24 @@ const setTextArt = (() => {
       ctx.restore();
     }
 
+    function plane(x, y) {
+      path([[x,y],[x+57,y+16],[x+81,y+9],[x+72,y+20],[x+50,y+24],
+        [x+39,y+34],[x+32,y+34],[x+35,y+23],[x,y+9]],CREAM);
+    }
+
+    function sparkTrail(x, y, length = 54) {
+      for (let i = 0; i < 7; i++) {
+        const drift = (phase * 21 + i * 13) % length;
+        star(x + i * 12 + wave(4,i)*6, y - drift, 3+i%3, i%2 ? SEED : CREAM);
+      }
+    }
+
+    function personEntering(x, y, to, color, size, facing = 1) {
+      person(move(0,.68,x,to), y - Math.abs(wave(9))*3, size, color, facing, wave(9)*12);
+    }
+
     const sky = ctx.createLinearGradient(0,0,0,320);
-    sky.addColorStop(0, drama ? "#171934" : "#203e45");
+    sky.addColorStop(0, motion("heat") ? "#785846" : drama ? "#171934" : "#203e45");
     sky.addColorStop(1, drama ? "#47456a" : "#637a68");
     rect(0,0,640,320,sky);
     const moon = drama || ["roof","guava","sleep"].includes(motif);
@@ -166,108 +197,180 @@ const setTextArt = (() => {
     oval(321,287,236,17,"#223d43");
 
     switch (motif) {
-      case "rain":
+      case "drought":
+      case "rain": {
+        const raining = motif === "rain" || (action === "renewal" && progress > .46);
         building(160,202,105,62,CREAM);
         building(264,186,134,78,"#ceaa78");
-        for (let i=0; i<68; i++) {
+        for (let i=0; raining && i<68; i++) {
           const x=(i*83+9)%640, y=(i*43+phase*53)%264;
           path([[x,y],[x-7,y+12]],null,BLUE,1.6);
         }
-        person(448,214,.56,PINK,-1);
+        if (raining) {
+          const flight = move(.04,.85,-75,610);
+          plane(flight,45);
+          const drop = move(.25,.84,-38,217);
+          path([[383,drop],[400,drop-31],[417,drop]],null,CREAM,2);
+          rect(383,drop,34,22,SEED);
+        } else {
+          for(let i=0;i<5;i++) path([[225+i*18,256],[262+i*12,273],[236+i*25,295]],null,"#d1a47e",2);
+          oval(489,93,49+wave(2)*3,45,SEED);
+        }
+        personEntering(524,217,448,PINK,.56,-1);
         break;
+      }
       case "roof":
       case "house":
         building(186,151,263,138,"#c89970");
-        person(motif==="roof"? 353 : 321,motif==="roof"?103:234,.69,motif==="roof"?SEED:PINK);
-        if (motif==="roof") path([[88,69],[147,91],[171,86],[158,96],[138,98],[127,108],[120,108],[123,97],[88,78]],CREAM);
-        else person(411,240,.56,LEAF,-1);
+        if (motif === "roof") {
+          personEntering(257,103,349,SEED,.69);
+          plane(move(0,.94,-85,640),63);
+        } else {
+          personEntering(275,231,321,PINK,.69);
+          personEntering(463,240,411,LEAF,.56,-1);
+          const spin = phase * (action === "fan" ? 8 : 2);
+          for (let i=0; i<3; i++) {
+            const angle = spin+i*Math.PI*2/3;
+            oval(323+Math.cos(angle)*12,147+Math.sin(angle)*11,11,4,CREAM,angle);
+          }
+        }
         break;
       case "letters":
         rect(169,203,300,52,"#95634e");
         rect(185,252,17,40,"#785042");
         rect(433,252,17,40,"#785042");
-        envelope(274,168,1.45,CREAM,-.28);
-        envelope(383,132+Math.sin(phase)*4,1.25,SEED,.22);
+        envelope(move(0,.7,218,274),move(0,.7,199,159),1.45,CREAM,-.28+wave(2)*.08);
+        if (motion("open","reveal","write")) {
+          const page = move(.18,.73,173,89);
+          rect(232,page,74,48,CREAM);
+          for(let i=0;i<3;i++) rect(244,page+12+i*9,43-i*4,2,"#95634e");
+        }
+        envelope(move(.1,.9,395,456),132+wave(3)*7,1.25,SEED,.22+wave(2)*.12);
         envelope(368,205,.63,PINK,.1);
         break;
       case "wedding":
         path([[142,244],[142,105],[492,105],[492,244]],null,PINK,10);
         for(let i=0;i<13;i++) oval(154+i*27,105+Math.sin(i/12*Math.PI)*28,6,9,i%2?PINK:SEED);
         oval(318,253,130,21,BLUE);
-        for (let i=0;i<3;i++) path([[318,251],[291-i*15,199+i*10],[276-i*15,229+i*4]],null,CREAM,3);
-        person(323,181,.65,PINK);
+        if (action === "splash") {
+          for (let i=0;i<12;i++) {
+            const arc = Math.sin(move(.27,.8,0,Math.PI));
+            oval(318+(i-6)*arc*13,250-arc*(43+i%3*12),3,5,CREAM);
+          }
+        }
+        person(move(0,.66,205,323),motion("splash") ? move(.3,.62,181,255) : 181-wave(5)*9,.65,PINK,1,14*wave(5));
         break;
       case "tree":
       case "crowd":
       case "stall":
         tree(motif==="stall"?421:319,272,1.08,LEAF,true);
-        person(motif==="stall"?423:323,122,.45,SEED);
+        person(motif==="stall"?423:323,action === "climb" ? move(.05,.69,265,122) : 122+wave(2)*2,.45,SEED,1,action === "climb" ? wave(7)*15 : 0);
         if(motif==="crowd") {
-          [124,187,257,418,490].forEach((x,i)=>person(x,234,.48,[PINK,BLUE,CREAM,LEAF,SEED][i],x<320 ? 1 : -1));
+          [124,187,257,418,490].forEach((x,i)=>{
+            const towardsTree = x<320 ? 1 : -1;
+            personEntering(x-towardsTree*90,234,x,[PINK,BLUE,CREAM,LEAF,SEED][i],.48,towardsTree);
+          });
+          if (action === "ladder") for(let i=0;i<8;i++)
+            path([[315-i*6,149+i*14],[346-i*6,149+i*14]],null,SEED,3);
         } else if (motif==="stall") {
           rect(112,220,164,53,"#94614e");
           path([[100,202],[132,164],[263,164],[291,202]],PINK);
           rect(115,202,7,43,SEED);
           rect(271,202,7,43,SEED);
-          [142,181,222,248].forEach(x=>oval(x,221,12,8,SEED));
+          [142,181,222,248].forEach((x,i)=>oval(x+wave(3,i)*3,221,12,8,SEED));
+          if (motion("trade","build")) {
+            personEntering(30,229,116,PINK,.55);
+            oval(move(.3,.8,116,206),move(.3,.8,216,191)+wave(8)*4,7,6,SEED);
+          }
         } else {
-          van(70,268,BLUE,"bus");
-          path([[252,249],[228,234],[213,238]],null,SEED,3);
+          if (action === "build") building(56,214,136,57,"#969fa4");
+          else if (action === "climb") van(move(0,.8,76,-140),268,BLUE,"bus");
+          else if (action === "forage") personEntering(70,237,215,PINK,.58);
+          if (action === "leap") monkey(move(.03,.75,120,288),206-Math.abs(wave(5))*57,.59);
         }
         break;
       case "icecream":
-        van(191,262,BLUE,"icecream");
-        person(405,211,.74,PINK,-1);
-        person(351,221,.60,SEED);
+        van(motion("departure","arrive") ? move(0,.83,action === "departure" ? 191 : -140,action === "departure" ? 656 : 191) : 191,262-wave(4)*2,BLUE,"icecream");
+        personEntering(505,211,405,PINK,.74,-1);
+        person(351+(pursuit ? wave(4)*29 : 0),221,.60,SEED,1,pursuit ? wave(9)*14 : 0);
         break;
       case "pot":
         path([[231,243],[248,202],[262,226],[279,186],[297,235],[319,192],[333,231],[365,208],[386,251]],PINK);
         path([[221,176],[238,230],[270,250],[370,250],[403,229],[420,176]],"#704859");
         oval(320,177,107,22,DARK);
         oval(320,175,80,12,"#d68a64");
+        if (action === "spy") {
+          personEntering(573,170,440,LEAF,.73,-1);
+          path([[418,139],[525,105]],null,"#785345",8);
+        }
+        if (motion("stir","hunger")) path([[329+wave(4)*40,176],[377+wave(4)*42,97]],null,SEED,7);
         for(let i=0;i<5;i++) {
           const x=270+i*24+Math.sin(phase*2+i)*7;
           path([[x,158],[x-8,139],[x+9,117],[x+3,96]],null,CREAM,2);
         }
         break;
       case "bottle":
-      case "monkey":
+      case "monkey": {
         path([[114,249],[513,232]],null,"#785345",17);
-        monkey(294,201,1.48);
-        monkey(447,209,.88);
+        const leap = Math.abs(wave(5)) * (motion("leap","steal","carry","raid") ? 55 : 17);
+        const monkeyX = move(0,.93,motion("carry") ? 253 : 515,motion("carry") ? -94 : 294);
+        monkey(monkeyX,201-leap,1.35);
+        monkey(move(.11,.94,575,447),209-Math.abs(wave(6))*31,.88);
+        if (motion("steal","carry")) oval(monkeyX-63,202-leap,action==="carry"?16:11,9,action==="carry"?LEAF:CREAM);
         if (motif==="bottle") {
-          bottle(154,212,-.32);
-          bottle(211,224,.28);
+          bottle(move(0,.8,154,183),212-wave(3)*4,motion("tumble") ? move(.1,.8,-.32,1.6) : -.32);
+          bottle(211,224,.28+wave(4)*.17);
         } else {
           tree(127,248,.61,LEAF);
           tree(531,241,.64,LEAF);
         }
         break;
+      }
       case "train":
-      case "convoy":
+      case "convoy": {
         path([[89,276],[560,276]],null,CREAM,3);
         if (motif==="train") path([[89,285],[560,285]],null,BLUE,3);
-        van(122,251,motif==="train"?PINK:BLUE,motif==="train"?"train":"icecream");
-        van(276,251,LEAF,motif==="train"?"train":"bus");
-        van(430,251,motif==="train"?BLUE:SEED,motif==="train"?"train":"bus");
+        const roll = move(0,.82,action==="departure"?90:-220,action==="departure"?460:action==="stall"?-48:0);
+        van(122+roll,251,motif==="train"?PINK:BLUE,motif==="train"?"train":"icecream");
+        van(276+roll,251,LEAF,motif==="train"?"train":"bus");
+        van(430+roll,251,motif==="train"?BLUE:SEED,motif==="train"?"train":"bus");
+        if (motion("escape","raid","commute")) personEntering(140,222,337,PINK,.68);
+        if (action === "stall") rect(271,249,44,26,SEED);
         break;
-      case "net":
+      }
+      case "net": {
         person(452,210,.82,SEED,-1);
+        ctx.save();
+        ctx.translate(405,242);
+        ctx.rotate(move(0,.67,-.35,.23)+wave(3)*.16);
+        ctx.translate(-405,-242);
         path([[148,104],[406,242]],null,"#a97550",8);
         oval(159,112,59,34,SEED,.24);
         oval(159,112,54,29,"#42635b",.24);
         for(let i=0;i<7;i++) path([[110+i*14,97],[121+i*15,136]],null,CREAM,1);
         path([[111,108],[208,127]],null,CREAM,1);
         path([[119,120],[200,140]],null,CREAM,1);
-        monkey(262,226,.75);
+        ctx.restore();
+        if (action === "pigeon") {
+          const x=move(.07,.84,306,584);
+          const flap=wave(13)*20;
+          oval(x,119,17,8,LEAF,-.2);
+          path([[x-3,121],[x-22,103-flap],[x-5,107],[x+12,120]],LEAF);
+        } else monkey(move(.08,.9,278,78),226-Math.abs(wave(5))*27,.75);
         break;
+      }
       case "guava":
+        ctx.save();
+        ctx.translate(320,170);
+        ctx.rotate(wave(2)*.06);
+        ctx.translate(-320,move(0,.9,-141,-170));
         oval(319,171,87,91,"#35634d",-.17);
         oval(312,164,78,82,"#9ab16e",-.17);
         oval(336,139,15,10,"#7f533d",.3);
         path([[321,90],[330,65],[346,50]],null,"#92674c",8);
         oval(353,65,34,13,LEAF,-.34);
-        for(let i=0;i<9;i++) star(188+i*34,219+(i%2)*24,4,SEED);
+        ctx.restore();
+        sparkTrail(228,251,50);
         break;
       case "court":
       case "office":
@@ -275,19 +378,21 @@ const setTextArt = (() => {
         rect(185,133,270,14,motif==="court"?CREAM:BLUE);
         for (let i=0;i<5;i++) rect(193+i*60,149,16,108,CREAM);
         rect(175,257,290,14,SEED);
-        person(244,224,.61,PINK);
-        person(397,222,.63,BLUE,-1);
+        personEntering(185,224,244,PINK,.61);
+        personEntering(481,222,397,BLUE,.63,-1);
+        if (motion("news","brief","plan","claim")) envelope(move(.27,.83,246,373),209,.56,CREAM,-.1+wave(3)*.15);
         break;
       case "stage":
       case "curtain":
         rect(126,74,389,211,"#262546");
         rect(116,256,409,25,"#aa6066");
-        path([[123,76],[278,76],[243,126],[217,229],[123,253]],"#a15368");
-        path([[518,76],[362,76],[396,126],[424,229],[518,253]],"#a15368");
+        const reveal=move(0,.48,action==="curtain"?-21:35,0);
+        path([[123,76],[278+reveal,76],[243+reveal,126],[217+reveal,229],[123,253]],"#a15368");
+        path([[518,76],[362-reveal,76],[396-reveal,126],[424-reveal,229],[518,253]],"#a15368");
         path([[127,80],[231,103],[321,111],[412,103],[517,80]],null,SEED,6);
-        person(290,204,.63,SEED);
-        person(368,207,.59,motif==="stage"?BLUE:PINK,-1);
-        if (motif==="curtain") star(459,140,15,CREAM);
+        personEntering(238,204,290,SEED,.63);
+        personEntering(411,207,368,motif==="stage"?BLUE:PINK,.59,-1);
+        if (motif==="curtain") sparkTrail(407,168);
         break;
       case "flower":
         path([[322,254],[317,161],[328,110]],null,LEAF,10);
@@ -298,7 +403,11 @@ const setTextArt = (() => {
           oval(326+42*Math.cos(angle),122+42*Math.sin(angle),32,19,i%2?PINK:"#c791c0",angle);
         }
         oval(326,122,22,22,SEED);
-        star(422,119+Math.sin(phase*2)*6,17,CREAM);
+        if (motion("spell","restore")) {
+          const y=move(.12,.72,110,205);
+          oval(move(.12,.72,383,429),y,6,11,BLUE);
+          sparkTrail(387,y+8);
+        } else star(422,119+wave(2)*6,17,CREAM);
         break;
       case "sleep":
       case "dawn":
@@ -307,28 +416,37 @@ const setTextArt = (() => {
         oval(318,248,110,15,LEAF,.04);
         ctx.save();
         ctx.translate(325,223);
-        ctx.rotate(-1.55);
+        ctx.rotate(motif==="dawn" ? move(.1,.8,-1.55,0) : -1.55);
         person(0,0,.72,motif==="sleep"?PINK:BLUE);
         ctx.restore();
-        if (motif==="sleep") star(279,173+Math.sin(phase*2)*4,14,SEED);
+        if (motif==="sleep") sparkTrail(247,181);
         else {
-          oval(324,150,37,37,SEED);
+          oval(324,move(0,.85,188,130),37,37,SEED);
           path([[267,151],[239,151]],null,SEED,3);
           path([[381,151],[409,151]],null,SEED,3);
         }
         break;
-      case "donkey":
+      case "donkey": {
+        ctx.save();
+        ctx.translate(wave(3)*9,-Math.abs(wave(4))*6);
         person(323,225,1.02,BLUE);
+        ctx.globalAlpha = action === "transform" ? move(.18,.59,0,1) : 1;
         oval(325,167,32,28,"#a6a9c7",-.4);
         oval(301,131,10,29,"#b8b5d1",-.48);
         oval(333,127,10,29,"#b8b5d1",.32);
         oval(341,179,23,16,CREAM,-.3);
         oval(344,158,4,4,DARK);
-        person(436,223,.62,PINK,-1);
-        star(452,120,12,SEED);
+        ctx.restore();
+        personEntering(541,223,436,PINK,.62,-1);
+        sparkTrail(429,153);
         break;
+      }
       case "lovers":
-        [155,263,379,489].forEach((x,i)=>person(x,212,.78,[PINK,BLUE,SEED,LEAF][i],i%2 ? -1 : 1));
+        [155,263,379,489].forEach((x,i) => {
+          const direction = i%2 ? -1 : 1;
+          const destination = x+(motion("part") ? -direction*48 : direction*45);
+          personEntering(x,214,destination,[PINK,BLUE,SEED,LEAF][i],.78,direction);
+        });
         path([[183,177],[269,132],[356,176]],null,PINK,3);
         path([[337,174],[419,126],[474,164]],null,SEED,3);
         star(319,103,17,CREAM);
