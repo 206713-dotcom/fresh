@@ -1,5 +1,6 @@
-/* Fresh homepage opening: a serif headline and a Fresh cube that tumbles along a line as the page scrolls.
-   The rolling cube comes from the homepage redesign by 206302-ship-it (huanghl0829-bit/fresh), recoloured in the Fresh palette.
+/* Fresh homepage opening: a serif headline and a 3D Fresh logo cube that falls in an arc beside the words, tumbling,
+   and lands on the subjects sheet with the logo upright, as the page scrolls.
+   The rolling cube idea comes from the homepage redesign by 206302-ship-it (huanghl0829-bit/fresh), recoloured in the Fresh palette.
    The search box, GIS Points and Shop keep their home.css styles. */
 @font-face {
   font-family: "Bodoni Moda";
@@ -17,15 +18,16 @@
 
 .fresh-home .opening {
   --display: "Bodoni Moda", Georgia, "Times New Roman", serif;
+  --cube: clamp(92px, 10.5vw, 164px);
   position: relative;
   isolation: isolate;
-  /* Fills the first screen: the subjects sheet starts just below the fold */
+  /* Fills the first screen; the floor under the words leaves room for the cube */
   display: flex;
   flex-direction: column;
   min-height: calc(100vh + var(--sheet));
   min-height: calc(100svh + var(--sheet));
   margin: calc(-1 * (var(--header-h) + 1px + env(safe-area-inset-top))) 0 0;
-  padding: calc(var(--header-h) + 1px + env(safe-area-inset-top)) 0 calc(var(--sheet) + clamp(1rem, 3vh, 2.25rem));
+  padding: calc(var(--header-h) + 1px + env(safe-area-inset-top)) 0 calc(var(--sheet) + clamp(1.5rem, 4vh, 3rem));
   overflow: clip;
   color: var(--on-dark);
   background:
@@ -33,32 +35,39 @@
     radial-gradient(36rem 26rem at 0% 110%, #f6bb8314, transparent 70%),
     linear-gradient(170deg, #17372c 0%, #10271f 60%, var(--night) 100%);
 }
-.fresh-home .opening > .wrap { flex: 1; display: flex; flex-direction: column; }
+.fresh-home .opening > .wrap { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; }
 .fresh-home .opening-inner {
   flex: 1;
-  position: relative;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: 24px;
   align-items: center;
 }
 .fresh-home .opening-copy {
-  position: relative;
-  z-index: 2;
   grid-column: 1 / 8;
   padding-block: clamp(1.5rem, 3.5vw, 2.75rem) .5rem;
 }
 .fresh-home .opening h1 {
   margin: 0;
   color: var(--cream);
-  font: 700 clamp(3.4rem, 6.6vw, 6rem)/.96 var(--display);
+  font: 700 clamp(3.4rem, 6.6vw, 6rem)/.98 var(--display);
   letter-spacing: -.045em;
   white-space: nowrap;
 }
-.fresh-home .opening h1 em { display: inline-block; color: var(--lime); font-style: italic; font-weight: 500; }
+.fresh-home .opening h1 em { position: relative; display: inline-block; color: var(--lime); font-style: italic; font-weight: 500; }
+/* The peach swash under "revision." from the old homepage */
+.fresh-home .opening h1 em::after {
+  content: "";
+  position: absolute;
+  left: .04em;
+  right: .1em;
+  bottom: -.1em;
+  height: .16em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M3 11C52 4 128 3 197 8' fill='none' stroke='%23f6bb83' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+}
 .fresh-home .opening .hero-lede {
   max-width: 30rem;
-  margin: 1.4rem 0 0;
+  margin: 1.5rem 0 0;
   color: var(--on-dark-2);
   font-size: 1.06rem;
   line-height: 1.55;
@@ -77,79 +86,67 @@
 .fresh-home .browse-link:hover { color: var(--lime); }
 .fresh-home .browse-link span { color: var(--lime); font-size: 1.2rem; line-height: 1; }
 
-/* ---------- the rolling cube ----------
-   The cube's track runs below all the text, right across the screen, so it never rolls over any words. */
-.fresh-home .roll-art {
-  --cube-size: clamp(64px, 8.5vw, 140px);
-  --lane-height: calc(1.42 * var(--cube-size) + 32px);
-  position: relative;
-  margin: 0 clamp(0px, 3vw - 12px, 48px);
+/* ---------- the falling cube ----------
+   home-opening.js moves it: it starts level with the headline, falls in an arc as the page scrolls, tumbling,
+   and lands on the edge of the subjects sheet with the logo upright. It never crosses the words. */
+.fresh-home .roll-stage {
+  position: absolute;
+  inset: 0 0 var(--sheet);
   z-index: 1;
-  height: var(--lane-height);
   pointer-events: none;
 }
-/* A camera a little above the lane, so the cube shows its top and sides as it turns */
-.fresh-home .roll-lane {
-  position: relative;
-  width: 100%;
-  height: var(--lane-height);
-  perspective: calc(9 * var(--cube-size));
-  perspective-origin: 72% -60%;
-}
-.fresh-home .roll-world {
+.fresh-home .roll-stage.is-off { display: none; }
+/* The dotted trail of where it will fall: wider apart lower down, like a strobe photo of a falling object.
+   Dots the cube has passed go out. */
+.fresh-home .roll-dot {
   position: absolute;
-  left: calc(100% - 20px - 1.111 * var(--cube-size));
-  bottom: 16px;
-  width: 0;
-  height: 0;
-  transform-style: preserve-3d;
-  transform: rotateY(-20deg);
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: var(--lime);
+  opacity: calc(.42 * clamp(0, (var(--q) - var(--p, 0)) * 30 - 2.4, 1));
 }
-/* A soft shadow on the floor that follows the cube and stays put when it lifts */
+/* The shadow where it will land; it darkens as the cube comes down */
 .fresh-home .roll-shadow {
   position: absolute;
-  bottom: 0;
-  left: calc(-.2 * var(--cube-size));
-  width: calc(1.4 * var(--cube-size));
-  height: calc(1.4 * var(--cube-size));
-  transform-origin: 50% 100%;
-  transform: translateX(calc(-1 * var(--roll-x, 0) * var(--cube-size))) translateY(1px) translateZ(calc(.7 * var(--cube-size))) rotateX(90deg);
-  background: radial-gradient(closest-side, #050f0c8c, #050f0c33 55%, transparent);
+  top: 0;
+  left: 0;
+  width: calc(1.6 * var(--cube));
+  height: calc(.22 * var(--cube));
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #020907d9, #02090759 55%, transparent);
+  opacity: calc(.3 + .7 * var(--p, 0) * var(--p, 0));
 }
-.fresh-home .roll-ground {
-  position: absolute;
-  inset: auto 20px 16px;
-  border-top: 1px solid #c3d3c64d;
-}
+.fresh-home .roll-stage:not(.is-live) .roll-dot, .fresh-home .roll-stage:not(.is-live) .roll-shadow { display: none; }
+/* The cube carries its own camera, so it looks the same wherever it is */
 .fresh-home .roll-cube {
   position: absolute;
-  bottom: 0;
+  top: 0;
   left: 0;
-  width: var(--cube-size);
-  height: var(--cube-size);
-  transform-origin: 50% 50%;
-  transform-style: preserve-3d;
+  width: var(--cube);
+  height: var(--cube);
+  perspective: calc(5.5 * var(--cube));
+  visibility: hidden;
 }
-.fresh-home .roll-body { position: absolute; inset: 0; transform-style: preserve-3d; }
-.fresh-home .roll-face { position: absolute; inset: 0; backface-visibility: hidden; box-shadow: inset 0 0 0 1px #e4eeb21a; }
-/* Fresh logo green, lit from the top left. The cube turns about its depth axis, so the logo face always faces you */
-.fresh-home .roll-face-front { background: linear-gradient(150deg, #27493b, var(--brand) 60%); transform: translateZ(calc(var(--cube-size) / 2)); box-shadow: inset 0 0 0 1px #e4eeb229; }
-.fresh-home .roll-face-back { background: #1a3529; transform: rotateY(180deg) translateZ(calc(var(--cube-size) / 2)); }
-.fresh-home .roll-face-right { background: #142a21; transform: rotateY(90deg) translateZ(calc(var(--cube-size) / 2)); }
-.fresh-home .roll-face-left { background: #1d3a2e; transform: rotateY(-90deg) translateZ(calc(var(--cube-size) / 2)); }
-.fresh-home .roll-face-top { background: linear-gradient(160deg, #3b6a53, #2b5141); transform: rotateX(90deg) translateZ(calc(var(--cube-size) / 2)); }
-.fresh-home .roll-face-bottom { background: #142a21; transform: rotateX(-90deg) translateZ(calc(var(--cube-size) / 2)); }
+.fresh-home .roll-cube.is-placed { visibility: visible; }
+.fresh-home .roll-bob { position: absolute; inset: 0; transform-style: preserve-3d; }
+.fresh-home .roll-stage.is-resting .roll-bob { animation: roll-bob 5.5s ease-in-out infinite; }
+@keyframes roll-bob { 50% { transform: translateY(-7px); } }
+.fresh-home .roll-body { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(-16deg) rotateY(-28deg); }
+.fresh-home .roll-face { position: absolute; inset: 0; backface-visibility: hidden; box-shadow: inset 0 0 0 1px #e4eeb224; }
+/* Fresh logo green on every face, in six shades, as if lit from above */
+.fresh-home .roll-face-front { background: linear-gradient(155deg, #2c5242, var(--brand) 65%); transform: translateZ(calc(var(--cube) / 2)); }
+.fresh-home .roll-face-back { background: linear-gradient(155deg, #24443a, #1b382d 65%); transform: rotateY(180deg) translateZ(calc(var(--cube) / 2)); }
+.fresh-home .roll-face-right { background: linear-gradient(155deg, #1b382e, #132a22 65%); transform: rotateY(90deg) translateZ(calc(var(--cube) / 2)); }
+.fresh-home .roll-face-left { background: linear-gradient(155deg, #27493d, #1e3d32 65%); transform: rotateY(-90deg) translateZ(calc(var(--cube) / 2)); }
+.fresh-home .roll-face-top { background: linear-gradient(155deg, #47785f, #33604c 65%); transform: rotateX(90deg) translateZ(calc(var(--cube) / 2)); }
+.fresh-home .roll-face-bottom { background: linear-gradient(155deg, #18332a, #11261e 65%); transform: rotateX(-90deg) translateZ(calc(var(--cube) / 2)); }
 .fresh-home .roll-face svg { display: block; width: 100%; height: 100%; }
 .fresh-home .roll-fallback { display: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .fresh-home .roll-cube {
-    transform: translate3d(calc(-1 * var(--roll-x, 0) * var(--cube-size)), calc(-1 * var(--roll-y, 0) * var(--cube-size)), 0)
-      rotateZ(var(--roll-angle, 0deg));
-  }
-}
 @supports not (transform-style: preserve-3d) {
-  .fresh-home .roll-world { display: none; }
-  .fresh-home .roll-fallback { position: absolute; display: block; right: 20px; bottom: 16px; width: var(--cube-size); height: var(--cube-size); }
+  .fresh-home .roll-bob { display: none; }
+  .fresh-home .roll-fallback { display: block; width: 100%; height: 100%; }
 }
 
 /* Big screens: a larger headline, search box and buttons */
@@ -164,9 +161,10 @@
   .fresh-home .opening .finder-hint { font-size: .98rem; }
   .fresh-home .browse-link { font-size: 1.08rem; }
 }
+/* Phones: the cube falls in a band below the words */
 @media (max-width: 760px) {
-  .fresh-home .opening-inner { display: block; min-height: 0; }
-  .fresh-home .opening-copy { padding-block: 1.5rem 1rem; }
-  .fresh-home .roll-art { --cube-size: clamp(48px, 14vw, 72px); }
+  .fresh-home .opening { --cube: clamp(56px, 17vw, 76px); padding-bottom: calc(var(--sheet) + 2.9 * var(--cube) + 20px); }
+  .fresh-home .opening-inner { display: block; }
+  .fresh-home .opening-copy { padding-block: 1.5rem 0; }
   .fresh-home .opening h1 { font-size: clamp(2.7rem, 12vw, 3.6rem); }
 }
