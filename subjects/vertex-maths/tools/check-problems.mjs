@@ -8,6 +8,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const imp = p => import(pathToFileURL(join(ROOT, p)));
 const {PROBLEMS, CONTESTS, AREAS} = await imp('data/problems.js');
 const {check, answerInput} = await imp('js/check.js');
+const {itemType} = await imp('js/video/figure.js');
 
 const CONTEST_IDS = new Set(CONTESTS.map(c => c.id));
 const LEVELS = ['Warm-up', 'Intermediate', 'Challenge'];
@@ -23,6 +24,14 @@ for (const p of PROBLEMS) {
   if (!AREAS[p.topic]) err(p, `unknown area ${p.topic}`);
   if (!TOPIC_ORDER.includes(p.topicId)) err(p, `unknown topicId ${p.topicId}`);
   if (!LEVELS.includes(p.level)) err(p, `bad level ${p.level}`);
+  if (p.figure !== undefined) {
+    const f = p.figure;
+    if (!f || typeof f !== 'object' || !Array.isArray(f.items) || !f.items.length) err(p, 'figure needs an items array');
+    else {
+      if (!Array.isArray(f.view) || f.view.length !== 4 || !f.view.every(Number.isFinite) || f.view[0] >= f.view[1] || f.view[2] >= f.view[3]) err(p, 'figure.view must be [xmin, xmax, ymin, ymax]');
+      f.items.forEach((it, i) => { if (!itemType(it)) err(p, `figure.items[${i}]: unknown item ${JSON.stringify(it).slice(0, 60)}`); });
+    }
+  }
   if (!p.title || !p.prompt) err(p, 'needs title and prompt');
   if (/\$[^0-9\s]/.test(p.prompt + (p.choices || []).join('') + p.hints?.join('') + p.solution?.join(''))) err(p, 'uses $…$ (write plain text with <sup> and Unicode symbols)');
   if (!Array.isArray(p.hints) || !p.hints.length) err(p, 'needs hints');

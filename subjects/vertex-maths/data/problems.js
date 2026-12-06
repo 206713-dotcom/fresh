@@ -1603,6 +1603,7 @@ const V1_PROBLEMS = [
   "format": "integer",
   "title": "The common tangent",
   "prompt": "Circles with radii 8 and 5 touch externally. A line touches both circles at P and Q, and both centres lie on the same side of the line. Find PQ².",
+  "figure": {"view": [-9, 19, -2, 17], "equal": true, "items": [{"line": [[0, 0], [1, 0]], "color": "muted"}, {"circle": [[0, 8], 8], "color": "blue"}, {"circle": [[12.649, 5], 5], "color": "green"}, {"seg": [[0, 8], [12.649, 5]], "color": "white", "dashed": true}, {"point": [0, 0], "label": "$P$", "anchor": "s"}, {"point": [12.649, 0], "label": "$Q$", "anchor": "s"}, {"seg": [[0, 8], [0, 0]], "color": "blue", "label": "$8$", "anchor": "w"}, {"seg": [[12.649, 5], [12.649, 0]], "color": "green", "label": "$5$", "anchor": "e"}, {"point": [0, 8], "color": "white"}, {"point": [12.649, 5], "color": "white"}]},
   "answer": 160,
   "hints": [
    "The radii to P and Q are perpendicular to the line. The centres are 13 apart."
