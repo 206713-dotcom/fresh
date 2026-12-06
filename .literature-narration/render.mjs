@@ -20,7 +20,7 @@ if (process.argv.includes("--check")) {
 const batch = Number(process.argv[2]);
 if (!Number.isInteger(batch) || batch < 0 || batch >= batchCount) throw new Error("Pass a batch number from 0 to 7");
 const model = "kokoro-int8-multi-lang-v1_0";
-execFileSync("python3", ["-m", "pip", "install", "--target", "/tmp/literature-speech", "--quiet", "sherpa-onnx==1.12.20"], { stdio: "inherit" });
+execFileSync("python3", ["-m", "pip", "install", "--target", "/tmp/literature-speech", "--quiet", "sherpa-onnx==1.12.40"], { stdio: "inherit" });
 execFileSync("curl", ["-fLsS", "--retry", "3", "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/" + model + ".tar.bz2", "-o", "/tmp/literature-model.tar.bz2"], { stdio: "inherit" });
 execFileSync("tar", ["-xf", "/tmp/literature-model.tar.bz2"], { stdio: "inherit" });
 mkdirSync("recordings", { recursive: true });
