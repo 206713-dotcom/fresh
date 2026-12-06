@@ -1,5 +1,5 @@
 # Literature narration
 
-The illustrated guides and essay reference videos use the Cori British English voice from [Piper Voices](https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium), rendered with Piper 1.4.1. The voice model card credits Cori Samuel’s LibriVox readings and the [Hi-Fi Multi-Speaker English TTS Dataset](https://www.openslr.org/109/) by NVIDIA, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The illustrated chapter and scene player uses Kokoro 82M v1.0 with the `af_heart` voice used by the Business lessons. Each lesson plays a prerecorded MP3. The timings in `set-text-recordings.js` follow the sentences in `set-text-storyboards.js` so the illustrations and captions stay in sync with the audio.
 
-The illustrated guides use the narration in `set-text-storyboards.js`. Each track has a matching timing file with sentence starts and shot durations in seconds. Essay reference video narration follows the existing English WebVTT captions.
+The essay reference videos and the Cori tracks in this directory use the Cori British English voice from [Piper Voices](https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium), rendered with Piper 1.4.1. The voice model card credits Cori Samuel’s LibriVox readings and the [Hi-Fi Multi-Speaker English TTS Dataset](https://www.openslr.org/109/) by NVIDIA, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Essay reference video narration follows the existing English WebVTT captions.
