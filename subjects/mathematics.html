@@ -27,9 +27,6 @@ body.pick { margin: 0; background: #000; }
 .side .for { margin: 0; max-width: 24em; color: rgba(242,244,247,.72); font: 500 clamp(16px, 1.5vw, 20px)/1.45 -apple-system, BlinkMacSystemFont, Inter, 'Segoe UI', Roboto, sans-serif; }
 .side .go { margin-top: 10px; display: inline-flex; align-items: center; gap: .35em; width: fit-content; min-height: 48px; padding: 12px 24px; border-radius: 980px; font: 600 17px/1 -apple-system, BlinkMacSystemFont, Inter, 'Segoe UI', Roboto, sans-serif; }
 .el .go { background: #006bd6; color: #fff; text-decoration: none; margin: 0; }
-.el-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; margin-top: 10px; }
-.el .el-frequency { display: inline-flex; align-items: center; min-height: 44px; font: 600 16px/1.35 -apple-system, BlinkMacSystemFont, Inter, 'Segoe UI', Roboto, sans-serif; color: #a9cdff; text-underline-offset: .2em; }
-.el-actions a:focus-visible { outline: 2px solid #8cc4ff; outline-offset: 4px; }
 .vx .go { background: #7ee0a1; color: #0b1a12; }
 @media (max-width: 760px) {
   .pick main { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
@@ -51,10 +48,7 @@ body.pick { margin: 0; background: #000; }
     <section class="side el" aria-labelledby="elements-name">
       <h2 class="nm" id="elements-name">Elements</h2>
       <p class="for">IGCSE, Additional Maths, A Level and Further Maths: lectures, notes, past-paper style questions and practice that never runs out.</p>
-      <div class="el-actions">
-        <a class="go" href="elements/">Open Elements <span aria-hidden="true">→</span></a>
-        <a class="el-frequency" href="elements/#frequency">IGCSE past-paper frequency</a>
-      </div>
+      <a class="go" href="elements/">Open Elements <span aria-hidden="true">→</span></a>
     </section>
     <a class="side vx" href="vertex-maths/">
       <p class="nm">Vertex Maths</p>
