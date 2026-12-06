@@ -1,8 +1,9 @@
 // Fresh Shop: spend GIS Points on a 3D avatar and on site themes.
 // What a student owns and wears is saved in this browser only (localStorage "fresh:shop:v1"): no account, no server.
 // Buying goes through window.FreshPoints.transaction (gis-points.js), so the price leaves the shared balance and the
-// item is saved in one step. The avatar is a few CSS 3D boxes (fresh-avatar.css): no libraries, no canvas.
-// window.FreshShop: items, read(), buy(id), equip(id), avatar(host, look, options).
+// item is saved in one step. Some items are never sold: badges unlock them (fresh-badges.js).
+// The avatar is CSS 3D boxes and flat pieces (fresh-avatar.css): no libraries, no canvas.
+// window.FreshShop: items, slots, rarities, read(), buy(id), equip(id), avatar(host, look, options), cheer(host).
 (() => {
   "use strict";
   if (window.FreshShop) return;
@@ -11,43 +12,103 @@
   const me = document.currentScript;
   const home = new URL("./", me && me.src ? me.src : location.href);
 
-  // Kinds: colour (the avatar), hat, extra, theme (the site). xmas: in the Christmas collection.
+  // The slots, in the order the Shop shows them
+  const SLOTS = [
+    ["colour", "Colours"], ["face", "Faces"], ["outfit", "Outfits"], ["hat", "Hats"],
+    ["extra", "Extras"], ["pet", "Pets"], ["frame", "Backdrops"], ["theme", "Themes"],
+  ];
+  const RARITIES = {common: "Common", rare: "Rare", epic: "Epic", legendary: "Legendary"};
+
+  // r: rarity. xmas: in the Christmas collection. unlock: "badge id:tier" for items a badge gives (never sold).
+  const I = (id, name, cost, r, more) => ({id, kind: id.split("-")[0], name, cost, r, ...more});
   const ITEMS = [
-    {id: "colour-mint", kind: "colour", name: "Mint", cost: 0, c: "#4fae7e"},
-    {id: "colour-lime", kind: "colour", name: "Lime", cost: 40, c: "#93bf35"},
-    {id: "colour-ocean", kind: "colour", name: "Ocean", cost: 60, c: "#2f7fc1"},
-    {id: "colour-peach", kind: "colour", name: "Peach", cost: 60, c: "#ee9459"},
-    {id: "colour-grape", kind: "colour", name: "Grape", cost: 80, c: "#8a5cc7"},
-    {id: "colour-charcoal", kind: "colour", name: "Charcoal", cost: 80, c: "#3d4a46"},
-    {id: "colour-gold", kind: "colour", name: "Gold", cost: 200, c: "#d9a520"},
-    {id: "colour-snowman", kind: "colour", name: "Snowman", cost: 80, c: "#dfe9f1", xmas: true},
-    {id: "colour-gingerbread", kind: "colour", name: "Gingerbread", cost: 80, c: "#b06a34", xmas: true},
+    I("colour-mint", "Mint", 0, "common", {c: "#4fae7e"}),
+    I("colour-lime", "Lime", 40, "common", {c: "#93bf35"}),
+    I("colour-sky", "Sky", 50, "common", {c: "#5aa9e6"}),
+    I("colour-peach", "Peach", 60, "common", {c: "#ee9459"}),
+    I("colour-ocean", "Ocean", 80, "rare", {c: "#2f7fc1"}),
+    I("colour-coral", "Coral", 80, "rare", {c: "#e5675b"}),
+    I("colour-grape", "Grape", 90, "rare", {c: "#8a5cc7"}),
+    I("colour-berry", "Berry", 120, "epic", {c: "#c2457a"}),
+    I("colour-charcoal", "Charcoal", 120, "epic", {c: "#3d4a46"}),
+    I("colour-gold", "Gold", 300, "legendary", {c: "#d9a520"}),
+    I("colour-snowman", "Snowman", 80, "rare", {c: "#dfe9f1", xmas: true}),
+    I("colour-gingerbread", "Gingerbread", 80, "rare", {c: "#b06a34", xmas: true}),
 
-    {id: "hat-none", kind: "hat", name: "No hat", cost: 0},
-    {id: "hat-cap", kind: "hat", name: "Cap", cost: 60},
-    {id: "hat-beanie", kind: "hat", name: "Beanie", cost: 80},
-    {id: "hat-grad", kind: "hat", name: "Graduation cap", cost: 150},
-    {id: "hat-crown", kind: "hat", name: "Crown", cost: 400},
-    {id: "hat-santa", kind: "hat", name: "Santa hat", cost: 120, xmas: true},
-    {id: "hat-antlers", kind: "hat", name: "Reindeer antlers", cost: 100, xmas: true},
+    I("face-smile", "Smile", 0, "common"),
+    I("face-grin", "Big grin", 30, "common"),
+    I("face-wink", "Wink", 40, "common"),
+    I("face-surprised", "Surprised", 40, "common"),
+    I("face-sleepy", "Sleepy", 60, "rare"),
+    I("face-cool", "Cool shades", 100, "rare"),
+    I("face-starry", "Star eyes", 150, "epic"),
+    I("face-hearts", "Heart eyes", 150, "epic"),
+    I("face-jolly", "Jolly", 70, "rare", {xmas: true}),
 
-    {id: "extra-none", kind: "extra", name: "Nothing extra", cost: 0},
-    {id: "extra-glasses", kind: "extra", name: "Glasses", cost: 50},
-    {id: "extra-bowtie", kind: "extra", name: "Bow tie", cost: 60},
-    {id: "extra-headphones", kind: "extra", name: "Headphones", cost: 90},
-    {id: "extra-scarf", kind: "extra", name: "Christmas scarf", cost: 80, xmas: true},
-    {id: "extra-lights", kind: "extra", name: "Fairy lights", cost: 120, xmas: true},
+    I("outfit-none", "Just me", 0, "common"),
+    I("outfit-hoodie", "Hoodie", 60, "common"),
+    I("outfit-jersey", "Sports jersey", 80, "common"),
+    I("outfit-labcoat", "Lab coat", 100, "rare"),
+    I("outfit-suit", "Sharp suit", 160, "epic"),
+    I("outfit-jumper", "Christmas jumper", 100, "rare", {xmas: true}),
+    I("outfit-elf", "Elf tunic", 130, "epic", {xmas: true}),
+    I("outfit-robe", "Scholar's robe", 0, "legendary", {unlock: "lessons:3"}),
 
-    {id: "theme-fresh", kind: "theme", name: "Fresh", cost: 0, sw: ["#203e32", "#e4eeb2", "#f6bb83"]},
-    {id: "theme-ocean", kind: "theme", name: "Ocean", cost: 150, sw: ["#12324a", "#bfe3f2", "#f2c46d"]},
-    {id: "theme-sunset", kind: "theme", name: "Sunset", cost: 150, sw: ["#3d1f2b", "#ffd6a8", "#f27d5b"]},
-    {id: "theme-xmas", kind: "theme", name: "Christmas Eve", cost: 200, xmas: true, sw: ["#5e1418", "#f3e2b0", "#3f7a4a"]},
-    {id: "theme-frost", kind: "theme", name: "Frosty Winter", cost: 150, xmas: true, sw: ["#1d3557", "#e6f1fa", "#9cc6e4"]},
+    I("hat-none", "Leaf sprout", 0, "common"),
+    I("hat-cap", "Cap", 60, "common"),
+    I("hat-beanie", "Beanie", 80, "common"),
+    I("hat-grad", "Graduation cap", 150, "rare"),
+    I("hat-wizard", "Wizard hat", 220, "epic"),
+    I("hat-crown", "Crown", 400, "legendary"),
+    I("hat-santa", "Santa hat", 120, "rare", {xmas: true}),
+    I("hat-antlers", "Reindeer antlers", 100, "rare", {xmas: true}),
+    I("hat-laurel", "Golden laurel", 0, "legendary", {unlock: "points:3"}),
+
+    I("extra-none", "Nothing extra", 0, "common"),
+    I("extra-glasses", "Glasses", 50, "common"),
+    I("extra-bowtie", "Bow tie", 60, "common"),
+    I("extra-headphones", "Headphones", 90, "rare"),
+    I("extra-backpack", "Backpack", 100, "rare"),
+    I("extra-cape", "Hero cape", 180, "epic"),
+    I("extra-scarf", "Christmas scarf", 80, "common", {xmas: true}),
+    I("extra-lights", "Fairy lights", 120, "rare", {xmas: true}),
+    I("extra-medal", "Explorer's medal", 0, "epic", {unlock: "explorer:2"}),
+
+    I("pet-none", "No pet", 0, "common"),
+    I("pet-bunny", "Bunny", 100, "common"),
+    I("pet-cat", "Cat", 120, "rare"),
+    I("pet-dog", "Puppy", 120, "rare"),
+    I("pet-robot", "Robot", 200, "epic"),
+    I("pet-dragon", "Baby dragon", 450, "legendary"),
+    I("pet-penguin", "Penguin", 150, "epic", {xmas: true}),
+    I("pet-owl", "Wise owl", 0, "epic", {unlock: "questions:2"}),
+
+    I("frame-none", "Plain", 0, "common"),
+    I("frame-meadow", "Meadow", 40, "common"),
+    I("frame-sunrise", "Sunrise", 60, "common"),
+    I("frame-ocean", "Lagoon", 80, "rare"),
+    I("frame-starry", "Starry night", 120, "rare"),
+    I("frame-aurora", "Aurora", 220, "epic"),
+    I("frame-golden", "Golden rays", 400, "legendary"),
+    I("frame-snow", "Snowy night", 90, "rare", {xmas: true}),
+    I("frame-candy", "Candy cane", 70, "common", {xmas: true}),
+    I("frame-flame", "Streak flame", 0, "epic", {unlock: "streak:2"}),
+
+    I("theme-fresh", "Fresh", 0, "common", {sw: ["#203e32", "#e4eeb2", "#f6bb83"]}),
+    I("theme-ocean", "Ocean", 150, "rare", {sw: ["#12324a", "#bfe3f2", "#f2c46d"]}),
+    I("theme-sunset", "Sunset", 150, "rare", {sw: ["#3d1f2b", "#ffd6a8", "#f27d5b"]}),
+    I("theme-lavender", "Lavender", 180, "rare", {sw: ["#2e2448", "#e6dcfb", "#f3b6d0"]}),
+    I("theme-sakura", "Sakura", 220, "epic", {sw: ["#43202e", "#ffe1ea", "#f08fb0"]}),
+    I("theme-aurora", "Aurora", 260, "epic", {sw: ["#0d2b33", "#c8f3e4", "#8f7cf0"]}),
+    I("theme-xmas", "Christmas Eve", 200, "epic", {xmas: true, sw: ["#5e1418", "#f3e2b0", "#3f7a4a"]}),
+    I("theme-frost", "Frosty Winter", 150, "rare", {xmas: true, sw: ["#1d3557", "#e6f1fa", "#9cc6e4"]}),
+    I("theme-candy", "Candy Cane", 120, "rare", {xmas: true, sw: ["#7a1420", "#fff1f1", "#e34b4b"]}),
+    I("theme-gold", "Golden Hour", 0, "legendary", {unlock: "badges:3", sw: ["#3a2a0a", "#fbe7b0", "#e0a21a"]}),
   ];
   const byId = new Map(ITEMS.map(item => [item.id, item]));
-  const KINDS = ["colour", "hat", "extra", "theme"];
-  const FREE = ITEMS.filter(item => !item.cost).map(item => item.id);
-  const START = {colour: "colour-mint", hat: "hat-none", extra: "extra-none", theme: "theme-fresh"};
+  const KINDS = SLOTS.map(([kind]) => kind);
+  const FREE = ITEMS.filter(item => !item.cost && !item.unlock).map(item => item.id);
+  const START = Object.fromEntries(KINDS.map(kind => [kind, ITEMS.find(item => item.kind === kind && FREE.includes(item.id)).id]));
 
   function read() {
     let saved = null;
@@ -68,11 +129,12 @@
     window.dispatchEvent(new Event(EVENT));
   };
 
-  // Buy and wear an item. Resolves to {ok, reason}: reason is "owned", "points", "storage" or "unknown".
+  // Buy and wear an item. Resolves to {ok, reason}: reason is "owned", "locked", "points", "storage" or "unknown".
   async function buy(id) {
     const item = byId.get(id);
     if (!item) return {ok: false, reason: "unknown"};
     if (read().owned.includes(id)) return {ok: false, reason: "owned"};
+    if (item.unlock) return {ok: false, reason: "locked"};
     if (!window.FreshPoints) return {ok: false, reason: "storage"};
     let result;
     try {
@@ -108,36 +170,69 @@
   });
 
   /* ---------- the 3D avatar ---------- */
-  // A box: w × h × d units, centred at x, y, z (y points down). The CSS turns units into pixels with --u.
+  // A box: w × h × d units, centred on x, y, z (y points down). Five faces: nobody sees the bottom from above.
+  // extra: more custom properties, such as a tilt (--rx, --rz).
   const box = (part, w, h, d, x, y, z, extra = "") =>
     `<b class="fa-box ${part}" style="--w:${w};--h:${h};--d:${d};--x:${x};--y:${y};--z:${z}${extra}">` +
-    '<i class="fa-f"></i><i class="fa-k"></i><i class="fa-r"></i><i class="fa-l"></i><i class="fa-t"></i><i class="fa-m"></i></b>';
-  // A flat piece on the front of the head or body.
-  const flat = (part, x, y, z) => `<b class="fa-flat ${part}" style="--x:${x};--y:${y};--z:${z}"></b>`;
+    '<i class="fa-f"></i><i class="fa-k"></i><i class="fa-r"></i><i class="fa-l"></i><i class="fa-t"></i></b>';
+  // A flat piece facing forwards (a face, a badge on the chest)
+  const flat = (part, x, y, z, inner = "") => `<b class="fa-flat ${part}" style="--x:${x};--y:${y};--z:${z}">${inner}</b>`;
+  // A group that moves as one (the head nods, the arms swing, the pet hops); children are placed relative to it
+  const group = (part, x, y, z, inner) => `<b class="fa-g ${part}" style="--x:${x};--y:${y};--z:${z}">${inner}</b>`;
+  const mirror = make => [-1, 1].map(make).join("");
 
+  // Head pieces are placed relative to the neck (0, -0.5, 0).
   const HATS = {
-    "hat-none": () => box("fa-stem", .6, 2, .6, 0, -10.4, 0) + box("fa-leaf", 3, .5, 1.6, 1.3, -11.4, 0, ";--rz:-22deg"),
-    "hat-cap": () => box("fa-hat", 10.4, 2.6, 9.4, 0, -10.6, 0) + box("fa-hat fa-dark", 10.4, .6, 4.4, 0, -9.7, 6.4),
-    "hat-beanie": () => box("fa-hat", 10.6, 4, 9.6, 0, -11, 0) + box("fa-hat fa-band", 10.8, 1.4, 9.8, 0, -9.6, 0) + box("fa-pom", 2.4, 2.4, 2.4, 0, -14.2, 0),
-    "hat-grad": () => box("fa-hat", 9.4, 2.4, 9.4, 0, -10.6, 0) + box("fa-hat", 13.4, .7, 13.4, 0, -12.1, 0) + box("fa-tassel", .5, 4, .5, 6.1, -10.4, 0),
-    "hat-crown": () => box("fa-hat", 10.2, 3, 9.6, 0, -11, 0) +
-      [[-4, -3.9], [0, -3.9], [4, -3.9], [-4, 3.9], [4, 3.9]].map(([x, z]) => box("fa-hat", 1.8, 2, 1.8, x, -13.4, z)).join("") +
-      flat("fa-gem", 0, -11, 4.85),
-    "hat-santa": () => box("fa-hat", 9.6, 3.2, 8.8, 0, -12.2, 0) + box("fa-hat", 6.4, 3, 6, 1.2, -14.6, -.4) + box("fa-hat", 3.4, 2.6, 3.4, 3.4, -16.2, -.6) +
-      box("fa-fur", 10.8, 2, 9.8, 0, -10.2, 0) + box("fa-pom", 2.6, 2.6, 2.6, 5.6, -16.6, -.6),
-    "hat-antlers": () => [-1, 1].map(s =>
-      box("fa-antler", 1, 5, 1, s * 3.4, -11.6, 0) + box("fa-antler", 2.8, 1, 1, s * 4.6, -12.6, 0) +
-      box("fa-antler", 1, 2.4, 1, s * 5.6, -14, 0) + box("fa-antler", 1, 2, 1, s * 3.4, -15, 0)).join("") +
-      box("fa-nose", 1.6, 1.4, 1, 0, -4.2, 5),
+    "hat-none": () => box("fa-stem", .6, 2, .6, 0, -9.9, 0) + box("fa-leaf", 3, .5, 1.6, 1.3, -10.9, 0, ";--rz:-22deg"),
+    "hat-cap": () => box("fa-hat", 10.4, 2.6, 9.4, 0, -10.1, 0) + box("fa-hat fa-dark", 10.4, .6, 4.4, 0, -9.2, 6.4) + box("fa-hat fa-dark", 1.2, .6, 1.2, 0, -11.6, 0),
+    "hat-beanie": () => box("fa-hat", 10.6, 4, 9.6, 0, -10.5, 0) + box("fa-hat fa-band", 10.8, 1.4, 9.8, 0, -9.1, 0) + box("fa-pom", 2.4, 2.4, 2.4, 0, -13.7, 0),
+    "hat-grad": () => box("fa-hat", 9.4, 2.4, 9.4, 0, -10.1, 0) + box("fa-hat", 13.4, .7, 13.4, 0, -11.6, 0) + box("fa-tassel", .5, 4, .5, 6.1, -9.9, 0),
+    "hat-wizard": () => box("fa-hat", 12.4, .6, 12.4, 0, -9.4, 0) + box("fa-hat", 7.6, 2.8, 7.6, 0, -11.1, 0) + box("fa-hat", 5.4, 2.6, 5.4, .2, -13.7, -.2) +
+      box("fa-hat", 3.2, 2.4, 3.2, .7, -16.1, -.4) + box("fa-hat fa-band", 1.4, 1.6, 1.4, 1.2, -17.9, -.6) + flat("fa-stars", 0, -11.4, 3.85),
+    "hat-crown": () => box("fa-hat", 10.2, 3, 9.6, 0, -10.5, 0) +
+      [[-4, -3.9], [0, -3.9], [4, -3.9], [-4, 3.9], [4, 3.9]].map(([x, z]) => box("fa-hat", 1.8, 2, 1.8, x, -12.9, z)).join("") +
+      flat("fa-gem", 0, -10.5, 4.85),
+    "hat-santa": () => box("fa-hat", 9.6, 3.2, 8.8, 0, -11.7, 0) + box("fa-hat", 6.4, 3, 6, 1.2, -14.1, -.4) + box("fa-hat", 3.4, 2.6, 3.4, 3.4, -15.7, -.6) +
+      box("fa-fur", 10.8, 2, 9.8, 0, -9.7, 0) + box("fa-pom", 2.6, 2.6, 2.6, 5.6, -16.1, -.6),
+    "hat-antlers": () => mirror(s =>
+      box("fa-antler", 1, 5, 1, s * 3.4, -11.1, 0) + box("fa-antler", 2.8, 1, 1, s * 4.6, -12.1, 0) +
+      box("fa-antler", 1, 2.4, 1, s * 5.6, -13.5, 0) + box("fa-antler", 1, 2, 1, s * 3.4, -14.5, 0)) +
+      box("fa-nose", 1.4, 1.1, 1, 0, -4.1, 5),
+    "hat-laurel": () => box("fa-laurel fa-band", 10.4, .7, 9.4, 0, -8.3, 0) + mirror(s =>
+      [-2.8, 0, 2.8].map((z, i) => box("fa-laurel", 2.2, .7, 1.3, s * 5.6, -9 - i * .3, z, `;--rz:${s * -35}deg`)).join("")) +
+      [-1.6, 1.6].map(x => box("fa-laurel", 1.3, .7, 2, x, -9, 4.9, `;--rx:35deg`)).join(""),
   };
-  const EXTRAS = {
-    "extra-none": () => "",
-    "extra-glasses": () => flat("fa-glasses", 0, -5.6, 4.62),
+  const HEAD_EXTRAS = {
+    "extra-glasses": () => flat("fa-glasses", 0, -5.1, 4.62),
+    "extra-headphones": () => box("fa-phones", 11.2, 1, 1.8, 0, -9.5, 0) +
+      mirror(s => box("fa-phones", 1, 4.4, 1.8, s * 5.6, -7.3, 0) + box("fa-cup", 1.6, 3.2, 3.2, s * 5.6, -4.5, 0)),
+  };
+  const BODY_EXTRAS = {
     "extra-bowtie": () => flat("fa-bowtie", 0, .7, 2.62),
-    "extra-headphones": () => box("fa-phones", 11.2, 1, 1.8, 0, -10, 0) +
-      [-1, 1].map(s => box("fa-phones", 1, 4.4, 1.8, s * 5.6, -7.8, 0) + box("fa-cup", 1.6, 3.2, 3.2, s * 5.6, -5, 0)).join(""),
     "extra-scarf": () => box("fa-scarf", 7.6, 1.6, 5.6, 0, .3, 0) + box("fa-scarf", 1.8, 4.2, .8, 2, 2.8, 2.9),
     "extra-lights": () => flat("fa-lights", 0, 2.2, 2.62),
+    "extra-medal": () => flat("fa-medal", 0, 2.4, 2.62),
+    "extra-backpack": () => box("fa-pack", 5.4, 4.8, 2, 0, 2.6, -3.4) + box("fa-pack fa-pocket", 3.6, 2, .8, 0, 3.6, -4.6) +
+      mirror(s => box("fa-strap", .8, .5, 5.6, s * 2.2, -.4, -.4)),
+    "extra-cape": () => box("fa-cape", 7.4, 7.8, .4, 0, 3.6, -2.9, ";--rx:7deg") + box("fa-cape fa-collar", 7.8, .9, 5.6, 0, -.2, 0),
+  };
+  // Pets stand on the ground beside the avatar; pieces are placed relative to their spot (8.8, 0, 0.6).
+  const eyes = (y, z, gap, size = .55) => flat("fa-peyes", 0, y, z, "").replace('style="', `style="--g:${gap};--s:${size};`);
+  const PETS = {
+    "pet-bunny": () => box("fa-p1", 2.8, 2.6, 3.2, 0, 7.6, 0) + box("fa-p1", 2.6, 2.4, 2.4, 0, 5.4, 1) +
+      mirror(s => box("fa-p1 fa-ear", .7, 2.4, .5, s * .6, 3.1, 1)) + box("fa-p2", 1, 1, 1, 0, 7.4, -2) + eyes(5.3, 2.22, 1.3),
+    "pet-cat": () => box("fa-p1", 3, 2.4, 4, 0, 7.7, 0) + box("fa-p1", 2.8, 2.4, 2.4, 0, 5.6, 1.8) +
+      mirror(s => box("fa-p1", .8, .9, .5, s * .8, 4, 1.8)) + box("fa-p2", .6, 3, .6, 0, 5.8, -2.2) + eyes(5.5, 3.02, 1.3),
+    "pet-dog": () => box("fa-p1", 3.2, 2.6, 4.2, 0, 7.6, 0) + box("fa-p1", 3, 2.6, 2.8, 0, 5.4, 1.8) + box("fa-p1", 1.6, 1.2, 1.2, 0, 6, 3.6) +
+      box("fa-p3", .6, .5, .3, 0, 5.7, 4.25) + mirror(s => box("fa-p2", .6, 1.8, 1.2, s * 1.75, 5.3, 1.8)) + box("fa-p2", .6, .6, 1.8, 0, 6.5, -2.6) + eyes(4.9, 3.22, 1.3),
+    "pet-robot": () => box("fa-p1", 3, 3, 2.6, 0, 7.4, 0) + box("fa-p1", 2.6, 2.2, 2.4, 0, 4.8, 0) + box("fa-p2", .3, 1.2, .3, 0, 3.1, 0) +
+      box("fa-p3", .7, .7, .7, 0, 2.3, 0) + flat("fa-visor", 0, 4.8, 1.22) + flat("fa-dial", 0, 7.3, 1.32),
+    "pet-dragon": () => box("fa-p1", 3.2, 2.8, 4.4, 0, 7.5, 0) + box("fa-p1", 2.6, 2.2, 3, 0, 5.1, 2.4) + box("fa-p2", 1, 1, 3, 0, 7.9, -3.4) +
+      mirror(s => box("fa-p3", .5, 1, .5, s * .7, 3.6, 2) + box("fa-p2", 3, .3, 2.4, s * 2.6, 5.9, -.4, `;--rz:${s * 25}deg`)) + eyes(4.9, 3.92, 1.2),
+    "pet-penguin": () => box("fa-p1", 3, 4.6, 2.8, 0, 6.7, 0) + flat("fa-belly", 0, 7.2, 1.42) + box("fa-p3", .9, .6, 1, 0, 5.4, 1.8) +
+      mirror(s => box("fa-p3", 1, .4, 1.4, s * .7, 9.05, .6)) + box("fa-p2", 3.2, .7, 3, 0, 6, 0) + eyes(4.8, 1.42, 1.1),
+    "pet-owl": () => box("fa-p1", 3, 3.4, 2.8, 0, 7.4, 0) + box("fa-p1", 3.2, 2.4, 2.8, 0, 4.6, 0) + box("fa-p3", .7, .7, .7, 0, 5.1, 1.5) +
+      mirror(s => box("fa-p1", .6, .8, .5, s * 1.1, 3.1, 0)) + flat("fa-owleyes", 0, 4.4, 1.42) + flat("fa-belly", 0, 7.6, 1.42),
   };
 
   function lookOf(look) {
@@ -145,8 +240,8 @@
     return {...state.equipped, ...(look || {})};
   }
 
-  // Draw the avatar into host. look: {colour, hat, extra} item ids (missing parts: what the student wears).
-  // options.motion: "spin" (turns slowly, drag to turn), "sway" (rocks gently) or "none".
+  // Draw the avatar into host. look: item ids by slot (missing slots: what the student wears).
+  // options.motion: "spin" (turns slowly, drag to turn), "sway" (rocks gently) or "none" (still).
   function avatar(host, look, options = {}) {
     ensureStyles();
     const worn = lookOf(look);
@@ -156,17 +251,21 @@
     if (motion === "spin" && host.querySelector(".fa-rig")) host.style.setProperty("--fa-delay", spinDelay(angle(host)));
     host.classList.add("fa");
     host.dataset.motion = motion;
-    host.dataset.hat = worn.hat;
-    host.dataset.extra = worn.extra;
+    for (const kind of ["face", "outfit", "hat", "extra", "pet", "frame"]) host.dataset[kind] = worn[kind];
     host.style.setProperty("--fa-c", colour.c);
     host.setAttribute("role", "img");
     host.setAttribute("aria-label", options.label || describe(worn));
+    const head = box("fa-head", 10, 9, 9, 0, -4.5, 0) +
+      flat("fa-face", 0, -4.1, 4.53, '<i class="fa-eye"></i><i class="fa-eye fa-eye-r"></i><i class="fa-mouth"></i>') +
+      (HATS[worn.hat] || HATS["hat-none"])() + (HEAD_EXTRAS[worn.extra] || (() => ""))();
+    const pet = PETS[worn.pet] ? group("fa-pet", 8.8, 0, .6, PETS[worn.pet]()) : "";
     host.innerHTML = '<span class="fa-stage"><b class="fa-shadow"></b><span class="fa-rig">' +
-      box("fa-leg", 2.6, 3, 3, -1.8, 7, 0) + box("fa-leg", 2.6, 3, 3, 1.8, 7, 0) +
-      box("fa-body", 7, 6, 5, 0, 2.5, 0) +
-      box("fa-arm", 2, 5.4, 2.6, -4.6, 2.4, 0) + box("fa-arm", 2, 5.4, 2.6, 4.6, 2.4, 0) +
-      box("fa-head", 10, 9, 9, 0, -5, 0) +
-      (HATS[worn.hat] || HATS["hat-none"])() + (EXTRAS[worn.extra] || EXTRAS["extra-none"])() +
+      mirror(s => box("fa-leg", 2.4, 2.6, 2.8, s * 1.8, 6.7, 0) + box("fa-shoe", 2.8, 1.2, 3.6, s * 1.8, 8.4, .35)) +
+      box("fa-body", 7, 6, 5, 0, 2.5, 0) + flat("fa-of", 0, 2.5, 2.53) +
+      mirror(s => group(s < 0 ? "fa-arm-l" : "fa-arm-r", s * 4.6, .1, 0,
+        box("fa-arm", 2, 4.4, 2.6, 0, 2.1, 0) + box("fa-hand", 1.8, 1.4, 2.2, 0, 4.9, 0))) +
+      (BODY_EXTRAS[worn.extra] || (() => ""))() +
+      group("fa-hg", 0, -.5, 0, head) + pet +
       "</span></span>";
     if (motion === "spin" && !host.dataset.drag) dragToTurn(host);
     if (motion !== "none" && "IntersectionObserver" in window && !host.dataset.watch) {
@@ -177,12 +276,23 @@
     return host;
   }
 
+  // A little jump and a wave: when something is bought, worn or unlocked
+  function cheer(host) {
+    if (!host) return;
+    host.classList.remove("fa-cheer");
+    void host.offsetWidth;
+    host.classList.add("fa-cheer");
+    clearTimeout(host.cheerTimer);
+    host.cheerTimer = setTimeout(() => host.classList.remove("fa-cheer"), 1400);
+  }
+
   const lower = name => name.toLowerCase().replace(/christmas|santa/g, word => word[0].toUpperCase() + word.slice(1));
   function describe(worn) {
     const parts = [byId.get(worn.colour).name + " avatar"];
-    if (worn.hat !== "hat-none") parts.push("wearing a " + lower(byId.get(worn.hat).name));
-    if (worn.extra !== "extra-none") parts.push((worn.hat !== "hat-none" ? "and " : "with ") + lower(byId.get(worn.extra).name));
-    return parts.join(" ");
+    for (const kind of ["outfit", "hat", "extra"]) if (worn[kind] !== START[kind]) parts.push(lower(byId.get(worn[kind]).name));
+    let text = parts[0] + (parts.length > 1 ? " wearing " + parts.slice(1).join(", ") : "");
+    if (worn.pet !== START.pet) text += ", with a " + lower(byId.get(worn.pet).name);
+    return text;
   }
 
   // How far the avatar has turned, in degrees (the rig only ever turns about the vertical axis)
@@ -222,7 +332,7 @@
     if (document.querySelector("link[data-fresh-avatar-css]")) return;
     const link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = new URL("fresh-avatar.css?v=1", home).href;
+    link.href = new URL("fresh-avatar.css?v=2", home).href;
     link.dataset.freshAvatarCss = "";
     document.head.append(link);
   }
@@ -233,7 +343,10 @@
   }
   window.addEventListener(EVENT, mountAll);
 
-  window.FreshShop = {key: KEY, changeEvent: EVENT, items: ITEMS, kinds: KINDS, item: id => byId.get(id), read, buy, equip, avatar, mountAll};
+  window.FreshShop = {
+    key: KEY, changeEvent: EVENT, items: ITEMS, slots: SLOTS, kinds: KINDS, rarities: RARITIES, start: START,
+    item: id => byId.get(id), read, buy, equip, avatar, cheer, mountAll,
+  };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountAll, {once: true});
   else mountAll();
 })();

@@ -17,6 +17,36 @@ html[data-fresh-theme="sunset"] {
   --ft-paper: #f8efe9; --ft-paper-2: #f0e2d9; --ft-card: #fffbf8; --ft-ink: #2b1820; --ft-muted: #6a4b52;
   --ft-rule: #e8d3c8; --ft-rule-2: #f4e8e0; --ft-on-dark: #fdf1e8; --ft-on-dark-2: #e3c3b4; --ft-hero: #c4553f;
 }
+html[data-fresh-theme="lavender"] {
+  --ft-night: #171229; --ft-forest: #221a3b; --ft-brand: #2e2448; --ft-brand-2: #3e3061; --ft-moss: #7a68b0;
+  --ft-lime: #e6dcfb; --ft-peach: #f3b6d0; --ft-cream: #f6f2fd; --ft-sage: #b3a6d6; --ft-deep: #201934;
+  --ft-paper: #f3f0fa; --ft-paper-2: #e9e3f5; --ft-card: #fdfcff; --ft-ink: #231d36; --ft-muted: #5a5170;
+  --ft-rule: #dcd4ee; --ft-rule-2: #ece7f6; --ft-on-dark: #f6f2fd; --ft-on-dark-2: #cfc4ea; --ft-hero: #7b5fd0;
+}
+html[data-fresh-theme="sakura"] {
+  --ft-night: #24101a; --ft-forest: #351725; --ft-brand: #43202e; --ft-brand-2: #5a2a3d; --ft-moss: #b85a7d;
+  --ft-lime: #ffe1ea; --ft-peach: #f08fb0; --ft-cream: #fff3f6; --ft-sage: #d9a3b5; --ft-deep: #2e1420;
+  --ft-paper: #fdf2f5; --ft-paper-2: #f8e4ea; --ft-card: #fffbfc; --ft-ink: #2e1822; --ft-muted: #6e4d5a;
+  --ft-rule: #f0d3dc; --ft-rule-2: #f8e8ed; --ft-on-dark: #fff3f6; --ft-on-dark-2: #f0c5d3; --ft-hero: #e0709a;
+}
+html[data-fresh-theme="aurora"] {
+  --ft-night: #061a20; --ft-forest: #0a2730; --ft-brand: #0d2b33; --ft-brand-2: #123d48; --ft-moss: #2f9c8a;
+  --ft-lime: #c8f3e4; --ft-peach: #8f7cf0; --ft-cream: #eefbf7; --ft-sage: #8ccbbd; --ft-deep: #0a2229;
+  --ft-paper: #eef7f5; --ft-paper-2: #e0efec; --ft-card: #fbfefd; --ft-ink: #10282c; --ft-muted: #44615f;
+  --ft-rule: #cfe3df; --ft-rule-2: #e4f0ee; --ft-on-dark: #effbf7; --ft-on-dark-2: #b6dcd3; --ft-hero: #24b39a;
+}
+html[data-fresh-theme="candy"] {
+  --ft-night: #2a070c; --ft-forest: #4a0e17; --ft-brand: #7a1420; --ft-brand-2: #951a28; --ft-moss: #d23a48;
+  --ft-lime: #fff1f1; --ft-peach: #ffb3b3; --ft-cream: #fff7f7; --ft-sage: #e8a3a8; --ft-deep: #3f0b13;
+  --ft-paper: #fff6f6; --ft-paper-2: #fbe8e8; --ft-card: #fffdfd; --ft-ink: #2e1216; --ft-muted: #6e464b;
+  --ft-rule: #f3d5d7; --ft-rule-2: #f9e9ea; --ft-on-dark: #fff5f5; --ft-on-dark-2: #f3c4c7; --ft-hero: #e34b4b;
+}
+html[data-fresh-theme="gold"] {
+  --ft-night: #1c1405; --ft-forest: #2b1f08; --ft-brand: #3a2a0a; --ft-brand-2: #54400f; --ft-moss: #b38419;
+  --ft-lime: #fbe7b0; --ft-peach: #e0a21a; --ft-cream: #fdf6e3; --ft-sage: #d4b773; --ft-deep: #271c07;
+  --ft-paper: #fbf6ea; --ft-paper-2: #f3ead2; --ft-card: #fffdf6; --ft-ink: #2a2108; --ft-muted: #66582f;
+  --ft-rule: #eadfbf; --ft-rule-2: #f4ecd6; --ft-on-dark: #fff8e6; --ft-on-dark-2: #ead7a3; --ft-hero: #e0a21a;
+}
 html[data-fresh-theme="xmas"] {
   --ft-night: #2a0a0d; --ft-forest: #3d1014; --ft-brand: #5e1418; --ft-brand-2: #7a1c21; --ft-moss: #3f7a4a;
   --ft-lime: #f3e2b0; --ft-peach: #e0b04a; --ft-cream: #fbf3e1; --ft-sage: #8fb59a; --ft-deep: #3a0f13;
@@ -31,7 +61,7 @@ html[data-fresh-theme="frost"] {
 }
 
 /* ---------- 2. Fresh's own pages: their colour tokens take the theme's ---------- */
-html[data-fresh-theme] :is(body.fresh-home, body.earn-guide, body.shop-page, body.about, body.privacy-body) {
+html[data-fresh-theme] :is(body.fresh-home, body.earn-guide, body.shop-page, body.me-page, body.about, body.privacy-body) {
   --night: var(--ft-night); --forest: var(--ft-forest); --brand: var(--ft-brand); --moss: var(--ft-moss);
   --lime: var(--ft-lime); --peach: var(--ft-peach); --cream: var(--ft-cream); --sage: var(--ft-sage);
   --deep: var(--ft-deep); --paper: var(--ft-paper); --paper-2: var(--ft-paper-2); --card: var(--ft-card);
@@ -42,7 +72,7 @@ html[data-fresh-theme] :is(body.fresh-home, body.earn-guide, body.shop-page, bod
 }
 html[data-fresh-theme]:has(body.fresh-home) { background: var(--ft-night); }
 html[data-fresh-theme] .fresh-home .site-header:not(.is-top) { background-color: var(--ft-night); }
-html[data-fresh-theme] :is(.earn-guide, .shop-page, .about, .privacy-body) .site-header { background-color: color-mix(in srgb, var(--ft-night) 93%, transparent); }
+html[data-fresh-theme] :is(.earn-guide, .shop-page, .me-page, .about, .privacy-body) .site-header { background-color: color-mix(in srgb, var(--ft-night) 93%, transparent); }
 /* the homepage sky keeps its shape and takes the theme's colour */
 html[data-fresh-theme] .fresh-home .hero::after {
   content: "";
@@ -64,7 +94,7 @@ html[data-fresh-theme] :is(.earn-intro, .ab-hero, .privacy-intro) {
     radial-gradient(40rem 26rem at 0% 100%, color-mix(in srgb, var(--ft-peach) 9%, transparent), transparent 70%),
     linear-gradient(170deg, var(--ft-brand-2) 0%, var(--ft-deep) 55%, var(--ft-night) 100%);
 }
-html[data-fresh-theme] .shop-stage { background: radial-gradient(120% 80% at 50% 30%, var(--ft-brand-2), var(--ft-deep)); }
+html[data-fresh-theme] :is(.shop-stage, .me-hero) { background: radial-gradient(120% 80% at 50% 30%, var(--ft-brand-2), var(--ft-deep)); }
 
 /* ---------- 3. Every page: the GIS Points button and panel, and the subject header bar ---------- */
 html[data-fresh-theme] .gisp-button:not(.home-points) { background: var(--ft-cream); border-color: var(--ft-sage); color: var(--ft-ink); }
@@ -78,14 +108,13 @@ html[data-fresh-theme] .gisp-balance > div { background: var(--ft-paper); border
 html[data-fresh-theme] .gisp-balance strong, html[data-fresh-theme] .gisp-dialog li b,
 html[data-fresh-theme] .gisp-dialog footer a, html[data-fresh-theme] .gisp-subject-table a { color: var(--ft-brand-2); }
 html[data-fresh-theme] .gisp-views button[aria-pressed="true"] { background: var(--ft-paper-2); border-color: var(--ft-sage); color: var(--ft-ink); }
-html[data-fresh-theme] .gisp-shop { background: linear-gradient(100deg, var(--ft-deep), var(--ft-brand-2)); border-color: var(--ft-sage); color: var(--ft-on-dark); }
+html[data-fresh-theme] .gisp-shop:not(.gisp-trophies) { background: linear-gradient(100deg, var(--ft-deep), var(--ft-brand-2)); border-color: var(--ft-sage); color: var(--ft-on-dark); }
 html[data-fresh-theme] .gisp-dialog .gisp-shop small { color: var(--ft-on-dark-2); }
-html[data-fresh-theme] .gisp-shop-go { color: var(--ft-lime); }
 html[data-fresh-theme] .fresh-subject-bar { background: var(--ft-paper); border-bottom-color: var(--ft-rule); color: var(--ft-brand); }
 html[data-fresh-theme] ::selection { background: var(--ft-lime); color: var(--ft-ink); }
 
 /* ---------- 4. Winter themes: a little snow drifting down (one layer, moved by the graphics card) ---------- */
-html:is([data-fresh-theme="xmas"], [data-fresh-theme="frost"])::after {
+html:is([data-fresh-theme="xmas"], [data-fresh-theme="frost"], [data-fresh-theme="candy"])::after {
   content: "";
   position: fixed;
   left: 0;
@@ -107,7 +136,7 @@ html:is([data-fresh-theme="xmas"], [data-fresh-theme="frost"])::after {
 html[data-fresh-theme="frost"]::after { opacity: .65; }
 @keyframes ft-snow { from { transform: translateY(0); } to { transform: translateY(260px); } }
 @media (prefers-reduced-motion: reduce) {
-  html:is([data-fresh-theme="xmas"], [data-fresh-theme="frost"])::after { animation: none; }
+  html:is([data-fresh-theme="xmas"], [data-fresh-theme="frost"], [data-fresh-theme="candy"])::after { animation: none; }
 }
 @media print {
   html[data-fresh-theme]::after { display: none; }

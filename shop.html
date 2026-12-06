@@ -3,17 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Spend your GIS Points in the Fresh Shop: dress your 3D avatar and change the colours of the whole site. Christmas items are in.">
+  <meta name="description" content="Spend your GIS Points in the Fresh Shop: dress your 3D avatar, adopt a pet and change the colours of the whole site. The Christmas collection is in.">
   <meta name="theme-color" content="#132c27">
   <title>Shop | Fresh</title>
   <link rel="icon" href="fresh.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="gis-points.css?v=7">
+  <link rel="stylesheet" href="gis-points.css?v=8">
   <link rel="stylesheet" href="points.css?v=4">
-  <link rel="stylesheet" href="fresh-avatar.css?v=1" data-fresh-avatar-css>
-  <link rel="stylesheet" href="shop.css?v=1">
-  <script src="gis-points.js?v=11"></script>
-  <script defer src="fresh-shop.js?v=1"></script>
-  <script defer src="shop.js?v=1"></script>
+  <link rel="stylesheet" href="fresh-avatar.css?v=2" data-fresh-avatar-css>
+  <link rel="stylesheet" href="shop.css?v=2">
+  <script src="gis-points.js?v=12"></script>
+  <script defer src="fresh-shop.js?v=2"></script>
+  <script defer src="fresh-badges.js?v=1"></script>
+  <script defer src="shop.js?v=2"></script>
 </head>
 <body class="shop-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -30,7 +31,10 @@
     </div>
   </header>
   <main id="main" class="wrap shop">
-    <a class="shop-back" href="./"><span aria-hidden="true">←</span> Back to Fresh</a>
+    <nav class="shop-crumbs" aria-label="Shop links">
+      <a class="shop-back" href="./"><span aria-hidden="true">←</span> Back to Fresh</a>
+      <a class="shop-trophy-link" href="me.html">Your trophies <span aria-hidden="true">→</span></a>
+    </nav>
     <div class="shop-layout">
       <section class="shop-stage" aria-labelledby="shop-title">
         <div class="shop-head">
@@ -44,11 +48,18 @@
           <p class="shop-hint">Drag to turn</p>
         </div>
         <p class="shop-trying" data-shop-trying aria-live="polite"></p>
-        <p class="shop-note">Spend GIS Points on your avatar and on themes that colour the whole of Fresh. Everything is saved in this browser only. <a href="points.html#ways-to-earn">How to earn points</a></p>
+        <div class="shop-collection">
+          <span>Collection</span><b data-shop-count>0 / 0</b>
+          <span class="shop-meter" aria-hidden="true"><i data-shop-meter></i></span>
+        </div>
+        <p class="shop-note">Tap an item to try it on. Everything is saved in this browser only. <a href="points.html#ways-to-earn">How to earn points</a></p>
       </section>
       <section class="shop-items" aria-label="Items">
+        <button class="shop-feature" type="button" data-shop-feature hidden>
+          <span class="shop-feature-text"><small>Featured · Christmas collection</small><b>Santa hats, a penguin pal, elf tunics and winter themes</b><span data-shop-feature-count></span></span>
+          <span class="shop-feature-go" aria-hidden="true">Browse →</span>
+        </button>
         <div class="shop-tabs" role="group" aria-label="Collections" data-shop-tabs></div>
-        <p class="shop-xmas" data-shop-xmas hidden>Christmas is here: a Santa hat, antlers, a scarf, fairy lights, two winter themes and more.</p>
         <ul class="shop-grid" data-shop-grid></ul>
         <p class="shop-status" role="status" data-shop-status></p>
       </section>
@@ -63,9 +74,9 @@
       <nav class="footer-nav" aria-label="Footer">
         <a href="./">Homepage</a>
         <a href="./#subjects">All subjects</a>
-        <a href="contacts.html">About us &amp; contacts</a>
         <a href="points.html">GIS Points</a>
         <a href="shop.html" aria-current="page">Shop</a>
+        <a href="me.html">Trophies</a>
         <a href="privacy.html#progress">Privacy notice</a>
       </nav>
     </div>

@@ -67,17 +67,23 @@ test('the catalogue: unique items, whole-number prices, a free default of every 
     assert.ok(Number.isSafeInteger(item.cost) && item.cost >= 0, item.id + ' has a whole-number price');
     assert.ok(item.id.startsWith(item.kind + '-'), item.id + ' is named after its kind');
   }
-  for (const kind of shop.kinds) assert.equal(shop.items.filter(i => i.kind === kind && i.cost === 0).length, 1, 'one free ' + kind);
-  assert.ok(shop.items.some(i => i.kind === 'theme' && i.xmas), 'at least one Christmas theme');
-  for (const kind of ['colour', 'hat', 'extra']) assert.ok(shop.items.some(i => i.kind === kind && i.xmas), 'Christmas ' + kind);
-  assert.ok(shop.items.filter(i => i.kind === 'hat').length >= 4 && shop.items.filter(i => i.kind === 'extra').length >= 4, 'a few hats and extras');
+  assert.deepEqual([...shop.kinds], ['colour', 'face', 'outfit', 'hat', 'extra', 'pet', 'frame', 'theme']);
+  for (const kind of shop.kinds) {
+    assert.equal(shop.items.filter(i => i.kind === kind && i.cost === 0 && !i.unlock).length, 1, 'one free ' + kind);
+    assert.ok(shop.items.filter(i => i.kind === kind && i.cost > 0).length >= 5, 'plenty of ' + kind + ' to buy');
+  }
+  for (const item of shop.items) assert.ok(item.r in shop.rarities, item.id + ' has a rarity');
+  for (const r of ['common', 'rare', 'epic', 'legendary']) assert.ok(shop.items.some(i => i.r === r && i.cost > 0), 'some ' + r + ' items for sale');
+  for (const kind of shop.kinds) if (kind !== 'theme') assert.ok(shop.items.some(i => i.kind === kind && i.xmas), 'Christmas ' + kind);
+  assert.ok(shop.items.filter(i => i.kind === 'theme' && i.xmas).length >= 2, 'Christmas themes');
+  assert.ok(shop.items.length >= 70, 'a big shop');
 });
 
 test('a new student owns and wears only the free defaults', () => {
   const { shop } = page();
   const state = shop.read();
-  assert.deepEqual([...state.owned].sort(), ['colour-mint', 'extra-none', 'hat-none', 'theme-fresh']);
-  assert.deepEqual({ ...state.equipped }, { colour: 'colour-mint', hat: 'hat-none', extra: 'extra-none', theme: 'theme-fresh' });
+  assert.deepEqual([...state.owned].sort(), ['colour-mint', 'extra-none', 'face-smile', 'frame-none', 'hat-none', 'outfit-none', 'pet-none', 'theme-fresh']);
+  assert.deepEqual({ ...state.equipped }, { colour: 'colour-mint', face: 'face-smile', outfit: 'outfit-none', hat: 'hat-none', extra: 'extra-none', pet: 'pet-none', frame: 'frame-none', theme: 'theme-fresh' });
 });
 
 /* ---------- buying and wearing ---------- */
@@ -163,8 +169,8 @@ test('fresh-themes.css: every rule waits for a worn theme, every theme is comple
   const css = read('fresh-themes.css').replace(/\/\*[\s\S]*?\*\//g, '');
   const { shop } = page();
   const listed = JSON.parse(/const themes = (\[[^\]]+\])/.exec(read('gis-points.js'))[1]);
-  const sold = shop.items.filter(i => i.kind === 'theme' && i.cost).map(i => i.id.replace('theme-', ''));
-  assert.deepEqual([...sold].sort(), [...listed].sort(), 'gis-points.js knows every theme the Shop sells');
+  const sold = shop.items.filter(i => i.kind === 'theme' && (i.cost || i.unlock)).map(i => i.id.replace('theme-', ''));
+  assert.deepEqual([...sold].sort(), [...listed].sort(), 'gis-points.js knows every theme the Shop sells or a badge gives');
   const vars = [...new Set(css.match(/--ft-[a-z0-9-]+(?=:)/g))];
   for (const t of listed) {
     const block = new RegExp(`html\\[data-fresh-theme="${t}"\\] \\{([^}]+)\\}`).exec(css);
@@ -178,25 +184,27 @@ test('fresh-themes.css: every rule waits for a worn theme, every theme is comple
 });
 
 /* ---------- the avatar ---------- */
-test('the avatar is light CSS 3D: no libraries, and even the busiest outfit stays small', () => {
+test('the avatar is light CSS 3D: no libraries, and even the busiest look stays small', () => {
   const src = read('fresh-shop.js');
   assert.doesNotMatch(src, /three|webgl|getContext|import\s|https?:\/\//i, 'no library, canvas or network');
   const { shop } = page();
+  const of = kind => shop.items.filter(i => i.kind === kind);
   let most = 0;
-  for (const hat of shop.items.filter(i => i.kind === 'hat')) for (const extra of shop.items.filter(i => i.kind === 'extra')) {
+  for (const hat of of('hat')) for (const extra of of('extra')) for (const pet of of('pet')) {
     const host = element();
-    shop.avatar(host, { hat: hat.id, extra: extra.id });
+    shop.avatar(host, { hat: hat.id, extra: extra.id, pet: pet.id, outfit: 'outfit-elf', face: 'face-cool', frame: 'frame-snow' });
     const faces = (host.innerHTML.match(/<i /g) || []).length;
     most = Math.max(most, faces);
     assert.ok(faces >= 36, 'the body is drawn');
     assert.equal(host.dataset.hat, hat.id);
+    assert.equal(host.dataset.pet, pet.id);
     assert.equal(host.getAttribute('role'), 'img');
     assert.match(host.getAttribute('aria-label'), /avatar/);
   }
-  assert.ok(most <= 120, 'at most 120 faces, found ' + most);
+  assert.ok(most <= 220, 'at most 220 faces, found ' + most);
   const css = read('fresh-avatar.css');
   assert.match(css, /prefers-reduced-motion: reduce[\s\S]*animation: none/, 'still when motion is reduced');
-  assert.match(css, /\.fa-off \.fa-rig \{ animation-play-state: paused; \}/, 'paused off screen');
+  assert.match(css, /\.fa\.fa-off \* \{ animation-play-state: paused !important; \}/, 'paused off screen');
   for (const item of shop.items.filter(i => i.kind === 'colour')) assert.match(item.c, /^#[0-9a-f]{6}$/, item.id);
 });
 
@@ -217,7 +225,7 @@ test('shop.html: a back-to-Fresh button, the shared points script and only local
   const html = read('shop.html');
   assert.match(html, /<a class="shop-back" href="\.\/">/, 'back to the Fresh homepage');
   assert.match(html, /<a class="brand" href="\.\/" aria-label="Fresh homepage">/);
-  for (const need of ['gis-points.js', 'fresh-shop.js', 'shop.js', 'gis-points.css', 'points.css', 'fresh-avatar.css', 'shop.css']) assert.match(html, new RegExp(`(src|href)="${need.replace('.', '\\.')}\\?v=\\d+"`), need);
+  for (const need of ['gis-points.js', 'fresh-shop.js', 'fresh-badges.js', 'shop.js', 'gis-points.css', 'points.css', 'fresh-avatar.css', 'shop.css']) assert.match(html, new RegExp(`(src|href)="${need.replace('.', '\\.')}\\?v=\\d+"`), need);
   const local = [...html.matchAll(/(?:src|href)="([^"#?]+)/g)].map(m => m[1]).filter(u => !/^(https?:|mailto:|\.\/$)/.test(u));
   for (const u of local) assert.ok(existsSync(path.join(root, u.replace(/\/$/, '/index.html'))), 'exists: ' + u);
   assert.doesNotMatch(html + read('shop.js') + read('shop.css') + read('fresh-avatar.css') + read('fresh-themes.css'), /https?:\/\/(?!www\.w3\.org)/, 'no external requests');
