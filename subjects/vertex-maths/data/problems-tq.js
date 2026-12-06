@@ -189,6 +189,7 @@ export const PROBLEMS_MORE_PRACTICE = [
     contest: 'kangaroo', track: 'Math Kangaroo', topic: 'geometry', topicId: 'ge-centres', level: 'Warm-up', format: 'choice',
     title: 'A corner of the medians',
     prompt: 'Triangle ABC has area 60. Its medians AD, BE and CF meet at G, where D, E and F are the midpoints of BC, CA and AB. What is the area of the quadrilateral AFGE?',
+    figure: {view: [-1.4, 13.4, -1.4, 11.4], equal: true, items: [{poly: [[3, 10], [1.5, 5], [5, 3.333], [7.5, 5]], color: 'blue', fill: true}, {poly: [[3, 10], [0, 0], [12, 0]], color: 'white'}, {seg: [[3, 10], [6, 0]], color: 'muted'}, {seg: [[0, 0], [7.5, 5]], color: 'muted'}, {seg: [[12, 0], [1.5, 5]], color: 'muted'}, {point: [3, 10], label: '$A$', anchor: 'n'}, {point: [0, 0], label: '$B$', anchor: 'sw'}, {point: [12, 0], label: '$C$', anchor: 'se'}, {point: [6, 0], label: '$D$', anchor: 's'}, {point: [7.5, 5], label: '$E$', anchor: 'ne'}, {point: [1.5, 5], label: '$F$', anchor: 'nw'}, {point: [5, 3.333], label: '$G$', anchor: 'se', color: 'yellow'}]},
     choices: ['10', '15', '20', '24', '30'],
     answer: 2,
     hints: ['The three medians cut the triangle into six small triangles of equal area.'],
@@ -204,6 +205,7 @@ export const PROBLEMS_MORE_PRACTICE = [
     contest: 'aime', track: 'AIME', topic: 'geometry', topicId: 'ge-centres', level: 'Intermediate', format: 'integer',
     title: 'Two cevians cross',
     prompt: 'In triangle ABC, the point D lies on BC with BD : DC = 2 : 3, and the point E lies on CA with CE : EA = 1 : 2. The segments AD and BE meet at P. The area of triangle ABC is 150. Find the area of the quadrilateral PDCE.',
+    figure: {view: [-1.8, 21.8, -2.2, 17], equal: true, items: [{poly: [[7.667, 2.5], [8, 0], [20, 0], [15.333, 5]], color: 'blue', fill: true}, {poly: [[6, 15], [0, 0], [20, 0]], color: 'white'}, {seg: [[6, 15], [8, 0]], color: 'white'}, {seg: [[0, 0], [15.333, 5]], color: 'white'}, {point: [6, 15], label: '$A$', anchor: 'n'}, {point: [0, 0], label: '$B$', anchor: 'sw'}, {point: [20, 0], label: '$C$', anchor: 'se'}, {point: [8, 0], label: '$D$', anchor: 's'}, {point: [15.333, 5], label: '$E$', anchor: 'ne'}, {point: [7.667, 2.5], label: '$P$', anchor: 'nw', color: 'yellow'}]},
     answer: 40,
     hints: ['Use mass points: choose masses at B and C that balance at D, and masses at C and A that balance at E, with the same mass at C.', 'Once you know AP : PD and BP : PE, split the triangle into pieces whose areas you can find from these ratios.'],
     solution: [
@@ -218,6 +220,7 @@ export const PROBLEMS_MORE_PRACTICE = [
     contest: 'aime', track: 'AIME', topic: 'geometry', topicId: 'ge-centres', level: 'Challenge', format: 'integer',
     title: 'Through the incentre',
     prompt: 'Triangle ABC has AB = 12, AC = 15 and BC = 18. Its incentre is I, and the line AI meets the circumcircle of ABC again at M. Find AI · IM.',
+    figure: {view: [-1.8, 19.8, -9.537, 11.105], equal: true, items: [{circle: [[9, 1.134], 9.071], color: 'muted'}, {poly: [[6.75, 9.922], [0, 0], [18, 0]], color: 'white'}, {seg: [[6.75, 9.922], [9, -7.937]], color: 'blue'}, {seg: [[0, 0], [6.75, 9.922]], color: 'white', label: '$12$', anchor: 'nw'}, {seg: [[6.75, 9.922], [18, 0]], color: 'white', label: '$15$', anchor: 'ne'}, {label: [12.5, 0], text: '$18$', anchor: 'n'}, {point: [6.75, 9.922], label: '$A$', anchor: 'n'}, {point: [0, 0], label: '$B$', anchor: 'w'}, {point: [18, 0], label: '$C$', anchor: 'e'}, {point: [7.5, 3.969], label: '$I$', anchor: 'e', color: 'yellow'}, {point: [9, -7.937], label: '$M$', anchor: 's', color: 'blue'}]},
     answer: 72,
     hints: ['M is the midpoint of the arc BC not containing A. Show that MB = MC = MI.', 'Ptolemy’s theorem in the cyclic quadrilateral ABMC gives AM, and the cosine rule gives cos A, which leads to MB.'],
     solution: [
@@ -233,6 +236,7 @@ export const PROBLEMS_MORE_PRACTICE = [
     contest: 'ukmt', track: 'UKMT Intermediate', topic: 'geometry', topicId: 'ge-trig', level: 'Warm-up', format: 'choice',
     title: 'A slanted parallelogram',
     prompt: 'A parallelogram has sides of lengths 6 and 10, and one of its angles is 30°. What is its area?',
+    figure: {view: [-1, 16.2, -1.4, 4.4], equal: true, items: [{poly: [[0, 0], [10, 0], [15.196, 3], [5.196, 3]], color: 'blue', fill: true}, {label: [5, 0], text: '$10$', anchor: 's'}, {seg: [[0, 0], [5.196, 3]], color: 'blue', label: '$6$', anchor: 'nw'}, {angle: [[10, 0], [0, 0], [5.196, 3]], color: 'yellow'}, {label: [2.511, 0.673], text: '$30^\\circ$', anchor: 'c', color: 'yellow'}]},
     choices: ['15', '15√3', '30', '30√3', '60'],
     answer: 2,
     hints: ['A diagonal cuts the parallelogram into two equal triangles.', 'A triangle with sides a and b and angle C between them has area ½ab sin C.'],
@@ -263,6 +267,7 @@ export const PROBLEMS_MORE_PRACTICE = [
     contest: 'aime', track: 'AIME', topic: 'geometry', topicId: 'ge-trig', level: 'Challenge', format: 'integer',
     title: 'Bisecting 120 degrees',
     prompt: 'In triangle ABC, ∠ABC = 120°, AC = 19 and the area of the triangle is 20√3. The bisector of angle ABC meets AC at D. The length BD can be written as m/n, where m and n are coprime positive integers. Find m + n.',
+    figure: {view: [-3.6, 17.2, -1.6, 5.6], equal: true, items: [{poly: [[-2.5, 4.33], [0, 0], [16, 0]], color: 'blue', fill: true}, {seg: [[0, 0], [1.905, 3.299]], color: 'orange'}, {angle: [[16, 0], [0, 0], [-2.5, 4.33]], label: '$120^\\circ$', color: 'yellow'}, {seg: [[-2.5, 4.33], [16, 0]], color: 'blue', label: '$19$', anchor: 'ne', labelAt: 0.62}, {point: [-2.5, 4.33], label: '$A$', anchor: 'nw'}, {point: [0, 0], label: '$B$', anchor: 'sw'}, {point: [16, 0], label: '$C$', anchor: 'se'}, {point: [1.905, 3.299], label: '$D$', anchor: 'ne', color: 'orange'}]},
     answer: 101,
     hints: ['Let BC = a and AB = c. The area gives ac, and the cosine rule gives a<sup>2</sup> + c<sup>2</sup> + ac.', 'Split triangle ABC into triangles ABD and DBC, each with a 60° angle at B, and compare areas.'],
     solution: [
