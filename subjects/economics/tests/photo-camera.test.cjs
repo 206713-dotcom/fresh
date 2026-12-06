@@ -83,7 +83,7 @@ async function verifyPhoto(browser, origin, png, camera = false) {
     await page.getByRole('button', { name: 'Take photo' }).click();
     await page.waitForFunction(() => document.querySelector('video').srcObject?.active);
     await page.getByRole('button', { name: 'Capture page' }).click();
-    assert.equal(await page.locator('video').evaluate(video => video.srcObject), null);
+    await page.waitForFunction(() => document.querySelector('video').srcObject === null);
   } else {
     await page.locator('[data-upload-files]').setInputFiles(png);
   }
@@ -122,6 +122,32 @@ async function verifyModelUI(browser, origin) {
   console.log('Passed Economics Practice → mark → model answer without a local AI download');
 }
 
+async function verifyLocalAI(browser, origin) {
+  const page = await browser.newPage();
+  page.on('console', message => {
+    if (message.text().startsWith('ECBIZ TEST')) console.log(message.text());
+  });
+  await page.goto(origin + '/fixture');
+  const result = await page.evaluate(async base => {
+    const status = text => console.log('ECBIZ TEST ' + text);
+    const marker = await import(base + 'economics-written-marker.mjs?v=worked-answers-2');
+    await marker.prepare({backend:'wasm', label:'Chromium browser test', report:status});
+    try {
+      const flags = await marker.checkPhotoTranscript([[{text:'Sales increased by 1O%.',score:.65}]],
+        status, new AbortController().signal);
+      const response = await marker.generateModelAnswer({
+        id: '0455-C01-P2-M02-0002', marks:2, prompt:'Define unlimited wants. [2]',
+        scheme:'Maximum 2 marks. Credit the specific components below.\n• People desire many goods and services (1); Satisfying some wants leads to further wants (1).'
+      }, status);
+      return {flags, response};
+    } finally { await marker.unload(); }
+  }, origin + economics);
+  assert(Array.isArray(result.flags));
+  assert.match(result.response?.modelResponse ?? '', /wants|desire/i);
+  await page.close();
+  console.log('Passed local WASM AI → transcript check → model answer with actual Economics weights');
+}
+
 (async () => {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'ecbiz-camera-'));
   const {server, origin} = await serve();
@@ -139,6 +165,11 @@ async function verifyModelUI(browser, origin) {
     const safari = await webkit.launch();
     try { await verifyPhoto(safari, origin, png); }
     finally { await safari.close(); }
+    if (process.env.ECON_VERIFY_LOCAL_AI === '1') {
+      const browser = await chromium.launch();
+      try { await verifyLocalAI(browser, origin); }
+      finally { await browser.close(); }
+    }
   } finally {
     server.close();
     await fs.rm(dir, {recursive:true, force:true});
