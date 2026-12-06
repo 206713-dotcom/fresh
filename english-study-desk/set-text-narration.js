@@ -8,8 +8,16 @@ async function render({ index, text }) {
     const loadingModel = !model;
     if (loadingModel) {
       postMessage({ index, progress: "Loading the Economics narration voice. The first play may take a moment." });
+      let reported = -10;
       model = import(sdk).then(({ KokoroTTS }) => KokoroTTS.from_pretrained(modelId, {
         dtype: "q8", device: "wasm",
+        progress_callback: ({ status, file, progress }) => {
+          if (status !== "progress" || !file?.endsWith(".onnx") || !Number.isFinite(progress)) return;
+          const percent = Math.floor(progress / 10) * 10;
+          if (percent <= reported) return;
+          reported = percent;
+          postMessage({ index, progress: `Downloading the narration voice… ${percent}%` });
+        },
       }));
     }
     const narrator = await model;
