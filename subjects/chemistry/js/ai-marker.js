@@ -185,8 +185,10 @@
      mark(q, answer, { complete, timeoutMs, why, every }) -> { score, max, via: 'ai' | 'keywords' | 'rules', reason, flag,
        points: [{ text, hit, by: 'keywords' | 'ai' | 'rules', asked }], ms }
      complete(prompt, opts) is the engine (QuilioAI.complete): resolves the reply text, or { text }.
-     every: true (Guided practice, js/guided.js): the AI checks every mark-scheme point and decides each one, with no
-     key-word head start; the fair-play rules still come first, and the key-word result stands only if the AI fails. */
+     every: true (Guided practice, js/guided.js): the AI checks every mark-scheme point, the ones key words found too,
+     and no key-word result is shown first. As everywhere in Quilio, the AI adds marks and never takes one away: with the
+     real model, correct points worded like "X: Y" can score under the 0.8 line while reversed ones score about the
+     same, so a stricter AI-only rule would cost students marks. The fair-play rules still come first. */
   async function mark(q, answer, o) {
     o = o || {}; const t0 = Date.now(), base = instant(q, answer);
     const points = q.p.map((p, i) => ({ text: p[0], hit: base.hits[i], by: ZERO.has(base.flag) ? 'rules' : 'keywords', asked: false }));
@@ -200,7 +202,7 @@
     if (!list.length) return done('keywords', 'None of the missing points is mentioned, so the AI had nothing to check.');
     try {
       const r = await askPoints(q.q, answer, list, o.complete, o, every ? null : need);
-      r.out.forEach((v, i) => { points[i].asked = true; points[i].by = 'ai'; if (v || every) points[i].hit = v; });
+      r.out.forEach((v, i) => { points[i].asked = true; if (v) { points[i].hit = true; points[i].by = 'ai'; } else if (!points[i].hit) points[i].by = 'ai'; });
       return done('ai', '');
     } catch (e) {
       points.forEach((p, i) => { p.hit = base.hits[i]; p.by = 'keywords'; p.asked = false; });

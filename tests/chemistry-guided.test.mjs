@@ -1,5 +1,5 @@
 // Quilio Chemistry: Guided practice (subjects/chemistry/js/guided.js) and the marker option it uses
-// (QuilioMarker.mark with every: true: the local AI checks and decides every mark-scheme point).
+// (QuilioMarker.mark with every: true: the local AI checks every mark-scheme point; it adds marks, never takes one away).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -17,13 +17,16 @@ function fake(decide) {
   return { asked, complete: async prompt => { const point = [...prompt.matchAll(/Claim: (.*)\n/g)].pop()[1]; asked.push(point); return decide(point); } };
 }
 
-test('every: true puts every point to the AI, even ones the key words found, and the AI decides each', async () => {
+test('every: true puts every point to the AI, even ones the key words found, and the AI only adds marks', async () => {
   const M = marker(), ans = 'There is an electrostatic attraction between oppositely charged ions in the lattice.';
   const yes = fake(() => 'yes"}'), r = await M.mark(Q, ans, { complete: yes.complete, every: true });
   assert.equal(yes.asked.length, 2, 'both points asked'); assert.equal(r.via, 'ai'); assert.equal(r.score, 2);
   assert.ok(r.points.every(p => p.by === 'ai' && p.asked));
   const no = fake(p => /oppositely/.test(p) ? 'no"}' : 'yes"}'), r2 = await M.mark(Q, ans, { complete: no.complete, every: true });
-  assert.equal(r2.score, 1, 'the AI can turn down a point the key words matched');
+  assert.equal(r2.score, 2, 'a point the key words matched keeps its mark');
+  assert.equal(r2.points.find(p => /oppositely/.test(p.text)).by, 'keywords');
+  const half = 'There is an electrostatic attraction in the lattice.', hy = fake(() => 'yes"}'), r4 = await M.mark(Q, half, { complete: hy.complete, every: true });
+  assert.equal(hy.asked.length, 2); assert.ok(r4.points.every(p => p.hit));
   // without the option, nothing changes: full key-word marks mean the AI is not asked
   const off = fake(() => 'no"}'), r3 = await M.mark(Q, ans, { complete: off.complete });
   assert.equal(off.asked.length, 0); assert.equal(r3.score, 2);
