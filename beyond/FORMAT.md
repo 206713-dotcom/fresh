@@ -130,3 +130,86 @@ Rules for physics lectures (in place of the maths rules in section 1 where they 
 - One film per lecture, 8–13 scenes, using the existing kinds: `graph` (x–t, v–t, potential energy curves, I–V, decay curves),
   `param` (projectiles, orbits, charged-particle paths), `polar`, `field` (E and B fields), `equation`, `steps`, `compare`, `list`.
 - Never copy STPM textbooks, past papers, OFM papers or Kalda's notes: write your own explanations and your own problems.
+
+## 7. Video lessons — `beyond/vl/<lecture id>.js`
+A video lesson is one long narrated lesson (10 minutes or more, aim for 11–14) for a lecture, drawn live by
+`js/video-lessons.js` (scene expansion and timing in `js/vl-core.js`). It is listed in `READY` in `js/video-lessons.js`
+(`id: minutes`) and opens at `#video/<id>`; the Videos tool in the bar lists them. Narration is recorded as MP3 by
+`.beyond-narration/vl-render.mjs` (the woman's voice of Quilio's short films: Kokoro `af_heart` at speed 1.0, 24 kHz mono
+48 kb/s MP3, loudness-normalised so phone speakers carry it) into `audio/vl/<id>.mp3` with each scene's and
+each sentence's timing in `<id>.json`. Only the JSON is committed to Fresh: the MP3 goes to the fresh-media repo
+(github.com/Junyi-chai/fresh-media, path `beyond/audio/vl/<id>.mp3`) and the page plays it from there (`MEDIA`; a local copy on
+localhost). Until the recording matches the script the device's voice reads it. Check a script with
+`node .beyond-narration/vl-check.mjs <id>` (it must print "No problems"). A complete example of every kind:
+`.beyond-narration/vl-example.js`.
+
+```js
+BVL.add('ofm-13-1', { title: '…', intro: 'one or two sentences for the page',
+  chapters: [ { t: 'Chapter title', sub: 'optional subtitle', s: [ /* scenes */ ] } ] });
+```
+Every chapter opens with an automatic title card. Scenes (`n` is the narration; boards take inline `$TeX$`):
+- `pts` {h, p: [3–6 points], n} · `sum` {h?, p, n} (the last scene of the lesson) · `def` {term, text, n}
+- `eq` {h, lines: [display TeX], box: index of the boxed result, note?, n} — lines are written in one by one
+- `tip` {h, p, n, warn: true (common mistake) | oly: true (Olympiad corner) | neither (exam tip), wrong?: 'the wrong statement',
+  strikeAt?: sentence at which it is struck through in red}
+- `tbl` {h, rows: [[header…], [cells…]…], n}
+- `draw` {h?, items: [...], n} — the physics drawn and animated on the board (kit below)
+- `calc` {h, q, qn, steps: [{s: 'board line with $TeX$', why?: 'short reason on the board', n: 'spoken explanation'}], fig?: [items]}
+  → a "try it first" pause (`Worked example 2. <qn> Pause the video and try it yourself first…` is added), then one scene per
+  step: the board builds up line by line, the current line highlighted, the last line boxed. A `fig` is drawn on the right
+  (x ≥ 560; the board text then keeps to the left 58%) and stays through the steps; an item with `step: k` is added at step k.
+- `q` {q, qn, o?: [3–5 options], c: index of the right option, a: 'answer on the board', w: ['why', …], an: 'spoken answer
+  and every reason', m?: marks, fig?} → the question and a pause (the player stops there; the student can tap an option), then
+  the answer with its reasons, and right or wrong for the option they chose.
+- `xq` {ctx, ctxn, parts: [{q, qn, m, a: ['M1 …', 'A1 …', 'B1 …'], w?: 'examiner's note', an: 'spoken mark scheme'}], fig?}
+  → the whole question and a long pause, then the mark scheme part by part. Marks in `a` must add up to `m`.
+`qn`, `ctxn`, `an` and every `n` are what the voice says: plain spoken English with no symbols or digits-with-units ("one point
+six times ten to the minus nineteen coulombs", "epsilon nought", "R C"), sentences under 40 words, no "e.g.", "i.e." or "etc.".
+Board text (`h`, `p`, `q`, `s`, …) is short and uses `$TeX$`; it shows the key words and equations, not the narration.
+
+**Timing.** The narration is split into sentences (at . ! ? followed by a space). Anything that appears takes `at: k`, the
+sentence (counted from 0, may be fractional: 1.5 is halfway through sentence 1) during which it appears; list points and
+equation lines can instead take `at: [k0, k1, …]` on the scene. Without `at`, things are spread over the sentences. A drawn
+item can `until: k` (fade out at sentence k; with `dim: true` it stays faint) and `dur` (seconds to draw on, default 1.1).
+
+**The kit** (`draw` items and `fig`; the frame is 960 × 540, keep y ≥ 100 under a heading; colours: ink, dim, gold, gold2,
+lime, blue, rose, green, red, violet). Any number marked (t) may be a string expression in `t`, the seconds since the item
+appeared, e.g. `'480+90*sin(1.2*t)'` (functions: sin cos tan exp ln sqrt abs sign floor ceil; no min or max).
+- shapes: `line` {x1,y1,x2,y2,col,w,dash} · `arrow` {x1,y1,x2,y2 (t),col,w} · `path` {pts:[[x,y]…],close,fill,col,dash} ·
+  `circle` {x,y,r (t),col,fill,dash} · `rect` {x,y,w,h,col,fill} · `hl` {x,y,w,h} (a gold box drawn round something) ·
+  `strike` {x1,y1,x2,y2} (red) · `brace` {x1,y1,x2,y2} (a dimension arrow) · `angle` {x,y,r,a0,a1 (radians, anticlockwise)}
+- words: `text` {x,y,s ('$TeX$' or words),col,px (font size, default 20),al:'l'|'c'|'r'} · `tex` {x,y,s (TeX),px}; any item
+  can also take `lab` with `lx`,`ly` for a label written beside it
+- charges and fields: `charge` {x,y (t),q:±1,r} · `field` {charges:[{x,y,q}],lines (per unit charge, default 8),region:[x0,y0,x1,y1],col}
+  (field lines integrated from the charges, drawn growing out) · `equip` {charges,levels:[…],region} (dashed equipotentials;
+  the potential is Σq/r in pixels, so levels around ±0.01 to ±0.12) · `plates` {x,y,w,h,n,lines,flip} (parallel plates, + on the
+  left, with a uniform field) · `bfield` {x,y,w,h,dir:'in'|'out',step} (a grid of × or •) · `sym` {x,y,s:'in'|'out',r} ·
+  `wirefield` {x,y,dir,n,r0,dr} (circles round a wire, turning the right way) · `solenoid` {x,y,w,h,turns,field:true}
+- circuits: `circuit` {parts:[{t,a:[x,y],b:[x,y],closed?,on?}]} with t one of wire cell battery res var lamp cap switch A V G
+  ind ac diode fuse node (the cell's long plate, the + side, is towards a) · `flow` {pts,close,speed (px/s, negative to reverse),n,col}
+  (charge moving round a loop)
+- motion: `particle` {x,y (centre),r,q,dir:'in'|'out' (B),w (rad/s),labels} (a charge circling in a magnetic field, with v and F)
+  · `mover` {x,y (t),q?,r,trail (s)} · `magnet` {x,y (t),w,h,n:'left'|'right'} · `coil` {x,y,w,h,turns} · `meter` {x,y,r,f (t, −1…1),label}
+  · `drift` {x,y,w,h,n,v (px/s)} (electrons drifting through a lattice)
+- `graph` {x,y,w,h (the plot box in pixels),xr:[a,b],yr:[c,d],fns:[{f:'expression in x',col,dash,fill}],seq (draw curves one
+  after another),xt/yt:[[value,'label']…],grid,guides:[{x,y1}|{y,x1}],pts:[{x,y,label}],trace:{f,x (t)}} (axis names: `text` items)
+- `phasor` {x,y,r,w (rad/s),ph:[{a (0…1),p (phase, rad),label,col}],wave:{x,w,cyc}} (turning phasors and the waves they trace)
+
+**How to teach** (what every lesson does; this is what makes it better than a recorded lecture):
+- Hook first: open on a real puzzle or a striking fact, say what the student will be able to do by the end.
+- Draw while talking (Khan Academy): build each picture piece by piece, every piece appearing with the sentence that names it
+  (`at`), and narrate the reasoning aloud: "so what does that tell us?". Talk to the student ("you", "let's").
+- Animate the idea itself (3Blue1Brown): let the field grow out of the charge, the charge drift, the phasor turn, the flux change.
+  Intuition and picture first, then the equation, then where it comes from (a short derivation on an `eq` board).
+- Mayer's principles: signalling (headings, `hl` boxes, one colour per quantity kept through the lesson), segmenting (scenes of
+  15–80 words, 5–9 chapters), coherence (nothing decorative), redundancy (the board holds key words and equations, the voice
+  explains), contiguity (labels beside what they name), pre-training (define a term before using it).
+- Worked examples: at least 3, each 3–8 steps, every step with its reason; at least one at STPM level and one at OFM level.
+- Retrieval: a question at the end of most chapters, at least 5 in all, at least 3 multiple choice in OFM style (distractors built
+  from real mistakes: a missing square, a wrong sign, series for parallel), each answered with why the right one is right and why
+  the tempting wrong ones are wrong.
+- At least one common mistake (`warn`, struck through), one exam tip on STPM mark-scheme wording, and one Olympiad corner.
+- One exam-style structured question (STPM style, 6–12 marks, M1/A1/B1 mark scheme) before the summary, then the summary.
+- Physics exactly right, SI units, constants stated (e = 1.60 × 10⁻¹⁹ C, ε₀ = 8.85 × 10⁻¹² F m⁻¹, μ₀ = 4π × 10⁻⁷ H m⁻¹,
+  mₑ = 9.11 × 10⁻³¹ kg, g = 9.81 m s⁻²), answers to sensible significant figures; every number computed, not guessed.
+- Original words and problems: never copy textbooks, past papers, OFM papers or Khan Academy.
