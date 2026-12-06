@@ -169,12 +169,14 @@ const head = () => `<header class="topic-head gp-head"><p class="crumbs"><a href
 
 /* A "Table: …" block at the top of a question's code (a database table, then the SQL) is drawn as a real table */
 function codeAndTable(code) {
-  const lines = String(code || '').split('\n');
-  if (!/^\s*Table\b/i.test(lines[0] || '')) return H.codeBlock(code, /^\s*SELECT\b/im.test(code || '') ? 'sql' : 'code');
-  let end = lines.findIndex((l, i) => i > 0 && !l.trim()); if (end < 0) end = lines.length;
-  const rows = lines.slice(1, end).map(l => l.trim().split(/\s{2,}/));
+  const lines = String(code || '').split('\n'), named = /^\s*Table\b/i.test(lines[0] || ''), from = named ? 1 : 0;
+  let end = lines.findIndex((l, i) => i > from && !l.trim()); if (end < 0) end = lines.length;
+  const rows = lines.slice(from, end).map(l => l.trim().split(/\s{2,}/));
+  // a table: a "Table: …" line, or a block of 3+ rows with the same 3+ columns and no code in it (a truth table, a list of fields)
+  const grid = rows.length >= 3 && rows[0].length >= 3 && rows.every(r => r.length === rows[0].length) && !/[←=]|\b(IF|FOR|WHILE|OUTPUT|INPUT|SELECT)\b/.test(lines.slice(from, end).join(' '));
+  if (!named && !grid) return H.codeBlock(code, /^\s*SELECT\b/im.test(code || '') ? 'sql' : 'code');
   const rest = lines.slice(end).join('\n').trim();
-  return `<figure class="gp-table"><figcaption>${esc(lines[0].trim())}</figcaption>${H.table({head: rows[0] || [], rows: rows.slice(1)})}</figure>` +
+  return `<figure class="gp-table">${named ? `<figcaption>${esc(lines[0].trim())}</figcaption>` : ''}${H.table({head: rows[0] || [], rows: rows.slice(1)})}</figure>` +
     (rest ? H.codeBlock(rest, /^\s*SELECT\b/im.test(rest) ? 'sql' : 'code') : '');
 }
 

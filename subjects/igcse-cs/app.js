@@ -1,6 +1,6 @@
 import {practiceSections, practiceView} from './exam/view.mjs?v=editor';
-import {PAPER1} from './content-p1.js';
-import {PAPER2} from './content-p2.js?v=2';
+import {PAPER1} from './content-p1.js?v=2';
+import {PAPER2} from './content-p2.js?v=3';
 import {TOOLS, mountTool} from './tools.js?v=cs-4';
 import {buildTerms, termsPage, mountTerms} from './terms.js?v=2';
 import {mountFx} from './fx.js';
@@ -8,7 +8,7 @@ import {revisePage, mountRevise, dueCount} from './revise.js?v=3';
 import {SCENES, mountScene, unmountScene} from './scenes.js';
 import {SIMS, mountSim} from './sims.js?v=cs-4';
 import {diagramFor} from './diagrams.js?v=4';
-import {guidedPage, mountGuided} from './guided.js?v=2';
+import {guidedPage, mountGuided} from './guided.js?v=3';
 import {figuresAt, hasFigures} from './figures.js?v=2';
 import {testsPage, mountTests} from './tests.js?v=2';
 
