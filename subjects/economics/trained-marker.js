@@ -1383,7 +1383,7 @@ const photoCheckInstructions = 'You check OCR transcription of handwritten exam 
 
 export async function checkPhotoTranscript(pages, report, signal) {
   const fragments = pages.flat().flatMap(({ text }, line) =>
-    text.match(/[\s\S]{1,1100}/g).map(text => ({ line, text })));
+    (text.match(/[\s\S]{1,1100}/g) || []).map(text => ({ line, text })));
   const groups = [];
   let batch = [], length = 0;
   for (const fragment of fragments) {

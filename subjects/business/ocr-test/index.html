@@ -49,6 +49,16 @@
     <div id="ocr-compare"></div>
   </section>
 
+  <section class="ocx-panel" aria-labelledby="ocx-step-benchmark">
+    <h2 class="ocx-panel-title" id="ocx-step-benchmark">Reference benchmark</h2>
+    <form id="ocr-benchmark">
+      <label for="ocr-reference">Type exactly what the photo says, one line per photo line.</label>
+      <textarea class="ocx-textarea" id="ocr-reference" rows="5" maxlength="4000"></textarea>
+      <button type="submit" class="ocx-btn">Score original readings</button>
+      <output aria-live="polite"></output>
+    </form>
+  </section>
+
   <section class="ocx-panel" aria-labelledby="ocx-step-log">
     <h2 class="ocx-panel-title" id="ocx-step-log">3. Run log</h2>
     <dl class="ocx-kv" id="ocr-log">

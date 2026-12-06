@@ -50,7 +50,7 @@ if (existsSync(englishStudyDesk)) {
 }
 
 // freshly/ (the site helper) and beyond/ (university and olympiad courses) are plain static folders
-for (const d of ["freshly", "beyond"]) {
+for (const d of ["freshly", "beyond", "photo-ocr"]) {
   const src = path.join(root, d);
   if (existsSync(src)) cpSync(src, path.join(dist, d), { recursive: true });
 }
@@ -76,7 +76,7 @@ for (const f of ["Business.html", "video.html", "index.html", "404.html", "legac
   const src = path.join(businessDir, f);
   if (existsSync(src)) cpSync(src, path.join(distBusiness, f));
 }
-for (const d of ["assets", "js", "data", "learn"]) {
+for (const d of ["assets", "js", "data", "learn", "ocr-test"]) {
   const src = path.join(businessDir, d);
   if (existsSync(src)) cpSync(src, path.join(distBusiness, d), { recursive: true });
 }
