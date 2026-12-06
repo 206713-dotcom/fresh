@@ -303,7 +303,8 @@ test('every pack is compact, plain text, and links to real pages and routes', ()
   const bad = [];
   for (const e of PACKS.packs) {
     const file = path.join(root, 'freshly/packs', e.file);
-    assert.equal(statSync(file).size, e.bytes, e.id + ': size in the list');
+    // the size as committed (LF), whatever line endings this checkout uses
+    assert.equal(Buffer.byteLength(readFileSync(file, 'utf8').replace(/\r\n/g, '\n')), e.bytes, e.id + ': size in the list');
     assert.ok(e.bytes < 1.5e6, e.id + ' stays under 1.5 MB');
     const p = packOf(e.id);
     assert.equal(p.v, 1); assert.equal(p.id, e.id); assert.equal(p.hash, e.hash); assert.equal(p.n, p.p.length); assert.ok(p.n >= 20);
