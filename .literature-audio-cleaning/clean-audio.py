@@ -1,10 +1,12 @@
 from array import array
 from math import sqrt
+from statistics import median
 from pathlib import Path
 import json
 import subprocess
 
 from imageio_ffmpeg import get_ffmpeg_exe
+import numpy as np
 
 FFMPEG = get_ffmpeg_exe()
 SAMPLE_RATE = 24000
@@ -19,6 +21,36 @@ def decode(path):
         FFMPEG, "-v", "error", "-i", str(path), "-ac", "1",
         "-ar", str(SAMPLE_RATE), "-f", "f32le", "pipe:1",
     ]))
+
+
+def denoise(path, cleaned, original):
+    raw = subprocess.check_output([
+        FFMPEG, "-v", "error", "-i", str(path), "-af", FILTER,
+        "-ac", "1", "-ar", str(SAMPLE_RATE), "-f", "f32le", "pipe:1",
+    ])
+    filtered = np.frombuffer(raw, dtype="<f4")
+    dry = np.asarray(original)
+    # Measure the filter's lookahead against three voiced sections before encoding.
+    window, guard = 1600, 1600
+    shifts = []
+    for fraction in (.2, .45, .7):
+        center = int(len(dry) * fraction)
+        start = max(range(center - 4800, center + 4800, window),
+                    key=lambda i: np.dot(dry[i:i+window], dry[i:i+window]))
+        scores = np.correlate(filtered[start-guard:start+window+guard], dry[start:start+window], mode="valid")
+        shifts.append(int(scores.argmax()) - guard)
+    lag = int(median(shifts))
+    if lag >= 0:
+        aligned = filtered[lag:lag+len(dry)]
+    else:
+        aligned = np.pad(filtered, (-lag, 0))[:len(dry)]
+    if len(aligned) < len(dry):
+        aligned = np.pad(aligned, (0, len(dry) - len(aligned)))
+    subprocess.run([
+        FFMPEG, "-y", "-v", "error", "-f", "f32le", "-ar", str(SAMPLE_RATE), "-ac", "1",
+        "-i", "pipe:0", "-c:a", "libmp3lame", "-b:a", "56k", str(cleaned),
+    ], input=aligned.astype("<f4", copy=False).tobytes(), check=True)
+    return lag
 
 
 def frame_levels(samples, stride=480):
@@ -49,15 +81,18 @@ output = Path(".literature-narration/cleaned")
 output.mkdir(parents=True, exist_ok=True)
 tracks = sorted(source.glob("*.json"))
 assert len(tracks) == 34, "Expected all 34 recordings"
+ratios = []
 for metadata in tracks:
     lesson = json.loads(metadata.read_text())
     name = lesson["key"] + ".mp3"
     original = source / name
     cleaned = output / name
-    subprocess.run([
-        FFMPEG, "-y", "-v", "error", "-i", str(original), "-af", FILTER,
-        "-ac", "1", "-ar", str(SAMPLE_RATE), "-c:a", "libmp3lame", "-b:a", "56k",
-        str(cleaned),
-    ], check=True)
-    speech, quiet = verify(decode(original), decode(cleaned), sum(part["duration"] for part in lesson["points"]))
-    print(f"{name}: speech={speech:.2f}, quiet={quiet if quiet is None else round(quiet, 2)}", flush=True)
+    before = decode(original)
+    lag = denoise(original, cleaned, before)
+    speech, quiet = verify(before, decode(cleaned), sum(part["duration"] for part in lesson["points"]))
+    if quiet is not None:
+        ratios.append(quiet)
+    print(f"{name}: lag={lag}, speech={speech:.2f}, quiet={quiet if quiet is None else round(quiet, 2)}", flush=True)
+
+assert ratios and median(ratios) < .85, "Noise reduction did not lower typical quiet-section levels"
+print(f"Median quiet-section RMS ratio: {median(ratios):.3f}")

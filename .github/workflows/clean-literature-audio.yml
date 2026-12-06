@@ -24,13 +24,13 @@ jobs:
         with:
           python-version: '3.12'
       - run: |
-          python -m pip install --quiet imageio-ffmpeg==0.6.0
+          python -m pip install --quiet imageio-ffmpeg==0.6.0 numpy==2.2.6
           python .literature-audio-cleaning/clean-audio.py
       - name: Publish cleaned audio to its recordings branch
         run: |
           test "$(find .literature-narration/cleaned -name '*.mp3' | wc -l)" -eq 34
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f .literature-narration/cleaned
+          git add --sparse -f .literature-narration/cleaned
           git commit -m 'Publish 34 cleaned Literature recordings'
           git push origin HEAD:refs/heads/codex/literature-audio-cleaned
