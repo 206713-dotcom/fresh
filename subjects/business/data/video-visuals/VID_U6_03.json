@@ -75,7 +75,7 @@
             { "l": "Component price", "s": "$400 before the border", "tag": "import", "c": "accent" },
             { "l": "10% tariff", "s": "adds $40 of tax", "tag": "tariff", "c": "bad" },
             { "l": "Landed cost", "s": "$440 after the tariff", "tag": "landed", "c": "warn" },
-            { "l": "Northstar pays", "s": "£330 at 0.75", "tag": "in pounds", "c": "bad" }
+            { "l": "Northstar pays", "s": "£330 at $1 = £0.75", "tag": "in pounds", "c": "bad" }
           ],
           "note": "The gate closes on cheap inputs and opens for local rivals"
         }

@@ -29,12 +29,20 @@
               "v": 10000,
               "c": "good",
               "sub": "held at the bank"
+            },
+            {
+              "l": "Current assets total",
+              "v": 50000,
+              "c": "good",
+              "hl": true,
+              "sub": "£24,000 + £16,000 + £10,000"
             }
           ],
           "prefix": "£",
           "note": "Non-current £180,000 + current £50,000 = total assets £230,000"
         }
-      }
+      },
+      "layout": "full"
     },
     "2": {
       "spec": {
@@ -62,7 +70,7 @@
           "prefix": "£",
           "max": 230000,
           "ref": { "v": 230000, "l": "Total assets £230,000" },
-          "note": "Total liabilities £110,000: the gap of £120,000 is equity still to be added"
+          "note": "Total liabilities £110,000: owners' equity is still to be added"
         }
       }
     },

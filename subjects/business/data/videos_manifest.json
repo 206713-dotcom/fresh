@@ -357,7 +357,7 @@
           "start_sec": 134,
           "end_sec": 160,
           "visual_type": "interactive_graph_build",
-          "on_screen_title": "Five Ways to Increase Added Value",
+          "on_screen_title": "Four Ways to Increase Added Value",
           "on_screen_labels": [
             "Stronger brand image",
             "Better quality and graphics",
@@ -2161,7 +2161,7 @@
             "Survival, profit, growth, market share",
             "Corporate social responsibility",
             "Objectives coordinate decisions",
-            "SMART: specific, measurable, achievable"
+            "SMART: specific, measurable, achievable, relevant, time-bound"
           ],
           "animation_directives": {
             "layout": "objective_ladder_with_five_glowing_rungs",
@@ -13293,7 +13293,7 @@
           "start_sec": 48,
           "end_sec": 76,
           "visual_type": "interactive_graph_build",
-          "on_screen_title": "Inflation and Workforce Tiles",
+          "on_screen_title": "Inflation, Employment and Margin",
           "on_screen_labels": [
             "Inflation: average prices rise",
             "Index 100 to 105",
@@ -13369,7 +13369,7 @@
             "GDP: total annual output",
             "Real GDP rises in growth",
             "Recession: two negative quarters",
-            "Brambledon delays new line"
+            "Brambledon delays new frame line"
           ],
           "animation_directives": {
             "layout": "gauge_dial_with_quarter_bars",
@@ -13499,7 +13499,7 @@
           "visual_type": "flow_diagram",
           "on_screen_title": "Monetary Policy: The Rate Lever",
           "on_screen_labels": [
-            "Interest rate 3 percent to 7 percent",
+            "Interest rate 3% to 7%",
             "Borrowing costs rise",
             "Consumer spending falls",
             "Workshop plans postponed"
@@ -14687,11 +14687,11 @@
           "start_sec": 76,
           "end_sec": 104,
           "visual_type": "formula_substitution",
-          "on_screen_title": "Worked Conversion: Pounds and Pounds",
+          "on_screen_title": "Worked Conversion: Dollars and Pounds",
           "on_screen_labels": [
-            "£1 buys 0.75 pounds",
-            "£400 order costs 300 pounds",
-            "300 pound order costs £400",
+            "$1 = £0.75",
+            "$400 order costs £300",
+            "£300 order costs $400",
             "Cards flip both ways"
           ],
           "animation_directives": {
@@ -14828,8 +14828,8 @@
           "on_screen_title": "Tariff: The Border Gate Adds a Tax",
           "on_screen_labels": [
             "Tariff is a tax on imports",
-            "Ten percent on £400 is £40",
-            "Landed cost £440",
+            "Ten percent on $400 is $40",
+            "Landed cost $440",
             "At 0.75 that is 330 pounds"
           ],
           "animation_directives": {
