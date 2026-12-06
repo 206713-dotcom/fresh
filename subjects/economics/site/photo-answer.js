@@ -1,10 +1,7 @@
 (function () {
   'use strict';
 
-  const ocrRuntime = new URL('ocr/runtime/', document.currentScript.src);
-  const ocrModels = new URL('ocr/models/', document.currentScript.src);
-  const detectionModel = 'PP-OCRv5_mobile_det';
-  const recognitionModel = 'en_PP-OCRv5_mobile_rec';
+  const ocrReader = new URL('ocr/browser-reader.mjs?v=1', document.currentScript.src);
   const maxPages = 4;
   const maxLength = 8000;
   let active;
@@ -271,19 +268,6 @@
     dialog.showModal();
   }
 
-  async function startOcr(signal) {
-    const { PaddleOCR } = await import(new URL('paddleocr.mjs', ocrRuntime));
-    signal.throwIfAborted();
-    return PaddleOCR.create({
-      textDetectionModelName: detectionModel,
-      textDetectionModelAsset: { url: new URL(detectionModel + '.tar', ocrModels).href },
-      textRecognitionModelName: recognitionModel,
-      textRecognitionModelAsset: { url: new URL(recognitionModel + '.tar', ocrModels).href },
-      textRecognitionBatchSize: 2,
-      ortOptions: { backend: 'wasm', numThreads: 1, wasmPaths: ocrRuntime.href }
-    });
-  }
-
   function imageCanvas(image, width, height) {
     const ratio = Math.min(1, 2400 / Math.max(width, height));
     const canvas = document.createElement('canvas');
@@ -298,7 +282,8 @@
 
   async function readPages(pages, report, signal) {
     report('Loading the on-device photo reader…');
-    const ocr = await startOcr(signal);
+    const { createPhotoReader } = await import(ocrReader);
+    const ocr = await createPhotoReader(signal);
     const output = [];
     try {
       for (const [index, { url }] of pages.entries()) {
@@ -312,19 +297,18 @@
           await img.decode();
           const canvas = imageCanvas(img, img.naturalWidth, img.naturalHeight);
           signal.throwIfAborted();
-          [result] = await ocr.predict(canvas, { textRecScoreThresh: 0, textDetLimitSideLen: 960,
-            textDetLimitType: 'min', textDetMaxSideLimit: 2400 });
+          result = await ocr.read(canvas);
         } catch {
           throw new Error('Page ' + (index + 1) + ' could not be opened or scanned. Try a clear JPEG or PNG.');
         }
-        const lines = (result?.items ?? []).filter(item => item.text?.trim())
-          .map(item => ({ text: item.text.trim(), score: item.score }));
+        const lines = result.filter(item => item.text?.trim())
+          .map(item => ({ text: item.text.trim(), score: item.confidence }));
         if (!lines.length) throw new Error('No handwriting was found on page ' + (index + 1) + '. Try a closer, sharper photo.');
         output.push(lines);
       }
       return output;
     } finally {
-      await ocr.dispose();
+      await ocr.close();
     }
   }
 

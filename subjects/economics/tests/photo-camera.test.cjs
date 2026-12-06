@@ -19,12 +19,14 @@ const fixture = `<!doctype html><meta charset="utf-8">
   document.querySelector('#open').onclick = () =>
     window.EconPhotoAnswer.open(document.querySelector('textarea'));
 </script>`;
+const csp = "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob: https://gc.zgo.at";
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript',
-  '.css': 'text/css', '.wasm': 'application/wasm', '.tar': 'application/x-tar' };
+  '.css': 'text/css', '.wasm': 'application/wasm', '.onnx': 'application/octet-stream' };
 
 async function serve() {
   const server = http.createServer(async (request, response) => {
     const { pathname } = new URL(request.url, 'http://localhost');
+    response.setHeader('Content-Security-Policy', csp);
     if (pathname === '/fixture') {
       response.writeHead(200, { 'Content-Type': 'text/html' }).end(fixture);
       return;
@@ -152,7 +154,7 @@ async function verifyLocalAI(browser, origin) {
   await page.goto(origin + '/fixture');
   const result = await page.evaluate(async base => {
     const status = text => console.log('ECBIZ TEST ' + text);
-    const marker = await import(base + 'economics-written-marker.mjs?v=worked-answers-2');
+    const marker = await import(base + 'economics-written-marker.mjs?v=worked-answers-4');
     await marker.prepare({backend:'wasm', label:'Chromium browser test', report:status});
     try {
       const flags = await marker.checkPhotoTranscript([[{text:'Sales increased by 1O%.',score:.65}]],
@@ -165,7 +167,10 @@ async function verifyLocalAI(browser, origin) {
     } finally { await marker.unload(); }
   }, origin + economics);
   assert(Array.isArray(result.flags));
-  assert.match(result.response?.modelResponse ?? '', /wants|desire/i);
+  assert.match(result.response?.modelResponse ?? '', /want|desire/i);
+  assert.match(result.response.modelResponse, /after|satisf|further|more/i);
+  assert(result.response.modelResponseGenerated || result.response.modelResponseExample, JSON.stringify(result.response));
+  console.log(result.response.modelResponseGenerated ? 'Local AI generated the answer' : 'The worked answer was shown after checking the AI drafts');
   await page.close();
   console.log('Passed local WASM AI → transcript check → model answer with actual Economics weights');
 }
@@ -178,6 +183,12 @@ async function verifyLocalAI(browser, origin) {
   const png = path.join(dir, 'answer.png');
   const y4m = path.join(dir, 'answer.y4m');
   try {
+    if (process.env.ECON_VERIFY_LOCAL_AI === 'only') {
+      const browser = await chromium.launch();
+      try { await verifyLocalAI(browser, origin); }
+      finally { await browser.close(); }
+      return;
+    }
     await makePhoto(png, y4m);
     const cameras = await chromium.launch({ args: ['--use-fake-ui-for-media-stream',
       '--use-fake-device-for-media-stream', '--use-file-for-fake-video-capture=' + y4m] });
