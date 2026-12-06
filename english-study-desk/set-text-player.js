@@ -44,6 +44,12 @@ function setTextGuideView(id) {
         <span data-time>0:00</span>
       </label>
       <label class="set-text-option"><input type="checkbox" data-show-captions checked> Captions</label>
+      <label class="set-text-option">Narration
+        <select data-voice>
+          <option value="device">Device voice (quick start)</option>
+          <option value="economics">Economics voice (buffer first)</option>
+        </select>
+      </label>
       <label class="set-text-option"><input type="checkbox" data-mute> Play without audio</label>
     </div>
     <p data-film-status role="status" class="set-text-status"></p>
@@ -93,45 +99,79 @@ function wireSetTextPlayer(id) {
   const mute = find("[data-mute]");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
+  const voice = find("[data-voice]");
   const drama = guide.unit === "Scene";
+  const speech = window.speechSynthesis;
   const cached = new Map();
   const queued = new Map();
-  const timings = new Map();
-  const chapters = guide.entries.map((entry) =>
-    setTextStoryboards[id][entry[0]].map((art, shotIndex) => {
-      const text = art[3].split(/(?<=[.!?])\s+/);
-      const key = entry[0] + "/" + shotIndex;
-      let duration = 0;
-      const starts = text.map((sentence) => {
-        const start = duration;
-        duration += sentence.split(/\s+/).length / 2.45 + .35;
-        return start;
-      });
-      return { key, art, silent: { text, starts, duration } };
-    }));
-  const shotsByKey = new Map(chapters.flat().map((shot) => [shot.key, shot]));
-  let worker, context, node, currentTrack, captionIndex, frameId;
-  let chapter = 0, shotIndex = 0, offset = 0, started = 0, attempt = 0;
-  let playing = false, waiting = false, finished = false, closed = false, resumeAfterSeek = false;
-  let lastPaint = -Infinity;
+  const chapters = guide.entries.map((entry) => setTextStoryboards[id][entry[0]].map((art, i) => {
+    const text = art[3].split(/(?<=[.!?])\s+/);
+    let duration = 0;
+    const starts = text.map((sentence) => {
+      const start = duration;
+      duration += sentence.split(/\s+/).length / 2.45 + .35;
+      return start;
+    });
+    return { key: entry[0] + "/" + i, art, text, starts, duration };
+  }));
 
-  const shots = () => chapters[chapter];
-  const shot = () => shots()[shotIndex];
-  const clock = () => currentTrack?.buffer ? context.currentTime : performance.now() / 1000;
-  const elapsed = () => Math.min(currentTrack.duration, offset + Math.max(0, clock() - started));
-  const durationOf = (item) => mute.checked ? item.silent.duration : timings.get(item.key) ?? item.silent.duration;
+  function timeline(shots, tracks = shots, buffer) {
+    const cues = [];
+    const starts = [];
+    let duration = 0;
+    tracks.forEach((track, i) => {
+      starts.push(duration);
+      track.starts.forEach((start, j) => cues.push({
+        start: duration + start,
+        end: duration + (track.starts[j + 1] ?? track.duration),
+        text: shots[i].text[j],
+      }));
+      duration += track.duration;
+    });
+    return { cues, starts, tracks, duration, buffer };
+  }
+
+  const estimated = chapters.map((shots) => timeline(shots));
+  let worker, context, source, preparation, frameId, deviceTimer;
+  let chapter = 0, position = 0, anchor = 0, ticket = 0, activeShot = -1, activeCue = -1;
+  let playing = false, pending = false, closed = false, finished = false, resumeSeek = false;
+  let track = estimated[chapter], lastPaint = -Infinity;
+  let utterances = [], currentUtterance = -1, deviceAnchor = 0;
+
+  const mode = () => mute.checked ? "silent" : voice.value;
+  const now = () => performance.now() / 1000;
+  const clock = () => track.buffer ? context.currentTime : now();
+  const latestIndex = (items, value, start) => {
+    const next = items.findIndex((item) => start(item) > value);
+    return next < 0 ? items.length - 1 : Math.max(0, next - 1);
+  };
+
+  function elapsed() {
+    if (!playing) return position;
+    if (utterances.length) {
+      if (currentUtterance < 0) return position;
+      const cue = track.cues[currentUtterance];
+      return Math.min(cue.end - .001, cue.start + Math.max(0, now() - deviceAnchor));
+    }
+    return Math.min(track.duration, clock() - anchor);
+  }
 
   function stop() {
-    attempt += 1;
-    if (playing) offset = elapsed();
-    playing = false;
-    waiting = false;
+    position = elapsed();
+    ticket++;
+    playing = pending = false;
     cancelAnimationFrame(frameId);
-    if (node) {
-      node.onended = null;
-      node.stop();
-      node.disconnect();
-      node = null;
+    clearTimeout(deviceTimer);
+    if (source) {
+      source.onended = null;
+      source.stop();
+      source.disconnect();
+      source = null;
+    }
+    if (utterances.length) {
+      utterances = [];
+      currentUtterance = -1;
+      speech.cancel();
     }
   }
 
@@ -140,243 +180,312 @@ function wireSetTextPlayer(id) {
     return `${Math.floor(value / 60)}:${String(value % 60).padStart(2, "0")}`;
   }
 
-  function paint(value) {
-    if (reducedMotion.matches) {
-      setTextArt.paint(canvas, shot().art, drama, 0, .55);
-      return;
-    }
-    const { art, silent } = shot();
-    const track = currentTrack || silent;
-    const duration = track.duration;
-    const cue = art[4];
-    // Anchor important gestures to the sentence that describes them.
-    const pivot = cue === undefined ? duration / 2 :
-      (track.starts[cue] + (track.starts[cue + 1] ?? duration)) / 2;
-    const progress = value <= pivot ? .5 * value / pivot :
-      .5 + .5 * (value - pivot) / (duration - pivot);
-    setTextArt.paint(canvas, art, drama, value, Math.min(1, progress));
+  function updateButton() {
+    playButton.textContent = playing ? "Pause" : pending ? "Cancel loading" : finished ? "Play again" : position ? "Resume" : "Play video";
   }
 
-  function renderPosition(value) {
-    const durations = shots().map(durationOf);
-    const total = durations.reduce((sum, length) => sum + length, 0);
-    const position = Math.min(value, durations[shotIndex]) +
-      durations.slice(0, shotIndex).reduce((sum, length) => sum + length, 0);
-    const display = timestamp(position) + " / " + timestamp(total);
-    range.value = Math.round(position / total * 1000);
+  function draw(value) {
+    const art = chapters[chapter][activeShot].art;
+    const current = track.tracks[activeShot];
+    const offset = Math.max(0, value - track.starts[activeShot]);
+    const cue = art[4];
+    const pivot = cue === undefined ? current.duration / 2 :
+      (current.starts[cue] + (current.starts[cue + 1] ?? current.duration)) / 2;
+    const progress = offset <= pivot ? .5 * offset / pivot :
+      .5 + .5 * (offset - pivot) / (current.duration - pivot);
+    setTextArt.paint(canvas, art, drama, reducedMotion.matches ? 0 : offset,
+      reducedMotion.matches ? .55 : Math.min(1, progress));
+  }
+
+  function renderPosition(value, repaint = false) {
+    const shot = latestIndex(track.starts, value, (start) => start);
+    const cue = latestIndex(track.cues, value, (item) => item.start);
+    if (shot !== activeShot) {
+      activeShot = shot;
+      focus.textContent = chapters[chapter][shot].art[2];
+      [...shotList.children].forEach((button, i) => {
+        if (i === shot) button.setAttribute("aria-current", "step");
+        else button.removeAttribute("aria-current");
+      });
+      repaint = true;
+    }
+    if (cue !== activeCue) {
+      activeCue = cue;
+      captions.textContent = track.cues[cue].text;
+    }
+    range.value = Math.round(value / track.duration * 1000);
+    const display = timestamp(value) + " / " + timestamp(track.duration);
     if (time.textContent !== display) {
-      range.setAttribute("aria-valuetext", timestamp(position));
+      range.setAttribute("aria-valuetext", timestamp(value));
       time.textContent = display;
     }
-    const track = currentTrack || shot().silent;
-    const nextCaption = track.starts.findIndex((start) => start > value);
-    const currentCaption = nextCaption < 0 ? track.starts.length - 1 : Math.max(0, nextCaption - 1);
-    if (captionIndex !== currentCaption) {
-      captionIndex = currentCaption;
-      captions.textContent = track.text[currentCaption];
+    if (repaint || (!reducedMotion.matches && now() - lastPaint >= .032)) {
+      draw(value);
+      lastPaint = now();
     }
   }
 
-  function renderScene(chapterChanged) {
+  function renderChapter() {
     const entry = guide.entries[chapter];
     number.textContent = setTextLabel(guide, entry);
     title.textContent = entry[1];
-    focus.textContent = shot().art[2];
-    if (chapterChanged) {
-      jump.value = String(chapter);
-      back.disabled = chapter === 0;
-      next.disabled = chapter === chapters.length - 1;
-      shotList.replaceChildren(...shots().map(({ art }, i) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = art[2];
-        button.onclick = () => select(chapter, i, playing || waiting);
-        return button;
-      }));
-    }
-    [...shotList.children].forEach((button, i) => {
-      if (shotIndex === i) button.setAttribute("aria-current", "step");
-      else button.removeAttribute("aria-current");
-    });
-    captionIndex = undefined;
-    paint(offset);
-    renderPosition(offset);
+    jump.value = String(chapter);
+    back.disabled = chapter === 0;
+    next.disabled = chapter === chapters.length - 1;
+    shotList.replaceChildren(...chapters[chapter].map(({ art }, i) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = art[2];
+      button.onclick = () => seek(track.starts[i], playing || pending);
+      return button;
+    }));
+    activeShot = activeCue = -1;
+    renderPosition(position, true);
   }
 
-  function updateButton() {
-    playButton.textContent = playing ? "Pause" : waiting ? "Cancel loading" : finished ? "Play again" : offset ? "Resume" : "Play video";
+  function advance() {
+    if (chapter + 1 < chapters.length) select(chapter + 1, true);
+    else {
+      stop();
+      position = track.duration;
+      finished = true;
+      renderPosition(position, true);
+      updateButton();
+    }
+  }
+
+  function animate() {
+    if (!playing) return;
+    const value = elapsed();
+    renderPosition(value);
+    if (!utterances.length && value >= track.duration) advance();
+    else frameId = requestAnimationFrame(animate);
   }
 
   function resetWorker(message) {
     worker?.terminate();
     worker = null;
-    for (const request of queued.values()) {
-      clearTimeout(request.timeout);
-      request.reject(new Error(message));
-    }
+    for (const request of queued.values()) request.reject(new Error(message));
     queued.clear();
   }
 
-  function getAudioWorker() {
-    if (worker) return worker;
-    worker = new Worker(setTextWorkerURL, { type: "module" });
-    worker.onmessage = ({ data }) => {
-      const request = queued.get(data.index);
-      if (!request) return;
-      if (data.progress) {
-        if (waiting && shot().key === data.index) status.textContent = data.progress;
-        return;
-      }
-      queued.delete(data.index);
-      clearTimeout(request.timeout);
-      try {
-        if (data.error) throw new Error(data.error);
-        const buffer = context.createBuffer(1, data.audio.length, data.sampleRate);
-        buffer.copyToChannel(data.audio, 0);
-        const track = { buffer, text: shotsByKey.get(data.index).silent.text, starts: data.starts, duration: buffer.duration };
-        timings.set(data.index, track.duration);
-        cached.set(data.index, track);
-        if (cached.size > 8) cached.delete(cached.keys().next().value);
-        request.resolve(track);
-      } catch (error) {
-        request.reject(error);
-      }
-    };
-    worker.onerror = () => resetWorker("Narration worker could not start.");
-    return worker;
-  }
-
-  function prepare(item) {
-    if (cached.has(item.key)) return Promise.resolve(cached.get(item.key));
-    if (queued.has(item.key)) return queued.get(item.key).promise;
-    const reader = getAudioWorker();
-    const request = {};
-    request.promise = new Promise((resolve, reject) => Object.assign(request, { resolve, reject }));
-    request.timeout = setTimeout(() => resetWorker("Narration timed out."), 90000);
-    queued.set(item.key, request);
-    reader.postMessage({ index: item.key, text: item.silent.text });
-    return request.promise;
-  }
-
-  function advance() {
-    if (shotIndex + 1 < shots().length) select(chapter, shotIndex + 1, true);
-    else if (chapter + 1 < chapters.length) select(chapter + 1, 0, true);
-    else {
-      stop();
-      finished = true;
-      updateButton();
-      renderPosition(currentTrack.duration);
+  function prepareChapter(index) {
+    if (cached.has(index)) return Promise.resolve(cached.get(index));
+    if (preparation?.index === index) return preparation.promise;
+    if (preparation) resetWorker("Changed chapter.");
+    if (!worker) {
+      worker = new Worker(setTextWorkerURL, { type: "module" });
+      worker.onerror = () => resetWorker("Narration worker could not start.");
+      worker.onmessage = ({ data }) => {
+        const request = queued.get(data.index);
+        if (!request) return;
+        if (data.progress) {
+          if (chapter === request.chapter && mode() === "economics" && pending) status.textContent = data.progress;
+          return;
+        }
+        queued.delete(data.index);
+        if (data.error) request.reject(new Error(data.error));
+        else request.resolve(data);
+      };
     }
+
+    let completed = 0;
+    const jobs = chapters[index].map((shot) => new Promise((resolve, reject) => {
+      queued.set(shot.key, { chapter: index, resolve, reject });
+      worker.postMessage({ index: shot.key, text: shot.text });
+    }).then((part) => {
+      completed++;
+      if (pending && chapter === index && mode() === "economics") {
+        status.textContent = `Buffering Economics voice (${completed}/${chapters[index].length})…`;
+      }
+      return part;
+    }));
+
+    const deadline = setTimeout(() => resetWorker("Narration timed out."), 120000);
+    const promise = Promise.all(jobs).then((parts) => {
+      const rate = parts[0].sampleRate;
+      const frames = parts.reduce((sum, part) => sum + part.audio.length, 0);
+      const buffer = context.createBuffer(1, frames, rate);
+      let offset = 0;
+      const tracks = parts.map((part) => {
+        buffer.copyToChannel(part.audio, 0, offset);
+        offset += part.audio.length;
+        return { starts: part.starts, duration: part.audio.length / rate };
+      });
+      const ready = timeline(chapters[index], tracks, buffer);
+      cached.set(index, ready);
+      if (cached.size > 4) cached.delete(cached.keys().next().value);
+      return ready;
+    }).finally(() => {
+      clearTimeout(deadline);
+      if (preparation?.promise === promise) preparation = null;
+    });
+    preparation = { index, promise };
+    return promise;
   }
 
-  function animate(now = performance.now()) {
-    if (!playing) return;
-    const value = elapsed();
-    renderPosition(value);
-    if (!reducedMotion.matches && now - lastPaint >= 32) {
-      paint(value);
-      lastPaint = now;
+  function speechError(id) {
+    if (id !== ticket) return;
+    stop();
+    status.textContent = "Device narration is unavailable. Choose Economics voice or play without audio.";
+    updateButton();
+  }
+
+  function playDevice(id) {
+    if (!speech || !window.SpeechSynthesisUtterance) {
+      speechError(id);
+      return;
     }
-    if (value >= currentTrack.duration) advance();
-    else frameId = requestAnimationFrame(animate);
+    const voices = speech.getVoices();
+    const preferred = voices.find((item) => item.localService && item.lang === "en-US") ||
+      voices.find((item) => item.localService && /^en\b/i.test(item.lang));
+    const first = latestIndex(track.cues, position, (item) => item.start);
+    position = track.cues[first].start;
+    status.textContent = "Starting device narration…";
+    pending = true;
+    updateButton();
+    utterances = track.cues.slice(first).map((cue, i) => {
+      const utterance = new window.SpeechSynthesisUtterance(cue.text);
+      utterance.lang = preferred?.lang || "en-US";
+      if (preferred) utterance.voice = preferred;
+      utterance.onstart = () => {
+        if (id !== ticket) return;
+        clearTimeout(deviceTimer);
+        deviceAnchor = now();
+        currentUtterance = first + i;
+        if (!playing) {
+          status.textContent = "";
+          pending = false;
+          playing = true;
+          updateButton();
+          animate();
+        }
+      };
+      utterance.onerror = () => speechError(id);
+      utterance.onend = () => {
+        if (id !== ticket || !playing) return;
+        if (first + i === track.cues.length - 1) advance();
+        else if (currentUtterance === first + i) deviceTimer = setTimeout(() => speechError(id), 8000);
+      };
+      return utterance;
+    });
+    deviceTimer = setTimeout(() => speechError(id), 8000);
+    utterances.forEach((utterance) => speech.speak(utterance));
   }
 
   async function play() {
-    if (waiting || playing) {
+    if (playing || pending) {
       stop();
       status.textContent = "";
       updateButton();
       return;
     }
-    if (finished) select(0, 0, false);
-    const ticket = ++attempt;
+    if (finished) select(0, false);
+    if (position >= track.duration) position = 0;
+    const id = ++ticket;
+    if (mode() === "device") {
+      playDevice(id);
+      return;
+    }
     try {
-      if (!mute.checked) {
+      if (mode() === "economics") {
         const Audio = window.AudioContext || window.webkitAudioContext;
         context ||= new Audio();
+        const fraction = position / track.duration;
+        pending = true;
+        status.textContent = "Buffering Economics voice…";
+        updateButton();
         await context.resume();
+        if (closed || id !== ticket) return;
+        track = await prepareChapter(chapter);
+        if (closed || id !== ticket) return;
+        position = fraction * track.duration;
+        source = context.createBufferSource();
+        source.buffer = track.buffer;
+        renderPosition(position, true);
+        source.connect(context.destination);
+        source.onended = () => { if (id === ticket && playing) advance(); };
+        source.start(0, position);
+        if (chapter + 1 < chapters.length) void prepareChapter(chapter + 1).catch(() => {});
       }
-      if (closed || ticket !== attempt) return;
-      waiting = true;
-      status.textContent = mute.checked ? "" : "Preparing narration for this shot…";
-      updateButton();
-      const track = mute.checked ? shot().silent : await prepare(shot());
-      if (closed || ticket !== attempt) return;
-
-      waiting = false;
-      currentTrack = track;
-      if (offset >= track.duration) offset = 0;
-      status.textContent = "";
-      captionIndex = undefined;
-      started = clock();
-      if (track.buffer) {
-        node = context.createBufferSource();
-        node.buffer = track.buffer;
-        node.connect(context.destination);
-        node.onended = () => { if (ticket === attempt && playing) advance(); };
-        node.start(started, offset);
-        const upcoming = shots()[shotIndex + 1] || chapters[chapter + 1]?.[0];
-        if (upcoming) void prepare(upcoming).catch(() => {});
-      }
+      anchor = clock() - position;
+      pending = false;
       playing = true;
-      lastPaint = -Infinity;
+      status.textContent = "";
       updateButton();
       animate();
     } catch {
-      if (closed || ticket !== attempt) return;
+      if (closed || id !== ticket) return;
       stop();
-      status.textContent = "Narration is unavailable. Retry Play video or select Play without audio.";
+      status.textContent = "Economics narration is unavailable. Select Device voice for quick playback.";
       updateButton();
     }
   }
 
-  function select(nextChapter, nextShot, continuePlaying, position = 0) {
+  function select(index, playAfter = false) {
     stop();
-    const chapterChanged = chapter !== nextChapter;
-    chapter = nextChapter;
-    shotIndex = nextShot;
-    offset = position;
+    if (preparation && preparation.index !== index) {
+      preparation = null;
+      resetWorker("Changed chapter.");
+    }
+    chapter = index;
+    track = mode() === "economics" && cached.has(index) ? cached.get(index) : estimated[index];
+    position = 0;
     finished = false;
-    currentTrack = mute.checked ? shot().silent : cached.get(shot().key);
     status.textContent = "";
-    renderScene(chapterChanged);
+    renderChapter();
     updateButton();
-    if (continuePlaying) void play();
+    if (playAfter) void play();
+  }
+
+  function seek(value, playAfter) {
+    stop();
+    position = value;
+    finished = false;
+    status.textContent = "";
+    renderPosition(value, true);
+    updateButton();
+    if (playAfter) void play();
+  }
+
+  function changeVoice() {
+    const restart = playing || pending;
+    stop();
+    const fraction = position / track.duration;
+    track = mode() === "economics" && cached.has(chapter) ? cached.get(chapter) : estimated[chapter];
+    if (mode() !== "economics" && preparation) {
+      preparation = null;
+      resetWorker("Changed narration mode.");
+    }
+    seek(fraction * track.duration, restart);
   }
 
   playButton.onclick = play;
-  back.onclick = () => select(chapter - 1, 0, playing || waiting);
-  next.onclick = () => select(chapter + 1, 0, playing || waiting);
-  find("[data-replay]").onclick = () => select(chapter, 0, true);
-  jump.onchange = () => select(Number(jump.value), 0, playing || waiting);
+  back.onclick = () => select(chapter - 1, playing || pending);
+  next.onclick = () => select(chapter + 1, playing || pending);
+  find("[data-replay]").onclick = () => seek(0, true);
+  jump.onchange = () => select(Number(jump.value), playing || pending);
   showCaptions.onchange = () => { captions.hidden = !showCaptions.checked; };
-  mute.onchange = () => {
-    const oldTrack = currentTrack || shot().silent;
-    const fraction = (playing ? elapsed() : offset) / oldTrack.duration;
-    select(chapter, shotIndex, playing || waiting, fraction * durationOf(shot()));
-  };
+  voice.onchange = mute.onchange = changeVoice;
   range.oninput = () => {
-    const lengths = shots().map(durationOf);
-    let position = Number(range.value) / 1000 * lengths.reduce((a,b) => a + b, 0);
-    let slot = 0;
-    while (slot + 1 < lengths.length && position >= lengths[slot]) position -= lengths[slot++];
-    resumeAfterSeek ||= playing || waiting;
-    select(chapter, slot, false, position);
+    resumeSeek ||= playing || pending;
+    seek(Number(range.value) / 1000 * track.duration, false);
   };
   range.onchange = () => {
-    if (resumeAfterSeek) void play();
-    resumeAfterSeek = false;
+    if (resumeSeek) void play();
+    resumeSeek = false;
   };
   view.onclick = play;
   document.querySelectorAll("[data-watch]").forEach((button) => {
     button.onclick = () => {
       root.scrollIntoView({ block: "start" });
       playButton.focus({ preventScroll: true });
-      select(Number(button.dataset.watch), 0, true);
+      select(Number(button.dataset.watch), true);
     };
   });
 
-  renderScene(true);
+  if (!speech || !window.SpeechSynthesisUtterance) voice.value = "economics";
+  renderChapter();
   stopSetTextPlayer = () => {
     closed = true;
     stop();
