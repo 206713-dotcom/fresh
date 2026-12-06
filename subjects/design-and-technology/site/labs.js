@@ -3869,7 +3869,20 @@ page('leaderboard', 'Leaderboard', 'You, your friends and the class board your t
 }));
 
 /* ---------------- SHOP ---------------- */
-const SHOPTYPES = [['avatar', 'Avatars'], ['frame', 'Frames'], ['title', 'Titles'], ['theme', 'Themes']];
+const SHOPTYPES = [['avatar', 'Avatars'], ['frame', 'Frames'], ['title', 'Titles'], ['theme', 'Themes'], ['holiday', 'Holidays']];
+/* free holiday looks (window.DTHol, set up in the page head): they switch on by themselves and wear the bought theme's colours */
+const HOL_ADJ = { gold: 'Golden', sunset: 'Sunset', violet: 'Violet', carbon: 'Carbon' };
+const holName = (h, th) => (HOL_ADJ[th] ? HOL_ADJ[th] + ' ' : '') + h.name;
+const holDate = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+function holidayGrid() {
+  const DH = window.DTHol; if (!DH) return '<p class="dl-muted">Holiday looks are not available on this page.</p>';
+  const now = Date.now(), th = Game.theme(), cur = DH.current(now), off = DH.pref() === 'off';
+  const cards = DH.list.map(h => { const on = cur && cur.id === h.id, live = DH.live(h, now), nx = DH.next(h, now);
+    return `<div class="dl-shopc dl-holc ${on ? 'dl-eq' : ''}"><div class="dl-pv"><span class="dl-holsw" data-hol="${h.id}"></span></div><b>${esc(holName(h, th))}</b><span class="dl-small dl-muted">${esc(h.when)}</span>
+     <span class="dl-small"><b>Free</b> · ${on ? 'on now' : live && off ? 'switched off' : nx ? 'next on ' + holDate(nx) : 'every year'}</span><button type="button" class="dl-btn dl-ghost dl-sm" data-holtry="${h.id}">Preview</button></div>`; }).join('');
+  return `<div class="dl-card dl-holbar"><div><b>Holiday looks are free</b><p class="dl-small dl-muted">Each one comes on by itself during its holiday and wears the colours of the theme you have on${HOL_ADJ[th] ? ` (${esc(HOL_ADJ[th])} now, so you get ${esc(cur ? holName(cur, th) : 'a ' + HOL_ADJ[th].toLowerCase() + ' version of each one')})` : ''}. Buy a theme and every holiday comes in that colour too.</p></div>
+    <div class="dl-row">${[['auto', 'On automatically'], ['off', 'Off']].map(([v, t]) => `<button type="button" class="dl-btn dl-sm ${(off ? 'off' : 'auto') === v ? '' : 'dl-ghost'}" data-holpref="${v}" aria-pressed="${(off ? 'off' : 'auto') === v}">${t}</button>`).join('')}</div></div>${cards}`;
+}
 page('shop', 'Shop', 'Spend the GIS Points you earn across Fresh on avatars, frames, titles and themes. Style only, never an exam advantage.', 'Me', (ctx, arg) => meReady(ctx, () => {
   const R = ctx.root; let k = SHOPTYPES.some(t => t[0] === arg) ? arg : 'avatar';
   R.innerHTML = `${H.head('Me', 'Cosmetic shop', 'Spend the GIS Points you earn across Fresh. Cosmetics show on your profile and the leaderboard: they never give exam advantages, just style.')}
@@ -3881,6 +3894,7 @@ page('shop', 'Shop', 'Spend the GIS Points you earn across Fresh on avatars, fra
   const draw = () => {
     const u = Auth.S.user; R.querySelector('[data-bal]').textContent = fmt(u.coins);
     q('me').innerHTML = `<div class="dl-row">${Game.avatar(u.equipped, u.name, 52)}<div><b>${esc(u.name)}</b><br>${Game.title(u.equipped) || '<span class="dl-small dl-muted">No title equipped</span>'}</div></div>`;
+    if (k === 'holiday') { q('grid').innerHTML = holidayGrid(); return; }
     const items = Auth.S.shop.filter(i => i.type === k).sort((a, b) => a.price - b.price); const eq = u.equipped[k];
     q('grid').innerHTML = `<div class="dl-shopc ${!eq ? 'dl-eq' : ''}"><div class="dl-pv"><span class="dl-small dl-muted">Default</span></div><b>Default</b><span class="dl-small dl-muted">Free</span><button type="button" class="dl-btn dl-ghost dl-sm" data-eq="" ${!eq ? 'disabled' : ''}>${!eq ? 'Equipped' : 'Use default'}</button></div>` +
       items.map(it => { const own = u.owned.includes(it.id), on = eq === it.id; return `<div class="dl-shopc ${on ? 'dl-eq' : ''}"><div class="dl-pv">${prev(it)}</div><b>${esc(it.name)}</b><span class="dl-small dl-muted">${esc(it.desc || '')}</span>${own ? `<button type="button" class="dl-btn ${on ? 'dl-ghost' : ''} dl-sm" data-eq="${esc(it.id)}" ${on ? 'disabled' : ''}>${on ? 'Equipped' : 'Equip'}</button>` : `<button type="button" class="dl-btn dl-warm dl-sm ${u.coins < it.price ? 'dl-cant' : ''}" data-buy="${esc(it.id)}" aria-label="Buy ${esc(it.name)} for ${fmt(it.price)} GIS Points">${fmt(it.price)} pts</button>`}</div>`; }).join('');
@@ -3888,6 +3902,8 @@ page('shop', 'Shop', 'Spend the GIS Points you earn across Fresh on avatars, fra
   wireChoice(q('tabs'), v => { k = v; draw(); });
   q('grid').onclick = async e => {
     const b = e.target.closest('button'); if (!b || b.disabled) return;
+    if (b.dataset.holpref) { const h = window.DTHol.setPref(b.dataset.holpref); toast(b.dataset.holpref === 'off' ? 'Holiday looks switched off' : h ? `${holName(h, Game.theme())} is on` : 'Holiday looks will come on by themselves'); draw(); return; }
+    if (b.dataset.holtry) { document.documentElement.setAttribute('data-dl-holiday', b.dataset.holtry); toast('Previewing for 6 seconds'); clearTimeout(window.__holTry); window.__holTry = setTimeout(() => { window.DTHol.apply(); }, 6000); return; }
     try {
       if (b.dataset.buy) { const it = Game.item(b.dataset.buy); if (Auth.S.user.coins < it.price) { toast(`You need ${fmt(it.price - Auth.S.user.coins)} more GIS Points`); return; } b.disabled = true; const j = await Api.call('buy', { id: it.id }); Auth.apply(j); const j2 = await Api.call('equip', { slot: it.type, id: it.id }); Auth.apply(j2); toast(`Unlocked ${it.name}`); }
       else if (b.dataset.eq !== undefined) { const j = await Api.call('equip', { slot: k, id: b.dataset.eq }); Auth.apply(j); }

@@ -18,7 +18,7 @@
 //   - the parent site's shared files (gis-points.js …): network first with a timeout, then the cached copy.
 // Registered by js/app.js only on the real site (not on localhost/127.0.0.1, not with ?nosw).
 // Bump VERSION with every release; it must start with js/config.js VERSION (tests/precache.test.mjs checks).
-const VERSION = '2.1.0-4';
+const VERSION = '2.1.0-5';
 const SHELL = `vx-shell-${VERSION}`;
 const RUNTIME = `vx-runtime-${VERSION}`;
 const CONTENT = 'vx-content';

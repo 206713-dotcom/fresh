@@ -16,6 +16,7 @@ Keep chemistry and biology terms in English.
 - Freshly and GIS Points (gis-points.js, freshly/) float over every page. On phones they step aside while the student scrolls down and whenever they would cover one of the page's own controls (a tab, a play button); Freshly's hello waits while a guide or dialog is open or it would cover a control.
 - fresh-tools.js (repo root) holds two tools shared by Elements and Physics: Keep your progress (`FreshBackup`: a backup file of the site's browser storage, opened again on any device; a reminder after a week) and Report a mistake (`FreshReport`: copies the question's reference and opens the subject's contact form). Nothing is sent by the page.
 - Keep the repo small enough for GitHub Pages: narration audio is MP3 only (no WAV/WebM).
+- MP3s never go in this repo. They live in github.com/Junyi-chai/fresh-media at the same path they would have here, and code loads them from https://junyi-chai.github.io/fresh-media/<path>. Timing and caption files (JSON, VTT) stay here.
 - Performance matters. Pages must not lag; prefer lighter effects over heavier ones.
 - Keep added features tidy and simple enough for anyone. No clutter.
 

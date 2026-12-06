@@ -53,7 +53,7 @@ function instrumentPage(){
 function playRoomAudio(id,status,container,label){
  stopExploration();
  const version=playbackRevision;
- const player=new Audio('audio/'+id+'.mp3');
+ const player=new Audio('https://junyi-chai.github.io/fresh-media/subjects/music/audio/'+id+'.mp3');
  if(container){
   player.controls=true;
   player.setAttribute('aria-label',label||'Audio example');
@@ -123,7 +123,7 @@ let mixerContext;
 const stemBuffers=new Map();
 async function loadStem(id){
  if(!stemBuffers.has(id)){
-  const pending=fetch('audio/'+id+'.mp3').then(response=>{
+  const pending=fetch('https://junyi-chai.github.io/fresh-media/subjects/music/audio/'+id+'.mp3').then(response=>{
    if(!response.ok)throw Error('Audio unavailable');
    return response.arrayBuffer();
   }).then(data=>mixerContext.decodeAudioData(data)).catch(error=>{stemBuffers.delete(id);throw error;});

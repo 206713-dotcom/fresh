@@ -1823,7 +1823,8 @@
     function hasClip(i) { return !!clipMeta(i) && !clipBad[i]; }
     function clipDur(i) { return measured[i] || (clipMeta(i) ? clipMeta(i).duration : 0); }
     function clipUrls(i) {
-      var f = String(clipMeta(i).file), wav = f.replace(/\.(webm|wav)$/i, ".mp3"); /* every clip is one .mp3 now */
+      var f = String(clipMeta(i).file), wav = f.replace(/\.(webm|wav)$/i, ".mp3") /* every clip is one .mp3 now */
+        .replace(/^(\.\.?\/)?assets\/videos\/audio\//, "https://junyi-chai.github.io/fresh-media/subjects/business/assets/videos/audio/"); /* MP3 narration lives in the fresh-media repo (keeps Fresh under the GitHub Pages 1 GB limit) */
       return { webm: new URL(wav, root).href, wav: new URL(wav, root).href };
     }
     /* Clips are fetched whole and played from blob: URLs, so seeking works even on a static server that ignores

@@ -467,7 +467,7 @@
       if (!REC) return null;   // index still loading: the browser voice speaks for now
       const r = REC[f.lecture + '|' + f.title], says = f.scenes.map(s => s.say || '');
       rec = r && r.s === fnv(says.join('\n')) && r.d.length === says.length
-        ? { url: 'audio/films/' + r.f + '.mp3', d: r.d, at: r.d.map((x, k) => r.d.slice(0, k).reduce((a, b) => a + b, 0)) } : null;
+        ? { url: 'https://junyi-chai.github.io/fresh-media/beyond/audio/films/' + r.f + '.mp3', d: r.d, at: r.d.map((x, k) => r.d.slice(0, k).reduce((a, b) => a + b, 0)) } : null;
       return rec;
     };
     const recStop = () => { if (recOn && recEl) recEl.pause(); recOn = false; };

@@ -4605,7 +4605,8 @@
       if (/^\.\//.test(indexFile)) indexFile = "../" + indexFile.slice(2);
       else if (!/^(\.\.\/|\/|https?:|blob:)/.test(indexFile)) indexFile = "../" + indexFile;
       var wavFile = /\.webm$/i.test(indexFile) ? indexFile.replace(/\.webm$/i, ".wav") : indexFile;
-      var preferred = indexFile.replace(/\.(wav|webm)$/i, ".mp3"); /* every clip is one .mp3 now */
+      var preferred = indexFile.replace(/\.(wav|webm)$/i, ".mp3") /* every clip is one .mp3 now */
+        .replace(/^(\.\.?\/)?assets\/videos\/audio\//, "https://junyi-chai.github.io/fresh-media/subjects/business/assets/videos/audio/"); /* MP3 narration lives in the fresh-media repo (keeps Fresh under the GitHub Pages 1 GB limit) */
       clip.__ecvResolved = {
         file: preferred,
         duration: clip.duration,

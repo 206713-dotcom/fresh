@@ -265,7 +265,7 @@ const Game = {
 };
 
 /* ---------- privacy: what is saved, and deleting it ---------- */
-const PRIV_UPDATED = '25 November 2026';
+const PRIV_UPDATED = '5 December 2026';
 const Privacy = {
   groups() {
     let all = []; try { all = Object.keys(localStorage).filter(k => /^rm/.test(k)); } catch (e) { } const has = re => all.filter(k => re.test(k));

@@ -100,7 +100,20 @@ page('leaderboard', 'Leaderboard', 'You, your friends and the class board your t
 }));
 
 /* ---------------- SHOP ---------------- */
-const SHOPTYPES = [['avatar', 'Avatars'], ['frame', 'Frames'], ['title', 'Titles'], ['theme', 'Themes']];
+const SHOPTYPES = [['avatar', 'Avatars'], ['frame', 'Frames'], ['title', 'Titles'], ['theme', 'Themes'], ['holiday', 'Holidays']];
+/* free holiday looks (window.DTHol, set up in the page head): they switch on by themselves and wear the bought theme's colours */
+const HOL_ADJ = { gold: 'Golden', sunset: 'Sunset', violet: 'Violet', carbon: 'Carbon' };
+const holName = (h, th) => (HOL_ADJ[th] ? HOL_ADJ[th] + ' ' : '') + h.name;
+const holDate = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+function holidayGrid() {
+  const DH = window.DTHol; if (!DH) return '<p class="dl-muted">Holiday looks are not available on this page.</p>';
+  const now = Date.now(), th = Game.theme(), cur = DH.current(now), off = DH.pref() === 'off';
+  const cards = DH.list.map(h => { const on = cur && cur.id === h.id, live = DH.live(h, now), nx = DH.next(h, now);
+    return `<div class="dl-shopc dl-holc ${on ? 'dl-eq' : ''}"><div class="dl-pv"><span class="dl-holsw" data-hol="${h.id}"></span></div><b>${esc(holName(h, th))}</b><span class="dl-small dl-muted">${esc(h.when)}</span>
+     <span class="dl-small"><b>Free</b> · ${on ? 'on now' : live && off ? 'switched off' : nx ? 'next on ' + holDate(nx) : 'every year'}</span><button type="button" class="dl-btn dl-ghost dl-sm" data-holtry="${h.id}">Preview</button></div>`; }).join('');
+  return `<div class="dl-card dl-holbar"><div><b>Holiday looks are free</b><p class="dl-small dl-muted">Each one comes on by itself during its holiday and wears the colours of the theme you have on${HOL_ADJ[th] ? ` (${esc(HOL_ADJ[th])} now, so you get ${esc(cur ? holName(cur, th) : 'a ' + HOL_ADJ[th].toLowerCase() + ' version of each one')})` : ''}. Buy a theme and every holiday comes in that colour too.</p></div>
+    <div class="dl-row">${[['auto', 'On automatically'], ['off', 'Off']].map(([v, t]) => `<button type="button" class="dl-btn dl-sm ${(off ? 'off' : 'auto') === v ? '' : 'dl-ghost'}" data-holpref="${v}" aria-pressed="${(off ? 'off' : 'auto') === v}">${t}</button>`).join('')}</div></div>${cards}`;
+}
 page('shop', 'Shop', 'Spend the GIS Points you earn across Fresh on avatars, frames, titles and themes. Style only, never an exam advantage.', 'Me', (ctx, arg) => meReady(ctx, () => {
   const R = ctx.root; let k = SHOPTYPES.some(t => t[0] === arg) ? arg : 'avatar';
   R.innerHTML = `${H.head('Me', 'Cosmetic shop', 'Spend the GIS Points you earn across Fresh. Cosmetics show on your profile and the leaderboard: they never give exam advantages, just style.')}
@@ -112,6 +125,7 @@ page('shop', 'Shop', 'Spend the GIS Points you earn across Fresh on avatars, fra
   const draw = () => {
     const u = Auth.S.user; R.querySelector('[data-bal]').textContent = fmt(u.coins);
     q('me').innerHTML = `<div class="dl-row">${Game.avatar(u.equipped, u.name, 52)}<div><b>${esc(u.name)}</b><br>${Game.title(u.equipped) || '<span class="dl-small dl-muted">No title equipped</span>'}</div></div>`;
+    if (k === 'holiday') { q('grid').innerHTML = holidayGrid(); return; }
     const items = Auth.S.shop.filter(i => i.type === k).sort((a, b) => a.price - b.price); const eq = u.equipped[k];
     q('grid').innerHTML = `<div class="dl-shopc ${!eq ? 'dl-eq' : ''}"><div class="dl-pv"><span class="dl-small dl-muted">Default</span></div><b>Default</b><span class="dl-small dl-muted">Free</span><button type="button" class="dl-btn dl-ghost dl-sm" data-eq="" ${!eq ? 'disabled' : ''}>${!eq ? 'Equipped' : 'Use default'}</button></div>` +
       items.map(it => { const own = u.owned.includes(it.id), on = eq === it.id; return `<div class="dl-shopc ${on ? 'dl-eq' : ''}"><div class="dl-pv">${prev(it)}</div><b>${esc(it.name)}</b><span class="dl-small dl-muted">${esc(it.desc || '')}</span>${own ? `<button type="button" class="dl-btn ${on ? 'dl-ghost' : ''} dl-sm" data-eq="${esc(it.id)}" ${on ? 'disabled' : ''}>${on ? 'Equipped' : 'Equip'}</button>` : `<button type="button" class="dl-btn dl-warm dl-sm ${u.coins < it.price ? 'dl-cant' : ''}" data-buy="${esc(it.id)}" aria-label="Buy ${esc(it.name)} for ${fmt(it.price)} GIS Points">${fmt(it.price)} pts</button>`}</div>`; }).join('');
@@ -119,6 +133,8 @@ page('shop', 'Shop', 'Spend the GIS Points you earn across Fresh on avatars, fra
   wireChoice(q('tabs'), v => { k = v; draw(); });
   q('grid').onclick = async e => {
     const b = e.target.closest('button'); if (!b || b.disabled) return;
+    if (b.dataset.holpref) { const h = window.DTHol.setPref(b.dataset.holpref); toast(b.dataset.holpref === 'off' ? 'Holiday looks switched off' : h ? `${holName(h, Game.theme())} is on` : 'Holiday looks will come on by themselves'); draw(); return; }
+    if (b.dataset.holtry) { document.documentElement.setAttribute('data-dl-holiday', b.dataset.holtry); toast('Previewing for 6 seconds'); clearTimeout(window.__holTry); window.__holTry = setTimeout(() => { window.DTHol.apply(); }, 6000); return; }
     try {
       if (b.dataset.buy) { const it = Game.item(b.dataset.buy); if (Auth.S.user.coins < it.price) { toast(`You need ${fmt(it.price - Auth.S.user.coins)} more GIS Points`); return; } b.disabled = true; const j = await Api.call('buy', { id: it.id }); Auth.apply(j); const j2 = await Api.call('equip', { slot: it.type, id: it.id }); Auth.apply(j2); toast(`Unlocked ${it.name}`); }
       else if (b.dataset.eq !== undefined) { const j = await Api.call('equip', { slot: k, id: b.dataset.eq }); Auth.apply(j); }
@@ -315,10 +331,10 @@ page('admin', 'Teacher tools', 'Write announcements, set goals, add questions, r
 /* ---------------- PRIVACY ---------------- */
 page('privacy', 'Privacy & your data', 'What is saved in this browser, what is never collected, the links you share, and how to delete your data.', 'Me', ctx => {
   const R = ctx.root;
-  R.innerHTML = `${H.head('Me · About', 'Privacy notice', `Short version: everything you do here is saved in your own browser and nowhere else. No accounts, no cookies, no tracking, no adverts. Last updated ${PRIV_UPDATED}.`)}
+  R.innerHTML = `${H.head('Me · About', 'Privacy notice', `Short version: everything you do here is saved in your own browser and nowhere else. No accounts, no cookies, no adverts. Page visits are only counted anonymously. Last updated ${PRIV_UPDATED}.`)}
   <div class="dl-grid dl-g2">
-   ${H.card('What is saved, and where', `<p>Only in this browser, on this device, using its built-in storage (localStorage). The site has no server or database, and nothing you do is sent to the website, to the school, or to anyone else.</p>${H.ul(['<b>Your progress</b>: syllabus ticks, lessons done, quiz and challenge scores, written-question marks, sketches.', '<b>Your game stats</b>: XP, streak, cosmetics, and the display name you pick.', '<b>Friends you add</b>: their card (display name, avatar, scores).', '<b>Class updates</b> you open: your teacher\'s announcements, goals, questions and class board.'])}<p class="dl-small dl-muted">Tip: use a nickname as your display name. You are never asked for your real name, email, student number or password.</p>`)}
-   ${H.card('What is not collected', `${H.ul(['No sign-in, email address, student number or password.', 'No cookies, analytics, tracking pixels or adverts.', 'No location, camera, microphone or contacts.', 'No outside services: the fonts and the 3D library are part of the site, so your browser does not contact Google or any other company while you revise.'])}<p class="dl-small dl-muted">The only outside links are to Cambridge (syllabus and past papers) and past-paper archives, and those open only when you click them.</p>`)}
+   ${H.card('What is saved, and where', `<p>Only in this browser, on this device, using its built-in storage (localStorage). The site has no server or database, and your progress is never sent to the website, to the school, or to anyone else.</p>${H.ul(['<b>Your progress</b>: syllabus ticks, lessons done, quiz and challenge scores, written-question marks, sketches.', '<b>Your game stats</b>: XP, streak, cosmetics, and the display name you pick.', '<b>Friends you add</b>: their card (display name, avatar, scores).', '<b>Class updates</b> you open: your teacher\'s announcements, goals, questions and class board.'])}<p class="dl-small dl-muted">Tip: use a nickname as your display name. You are never asked for your real name, email, student number or password.</p>`)}
+   ${H.card('What is not collected', `${H.ul(['No sign-in, email address, student number or password.', 'No cookies, tracking pixels or adverts.', 'Page visits are counted with GoatCounter, as on every Fresh page: the page address, the site you came from, your browser, screen size and approximate country. It sets no cookies, does not store your IP address and cannot identify you.', 'No location, camera, microphone or contacts.', 'The fonts and the 3D library are part of the site, so your browser does not contact Google while you revise.'])}<p class="dl-small dl-muted">The only outside links are to Cambridge (syllabus and past papers) and past-paper archives, and those open only when you click them.</p>`)}
    ${H.card('Links you share', `${H.ul(['<b>Sync link</b>: holds a copy of your progress so you can open it on your other devices. The data sits after the # in the link, and browsers never send that part to a website. Keep it private: anyone with it can copy your progress, though they cannot change yours.', '<b>Card link</b>: holds only your display name, avatar and scores. Share it with people you want on your leaderboard.', '<b>Class board</b>: your teacher only sees your card if you send it to them yourself.'])}<p class="dl-small dl-muted">A link you have already sent is a copy. Deleting data here cannot recall it, so ask the person to remove you (friends can tap your name, then "Remove from my leaderboard").</p>`)}
    ${H.card('Teachers and admins', '<p>Class updates are written on the admin\'s own device, signed with their admin key, and shared as a link. The site checks the signature so nobody can fake one. The admin key and drafts never leave the admin\'s device unless they copy the backup themselves.</p><p class="dl-small dl-muted">Questions about this notice: ask your D&amp;T teacher. RM Revise, where these tools began, was made by a student.</p>')}
   </div>

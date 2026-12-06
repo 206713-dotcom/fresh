@@ -18,12 +18,21 @@ Fresh is a student-led organisation. These are the people who run it and the peo
 | Ian Lee | Physics and Elements Lead | [Twistor Physics](https://gisfresh.me/subjects/physics.html) · [Since 1958](https://gisfresh.me/since-1958/) | [Elements](https://gisfresh.me/subjects/elements/) |
 | danny7074210-jpg (GitHub) | Biology Lead | [Fresh Biology](https://gisfresh.me/subjects/biology.html) |
 | linze933-spec (GitHub) | Computer Science, Python and MathQuest Lead | [IGCSE Computer Science](https://gisfresh.me/subjects/igcse-cs/) · [PyQuest](https://gisfresh.me/subjects/pyquest/) · [MathQuest & Vertex Maths](https://gisfresh.me/subjects/mathquest/) |
-| Alexey Lykosov | Design & Technology Lead | [RM Revise](https://gisfresh.me/subjects/design-and-technology/legacy.html) |
+| PENGUINPLAZE (GitHub) | Design & Technology Lead | [Blueprint](https://gisfresh.me/subjects/design-and-technology/) |
 | Cindy Liu | Music | [Score Room](https://gisfresh.me/subjects/music/) |
 | Fresh team | Shared work | [Blueprint](https://gisfresh.me/subjects/design-and-technology/index.html#enter) · [Fresh Mathematics](https://gisfresh.me/subjects/mathematics.html) · [Fresh Sociology](https://gisfresh.me/subjects/sociology.html) · [Fresh SAT](https://gisfresh.me/subjects/sat/) · Freshly |
 | Luke Huang | UI Design | [Fresh](https://gisfresh.me/) |
 
 Since 1958 was made by Team Concinendial: Semin Cheon (Managing Head), Ian Lee (Team Leader) and Junyi Chai (Advisor for mobile experience). The full list, site by site, is under [Who built what](#who-built-what).
+
+## Two repositories
+
+Fresh is split across two repositories so the site stays under the GitHub Pages 1 GB limit:
+
+- **[206713-dotcom/fresh](https://github.com/206713-dotcom/fresh)** (this one): every page, script, style and data file, served at gisfresh.me.
+- **[Junyi-chai/fresh-media](https://github.com/Junyi-chai/fresh-media)**: every MP3 (narration and sound), served at https://junyi-chai.github.io/fresh-media/. Each file sits at the same path it would have here, for example `subjects/chemistry/audio/vl/igcse-t1.mp3`.
+
+New MP3s go in fresh-media, not here. Their timing and caption files (JSON, VTT) stay here.
 
 ## Why we built Fresh
 
@@ -111,7 +120,7 @@ PyQuest opens directly to the IGCSE 0478 study area. Choose a topic from Paper 1
 
 RM Revise covers Product Design and Resistant Materials. Use the learning path, syllabus checklist, topic quizzes, flashcards and 3D workshop to connect material choices and workshop processes to design decisions. Start by picking a material or process and explaining why it suits a particular product. [Open RM Revise](https://gisfresh.me/subjects/design-and-technology/)
 
-**How AI helped.** AI supported the Fresh integration by checking the app’s routes and assets under the custom domain and linking its shop to the shared balance. Students can earn points in RM Revise and spend points earned while studying another Fresh subject. Alexey Lykosov created and maintains RM Revise. [RM Revise source project](https://github.com/PENGUINPLAZE/RM_REVISION)
+**How AI helped.** AI supported the Fresh integration by checking the app’s routes and assets under the custom domain and linking its shop to the shared balance. Students can earn points in RM Revise and spend points earned while studying another Fresh subject. [Original D&T source project](https://github.com/PENGUINPLAZE/RM_REVISION)
 
 ### Geography (0460)
 
@@ -202,7 +211,7 @@ Fresh brings together sites made by different students. The website keeps names 
 | [MathQuest & Vertex Maths](https://gisfresh.me/subjects/mathquest/) | Mathematics | linze933-spec (GitHub) |
 | [IGCSE Computer Science](https://gisfresh.me/subjects/igcse-cs/) | Computer Science | linze933-spec (GitHub), Lucas Tan |
 | [PyQuest](https://gisfresh.me/subjects/pyquest/) | Python | linze933-spec (GitHub) |
-| [RM Revise](https://gisfresh.me/subjects/design-and-technology/legacy.html) | Design & Technology | Alexey Lykosov |
+| [Blueprint](https://gisfresh.me/subjects/design-and-technology/) | Design & Technology | PENGUINPLAZE |
 | [Blueprint](https://gisfresh.me/subjects/design-and-technology/index.html#enter) | Design & Technology | Fresh team |
 | [Fresh Mathematics](https://gisfresh.me/subjects/mathematics.html) | Mathematics | Fresh team |
 | [Fresh Sociology](https://gisfresh.me/subjects/sociology.html) | Sociology | Fresh team |

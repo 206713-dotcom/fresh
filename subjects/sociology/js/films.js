@@ -111,7 +111,7 @@
       <details class="film-script"><summary>Read the script</summary><ol>${f.scenes.map(s => `<li>${esc(s[0])}</li>`).join('')}</ol></details>`;
     const c = root.querySelector('canvas'), g = c.getContext('2d'), cap = root.querySelector('.film-cap'), bar = root.querySelector('input'), time = root.querySelector('.film-time'), pp = root.querySelector('.film-pp'), big = root.querySelector('.film-big'), rateB = root.querySelector('.film-rate'), voiceB = root.querySelector('.film-voice');
     let T = 0, playing = false, raf = 0, last = 0, rate = 1, dead = false, spoken = -1, voice = false;
-    const rec = VOICED[name], clips = rec ? f.scenes.map((x, i) => { const a = new Audio(`audio/${name}/${i + 1}.${rec.ext}?v=${VOICE_V}`); a.preload = 'auto'; return a; }) : null;
+    const rec = VOICED[name], clips = rec ? f.scenes.map((x, i) => { const a = new Audio(`https://junyi-chai.github.io/fresh-media/subjects/sociology/audio/${name}/${i + 1}.${rec.ext}?v=${VOICE_V}`); a.preload = 'auto'; return a; }) : null;
     try { voice = rec ? localStorage.getItem('soc.film.rec') !== 'off' : localStorage.getItem('soc.film.voice') === 'on'; } catch (e) { voice = !!rec; }
     const vLabel = () => 'Voice: ' + (voice ? 'on' : 'off');
     if (voiceB) { voiceB.setAttribute('aria-pressed', voice); voiceB.textContent = vLabel(); }
