@@ -1419,14 +1419,16 @@
     }
     /* Clips are fetched whole and played from blob: URLs, so seeking works even on a static server that ignores
        byte ranges. The compressed .webm (Opus) is preferred; the .wav is the fallback. */
+    var blobUrls = {};
+    function cachedClipUrl(i) { return blobUrls["" + i] || null; }
     function getClip(i, wavOnly) {
       var key = i + (wavOnly ? "w" : "");
       if (blobs[key]) return blobs[key];
       var u = clipUrls(i), first = (CAN_OPUS && !wavOnly) ? u.webm : u.wav;
       var pr = fetchBlob(first).catch(function (e) { if (first === u.wav) throw e; return fetchBlob(u.wav); })
-        .then(function (b) { return URL.createObjectURL(b); });
+        .then(function (b) { var ou = URL.createObjectURL(b); blobUrls[key] = ou; return ou; });
       blobs[key] = pr;
-      pr.catch(function () { delete blobs[key]; });
+      pr.catch(function () { delete blobs[key]; delete blobUrls[key]; });
       return pr;
     }
 
@@ -1437,7 +1439,7 @@
       total = 0;
       scenes.forEach(function (s, i) {
         var d = sceneDur(i);
-        if (voiceOn) d = Math.max(d, hasClip(i) ? clipDur(i) + .5 : speechEst(i));
+        if (voiceOn) d = hasClip(i) ? clipDur(i) + .6 : Math.max(d, speechEst(i));
         L[i] = d; O[i] = total; total += d;
       });
       marksEl.innerHTML = scenes.map(function (s, i) { return i ? '<i style="left:' + (O[i] / total * 100).toFixed(3) + '%"></i>' : ""; }).join("");
@@ -1467,7 +1469,9 @@
         narr.mode = "clip";
         if (offset >= clipDur(i) - .15) { narr.state = "done"; return; }
         narr.state = "loading"; narr.waitStart = performance.now();
-        getClip(i).then(function (url) {
+        var cached = cachedClipUrl(i);
+        if (cached) playClip(cached, offset, tok, i);
+        else getClip(i).then(function (url) {
           if (tok !== narr.token || dead) return;
           playClip(url, offset, tok, i);
         }, function () { if (tok === narr.token) clipFailed(i, offset); });
@@ -1477,12 +1481,16 @@
       startSpeech(offset, fromSentence, tok);
     }
     function playClip(url, offset, tok, i) {
-      if (narr.src !== url) { narr.src = url; aud.src = url; }
+      var switched = narr.src !== url;
+      if (switched) { narr.src = url; aud.src = url; }
+      aud.defaultPlaybackRate = speed; aud.playbackRate = speed;
+      function measure() {
+        if (isFinite(aud.duration) && aud.duration > 0 && Math.abs((measured[i] || 0) - aud.duration) > .05) { measured[i] = aud.duration; computeTimeline(); }
+      }
       function go() {
         if (tok !== narr.token) return;
-        if (isFinite(aud.duration) && aud.duration > 0 && Math.abs((measured[i] || 0) - aud.duration) > .05) { measured[i] = aud.duration; computeTimeline(); }
+        measure();
         try { if (Math.abs(aud.currentTime - offset) > .05) aud.currentTime = offset; } catch (e) {}
-        aud.defaultPlaybackRate = speed; aud.playbackRate = speed;
         if (!playing) { narr.state = "paused"; return; }
         var pr = aud.play();
         if (pr && pr.catch) pr.catch(function (err) {
@@ -1491,7 +1499,16 @@
           else if (err && err.name !== "AbortError") clipFailed(i, offset);
         });
       }
-      if (aud.readyState >= 1) go(); else aud.addEventListener("loadedmetadata", function once() { aud.removeEventListener("loadedmetadata", once); go(); });
+      if (switched && offset <= .05) {
+        /* fresh clip, no seek needed: start in this same tick instead of waiting on loadedmetadata.
+           The one-shot listener keeps the duration measurement up to date once metadata arrives. */
+        aud.addEventListener("loadedmetadata", function once() { aud.removeEventListener("loadedmetadata", once); measure(); });
+        go();
+        return;
+      }
+      if (aud.readyState >= 1) { go(); return; }
+      /* need metadata to seek: attach the one-shot before any state check can miss the event */
+      aud.addEventListener("loadedmetadata", function once() { aud.removeEventListener("loadedmetadata", once); go(); });
     }
     function clipFailed(i, offset) {
       /* a .webm that will not decode gets one more try as .wav, then speech synthesis takes the scene */
@@ -1950,7 +1967,7 @@
       stopNarr();
       try { aud.removeAttribute("src"); aud.load(); } catch (e) {}
       Object.keys(blobs).forEach(function (k) { blobs[k].then(function (u) { URL.revokeObjectURL(u); }, function () {}); });
-      blobs = {}; measured = {}; clipBad = {};
+      blobs = {}; blobUrls = {}; measured = {}; clipBad = {};
       playing = false; ended = false; started = false; seenOnScreen = false;
       idx = 0; local = 0; capText = null; uiPos = -1; uiScene = -1; fadeAt = 0; playStart = 0; endStart = 0;
       quizHide();
@@ -2009,6 +2026,7 @@
       stopNarr();
       try { aud.removeAttribute("src"); aud.load(); } catch (e) {}
       Object.keys(blobs).forEach(function (k) { blobs[k].then(function (u) { URL.revokeObjectURL(u); }, function () {}); });
+      blobUrls = {};
       if (io) io.disconnect(); if (ro) ro.disconnect(); else window.removeEventListener("resize", render);
       document.removeEventListener("visibilitychange", onVis);
       document.removeEventListener("fullscreenchange", onFs);
