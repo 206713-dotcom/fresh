@@ -2,7 +2,7 @@ import { groupedQuestions, setupClearWriting, setupNewQuestion } from './questio
 import { countWords, papers, rubricVersion, tasks } from './practice.mjs?v=section-bank';
 import { setupLearningTools, setupNotebook, setupReadingLab, updateMetrics } from './learning.mjs?v=integrated-tools';
 import { read, write as writeStorage } from './storage.mjs';
-import { setupWorkshop } from './workshop.mjs?v=question-bank';
+import { setupWorkshop } from './workshop.mjs?v=photo-import';
 import { setupTechniqueQuiz } from './technique-quiz.mjs?v=expanded';
 import { wireSectionQuiz } from './section-quiz.mjs?v=integrated';
 import { readAttempt, timeRemaining } from './exam.mjs';
@@ -20,6 +20,13 @@ let remaining;
 let deadline;
 let interval;
 let attempt;
+
+const photoPanel = get('desk-photo-import');
+const photoButton = get('desk-photo');
+photoPanel.innerHTML = AnswerPhotoImport.markup('desk-ocr');
+const resetPhoto = AnswerPhotoImport.wire(photoPanel, photoButton, editor, () => attempt ?? task);
+photoButton.hidden = false;
+window.addEventListener('hashchange', resetPhoto);
 
 function write(key, value, messageTarget = storage) {
   writeStorage(key, value, messageTarget);
@@ -335,6 +342,7 @@ function showAttempt() {
   select.disabled = Boolean(attempt);
   get('desk-new-question').disabled = select.disabled;
   editor.readOnly = Boolean(attempt && !active);
+  resetPhoto();
   get('desk-clear').disabled = editor.readOnly;
   editor.spellcheck = !attempt;
   editor.setAttribute('autocorrect', attempt ? 'off' : 'on');

@@ -145,35 +145,7 @@ function timedView() {
     </div>
     <textarea id="timed-answer" rows="10" aria-describedby="draft-status"></textarea>
     <div id="photo-import">
-      <input type="file" accept="image/jpeg,image/png,image/webp" hidden>
-      <p role="status" class="photo-import-status"></p>
-      <div data-photo-workspace hidden>
-        <div class="photo-ocr-review">
-          <div data-photo-editor></div>
-          <div data-ocr-preview hidden>
-            <label for="ocr-transcript">Check and edit the transcription</label>
-            <textarea id="ocr-transcript" rows="6"></textarea>
-            <div class="actions">
-              <button class="secondary" type="button" data-correct-photo>Suggest OCR fixes with local AI</button>
-              <button class="secondary" type="button" data-insert-photo disabled>Add to response</button>
-            </div>
-            <p class="timed-meta">AI suggestions can be wrong. Compare them with your photo, especially quotations. The first use may download the same model used for marking.</p>
-            <div data-ocr-suggestion hidden>
-              <label for="ocr-suggestion">Suggested transcription</label>
-              <textarea id="ocr-suggestion" rows="6" readonly></textarea>
-              <button class="secondary" type="button" data-use-suggestion>Use suggested text</button>
-            </div>
-          </div>
-        </div>
-        <div class="actions">
-          <button class="secondary" type="button" data-scan-photo>Scan photo text</button>
-          <button class="secondary" type="button" data-cancel-photo>Close photo</button>
-        </div>
-        <label><input type="checkbox" data-handwriting-retry>
-          Retry difficult handwriting with a second local reader (about 64 MB on first use)
-        </label>
-        <div data-photo-review></div>
-      </div>
+      ${AnswerPhotoImport.markup("ocr", true)}
     </div>
     <div class="timed-controls">
       <div class="actions" id="clock-controls">
@@ -226,7 +198,7 @@ function wireTimed(section) {
   const status = $("#timer-status");
   const prompt = $("#timed-prompt");
   const draftId = () => session.topic + "/" + session.question;
-  const resetPhoto = wireLiteraturePhotoImport($("#photo-import"), $("#pick-answer-photo"), editor, draftId);
+  const resetPhoto = AnswerPhotoImport.wire($("#photo-import"), $("#pick-answer-photo"), editor, draftId, suggestOcrCorrections);
   const currentItem = () => timedTopics[session.topic].questions[session.question];
   const taskCount = () => timedTopics[session.topic].taskCount;
   const poemReader = $("#poem-reader");

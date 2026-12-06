@@ -1,7 +1,40 @@
-const wireLiteraturePhotoImport = (() => {
-  const photoTools = new URL('../photo-ocr/', document.currentScript.src);
+const AnswerPhotoImport = (() => {
+  const photoTools = new URL('./', document.currentScript.src);
 
-  function wirePhotoImport(panel, picker, editor, getDraftId) {
+  function markup(id, corrections = false) {
+    return `
+      <input type="file" accept="image/jpeg,image/png,image/webp" hidden>
+      <p role="status" class="photo-import-status"></p>
+      <div data-photo-workspace hidden>
+        <div class="photo-ocr-review">
+          <div data-photo-editor></div>
+          <div data-ocr-preview hidden>
+            <label for="${id}-transcript">Check and edit the transcription</label>
+            <textarea id="${id}-transcript" rows="6"></textarea>
+            <div class="actions">
+              ${corrections ? `<button class="secondary" type="button" data-correct-photo>Suggest OCR fixes with local AI</button>` : ""}
+              <button class="secondary" type="button" data-insert-photo disabled>Add to response</button>
+            </div>
+            ${corrections ? `<p class="timed-meta">AI suggestions can be wrong. Compare them with your photo, especially quotations. The first use may download the same model used for marking.</p>
+            <div data-ocr-suggestion hidden>
+              <label for="${id}-suggestion">Suggested transcription</label>
+              <textarea id="${id}-suggestion" rows="6" readonly></textarea>
+              <button class="secondary" type="button" data-use-suggestion>Use suggested text</button>
+            </div>` : ""}
+          </div>
+        </div>
+        <div class="actions">
+          <button class="secondary" type="button" data-scan-photo>Scan photo text</button>
+          <button class="secondary" type="button" data-cancel-photo>Close photo</button>
+        </div>
+        <label><input type="checkbox" data-handwriting-retry>
+          Retry difficult handwriting with a second local reader (about 64 MB on first use)
+        </label>
+        <div data-photo-review></div>
+      </div>`;
+  }
+
+  function wire(panel, picker, editor, getDraftId, suggestCorrections) {
     const fileInput = panel.querySelector("input[type=file]");
     const workspace = panel.querySelector("[data-photo-workspace]");
     const editorHost = workspace.querySelector("[data-photo-editor]");
@@ -14,8 +47,8 @@ const wireLiteraturePhotoImport = (() => {
     const insert = preview.querySelector("[data-insert-photo]");
     const correct = preview.querySelector("[data-correct-photo]");
     const suggestion = preview.querySelector("[data-ocr-suggestion]");
-    const proposed = suggestion.querySelector("textarea");
-    const useSuggestion = suggestion.querySelector("[data-use-suggestion]");
+    const proposed = suggestion?.querySelector("textarea");
+    const useSuggestion = suggestion?.querySelector("[data-use-suggestion]");
     const status = panel.querySelector("[role=status]");
     let request = 0;
     let loading = false;
@@ -26,6 +59,7 @@ const wireLiteraturePhotoImport = (() => {
     let correcting = false;
 
     function clearSuggestion() {
+      if (!suggestion) return;
       suggestion.hidden = true;
       proposed.value = "";
       correct.disabled = correcting || !transcript.value.trim();
@@ -49,18 +83,20 @@ const wireLiteraturePhotoImport = (() => {
       clearSuggestion();
       preview.hidden = true;
       insert.disabled = true;
-      picker.disabled = false;
+      picker.disabled = editor.readOnly || editor.disabled;
       status.textContent = "";
     }
 
-    picker.addEventListener("click", () => fileInput.click());
+    picker.addEventListener("click", () => {
+      if (!editor.readOnly && !editor.disabled) fileInput.click();
+    });
     cancel.addEventListener("click", () => {
       reset();
       picker.focus();
     });
     fileInput.addEventListener("change", async () => {
       const file = fileInput.files[0];
-      if (!file) return;
+      if (!file || editor.readOnly || editor.disabled) return;
       reset();
       if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || !file.size || file.size > 12 * 1024 * 1024) {
         status.textContent = "Choose a JPG, PNG or WebP photo under 12 MB.";
@@ -93,7 +129,10 @@ const wireLiteraturePhotoImport = (() => {
           status.textContent = "This photo could not be opened. Try a clear JPEG or PNG.";
         }
       } finally {
-        if (request === activeRequest) loading = picker.disabled = false;
+        if (request === activeRequest) {
+          loading = false;
+          picker.disabled = editor.readOnly || editor.disabled;
+        }
       }
     });
 
@@ -108,7 +147,7 @@ const wireLiteraturePhotoImport = (() => {
       transcript.readOnly = insert.disabled = true;
       photo.setDisabled(true);
       clearSuggestion();
-      correct.disabled = true;
+      if (correct) correct.disabled = true;
 
       try {
         const { scanPhotos, transcriptOf, renderScanReview } = await import(new URL("scan.mjs", photoTools));
@@ -143,7 +182,7 @@ const wireLiteraturePhotoImport = (() => {
       status.textContent = "";
     });
 
-    correct.addEventListener("click", async () => {
+    correct?.addEventListener("click", async () => {
       const source = transcript.value;
       if (controller || correcting || preview.hidden || !source.trim()) return;
       const activeRequest = ++request;
@@ -152,7 +191,7 @@ const wireLiteraturePhotoImport = (() => {
       correcting = true;
       clearSuggestion();
       try {
-        const corrected = await suggestOcrCorrections(source,report,current);
+        const corrected = await suggestCorrections(source, report, current);
         if (!current()) return;
         if (corrected === source) {
           report("The local AI found no clear OCR fixes. You can still edit the transcription.");
@@ -170,7 +209,7 @@ const wireLiteraturePhotoImport = (() => {
       }
     });
 
-    useSuggestion.addEventListener("click", () => {
+    useSuggestion?.addEventListener("click", () => {
       if (suggestion.hidden || getDraftId() !== draftId) return;
       transcript.value = proposed.value;
       clearSuggestion();
@@ -178,10 +217,18 @@ const wireLiteraturePhotoImport = (() => {
       transcript.focus();
     });
     insert.addEventListener("click", () => {
-      if (getDraftId() !== draftId || preview.hidden || !transcript.value.trim()) return;
+      if (editor.readOnly || editor.disabled || getDraftId() !== draftId || preview.hidden || !transcript.value.trim()) return;
       const existing = editor.value.trimEnd();
-      editor.value = (existing ? existing + "\n\n" : "") + transcript.value.trim();
+      const combined = (existing ? existing + "\n\n" : "") + transcript.value.trim();
+      if (editor.maxLength >= 0 && combined.length > editor.maxLength) {
+        status.textContent = "The response would exceed " + editor.maxLength.toLocaleString() +
+          " characters. Shorten the transcription or your draft, then try again.";
+        transcript.focus();
+        return;
+      }
+      editor.value = combined;
       editor.dispatchEvent(new Event("input", { bubbles: true }));
+      if (getDraftId() !== draftId || editor.readOnly) return;
       reset();
       status.textContent = "Text added to your response.";
       editor.focus();
@@ -190,5 +237,5 @@ const wireLiteraturePhotoImport = (() => {
     return reset;
   }
 
-  return wirePhotoImport;
+  return { markup, wire };
 })();

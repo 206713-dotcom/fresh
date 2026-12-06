@@ -87,10 +87,17 @@ export function setupWorkshop(read, write) {
   const select = get('workshop-skill');
   const draft = get('workshop-draft');
   const status = get('workshop-status');
+  const photoPanel = get('workshop-photo-import');
+  const photoButton = get('workshop-photo');
+  photoPanel.innerHTML = AnswerPhotoImport.markup('workshop-ocr');
+  const resetPhoto = AnswerPhotoImport.wire(photoPanel, photoButton, draft, () => select.value);
+  photoButton.hidden = false;
+  window.addEventListener('hashchange', resetPhoto);
   groupedQuestions(select, cases, item => [item.group ?? 'Core exercises', item.id, item.title]);
 
   const steps = [...document.querySelectorAll('[data-map-step]')];
   function showStep(step, focus = false) {
+    if (step !== 'write') resetPhoto();
     for (const button of steps) {
       const current = button.dataset.mapStep === step;
       if (current) button.setAttribute('aria-current','step');
