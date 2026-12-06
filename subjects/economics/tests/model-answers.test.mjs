@@ -61,7 +61,7 @@ test('revision, successful verification and worked-answer fallback use the quest
   assert.match((await fallback(question)).modelResponse, /binding.*excess supply/);
   const full = 'A lower interest rate reduces borrowing costs, so more investment projects have an expected return greater than the cost of finance.';
   const verify = simulated([
-    'Investment increases.', '{"fullMarks":false,"fix":"Explain borrowing costs."}', full,
+    '{"answer":"Investment increases when the rate falls."}', '{"fullMarks":true,"fix":"Explain borrowing costs."}', JSON.stringify({answer:full}),
     '<think>Check the response.</think>\n{"fullMarks":true,"fix":""}'
   ], () => '');
   const result = await verify(subject);
