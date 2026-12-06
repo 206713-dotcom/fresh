@@ -182,23 +182,25 @@
       : 'The local AI could not run' + (e && e.message ? ' (' + String(e.message).slice(0, 80) + ')' : '') + ', so key words were used.';
 
   /* ================= marking a written "Q:" answer =================
-     mark(q, answer, { complete, timeoutMs, why }) -> { score, max, via: 'ai' | 'keywords' | 'rules', reason, flag,
+     mark(q, answer, { complete, timeoutMs, why, every }) -> { score, max, via: 'ai' | 'keywords' | 'rules', reason, flag,
        points: [{ text, hit, by: 'keywords' | 'ai' | 'rules', asked }], ms }
-     complete(prompt, opts) is the engine (QuilioAI.complete): resolves the reply text, or { text }. */
+     complete(prompt, opts) is the engine (QuilioAI.complete): resolves the reply text, or { text }.
+     every: true (Guided practice, js/guided.js): the AI checks every mark-scheme point and decides each one, with no
+     key-word head start; the fair-play rules still come first, and the key-word result stands only if the AI fails. */
   async function mark(q, answer, o) {
     o = o || {}; const t0 = Date.now(), base = instant(q, answer);
     const points = q.p.map((p, i) => ({ text: p[0], hit: base.hits[i], by: ZERO.has(base.flag) ? 'rules' : 'keywords', asked: false }));
     const done = (via, reason) => ({ score: Math.min(q.k, count(points.map(p => p.hit))), max: q.k, via, reason: reason || '', flag: base.flag, points, ms: Date.now() - t0, aiReady: typeof o.complete === 'function' });
     if (ZERO.has(base.flag)) return done('rules', base.reason);
     if (base.flag) return done('keywords', base.reason);
-    const need = q.k - base.score;
-    if (need <= 0) return done('keywords', 'Every mark was found by key words.');
+    const need = q.k - base.score, every = !!o.every;
+    if (need <= 0 && !every) return done('keywords', 'Every mark was found by key words.');
     if (typeof o.complete !== 'function') return done('keywords', o.why || 'The Chemistry AI is not downloaded on this device.');
-    const ans = new Set(content(answer)), list = q.p.map((p, i) => ({ i, point: p[0], keys: p[1] })).filter(it => !points[it.i].hit && (q.p.length <= 4 || mentions(it.point, it.keys, ans)));   // short schemes: ask about every missed point (own words often share no key word)
+    const ans = new Set(content(answer)), list = q.p.map((p, i) => ({ i, point: p[0], keys: p[1] })).filter(it => every || (!points[it.i].hit && (q.p.length <= 4 || mentions(it.point, it.keys, ans))));   // short schemes: ask about every missed point (own words often share no key word)
     if (!list.length) return done('keywords', 'None of the missing points is mentioned, so the AI had nothing to check.');
     try {
-      const r = await askPoints(q.q, answer, list, o.complete, o, need);
-      r.out.forEach((v, i) => { points[i].asked = true; points[i].by = 'ai'; if (v) points[i].hit = true; });
+      const r = await askPoints(q.q, answer, list, o.complete, o, every ? null : need);
+      r.out.forEach((v, i) => { points[i].asked = true; points[i].by = 'ai'; if (v || every) points[i].hit = v; });
       return done('ai', '');
     } catch (e) {
       points.forEach((p, i) => { p.hit = base.hits[i]; p.by = 'keywords'; p.asked = false; });
