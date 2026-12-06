@@ -170,7 +170,7 @@ const EconTools = (() => {
   }
 
   function loadEconomicsMarker() {
-    return load('local-marker.js?v=answer-repair-1');
+    return load('local-marker.js?v=worked-answers-2');
   }
 
   return { mount, renderMounted, loadEconomicsMarker, usesMarker };

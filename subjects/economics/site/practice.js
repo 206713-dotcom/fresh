@@ -4,7 +4,7 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const para = s => String(s || '').split(/\n\s*\n/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
   const BASE = new URL('./', location.href);   // the page lives in subjects/economics/
-  const MARKER = new URL('economics-written-marker.mjs?v=answer-repair-1', BASE).href, CACHE = new URL('marking-model-cache.js?v=2', BASE).href;
+  const MARKER = new URL('economics-written-marker.mjs?v=worked-answers-2', BASE).href, CACHE = new URL('marking-model-cache.js?v=2', BASE).href;
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   const instantPreferenceKey = 'ecbiz-economics-instant-examiner';
   let instantSelected = store.get(instantPreferenceKey, false) === true;
@@ -212,7 +212,7 @@
     const action = button.closest('[data-model-answer]');
     const status = action.querySelector('[role="status"]');
     button.disabled = true;
-    status.textContent = 'Waiting for the local AI…';
+    status.textContent = 'Opening the model answer…';
     try {
       await EconTools.loadEconomicsMarker();
       const answer = await ecbizMarking.requestModelAnswer(button.dataset.generateModelAnswer, message => {
@@ -229,7 +229,7 @@
       console.warn('Economics model answer could not be displayed', error);
       const scheme = action.closest('[data-wq]')?.querySelector('.wq-scheme');
       if (scheme) scheme.hidden = false;
-      status.textContent = 'The answer guide could not open. Use the mark scheme to review this question.';
+      status.textContent = 'Model answers could not load. Refresh the page and try again.';
     } finally {
       button.disabled = false;
     }

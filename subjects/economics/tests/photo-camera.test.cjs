@@ -1,5 +1,4 @@
 const assert = require('node:assert/strict');
-const { spawnSync } = require('node:child_process');
 const fs = require('node:fs/promises');
 const http = require('node:http');
 const os = require('node:os');
@@ -32,26 +31,41 @@ async function serve() {
     }
     try {
       const file = path.join(root, pathname.endsWith('/') ? pathname + 'index.html' : pathname);
-      response.writeHead(200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream' })
-        .end(await fs.readFile(file));
-    } catch { response.end(); }
+      const content = await fs.readFile(file);
+      response.writeHead(200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream' }).end(content);
+    } catch { response.writeHead(404).end(); }
   });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   return { server, origin: 'http://127.0.0.1:' + server.address().port };
 }
 
-async function makePhoto(output) {
+async function makePhoto(output, videoFile) {
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage({ viewport: { width: 960, height: 540 } });
     await page.setContent('<body style="background:white;margin:0"><canvas width="960" height="540"></canvas></body>');
-    await page.locator('canvas').evaluate(canvas => {
+    const luma = await page.locator('canvas').evaluate(canvas => {
       const context = canvas.getContext('2d');
+      context.fillStyle = 'white';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.fillStyle = 'black';
       context.font = 'italic 45px serif';
       context.fillText('Opportunity cost is the next best', 60, 180);
       context.fillText('alternative forgone.', 60, 250);
+      const rgba = context.getImageData(0, 0, canvas.width, canvas.height).data;
+      const rows = [];
+      for (let y = 0; y < canvas.height; y++) {
+        let row = '';
+        for (let x = 0; x < canvas.width; x++) {
+          row += String.fromCharCode(Math.round(16 + rgba[(y * canvas.width + x) * 4] * 219 / 255));
+        }
+        rows.push(row);
+      }
+      return btoa(rows.join(''));
     });
     await page.screenshot({ path: output });
+    const frame = Buffer.concat([Buffer.from('FRAME\n'), Buffer.from(luma, 'base64'), Buffer.alloc(960 * 540 / 2, 128)]);
+    await fs.writeFile(videoFile, Buffer.concat([Buffer.from('YUV4MPEG2 W960 H540 F10:1 Ip A1:1 C420\n'), frame, frame, frame]));
   } finally { await browser.close(); }
 }
 
@@ -90,18 +104,37 @@ async function verifyPhoto(browser, origin, png, camera = false) {
   await context.close();
 }
 
+async function verifyModelUI(browser, origin) {
+  const page = await browser.newPage();
+  await page.route('**/*', route => route.request().url().startsWith(origin)
+    ? route.continue() : route.abort());
+  const id = '0455-C01-P2-M02-0002';
+  const response = await page.goto(origin + economics + 'index.html#practice/question/' + id);
+  assert.equal(response.status(), 200);
+  const card = page.locator('[data-wq="' + id + '"]');
+  await card.getByRole('textbox', { name: 'Your answer' }).fill('a');
+  await card.getByRole('button', { name: 'Mark without AI' }).click();
+  await card.getByRole('button', { name: 'Generate model answer' }).click();
+  const result = card.locator('details[open]').filter({ hasText: 'Model answer' });
+  await result.waitFor();
+  assert.match(await result.textContent(), /people continue to desire more goods and services/i);
+  await page.close();
+  console.log('Passed Economics Practice → mark → model answer without a local AI download');
+}
+
 (async () => {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'ecbiz-camera-'));
   const {server, origin} = await serve();
   const png = path.join(dir, 'answer.png');
   const y4m = path.join(dir, 'answer.y4m');
   try {
-    await makePhoto(png);
-    const ffmpeg = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-loop', '1', '-i', png, '-t', '1', '-r', '10', '-pix_fmt', 'yuv420p', y4m]);
-    assert.equal(ffmpeg.status, 0, ffmpeg.stderr?.toString());
+    await makePhoto(png, y4m);
     const cameras = await chromium.launch({ args: ['--use-fake-ui-for-media-stream',
       '--use-fake-device-for-media-stream', '--use-file-for-fake-video-capture=' + y4m] });
-    try { await verifyPhoto(cameras, origin, png, true); }
+    try {
+      await verifyPhoto(cameras, origin, png, true);
+      await verifyModelUI(cameras, origin);
+    }
     finally { await cameras.close(); }
     const safari = await webkit.launch();
     try { await verifyPhoto(safari, origin, png); }

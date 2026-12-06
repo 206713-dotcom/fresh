@@ -24,6 +24,7 @@ jobs:
         shell: bash
         run: |
           base="$PWD/subjects/economics/site/ocr"
+          if [[ -s "$base/runtime/paddleocr.mjs" && -s "$base/models/en_PP-OCRv5_mobile_rec.tar" ]]; then exit 0; fi
           mkdir -p "$base/runtime" "$base/models"
           cd "$RUNNER_TEMP/ecbiz"
           npm ls onnxruntime-web --all
@@ -50,6 +51,7 @@ jobs:
       - name: Verify and commit generated OCR runtime
         shell: bash
         run: |
+          node --test subjects/economics/tests/model-answers.test.mjs
           if [[ -f subjects/economics/tests/photo-camera.test.cjs ]]; then
             "$RUNNER_TEMP/ecbiz/node_modules/.bin/playwright" install --with-deps chromium webkit
             NODE_PATH="$RUNNER_TEMP/ecbiz/node_modules" node subjects/economics/tests/photo-camera.test.cjs
