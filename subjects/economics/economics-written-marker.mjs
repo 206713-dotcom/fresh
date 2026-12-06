@@ -1,6 +1,6 @@
-import * as standard from './trained-marker.js?v=photo-answer-1';
+import * as standard from './trained-marker.js?v=answer-repair-1';
 
-export * from './trained-marker.js?v=photo-answer-1';
+export * from './trained-marker.js?v=answer-repair-1';
 
 function previewEnabled() {
   try {
@@ -32,3 +32,4 @@ export async function evaluate(question, answer, report = () => {}) {
   }
   return standard.review(question, answer, { ...grade, discussionPreview: true }, report);
 }
+
