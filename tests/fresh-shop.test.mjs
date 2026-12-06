@@ -181,6 +181,9 @@ test('fresh-themes.css: every rule waits for a worn theme, every theme is comple
   const selectors = css.replace(/@keyframes[^{]+\{(?:[^{}]*\{[^}]*\})*\s*\}/g, '').replace(/@media[^{]+\{/g, '').match(/[^{}]+(?=\{)/g).map(s => s.trim()).filter(Boolean);
   for (const sel of selectors) for (const part of sel.split(/,(?![^(]*\))/)) assert.match(part.trim(), /^html(\[data-fresh-theme|:is\(\[data-fresh-theme)/, 'scoped: ' + part.trim());
   assert.doesNotMatch(css, /fresh\.svg|fresh-bright\.svg|\.brand\b|fresh-subject-logo|art-tile|bp-mark|img\b/, 'no rule reaches the logo');
+  // the whole homepage follows the theme: the opening, the cube's faces and every panel below
+  for (const part of ['.opening', '.roll-face-front', '.directory', '.beyond-card', '.xc-home-card', '.s58', '.site-footer']) assert.ok(css.includes('.fresh-home ' + part + ' {'), part + ' is themed');
+  assert.doesNotMatch(css, /roll-logo|\.roll-face svg/, 'the logo drawn on the cube keeps its colours');
 });
 
 /* ---------- the avatar ---------- */

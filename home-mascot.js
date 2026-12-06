@@ -5,13 +5,15 @@
 //    shaking and kicking.
 // 3. Once the cube has scrolled out of sight it loses its grip and falls down the page on its own, in real time,
 //    whether or not the page is scrolling, until it lands at the very bottom of the page and lies there asleep.
-// Scrolling back up plays it all backwards. The mascot is the Shop avatar (fresh-shop.js) in its starting look,
+// Scrolling back up plays it all backwards. The mascot is the Shop avatar (fresh-shop.js). In its starting look it is
 // pre-drawn in each pose (assets/home/mascot, made by scripts/render-mascot.py), so each frame only moves one
-// picture. It is placed on the page, so it scrolls exactly with the cube and the page. Its only running loop is the
-// few seconds it takes to fall to the bottom. Decorative only.
+// picture. A student who has dressed their avatar in the Shop sees their own avatar instead, drawn once and put in
+// the same poses by home-mascot.css. It is placed on the page, so it scrolls exactly with the cube and the page.
+// Its only running loop is the few seconds it takes to fall to the bottom. Decorative only.
 (() => {
   const R = window.FreshRoll = window.FreshRoll || {};
   const FRAMES = ['sit', 't0', 't1', 't2', 't3', 't4', 'hangA', 'hangB', 'fallA', 'fallB', 'lie'];
+  const FA = 1.75;    // the mascot's picture is this many cube sides wide
   const SIT = .015;   // leaves its seat as soon as the cube starts to drop
   const CATCH = .96;  // catches the bottom edge just before the cube lands
   // Points on the pictures, as fractions of the picture's side (see scripts/render-mascot.py)
@@ -21,7 +23,11 @@
   const EDGE = [.34, 1.02];
   const header = document.querySelector('.site-header');
   const phone = matchMedia('(max-width: 760px)');
+  // What counts as the student's own look (a pet or a backdrop alone does not change the character)
+  const OWN = ['colour', 'face', 'outfit', 'hat', 'extra'];
   let el = null;
+  let av = null;        // the student's own avatar, drawn live; null while the pre-drawn pictures show
+  let ownFace = '';
   let frame = '';
   let mode = '';
   let lastFa = 0;
@@ -44,9 +50,8 @@
     el = document.createElement('div');
     el.className = 'fresh-mascot';
     el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = '<div class="fm-in">' + FRAMES.map((name) =>
-      `<img class="fm-${name}" src="assets/home/mascot/${name}.webp?v=2" alt="" draggable="false" decoding="async">`).join('') +
-      '</div><span class="fm-wind"><i></i><i></i><i></i></span>';
+    el.innerHTML = '<div class="fm-in"></div><span class="fm-wind"><i></i><i></i><i></i></span>';
+    mount();
     // a layer the width of the screen that clips sideways, so the mascot near the right edge never makes the page scroll sideways
     const layer = document.createElement('div');
     layer.className = 'fresh-mascot-layer';
@@ -57,6 +62,49 @@
     addEventListener('resize', () => { measure(); kick(); }, { passive: true });
     if ('ResizeObserver' in window) new ResizeObserver(() => { measure(); kick(); if (mode === 'lie') run(); }).observe(document.body);
     return true;
+  }
+
+  // Whose mascot it is: the student's own avatar once they have changed it in the Shop, the pictures otherwise
+  const LEAF = -11.15;   // the top of the starting look (its leaf), in avatar units above the neck
+  function dress() {
+    const shop = window.FreshShop;
+    let worn = null;
+    try { worn = shop && shop.read().equipped; } catch {}
+    av = null;
+    R.headroom = 0;
+    if (worn && OWN.some((kind) => worn[kind] !== shop.start[kind])) {
+      av = document.createElement('span');
+      av.className = 'fm-av';
+      // the character only: its pet and backdrop stay in the Shop
+      shop.avatar(av, { ...worn, pet: shop.start.pet, frame: shop.start.frame });
+      av.removeAttribute('role');
+      av.removeAttribute('aria-label');
+      ownFace = worn.face;
+      // A hat taller than the leaf needs room above it: home-opening.js starts the cube that much lower
+      let top = LEAF;
+      for (const piece of av.querySelectorAll('.fa-hg > .fa-box')) {
+        top = Math.min(top, parseFloat(piece.style.getPropertyValue('--y')) - parseFloat(piece.style.getPropertyValue('--h')) / 2);
+      }
+      R.headroom = (LEAF - top) * FA / 31;   // as a share of the cube's side (the avatar's box is 31 units)
+    }
+    if (el) mount();
+  }
+  function mount() {
+    el.classList.toggle('is-own', !!av);
+    if (av) {
+      if (lastFa) av.style.setProperty('--fa-size', lastFa.toFixed(1) + 'px');
+      el.firstElementChild.replaceChildren(av);
+      face();
+    } else {
+      el.firstElementChild.innerHTML = FRAMES.map((name) =>
+        `<img class="fm-${name}" src="assets/home/mascot/${name}.webp?v=2" alt="" draggable="false" decoding="async">`).join('');
+    }
+  }
+  dress();
+  if (window.FreshShop) addEventListener(window.FreshShop.changeEvent, () => { dress(); R.remeasure?.(); kick(); });
+  // Its own face while it sits; surprised as it falls; asleep at the bottom
+  function face() {
+    if (av) av.dataset.face = frame === 'lie' ? 'face-sleepy' : frame && frame !== 'sit' ? 'face-surprised' : ownFace;
   }
 
   // The right edge of the page's content (the subject cards), so the falling mascot can keep to the margin beside it
@@ -71,7 +119,7 @@
   }
 
   function show(next) {
-    if (next !== frame) { frame = next; el.dataset.f = next; }
+    if (next !== frame) { frame = next; el.dataset.f = next; face(); }
   }
   function setMode(next) {
     if (next === mode) return;
@@ -98,8 +146,12 @@
     el.hidden = off;
     if (off) return;
     const size = R.size;
-    const fa = size * 1.75;
-    if (fa !== lastFa) { lastFa = fa; el.style.width = el.style.height = fa.toFixed(1) + 'px'; }
+    const fa = size * FA;
+    if (fa !== lastFa) {
+      lastFa = fa;
+      el.style.width = el.style.height = fa.toFixed(1) + 'px';
+      if (av) av.style.setProperty('--fa-size', fa.toFixed(1) + 'px');
+    }
     const s = scrollY;
     // the cube's top left corner, on the page
     const at = R.along(p);

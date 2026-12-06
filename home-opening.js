@@ -75,7 +75,9 @@
     } else {
       // Wider screens: top level with the headline, right edge on the page's right margin; it lands further left,
       // but never left of where the words end
-      const top = Math.max(header.getBoundingClientRect().height + 28, title.getBoundingClientRect().top - box.top + over);
+      // (lower when the mascot sitting on it wears a tall hat: home-mascot.js says how much room it needs)
+      const top = Math.max(header.getBoundingClientRect().height + 28, title.getBoundingClientRect().top - box.top + over) +
+        (window.FreshRoll?.headroom || 0) * size;
       from = [edge - size - over, Math.min(floor, top)];
       to = [Math.min(from[0], Math.max(copyRight + gap + over, from[0] - 2.1 * size)), floor];
       fits = from[0] - over >= copyRight + gap;
@@ -92,7 +94,7 @@
     // It lands when the subjects sheet has come about two fifths of the way up the screen
     end = Math.max(220, stageTop + box.height - innerHeight * .62);
     cube.classList.add('is-placed');
-    window.FreshRoll = Object.assign(window.FreshRoll || {}, { stage, along, size, end, left: stageLeft + scrollX, top: stageTop });
+    window.FreshRoll = Object.assign(window.FreshRoll || {}, { stage, along, size, end, left: stageLeft + scrollX, top: stageTop, remeasure: scheduleMeasure });
   }
 
   function paint() {
