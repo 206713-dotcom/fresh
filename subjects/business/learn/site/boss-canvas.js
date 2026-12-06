@@ -104,16 +104,10 @@
       description: 'Zero damage taken. You are the examiner now.' }
   ];
 
+  /* One character: the student's own Fresh avatar from the main site (see placeAvatar).
+     The paid emoji skins were removed — the avatar is what the student wears. */
   var CHARACTERS = [
-    { id: 'custom', name: 'Custom Scholar', icon: '\uD83E\uDDD1\u200D\uD83C\uDF93', cost: 0, flip: false, custom: true },
-    { id: 'dino', name: 'Dino Scholar', icon: '\uD83E\uDD96', cost: 0, flip: true },
-    { id: 'knight', name: 'Business Knight', icon: '\uD83E\uDD40', cost: 30, flip: true },
-    { id: 'analyst', name: 'Chief Financial Mage', icon: '\uD83E\uDDD9\u200D♂️', cost: 80, flip: true },
-    { id: 'cyber', name: 'Audit Cyborg', icon: '\uD83E\uDD16', cost: 150, flip: false },
-    { id: 'lion', name: 'Audit Lion', icon: '\uD83E\uDD81', cost: 220, flip: true },
-    { id: 'phoenix', name: 'Phoenix Rising Intern', icon: '\uD83E\uDD85', cost: 260, flip: true },
-    { id: 'phantom', name: 'Cambridge Phantom', icon: '\uD83D\uDC7B', cost: 380, flip: true },
-    { id: 'dean', name: 'The Dean', icon: '\uD83C\uDF93', cost: 520, flip: true }
+    { id: 'custom', name: 'Your avatar', icon: '\uD83E\uDDD1\u200D\uD83C\uDF93', cost: 0, flip: false, custom: true },
   ];
 
   var AMMO_LADDER = [
@@ -408,6 +402,13 @@
     '.bb-lives{color:#9b2c23}',
     '.bb-arena-wrap{position:relative;margin-top:12px;overflow:hidden;border:1px solid #3f3f46;border-radius:16px;background:#090f19}',
     '.bb-canvas{display:block;width:100%;height:auto;touch-action:none;outline:none}',
+    /* The player is the student's Fresh avatar from the main site, a real DOM box sitting
+       over the canvas (fresh-shop.js draws it in CSS, not pixels), moved every frame.
+       Two classes: fresh-avatar.css sets .fa{position:relative} and is injected later. */
+    '.bb-arena-wrap .bb-avatar{position:absolute;left:0;top:0;z-index:2;pointer-events:none;transform-origin:50% 50%;will-change:transform}',
+    '.bb-arena-wrap .bb-avatar[hidden]{display:none}',
+    /* the boss stands on the right, so the player squares up to it instead of facing the camera */
+    '.bb-arena-wrap .bb-avatar .fa-stage{transform:rotateX(-12deg) rotateY(65deg)}',
     '.bb-canvas:focus-visible{outline:2px solid #38bdf8;outline-offset:-3px}',
     '.bb-floats{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:20;overflow:hidden}',
     '.bb-float{position:absolute;font:800 14px var(--display,inherit);text-shadow:0 2px 4px #000}',
@@ -993,6 +994,7 @@
     closeFlagDialog(st, true);
     if (st.controlsCleanup) { st.controlsCleanup(); st.controlsCleanup = null; }
     if (st.pointsCleanup) { st.pointsCleanup(); st.pointsCleanup = null; }
+    if (st.avatarCleanup) { st.avatarCleanup(); st.avatarCleanup = null; }
     if (st.motionCleanup) { st.motionCleanup(); st.motionCleanup = null; }
     st.game = null;
   }
@@ -1179,7 +1181,7 @@
     storeSet('boss_ammo', v);
   }
   function getArmour() { return findById(ARMOUR, storeGet('armour_id', 'starter')) || ARMOUR[0]; }
-  function getChar() { return findById(CHARACTERS, storeGet('char_id', 'custom')) || CHARACTERS[0]; }
+  function getChar() { return CHARACTERS[0]; }   /* one character now: the student's Fresh avatar */
   function hasJetpack() { return storeGet('jetpack_unlocked', false) === true; }
   function studyBonus() {
     var subs = storeGet('submissions', []);
@@ -1273,6 +1275,22 @@
     st.ctx = st.canvas ? st.canvas.getContext('2d') : null;
     if (!st.ctx) return;
     getArt();
+    /* the player character is the main site's avatar: fetch it once the arena exists */
+    withShop(function () { paintAvatar(st); });
+    /* the worn look changes in the main site's shop: repaint when this tab hears about it
+       (fresh:shop-change) or when another tab writes it (storage) */
+    function repaintAvatar() {
+      if (!st.avatarPainted) return;
+      st.avatarPainted = false;
+      paintAvatar(st);
+    }
+    function onShopStorage(e) { if (!e.key || e.key === 'fresh:shop:v1') repaintAvatar(); }
+    window.addEventListener('fresh:shop-change', repaintAvatar);
+    window.addEventListener('storage', onShopStorage);
+    st.avatarCleanup = function () {
+      window.removeEventListener('fresh:shop-change', repaintAvatar);
+      window.removeEventListener('storage', onShopStorage);
+    };
     var sky = st.ctx.createLinearGradient(0, 0, CANVAS_W, GROUND_Y);
     sky.addColorStop(0, '#090f19'); sky.addColorStop(1, '#280d1a');
     var floor = st.ctx.createLinearGradient(0, GROUND_Y, 0, CANVAS_H);
@@ -1911,13 +1929,9 @@
     /* Invincibility is shown as a steady dim sprite under reduced motion. */
     if (t < g.invincibleUntil) ctx.globalAlpha = reduce ? 0.6 : (Math.sin(t / 40) > 0 ? 0.35 : 0.85);
     var bob = p.isJumping || reduce ? 0 : Math.sin(ts / 80) * 2;
-    var character = getChar();
-    if (character.custom) drawScholar(ctx, bob);
-    else {
-      if (character.flip) ctx.scale(-1, 1);
-      ctx.font = '38px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(character.icon, 0, bob);
-    }
+    /* the player is the student's Fresh avatar; the drawn scholar is only the fallback
+       for the moment before fresh-shop.js has finished loading */
+    if (!placeAvatar(st, p, bob, true, t < g.invincibleUntil)) drawScholar(ctx, bob);
     if (hasJetpack()) drawJetpack(ctx, bob, flying, reduce);
     ctx.restore();
     var altitude = Math.max(0, GROUND_Y - p.height - p.y);
@@ -2078,6 +2092,78 @@
     ctx.lineTo(x, y + rr); ctx.quadraticCurveTo(x, y, x + rr, y);
     ctx.closePath();
   }
+  /* ------------------------------------------------------------------ */
+  /* The player is the student's Fresh avatar from the main site          */
+  /* ------------------------------------------------------------------ */
+  /* fresh-shop.js turns any host element into the avatar the student wears, and injects
+     fresh-avatar.css itself. It sits at the repo root, above the subject folders, and is
+     fetched the first time a battle arena opens — never on a plain page load. */
+  var SHOP_SRC = '../../../fresh-shop.js?v=2';
+  var AVATAR_UNITS = 66;   /* avatar box height in canvas units (the player box is 48) */
+  var shopState = 0, shopWaiters = [];
+
+  function withShop(fn) {
+    if (window.FreshShop) { fn(); return; }
+    shopWaiters.push(fn);
+    if (shopState) return;
+    shopState = 1;
+    var s = document.createElement('script');
+    s.src = SHOP_SRC; s.async = true;
+    s.onload = function () {
+      shopState = 2;
+      var q = shopWaiters; shopWaiters = [];
+      for (var i = 0; i < q.length; i++) { try { q[i](); } catch (e) {} }
+    };
+    s.onerror = function () { shopState = 3; shopWaiters = []; };
+    (document.head || document.documentElement).appendChild(s);
+  }
+
+  function avatarHost(st) {
+    if (st.avatarHost && st.avatarHost.parentNode) return st.avatarHost;
+    var arena = st.content ? st.content.querySelector('#eb-arena') : null;
+    if (!arena) return null;
+    var host = document.createElement('div');
+    host.className = 'bb-avatar';
+    host.hidden = true;
+    host.setAttribute('aria-hidden', 'true');
+    arena.appendChild(host);
+    st.avatarHost = host;
+    st.avatarPainted = false;
+    st.avatarT = st.avatarS = st.avatarO = '';
+    return host;
+  }
+
+  /* paint once: the worn look only changes in the main shop, never mid battle */
+  function paintAvatar(st) {
+    var host = avatarHost(st);
+    if (!host || !window.FreshShop || !window.FreshShop.avatar) return false;
+    try { window.FreshShop.avatar(host, null, { motion: 'none' }); } catch (e) { return false; }
+    st.avatarPainted = true;
+    return true;
+  }
+
+  /* Keep it on the player's feet. One transform per frame, written only when it changes. */
+  function placeAvatar(st, p, bob, show, dim) {
+    if (!show) {
+      if (st.avatarHost && !st.avatarHost.hidden) st.avatarHost.hidden = true;
+      return false;
+    }
+    if (!st.avatarPainted && !paintAvatar(st)) return false;
+    var host = st.avatarHost;
+    if (!host) return false;
+    if (host.hidden) host.hidden = false;
+    var k = (st.canvas && st.canvas.clientWidth ? st.canvas.clientWidth : CANVAS_W) / CANVAS_W;
+    var size = AVATAR_UNITS * k;
+    var t = 'translate3d(' + ((p.x + p.width / 2) * k - size / 2).toFixed(1) + 'px,' +
+      ((p.y + p.height) * k - size + bob * k).toFixed(1) + 'px,0) rotate(' + (p.rotation || 0).toFixed(3) + 'rad)';
+    if (t !== st.avatarT) { st.avatarT = t; host.style.transform = t; }
+    var s = size.toFixed(1) + 'px';
+    if (s !== st.avatarS) { st.avatarS = s; host.style.setProperty('--fa-size', s); }
+    var o = dim ? '0.45' : '1';
+    if (o !== st.avatarO) { st.avatarO = o; host.style.opacity = o; }
+    return true;
+  }
+
   function drawScholar(ctx, bob) {
     var custom = storeGet('avatar_customization', {}) || {};
     var skin = AV_SKINS[custom.skinToneId] || AV_SKINS['skin-1'];
@@ -2578,8 +2664,6 @@
         return;
       case 'buyarmour': shopBuyArmour(st, id); return;
       case 'equiparmour': storeSet('armour_id', id); sJump(st); renderShop(st); return;
-      case 'buychar': shopBuyChar(st, id); return;
-      case 'equipchar': storeSet('char_id', id); sJump(st); renderShop(st); return;
       case 'upammo': shopUpgradeAmmo(st); return;
       case 'shoprefill':
         if (points() >= 15 && shopAmmo(st) < getMaxAmmo()) {
@@ -2642,17 +2726,6 @@
       syncCoins(st); sCrit(st); renderShop(st);
     });
   }
-  function shopBuyChar(st, id) {
-    var item = findById(CHARACTERS, id);
-    if (!item) return;
-    spend(item.cost, 'Boss Battle character', function () {
-      var list = unlockedList('unlocked_chars', ['custom', 'dino']);
-      return list.indexOf(id) === -1 && { unlocked_chars: list.concat(id), char_id: id };
-    }).then(function (ok) {
-      if (!ok || st.destroyed) return;
-      syncCoins(st); sCrit(st); renderShop(st);
-    });
-  }
   function shopUpgradeAmmo(st) {
     var next = null, i;
     for (i = 0; i < AMMO_LADDER.length; i++) if (AMMO_LADDER[i].from === getMaxAmmo()) next = AMMO_LADDER[i];
@@ -2680,9 +2753,7 @@
   function renderShop(st) {
     if (!st.content) return;
     var armourUnlocked = unlockedList('unlocked_armour', ['starter']);
-    var charUnlocked = unlockedList('unlocked_chars', ['custom', 'dino']);
     var armourId = storeGet('armour_id', 'starter');
-    var charId = storeGet('char_id', 'custom');
     var maxAmmo = getMaxAmmo(), nextAmmo = null, i;
     for (i = 0; i < AMMO_LADDER.length; i++) if (AMMO_LADDER[i].from === maxAmmo) nextAmmo = AMMO_LADDER[i];
     var out = [];
@@ -2697,14 +2768,6 @@
       var a = ARMOUR[i];
       out.push(shopCard(a, armourUnlocked.indexOf(a.id) !== -1, armourId === a.id,
         'buyarmour', 'equiparmour', '<p class="bb-cost">Takes ' + a.damagePerHit + ' dmg / hit</p>'));
-    }
-    out.push('</div>');
-
-    out.push('<h3>🎭 Character skins (who you play as)</h3><div class="bb-shop-grid">');
-    for (i = 0; i < CHARACTERS.length; i++) {
-      var c = CHARACTERS[i];
-      out.push(shopCard(c, charUnlocked.indexOf(c.id) !== -1, charId === c.id,
-        'buychar', 'equipchar', c.id === 'custom' ? '<p>Customise in the Wardrobe.</p>' : ''));
     }
     out.push('</div>');
 

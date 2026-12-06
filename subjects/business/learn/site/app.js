@@ -453,7 +453,7 @@
   /* Old links looked like "open=checklist&section=3"; new ones are "checklist/3". */
   const toolName = rest => /^open=/.test(rest) ? (new URLSearchParams(rest).get('open') || 'progress') : (rest.indexOf('/') > -1 ? rest.slice(0, rest.indexOf('/')) : rest);
   const TOOL_ALIAS = { 'ai-marker': 'marker', archive: 'papers', 'chapter-sheets': 'sheets', 'boss-battle': 'boss', 'study-space': 'focus', dashboard: 'progress', mistakes: 'review' };
-  const TOOL_NAMES = ['progress', 'checklist', 'review', 'achievements', 'mocks', 'marker', 'papers', 'quiz', 'drill', 'compare', 'sheets', 'formulas', 'boss', 'focus', 'themes', 'avatar', 'info', 'export', 'sources', 'help'];
+  const TOOL_NAMES = ['progress', 'checklist', 'review', 'achievements', 'mocks', 'marker', 'papers', 'quiz', 'drill', 'compare', 'sheets', 'formulas', 'boss', 'focus', 'themes', 'info', 'export', 'sources', 'help'];
   function knownTool(name) {
     if (!name) return false;
     if (name === 'pastpapers' || OLD_TOOL[name]) return true;
@@ -491,14 +491,6 @@
       const stop = window.BizThemeShop.mount(view);
       if (typeof stop === 'function') cleanups.push(stop);
       const navCleanup = addToolsNav('themes');
-      if (navCleanup) cleanups.push(navCleanup);
-      return;
-    }
-    if (name === 'avatar' && window.BizAvatarStudio && typeof window.BizAvatarStudio.mount === 'function') {
-      document.title = 'Avatar studio · EcBiz Business';
-      const stop = window.BizAvatarStudio.mount(view);
-      if (typeof stop === 'function') cleanups.push(stop);
-      const navCleanup = addToolsNav('avatar');
       if (navCleanup) cleanups.push(navCleanup);
       return;
     }

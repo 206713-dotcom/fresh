@@ -60,7 +60,7 @@
     'marker': 'AI marker', 'ai-marker': 'AI marker',
     'boss': 'Boss battle', 'boss-battle': 'Boss battle',
     'compare': 'Compare', 'drill': 'MCQ drill', 'glossary': 'Glossary',
-    'themes': 'Themes', 'avatar': 'Avatar studio',
+    'themes': 'Themes',
     'videos': 'Videos', 'quiz': 'Quick quiz', 'pastpapers': 'Past papers'
   };
 

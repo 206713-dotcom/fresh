@@ -1,8 +1,8 @@
-/* Nav test — Tools breadcrumb + tab row for themes, avatar, boss.
+/* Nav test — Tools breadcrumb + tab row for themes and boss.
  *
  * Verifies that:
  * 1. BizTools.nav exposes crumbs, jump, navHtml helpers
- * 2. navHtml(name) generates correct breadcrumb + tab row HTML for themes, avatar, boss
+ * 2. navHtml(name) generates correct breadcrumb + tab row HTML for themes and boss
  * 3. The tab row lists all tools and marks the current page with is-on + aria-current="page"
  */
 import test from 'node:test';
@@ -15,7 +15,6 @@ const site = new URL('../learn/site/', import.meta.url);
 const TOOLS = new URL('tools.js', site);
 const APP = new URL('app.js', site);
 const THEME = new URL('theme-shop.js', site);
-const AVATAR = new URL('avatar-studio.js', site);
 const BOSS = new URL('boss-canvas.js', site);
 const appSrc = existsSync(APP) ? readFileSync(APP, 'utf8') : '';
 
@@ -75,8 +74,8 @@ test('navHtml("themes") generates correct breadcrumb with "Business > Tools > Th
 
   // Check tab row
   assert.match(html, /<nav class="bt-jump" aria-label="Tools">/, 'has bt-jump nav');
-  // All 17 tools should be present as chips
-  const toolNames = ['Progress', 'Checklist', 'Review', 'Achievements', 'Mock exams', 'Local AI', 'Past papers', 'Challenge', 'Drill', 'Compare', 'Sheets', 'Formulas', 'Boss battle', 'Study space', 'Themes', 'Avatar', 'All tools'];
+  // Every tool should be present as a chip
+  const toolNames = ['Progress', 'Checklist', 'Review', 'Achievements', 'Mock exams', 'Local AI', 'Past papers', 'Challenge', 'Drill', 'Compare', 'Sheets', 'Formulas', 'Boss battle', 'Study space', 'Themes', 'All tools'];
   for (const name of toolNames) {
     assert.match(html, new RegExp(`>${name}</a>`), `tab row includes ${name}`);
   }
@@ -84,17 +83,6 @@ test('navHtml("themes") generates correct breadcrumb with "Business > Tools > Th
   assert.match(html, /<a class="chip is-on" href="#tool\/themes" aria-current="page">Themes<\/a>/, 'Themes chip is marked is-on with aria-current');
   // All tools link
   assert.match(html, /<a class="chip bt-jump-all" href="#tools">All tools<\/a>/, 'All tools link exists');
-});
-
-/* ---------- Test: navHtml for avatar ---------- */
-test('navHtml("avatar") generates correct breadcrumb with "Business > Tools > Avatar studio"', { skip }, () => {
-  const ctx = makeTestContext();
-  vm.runInNewContext(toolsSrc, ctx);
-  const BT = ctx.window.BizTools;
-  const html = BT.nav.navHtml('avatar');
-
-  assert.match(html, /<span>Avatar studio<\/span>/, 'breadcrumb ends with Avatar studio in span');
-  assert.match(html, /<a class="chip is-on" href="#tool\/avatar" aria-current="page">Avatar<\/a>/, 'Avatar chip is marked is-on with aria-current');
 });
 
 /* ---------- Test: navHtml for boss ---------- */
@@ -169,7 +157,7 @@ function navAfterMount(pageName) {
 
 function mountTool(pageName) {
   const h = newSandbox();
-  for (const f of [TOOLS, THEME, AVATAR, BOSS]) h.run(f);
+  for (const f of [TOOLS, THEME, BOSS]) h.run(f);
   const view = h.document.body.appendChild(h.document.createElement('div'));
   const cleanups = [];
   const addNav = () => {
@@ -183,14 +171,13 @@ function mountTool(pageName) {
   const after = navAfterMount(pageName);
   if (!after) addNav();
   const stop = pageName === 'themes' ? h.window.BizThemeShop.mount(view)
-    : pageName === 'avatar' ? h.window.BizAvatarStudio.mount(view)
-      : h.window.BizBossCanvas.mount(view, { section: '' });
+    : h.window.BizBossCanvas.mount(view, { section: '' });
   if (typeof stop === 'function') cleanups.push(stop);
   if (after) addNav();
   return { h, view, pageRoot: view.querySelector('.page, .bb-root') };
 }
 
-for (const pageName of ['themes', 'avatar', 'boss']) {
+for (const pageName of ['themes', 'boss']) {
   test(`app.js mounts ${pageName} before inserting the shared nav`, () => {
     assert.equal(navAfterMount(pageName), true,
       `${pageName} mounts clear host.innerHTML; the nav must be added after mount`);
@@ -205,7 +192,7 @@ for (const pageName of ['themes', 'avatar', 'boss']) {
     assert.equal(crumb.querySelector('[href="#business"]') !== null, true, 'breadcrumb starts at Business');
     assert.equal(crumb.querySelector('[href="#tools"]') !== null, true, 'breadcrumb links to Tools');
     const chips = view.querySelectorAll('.bt-jump .chip');
-    assert.equal(chips.length, 17, 'all 16 tools plus All tools');
+    assert.equal(chips.length, 16, 'all 15 tools plus All tools');
     assert.equal(chips[chips.length - 1].getAttribute('href'), '#tools', 'All tools is last');
     assert.equal(chips.filter(c => c.classList.contains('is-on')).length, 1, 'exactly one current tab');
     assert.equal(view.querySelector('.bt-jump [aria-current="page"]') !== null, true, 'current tab marked for a11y');
