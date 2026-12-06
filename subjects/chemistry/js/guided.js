@@ -220,8 +220,11 @@
   function written() {
     const r = cur.result, q = cur.item.q;
     if (!r) return `<p class="gp-marking" role="status"><span class="gp-spin" aria-hidden="true"></span><span data-gp-step>${esc(cur.step || 'Starting the local AI…')}</span></p>`;
-    const who = p => p.by === 'ai' ? 'local AI' : p.by === 'rules' ? 'fair-play rule' : 'key words';
-    const by = r.via === 'ai' ? 'Marked by the local AI on your device: every mark-scheme point checked.' : r.via === 'rules' ? r.reason : 'Marked by key words. ' + (r.reason || '');
+    // a blank, one-word, copied or off-topic answer scores 0 by the fair-play rules before the AI is asked: say so plainly
+    if (r.via === 'rules') return `<div class="fb no"><b>0 out of ${r.max}. Not sent to the AI.</b> ${esc(r.reason)}
+      <p class="gp-model"><b>Model answer.</b> ${il(q.a)}</p></div>`;
+    const who = p => p.by === 'ai' ? (p.hit ? 'local AI' : 'local AI: not found') : p.hit ? 'key words' : 'not found';
+    const by = r.via === 'ai' ? 'Marked by the local AI on your device: it checked every mark-scheme point.' : 'Marked by key words. ' + (r.reason || '');
     return `<div class="fb ${r.score >= r.max ? 'ok' : r.score ? '' : 'no'}"><b>${r.score} out of ${r.max}.</b>${q.p.length > q.k ? ` Any ${q.k} of these points score.` : ''}
       <ul class="pts gp-pts">${r.points.map(p => `<li class="${p.hit ? 'hit' : 'miss'}">${il(p.text)} <small>${who(p)}</small></li>`).join('')}</ul>
       <p class="gp-model"><b>Model answer.</b> ${il(q.a)}</p><p class="gp-by${r.via === 'ai' ? ' is-ai' : ''}">${esc(by)}</p></div>`;
