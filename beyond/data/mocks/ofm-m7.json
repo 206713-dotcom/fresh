@@ -1,0 +1,306 @@
+{
+ "id": "m7",
+ "title": "Mock paper 7",
+ "q": [
+  {
+   "l": "ofm-1-2",
+   "q": "The Young modulus of a wire is found from $E=\\dfrac{4MgL}{\\pi d^{2}e}$. The load $M$ is known exactly, $L=1.500\\pm0.003\\ \\text{m}$ and $d=0.400\\pm0.005\\ \\text{mm}$. The extension $e$ is the difference of two scale readings, $14.62\\pm0.02\\ \\text{mm}$ with the load and $13.82\\pm0.02\\ \\text{mm}$ without it. What is the percentage uncertainty in $E$?",
+   "o": [
+    "$3.0\\%$",
+    "$5.2\\%$",
+    "$6.5\\%$",
+    "$7.7\\%$"
+   ],
+   "a": 3,
+   "y": "For a difference the absolute uncertainties add: $e=0.80\\pm0.04\\ \\text{mm}$, which is $5.0\\%$. For a product or quotient the fractional uncertainties add, each multiplied by its power: $L$ gives $0.2\\%$ and $d^{2}$ gives $2\\times1.25\\%=2.5\\%$. Total $0.2+2.5+5.0=7.7\\%$. Adding the percentage uncertainties of the two readings (about $0.3\\%$) instead gives $3.0\\%$; taking $\\pm0.02\\ \\text{mm}$ for $e$ gives $5.2\\%$; forgetting the square on $d$ gives $6.5\\%$."
+  },
+  {
+   "l": "ofm-2-1",
+   "q": "A car passes a parked police car at $30.0\\ \\text{m s}^{-1}$ and at that instant starts to brake gently, slowing uniformly at $1.00\\ \\text{m s}^{-2}$. $2.00\\ \\text{s}$ after the car passes, the police car sets off from rest with acceleration $3.00\\ \\text{m s}^{-2}$ until it reaches its top speed of $40.0\\ \\text{m s}^{-1}$, which it then keeps. How long after the car passes the police car does the police car draw level with it?",
+   "o": [
+    "$15.0\\ \\text{s}$",
+    "$15.2\\ \\text{s}$",
+    "$17.8\\ \\text{s}$",
+    "$18.2\\ \\text{s}$"
+   ],
+   "a": 3,
+   "y": "The police car reaches $40.0\\ \\text{m s}^{-1}$ after $13.3\\ \\text{s}$ of acceleration, at $t=15.33\\ \\text{s}$, having covered $\\tfrac12(3.00)(13.33)^2=266.7\\ \\text{m}$; the car is then at $30(15.33)-\\tfrac12(15.33)^2=342.4\\ \\text{m}$, still ahead (it would stop only at $t=30\\ \\text{s}$). After that $266.7+40(t-15.33)=30t-0.5t^2$, i.e. $0.5t^2+10t-346.7=0$, so $t=18.2\\ \\text{s}$. Keeping the acceleration going gives $1.5(t-2)^2=30t-0.5t^2$ and $t=17.8\\ \\text{s}$, but by then the police car would be over its top speed; forgetting the $2.00\\ \\text{s}$ delay gives $15.2\\ \\text{s}$, and ignoring both gives $15.0\\ \\text{s}$."
+  },
+  {
+   "l": "ofm-3-2",
+   "q": "Sand falls vertically, with negligible speed, at a steady $40\\ \\text{kg s}^{-1}$ onto the bottom of a conveyor belt that moves at a constant $2.5\\ \\text{m s}^{-1}$ up a slope at $18^\\circ$ to the horizontal. The belt carries the sand $20\\ \\text{m}$ along the slope and tips it off at the top. Ignoring losses in the rollers, what power must the motor supply in the steady state?",
+   "o": [
+    "$2.43\\ \\text{kW}$",
+    "$2.55\\ \\text{kW}$",
+    "$2.68\\ \\text{kW}$",
+    "$7.71\\ \\text{kW}$"
+   ],
+   "a": 2,
+   "y": "Lifting the sand takes $\\mu gL\\sin\\theta=40(9.81)(20\\sin18^\\circ)=2.43\\ \\text{kW}$. Bringing it up to belt speed needs a forward force equal to the rate of gain of momentum, $\\mu v$, so a power $\\mu v\\cdot v=\\mu v^2=250\\ \\text{W}$: twice the rate of gain of kinetic energy, because half is lost in friction while the sand slips on the belt. Total $2.68\\ \\text{kW}$. Counting only the kinetic energy, $\\tfrac12\\mu v^2$, gives $2.55\\ \\text{kW}$; using $\\cos18^\\circ$ for the rise gives $7.71\\ \\text{kW}$."
+  },
+  {
+   "l": "ofm-4-1",
+   "q": "A particle of mass $0.50\\ \\text{kg}$ moves along the $x$-axis under the force $F=-kx+\\beta x^{3}$, with $k=200\\ \\text{N m}^{-1}$ and $\\beta=5.0\\times10^{4}\\ \\text{N m}^{-3}$. It passes through $x=0$ with speed $v$. What is the smallest $v$ for which it moves away and never comes back to $x=0$?",
+   "o": [
+    "$0.894\\ \\text{m s}^{-1}$",
+    "$1.26\\ \\text{m s}^{-1}$",
+    "$1.55\\ \\text{m s}^{-1}$",
+    "$1.79\\ \\text{m s}^{-1}$"
+   ],
+   "a": 0,
+   "y": "The potential energy is $U=-\\int F\\,dx=\\tfrac12kx^2-\\tfrac14\\beta x^4$. It has a minimum (stable equilibrium) at $x=0$ and maxima (unstable equilibrium) where $F=0$ again, at $x=\\pm\\sqrt{k/\\beta}=\\pm0.063\\ \\text{m}$, of height $k^2/4\\beta=0.20\\ \\text{J}$. Beyond them the force pushes the particle outwards for good, so it escapes if $\\tfrac12mv^2>0.20\\ \\text{J}$: $v=\\sqrt{0.80}=0.894\\ \\text{m s}^{-1}$. Using only $\\tfrac12kx^2$ at the barrier ($0.40\\ \\text{J}$) gives $1.26\\ \\text{m s}^{-1}$; adding the quartic term instead of subtracting it gives $1.55\\ \\text{m s}^{-1}$, and taking $kx^2$ alone as the barrier ($0.80\\ \\text{J}$) gives $1.79\\ \\text{m s}^{-1}$."
+  },
+  {
+   "l": "ofm-5-1",
+   "q": "A uniform spherical planet of density $5500\\ \\text{kg m}^{-3}$ spins so fast that a spring balance at its equator reads exactly half of what it reads at a pole for the same object. Ignoring any flattening of the planet, what is its period of rotation?",
+   "o": [
+    "$1.41\\ \\text{h}$",
+    "$1.99\\ \\text{h}$",
+    "$2.30\\ \\text{h}$",
+    "$2.82\\ \\text{h}$"
+   ],
+   "a": 1,
+   "y": "At a pole the reading is $mg$, with $g=GM/R^2=\\tfrac43\\pi G\\rho R$. At the equator part of the gravitational pull provides the centripetal force, so the reading is $m(g-\\omega^2R)$. Half means $\\omega^2R=\\tfrac12g$, so $\\omega^2=\\tfrac23\\pi G\\rho$ and $T=2\\pi/\\omega=\\sqrt{6\\pi/G\\rho}=7.17\\times10^{3}\\ \\text{s}=1.99\\ \\text{h}$; the radius cancels. Setting $\\omega^2R=g$ (a weightless equator) gives $1.41\\ \\text{h}$, dropping the $\\tfrac43$ in $g$ gives $2.30\\ \\text{h}$, and $\\omega^2R=\\tfrac14g$ gives $2.82\\ \\text{h}$."
+  },
+  {
+   "l": "ofm-6-2",
+   "q": "A satellite moves eastwards in a circular orbit in the plane of the Earth's equator. An observer on the equator sees it pass directly overhead once every $6.00\\ \\text{h}$. The Earth (mass $5.97\\times10^{24}\\ \\text{kg}$) turns once in $23.93\\ \\text{h}$ relative to the stars. What is the radius of the orbit?",
+   "o": [
+    "$0.378\\times10^{7}\\ \\text{m}$",
+    "$1.44\\times10^{7}\\ \\text{m}$",
+    "$1.68\\times10^{7}\\ \\text{m}$",
+    "$2.03\\times10^{7}\\ \\text{m}$"
+   ],
+   "a": 1,
+   "y": "The satellite and the observer turn the same way, and the satellite gains one full turn every $6.00\\ \\text{h}$: $\\dfrac1T-\\dfrac1{23.93}=\\dfrac1{6.00}$, so $T=4.80\\ \\text{h}=1.727\\times10^{4}\\ \\text{s}$. Kepler's third law, $r^3=GMT^2/4\\pi^2$, gives $r=1.44\\times10^{7}\\ \\text{m}$. Taking $T=6.00\\ \\text{h}$ ignores the Earth's rotation ($1.68\\times10^{7}\\ \\text{m}$); subtracting the rates, as for a westward orbit, gives $T=8.01\\ \\text{h}$ and $2.03\\times10^{7}\\ \\text{m}$; scaling from a geostationary orbit with $r\\propto T^{3/2}$ gives $0.378\\times10^{7}\\ \\text{m}$, which is inside the Earth."
+  },
+  {
+   "l": "ofm-7-1",
+   "q": "A $3.0\\ \\text{kg}$ block on a rough horizontal table ($\\mu=0.20$) is joined by a light string, passing over a pulley at the edge of the table, to a hanging $2.0\\ \\text{kg}$ block. The pulley is a uniform disc of mass $4.0\\ \\text{kg}$ on a frictionless axle, and the string does not slip on it. The system starts from rest. When the blocks have moved $0.50\\ \\text{m}$, at what rate is the rotational kinetic energy of the pulley increasing?",
+   "o": [
+    "$5.50\\ \\text{W}$",
+    "$7.54\\ \\text{W}$",
+    "$8.24\\ \\text{W}$",
+    "$22.0\\ \\text{W}$"
+   ],
+   "a": 0,
+   "y": "With $I=\\tfrac12MR^2$ the pulley acts like an extra mass $M/2=2.0\\ \\text{kg}$: $a=\\dfrac{m_2g-\\mu m_1g}{m_1+m_2+M/2}=\\dfrac{19.62-5.886}{7.0}=1.962\\ \\text{m s}^{-2}$, and after $0.50\\ \\text{m}$, $v=\\sqrt{2as}=1.401\\ \\text{m s}^{-1}$. The net torque on the pulley is $(T_2-T_1)R=\\tfrac12MaR$, so the power into its rotation is $(T_2-T_1)v=\\tfrac12Mav=(2.0)(1.962)(1.401)=5.50\\ \\text{W}$. Treating the pulley as a ring ($I=MR^2$) gives $7.54\\ \\text{W}$; $8.24\\ \\text{W}$ is the rate of work against friction and $22.0\\ \\text{W}$ is $T_2v$."
+  },
+  {
+   "l": "ofm-8-1",
+   "q": "A uniform circular lamina has radius $R$ and centre O. A circular piece of radius $R/2$ is cut out; the hole touches the rim and its centre is $R/2$ from O. The piece is then glued flat on top of the remaining lamina, with its centre $R/2$ from O on the opposite side of O from the hole. The object hangs freely from a point P on its rim, where OP is perpendicular to the line through the two centres. What angle does OP make with the vertical?",
+   "o": [
+    "$5.71^\\circ$",
+    "$7.13^\\circ$",
+    "$9.46^\\circ$",
+    "$14.0^\\circ$"
+   ],
+   "a": 3,
+   "y": "Treat the object as the full disc (mass $m$ at O), minus the hole ($m/4$ at $+R/2$), plus the piece ($m/4$ at $-R/2$). The mass is still $m$, so the centre of mass is at $\\bar x=\\dfrac{-\\tfrac m4\\cdot\\tfrac R2-\\tfrac m4\\cdot\\tfrac R2}{m}=-\\dfrac R4$. Hanging from P puts the centre of mass vertically below P, so $\\tan\\alpha=\\dfrac{R/4}{R}$ and $\\alpha=14.0^\\circ$. The lamina with the hole alone has $\\bar x=-R/6$ ($9.46^\\circ$); counting only one of the two shifts gives $R/8$ ($7.13^\\circ$); forgetting the hole and dividing by $\\tfrac54m$ gives $R/10$ ($5.71^\\circ$)."
+  },
+  {
+   "l": "ofm-10-1",
+   "q": "In nitrogen ($M_r=28$) at $300\\ \\text{K}$, a fraction $f$ of the molecules have speeds inside a narrow band of width $\\Delta c$ centred on the most probable speed. In helium ($M_r=4$) at $1200\\ \\text{K}$, what fraction of the atoms have speeds inside a band of the same width $\\Delta c$ centred on its most probable speed?",
+   "o": [
+    "$0.19f$",
+    "$0.38f$",
+    "$1.0f$",
+    "$5.3f$"
+   ],
+   "a": 0,
+   "y": "The Maxwell curve depends on $T$ and $m$ only through the speed scale $c_p=\\sqrt{2kT/m}$: raising $T/m$ stretches the curve sideways, and since its area (the total fraction, 1) is fixed, its height falls by the same factor. Here $T/m$ rises by $\\dfrac{1200/4}{300/28}=28$, so $c_p$ rises by $\\sqrt{28}=5.3$ and the peak height, and with it the fraction in a fixed narrow band at the peak, falls to $f/5.3=0.19f$. Thinking the fraction at the peak does not change gives $1.0f$; using the mass ratio alone gives $0.38f$, and $5.3f$ inverts the scaling."
+  },
+  {
+   "l": "ofm-11-2",
+   "q": "One mole of a monatomic ideal gas is taken round a cycle: from A $(V_0,\\,3p_0)$ to B $(3V_0,\\,p_0)$ along a straight line on the $p$–$V$ diagram, then from B to C $(V_0,\\,p_0)$ at constant pressure, then from C back to A at constant volume. What is the efficiency of the cycle as a heat engine?",
+   "o": [
+    "$26.7\\%$",
+    "$28.6\\%$",
+    "$66.7\\%$",
+    "$75.0\\%$"
+   ],
+   "a": 0,
+   "y": "The work per cycle is the triangle's area, $\\tfrac12(2V_0)(2p_0)=2p_0V_0$. Heat enters on C→A: $\\tfrac32V_0(2p_0)=3p_0V_0$. On AB, $p=4p_0-p_0V/V_0$ and $dQ=\\tfrac52p\\,dV+\\tfrac32V\\,dp=(10p_0-4p_0V/V_0)\\,dV$, which is positive only up to $V=2.5V_0$; the heat taken in there is $\\int_{V_0}^{2.5V_0}(10p_0-4p_0V/V_0)\\,dV=4.5p_0V_0$, and beyond it the gas gives heat out. So $Q_{\\text{in}}=7.5p_0V_0$ and $\\eta=2/7.5=26.7\\%$. Counting all of AB as heat input ($Q_{AB}=4p_0V_0$, since $T_A=T_B$) gives $28.6\\%$; counting only the heat taken in on C→A gives $2/3=66.7\\%$; $75.0\\%$ is the Carnot limit between the hottest ($4p_0V_0/R$) and coldest states."
+  },
+  {
+   "l": "ofm-12-1",
+   "q": "A composite bar of length $L$ is a copper core of radius $r$ ($k=385\\ \\text{W m}^{-1}\\text{K}^{-1}$) tightly inside a steel sleeve of outer radius $2r$ ($k=50$). It is joined end to end to a brass bar ($k=110$) of the same length $L$ and radius $2r$. The free end of the composite bar is held at $100\\ ^\\circ\\text{C}$ and the free end of the brass at $0\\ ^\\circ\\text{C}$, and the sides are lagged. What is the steady temperature of the junction?",
+   "o": [
+    "$46.7\\ ^\\circ\\text{C}$",
+    "$54.9\\ ^\\circ\\text{C}$",
+    "$66.4\\ ^\\circ\\text{C}$",
+    "$82.9\\ ^\\circ\\text{C}$"
+   ],
+   "a": 1,
+   "y": "Core and sleeve are side by side, so their conductances add; the sleeve's area is $\\pi(2r)^2-\\pi r^2=3\\pi r^2$: $(385\\cdot\\pi r^2+50\\cdot3\\pi r^2)/L=535\\pi r^2/L$. The brass has $110\\cdot4\\pi r^2/L=440\\pi r^2/L$. The same heat current crosses both: $535(100-\\theta)=440\\theta$, so $\\theta=54.9\\ ^\\circ\\text{C}$. Averaging the two conductivities without weighting by area gives $66.4\\ ^\\circ\\text{C}$; leaving out the steel gives $46.7\\ ^\\circ\\text{C}$; giving the brass the core's area $\\pi r^2$ gives $82.9\\ ^\\circ\\text{C}$."
+  },
+  {
+   "l": "ofm-13-1",
+   "q": "A proton, accelerated from rest through a p.d. $V_0$, enters a region between two parallel deflecting plates midway between them, moving parallel to the plates, and leaves the plates displaced sideways by $y$. An alpha particle (charge $+2e$, mass $4m_p$) is accelerated from rest through $V_0/2$ and enters the same plates in the same way, with the p.d. across the plates raised by $50\\%$; it also clears the plates. What is its sideways displacement on leaving them?",
+   "o": [
+    "$0.75y$",
+    "$1.5y$",
+    "$3.0y$",
+    "$6.0y$"
+   ],
+   "a": 2,
+   "y": "Between plates of length $\\ell$ the deflection is $y=\\tfrac12\\dfrac{qE}{m}\\left(\\dfrac{\\ell}{v}\\right)^2=\\dfrac{qE\\ell^2}{2mv^2}$, and the accelerating p.d. gives $mv^2=2qV_{\\text{acc}}$, so $y=\\dfrac{E\\ell^2}{4V_{\\text{acc}}}$: charge and mass cancel. Halving $V_{\\text{acc}}$ doubles $y$ and raising $E$ by $50\\%$ multiplies it by $1.5$: $3.0y$. Using the alpha's smaller $q/m$ but forgetting that its speed changes too gives $0.75y$; $1.5y$ ignores the halved accelerating p.d.; $6.0y$ uses the alpha's lower $v^2$ but forgets its smaller $q/m$."
+  },
+  {
+   "l": "ofm-14-1",
+   "q": "A $4.0\\ \\mu\\text{F}$ capacitor is charged to $10\\ \\text{V}$ and isolated. It is connected across an uncharged $1.0\\ \\mu\\text{F}$ capacitor and then disconnected; the $1.0\\ \\mu\\text{F}$ capacitor is fully discharged, and the process is repeated. After how many connections has the energy stored in the $4.0\\ \\mu\\text{F}$ capacitor first fallen below $10\\%$ of its starting value?",
+   "o": [
+    "$5$",
+    "$6$",
+    "$10$",
+    "$11$"
+   ],
+   "a": 1,
+   "y": "Each connection shares the charge in the ratio of the capacitances, so the $4.0\\ \\mu\\text{F}$ capacitor keeps $\\tfrac45$ of its charge and of its p.d., and therefore $(\\tfrac45)^2=0.64$ of its energy. After $n$ connections its energy is $0.64^n$ of the start: $0.64^5=0.107$ and $0.64^6=0.069$, so the answer is $6$. Keeping $0.8$ of the energy per step (confusing energy with charge) gives $0.8^{11}=0.086$ and $11$; solving $0.64^n=0.1$ ($n=5.16$) and rounding down gives $5$."
+  },
+  {
+   "l": "ofm-15-1",
+   "q": "In a long straight wire of radius $1.0\\ \\text{mm}$ the current density is not uniform: it rises in proportion to the distance from the axis, from zero on the axis to $2.0\\times10^{6}\\ \\text{A m}^{-2}$ at the surface. What current flows within $0.50\\ \\text{mm}$ of the axis?",
+   "o": [
+    "$0.524\\ \\text{A}$",
+    "$0.785\\ \\text{A}$",
+    "$1.05\\ \\text{A}$",
+    "$1.57\\ \\text{A}$"
+   ],
+   "a": 0,
+   "y": "With $J=J_0r/R$, the current in a thin ring is $J\\cdot2\\pi r\\,dr$, so $I(a)=\\int_0^a\\dfrac{2\\pi J_0}{R}r^2\\,dr=\\dfrac{2\\pi J_0a^3}{3R}$. For $a=R/2$: $I=\\dfrac{\\pi J_0R^2}{12}=0.524\\ \\text{A}$, only $\\tfrac18$ of the total $4.19\\ \\text{A}$. Using the surface value over the inner area gives $1.57\\ \\text{A}$; the inner area times the value at $r=R/2$ gives $0.785\\ \\text{A}$; a quarter of the total (the area fraction) gives $1.05\\ \\text{A}$."
+  },
+  {
+   "l": "ofm-16-2",
+   "q": "Resistors of $10\\ \\text{k}\\Omega$ and $30\\ \\text{k}\\Omega$ are connected in series across a $12.0\\ \\text{V}$ supply of negligible internal resistance. A voltmeter connected across the $10\\ \\text{k}\\Omega$ resistor reads $2.0\\ \\text{V}$. What does the same voltmeter read when it is moved across the $30\\ \\text{k}\\Omega$ resistor?",
+   "o": [
+    "$6.0\\ \\text{V}$",
+    "$7.5\\ \\text{V}$",
+    "$9.0\\ \\text{V}$",
+    "$10.0\\ \\text{V}$"
+   ],
+   "a": 0,
+   "y": "From the first reading, $10\\ \\text{k}\\Omega\\parallel R_V$ takes $2.0\\ \\text{V}$ while $30\\ \\text{k}\\Omega$ takes $10.0\\ \\text{V}$, so $10\\parallel R_V=6.0\\ \\text{k}\\Omega$ and $R_V=15\\ \\text{k}\\Omega$. Across the $30\\ \\text{k}\\Omega$: $30\\parallel15=10\\ \\text{k}\\Omega$ in series with $10\\ \\text{k}\\Omega$, so the meter reads $6.0\\ \\text{V}$. (The two readings are always in the ratio of the resistors, because both share the denominator $R_1R_2+R_1R_V+R_2R_V$.) $9.0\\ \\text{V}$ is what an ideal meter would read and $10.0\\ \\text{V}$ assumes the readings add up to $12\\ \\text{V}$; $7.5\\ \\text{V}$ loads both resistors at once."
+  },
+  {
+   "l": "ofm-17-1",
+   "q": "Singly charged neon ions enter a velocity selector whose plates are $5.0\\ \\text{mm}$ apart with $200\\ \\text{V}$ across them and whose magnetic field is $0.080\\ \\text{T}$. The ions that pass straight through enter a uniform field of $0.50\\ \\text{T}$ at right angles to their motion, travel a semicircle and strike a photographic plate beside the entrance slit. How far apart are the lines made by $^{20}\\text{Ne}^{+}$ and $^{22}\\text{Ne}^{+}$? Take the ion masses as $20\\ \\text{u}$ and $22\\ \\text{u}$.",
+   "o": [
+    "$2.08\\ \\text{cm}$",
+    "$4.15\\ \\text{cm}$",
+    "$13.0\\ \\text{cm}$",
+    "$25.9\\ \\text{cm}$"
+   ],
+   "a": 1,
+   "y": "$E=200/0.0050=4.0\\times10^{4}\\ \\text{V m}^{-1}$, and only ions with $v=E/B=5.0\\times10^{5}\\ \\text{m s}^{-1}$ pass, whatever their mass. In the $0.50\\ \\text{T}$ field $r=mv/eB'$, and each line is a diameter $2r$ from the slit, so the separation is $\\dfrac{2v\\,\\Delta m}{eB'}=\\dfrac{2(5.0\\times10^{5})(2\\times1.66\\times10^{-27})}{(1.60\\times10^{-19})(0.50)}=4.15\\ \\text{cm}$. The difference in radius alone is $2.08\\ \\text{cm}$; using the selector's $0.080\\ \\text{T}$ instead of $0.50\\ \\text{T}$ gives $25.9\\ \\text{cm}$ (or $13.0\\ \\text{cm}$ for the radii)."
+  },
+  {
+   "l": "ofm-18-1",
+   "q": "A coil of inductance $2.0\\ \\text{H}$ and resistance $10\\ \\Omega$ is connected at $t=0$ to a $12\\ \\text{V}$ battery of negligible internal resistance. At what time is energy being stored in the coil's magnetic field at the greatest rate?",
+   "o": [
+    "$0.100\\ \\text{s}$",
+    "$0.139\\ \\text{s}$",
+    "$0.200\\ \\text{s}$",
+    "$0.246\\ \\text{s}$"
+   ],
+   "a": 1,
+   "y": "The energy in the field is $\\tfrac12LI^2$, so it grows at the rate $P_L=IL\\dfrac{dI}{dt}$, and the loop rule $\\mathcal E=IR+L\\dfrac{dI}{dt}$ turns this into $P_L=I(\\mathcal E-IR)$: the battery's power $I\\mathcal E$ minus the heating $I^2R$. This quadratic in $I$ is greatest when $I=\\mathcal E/2R$, half the final current; it is then $\\mathcal E^2/4R=3.6\\ \\text{W}$. The current grows as $I=I_0(1-e^{-Rt/L})$ with $\\tau=L/R=0.20\\ \\text{s}$, so $I=\\tfrac12I_0$ at $t=\\tau\\ln2=0.139\\ \\text{s}$. $0.200\\ \\text{s}$ is $\\tau$ itself; $0.246\\ \\text{s}$ is when the stored energy reaches half its final value ($I=I_0/\\sqrt2$); $0.100\\ \\text{s}$ is $\\tau/2$."
+  },
+  {
+   "l": "ofm-19-2",
+   "q": "A transformer gives $12.0\\ \\text{V}$ rms at $50\\ \\text{Hz}$ to a full-wave bridge rectifier (ignore the voltage drops of the diodes), which feeds a $500\\ \\Omega$ load. What smoothing capacitance across the load keeps the peak-to-peak ripple down to $0.50\\ \\text{V}$?",
+   "o": [
+    "$108\\ \\mu\\text{F}$",
+    "$339\\ \\mu\\text{F}$",
+    "$480\\ \\mu\\text{F}$",
+    "$679\\ \\mu\\text{F}$"
+   ],
+   "a": 3,
+   "y": "The peak output is $V_0=12.0\\sqrt2=16.97\\ \\text{V}$, and the load draws about $I=V_0/R=33.9\\ \\text{mA}$. Full-wave peaks come every $1/2f=0.010\\ \\text{s}$, and between them the capacitor alone feeds the load, losing charge $\\Delta Q=I/2f$; since $\\Delta Q=C\\,\\Delta V$, the ripple is $\\Delta V\\approx\\dfrac{I}{2fC}$, so $C=\\dfrac{V_0}{2fR\\,\\Delta V}=\\dfrac{16.97}{2(50)(500)(0.50)}=679\\ \\mu\\text{F}$. Using the rms $12.0\\ \\text{V}$ as the peak gives $480\\ \\mu\\text{F}$; reading the ripple as $\\pm0.50\\ \\text{V}$ gives $339\\ \\mu\\text{F}$; putting $2\\pi$ into the ripple frequency gives $108\\ \\mu\\text{F}$."
+  },
+  {
+   "l": "ofm-20-1",
+   "q": "Two identical thin uniform rods, each $0.60\\ \\text{m}$ long, are welded together at one end to form a rigid L with a right angle. The L hangs from a horizontal pivot through the free end of one rod and makes small oscillations in its own vertical plane. What is the period?",
+   "o": [
+    "$1.38\\ \\text{s}$",
+    "$1.55\\ \\text{s}$",
+    "$1.60\\ \\text{s}$",
+    "$1.64\\ \\text{s}$"
+   ],
+   "a": 2,
+   "y": "Put the pivot at the origin, rod 1 along $x$ to the corner $(L,0)$ and rod 2 from the corner to $(L,L)$. The centre of mass is at $(\\tfrac34L,\\tfrac14L)$, a distance $d=\\tfrac{\\sqrt{10}}4L=0.791L$ from the pivot. Rod 2's centre is $\\sqrt{L^2+L^2/4}$ from the pivot, so $I=\\tfrac13mL^2+\\tfrac1{12}mL^2+\\tfrac54mL^2=\\tfrac53mL^2$. Then $T=2\\pi\\sqrt{\\dfrac{I}{2mgd}}=2\\pi\\sqrt{\\dfrac{1.054L}{g}}=1.60\\ \\text{s}$. Taking $d=\\tfrac34L$ (as if rod 1 hung vertically) gives $1.64\\ \\text{s}$; leaving out rod 2's own $\\tfrac1{12}mL^2$ gives $1.55\\ \\text{s}$; a simple pendulum of length $d$ gives $1.38\\ \\text{s}$."
+  },
+  {
+   "l": "ofm-21-1",
+   "q": "Two small sources S$_1$ and S$_2$ emit coherent waves of wavelength $0.60\\ \\text{m}$ in phase. At a point P, $4.0\\ \\text{m}$ from S$_1$ and $4.5\\ \\text{m}$ from S$_2$, the intensity would be $I_0$ with S$_1$ alone and $9I_0$ with S$_2$ alone. What is the intensity at P with both sources on?",
+   "o": [
+    "$6.25I_0$",
+    "$7.00I_0$",
+    "$10.0I_0$",
+    "$13.0I_0$"
+   ],
+   "a": 3,
+   "y": "The path difference $0.50\\ \\text{m}$ gives a phase difference $\\phi=2\\pi(0.50/0.60)=5\\pi/3$, i.e. $300^\\circ$. Intensity goes as amplitude squared, so the amplitudes are in the ratio $1:3$ and $I=I_1+I_2+2\\sqrt{I_1I_2}\\cos\\phi=I_0+9I_0+6I_0(0.5)=13.0I_0$. Taking $\\cos300^\\circ=-0.5$ gives $7.00I_0$; adding the intensities as if the sources were incoherent gives $10.0I_0$; $6.25I_0$ is $(A_1+A_2\\cos\\phi)^2$, which drops the out-of-phase part of the second wave."
+  },
+  {
+   "l": "ofm-22-1",
+   "q": "A small source of sound gives an intensity level of $72.0\\ \\text{dB}$ at a point P $8.0\\ \\text{m}$ away. A second identical source, incoherent with the first, is placed $4.0\\ \\text{m}$ from P. Treating both as point sources radiating equally in all directions, what is the intensity level at P now?",
+   "o": [
+    "$75.0\\ \\text{dB}$",
+    "$78.0\\ \\text{dB}$",
+    "$79.0\\ \\text{dB}$",
+    "$81.0\\ \\text{dB}$"
+   ],
+   "a": 2,
+   "y": "The second source is half as far away, so at P it gives $2^2=4$ times the intensity of the first ($72.0+6.0=78.0\\ \\text{dB}$ on its own). Incoherent intensities add, so the total is $5I_1$ and the level is $72.0+10\\log_{10}5=79.0\\ \\text{dB}$. $75.0\\ \\text{dB}$ treats the second source as equally loud ($+3\\ \\text{dB}$); $81.0\\ \\text{dB}$ adds $3\\ \\text{dB}$ to $78.0\\ \\text{dB}$ as if both gave $78\\ \\text{dB}$; $78.0\\ \\text{dB}$ forgets the first source."
+  },
+  {
+   "l": "ofm-23-1",
+   "q": "An optical fibre has a core of refractive index $1.50$ and a cladding of refractive index $1.46$. Its flat end is immersed in water of refractive index $1.33$. What is the largest angle to the fibre's axis at which light in the water can enter the core and then be guided by total internal reflection?",
+   "o": [
+    "$15.0^\\circ$",
+    "$20.1^\\circ$",
+    "$30.0^\\circ$",
+    "$40.3^\\circ$"
+   ],
+   "a": 0,
+   "y": "Guided light must meet the cladding at the critical angle $c$ or more, $\\sin c=1.46/1.50$, so inside the core it makes at most $90^\\circ-c$ with the axis. At the end face $n_0\\sin\\theta=n_1\\cos c=\\sqrt{n_1^2-n_2^2}=0.344$, so $\\sin\\theta=0.344/1.33$ and $\\theta=15.0^\\circ$. $20.1^\\circ$ is the answer for a fibre in air, where $n_0=1$; $30.0^\\circ$ and $40.3^\\circ$ are the full widths of the acceptance cones in water and in air, not the angle to the axis."
+  },
+  {
+   "l": "ofm-24-2",
+   "q": "Unpolarised light is reflected from a flat glass surface (refractive index $1.52$) at Brewster's angle. The reflected beam then passes through a polaroid whose transmission axis makes $60^\\circ$ with the plane of incidence. What fraction of the intensity of the reflected beam is transmitted?",
+   "o": [
+    "$0.250$",
+    "$0.375$",
+    "$0.500$",
+    "$0.750$"
+   ],
+   "a": 3,
+   "y": "At Brewster's angle ($\\tan\\theta_B=1.52$, $\\theta_B=56.7^\\circ$) the reflected light is completely polarised, with its electric field perpendicular to the plane of incidence (parallel to the surface). The transmission axis is $60^\\circ$ from the plane of incidence, so $30^\\circ$ from the field, and Malus's law gives $\\cos^230^\\circ=0.750$. Taking the field to lie in the plane of incidence gives $\\cos^260^\\circ=0.250$; treating the reflected beam as unpolarised gives $0.500$; halving $0.750$ as well gives $0.375$."
+  },
+  {
+   "l": "ofm-25-1",
+   "q": "A laser beam of power $6.0\\ \\text{W}$ strikes a flat surface at $30^\\circ$ to the normal. The surface reflects half of the light like a mirror and absorbs the rest. What is the component, normal to the surface, of the force that the light exerts on it?",
+   "o": [
+    "$0.866\\times10^{-8}\\ \\text{N}$",
+    "$1.73\\times10^{-8}\\ \\text{N}$",
+    "$2.25\\times10^{-8}\\ \\text{N}$",
+    "$2.60\\times10^{-8}\\ \\text{N}$"
+   ],
+   "a": 3,
+   "y": "The beam carries momentum at the rate $P/c$, with normal component $(P/c)\\cos30^\\circ$. The absorbed half gives up its normal momentum, $\\tfrac12(P/c)\\cos30^\\circ$ per second; the reflected half has its normal momentum reversed, $2\\cdot\\tfrac12(P/c)\\cos30^\\circ$. Total $\\dfrac{1.5P\\cos30^\\circ}{c}=\\dfrac{1.5(6.0)(0.866)}{3.00\\times10^{8}}=2.60\\times10^{-8}\\ \\text{N}$. Using $\\cos^230^\\circ$ (which belongs to the pressure, not the force) gives $2.25\\times10^{-8}\\ \\text{N}$; a perfect absorber would feel $1.73\\times10^{-8}\\ \\text{N}$, and the absorbed half alone gives $0.866\\times10^{-8}\\ \\text{N}$."
+  },
+  {
+   "l": "ofm-26-2",
+   "q": "A fusion power station with an electrical output of $1.00\\ \\text{GW}$ runs on the reaction $^{2}_{1}\\text{H}+{}^{3}_{1}\\text{H}\\rightarrow{}^{4}_{2}\\text{He}+{}^{1}_{0}\\text{n}$ and turns the fusion energy into electrical energy with an efficiency of $35\\%$. Masses: $^{2}\\text{H}$ $2.014102\\ \\text{u}$, $^{3}\\text{H}$ $3.016049\\ \\text{u}$, $^{4}\\text{He}$ $4.002603\\ \\text{u}$, neutron $1.008665\\ \\text{u}$. What mass of deuterium does it use per day?",
+   "o": [
+    "$0.0359\\ \\text{kg}$",
+    "$0.103\\ \\text{kg}$",
+    "$0.293\\ \\text{kg}$",
+    "$0.733\\ \\text{kg}$"
+   ],
+   "a": 2,
+   "y": "The mass defect is $5.030151-5.011268=0.018883\\ \\text{u}$, so $Q=0.018883\\times931.5=17.6\\ \\text{MeV}=2.81\\times10^{-12}\\ \\text{J}$ per reaction. The fusion power is $1.00\\ \\text{GW}/0.35=2.86\\ \\text{GW}$, which needs $1.02\\times10^{21}$ reactions per second, or $8.77\\times10^{25}$ per day. Each uses one deuteron of mass $2.014102\\times1.66\\times10^{-27}\\ \\text{kg}$: $0.293\\ \\text{kg}$ per day. Ignoring the efficiency gives $0.103\\ \\text{kg}$, multiplying by it gives $0.0359\\ \\text{kg}$, and counting the deuterium and tritium together gives $0.733\\ \\text{kg}$."
+  }
+ ]
+}

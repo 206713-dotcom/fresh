@@ -578,3 +578,8 @@ main#view:focus, main#view:focus-visible { outline: none; }
   .vl-fit { inset: 5% 4% 7% 4.5%; } .vl-fit.has-fig { right: 41%; }
 }
 .vl-embed { margin: 0 0 22px; } .vl-embed-more { margin: 8px 2px 0; font-size: .92em; }
+/* the fixed OFM mock papers: section headings and the data booklet */
+.ps-h { margin: 28px 0 6px; font-size: 1.3rem; } #mockPapers .ps-h { margin-top: 8px; } #mockPapers .ps-sets { margin-bottom: 8px; }
+.mock-data { padding: 12px 16px; margin-bottom: 14px; } .mock-data summary { cursor: pointer; font-weight: 600; } .mock-data dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px 18px; margin: 12px 0 2px; } .mock-data dl div { display: flex; gap: 10px; align-items: baseline; } .mock-data dt { min-width: 64px; color: var(--text-2); } .mock-data dd { margin: 0; }
+/* on a phone the question numbers stay one row that scrolls sideways, so the sticky bar stays short */
+@media (max-width: 640px) { .mock-nav { flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .mock-nav::-webkit-scrollbar { display: none; } .mock-nav a { flex: none; } }
