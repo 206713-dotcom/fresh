@@ -20,7 +20,7 @@ if (process.argv.includes("--check")) {
 const batch = Number(process.argv[2]);
 if (!Number.isInteger(batch) || batch < 0 || batch >= batchCount) throw new Error("Pass a batch number from 0 to 7");
 const model = "kokoro-int8-multi-lang-v1_0";
-execFileSync("python3", ["-m", "pip", "install", "--target", "/tmp/literature-speech", "--quiet", "sherpa-onnx==1.12.40"], { stdio: "inherit" });
+execFileSync("python3", ["-m", "pip", "install", "--target", "/tmp/literature-speech", "--quiet", "sherpa-onnx==1.12.40", "imageio-ffmpeg==0.6.0"], { stdio: "inherit" });
 execFileSync("curl", ["-fLsS", "--retry", "3", "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/" + model + ".tar.bz2", "-o", "/tmp/literature-model.tar.bz2"], { stdio: "inherit" });
 execFileSync("tar", ["-xf", "/tmp/literature-model.tar.bz2"], { stdio: "inherit" });
 mkdirSync("recordings", { recursive: true });
@@ -42,6 +42,7 @@ from pathlib import Path
 
 sys.path.insert(0, "/tmp/literature-speech")
 import sherpa_onnx
+from imageio_ffmpeg import get_ffmpeg_exe
 
 root = Path(sys.argv[1])
 model = next(root.glob("*.onnx"))
@@ -83,7 +84,7 @@ for lesson in json.load(sys.stdin):
     if sys.byteorder != "little":
         pcm.byteswap()
     path = f"recordings/{key}.mp3"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(rate), "-ac", "1",
+    subprocess.run([get_ffmpeg_exe(), "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(rate), "-ac", "1",
                     "-i", "pipe:0", "-af", "highpass=f=70,alimiter=limit=0.9:latency=1", "-c:a", "libmp3lame",
                     "-b:a", "32k", path], input=pcm.tobytes(), check=True)
     Path(f"recordings/{book}-{number}.json").write_text(json.dumps(dict(
