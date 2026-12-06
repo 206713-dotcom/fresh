@@ -487,7 +487,7 @@
       });
       if (i < n - 1) fade(c, t, function () { arrow(c, x + w + 8, y + 95, x + w + gap - 8, y + 95, hexA(P.ink, .6), 3); });
     });
-    if (o.note) T(c, o.note, R.x + R.w / 2, R.y + R.h - 20, 16, P.warn, 800, "center", R.w - 20);
+    if (o.note) noteText(c, o.note, R.x + R.w / 2, R.y + R.h - 20, R.w - 20, P.warn);
   }
 
   /* pyramid (Maslow) levels bottom -> top; the level being spoken is outlined */
@@ -941,6 +941,367 @@
     });
   }
 
+  /* ================================================================ the visual kit (opt-in)
+     Every diagram below is reached only when a video's own data/video-visuals/<ID>.json
+     asks for it, so the 86 existing videos keep exactly the picture they had before.
+     Text never drops below the 16px legibility floor, every label is measured before
+     it is drawn, and all reveal timing comes from the scene progress p (never a clock),
+     so 1x and 1.5x playback look the same. */
+
+  /* plain declarative number formatting for data files (no functions in JSON) */
+  function numFmt(v, o) {
+    o = o || {};
+    if (typeof v === "string") return v;
+    var n = Number(v) || 0, d = o.decimals || 0, s;
+    if (d) s = n.toFixed(d);
+    else {
+      var neg = n < 0, a = Math.abs(Math.round(n));
+      s = (o.thousands === false ? String(a) : a.toLocaleString("en-US"));
+      if (neg) s = "-" + s;
+    }
+    return (o.prefix || "") + s + (o.suffix || "");
+  }
+  function niceMax(v) {
+    v = Math.abs(Number(v) || 0);
+    if (v <= 0) return 1;
+    var p = Math.pow(10, Math.floor(Math.log(v) / Math.LN10)), m = v / p;
+    var step = m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10;
+    return step * p;
+  }
+  function fitSize(c, s, maxW, size, min, wt) {
+    var z = size;
+    setFont(c, z, wt || 800);
+    while (z > min && c.measureText(String(s)).width > maxW) { z -= 1; setFont(c, z, wt || 800); }
+    return z;
+  }
+  /* wrap, then shrink the type until the text fits the given number of lines (never below min) */
+  function fitLines(c, str, maxW, maxLines, maxSize, minSize, wt) {
+    var size = maxSize, ls = [];
+    for (; size >= minSize; size -= 1) {
+      ls = wrap(c, String(str), maxW, size, wt || 750);
+      if (ls.length <= maxLines) break;
+    }
+    if (size < minSize) size = minSize;
+    return { size: size, lines: ls.slice(0, maxLines) };
+  }
+  function blockH(nl, size, sub) { return nl * (size + 4) + (sub ? 20 : 0); }
+  /* a takeaway line under a diagram: wraps to two lines instead of squashing the type */
+  function noteText(c, s, cx, y, maxW, col) {
+    if (!s) return;
+    var ls = wrap(c, String(s), maxW, 16, 800).slice(0, 2);
+    var top = y - (ls.length - 1) * 20;
+    ls.forEach(function (t, i) { T(c, t, cx, top + i * 20, 16, col || P.warn, 800, "center", maxW); });
+  }
+  function drawBlock(c, ls, x, cy, w, size, col, wt, al, sub, subCol) {
+    var h = blockH(ls.length, size, sub), y = cy - h / 2 + size * .78;
+    ls.forEach(function (s, i) { T(c, s, x, y + i * (size + 4), size, col, wt, al, w); });
+    if (sub) T(c, sub, x, y + ls.length * (size + 4) + 2, 16, subCol || P.muted, 650, al, w);
+  }
+
+  /* horizontal bars: a ranked, labelled comparison (market share, costs, sales) */
+  /* { items:[{l, v, sub?, c?, hl?}], max?, prefix?, suffix?, decimals?, note?, ref?:{v,l}, labelW? } */
+  function dHBars(c, R, p, o) {
+    var items = o.items || [], n = items.length;
+    if (!n) return;
+    var maxv = Number(o.max) || 0, i;
+    for (i = 0; i < n; i++) maxv = Math.max(maxv, Math.abs(Number(items[i].v) || 0));
+    maxv = maxv || 1;
+    var noteH = o.note ? 42 : 0;
+    var labelW = Math.min(o.labelW || 220, R.w * .4);
+    var x0 = R.x + labelW + 16, x1 = R.x + R.w - 92;
+    var top = R.y + 16, bottom = R.y + R.h - 12 - noteH;
+    var rowH = Math.min(n <= 2 ? 132 : 84, (bottom - top) / n), span = rowH * n;
+    top += Math.max(0, (bottom - top - span) / 2);
+    c.fillStyle = hexA(P.ink, .06); rr(c, x0, top + 4, x1 - x0, span - 8, 10); c.fill();
+    if (o.ref) {
+      var rx = x0 + Math.min(1, Math.abs(Number(o.ref.v) || 0) / maxv) * (x1 - x0);
+      line(c, rx, top - 4, rx, top + span + 4, P.warn, 2, [7, 5]);
+      T(c, o.ref.l, rx, top - 18, 16, P.warn, 800, "center", 220);
+    }
+    items.forEach(function (d, k) {
+      var y = top + k * rowH, cy = y + rowH / 2, t = stage(p, k, n);
+      var col = C(d.c || CYCLE5[k % 5]), val = Number(d.v) || 0;
+      fade(c, t, function () {
+        var lf = fitLines(c, d.l, labelW - 10, 2, 18, 16, d.hl ? 850 : 750);
+        drawBlock(c, lf.lines, R.x, cy, labelW - 10, lf.size, d.hl ? P.ink : P.ink, d.hl ? 850 : 750, "left", d.sub, P.muted);
+      });
+      var bh = Math.max(22, Math.min(38, rowH * .42));
+      var bw = Math.max(4, Math.abs(val) / maxv * (x1 - x0) * ease(Math.min(1, t * 1.15)));
+      c.fillStyle = hexA(P.ink, .1); rr(c, x0, cy - bh / 2, x1 - x0, bh, bh / 2); c.fill();
+      if (bw > 2) { c.fillStyle = barFill(c, x0, cy - bh / 2, bw, bh, col); rr(c, x0, cy - bh / 2, bw, bh, bh / 2); c.fill(); }
+      if (d.hl && bw > 2) { c.strokeStyle = P.ink; c.lineWidth = 2; rr(c, x0, cy - bh / 2, bw, bh, bh / 2); c.stroke(); }
+      if (t > .4) fade(c, (t - .4) / .6, function () {
+        T(c, numFmt(val, o), x1 + 14, cy, fitSize(c, numFmt(val, o), 84, 20, 16, 850), d.hl ? col : P.ink, 850, "left", 84);
+      });
+    });
+    if (o.note) noteText(c, o.note, R.x + R.w / 2, R.y + R.h - 16, R.w - 20, P.warn);
+  }
+
+  /* real-axis line chart with a legend and annotations (trends, cash flow, sales) */
+  /* { series:[{l, c?, dash?, delay?, values:[..]}], xlabels:[..], ymax?, ymin?,
+       yprefix?, ysuffix?, ydecimals?, xl?, yl?, values?:false, marks:[{s,i,l,c?,dy?}], note? } */
+  function dSeries(c, R, p, o) {
+    var series = o.series || [], xs = o.xlabels || o.x || [], n = xs.length, i, k;
+    if (!series.length || n < 2) return;
+    var all = [];
+    for (i = 0; i < series.length; i++) for (k = 0; k < series[i].values.length; k++) all.push(Number(series[i].values[k]) || 0);
+    var mn = o.ymin != null ? o.ymin : 0, mx = o.ymax != null ? o.ymax : niceMax(Math.max.apply(null, all));
+    if (mx <= mn) mx = mn + 1;
+    var yTitleH = o.yl ? 30 : 0, legendH = series.length > 1 ? 28 : 0;
+    var L = R.x + 70, Rr = R.x + R.w - 18, Tp = R.y + 10 + yTitleH + legendH + 8, B = R.y + R.h - (o.note ? 74 : 50);
+    function X(j) { return L + (j / (n - 1)) * (Rr - L); }
+    function Y(v) { return B - (Math.max(mn, Math.min(mx, v)) - mn) / (mx - mn) * (B - Tp); }
+    for (var g = 0; g <= 4; g++) {
+      var gv = mn + (mx - mn) * g / 4;
+      line(c, L, Y(gv), Rr, Y(gv), hexA(P.ink, .07), 1);
+      T(c, numFmt(gv, { prefix: o.yprefix, suffix: o.ysuffix, decimals: o.ydecimals }), L - 12, Y(gv), 16, P.muted, 700, "right");
+    }
+    line(c, L, Tp - 6, L, B, P.ink, 2); line(c, L, B, Rr, B, P.ink, 2);
+    if (o.yl) T(c, o.yl, R.x, R.y + 12, 17, P.ink, 800, "left", Rr - L);
+    if (o.xl) T(c, o.xl, Rr, B + 42, 16, P.muted, 700, "right", Rr - L);
+    var lx = R.x;
+    for (i = 0; i < series.length && series.length > 1; i++) {
+      var lc = C(series[i].c || CYCLE5[i % 5]);
+      c.fillStyle = lc; rr(c, lx, R.y + 8 + yTitleH, 18, 8, 4); c.fill();
+      setFont(c, 16, 800);
+      T(c, series[i].l || "", lx + 25, R.y + 13 + yTitleH, 16, P.muted, 800, "left");
+      lx += c.measureText(series[i].l || "").width + 46;
+    }
+    setFont(c, 16, 700);
+    var widest = 0;
+    xs.forEach(function (s) { widest = Math.max(widest, c.measureText(String(s)).width); });
+    var every = Math.max(1, Math.ceil((widest + 16) / Math.max(1, (Rr - L) / (n - 1))));
+    xs.forEach(function (s, j) { if (j % every === 0 || j === n - 1) T(c, s, X(j), B + 20, 16, P.muted, 700, "center", 120); });
+    series.forEach(function (sv, si) {
+      var col = C(sv.c || CYCLE5[si % 5]), t = ease(Math.min(1, p * 2.6 - (sv.delay || si * .12)));
+      if (t <= 0) return;
+      var lastJ = (n - 1) * t, whole = Math.floor(lastJ), frac = lastJ - whole;
+      c.save(); c.lineJoin = "round"; c.lineCap = "round"; if (sv.dash) c.setLineDash([10, 7]);
+      for (var pass = 0; pass < 2; pass++) {
+        c.strokeStyle = pass ? col : hexA(col, .2); c.lineWidth = pass ? 4 : 12; c.beginPath();
+        for (var j = 0; j <= whole; j++) {
+          var vx = X(j), vy = Y(Number(sv.values[j]) || 0);
+          if (j) c.lineTo(vx, vy); else c.moveTo(vx, vy);
+        }
+        if (frac > 0 && whole + 1 < n) {
+          var a0 = Number(sv.values[whole]) || 0, a1 = Number(sv.values[whole + 1]) || 0;
+          c.lineTo(X(whole + 1), Y(a0 + (a1 - a0) * frac));
+        }
+        c.stroke();
+      }
+      c.restore();
+      if (o.dots && t > .98) for (var dj = 0; dj < n; dj++) dot(c, X(dj), Y(Number(sv.values[dj]) || 0), 5, col);
+      if (t > .97 && o.values !== false && series.length <= 2) {
+        var lv = Number(sv.values[n - 1]) || 0;
+        T(c, numFmt(lv, o), Rr, Y(lv) - 18, 16, col, 850, "right", 130);
+      }
+    });
+    (o.marks || []).forEach(function (m) {
+      var s = series[m.s || 0]; if (!s || m.i == null) return;
+      var mv = Number(s.values[m.i]) || 0, col = C(m.c || s.c || "accent");
+      if (p > (m.at == null ? 0 : m.at)) fade(c, ease((p - (m.at == null ? 0 : m.at)) * 4), function () {
+        dot(c, X(m.i), Y(mv), 12, hexA(col, .3)); dot(c, X(m.i), Y(mv), 7, col);
+        T(c, m.l, X(m.i), Y(mv) + (m.dy || -24), 16, col, 850, "center", 190);
+      });
+    });
+    if (o.note) noteText(c, o.note, R.x + R.w / 2, R.y + R.h - 14, R.w - 20, P.warn);
+  }
+
+  /* annotated flow: steps with a name and a note, arrows between, horizontal or stacked */
+  /* { steps:[{l, s?, tag?, c?}], vertical?, note? } */
+  function dFlow(c, R, p, o) {
+    var steps = o.steps || [], n = steps.length;
+    if (!n) return;
+    var noteH = o.note ? 40 : 0, vert = !!o.vertical || n > 4 || R.w < 660;
+    if (!vert) {
+      var gap = 24, w = (R.w - gap * (n - 1)) / n, maxH = Math.min(236, R.h - 24 - noteH);
+      /* measure first so short steps get a compact card instead of a mostly empty one */
+      var lfs = steps.map(function (s) { return fitLines(c, s.l, w - 28, 3, 20, 16, 850); });
+      var sfs = steps.map(function (s) { return s.s ? fitLines(c, s.s, w - 28, 4, 17, 16, 650) : null; });
+      var inner = 0;
+      lfs.forEach(function (lf, k) {
+        var need = lf.lines.length * (lf.size + 4) + (sfs[k] ? 10 + sfs[k].lines.length * (sfs[k].size + 4) : 0);
+        inner = Math.max(inner, need);
+      });
+      var hh = Math.min(maxH, Math.max(130, inner + 104));
+      var y = R.y + 12 + Math.max(0, (R.h - 24 - noteH - hh) / 2);
+      steps.forEach(function (s, i) {
+        var x = R.x + i * (w + gap), t = stage(p, i, n), col = C(s.c || CYCLE5[i % 5]);
+        fade(c, t, function () {
+          c.save(); c.translate(0, (1 - t) * 14);
+          cardBox(c, x, y, w, hh, col, 18);
+          c.save(); rr(c, x, y, w, hh, 18); c.clip(); c.fillStyle = hexA(col, .18); c.fillRect(x, y, w, 6); c.restore();
+          badge(c, x + 30, y + 34, 17, col, i + 1, 16);
+          if (s.tag) T(c, s.tag, x + w - 14, y + 34, 16, col, 850, "right", w - 58);
+          var lf = lfs[i], sf = sfs[i];
+          var blockH2 = lf.lines.length * (lf.size + 4) + (sf ? 10 + sf.lines.length * (sf.size + 4) : 0);
+          var sy = y + 58 + Math.max(0, (hh - 72 - blockH2) / 2);
+          lf.lines.forEach(function (ln, j) { T(c, ln, x + 14, sy + j * (lf.size + 4), lf.size, P.ink, 850, "left", w - 28); });
+          if (sf) sf.lines.forEach(function (ln, j) { T(c, ln, x + 14, sy + lf.lines.length * (lf.size + 4) + 10 + j * (sf.size + 4), sf.size, P.muted, 650, "left", w - 28); });
+          c.restore();
+        });
+        if (i < n - 1) fade(c, t, function () { arrow(c, x + w + 5, y + hh / 2, x + w + gap - 5, y + hh / 2, hexA(P.ink, .55), 3); });
+      });
+    } else {
+      var rowH = Math.min(104, (R.h - 20 - noteH) / n), gap2 = 10;
+      var top = R.y + 10 + Math.max(0, (R.h - 20 - noteH - (rowH * n + gap2 * (n - 1))) / 2);
+      steps.forEach(function (s, i) {
+        var y = top + i * (rowH + gap2), t = stage(p, i, n), col = C(s.c || CYCLE5[i % 5]);
+        fade(c, t, function () {
+          c.save(); c.translate((1 - t) * 16, 0);
+          box(c, R.x, y, R.w, rowH, hexA(P.panel, .95), hexA(col, .5), 14);
+          badge(c, R.x + 32, y + rowH / 2, 18, col, i + 1, 18);
+          var tx = R.x + 64, tw = R.w - 84;
+          var lf = fitLines(c, s.l, tw, 1, 20, 16, 850);
+          T(c, lf.lines[0] || s.l, tx, y + (s.s ? rowH / 2 - 12 : rowH / 2), lf.size, P.ink, 850, "left", tw);
+          if (s.s) {
+            var sf = fitLines(c, s.s, tw, 1, 17, 16, 650);
+            T(c, sf.lines[0] || s.s, tx, y + rowH / 2 + 13, sf.size, P.muted, 650, "left", tw);
+          }
+          if (s.tag) T(c, s.tag, R.x + R.w - 16, y + rowH / 2, 16, col, 850, "right", 150);
+          c.restore();
+        });
+        if (i < n - 1) fade(c, t, function () { arrow(c, R.x + 32, y + rowH + 2, R.x + 32, y + rowH + gap2 - 2, hexA(P.ink, .4), 2); });
+      });
+    }
+    if (o.note) noteText(c, o.note, R.x + R.w / 2, R.y + R.h - 14, R.w - 20, P.warn);
+  }
+
+  /* comparison table: first column is the row label, one column per option */
+  /* { cols:["Criterion","Site A","Site B"], rows:[{l, cells:["£450k",{t:"Low",c:"good",hl:true}]}], note? } */
+  function dMatrix(c, R, p, o) {
+    var cols = (o.cols || []).map(function (x) { return typeof x === "string" ? { h: x } : x; });
+    var rows = o.rows || [], nC = cols.length, nR = rows.length;
+    if (nC < 2 || !nR) return;
+    var noteH = o.note ? 42 : 0;
+    var firstW = Math.min(o.firstW || 250, R.w * .36), colW = (R.w - firstW) / (nC - 1);
+    var headH = 52, rowH = Math.min(92, (R.h - 16 - noteH - headH) / nR);
+    var top = R.y + 10 + Math.max(0, (R.h - 16 - noteH - (headH + rowH * nR)) / 2);
+    fade(c, ease(p * 3), function () { c.fillStyle = hexA(P.accent, .13); rr(c, R.x, top, R.w, headH, 12); c.fill(); });
+    T(c, cols[0].h || "", R.x + 18, top + headH / 2, 17, P.muted, 800, "left", firstW - 32);
+    cols.forEach(function (cl, j) {
+      if (!j) return;
+      var cx = R.x + firstW + (j - .5) * colW, col = C(cl.c || "accent");
+      T(c, cl.h || "", cx, top + headH / 2, fitSize(c, cl.h || "", colW - 18, 18, 16, 850), col, 850, "center", colW - 18);
+    });
+    rows.forEach(function (r, i) {
+      var y = top + headH + i * rowH, t = stage(p, i, nR);
+      if (i % 2 === 0) { c.fillStyle = hexA(P.ink, .035); c.fillRect(R.x, y, R.w, rowH); }
+      line(c, R.x, y + rowH, R.x + R.w, y + rowH, hexA(P.ink, .1), 1);
+      fade(c, t, function () {
+        var lf = fitLines(c, r.l, firstW - 28, 2, 18, 16, 800);
+        drawBlock(c, lf.lines, R.x + 18, y + rowH / 2, firstW - 34, lf.size, P.ink, 800, "left");
+        (r.cells || []).forEach(function (cell, j) {
+          var obj = typeof cell === "string" ? { t: cell } : (cell || {}), cx = R.x + firstW + (j + .5) * colW;
+          var col = obj.c ? C(obj.c) : P.ink;
+          if (obj.hl) {
+            fade(c, Math.min(1, t * 1.3), function () {
+              c.fillStyle = hexA(obj.c ? C(obj.c) : P.accent, .18);
+              rr(c, cx - colW / 2 + 8, y + 8, colW - 16, rowH - 16, 10); c.fill();
+            });
+          }
+          var cf = fitLines(c, obj.t || "", colW - 26, 2, 17, 16, obj.hl ? 850 : 700);
+          drawBlock(c, cf.lines, cx, y + rowH / 2, colW - 26, cf.size, col, obj.hl ? 850 : 700, "center");
+        });
+      });
+    });
+    if (o.note) noteText(c, o.note, R.x + R.w / 2, R.y + R.h - 14, R.w - 20, P.warn);
+  }
+
+  /* big-number tiles: three or four figures at a glance */
+  /* { items:[{v, l, s?, c?, delta?}], note? } */
+  function dStat(c, R, p, o) {
+    var items = o.items || [], n = items.length;
+    if (!n) return;
+    var noteH = o.note ? 42 : 0, cols = n === 3 ? 3 : n <= 2 ? n : 2, rows2 = Math.ceil(n / cols), gap = 20;
+    var w = (R.w - gap * (cols - 1)) / cols;
+    var h = Math.min(300, (R.h - 18 - noteH - gap * (rows2 - 1)) / rows2);
+    var top = R.y + 9 + Math.max(0, (R.h - 18 - noteH - (h * rows2 + gap * (rows2 - 1))) / 2);
+    items.forEach(function (it, i) {
+      var cc = i % cols, rw = Math.floor(i / cols), x = R.x + cc * (w + gap), y = top + rw * (h + gap);
+      var t = stage(p, i, n), col = C(it.c || CYCLE5[i % 5]);
+      fade(c, t, function () {
+        c.save(); c.translate(0, (1 - t) * 14);
+        cardBox(c, x, y, w, h, col, 20);
+        var vs = fitSize(c, String(it.v), w - 48, 62, 28, 900);
+        T(c, String(it.v), x + w / 2, y + h * .38, vs, col, 900, "center", w - 38);
+        lines(c, it.l, x + w / 2, y + h * .62, w - 44, 19, P.ink, 800, "center", 2);
+        if (it.s) T(c, it.s, x + w / 2, y + h - 24, 16, P.muted, 650, "center", w - 36);
+        if (it.delta) T(c, it.delta, x + w - 18, y + 20, 16, P.good, 850, "right", w / 2);
+        c.restore();
+      });
+    });
+    if (o.note) noteText(c, o.note, R.x + R.w / 2, R.y + R.h - 14, R.w - 20, P.warn);
+  }
+
+  /* timeline: dated milestones on a rail */
+  /* { items:[{when, l, s?, c?}], note? } */
+  function dTimeline(c, R, p, o) {
+    var items = o.items || [], n = items.length;
+    if (!n) return;
+    var noteH = o.note ? 38 : 0, gap = 18, w = (R.w - gap * (n - 1)) / n;
+    var railY = R.y + 88, cardY = railY + 44;
+    var lfs = items.map(function (it) { return fitLines(c, it.l, w - 28, 3, 20, 16, 850); });
+    var sfs = items.map(function (it) { return it.s ? fitLines(c, it.s, w - 32, 3, 17, 16, 650) : null; });
+    var inner = 0;
+    lfs.forEach(function (lf, k) { inner = Math.max(inner, lf.lines.length * (lf.size + 4) + (sfs[k] ? 10 + sfs[k].lines.length * (sfs[k].size + 4) : 0)); });
+    var h = Math.min(230, Math.max(120, inner + 76), R.y + R.h - noteH - 12 - cardY);
+    line(c, R.x + 12, railY, R.x + R.w - 12, railY, hexA(P.ink, .2), 3);
+    items.forEach(function (it, i) {
+      var cx = R.x + w / 2 + i * (w + gap), t = stage(p, i, n), col = C(it.c || CYCLE5[i % 5]);
+      fade(c, t, function () {
+        dot(c, cx, railY, 12, col);
+        dot(c, cx, railY, 5, DARK);
+        T(c, it.when, cx, railY - 26, 17, col, 850, "center", w - 8);
+        cardBox(c, cx - w / 2, cardY, w, h, col, 16);
+        var lf = lfs[i], sf = sfs[i];
+        var total = lf.lines.length * (lf.size + 4) + (sf ? 10 + sf.lines.length * (sf.size + 4) : 0);
+        var y = cardY + (h - total) / 2 + lf.size * .78;
+        lf.lines.forEach(function (ln, j) { T(c, ln, cx, y + j * (lf.size + 4), lf.size, P.ink, 850, "center", w - 28); });
+        if (sf) sf.lines.forEach(function (ln, j) { T(c, ln, cx, y + lf.lines.length * (lf.size + 4) + 10 + j * (sf.size + 4), sf.size, P.muted, 650, "center", w - 32); });
+      });
+      if (i) fade(c, t, function () {
+        var px = R.x + w / 2 + (i - 1) * (w + gap), mx = (px + cx) / 2;
+        line(c, mx - 9, railY - 7, mx, railY, hexA(P.ink, .5), 2);
+        line(c, mx - 9, railY + 7, mx, railY, hexA(P.ink, .5), 2);
+      });
+    });
+    if (o.note) noteText(c, o.note, R.x + R.w / 2, R.y + R.h - 14, R.w - 20, P.warn);
+  }
+
+  /* numbered reveal: a process or argument, one step at a time, with a progress rail */
+  /* { items:[{l, s?, c?}], note? } */
+  function dReveal(c, R, p, o) {
+    var items = o.items || [], n = items.length;
+    if (!n) return;
+    var noteH = o.note ? 40 : 0, gap = 12;
+    var rowH = Math.min(96, (R.h - 16 - noteH - gap * (n - 1)) / n);
+    var totalH = rowH * n + gap * (n - 1);
+    var top = R.y + 10 + Math.max(0, (R.h - 16 - noteH - totalH) / 2);
+    var active = Math.min(n - 1, Math.floor(p * (n + .35)));
+    var railX = R.x + 24;
+    line(c, railX, top + 16, railX, top + totalH - 16, hexA(P.ink, .14), 3);
+    if (active >= 0) line(c, railX, top + 16, railX, top + 16 + (totalH - 32) * Math.min(1, (active + .5) / n), P.accent, 3);
+    items.forEach(function (it, i) {
+      var y = top + i * (rowH + gap), t = stage(p, i, n), on = i === active, col = C(it.c || CYCLE5[i % 5]);
+      fade(c, t, function () {
+        c.save(); c.translate((1 - t) * 18, 0);
+        box(c, R.x + 48, y, R.w - 48, rowH, on ? hexA(col, .16) : hexA(P.panel, .92), on ? col : hexA(P.ink, .13), 14);
+        dot(c, railX, y + rowH / 2, on ? 12 : 8, on ? col : hexA(P.ink, .32));
+        badge(c, R.x + 48 + 30, y + rowH / 2, 17, col, i + 1, 16);
+        var tx = R.x + 92, tw = R.w - 112;
+        var lf = fitLines(c, it.l, tw, 1, 20, 16, 850);
+        T(c, lf.lines[0] || it.l, tx, y + (it.s ? rowH / 2 - 12 : rowH / 2), lf.size, P.ink, 850, "left", tw);
+        if (it.s) {
+          var sf = fitLines(c, it.s, tw, 1, 17, 16, 650);
+          T(c, sf.lines[0] || it.s, tx, y + rowH / 2 + 13, sf.size, P.muted, 650, "left", tw);
+        }
+        c.restore();
+      });
+    });
+    if (o.note) noteText(c, o.note, R.x + R.w / 2, R.y + R.h - 14, R.w - 20, P.warn);
+  }
+
   /* ================================================================ scene specs
      Concept diagrams keyed "VIDEO_ID:sceneIndex", with the numbers from each scene's script (ported from the workspace player). */
   var TEACH = {
@@ -1105,6 +1466,11 @@
     return { steps: { items: labels.map(function (l) { return { t: l }; }) } };
   }
   function drawSpec(c, spec, R, p, spoken) {
+    /* an optional diagram heading (opt-in; no existing spec carries one) */
+    if (spec.title) {
+      T(c, spec.title, R.x + R.w / 2, R.y + 12, fitSize(c, spec.title, R.w - 20, 22, 17, 850), P.ink, 850, "center", R.w - 20);
+      R = { x: R.x, y: R.y + 40, w: R.w, h: Math.max(80, R.h - 40) };
+    }
     if (spec.choice) dChoice(c, R, p, spec.choice);
     else if (spec.wf) dWaterfall(c, R, p, spec.wf);
     else if (spec.signed) dSigned(c, R, p, spec.signed);
@@ -1137,20 +1503,45 @@
     else if (spec.evalr) dEval(c, R, p, spec.evalr);
     else if (spec.cols) dCols(c, R, p, { items: Array.isArray(spec.cols) ? spec.cols : [] });
     else if (spec.steps) dSteps(c, R, p, spec.steps);
+    /* the opt-in visual kit (see data/video-visuals/<ID>.json) */
+    else if (spec.hbars) dHBars(c, R, p, spec.hbars);
+    else if (spec.series) dSeries(c, R, p, spec.series);
+    else if (spec.flow) dFlow(c, R, p, spec.flow);
+    else if (spec.matrix) dMatrix(c, R, p, spec.matrix);
+    else if (spec.stat) dStat(c, R, p, spec.stat);
+    else if (spec.timeline) dTimeline(c, R, p, spec.timeline);
+    else if (spec.reveal) dReveal(c, R, p, spec.reveal);
     else return false;
     return true;
   }
+  /* diagrams whose content reads best across the full frame (no label column) */
+  function fullWidth(spec) {
+    return !!(spec.cols || spec.recap || spec.evalr || spec.steps || spec.reveal || spec.matrix || spec.stat || spec.timeline);
+  }
   /* on-screen labels beside a concept diagram; the one being spoken lights up */
-  function labelCards(c, labels, x, y, w, p, active) {
+  function labelCards(c, labels, x, y, w, p, active, fit) {
     if (!labels || !labels.length) return;
-    var yy = y;
+    var yy = y, fs = 18, maxL = 4, step = 23, pad = 24;
+    /* opt-in safety for labels that would run past the bottom of the frame (long syllabus labels) */
+    if (fit) {
+      var avail = 700 - y;
+      function needFor(sz, ml) {
+        var n = 0;
+        labels.slice(0, 5).forEach(function (l) { n += 24 + Math.min(wrap(c, l, w - 34, sz, 700).length, ml) * (sz + 5) + 10; });
+        return n;
+      }
+      while (needFor(fs, maxL) > avail && (maxL > 2 || fs > 16)) {
+        if (maxL > 2) maxL -= 1; else fs -= 1;
+      }
+      step = fs + 5;
+    }
     labels.slice(0, 5).forEach(function (l, i) {
-      var a = Math.max(0, Math.min(1, (p * 5 - i * .6) * 2.5)), ls = wrap(c, l, w - 34, 18, 700).slice(0, 4), h = 24 + ls.length * 23, on = active === l;
+      var a = Math.max(0, Math.min(1, (p * 5 - i * .6) * 2.5)), ls = wrap(c, l, w - 34, fs, 700).slice(0, maxL), h = pad + ls.length * step, on = active === l;
       if (a > 0) fade(c, a, function () {
         c.save(); c.translate((1 - a) * 18, 0);
         box(c, x, yy, w, h, on ? hexA(P.accent, .2) : hexA(P.panel, .95), on ? P.accent : hexA(P.accent, .45), 14);
         c.fillStyle = on ? P.warn : P.accent; rr(c, x, yy + 9, 5, h - 18, 2); c.fill();
-        ls.forEach(function (s, k) { T(c, s, x + 20, yy + 24 + k * 23, 18, P.ink, k ? 600 : 750, "left", w - 30); });
+        ls.forEach(function (s, k) { T(c, s, x + 20, yy + 24 + k * step, fs, P.ink, k ? 600 : 750, "left", w - 30); });
         c.restore();
       });
       yy += h + 10;
@@ -1284,6 +1675,20 @@
     dataPromise.catch(function () { dataPromise = null; });
     return dataPromise;
   }
+  /* ---------- per-video visual files (data/video-visuals/<ID>.json) ----------
+     A video's own scene data can now point at the new diagrams without touching the
+     renderer, the timing, the words, the captions or the narration. A missing file
+     means exactly the picture the video had before, so all 86 stay backward compatible. */
+  var VIS_CACHE = {}, VIS_MISS = {};
+  function loadVisuals(root, id) {
+    if (VIS_CACHE[id]) return Promise.resolve(VIS_CACHE[id]);
+    if (VIS_MISS[id]) return Promise.resolve(null);
+    return getJSON(root + "data/video-visuals/" + encodeURIComponent(id) + ".json").then(function (v) {
+      var ok = v && typeof v === "object" && v.scenes && typeof v.scenes === "object" && (!v.video_id || v.video_id === id);
+      if (!ok) { VIS_MISS[id] = 1; return null; }
+      VIS_CACHE[id] = v; return v;
+    }, function () { VIS_MISS[id] = 1; return null; });
+  }
   var CAN_OPUS = false;
   try { CAN_OPUS = !!document.createElement("audio").canPlayType('audio/webm; codecs="opus"'); } catch (e) {}
   function fetchBlob(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + " " + r.status); return r.blob(); }); }
@@ -1398,6 +1803,7 @@
        cleanup returned to the caller stays valid (we never re-mount a second player). */
     var currentId = videoId, loadToken = 0, neighbours = { prev: null, next: null }, resumeCtl = null, saveTimer = 0;
     var dead = false, video = null, audioIndex = null, bg = null, scenes = [], sents = [], weights = [];
+    var VIS = null;   /* this video's own visual file, when it has one */
     var idx = 0, local = 0, playing = false, ended = false, endStart = 0, visible = true, scrubbing = false;
     var L = [], O = [], total = 0, measured = {}, clipBad = {}, blobs = {}, fadeAt = 0;
     var raf = 0, lastTick = 0, lastFrame = 0, capText = null, quizShown = false, started = false, seenOnScreen = false, playStart = 0;
@@ -1608,14 +2014,21 @@
           ctx.fillStyle = gl; ctx.fillRect(0, 0, W, H);
         }
         var spoken = updateCaption(), key = video.video_id + ":" + idx, spec = SPECS[key] || autoSpec(scene);
-        var full = !SPECS[key] || !!spec.cols || !!spec.recap || !!spec.evalr || !!spec.steps;
+        /* the video's own visual file may replace this scene's diagram; with no file (or no
+           entry for this scene) every line below is the untouched original behaviour */
+        var ov = VIS && VIS.scenes ? VIS.scenes[String(idx)] : null;
+        if (ov && ov.spec) spec = ov.spec;
+        var full = (ov && ov.layout) ? ov.layout === "full"
+          : (ov && ov.spec) ? fullWidth(spec)
+          : (!SPECS[key] || !!spec.cols || !!spec.recap || !!spec.evalr || !!spec.steps);
+        var labelFit = !!(ov && (ov.labelFit === true || (ov.spec && ov.spec.labelFit === true)));
         var R = { x: 49, y: 130, w: full ? W - 98 : W - 400, h: 546 };
         ctx.save();
         var z = REDUCED ? 1 : 1 + .035 * p;
         if (z !== 1) { ctx.translate(W / 2, H * .56); ctx.scale(z, z); ctx.translate(-W / 2, -H * .56); }
         try { if (!drawSpec(ctx, spec, R, p, spoken)) dSteps(ctx, R, p, autoSpec(scene).steps || { items: [] }); }
         catch (e) { ctx.restore(); ctx.save(); if (window.console) console.warn("BizVideo scene", key, e); }
-        if (!full) labelCards(ctx, scene.on_screen_labels, W - 340, 132, 300, p, activeLabel(scene, spoken));
+        if (!full) labelCards(ctx, scene.on_screen_labels, W - 340, 132, 300, p, activeLabel(scene, spoken), labelFit);
         ctx.restore();
         drawHeader(ctx, video, scene, idx, started || playing ? p : 0, lt);
         rawText(ctx, "EcBiz Business", W - 49, H - 24, 14, "rgba(246,241,223,.32)", 500, "right");
@@ -1970,6 +2383,14 @@
       blobs = {}; blobUrls = {}; measured = {}; clipBad = {};
       playing = false; ended = false; started = false; seenOnScreen = false;
       idx = 0; local = 0; capText = null; uiPos = -1; uiScene = -1; fadeAt = 0; playStart = 0; endStart = 0;
+      VIS = null;
+      /* the video's own visual file is fetched alongside the data; it can only change the
+         picture, never a start/end time, the voiceover, captions or the narration clips */
+      loadVisuals(root, currentId).then(function (v) {
+        if (dead || tok !== loadToken || !v) return;
+        VIS = v;
+        if (!playing) render();
+      });
       quizHide();
       if (resumeCtl) { resumeCtl.destroy(); resumeCtl = null; }
       showAdjacent({ prev: null, next: null });
@@ -2040,6 +2461,13 @@
 
   window.BizVideo = {
     mount: mount,
-    stopAll: function () { PLAYERS.forEach(function (p) { p.pause(); }); }
+    stopAll: function () { PLAYERS.forEach(function (p) { p.pause(); }); },
+    /* read-only hook for the repo's diagram check (tests/): draws one spec, no UI use */
+    _diagram: {
+      draw: function (ctx, spec, R, p, spoken, unit) { setUnit(unit || 1); return drawSpec(ctx, spec, R, p, spoken); },
+      auto: autoSpec,
+      specs: SPECS,
+      full: fullWidth
+    }
   };
 })();
