@@ -3,12 +3,12 @@
 // 2. As the page scrolls the cube drops away. The mascot jumps up in surprise, tumbles down past the cube, turning
 //    round as it goes, and just manages to catch the cube's bottom edge, where it hangs from its stretched arms,
 //    shaking and kicking.
-// 3. Once the cube has scrolled out of sight it loses its grip and falls, and keeps falling down the screen while the
-//    page goes by, until at the very bottom of the page it lands and lies there asleep.
+// 3. Once the cube has scrolled out of sight it loses its grip and falls down the page on its own, in real time,
+//    whether or not the page is scrolling, until it lands at the very bottom of the page and lies there asleep.
 // Scrolling back up plays it all backwards. The mascot is the Shop avatar (fresh-shop.js) in its starting look,
 // pre-drawn in each pose (assets/home/mascot, made by scripts/render-mascot.py), so each frame only moves one
-// picture. While it rides the cube it is placed on the page (so it scrolls exactly with the cube); while it falls
-// it is pinned to the screen. Its only running loop is a short one while it drops after letting go. Decorative only.
+// picture. It is placed on the page, so it scrolls exactly with the cube and the page. Its only running loop is the
+// few seconds it takes to fall to the bottom. Decorative only.
 (() => {
   const R = window.FreshRoll = window.FreshRoll || {};
   const FRAMES = ['sit', 't0', 't1', 't2', 't3', 't4', 'hangA', 'hangB', 'fallA', 'fallB', 'lie'];
@@ -17,20 +17,17 @@
   // Points on the pictures, as fractions of the picture's side (see scripts/render-mascot.py)
   const FEET = .932;              // feet, 9 avatar units below the stage, which is 4.4 units below the middle
   const HANDS = [.486, .30];      // where the hands hold on, in the hanging pictures
-  const LIE_BOTTOM = .73;         // bottom of the sleeping picture once it is turned on its side
   // The cube's front bottom edge, from its top left corner, as fractions of its side (turned as in home-opening.css)
   const EDGE = [.34, 1.02];
   const header = document.querySelector('.site-header');
   let el = null;
   let frame = '';
   let mode = '';
-  let fixed = null;
   let lastFa = 0;
   let p = 0;            // the cube's progress, from home-opening.js
   let live = false;
   let headerH = 64;
-  let maxScroll = 1;
-  // falling, pinned to the screen: top left of the picture
+  // falling down the page: top left of the picture, on the page
   let fallX = 0;
   let fallY = 0;
   let fallV = 0;
@@ -52,13 +49,12 @@
     measure();
     addEventListener('scroll', kick, { passive: true });
     addEventListener('resize', () => { measure(); kick(); }, { passive: true });
-    if ('ResizeObserver' in window) new ResizeObserver(() => { measure(); kick(); }).observe(document.body);
+    if ('ResizeObserver' in window) new ResizeObserver(() => { measure(); kick(); if (mode === 'lie') run(); }).observe(document.body);
     return true;
   }
 
   function measure() {
     headerH = header ? header.getBoundingClientRect().height : 64;
-    maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
   }
 
   function show(next) {
@@ -77,8 +73,7 @@
       el.classList.add('is-jolt');
     }
   }
-  function place(x, y, rot, pinned) {
-    if (pinned !== fixed) { fixed = pinned; el.classList.toggle('is-pinned', pinned); }
+  function place(x, y, rot) {
     el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
   }
 
@@ -119,33 +114,33 @@
       place(x, y, side * 14 * arc, false);
       return;
     }
-    // Hanging on until the edge has gone up under the header
+    // Hanging on until the edge has gone up under the header. Once it has let go it stays fallen
+    // until the page is scrolled back up far enough for the cube to fly back up.
     const edgeOnScreen = cy + size * EDGE[1] - s;
+    const gone = mode === 'fall' || mode === 'lie';
+    if (gone && p >= CATCH) { run(); return; }
     if (p < 1 || edgeOnScreen > headerH) {
-      if (mode === 'fall' || mode === 'lie') stopFall();
+      if (gone) stopFall();
       setMode('hang'); show('hangA');
       place(grip[0], grip[1], 0, false);
       return;
     }
-    // Let go: from here it falls on the screen while the page scrolls by
-    if (mode !== 'fall' && mode !== 'lie') {
-      fallX = grip[0] - scrollX;
-      fallY = grip[1] - s;
-      fallV = 0;
-      setMode('fall'); show('fallA');
-    }
+    // Let go. From here it falls down the page on its own, in real time, whether or not the page scrolls:
+    // stop scrolling and it drops out of sight below the screen, all the way to the bottom of the page.
+    fallX = grip[0];
+    fallY = grip[1];
+    fallV = 0;
+    lastTime = 0;
+    setMode('fall'); show('fallA');
     run();
   }
 
-  // Where it falls to on the screen: a third of the way down while the page scrolls past,
-  // then, over the last screen and a bit of the page, down to the bottom, where it lies down
-  function target() {
-    const fa = lastFa;
-    const cruise = innerHeight * .3;
-    const floor = innerHeight - LIE_BOTTOM * fa - 10;
-    const stretch = innerHeight * .9;
-    const u = clamp((scrollY - (maxScroll - stretch)) / stretch, 0, 1);
-    return [cruise + (floor - cruise) * smooth(u), u];
+  // The bottom of the page, where it ends up lying asleep. Measured from the footer, not the page's height, which the
+  // mascot itself would add to; its box stops at the bottom of the page, so it never makes the page longer.
+  const footer = document.querySelector('.site-footer, body > footer, footer');
+  function floor() {
+    const bottom = footer ? footer.getBoundingClientRect().bottom + scrollY : document.documentElement.scrollHeight;
+    return bottom - lastFa;
   }
 
   function step(now) {
@@ -153,22 +148,20 @@
     if (mode !== 'fall' && mode !== 'lie') return;
     const dt = Math.min(.05, (now - (lastTime || now)) / 1000);
     lastTime = now;
-    const [goal, u] = target();
-    if (fallY < goal - .5) {
-      // falling: gravity, so it speeds up
-      fallV = Math.min(fallV + 2400 * dt, 1800);
+    const goal = floor();
+    if (fallY < goal) {
+      // gravity, up to a top speed, so the fall down a long page takes a few seconds
+      fallV = Math.min(fallV + 1800 * dt, 1500);
       fallY = Math.min(goal, fallY + fallV * dt);
-    } else if (fallY > goal + .5) {
-      // the goal moved up (the page scrolled back up): glide there
-      fallY += (goal - fallY) * (1 - Math.exp(-dt * 10));
+      setMode('fall'); show('fallA');
+    } else {
+      // landed (or the page got shorter): lie on the bottom
+      fallY = goal;
       fallV = 0;
+      setMode('lie'); show('lie');
     }
-    const landed = u > .985 && Math.abs(fallY - goal) < 1;
-    if (Math.abs(fallY - goal) <= .5) { fallY = goal; fallV = 0; }
-    setMode(landed ? 'lie' : 'fall');
-    show(landed ? 'lie' : 'fallA');
-    place(fallX, fallY, 0, true);
-    if (fallY !== goal) run();
+    place(fallX, fallY, 0, false);
+    if (mode === 'fall') run();
     else lastTime = 0;
   }
   function run() {

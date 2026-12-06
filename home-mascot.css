@@ -1,7 +1,6 @@
 /* Fresh homepage: the Fresh mascot and the falling logo cube (home-mascot.js).
    Each pose is a pre-drawn picture and only one shows at a time; only transforms and opacity ever change. */
-.fresh-home .fresh-mascot { position: absolute; left: 0; top: 0; z-index: 15; pointer-events: none; will-change: transform; transform-origin: 50% 60%; }
-.fresh-home .fresh-mascot.is-pinned { position: fixed; }
+.fresh-home .fresh-mascot { position: absolute; left: 0; top: 0; z-index: 15; overflow: clip; pointer-events: none; will-change: transform; transform-origin: 50% 60%; }
 .fresh-home .fresh-mascot[hidden] { display: none; }
 .fresh-home .fm-in { position: absolute; inset: 0; transform-origin: 50% 90%; }
 .fresh-home .fm-in img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; user-select: none; -webkit-user-select: none; }
@@ -22,7 +21,7 @@
 .fresh-home .fresh-mascot.is-hang.is-jolt .fm-in { animation: fm-catch .5s cubic-bezier(.3, .7, .4, 1); }
 @keyframes fm-catch { 0% { translate: 0 -10px; } 35% { translate: 0 7px; scale: 1 1.06; } 70% { translate: 0 -2px; } 100% { translate: 0 0; } }
 
-/* Falling and falling: flapping, wobbling, with wind rushing past */
+/* Falling down the page: flapping, wobbling, with wind rushing past */
 .fresh-home .fresh-mascot.is-fall .fm-in { animation: fm-wobble .9s ease-in-out infinite alternate; }
 .fresh-home .fresh-mascot.is-fall .fm-fallB { animation: fm-flip .26s steps(1) infinite; }
 @keyframes fm-wobble { from { rotate: -14deg; } to { rotate: 14deg; } }
@@ -35,14 +34,15 @@
 @keyframes fm-wind { 0% { translate: 0 120%; opacity: 0; } 30% { opacity: 1; } 100% { translate: 0 -60%; opacity: 0; } }
 
 /* At the bottom of the page: on its side, asleep */
-.fresh-home .fm-lie { rotate: -90deg; }
+/* lowered inside its box so it lies right on the bottom of the page (the box clips, so the page never grows) */
+.fresh-home .fm-lie { rotate: -90deg; translate: 0 24%; }
 .fresh-home .fresh-mascot.is-lie.is-jolt .fm-in { animation: fm-land .55s cubic-bezier(.3, .7, .4, 1); }
 @keyframes fm-land { 0% { translate: 0 -14px; } 40% { translate: 0 3px; scale: 1.06 .92; } 100% { translate: 0 0; scale: 1 1; } }
 .fresh-home .fresh-mascot.is-lie::after {
   content: "z";
   position: absolute;
-  left: 22%;
-  top: 22%;
+  left: 24%;
+  top: 44%;
   color: #e4eeb2;
   font: 700 clamp(14px, 1.6vw, 22px)/1 system-ui, sans-serif;
   animation: fm-snore 2.4s ease-out infinite;
