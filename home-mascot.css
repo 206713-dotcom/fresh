@@ -1,22 +1,54 @@
-/* Fresh homepage: the Fresh mascot riding the falling logo cube (home-mascot.js).
-   Each pose is a pre-drawn picture; only one is shown, and only transforms and opacity change. */
-.fresh-home .roll-char { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; will-change: transform; transform-origin: 50% 80%; }
-.fresh-home .roll-char.is-placed { visibility: visible; }
-.fresh-home .roll-char-in { position: absolute; inset: 0; transform-origin: 50% 93%; }
-.fresh-home .roll-char img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; user-select: none; -webkit-user-select: none; }
-.fresh-home .roll-char.is-sit .roll-char-sit,
-.fresh-home .roll-char.is-hang .roll-char-hang,
-.fresh-home .roll-char.is-stand .roll-char-stand,
-.fresh-home .roll-char.is-fall .roll-char-fall1 { opacity: 1; }
-/* Falling: the arms flap between two pictures */
-.fresh-home .roll-char.is-fall .roll-char-fall2 { animation: char-flap .3s steps(1) infinite; }
-@keyframes char-flap { 50% { opacity: 1; } }
-/* at rest it bobs with the cube, so it stays in its seat */
-.fresh-home .roll-stage.is-resting .roll-char-in { animation: roll-bob 5.5s ease-in-out infinite; }
-/* Landing: squash, stretch, settle */
-.fresh-home .roll-char.is-land .roll-char-in { animation: char-land .6s cubic-bezier(.3, .7, .4, 1); }
-@keyframes char-land { 0% { scale: 1 1; } 16% { scale: 1.14 .76; } 42% { scale: .95 1.07; } 68% { scale: 1.03 .97; } 100% { scale: 1 1; } }
+/* Fresh homepage: the Fresh mascot and the falling logo cube (home-mascot.js).
+   Each pose is a pre-drawn picture and only one shows at a time; only transforms and opacity ever change. */
+.fresh-home .fresh-mascot { position: absolute; left: 0; top: 0; z-index: 15; pointer-events: none; will-change: transform; transform-origin: 50% 60%; }
+.fresh-home .fresh-mascot.is-pinned { position: fixed; }
+.fresh-home .fresh-mascot[hidden] { display: none; }
+.fresh-home .fm-in { position: absolute; inset: 0; transform-origin: 50% 90%; }
+.fresh-home .fm-in img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; user-select: none; -webkit-user-select: none; }
+.fresh-home .fresh-mascot[data-f="sit"] .fm-sit, .fresh-home .fresh-mascot[data-f="t0"] .fm-t0, .fresh-home .fresh-mascot[data-f="t1"] .fm-t1,
+.fresh-home .fresh-mascot[data-f="t2"] .fm-t2, .fresh-home .fresh-mascot[data-f="t3"] .fm-t3, .fresh-home .fresh-mascot[data-f="t4"] .fm-t4,
+.fresh-home .fresh-mascot[data-f="hangA"] .fm-hangA, .fresh-home .fresh-mascot[data-f="fallA"] .fm-fallA,
+.fresh-home .fresh-mascot[data-f="lie"] .fm-lie { opacity: 1; }
+@keyframes fm-flip { 50% { opacity: 1; } }
+
+/* Sitting: it bobs with the cube */
+.fresh-home .fresh-mascot.is-resting .fm-in { animation: roll-bob 5.5s ease-in-out infinite; }
+
+/* Hanging from the edge: shaking all over, legs kicking */
+.fresh-home .fresh-mascot.is-hang .fm-hangA, .fresh-home .fresh-mascot.is-hang .fm-hangB { animation: fm-shake .12s steps(2) infinite; }
+.fresh-home .fresh-mascot.is-hang .fm-hangB { animation: fm-shake .12s steps(2) infinite, fm-flip .36s steps(1) infinite; }
+@keyframes fm-shake { 0% { translate: -1.4px .4px; } 100% { translate: 1.4px -.4px; } }
+/* the jolt as it catches the edge */
+.fresh-home .fresh-mascot.is-hang.is-jolt .fm-in { animation: fm-catch .5s cubic-bezier(.3, .7, .4, 1); }
+@keyframes fm-catch { 0% { translate: 0 -10px; } 35% { translate: 0 7px; scale: 1 1.06; } 70% { translate: 0 -2px; } 100% { translate: 0 0; } }
+
+/* Falling and falling: flapping, wobbling, with wind rushing past */
+.fresh-home .fresh-mascot.is-fall .fm-in { animation: fm-wobble .9s ease-in-out infinite alternate; }
+.fresh-home .fresh-mascot.is-fall .fm-fallB { animation: fm-flip .26s steps(1) infinite; }
+@keyframes fm-wobble { from { rotate: -14deg; } to { rotate: 14deg; } }
+.fresh-home .fm-wind { position: absolute; left: 30%; right: 30%; top: 0; height: 40%; display: none; }
+.fresh-home .fresh-mascot.is-fall .fm-wind { display: block; }
+.fresh-home .fm-wind i { position: absolute; top: 0; width: 2px; height: 34%; border-radius: 2px; background: linear-gradient(#e4eeb200, #e4eeb2aa); opacity: 0; animation: fm-wind .5s linear infinite; }
+.fresh-home .fm-wind i:nth-child(1) { left: 8%; }
+.fresh-home .fm-wind i:nth-child(2) { left: 52%; height: 46%; animation-delay: -.17s; }
+.fresh-home .fm-wind i:nth-child(3) { left: 92%; animation-delay: -.34s; }
+@keyframes fm-wind { 0% { translate: 0 120%; opacity: 0; } 30% { opacity: 1; } 100% { translate: 0 -60%; opacity: 0; } }
+
+/* At the bottom of the page: on its side, asleep */
+.fresh-home .fm-lie { rotate: -90deg; }
+.fresh-home .fresh-mascot.is-lie.is-jolt .fm-in { animation: fm-land .55s cubic-bezier(.3, .7, .4, 1); }
+@keyframes fm-land { 0% { translate: 0 -14px; } 40% { translate: 0 3px; scale: 1.06 .92; } 100% { translate: 0 0; scale: 1 1; } }
+.fresh-home .fresh-mascot.is-lie::after {
+  content: "z";
+  position: absolute;
+  left: 22%;
+  top: 22%;
+  color: #e4eeb2;
+  font: 700 clamp(14px, 1.6vw, 22px)/1 system-ui, sans-serif;
+  animation: fm-snore 2.4s ease-out infinite;
+}
+@keyframes fm-snore { 0% { translate: 0 0; opacity: 0; } 25% { opacity: 1; } 100% { translate: -10px -36px; opacity: 0; scale: 1.5; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .fresh-home .roll-char-in, .fresh-home .roll-char img { animation: none !important; }
+  .fresh-home .fresh-mascot *, .fresh-home .fresh-mascot::after { animation: none !important; }
 }

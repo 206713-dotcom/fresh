@@ -92,7 +92,7 @@
     // It lands when the subjects sheet has come about two fifths of the way up the screen
     end = Math.max(220, stageTop + box.height - innerHeight * .62);
     cube.classList.add('is-placed');
-    window.FreshRoll = Object.assign(window.FreshRoll || {}, { stage, along, size, end });
+    window.FreshRoll = Object.assign(window.FreshRoll || {}, { stage, along, size, end, left: stageLeft + scrollX, top: stageTop });
   }
 
   function paint() {
