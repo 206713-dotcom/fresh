@@ -1,4 +1,4 @@
-const setTextNarrationURL = new URL("narration/", document.currentScript.src);
+const setTextMedia = "https://raw.githubusercontent.com/206713-dotcom/fresh/741a8d0e3ff6d796750a4bb3a169b324398ff5ed/.literature-narration/recordings/";
 let stopSetTextPlayer = () => {};
 
 function setTextLabel(guide, entry) {
@@ -44,12 +44,6 @@ function setTextGuideView(id) {
         <span data-time>0:00</span>
       </label>
       <label class="set-text-option"><input type="checkbox" data-show-captions checked> Captions</label>
-      <label class="set-text-option">Narration
-        <select data-voice>
-          <option value="recorded">Narration</option>
-          <option value="device">Device voice</option>
-        </select>
-      </label>
       <label class="set-text-option"><input type="checkbox" data-mute> Play without audio</label>
     </div>
     <p data-film-status role="status" class="set-text-status"></p>
@@ -99,47 +93,30 @@ function wireSetTextPlayer(id) {
   const mute = find("[data-mute]");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-  const voice = find("[data-voice]");
   const drama = guide.unit === "Scene";
-  const speech = window.speechSynthesis;
-  const cached = new Map();
-  const chapters = guide.entries.map((entry) => setTextStoryboards[id][entry[0]].map((art, i) => {
-    const text = art[3].split(/(?<=[.!?])\s+/);
-    let duration = 0;
-    const starts = text.map((sentence) => {
-      const start = duration;
-      duration += sentence.split(/\s+/).length / 2.45 + .35;
-      return start;
-    });
-    return { key: entry[0] + "/" + i, art, text, starts, duration };
-  }));
-
-  function timeline(shots, tracks = shots, buffer) {
-    const cues = [];
+  const audio = new Audio();
+  audio.preload = "auto";
+  const warmed = new Map();
+  const chapters = guide.entries.map((entry) => {
+    const shots = setTextStoryboards[id][entry[0]];
+    const recording = setTextRecordings[id][entry[0]];
     const starts = [];
+    const cues = [];
     let duration = 0;
-    tracks.forEach((track, i) => {
+    recording.points.forEach((part, i) => {
       starts.push(duration);
-      track.starts.forEach((start, j) => cues.push({
-        start: duration + start,
-        end: duration + (track.starts[j + 1] ?? track.duration),
-        text: shots[i].text[j],
-      }));
-      duration += track.duration;
+      const sentences = shots[i][3].split(/(?<=[.!?])\s+/);
+      part.starts.forEach((offset, j) => cues.push({ start: duration + offset, text: sentences[j] }));
+      duration += part.duration;
     });
-    return { cues, starts, tracks, duration, buffer };
-  }
+    return { shots, parts: recording.points, cues, starts, duration, url: setTextMedia + recording.key + ".mp3" };
+  });
 
-  const estimated = chapters.map((shots) => timeline(shots));
-  let context, source, preparation, frameId, deviceTimer;
-  let chapter = 0, position = 0, anchor = 0, ticket = 0, activeShot = -1, activeCue = -1;
-  let playing = false, pending = false, closed = false, finished = false, resumeSeek = false;
-  let track = estimated[chapter], lastPaint = -Infinity;
-  let utterances = [], currentUtterance = -1, deviceAnchor = 0;
-
-  const mode = () => mute.checked ? "silent" : voice.value;
+  let chapter = 0, position = 0, anchor = 0, ticket = 0, frameId, prefetch;
+  let narrated = false, playing = false, starting = false, closed = false, finished = false, resumeSeek = false, failed = false;
+  let activeShot = -1, activeCue = -1, lastPaint = -Infinity;
+  const lesson = () => chapters[chapter];
   const now = () => performance.now() / 1000;
-  const clock = () => track.buffer ? context.currentTime : now();
   const latestIndex = (items, value, start) => {
     const next = items.findIndex((item) => start(item) > value);
     return next < 0 ? items.length - 1 : Math.max(0, next - 1);
@@ -147,31 +124,16 @@ function wireSetTextPlayer(id) {
 
   function elapsed() {
     if (!playing) return position;
-    if (utterances.length) {
-      if (currentUtterance < 0) return position;
-      const cue = track.cues[currentUtterance];
-      return Math.min(cue.end - .001, cue.start + Math.max(0, now() - deviceAnchor));
-    }
-    return Math.min(track.duration, clock() - anchor);
+    const value = narrated ? audio.currentTime : now() - anchor;
+    return Math.min(lesson().duration, value);
   }
 
   function stop() {
     position = elapsed();
     ticket++;
-    playing = pending = false;
+    playing = starting = false;
     cancelAnimationFrame(frameId);
-    clearTimeout(deviceTimer);
-    if (source) {
-      source.onended = null;
-      source.stop();
-      source.disconnect();
-      source = null;
-    }
-    if (utterances.length) {
-      utterances = [];
-      currentUtterance = -1;
-      speech.cancel();
-    }
+    audio.pause();
   }
 
   function timestamp(seconds) {
@@ -180,13 +142,14 @@ function wireSetTextPlayer(id) {
   }
 
   function updateButton() {
-    playButton.textContent = playing ? "Pause" : pending ? "Cancel loading" : finished ? "Play again" : position ? "Resume" : "Play video";
+    playButton.textContent = playing ? "Pause" : starting ? "Cancel loading" : finished ? "Play again" : position ? "Resume" : "Play video";
   }
 
   function draw(value) {
-    const art = chapters[chapter][activeShot].art;
-    const current = track.tracks[activeShot];
-    const offset = Math.max(0, value - track.starts[activeShot]);
+    const { shots, parts, starts } = lesson();
+    const art = shots[activeShot];
+    const current = parts[activeShot];
+    const offset = Math.max(0, value - starts[activeShot]);
     const cue = art[4];
     const pivot = cue === undefined ? current.duration / 2 :
       (current.starts[cue] + (current.starts[cue + 1] ?? current.duration)) / 2;
@@ -197,11 +160,12 @@ function wireSetTextPlayer(id) {
   }
 
   function renderPosition(value, repaint = false) {
-    const shot = latestIndex(track.starts, value, (start) => start);
-    const cue = latestIndex(track.cues, value, (item) => item.start);
+    const { starts, cues, duration, shots } = lesson();
+    const shot = latestIndex(starts, value, (start) => start);
+    const cue = latestIndex(cues, value, (item) => item.start);
     if (shot !== activeShot) {
       activeShot = shot;
-      focus.textContent = chapters[chapter][shot].art[2];
+      focus.textContent = shots[shot][2];
       [...shotList.children].forEach((button, i) => {
         if (i === shot) button.setAttribute("aria-current", "step");
         else button.removeAttribute("aria-current");
@@ -210,10 +174,10 @@ function wireSetTextPlayer(id) {
     }
     if (cue !== activeCue) {
       activeCue = cue;
-      captions.textContent = track.cues[cue].text;
+      captions.textContent = cues[cue].text;
     }
-    range.value = Math.round(value / track.duration * 1000);
-    const display = timestamp(value) + " / " + timestamp(track.duration);
+    range.value = Math.round(value / duration * 1000);
+    const display = timestamp(value) + " / " + timestamp(duration);
     if (time.textContent !== display) {
       range.setAttribute("aria-valuetext", timestamp(value));
       time.textContent = display;
@@ -231,22 +195,53 @@ function wireSetTextPlayer(id) {
     jump.value = String(chapter);
     back.disabled = chapter === 0;
     next.disabled = chapter === chapters.length - 1;
-    shotList.replaceChildren(...chapters[chapter].map(({ art }, i) => {
+    shotList.replaceChildren(...lesson().shots.map((shot, i) => {
       const button = document.createElement("button");
       button.type = "button";
-      button.textContent = art[2];
-      button.onclick = () => seek(track.starts[i], playing || pending);
+      button.textContent = shot[2];
+      button.onclick = () => seek(lesson().starts[i], playing || starting);
       return button;
     }));
     activeShot = activeCue = -1;
     renderPosition(position, true);
   }
 
+  function loadChapter() {
+    if (prefetch?.chapter !== chapter + 1) {
+      prefetch?.controller.abort();
+      prefetch = null;
+    }
+    failed = false;
+    audio.src = warmed.get(chapter) || lesson().url;
+    audio.load();
+    // A loaded blob remains valid for the selected audio element until it is replaced.
+    for (const [index, url] of warmed) {
+      if (index >= chapter && index <= chapter + 1) continue;
+      URL.revokeObjectURL(url);
+      warmed.delete(index);
+    }
+  }
+
+  function warmNext() {
+    const index = chapter + 1;
+    if (!chapters[index] || warmed.has(index) || prefetch?.chapter === index) return;
+    const controller = new AbortController();
+    prefetch = { chapter: index, controller };
+    fetch(chapters[index].url, { signal: controller.signal }).then((response) => {
+      if (!response.ok) throw new Error("Narration prefetch failed");
+      return response.blob();
+    }).then((blob) => {
+      if (!closed && !controller.signal.aborted) warmed.set(index, URL.createObjectURL(blob));
+    }).catch(() => {}).finally(() => {
+      if (prefetch?.controller === controller) prefetch = null;
+    });
+  }
+
   function advance() {
     if (chapter + 1 < chapters.length) select(chapter + 1, true);
     else {
       stop();
-      position = track.duration;
+      position = lesson().duration;
       finished = true;
       renderPosition(position, true);
       updateButton();
@@ -257,167 +252,71 @@ function wireSetTextPlayer(id) {
     if (!playing) return;
     const value = elapsed();
     renderPosition(value);
-    if (!utterances.length && value >= track.duration) advance();
+    if (mute.checked && value >= lesson().duration) advance();
     else frameId = requestAnimationFrame(animate);
   }
 
-  function cancelPreparation() {
-    preparation?.controller.abort();
-    preparation = null;
+  function startClock(withNarration) {
+    narrated = withNarration;
+    starting = false;
+    playing = true;
+    anchor = now() - position;
+    status.textContent = "";
+    updateButton();
+    animate();
   }
 
-  function prepareChapter(index) {
-    if (cached.has(index)) return Promise.resolve(cached.get(index));
-    if (preparation?.index === index) return preparation.promise;
-    cancelPreparation();
-    const controller = new AbortController();
-    const { signal } = controller;
-    const chapterNumber = guide.entries[index][0];
-    const load = async extension => {
-      const url = new URL(`${id}/${chapterNumber}.${extension}?v=1`, setTextNarrationURL);
-      const response = await fetch(url, { signal });
-      if (!response.ok) throw new Error("Narration could not load.");
-      return extension === "json" ? response.json() : response.arrayBuffer();
-    };
-    const deadline = setTimeout(() => controller.abort(), 30000);
-    const promise = Promise.all([load("json"), load("mp3")]).then(async ([tracks, bytes]) => {
-      const shots = chapters[index];
-      if (!Array.isArray(tracks) || tracks.length !== shots.length ||
-          tracks.some((part, i) => part.starts?.length !== shots[i].text.length || !(part.duration > 0))) {
-        throw new Error("Narration timing does not match the storyboard.");
-      }
-      const buffer = await context.decodeAudioData(bytes);
-      if (signal.aborted) throw new Error("Narration request cancelled.");
-      const ready = timeline(shots, tracks, buffer);
-      cached.set(index, ready);
-      if (cached.size > 4) cached.delete(cached.keys().next().value);
-      return ready;
-    }).finally(() => {
-      clearTimeout(deadline);
-      if (preparation?.promise === promise) preparation = null;
-    });
-    preparation = { index, controller, promise };
-    return promise;
-  }
-
-  function translatePosition(from, to, value) {
-    if (from === to) return value;
-    const index = latestIndex(from.cues, value, cue => cue.start);
-    const cue = from.cues[index];
-    const target = to.cues[index];
-    const fraction = Math.max(0, Math.min(1, (value - cue.start) / (cue.end - cue.start)));
-    return target.start + (target.end - target.start) * fraction;
-  }
-
-  function speechError(id) {
-    if (id !== ticket) return;
+  function failPlayback() {
     stop();
-    status.textContent = "Device narration is unavailable. Choose Narration or play without audio.";
+    failed = true;
+    status.textContent = "Couldn’t load the narration. Try Play again.";
     updateButton();
-  }
-
-  function playDevice(id) {
-    if (!speech || !window.SpeechSynthesisUtterance) {
-      speechError(id);
-      return;
-    }
-    const voices = speech.getVoices();
-    const localEnglish = voices.filter(item => item.localService && /^en\b/i.test(item.lang));
-    const preferred = localEnglish.find(item => /enhanced|premium|natural/i.test(item.name)) ||
-      localEnglish.find(item => item.lang === "en-GB") || localEnglish[0];
-    const first = latestIndex(track.cues, position, (item) => item.start);
-    position = track.cues[first].start;
-    status.textContent = "Starting device narration…";
-    pending = true;
-    updateButton();
-    utterances = track.cues.slice(first).map((cue, i) => {
-      const utterance = new window.SpeechSynthesisUtterance(cue.text);
-      utterance.lang = preferred?.lang || "en-GB";
-      utterance.rate = .94;
-      if (preferred) utterance.voice = preferred;
-      utterance.onstart = () => {
-        if (id !== ticket) return;
-        clearTimeout(deviceTimer);
-        deviceAnchor = now();
-        currentUtterance = first + i;
-        if (!playing) {
-          status.textContent = "";
-          pending = false;
-          playing = true;
-          updateButton();
-          animate();
-        }
-      };
-      utterance.onerror = () => speechError(id);
-      utterance.onend = () => {
-        if (id !== ticket || !playing) return;
-        if (first + i === track.cues.length - 1) advance();
-        else if (currentUtterance === first + i) deviceTimer = setTimeout(() => speechError(id), 8000);
-      };
-      return utterance;
-    });
-    deviceTimer = setTimeout(() => speechError(id), 8000);
-    utterances.forEach((utterance) => speech.speak(utterance));
   }
 
   async function play() {
-    if (playing || pending) {
+    if (playing || starting) {
       stop();
       status.textContent = "";
       updateButton();
       return;
     }
-    if (finished) select(0, false);
-    if (position >= track.duration) position = 0;
+    if (finished) select(0);
+    if (position >= lesson().duration) position = 0;
+    if (mute.checked) {
+      startClock(false);
+      return;
+    }
     const id = ++ticket;
-    if (mode() === "device") {
-      playDevice(id);
-      return;
-    }
+    if (failed) loadChapter();
+    starting = true;
+    updateButton();
     try {
-      if (mode() === "recorded") {
-        const Audio = window.AudioContext || window.webkitAudioContext;
-        context ||= new Audio();
-        const previousTrack = track;
-        pending = true;
-        status.textContent = "Loading narration…";
-        updateButton();
-        await context.resume();
-        if (closed || id !== ticket) return;
-        const loaded = await prepareChapter(chapter);
-        if (closed || id !== ticket) return;
-        position = Math.min(loaded.buffer.duration - .001, translatePosition(previousTrack, loaded, position));
-        track = loaded;
-        source = context.createBufferSource();
-        source.buffer = track.buffer;
-        renderPosition(position, true);
-        source.connect(context.destination);
-        source.onended = () => { if (id === ticket && playing) advance(); };
-        source.start(0, position);
-        if (chapter + 1 < chapters.length) void prepareChapter(chapter + 1).catch(() => {});
-      }
-      anchor = clock() - position;
-      pending = false;
-      playing = true;
-      status.textContent = "";
-      updateButton();
-      animate();
-    } catch {
+      if (Math.abs(audio.currentTime - position) > .01) audio.currentTime = position;
+      await audio.play();
       if (closed || id !== ticket) return;
-      stop();
-      status.textContent = "Narration could not load. Try again, use Device voice, or play without audio.";
-      updateButton();
+      startClock(true);
+      warmNext();
+    } catch {
+      if (!closed && id === ticket) failPlayback();
     }
   }
 
+  audio.onwaiting = () => {
+    if (starting || (playing && !mute.checked)) status.textContent = "Loading narration…";
+  };
+  audio.onplaying = () => {
+    if (!mute.checked) status.textContent = "";
+  };
+  audio.onended = () => { if (playing && !mute.checked) advance(); };
+  audio.onerror = () => { if (!mute.checked && (starting || playing)) failPlayback(); };
+
   function select(index, playAfter = false) {
     stop();
-    if (preparation && preparation.index !== index) cancelPreparation();
     chapter = index;
-    track = mode() === "recorded" && cached.has(index) ? cached.get(index) : estimated[index];
     position = 0;
     finished = false;
     status.textContent = "";
+    loadChapter();
     renderChapter();
     updateButton();
     if (playAfter) void play();
@@ -433,25 +332,20 @@ function wireSetTextPlayer(id) {
     if (playAfter) void play();
   }
 
-  function changeVoice() {
-    const restart = playing || pending;
-    stop();
-    const previousTrack = track;
-    track = mode() === "recorded" && cached.has(chapter) ? cached.get(chapter) : estimated[chapter];
-    if (mode() !== "recorded") cancelPreparation();
-    seek(translatePosition(previousTrack, track, position), restart);
-  }
-
   playButton.onclick = play;
-  back.onclick = () => select(chapter - 1, playing || pending);
-  next.onclick = () => select(chapter + 1, playing || pending);
+  back.onclick = () => select(chapter - 1, playing || starting);
+  next.onclick = () => select(chapter + 1, playing || starting);
   find("[data-replay]").onclick = () => seek(0, true);
-  jump.onchange = () => select(Number(jump.value), playing || pending);
+  jump.onchange = () => select(Number(jump.value), playing || starting);
   showCaptions.onchange = () => { captions.hidden = !showCaptions.checked; };
-  voice.onchange = mute.onchange = changeVoice;
+  mute.onchange = () => {
+    const restart = playing || starting;
+    stop();
+    if (restart) void play();
+  };
   range.oninput = () => {
-    resumeSeek ||= playing || pending;
-    seek(Number(range.value) / 1000 * track.duration, false);
+    resumeSeek ||= playing || starting;
+    seek(Number(range.value) / 1000 * lesson().duration, false);
   };
   range.onchange = () => {
     if (resumeSeek) void play();
@@ -466,13 +360,15 @@ function wireSetTextPlayer(id) {
     };
   });
 
-  voice.querySelector('[value="device"]').disabled = !speech || !window.SpeechSynthesisUtterance;
-  renderChapter();
+  select(0);
   stopSetTextPlayer = () => {
     closed = true;
     stop();
-    cancelPreparation();
-    if (context) void context.close();
+    prefetch?.controller.abort();
+    audio.removeAttribute("src");
+    audio.load();
+    for (const url of warmed.values()) URL.revokeObjectURL(url);
+    warmed.clear();
     stopSetTextPlayer = () => {};
   };
 }
