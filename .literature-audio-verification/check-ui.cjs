@@ -20,7 +20,7 @@ const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
   const browser = await chromium.launch({ headless: true });
   try {
     await Promise.all([["hullabaloo", "Kulfi’s cravings"], ["midsummer", "Egeus brings a complaint"]].map(async ([id, nextShot]) => {
-      const page = await browser.newPage();
+      const page = await browser.newPage({ viewport: { width: 375, height: 800 } });
       const errors = [];
       const mp3 = [];
       page.on("pageerror", (error) => errors.push(error.message));
@@ -31,6 +31,15 @@ const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
       const play = page.getByRole("button", { name: "Play video", exact: true });
       await play.waitFor({ timeout: 12000 });
       assert.equal(await page.locator("[data-voice]").count(), 0);
+      const frame = await page.locator(".set-text-frame").evaluate((el) => {
+        const canvas = el.querySelector("canvas");
+        const rect = canvas.getBoundingClientRect();
+        return { children: [...el.children].map((node) => node.tagName), text: el.textContent.trim(), width: rect.width, height: rect.height };
+      });
+      assert.deepEqual(frame.children, ["CANVAS"]);
+      assert.equal(frame.text, "");
+      assert.ok(Math.abs(frame.width / frame.height - 2) < .01);
+      assert.equal(await page.locator("[data-frame-title]").count(), 0);
       const start = performance.now();
       await play.click();
       const pause = page.getByRole("button", { name: "Pause", exact: true });
@@ -38,7 +47,7 @@ const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
       const delay = Math.round(performance.now() - start);
       await page.locator('[data-shots] [aria-current="step"]').filter({ hasText: nextShot }).waitFor({ timeout: 32000 });
       assert.equal(await pause.isVisible(), true);
-      assert.ok(mp3.some(([url, status]) => url.includes(id + "-") && [200, 206].includes(status)));
+      assert.ok(mp3.some(([url, status]) => url.includes("/cleaned/" + id + "-") && [200, 206].includes(status)));
       assert.deepEqual(errors, []);
       console.log(`${id}: started in ${delay} ms and crossed a shot boundary without stopping`);
     }));
