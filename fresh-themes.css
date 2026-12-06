@@ -1,7 +1,7 @@
 /* Fresh Shop themes. Only loaded when a student wears a theme other than the default (gis-points.js sets
    html[data-fresh-theme] in the page head). The default Fresh colours and the Fresh logo are never changed:
    without the attribute nothing here applies, and no rule touches the logo images.
-   1. Palettes   2. Fresh's own pages (homepage, GIS Points, Shop, About, Privacy)
+   1. Palettes   2. Fresh's own pages (homepage and each of its sections, GIS Points, Shop, About, Privacy)
    3. Shared parts on every subject site (GIS Points button and panel, subject header bar)   4. Winter snow */
 
 /* ---------- 1. Palettes ---------- */
@@ -73,17 +73,79 @@ html[data-fresh-theme] :is(body.fresh-home, body.earn-guide, body.shop-page, bod
 html[data-fresh-theme]:has(body.fresh-home) { background: var(--ft-night); }
 html[data-fresh-theme] .fresh-home .site-header:not(.is-top) { background-color: var(--ft-night); }
 html[data-fresh-theme] :is(.earn-guide, .shop-page, .me-page, .about, .privacy-body) .site-header { background-color: color-mix(in srgb, var(--ft-night) 93%, transparent); }
-/* the homepage sky keeps its shape and takes the theme's colour */
-html[data-fresh-theme] .fresh-home .hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(60rem 40rem at 75% 45%, var(--ft-hero), var(--ft-night));
-  mix-blend-mode: color;
-  opacity: .9;
-  pointer-events: none;
+/* the homepage opening takes the theme's colours */
+html[data-fresh-theme] .fresh-home .opening {
+  background:
+    radial-gradient(46rem 30rem at 82% 30%, color-mix(in srgb, var(--ft-moss) 36%, transparent), transparent 68%),
+    radial-gradient(36rem 26rem at 0% 110%, color-mix(in srgb, var(--ft-peach) 9%, transparent), transparent 70%),
+    linear-gradient(170deg, color-mix(in srgb, var(--ft-brand) 65%, var(--ft-deep)) 0%, var(--ft-deep) 60%, var(--ft-night) 100%);
 }
+/* the swash under "revision." in the theme's accent */
+html[data-fresh-theme] .fresh-home .opening h1 em::after {
+  background: var(--ft-peach);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M3 11C52 4 128 3 197 8' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M3 11C52 4 128 3 197 8' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+}
+html[data-fresh-theme] .fresh-home .finder-go:hover { background: var(--ft-brand-2); }
+html[data-fresh-theme] .fresh-home .site-footer { background: var(--ft-night); }
+html[data-fresh-theme] .fresh-home .finder-results a:not(.is-best), html[data-fresh-theme] .fresh-home .finder-none { background: color-mix(in srgb, var(--ft-night) 85%, transparent); }
+html[data-fresh-theme] .fresh-home .finder-results a:not(.is-best):hover { background: var(--ft-brand); }
+/* the falling cube: its six faces in shades of the theme, lit from above; the logo drawn on them keeps its own colours */
+html[data-fresh-theme] .fresh-home .roll-face { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ft-lime) 16%, transparent); }
+html[data-fresh-theme] .fresh-home .roll-face-front { background: linear-gradient(155deg, color-mix(in srgb, var(--ft-brand-2), var(--ft-on-dark) 9%), var(--ft-brand) 65%); }
+html[data-fresh-theme] .fresh-home .roll-face-top { background: linear-gradient(155deg, color-mix(in srgb, var(--ft-brand-2), var(--ft-on-dark) 30%), color-mix(in srgb, var(--ft-brand-2), var(--ft-on-dark) 13%) 65%); }
+html[data-fresh-theme] .fresh-home .roll-face-left { background: linear-gradient(155deg, var(--ft-brand-2), var(--ft-brand) 65%); }
+html[data-fresh-theme] .fresh-home .roll-face-back { background: linear-gradient(155deg, var(--ft-brand), var(--ft-deep) 65%); }
+html[data-fresh-theme] .fresh-home :is(.roll-face-right, .roll-face-bottom) { background: linear-gradient(155deg, var(--ft-deep), var(--ft-night) 65%); }
+html[data-fresh-theme] .fresh-home .fresh-mascot.is-lie::after { color: var(--ft-lime); }
+/* the subjects sheet */
+html[data-fresh-theme] .fresh-home .directory { background: radial-gradient(50rem 22rem at 85% 0%, var(--ft-paper-2), transparent 70%), var(--ft-paper); }
+html[data-fresh-theme] .fresh-home :is(.directory .count, .dir-search input) { border-color: var(--ft-rule); }
+html[data-fresh-theme] .fresh-home .dir-ghost { -webkit-text-stroke-color: color-mix(in srgb, var(--ft-moss) 15%, transparent); }
+/* the Beyond panel */
+html[data-fresh-theme] .fresh-home .beyond-card {
+  --bx-lime: var(--ft-lime); --bx-gold: var(--ft-peach); --bx-ink: var(--ft-night);
+  background:
+    radial-gradient(34rem 26rem at 78% 18%, color-mix(in srgb, var(--ft-lime) 14%, transparent), transparent 68%),
+    radial-gradient(26rem 22rem at 8% 105%, color-mix(in srgb, var(--ft-peach) 12%, transparent), transparent 70%),
+    linear-gradient(155deg, var(--ft-brand) 0%, var(--ft-deep) 52%, var(--ft-night) 100%);
+}
+html[data-fresh-theme] .fresh-home .beyond-board {
+  background:
+    linear-gradient(#ffffff08 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, #ffffff08 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(170deg, color-mix(in srgb, var(--ft-deep) 93%, transparent), color-mix(in srgb, var(--ft-night) 95%, transparent));
+}
+html[data-fresh-theme] .fresh-home :is(.beyond-lede, .beyond-stats span, .beyond-courses small, .bb-step) { color: var(--ft-on-dark-2); }
+html[data-fresh-theme] .fresh-home .beyond-mark { background: linear-gradient(150deg, var(--ft-cream), var(--ft-lime)); }
+/* the Extracurricular panel */
+html[data-fresh-theme] .fresh-home .xc-home-card {
+  border-color: color-mix(in srgb, var(--ft-sage) 45%, var(--ft-rule));
+  color: var(--ft-ink);
+  background:
+    radial-gradient(30rem 22rem at 85% 10%, var(--ft-card) 0%, transparent 65%),
+    radial-gradient(28rem 20rem at 0% 110%, color-mix(in srgb, var(--ft-sage) 40%, var(--ft-paper)) 0%, transparent 70%),
+    linear-gradient(160deg, color-mix(in srgb, var(--ft-lime) 40%, var(--ft-card)) 0%, color-mix(in srgb, var(--ft-sage) 26%, var(--ft-paper-2)) 100%);
+  box-shadow: 0 34px 70px -46px color-mix(in srgb, var(--ft-moss) 60%, transparent), inset 0 1px 0 #ffffff;
+}
+html[data-fresh-theme] .fresh-home .xc-home-card::before { background: radial-gradient(closest-side, color-mix(in srgb, var(--ft-sage) 40%, transparent), transparent); }
+html[data-fresh-theme] .fresh-home .xc-home-kicker { border-color: color-mix(in srgb, var(--ft-brand-2) 20%, transparent); color: var(--ft-brand-2); }
+html[data-fresh-theme] .fresh-home .xc-home-kicker span { background: var(--ft-peach); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ft-peach) 25%, transparent); }
+html[data-fresh-theme] .fresh-home .xc-home h2 { background-image: linear-gradient(100deg, var(--ft-brand) 25%, var(--ft-brand-2) 60%, var(--ft-moss) 100%); }
+html[data-fresh-theme] .fresh-home :is(.xc-home-lede, .xc-home-item small) { color: var(--ft-muted); }
+html[data-fresh-theme] .fresh-home .xc-home-item { border-color: var(--ft-rule); }
+html[data-fresh-theme] .fresh-home .xc-home-item em { color: var(--ft-brand-2); }
+html[data-fresh-theme] .fresh-home :is(.xc-home-mark, .xc-home-go) { background: var(--ft-brand); }
+html[data-fresh-theme] .fresh-home .xc-home-go:hover { background: var(--ft-brand-2); }
+html[data-fresh-theme] .fresh-home .xc-home-board { background: repeating-conic-gradient(color-mix(in srgb, var(--ft-moss) 55%, var(--ft-paper)) 0 25%, var(--ft-card) 0 50%) 0 0 / 25% 25%; }
+/* Since 1958: Beyond: space stays black, with the theme's tint at its edges */
+html[data-fresh-theme] .fresh-home .s58 {
+  background:
+    radial-gradient(60rem 36rem at 78% 46%, color-mix(in srgb, var(--ft-brand) 40%, transparent), transparent 70%),
+    radial-gradient(40rem 26rem at 10% 90%, color-mix(in srgb, var(--ft-peach) 7%, transparent), transparent 70%),
+    linear-gradient(var(--ft-night), color-mix(in srgb, var(--ft-night) 35%, #000) 22%, color-mix(in srgb, var(--ft-night) 30%, #000) 70%, var(--ft-night));
+}
+html[data-fresh-theme] .fresh-home .s58-launch-core { background: radial-gradient(120% 140% at 0% 0%, var(--ft-brand-2), var(--ft-night) 60%); }
 html[data-fresh-theme] .fresh-home :is(.home-points, .home-shop) { background: color-mix(in srgb, var(--ft-night) 80%, transparent); }
 html[data-fresh-theme] .fresh-home :is(.home-points, .home-shop):hover { background: var(--ft-brand); }
 /* the sunlit banners at the top of the GIS Points, About and Privacy pages */
