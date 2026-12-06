@@ -75,9 +75,10 @@
     } else {
       // Wider screens: top level with the headline, right edge on the page's right margin; it lands further left,
       // but never left of where the words end
-      // (lower when the mascot sitting on it wears a tall hat: home-mascot.js says how much room it needs)
-      const top = Math.max(header.getBoundingClientRect().height + 28, title.getBoundingClientRect().top - box.top + over) +
-        (window.FreshRoll?.headroom || 0) * size;
+      // and low enough for the mascot sitting on it, hat and all, to clear the header (home-mascot.js says how tall it is)
+      const headerBottom = header.getBoundingClientRect().height;
+      const rise = window.FreshRoll?.rise || 0;
+      const top = Math.max(headerBottom + 28, title.getBoundingClientRect().top - box.top + over, rise ? headerBottom + 10 + rise * size : 0);
       from = [edge - size - over, Math.min(floor, top)];
       to = [Math.min(from[0], Math.max(copyRight + gap + over, from[0] - 2.1 * size)), floor];
       fits = from[0] - over >= copyRight + gap;
