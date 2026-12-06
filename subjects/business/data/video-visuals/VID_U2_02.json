@@ -2,6 +2,69 @@
   "schema": 1,
   "video_id": "VID_U2_02",
   "scenes": {
+    "1": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            {
+              "h": ""
+            },
+            {
+              "h": "Tall structure",
+              "c": "accent"
+            },
+            {
+              "h": "Flat structure",
+              "c": "accent2"
+            }
+          ],
+          "rows": [
+            {
+              "l": "Levels",
+              "cells": [
+                {
+                  "t": "5",
+                  "c": "accent"
+                },
+                {
+                  "t": "3",
+                  "c": "accent2"
+                }
+              ]
+            },
+            {
+              "l": "Span: loaders per supervisor",
+              "cells": [
+                {
+                  "t": "3",
+                  "c": "accent"
+                },
+                {
+                  "t": "8",
+                  "c": "accent2",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Chain of command",
+              "cells": [
+                {
+                  "t": "Longer",
+                  "c": "bad"
+                },
+                {
+                  "t": "Shorter",
+                  "c": "good"
+                }
+              ]
+            }
+          ],
+          "note": "Two middle layers slide away, so each supervisor must coach eight people instead of three"
+        }
+      },
+      "layout": "full"
+    },
     "2": {
       "spec": {
         "title": "Span of control = subordinates per manager",
