@@ -68,7 +68,7 @@ const playbackSamples=new Map();
 let playbackRequest=0;
 function decodeSample(id){
  if(!playbackSamples.has(id)){
-  const pending=fetch('audio/sample-'+id+'.mp3').then(response=>{
+  const pending=fetch('https://junyi-chai.github.io/fresh-media/subjects/music/audio/sample-'+id+'.mp3').then(response=>{
    if(!response.ok)throw Error('Audio unavailable');
    return response.arrayBuffer();
   }).then(bytes=>audio.decodeAudioData(bytes)).catch(error=>{playbackSamples.delete(id);throw error;});

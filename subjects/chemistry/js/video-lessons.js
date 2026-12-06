@@ -262,7 +262,7 @@
       const r = await fetch(`audio/vl/${id}.json`, { cache: 'no-cache' }); if (!r.ok) return v;
       const j = await r.json(), h = sig(v); if (j.sig !== h || !Array.isArray(j.d) || j.d.length !== v.scenes.length) return v;
       let at = 0; v.scenes.forEach((s, i) => { s.d = j.d[i] / 1000; s.t0 = at; at += s.d; }); v.chapters.forEach(c => { c.t0 = v.scenes[c.at].t0; }); v.dur = at;
-      v.audio = `audio/vl/${id}.mp3?h=${h}`;
+      v.audio = `https://junyi-chai.github.io/fresh-media/subjects/chemistry/audio/vl/${id}.mp3?h=${h}`;   /* MP3 narration lives in the fresh-media repo (keeps Fresh under the GitHub Pages 1 GB limit) */
     } catch (e) { }
     return v;
   }

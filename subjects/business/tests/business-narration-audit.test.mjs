@@ -6,6 +6,10 @@ import path from 'node:path';
 
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 const biz = path.join(root, 'subjects/business');
+
+// MP3s live in the fresh-media repo at the same paths. Checked when it is cloned next to this one (or FRESH_MEDIA points at it).
+const media = process.env.FRESH_MEDIA || path.join(root, '..', 'fresh-media');
+const hasMp3 = f => !existsSync(media) || existsSync(path.join(media, f));
 const read = f => readFileSync(path.join(biz, f), 'utf8');
 const readJson = f => JSON.parse(read(f));
 
@@ -77,8 +81,7 @@ test('all 86 videos exist and every scene has a real script and a matching clip'
       clips++;
       assert.equal(clip.words, words(s.voiceover_script),
         `${v.video_id}:${s.scene_number} clip was recorded from the current script (word count)`);
-      const mp3 = path.join(biz, 'assets/videos/audio', v.video_id, `${s.scene_number}.mp3`);
-      assert.ok(existsSync(mp3), `${v.video_id}:${s.scene_number}.mp3 exists`);
+      assert.ok(hasMp3(`subjects/business/assets/videos/audio/${v.video_id}/${s.scene_number}.mp3`), `${v.video_id}:${s.scene_number}.mp3 exists`);
     }
   }
   assert.equal(scenes, 825, '825 scenes');
@@ -161,6 +164,6 @@ test('NEEDS-RE-RECORD.md exists, documents its method, and every clip it lists e
   const paths = doc.match(/assets\/videos\/audio\/[A-Z0-9_]+\/[0-9]+\.mp3/g) || [];
   assert.ok(paths.length >= 1, 'the document names at least one clip path');
   for (const p of new Set(paths)) {
-    assert.ok(existsSync(path.join(biz, p)), `${p} exists`);
+    assert.ok(hasMp3('subjects/business/' + p), `${p} exists`);
   }
 });

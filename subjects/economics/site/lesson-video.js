@@ -307,7 +307,9 @@ const EconLessonVideo = (() => {
     }
 
     async function load(extension, format) {
-      const url = new URL(lesson.num + extension, narrationDirectory);
+      /* MP3 narration lives in the fresh-media repo (keeps Fresh under the GitHub Pages 1 GB limit) */
+      const url = extension === '.mp3' ? 'https://junyi-chai.github.io/fresh-media/subjects/economics/audio/lesson-narration/' + lesson.num + '.mp3'
+        : new URL(lesson.num + extension, narrationDirectory);
       const response = await fetch(url, { signal: narrationRequest.signal });
       if (!response.ok) throw new Error('Narration download failed: ' + response.status);
       return response[format]();
