@@ -1,6 +1,6 @@
 /* EcBiz Business: exam practice inside the study site, marked on this device by the Business workspace's own
    marker (js/views/ai-marker.js, loaded unchanged). It marks instantly with the Cambridge 0264 examiner rules;
-   "Download local AI" adds the Qwen 3 0.6B model (about 640 MB), the same download the workspace uses. */
+   "Download local AI" adds the Qwen 3 0.6B model (about 639 MB), the same download the workspace uses. */
 (function () {
   'use strict';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -235,7 +235,7 @@
   function panelHtml() {
     return `<section class="ai-card panel" data-ai><div class="ai-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3.5V7M9 12h.01M15 12h.01M9.5 15h5M3 11v3M21 11v3"/></svg></div>
       <div class="ai-main"><p class="kicker">Local AI marking</p><h3 data-ai-title>Loading the marker…</h3><p data-ai-note>Answers are marked on your device with the Cambridge 0264 rules: knowledge, application, analysis and evaluation. Nothing is sent anywhere.</p><div class="ai-bar" hidden><i></i></div><small data-ai-meter aria-live="polite" hidden></small></div>
-      <div class="ai-act"><button type="button" class="btn small" data-ai-download>Download local AI</button><button type="button" class="chip" data-ai-cancel hidden>Cancel</button><span class="seg" data-ai-mode hidden><button type="button" data-v="local">Local AI</button><button type="button" data-v="instant">Instant</button></span><small data-ai-size>Qwen 3 0.6B, about 640 MB, once. Shared with the Business workspace. Instant marking works without it.</small><button type="button" class="chip" data-ai-remove hidden>Remove downloaded model</button></div></section>`;
+      <div class="ai-act"><button type="button" class="btn small" data-ai-download>Download local AI</button><button type="button" class="chip" data-ai-cancel hidden>Cancel</button><span class="seg" data-ai-mode hidden><button type="button" data-v="local">Local AI</button><button type="button" data-v="instant">Instant</button></span><small data-ai-size>Qwen 3 0.6B, about 639 MB, one time. Shared with the Business workspace. Instant marking works without it. Wi-Fi recommended. Nothing is uploaded.</small><button type="button" class="chip" data-ai-remove hidden>Remove downloaded model</button></div></section>`;
   }
   const MB = b => Math.round((b || 0) / 1e6);
   const INTRO = 'Answers are marked on your device with the Cambridge 0264 rules: knowledge, application, analysis and evaluation. Nothing is sent anywhere.';
@@ -271,7 +271,7 @@
       : failed ? 'Try again'
         : partial ? 'Resume download'
           : savedAll ? (warn ? 'Load it anyway' : 'Load local AI')
-            : warn ? 'Download anyway' : 'Download local AI (about 640 MB, once)';
+            : warn ? 'Download anyway' : 'Download local AI (about 639 MB, once)';
     card.querySelector('[data-ai-cancel]').hidden = !(loading && st && /download|read/.test(st.phase || ''));
     card.querySelector('[data-ai-remove]').hidden = !A || loading || !(readyAI || savedBytes > 0 || savedAll);
     const mode = card.querySelector('[data-ai-mode]'); mode.hidden = !readyAI; if (readyAI) [...mode.children].forEach(b => b.classList.toggle('is-on', b.dataset.v === A.getMode()));
@@ -286,29 +286,24 @@
     paint(root); const f = () => paint(root); subs.add(f);
     load().then(() => {
       f();
-      /* NO automatic download. The 639 MB model is only fetched when the
-       * student presses "Download local AI". One exception is safe: if the
-       * model is ALREADY saved on this device, load it silently so a returning
-       * student keeps the deeper feedback without a click and without any
-       * network traffic. Instant Examiner stays the marker until then.
-       * EC.ai.load() is a no-op while ready/loading/busy, so repeated mounts
-       * cannot start a second load. */
+      /* NO automatic download. The model is only fetched when the student
+       * presses "Download local AI" and grants consent. Instant Examiner
+       * stays the marker until then. The 639 MB model is never fetched
+       * without an explicit tap. */
       const A = ai();
       if (!A) return;
-      const cached = () => {
-        const dev = typeof A.device === 'function' ? A.device() : null;
-        const st = A.state ? (A.state() || {}) : {};
-        return !!(dev && dev.cached) || (+st.cachedBytes || 0) >= 639e6;
-      };
-      const loadIfSaved = () => {
-        if (A.isReady() || A.isLoading() || !cached()) return;
-        try { A.load(); } catch (e) { }
-      };
-      if (typeof A.checkDevice === 'function' && !A.device()) A.checkDevice().then(() => { f(); loadIfSaved(); }, f);
-      else loadIfSaved();
     }, () => { const t = root.querySelector('[data-ai-title]'); if (t) t.textContent = 'The marker did not load. Check your connection and reload.'; });
     root.addEventListener('click', e => {
-      if (e.target.closest('[data-ai-download]')) { load().then(() => { ai().load(); f(); }); return; }
+      if (e.target.closest('[data-ai-download]')) {
+        const A = ai();
+        if (!A) return;
+        const consent = localStorage.getItem('biz.ai_consent');
+        if (consent !== 'granted') {
+          if (!confirm('Download the local AI model (about 639 MB, one time) to mark answers on your device? Wi-Fi is recommended. The model is saved on your device and nothing is uploaded.')) return;
+          try { localStorage.setItem('biz.ai_consent', 'granted'); } catch (e) { }
+        }
+        load().then(() => { ai().load(); f(); }); return;
+      }
       if (e.target.closest('[data-ai-cancel]')) { const A = ai(); if (A && A.cancel) Promise.resolve(A.cancel()).then(f, f); return; }
       if (e.target.closest('[data-ai-remove]')) { const A = ai(); if (A && A.remove) Promise.resolve(A.remove()).then(f, f); return; }
       const m = e.target.closest('[data-ai-mode] button'); if (m && ai()) { ai().setMode(m.dataset.v); f(); }

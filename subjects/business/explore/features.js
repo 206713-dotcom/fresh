@@ -200,13 +200,6 @@
             sites: ['workspace', 'learn']
           },
           {
-            name: 'Avatar studio',
-            desc: 'Dress your scholar with unlocked cosmetics.',
-            icon: '🎭',
-            hrefs: { workspace: '?open=avatar', learn: '#tool/avatar' },
-            sites: ['workspace', 'learn']
-          },
-          {
             name: 'Feedback',
             desc: 'Tell us what broke, or what would make Business better.',
             icon: '💬',

@@ -926,7 +926,7 @@
         <nav class="bt-qnav" aria-label="Questions">${exam.questions.map((x, i) => `<button type="button" data-bt="go" data-i="${i}" class="${i === cur ? 'is-on' : ''}${answered(x) ? ' is-done' : ''}" aria-current="${i === cur}">${esc(String(x.number).replace(/^Question\s*/, 'Q'))}<small>${x.marks}m</small></button>`).join('')}</nav>
         <div class="bt-exam-grid${layout === 'columns' ? ' is-cols' : ''}"><div class="bt-exam-case">${caseHtml(q)}</div>
           <section class="bt-exam-q panel" style="${secHue(secOfId(q.sc.scenario_id) || 1)}"><div class="bt-row-between"><span class="tag">${esc(q.number)}</span><span class="bt-muted">${q.marks} marks</span></div>
-            ${q.parts.map(p => `<div class="bt-part"><p class="wq-q">${p.label ? `<b>${esc(p.label)}</b> ` : ''}${esc(p.text)} <span class="mk">[${p.marks}]</span></p><textarea class="bt-ta" data-bt-part="${esc(p.id)}" rows="${p.marks >= 8 ? 10 : p.marks >= 4 ? 6 : 3}" placeholder="Write your answer here…" aria-label="Your answer to ${esc(q.number)} ${esc(p.label)}">${esc(answers[p.id] || '')}</textarea><small class="bt-muted" data-bt-wc="${esc(p.id)}">${words(answers[p.id])} words</small></div>`).join('')}
+            ${q.parts.map(p => `<div class="bt-part"><p class="wq-q">${p.label ? `<b>${esc(p.label)}</b> ` : ''}${esc(p.text)} <span class="mk">[${p.marks}]</span></p><textarea class="bt-ta" data-bt-part="${esc(p.id)}" rows="${p.marks >= 8 ? 10 : p.marks >= 4 ? 6 : 3}" placeholder="Write your answer here…" aria-label="Your answer to ${esc(q.number)} ${esc(p.label)}">${esc(answers[p.id] || '')}</textarea>${window.BizPhotoAnswer ? window.BizPhotoAnswer.markup() : ''}<small class="bt-muted" data-bt-wc="${esc(p.id)}">${words(answers[p.id])} words</small></div>`).join('')}
             <div class="bt-row-between"><button type="button" class="chip" data-bt="go" data-i="${cur - 1}"${cur === 0 ? ' disabled' : ''}>← Previous</button>${cur < exam.questions.length - 1 ? `<button type="button" class="btn small" data-bt="go" data-i="${cur + 1}">Next question ${ARROW}</button>` : '<button type="button" class="btn small" data-bt="submit">Finish and mark</button>'}</div></section></div>
         <p class="hm-note bt-center">The paper submits itself when the clock reaches zero. Your answers are saved as you type, so a reload carries on where you stopped.</p></div>`;
     }
@@ -976,6 +976,28 @@
       aiPanel(body.querySelector('[data-bt-ai]'), cl); loadMarker().catch(() => { });
     }
     body.addEventListener('click', e => {
+      const photoBtn = e.target.closest('[data-photo-answer]');
+      if (photoBtn && typeof photoBtn.closest === 'function') {
+        const part = photoBtn.closest('.bt-part');
+        const ta = part ? part.querySelector('textarea[data-bt-part]') : null;
+        if (ta) {
+          const partId = ta.getAttribute('data-bt-part');
+          const openPhoto = () => window.BizPhotoAnswer.open(ta, { replace: () => {
+            answers[partId] = ta.value;
+            saveDraft();
+            const wc = body.querySelector('[data-bt-wc="' + CSS.escape(partId) + '"]');
+            if (wc) wc.textContent = words(ta.value) + ' words';
+          } });
+          if (window.BizPhotoAnswer) openPhoto();
+          else {
+            const s = document.createElement('script');
+            s.src = 'site/biz-photo-answer.js?v=biz-1';
+            s.onload = openPhoto;
+            document.head.appendChild(s);
+          }
+        }
+        return;
+      }
       const b = e.target.closest('[data-bt]'); if (!b || b.disabled) return; const a = b.dataset.bt;
       if (a === 'start') { const d = readDraft(); if (d && d.examId !== b.dataset.id && !confirm('Start a new paper? The paper you have in progress will be discarded.')) return; start(b.dataset.id, d && d.examId === b.dataset.id ? d : null); }
       else if (a === 'resume') { const d = readDraft(); if (d) start(d.examId, d); }
