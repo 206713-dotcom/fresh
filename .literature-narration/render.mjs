@@ -19,50 +19,75 @@ if (process.argv.includes("--check")) {
 
 const batch = Number(process.argv[2]);
 if (!Number.isInteger(batch) || batch < 0 || batch >= batchCount) throw new Error("Pass a batch number from 0 to 7");
-const { KokoroTTS } = await import("kokoro-js");
-const voice = "af_heart";
-const rate = 24000;
-const model = await KokoroTTS.from_pretrained("onnx-community/Kokoro-82M-v1.0-ONNX", { dtype: "q8", device: "cpu" });
+const model = "kokoro-int8-multi-lang-v1_0";
+execFileSync("python3", ["-m", "pip", "install", "--target", "/tmp/literature-speech", "--quiet", "sherpa-onnx==1.12.20"], { stdio: "inherit" });
+execFileSync("curl", ["-fLsS", "--retry", "3", "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/" + model + ".tar.bz2", "-o", "/tmp/literature-model.tar.bz2"], { stdio: "inherit" });
+execFileSync("tar", ["-xf", "/tmp/literature-model.tar.bz2"], { stdio: "inherit" });
 mkdirSync("recordings", { recursive: true });
 
-for (const [i, lesson] of lessons.entries()) {
-  if (i % batchCount !== batch) continue;
-  const { book, number, shots } = lesson;
-  const chunks = [];
-  const points = [];
-  let frames = 0;
-  for (const [, , , narration] of shots) {
-    const sentences = narration.split(/(?<=[.!?])\s+/);
-    const offsets = [];
-    const at = frames;
-    for (const sentence of sentences) {
-      offsets.push((frames - at) / rate);
-      const spoken = sentence.replace(/\bEgeus\b/g, "Ee-jee-us").replace(/\bTheseus\b/g, "Thee-see-us");
-      const { audio, sampling_rate: sampleRate } = await model.generate(spoken, { voice, speed: 1 });
-      if (sampleRate !== rate || !audio?.length) throw new Error(`Empty narration in ${book} ${number}`);
-      let first = 0;
-      let last = audio.length;
-      while (first < last && Math.abs(audio[first]) < .003) first++;
-      while (last > first && Math.abs(audio[last - 1]) < .003) last--;
-      if (first === last) throw new Error(`Silent narration in ${book} ${number}`);
-      const start = Math.max(0, first - 480);
-      const stop = Math.min(audio.length, last + 960);
-      const pcm = Buffer.alloc((stop - start + 5760) * 2);
-      for (let f = start; f < stop; f++) {
-        if (!Number.isFinite(audio[f])) throw new Error("Non-finite audio");
-        pcm.writeInt16LE(Math.round(Math.max(-1, Math.min(audio[f], 1)) * 32767), (f - start) * 2);
-      }
-      chunks.push(pcm);
-      frames += pcm.length / 2;
-    }
-    points.push({ starts: offsets, duration: (frames - at) / rate });
-  }
-  const sig = createHash("sha256").update(shots.map((shot) => shot[3]).join("\n")).digest("hex");
-  const key = `${book}-${number.replace(".", "-")}-${sig.slice(0, 12)}`;
-  const audio = `recordings/${key}.mp3`;
-  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "s16le", "-ar", String(rate), "-ac", "1",
-    "-i", "pipe:0", "-af", "highpass=f=70,alimiter=limit=0.9:latency=1", "-c:a", "libmp3lame", "-b:a", "32k", audio],
-  { input: Buffer.concat(chunks) });
-  writeFileSync(`recordings/${book}-${number}.json`, JSON.stringify({ book, number, key, sig, voice, points }) + "\n");
-  console.log(`${book} ${number}: ${Math.round(frames / rate)} seconds`);
-}
+const payload = lessons.filter((_, i) => i % batchCount === batch).map(({ book, number, shots }) => ({
+  book, number,
+  sig: createHash("sha256").update(shots.map((shot) => shot[3]).join("\n")).digest("hex"),
+  shots: shots.map((shot) => shot[3].split(/(?<=[.!?])\s+/)),
+}));
+
+execFileSync("python3", ["-c", String.raw`
+import array
+import json
+import math
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, "/tmp/literature-speech")
+import sherpa_onnx
+
+root = Path(sys.argv[1])
+model = next(root.glob("*.onnx"))
+kokoro = sherpa_onnx.OfflineTtsKokoroModelConfig(
+    model=str(model),
+    voices=str(root / "voices.bin"),
+    tokens=str(root / "tokens.txt"),
+    data_dir=str(root / "espeak-ng-data"),
+    lexicon=str(root / "lexicon-us-en.txt"),
+)
+config = sherpa_onnx.OfflineTtsConfig(
+    model=sherpa_onnx.OfflineTtsModelConfig(kokoro=kokoro, num_threads=2)
+)
+assert config.validate()
+narrator = sherpa_onnx.OfflineTts(config)
+rate = 24000
+for lesson in json.load(sys.stdin):
+    book, number, sig = (lesson[k] for k in ("book", "number", "sig"))
+    key = f"{book}-{number.replace('.', '-')}-{sig[:12]}"
+    pcm = array.array("h")
+    points = []
+    for sentences in lesson["shots"]:
+        at = len(pcm)
+        starts = []
+        for sentence in sentences:
+            starts.append((len(pcm) - at) / rate)
+            spoken = re.sub(r"\bTheseus\b", "Thee-see-us", re.sub(r"\bEgeus\b", "Ee-jee-us", sentence))
+            audio = narrator.generate(spoken, sid=3, speed=1.0)
+            samples = audio.samples
+            if audio.sample_rate != rate or not samples or not all(map(math.isfinite, samples)):
+                raise RuntimeError(f"Invalid audio in {book} {number}")
+            audible = [i for i, value in enumerate(samples) if abs(value) >= .003]
+            if not audible:
+                raise RuntimeError(f"Silent line in {book} {number}")
+            lo, hi = max(0, audible[0] - 480), min(len(samples), audible[-1] + 960)
+            pcm.extend(round(max(-1, min(sample, 1)) * 32767) for sample in samples[lo:hi])
+            pcm.extend([0] * 5760)
+        points.append(dict(starts=starts, duration=(len(pcm) - at) / rate))
+    if sys.byteorder != "little":
+        pcm.byteswap()
+    path = f"recordings/{key}.mp3"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(rate), "-ac", "1",
+                    "-i", "pipe:0", "-af", "highpass=f=70,alimiter=limit=0.9:latency=1", "-c:a", "libmp3lame",
+                    "-b:a", "32k", path], input=pcm.tobytes(), check=True)
+    Path(f"recordings/{book}-{number}.json").write_text(json.dumps(dict(
+        book=book, number=number, key=key, sig=sig, voice="af_heart", points=points
+    )) + "\n", encoding="utf8")
+    print(f"{book} {number}: {len(pcm) / rate:.1f} seconds", flush=True)
+`, model], { input: JSON.stringify(payload), stdio: ["pipe", "inherit", "inherit"] });
