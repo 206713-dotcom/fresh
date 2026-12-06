@@ -1108,66 +1108,6 @@
     if (o.note) noteText(c, o.note, R.x + R.w / 2, R.y + R.h - 14, R.w - 20, P.warn);
   }
 
-  /* annotated flow: steps with a name and a note, arrows between, horizontal or stacked */
-  /* { steps:[{l, s?, tag?, c?}], vertical?, note? } */
-  function dFlow(c, R, p, o) {
-    var steps = o.steps || [], n = steps.length;
-    if (!n) return;
-    var noteH = o.note ? 40 : 0, vert = !!o.vertical || n > 4 || R.w < 660;
-    if (!vert) {
-      var gap = 24, w = (R.w - gap * (n - 1)) / n, maxH = Math.min(236, R.h - 24 - noteH);
-      /* measure first so short steps get a compact card instead of a mostly empty one */
-      var lfs = steps.map(function (s) { return fitLines(c, s.l, w - 28, 3, 20, 16, 850); });
-      var sfs = steps.map(function (s) { return s.s ? fitLines(c, s.s, w - 28, 4, 17, 16, 650) : null; });
-      var inner = 0;
-      lfs.forEach(function (lf, k) {
-        var need = lf.lines.length * (lf.size + 4) + (sfs[k] ? 10 + sfs[k].lines.length * (sfs[k].size + 4) : 0);
-        inner = Math.max(inner, need);
-      });
-      var hh = Math.min(maxH, Math.max(130, inner + 104));
-      var y = R.y + 12 + Math.max(0, (R.h - 24 - noteH - hh) / 2);
-      steps.forEach(function (s, i) {
-        var x = R.x + i * (w + gap), t = stage(p, i, n), col = C(s.c || CYCLE5[i % 5]);
-        fade(c, t, function () {
-          c.save(); c.translate(0, (1 - t) * 14);
-          cardBox(c, x, y, w, hh, col, 18);
-          c.save(); rr(c, x, y, w, hh, 18); c.clip(); c.fillStyle = hexA(col, .18); c.fillRect(x, y, w, 6); c.restore();
-          badge(c, x + 30, y + 34, 17, col, i + 1, 16);
-          if (s.tag) T(c, s.tag, x + w - 14, y + 34, 16, col, 850, "right", w - 58);
-          var lf = lfs[i], sf = sfs[i];
-          var blockH2 = lf.lines.length * (lf.size + 4) + (sf ? 10 + sf.lines.length * (sf.size + 4) : 0);
-          var sy = y + 58 + Math.max(0, (hh - 72 - blockH2) / 2);
-          lf.lines.forEach(function (ln, j) { T(c, ln, x + 14, sy + j * (lf.size + 4), lf.size, P.ink, 850, "left", w - 28); });
-          if (sf) sf.lines.forEach(function (ln, j) { T(c, ln, x + 14, sy + lf.lines.length * (lf.size + 4) + 10 + j * (sf.size + 4), sf.size, P.muted, 650, "left", w - 28); });
-          c.restore();
-        });
-        if (i < n - 1) fade(c, t, function () { arrow(c, x + w + 5, y + hh / 2, x + w + gap - 5, y + hh / 2, hexA(P.ink, .55), 3); });
-      });
-    } else {
-      var gap2 = 10, rowH = Math.min(104, (R.h - 20 - noteH - gap2 * (n - 1)) / n);
-      var top = R.y + 10 + Math.max(0, (R.h - 20 - noteH - (rowH * n + gap2 * (n - 1))) / 2);
-      steps.forEach(function (s, i) {
-        var y = top + i * (rowH + gap2), t = stage(p, i, n), col = C(s.c || CYCLE5[i % 5]);
-        fade(c, t, function () {
-          c.save(); c.translate((1 - t) * 16, 0);
-          box(c, R.x, y, R.w, rowH, hexA(P.panel, .95), hexA(col, .5), 14);
-          badge(c, R.x + 32, y + rowH / 2, 18, col, i + 1, 18);
-          var tx = R.x + 64, tw = R.w - 84;
-          var lf = fitLines(c, s.l, tw, 1, 20, 16, 850);
-          T(c, lf.lines[0] || s.l, tx, y + (s.s ? rowH / 2 - 12 : rowH / 2), lf.size, P.ink, 850, "left", tw);
-          if (s.s) {
-            var sf = fitLines(c, s.s, tw, 1, 17, 16, 650);
-            T(c, sf.lines[0] || s.s, tx, y + rowH / 2 + 13, sf.size, P.muted, 650, "left", tw);
-          }
-          if (s.tag) T(c, s.tag, R.x + R.w - 16, y + rowH / 2, 16, col, 850, "right", 150);
-          c.restore();
-        });
-        if (i < n - 1) fade(c, t, function () { arrow(c, R.x + 32, y + rowH + 2, R.x + 32, y + rowH + gap2 - 2, hexA(P.ink, .4), 2); });
-      });
-    }
-    if (o.note) noteText(c, o.note, R.x + R.w / 2, R.y + R.h - 14, R.w - 20, P.warn);
-  }
-
   /* comparison table: first column is the row label, one column per option */
   /* { cols:["Criterion","Site A","Site B"], rows:[{l, cells:["£450k",{t:"Low",c:"good",hl:true}]}], note? } */
   function dMatrix(c, R, p, o) {
@@ -1272,38 +1212,394 @@
     if (o.note) noteText(c, o.note, R.x + R.w / 2, R.y + R.h - 14, R.w - 20, P.warn);
   }
 
-  /* numbered reveal: a process or argument, one step at a time, with a progress rail */
-  /* { items:[{l, s?, c?}], note? } */
-  function dReveal(c, R, p, o) {
-    var items = o.items || [], n = items.length;
-    if (!n) return;
-    var noteH = o.note ? 40 : 0, gap = 12;
-    var rowH = Math.min(96, (R.h - 16 - noteH - gap * (n - 1)) / n);
-    var totalH = rowH * n + gap * (n - 1);
-    var top = R.y + 10 + Math.max(0, (R.h - 16 - noteH - totalH) / 2);
-    var active = Math.min(n - 1, Math.floor(p * (n + .35)));
-    var railX = R.x + 24;
-    line(c, railX, top + 16, railX, top + totalH - 16, hexA(P.ink, .14), 3);
-    if (active >= 0) line(c, railX, top + 16, railX, top + 16 + (totalH - 32) * Math.min(1, (active + .5) / n), P.accent, 3);
-    items.forEach(function (it, i) {
-      var y = top + i * (rowH + gap), t = stage(p, i, n), on = i === active, col = C(it.c || CYCLE5[i % 5]);
-      fade(c, t, function () {
-        c.save(); c.translate((1 - t) * 18, 0);
-        box(c, R.x + 48, y, R.w - 48, rowH, on ? hexA(col, .16) : hexA(P.panel, .92), on ? col : hexA(P.ink, .13), 14);
-        dot(c, railX, y + rowH / 2, on ? 12 : 8, on ? col : hexA(P.ink, .32));
-        badge(c, R.x + 48 + 30, y + rowH / 2, 17, col, i + 1, 16);
-        var tx = R.x + 92, tw = R.w - 112;
-        var lf = fitLines(c, it.l, tw, 1, 20, 16, 850);
-        T(c, lf.lines[0] || it.l, tx, y + (it.s ? rowH / 2 - 12 : rowH / 2), lf.size, P.ink, 850, "left", tw);
-        if (it.s) {
-          var sf = fitLines(c, it.s, tw, 1, 17, 16, 650);
-          T(c, sf.lines[0] || it.s, tx, y + rowH / 2 + 13, sf.size, P.muted, 650, "left", tw);
+  /* ================================================================ the numbered-list family
+     Every list scene (the old `flow` and `reveal` diagrams) is drawn by this one family, so the
+     number, the title, the subtitle and the tag can never collide. The geometry contract:
+       - the number owns a fixed-width slot and never shrinks; the text block starts at least
+         LIST_GAP px after the circle's edge, so a title can never creep under the circle;
+       - the text block is a min-width-0 column: it wraps inside its own width and never pushes
+         the slot, at 1280 px and at 360 px alike (the canvas scales, the geometry does not);
+       - wherever a rail is drawn, the rail, the dots and the badge centres share one x, and
+         every badge sits exactly on its row's vertical centre;
+       - cards keep a visible gap between them and the down-chevron lives in that gap, never on
+         a card border.
+     Seven treatments. The treatment is picked per scene from the scene's own content (item
+     count, frame width, a stable hash of the scene id) and then de-duplicated against the
+     previous scene, so two neighbouring scenes never share a look and a scene never changes
+     look between renders or between 1x and 1.5x. Only `cards` draws a box: about one scene in
+     five, down from every one of them. */
+  var LIST_GAP = 22;         /* circle edge -> first letter (16..24 px by design) */
+  var LIST_RAIL = 24;        /* rail x, measured from R.x */
+  var LIST_R = 17;           /* number circle radius */
+  var LIST_TAG = 150;        /* widest tag column */
+  var LIST_SUB = 18;         /* the T() legibility floor: nothing renders smaller */
+
+  /* one item shape for both authored diagrams: flow.steps and reveal.items */
+  function listItems(o) {
+    var raw = (o && (o.steps || o.items)) || [], out = [], i;
+    for (i = 0; i < raw.length; i++) {
+      var it = raw[i] || {};
+      out.push({ l: it.l || it.t || "", s: it.s || "", tag: it.tag || "", c: it.c || "" });
+    }
+    return out;
+  }
+  function listHash(s) {
+    var h = 2166136261, i;
+    s = String(s);
+    for (i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = (h * 16777619) >>> 0; }
+    return h >>> 0;
+  }
+  /* the treatments a list may take; `cards` is the only one that draws a box */
+  function listPool(n, full) {
+    var p = ["plain", "stair", "focus"];
+    if (n >= 4) p.push("twocol");
+    if (n <= 4) { p.push("rail"); if (full) p.push("chain"); }
+    p.push("cards", "plain", "stair");
+    if (n >= 4) p.push("twocol");
+    return p;
+  }
+  function listPick(seed, n, full) {
+    var p = listPool(n, full);
+    return p[listHash(seed) % p.length];
+  }
+  /* pick while avoiding the previous scene's look and, when the next scene is an authored
+     vertical chain, the card look that scene is written for */
+  function listPickAvoid(seed, n, full, a, b) {
+    var all = listPool(n, full), p = [], i;
+    for (i = 0; i < all.length; i++) if (all[i] !== a && all[i] !== b) p.push(all[i]);
+    if (!p.length) p = all;
+    return p[listHash(seed) % p.length];
+  }
+  /* the next treatment in the pool that is not `cur`, so neighbours never match */
+  function listNext(cur, seed, n, full) {
+    var p = listPool(n, full), k = p.indexOf(cur);
+    if (k < 0) k = listHash(seed) % p.length;
+    for (var j = 1; j <= p.length; j++) { var c2 = p[(k + j) % p.length]; if (c2 !== cur) return c2; }
+    return cur;
+  }
+  function listTagW(c, items, max) {
+    var w = 0, i;
+    setFont(c, LIST_SUB, 850);
+    for (i = 0; i < items.length; i++) if (items[i].tag) w = Math.max(w, Math.min(max, c.measureText(items[i].tag).width));
+    return w ? w + 14 : 0;
+  }
+  /* the largest common title size whose tallest block still fits maxH. Subtitles sit on the
+     18 px floor, so the size difference and the muted colour carry the hierarchy. */
+  function listPlan(c, items, tw, maxH, tMax) {
+    var i, t, tl, sl, out, need, ok, lf, sf, h, nl, ns;
+    for (t = tMax || 24; t >= 18; t -= 2) {
+      for (tl = 3; tl >= 1; tl--) {
+        for (sl = 3; sl >= 1; sl--) {
+          out = []; need = 0; ok = true;
+          for (i = 0; i < items.length; i++) {
+            /* never accept a size that would drop a word: count the real wrapped lines first */
+            nl = wrap(c, items[i].l, tw, t, 850).length;
+            ns = items[i].s ? wrap(c, items[i].s, tw, LIST_SUB, 650).length : 0;
+            if (nl > tl || ns > sl) { ok = false; break; }
+            lf = { size: t, lines: wrap(c, items[i].l, tw, t, 850) };
+            sf = ns ? { size: LIST_SUB, lines: wrap(c, items[i].s, tw, LIST_SUB, 650) } : null;
+            h = lf.lines.length * (lf.size + 5) + (sf ? 4 + sf.lines.length * (sf.size + 4) : 0);
+            if (h > maxH) { ok = false; break; }
+            if (h > need) need = h;
+            out.push({ lf: lf, sf: sf, h: h });
+          }
+          if (ok) return { rows: out, need: need, size: t };
         }
+      }
+    }
+    /* nothing fits: the smallest legal type, every word kept, height reported honestly */
+    out = []; need = 0;
+    for (i = 0; i < items.length; i++) {
+      var ll = wrap(c, items[i].l, tw, 18, 850), ls = items[i].s ? wrap(c, items[i].s, tw, 18, 650) : [];
+      h = ll.length * 23 + (ls.length ? 4 + ls.length * 22 : 0);
+      out.push({ lf: { size: 18, lines: ll }, sf: ls.length ? { size: 18, lines: ls } : null, h: h });
+      if (h > need) need = h;
+    }
+    return { rows: out, need: need, size: 18 };
+  }
+  /* On a narrow column a right-hand tag steals the room the title needs, so the tag drops
+     under the subtitle instead. Returns the reserved width, whether it hangs below, and the
+     extra height that costs. */
+  function listTagPlan(c, items, wTot, max) {
+    var tw = listTagW(c, items, max);
+    if (tw && wTot - tw < 300) return { tagW: 0, below: true, extra: 22 };
+    return { tagW: tw, below: false, extra: 0 };
+  }
+  function listRowH(row, it, tagBelow) { return row.h + ((it.tag && tagBelow) ? 22 : 0); }
+  /* one row's text block: x = left edge of the column, cy = vertical centre, tw = title width,
+     tagW = the width reserved to its right (0 = draw the tag under the subtitle instead) */
+  function listDraw(c, row, it, x, cy, tw, col, tagW, tagBelow) {
+    var lf = row.lf, sf = row.sf, j;
+    var hh = listRowH(row, it, tagBelow), y = cy - hh / 2 + lf.size * .78;
+    for (j = 0; j < lf.lines.length; j++) T(c, lf.lines[j], x, y + j * (lf.size + 5), lf.size, P.ink, 850, "left", tw);
+    var yy = y + lf.lines.length * (lf.size + 5) + 4;
+    if (sf) for (j = 0; j < sf.lines.length; j++) T(c, sf.lines[j], x, yy + j * (sf.size + 4), sf.size, P.muted, 650, "left", tw);
+    if (!it.tag) return;
+    if (tagBelow) T(c, it.tag, x, yy + (sf ? sf.lines.length * (sf.size + 4) : 0) + 9, LIST_SUB, col, 850, "left", tw);
+    else if (tagW) T(c, it.tag, x + tw + tagW, y, LIST_SUB, col, 850, "right", tagW - 4);
+  }
+
+  /* 1. cards: the reference look. Number on the rail, generous padding, tag on the right,
+     a chevron in the gap between cards. The only treatment that draws a box. */
+  function listCards(c, R, p, items, o, active, seed) {
+    var n = items.length, noteH = o.note ? 36 : 0;
+    var gap = 12, avail = R.h - 10 - noteH;
+    var rowH = Math.max(46, Math.min(124, (avail - gap * (n - 1)) / n));
+    var totalH = rowH * n + gap * (n - 1);
+    var top = R.y + 5 + Math.max(0, (avail - totalH) / 2);
+    var railX = R.x + LIST_RAIL;
+    var cardX = railX + LIST_R + 7, cardW = R.x + R.w - cardX - 2;
+    var padL = 16, padR = 18, wTot = cardW - padL - padR;
+    var tp = listTagPlan(c, items, wTot, LIST_TAG), tagW = tp.tagW;
+    var plan = listPlan(c, items, wTot - tagW, rowH - 16 - tp.extra, 22);
+    var style = seed % 3, rad = [10, 14, 18][style];
+    var c0 = top + rowH / 2, c1 = top + (n - 1) * (rowH + gap) + rowH / 2;
+    line(c, railX, c0, railX, c1, hexA(P.ink, .14), 3);
+    line(c, railX, c0, railX, c0 + (c1 - c0) * Math.min(1, (active + .5) / n), P.accent, 3);
+    items.forEach(function (it, i) {
+      var y = top + i * (rowH + gap), cy = y + rowH / 2, t = stage(p, i, n), on = i === active;
+      var col = C(it.c || CYCLE5[i % 5]);
+      fade(c, t, function () {
+        c.save(); c.translate((1 - t) * 14, 0);
+        if (style === 0) box(c, cardX, y, cardW, rowH, hexA(col, on ? .17 : .07), on ? col : hexA(col, .3), rad);
+        else if (style === 1) box(c, cardX, y, cardW, rowH, hexA(P.panel, .95), on ? col : hexA(P.ink, .12), rad);
+        else {
+          box(c, cardX, y, cardW, rowH, hexA(P.panel, .95), hexA(P.ink, on ? .2 : .09), rad);
+          c.fillStyle = on ? col : hexA(col, .5); rr(c, cardX + 1, y + 9, 5, rowH - 18, 3); c.fill();
+        }
+        listDraw(c, plan.rows[i], it, cardX + padL, cy, wTot - tagW, col, tagW, tp.below);
+        c.restore();
+      });
+      fade(c, t, function () { badge(c, railX, cy, LIST_R, col, i + 1, 16); });
+      if (i < n - 1) fade(c, t, function () {
+        var gy = y + rowH + gap / 2;
+        line(c, railX - 5, gy - 5, railX, gy, hexA(P.ink, .55), 2);
+        line(c, railX + 5, gy - 5, railX, gy, hexA(P.ink, .55), 2);
+      });
+    });
+  }
+
+  /* 2. plain: no box at all. Big numerals, hairline dividers, an accent tick on the live row. */
+  function listPlain(c, R, p, items, o, active) {
+    var n = items.length, noteH = o.note ? 34 : 0;
+    var gap = 8, avail = R.h - 8 - noteH;
+    var rowH = (avail - gap * (n - 1)) / n;
+    var numX = R.x + 46, textX = R.x + 68;
+    var wTot = R.x + R.w - textX - 10;
+    var tp = listTagPlan(c, items, wTot, LIST_TAG), tagW = tp.tagW;
+    var plan = listPlan(c, items, wTot - tagW, rowH - 14 - tp.extra, 24);
+    items.forEach(function (it, i) {
+      var y = R.y + 4 + i * (rowH + gap), cy = y + rowH / 2, t = stage(p, i, n), on = i === active;
+      var col = C(it.c || CYCLE5[i % 5]);
+      if (i < n - 1) line(c, R.x + 4, y + rowH + gap / 2, R.x + R.w - 6, y + rowH + gap / 2, hexA(P.ink, .1), 1);
+      fade(c, t, function () {
+        c.save(); c.translate((1 - t) * 12, 0);
+        if (on) { c.fillStyle = col; rr(c, R.x + 2, cy - 13, 4, 26, 2); c.fill(); }
+        T(c, String(i + 1), numX, cy, Math.max(24, Math.min(42, rowH * .58)), on ? col : hexA(col, .42), 900, "right", 44);
+        listDraw(c, plan.rows[i], it, textX, cy, wTot - tagW, col, tagW, tp.below);
         c.restore();
       });
     });
+  }
+
+  /* 3. stair: a stepped staircase. Each row is indented a little further, joined by a thin
+     riser and a chevron, so the order is read from the shape rather than a box. */
+  function listStair(c, R, p, items, o, active) {
+    var n = items.length, noteH = o.note ? 34 : 0;
+    var gap = 10, avail = R.h - 10 - noteH;
+    var rowH = (avail - gap * (n - 1)) / n;
+    var step = n > 1 ? Math.min(30, (R.w * .13) / (n - 1)) : 0;
+    var wMin = R.x + R.w - (R.x + 6 + (n - 1) * step + 20) - 8;
+    var tp = listTagPlan(c, items, wMin, LIST_TAG), tagW = tp.tagW;
+    var plan = listPlan(c, items, wMin - tagW, rowH - 14 - tp.extra, 22);
+    items.forEach(function (it, i) {
+      var x = R.x + 6 + i * step, y = R.y + 5 + i * (rowH + gap), cy = y + rowH / 2;
+      var t = stage(p, i, n), on = i === active, col = C(it.c || CYCLE5[i % 5]);
+      var textX = x + 20, wTot = R.x + R.w - textX - 8;
+      fade(c, t, function () {
+        c.save(); c.translate((1 - t) * 12, 0);
+        c.fillStyle = on ? col : hexA(col, .45);
+        rr(c, x, cy - rowH / 2 + 7, 4, rowH - 14, 2); c.fill();
+        listDraw(c, plan.rows[i], it, textX, cy, wTot - tagW, col, tagW, tp.below);
+        c.restore();
+      });
+      if (i < n - 1) fade(c, t, function () {
+        var ry = y + rowH + gap / 2, nx = x + step;
+        line(c, x + 2, y + rowH + 1, x + 2, ry, hexA(P.ink, .18), 2);
+        line(c, x + 2, ry, nx + 2, ry, hexA(P.ink, .18), 2);
+        line(c, nx - 3, ry - 5, nx + 2, ry, hexA(P.ink, .45), 2);
+        line(c, nx + 7, ry - 5, nx + 2, ry, hexA(P.ink, .45), 2);
+      });
+    });
+  }
+
+  /* 4. twocol: a two-column compare, read left to right, split by a dashed rule. */
+  function listTwoCol(c, R, p, items, o, active) {
+    var n = items.length, noteH = o.note ? 34 : 0;
+    var rows = Math.ceil(n / 2), gap = 10, avail = R.h - 10 - noteH;
+    var rowH = (avail - gap * (rows - 1)) / rows;
+    var colW = (R.w - 56) / 2, wTot = colW - 50;
+    var tp = listTagPlan(c, items, wTot, LIST_TAG), tagW = tp.tagW;
+    var plan = listPlan(c, items, wTot - tagW, rowH - 14 - tp.extra, 22);
+    var divX = R.x + colW + 28;
+    line(c, divX, R.y + 8, divX, R.y + R.h - 8 - noteH, hexA(P.ink, .14), 2, [8, 7]);
+    items.forEach(function (it, i) {
+      var x = R.x + (i % 2) * (colW + 56), rw = Math.floor(i / 2);
+      var y = R.y + 5 + rw * (rowH + gap), cy = y + rowH / 2;
+      var t = stage(p, i, n), on = i === active, col = C(it.c || CYCLE5[i % 5]);
+      fade(c, t, function () {
+        c.save(); c.translate(0, (1 - t) * 12);
+        badge(c, x + 16, cy, 15, col, i + 1, 16);
+        listDraw(c, plan.rows[i], it, x + 48, cy, wTot - tagW, col, tagW, tp.below);
+        c.restore();
+      });
+    });
+  }
+
+  /* 5. rail: a horizontal timeline. One rail, the numbers on it, the text hanging below. */
+  function listRail(c, R, p, items, o, active) {
+    var n = items.length, noteH = o.note ? 30 : 0;
+    var gap = 18, colW = (R.w - gap * (n - 1)) / n;
+    var tw = colW - 12, avail = R.h - 8 - noteH;
+    var plan = listPlan(c, items, tw, avail - 78, 22);
+    var off = Math.max(0, (avail - (78 + plan.need)) / 2);
+    var railY = R.y + 30 + off, textTop = railY + 26;
+    var cx0 = R.x + colW / 2, cxN = R.x + colW / 2 + (n - 1) * (colW + gap);
+    line(c, cx0, railY, cxN, railY, hexA(P.ink, .16), 3);
+    line(c, cx0, railY, cx0 + (cxN - cx0) * Math.min(1, (active + .5) / n), railY, P.accent, 3);
+    items.forEach(function (it, i) {
+      var cx = R.x + colW / 2 + i * (colW + gap), t = stage(p, i, n), on = i === active;
+      var col = C(it.c || CYCLE5[i % 5]);
+      fade(c, t, function () {
+        c.save(); c.translate(0, (1 - t) * 12);
+        if (on) dot(c, cx, railY, 20, hexA(col, .2));
+        badge(c, cx, railY, 16, col, i + 1, 16);
+        listDraw(c, plan.rows[i], it, cx - colW / 2 + 5, textTop + listRowH(plan.rows[i], it, true) / 2, tw, col, 0, true);
+        c.restore();
+      });
+    });
+  }
+
+  /* 6. chain: arrows and flow with no boxes: numbered chips, an arrow into the next one. */
+  function listChain(c, R, p, items, o, active) {
+    var n = items.length, noteH = o.note ? 30 : 0;
+    var gap = 46, colW = (R.w - gap * (n - 1)) / n;
+    var tw = colW - 12, avail = R.h - 8 - noteH;
+    var plan = listPlan(c, items, tw, avail - 92, 22);
+    var off = Math.max(0, (avail - (92 + plan.need)) / 2);
+    var chipY = R.y + 36 + off, textTop = chipY + 34;
+    items.forEach(function (it, i) {
+      var cx = R.x + colW / 2 + i * (colW + gap), t = stage(p, i, n), on = i === active;
+      var col = C(it.c || CYCLE5[i % 5]);
+      if (i < n - 1) fade(c, t, function () {
+        arrow(c, cx + 26, chipY, cx + colW / 2 + gap - 22, chipY, hexA(P.ink, .45), 3);
+      });
+      fade(c, t, function () {
+        c.save(); c.translate(0, (1 - t) * 12);
+        box(c, cx - 21, chipY - 21, 42, 42, on ? col : hexA(P.panel, .95), on ? col : hexA(col, .55), 11, true);
+        T(c, String(i + 1), cx, chipY + 1, 18, on ? DARK : col, 900, "center");
+        listDraw(c, plan.rows[i], it, cx - colW / 2 + 5, textTop + listRowH(plan.rows[i], it, true) / 2, tw, col, 0, true);
+        c.restore();
+      });
+    });
+  }
+
+  /* 7. focus: a big-number highlight with the rest small. Row centres are fixed, so the live
+     row only changes size: nothing moves, nothing replays. */
+  function listFocus(c, R, p, items, o, active) {
+    var n = items.length, noteH = o.note ? 34 : 0;
+    var gap = 8, avail = R.h - 8 - noteH;
+    var rowH = (avail - gap * (n - 1)) / n;
+    var numX = R.x + 46, textX = R.x + 70;
+    var wTot = R.x + R.w - textX - 10;
+    var tp = listTagPlan(c, items, wTot, 140), tagW = tp.tagW;
+    var small = listPlan(c, items, wTot - tagW, rowH - 10 - tp.extra, 22);
+    var big = listPlan(c, [items[active]], wTot - tagW, rowH - 10 - tp.extra, 28);
+    items.forEach(function (it, i) {
+      var y = R.y + 4 + i * (rowH + gap), cy = y + rowH / 2, t = stage(p, i, n), on = i === active;
+      var col = C(it.c || CYCLE5[i % 5]);
+      fade(c, t, function () {
+        var ns = on ? Math.max(26, Math.min(58, rowH * .5)) : 24;
+        T(c, String(i + 1), numX, cy, ns, on ? col : hexA(col, .38), 900, "right", 46);
+        listDraw(c, on ? big.rows[0] : small.rows[i], it, textX, cy, wTot - tagW, col, tagW, tp.below);
+      });
+    });
+  }
+
+  /* Safety net for content no scene has ever carried: if six long items still do not fit a
+     single column at the 18px floor, the rows would have to overlap to be drawn at all. Plain
+     is the widest column of the seven, so "plain does not fit" means none of them do, and the
+     two-column treatment halves the row count and does. Never fires on the real 200 scenes. */
+  function listSingleOverflows(c, items, o, R, n) {
+    var noteH = o.note ? 34 : 0, gap = 8, avail = R.h - 8 - noteH;
+    var rowH = (avail - gap * (n - 1)) / n;
+    var wTot = R.x + R.w - (R.x + 68) - 10;
+    var tp = listTagPlan(c, items, wTot, LIST_TAG);
+    var room = rowH - 14 - tp.extra;
+    return listPlan(c, items, wTot - tp.tagW, room, 24).need > room + .5;
+  }
+  /* the dispatcher: one list, one treatment, chosen once and never re-animated */
+  function listScene(c, R, p, items, o, layout, seed) {
+    var n = items.length;
+    if (!n) return;
+    var active = Math.min(n - 1, Math.floor(p * (n + .35)));
+    var v = layout || listPick(n + ":" + Math.round(R.w), n, R.w > 1000);
+    if (v === "twocol" && n < 4) v = "plain";
+    if ((v === "rail" || v === "chain") && n > 4) v = "plain";
+    if (v !== "twocol" && n >= 4 && listSingleOverflows(c, items, o, R, n)) v = "twocol";
+    if (v === "cards") listCards(c, R, p, items, o, active, seed == null ? listHash(v + ":" + n) : seed);
+    else if (v === "stair") listStair(c, R, p, items, o, active);
+    else if (v === "twocol") listTwoCol(c, R, p, items, o, active);
+    else if (v === "rail") listRail(c, R, p, items, o, active);
+    else if (v === "chain") listChain(c, R, p, items, o, active);
+    else if (v === "focus") listFocus(c, R, p, items, o, active);
+    else listPlain(c, R, p, items, o, active);
     if (o.note) noteText(c, o.note, R.x + R.w / 2, R.y + R.h - 14, R.w - 20, P.warn);
   }
+  /* One treatment per list scene, fixed for the life of the video: a stable hash of the scene id,
+     then rotated away from the previous list scene so neighbours never match. Authored vertical
+     chains keep the card look the scene was written for. */
+  function listLayoutsFor(videoId, scenes, vis) {
+    var out = [], info = [], prev = "", i, q, pick;
+    /* pass 1: what each scene needs (item count, frame width, whether the author wrote it vertical) */
+    for (i = 0; i < scenes.length; i++) {
+      var key = videoId + ":" + i, spec = SPECS[key] || autoSpec(scenes[i]);
+      var ov = vis && vis.scenes ? vis.scenes[String(i)] : null;
+      if (ov && ov.spec) spec = ov.spec;
+      var full = (ov && ov.layout) ? ov.layout === "full"
+        : (ov && ov.spec) ? fullWidth(spec)
+        : (!SPECS[key] || !!spec.cols || !!spec.recap || !!spec.evalr || !!spec.steps);
+      var fo = spec.flow || spec.reveal, n = fo ? listItems(fo).length : 0;
+      info.push(fo && n ? { n: n, full: full, forced: !!(spec.flow && spec.flow.vertical), seed: key } : null);
+    }
+    /* pass 2: assign, one look per scene, never the same as the scene before it */
+    for (i = 0; i < info.length; i++) {
+      q = info[i];
+      if (!q) { out.push(""); continue; }   /* a non-list scene in between does not license a repeat */
+      pick = q.forced ? "cards"
+        : listPickAvoid(q.seed, q.n, q.full, prev, (info[i + 1] && info[i + 1].forced) ? "cards" : "");
+      if (pick === prev) pick = listNext(pick, q.seed, q.n, q.full);
+      out.push(pick); prev = pick;
+    }
+    /* repair: two neighbouring list scenes never share a look. An authored card chain keeps
+       its boxes and its neighbour moves instead; a hash pick rotates away on its own. */
+    for (var pass = 0; pass < 4; pass++) {
+      var moved = false;
+      for (i = 1; i < out.length; i++) {
+        if (!out[i] || !out[i - 1] || out[i] !== out[i - 1]) continue;
+        if (info[i].forced && !info[i - 1].forced) {
+          out[i - 1] = listPickAvoid(info[i - 1].seed, info[i - 1].n, info[i - 1].full, out[i - 2] || "", "cards");
+          moved = true; i--; continue;
+        }
+        out[i] = listNext(out[i], info[i].seed, info[i].n, info[i].full);
+        moved = true; i = Math.max(0, i - 1);
+      }
+      if (!moved) break;
+    }
+    return out;
+  }
+  function dFlow(c, R, p, o, layout, seed) { listScene(c, R, p, listItems(o), o, layout, seed); }
+  function dReveal(c, R, p, o, layout, seed) { listScene(c, R, p, listItems(o), o, layout, seed); }
 
   /* ================================================================ scene specs
      Concept diagrams keyed "VIDEO_ID:sceneIndex", with the numbers from each scene's script (ported from the workspace player). */
@@ -1468,7 +1764,7 @@
     if (/split_screen/.test(vt)) { var it = labels.map(splitHead); if (it.length <= 4) return { cols: it }; }
     return { steps: { items: labels.map(function (l) { return { t: l }; }) } };
   }
-  function drawSpec(c, spec, R, p, spoken) {
+  function drawSpec(c, spec, R, p, spoken, layout, seed) {
     /* an optional diagram heading (opt-in; no existing spec carries one) */
     if (spec.title) {
       T(c, spec.title, R.x + R.w / 2, R.y + 12, fitSize(c, spec.title, R.w - 20, 22, 17, 850), P.ink, 850, "center", R.w - 20);
@@ -1509,11 +1805,11 @@
     /* the opt-in visual kit (see data/video-visuals/<ID>.json) */
     else if (spec.hbars) dHBars(c, R, p, spec.hbars);
     else if (spec.series) dSeries(c, R, p, spec.series);
-    else if (spec.flow) dFlow(c, R, p, spec.flow);
+    else if (spec.flow) dFlow(c, R, p, spec.flow, layout, seed);
     else if (spec.matrix) dMatrix(c, R, p, spec.matrix);
     else if (spec.stat) dStat(c, R, p, spec.stat);
     else if (spec.timeline) dTimeline(c, R, p, spec.timeline);
-    else if (spec.reveal) dReveal(c, R, p, spec.reveal);
+    else if (spec.reveal) dReveal(c, R, p, spec.reveal, layout, seed);
     else return false;
     return true;
   }
@@ -1800,7 +2096,8 @@
     /* read-only snapshot for debugging: document.querySelector(".bv").bizVideoState() */
     el.bizVideoState = function () {
       return { video: video && video.video_id, scene: idx + 1, local: +local.toFixed(2), sceneLength: L[idx] && +L[idx].toFixed(2), position: video ? +pos().toFixed(2) : 0, total: +total.toFixed(2),
-        playing: playing, ended: ended, voice: voiceOn, speed: speed, narration: narr.mode + ":" + narr.state, audioTime: +aud.currentTime.toFixed(2), audioPaused: aud.paused, caption: capText };
+        playing: playing, ended: ended, voice: voiceOn, speed: speed, narration: narr.mode + ":" + narr.state, audioTime: +aud.currentTime.toFixed(2), audioPaused: aud.paused, caption: capText,
+        layout: (LAYOUTS && LAYOUTS[idx]) || "" };
     };
     /* Resume / playlist state. `currentId` changes when Next/Previous swaps the video in place, so the
        cleanup returned to the caller stays valid (we never re-mount a second player). */
@@ -1812,6 +2109,7 @@
     var raf = 0, lastTick = 0, lastFrame = 0, capText = null, quizShown = false, started = false, seenOnScreen = false, playStart = 0;
     var narr = { token: 0, idx: -1, mode: "none", state: "idle", sent: 0, waitStart: 0, src: "", guard: 0 };
     var pxW = 0, pxH = 0, cssW = 0, cssH = 0;
+    var LAYOUTS = null, layoutSig = "";   /* per-scene numbered-list treatment, built once per video */
     var voiceOn = prefs.voice, ccOn = prefs.cc, speed = prefs.speed, ccAllowed = true;
 
     /* ---------- clips ---------- */
@@ -2025,12 +2323,15 @@
         var full = (ov && ov.layout) ? ov.layout === "full"
           : (ov && ov.spec) ? fullWidth(spec)
           : (!SPECS[key] || !!spec.cols || !!spec.recap || !!spec.evalr || !!spec.steps);
+        var sig = currentId + "|" + scenes.length + "|" + (VIS ? 1 : 0);
+        if (sig !== layoutSig) { layoutSig = sig; LAYOUTS = listLayoutsFor(currentId, scenes, VIS); }
+        var lay = LAYOUTS && LAYOUTS[idx] || "";
         var labelFit = !!(ov && (ov.labelFit === true || (ov.spec && ov.spec.labelFit === true)));
         var R = { x: 49, y: 130, w: full ? W - 98 : W - 400, h: 546 };
         ctx.save();
         var z = REDUCED ? 1 : 1 + .035 * p;
         if (z !== 1) { ctx.translate(W / 2, H * .56); ctx.scale(z, z); ctx.translate(-W / 2, -H * .56); }
-        try { if (!drawSpec(ctx, spec, R, p, spoken)) dSteps(ctx, R, p, autoSpec(scene).steps || { items: [] }); }
+        try { if (!drawSpec(ctx, spec, R, p, spoken, lay, listHash(video.video_id + ":" + idx))) dSteps(ctx, R, p, autoSpec(scene).steps || { items: [] }); }
         catch (e) { ctx.restore(); ctx.save(); if (window.console) console.warn("BizVideo scene", key, e); }
         if (!full) labelCards(ctx, scene.on_screen_labels, W - 340, 132, 300, p, activeLabel(scene, spoken), labelFit);
         ctx.restore();
@@ -2468,10 +2769,11 @@
     stopAll: function () { PLAYERS.forEach(function (p) { p.pause(); }); },
     /* read-only hook for the repo's diagram check (tests/): draws one spec, no UI use */
     _diagram: {
-      draw: function (ctx, spec, R, p, spoken, unit) { setUnit(unit || 1); return drawSpec(ctx, spec, R, p, spoken); },
+      draw: function (ctx, spec, R, p, spoken, unit, layout, seed) { setUnit(unit || 1); return drawSpec(ctx, spec, R, p, spoken, layout, seed); },
       auto: autoSpec,
       specs: SPECS,
-      full: fullWidth
+      full: fullWidth,
+      layouts: listLayoutsFor
     }
   };
 })();
