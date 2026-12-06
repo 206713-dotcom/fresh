@@ -12,13 +12,22 @@ import {loadTopic} from '../topics.js';
 import {href} from '../router.js';
 import {GOAL} from '../store.js';
 import {rich} from '../tex.js';
-import {CONTESTS, PROBLEMS} from '../../data/problems.js';
-import * as cp from '../contest-progress.js';
-import {dailyCard} from './mock.js';
-import {history as mockHistory} from '../mock.js';
+// The contest problem bank (and the simulator, which uses it) is big, so it loads after the page shows:
+// the sections that need it fill in their slots then.
+let bankP = null;
+const bank = () => (bankP ??= Promise.all([import('../../data/problems.js'), import('../contest-progress.js'), import('./mock.js')])
+  .then(([d, cp, mock]) => ({PROBLEMS: d.PROBLEMS, CONTESTS: d.CONTESTS, cp, dailyCard: mock.dailyCard}))
+  .catch(e => { bankP = null; throw e; }));
+/** A placeholder replaced by build(bank) once the bank loads (or removed if build returns nothing). */
+function later(build) {
+  const slot = h('span', {hidden: true});
+  bank().then(b => slot.replaceWith(build(b) || '')).catch(() => slot.remove());
+  return slot;
+}
+const readJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || 'null') ?? d; } catch { return d; } };
 
 /** Today's featured contest problem: an unsolved one, the same all day. */
-function featured() {
+function featured({PROBLEMS, cp}) {
   const open = PROBLEMS.filter(p => p.format !== 'proof' && !cp.statusOf(p.id));
   const list = open.length ? open : PROBLEMS.filter(p => p.format !== 'proof');
   const d = new Date();
@@ -27,8 +36,9 @@ function featured() {
 }
 
 /** Contest problems: the featured problem, the competitions, IMO prep. */
-function contestSection(s) {
-  const p = featured();
+function contestSection(s) { return later(b => contestSectionNow(s, b)); }
+function contestSectionNow(s, {PROBLEMS, CONTESTS, cp}) {
+  const p = featured({PROBLEMS, cp});
   const c = CONTESTS.find(x => x.id === p.contest);
   const done = PROBLEMS.filter(x => cp.statusOf(x.id)).length;
   return h('section', {class: 'section', 'aria-labelledby': 'cp-h'},
@@ -292,7 +302,7 @@ export async function render(view, ctx) {
       h('p', {class: 'muted'}, 'A 15–20 minute adaptive test. It recommends a level, estimates your award band and builds your study path.'),
       h('a', {class: 'btn btn-primary', href: '#/test'}, 'Start the level test', icon('arrow', 18)));
   view.append(h('div', {class: 'home-row'}, today, testCard));
-  view.append(dailyCard(ctx));
+  view.append(later(b => b.dailyCard(ctx)));
   const ck = startChecklist(s);
   if (ck) view.append(ck);
 
@@ -348,8 +358,8 @@ function startChecklist(s) {
     ['Take the level test', Object.values(s.tests || {}).some(l => l.length), '#/test'],
     ['Watch a topic video to the end', recs.some(r => (r.video?.pct ?? 0) >= 0.9), '#/topics'],
     ['Master a topic', recs.some(r => r.mastered), '#/path'],
-    ['Do a Daily five or sit a mock paper', mockHistory().length > 0, '#/mock'],
-    ['Solve a contest problem', PROBLEMS.some(p => cp.statusOf(p.id)), '#/problems']
+    ['Do a Daily five or sit a mock paper', (readJSON('vertex.v2.mocks', []) || []).length > 0, '#/mock'],
+    ['Solve a contest problem', Object.keys(readJSON('vertex-maths-progress-v1', {})?.completed || {}).length > 0, '#/problems']
   ];
   const done = steps.filter(x => x[1]).length;
   if (done === steps.length) return null;
@@ -369,7 +379,7 @@ function whatsNew() {
     ['flame', 'Daily five', 'Five questions a day, the same for everyone at your level.', '#/mock'],
     ['bolt', 'Speed drill', '60-second rounds of squares, powers, primes, remainders and more.', '#/drill'],
     ['book', '12 new topics', 'Bases, logs, complex numbers, graphs, games, 3D, transformations, centres and more.', '#/topics'],
-    ['medal', `${Math.floor(PROBLEMS.length / 10) * 10}+ contest problems`, 'Hand-written problems with hints, solutions and an IMO-style proof rubric.', '#/problems'],
+    ['medal', later(({PROBLEMS}) => document.createTextNode(`${Math.floor(PROBLEMS.length / 10) * 10}+ contest problems`)), 'Hand-written problems with hints, solutions and an IMO-style proof rubric.', '#/problems'],
     ['flask', '19 new Lab visuals', 'Bases, complex powers, Fibonacci tilings, the unit circle, the painted cube and more.', '#/lab']
   ];
   const box = h('section', {class: 'card card-pad news', 'aria-labelledby': 'news-h'},
