@@ -400,7 +400,7 @@
     const hint = draft && draft.at ? `<span class="wq-draft-hint">draft saved ${hhmm(draft.at)}</span>` : `<span class="wq-draft-hint" hidden></span>`;
     return `<div class="wq panel" data-wq="${esc(id)}"><div class="wq-top"><span class="tag">Paper ${paper} · ${q.mark_value} marks</span>${timerHtml()}${prev && prev.score != null ? `<span class="wq-last">Last mark: ${prev.score} / ${q.mark_value}</span>` : ''}</div>
       <p class="wq-q"><b>${esc(label)}</b> ${esc(questionText(q)).replace(/\n/g, '<br>')} <span class="mk">[${q.mark_value}]</span></p>${mv('helpChip', questionText(q))}${window.BizExaminerPanel ? '<div data-ep-slot></div>' : ''}
-      <textarea rows="${q.mark_value >= 8 ? 9 : q.mark_value >= 4 ? 6 : 3}" placeholder="Write your answer here…" aria-label="Your answer">${esc(text)}</textarea>${mv('liveHtml', text)}
+      <textarea rows="${q.mark_value >= 8 ? 9 : q.mark_value >= 4 ? 6 : 3}" placeholder="Write your answer here…" aria-label="Your answer">${esc(text)}</textarea>${mv('liveHtml', text)}${window.BizPhotoAnswer?.markup() || ''}
       <div class="wq-row"><button type="button" class="btn small" data-wq-mark>Mark my answer</button><button type="button" class="chip" data-wq-scheme>Mark scheme</button><button type="button" class="chip" data-bp-clear-draft${draft ? '' : ' hidden'}>Clear draft</button>${hint}<span class="wq-status" aria-live="polite"></span></div>
       <div class="wq-scheme" hidden><h5>Mark scheme</h5>${Object.entries(q.mark_scheme || {}).map(([k, v]) => `<p class="hm-note" style="margin:6px 0 2px"><b>${esc(k.replace(/_/g, ' ').replace(/\bmax (\d+)/, '(max $1)'))}</b></p><div class="mark-scheme">${esc([].concat(v).join('\n'))}</div>`).join('')}<details class="wr-model" style="margin-top:8px"><summary>Model answer</summary>${para(q.model_answer)}</details></div><div class="wq-result"></div>${historyHtml(id)}</div>`;
   }
@@ -576,6 +576,26 @@
       if (tt) { const t = timerOf(card); if (t) { t.dataset.bpRunning = t.dataset.bpRunning === '1' ? '0' : '1'; paintClock(t); } return; }
       if (e.target.closest('[data-bp-timer-reset]')) { const t = timerOf(card); if (t) { t.dataset.bpElapsed = '0'; t.dataset.bpRunning = '1'; paintClock(t); } return; }
       if (e.target.closest('[data-wq-scheme]')) { const s = card.querySelector('.wq-scheme'); s.hidden = !s.hidden; return; }
+      /* Photo answer: open the camera/OCR dialog for this answer box (lazy load). */
+      if (e.target.closest('[data-photo-answer]')) {
+        const ta = card.querySelector('textarea');
+        if (!ta) return;
+        if (window.BizPhotoAnswer) {
+          window.BizPhotoAnswer.open(ta, { replace: () => {
+            card.querySelector('.wq-result').replaceChildren();
+            card.querySelector('.wq-status').textContent = 'Transcript confirmed. Ready for local marking.';
+          } });
+        } else {
+          const s = document.createElement('script');
+          s.src = 'site/biz-photo-answer.js?v=biz-1';
+          s.onload = () => window.BizPhotoAnswer.open(ta, { replace: () => {
+            card.querySelector('.wq-result').replaceChildren();
+            card.querySelector('.wq-status').textContent = 'Transcript confirmed. Ready for local marking.';
+          } });
+          document.head.appendChild(s);
+        }
+        return;
+      }
       /* F3: mark this answer again with the local model, once it is loaded. */
       if (e.target.closest('[data-wq-remark-local]')) {
         const A = ai();

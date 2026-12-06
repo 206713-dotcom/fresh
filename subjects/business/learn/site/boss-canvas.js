@@ -1980,14 +1980,25 @@
     ctx.save();
     ctx.translate(p.x + p.width / 2, p.y + p.height / 2);
     ctx.rotate(p.rotation);
-    /* Invincibility is shown as a steady dim sprite under reduced motion. */
+    /* Invincibility flash after a hit: short blink that always ends at full alpha.
+       The DOM avatar's opacity is controlled by placeAvatar and restored to 1 once
+       invincibility ends; the canvas blink only affects canvas-drawn fallbacks. */
     if (t < g.invincibleUntil) ctx.globalAlpha = reduce ? 0.6 : (Math.sin(t / 40) > 0 ? 0.35 : 0.85);
     var bob = p.isJumping || reduce ? 0 : Math.sin(ts / 80) * 2;
     /* the player is the student's Fresh avatar; the drawn scholar is only the fallback
        for the moment before fresh-shop.js has finished loading */
-    if (!placeAvatar(st, p, bob, true, t < g.invincibleUntil)) drawScholar(ctx, bob);
+    var drawn = placeAvatar(st, p, bob, true, t < g.invincibleUntil);
+    if (!drawn) drawScholar(ctx, bob);
     if (hasJetpack()) drawJetpack(ctx, bob, flying, reduce);
     ctx.restore();
+    /* record the last draw for the battle test harness */
+    st.playerLastDraw = {
+      drawn: drawn,
+      alpha: (t < g.invincibleUntil) ? 0.45 : 1,
+      x: p.x, y: p.y, w: p.width, h: p.height,
+      pose: drawn ? (st.avatarAnim || 'idle') : 'scholar',
+      inside: p.x >= 0 && p.x + p.width <= CANVAS_W && p.y >= 0 && p.y + p.height <= CANVAS_H
+    };
     var altitude = Math.max(0, GROUND_Y - p.height - p.y);
     var shadowScale = Math.max(0.28, 1 - altitude / 180);
     ctx.save();
@@ -2408,7 +2419,10 @@
     var s = size.toFixed(1) + 'px';
     if (s !== st.avatarS) { st.avatarS = s; host.style.setProperty('--fa-size', s); }
     var o = dim ? '0.45' : '1';
-    if (o !== st.avatarO) { st.avatarO = o; host.style.opacity = o; }
+    /* Always restore full alpha once invincibility ends: never leave the avatar
+       dimmed after a hit. Force the write so a stale cached value cannot keep
+       the player invisible. */
+    if (o !== st.avatarO || (o === '1' && host.style.opacity !== '1')) { st.avatarO = o; host.style.opacity = o; }
     var pose = avatarPose(st, p);
     if (pose !== st.avatarAnim) { st.avatarAnim = pose; host.dataset.anim = pose; }
     return true;
@@ -3195,4 +3209,11 @@
     out.push('</div>');
     st.content.innerHTML = out.join('');
   }
+
+  /* ---------- test hooks (exposed only for the battle test suite) ---------- */
+  API._test = {
+    drawPlayer,
+    placeAvatar,
+    avatarPose,
+  };
 })();

@@ -997,6 +997,7 @@
         '<label class="mk-label" for="mock-answer-' + e(part.id) + '">Your answer</label>' +
         '<textarea id="mock-answer-' + e(part.id) + '" data-ec-answer="' + e(part.id) + '" rows="' + rows +
           '" placeholder="Type your full answer here under exam conditions..." class="mk-textarea">' + e(answer) + '</textarea>' +
+        (window.BizPhotoAnswer ? window.BizPhotoAnswer.markup() : '') +
         '<div class="mk-wc"><span data-ec-words="' + e(part.id) + '">' + countWords(answer) + ' words</span>' +
           '<span>Aim for about ' + (part.marks * 10) + '–' + (part.marks * 18) + ' words</span></div></div>';
     });
@@ -1548,6 +1549,30 @@
     main._mockClick = function (event) {
       var target = event.target;
       if (!target || !target.closest) return;
+      var photoBtn = target.closest('[data-photo-answer]');
+      if (photoBtn && main.contains(photoBtn)) {
+        var card = photoBtn.closest('.mk-part');
+        var ta = card ? card.querySelector('textarea[data-ec-answer]') : null;
+        if (ta) {
+          var partId = ta.getAttribute('data-ec-answer');
+          var openPhoto = function () {
+            window.BizPhotoAnswer.open(ta, { replace: () => {
+              answers[partId] = ta.value;
+              saveDraft();
+              var word = main.querySelector('[data-ec-words="' + partId + '"]');
+              if (word) word.textContent = countWords(ta.value) + ' words';
+            } });
+          };
+          if (window.BizPhotoAnswer) openPhoto();
+          else {
+            var s = document.createElement('script');
+            s.src = 'site/biz-photo-answer.js?v=biz-1';
+            s.onload = openPhoto;
+            document.head.appendChild(s);
+          }
+        }
+        return;
+      }
       var node = target.closest('[data-ec-action]');
       if (!node || !main.contains(node)) return;
       var action = node.getAttribute('data-ec-action');
