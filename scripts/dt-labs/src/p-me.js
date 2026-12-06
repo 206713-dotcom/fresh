@@ -183,7 +183,7 @@ const Draft = {
     if (pk && pk.data) d = JSON.parse(JSON.stringify(pk.data)); else d = {};
     const bool = v => v === true || v === 'true';
     d.announcements = d.announcements || []; d.goals = d.goals || []; d.questions = d.questions || []; d.board = (Array.isArray(d.board) ? d.board : []).map(cleanCard).filter(x => x && x.uid); d.hall = d.hall || []; d.resets = d.resets || []; d.gifts = d.gifts || []; d.admins = d.admins || lget(LKEY.trust, []);
-    d.shop = d.shop || (db.shop || []).map(r => ({ id: r.id, name: r.name, type: r.type, value: r.value, price: +r.price, active: bool(r.active), desc: r.desc }));
+    d.shop = d.shop || (db.shop || []).filter(r => !OWNER_ITEMS.some(o => o.id === r.id)).map(r => ({ id: r.id, name: r.name, type: r.type, value: r.value, price: +r.price, active: bool(r.active), desc: r.desc }));
     if (!d.settings) { d.settings = {}; (db.settings || []).forEach(r => { if (!/^(hall|maintenance|maintenanceMsg|signupOpen|bannedWords)$/.test(r.key)) d.settings[r.key] = r.value; }); }
     return d;
   },
@@ -347,3 +347,57 @@ page('privacy', 'Privacy & your data', 'What is saved in this browser, what is n
   R.querySelector('[data-pv="all"]').onclick = () => box.querySelectorAll('input:not(:disabled)').forEach(i => i.checked = true);
   R.querySelector('[data-pv="go"]').onclick = () => { const ids = [...box.querySelectorAll('input:checked')].map(i => i.value); if (!ids.length) { toast('Tick what you want to delete'); return; } const names = Privacy.groups().filter(g => ids.includes(g.id)).map(g => g.t.toLowerCase()).join(', '); askConfirm(`Delete ${names} from this browser? This cannot be undone.`, 'Delete', () => Privacy.wipe(ids)); };
 });
+
+/* ---------------- OWNER PANEL (opened from the search box with the owner's passphrase; only its SHA-256 is here) ---------------- */
+const OWNER = { salt: 'c39b4aac5d0fa246', hash: '04612da3cc85edda8f461dc6cf071d0ce3699973e6a0afec32afc2fa811bc9ad', len: 26 };
+async function ownerCheck(text) {
+  if (!text || text.length !== OWNER.len || !(window.crypto && crypto.subtle)) return false;
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(OWNER.salt + text));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('') === OWNER.hash;
+}
+const OWNER_ITEMS = [
+  { id: 'fr_admin', name: 'Admin frame', type: 'frame', value: 'admin', price: 0, active: 'false', desc: 'Only for the site owner.' },
+  { id: 't_admin', name: 'Blueprint Admin', type: 'title', value: 'Blueprint Admin', price: 0, active: 'false', desc: 'Only for the site owner.' }
+];
+async function ownerPanel() {
+  await Auth.boot(); if (!Auth.S.user) await Auth.reload();
+  const SH = ['id', 'name', 'type', 'value', 'price', 'active', 'desc'];
+  const core = () => localCore();
+  const me = () => (core().raw().users || [])[0];
+  const parse = (v, d) => { try { return typeof v === 'string' ? JSON.parse(v || 'null') || d : v || d; } catch (e) { return d; } };
+  const ensureItems = () => { const rows = core().db.rows('shop'); OWNER_ITEMS.forEach(it => { if (!rows.some(r => r.id === it.id)) core().db.insert('shop', SH, it); }); };
+  const setUser = patch => { const u = me(); if (u) core().db.update('users', 'uid', u.uid, patch); };
+  const b = openModal(`<p class="dl-kicker">Owner</p><h2>Admin panel</h2><div data-own></div>`, 'Admin panel');
+  const box = b.querySelector('[data-own]');
+  const draw = () => {
+    const bal = FP() ? FP().balance() : (Auth.S.user ? Auth.S.user.coins : 0);
+    box.innerHTML = `<div class="dl-card dl-own"><span class="dl-kicker">GIS Points</span><b class="dl-points">${fmt(bal)}</b>
+      <div class="dl-row">${[1000, 10000, 100000].map(n => `<button type="button" class="dl-btn dl-sm" data-add="${n}">+${fmt(n)}</button>`).join('')}</div>
+      <div class="dl-row"><label class="dl-grow"><span class="dl-vh">Amount</span><input type="number" min="1" step="1" data-amt placeholder="Any amount"></label><button type="button" class="dl-btn dl-sm" data-addc>Add</button></div></div>
+      <div class="dl-card dl-own"><span class="dl-kicker">Shop</span><p class="dl-small dl-muted">Own every avatar, frame, title and theme, then equip what you like in the shop.</p><div class="dl-row"><button type="button" class="dl-btn dl-sm" data-all>Unlock everything</button></div></div>
+      <div class="dl-card dl-own"><span class="dl-kicker">Admin look</span><div class="dl-row">${Game.avatar({ frame: 'fr_admin' }, Auth.S.user ? Auth.S.user.name : 'A', 56)}<p class="dl-small dl-muted dl-grow">The Admin frame and the "Blueprint Admin" title. Nobody else can get them.</p></div>
+      <div class="dl-row"><button type="button" class="dl-btn dl-sm" data-wear>Wear the Admin frame and title</button><button type="button" class="dl-btn dl-ghost dl-sm" data-off>Take them off</button></div></div>`;
+  };
+  const done = async msg => { await Auth.reload(); Game.refresh(); refreshAll(); draw(); toast(msg); };
+  ensureItems(); await Auth.reload(); draw();
+  box.onclick = async e => {
+    const t = e.target.closest('button'); if (!t) return;
+    try {
+      if (t.dataset.add || t.dataset.addc !== undefined) {
+        const n = t.dataset.add ? +t.dataset.add : Math.floor(+box.querySelector('[data-amt]').value);
+        if (!Number.isSafeInteger(n) || n < 1) { toast('Type a whole number'); return; }
+        if (FP()) { const ok = await FP().transaction(SUBJECT, w => w.adjust(n, 'Owner top-up')); if (ok === false) { toast('That would be too many points'); return; } }
+        await done(`+${fmt(n)} GIS Points`);
+      } else if (t.dataset.all !== undefined) {
+        ensureItems(); setUser({ owned: JSON.stringify([...new Set(core().db.rows('shop').map(r => r.id))]) }); await done('Everything unlocked');
+      } else if (t.dataset.wear !== undefined) {
+        ensureItems(); const u = me(), own = new Set(parse(u.owned, [])), eq = parse(u.equipped, {});
+        OWNER_ITEMS.forEach(it => own.add(it.id)); eq.frame = 'fr_admin'; eq.title = 't_admin';
+        setUser({ owned: JSON.stringify([...own]), equipped: JSON.stringify(eq) }); await done('Admin frame and title on');
+      } else if (t.dataset.off !== undefined) {
+        const u = me(), eq = parse(u.equipped, {}); if (eq.frame === 'fr_admin') delete eq.frame; if (eq.title === 't_admin') delete eq.title;
+        setUser({ equipped: JSON.stringify(eq) }); await done('Admin look off');
+      }
+    } catch (err) { toast(err.message || 'That did not work'); }
+  };
+}

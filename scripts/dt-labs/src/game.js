@@ -213,7 +213,7 @@ const Classroom = {
 /* ---------- coins, avatars, goals, announcements ---------- */
 const Game = {
   _pend: {},
-  item(id) { return (Auth.S.shop || []).find(x => x.id === id) || null; },
+  item(id) { return (Auth.S.shop || []).find(x => x.id === id) || OWNER_ITEMS.find(x => x.id === id) || null; },
   val(eq, slot) { const it = this.item((eq || {})[slot]); return it ? it.value : ''; },
   avatar(eq, name, size) { const av = this.val(eq, 'avatar'), fr = this.val(eq, 'frame'); return `<span class="dl-ava dl-fr-${esc(fr || 'none')}" style="--s:${size || 36}px" aria-hidden="true"><span class="${av ? 'dl-emo' : ''}">${av ? esc(av) : esc(String(name || '?').trim()[0] || '?').toUpperCase()}</span></span>`; },
   title(eq) { const t = this.val(eq, 'title'); return t ? `<span class="dl-ttl">${esc(t)}</span>` : ''; },

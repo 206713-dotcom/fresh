@@ -113,6 +113,8 @@
 /* ---------- buttons, chips, segmented, fields ---------- */
 .dl-btn { font: inherit; font-weight: 600; font-size: .94rem; line-height: 1.2; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; border-radius: 10px; border: 1.5px solid var(--dl-blue); background: var(--dl-blue); color: #fff; cursor: pointer; text-decoration: none; min-height: 42px; transition: background .15s, border-color .15s, transform .1s, box-shadow .15s; }
 .dl-btn:hover { background: var(--dl-blue2); border-color: var(--dl-blue2); color: #fff; }
+/* a link styled as a button keeps white text (.dl-root a would turn it blue on blue) */
+.dl-root a.dl-btn:not(.dl-ghost):not(.dl-warm) { color: #fff; }
 .dl-btn:active { transform: translateY(1px); }
 .dl-btn:disabled { opacity: .45; cursor: default; transform: none; }
 .dl-btn.dl-ghost { background: var(--dl-card); color: var(--dl-blue); border-color: var(--dl-line2); }
@@ -623,3 +625,7 @@ body.dl-maxed { overflow: hidden; }
 .dl-holbar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .dl-holbar p { margin: 4px 0 0; max-width: 62ch; }
 .dl-holc .dl-pv { height: 64px; }
+/* the owner's Admin frame (not sold in the shop) */
+.dl-fr-admin { background: conic-gradient(from 210deg, #0b1736, #2440e6, #fde047, #0b1736, #2440e6, #fde047, #0b1736); box-shadow: 0 0 0 2px rgba(36, 64, 230, .3); }
+.dl-own { margin-bottom: 12px; display: grid; gap: 10px; }
+.dl-own .dl-points { font-size: 2rem; }
