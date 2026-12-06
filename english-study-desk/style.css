@@ -86,3 +86,8 @@
 .reference-video-card summary{width:fit-content;padding:5px 0;font-weight:700;color:var(--blue);cursor:pointer}
 .reference-video-card details p:first-of-type{margin-top:8px}
 @media(max-width:650px){.reference-video-grid{grid-template-columns:minmax(0,1fr)}}
+
+.paragraph-comparison { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:1rem; }
+.paragraph-comparison p { white-space:pre-wrap; overflow-wrap:anywhere; }
+.paragraph-comparison textarea { width:100%; }
+#paragraph-revision input[type=checkbox] { width:auto; }

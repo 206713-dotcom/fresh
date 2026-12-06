@@ -84,3 +84,12 @@
 
 #objectives > div + div { border-top: 1px solid var(--line); }
 #objectives > div { padding-block: .65rem; }
+
+#self-mark-checks fieldset, [data-composition] { display:grid; gap:.45rem; }
+#self-mark-checks fieldset label, [data-composition] label { display:flex; align-items:baseline; gap:.45rem; }
+#self-mark-checks input, [data-composition] input { width:auto; flex:none; }
+#paper-mock-app [data-paper-workspace] .workspace { align-items:start; }
+#paper-mock-app .paper-text { white-space:pre-wrap; }
+#paper-mock-app textarea { width:100%; }
+#paper-mock-app [data-clock], #paper-mock-app output { display:block; margin-block:.45rem; }
+#paper-mock-app [hidden] { display:none !important; }

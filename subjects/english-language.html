@@ -10,15 +10,15 @@
 <script src="../gis-points.js?v=9" defer></script>
 <script src="../fresh-class.js?v=1" data-subject="english-language" defer></script>
 <link rel="stylesheet" href="english/study.css?v=rotation-controls">
-<script src="english/studio-navigation.js" defer></script>
+<script src="english/studio-navigation.js?v=paper-mocks" defer></script>
 <link rel="stylesheet" href="../photo-ocr/photo-ocr.css?v=1">
 <script src="../photo-ocr/answer-import.js?v=1" defer></script>
-<script type="module" src="english/study.mjs?v=photo-import"></script>
+<script type="module" src="english/study.mjs?v=study-enhancements"></script>
 <script type="module" src="english/room-hero.mjs?v=rotation-controls"></script>
 <link rel="stylesheet" href="../fresh-subject-header.css?v=text-return">
 <link rel="stylesheet" href="english/devices.css?v=devices1">
 <link rel="stylesheet" href="english/theme.css?v=en1">
-<link rel="stylesheet" href="english/workspace.css?v=workspace-routes">
+<link rel="stylesheet" href="english/workspace.css?v=study-enhancements">
 </head>
 <body class="language-studio">
 <a class="skip" href="#main">Skip to content</a>
@@ -34,6 +34,7 @@
       <a href="#reading-room">Home</a>
       <a href="#workshop">Skills</a>
       <a href="#practice">Practice</a>
+      <a href="#paper-mocks">Paper mocks</a>
       <a href="#quizzes">Quizzes</a>
       <a href="#reading-lab">Reading Lab</a>
       <a href="#course-guide">Exam guide</a>
@@ -102,7 +103,7 @@
       <article><p class="eyebrow">Paper 2 · 2 hours · 80 marks</p><h3>Directed Writing &amp; Composition</h3><ol><li>Directed Writing · 40</li><li>Composition · 40</li></ol><p>Choose one of two descriptive or two narrative titles for composition.</p></article>
     </div>
     <details><summary>Coursework and speaking routes</summary><p>Component 3 can replace Paper 2. The coursework portfolio includes a source-based argumentative, discursive or persuasive assignment (30 marks), description (25) and narrative (25). Optional Component 4 is a separately endorsed individual talk and conversation worth 40 marks.</p></details>
-    <p class="resources"><a href="https://www.cambridgeinternational.org/Images/718783-2027-2029-syllabus.pdf">Official syllabus</a><a href="https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-english-first-language-0500/past-papers/">Specimen papers and mark schemes</a></p>
+    <p class="resources"><a href="#paper-mocks">Try a full-paper mock</a> · <a href="https://www.cambridgeinternational.org/Images/718783-2027-2029-syllabus.pdf">Official syllabus</a><a href="https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-english-first-language-0500/past-papers/">Specimen papers and mark schemes</a></p>
   </section>
   <section id="practice" class="section split-desk" aria-labelledby="work-title">
     <div class="tool-heading desk-heading">
@@ -151,7 +152,15 @@
       <p class="note">Generated examples use the on-device AI and require WebGPU and a model download.</p>
       <p id="example-status" role="status"></p><div id="example-ai"></div>
     </details>
-    <details id="review" data-exam-help><summary>Self-marking guide</summary><div id="criteria"></div><p class="note" id="rubric-version"></p><a id="specimen-scheme">Cambridge specimen mark scheme</a></details>
+    <details id="review" data-exam-help><summary>Self-mark this response</summary>
+      <div id="self-mark-checks"><p>Check the response against the task before estimating a mark.</p>
+        <fieldset aria-label="Checks for this question"></fieldset><output></output></div>
+      <div id="criteria"></div><p class="note" id="rubric-version"></p><a id="specimen-scheme">Cambridge specimen mark scheme</a>
+    </details>
+  </section>
+  <section class="section" id="paper-mocks" aria-labelledby="paper-mocks-title">
+    <h2 id="paper-mocks-title">Full-paper mocks</h2>
+    <div id="paper-mock-app"></div>
   </section>
   <section class="section" id="workshop" aria-labelledby="skills-map">
     <div class="map-banner"><h2 id="skills-map">Skills Map</h2><p>Practise a skill, write your own response and compare three worked examples.</p></div>
