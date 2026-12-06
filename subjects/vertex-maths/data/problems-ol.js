@@ -96,6 +96,7 @@ export const PROBLEMS_OLYMPIAD = [
     level: 'Intermediate', format: 'proof',
     title: 'Where the tangent lands',
     prompt: 'Let ABC be a triangle with AB &lt; AC, and let Γ be its circumcircle. The tangent to Γ at A meets the line BC at T. Prove that TB/TC = AB<sup>2</sup>/AC<sup>2</sup>.',
+    figure: {view: [-5.775, 3.5, -3.5, 3.5], equal: true, items: [{circle: [[0, 0], 3], color: 'green', label: '$\\Gamma$', anchor: 'ne'}, {poly: [[-2.298, 1.928], [-2.598, -1.5], [2.598, -1.5]], color: 'blue'}, {seg: [[-5.175, -1.5], [-1.665, 2.683]], color: 'yellow'}, {seg: [[-5.175, -1.5], [-2.598, -1.5]], color: 'white'}, {point: [-2.298, 1.928], label: '$A$', anchor: 'nw', color: 'white'}, {point: [-2.598, -1.5], label: '$B$', anchor: 's', color: 'white'}, {point: [2.598, -1.5], label: '$C$', anchor: 'se', color: 'white'}, {point: [-5.175, -1.5], label: '$T$', anchor: 's', color: 'yellow'}]},
     hints: ['The power of the point T with respect to Γ gives TA<sup>2</sup> = TB · TC.', 'Find two similar triangles with a common angle at T.'],
     solution: [
       'The tangent at A is perpendicular to OA, where O is the centre of Γ, so it is parallel to BC only if OA ⊥ BC, that is, only if A lies on the perpendicular bisector of BC and AB = AC. Since AB ≠ AC, the point T exists. As T ≠ A lies on the tangent, T is outside Γ, while every point strictly between B and C is inside Γ. So B and C lie on the same ray from T.',
@@ -157,6 +158,7 @@ export const PROBLEMS_OLYMPIAD = [
     level: 'Warm-up', format: 'proof',
     title: 'Equal sides in a circle',
     prompt: 'Let ABCD be a cyclic quadrilateral with AB = AD, and let its diagonals AC and BD meet at P. Prove that AB<sup>2</sup> = AP · AC.',
+    figure: {view: [-3.6, 3.6, -3.6, 3.6], equal: true, items: [{circle: [[0, 0], 3], color: 'green'}, {poly: [[0, 3], [-2.898, 0.776], [1.026, -2.819], [2.898, 0.776]], color: 'blue'}, {seg: [[0, 3], [1.026, -2.819]], color: 'white'}, {seg: [[-2.898, 0.776], [2.898, 0.776]], color: 'white'}, {seg: [[-1.339, 1.745], [-1.558, 2.031]], color: 'white'}, {seg: [[1.558, 2.031], [1.339, 1.745]], color: 'white'}, {point: [0, 3], label: '$A$', anchor: 'n', color: 'white'}, {point: [-2.898, 0.776], label: '$B$', anchor: 'w', color: 'white'}, {point: [1.026, -2.819], label: '$C$', anchor: 's', color: 'white'}, {point: [2.898, 0.776], label: '$D$', anchor: 'e', color: 'white'}, {point: [0.392, 0.776], label: '$P$', anchor: 'ne', color: 'yellow'}]},
     hints: ['Angles ADB and ACB stand on the same chord AB.', 'Look for two similar triangles that share the angle at A.'],
     solution: [
       'Since AB = AD, triangle ABD is isosceles, so ∠ABD = ∠ADB.',
@@ -241,6 +243,7 @@ export const PROBLEMS_OLYMPIAD = [
     level: 'Intermediate', format: 'proof',
     title: 'Vertex to orthocentre',
     prompt: 'Let ABC be an acute-angled triangle with circumcentre O and orthocentre H, and let M be the midpoint of BC. Prove that AH = 2 · OM.',
+    figure: {view: [-0.757, 6.757, -2.251, 5.262], equal: true, items: [{circle: [[3, 1.505], 3.357], color: 'muted'}, {poly: [[1.7, 4.6], [0, 0], [6, 0]], color: 'blue'}, {seg: [[1.7, 4.6], [1.7, 1.589]], color: 'yellow'}, {seg: [[3, 1.505], [3, 0]], color: 'green'}, {point: [1.7, 4.6], label: '$A$', anchor: 'n', color: 'white'}, {point: [0, 0], label: '$B$', anchor: 'w', color: 'white'}, {point: [6, 0], label: '$C$', anchor: 'e', color: 'white'}, {point: [3, 1.505], label: '$O$', anchor: 'e', color: 'green'}, {point: [1.7, 1.589], label: '$H$', anchor: 'w', color: 'yellow'}, {point: [3, 0], label: '$M$', anchor: 's', color: 'green'}]},
     hints: ['Let A′ be the point of the circumcircle diametrically opposite A. What are the angles ABA′ and ACA′?', 'Show that BHCA′ is a parallelogram.'],
     solution: [
       'Let A′ be the point of the circumcircle with AA′ a diameter, so O is the midpoint of AA′. By Thales’ theorem ∠ABA′ = ∠ACA′ = 90°, so A′B ⊥ AB and A′C ⊥ AC. (A′ is different from B and C, since the triangle has no right angle.)',
@@ -314,6 +317,7 @@ export const PROBLEMS_OLYMPIAD = [
     level: 'Warm-up', format: 'proof',
     title: 'Pressing 2 × 2 blocks',
     prompt: 'All nine cells of a 3 × 3 board contain 0. A move chooses one of the four 2 × 2 blocks of the board and either adds 1 to each of its four cells or subtracts 1 from each of them. Prove that no sequence of moves produces the board whose rows read 1, 2, 3 (top), 4, 5, 6 (middle) and 7, 8, 9 (bottom).',
+    figure: {view: [-0.3, 3.3, -0.3, 3.3], equal: true, items: [{seg: [[0, 0], [0, 3]], color: 'white'}, {seg: [[0, 0], [3, 0]], color: 'white'}, {seg: [[1, 0], [1, 3]], color: 'white'}, {seg: [[0, 1], [3, 1]], color: 'white'}, {seg: [[2, 0], [2, 3]], color: 'white'}, {seg: [[0, 2], [3, 2]], color: 'white'}, {seg: [[3, 0], [3, 3]], color: 'white'}, {seg: [[0, 3], [3, 3]], color: 'white'}, {label: [0.5, 2.5], text: '$1$', color: 'white'}, {label: [1.5, 2.5], text: '$2$', color: 'white'}, {label: [2.5, 2.5], text: '$3$', color: 'white'}, {label: [0.5, 1.5], text: '$4$', color: 'white'}, {label: [1.5, 1.5], text: '$5$', color: 'white'}, {label: [2.5, 1.5], text: '$6$', color: 'white'}, {label: [0.5, 0.5], text: '$7$', color: 'white'}, {label: [1.5, 0.5], text: '$8$', color: 'white'}, {label: [2.5, 0.5], text: '$9$', color: 'white'}, {rect: [[0.08, 1.08], 1.84, 1.84], color: 'orange', dashed: true}]},
     hints: ['Look for a weighted sum of the nine entries that no move changes.', 'Give weight +1 to the four corners and the centre, and weight −1 to the four edge cells.'],
     solution: [
       'Give each cell a weight: +1 for the four corner cells and the centre, −1 for the four edge cells (the middles of the sides). Let W be the sum of every entry multiplied by its weight.',
@@ -383,6 +387,7 @@ export const PROBLEMS_OLYMPIAD = [
     level: 'Intermediate', format: 'proof',
     title: 'The incentre halves a chord',
     prompt: 'Let ABC be a triangle with AB + AC = 2 · BC, and let I be its incentre. The line AI meets the circumcircle of ABC again at M. Prove that I is the midpoint of AM.',
+    figure: {view: [-0.972, 6.972, -2.033, 5.911], equal: true, items: [{circle: [[3, 1.939], 3.572], color: 'green'}, {poly: [[1, 4.899], [0, 0], [6, 0]], color: 'blue'}, {seg: [[1, 4.899], [3, -1.633]], color: 'yellow'}, {point: [1, 4.899], label: '$A$', anchor: 'n', color: 'white'}, {point: [0, 0], label: '$B$', anchor: 'w', color: 'white'}, {point: [6, 0], label: '$C$', anchor: 'e', color: 'white'}, {point: [2, 1.633], label: '$I$', anchor: 'e', color: 'yellow'}, {point: [3, -1.633], label: '$M$', anchor: 's', color: 'yellow'}]},
     hints: ['First show that MB = MC = MI (the incentre–excentre lemma) by chasing the angles of triangle MBI.', 'Then apply Ptolemy’s theorem to the cyclic quadrilateral ABMC.'],
     solution: [
       'Write ∠A = 2α, ∠B = 2β and ∠C = 2γ. Since AM bisects ∠A, the inscribed angles ∠BAM and ∠MAC are equal, so the chords MB and MC are equal, and M lies on the arc BC not containing A. So A, B, M, C lie on the circle in this order, and I, which is inside the triangle, lies on segment AM.',
@@ -397,6 +402,7 @@ export const PROBLEMS_OLYMPIAD = [
     level: 'Challenge', format: 'proof',
     title: 'Perpendicular diagonals',
     prompt: 'Let ABCD be a cyclic quadrilateral whose diagonals AC and BD are perpendicular and meet at P. The line through P perpendicular to AB meets the side CD at M. Prove that M is the midpoint of CD.',
+    figure: {view: [-2.695, 3.695, -1.945, 4.445], equal: true, items: [{circle: [[0.5, 1.25], 2.795], color: 'green'}, {poly: [[0, 4], [-2, 0], [0, -1.5], [3, 0]], color: 'blue'}, {seg: [[0, 4], [0, -1.5]], color: 'white'}, {seg: [[-2, 0], [3, 0]], color: 'white'}, {angle: [[3, 0], [0, 0], [0, 4]], right: true, color: 'muted'}, {seg: [[-1.6, 0.8], [1.5, -0.75]], color: 'yellow'}, {angle: [[0, 4], [-1.6, 0.8], [0, 0]], right: true, color: 'muted'}, {point: [0, 4], label: '$A$', anchor: 'n', color: 'white'}, {point: [-2, 0], label: '$B$', anchor: 'w', color: 'white'}, {point: [0, -1.5], label: '$C$', anchor: 's', color: 'white'}, {point: [3, 0], label: '$D$', anchor: 'e', color: 'white'}, {point: [0, 0], label: '$P$', anchor: 'sw', color: 'yellow'}, {point: [1.5, -0.75], label: '$M$', anchor: 'se', color: 'yellow'}]},
     hints: ['Show that MP = MC and MP = MD, by proving that triangles MPC and MPD are isosceles.', 'Let the perpendicular from P meet AB at E. Compare ∠MPC with ∠APE, and use ∠BAC = ∠BDC.'],
     solution: [
       'Let the line through P perpendicular to AB meet AB at E. Triangle APB has a right angle at P, so its angles at A and B are acute and E lies between A and B. P lies inside the quadrilateral and E and M lie on its boundary, so P lies between E and M. Hence the ray PM is opposite to PE, just as PC is opposite to PA and PD is opposite to PB.',
@@ -470,6 +476,7 @@ export const PROBLEMS_OLYMPIAD = [
     level: 'Intermediate', format: 'exact',
     title: 'A sixty-degree triangle',
     prompt: 'In triangle ABC, AB = 5, AC = 8 and ∠BAC = 60°. Determine the exact radius of the circumcircle of triangle ABC.',
+    figure: {view: [-0.541, 8.541, -3.964, 5.119], equal: true, items: [{circle: [[4, 0.577], 4.041], color: 'green'}, {poly: [[0, 0], [2.5, 4.33], [8, 0]], color: 'blue'}, {seg: [[0, 0], [2.5, 4.33]], color: 'blue', label: '$5$', anchor: 'nw'}, {seg: [[0, 0], [8, 0]], color: 'blue', label: '$8$', anchor: 's'}, {angle: [[8, 0], [0, 0], [2.5, 4.33]], label: '$60^\\circ$', color: 'yellow'}, {point: [0, 0], label: '$A$', anchor: 'w', color: 'white'}, {point: [2.5, 4.33], label: '$B$', anchor: 'n', color: 'white'}, {point: [8, 0], label: '$C$', anchor: 'e', color: 'white'}]},
     answer: {type: 'expr', value: '7sqrt(3)/3', vars: []},
     hints: ['Find BC with the cosine rule.', 'The extended sine rule says BC/sin A = 2R.'],
     solution: [
@@ -499,6 +506,7 @@ export const PROBLEMS_OLYMPIAD = [
     level: 'Intermediate', format: 'exact',
     title: 'Chords at right angles',
     prompt: 'Two chords AB and CD of a circle cross at right angles at the point P, with AP = 1, PB = 6 and CP = 2. Determine the exact radius of the circle.',
+    figure: {view: [-1.486, 6.486, -4.486, 3.486], equal: true, items: [{circle: [[2.5, -0.5], 3.536], color: 'green'}, {seg: [[-1, 0], [6, 0]], color: 'blue'}, {seg: [[0, 2], [0, -3]], color: 'blue'}, {seg: [[-1, 0], [0, 0]], color: 'blue', label: '$1$', anchor: 'n'}, {seg: [[0, 0], [6, 0]], color: 'blue', label: '$6$', anchor: 's'}, {seg: [[0, 0], [0, 2]], color: 'blue', label: '$2$', anchor: 'e'}, {angle: [[6, 0], [0, 0], [0, 2]], right: true, color: 'muted'}, {point: [-1, 0], label: '$A$', anchor: 'w', color: 'white'}, {point: [6, 0], label: '$B$', anchor: 'e', color: 'white'}, {point: [0, 2], label: '$C$', anchor: 'n', color: 'white'}, {point: [0, -3], label: '$D$', anchor: 's', color: 'white'}, {point: [0, 0], label: '$P$', anchor: 'sw', color: 'yellow'}]},
     answer: {type: 'expr', value: '5sqrt(2)/2', vars: []},
     hints: ['Find PD with the intersecting chords theorem.', 'Put P at the origin with AB along the x-axis. The centre lies on the perpendicular bisectors of AB and CD.'],
     solution: [
@@ -570,6 +578,7 @@ export const PROBLEMS_OLYMPIAD = [
     level: 'Challenge', format: 'exact',
     title: 'Two centres of 13, 14, 15',
     prompt: 'Triangle ABC has AB = 13, BC = 14 and CA = 15. Determine the exact distance between its incentre and its circumcentre.',
+    figure: {view: [-1.4, 15.4, -1.4, 13.2], equal: true, items: [{poly: [[5, 12], [0, 0], [14, 0]], color: 'blue'}, {circle: [[6, 4], 4], color: 'green'}, {seg: [[5, 12], [0, 0]], color: 'blue', label: '$13$', anchor: 'nw'}, {seg: [[0, 0], [14, 0]], color: 'blue', label: '$14$', anchor: 's'}, {seg: [[14, 0], [5, 12]], color: 'blue', label: '$15$', anchor: 'ne'}, {point: [5, 12], label: '$A$', anchor: 'n', color: 'white'}, {point: [0, 0], label: '$B$', anchor: 'sw', color: 'white'}, {point: [14, 0], label: '$C$', anchor: 'se', color: 'white'}, {point: [6, 4], label: '$I$', anchor: 'w', color: 'green'}, {point: [7, 4.125], label: '$O$', anchor: 'e', color: 'yellow'}]},
     answer: {type: 'expr', value: 'sqrt(65)/8', vars: []},
     hints: ['Heron’s formula gives the area; then r = area/s and R = abc/(4 × area).', 'Euler’s formula: OI<sup>2</sup> = R(R − 2r).'],
     solution: [
