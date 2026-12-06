@@ -1,6 +1,7 @@
 // Fresh homepage opening: the Fresh cube tumbles along a line as the page scrolls, one quarter-turn at a time.
 // From the homepage redesign by 206302-ship-it (huanghl0829-bit/fresh). Decorative only.
-// One frame at most per scroll event; nothing moves with "reduce motion"; browsers without 3D get a flat cube.
+// One frame at a time, only while the cube is catching up with the scroll; nothing moves with "reduce motion";
+// browsers without 3D get a flat cube.
 (() => {
   const art = document.querySelector('[data-roll-art]');
   const lane = art?.querySelector('.roll-lane');
@@ -58,9 +59,13 @@
     if (art.style.getPropertyValue('--ground-mask') !== maskValue) art.style.setProperty('--ground-mask', maskValue);
     if (!motion.matches || !travel) return;
 
-    progress = Math.min(1, Math.max(0, scrollY / travel));
-    // Ease the desktop departure so the cube stays to the right while the copy scrolls past.
-    const turns = (compact.matches ? progress : Math.pow(progress, 2.35)) * steps;
+    // Glide towards the scroll position instead of jumping with each wheel step,
+    // and keep drawing frames only until the cube has caught up.
+    const target = Math.min(1, Math.max(0, scrollY / travel));
+    progress = progress === null || Math.abs(target - progress) < .0006 ? target : progress + (target - progress) * .16;
+    if (progress !== target) frame = requestAnimationFrame(paint);
+    // A gentle ease on wide screens, so the first turns start while the copy is still in view
+    const turns = (compact.matches ? progress : Math.pow(progress, 1.5)) * steps;
     const turn = Math.min(steps - 1, Math.floor(turns));
     const angle = Math.min(1, turns - turn) * Math.PI / 2;
     const x = turn + (1 - Math.cos(angle) + Math.sin(angle)) / 2;
