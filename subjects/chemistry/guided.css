@@ -3,6 +3,15 @@
    .seg, .opts, .fb, .pts, .q-src); this file only lays them out. */
 .gp-head { margin-bottom: 20px; }
 .gp-head p:not(.kicker) { font-size: 17px; }
+/* the local AI's state, under the intro: green once downloaded, a Download button if not */
+.page-head.gp-head p.gp-ai { display: block; width: fit-content; max-width: 100%; box-sizing: border-box; margin: 16px 0 0; padding: 7px 8px 7px 14px; border-radius: 999px; background: rgba(255, 255, 255, .8); box-shadow: 0 0 0 1px rgba(15, 40, 70, .08); font: 400 14px/1.4 var(--display); color: var(--ink); }
+.gp-ai.on, .gp-ai:not(:has(.btn)) { padding-right: 16px; }
+.gp-ai b { font-weight: 600; }
+.gp-ai i { display: inline-block; margin-right: 9px; vertical-align: 1px; width: 9px; height: 9px; border-radius: 50%; background: #94a3b8; }
+.gp-ai.on i { background: #16a34a; box-shadow: 0 0 0 4px rgba(22, 163, 74, .16); }
+.gp-ai.off i { background: #e11d48; }
+.gp-ai.busy i { background: #d97706; }
+.gp-ai .btn { margin: 2px 0 2px 8px; padding: 6px 14px; min-height: 0; font-size: 13px; }
 .gp-muted { color: var(--ink-3); }
 .gp-small { font-size: 13.5px; }
 .gp-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
@@ -102,7 +111,8 @@
 }
 @media (max-width: 620px) {
   .gp-head p:not(.kicker) { font-size: 16px; }
-  .gp.is-on .gp-head p:not(.kicker) { display: none; }   /* on a phone the question comes first */
+  .gp.is-on .gp-head p:not(.kicker):not(.gp-ai) { display: none; }   /* on a phone the question comes first */
+  .page-head.gp-head p.gp-ai { border-radius: 14px; }
   .gp-q { padding: 18px 16px 20px; }
   .gp-stem { font-size: 17.5px; }
   .gp-lock { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 20px 18px; } .gp-how { grid-column: 1; }

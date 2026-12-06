@@ -144,7 +144,18 @@
     const S = stage();
     return `<nav class="crumbs" aria-label="Breadcrumb"><a href="#chemistry">Chemistry</a><span>Guided practice</span></nav>
       <header class="page-head gp-head"><p class="kicker">${S ? esc(S.label) + ' · ' : ''}Exam practice that follows you</p><h1>Guided practice</h1>
-      <p>Questions from the level and topics you choose, one after another, for as long as you like. Every answer updates your scores, and the next question aims at your weakest lectures. Written answers are marked point by point by the local AI on your device.</p></header>`;
+      <p>Exam questions with no end, from the level and topics you choose. The next question always aims at your weakest lecture.</p>${badge()}</header>`;
+  }
+  // whether the local AI is downloaded, at the top of the page: questions open only once it is
+  function badge() {
+    const pct = ai.total ? Math.min(100, Math.round(ai.loaded / ai.total * 100)) : 0;
+    const [cls, html] = ai.phase === 'ready' ? ['on', '<b>Local AI downloaded.</b> Written answers are marked on this device.']
+      : ai.phase === 'checking' ? ['', 'Checking for the local AI…']
+        : ai.phase === 'downloading' ? ['busy', `<b>Downloading the local AI…</b> ${pct}%`]
+          : ai.phase === 'verifying' ? ['busy', '<b>Checking the download…</b>']
+            : ai.phase === 'none' || ai.phase === 'blocked' ? ['off', '<b>The local AI cannot run on this device.</b>']
+              : ['off', '<b>Local AI not downloaded.</b> Download it to start answering. <button type="button" class="btn" data-gp="dl">Download</button>'];
+    return `<p class="gp-ai ${cls}" role="status"><i aria-hidden="true"></i><span>${html}</span></p>`;
   }
   function draw() {
     if (!live()) return;
@@ -170,7 +181,8 @@
   }
   function paintLock() {
     if (!live() || ai.phase === 'ready') return;
-    const dl = $('[data-gp="dl"]', root), cancel = $('[data-gp="cancel"]', root), bar = $('.gp-bar', root), meter = $('.gp-meter', root);
+    const top = $('.gp-ai', root); if (top) top.outerHTML = badge();
+    const lock = $('.gp-lock', root) || root, dl = $('[data-gp="dl"]', lock), cancel = $('[data-gp="cancel"]', lock), bar = $('.gp-bar', lock), meter = $('.gp-meter', lock);
     if (!dl) return;
     const busy = ai.phase === 'downloading' || ai.phase === 'verifying';
     dl.hidden = busy; cancel.hidden = ai.phase !== 'downloading'; bar.hidden = !busy;
