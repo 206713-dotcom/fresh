@@ -1,4 +1,4 @@
-const setTextMedia = "https://raw.githubusercontent.com/206713-dotcom/fresh/741a8d0e3ff6d796750a4bb3a169b324398ff5ed/.literature-narration/recordings/";
+const setTextMedia = "https://raw.githubusercontent.com/206713-dotcom/fresh/537c135659e52f61c4263fa2a8ec05c633e9eade/.literature-narration/cleaned/";
 let stopSetTextPlayer = () => {};
 
 function setTextLabel(guide, entry) {
@@ -19,11 +19,10 @@ function setTextGuideView(id) {
     <div class="set-text-screen">
       <div class="set-text-frame">
         <canvas width="960" height="480" aria-hidden="true"></canvas>
-        <div class="set-text-overlay">
-          <span data-frame-number></span>
-          <h3 data-frame-title></h3>
-          <p data-frame-focus></p>
-        </div>
+      </div>
+      <div class="set-text-shot-label">
+        <span data-frame-number></span>
+        <span data-frame-focus></span>
       </div>
       <p class="set-text-captions" data-captions></p>
     </div>
@@ -78,7 +77,6 @@ function wireSetTextPlayer(id) {
   const canvas = find("canvas");
   const view = find(".set-text-frame");
   const number = find("[data-frame-number]");
-  const title = find("[data-frame-title]");
   const focus = find("[data-frame-focus]");
   const captions = find("[data-captions]");
   const playButton = find("[data-play]");
@@ -191,7 +189,6 @@ function wireSetTextPlayer(id) {
   function renderChapter() {
     const entry = guide.entries[chapter];
     number.textContent = setTextLabel(guide, entry);
-    title.textContent = entry[1];
     jump.value = String(chapter);
     back.disabled = chapter === 0;
     next.disabled = chapter === chapters.length - 1;
