@@ -224,7 +224,17 @@ function markedPoints(text) {
   return parts.map(part => part.replace(/^,\s*/, ''));
 }
 
-function matchingSchemeRoutes(question) {
+function matchingSchemeRoutes(question, includeWrittenRoutes = false) {
+  if (includeWrittenRoutes && question.marks === 4 && /^Explain two reasons why a recession could worsen a government.s budget balance\.?$/i.test(question.prompt) &&
+      /income[ -]tax receipts/i.test(question.scheme) && /unemployment benefits|benefit payments/i.test(question.scheme)) {
+    return {limit:2,count:2,checkMeaning:true,guidance:[question.note],routes:[
+      ['Higher unemployment', 'Lower income tax receipts'],
+      ['Lower earnings', 'Lower income tax receipts'],
+      ['Lower household spending', 'Lower indirect tax receipts'],
+      ['Lower company profits', 'Lower corporation tax receipts'],
+      ['More claims for unemployment benefits', 'Higher government spending']
+    ]};
+  }
   const [header, ...lines] = question.scheme.split('\n');
   const linked = /^Maximum [46] marks\..*Credit two distinct (?:explanations|analytical routes), up to [23] marks/i.test(header);
   const chooseOne = question.marks === 2 && /\bChoose one route\b/i.test(question.note ?? '');
@@ -877,6 +887,12 @@ const instantSynonyms = [
   [/\b(?:sales tax|taxes? on spending|indirect tax(?:es)?)\b/g, 'indirecttax'],
   [/\b(?:corporation|company profits?) tax(?:es)?\b/g, 'corporationtax'],
   [/\b(?:company profits?|firms?['’]? profits?|corporate profits?)\b/g, 'companyprofit'],
+  [/\b(?:more (?:people|workers|employees) lose (?:their )?jobs|more (?:people|workers) (?:lose work|are out of work|become unemployed))\b/g, 'unemployment up'],
+  [/\b(?:receives? less income tax|fewer workers pay(?:ing)? income tax|less income tax (?:is )?collected)\b/g, 'incometaxreceipt down'],
+  [/\bincome[ -]tax (?:receipts|revenue)\b/g, 'incometaxreceipt'],
+  [/\bmore (?:jobless |unemployed )?(?:workers|people) claim unemployment benefits\b/g, 'benefitclaim up'],
+  [/\bclaims? for unemployment benefits\b/g, 'benefitclaim'],
+  [/\bgovernment (?:expenditure|spending)\b/g, 'publicspending'],
   [/\b(?:lose (?:a job|jobs)|job losses|(?:people|workers) (?:are|become) out of work|higher unemployment|rising unemployment)\b/g, 'unemployment up'],
 
   [/\bcosts? of living\b|\bliving (?:costs?|expenses)\b/g, 'livingcost'],
@@ -955,8 +971,8 @@ function instantClauses(answer) {
       .flatMap((sentence, index) => {
         const reverse = sentence.split(instantReverseLink);
         const ordered = reverse.length === 2 && reverse.every(part => part.trim()) ? reverse.reverse() : [sentence];
-        return ordered.flatMap((part, reverseIndex) => part.replace(instantParticiple, ' → ')
-          .split(instantLink).map((raw, piece) => {
+        return ordered.flatMap((part, reverseIndex) => part.replace(/^as ([^,]+),\s*/i, '$1 → ')
+          .replace(instantParticiple, ' → ').split(instantLink).map((raw, piece) => {
             const evidence = raw.trim();
             return { evidence, tokens: instantTokens(evidence), group, index,
               linked: piece > 0 || reverseIndex > 0 || leadingConnective.test(normalizePoint(sentence)) };
@@ -1014,8 +1030,8 @@ function instantDefinitionBody(question, answer) {
   return answer;
 }
 
-export function markInstant(question, answer) {
-  const spec = instantScheme(question);
+export function markInstant(question, answer, linkedScheme) {
+  const spec = linkedScheme ?? instantScheme(question);
   if (!spec) return;
   const max = question.marks;
   const cap = writtenAnswerLimit(question, answer) ?? max;
@@ -1137,14 +1153,26 @@ async function markWithRubric(question, answer, report, checkingModel) {
     if (definition) verified = definition;
   }
 
-  const routes = matchingSchemeRoutes(question);
+  const routes = matchingSchemeRoutes(question, true);
   const exact = exactRouteGrade(question, answer, routes);
   if (exact?.score === question.marks) return exact;
 
   if (!verified) verified = exact;
-  if (routes?.checkMeaning && !exact && !unrelated) {
-    try { verified = await markLinkedMeaning(question, answer, routes, report); } catch {}
+  if (routes?.checkMeaning && !unrelated) {
+    const matched = markInstant(question, answer, routes);
+    if (matched?.score > (verified?.score ?? 0)) {
+      verified = {
+        score: matched.score, credits: matched.credits, band: matched.band, provisional: true,
+        feedback: matched.score === question.marks ? 'Your answer supports all the required marking points.' :
+          'Your answer supports the marking points shown below.',
+        nextStep: matched.nextStep
+      };
+    }
     if (verified?.score === question.marks) return verified;
+    if (!verified) {
+      try { verified = await markLinkedMeaning(question, answer, routes, report); } catch {}
+      if (verified?.score === question.marks) return verified;
+    }
   }
   // Text with nothing to do with the question earns nothing, whatever a model says it resembles
   // ("my football team won the cup" is not "greater competition").
@@ -1183,17 +1211,6 @@ async function markWithRubric(question, answer, report, checkingModel) {
   }
   const raw = response.choices[0]?.message?.content?.trim() ?? '';
   const grade = readGrade(raw, question.marks);
-  if (!grade || grade.score < question.marks) {
-    // A second, score-only reading with the rubric the model-answer check uses. It replaces a reply with no usable
-    // score, and it corrects the JSON reply's habit of under-marking answers written in the student's own words
-    // (browser tests, 48 questions: strong 4-mark answers 54% -> 88%; one-route partial answers stayed at the marks
-    // their content earns and off-topic or one-word answers stayed at 0).
-    try {
-      const second = await discussionAssessment(question, answer, scoreOnlyRubric(question), question.marks, true);
-      if (!grade) grade = { score: second, feedback: '', credits: [], recovered: true };
-      else if (second > grade.score) grade = { ...grade, score: second, raised: true };
-    } catch { /* fall through to the mark-scheme checks */ }
-  }
   if (!grade) {
     if (verified) return verified;
     throw new Error('Marking didn’t finish. Try submitting your answer again.');
@@ -1202,7 +1219,8 @@ async function markWithRubric(question, answer, report, checkingModel) {
   if (proposed.score && proposed.score > (verified?.score ?? 0)) {
     try {
       const accepted = await auditPointCredits(question, answer, proposed.credits, report);
-      const checked = finishGrade(question, answer, { ...grade, credits: accepted }, verified);
+      const supported = await corroboratePointCredits(question, accepted);
+      const checked = finishGrade(question, answer, { ...grade, credits: supported }, verified);
       return checked;
     } catch {
       return verified || finishGrade(question, answer, { ...grade, credits: [] });
@@ -1399,6 +1417,27 @@ async function auditPointCredits(question, answer, credits, report) {
   }, 160, example, modelJsonFormat('economics_credit_audit', {accepted:{type:'array',items:{type:'integer'}}})), 90000, 'Checking awarded marks');
   const accepted = parseModelJson(raw)?.accepted;
   return Array.isArray(accepted) ? credits.filter((_, index) => accepted.includes(index + 1)) : [];
+}
+
+async function corroboratePointCredits(question, credits) {
+  const remaining = [...new Set([...(matchingSchemeRoutes(question, true)?.routes.flat() ?? []),
+    ...schemePoints(question)])].filter(point => point.length <= 240);
+  const supported = [];
+  for (const {evidence} of credits) {
+    if (!remaining.length) break;
+    const tokens = instantTokens(evidence);
+    let index = remaining.findIndex(point =>
+      exactEvidence([point], normalizePoint(evidence), true).length ||
+      instantEvidence(meaningVariants(point), evidence, tokens));
+    if (index < 0) {
+      try {
+        const votes = await semanticEvidence(remaining, evidence, .87);
+        index = votes.findIndex(Boolean);
+      } catch { /* Keep only points the scheme can corroborate. */ }
+    }
+    if (index >= 0) supported.push({criterion:remaining.splice(index, 1)[0], evidence});
+  }
+  return supported;
 }
 
 /* Points from the scheme, for saying what the answer covers and what it still lacks. */

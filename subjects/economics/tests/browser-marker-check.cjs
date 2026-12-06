@@ -44,8 +44,8 @@ const {chromium} = require('playwright');
       return scores;
     });
     assert.equal(result.wrong.score, 0, JSON.stringify(result.wrong));
-    assert(result.partial.score >= 1 && result.partial.score < 4, JSON.stringify(result.partial));
-    assert(result.full.score >= result.partial.score, JSON.stringify(result.full));
+    assert.equal(result.partial.score, 2, JSON.stringify(result.partial));
+    assert.equal(result.full.score, 4, JSON.stringify(result.full));
     console.log('Real Chromium marker returned zero, partial and higher marks: ' + Object.values(result).map(r=>r.score).join('/'));
   } finally {
     await browser.close();
