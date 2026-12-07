@@ -2,9 +2,9 @@
 // and a sidebar with mastery, prerequisite links and key facts. Stub topics show the v1 summary.
 import {h, icon, clear, meter, STATUS, statusChip, ring, showRewards, toast, throttle, fmtDur, relDay, uiPrefs} from '../ui.js';
 import {rich, texBlock, texWrap} from '../tex.js';
-import {COURSES, courseUnit, unitName, tierLabel, graph, topicMeta, unitStrand, STRANDS} from '../catalog.js';
+import {COURSES, courseUnit, courseUnits, courseTopics, unitName, tierLabel, graph, topicMeta, unitStrand, STRANDS, UNIT_ORDER} from '../catalog.js';
 import {status as masteryStatus} from '../mastery.js';
-import {loadTopic, topicInfo, topicParts, isDevTopic} from '../topics.js';
+import {loadTopic, topicInfo, topicParts, isDevTopic, listedTopics} from '../topics.js';
 import {TABS, href} from '../router.js';
 import {mountPractice, mountQuickCheck} from '../components/practice.js';
 import {levelBadge} from '../components/question.js';
@@ -22,12 +22,22 @@ function later(build) {
 const TAB_LABEL = {watch: 'Watch', learn: 'Learn', practise: 'Practise', check: 'Quick check'};
 const TAB_SHORT = {check: 'Check'};
 const TAB_ICON = {watch: 'play', learn: 'book', practise: 'target', check: 'clipboard'};
+const TAB_SUB = {watch: 'Narrated video', learn: 'Key ideas and examples', practise: 'Questions at your level', check: 'Five quick questions'};
+const DOT = {new: '', gap: ' begun', developing: ' begun', secure: ' begun', mastered: ' qed'};
 const pct = p => `${Math.round((Number.isFinite(p) ? p : 0) * 100)}%`;
 
 function syllabusChips(meta) {
   const out = [];
   for (const c of meta.contests || []) out.push(h('span', {class: 'chip chip-sm chip-outline'}, c));
   return out;
+}
+
+/** Previous and next topic, at the foot of the page (Elements' lesson footer). */
+function prevNext(prev, next) {
+  if (!prev && !next) return null;
+  return h('nav', {class: 'pn', 'aria-label': 'Previous and next topic'}, h('div', {class: 'pn-in'},
+    prev ? h('a', {href: href('topic', {id: prev.id})}, h('small', null, 'Previous'), h('span', null, prev.title)) : h('span'),
+    next ? h('a', {class: 'pn-n', href: href('topic', {id: next.id})}, h('small', null, 'Next'), h('span', null, next.title)) : null));
 }
 
 function linkList(ids, state, empty) {
@@ -138,6 +148,13 @@ export async function render(view, ctx) {
   const crumbs = [{label: 'Topics', href: '#/topics'}, {label: unitName(course, unit), href: href('topics', {unit})}];
   ctx.setTitle(meta.title, crumbs);
   const tone = STRANDS[unitStrand(unit)]?.tone || 'indigo';
+  // where the topic sits, as in an Elements lesson: its unit's list, its number, the topics before and after it
+  const order = course ? courseTopics(course) : listedTopics();
+  const unitsOrder = course ? courseUnits(course) : UNIT_ORDER;
+  const inUnit = order.filter(t => (course ? courseUnit(course, t) : t.unit) === unit);
+  const uNum = unitsOrder.indexOf(unit) + 1, tNum = inUnit.findIndex(t => t.id === id) + 1;
+  const at = order.findIndex(t => t.id === id);
+  const prevT = at > 0 ? order[at - 1] : null, nextT = at >= 0 ? order[at + 1] : null;
   const g = graph();
   const requires = g.requires.get(id) || meta.requires || [];
   const dependents = g.dependents.get(id) || [];
@@ -161,10 +178,11 @@ export async function render(view, ctx) {
     h('div', {class: 'tp-head-main'},
       h('nav', {class: 'tp-crumbs', 'aria-label': 'Breadcrumb'}, h('ol', {class: 'crumbs'},
         h('li', null, h('a', {href: '#/topics'}, 'Topics')), h('li', null, h('a', {href: href('topics', {unit})}, unitName(course, unit))))),
+      h('p', {class: 'lp-num'}, uNum > 0 && tNum > 0 ? `Topic ${uNum}.${tNum} · ` : '', tierLabel(meta.tier)),
       h('h1', null, meta.title),
-      h('div', {class: 'tp-chips'}, h('span', {class: `chip chip-sm chip-tone tone-${tone}`}, tierLabel(meta.tier)), ...syllabusChips(meta),
-        len ? h('span', {class: 'chip chip-sm chip-outline tp-len'}, icon('film', 13), h('span', null, `${len} video`)) : null),
-      meta.summary ? h('p', {class: 'tp-summary', html: rich(meta.summary)}) : null),
+      meta.summary ? h('p', {class: 'tp-summary', html: rich(meta.summary)}) : null,
+      h('div', {class: 'tp-chips'}, ...syllabusChips(meta),
+        len ? h('span', {class: 'chip chip-sm chip-outline tp-len'}, icon('film', 13), h('span', null, `${len} video`)) : null)),
     meta.stub ? null : h('div', {class: 'tp-mastery'},
       h('div', {class: 'tp-m-top'}, h('span', {class: 'tp-m-label'}, 'Mastery'), headPct),
       headMeter, h('div', {class: 'tp-m-foot'}, headChip, headCta)));
@@ -205,7 +223,13 @@ export async function render(view, ctx) {
     if (act) headCta.append(h('button', {type: 'button', class: 'btn btn-primary btn-sm', on: {click: () => { select(act.tab, {push: true, focusPanel: true}); }}}, icon(act.icon, 16), act.label));
   };
   const facts = (topic?.learn?.keyFacts || meta.keyFacts || []).slice(0, 6);
+  const unitList = inUnit.length > 1 ? h('nav', {class: 'side-unit', 'aria-label': `Topics in ${unitName(course, unit)}`},
+    h('p', {class: 'side-k'}, unitName(course, unit), h('span', {class: 'side-c'}, `Topic ${tNum} of ${inUnit.length}`)),
+    h('ol', null, inUnit.map((t, i) => h('li', null, h('a', {href: href('topic', {id: t.id}), class: t.id === id ? 'on' : null, 'aria-current': t.id === id ? 'page' : null},
+      h('span', {class: `sd${DOT[topicStatus(s0, t.id)] ?? ''}`, 'aria-hidden': 'true'}), h('span', {class: 'side-n tnum'}, `${uNum}.${i + 1}`), h('span', null, t.title))))),
+    h('a', {class: 'side-all', href: href('topics', {unit})}, 'All topics in this unit ', icon('chevron', 14))) : null;
   const aside = h('aside', {class: 'tp-side', 'aria-label': 'About this topic'},
+    unitList,
     meta.stub ? null : masteryCard,
     h('section', {class: 'card card-pad'}, h('h2', {class: 'side-h'}, 'Builds on'), linkList(requires, s0, 'Nothing — a good place to start.')),
     h('section', {class: 'card card-pad'}, h('h2', {class: 'side-h'}, 'Leads to'), linkList(dependents, s0, 'This topic is a final step.')),
@@ -237,7 +261,7 @@ export async function render(view, ctx) {
   const tablist = h('div', {class: 'tabs', role: 'tablist', 'aria-label': 'Topic sections'});
   const panels = {};
   const tabBtns = tabs.map(t => {
-    const b = h('button', {type: 'button', role: 'tab', id: `tab-${t}`, class: 'tab', 'aria-label': TAB_LABEL[t], 'aria-selected': 'false', 'aria-controls': `panel-${t}`, tabindex: '-1', dataset: {tab: t}}, icon(TAB_ICON[t], 18), h('span', {class: TAB_SHORT[t] ? 'tab-long' : null}, TAB_LABEL[t]), TAB_SHORT[t] ? h('span', {class: 'tab-short', 'aria-hidden': 'true'}, TAB_SHORT[t]) : null);
+    const b = h('button', {type: 'button', role: 'tab', id: `tab-${t}`, class: 'tab', 'aria-label': TAB_LABEL[t], 'aria-selected': 'false', 'aria-controls': `panel-${t}`, tabindex: '-1', dataset: {tab: t}}, h('span', {class: 'tab-i', 'aria-hidden': 'true'}, String(tabs.indexOf(t) + 1)), h('span', {class: 'tab-b'}, h('span', {class: TAB_SHORT[t] ? 'tab-long' : null}, TAB_LABEL[t]), TAB_SHORT[t] ? h('span', {class: 'tab-short', 'aria-hidden': 'true'}, TAB_SHORT[t]) : null, h('small', {'aria-hidden': 'true'}, t === 'watch' && len ? `${len} video` : TAB_SUB[t])));
     panels[t] = h('div', {role: 'tabpanel', id: `panel-${t}`, class: 'tabpanel', 'aria-labelledby': `tab-${t}`, hidden: true, tabindex: '0'});
     b.addEventListener('click', () => select(t, {push: true}));
     b.addEventListener('keydown', e => {
@@ -255,8 +279,9 @@ export async function render(view, ctx) {
     return b;
   });
   tablist.append(...tabBtns);
-  const main = h('div', {class: 'tp-main'}, tablist, ...Object.values(panels));
-  view.append(h('div', {class: 'tp-layout'}, main, aside));
+  const main = h('div', {class: 'tp-main'}, ...Object.values(panels));
+  header.append(tablist);
+  view.append(h('div', {class: 'tp-layout'}, main, aside), prevNext(prevT, nextT));
 
   function nudges() {
     return h('div', {class: 'nudges'},
