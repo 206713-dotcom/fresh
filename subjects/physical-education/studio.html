@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Performance lab | Fresh PE</title>
+  <link rel="icon" href="../../fresh.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
+  <link rel="stylesheet" href="study.css?v=pe-upgrades">
+  <link rel="stylesheet" href="studio.css">
+  <script type="module" src="studio.mjs"></script>
+  <script type="module" src="studio-nav.mjs"></script>
+</head>
+<body class="pe">
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="fresh-subject-bar" aria-label="Fresh navigation">
+    <a class="fresh-subject-title" href="../physical-education.html">Fresh PE</a>
+    <a class="fresh-subject-action" href="../../#subjects">All subjects</a>
+  </nav>
+  <nav class="pe-nav" aria-label="Physical Education sections">
+    <div class="wrap">
+      <a href="../physical-education.html">Overview</a><a href="learn.html">Theory lessons</a><a href="quiz.html">Multiple-choice quiz</a>
+      <a href="written.html">Longer answers</a><a href="coursework.html">Coursework advice</a>
+      <a href="studio.html" aria-current="page">Performance lab</a><a href="mock.html">Paper 1 mock</a>
+    </div>
+  </nav>
+  <main class="wrap" id="main">
+    <header class="pe-heading"><p class="pe-kicker">Practical application</p><h1>Performance lab</h1>
+      <p>Analyse movement, investigate results and decide what a performer should do next.</p>
+    </header>
+    <nav class="pe-studio-tabs" aria-label="Performance lab tools">
+      <a href="#movement">Movement analysis</a><a href="#data">Data drills</a><a href="#coaching">Coaching case</a><a href="#diagnostic">Diagnostic</a><a href="#review">Exam review</a>
+    </nav>
+    <section class="pe-studio-body" id="movement" aria-labelledby="movement-title">
+      <article class="pe-panel pe-lab-split">
+        <div class="pe-lab-model">
+          <svg viewBox="0 0 430 245" role="img" aria-labelledby="pose-title">
+            <title id="pose-title">Schematic of the arm in the selected movement phase</title>
+            <path d="M0 200H430M0 150H430M0 100H430M0 50H430" stroke="#527569" fill="none" opacity=".5"/>
+            <circle cx="119" cy="64" r="23" fill="none" stroke="#d7e5d9" stroke-width="7"/>
+            <path d="M121 90L108 157L91 215M108 157L148 218" stroke="#d7e5d9" stroke-width="10" fill="none" stroke-linecap="round"/>
+            <path id="pose-arm" stroke="#dff78c" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle id="pose-joint" r="8" fill="#ffc8a7"/>
+            <circle id="pose-ball" r="13" fill="none" stroke="#ffc8a7" stroke-width="4"/>
+          </svg>
+          <label>Movement phase <input id="pose-phase" type="range" min="0" max="2" value="0" step="1"></label>
+          <button id="pose-play" type="button" class="pe-button">Play phases slowly</button>
+        </div>
+        <div>
+          <h2 id="movement-title" tabindex="-1">Analyse a chest pass</h2>
+          <p id="pose-caption" role="status"></p>
+          <div class="pe-actions"><label><input id="pose-labels" type="checkbox"> Show joint and muscle labels</label></div>
+          <p id="pose-feedback" hidden></p>
+          <details class="pe-worked"><summary>Where are the pivot, effort and load?</summary><p>In the arm model, the elbow is the pivot, the triceps supplies effort via its tendon and the resistance acts farther away at the hand. The class depends on the positions of the force lines relative to the pivot. Compare this push with the familiar biceps curl model.</p></details>
+          <a href="learn.html#lesson-2">Review levers and movement</a>
+        </div>
+      </article>
+      <article class="pe-panel">
+        <h2>Draw from memory</h2><p>Sketch an inverted-U arousal curve on paper. Label both axes and add a point where a performer is over-aroused.</p>
+        <details class="pe-worked"><summary>Check your sketch</summary>
+          <svg viewBox="0 0 350 150" class="pe-recovery-chart" role="img" aria-label="Inverted-U curve. Performance rises toward an optimum and falls as arousal increases beyond it.">
+            <path d="M38 12V122H333" fill="none" stroke="currentColor"/>
+            <path d="M48 114C115 108 125 32 177 28S235 82 313 112" fill="none" stroke="#345b40" stroke-width="4"/>
+            <circle cx="268" cy="93" r="5" fill="#a84a27"/>
+            <text x="168" y="143" fill="currentColor">Arousal</text><text transform="translate(15 108) rotate(-90)" fill="currentColor">Performance</text>
+          </svg><p>Put arousal on the horizontal axis and performance on the vertical axis. Performance rises toward an optimum and then falls. An over-aroused performer sits on the descending right-hand part of the curve.</p></details>
+        <p>Draw a third-class lever for a biceps curl and mark the pivot, effort and load.</p>
+        <details class="pe-worked"><summary>Check the lever</summary><p>From the elbow toward the hand, mark the fulcrum at the elbow, the effort from the biceps near the elbow and the load at the hand.</p></details>
+      </article>
+    </section>
+    <section class="pe-studio-body" id="data" aria-labelledby="data-title">
+      <article class="pe-panel">
+        <h2 id="data-title" tabindex="-1">Make sense of fitness data</h2>
+        <div class="pe-controls"><label>Choose a drill <select id="data-picker"></select></label></div>
+        <div id="data-task"></div>
+      </article>
+    </section>
+    <section class="pe-studio-body" id="coaching" aria-labelledby="coaching-title">
+      <article class="pe-panel">
+        <h2 id="coaching-title" tabindex="-1">Coach a badminton player</h2>
+        <p>Amira reaches the shuttle early in a match but arrives late during longer rallies. The coach wants to find out why and plan a fair reassessment.</p>
+        <ol>
+          <li><strong>Identify the problem.</strong> What evidence would separate a late movement decision from fatigue?
+            <details><summary>Compare approaches</summary><p>Observe the same movement early and late, then look at when she starts moving and whether she can still cover the distance. Poor decisions and reduced repeat-effort capacity can both produce late arrival.</p></details></li>
+          <li><strong>Choose a test.</strong> When would a repeated court movement test tell you more than a single agility run?
+            <details><summary>Compare approaches</summary><p>Repeated shuffles with fixed recovery are useful if the concern is maintaining speed over rallies. A single run can still establish whether she moves effectively when fresh.</p></details></li>
+          <li><strong>Choose training and reassess.</strong> Propose a first session and decide what you would compare after two weeks.
+            <details><summary>Compare two defensible plans</summary><p>Intervals can replicate repeated movement and rest if fatigue appears to be the limiting factor. Video feedback with a clear movement cue can be a better first step if the player starts late even when fresh. Use the same conditions at reassessment.</p></details></li>
+        </ol>
+        <h3>Compare written answers</h3>
+        <p><strong>Answer A.</strong> Do intervals because it will improve fitness.</p>
+        <p><strong>Answer B.</strong> Alternate short court shuffles and lunges with brief recoveries so the player practises repeated changes of direction under a work-to-rest pattern like a rally.</p>
+        <details class="pe-worked"><summary>Which answer would earn more credit?</summary><p>B specifies the work and recovery and links them to match demands. A identifies a method but leaves the sporting application unexplained.</p></details>
+      </article>
+    </section>
+    <section class="pe-studio-body" id="diagnostic" aria-labelledby="diagnostic-title">
+      <article class="pe-panel">
+        <h2 id="diagnostic-title" tabindex="-1">Find your weak spots</h2>
+        <p>Eight short questions across the four theory areas. Your answers create a revision plan.</p>
+        <form id="diagnostic-form"></form><div id="diagnostic-results" tabindex="-1" aria-live="polite"></div>
+      </article>
+    </section>
+    <section class="pe-studio-body" id="review" aria-labelledby="review-title">
+      <article class="pe-panel"><h2 id="review-title" tabindex="-1">Before your exam</h2><ul id="review-tasks"></ul></article>
+      <article class="pe-panel"><h2>Share a practice set</h2><p>Everyone who opens the link gets the same questions in the same order.</p>
+        <div class="pe-controls"><label>Lesson <select id="share-topic"></select></label>
+          <button id="share-build" type="button" class="pe-button">Create practice link</button>
+        </div><div id="share-result" class="pe-actions" aria-live="polite"></div>
+      </article>
+      <article class="pe-panel"><h2>Back up your study work</h2><p>Export lessons, quizzes, drafts, mock results and coursework from this browser.</p>
+        <div class="pe-actions"><button id="studio-export" class="pe-button" type="button">Export all PE work</button>
+          <button id="studio-restore" class="pe-button pe-secondary" type="button">Restore PE backup</button></div>
+        <input id="studio-backup" type="file" accept=".json,application/json" hidden><p id="backup-status" role="status"></p>
+      </article>
+    </section>
+    <noscript><p>Enable JavaScript for the interactive lab, diagnostic and backups. The coaching case and sketch checks also work without JavaScript.</p></noscript>
+  </main>
+  <footer class="wrap pe-footer"><a href="../../privacy.html">Privacy notice</a></footer>
+</body>
+</html>

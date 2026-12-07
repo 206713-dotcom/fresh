@@ -10,6 +10,13 @@ const restart = byId('mock-restart');
 let timer;
 let run;
 let summary;
+const feedbackTypes = {
+  concept: ['Concept or definition', 'learn.html#lesson-'],
+  application: ['Application to the sport', 'written.html?lesson='],
+  explanation: ['Incomplete explanation', 'written.html?lesson='],
+  calculation: ['Calculation or units', 'studio.html#data']
+};
+
 const storageKey = () => 'paper1:' + picker.value;
 const set = () => sets[picker.value];
 
@@ -32,6 +39,7 @@ function updateClock() {
 }
 function complete(message) {
   run.finished = true;
+  run.finishedAt = Date.now();
   persist();
   render();
   status.setAttribute('aria-live', 'polite');
@@ -58,6 +66,32 @@ function showScore() {
     list.append(row);
   }
   summary.append(list);
+  const review = element('ul');
+  for (const [index, question] of set().questions.entries()) {
+    const category = run.feedback?.[index];
+    if (!category && (run.marks[index]?.length || 0) === question.points.length) continue;
+    const reason = feedbackTypes[category];
+    const item = element('li', 'Question ' + (index + 1) + ' · ' + (reason?.[0] || (run.answers[index]?.trim() ? 'Check your marking points' : 'Unanswered')) + ' · ');
+    const href = reason?.[1] === 'studio.html#data' ? reason[1] :
+      reason?.[1] === 'written.html?lesson=' ? reason[1] + question.unit : 'learn.html#lesson-' + (question.unit + 1);
+    const next = element('a', 'Practise this topic');
+    next.href = href;
+    item.append(next);
+    review.append(item);
+  }
+  if (review.childElementCount) summary.append(element('h3', 'What to work on next'), review);
+  const comparison = element('ul');
+  for (const [id, exam] of Object.entries(sets)) {
+    if (id !== 'full' && id !== 'transfer') continue;
+    const attempt = read('paper1:' + id, null);
+    const archive = read('paper1-history', {})[id] || [];
+    if (!attempt?.finished && !archive.length) continue;
+    const score = attempt?.finished ? Object.values(attempt.marks).reduce((total, values) => total + values.length, 0) : null;
+    const row = element('li', exam.label + (score === null ? '' : ' · current: ' + score + ' / 100') +
+      (archive.length ? ' · earlier: ' + archive.map(entry => entry.score + ' / 100').join(', ') : ''));
+    comparison.append(row);
+  }
+  if (comparison.childElementCount) summary.append(element('h3', 'Compare your papers'), comparison);
 }
 function renderQuestions(print = false) {
   output.replaceChildren();
@@ -112,6 +146,20 @@ function renderQuestions(print = false) {
         list.append(item);
       });
       scheme.append(list);
+      if (!print) {
+        const label = element('label', 'What held this answer back? ');
+        const feedback = element('select');
+        feedback.add(new Option('Choose if useful', ''));
+        for (const [value, [name]] of Object.entries(feedbackTypes)) feedback.add(new Option(name, value));
+        feedback.value = run.feedback?.[index] || '';
+        feedback.addEventListener('change', () => {
+          (run.feedback ??= {})[index] = feedback.value;
+          persist();
+          showScore();
+        });
+        label.append(feedback);
+        scheme.append(label);
+      }
       card.append(scheme);
     }
     output.append(card);
@@ -159,7 +207,12 @@ finish.addEventListener('click', () => {
   complete('Attempt complete. Self-mark your answers below.');
 });
 restart.addEventListener('click', () => {
-  if (!window.confirm('Replace the saved attempt for this practice set?')) return;
+  if (!window.confirm('Save this score to your history and start a new attempt?')) return;
+  const archive = read('paper1-history', {});
+  const previous = archive[picker.value] ??= [];
+  previous.unshift({ date: run.finishedAt || Date.now(),
+    score: Object.values(run.marks).reduce((total, values) => total + values.length, 0) });
+  write('paper1-history', archive);
   write(storageKey(), null);
   render();
   byId('mock-timed').focus();

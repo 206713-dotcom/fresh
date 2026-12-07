@@ -26,6 +26,16 @@ import { read, write, downloadBackup } from './progress.mjs';
   const storageNote = document.querySelector('#plan-storage');
   const key = 'coursework-plan:v1';
   const saved = read(key, {});
+  const trials = read('coursework-trials', {});
+  const examplesByActivity = {
+    Badminton: 'Record ten clears under the same feed conditions, and check recovery position in a rally.',
+    'Association Football': 'Look at first touch, pass selection and support after passing in a small-sided game.',
+    'Competitive Swimming': 'Record times over the same distance and note the quality of the start, turn and finish.',
+    'Track and Field Athletics': 'Use the same distance, surface and timing method. Record a technique cue alongside the result.',
+    'Table Tennis': 'Record consistency of a controlled placement drill and observe when the player uses it in a point.',
+    Basketball: 'Compare passing and spacing in a game as well as accuracy in a controlled drill.',
+    Dance: 'Record the same phrase and compare transitions, timing and control.'
+  };
   const year = document.querySelector('#coursework-year');
   const syllabus = document.querySelector('#coursework-syllabus');
   const docs = Object.fromEntries([2025, 2026, 2027, 2028].map(value => [value,
@@ -102,7 +112,7 @@ import { read, write, downloadBackup } from './progress.mjs';
     function describe() {
       const category = categoryByActivity.get(choose.value);
       details.textContent = category ? choose.value + ' · ' + category +
-        '. ' + examples[category] + ' Confirm the activity-specific criteria and recording requirements with your teacher.' :
+        '. ' + (examplesByActivity[choose.value] || examples[category]) + ' Confirm the activity-specific criteria and recording requirements with your teacher.' :
         'Choose an activity to see its category and prepare the evidence.';
       reference.href = docs[year.value];
     }
@@ -111,6 +121,51 @@ import { read, write, downloadBackup } from './progress.mjs';
     describe();
     guidance.append(summary, details, reference);
     slot.append(guidance);
+    const repeated = document.createElement('details');
+    const repeatedLabel = document.createElement('summary');
+    repeatedLabel.textContent = 'Track repeat measurements';
+    const fields = document.createElement('div');
+    fields.className = 'pe-controls pe-benchmark-fields';
+    const date = field(fields, index, 'trial-date', 'Measurement date', 'date');
+    const result = field(fields, index, 'trial-result', 'Result and unit');
+    const conditions = field(fields, index, 'trial-conditions', 'Conditions and what changed');
+    // Trial entry controls are committed separately from the main plan.
+    for (const input of [date, result, conditions]) input.removeAttribute('name');
+    const add = document.createElement('button');
+    add.type = 'button';
+    add.className = 'pe-button pe-secondary';
+    add.textContent = 'Save measurement';
+    const list = document.createElement('ol');
+    const message = document.createElement('p');
+    message.setAttribute('role', 'status');
+    function activityTrials() {
+      return trials[index + ':' + choose.value] || [];
+    }
+    function showTrials() {
+      list.replaceChildren();
+      for (const record of activityTrials()) {
+        const item = document.createElement('li');
+        item.textContent = record.date + ' · ' + record.result + ' · ' + record.conditions;
+        list.append(item);
+      }
+    }
+    add.addEventListener('click', () => {
+      if (!choose.value || !date.value || !result.value.trim() || !conditions.value.trim()) {
+        message.textContent = 'Choose an activity and enter the date, result and conditions.';
+        return;
+      }
+      const records = activityTrials();
+      records.push({ date: date.value, result: result.value.trim(), conditions: conditions.value.trim() });
+      trials[index + ':' + choose.value] = records;
+      message.textContent = write('coursework-trials', trials) ? 'Measurement saved.' : 'Measurement is available for this visit.';
+      result.value = conditions.value = '';
+      showTrials();
+    });
+    choose.addEventListener('change', () => { result.value = conditions.value = ''; message.textContent = ''; showTrials(); });
+    fields.append(add);
+    repeated.append(repeatedLabel, fields, message, list);
+    slot.append(repeated);
+    showTrials();
     slots.append(slot);
     return choose;
   });
@@ -165,7 +220,39 @@ import { read, write, downloadBackup } from './progress.mjs';
     storageNote.textContent = write(key, values()) ? 'Your plan is saved in this browser.' : 'Your plan is available for this visit. Export it before leaving.';
     updateAdvice();
   });
-  document.querySelector('#plan-print').addEventListener('click', () => window.print());
+  document.querySelector('#plan-print').addEventListener('click', () => {
+    const snapshot = values();
+    const report = document.createElement('section');
+    report.className = 'pe-check-in';
+    const title = document.createElement('h1');
+    title.textContent = 'Fresh PE teacher check-in · ' + year.value;
+    const list = document.createElement('ol');
+    activities.forEach((select, index) => {
+      const item = document.createElement('li');
+      const heading = document.createElement('h2');
+      heading.textContent = select.value || 'Activity ' + (index + 1) + ' · To choose';
+      item.append(heading);
+      const lines = [
+        ['Baseline', snapshot['baseline-' + index]], ['Target', snapshot['goal-' + index]],
+        ['Assessment date', snapshot['assessment-' + index]], ['Venue and equipment', snapshot['venue-' + index]],
+        ['Teacher decision', snapshot['approved-activity-' + index] ? 'Approved' : 'Awaiting approval'],
+        ['Evidence', snapshot['evidence-location-' + index]], ['Next step', snapshot['feedback-' + index]],
+        ['Latest measurement', (trials[index + ':' + select.value] || []).at(-1)?.result]
+      ];
+      for (const [label, value] of lines) {
+        if (!value) continue;
+        const p = document.createElement('p');
+        p.textContent = label + ' · ' + value;
+        item.append(p);
+      }
+      list.append(item);
+    });
+    report.append(title, list);
+    document.querySelector('main').append(report);
+    document.body.classList.add('pe-print-check-in');
+    try { window.print(); }
+    finally { document.body.classList.remove('pe-print-check-in'); report.remove(); }
+  });
   document.querySelector('#plan-export').addEventListener('click', () => downloadBackup('fresh-pe-coursework.json', { version: 1, plan: values() }));
   const file = document.querySelector('#plan-file');
   document.querySelector('#plan-import').addEventListener('click', () => file.click());
