@@ -12,6 +12,8 @@
   <link rel="stylesheet" href="physical-education/study.css?v=pe-upgrades">
   <script defer src="../gis-points.js?v=9"></script>
   <script type="module" src="physical-education/overview.mjs"></script>
+  <link rel="stylesheet" href="physical-education/studio.css">
+  <script type="module" src="physical-education/studio-nav.mjs"></script>
 </head>
 <body class="pe">
   <a class="skip" href="#main">Skip to content</a>
@@ -27,51 +29,55 @@
 <a href="physical-education/quiz.html">Multiple-choice quiz</a>
 <a href="physical-education/written.html">Longer answers</a>
 <a href="physical-education/coursework.html">Coursework advice</a>
+      <a href="physical-education/studio.html">Performance lab</a>
       <a href="physical-education/mock.html">Paper 1 mock</a>
     </div>
   </nav>
   <main id="main" class="wrap">
-    <header class="pe-hero">
+    <header class="pe-hero pe-cover">
       <div class="pe-hero-copy">
         <p class="pe-kicker">Cambridge IGCSE · 0413</p>
-        <h1>Physical<br>Education</h1>
-        <p>Learn how the body moves, apply theory to sport and build confidence for your exam and practical assessment.</p>
-        <a class="pe-button" href="physical-education/learn.html#lesson-1">Start lesson 1</a>
+        <h1>Physical<br><em>Education.</em></h1>
+        <p>Understand what drives performance. Apply the theory to real sporting decisions and prepare for both assessments.</p>
+        <div class="pe-actions">
+          <a class="pe-button" href="physical-education/learn.html#lesson-1">Explore the course <span aria-hidden="true">→</span></a>
+          <a class="pe-cover-link" href="physical-education/studio.html">Open performance lab <span aria-hidden="true">→</span></a>
+        </div>
       </div>
       <div class="pe-hero-image" aria-hidden="true"></div>
     </header>
+    <div class="pe-section-title"><h2>Choose how to study</h2><a href="physical-education/studio.html#diagnostic">Find your weak spots →</a></div>
+    <section id="revision" class="pe-routes" aria-label="Choose how to study">
+      <a class="pe-route pe-route-learn" href="physical-education/learn.html">
+        <span class="pe-route-type">Course</span><h2>Theory lessons</h2>
+        <p>12 lessons with sporting examples, diagrams and quick recall.</p><span>Browse lessons →</span>
+      </a>
+      <a class="pe-route pe-route-quiz" href="physical-education/quiz.html" id="practice">
+        <span class="pe-route-type">Recall</span><h2>Knowledge checks</h2>
+        <p>Build a quiz by topic and revisit the questions you missed.</p><span>Start a quiz →</span>
+      </a>
+      <a class="pe-route pe-route-written" href="physical-education/written.html">
+        <span class="pe-route-type">Application</span><h2>Written answers</h2>
+        <p>Apply your knowledge, compare model answers and self-mark a draft.</p><span>Practise writing →</span>
+      </a>
+      <a class="pe-route pe-route-coursework" href="physical-education/coursework.html" id="assessment">
+        <span class="pe-route-type">Practical</span><h2>Coursework</h2>
+        <p>Plan four activities, track progress and prepare for assessment.</p><span>Open your plan →</span>
+      </a>
+    </section>
+    <section class="pe-feature-grid" aria-label="Exam and performance practice">
+      <a href="physical-education/studio.html" class="pe-feature pe-feature-lab"><span class="pe-kicker">Interactive practice</span><h2>Performance lab</h2><p>Step through movement, interpret fitness data and practise coaching decisions.</p><span>Explore the lab →</span></a>
+      <a href="physical-education/mock.html" class="pe-feature pe-feature-exam"><span class="pe-kicker">Paper 1</span><h2>Mock exams</h2><p>Two full papers. Compare your marks and turn weak areas into a revision plan.</p><span>Choose a mock →</span></a>
+    </section>
     <section id="pe-progress-summary" class="pe-panel" aria-labelledby="pe-progress-heading" hidden>
       <h2 id="pe-progress-heading">Your PE study</h2>
       <p id="pe-progress-copy"></p>
       <div class="pe-actions">
         <a id="pe-resume" class="pe-button" href="physical-education/learn.html#lesson-1">Continue studying</a>
-        <a href="physical-education/quiz.html?review=1">Review mistakes</a>
+        <a href="physical-education/studio.html#review">Open exam review</a>
         <a href="physical-education/coursework.html">Open coursework plan</a>
       </div>
     </section>
-    <section id="revision" class="pe-routes" aria-label="Choose how to study">
-      <a class="pe-route pe-route-learn" href="physical-education/learn.html">
-        <h2>Theory lessons</h2>
-        <p>Work through 12 detailed lessons with sport examples and recall checks.</p>
-        <span>Learn the theory</span>
-      </a>
-      <a class="pe-route pe-route-quiz" href="physical-education/quiz.html" id="practice">
-        <h2>Multiple-choice quiz</h2>
-        <p>Build a quiz from 3,000 generated questions with worked explanations.</p>
-        <span>Start the quiz</span>
-      </a>
-      <a class="pe-route pe-route-written" href="physical-education/written.html">
-        <h2>Longer answers</h2>
-        <p>Try 1,000 generated questions with model answers and marking points.</p>
-        <span>Practise writing</span>
-      </a>
-      <a class="pe-route pe-route-coursework" href="physical-education/coursework.html" id="assessment">
-        <h2>Coursework advice</h2>
-        <p>Check your activity choices, save practice targets and prepare evidence.</p>
-        <span>Plan coursework</span>
-      </a>
-    </section>
-    <p><a href="physical-education/mock.html">Try a full Paper 1 mock or short timed practice</a></p>
     <section class="pe-exam-strip" aria-label="Assessment at a glance">
       <div><p class="pe-kicker">Paper 1 · 50%</p><p><strong>Theory</strong> · 1 hour 45 minutes · 100 marks</p></div>
       <div><p class="pe-kicker">Component 2 · 50%</p><p><strong>Coursework</strong> · 4 practical activities</p></div>

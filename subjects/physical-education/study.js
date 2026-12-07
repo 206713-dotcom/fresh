@@ -126,6 +126,10 @@ quiz.addEventListener('submit', (event) => {
     const lesson = document.createElement('a');
     lesson.href = 'learn.html#lesson-' + (unit + 1);
     lesson.textContent = 'Review ' + units[unit].title;
+    if (!correct) {
+      const chosen = options[Number(answers.get('question-' + index))];
+      feedback[index].append(' You chose: ' + chosen + '. ');
+    }
     feedback[index].append(' ', lesson);
     feedback[index].dataset.correct = String(correct);
     feedback[index].hidden = false;
@@ -169,5 +173,12 @@ const lesson = params.get('lesson');
 if (lesson !== null && units[Number(lesson)]) topic.value = lesson;
 setup.hidden = retry.hidden = false;
 updateRetry();
-if (params.has('review')) retry.click();
+if (params.has('questions')) {
+  const ids = params.get('questions').split(',').slice(0, 30);
+  const bank = new Map(buildMcqs().map(question => [question.id, question]));
+  questions = [...new Set(ids)].map(id => bank.get(id)).filter(Boolean);
+  display();
+  setStatus.textContent = questions.length ? 'Shared set · ' + questions.length + ' questions' :
+    'This shared set is unavailable. Choose a lesson to start a new quiz.';
+} else if (params.has('review')) retry.click();
 else startSet();
