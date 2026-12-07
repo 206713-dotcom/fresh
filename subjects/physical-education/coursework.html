@@ -11,7 +11,9 @@
   <link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
   <link rel="stylesheet" href="study.css?v=pe-upgrades">
   <script defer src="../../gis-points.js?v=9"></script>
-  <script type="module" src="coursework.js?v=pe-upgrades"></script>
+  <script type="module" src="coursework.js?v=studio"></script>
+  <link rel="stylesheet" href="studio.css">
+  <script type="module" src="studio-nav.mjs"></script>
 </head>
 <body class="pe">
   <a class="skip" href="#main">Skip to content</a>
@@ -27,6 +29,7 @@
 <a href="quiz.html">Multiple-choice quiz</a>
 <a href="written.html">Longer answers</a>
 <a href="coursework.html" aria-current="page">Coursework advice</a>
+      <a href="studio.html">Performance lab</a>
       <a href="mock.html">Paper 1 mock</a>
     </div>
   </nav>
@@ -60,7 +63,7 @@
         </fieldset>
         <p id="evidence-status" class="pe-bank-status" role="status"></p>
         <div class="pe-actions">
-          <button type="button" class="pe-button pe-secondary" id="plan-print">Print plan</button>
+          <button type="button" class="pe-button pe-secondary" id="plan-print">Print teacher check-in</button>
           <button type="button" class="pe-button pe-secondary" id="plan-export">Export plan</button>
           <button type="button" class="pe-button pe-secondary" id="plan-import">Restore plan</button>
           <input id="plan-file" type="file" accept=".json,application/json" hidden>

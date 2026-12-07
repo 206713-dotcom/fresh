@@ -40,3 +40,21 @@ test('all lesson pools retain both multiple-choice and written practice coverage
     assert.ok(buildWritten(String(index)).length > 0);
   }
 });
+
+test('Mock B has 100 marks, covers all lessons and uses different scenarios from Mock A', () => {
+  const { minutes, questions } = sets.transfer;
+  assert.equal(minutes, 105);
+  assert.equal(questions.reduce((total, question) => total + question.points.length, 0), 100);
+  assert.equal(new Set(questions.map(question => question.unit)).size, 12);
+  const prompts = new Set(paper.map(question => question.prompt));
+  assert.ok(questions.every(question => !prompts.has(question.prompt) && question.points.every(point => point.trim())));
+});
+
+test('the diagnostic covers four subject areas and data drills have valid answers', async () => {
+  const { diagnostic, drills } = await import('../subjects/physical-education/studio-data.mjs');
+  assert.equal(diagnostic.length, 8);
+  assert.equal(new Set(diagnostic.map(([unit]) => Math.floor(unit / 3))).size, 4);
+  assert.ok(diagnostic.every(([, , , options, correct, explanation]) =>
+    new Set(options).size === options.length && options[correct] && explanation));
+  assert.deepEqual(drills.map(drill => drill.answer), [39, 1.4, 60]);
+});
