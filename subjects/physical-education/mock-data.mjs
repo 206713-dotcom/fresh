@@ -1,3 +1,5 @@
+import { paperB } from './mock-paper-b.mjs';
+
 // Original questions. Each entry in points is worth one mark.
 export const paper = [
   { unit: 0, skill: 'Knowledge and application', prompt: 'A player extends their knee when kicking a football. Name the type of joint at the knee and the agonist and antagonist during extension. State what each muscle does. Name two other structures at a synovial joint and explain how one helps movement.',
@@ -31,7 +33,8 @@ export const paper = [
 ];
 
 export const sets = {
-  full: { label: 'Full Paper 1', minutes: 105, questions: paper },
+  full: { label: 'Full Paper 1 · Mock A', minutes: 105, questions: paper },
+  transfer: { label: 'Full Paper 1 · Mock B', minutes: 105, questions: paperB },
   quick: { label: '15-minute practice', minutes: 15, questions: [paper[2], paper[9]] },
   mixed: { label: '30-minute practice', minutes: 30, questions: [paper[1], paper[4], paper[7], paper[12]] }
 };
