@@ -4,7 +4,7 @@
    site/labs.js (window.DTLabs = { list, render(name, host, arg) }). Saved data: localStorage keys starting "dt." (core.js). */
 import { $, $$, esc, plural, ARROW, TICK, ico, still, store, KEYS, D, UNITS, UNIT, EDITIONS, LABS, ed, chosen, setEd, inEd, edTag, PAPERS, paperOf, lessonsNow, unitLessons, sheetNo, subtopicsNow, sylPoint, subOf, idCmp, load, importLegacy, readMap, mcqMap, writtenMap, lessonScore, mcqNow, writtenNow, cardsNow, filmsNow, glossNow, points } from './core.js?v=5';
 import { cleanups, clean, rich, closeTerm, mcqHtml, writtenHtml, figHtml, mountStills, mountFilm, crumbs, head, unitChip, countWords, FIG, loadFigs, figsReady, techFigHtml, closeZoom } from './ui.js?v=5';
-import { vPractise } from './practise.js?v=7';
+import { vPractise, dailyState } from './practise.js?v=8';
 import { vRevise, searchIndex, resetSearch } from './revise.js?v=7';
 import { vExams, examStrip } from './exams.js?v=3';
 import { rank } from './search.js?v=6';
@@ -37,7 +37,10 @@ function vStart() {
   const L = lessonsNow(), R = readMap(), done = L.filter(l => R[l.id]).length, M = mcqMap(), qs = mcqNow(), ans = qs.filter(q => M[q.id]).length, e = ed(), c = chosen();
   const last = store.get(KEYS.ui, {}).last, lastL = last && D.byId[last] && inEd(D.byId[last]) ? D.byId[last] : null, next = lastL || L.find(l => !R[l.id]) || L[0];
   const PARTS = window.DTHero ? window.DTHero.PARTS : [];
+  const dly = dailyState(), mis = qs.filter(q => M[q.id] && !M[q.id].lastOk).length;
   const quick = `      ${examStrip()}
+      <a class="home-daily${dly.done ? ' is-done' : ''}" href="#practise/mcq/daily"><span class="hd-n">10</span><span class="hd-t"><b>${dly.done ? 'Today’s 10 done ✓' : 'Today’s 10'}</b><span>${dly.done ? 'Come back tomorrow to keep your streak, or do another set.' : 'Ten questions picked for you: your mistakes and weakest lessons first.'}</span></span><span class="hd-s"><b>${dly.streak}</b>day streak</span></a>
+      ${mis ? `<a class="home-mis" href="#practise/mcq/mistakes">${plural(mis, 'mistake')} to redo ${ARROW}</a>` : ''}
       <nav class="home-quick" aria-label="Quick links">
        <a class="is-main" href="#${next ? esc(next.id) : 'learn'}"><b>${lastL ? 'Continue' : 'Start learning'} ${ARROW}</b><span>${next ? esc(sheetNo(next) + ' · ' + next.title) : 'The syllabus map'}</span></a>
        <a href="#practise"><b>Practise</b><span>Quick questions and written answers, marked</span></a>
@@ -345,7 +348,7 @@ function jumpList() {
   const G = [
     ...(recent.length ? [['Recent sheets', recent.map(l => ['#' + l.id, sheetNo(l) + ' ' + l.title])]] : []),
     ['Go to', [['#start', 'Home'], ['#exams', 'Exams & mocks'], ['#learn', 'Syllabus map'], ...(next ? [['#' + next.id, 'Next sheet: ' + sheetNo(next) + ' ' + next.title]] : [])]],
-    ['Practise', [['#practise/mcq', 'Quick questions'], ['#practise/written', 'Written answers'], ['#practise/weak', 'Weak spots'], ['#practise/mcq/mistakes', 'Redo my mistakes'], ['#practise/paper', 'Mini papers'], ['#practise/mock', 'Mock papers']]],
+    ['Practise', [['#practise/mcq/daily', 'Today’s 10'], ['#practise/mcq', 'Quick questions'], ['#practise/written', 'Written answers'], ['#practise/weak', 'Weak spots'], ['#practise/mcq/mistakes', 'Redo my mistakes'], ['#practise/paper', 'Mini papers'], ['#practise/mock', 'Mock papers']]],
     ['Revise', [['#revise/cards', 'Flashcards'], ['#revise/notes', 'Quick notes'], ['#revise/glossary', 'Glossary'], ['#revise/hooks', 'Memory hooks'], ['#films', 'Films']]],
     ['You', [['#me', 'My record'], ['#me/shop', 'Shop'], ['#me/leaderboard', 'Leaderboard'], ['#lab', 'Workshop']]]
   ];
