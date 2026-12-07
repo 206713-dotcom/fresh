@@ -1560,3 +1560,9 @@ html:has(body.fresh-home) { scroll-padding-top: 64px; background: #0e211b; }
 @media (prefers-reduced-motion: reduce) {
   .fresh-home .xc-home-card::before, .fresh-home .xc-home-knight { animation: none; }
 }
+
+/* Planner link: narrow phones fit all header links on one line */
+@media (max-width: 420px) {
+  .fresh-home .topbar > a:not(.brand) { padding-inline: .28rem; font-size: .78rem; }
+  .fresh-home .topbar .brand { font-size: 1.15rem; }
+}

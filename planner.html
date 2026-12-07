@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Plan your revision day by day, count down to your mock exams and track how long you study. Saved in your browser, no account needed.">
+  <meta name="theme-color" content="#132c27">
+  <title>Planner | Fresh</title>
+  <link rel="icon" href="fresh.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="points.css?v=4">
+  <link rel="stylesheet" href="planner.css?v=1">
+  <script defer src="planner.js?v=1"></script>
+</head>
+<body class="planner">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap topbar">
+      <a class="brand" href="./" aria-label="Fresh homepage"><img src="fresh.svg" width="36" height="36" alt=""><span>Fresh</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="./#subjects">Subjects</a>
+        <a class="nav-beyond" href="beyond/">Beyond</a>
+        <a class="nav-science" href="subjects/science.html">Science hub</a>
+        <a class="nav-planner" href="planner.html" aria-current="page">Planner</a>
+        <a class="nav-points" href="points.html">GIS Points</a>
+        <a href="contacts.html">About<span class="nav-long">&nbsp;us &amp; contacts</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap pl-main">
+    <div class="pl-head">
+      <div>
+        <p class="pl-eyebrow">Fresh Planner</p>
+        <h1>Plan it. Count down. <em>Track it.</em></h1>
+        <p class="pl-lead">Everything here is saved in this browser only. No account, no names.</p>
+      </div>
+      <a class="pl-home" href="./"><span aria-hidden="true">←</span> Fresh homepage</a>
+    </div>
+
+    <div class="pl-tabs" role="tablist" aria-label="Planner">
+      <button type="button" role="tab" id="tab-plan" data-tab="plan" aria-controls="pl-plan" aria-selected="true">To-do list</button>
+      <button type="button" role="tab" id="tab-exams" data-tab="exams" aria-controls="pl-exams" aria-selected="false" tabindex="-1">Mock exams</button>
+      <button type="button" role="tab" id="tab-tracker" data-tab="tracker" aria-controls="pl-tracker" aria-selected="false" tabindex="-1">Study tracker</button>
+    </div>
+
+    <!-- To-do list -->
+    <section id="pl-plan" class="pl-panel" role="tabpanel" aria-labelledby="tab-plan">
+      <div class="pl-weekbar">
+        <button type="button" class="pl-chip" data-week="-1" aria-label="Previous week">←</button>
+        <b id="plWeekLabel"></b>
+        <button type="button" class="pl-chip" data-week="1" aria-label="Next week">→</button>
+        <button type="button" class="pl-chip" data-week="0">Today</button>
+        <label class="pl-pick"><span class="visually-hidden">Go to a date</span><input type="date" id="plPick"></label>
+      </div>
+      <div class="pl-days" id="plDays"></div>
+
+      <div class="pl-card">
+        <h2 id="plDayTitle"></h2>
+        <form id="plAdd" class="pl-add">
+          <label class="visually-hidden" for="plText">New task</label>
+          <input id="plText" type="text" maxlength="200" placeholder="Add a task, e.g. Biology past paper 2023 Q1–Q4" autocomplete="off">
+          <label class="visually-hidden" for="plSubj">Subject</label>
+          <select id="plSubj"></select>
+          <button type="submit" class="pl-btn">Add</button>
+        </form>
+        <p class="pl-late" id="plLate" hidden><span id="plLateN"></span> from earlier days. <button type="button" class="pl-chip" id="plMoveLate">Move them to today</button></p>
+        <ul class="pl-tasks" id="plTasks"></ul>
+      </div>
+    </section>
+
+    <!-- Mock exams -->
+    <section id="pl-exams" class="pl-panel" role="tabpanel" aria-labelledby="tab-exams" hidden>
+      <div class="pl-card">
+        <div class="pl-row">
+          <h2>Upcoming mock exams</h2>
+          <label class="pl-yr" hidden>Year group <select id="plYear"></select></label>
+        </div>
+        <div id="plNext"></div>
+        <ul class="pl-exams" id="plExams"></ul>
+        <p class="pl-note">“Plan revision” adds a revision task to each of the three days before that exam.</p>
+      </div>
+    </section>
+
+    <!-- Study tracker -->
+    <section id="pl-tracker" class="pl-panel" role="tabpanel" aria-labelledby="tab-tracker" hidden>
+      <div class="pl-grid">
+        <div class="pl-card pl-timer">
+          <h2>Timer</h2>
+          <label for="plTSubj">Subject</label>
+          <select id="plTSubj"></select>
+          <p class="pl-clock" id="plClock" aria-live="off">00:00:00</p>
+          <div class="pl-row">
+            <button type="button" class="pl-btn" id="plStart">Start</button>
+            <button type="button" class="pl-btn pl-btn-2" id="plStop" disabled>Stop and save</button>
+          </div>
+          <p class="pl-note">The timer keeps going if you close the page.</p>
+        </div>
+        <div class="pl-card">
+          <h2>Add time yourself</h2>
+          <form id="plLog" class="pl-log">
+            <label>Subject <select id="plLSubj"></select></label>
+            <label>Date <input type="date" id="plLDate"></label>
+            <div class="pl-hm">
+              <label>Hours <input type="number" id="plH" min="0" max="24" step="1" inputmode="numeric" placeholder="0"></label>
+              <label>Minutes <input type="number" id="plM" min="0" max="59" step="5" inputmode="numeric" placeholder="45"></label>
+            </div>
+            <button type="submit" class="pl-btn">Add time</button>
+          </form>
+        </div>
+      </div>
+
+      <ul class="pl-stats">
+        <li><span>Today</span><b id="plToday">0m</b></li>
+        <li><span>This week</span><b id="plWeek">0m</b></li>
+        <li><span>Last week</span><b id="plLastWeek">0m</b></li>
+        <li><span>Streak</span><b id="plStreak">0 days</b></li>
+      </ul>
+
+      <div class="pl-grid">
+        <div class="pl-card">
+          <h2>This week</h2>
+          <ul class="pl-bars" id="plBars" role="img"></ul>
+        </div>
+        <div class="pl-card">
+          <h2>By subject, this week</h2>
+          <ul class="pl-subs" id="plSubs"></ul>
+        </div>
+      </div>
+      <div class="pl-card">
+        <h2>Recent</h2>
+        <ul class="pl-recent" id="plRecent"></ul>
+      </div>
+    </section>
+
+    <details class="pl-card pl-backup">
+      <summary>Backup and other devices</summary>
+      <p>Your planner lives in this browser only. To use it on another device, save a backup file here and load it there.</p>
+      <div class="pl-row">
+        <button type="button" class="pl-btn" id="plExport">Save a backup file</button>
+        <label class="pl-btn pl-btn-2 pl-file">Load a backup file<input type="file" id="plImport" accept=".json,application/json"></label>
+        <button type="button" class="pl-chip pl-danger" id="plClear">Clear everything</button>
+      </div>
+    </details>
+  </main>
+
+  <p class="pl-toast" id="plToast" role="status" hidden></p>
+
+  <footer class="site-footer">
+    <div class="wrap footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="./" aria-label="Fresh homepage"><img src="fresh.svg" width="36" height="36" alt=""><span>Fresh</span></a>
+        <p>Revision notes, practice and GIS Points across every subject. No account needed.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="./">Homepage</a>
+        <a href="./#subjects">All subjects</a>
+        <a href="planner.html" aria-current="page">Planner</a>
+        <a href="contacts.html">About us &amp; contacts</a>
+        <a href="privacy.html#progress">Privacy notice</a>
+      </nav>
+    </div>
+    <div class="wrap footer-base">
+      <span>Fresh · Independent IGCSE revision</span>
+      <a href="#main">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>
