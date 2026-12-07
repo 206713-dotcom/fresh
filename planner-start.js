@@ -1,8 +1,10 @@
 /* Fresh Planner · start (planner.html): the first-visit setup, the summary band and the Overview tab.
    Setup asks five things (the IGCSE subjects a student takes, mocks or own study, a tier list of how confident they
    are in each subject, any topics they find hard and how much time they have), then hands the answers to the Revision schedule (revision.js), which builds the sessions.
-   The band and the Overview only read what the Planner (fresh:planner) and the Revision schedule (fresh:revision)
-   have saved. The answers are saved in this browser only (localStorage key fresh:plan-start). No names, no server. */
+   The band and the Overview show what the Planner (fresh:planner) and the Revision schedule (fresh:revision) have
+   saved. On the Overview's day a student ticks sessions, and adds and ticks to-do tasks (kept by planner.js).
+   FreshStart.rate() takes a Strength test result (strength.js) into the schedule and rebuilds it.
+   The answers are saved in this browser only (localStorage key fresh:plan-start). No names, no server. */
 (function () {
   'use strict';
 
@@ -79,7 +81,8 @@
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
   const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const FP = () => window.FreshPlanner || { showTab() {}, goDay() {} };
+  const FP = () => window.FreshPlanner || { showTab() {} };
+  const TK = () => (window.FreshPlanner && window.FreshPlanner.tasks) || null;   // the to-do list, kept by planner.js
   let A = cleanStart(read(KEY), SUBJ);
   const saveA = () => { try { localStorage.setItem(KEY, JSON.stringify(A)); } catch { /* storage is blocked: the plan still works for this visit */ } };
   // the Revision schedule's state, read only
@@ -89,6 +92,7 @@
       plan: Array.isArray(o.plan) ? o.plan.filter((x) => x && isDay(x.d) && BY[x.s]) : [] };
   }
   const getTasks = () => { const o = read(PKEY) || {}; return Array.isArray(o.tasks) ? o.tasks.filter((x) => x && isDay(x.date) && typeof x.text === 'string') : []; };
+  const tested = () => { const o = read('fresh:strength'); return o && typeof o === 'object' ? o : {}; };   // Strength test results (strength.js)
   function topicName(R, id) {
     const [sid, i] = String(id).split(':'), s = BY[sid]; if (!s) return 'Topic';
     if (/^\d+$/.test(i)) return (s.topics[+i] || 'Topic').split(' | ')[0];
@@ -137,7 +141,7 @@
   }
 
   /* ---------- the Overview tab: month calendar, the chosen day, subjects ---------- */
-  let ym = today().slice(0, 7), sel = today();
+  let ym = today().slice(0, 7), sel = today(), drawn = '', drawnSel = '';
   function home() {
     const el = $('#psHome'); if (!el) return;
     const R = getR(), tasks = getTasks(), t = today(), exams = examDays(R), cells = monthCells(ym), has = R.plan.length > 0;
@@ -151,21 +155,23 @@
     const subs = Object.keys(R.subs).filter((id) => BY[id]).sort((a, b) => SUBJ.indexOf(BY[a]) - SUBJ.indexOf(BY[b]));
     const key = subs.map((id) => `<span><i style="--hue:${BY[id].hue}"></i>${esc(BY[id].name)}</span>`).join('') + (tasks.length ? '<span><i class="is-task"></i>To-do task</span>' : '') + (Object.keys(exams).length ? `<span><i class="is-mockkey"></i>${isOwn() ? 'Plan ends' : 'Mocks'}</span>` : '');
 
-    // the chosen day
-    const xs = byDay[sel] || [], ts = tByDay[sel] || [], times = timesOf(R, sel);
-    const dayHtml = `<h2>${sel === t ? 'Today · ' : ''}${nice(sel, { weekday: 'long', day: 'numeric', month: 'long' })}</h2>
+    // the chosen day: its sessions and tasks, ticked off right here
+    const xs = byDay[sel] || [], ts = tByDay[sel] || [], times = timesOf(R, sel), dayName = nice(sel, { weekday: 'long', day: 'numeric', month: 'long' }), late = tasks.filter((x) => !x.done && x.date < t).length;
+    const dayHtml = `<h2>${sel === t ? 'Today · ' : ''}${dayName}</h2>
       ${exams[sel] ? `<p class="ps-flag">${esc(exams[sel])}</p>` : ''}
-      ${xs.length || ts.length ? `<ul class="ps-list">${xs.map((x) => `<li style="--hue:${BY[x.s].hue}"${x.done ? ' class="is-done"' : ''}><time>${times[x.id] || ''}</time><div><span>${esc(BY[x.s].name)}</span><b>${esc(label(R, x))}</b></div>${x.done ? '<em>Done</em>' : ''}</li>`).join('')}${ts.map((x) => `<li class="is-task${x.done ? ' is-done' : ''}"><time>To do</time><div>${x.subject ? `<span>${esc(x.subject)}</span>` : ''}<b>${esc(x.text)}</b></div>${x.done ? '<em>Done</em>' : ''}</li>`).join('')}</ul>` : `<p class="pl-empty">Nothing planned${sel === t ? ' today' : ' on this day'}.</p>`}
-      <div class="pl-row ps-dayacts">${xs.length ? `<button type="button" class="pl-btn" data-ps="openday">${sel === t ? 'Start today’s sessions' : 'Open this day'}</button>` : ''}<button type="button" class="pl-btn pl-btn-2" data-ps="addtask">Add a task</button></div>`;
+      ${xs.length || ts.length ? `<ul class="ps-list">${xs.map((x) => `<li style="--hue:${BY[x.s].hue}"${x.done ? ' class="is-done"' : ''}><input type="checkbox" data-pstick="${esc(x.id)}"${x.done ? ' checked' : ''} aria-label="Done: ${esc(BY[x.s].name)}, ${esc(label(R, x))}"><time>${times[x.id] || ''}</time><div><span>${esc(BY[x.s].name)}</span><b>${esc(label(R, x))}</b></div></li>`).join('')}${ts.map((x) => `<li class="is-task${x.done ? ' is-done' : ''}"><input type="checkbox" data-pstask="${esc(x.id)}"${x.done ? ' checked' : ''} aria-label="Done: ${esc(x.text)}"><time>To do</time><div>${x.subject ? `<span>${esc(x.subject)}</span>` : ''}<b>${esc(x.text)}</b></div><button type="button" class="pl-x" data-psdel="${esc(x.id)}" aria-label="Delete task: ${esc(x.text)}">×</button></li>`).join('')}</ul>` : `<p class="pl-empty">Nothing planned${sel === t ? ' today' : ' on this day'}.</p>`}
+      <form class="ps-add" id="psAdd"><input type="text" id="psTask" maxlength="200" autocomplete="off" placeholder="Add a task for this day" aria-label="Add a task for ${esc(dayName)}"><button type="submit" class="pl-btn pl-btn-2">Add</button></form>
+      ${sel === t && late ? `<p class="pl-note ps-late"><span>${plural(late, 'unfinished task')} from earlier days.</span><button type="button" class="pl-chip" data-ps="movelate">Move to today</button></p>` : ''}
+      ${xs.length ? `<div class="pl-row ps-dayacts"><button type="button" class="pl-btn" data-ps="openday">${sel === t ? 'Start today’s sessions' : 'Open this day in the schedule'}</button></div>` : ''}`;
 
     // subjects: how far each one is through its sessions
-    const also = A.mine.filter((id) => !R.subs[id]).map((id) => BY[id].name);
+    const also = A.mine.filter((id) => !R.subs[id]).map((id) => BY[id].name), ST = tested(), bank = window.FRESH_STRENGTH || {};
     const subHtml = subs.length ? `<section class="pl-card ps-subcard"><div class="pl-row"><h2>My subjects</h2><button type="button" class="pl-chip" data-ps="change">Change my plan</button></div>
       <ul class="ps-subs">${subs.map((id) => { const s = BY[id], all = R.plan.filter((x) => x.s === id), d = all.filter((x) => x.done).length, got = Object.values(R.topics[id] || {}).filter((v) => +v === 3).length, hard = Object.values(R.topics[id] || {}).filter((v) => +v === 1).length;
-        return `<li style="--hue:${s.hue}"><i class="ps-dot"></i><b>${esc(s.name)}<em class="ps-tag ps-tag-${[1, 2, 3].includes(+R.subs[id].pri) ? +R.subs[id].pri : 2}">${['Confident', 'Getting there', 'Need work'][([1, 2, 3].includes(+R.subs[id].pri) ? +R.subs[id].pri : 2) - 1]}</em></b><span class="rv-bar"><i style="width:${all.length ? (d / all.length * 100).toFixed(0) : 0}%"></i></span><small>${d} / ${all.length} sessions${got ? ` · ${got} topic${got === 1 ? '' : 's'} got` : ''}${hard ? ` · ${hard} hard` : ''}</small><a href="${esc(s.url)}">Revise<span class="visually-hidden"> ${esc(s.name)} on Fresh</span></a></li>`; }).join('')}</ul>
+        return `<li style="--hue:${s.hue}"><i class="ps-dot"></i><b>${esc(s.name)}<em class="ps-tag ps-tag-${[1, 2, 3].includes(+R.subs[id].pri) ? +R.subs[id].pri : 2}">${['Confident', 'Getting there', 'Need work'][([1, 2, 3].includes(+R.subs[id].pri) ? +R.subs[id].pri : 2) - 1]}</em></b><span class="rv-bar"><i style="width:${all.length ? (d / all.length * 100).toFixed(0) : 0}%"></i></span><small>${d} / ${all.length} sessions${got ? ` · ${got} topic${got === 1 ? '' : 's'} got` : ''}${hard ? ` · ${hard} hard` : ''}${ST[id] && ST[id].total ? ` · test ${Math.round(ST[id].right / ST[id].total * 100)}%` : ''}</small>${(bank[id] || []).length ? `<button type="button" class="pl-chip ps-test" data-pstest="${id}">${ST[id] ? 'Test again' : 'Test me'}<span class="visually-hidden"> on ${esc(s.name)}</span></button>` : '<span></span>'}<a href="${esc(s.url)}">Revise<span class="visually-hidden"> ${esc(s.name)} on Fresh</span></a></li>`; }).join('')}</ul>
       ${also.length ? `<p class="pl-note">Not in this plan: ${esc(also.join(', '))}.</p>` : ''}</section>` : '';
 
-    el.innerHTML = `${has ? '' : `<section class="ps-invite"><div><h2>Build your plan in a minute</h2><p>Tell Fresh your subjects and how much time you have. It lays out every topic and past paper on this calendar, finished before your mocks.</p></div><button type="button" class="ps-btn" data-ps="setup">Build my plan</button></section>`}
+    const html = `${has ? '' : `<section class="ps-invite"><div><h2>Build your plan in a minute</h2><p>Tell Fresh your subjects and how much time you have. It lays out every topic and past paper on this calendar, finished before your mocks.</p></div><button type="button" class="ps-btn" data-ps="setup">Build my plan</button></section>`}
       <div class="ps-over">
         <section class="pl-card ps-cal"><div class="ps-calhead"><h2>${parseDay(`${ym}-01`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}</h2>
             <button type="button" class="pl-chip" data-ps="month:-1" aria-label="Previous month">←</button><button type="button" class="pl-chip" data-ps="month:1" aria-label="Next month">→</button><button type="button" class="pl-chip" data-ps="month:0">Today</button></div>
@@ -174,9 +180,16 @@
           ${key ? `<p class="ps-key">${key}</p>` : ''}</section>
         <section class="pl-card ps-dayp" aria-live="polite">${dayHtml}</section>
       </div>${subHtml}
-      <div class="ps-quick"><button type="button" class="ps-q" data-ps="tab:revise"><b>Revision schedule</b><span>Tick sessions off, rate topics, rebuild</span></button>
-        <button type="button" class="ps-q" data-ps="tab:tracker"><b>Study tracker</b><span>Time a session and see your week</span></button>
-        <button type="button" class="ps-q" data-ps="tab:exams"><b>Mock exams</b><span>Dates and countdowns</span></button></div>`;
+      <div class="ps-quick"><button type="button" class="ps-q" data-ps="tab:revise"><b>Schedule</b><span>Every session, your topic checklist, rebuild</span></button>
+        <button type="button" class="ps-q" data-ps="tab:strength"><b>Strength test</b><span>${subs.filter((id) => ST[id]).length ? `${subs.filter((id) => ST[id]).length} of ${plural(subs.length, 'subject')} tested` : 'A short quiz per subject that tunes your plan'}</span></button>
+        <button type="button" class="ps-q" data-ps="tab:tracker"><b>Timer</b><span>Time a session and see your week</span></button></div>`;
+    // only redraw when something changed, and put back the focus and anything half typed
+    if (html === drawn) return;
+    const on = document.activeElement, box = $('#psTask'), typed = box && drawnSel === sel ? box.value : '';
+    const back = on && el.contains(on) ? (on.id ? `#${on.id}` : ['psday', 'pstick', 'pstask', 'psdel', 'pstest', 'ps'].map((k) => (k in on.dataset ? `[data-${k}="${CSS.escape(on.dataset[k])}"]` : '')).find(Boolean)) : '';
+    el.innerHTML = html; drawn = html; drawnSel = sel;
+    if (typed) $('#psTask').value = typed;
+    if (back) { const n = $(back, el); if (n) n.focus({ preventScroll: true }); }
   }
   const refresh = () => { band(); if (!$('#pl-home') || !$('#pl-home').hidden) home(); };
   let soon = 0; const later = () => { clearTimeout(soon); soon = setTimeout(refresh, 60); };
@@ -239,7 +252,7 @@
       countHard();
     } else if (step === 5) {
       const txt = { light: ['Light', '45 minutes on school days, 2 hours at weekends'], steady: ['Steady', '1½ hours on school days, 3 hours at weekends'], intense: ['Intense', '2½ hours on school days, 5 hours at weekends'] };
-      body.innerHTML = `<div class="ps-q4"><h2 id="psTitle" tabindex="-1">How much time can you study?</h2><p class="ps-hint">Pick the week that looks like yours. You can set each day, and add busy days and holidays, in the Revision schedule.</p>
+      body.innerHTML = `<div class="ps-q4"><h2 id="psTitle" tabindex="-1">How much time can you study?</h2><p class="ps-hint">Pick the week that looks like yours. You can set each day, and add busy days and holidays, in the Schedule tab.</p>
         <div class="ps-paces" role="radiogroup" aria-label="Study time each week">${Object.keys(PACES).map((k) => `<button type="button" class="ps-pace" role="radio" aria-checked="${W.pace === k}" data-pace="${k}"><b>${txt[k][0]}</b>
           <span class="ps-bars" aria-hidden="true">${[1, 2, 3, 4, 5, 6, 0].map((d) => `<i style="--h:${(PACES[k][d] / 300 * 100).toFixed(0)}%"></i>`).join('')}</span><span>${txt[k][1]}</span></button>`).join('')}</div>
         <p class="ps-count" id="psCount" aria-live="polite"></p>${nav(true, 'Build my calendar')}</div>`;
@@ -330,7 +343,7 @@
       if (!left.length) {
         $('#psTitle').textContent = 'That did not fit'; status('');
         $('#psResult').hidden = false;
-        $('#psResult').innerHTML = `<p class="ps-err">${R ? 'No study time fits before that date. Go back and pick a later date or a fuller week.' : 'The plan could not be built here. Open the Revision schedule tab and press “Make my schedule”.'}</p><div class="ps-nav"><button type="button" class="ps-btn ps-btn-2" data-ps="backlast">Back</button><button type="button" class="ps-btn" data-ps="done">Open my planner</button></div>`;
+        $('#psResult').innerHTML = `<p class="ps-err">${R ? 'No study time fits before that date. Go back and pick a later date or a fuller week.' : 'The plan could not be built here. Open the Schedule tab and press “Make my schedule”.'}</p><div class="ps-nav"><button type="button" class="ps-btn ps-btn-2" data-ps="backlast">Back</button><button type="button" class="ps-btn" data-ps="done">Open my planner</button></div>`;
         return;
       }
       status(W.mode === 'mocks' ? 'Placing past papers before your mocks' : 'Spreading your subjects through each week');
@@ -349,6 +362,45 @@
     })();
   }
 
+  /* ---------- changes written into the Revision schedule's saved state ---------- */
+  // it re-reads its state on a storage event and redraws itself
+  function patchR(fn) {
+    const o = read(RKEY); if (!o || typeof o !== 'object') return false;
+    fn(o); const json = JSON.stringify(o);
+    try { localStorage.setItem(RKEY, json); } catch { return false; }
+    window.dispatchEvent(new StorageEvent('storage', { key: RKEY, newValue: json }));
+    return true;
+  }
+  // tick a session on the Overview: as in the schedule, its unrated topics become "nearly"
+  function tickSession(id, on) {
+    patchR((o) => {
+      const x = (Array.isArray(o.plan) ? o.plan : []).find((y) => y && y.id === id); if (!x) return;
+      x.done = !!on;
+      if (on && Array.isArray(x.t)) x.t.forEach((tid) => { const sid = String(tid).split(':')[0]; o.topics = o.topics && typeof o.topics === 'object' ? o.topics : {}; const m = o.topics[sid] = o.topics[sid] && typeof o.topics[sid] === 'object' ? o.topics[sid] : {}; if (!m[tid]) m[tid] = 2; });
+    });
+  }
+  // a Strength test result: topic ratings ({ 'sid:i': 1 | 2 }) and, if given, a new tier for the subject.
+  // With a plan made, the schedule is rebuilt around them. Returns true when it was rebuilt.
+  function rate(sid, ratings, pri) {
+    if (!BY[sid]) return false;
+    const vals = Object.entries(ratings || {}).filter(([id, v]) => String(id).startsWith(`${sid}:`) && [1, 2].includes(v));
+    let inPlan = false;
+    const ok = patchR((o) => {
+      o.topics = o.topics && typeof o.topics === 'object' ? o.topics : {};
+      const m = o.topics[sid] = o.topics[sid] && typeof o.topics[sid] === 'object' ? o.topics[sid] : {};
+      vals.forEach(([id, v]) => { m[id] = v; });
+      const st = o.setup && typeof o.setup === 'object' ? o.setup : null, sub = st && st.subs && st.subs[sid];
+      if (st && vals.some(([, v]) => v === 1)) st.order = 'weak';
+      if (sub && [1, 2, 3].includes(pri)) sub.pri = pri;
+      inPlan = !!sub && Array.isArray(o.plan) && o.plan.length > 0;
+    });
+    if (ok && inPlan && [1, 2, 3].includes(pri)) { A.pri[sid] = pri; saveA(); }
+    const app = $('#rvApp');
+    if (ok && inPlan && app) { const b = document.createElement('button'); b.hidden = true; b.dataset.act = 'rebuild'; app.append(b); b.click(); b.remove(); }
+    later();
+    return !!(ok && inPlan && app);
+  }
+
   /* ---------- events ---------- */
   function validStep() {
     if (step === 2 && W.mode === 'mocks') {
@@ -361,6 +413,8 @@
   }
   document.addEventListener('click', (e) => {
     const d = e.target.closest('[data-psday]'); if (d) { sel = d.dataset.psday; if (sel.slice(0, 7) !== ym) ym = sel.slice(0, 7); home(); const b = $(`[data-psday="${sel}"]`); if (b) b.focus({ preventScroll: true }); return; }
+    const del = e.target.closest('[data-psdel]'); if (del) { if (TK()) TK().remove(del.dataset.psdel); home(); const i = $('#psTask'); if (i) i.focus({ preventScroll: true }); return; }
+    const tst = e.target.closest('[data-pstest]'); if (tst) { if (window.FreshStrength) window.FreshStrength.start(tst.dataset.pstest); return; }
     const pick = e.target.closest('[data-pick]'); if (pick) { const id = pick.dataset.pick; W.mine.has(id) ? W.mine.delete(id) : W.mine.add(id); pick.setAttribute('aria-pressed', W.mine.has(id)); count1(); return; }
     const mode = e.target.closest('[data-mode]'); if (mode) { W.mode = mode.dataset.mode; if ($('#psMock')) W.mock = $('#psMock').value; paint(); $(`[data-mode="${W.mode}"]`).focus({ preventScroll: true }); return; }
     const wk = e.target.closest('[data-weeks]'); if (wk) { W.weeks = +wk.dataset.weeks; wk.parentElement.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === wk)); return; }
@@ -380,7 +434,19 @@
     else if (act.startsWith('tab:')) { FP().showTab(act.slice(4)); window.scrollTo({ top: 0 }); }
     else if (act.startsWith('month:')) { const n = +act.slice(6); if (n) ym = addMonths(ym, n); else { ym = today().slice(0, 7); sel = today(); } home(); const b = $(`[data-ps="${act}"]`); if (b) b.focus({ preventScroll: true }); }
     else if (act === 'openday') openDay(sel);
-    else if (act === 'addtask') { FP().goDay(sel); const i = $('#plText'); if (i) i.focus(); }
+    else if (act === 'movelate') { if (TK()) TK().moveLate(); home(); const i = $('#psTask'); if (i) i.focus({ preventScroll: true }); }
+  });
+  // ticking a session or a task, and adding a task, on the Overview's day
+  document.addEventListener('change', (e) => {
+    const c = e.target.closest && e.target.closest('[data-pstick], [data-pstask]'); if (!c) return;
+    if (c.dataset.pstick) tickSession(c.dataset.pstick, c.checked); else if (TK()) TK().done(c.dataset.pstask, c.checked);
+    refresh();
+  });
+  document.addEventListener('submit', (e) => {
+    if (e.target.id !== 'psAdd') return;
+    e.preventDefault(); const i = $('#psTask');
+    if (!TK() || !TK().add(sel, i.value)) { i.focus(); return; }
+    i.value = ''; home(); $('#psTask').focus({ preventScroll: true });
   });
   stage.addEventListener('keydown', (e) => {
     const chip = e.target.closest('[data-chip]');
@@ -403,12 +469,13 @@
   stage.addEventListener('drop', (e) => { const t = dragging && e.target.closest && e.target.closest('.ps-tier'); if (!t) return; e.preventDefault(); const id = dragging; dragging = ''; moveTo(id, +t.dataset.tier); });
   // anything ticked, added or rebuilt on the page, in another tab, or while away: show it here too
   ['click', 'change', 'submit'].forEach((ev) => document.addEventListener(ev, (e) => { if (e.target.closest && e.target.closest('.pl-body, .pl-backup')) later(); }));
-  window.addEventListener('storage', (e) => { if (e.key === KEY) A = cleanStart(read(KEY), SUBJ); if ([KEY, RKEY, PKEY, null].includes(e.key)) later(); });
+  window.addEventListener('storage', (e) => { if (e.key === KEY) A = cleanStart(read(KEY), SUBJ); if ([KEY, RKEY, PKEY, 'fresh:strength', null].includes(e.key)) later(); });
   document.addEventListener('planner:tab', later);
+  document.addEventListener('planner:data', later);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) later(); });
 
   /* ---------- start ---------- */
-  window.FreshStart = { open: () => open(false) };
+  window.FreshStart = { open: () => open(false), rate };
   // someone who already made a schedule in the Revision schedule tab is set up
   if (!A.done && getR().plan.length) { A.done = true; A.mine = Object.keys(getR().subs).filter((id) => BY[id]); A.plan = A.mine.slice(); saveA(); }
   refresh();

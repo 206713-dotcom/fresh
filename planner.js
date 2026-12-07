@@ -1,4 +1,4 @@
-/* Fresh Planner: a day-by-day to-do list, the school's mock exam dates and a study-time tracker.
+/* Fresh Planner: to-do tasks (shown on the Overview by planner-start.js), the school's mock exam dates and a study-time tracker.
    Everything is saved in this browser only (localStorage key fresh:planner). No names, no accounts, no server.
    Backup: Save a backup file / Load a backup file moves it to another device. */
 (function () {
@@ -45,7 +45,6 @@
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { toast('Could not save: this browser is blocking storage.'); } };
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const today = () => dayKey(new Date());
-  let day = today();
 
   const $ = (s, r) => (r || document).querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -57,7 +56,7 @@
   function toast(msg) { const t = $('#plToast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => { t.hidden = true; }, 2600); }
 
   /* ---------- tabs ---------- */
-  const TABS = ['home', 'plan', 'revise', 'exams', 'tracker'];
+  const TABS = ['home', 'revise', 'strength', 'tracker'];
   function showTab(id) {
     if (!TABS.includes(id)) id = 'home';
     TABS.forEach((t) => { $('#pl-' + t).hidden = t !== id; const b = $(`[data-tab="${t}"]`); b.setAttribute('aria-selected', t === id); b.tabIndex = t === id ? 0 : -1; });
@@ -72,43 +71,21 @@
   });
   window.addEventListener('hashchange', () => showTab(location.hash.slice(1)));
 
-  /* ---------- plan: day-by-day to-do list ---------- */
-  function renderPlan() {
-    const t = today(), week = weekOf(day);
-    $('#plPick').value = day;
-    $('#plWeekLabel').textContent = `${dayName(week[0], { day: 'numeric', month: 'short' })} – ${dayName(week[6], { day: 'numeric', month: 'short', year: 'numeric' })}`;
-    $('#plDays').innerHTML = week.map((k) => {
-      const ts = S.tasks.filter((x) => x.date === k), left = ts.filter((x) => !x.done).length;
-      return `<button type="button" class="pl-day${k === day ? ' is-on' : ''}${k === t ? ' is-today' : ''}" data-day="${k}" aria-pressed="${k === day}">
-        <span>${dayName(k, { weekday: 'short' })}</span><b>${parseDay(k).getDate()}</b><small>${ts.length ? (left ? `${left} to do` : 'all done ✓') : '&nbsp;'}</small></button>`;
-    }).join('');
-    $('#plDayTitle').textContent = day === t ? `Today · ${dayName(day, { weekday: 'long', day: 'numeric', month: 'long' })}` : dayName(day, { weekday: 'long', day: 'numeric', month: 'long' });
-    const list = S.tasks.filter((x) => x.date === day).sort((a, b) => a.done - b.done);
-    $('#plTasks').innerHTML = list.length ? list.map((x) => `<li class="pl-task${x.done ? ' is-done' : ''}">
-        <label><input type="checkbox" data-done="${x.id}"${x.done ? ' checked' : ''}><span>${esc(x.text)}</span></label>
-        ${x.subject ? `<em>${esc(x.subject)}</em>` : ''}
-        <button type="button" class="pl-x" data-del-task="${x.id}" aria-label="Delete: ${esc(x.text)}">×</button></li>`).join('')
-      : `<li class="pl-empty">Nothing planned${day === t ? ' for today' : ''}. Add a task above.</li>`;
-    const late = S.tasks.filter((x) => !x.done && x.date < t);
-    $('#plLate').hidden = !late.length || day !== t;
-    $('#plLateN').textContent = late.length === 1 ? '1 unfinished task' : `${late.length} unfinished tasks`;
-  }
-  $('#plAdd').addEventListener('submit', (e) => {
-    e.preventDefault(); const inp = $('#plText'), text = inp.value.trim(); if (!text) { inp.focus(); return; }
-    S.tasks.push({ id: uid(), date: day, text: text.slice(0, 200), subject: $('#plSubj').value, done: false }); save(); inp.value = ''; inp.focus(); renderPlan();
-  });
-  $('#pl-plan').addEventListener('click', (e) => {
-    const d = e.target.closest('[data-day]'); if (d) { day = d.dataset.day; renderPlan(); return; }
-    const del = e.target.closest('[data-del-task]'); if (del) { S.tasks = S.tasks.filter((x) => x.id !== del.dataset.delTask); save(); renderPlan(); return; }
-    const w = e.target.closest('[data-week]'); if (w) { day = w.dataset.week === '0' ? today() : addDays(day, 7 * +w.dataset.week); renderPlan(); return; }
-    if (e.target.closest('#plMoveLate')) { const t = today(); let n = 0; S.tasks.forEach((x) => { if (!x.done && x.date < t) { x.date = t; n++; } }); save(); day = t; renderPlan(); toast(`Moved ${n} task${n === 1 ? '' : 's'} to today.`); }
-  });
-  $('#pl-plan').addEventListener('change', (e) => { const c = e.target.closest('[data-done]'); if (c) { const x = S.tasks.find((y) => y.id === c.dataset.done); if (x) { x.done = c.checked; save(); renderPlan(); } } });
-  $('#plPick').addEventListener('change', (e) => { if (e.target.value) { day = e.target.value; renderPlan(); } });
+  /* ---------- to-do tasks: shown, added and ticked on the Overview (planner-start.js) ---------- */
+  const changed = () => document.dispatchEvent(new CustomEvent('planner:data'));
+  const tasks = {
+    all: () => S.tasks,
+    add(date, text) { text = String(text || '').trim(); if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !text) return false; S.tasks.push({ id: uid(), date, text: text.slice(0, 200), subject: '', done: false }); save(); changed(); return true; },
+    done(id, on) { const x = S.tasks.find((y) => y.id === id); if (x) { x.done = !!on; save(); changed(); } },
+    remove(id) { S.tasks = S.tasks.filter((x) => x.id !== id); save(); changed(); },
+    // unfinished tasks from earlier days move to today
+    moveLate() { const t = today(); let n = 0; S.tasks.forEach((x) => { if (!x.done && x.date < t) { x.date = t; n++; } }); save(); changed(); toast(`Moved ${n} task${n === 1 ? '' : 's'} to today.`); },
+  };
 
   /* ---------- mock exams ---------- */
   function renderExams() {
     const t = today(), years = [...new Set(SCHOOL_EXAMS.map((e) => e.year).filter(Boolean))].sort(), sel = $('#plYear');
+    $('#pl-exams').hidden = !SCHOOL_EXAMS.length;   // the card sits on the Overview and shows once the school adds dates
     sel.parentElement.hidden = !years.length;
     if (years.length && sel.options.length !== years.length + 1) sel.innerHTML = '<option value="">All year groups</option>' + years.map((y) => `<option>${esc(y)}</option>`).join('');
     const list = upcoming(SCHOOL_EXAMS, t).filter((e) => !sel.value || !e.year || e.year === sel.value);
@@ -125,7 +102,7 @@
     const b = e.target.closest('[data-plan-exam]'); if (!b) return;
     const [date, subject] = b.dataset.planExam.split('|'), t = today(), subj = SUBJECTS.find((s) => subject.startsWith(s)) || '';
     let n = 0; for (let i = 3; i >= 1; i--) { const k = addDays(date, -i); if (k < t) continue; const text = `Revise for ${subject}`; if (S.tasks.some((x) => x.date === k && x.text === text)) continue; S.tasks.push({ id: uid(), date: k, text, subject: subj, done: false }); n++; }
-    save(); renderPlan(); toast(n ? `Added ${n} revision task${n === 1 ? '' : 's'} to your plan.` : 'Those revision tasks are already in your plan.');
+    save(); changed(); toast(n ? `Added ${n} revision task${n === 1 ? '' : 's'} to your plan.` : 'Those revision tasks are already in your plan.');
   });
 
   /* ---------- study tracker ---------- */
@@ -187,15 +164,14 @@
   window.addEventListener('storage', (e) => { if (e.key === KEY) { try { S = clean(JSON.parse(e.newValue)); } catch { S = empty(); } renderAll(); } });
 
   /* ---------- start ---------- */
-  function renderAll() { renderPlan(); renderExams(); renderTracker(); tick(); }
+  function renderAll() { renderExams(); renderTracker(); tick(); changed(); }
   function subjectLists() {
-    $('#plSubj').innerHTML = subjOptions($('#plSubj').value, 'No subject');
     ['#plTSubj', '#plLSubj'].forEach((s) => { $(s).innerHTML = subjOptions(S.timer && s === '#plTSubj' ? S.timer.subject : $(s).value || ordered()[0]); });
   }
   subjectLists();
   window.addEventListener('storage', (e) => { if (e.key === 'fresh:plan-start') subjectLists(); });
-  // for planner-start.js: switch tab, open a day in the to-do list, refresh the subject lists
-  window.FreshPlanner = { showTab, goDay(k) { if (/^\d{4}-\d{2}-\d{2}$/.test(k)) { day = k; renderPlan(); } showTab('plan'); }, subjectLists };
+  // for planner-start.js and strength.js: switch tab, the to-do tasks, refresh the subject lists
+  window.FreshPlanner = { showTab, tasks, subjectLists };
   $('#plLDate').value = today(); $('#plLDate').max = today();
   renderAll(); showTab(location.hash.slice(1));
   setInterval(() => { if (S.timer) tick(); if (today() !== renderAll.day) { renderAll.day = today(); renderExams(); renderTracker(); } }, 1000);
