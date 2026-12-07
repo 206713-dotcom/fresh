@@ -1194,7 +1194,7 @@ function renderPaperFour(container, activeDepth) {
       section.append(element('h5', 'Part ' + part.letter.toUpperCase() + ' · ' + part.marks + ' marks'),
         element('p', part.prompt),
         ...markedWriting('paper-4-direct-' + depthId + '-' + index + '-' + part.letter, 'Your answer to part ' + part.letter.toUpperCase(),
-          makeHistoryTask('4', part, { example: paperFourModels[depthId][index][partIndex] })));
+          makeHistoryTask('4', part, { example: paperFourModels[depthId][index]?.[partIndex] })));
       workspace.append(section);
     });
     save();

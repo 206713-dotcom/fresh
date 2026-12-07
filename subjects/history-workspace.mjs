@@ -41,6 +41,10 @@ export function mountBackup(host, key, state, element, action) {
       const { app, version, progress } = JSON.parse(await file.text());
       if (app !== key || version !== 1 || !progress || typeof progress !== 'object' || Array.isArray(progress) ||
           !progress.drafts || !progress.course || !progress.completed ||
+          Object.values(progress.drafts).some(value => typeof value !== 'string') ||
+          Object.values(progress.mockRuns || {}).some(run => !Array.isArray(run?.selected)) ||
+          (Array.isArray(progress.researchEntries) && progress.researchEntries.some(entry =>
+            typeof entry?.source !== 'string' || Object.values(entry).some(value => typeof value !== 'string'))) ||
           Object.keys(state).some(name => Object.hasOwn(progress, name) &&
             (typeof progress[name] !== typeof state[name] || (typeof state[name] === 'object' &&
             (!progress[name] || Array.isArray(progress[name]) !== Array.isArray(state[name])))))) {

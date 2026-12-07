@@ -105,6 +105,10 @@ export function renderMockExams(exams, state, { element, action, link, reveal, s
     const batchStatus = element('p');
     batchStatus.setAttribute('role', 'status');
     const markSelected = action('Mark selected answers on this device', assessSelected);
+    if (!navigator.gpu) {
+      markSelected.disabled = true;
+      batchStatus.textContent = 'Use the marking guidance on this browser. On-device marking requires WebGPU.';
+    }
     batch.append(markSelected, batchStatus);
     output.append(header, status, batch);
     const groups = [];
@@ -137,7 +141,11 @@ export function renderMockExams(exams, state, { element, action, link, reveal, s
               element('blockquote', excerpt), link('View source reference', url));
             sourceList.append(figure);
           }
-          sourceList.append(element('p', 'Source passages are adapted for this mock.'));
+          sourceList.append(element('p', 'Source passages are adapted for this mock.'), action('Print source pack', () => {
+            card.dataset.printSources = '';
+            try { window.print(); }
+            finally { delete card.dataset.printSources; }
+          }));
           workspace.append(sourceList);
         }
         const parts = element('ol', '', 'history-mock-parts');

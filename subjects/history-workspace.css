@@ -61,3 +61,12 @@
   .history-gallery .gallery-nav-inner { grid-template-columns: minmax(0, 1fr) auto auto; }
 }
 .history-gallery :is(.history-study-filters, .history-study-related, .history-flashcard-panel, .history-recall-ratings)[hidden] { display: none; }
+@media print {
+  .history-gallery:has([data-print-sources]) main * { visibility: hidden; }
+  .history-gallery:has([data-print-sources]) main .history-practice-heading,
+  .history-gallery:has([data-print-sources]) [data-print-sources] :is(h4, .history-mock-sources) ,
+  .history-gallery:has([data-print-sources]) [data-print-sources] .history-mock-sources * { visibility: visible; }
+  .history-gallery:has([data-print-sources]) .history-mock-question:not([data-print-sources]),
+  .history-gallery:has([data-print-sources]) [data-print-sources] .history-mock-parts { display: none; }
+  .history-gallery:has([data-print-sources]) .history-source-workspace { display: block; }
+}

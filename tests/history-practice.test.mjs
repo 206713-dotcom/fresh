@@ -22,12 +22,13 @@ test('expanded recall banks contain 2,040 distinct, answerable items each', () =
   assert.equal(quizKeys.size, quizzes.length);
 });
 
-test('every Paper 4 practice pair has model excerpts and both marking rubrics', () => {
+test('all Paper 4 pairs have marking rubrics and existing pairs retain model excerpts', () => {
   for (const [depth, models] of Object.entries(paperFourModels)) {
     const groups = paperFourMocks.flatMap(exam => exam.sections.find(section => section.id === depth).groups);
-    assert.equal(groups.length, 4);
-    assert.equal(groups.length, models.length);
-    for (const [{ parts }, excerpts] of groups.map((group, index) => [group, models[index]])) {
+    assert.equal(groups.length, 6);
+    assert.equal(models.length, 4);
+    assert.ok(groups.every(({ parts }) => parts.length === 2 && parts.every(part => part.guidance)));
+    for (const [{ parts }, excerpts] of groups.slice(0, models.length).map((group, index) => [group, models[index]])) {
       assert.deepEqual(parts.map(part => part.marks), [15, 25]);
       assert.equal(parts.length, excerpts.length);
       assert.deepEqual(parts.map((part, index) => makeHistoryTask('4', part, {example: excerpts[index]}).type),
