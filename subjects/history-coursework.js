@@ -7,6 +7,8 @@ const syllabusFiles = {
   '2030': ['2029–2030', '764279-2029-2030-syllabus.pdf']
 };
 
+export const examYears = Object.keys(syllabusFiles);
+
 export function courseworkSyllabus(year) {
   const entry = syllabusFiles[year];
   return entry

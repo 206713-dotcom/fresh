@@ -10,7 +10,7 @@
     return '<div class="photo-answer-action"><button type="button" class="chip" data-photo-answer>Use handwritten photo</button></div>';
   }
 
-  function open(answer, { save, replace } = {}) {
+  function open(answer, { save, replace, checkTranscript = false } = {}) {
     if (active || !answer?.isConnected || answer.matches(':disabled, [readonly]')) return;
 
     const dialog = document.createElement('dialog');
@@ -253,7 +253,7 @@
         let message = text ? 'Check the text against your photos, then edit or use it in your answer.' :
           'No text was read. Try a closer, sharper photo, or type the text below.';
         if (retryFailed) message += ' The handwriting reader was unavailable.';
-        if (text && window.EconPractice?.state?.() === 'ready') {
+        if (text && checkTranscript && window.EconPractice?.state?.() === 'ready') {
           try {
             const checks = scanned.map(page => page.lines);
             const issues = await window.EconPractice.checkPhotoTranscript(checks, report, signal);
@@ -324,7 +324,7 @@
     const card = button.closest('[data-wq]');
     if (!card) return;
     const answer = card.querySelector('textarea');
-    open(answer, { replace: () => {
+    open(answer, { checkTranscript: true, replace: () => {
       window.EconPractice.saveAttempt(card.dataset.wq, answer.value, undefined, true);
       card.dataset.fromPhoto = '';
       const instant = card.querySelector('[data-wq-instant]');
@@ -334,10 +334,12 @@
     } });
   });
 
+  window.HandwrittenAnswerPhoto = { open, closeIn: form => { if (active && form.contains(active.answer)) active.close(); } };
+
   window.addEventListener('hashchange', () => active?.close());
 
   window.EconPhotoAnswer = {
-    markup, open,
+    markup, open: (answer, options) => open(answer, { checkTranscript: true, ...options }),
     activeIn: form => Boolean(active && form.contains(active.answer) && !active.answer.matches(':disabled')),
     closeIn: form => { if (active && form.contains(active.answer)) active.close(); }
   };
