@@ -66,6 +66,7 @@
       k: ['topic', 'more', 'paper', 'review', 'own'].includes(x.k) ? x.k : 'topic', t: Array.isArray(x.t) ? x.t.map(String).slice(0, 6) : [], p: typeof x.p === 'string' ? x.p.slice(0, 120) : '',
       done: !!x.done, r: [1, 2, 3].includes(+x.r) ? +x.r : 0, pin: !!x.pin }));
     if (Array.isArray(o.goals)) out.goals = o.goals.filter((g) => g && typeof g.text === 'string' && g.text.trim()).slice(0, 60).map((g) => ({ id: String(g.id || uid()), text: g.text.slice(0, 140), done: !!g.done }));
+    out.picked = !!o.picked;
     out.view = ['today', 'days', 'topics', 'setup'].includes(o.view) ? o.view : (out.plan.length ? 'today' : 'setup');
     return out;
   }
@@ -202,10 +203,11 @@
 
   /* ---------- views ---------- */
   const VIEWS = [['today', 'My day'], ['days', 'Whole schedule'], ['topics', 'Topic checklist'], ['setup', 'Set up']];
-  let printing = false;
+  let printing = false, picking = false;   // picking: the step between Set up and the schedule, where the student ticks the topics in their mocks
   function render() {
     if (!R.plan.length && (R.view === 'today' || R.view === 'days')) R.view = 'setup';
     const nav = `<div class="rv-nav" role="tablist" aria-label="Revision schedule">${VIEWS.map(([k, l]) => `<button type="button" role="tab" data-view="${k}" aria-selected="${R.view === k}"${!R.plan.length && (k === 'today' || k === 'days') ? ' disabled' : ''}>${l}</button>`).join('')}</div>`;
+    if (picking) { app.innerHTML = vPick(); return; }
     app.innerHTML = nav + (R.view === 'today' ? vToday() : R.view === 'days' ? vDays() : R.view === 'topics' ? vTopics() : vSetup());
     if (R.view === 'setup') countSetup();
   }
@@ -241,10 +243,19 @@
             <fieldset><legend>Papers I sit</legend>${s.papers.map((p, i) => `<label class="rv-pp"><input type="checkbox" name="pp-${s.id}" value="${i}"${!v || v.papers.includes(i) ? ' checked' : ''}>${esc(p)}</label>`).join('')}</fieldset>
           </div></li>`; }).join('')}</ul></section>
       <div class="pl-card rv-go"><p class="rv-count" id="rvCount" aria-live="polite"></p>
-        <div class="pl-row"><button type="submit" class="pl-btn">${R.plan.length ? 'Rebuild my schedule' : 'Make my schedule'}</button>${R.plan.length ? '<button type="button" class="pl-chip pl-danger" data-act="reset">Start again from scratch</button>' : ''}</div></div>
+        <div class="pl-row"><button type="submit" class="pl-btn">Next: choose your topics</button>${R.plan.length ? '<button type="button" class="pl-chip pl-danger" data-act="reset">Start again from scratch</button>' : ''}</div></div>
     </form>
     <details class="pl-card rv-backup"><summary>Back up your revision schedule</summary><p class="pl-note">Your schedule, ratings and goals live in this browser only. Save a backup file here and load it on another device.</p>
       <div class="pl-row"><button type="button" class="pl-btn pl-btn-2" data-act="export">Save a backup file</button><label class="pl-btn pl-btn-2 pl-file">Load a backup file<input type="file" id="rvImport" accept=".json,application/json"></label></div></details>`;
+  }
+  function vPick() {
+    return `<form id="rvPick"><div class="pl-card rv-intro"><h2>Which topics will come up in your mocks?</h2>
+      <p class="pl-note">Check what your teachers said is in each mock paper and untick anything that will not come up. Only ticked topics go into your schedule. Not sure? Leave them all ticked. You can change this later in the Topic checklist.</p></div>
+      ${subsOn().map((sid) => { const s = BY[sid], tps = topicsOf(sid); return `<section class="pl-card rv-pick" style="--hue:${s.hue}" data-picksub="${sid}">
+        <div class="pl-row"><h2><span class="rv-dot"></span> ${esc(s.name)}</h2><span class="rv-quick"><button type="button" class="pl-chip" data-pickall="${sid}|1">Tick all</button><button type="button" class="pl-chip" data-pickall="${sid}|0">Untick all</button></span></div>
+        <ul class="rv-picklist">${tps.map((tp) => `<li><label class="rv-pp"><input type="checkbox" name="tp" value="${esc(tp.id)}"${stateOf(tp.id) === SKIP ? '' : ' checked'}>${esc(tp.name)}</label></li>`).join('')}</ul>
+        <label class="rv-pickadd">A topic that is missing<input name="add-${sid}" maxlength="80" placeholder="Type it here (optional)" autocomplete="off"></label></section>`; }).join('')}
+      <div class="pl-card rv-go"><div class="pl-row"><button type="submit" class="pl-btn">Make my schedule</button><button type="button" class="pl-chip" data-act="unpick">Back</button></div></div></form>`;
   }
   function readSetup(f) {
     const fd = new FormData(f), subs = {};
@@ -281,6 +292,7 @@
         <div class="pl-card rv-stat"><span>Schedule done</span><b>${pct}%</b><small>${S.done} of ${S.all} sessions</small><span class="rv-bar"><i style="width:${pct}%"></i></span></div>
         <div class="pl-card rv-stat"><span>Streak</span><b>${S.streak} day${S.streak === 1 ? '' : 's'}</b><small>with a session ticked off</small></div>
       </div>
+      ${!R.picked ? `<div class="pl-card rv-late rv-ask"><p><b>Which topics will come up in your mocks?</b> Tick the ones your teachers said are in each paper, and the schedule skips the rest.</p><span class="rv-quick"><button type="button" class="pl-btn" data-act="pick">Choose my topics</button><button type="button" class="pl-chip" data-act="nopick">All of them</button></span></div>` : ''}
       ${S.missed ? `<div class="pl-card rv-late"><p><b>${S.missed} missed session${S.missed === 1 ? '' : 's'}.</b> No problem: rebuild to fit ${S.missed === 1 ? 'it' : 'them'} into the days left. Everything done, moved or added stays.</p><button type="button" class="pl-btn" data-act="rebuild">Fit them back in</button></div>` : ''}
       <section class="pl-card">
         <div class="rv-daybar"><button type="button" class="pl-chip" data-day="${addDays(cur, -7)}" aria-label="Previous week">←</button><div class="rv-dstrip">${strip}</div><button type="button" class="pl-chip" data-day="${addDays(cur, 7)}" aria-label="Next week">→</button></div>
@@ -361,7 +373,11 @@
     const pr = e.target.closest('[data-preset]'); if (pr) { PRESETS[pr.dataset.preset].forEach((m, i) => { const sel = app.querySelector(`[name=day${i}]`); if (sel) sel.value = String(m); }); countSetup(); return; }
     const hol = e.target.closest('[data-hol]'); if (hol) { const s = readSetup(document.getElementById('rvSetup')), y = +s.mock.slice(0, 4), d = hol.dataset.hol === 'xmas' ? `${y - 1}-12-25` : `${y}-01-01`;
       if (!s.busy.some((b) => b.from === d)) s.busy.push({ id: uid(), from: d, to: d, min: 0, why: hol.dataset.hol === 'xmas' ? 'Christmas Day' : 'New Year’s Day' }); s.busy.sort((a, b) => a.from.localeCompare(b.from)); R.setup = s; save(); render(); return; }
+    const pa = e.target.closest('[data-pickall]'); if (pa) { const [sid, v] = pa.dataset.pickall.split('|'); app.querySelectorAll(`[data-picksub="${sid}"] input[name=tp]`).forEach((i) => { i.checked = v === '1'; }); return; }
     const a = e.target.closest('[data-act]'); if (!a) return;
+    if (a.dataset.act === 'unpick') { picking = false; render(); return; }
+    if (a.dataset.act === 'pick') { picking = true; render(); window.scrollTo({ top: Math.max(0, app.getBoundingClientRect().top + window.scrollY - 90) }); return; }
+    if (a.dataset.act === 'nopick') { R.picked = true; save(); render(); return; }
     const act = a.dataset.act;
     if (act === 'rebuild') { const r2 = build(); save(); render(); say(`Rebuilt: ${r2.sessions} sessions from today${r2.left ? ` (${r2.left} would not fit)` : ''}.`); }
     if (act === 'reset' && confirm('Delete your schedule, ratings, own topics and goals in this browser?')) { R = fresh(); save(); render(); say('Started again.'); }
@@ -390,7 +406,20 @@
       if (!Object.keys(s.subs).length) { say('Tick at least one subject.'); return; }
       if (Object.values(s.subs).some((x) => !x.papers.length)) { say('Tick at least one paper for each subject.'); return; }
       if (s.mock <= (s.from > t ? s.from : t)) { say('Your mocks must be after the day you start.'); return; }
-      R.setup = s; const r = build(); R.view = 'today'; cur = today(); save(); render(); window.scrollTo({ top: Math.max(0, app.getBoundingClientRect().top + window.scrollY - 90) });
+      R.setup = s;
+      // the student's own press goes to the topic step; the first-visit setup (planner-start.js) sends this form itself and builds straight away
+      if (!e.isTrusted) { const r0 = build(); R.view = 'today'; cur = today(); save(); render(); return; }
+      picking = true; save(); render(); window.scrollTo({ top: Math.max(0, app.getBoundingClientRect().top + window.scrollY - 90) });
+      return;
+    }
+    if (e.target.id === 'rvPick') {
+      const on = new Set(new FormData(e.target).getAll('tp'));
+      subsOn().forEach((sid) => {
+        topicsOf(sid).forEach((tp) => { const v = stateOf(tp.id); if (!on.has(tp.id)) setState(tp.id, SKIP); else if (v === SKIP) setState(tp.id, 0); });
+        const add = String(new FormData(e.target).get('add-' + sid) || '').trim(); if (add) (R.custom[sid] = R.custom[sid] || []).push({ id: `${sid}:c${uid()}`, name: add.slice(0, 80) });
+      });
+      if (!subsOn().some((sid) => topicsOf(sid).some((tp) => stateOf(tp.id) !== SKIP))) { say('Tick at least one topic.'); return; }
+      picking = false; R.picked = true; const r = build(); R.view = 'today'; cur = today(); save(); render(); window.scrollTo({ top: Math.max(0, app.getBoundingClientRect().top + window.scrollY - 90) });
       say(r.sessions ? `Your schedule is ready: ${r.sessions} sessions over ${r.days} days.` : 'No study time fits before your mocks. Add more time per day.');
       return;
     }
