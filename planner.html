@@ -10,9 +10,13 @@
   <link rel="stylesheet" href="points.css?v=4">
   <link rel="stylesheet" href="planner.css?v=1">
   <link rel="stylesheet" href="revision.css?v=2">
-  <script defer src="planner.js?v=2"></script>
+  <link rel="stylesheet" href="planner-start.css?v=1">
+  <!-- first visit: cover the page straight away, so the setup does not flash in after it (planner-start.js) -->
+  <script>try{var s=JSON.parse(localStorage.getItem('fresh:plan-start')||'null'),r=localStorage.getItem('fresh:revision')||'';if(!(s&&(s.done||s.skipped))&&!/"plan":\[\{/.test(r)){document.documentElement.classList.add('ps-first');setTimeout(function(){if(!window.FreshStart)document.documentElement.classList.remove('ps-first')},5000)}}catch(e){}</script>
   <script defer src="revision-data.js?v=1"></script>
-  <script defer src="revision.js?v=2"></script>
+  <script defer src="planner.js?v=3"></script>
+  <script defer src="revision.js?v=3"></script>
+  <script defer src="planner-start.js?v=1"></script>
 </head>
 <body class="planner">
   <a class="skip" href="#main">Skip to content</a>
@@ -30,25 +34,36 @@
     </div>
   </header>
 
-  <main id="main" class="wrap pl-main">
-    <div class="pl-head">
-      <div>
-        <p class="pl-eyebrow">Fresh Planner</p>
-        <h1>Plan it. Count down. <em>Track it.</em></h1>
-        <p class="pl-lead">Everything here is saved in this browser only. No account, no names.</p>
+  <main id="main" class="pl-main">
+    <div class="pl-band"><div class="wrap">
+      <div class="pl-head">
+        <div>
+          <h1>Planner</h1>
+          <p class="pl-lead">Your revision, day by day. Saved in this browser only: no account, no names.</p>
+        </div>
+        <a class="pl-home" href="./"><span aria-hidden="true">←</span> Fresh homepage</a>
       </div>
-      <a class="pl-home" href="./"><span aria-hidden="true">←</span> Fresh homepage</a>
-    </div>
 
-    <div class="pl-tabs" role="tablist" aria-label="Planner">
-      <button type="button" role="tab" id="tab-plan" data-tab="plan" aria-controls="pl-plan" aria-selected="true">To-do list</button>
+      <!-- countdown, today and progress (planner-start.js) -->
+      <div id="psBand" class="ps-band"></div>
+
+      <div class="pl-tabs" role="tablist" aria-label="Planner">
+        <button type="button" role="tab" id="tab-home" data-tab="home" aria-controls="pl-home" aria-selected="true">Overview</button>
+        <button type="button" role="tab" id="tab-plan" data-tab="plan" aria-controls="pl-plan" aria-selected="false" tabindex="-1">To-do list</button>
       <button type="button" role="tab" id="tab-revise" data-tab="revise" aria-controls="pl-revise" aria-selected="false" tabindex="-1">Revision schedule</button>
       <button type="button" role="tab" id="tab-exams" data-tab="exams" aria-controls="pl-exams" aria-selected="false" tabindex="-1">Mock exams</button>
       <button type="button" role="tab" id="tab-tracker" data-tab="tracker" aria-controls="pl-tracker" aria-selected="false" tabindex="-1">Study tracker</button>
-    </div>
+      </div>
+    </div></div>
+
+    <div class="wrap pl-body">
+    <!-- Overview: month calendar, the chosen day, subjects (planner-start.js) -->
+    <section id="pl-home" class="pl-panel" role="tabpanel" aria-labelledby="tab-home">
+      <div id="psHome"></div>
+    </section>
 
     <!-- To-do list -->
-    <section id="pl-plan" class="pl-panel" role="tabpanel" aria-labelledby="tab-plan">
+    <section id="pl-plan" class="pl-panel" role="tabpanel" aria-labelledby="tab-plan" hidden>
       <div class="pl-weekbar">
         <button type="button" class="pl-chip" data-week="-1" aria-label="Previous week">←</button>
         <b id="plWeekLabel"></b>
@@ -150,7 +165,18 @@
         <button type="button" class="pl-chip pl-danger" id="plClear">Clear everything</button>
       </div>
     </details>
+    </div>
   </main>
+
+  <!-- First-visit setup: intro, five questions, then the calendar builds (planner-start.js) -->
+  <div id="psStage" class="ps-stage" role="dialog" aria-modal="true" aria-labelledby="psTitle">
+    <div class="ps-top">
+      <span class="ps-mark"><img src="fresh.svg" width="30" height="30" alt="">Fresh Planner</span>
+      <ol class="ps-steps" id="psSteps"></ol>
+      <button type="button" class="ps-skip" id="psSkip" data-ps="skip">Skip for now</button>
+    </div>
+    <div class="ps-body" id="psBody"></div>
+  </div>
 
   <p class="pl-toast" id="plToast" role="status" hidden></p>
 

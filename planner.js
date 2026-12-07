@@ -50,15 +50,19 @@
   const $ = (s, r) => (r || document).querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const dayName = (k, opt) => parseDay(k).toLocaleDateString('en-GB', opt || { weekday: 'short', day: 'numeric', month: 'short' });
-  const subjOptions = (sel, blank) => (blank ? `<option value="">${blank}</option>` : '') + SUBJECTS.map((s) => `<option${s === sel ? ' selected' : ''}>${esc(s)}</option>`).join('');
+  // the subjects the student chose in setup (planner-start.js) come first in every subject list
+  function mySubjects() { try { const a = JSON.parse(localStorage.getItem('fresh:plan-start')), names = Object.fromEntries((window.FRESH_REVISION_SUBJECTS || []).map((s) => [s.id, s.name])); return (a && Array.isArray(a.mine) ? a.mine : []).map((id) => names[id]).filter((n) => SUBJECTS.includes(n)); } catch { return []; } }
+  const ordered = () => { const mine = mySubjects(); return mine.concat(SUBJECTS.filter((s) => !mine.includes(s))); };
+  const subjOptions = (sel, blank) => (blank ? `<option value="">${blank}</option>` : '') + ordered().map((s) => `<option${s === sel ? ' selected' : ''}>${esc(s)}</option>`).join('');
   function toast(msg) { const t = $('#plToast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => { t.hidden = true; }, 2600); }
 
   /* ---------- tabs ---------- */
-  const TABS = ['plan', 'revise', 'exams', 'tracker'];
+  const TABS = ['home', 'plan', 'revise', 'exams', 'tracker'];
   function showTab(id) {
-    if (!TABS.includes(id)) id = 'plan';
+    if (!TABS.includes(id)) id = 'home';
     TABS.forEach((t) => { $('#pl-' + t).hidden = t !== id; const b = $(`[data-tab="${t}"]`); b.setAttribute('aria-selected', t === id); b.tabIndex = t === id ? 0 : -1; });
     if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
+    document.dispatchEvent(new CustomEvent('planner:tab', { detail: id }));
   }
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (b) { showTab(b.dataset.tab); b.focus(); } });
   $('.pl-tabs').addEventListener('keydown', (e) => {
@@ -184,8 +188,14 @@
 
   /* ---------- start ---------- */
   function renderAll() { renderPlan(); renderExams(); renderTracker(); tick(); }
-  $('#plSubj').innerHTML = subjOptions('', 'No subject');
-  ['#plTSubj', '#plLSubj'].forEach((s) => { $(s).innerHTML = subjOptions(S.timer ? S.timer.subject : 'Mathematics'); });
+  function subjectLists() {
+    $('#plSubj').innerHTML = subjOptions($('#plSubj').value, 'No subject');
+    ['#plTSubj', '#plLSubj'].forEach((s) => { $(s).innerHTML = subjOptions(S.timer && s === '#plTSubj' ? S.timer.subject : $(s).value || ordered()[0]); });
+  }
+  subjectLists();
+  window.addEventListener('storage', (e) => { if (e.key === 'fresh:plan-start') subjectLists(); });
+  // for planner-start.js: switch tab, open a day in the to-do list, refresh the subject lists
+  window.FreshPlanner = { showTab, goDay(k) { if (/^\d{4}-\d{2}-\d{2}$/.test(k)) { day = k; renderPlan(); } showTab('plan'); }, subjectLists };
   $('#plLDate').value = today(); $('#plLDate').max = today();
   renderAll(); showTab(location.hash.slice(1));
   setInterval(() => { if (S.timer) tick(); if (today() !== renderAll.day) { renderAll.day = today(); renderExams(); renderTracker(); } }, 1000);
