@@ -449,7 +449,11 @@ test('G3: holding Space past 1000 ms starts the jetpack and release stops it', {
   fire(h.window, 'keyup', { key: ' ', code: 'Space', target: canvas });
   h.setClock(T0 + 1500);
   runFrame(h);
-  assert.equal(jetActive(h), false, 'releasing Space must stop the jetpack');
+  assert.equal(jetActive(h), true, 'release must not stop the jetpack mid-flight');
+  h.setClock(T0 + 4300);
+  runFrame(h);
+  assert.equal(jetActive(h), false, 'past jetpackEnd the jetpack lands');
+  assert.equal(jetCooling(h), true, 'landing starts the 7 s cooldown');
 });
 
 test('G3: repeated Space keydowns never restart the hold timer', { skip }, async () => {
@@ -493,8 +497,11 @@ test('G3: Shift fires the jetpack immediately and release starts cooldown', { sk
   fire(h.window, 'keyup', { key: 'Shift', code: 'ShiftLeft', target: canvas });
   h.setClock(T0 + 300);
   runFrame(h);
-  assert.equal(jetActive(h), false, 'releasing Shift must stop the jetpack');
-  assert.equal(jetCooling(h), true, 'releasing Shift must start the cooldown');
+  assert.equal(jetActive(h), true, 'release must not stop the jetpack mid-flight');
+  h.setClock(T0 + 3100);
+  runFrame(h);
+  assert.equal(jetActive(h), false, 'past jetpackEnd the jetpack lands');
+  assert.equal(jetCooling(h), true, 'landing starts the 7 s cooldown');
 });
 
 test('G3: W and J still require a 1 s hold', { skip }, async () => {
@@ -518,7 +525,11 @@ test('G3: W and J still require a 1 s hold', { skip }, async () => {
     fire(h.window, 'keyup', { key, code, target: canvas });
     h.setClock(T0 + 1500);
     runFrame(h);
-    assert.equal(jetActive(h), false, 'releasing ' + code + ' must stop the jetpack');
+    assert.equal(jetActive(h), true, code + ' release must not stop the jetpack mid-flight');
+    h.setClock(T0 + 4300);
+    runFrame(h);
+    assert.equal(jetActive(h), false, code + ' must land past jetpackEnd');
+    assert.equal(jetCooling(h), true, code + ' landing starts the cooldown');
   }
 });
 
@@ -546,7 +557,11 @@ test('G3: canvas pointer hold uses the same 1 s jetpack rule as Space', { skip }
   fire(canvas, 'pointerup', { pointerId: 2, currentTarget: canvas });
   h.setClock(T0 + 2750);
   runFrame(h);
-  assert.equal(jetActive(h), false, 'releasing the pointer must stop the jetpack');
+  assert.equal(jetActive(h), true, 'release must not stop the jetpack mid-flight');
+  h.setClock(T0 + 5600);
+  runFrame(h);
+  assert.equal(jetActive(h), false, 'past jetpackEnd the jetpack lands');
+  assert.equal(jetCooling(h), true, 'landing starts the 7 s cooldown');
 });
 
 test('G3: shop purchase debits FreshPoints and persists legacy ecbiz_* keys', { skip }, async () => {
