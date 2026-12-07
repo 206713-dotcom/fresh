@@ -7,6 +7,8 @@ import tempfile
 from urllib.request import urlretrieve
 
 from faster_whisper import WhisperModel
+from imageio_ffmpeg import get_ffmpeg_exe
+import numpy as np
 
 ROOT = Path(__import__("os").environ["SITE_ROOT"]) / "english-study-desk"
 SAMPLES = [("hullabaloo", "1"), ("hullabaloo", "25"), ("midsummer", "2.1"), ("midsummer", "5.1")]
@@ -53,7 +55,12 @@ with tempfile.TemporaryDirectory() as tmp:
         expected = words(" ".join(shot[3] for shot in storyboards[book][unit]))
         scores = []
         for path in results[i * 2:i * 2 + 2]:
-            segments, _ = model.transcribe(str(path), language="en", beam_size=3, condition_on_previous_text=False)
+            pcm = subprocess.check_output([
+                get_ffmpeg_exe(), "-v", "error", "-i", str(path),
+                "-ac", "1", "-ar", "16000", "-f", "f32le", "pipe:1",
+            ])
+            audio = np.frombuffer(pcm, dtype="<f4")
+            segments, _ = model.transcribe(audio, language="en", beam_size=3, condition_on_previous_text=False)
             spoken = words(" ".join(part.text for part in segments))
             scores.append(errors(expected, spoken))
         before, after = scores
