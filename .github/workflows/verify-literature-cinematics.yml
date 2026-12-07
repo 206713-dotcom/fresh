@@ -1,0 +1,45 @@
+name: Verify Literature illustrations and motion
+on:
+  push:
+    branches: [codex/render-literature-audio]
+    paths: ['.github/workflows/verify-literature-cinematics.yml']
+permissions:
+  contents: read
+jobs:
+  playback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: checks
+          sparse-checkout: /.literature-voice-verification/
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: codex/literature-cinematics
+          path: fresh
+          sparse-checkout: |
+            /english-study-desk/
+            /fresh-subject-header.css
+            /subjects/english/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Exercise every illustrated shot and both mobile players
+        working-directory: checks/.literature-voice-verification
+        env:
+          SITE_ROOT: ${{ github.workspace }}/fresh
+          FRAME_OUTPUT: ${{ runner.temp }}
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.56.1
+          npx playwright install chromium --only-shell --with-deps
+          node check-film.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: representative-literature-frames
+          path: |
+            ${{ runner.temp }}/hullabaloo.png
+            ${{ runner.temp }}/midsummer.png
+          if-no-files-found: error
