@@ -1,0 +1,42 @@
+name: Verify prepared Economics answers
+on:
+  push:
+    branches: [codex/verify-economics-prepared-answers]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test subjects/economics/tests/marking-evidence.test.mjs subjects/economics/tests/model-answers.test.mjs
+      - run: npm install --no-save --no-package-lock playwright && npx playwright install --with-deps chromium
+      - name: Open answers without downloading a model
+        run: |
+          cat > subjects/economics/tests/.prepared-smoke.cjs <<'EOF'
+          const code = require('node:fs').readFileSync(__dirname + '/photo-camera.test.cjs', 'utf8');
+          eval(code.slice(0, code.indexOf('(async () => {\n  const dir')) + `
+          (async () => {
+            const {server, origin} = await serve();
+            let browser;
+            try {
+              browser = await chromium.launch();
+              await verifyModelUI(browser, origin);
+              const page = await browser.newPage();
+              await page.route('**/*', route => route.request().url().startsWith(origin) ? route.continue() : route.abort());
+              await page.goto(origin + economics + 'index.html#practice/question/0455-C03-P2R-M08-0008');
+              await page.getByText('Show model answer', {exact:true}).click();
+              const response = page.locator('[data-model-answer] [data-ready=true]');
+              await response.getByText(/^However,/).waitFor();
+              assert((await response.locator('p').count()) >= 3);
+              const downloaded = await page.evaluate(() => performance.getEntriesByType('resource').some(item => /trained-marker|wllama|gguf/.test(item.name)));
+              assert.equal(downloaded, false);
+              console.log('Passed prepared two-sided essay without AI assets');
+            } finally {
+              await browser?.close();
+              server.close();
+            }
+          })().catch(error => {console.error(error); process.exitCode = 1;});`);
+          EOF
+          node subjects/economics/tests/.prepared-smoke.cjs
