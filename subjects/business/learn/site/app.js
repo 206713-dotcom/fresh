@@ -347,6 +347,11 @@
   function vPractice(paper) {
     document.title = 'Exam practice · EcBiz Business';
     const P = Object.assign({ unit: '1', at: {}, q: '' }, store.get('biz.pr', {}));
+    /* A saved search (P.q) would otherwise filter/hide cases the moment the
+       practice page loads in a new session, before the student has typed
+       anything in this visit. Clear it so the first load always shows every
+       case; the student can search again if they want. */
+    P.q = '';
     view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Exam practice']])}<header class="page-head"><p class="kicker">Cambridge IGCSE Business</p><h1>Exam practice</h1><p>Every practice case, in one place. Write your answers and the local AI marks them on your device using the Cambridge rules for knowledge, application, analysis and evaluation, then shows you how to reach full marks.</p></header>
       <div id="prBank">
       <div id="prAi"></div>

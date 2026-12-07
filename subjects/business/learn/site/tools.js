@@ -166,6 +166,8 @@
     document.title = `${t[1]} · EcBiz Business`;
     host.innerHTML = shell(name, t);
     const root = host.querySelector('.bt-page'), body = root.querySelector('.bt-body'), cleans = [];
+    /* Scroll the active tool chip into view on the horizontal nav row (phone). */
+    try { const on = root.querySelector('.bt-jump .chip.is-on'); if (on) on.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' }); } catch (e) { }
     root.addEventListener('click', e => { const u = e.target.closest('[data-bt-unit]'); if (u) practiceUnit(u.dataset.btUnit); });
     const ctx = { root, body, arg: arg == null ? '' : String(arg), cleanup: f => cleans.push(f), alive: () => root.isConnected };
     try { const r = PAGES[name](ctx); if (typeof r === 'function') cleans.push(r); else if (r && typeof r.then === 'function') r.catch(err => fail(body, err)); }
