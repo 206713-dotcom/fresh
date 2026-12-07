@@ -35,7 +35,7 @@ async function serve(req, res) {
 
 (async () => {
   const server = createServer(serve).listen(port, "127.0.0.1");
-  const browser = await chromium.launch({ headless: true, args: ["--autoplay-policy=no-user-gesture-required"] });
+  const browser = await chromium.launch({ channel: "chrome", headless: true, args: ["--autoplay-policy=no-user-gesture-required"] });
   try {
     const page = await browser.newPage({ viewport: { width: 375, height: 800 } });
     const errors = [], failed = [], voices = [];
@@ -57,15 +57,19 @@ async function serve(req, res) {
           }, { once: true });
         });
         const track = video.querySelector("track");
+        await Promise.race([
+          video.play(),
+          new Promise((_, reject) => setTimeout(() => reject(new Error("Timed out starting video")), 8500)),
+        ]);
         if (track.readyState !== 2) {
           const loaded = new Promise((resolve, reject) => {
-            track.addEventListener("load", resolve, { once: true });
-            track.addEventListener("error", reject, { once: true });
+            const timeout = setTimeout(() => reject(new Error("Timed out loading captions")), 5500);
+            track.addEventListener("load", () => { clearTimeout(timeout); resolve(); }, { once: true });
+            track.addEventListener("error", () => { clearTimeout(timeout); reject(new Error("Could not load captions")); }, { once: true });
           });
           track.track.mode = "hidden";
           await loaded;
         }
-        await video.play();
         const cues = [...track.track.cues];
         const seeked = wait("seeked");
         video.currentTime = video.duration / 2;
