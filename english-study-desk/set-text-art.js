@@ -1,462 +1,690 @@
 const setTextArt = (() => {
-  const SEED = "#f1cc86";
-  const DARK = "#152932";
-  const LEAF = "#4c8976";
-  const PINK = "#ed9b9a";
-  const CREAM = "#fff1ce";
-  const BLUE = "#85b8cc";
+  const width = 640;
+  const height = 320;
+  const base = new URL(".", document.currentScript.src);
+  const images = new Map();
+  const packs = new Map();
+  const flavors = {
+    official: ["chawla", "saturate(.48) brightness(.91)"],
+    visitor: ["boy", "sepia(.34) saturate(.7)"],
+    visitor2: ["pinky", "hue-rotate(-65deg) saturate(.68)"],
+    visitor3: ["kulfi", "hue-rotate(40deg) saturate(.66)"],
+    player: ["lysander", "saturate(.69) brightness(.83)"],
+    player2: ["demetrius", "hue-rotate(22deg) saturate(.7)"],
+    fairy: ["titania", "hue-rotate(34deg) saturate(.75)"],
+  };
+  const palettes = {
+    town: ["#d3ac7b", "#634731"], home: ["#9e755d", "#352724"],
+    post: ["#7a7e66", "#393b31"], roof: ["#48455e", "#282936"],
+    tree: ["#869360", "#343d25"], orchard: ["#b89564", "#59432f"],
+    kitchen: ["#aeb080", "#4e3725"], wedding: ["#ae8051", "#3e261e"],
+    palace: ["#cbc19c", "#686456"], woods: ["#3b5762", "#152e32"],
+    bower: ["#4b5774", "#212d3f"], stage: ["#70473d", "#291d23"],
+    workshop: ["#9b8271", "#43322b"], dawn: ["#9b9b81", "#4a5447"],
+    office: ["#a39b75", "#4b4d34"], station: ["#bca079", "#695542"],
+  };
+  const clamp = (value) => Math.min(1, Math.max(0, value));
+  const smooth = (value) => clamp(value) ** 2 * (3 - 2 * clamp(value));
+  const mix = (from, to, fraction) => from + (to - from) * fraction;
+  const progressBetween = (value, from, to) => smooth((value - from) / (to - from));
+  const random = (seed) => ((Math.sin(seed * 91.341) * 17289.529) % 1 + 1) % 1;
+  const drift = (value, span) => ((value % span) + span) % span;
+  const seedCloud = Array.from({ length: 92 }, (_, i) =>
+    [random(i + 19), random(i + 131), random(i + 253), random(i + 411)]);
 
-  function paint(canvas, shot, drama, phase = 0, progress = 0) {
-    const [motif, action] = shot;
-    const move = (start, end, from, to) => {
-      const fraction = Math.min(1, Math.max(0, (progress - start) / (end - start)));
-      return from + (to - from) * fraction * fraction * (3 - 2 * fraction);
-    };
-    const wave = (speed = 1, offset = 0) => phase ? Math.sin(phase * speed + offset) : 0;
-    const motion = (...names) => names.includes(action);
-    const pursuit = motion("pursue", "raid", "escape");
-    const camera = move(0, 1, 1, motion("reveal", "spell", "claim", "discover") ? 1.11 : 1.035);
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    const { width, height } = canvas;
-    ctx.clearRect(0, 0, width, height);
-    ctx.save();
-    ctx.scale(width / 640, height / 320);
-    ctx.translate(320, 151);
-    ctx.scale(camera, camera);
-    ctx.translate(-320, -151);
-    ctx.lineJoin = "round";
-    ctx.lineCap = "round";
+  function register(files) {
+    return Promise.all(Object.entries(files).map(([name, src]) => new Promise((resolve) => {
+      const image = new Image();
+      image.onload = () => {
+        images.set(name, image);
+        resolve();
+      };
+      image.onerror = resolve;
+      image.src = "data:image/webp;base64," + src;
+    })));
+  }
 
-    function path(points, fill, stroke, weight = 2) {
+  function loadPack(pack) {
+    if (!packs.has(pack)) {
+      packs.set(pack, new Promise((resolve) => {
+        const script = document.createElement("script");
+        script.src = new URL("film-" + pack + ".js?v=1", base);
+        script.fetchPriority = "low";
+        script.onload = () => {
+          Promise.resolve(script.dataset.pack === pack && setTextArt.loaded[pack]).then(resolve);
+          script.remove();
+        };
+        script.onerror = () => {
+          packs.delete(pack);
+          script.remove();
+          resolve();
+        };
+        document.head.append(script);
+      }));
+    }
+    return packs.get(pack);
+  }
+
+  function preload(drama, refresh) {
+    const pack = drama ? "dream" : "shahkot";
+    void loadPack(pack + "-opening").then(() => {
+      refresh();
+      void loadPack(pack).then(refresh);
+    });
+  }
+
+  function pen(ctx) {
+    function line(points, color, weight = 1) {
       ctx.beginPath();
-      points.forEach(([x, y], index) => index ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
-      if (fill) {
-        ctx.closePath();
-        ctx.fillStyle = fill;
-        ctx.fill();
-      }
-      if (stroke) {
-        ctx.strokeStyle = stroke;
-        ctx.lineWidth = weight;
+      points.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+      ctx.lineWidth = weight;
+      ctx.strokeStyle = color;
+      ctx.stroke();
+    }
+    function shape(points, fill, edge) {
+      ctx.beginPath();
+      points.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+      if (edge) {
+        ctx.strokeStyle = edge;
+        ctx.lineWidth = 1;
         ctx.stroke();
       }
     }
-
-    function oval(x, y, rx, ry, fill, turn = 0) {
+    function ellipse(x, y, rx, ry, fill, angle = 0) {
       ctx.beginPath();
-      ctx.ellipse(x, y, rx, ry, turn, 0, Math.PI * 2);
+      ctx.ellipse(x, y, rx, ry, angle, 0, Math.PI * 2);
       ctx.fillStyle = fill;
       ctx.fill();
     }
-
-    function rect(x, y, w, h, fill) {
+    function rectangle(x, y, w, h, fill) {
       ctx.fillStyle = fill;
       ctx.fillRect(x, y, w, h);
     }
-
-    function star(x, y, size, color) {
-      path([[x - size,y],[x - 2,y - 2],[x,y - size],[x + 2,y - 2],
-        [x + size,y],[x + 2,y + 2],[x,y + size],[x - 2,y + 2]], color);
+    function gradient(x, y, w, h, light, dark) {
+      const color = ctx.createLinearGradient(x, y, x + w, y + h);
+      color.addColorStop(0, light);
+      color.addColorStop(1, dark);
+      return color;
     }
-
-    function envelope(x, y, scale, color, angle) {
+    function shadow(x, y, rx, ry, alpha) {
       ctx.save();
       ctx.translate(x, y);
-      ctx.rotate(angle);
-      ctx.scale(scale, scale);
-      rect(-46, -29, 92, 58, color);
-      path([[-45,-28],[0,7],[45,-28]], null, "#95634e");
-      path([[-45,28],[-13,-2]], null, "#95634e");
-      path([[45,28],[13,-2]], null, "#95634e");
-      oval(0, 7, 8, 8, "#b65058");
+      ctx.scale(1, ry / rx);
+      const color = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+      color.addColorStop(0, "rgba(21,15,14," + alpha + ")");
+      color.addColorStop(1, "rgba(21,15,14,0)");
+      ellipse(0, 0, rx, rx, color);
       ctx.restore();
     }
-
-    function person(x, y, scale, clothes, facing = 1, walking = 0) {
+    function picture(name, x, y, w, h, facing = 1, tilt = 0) {
+      const image = images.get(name);
+      if (!image || w <= 0 || h <= 0) return false;
       ctx.save();
       ctx.translate(x, y);
-      ctx.scale(facing * scale, scale);
-      const skin = "#b97758";
-      oval(0, 78, 27, 6, "#192d35");
-      path([[-12,22],[-21+walking,71]], null, DARK, 12);
-      path([[11,22],[22-walking,71]], null, DARK, 12);
-      path([[-10,-30],[-24,-12],[-25,29],[18,29],[22,-13],[11,-30]], clothes);
-      path([[16,-21],[28,-1],[43-walking,-7+walking]], null, clothes, 8);
-      oval(45-walking,-7+walking,5,5,skin);
-      oval(0,-46,16,19,skin);
-      oval(-6,-54,13,12,DARK,-.4);
-      oval(7,-46,2,2,DARK);
+      ctx.scale(facing, 1);
+      ctx.rotate(tilt);
+      ctx.drawImage(image, -w / 2, -h / 2, w, h);
       ctx.restore();
+      return true;
     }
+    return { line, shape, ellipse, rectangle, gradient, shadow, picture };
+  }
 
-    function tree(x, y, scale, color, fruit = false) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.scale(scale, scale);
-      path([[-22,0],[-8,-63],[-20,-104],[-68,-143],[-59,-151],[-12,-122],[-5,-167],[10,-167],[11,-112],[53,-151],[63,-143],[16,-85],[22,0]], "#735649");
-      ctx.rotate(wave(1.7) * .022);
-      [[-63,-145,47,33],[-32,-172,49,38],[14,-171,49,45],[65,-153,46,28],
-        [45,-187,39,29],[-65,-175,38,24],[0,-209,44,21]].forEach(([cx,cy,rx,ry],i) => {
-        oval(cx, cy, rx, ry, i % 3 === 0 ? color : (i % 3 === 1 ? "#427e65" : "#2e655b"));
-      });
-      if (fruit) [[-46,-151],[-12,-187],[15,-152],[65,-153],[-68,-186],[44,-194]].forEach(([cx,cy]) =>
-        oval(cx,cy,6,7,SEED,-.4));
-      ctx.restore();
+  function backdrop(ctx, draw, place, effect, progress) {
+    const image = images.get(place);
+    if (image) {
+      ctx.drawImage(image, -28, -17, width + 56, height + 34);
+    } else {
+      const [light, dark] = palettes[place];
+      draw.rectangle(-30, -20, 700, 360, draw.gradient(0, 0, 0, 320, light, dark));
+      draw.shape([[0, 225], [130, 167], [294, 224], [488, 183], [640, 216], [671, 350], [-30, 350]], dark);
     }
-
-    function monkey(x, y, scale) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.scale(scale, scale);
-      ctx.beginPath();
-      ctx.moveTo(19,22);
-      ctx.bezierCurveTo(89,56,94,-47+wave(5)*15,53,-41+wave(5)*15);
-      ctx.strokeStyle = "#b5b4ae";
-      ctx.lineWidth = 7;
-      ctx.stroke();
-      oval(-18,35,26,11,"#8892a0",-.22);
-      oval(6,10,33,29,"#adb0b2",.38);
-      oval(-13,-15,10,10,"#d2b4a0");
-      oval(-31,-13,27,25,"#adb0b2");
-      oval(-38,-9,17,15,DARK);
-      oval(-45,-14,2.3,2.3,CREAM);
-      oval(-34,-16,2.3,2.3,CREAM);
-      ctx.restore();
+    if (effect === "relief" || effect === "rain") {
+      draw.rectangle(-30, -20, 700, 360, `rgba(42,60,74,${.38 * progressBetween(progress, .14, .6)})`);
     }
+    if (effect === "blessing" || effect === "bow") {
+      draw.rectangle(-30, -20, 700, 360, "rgba(28,37,53,.37)");
+    }
+  }
 
-    function building(x, y, w, h, color) {
-      path([[x-8,y],[x+w/2,y-37],[x+w+8,y]], PINK);
-      rect(x,y,w,h,color);
-      for (let i = 12; i + 10 < w; i += 26) {
-        rect(x+i,y+16,13,24,DARK);
-        rect(x+i+1,y+17,11,8,SEED);
+  function actor(ctx, draw, figure, p, time, effect, effectCue) {
+    const { name, height: h, pose, facing, to } = figure;
+    const [key, filter] = flavors[name] || [name, "none"];
+    const image = images.get(key);
+    const motion = pose === "jump" || pose === "climb" ? effectCue : p;
+    const travel = progressBetween(motion, .08, pose === "bow" ? .49 : .87);
+    const stepping = to ? Math.sin(travel * Math.max(4, Math.abs(to[0] - figure.x) / 15)) : 0;
+    const x = to ? mix(figure.x, to[0], travel) : figure.x;
+    const y = to ? mix(figure.y, to[1], travel) : figure.y;
+    const hop = pose === "jump" ? Math.sin(Math.PI * travel) * (effect === "fall" ? 21 : 46) : 0;
+    const bob = to ? Math.abs(stepping) * 3 : Math.sin(time * 1.65 + x) * 1.1;
+    const slouch = pose === "wake" ? (1 - progressBetween(p, .22, .76)) * 1.17 :
+      pose === "sleep" ? 1.42 : pose === "duck" ? Math.sin(Math.PI * travel) * .89 :
+        pose === "bow" ? Math.sin(Math.PI * progressBetween(p, .57, .97)) * .86 : 0;
+    const knees = pose === "perch" ? .85 : pose === "ride" ? .81 : 1;
+    const roll = slouch + (pose === "climb" ? -.17 : pose === "jump" ? -.14 : stepping * .025);
+    const gesture = ["gesture", "read", "reach"].includes(pose)
+      ? Math.sin(2 * Math.PI * effectCue) * .24 : 0;
+    if (name === "newborn") {
+      if (effectCue > .22) {
+        draw.ellipse(x, y - 12, 19, 9, "#d2b387", -.22);
+        draw.ellipse(x + 12, y - 15, 5.5, 5.5, "#a87759");
+        draw.line([[x - 9, y - 14], [x + 2, y - 7], [x + 10, y - 12]], "#b3926c");
       }
-      rect(x+w/2-9,y+h-31,18,31,DARK);
+      return;
     }
-
-    function van(x, y, color, kind) {
-      const h = kind === "train" ? 70 : 56;
-      path([[x,y],[x,y-h],[x+103,y-h],[x+127,y-30],[x+132,y]],color);
-      rect(x+92,y-h+9,16,kind === "train" ? 27 : 18,DARK);
-      for (let i=0; i < 3; i++) rect(x+11+i*24,y-h+9,18,18,CREAM);
-      rect(x,y-14,132,5,SEED);
-      oval(x+25,y+1,12,12,DARK);
-      oval(x+105,y+1,12,12,DARK);
-      oval(x+25,y+1,4,4,CREAM);
-      oval(x+105,y+1,4,4,CREAM);
-      if (kind === "icecream") {
-        path([[x+42,y-h],[x+27,y-h-42],[x+58,y-h-42]],SEED);
-        oval(x+42,y-h-47,19,17,PINK,.15);
+    if (!image) {
+      draw.shadow(x, y, h * .23, 5, .31);
+      draw.shape([[x - h * .12, y - h * .13], [x - h * .16, y - h * .64],
+        [x + h * .11, y - h * .7], [x + h * .15, y - h * .15]], "#554744");
+      draw.ellipse(x, y - h * .78, h * .09, h * .125, "#806451");
+      return;
+    }
+    const w = h * image.width / image.height;
+    const isDozing = pose === "sleep" || pose === "wake";
+    const laid = Math.min(1, slouch / 1.4);
+    const isPerched = pose === "perch" || pose === "climb" && travel > .9;
+    if (!isPerched) draw.shadow(x - facing * laid * h * .23, y + 2, h * (.24 + laid * .27), 7, .57);
+    if (effect === "splash" && name === "sampath" && effectCue >= .70 || effect === "fall" && name === "spy" && effectCue >= .72) return;
+    const donkey = name === "bottom" && (effect === "donkey" ||
+      effect === "transform" && effectCue > .49 || effect === "undo" && effectCue < .49);
+    ctx.save();
+    ctx.translate(x, y - bob - hop);
+    ctx.scale(facing, knees);
+    ctx.rotate(-roll);
+    if (isDozing) ctx.translate(laid * h * .38, 0);
+    if (filter !== "none") ctx.filter = filter;
+    if (donkey) {
+      const cut = image.height * .212;
+      ctx.drawImage(image, 0, cut, image.width, image.height - cut, -w / 2, -h * .788, w, h * .788);
+      draw.picture("donkey", w * .025, -h * .88, h * .35, h * .39, 1, gesture);
+    } else if (pose === "walk" || pose === "climb" || pose === "ride") {
+      // Overlapping sprite bands keep knees and shoulders moving at different points in the footfall.
+      const split = .70;
+      const step = stepping * w * .12;
+      ctx.drawImage(image, 0, image.height * split, image.width / 2, image.height * (1 - split),
+        -w / 2 - step, -h * (1 - split), w / 2 + Math.abs(step), h * (1 - split));
+      ctx.drawImage(image, image.width / 2, image.height * split, image.width / 2, image.height * (1 - split),
+        step, -h * (1 - split), w / 2 - Math.abs(step) / 2, h * (1 - split));
+      ctx.drawImage(image, 0, 0, image.width, image.height * (split + .025),
+        -w / 2 + step * .23, -h, w, h * (split + .025));
+    } else {
+      ctx.drawImage(image, -w / 2, -h, w, h);
+    }
+    ctx.filter = "none";
+    if (pose === "read") {
+      const left = w * .24;
+      const top = -h * .54 + gesture * 6;
+      draw.shape([[left, top], [left + 26, top - 4], [left + 26, top + 26], [left + 3, top + 27]], "#e1d3ac", "#867257");
+      for (let row = 1; row < 6; row++) {
+        draw.line([[left + 6, top + row * 4], [left + 22, top + row * 4 - 1]], "#9b8b74", .65);
       }
     }
-
-    function bottle(x, y, turn) {
-      ctx.save();
-      ctx.translate(x,y);
-      ctx.rotate(turn);
-      path([[-19,45],[-21,-14],[-9,-27],[-8,-49],[8,-49],[9,-27],[21,-14],[19,45]], "#ae714b");
-      rect(-10,-53,20,7,CREAM);
-      rect(-17,0,34,23,SEED);
-      path([[-10,11],[10,11]],null,"#744838",3);
-      ctx.restore();
-    }
-
-    function plane(x, y) {
-      path([[x,y],[x+57,y+16],[x+81,y+9],[x+72,y+20],[x+50,y+24],
-        [x+39,y+34],[x+32,y+34],[x+35,y+23],[x,y+9]],CREAM);
-    }
-
-    function sparkTrail(x, y, length = 54) {
-      for (let i = 0; i < 7; i++) {
-        const drift = (phase * 21 + i * 13) % length;
-        star(x + i * 12 + wave(4,i)*6, y - drift, 3+i%3, i%2 ? SEED : CREAM);
-      }
-    }
-
-    function personEntering(x, y, to, color, size, facing = 1) {
-      person(move(0,.68,x,to), y - Math.abs(wave(9))*3, size, color, facing, wave(9)*12);
-    }
-
-    const sky = ctx.createLinearGradient(0,0,0,320);
-    sky.addColorStop(0, motion("heat") ? "#785846" : drama ? "#171934" : "#203e45");
-    sky.addColorStop(1, drama ? "#47456a" : "#637a68");
-    rect(0,0,640,320,sky);
-    const moon = drama || ["roof","guava","sleep"].includes(motif);
-    oval(494,78,41,41,moon ? CREAM : SEED);
-    if (moon) oval(511,66,37,38,drama ? "#20233f" : "#294951");
-    for (let i=0; i<35; i++) {
-      const x=(i*133+47)%633;
-      const y=(i*89+26)%171;
-      ctx.globalAlpha = .24 + (Math.sin(phase*1.6+i)+1)*.15;
-      star(x,y, i%7===0 ? 5 : 2, moon ? CREAM : SEED);
-    }
-    ctx.globalAlpha = 1;
-    path([[0,249],[0,155],[92,174],[173,129],[275,186],[370,142],[444,164],[524,126],[640,184],[640,320],[0,320]],drama ? "#33375a" : "#4f7260");
-    path([[0,211],[93,187],[192,223],[320,189],[455,222],[549,186],[640,216],[640,320],[0,320]],drama ? "#2c314b" : "#375d57");
-    oval(321,287,236,17,"#223d43");
-
-    switch (motif) {
-      case "drought":
-      case "rain": {
-        const raining = motif === "rain" || (action === "renewal" && progress > .46);
-        building(160,202,105,62,CREAM);
-        building(264,186,134,78,"#ceaa78");
-        for (let i=0; raining && i<68; i++) {
-          const x=(i*83+9)%640, y=(i*43+phase*53)%264;
-          path([[x,y],[x-7,y+12]],null,BLUE,1.6);
-        }
-        if (raining) {
-          const flight = move(.04,.85,-75,610);
-          plane(flight,45);
-          const drop = move(.25,.84,-38,217);
-          path([[383,drop],[400,drop-31],[417,drop]],null,CREAM,2);
-          rect(383,drop,34,22,SEED);
-        } else {
-          for(let i=0;i<5;i++) path([[225+i*18,256],[262+i*12,273],[236+i*25,295]],null,"#d1a47e",2);
-          oval(489,93,49+wave(2)*3,45,SEED);
-        }
-        personEntering(524,217,448,PINK,.56,-1);
-        break;
-      }
-      case "roof":
-      case "house":
-        building(186,151,263,138,"#c89970");
-        if (motif === "roof") {
-          personEntering(257,103,349,SEED,.69);
-          plane(move(0,.94,-85,640),63);
-        } else {
-          personEntering(275,231,321,PINK,.69);
-          personEntering(463,240,411,LEAF,.56,-1);
-          const spin = phase * (action === "fan" ? 8 : 2);
-          for (let i=0; i<3; i++) {
-            const angle = spin+i*Math.PI*2/3;
-            oval(323+Math.cos(angle)*12,147+Math.sin(angle)*11,11,4,CREAM,angle);
-          }
-        }
-        break;
-      case "letters":
-        rect(169,203,300,52,"#95634e");
-        rect(185,252,17,40,"#785042");
-        rect(433,252,17,40,"#785042");
-        envelope(move(0,.7,218,274),move(0,.7,199,159),1.45,CREAM,-.28+wave(2)*.08);
-        if (motion("open","reveal","write")) {
-          const page = move(.18,.73,173,89);
-          rect(232,page,74,48,CREAM);
-          for(let i=0;i<3;i++) rect(244,page+12+i*9,43-i*4,2,"#95634e");
-        }
-        envelope(move(.1,.9,395,456),132+wave(3)*7,1.25,SEED,.22+wave(2)*.12);
-        envelope(368,205,.63,PINK,.1);
-        break;
-      case "wedding":
-        path([[142,244],[142,105],[492,105],[492,244]],null,PINK,10);
-        for(let i=0;i<13;i++) oval(154+i*27,105+Math.sin(i/12*Math.PI)*28,6,9,i%2?PINK:SEED);
-        oval(318,253,130,21,BLUE);
-        if (action === "splash") {
-          for (let i=0;i<12;i++) {
-            const arc = Math.sin(move(.27,.8,0,Math.PI));
-            oval(318+(i-6)*arc*13,250-arc*(43+i%3*12),3,5,CREAM);
-          }
-        }
-        person(move(0,.66,205,323),motion("splash") ? move(.3,.62,181,255) : 181-wave(5)*9,.65,PINK,1,14*wave(5));
-        break;
-      case "tree":
-      case "crowd":
-      case "stall":
-        tree(motif==="stall"?421:319,272,1.08,LEAF,true);
-        person(motif==="stall"?423:323,action === "climb" ? move(.05,.69,265,122) : 122+wave(2)*2,.45,SEED,1,action === "climb" ? wave(7)*15 : 0);
-        if(motif==="crowd") {
-          [124,187,257,418,490].forEach((x,i)=>{
-            const towardsTree = x<320 ? 1 : -1;
-            personEntering(x-towardsTree*90,234,x,[PINK,BLUE,CREAM,LEAF,SEED][i],.48,towardsTree);
-          });
-          if (action === "ladder") for(let i=0;i<8;i++)
-            path([[315-i*6,149+i*14],[346-i*6,149+i*14]],null,SEED,3);
-        } else if (motif==="stall") {
-          rect(112,220,164,53,"#94614e");
-          path([[100,202],[132,164],[263,164],[291,202]],PINK);
-          rect(115,202,7,43,SEED);
-          rect(271,202,7,43,SEED);
-          [142,181,222,248].forEach((x,i)=>oval(x+wave(3,i)*3,221,12,8,SEED));
-          if (motion("trade","build")) {
-            personEntering(30,229,116,PINK,.55);
-            oval(move(.3,.8,116,206),move(.3,.8,216,191)+wave(8)*4,7,6,SEED);
-          }
-        } else {
-          if (action === "build") building(56,214,136,57,"#969fa4");
-          else if (action === "climb") van(move(0,.8,76,-140),268,BLUE,"bus");
-          else if (action === "forage") personEntering(70,237,215,PINK,.58);
-          if (action === "leap") monkey(move(.03,.75,120,288),206-Math.abs(wave(5))*57,.59);
-        }
-        break;
-      case "icecream":
-        van(motion("departure","arrive") ? move(0,.83,action === "departure" ? 191 : -140,action === "departure" ? 656 : 191) : 191,262-wave(4)*2,BLUE,"icecream");
-        personEntering(505,211,405,PINK,.74,-1);
-        person(351+(pursuit ? wave(4)*29 : 0),221,.60,SEED,1,pursuit ? wave(9)*14 : 0);
-        break;
-      case "pot":
-        path([[231,243],[248,202],[262,226],[279,186],[297,235],[319,192],[333,231],[365,208],[386,251]],PINK);
-        path([[221,176],[238,230],[270,250],[370,250],[403,229],[420,176]],"#704859");
-        oval(320,177,107,22,DARK);
-        oval(320,175,80,12,"#d68a64");
-        if (action === "spy") {
-          personEntering(573,170,440,LEAF,.73,-1);
-          path([[418,139],[525,105]],null,"#785345",8);
-        }
-        if (motion("stir","hunger")) path([[329+wave(4)*40,176],[377+wave(4)*42,97]],null,SEED,7);
-        for(let i=0;i<5;i++) {
-          const x=270+i*24+Math.sin(phase*2+i)*7;
-          path([[x,158],[x-8,139],[x+9,117],[x+3,96]],null,CREAM,2);
-        }
-        break;
-      case "bottle":
-      case "monkey": {
-        path([[114,249],[513,232]],null,"#785345",17);
-        const leap = Math.abs(wave(5)) * (motion("leap","steal","carry","raid") ? 55 : 17);
-        const monkeyX = move(0,.93,motion("carry") ? 253 : 515,motion("carry") ? -94 : 294);
-        monkey(monkeyX,201-leap,1.35);
-        monkey(move(.11,.94,575,447),209-Math.abs(wave(6))*31,.88);
-        if (motion("steal","carry")) oval(monkeyX-63,202-leap,action==="carry"?16:11,9,action==="carry"?LEAF:CREAM);
-        if (motif==="bottle") {
-          bottle(move(0,.8,154,183),212-wave(3)*4,motion("tumble") ? move(.1,.8,-.32,1.6) : -.32);
-          bottle(211,224,.28+wave(4)*.17);
-        } else {
-          tree(127,248,.61,LEAF);
-          tree(531,241,.64,LEAF);
-        }
-        break;
-      }
-      case "train":
-      case "convoy": {
-        path([[89,276],[560,276]],null,CREAM,3);
-        if (motif==="train") path([[89,285],[560,285]],null,BLUE,3);
-        const roll = move(0,.82,action==="departure"?90:-220,action==="departure"?460:action==="stall"?-48:0);
-        van(122+roll,251,motif==="train"?PINK:BLUE,motif==="train"?"train":"icecream");
-        van(276+roll,251,LEAF,motif==="train"?"train":"bus");
-        van(430+roll,251,motif==="train"?BLUE:SEED,motif==="train"?"train":"bus");
-        if (motion("escape","raid","commute")) personEntering(140,222,337,PINK,.68);
-        if (action === "stall") rect(271,249,44,26,SEED);
-        break;
-      }
-      case "net": {
-        person(452,210,.82,SEED,-1);
-        ctx.save();
-        ctx.translate(405,242);
-        ctx.rotate(move(0,.67,-.35,.23)+wave(3)*.16);
-        ctx.translate(-405,-242);
-        path([[148,104],[406,242]],null,"#a97550",8);
-        oval(159,112,59,34,SEED,.24);
-        oval(159,112,54,29,"#42635b",.24);
-        for(let i=0;i<7;i++) path([[110+i*14,97],[121+i*15,136]],null,CREAM,1);
-        path([[111,108],[208,127]],null,CREAM,1);
-        path([[119,120],[200,140]],null,CREAM,1);
-        ctx.restore();
-        if (action === "pigeon") {
-          const x=move(.07,.84,306,584);
-          const flap=wave(13)*20;
-          oval(x,119,17,8,LEAF,-.2);
-          path([[x-3,121],[x-22,103-flap],[x-5,107],[x+12,120]],LEAF);
-        } else monkey(move(.08,.9,278,78),226-Math.abs(wave(5))*27,.75);
-        break;
-      }
-      case "guava":
-        ctx.save();
-        ctx.translate(320,170);
-        ctx.rotate(wave(2)*.06);
-        ctx.translate(-320,move(0,.9,-141,-170));
-        oval(319,171,87,91,"#35634d",-.17);
-        oval(312,164,78,82,"#9ab16e",-.17);
-        oval(336,139,15,10,"#7f533d",.3);
-        path([[321,90],[330,65],[346,50]],null,"#92674c",8);
-        oval(353,65,34,13,LEAF,-.34);
-        ctx.restore();
-        sparkTrail(228,251,50);
-        break;
-      case "court":
-      case "office":
-        path([[190,133],[320,75],[450,133]],SEED);
-        rect(185,133,270,14,motif==="court"?CREAM:BLUE);
-        for (let i=0;i<5;i++) rect(193+i*60,149,16,108,CREAM);
-        rect(175,257,290,14,SEED);
-        personEntering(185,224,244,PINK,.61);
-        personEntering(481,222,397,BLUE,.63,-1);
-        if (motion("news","brief","plan","claim")) envelope(move(.27,.83,246,373),209,.56,CREAM,-.1+wave(3)*.15);
-        break;
-      case "stage":
-      case "curtain":
-        rect(126,74,389,211,"#262546");
-        rect(116,256,409,25,"#aa6066");
-        const reveal=move(0,.48,action==="curtain"?-21:35,0);
-        path([[123,76],[278+reveal,76],[243+reveal,126],[217+reveal,229],[123,253]],"#a15368");
-        path([[518,76],[362-reveal,76],[396-reveal,126],[424-reveal,229],[518,253]],"#a15368");
-        path([[127,80],[231,103],[321,111],[412,103],[517,80]],null,SEED,6);
-        personEntering(238,204,290,SEED,.63);
-        personEntering(411,207,368,motif==="stage"?BLUE:PINK,.59,-1);
-        if (motif==="curtain") sparkTrail(407,168);
-        break;
-      case "flower":
-        path([[322,254],[317,161],[328,110]],null,LEAF,10);
-        oval(289,198,42,13,LEAF,.5);
-        oval(348,180,39,12,LEAF,-.53);
-        for(let i=0;i<6;i++) {
-          const angle=i*Math.PI/3 + phase*.06;
-          oval(326+42*Math.cos(angle),122+42*Math.sin(angle),32,19,i%2?PINK:"#c791c0",angle);
-        }
-        oval(326,122,22,22,SEED);
-        if (motion("spell","restore")) {
-          const y=move(.12,.72,110,205);
-          oval(move(.12,.72,383,429),y,6,11,BLUE);
-          sparkTrail(387,y+8);
-        } else star(422,119+wave(2)*6,17,CREAM);
-        break;
-      case "sleep":
-      case "dawn":
-        tree(149,260,.86,"#547493");
-        tree(490,258,.82,"#547493");
-        oval(318,248,110,15,LEAF,.04);
-        ctx.save();
-        ctx.translate(325,223);
-        ctx.rotate(motif==="dawn" ? move(.1,.8,-1.55,0) : -1.55);
-        person(0,0,.72,motif==="sleep"?PINK:BLUE);
-        ctx.restore();
-        if (motif==="sleep") sparkTrail(247,181);
-        else {
-          oval(324,move(0,.85,188,130),37,37,SEED);
-          path([[267,151],[239,151]],null,SEED,3);
-          path([[381,151],[409,151]],null,SEED,3);
-        }
-        break;
-      case "donkey": {
-        ctx.save();
-        ctx.translate(wave(3)*9,-Math.abs(wave(4))*6);
-        person(323,225,1.02,BLUE);
-        ctx.globalAlpha = action === "transform" ? move(.18,.59,0,1) : 1;
-        oval(325,167,32,28,"#a6a9c7",-.4);
-        oval(301,131,10,29,"#b8b5d1",-.48);
-        oval(333,127,10,29,"#b8b5d1",.32);
-        oval(341,179,23,16,CREAM,-.3);
-        oval(344,158,4,4,DARK);
-        ctx.restore();
-        personEntering(541,223,436,PINK,.62,-1);
-        sparkTrail(429,153);
-        break;
-      }
-      case "lovers":
-        [155,263,379,489].forEach((x,i) => {
-          const direction = i%2 ? -1 : 1;
-          const destination = x+(motion("part") ? -direction*48 : direction*45);
-          personEntering(x,214,destination,[PINK,BLUE,SEED,LEAF][i],.78,direction);
-        });
-        path([[183,177],[269,132],[356,176]],null,PINK,3);
-        path([[337,174],[419,126],[474,164]],null,SEED,3);
-        star(319,103,17,CREAM);
-        break;
-    }
-    for (let i=0;i<98;i++) {
-      ctx.globalAlpha = i%2 ? .11 : .06;
-      oval((i*79+137)%640,(i*43+8)%320,1.3,1,CREAM);
+    if (pose === "reach" || pose === "gesture") {
+      ctx.translate(w * .21, -h * .45);
+      ctx.rotate(-gesture * 1.8);
+      draw.line([[0, -2], [w * .15, -h * .035], [w * .21, -h * .053]], "#a17e58", Math.max(2, h * .031));
+      draw.ellipse(w * .21, -h * .053, h * .021, h * .013, "#b59571");
     }
     ctx.restore();
   }
-  return { paint };
+
+  function guava(draw, x, y, size, marked = false) {
+    draw.ellipse(x + size * .11, y + size * .14, size * .75, size * .88, "#4a5831", -.16);
+    draw.ellipse(x, y, size * .71, size * .85,
+      draw.gradient(x - size, y - size, size * 1.6, size * 1.7, "#ddd399", "#536736"), -.12);
+    for (const [a, b, c] of seedCloud.slice(0, 30)) {
+      const angle = a * Math.PI * 2;
+      const r = Math.sqrt(b) * size * .64;
+      draw.ellipse(x + Math.cos(angle) * r, y + Math.sin(angle) * r, .25 + c * size * .023, .65, "#68734255");
+    }
+    draw.line([[x + size * .13, y - size * .72], [x + size * .19, y - size]], "#61513a", Math.max(1, size * .065));
+    if (marked) draw.ellipse(x + size * .23, y - size * .14, size * .19, size * .12, "#785749", -.3);
+  }
+
+  function pot(draw, x, y, amount) {
+    draw.shadow(x, y + 31, 86, 13, .64);
+    draw.shape([[x - 78, y], [x - 71, y + 31], [x - 43, y + 48], [x + 43, y + 48], [x + 72, y + 29], [x + 78, y]],
+      draw.gradient(x - 78, y - 5, 142, 54, "#998a70", "#2d211b"), "#413126");
+    draw.ellipse(x, y - 1, 79, 17, "#988567");
+    draw.ellipse(x, y, 72, 12, "#453024");
+    draw.ellipse(x + 4, y + 2, 62, 8, "#a37442");
+    draw.line([[x - 47, y + 1], [x - 28, y + 6], [x + 28, y + 6], [x + 47, y + 2]], "#cba064", 1.4);
+    if (amount) draw.line([[x + amount, y + 2], [x - 22 + amount, y - 57]], "#a1794c", 4);
+  }
+
+  function vehicles(draw, effect, p, cue) {
+    const rail = effect === "train";
+    const trafficJam = ["blockade", "roadRaid"].includes(effect);
+    const iceCream = effect === "van" || effect === "departVan" || effect === "ear" || trafficJam;
+    if (rail) {
+      for (let i = 0; i < 12; i++) draw.line([[i * 60 - 18, 274], [i * 65 - 22, 301]], "#6d5d4e", 4);
+      draw.line([[-20, 279], [667, 278]], "#9a8e78", 3);
+      draw.line([[-20, 295], [667, 293]], "#8f816c", 4);
+    }
+    const vehicle = (x, y, body, kind) => {
+      const span = kind === "train" ? 266 : kind === "van" ? 155 : 193;
+      const h = kind === "van" ? 63 : 73;
+      draw.shadow(x + span / 2, y + 9, span * .57, 12, .65);
+      draw.shape([[x, y], [x, y - h + 9], [x + 10, y - h], [x + span - 26, y - h], [x + span - 4, y - h + 30], [x + span, y]], body, "#413e37");
+      draw.rectangle(x + 5, y - h + 42, span - 12, 7, "#e1c288a6");
+      for (let i = 0; i < (kind === "van" ? 2 : 5); i++) {
+        draw.rectangle(x + 11 + i * 29, y - h + 9, 24, 23,
+          draw.gradient(x, y - h + 9, 12, 24, "#969595", "#333b3c"));
+      }
+      draw.shape([[x + span - 58, y - h + 8], [x + span - 29, y - h + 8], [x + span - 16, y - h + 32], [x + span - 58, y - h + 32]], "#494d48", "#282c2e");
+      for (const ax of [x + 31, x + span - 34]) {
+        draw.ellipse(ax, y, 12, 12, "#232223");
+        draw.ellipse(ax, y, 5, 5, "#9e9381");
+        draw.line([[ax, y], [ax + 4 * Math.cos(p * 42), y + 4 * Math.sin(p * 42)]], "#555149", 1.4);
+      }
+      draw.rectangle(x + span - 7, y - 17, 6, 6, "#ead897");
+      if (kind === "van") {
+        draw.shape([[x + 65, y - h + 5], [x + 56, y - h - 20], [x + 76, y - h - 20]], "#c69b65", "#765d46");
+        draw.ellipse(x + 66, y - h - 25, 13, 10, "#e4baa2");
+      }
+    };
+    if (rail) {
+      const x = mix(-521, 268, progressBetween(p, .04, .91));
+      vehicle(x - 273, 273, "#465a54", "train");
+      vehicle(x, 273, "#4a635c", "train");
+      return;
+    }
+    if (trafficJam) {
+      vehicle(mix(-188, 122, progressBetween(p, .04, .48)), 264, "#655c44", "bus");
+      vehicle(mix(-452, -49, progressBetween(p, .04, .48)), 271, "#9b7854", "bus");
+    }
+    const departing = effect === "departVan" || effect === "bus" && cue > .64;
+    const arrival = progressBetween(p, .05, .34);
+    const x = effect === "escape" ? 226 : mix(iceCream ? 662 : -212, iceCream ? 336 : 275, arrival);
+    const exit = departing ? progressBetween(cue, .64, 1) * 305 : 0;
+    vehicle(x + exit, iceCream ? 268 : 257, iceCream ? "#739391" : "#9a7447", iceCream ? "van" : "bus");
+  }
+
+  function langurs(draw, effect, cue) {
+    const n = effect === "teeth" ? 1 : 4;
+    for (let i = 0; i < n; i++) {
+      const beat = clamp((cue - i * .095) * 1.5);
+      const leap = Math.sin(Math.PI * beat);
+      const distance = effect === "carry" ? -614 : (i % 2 ? -175 : 215);
+      const x = (effect === "carry" ? 337 + i * 81 : 179 + i * 118) + distance * beat;
+      const y = (effect === "teeth" ? 220 : 251 + i % 3 * 20) - leap * (43 + i * 5);
+      const w = (effect === "carry" && !i ? 113 : 93) - i * 8;
+      draw.shadow(x, y + 16 + leap * 44, w * .42, 6, .37);
+      draw.picture(leap > .26 ? "langurLeap" : "langur", x, y, w, w * (leap > .26 ? .55 : .71), distance > 0 ? 1 : -1, leap * .13);
+      if (effect === "carry" && i === 0) guava(draw, x - 28, y + 4, 11, true);
+      if (effect === "teeth") {
+        draw.ellipse(x + 28, y + 1, 12, 5, "#aa6a59", .12);
+        for (let j = 0; j < 6; j++) draw.ellipse(x + 21 + j * 2.7, y - 1, 1.4, 1.8, "#e6dbc1");
+      }
+    }
+  }
+
+  function props(ctx, draw, direction, p, cue, time, foreground) {
+    const { effect, place, people } = direction;
+    const action = progressBetween(cue, .07, .93);
+    switch (effect) {
+      case "relief":
+      case "rain":
+      case "plane": {
+        if (foreground) break;
+        const x = mix(-100, 740, progressBetween(p, .16, .94));
+        const y = 78 - p * 25;
+        if (effect !== "rain") {
+          draw.shape([[x - 31, y], [x + 31, y - 2], [x + 41, y + 2], [x + 12, y + 5],
+            [x + 1, y + 14], [x - 6, y + 14], [x - 3, y + 5], [x - 24, y + 4]], place === "roof" ? "#87848e" : "#8a8980");
+          draw.ellipse(x + 19, y + 2, 2, 1.6, "#edc697");
+        }
+        if (effect === "relief") {
+          const drop = mix(52, 219, action);
+          draw.ellipse(423, drop, 20, 10, "#b7b4a3");
+          draw.line([[404, drop], [416, drop + 27], [432, drop + 27], [443, drop]], "#938e7c");
+          draw.rectangle(416, drop + 24, 16, 13, "#7e6449");
+        }
+        break;
+      }
+      case "bicycle": {
+        if (foreground) break;
+        const x = mix(8, 346, progressBetween(p, .08, .87));
+        const y = 251;
+        for (const start of [x - 42, x + 23]) {
+          ctx.beginPath();
+          ctx.ellipse(start, y + 10, 17, 17, 0, 0, Math.PI * 2);
+          ctx.strokeStyle = "#3c4037";
+          ctx.lineWidth = 3;
+          ctx.stroke();
+          for (let i = 0; i < 6; i++) {
+            const a = p * 32 + i * Math.PI / 3;
+            draw.line([[start, y + 10], [start + Math.cos(a) * 15, y + 10 + Math.sin(a) * 15]], "#756b54");
+          }
+        }
+        draw.line([[x - 43, y + 10], [x - 21, y - 13], [x + 3, y + 10], [x - 43, y + 10]], "#524b33", 3);
+        draw.line([[x - 21, y - 13], [x + 16, y - 10], [x + 22, y + 10]], "#524b33", 3);
+        break;
+      }
+      case "fence":
+        if (!foreground) break;
+        for (let x = 5; x < 630; x += 49) draw.line([[x, 186], [x + 4, 263]], "#5b5646", 3);
+        for (let x = 15; x < 620; x += 13) {
+          if (x > 224 && x < 395) continue;
+          draw.line([[x - 13, 256], [x + 14, 195]], "#7a7260", .7);
+          draw.line([[x - 13, 195], [x + 14, 256]], "#766c5d", .7);
+        }
+        draw.line([[0, 197], [632, 192]], "#716957", 2);
+        break;
+      case "bus":
+      case "escape":
+      case "van":
+      case "departVan":
+      case "train":
+      case "blockade":
+      case "roadRaid":
+        if (!foreground) vehicles(draw, effect, p, cue);
+        if (foreground && effect === "roadRaid") langurs(draw, effect, cue);
+        break;
+      case "langurs":
+      case "carry":
+      case "teeth":
+      case "bottles":
+        if (!foreground) break;
+        if (effect === "bottles") {
+          draw.shape([[210, 286], [223, 248], [291, 241], [324, 279]], "#7d614c", "#4e3b2a");
+          for (let i = 0; i < 3; i++) {
+            const x = 242 + i * (29 + 8 * action);
+            const y = 271 + i * 3;
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(-.3 + i * .32 + action * (i ? .93 : -.6));
+            draw.shape([[-7, 6], [-8, -17], [-4, -27], [-4, -39], [4, -39], [4, -27], [8, -17], [7, 6]],
+              draw.gradient(-8, -22, 16, 0, "#af7d4e", "#463323"), "#58402e");
+            draw.rectangle(-7, -16, 14, 12, "#d6be93");
+            draw.rectangle(-4, -40, 8, 5, "#aa9671");
+            ctx.restore();
+          }
+        }
+        langurs(draw, effect, cue);
+        break;
+      case "stir":
+      case "spy":
+      case "fall":
+        if (!foreground) break;
+        pot(draw, 452, 233, effect === "stir" ? 18 + Math.sin(time * 2.1) * 26 : 0);
+        if (effect === "fall") {
+          const snap = progressBetween(cue, .28, .66);
+          draw.line([[646, 102], [514, 127], [425 + snap * 16, 144 + snap * 75]], "#59432b", 8);
+          if (cue >= .72) spray(draw, 452, 228, (cue - .72) * 4, "#cda482");
+        }
+        break;
+      case "stall":
+      case "offering":
+        if (!foreground) break;
+        draw.shadow(346, 281, 121, 20, .48);
+        draw.line([[251, 286], [243, 187], [439, 172], [434, 282]], "#694c33", 6);
+        draw.shape([[218, 205], [244, 171], [437, 156], [463, 187]], "#b07f57", "#68492f");
+        for (let i = 0; i < 6; i++) {
+          draw.line([[230 + i * 38, 190], [246 + i * 38, 172 - i * 2]], "#e0bc86", 2);
+        }
+        draw.shape([[241, 236], [433, 227], [441, 274], [250, 282]], "#876847", "#5b3d29");
+        for (let i = 0; i < 6; i++) guava(draw, 279 + i * 22, 235 - i, 7 + i % 2);
+        if (effect === "offering") guava(draw, mix(387, 290, action), 223 - Math.sin(Math.PI * action) * 24, 9);
+        break;
+      case "ladder":
+        if (!foreground) break;
+        draw.line([[288, 275], [173, 111]], "#967553", 5);
+        draw.line([[319, 272], [201, 109]], "#ac855d", 5);
+        for (let i = 0; i <= 8; i++) draw.line([[184 + i * 12, 128 + i * 16], [213 + i * 12, 127 + i * 16]], "#b9956b", 3);
+        break;
+      case "bed":
+      case "markedGuava":
+        if (foreground !== (effect === "markedGuava")) break;
+        draw.line([[131, 135], [254, 134]], "#735839", 9);
+        draw.shape([[136, 132], [157, 114], [247, 113], [262, 133]], "#b3a37f", "#806c52");
+        for (let i = 0; i < 8; i++) draw.line([[151 + i * 13, 126], [158 + i * 13, 116]], "#82775f");
+        if (effect === "markedGuava") {
+          const size = mix(19, place === "tree" && !people.length ? 44 : 25, action);
+          guava(draw, 196, 111 - size * .5, size, action > .25);
+        }
+        break;
+      case "net":
+      case "pigeon": {
+        if (!foreground) break;
+        const swing = Math.sin(action * Math.PI) * 39;
+        draw.line([[339, 241], [259 + swing, 137 - swing]], "#a4895e", 5);
+        ctx.save();
+        ctx.translate(248 + swing, 132 - swing);
+        ctx.rotate(-.45);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 42, 27, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = "#c5af86";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.clip();
+        for (let i = -42; i <= 42; i += 9) {
+          draw.line([[i, -35], [i, 35]], "#ddd0a97d");
+          draw.line([[-50, i * .8], [50, i * .8]], "#ddd0a97d");
+        }
+        ctx.restore();
+        if (effect === "pigeon") draw.picture("pigeon", mix(196, 682, action), mix(122, 52, action) + Math.sin(action * 24) * 7, 67, 35, 1, -.19);
+        break;
+      }
+      case "temple":
+        if (!foreground) break;
+        draw.line([[381, 243], [381, 99]], "#6f5438", 4);
+        draw.shape([[384, 100], [419, 107 + Math.sin(time * 4) * 4], [385, 126]], "#b16a38", "#9b5930");
+        break;
+      case "walls":
+        if (foreground) break;
+        ctx.globalAlpha = .62 * action;
+        draw.shape([[271, 261], [271, 178], [336, 141], [436, 153], [445, 241]], "#a49f88", "#5b5748");
+        draw.shape([[336, 151], [375, 151], [379, 244], [338, 251]], "#5e6052");
+        ctx.globalAlpha = 1;
+        break;
+      case "sketch":
+        if (foreground) break;
+        for (let i = 0; i < 7; i++) {
+          if (i / 7 > action) break;
+          const x = 378 + i % 4 * 30, y = 122 + Math.floor(i / 4) * 21;
+          draw.line([[x - 7, y + 4], [x - 3, y - 4], [x + 3, y - 7], [x + 11, y - 2], [x + 7, y + 5], [x - 7, y + 4]], "#6044319b", 1.2);
+        }
+        break;
+      case "fan":
+        if (foreground) break;
+        draw.line([[293, 18], [293, 49]], "#574a3b", 3);
+        for (let i = 0; i < 3; i++) {
+          const angle = time * 15 + i * 2 * Math.PI / 3;
+          draw.ellipse(293 + Math.cos(angle) * 28, 53 + Math.sin(angle) * 7, 26, 3, "#745f4f", Math.sin(angle) * .17);
+        }
+        draw.ellipse(293, 53, 9, 4, "#53483d");
+        break;
+      case "breakfast":
+      case "papers":
+      case "roles":
+      case "newspaper":
+        if (!foreground) break;
+        if (effect === "roles" && people.length < 4) break;
+        draw.shape([[116, 263], [163, 228], [427, 227], [509, 262]], "#806446", "#53402f");
+        draw.shape([[116, 263], [509, 262], [504, 276], [119, 280]], "#5f432f");
+        if (effect === "breakfast") {
+          for (const x of [231, 333, 383]) {
+            draw.ellipse(x, 246, 12, 6, "#b2a487");
+            draw.ellipse(x, 243, 10, 4, "#64513a");
+          }
+        } else {
+          draw.shape([[244, 249], [257, 232], [338, 235], [340, 253]], "#c5b28d", "#846e4f");
+          for (let i = 0; i < 5; i++) draw.line([[262, 237 + i * 2.9], [326 - i * 5, 239 + i * 2.9]], "#8a7b67", .7);
+        }
+        break;
+      case "letter":
+        if (!foreground) break;
+        if (people.some((person) => person.pose === "read")) break;
+        ctx.save();
+        ctx.translate(mix(248, 377, action), 208 - Math.sin(action * Math.PI) * 25);
+        ctx.rotate(mix(-.26, .14, action));
+        draw.rectangle(-19, -11, 38, 22, "#c9b991");
+        draw.line([[-18, -11], [0, 3], [18, -11]], "#a08d6d");
+        ctx.restore();
+        break;
+      case "mirror":
+        if (foreground) break;
+        draw.ellipse(391, 139, 47, 72, "#6a4b34");
+        draw.ellipse(391, 139, 42, 67, draw.gradient(352, 75, 75, 134, "#ac9a81", "#504848"));
+        if (images.has("sampath")) {
+          ctx.globalAlpha = .43;
+          draw.picture("sampath", 394, 141, 39, 104, -1);
+          ctx.globalAlpha = 1;
+        }
+        draw.shape([[281, 173], [312, 153], [360, 233], [329, 247]], "#963d4faa", "#d0a16b");
+        break;
+      case "tray":
+        if (!foreground) break;
+        draw.ellipse(mix(120, 373, progressBetween(p, .08, .87)), 203, 25, 4, "#bfa98c");
+        break;
+      case "flower":
+      case "enchant":
+      case "remedy":
+      case "undo": {
+        if (!foreground) break;
+        const receiver = effect === "remedy" ? people.find((person) => person.name === "lysander") :
+          people.find((person) => person.pose === "sleep" || person.pose === "wake");
+        const x = receiver ? mix(receiver.x - receiver.height * .37, receiver.x - receiver.height * .81, action) : 296;
+        const y = receiver ? receiver.y - receiver.height * .54 - (1 - action) * 43 : 192;
+        const bloom = effect === "flower" ? 13 : 7;
+        if (effect === "flower") draw.line([[x - 2, y + 48], [x + 3, y + 33], [x, y]], "#68835f", 2.4);
+        for (let i = 0; i < 5; i++) {
+          const a = i * 2 * Math.PI / 5 + time * .18;
+          draw.ellipse(x + Math.cos(a) * bloom, y + Math.sin(a) * bloom, bloom, bloom * .53,
+            i % 2 ? "#ab8fbb" : "#d7b0c5", a);
+        }
+        draw.ellipse(x, y, 3, 3, "#e6c78d");
+        break;
+      }
+      case "props":
+        if (foreground) break;
+        draw.line([[163, 249], [219, 217]], "#a09985", 4);
+        draw.line([[172, 228], [184, 242]], "#6d5441", 4);
+        draw.ellipse(431, 259, 20, 13, "#b3a17e");
+        break;
+      case "wall":
+        if (!foreground) break;
+        draw.shape([[297, 246], [291, 133], [306, 125], [352, 131], [356, 246]], "#928576", "#5a4e43");
+        for (let i = 0; i < 5; i++) draw.line([[296, 147 + i * 19], [352, 149 + i * 19]], "#6a5d50");
+        draw.ellipse(323, 176, 9, 6, "#342923");
+        if (effect === "wall" && place === "stage") draw.ellipse(337, 173, 6, 2, "#bda083", -.24);
+        break;
+      case "curtains":
+        if (!foreground) break;
+        for (const side of [-1, 1]) {
+          const edge = side < 0 ? -10 : 650;
+          const pin = edge - side * mix(181, 65, action);
+          draw.shape([[edge, -10], [pin, -10], [pin + side * 29, 90], [pin + side * 37, 196], [edge, 247]], "#6b3034", "#391f24");
+          for (let i = 1; i <= 5; i++) draw.line([[edge - side * i * 15, 0], [edge - side * i * 9, 234]], "#b07065", 1);
+        }
+        break;
+      case "ear":
+        if (!foreground && place === "town") vehicles(draw, effect, p, cue);
+        if (foreground && place === "town") {
+          const contact = progressBetween(p, .52, .82);
+          draw.ellipse(277, 163, 3.4 * contact, 2.4 * contact, "#8456428a");
+        }
+        break;
+      case "splash":
+        if (foreground && cue >= .69) spray(draw, 451, 218, (cue - .69) * 4, "#e0ddc2ab");
+        break;
+    }
+  }
+
+  function spray(draw, x, y, timing, tint) {
+    for (const [r, t, z] of seedCloud.slice(0, 36)) {
+      const drop = clamp(timing - t * .34);
+      draw.ellipse(x + (r - .5) * drop * 181, y - Math.sin(drop * Math.PI) * (26 + z * 51),
+        1 + z, 1.8 + t * 2.3, tint, .1);
+    }
+  }
+
+  function atmosphere(ctx, draw, place, effect, time, p, cue) {
+    const forest = ["tree", "orchard", "kitchen", "woods", "bower", "dawn"].includes(place);
+    const magic = ["flower", "enchant", "remedy", "transform", "undo", "blessing", "bow"].includes(effect);
+    const wet = ["relief", "rain"].includes(effect);
+    const steam = ["stir", "spy"].includes(effect);
+    for (const [a, b, c, d] of seedCloud) {
+      const wind = effect === "wind" ? 51 : 12;
+      const x = drift(a * 680 + time * (4 + c * wind), 680) - 20;
+      const y = drift(b * 345 + Math.sin(time * .7 + c * 8) * (6 + c * 12), 345) - 9;
+      if (magic && b < .32) {
+        const orbit = d * 7 + time * (.38 + c * .42);
+        const px = 334 + Math.cos(orbit) * (21 + b * cue * 460);
+        const py = 179 + Math.sin(orbit) * (16 + b * cue * 123);
+        const intensity = (.21 + .60 * Math.sin(orbit) ** 2) * Math.sin(cue * Math.PI);
+        ctx.globalAlpha = intensity;
+        draw.ellipse(px, py, 1 + c, 1 + c, "#f9dc9b");
+      } else if (wet && p > .29) {
+        ctx.globalAlpha = (p - .29) * (.48 + c * .5);
+        const fall = drift(b * 340 + time * (161 + c * 176), 350) - 15;
+        draw.line([[a * 668, fall], [a * 668 - 4 - c * 5, fall + 9 + d * 11]], "#afc7cacc", .65 + d * .6);
+      } else if (steam && b < .27) {
+        const life = drift(d + time * (.14 + b * .14), 1);
+        ctx.globalAlpha = (1 - life) * .12;
+        draw.ellipse(453 + Math.sin(time * .9 + 4 * a) * life * 39, 230 - life * 89,
+          4 + 18 * life, 3 + 11 * life, "#e2c5a3", .3);
+      } else if (forest && b < .38) {
+        ctx.globalAlpha = .17 + d * .40;
+        const tint = ["woods", "bower"].includes(place) ? "#cbc998" : "#8d9a55";
+        draw.ellipse(x, y + 28, .8 + c * 2.8, .6 + d * 1.5, tint, time * .48 + d * Math.PI);
+      } else if (b < .23) {
+        ctx.globalAlpha = .1 + d * .21;
+        draw.ellipse(x, 141 + y * .53, .6 + c * 1.8, .7 + d * 1.3, "#ded1ac");
+      }
+    }
+    ctx.globalAlpha = 1;
+    if (effect === "heat" && images.has(place)) {
+      ctx.globalAlpha = .075;
+      for (let i = 0; i < 6; i++) {
+        const image = images.get(place);
+        ctx.drawImage(image, 0, image.height * (.37 + i * .025), image.width, image.height * .028,
+          Math.sin(time * 1.7 + i) * 8 - 25, 120 + i * 8, width + 50, 9);
+      }
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  function paint(canvas, drama, phase, progress, unit, index, cue, secondBeat = 0) {
+    const book = drama ? "midsummer" : "hullabaloo";
+    const shot = setTextDirection[book][unit][index];
+    const followup = shot.after && secondBeat > 0;
+    const direction = followup ? shot.after : shot;
+    if (followup) {
+      progress = secondBeat;
+      cue = secondBeat;
+    }
+    const ctx = canvas.getContext("2d", { alpha: false });
+    if (!ctx) return;
+    const { place, effect, people } = direction;
+    const draw = pen(ctx);
+    const p = clamp(progress);
+    ctx.save();
+    ctx.scale(canvas.width / width, canvas.height / height);
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    ctx.save();
+    const camera = mix(1.006, ["markedGuava", "flower", "letter"].includes(effect) ? 1.107 : 1.052, smooth(p));
+    ctx.translate(width / 2 + (index % 2 ? -1 : 1) * p * 8, height / 2);
+    ctx.scale(camera, camera);
+    ctx.translate(-width / 2, -height / 2);
+    backdrop(ctx, draw, place, effect, p);
+    props(ctx, draw, direction, p, cue, phase, false);
+    for (const figure of people) actor(ctx, draw, figure, p, phase, effect, cue);
+    props(ctx, draw, direction, p, cue, phase, true);
+    atmosphere(ctx, draw, place, effect, phase, p, cue);
+    ctx.restore();
+    const vignette = ctx.createRadialGradient(322, 145, 112, 320, 159, 370);
+    vignette.addColorStop(0, "#17151000");
+    vignette.addColorStop(1, "#19141260");
+    draw.rectangle(0, 0, width, height, vignette);
+    ctx.restore();
+  }
+
+  return { paint, preload, register, loaded: {} };
 })();
