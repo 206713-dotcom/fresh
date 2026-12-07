@@ -4,9 +4,10 @@
    site/labs.js (window.DTLabs = { list, render(name, host, arg) }). Saved data: localStorage keys starting "dt." (core.js). */
 import { $, $$, esc, plural, ARROW, TICK, ico, still, store, KEYS, D, UNITS, UNIT, EDITIONS, LABS, ed, chosen, setEd, inEd, edTag, PAPERS, paperOf, lessonsNow, unitLessons, sheetNo, subtopicsNow, sylPoint, subOf, idCmp, load, importLegacy, readMap, mcqMap, writtenMap, lessonScore, mcqNow, writtenNow, cardsNow, filmsNow, glossNow, points } from './core.js?v=5';
 import { cleanups, clean, rich, closeTerm, mcqHtml, writtenHtml, figHtml, mountStills, mountFilm, crumbs, head, unitChip, countWords, FIG, loadFigs, figsReady, techFigHtml, closeZoom } from './ui.js?v=5';
-import { vPractise } from './practise.js?v=5';
-import { vRevise, searchIndex, resetSearch } from './revise.js?v=5';
-import { rank } from './search.js?v=5';
+import { vPractise } from './practise.js?v=6';
+import { vRevise, searchIndex, resetSearch } from './revise.js?v=6';
+import { vExams } from './exams.js?v=1';
+import { rank } from './search.js?v=6';
 
 const view = $('#view');
 const loadScript = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.async = true; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
@@ -39,7 +40,7 @@ function vStart() {
   const quick = `      <nav class="home-quick" aria-label="Quick links">
        <a class="is-main" href="#${next ? esc(next.id) : 'learn'}"><b>${lastL ? 'Continue' : 'Start learning'} ${ARROW}</b><span>${next ? esc(sheetNo(next) + ' · ' + next.title) : 'The syllabus map'}</span></a>
        <a href="#practise"><b>Practise</b><span>Quick questions and written answers, marked</span></a>
-       <a href="#practise/mock"><b>Mock papers</b><span>Full papers against the clock</span></a>
+       <a href="#exams" class="is-exams"><b>Exams &amp; mocks</b><span>Mock plan, past papers and full mocks</span></a>
        <a href="#lab"><b>Workshop</b><span>Sketch, 3D views and labs</span></a>
       </nav>`;
   view.innerHTML = `<section class="home">
@@ -308,8 +309,9 @@ function vLab(name, arg) {
   document.title = 'Workshop · Blueprint';
   if (!labsOn()) return needLabs('lab');
   if (name) return renderLab(name, arg, 'lab');
-  const items = labsOn() ? labList().filter(x => !isMe(x)) : [], groups = [...new Set(items.map(x => x.group))];
+  const items = labsOn() ? labList().filter(x => !isMe(x) && x.group !== 'Exam kit') : [], groups = [...new Set(items.map(x => x.group))];
   view.innerHTML = `<div class="page">${head('Workshop', 'The workshop', 'Hands-on tools for the practical parts of the course: draw, build, test and choose.')}
+    <a class="ex-hint" href="#exams"><b>Revising for mocks or exams?</b><span>Past papers, the Exam Success Kit, cheat sheets and full mock papers are all in <u>Exams &amp; mocks</u>.</span></a>
     ${items.length ? groups.map(g => `${groups.length > 1 ? `<h2 class="sec-h">${esc(g ? g[0].toUpperCase() + g.slice(1) : 'Tools')}</h2>` : ''}<div class="tool-grid">${items.filter(x => x.group === g).map(x => labCard(x, 'lab')).join('')}</div>`).join('') : `${soon('lab')}<div class="tool-grid is-soon">${Object.entries(LABS).map(([k, t]) => `<span class="tool-card"><b>${esc(t)}</b><span>Coming soon</span></span>`).join('')}</div>`}</div>`;
 }
 function vMe(name, arg) {
@@ -392,10 +394,11 @@ function route(keepScroll) {
   try {
     if (!h || a === 'start') { nav = 'start'; vStart(); }
     else if (a === 'learn') { nav = 'learn'; vLearn(b); }
-    else if (a === 'practise' || a === 'practice') { nav = 'practise'; vPractise(view, b || '', c); }
+    else if (a === 'exams' || a === 'exam' || a === 'mocks' || a === 'mock') { nav = 'exams'; vExams(view); }
+    else if (a === 'practise' || a === 'practice') { nav = b === 'mock' || b === 'mocks' || b === 'paper' ? 'exams' : 'practise'; vPractise(view, b || '', c); }
     else if (a === 'revise') { nav = 'revise'; vRevise(view, b || '', c); }
     else if (a === 'films') { nav = 'films'; vFilms(b); }
-    else if (a === 'lab' || a === 'workshop') { nav = 'lab'; vLab(b, c); }
+    else if (a === 'lab' || a === 'workshop') { nav = ['exam', 'success', 'cheats'].includes(b) ? 'exams' : 'lab'; vLab(b, c); }
     else if (a === 'me') { nav = b === 'shop' ? 'shop' : b === 'leaderboard' ? 'ranks' : 'me'; vMe(b, c); }
     else if (a === 'search') { vSearch(h.slice(7)); }
     else if (a === 'lesson' && D.byId[b]) { nav = 'learn'; vLesson(D.byId[b]); }

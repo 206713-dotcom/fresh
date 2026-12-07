@@ -117,6 +117,7 @@ export function searchIndex() {
     (D.legacy.MNEMO || []).forEach(m => out.push(entry({ k: 'Memory hooks', t: m[1], sub: m[0], href: '#revise/hooks' }, [], [m[0]], [String(m[2]).replace(/<[^>]+>/g, ''), String(m[3] || '').replace(/<[^>]+>/g, '')])));
     // technical drawings, by their titles and captions
     for (const [id, figs] of Object.entries(FIG.map)) { const l = D.byId[id]; if (l) figs.forEach(f => out.push(entry({ k: 'Figures', t: f.title || figTitle(f.key) || 'Figure', sub: l.title, href: '#' + l.id, ed: l.editions }, [], [], [f.caption]))); }
+    out.push(entry({ k: 'Pages', t: 'Exams & mocks', sub: 'Mock countdown, four-step plan, mock papers, past papers and cheat sheets', href: '#exams' }, ['exam', 'exams', 'mock', 'mocks', 'revision', 'past papers', 'paper 1', 'paper 3', 'test'], ['Exam and mock revision'], []));
     mockSearch().forEach(m => out.push(entry({ k: 'Mock papers', t: m.title, sub: m.sub, href: m.href, ed: m.ed }, [], [], [m.text])));
     const labs = window.DTLabs && window.DTLabs.list;
     (Array.isArray(labs) ? labs : []).forEach(x => { const o = typeof x === 'string' ? { name: x } : Array.isArray(x) ? { name: x[0], title: x[1], desc: x[2], group: x[3] } : x, n = o.name || o.id; if (n) { const me = String(o.group || '').toLowerCase() === 'me'; out.push(entry({ k: me ? 'Me' : 'Workshop', t: o.title || n, sub: o.desc || o.blurb || '', href: '#' + (me ? 'me/' : 'lab/') + n }, [n], [], [o.desc || o.blurb])); } });

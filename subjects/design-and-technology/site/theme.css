@@ -121,7 +121,7 @@ html[data-dl-theme="gold"] { --tdk: #713f12; --tdk2: #854d0e; }
 html:is([data-dl-theme]:not([data-dl-theme=""]), [data-dl-holiday]) :is(.check, .lab-card, .wq-marks, .wl-m, .clock, .chip[aria-pressed="true"]) { background-color: var(--tdk); border-color: var(--tdk); }
 html:is([data-dl-theme]:not([data-dl-theme=""]), [data-dl-holiday]) .reg-paper { background-color: var(--tdk); background-image: linear-gradient(100deg, var(--tdk), var(--tdk2)); }
 html:is([data-dl-theme]:not([data-dl-theme=""]), [data-dl-holiday]) .reg-paper small { color: color-mix(in srgb, #fff 70%, var(--blue-l)); }
-html:is([data-dl-theme]:not([data-dl-theme=""]), [data-dl-holiday]) :is(.btn, .yr button[aria-checked="true"], .tbl thead th) { background: linear-gradient(180deg, var(--tdk2), var(--tdk)); border-color: var(--tdk); }
+html:is([data-dl-theme]:not([data-dl-theme=""]), [data-dl-holiday]) :where(.btn:not(.ghost), .yr button[aria-checked="true"], .tbl thead th) { background: linear-gradient(180deg, var(--tdk2), var(--tdk)); border-color: var(--tdk); }
 html:is([data-dl-theme]:not([data-dl-theme=""]), [data-dl-holiday]) .btn.ghost { background: var(--paper); color: var(--tdk); border-color: var(--tdk); }
 html:is([data-dl-theme]:not([data-dl-theme=""]), [data-dl-holiday]) .rail-nav a.is-on { border-color: var(--line-2); color: var(--blue-d); }
 
