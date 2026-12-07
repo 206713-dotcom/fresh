@@ -1,0 +1,75 @@
+name: Record the seven English Literature essay walkthroughs
+on:
+  push:
+    branches: [codex/render-literature-audio]
+    paths: ['.github/workflows/record-english-reference.yml']
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    strategy:
+      fail-fast: false
+      matrix:
+        batch: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: renderer
+          sparse-checkout: /.literature-voice-verification/
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: f6198cb6aee6b77f0c8fa3e2ec136cb1ff2ca781
+          path: source
+          sparse-checkout: /english-study-desk/reference-videos/
+          sparse-checkout-cone-mode: false
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the same Kokoro engine as the set-text guides
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq espeak-ng
+          python -m pip install --quiet torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --quiet 'kokoro==0.9.4' 'misaki[en]==0.9.4' 'transformers==4.53.3' imageio-ffmpeg==0.6.0
+      - name: Record each walkthrough and align the original visuals and new captions
+        env:
+          HF_HUB_DISABLE_XET: '1'
+          HF_HUB_DOWNLOAD_TIMEOUT: '180'
+        run: |
+          python renderer/.literature-voice-verification/render-reference.py source/english-study-desk/reference-videos output ${{ matrix.batch }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: english-essay-videos-${{ matrix.batch }}
+          path: output/
+          if-no-files-found: error
+  publish:
+    needs: record
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: codex/english-essay-voice
+          sparse-checkout: |
+            /english-study-desk/reference-videos/
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: english-essay-videos-*
+          merge-multiple: true
+          path: english-study-desk/reference-videos/
+      - name: Publish one verified MP4 and caption file per walkthrough
+        run: |
+          test "$(find english-study-desk/reference-videos -name '*.mp4' | wc -l)" -eq 7
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add english-study-desk/reference-videos
+          test "$(git diff --cached --name-only | wc -l)" -eq 14
+          git commit -m 'Publish seven prerecorded Kokoro essay walkthroughs and synchronized captions'
+          git push origin HEAD:refs/heads/codex/english-essay-voice
