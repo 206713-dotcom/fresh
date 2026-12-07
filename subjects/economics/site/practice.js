@@ -4,7 +4,7 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const para = s => String(s || '').split(/\n\s*\n/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
   const BASE = new URL('./', location.href);   // the page lives in subjects/economics/
-  const MARKER = new URL('economics-written-marker.mjs?v=photo-review', BASE).href, CACHE = new URL('marking-model-cache.js?v=2', BASE).href;
+  const MARKER = new URL('economics-written-marker.mjs?v=prepared-answers-1', BASE).href, CACHE = new URL('marking-model-cache.js?v=2', BASE).href;
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   const instantPreferenceKey = 'ecbiz-economics-instant-examiner';
   let instantSelected = store.get(instantPreferenceKey, false) === true;
@@ -200,40 +200,40 @@
       <textarea rows="${q.marks >= 6 ? 8 : 4}" placeholder="Write your answer here…" aria-label="Your answer">${esc(prev ? prev.answer : '')}</textarea>
       ${window.EconPhotoAnswer?.markup() || ''}
       <div class="wq-row"><button type="button" class="btn small" data-wq-mark>Mark my answer</button>${instantMarkTier(q.marks) && !prev?.fromPhoto ? '<button type="button" class="chip" data-wq-instant>Mark without AI</button>' : ''}<button type="button" class="chip" data-wq-scheme>Mark scheme</button><span class="wq-status" aria-live="polite"></span></div>
-      <div class="wq-scheme" hidden><h5>Mark scheme</h5><div class="mark-scheme">${esc(q.scheme)}</div>${q.note ? `<p class="hm-note">${esc(q.note)}</p>` : ''}</div><div class="wq-result"></div></div>`;
+      <div class="wq-scheme" hidden><h5>Mark scheme</h5><div class="mark-scheme">${esc(q.scheme)}</div>${q.note ? `<p class="hm-note">${esc(q.note)}</p>` : ''}</div><div class="wq-result"></div>${modelAnswerAction(q.id)}</div>`;
   }
-  function modelAnswerAction(id) {
-    return `<div data-model-answer><button type="button" class="btn small" data-generate-model-answer="${esc(id)}">Generate model answer</button> <span role="status"></span></div>`;
+  function modelAnswerAction(id, diagram = false) {
+    const title = diagram ? 'How to draw the diagram' : 'Show model answer';
+    return `<details class="wr-model" data-model-answer="${esc(id)}"><summary>${title}</summary><div aria-live="polite"></div></details>`;
   }
 
-  document.addEventListener('click', async event => {
-    const button = event.target.closest('[data-generate-model-answer]');
-    if (!button || button.disabled) return;
-    const action = button.closest('[data-model-answer]');
-    const status = action.querySelector('[role="status"]');
-    button.disabled = true;
-    status.textContent = 'Opening the model answer…';
+  document.addEventListener('toggle', async event => {
+    const details = event.target;
+    if (!details.matches?.('details[data-model-answer][open]') || details.dataset.loading) return;
+    const content = details.lastElementChild;
+    if (content.dataset.ready) return;
+    const id = details.dataset.modelAnswer;
+    details.dataset.loading = 'true';
+    content.textContent = 'Loading model answer…';
     try {
-      await EconTools.loadEconomicsMarker();
-      const answer = await ecbizMarking.requestModelAnswer(button.dataset.generateModelAnswer, message => {
-        status.textContent = message;
-      });
-      if (!answer) throw new Error('Model answer unavailable');
-      if (!action.isConnected) return;
-      action.insertAdjacentHTML('afterend', answer);
-      const summary = action.nextElementSibling.querySelector('summary');
-      const wasFocused = document.activeElement === button;
-      action.remove();
-      if (wasFocused) summary?.focus();
+      const {findModelAnswer} = await import(new URL('model-answer-bank.mjs?v=1', BASE).href);
+      let question = {id};
+      if (id.startsWith('mock-')) {
+        await EconTools.loadEconomicsMarker();
+        question = ecbizMarking.questionData(id);
+      }
+      const model = question && findModelAnswer(question);
+      if (!model) throw new Error('No published model answer for ' + id);
+      content.innerHTML = para(model.answer) + (model.alternatives
+        ? `<h5>Other creditworthy points</h5>${para(model.alternatives)}` : '');
+      content.dataset.ready = 'true';
     } catch (error) {
       console.warn('Economics model answer could not be displayed', error);
-      const scheme = action.closest('[data-wq]')?.querySelector('.wq-scheme');
-      if (scheme) scheme.hidden = false;
-      status.textContent = 'Model answers could not load. Refresh the page and try again.';
+      content.textContent = 'Close and reopen to retry loading the model answer.';
     } finally {
-      button.disabled = false;
+      delete details.dataset.loading;
     }
-  });
+  }, true);
 
   function resultHtml(r, q) {
     if (!r) return '';
@@ -243,7 +243,7 @@
       ${r.credits && r.credits.length ? `<div class="wr-sec"><h5>What earned credit</h5><ul>${r.credits.map(x => `<li><b>${esc(x.criterion)}</b>${x.evidence ? ` <q>${esc(x.evidence)}</q>` : ''}</li>`).join('')}</ul></div>` : ''}
       ${r.instant ? '<div class="wq-row"><button type="button" class="chip" data-wq-local>Recheck with local AI</button></div>' : ''}
       ${sec('What worked', c.strengths)}${sec('What to improve', c.gaps)}${sec('How to reach full marks', c.next || (r.score < q.marks ? r.nextStep : ''))}
-      ${r.modelResponse && (r.modelResponseVerified || r.diagram) ? `<details class="wr-model"><summary>Model answer${r.modelResponseVerified ? ' · checked by the marker' : ''}</summary>${para(r.modelResponse)}</details>` : r.diagram ? '' : modelAnswerAction(q.id)}</div>`;
+      </div>`;
   }
   // wire every written question inside root; find(id) returns the question
   function wire(root, find, onMarked) {

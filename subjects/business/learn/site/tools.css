@@ -6,7 +6,9 @@
 .bt-page, .bt-page * { min-width: 0; }
 .bt-head { display: grid; gap: 6px; margin: 4px 0 14px; }
 .bt-head h1 { font: 300 clamp(32px, 4.2vw, 50px)/1.05 var(--display); letter-spacing: -.015em; }
-.bt-jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 22px; }
+.bt-jump { display: flex; flex-wrap: nowrap; gap: 6px; margin: 0 0 22px; overflow-x: auto; scrollbar-width: none; }
+.bt-jump::-webkit-scrollbar { display: none; }
+.bt-jump .chip { flex: 0 0 auto; white-space: nowrap; }
 .bt-jump .chip.is-on { background: var(--fresh, #203e32); border-color: transparent; color: var(--lime, #e4eeb2); }
 .bt-jump-all { border-style: dashed; }
 .bt-body { display: block; }
@@ -383,8 +385,9 @@ html.bt-exam-on body { background: linear-gradient(180deg, #f2f7da, #fffdf3) fix
 @media (max-width: 720px) {
   /* Wrap instead of a clipped horizontal scroller: the old nowrap row ran past
      the right edge and cut the last chip in half. */
-  .bt-jump { flex-wrap: wrap; overflow-x: visible; margin: 0 0 18px; padding: 2px 0 8px; }
-  .bt-jump .chip { flex: 0 1 auto; max-width: 100%; }
+  .bt-jump { flex-wrap: nowrap; overflow-x: auto; margin: 0 0 18px; padding: 2px 0 8px; scrollbar-width: none; }
+  .bt-jump::-webkit-scrollbar { display: none; }
+  .bt-jump .chip { flex: 0 0 auto; white-space: nowrap; max-width: none; }
   .bt-head h1 { font-size: 32px; }
   .bt-lede { font-size: 16px; }
   .bt-pad { padding: 14px; }
@@ -413,6 +416,13 @@ html.bt-exam-on body { background: linear-gradient(180deg, #f2f7da, #fffdf3) fix
   .bt-room { padding: 16px; border-radius: 18px; }
   .bt-res-top { padding: 16px; } .bt-ao-mini { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bt-unit { grid-template-columns: 30px minmax(0, 1fr) 40px; gap: 10px; }
+}
+@media (max-width: 600px) {
+  /* Tool chips: one horizontally scrollable row on phones so no chip is cut
+     off and the active chip stays reachable. Desktop (above 600px) is unchanged. */
+  .bt-jump { flex-wrap: nowrap; overflow-x: auto; gap: 6px; margin: 0 0 14px; padding: 2px 0 8px; scrollbar-width: none; -ms-overflow-style: none; }
+  .bt-jump::-webkit-scrollbar { display: none; }
+  .bt-jump .chip { flex: 0 0 auto; }
 }
 @media (max-width: 420px) {
   .bt-stats, .bt-stats-6, .bt-ao { grid-template-columns: minmax(0, 1fr); }

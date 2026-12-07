@@ -12,85 +12,96 @@
 <meta property="og:url" content="https://gisfresh.me/subjects/vertex-maths/">
 <meta property="og:image" content="https://gisfresh.me/subjects/vertex-maths/assets/orbital-diagram.jpg">
 <link rel="canonical" href="https://gisfresh.me/subjects/vertex-maths/">
-<meta name="theme-color" content="#f7f8f2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b1a12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>(function(){var d=document.documentElement,t='system';try{var s=JSON.parse(localStorage.getItem('vertex.v2')||'null');if(s&&s.settings){if(/^(light|dark|system)$/.test(s.settings.theme))t=s.settings.theme;if(s.settings.reduceMotion===true)d.classList.add('reduce-motion');}}catch(e){}var k=t==='dark'||(t==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);d.setAttribute('data-theme',k?'dark':'light');d.setAttribute('data-theme-pref',t);d.style.colorScheme=k?'dark':'light';})();</script>
+<script>(function(){var d=document.documentElement,t='system';try{var s=JSON.parse(localStorage.getItem('vertex.v2')||'null');if(s&&s.settings){if(/^(light|dark|system)$/.test(s.settings.theme))t=s.settings.theme;if(s.settings.reduceMotion===true)d.classList.add('reduce-motion');}}catch(e){}var k=t!=='light';d.setAttribute('data-theme',k?'dark':'light');d.setAttribute('data-theme-pref',t);d.style.colorScheme=k?'dark':'light';if(!k){var m=document.querySelector('meta[name="theme-color"]');if(m)m.content='#ffffff';}})();</script>
 <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../fresh-home-link.css">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <link rel="stylesheet" href="css/video.css">
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/vertex.css">
 <link rel="stylesheet" href="css/device.css?v=1">
+<link rel="stylesheet" href="css/el-skin.css?v=1">
+<link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
 <script src="vendor/katex/katex.min.js" defer></script>
 <script type="module" src="js/app.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="route-progress" id="route-progress" aria-hidden="true"></div>
+<nav class="fresh-subject-bar" aria-label="Fresh navigation">
+  <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
+  <a class="fresh-subject-title" href="#/">Vertex Maths</a>
+</nav>
 <div class="app" id="app">
+  <header class="gn topbar" id="topbar">
+    <div class="gn-in">
+      <a class="gn-home" href="#/">Vertex Maths</a>
+      <nav class="gn-links" aria-label="Sections">
+        <a href="#/topics" data-nav="topics">Topics</a>
+        <a href="#/problems" data-nav="problems">Problems</a>
+        <a href="#/mock" data-nav="mock">Simulator</a>
+        <a href="#/drill" data-nav="drill">Drill</a>
+        <a href="#/lab" data-nav="lab">Lab</a>
+        <a href="#/review" data-nav="review">Review<span class="nav-badge" data-review-badge hidden>0</span></a>
+      </nav>
+      <div class="tb-actions">
+        <button type="button" class="gn-b tb-search-btn" id="search-btn" aria-label="Search topics and problems" title="Search (press /)"><svg data-icon="search" width="20" height="20" aria-hidden="true"></svg></button>
+        <button type="button" class="gn-b" id="theme-btn" aria-pressed="false" aria-label="White screen" title="White screen"><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5 7 7M17 17l1.5 1.5M5.5 18.5 7 17M17 7l1.5-1.5"/></g></svg><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19.6 14.7A7.6 7.6 0 0 1 9.3 4.4a7.7 7.7 0 1 0 10.3 10.3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="mq-wallet" data-gis-points-trigger><span aria-hidden="true">✦</span> <strong data-gisp-count>0</strong> <span class="mq-wallet-w">GIS Points</span></button>
+        <button type="button" class="gn-b tb-menu" id="menu-btn" aria-label="All of Vertex Maths" title="Menu" aria-controls="sidebar" aria-expanded="false"><svg data-icon="menu" width="20" height="20" aria-hidden="true"></svg></button>
+        <button type="button" class="pill course-chip" id="course-chip" aria-haspopup="dialog"><span class="sr-only" id="course-label">Your level</span><span class="cc-name" id="course-name">Choose a level</span></button>
+      </div>
+    </div>
+    <div class="tb-search" id="tb-search"></div>
+  </header>
   <aside class="sidebar" id="sidebar" aria-label="Main menu">
     <div class="sb-top">
-      <a class="logo" href="#/" aria-label="Vertex Maths home">
-        <svg class="logo-mark" width="36" height="36" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x=".5" y=".5" width="39" height="39" rx="10.5" fill="#102a20"/><path d="M.5 13.5h39M.5 26.5h39M13.5.5v39M26.5.5v39" stroke="#fff" stroke-opacity=".07"/><path d="M7.5 31.5 20 9.5l12.5 22z" fill="none" stroke="#c9f587" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 9.5v22" stroke="#7fb8a0" stroke-opacity=".7" stroke-width="1.4" stroke-dasharray="2 2.2"/><circle cx="20" cy="9.5" r="3.4" fill="#ffd166" stroke="#102a20" stroke-width="1.5"/></svg>
-        <span class="logo-word">Vertex<span> Maths</span></span>
-      </a>
-      <button type="button" class="btn-icon sb-close" id="sb-close" aria-label="Close menu"><svg data-icon="x" width="20" height="20" aria-hidden="true"></svg></button>
+      <p class="sb-h">Vertex Maths</p>
+      <button type="button" class="gn-b sb-close" id="sb-close" aria-label="Close menu"><svg data-icon="x" width="20" height="20" aria-hidden="true"></svg></button>
     </div>
-    <nav class="sb-nav" aria-label="Sections">
-      <a href="#/" data-nav="home"><svg data-icon="home" width="20" height="20" aria-hidden="true"></svg><span>Home</span></a>
-      <a href="#/topics" data-nav="topics"><svg data-icon="book" width="20" height="20" aria-hidden="true"></svg><span>Topics</span></a>
-      <a href="#/test" data-nav="test"><svg data-icon="target" width="20" height="20" aria-hidden="true"></svg><span>Level test</span></a>
-      <a href="#/path" data-nav="path"><svg data-icon="route" width="20" height="20" aria-hidden="true"></svg><span>My path</span></a>
-      <a href="#/review" data-nav="review"><svg data-icon="refresh" width="20" height="20" aria-hidden="true"></svg><span>Review</span><span class="nav-badge" id="review-badge" hidden>0</span></a>
-      <span class="sb-sep" role="presentation"></span>
-      <a href="#/mock" data-nav="mock"><svg data-icon="clock" width="20" height="20" aria-hidden="true"></svg><span>Contest simulator</span></a>
-      <a href="#/drill" data-nav="drill"><svg data-icon="bolt" width="20" height="20" aria-hidden="true"></svg><span>Speed drill</span></a>
-      <a href="#/problems" data-nav="problems"><svg data-icon="medal" width="20" height="20" aria-hidden="true"></svg><span>Contest problems</span></a>
-      <a href="#/competitions" data-nav="competitions"><svg data-icon="flag" width="20" height="20" aria-hidden="true"></svg><span>Competitions</span></a>
-      <a href="#/imo" data-nav="imo"><svg data-icon="pen" width="20" height="20" aria-hidden="true"></svg><span>IMO prep</span></a>
-      <a href="#/lab" data-nav="lab"><svg data-icon="flask" width="20" height="20" aria-hidden="true"></svg><span>Maths Lab</span></a>
-      <a href="#/formulas" data-nav="formulas"><svg data-icon="sigma" width="20" height="20" aria-hidden="true"></svg><span>Toolkit</span></a>
-      <a href="#/gear" data-nav="gear"><svg data-icon="chest" width="20" height="20" aria-hidden="true"></svg><span>Gear</span></a>
-      <a href="#/me" data-nav="me"><span class="nav-avatar" id="nav-avatar" aria-hidden="true"><svg data-icon="user" width="20" height="20" aria-hidden="true"></svg></span><span>Me</span></a>
+    <nav class="sb-nav" aria-label="Everything">
+      <div class="sb-col">
+        <p class="sb-k">Learn</p>
+        <a href="#/" data-nav="home"><span>Home</span></a>
+        <a href="#/topics" data-nav="topics"><span>Topics</span></a>
+        <a href="#/test" data-nav="test"><span>Level test</span></a>
+        <a href="#/path" data-nav="path"><span>My path</span></a>
+        <a href="#/review" data-nav="review"><span>Review</span><span class="nav-badge" data-review-badge hidden>0</span></a>
+        <a href="#/formulas" data-nav="formulas"><span>Toolkit</span></a>
+      </div>
+      <div class="sb-col">
+        <p class="sb-k">Compete</p>
+        <a href="#/problems" data-nav="problems"><span>Contest problems</span></a>
+        <a href="#/mock" data-nav="mock"><span>Contest simulator</span></a>
+        <a href="#/drill" data-nav="drill"><span>Speed drill</span></a>
+        <a href="#/competitions" data-nav="competitions"><span>Competitions</span></a>
+        <a href="#/imo" data-nav="imo"><span>IMO prep</span></a>
+      </div>
+      <div class="sb-col">
+        <p class="sb-k">Explore</p>
+        <a href="#/lab" data-nav="lab"><span>Maths Lab</span></a>
+        <a href="#/gear" data-nav="gear"><span>Gear</span></a>
+        <a href="#/me" data-nav="me"><span class="nav-avatar" id="nav-avatar" aria-hidden="true"></span><span>Me</span></a>
+      </div>
     </nav>
-    <div class="sb-foot">
-      <button type="button" class="course-chip" id="course-chip" aria-haspopup="dialog">
-        <span class="cc-text"><span class="cc-label" id="course-label">Your level</span><span class="cc-name" id="course-name">Choose a level</span></span>
-        <svg data-icon="chevron" width="18" height="18" aria-hidden="true"></svg>
-      </button>
-    </div>
   </aside>
   <div class="scrim" id="scrim" hidden></div>
   <div class="main-col" id="main-col">
-    <header class="topbar" id="topbar">
-      <button type="button" class="btn-icon tb-menu" id="menu-btn" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><svg data-icon="menu" width="22" height="22" aria-hidden="true"></svg></button>
-      <a class="tb-logo" href="#/" aria-label="Vertex Maths home"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x=".5" y=".5" width="39" height="39" rx="10.5" fill="#102a20"/><path d="M.5 13.5h39M.5 26.5h39M13.5.5v39M26.5.5v39" stroke="#fff" stroke-opacity=".07"/><path d="M7.5 31.5 20 9.5l12.5 22z" fill="none" stroke="#c9f587" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 9.5v22" stroke="#7fb8a0" stroke-opacity=".7" stroke-width="1.4" stroke-dasharray="2 2.2"/><circle cx="20" cy="9.5" r="3.4" fill="#ffd166" stroke="#102a20" stroke-width="1.5"/></svg></a>
-      <div class="tb-title" id="tb-title"><nav aria-label="Breadcrumb"><ol class="crumbs"><li aria-current="page"><span>Vertex Maths</span></li></ol></nav></div>
-      <div class="tb-search" id="tb-search"></div>
-      <div class="tb-actions">
-        <button type="button" class="btn-icon tb-search-btn" id="search-btn" aria-label="Search topics"><svg data-icon="search" width="20" height="20" aria-hidden="true"></svg></button>
-        <a class="fresh-home-link" href="../../" aria-label="Fresh homepage"><img src="../../fresh.svg" width="22" height="22" alt=""><span>Fresh home</span></a>
-        <button type="button" class="mq-wallet" data-gis-points-trigger><span aria-hidden="true">✦</span> <strong data-gisp-count>0</strong> <span>GIS Points</span></button>
-        <button type="button" class="btn-icon" id="theme-btn" aria-label="Theme"><svg data-icon="monitor" width="20" height="20" aria-hidden="true"></svg></button>
-      </div>
-    </header>
     <div class="subbar" id="subbar"><nav aria-label="You are here"><ol class="crumbs"><li aria-current="page"><span>Vertex Maths</span></li></ol></nav></div>
     <div class="offline" id="offline" role="status" hidden><svg data-icon="wifi" width="18" height="18" aria-hidden="true"></svg><span>You’re offline. Topics you have opened before still work.</span></div>
     <main id="main" class="main" tabindex="-1"></main>
     <footer class="footer">
       <div class="footer-in">
         <p><strong>Vertex Maths</strong> trains you for AMC, UKMT, AIME, Kangaroo and the olympiads: watch, learn, practise, then take on contest problems. Your progress is saved in this browser — download a backup from <a href="#/me">Me</a>.<span id="footer-support"></span></p>
-        <p class="muted small"><span id="footer-version">Vertex Maths v2</span> · narrated videos, typed answers and an adaptive level test, on the MathQuest v2 engine. Contest problems are original practice; official papers are linked from each competition page. If you have any problems with the website, <strong>email Linze Li</strong>.</p>
+        <p class="muted small"><span id="footer-version">Vertex Maths v2</span> · narrated videos, typed answers and an adaptive level test. Contest problems are original practice; official papers are linked from each competition page. If you have any problems with the website, <strong>email Linze Li</strong>.</p>
       </div>
     </footer>
   </div>
 </div>
 <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
 <noscript><p class="noscript">Vertex Maths needs JavaScript to run. Please turn it on and reload the page.</p></noscript>
-<script src="../../fresh-back.js" defer></script>
 </body>
 </html>

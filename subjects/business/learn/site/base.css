@@ -17,7 +17,7 @@ body::before { background: radial-gradient(60vmax 60vmax at 90% -16%, rgba(255, 
 .btn { background: var(--fresh); border-color: var(--fresh); color: #fbfde9; } .btn:hover { background: var(--fresh-deep); color: var(--lime); }
 .btn.ghost { background: rgba(255, 255, 255, .75); border-color: rgba(19, 44, 39, .25); color: var(--ink); }
 .chip.is-on, .seg button.is-on, .orb-chips button.is-on { background: var(--fresh); border-color: var(--fresh); color: var(--lime); }
-.notes strong, .ms strong, .first-look strong { background: linear-gradient(transparent 58%, rgba(214, 228, 140, .75) 0); }
+.notes strong, .ms strong, .first-look strong { font-weight: 600; background-color: rgba(214, 228, 140, .75); padding: 0 .12em; border-radius: .2em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .first-look { background: linear-gradient(135deg, #eef5cf, #fffdf3); }
 .first-look .lbl, .lbl { color: var(--accent); }
 .call { background: #f6f8ec; }

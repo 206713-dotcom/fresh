@@ -59,6 +59,19 @@
 .kt-pop .kt-tip span { display: block; font: 600 11px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--hue); margin-bottom: 2px; }
 .kt-x { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 17px; line-height: 1; cursor: pointer; color: var(--ink-2); }
 
+/* Midnight: light-surfaced cards keep dark ink so text stays readable on
+   the light surface (Daylight is untouched). */
+html[data-theme="midnight"] .kt { color: #132c27; }
+html[data-theme="midnight"] .ble-worddrop,
+html[data-theme="midnight"] .ble-worddrop h3,
+html[data-theme="midnight"] .ble-worddrop .ble-gap,
+html[data-theme="midnight"] .ble-worddrop .ble-word,
+html[data-theme="midnight"] .ble-worddrop .ble-gaps li strong,
+html[data-theme="midnight"] .ble-worddrop li { color: #132c27; }
+/* Flashcards deck picker: readable in Midnight (theme-scoped). */
+html[data-theme="midnight"] .pr-select { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+html[data-theme="midnight"] .pr-select option { background: var(--card); color: var(--ink); }
+
 /* concept videos */
 .vid { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 16px; margin: 14px 0; border-radius: 16px; color: var(--ink); background: linear-gradient(120deg, #132c27, #1d3b30); border: 0; }
 .vid:hover { transform: translateY(-1px); box-shadow: 0 14px 28px -16px rgba(19, 44, 39, .7); }
@@ -71,7 +84,7 @@
 .vid-go { font: 500 14px var(--display); color: #e4eeb2; display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; }
 .vid-sec { margin-top: 26px; } .vid-sec h2 { display: flex; gap: 12px; align-items: center; font: 400 24px/1.2 var(--display); }
 .vid-sec .chap-ico { width: 38px; height: 38px; border-radius: 12px; } .vid-sec .chap-ico svg { width: 20px; height: 20px; }
-.vid-in { margin: -6px 0 0 70px; }
+.vid-in { margin: 10px 0 0 70px; padding: 0 16px 8px 16px; font: 400 13.5px/1.5 var(--body); color: var(--ink-2); white-space: normal; }
 
 /* compare notes, syllabus points, practice */
 .cmp-list { display: grid; gap: 8px; margin-top: 10px; }
@@ -196,6 +209,19 @@
 
 @media (max-width: 760px) { .sh-visuals, .cmp-grid, .sh-maslow { grid-template-columns: minmax(0, 1fr); } .sh-quad, .sh-contrast { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sh-ext { grid-template-columns: minmax(0, 1fr); } .sh-water li, .sh-channels > div { grid-template-columns: minmax(0, 1fr); gap: 4px; } .vid { grid-template-columns: 44px minmax(0, 1fr); } .vid-go { display: none; } .vid-play { width: 44px; height: 44px; } .vid-in { margin-left: 0; } }
 @media (max-width: 620px) { .stage-pick.chapters { grid-template-columns: repeat(2, 1fr); } .chap-grid { grid-template-columns: minmax(0, 1fr); } .sh-quad, .sh-contrast { grid-template-columns: minmax(0, 1fr); } .sh-flow li { margin-right: 0; flex-basis: 100%; } .sh-flow li::after { display: none; } }
+/* "Weigh it up" accordion on phone: title on its own full-width line, hint
+   below, chevron at the right; the title keeps the full width before wrapping. */
+@media (max-width: 600px) {
+  .cmp summary { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 16px; }
+  .cmp summary b { width: 100%; }             /* title: own full-width line */
+  .cmp summary span { width: 100%; }          /* hint below the title */
+  .cmp summary::after { align-self: flex-end; } /* chevron at the right */
+  /* Phone formula: stack the parts vertically so an operator (−, =) stays
+     centred between its cards instead of drifting to the far right edge. */
+  .sh-formula { flex-direction: column; align-items: center; gap: 4px; }
+  .sh-formula .tok { flex: none; width: auto; }
+  .sh-formula .op { align-self: center; }
+}
 
 /* ---------- exam practice and local AI marking ---------- */
 .ai-card { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 16px; margin: 14px 0; border-radius: 16px; color: #f6efd8; background: linear-gradient(120deg, #132c27, #1d3b30); border: 0; }

@@ -205,7 +205,6 @@
         '</div>' +
         '<div class="bhb-utilbtns">' +
           '<a class="chip" href="' + ROUTES.focus + '">Study Space</a>' +
-          '<a class="chip" href="' + ROUTES.avatar + '">Avatar</a>' +
           '<a class="chip" href="' + ROUTES.achievements + '">Achievements</a>' +
           '<a class="chip" href="' + ROUTES.themes + '">Themes</a>' +
         '</div>' +

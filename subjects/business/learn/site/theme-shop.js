@@ -346,7 +346,7 @@
       'html[data-theme] .btn:hover{background:var(--fresh-deep);color:var(--tint)}',
       'html[data-theme] .btn.ghost{background:var(--glass-2);border-color:var(--line);color:var(--ink)}',
       'html[data-theme] .chip.is-on,html[data-theme] .seg button.is-on,html[data-theme] .orb-chips button.is-on{background:var(--fresh);border-color:var(--fresh);color:var(--tint)}',
-      'html[data-theme] .notes strong,html[data-theme] .ms strong,html[data-theme] .first-look strong{background:linear-gradient(transparent 58%,var(--ec-mark) 0)}',
+      'html[data-theme] .notes strong,html[data-theme] .ms strong,html[data-theme] .first-look strong{font-weight:600;background-color:var(--ec-mark);padding:0 .12em;border-radius:.2em;-webkit-box-decoration-break:clone;box-decoration-break:clone}',
       'html[data-theme] .first-look{background:linear-gradient(135deg,var(--tint),var(--card))}',
       'html[data-theme] .lbl,html[data-theme] .call.def .lbl{color:var(--accent)}',
       'html[data-theme] .call{background:var(--glass-2)}',

@@ -20,6 +20,7 @@ Fresh is a student-led organisation. These are the people who run it and the peo
 | linze933-spec (GitHub) | Computer Science, Python and MathQuest Lead | [IGCSE Computer Science](https://gisfresh.me/subjects/igcse-cs/) · [PyQuest](https://gisfresh.me/subjects/pyquest/) · [MathQuest & Vertex Maths](https://gisfresh.me/subjects/mathquest/) |
 | PENGUINPLAZE (GitHub) | Design & Technology Lead | [Blueprint](https://gisfresh.me/subjects/design-and-technology/) |
 | Cindy Liu | Music | [Score Room](https://gisfresh.me/subjects/music/) |
+| Mike | Chess | [Capture](https://junyi-chai.github.io/fresh-extracurricular/chess/) |
 | Fresh team | Shared work | [Blueprint](https://gisfresh.me/subjects/design-and-technology/index.html#enter) · [Fresh Mathematics](https://gisfresh.me/subjects/mathematics.html) · [Fresh Sociology](https://gisfresh.me/subjects/sociology.html) · [Fresh SAT](https://gisfresh.me/subjects/sat/) · Freshly |
 | Luke Huang | UI Design | [Fresh](https://gisfresh.me/) |
 | Xiang YUAN | Function Design , Optimising , Study Tools, Developing | [Fresh](https://gisfresh.me/) · [Math question frequency organiser](https://gisfresh.me/subjects/elements/#frequency) |
@@ -153,6 +154,10 @@ EcBiz combines revision lessons, a syllabus checklist, multiple-choice practice,
 
 **How AI helped.** Jayden Tan designed, built and tested EcBiz with AI coding tools. He documents using Gemini to generate exam-style practice based on model answers, then checking and editing those questions. EcBiz also keeps a verified past-paper archive identified by source. Its browser AI marker gives provisional feedback on responses, and Jayden describes comparing sample marks with Cambridge marking criteria to improve the rules. [Jayden’s development notes and EcBiz credits](subjects/business/README.md)
 
+## Extracurricular activities
+
+- [Capture](https://junyi-chai.github.io/fresh-extracurricular/chess/) is Fresh’s Chess activity, credited to Mike. It covers openings, gambits and tactics.
+
 ## Progress, GIS Points and privacy
 
 | Feature | How it works |
@@ -225,6 +230,7 @@ Fresh brings together sites made by different students. The website keeps names 
 | [Fresh Mathematics](https://gisfresh.me/subjects/mathematics.html) | Mathematics | Fresh team |
 | [Fresh Sociology](https://gisfresh.me/subjects/sociology.html) | Sociology | Fresh team |
 | [Score Room](https://gisfresh.me/subjects/music/) | Music | Cindy Liu |
+| [Capture](https://junyi-chai.github.io/fresh-extracurricular/chess/) | Chess | Mike |
 | [Fresh SAT](https://gisfresh.me/subjects/sat/) | Digital SAT | Fresh team |
 | [Freshly](https://gisfresh.me/) | Site helper and Site AI | Fresh team |
 

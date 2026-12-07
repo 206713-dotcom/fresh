@@ -19,12 +19,13 @@ test('Bug 1: mock answer boxes render exactly one photo button per answer box', 
   assert.ok(src.includes('[data-photo-answer]'), 'photo button click handler exists');
 });
 
-test('Bug 2: no #tool/avatar links remain', (t) => {
+test('Bug 2: no broken avatar link remains in the Learn home', (t) => {
   const features = read('explore/features.js');
   const banners = read('learn/site/home-banners.js');
   assert.ok(!features.includes('#tool/avatar'), 'features.js has no #tool/avatar link');
   assert.ok(!features.includes("name: 'Avatar studio'"), 'features.js has no Avatar studio tile');
-  assert.ok(!banners.includes('#tool/avatar'), 'home-banners.js has no #tool/avatar link');
+  assert.ok(!banners.includes('ROUTES.avatar'), 'home-banners.js does not build an undefined avatar destination');
+  assert.ok(!banners.includes('">Avatar</a>'), 'home-banners.js does not show an unavailable Avatar link');
 });
 
 test('Bug 3: AI model does not auto-download without consent', (t) => {
@@ -41,9 +42,9 @@ test('Bug 3: AI model does not auto-download without consent', (t) => {
   assert.ok(src.includes('Wi-Fi is recommended'), 'confirm dialog mentions Wi-Fi');
 });
 
-test('sw.js cache version bumped to v20', (t) => {
+test('sw.js cache version bumped to v24', (t) => {
   const src = read('sw.js');
-  assert.ok(src.includes("const CACHE_VERSION = 'v20'"), 'CACHE_VERSION is v20');
-  assert.ok(src.includes("'ecbiz-business-v20-assets'"), 'v20 assets cache owned');
-  assert.ok(src.includes("'ecbiz-business-v20-data'"), 'v20 data cache owned');
+  assert.ok(src.includes("const CACHE_VERSION = 'v24'"), 'CACHE_VERSION is v24');
+  assert.ok(src.includes("'ecbiz-business-v24-assets'"), 'v24 assets cache owned');
+  assert.ok(src.includes("'ecbiz-business-v24-data'"), 'v24 data cache owned');
 });

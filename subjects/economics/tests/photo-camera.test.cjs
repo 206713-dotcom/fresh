@@ -133,17 +133,19 @@ async function verifyModelUI(browser, origin) {
   const response = await page.goto(origin + economics + 'index.html#practice/question/' + id);
   assert.equal(response.status(), 200);
   const card = page.locator('[data-wq="' + id + '"]');
-  await card.getByRole('textbox', { name: 'Your answer' }).fill('a');
-  await card.getByRole('button', { name: 'Mark without AI' }).click();
-  await card.getByRole('button', { name: 'Generate model answer' }).click();
+  await card.getByText('Show model answer', {exact:true}).click();
   const result = card.locator('details[open]').filter({ hasText: 'Model answer' });
   try { await result.waitFor({timeout: 15000}); }
   catch (error) {
     throw new Error((await card.innerText()) + '\n' + errors.join('\n'), {cause:error});
   }
-  assert.match(await result.textContent(), /people continue to desire more goods and services/i);
+  await result.getByText(/people continue to desire more goods and services/i).waitFor();
+  await card.getByRole('textbox', { name: 'Your answer' }).fill('a');
+  await card.getByRole('button', { name: 'Mark without AI' }).click();
+  await card.locator('.wr-score .ring b').getByText('0', {exact:true}).waitFor();
+  assert.equal(await card.locator('details[data-model-answer]').count(), 1);
   await page.close();
-  console.log('Passed Economics Practice → mark → model answer without a local AI download');
+  console.log('Passed Economics Practice model answer and instant marking without a local AI download');
 }
 
 async function verifyLocalAI(browser, origin) {
@@ -159,20 +161,12 @@ async function verifyLocalAI(browser, origin) {
     try {
       const flags = await marker.checkPhotoTranscript([[{text:'Sales increased by 1O%.',score:.65}]],
         status, new AbortController().signal);
-      const response = await marker.generateModelAnswer({
-        id: '0455-C01-P2-M02-0002', marks:2, prompt:'Define unlimited wants. [2]',
-        scheme:'Maximum 2 marks. Credit the specific components below.\n• People desire many goods and services (1); Satisfying some wants leads to further wants (1).'
-      }, status);
-      return {flags, response};
+      return {flags};
     } finally { await marker.unload(); }
   }, origin + economics);
   assert(Array.isArray(result.flags));
-  assert.match(result.response?.modelResponse ?? '', /want|desire/i);
-  assert.match(result.response.modelResponse, /after|satisf|further|more/i);
-  assert(result.response.modelResponseGenerated || result.response.modelResponseExample, JSON.stringify(result.response));
-  console.log(result.response.modelResponseGenerated ? 'Local AI generated the answer' : 'The worked answer was shown after checking the AI drafts');
   await page.close();
-  console.log('Passed local WASM AI → transcript check → model answer with actual Economics weights');
+  console.log('Passed local WASM AI transcript check with actual Economics weights');
 }
 
 (async () => {

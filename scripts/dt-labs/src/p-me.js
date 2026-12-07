@@ -102,7 +102,7 @@ page('leaderboard', 'Leaderboard', 'You, your friends and the class board your t
 /* ---------------- SHOP ---------------- */
 const SHOPTYPES = [['avatar', 'Avatars'], ['frame', 'Frames'], ['title', 'Titles'], ['theme', 'Themes'], ['holiday', 'Holidays']];
 /* free holiday looks (window.DTHol, set up in the page head): they switch on by themselves and wear the bought theme's colours */
-const HOL_ADJ = { gold: 'Golden', sunset: 'Sunset', violet: 'Violet', carbon: 'Carbon' };
+const HOL_ADJ = { gold: 'Golden', sunset: 'Sunset', violet: 'Violet', carbon: 'Carbon', ocean: 'Ocean', forest: 'Forest', rose: 'Rose', obsidian: 'Obsidian', galaxy: 'Galaxy', mint: 'Mint', crimson: 'Crimson', arctic: 'Arctic', molten: 'Molten', diamond: 'Diamond' };
 const holName = (h, th) => (HOL_ADJ[th] ? HOL_ADJ[th] + ' ' : '') + h.name;
 const holDate = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
 function holidayGrid() {
@@ -262,7 +262,7 @@ page('admin', 'Teacher tools', 'Write announcements, set goals, add questions, r
       box.querySelectorAll('[data-d]').forEach(b => b.onclick = () => askConfirm('Delete this question?', 'Delete', () => act(() => del('questions', b.dataset.d), 'Deleted')));
     },
     Shop() {
-      const e = edit || { type: 'avatar', active: true, price: 100 }, vals = { frame: ['bronze', 'silver', 'emerald', 'gold', 'neon', 'rainbow'], theme: ['sunset', 'violet', 'carbon', 'gold'] };
+      const e = edit || { type: 'avatar', active: true, price: 100 }, vals = { frame: ['bronze', 'silver', 'emerald', 'gold', 'neon', 'rainbow', 'walnut', 'copper', 'ice', 'carbonfibre', 'lava', 'holo', 'mythic', 'blackhole', 'plywood', 'steel', 'circuit', 'aurora', 'diamond', 'supernova'], theme: ['sunset', 'violet', 'carbon', 'gold', 'ocean', 'forest', 'rose', 'obsidian', 'galaxy', 'mint', 'crimson', 'arctic', 'molten', 'diamond'] };
       box.innerHTML = H.card((e.id ? 'Edit' : 'New') + ' item', `<div class="dl-grid dl-g2">${fld('Name', inp('sN', e.name, 'e.g. Welding Mask'))}${fld('Type', `<select data-ad="sT">${SHOPTYPES.map(([k, l]) => `<option value="${k}" ${e.type === k ? 'selected' : ''}>${l}</option>`).join('')}</select>`)}<div class="dl-field"><span data-ad="sVl">Value</span><div data-ad="sVbox"></div></div>${fld('Price (points)', inp('sP', e.price, '', 'number'))}${fld('Description', inp('sD', e.desc, 'Short line on the card'))}</div><div class="dl-row">${chk('sA', e.active !== false, 'On sale')}<button type="button" class="dl-btn dl-sm" data-ad="sGo">${e.id ? 'Save' : 'Add item'}</button>${e.id ? '<button type="button" class="dl-btn dl-ghost dl-sm" data-ad="sX">Cancel</button>' : ''}</div>`) +
         H.card('Sale', `<div class="dl-row"><select data-ad="saP" aria-label="Price change"><option value="0.9">10% off everything</option><option value="0.75">25% off</option><option value="0.5" selected>Half price</option><option value="2">Double (undo half price)</option></select><button type="button" class="dl-btn dl-ghost dl-sm" data-ad="saGo">Apply</button></div>`) +
         H.table(['Item', 'Type', 'Value', 'Price', 'On sale', ''], D.shop.map(s => [esc(s.name), s.type, esc(s.value), s.price, s.active !== false ? 'yes' : 'no', `<button type="button" class="dl-btn dl-ghost dl-sm" data-e="${s.id}">Edit</button> <button type="button" class="dl-btn dl-ghost dl-sm" data-d="${s.id}">Delete</button>`]), 'Shop items');

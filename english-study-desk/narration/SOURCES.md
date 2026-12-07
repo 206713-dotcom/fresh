@@ -1,5 +1,7 @@
 # Literature narration
 
-The illustrated chapter and scene player uses Kokoro 82M v1.0 with the `af_heart` voice used by the Business lessons. Each lesson plays a prerecorded MP3. The timings in `set-text-recordings.js` follow the sentences in `set-text-storyboards.js` so the illustrations and captions stay in sync with the audio.
+The illustrated chapter and scene player uses Kokoro 82M v1.0 with the `af_heart` voice used by the Business lessons. The player uses full-precision Kokoro recordings with the American English Misaki pronunciation pipeline. Each lesson plays a prerecorded 96 kbps mono MP3. The timings in `set-text-recordings.js` follow the sentences in `set-text-storyboards.js` so the illustrations and captions stay in sync with the audio.
 
-The essay reference videos and the Cori tracks in this directory use the Cori British English voice from [Piper Voices](https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium), rendered with Piper 1.4.1. The voice model card credits Cori Samuel’s LibriVox readings and the [Hi-Fi Multi-Speaker English TTS Dataset](https://www.openslr.org/109/) by NVIDIA, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Essay reference video narration follows the existing English WebVTT captions.
+The seven essay reference videos also use prerecorded full-precision Kokoro audio with `af_heart`. Their original visuals and English captions are timed to the new recording.
+
+The archived Cori tracks in this directory use the Cori British English voice from [Piper Voices](https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium), rendered with Piper 1.4.1. The voice model card credits Cori Samuel’s LibriVox readings and the [Hi-Fi Multi-Speaker English TTS Dataset](https://www.openslr.org/109/) by NVIDIA, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

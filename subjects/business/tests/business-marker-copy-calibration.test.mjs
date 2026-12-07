@@ -4,14 +4,58 @@
  * Questions may be a string-encoded list in some exports, so parse defensively. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { runInNewContext } from 'node:vm';
 
-const GIT = 'git';
 const repo = new URL('../', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const markerPath = new URL('../js/views/ai-marker.js', import.meta.url);
 const dataDir = new URL('../data/', import.meta.url);
+
+/* Resolve a git executable. Tries plain 'git' on PATH first, then the
+ * GitHub Desktop bundle (newest app-* folder) on Windows. Returns null when
+ * git cannot be found so callers can skip git-dependent checks instead of
+ * crashing on spawnSync ENOENT. */
+function resolveGit() {
+  /* 1. Plain 'git' on PATH first. */
+  try {
+    execFileSync('git', ['--version'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    return 'git';
+  } catch (err) {
+    const msg = String(err && err.message || err);
+    const notFound = err.code === 'ENOENT' || /not recognized|not found|spawn\s+git/i.test(msg);
+    if (!notFound) return 'git';
+  }
+
+  /* 2. GitHub Desktop bundle (Windows): newest app-* folder. */
+  const localAppData = process.env.LOCALAPPDATA;
+  if (localAppData && process.platform === 'win32') {
+    const base = localAppData + '\\GitHubDesktop';
+    let dirs = [];
+    try {
+      dirs = readdirSync(base).filter(d => /^app-/i.test(d));
+    } catch {}
+    dirs.sort((a, b) => (a < b ? 1 : a > b ? -1 : 0));
+    for (const d of dirs) {
+      const cand = base + '\\' + d + '\\resources\\app\\git\\cmd\\git.exe';
+      try {
+        if (statSync(cand).isFile()) return cand;
+      } catch {}
+    }
+  }
+
+  return null;
+}
+
+const GIT = resolveGit();
+let beforeSource = null;
+if (GIT !== null) {
+  try {
+    beforeSource = execFileSync(GIT, ['-C', repo.replace(/\\/g, '/'), 'show', 'a6d5ad3:subjects/business/js/views/ai-marker.js'], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
+  } catch {
+    beforeSource = null;
+  }
+}
 
 function loadData(file) {
   const raw = JSON.parse(readFileSync(new URL(file, dataDir), 'utf8'));
@@ -108,7 +152,6 @@ function loadMarker(source, aiResponse, withModel = true) {
 }
 
 const markerSource = readFileSync(markerPath, 'utf8');
-const beforeSource = execFileSync(GIT, ['-C', repo.replace(/\\/g, '/'), 'show', 'a6d5ad3:subjects/business/js/views/ai-marker.js'], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
 const aiClaim = JSON.stringify({
   question_type: 'paper2_8m_a',
   paragraphs: [{ paragraph_number: 1, role: 'body_point', isolated_quote: 'x', k_score: 1, app_score: 1, an_score: 1, eval_score: 1, critique: 'AI claims full credit.' }],
@@ -137,7 +180,11 @@ const bands = [
   { label: 'p2_12m', mark: 12, paper: 2 }
 ];
 
-test('case-copy calibration: pure copy capped, solid stays in top two thirds (instant + AI + model)', async () => {
+test('case-copy calibration: pure copy capped, solid stays in top two thirds (instant + AI + model)', async (t) => {
+  if (beforeSource === null) {
+    t.skip('SKIPPED: git not found on PATH or in GitHub Desktop; git-based checks not run');
+    return;
+  }
   const instant = loadMarker(markerSource, aiClaim, false).EC;
   const before = loadMarker(beforeSource, aiClaim, false).EC;
   const aiEngine = loadMarker(markerSource, aiClaim, true);
@@ -179,7 +226,11 @@ test('case-copy calibration: pure copy capped, solid stays in top two thirds (in
   assert.ok(checked >= 25, `expected >=25 real questions checked, got ${checked}`);
 });
 
-test('fairness edge cases: quoted figure + reasoning, whole-case quote + real sentences, exemplar unpunished', async () => {
+test('fairness edge cases: quoted figure + reasoning, whole-case quote + real sentences, exemplar unpunished', async (t) => {
+  if (beforeSource === null) {
+    t.skip('SKIPPED: git not found on PATH or in GitHub Desktop; git-based checks not run');
+    return;
+  }
   const { EC } = loadMarker(markerSource, aiClaim, false);
   const { EC: beforeEC } = loadMarker(beforeSource, aiClaim, false);
   EC.ai.setMode('instant');

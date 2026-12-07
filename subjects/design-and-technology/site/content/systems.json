@@ -401,6 +401,42 @@
             "The machine repeats the cut exactly so no marking out is needed / no human error"
           ],
           "model": "First, one accurate template of acrylic or MDF could be made and the maker would draw round it on every piece with a spirit marker, so each fob is the same shape and the work is quicker than measuring each one. Second, the fob could be drawn with CAD and cut on a laser cutter, because the machine repeats the cut exactly from the drawing, so no marking out is needed and there is no human error."
+        },
+        {
+          "id": "sys-marking-out-x1",
+          "q": "Explain what a datum is and why it is used when marking out.",
+          "marks": 3,
+          "cmd": "explain",
+          "scheme": [
+            "A datum is a reference line/edge/point",
+            "All measurements are taken from it",
+            "Prevents errors adding up so the work is accurate"
+          ],
+          "model": "A datum is a reference edge, line or point from which all measurements are taken. Measuring everything from the same datum stops small errors adding up, so the marking out is accurate."
+        },
+        {
+          "id": "sys-marking-out-x2",
+          "q": "Name two tools used to check that a corner is at 90° and state which material each is used on.",
+          "marks": 4,
+          "cmd": "state",
+          "scheme": [
+            "Try square",
+            "Used on wood",
+            "Engineer's square",
+            "Used on metal"
+          ],
+          "model": "A try square, used on wood, and an engineer's square, used on metal."
+        },
+        {
+          "id": "sys-marking-out-x3",
+          "q": "Explain why marking blue (layout dye) is used on metal.",
+          "marks": 2,
+          "cmd": "explain",
+          "scheme": [
+            "Gives a coloured coating",
+            "Scribed lines show up clearly against it"
+          ],
+          "model": "Marking blue coats the metal in a coloured layer, so the bright lines made by the scriber show up clearly."
         }
       ],
       "cards": [
@@ -901,6 +937,43 @@
             "Wait for the blade to stop before lifting the jigsaw away"
           ],
           "model": "Clamp the sheet to the bench with the cut line overhanging the edge so the blade cannot hit the bench. Fit a blade suitable for wood and check the cable is undamaged. Wear goggles and a dust mask. Start the motor before the blade touches the wood, then guide it steadily along the waste side of the line without forcing it round the curve. Wait for the blade to stop before lifting the jigsaw away."
+        },
+        {
+          "id": "sys-cutting-shaping-x1",
+          "q": "Describe the difference between wasting, deforming and fabricating, with an example of each.",
+          "marks": 6,
+          "cmd": "describe",
+          "scheme": [
+            "Wasting: removing material to make the shape",
+            "Example: sawing, drilling, filing, turning",
+            "Deforming/reforming: changing the shape without removing material",
+            "Example: bending, vacuum forming, casting",
+            "Fabricating: joining parts together",
+            "Example: welding, gluing, screwing"
+          ],
+          "model": "Wasting removes material to create the shape, for example sawing or drilling. Deforming changes the shape without removing any material, for example bending acrylic or vacuum forming. Fabricating joins separate parts together, for example welding or gluing."
+        },
+        {
+          "id": "sys-cutting-shaping-x2",
+          "q": "Name a suitable saw for cutting each: (a) a straight cut through 20 mm mild steel bar, (b) a large sheet of plywood.",
+          "marks": 2,
+          "cmd": "state",
+          "scheme": [
+            "(a) Hacksaw",
+            "(b) Panel saw / jigsaw / circular saw"
+          ],
+          "model": "(a) A hacksaw. (b) A panel saw or a jigsaw."
+        },
+        {
+          "id": "sys-cutting-shaping-x3",
+          "q": "Explain why a hacksaw blade is fitted with the teeth pointing forward.",
+          "marks": 2,
+          "cmd": "explain",
+          "scheme": [
+            "It cuts on the push stroke",
+            "Cuts efficiently / keeps the blade in tension"
+          ],
+          "model": "A hacksaw cuts on the push stroke, so the teeth must point forward to cut efficiently and keep the blade in tension."
         }
       ],
       "cards": [
@@ -1378,6 +1451,43 @@
             "The mandrel snaps off when the joint is tight"
           ],
           "model": "Clamp the two sheets together and drill a hole the diameter of the rivet through both, then remove the burrs from the hole. Push the rivet through the hole and fit the rivet gun over the mandrel. Squeeze the gun handles several times so the mandrel pulls the rivet and spreads it behind the sheet, gripping both pieces. The mandrel snaps off when the joint is tight."
+        },
+        {
+          "id": "sys-joining-x1",
+          "q": "Explain the difference between temporary and permanent joining methods, giving an example of each.",
+          "marks": 4,
+          "cmd": "explain",
+          "scheme": [
+            "Temporary: can be taken apart without damage",
+            "Example: nuts and bolts / screws / KD fittings",
+            "Permanent: cannot be separated without damage",
+            "Example: welding / riveting / gluing"
+          ],
+          "model": "Temporary joints can be taken apart and reassembled without damaging the parts, such as nuts and bolts. Permanent joints cannot be separated without damage, such as welding or riveting."
+        },
+        {
+          "id": "sys-joining-x2",
+          "q": "Describe how a pop rivet is used to join two pieces of aluminium sheet.",
+          "marks": 4,
+          "cmd": "describe",
+          "scheme": [
+            "Drill a hole through both sheets the size of the rivet",
+            "Insert the pop rivet through the holes",
+            "Place the pop rivet gun over the mandrel/pin",
+            "Squeeze the handles until the mandrel snaps, expanding the rivet to clamp the sheets"
+          ],
+          "model": "Drill a hole through both sheets to suit the rivet, then push the rivet through. Fit the riveter over the mandrel and squeeze the handles repeatedly; the mandrel pulls the rivet head into the back, expanding it to clamp the sheets, until the mandrel snaps off."
+        },
+        {
+          "id": "sys-joining-x3",
+          "q": "Give one advantage and one disadvantage of using a nut and bolt.",
+          "marks": 2,
+          "cmd": "state",
+          "scheme": [
+            "Advantage: can be undone and reused / dismantled and reassembled / strong",
+            "Disadvantage: may loosen with vibration (needs lock washer/nyloc nut) / needs access to both sides"
+          ],
+          "model": "A nut and bolt can be undone and reused, but it can loosen with vibration unless a lock washer or nyloc nut is used."
         }
       ],
       "cards": [
@@ -1909,6 +2019,42 @@
             "Wipe clean and apply further coats"
           ],
           "model": "First plane or scrape the surface flat and remove any dried glue. Then rub with glasspaper along the grain, working from coarse to fine grades, and remove the dust with a tack cloth. Brush on a thin, even coat of varnish in a ventilated area. Leave it to dry for the stated time, then lightly rub down with fine abrasive between coats to remove raised grain. Wipe clean and apply further coats until the surface is smooth and protected."
+        },
+        {
+          "id": "sys-finishing-x1",
+          "q": "Give three reasons for applying a finish to a product.",
+          "marks": 3,
+          "cmd": "state",
+          "scheme": [
+            "To protect from corrosion/decay/moisture",
+            "To improve appearance/aesthetics",
+            "To make it easier to clean / more hygienic / improve feel (any three)"
+          ],
+          "model": "To protect it from corrosion or decay, to improve its appearance, and to make it easier to keep clean."
+        },
+        {
+          "id": "sys-finishing-x2",
+          "q": "Name a suitable finish for each, with a reason: (a) a mild steel garden gate, (b) an aluminium bicycle part.",
+          "marks": 4,
+          "cmd": "explain",
+          "scheme": [
+            "(a) Paint (primer + gloss) / galvanising / powder coating",
+            "Reason: stops rust outdoors",
+            "(b) Anodising / polishing / lacquer",
+            "Reason: improves corrosion resistance and colour / keeps the bright look"
+          ],
+          "model": "(a) Galvanising or primer and paint, because the gate is outdoors and mild steel rusts. (b) Anodising, because it thickens the protective oxide layer and adds colour."
+        },
+        {
+          "id": "sys-finishing-x3",
+          "q": "Explain why surface preparation is important before applying a finish.",
+          "marks": 2,
+          "cmd": "explain",
+          "scheme": [
+            "Finish will only be as good as the surface (marks show through)",
+            "Dirt/grease stops the finish sticking/bonding"
+          ],
+          "model": "Any scratches or marks will show through the finish, and grease or dust stops the finish from sticking properly."
         }
       ],
       "cards": [
@@ -2431,6 +2577,42 @@
             "Example with materials named, e.g. GRP is glass fibre in polyester resin / CFRP is carbon fibre in resin"
           ],
           "model": "A composite is made by combining two or more materials so the result has better properties than either alone. For example, GRP combines glass fibres, which are strong in tension, with polyester resin, which binds them and gives shape, to make light, strong boat hulls."
+        },
+        {
+          "id": "sys-classifying-materials-x1",
+          "q": "State the material group (metal, timber, polymer or composite) for each: oak, acrylic, brass, glass-reinforced plastic.",
+          "marks": 4,
+          "cmd": "state",
+          "scheme": [
+            "Oak: hardwood timber",
+            "Acrylic: thermoplastic polymer",
+            "Brass: non-ferrous metal alloy",
+            "Glass-reinforced plastic: composite of glass fibre and resin"
+          ],
+          "model": "Oak is a hardwood timber, acrylic is a thermoplastic polymer, brass is a non-ferrous metal alloy and glass-reinforced plastic is a composite of glass fibre and resin."
+        },
+        {
+          "id": "sys-classifying-materials-x2",
+          "q": "Explain why it is important for a designer to understand the properties of materials.",
+          "marks": 3,
+          "cmd": "explain",
+          "scheme": [
+            "To choose a material that suits the function and forces",
+            "To choose suitable processes/joining/finishing",
+            "To avoid failure, reduce cost and environmental impact"
+          ],
+          "model": "Knowing the properties lets the designer choose a material that can cope with the forces and conditions of use, choose suitable ways to shape, join and finish it, and avoid failures, unnecessary cost and environmental damage."
+        },
+        {
+          "id": "sys-classifying-materials-x3",
+          "q": "State two properties that make polypropylene suitable for a hinge in a lunch box lid.",
+          "marks": 2,
+          "cmd": "state",
+          "scheme": [
+            "Flexible / excellent fatigue resistance – can be bent many times (living hinge)",
+            "Tough / lightweight / food safe / water resistant"
+          ],
+          "model": "Polypropylene has excellent fatigue resistance, so it can be flexed thousands of times as a living hinge, and it is tough and food safe."
         }
       ],
       "cards": [
@@ -6334,6 +6516,42 @@
             "This is fed back to close the valve when the tank is full (feedback corrects the system)"
           ],
           "model": "The float rises with the water level, which is the output of the system, and this movement is fed back to close the inlet valve when the tank is full. Because the output controls the input through feedback, it is closed loop."
+        },
+        {
+          "id": "sys-control-systems-x1",
+          "q": "Describe what is meant by a system, using the input–process–output model and an example.",
+          "marks": 4,
+          "cmd": "describe",
+          "scheme": [
+            "A system is a set of parts that work together to perform a task",
+            "Input: a sensor, e.g. light-dependent resistor (LDR) sensing darkness",
+            "Process: decides what to do, e.g. microcontroller / transistor",
+            "Output: the action, e.g. LED / lamp / buzzer / motor"
+          ],
+          "model": "A system is a set of parts that work together to perform a task, described as input, process and output. In a night light, the input is a light-dependent resistor sensing darkness, the process is a microcontroller deciding to switch on, and the output is an LED lighting up."
+        },
+        {
+          "id": "sys-control-systems-x2",
+          "q": "Give two advantages of using a programmable microcontroller (PIC) in a product instead of separate components.",
+          "marks": 2,
+          "cmd": "state",
+          "scheme": [
+            "Fewer components / smaller, cheaper circuit",
+            "Can be reprogrammed to change how the product behaves / more complex functions"
+          ],
+          "model": "It replaces many separate components, making the circuit smaller and cheaper, and it can be reprogrammed to change or add functions."
+        },
+        {
+          "id": "sys-control-systems-x3",
+          "q": "Explain the difference between an open-loop and a closed-loop control system.",
+          "marks": 3,
+          "cmd": "explain",
+          "scheme": [
+            "Open loop: no feedback; output does not affect the input (e.g. a timer toaster)",
+            "Closed loop: uses feedback from the output to adjust the system",
+            "Example: thermostat-controlled heater"
+          ],
+          "model": "An open-loop system has no feedback, so it runs regardless of the result, like a toaster on a timer. A closed-loop system measures its output and feeds it back to adjust itself, like a heater with a thermostat that switches off when the room is warm enough."
         }
       ],
       "cards": [

@@ -1,0 +1,72 @@
+.history-gallery .photo-answer-dialog {
+  --paper: #211915;
+  --ink: #f5ecdb;
+  color-scheme: dark;
+}
+.history-gallery .photo-answer-dialog button {
+  padding: .5rem .85rem;
+  min-height: 44px;
+  background: var(--gallery-action);
+  color: var(--gallery-action-ink);
+  border: 1px solid transparent;
+  border-radius: .45rem;
+  font: inherit;
+  cursor: pointer;
+}
+.history-gallery .photo-answer-dialog button:disabled { opacity: .55; }
+.history-writing > label, .history-research-form > label {
+  display: grid;
+  gap: .35rem;
+}
+.history-writing > p:empty { display: none; }
+.history-research-form { display: grid; gap: .75rem; max-width: 42rem; }
+.history-research-list dd { white-space: pre-wrap; overflow-wrap: anywhere; }
+.history-review-panel .gallery-button, #history-progress-backup button { margin: .25rem .5rem .25rem 0; }
+.history-recall-ratings { display: flex; flex-wrap: wrap; gap: .5rem; }
+.history-source-workspace { display: grid; gap: 1rem; align-items: start; }
+@media (min-width: 1000px) {
+  .history-source-workspace { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .history-source-workspace > details { position: sticky; top: var(--gallery-nav-offset, 8rem); max-height: 68dvh; overflow: auto; }
+}
+@media print {
+  body.history-gallery { color: #000 !important; background: #fff !important; }
+  .history-gallery :is(.fresh-subject-bar, .gallery-nav, .gallery-foot, .skip, button, .history-practice-nav, .history-research-form) { display: none !important; }
+  .history-gallery :is(.history-panel, .history-card, .history-mock-question) { background: #fff !important; color: #000 !important; box-shadow: none; }
+  .history-gallery :is(blockquote, figure, .history-research-list li) { break-inside: avoid; }
+  .history-gallery a { color: #000 !important; }
+}
+.history-gallery-object img { display: block; max-width: min(100%, 26rem); height: auto; }
+.history-gallery-object figure, .history-source-workspace figure { margin-inline: 0; }
+.history-search-excerpt { display: block; padding: .65rem; }
+.history-paper2-lab { margin-top: 2rem; }
+.history-mobile-menu { display: none; }
+@media (max-width: 560px) {
+  .history-mobile-menu { display: block; justify-self: center; }
+  .history-mobile-menu summary { cursor: pointer; min-height: 44px; align-content: center; }
+  .history-mobile-menu nav {
+    position: absolute; inset-inline: 0; background: var(--gallery-bg); color: var(--gallery-ink);
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: 65dvh; overflow: auto;
+    padding: .65rem 1rem; border-block: 1px solid var(--gallery-line);
+  }
+  .history-mobile-menu a { display: flex; gap: .4rem; align-items: center; min-height: 44px; }
+  .history-mobile-menu svg { width: 1rem; height: 1rem; }
+}
+@media (prefers-contrast: more) {
+  body.history-gallery { --gallery-muted: #fff; --gallery-card-line: #ccb68c; --gallery-field-line: #fff; }
+}
+.history-saved-answer { white-space: pre-wrap; overflow-wrap: anywhere; }
+.history-self-assessment { margin-block: .65rem; }
+.history-self-assessment > label { display: block; margin-block: .5rem; }
+@media (max-width: 560px) {
+  .history-gallery .gallery-nav-inner { grid-template-columns: minmax(0, 1fr) auto auto; }
+}
+.history-gallery :is(.history-study-filters, .history-study-related, .history-flashcard-panel, .history-recall-ratings)[hidden] { display: none; }
+@media print {
+  .history-gallery:has([data-print-sources]) main * { visibility: hidden; }
+  .history-gallery:has([data-print-sources]) main .history-practice-heading,
+  .history-gallery:has([data-print-sources]) [data-print-sources] :is(h4, .history-mock-sources) ,
+  .history-gallery:has([data-print-sources]) [data-print-sources] .history-mock-sources * { visibility: visible; }
+  .history-gallery:has([data-print-sources]) .history-mock-question:not([data-print-sources]),
+  .history-gallery:has([data-print-sources]) [data-print-sources] .history-mock-parts { display: none; }
+  .history-gallery:has([data-print-sources]) .history-source-workspace { display: block; }
+}

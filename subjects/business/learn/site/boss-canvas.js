@@ -1828,11 +1828,6 @@
     var g = st.game;
     if (!g) return;
     if (source && g.holdSource && g.holdSource !== source) return;
-    if (g.jetpackActive) {
-      g.jetpackActive = false;
-      g.jetpackEnd = 0;
-      g.jetpackCooldownEnd = now() + 7000;
-    }
     g.holdStart = 0; g.holdTriggered = false; g.holdSource = '';
   }
   function jumpStart(st, source) {

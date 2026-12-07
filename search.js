@@ -13,6 +13,19 @@
   const emptyReset = document.querySelector('#empty-reset');
   const finder = document.querySelector('[data-finder]');
   const finderInput = document.querySelector('#finder-input');
+  // The owner's passphrase typed into a search box opens the owner panel (fresh-owner.js, loaded only then).
+  const ownerTry = text => {
+    if (String(text || '').replace(/\s+/g, '').length < 21) return Promise.resolve(false);
+    const go = () => window.FreshOwner ? window.FreshOwner.open(text) : false;
+    if (window.FreshOwner) return go();
+    return new Promise(resolve => {
+      const el = document.createElement('script');
+      el.src = 'fresh-owner.js?v=1';
+      el.onload = () => Promise.resolve(go()).then(resolve, () => resolve(false));
+      el.onerror = () => resolve(false);
+      document.head.append(el);
+    });
+  };
   const finderResults = document.querySelector('#finder-results');
   const finderHint = document.querySelector('#finder-hint');
 
@@ -139,6 +152,12 @@
       update();
     });
     search.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && search.value.replace(/\s+/g, '').length > 20) {
+        event.preventDefault();
+        const typed = search.value;
+        ownerTry(typed).then(ok => { if (ok) { search.value = ''; search.dispatchEvent(new Event('input')); } });
+        return;
+      }
       if (event.key === 'Escape' && search.value) {
         search.value = '';
         search.dispatchEvent(new Event('input'));
@@ -218,6 +237,11 @@
     });
     finder.addEventListener('submit', event => {
       event.preventDefault();
+      if (finderInput.value.replace(/\s+/g, '').length > 20) {
+        const typed = finderInput.value;
+        ownerTry(typed).then(ok => { if (ok) { finderInput.value = ''; finderInput.dispatchEvent(new Event('input')); } });
+        return;
+      }
       const query = fold(finderInput.value);
       const matches = query ? ranked(query) : [];
       if (matches.length === 1 || (matches.length && score(matches[0], query) >= 70)) {

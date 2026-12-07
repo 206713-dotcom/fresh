@@ -262,7 +262,8 @@ function revisionWriting(id) {
     '<div class="writing-review-layout"><form class="panel" id="revision-writing-form">' + (selected.case ? '<p>' + escapeHtml(selected.case) + '</p>' : '') +
     '<label class="field">Your response<textarea name="response" maxlength="8000" required>' + escapeHtml(versions.at(-1)?.answer ?? versions.at(-1) ?? '') + '</textarea></label>' +
     '<button class="primary">Mark and save version</button><p id="revision-save-status" role="status"></p></form>' +
-    '<div id="revision-writing-guide">' + (versions.length ? revisionWritingGuide(selected, versions) : '<section class="panel revision-empty"><h2>Mark scheme</h2><p>Submit an answer to see your mark and feedback.</p></section>') + '</div></div>';
+    '<div><div id="revision-writing-guide">' + (versions.length ? revisionWritingGuide(selected, versions) : '') +
+    '</div>' + EconPractice.modelAnswerAction(id) + '</div></div>';
 }
 
 function revisionWritingGuide(question, versions) {
@@ -271,8 +272,7 @@ function revisionWritingGuide(question, versions) {
     const title = 'Version ' + (index + 1);
     return '<article class="writing-version"><h4>' + title + '</h4><details><summary>Submitted answer</summary><p class="mark-scheme">' +
       escapeHtml(answer) + '</p></details>' +
-      (version.grade ? '<div class="feedback">' + ecbizMarking.feedback(version.grade, question.marks, answer, question.scheme) +
-        ecbizMarking.modelAnswer(version.grade, question.marks, question.id) + '</div>' : '') + '</article>';
+      (version.grade ? '<div class="feedback">' + ecbizMarking.feedback(version.grade, question.marks, answer, question.scheme) + '</div>' : '') + '</article>';
   };
   const recent = versions.slice(-2).map((version,index)=>renderVersion(version,versions.length-Math.min(versions.length,2)+index)).join('');
   const earlier = versions.slice(0,-2).map((version,index)=>'<details><summary>Version '+(index+1)+'</summary>'+renderVersion(version,index)+'</details>').join('');
@@ -495,7 +495,7 @@ function revisionAttempt(state) {
       (error ? '<p>Marking paused. ' + escapeHtml(error) + ' Your answer is saved.</p>' : '') +
       markScheme + (diagram ? '' : answerComparisonLink(max)) +
       (retry ? '<button type="button" data-retry-mock-part="' + escapeHtml(key) + '">Retry marking this answer</button>' : '') +
-      (!isPending(key) && marker ? marker.modelAnswer(grade ? {...grade, diagram} : {diagram, modelResponse:model}, max, id) : '') + '</div>';
+      EconPractice.modelAnswerAction(id, diagram) + '</div>';
   };
   const input = (id, value) => '<label class="field">Your answer<textarea maxlength="8000" name="' + escapeHtml(id) + '"' +
     (review ? ' readonly' : '') + '>' + escapeHtml(value ?? '') + '</textarea></label>' +

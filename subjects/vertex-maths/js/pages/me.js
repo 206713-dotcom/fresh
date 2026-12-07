@@ -129,14 +129,14 @@ export async function render(view, ctx) {
 
     // settings
     const set = s.settings;
-    const theme = segmented({label: 'Theme', value: set.theme, small: true, options: [{value: 'system', label: 'System', icon: 'monitor'}, {value: 'light', label: 'Light', icon: 'sun'}, {value: 'dark', label: 'Dark', icon: 'moon'}], onChange: v => store.setSetting('theme', v)});
+    const theme = segmented({label: 'Screen', value: set.theme === 'light' ? 'light' : 'dark', small: true, options: [{value: 'dark', label: 'Black', icon: 'moon'}, {value: 'light', label: 'White', icon: 'sun'}], onChange: v => store.setSetting('theme', v)});
     const capSize = segmented({label: 'Caption size', value: set.captionSize, small: true, options: [{value: 's', label: 'Small'}, {value: 'm', label: 'Medium'}, {value: 'l', label: 'Large'}], onChange: v => store.setSetting('captionSize', v)});
     const speed = h('select', {class: 'input select select-sm', 'aria-labelledby': 'set-speed'}, SETTING_OPTIONS.speed.map(v => h('option', {value: String(v)}, `${v}×`)));
     speed.value = String(set.speed);
     speed.addEventListener('change', () => store.setSetting('speed', Number(speed.value)));
     root.append(h('section', {class: 'section', 'aria-labelledby': 'set-h'}, h('div', {class: 'section-head'}, h('h2', {id: 'set-h'}, 'Settings')),
       h('div', {class: 'card settings'},
-        setRow('Theme', 'System follows your device.', theme, 'set-theme'),
+        setRow('Screen', 'Black or white. The sun and moon button in the bar does the same.', theme, 'set-theme'),
         toggle({id: 'set-cc', label: 'Captions', desc: 'Show captions under videos.', checked: set.captions, onChange: v => store.setSetting('captions', v)}),
         setRow('Caption size', null, capSize, 'set-capsize'),
         setRow('Default speed', 'Videos start at this speed.', speed, 'set-speed'),

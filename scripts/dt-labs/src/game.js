@@ -6,6 +6,45 @@ const FP = () => window.FreshPoints || null;
 /* a stand-in wallet if gis-points.js is not on the page: progress still saves, points just are not counted */
 const NO_WALLET = { balance: () => 0, adjust: a => a > 0, write: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
 let CORE = null;
+/* more to buy: tools, frames, titles, themes, and a few legendary pieces for the very top of the board */
+const EXTRA_SHOP = [
+  ['av_ruler', 'Set Square', 'avatar', '📐', 50, 'Exactly 90 degrees.'], ['av_hammer', 'Hammer', 'avatar', '🔨', 70, 'Hit the target.'], ['av_brick', 'Brick', 'avatar', '🧱', 70, 'Strong in compression.'],
+  ['av_magnet', 'Magnet', 'avatar', '🧲', 90, 'Ferrous only.'], ['av_bulb', 'Bright Idea', 'avatar', '💡', 110, 'Design brief solved.'], ['av_chain', 'Chain', 'avatar', '⛓️', 130, 'Strong in tension.'],
+  ['av_atom', 'Atom', 'avatar', '⚛️', 180, 'Smart materials.'], ['av_ufo', 'Prototype', 'avatar', '🛸', 260, 'Rapid prototyped.'], ['av_dragon', 'Dragon', 'avatar', '🐉', 420, 'Breathes brazing flame.'],
+  ['av_trophy', 'Trophy', 'avatar', '🏆', 600, 'Top of the year.'],
+  ['fr_walnut', 'Walnut frame', 'frame', 'walnut', 160, 'Polished hardwood.'], ['fr_copper', 'Copper frame', 'frame', 'copper', 220, 'Annealed and bright.'],
+  ['fr_ice', 'Ice frame', 'frame', 'ice', 320, 'Cool under pressure.'], ['fr_carbonfibre', 'Carbon fibre frame', 'frame', 'carbonfibre', 450, 'Woven composite.'],
+  ['fr_lava', 'Lava frame', 'frame', 'lava', 700, 'Fresh from the furnace.'], ['fr_holo', 'Holographic frame', 'frame', 'holo', 1200, 'Shifts with the light.'],
+  ['ti_grain', 'Grain Whisperer', 'title', 'Grain Whisperer', 120, ''], ['ti_tol', 'Tolerance Tamer', 'title', 'Tolerance Tamer', 160, ''], ['ti_heat', 'Heat Treat Hero', 'title', 'Heat Treat Hero', 180, ''],
+  ['ti_mock', 'Mock Slayer', 'title', 'Mock Slayer', 250, ''], ['ti_dove', 'Dovetail Duke', 'title', 'Dovetail Duke', 300, ''], ['ti_arch', 'Blueprint Architect', 'title', 'Blueprint Architect', 450, ''],
+  ['th_ocean', 'Ocean theme', 'theme', 'ocean', 350, 'Deep sea teal.'], ['th_forest', 'Forest theme', 'theme', 'forest', 350, 'FSC-certified green.'], ['th_rose', 'Rose theme', 'theme', 'rose', 350, 'Soft pink and plum.'],
+  ['fr_mythic', 'Mythic Forge frame', 'frame', 'mythic', 25000, 'Legendary. Forged from every metal in the workshop.'],
+  ['ti_legend', 'Legend of the Workshop', 'title', 'Legend of the Workshop', 15000, 'Legendary. For students who have done it all.'],
+  ['th_obsidian', 'Obsidian theme', 'theme', 'obsidian', 50000, 'Legendary. Black volcanic glass with molten gold.'],
+  ['av_satellite', 'Satellite', 'avatar', '🛰️', 8000, 'Legendary. Designed for orbit.'], ['av_volcano', 'Volcano', 'avatar', '🌋', 12000, 'Legendary. Molten metal, straight from the earth.'],
+  ['av_planet', 'Ringed Planet', 'avatar', '🪐', 20000, 'Legendary. A whole world of your own.'],
+  ['ti_grandmaster', 'Grandmaster Engineer', 'title', 'Grandmaster Engineer', 60000, 'Legendary. The rarest title on the board.'],
+  ['fr_blackhole', 'Event Horizon frame', 'frame', 'blackhole', 100000, 'Legendary. Nothing escapes it.'],
+  ['th_galaxy', 'Galaxy theme', 'theme', 'galaxy', 150000, 'Legendary. Deep space violet with starlight.'],
+  ['av_pencil', 'Pencil', 'avatar', '✏️', 30, 'Every design starts here.'], ['av_screwdriver', 'Screwdriver', 'avatar', '🪛', 45, 'Righty tighty.'],
+  ['av_axe', 'Axe', 'avatar', '🪓', 85, 'Splits along the grain.'], ['av_compass', 'Compass', 'avatar', '🧭', 100, 'Always finds north.'],
+  ['av_microscope', 'Microscope', 'avatar', '🔬', 140, 'Grain structure up close.'], ['av_plane', 'Jet', 'avatar', '✈️', 230, 'Aluminium alloy airframe.'],
+  ['av_bolt2', 'Lightning', 'avatar', '⚡', 300, 'Fully charged.'], ['av_comet', 'Comet', 'avatar', '☄️', 2500, 'Legendary. Burns bright.'],
+  ['av_unicorn', 'Unicorn', 'avatar', '🦄', 5000, 'Legendary. One of a kind.'], ['av_moon', 'Full Moon', 'avatar', '🌕', 40000, 'Legendary. Shines all night.'],
+  ['av_sun', 'Sun', 'avatar', '☀️', 75000, 'Legendary. The centre of it all.'], ['av_galaxy', 'Galaxy', 'avatar', '🌌', 150000, 'Legendary. A hundred billion stars.'],
+  ['av_infinity', 'Infinity', 'avatar', '♾️', 500000, 'Legendary. No limits.'],
+  ['fr_plywood', 'Plywood frame', 'frame', 'plywood', 90, 'Cross-grain layers.'], ['fr_steel', 'Brushed steel frame', 'frame', 'steel', 120, 'Satin finish.'],
+  ['fr_circuit', 'Circuit board frame', 'frame', 'circuit', 900, 'Copper tracks on green.'], ['fr_aurora', 'Aurora frame', 'frame', 'aurora', 3500, 'Legendary. Northern lights.'],
+  ['fr_diamond', 'Diamond frame', 'frame', 'diamond', 250000, 'Legendary. Cut and polished.'], ['fr_supernova', 'Supernova frame', 'frame', 'supernova', 1000000, 'Legendary. The rarest thing in the shop.'],
+  ['ti_sketch', 'Sketch Artist', 'title', 'Sketch Artist', 60, ''], ['ti_weld', 'Weld Wizard', 'title', 'Weld Wizard', 220, ''], ['ti_cnc', 'CNC Commander', 'title', 'CNC Commander', 350, ''],
+  ['ti_ergo', 'Ergonomics Expert', 'title', 'Ergonomics Expert', 500, ''], ['ti_proto', 'Prototype Pioneer', 'title', 'Prototype Pioneer', 900, ''],
+  ['ti_ace', 'Exam Ace', 'title', 'Exam Ace', 5000, 'Legendary.'], ['ti_titan', 'Titan of Tolerances', 'title', 'Titan of Tolerances', 30000, 'Legendary.'],
+  ['ti_mythic', 'Mythic Maker', 'title', 'Mythic Maker', 120000, 'Legendary.'], ['ti_goat', 'G.O.A.T. of D&T', 'title', 'G.O.A.T. of D&T', 500000, 'Legendary.'],
+  ['ti_final', 'The Final Blueprint', 'title', 'The Final Blueprint', 1000000, 'Legendary. The most expensive title there is.'],
+  ['th_mint', 'Mint theme', 'theme', 'mint', 400, 'Fresh and cool.'], ['th_crimson', 'Crimson theme', 'theme', 'crimson', 800, 'Deep red and charcoal.'],
+  ['th_arctic', 'Arctic theme', 'theme', 'arctic', 25000, 'Legendary. Glacier blue and ice white.'], ['th_molten', 'Molten theme', 'theme', 'molten', 300000, 'Legendary. Fresh from the crucible.'],
+  ['th_diamond', 'Diamond theme', 'theme', 'diamond', 1000000, 'Legendary. The most expensive theme there is.']
+];
 function localCore(points) {
   if (CORE && !points) return CORE; let S = lget(LKEY.db, {}) || {};
   const save = () => { if (points) { points.write(LKEY.db, S); return; } try { localStorage.setItem(LKEY.db, JSON.stringify(S)); } catch (e) { } };
@@ -19,6 +58,8 @@ function localCore(points) {
   const uuid = () => { try { return crypto.randomUUID(); } catch (e) { return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => (Math.random() * 16 | 0).toString(16)); } };
   const env = { db, local: true, demo: false, points, balance: () => points ? points.balance() : (FP() ? FP().balance() : 0), now: () => Date.now(), uuid, hash, sendMail() { }, cfg: { SITE_NAME: 'RM Revise', SITE_URL: '', DOMAIN: 'device', OWNER_EMAILS: [], SESSION_DAYS: 30, TZ_HOURS: 8 } };
   const handle = RMCore(env); handle({ action: '_init' });
+  /* items added after the original shop: put into every device's shop once, without touching what students own */
+  if (!points) { const have = new Set(db.rows('shop').map(r => r.id)); EXTRA_SHOP.forEach(([id, name, type, value, price, desc]) => { if (!have.has(id)) db.insert('shop', ['id', 'name', 'type', 'value', 'price', 'active', 'desc'], { id, name, type, value, price, active: 'true', desc }); }); }
   const core = { handle, db, raw: () => S, replace(n) { S = n || {}; save(); CORE = null; } };
   if (!points) CORE = core;
   return core;

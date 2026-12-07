@@ -1183,7 +1183,7 @@ html:has(body.fresh-home) { scroll-padding-top: 64px; background: #0e211b; }
   background: linear-gradient(100deg, var(--cream) 0%, var(--lime) 38%, var(--peach) 62%, var(--cream) 100%) 0 0 / 220% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 0 28px #e4eeb230);
-  animation: s58-sheen 7s ease-in-out infinite alternate;
+  animation: s58-sheen 7s steps(84) infinite alternate; /* 12 small steps a second: a gradient cannot be moved without repainting, so it is not repainted 60 times a second */
 }
 .fresh-home .s58-beyond {
   display: block; margin-top: .14em;
@@ -1245,7 +1245,7 @@ html:has(body.fresh-home) { scroll-padding-top: 64px; background: #0e211b; }
 .fresh-home .s58-launch-ring::after {
   position: absolute; inset: 0; border-radius: inherit; z-index: -1;
   background: conic-gradient(from var(--s58a), var(--lime), var(--peach), #fffdf3, var(--sage), var(--lime));
-  animation: s58-spin 4s linear infinite;
+  animation: s58-spin 4s steps(120) infinite; /* 30 steps a second, for the same reason */
 }
 .fresh-home .s58-launch-ring::after { content: ''; inset: -6px; filter: blur(18px); opacity: .55; transition: opacity .35s ease, inset .35s ease; }
 .fresh-home .s58-launch-core {
@@ -1377,6 +1377,10 @@ html:has(body.fresh-home) { scroll-padding-top: 64px; background: #0e211b; }
 
 /* Nothing in the Since 1958 band moves while it is off screen */
 .fresh-home .s58.is-away, .fresh-home .s58.is-away *, .fresh-home .s58.is-away *::before, .fresh-home .s58.is-away *::after { animation-play-state: paused !important; }
+/* The same for the opening, Beyond and Extracurricular (home.js sets .is-away): nothing animates off screen.
+   The opening's 3D pieces (the cube, the Shop button's avatar) are each many layers, so they are not drawn at all then. */
+.fresh-home :is(.opening, .beyond, .xc-home).is-away *, .fresh-home :is(.opening, .beyond, .xc-home).is-away *::before, .fresh-home :is(.opening, .beyond, .xc-home).is-away *::after { animation-play-state: paused !important; }
+.fresh-home .opening.is-away :is(.roll-cube, .home-shop-avatar) { content-visibility: hidden; }
 
 /* ---- Since 1958 band, lighter to draw: no live blurs (they are recomputed every frame while
    anything near them moves); the same glows are drawn with plain gradients and shadows instead. */
@@ -1559,4 +1563,10 @@ html:has(body.fresh-home) { scroll-padding-top: 64px; background: #0e211b; }
 }
 @media (prefers-reduced-motion: reduce) {
   .fresh-home .xc-home-card::before, .fresh-home .xc-home-knight { animation: none; }
+}
+
+/* Planner link: narrow phones fit all header links on one line */
+@media (max-width: 420px) {
+  .fresh-home .topbar > a:not(.brand) { padding-inline: .28rem; font-size: .78rem; }
+  .fresh-home .topbar .brand { font-size: 1.15rem; }
 }

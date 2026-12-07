@@ -2969,7 +2969,7 @@
     function resetDownloadButton(label) {
       if (typeof document === "undefined") return;
       var dl = document.getElementById("ec-ai-dl");
-      if (dl) { dl.disabled = false; if (label) dl.textContent = label; }
+      if (dl) { dl.disabled = false; dl.style.display = ""; if (label) dl.textContent = label; }
     }
     function enableAiRun() {
       if (typeof document === "undefined") return;
@@ -2985,6 +2985,11 @@
       try { releaseWake(); } catch (e) {}
       releaseWake = function () {};
       setDownloadBanner(false);
+      resetDownloadButton("Download local AI (639 MB)");
+      if (typeof document !== "undefined") {
+        var cancelButton = document.getElementById("ec-ai-dl-cancel");
+        if (cancelButton) cancelButton.style.display = "none";
+      }
     }
     updateFileNotice();
     if (window.location.protocol === "file:") {
@@ -3974,7 +3979,8 @@
               '<option value="paper2_12m_b">Paper 2 (b) · 12 marks (levels)</option>' +
             '</select></label>' +
             '<button type="button" id="ec-ai-run" class="ec-btn">Mark my answer</button>' +
-            '<button type="button" id="ec-ai-dl" class="ec-btn ghost">Download local AI (optional)</button>' +
+            '<button type="button" id="ec-ai-dl" class="ec-btn ghost">Download local AI (639 MB)</button>' +
+            '<button type="button" id="ec-ai-dl-cancel" class="ec-btn ghost" style="display:none">Cancel</button>' +
             '<button type="button" id="ec-ai-ai-run" class="ec-btn ghost" disabled>Mark with local AI</button>' +
           '</div>' +
           '<p id="ec-ai-status" class="ec-meta" style="text-transform:none;letter-spacing:0">Local AI: not loaded — instant deterministic marker is active.</p>' +
@@ -4002,6 +4008,7 @@
     var resultEl = document.getElementById("ec-ai-result");
     var runBtn = document.getElementById("ec-ai-run");
     var dlBtn = document.getElementById("ec-ai-dl");
+    var dlCancelBtn = document.getElementById("ec-ai-dl-cancel");
     var aiRunBtn = document.getElementById("ec-ai-ai-run");
 
     function setStatus(s) { if (statusEl) statusEl.textContent = s; }
@@ -4047,15 +4054,30 @@
     if (dlBtn) dlBtn.addEventListener("click", function () {
       if (aiBusy) { setStatus("The local AI is already marking an answer."); return; }
       dlBtn.disabled = true;
+      dlBtn.style.display = "none";
+      if (dlCancelBtn) { dlCancelBtn.disabled = false; dlCancelBtn.style.display = ""; }
       dlBtn.textContent = "Downloading local AI…";
       loadLocalAI(function (s) {
         setStatus(s);
         if (!aiLoading && /unavailable/i.test(s)) {
           dlBtn.disabled = false;
+          dlBtn.style.display = "";
+          if (dlCancelBtn) dlCancelBtn.style.display = "none";
           dlBtn.textContent = "Retry local AI download";
         }
       });
-      setTimeout(function () { if (!aiLoading && !aiReady) { dlBtn.disabled = false; dlBtn.textContent = "Retry local AI download"; } }, 1500);
+      if (dlCancelBtn) dlCancelBtn.addEventListener("click", function () {
+        if (downloadCtl) { try { downloadCtl.abort(); } catch (e) {} }
+        dlBtn.disabled = false;
+        dlBtn.style.display = "";
+        if (dlCancelBtn) dlCancelBtn.style.display = "none";
+        dlBtn.textContent = "Download local AI (639 MB)";
+        aiLoading = false;
+        aiState.loading = false;
+        finishLoading();
+        status("Local AI download cancelled.");
+      });
+      setTimeout(function () { if (!aiLoading && !aiReady) { dlBtn.disabled = false; dlBtn.style.display = ""; if (dlCancelBtn) dlCancelBtn.style.display = "none"; dlBtn.textContent = "Retry local AI download"; } }, 1500);
     });
     if (typeof document !== "undefined") {
       var btn = document.getElementById("ec-ai-ai-run");
@@ -4360,13 +4382,8 @@
     /* Live reason: llama.cpp/WASM after a GGUF load, device probe otherwise. */
     reason: function () { return aiState.reason || deviceReason(); }
   };
-  /* Original behaviour: a returning user with a cached model saw "AI ready"
-   * without clicking anything. */
-  if (window.location.protocol !== "file:" && EC.store && typeof EC.store.get === "function" &&
-      (EC.store.get(GGUF_CACHED_KEY, false) || EC.store.get("qwen3_cached_v2", false))) {
-    /* auto: on a phone whose saved model was cleared by the browser, this
-     * does not silently start a fresh 640 MB download */
-    setTimeout(function () { loadLocalAI(null, { auto: true }); }, 1200);
-  }
+  /* No auto-start: the local AI is only downloaded when the user taps the
+   * explicit "Download local AI (639 MB)" button. Saved state never triggers
+   * a download, and nothing starts on phone/mobile data without a click. */
   EC.register("ai-marker", { title: "AI Marker", render: renderView });
 })();

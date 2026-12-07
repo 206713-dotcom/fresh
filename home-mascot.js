@@ -22,6 +22,7 @@
   // The cube's front bottom edge, from its top left corner, as fractions of its side (turned as in home-opening.css)
   const EDGE = [.34, 1.02];
   const header = document.querySelector('.site-header');
+  const footer = document.querySelector('.site-footer, body > footer, footer');
   const phone = matchMedia('(max-width: 760px)');
   // What counts as the student's own look (a pet or a backdrop alone does not change the character)
   const OWN = ['colour', 'face', 'outfit', 'hat', 'extra'];
@@ -61,6 +62,8 @@
     addEventListener('scroll', kick, { passive: true });
     addEventListener('resize', () => { measure(); kick(); }, { passive: true });
     if ('ResizeObserver' in window) new ResizeObserver(() => { measure(); kick(); if (mode === 'lie') run(); }).observe(document.body);
+    // off screen (asleep at the bottom of the page, mostly) it is not drawn and its animations stop: home-mascot.css
+    if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => el.classList.toggle('is-away', !entry.isIntersecting)).observe(el);
     return true;
   }
 
@@ -111,8 +114,10 @@
   // The right edge of the page's content (the subject cards), so the falling mascot can keep to the margin beside it
   const content = document.querySelector('#subjects .wrap, .directory .wrap, main .wrap');
   let contentRight = 0;
+  let pageBottom = 0;   // the bottom of the footer, on the page
   function measure() {
     headerH = header ? header.getBoundingClientRect().height : 64;
+    pageBottom = footer ? footer.getBoundingClientRect().bottom + scrollY : document.documentElement.scrollHeight;
     if (content) {
       const box = content.getBoundingClientRect();
       contentRight = box.right - (parseFloat(getComputedStyle(content).paddingRight) || 0);
@@ -139,7 +144,8 @@
     el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)` + (scale !== 1 ? ` scale(${scale.toFixed(3)})` : '');
   }
 
-  function draw() {
+  // `s` is how far the page is scrolled; home-opening.js passes the value it read before it moved the cube
+  function draw(s = scrollY) {
     if (!el) return;
     // no mascot at all on phones (the owner's choice); the cube stays
     const off = !R.stage || R.stage.classList.contains('is-off') || phone.matches;
@@ -153,7 +159,6 @@
       el.style.width = el.style.height = fa.toFixed(1) + 'px';
       if (av) av.style.setProperty('--fa-size', fa.toFixed(1) + 'px');
     }
-    const s = scrollY;
     // the cube's top left corner, on the page
     const at = R.along(p);
     const cx = R.left + at[0];
@@ -206,11 +211,11 @@
 
   // The bottom of the page, where it ends up lying asleep. Measured from the footer, not the page's height, which the
   // mascot itself would add to; its box stops at the bottom of the page, so it never makes the page longer.
-  const footer = document.querySelector('.site-footer, body > footer, footer');
+  // (measure() reads it once per change of the page's size: read every frame of the fall, it made the browser lay the
+  // whole page out again each time.)
   function floor() {
-    const bottom = footer ? footer.getBoundingClientRect().bottom + scrollY : document.documentElement.scrollHeight;
     // the picture shrinks about a point 60% of the way down it, so its scaled box ends exactly at the bottom
-    return bottom - (.6 + .4 * fallS) * lastFa;
+    return pageBottom - (.6 + .4 * fallS) * lastFa;
   }
 
   function step(now) {
@@ -261,10 +266,12 @@
   }
 
   // home-opening.js calls this whenever it moves the cube
-  R.paint = (progress, at, size, isLive) => {
+  R.paint = (progress, at, size, isLive, tilt, y) => {
     p = progress;
     live = isLive;
     if (!el && !make()) return;
-    draw();
+    // this draws it, so a draw queued for the same frame by the scroll is not needed
+    if (queued) { cancelAnimationFrame(queued); queued = 0; }
+    draw(y);
   };
 })();

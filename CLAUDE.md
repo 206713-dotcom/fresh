@@ -82,6 +82,10 @@ Keep chemistry and biology terms in English.
 ### Biology
 - Follows the school's GIS Biology Google Site curriculum, by Year 9/10/11 and Term 1/2/3, to Cambridge IGCSE mark-scheme standard.
 
+### Python (PyQuest, subjects/pyquest)
+- Styled like Elements (the owner's choice): sticky top bar instead of a sidebar, big titles on black, light grey reading sections with white tiles, soft blue buttons, sun/moon white screen (`pq-theme.js`, key `pq-theme`). The look lives in pq-elements.css, loaded last; code editors stay dark on both screens.
+- Pseudocode (#pseudo): runs Cambridge 0478 and 9618 pseudocode in the browser (pseudocode.js: lexer, parser, interpreter, trace table, translation to Python; page in pseudocode-ui.js). INPUT re-runs the program from the start with the inputs so far. Errors name the line and give a hint. Run `node` on a quick script importing pseudocode.js after changing it.
+
 ### Computer Science (subjects/igcse-cs)
 - Content is enough. Work is on visuals, motion and a Key terms section.
 

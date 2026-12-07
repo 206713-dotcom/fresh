@@ -320,6 +320,24 @@ html.lx-on:root body .start-top > .biz-explore .biz-explore-btn:active {
   pointer-events: auto;
 }
 
+/* Learn-site sticky bar: below 1180px the bar becomes a grid (devices.css) and
+   the Explore pill's right edge can sit near the left of the screen, so the
+   default absolute panel (right: 0) extends off the left edge. Anchor the panel
+   to the viewport instead, centred like the fresh-subject-bar panel, so it is
+   fully on screen at tablet widths (768–1024px). Desktop (1920px) and phone
+   (390px) keep their existing rules — this query matches neither. */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .bar > .biz-explore .biz-explore-panel {
+    position: fixed;
+    top: var(--fresh-subject-bar-height, 54px);
+    left: 50%;
+    right: auto;
+    translate: -50% 0;
+    width: min(980px, calc(100vw - 24px));
+    max-height: min(78vh, calc(100svh - var(--fresh-subject-bar-height, 54px) - 24px));
+  }
+}
+
 /* On the homepage the panel is centred in the viewport: the pill sits between
    the badge and the other pills, so a centered wide panel stays fully on screen.
    Fixed positioning keeps it out of the hero's scroll/layout flow. */

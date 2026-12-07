@@ -48,6 +48,9 @@
   font: 700 clamp(14px, 1.6vw, 22px)/1 system-ui, sans-serif;
   animation: fm-snore 2.4s ease-out infinite;
 }
+/* Off screen (home-mascot.js): nothing animates, and the student's own avatar (many 3D layers) is not drawn */
+.fresh-home .fresh-mascot.is-away::after, .fresh-home .fresh-mascot.is-away *, .fresh-home .fresh-mascot.is-away *::before, .fresh-home .fresh-mascot.is-away *::after { animation-play-state: paused !important; }
+.fresh-home .fresh-mascot.is-away .fm-in { content-visibility: hidden; }
 @keyframes fm-snore { 0% { translate: 0 0; opacity: 0; } 25% { opacity: 1; } 100% { translate: -10px -36px; opacity: 0; scale: 1.5; } }
 
 /* ---------- the student's own avatar ----------

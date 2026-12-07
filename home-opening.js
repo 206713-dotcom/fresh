@@ -105,7 +105,8 @@
       measure();
     }
     const live = motion.matches;
-    const target = live ? clamp(scrollY / end, 0, 1) : 0;
+    const y = scrollY;   // read before anything below is moved, so the browser need not lay the page out again to answer
+    const target = live ? clamp(y / end, 0, 1) : 0;
     // Glide towards the scroll position, and towards the mouse, instead of jumping
     progress = progress === null || Math.abs(target - progress) < .0005 ? target : progress + (target - progress) * .14;
     const aim = live ? tiltTo : [0, 0];
@@ -124,7 +125,7 @@
     body.style.transform = `rotate3d(.45, .2, 1, ${spin.toFixed(2)}deg) rotateX(${(PITCH + tilt[1]).toFixed(2)}deg) rotateY(${(YAW + tilt[0]).toFixed(2)}deg)`;
     stage.style.setProperty('--p', progress.toFixed(3));
     stage.classList.toggle('is-resting', live && progress === 0);
-    window.FreshRoll?.paint?.(progress, at, size, live, tilt);
+    window.FreshRoll?.paint?.(progress, at, size, live, tilt, y);
   }
 
   function schedule() {

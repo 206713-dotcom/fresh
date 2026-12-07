@@ -19,6 +19,17 @@
 // "reduce motion" switched on a single still frame is drawn.
 document.body.classList.add('fx');
 
+// ---------- 0. Rest off screen ----------
+// A section's decorative loops stop the moment it leaves the screen (home.css: .is-away), so reading one part of
+// the page never pays for animations in another.
+(() => {
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    for (const entry of entries) entry.target.classList.toggle('is-away', !entry.isIntersecting);
+  });
+  for (const part of document.querySelectorAll('.fresh-home .opening, .fresh-home .beyond, .fresh-home .xc-home')) io.observe(part);
+})();
+
 // ---------- 1. Header ----------
 (() => {
   const header = document.querySelector('.fresh-home .site-header');
@@ -1090,11 +1101,13 @@ void main(){
     track.append(i);
     return i;
   });
-  let shownEvent = -1;
+  let shownEvent = -1, shownYear = 0;
   const setClock = f => {
-    band.style.setProperty('--s58-t', f.toFixed(4));
+    // set on the track, the only place that reads it: on the band, every element in the band was restyled each frame
+    track.style.setProperty('--s58-t', f.toFixed(4));
     const year = 1958 + f * SPAN;
-    yearEl.textContent = Math.min(Math.floor(year), Math.floor(NOW));
+    const whole = Math.min(Math.floor(year), Math.floor(NOW));
+    if (whole !== shownYear) yearEl.textContent = shownYear = whole;
     let k = 0;
     EVENTS.forEach(([y], i) => { const on = y <= year; dots[i].classList.toggle('is-on', on); if (on) k = i; });
     if (k !== shownEvent) {
@@ -1111,17 +1124,19 @@ void main(){
 
   // ---------------------------------------------------------------- loop
   let raf = 0, t0 = 0, px = 0, py = 0, tpx = 0, tpy = 0;
-  // The band draws at about 30 frames a second and keeps moving while the page scrolls.
-  let lastDraw = 0;
+  // The band draws at about 30 frames a second and keeps moving while the page scrolls. Between pictures it waits on
+  // a timer, so the browser rests instead of waking for every screen frame (60 or 120 a second) just to skip most.
+  // The stars drift slowly, so they are redrawn on every other picture.
+  let skyTurn = false;
+  const moving = () => visible && !document.hidden && !reduce.matches;
+  const again = () => { raf = -1; setTimeout(() => { raf = moving() ? requestAnimationFrame(frame) : 0; }, 26); };
   function frame(now, once) {
-    if (!once) raf = visible && !document.hidden && !reduce.matches ? requestAnimationFrame(frame) : 0;
-    if (!once && (now - lastDraw < 31)) return;
-    lastDraw = now;
+    if (!once) { if (moving()) again(); else raf = 0; }
     if (!t0) t0 = now;
     const t = reduce.matches ? 40 : (now - t0) / 1000;
     px += (tpx - px) * 0.06;
     py += (tpy - py) * 0.06;
-    drawSky(t, px, py);
+    if (once || (skyTurn = !skyTurn)) drawSky(t, px, py);
     // clock
     const cyc = t % (CLOCK_RUN + CLOCK_HOLD);
     const f = reduce.matches ? 1 : Math.min(1, cyc / CLOCK_RUN);
@@ -1392,12 +1407,11 @@ void main(){
     else label('Step 2: the integral', 'exact area = ∫ f(x) dx from a to b', exact.toFixed(3));
   }
 
-  let start = 0, raf = 0, visible = false;
-  let lastBB = 0;
+  let start = 0, raf = 0, wait = 0, visible = false;
   function frame(now) {
-    raf = visible && !document.hidden ? requestAnimationFrame(frame) : 0;
-    if (lastBB && (now - lastBB < 31)) return; // ~30 fps, like the Since 1958 band: the shadowBlur glow is costly
-    lastBB = now;
+    // ~30 fps, like the Since 1958 band (the shadowBlur glow is costly): wait on a timer, then draw on the next screen frame
+    raf = 0;
+    if (visible && !document.hidden) { raf = -1; wait = setTimeout(() => { raf = visible && !document.hidden ? requestAnimationFrame(frame) : 0; }, 26); }
     if (!start) start = now;
     draw(((now - start) / 1000) % LOOP);
   }
@@ -1409,5 +1423,5 @@ void main(){
   new ResizeObserver(() => { size(); if (!raf) showStill(); }).observe(canvas);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { start = 0; go(); } }, { threshold: 0.15 }).observe(canvas);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && visible) go(); });
-  still.addEventListener?.('change', () => { if (still.matches) { cancelAnimationFrame(raf); raf = 0; showStill(); } else go(); });
+  still.addEventListener?.('change', () => { if (still.matches) { clearTimeout(wait); cancelAnimationFrame(raf); raf = 0; showStill(); } else go(); });
 })();
