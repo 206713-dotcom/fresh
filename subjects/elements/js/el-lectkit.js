@@ -580,7 +580,7 @@
   };
 
   /* ---------- the lecture itself ---------- */
-  const BOOK = { ig: 'IGCSE Mathematics', ma: 'A Level Mathematics', fm: 'Further Mathematics' };
+  const BOOK = { ig: 'IGCSE Mathematics', am: 'Additional Mathematics', ma: 'A Level Mathematics', fm: 'Further Mathematics' };
   const T = (b, tex, x, y, o) => [b, tex, x, y, o || {}];
   const drawViz = (spec, g, S, box, p, i) => { if (!spec) return; const f = V[spec[0]]; if (f) f(g, S, box, spec[1] || {}, clamp(p, 0, 1), i || 0); };
   /* a still of a key idea's picture for the notes in Learn: the part of the board the idea draws on */
