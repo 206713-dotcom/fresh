@@ -9,7 +9,10 @@
   <link rel="icon" href="fresh.svg" type="image/svg+xml">
   <link rel="stylesheet" href="points.css?v=4">
   <link rel="stylesheet" href="planner.css?v=1">
-  <script defer src="planner.js?v=1"></script>
+  <link rel="stylesheet" href="revision.css?v=1">
+  <script defer src="planner.js?v=2"></script>
+  <script defer src="revision-data.js?v=1"></script>
+  <script defer src="revision.js?v=1"></script>
 </head>
 <body class="planner">
   <a class="skip" href="#main">Skip to content</a>
@@ -39,6 +42,7 @@
 
     <div class="pl-tabs" role="tablist" aria-label="Planner">
       <button type="button" role="tab" id="tab-plan" data-tab="plan" aria-controls="pl-plan" aria-selected="true">To-do list</button>
+      <button type="button" role="tab" id="tab-revise" data-tab="revise" aria-controls="pl-revise" aria-selected="false" tabindex="-1">Revision schedule</button>
       <button type="button" role="tab" id="tab-exams" data-tab="exams" aria-controls="pl-exams" aria-selected="false" tabindex="-1">Mock exams</button>
       <button type="button" role="tab" id="tab-tracker" data-tab="tracker" aria-controls="pl-tracker" aria-selected="false" tabindex="-1">Study tracker</button>
     </div>
@@ -66,6 +70,11 @@
         <p class="pl-late" id="plLate" hidden><span id="plLateN"></span> from earlier days. <button type="button" class="pl-chip" id="plMoveLate">Move them to today</button></p>
         <ul class="pl-tasks" id="plTasks"></ul>
       </div>
+    </section>
+
+    <!-- Revision schedule (revision.js) -->
+    <section id="pl-revise" class="pl-panel" role="tabpanel" aria-labelledby="tab-revise" hidden>
+      <div id="rvApp" class="rv-app"><p class="pl-empty">Loading the revision schedule…</p></div>
     </section>
 
     <!-- Mock exams -->

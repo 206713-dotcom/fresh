@@ -54,7 +54,7 @@
   function toast(msg) { const t = $('#plToast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => { t.hidden = true; }, 2600); }
 
   /* ---------- tabs ---------- */
-  const TABS = ['plan', 'exams', 'tracker'];
+  const TABS = ['plan', 'revise', 'exams', 'tracker'];
   function showTab(id) {
     if (!TABS.includes(id)) id = 'plan';
     TABS.forEach((t) => { $('#pl-' + t).hidden = t !== id; const b = $(`[data-tab="${t}"]`); b.setAttribute('aria-selected', t === id); b.tabIndex = t === id ? 0 : -1; });
@@ -64,7 +64,7 @@
   $('.pl-tabs').addEventListener('keydown', (e) => {
     const i = TABS.indexOf(document.activeElement.dataset.tab); if (i < 0) return;
     const n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!n) return;
-    e.preventDefault(); const t = TABS[(i + n + 3) % 3]; showTab(t); $(`[data-tab="${t}"]`).focus();
+    e.preventDefault(); const t = TABS[(i + n + TABS.length) % TABS.length]; showTab(t); $(`[data-tab="${t}"]`).focus();
   });
   window.addEventListener('hashchange', () => showTab(location.hash.slice(1)));
 
