@@ -10,7 +10,7 @@
 <title>The Gallery · IGCSE History 0470 | Fresh</title>
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="history.css?v=field-contrast">
-<script type="module" src="history.js?v=section-filters"></script>
+<script type="module" src="history.js?v=gallery-upgrades"></script>
 <link rel="icon" href="../fresh.svg" type="image/svg+xml">
 
 <link rel="stylesheet" href="../fresh-subject-header.css?v=2">
@@ -19,6 +19,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&display=swap">
 <link rel="stylesheet" href="history-theme.css?v=field-contrast">
+<link rel="stylesheet" href="../photo-ocr/photo-ocr.css">
+<link rel="stylesheet" href="economics/site/photo-answer.css?v=photo-review">
+<link rel="stylesheet" href="history-workspace.css">
 </head>
 <body class="history-gallery">
 
@@ -45,6 +48,7 @@
 <header class="gallery-nav">
   <div class="gallery-nav-inner">
     <a class="gallery-brand" href="#history-home" aria-label="The Gallery, History home">The Gallery</a>
+    <details id="history-menu" class="history-mobile-menu"><summary>Menu</summary><nav aria-label="History shortcuts"></nav></details>
     <nav class="gallery-links history-nav" aria-label="History">
       <a href="#history-home"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-exhibitions"></use></svg><span>Exhibitions</span></a>
       <a href="#history-topics"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-topics"></use></svg><span>Topics</span></a>
@@ -65,7 +69,8 @@
       <span class="gallery-eyebrow">The permanent exhibition</span>
       <h1 id="history-title">Objects of<br>the past.</h1>
       <p class="gallery-sub">Explore the documents, institutions and decisions behind Cambridge IGCSE History.</p>
-      <div class="gallery-hero-actions">
+      <p id="history-active-course"></p>
+    <div class="gallery-hero-actions">
         <a class="gallery-button gallery-primary" data-exhibit href="#history-topic-versailles"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-exhibitions"></use></svg><span>Enter exhibition</span></a>
         <a class="gallery-button" href="#history-topics"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-topics"></use></svg><span>Browse all topics</span></a>
       </div>
@@ -138,7 +143,7 @@
     <details id="history-settings">
       <summary>Course settings</summary>
       <form id="history-form">
-        <label>Exam year<select name="year"><option value="">Choose year</option><option>2027</option><option>2028</option><option value="other">Another year</option></select></label>
+        <label>Exam year<select name="year"><option value="">Choose year</option><option value="other">Another year</option></select></label>
         <label>Exam series<select name="series"><option value="">Choose series</option><option>March (India only)</option><option>June</option><option>November</option></select></label>
         <label>Core option<select name="core"><option value="">Choose option</option><option value="A">A · Nineteenth century</option><option value="B">B · Twentieth century</option></select></label>
         <label>Depth study<select name="depth"><option value="">Choose depth study</option><option value="ww1">First World War</option><option value="germany">Germany</option><option value="russia">Russia</option><option value="usa">United States</option><option value="ww2">Second World War</option></select></label>
@@ -247,6 +252,7 @@
     <h3>Research log</h3>
     <p>For each entry, save the source and page, the evidence you found, and how it supports or challenges your judgement. Your log is saved in this browser.</p>
     <div id="history-coursework-editor"></div>
+    <div id="history-research-entries"></div>
   </div>
 </section>
 <section class="history-section history-view" id="history-quiz">
@@ -260,6 +266,9 @@
     <p id="history-progress"></p>
     <h3>Flagged for review</h3>
     <ul id="history-review-list"></ul>
+    <div id="history-review-session"></div>
+    <details><summary>Revision plan</summary><label>Exam date <input type="date" id="history-exam-date"></label><div id="history-plan-steps"></div></details>
+    <div id="history-progress-backup"></div>
     <p class="history-review-storage">Progress and drafts are stored in this browser.</p>
   </div>
   <nav class="history-section-links" aria-label="Review tools">
