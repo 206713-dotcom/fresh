@@ -153,8 +153,17 @@ function wireSetTextPlayer(id) {
       (current.starts[cue] + (current.starts[cue + 1] ?? current.duration)) / 2;
     const progress = offset <= pivot ? .5 * offset / pivot :
       .5 + .5 * (offset - pivot) / (current.duration - pivot);
-    setTextArt.paint(canvas, art, drama, reducedMotion.matches ? 0 : offset,
-      reducedMotion.matches ? .55 : Math.min(1, progress));
+    const cueStart = current.starts[cue] ?? 0;
+    const cueEnd = current.starts[cue + 1] ?? current.duration;
+    const effectProgress = cue === undefined ? progress : (offset - cueStart) / (cueEnd - cueStart);
+    const unit = guide.entries[chapter][0];
+    const nextBeat = current.starts[1];
+    const secondBeat = nextBeat === undefined ? 0 :
+      Math.min(1, Math.max(0, (offset - nextBeat) / ((current.starts[2] ?? current.duration) - nextBeat)));
+    setTextArt.paint(canvas, drama, reducedMotion.matches ? 0 : offset,
+      reducedMotion.matches ? .58 : progress, unit, activeShot,
+      reducedMotion.matches ? .67 : Math.min(1, Math.max(0, effectProgress)),
+      reducedMotion.matches ? 0 : secondBeat);
   }
 
   function renderPosition(value, repaint = false) {
@@ -358,6 +367,9 @@ function wireSetTextPlayer(id) {
   });
 
   select(0);
+  setTextArt.preload(drama, () => {
+    if (!closed) renderPosition(elapsed(), true);
+  });
   stopSetTextPlayer = () => {
     closed = true;
     stop();
