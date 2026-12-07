@@ -3,6 +3,7 @@
 import { $, $$, esc, plural, ARROW, store, KEYS, D, UNITS, UNIT, EDITIONS, ed, inEd, paperOf, lessonsNow, sheetNo, mcqMap, writtenMap, mcqNow, writtenNow, legacyBests, points, still } from './core.js?v=5';
 import { cleanups, mcqHtml, answerMcq, writtenHtml, markWritten, renderResult, crumbs, head, where, countWords, MCQ } from './ui.js?v=5';
 import { vMock } from './mock.js?v=5';
+import { vWeak, weakSummary } from './weak.js?v=1';
 
 const qPaper = q => q.lesson && D.byId[q.lesson] ? paperOf(D.byId[q.lesson]) : q.paper || (UNIT[q.unit] || {}).paper || 'p1';
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -16,6 +17,7 @@ export function vPractise(view, sub, arg) {
   if (sub === 'written') return arg && D.written.some(q => q.id === arg) ? vWrittenOne(arg) : vWritten(arg);
   if (sub === 'paper') return arg === '1' || arg === '3' ? vPaper(arg) : vPapers();
   if (sub === 'mock' || sub === 'mocks') return vMock(view, arg);
+  if (sub === 'weak' || sub === 'weak-spots') return vWeak(view);
   return vHub();
 }
 
@@ -31,6 +33,7 @@ function vHub() {
       <a class="job" href="#practise/written"><span class="job-n">B</span><b>Written answers</b><span>${plural(wq.length, 'exam-style question')}. Write, then see which mark-scheme points you hit.</span><small>${wd.length ? `${wd.length} answered` : 'Not started'}</small></a>
       <a class="job" href="#practise/paper"><span class="job-n">C</span><b>Mini papers</b><span>Timed sets in the style of Paper 1 and Paper 3, marked at the end.</span><small>${P.length ? plural(P.length, 'paper') + ' done' : 'None yet'}</small></a>
       <a class="job" href="#practise/mock"><span class="job-n">D</span><b>Mock papers</b><span>Full papers in the real format for your exam year, against the clock, with a sketch area for the design question.</span><small>${(() => { const m = store.get(KEYS.mocks, []); const mine = Array.isArray(m) ? m.filter(x => x && x.edition === ed()) : []; return mine.length ? plural(mine.length, 'paper') + ' sat' : 'None yet'; })()}</small></a>
+      ${(() => { const w = weakSummary(), n = w.S.filter(x => x.st === 'weak' || x.st === 'mid').length; return `<a class="job" href="#practise/weak"><span class="job-n">${ch ? 'F' : 'E'}</span><b>Weak spots</b><span>The lessons to fix first, the questions you got wrong and a map of every lesson, from your own answers.</span><small>${w.mistakes ? plural(w.mistakes, 'mistake') + ' to redo' : n ? plural(n, 'lesson') + ' to work on' : 'Answer a few questions first'}</small></a>`; })()}
       ${ch ? `<a class="job" href="#practise/challenge"><span class="job-n">E</span><b>Challenge</b><span>${plural(ch, 'harder question')} that make you apply what you know.</span><small>From RM Revise</small></a>` : ''}
     </div>
     <h2 class="sec-h">By unit</h2>
@@ -44,7 +47,8 @@ function vMcq(arg) {
   document.title = 'Quick questions · Blueprint';
   const ui = store.get(KEYS.ui, {}), pre = arg || (ui.mcq || {}).scope || 'all';
   const ls = lessonsNow(), all = mcqNow();
-  const scopeOpts = `<option value="all">Every unit</option>${UNITS.map(u => `<optgroup label="${u.n} · ${esc(u.title)}"><option value="${u.key}">All of unit ${u.n}</option>${ls.filter(l => l.unit === u.key && (l.mcq || []).length).map(l => `<option value="${esc(l.id)}">${sheetNo(l)} ${esc(l.title)}</option>`).join('')}</optgroup>`).join('')}${all.some(q => q.src === 'challenge') ? '<option value="challenge">Challenge questions</option>' : ''}`;
+  const nMis = (() => { const M = mcqMap(); return all.filter(q => M[q.id] && !M[q.id].lastOk).length; })();
+  const scopeOpts = `<option value="all">Every unit</option><option value="mistakes">My mistakes (${nMis})</option>${UNITS.map(u => `<optgroup label="${u.n} · ${esc(u.title)}"><option value="${u.key}">All of unit ${u.n}</option>${ls.filter(l => l.unit === u.key && (l.mcq || []).length).map(l => `<option value="${esc(l.id)}">${sheetNo(l)} ${esc(l.title)}</option>`).join('')}</optgroup>`).join('')}${all.some(q => q.src === 'challenge') ? '<option value="challenge">Challenge questions</option>' : ''}`;
   V.innerHTML = `<div class="page">${crumbP(arg === 'challenge' ? 'Challenge' : 'Quick questions')}${head('Practise', arg === 'challenge' ? 'Challenge questions' : 'Quick questions', 'Choose what to practise, then answer one at a time. Keys: 1–4 or A–D to answer, Enter for the next question.')}
     <form class="setup panel" id="mcqSetup">
       <label><span>Questions on</span><select id="mScope">${scopeOpts}</select></label>
@@ -56,7 +60,7 @@ function vMcq(arg) {
     <div id="session"></div></div>`;
   const sc = $('#mScope'), src = $('#mSrc'), nn = $('#mN'), nw = $('#mNew');
   sc.value = [...sc.options].some(o => o.value === pre) ? pre : 'all'; src.value = (ui.mcq || {}).src || 'all'; nn.value = String((ui.mcq || {}).n || 10); nw.checked = !!(ui.mcq || {}).fresh;
-  const pool = () => { const M = mcqMap(), s = sc.value; return all.filter(q => (s === 'all' ? q.src !== 'challenge' : s === 'challenge' ? q.src === 'challenge' : UNIT[s] ? q.unit === s && q.src !== 'challenge' : q.lesson === s) && (s === 'challenge' || src.value === 'all' || q.src === src.value) && (!nw.checked || !M[q.id] || !M[q.id].lastOk)); };
+  const pool = () => { const M = mcqMap(), s = sc.value; return all.filter(q => (s === 'all' ? q.src !== 'challenge' : s === 'mistakes' ? !!(M[q.id] && !M[q.id].lastOk) : s === 'challenge' ? q.src === 'challenge' : UNIT[s] ? q.unit === s && q.src !== 'challenge' : q.lesson === s) && (s === 'challenge' || s === 'mistakes' || src.value === 'all' || q.src === src.value) && (!nw.checked || !M[q.id] || !M[q.id].lastOk)); };
   const count = () => { $('#mCount').textContent = plural(pool().length, 'question') + ' match'; };
   [sc, src, nn, nw].forEach(x => x.addEventListener('change', count)); count();
   $('#mcqSetup').addEventListener('submit', e => { e.preventDefault(); const u = store.get(KEYS.ui, {}); u.mcq = { scope: sc.value, src: src.value, n: +nn.value, fresh: nw.checked }; store.set(KEYS.ui, u); session(shuffle(pool()).slice(0, +nn.value)); });

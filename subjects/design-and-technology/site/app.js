@@ -4,9 +4,9 @@
    site/labs.js (window.DTLabs = { list, render(name, host, arg) }). Saved data: localStorage keys starting "dt." (core.js). */
 import { $, $$, esc, plural, ARROW, TICK, ico, still, store, KEYS, D, UNITS, UNIT, EDITIONS, LABS, ed, chosen, setEd, inEd, edTag, PAPERS, paperOf, lessonsNow, unitLessons, sheetNo, subtopicsNow, sylPoint, subOf, idCmp, load, importLegacy, readMap, mcqMap, writtenMap, lessonScore, mcqNow, writtenNow, cardsNow, filmsNow, glossNow, points } from './core.js?v=5';
 import { cleanups, clean, rich, closeTerm, mcqHtml, writtenHtml, figHtml, mountStills, mountFilm, crumbs, head, unitChip, countWords, FIG, loadFigs, figsReady, techFigHtml, closeZoom } from './ui.js?v=5';
-import { vPractise } from './practise.js?v=6';
-import { vRevise, searchIndex, resetSearch } from './revise.js?v=6';
-import { vExams, examStrip } from './exams.js?v=2';
+import { vPractise } from './practise.js?v=7';
+import { vRevise, searchIndex, resetSearch } from './revise.js?v=7';
+import { vExams, examStrip } from './exams.js?v=3';
 import { rank } from './search.js?v=6';
 
 const view = $('#view');
@@ -58,7 +58,7 @@ function vStart() {
       ${c ? '' : quick}
      </div>
      <div class="home-model" id="hero">
-      <div class="hero-stage"><canvas class="hero-gl" role="img" aria-label="A desk lamp, drawn in 3D, that turns and comes apart into its eight numbered parts"></canvas><div class="hero-balloons"></div><p class="hero-dwg" aria-hidden="true">DWG 0445-01 · DESK LAMP · EXPLODED VIEW</p></div>
+      <div class="hero-stage"><canvas class="hero-gl" role="img" aria-label="A desk lamp, drawn in 3D, that turns and comes apart into its ten numbered parts"></canvas><div class="hero-balloons"></div><p class="hero-dwg" aria-hidden="true">DWG 0445-01 · DESK LAMP · EXPLODED VIEW</p></div>
       <div class="hero-ctl"><button type="button" class="chip" data-hero="explode" aria-pressed="false">Explode it</button><button type="button" class="chip" data-hero="turn" aria-pressed="false">Stop turning</button></div>
       <p class="hero-say" aria-live="off"></p>
       <table class="bom"><caption>Parts list</caption><thead><tr><th scope="col">No.</th><th scope="col">Part</th><th scope="col">Material</th><th scope="col" class="bom-how">Process</th></tr></thead>
@@ -140,6 +140,7 @@ const UNITS_OF = { design: ['1.1', '1.2', '1.3'], systems: ['1.4', '1.5', '1.6',
 
 /* ---------- a lesson: the specification sheet ---------- */
 function vLesson(l) {
+  try { const r = store.get('dt.recent', []).filter(x => x !== l.id); r.unshift(l.id); store.set('dt.recent', r.slice(0, 5)); } catch (e) { }
   const e = ed(), ls = lessonsNow(), i = ls.indexOf(l), prev = ls[i - 1], next = ls[i + 1], R = readMap(), u = UNIT[l.unit];
   document.title = `${l.title} · Blueprint`;
   const ui = store.get(KEYS.ui, {}); ui.last = l.id; store.set(KEYS.ui, ui);
@@ -337,18 +338,31 @@ function vMe(name, arg) {
 }
 
 /* ---------- search: a palette (Ctrl+K or /) and a results page ---------- */
+// with nothing typed, the palette is a menu of every part of Blueprint (on phones the bar calls it Menu)
+function jumpList() {
+  const L = lessonsNow(), R = readMap(), next = L.find(l => !R[l.id]);
+  const recent = store.get('dt.recent', []).map(id => D.byId[id]).filter(l => l && L.includes(l)).slice(0, 4);
+  const G = [
+    ...(recent.length ? [['Recent sheets', recent.map(l => ['#' + l.id, sheetNo(l) + ' ' + l.title])]] : []),
+    ['Go to', [['#start', 'Home'], ['#exams', 'Exams & mocks'], ['#learn', 'Syllabus map'], ...(next ? [['#' + next.id, 'Next sheet: ' + sheetNo(next) + ' ' + next.title]] : [])]],
+    ['Practise', [['#practise/mcq', 'Quick questions'], ['#practise/written', 'Written answers'], ['#practise/weak', 'Weak spots'], ['#practise/mcq/mistakes', 'Redo my mistakes'], ['#practise/paper', 'Mini papers'], ['#practise/mock', 'Mock papers']]],
+    ['Revise', [['#revise/cards', 'Flashcards'], ['#revise/notes', 'Quick notes'], ['#revise/glossary', 'Glossary'], ['#revise/hooks', 'Memory hooks'], ['#films', 'Films']]],
+    ['You', [['#me', 'My record'], ['#me/shop', 'Shop'], ['#me/leaderboard', 'Leaderboard'], ['#lab', 'Workshop']]]
+  ];
+  return `<p class="pal-hint">Type to search every lesson, question and key term, or jump straight to a page.</p><nav class="pal-jump" aria-label="Jump to">${G.map(([h, xs]) => `<div><b>${esc(h)}</b>${xs.map(([u, t]) => `<a href="${u}">${esc(t)}</a>`).join('')}</div>`).join('')}</nav>`;
+}
 const pal = $('#palette'), pq = $('#pq'), pres = $('#pres'); let palFrom = null, palSel = 0;
 export const find = (q, max = 14) => rank(searchIndex(), q, max);
 function palDraw() {
   const r = find(pq.value, 12); palSel = Math.min(palSel, Math.max(0, r.length - 1));
-  pres.innerHTML = !pq.value.trim() ? '<p class="pal-hint">Try “tannic acid”, “tempering”, “specification” or “lever”.</p>' : r.length ? r.map((x, i) => `<a role="option" id="po${i}" href="${x.href}" class="${i === palSel ? 'is-on' : ''}" aria-selected="${i === palSel}"><b>${esc(x.k)}</b><span>${esc(x.t)}</span>${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</a>`).join('') + `<a class="pal-all" href="#search/${encodeURIComponent(pq.value.trim())}">See every result for “${esc(pq.value.trim())}”</a>` : '<p class="pal-hint">Nothing matches. Try one word.</p>';
+  pres.innerHTML = !pq.value.trim() ? jumpList() : r.length ? r.map((x, i) => `<a role="option" id="po${i}" href="${x.href}" class="${i === palSel ? 'is-on' : ''}" aria-selected="${i === palSel}"><b>${esc(x.k)}</b><span>${esc(x.t)}</span>${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</a>`).join('') + `<a class="pal-all" href="#search/${encodeURIComponent(pq.value.trim())}">See every result for “${esc(pq.value.trim())}”</a>` : '<p class="pal-hint">Nothing matches. Try one word.</p>';
   pq.setAttribute('aria-activedescendant', r.length ? 'po' + palSel : '');
 }
 // the results fit above an on-screen keyboard (it shrinks the visual viewport, not the page)
 const vv = window.visualViewport;
 function palFit() { if (!vv || pal.hidden) return; pal.style.setProperty('--vvh', Math.round(Math.max(180, Math.min(innerHeight * 0.76, vv.height - (parseFloat(getComputedStyle(pal).paddingTop) || 0) - 12))) + 'px'); }
 if (vv) vv.addEventListener('resize', palFit);
-function palOpen() { palFrom = document.activeElement; pal.hidden = false; document.body.classList.add('pal-open'); pq.value = ''; palSel = 0; palDraw(); palFit(); pq.focus(); }
+function palOpen() { palFrom = document.activeElement; pal.hidden = false; document.body.classList.add('pal-open'); pq.value = ''; palSel = 0; palDraw(); palFit(); pres.scrollTop = 0; if (matchMedia('(max-width: 699px)').matches) { const b = $('.palette-box', pal); b.tabIndex = -1; b.focus({ preventScroll: true }); } else pq.focus(); }
 function palClose() { if (pal.hidden) return; pal.hidden = true; document.body.classList.remove('pal-open'); if (palFrom && palFrom.focus) palFrom.focus({ preventScroll: true }); }
 $('#openSearch').addEventListener('click', palOpen);
 pq.addEventListener('input', () => { palSel = 0; palDraw(); });
@@ -410,11 +424,33 @@ function route(keepScroll) {
     console.error(err);
     if (!view.children.length) view.innerHTML = `<div class="page"><div class="empty-sheet"><b>This page could not be drawn.</b><p>Try again, or go back to the <a href="#learn">syllabus map</a>.</p></div></div>`;
   }
+  // not while sitting a mock paper: nothing to tap away from by mistake
+  TABAT = (a === 'practise' || a === 'practice' || a === 'revise' || a === 'me') && !((b === 'mock' || b === 'mocks') && c) ? [a, b] : null;
+  try { if (TABAT) secTabs(...TABAT); } catch (e) { }
   $$('#rail [data-nav]').forEach(x => { const on = x.dataset.nav === nav; x.classList.toggle('is-on', on); if (on) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
   document.body.dataset.route = a || 'start';
   if (fresh && lastHash) view.focus({ preventScroll: true });
   lastHash = h;
 }
+// tabs across the top of every Practise and Revise page, so the next tool is one tap away
+const TABS = {
+  practise: [['', '#practise', 'Overview'], ['mcq', '#practise/mcq', 'Quick questions'], ['written', '#practise/written', 'Written'], ['weak', '#practise/weak', 'Weak spots'], ['paper', '#practise/paper', 'Mini papers'], ['mock', '#practise/mock', 'Mock papers'], ['challenge', '#practise/challenge', 'Challenge']],
+  revise: [['', '#revise', 'Overview'], ['cards', '#revise/cards', 'Flashcards'], ['notes', '#revise/notes', 'Quick notes'], ['glossary', '#revise/glossary', 'Glossary'], ['hooks', '#revise/hooks', 'Memory hooks'], ['films', '#films', 'Films']]
+};
+const TAB_ALIAS = { practice: 'practise', flashcards: 'cards', terms: 'glossary', mocks: 'mock', 'weak-spots': 'weak' };
+function secTabs(a, b) {
+  const k = TAB_ALIAS[a] || a, page = $('.page', view);
+  const list = k === 'me' ? [['', '#me', 'My record'], ...(labsOn() ? labList().filter(isMe).map(x => [x.name, '#me/' + x.name, x.title]) : [['shop', '#me/shop', 'Shop'], ['leaderboard', '#me/leaderboard', 'Leaderboard']])] : TABS[k];
+  if (!list || !page || $('.sec-tabs', page)) return;
+  let cur = TAB_ALIAS[b] || b || ''; if (cur === 'mcq' && /challenge/.test(location.hash)) cur = 'challenge';
+  const nav = document.createElement('nav'); nav.className = 'sec-tabs'; nav.setAttribute('aria-label', { practise: 'Practise', revise: 'Revise', me: 'Me' }[k]);
+  nav.innerHTML = list.map(([key, href, t]) => `<a href="${href}"${key === cur ? ' aria-current="page" class="is-on"' : ''}>${esc(t)}</a>`).join('');
+  const cr = $('.crumbs', page); if (cr) cr.after(nav); else page.prepend(nav);
+  const on = $('.is-on', nav); if (on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = on.offsetLeft - 70;
+}
+// pages that draw themselves again once their data arrives (the mock papers) get their tabs back
+let TABAT = null;
+new MutationObserver(() => { try { if (TABAT) secTabs(...TABAT); } catch (e) { } }).observe(view, { childList: true });
 function notThisYear(l) {
   const other = l.editions[0];
   view.innerHTML = `<div class="page">${head('Not in your exam year', l.title, `This sheet is for the ${esc(EDITIONS[other].label)} syllabus, and you have chosen ${esc(EDITIONS[ed()].label)}.`)}<div class="cta"><button type="button" class="btn" data-switch="${other}">Switch to ${esc(EDITIONS[other].label)}</button><a class="btn ghost" href="#learn">Back to the map</a></div></div>`;

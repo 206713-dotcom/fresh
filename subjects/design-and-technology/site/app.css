@@ -874,3 +874,50 @@ html { scroll-padding-top: calc(var(--bar) + 72px); }
 .ex-strip small { font-size: 13px; font-weight: 600; color: var(--ink); } .ex-strip i { font-style: normal; font-size: 12px; color: var(--ink-3); }
 .ex-strip:hover span { border-color: var(--blue); }
 @media (max-width: 420px) { .ex-strip b { font-size: 22px; } .ex-strip span { padding: 8px 9px; } }
+
+/* ---------- getting around: Menu on phones, the jump list, section tabs ---------- */
+.rail-search .ico-menu, .rail-search .lbl-phone { display: none; }
+@media (max-width: 699px) {
+  .rail-search .ico:not(.ico-menu), .rail-search .lbl-wide { display: none; }
+  .rail-search .ico-menu { display: block; } .rail-search .lbl-phone { display: inline; }
+}
+.palette-box:focus { outline: none; }
+.pal-jump { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 4px 14px; padding: 0 6px 10px; }
+.pal-jump div { display: grid; align-content: start; gap: 2px; }
+.pal-jump b { font: 600 11px/2.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--blue-d); padding: 4px 10px 0; }
+.palette-res .pal-jump a { display: block; padding: 9px 10px; border-radius: 9px; font-weight: 550; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.palette-res .pal-jump a:hover, .palette-res .pal-jump a:focus-visible { background: var(--blue-ll); }
+.pal-hint + .pal-jump { margin-top: -6px; }
+.sec-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 0 14px; padding: 2px 2px 4px; }
+.sec-tabs::-webkit-scrollbar { display: none; }
+.sec-tabs a { flex: none; display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--paper); font: 550 13.5px var(--sans); color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+.sec-tabs a:hover { border-color: var(--blue); color: var(--ink); }
+.sec-tabs a.is-on { background: var(--blue-d); border-color: var(--blue-d); color: #fff; }
+@media (pointer: coarse) { .sec-tabs a { min-height: 42px; } }
+
+/* ---------- weak spots ---------- */
+.wk-sum { padding: 16px 18px; margin-bottom: 14px; }
+.wk-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: var(--sky-2); }
+.wk-bar i { display: block; min-width: 4px; }
+.wk-key { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; margin: 10px 0 0; padding: 0; font-size: 14px; color: var(--ink-2); }
+.wk-key li { display: inline-flex; align-items: center; gap: 6px; } .wk-key b { color: var(--ink); }
+.wk-key i, .wk-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; vertical-align: -1px; }
+.is-strong { --wk: #16a34a; } .is-mid { --wk: #d97706; } .is-weak { --wk: #dc2626; } .is-new { --wk: #b6c2cf; }
+.wk-bar i, .wk-key i, .wk-dot { background: var(--wk); }
+.wk-quick { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-bottom: 8px; }
+.wk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.wk-card { display: grid; gap: 8px; padding: 14px 16px; border-radius: 14px; background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--wk); box-shadow: var(--shadow); }
+.wk-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: baseline; }
+.wk-no { font: 600 12px var(--mono); color: var(--ink-3); }
+.wk-pct { font: 700 18px var(--sans); color: var(--wk); }
+.wk-why { font-size: 13.5px; color: var(--ink-2); }
+.wk-do { display: flex; flex-wrap: wrap; gap: 6px; }
+.wk-do .btn { min-height: 36px; padding: 0 12px; font-size: 13.5px; }
+.wk-note { color: var(--ink-2); font-size: 14px; margin: -4px 0 10px; }
+.wk-unit { font-size: 15px; margin: 16px 0 8px; padding-left: 10px; border-left: 4px solid var(--hue); }
+.wk-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.wk-tile { display: grid; gap: 1px; padding: 8px 10px; border-radius: 10px; text-decoration: none; color: var(--ink); background: color-mix(in srgb, var(--wk) 12%, var(--paper)); border: 1px solid color-mix(in srgb, var(--wk) 40%, transparent); }
+.wk-tile span { font: 600 11px var(--mono); color: var(--ink-3); }
+.wk-tile b { font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wk-tile small { font-size: 12px; font-weight: 600; color: color-mix(in srgb, var(--wk) 75%, var(--ink)); }
+.wk-tile:hover { border-color: var(--wk); }

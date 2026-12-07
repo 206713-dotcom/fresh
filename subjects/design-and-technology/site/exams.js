@@ -74,6 +74,7 @@ export function vExams(view) {
     : `<p class="ex-big">Mocks done</p><p class="ex-sub">Mark your mock papers and fix what they showed up (step 2), then aim for the real exam.</p>`;
 
   const TOOLS = [
+    ['#practise/weak', 'Weak spots', 'The lessons to fix first and the questions you got wrong, worked out from your own answers.'],
     ['#practise/mock', 'Mock papers', 'Full papers in the real format, against the clock, with a sketch area for the design question.'],
     ['#practise/paper', 'Mini papers', 'Short timed sets in the style of Paper 1 and Paper 3, marked at the end.'],
     ['#practise/written', 'Written answers', 'Exam-style questions marked against the mark scheme on this device.'],

@@ -7,14 +7,16 @@
 (function () {
   'use strict';
   const PARTS = [
-    { no: 1, name: 'Base', mat: 'Oak (hardwood)', how: 'CNC routed, Danish oil finish', why: 'Heavy and stable, so the lamp does not tip; attractive grain.' },
+    { no: 1, name: 'Base', mat: 'Oak (hardwood)', how: 'CNC routed, Danish oil finish', why: 'Heavy and stable, so the lamp does not tip when the arm reaches out; attractive grain.' },
     { no: 2, name: 'Rocker switch', mat: 'ABS', how: 'Injection moulded', why: 'Tough, rigid electrical insulator with a glossy self-finish.' },
-    { no: 3, name: 'Lower arm', mat: 'Aluminium tube', how: 'Cut, drilled, anodised', why: 'Light and corrosion resistant; the cable runs inside the tube.' },
-    { no: 4, name: 'Hinge knuckles', mat: 'Brass', how: 'Turned on a lathe', why: 'Machines well, resists wear in the moving joint.' },
-    { no: 5, name: 'Upper arm', mat: 'Aluminium tube', how: 'Cut, drilled, anodised', why: 'Low density keeps the weight off the hinge.' },
-    { no: 6, name: 'Shade', mat: 'Mild steel sheet', how: 'Spun, powder coated', why: 'Formed in one piece; the coating stops rust and adds colour.' },
-    { no: 7, name: 'LED lamp', mat: 'Polycarbonate diffuser', how: 'Injection moulded', why: 'Impact resistant and heat resistant; spreads the light.' },
-    { no: 8, name: 'Feet × 4', mat: 'Synthetic rubber', how: 'Compression moulded', why: 'Grip the desk and stop scratches.' },
+    { no: 3, name: 'Bracket', mat: 'Mild steel sheet', how: 'Press folded, powder coated', why: 'Folded from one flat blank; holds the arm and turns on the base. The coating stops rust.' },
+    { no: 4, name: 'Lower arm', mat: 'Aluminium tube', how: 'Cut, drilled, anodised', why: 'Two parallel rods make a parallelogram, so the head keeps its angle as the arm moves; light and corrosion resistant.' },
+    { no: 5, name: 'Knuckles × 3', mat: 'Brass', how: 'Turned on a lathe', why: 'Machines well and resists wear in the moving joints.' },
+    { no: 6, name: 'Springs × 2', mat: 'Spring steel wire', how: 'Coiled, hardened and tempered', why: 'Balance the weight of the arm and shade, so the lamp stays where you put it.' },
+    { no: 7, name: 'Upper arm', mat: 'Aluminium tube', how: 'Cut, drilled, anodised', why: 'Low density keeps the weight off the elbow; the cable runs inside the tube.' },
+    { no: 8, name: 'Shade', mat: 'Aluminium sheet', how: 'Spun, powder coated', why: 'Metal spinning forms a seamless cone in one piece; aluminium is ductile and carries heat away.' },
+    { no: 9, name: 'LED lamp', mat: 'Polycarbonate diffuser', how: 'Injection moulded', why: 'Impact and heat resistant; spreads the light so it does not glare.' },
+    { no: 10, name: 'Feet × 4', mat: 'Synthetic rubber', how: 'Compression moulded', why: 'Grip the desk and stop scratches.' },
   ];
   function mount(host) {
     const T = window.THREE, canvas = host.querySelector('canvas.hero-gl'), balloons = host.querySelector('.hero-balloons');
@@ -27,12 +29,13 @@
     const sun = new T.DirectionalLight(0xffffff, 0.75); sun.position.set(18, 30, 26); scene.add(sun);
     const rim = new T.DirectionalLight(0xcfe4ff, 0.35); rim.position.set(-20, 12, -18); scene.add(rim);
     const M = (color, o = {}) => new T.MeshStandardMaterial(Object.assign({ color, roughness: 0.55, metalness: 0.1 }, o));
-    const MAT = { oak: M(0xc8955a, { roughness: 0.75 }), abs: M(0x15365c, { roughness: 0.35 }), alu: M(0xc3cfdb, { metalness: 0.55, roughness: 0.32 }), brass: M(0xd2a64a, { metalness: 0.7, roughness: 0.3 }), shade: M(0xf08a24, { roughness: 0.45, metalness: 0.15, side: T.DoubleSide }), led: M(0xffe39a, { emissive: 0xffc04d, emissiveIntensity: 0.55, roughness: 0.3 }), rubber: M(0x24364d, { roughness: 0.9 }) };
+    const MAT = { steel: M(0x2b3a4a, { roughness: 0.4, metalness: 0.3 }), spring: M(0x6b7580, { metalness: 0.65, roughness: 0.35 }), oak: M(0xc8955a, { roughness: 0.75 }), abs: M(0x15365c, { roughness: 0.35 }), alu: M(0xc3cfdb, { metalness: 0.55, roughness: 0.32 }), brass: M(0xd2a64a, { metalness: 0.7, roughness: 0.3 }), shade: M(0xf08a24, { roughness: 0.45, metalness: 0.15, side: T.DoubleSide }), led: M(0xffe39a, { emissive: 0xffc04d, emissiveIntensity: 0.55, roughness: 0.3 }), rubber: M(0x24364d, { roughness: 0.9 }) };
     const INK = new T.LineBasicMaterial({ color: 0x0d2a4a, transparent: true, opacity: 0.5 });
     const lamp = new T.Group(); scene.add(lamp);
     const meshes = [];   // { obj, part, home, dir }
-    function add(geo, mat, part, pos, dir, quat) {
-      const g = new T.Group(), m = new T.Mesh(geo, mat); g.add(m); g.add(new T.LineSegments(new T.EdgesGeometry(geo, 28), INK));
+    // each part gets its own copy of its material, so lighting one up does not light up another of the same material
+    function add(geo, mat, part, pos, dir, quat, edges = true) {
+      const g = new T.Group(), m = new T.Mesh(geo, mat.clone()); g.add(m); if (edges) g.add(new T.LineSegments(new T.EdgesGeometry(geo, 28), INK));
       g.position.copy(pos); if (quat) g.quaternion.copy(quat); lamp.add(g); meshes.push({ obj: g, mesh: m, part, home: pos.clone(), dir: new T.Vector3(...dir) }); return g;
     }
     const V = (x, y, z) => new T.Vector3(x, y, z), UP = V(0, 1, 0);
@@ -41,16 +44,28 @@
     // the lamp, in centimetres
     add(new T.BoxGeometry(17, 2.4, 11), MAT.oak, 1, V(0, 1.2, 0), [0, -3, 0]);
     add(new T.BoxGeometry(2.4, 0.9, 1.8), MAT.abs, 2, V(5.2, 2.85, 2.4), [1, 3.5, 4]);
-    const P0 = V(-4.8, 3.6, 0), P1 = V(-1.8, 16.5, 0), P2 = V(8.2, 21, 0), d = V(0.42, -1, 0).normalize();
-    add(new T.CylinderGeometry(0.5, 0.5, P0.distanceTo(P1), 18), MAT.alu, 3, P0.clone().add(P1).multiplyScalar(0.5), [-4, 0.5, 3], along(P0, P1));
-    add(new T.CylinderGeometry(1.25, 1.25, 1.8, 22), MAT.brass, 4, P0.clone(), [-2, 0.5, -5], zAxis);
-    add(new T.CylinderGeometry(0.95, 0.95, 1.6, 22), MAT.brass, 4, P1.clone(), [-1, 2.5, -5], zAxis);
-    add(new T.CylinderGeometry(0.45, 0.45, P1.distanceTo(P2), 18), MAT.alu, 5, P1.clone().add(P2).multiplyScalar(0.5), [0.5, 4, 3], along(P1, P2));
+    const P0 = V(-4.8, 4.4, 0), P1 = V(-1.8, 17, 0), P2 = V(8.2, 21.5, 0), d = V(0.42, -1, 0).normalize();
+    const mid2 = (a, b) => a.clone().add(b).multiplyScalar(0.5), Z = z => V(0, 0, z);
+    // pivot bracket: a turntable on the base and two folded cheeks either side of the bottom knuckle
+    add(new T.CylinderGeometry(2.3, 2.5, 0.5, 30), MAT.steel, 3, V(-4.8, 2.65, 0), [-5.5, 0.6, 0]);
+    [-1.25, 1.25].forEach(z => add(new T.BoxGeometry(2.6, 2.6, 0.28), MAT.steel, 3, V(-4.8, 4.1, z), [-5.5, 0.6, 0]));
+    // lower arm: two parallel rods (a parallelogram linkage), then the brass knuckles at the bottom and the elbow
+    [-0.62, 0.62].forEach(z => add(new T.CylinderGeometry(0.36, 0.36, P0.distanceTo(P1), 16), MAT.alu, 4, mid2(P0, P1).add(Z(z)), [-4, 0.5, 3], along(P0, P1)));
+    add(new T.CylinderGeometry(1.1, 1.1, 2.2, 22), MAT.brass, 5, P0.clone(), [-2, 0.5, -5], zAxis);
+    add(new T.CylinderGeometry(0.95, 0.95, 1.9, 22), MAT.brass, 5, P1.clone(), [-1, 2.5, -5], zAxis);
+    add(new T.CylinderGeometry(0.8, 0.8, 1.6, 22), MAT.brass, 5, P2.clone(), [3, 4.5, -5], zAxis);
+    // tension springs behind the lower arm: hooked to the bracket at the bottom and to the arm part-way up
+    const a = P1.clone().sub(P0).normalize(), back = V(-a.y, a.x, 0).multiplyScalar(1.35), S0 = P0.clone().add(back).addScaledVector(a, 0.6), S1 = P0.clone().add(back).addScaledVector(a, 7.2);
+    class Helix extends T.Curve { constructor(r, l, t) { super(); this.r = r; this.l = l; this.t = t; } getPoint(u, o = new T.Vector3()) { const q = u * this.t * Math.PI * 2; return o.set(this.r * Math.cos(q), (u - 0.5) * this.l, this.r * Math.sin(q)); } }
+    const spring = new T.TubeGeometry(new Helix(0.42, S0.distanceTo(S1), 15), 180, 0.085, 5, false);
+    [-0.62, 0.62].forEach(z => add(spring, MAT.spring, 6, mid2(S0, S1).add(Z(z)), [-2.5, 7, z * 2], along(S0, S1), false));
+    // upper arm: two rods to the head
+    [-0.5, 0.5].forEach(z => add(new T.CylinderGeometry(0.32, 0.32, P1.distanceTo(P2), 16), MAT.alu, 7, mid2(P1, P2).add(Z(z)), [0.5, 4, 3], along(P1, P2)));
     const shadeQ = new T.Quaternion().setFromUnitVectors(UP, d.clone().negate());
-    add(new T.CylinderGeometry(1.4, 4.4, 5.6, 28, 1, true), MAT.shade, 6, P2.clone().add(d.clone().multiplyScalar(2.9)), [4.5, 2.5, 0], shadeQ);
-    add(new T.CylinderGeometry(1.4, 1.4, 0.5, 28), MAT.shade, 6, P2.clone().add(d.clone().multiplyScalar(0.2)), [4.5, 2.5, 0], shadeQ);
-    add(new T.SphereGeometry(1.45, 24, 16), MAT.led, 7, P2.clone().add(d.clone().multiplyScalar(4.2)), [3, -6.5, 0]);
-    [[-7, -4], [7, -4], [-7, 4], [7, 4]].forEach(([x, z]) => add(new T.CylinderGeometry(0.9, 0.9, 0.5, 18), MAT.rubber, 8, V(x, -0.25, z), [x * 0.15, -6, z * 0.25]));
+    add(new T.CylinderGeometry(1.4, 4.4, 5.6, 28, 1, true), MAT.shade, 8, P2.clone().add(d.clone().multiplyScalar(2.9)), [4.5, 2.5, 0], shadeQ);
+    add(new T.CylinderGeometry(1.4, 1.4, 0.5, 28), MAT.shade, 8, P2.clone().add(d.clone().multiplyScalar(0.2)), [4.5, 2.5, 0], shadeQ);
+    add(new T.SphereGeometry(1.45, 24, 16), MAT.led, 9, P2.clone().add(d.clone().multiplyScalar(4.2)), [3, -6.5, 0]);
+    [[-7, -4], [7, -4], [-7, 4], [7, 4]].forEach(([x, z]) => add(new T.CylinderGeometry(0.9, 0.9, 0.5, 18), MAT.rubber, 10, V(x, -0.25, z), [x * 0.15, -6, z * 0.25]));
     // a blueprint grid under the lamp and a soft shadow
     const grid = new T.GridHelper(64, 32, 0x1f6fd1, 0x8db8e8); grid.position.y = -0.6; grid.material.transparent = true; grid.material.opacity = 0.32; scene.add(grid);
     const sc = document.createElement('canvas'); sc.width = sc.height = 128; const sg = sc.getContext('2d'), rg = sg.createRadialGradient(64, 64, 4, 64, 64, 62); rg.addColorStop(0, 'rgba(13,42,74,.32)'); rg.addColorStop(1, 'rgba(13,42,74,0)'); sg.fillStyle = rg; sg.fillRect(0, 0, 128, 128);
@@ -69,9 +84,9 @@
     const centre = new T.Vector3(), mid = new T.Vector3();
     function setHot(n) {
       if (n === hot) return; hot = n;
-      meshes.forEach(x => { const m = x.mesh.material; if (x.part === n) { if (!x.keep) x.keep = { e: m.emissive.getHex(), i: m.emissiveIntensity }; m.emissive.setHex(0xf08a24); m.emissiveIntensity = x.part === 7 ? 0.9 : 0.42; } else if (x.keep) { m.emissive.setHex(x.keep.e); m.emissiveIntensity = x.keep.i; x.keep = null; } });
+      meshes.forEach(x => { const m = x.mesh.material; if (x.part === n) { if (!x.keep) x.keep = { e: m.emissive.getHex(), i: m.emissiveIntensity }; m.emissive.setHex(0xf08a24); m.emissiveIntensity = x.part === 9 ? 0.9 : 0.42; } else if (x.keep) { m.emissive.setHex(x.keep.e); m.emissiveIntensity = x.keep.i; x.keep = null; } });
       rows.forEach(r => r.classList.toggle('is-hot', +r.dataset.bom === n)); B.forEach(b => b.classList.toggle('is-hot', +b.dataset.no === n));
-      if (cap) { const p = PARTS[n - 1]; cap.innerHTML = p ? `<b>${p.no} · ${p.name}</b> ${p.mat}. ${p.why}` : 'A desk lamp, drawn the way a designer would: eight parts, five materials, six processes.'; }
+      if (cap) { const p = PARTS[n - 1]; cap.innerHTML = p ? `<b>${p.no} · ${p.name}</b> ${p.mat}. ${p.why}` : 'A desk lamp, drawn the way a designer would: ten parts, eight materials, eight processes.'; }
     }
     // the frame loop stops while the lamp is off screen, the tab is hidden or nothing moves; wake() starts it again
     function wake() { dirty = true; if (!raf && !dead && visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
