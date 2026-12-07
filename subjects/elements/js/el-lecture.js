@@ -261,7 +261,8 @@
     const n = v.name; let k = 0;
     if (/Natural|Neural/i.test(n)) k += 50; else if (/Online/i.test(n)) k += 40;
     if (/Premium/i.test(n)) k += 45; else if (/Enhanced/i.test(n)) k += 35;
-    if (/Siri/i.test(n)) k += 30; if (/Google/i.test(n)) k += 25;
+    if (/Siri/i.test(n)) k += 30; if (/Google/i.test(n)) k += 10;
+    if (v.localService) k += 15;
     if (/Sonia|Libby|Ryan|Thomas|Maisie|Daniel|Serena|Kate|Stephanie|Martha|Arthur|Oliver|Jamie|Aria|Jenny|Guy|Ava|Samantha|Karen|Moira|Natasha|William/i.test(n)) k += 8;
     if (/en[-_]GB/i.test(v.lang)) k += 12; else if (/en[-_](AU|IE|NZ)/i.test(v.lang)) k += 6; else if (/en[-_]US/i.test(v.lang)) k += 4;
     if (/espeak|robot/i.test(n)) k -= 40;
@@ -276,12 +277,15 @@
     let n = v.name.replace(/^Microsoft\s+/i, '').replace(/\s*Online\s*\(Natural\)/i, '').replace(/\s*-\s*English.*$/i, '').replace(/^Google\s+(UK|US)\s+English\s+/i, 'Google ').replace(/\s*\((Enhanced|Premium)\)/i, ' ($1)').trim();
     return n + (REGION[r] ? ' · ' + REGION[r] : '');
   };
-  SND.pick = () => { const vs = SND.voices(); if (SND.pref.voice && SND.pref.voice !== 'off') { const v = vs.find((x) => x.voiceURI === SND.pref.voice); if (v) return v; } return vs[0] || null; };
+  SND.bad = new Set();
+  SND.pick = () => { const vs = SND.voices().filter((x) => !SND.bad.has(x.voiceURI)); if (SND.pref.voice && SND.pref.voice !== 'off') { const v = vs.find((x) => x.voiceURI === SND.pref.voice); if (v) return v; } return vs[0] || null; };
 
   let ac = null, bus = null, last = 0;
   function audio() {
     if (ac) { if (ac.state === 'suspended') ac.resume().catch(() => {}); return ac; }
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+    /* iPhones mute web sounds on silent unless the page says it is playing media, as a video does */
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
     try { ac = new AC(); } catch (e) { return null; }
     /* a soft room: a short made-up reverb under a gentle low-pass, so the tones sound like a wooden bar in a hall */
     const len = Math.round(ac.sampleRate * 1.4), ir = ac.createBuffer(2, len, ac.sampleRate);
@@ -317,11 +321,11 @@
     end: (t) => { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => note(f, t + i * 0.12, 0.3, 2.8)); }
   };
   SND.cue = (name) => {
-    if (!SND.pref.fx || !audio()) return;
+    try { if (!SND.pref.fx || !audio()) return; } catch (e) { return; }
     const now = ac.currentTime; if (name === 'chalk' && now - last < 0.11) return; if (name === 'chalk') last = now;
     try { CUES[name](now + 0.02); } catch (e) {}
   };
-  SND.wake = () => { if (SND.pref.fx) audio(); };
+  SND.wake = () => { try { if (SND.pref.fx) audio(); } catch (e) {} };
 
   /* ---------- the player ---------- */
   const fmt = (s) => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
@@ -357,8 +361,8 @@
     let voiceObj = null;
     const vsel = $('.lx-vsel'), sndB = $('.lx-snd'), sndP = $('.lx-sndp');
     const fillVoices = () => {
-      const vs = SND.voices();
-      vsel.innerHTML = `<option value="">Best on this device${vs[0] ? ' (' + EL.esc(SND.label(vs[0])) + ')' : ''}</option>` + vs.slice(0, 14).map((v) => `<option value="${EL.esc(v.voiceURI)}">${EL.esc(SND.label(v))}</option>`).join('') + '<option value="off">Off (captions only)</option>';
+      const vs = SND.voices(), best = vs.find((x) => !SND.bad.has(x.voiceURI));
+      vsel.innerHTML = `<option value="">Best on this device${best ? ' (' + EL.esc(SND.label(best)) + ')' : ''}</option>` + vs.slice(0, 14).map((v) => `<option value="${EL.esc(v.voiceURI)}">${EL.esc(SND.label(v))}</option>`).join('') + '<option value="off">Off (captions only)</option>';
       vsel.value = SND.pref.voice; if (vsel.value !== SND.pref.voice) vsel.value = '';
     };
     const pickVoice = () => { if (!synth) return; voiceObj = SND.pick(); fillVoices(); };
@@ -366,18 +370,34 @@
     let speaking = false, utt = null;
     /* long sentences go one clause at a time: some voices cut off after about fifteen seconds, and short pieces sound less hurried */
     const pieces = (t) => (t.length < 170 ? [t] : t.match(/[^.;:!?]+[.;:!?]*\s*/g).reduce((a, x) => { if (a.length && a[a.length - 1].length + x.length < 150) a[a.length - 1] += x; else a.push(x); return a; }, []).map((x) => x.trim()).filter(Boolean));
+    /* a voice that stays silent (an online voice on a blocked network, one not downloaded) is dropped for the next one */
+    let sayN = 0;
+    function failed(v, text, n) {
+      if (n !== sayN || !playing) return;
+      if (v) SND.bad.add(v.voiceURI); else return;
+      voiceObj = SND.pick(); fillVoices(); say(text);
+    }
     function say(text) {
       if (!synth || !voice || !text) return;
-      synth.cancel(); speaking = true;
-      const ps = pieces(String(text));
-      ps.forEach((p, i) => {
-        const u = new SpeechSynthesisUtterance(p); if (voiceObj) { u.voice = voiceObj; u.lang = voiceObj.lang; } else u.lang = 'en-GB';
-        u.rate = rate * 0.98; u.pitch = 1;
-        if (i === ps.length - 1) { utt = u; u.onend = u.onerror = () => { if (utt === u) speaking = false; }; }
-        synth.speak(u);
-      });
+      const n = ++sayN, v = voiceObj; let heard = false;
+      try {
+        if (synth.speaking || synth.pending) synth.cancel();
+        if (synth.paused) synth.resume();
+        speaking = true;
+        const ps = pieces(String(text));
+        ps.forEach((p, i) => {
+          const u = new SpeechSynthesisUtterance(p);
+          try { if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB'; } catch (e) { u.lang = 'en-GB'; }
+          u.rate = rate * 0.98; u.pitch = 1; u.volume = 1;
+          u.onstart = () => { heard = true; };
+          u.onerror = (e) => { if (e && /interrupted|canceled/.test(e.error)) return; if (!heard && i === 0) failed(v, text, n); else if (utt === u) speaking = false; };
+          if (i === ps.length - 1) { utt = u; u.onend = () => { if (utt === u) speaking = false; }; }
+          synth.speak(u);
+        });
+        setTimeout(() => { if (!heard && n === sayN && voice && !synth.speaking) failed(v, text, n); }, 3000);
+      } catch (e) { speaking = false; }
     }
-    function hush() { if (synth) synth.cancel(); speaking = false; }
+    function hush() { sayN++; try { if (synth) synth.cancel(); } catch (e) {} speaking = false; }
 
     function locate(Gt) { let k = P.scenes.findIndex((s) => Gt < s.g0 + s.T); if (k < 0) k = P.scenes.length - 1; return k; }
     let lastG = 0;
@@ -464,7 +484,8 @@
     const lx = host.querySelector('.lx'); let idleT = 0;
     const wake = () => { lx.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => { if (playing && sndP.hidden) lx.classList.add('idle'); }, 2600); };
     stage.addEventListener('pointermove', wake); stage.addEventListener('pointerdown', wake); lx.addEventListener('focusin', wake);
-    function play() { if (playing) return; if (G >= P.total - 0.1) seek(0); SND.wake(); if (G < 0.5) SND.cue('start'); playing = true; started = true; wake(); opts.onPlay && opts.onPlay(); host.querySelector('.lx').classList.add('playing'); big.hidden = true; askEl.hidden = true; last = performance.now(); spokenBeat = -1; raf = requestAnimationFrame(tick); playB.setAttribute('aria-label', 'Pause'); }
+    function play() { if (playing) return; if (G >= P.total - 0.1) seek(0); SND.wake(); if (G < 0.5) SND.cue('start'); playing = true; started = true; wake(); opts.onPlay && opts.onPlay(); host.querySelector('.lx').classList.add('playing'); big.hidden = true; askEl.hidden = true; last = performance.now(); spokenBeat = -1; raf = requestAnimationFrame(tick); playB.setAttribute('aria-label', 'Pause');
+      try { const k = locate(G), s = P.scenes[k], t = G - s.g0; let b = 0; for (let j = 0; j < s.B.length; j++) if (t >= s.B[j]) b = j; if (t >= s.B[b] && s.txt[b]) { spokenBeat = k * 1000 + b; held = 0; say(s.txt[b]); } else if (synth && voice) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } } catch (e) {} }
     function pause() { if (playing && opts.onPause) opts.onPause(); playing = false; cancelAnimationFrame(raf); hush(); host.querySelector('.lx').classList.remove('playing'); playB.setAttribute('aria-label', 'Play'); EL.save(); }
     function seek(x) { G = EL.clamp(x, 0, P.total); spokenBeat = -1; held = 0; hush(); askEl.hidden = true; render(); }
     function showAsk(a) {
