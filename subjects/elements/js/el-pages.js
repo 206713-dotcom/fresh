@@ -7,7 +7,7 @@
   const P = (EL.pages = {});
   const book = (id) => EL.books.find((b) => b.id === id);
   /* each page's header has a still line drawing from the film at its right (el-art.js) */
-  const ART = { 'Your courses': 'courses', Study: 'study', Review: 'review', Tests: 'tests', 'Test result': 'tests', Plan: 'plan', 'Question set': 'sets', Practise: 'sets', Activity: 'activity' };
+  const ART = { 'Your courses': 'courses', Study: 'study', Review: 'review', Tests: 'tests', 'Test result': 'tests', 'Level test': 'tests', Plan: 'plan', 'Question set': 'sets', Practise: 'sets', Activity: 'activity' };
   const head = (k, t, sub, extra = '') => `<header class="ph" id="ph"><canvas class="ph-art" data-art="${ART[k] || 'study'}" aria-hidden="true"></canvas><div class="ph-in"><p class="ph-k">${k}</p><h1 class="ph-t">${t}</h1>${sub ? `<p class="ph-sub">${sub}</p>` : ''}${extra}</div></header>`;
   const body = (html) => `<div class="pb"><div class="pb-in">${html}</div></div>`;
   const mine = () => (EL.my.courses().length ? EL.my.courses() : EL.books.map((b) => b.id));
@@ -166,6 +166,7 @@
   P.test = function (view, sub, a, b) {
     if (sub === 'run') return run(view);
     if (sub === 'r') return result(view, +a);
+    if (sub === 'level') return a === 'run' ? levelRun(view) : a === 'r' ? levelResult(view, +b) : levelIntro(view);
     builder(view, sub === 'new' ? { b: a, ch: b } : null);
   };
   function builder(view, pre) {
@@ -176,6 +177,7 @@
     const live = getRun(), hist = EL.tests.all();
     view.innerHTML = head('Tests', 'Test yourself.', 'Choose the topics, the number of questions and how hard, and whether to race the clock. Typed answers are marked for you; written parts you mark against the mark scheme.') + body(`
       ${live ? `<div class="card tr-live"><p><b>A test is in progress.</b> ${esc(live.title)}</p><p><a class="pill" href="#test/run">Go back to it</a> <button type="button" class="ax-link dark" id="tb-drop">Abandon it</button></p></div>` : ''}
+      <section class="card lvx-card" aria-labelledby="lvx-h"><div><h2 class="card-h" id="lvx-h">Level test</h2><p>Twenty questions that get harder or easier as you answer. At the end you get a rough grade, your strongest and weakest units, and where to start.</p></div><a class="pill" href="#test/level">${EL.get('el-level-run', null) ? 'Resume the level test' : 'Take the level test'}</a></section>
       ${paperList(cs)}
       <form class="card tbf" id="tbf" novalidate>
         <h2 class="card-h">Make a test</h2>
@@ -368,6 +370,168 @@
     };
     r.items.forEach((it, k) => { EL.qcard($('#rq-' + k), it, { mode: 'review', num: `Question ${k + 1}`, state: r.st[k], uid: 'r' + k, onChange: sum }); });
     sum();
+  }
+
+  /* ---------- Level test ----------
+     Twenty questions across a course that adapt to the student, as MathQuest's level test does. Ability θ is
+     estimated after every answer (a logistic model, P(right) = c + (1 − c) / (1 + e^(−1.2(θ − b))), posterior mean
+     on a grid), and the next question is the level most informative at θ, from the next unit in turn, so the whole
+     course is sampled. A question's difficulty b comes from its level (Easy −1.2, Medium 0, Hard 1.2), plus 0.4 for
+     second-year units of A Level and Further. A part counts when its typed answer is right; several parts score the
+     share of marks. "I don't know" scores 0 without the guessing floor. Nothing is shown right or wrong until the end.
+     The test in progress is kept in 'el-level-run' (so it can be paused), results in 'el-level'. */
+  const LV = { n: 20, a: 1.2, c: 0.02, b: [0, -1.2, 0, 1.2] };
+  const GRID = Array.from({ length: 161 }, (_, i) => -4 + i * 0.05);
+  const lvP = (th, b, c) => c + (1 - c) / (1 + Math.exp(-LV.a * (th - b)));
+  const lvInfo = (th, b, c = LV.c) => { const p = lvP(th, b, c), k = (p - c) / (1 - c); return (LV.a * LV.a * k * k * (1 - p)) / p; };
+  const lvB = (bk, unit, d) => LV.b[d] + ((bk === 'ma' || bk === 'fm') && /2$/.test(unit) ? 0.4 : 0);
+  function lvEstimate(resp) {
+    let max = -Infinity; const lp = GRID.map((th) => {
+      let v = -0.5 * th * th;
+      resp.forEach((r) => { const p = lvP(th, r.b, r.idk ? 0 : LV.c); v += r.s * Math.log(p) + (1 - r.s) * Math.log(1 - p); });
+      if (v > max) max = v; return v;
+    });
+    let w = 0, m1 = 0, m2 = 0; GRID.forEach((th, i) => { const e = Math.exp(lp[i] - max); w += e; m1 += e * th; m2 += e * th * th; });
+    const th = m1 / w; return { th, sd: Math.sqrt(Math.max(0, m2 / w - th * th)) };
+  }
+  /* Cambridge and Pearson grades both run A* to E; the cut-offs on θ are rough, and the page says so */
+  const GRADES = [[1.5, 'A*'], [0.9, 'A'], [0.3, 'B'], [-0.3, 'C'], [-0.9, 'D'], [-1.5, 'E']];
+  const gradeAt = (th) => (GRADES.find(([cut]) => th >= cut) || [0, 'U'])[1];
+  const autoQ = (x) => x && x.p.every((p) => p.n || p.e);
+  /* a question from this lesson at level d whose every part is marked from the typed answer */
+  async function lvMake(id, d, seed) {
+    for (let k = 0; k < 6; k++) {
+      const sd = seed + k * 7919;
+      let it = d < 3 && EL.gens[id] ? EL.genAt(id, sd, d) : EL.xq.at(id, d, sd);
+      if (!it && EL.gens[id]) it = EL.genAt(id, sd, 0);
+      if (!it) return null;
+      try { await EL.itemReady(it); } catch (e) { continue; }
+      const x = EL.qOf(it); if (autoQ(x)) return it;
+    }
+    return null;
+  }
+  /* the next question: the most informative level at the current estimate (a near tie is broken at random, so two
+     students at the same point see different questions), from the next unit in turn, in a lesson not yet used */
+  async function lvNext(R) {
+    const all = EL.my.topics(R.b); if (all[0]) await EL.xq.load([all[0].id]).catch(() => {});
+    const lessons = EL.my.topics(R.b).filter((t) => EL.gens[t.id] || EL.xq.at(t.id, 2, 1));
+    const k = R.items.length, th = R.th;
+    const inf = [1, 2, 3].map((d) => [d, lvInfo(th, LV.b[d]) * (0.85 + Math.random() * 0.3)]).sort((a, b) => b[1] - a[1]);
+    for (let tries = 0; tries < 12; tries++) {
+      const unit = R.units[(k + tries) % R.units.length];
+      let pool = lessons.filter((t) => t.ch === unit && !R.used.includes(t.id));
+      if (!pool.length) pool = lessons.filter((t) => !R.used.includes(t.id));
+      if (!pool.length) pool = lessons;
+      const t = pool[Math.floor(Math.random() * pool.length)];
+      for (const [d] of inf) {
+        const it = await lvMake(t.id, d, (Math.random() * 1e9) | 0);
+        if (it) { R.used.push(t.id); return it; }
+      }
+    }
+    return null;
+  }
+  const lvGet = () => EL.get('el-level-run', null);
+  const lvPut = (R) => { try { if (R) localStorage.setItem('el-level-run', JSON.stringify(R)); else localStorage.removeItem('el-level-run'); } catch (e) {} };
+  const lvAll = () => EL.get('el-level', []);
+  function levelIntro(view) {
+    const cs = mine(), live = lvGet(), hist = lvAll();
+    let b = live ? live.b : EL.get('el-level-b', cs[0]); if (!cs.includes(b)) b = cs[0];
+    view.innerHTML = head('Level test', 'Find your level.', 'Twenty questions from across a course. They get harder when you are right and easier when you are not, so the test finds your level quickly.') + body(`
+      ${live ? `<div class="card tr-live"><p><b>Your level test is paused</b> at question ${live.resp.length + 1} of ${LV.n} (${esc(book(live.b).short)}).</p><p><a class="pill" href="#test/level/run">Resume</a> <button type="button" class="ax-link dark" id="lvx-drop">Start again</button></p></div>` : ''}
+      <section class="card"><h2 class="card-h">What to expect</h2>
+        <ul class="lvx-list">
+          <li><b>About 20 to 30 minutes.</b> Twenty questions, one at a time, from every unit of the course.</li>
+          <li><b>It adapts to you.</b> Questions get harder or easier as you go.</li>
+          <li><b>Type your answers.</b> Use the calculator and paper as in an exam.</li>
+          <li><b>Choose "I don't know"</b> rather than guessing: it gives a truer result.</li>
+          <li><b>No marks until the end.</b> Then you see every answer with its working.</li>
+          <li><b>You can stop</b> and come back later.</li>
+        </ul></section>
+      ${live ? '' : `<section class="card"><h2 class="card-h">Which course?</h2>
+        <div class="row">${seg('Course', 'b', cs.map((x) => [x, esc(book(x).short)]), b)}</div>
+        <p class="tb-go"><button type="button" class="pill big" id="lvx-go">Start the level test</button><span class="tb-msg muted" aria-live="polite"></span></p></section>`}
+      <section class="card" aria-labelledby="lvh-h"><h2 class="card-h" id="lvh-h">Your results</h2>${hist.length ? `<ol class="th">${hist.map((r, i) => `<li><a href="#test/level/r/${i}"><span class="th-d">${esc(EL.dayName(r.when))}</span><span class="th-t">${esc(book(r.b) ? book(r.b).title : r.b)}</span><span class="th-s">${r.grade === 'U' ? 'below E' : 'Grade ' + esc(r.grade)}</span>${chev}</a></li>`).join('')}</ol>` : '<p class="muted">Your results will appear here: a rough grade, your units from strongest to weakest, and where to start.</p>'}</section>
+      <p class="nextstep"><a class="ax-link dark" href="#test">‹ All tests</a></p>`);
+    if ($('#lvx-drop')) $('#lvx-drop').onclick = () => { lvPut(null); levelIntro(view); };
+    const go = $('#lvx-go'); if (!go) return;
+    segPick(view, 'b', (v) => { b = v; EL.put('el-level-b', v); });
+    go.onclick = async () => {
+      go.disabled = true; $('.tb-msg', view).textContent = 'Choosing the first question…';
+      const units = shuffle(EL.chapters[b].map(([u]) => u).filter((u) => EL.my.topics(b).some((t) => t.ch === u)));
+      const R = { at: Date.now(), b, units, used: [], items: [], st: [], resp: [], th: 0, sd: 1 };
+      const it = await lvNext(R);
+      if (!it) { go.disabled = false; $('.tb-msg', view).textContent = 'There are no questions for this course yet.'; return; }
+      R.items.push(it); lvPut(R); location.hash = '#test/level/run';
+    };
+  }
+  function levelRun(view) {
+    const R = lvGet(); if (!R) { location.hash = '#test/level'; return; }
+    view.innerHTML = `<div class="tr">
+      <div class="tr-bar"><div class="tr-in"><span class="tr-t">Level test · ${esc(book(R.b).short)}</span><span class="lvx-prog" aria-hidden="true"><i></i></span><span class="tr-clock lvx-n"></span><a class="pill small" href="#test/level" title="Your answers so far are kept">Stop for now</a></div></div>
+      ${body(`<div id="lvx-q"></div>
+        <p class="lvx-msg" aria-live="polite"></p>
+        <p class="tr-pn"><button type="button" class="ax-link dark" id="lvx-idk">I don't know</button><button type="button" class="pill" id="lvx-next">Next question</button></p>`)}
+    </div>`;
+    const host = $('#lvx-q'), msg = $('.lvx-msg'), next = $('#lvx-next'), idk = $('#lvx-idk');
+    let ctrl = null, busy = false;
+    const show = async () => {
+      const k = R.resp.length, it = R.items[k];
+      $('.lvx-n').textContent = `${k + 1} of ${LV.n}`; $('.lvx-prog i').style.width = ((100 * k) / LV.n).toFixed(1) + '%';
+      next.textContent = k + 1 === LV.n ? 'Finish' : 'Next question'; msg.textContent = '';
+      await EL.itemReady(it);
+      ctrl = EL.qcard(host, it, { mode: 'test', num: `Question ${k + 1}`, state: R.st[k] || undefined, uid: 'lv', save: false, link: false, focus: true, onChange: () => { R.st[k] = ctrl.state; lvPut(R); msg.textContent = ''; } });
+      window.scrollTo(0, 0);
+    };
+    const answer = async (dontKnow) => {
+      if (busy || !ctrl) return;
+      const k = R.resp.length, it = R.items[k], x = EL.qOf(it), st = ctrl.state;
+      if (!dontKnow && !st.ans.some((a) => a && a.trim())) { msg.textContent = 'Type an answer, or choose "I don\'t know".'; return; }
+      busy = true; next.disabled = idk.disabled = true;
+      let got = 0;
+      x.p.forEach((p, j) => { const qt = [x.p.length === 1 ? x.q : '', p.q].filter(Boolean).join(' '); const ok = !dontKnow && EL.checkPart(Object.assign({}, p, { q: qt }), st.ans[j] || ''); st.got[j] = ok ? p.m || 1 : 0; st.auto[j] = ok; if (ok) got += p.m || 1; });
+      const id = EL.itemLesson(it);
+      R.st[k] = st; R.resp.push({ id, u: EL.byId[id].ch, d: x.d, b: lvB(R.b, EL.byId[id].ch, x.d), s: got / Math.max(1, x.tm), idk: !!dontKnow });
+      Object.assign(R, lvEstimate(R.resp));
+      if (R.resp.length >= LV.n) return lvFinish(R);
+      msg.textContent = '';
+      const it2 = await lvNext(R);
+      if (!it2) return lvFinish(R);
+      R.items.push(it2); lvPut(R); busy = false; next.disabled = idk.disabled = false; show();
+    };
+    next.onclick = () => answer(false); idk.onclick = () => answer(true);
+    host.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.classList.contains('q-in')) { e.preventDefault(); answer(false); } });
+    show();
+  }
+  function lvFinish(R) {
+    const lo = gradeAt(R.th - R.sd), hi = gradeAt(R.th + R.sd);
+    const res = { when: EL.day(), at: R.at, b: R.b, th: +R.th.toFixed(3), sd: +R.sd.toFixed(3), grade: gradeAt(R.th), lo, hi, items: R.items.slice(0, R.resp.length), st: R.st.slice(0, R.resp.length), resp: R.resp };
+    const all = lvAll(); all.unshift(res); EL.put('el-level', all.slice(0, 12));
+    lvPut(null); location.hash = '#test/level/r/0';
+  }
+  async function levelResult(view, i) {
+    const r = lvAll()[i]; if (!r) { location.hash = '#test/level'; return; }
+    await Promise.all(r.items.map((it) => EL.itemReady(it).catch(() => {})));
+    const B = book(r.b), right = r.resp.reduce((a, x) => a + x.s, 0);
+    const headline = r.grade === 'U' ? 'You are working towards grade E.' : `You are working at about grade ${r.grade}.`;
+    const range = r.lo === r.hi ? '' : `Most likely between ${r.hi === 'U' ? 'below E' : r.hi} and ${r.lo === 'U' ? 'below E' : r.lo}.`;
+    /* units from strongest to weakest, and lessons to start with: those missed, easiest first, in course order */
+    const per = {}; r.resp.forEach((x) => { const o = per[x.u] || (per[x.u] = [0, 0]); o[0] += x.s; o[1]++; });
+    const uname = (u) => (EL.chapters[r.b].find((c) => c[0] === u) || [u, u])[1];
+    const units = Object.entries(per).sort((a, b) => b[1][0] / b[1][1] - a[1][0] / a[1][1]);
+    const missed = [...new Set(r.resp.filter((x) => x.s < 0.5).sort((a, b) => a.d - b.d || EL.topics.indexOf(EL.byId[a.id]) - EL.topics.indexOf(EL.byId[b.id])).map((x) => x.id))].slice(0, 8);
+    const fmt1 = (v) => (Math.round(v * 10) / 10).toString();
+    view.innerHTML = head('Level test', 'Your result.', `${esc(B.title)} · ${esc(EL.dayName(r.when, true))} · ${r.resp.length} questions`) + body(`
+      <section class="card lvx-hero"><p class="lvx-g" aria-hidden="true"><small>Grade</small><b>${r.grade === 'U' ? '&lt;E' : esc(r.grade)}</b></p>
+        <div><p class="lvx-h">${esc(headline)}</p>${range ? `<p>${esc(range)}</p>` : ''}<p class="muted">A rough estimate from ${r.resp.length} questions (${fmt1(right)} answered right), not an exam grade. It sharpens as you practise; take the test again in a few weeks to see how you have moved.</p></div></section>
+      <section class="card"><h2 class="card-h">By unit, strongest first</h2>
+        <ul class="res-by">${units.map(([u, [g, n]]) => `<li><span class="rb-t">${esc(uname(u))}</span><span class="rb-bar" aria-hidden="true"><i style="width:${((100 * g) / n).toFixed(1)}%"></i></span><span class="rb-n">${fmt1(g)} of ${n}</span></li>`).join('')}</ul></section>
+      ${missed.length ? `<section class="card"><h2 class="card-h">Where to start</h2><p class="muted">The lessons behind the questions you missed, easiest first.</p>
+        <ol class="lvx-path">${missed.map((id) => `<li><span class="lvx-t">${esc(EL.num(id))} ${esc(EL.byId[id].title)}</span><span class="lvx-a"><a class="ax-link dark" href="#t/${id}">Watch</a><a class="ax-link dark" href="#t/${id}/practise">Practise</a></span></li>`).join('')}</ol></section>` : '<section class="card"><h2 class="card-h">Every question right</h2><p>Try a past-paper style paper under Tests to stretch yourself.</p></section>'}
+      <h2 class="sec-t">Your answers</h2>
+      <p class="sec-p">Each question with your answer, the mark scheme and the working.</p>
+      <div id="lvx-rev">${r.items.map((_, k) => `<div class="res-i" id="lv-${k}"></div>`).join('')}</div>
+      <p class="nextstep"><a class="pill" href="#test/level">Take it again with new questions</a> <a class="ax-link dark" href="#test">All tests</a></p>`);
+    r.items.forEach((it, k) => { const st = JSON.parse(JSON.stringify(r.st[k] || {})); if (r.resp[k] && r.resp[k].idk) st.ans = (st.ans || []).map(() => ''); EL.qcard($('#lv-' + k), it, { mode: 'review', num: `Question ${k + 1}${r.resp[k] && r.resp[k].idk ? ' · I don\'t know' : ''}`, state: st.ans ? st : undefined, uid: 'lr' + k, save: true }); });
   }
 
   /* ---------- Plan ---------- */
