@@ -19,12 +19,13 @@ test('Bug 1: mock answer boxes render exactly one photo button per answer box', 
   assert.ok(src.includes('[data-photo-answer]'), 'photo button click handler exists');
 });
 
-test('Bug 2: no #tool/avatar links remain', (t) => {
+test('Bug 2: no broken avatar link remains in the Learn home', (t) => {
   const features = read('explore/features.js');
   const banners = read('learn/site/home-banners.js');
   assert.ok(!features.includes('#tool/avatar'), 'features.js has no #tool/avatar link');
   assert.ok(!features.includes("name: 'Avatar studio'"), 'features.js has no Avatar studio tile');
-  assert.ok(!banners.includes('#tool/avatar'), 'home-banners.js has no #tool/avatar link');
+  assert.ok(!banners.includes('ROUTES.avatar'), 'home-banners.js does not build an undefined avatar destination');
+  assert.ok(!banners.includes('">Avatar</a>'), 'home-banners.js does not show an unavailable Avatar link');
 });
 
 test('Bug 3: AI model does not auto-download without consent', (t) => {

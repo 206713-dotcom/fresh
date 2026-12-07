@@ -2969,7 +2969,7 @@
     function resetDownloadButton(label) {
       if (typeof document === "undefined") return;
       var dl = document.getElementById("ec-ai-dl");
-      if (dl) { dl.disabled = false; if (label) dl.textContent = label; }
+      if (dl) { dl.disabled = false; dl.style.display = ""; if (label) dl.textContent = label; }
     }
     function enableAiRun() {
       if (typeof document === "undefined") return;
@@ -2985,8 +2985,11 @@
       try { releaseWake(); } catch (e) {}
       releaseWake = function () {};
       setDownloadBanner(false);
-      if (dlBtn) { dlBtn.disabled = false; dlBtn.style.display = ""; dlBtn.textContent = "Download local AI (639 MB)"; }
-      if (dlCancelBtn) dlCancelBtn.style.display = "none";
+      resetDownloadButton("Download local AI (639 MB)");
+      if (typeof document !== "undefined") {
+        var cancelButton = document.getElementById("ec-ai-dl-cancel");
+        if (cancelButton) cancelButton.style.display = "none";
+      }
     }
     updateFileNotice();
     if (window.location.protocol === "file:") {
