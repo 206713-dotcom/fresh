@@ -130,3 +130,16 @@ export function vExams(view) {
       : `<a class="job" href="#practise/mock"><span class="job-n">${ARROW}</span><b>Mock papers</b><span>Full papers in the real format for your exam year.</span></a>`;
   }).catch(() => { });
 }
+
+/* the dates at a glance, for the home page: mocks and the real papers, counted down */
+export function examStrip() {
+  const e = ed(), SM = SCHOOL_MOCKS[e], R = REAL[e] || [];
+  const own = parseDay(store.get(DKEY, '')), mock = own != null ? own : SM ? parseDay(SM.from) : null;
+  const rows = [];
+  if (mock != null) rows.push(['Mocks', mock, own == null && SM ? '11–22 Jan' : '']);
+  R.forEach(x => rows.push([x.t.split(' · ')[0], parseDay(x.d), '']));
+  if (!rows.length) return '';
+  const n = t => Math.round((t - today()) / DAY);
+  return `<a class="ex-strip" href="#exams" aria-label="Exam dates: open Exams and mocks">${rows.map(([t, d, note]) => { const k = n(d);
+    return `<span><b>${k > 0 ? k : k === 0 ? 'Today' : '✓'}</b><small>${k > 0 ? (k === 1 ? 'day' : 'days') + ' to ' : ''}${esc(t)}</small><i>${esc(note || new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }))}</i></span>`; }).join('')}</a>`;
+}

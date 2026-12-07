@@ -6,7 +6,7 @@ import { $, $$, esc, plural, ARROW, TICK, ico, still, store, KEYS, D, UNITS, UNI
 import { cleanups, clean, rich, closeTerm, mcqHtml, writtenHtml, figHtml, mountStills, mountFilm, crumbs, head, unitChip, countWords, FIG, loadFigs, figsReady, techFigHtml, closeZoom } from './ui.js?v=5';
 import { vPractise } from './practise.js?v=6';
 import { vRevise, searchIndex, resetSearch } from './revise.js?v=6';
-import { vExams } from './exams.js?v=1';
+import { vExams, examStrip } from './exams.js?v=2';
 import { rank } from './search.js?v=6';
 
 const view = $('#view');
@@ -37,7 +37,8 @@ function vStart() {
   const L = lessonsNow(), R = readMap(), done = L.filter(l => R[l.id]).length, M = mcqMap(), qs = mcqNow(), ans = qs.filter(q => M[q.id]).length, e = ed(), c = chosen();
   const last = store.get(KEYS.ui, {}).last, lastL = last && D.byId[last] && inEd(D.byId[last]) ? D.byId[last] : null, next = lastL || L.find(l => !R[l.id]) || L[0];
   const PARTS = window.DTHero ? window.DTHero.PARTS : [];
-  const quick = `      <nav class="home-quick" aria-label="Quick links">
+  const quick = `      ${examStrip()}
+      <nav class="home-quick" aria-label="Quick links">
        <a class="is-main" href="#${next ? esc(next.id) : 'learn'}"><b>${lastL ? 'Continue' : 'Start learning'} ${ARROW}</b><span>${next ? esc(sheetNo(next) + ' · ' + next.title) : 'The syllabus map'}</span></a>
        <a href="#practise"><b>Practise</b><span>Quick questions and written answers, marked</span></a>
        <a href="#exams" class="is-exams"><b>Exams &amp; mocks</b><span>Mock plan, past papers and full mocks</span></a>
