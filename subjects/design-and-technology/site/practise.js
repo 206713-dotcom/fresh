@@ -25,6 +25,7 @@ function vHub() {
   const M = mcqMap(), qs = mcqNow(), tried = qs.filter(q => M[q.id]), right = tried.filter(q => M[q.id].lastOk).length, W = writtenMap(), wq = writtenNow(), wd = wq.filter(q => (W[q.id] || []).length), P = store.get(KEYS.papers, []), best = legacyBests();
   const ch = qs.filter(q => q.src === 'challenge').length;
   V.innerHTML = `<div class="page">${head('Practise', 'Exam practice', `Questions for <b>${esc(EDITIONS[ed()].label)}</b>. Written answers are marked on this device against the mark scheme; nothing is sent anywhere.`)}
+    <a class="ex-hint" href="#exams"><b>Got mocks coming up?</b><span>Exams &amp; mocks has a countdown, a four-step plan and every exam tool in one place.</span></a>
     <div class="job-grid">
       <a class="job" href="#practise/mcq"><span class="job-n">A</span><b>Quick questions</b><span>${plural(qs.length, 'multiple-choice question')} by unit or lesson, with the reason for every answer.</span><small>${tried.length ? `${right} / ${tried.length} right last time` : 'Not started'}</small></a>
       <a class="job" href="#practise/written"><span class="job-n">B</span><b>Written answers</b><span>${plural(wq.length, 'exam-style question')}. Write, then see which mark-scheme points you hit.</span><small>${wd.length ? `${wd.length} answered` : 'Not started'}</small></a>

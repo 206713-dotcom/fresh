@@ -4,7 +4,7 @@
    then the lesson's key words, its headings and how often its text uses the word; lessons come before key terms,
    notes, the workshop, films and questions when the match is as good. */
 // how much each kind of result is worth before its words are counted, and how much its title and body count
-const KIND = { Lessons: [34, 1, 1], 'Key terms': [24, 1, 0.5], 'Quick notes': [16, 0.8, 0.7], Figures: [14, 0.9, 0.4], Workshop: [14, 0.9, 0.4], Me: [8, 0.9, 0.4], 'Mock papers': [8, 0.8, 0.3], Films: [10, 0.8, 0.35], 'Memory hooks': [8, 0.8, 0.35], 'Written questions': [2, 0.5, 0.3], 'Quick questions': [0, 0.5, 0.3] };
+const KIND = { Pages: [40, 1, 1], Lessons: [34, 1, 1], 'Key terms': [24, 1, 0.5], 'Quick notes': [16, 0.8, 0.7], Figures: [14, 0.9, 0.4], Workshop: [14, 0.9, 0.4], Me: [8, 0.9, 0.4], 'Mock papers': [8, 0.8, 0.3], Films: [10, 0.8, 0.35], 'Memory hooks': [8, 0.8, 0.35], 'Written questions': [2, 0.5, 0.3], 'Quick questions': [0, 0.5, 0.3] };
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 export function rank(index, q, max = 14) {
   const raw = String(q || '').toLowerCase().replace(/[“”"‘’]/g, ' ').replace(/\s+/g, ' ').trim(), toks = raw.split(' ').filter(Boolean); if (!toks.length) return [];
