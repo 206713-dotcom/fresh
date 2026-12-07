@@ -2,6 +2,7 @@ import {LESSONS, QUIZZES, QUESTS} from './lessons.js';
 import {LESSON_DEPTH} from './lesson-depth.js';
 import {EXTRA_EXERCISES} from './lesson-practice.js';
 import {lessonPreview, challengePreview} from './task-visuals.js';
+import {pseudoView, initPseudo} from './pseudocode-ui.js?v=1';
 // Keep existing questions at the same positions so prior progress remains valid.
 import {startSocial, stopSocial, socialState, lookupFriendCode, sendFriendRequest, acceptFriend, removeFriend, blockStudent, unblockStudent, renameProfile, getNickname, friends, incoming, outgoing, openChat, closeChat, sendMessage, reportMessage} from './social.js';
 import {initializeLogin, signUpStudent, signInStudent, signInAdmin, signOutStudent, changeOwnPassword, sendStaffResetEmail, authConfigured, friendlyAuthError, looksLikeSchoolPassword} from './auth.js';
@@ -30,7 +31,7 @@ const $ = id => document.getElementById(id);
 const escapeHTML = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const defaults = () => ({xp:0,completed:[],questDone:[],quizCorrect:[],igcseCorrect:[],runs:0,drafts:{},labCode:'print("Hello, Python!")'});
 const studyMenu = [
-  ['learn','▤','Lessons'],['lab','›_','Code Lab'],['leveltest','◎','Level Test'],
+  ['learn','▤','Lessons'],['lab','›_','Code Lab'],['pseudo','≔','Pseudocode'],['leveltest','◎','Level Test'],
   ['quests','◇','Challenges'],['quiz','?','Quick Quiz']
 ];
 const localMenu = [['home','⌂','Home'],...studyMenu,['game','◈','Game Zone'],['account','○','Local profile']];
@@ -419,9 +420,14 @@ function markPracticeStep(id,step){
 
 function menuItems(){return adminRole?staffMenu:localPreview?localMenu:schoolMenu;}
 function activeSection(){return ({lesson:'learn',checkpoint:'learn',quest:'quests'})[page]||page;}
-function navButton(id,icon,title){
+function navLink(id,title){
   const active=activeSection()===id;
-  return `<button type="button" data-nav="${id}" ${active?'class="active" aria-current="page"':''}><span class="nav-icon" aria-hidden="true">${icon}</span><span>${title}</span></button>`;
+  return `<a href="#${id}" data-nav="${id}" ${active?'class="on" aria-current="page"':''}>${title}</a>`;
+}
+const themeIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><g class="i-sun" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5 7 7M17 17l1.5 1.5M5.5 18.5 7 17M17 7l1.5-1.5"/></g><path class="i-moon" d="M19.6 14.7A7.6 7.6 0 0 1 9.3 4.4a7.7 7.7 0 1 0 10.3 10.3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>';
+function themeButton(){
+  const light=document.documentElement.dataset.theme==='light';
+  return `<button type="button" class="gn-ic" data-pq-theme aria-pressed="${light}" aria-label="White screen" title="White screen">${themeIcon}</button>`;
 }
 function authUI(){
   if(localPreview)return `<button class="profile-button" type="button" data-nav="account" aria-label="${escapeHTML(user.label)}"><span class="profile-initial" aria-hidden="true">○</span><span>${escapeHTML(user.label)}</span></button>`;
@@ -469,21 +475,23 @@ async function submitAuthForm(event){
 
 function render(){
   if (user && page === 'home' && current?.context === 'home') return;
+  // the Pseudocode page keeps its own state: redrawing it while someone types would move the caret
+  if (user && page === 'pseudo' && $('ps-code')) return;
   if(!user){$('app').innerHTML=loginGate();return;}
   const menus=menuItems();
-  const primary=new Set(['home','learn','lab','game','admin']);
-  const more=menus.filter(([id])=>!primary.has(id));
-  const menuGroupLabels={learn:'Study',game:'Play',friends:'School'};
-  const menuHTML=menus.map(([id,icon,title])=>`${!adminRole&&menuGroupLabels[id]?`<div class="nav-group-heading">${menuGroupLabels[id]}</div>`:''}${navButton(id,icon,title)}`).join('');
   const rootPage=adminRole?'admin':'home';
-  const section=menus.find(([id])=>id===activeSection())?.[2]||'PyQuest';
-  $('app').innerHTML=`<div class="layout workspace-layout">
-  <aside class="sidebar"><a class="logo" href="#${rootPage}" data-nav="${rootPage}"><img class="school-logo" src="assets/garden-international-school-logo.png" alt="">PyQuest</a>
-    <nav class="nav" aria-label="Main navigation">${menuHTML}</nav>
-    <div class="side-bottom">Garden International School</div></aside>
-  <main class="main"><header class="top"><span class="workspace-location">${section}</span><a href="#${rootPage}" data-nav="${rootPage}" class="top-title"><img class="top-mini-logo" src="assets/garden-international-school-logo.png" alt="">PyQuest</a><div class="top-right">${adminRole?'<span class="tag">Approved admin</span>':`<span id="sync-status" class="sync-status ${cloudStatus}" role="status" aria-live="polite">${statusLabel()}</span>${cloudStatus==='error'?'<button type="button" class="retry-sync" data-action="retry-sync">Retry</button>':''}`}${adminRole?'':`<div class="xp" id="xp-total">${data.xp+Number(gameState().wallet?.bonusXp||0)} XP</div><div class="xp coins-top" id="coin-total">${Number(gameState().wallet?.coins||0)} <span>GIS Points</span></div>`}${authUI()}</div></header>
-  <div class="page page-${page}">${page==='admin'?adminView():page==='account'?accountView():page==='help'?helpView():page==='game'?gameZoneView():page==='staff'?staffChatStudentView():page==='checkpoint'?checkpointHTML(checkpointGroup,LESSONS,checkpointAnswers,checkpointFeedback):page==='announcements'?announcementsView():page==='home'?homeView():page==='learn'?learnView():page==='lesson'?lessonView():page==='quests'?questsView():page==='leaderboard'?leaderboardView():page==='leveltest'?levelTestView():page==='quest'?questView():page==='lab'?labView():page==='quiz'?quizView():friendsView()}</div></main>
-  </div><nav class="mobile-bar" aria-label="Mobile navigation">${menus.filter(([id])=>primary.has(id)).map(item=>navButton(...item)).join('')}${more.length?`<details class="mobile-more"><summary class="${more.some(([id])=>id===activeSection())?'active':''}"><span aria-hidden="true">···</span><span>More</span></summary><div class="mobile-more-menu">${more.map(item=>navButton(...item)).join('')}</div></details>`:''}</nav>`;
+  const links=menus.filter(([id])=>id!==rootPage&&id!=='account');
+  const totals=adminRole?'<span class="tag">Approved admin</span>':`<span id="sync-status" class="sync-status ${cloudStatus}" role="status" aria-live="polite">${statusLabel()}</span>${cloudStatus==='error'?'<button type="button" class="retry-sync" data-action="retry-sync">Retry</button>':''}<span class="xp" id="xp-total">${data.xp+Number(gameState().wallet?.bonusXp||0)} XP</span><span class="xp coins-top" id="coin-total">${Number(gameState().wallet?.coins||0)} <span>GIS Points</span></span>`;
+  $('app').innerHTML=`<div class="layout workspace-layout pq-shell">
+  <nav class="gn" aria-label="PyQuest"><div class="gn-in">
+    <a class="gn-home" href="#${rootPage}" data-nav="${rootPage}">PyQuest</a>
+    <div class="gn-links">${links.map(([id,,title])=>navLink(id,title)).join('')}</div>
+    <div class="gn-tools">${totals}${themeButton()}${authUI()}</div>
+  </div></nav>
+  <main class="main"><div class="page page-${page}">${page==='admin'?adminView():page==='account'?accountView():page==='help'?helpView():page==='game'?gameZoneView():page==='staff'?staffChatStudentView():page==='checkpoint'?checkpointHTML(checkpointGroup,LESSONS,checkpointAnswers,checkpointFeedback):page==='announcements'?announcementsView():page==='home'?homeView():page==='learn'?learnView():page==='lesson'?lessonView():page==='quests'?questsView():page==='leaderboard'?leaderboardView():page==='leveltest'?levelTestView():page==='quest'?questView():page==='lab'?labView():page==='pseudo'?pseudoView():page==='quiz'?quizView():friendsView()}</div></main>
+  </div>`;
+  const on=document.querySelector('.gn-links .on');
+  if(on){const bar=on.parentElement;bar.scrollLeft=Math.max(0,on.offsetLeft-bar.clientWidth/2+on.offsetWidth/2);}
 }
 function exampleLine(line) {
   const tokens = line.split(/(#[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:print|input|def|class|return|if|elif|else|for|while|in|import|from|try|except|with|as|True|False|None)\b)/g);
@@ -623,8 +631,8 @@ function homeLevelTestBanner(){
 }
 function levelTestView(){
   const t=levelTestState();
-  if(t.loading)return `<div class="page-head"><div><h1>🎯 Your level test</h1><p>Checking your saved attempt…</p></div></div>`;
-  if(t.error)return `<div class="page-head"><div><h1>🎯 Your level test</h1><p>Unable to check your one-time attempt.</p></div></div><section class="panel"><p class="feedback bad">${escapeHTML(t.error)}</p><button type="button" class="btn btn-light" data-nav="home">Back home</button></section>`;
+  if(t.loading)return `<div class="page-head"><div><h1>Your level test</h1><p>Checking your saved attempt…</p></div></div>`;
+  if(t.error)return `<div class="page-head"><div><h1>Your level test</h1><p>Unable to check your one-time attempt.</p></div></div><section class="panel"><p class="feedback bad">${escapeHTML(t.error)}</p><button type="button" class="btn btn-light" data-nav="home">Back home</button></section>`;
   if(t.attempt?.status==='completed')return levelResultsView(t.attempt,t);
   if(!t.attempt)return `<div class="level-intro"><div class="level-intro-symbol">🎯</div><span class="level-eyebrow">YOUR PYTHON STARTING POINT</span><h1>Find your level. Find your path.</h1>
     <p>24 quick questions across 6 topics. We'll use your answers to show what to study first.</p>
@@ -690,7 +698,7 @@ function announcementCards(limit=100){
   </article>`).join('')}</div>`;
 }
 function announcementsView(){
-  return `<div class="page-head"><div><h1>School announcements 📣</h1><p>Updates and reminders from approved PyQuest admins.</p></div><span class="tag">${announcementState().posts.filter(x=>x.status==='published').length} posts</span></div>
+  return `<div class="page-head"><div><h1>School announcements</h1><p>Updates and reminders from approved PyQuest admins.</p></div><span class="tag">${announcementState().posts.filter(x=>x.status==='published').length} posts</span></div>
     ${announcementCards()}<p class="fineprint muted">Announcements appear inside PyQuest after you log in. They are not email or push notifications.</p>`;
 }
 function announcementsChanged(){
@@ -742,7 +750,7 @@ function leaderboardView(){
   }).join(''):'<div class="leaderboard-empty">No scores yet. Be the first to join!</div>';
   const you=joined?`<div class="leaderboard-you"><div><strong>Your rank: ${myPosition>=0?'#'+(myPosition+1):'Not ranked yet'}</strong><p>Only your preferred name appears to classmates.</p></div><button type="button" class="btn btn-light btn-small" data-action="leave-leaderboard">Leave leaderboard</button></div>`:
     `<div class="leaderboard-join"><div><strong>Join the friendly leaderboard?</strong><p>Joining is optional. Your preferred name, XP and counts become visible to signed-in PyQuest students. Student IDs and email addresses stay private.</p></div><button type="button" class="btn btn-primary" data-action="join-leaderboard" ${!cloudReady?'disabled':''}>Join leaderboard</button></div>`;
-  return `<div class="page-head"><div><h1>Leaderboard 🏆</h1><p>Learn, earn XP and celebrate progress.</p></div><span class="tag">${board.all.length} participants</span></div>
+  return `<div class="page-head"><div><h1>Leaderboard</h1><p>Learn, earn XP and celebrate progress.</p></div><span class="tag">${board.all.length} participants</span></div>
   ${you}<div class="leaderboard-switch" role="group" aria-label="Leaderboard period"><button type="button" data-board-mode="all" class="${weekly?'':'chosen'}">All time</button><button type="button" data-board-mode="week" class="${weekly?'chosen':''}">This week</button></div>
   <section class="panel leaderboard-panel">${board.error?`<p class="leaderboard-error">Couldn't load leaderboard: ${escapeHTML(board.error)}</p>`:''}
   ${board.loading?'<p class="muted">Loading scores…</p>':rows}</section>
@@ -891,15 +899,15 @@ function lessonView(){const l=LESSONS[lessonIndex];if(!l)return learnView();
 }
 
 function labTask(){return labSelection==='free'?null:LESSONS.find(l=>l.id===labSelection)||null;}
-function labView(){const l=labTask();const code=l?(data.drafts['lab-'+l.id]??l.starter):data.labCode;return `<div class="page-head"><div><h1>Code Lab 💻</h1><p>Write Python. Press Run.</p></div><span class="tag">Python 3</span></div>
+function labView(){const l=labTask();const code=l?(data.drafts['lab-'+l.id]??l.starter):data.labCode;return `<div class="page-head"><div><h1>Code Lab</h1><p>Write Python. Press Run.</p></div><span class="tag">Python 3</span></div>
   <div class="code-layout"><div class="guide"><section class="panel"><h2>Choose a challenge</h2><select id="lab-select" class="selector" aria-label="Select a challenge"><option value="free">✨ Free coding</option>${LESSONS.map(x=>`<option value="${x.id}" ${x.id===labSelection?'selected':''}>${x.emoji} ${escapeHTML(x.title)}</option>`).join('')}</select>${l?`<p class="task-text">${escapeHTML(l.prompt)}</p>${taskPreviewHTML(lessonPreview(l), true)}<button class="btn btn-quiet" type="button" data-action="hint">💡 Hint</button><div id="hint-text" class="small-note" hidden>${escapeHTML(l.hint)}</div>`:'<p class="muted">Build anything you like.</p>'}</section></div><section class="panel">${editor(code,'lab')}</section></div>`;}
 function quizView(){const n=QUIZZES.length;if(quizIndex>=n)return `<div class="quiz-shell"><div class="panel quiz-panel center"><div class="end-emoji">🏆</div><h2>Quiz complete!</h2><p class="muted">You got ${quizScore} out of ${n}.</p><div class="code-actions" style="justify-content:center"><button class="btn btn-primary" type="button" data-action="restart-quiz">Play again</button><button class="btn btn-light" type="button" data-nav="learn">Learn more</button></div></div></div>`;
- const q=QUIZZES[quizIndex];return `<div class="quiz-shell"><div class="page-head"><div><h1>Quick Quiz 🧠</h1><p>Choose the correct answer.</p></div></div><div class="quiz-progress"><span>Question ${quizIndex+1}/${n}</span><span>⚡ +20 XP for new correct answers</span></div><div class="progress-track"><div class="progress-fill" style="width:${quizIndex/n*100}%"></div></div><section class="panel quiz-panel"><h2>${escapeHTML(q.question)}</h2><div class="answers">${q.answers.map((a,i)=>`<button type="button" ${quizChecked?'disabled':''} data-choice="${i}" class="answer ${quizChecked?(i===q.correct?'correct':quizChoice===i?'wrong':''):quizChoice===i?'selected':''}"><span class="letter">${'ABCD'[i]}</span>${escapeHTML(a)}</button>`).join('')}</div>${quizChecked?`<div class="result">✅ Correct! ${escapeHTML(q.why)}</div>`:''}${quizFeedback?`<div class="feedback bad">💡 ${escapeHTML(quizFeedback)} ${onlineHint}</div>`:''}<div class="quiz-footer"><button type="button" class="btn btn-primary" data-action="${quizChecked?'next-question':'check-quiz'}" ${!quizChecked&&quizChoice===null?'disabled':''}>${quizChecked?(quizIndex===n-1?'See result →':'Next →'):'Check answer'}</button></div></section></div>`;
+ const q=QUIZZES[quizIndex];return `<div class="quiz-shell"><div class="page-head"><div><h1>Quick Quiz</h1><p>Choose the correct answer.</p></div></div><div class="quiz-progress"><span>Question ${quizIndex+1}/${n}</span><span>⚡ +20 XP for new correct answers</span></div><div class="progress-track"><div class="progress-fill" style="width:${quizIndex/n*100}%"></div></div><section class="panel quiz-panel"><h2>${escapeHTML(q.question)}</h2><div class="answers">${q.answers.map((a,i)=>`<button type="button" ${quizChecked?'disabled':''} data-choice="${i}" class="answer ${quizChecked?(i===q.correct?'correct':quizChoice===i?'wrong':''):quizChoice===i?'selected':''}"><span class="letter">${'ABCD'[i]}</span>${escapeHTML(a)}</button>`).join('')}</div>${quizChecked?`<div class="result">✅ Correct! ${escapeHTML(q.why)}</div>`:''}${quizFeedback?`<div class="feedback bad">💡 ${escapeHTML(quizFeedback)} ${onlineHint}</div>`:''}<div class="quiz-footer"><button type="button" class="btn btn-primary" data-action="${quizChecked?'next-question':'check-quiz'}" ${!quizChecked&&quizChoice===null?'disabled':''}>${quizChecked?(quizIndex===n-1?'See result →':'Next →'):'Check answer'}</button></div></section></div>`;
 }
 
 function questCards(limit=QUESTS.length){return `<div class="lesson-grid quest-grid">${QUESTS.slice(0,limit).map((q,i)=>`<a href="#challenge/${encodeURIComponent(q.id)}" class="lesson-card quest-card" data-quest="${i}" aria-label="Open challenge: ${escapeHTML(q.title)}"><div class="lesson-top"><span class="lesson-emoji">${q.emoji}</span><span class="lesson-check ${data.questDone.includes(q.id)?'done':''}">${data.questDone.includes(q.id)?'✓ Done':'★'.repeat(q.difficulty)}</span></div><h3>${escapeHTML(q.title)}</h3><p>${escapeHTML(q.tagline)}</p><small>${escapeHTML(q.topic)} · +120 XP</small></a>`).join('')}</div>`;}
-function questsView(){return `<div class="page-head"><div><h1>Python Challenges 🏆</h1><p>Choose a challenge below. Click its card to open the Python editor, write your function and press Check answer.</p></div><span class="tag">${data.questDone.length}/${QUESTS.length} cleared</span></div>${questCards()}`;}
-function questView(){const q=QUESTS[questIndex];const code=data.drafts['quest-'+q.id]??q.starter;return `<div class="page-head"><div><div class="eyebrow">HARD QUEST · ${'★'.repeat(q.difficulty)}</div><h1>${q.emoji} ${escapeHTML(q.title)}</h1></div><button class="btn btn-light" type="button" data-nav="quests">All quests</button></div><div class="lesson-layout"><div class="guide"><section class="panel"><span class="tag">${escapeHTML(q.topic)}</span><h2 style="margin-top:14px">Mission</h2><p class="task-text">${escapeHTML(q.prompt)}</p><p class="muted">${q.checks} hidden checks · +120 XP</p>${taskPreviewHTML(challengePreview(q.id))}</section><section class="panel"><h2>Small hints 💡</h2><p class="muted">Reveal one at a time.</p><div id="quest-hints">${q.hints.map((x,i)=>`<p class="hint-step" ${i>slotBuff(gameState().wallet?.equipped,'head')?'hidden':''}>${i+1}. ${escapeHTML(x)}</p>`).join('')}</div><button class="btn btn-quiet" type="button" data-action="quest-hint">Reveal hint</button></section></div><section class="panel">${editor(code,'quest')}</section></div>`;}
+function questsView(){return `<div class="page-head"><div><h1>Python Challenges</h1><p>Choose a challenge below. Click its card to open the Python editor, write your function and press Check answer.</p></div><span class="tag">${data.questDone.length}/${QUESTS.length} cleared</span></div>${questCards()}`;}
+function questView(){const q=QUESTS[questIndex];const code=data.drafts['quest-'+q.id]??q.starter;return `<div class="page-head"><div><div class="eyebrow">HARD QUEST · ${'★'.repeat(q.difficulty)}</div><h1>${escapeHTML(q.title)}</h1></div><button class="btn btn-light" type="button" data-nav="quests">All quests</button></div><div class="lesson-layout"><div class="guide"><section class="panel"><span class="tag">${escapeHTML(q.topic)}</span><h2 style="margin-top:14px">Mission</h2><p class="task-text">${escapeHTML(q.prompt)}</p><p class="muted">${q.checks} hidden checks · +120 XP</p>${taskPreviewHTML(challengePreview(q.id))}</section><section class="panel"><h2>Small hints 💡</h2><p class="muted">Reveal one at a time.</p><div id="quest-hints">${q.hints.map((x,i)=>`<p class="hint-step" ${i>slotBuff(gameState().wallet?.equipped,'head')?'hidden':''}>${i+1}. ${escapeHTML(x)}</p>`).join('')}</div><button class="btn btn-quiet" type="button" data-action="quest-hint">Reveal hint</button></section></div><section class="panel">${editor(code,'quest')}</section></div>`;}
 function hintForQuiz(q){return `Think about this topic: ${q.question.split(' ').slice(0,5).join(' ')}. Eliminate choices that contradict the definition.`;}
 function feedbackHint(task,error,out,isQuest){
   if(error){if(/IndentationError|unindent/.test(error))return 'Python uses indentation to group code. Check the spaces after a colon.';if(/SyntaxError/.test(error))return 'Check colons, brackets and quotation marks on the line Python highlights.';if(/NameError/.test(error))return 'A variable or function name is missing or spelt differently. Check capital letters.';if(/TypeError/.test(error))return 'Check your data types and how arguments are passed to the function.';return 'Read the last error line, then test one smaller example.';}
@@ -922,7 +930,7 @@ function gameZoneView(){const shop=gameShopHTML(gameTab,selectedCrate,readCharac
 }
 function staffMessageCards(){const chat=staffChatState();return `<div class="staff-message-list">${chat.loading?'<p class="muted">Loading…</p>':chat.error?`<p class="feedback bad">${escapeHTML(chat.error)}</p>`:chat.messages.length?chat.messages.map(m=>`<div class="message ${m.from===user.uid?'mine':''}"><div class="bubble"><small>${m.from===user.uid?'You':'School staff / student'}</small><p>${escapeHTML(m.text)}</p></div>${!adminRole&&m.from!==user.uid?`<button class="report-mini" data-staff-report="${escapeHTML(m.id)}">Report</button>`:''}</div>`).join(''):'<p class="muted">No messages yet. You can ask an admin a question here.</p>'}</div>
  <form id="staff-chat-form" class="chat-compose"><input id="staff-message" maxlength="600" value="${escapeHTML(composeDraft.staff)}" required placeholder="Write a message…" autocomplete="off"><button type="submit" class="btn btn-primary">Send</button></form><p class="fineprint muted">Only approved school admins and this student can see the conversation. Never send passwords or private details.</p>`;}
-function staffChatStudentView(){return `<div class="page-head"><div><h1>✉️ Message school staff</h1><p>Private help from approved PyQuest admins.</p></div></div><section class="panel staff-chat-panel">${staffMessageCards()}</section>`;}
+function staffChatStudentView(){return `<div class="page-head"><div><h1>Message school staff</h1><p>Private help from approved PyQuest admins.</p></div></div><section class="panel staff-chat-panel">${staffMessageCards()}</section>`;}
 function adminRosterPanel(){const r=rosterState();const c=staffChatState();return `<section class="panel admin-management"><div class="section-head"><div><h2>👥 Students & direct messages</h2><p class="muted">Learning summaries only; no passwords or code drafts.</p></div><span class="tag">${r.rows.length} students</span></div>${r.error?`<p class="feedback bad">${escapeHTML(r.error)}</p>`:''}
   <div class="admin-roster-layout"><div class="admin-roster">${r.rows.map(st=>`<button class="roster-person ${c.target===st.uid?'selected':''}" data-staff-target="${escapeHTML(st.uid)}"><strong>${escapeHTML(st.nickname)}</strong><small>⚡ ${st.xp} XP · 📚 ${st.lessons} lessons · 🏆 ${st.quests} quests · 🧠 ${st.quizzes+st.igcse} questions</small></button>`).join('')||'<p class="muted">Student summaries appear after they sign in and sync their learning progress.</p>'}</div><div class="staff-chat-column">${c.target?staffMessageCards():'<div class="empty-staff-chat"><span>✉️</span><p>Choose a student to send a message.</p></div>'}</div></div>
   <p class="fineprint muted">Only school-approved admins should use this dashboard. The school should define message moderation, access and retention policies.</p></section>`;}
@@ -966,7 +974,7 @@ function chatView(){const ss=socialState();const f=friends().find(f=>f.id===ss.s
 }
 function friendsView(){const ss=socialState(),ds=directoryState(),f=friends(),requests=incoming(),sent=outgoing();
  const candidates=ds.list.filter(x=>x.id!==user.uid&&!ss.blocked.includes(x.id)&&!ss.friendships.some(fr=>fr.members.includes(x.id)));
- return `<div class="page-head"><div><h1>Friends 💬</h1><p>Discover classmates by name. Requests need approval before chatting.</p></div><span class="tag">${f.length} friends</span></div>
+ return `<div class="page-head"><div><h1>Friends</h1><p>Discover classmates by name. Requests need approval before chatting.</p></div><span class="tag">${f.length} friends</span></div>
  <div class="name-reminder friend-name-reminder">🔔 <strong>Set your preferred name</strong> so classmates recognize you. <span>Your student ID stays private.</span></div>
  ${ss.error?`<div class="feedback bad">${escapeHTML(ss.error)}</div>`:''}${ds.error?`<div class="feedback bad">${escapeHTML(ds.error)}</div>`:''}
  <div class="social-layout"><div class="guide"><section class="panel"><h2>👤 My preferred name</h2>${ss.profile?`<form id="nickname-form" class="horizontal-form"><input id="new-nickname" maxlength="24" value="${escapeHTML(ss.profile.nickname)}" placeholder="Your preferred name" required aria-label="Your preferred name"><button class="btn btn-primary btn-small">Save</button></form>`:'<p class="muted">Setting up your profile…</p>'}
@@ -983,7 +991,7 @@ function directoryEntriesHTML(rows,search=''){const q=String(search||'').trim().
 function niceAdmin(id){return helpDeskState().admins.find(a=>a.id===id)?.displayName || 'Admin';}
 function helpView(){
   const hd=helpDeskState();
-  return `<div class="page-head"><div><h1>Ask an admin 🙋</h1><p>Choose a teacher or admin and send a private question.</p></div><span class="tag">${hd.tickets.length} requests</span></div>
+  return `<div class="page-head"><div><h1>Ask an admin</h1><p>Choose a teacher or admin and send a private question.</p></div><span class="tag">${hd.tickets.length} requests</span></div>
   ${hd.error?`<div class="feedback bad">${escapeHTML(hd.error)}</div>`:''}
   <div class="help-layout"><section class="panel"><h2>New question</h2><form id="help-form" class="help-form">
     <label for="help-admin">Send to</label><select id="help-admin" data-preserve required><option value="">Choose an admin</option>${hd.admins.map(a=>`<option value="${escapeHTML(a.id)}">${escapeHTML(a.displayName||'Admin')} ${a.subject?'— '+escapeHTML(a.subject):''}</option>`).join('')}</select>
@@ -1072,7 +1080,7 @@ function switchLocalProfile(uid){
 function accountView(){
  if(localPreview)return localProfileView();
  const requests=passwordHelpState();
- return `<div class="page-head"><div><h1>Account & password 🔐</h1><p>Protect your PyQuest account.</p></div></div>
+ return `<div class="page-head"><div><h1>Account & password</h1><p>Protect your PyQuest account.</p></div></div>
  <div class="help-layout"><section class="panel"><h2>Change my password</h2><p class="muted">Only you know your password. The new password must be unique and at least 12 characters.</p>
  <form id="password-change-form" class="help-form" autocomplete="off"><label for="current-password">Current password</label><input type="password" id="current-password" autocomplete="current-password" required>
  <label for="new-password">New PyQuest password</label><input type="password" id="new-password" autocomplete="new-password" minlength="12" maxlength="128" required>
@@ -1120,7 +1128,7 @@ function adminPasswordPanel(){
 function adminView(){
   const hd=helpDeskState();
   const unanswered=hd.tickets.filter(t=>t.status!=='answered').length;
-  return `<div class="page-head"><div><h1>Admin dashboard 🛡️</h1><p>Support students, publish lessons and review account help.</p></div><span class="tag">${escapeHTML(adminRole?.displayName || 'Admin')}</span></div>
+  return `<div class="page-head"><div><h1>Admin dashboard</h1><p>Support students, publish lessons and review account help.</p></div><span class="tag">${escapeHTML(adminRole?.displayName || 'Admin')}</span></div>
    ${hd.error?`<div class="feedback bad">${escapeHTML(hd.error)}</div>`:''}
    <div class="stats"><div class="stat"><div class="stat-icon">📬</div><div><b>${unanswered}</b><span>Needs reply</span></div></div><div class="stat"><div class="stat-icon">✅</div><div><b>${hd.tickets.length-unanswered}</b><span>Answered</span></div></div><div class="stat"><div class="stat-icon">👥</div><div><b>${hd.students.length}</b><span>Student profiles*</span></div></div></div>
    <div class="help-layout"><section class="panel"><h2>Student preferred names</h2><p class="muted">Choose a student by name and friend code.</p>
@@ -1627,6 +1635,7 @@ document.addEventListener('keydown', event => {
     run(false);
   }
 });
+initPseudo({notify});
 if(localPreview){
   let profile = activeLocalProfile();
   let error;
