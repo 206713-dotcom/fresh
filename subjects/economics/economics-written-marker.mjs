@@ -1,6 +1,6 @@
-import * as standard from './trained-marker.js?v=photo-review';
+import * as standard from './trained-marker.js?v=grounded-marks-1';
 
-export * from './trained-marker.js?v=photo-review';
+export * from './trained-marker.js?v=grounded-marks-1';
 
 function previewEnabled() {
   try {
