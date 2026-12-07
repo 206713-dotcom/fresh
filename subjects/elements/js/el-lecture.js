@@ -17,28 +17,35 @@
   const WPS = 2.5, MIN = 2.2, GAP = 0.6;
   const words = (s) => String(s).trim().split(/\s+/).length;
 
-  function plan(spec) {
-    const scenes = [], chapters = []; let G0 = 0;
+  /* rec: a recording's [start, length] for each beat (0 for a silent one); a recorded beat lasts as long as its sound */
+  function plan(spec, rec) {
+    const scenes = [], chapters = []; let G0 = 0, i = 0;
     spec.chapters.forEach(([title, list], ci) => {
       chapters.push({ title, g0: G0, i: ci });
       list.forEach((sc, si) => {
         const chStart = si === 0 && ci > 0;
-        const B = [], D = [], txt = []; let t = chStart ? 3.1 : 0.4;
+        const B = [], D = [], txt = [], i0 = i; let t = chStart ? 3.1 : 0.4;
         sc.say.forEach((b) => {
-          let s = '', d;
+          let s = '', d; const r = rec && rec[i]; i++;
           if (typeof b === 'number') d = b;
-          else if (Array.isArray(b)) { s = b[0]; d = Math.max(MIN, words(s) / WPS) + GAP + b[1]; }
-          else { s = b; d = Math.max(MIN, words(s) / WPS) + GAP; }
+          else {
+            s = Array.isArray(b) ? b[0] : b;
+            d = Math.max(MIN, r ? r[1] : words(s) / WPS) + GAP + (Array.isArray(b) ? b[1] : 0);
+          }
           B.push(t); D.push(d); txt.push(s); t += d;
         });
         const T = t + 0.6;
-        scenes.push({ sc, B, D, txt, T, g0: G0, ch: ci, chStart, title });
+        scenes.push({ sc, B, D, txt, T, g0: G0, ch: ci, chStart, title, i0 });
         G0 += T;
       });
     });
     return { scenes, chapters, total: G0 };
   }
   LEC.length = (id) => (LEC.all[id] ? LEC.all[id].plan.total : 0);
+  /* every beat's sentence in playing order ('' for a silent beat), and a check on them: a recording made from other
+     sentences (sig differs) is not used. The same code makes the recordings (.elements-narration/). */
+  LEC.beats = (spec) => [].concat(...spec.plan.scenes.map((s) => s.txt));
+  LEC.sig = (beats) => { let h = 0x811c9dc5; const t = beats.join('\n'); for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(16).padStart(8, '0') + '-' + beats.length; };
 
   /* ---------- the board: drawing helpers in a 1600 × 900 space ---------- */
   /* chalk on a black board: blue, gold, cyan and pink stay apart for colour-blind students too (OKLab ΔE ≥ 15 for
@@ -327,11 +334,22 @@
   };
   SND.wake = () => { try { if (SND.pref.fx) audio(); } catch (e) {} };
 
+  /* ---------- recorded narration (made by .elements-narration/, voice as MathQuest 2.0's videos) ----------
+     audio/lec/<id>.json here says where each beat's sentence sits in <id>.mp3, kept in the media repo */
+  LEC.MEDIA = 'https://junyi-chai.github.io/fresh-media/subjects/elements/audio/lec/';
+  const recs = {};
+  LEC.rec = (spec) => {
+    const sig = LEC.sig(LEC.beats(spec));
+    return (recs[spec.id] = recs[spec.id] || fetch(`audio/lec/${spec.id}.json?h=${sig}`).then((r) => (r.ok ? r.json() : null))
+      .then((j) => (j && j.v === 1 && j.sig === sig && Array.isArray(j.b) ? { b: j.b, url: `${LEC.MEDIA}${spec.id}.mp3?h=${sig}` } : null)).catch(() => null)
+      .then((r) => (spec._rec = r)));
+  };
+
   /* ---------- the player ---------- */
   const fmt = (s) => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   LEC.mount = function (host, id, opts = {}) {
     const spec = LEC.all[id]; if (!spec) { host.innerHTML = '<p class="muted">This lecture is not ready yet.</p>'; return null; }
-    const P = spec.plan;
+    let P = spec.plan;
     host.innerHTML = `
       <div class="lx" tabindex="-1">
         <div class="lx-stage"><canvas class="lx-cv" aria-label="Lecture board: ${EL.esc(spec.title)}"></canvas><div class="lx-tex" aria-hidden="true"></div>
@@ -358,11 +376,11 @@
     const ctx = cv.getContext('2d'), g = board(ctx);
     let started = false, G = 0, playing = false, raf = 0, last = 0, wall = 0, scI = -1, texEls = [], spokenBeat = -1, voice = SND.pref.voice !== 'off', rate = SND.pref.rate, asked = new Set(), held = 0, lastLxs = '';
     const synth = window.speechSynthesis;
-    let voiceObj = null;
+    let voiceObj = null, rec = null, au = null, clipEnd = 0, clipOn = false;
     const vsel = $('.lx-vsel'), sndB = $('.lx-snd'), sndP = $('.lx-sndp');
     const fillVoices = () => {
       const vs = SND.voices(), best = vs.find((x) => !SND.bad.has(x.voiceURI));
-      vsel.innerHTML = `<option value="">Best on this device${best ? ' (' + EL.esc(SND.label(best)) + ')' : ''}</option>` + vs.slice(0, 14).map((v) => `<option value="${EL.esc(v.voiceURI)}">${EL.esc(SND.label(v))}</option>`).join('') + '<option value="off">Off (captions only)</option>';
+      vsel.innerHTML = (rec ? '<option value="">Recorded voice</option>' : `<option value="">Best on this device${best ? ' (' + EL.esc(SND.label(best)) + ')' : ''}</option>`) + vs.slice(0, 14).map((v) => `<option value="${EL.esc(v.voiceURI)}">${EL.esc(SND.label(v))}</option>`).join('') + '<option value="off">Off (captions only)</option>';
       vsel.value = SND.pref.voice; if (vsel.value !== SND.pref.voice) vsel.value = '';
     };
     const pickVoice = () => { if (!synth) return; voiceObj = SND.pick(); fillVoices(); };
@@ -397,7 +415,43 @@
         setTimeout(() => { if (!heard && n === sayN && voice && !synth.speaking) failed(v, text, n); }, 3000);
       } catch (e) { speaking = false; }
     }
-    function hush() { sayN++; try { if (synth) synth.cancel(); } catch (e) {} speaking = false; }
+    function hush() { sayN++; try { if (synth) synth.cancel(); } catch (e) {} try { if (au) au.pause(); } catch (e) {} clipOn = false; speaking = false; }
+    /* the recording, when there is one and the student has not picked a device voice: each beat plays its own stretch */
+    const recOn = () => !!(rec && voice && SND.pref.voice === '');
+    function clip(r, off) {
+      if (!r || off >= r[1] - 0.05) return;
+      clipEnd = r[0] + r[1]; clipOn = speaking = true;
+      const go = () => { try { au.currentTime = r[0] + off; } catch (e) {} };
+      au.muted = false; au.playbackRate = rate;
+      if (au.readyState >= 1) go(); else au.addEventListener('loadedmetadata', go, { once: true });
+      try { const pr = au.play(); if (pr && pr.catch) pr.catch((e) => { if (e && e.name === 'NotAllowedError') clipOn = speaking = false; }); } catch (e) { clipOn = speaking = false; }
+    }
+    function speak(k, b, off) {
+      const s = P.scenes[k];
+      if (recOn()) clip(rec.b[s.i0 + b], Math.max(0, off || 0)); else say(s.txt[b]);
+    }
+    /* the recording could not be played (no network): the browser's voice takes over */
+    function recFail() {
+      if (!rec || gone) return; rec = null; clipOn = speaking = false; fillVoices();
+      if (playing) spokenBeat = -1;
+    }
+    /* a recording with other timings: the same spot in the lecture on the new timeline */
+    function useRec(r) {
+      const Q = plan(spec, r.b), k = locate(G), s = P.scenes[k], q = Q.scenes[k], t = G - s.g0;
+      let b = 0; for (let j = 0; j < s.B.length; j++) if (t >= s.B[j]) b = j;
+      const nG = t < s.B[0] ? q.g0 + t : q.g0 + q.B[b] + Math.min(1, (t - s.B[b]) / s.D[b]) * q.D[b];
+      rec = r; P = Q; G = Math.min(P.total, nG);
+      au = new Audio(); au.preload = 'metadata'; au.src = r.url;
+      au.addEventListener('error', recFail);
+      range.max = P.total.toFixed(1);
+      host.querySelectorAll('.lx-ticks i').forEach((x, i) => (x.style.left = ((P.chapters[i].g0 / P.total) * 100).toFixed(2) + '%'));
+      host.querySelectorAll('.lx-chs button').forEach((x, i) => { x.dataset.g = P.chapters[i].g0; x.querySelector('small').textContent = fmt(P.chapters[i].g0); });
+      big.querySelector('span').textContent = `Play · ${Math.round(P.total / 60)} min`;
+      if (!synth) { vsel.disabled = false; voice = SND.pref.voice !== 'off'; muteIcon(); }
+      fillVoices();
+      if (playing) { spokenBeat = -1; hush(); }
+      render();
+    }
 
     function locate(Gt) { let k = P.scenes.findIndex((s) => Gt < s.g0 + s.T); if (k < 0) k = P.scenes.length - 1; return k; }
     let lastG = 0;
@@ -465,11 +519,12 @@
       const k = locate(G), s = P.scenes[k], t = G - s.g0;
       let b = 0; for (let j = 0; j < s.B.length; j++) if (t >= s.B[j]) b = j;
       const beatKey = k * 1000 + b;
-      if (beatKey !== spokenBeat && t >= s.B[b]) { spokenBeat = beatKey; held = 0; say(s.txt[b]); }
+      if (beatKey !== spokenBeat && t >= s.B[b]) { spokenBeat = beatKey; held = 0; speak(k, b, t - s.B[b]); }
+      if (clipOn && (au.ended || au.currentTime >= clipEnd - 0.03)) { au.pause(); clipOn = speaking = false; }
       const end = b + 1 < s.B.length ? s.B[b + 1] : s.T;
       const wouldCross = t + dt * rate >= end - 0.02;
       /* a voice that never starts (blocked, or no voices installed) must not stall the lecture */
-      if (speaking && synth && !synth.speaking && !synth.pending && held > 0.8) speaking = false;
+      if (speaking && !clipOn && synth && !synth.speaking && !synth.pending && held > 0.8) speaking = false;
       if (voice && speaking && wouldCross && held < 9) { held += dt; }
       else {
         /* the end of a scene with a question: stop and ask */
@@ -485,7 +540,9 @@
     const wake = () => { lx.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => { if (playing && sndP.hidden) lx.classList.add('idle'); }, 2600); };
     stage.addEventListener('pointermove', wake); stage.addEventListener('pointerdown', wake); lx.addEventListener('focusin', wake);
     function play() { if (playing) return; if (G >= P.total - 0.1) seek(0); SND.wake(); if (G < 0.5) SND.cue('start'); playing = true; started = true; wake(); opts.onPlay && opts.onPlay(); host.querySelector('.lx').classList.add('playing'); big.hidden = true; askEl.hidden = true; last = performance.now(); spokenBeat = -1; raf = requestAnimationFrame(tick); playB.setAttribute('aria-label', 'Pause');
-      try { const k = locate(G), s = P.scenes[k], t = G - s.g0; let b = 0; for (let j = 0; j < s.B.length; j++) if (t >= s.B[j]) b = j; if (t >= s.B[b] && s.txt[b]) { spokenBeat = k * 1000 + b; held = 0; say(s.txt[b]); } else if (synth && voice) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } } catch (e) {} }
+      try { const k = locate(G), s = P.scenes[k], t = G - s.g0; let b = 0; for (let j = 0; j < s.B.length; j++) if (t >= s.B[j]) b = j; if (t >= s.B[b] && s.txt[b]) { spokenBeat = k * 1000 + b; held = 0; speak(k, b, t - s.B[b]); }
+        else if (recOn()) { au.muted = true; const pr = au.play(); if (pr && pr.then) pr.then(() => { if (!clipOn) au.pause(); au.muted = false; }, () => { au.muted = false; }); }
+        else if (synth && voice) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } } catch (e) {} }
     function pause() { if (playing && opts.onPause) opts.onPause(); playing = false; cancelAnimationFrame(raf); hush(); host.querySelector('.lx').classList.remove('playing'); playB.setAttribute('aria-label', 'Play'); EL.save(); }
     function seek(x) { G = EL.clamp(x, 0, P.total); spokenBeat = -1; held = 0; hush(); askEl.hidden = true; render(); }
     function showAsk(a) {
@@ -507,12 +564,15 @@
     function closeP() { if (!sndP.hidden) { sndP.hidden = true; sndB.setAttribute('aria-expanded', 'false'); } }
     vsel.onchange = () => {
       SND.pref.voice = vsel.value; SND.save(); voice = vsel.value !== 'off'; voiceObj = SND.pick(); muteIcon();
-      if (!voice) hush(); else if (playing) spokenBeat = -1; else say('This is how the lecture will sound.');
+      hush();
+      if (!voice) return; if (playing) { spokenBeat = -1; return; }
+      if (recOn()) { const r = rec.b.find((x) => x), n = ++sayN; clip(r, 0); setTimeout(() => { if (n === sayN && !playing) hush(); }, Math.min(4, r[1]) * 1000 / rate); }
+      else say('This is how the lecture will sound.');
     };
     fxB.onchange = () => { SND.pref.fx = fxB.checked; SND.save(); muteIcon(); if (fxB.checked) SND.cue('chapter'); };
     if (!synth) { vsel.innerHTML = '<option value="off">No voice in this browser: follow the captions</option>'; vsel.disabled = true; voice = false; }
     muteIcon();
-    rateS.onchange = (e) => { rate = parseFloat(e.target.value); SND.pref.rate = rate; SND.save(); spokenBeat = -1; };
+    rateS.onchange = (e) => { rate = parseFloat(e.target.value); SND.pref.rate = rate; SND.save(); if (au) au.playbackRate = rate; if (!clipOn) spokenBeat = -1; };
     host.querySelector('.lx-full').onclick = () => { const el = host.querySelector('.lx'); if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen().catch(() => {}); };
     host.querySelectorAll('.lx-chs button').forEach((b) => (b.onclick = () => { seek(parseFloat(b.dataset.g) + 0.01); play(); }));
     host.querySelector('.lx').addEventListener('keydown', (e) => {
@@ -525,9 +585,11 @@
     const ro = new ResizeObserver(() => render()); ro.observe(stage);
     const startAt = opts.at != null ? opts.at : Math.min(EL.P.w[spec.topic] || 0, P.total - 1);
     seek(startAt > 20 && startAt < P.total - 30 ? startAt : 0);
+    let gone = false;
+    if (spec._rec) useRec(spec._rec); else if (spec._rec === undefined) LEC.rec(spec).then((r) => { if (r && !gone) useRec(r); });
 
     const vis = () => { if (document.hidden && playing) pause(); };
     document.addEventListener('visibilitychange', vis);
-    return { play, pause, seek, destroy() { pause(); ro.disconnect(); document.removeEventListener('visibilitychange', vis); document.removeEventListener('click', closeP); }, get t() { return G; }, total: P.total };
+    return { play, pause, seek, destroy() { gone = true; pause(); if (au) { au.removeAttribute('src'); au.load(); } ro.disconnect(); document.removeEventListener('visibilitychange', vis); document.removeEventListener('click', closeP); }, get t() { return G; }, get total() { return P.total; } };
   };
 })();

@@ -343,12 +343,14 @@
     }
     pane.innerHTML = `<div class="tf-slot" id="tf-w"></div><div class="lec-host" id="lec-host"><p class="loading">Setting up the board…</p></div><p class="lec-note">The narration uses your browser’s own voice. Turn it off with Voice and follow the captions instead. Space pauses; the arrow keys skip five seconds.</p>${after}`;
     const host = $('#lec-host'), note = $('.lec-note', pane), slot = $('#tf-w');
-    const loaded = EL.loadLecture(t.id);
+    /* the recorded narration is looked up first, so a tap on Play can start its sound (phones allow sound only from a tap) */
+    const loaded = EL.loadLecture(t.id).then((s) => (s && EL.lec.rec ? EL.lec.rec(s).then(() => s) : s));
     let tf = null, mounted = false;
     /* the lecture is built once the student has thought first; a click on "Start the lecture" starts it playing */
     const mount = (play) => {
       if (mounted || !host.isConnected) return; mounted = true;
       lecture = EL.lec.mount(host, t.id, { onPlay: () => { EL.act.lecture(true); EL.rev.add(t.id); }, onPause: () => EL.act.lecture(false), onEnd: () => tf && tf.open() });
+      if (lecture && EL.lec.all[t.id]._rec) note.textContent = 'The narration is recorded. Choose another voice, the speed or Off (captions only) under Sound. Space pauses; the arrow keys skip five seconds.';
       if (play) lecture.play();
     };
     const fail = () => { if (host.isConnected) host.innerHTML = '<p class="loading">The lecture could not be loaded. Check your connection and reload the page.</p>'; };
@@ -359,7 +361,8 @@
         host.hidden = note.hidden = true;
         tf = EL.deep.think(slot, t.id, 'w', q, { go: 'Start the lecture', check: 'Check your answer', onGo: () => {
           host.hidden = note.hidden = false;
-          if (EL.lec.all[t.id]) mount(true); else loaded.then(() => mount(false), fail);
+          const s = EL.lec.all[t.id];
+          if (s && s._rec !== undefined) mount(true); else loaded.then(() => mount(false), fail);
         } });
       } else {
         if (q) tf = EL.deep.think(slot, t.id, 'w', q, {});
