@@ -1566,7 +1566,7 @@
           if (window.BizPhotoAnswer) openPhoto();
           else {
             var s = document.createElement('script');
-            s.src = 'site/biz-photo-answer.js?v=biz-1';
+            s.src = 'site/biz-photo-answer.js?v=biz-2';
             s.onload = openPhoto;
             document.head.appendChild(s);
           }

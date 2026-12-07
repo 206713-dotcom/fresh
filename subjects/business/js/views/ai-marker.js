@@ -4157,6 +4157,174 @@
     }
     return tagLocalAiNote(deterministicAutoMark.apply(null, arguments));
   };
+  /* ================================================================ */
+  /* Photo-transcript scan-check — ES5                                */
+  /* ================================================================ */
+
+  var PHOTO_SYSTEM = "You check OCR transcripts of handwritten Business exam answers. Fix only likely OCR misreads - 0/O, 1/l/I confusions, joined or split words, broken symbols. Never change the student's meaning, numbers, facts, spelling or grammar. Real student mistakes stay untouched. Preserve all wording, facts and numbers. When unsure, change nothing. Return only JSON: {\"fixes\":[{\"line\":0,\"from\":\"pro fit\",\"to\":\"profit\"}]}. Use zero-based line numbers. Return {\"fixes\":[]} when nothing is clearly an OCR misread.";
+
+  function numericHint(text) {
+    var s = String(text == null ? "" : text);
+    if (/\d/.test(s)) return true;
+    if (/[+\-]\d/.test(s)) return true;
+    if (/[%£€¥]/.test(s)) return true;
+    if (/\bRM\b/.test(s) || /EUR/.test(s)) return true;
+    if (/\d[.,]\d/.test(s)) return true;
+    if (/\b(marks?|kg|units?|years?|yrs?)\b/.test(s)) return true;
+    return false;
+  }
+
+  function applySafeFixesToLine(originalText, fixes) {
+    var spots = [];
+    for (var f = 0; f < fixes.length; f++) {
+      var fix = fixes[f];
+      var from = String(fix.from);
+      var idx = 0;
+      while (true) {
+        var pos = originalText.indexOf(from, idx);
+        if (pos === -1) break;
+        spots.push({ start: pos, end: pos + from.length, to: fix.to });
+        idx = pos + 1;
+      }
+    }
+    spots.sort(function (a, b) { return a.start - b.start; });
+    var out = "";
+    var lastEnd = 0;
+    for (var s = 0; s < spots.length; s++) {
+      var spot = spots[s];
+      if (spot.start < lastEnd) continue;
+      out += originalText.slice(lastEnd, spot.start);
+      out += spot.to;
+      lastEnd = spot.end;
+    }
+    out += originalText.slice(lastEnd);
+    return out;
+  }
+
+  function photoTranscriptCheck(generate, pages, report) {
+    return new Promise(function (resolve) {
+      if (aiBusy || !aiReady || !generator) {
+        resolve({ lines: pages, fixes: [] });
+        return;
+      }
+      var flat = [];
+      var lineMap = [];
+      for (var p = 0; p < pages.length; p++) {
+        var page = pages[p] || [];
+        for (var l = 0; l < page.length; l++) {
+          var item = page[l] || {};
+          var text = String(item.text == null ? "" : item.text);
+          flat.push({ line: flat.length, text: text });
+          lineMap.push({ p: p, l: l });
+        }
+      }
+      var fragments = [];
+      for (var i = 0; i < flat.length; i++) {
+        var parts = flat[i].text.match(/[\s\S]{1,1100}/g) || [""];
+        for (var k = 0; k < parts.length; k++) {
+          fragments.push({ line: flat[i].line, text: parts[k] });
+        }
+      }
+      var batches = [];
+      var batch = [];
+      var batchLen = 0;
+      for (var f = 0; f < fragments.length; f++) {
+        var frag = fragments[f];
+        if (batch.length > 0 && batchLen + frag.text.length > 1250) {
+          batches.push(batch);
+          batch = [];
+          batchLen = 0;
+        }
+        batch.push(frag);
+        batchLen += frag.text.length;
+      }
+      if (batch.length > 0) batches.push(batch);
+
+      var allFixes = [];
+      var n = batches.length;
+
+      function processBatch(i) {
+        if (i >= n) return Promise.resolve();
+        var b = batches[i];
+        if (typeof report === "function") {
+          report("Local AI is checking the transcript (" + (i + 1) + "/" + n + ")…");
+        }
+        var input = { lines: [] };
+        for (var j = 0; j < b.length; j++) {
+          input.lines.push({ line: b[j].line, text: b[j].text });
+        }
+        var prompt = qwenChatPrompt([
+          { role: "system", content: PHOTO_SYSTEM },
+          { role: "user", content: JSON.stringify(input) }
+        ]);
+        return deadline(generate(prompt, { max_new_tokens: 200 }), 90000, "checking the transcript").then(function (out) {
+          var raw = (out && out[0] && out[0].generated_text) || "";
+          var obj = extractJsonObject(raw);
+          var fixes = obj && obj.fixes ? obj.fixes : [];
+          for (var k = 0; k < fixes.length; k++) {
+            var fx = fixes[k];
+            if (!fx || typeof fx !== "object") continue;
+            var line = fx.line;
+            if (typeof line !== "number" || !flat[line]) continue;
+            var from = fx.from;
+            if (typeof from !== "string" || from.length === 0) continue;
+            if (flat[line].text.indexOf(from) === -1) continue;
+            var to = fx.to;
+            if (typeof to !== "string" || to.length === 0 || to.length > 100) continue;
+            var dup = false;
+            for (var d = 0; d < allFixes.length; d++) {
+              if (allFixes[d].line === line && allFixes[d].from === from && allFixes[d].to === to) { dup = true; break; }
+            }
+            if (dup) continue;
+            var perLine = 0;
+            for (var d = 0; d < allFixes.length; d++) { if (allFixes[d].line === line) perLine++; }
+            if (perLine >= 4) continue;
+            if (allFixes.length >= 12) continue;
+            var kind = (numericHint(from) || numericHint(to)) ? "numeric" : "safe";
+            allFixes.push({ line: line, from: from, to: to, kind: kind });
+          }
+          return processBatch(i + 1);
+        }, function () {
+          return processBatch(i + 1);
+        });
+      }
+
+      processBatch(0).then(function () {
+        var safeByLine = {};
+        for (var a = 0; a < allFixes.length; a++) {
+          var fx = allFixes[a];
+          if (fx.kind !== "safe") continue;
+          var key = fx.line;
+          if (!safeByLine[key]) safeByLine[key] = [];
+          safeByLine[key].push({ from: fx.from, to: fx.to });
+        }
+        var correctedLines = [];
+        for (var p = 0; p < pages.length; p++) {
+          var page = pages[p];
+          var copy = [];
+          for (var l = 0; l < page.length; l++) { copy.push(page[l]); }
+          correctedLines.push(copy);
+        }
+        for (var g in safeByLine) {
+          if (!hasOwn(safeByLine, g)) continue;
+          var idx = Number(g);
+          var map = lineMap[idx];
+          if (!map) continue;
+          var pageCopy = correctedLines[map.p];
+          if (!pageCopy) continue;
+          var item = pageCopy[map.l] || {};
+          var originalText = String(item.text == null ? "" : item.text);
+          var fixed = applySafeFixesToLine(originalText, safeByLine[g]);
+          var newItem = {};
+          for (var key in item) { if (hasOwn(item, key)) newItem[key] = item[key]; }
+          newItem.text = fixed;
+          pageCopy[map.l] = newItem;
+        }
+        resolve({ lines: correctedLines, fixes: allFixes });
+      });
+    });
+  }
+
   EC.ai = {
     /* No-op while busy/loading — a second load or generation cannot be started. */
     /* load({ auto: true }) is a background start that the device check may decline. */
@@ -4172,11 +4340,18 @@
     isLoading: function () { return aiLoading; },
     isBusy: function () { return aiBusy; },
     state: function () { return aiState; },
+    checkPhotoTranscript: function (pages, report) { return photoTranscriptCheck(generator, pages, report); },
     /* Internal hooks for offline verification only; not used by marking. */
     _markerTest: {
       validateMarkResult: validateMarkResult, crossCheckAward: crossCheckAward,
       buildQuestionTopic: buildQuestionTopic, caseCopyProfile: caseCopyProfile,
-      topicHits: topicHits, levelLabelFor: levelLabelFor
+      topicHits: topicHits, levelLabelFor: levelLabelFor,
+      photoTranscriptCheck: photoTranscriptCheck,
+      /* Test-only: set module-level AI state so photoTranscriptCheck can be
+         driven with a stubbed generator without downloading the model. */
+      setPhotoTestState: function (ready, busy, gen) {
+        aiReady = ready; aiBusy = busy; generator = gen;
+      }
     },
     _deviceTest: { decideDevice: decideDevice, classifyDevice: classifyDevice, friendlyLoadError: friendlyLoadError, ggufFetchPart: ggufFetchPart },
     onChange: function (fn) {

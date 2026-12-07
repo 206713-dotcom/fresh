@@ -108,6 +108,5 @@ test('biz-photo-answer.js exposes window.BizPhotoAnswer', (t) => {
   assert.ok(source.includes('window.BizPhotoAnswer'), 'exports BizPhotoAnswer');
   assert.ok(!source.includes('window.EconPhotoAnswer'), 'does not export EconPhotoAnswer');
   assert.ok(!source.includes('window.EconPractice.checkPhotoTranscript'), 'no EconPractice dependency');
-  assert.ok(source.includes('checkPhotoTranscript') === false || source.indexOf('checkPhotoTranscript') === -1,
-    'no checkPhotoTranscript call');
+  assert.ok(source.includes('EC.ai.checkPhotoTranscript'), 'uses EC.ai.checkPhotoTranscript');
 });

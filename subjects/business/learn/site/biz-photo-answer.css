@@ -34,3 +34,34 @@
   background: #151c21;
   margin-bottom: .5rem;
 }
+
+/* Local AI changes list, rendered below the OCR flags. */
+[data-ai-result] {
+  border-top: 1px solid var(--line, currentColor);
+  padding-top: .75rem;
+  margin-top: .75rem;
+}
+.ai-result-title, .ai-numeric-title {
+  font-size: .75rem;
+  font-weight: 700;
+  margin-block: .5rem .25rem;
+}
+[data-ai-safe-list], [data-ai-numeric-list] {
+  margin: 0 0 .5rem 0;
+  padding-inline-start: 1.25rem;
+  list-style: disc;
+}
+[data-ai-safe-list] li, [data-ai-numeric-list] li {
+  margin-block: .2rem;
+  font-size: .85rem;
+}
+[data-ai-undo] {
+  margin-top: .5rem;
+}
+[data-ai-numeric-list] button {
+  font-size: 12px;
+}
+[data-ai-numeric-list] button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
