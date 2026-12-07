@@ -1,0 +1,142 @@
+/* Physics Bites: the simulation kit. Every simulation registers itself with PB.sim(id, def) and is drawn by PB.mountSim(id, el).
+   def = { title, try: 'one line telling the student what to do', build(kit) { ...; return { frame(dt, t) } } }
+   The kit gives a canvas and simple controls. Animation runs only while the simulation is on screen and the tab is visible,
+   and stops when the student leaves the page (PB.mountSim returns a stop function). */
+(function () {
+  const PB = (window.PB = window.PB || {});
+  const defs = (PB.sims = PB.sims || {});
+  PB.sim = (id, def) => { defs[id] = def; };
+
+  /* Colours, one meaning each across every simulation */
+  const C = PB.C = {
+    bg: '#f6f7f9', ink: '#1d1d1f', soft: '#6b7280', line: '#d4d7dd', grid: '#e8eaee',
+    blue: '#2f5bea', orange: '#f08a24', green: '#1a9d55', red: '#e0464b', purple: '#7c4dff', yellow: '#e8b400', teal: '#0d9488'
+  };
+
+  function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+
+  PB.mountSim = function (id, host) {
+    const def = defs[id];
+    if (!def) { host.textContent = 'This simulation is missing.'; return () => {}; }
+    host.innerHTML = '';
+    const box = el('div', 'sim');
+    const stage = el('div', 'sim-stage');
+    const cv = el('canvas');
+    stage.appendChild(cv);
+    const read = el('div', 'sim-read');
+    const ctrls = el('div', 'sim-ctrls');
+    box.append(stage, read, ctrls);
+    host.appendChild(box);
+    const ctx = cv.getContext('2d');
+    let W = 600, H = 340, alive = true, visible = true, raf = 0, last = 0, T = 0, api = null, needDraw = true;
+
+    const kit = {
+      C, ctx,
+      get w() { return W; }, get h() { return H; },
+      /* aspect: height / width of the drawing (default 0.56) */
+      aspect: 0.56,
+      /* Text grows a little on narrow screens so labels stay readable; kit.text applies it */
+      textScale: 1,
+      /* A slider. Returns { get value, set(v) } */
+      slider(label, min, max, step, value, fmt, onInput) {
+        const row = el('label', 'sim-slider');
+        const name = el('span', 'sim-sl-name', label);
+        const out = el('span', 'sim-sl-val');
+        const inp = el('input'); inp.type = 'range'; inp.min = min; inp.max = max; inp.step = step; inp.value = value;
+        const show = () => { out.textContent = fmt ? fmt(+inp.value) : inp.value; };
+        inp.addEventListener('input', () => { show(); needDraw = true; onInput && onInput(+inp.value); });
+        row.append(name, inp, out); ctrls.appendChild(row); show();
+        return { get value() { return +inp.value; }, set(v) { inp.value = v; show(); needDraw = true; } };
+      },
+      /* A choice between a few options, shown as a segmented button. Returns { get value, set(v) } */
+      choice(options, value, onChange) {
+        const row = el('div', 'sim-seg');
+        let cur = value;
+        const btns = options.map(([v, label]) => {
+          const b = el('button', '', label); b.type = 'button';
+          b.addEventListener('click', () => { set(v); onChange && onChange(v); });
+          row.appendChild(b); return [v, b];
+        });
+        function set(v) { cur = v; btns.forEach(([k, b]) => b.classList.toggle('on', k === v)); needDraw = true; }
+        set(value); ctrls.appendChild(row);
+        return { get value() { return cur; }, set };
+      },
+      /* A button. Returns the element (change its textContent if you like) */
+      button(label, onClick, primary) {
+        const b = el('button', 'sim-btn' + (primary ? ' primary' : ''), label); b.type = 'button';
+        b.addEventListener('click', () => { needDraw = true; onClick(); });
+        ctrls.appendChild(b); return b;
+      },
+      /* The line of numbers under the picture. Pass HTML. */
+      readout(html) { if (read.innerHTML !== html) read.innerHTML = html; },
+      /* Ask for one more frame when nothing is animating (after a drag, say) */
+      redraw() { needDraw = true; },
+      /* Pointer on the canvas, in drawing units: fn(type, x, y) with type 'down' | 'move' | 'up' */
+      pointer(fn) {
+        const at = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
+        cv.style.touchAction = 'none';
+        cv.addEventListener('pointerdown', (e) => { cv.setPointerCapture(e.pointerId); fn('down', ...at(e)); needDraw = true; });
+        cv.addEventListener('pointermove', (e) => { fn(e.buttons ? 'move' : 'hover', ...at(e)); needDraw = true; });
+        cv.addEventListener('pointerup', (e) => { fn('up', ...at(e)); needDraw = true; });
+      },
+      /* Drawing helpers */
+      clear(c) { ctx.fillStyle = c || C.bg; ctx.fillRect(0, 0, W, H); },
+      line(x1, y1, x2, y2, c, w) { ctx.strokeStyle = c || C.ink; ctx.lineWidth = w || 2; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); },
+      circle(x, y, r, fill, stroke, w) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = w || 2; ctx.stroke(); } },
+      rect(x, y, w, h, fill, stroke, lw) { if (fill) { ctx.fillStyle = fill; ctx.fillRect(x, y, w, h); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 2; ctx.strokeRect(x, y, w, h); } },
+      text(s, x, y, c, size, align, weight) { ctx.fillStyle = c || C.ink; ctx.font = `${weight || 500} ${(size || 14) * kit.textScale}px system-ui, -apple-system, "Segoe UI", sans-serif`; ctx.textAlign = align || 'left'; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); },
+      /* An arrow from (x1,y1) to (x2,y2); nothing drawn if it is shorter than 2 px */
+      arrow(x1, y1, x2, y2, c, w) {
+        const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy); if (L < 2) return;
+        const hw = Math.min(10, L * 0.4), ux = dx / L, uy = dy / L;
+        kit.line(x1, y1, x2 - ux * hw * 0.6, y2 - uy * hw * 0.6, c, w || 3);
+        ctx.fillStyle = c || C.ink; ctx.beginPath(); ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - ux * hw - uy * hw * 0.55, y2 - uy * hw + ux * hw * 0.55); ctx.lineTo(x2 - ux * hw + uy * hw * 0.55, y2 - uy * hw - ux * hw * 0.55); ctx.closePath(); ctx.fill();
+      },
+      /* A small graph box. pts = [[x, y], ...] in data units; opts = { x0, x1, y0, y1, color, xl, yl } */
+      graph(x, y, w, h, pts, o) {
+        kit.rect(x, y, w, h, '#fff', C.line, 1);
+        const X = (v) => x + (v - o.x0) / (o.x1 - o.x0) * w, Y = (v) => y + h - (v - o.y0) / (o.y1 - o.y0) * h;
+        if (o.y0 < 0 && o.y1 > 0) kit.line(x, Y(0), x + w, Y(0), C.line, 1);
+        ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+        ctx.strokeStyle = o.color || C.blue; ctx.lineWidth = 2.5; ctx.lineJoin = 'round'; ctx.beginPath();
+        pts.forEach(([a, b], i) => (i ? ctx.lineTo(X(a), Y(b)) : ctx.moveTo(X(a), Y(b)))); ctx.stroke(); ctx.restore();
+        if (o.yl) kit.text(o.yl, x + 6, y + 11, C.soft, 12);
+        if (o.xl) kit.text(o.xl, x + w - 6, y + h - 10, C.soft, 12, 'right');
+        return { X, Y };
+      }
+    };
+
+    function size() {
+      const r = stage.getBoundingClientRect();
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = 600; H = Math.round(W * kit.aspect);
+      kit.textScale = r.width > 0 && r.width < 520 ? Math.min(1.35, 470 / r.width) : 1;
+      cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.width * kit.aspect * dpr);
+      cv.style.height = Math.round(r.width * kit.aspect) + 'px';
+      const s = cv.width / W; ctx.setTransform(s, 0, 0, s, 0, 0);
+      needDraw = true;
+    }
+    api = def.build(kit) || {};
+    size();
+    const ro = new ResizeObserver(size); ro.observe(stage);
+    const io = new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) kick(); });
+    io.observe(stage);
+    const vis = () => { if (!document.hidden) kick(); };
+    document.addEventListener('visibilitychange', vis);
+
+    function tick(now) {
+      raf = 0;
+      if (!alive || !visible || document.hidden) return;
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now; T += dt;
+      const moving = api.frame ? api.frame(dt, T) !== false : false; // frame returns false when nothing moves
+      needDraw = false;
+      if (moving || needDraw) raf = requestAnimationFrame(tick); else last = 0;
+    }
+    function kick() { if (!raf && alive) raf = requestAnimationFrame(tick); }
+    // controls ask for a redraw; poll cheaply for that while idle
+    box.addEventListener('input', kick); box.addEventListener('click', kick); box.addEventListener('pointermove', kick); box.addEventListener('pointerdown', kick);
+    kick();
+    return function stop() { alive = false; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener('visibilitychange', vis); };
+  };
+})();
