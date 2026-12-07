@@ -50,26 +50,26 @@
     },
     {
       n: 3, id: 'total-variable-cost', group: 'production', name: 'Total variable cost',
-      expr: 'Total variable cost = variable cost per unit × number of units = $',
-      unit: '$', note: '',
+      expr: 'Total variable cost = variable cost per unit × number of units = £',
+      unit: '£', note: '',
       lhs: 'Total variable cost =', num: '', den: '', tail: '', inline: 'Variable cost per unit × number of units'
     },
     {
       n: 4, id: 'variable-cost-per-unit', group: 'production', name: 'Variable cost per unit',
-      expr: 'Variable cost per unit = total variable cost / number of units = $',
-      unit: '$', note: '',
+      expr: 'Variable cost per unit = total variable cost / number of units = £',
+      unit: '£', note: '',
       lhs: 'Variable cost per unit =', num: 'Total variable cost', den: 'Number of units', tail: '', inline: ''
     },
     {
       n: 5, id: 'total-cost', group: 'production', name: 'Total cost',
-      expr: 'Total cost = total fixed costs + total variable costs = $',
-      unit: '$', note: '',
+      expr: 'Total cost = total fixed costs + total variable costs = £',
+      unit: '£', note: '',
       lhs: 'Total cost =', num: '', den: '', tail: '', inline: 'Total fixed costs + total variable costs'
     },
     {
       n: 6, id: 'average-cost', group: 'production', name: 'Average cost',
-      expr: 'Average cost = total cost / number of units = $',
-      unit: '$', note: '',
+      expr: 'Average cost = total cost / number of units = £',
+      unit: '£', note: '',
       lhs: 'Average cost =', num: 'Total cost', den: 'Number of units', tail: '', inline: ''
     },
     {
@@ -86,26 +86,26 @@
     },
     {
       n: 9, id: 'revenue', group: 'finance', name: 'Revenue',
-      expr: 'Revenue = selling price per unit × number of units sold = $',
-      unit: '$', note: '',
+      expr: 'Revenue = selling price per unit × number of units sold = £',
+      unit: '£', note: '',
       lhs: 'Revenue =', num: '', den: '', tail: '', inline: 'Selling price per unit × number of units sold'
     },
     {
       n: 10, id: 'gross-profit', group: 'finance', name: 'Gross profit',
-      expr: 'Gross profit = revenue − cost of sales = $',
-      unit: '$', note: '',
+      expr: 'Gross profit = revenue − cost of sales = £',
+      unit: '£', note: '',
       lhs: 'Gross profit =', num: '', den: '', tail: '', inline: 'Revenue − cost of sales'
     },
     {
       n: 11, id: 'profit', group: 'finance', name: 'Profit',
-      expr: 'Profit = total revenue − total costs = $',
-      unit: '$', note: 'Equivalently: gross profit − expenses.',
+      expr: 'Profit = total revenue − total costs = £',
+      unit: '£', note: 'Equivalently: gross profit − expenses.',
       lhs: 'Profit =', num: '', den: '', tail: '', inline: 'Total revenue − total costs'
     },
     {
       n: 12, id: 'working-capital', group: 'finance', name: 'Working capital',
-      expr: 'Working capital = current assets − current liabilities = $',
-      unit: '$', note: '',
+      expr: 'Working capital = current assets − current liabilities = £',
+      unit: '£', note: '',
       lhs: 'Working capital =', num: '', den: '', tail: '', inline: 'Current assets − current liabilities'
     },
     {

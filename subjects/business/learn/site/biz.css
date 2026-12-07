@@ -59,6 +59,19 @@
 .kt-pop .kt-tip span { display: block; font: 600 11px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--hue); margin-bottom: 2px; }
 .kt-x { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 17px; line-height: 1; cursor: pointer; color: var(--ink-2); }
 
+/* Midnight: light-surfaced cards keep dark ink so text stays readable on
+   the light surface (Daylight is untouched). */
+html[data-theme="midnight"] .kt { color: #132c27; }
+html[data-theme="midnight"] .ble-worddrop,
+html[data-theme="midnight"] .ble-worddrop h3,
+html[data-theme="midnight"] .ble-worddrop .ble-gap,
+html[data-theme="midnight"] .ble-worddrop .ble-word,
+html[data-theme="midnight"] .ble-worddrop .ble-gaps li strong,
+html[data-theme="midnight"] .ble-worddrop li { color: #132c27; }
+/* Flashcards deck picker: readable in Midnight (theme-scoped). */
+html[data-theme="midnight"] .pr-select { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+html[data-theme="midnight"] .pr-select option { background: var(--card); color: var(--ink); }
+
 /* concept videos */
 .vid { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 16px; margin: 14px 0; border-radius: 16px; color: var(--ink); background: linear-gradient(120deg, #132c27, #1d3b30); border: 0; }
 .vid:hover { transform: translateY(-1px); box-shadow: 0 14px 28px -16px rgba(19, 44, 39, .7); }
