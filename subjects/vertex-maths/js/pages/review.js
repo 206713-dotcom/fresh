@@ -43,7 +43,7 @@ export async function render(view, ctx) {
     h('h1', null, 'Review'),
     h('p', {class: 'lead'}, 'A few minutes here keeps what you have learned. Topics come back just before you would forget them.')));
   const body = h('div', {class: 'review-body'});
-  view.append(head, body, contestRetry());
+  view.append(head, body, contestRetry() || '');
 
   async function resolveMetas(ids) {
     for (const id of ids) if (!metas.has(id)) { const m = topicMeta(id) || await topicInfo(id); if (m) metas.set(id, m); }

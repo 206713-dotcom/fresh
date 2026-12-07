@@ -1,17 +1,15 @@
-// Home: hero with a live chalkboard, today card, level-test summary, continue watching, the "Watch next"
-// video spotlight, units grid (with unit checks) and "How MathQuest works". First visit (no course) shows a
-// friendly course chooser instead.
+// Home, laid out like Elements' home page: a big centred title, the four levels as tiles, the student's day,
+// "How Vertex Maths works", then sections that pair a short text with a picture (the animated board, the problem
+// of the day) and one clear next step at the end. First visit (no level yet) asks for a level instead.
 import {h, icon, ring, plural, fmtDate, fmtDur, uiPrefs, relDay} from '../ui.js';
 import {VERSION} from '../config.js';
-import {COURSES, courseLabel, courseTopics, courseUnit, unitName} from '../catalog.js';
+import {COURSES, COURSE_ORDER, courseTopics} from '../catalog.js';
 import {compileVideo, createStage} from '../video/engine.js';
-import {coursePicker, courseShort} from '../components/course.js';
+import {courseShort} from '../components/course.js';
+import {ART} from '../components/art.js';
 import {nextTopic, unitSummary, dueNow, continueWatching, watchNext, latestReport, reasonText, authoredCourseTopics, checkable} from '../components/progress.js';
-import {toneOf} from '../components/search.js';
-import {loadTopic} from '../topics.js';
 import {href} from '../router.js';
 import {GOAL} from '../store.js';
-import {rich} from '../tex.js';
 // The contest problem bank (and the simulator, which uses it) is big, so it loads after the page shows:
 // the sections that need it fill in their slots then.
 let bankP = null;
@@ -33,35 +31,6 @@ function featured({PROBLEMS, cp}) {
   const d = new Date();
   const day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
   return list[day % list.length];
-}
-
-/** Contest problems: the featured problem, the competitions, IMO prep. */
-function contestSection(s) { return later(b => contestSectionNow(s, b)); }
-function contestSectionNow(s, {PROBLEMS, CONTESTS, cp}) {
-  const p = featured({PROBLEMS, cp});
-  const c = CONTESTS.find(x => x.id === p.contest);
-  const done = PROBLEMS.filter(x => cp.statusOf(x.id)).length;
-  return h('section', {class: 'section', 'aria-labelledby': 'cp-h'},
-    h('div', {class: 'section-head'}, h('h2', {id: 'cp-h'}, 'Contest problems'), h('span', {class: 'muted small tnum'}, `${done} of ${PROBLEMS.length} done`),
-      h('a', {class: 'section-link', href: '#/problems'}, 'All problems', icon('chevron', 16))),
-    h('div', {class: 'home-row home-contests'},
-      h('a', {class: 'card card-pad feat', href: href('problem', {id: p.id})},
-        h('p', {class: 'eyebrow'}, 'Problem of the day · ', p.track || c?.name),
-        h('h3', null, p.title),
-        h('p', {class: 'feat-prompt', html: p.prompt}),
-        h('span', {class: 'btn btn-primary btn-sm'}, icon('medal', 16), 'Try this problem')),
-      h('div', {class: 'card card-pad feat-side'},
-        h('h3', null, 'Pick a competition'),
-        h('ul', {class: 'chip-list'}, CONTESTS.map(x => h('li', null, h('a', {class: 'chip chip-outline', href: href('contest', {id: x.id})}, x.name)))),
-        h('div', {class: 'feat-imo'},
-          h('div', null, h('strong', null, 'IMO prep'), h('p', {class: 'muted small'}, 'Learn to write a proof, then take on official papers.')),
-          h('a', {class: 'btn btn-secondary btn-sm', href: '#/imo'}, icon('pen', 16), 'Open')),
-        h('div', {class: 'feat-imo'},
-          h('div', null, h('strong', null, 'Speed drill'), h('p', {class: 'muted small'}, '60 seconds of squares, powers, primes, remainders and more.')),
-          h('a', {class: 'btn btn-secondary btn-sm', href: '#/drill'}, icon('bolt', 16), 'Play')),
-        h('div', {class: 'feat-imo'},
-          h('div', null, h('strong', null, 'Contest simulator'), h('p', {class: 'muted small'}, 'Timed AMC, UKMT and AIME-style papers, scored with real rules.')),
-          h('a', {class: 'btn btn-secondary btn-sm', href: '#/mock'}, icon('clock', 16), 'Sit a paper')))));
 }
 
 const PEOPLE = Array.from({length: 5}, (_, i) => [Math.round(Math.cos(Math.PI / 2 + 2 * Math.PI * i / 5) * 1000) / 1000, Math.round(Math.sin(Math.PI / 2 + 2 * Math.PI * i / 5) * 1000) / 1000]);
@@ -158,71 +127,95 @@ function heroBoard(ctx) {
   return wrap;
 }
 
-/**
- * Paint a video's poster into `box` (Watch next and Continue watching): a static stage at the end of the
- * first scene, which is what the player shows before Play. The topic module loads in the background; until
- * then (or if it fails) the box keeps its plain chalkboard look. The frame is re-rendered on resize.
- */
-function paintPoster(box, id, ctx) {
-  let stage = null, ro = null, dead = false;
-  ctx.onCleanup(() => { dead = true; ro?.disconnect(); stage?.destroy(); stage = null; });
-  loadTopic(id).then(topic => {
-    if (dead || !ctx.isCurrent() || !topic?.video?.scenes?.length) return;
-    const tl = compileVideo(topic.video, null);
-    const at = Math.max(0, (tl.scenes[0]?.e ?? 0) - 1e-3);
-    stage = createStage(box, topic.video, tl, {reduceMotion: true});
-    stage.render(at);
-    box.classList.add('has-frame');
-    ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => stage?.render(at)) : null;
-    ro?.observe(box);
-  }).catch(() => { /* offline or still being written: the plain poster stays */ });
-}
-
-/** The "Watch next" spotlight card for a watchNext() pick. */
-function spotlight(pick, courseId, ctx) {
-  const meta = pick.meta;
-  const len = meta.video?.dur || meta.video?.est || 0;
-  const chapters = meta.video?.chapters?.length || 0;
-  const unit = courseUnit(courseId, meta);
-  const watch = href('topic', {id: meta.id, tab: 'watch'});
-  const frame = h('span', {class: 'spot-frame'});
-  paintPoster(frame, meta.id, ctx);
-  const why = pick.reason === 'path' && pick.entry ? reasonText(pick.entry) : 'A topic at your level you have not watched yet.';
-  return h('section', {class: 'section', 'aria-labelledby': 'wn-h'},
-    h('div', {class: 'section-head'}, h('h2', {id: 'wn-h'}, 'Watch next'),
-      h('span', {class: 'muted small'}, pick.reason === 'path' ? 'The next video on your study path' : 'Something new to watch')),
-    h('article', {class: `card spot tone-${toneOf(unit)}`, dataset: {topic: meta.id}},
-      h('a', {class: 'spot-poster', href: watch, tabindex: '-1', 'aria-hidden': 'true'},
-        frame,
-        h('span', {class: 'spot-play'}, icon('play', 26)),
-        len ? h('span', {class: 'spot-len tnum'}, fmtDur(len)) : null),
-      h('div', {class: 'spot-body'},
-        h('p', {class: 'spot-unit'}, h('span', {class: 'swatch', 'aria-hidden': 'true'}), unitName(courseId, unit)),
-        h('h3', {class: 'spot-title'}, h('a', {href: watch}, meta.title)),
-        meta.summary ? h('p', {class: 'spot-sum', html: rich(meta.summary)}) : null,
-        h('ul', {class: 'spot-facts'},
-          h('li', null, icon('film', 16), len ? h('span', {class: 'tnum'}, `${fmtDur(len)} video`) : 'Video'),
-          chapters ? h('li', null, icon('list', 16), plural(chapters, 'chapter')) : null,
-          h('li', null, icon('route', 16), why)),
-        h('div', {class: 'btn-row'},
-          h('a', {class: 'btn btn-primary', href: watch, 'data-action': 'play-spotlight', 'aria-label': `Play the video: ${meta.title}`}, icon('play', 18), h('span', null, 'Play')),
-          h('a', {class: 'btn btn-ghost', href: href('topic', {id: meta.id, tab: 'learn'})}, icon('book', 18), 'Read the notes')))));
-}
+/* behind the home title: a complete graph on seven points, and squares wrapped in a Fibonacci spiral (faint, still) */
+const K7 = (() => {
+  const pts = Array.from({length: 7}, (_, i) => [130 + 110 * Math.cos(-Math.PI / 2 + 2 * Math.PI * i / 7), 160 + 110 * Math.sin(-Math.PI / 2 + 2 * Math.PI * i / 7)].map(v => Math.round(v * 10) / 10));
+  let d = '';
+  for (let i = 0; i < 7; i++) for (let j = i + 1; j < 7; j++) d += `M${pts[i]}L${pts[j]}`;
+  return `<circle cx="130" cy="160" r="110"/><path d="${d}"/>${pts.map(p => `<circle class="d" cx="${p[0]}" cy="${p[1]}" r="3.2"/>`).join('')}`;
+})();
+const FIB = '<path d="M760 70h220v220H760zM980 70h136v136H980zM1032 206h84v84h-84zM980 238h52v52h-52zM980 206h32v32h-32z"/><path class="a" d="M760 290A220 220 0 0 1 980 70A136 136 0 0 1 1116 206A84 84 0 0 1 1032 290A52 52 0 0 1 980 238A32 32 0 0 1 1012 206"/>';
+const heroArt = () => h('div', {class: 'hm-art', 'aria-hidden': 'true', html: `<svg viewBox="0 0 1200 330" preserveAspectRatio="xMidYMid slice">${K7}${FIB}</svg>`});
 
 const STEPS = [
-  {icon: 'film', title: 'Watch', text: 'A narrated animated video writes each idea and contest problem out step by step, with captions.'},
-  {icon: 'book', title: 'Learn', text: 'Key facts, worked examples that explain every step, and the traps contests set.'},
-  {icon: 'target', title: 'Practise', text: 'Type your answers — integers, fractions, expressions — and get real feedback, then review before you forget.'},
-  {icon: 'medal', title: 'Compete', text: 'Take on contest problems in the style of AMC, UKMT, AIME and the IMO, with hints and full solutions.'}
+  ['Watch', 'A narrated video writes each idea and contest problem out step by step, with captions.'],
+  ['Learn', 'Key facts, worked examples that explain every step, and the traps contests set.'],
+  ['Practise', 'Type your answers, from integers to expressions, and get real feedback. Reviews come back before you forget.'],
+  ['Compete', 'Contest problems in the style of AMC, UKMT, AIME and the IMO, with hints and full solutions.']
 ];
-
 function howItWorks() {
-  return h('section', {class: 'section', 'aria-labelledby': 'how-h'},
-    h('div', {class: 'section-head'}, h('h2', {id: 'how-h'}, 'How Vertex Maths works')),
-    h('ol', {class: 'how'}, STEPS.map((s, i) => h('li', {class: 'how-step'},
-      h('span', {class: 'how-icon'}, icon(s.icon, 22)),
-      h('span', {class: 'how-num', 'aria-hidden': 'true'}, String(i + 1)),
-      h('h3', null, s.title), h('p', null, s.text)))));
+  return h('section', {class: 'hm-how', 'aria-labelledby': 'how-h'},
+    h('h2', {class: 'ax-h2 ax-c', id: 'how-h'}, 'How Vertex Maths works.'),
+    h('ol', {class: 'flow'}, STEPS.map(([t, x]) => h('li', null, h('b', null, t), h('span', null, x)))));
+}
+
+/** The four levels, as tiles: the student's own first. A tile opens its topics, choosing that level. */
+function levelTiles(s, store, go) {
+  const order = s.courseId ? [s.courseId, ...COURSE_ORDER.filter(id => id !== s.courseId)] : COURSE_ORDER;
+  return h('div', {class: 'lv-tiles'}, order.map(id => {
+    const c = COURSES[id], list = courseTopics(id);
+    const mastered = list.filter(t => s.topics?.[t.id]?.mastered).length;
+    const mine = id === s.courseId;
+    const next = mine ? nextTopic(s, id) : null;
+    const open = () => { if (!mine) store.setCourse(id); go('#/topics'); };
+    return h('button', {type: 'button', class: `lv${mine ? ' is-mine' : ''}`, dataset: {course: id}, on: {click: open}},
+      h('span', {class: 'lv-art', html: ART[id] || ''}),
+      h('span', {class: 'lv-k'}, c.tier),
+      h('span', {class: 'lv-t'}, c.label),
+      h('span', {class: 'lv-u'}, `${list.length} topics${mastered ? ` · ${mastered} mastered` : ''}`),
+      h('span', {class: 'lv-bar', 'aria-hidden': 'true'}, h('i', {style: `width:${list.length ? (mastered / list.length * 100).toFixed(1) : 0}%`})),
+      h('span', {class: 'lv-go'}, mine ? (next ? `Continue with ${next.meta?.title ?? 'your next topic'}` : 'Open your topics') : 'Choose this level', icon('chevron', 15)));
+  }));
+}
+
+/** "Videos that write every step": the animated board, with Continue watching and Watch next beside it. */
+function videoSplit(s, ctx) {
+  const links = [];
+  const cw = s.courseId ? continueWatching(s, uiPrefs.get('lastVideo')) : null;
+  if (cw) {
+    const total = cw.meta?.video?.dur || cw.meta?.video?.est || 0;
+    links.push(h('li', null, h('a', {href: href('topic', {id: cw.id, tab: 'watch'})},
+      h('span', {class: 'll-t'}, cw.meta?.title ?? cw.id, ' ', icon('chevron', 15)),
+      h('span', {class: 'll-k'}, `Continue watching · from ${fmtDur(cw.t)}${total ? ` of ${fmtDur(total)}` : ''}`))));
+  }
+  const wn = s.courseId ? watchNext(s, s.courseId, {exclude: cw?.id ?? null}) : null;
+  if (wn) {
+    const len = wn.meta.video?.dur || wn.meta.video?.est || 0;
+    links.push(h('li', null, h('a', {href: href('topic', {id: wn.meta.id, tab: 'watch'})},
+      h('span', {class: 'll-t'}, wn.meta.title, ' ', icon('chevron', 15)),
+      h('span', {class: 'll-k'}, `Watch next${len ? ` · ${fmtDur(len)}` : ''}`))));
+  }
+  links.push(h('li', null, h('a', {href: '#/topics'}, h('span', {class: 'll-t'}, 'Every topic ', icon('chevron', 15)), h('span', {class: 'll-k'}, 'Number theory, algebra, counting, geometry'))));
+  return h('section', {class: 'ax-sec', 'aria-labelledby': 'vid-h'},
+    h('div', {class: 'ax-split'},
+      h('div', {class: 'ax-copy'},
+        h('h2', {class: 'ax-h2', id: 'vid-h'}, 'Videos that', h('br'), 'write every step.'),
+        h('p', {class: 'ax-p'}, 'Each idea is drawn and written out as it is explained, then the video stops so you can try the next step first.'),
+        h('ul', {class: 'lect-links'}, links)),
+      heroBoard(ctx)));
+}
+
+/** Contest problems: the problem of the day on a light card, with the competitions beside it. */
+function contestSection(s) { return later(b => contestSectionNow(s, b)); }
+function contestSectionNow(s, {PROBLEMS, CONTESTS, cp}) {
+  const p = featured({PROBLEMS, cp});
+  const c = CONTESTS.find(x => x.id === p.contest);
+  const done = PROBLEMS.filter(x => cp.statusOf(x.id)).length;
+  return h('section', {class: 'ax-sec', 'aria-labelledby': 'cp-h'},
+    h('div', {class: 'ax-split is-flip'},
+      h('div', {class: 'ax-copy'},
+        h('h2', {class: 'ax-h2', id: 'cp-h'}, 'Contest problems,', h('br'), 'with hints.'),
+        h('p', {class: 'ax-p'}, `${Math.floor(PROBLEMS.length / 10) * 10}+ original problems in the style of real papers, each with hints and a full solution. You have done ${done}.`),
+        h('ul', {class: 'chip-list ax-chips'}, CONTESTS.map(x => h('li', null, h('a', {class: 'fchip', href: href('contest', {id: x.id})}, x.name)))),
+        h('ul', {class: 'lect-links'},
+          h('li', null, h('a', {href: '#/problems'}, h('span', {class: 'll-t'}, 'All problems ', icon('chevron', 15)), h('span', {class: 'll-k'}, `${done} of ${PROBLEMS.length} done`))),
+          h('li', null, h('a', {href: '#/mock'}, h('span', {class: 'll-t'}, 'Contest simulator ', icon('chevron', 15)), h('span', {class: 'll-k'}, 'Timed papers, scored with the real rules'))),
+          h('li', null, h('a', {href: '#/imo'}, h('span', {class: 'll-t'}, 'IMO prep ', icon('chevron', 15)), h('span', {class: 'll-k'}, 'Learn to write a proof'))))),
+      h('a', {class: 'demo-card feat', href: href('problem', {id: p.id})},
+        h('p', {class: 'demo-k'}, 'Problem of the day · ', p.track || c?.name),
+        h('h3', {class: 'demo-t'}, p.title),
+        h('p', {class: 'feat-prompt demo-q', html: p.prompt}),
+        h('span', {class: 'btn btn-primary'}, 'Try this problem'))));
 }
 
 export async function render(view, ctx) {
@@ -230,123 +223,116 @@ export async function render(view, ctx) {
   const s = store.get();
   ctx.setTitle('Home');
   const course = COURSES[s.courseId];
-
-  // ---- hero
   const rep = course ? latestReport(s, s.courseId) : null;
   const next = course ? nextTopic(s, s.courseId) : null;
-  const ctas = h('div', {class: 'hero-ctas'});
-  if (course) {
-    if (!rep) ctas.append(h('a', {class: 'btn btn-primary btn-lg', href: '#/test'}, icon('target', 20), 'Find your level'));
-    else if (next) ctas.append(h('a', {class: 'btn btn-primary btn-lg', href: href('topic', {id: next.id})}, icon('play', 20), h('span', null, 'Continue: ', h('span', {class: 'cta-topic'}, next.meta?.title ?? next.id))));
-    else ctas.append(h('a', {class: 'btn btn-primary btn-lg', href: '#/path'}, icon('route', 20), 'See my path'));
-    ctas.append(h('a', {class: 'btn btn-secondary btn-lg', href: '#/topics'}, icon('book', 20), 'Browse topics'));
-  }
-  const hero = h('section', {class: 'hero', 'aria-labelledby': 'hero-h'},
-    h('div', {class: 'hero-copy'},
-      h('p', {class: 'eyebrow'}, course ? h('button', {type: 'button', class: 'eyebrow-btn', on: {click: () => ctx.openCourse()}}, courseLabel(course), icon('chevron-down', 14)) : 'Competition maths · AMC, UKMT, AIME, olympiads'),
-      h('h1', {id: 'hero-h'}, 'Think like a ', h('span', {class: 'hero-accent'}, 'problem solver.')),
-      h('p', {class: 'hero-lead'}, 'Train for AMC, UKMT, AIME, Kangaroo and the olympiads. Narrated videos write every step out, practice checks the answers you type, contest problems come with hints and worked solutions, and an adaptive level test shows you where to start.'),
-      course ? ctas : null),
-    heroBoard(ctx));
-  view.append(hero);
-  const news = whatsNew();
-  if (news) view.append(news);
 
+  // ---- the title, then the student's day, then the four levels
+  const hero = h('section', {class: 'hm', 'aria-labelledby': 'hero-h'}, heroArt(),
+    h('div', {class: 'hm-in'},
+      h('h1', {class: 'ax-word', id: 'hero-h'}, 'Vertex Maths'),
+      h('p', {class: 'ax-tag'}, 'Think like a problem solver.'),
+      h('p', {class: 'hm-sub'}, 'Train for AMC, UKMT, AIME, Kangaroo and the olympiads. Narrated videos, practice that checks what you type, contest problems with hints, and a level test that shows you where to start.')));
+  const inner = hero.lastChild;
   if (!course) {
-    view.append(h('section', {class: 'card card-pad onboard', 'aria-labelledby': 'choose-h'},
-      h('div', {class: 'onboard-head'},
-        h('span', {class: 'onboard-icon'}, icon('sparkles', 24)),
-        h('div', null, h('h2', {id: 'choose-h'}, 'Choose your level to get started'), h('p', {class: 'muted'}, 'It picks your topics, your level test and your toolkit. You can change it any time.'))),
-      coursePicker({onPick: id => store.setCourse(id)})));
-    view.append(contestSection(s));
-    view.append(howItWorks());
-    return;
+    inner.append(h('div', {class: 'choose'},
+      h('p', {class: 'choose-t'}, 'Start by choosing your level.'),
+      h('p', {class: 'choose-s'}, 'Junior, Intermediate, Senior or Olympiad. It picks your topics, level test and toolkit, and you can change it any time.'),
+      h('button', {type: 'button', class: 'btn btn-primary', on: {click: () => ctx.openCourse()}}, 'Choose my level')));
+  } else {
+    const ctas = h('div', {class: 'quick'});
+    if (!rep) ctas.append(h('a', {class: 'btn btn-primary', href: '#/test'}, 'Find your level'));
+    else if (next) ctas.append(h('a', {class: 'btn btn-primary', href: href('topic', {id: next.id})}, 'Continue: ', next.meta?.title ?? next.id));
+    else ctas.append(h('a', {class: 'btn btn-primary', href: '#/path'}, 'See my path'));
+    ctas.append(h('a', {class: 'btn btn-secondary', href: '#/topics'}, 'Browse topics'), h('a', {class: 'btn btn-secondary', href: '#/problems'}, 'Contest problems'));
+    inner.append(ctas);
+  }
+  inner.append(levelTiles(s, store, ctx.go));
+  view.append(hero);
+
+  const news = whatsNew();
+  if (news) view.append(h('div', {class: 'hm-band'}, news));
+
+  if (course) {
+    // ---- today: goal, streak, reviews, the next step and the level test, as one row of tiles
+    const st = store.streak();
+    const due = dueNow(s);
+    const dueN = due.topics.length + due.mistakes.length;
+    const goalPct = Math.min(1, st.todayXp / GOAL);
+    const today = h('section', {class: 'card card-pad today', 'aria-labelledby': 'today-h'},
+      h('div', {class: 'card-head'}, h('h2', {id: 'today-h'}, 'Today'), h('span', {class: 'muted small'}, new Date().toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long'}))),
+      h('div', {class: 'today-grid'},
+        h('div', {class: 'today-stat'},
+          ring(goalPct, {size: 52, stroke: 6, label: `Daily goal: ${st.todayXp} of ${GOAL} XP`, text: goalPct >= 1 ? '✓' : `${Math.round(goalPct * 100)}%`, tone: goalPct >= 1 ? 'ring-good' : ''}),
+          h('div', null, h('strong', {class: 'tnum'}, goalPct >= 1 ? `${st.todayXp} XP` : `${st.todayXp} / ${GOAL} XP`), h('span', {class: 'muted small'}, goalPct >= 1 ? 'Goal met' : 'Daily goal'))),
+        h('div', {class: 'today-stat'},
+          h('span', {class: `flame${st.days ? ' is-lit' : ''}`}, icon('flame', 26)),
+          h('div', null, h('strong', {class: 'tnum'}, plural(st.days, 'day')), h('span', {class: 'muted small'}, st.days && !st.today ? 'Keep it going' : 'Streak'))),
+        h('a', {class: 'today-stat today-link', href: '#/review'},
+          h('span', {class: `due-dot${dueN ? ' is-due' : ''}`}, icon('refresh', 22)),
+          h('div', null, h('strong', {class: 'tnum'}, `${dueN} due`), h('span', {class: 'muted small'}, dueN ? 'Review now' : 'Reviews')))),
+      next ? h('a', {class: 'today-next', href: href('topic', {id: next.id})},
+        h('span', {class: 'today-next-label'}, 'Next step'),
+        h('span', {class: 'today-next-title'}, next.meta?.title ?? next.id),
+        h('span', {class: 'today-next-reason muted small'}, reasonText(next)),
+        icon('arrow', 18)) : h('a', {class: 'today-next', href: '#/topics'},
+        h('span', {class: 'today-next-label'}, 'Next step'),
+        h('span', {class: 'today-next-title'}, authoredCourseTopics(s.courseId).length ? 'Pick a topic to start' : 'Browse your topics'),
+        h('span', {class: 'today-next-reason muted small'}, 'New topics are being added all the time.'), icon('arrow', 18)));
+    const testCard = rep
+      ? h('section', {class: 'card card-pad testcard', 'aria-labelledby': 'tc-h'},
+        h('div', {class: 'card-head'}, h('h2', {id: 'tc-h'}, 'Your level'), h('span', {class: 'muted small'}, `Tested ${relDay(rep.at)}`)),
+        h('div', {class: 'tc-grade'}, h('span', {class: 'tc-big'}, rep.grade?.best?.startsWith('Working') ? '—' : rep.grade?.best),
+          h('div', null, h('strong', null, rep.grade?.best?.startsWith('Working') ? rep.grade.best : `About ${rep.grade?.best} standard`),
+            h('span', {class: 'muted small'}, rep.grade?.low === rep.grade?.high ? 'A rough estimate' : `Likely between ${rep.grade?.low} and ${rep.grade?.high} · rough estimate`))),
+        h('div', {class: 'btn-row'}, h('a', {class: 'btn btn-secondary btn-sm', href: '#/test/result/0'}, 'See results'), h('a', {class: 'btn btn-ghost btn-sm', href: '#/test'}, icon('refresh', 16), 'Retake')))
+      : h('section', {class: 'card card-pad testcard is-invite', 'aria-labelledby': 'tc-h'},
+        h('h2', {id: 'tc-h'}, 'Find your level'),
+        h('p', {class: 'muted'}, 'A 15–20 minute adaptive test. It recommends a level, estimates your award band and builds your study path.'),
+        h('a', {class: 'btn btn-primary', href: '#/test'}, 'Start the level test'));
+    const band = h('section', {class: 'hm-band', 'aria-label': 'Your day'},
+      h('div', {class: 'home-row'}, today, testCard),
+      later(b => b.dailyCard(ctx)));
+    const ck = startChecklist(s);
+    if (ck) band.append(ck);
+    view.append(band);
   }
 
-  // ---- today + level test
-  const st = store.streak();
-  const due = dueNow(s);
-  const dueN = due.topics.length + due.mistakes.length;
-  const goalPct = Math.min(1, st.todayXp / GOAL);
-  const today = h('section', {class: 'card card-pad today', 'aria-labelledby': 'today-h'},
-    h('div', {class: 'card-head'}, h('h2', {id: 'today-h'}, 'Today'), h('span', {class: 'muted small'}, new Date().toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long'}))),
-    h('div', {class: 'today-grid'},
-      h('div', {class: 'today-stat'},
-        ring(goalPct, {size: 52, stroke: 6, label: `Daily goal: ${st.todayXp} of ${GOAL} XP`, text: goalPct >= 1 ? '✓' : `${Math.round(goalPct * 100)}%`, tone: goalPct >= 1 ? 'ring-good' : ''}),
-        h('div', null, h('strong', {class: 'tnum'}, goalPct >= 1 ? `${st.todayXp} XP` : `${st.todayXp} / ${GOAL} XP`), h('span', {class: 'muted small'}, goalPct >= 1 ? 'Goal met' : 'Daily goal'))),
-      h('div', {class: 'today-stat'},
-        h('span', {class: `flame${st.days ? ' is-lit' : ''}`}, icon('flame', 26)),
-        h('div', null, h('strong', {class: 'tnum'}, plural(st.days, 'day')), h('span', {class: 'muted small'}, st.days && !st.today ? 'Keep it going' : 'Streak'))),
-      h('a', {class: 'today-stat today-link', href: '#/review'},
-        h('span', {class: `due-dot${dueN ? ' is-due' : ''}`}, icon('refresh', 22)),
-        h('div', null, h('strong', {class: 'tnum'}, `${dueN} due`), h('span', {class: 'muted small'}, dueN ? 'Review now' : 'Reviews')))),
-    next ? h('a', {class: 'today-next', href: href('topic', {id: next.id})},
-      h('span', {class: 'today-next-label'}, 'Next step'),
-      h('span', {class: 'today-next-title'}, next.meta?.title ?? next.id),
-      h('span', {class: 'today-next-reason muted small'}, reasonText(next)),
-      icon('arrow', 18)) : h('a', {class: 'today-next', href: '#/topics'},
-      h('span', {class: 'today-next-label'}, 'Next step'),
-      h('span', {class: 'today-next-title'}, authoredCourseTopics(s.courseId).length ? 'Pick a topic to start' : 'Browse your topics'),
-      h('span', {class: 'today-next-reason muted small'}, 'New topics are being added all the time.'), icon('arrow', 18)));
+  view.append(howItWorks());
+  view.append(videoSplit(s, ctx));
 
-  const testCard = rep
-    ? h('section', {class: 'card card-pad testcard', 'aria-labelledby': 'tc-h'},
-      h('div', {class: 'card-head'}, h('h2', {id: 'tc-h'}, 'Your level'), h('span', {class: 'muted small'}, `Tested ${relDay(rep.at)}`)),
-      h('div', {class: 'tc-grade'}, h('span', {class: 'tc-big'}, rep.grade?.best?.startsWith('Working') ? '—' : rep.grade?.best),
-        h('div', null, h('strong', null, rep.grade?.best?.startsWith('Working') ? rep.grade.best : `About ${rep.grade?.best} standard`),
-          h('span', {class: 'muted small'}, rep.grade?.low === rep.grade?.high ? 'A rough estimate' : `Likely between ${rep.grade?.low} and ${rep.grade?.high} · rough estimate`))),
-      h('div', {class: 'btn-row'}, h('a', {class: 'btn btn-secondary btn-sm', href: '#/test/result/0'}, 'See results'), h('a', {class: 'btn btn-ghost btn-sm', href: '#/test'}, icon('refresh', 16), 'Retake')))
-    : h('section', {class: 'card card-pad testcard is-invite', 'aria-labelledby': 'tc-h'},
-      h('span', {class: 'tc-icon'}, icon('target', 26)),
-      h('h2', {id: 'tc-h'}, 'Find your level'),
-      h('p', {class: 'muted'}, 'A 15–20 minute adaptive test. It recommends a level, estimates your award band and builds your study path.'),
-      h('a', {class: 'btn btn-primary', href: '#/test'}, 'Start the level test', icon('arrow', 18)));
-  view.append(h('div', {class: 'home-row'}, today, testCard));
-  view.append(later(b => b.dailyCard(ctx)));
-  const ck = startChecklist(s);
-  if (ck) view.append(ck);
-
-  // ---- continue watching: the store's video.at picks the latest; the old per-viewer 'lastVideo' hint
-  // (written by earlier versions) only matters for progress saved before video.at existed
-  const cw = continueWatching(s, uiPrefs.get('lastVideo'));
-  if (cw) {
-    const total = cw.meta?.video?.dur || cw.meta?.video?.est || 0;
-    const cwFrame = h('span', {class: 'cw-frame'});
-    paintPoster(cwFrame, cw.id, ctx);
-    view.append(h('section', {class: 'section', 'aria-labelledby': 'cw-h'},
-      h('div', {class: 'section-head'}, h('h2', {id: 'cw-h'}, 'Continue watching')),
-      h('a', {class: 'card cw', href: href('topic', {id: cw.id, tab: 'watch'})},
-        h('span', {class: 'cw-poster', 'aria-hidden': 'true'}, cwFrame, h('span', {class: 'cw-play'}, icon('play', 22))),
-        h('span', {class: 'cw-body'},
-          h('strong', null, cw.meta?.title ?? cw.id),
-          h('span', {class: 'muted small'}, `Resume from ${fmtDur(cw.t)}${total ? ` of ${fmtDur(total)}` : ''}`),
-          h('span', {class: 'meter meter-sm', 'aria-hidden': 'true'}, h('span', {class: 'meter-fill', style: `width:${Math.round((total ? cw.t / total : cw.pct) * 100)}%`}))))));
+  if (course) {
+    // ---- the units of this level, each with its mastery
+    const units = unitSummary(s, s.courseId);
+    const total = courseTopics(s.courseId).length;
+    view.append(h('section', {class: 'ax-sec hm-units', 'aria-labelledby': 'units-h'},
+      h('div', {class: 'ax-head'}, h('h2', {class: 'ax-h2', id: 'units-h'}, 'Your units.'),
+        h('p', {class: 'ax-p'}, `${courseShort(s.courseId)} · ${plural(total, 'topic')}. `, h('a', {href: '#/topics'}, 'All topics ', icon('chevron', 15)))),
+      h('ul', {class: 'units'}, units.map(u => h('li', null,
+        h('div', {class: `unit-card tone-${u.tone}`},
+          h('span', {class: 'unit-band', 'aria-hidden': 'true'}),
+          h('span', {class: 'unit-main'},
+            h('a', {class: 'unit-link', href: href('topics', {unit: u.unit})}, h('strong', {class: 'unit-name'}, u.name)),
+            h('span', {class: 'muted small'}, plural(u.topics.length, 'topic'), u.authored < u.topics.length ? ` · ${u.authored} ready` : ''),
+            u.topics.some(checkable) ? h('a', {class: 'unit-check', href: href('unit-check', {unit: u.unit}), 'aria-label': `Check this unit: ${u.name}`}, icon('clipboard', 14), h('span', null, 'Check this unit')) : null),
+          h('span', {class: 'unit-side'},
+            ring(u.avg, {size: 44, stroke: 5, label: `${u.name}: ${Math.round(u.avg * 100)}% average mastery`, tone: 'ring-tone', text: `${Math.round(u.avg * 100)}%`}),
+            h('span', {class: 'unit-mastered small muted tnum', title: 'Topics mastered'}, `${u.mastered}/${u.topics.length} ★`))))))));
   }
-
-  // ---- video spotlight: the best next video (next on the path, else something unwatched)
-  const wn = watchNext(s, s.courseId, {exclude: cw?.id ?? null});
-  if (wn) view.append(spotlight(wn, s.courseId, ctx));
-
-  // ---- units
-  const units = unitSummary(s, s.courseId);
-  const total = courseTopics(s.courseId).length;
-  view.append(h('section', {class: 'section', 'aria-labelledby': 'units-h'},
-    h('div', {class: 'section-head'}, h('h2', {id: 'units-h'}, 'Your units'), h('span', {class: 'muted small'}, `${courseShort(s.courseId)} · ${plural(total, 'topic')}`),
-      h('a', {class: 'section-link', href: '#/topics'}, 'All topics', icon('chevron', 16))),
-    h('ul', {class: 'units'}, units.map(u => h('li', null,
-      h('div', {class: `unit-card tone-${u.tone}`},
-        h('span', {class: 'unit-band', 'aria-hidden': 'true'}),
-        h('span', {class: 'unit-main'},
-          h('a', {class: 'unit-link', href: href('topics', {unit: u.unit})}, h('strong', {class: 'unit-name'}, u.name)),
-          h('span', {class: 'muted small'}, plural(u.topics.length, 'topic'), u.authored < u.topics.length ? ` · ${u.authored} ready` : ''),
-          u.topics.some(checkable) ? h('a', {class: 'unit-check', href: href('unit-check', {unit: u.unit}), 'aria-label': `Check this unit: ${u.name}`}, icon('clipboard', 14), h('span', null, 'Check this unit')) : null),
-        h('span', {class: 'unit-side'},
-          ring(u.avg, {size: 44, stroke: 5, label: `${u.name}: ${Math.round(u.avg * 100)}% average mastery`, tone: 'ring-tone', text: `${Math.round(u.avg * 100)}%`}),
-          h('span', {class: 'unit-mastered small muted tnum', title: 'Topics mastered'}, `${u.mastered}/${u.topics.length} ★`))))))));
 
   view.append(contestSection(s));
-  view.append(howItWorks());
-  if (rep) view.append(h('p', {class: 'muted small home-foot'}, `Last level test: ${fmtDate(rep.at)} · ${plural(rep.n, 'question')}.`));
+
+  // ---- the end: one clear next step
+  view.append(h('section', {class: 'ax-end'},
+    h('h2', {class: 'ax-h2 ax-c'}, next ? 'Pick up where you left off.' : course ? 'Find your level.' : 'Start with a level.'),
+    h('div', {class: 'ax-cta'},
+      next ? h('a', {class: 'btn btn-primary btn-lg', href: href('topic', {id: next.id})}, next.meta?.title ?? 'Next topic')
+        : course ? h('a', {class: 'btn btn-primary btn-lg', href: '#/test'}, 'Start the level test')
+          : h('button', {type: 'button', class: 'btn btn-primary btn-lg', on: {click: () => ctx.openCourse()}}, 'Choose my level'),
+      h('a', {class: 'ax-link', href: '#/drill'}, 'Speed drill ', icon('chevron', 15)),
+      h('a', {class: 'ax-link', href: '#/lab'}, 'Maths Lab ', icon('chevron', 15)),
+      h('a', {class: 'ax-link', href: '#/competitions'}, 'Competitions ', icon('chevron', 15))),
+    rep ? h('p', {class: 'ax-local'}, `Last level test: ${fmtDate(rep.at)} · ${plural(rep.n, 'question')}.`) : null,
+    h('p', {class: 'ax-local'}, 'No account and no sign-in. Your progress stays in this browser.')));
 }
 
 

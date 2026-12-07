@@ -20,29 +20,25 @@ const $ = id => document.getElementById(id);
 
 // ------------------------------------------------------------------------------------------ theme & motion
 
-const darkMq = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : null;
-const THEMES = ['system', 'light', 'dark'];
-const THEME_ICON = {system: 'monitor', light: 'sun', dark: 'moon'};
-const THEME_NAME = {system: 'System', light: 'Light', dark: 'Dark'};
-
+// Like Elements: black unless the student chooses the white screen (the sun / moon button in the bar). The page head
+// sets <html data-theme> before anything is drawn; "system" (the old default) now means black.
 function applyTheme() {
   const pref = store.get().settings.theme;
-  const dark = pref === 'dark' || (pref === 'system' && !!darkMq?.matches);
+  const dark = pref !== 'light';
   root.dataset.theme = dark ? 'dark' : 'light';
   root.dataset.themePref = pref;
   root.style.colorScheme = dark ? 'dark' : 'light';
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = dark ? '#000000' : '#ffffff';
   const btn = $('theme-btn');
   if (btn) {
-    const next = THEMES[(THEMES.indexOf(pref) + 1) % THEMES.length];
-    btn.innerHTML = iconSvg(THEME_ICON[pref], 20);
-    btn.setAttribute('aria-label', `Theme: ${THEME_NAME[pref]}. Switch to ${THEME_NAME[next].toLowerCase()}`);
-    btn.title = `Theme: ${THEME_NAME[pref]}`;
+    btn.setAttribute('aria-pressed', String(!dark));
+    btn.title = dark ? 'White screen' : 'Black screen';
   }
 }
 function applyMotion() {
   root.classList.toggle('reduce-motion', !!store.get().settings.reduceMotion);
 }
-darkMq?.addEventListener?.('change', applyTheme);
 
 // ------------------------------------------------------------------------------------------ chrome
 
@@ -58,7 +54,7 @@ const NAV_OF = {home: 'home', topics: 'topics', topic: 'topics', 'unit-check': '
 
 function markNav(name) {
   const key = NAV_OF[name] || 'home';
-  for (const a of document.querySelectorAll('.sb-nav a')) {
+  for (const a of document.querySelectorAll('.sb-nav a, .gn-links a')) {
     if (a.dataset.nav === key) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   }
@@ -94,8 +90,7 @@ function rawContestDue(now) {
 function refreshChrome() {
   const s = store.get();
   const n = dueCount(s);
-  const badge = $('review-badge');
-  if (badge) {
+  for (const badge of document.querySelectorAll('[data-review-badge]')) {
     badge.hidden = n === 0;
     badge.textContent = n > 99 ? '99+' : String(n);
     badge.setAttribute('aria-label', `${n} due`);
@@ -103,20 +98,21 @@ function refreshChrome() {
   const cn = $('course-name');
   if (cn) cn.textContent = s.courseId ? courseShort(s.courseId) : 'Choose a level';
   const cl = $('course-label');
-  if (cl) cl.textContent = s.courseId ? 'Your level' : 'No level yet';
-  // The sidebar's "Me" link shows the avatar's head once any gear is worn.
+  if (cl) cl.textContent = s.courseId ? 'Your level:' : 'No level yet:';
+  // The menu's "Me" link shows the avatar's head once any gear is worn.
   const av = $('nav-avatar');
   const look = JSON.stringify(s.gear?.equipped || {});
   if (av && av.dataset.look !== look) {
     av.dataset.look = look;
     const worn = Object.keys(s.gear?.equipped || {}).length > 0;
     av.classList.toggle('is-avatar', worn);
-    av.innerHTML = worn ? renderAvatar(s.gear, {id: 'nav-av', crop: 'head', decorative: true}) : iconSvg('user', 20);
+    av.innerHTML = worn ? renderAvatar(s.gear, {id: 'nav-av', crop: 'head', decorative: true}) : '';
   }
 }
 
-// Drawer (< 960px): scrim, Esc, focus trap; the rest of the page is inert while it is open.
-const narrow = typeof matchMedia === 'function' ? matchMedia('(max-width: 959.98px)') : {matches: false};
+// The menu (every page of the site, opened from the bar at any width): scrim, Esc, focus trap; the rest of the page
+// is inert while it is open.
+const narrow = {matches: true};
 let drawerOpen = false;
 function setDrawer(open, {focus = true} = {}) {
   const sb = $('sidebar'), scrim = $('scrim'), btn = $('menu-btn'), col = $('main-col');
@@ -129,7 +125,6 @@ function setDrawer(open, {focus = true} = {}) {
   if (drawerOpen && focus) setTimeout(() => (sb.querySelector('[aria-current="page"]') || sb.querySelector('a'))?.focus(), 30);
   else if (!drawerOpen && focus && open === false && narrow.matches) btn.focus();
 }
-narrow.addEventListener?.('change', () => setDrawer(false, {focus: false}));
 
 function trapFocus(e) {
   if (!drawerOpen || e.key !== 'Tab') return;
@@ -172,12 +167,11 @@ function setupChrome() {
     // On a phone the chip sits in the (now inert) drawer, so the dialog cannot hand focus back to it.
     openCourseDialog(store).then(() => setTimeout(() => {
       const a = document.activeElement;
-      if (narrow.matches && (!a || a === document.body)) $('menu-btn').focus();
+      if (!a || a === document.body) $('course-chip').focus();
     }, 0));
   });
   $('theme-btn').addEventListener('click', () => {
-    const pref = store.get().settings.theme;
-    store.setSetting('theme', THEMES[(THEMES.indexOf(pref) + 1) % THEMES.length]);
+    store.setSetting('theme', store.get().settings.theme === 'light' ? 'dark' : 'light');
   });
 
   search = mountSearch({onOpen: id => { closeSearch(); router.go(href('topic', {id})); }, getCourse: () => store.get().courseId});
@@ -280,7 +274,6 @@ function setTitle(title, crumbs = []) {
     list.append(h('li', {'aria-current': 'page'}, h('span', null, title || 'Home')));
     return h('nav', {'aria-label': label}, list);
   };
-  clear($('tb-title')).append(make('Breadcrumb'));
   clear($('subbar')).append(make('You are here'));
 }
 
