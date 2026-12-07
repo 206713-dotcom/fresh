@@ -1,3 +1,4 @@
+import { read, write } from './progress.mjs';
 import { buildMcqs, units } from './question-bank.mjs';
 
 const setup = document.querySelector('#quiz-setup');
@@ -11,6 +12,15 @@ let questions = [];
 let feedback = [];
 let remaining = [];
 let activeTopic;
+const mistakes = read('quiz-mistakes', {});
+const stats = read('quiz-stats', {});
+const retry = document.querySelector('#quiz-mistakes');
+let reviewing = false;
+let submitted = false;
+let allQuestions;
+function updateRetry() {
+  retry.textContent = 'Retry mistakes (' + Object.keys(mistakes).length + ')';
+}
 
 units.forEach(({ title }, index) => topic.add(new Option(title, index)));
 
@@ -66,17 +76,23 @@ function renderQuestion({ prompt, options }, index) {
 }
 
 function startSet() {
+  reviewing = false;
   if (activeTopic !== topic.value || remaining.length === 0) {
     activeTopic = topic.value;
     remaining = practiceOrder(buildMcqs(activeTopic));
   }
   questions = remaining.splice(0, Number(size.value));
-  feedback = [];
-  questionList.replaceChildren(...questions.map(renderQuestion));
-  result.textContent = '';
-  quiz.hidden = false;
+  display();
   setStatus.textContent = questions.length + ' questions · ' + topic.selectedOptions[0].textContent +
     ' · ' + remaining.length.toLocaleString('en-GB') + ' unused in this pool';
+}
+
+function display() {
+  feedback = [];
+  submitted = false;
+  questionList.replaceChildren(...questions.map(renderQuestion));
+  result.textContent = '';
+  quiz.hidden = !questions.length;
 }
 
 setup.addEventListener('submit', (event) => {
@@ -89,16 +105,36 @@ quiz.addEventListener('submit', (event) => {
   const answers = new FormData(quiz);
   let score = 0;
 
-  questions.forEach(({ options, answer, explanation }, index) => {
+  questions.forEach(({ id, unit, family, options, answer, explanation }, index) => {
     const correct = answers.get('question-' + index) === String(answer);
     score += Number(correct);
+    if (!submitted) {
+      const byTopic = stats[unit] ??= { attempted: 0, correct: 0 };
+      byTopic.attempted++;
+      byTopic.correct += Number(correct);
+      if (!correct) {
+        mistakes[id] = { id, unit, family, chosen: options[Number(answers.get('question-' + index))] };
+      } else {
+        for (const [key, mistake] of Object.entries(mistakes)) {
+          if (key === id || (reviewing && mistake.unit === unit && mistake.family === family)) delete mistakes[key];
+        }
+      }
+    }
     feedback[index].textContent = correct
       ? 'Correct. ' + explanation
       : 'Correct answer: ' + options[answer] + '. ' + explanation;
+    const lesson = document.createElement('a');
+    lesson.href = 'learn.html#lesson-' + (unit + 1);
+    lesson.textContent = 'Review ' + units[unit].title;
+    feedback[index].append(' ', lesson);
     feedback[index].dataset.correct = String(correct);
     feedback[index].hidden = false;
   });
 
+  submitted = true;
+  write('quiz-mistakes', mistakes);
+  write('quiz-stats', stats);
+  updateRetry();
   result.textContent = 'You scored ' + score + ' out of ' + questions.length + '.';
   result.focus();
 });
@@ -110,5 +146,28 @@ function clearResults() {
 
 quiz.addEventListener('reset', clearResults);
 quiz.addEventListener('change', clearResults);
-setup.hidden = false;
-startSet();
+retry.addEventListener('click', () => {
+  reviewing = true;
+  allQuestions ??= buildMcqs();
+  const families = new Set();
+  questions = [];
+  for (const mistake of Object.values(mistakes)) {
+    const key = mistake.unit + '/' + mistake.family;
+    if (families.has(key)) continue;
+    const related = allQuestions.filter(q => q.unit === mistake.unit && q.family === mistake.family && q.id !== mistake.id);
+    const retryQuestion = related[Math.floor(Math.random() * related.length)] || allQuestions.find(q => q.id === mistake.id);
+    if (retryQuestion) questions.push(retryQuestion);
+    families.add(key);
+    if (questions.length === 10) break;
+  }
+  display();
+  setStatus.textContent = questions.length ? questions.length + ' questions on concepts you missed.' : 'No missed questions to retry yet.';
+  if (questions.length) questionList.querySelector('input').focus();
+});
+const params = new URLSearchParams(location.search);
+const lesson = params.get('lesson');
+if (lesson !== null && units[Number(lesson)]) topic.value = lesson;
+setup.hidden = retry.hidden = false;
+updateRetry();
+if (params.has('review')) retry.click();
+else startSet();

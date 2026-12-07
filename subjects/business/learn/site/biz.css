@@ -495,3 +495,62 @@ html[data-theme="midnight"] .pr-select option { background: var(--card); color: 
   html .bar .search input::placeholder { font-size: 14px; }
   html .bar .search svg { left: 10px; }
 }
+
+/* ============ Midnight (html.dark) overrides ============
+   Midnight vars (inline on <html> by themes.js): --paper #0d1613, --card #16211c,
+   --ink #e8f0eb, --muted #9fb3aa, --line #2b3d35, --green #2f6b52.
+   html.dark:root body <X> gives enough specificity to beat biz.css's own light rules;
+   appended later in the same file wins on equal specificity.
+   Daylight is untouched: only html.dark rules are added below. */
+
+/* 1. Lesson tabs (3.1 / 3.2 / …): .lesson-steps a + .lesson-steps a.is-on */
+html.dark:root body .lesson-steps a { background: var(--card); color: var(--ink); border-color: var(--line); }
+html.dark:root body .lesson-steps a.is-on { background: var(--green); border-color: transparent; color: var(--ink); }
+html.dark:root body .lesson-steps a.is-on b { color: var(--ink); }
+html.dark:root body .lesson-steps a.is-done::after { color: var(--green); }
+
+/* 2. Section chips in lesson headers: .chip + .sec-tile-style (defensive; not found as classes in this file) */
+html.dark:root body .chip { background: var(--card); color: var(--ink); border-color: var(--line); }
+html.dark:root body .sec-tile-style { background: var(--card); color: var(--ink); border-color: var(--line); }
+html.dark:root body .chip.is-on, html.dark:root body .sec-tile-style.is-on { background: var(--green); border-color: transparent; color: var(--ink); }
+
+/* 3. Practice case-text box: .pr-case */
+html.dark:root body .pr-case { background: var(--card); color: var(--ink); border-color: var(--line); border-left-color: var(--green); }
+
+/* 4. Key points .kp ; weigh-it-up .cmp-grid/.cmp ; syllabus .syl-group */
+html.dark:root body .kp { background: var(--card); color: var(--ink); border-color: var(--line); border-left-color: var(--green); }
+html.dark:root body .kp b { background: var(--green) !important; color: var(--ink); }
+html.dark:root body .kp span { color: var(--ink); }
+html.dark:root body .cmp-grid > div { background: var(--card); color: var(--ink); border-color: var(--line); }
+html.dark:root body .cmp-grid .cmp-adv, html.dark:root body .cmp-grid .cmp-dis { background: var(--card); }
+html.dark:root body .cmp-grid h5, html.dark:root body .cmp-grid ul { color: var(--ink); }
+html.dark:root body .syl-group { background: var(--card); color: var(--ink); border-color: var(--line); }
+
+/* One-page sheet surfaces: .sheet-block, .sheet-v, .sh-card, .sh-flow, .sh-contrast, .sh-metric, .sh-water, .sh-points(.sh-point), .sh-formula .tok, .sh-table heads */
+html.dark:root body .sheet-block { background: var(--card); color: var(--ink); border-color: var(--line); }
+html.dark:root body .sheet-block > header { color: var(--ink); }
+html.dark:root body .sh-code { background: var(--green); color: var(--ink); }
+html.dark:root body .sheet-v { background: var(--card); color: var(--ink); border-color: var(--line); }
+html.dark:root body .sh-card { background: var(--card); color: var(--ink); border-top-color: var(--green); }
+html.dark:root body .sh-flow li { background: var(--card); color: var(--ink); border-color: var(--line); }
+html.dark:root body .sh-flow li:not(:last-child)::after { color: var(--green); }
+html.dark:root body .sh-contrast { color: var(--ink); }
+html.dark:root body .sh-metric { background: var(--card); color: var(--ink); }
+html.dark:root body .sh-water li { background: var(--card); color: var(--ink); border-left-color: var(--green); }
+html.dark:root body .sh-point { background: var(--card); color: var(--ink); border-color: var(--line); }
+html.dark:root body .sh-formula .tok { background: var(--card); color: var(--ink); border-color: var(--line); }
+html.dark:root body .sh-formula .tok.result { background: var(--green); border-color: transparent; }
+html.dark:root body .sh-formula .tok.result b { color: var(--ink); }
+html.dark:root body .sh-table thead th { background: var(--card); color: var(--ink); }
+
+/* 5. Written-answer case box .wq-case and diagnostic options .dx-opt */
+html.dark:root body .wq-case { background: var(--card); color: var(--ink); border-color: var(--line); }
+html.dark:root body .wq-case table { background: var(--card); color: var(--ink); }
+html.dark:root body .dx-opt { background: var(--card); color: var(--ink); border-color: var(--line); }
+html.dark:root body .dx-opt.is-muted { background: var(--card); color: var(--muted); }
+
+/* 6. Practice case-nav chips (Previous / Next / Random case): .case-nav .chip */
+html.dark:root body .case-nav .chip { background: var(--card); color: var(--ink); border-color: var(--line); }
+html.dark:root body .case-nav .chip.is-on { background: var(--green); border-color: transparent; color: var(--ink); }
+
+/* 7. .sheet-block header gradients and .sh-table heads that are near-white (covered above) */
