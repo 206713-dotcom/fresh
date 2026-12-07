@@ -1,4 +1,4 @@
-const setTextMedia = "https://raw.githubusercontent.com/206713-dotcom/fresh/537c135659e52f61c4263fa2a8ec05c633e9eade/.literature-narration/cleaned/";
+const setTextMedia = "https://raw.githubusercontent.com/206713-dotcom/fresh/d8d79bc9588c54f1891b5a0a9d5d456733b3550b/.literature-narration/clear-voice/";
 let stopSetTextPlayer = () => {};
 
 function setTextLabel(guide, entry) {
