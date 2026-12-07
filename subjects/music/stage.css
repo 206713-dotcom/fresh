@@ -1,5 +1,5 @@
 /* Score Room, laid out like Quilio: a light sky, a glass bar with five sections, thin Jost headings and
-   Source Serif reading text. Loaded after style.css (Cindy's base), which reads the variables below.
+   Source Serif reading text. Loaded after style.css (the base styles), which reads the variables below.
    Each area of study keeps one colour (--c) wherever it appears. */
 :root{
  --sky-1:#7d8cf0;--sky-2:#adb9f7;--sky-3:#dbe1fc;--sky-4:#f4f6fe;
@@ -498,7 +498,7 @@ dl.two dd{margin:2px 0 0;font-family:var(--body);color:var(--ink-2)}
 .sr-circle .hub{fill:var(--tint)}
 #desk-sig .sr-staff{max-width:260px}
 
-/* ---------------------------------------------------------------- Cindy's studios, recoloured */
+/* ---------------------------------------------------------------- the studios, recoloured */
 .explore-hero{background:var(--ink);border-radius:22px}
 .explore-hero .eyebrow,.hero .eyebrow{color:var(--brass-2)}
 .explore-hero .button{background:var(--brass);border-color:var(--brass);color:var(--ink)}
