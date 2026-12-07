@@ -59,8 +59,6 @@
     '.ble-status.is-no{background:#f9e5de;color:#7b3b2b;}',
     '.ble-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;padding:8px 10px;border:1px solid var(--line,#d7ddcd);border-radius:10px;}',
     '.ble-tools .chip{cursor:pointer;}',
-    /* Remove global .notes strong highlighter from Word drop labels */
-    '.ble-worddrop .ble-gaps li strong{background:none;}',
     '.ble-root :focus-visible{outline:2px solid var(--sun,#a3701f);outline-offset:2px;}',
     '@media(max-width:480px){.ble-worddrop{padding:10px;}.ble-gap{min-width:76px;}}'
   ].join('\n');
@@ -326,9 +324,16 @@
     }
     out.push('</div></div>');
     out.push('<div class="ble-actions"><button type="button" class="btn small" data-le-action="word-check"' +
-      (filled !== wd.gaps.length || st.checked ? ' disabled' : '') + '>Check answers</button>' +
+      (st.checked ? ' disabled' : '') + '>Check answers</button>' +
       '<button type="button" class="chip" data-le-action="word-reset">' +
       (st.checked ? (correct === wd.gaps.length ? 'Try again' : 'Retry wrong ones') : 'Clear') + '</button>');
+    if (st.checked) {
+      var resultEmpty = wd.gaps.length - filled;
+      var resultText = filled === wd.gaps.length
+        ? correct + ' of ' + wd.gaps.length + ' correct'
+        : filled + ' of ' + wd.gaps.length + ' filled, ' + correct + ' correct. ' + resultEmpty + ' blank' + (resultEmpty !== 1 ? 's' : '') + ' still empty.';
+      out.push('<span class="ble-status' + (resultEmpty !== 0 ? ' is-no' : '') + '">' + resultText + '</span>');
+    }
     if (st.checked && correct !== wd.gaps.length) {
       out.push('<button type="button" class="chip" data-le-action="word-clear">Start over</button>');
       out.push('<span class="hm-note">Green gaps are correct and stay in place. Interchangeable answers such as growth/boom are accepted.</span>');
@@ -464,10 +469,8 @@
     }
     if (action === 'word-check') {
       if (!rel.lesson) return;
-      wd = buildWordDrop(rel.lesson);
-      var filled = 0;
-      for (i = 0; i < wd.gaps.length; i++) if (rel.state.assignments[wd.gaps[i].id]) filled += 1;
-      if (filled === wd.gaps.length) { rel.state.checked = true; draw(rel); }
+      rel.state.checked = true;
+      draw(rel);
       return;
     }
     if (action === 'word-reset') {

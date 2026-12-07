@@ -68,7 +68,7 @@ html.lx-on:root body .fig canvas { background:
     linear-gradient(90deg, rgba(29, 74, 58, .045) 1px, transparent 1px) 0 0 / 22px 22px, #fcfefb; border-color: var(--lx-hair); }
 html.lx-on:root body .read { background: var(--lx-card); border-color: var(--lx-hair); }
 html.lx-on:root body .ctl input[type=range] { accent-color: var(--lx-ledger-2); }
-html.lx-on:root body .notes strong, html.lx-on:root body .ms strong, html.lx-on:root body .first-look strong { background: linear-gradient(transparent 62%, rgba(217, 191, 122, .4) 0); }
+html.lx-on:root body .notes strong, html.lx-on:root body .ms strong, html.lx-on:root body .first-look strong { font-weight: 600; background-color: rgba(217, 191, 122, .4); padding: 0 .12em; border-radius: .2em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
 /* ---------- controls ---------- */
 html.lx-on:root body .btn { border-radius: 999px; box-shadow: none; color: #fff; transition: transform .15s ease, background-color .15s ease; }
