@@ -250,7 +250,7 @@ feature('design-and-technology', 'films', 'Films', D + '#films', 'Short narrated
 feature('design-and-technology', 'lab', 'Workshop', D + '#lab', 'Hands-on tools: sketching, projection, materials, joints, mechanisms, electronics and more.', 'Tap Workshop and pick a tool.');
 feature('design-and-technology', 'progress', 'Me', D + '#me', 'Your progress, syllabus checklist, challenge, leaderboard, shop and profile.', 'Tap Me.');
 feature('design-and-technology', 'search', 'Search', D + '#search', 'Search lessons, terms, questions and notes.', 'Press the Search button in the menu, or Ctrl+K or / on a keyboard.');
-// Music (Score Room, by Cindy Liu): the pages along its top bar
+// Music (Score Room): the pages along its top bar
 const MU = 'subjects/music/index.html';
 feature('music', 'lessons', 'Chapters', MU + '#home', 'Revision chapters for theory, listening and set knowledge, starting with staff notation and clefs.', 'Open Chapters and pick a chapter. Each has notes you can hear and questions with explanations.');
 feature('music', 'models', 'Explore', MU + '#explore', 'Interactive rooms: an instrument gallery, period rooms, an ensemble studio and a sheet music library.', 'Open Explore from the top bar and choose a room.');

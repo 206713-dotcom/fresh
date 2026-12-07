@@ -1570,3 +1570,18 @@ html:has(body.fresh-home) { scroll-padding-top: 64px; background: #0e211b; }
   .fresh-home .topbar > a:not(.brand) { padding-inline: .28rem; font-size: .78rem; }
   .fresh-home .topbar .brand { font-size: 1.15rem; }
 }
+
+/* Planner / Exams is the main thing in the header: a lime pill */
+.fresh-home .topbar > a.nav-planner { min-height: 38px; margin-inline: .3rem; padding-inline: 1rem; border-radius: 999px; background: var(--lime); color: var(--deep); font-weight: 800; line-height: 1.2; white-space: nowrap; }
+.fresh-home .site-header.is-top .topbar > a.nav-planner { text-shadow: none; }
+.fresh-home .topbar > a.nav-planner:hover { background: var(--cream); color: var(--deep); }
+@media (max-width: 860px) {
+  .fresh-home .nav-planner .nav-long { display: none; }   /* just "Planner" where the header is tight */
+  .fresh-home .topbar > a.nav-planner { margin-inline: 0; padding-inline: .8rem; }
+}
+@media (max-width: 640px) {
+  .fresh-home .topbar > a.nav-planner { margin-inline: .15rem; padding-inline: .75rem; }
+}
+@media (max-width: 420px) {
+  .fresh-home .topbar > a.nav-planner { margin-inline: .1rem; padding-inline: .55rem; }
+}
