@@ -9,9 +9,11 @@
   <link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="../../gis-points.css?v=6">
   <link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
-  <link rel="stylesheet" href="study.css?v=3">
+  <link rel="stylesheet" href="study.css?v=pe-upgrades">
   <script defer src="../../gis-points.js?v=9"></script>
-  <script type="module" src="written.js"></script>
+  <script type="module" src="written.js?v=pe-upgrades"></script>
+  <link rel="stylesheet" href="../../photo-ocr/photo-ocr.css">
+  <link rel="stylesheet" href="../economics/site/photo-answer.css?v=photo-review">
 </head>
 <body class="pe">
   <a class="skip" href="#main">Skip to content</a>
@@ -27,6 +29,7 @@
 <a href="quiz.html">Multiple-choice quiz</a>
 <a href="written.html" aria-current="page">Longer answers</a>
 <a href="coursework.html">Coursework advice</a>
+      <a href="mock.html">Paper 1 mock</a>
     </div>
   </nav>
   <main id="main" class="wrap">
@@ -47,6 +50,9 @@
       <div id="written-bank" hidden>
         <div class="pe-controls">
           <label>Lesson <select id="written-topic"><option value="all">All lessons</option></select></label>
+          <label>Command word <select id="written-command"><option value="">All</option><option>Explain</option><option>Distinguish</option><option>Calculate</option></select></label>
+          <label>Skill <select id="written-skill"><option value="">All</option><option value="application">Apply a concept</option><option value="comparison">Compare examples</option><option value="data">Interpret data</option></select></label>
+          <label>Marks <select id="written-marks"><option value="">All</option><option>4</option><option>6</option></select></label>
           <form id="written-jump" class="pe-controls">
             <label>Question number <input id="written-index" type="number" min="1" required></label>
             <button class="pe-button pe-secondary" type="submit">Go to question</button>
@@ -55,12 +61,21 @@
         <article class="pe-written-question" aria-labelledby="written-position">
           <h3 id="written-position" tabindex="-1"></h3>
           <p id="written-prompt"></p>
+          <p><a id="written-link">Link to this question</a> · <a id="written-lesson">Review the lesson</a></p>
           <label for="written-draft">Your answer</label>
-          <textarea id="written-draft" rows="5" maxlength="5000"></textarea>
+          <textarea id="written-draft" rows="5" maxlength="8000"></textarea>
+          <p id="written-status" role="status"></p>
+          <div class="pe-actions">
+            <button id="written-photo" type="button" class="pe-button pe-secondary">Use handwritten photo</button>
+            <button id="written-snapshot" type="button" class="pe-button pe-secondary">Save version for comparison</button>
+          </div>
+          <details id="written-earlier" hidden><summary>Earlier draft</summary><p></p></details>
           <details id="written-reveal" class="pe-worked">
             <summary>Show marking points and model answer</summary>
             <h3>Indicative marking points</h3>
+            <p>Tick the points your answer earns. Accept other accurate sport examples where the question allows them.</p>
             <ul id="written-points"></ul>
+            <p id="written-self" role="status"></p>
             <h3>Model answer</h3>
             <p id="written-model"></p>
           </details>
@@ -72,6 +87,13 @@
       </div>
     </section>
     <h2 class="pe-bank-examples">Worked examples</h2>
+    <section class="pe-panel" aria-label="How to improve an answer">
+      <h3>Build an explanation in three steps</h3>
+      <ol><li><strong>Name the concept.</strong> During a long rally, interval training can develop a player's ability to repeat efforts.</li>
+        <li><strong>Apply it to the sport.</strong> Use repeated court shuffles and lunges with short recovery periods.</li>
+        <li><strong>Explain the effect.</strong> The work and recovery resemble a rally and the break between points, so training targets the demands the player faces in a match.</li></ol>
+      <p>A response such as “Do intervals to get fitter” identifies the method. Add the specific movements and explain how the work and rest match the game to develop the answer.</p>
+    </section>
     <div class="pe-written-grid">
       <article class="pe-panel pe-written-card">
         <p class="pe-kicker">Anatomy and physiology · 6 marks</p>

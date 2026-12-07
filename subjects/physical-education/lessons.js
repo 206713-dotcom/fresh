@@ -39,6 +39,11 @@
   });
 
   function updateProgress() {
+    try {
+      localStorage.setItem('fresh:pe:lesson-progress', JSON.stringify(Object.fromEntries(boxes.map(box => [box.value, box.checked]))));
+    } catch {
+      // Completion remains visible for this visit.
+    }
     const completed = boxes.filter((box) => box.checked).length;
     progress.value = completed;
     progressCount.textContent = completed + ' of ' + lessons.length + ' lessons completed';
@@ -50,6 +55,11 @@
   function showLesson(focus) {
     const target = legacyLessonIds[location.hash] ?? location.hash;
     const active = lessons.find((lesson) => '#' + lesson.id === target) ?? lessons[0];
+    try {
+      localStorage.setItem('fresh:pe:resume', JSON.stringify('learn.html#' + active.id));
+    } catch {
+      // Navigation works without storage.
+    }
     lessons.forEach((lesson) => { lesson.hidden = lesson !== active; });
     lessonLinks.forEach((link) => {
       if (link.hash === '#' + active.id) {
