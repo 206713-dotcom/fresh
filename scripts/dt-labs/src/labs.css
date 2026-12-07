@@ -645,3 +645,6 @@ body.dl-maxed { overflow: hidden; }
 .dl-fr-lava { background: radial-gradient(circle at 30% 30%, #fde047, #f97316 35%, #b91c1c 70%, #450a0a); box-shadow: 0 0 12px rgba(249, 115, 22, .6); }
 .dl-fr-holo { background: conic-gradient(from 45deg, #a5f3fc, #c4b5fd, #fbcfe8, #fde68a, #bbf7d0, #a5f3fc); box-shadow: 0 0 10px rgba(196, 181, 253, .6); }
 .dl-fr-mythic { background: conic-gradient(from 0deg, #fde047, #b8860b, #f8fafc, #b45309, #fb923c, #94a3b8, #fde047); box-shadow: 0 0 0 2px #fde047, 0 0 18px rgba(250, 204, 21, .75); }
+.dl-root[data-theme="galaxy"] { --dl-blue: #6d28d9; --dl-blue2: #1e1b4b; --dl-bsoft: #f1edfd; --dl-line2: #c4b5fd; }
+.dl-th-galaxy { background: radial-gradient(circle, #fff 0 1px, transparent 1.5px) 0 0 / 13px 11px, radial-gradient(60% 50% at 70% 35%, #a78bfa88, transparent 70%), linear-gradient(135deg, #05030f, #1e1b4b 60%, #6d28d9); }
+.dl-fr-blackhole { background: radial-gradient(circle at 50% 50%, #000 0 52%, #ffe3a3 56%, #ff8a2a 62%, #7c2d12 70%, #140b2c 78%); box-shadow: 0 0 0 2px #ff8a2a, 0 0 16px rgba(255, 138, 42, .6); }

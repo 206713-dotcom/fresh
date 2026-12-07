@@ -2519,7 +2519,12 @@ const EXTRA_SHOP = [
   ['th_ocean', 'Ocean theme', 'theme', 'ocean', 350, 'Deep sea teal.'], ['th_forest', 'Forest theme', 'theme', 'forest', 350, 'FSC-certified green.'], ['th_rose', 'Rose theme', 'theme', 'rose', 350, 'Soft pink and plum.'],
   ['fr_mythic', 'Mythic Forge frame', 'frame', 'mythic', 25000, 'Legendary. Forged from every metal in the workshop.'],
   ['ti_legend', 'Legend of the Workshop', 'title', 'Legend of the Workshop', 15000, 'Legendary. For students who have done it all.'],
-  ['th_obsidian', 'Obsidian theme', 'theme', 'obsidian', 50000, 'Legendary. Black volcanic glass with molten gold.']
+  ['th_obsidian', 'Obsidian theme', 'theme', 'obsidian', 50000, 'Legendary. Black volcanic glass with molten gold.'],
+  ['av_satellite', 'Satellite', 'avatar', '🛰️', 8000, 'Legendary. Designed for orbit.'], ['av_volcano', 'Volcano', 'avatar', '🌋', 12000, 'Legendary. Molten metal, straight from the earth.'],
+  ['av_planet', 'Ringed Planet', 'avatar', '🪐', 20000, 'Legendary. A whole world of your own.'],
+  ['ti_grandmaster', 'Grandmaster Engineer', 'title', 'Grandmaster Engineer', 60000, 'Legendary. The rarest title on the board.'],
+  ['fr_blackhole', 'Event Horizon frame', 'frame', 'blackhole', 100000, 'Legendary. Nothing escapes it.'],
+  ['th_galaxy', 'Galaxy theme', 'theme', 'galaxy', 150000, 'Legendary. Deep space violet with starlight.']
 ];
 function localCore(points) {
   if (CORE && !points) return CORE; let S = lget(LKEY.db, {}) || {};
@@ -3889,7 +3894,7 @@ page('leaderboard', 'Leaderboard', 'You, your friends and the class board your t
 /* ---------------- SHOP ---------------- */
 const SHOPTYPES = [['avatar', 'Avatars'], ['frame', 'Frames'], ['title', 'Titles'], ['theme', 'Themes'], ['holiday', 'Holidays']];
 /* free holiday looks (window.DTHol, set up in the page head): they switch on by themselves and wear the bought theme's colours */
-const HOL_ADJ = { gold: 'Golden', sunset: 'Sunset', violet: 'Violet', carbon: 'Carbon', ocean: 'Ocean', forest: 'Forest', rose: 'Rose', obsidian: 'Obsidian' };
+const HOL_ADJ = { gold: 'Golden', sunset: 'Sunset', violet: 'Violet', carbon: 'Carbon', ocean: 'Ocean', forest: 'Forest', rose: 'Rose', obsidian: 'Obsidian', galaxy: 'Galaxy' };
 const holName = (h, th) => (HOL_ADJ[th] ? HOL_ADJ[th] + ' ' : '') + h.name;
 const holDate = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
 function holidayGrid() {
@@ -4049,7 +4054,7 @@ page('admin', 'Teacher tools', 'Write announcements, set goals, add questions, r
       box.querySelectorAll('[data-d]').forEach(b => b.onclick = () => askConfirm('Delete this question?', 'Delete', () => act(() => del('questions', b.dataset.d), 'Deleted')));
     },
     Shop() {
-      const e = edit || { type: 'avatar', active: true, price: 100 }, vals = { frame: ['bronze', 'silver', 'emerald', 'gold', 'neon', 'rainbow', 'walnut', 'copper', 'ice', 'carbonfibre', 'lava', 'holo', 'mythic'], theme: ['sunset', 'violet', 'carbon', 'gold', 'ocean', 'forest', 'rose', 'obsidian'] };
+      const e = edit || { type: 'avatar', active: true, price: 100 }, vals = { frame: ['bronze', 'silver', 'emerald', 'gold', 'neon', 'rainbow', 'walnut', 'copper', 'ice', 'carbonfibre', 'lava', 'holo', 'mythic', 'blackhole'], theme: ['sunset', 'violet', 'carbon', 'gold', 'ocean', 'forest', 'rose', 'obsidian', 'galaxy'] };
       box.innerHTML = H.card((e.id ? 'Edit' : 'New') + ' item', `<div class="dl-grid dl-g2">${fld('Name', inp('sN', e.name, 'e.g. Welding Mask'))}${fld('Type', `<select data-ad="sT">${SHOPTYPES.map(([k, l]) => `<option value="${k}" ${e.type === k ? 'selected' : ''}>${l}</option>`).join('')}</select>`)}<div class="dl-field"><span data-ad="sVl">Value</span><div data-ad="sVbox"></div></div>${fld('Price (points)', inp('sP', e.price, '', 'number'))}${fld('Description', inp('sD', e.desc, 'Short line on the card'))}</div><div class="dl-row">${chk('sA', e.active !== false, 'On sale')}<button type="button" class="dl-btn dl-sm" data-ad="sGo">${e.id ? 'Save' : 'Add item'}</button>${e.id ? '<button type="button" class="dl-btn dl-ghost dl-sm" data-ad="sX">Cancel</button>' : ''}</div>`) +
         H.card('Sale', `<div class="dl-row"><select data-ad="saP" aria-label="Price change"><option value="0.9">10% off everything</option><option value="0.75">25% off</option><option value="0.5" selected>Half price</option><option value="2">Double (undo half price)</option></select><button type="button" class="dl-btn dl-ghost dl-sm" data-ad="saGo">Apply</button></div>`) +
         H.table(['Item', 'Type', 'Value', 'Price', 'On sale', ''], D.shop.map(s => [esc(s.name), s.type, esc(s.value), s.price, s.active !== false ? 'yes' : 'no', `<button type="button" class="dl-btn dl-ghost dl-sm" data-e="${s.id}">Edit</button> <button type="button" class="dl-btn dl-ghost dl-sm" data-d="${s.id}">Delete</button>`]), 'Shop items');

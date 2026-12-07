@@ -35,6 +35,7 @@
     I("colour-ruby", "Ruby", 200, "epic", {c: "#c0273b"}),
     I("colour-diamond", "Diamond", 250, "epic", {c: "#5fd3d6"}),
     I("colour-obsidian", "Obsidian", 1500, "legendary", {c: "#2a2633"}),
+    I("colour-emerald", "Emerald", 8000, "legendary", {c: "#0f9d58"}),
     I("colour-snowman", "Snowman", 80, "rare", {c: "#dfe9f1", xmas: true}),
     I("colour-gingerbread", "Gingerbread", 80, "rare", {c: "#b06a34", xmas: true}),
 
@@ -56,6 +57,7 @@
     I("outfit-apron", "Workshop apron", 70, "common"),
     I("outfit-hivis", "Hi-vis vest", 120, "rare"),
     I("outfit-diamond", "Diamond armour", 6000, "legendary"),
+    I("outfit-astronaut", "Astronaut suit", 40000, "legendary"),
     I("outfit-jumper", "Christmas jumper", 100, "rare", {xmas: true}),
     I("outfit-elf", "Elf tunic", 130, "epic", {xmas: true}),
     I("outfit-robe", "Scholar's robe", 0, "legendary", {unlock: "lessons:3"}),
@@ -70,6 +72,8 @@
     I("hat-tophat", "Top hat", 260, "epic"),
     I("hat-viking", "Horned helmet", 320, "epic"),
     I("hat-diamond", "Diamond helmet", 6000, "legendary"),
+    I("hat-halo", "Angel halo", 30000, "legendary"),
+    I("hat-emperor", "Emperor's crown", 50000, "legendary"),
     I("hat-santa", "Santa hat", 120, "rare", {xmas: true}),
     I("hat-antlers", "Reindeer antlers", 100, "rare", {xmas: true}),
     I("hat-laurel", "Golden laurel", 0, "legendary", {unlock: "points:3"}),
@@ -82,6 +86,7 @@
     I("extra-cape", "Hero cape", 180, "epic"),
     I("extra-goggles", "Safety goggles", 70, "common"),
     I("extra-wings", "Golden wings", 20000, "legendary"),
+    I("extra-jetpack", "Jetpack", 75000, "legendary"),
     I("extra-scarf", "Christmas scarf", 80, "common", {xmas: true}),
     I("extra-lights", "Fairy lights", 120, "rare", {xmas: true}),
     I("extra-medal", "Explorer's medal", 0, "epic", {unlock: "explorer:2"}),
@@ -95,6 +100,7 @@
     I("pet-fox", "Fox", 160, "rare"),
     I("pet-panda", "Panda", 280, "epic"),
     I("pet-phoenix", "Phoenix", 12000, "legendary"),
+    I("pet-rocket", "Pocket rocket", 60000, "legendary"),
     I("pet-penguin", "Penguin", 150, "epic", {xmas: true}),
     I("pet-owl", "Wise owl", 0, "epic", {unlock: "questions:2"}),
 
@@ -108,6 +114,7 @@
     I("frame-blueprint", "Blueprint grid", 120, "rare"),
     I("frame-volcano", "Volcano", 280, "epic"),
     I("frame-galaxy", "Galaxy", 3000, "legendary"),
+    I("frame-blackhole", "Black hole", 100000, "legendary"),
     I("frame-snow", "Snowy night", 90, "rare", {xmas: true}),
     I("frame-candy", "Candy cane", 70, "common", {xmas: true}),
     I("frame-flame", "Streak flame", 0, "epic", {unlock: "streak:2"}),
@@ -223,6 +230,11 @@
       mirror(s => box("fa-horn", 1.4, 3.6, 1.4, s * 6.4, -12.2, 0, `;--rz:${s * 28}deg`) + box("fa-horn fa-tip", 1, 1.6, 1, s * 7.6, -14.4, 0, `;--rz:${s * 38}deg`)),
     "hat-diamond": () => box("fa-hat", 11, 3.6, 10, 0, -10.4, 0) + mirror(s => box("fa-hat fa-dark", .8, 5.4, 10, s * 5.6, -7.2, 0)) + box("fa-hat fa-dark", 11, .8, 1, 0, -8.5, 4.6) +
       box("fa-hat fa-band", 11.2, .7, 10.2, 0, -12.1, 0),
+    "hat-halo": () => [-1, 1].map(s => box("fa-halo", 7.4, .6, .8, 0, -12.8, s * 3.3) + box("fa-halo", .8, .6, 5.8, s * 3.3, -12.8, 0)).join(""),
+    "hat-emperor": () => box("fa-hat", 10.4, 3.2, 9.8, 0, -10.6, 0) + box("fa-hat fa-band", 10.6, .8, 10, 0, -9.4, 0) +
+      [[-4.2, -4], [0, -4], [4.2, -4], [-4.2, 0], [4.2, 0], [-4.2, 4], [0, 4], [4.2, 4]].map(([x, z]) => box("fa-hat", 1.6, 3, 1.6, x, -13.6, z)).join("") +
+      box("fa-hat fa-band", 6, 2, 6, 0, -13.2, 0) + box("fa-hat", 1.6, 1.6, 1.6, 0, -15, 0) +
+      flat("fa-gem", 0, -10.6, 4.95) + mirror(s => flat("fa-gem fa-gem2", s * 3, -10.6, 4.95)),
     "hat-laurel": () => box("fa-laurel fa-band", 10.4, .7, 9.4, 0, -8.3, 0) + mirror(s =>
       [-2.8, 0, 2.8].map((z, i) => box("fa-laurel", 2.2, .7, 1.3, s * 5.6, -9 - i * .3, z, `;--rz:${s * -35}deg`)).join("")) +
       [-1.6, 1.6].map(x => box("fa-laurel", 1.3, .7, 2, x, -9, 4.9, `;--rx:35deg`)).join(""),
@@ -240,6 +252,8 @@
     "extra-medal": () => flat("fa-medal", 0, 2.4, 2.62),
     "extra-backpack": () => box("fa-pack", 5.4, 4.8, 2, 0, 2.6, -3.4) + box("fa-pack fa-pocket", 3.6, 2, .8, 0, 3.6, -4.6) +
       mirror(s => box("fa-strap", .8, .5, 5.6, s * 2.2, -.4, -.4)),
+    "extra-jetpack": () => mirror(s => box("fa-jet", 2, 5, 2, s * 1.3, 2.4, -3.6) + box("fa-jet fa-noz", 1.4, .8, 1.4, s * 1.3, 5.3, -3.6) +
+      box("fa-flame", 1, 1.8, 1, s * 1.3, 6.6, -3.6) + box("fa-strap", .8, .5, 5.6, s * 2.2, -.4, -.4)) + box("fa-jet fa-noz", 4.6, 1.2, 1, 0, 1.2, -3),
     "extra-wings": () => mirror(s => box("fa-wing", .7, 7.6, 3.8, s * 4.4, 1.2, -3.6, `;--rz:${s * 24}deg`) + box("fa-wing fa-wtip", .6, 4.6, 2.6, s * 7.4, -2.4, -3.8, `;--rz:${s * 42}deg`)),
     "extra-cape": () => box("fa-cape", 7.4, 7.8, .4, 0, 3.6, -2.9, ";--rx:7deg") + box("fa-cape fa-collar", 7.8, .9, 5.6, 0, -.2, 0),
   };
@@ -263,6 +277,9 @@
     "pet-phoenix": () => box("fa-p1", 2.6, 2.8, 3.4, 0, 6.2, 0) + box("fa-p1", 2.2, 2.2, 2.2, 0, 3.8, 1) + box("fa-p3", .8, .6, 1.2, 0, 4.1, 2.6) +
       box("fa-p3", .6, 1.6, .6, 0, 2.1, .6) + mirror(s => box("fa-p2", .5, 3, 3.2, s * 1.9, 5.4, -.2, `;--rz:${s * -38}deg`) + box("fa-p3", .4, 2, 2.2, s * 3.4, 3.8, -.4, `;--rz:${s * -55}deg`)) +
       box("fa-p2", 1.6, .5, 3.6, 0, 7.6, -3.2, ";--rx:-28deg") + box("fa-p3", 1, .4, 2.4, 0, 8.4, -5.4, ";--rx:-36deg") + eyes(3.7, 2.12, 1.1, .45),
+    "pet-rocket": () => box("fa-p1", 2.4, 5, 2.4, 0, 5.4, 0) + box("fa-p1", 1.6, 1.2, 1.6, 0, 2.3, 0) + box("fa-p3", .8, .9, .8, 0, 1.25, 0) +
+      box("fa-p3", 2.5, .6, 2.5, 0, 4, 0) + flat("fa-port", 0, 5.4, 1.22) + box("fa-p2", 1.6, .6, 1.6, 0, 8.2, 0) +
+      mirror(s => box("fa-p3", .5, 2.4, 1.6, s * 1.45, 7.7, 0) + box("fa-p3", 1.6, 2.4, .5, 0, 7.7, s * 1.45)) + box("fa-flame", 1, .9, 1, 0, 8.95, 0),
     "pet-penguin": () => box("fa-p1", 3, 4.6, 2.8, 0, 6.7, 0) + flat("fa-belly", 0, 7.2, 1.42) + box("fa-p3", .9, .6, 1, 0, 5.4, 1.8) +
       mirror(s => box("fa-p3", 1, .4, 1.4, s * .7, 9.05, .6)) + box("fa-p2", 3.2, .7, 3, 0, 6, 0) + eyes(4.8, 1.42, 1.1),
     "pet-owl": () => box("fa-p1", 3, 3.4, 2.8, 0, 7.4, 0) + box("fa-p1", 3.2, 2.4, 2.8, 0, 4.6, 0) + box("fa-p3", .7, .7, .7, 0, 5.1, 1.5) +
@@ -376,7 +393,7 @@
     if (document.querySelector("link[data-fresh-avatar-css]")) return;
     const link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = new URL("fresh-avatar.css?v=3", home).href;
+    link.href = new URL("fresh-avatar.css?v=4", home).href;
     link.dataset.freshAvatarCss = "";
     document.head.append(link);
   }

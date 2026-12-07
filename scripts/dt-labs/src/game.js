@@ -20,7 +20,12 @@ const EXTRA_SHOP = [
   ['th_ocean', 'Ocean theme', 'theme', 'ocean', 350, 'Deep sea teal.'], ['th_forest', 'Forest theme', 'theme', 'forest', 350, 'FSC-certified green.'], ['th_rose', 'Rose theme', 'theme', 'rose', 350, 'Soft pink and plum.'],
   ['fr_mythic', 'Mythic Forge frame', 'frame', 'mythic', 25000, 'Legendary. Forged from every metal in the workshop.'],
   ['ti_legend', 'Legend of the Workshop', 'title', 'Legend of the Workshop', 15000, 'Legendary. For students who have done it all.'],
-  ['th_obsidian', 'Obsidian theme', 'theme', 'obsidian', 50000, 'Legendary. Black volcanic glass with molten gold.']
+  ['th_obsidian', 'Obsidian theme', 'theme', 'obsidian', 50000, 'Legendary. Black volcanic glass with molten gold.'],
+  ['av_satellite', 'Satellite', 'avatar', '🛰️', 8000, 'Legendary. Designed for orbit.'], ['av_volcano', 'Volcano', 'avatar', '🌋', 12000, 'Legendary. Molten metal, straight from the earth.'],
+  ['av_planet', 'Ringed Planet', 'avatar', '🪐', 20000, 'Legendary. A whole world of your own.'],
+  ['ti_grandmaster', 'Grandmaster Engineer', 'title', 'Grandmaster Engineer', 60000, 'Legendary. The rarest title on the board.'],
+  ['fr_blackhole', 'Event Horizon frame', 'frame', 'blackhole', 100000, 'Legendary. Nothing escapes it.'],
+  ['th_galaxy', 'Galaxy theme', 'theme', 'galaxy', 150000, 'Legendary. Deep space violet with starlight.']
 ];
 function localCore(points) {
   if (CORE && !points) return CORE; let S = lget(LKEY.db, {}) || {};

@@ -127,6 +127,9 @@ html[data-dl-theme="forest"] { --tdk: #052e16; --tdk2: #14532d; }
 html[data-dl-theme="rose"] { --tdk: #500724; --tdk2: #831843; }
 html[data-dl-theme="obsidian"] { --tdk: #0a0a0a; --tdk2: #292524; }
 html[data-dl-theme="obsidian"] .reg-paper { background-image: linear-gradient(100deg, #0a0a0a, #292524 70%, #a16207); }
+html[data-dl-theme="galaxy"] { --blue: #6d28d9; --blue-d: #1e1b4b; --blue-l: #e4dcfb; --blue-ll: #f5f2fe; --sky: #f3f0fb; --sky-2: #e5def6; --line: #ddd6f0; --line-2: #b9a8ec; --paper-2: #faf9fe; }
+html[data-dl-theme="galaxy"] { --tdk: #0b0820; --tdk2: #2e1a6b; }
+html[data-dl-theme="galaxy"] .reg-paper { background-image: radial-gradient(circle, #ffffffb0 0 1px, transparent 1.5px), linear-gradient(100deg, #0b0820, #2e1a6b 70%, #6d28d9); background-size: 17px 13px, auto; }
 html:is([data-dl-theme]:not([data-dl-theme=""]), [data-dl-holiday]) :is(.check, .lab-card, .wq-marks, .wl-m, .clock, .chip[aria-pressed="true"]) { background-color: var(--tdk); border-color: var(--tdk); }
 html:is([data-dl-theme]:not([data-dl-theme=""]), [data-dl-holiday]) .reg-paper { background-color: var(--tdk); background-image: linear-gradient(100deg, var(--tdk), var(--tdk2)); }
 html:is([data-dl-theme]:not([data-dl-theme=""]), [data-dl-holiday]) .reg-paper small { color: color-mix(in srgb, #fff 70%, var(--blue-l)); }

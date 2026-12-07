@@ -318,3 +318,18 @@
 .fa[data-frame="frame-blueprint"] { background: linear-gradient(#ffffff2e 1px, transparent 1px) 0 0 / 14px 14px, linear-gradient(90deg, #ffffff2e 1px, transparent 1px) 0 0 / 14px 14px, linear-gradient(#1f4fa8, #163b80); }
 .fa[data-frame="frame-volcano"] { background: radial-gradient(60% 35% at 50% 100%, #ff7a1a, transparent 70%), radial-gradient(30% 20% at 50% 92%, #ffd24a, transparent 70%), linear-gradient(#2a0d0d, #4a1610); }
 .fa[data-frame="frame-galaxy"] { background: radial-gradient(circle, #fff 0 1px, transparent 1.6px) 0 0 / 19px 23px, radial-gradient(circle, #ffd6f5 0 1.2px, transparent 2px) 7px 9px / 31px 37px, radial-gradient(55% 40% at 35% 40%, #8f5cf0aa, transparent 70%), radial-gradient(50% 35% at 70% 65%, #2fb8d6aa, transparent 70%), linear-gradient(#0b0820, #1b1045); }
+
+/* ---------- legendary set: halo, emperor's crown, astronaut, jetpack, pocket rocket, black hole ---------- */
+.fa-halo { --fc: #ffd75a; }
+.fa[data-hat="hat-emperor"] .fa-hat { --fc: #f2c230; }
+.fa[data-hat="hat-emperor"] .fa-band { --fc: #6a1fb0; }
+.fa-gem.fa-gem2 { background: #2f7fc1; width: calc(var(--u) * 1.1); height: calc(var(--u) * 1.1); }
+.fa[data-outfit="outfit-astronaut"] { --fa-o: #eef1f4; --fa-s: #d6dbe0; }
+.fa[data-outfit="outfit-astronaut"] .fa-of::before { content: ""; top: calc(var(--u) * 1.1); width: calc(var(--u) * 3.6); height: calc(var(--u) * 2); border-radius: calc(var(--u) * .3); background: radial-gradient(circle at 22% 50%, #e5484d 0 calc(var(--u) * .35), transparent calc(var(--u) * .4)), radial-gradient(circle at 50% 50%, #f2c230 0 calc(var(--u) * .35), transparent calc(var(--u) * .4)), radial-gradient(circle at 78% 50%, #3fbf6f 0 calc(var(--u) * .35), transparent calc(var(--u) * .4)), #2f5aa8; }
+.fa[data-outfit="outfit-astronaut"] .fa-of::after { content: ""; top: calc(var(--u) * 3.9); width: calc(var(--u) * 7); height: calc(var(--u) * .6); background: #e0563b; }
+.fa-jet { --fc: #b7c3cc; } .fa-jet.fa-noz { --fc: #4b5560; }
+.fa-flame { --fc: #ff9a2e; }
+.fa-flame > i { background-image: linear-gradient(#ffe27a, #ff7a1a); }
+.fa[data-pet="pet-rocket"] { --p1: #eef1f4; --p2: #4b5560; --p3: #d7262b; }
+.fa-port { width: calc(var(--u) * 1.4); height: calc(var(--u) * 1.4); border-radius: 50%; background: radial-gradient(circle at 35% 35%, #bfe6ff, #2f7fc1 70%); box-shadow: 0 0 0 calc(var(--u) * .25) #4b5560; }
+.fa[data-frame="frame-blackhole"] { background: radial-gradient(circle at 74% 24%, #000 0 9%, #ffe3a3 10% 11%, #ff8a2a 12.5%, transparent 16%), radial-gradient(36% 6% at 74% 24%, #ffd98acc, #ff7a1a77 45%, transparent 72%), radial-gradient(circle, #fff 0 1px, transparent 1.6px) 0 0 / 21px 17px, radial-gradient(circle, #c9b8ff 0 1.1px, transparent 1.8px) 8px 6px / 33px 29px, linear-gradient(#04020a, #160c30); }
