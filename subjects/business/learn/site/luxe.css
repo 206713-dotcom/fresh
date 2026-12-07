@@ -293,3 +293,46 @@ html[data-theme] .bt-ach-top.panel {
 html.lx-on:root body .bt-ach-top .kicker { color: #dbe9a8 !important; }
 html.lx-on:root body .bt-ach-top .bt-ach-n b { color: #fff !important; }
 html.lx-on:root body .bt-ach-top .bt-ach-n span { color: #d9e3c3 !important; }
+
+/* ============ Midnight (html.dark) overrides ============
+   Midnight puts class "dark" on <html> and luxe.js removes html.lx-on, so every
+   html.lx-on:root rule above is off. The cream/white surfaces then come from
+   biz.css/practice.css globals; these html.dark rules live in the last-loaded
+   file and re-paint them with Midnight vars:
+   --card surface, --paper page bg, --ink text, --muted muted text,
+   --line border, --green active/selected state.
+   Daylight is untouched: only html.dark rules are added, nothing removed. */
+
+/* ---------- section tiles: .sec-tile / .sec-row ---------- */
+html.dark:root body .sec-row { border-color: var(--line); }
+html.dark:root body .sec-row::before { background: var(--green); box-shadow: 1px 0 0 var(--line); }
+html.dark:root body .sec-tile { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .sec-tile b { color: var(--green); }
+html.dark:root body .sec-tile.is-done { background: color-mix(in srgb, var(--green) 12%, var(--card)); border-color: var(--green); }
+html.dark:root body .sec-tile:hover { background: color-mix(in srgb, var(--card) 8%, #fff); border-color: var(--line); }
+
+/* ---------- top bar: .bar ---------- */
+html.dark:root body .bar { background: var(--paper); border-color: var(--line); color: var(--ink); border-bottom: 1px solid var(--line); }
+html.dark:root body .bar .tabs a, html.dark:root body .bar .tool { color: var(--muted); }
+html.dark:root body .bar .tabs a:hover, html.dark:root body .bar .tool:hover { background: color-mix(in srgb, #fff 6%, var(--card)); border-color: var(--line); color: var(--ink); }
+html.dark:root body .bar .tabs a.is-on, html.dark:root body .bar .tool.is-on { background: var(--card); color: #fff; border-color: var(--green); box-shadow: none; }
+html.dark:root body .bar .search input { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .bar .search input::placeholder { color: var(--muted); }
+html.dark:root body .bar .search svg { color: var(--muted); }
+
+/* ---------- buttons ---------- */
+html.dark:root body .btn { border-radius: 10px; background: var(--card); border-color: var(--line); color: var(--ink); box-shadow: inset 0 0 0 3px var(--line); }
+html.dark:root body .btn:hover { background: var(--green); color: #fff; border-color: var(--green); }
+
+/* ---------- chips ---------- */
+html.dark:root body .chip { border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+html.dark:root body .chip.is-on { background: var(--green); border-color: var(--green); color: #fff; }
+
+/* ---------- shared tabs ---------- */
+html.dark:root body .tabs { border-color: var(--line); }
+html.dark:root body .tabs a { color: var(--muted); border-color: var(--line); }
+html.dark:root body .tabs a:hover { background: color-mix(in srgb, #fff 6%, var(--card)); color: var(--ink); }
+html.dark:root body .tabs a.is-on { background: var(--card); color: var(--ink); border-color: var(--green); }
+
+/* ---------- panels ---------- */
+html.dark:root body .panel:not(.ai-card):not(.vid) { background: var(--card); border: 1px solid var(--line); border-radius: 12px; color: var(--ink); box-shadow: none; }
