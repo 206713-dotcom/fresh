@@ -638,7 +638,7 @@
     tex.push(T(say.length - 2, q.a, 50, Math.min(92, stepY + Math.min(steps.length, fit) * gap + 2), { cls: 'gold box', still: true }));
     const pb = exam ? -1 : say.indexOf(pause);
     return {
-      say, tex,
+      say, tex, vx: { kind: exam ? 'sol' : 'ex', label, q: q.q, steps, a: q.a },
       draw: (g, S) => {
         g.text(`${n}`, 1540, 62, { ...SANS, size: 22, col: C.dim, align: 'right' });
         if (pb >= 0) ring(g, S, pb, pause, C.gold, 'Try it first');
@@ -649,6 +649,7 @@
   function quickScene(q, k, n, pause) {
     const say = [`Quick fire ${k + 1}. ${LEC.speakText(q.q)}`, pause, `Answer: ${LEC.speak(q.a) || 'as shown'}.`, 0.6], { lines, rows } = qLines(q.q);
     return {
+      vx: { kind: 'quick', q: q.q, a: q.a },
       say, tex: [T(0, `<p class="lx-qn">Quick fire ${k + 1} of ${n}</p>${EL.mtext(q.q)}`, 7, 13, { html: true, cls: 'lx-q', still: true }), T(2, q.a, 50, Math.min(80, 13 + lines * 5.2 + rows * 6.4 + 22), { cls: 'gold box big', still: true })],
       draw: (g, S) => ring(g, S, 1, pause, C.cyan, '')
     };
@@ -669,14 +670,14 @@
     let [exPool, rest] = makePool(2);
     const build = (nEx, pause, nQ) => {
       const open = [
-        { say: [...sentences(Lz.hook), 1], draw: (g, S) => { drawViz(viz, g, S, hero, S.at(0, 4, 1.2), 0); g.write(t.title, 800, 170, { size: t.title.length > 34 ? 62 : t.title.length > 24 ? 74 : 90, weight: 700, sans: true }, S.at(0, 1.6, 0.2)); g.text(t.ref, 800, 250, { ...SANS, size: 28, weight: 500, col: C.cyan, a: S.at(0, 1, 1) }); g.text(`${book} · Elements`, 800, 296, { ...SANS, size: 22, col: C.dim, a: S.at(0, 1, 1.5) }); } },
+        { vx: { kind: 'hook', viz }, say: [...sentences(Lz.hook), 1], draw: (g, S) => { drawViz(viz, g, S, hero, S.at(0, 4, 1.2), 0); g.write(t.title, 800, 170, { size: t.title.length > 34 ? 62 : t.title.length > 24 ? 74 : 90, weight: 700, sans: true }, S.at(0, 1.6, 0.2)); g.text(t.ref, 800, 250, { ...SANS, size: 28, weight: 500, col: C.cyan, a: S.at(0, 1, 1) }); g.text(`${book} · Elements`, 800, 296, { ...SANS, size: 22, col: C.dim, a: S.at(0, 1, 1.5) }); } },
         { say: [`This lecture has five parts. First the ${t.k.length} key ideas, one at a time. Then ${nEx} worked examples: try each one before you watch the working.`, `Then exam-style questions to do on your own, a quick-fire round, and a short summary with the usual trap.`, 0.5],
           draw: (g, S) => { [['The key ideas', `${t.k.length}`], ['Worked examples', `${nEx}`], ['Exam practice', `${exQ.length || (!gen && EL.written && EL.written[Lz.id] ? EL.written[Lz.id].length : 0)}`], ['Quick fire', `${quick.length}`], ['Summary', '']].forEach(([a, z], k) => { const q = S.at(k < 2 ? 0 : 1, 0.8, k < 2 ? k * 0.5 : (k - 2) * 0.5), y = 200 + k * 120; g.alpha(q, () => { g.circle(480, y, 40, C.blue, 3); g.text(String(k + 1), 480, y + 2, { ...SANS, size: 34, weight: 700, col: C.blue }); g.text(a, 560, y, { ...SANS, size: 46, weight: 600, align: 'left' }); if (z) g.text(z, 1120, y, { ...SANS, size: 40, col: C.dim, align: 'right' }); }); }); } }
       ];
       const ideaScenes = t.k.map((k, i) => {
         const v = (Lz.iv && Lz.iv[i]) || viz, words = ideas[i] ? sentences(ideas[i]) : [LEC.speakText(k)];
         return {
-          say: [...words, 1.2], thumb: i === 0 ? { b: 0, len: 9 } : undefined,
+          vx: { kind: 'idea', i, k, viz: v }, say: [...words, 1.2], thumb: i === 0 ? { b: 0, len: 9 } : undefined,
           tex: [T(0, `<p class="lx-kn">Key idea ${i + 1} of ${t.k.length}</p>${EL.mtext(k)}`, 73, 50, { html: true, cls: 'lx-note', still: true })],
           draw: (g, S) => drawViz(v, g, S, box, S.at(0, 3.2), i)
         };
@@ -693,8 +694,8 @@
         { say: [`Exam question ${k + 1}. ${LEC.speakText(w.q)}`, 'Write your answer on paper. When you are ready, press continue and compare it with a model answer.', 0.5], tex: [T(0, `<p class="lx-qn">Exam question ${k + 1}</p>${EL.mtext(w.q)}`, 7, 13, { html: true, cls: 'lx-q', still: true })], ask: { q: w.q, a: w.a }, draw: (g) => g.text('Your turn', 1540, 62, { ...SANS, size: 22, col: C.gold, align: 'right' }) },
         { say: ['Here is a model answer.', ...sentences(LEC.speakText(w.a)), 1], tex: [T(0, `<p class="lx-qn">A model answer</p>${EL.mtext(w.a)}`, 7, 13, { html: true, cls: 'lx-q', still: true })], draw: () => {} }));
       const qf = quick.map((q, k) => quickScene(q, k, quick.length, 12));
-      const trap = t.x ? [{ say: ['Before we finish, the mistake that costs the most marks.', ...sentences(Lz.trap || LEC.speakText(t.x)), 1], tex: [T(0, `<p class="lx-kn">The usual trap</p>${EL.mtext(t.x)}`, 50, 50, { html: true, cls: 'lx-note lx-trap', still: true })], draw: (g, S) => g.alpha(0.14, () => drawViz(viz, g, S, full, 1, 0)) }] : [];
-      const sum = { say: ['Here is everything in one place.', ...sentences(LEC.speakText(t.s)), 'Now read the notes on the Learn tab, then practise until you get eight answers right at eighty percent or better. That is mastery.', 1],
+      const trap = t.x ? [{ vx: { kind: 'trap', x: t.x }, say: ['Before we finish, the mistake that costs the most marks.', ...sentences(Lz.trap || LEC.speakText(t.x)), 1], tex: [T(0, `<p class="lx-kn">The usual trap</p>${EL.mtext(t.x)}`, 50, 50, { html: true, cls: 'lx-note lx-trap', still: true })], draw: (g, S) => g.alpha(0.14, () => drawViz(viz, g, S, full, 1, 0)) }] : [];
+      const sum = { vx: { kind: 'sum', k: t.k }, say: ['Here is everything in one place.', ...sentences(LEC.speakText(t.s)), 'Now read the notes on the Learn tab, then practise until you get eight answers right at eighty percent or better. That is mastery.', 1],
         tex: [T(0, `<ol class="lx-sumlist">${t.k.map((k) => `<li>${EL.mtext(k)}</li>`).join('')}</ol>`, 50, 53, { html: true, cls: 'lx-sum', still: true })],
         draw: (g, S) => { g.text('Summary', 800, 92, { ...SANS, size: 34, weight: 700, col: C.cyan, a: S.at(0) }); } };
       return { id: Lz.id, topic: Lz.id, title: t.title, chapters: [['Overview', open], ['Key ideas', ideaScenes], ['Worked examples', ex], ['Exam practice', exam], ['Quick fire', qf], ['Summary', trap.concat([sum])]].filter((c) => c[1].length) };
