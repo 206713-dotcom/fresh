@@ -7,6 +7,27 @@ import { head } from './ui.js?v=5';
 import { loadPapers } from './mock.js?v=5';
 
 const DKEY = 'dt.mockdate';
+/* GIS Year 11 mocks: second to third week of January 2027 (used until a student sets their own date) */
+const SCHOOL_MOCKS = { '2027': { from: '2027-01-11', to: '2027-01-22', label: 'GIS mocks: 11 to 22 January 2027' } };
+/* Cambridge June 2027 final timetable: Malaysia is in administrative zone 5 or 6; both have the same days,
+   zone 5 in the morning (9:00) and zone 6 in the afternoon (13:00). Check your own timetable with the school. */
+const REAL = { '2027': [
+  { d: '2027-05-10', t: 'Paper 1 · Product Design', code: '0445/13', len: '1 hour 15 minutes' },
+  { d: '2027-05-28', t: 'Paper 3 · Resistant Materials', code: '0445/33', len: '1 hour' } ] };
+const PP = [
+  ['https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-design-and-technology-0445/past-papers/', 'Cambridge International', 'The official 0445 page: specimen papers and recent papers.'],
+  ['https://pastpapers.papacambridge.com/papers/caie/igcse-design-and-technology-0445', 'PapaCambridge', 'Question papers, mark schemes, inserts and examiner reports by year.'],
+  ['https://pastpapers.co/caie/igcse/design-and-technology-0445/', 'PastPapers.co', 'Every session in folders, including the newest papers.'],
+  ['https://www.savemyexams.com/igcse/design-and-technology/cie/past-papers/paper-1/', 'Save My Exams · Paper 1', 'Paper 1 Product Design papers with mark schemes.'],
+  ['https://www.savemyexams.com/igcse/design-and-technology/cie/past-papers/paper-3/', 'Save My Exams · Paper 3', 'Paper 3 Resistant Materials papers with mark schemes.'] ];
+const yt = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+const VIDS = [
+  ['https://www.youtube.com/watch?v=Uf3BkDD_6LE', 'One hour of D&T revision', 'Mr Ridley Design & Technology: materials, tools, joining, sustainability and workshop safety in one go.'],
+  [yt('IGCSE design technology hardwoods softwoods manufactured boards'), 'Timbers and boards', 'Hardwoods, softwoods, seasoning and manufactured boards.'],
+  [yt('GCSE design technology ferrous non-ferrous metals heat treatment annealing hardening tempering'), 'Metals and heat treatment', 'Ferrous, non-ferrous, alloys, annealing, hardening and tempering.'],
+  [yt('GCSE design technology injection moulding vacuum forming blow moulding explained'), 'Plastics and moulding', 'Thermoplastics, thermosets, injection moulding and vacuum forming.'],
+  [yt('GCSE design technology wood joints explained'), 'Wood joints', 'How each joint is cut and where it is used.'],
+  [yt('IGCSE design technology paper 1 design question sketching annotation'), 'The Paper 1 design question', 'Sketching, annotating and evaluating ideas under time.'] ];
 const DAY = 864e5;
 const pct = (s, m) => Math.round((+s || 0) / Math.max(1, +m || 1) * 100);
 const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); };
@@ -31,7 +52,7 @@ export function vExams(view) {
   const W = writtenMap(), wq = writtenNow().filter(q => (W[q.id] || []).length).length;
   const P = store.get(KEYS.papers, []), MK = store.get(KEYS.mocks, []);
   const done = { read, tried, written: wq, papers: P.length, mocks: MK.length };
-  const date = parseDay(store.get(DKEY, '')), left = date == null ? null : Math.round((date - today()) / DAY);
+  const own = parseDay(store.get(DKEY, '')), SM = SCHOOL_MOCKS[e], date = own != null ? own : SM ? parseDay(SM.from) : null, left = date == null ? null : Math.round((date - today()) / DAY);
   const now = stepNow(left, done);
   const bestMock = MK.length ? Math.max(...MK.map(x => pct(x.score, x.max))) : null;
 
@@ -48,7 +69,7 @@ export function vExams(view) {
 
   const count = left == null
     ? `<p class="ex-big">When are your mocks?</p><p class="ex-sub">Set the date and the plan below shows what to do each week.</p>`
-    : left > 0 ? `<p class="ex-big"><b>${left}</b> ${left === 1 ? 'day' : 'days'} to go</p><p class="ex-sub">Mocks start ${esc(nice(date))}.</p>`
+    : left > 0 ? `<p class="ex-big"><b>${left}</b> ${left === 1 ? 'day' : 'days'} to go</p><p class="ex-sub">${own == null && SM ? esc(SM.label) + '. Mocks start ' + esc(nice(date)) + '.' : 'Mocks start ' + esc(nice(date)) + '.'}</p>`
     : left === 0 ? `<p class="ex-big"><b>Today</b></p><p class="ex-sub">Good luck. Read the game plan for your paper, then trust your revision.</p>`
     : `<p class="ex-big">Mocks done</p><p class="ex-sub">Mark your mock papers and fix what they showed up (step 2), then aim for the real exam.</p>`;
 
@@ -70,7 +91,7 @@ export function vExams(view) {
   view.innerHTML = `<div class="page ex-page">${head('Exams & mocks', 'Exam and mock revision', `Everything for your mocks and the real exams in one place, for <b>${esc(E.label)}</b>.`)}
     <section class="panel ex-count" aria-label="Mock countdown">
       <div class="ex-c-main">${count}
-        <form class="ex-date" id="exDate"><label><span>Mock date</span><input type="date" id="exD" value="${date == null ? '' : new Date(date - new Date(date).getTimezoneOffset() * 6e4).toISOString().slice(0, 10)}"></label><button class="btn" type="submit">${date == null ? 'Set date' : 'Change'}</button>${date == null ? '' : '<button class="btn ghost" type="button" id="exClear">Clear</button>'}</form>
+        <form class="ex-date" id="exDate"><label><span>Mock date</span><input type="date" id="exD" value="${date == null ? '' : new Date(date - new Date(date).getTimezoneOffset() * 6e4).toISOString().slice(0, 10)}"></label><button class="btn" type="submit">${own == null ? 'Change date' : 'Change'}</button>${own == null ? '' : `<button class="btn ghost" type="button" id="exClear">${SM ? 'Use the school dates' : 'Clear'}</button>`}</form>
       </div>
       <a class="ex-now" href="${STEPS[now - 1].links[0][0]}"><span class="kicker">Do this now</span><b>Step ${now} · ${esc(STEPS[now - 1].t)}</b><span>${esc(STEPS[now - 1].say)}</span><i>Start ${ARROW}</i></a>
     </section>
@@ -78,6 +99,15 @@ export function vExams(view) {
     <ol class="ex-steps">${STEPS.map(s => `<li class="ex-step${s.n === now ? ' is-now' : ''}"><div class="ex-s-top"><span class="ex-n">${s.n}</span><div><b>${esc(s.t)}</b><small>${esc(s.when)}</small></div>${s.n === now ? '<span class="ex-tag">Now</span>' : ''}</div><p>${esc(s.say)}</p><ul>${s.links.map(([h, t]) => `<li><a href="${h}">${esc(t)} ${ARROW}</a></li>`).join('')}</ul></li>`).join('')}</ol>
     <h2 class="sec-h">Sit a full mock</h2>
     <div class="job-grid" id="exPapers"><p class="ex-loading">Loading the mock papers…</p></div>
+    ${REAL[e] ? `<h2 class="sec-h">The real IGCSE exams</h2>
+    <div class="job-grid ex-real">${REAL[e].map(x => { const t = parseDay(x.d), n = Math.round((t - today()) / DAY); return `<div class="job"><span class="job-n">${n > 0 ? n : '✓'}</span><b>${esc(x.t)}</b><span>${esc(nice(t))} 2027 · ${esc(x.len)}</span><small>${n > 0 ? n + ' days to go' : n === 0 ? 'Today' : 'Done'} · ${esc(x.code)}</small></div>`; }).join('')}
+      <div class="job ex-note"><b>Times in Malaysia</b><span>Malaysian schools sit Cambridge zone 5 or 6. Both have these days: zone 5 starts at 9:00 in the morning, zone 6 at 1:00 in the afternoon. Your school's exam timetable has the final word.</span><small><a href="https://www.cambridgeinternational.org/Images/766283-june-2027-zone-5-timetable.pdf" target="_blank" rel="noopener">Zone 5 timetable</a> · <a href="https://www.cambridgeinternational.org/Images/766284-june-2027-zone-6-timetable.pdf" target="_blank" rel="noopener">Zone 6 timetable</a></small></div></div>
+    <div class="panel ex-grades"><b>How the grade is made</b><p>Paper 1 is 25%, your coursework project (Paper 2) is 50% and Paper 3 is 25%. In June 2026 the overall grade boundaries were about <b>79% for A*</b>, 70% for A, 61% for B and 52% for C. They change a little every year.</p><small><a href="https://www.cambridgeinternational.org/Images/762812-design-and-technology-0445-june-2026-grade-threshold-table.pdf" target="_blank" rel="noopener">June 2026 grade thresholds (Cambridge)</a></small></div>` : `<h2 class="sec-h">The real IGCSE exams</h2><div class="panel ex-grades"><b>Not out yet</b><p>Cambridge publishes the exact days for your exam year in the autumn before the exams. Until then, practise with the mock papers and the 2028 specimen papers.</p></div>`}
+    <h2 class="sec-h">Past papers</h2>
+    <div class="tool-grid ex-pp">${PP.map(([h, t, d]) => `<a class="tool-card" href="${h}" target="_blank" rel="noopener"><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join('')}<a class="tool-card" href="#lab/exam"><b>Blueprint's paper finder</b><span>Pick a year and get the right paper, insert and mark scheme.</span></a></div>
+    <p class="ex-small">Paper 1 is <b>0445/11, 12 or 13</b>; Paper 3 Resistant Materials is <b>0445/31, 32 or 33</b>. In the file names, <b>qp</b> is the question paper, <b>ms</b> the mark scheme, <b>in</b> the insert and <b>er</b> the examiner report. Sit the paper first, then mark it with the scheme.</p>
+    <h2 class="sec-h">Watch</h2>
+    <div class="tool-grid ex-vids">${VIDS.map(([h, t, d]) => `<a class="tool-card" href="${h}" target="_blank" rel="noopener"><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join('')}<a class="tool-card" href="#films"><b>Blueprint films</b><span>Short animated films for every lesson, right here.</span></a></div>
     <h2 class="sec-h">Every exam tool</h2>
     <div class="tool-grid ex-tools">${TOOLS.map(([h, t, d]) => `<a class="tool-card" href="${h}"><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join('')}</div>
     <h2 class="sec-h">The night before</h2>

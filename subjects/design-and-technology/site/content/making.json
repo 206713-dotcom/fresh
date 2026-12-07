@@ -406,6 +406,41 @@
             "Every part is identical / repeatable because human error in measuring is removed"
           ],
           "model": "In CAD the dimensions are exact, because each part is drawn to precise sizes rather than measured with a rule. A full-size drawing or template can be printed and stuck to the material, so the shape is transferred without measuring. Better still, a laser cutter or CNC router cuts straight from the drawing, so no hand marking out is needed at all. As a result every part in the batch is identical and repeatable, because human error in measuring and marking is removed."
+        },
+        {
+          "id": "mak-marking-x1",
+          "q": "Name the tool used to mark a line parallel to the edge of a piece of timber and describe how it is used.",
+          "marks": 3,
+          "cmd": "describe",
+          "scheme": [
+            "Marking gauge",
+            "Set the pin/spur to the distance from the fence",
+            "Hold the fence against the face edge and push/trail the pin along the wood"
+          ],
+          "model": "A marking gauge. The pin is set the required distance from the stock (fence), then the stock is held firmly against the face edge and the gauge is pushed along so the pin scores a line parallel to the edge."
+        },
+        {
+          "id": "mak-marking-x2",
+          "q": "Explain why a face side and face edge are marked on a piece of timber before marking out.",
+          "marks": 2,
+          "cmd": "explain",
+          "scheme": [
+            "They are planed flat and square to each other",
+            "All other measurements/marking are taken from them so the work is accurate and square"
+          ],
+          "model": "The face side and face edge are planed flat and square to each other, and all measurements are taken from them, so every line and joint is marked accurately and the parts end up square."
+        },
+        {
+          "id": "mak-marking-x3",
+          "q": "Name a suitable tool for each task: (a) marking a straight line on mild steel, (b) finding the centre of a round bar, (c) marking a point to start drilling metal.",
+          "marks": 3,
+          "cmd": "state",
+          "scheme": [
+            "(a) Scriber (with engineer's square/rule)",
+            "(b) Centre square / odd-leg callipers / centre finder",
+            "(c) Centre punch"
+          ],
+          "model": "(a) A scriber, used against an engineer's square. (b) A centre square. (c) A centre punch."
         }
       ],
       "cards": [
@@ -983,6 +1018,45 @@
             "Disadvantage: expensive machine / needs CAD skills / edges are charred / limited sheet thickness"
           ],
           "model": "A laser cutter is accurate and precise because it follows the CAD drawing exactly rather than a hand-sawn line. This means every part is identical, so the batch is repeatable. It is also faster for a batch, because there is no hand marking out or sawing, and it can cut detailed, intricate shapes that would be very slow with a coping saw. One disadvantage is that the machine is expensive and needs CAD skills to prepare the drawing, and the plywood edges are charred and may need sanding."
+        },
+        {
+          "id": "mak-cutting-x1",
+          "q": "Describe how to cut a curved shape in 3 mm acrylic sheet by hand.",
+          "marks": 4,
+          "cmd": "describe",
+          "scheme": [
+            "Mark the shape on the protective film (or with a felt pen)",
+            "Hold the acrylic firmly in a vice / on a bench with a fret or sawing board",
+            "Cut with a coping saw/fret saw keeping just outside the line",
+            "File and finish the edge (draw file, wet and dry paper)"
+          ],
+          "model": "Mark the shape on the protective film, clamp the acrylic firmly with the line close to the vice jaws, and cut just outside the line with a coping saw. Then file the edge down to the line, draw file it and smooth it with wet and dry paper."
+        },
+        {
+          "id": "mak-cutting-x2",
+          "q": "State the difference between a tenon saw and a coping saw and give a use for each.",
+          "marks": 4,
+          "cmd": "state",
+          "scheme": [
+            "Tenon saw: straight blade with a stiff back (brass/steel spine)",
+            "Used for straight cuts in wood, e.g. joints",
+            "Coping saw: thin replaceable blade in a U-shaped frame",
+            "Used for cutting curves in wood/plastic"
+          ],
+          "model": "A tenon saw has a rigid straight blade stiffened by a metal back, used for accurate straight cuts such as joints. A coping saw has a thin blade held in a U-shaped frame, used to cut curves in wood and plastic."
+        },
+        {
+          "id": "mak-cutting-x3",
+          "q": "Explain why a laser cutter is often used instead of hand cutting for batch production of acrylic parts.",
+          "marks": 3,
+          "cmd": "explain",
+          "scheme": [
+            "Very accurate and every part is identical",
+            "Fast / cuts complex shapes easily",
+            "Leaves a polished edge so little finishing is needed",
+            "Controlled by CAD file so less skill/labour needed (any three)"
+          ],
+          "model": "A laser cutter follows a CAD file, so every part is identical and accurate. It cuts complex shapes quickly and leaves a polished edge on acrylic, so little finishing is needed and less skilled labour is required."
         }
       ],
       "cards": [
@@ -1532,6 +1606,41 @@
             "Finish with emery cloth / clean the file with a file card"
           ],
           "model": "First hold the plate low in a vice with soft jaws so it does not vibrate. Cross-file with a coarse bastard file, putting pressure on the forward stroke only, until the line is reached. Check the edge is straight with an engineer's square held against the light. Then draw-file with a smooth or second cut file to leave a smooth finish, and finally rub the edge with emery cloth, cleaning the file with a file card if it pins."
+        },
+        {
+          "id": "mak-shaping-x1",
+          "q": "Describe draw filing and explain why it is used.",
+          "marks": 3,
+          "cmd": "describe",
+          "scheme": [
+            "File held with both hands at right angles across the work",
+            "Pushed/pulled along the length of the edge",
+            "Gives a smooth, flat, straight finish removing cross-filing marks"
+          ],
+          "model": "The file is held with both hands at right angles to the work and moved along the length of the edge. It removes the scratches left by cross filing and leaves a smooth, flat, straight edge ready for polishing."
+        },
+        {
+          "id": "mak-shaping-x2",
+          "q": "Name a tool or machine for each task: (a) shaping the curved edge of a wooden pencil holder, (b) smoothing a flat timber surface, (c) removing material quickly from the end of a metal bar.",
+          "marks": 3,
+          "cmd": "state",
+          "scheme": [
+            "(a) Spokeshave / rasp / disc or bobbin sander",
+            "(b) Smoothing plane / orbital sander",
+            "(c) Hand file (bastard/rough file) / grinder / hacksaw then file"
+          ],
+          "model": "(a) A spokeshave or bobbin sander. (b) A smoothing plane. (c) A rough (bastard) file."
+        },
+        {
+          "id": "mak-shaping-x3",
+          "q": "Explain why abrasive papers are used in a sequence from coarse to fine.",
+          "marks": 2,
+          "cmd": "explain",
+          "scheme": [
+            "Coarse grit removes material and marks quickly",
+            "Each finer grit removes the scratches left by the previous one, giving a smooth finish"
+          ],
+          "model": "Coarse paper removes material and marks quickly but leaves deep scratches. Each finer grade removes the scratches from the one before until the surface is smooth enough to finish."
         }
       ],
       "cards": [
@@ -2097,6 +2206,44 @@
             "Correct description of one, e.g. parallel turning moves the tool along the bar to reduce the diameter evenly"
           ],
           "model": "Facing off, parallel turning and knurling. In parallel turning the bar spins in the chuck while the tool is moved along the bed by the saddle, reducing the diameter evenly along its length."
+        },
+        {
+          "id": "mak-drill-turn-x1",
+          "q": "Describe how to drill a 6 mm hole safely and accurately through a piece of mild steel on a pillar drill.",
+          "marks": 5,
+          "cmd": "describe",
+          "scheme": [
+            "Mark the position and centre punch it",
+            "Clamp the work in a machine vice (never hand held)",
+            "Select the correct speed (slower for larger bits/metal) and use cutting fluid",
+            "Wear goggles, guard down, tie back hair/loose clothing",
+            "Drill a small pilot hole first, then 6 mm, and remove burr"
+          ],
+          "model": "Mark the hole and centre punch it so the drill does not wander. Clamp the steel in a machine vice, never holding it by hand, and set a suitable speed, using cutting fluid. Wear goggles, lower the guard and tie back hair. Drill a small pilot hole, then the 6 mm hole, and remove the burr with a countersink or file."
+        },
+        {
+          "id": "mak-drill-turn-x2",
+          "q": "Name the tools used to cut an internal and an external thread.",
+          "marks": 2,
+          "cmd": "state",
+          "scheme": [
+            "Internal: tap (and tap wrench)",
+            "External: die (and die stock)"
+          ],
+          "model": "An internal thread is cut with a tap held in a tap wrench; an external thread is cut with a die held in a die stock."
+        },
+        {
+          "id": "mak-drill-turn-x3",
+          "q": "Explain what facing off and parallel turning are on a centre lathe.",
+          "marks": 4,
+          "cmd": "explain",
+          "scheme": [
+            "Facing off: tool moves across the end of the rotating bar",
+            "Produces a flat end square to the axis",
+            "Parallel turning: tool moves along the length of the bar",
+            "Reduces the diameter evenly to an accurate size"
+          ],
+          "model": "Facing off moves the cutting tool across the end of the spinning bar to make a flat end square to the bar's axis. Parallel turning moves the tool along the length of the bar to reduce its diameter evenly to an accurate size."
         }
       ],
       "cards": [
@@ -2673,6 +2820,46 @@
             "Vent holes in deep recesses / smooth sealed surface"
           ],
           "model": "It has a draft angle of about 5°, rounded corners with no undercuts, and vent holes drilled in deep recesses so air can escape."
+        },
+        {
+          "id": "mak-forming-x1",
+          "q": "Describe how a strip of acrylic is bent using a strip heater (line bender).",
+          "marks": 4,
+          "cmd": "describe",
+          "scheme": [
+            "Mark the bend line",
+            "Heat along the line on the strip heater, turning it over to heat both sides evenly",
+            "When soft/flexible, bend to the angle",
+            "Hold in a former/jig until it cools and sets"
+          ],
+          "model": "Mark the bend line and place it over the strip heater, turning the acrylic regularly so both sides heat evenly. When it becomes flexible along the line, bend it to the required angle and hold it in a former or jig until it cools and sets."
+        },
+        {
+          "id": "mak-forming-x2",
+          "q": "Explain how laminating is used to make a curved wooden part.",
+          "marks": 4,
+          "cmd": "explain",
+          "scheme": [
+            "Thin layers/veneers are glued together",
+            "Clamped around/between a former (mould) of the required shape",
+            "Left until the glue sets",
+            "The layers hold the curve; strong because grain runs along the curve"
+          ],
+          "model": "Thin strips of veneer are coated with glue (such as PVA or synthetic resin) and clamped between the two halves of a former in the required curve. When the glue has set, the layers hold the shape, and the part is strong because the grain follows the curve."
+        },
+        {
+          "id": "mak-forming-x3",
+          "q": "Describe how vacuum forming produces a plastic tray.",
+          "marks": 5,
+          "cmd": "describe",
+          "scheme": [
+            "A mould/former with tapered sides is placed on the platen",
+            "A thermoplastic sheet (e.g. HIPS) is clamped above",
+            "The sheet is heated until soft",
+            "The platen is raised and air is sucked out",
+            "Atmospheric pressure forces the sheet over the mould; it cools and is removed and trimmed"
+          ],
+          "model": "A mould with tapered sides and rounded edges is put on the platen and a sheet of HIPS is clamped above it. The heater softens the sheet, then the mould is raised and the air is sucked out from underneath, so air pressure pulls the plastic tightly over the mould. Once it has cooled the tray is removed and trimmed."
         }
       ],
       "cards": [
@@ -3164,6 +3351,44 @@
             "Cooled in a water bath and cut to length"
           ],
           "model": "PVC granules are fed from a hopper into a heated barrel, where a rotating screw melts them and forces the plastic forward. It is pushed through a steel die shaped like the cross-section of the frame, producing a continuous length. This passes through a water cooling bath to harden and is cut to length."
+        },
+        {
+          "id": "mak-moulding-x1",
+          "q": "Describe the process of injection moulding.",
+          "marks": 5,
+          "cmd": "describe",
+          "scheme": [
+            "Plastic granules fed from a hopper",
+            "Heated and melted as a screw moves them along the barrel",
+            "Molten plastic forced/injected under pressure into a closed mould",
+            "Mould is cooled (water-cooled) so the plastic sets",
+            "Mould opens and ejector pins push out the part"
+          ],
+          "model": "Plastic granules drop from a hopper into a heated barrel, where a rotating screw carries them forward and melts them. The screw then rams the molten plastic under high pressure into a closed steel mould. The mould is cooled so the plastic sets, then it opens and ejector pins push the finished part out."
+        },
+        {
+          "id": "mak-moulding-x2",
+          "q": "Give two advantages and two disadvantages of injection moulding.",
+          "marks": 4,
+          "cmd": "state",
+          "scheme": [
+            "Fast cycle times / high volume",
+            "Complex, accurate shapes with good finish and little waste",
+            "Moulds are very expensive",
+            "Only economical for large quantities / long lead time for tooling"
+          ],
+          "model": "It is fast, with short cycle times suited to high volume production, and it makes complex, accurate parts with a good finish and little waste. However the moulds are extremely expensive, so it is only economical for very large quantities."
+        },
+        {
+          "id": "mak-moulding-x3",
+          "q": "Name a product made by blow moulding and one made by extrusion.",
+          "marks": 2,
+          "cmd": "state",
+          "scheme": [
+            "Blow moulding: plastic bottle / container",
+            "Extrusion: pipe / tube / rod / window frame section"
+          ],
+          "model": "Blow moulding: a plastic drinks bottle. Extrusion: a plastic pipe, such as a drainpipe."
         }
       ],
       "cards": [
@@ -3687,6 +3912,42 @@
             "Flex the casting out of the mould and trim / polish it"
           ],
           "model": "A master pattern of the paperweight is used to make a flexible silicone rubber mould. The polyester resin is mixed with the hardener or catalyst in the right amount. The object is placed in the mould and resin is poured in to embed and cover it completely. The resin is left to cure by a chemical reaction that gives off heat. Finally the hard casting is flexed out of the mould and trimmed and polished, wearing gloves and working with good ventilation."
+        },
+        {
+          "id": "mak-casting-x1",
+          "q": "Describe how a pewter keyring is cast using an MDF mould.",
+          "marks": 5,
+          "cmd": "describe",
+          "scheme": [
+            "Cut the shape from MDF layers and sandwich/clamp them with a pouring channel (sprue)",
+            "Melt the pewter in a ladle (low melting point, about 230 °C)",
+            "Pour steadily into the mould",
+            "Allow to cool and remove from the mould",
+            "Cut off the sprue and file/polish the casting; wear PPE"
+          ],
+          "model": "Cut the keyring shape out of a layer of MDF and clamp it between two other layers, with a channel for pouring. Melt pewter in a ladle; its low melting point makes this safe in school. Wearing gloves, apron and face shield, pour it steadily into the mould, let it cool, then remove the casting, cut off the sprue and file and polish it."
+        },
+        {
+          "id": "mak-casting-x2",
+          "q": "Explain why a pattern for sand casting has tapered sides.",
+          "marks": 2,
+          "cmd": "explain",
+          "scheme": [
+            "The taper (draft) lets the pattern be removed from the sand",
+            "Without damaging the mould cavity"
+          ],
+          "model": "The taper, called draft, lets the pattern be lifted out of the rammed sand without damaging the edges of the mould cavity."
+        },
+        {
+          "id": "mak-casting-x3",
+          "q": "State two reasons why pewter is used for casting in schools.",
+          "marks": 2,
+          "cmd": "state",
+          "scheme": [
+            "Low melting point so less energy and safer",
+            "Lead-free pewter is non-toxic / gives a good finish / can be cast in simple MDF moulds"
+          ],
+          "model": "It has a low melting point, so it needs little heat and is safer, and modern lead-free pewter is non-toxic and polishes to a good finish."
         }
       ],
       "cards": [
@@ -4283,6 +4544,42 @@
             "on end grain, which absorbs glue and bonds poorly"
           ],
           "model": "A butt joint has only a small gluing area, and that area is end grain, which soaks up the glue and gives a poor bond, so it breaks easily unless reinforced."
+        },
+        {
+          "id": "mak-joints-x1",
+          "q": "Explain why a mortise and tenon joint is suitable for the frame of a table.",
+          "marks": 3,
+          "cmd": "explain",
+          "scheme": [
+            "Large gluing area so very strong",
+            "Resists twisting/racking forces at the corner",
+            "Tenon is hidden/neat appearance"
+          ],
+          "model": "The tenon fits tightly into the mortise, giving a large gluing area, so the joint is very strong and resists the twisting forces at the leg and rail. The tenon is also hidden, so it looks neat."
+        },
+        {
+          "id": "mak-joints-x2",
+          "q": "Describe how a housing joint is cut for a shelf in a bookcase side.",
+          "marks": 4,
+          "cmd": "describe",
+          "scheme": [
+            "Mark out the width of the shelf and depth (about one third of thickness) using a square and marking gauge",
+            "Saw down the sides with a tenon saw to the depth",
+            "Remove the waste with a chisel (and mallet)",
+            "Clean the bottom flat with a hand router"
+          ],
+          "model": "Mark the shelf width across the side with a try square, and the depth, about a third of the thickness, with a marking gauge. Saw down both lines with a tenon saw to the depth, remove the waste with a chisel and mallet working from both edges, and level the bottom with a hand router."
+        },
+        {
+          "id": "mak-joints-x3",
+          "q": "Give one advantage of a dovetail joint and one disadvantage of a butt joint.",
+          "marks": 2,
+          "cmd": "state",
+          "scheme": [
+            "Dovetail: very strong mechanically, resists pulling apart in one direction / attractive",
+            "Butt joint: weak (small glue area, end grain) unless reinforced"
+          ],
+          "model": "A dovetail is mechanically very strong and cannot be pulled apart in one direction. A butt joint is weak because the glue area is small and on end grain."
         }
       ],
       "cards": [
@@ -5024,6 +5321,42 @@
             "(c) Nyloc nut or nut with a spring washer"
           ],
           "model": "(a) A black japanned tee hinge fixed with coach screws. (b) A KD leg fastening with a corner plate, hanger bolt and wing nut. (c) A nyloc nut, or a hexagon nut with a spring washer."
+        },
+        {
+          "id": "mak-components-x1",
+          "q": "Explain why knock-down (KD) fittings are used in flat-pack furniture.",
+          "marks": 3,
+          "cmd": "explain",
+          "scheme": [
+            "Furniture can be packed flat so transport and storage are cheaper",
+            "Customer can assemble with simple tools",
+            "Can be taken apart and reassembled when moving"
+          ],
+          "model": "Knock-down fittings let furniture be sold flat-packed, which saves space in transport and storage and lowers cost. The customer can put it together with simple tools and take it apart again to move it."
+        },
+        {
+          "id": "mak-components-x2",
+          "q": "Name a suitable fixing for each of the following and give a reason: (a) fixing a hinge to a wooden door, (b) joining two pieces of sheet metal permanently.",
+          "marks": 4,
+          "cmd": "state",
+          "scheme": [
+            "(a) Countersunk wood screws",
+            "Reason: sit flush with the hinge so the door closes / can be removed",
+            "(b) Pop rivets",
+            "Reason: quick, only need access from one side / permanent"
+          ],
+          "model": "(a) Countersunk wood screws, because their heads sit flush in the hinge so the door closes properly. (b) Pop rivets, because they are quick to fit and need access from only one side."
+        },
+        {
+          "id": "mak-components-x3",
+          "q": "State the difference between a machine screw and a self-tapping screw.",
+          "marks": 2,
+          "cmd": "state",
+          "scheme": [
+            "Machine screw needs a threaded hole or nut",
+            "Self-tapping screw cuts its own thread in plastic or thin sheet metal"
+          ],
+          "model": "A machine screw fits into a nut or a hole that has already been threaded, while a self-tapping screw cuts its own thread as it is screwed into plastic or thin sheet metal."
         }
       ],
       "cards": [
@@ -5593,6 +5926,44 @@
             "Hammer the tail with a ball-pein hammer and finish it with a snap to form a domed head"
           ],
           "model": "First drill matching holes through both sheets so that the holes line up. Push the rivet through so the tail sticks out by about 1.5 times the diameter of the rivet. Support the head of the rivet in a dolly or snap held in a vice, then use a rivet set to close the sheets together tightly. Finally hammer the tail with a ball-pein hammer to spread it, and finish it with a snap to form a neat domed head."
+        },
+        {
+          "id": "mak-heat-joining-x1",
+          "q": "Describe how two pieces of mild steel are brazed together.",
+          "marks": 5,
+          "cmd": "describe",
+          "scheme": [
+            "Clean the joint area (emery cloth) and fit it closely",
+            "Apply flux (borax) to the joint",
+            "Support it on firebricks in the brazing hearth",
+            "Heat with a gas torch to bright red",
+            "Apply brazing spelter/rod which melts and flows into the joint, then allow to cool"
+          ],
+          "model": "Clean the surfaces with emery cloth so they are bright, fit them closely and coat the joint with borax flux. Support the work on firebricks in the brazing hearth and heat it with the gas torch until it is bright red, then touch on the brazing rod so the spelter melts and flows into the joint. Leave it to cool."
+        },
+        {
+          "id": "mak-heat-joining-x2",
+          "q": "Explain the purpose of flux when soldering or brazing.",
+          "marks": 2,
+          "cmd": "explain",
+          "scheme": [
+            "Prevents oxidation of the metal when heated",
+            "Helps the solder/spelter flow and bond to the metal"
+          ],
+          "model": "Flux stops the hot metal from oxidising and helps the molten solder or spelter flow into the joint and bond with the metal."
+        },
+        {
+          "id": "mak-heat-joining-x3",
+          "q": "Compare soft soldering and welding in terms of strength and temperature.",
+          "marks": 4,
+          "cmd": "explain",
+          "scheme": [
+            "Soft soldering uses a low temperature (about 180–250 °C)",
+            "The base metal is not melted; solder is a filler",
+            "Welding melts the edges of the parent metal (very high temperature)",
+            "Welding is much stronger than soft soldering"
+          ],
+          "model": "Soft soldering works at a low temperature, around 200 °C, and only melts the solder, which acts as a glue-like filler, so the joint is fairly weak. Welding uses a very high temperature to melt the edges of the parent metal so they fuse together, giving a much stronger joint."
         }
       ],
       "cards": [
@@ -6143,6 +6514,41 @@
             "so the adhesive had not reached full strength or was unsuitable for the materials"
           ],
           "model": "If the surfaces were greasy or dusty the adhesive could not grip the material, so the bond was weak. If the joint was used before the full curing time, the adhesive had not reached its full strength and pulled apart."
+        },
+        {
+          "id": "mak-adhesives-x1",
+          "q": "Name a suitable adhesive for each joint: (a) wood to wood indoors, (b) acrylic to acrylic, (c) metal to wood.",
+          "marks": 3,
+          "cmd": "state",
+          "scheme": [
+            "(a) PVA",
+            "(b) Tensol cement / solvent cement (dichloromethane-based)",
+            "(c) Epoxy resin (e.g. Araldite) / contact adhesive"
+          ],
+          "model": "(a) PVA. (b) Tensol cement. (c) Epoxy resin."
+        },
+        {
+          "id": "mak-adhesives-x2",
+          "q": "Explain how epoxy resin is prepared and why it is useful for joining different materials.",
+          "marks": 3,
+          "cmd": "explain",
+          "scheme": [
+            "Two parts (resin and hardener) are mixed in equal amounts",
+            "Sets by chemical reaction, giving a very strong, rigid joint",
+            "Bonds most materials (metal, wood, plastic, ceramic) and fills gaps"
+          ],
+          "model": "Equal amounts of resin and hardener are mixed, and they set by a chemical reaction into a very strong, hard joint. Because it bonds almost any material and fills small gaps, it is ideal for joining different materials such as metal to wood."
+        },
+        {
+          "id": "mak-adhesives-x3",
+          "q": "State two safety precautions when using contact adhesive.",
+          "marks": 2,
+          "cmd": "state",
+          "scheme": [
+            "Use in a well-ventilated area (solvent fumes)",
+            "Keep away from flames / avoid skin contact, wear gloves"
+          ],
+          "model": "Use it in a well-ventilated area because the solvent fumes are harmful, and keep it away from flames because it is flammable."
         }
       ],
       "cards": [
@@ -6718,6 +7124,42 @@
             "Oil must be reapplied regularly / is easier to repair"
           ],
           "model": "Both finishes show and enhance the grain of the oak. Oil soaks into the wood and gives a natural look, but it must be reapplied regularly, although it is easier to repair. Polyurethane varnish forms a hard surface coating on top of the wood, so it resists heat and spilt liquids better and is more hard-wearing on a table that is used every day."
+        },
+        {
+          "id": "mak-finish-wood-x1",
+          "q": "Describe how to prepare and apply a varnish finish to a pine shelf.",
+          "marks": 5,
+          "cmd": "describe",
+          "scheme": [
+            "Remove marks/glue and sand with glasspaper working through finer grades along the grain",
+            "Remove dust with a cloth (tack cloth)",
+            "Apply a thin coat of varnish with a brush along the grain",
+            "Allow to dry, then lightly sand (cut back) between coats",
+            "Apply further coats for a durable finish"
+          ],
+          "model": "Remove pencil marks and glue, then sand along the grain through coarse to fine glasspaper and wipe off the dust. Brush on a thin coat of polyurethane varnish along the grain and let it dry, lightly rub it down with fine paper, and apply two or three more coats for a hard, durable finish."
+        },
+        {
+          "id": "mak-finish-wood-x2",
+          "q": "Give two reasons for applying a finish to wood.",
+          "marks": 2,
+          "cmd": "state",
+          "scheme": [
+            "Protects against moisture/rot/insects/dirt",
+            "Improves appearance / brings out the grain / easier to clean"
+          ],
+          "model": "To protect it from moisture, dirt and rot, and to improve its appearance by bringing out the grain."
+        },
+        {
+          "id": "mak-finish-wood-x3",
+          "q": "Name a suitable finish for a wooden salad bowl and explain why.",
+          "marks": 2,
+          "cmd": "explain",
+          "scheme": [
+            "Food-safe oil, e.g. olive oil / Danish oil (food safe) / vegetable oil",
+            "Non-toxic for contact with food and can be reapplied"
+          ],
+          "model": "A food-safe oil such as olive oil, because it is non-toxic for food contact and can easily be reapplied when the bowl is washed."
         }
       ],
       "cards": [
@@ -7332,6 +7774,44 @@
             "Paint is cheaper / easier in a workshop and gives colour but needs repainting"
           ],
           "model": "Galvanising coats the post in zinc, which corrodes in preference to the steel, so it is protected even where scratched and lasts many years with no maintenance. Paint is cheaper and can add colour, but once it chips the steel underneath starts to rust, so it needs regular repainting. For a fence post galvanising is the better choice."
+        },
+        {
+          "id": "mak-finish-metal-x1",
+          "q": "Describe how a mild steel part is plastic dip coated.",
+          "marks": 5,
+          "cmd": "describe",
+          "scheme": [
+            "Clean and degrease the metal",
+            "Heat in an oven to about 180–200 °C",
+            "Dip in a fluidising tank of plastic powder (air bubbling through)",
+            "Powder melts onto the hot metal",
+            "Return to the oven briefly to give a smooth glossy finish, then cool"
+          ],
+          "model": "Clean and degrease the steel, then heat it in an oven to about 200 °C. Dip it into the fluidising tank, where air keeps the plastic powder moving like a liquid, so the powder melts onto the hot metal. Put it back in the oven briefly so the coating flows smooth and glossy, then let it cool."
+        },
+        {
+          "id": "mak-finish-metal-x2",
+          "q": "Explain why aluminium does not need a protective finish in many uses, and name a finish that can be added to colour it.",
+          "marks": 3,
+          "cmd": "explain",
+          "scheme": [
+            "Aluminium forms a thin oxide layer on its surface",
+            "The oxide layer protects it from further corrosion (self-finishing)",
+            "Anodising adds a thicker, coloured oxide layer"
+          ],
+          "model": "Aluminium reacts with oxygen to form a thin oxide layer that protects it from further corrosion, so it is self-finishing. Anodising thickens this oxide layer and can dye it in bright colours."
+        },
+        {
+          "id": "mak-finish-metal-x3",
+          "q": "Describe how the edge of an acrylic part is finished to a high polish.",
+          "marks": 3,
+          "cmd": "describe",
+          "scheme": [
+            "File the edge flat and draw file it",
+            "Smooth with wet and dry paper (fine grades, used wet)",
+            "Polish with a polishing compound (e.g. Brasso/acrylic polish) or on a buffing wheel"
+          ],
+          "model": "File the edge straight and draw file it, smooth out the marks with progressively finer wet and dry paper used wet, then polish it with acrylic polish on a cloth or a buffing wheel until it is clear."
         }
       ],
       "cards": [
@@ -7901,6 +8381,44 @@
             "because children chew toys and could be poisoned or choke"
           ],
           "model": "All edges and corners are rounded and gaps avoided, so the child cannot be cut or have fingers trapped. The toy is finished with non-toxic paint and has no small parts that could come off, because young children put toys in their mouths and could be poisoned or choke."
+        },
+        {
+          "id": "mak-safety-x1",
+          "q": "State three safety precautions when using a centre lathe.",
+          "marks": 3,
+          "cmd": "state",
+          "scheme": [
+            "Wear goggles/face shield",
+            "Tie back hair, remove loose clothing/jewellery, apron tucked in",
+            "Remove the chuck key before switching on",
+            "Use guards / never leave running unattended / stop before measuring (any three)"
+          ],
+          "model": "Wear goggles, tie back long hair and remove loose clothing, and always remove the chuck key before switching on."
+        },
+        {
+          "id": "mak-safety-x2",
+          "q": "Explain why a risk assessment is carried out before using a new process.",
+          "marks": 3,
+          "cmd": "explain",
+          "scheme": [
+            "Identifies the hazards",
+            "Judges the risk/likelihood and severity of harm",
+            "Sets control measures (PPE, guards, training) to reduce risk"
+          ],
+          "model": "A risk assessment identifies the hazards of the process, judges how likely and how serious any harm would be, and sets control measures such as guards, PPE and training to reduce the risk."
+        },
+        {
+          "id": "mak-safety-x3",
+          "q": "Name the PPE needed when casting pewter and explain why each item is needed.",
+          "marks": 4,
+          "cmd": "explain",
+          "scheme": [
+            "Face shield/goggles",
+            "Protects eyes from splashes of molten metal",
+            "Heat-resistant gloves / leather apron / leather spats",
+            "Protects skin from burns and splashes"
+          ],
+          "model": "A face shield, to protect the eyes and face from splashes of molten metal, and leather gauntlets and an apron, to protect the hands and body from burns."
         }
       ],
       "cards": [
@@ -8463,6 +8981,43 @@
             "Each cycle is fast and needs little labour, giving identical parts"
           ],
           "model": "The moulds and dies, called the tooling, are very expensive to make. This tooling cost is shared across the number of products made, so with large numbers the cost per product becomes low, whereas a small batch would make each one very expensive. Each cycle is also fast and needs little labour, giving identical parts."
+        },
+        {
+          "id": "mak-industry-x1",
+          "q": "Explain how jigs and templates help when making many identical parts.",
+          "marks": 4,
+          "cmd": "explain",
+          "scheme": [
+            "Template: a shape drawn round to mark out the same shape repeatedly",
+            "Jig: holds the work/guides the tool so cuts or holes are in the same place",
+            "Every part is identical / accurate",
+            "Faster and less skill needed, reducing cost"
+          ],
+          "model": "A template is a pattern that is drawn round so every part is marked out the same. A jig holds the work or guides the tool, such as a drilling jig that places holes in exactly the same position. Both make the parts identical and quicker to produce, with less skill needed."
+        },
+        {
+          "id": "mak-industry-x2",
+          "q": "Give two advantages and two disadvantages of using robots on a production line.",
+          "marks": 4,
+          "cmd": "state",
+          "scheme": [
+            "Work continuously without breaks / faster",
+            "Very accurate and consistent quality / can do dangerous jobs",
+            "High initial cost / maintenance",
+            "Fewer jobs for people / cannot adapt like humans"
+          ],
+          "model": "Robots can work continuously without breaks, so production is faster, and they produce consistent, accurate work, including dangerous tasks. However they have a high initial cost and need maintenance, and they replace human jobs."
+        },
+        {
+          "id": "mak-industry-x3",
+          "q": "Describe what is meant by just-in-time (JIT) manufacturing.",
+          "marks": 2,
+          "cmd": "describe",
+          "scheme": [
+            "Materials/components arrive exactly when needed for production",
+            "So little stock is stored, saving space and money"
+          ],
+          "model": "Just-in-time means materials and parts are delivered just as they are needed on the production line, so the factory keeps very little stock, saving space and money."
         }
       ],
       "cards": [
@@ -9072,6 +9627,43 @@
             "Supports just-in-time so materials arrive as needed"
           ],
           "model": "Materials and products are tagged with barcodes or RFID, so computers track stock levels as items are used. When stock falls below a set level the system reorders automatically, which supports just-in-time delivery so materials arrive just as they are needed."
+        },
+        {
+          "id": "mak-production-x1",
+          "q": "Describe the difference between one-off, batch and mass production, giving a product example for each.",
+          "marks": 6,
+          "cmd": "describe",
+          "scheme": [
+            "One-off: a single product made to order",
+            "Example: a made-to-measure / bespoke table or a prototype",
+            "Batch: a set quantity of identical products made at once, can switch to another batch",
+            "Example: 50 restaurant chairs / bread",
+            "Mass: very large numbers made continuously on a production line",
+            "Example: plastic bottles, cars"
+          ],
+          "model": "One-off production makes a single product to a customer's order, such as a made-to-measure kitchen table. Batch production makes a set number of identical items, such as 50 restaurant chairs, before the line is changed to another batch. Mass production makes huge numbers continuously on a production line, such as plastic drinks bottles."
+        },
+        {
+          "id": "mak-production-x2",
+          "q": "Explain the difference between quality control and quality assurance.",
+          "marks": 2,
+          "cmd": "explain",
+          "scheme": [
+            "Quality control: checking/testing the product or parts at stages against standards",
+            "Quality assurance: the whole system/procedures set up to make sure quality is achieved throughout"
+          ],
+          "model": "Quality control is checking parts and products at stages, for example measuring them, to see they meet the standard. Quality assurance is the overall system of procedures, training and standards that makes sure quality is built in throughout production."
+        },
+        {
+          "id": "mak-production-x3",
+          "q": "Explain why a tolerance is given on a dimension, e.g. 50 mm ± 0.5 mm.",
+          "marks": 2,
+          "cmd": "explain",
+          "scheme": [
+            "It is impossible to make every part exactly the same size",
+            "Tolerance gives the acceptable range so parts still fit and work"
+          ],
+          "model": "No part can be made exactly to size every time, so the tolerance sets the acceptable range, here 49.5 to 50.5 mm, within which the part will still fit and work."
         }
       ],
       "cards": [
@@ -9631,6 +10223,42 @@
             "Judgement: good value for light use, less durable than solid wood"
           ],
           "model": "Chipboard is cheap, stable and available in large sheets, and its melamine facing gives a hard-wearing surface that is easy to clean. CNC machines cut and drill every part accurately, so it can be mass produced, and knock-down fittings let it pack flat, cutting transport and storage costs. However, chipboard is heavy, swells and breaks down if it gets wet and holds screws poorly, so the joints may loosen when it is moved. Overall it is good value for light use but will not last as long as solid timber furniture."
+        },
+        {
+          "id": "mak-analysis-x1",
+          "q": "Describe the stages of a product's life cycle and how the environmental impact can be reduced at the end of its life.",
+          "marks": 4,
+          "cmd": "describe",
+          "scheme": [
+            "Extraction of raw materials and processing",
+            "Manufacture and transport",
+            "Use (energy, maintenance)",
+            "Disposal: recycle, reuse or repair rather than landfill"
+          ],
+          "model": "A product's life goes from extracting and processing the raw materials, to manufacture and transport, to its use, when it uses energy and needs maintenance, and finally disposal. At the end of its life its impact is reduced by repairing or reusing it, or by separating the materials so they can be recycled instead of going to landfill."
+        },
+        {
+          "id": "mak-analysis-x2",
+          "q": "Explain why a manufacturer might choose a polymer instead of a metal for the casing of a hairdryer.",
+          "marks": 3,
+          "cmd": "explain",
+          "scheme": [
+            "Polymer is an electrical insulator, so safer",
+            "Lighter and can be injection moulded in complex shapes cheaply",
+            "Thermal insulator / can be coloured, no need for a finish"
+          ],
+          "model": "A polymer such as ABS is an electrical insulator, making the hairdryer safer, and it is lighter than metal. It can be injection moulded into complex shapes in one step and is self-coloured, so it is cheaper to produce."
+        },
+        {
+          "id": "mak-analysis-x3",
+          "q": "Suggest two reasons why a product might fail in use.",
+          "marks": 2,
+          "cmd": "state",
+          "scheme": [
+            "Wrong material choice/weak material for the forces",
+            "Poor manufacture/joints, or misuse/wear over time, or poor design"
+          ],
+          "model": "The material may not be strong enough for the forces in use, or the joints may have been poorly made."
         }
       ],
       "cards": [
@@ -10203,6 +10831,42 @@
             "Disadvantage: file size limits / risk of hacking or wrong recipient"
           ],
           "model": "Email is fast and cheap and reaches the client anywhere, and it can carry renderings and CAD files while keeping a dated written record. However, the client may misunderstand written comments or reply slowly, and large files may be too big to attach or the email could be hacked or sent to the wrong person."
+        },
+        {
+          "id": "mak-technology-x1",
+          "q": "Explain how CAD/CAM is used to make a batch of identical acrylic signs.",
+          "marks": 4,
+          "cmd": "explain",
+          "scheme": [
+            "Sign designed on CAD (2D design) software",
+            "File sent to a CAM machine (laser cutter/CNC router)",
+            "Machine cuts/engraves automatically from the file",
+            "Every sign identical; can repeat quickly with little labour"
+          ],
+          "model": "The sign is drawn in 2D CAD software, and the file is sent to a laser cutter, which cuts and engraves the acrylic automatically. Because the machine follows the same file, every sign is identical and the batch can be made quickly with little labour."
+        },
+        {
+          "id": "mak-technology-x2",
+          "q": "Describe how 3D printing (fused deposition modelling) builds a part.",
+          "marks": 3,
+          "cmd": "describe",
+          "scheme": [
+            "A CAD model is sliced into thin layers",
+            "Plastic filament (e.g. PLA) is heated and extruded through a nozzle",
+            "Built up layer by layer onto the build plate until complete"
+          ],
+          "model": "A CAD model is sliced into thin layers by software. The printer melts plastic filament such as PLA and extrudes it through a moving nozzle, building the part up one layer at a time onto the build plate."
+        },
+        {
+          "id": "mak-technology-x3",
+          "q": "Give two advantages of rapid prototyping for a designer.",
+          "marks": 2,
+          "cmd": "state",
+          "scheme": [
+            "Physical models made quickly to test fit/function/appearance",
+            "Changes can be tested cheaply before expensive tooling/manufacture"
+          ],
+          "model": "Designers can quickly get a physical model to test fit, function and appearance, and they can try changes cheaply before paying for expensive moulds."
         }
       ],
       "cards": [

@@ -88,6 +88,10 @@ a.next-card:hover, .job:hover, a.tool-card:hover, .paper-jump a:hover, .spec-pn 
 html[data-dl-theme="sunset"] { --blue: #c2410c; --blue-d: #9a3412; --blue-l: #fde3d3; --blue-ll: #fff4ec; --sky: #fbf1ea; --sky-2: #f6e3d6; --line: #efd9c9; --line-2: #e3bfa6; --paper-2: #fffaf6; --warm: #b45309; --warm-d: #7c2d12; --warm-l: #fff4e5; }
 html[data-dl-theme="violet"] { --blue: #6d28d9; --blue-d: #4c1d95; --blue-l: #ebe3fd; --blue-ll: #f6f2ff; --sky: #f2eefb; --sky-2: #e6def7; --line: #ddd3f1; --line-2: #c3b3e8; --paper-2: #faf8ff; }
 html[data-dl-theme="carbon"] { --blue: #1f2937; --blue-d: #0b0f14; --blue-l: #e3e6ea; --blue-ll: #f2f3f5; --sky: #eceef1; --sky-2: #e0e3e7; --line: #d5d9df; --line-2: #b6bcc5; --paper-2: #f7f8f9; }
+html[data-dl-theme="ocean"] { --blue: #0e7490; --blue-d: #155e75; --blue-l: #cff1f7; --blue-ll: #eefafc; --sky: #edf6f8; --sky-2: #dcedf1; --line: #d3e7ec; --line-2: #a9d3dd; --paper-2: #f8fcfd; }
+html[data-dl-theme="forest"] { --blue: #15803d; --blue-d: #14532d; --blue-l: #d7f2df; --blue-ll: #f0faf3; --sky: #f0f6f1; --sky-2: #e0ede3; --line: #d5e6d9; --line-2: #add2b6; --paper-2: #f9fcfa; }
+html[data-dl-theme="rose"] { --blue: #be185d; --blue-d: #831843; --blue-l: #fbdbe8; --blue-ll: #fff3f8; --sky: #fbf1f5; --sky-2: #f5e1ea; --line: #eed6e1; --line-2: #e0afc5; --paper-2: #fffafc; }
+html[data-dl-theme="obsidian"] { --blue: #a16207; --blue-d: #1c1917; --blue-l: #f2e6c6; --blue-ll: #faf5e8; --sky: #f1efea; --sky-2: #e2ded4; --line: #dcd6c8; --line-2: #c2b48c; --paper-2: #faf9f6; }
 html[data-dl-theme="gold"] { --blue: #a16207; --blue-d: #854d0e; --blue-l: #fbecc4; --blue-ll: #fdf7e6; --sky: #f8f3e6; --sky-2: #f0e7cf; --line: #eadfc2; --line-2: #d9c48f; --paper-2: #fffcf3; }
 html:is([data-dl-theme]:not([data-dl-theme=""]), [data-dl-holiday]) {
   --shadow-up: 0 1px 0 rgba(15, 33, 56, .05), 0 4px 10px -4px rgba(15, 33, 56, .12), 0 22px 40px -24px color-mix(in srgb, var(--blue) 50%, transparent); }
@@ -118,6 +122,11 @@ html[data-dl-theme="sunset"] { --tdk: #7c2d12; --tdk2: #9a3412; }
 html[data-dl-theme="violet"] { --tdk: #3b0764; --tdk2: #5b21b6; }
 html[data-dl-theme="carbon"] { --tdk: #0b0f14; --tdk2: #1f2937; }
 html[data-dl-theme="gold"] { --tdk: #713f12; --tdk2: #854d0e; }
+html[data-dl-theme="ocean"] { --tdk: #083344; --tdk2: #155e75; }
+html[data-dl-theme="forest"] { --tdk: #052e16; --tdk2: #14532d; }
+html[data-dl-theme="rose"] { --tdk: #500724; --tdk2: #831843; }
+html[data-dl-theme="obsidian"] { --tdk: #0a0a0a; --tdk2: #292524; }
+html[data-dl-theme="obsidian"] .reg-paper { background-image: linear-gradient(100deg, #0a0a0a, #292524 70%, #a16207); }
 html:is([data-dl-theme]:not([data-dl-theme=""]), [data-dl-holiday]) :is(.check, .lab-card, .wq-marks, .wl-m, .clock, .chip[aria-pressed="true"]) { background-color: var(--tdk); border-color: var(--tdk); }
 html:is([data-dl-theme]:not([data-dl-theme=""]), [data-dl-holiday]) .reg-paper { background-color: var(--tdk); background-image: linear-gradient(100deg, var(--tdk), var(--tdk2)); }
 html:is([data-dl-theme]:not([data-dl-theme=""]), [data-dl-holiday]) .reg-paper small { color: color-mix(in srgb, #fff 70%, var(--blue-l)); }

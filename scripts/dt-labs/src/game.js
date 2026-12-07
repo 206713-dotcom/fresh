@@ -6,6 +6,22 @@ const FP = () => window.FreshPoints || null;
 /* a stand-in wallet if gis-points.js is not on the page: progress still saves, points just are not counted */
 const NO_WALLET = { balance: () => 0, adjust: a => a > 0, write: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
 let CORE = null;
+/* more to buy: tools, frames, titles, themes, and a few legendary pieces for the very top of the board */
+const EXTRA_SHOP = [
+  ['av_ruler', 'Set Square', 'avatar', '📐', 50, 'Exactly 90 degrees.'], ['av_hammer', 'Hammer', 'avatar', '🔨', 70, 'Hit the target.'], ['av_brick', 'Brick', 'avatar', '🧱', 70, 'Strong in compression.'],
+  ['av_magnet', 'Magnet', 'avatar', '🧲', 90, 'Ferrous only.'], ['av_bulb', 'Bright Idea', 'avatar', '💡', 110, 'Design brief solved.'], ['av_chain', 'Chain', 'avatar', '⛓️', 130, 'Strong in tension.'],
+  ['av_atom', 'Atom', 'avatar', '⚛️', 180, 'Smart materials.'], ['av_ufo', 'Prototype', 'avatar', '🛸', 260, 'Rapid prototyped.'], ['av_dragon', 'Dragon', 'avatar', '🐉', 420, 'Breathes brazing flame.'],
+  ['av_trophy', 'Trophy', 'avatar', '🏆', 600, 'Top of the year.'],
+  ['fr_walnut', 'Walnut frame', 'frame', 'walnut', 160, 'Polished hardwood.'], ['fr_copper', 'Copper frame', 'frame', 'copper', 220, 'Annealed and bright.'],
+  ['fr_ice', 'Ice frame', 'frame', 'ice', 320, 'Cool under pressure.'], ['fr_carbonfibre', 'Carbon fibre frame', 'frame', 'carbonfibre', 450, 'Woven composite.'],
+  ['fr_lava', 'Lava frame', 'frame', 'lava', 700, 'Fresh from the furnace.'], ['fr_holo', 'Holographic frame', 'frame', 'holo', 1200, 'Shifts with the light.'],
+  ['ti_grain', 'Grain Whisperer', 'title', 'Grain Whisperer', 120, ''], ['ti_tol', 'Tolerance Tamer', 'title', 'Tolerance Tamer', 160, ''], ['ti_heat', 'Heat Treat Hero', 'title', 'Heat Treat Hero', 180, ''],
+  ['ti_mock', 'Mock Slayer', 'title', 'Mock Slayer', 250, ''], ['ti_dove', 'Dovetail Duke', 'title', 'Dovetail Duke', 300, ''], ['ti_arch', 'Blueprint Architect', 'title', 'Blueprint Architect', 450, ''],
+  ['th_ocean', 'Ocean theme', 'theme', 'ocean', 350, 'Deep sea teal.'], ['th_forest', 'Forest theme', 'theme', 'forest', 350, 'FSC-certified green.'], ['th_rose', 'Rose theme', 'theme', 'rose', 350, 'Soft pink and plum.'],
+  ['fr_mythic', 'Mythic Forge frame', 'frame', 'mythic', 25000, 'Legendary. Forged from every metal in the workshop.'],
+  ['ti_legend', 'Legend of the Workshop', 'title', 'Legend of the Workshop', 15000, 'Legendary. For students who have done it all.'],
+  ['th_obsidian', 'Obsidian theme', 'theme', 'obsidian', 50000, 'Legendary. Black volcanic glass with molten gold.']
+];
 function localCore(points) {
   if (CORE && !points) return CORE; let S = lget(LKEY.db, {}) || {};
   const save = () => { if (points) { points.write(LKEY.db, S); return; } try { localStorage.setItem(LKEY.db, JSON.stringify(S)); } catch (e) { } };
@@ -19,6 +35,8 @@ function localCore(points) {
   const uuid = () => { try { return crypto.randomUUID(); } catch (e) { return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => (Math.random() * 16 | 0).toString(16)); } };
   const env = { db, local: true, demo: false, points, balance: () => points ? points.balance() : (FP() ? FP().balance() : 0), now: () => Date.now(), uuid, hash, sendMail() { }, cfg: { SITE_NAME: 'RM Revise', SITE_URL: '', DOMAIN: 'device', OWNER_EMAILS: [], SESSION_DAYS: 30, TZ_HOURS: 8 } };
   const handle = RMCore(env); handle({ action: '_init' });
+  /* items added after the original shop: put into every device's shop once, without touching what students own */
+  if (!points) { const have = new Set(db.rows('shop').map(r => r.id)); EXTRA_SHOP.forEach(([id, name, type, value, price, desc]) => { if (!have.has(id)) db.insert('shop', ['id', 'name', 'type', 'value', 'price', 'active', 'desc'], { id, name, type, value, price, active: 'true', desc }); }); }
   const core = { handle, db, raw: () => S, replace(n) { S = n || {}; save(); CORE = null; } };
   if (!points) CORE = core;
   return core;
