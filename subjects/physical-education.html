@@ -9,8 +9,9 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../gis-points.css?v=6">
   <link rel="stylesheet" href="../fresh-subject-header.css?v=2">
-  <link rel="stylesheet" href="physical-education/study.css?v=3">
+  <link rel="stylesheet" href="physical-education/study.css?v=pe-upgrades">
   <script defer src="../gis-points.js?v=9"></script>
+  <script type="module" src="physical-education/overview.mjs"></script>
 </head>
 <body class="pe">
   <a class="skip" href="#main">Skip to content</a>
@@ -26,6 +27,7 @@
 <a href="physical-education/quiz.html">Multiple-choice quiz</a>
 <a href="physical-education/written.html">Longer answers</a>
 <a href="physical-education/coursework.html">Coursework advice</a>
+      <a href="physical-education/mock.html">Paper 1 mock</a>
     </div>
   </nav>
   <main id="main" class="wrap">
@@ -38,6 +40,15 @@
       </div>
       <div class="pe-hero-image" aria-hidden="true"></div>
     </header>
+    <section id="pe-progress-summary" class="pe-panel" aria-labelledby="pe-progress-heading" hidden>
+      <h2 id="pe-progress-heading">Your PE study</h2>
+      <p id="pe-progress-copy"></p>
+      <div class="pe-actions">
+        <a id="pe-resume" class="pe-button" href="physical-education/learn.html#lesson-1">Continue studying</a>
+        <a href="physical-education/quiz.html?review=1">Review mistakes</a>
+        <a href="physical-education/coursework.html">Open coursework plan</a>
+      </div>
+    </section>
     <section id="revision" class="pe-routes" aria-label="Choose how to study">
       <a class="pe-route pe-route-learn" href="physical-education/learn.html">
         <h2>Theory lessons</h2>
@@ -60,6 +71,7 @@
         <span>Plan coursework</span>
       </a>
     </section>
+    <p><a href="physical-education/mock.html">Try a full Paper 1 mock or short timed practice</a></p>
     <section class="pe-exam-strip" aria-label="Assessment at a glance">
       <div><p class="pe-kicker">Paper 1 · 50%</p><p><strong>Theory</strong> · 1 hour 45 minutes · 100 marks</p></div>
       <div><p class="pe-kicker">Component 2 · 50%</p><p><strong>Coursework</strong> · 4 practical activities</p></div>

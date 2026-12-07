@@ -9,9 +9,9 @@
   <link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="../../gis-points.css?v=6">
   <link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
-  <link rel="stylesheet" href="study.css?v=3">
+  <link rel="stylesheet" href="study.css?v=pe-upgrades">
   <script defer src="../../gis-points.js?v=9"></script>
-  <script defer src="coursework.js"></script>
+  <script type="module" src="coursework.js?v=pe-upgrades"></script>
 </head>
 <body class="pe">
   <a class="skip" href="#main">Skip to content</a>
@@ -27,6 +27,7 @@
 <a href="quiz.html">Multiple-choice quiz</a>
 <a href="written.html">Longer answers</a>
 <a href="coursework.html" aria-current="page">Coursework advice</a>
+      <a href="mock.html">Paper 1 mock</a>
     </div>
   </nav>
   <main id="main" class="wrap">
@@ -45,7 +46,10 @@
       <p>Use the 2025–2028 activity list to check your combination. Confirm your choices and assessment criteria with your teacher.</p>
       <noscript><p>Enable JavaScript for the planner. You can still use the advice and official resources below.</p></noscript>
       <form id="coursework-plan" hidden>
-        <div id="activity-slots" class="pe-activity-grid"></div>
+        <div class="pe-controls"><label>Exam year <select id="coursework-year" name="year">
+            <option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option>
+          </select></label><a id="coursework-syllabus">Exam-year syllabus and activity list</a></div>
+          <div id="activity-slots" class="pe-activity-grid"></div>
         <p id="activity-status" class="pe-bank-status" role="status"></p>
         <fieldset class="pe-evidence">
           <legend>Evidence readiness</legend>
@@ -55,7 +59,13 @@
           <label><input type="checkbox" name="evidence"> I understand the school’s instructions for recording and submitting evidence.</label>
         </fieldset>
         <p id="evidence-status" class="pe-bank-status" role="status"></p>
-        <p id="plan-storage">Your plan is saved in this browser.</p>
+        <div class="pe-actions">
+          <button type="button" class="pe-button pe-secondary" id="plan-print">Print plan</button>
+          <button type="button" class="pe-button pe-secondary" id="plan-export">Export plan</button>
+          <button type="button" class="pe-button pe-secondary" id="plan-import">Restore plan</button>
+          <input id="plan-file" type="file" accept=".json,application/json" hidden>
+        </div>
+        <p id="plan-storage" role="status">Your plan is saved in this browser.</p>
       </form>
     </section>
     <div class="pe-written-grid">

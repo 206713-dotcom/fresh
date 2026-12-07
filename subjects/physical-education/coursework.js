@@ -1,3 +1,5 @@
+import { read, write, downloadBackup } from './progress.mjs';
+
 (() => {
   const categories = {
     Games: [
@@ -22,17 +24,26 @@
   const activityStatus = document.querySelector('#activity-status');
   const evidenceStatus = document.querySelector('#evidence-status');
   const storageNote = document.querySelector('#plan-storage');
-  const key = 'fresh:pe:coursework-plan:v1';
-  const saved = loadPlan();
+  const key = 'coursework-plan:v1';
+  const saved = read(key, {});
+  const year = document.querySelector('#coursework-year');
+  const syllabus = document.querySelector('#coursework-syllabus');
+  const docs = Object.fromEntries([2025, 2026, 2027, 2028].map(value => [value,
+    'https://www.cambridgeinternational.org/Images/' + (value < 2027 ? '664604-2025-2026' : '721298-2027-2028') + '-syllabus.pdf']));
+  year.value = Object.hasOwn(docs, saved.year) ? saved.year : '2027';
 
-  function loadPlan() {
-    try {
-      const value = JSON.parse(localStorage.getItem(key) || '{}');
-      return value && typeof value === 'object' ? value : {};
-    } catch {
-      storageNote.textContent = 'Your plan is available for this visit.';
-      return {};
-    }
+  function field(slot, index, name, title, type = 'text') {
+    const label = document.createElement('label');
+    label.textContent = title;
+    const input = document.createElement('input');
+    input.type = type;
+    input.name = name + '-' + index;
+    input.maxLength = 240;
+    if (type === 'checkbox') input.checked = saved[input.name] === true;
+    else input.value = typeof saved[input.name] === 'string' ? saved[input.name] : '';
+    label.append(input);
+    slot.append(label);
+    return input;
   }
 
   const activities = Array.from({ length: 4 }, (_, index) => {
@@ -64,14 +75,58 @@
     chooseLabel.append(choose);
     goalLabel.append(goal);
     slot.append(legend, chooseLabel, goalLabel);
+    field(slot, index, 'baseline', 'Baseline (score, time or repetitions)');
+    field(slot, index, 'practice', 'Next practice date', 'date');
+    field(slot, index, 'assessment', 'Assessment date', 'date');
+    field(slot, index, 'venue', 'Venue and equipment');
+    field(slot, index, 'feedback', 'Teacher feedback or next step');
+    field(slot, index, 'approved-activity', 'Activity approved by teacher', 'checkbox');
+    field(slot, index, 'evidence-location', 'Evidence status or school storage location');
+    const backup = field(slot, index, 'backup', 'Backup activity to confirm with your teacher');
+    backup.setAttribute('list', 'pe-approved-activities');
+    const examples = {
+      Games: 'Practise a specific technique and demonstrate when you use it in a game.',
+      'Gymnastic Activities': 'Check the required routine, linked movements and safe supervision.',
+      'Dance Activities': 'Ask how timing, transitions and performance quality will be assessed.',
+      'Athletic Activities': 'Record the event, technique and a comparable measure of performance.',
+      'Outdoor and Adventurous Activities': 'Confirm the environment, equipment and the skills your teacher can assess.',
+      Swimming: 'Confirm the event, stroke or performance sequence and assessment conditions.',
+      'Combat Activities': 'Agree which techniques to demonstrate under your teacher’s supervision.'
+    };
+    const guidance = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = 'Activity checklist';
+    const details = document.createElement('p');
+    const reference = document.createElement('a');
+    reference.textContent = 'Open exam-year Cambridge criteria';
+    function describe() {
+      const category = categoryByActivity.get(choose.value);
+      details.textContent = category ? choose.value + ' · ' + category +
+        '. ' + examples[category] + ' Confirm the activity-specific criteria and recording requirements with your teacher.' :
+        'Choose an activity to see its category and prepare the evidence.';
+      reference.href = docs[year.value];
+    }
+    choose.addEventListener('change', describe);
+    year.addEventListener('change', describe);
+    describe();
+    guidance.append(summary, details, reference);
+    slot.append(guidance);
     slots.append(slot);
     return choose;
   });
 
-  const checks = Array.from(form.querySelectorAll('input[type="checkbox"]'));
+  const approvedList = document.createElement('datalist');
+  approvedList.id = 'pe-approved-activities';
+  for (const activity of categoryByActivity.keys()) approvedList.append(new Option(activity));
+  slots.after(approvedList);
+
+  const checks = Array.from(form.querySelectorAll('.pe-evidence input[type="checkbox"]'));
   checks.forEach((box) => { box.checked = saved[box.name] === true; });
 
   function updateAdvice() {
+    syllabus.href = docs[year.value];
+    syllabus.textContent = 'Cambridge ' + year.value + ' syllabus and activity list';
+    const approved = form.querySelectorAll('[name^="approved-activity-"]:checked').length;
     const chosen = activities.map((select) => select.value).filter(Boolean);
     const distinct = new Set(chosen);
     const represented = new Set(chosen.map((activity) => categoryByActivity.get(activity)));
@@ -86,23 +141,51 @@
       activityStatus.textContent = 'Four activities across ' + represented.size +
         ' categories. Ask your teacher to confirm your choices and assessment arrangements.';
     }
+    const warning = [];
+    for (let index = 0; index < activities.length; index++) {
+      const backup = form.elements.namedItem('backup-' + index).value.trim();
+      if (!backup) continue;
+      const replacement = activities.map((activity, slot) => slot === index ? backup : activity.value).filter(Boolean);
+      if (!categoryByActivity.has(backup)) warning.push('Check that backup ' + (index + 1) + ' matches an approved activity.');
+      else if (new Set(replacement).size < replacement.length) warning.push('Backup ' + (index + 1) + ' would duplicate another activity.');
+      else if (replacement.length === 4 && new Set(replacement.map(activity => categoryByActivity.get(activity))).size < 2)
+        warning.push('Backup ' + (index + 1) + ' would leave all activities in one category.');
+    }
+    if (warning.length) activityStatus.textContent += ' ' + warning.join(' ');
     const ready = checks.filter((box) => box.checked).length;
-    evidenceStatus.textContent = ready + ' of ' + checks.length + ' evidence preparations complete.';
+    evidenceStatus.textContent = ready + ' of ' + checks.length + ' evidence preparations complete. ' + approved + ' of 4 activities approved by your teacher.';
   }
 
   form.addEventListener('submit', (event) => event.preventDefault());
+  function values() {
+    return Object.fromEntries(Array.from(form.elements).filter(field => field.name)
+      .map(field => [field.name, field.type === 'checkbox' ? field.checked : field.value]));
+  }
   form.addEventListener('input', () => {
-    const values = Object.fromEntries(Array.from(form.elements)
-      .filter((field) => field.name)
-      .map((field) => [field.name, field.type === 'checkbox' ? field.checked : field.value]));
-    try {
-      localStorage.setItem(key, JSON.stringify(values));
-    } catch {
-      storageNote.textContent = 'Your plan is available for this visit.';
-    }
+    storageNote.textContent = write(key, values()) ? 'Your plan is saved in this browser.' : 'Your plan is available for this visit. Export it before leaving.';
     updateAdvice();
   });
-
+  document.querySelector('#plan-print').addEventListener('click', () => window.print());
+  document.querySelector('#plan-export').addEventListener('click', () => downloadBackup('fresh-pe-coursework.json', { version: 1, plan: values() }));
+  const file = document.querySelector('#plan-file');
+  document.querySelector('#plan-import').addEventListener('click', () => file.click());
+  file.addEventListener('change', async () => {
+    const selected = file.files[0];
+    file.value = '';
+    if (!selected) return;
+    try {
+      if (selected.size > 50000) throw new Error();
+      const { version, plan } = JSON.parse(await selected.text());
+      const current = values();
+      if (version !== 1 || !plan || !Object.hasOwn(docs, plan.year) ||
+          Object.entries(plan).some(([name, value]) => !Object.hasOwn(current, name) || typeof value !== typeof current[name])) throw new Error();
+      if (!window.confirm('Replace the coursework plan on this device with this backup?')) return;
+      if (write(key, plan)) location.reload();
+      else storageNote.textContent = 'Browser storage is unavailable. Keep the backup file.';
+    } catch {
+      storageNote.textContent = 'Choose a valid Fresh PE coursework backup.';
+    }
+  });
   updateAdvice();
   form.hidden = false;
 })();

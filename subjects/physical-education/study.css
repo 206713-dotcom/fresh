@@ -255,3 +255,36 @@ body.pe {
   .pe-controls { align-items: stretch; }
   .pe-controls label { max-width: 100%; }
 }
+
+/* Study progress, practical planning and Paper 1 practice */
+.pe [hidden] { display: none !important; }
+.pe #pe-progress-summary { margin-block: 1.25rem; }
+.pe .pe-objective { display: block; margin-block: .4rem; }
+.pe .pe-learning-figure { margin: 1rem 0; }
+.pe .pe-learning-figure figcaption { font-weight: 750; }
+.pe .pe-diagram { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr)); gap: .5rem; list-style: none; padding: 0; }
+.pe .pe-diagram li { border: 1px solid currentColor; border-radius: .5rem; padding: .65rem; display: flex; flex-direction: column; gap: .3rem; }
+.pe .pe-diagram-number { font-weight: 750; }
+.pe .pe-hide-labels .pe-diagram-label { visibility: hidden; }
+.pe .pe-syllabus :is(input, select) { width: 100%; }
+.pe .pe-mock-question { margin-block: 1rem; }
+.pe .pe-mock-marking { margin-top: .75rem; }
+.pe #written-earlier p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.pe .pe-photo-answer-dialog, .pe .photo-answer-dialog { --paper: #fff; --ink: #182333; }
+.pe .photo-answer-dialog button { min-height: 44px; font: inherit; padding: .45rem .65rem; }
+.pe input[type="checkbox"] { margin-inline-end: .3rem; }
+.pe .pe-activity-grid input[type="checkbox"] { width: 1.25rem; height: 1.25rem; }
+.pe .pe-activity-grid details { margin-block: .6rem; }
+.pe .pe-activity-grid fieldset { min-width: 0; }
+
+@media print {
+  .pe { background: white !important; color: black !important; }
+  .pe :is(.fresh-subject-bar, .pe-nav, .skip, .pe-footer, button, #mock-setup, .photo-answer-dialog) { display: none !important; }
+  .pe .pe-panel { box-shadow: none; color: black; background: white; }
+  .pe .pe-mock-question, .pe .pe-activity-grid fieldset { break-inside: avoid; }
+  .pe[data-pe-print="questions"] .pe-mock-marking { display: none; }
+  .pe[data-pe-print="questions"] .pe-mock-question { min-height: 8rem; border-bottom: 1px solid #888; }
+  .pe[data-pe-print="scheme"] .pe-mock-question > p { display: none; }
+}
+.pe .pe-recovery-chart { display: block; max-width: 28rem; width: 100%; margin-block: .6rem; }
+.pe #written-points label { display: inline-flex; align-items: baseline; min-height: 28px; gap: .25rem; }
