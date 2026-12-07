@@ -1,17 +1,20 @@
 /* Fresh Planner · Revision schedule (the "Revision schedule" tab of planner.html).
-   A student picks the subjects they sit, how much time they have and when their mocks start. It builds a day-by-day
-   schedule of sessions: every syllabus topic (topics marked red get a second session), then past papers, shared out
-   fairly between subjects. Sessions are ticked off and rated (got it / nearly / still stuck), which updates the topic
-   checklist, and "Rebuild" fits whatever is left into the days that remain. Goals for the week come from the schedule,
-   and students can add their own.
+   A student picks the subjects they sit (and, for each, how much work it needs, its own mock date and the papers they
+   sit), their study time for each day of the week, any busy days or holidays, and when the mocks start. It builds a
+   day-by-day schedule of timed sessions: every syllabus topic (topics rated "stuck" twice), then past papers, shared
+   fairly between subjects and finishing each subject by its own mock. Sessions are ticked off and rated, which updates
+   the topic checklist; sessions can be moved, removed or added by hand, and "Rebuild" fits what is left into the days
+   that remain, keeping everything done, moved or added. Goals for the week come from the schedule; students add their
+   own too. Export: a calendar file (.ics) and a printable schedule.
    Everything is saved in this browser only (localStorage key fresh:revision). Subjects: revision-data.js. */
 (function () {
   'use strict';
-  const SUBJ = window.FRESH_REVISION_SUBJECTS || [], BY = Object.fromEntries(SUBJ.map((s) => [s.id, s]));
+  const SUBJ = window.FRESH_REVISION_SUBJECTS || [], OTHER = { id: 'other', name: 'Other', hue: '#6b7a86', url: './', topics: [], papers: [] };
+  const BY = Object.fromEntries(SUBJ.map((s) => [s.id, s])); BY.other = OTHER;
   const KEY = 'fresh:revision', MOCKS = '2027-01-11';
   const app = document.getElementById('rvApp'); if (!app || !SUBJ.length) return;
 
-  /* ---------- dates ---------- */
+  /* ---------- dates and times ---------- */
   const pad = (n) => String(n).padStart(2, '0');
   const dayKey = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const parseDay = (k) => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
@@ -21,143 +24,183 @@
   const mondayOf = (k) => addDays(k, -((parseDay(k).getDay() + 6) % 7));
   const nice = (k, o) => parseDay(k).toLocaleDateString('en-GB', o || { weekday: 'short', day: 'numeric', month: 'short' });
   const isDay = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
+  const isTime = (s) => typeof s === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(s);
+  const toMin = (t) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+  const clock = (m) => `${pad(Math.floor(m / 60) % 24)}:${pad(m % 60)}`;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const fmtMin = (m) => { const h = Math.floor(m / 60); return h ? `${h}h${m % 60 ? ' ' + (m % 60) + 'm' : ''}` : `${m}m`; };
+  const WEEK = [1, 2, 3, 4, 5, 6, 0], DAYN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const MINS = [0, 30, 45, 60, 90, 120, 150, 180, 210, 240, 300, 360, 420, 480];
+  const minOpts = (v) => MINS.map((m) => `<option value="${m}"${m === v ? ' selected' : ''}>${m ? fmtMin(m) : 'No study'}</option>`).join('');
 
   /* ---------- topics: the syllabus list plus the student's own ---------- */
   function topicsOf(sid) {
     const s = BY[sid]; if (!s) return [];
-    const base = s.topics.map((t, i) => { const [name, n] = t.split(' | '); return { id: `${sid}:${i}`, name, n: +n || 1 }; });
-    return base.concat((R.custom[sid] || []).map((c) => ({ id: c.id, name: c.name, n: 1, own: true })));
+    return s.topics.map((t, i) => { const [name, n] = t.split(' | '); return { id: `${sid}:${i}`, name, n: +n || 1 }; })
+      .concat((R.custom[sid] || []).map((c) => ({ id: c.id, name: c.name, n: 1, own: true })));
   }
-  const topicName = (id) => { const sid = id.split(':')[0]; const t = topicsOf(sid).find((x) => x.id === id); return t ? t.name : 'Topic'; };
+  const topicName = (id) => { const t = topicsOf(id.split(':')[0]).find((x) => x.id === id); return t ? t.name : 'Topic'; };
 
   /* ---------- state ---------- */
-  const fresh = () => ({ v: 1, setup: { from: today(), mock: MOCKS, wd: 90, we: 180, len: 45, off: '', subs: {} }, topics: {}, custom: {}, plan: [], goals: [], view: 'setup' });
+  const SKIP = 4;   // topic states: 0 not started, 1 stuck, 2 nearly, 3 got it, 4 not in my mocks
+  const fresh = () => ({ v: 2, setup: { from: today(), mock: MOCKS, len: 45, brk: 10, order: 'syllabus', per: 2, days: [180, 90, 90, 90, 90, 90, 180], tWd: '16:30', tWe: '10:00', busy: [], subs: {} },
+    topics: {}, custom: {}, plan: [], goals: [], view: 'setup' });
   function clean(o) {
     const out = fresh(); if (!o || typeof o !== 'object') return out;
-    const s = o.setup || {};
-    out.setup = { from: isDay(s.from) ? s.from : out.setup.from, mock: isDay(s.mock) ? s.mock : MOCKS, wd: Math.max(0, Math.min(600, +s.wd || 0)), we: Math.max(0, Math.min(720, +s.we || 0)),
-      len: [30, 45, 60].includes(+s.len) ? +s.len : 45, off: /^[0-6]$/.test(String(s.off)) ? String(s.off) : '', subs: {} };
-    if (s.wd === undefined) out.setup.wd = 90; if (s.we === undefined) out.setup.we = 180;
-    for (const [k, v] of Object.entries(s.subs || {})) if (BY[k]) out.setup.subs[k] = [1, 2, 3].includes(+v) ? +v : 2;
-    for (const [k, v] of Object.entries(o.topics || {})) if (BY[k] && v && typeof v === 'object') { out.topics[k] = {}; for (const [t, x] of Object.entries(v)) if ([0, 1, 2, 3].includes(+x)) out.topics[k][t] = +x; }
+    const s = o.setup || {}, S = out.setup;
+    if (isDay(s.from)) S.from = s.from; if (isDay(s.mock)) S.mock = s.mock;
+    if ([30, 45, 60].includes(+s.len)) S.len = +s.len; if ([0, 5, 10, 15].includes(+s.brk)) S.brk = +s.brk;
+    if (['syllabus', 'weak'].includes(s.order)) S.order = s.order; if ([1, 2, 3].includes(+s.per)) S.per = +s.per;
+    if (Array.isArray(s.days) && s.days.length === 7) S.days = s.days.map((m) => MINS.includes(+m) ? +m : 0);
+    else if (s.wd !== undefined || s.we !== undefined) { S.days = [0, 1, 2, 3, 4, 5, 6].map((i) => (i === 0 || i === 6 ? +s.we : +s.wd) || 0).map((m) => MINS.includes(m) ? m : 90); if (/^[0-6]$/.test(String(s.off))) S.days[+s.off] = 0; }   // the first version
+    if (isTime(s.tWd)) S.tWd = s.tWd; if (isTime(s.tWe)) S.tWe = s.tWe;
+    if (Array.isArray(s.busy)) S.busy = s.busy.filter((b) => b && isDay(b.from) && isDay(b.to) && b.to >= b.from).slice(0, 40).map((b) => ({ id: String(b.id || uid()), from: b.from, to: b.to, min: MINS.includes(+b.min) ? +b.min : 0, why: typeof b.why === 'string' ? b.why.slice(0, 60) : '' }));
+    for (const [k, v] of Object.entries(s.subs || {})) {
+      if (!BY[k] || k === 'other') continue; const x = typeof v === 'object' && v ? v : { pri: v };
+      S.subs[k] = { pri: [1, 2, 3].includes(+x.pri) ? +x.pri : 2, exam: isDay(x.exam) ? x.exam : '', papers: Array.isArray(x.papers) ? x.papers.map(Number).filter((i) => i >= 0 && i < BY[k].papers.length) : BY[k].papers.map((_, i) => i) };
+    }
+    for (const [k, v] of Object.entries(o.topics || {})) if (BY[k] && v && typeof v === 'object') { out.topics[k] = {}; for (const [t, x] of Object.entries(v)) if ([0, 1, 2, 3, 4].includes(+x)) out.topics[k][t] = +x; }
     for (const [k, v] of Object.entries(o.custom || {})) if (BY[k] && Array.isArray(v)) out.custom[k] = v.filter((c) => c && typeof c.name === 'string' && c.name.trim()).slice(0, 40).map((c) => ({ id: String(c.id || `${k}:c${uid()}`), name: c.name.slice(0, 80) }));
-    if (Array.isArray(o.plan)) out.plan = o.plan.filter((x) => x && isDay(x.d) && BY[x.s]).slice(0, 4000).map((x) => ({ id: String(x.id || uid()), d: x.d, s: x.s, k: ['topic', 'more', 'paper', 'review'].includes(x.k) ? x.k : 'topic', t: Array.isArray(x.t) ? x.t.map(String).slice(0, 6) : [], p: typeof x.p === 'string' ? x.p.slice(0, 80) : '', done: !!x.done, r: [1, 2, 3].includes(+x.r) ? +x.r : 0 }));
+    if (Array.isArray(o.plan)) out.plan = o.plan.filter((x) => x && isDay(x.d) && BY[x.s]).slice(0, 4000).map((x) => ({ id: String(x.id || uid()), d: x.d, s: x.s,
+      k: ['topic', 'more', 'paper', 'review', 'own'].includes(x.k) ? x.k : 'topic', t: Array.isArray(x.t) ? x.t.map(String).slice(0, 6) : [], p: typeof x.p === 'string' ? x.p.slice(0, 120) : '',
+      done: !!x.done, r: [1, 2, 3].includes(+x.r) ? +x.r : 0, pin: !!x.pin }));
     if (Array.isArray(o.goals)) out.goals = o.goals.filter((g) => g && typeof g.text === 'string' && g.text.trim()).slice(0, 60).map((g) => ({ id: String(g.id || uid()), text: g.text.slice(0, 140), done: !!g.done }));
     out.view = ['today', 'days', 'topics', 'setup'].includes(o.view) ? o.view : (out.plan.length ? 'today' : 'setup');
     return out;
   }
   let R; try { R = clean(JSON.parse(localStorage.getItem(KEY))); } catch { R = fresh(); }
+  let cur = today();   // the day shown on the Today view (the day switcher changes it)
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(R)); } catch { say('Could not save: this browser is blocking storage.'); } };
   const say = (msg) => { const t = document.getElementById('plToast'); if (!t) return; t.textContent = msg; t.hidden = false; clearTimeout(say.h); say.h = setTimeout(() => { t.hidden = true; }, 2800); };
   const subsOn = () => Object.keys(R.setup.subs).filter((k) => BY[k]).sort((a, b) => SUBJ.indexOf(BY[a]) - SUBJ.indexOf(BY[b]));
-  const stateOf = (sid, tid) => (R.topics[sid] || {})[tid] || 0;
+  const stateOf = (tid) => (R.topics[tid.split(':')[0]] || {})[tid] || 0;
   const setState = (tid, v) => { const sid = tid.split(':')[0]; (R.topics[sid] = R.topics[sid] || {})[tid] = v; };
+  const kept = (x) => x.done || x.pin || x.k === 'own';
+  const endOf = (sid) => { const e = (R.setup.subs[sid] || {}).exam; return e && e > R.setup.from ? e : R.setup.mock; };
+  const lastDay = () => subsOn().reduce((a, k) => (endOf(k) > a ? endOf(k) : a), R.setup.mock);
+
+  /* ---------- how much time a day has ---------- */
+  function minutesOn(d, st = R.setup) {
+    const b = st.busy.find((x) => d >= x.from && d <= x.to); if (b) return b.min;
+    return st.days[parseDay(d).getDay()] || 0;
+  }
+  const startOf = (d) => { const w = parseDay(d).getDay(); return toMin(w === 0 || w === 6 ? R.setup.tWe : R.setup.tWd); };
 
   /* ---------- building the schedule ---------- */
-  // keep what is done; fit everything else into the days from `start` to the day before the mocks
   function build() {
-    const st = R.setup, t = today(), start = st.from > t ? st.from : t, end = addDays(st.mock, -1), subs = subsOn();
-    const kept = R.plan.filter((x) => x.done);
-    const covered = {}; kept.forEach((x) => x.t.forEach((id) => { covered[id] = (covered[id] || 0) + 1; }));
-    const papersDone = {}; kept.filter((x) => x.k === 'paper').forEach((x) => { papersDone[x.s + '|' + x.p] = (papersDone[x.s + '|' + x.p] || 0) + 1; });
-    // the slots: each day's time cut into sessions (minus sessions already done that day)
+    const st = R.setup, t = today(), start = st.from > t ? st.from : t, subs = subsOn(), last = lastDay();
+    const keep = R.plan.filter(kept);
+    const covered = {}; keep.forEach((x) => x.t.forEach((id) => { covered[id] = (covered[id] || 0) + 1; }));
+    const papersHad = {}; keep.filter((x) => x.k === 'paper').forEach((x) => { papersHad[x.s + '|' + x.p] = (papersHad[x.s + '|' + x.p] || 0) + 1; });
+    // the slots: each day's time cut into sessions, less what is already kept on that day
     const slots = [];
-    for (let d = start; d <= end; d = addDays(d, 1)) {
-      const wk = parseDay(d).getDay(); if (st.off !== '' && wk === +st.off) continue;
-      let n = Math.floor((wk === 0 || wk === 6 ? st.we : st.wd) / st.len) - kept.filter((x) => x.d === d).length;
+    for (let d = start; d < last && slots.length < 3000; d = addDays(d, 1)) {
+      const n = Math.floor((minutesOn(d) + st.brk) / (st.len + st.brk)) - keep.filter((x) => x.d === d).length;
       for (let i = 0; i < n; i++) slots.push(d);
-      if (slots.length > 3000) break;
     }
-    // what each subject still needs: its topics (red ones twice), then its past papers
-    const W = { 1: 0.75, 2: 1, 3: 1.45 };   // confident, some work, lots of work
+    const W = { 1: 0.75, 2: 1, 3: 1.45 }, rank = { 1: 0, 0: 1, 2: 2 };
     const Q = subs.map((sid) => {
-      const learn = [], more = [];
-      for (const tp of topicsOf(sid)) {
-        const s = stateOf(sid, tp.id); if (s === 3) continue;
-        const need = (s === 1 ? 2 : 1) * tp.n - (covered[tp.id] || 0);
-        for (let i = 0; i < need; i++) (i === 0 || (tp.n > 1 && i < tp.n) ? learn : more).push({ k: i === 0 || i < tp.n ? 'topic' : 'more', t: [tp.id] });
+      const learn = [], more = [], end = endOf(sid);
+      let tps = topicsOf(sid).filter((tp) => ![3, SKIP].includes(stateOf(tp.id)));
+      if (st.order === 'weak') tps = tps.slice().sort((a, b) => rank[stateOf(a.id)] - rank[stateOf(b.id)]);
+      for (const tp of tps) {
+        const s = stateOf(tp.id), need = (s === 1 ? 2 : 1) * tp.n - (covered[tp.id] || 0);
+        for (let i = 0; i < need; i++) (i < tp.n ? learn : more).push({ k: i < tp.n ? 'topic' : 'more', t: [tp.id] });
       }
       const papers = [];
-      BY[sid].papers.forEach((p) => { for (let i = (papersDone[sid + '|' + p] || 0); i < 2; i++) papers.push({ k: 'paper', p, t: [] }); });
-      return { sid, w: W[st.subs[sid]] || 1, learn, more, papers };
+      (st.subs[sid].papers || []).forEach((pi) => { const p = BY[sid].papers[pi]; for (let i = papersHad[sid + '|' + p] || 0; i < 2; i++) papers.push({ k: 'paper', p, t: [] }); });
+      const elig = slots.filter((d) => d < end).length;
+      return { sid, w: W[st.subs[sid].pri] || 1, learn, more, papers, end, elig };
     });
-    const T = slots.length, need = Q.reduce((a, q) => a + q.learn.length + q.more.length + q.papers.length, 0);
-    let spare = 0;
-    if (need > T) {
-      // too little time: share the slots by weight, then drop second sessions, fewer papers, and pair topics up
-      const tot = Q.reduce((a, q) => a + q.w * (q.learn.length + q.more.length + q.papers.length), 0) || 1;
-      Q.forEach((q) => { q.share = Math.max(Math.min(1, T), Math.floor(T * q.w * (q.learn.length + q.more.length + q.papers.length) / tot)); });
-      let left = T - Q.reduce((a, q) => a + q.share, 0); for (const q of Q.slice().sort((a, b) => b.w - a.w)) { if (left <= 0) break; q.share++; left--; }
-      Q.forEach((q) => {
-        if (q.learn.length + q.more.length + q.papers.length <= q.share) return;
-        q.more = q.more.slice(0, Math.max(0, q.share - q.learn.length - q.papers.length));
-        if (q.learn.length + q.more.length + q.papers.length <= q.share) return;
-        const keepP = Math.min(q.papers.length, Math.max(1, Math.floor(q.share / 4)), BY[q.sid].papers.length); q.papers = q.papers.filter((p, i, a) => a.findIndex((x) => x.p === p.p) === i).slice(0, keepP);
-        const room = Math.max(1, q.share - q.papers.length - q.more.length), per = Math.ceil(q.learn.length / room), grouped = [];
-        for (let i = 0; i < q.learn.length; i += per) grouped.push({ k: 'topic', t: [...new Set(q.learn.slice(i, i + per).flatMap((x) => x.t))].slice(0, 6) });
-        q.learn = grouped;
-      });
-    } else {
-      // time to spare: a review session per few topics, the rest left free
-      Q.forEach((q) => { const n = Math.min(Math.floor((T - need) * q.w / Q.reduce((a, x) => a + x.w, 0)), Math.ceil(topicsOf(q.sid).length / 4)); q.review = Array.from({ length: Math.max(0, n) }, () => ({ k: 'review', t: [] })); });
-    }
-    // each subject's queue: topics in syllabus order, the second sessions spread through, papers and reviews at the end
+    const T = slots.length;
+    // each subject's room: its fair share of the slots before its own mock
+    const want = (q) => q.learn.length + q.more.length + q.papers.length;
+    const tot = Q.reduce((a, q) => a + q.w * want(q), 0) || 1;
+    Q.forEach((q) => { q.share = Math.min(q.elig, Math.max(want(q) ? 1 : 0, Math.round(T * q.w * want(q) / tot))); });
+    // shares that cannot be used (an early mock, little to do) go to the others
+    let spareShare = T - Q.reduce((a, q) => a + q.share, 0);
+    Q.forEach((q) => { if (q.share > want(q)) { spareShare += q.share - want(q); q.share = want(q); } });
+    for (const q of Q.slice().sort((a, b) => b.w - a.w)) { const add = Math.min(Math.max(0, spareShare), Math.max(0, Math.min(want(q), q.elig) - q.share)); q.share += add; spareShare -= add; }
+    Q.forEach((q) => {
+      q.review = [];
+      if (want(q) <= q.share) return;
+      // too little time: drop second sessions, keep one of each paper, pair topics up
+      q.more = q.more.slice(0, Math.max(0, q.share - q.learn.length - q.papers.length));
+      if (want(q) <= q.share) return;
+      const keepP = Math.min(q.papers.length, Math.max(1, Math.floor(q.share / 4))); q.papers = q.papers.filter((p, i, a) => a.findIndex((x) => x.p === p.p) === i).slice(0, keepP);
+      const room = Math.max(1, q.share - q.papers.length - q.more.length), per = Math.ceil(q.learn.length / room), g = [];
+      for (let i = 0; i < q.learn.length; i += per) g.push({ k: 'topic', t: [...new Set(q.learn.slice(i, i + per).flatMap((x) => x.t))].slice(0, 6) });
+      q.learn = g;
+    });
+    // time to spare: a review session for every few topics
+    const free = Math.max(0, T - Q.reduce((a, q) => a + want(q), 0)), wsum = Q.reduce((a, x) => a + x.w, 0) || 1;
+    Q.forEach((q) => { const n = Math.min(Math.floor(free * q.w / wsum), Math.ceil(topicsOf(q.sid).length / 4), Math.max(0, q.elig - want(q))); q.review = Array.from({ length: Math.max(0, n) }, () => ({ k: 'review', t: [] })); });
+    // the queue: topics, second sessions spread through, past papers from about 55% of the way, reviews at the end
     Q.forEach((q) => {
       const items = q.learn.slice(), gap = q.more.length ? Math.max(2, Math.floor(items.length / q.more.length)) : 0;
-      q.more.forEach((m, i) => { const at = Math.min(items.length, (i + 1) * gap + i + 2); items.splice(at, 0, m); });
-      // past papers from about 60% of the way through, so the last weeks mix papers with the final topics
-      const base = items.length; q.papers.forEach((p, i) => { items.splice(Math.min(items.length, Math.round(base * (q.papers.length > 1 ? 0.55 + 0.45 * i / (q.papers.length - 1) : 1)) + i), 0, p); });
-      q.items = items.concat(q.review || []); q.total = q.items.length; q.used = 0;
+      q.more.forEach((m, i) => items.splice(Math.min(items.length, (i + 1) * gap + i + 2), 0, m));
+      const base = items.length; q.papers.forEach((p, i) => items.splice(Math.min(items.length, Math.round(base * (q.papers.length > 1 ? 0.55 + 0.45 * i / (q.papers.length - 1) : 1)) + i), 0, p));
+      q.items = items.concat(q.review); q.total = q.items.length; q.used = 0; q.seen = 0;
     });
-    const all = Q.reduce((a, q) => a + q.total, 0); spare = Math.max(0, T - all);
-    // hand out the slots: the subject furthest behind its fair pace goes next, mixing subjects within a day
-    const plan = []; let dayCount = {}, lastDay = '', prev = '';
-    const used = Math.min(T, all);
-    // spread the sessions over the whole period: skip slots evenly when there is time to spare
-    const pickSlots = []; for (let i = 0; i < used; i++) pickSlots.push(slots[Math.floor(i * T / Math.max(1, used))]);
-    pickSlots.forEach((d, i) => {
-      if (d !== lastDay) { dayCount = {}; lastDay = d; prev = ''; }
-      const open = Q.filter((q) => q.used < q.total); if (!open.length) return;
-      const behind = (q) => q.total * (i + 1) / used - q.used;
-      const order = open.slice().sort((a, b) => behind(b) - behind(a));
-      const q = order.find((x) => x.sid !== prev && (dayCount[x.sid] || 0) < 2) || order.find((x) => x.sid !== prev) || order[0];
-      const it = q.items[q.used++]; dayCount[q.sid] = (dayCount[q.sid] || 0) + 1; prev = q.sid;
-      plan.push({ id: uid(), d, s: q.sid, k: it.k, t: it.t, p: it.p || '', done: false, r: 0 });
+    const used = Math.min(T, Q.reduce((a, q) => a + q.total, 0));
+    // spread over the whole period, then hand each slot to the subject furthest behind its own pace
+    const pick = []; for (let i = 0; i < used; i++) pick.push(slots[Math.floor(i * T / Math.max(1, used))]);
+    const plan = []; let dc = {}, day = '', prev = '';
+    pick.forEach((d) => {
+      if (d !== day) { dc = {}; day = d; prev = ''; }
+      Q.forEach((q) => { if (d < q.end) q.seen++; });
+      const open = Q.filter((q) => q.used < q.total && d < q.end); if (!open.length) return;
+      const behind = (q) => q.total * q.seen / Math.max(1, Math.min(q.elig, used)) - q.used;
+      const order = open.slice().sort((a, b) => behind(b) - behind(a) || (a.end < b.end ? -1 : 1));
+      const q = order.find((x) => x.sid !== prev && (dc[x.sid] || 0) < st.per) || order.find((x) => (dc[x.sid] || 0) < st.per) || order[0];
+      const it = q.items[q.used++]; dc[q.sid] = (dc[q.sid] || 0) + 1; prev = q.sid;
+      plan.push({ id: uid(), d, s: q.sid, k: it.k, t: it.t, p: it.p || '', done: false, r: 0, pin: false });
     });
-    R.plan = kept.concat(plan).sort((a, b) => a.d.localeCompare(b.d));
-    return { sessions: plan.length, days: new Set(plan.map((x) => x.d)).size, spare, short: need > T };
+    const left = Q.reduce((a, q) => a + q.total - q.used, 0);
+    R.plan = keep.concat(plan).sort((a, b) => a.d.localeCompare(b.d) || (kept(b) - kept(a)));
+    return { sessions: plan.length, days: new Set(plan.map((x) => x.d)).size, left, slots: T };
   }
 
-  /* ---------- the parts of a session ---------- */
+  /* ---------- a session ---------- */
   function label(x) {
+    if (x.k === 'own') return x.p || 'My own session';
     if (x.k === 'paper') return `${x.p}: past paper`;
-    if (x.k === 'review') return 'Review your red and amber topics';
-    const names = x.t.map(topicName);
-    return (x.k === 'more' ? 'Exam questions: ' : '') + (names.length > 2 ? `${names.slice(0, 2).join(' · ')} +${names.length - 2} more` : names.join(' · '));
+    if (x.k === 'review') return 'Review your stuck and nearly topics';
+    const n = x.t.map(topicName);
+    return (x.k === 'more' ? 'Exam questions: ' : '') + (n.length > 2 ? `${n.slice(0, 2).join(' · ')} +${n.length - 2} more` : n.join(' · '));
   }
   function hint(x) {
-    if (x.k === 'paper') return 'Do it timed, then mark it with the mark scheme. Set any topic you lost marks on to red.';
-    if (x.k === 'review') return 'Pick your reddest topics in the checklist: redo questions you got wrong and test yourself without notes.';
+    if (x.k === 'own') return '';
+    if (x.k === 'paper') return 'Do it timed, then mark it with the mark scheme. Rate any topic you lost marks on as stuck.';
+    if (x.k === 'review') return 'Open the topic checklist: redo questions on your stuck topics and test yourself without notes.';
     if (x.k === 'more') return 'Exam-style questions on this topic, marked with the mark scheme. Rewrite anything you got wrong.';
     return 'Read your notes, make flashcards or a mind map, then try 5 to 10 exam questions without notes.';
   }
-  const pastPapers = (s) => `https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-${s.cam}/past-papers/`;
+  const pastPapers = (s) => s.cam ? `https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-${s.cam}/past-papers/` : '';
+  // clock times: the day's start time, then one session after another with a break between
+  function timesOf(d) {
+    const out = {}; let m = startOf(d);
+    R.plan.filter((x) => x.d === d).forEach((x) => { out[x.id] = m; m += R.setup.len + R.setup.brk; });
+    return out;
+  }
   function sessionHtml(x, opts = {}) {
-    const s = BY[x.s], t = today(), late = !x.done && x.d < t;
+    const s = BY[x.s], t = today(), late = !x.done && x.d < t, at = (opts.times || timesOf(x.d))[x.id];
     return `<li class="rv-s${x.done ? ' is-done' : ''}${late ? ' is-late' : ''}" style="--hue:${s.hue}">
-      <label class="rv-tick"><input type="checkbox" data-sdone="${x.id}"${x.done ? ' checked' : ''}><span class="visually-hidden">Done</span></label>
-      <div class="rv-s-main"><span class="rv-s-sub">${esc(s.name)}${opts.date ? ` · ${nice(x.d)}` : ''}${late ? ' · missed' : ''}</span><b>${esc(label(x))}</b>
-        ${opts.full ? `<small>${esc(hint(x))}</small>` : ''}
-        ${x.done && x.k !== 'paper' && x.k !== 'review' ? `<span class="rv-rate" role="group" aria-label="How did it go?">${[[3, 'Got it'], [2, 'Nearly'], [1, 'Still stuck']].map(([v, l]) => `<button type="button" class="rv-r${v}${x.r === v ? ' is-on' : ''}" data-rate="${x.id}|${v}" aria-pressed="${x.r === v}">${l}</button>`).join('')}</span>` : ''}
-        <span class="rv-links"><a href="${esc(s.url)}">Revise on Fresh</a>${x.k === 'paper' || opts.full ? `<a href="${pastPapers(s)}" target="_blank" rel="noopener">Past papers</a>` : ''}</span>
-      </div><span class="rv-s-min">${R.setup.len}m</span></li>`;
+      <label class="rv-tick"><input type="checkbox" data-sdone="${x.id}"${x.done ? ' checked' : ''}><span class="visually-hidden">Done: ${esc(label(x))}</span></label>
+      <div class="rv-s-main"><span class="rv-s-sub">${at != null ? `<time>${clock(at)}</time> · ` : ''}${esc(s.name)}${late ? ' · missed' : ''}${x.pin && x.k !== 'own' ? ' · moved' : ''}</span><b>${esc(label(x))}</b>
+        ${opts.full && hint(x) ? `<small>${esc(hint(x))}</small>` : ''}
+        ${x.done && (x.k === 'topic' || x.k === 'more') ? `<span class="rv-rate" role="group" aria-label="How did it go?">${[[3, 'Got it'], [2, 'Nearly'], [1, 'Still stuck']].map(([v, l]) => `<button type="button" class="rv-r${v}${x.r === v ? ' is-on' : ''}" data-rate="${x.id}|${v}" aria-pressed="${x.r === v}">${l}</button>`).join('')}</span>` : ''}
+        <span class="rv-links">${x.s !== 'other' ? `<a href="${esc(s.url)}">Revise on Fresh</a>` : ''}${pastPapers(s) && (x.k === 'paper' || opts.full) ? `<a href="${pastPapers(s)}" target="_blank" rel="noopener">Past papers</a>` : ''}</span>
+      </div>
+      <details class="rv-edit"><summary aria-label="Change this session">⋯</summary><div class="rv-edit-box">
+        <label>Move to<input type="date" data-move="${x.id}" value="${x.d}" min="${t}"></label>
+        <button type="button" class="pl-chip pl-danger" data-remove="${x.id}">Remove</button></div></details></li>`;
   }
 
   /* ---------- views ---------- */
-  const VIEWS = [['today', 'Today'], ['days', 'Day by day'], ['topics', 'Topic checklist'], ['setup', 'Set up']];
+  const VIEWS = [['today', 'My day'], ['days', 'Whole schedule'], ['topics', 'Topic checklist'], ['setup', 'Set up']];
+  let printing = false;
   function render() {
     if (!R.plan.length && (R.view === 'today' || R.view === 'days')) R.view = 'setup';
     const nav = `<div class="rv-nav" role="tablist" aria-label="Revision schedule">${VIEWS.map(([k, l]) => `<button type="button" role="tab" data-view="${k}" aria-selected="${R.view === k}"${!R.plan.length && (k === 'today' || k === 'days') ? ' disabled' : ''}>${l}</button>`).join('')}</div>`;
@@ -167,43 +210,54 @@
 
   function vSetup() {
     const st = R.setup, on = st.subs, t = today();
-    const mins = (v, max) => [0, 30, 45, 60, 90, 120, 150, 180, 240, 300, 360].filter((m) => m <= max).map((m) => `<option value="${m}"${m === v ? ' selected' : ''}>${m ? fmtMin(m) : 'None'}</option>`).join('');
-    const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     return `<div class="pl-card rv-intro"><h2>${R.plan.length ? 'Change your schedule' : 'Make your revision schedule'}</h2>
-      <p class="pl-note">Pick the subjects you sit, say how much time you have and when your mocks start. Fresh splits every syllabus topic and past paper into sessions, day by day, fairly between your subjects. ${R.plan.length ? 'Rebuilding keeps every session you have ticked off.' : ''}</p></div>
-    <form class="pl-card rv-setup" id="rvSetup">
-      <h2>1 · When</h2>
-      <div class="rv-fields">
-        <label>Mock exams start<input type="date" name="mock" value="${st.mock}" min="${t}" required><small>GIS mocks: 11 to 22 January 2027</small></label>
-        <label>Start revising from<input type="date" name="from" value="${st.from < t ? t : st.from}" min="${t}" required></label>
-        <label>Study time on school days<select name="wd">${mins(st.wd, 300)}</select></label>
-        <label>Study time on weekends<select name="we">${mins(st.we, 360)}</select></label>
-        <label>Each session lasts<select name="len">${[30, 45, 60].map((m) => `<option value="${m}"${m === st.len ? ' selected' : ''}>${m} minutes</option>`).join('')}</select></label>
-        <label>A day off each week<select name="off"><option value="">No day off</option>${days.map((d, i) => `<option value="${i}"${String(i) === st.off ? ' selected' : ''}>${d}</option>`).join('')}</select></label>
-      </div>
-      <h2>2 · Your subjects</h2>
-      <p class="pl-note rv-tip">Tick each subject you sit, then say how much work it needs: subjects that need more get more sessions.</p>
-      <ul class="rv-subs">${SUBJ.map((s) => { const v = on[s.id]; return `<li class="rv-sub${v ? ' is-on' : ''}" style="--hue:${s.hue}">
-        <label class="rv-sub-name"><input type="checkbox" name="sub" value="${s.id}"${v ? ' checked' : ''}><span><b>${esc(s.name)}</b><small>${s.code} · ${s.topics.length} topics</small></span></label>
-        <select name="pri-${s.id}" aria-label="How much work ${esc(s.name)} needs"${v ? '' : ' disabled'}>${[[3, 'Needs lots of work'], [2, 'Needs some work'], [1, 'Confident']].map(([k, l]) => `<option value="${k}"${(v || 2) === k ? ' selected' : ''}>${l}</option>`).join('')}</select></li>`; }).join('')}</ul>
-      <p class="rv-count" id="rvCount" aria-live="polite"></p>
-      <div class="pl-row"><button type="submit" class="pl-btn">${R.plan.length ? 'Rebuild my schedule' : 'Make my schedule'}</button>${R.plan.length ? '<button type="button" class="pl-chip pl-danger" data-act="reset">Start again from scratch</button>' : ''}</div>
+      <p class="pl-note">Pick your subjects and your time. Fresh turns every syllabus topic and past paper into timed sessions, day by day, shared fairly between your subjects and finished before each mock. ${R.plan.length ? '<b>Rebuilding keeps every session you have done, moved or added yourself.</b>' : 'You can change anything later.'}</p></div>
+    <form id="rvSetup">
+      <section class="pl-card"><h2>1 · Your mocks and sessions</h2>
+        <div class="rv-fields">
+          <label>Mocks start<input type="date" name="mock" value="${st.mock}" min="${t}" required><small>GIS mocks: 11 to 22 January 2027</small></label>
+          <label>Start revising from<input type="date" name="from" value="${st.from < t ? t : st.from}" min="${t}" required></label>
+          <label>Each session lasts<select name="len">${[30, 45, 60].map((m) => `<option value="${m}"${m === st.len ? ' selected' : ''}>${m} minutes</option>`).join('')}</select></label>
+          <label>Break between sessions<select name="brk">${[0, 5, 10, 15].map((m) => `<option value="${m}"${m === st.brk ? ' selected' : ''}>${m ? m + ' minutes' : 'No break'}</option>`).join('')}</select></label>
+          <label>Topic order<select name="order"><option value="syllabus"${st.order === 'syllabus' ? ' selected' : ''}>Syllabus order</option><option value="weak"${st.order === 'weak' ? ' selected' : ''}>Weakest topics first</option></select></label>
+          <label>Most sessions of one subject a day<select name="per">${[1, 2, 3].map((n) => `<option value="${n}"${n === st.per ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+        </div></section>
+      <section class="pl-card"><h2>2 · Your week</h2><p class="pl-note rv-tip">How long can you study each day? Pick a ready-made week or set each day yourself.</p>
+        <span class="rv-quick"><button type="button" class="pl-chip" data-preset="light">Light</button><button type="button" class="pl-chip" data-preset="steady">Steady</button><button type="button" class="pl-chip" data-preset="intense">Intense</button></span>
+        <div class="rv-week-grid">${WEEK.map((i) => `<label class="rv-wd${i === 0 || i === 6 ? ' is-we' : ''}"><span>${DAYN[i].slice(0, 3)}</span><select name="day${i}" aria-label="Study time on ${DAYN[i]}">${minOpts(st.days[i])}</select></label>`).join('')}</div>
+        <div class="rv-fields rv-times"><label>School days: start at<input type="time" name="tWd" value="${st.tWd}" required></label><label>Weekends: start at<input type="time" name="tWe" value="${st.tWe}" required></label></div></section>
+      <section class="pl-card"><h2>3 · Busy days and holidays</h2><p class="pl-note rv-tip">Add days with no study (a trip, Christmas) or a different amount of time (more in the holidays). They override your week.</p>
+        <ul class="rv-busy">${st.busy.map((b) => `<li><b>${b.why ? esc(b.why) : 'Busy'}</b><span>${nice(b.from)}${b.to !== b.from ? ' to ' + nice(b.to) : ''} · ${b.min ? fmtMin(b.min) + ' a day' : 'no study'}</span><button type="button" class="pl-x" data-delbusy="${b.id}" aria-label="Remove ${esc(b.why || 'busy days')}">×</button></li>`).join('') || '<li class="pl-empty">None yet.</li>'}</ul>
+        <div class="rv-busy-add"><label>From<input type="date" id="rvBFrom" min="${t}"></label><label>To<input type="date" id="rvBTo" min="${t}"></label><label>Study time<select id="rvBMin">${minOpts(0)}</select></label><label>What<input id="rvBWhy" maxlength="60" placeholder="e.g. Family trip"></label><button type="button" class="pl-btn pl-btn-2" data-act="addbusy">Add</button></div>
+        <span class="rv-quick"><button type="button" class="pl-chip" data-hol="xmas">Christmas Day off</button><button type="button" class="pl-chip" data-hol="ny">New Year’s Day off</button></span></section>
+      <section class="pl-card"><h2>4 · Your subjects</h2><p class="pl-note rv-tip">Tick each subject you sit. Set how much work it needs, its mock date if you know it (so it finishes in time) and the papers you sit.</p>
+        <ul class="rv-subs">${SUBJ.map((s) => { const v = on[s.id]; return `<li class="rv-sub${v ? ' is-on' : ''}" style="--hue:${s.hue}">
+          <label class="rv-sub-name"><input type="checkbox" name="sub" value="${s.id}"${v ? ' checked' : ''}><span><b>${esc(s.name)}</b><small>${s.code} · ${s.topics.length} topics</small></span></label>
+          <div class="rv-sub-more"${v ? '' : ' hidden'}>
+            <label>Needs<select name="pri-${s.id}">${[[3, 'Lots of work'], [2, 'Some work'], [1, 'Little work']].map(([k, l]) => `<option value="${k}"${((v || {}).pri || 2) === k ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
+            <label>Its mock is on<input type="date" name="exam-${s.id}" value="${(v || {}).exam || ''}" min="${t}"></label>
+            <fieldset><legend>Papers I sit</legend>${s.papers.map((p, i) => `<label class="rv-pp"><input type="checkbox" name="pp-${s.id}" value="${i}"${!v || v.papers.includes(i) ? ' checked' : ''}>${esc(p)}</label>`).join('')}</fieldset>
+          </div></li>`; }).join('')}</ul></section>
+      <div class="pl-card rv-go"><p class="rv-count" id="rvCount" aria-live="polite"></p>
+        <div class="pl-row"><button type="submit" class="pl-btn">${R.plan.length ? 'Rebuild my schedule' : 'Make my schedule'}</button>${R.plan.length ? '<button type="button" class="pl-chip pl-danger" data-act="reset">Start again from scratch</button>' : ''}</div></div>
     </form>
     <details class="pl-card rv-backup"><summary>Back up your revision schedule</summary><p class="pl-note">Your schedule, ratings and goals live in this browser only. Save a backup file here and load it on another device.</p>
       <div class="pl-row"><button type="button" class="pl-btn pl-btn-2" data-act="export">Save a backup file</button><label class="pl-btn pl-btn-2 pl-file">Load a backup file<input type="file" id="rvImport" accept=".json,application/json"></label></div></details>`;
   }
   function readSetup(f) {
     const fd = new FormData(f), subs = {};
-    fd.getAll('sub').forEach((k) => { if (BY[k]) subs[k] = +fd.get('pri-' + k) || 2; });
-    return { from: fd.get('from') || today(), mock: fd.get('mock') || MOCKS, wd: +fd.get('wd') || 0, we: +fd.get('we') || 0, len: +fd.get('len') || 45, off: fd.get('off') || '', subs };
+    fd.getAll('sub').forEach((k) => { if (BY[k]) subs[k] = { pri: +fd.get('pri-' + k) || 2, exam: fd.get('exam-' + k) || '', papers: fd.getAll('pp-' + k).map(Number) }; });
+    return { ...R.setup, busy: R.setup.busy.slice(), from: fd.get('from') || today(), mock: fd.get('mock') || MOCKS, len: +fd.get('len') || 45, brk: +fd.get('brk') || 0, order: fd.get('order') || 'syllabus', per: +fd.get('per') || 2,
+      days: [0, 1, 2, 3, 4, 5, 6].map((i) => +fd.get('day' + i) || 0), tWd: isTime(fd.get('tWd')) ? fd.get('tWd') : '16:30', tWe: isTime(fd.get('tWe')) ? fd.get('tWe') : '10:00', subs };
   }
   function countSetup() {
     const f = document.getElementById('rvSetup'), out = document.getElementById('rvCount'); if (!f || !out) return;
-    const s = readSetup(f), t = today(), start = s.from > t ? s.from : t; let slots = 0, days = 0;
-    for (let d = start; d < s.mock && days < 400; d = addDays(d, 1)) { const wk = parseDay(d).getDay(); if (s.off !== '' && wk === +s.off) continue; days++; slots += Math.floor((wk === 0 || wk === 6 ? s.we : s.wd) / s.len); }
-    const n = Object.keys(s.subs), topics = n.reduce((a, k) => a + BY[k].topics.reduce((b, x) => b + (+x.split(' | ')[1] || 1), 0) + BY[k].papers.length * 2, 0);
-    out.innerHTML = !n.length ? 'Tick at least one subject.' : s.mock <= start ? 'Your mocks must be after the day you start.' :
-      `<b>${slots} sessions</b> over ${days} days (${fmtMin(slots * s.len)}) for ${n.length} subject${n.length === 1 ? '' : 's'} with about ${topics} topic and past-paper sessions. ${slots >= topics ? 'That is enough time for every topic, with time to review.' : `That is not quite enough, so some topics will be paired up. More time each day would help.`}`;
+    const s = readSetup(f), t = today(), start = s.from > t ? s.from : t, ks = Object.keys(s.subs);
+    const last = ks.reduce((a, k) => (s.subs[k].exam > a ? s.subs[k].exam : a), s.mock); let slots = 0, days = 0;
+    for (let d = start; d < last && days < 400; d = addDays(d, 1)) { const m = minutesOn(d, s); if (m) days++; slots += Math.floor((m + s.brk) / (s.len + s.brk)); }
+    const need = ks.reduce((a, k) => a + BY[k].topics.reduce((b, x) => b + (+x.split(' | ')[1] || 1), 0) + s.subs[k].papers.length * 2, 0);
+    out.innerHTML = !ks.length ? 'Tick at least one subject above.' : s.mock <= start ? 'Your mocks must be after the day you start.' :
+      `<b>${slots} sessions</b> on ${days} study days (${fmtMin(slots * s.len)}) for ${ks.length} subject${ks.length === 1 ? '' : 's'}, which need about <b>${need}</b>. ${slots >= need ? `That covers every topic${slots > need ? `, with ${slots - need} left for review` : ''}.` : `That is ${need - slots} short, so some topics will be paired up. More time, or rating topics you know as “got it”, will help.`}`;
   }
 
   function stats() {
@@ -212,20 +266,26 @@
     return { done, all, streak, missed: R.plan.filter((x) => !x.done && x.d < t).length, left: between(t, R.setup.mock) };
   }
   function vToday() {
-    const t = today(), S = stats(), mine = R.plan.filter((x) => x.d === t), wk = mondayOf(t), week = R.plan.filter((x) => x.d >= wk && x.d <= addDays(wk, 6));
-    const pct = S.all ? Math.round(S.done / S.all * 100) : 0, next = R.plan.find((x) => x.d > t && !x.done);
+    const t = today(), S = stats(), mine = R.plan.filter((x) => x.d === cur), wk = mondayOf(cur), week = R.plan.filter((x) => x.d >= wk && x.d <= addDays(wk, 6));
+    const pct = S.all ? Math.round(S.done / S.all * 100) : 0, next = R.plan.find((x) => x.d > cur && !x.done), times = timesOf(cur);
+    const exams = subsOn().filter((k) => R.setup.subs[k].exam).map((k) => [k, R.setup.subs[k].exam]).filter(([, e]) => e >= t).sort((a, b) => a[1].localeCompare(b[1]));
+    const strip = Array.from({ length: 7 }, (_, i) => addDays(wk, i)).map((k) => { const xs = R.plan.filter((x) => x.d === k), left = xs.filter((x) => !x.done).length;
+      return `<button type="button" class="rv-dbtn${k === cur ? ' is-on' : ''}${k === t ? ' is-today' : ''}" data-day="${k}" aria-pressed="${k === cur}"><span>${nice(k, { weekday: 'short' })}</span><b>${parseDay(k).getDate()}</b><small>${xs.length ? (left ? left + ' to do' : 'done ✓') : '–'}</small></button>`; }).join('');
     const goals = subsOn().map((sid) => { const xs = week.filter((x) => x.s === sid); if (!xs.length) return ''; const d = xs.filter((x) => x.done).length;
       const names = [...new Set(xs.filter((x) => x.k === 'topic' || x.k === 'more').flatMap((x) => x.t.map(topicName)))], pp = xs.filter((x) => x.k === 'paper').length;
       return `<li class="rv-goal${d === xs.length ? ' is-done' : ''}" style="--hue:${BY[sid].hue}"><div><b>${esc(BY[sid].name)}</b><span>${names.length ? esc(names.slice(0, 3).join(', ')) + (names.length > 3 ? ` and ${names.length - 3} more` : '') : ''}${names.length && pp ? ' · ' : ''}${pp ? `${pp} past paper${pp === 1 ? '' : 's'}` : ''}</span></div><span class="rv-bar"><i style="width:${(d / xs.length * 100).toFixed(0)}%"></i></span><small>${d} / ${xs.length}</small></li>`; }).join('');
     return `<div class="rv-stats">
-        <div class="pl-card rv-stat"><span>Mocks in</span><b>${S.left > 0 ? S.left + ' day' + (S.left === 1 ? '' : 's') : S.left === 0 ? 'Today' : 'Done'}</b><small>${nice(R.setup.mock, { weekday: 'short', day: 'numeric', month: 'long' })}</small></div>
+        <div class="pl-card rv-stat"><span>Mocks in</span><b>${S.left > 0 ? S.left + ' day' + (S.left === 1 ? '' : 's') : S.left === 0 ? 'Today' : 'Started'}</b><small>${exams.length ? `First: ${esc(BY[exams[0][0]].name)}, ${nice(exams[0][1])}` : nice(R.setup.mock, { weekday: 'short', day: 'numeric', month: 'long' })}</small></div>
         <div class="pl-card rv-stat"><span>Schedule done</span><b>${pct}%</b><small>${S.done} of ${S.all} sessions</small><span class="rv-bar"><i style="width:${pct}%"></i></span></div>
         <div class="pl-card rv-stat"><span>Streak</span><b>${S.streak} day${S.streak === 1 ? '' : 's'}</b><small>with a session ticked off</small></div>
       </div>
-      ${S.missed ? `<div class="pl-card rv-late"><p><b>${S.missed} missed session${S.missed === 1 ? '' : 's'}.</b> No problem: rebuild to fit ${S.missed === 1 ? 'it' : 'them'} into the days left. Done sessions stay.</p><button type="button" class="pl-btn" data-act="rebuild">Fit them back in</button></div>` : ''}
-      <section class="pl-card"><div class="pl-row"><h2>Today · ${nice(t, { weekday: 'long', day: 'numeric', month: 'long' })}</h2><small class="rv-muted">${mine.filter((x) => x.done).length} of ${mine.length} done</small></div>
-        ${mine.length ? `<ul class="rv-list">${mine.map((x) => sessionHtml(x, { full: true })).join('')}</ul>` : `<p class="pl-empty">Nothing scheduled today.${next ? ` Next: <b>${esc(BY[next.s].name)}</b>, ${nice(next.d, { weekday: 'long' })}.` : ''}</p>`}
-        ${mine.length && mine.every((x) => x.done) ? '<p class="rv-yay">Everything for today is done. Well done.</p>' : ''}
+      ${S.missed ? `<div class="pl-card rv-late"><p><b>${S.missed} missed session${S.missed === 1 ? '' : 's'}.</b> No problem: rebuild to fit ${S.missed === 1 ? 'it' : 'them'} into the days left. Everything done, moved or added stays.</p><button type="button" class="pl-btn" data-act="rebuild">Fit them back in</button></div>` : ''}
+      <section class="pl-card">
+        <div class="rv-daybar"><button type="button" class="pl-chip" data-day="${addDays(cur, -7)}" aria-label="Previous week">←</button><div class="rv-dstrip">${strip}</div><button type="button" class="pl-chip" data-day="${addDays(cur, 7)}" aria-label="Next week">→</button></div>
+        <div class="pl-row rv-dayhead"><h2>${cur === t ? 'Today · ' : ''}${nice(cur, { weekday: 'long', day: 'numeric', month: 'long' })}</h2>${cur !== t ? `<button type="button" class="pl-chip" data-day="${t}">Back to today</button>` : ''}<small class="rv-muted">${mine.length ? `${mine.filter((x) => x.done).length} of ${mine.length} done · ${fmtMin(mine.length * R.setup.len)}` : ''}</small></div>
+        ${mine.length ? `<ul class="rv-list">${mine.map((x) => sessionHtml(x, { full: true, times })).join('')}</ul>` : `<p class="pl-empty">Nothing scheduled${cur === t ? ' today' : ' on this day'}.${next ? ` Next: <b>${esc(BY[next.s].name)}</b>, ${nice(next.d, { weekday: 'long', day: 'numeric', month: 'short' })}.` : ''}</p>`}
+        ${mine.length && mine.every((x) => x.done) ? '<p class="rv-yay">Everything for this day is done. Well done.</p>' : ''}
+        ${addOwnHtml(cur < t ? t : cur)}
       </section>
       <section class="pl-card"><h2>This week’s goals</h2>${goals ? `<ul class="rv-goals">${goals}</ul>` : '<p class="pl-empty">No sessions this week.</p>'}
         <h3 class="rv-h3">My own goals</h3>
@@ -233,68 +293,109 @@
         <ul class="rv-mygoals">${R.goals.map((g) => `<li class="pl-task${g.done ? ' is-done' : ''}"><label><input type="checkbox" data-goal="${g.id}"${g.done ? ' checked' : ''}><span>${esc(g.text)}</span></label><button type="button" class="pl-x" data-delgoal="${g.id}" aria-label="Delete goal: ${esc(g.text)}">×</button></li>`).join('') || '<li class="pl-empty">Add a goal you want to reach before the mocks.</li>'}</ul>
       </section>`;
   }
+  function addOwnHtml(d) {
+    return `<details class="rv-own"><summary>+ Add my own session</summary><form class="rv-own-form" data-own>
+      <label>Day<input type="date" name="d" value="${d}" min="${today()}" required></label>
+      <label>Subject<select name="s">${subsOn().map((k) => `<option value="${k}">${esc(BY[k].name)}</option>`).join('')}<option value="other">Other</option></select></label>
+      <label class="rv-own-what">What<input name="p" maxlength="120" placeholder="e.g. Finish chemistry homework" required></label><button class="pl-btn" type="submit">Add</button></form></details>`;
+  }
   function vDays() {
     const t = today(), byWeek = {};
     R.plan.forEach((x) => { (byWeek[mondayOf(x.d)] = byWeek[mondayOf(x.d)] || []).push(x); });
-    const weeks = Object.keys(byWeek).sort();
-    return `<p class="pl-note rv-tip">Tick a session when it is done, then say how it went: that updates your topic checklist. Missed one? Use <b>Fit them back in</b> on Today.</p>` + weeks.map((w) => {
-      const xs = byWeek[w], d = xs.filter((x) => x.done).length, past = addDays(w, 6) < t, cur = w === mondayOf(t);
-      const days = [...new Set(xs.map((x) => x.d))].sort();
-      return `<details class="pl-card rv-week${cur ? ' is-now' : ''}"${cur || (!past && !weeks.some((k) => k === mondayOf(t))) ? ' open' : ''}><summary><b>Week of ${nice(w, { day: 'numeric', month: 'long' })}</b><span>${d} / ${xs.length} done</span><span class="rv-bar"><i style="width:${(d / xs.length * 100).toFixed(0)}%"></i></span></summary>
-        ${days.map((k) => `<div class="rv-day${k === t ? ' is-today' : ''}"><h3>${k === t ? 'Today · ' : ''}${nice(k, { weekday: 'long', day: 'numeric', month: 'short' })}</h3><ul class="rv-list">${xs.filter((x) => x.d === k).map((x) => sessionHtml(x)).join('')}</ul></div>`).join('')}</details>`;
+    const weeks = Object.keys(byWeek).sort(), firstOpen = weeks.find((w) => addDays(w, 6) >= t);
+    return `<div class="pl-card rv-tools"><p class="pl-note">Tick a session when it is done, then say how it went. Use <b>⋯</b> to move or remove one. Rebuild keeps everything done, moved or added.</p>
+      <div class="pl-row"><button type="button" class="pl-btn pl-btn-2" data-act="ics">Add to my calendar</button><button type="button" class="pl-btn pl-btn-2" data-act="print">Print</button><button type="button" class="pl-chip" data-act="rebuild">Rebuild from today</button></div>
+      ${addOwnHtml(t)}</div>` + weeks.map((w) => {
+      const xs = byWeek[w], d = xs.filter((x) => x.done).length, days = [...new Set(xs.map((x) => x.d))].sort();
+      return `<details class="pl-card rv-week${w === mondayOf(t) ? ' is-now' : ''}"${printing || w === firstOpen ? ' open' : ''}><summary><b>Week of ${nice(w, { day: 'numeric', month: 'long' })}</b><span>${d} / ${xs.length} done · ${fmtMin(xs.length * R.setup.len)}</span><span class="rv-bar"><i style="width:${(d / xs.length * 100).toFixed(0)}%"></i></span></summary>
+        ${days.map((k) => { const tm = timesOf(k); return `<div class="rv-day${k === t ? ' is-today' : ''}"><h3>${k === t ? 'Today · ' : ''}${nice(k, { weekday: 'long', day: 'numeric', month: 'short' })}</h3><ul class="rv-list">${xs.filter((x) => x.d === k).map((x) => sessionHtml(x, { times: tm })).join('')}</ul></div>`; }).join('')}</details>`;
     }).join('');
   }
   function vTopics() {
     const subs = subsOn();
     if (!subs.length) return '<p class="pl-empty">Choose your subjects in <b>Set up</b> first.</p>';
-    const L = { 0: 'Not started', 1: 'Still stuck', 2: 'Nearly', 3: 'Got it' };
-    return `<p class="pl-note rv-tip">Rate every topic as you revise it. <b>Still stuck</b> topics get two sessions when you rebuild; <b>Got it</b> topics are left out, so your time goes where you need it.</p>` + subs.map((sid) => {
-      const s = BY[sid], tps = topicsOf(sid), n = tps.filter((x) => stateOf(sid, x.id) === 3).length, cov = new Set(R.plan.filter((x) => x.done && x.s === sid).flatMap((x) => x.t));
-      const cnt = [3, 2, 1, 0].map((v) => tps.filter((x) => stateOf(sid, x.id) === v).length);
-      return `<details class="pl-card rv-topics" style="--hue:${s.hue}"${subs.length === 1 ? ' open' : ''}><summary><span class="rv-dot"></span><b>${esc(s.name)}</b><span class="rv-mini">${cnt[0]} got it · ${cnt[1]} nearly · ${cnt[2]} stuck · ${cnt[3]} not started</span><span class="rv-bar"><i style="width:${(n / Math.max(1, tps.length) * 100).toFixed(0)}%"></i></span></summary>
-        <div class="rv-links rv-top-links"><a href="${esc(s.url)}">Revise ${esc(s.name)} on Fresh</a><a href="${pastPapers(s)}" target="_blank" rel="noopener">Cambridge ${s.code} past papers</a></div>
-        <ol class="rv-tlist">${tps.map((tp) => { const v = stateOf(sid, tp.id); return `<li class="rv-t is-${v}"><span class="rv-tname">${esc(tp.name)}${cov.has(tp.id) ? ' <i class="rv-cov" title="Revised in a session">✓ revised</i>' : ''}</span>
-          <span class="rv-rate" role="group" aria-label="${esc(tp.name)}: ${L[v]}">${[[3, 'Got it'], [2, 'Nearly'], [1, 'Stuck']].map(([k, l]) => `<button type="button" class="rv-r${k}${v === k ? ' is-on' : ''}" data-topic="${tp.id}|${k}" aria-pressed="${v === k}">${l}</button>`).join('')}</span>
+    const L = { 0: 'Not started', 1: 'Stuck', 2: 'Nearly', 3: 'Got it', 4: 'Not in my mocks' };
+    return `<p class="pl-note rv-tip">Rate every topic. When you rebuild, <b>Stuck</b> topics get a second session, <b>Got it</b> topics are left out, and topics <b>not in your mocks</b> are skipped, so your time goes where it matters.</p>` + subs.map((sid) => {
+      const s = BY[sid], tps = topicsOf(sid), live = tps.filter((x) => stateOf(x.id) !== SKIP), n = live.filter((x) => stateOf(x.id) === 3).length, cov = new Set(R.plan.filter((x) => x.done && x.s === sid).flatMap((x) => x.t));
+      const cnt = [3, 2, 1, 0, SKIP].map((v) => tps.filter((x) => stateOf(x.id) === v).length);
+      return `<details class="pl-card rv-topics" style="--hue:${s.hue}"${subs.length === 1 || vTopics.open === sid ? ' open' : ''} data-sid="${sid}"><summary><span class="rv-dot"></span><b>${esc(s.name)}</b><span class="rv-mini">${cnt[0]} got it · ${cnt[1]} nearly · ${cnt[2]} stuck · ${cnt[3]} not started${cnt[4] ? ` · ${cnt[4]} skipped` : ''}</span><span class="rv-bar"><i style="width:${(n / Math.max(1, live.length) * 100).toFixed(0)}%"></i></span></summary>
+        <div class="rv-links rv-top-links"><a href="${esc(s.url)}">Revise ${esc(s.name)} on Fresh</a><a href="${pastPapers(s)}" target="_blank" rel="noopener">Cambridge ${s.code} past papers</a><button type="button" class="rv-linkbtn" data-allnew="${sid}">Reset ratings</button></div>
+        <ol class="rv-tlist">${tps.map((tp) => { const v = stateOf(tp.id); return `<li class="rv-t is-${v}"><span class="rv-tname">${esc(tp.name)}${cov.has(tp.id) ? ' <i class="rv-cov">✓ revised</i>' : ''}</span>
+          <span class="rv-rate" role="group" aria-label="${esc(tp.name)}: ${L[v]}">${[[3, 'Got it'], [2, 'Nearly'], [1, 'Stuck'], [SKIP, 'Not in mocks']].map(([k, l]) => `<button type="button" class="rv-r${k}${v === k ? ' is-on' : ''}" data-topic="${tp.id}|${k}" aria-pressed="${v === k}">${l}</button>`).join('')}</span>
           ${tp.own ? `<button type="button" class="pl-x" data-deltopic="${tp.id}" aria-label="Remove ${esc(tp.name)}">×</button>` : ''}</li>`; }).join('')}</ol>
         <form class="pl-add" data-addtopic="${sid}"><label class="visually-hidden" for="rvT-${sid}">Add a topic to ${esc(s.name)}</label><input id="rvT-${sid}" maxlength="80" placeholder="Add your own topic" autocomplete="off"><button class="pl-btn pl-btn-2" type="submit">Add</button></form>
       </details>`;
     }).join('');
   }
 
+  /* ---------- exports ---------- */
+  function download(name, type, text) { const l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([text], { type })); l.download = name; document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(l.href), 1000); }
+  function ics() {
+    const t = today(), xs = R.plan.filter((x) => !x.done && x.d >= t); if (!xs.length) { say('No sessions left to add.'); return; }
+    const E = (s) => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+    const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''), cache = {};
+    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Fresh//Revision schedule//EN', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Revision schedule'];
+    xs.forEach((x) => { const tm = cache[x.d] = cache[x.d] || timesOf(x.d), a = tm[x.id], ds = x.d.replace(/-/g, '');
+      lines.push('BEGIN:VEVENT', `UID:${x.id}@gisfresh.me`, `DTSTAMP:${stamp}`, `DTSTART:${ds}T${clock(a).replace(':', '')}00`, `DTEND:${ds}T${clock(a + R.setup.len).replace(':', '')}00`,
+        `SUMMARY:${E(BY[x.s].name + ': ' + label(x))}`, `DESCRIPTION:${E(hint(x))}`, 'END:VEVENT'); });
+    lines.push('END:VCALENDAR');
+    download(`revision-schedule-${t}.ics`, 'text/calendar', lines.join('\r\n'));
+    say(`Saved ${xs.length} sessions. Open the file to add them to your calendar.`);
+  }
+
   /* ---------- events ---------- */
+  const PRESETS = { light: [120, 45, 45, 45, 45, 45, 120], steady: [180, 90, 90, 90, 90, 90, 180], intense: [300, 150, 150, 150, 150, 120, 300] };
+  app.addEventListener('toggle', (e) => { const d = e.target.closest && e.target.closest('.rv-topics'); if (d && e.target === d) vTopics.open = d.open ? d.dataset.sid : (vTopics.open === d.dataset.sid ? '' : vTopics.open); }, true);
   app.addEventListener('click', (e) => {
-    const v = e.target.closest('[data-view]'); if (v && !v.disabled) { R.view = v.dataset.view; save(); render(); return; }
-    const r = e.target.closest('[data-rate]'); if (r) { const [id, k] = r.dataset.rate.split('|'), x = R.plan.find((y) => y.id === id); if (x) { x.r = +k; x.t.forEach((tid) => setState(tid, +k)); save(); render(); say(+k === 1 ? 'Marked as still stuck: it gets another session when you rebuild.' : 'Saved to your topic checklist.'); } return; }
-    const tp = e.target.closest('[data-topic]'); if (tp) { const [id, k] = tp.dataset.topic.split('|'); setState(id, stateOf(id.split(':')[0], id) === +k ? 0 : +k); save(); render(); return; }
+    const v = e.target.closest('[data-view]'); if (v && !v.disabled) { R.view = v.dataset.view; if (R.view === 'today') cur = today(); save(); render(); return; }
+    const dd = e.target.closest('[data-day]'); if (dd) { cur = dd.dataset.day; render(); return; }
+    const r = e.target.closest('[data-rate]'); if (r) { const [id, k] = r.dataset.rate.split('|'), x = R.plan.find((y) => y.id === id); if (x) { x.r = +k; x.t.forEach((tid) => setState(tid, +k)); save(); render(); say(+k === 1 ? 'Marked as stuck: it gets another session when you rebuild.' : 'Saved to your topic checklist.'); } return; }
+    const tp = e.target.closest('[data-topic]'); if (tp) { const [id, k] = tp.dataset.topic.split('|'); setState(id, stateOf(id) === +k ? 0 : +k); vTopics.open = id.split(':')[0]; save(); render(); return; }
+    const an = e.target.closest('[data-allnew]'); if (an) { if (confirm(`Reset every ${BY[an.dataset.allnew].name} topic to “not started”?`)) { R.topics[an.dataset.allnew] = {}; save(); render(); } return; }
     const dt = e.target.closest('[data-deltopic]'); if (dt) { const sid = dt.dataset.deltopic.split(':')[0]; R.custom[sid] = (R.custom[sid] || []).filter((c) => c.id !== dt.dataset.deltopic); save(); render(); return; }
     const dg = e.target.closest('[data-delgoal]'); if (dg) { R.goals = R.goals.filter((g) => g.id !== dg.dataset.delgoal); save(); render(); return; }
+    const rm = e.target.closest('[data-remove]'); if (rm) { R.plan = R.plan.filter((x) => x.id !== rm.dataset.remove); save(); render(); say('Removed. Rebuild to give its topic a new day.'); return; }
+    const db = e.target.closest('[data-delbusy]'); if (db) { const s = readSetup(document.getElementById('rvSetup')); s.busy = s.busy.filter((b) => b.id !== db.dataset.delbusy); R.setup = s; save(); render(); return; }
+    const pr = e.target.closest('[data-preset]'); if (pr) { PRESETS[pr.dataset.preset].forEach((m, i) => { const sel = app.querySelector(`[name=day${i}]`); if (sel) sel.value = String(m); }); countSetup(); return; }
+    const hol = e.target.closest('[data-hol]'); if (hol) { const s = readSetup(document.getElementById('rvSetup')), y = +s.mock.slice(0, 4), d = hol.dataset.hol === 'xmas' ? `${y - 1}-12-25` : `${y}-01-01`;
+      if (!s.busy.some((b) => b.from === d)) s.busy.push({ id: uid(), from: d, to: d, min: 0, why: hol.dataset.hol === 'xmas' ? 'Christmas Day' : 'New Year’s Day' }); s.busy.sort((a, b) => a.from.localeCompare(b.from)); R.setup = s; save(); render(); return; }
     const a = e.target.closest('[data-act]'); if (!a) return;
-    if (a.dataset.act === 'rebuild') { const r2 = build(); save(); render(); say(`Rebuilt: ${r2.sessions} sessions from today to your mocks.`); }
-    if (a.dataset.act === 'reset' && confirm('Delete your schedule, ratings, own topics and goals in this browser?')) { R = fresh(); save(); render(); say('Started again.'); }
-    if (a.dataset.act === 'export') {
-      const blob = new Blob([JSON.stringify({ app: 'fresh-revision', saved: new Date().toISOString(), ...R }, null, 1)], { type: 'application/json' });
-      const l = document.createElement('a'); l.href = URL.createObjectURL(blob); l.download = `fresh-revision-${today()}.json`; l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 1000);
+    const act = a.dataset.act;
+    if (act === 'rebuild') { const r2 = build(); save(); render(); say(`Rebuilt: ${r2.sessions} sessions from today${r2.left ? ` (${r2.left} would not fit)` : ''}.`); }
+    if (act === 'reset' && confirm('Delete your schedule, ratings, own topics and goals in this browser?')) { R = fresh(); save(); render(); say('Started again.'); }
+    if (act === 'export') download(`fresh-revision-${today()}.json`, 'application/json', JSON.stringify({ app: 'fresh-revision', saved: new Date().toISOString(), ...R }, null, 1));
+    if (act === 'ics') ics();
+    if (act === 'print') { printing = true; render(); document.body.classList.add('rv-printing'); setTimeout(() => { window.print(); document.body.classList.remove('rv-printing'); printing = false; render(); }, 50); }
+    if (act === 'addbusy') {
+      const f = document.getElementById('rvBFrom').value, to = document.getElementById('rvBTo').value || f;
+      if (!isDay(f) || to < f) { say('Choose a start date, and an end date on or after it.'); return; }
+      const s = readSetup(document.getElementById('rvSetup')); s.busy.push({ id: uid(), from: f, to, min: +document.getElementById('rvBMin').value || 0, why: document.getElementById('rvBWhy').value.trim().slice(0, 60) });
+      s.busy.sort((x, y) => x.from.localeCompare(y.from)); R.setup = s; save(); render(); say('Added.');
     }
   });
   app.addEventListener('change', (e) => {
-    const c = e.target.closest('[data-sdone]'); if (c) { const x = R.plan.find((y) => y.id === c.dataset.sdone); if (x) { x.done = c.checked; if (x.done) x.t.forEach((tid) => { if (!stateOf(tid.split(':')[0], tid)) setState(tid, 2); }); save(); render(); if (x.done) say(x.k === 'paper' || x.k === 'review' ? 'Ticked off. Nice work.' : 'Ticked off. How did it go? Rate it below.'); } return; }
+    const c = e.target.closest('[data-sdone]'); if (c) { const x = R.plan.find((y) => y.id === c.dataset.sdone); if (x) { x.done = c.checked; if (x.done) x.t.forEach((tid) => { if (!stateOf(tid)) setState(tid, 2); }); save(); render(); if (x.done) say(x.k === 'topic' || x.k === 'more' ? 'Ticked off. How did it go? Rate it below.' : 'Ticked off. Nice work.'); } return; }
+    const mv = e.target.closest('[data-move]'); if (mv) { const x = R.plan.find((y) => y.id === mv.dataset.move); if (x && isDay(mv.value)) { x.d = mv.value; x.pin = true; R.plan.sort((a, b) => a.d.localeCompare(b.d)); save(); render(); say(`Moved to ${nice(x.d, { weekday: 'long', day: 'numeric', month: 'short' })}.`); } return; }
     const g = e.target.closest('[data-goal]'); if (g) { const x = R.goals.find((y) => y.id === g.dataset.goal); if (x) { x.done = g.checked; save(); render(); if (x.done) say('Goal reached!'); } return; }
-    if (e.target.name === 'sub') { const sel = e.target.closest('.rv-sub').querySelector('select'); sel.disabled = !e.target.checked; e.target.closest('.rv-sub').classList.toggle('is-on', e.target.checked); }
+    if (e.target.name === 'sub') { const li = e.target.closest('.rv-sub'); li.classList.toggle('is-on', e.target.checked); li.querySelector('.rv-sub-more').hidden = !e.target.checked; }
+    if (e.target.id === 'rvImport') { importFile(e.target); return; }
     if (e.target.closest('#rvSetup')) countSetup();
-    if (e.target.id === 'rvImport') importFile(e.target);
   });
   app.addEventListener('submit', (e) => {
     e.preventDefault();
     if (e.target.id === 'rvSetup') {
       const s = readSetup(e.target), t = today();
       if (!Object.keys(s.subs).length) { say('Tick at least one subject.'); return; }
+      if (Object.values(s.subs).some((x) => !x.papers.length)) { say('Tick at least one paper for each subject.'); return; }
       if (s.mock <= (s.from > t ? s.from : t)) { say('Your mocks must be after the day you start.'); return; }
-      R.setup = s; const r = build(); R.view = 'today'; save(); render();
+      R.setup = s; const r = build(); R.view = 'today'; cur = today(); save(); render(); window.scrollTo({ top: Math.max(0, app.getBoundingClientRect().top + window.scrollY - 90) });
       say(r.sessions ? `Your schedule is ready: ${r.sessions} sessions over ${r.days} days.` : 'No study time fits before your mocks. Add more time per day.');
       return;
     }
-    if (e.target.id === 'rvGoal') { const i = document.getElementById('rvGoalText'), v = i.value.trim(); if (!v) return; R.goals.push({ id: uid(), text: v.slice(0, 140), done: false }); save(); render(); document.getElementById('rvGoalText').focus(); return; }
-    const sid = e.target.dataset.addtopic; if (sid) { const i = e.target.querySelector('input'), v = i.value.trim(); if (!v) return; (R.custom[sid] = R.custom[sid] || []).push({ id: `${sid}:c${uid()}`, name: v.slice(0, 80) }); save(); render(); const again = document.getElementById('rvT-' + sid); if (again) { again.closest('details').open = true; again.focus(); } }
+    if (e.target.id === 'rvGoal') { const v = document.getElementById('rvGoalText').value.trim(); if (!v) return; R.goals.push({ id: uid(), text: v.slice(0, 140), done: false }); save(); render(); document.getElementById('rvGoalText').focus(); return; }
+    if (e.target.matches('[data-own]')) { const fd = new FormData(e.target), d = fd.get('d'), s = fd.get('s'), p = String(fd.get('p') || '').trim(); if (!isDay(d) || !BY[s] || !p) return;
+      R.plan.push({ id: uid(), d, s, k: 'own', t: [], p: p.slice(0, 120), done: false, r: 0, pin: true }); R.plan.sort((a, b) => a.d.localeCompare(b.d)); save(); render(); say(`Added to ${nice(d, { weekday: 'long', day: 'numeric', month: 'short' })}.`); return; }
+    const sid = e.target.dataset.addtopic; if (sid) { const v = e.target.querySelector('input').value.trim(); if (!v) return; (R.custom[sid] = R.custom[sid] || []).push({ id: `${sid}:c${uid()}`, name: v.slice(0, 80) }); vTopics.open = sid; save(); render(); const again = document.getElementById('rvT-' + sid); if (again) again.focus(); }
   });
   async function importFile(inp) {
     const f = inp.files[0]; inp.value = ''; if (!f) return;
@@ -303,6 +404,6 @@
   }
   window.addEventListener('storage', (e) => { if (e.key === KEY) { try { R = clean(JSON.parse(e.newValue)); } catch { R = fresh(); } render(); } });
   render();
-  // a new day: Today moves on by itself
-  let day = today(); setInterval(() => { if (today() !== day) { day = today(); render(); } }, 60000);
+  // a new day: the day view moves on by itself
+  let day = today(); setInterval(() => { if (today() !== day) { if (cur === day) cur = today(); day = today(); render(); } }, 60000);
 })();
