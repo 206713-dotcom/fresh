@@ -333,3 +333,61 @@
 .fa[data-pet="pet-rocket"] { --p1: #eef1f4; --p2: #4b5560; --p3: #d7262b; }
 .fa-port { width: calc(var(--u) * 1.4); height: calc(var(--u) * 1.4); border-radius: 50%; background: radial-gradient(circle at 35% 35%, #bfe6ff, #2f7fc1 70%); box-shadow: 0 0 0 calc(var(--u) * .25) #4b5560; }
 .fa[data-frame="frame-blackhole"] { background: radial-gradient(circle at 74% 24%, #000 0 9%, #ffe3a3 10% 11%, #ff8a2a 12.5%, transparent 16%), radial-gradient(36% 6% at 74% 24%, #ffd98acc, #ff7a1a77 45%, transparent 72%), radial-gradient(circle, #fff 0 1px, transparent 1.6px) 0 0 / 21px 17px, radial-gradient(circle, #c9b8ff 0 1.1px, transparent 1.8px) 8px 6px / 33px 29px, linear-gradient(#04020a, #160c30); }
+
+/* ---------- more to buy: everyday pieces up to the Supernova ---------- */
+/* faces */
+.fa[data-face="face-cheeky"] .fa-eye-r { width: calc(var(--u) * 1.8); height: calc(var(--u) * .95); background: none; border: calc(var(--u) * .4) solid var(--ink); border-bottom: 0; border-radius: calc(var(--u) * 1) calc(var(--u) * 1) 0 0; box-sizing: border-box; }
+.fa[data-face="face-cheeky"] .fa-mouth { border: 0; width: calc(var(--u) * 2.8); height: calc(var(--u) * 1.7); background: linear-gradient(var(--ink), var(--ink)) 0 0 / 100% 32% no-repeat, radial-gradient(circle at 50% 0, #e86a7a 0 70%, transparent 72%) 50% 100% / 60% 100% no-repeat; border-radius: 0 0 calc(var(--u) * 1) calc(var(--u) * 1); }
+.fa[data-face="face-determined"] .fa-face::before { content: ""; position: absolute; left: 50%; top: calc(var(--u) * .5); width: calc(var(--u) * 6.6); height: calc(var(--u) * 1); transform: translateX(-50%); background: linear-gradient(160deg, transparent 38%, var(--ink) 38% 62%, transparent 62%) 0 0 / 40% 100% no-repeat, linear-gradient(20deg, transparent 38%, var(--ink) 38% 62%, transparent 62%) 100% 0 / 40% 100% no-repeat; }
+.fa[data-face="face-determined"] .fa-mouth { border: 0; height: calc(var(--u) * .42); width: calc(var(--u) * 2.2); background: var(--ink); border-radius: calc(var(--u) * .2); top: calc(var(--u) * 3.9); }
+.fa[data-face="face-robot"] .fa-eye { width: calc(var(--u) * 2); height: calc(var(--u) * 1.3); border-radius: calc(var(--u) * .25); background: linear-gradient(#ffffff80, transparent 45%), #35d6e6; box-shadow: 0 0 0 calc(var(--u) * .3) #26323a; }
+.fa[data-face="face-robot"] .fa-mouth { border: 0; width: calc(var(--u) * 3.2); height: calc(var(--u) * 1); border-radius: calc(var(--u) * .2); background: repeating-linear-gradient(90deg, #26323a 0 calc(var(--u) * .45), #9fb0bb calc(var(--u) * .45) calc(var(--u) * .8)); }
+.fa[data-face="face-gold"] .fa-eye { width: calc(var(--u) * 1.8); height: calc(var(--u) * 1.8); background: radial-gradient(circle at 34% 30%, #fff 0 18%, transparent 22%), radial-gradient(circle, #7a4a05 0 30%, #f2c230 32% 70%, #a8740c 72%); }
+.fa[data-face="face-galaxy"] .fa-eye { width: calc(var(--u) * 2); height: calc(var(--u) * 2); background: radial-gradient(circle at 30% 28%, #fff 0 14%, transparent 18%), radial-gradient(circle at 68% 66%, #fff 0 6%, transparent 9%), radial-gradient(circle at 40% 70%, #c9b8ff 0 7%, transparent 10%), radial-gradient(circle, #6d28d9, #1e1b4b 75%); }
+.fa[data-face="face-galaxy"] .fa-mouth { border-color: #3b2a7a; }
+/* outfits */
+.fa[data-outfit="outfit-tracksuit"] { --fa-o: #2f5aa8; }
+.fa[data-outfit="outfit-tracksuit"] .fa-of { background: linear-gradient(90deg, #fff 0 5%, transparent 5% 95%, #fff 95%), linear-gradient(90deg, transparent 49%, #d9e2ee 49% 51%, transparent 51%); }
+.fa[data-outfit="outfit-chef"] { --fa-o: #f6f6f2; }
+.fa[data-outfit="outfit-chef"] .fa-of { background: radial-gradient(circle, #9aa3a8 0 calc(var(--u) * .3), transparent calc(var(--u) * .36)) 36% calc(var(--u) * .6) / calc(var(--u) * 2.4) calc(var(--u) * 1.6), radial-gradient(circle, #9aa3a8 0 calc(var(--u) * .3), transparent calc(var(--u) * .36)) 64% calc(var(--u) * .6) / calc(var(--u) * 2.4) calc(var(--u) * 1.6); background-repeat: repeat-y; }
+.fa[data-outfit="outfit-pilot"] { --fa-o: #5d6b3a; }
+.fa[data-outfit="outfit-pilot"] .fa-of { background: linear-gradient(90deg, transparent 49%, #3f4a26 49% 51%, transparent 51%); }
+.fa[data-outfit="outfit-pilot"] .fa-of::before { content: ""; top: calc(var(--u) * 1); width: calc(var(--u) * 3.6); height: calc(var(--u) * .9); background: #e0b13a; clip-path: polygon(0 0, 38% 40%, 50% 0, 62% 40%, 100% 0, 80% 100%, 20% 100%); }
+.fa[data-outfit="outfit-knight"] { --fa-o: #a9b3ba; --fa-s: #8b959c; }
+.fa[data-outfit="outfit-knight"] .fa-of { background: linear-gradient(transparent 32%, #7c868d 32% 37%, transparent 37% 64%, #7c868d 64% 69%, transparent 69%); }
+.fa[data-outfit="outfit-knight"] .fa-of::before { content: ""; top: calc(var(--u) * .9); width: calc(var(--u) * 2.2); height: calc(var(--u) * 2.6); background: linear-gradient(90deg, transparent 38%, #c8282d 38% 62%, transparent 62%), linear-gradient(transparent 30%, #c8282d 30% 48%, transparent 48%); }
+.fa[data-outfit="outfit-gold"] { --fa-o: #f2c230; --fa-s: #d9a514; }
+.fa[data-outfit="outfit-gold"] .fa-of { background: linear-gradient(90deg, transparent 47%, #b8860b 47% 53%, transparent 53%), linear-gradient(transparent 46%, #b8860b 46% 54%, transparent 54%), linear-gradient(135deg, #fff3b855, transparent 60%); }
+.fa[data-outfit="outfit-galaxy"] { --fa-o: #241d5c; --fa-s: #1e1b4b; }
+.fa[data-outfit="outfit-galaxy"] .fa-of { background: radial-gradient(circle, #fff 0 1px, transparent 1.6px) 0 0 / 9px 8px, radial-gradient(70% 60% at 30% 40%, #8f5cf0aa, transparent 70%); }
+/* hats */
+.fa[data-hat="hat-bucket"] .fa-hat { --fc: #c9b48a; } .fa[data-hat="hat-bucket"] .fa-dark { --fc: #ad9870; }
+.fa[data-hat="hat-chef"] .fa-hat { --fc: #f8f8f4; } .fa[data-hat="hat-chef"] .fa-band { --fc: #e4e6e2; }
+.fa[data-hat="hat-pilot"] .fa-hat { --fc: #7a4a26; } .fa[data-hat="hat-pilot"] .fa-band { --fc: #e9dcc8; }
+.fa[data-hat="hat-knight"] .fa-hat { --fc: #a9b3ba; } .fa[data-hat="hat-knight"] .fa-dark { --fc: #4b5560; }
+.fa-plume { --fc: #c8282d; }
+.fa[data-hat="hat-gold"] .fa-hat { --fc: #f2c230; } .fa[data-hat="hat-gold"] .fa-dark { --fc: #c99a12; } .fa[data-hat="hat-gold"] .fa-band { --fc: #ffe27a; }
+.fa[data-hat="hat-stars"] .fa-band { --fc: #3b2a7a; }
+.fa-star { --fc: #ffd75a; }
+/* extras */
+.fa-tie { width: calc(var(--u) * 1.3); height: calc(var(--u) * 4); background: #c8282d; clip-path: polygon(20% 0, 80% 0, 65% 14%, 100% 82%, 50% 100%, 0 82%, 35% 14%); }
+.fa-guitar { --fc: #c4672b; } .fa-guitar.fa-neck { --fc: #5a3a1e; }
+.fa-blade { --fc: #d8e0e6; } .fa-guard { --fc: #e0b13a; } .fa-grip { --fc: #5a3a1e; }
+.fa-dwing { --fc: #5b2a86; } .fa-dwing.fa-wtip { --fc: #8a4fd1; }
+/* pets */
+.fa[data-pet="pet-hamster"] { --p1: #e2a868; --p2: #fbf3e8; }
+.fa[data-pet="pet-frog"] { --p1: #5cb85c; --p2: #3e8e41; --p3: #2a2a2a; }
+.fa[data-pet="pet-duck"] { --p1: #ffd84d; --p3: #f08a24; }
+.fa[data-pet="pet-turtle"] { --p1: #8fc46b; --p2: #6b4a2b; }
+.fa[data-pet="pet-unicorn"] { --p1: #f7f5fb; --p2: #f08fb0; --p3: #f2c230; }
+.fa[data-pet="pet-golddragon"] { --p1: #f2c230; --p2: #c99a12; --p3: #fff3b8; }
+.fa[data-pet="pet-ufo"] { --p1: #b7c3cc; --p2: #6b7a86; --p3: #9fe8ff; }
+.fa-ufol { --fc: #ffd84d; }
+/* backdrops */
+.fa[data-frame="frame-workshop"] { background: radial-gradient(circle, #5a3a1e 0 1.6px, transparent 2.2px) 0 0 / 14px 14px, linear-gradient(#c99b6b, #b5865a); }
+.fa[data-frame="frame-desert"] { background: radial-gradient(circle at 76% 24%, #fff4c2 0 8%, transparent 9%), radial-gradient(90% 30% at 30% 100%, #d9a05b 60%, transparent 61%), radial-gradient(80% 26% at 85% 100%, #c58a45 60%, transparent 61%), linear-gradient(#ffd9a0, #f6b77a); }
+.fa[data-frame="frame-city"] { background: radial-gradient(circle at 78% 20%, #fff4c2 0 6%, transparent 7%), linear-gradient(#1b2340, #1b2340) 0% 100% / 16% 42% no-repeat, linear-gradient(#222c52, #222c52) 14% 100% / 12% 58% no-repeat, linear-gradient(#1b2340, #1b2340) 28% 100% / 18% 36% no-repeat, linear-gradient(#222c52, #222c52) 48% 100% / 10% 66% no-repeat, linear-gradient(#1b2340, #1b2340) 62% 100% / 16% 46% no-repeat, linear-gradient(#222c52, #222c52) 80% 100% / 12% 54% no-repeat, linear-gradient(#1b2340, #1b2340) 100% 100% / 14% 38% no-repeat, linear-gradient(#0d1430, #3a2f6b); }
+.fa[data-frame="frame-reef"] { background: radial-gradient(circle at 20% 92%, #ff7a8a 0 9%, transparent 10%), radial-gradient(circle at 82% 94%, #ffb347 0 8%, transparent 9%), radial-gradient(circle, #ffffff55 0 1.6px, transparent 2.2px) 0 0 / 23px 29px, linear-gradient(#36c5d8, #13719a); }
+.fa[data-frame="frame-code"] { background: repeating-linear-gradient(90deg, transparent 0 9px, #34e07a33 9px 11px), repeating-linear-gradient(transparent 0 6px, #0a1a10 6px 8px), linear-gradient(#03140a, #0b2a16); }
+.fa[data-frame="frame-vault"] { background: linear-gradient(transparent 55%, #00000026 55%) 0 0 / 30px 18px, linear-gradient(90deg, #f6d35c, #e0a21a 50%, #f6d35c) 0 0 / 30px 18px, #e0a21a; }
+.fa[data-frame="frame-supernova"] { background: radial-gradient(circle at 50% 38%, #fff 0 5%, #fff3b8 9%, transparent 26%), repeating-conic-gradient(from 0deg at 50% 38%, #ff8a2a33 0 6deg, transparent 6deg 14deg), radial-gradient(circle at 50% 38%, #ff5a8a 0, #8f5cf0 40%, #1a0b3a 72%), #1a0b3a; }

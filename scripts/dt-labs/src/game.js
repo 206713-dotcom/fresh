@@ -25,7 +25,25 @@ const EXTRA_SHOP = [
   ['av_planet', 'Ringed Planet', 'avatar', '🪐', 20000, 'Legendary. A whole world of your own.'],
   ['ti_grandmaster', 'Grandmaster Engineer', 'title', 'Grandmaster Engineer', 60000, 'Legendary. The rarest title on the board.'],
   ['fr_blackhole', 'Event Horizon frame', 'frame', 'blackhole', 100000, 'Legendary. Nothing escapes it.'],
-  ['th_galaxy', 'Galaxy theme', 'theme', 'galaxy', 150000, 'Legendary. Deep space violet with starlight.']
+  ['th_galaxy', 'Galaxy theme', 'theme', 'galaxy', 150000, 'Legendary. Deep space violet with starlight.'],
+  ['av_pencil', 'Pencil', 'avatar', '✏️', 30, 'Every design starts here.'], ['av_screwdriver', 'Screwdriver', 'avatar', '🪛', 45, 'Righty tighty.'],
+  ['av_axe', 'Axe', 'avatar', '🪓', 85, 'Splits along the grain.'], ['av_compass', 'Compass', 'avatar', '🧭', 100, 'Always finds north.'],
+  ['av_microscope', 'Microscope', 'avatar', '🔬', 140, 'Grain structure up close.'], ['av_plane', 'Jet', 'avatar', '✈️', 230, 'Aluminium alloy airframe.'],
+  ['av_bolt2', 'Lightning', 'avatar', '⚡', 300, 'Fully charged.'], ['av_comet', 'Comet', 'avatar', '☄️', 2500, 'Legendary. Burns bright.'],
+  ['av_unicorn', 'Unicorn', 'avatar', '🦄', 5000, 'Legendary. One of a kind.'], ['av_moon', 'Full Moon', 'avatar', '🌕', 40000, 'Legendary. Shines all night.'],
+  ['av_sun', 'Sun', 'avatar', '☀️', 75000, 'Legendary. The centre of it all.'], ['av_galaxy', 'Galaxy', 'avatar', '🌌', 150000, 'Legendary. A hundred billion stars.'],
+  ['av_infinity', 'Infinity', 'avatar', '♾️', 500000, 'Legendary. No limits.'],
+  ['fr_plywood', 'Plywood frame', 'frame', 'plywood', 90, 'Cross-grain layers.'], ['fr_steel', 'Brushed steel frame', 'frame', 'steel', 120, 'Satin finish.'],
+  ['fr_circuit', 'Circuit board frame', 'frame', 'circuit', 900, 'Copper tracks on green.'], ['fr_aurora', 'Aurora frame', 'frame', 'aurora', 3500, 'Legendary. Northern lights.'],
+  ['fr_diamond', 'Diamond frame', 'frame', 'diamond', 250000, 'Legendary. Cut and polished.'], ['fr_supernova', 'Supernova frame', 'frame', 'supernova', 1000000, 'Legendary. The rarest thing in the shop.'],
+  ['ti_sketch', 'Sketch Artist', 'title', 'Sketch Artist', 60, ''], ['ti_weld', 'Weld Wizard', 'title', 'Weld Wizard', 220, ''], ['ti_cnc', 'CNC Commander', 'title', 'CNC Commander', 350, ''],
+  ['ti_ergo', 'Ergonomics Expert', 'title', 'Ergonomics Expert', 500, ''], ['ti_proto', 'Prototype Pioneer', 'title', 'Prototype Pioneer', 900, ''],
+  ['ti_ace', 'Exam Ace', 'title', 'Exam Ace', 5000, 'Legendary.'], ['ti_titan', 'Titan of Tolerances', 'title', 'Titan of Tolerances', 30000, 'Legendary.'],
+  ['ti_mythic', 'Mythic Maker', 'title', 'Mythic Maker', 120000, 'Legendary.'], ['ti_goat', 'G.O.A.T. of D&T', 'title', 'G.O.A.T. of D&T', 500000, 'Legendary.'],
+  ['ti_final', 'The Final Blueprint', 'title', 'The Final Blueprint', 1000000, 'Legendary. The most expensive title there is.'],
+  ['th_mint', 'Mint theme', 'theme', 'mint', 400, 'Fresh and cool.'], ['th_crimson', 'Crimson theme', 'theme', 'crimson', 800, 'Deep red and charcoal.'],
+  ['th_arctic', 'Arctic theme', 'theme', 'arctic', 25000, 'Legendary. Glacier blue and ice white.'], ['th_molten', 'Molten theme', 'theme', 'molten', 300000, 'Legendary. Fresh from the crucible.'],
+  ['th_diamond', 'Diamond theme', 'theme', 'diamond', 1000000, 'Legendary. The most expensive theme there is.']
 ];
 function localCore(points) {
   if (CORE && !points) return CORE; let S = lget(LKEY.db, {}) || {};
