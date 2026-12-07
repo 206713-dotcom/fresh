@@ -154,6 +154,10 @@ EcBiz combines revision lessons, a syllabus checklist, multiple-choice practice,
 
 **How AI helped.** Jayden Tan designed, built and tested EcBiz with AI coding tools. He documents using Gemini to generate exam-style practice based on model answers, then checking and editing those questions. EcBiz also keeps a verified past-paper archive identified by source. Its browser AI marker gives provisional feedback on responses, and Jayden describes comparing sample marks with Cambridge marking criteria to improve the rules. [Jayden’s development notes and EcBiz credits](subjects/business/README.md)
 
+## Extracurricular activities
+
+- [Capture](https://junyi-chai.github.io/fresh-extracurricular/chess/) is Fresh’s Chess activity, credited to Mike. It covers openings, gambits and tactics.
+
 ## Progress, GIS Points and privacy
 
 | Feature | How it works |
