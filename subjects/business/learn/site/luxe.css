@@ -336,3 +336,95 @@ html.dark:root body .tabs a.is-on { background: var(--card); color: var(--ink); 
 
 /* ---------- panels ---------- */
 html.dark:root body .panel:not(.ai-card):not(.vid) { background: var(--card); border: 1px solid var(--line); border-radius: 12px; color: var(--ink); box-shadow: none; }
+
+/* ============ Midnight (html.dark) overrides — part 2 ============
+   Remaining surfaces from app.css, tools.css and biz.css not covered by
+   the block above (lines 306-338) nor by biz.css's own html.dark rules
+   (.kp, .cmp-grid .cmp-adv/.cmp-dis, .sheet-block, .sh-card).
+   Every rule uses html.dark:root body <selector> (specificity 0,3,2) so it
+   wins over the light rules loaded earlier. Daylight is untouched: only
+   html.dark rules are appended, nothing removed or changed.
+
+   Vars: --paper page bg, --card surface, --ink text, --muted muted text,
+   --line border, --line-2 subtle border, --green active/selected state. */
+
+/* ---------- app.css: sheets, picks, lists, cards ---------- */
+html.dark:root body .hp { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .results { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .tool:hover, html.dark:root body .tool.is-on { background: var(--card); border-color: var(--line); }
+html.dark:root body .icon-btn { background: var(--card); border-color: var(--line); }
+html.dark:root body .stage-pick a:hover { background: var(--card); }
+html.dark:root body .col li a:hover { background: var(--card); }
+html.dark:root body .lcard:hover { background: var(--card); }
+html.dark:root body .sheet { border-color: var(--line); }
+html.dark:root body .first-look { background: linear-gradient(135deg, var(--card), var(--paper)); }
+html.dark:root body .notes table.rowhead td:first-child { background: var(--card); color: var(--ink); }
+html.dark:root body .mol { background: var(--card); }
+html.dark:root body .mol figcaption { background: var(--card); color: var(--ink); border-top-color: var(--line-2); }
+html.dark:root body .q { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .opts button { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .opts button:hover { background: color-mix(in srgb, #fff 8%, var(--card)); border-color: var(--line); }
+html.dark:root body .fb { background: var(--card); color: var(--ink); }
+html.dark:root body .q-in input, html.dark:root body .q textarea { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .lect-nav a { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .done-row { background: var(--card); color: var(--ink); }
+html.dark:root body .fig { background: linear-gradient(180deg, var(--card), var(--paper) 120px); }
+html.dark:root body .fig canvas { background: var(--card); border-color: var(--line-2); }
+html.dark:root body .read { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .ind div { background: var(--card); border-color: var(--line-2); color: var(--ink); }
+html.dark:root body .ladder button { background: var(--card); border-color: var(--line-2); color: var(--ink); }
+html.dark:root body .ladder button.ref { background: var(--card); border-color: var(--line-2); color: var(--ink); }
+html.dark:root body .pt-card { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .def-item:hover { background: var(--card); color: var(--ink); }
+html.dark:root body .filterbar input { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .hp-menu { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .scroll-cue { background: rgba(13, 22, 19, .85); border-color: var(--line); color: var(--ink); }
+html.dark:root body .hm-strip div { background: rgba(13, 22, 19, .85); border-color: var(--line); color: var(--ink); }
+
+/* ---------- app.css: contrast ---------- */
+html.dark:root body .live-dot { color: #d9e3c3; }
+
+/* ---------- tools.css: inputs, boxes, options, drills ---------- */
+html.dark:root body .bt-input { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .bt-ta { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .bt-box { background: var(--card); border-color: var(--line-2); color: var(--ink); }
+html.dark:root body .bt-ao-card { background: var(--card); border-color: var(--line-2); color: var(--ink); }
+html.dark:root body .bt-unit:hover { background: rgba(255, 255, 255, .10); }
+html.dark:root body .bt-rec { background: rgba(255, 255, 255, .14); }
+html.dark:root body .bt-opt { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .bt-opt:hover { background: rgba(255, 255, 255, .10); border-color: var(--line); }
+html.dark:root body .bt-scheme { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .bt-cl-prog { background: var(--card); border-color: var(--line-2); color: var(--ink); }
+html.dark:root body .bt-cl-select { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .bt-cl-rail button { background: rgba(255, 255, 255, .10); border-color: transparent; color: var(--ink); }
+html.dark:root body .bt-cl-rail button[aria-pressed="true"] { background: var(--card); border-color: var(--green); color: var(--ink); }
+html.dark:root body .bt-cl-search input { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .bt-cl-filters button, html.dark:root body .bt-rate button { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .bt-cl-pt { background: var(--card); border-color: var(--line-2); color: var(--ink); }
+html.dark:root body .bt-ach-ico { background: var(--card); border-color: var(--line); }
+html.dark:root body .bt-fc.is-flip { background: var(--card); }
+html.dark:root body .bt-pg { background: rgba(255, 255, 255, .16); border-color: var(--line); color: var(--ink); }
+html.dark:root body .bt-qnav button { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .bt-qnav button.is-on { background: var(--green); border-color: var(--green); color: #fff; }
+html.dark:root body .bt-dr-head { background: rgba(255, 255, 255, .10); }
+
+/* ---------- biz.css: popups, syllabus, sheets, flashcards ---------- */
+html.dark:root body .kt-pop { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .kt-pop .kt-tip { background: var(--card); color: var(--ink); }
+html.dark:root body .kt-x { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .sh-col { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .sh-col header { background: var(--card); color: var(--ink); }
+html.dark:root body .sh-channels li { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .sh-stages li { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .sh-svg .org rect { fill: var(--card); }
+html.dark:root body .pr-select { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .case-nav input[type=search] { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .tool-frame { background: var(--card); }
+html.dark:root body .fcx-tile { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .fcx-tile.learning { background: linear-gradient(180deg, var(--card), var(--paper) 60%); }
+html.dark:root body .fcx-tile.mastered { background: linear-gradient(180deg, var(--card), var(--paper) 60%); }
+html.dark:root body .fcx-tile.is-flip { background: var(--card); }
+
+/* ---------- inputs / placeholders / caret ---------- */
+html.dark:root body input::placeholder, html.dark:root body textarea::placeholder { color: var(--muted); }
+html.dark:root body input, html.dark:root body textarea, html.dark:root body select { caret-color: var(--ink); }

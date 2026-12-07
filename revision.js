@@ -79,6 +79,8 @@
   const kept = (x) => x.done || x.pin || x.k === 'own';
   const endOf = (sid) => { const e = (R.setup.subs[sid] || {}).exam; return e && e > R.setup.from ? e : R.setup.mock; };
   const lastDay = () => subsOn().reduce((a, k) => (endOf(k) > a ? endOf(k) : a), R.setup.mock);
+  // a plan made for own study (planner-start.js) runs to an end date instead of mocks
+  const ownStudy = () => { try { return JSON.parse(localStorage.getItem('fresh:plan-start')).mode === 'own'; } catch { return false; } };
 
   /* ---------- how much time a day has ---------- */
   function minutesOn(d, st = R.setup) {
@@ -215,7 +217,7 @@
     <form id="rvSetup">
       <section class="pl-card"><h2>1 · Your mocks and sessions</h2>
         <div class="rv-fields">
-          <label>Mocks start<input type="date" name="mock" value="${st.mock}" min="${t}" required><small>GIS mocks: 11 to 22 January 2027</small></label>
+          <label>${ownStudy() ? 'Plan ends' : 'Mocks start'}<input type="date" name="mock" value="${st.mock}" min="${t}" required>${ownStudy() ? '' : '<small>GIS mocks: 11 to 22 January 2027</small>'}</label>
           <label>Start revising from<input type="date" name="from" value="${st.from < t ? t : st.from}" min="${t}" required></label>
           <label>Each session lasts<select name="len">${[30, 45, 60].map((m) => `<option value="${m}"${m === st.len ? ' selected' : ''}>${m} minutes</option>`).join('')}</select></label>
           <label>Break between sessions<select name="brk">${[0, 5, 10, 15].map((m) => `<option value="${m}"${m === st.brk ? ' selected' : ''}>${m ? m + ' minutes' : 'No break'}</option>`).join('')}</select></label>
@@ -275,7 +277,7 @@
       const names = [...new Set(xs.filter((x) => x.k === 'topic' || x.k === 'more').flatMap((x) => x.t.map(topicName)))], pp = xs.filter((x) => x.k === 'paper').length;
       return `<li class="rv-goal${d === xs.length ? ' is-done' : ''}" style="--hue:${BY[sid].hue}"><div><b>${esc(BY[sid].name)}</b><span>${names.length ? esc(names.slice(0, 3).join(', ')) + (names.length > 3 ? ` and ${names.length - 3} more` : '') : ''}${names.length && pp ? ' · ' : ''}${pp ? `${pp} past paper${pp === 1 ? '' : 's'}` : ''}</span></div><span class="rv-bar"><i style="width:${(d / xs.length * 100).toFixed(0)}%"></i></span><small>${d} / ${xs.length}</small></li>`; }).join('');
     return `<div class="rv-stats">
-        <div class="pl-card rv-stat"><span>Mocks in</span><b>${S.left > 0 ? S.left + ' day' + (S.left === 1 ? '' : 's') : S.left === 0 ? 'Today' : 'Started'}</b><small>${exams.length ? `First: ${esc(BY[exams[0][0]].name)}, ${nice(exams[0][1])}` : nice(R.setup.mock, { weekday: 'short', day: 'numeric', month: 'long' })}</small></div>
+        <div class="pl-card rv-stat"><span>${ownStudy() ? 'Plan ends in' : 'Mocks in'}</span><b>${S.left > 0 ? S.left + ' day' + (S.left === 1 ? '' : 's') : S.left === 0 ? 'Today' : ownStudy() ? 'Ended' : 'Started'}</b><small>${exams.length ? `First: ${esc(BY[exams[0][0]].name)}, ${nice(exams[0][1])}` : nice(R.setup.mock, { weekday: 'short', day: 'numeric', month: 'long' })}</small></div>
         <div class="pl-card rv-stat"><span>Schedule done</span><b>${pct}%</b><small>${S.done} of ${S.all} sessions</small><span class="rv-bar"><i style="width:${pct}%"></i></span></div>
         <div class="pl-card rv-stat"><span>Streak</span><b>${S.streak} day${S.streak === 1 ? '' : 's'}</b><small>with a session ticked off</small></div>
       </div>
