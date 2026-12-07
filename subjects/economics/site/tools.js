@@ -91,8 +91,8 @@ const EconTools = (() => {
     'daily-revision.js?v=1',
     'source-drills.js?v=1',
     'mock-workspace.js?v=full-extracts-1',
-    'mock-corrections.js?v=model-answer-1',
-    'revision-lab.js?v=photo-answer-1',
+    'mock-corrections.js?v=prepared-answers-1',
+    'revision-lab.js?v=prepared-answers-1',
     'progress.js?v=practice-bookmarks-1'
   ];
   const gameFiles = ['games-campaign.js?v=1', 'games-missions.js?v=1', 'games.js?v=native-tools-1', 'games-guis.js?v=native-tools-1'];
@@ -170,7 +170,7 @@ const EconTools = (() => {
   }
 
   function loadEconomicsMarker() {
-    return load('local-marker.js?v=grounded-marks-1');
+    return load('local-marker.js?v=prepared-answers-1');
   }
 
   return { mount, renderMounted, loadEconomicsMarker, usesMarker };
