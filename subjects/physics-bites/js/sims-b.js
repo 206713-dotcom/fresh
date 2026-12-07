@@ -23,10 +23,11 @@
   /* Text on a small background box so it stays readable over lines */
   function tag(k, s, x, y, c, size, align, weight, bg) {
     size = size || 13; const ctx = k.ctx;
-    ctx.font = `${weight || 600} ${size}px ${FONT}`;
+    ctx.font = `${weight || 600} ${size * (k.textScale || 1)}px ${FONT}`;
     const w = ctx.measureText(s).width;
     const x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x;
-    k.rect(x0 - 4, y - size * 0.75, w + 8, size * 1.5, bg || k.C.bg);
+    const sz = size * (k.textScale || 1);
+    k.rect(x0 - 4, y - sz * 0.75, w + 8, sz * 1.5, bg || k.C.bg);
     k.text(s, x, y, c, size, align, weight || 600);
   }
   /* A horizontal bracket from x1 to x2 at height y with a label in the middle */
@@ -345,7 +346,7 @@
             tag(k, 'F = ' + sf(F, 2) + ' N', CX + 14, y0 + s * len * 0.6, C.orange, 14, 'left', 700);
           }
           k.text(I > 0 ? 'Current out of the page  ⊙' : I < 0 ? 'Current into the page  ⊗' : 'No current', CX, 24, C.blue, 14, 'center', 700);
-          k.text("Fleming's left-hand rule: First finger = Field, seCond finger = Current, thuMb = Motion", 300, 310, C.soft, 12.5, 'center');
+          k.text("Fleming's left-hand rule:", 300, 302, C.soft, 12.5, 'center', 600); k.text('First finger = Field · seCond = Current · thuMb = Motion', 300, 320, C.soft, 12, 'center');
           k.readout(F === 0
             ? `Force <b>0 N</b> · ${B === 0 ? 'no magnetic field' : 'no current'}`
             : `Force F = BIL = <b>${sf(F, 2)} N</b> ${up ? 'upwards' : 'downwards'} · Wire length <b>0.10 m</b>`);

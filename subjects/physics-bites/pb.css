@@ -180,4 +180,6 @@ h2.sec { font-size: 20px; margin: 34px 0 8px; letter-spacing: -.01em; }
 .simgrid b { display: block; }
 .simgrid span { font-size: 14px; color: var(--soft); }
 
+@media (max-width: 560px) { .sim-card { padding: 12px 8px; margin: 0 -8px; } .sim-stage { border-radius: 10px; } }
+
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

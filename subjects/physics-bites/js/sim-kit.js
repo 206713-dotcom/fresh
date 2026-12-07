@@ -35,6 +35,8 @@
       get w() { return W; }, get h() { return H; },
       /* aspect: height / width of the drawing (default 0.56) */
       aspect: 0.56,
+      /* Text grows a little on narrow screens so labels stay readable; kit.text applies it */
+      textScale: 1,
       /* A slider. Returns { get value, set(v) } */
       slider(label, min, max, step, value, fmt, onInput) {
         const row = el('label', 'sim-slider');
@@ -82,7 +84,7 @@
       line(x1, y1, x2, y2, c, w) { ctx.strokeStyle = c || C.ink; ctx.lineWidth = w || 2; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); },
       circle(x, y, r, fill, stroke, w) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = w || 2; ctx.stroke(); } },
       rect(x, y, w, h, fill, stroke, lw) { if (fill) { ctx.fillStyle = fill; ctx.fillRect(x, y, w, h); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 2; ctx.strokeRect(x, y, w, h); } },
-      text(s, x, y, c, size, align, weight) { ctx.fillStyle = c || C.ink; ctx.font = `${weight || 500} ${size || 14}px system-ui, -apple-system, "Segoe UI", sans-serif`; ctx.textAlign = align || 'left'; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); },
+      text(s, x, y, c, size, align, weight) { ctx.fillStyle = c || C.ink; ctx.font = `${weight || 500} ${(size || 14) * kit.textScale}px system-ui, -apple-system, "Segoe UI", sans-serif`; ctx.textAlign = align || 'left'; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); },
       /* An arrow from (x1,y1) to (x2,y2); nothing drawn if it is shorter than 2 px */
       arrow(x1, y1, x2, y2, c, w) {
         const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy); if (L < 2) return;
@@ -109,6 +111,7 @@
       const r = stage.getBoundingClientRect();
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       W = 600; H = Math.round(W * kit.aspect);
+      kit.textScale = r.width > 0 && r.width < 520 ? Math.min(1.35, 470 / r.width) : 1;
       cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.width * kit.aspect * dpr);
       cv.style.height = Math.round(r.width * kit.aspect) + 'px';
       const s = cv.width / W; ctx.setTransform(s, 0, 0, s, 0, 0);
