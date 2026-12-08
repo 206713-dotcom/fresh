@@ -1,0 +1,470 @@
+/* Physics Bites: the long video lessons, about 30 minutes each, that stop for questions (like Edpuzzle).
+   A video is built in the browser from the topic's lesson (data/l/<id>.js: the school notes, derivation, worked examples,
+   common mistakes and summary, all from Twistor), its questions (data/bank-*.js and the two quick questions) and fresh
+   numbers from the question generators (js/gen-*.js). Every scene is drawn live: words and formulas on a dark screen,
+   beside a moving diagram (js/art.js). The device's own voice reads it, with captions under the picture; without a
+   voice the scenes are timed by their length.
+   When a question comes, the video waits and the chat beside it asks: tap an option, or type a number (units are read,
+   js/grade.js) or a sentence (marked by key words, or by the AI marker on the device, js/pb-ai.js).
+   PB.video.mount(host, topic, { L, D, X }) -> stop()        Saved: pb-vid (where each video was left, and the score) */
+(function () {
+  const PB = (window.PB = window.PB || {});
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* not saved */ } }
+  };
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const fmtT = (s) => { s = Math.max(0, Math.round(s)); const m = Math.floor(s / 60); return m + ':' + String(s % 60).padStart(2, '0'); };
+
+  /* ---------- words: HTML to what is shown in captions and what is spoken ---------- */
+  const scratch = document.createElement('div');
+  const SUPW = { 2: ' squared', 3: ' cubed' };
+  function walk(node, say) {
+    let out = '';
+    node.childNodes.forEach((n) => {
+      if (n.nodeType === 3) { out += n.nodeValue; return; }
+      if (n.nodeType !== 1) return;
+      const tag = n.tagName;
+      if (n.classList.contains('fr')) { const [a, b] = n.children; out += say ? ` ${walk(a, say)} over ${walk(b, say)} ` : `(${walk(a)})/(${walk(b)})`; return; }
+      if (n.classList.contains('sq')) { out += say ? ` root of ${walk(n, say)} ` : `(${walk(n)})`; return; }
+      if (tag === 'SUP') { const t = walk(n, say).trim(); out += say ? (SUPW[t] || (/^[−-]1$/.test(t) ? ' to the minus one' : ' to the power ' + t)) : '^' + t; return; }
+      if (tag === 'SUB') { out += say ? ' ' + walk(n, say) : walk(n); return; }
+      if (tag === 'BR') { out += ' '; return; }
+      if (n.classList.contains('q0') || n.classList.contains('q1') || n.classList.contains('q2')) { out += say ? ', ' : '   '; return; }
+      out += walk(n, say);
+    });
+    return out;
+  }
+  const plainOf = (html) => { scratch.innerHTML = html; return walk(scratch, false).replace(/\s+/g, ' ').trim(); };
+  const SAYMAP = [[/(\d)\s*m\/s²/g, '$1 metres per second squared'], [/(\d)\s*m\/s\b/g, '$1 metres per second'], [/(\d)\s*km\/h\b/g, '$1 kilometres per hour'], [/(\d)\s*kg\/m³/g, '$1 kilograms per cubic metre'],
+    [/(\d)\s*N\/m\b/g, '$1 newtons per metre'], [/(\d)\s*J\/kg\s*°C/g, '$1 joules per kilogram per degree'], [/(\d)\s*°C\b/g, '$1 degrees'], [/(\d)\s*Ω/g, '$1 ohms'], [/Ω/g, ' ohms'],
+    [/(\d)\s*kWh\b/g, '$1 kilowatt hours'], [/(\d)\s*kJ\b/g, '$1 kilojoules'], [/(\d)\s*MJ\b/g, '$1 megajoules'], [/(\d)\s*J\b/g, '$1 joules'], [/(\d)\s*kW\b/g, '$1 kilowatts'], [/(\d)\s*W\b/g, '$1 watts'], [/(\d)\s*N\b/g, '$1 newtons'],
+    [/(\d)\s*Pa\b/g, '$1 pascals'], [/(\d)\s*kPa\b/g, '$1 kilopascals'], [/(\d)\s*Hz\b/g, '$1 hertz'], [/(\d)\s*kg\b/g, '$1 kilograms'], [/(\d)\s*cm\b/g, '$1 centimetres'], [/(\d)\s*mm\b/g, '$1 millimetres'], [/(\d)\s*km\b/g, '$1 kilometres'],
+    [/(\d)\s*m\b/g, '$1 metres'], [/(\d)\s*s\b/g, '$1 seconds'], [/(\d)\s*V\b/g, '$1 volts'], [/(\d)\s*mA\b/g, '$1 milliamps'], [/(\d)\s*A\b/g, '$1 amps'], [/(\d)\s*C\b/g, '$1 coulombs'], [/(\d)\s*K\b/g, '$1 kelvin'], [/(\d)\s*eV\b/g, '$1 electronvolts'],
+    [/×\s*10\^?([−-]?\d+)/g, ' times ten to the $1'], [/×/g, ' times '], [/÷/g, ' divided by '], [/≈/g, ' is about '], [/=/g, ' equals '], [/→|⟶|⟹|⇒/g, ' gives '], [/∝/g, ' is proportional to '], [/±/g, ' plus or minus '],
+    [/Δ/g, ' delta '], [/λ/g, ' lambda '], [/ρ/g, ' rho '], [/θ/g, ' theta '], [/ω/g, ' omega '], [/μ/g, ' micro '], [/ε/g, ' epsilon '], [/φ/g, ' phi '], [/σ/g, ' sigma '], [/α/g, ' alpha '], [/β/g, ' beta '], [/γ/g, ' gamma '], [/π/g, ' pi '], [/τ/g, ' tau '],
+    [/²/g, ' squared'], [/³/g, ' cubed'], [/⁻¹/g, ' to the minus one'], [/½/g, ' a half '], [/(\s)−(\s)/g, '$1minus$2'], [/−(\d)/g, 'minus $1'], [/(\w)\s*\/\s*(\w)/g, '$1 over $2'], [/[()]/g, ' '], [/\s+/g, ' ']];
+  const sayOf = (html) => { scratch.innerHTML = html; let s = walk(scratch, true); SAYMAP.forEach(([a, b]) => { s = s.replace(a, b); }); return s.trim(); };
+  const words = (s) => (String(s).match(/\S+/g) || []).length;
+  // split HTML into sentences (formulas and tags stay whole)
+  const sentences = (html) => String(html).split(/(?<=[.!?])(?:<\/b>)?\s+(?=[A-Z“"(<])/).map((s) => s.trim()).filter(Boolean)
+    .map((s, i, a) => s).reduce((acc, s) => { if (acc.length && plainOf(acc[acc.length - 1]).length < 40) acc[acc.length - 1] += ' ' + s; else acc.push(s); return acc; }, []);
+  const balance = (h) => { // close a <b> split across sentences
+    const o = (h.match(/<b>/g) || []).length, c = (h.match(/<\/b>/g) || []).length; return o > c ? h + '</b>' : c > o ? '<b>' + h : h; };
+
+  /* ---------- the voice ---------- */
+  const VO = { ok: typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined', on: store.get('pb-vo', true), rate: store.get('pb-rate', 1), voice: null };
+  function pickVoice() {
+    if (!VO.ok) return; const vs = speechSynthesis.getVoices(); if (!vs.length) return;
+    const en = vs.filter((v) => /^en[-_]/i.test(v.lang));
+    const like = ['Google UK English Female', 'Google UK English Male', 'Microsoft Libby', 'Microsoft Sonia', 'Serena', 'Daniel', 'Samantha', 'Karen', 'Google US English', 'Microsoft Aria', 'Microsoft Jenny'];
+    VO.voice = like.map((n) => en.find((v) => v.name.includes(n))).find(Boolean) || en.find((v) => /GB/i.test(v.lang)) || en[0] || null;
+  }
+  if (VO.ok) { pickVoice(); speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', pickVoice); }
+  const hasVoice = () => VO.ok && VO.on && (VO.voice || speechSynthesis.getVoices().length > 0);
+
+  /* ---------- building the video ---------- */
+  function compose(t, L, D, X, saved) {
+    const S = [], chapters = [];
+    const art0 = PB.art.forTopic(t.id), art1 = PB.art.alt(art0);
+    let ch = -1;
+    const chap = (title, say) => { ch++; chapters.push({ title, at: S.length }); S.push({ k: 'chap', ch, n: ch + 1, title, art: ch % 2 ? art1 : art0, beats: [{ say: say || `Part ${ch + 1}. ${plainOf(title)}.` }] }); };
+    const add = (s) => { s.ch = ch; s.art = s.art || (ch % 2 ? art1 : art0); S.push(s); };
+
+    /* question pools */
+    const mcs = shuffle([].concat(
+      (D.qs || []).map((q) => ({ type: 'mc', html: esc(q.q), opts: q.o.map(esc), k: q.a, why: esc(q.e), whyOpt: (q.w || []).map(esc) })),
+      X.filter((x) => x.t === 'mc').map((x) => ({ type: 'mc', html: x.q, opts: x.o, k: x.k, why: x.w }))
+    ));
+    const gen = (d) => {
+      const g = PB.makeQ(t.id, d); if (!g) return null;
+      return g.kind === 'mc' ? { type: 'mc', html: esc(g.q), opts: g.o.map(esc), k: g.k, why: esc(g.w || ''), gid: g.id }
+        : { type: 'num', html: esc(g.q), n: g.n, u: g.u || '', steps: (g.steps || []).map(esc), why: esc(g.w || ''), gid: g.id };
+    };
+    const seenGen = new Set();
+    const genNew = (d, kind) => { for (let i = 0; i < 12; i++) { const q = gen(d); if (q && !seenGen.has(q.html) && (!kind || q.type === kind)) { seenGen.add(q.html); return q; } } return gen(d); };
+    let qi = 0;
+    const nextQ = (d) => { qi++; const g = qi % 2 ? genNew(d || 1 + (qi % 3)) : null; return g || mcs.shift() || genNew(d) || null; };
+    const ask = (q, lead) => { if (!q) return; add({ k: 'q', q, beats: [{ say: lead || 'Your turn. Answer in the chat.' }] }); };
+    const est = () => S.reduce((a, s) => a + sceneSecs(s), 0);
+
+    /* 1. introduction */
+    chap('Introduction', `${plainOf(t.t)}.`);
+    const big = sentences(L.big || esc(t.d));
+    S[S.length - 1].k = 'title'; S[S.length - 1].sub = L.big || esc(t.d);
+    S[S.length - 1].beats = [{ say: `Welcome. This lesson is all about ${plainOf(t.t)}.` }].concat(big.map((h) => ({ say: sayOf(h) })));
+    const plan = { k: 'plan', ch, art: art0, beats: [] }; S.push(plan);
+    ask(mcs.shift() || nextQ(1), 'Before we start, a warm-up question. Have a go, even if you are not sure.');
+
+    /* 2. the notes, section by section */
+    (L.sec || []).forEach((sec, i) => {
+      chap(sec.h);
+      (sec.p || []).forEach((p) => {
+        const ss = sentences(p);
+        for (let j = 0; j < ss.length; j += 4) {
+          const part = ss.slice(j, j + 4).map(balance);
+          add({ k: 'text', head: sec.h, beats: part.map((h) => ({ html: h, say: sayOf(h) })) });
+        }
+      });
+      if (sec.eq) add({ k: 'eq', head: sec.h, eq: sec.eq, beats: [{ say: 'In symbols:' }, { say: sayOf(sec.eq) }] });
+      if (sec.box) add({ k: 'box', tone: 'tip', html: sec.box, beats: sentences(sec.box).map((h) => ({ say: sayOf(h) })) });
+      if (sec.warn) add({ k: 'box', tone: 'warn', html: sec.warn, beats: sentences(sec.warn).map((h) => ({ say: sayOf(h) })) });
+      if (i === 1 && t.sim && PB.sims[t.sim]) add({ k: 'sim', sim: t.sim, beats: [{ say: 'Now try it yourself. Play with the simulation under the video, then press continue.' }] });
+      ask(nextQ(Math.min(3, 1 + Math.floor(i / 2))), ['Quick check. Answer in the chat.', 'Your turn: try this one.', 'Let us check that has sunk in.', 'Pause and think. Answer in the chat.'][i % 4]);
+    });
+    if (t.sim && PB.sims[t.sim] && (L.sec || []).length < 2) add({ k: 'sim', sim: t.sim, beats: [{ say: 'Now try it yourself. Play with the simulation under the video, then press continue.' }] });
+
+    /* 3. derivation */
+    if ((L.derive || []).length) {
+      chap('Where the equation comes from');
+      L.derive.forEach((d, i) => add({ k: 'derive', i, n: L.derive.length, d, beats: [{ say: `Step ${i + 1}. ` + sayOf(d.say) }].concat(d.eq ? [{ say: sayOf(d.eq) }] : []).concat(d.why ? [{ say: sayOf(d.why) }] : []) }));
+      ask(nextQ(2), 'Now use it. Answer in the chat.');
+    }
+
+    /* 4. worked examples: try first, then watch */
+    chap('Worked examples');
+    const worked = [].concat(L.worked || [], (D.ideas || []).filter((x) => x.x).map((x) => ({ q: x.x.q, steps: x.x.s, ans: x.x.a })), (L.exam || []).map((e) => ({ q: e.q, steps: e.sol, ans: '' })));
+    const workedScene = (w) => {
+      add({ k: 'try', q: { type: 'try', html: w.q, n: w.n, u: w.u }, beats: [{ say: 'Here is a question. Try it first: work it out on paper' + (w.n != null ? ' and type your answer in the chat.' : ', then press continue.') }] });
+      add({ k: 'worked', w, beats: [{ say: 'Here is how to do it.' }].concat(w.steps.map((h) => ({ say: sayOf(h) }))).concat(w.ans ? [{ say: 'So the answer is ' + sayOf(w.ans) }] : []) });
+    };
+    worked.slice(0, 4).forEach(workedScene);
+    const genWorked = (d) => { const g = genNew(d, 'num'); if (!g || g.type !== 'num') return null; return { q: g.html, steps: g.steps, ans: esc(PB.sf(g.n, 3) + (g.u ? ' ' + g.u : '')), n: g.n, u: g.u }; };
+    for (let d = 1; d <= 2; d++) { const w = genWorked(d + 1); if (w) workedScene(w); }
+
+    /* 5. common mistakes */
+    if ((L.mistakes || []).length) {
+      chap('Common mistakes');
+      L.mistakes.forEach(([a, b]) => add({ k: 'mistake', a, b, beats: [{ say: 'A common mistake: ' + sayOf(a) }, { say: 'Instead: ' + sayOf(b) }] }));
+      ask(nextQ(2), 'Do not fall into the trap. Answer in the chat.');
+    }
+
+    /* 6. exam-style questions, part by part */
+    const sqs = shuffle(X.filter((x) => x.t === 'sq'));
+    const pickSq = [sqs.find((x) => x.p.some((p) => !p.n)), ...sqs].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).slice(0, 2);
+    if (pickSq.length) {
+      chap('Exam practice');
+      pickSq.forEach((x, j) => x.p.forEach((p, i) => add({ k: 'q', q: Object.assign({ type: p.n ? 'part' : 'written', stem: x.q, html: p.q, m: p.m, ms: p.ms, a: p.a, w: p.w }, p.n ? { ns: p.n, u: p.u, ord: p.ord } : {}),
+        beats: [{ say: i === 0 ? `Exam question ${j + 1}. ` + sayOf(x.q) + ' ' + sayOf(p.q) : sayOf(p.q) }] })));
+    }
+
+    /* 7. more practice, until the lesson is about 30 minutes */
+    let extra = 0;
+    if (est() < 25 * 60) chap('More practice');
+    while (est() < 25 * 60 && extra < 14) {
+      extra++;
+      if (extra % 2) { const w = genWorked(1 + (extra % 3)); if (w) workedScene(w); else ask(nextQ(2)); }
+      else ask(nextQ(1 + (extra % 3)), 'Your turn again.');
+    }
+
+    /* 8. quick fire and summary */
+    chap('Quick fire', 'Quick fire round. Five fast questions.');
+    for (let i = 0; i < 5; i++) ask(i % 2 ? (mcs.shift() || nextQ(2)) : nextQ(1 + (i % 3)), ['Question one.', 'Question two.', 'Question three.', 'Question four.', 'Last one.'][i]);
+    chap('Summary', 'To sum up.');
+    const keys = (L.keys || []).length ? L.keys : (D.ideas || []).map((x) => x.h);
+    add({ k: 'keys', keys, beats: keys.map((h) => ({ say: sayOf(h) })) });
+    add({ k: 'end', beats: [{ say: 'That is the end of the lesson. Well done for sticking with it.' }] });
+
+    plan.beats = [{ say: 'Here is the plan for this lesson.' }].concat([{ say: chapters.slice(1).map((c) => plainOf(c.title)).join('. ') + '.' }]);
+    plan.list = chapters.slice(1).map((c) => c.title);
+    return { S, chapters };
+  }
+  // how long a scene takes, in seconds (the timeline and the "about 30 minutes")
+  const QSECS = { mc: 40, num: 60, part: 70, written: 100, try: 50 };
+  function beatSecs(b) { return 0.5 + words(b.say || '') / 2.55 / (VO.rate || 1); }
+  function sceneSecs(s) {
+    const talk = s.beats.reduce((a, b) => a + beatSecs(b), 0) + 0.6;
+    if (s.k === 'q' || s.k === 'try') return talk + (QSECS[s.q.type] || 45);
+    if (s.k === 'sim') return talk + 60;
+    return talk;
+  }
+
+  /* ---------- what each scene shows ---------- */
+  function layer(s, t) {
+    const B = (i, html, cls, tag) => `<${tag || 'div'} class="b ${cls || ''}" data-b="${i}">${html}</${tag || 'div'}>`;
+    switch (s.k) {
+      case 'title': return `<div class="vs vs-title"><p class="kick">${t.course === 'alevel' ? 'A Level' : 'IGCSE'} Physics · Topic ${t.n}</p><h2>${esc(t.t)}</h2><p class="sub b" data-b="1">${s.sub}</p></div>`;
+      case 'plan': return `<div class="vs vs-plan"><p class="kick">In this lesson</p><ol>${s.list.map((c, i) => `<li class="b" data-b="1" style="transition-delay:${i * 0.12}s">${c}</li>`).join('')}</ol></div>`;
+      case 'chap': return `<div class="vs vs-chap"><span>Part ${s.n}</span><h2>${s.title}</h2></div>`;
+      case 'text': return `<div class="vs vs-text"><p class="kick">${s.head}</p><p class="flow">${s.beats.map((b, i) => B(i, b.html, '', 'span')).join(' ')}</p></div>`;
+      case 'eq': return `<div class="vs vs-eq"><p class="kick">${s.head}</p>${B(1, s.eq, 'big m')}</div>`;
+      case 'box': return `<div class="vs vs-box ${s.tone}"><span class="ic">${s.tone === 'warn' ? '!' : '★'}</span><p>${s.html}</p></div>`;
+      case 'derive': return `<div class="vs vs-der"><p class="kick">Derivation · step ${s.i + 1} of ${s.n}</p>${B(0, s.d.say, 'say', 'p')}${s.d.eq ? B(1, s.d.eq, 'big m') : ''}${s.d.why ? B(s.d.eq ? 2 : 1, s.d.why, 'why', 'p') : ''}</div>`;
+      case 'try': return `<div class="vs vs-try"><p class="kick">Try it first</p><p class="wq">${s.q.html}</p><p class="go">Work it out, then answer in the chat</p></div>`;
+      case 'worked': return `<div class="vs vs-work"><p class="kick">Worked example</p><p class="wq">${s.w.q}</p><ol>${s.w.steps.map((h, i) => B(i + 1, h, '', 'li')).join('')}</ol>${s.w.ans ? B(s.w.steps.length + 1, 'Answer: ' + s.w.ans, 'wa', 'p') : ''}</div>`;
+      case 'mistake': return `<div class="vs vs-mis"><p class="kick">Common mistake</p><p class="wrong">${s.a}</p>${B(1, s.b, 'fix', 'p')}</div>`;
+      case 'keys': return `<div class="vs vs-keys"><p class="kick">Key points</p><ol>${s.keys.map((h, i) => B(i, h, '', 'li')).join('')}</ol></div>`;
+      case 'q': return `<div class="vs vs-q"><span class="ic">?</span><p class="kick">${s.q.type === 'part' || s.q.type === 'written' ? 'Exam question' : 'Your turn'}</p>${s.q.stem ? `<p class="stem">${s.q.stem}</p>` : ''}<p class="qq">${s.q.html}</p><p class="go">Answer in the chat</p></div>`;
+      case 'sim': return `<div class="vs vs-chap"><span>Try it yourself</span><h2>${esc(PB.sims[s.sim].title)}</h2><p class="sub">The simulation is under the video. Press continue when you are ready.</p></div>`;
+      case 'end': return `<div class="vs vs-end"><p class="kick">Lesson complete</p><h2>Well done.</h2><p class="sub" id="vpEndScore"></p></div>`;
+    }
+    return '';
+  }
+  const MODE = { title: 'full', chap: 'full', plan: 'full', text: 'side', eq: 'side', box: 'bg', derive: 'bg', try: 'bg', worked: 'bg', mistake: 'bg', keys: 'bg', q: 'bg', sim: 'full', end: 'full' };
+
+  /* ---------- the player ---------- */
+  const ICON = {
+    play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',
+    pause: '<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>',
+    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 7l-5 5 5 5M18 7l-5 5 5 5"/></svg>',
+    fwd: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7l5 5-5 5M13 7l5 5-5 5"/></svg>',
+    vol: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>',
+    mute: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',
+    list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>',
+    full: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+    send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+  };
+
+  function mount(host, t, deps) {
+    const saved = store.get('pb-vid', {}), mine = saved[t.id] || null;
+    const { S, chapters } = compose(t, deps.L, deps.D, deps.X || [], mine);
+    // the timeline: where each scene starts
+    const starts = []; let tot = 0; S.forEach((s) => { starts.push(tot); tot += sceneSecs(s); });
+    const nQ = S.filter((s) => s.k === 'q' || (s.k === 'try' && s.q.n != null)).length;
+
+    host.innerHTML = `<div class="vp">
+      <div class="vp-main">
+        <div class="vp-stage" tabindex="0" aria-label="Video lesson: ${esc(t.t)}"><canvas class="vp-cv" aria-hidden="true"></canvas><div class="vp-layer"></div>
+          <button class="vp-big" type="button" aria-label="Play">${ICON.play}</button></div>
+        <div class="vp-cap" aria-live="off"></div>
+        <div class="vp-bar">
+          <button class="vp-b" data-a="play" aria-label="Play">${ICON.play}</button>
+          <button class="vp-b" data-a="back" aria-label="Back one scene">${ICON.back}</button>
+          <button class="vp-b" data-a="fwd" aria-label="Next scene">${ICON.fwd}</button>
+          <div class="vp-track" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="${Math.round(tot)}"><div class="vp-fill"></div>
+            ${S.map((s, i) => (s.k === 'q' || s.k === 'try') ? `<i class="vp-mk" data-i="${i}" style="left:${(starts[i] / tot) * 100}%"></i>` : '').join('')}</div>
+          <span class="vp-time">0:00 / ${fmtT(tot)}</span>
+          <button class="vp-b" data-a="vo" aria-label="Voice on or off">${VO.on ? ICON.vol : ICON.mute}</button>
+          <button class="vp-b vp-rate" data-a="rate" aria-label="Speed">${VO.rate}×</button>
+          <button class="vp-b" data-a="cc" aria-label="Captions on or off">CC</button>
+          <button class="vp-b" data-a="ch" aria-label="Chapters">${ICON.list}</button>
+          <button class="vp-b" data-a="full" aria-label="Full screen">${ICON.full}</button>
+        </div>
+        <div class="vp-chaps" hidden>${chapters.map((c, i) => `<button type="button" data-ch="${i}"><span>${fmtT(starts[c.at])}</span>${c.title}</button>`).join('')}</div>
+        <div class="vp-under"></div>
+      </div>
+      <aside class="vp-chat" aria-label="Questions chat">
+        <div class="vc-head"><b>Questions</b><span class="vc-score">${nQ} questions in this video</span></div>
+        <div class="vc-log" aria-live="polite"></div>
+        <form class="vc-form"><textarea rows="1" placeholder="Questions appear here as the video goes" disabled aria-label="Your answer"></textarea><button class="vc-send" type="submit" disabled aria-label="Send">${ICON.send}</button></form>
+      </aside>
+    </div>`;
+    const $ = (s) => host.querySelector(s);
+    const stage = $('.vp-stage'), cv = $('.vp-cv'), lay = $('.vp-layer'), cap = $('.vp-cap'), big = $('.vp-big'), fill = $('.vp-fill'), timeEl = $('.vp-time'), track = $('.vp-track');
+    const log = $('.vc-log'), form = $('.vc-form'), ta = form.querySelector('textarea'), send = form.querySelector('.vc-send'), scoreEl = $('.vc-score'), under = $('.vp-under');
+    const ctx = cv.getContext('2d');
+    let si = 0, bi = 0, playing = false, waiting = false, alive = true, timer = 0, dog = 0, beatT0 = 0, beatLen = 1, raf = 0, simStop = null, capOn = store.get('pb-cc', true), token = 0;
+    let right = 0, asked = 0;
+    if (mine && mine.si > 2 && mine.si < S.length - 1) { si = mine.si; }
+    if (mine) { right = mine.right || 0; asked = mine.asked || 0; }
+    cap.hidden = !capOn;
+
+    /* drawing */
+    let W = 0, H = 0, dpr = 1;
+    function size() { const r = stage.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); stage.style.setProperty('--u', (W / 100) + 'px'); }
+    const ro = new ResizeObserver(() => { size(); }); ro.observe(stage); size();
+    const DOTS = []; for (let i = 0; i < 46; i++) DOTS.push([Math.random(), Math.random(), 0.2 + Math.random() * 0.8, Math.random() * 6.28]);
+    let tArt = 0, lastNow = 0, visible = true;
+    const io = new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) kick(); }); io.observe(stage);
+    function draw(now) {
+      raf = 0; if (!alive) return;
+      const dt = lastNow ? Math.min(0.05, (now - lastNow) / 1000) : 0; lastNow = now; tArt += dt;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#0e1838'); g.addColorStop(1, '#0a1028'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      DOTS.forEach(([x, y, s, p]) => { ctx.fillStyle = `rgba(127,180,255,${0.08 + 0.1 * s})`; ctx.beginPath(); ctx.arc(((x + tArt * 0.004 * s) % 1) * W, (y + 0.02 * Math.sin(tArt * 0.3 + p)) * H, 1 + 2 * s, 0, 6.283); ctx.fill(); });
+      const s = S[si]; let mode = MODE[s.k] || 'bg'; if (mode === 'side' && W < 560) mode = 'bg';
+      if (mode === 'side') { ctx.save(); ctx.translate(W * 0.56, H * 0.1); PB.art.paint(s.art, ctx, W * 0.41, H * 0.74, tArt); ctx.restore(); }
+      else if (mode === 'full') { ctx.save(); ctx.globalAlpha = W < 560 ? 0.08 : 0.3; ctx.translate(W * 0.58, H * 0.14); PB.art.paint(s.art, ctx, W * 0.38, H * 0.72, tArt); ctx.restore(); }
+      else { ctx.save(); ctx.globalAlpha = 0.1; ctx.translate(W * 0.55, H * 0.15); PB.art.paint(s.art, ctx, W * 0.42, H * 0.7, tArt); ctx.restore(); }
+      // the timeline
+      const into = playing && !waiting ? Math.min(1, (performance.now() - beatT0) / 1000 / beatLen) : 0;
+      const at = starts[si] + S[si].beats.slice(0, bi).reduce((a, b) => a + beatSecs(b), 0) + (S[si].beats[bi] ? beatSecs(S[si].beats[bi]) * into : 0);
+      fill.style.width = (Math.min(1, at / tot) * 100) + '%';
+      timeEl.textContent = fmtT(at) + ' / ' + fmtT(tot);
+      if (capOn && playing && !waiting && capChunks.length) { const k = Math.min(capChunks.length - 1, Math.floor(into * capChunks.length * 1.02)); if (capBoundary < 0 && cap.textContent !== capChunks[k]) cap.textContent = capChunks[k]; }
+      if (visible && !document.hidden) raf = requestAnimationFrame(draw);
+    }
+    function kick() { if (!raf && alive && visible) { lastNow = 0; raf = requestAnimationFrame(draw); } }
+    const onVis = () => { if (!document.hidden) kick(); }; document.addEventListener('visibilitychange', onVis);
+
+    /* scenes */
+    function showScene() {
+      const s = S[si];
+      lay.innerHTML = layer(s, t);
+      lay.className = 'vp-layer m-' + (MODE[s.k] || 'bg');
+      if (s.k === 'end') { const el = lay.querySelector('#vpEndScore'); if (el) el.textContent = asked ? `You got ${right} of ${asked} questions right.` : 'Questions you answer are counted here.'; }
+      if (simStop && s.k !== 'sim') { simStop(); simStop = null; under.innerHTML = ''; }
+      if (s.k === 'sim' && !simStop) {
+        under.innerHTML = `<div class="sim-card card"><h2>${esc(PB.sims[s.sim].title)}</h2><p class="sim-try">Try this: ${esc(PB.sims[s.sim].try)}</p><div class="vp-simhost"></div></div>`;
+        simStop = PB.mountSim(s.sim, under.querySelector('.vp-simhost'));
+      }
+      reveal(-1);
+      const sv = store.get('pb-vid', {}); sv[t.id] = { si, right, asked, of: S.length, at: Date.now() }; store.set('pb-vid', sv);
+    }
+    function reveal(k) { lay.querySelectorAll('[data-b]').forEach((e) => { const b = +e.dataset.b; e.classList.toggle('in', b <= k); e.classList.toggle('now', b === k); }); if (S[si].k === 'mistake' && k >= 1) { const w = lay.querySelector('.wrong'); if (w) w.classList.add('struck'); } }
+    let capChunks = [], capBoundary = -1;
+    function chunks(text) { const ws = text.split(/\s+/), out = []; for (let i = 0; i < ws.length; i += 11) out.push(ws.slice(i, i + 11).join(' ')); return out; }
+    function runBeat() {
+      clearTimeout(timer); clearTimeout(dog);
+      const s = S[si], b = s.beats[bi]; if (!b) return endScene();
+      reveal(bi);
+      const my = ++token;
+      beatLen = beatSecs(b); beatT0 = performance.now();
+      const shown = b.html ? plainOf(b.html) : b.say;
+      capChunks = chunks(shown); capBoundary = -1; cap.textContent = capChunks[0] || '';
+      const next = () => { if (my !== token || !playing) return; clearTimeout(dog); timer = setTimeout(() => { if (my !== token || !playing) return; bi++; if (bi < s.beats.length) runBeat(); else endScene(); }, 260); };
+      if (hasVoice()) {
+        try {
+          speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(b.say); if (VO.voice) u.voice = VO.voice; u.lang = (VO.voice && VO.voice.lang) || 'en-GB'; u.rate = VO.rate;
+          u.onend = next; u.onerror = (e) => { if (e.error !== 'interrupted' && e.error !== 'canceled') next(); };
+          speechSynthesis.speak(u);
+          dog = setTimeout(next, (beatLen * 2.2 + 4) * 1000);   // some voices never say they have finished
+        } catch (e) { timer = setTimeout(next, beatLen * 1000); }
+      } else timer = setTimeout(next, beatLen * 1000);
+    }
+    function endScene() {
+      const s = S[si];
+      if (s.k === 'q' || s.k === 'try' || s.k === 'sim') { waiting = true; setPlayIcon(); askInChat(s); return; }
+      if (si < S.length - 1) { si++; bi = 0; showScene(); runBeat(); } else { playing = false; setPlayIcon(); cap.textContent = ''; done(); }
+    }
+    function play() {
+      if (waiting) return;
+      if (si >= S.length - 1 && bi >= S[si].beats.length) { si = 0; bi = 0; showScene(); }
+      playing = true; big.hidden = true; setPlayIcon(); runBeat(); kick();
+    }
+    function pause() { playing = false; token++; clearTimeout(timer); clearTimeout(dog); if (VO.ok) speechSynthesis.cancel(); setPlayIcon(); if (!waiting) big.hidden = false; }
+    function jump(i) {
+      if (waiting) { waiting = false; closeAsk(); }
+      const was = playing; pause(); si = Math.max(0, Math.min(S.length - 1, i)); bi = 0; showScene(); if (was) play(); else big.hidden = false;
+    }
+    function setPlayIcon() { const b = host.querySelector('[data-a="play"]'); b.innerHTML = playing && !waiting ? ICON.pause : ICON.play; b.setAttribute('aria-label', playing ? 'Pause' : 'Play'); }
+    function done() {
+      const d = store.get('pb-done', {}); d[t.id] = Object.assign(d[t.id] || {}, { video: 1, s: right, n: asked, at: Date.now() }); store.set('pb-done', d);
+      big.hidden = false;
+    }
+
+    /* ---------- the chat ---------- */
+    const bot = (html, cls) => { const m = document.createElement('div'); m.className = 'vc-msg bot ' + (cls || ''); m.innerHTML = html; log.appendChild(m); log.scrollTop = log.scrollHeight; return m; };
+    const me = (text) => { const m = document.createElement('div'); m.className = 'vc-msg me'; m.textContent = text; log.appendChild(m); log.scrollTop = log.scrollHeight; };
+    let cur = null;
+    function composer(on, ph, multi) {
+      ta.disabled = !on; send.disabled = !on; ta.placeholder = ph || 'Questions appear here as the video goes'; ta.rows = multi ? 4 : 1; ta.value = ''; form.classList.toggle('multi', !!multi);
+      if (on) setTimeout(() => ta.focus({ preventScroll: true }), 50);
+    }
+    function score() { scoreEl.textContent = asked ? `${right} of ${asked} right` : `${nQ} questions in this video`; }
+    function contBtn(msg) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn primary vc-go'; b.innerHTML = 'Continue the video ' + ICON.play;
+      b.addEventListener('click', () => { b.remove(); resume(); }); (msg || bot('')).appendChild(b); log.scrollTop = log.scrollHeight;
+      if (window.matchMedia('(max-width: 960px)').matches) b.scrollIntoView({ block: 'nearest' });
+    }
+    function resume() { if (!waiting) return; waiting = false; closeAsk(); if (si < S.length - 1) { si++; bi = 0; showScene(); playing = true; big.hidden = true; setPlayIcon(); runBeat(); } }
+    function closeAsk() { cur = null; composer(false); }
+    function askInChat(s) {
+      const q = s.q;
+      cap.textContent = '';
+      if (s.k === 'sim') { contBtn(bot('<p>Play with the simulation under the video. Press continue when you are ready.</p>')); return; }
+      cur = { s, q, tries: 0 };
+      const head = q.type === 'try' ? 'Try this first' : q.stem ? 'Exam question' : 'Question';
+      let html = `<p class="vc-k">${head}</p>${q.stem ? `<p class="vc-stem">${q.stem}</p>` : ''}<p>${q.html}</p>`;
+      if (q.m) html += `<p class="vc-m">[${q.m} mark${q.m > 1 ? 's' : ''}]</p>`;
+      const m = bot(html, 'ask');
+      if (q.type === 'mc') {
+        const box = document.createElement('div'); box.className = 'vc-opts';
+        q.opts.forEach((o, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'vc-opt'; b.innerHTML = `<b>${'ABCD'[i]}</b><span>${o}</span>`; b.addEventListener('click', () => answerMC(i, box)); box.appendChild(b); });
+        m.appendChild(box); composer(true, 'Tap an option, or type A, B, C or D');
+      } else if (q.type === 'written') { composer(true, 'Type your answer in full sentences…', true); if (!log.querySelector('.vc-ai')) { const n = document.createElement('div'); n.className = 'vc-ai'; m.after(n); PB.ai.wire(n); } }
+      else if (q.type === 'try' && q.n == null) { contBtn(m); }
+      else composer(true, q.u ? `Type your answer, with the unit (${q.u})` : 'Type your answer');
+      if (q.type !== 'try' || q.n != null) { const sk = document.createElement('button'); sk.type = 'button'; sk.className = 'vc-skip'; sk.textContent = q.type === 'try' ? 'Skip: show me how' : 'I don’t know: show me'; sk.addEventListener('click', () => { sk.remove(); reveal1(true); }); m.appendChild(sk); }
+    }
+    function answerMC(i, box) {
+      if (!cur || cur.q.type !== 'mc') return; const q = cur.q, ok = i === q.k;
+      box.querySelectorAll('.vc-opt').forEach((b, j) => { b.disabled = true; b.classList.add(j === q.k ? 'right' : j === i ? 'wrong' : 'dim'); });
+      me('ABCD'[i] + '. ' + plainOf(q.opts[i]));
+      asked++; if (ok) right++; score();
+      const why = !ok && q.whyOpt && q.whyOpt[i] ? `<p>${q.whyOpt[i]}</p>` : '';
+      contBtn(bot(`<p><b class="${ok ? 'ok' : 'no'}">${ok ? '✓ Right.' : '✗ Not quite. The answer is ' + 'ABCD'[q.k] + '.'}</b></p>${why}${q.why ? `<p>${q.why}</p>` : ''}`, ok ? 'good' : 'bad'));
+      closeAsk2();
+    }
+    function closeAsk2() { const s = cur && cur.s; cur = null; composer(false); return s; }
+    function stepsHTML(q) { return q.steps && q.steps.length ? `<ol class="vc-steps">${q.steps.map((x) => `<li>${x}</li>`).join('')}</ol>` : ''; }
+    function reveal1(skipped) {
+      if (!cur) return; const q = cur.q;
+      if (q.type === 'mc') { const box = log.querySelector('.vc-msg.ask:last-of-type .vc-opts') || [...log.querySelectorAll('.vc-opts')].pop(); if (box) box.querySelectorAll('.vc-opt').forEach((b, j) => { b.disabled = true; b.classList.add(j === q.k ? 'right' : 'dim'); }); contBtn(bot(`<p>The answer is <b>${'ABCD'[q.k]}</b>.</p>${q.why ? `<p>${q.why}</p>` : ''}`)); if (skipped) { asked++; score(); } closeAsk2(); return; }
+      if (q.type === 'try') { contBtn(bot('<p>No problem. Watch how it is done.</p>')); closeAsk2(); return; }
+      if (q.type === 'written') { contBtn(bot(`<p><b>Mark scheme</b></p><ul class="ms">${q.ms.map((x) => `<li>${x}</li>`).join('')}</ul>`)); if (skipped) { asked++; score(); } closeAsk2(); return; }
+      const ans = q.type === 'num' ? esc(PB.sf(q.n, 3) + (q.u ? ' ' + q.u : '')) : q.a || (q.ns || []).map((n) => esc(PB.sf(n, 3) + (q.u ? ' ' + q.u : ''))).join(', ');
+      contBtn(bot(`<p>The answer is <b>${ans}</b>.</p>${stepsHTML(q)}${q.ms ? `<ul class="ms">${q.ms.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}${q.why ? `<p class="vc-why">${q.why}</p>` : ''}`));
+      if (skipped && q.type !== 'try') { asked++; score(); }
+      closeAsk2();
+    }
+    form.addEventListener('submit', (e) => {
+      e.preventDefault(); if (!cur) return; const txt = ta.value.trim(); if (!txt) return;
+      const q = cur.q;
+      if (q.type === 'mc') { const m = txt.match(/^\s*([abcd])\b/i); let i = m ? 'abcd'.indexOf(m[1].toLowerCase()) : q.opts.findIndex((o) => plainOf(o).toLowerCase() === txt.toLowerCase()); const box = [...log.querySelectorAll('.vc-opts')].pop(); if (i >= 0 && box) answerMC(i, box); else bot('<p>Type A, B, C or D, or tap an option.</p>'); ta.value = ''; return; }
+      me(txt); ta.value = '';
+      if (q.type === 'written') {
+        composer(false); const wait = bot('<p class="vc-k">Marking…</p>');
+        const pts = q.ms.map((x) => x.replace(/<[^>]+>/g, ''));
+        PB.ai.mark(plainOf(q.html), txt, pts).then((r) => {
+          wait.remove(); const got = Math.min(q.m, r.hits.filter(Boolean).length); asked++; if (got === q.m) right++; score();
+          const by = r.via === 'ai' ? 'Marked by the AI marker on your device.' : r.via === 'rules' ? r.reason : 'Quick marking by key words. ' + (r.reason || '');
+          contBtn(bot(`<p><b class="${got === q.m ? 'ok' : got ? '' : 'no'}">${got} / ${q.m} marks</b></p><ul class="ms">${q.ms.map((x, i) => `<li class="${r.hits[i] ? 'hit' : 'miss'}">${x}</li>`).join('')}</ul><p class="vc-by">${esc(by)}</p>`, got === q.m ? 'good' : ''));
+          cur = null;
+        });
+        return;
+      }
+      if (q.type === 'num' || q.type === 'try') {
+        const r = PB.grade.num(txt, q.n, q.u); cur.tries++;
+        if (r.ok) { if (q.type !== 'try') { asked++; right++; score(); } contBtn(bot(`<p><b class="ok">✓ Right${r.note ? '' : '!'}</b> ${esc(r.note || '')}</p>${q.type === 'try' ? '<p>Now watch the method.</p>' : stepsHTML(q)}`, 'good')); closeAsk2(); return; }
+        if (cur.tries < 2 && q.type !== 'try') { bot(`<p><b class="no">Not quite.</b> ${esc(r.note || 'Check your working and try once more.')}</p>`, 'bad'); composer(true, 'Try again'); return; }
+        if (q.type !== 'try') { asked++; score(); }
+        bot(`<p><b class="no">Not this time.</b> ${esc(r.note || '')}</p>`, 'bad');
+        if (q.type === 'try') { contBtn(bot('<p>Watch the method, then compare.</p>')); closeAsk2(); } else reveal1(false);
+        return;
+      }
+      if (q.type === 'part') {
+        const ns = q.ns || [], r = ns.length > 1 ? PB.grade.nums(txt, ns, q.u, q.ord) : (() => { const x = PB.grade.num(txt, ns[0], q.u); return { got: x.ok ? 1 : 0, of: 1, note: x.note }; })();
+        cur.tries++;
+        const full = r.got === r.of;
+        if (full) { asked++; right++; score(); contBtn(bot(`<p><b class="ok">✓ Right: ${q.m} / ${q.m} marks.</b></p>${q.ms ? `<ul class="ms">${q.ms.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}`, 'good')); closeAsk2(); return; }
+        if (cur.tries < 2) { bot(`<p><b class="no">Not quite.</b> ${esc(r.note || (r.of > 1 ? `${r.got} of ${r.of} values right.` : 'Check your working and try once more.'))}</p>`, 'bad'); composer(true, 'Try again'); return; }
+        asked++; score(); reveal1(false);
+      }
+    });
+    ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !form.classList.contains('multi')) { e.preventDefault(); form.requestSubmit(); } });
+
+    /* ---------- controls ---------- */
+    host.querySelector('.vp-bar').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a;
+      if (a === 'play') { if (waiting) return; playing ? pause() : play(); }
+      else if (a === 'back') jump(bi > 0 ? si : si - 1);
+      else if (a === 'fwd') jump(si + 1);
+      else if (a === 'vo') { VO.on = !VO.on; store.set('pb-vo', VO.on); b.innerHTML = VO.on ? ICON.vol : ICON.mute; if (playing && !waiting) { token++; if (VO.ok) speechSynthesis.cancel(); runBeat(); } }
+      else if (a === 'rate') { const R = [0.85, 1, 1.15, 1.3, 1.5]; VO.rate = R[(R.indexOf(VO.rate) + 1) % R.length]; store.set('pb-rate', VO.rate); b.textContent = VO.rate + '×'; }
+      else if (a === 'cc') { capOn = !capOn; store.set('pb-cc', capOn); cap.hidden = !capOn; }
+      else if (a === 'ch') { const c = host.querySelector('.vp-chaps'); c.hidden = !c.hidden; }
+      else if (a === 'full') { const el = host.querySelector('.vp-main'); if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen().catch(() => {}); }
+    });
+    host.querySelector('.vp-chaps').addEventListener('click', (e) => { const b = e.target.closest('[data-ch]'); if (!b) return; host.querySelector('.vp-chaps').hidden = true; jump(chapters[+b.dataset.ch].at); if (!playing) play(); });
+    track.addEventListener('click', (e) => {
+      const r = track.getBoundingClientRect(), at = ((e.clientX - r.left) / r.width) * tot; let i = 0; starts.forEach((s0, j) => { if (s0 <= at) i = j; });
+      const mk = e.target.closest('.vp-mk'); jump(mk ? +mk.dataset.i : i);
+    });
+    track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); jump(si + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); jump(si - 1); } });
+    big.addEventListener('click', () => { if (!waiting) play(); });
+    stage.addEventListener('click', (e) => { if (e.target === big || big.contains(e.target)) return; if (waiting) return; playing ? pause() : play(); });
+    stage.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'k') { e.preventDefault(); if (!waiting) (playing ? pause() : play()); } });
+
+    showScene(); kick(); score();
+    if (si > 0) { const m = bot(`<p>Welcome back. You stopped at ${fmtT(starts[si])}.</p>`); const b = document.createElement('button'); b.type = 'button'; b.className = 'vc-skip'; b.textContent = 'Start from the beginning instead'; b.addEventListener('click', () => { b.remove(); jump(0); }); m.appendChild(b); }
+    else bot(`<p>Hi! I will ask you <b>${nQ} questions</b> as the video goes. The video waits for your answer.</p><p>Press play to start.</p>`);
+
+    return function stop() { alive = false; pause(); token++; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener('visibilitychange', onVis); if (simStop) simStop(); };
+  }
+
+  // how long a topic's video is, before it is built (for lists): about 30 minutes
+  PB.video = { mount, compose, sayOf, plainOf, VO };
+})();

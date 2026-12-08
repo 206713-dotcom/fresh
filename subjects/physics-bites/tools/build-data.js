@@ -12,6 +12,10 @@ global.window = global;
 const WL = (global.WL = { stubs: [], guide: {} });
 WL.gd = (id, o) => { WL.guide[id] = o; };
 for (const f of ['cq-ks3.js', 'cq-gcse.js', 'cq-alevel.js', 'guide-gcse.js', 'guide-alevel.js', 'svideos.js']) eval(read(f));
+/* For the long videos and Exam prep: school notes, derivations, worked examples and exam-style questions */
+WL.xqBank = {}; WL.xqDef = (id, list) => { WL.xqBank[id] = list; };
+for (const f of ['notes-school.js', 'derive.js', 'deep-gcse.js', 'deep-alevel.js']) eval(read(f));
+for (const f of fs.readdirSync(path.join(TW, 'xq'))) if (f !== 'index.js') eval(read('xq/' + f));
 
 /* Order and the outline topics (title, summary) */
 const cx = read('curriculum-x.js');
@@ -53,7 +57,10 @@ const SYM = {
   leftrightarrow: '↔', dots: '…', cdots: '⋯', ldots: '…', langle: '⟨', rangle: '⟩', sum: 'Σ', infty: '∞', le: '≤', ge: '≥', leq: '≤',
   geq: '≥', ne: '≠', neq: '≠', degree: '°', hbar: 'ħ', partial: '∂', int: '∫', quad: '<span class="q1"></span>', qquad: '<span class="q2"></span>'
 };
-const FUN = new Set(['sin', 'cos', 'tan', 'ln', 'log', 'max', 'min', 'exp']);
+const FUN = new Set(['sin', 'cos', 'tan', 'ln', 'log', 'max', 'min', 'exp', 'lg', 'arcsin', 'arccos', 'arctan']);
+Object.assign(SYM, { Longleftrightarrow: '⟺', iff: '⟺', implies: '⟹', Leftarrow: '⇐', leftarrow: '←', uparrow: '↑', downarrow: '↓', mid: '|', lvert: '|', rvert: '|', vert: '|', lbrace: '{', rbrace: '}',
+  equiv: '≡', lfloor: '⌊', rfloor: '⌋', lceil: '⌈', rceil: '⌉', sim: '∼', simeq: '≃', gg: '≫', ll: '≪', cdotp: '·', bullet: '•', star: '★', ast: '∗', prime: '′', angle: '∠', triangle: '△', nabla: '∇', in: '∈', notin: '∉', forall: '∀', exists: '∃',
+  kappa: 'κ', eta: 'η', zeta: 'ζ', xi: 'ξ', chi: 'χ', psi: 'ψ', Psi: 'Ψ', Lambda: 'Λ', Gamma: 'Γ', Sigma: 'Σ', Theta: 'Θ', Pi: 'Π', varphi: 'φ', vartheta: 'θ', ell: 'ℓ', 'odot': '⊙', otimes: '⊗', oplus: '⊕', div: '÷', 'mathellipsis': '…', hline: '', displaystyle: '', textstyle: '', nolimits: '', limits: '' });
 function tex(src) {
   let i = 0;
   const s = src;
@@ -75,9 +82,15 @@ function tex(src) {
     i += name.length;
     if (!['quad', 'qquad'].includes(name)) while (s[i] === ' ') i++;
     if (name === 'frac' || name === 'tfrac' || name === 'dfrac') { const a = group(), b = group(); return `<span class="fr"><span>${a}</span><span>${b}</span></span>`; }
+    if (name === 'binom') { const a = group(), b = group(); return `(<span class="fr nb"><span>${a}</span><span>${b}</span></span>)`; }
     if (name === 'sqrt') { return `√<span class="sq">${group()}</span>`; }
     if (name === 'text' || name === 'mathrm' || name === 'textrm' || name === 'operatorname') { while (s[i] === ' ') i++; if (s[i] !== '{') return esc(s[i++]); let d = 0, j = ++i; for (; j < s.length; j++) { if (s[j] === '{') d++; else if (s[j] === '}' && d-- === 0) break; } const raw = s.slice(i, j); i = j + 1; return `<span class="up">${esc(raw.replace(/\\ /g, ' '))}</span>`; }
     if (name === 'mathcal' || name === 'mathbf' || name === 'boldsymbol' || name === 'textstyle' || name === 'displaystyle') return name.startsWith('text') || name.startsWith('display') ? '' : group();
+    if (name === 'underbrace' || name === 'overbrace') { const g = group(); while (s[i] === ' ') i++; if (s[i] === '_' || s[i] === '^') { i++; group(); } return g; }
+    if (name === 'cancel' || name === 'mathit' || name === 'boxed' || name === 'mathsf' || name === 'emph') return group();
+    if (name === 'hat') return group() + '̂';
+    if (name === 'dot') return group() + '̇';
+    if (name === 'ddot') return group() + '̈';
     if (name === 'bar' || name === 'overline') return `<span class="ov">${group()}</span>`;
     if (name === 'vec') return `<span class="ov">${group()}</span>`;
     if (name === 'left' || name === 'right' || name === 'big' || name === 'Big' || name === 'bigg') { if (s[i] === '.') { i++; return ''; } return token() || esc(s[i++]); }
@@ -128,10 +141,57 @@ for (const stage of ['gcse', 'alevel']) {
 const ks3 = [];
 for (const id of ORDER.ks3) for (const q of WL.cq[id] || []) ks3.push({ id, q: q.q, o: q.o, a: q.a, w: q.w, e: q.e });
 
+/* $…$ inside text, **bold** around it */
+let texFails = 0;
+function richTex(t) {
+  if (t == null) return '';
+  return String(t).split(/(\$[^$]+\$)/).map((part) => {
+    if (/^\$[^$]+\$$/.test(part)) { try { return '<span class="m">' + tex(part.slice(1, -1)) + '</span>'; } catch (e) { texFails++; if (texFails < 15) console.warn('TeX:', e.message.slice(0, 120)); return rich(part.slice(1, -1).replace(/\\[a-zA-Z]+/g, ' ')); } }
+    return rich(part);
+  }).join('');
+}
+const texSafe = (src) => { try { return tex(src); } catch (e) { texFails++; if (texFails < 15) console.warn('TeX:', e.message.slice(0, 120)); return rich(src.replace(/\\[a-zA-Z]+/g, ' ')); } };
+const lessons = {}, bank = { gcse: {}, alevel: {} };
+for (const stage of ['gcse', 'alevel']) for (const id of ORDER[stage]) {
+  const n = WL.notes[id] || {}, dv = WL.derive[id], dp = WL.deep[id] || {};
+  lessons[id] = {
+    big: richTex(n.big),
+    sec: (n.sec || []).map((s) => {
+      const o = { h: richTex(s.h), p: (s.p || []).map(richTex) };
+      if (s.eq) o.eq = texSafe(s.eq);
+      if (s.box) o.box = richTex(s.box);
+      if (s.warn) o.warn = richTex(s.warn);
+      return o;
+    }),
+    derive: dv ? dv.steps.map((x) => ({ say: richTex(x.say), eq: x.tex ? texSafe(x.tex) : '', why: richTex(x.why) })) : [],
+    keys: (dp.keys || []).map(richTex),
+    worked: (dp.worked || []).map((w) => ({ q: richTex(w.q), steps: (w.steps || []).map(richTex), ans: richTex(w.ans) })),
+    mistakes: (dp.mistakes || []).map(([a, b]) => [richTex(a), richTex(b)]),
+    exam: (dp.exam || []).map((e) => ({ q: richTex(e.q), m: e.marks, sol: (e.sol || []).map(richTex) }))
+  };
+  /* exam-style questions: mcq { t:'mc', q, o, k, w } and structured { t:'sq', q, p: [{ q, m, n?, u?, ord?, ms: [...], a?, w? }] } */
+  bank[stage][id] = (WL.xqBank[id] || []).map((x) => {
+    if (x.t === 'mcq') return { t: 'mc', d: x.d, q: richTex(x.q), o: x.o.map(richTex), k: x.k, w: richTex(x.w) };
+    return { t: 'sq', d: x.d, q: richTex(x.q), p: (x.p || []).map((p) => {
+      const o = { q: richTex(p.q), m: p.m || 1, ms: (p.ms || []).map(richTex) };
+      if (p.n) { o.n = p.n; o.u = p.u || ''; if (p.ord) o.ord = 1; }
+      if (p.a) o.a = richTex(p.a);
+      if (p.w) o.w = richTex(p.w);
+      return o;
+    }) };
+  });
+}
+
 const head = '/* Physics Bites: made by tools/build-data.js from Twistor (subjects/physics/js). Do not edit by hand. */\n';
 fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, 'index.js'), head + 'window.PB_INDEX = ' + JSON.stringify(index) + ';\n');
 for (const st of ['gcse', 'alevel']) fs.writeFileSync(path.join(OUT, st + '.js'), head + `(window.PB_DATA = window.PB_DATA || {})['${st}'] = ` + JSON.stringify(content[st]) + ';\n');
+// questions are drawn one at a time, so none may lean on the one before it
+ks3.forEach((x) => { x.q = x.q.replace(/^When that second identical bulb is added in parallel,/, 'A cell lights one bulb. When a second identical bulb is added in parallel to it,'); });
 fs.writeFileSync(path.join(OUT, 'ks3q.js'), head + 'window.PB_KS3 = ' + JSON.stringify(ks3) + ';\n');
+fs.mkdirSync(path.join(OUT, 'l'), { recursive: true });
+for (const id in lessons) fs.writeFileSync(path.join(OUT, 'l', id + '.js'), head + `(window.PB_L = window.PB_L || {})['${id}'] = ` + JSON.stringify(lessons[id]) + ';\n');
+for (const st of ['gcse', 'alevel']) fs.writeFileSync(path.join(OUT, 'bank-' + st + '.js'), head + `(window.PB_BANK = window.PB_BANK || {})['${st}'] = ` + JSON.stringify(bank[st]) + ';\n');
+console.log('TeX fallbacks:', texFails, '; lesson files:', Object.keys(lessons).length);
 for (const f of fs.readdirSync(OUT)) console.log(f.padEnd(12), (fs.statSync(path.join(OUT, f)).size / 1024).toFixed(0) + ' KB');
 console.log('Topics:', index.gcse.length, 'IGCSE,', index.alevel.length, 'A Level; KS3 test questions:', ks3.length);

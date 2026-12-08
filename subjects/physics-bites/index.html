@@ -5,35 +5,51 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Physics Bites | Fresh</title>
-<meta name="description" content="IGCSE and A Level physics in five-minute bites: a short video, the key ideas, a simulation and two questions per topic, plus a level test.">
-<meta name="theme-color" content="#0c0e26">
+<meta name="description" content="IGCSE and A Level physics: 30-minute video lessons that stop for questions, a random level test, exam prep with mark schemes, and simulations.">
+<meta name="theme-color" content="#4fa3ec">
 <link rel="icon" href="../../fresh.svg">
+<script>
+/* The entrance film plays on the first visit of a session with no address, or when opened with #enter (not for reduced motion). */
+(function () { var h = location.hash.slice(1), seen = false, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try { seen = !!sessionStorage.getItem('pb.intro'); } catch (e) {}
+  if (!still && (h === 'enter' || (!h && !seen))) document.documentElement.classList.add('intro'); if (h === 'enter') history.replaceState(null, '', location.pathname + '#home'); })();
+</script>
+<link rel="stylesheet" href="../chemistry/fonts.css">
 <link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
-<link rel="stylesheet" href="pb.css?v=2">
+<link rel="stylesheet" href="pb.css?v=3">
+<link rel="stylesheet" href="video.css?v=3">
 <link rel="stylesheet" href="../../gis-points.css?v=6">
 <script src="../../gis-points.js?v=9"></script>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><div id="introSky"></div><canvas id="introGL"></canvas><p id="introCap"><b></b><span></span></p><button type="button" id="introSkip" tabindex="-1">Skip</button></div>
 <nav class="fresh-subject-bar" aria-label="Fresh navigation">
   <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
   <a class="fresh-subject-title" href="#home">Physics Bites</a>
 </nav>
 <header class="top">
   <div class="wrap">
-    <nav class="nav" aria-label="Sections">
-      <a href="#level" data-nav="level">Level test</a>
-      <a href="#igcse" data-nav="igcse">IGCSE</a>
-      <a href="#alevel" data-nav="alevel">A Level</a>
-      <a href="#sims" data-nav="sims">Simulations</a>
+    <nav class="tabs" aria-label="Courses">
+      <a href="#igcse" data-nav="igcse" style="--hue:var(--igcse)">IGCSE</a>
+      <a href="#alevel" data-nav="alevel" style="--hue:var(--alevel)">A Level</a>
+    </nav>
+    <nav class="tools" aria-label="Sections">
+      <a class="tool" href="#videos" data-nav="videos" title="Video lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg><span>Videos</span></a>
+      <a class="tool" href="#exam" data-nav="exam" title="Exam prep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><span>Exam prep</span></a>
+      <a class="tool" href="#level" data-nav="level" title="Level test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V14M10 20V9M16 20V4M22 20H2"/></svg><span>Level test</span></a>
+      <a class="tool" href="#sims" data-nav="sims" title="Simulations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><ellipse cx="12" cy="12" rx="9.5" ry="4"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(60 12 12)"/></svg><span>Simulations</span></a>
     </nav>
   </div>
 </header>
 <main id="app" tabindex="-1"></main>
 <noscript><p class="wrap">Physics Bites needs JavaScript to run.</p></noscript>
-<script src="data/index.js?v=2"></script>
-<script src="js/sim-kit.js?v=2"></script>
-<script src="js/sims-a.js?v=2"></script>
-<script src="js/sims-b.js?v=2"></script>
-<script src="js/app.js?v=2"></script>
+<script src="js/intro.js?v=3"></script>
+<script src="data/index.js?v=3"></script>
+<script src="js/sim-kit.js?v=3"></script>
+<script src="js/sims-a.js?v=3"></script>
+<script src="js/sims-b.js?v=3"></script>
+<script src="js/home-model.js?v=3"></script>
+<script src="js/exam.js?v=3"></script>
+<script src="js/app.js?v=3"></script>
 </body>
 </html>

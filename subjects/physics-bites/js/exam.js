@@ -1,0 +1,300 @@
+/* Physics Bites: the Level test and Exam prep. Both draw at random from every question there is: the quick questions,
+   the exam-style bank (data/bank-*.js, about 840 questions with mark schemes) and the generators (js/gen-*.js), which write
+   new numbers every time, so no two tests are the same.
+   #level        15 questions that adapt to the student (a logistic model on ability; nothing marked until the end)
+   #exam         choose course, topics, difficulty, kind and how many; #exam/<topic> starts with one topic chosen
+   Written exam parts are marked by key words, or by the AI marker on the device when it is downloaded (js/pb-ai.js). */
+(function () {
+  const PB = (window.PB = window.PB || {});
+  const X = () => PB.app;
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+
+  /* ---------- turning every source into one question shape ----------
+     { kind: 'mc', html, opts, k, why, whyOpt, topic, d } · { kind: 'num', html, n, u, steps, why, topic, d } ·
+     { kind: 'sq', html, parts: [{ html, m, ns?, u?, ord?, ms, a?, w? }], topic, d } */
+  const fromCq = (q, topic) => ({ kind: 'mc', html: X().esc(q.q), opts: q.o.map(X().esc), k: q.a, why: X().esc(q.e), whyOpt: (q.w || []).map(X().esc), topic, d: 1, key: 'cq:' + q.q.slice(0, 40) });
+  const fromBank = (x, topic) => x.t === 'mc' ? { kind: 'mc', html: x.q, opts: x.o, k: x.k, why: x.w, topic, d: x.d || 2, key: 'x:' + x.q.slice(0, 50) }
+    : { kind: 'sq', html: x.q, parts: x.p.map((p) => ({ html: p.q, m: p.m, ns: p.n, u: p.u, ord: p.ord, ms: p.ms, a: p.a, w: p.w })), topic, d: x.d || 2, key: 'x:' + x.q.slice(0, 50) };
+  function fromGen(topic, d) {
+    const g = PB.makeQ && PB.makeQ(topic, d); if (!g) return null;
+    const e = X().esc;
+    return g.kind === 'mc' ? { kind: 'mc', html: e(g.q), opts: g.o.map(e), k: g.k, why: e(g.w || ''), topic, d: g.d, key: 'g:' + g.q }
+      : { kind: 'num', html: e(g.q), n: g.n, u: g.u || '', steps: (g.steps || []).map(e), why: e(g.w || ''), topic, d: g.d, key: 'g:' + g.q };
+  }
+  const marksOf = (q) => q.kind === 'sq' ? q.parts.reduce((a, p) => a + (p.m || 1), 0) : q.kind === 'num' ? 2 : 1;
+
+  /* ---------- one question on the page ----------
+     opts: { reveal (show right/wrong, default true), idk (an "I don't know" button), onDone(marks, max, detail) } */
+  function render(host, q, o) {
+    const { esc, TOPIC, COURSES } = X();
+    const reveal = o.reveal !== false, t = TOPIC[q.topic];
+    const tag = `<span class="tag d${q.d}">${['', 'Easy', 'Medium', 'Hard'][q.d] || ''}</span>${t ? `<span>${COURSES[t.course].name} · ${esc(t.t)}</span>` : ''}`;
+    host.innerHTML = `<div class="qcard card"><p class="q-n">${o.head || ''}${tag}</p><div class="q-text">${q.html}</div><div class="q-body"></div></div>`;
+    const body = host.querySelector('.q-body');
+    let finished = false;
+    const finish = (got, max, detail) => { if (finished) return; finished = true; o.onDone(got, max, detail); };
+    if (q.kind === 'mc') {
+      body.innerHTML = `<div class="opts">${X().shuffle(q.opts.map((_, i) => i)).map((i) => `<button class="opt" type="button" data-i="${i}">${q.opts[i]}</button>`).join('')}${o.idk ? '<button class="opt idk" type="button" data-i="-1">I don’t know</button>' : ''}</div><div class="why-host"></div>`;
+      body.querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => {
+        const i = +b.dataset.i, ok = i === q.k;
+        body.querySelectorAll('.opt').forEach((x) => { x.disabled = true; });
+        if (reveal) {
+          body.querySelectorAll('.opt').forEach((x) => { const k = +x.dataset.i; x.classList.add(k === q.k ? 'right' : k === i ? 'wrong' : 'dim'); });
+          body.querySelector('.why-host').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><b class="${ok ? 'ok' : 'no'}">${ok ? 'Right.' : i < 0 ? 'Here’s the answer.' : 'Not quite.'}</b>${!ok && i >= 0 && q.whyOpt && q.whyOpt[i] ? `<p>${q.whyOpt[i]}</p>` : ''}${q.why ? `<p>${q.why}</p>` : ''}</div>`;
+        } else b.classList.add('chosen');
+        finish(ok ? 1 : 0, 1, { chosen: i });
+      }));
+      return;
+    }
+    if (q.kind === 'num') {
+      body.innerHTML = `<form class="ansrow"><input type="text" inputmode="text" autocomplete="off" placeholder="${q.u ? 'Your answer, with the unit (' + esc(q.u) + ')' : 'Your answer'}" aria-label="Your answer"><button class="btn primary" type="submit">${reveal ? 'Check' : 'Next'}</button>${o.idk ? '<button class="btn" type="button" data-idk>I don’t know</button>' : ''}</form><div class="why-host"></div>`;
+      const f = body.querySelector('form'), inp = f.querySelector('input'), wh = body.querySelector('.why-host'); let tries = 0;
+      setTimeout(() => inp.focus({ preventScroll: true }), 30);
+      const show = (ok, note) => {
+        f.querySelectorAll('input,button').forEach((x) => { x.disabled = true; });
+        wh.innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><b class="${ok ? 'ok' : 'no'}">${ok ? 'Right.' : 'The answer is ' + esc(PB.sf(q.n, 3) + (q.u ? ' ' + q.u : '')) + '.'}</b>${note ? `<p>${esc(note)}</p>` : ''}${q.steps && q.steps.length ? `<ol>${q.steps.map((s) => `<li>${s}</li>`).join('')}</ol>` : ''}${q.why ? `<p>${q.why}</p>` : ''}</div>`;
+      };
+      const idk = f.querySelector('[data-idk]'); if (idk) idk.addEventListener('click', () => { f.querySelectorAll('input,button').forEach((x) => { x.disabled = true; }); finish(0, 2, { idk: true }); });
+      f.addEventListener('submit', (e) => {
+        e.preventDefault(); const v = inp.value.trim(); if (!v) return;
+        const r = PB.grade.num(v, q.n, q.u); tries++;
+        if (!reveal) { f.querySelectorAll('input,button').forEach((x) => { x.disabled = true; }); finish(r.ok ? 2 : 0, 2, { answer: v }); return; }
+        if (r.ok) { show(true, r.note); finish(tries === 1 ? 2 : 1, 2, { answer: v }); return; }
+        if (tries < 2) { wh.innerHTML = `<div class="fb no"><b class="no">Not quite.</b><p>${esc(r.note || 'Check your working and try once more.')}</p></div>`; inp.select(); return; }
+        show(false, r.note); finish(0, 2, { answer: v });
+      });
+      return;
+    }
+    // structured: every part answered in turn
+    const written = q.parts.some((p) => !p.ns);
+    body.innerHTML = (written && reveal ? '<div class="ai-host"></div>' : '') + q.parts.map((p, i) => `<div class="part" data-p="${i}"><p class="q-part"><b>(${'abcdefgh'[i]})</b> ${p.html} <span class="mk">[${p.m}]</span></p>
+      <form class="ansrow">${p.ns ? `<input type="text" autocomplete="off" placeholder="${p.u ? 'Your answer, with the unit (' + esc(p.u) + ')' : 'Your answer'}" aria-label="Your answer to part ${'abcdefgh'[i]}">` : '<textarea placeholder="Write your answer in full sentences…" aria-label="Your answer to part ' + 'abcdefgh'[i] + '"></textarea>'}<button class="btn primary" type="submit">Check</button><button class="btn" type="button" data-idk>Show me</button></form><div class="why-host"></div></div>`).join('');
+    if (written && reveal && PB.ai) PB.ai.wire(body.querySelector('.ai-host'));
+    let got = 0, left = q.parts.length; const max = marksOf(q);
+    const partDone = (g) => { got += g; left--; if (left === 0) finish(got, max, {}); };
+    body.querySelectorAll('.part').forEach((el) => {
+      const p = q.parts[+el.dataset.p], f = el.querySelector('form'), inp = f.querySelector('input,textarea'), wh = el.querySelector('.why-host'); let tries = 0, closed = false;
+      const ms = (hits) => `<ul class="ms">${p.ms.map((x, i) => `<li class="${hits ? (hits[i] ? 'hit' : 'miss') : ''}">${x}</li>`).join('')}</ul>`;
+      const close = (g, html, cls) => { if (closed) return; closed = true; f.querySelectorAll('input,textarea,button').forEach((x) => { x.disabled = true; }); wh.innerHTML = `<div class="fb ${cls}">${html}</div>`; partDone(g); };
+      f.querySelector('[data-idk]').addEventListener('click', () => close(0, `<b>Mark scheme</b>${ms()}${p.a ? `<p>Answer: ${p.a}</p>` : ''}`, ''));
+      f.addEventListener('submit', (e) => {
+        e.preventDefault(); const v = inp.value.trim(); if (!v || closed) return;
+        if (p.ns) {
+          tries++;
+          const r = p.ns.length > 1 ? PB.grade.nums(v, p.ns, p.u, p.ord) : (() => { const x = PB.grade.num(v, p.ns[0], p.u); return { got: x.ok ? 1 : 0, of: 1, note: x.note }; })();
+          if (r.got === r.of) return close(p.m, `<b class="ok">Right: ${p.m} / ${p.m}.</b>${r.note ? `<p>${esc(r.note)}</p>` : ''}${ms()}`, 'ok');
+          if (tries < 2 && reveal) { wh.innerHTML = `<div class="fb no"><b class="no">Not quite.</b><p>${esc(r.note || (r.of > 1 ? r.got + ' of ' + r.of + ' values right.' : 'Check your working and try once more.'))}</p></div>`; return; }
+          // method marks: a C1/M1 point earns its mark when the working shows the numbers it needs
+          const part = r.of > 1 ? Math.round((p.m * r.got) / r.of) : 0;
+          return close(Math.min(p.m - 1, part), `<b class="no">${Math.min(p.m - 1, part)} / ${p.m}.</b>${p.a ? `<p>Answer: ${p.a}</p>` : ''}${ms()}`, 'no');
+        }
+        f.querySelectorAll('textarea,button').forEach((x) => { x.disabled = true; });
+        wh.innerHTML = '<div class="fb"><b>Marking…</b></div>';
+        PB.ai.mark((q.html + ' ' + p.html).replace(/<[^>]+>/g, ' '), v, p.ms.map((x) => x.replace(/<[^>]+>/g, ''))).then((r) => {
+          const g = Math.min(p.m, r.hits.filter(Boolean).length);
+          const by = r.via === 'ai' ? 'Marked by the AI marker on your device.' : r.via === 'rules' ? r.reason : 'Quick marking by key words. ' + (r.reason || '');
+          closed = false; close(g, `<b class="${g === p.m ? 'ok' : g ? '' : 'no'}">${g} / ${p.m} marks</b>${ms(r.hits)}<p class="by">${esc(by)}</p>`, g === p.m ? 'ok' : g ? '' : 'no');
+        });
+      });
+    });
+  }
+  PB.qui = { render, fromGen, fromBank, fromCq, marksOf };
+
+  /* ---------- the sources for a set of topics ---------- */
+  function loadFor(stages) {
+    const A = X();
+    return Promise.all(stages.map((s) => Promise.all([A.need(s), A.needBank(s), A.needGen(s)]))).then(() => Promise.all([A.script('js/grade.js'), A.script('js/pb-ai.js')]));
+  }
+  function drawOne(topic, o, used) {
+    const A = X(), t = A.TOPIC[topic]; if (!t) return null;
+    const D = (window.PB_DATA[t.stage] || {})[topic] || { qs: [] }, B = (window.PB_BANK[t.stage] || {})[topic] || [];
+    const okD = (d) => !o.d || d === o.d;
+    for (let tries = 0; tries < 14; tries++) {
+      const r = Math.random(); let q = null;
+      const kind = o.kind || 'all';
+      if (kind === 'mc') q = r < 0.35 ? fromGen(topic, o.d) : r < 0.75 ? (() => { const m = B.filter((x) => x.t === 'mc' && okD(x.d)); return m.length ? fromBank(pick(m), topic) : null; })() : (D.qs.length && !o.d ? fromCq(pick(D.qs), topic) : null);
+      else if (kind === 'calc') q = r < 0.75 ? fromGen(topic, o.d) : (() => { const s = B.filter((x) => x.t === 'sq' && okD(x.d) && x.p.every((p) => p.n)); return s.length ? fromBank(pick(s), topic) : null; })();
+      else if (kind === 'exam') { const s = B.filter((x) => x.t === 'sq' && okD(x.d)); q = s.length ? fromBank(pick(s), topic) : null; }
+      else q = r < 0.45 ? fromGen(topic, o.d) : r < 0.7 ? (() => { const s = B.filter((x) => x.t === 'sq' && okD(x.d)); return s.length ? fromBank(pick(s), topic) : null; })()
+        : r < 0.9 ? (() => { const m = B.filter((x) => x.t === 'mc' && okD(x.d)); return m.length ? fromBank(pick(m), topic) : null; })() : (D.qs.length ? fromCq(pick(D.qs), topic) : null);
+      if (q && kind === 'mc' && q.kind !== 'mc') q = null;
+      if (q && kind === 'calc' && q.kind === 'mc') q = null;
+      if (q && !used.has(q.key)) { used.add(q.key); return q; }
+    }
+    return fromGen(topic) || null;
+  }
+
+  /* ================= Exam prep ================= */
+  PB.exam = function (arg) {
+    const A = X(), { esc, store, TOPIC, COURSES, STRANDS, HUES, IDX, app } = A;
+    document.title = 'Exam prep · Physics Bites';
+    if (arg === 'run') return run();
+    const pre = TOPIC[arg];
+    const st = store.get('pb-exam', { course: 'igcse', topics: [], d: 0, kind: 'all', n: 20 });
+    if (pre) { st.course = pre.course; st.topics = [pre.id]; }
+    function paint() {
+      const C = COURSES[st.course], list = IDX[C.stage], groups = [];
+      list.forEach((t) => { let g = groups.find((x) => x.s === t.s); if (!g) groups.push((g = { s: t.s, items: [] })); g.items.push(t); });
+      const seg = (name, opts, val) => `<span><span class="lab">${name}</span><span class="seg" data-k="${name}">${opts.map(([v, l]) => `<button type="button" data-v="${v}" class="${String(v) === String(val) ? 'on' : ''}">${l}</button>`).join('')}</span></span>`;
+      app.innerHTML = `<div class="wrap"><p class="crumbs"><a href="#home">Physics</a> › Exam prep</p>
+        <div class="page-h"><p class="kicker">Practise · as many questions as you like</p><h1>Exam prep</h1><p class="read">Pick your topics and go. Questions come from a bank of exam-style questions with mark schemes and from generators that write new numbers every time, so you never run out. Written answers are marked against the mark scheme.</p></div>
+        <div class="row"><span class="tabs">${Object.keys(COURSES).map((k) => `<a href="javascript:void 0" data-course="${k}" class="${k === st.course ? 'on' : ''}" style="--hue:${COURSES[k].hue}">${COURSES[k].name}</a>`).join('')}</span></div>
+        <div class="opts-bar card">${seg('Level', [[0, 'Mixed'], [1, 'Easy'], [2, 'Medium'], [3, 'Hard']], st.d)}${seg('Kind', [['all', 'Everything'], ['calc', 'Calculations'], ['mc', 'Multiple choice'], ['exam', 'Exam-style']], st.kind)}${seg('How many', [[10, '10'], [20, '20'], [40, '40'], [0, 'Endless']], st.n)}</div>
+        ${groups.map((g) => `<section style="--hue:${HUES[g.s]}"><div class="pick-h"><h2>${STRANDS[C.stage][g.s]}</h2><button class="btn" type="button" data-all="${g.s}">Select all</button></div>
+          <ul class="chk">${g.items.map((t) => `<li><label><input type="checkbox" value="${t.id}" ${st.topics.includes(t.id) ? 'checked' : ''}><span>${esc(t.t)}</span></label></li>`).join('')}</ul></section>`).join('')}
+        <div style="height:30px"></div></div>
+        <div class="go-bar"><div class="wrap"><span class="small" id="nSel"></span><span class="row"><button class="btn" type="button" id="allT">All ${C.name} topics</button><button class="btn primary big" type="button" id="go">Start</button></span></div></div>`;
+      const sync = () => { st.topics = [...app.querySelectorAll('.chk input:checked')].map((x) => x.value); document.getElementById('nSel').textContent = st.topics.length ? `${st.topics.length} topic${st.topics.length > 1 ? 's' : ''} chosen` : 'Choose at least one topic'; document.getElementById('go').disabled = !st.topics.length; };
+      app.querySelectorAll('[data-course]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); if (st.course !== a.dataset.course) { st.course = a.dataset.course; st.topics = []; paint(); } }));
+      app.querySelectorAll('.seg').forEach((s) => s.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const k = { Level: 'd', Kind: 'kind', 'How many': 'n' }[s.dataset.k]; st[k] = isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v; s.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); }));
+      app.querySelectorAll('[data-all]').forEach((b) => b.addEventListener('click', () => { const box = b.closest('section').querySelectorAll('input'); const all = [...box].every((x) => x.checked); box.forEach((x) => { x.checked = !all; }); sync(); }));
+      app.querySelectorAll('.chk input').forEach((x) => x.addEventListener('change', sync));
+      document.getElementById('allT').addEventListener('click', () => { app.querySelectorAll('.chk input').forEach((x) => { x.checked = true; }); sync(); });
+      document.getElementById('go').addEventListener('click', () => { store.set('pb-exam', st); location.hash = 'exam/run'; });
+      sync();
+    }
+    paint();
+    return null;
+
+    function run() {
+      const s = store.get('pb-exam', null);
+      if (!s || !s.topics || !s.topics.length) { location.hash = 'exam'; return null; }
+      app.innerHTML = A.loading();
+      let alive = true;
+      const stages = [...new Set(s.topics.map((id) => TOPIC[id] && TOPIC[id].stage).filter(Boolean))];
+      loadFor(stages).then(() => { if (alive) go(); }).catch(() => { if (alive) app.innerHTML = A.loadErr('exam'); });
+      function go() {
+        const used = new Set(), log = [];
+        let got = 0, max = 0, k = 0;
+        const per = {};
+        function next() {
+          if (s.n && k >= s.n) return end();
+          k++;
+          // the topic with the fewest questions so far, with a little chance
+          const topic = A.shuffle(s.topics).sort((a, b) => ((per[a] || { n: 0 }).n - (per[b] || { n: 0 }).n) + (Math.random() - 0.5) * 1.2)[0];
+          const q = drawOne(topic, s, used);
+          app.innerHTML = `<div class="wrap" style="padding-top:24px"><div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="stat"><span>Question <b>${k}</b>${s.n ? ' of ' + s.n : ''}</span><span>Marks <b>${got} / ${max}</b></span></span><span class="row"><a class="btn" href="#exam">Change topics</a><button class="btn" type="button" id="endBtn">Finish</button></span></div>
+            ${s.n ? `<div class="progress"><i style="width:${((k - 1) / s.n) * 100}%"></i></div>` : ''}<div id="qh"></div><div class="next-row" id="nx"></div><div style="height:50px"></div></div>`;
+          document.getElementById('endBtn').addEventListener('click', end);
+          if (!q) { document.getElementById('qh').innerHTML = '<div class="card pad">No more questions for these choices. Try “Mixed” or more topics.</div>'; return; }
+          render(document.getElementById('qh'), q, {
+            onDone(g, m) {
+              got += g; max += m; const p = (per[q.topic] = per[q.topic] || { g: 0, m: 0, n: 0 }); p.g += g; p.m += m; p.n++;
+              log.push({ q, g, m });
+              const nx = document.getElementById('nx');
+              nx.innerHTML = `<button class="btn primary big" type="button">${s.n && k >= s.n ? 'See my results' : 'Next question →'}</button>`;
+              const b = nx.querySelector('button'); b.addEventListener('click', next);
+              setTimeout(() => { if (q.kind !== 'sq') b.focus({ preventScroll: true }); }, 50);
+              const stat = app.querySelector('.stat'); if (stat) stat.innerHTML = `<span>Question <b>${k}</b>${s.n ? ' of ' + s.n : ''}</span><span>Marks <b>${got} / ${max}</b></span>`;
+            }
+          });
+          window.scrollTo(0, 0);
+        }
+        function end() {
+          const rows = Object.keys(per).map((id) => ({ id, ...per[id], pc: per[id].m ? per[id].g / per[id].m : 0 })).sort((a, b) => a.pc - b.pc);
+          const pc = max ? Math.round((100 * got) / max) : 0;
+          app.innerHTML = `<div class="wrap"><div class="finish"><p class="kicker">Exam prep</p><div class="big-n">${pc}%</div><h1>${got} of ${max} marks</h1><p class="read">${log.length} question${log.length === 1 ? '' : 's'}</p></div>
+            ${rows.length ? `<h2 class="sec">By topic, weakest first</h2><ul class="picks">${rows.map((r) => `<li><a class="card" href="#v/${r.id}">${esc(TOPIC[r.id].t)} <span class="small">${r.g}/${r.m} marks · watch the lesson →</span></a></li>`).join('')}</ul>` : ''}
+            <div class="next-row" style="justify-content:center"><a class="btn primary big" href="#exam/run" id="again">Another set</a><a class="btn big" href="#exam">Change topics</a></div><div style="height:60px"></div></div>`;
+          document.getElementById('again').addEventListener('click', (e) => { e.preventDefault(); A.render(); });
+          window.scrollTo(0, 0);
+        }
+        next();
+      }
+      return () => { alive = false; };
+    }
+  };
+
+  /* ================= Level test =================
+     15 questions from four bands: basics, IGCSE, IGCSE Extended / early A Level, A Level. Each question is drawn at random
+     (from every topic in its band and every kind of question), so no two tests are alike. Ability θ moves up after a
+     right answer and down after a wrong one, by how surprising it was, and the next band is the one nearest θ. */
+  const LEVELS = [
+    { at: -Infinity, label: 'Getting started', course: 'igcse', say: 'Start at the beginning of IGCSE. The first topics build everything else.' },
+    { at: 0.8, label: 'IGCSE', course: 'igcse', say: 'You know the basics. Work through IGCSE, starting with the topics you missed.' },
+    { at: 1.7, label: 'Ready for A Level', course: 'alevel', say: 'Your IGCSE is solid. Start A Level, and fill the IGCSE gaps below.' },
+    { at: 2.4, label: 'A Level', course: 'alevel', say: 'Strong. Go straight to the A Level topics you missed.' }
+  ];
+  const BAND_B = [0.2, 1.1, 1.9, 2.7], N_Q = 15;
+  PB.level = function () {
+    const A = X(), { esc, store, TOPIC, COURSES, IDX, app } = A;
+    document.title = 'Level test · Physics Bites';
+    const lv = store.get('pb-level', null);
+    app.innerHTML = `<div class="wrap"><p class="crumbs"><a href="#home">Physics</a> › Level test</p><div class="page-h"><p class="kicker">Find your level</p><h1>Level test</h1>
+      <p class="read">${N_Q} questions, drawn at random from thousands, so every test is different. They get harder when you are right and easier when you are not. Some ask for a number: type it with its unit. Tap “I don’t know” rather than guess. About 8 minutes.</p>
+      ${lv ? `<p class="read" style="margin-top:10px">Last time: <b>${esc(lv.label)}</b> (${lv.right}/${lv.of} right).</p>` : ''}</div>
+      <button class="btn primary big" type="button" id="go">Start the test</button><div style="height:80px"></div></div>`;
+    let alive = true;
+    document.getElementById('go').addEventListener('click', () => {
+      app.innerHTML = A.loading();
+      Promise.all([loadFor(['gcse', 'alevel']), A.needKs3()]).then(([, k3]) => { if (alive) runL(k3); }).catch(() => { if (alive) app.innerHTML = A.loadErr('level'); });
+    });
+    function draw(band, used, k3) {
+      const gc = IDX.gcse.map((t) => t.id), al = IDX.alevel.map((t) => t.id);
+      for (let i = 0; i < 20; i++) {
+        let q = null;
+        if (band === 0) { const x = Math.random() < 0.6 ? pick(k3) : null; q = x ? Object.assign(fromCq(x, ''), { topic: x.id, d: 1 }) : drawOne(pick(gc), { d: 1, kind: 'mc' }, used); }
+        else if (band === 1) q = drawOne(pick(gc), { d: Math.random() < 0.5 ? 1 : 2 }, used);
+        else if (band === 2) q = Math.random() < 0.5 ? drawOne(pick(gc), { d: 3 }, used) : drawOne(pick(al), { d: 1 }, used);
+        else q = drawOne(pick(al), { d: Math.random() < 0.5 ? 2 : 3 }, used);
+        if (!q || q.kind === 'sq' || used.has('L:' + q.key)) continue;
+        used.add('L:' + q.key); q.band = band; return q;
+      }
+      return null;
+    }
+    function runL(k3) {
+      let theta = 1.0;
+      const asked = [], used = new Set(), topicsSeen = new Set();
+      function show() {
+        let band = 0, best = 9; BAND_B.forEach((b, i) => { if (Math.abs(b - theta) < best) { best = Math.abs(b - theta); band = i; } });
+        let q = null; for (let i = 0; i < 6 && !q; i++) { const c = draw(band, used, k3); if (c && !topicsSeen.has(c.topic)) q = c; else if (i === 5) q = c; }
+        if (!q) return result();
+        topicsSeen.add(q.topic);
+        app.innerHTML = `<div class="wrap" style="padding-top:24px"><p class="q-n">Question ${asked.length + 1} of ${N_Q}</p><div class="progress"><i style="width:${(asked.length / N_Q) * 100}%"></i></div><div id="qh"></div><div style="height:60px"></div></div>`;
+        render(document.getElementById('qh'), q, {
+          reveal: false, idk: true, head: '',
+          onDone(g, m, det) {
+            const right = g === m;
+            const p = 1 / (1 + Math.exp(-1.6 * (theta - BAND_B[q.band])));
+            const kf = asked.length < 5 ? 1.1 : asked.length < 10 ? 0.7 : 0.45;
+            theta += kf * ((right ? 1 : 0) - p);
+            asked.push({ q, right, det });
+            setTimeout(() => { if (alive) (asked.length >= N_Q ? result() : show()); }, 280);
+          }
+        });
+        window.scrollTo(0, 0);
+      }
+      function result() {
+        const right = asked.filter((x) => x.right).length;
+        let li = 0; LEVELS.forEach((L, i) => { if (theta >= L.at) li = i; });
+        const L = LEVELS[li], d = A.done(), start = [];
+        const add = (id) => { if (TOPIC[id] && !start.includes(id) && start.length < 3) start.push(id); };
+        const missed = asked.filter((x) => !x.right);
+        missed.filter((x) => TOPIC[x.q.topic] && TOPIC[x.q.topic].course === L.course).forEach((x) => add(x.q.topic));
+        missed.forEach((x) => add(x.q.topic));
+        IDX[COURSES[L.course].stage].forEach((t) => { if (!d[t.id]) add(t.id); });
+        store.set('pb-level', { theta, label: L.label, course: L.course, start, right, of: asked.length, at: Date.now() });
+        const bandName = ['Basics', 'IGCSE', 'IGCSE+', 'A Level'];
+        app.innerHTML = `<div class="wrap">
+          <div class="finish"><p class="kicker">Your level</p><h1>${L.label}</h1><p class="read">${right} of ${asked.length} right</p></div>
+          <div class="scale" aria-hidden="true">${LEVELS.map((x, i) => `<div class="${i === li ? 'on' : ''}">${x.label}</div>`).join('')}</div>
+          <p class="read" style="margin-top:18px">${L.say}</p>
+          ${start.length ? '<h2 class="sec">Start with these</h2>' : ''}
+          <ul class="picks">${start.map((id) => `<li><a class="card" href="#v/${id}">${esc(TOPIC[id].t)} <span class="small">${COURSES[TOPIC[id].course].name} · watch the lesson →</span></a></li>`).join('')}</ul>
+          <h2 class="sec">Your answers</h2>
+          ${asked.map((x, i) => {
+            const q = x.q, your = q.kind === 'mc' ? (x.det.chosen < 0 ? 'You said you didn’t know.' : 'You said: ' + q.opts[x.det.chosen]) : x.det.idk ? 'You said you didn’t know.' : 'You said: ' + esc(x.det.answer || '');
+            const ans = q.kind === 'mc' ? q.opts[q.k] : esc(PB.sf(q.n, 3) + (q.u ? ' ' + q.u : ''));
+            return `<details class="rev card"><summary><span class="mark ${x.right ? 'ok' : 'no'}">${x.right ? '✓' : '✗'}</span> ${i + 1}. ${q.html} <span class="small">(${bandName[q.band]})</span></summary>
+              <p>${your}</p>${x.right ? '' : `<p><b>Answer:</b> ${ans}</p>`}${q.steps ? `<ol>${q.steps.map((s) => `<li>${s}</li>`).join('')}</ol>` : ''}${q.why ? `<p class="small">${q.why}</p>` : ''}</details>`;
+          }).join('')}
+          <div class="next-row" style="flex-direction:column">${start[0] ? `<a class="btn primary big wide" href="#v/${start[0]}">Start: ${esc(TOPIC[start[0]].t)} →</a>` : ''}<a class="btn wide" href="#${L.course}">See all ${COURSES[L.course].name} topics</a><a class="btn wide" href="#level" id="again">Take another test</a></div><div style="height:60px"></div>
+        </div>`;
+        document.getElementById('again').addEventListener('click', (e) => { e.preventDefault(); A.render(); });
+        window.scrollTo(0, 0);
+      }
+      show();
+    }
+    return () => { alive = false; };
+  };
+})();

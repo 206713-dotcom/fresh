@@ -1,22 +1,23 @@
-/* Physics Bites: the pages. Hash routes:
-   #home · #level · #igcse · #alevel · #t/<topic>/<step> · #sims · #sim/<id>
-   Saved in the browser only: pb-done (topics finished, with the score), pb-level (last level test), pb-last (last topic). */
+/* Physics Bites: the pages, laid out like Quilio Chemistry. Hash routes:
+   #home · #igcse · #alevel · #t/<topic> · #v/<topic> (video lesson) · #videos · #level · #exam · #sims · #sim/<id>
+   Saved in the browser only: pb-done (topics finished), pb-level (last level test), pb-last (last topic), pb-vid (videos),
+   pb-exam (Exam prep choices). */
 (function () {
   const PB = (window.PB = window.PB || {});
   const IDX = window.PB_INDEX;
   const app = document.getElementById('app');
   const COURSES = {
-    igcse: { stage: 'gcse', name: 'IGCSE', long: 'Cambridge IGCSE Physics (0625)' },
-    alevel: { stage: 'alevel', name: 'A Level', long: 'Cambridge AS & A Level Physics (9702)' }
+    igcse: { stage: 'gcse', name: 'IGCSE', long: 'Cambridge IGCSE Physics (0625)', years: 'Years 10–11', hue: 'var(--igcse)' },
+    alevel: { stage: 'alevel', name: 'A Level', long: 'Cambridge AS & A Level Physics (9702)', years: 'Years 12–13', hue: 'var(--alevel)' }
   };
   const STRANDS = {
     gcse: { M: 'Motion, forces & energy', T: 'Thermal physics', W: 'Waves, light & sound', E: 'Electricity & magnetism', Q: 'Nuclear physics', S: 'Space physics' },
     alevel: { M: 'Mechanics & materials', W: 'Waves', E: 'Electricity & fields', Q: 'Particles, quantum & nuclear', S: 'Circular motion, gravity & space', T: 'Thermal physics' }
   };
-  const TOPIC = {}; // id -> { ...meta, course, stage, n }
+  const HUES = { M: '#1673dc', T: '#d4651c', W: '#0c9a8a', E: '#5b55df', Q: '#b0388c', S: '#3b6aa8' };
+  const TOPIC = {};
   for (const key in COURSES) IDX[COURSES[key].stage].forEach((t, i) => { TOPIC[t.id] = Object.assign({ course: key, stage: COURSES[key].stage, n: i + 1 }, t); });
 
-  /* ---------- small helpers ---------- */
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
@@ -24,205 +25,206 @@
   };
   const done = () => store.get('pb-done', {});
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const stepsOf = (t) => [t.v ? 'watch' : null, 'ideas', t.sim && PB.sims[t.sim] ? 'play' : null, 'check'].filter(Boolean);
-  const STEP_NAME = { watch: 'Watch', ideas: 'Key ideas', play: 'Play', check: 'Check' };
-  const minutes = (t) => Math.max(3, Math.round(((t.v || 0) + 90 + (t.sim ? 60 : 0) + 60) / 60));
 
-  /* Course content (ideas, questions) is loaded on first need */
-  const loading = {};
-  function need(stage) {
-    if ((window.PB_DATA || {})[stage]) return Promise.resolve(window.PB_DATA[stage]);
-    return (loading[stage] = loading[stage] || new Promise((ok, no) => {
-      const s = document.createElement('script'); s.src = 'data/' + stage + '.js?v=1';
-      s.onload = () => ok(window.PB_DATA[stage]); s.onerror = () => { delete loading[stage]; no(new Error('load')); };
-      document.head.appendChild(s);
+  /* ---------- loading: content comes in when it is first needed ---------- */
+  const V = '3', scripts = {};
+  function script(src) {
+    return (scripts[src] = scripts[src] || new Promise((ok, no) => {
+      const s = document.createElement('script'); s.src = src + (src.includes('?') ? '' : '?v=' + V);
+      s.onload = ok; s.onerror = () => { delete scripts[src]; no(new Error('load ' + src)); }; document.head.appendChild(s);
     }));
   }
-  function needKs3() {
-    if (window.PB_KS3) return Promise.resolve(window.PB_KS3);
-    return new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'data/ks3q.js?v=1'; s.onload = () => ok(window.PB_KS3); s.onerror = no; document.head.appendChild(s); });
-  }
+  const need = (stage) => script('data/' + stage + '.js').then(() => window.PB_DATA[stage]);
+  const needBank = (stage) => script('data/bank-' + stage + '.js').then(() => window.PB_BANK[stage]);
+  const needKs3 = () => script('data/ks3q.js').then(() => window.PB_KS3);
+  const needGen = (stage) => script('js/gen-kit.js').then(() => script('js/gen-' + stage + '.js')).catch(() => null);
+  const needLesson = (id) => script('data/l/' + id + '.js').then(() => window.PB_L[id]);
+  const needVideo = () => Promise.all([script('js/art.js'), script('js/grade.js'), script('js/pb-ai.js'), script('js/video.js')]);
+  PB.app = { esc, store, shuffle, need, needBank, needKs3, needGen, needLesson, script, TOPIC, COURSES, STRANDS, HUES, IDX, app, done };
 
   /* ---------- router ---------- */
-  let stopSim = null;
+  let stop = null;
   function render() {
-    if (stopSim) { stopSim(); stopSim = null; }
+    if (stop) { try { stop(); } catch (e) { /* already gone */ } stop = null; }
     const h = decodeURIComponent(location.hash.replace(/^#/, '')) || 'home';
-    const [page, a, b] = h.split('/');
-    document.querySelectorAll('[data-nav]').forEach((n) => n.classList.toggle('on', n.dataset.nav === page || (page === 't' && TOPIC[a] && TOPIC[a].course === n.dataset.nav) || (page === 'sim' && n.dataset.nav === 'sims')));
-    if (page === 'level') levelIntro();
+    const [page, a] = h.split('/');
+    const t = TOPIC[a];
+    document.querySelectorAll('[data-nav]').forEach((n) => {
+      const k = n.dataset.nav;
+      n.classList.toggle('on', k === page || ((page === 't' || page === 'v') && t && t.course === k) || (page === 'sim' && k === 'sims'));
+    });
+    if (page === 'level') stop = PB.level ? PB.level(a) : null;
+    else if (page === 'exam') stop = PB.exam ? PB.exam(a) : null;
     else if (COURSES[page]) course(page);
-    else if (page === 't' && TOPIC[a]) topic(a, +b || 0);
+    else if (page === 't' && t) topic(t);
+    else if (page === 'v' && t) stop = videoPage(t);
+    else if (page === 'videos') videos();
     else if (page === 'sims') sims();
     else if (page === 'sim' && PB.sims[a]) simPage(a);
-    else home();
+    else stop = home();
     window.scrollTo(0, 0);
     app.focus({ preventScroll: true });
   }
   addEventListener('hashchange', render);
-  const go = (h) => { if (location.hash === '#' + h) render(); else location.hash = h; };
+  PB.app.render = render;
+  const loadErr = (back) => `<div class="wrap"><div class="card pad" style="margin:40px 0">Could not load this. Check your connection and <a href="#${back}">try again</a>.</div></div>`;
+  PB.app.loadErr = loadErr;
+  const loading = () => '<div class="wrap"><p class="small" style="padding:40px 0">Loading…</p></div>';
+  PB.app.loading = loading;
+
+  /* ---------- icons ---------- */
+  const IC = {
+    play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',
+    video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>',
+    level: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V14M10 20V9M16 20V4M22 20H2"/></svg>',
+    exam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>',
+    sim: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><ellipse cx="12" cy="12" rx="9.5" ry="4"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(120 12 12)"/></svg>'
+  };
+  PB.app.IC = IC;
 
   /* ---------- home ---------- */
   function home() {
     document.title = 'Physics Bites | Fresh';
-    const d = done(), last = TOPIC[store.get('pb-last', '')], lv = store.get('pb-level', null);
+    const d = done(), last = TOPIC[store.get('pb-last', '')], lv = store.get('pb-level', null), vids = store.get('pb-vid', {});
     const count = (key) => IDX[COURSES[key].stage].filter((t) => d[t.id]).length;
-    const card = (key) => {
-      const n = IDX[COURSES[key].stage].length, c = count(key);
-      return `<a class="course card" href="#${key}"><h2>${COURSES[key].name}</h2><p>${n} topics${c ? ` · ${c} done` : ''}</p><div class="meter"><i style="width:${(c / n) * 100}%"></i></div></a>`;
-    };
+    const lvl = (key) => `<a class="card" href="#${key}" style="--hue:${COURSES[key].hue}"><b>${COURSES[key].name}</b><span>${COURSES[key].years}</span><span>${IDX[COURSES[key].stage].length} video lessons${count(key) ? ' · ' + count(key) + ' done' : ''}</span></a>`;
+    const lastV = last && vids[last.id] && vids[last.id].si > 2 ? vids[last.id] : null;
     app.innerHTML = `<div class="wrap">
       <section class="hero">
-        <p class="kicker">Physics for Cambridge IGCSE and AS &amp; A Level</p>
-        <h1>Physics, one bite at a time.</h1>
-        <p class="lead">Short topics, about five minutes each. Watch, get the idea, play with it, check yourself.</p>
-        <ul class="steps4"><li class="card"><b>1 · Watch</b><span>a 20-second clip</span></li><li class="card"><b>2 · Key ideas</b><span>and the formulas</span></li><li class="card"><b>3 · Play</b><span>a simulation</span></li><li class="card"><b>4 · Check</b><span>two questions</span></li></ul>
+        <div>
+          <p class="kicker">Physics · Cambridge IGCSE to A Level</p>
+          <h1>Understand physics from the inside out.</h1>
+          <p class="lead">Thirty-minute video lessons that stop and ask you questions. Type your answer, get it marked, keep going.</p>
+          <div class="levels">${lvl('igcse')}${lvl('alevel')}</div>
+          <div class="row">
+            <a class="btn primary big" href="${last ? '#t/' + last.id : '#igcse'}">${last ? 'Continue: ' + esc(last.t.length > 26 ? last.t.slice(0, 24) + '…' : last.t) : 'Start learning'} →</a>
+            <a class="btn big" href="#level">${lv ? 'Your level: ' + esc(lv.label) : 'Find your level'}</a>
+          </div>
+        </div>
+        <div class="model" id="model"><canvas role="img" aria-label="A turning model made of dots. Drag to turn it."></canvas>
+          <div class="cap"><b id="mTitle"></b><span id="mSub"></span><div class="chips" id="mChips"></div></div></div>
       </section>
-      ${last ? `<a class="cont card" href="#t/${last.id}"><div><span class="small">Pick up where you left off</span><b>${esc(last.t)}</b></div><span class="arrow">→</span></a>` : ''}
-      <div class="start card">
-        <div><b>${lv ? 'Your level: ' + esc(lv.label) : 'Not sure where to start?'}</b><span>${lv ? 'Take the test again any time.' : '12 quick questions tell you your level and where to begin. About 3 minutes.'}</span></div>
-        <a class="btn primary big" href="#level">${lv ? 'Retake the level test' : 'Take the level test'}</a>
+      ${lastV ? `<a class="cont card" href="#v/${last.id}"><div><span class="small">Pick up the video where you left off</span><b>${esc(last.t)}</b></div><span class="btn primary">Resume ▶</span></a>` : ''}
+      <div class="do">
+        <a class="card" href="#videos"><span class="ic">${IC.video}</span><b>Video lessons</b><span>About 30 minutes each, with questions in the chat as you watch.</span></a>
+        <a class="card" href="#exam"><span class="ic">${IC.exam}</span><b>Exam prep</b><span>Pick your topics and do as many exam-style questions as you like.</span></a>
+        <a class="card" href="#level"><span class="ic">${IC.level}</span><b>Level test</b><span>15 random questions that adapt to you. Find where to start.</span></a>
+        <a class="card" href="#sims"><span class="ic">${IC.sim}</span><b>Simulations</b><span>${Object.keys(PB.sims).length} to play with: circuits, waves, orbits and more.</span></a>
       </div>
-      <div class="courses">${card('igcse')}${card('alevel')}</div>
-      <a class="cont card" href="#sims"><div><b>Simulations</b><span class="small">${Object.keys(PB.sims).length} to play with: circuits, waves, orbits and more</span></div><span class="arrow">→</span></a>
       <p class="foot">Physics Bites is part of Fresh. Your progress is saved in this browser only.</p>
     </div>`;
+    return PB.homeModel ? PB.homeModel(document.getElementById('model')) : null;
   }
 
-  /* ---------- course list ---------- */
+  /* ---------- course: numbered topic cards by strand ---------- */
   function course(key) {
-    const C = COURSES[key], list = IDX[C.stage], d = done(), lv = store.get('pb-level', null);
+    const C = COURSES[key], list = IDX[C.stage], d = done(), lv = store.get('pb-level', null), vids = store.get('pb-vid', {});
     document.title = C.name + ' · Physics Bites';
     const groups = [];
     list.forEach((t, i) => { let g = groups.find((x) => x.s === t.s); if (!g) groups.push((g = { s: t.s, items: [] })); g.items.push([t, i + 1]); });
-    const nDone = list.filter((t) => d[t.id]).length;
-    const next = list.find((t) => !d[t.id]);
-    const picks = lv && lv.course === key ? lv.start.filter((id) => TOPIC[id] && !d[id]) : [];
+    const nDone = list.filter((t) => d[t.id]).length, next = list.find((t) => !d[t.id]);
+    const picks = lv && lv.course === key ? (lv.start || []).filter((id) => TOPIC[id] && !d[id]) : [];
     app.innerHTML = `<div class="wrap">
-      <div class="page-h"><h1>${C.name} Physics</h1><p>${C.long} · ${nDone} of ${list.length} done</p>
-        <div class="meter"><i style="width:${(nDone / list.length) * 100}%"></i></div></div>
-      ${picks.length ? `<div class="hint card">Your level test says start with <a class="link" href="#t/${picks[0]}">${esc(TOPIC[picks[0]].t)}</a>.</div>`
-        : next ? `<div class="hint card">Next up: <a class="link" href="#t/${next.id}">${esc(next.t)}</a></div>` : `<div class="hint card">You have done every topic. Nice work.</div>`}
-      ${groups.map((g) => `<section class="group"><h2>${STRANDS[C.stage][g.s] || g.s}</h2><ul class="tlist">${g.items.map(([t, n]) => {
-        const r = d[t.id];
-        const bits = [minutes(t) + ' min', t.v ? 'video' : '', t.sim ? 'simulation' : '', r ? `${r.s}/${r.n} right` : ''].filter(Boolean).join(' · ');
-        return `<li class="${r ? 'done' : ''}"><a href="#t/${t.id}"><span class="tnum">${r ? '✓' : n}</span><span><span class="tname">${esc(t.t)}</span><span class="tmeta">${bits}</span></span><span class="tgo" aria-hidden="true">›</span></a></li>`;
+      <p class="crumbs"><a href="#home">Physics</a> › ${C.name}</p>
+      <div class="page-h"><p class="kicker" style="color:${C.hue}">${C.years}</p><h1>${C.name} Physics</h1><p class="read">${C.long}. Every topic has a video lesson of about 30 minutes with questions as you go, the key ideas, and exam practice.</p>
+        <div class="meter"><i style="width:${(nDone / list.length) * 100}%"></i></div><p class="small" style="margin-top:6px">${nDone} of ${list.length} done</p></div>
+      ${picks.length ? `<div class="hint card">Your level test says start with <a href="#t/${picks[0]}">${esc(TOPIC[picks[0]].t)}</a>.</div>`
+        : next ? `<div class="hint card">Next up: <a href="#t/${next.id}">${esc(next.t)}</a></div>` : '<div class="hint card">You have done every topic. Nice work.</div>'}
+      ${groups.map((g) => `<section class="group" style="--hue:${HUES[g.s] || 'var(--accent)'}"><h2>${STRANDS[C.stage][g.s] || g.s}</h2><ul class="tgrid">${g.items.map(([t, n]) => {
+        const r = d[t.id], v = vids[t.id];
+        const bits = ['▶ 30 min video', t.sim ? 'simulation' : '', v && !r ? 'in progress' : ''].filter(Boolean).map((b) => `<span>${b}</span>`).join('');
+        return `<li class="${r ? 'done' : ''}"><a class="card" href="#t/${t.id}"><span class="n">${n}</span><span class="t">${esc(t.t)}</span><span class="m">${bits}</span></a></li>`;
       }).join('')}</ul></section>`).join('')}
-      <p class="foot"><a class="link" href="#level">Take the level test</a> to find where to start.</p>
+      <p class="foot"><a href="#level">Take the level test</a> to find where to start, or <a href="#exam">practise for the exam</a>.</p>
     </div>`;
   }
 
-  /* ---------- topic ---------- */
-  function topic(id, step) {
-    const t = TOPIC[id], C = COURSES[t.course], steps = stepsOf(t);
-    step = Math.max(0, Math.min(steps.length - 1, step));
-    const kind = steps[step];
-    store.set('pb-last', id);
+  /* ---------- topic: the video first, then the key ideas ---------- */
+  function topic(t) {
+    const C = COURSES[t.course], vids = store.get('pb-vid', {}), v = vids[t.id];
+    store.set('pb-last', t.id);
     document.title = t.t + ' · Physics Bites';
-    const head = `<div class="topic-h"><a class="back" href="#${t.course}">← ${C.name} topics</a><h1>${esc(t.t)}</h1></div>
-      <ol class="pills">${steps.map((s, i) => `<li><a href="#t/${id}/${i}" class="${i === step ? 'on' : i < step ? 'past' : ''}">${i + 1} · ${STEP_NAME[s]}</a></li>`).join('')}</ol>`;
-    const nextBtn = (label) => `<div class="next-row">${step > 0 ? `<a class="btn" href="#t/${id}/${step - 1}" aria-label="Back">←</a>` : ''}<a class="btn primary big" href="#t/${id}/${step + 1}">${label || 'Next: ' + STEP_NAME[steps[step + 1]] + ' →'}</a></div>`;
-
-    if (kind === 'watch') {
-      app.innerHTML = `<div class="wrap">${head}
-        <p class="lead">${esc(t.d)}</p>
-        <div class="video"><video src="../physics/svideos/${id}.mp4" muted playsinline controls preload="metadata" aria-label="${esc(t.t)}: ${t.v}-second video, no sound"></video></div>
-        <p class="small">${t.v} seconds, no sound.</p>
-        ${nextBtn()}</div>`;
-      const v = app.querySelector('video');
-      v.play().catch(() => {});
-      return;
-    }
-    if (kind === 'play') {
-      const S = PB.sims[t.sim];
-      app.innerHTML = `<div class="wrap">${head}
-        <div class="sim-card card"><h2>${esc(S.title)}</h2><p class="sim-try">Try this: ${esc(S.try)}</p><div id="simhost"></div></div>
-        ${nextBtn()}</div>`;
-      stopSim = PB.mountSim(t.sim, document.getElementById('simhost'));
-      return;
-    }
-    // ideas and check need the course content
-    app.innerHTML = `<div class="wrap">${head}<p class="small">Loading…</p></div>`;
+    const S = t.sim && PB.sims[t.sim];
+    app.innerHTML = `<div class="wrap">
+      <p class="crumbs"><a href="#home">Physics</a> › <a href="#${t.course}">${C.name}</a> › Topic ${t.n}</p>
+      <div class="page-h"><p class="kicker" style="color:${HUES[t.s]}">${STRANDS[t.stage][t.s] || ''}</p><h1>${esc(t.t)}</h1><p class="read">${esc(t.d)}</p></div>
+      <div class="tp"><div>
+        <a class="vcard card" href="#v/${t.id}"><div class="thumb"><canvas aria-hidden="true"></canvas><span class="play">${IC.play}</span></div>
+          <div class="body"><span class="kicker">Video lesson</span><b>${v && v.si > 2 ? 'Carry on watching' : 'Watch the lesson'}</b><span class="read">About 30 minutes. It stops for questions: answer in the chat, and the video waits for you.</span><span class="small">Narrated by your device’s voice, with captions.</span></div></a>
+        <h2 class="sect">Key ideas</h2><div class="ideas" id="ideas"><p class="small">Loading…</p></div>
+        <h2 class="sect">Quick check</h2><div id="check"></div>
+      </div>
+      <aside class="tp-side">
+        <div class="card"><h3>Practise</h3><p class="read" style="font-size:15.5px">Exam-style questions on this topic, as many as you like.</p><a class="btn primary wide" href="#exam/${t.id}">Exam prep: this topic</a></div>
+        ${S ? `<div class="card"><h3>Simulation</h3><p class="read" style="font-size:15.5px">${esc(S.title)}</p><a class="btn wide" href="#sim/${t.sim}">Open the simulation</a></div>` : ''}
+        ${t.v ? `<div class="card clip"><h3>In 20 seconds</h3><video src="../physics/svideos/${t.id}.mp4" muted playsinline loop preload="none" aria-label="${esc(t.t)}: ${t.v}-second clip, no sound"></video><button class="btn wide" type="button" id="clipBtn">Play the clip</button></div>` : ''}
+        ${(() => { const list = IDX[t.stage], nx = list[t.n]; return nx ? `<div class="card"><h3>Next topic</h3><a href="#t/${nx.id}">${esc(nx.t)} →</a></div>` : ''; })()}
+      </aside></div></div>`;
+    const cb = document.getElementById('clipBtn'); if (cb) cb.addEventListener('click', () => { const vv = app.querySelector('.clip video'); vv.play().catch(() => {}); cb.hidden = true; vv.controls = true; });
+    // a still frame of the video's picture on the card
+    script('js/art.js').then(() => {
+      const cv = app.querySelector('.vcard canvas'); if (!cv) return; const r = cv.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1);
+      cv.width = r.width * k; cv.height = r.height * k; const x = cv.getContext('2d'); x.scale(k, k); x.fillStyle = '#0d1530'; x.fillRect(0, 0, r.width, r.height);
+      x.globalAlpha = 0.85; x.translate(r.width * 0.05, r.height * 0.08); PB.art.paint(PB.art.forTopic(t.id), x, r.width * 0.9, r.height * 0.84, 1.3);
+    }).catch(() => {});
     need(t.stage).then((data) => {
-      if (location.hash.replace('#', '').split('/')[1] !== id) return;
-      const c = data[id];
-      if (kind === 'ideas') ideas(t, c, head, nextBtn());
-      else check(t, c, head);
-    }).catch(() => { app.innerHTML = `<div class="wrap">${head}<p>Could not load this topic. Check your connection and <a class="link" href="#t/${id}/${step}">try again</a>.</p></div>`; });
-  }
-
-  function ideas(t, c, head, next) {
-    app.innerHTML = `<div class="wrap">${head}
-      <p class="lead"><b>${esc(t.d)}</b></p>
-      <div class="ideas">${c.ideas.map((it, i) => `<div class="idea card">
+      if (!document.getElementById('ideas')) return;
+      const c = data[t.id];
+      document.getElementById('ideas').innerHTML = c.ideas.map((it, i) => `<div class="idea card">
         <div class="idea-h"><span class="idea-n">${i + 1}</span><span>${it.h}</span></div>
         ${it.f ? `<div class="formula">${it.f}</div>` : ''}
         <div class="more"><button class="whybtn" type="button" data-more="${i}" aria-expanded="false">Explain this</button></div>
         <div class="more-body" id="more-${i}" hidden>${it.p.map((p) => `<p>${p}</p>`).join('')}
-          ${it.x ? `<div class="ex"><b>Worked example.</b> ${it.x.q}<ol>${it.x.s.map((s) => `<li>${s}</li>`).join('')}</ol><div class="ans">Answer: ${it.x.a}</div></div>` : ''}</div>
-      </div>`).join('')}</div>
-      ${next}</div>`;
-    app.querySelectorAll('[data-more]').forEach((b) => b.addEventListener('click', () => {
-      const body = document.getElementById('more-' + b.dataset.more), open = body.hidden;
-      body.hidden = !open; b.textContent = open ? 'Hide' : 'Explain this'; b.setAttribute('aria-expanded', open);
-    }));
+          ${it.x ? `<div class="ex"><b>Worked example.</b> ${it.x.q}<ol>${it.x.s.map((s) => `<li>${s}</li>`).join('')}</ol><div class="ans">Answer: ${it.x.a}</div></div>` : ''}</div></div>`).join('');
+      app.querySelectorAll('[data-more]').forEach((b) => b.addEventListener('click', () => {
+        const body = document.getElementById('more-' + b.dataset.more), open = body.hidden;
+        body.hidden = !open; b.textContent = open ? 'Hide' : 'Explain this'; b.setAttribute('aria-expanded', open);
+      }));
+      quickCheck(t, c.qs, document.getElementById('check'));
+    }).catch(() => { const el = document.getElementById('ideas'); if (el) el.innerHTML = '<p>Could not load the key ideas. Check your connection.</p>'; });
+  }
+  // the two quick questions: tap an answer, see why
+  function quickCheck(t, qs, host) {
+    let score = 0, n = 0;
+    host.innerHTML = qs.map((q, k) => `<div class="qcard card" data-q="${k}"><p class="q-n">Question ${k + 1} of ${qs.length}</p><p class="q-text">${esc(q.q)}</p>
+      <div class="opts">${shuffle(q.o.map((_, i) => i)).map((i) => `<button class="opt" type="button" data-i="${i}">${esc(q.o[i])}</button>`).join('')}</div><div class="why-host"></div></div>`).join('');
+    host.querySelectorAll('.qcard').forEach((card) => {
+      const q = qs[+card.dataset.q];
+      card.querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => {
+        const i = +b.dataset.i, ok = i === q.a; n++; if (ok) score++;
+        card.querySelectorAll('.opt').forEach((o) => { o.disabled = true; const k = +o.dataset.i; o.classList.add(k === q.a ? 'right' : k === i ? 'wrong' : 'dim'); });
+        card.querySelector('.why-host').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><b class="${ok ? 'ok' : 'no'}">${ok ? 'Right.' : 'Not quite.'}</b>${!ok && q.w && q.w[i] ? `<p>${esc(q.w[i])}</p>` : ''}<p>${esc(q.e)}</p></div>`;
+        if (n === qs.length) { const d = done(); d[t.id] = Object.assign(d[t.id] || {}, { s: score, n: qs.length, at: Date.now() }); store.set('pb-done', d); }
+      }));
+    });
   }
 
-  /* A multiple-choice question in host. onAnswer(right, chosen) after the student picks. reveal: show right/wrong and why */
-  function askMC(host, q, opts) {
-    const order = shuffle(q.o.map((_, i) => i));
-    host.innerHTML = `<p class="q-text">${esc(q.q)}</p><div class="opts">${order.map((i) => `<button class="opt" type="button" data-i="${i}">${esc(q.o[i])}</button>`).join('')}
-      ${opts.idk ? '<button class="opt idk" type="button" data-i="-1">I don’t know</button>' : ''}</div><div class="why-host"></div>`;
-    host.querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => {
-      const i = +b.dataset.i, right = i === q.a;
-      host.querySelectorAll('.opt').forEach((o) => { o.disabled = true; });
-      if (opts.reveal) {
-        host.querySelectorAll('.opt').forEach((o) => {
-          const k = +o.dataset.i;
-          o.classList.add(k === q.a ? 'right' : k === i ? 'wrong' : 'dim');
-        });
-        const w = !right && i >= 0 && q.w && q.w[i] ? `<p>${esc(q.w[i])}</p>` : '';
-        host.querySelector('.why-host').innerHTML = `<div class="why card">${right ? '<b class="ok">Right.</b>' : i < 0 ? '<b class="no">Here’s the answer.</b>' : '<b class="no">Not quite.</b>'}${w}<p>${esc(q.e)}</p></div>`;
-      } else b.classList.add('chosen');
-      opts.onAnswer(right, i);
-    }));
+  /* ---------- the video page ---------- */
+  function videoPage(t) {
+    const C = COURSES[t.course];
+    store.set('pb-last', t.id);
+    document.title = 'Video: ' + t.t + ' · Physics Bites';
+    app.innerHTML = `<div class="wrap"><p class="crumbs"><a href="#home">Physics</a> › <a href="#${t.course}">${C.name}</a> › <a href="#t/${t.id}">${esc(t.t)}</a> › Video</p>
+      <div class="page-h" style="padding-bottom:8px"><h1 style="font-size:clamp(28px,4vw,42px)">${esc(t.t)}</h1></div><div id="vhost"><p class="small">Loading the lesson…</p></div></div>`;
+    let stopV = null, gone = false;
+    Promise.all([needVideo(), needLesson(t.id), need(t.stage), needBank(t.stage), needGen(t.stage)]).then(([, L, D, B]) => {
+      if (gone) return;
+      stopV = PB.video.mount(document.getElementById('vhost'), t, { L, D: D[t.id], X: B[t.id] || [] });
+    }).catch((e) => { if (!gone) app.innerHTML = loadErr('v/' + t.id); console.error(e); });
+    return () => { gone = true; if (stopV) stopV(); };
   }
 
-  function check(t, c, head) {
-    const qs = c.qs;
-    let k = 0, score = 0;
-    app.innerHTML = `<div class="wrap">${head}<div id="qhost"></div><div class="next-row" id="qnext"></div></div>`;
-    const qhost = document.getElementById('qhost'), qnext = document.getElementById('qnext');
-    function show() {
-      const box = document.createElement('div');
-      qhost.innerHTML = `<p class="q-n">Question ${k + 1} of ${qs.length}</p>`;
-      qhost.appendChild(box);
-      qnext.innerHTML = '';
-      askMC(box, qs[k], {
-        reveal: true,
-        onAnswer(right) {
-          if (right) score++;
-          const last = k === qs.length - 1;
-          qnext.innerHTML = `<button class="btn primary big" type="button">${last ? 'Finish' : 'Next question →'}</button>`;
-          const b = qnext.querySelector('button');
-          b.addEventListener('click', () => { if (last) finish(); else { k++; show(); window.scrollTo(0, 0); } });
-          b.focus({ preventScroll: true });
-        }
-      });
-    }
-    function finish() {
-      const d = done(); d[t.id] = { s: score, n: qs.length, at: Date.now() }; store.set('pb-done', d);
-      const list = IDX[t.stage], nxt = list[t.n] || null;
-      const msg = score === qs.length ? 'Nailed it.' : score ? 'Good effort.' : 'Worth another look.';
-      app.innerHTML = `<div class="wrap"><div class="finish"><div class="big-n">${score}/${qs.length}</div><h1>${msg}</h1><p>${esc(t.t)} is marked as done.</p></div>
-        <div class="next-row" style="flex-direction:column">
-          ${nxt ? `<a class="btn primary big wide" href="#t/${nxt.id}">Next topic: ${esc(nxt.t)} →</a>` : ''}
-          ${score < qs.length ? `<a class="btn wide" href="#t/${t.id}/${stepsOf(t).indexOf('ideas')}">Look at the key ideas again</a>` : ''}
-          <a class="btn wide" href="#${t.course}">Back to ${COURSES[t.course].name} topics</a>
-        </div></div>`;
-      window.scrollTo(0, 0);
-    }
-    show();
+  /* ---------- all the videos ---------- */
+  function videos() {
+    document.title = 'Video lessons · Physics Bites';
+    const vids = store.get('pb-vid', {});
+    app.innerHTML = `<div class="wrap"><p class="crumbs"><a href="#home">Physics</a> › Video lessons</p>
+      <div class="page-h"><p class="kicker">Watch · one long video for every topic</p><h1>Video lessons</h1>
+      <p class="read">About 30 minutes each, from the basics to exam standard: the ideas, where the equations come from, worked examples to try first, common mistakes and exam questions. The video stops for questions and waits for your answer in the chat.</p></div>
+      ${Object.keys(COURSES).map((key) => `<section class="group" style="--hue:${COURSES[key].hue}"><h2>${COURSES[key].name}</h2><ul class="tgrid">${IDX[COURSES[key].stage].map((t, i) => {
+        const v = vids[t.id];
+        return `<li><a class="card" href="#v/${t.id}"><span class="n">${i + 1}</span><span class="t">${esc(t.t)}</span><span class="m"><span>${v && v.si > 2 ? (v.si >= v.of - 1 ? '✓ watched' : '▶ carry on') : '▶ about 30 min'}</span>${v && v.asked ? `<span>${v.right}/${v.asked} right</span>` : ''}</span></a></li>`;
+      }).join('')}</ul></section>`).join('')}<div style="height:50px"></div></div>`;
   }
 
   /* ---------- simulations ---------- */
@@ -230,112 +232,20 @@
     document.title = 'Simulations · Physics Bites';
     const used = {};
     Object.values(TOPIC).forEach((t) => { if (t.sim) (used[t.sim] = used[t.sim] || []).push(t); });
-    app.innerHTML = `<div class="wrap"><div class="page-h"><h1>Simulations</h1><p>Move the sliders and see what happens.</p></div>
+    app.innerHTML = `<div class="wrap"><p class="crumbs"><a href="#home">Physics</a> › Simulations</p><div class="page-h"><h1>Simulations</h1><p class="read">Move the sliders and see what happens.</p></div>
       <div class="simgrid">${Object.keys(PB.sims).map((id) => `<a class="card" href="#sim/${id}"><b>${esc(PB.sims[id].title)}</b><span>${esc((used[id] || []).map((t) => COURSES[t.course].name).filter((v, i, a) => a.indexOf(v) === i).join(' · '))}</span></a>`).join('')}</div></div>`;
   }
   function simPage(id) {
     const S = PB.sims[id];
     document.title = S.title + ' · Physics Bites';
     const topics = Object.values(TOPIC).filter((t) => t.sim === id);
-    app.innerHTML = `<div class="wrap"><div class="topic-h"><a class="back" href="#sims">← All simulations</a><h1>${esc(S.title)}</h1></div>
-      <div class="sim-card card" style="margin-top:16px"><p class="sim-try" style="margin-top:4px">Try this: ${esc(S.try)}</p><div id="simhost"></div></div>
+    app.innerHTML = `<div class="wrap"><p class="crumbs"><a href="#home">Physics</a> › <a href="#sims">Simulations</a></p><div class="page-h"><h1>${esc(S.title)}</h1></div>
+      <div class="sim-card card"><p class="sim-try">Try this: ${esc(S.try)}</p><div id="simhost"></div></div>
       ${topics.length ? `<h2 class="sec">Learn the topic</h2><ul class="picks">${topics.map((t) => `<li><a class="card" href="#t/${t.id}">${esc(t.t)} <small class="small">${COURSES[t.course].name}</small><span>→</span></a></li>`).join('')}</ul>` : ''}
       <div style="height:60px"></div></div>`;
-    stopSim = PB.mountSim(id, document.getElementById('simhost'));
+    stop = PB.mountSim(id, document.getElementById('simhost'));
   }
 
-  /* ---------- level test ----------
-     12 questions from three bands: basics (Lower Secondary), IGCSE and A Level. A single ability number θ moves up after a right
-     answer and down after a wrong one (more when the answer was a surprise), and each next question comes from the band nearest θ.
-     Nothing is marked until the end. */
-  const LEVELS = [
-    { at: -Infinity, label: 'Getting started', course: 'igcse', say: 'Start at the beginning of IGCSE. The first topics build everything else.' },
-    { at: 0.8, label: 'IGCSE', course: 'igcse', say: 'You know the basics. Work through IGCSE, starting with the topics you missed.' },
-    { at: 1.6, label: 'Ready for A Level', course: 'alevel', say: 'Your IGCSE is solid. Start A Level, and fill the IGCSE gaps below.' },
-    { at: 2.3, label: 'A Level', course: 'alevel', say: 'Strong. Go straight to the A Level topics you missed.' }
-  ];
-  const BAND_B = [0.3, 1.2, 2.1];
-  const N_Q = 12;
-  function levelIntro() {
-    document.title = 'Level test · Physics Bites';
-    const lv = store.get('pb-level', null);
-    app.innerHTML = `<div class="wrap"><div class="finish" style="text-align:left">
-      <h1 style="font-size:clamp(30px,6vw,42px)">Find your level</h1>
-      <p>${N_Q} quick questions. They get harder when you are right and easier when you are not. Tap “I don’t know” rather than guess. About 3 minutes.</p>
-      ${lv ? `<p style="margin-top:10px">Last time: <b>${esc(lv.label)}</b> (${lv.right}/${lv.of} right).</p>` : ''}
-      <div class="next-row"><button class="btn primary big" type="button" id="go">Start</button></div></div></div>`;
-    document.getElementById('go').addEventListener('click', () => {
-      app.innerHTML = '<div class="wrap"><p class="small" style="padding-top:30px">Loading…</p></div>';
-      Promise.all([need('gcse'), need('alevel'), needKs3()]).then(([g, a, k3]) => levelRun(g, a, k3))
-        .catch(() => { app.innerHTML = '<div class="wrap"><p style="padding-top:30px">Could not load the questions. Check your connection and <a class="link" href="#level">try again</a>.</p></div>'; });
-    });
-  }
-  function levelRun(g, a, k3) {
-    // pools: [band] -> [{q, topic, band}]
-    const pool = [
-      k3.map((q) => ({ q, topic: q.id, band: 0 })),
-      Object.keys(g).flatMap((id) => g[id].qs.map((q) => ({ q, topic: id, band: 1 }))),
-      Object.keys(a).flatMap((id) => a[id].qs.map((q) => ({ q, topic: id, band: 2 })))
-    ].map(shuffle);
-    let theta = 1.0;
-    const asked = [], usedTopics = new Set(), strandsSeen = [];
-    const strandOf = (it) => (TOPIC[it.topic] ? TOPIC[it.topic].s : '');
-    function pick() {
-      let band = 0, best = 9;
-      BAND_B.forEach((b, i) => { if (Math.abs(b - theta) < best) { best = Math.abs(b - theta); band = i; } });
-      const recent = strandsSeen.slice(-3);
-      const cands = pool[band].filter((it) => !usedTopics.has(it.topic));
-      const it = cands.find((x) => !recent.includes(strandOf(x))) || cands[0] || pool[band][0];
-      pool[band] = pool[band].filter((x) => x !== it);
-      usedTopics.add(it.topic); strandsSeen.push(strandOf(it));
-      return it;
-    }
-    function show() {
-      const it = pick();
-      app.innerHTML = `<div class="wrap" style="padding-top:26px"><p class="q-n">Question ${asked.length + 1} of ${N_Q}</p>
-        <div class="progress"><i style="width:${(asked.length / N_Q) * 100}%"></i></div><div id="qhost"></div></div>`;
-      askMC(document.getElementById('qhost'), it.q, {
-        idk: true, reveal: false,
-        onAnswer(right, chosen) {
-          const p = 1 / (1 + Math.exp(-1.6 * (theta - BAND_B[it.band])));
-          const kf = asked.length < 4 ? 1.1 : asked.length < 8 ? 0.7 : 0.45;
-          theta += kf * ((right ? 1 : 0) - p);
-          asked.push({ it, right, chosen });
-          setTimeout(() => (asked.length >= N_Q ? result() : show()), 250);
-        }
-      });
-    }
-    function result() {
-      const right = asked.filter((x) => x.right).length;
-      let li = 0; LEVELS.forEach((L, i) => { if (theta >= L.at) li = i; });
-      const L = LEVELS[li];
-      // Topics to start with: missed questions in the course the level points to, then missed IGCSE ones, then the next undone topics.
-      const d = done(), start = [];
-      const add = (id) => { if (TOPIC[id] && !start.includes(id) && start.length < 3) start.push(id); };
-      const missed = asked.filter((x) => !x.right);
-      missed.filter((x) => TOPIC[x.it.topic] && TOPIC[x.it.topic].course === L.course).forEach((x) => add(x.it.topic));
-      missed.filter((x) => TOPIC[x.it.topic]).forEach((x) => add(x.it.topic));
-      if (L.course === 'igcse') missed.filter((x) => x.it.band === 0).forEach(() => { const t = IDX.gcse.find((t) => !d[t.id] && !start.includes(t.id)); if (t) add(t.id); });
-      IDX[COURSES[L.course].stage].forEach((t) => { if (!d[t.id]) add(t.id); });
-      const saved = { theta, label: L.label, course: L.course, start, right, of: asked.length, at: Date.now() };
-      store.set('pb-level', saved);
-      const bandName = ['Basics', 'IGCSE', 'A Level'];
-      app.innerHTML = `<div class="wrap">
-        <div class="finish"><p>Your level</p><h1 style="font-size:clamp(34px,7vw,48px)">${L.label}</h1><p>${right} of ${asked.length} right</p></div>
-        <div class="scale" aria-hidden="true">${LEVELS.map((x, i) => `<div class="${i === li ? 'on' : ''}">${x.label}</div>`).join('')}</div>
-        <p class="lead" style="margin-top:18px">${L.say}</p>
-        ${start.length ? '<h2 class="sec">Start with these</h2>' : ''}
-        <ul class="picks">${start.map((id) => `<li><a class="card" href="#t/${id}">${esc(TOPIC[id].t)} <small class="small">${COURSES[TOPIC[id].course].name}</small><span>→</span></a></li>`).join('')}</ul>
-        <h2 class="sec">Your answers</h2>
-        ${asked.map((x, i) => `<details class="rev"><summary><span class="mark ${x.right ? 'ok' : 'no'}">${x.right ? '✓' : '✗'}</span>${i + 1}. ${esc(x.it.q.q)} <span class="small">(${bandName[x.it.band]})</span></summary>
-          <p>${x.chosen < 0 ? 'You said you didn’t know.' : 'You said: ' + esc(x.it.q.o[x.chosen])}</p>
-          ${x.right ? '' : `<p><b>Answer:</b> ${esc(x.it.q.o[x.it.q.a])}</p>`}<p class="small">${esc(x.it.q.e)}</p></details>`).join('')}
-        <div class="next-row" style="flex-direction:column">${start[0] ? `<a class="btn primary big wide" href="#t/${start[0]}">Start: ${esc(TOPIC[start[0]].t)} →</a>` : ''}<a class="btn wide" href="#${L.course}">See all ${COURSES[L.course].name} topics</a></div>
-      </div>`;
-      window.scrollTo(0, 0);
-    }
-    show();
-  }
-
-  render();
+  // first paint waits for the entrance film, if it is playing
+  if (document.documentElement.classList.contains('intro')) { render(); } else render();
 })();
