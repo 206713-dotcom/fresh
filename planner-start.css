@@ -201,13 +201,18 @@ html.ps-open { overflow: hidden; }
 .ps-q4 .ps-hint b { color: var(--lime); }
 .ps-how-link { padding: 0; border: 0; background: none; color: var(--on-dark-2); font: inherit; font-size: .92rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .ps-how-link:hover { color: var(--on-dark); }
-/* the how-to, shown until "Got it": three steps, each with a small picture of the move */
-.ps-coach { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .9rem 1.2rem; max-width: 62rem; margin: .7rem 0 1rem; padding: 1rem 1.1rem; border: 1px solid #e4eeb24d; border-radius: 1.1rem; background: #e4eeb212; }
-.ps-coach ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; counter-reset: coach; }
-.ps-coach li { display: grid; align-content: start; gap: .55rem; counter-increment: coach; }
+/* the tour, one step at a time: it stays in view while the list scrolls, and the row it means glows */
+.ps-coach-slot.is-on { position: sticky; top: .5rem; z-index: 3; margin: 1.1rem 0 1rem; }
+.ps-coach { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .7rem 1.1rem; max-width: 62rem; padding: .8rem 1rem; border: 1px solid #e4eeb266; border-radius: 1.1rem; background: #21423a; box-shadow: 0 14px 30px -18px #000000b3; }
 .ps-coach p { margin: 0; color: var(--on-dark-2); font-size: .9rem; line-height: 1.4; }
-.ps-coach p b { display: block; margin-bottom: .1rem; color: var(--on-dark); font-size: 1rem; }
-.ps-coach p b::before { content: counter(coach) ". "; color: var(--lime); }
+.ps-coach p small { display: block; color: var(--lime); font-size: .78rem; font-weight: 750; }
+.ps-coach p b { display: block; color: var(--on-dark); font-size: 1.08rem; }
+.ps-coach-acts { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .5rem .9rem; }
+.ps-coach-acts .ps-btn { min-height: 42px; padding: .4rem 1rem; font-size: .92rem; }
+.ps-mt.is-coach { border-color: var(--lime); box-shadow: 0 0 0 2px var(--lime); animation: ps-coach-glow 1.5s ease-in-out infinite alternate; }
+.ps-q4[data-tour="2"] .ps-mt.is-coach .ps-mrate { box-shadow: 0 0 0 2px var(--lime); }
+.ps-q4[data-tour="3"] > .ps-nav [data-ps="next"], .ps-q4[data-tour="3"] .ps-mrest .ps-seg { box-shadow: 0 0 0 2px var(--lime); }
+@keyframes ps-coach-glow { to { box-shadow: 0 0 0 2px #e4eeb259; } }
 .ps-coach-pic { display: flex; align-items: center; min-height: 44px; padding: .35rem .6rem; border-radius: .8rem; background: #0000002e; }
 .ps-demo { display: inline-flex; align-items: center; gap: .5rem; font-size: .86rem; font-weight: 700; color: var(--on-dark); }
 .ps-demo i { font-style: normal; }
@@ -305,11 +310,12 @@ html.ps-open { overflow: hidden; }
   .ps-mrail::-webkit-scrollbar { display: none; }
   .ps-mrail li { flex: none; }
   .ps-mhead { padding: .65rem .7rem; }
-  .ps-coach { grid-template-columns: minmax(0, 1fr); padding: .85rem .9rem; }
-  .ps-coach ol { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
-  .ps-coach li { grid-template-columns: 9.5rem minmax(0, 1fr); align-items: center; gap: .7rem; }
+  .ps-coach { grid-template-columns: auto minmax(0, 1fr); gap: .5rem .7rem; padding: .65rem .75rem; }
   .ps-coach p span { display: none; }   /* the picture and the step's name say enough on a small screen */
-  .ps-coach .ps-btn { justify-self: start; }
+  .ps-coach p b { font-size: 1rem; }
+  .ps-coach-pic { min-height: 38px; padding: .25rem .45rem; }
+  .ps-coach-acts { grid-column: 1 / -1; justify-content: flex-start; }
+  .ps-coach-acts .ps-btn { min-height: 38px; }
   .ps-mpap { gap: .3rem .4rem; }
   .ps-mpap label { padding-inline: .5rem .7rem; font-size: .84rem; }
   .ps-mt { grid-template-columns: auto minmax(0, 1fr); padding-right: .55rem; }

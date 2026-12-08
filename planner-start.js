@@ -296,8 +296,8 @@
       initMocks(); W.seen4 = true;
       if (!subs.some((x) => x.id === W.sub)) W.sub = (subs.find((x) => !subState(x).ok) || subs[0]).id;
       const s = BY[W.sub];
-      body.innerHTML = `<div class="ps-q4" style="--hue:${s.hue}" data-msub="${s.id}"><h2 id="psTitle" tabindex="-1">${mocks ? `What is in your ${esc(s.name)} mock?` : `What do you want to revise in ${esc(s.name)}?`}</h2>
-        ${coach ? coachHtml(mocks) : `<p class="ps-hint"><b>Untick anything ${mocks ? 'that is not in your mock' : 'you do not need to revise'}</b>, then rate what is left. Weak topics come first and get a second session. <button type="button" class="ps-how-link" data-coach="1">How this page works</button></p>`}
+      body.innerHTML = `<div class="ps-q4" style="--hue:${s.hue}" data-msub="${s.id}"${coach ? ` data-tour="${coachStep}"` : ''}><h2 id="psTitle" tabindex="-1">${mocks ? `What is in your ${esc(s.name)} mock?` : `What do you want to revise in ${esc(s.name)}?`}</h2>
+        <div class="ps-coach-slot${coach ? ' is-on' : ''}" data-coachslot>${coach ? coachHtml(mocks) : hintHtml(mocks)}</div>
         ${subs.length > 1 ? `<ol class="ps-mrail" aria-label="Your subjects">${subs.map((x) => `<li><button type="button" style="--hue:${x.hue}" data-msubj="${x.id}"${x.id === s.id ? ' aria-current="step"' : ''}${subState(x).ok ? ' class="is-ok"' : ''}><i aria-hidden="true"></i>${esc(x.name)}<span class="visually-hidden">${subState(x).ok ? ', done' : ''}</span></button></li>`).join('')}</ol>` : ''}
         <div class="ps-mbody" data-mbody="${s.id}"></div>
         <div class="ps-nav"><button type="button" class="ps-btn ps-btn-2" data-ps="back">Back</button>
@@ -351,18 +351,47 @@
 
   /* ---------- question 4: what is in the mocks, and how confident in each topic ---------- */
   const RATES = [[1, 'Weak'], [2, 'OK'], [3, 'Strong']];
-  // the three steps of this page, shown until "Got it" (remembered in this browser); each has a small moving picture
+  // The tour of this page, shown until it is finished or skipped (remembered in this browser). It has three steps and
+  // each waits for the student to do the thing on the real list: untick a topic, rate one, then go on.
   const TIP = 'fresh:plan-tip4';
-  let coach = (() => { try { return localStorage.getItem(TIP) !== '1'; } catch { return false; } })();
+  let coach = (() => { try { return localStorage.getItem(TIP) !== '1'; } catch { return false; } })(), coachStep = 1;
+  const hintHtml = (mocks) => `<p class="ps-hint"><b>Untick anything ${mocks ? 'that is not in your mock' : 'you do not need to revise'}</b>, then rate what is left. Weak topics come first and get a second session. <button type="button" class="ps-how-link" data-coach="1">Show me how</button></p>`;
   function coachHtml(mocks) {
-    const steps = [
-      ['<span class="ps-demo ps-demo-1"><i></i><b>Not on the test</b></span>', `Untick what is not ${mocks ? 'in your mock' : 'on your list'}`, 'Take out what you do not need, so your plan spends its time on what counts.'],
-      [`<span class="ps-demo ps-demo-2">${RATES.map(([, l]) => `<i>${l}</i>`).join('')}</span>`, 'Rate what is left', 'Weak topics come first and get a second session.'],
-      ['<span class="ps-demo ps-demo-3"><i>Next subject</i></span>', 'Go on to your next subject', 'Each subject has its own page.'],
-    ];
-    return `<section class="ps-coach" aria-label="How this page works"><ol>${steps.map(([pic, name, note]) => `<li><span class="ps-coach-pic" aria-hidden="true">${pic}</span><p><b>${name}</b><span>${note}</span></p></li>`).join('')}</ol>
-      <button type="button" class="ps-btn" data-coach="0">Got it</button></section>`;
+    const [pic, name, note, skip] = [
+      ['<span class="ps-demo ps-demo-1"><i></i><b>Not on the test</b></span>', `Untick a topic that is not ${mocks ? 'in your mock' : 'on your list'}`, 'Try it now on the list below. Your plan then spends its time on the topics that count.', 'Nothing to untick'],
+      [`<span class="ps-demo ps-demo-2">${RATES.map(([, l]) => `<i>${l}</i>`).join('')}</span>`, 'Now rate a topic', 'Tap Weak, OK or Strong beside it. Weak topics come first and get a second session.', 'Skip this step'],
+      ['<span class="ps-demo ps-demo-3"><i>Next subject</i></span>', 'Rate the rest, then go on', 'The button at the bottom takes you to your next subject. Each one has its own page.', ''],
+    ][coachStep - 1];
+    return `<section class="ps-coach" aria-label="How this page works" aria-live="polite"><span class="ps-coach-pic" aria-hidden="true">${pic}</span>
+      <p><small>${coachStep > 1 ? 'Nice. ' : ''}Step ${coachStep} of 3</small><b>${name}</b><span>${note}</span></p>
+      <span class="ps-coach-acts">${skip ? `<button type="button" class="ps-btn ps-btn-2" data-coach="next">${skip}</button><button type="button" class="ps-how-link" data-coach="0">Skip the tour</button>` : '<button type="button" class="ps-btn" data-coach="0">Got it</button>'}</span></section>`;
   }
+  // the row the tour points at: the first topic still ticked (step 1), the first one still to rate (step 2)
+  function coachMark() {
+    const box = $('.ps-q4', stage); if (!box) return;
+    box.querySelectorAll('.is-coach').forEach((li) => li.classList.remove('is-coach'));
+    if (!coach || coachStep > 2) return;
+    const li = [...box.querySelectorAll('.ps-mt:not(.is-out)')].find((x) => coachStep === 1 || !+x.dataset.c);
+    if (li) li.classList.add('is-coach');
+  }
+  // show the tour at its step, or the hint once it is over, without drawing the page again
+  function coachDraw() {
+    const box = $('.ps-q4', stage), slot = $('[data-coachslot]', stage); if (!box || !slot) return;
+    const mocks = W.mode === 'mocks';
+    slot.classList.toggle('is-on', coach); slot.innerHTML = coach ? coachHtml(mocks) : hintHtml(mocks);
+    if (coach) box.dataset.tour = coachStep; else delete box.dataset.tour;
+    coachMark();
+    // bring the row the step means into view when it is under the card or off the screen
+    const li = $('.is-coach', box), r = li && li.getBoundingClientRect();
+    if (r && (r.top < 170 || r.bottom > innerHeight - 110)) li.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  function coachGo(n) {
+    if (!coach) return;
+    if (n > 3) { coach = false; coachStep = 1; try { localStorage.setItem(TIP, '1'); } catch { /* it comes back next visit */ } } else coachStep = n;
+    coachDraw();
+  }
+  // the student did what a step asks for: on to the next one
+  const coachDid = (n) => { if (coach && coachStep === n) coachGo(n + 1); };
   const tids = (s) => s.topics.map((_, i) => `${s.id}:${i}`);
   const partIds = (tid) => { const [sid, i] = tid.split(':'); return SYL.subs(sid, i).map((_, j) => `${tid}.${j}`); };
   const isIn = (id) => !W.skip.has(id);
@@ -444,7 +473,7 @@
     // the button says what is missing, then where it goes: the next subject still to do, or on to the free days
     if (b) { b.disabled = !st.ok; b.textContent = !st.n ? 'Tick a topic' : !st.pap ? 'Tick a paper' : st.un ? `Rate ${st.un} more` : nx ? `Next: ${nx.name}` : 'Continue'; }
   }
-  function fillBody(sid) { const b = $(`[data-mbody="${sid}"]`, stage); if (!b) return; b.innerHTML = mockBody(BY[sid]); tids(BY[sid]).forEach(syncRow); syncSub(sid); }
+  function fillBody(sid) { const b = $(`[data-mbody="${sid}"]`, stage); if (!b) return; b.innerHTML = mockBody(BY[sid]); tids(BY[sid]).forEach(syncRow); syncSub(sid); coachMark(); }
   // the sessions the plan needs now: one per topic in the mocks (big topics more, weak topics twice) and two per paper
   const needNow = () => SUBJ.filter((s) => W.plan.has(s.id)).reduce((a, s) => a + (W.pap[s.id] ? W.pap[s.id].size : s.papers.length) * 2 + s.topics.reduce((b, x, i) => (isIn(`${s.id}:${i}`) ? b + (+x.split(' | ')[1] || 1) * (W.conf[`${s.id}:${i}`] === 1 ? 2 : 1) : b), 0), 0);
   // the free-days step: show which days are on, the hours, and what that adds up to
@@ -595,7 +624,7 @@
     const wk = e.target.closest('[data-weeks]'); if (wk) { W.weeks = +wk.dataset.weeks; wk.parentElement.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === wk)); return; }
     const chip = e.target.closest('[data-chip]'); if (chip) { held = held === chip.dataset.chip ? '' : chip.dataset.chip; paintTiers(chip.dataset.chip); return; }
     const tier = e.target.closest('.ps-tier'); if (tier) { if (held) moveTo(held, +tier.dataset.tier); return; }
-    const mc = e.target.closest('[data-mconf]'); if (mc) { const [id, v] = mc.dataset.mconf.split('|'); W.conf[id] = +v; syncRow(id); syncSub(id.split(':')[0]); return; }
+    const mc = e.target.closest('[data-mconf]'); if (mc) { const [id, v] = mc.dataset.mconf.split('|'); W.conf[id] = +v; syncRow(id); syncSub(id.split(':')[0]); coachDid(2); return; }
     const mp = e.target.closest('[data-mparts]');   // show or hide the parts of a topic
     if (mp) { const ul = document.getElementById(mp.getAttribute('aria-controls')), on = mp.getAttribute('aria-expanded') !== 'true'; mp.setAttribute('aria-expanded', on); if (ul) ul.hidden = !on; return; }
     const ma = e.target.closest('[data-mall]');
@@ -604,10 +633,10 @@
       if (v === 'g') { SYL.off(sid).forEach((id) => W.skip.add(id)); W.pap[sid] = new Set(s.papers.map((_, i) => i).filter((i) => !no.includes(i))); }
       fillBody(sid); const again = $(`[data-mall="${ma.dataset.mall}"]`, stage); if (again) again.focus({ preventScroll: true }); return; }
     const mf = e.target.closest('[data-mfill]');
-    if (mf) { const [sid, v] = mf.dataset.mfill.split('|'); tids(BY[sid]).filter((id) => isIn(id) && !W.conf[id]).forEach((id) => { W.conf[id] = +v; syncRow(id); }); syncSub(sid); const n = $('.ps-q4 > .ps-nav [data-ps="next"]', stage); if (n && !n.disabled) n.focus({ preventScroll: true }); return; }
+    if (mf) { const [sid, v] = mf.dataset.mfill.split('|'); tids(BY[sid]).filter((id) => isIn(id) && !W.conf[id]).forEach((id) => { W.conf[id] = +v; syncRow(id); }); syncSub(sid); coachDid(2); const n = $('.ps-q4 > .ps-nav [data-ps="next"]', stage); if (n && !n.disabled) n.focus({ preventScroll: true }); return; }
     const ms = e.target.closest('[data-msubj]'); if (ms) { W.sub = ms.dataset.msubj; paint(); return; }   // jump to a subject's page
-    const co = e.target.closest('[data-coach]');   // the how-to of the checklist page: "Got it" puts it away, the link brings it back
-    if (co) { coach = co.dataset.coach === '1'; if (!coach) { try { localStorage.setItem(TIP, '1'); } catch { /* it comes back next visit */ } } paint(); return; }
+    const co = e.target.closest('[data-coach]');   // the tour of the checklist page: next step, skip it, or show it again
+    if (co) { const v = co.dataset.coach; if (v === '1') { coach = true; coachStep = 1; coachDraw(); } else coachGo(v === 'next' ? coachStep + 1 : 4); const f = $('[data-coachslot] button', stage); if (f) f.focus({ preventScroll: true }); return; }
     const fday = e.target.closest('[data-free]');   // from the keyboard (a tap or a drag is handled as it happens, below)
     if (fday) { if (eat) { eat = false; return; } const k = fday.dataset.free; if (e.shiftKey && lastFree) freeRange(lastFree, k, lastOn); else { lastOn = W.off.has(k); freeRange(k, k, lastOn); } lastFree = k; return; }
     const fwd = e.target.closest('[data-fwd]'); if (fwd) { const ds = [...W.days].filter((d) => parseDay(d).getDay() === +fwd.dataset.fwd), on = ds.some((d) => W.off.has(d)); ds.forEach((d) => { if (on) W.off.delete(d); else W.off.add(d); }); paintFree(); return; }
@@ -623,6 +652,7 @@
     else if (act === 'skip') close(true);
     else if (act === 'next') {
       if (!validStep()) return;
+      if (step === 4) coachDid(3);   // going on is the tour's last step
       if (step === 4) { const nx = subState(BY[W.sub]).ok ? subAfter(W.sub) : BY[W.sub]; if (nx) { W.sub = nx.id; paint(); return; } }   // the next subject's page
       if (step === 3) W.sub = '';
       if (step === LAST) runBuild(); else { step++; paint(); }
@@ -654,7 +684,7 @@
   // question 4: ticking a topic, a part of a topic or a paper
   stage.addEventListener('change', (e) => {
     const t = e.target, d = t.dataset || {};
-    if (d.mtop) { tickTopic(d.mtop, t.checked); syncRow(d.mtop); syncSub(d.mtop.split(':')[0]); }
+    if (d.mtop) { tickTopic(d.mtop, t.checked); syncRow(d.mtop); syncSub(d.mtop.split(':')[0]); if (!t.checked) coachDid(1); }
     else if (d.mpart) { tickPart(d.mpart, t.checked); syncRow(d.mpart.slice(0, d.mpart.lastIndexOf('.'))); syncSub(d.mpart.split(':')[0]); }
     else if (d.mpap) { const [sid, i] = d.mpap.split('|'); if (t.checked) W.pap[sid].add(+i); else W.pap[sid].delete(+i); syncSub(sid); }
   });
