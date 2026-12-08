@@ -554,3 +554,28 @@ html.dark:root body .case-nav .chip { background: var(--card); color: var(--ink)
 html.dark:root body .case-nav .chip.is-on { background: var(--green); border-color: transparent; color: var(--ink); }
 
 /* 7. .sheet-block header gradients and .sh-table heads that are near-white (covered above) */
+
+/* ============ Midnight (html.dark) overrides — part 3 ============
+   The home hero and the Fresh subject strip. They live here as well as in
+   luxe.css part 3 because 404.html loads biz.css but not luxe.css, and it
+   uses the same .start markup. 404 has no theme script of its own, so these
+   rules are inert there today and stay correct if it ever gains one.
+   Daylight is untouched: only html.dark rules are added below. */
+
+/* ---------- home hero: headline, lede, eyebrow, scene chips, live note ---------- */
+html.dark:root body .start h1 { color: var(--ink); }
+html.dark:root body .start h1 em { color: var(--ink); }
+html.dark:root body .start .lede { color: var(--ink-2); }
+html.dark:root body .start .eyebrow { color: var(--ink); background: rgba(232, 240, 235, .10); border-color: var(--line); }
+html.dark:root body .start .orb-chips { background: rgba(232, 240, 235, .06); border-color: var(--line); }
+html.dark:root body .start .orb-chips button { color: var(--ink-2); }
+html.dark:root body .start .orb-chips button:hover { color: var(--ink); }
+html.dark:root body .start .orb-name, html.dark:root body .start .orb-key, html.dark:root body .start .live-note { color: var(--ink-2); }
+html.dark:root body .start .orb-name b { color: var(--ink); }
+html.dark:root body .start .live-note summary { color: var(--ink); }
+html.dark:root body .start .live-note div { background: var(--card); color: var(--ink); border-color: var(--line); }
+
+/* ---------- top bar: the Fresh subject strip (its own file is outside this folder) ---------- */
+html.dark:root body .fresh-subject-bar { background: var(--paper); border-bottom-color: var(--line); color: var(--ink); }
+html.dark:root body .fresh-subject-bar .fresh-subject-return:hover { color: color-mix(in srgb, var(--green) 55%, #fff); }
+html.dark:root body .fresh-subject-bar a:focus-visible { outline-color: var(--green); }

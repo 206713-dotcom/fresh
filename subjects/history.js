@@ -1,4 +1,5 @@
-import { gallerySources, glossary, interpretations, misconceptionQuestions, turningPoints } from './history-gallery-content.js';
+import { mountHistoryLanding } from './history-landing.js?v=press-film';
+import { gallerySources, glossary, interpretations, misconceptionQuestions, turningPoints } from './history-gallery-content.js?v=archive';
 import { documentSets } from './history-mock-sources.js?v=2027';
 import { expandHistoryRecall } from './history-recall-expansion.js?v=section-filters';
 import { paperFourModels } from './history-paper-four-models.js';
@@ -8,7 +9,7 @@ import { modelAnswers, questions } from './history-practice.js';
 import { markHistory } from './history-marker.js?v=history-rubrics';
 import { levelsFor, makeHistoryTask } from './history-mark-rubric.mjs';
 import { recallQuestions, studyTopics } from './history-study.js?v=section-filters';
-import { paperFourMocks } from './history-mocks.js?v=gallery-upgrades';
+import { paperFourMocks } from './history-mocks.js?v=source-desk';
 import { examYears, courseworkSyllabus, overviewPrompts } from './history-coursework.js?v=gallery-upgrades';
 import { loadAnswerPhoto, mountBackup, mountResearchLog, recallKey, nextReview } from './history-workspace.mjs';
 
@@ -254,6 +255,7 @@ function galleryObject(id, inDialog = false) {
     image.alt = source.alt;
     image.loading = 'lazy';
     figure.append(image);
+    if (source.imageRef) figure.append(link(source.imageCredit, source.imageRef));
   }
   const credit = element('figcaption', source.credit + ' ');
   credit.append(link('View archive record and rights information', source.url));
@@ -261,7 +263,9 @@ function galleryObject(id, inDialog = false) {
   const related = element('p', 'Related notes: ');
   for (const topic of source.related) related.append(link(topicTitles[topic], '#history-topic-' + topic), ' ');
   const issues = 'https://github.com/206713-dotcom/fresh/issues/new?title=History%3A%20' + encodeURIComponent(source.title);
-  section.append(title, figure, element('p', source.prompt), related, link('Report a source or link issue', issues));
+  section.append(title, figure, element('p', source.prompt), related,
+    link('Investigate the archival source', '../study-workspaces/?subject=history#archive'),
+    link('Report a source or link issue', issues));
   return section;
 }
 
@@ -274,6 +278,7 @@ function openTopic(id, sectionId = '') {
   const [, title, overview, question, advice] = allTopics.find(([topic]) => id === topic);
   const heading = byId('history-notes-title');
   const notes = byId('history-notes-content');
+  const rail = byId('history-lesson-rail');
   if (notes.dataset.topic !== id) {
     notes.dataset.topic = id;
     heading.textContent = title;
@@ -291,7 +296,8 @@ function openTopic(id, sectionId = '') {
     argumentLink.append(link('Build an argument', '#history-topic-' + id + '/argument'));
     list.append(argumentLink);
     contents.append(element('strong', 'In this topic'), list);
-    notes.replaceChildren(element('p', overview), toolLinks(id, 'notes'), field, contents);
+    rail.replaceChildren(field, contents);
+    notes.replaceChildren(element('p', overview), toolLinks(id, 'notes'));
     for (const [index, { title: sectionTitle, facts }] of studyTopics[id].entries()) {
       const section = element('section', '', 'history-note-section');
       const subheading = element('h3', sectionTitle);
@@ -359,7 +365,7 @@ function openTopic(id, sectionId = '') {
   }
   showView('history-notes');
   const target = sectionId && byId('history-note-' + sectionId);
-  for (const shortcut of notes.querySelectorAll('.history-notes-contents a')) {
+  for (const shortcut of rail.querySelectorAll('.history-notes-contents a')) {
     if (target && shortcut.hash === hash) shortcut.setAttribute('aria-current', 'location');
     else shortcut.removeAttribute('aria-current');
   }
@@ -1413,6 +1419,8 @@ function renderPractice(focus) {
     link('Check the original and edited documents', emsUrl));
   miniDrills.append(examples);
   paper2.append(miniDrills);
+  paper2.append(link('Open the annotation and comparison desk',
+    '../study-workspaces/?subject=history' + (focus ? '&pack=' + encodeURIComponent(focus[0]) : '') + '#paper2', 'history-action'));
   grid.append(paper2);
 
   if (state.course.route !== '3') {
@@ -1427,8 +1435,8 @@ function renderPractice(focus) {
   mocks.addEventListener('history-open', () => {
     if (loaded) return;
     loaded = Promise.all([
-      import('./history-mock-view.js?v=gallery-upgrades'),
-      import('./history-mocks.js?v=gallery-upgrades')
+      import('./history-mock-view.js?v=source-desk'),
+      import('./history-mocks.js?v=source-desk')
     ]).then(([{ renderMockExams }, { paperOneMocks, paperTwoMocks }]) => {
       const exams = [...paperOneMocks, ...paperTwoMocks, ...(state.course.route === '3' ? [] : paperFourMocks)];
       const player = renderMockExams(exams, state, { element, action, link, reveal, save, topicSelector, writing, markingPanel });
@@ -1545,6 +1553,7 @@ const examYear = form.elements.year;
 for (const year of examYears) examYear.insertBefore(new Option(year), examYear.lastElementChild);
 mountBackup(byId('history-progress-backup'), storageKey, state, element, action);
 mountResearchLog(byId('history-research-entries'), state, { element, action, save });
+state.course.year ||= '2027';
 for (const control of form.querySelectorAll('select')) control.value = state.course[control.name] || '';
 form.addEventListener('submit', (event) => {
   event.preventDefault();
@@ -1563,9 +1572,10 @@ const tabs = [...document.querySelectorAll('.history-nav a')];
 
 function showView(id) {
   for (const view of views) view.hidden = view.id !== id;
+  byId('history-study-bar').hidden = id === 'history-home';
   const tabId = id === 'history-notes' ? 'history-topics' : id;
   byId('history-menu').open = false;
-  for (const tab of tabs) {
+  for (const tab of document.querySelectorAll('.history-nav a, #history-menu nav a')) {
     if (tab.hash === '#' + tabId) tab.setAttribute('aria-current', 'page');
     else tab.removeAttribute('aria-current');
   }
@@ -1678,11 +1688,21 @@ document.querySelector('.skip').addEventListener('click', (event) => {
   main.focus({ preventScroll: true });
   main.scrollIntoView();
 });
-document.querySelector('.gallery-nav-settings').addEventListener('click', (event) => {
-  if (location.hash === '#history-settings' && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+document.addEventListener('click', (event) => {
+  const settingsLink = event.target.closest('a[href="#history-settings"]');
+  if (settingsLink && location.hash === settingsLink.hash && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
     event.preventDefault();
     navigate();
   }
 });
+
 window.addEventListener('hashchange', navigate);
 navigate();
+
+mountHistoryLanding({
+  recallQuestions,
+  recallCount: () => misconceptionQuestions.length + recallQuestions.length + questions.length + recallBank().quizzes.length,
+  writtenCount: Object.values(studyTopics).flat().reduce((total, section) => total + section.parts.length, 0),
+  topicTitles,
+  prescribed: prescribed[2027]
+});

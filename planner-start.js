@@ -1,6 +1,7 @@
 /* Fresh Planner · start (planner.html): the first-visit setup, the summary band and the Overview tab.
    Setup asks five things (the IGCSE subjects a student takes, mocks or own study, a tier list of how confident they
-   are in each subject, any topics they find hard and how much time they have), then hands the answers to the Revision schedule (revision.js), which builds the sessions.
+   are in each subject, any topics they find hard and when they are free: the days on a calendar, the hours a day, and
+   spread out or packed in), then hands the answers to the Revision schedule (revision.js), which builds the sessions.
    The band and the Overview show what the Planner (fresh:planner) and the Revision schedule (fresh:revision) have
    saved. On the Overview's day a student ticks sessions, and adds and ticks to-do tasks (kept by planner.js).
    FreshStart.rate() takes a Strength test result (strength.js) into the schedule and rebuilds it.
@@ -20,12 +21,23 @@
   const mondayOf = (k) => addDays(k, -((parseDay(k).getDay() + 6) % 7));
   const isDay = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
   const fmtMin = (m) => { const h = Math.floor(m / 60); return h ? `${h}h${m % 60 ? ' ' + (m % 60) + 'm' : ''}` : `${m}m`; };
-  // the sessions that fit from a day up to (not on) the end day
-  function slotsFor(days, from, end, len = LEN, brk = BRK) {
-    let sessions = 0, used = 0;
-    for (let d = from, i = 0; d < end && i < 400; d = addDays(d, 1), i++) { const k = Math.floor(((days[parseDay(d).getDay()] || 0) + brk) / (len + brk)); sessions += k; if (k) used++; }
+  // the sessions that fit from a day up to (not on) the end day, leaving out the days in `off`
+  function slotsFor(days, from, end, len = LEN, brk = BRK, off) {
+    let sessions = 0, used = 0; const out = new Set(off || []);
+    for (let d = from, i = 0; d < end && i < 400; d = addDays(d, 1), i++) { const k = out.has(d) ? 0 : Math.floor(((days[parseDay(d).getDay()] || 0) + brk) / (len + brk)); sessions += k; if (k) used++; }
     return { sessions, days: used };
   }
+  // free days (the last setup question): the hours a day a student can pick, and the days the calendar shows
+  const HOURS = [1, 2, 3, 4, 5, 6, 7, 8], MAXW = 26;
+  const daysIn = (from, end) => { const out = []; for (let d = from; d < end && out.length < MAXW * 7; d = addDays(d, 1)) out.push(d); return out; };
+  // those days as whole weeks, Monday first; a cell outside the plan is ''
+  function freeCells(from, end) {
+    const ds = daysIn(from, end); if (!ds.length) return [];
+    const start = mondayOf(from), last = ds[ds.length - 1];
+    return Array.from({ length: Math.ceil((between(start, last) + 1) / 7) * 7 }, (_, i) => { const k = addDays(start, i); return k >= from && k <= last ? k : ''; });
+  }
+  // every day from one day to another, whichever is first
+  const span = (a, b) => { const [x, y] = a <= b ? [a, b] : [b, a], out = []; for (let d = x; d <= y && out.length < 400; d = addDays(d, 1)) out.push(d); return out; };
   // the sessions a full plan needs: one per topic (big topics more) and two per paper
   const needFor = (ids, subjects) => ids.reduce((a, id) => { const s = subjects.find((x) => x.id === id); return s ? a + s.topics.reduce((b, x) => b + (+x.split(' | ')[1] || 1), 0) + s.papers.length * 2 : a; }, 0);
   // the days a month view shows: whole weeks, Monday first
@@ -37,13 +49,17 @@
   // accept only well-formed answers from storage
   function cleanStart(o, subjects) {
     const ok = (a) => (Array.isArray(a) ? [...new Set(a)].filter((id) => subjects.some((s) => s.id === id)) : []);
-    const out = { v: 1, done: false, skipped: false, mode: 'mocks', mine: [], plan: [], pri: {}, weak: {}, pace: 'steady', end: '', weeks: 8 };
+    const out = { v: 1, done: false, skipped: false, mode: 'mocks', mine: [], plan: [], pri: {}, weak: {}, pace: 'steady', end: '', weeks: 8, off: [], hours: 2, spread: true };
     if (!o || typeof o !== 'object') return out;
     out.done = !!o.done; out.skipped = !!o.skipped; if (o.mode === 'own') out.mode = 'own';
     out.mine = ok(o.mine); out.plan = ok(o.plan).filter((id) => out.mine.includes(id));
     if (o.pri && typeof o.pri === 'object') out.plan.forEach((id) => { if ([1, 2, 3].includes(+o.pri[id])) out.pri[id] = +o.pri[id]; });
     if (o.weak && typeof o.weak === 'object') out.plan.forEach((id) => { const n = subjects.find((s) => s.id === id).topics.length, ids = Array.isArray(o.weak[id]) ? [...new Set(o.weak[id])].filter((t) => typeof t === 'string' && t.startsWith(id + ':') && /^\d+$/.test(t.slice(id.length + 1)) && +t.slice(id.length + 1) < n) : []; if (ids.length) out.weak[id] = ids; });
     if (PACES[o.pace]) out.pace = o.pace; if (isDay(o.end)) out.end = o.end; if ([4, 8, 12].includes(+o.weeks)) out.weeks = +o.weeks;
+    // free days: the days taken off, the hours on a free day, and spread out (or packed in)
+    if (Array.isArray(o.off)) out.off = [...new Set(o.off.filter(isDay))].sort().slice(0, 400);
+    out.hours = HOURS.includes(+o.hours) ? +o.hours : { light: 1, steady: 2, intense: 3 }[out.pace];
+    if (o.spread === false) out.spread = false;
     return out;
   }
   // the Revision schedule's saved state with these answers put in (everything else it holds is kept)
@@ -51,7 +67,8 @@
     const o = prev && typeof prev === 'object' ? JSON.parse(JSON.stringify(prev)) : {};
     const st = o.setup = Object.assign({ len: LEN, brk: BRK, order: 'syllabus', per: 2, tWd: '16:30', tWe: '10:00', busy: [] }, o.setup && typeof o.setup === 'object' ? o.setup : {});
     const old = st.subs && typeof st.subs === 'object' ? st.subs : {};
-    st.from = t; st.mock = a.end; st.days = PACES[a.pace].slice(); st.subs = {};
+    st.from = t; st.mock = a.end; st.days = HOURS.includes(a.hours) ? Array(7).fill(a.hours * 60) : PACES[a.pace].slice(); st.subs = {};
+    st.off = (Array.isArray(a.off) ? a.off : []).filter((d) => isDay(d) && d >= t && d < a.end).sort(); st.pack = a.spread === false;
     a.plan.forEach((id) => {
       const s = subjects.find((x) => x.id === id), was = old[id] && typeof old[id] === 'object' ? old[id] : {}; if (!s) return;
       st.subs[id] = { pri: a.pri[id] || 2, exam: a.mode === 'mocks' && isDay(was.exam) && was.exam > t ? was.exam : '', papers: Array.isArray(was.papers) && was.papers.length ? was.papers : s.papers.map((_, i) => i) };
@@ -65,7 +82,7 @@
     return o;
   }
 
-  const core = { PACES, GIS_MOCKS, dayKey, addDays, between, mondayOf, fmtMin, slotsFor, needFor, monthCells, addMonths, cleanStart, compose };
+  const core = { PACES, HOURS, GIS_MOCKS, dayKey, addDays, between, mondayOf, fmtMin, slotsFor, needFor, daysIn, freeCells, span, monthCells, addMonths, cleanStart, compose };
   if (typeof module !== 'undefined') { module.exports = core; return; }
 
   /* ---------- what is saved ---------- */
@@ -147,10 +164,11 @@
     const R = getR(), tasks = getTasks(), t = today(), exams = examDays(R), cells = monthCells(ym), has = R.plan.length > 0;
     const byDay = {}; R.plan.forEach((x) => { (byDay[x.d] = byDay[x.d] || []).push(x); });
     const tByDay = {}; tasks.forEach((x) => { (tByDay[x.date] = tByDay[x.date] || []).push(x); });
+    const offDays = new Set(has && Array.isArray(R.setup.off) ? R.setup.off : []), isOff = (k) => offDays.has(k) && k >= t && !(byDay[k] || []).length;
     const cal = cells.map((k) => {
       const xs = byDay[k] || [], ts = tByDay[k] || [], n = xs.length + ts.length, dots = xs.slice(0, 4).map((x) => `<i${x.done ? ' class="is-done"' : ''} style="--hue:${BY[x.s].hue}"></i>`).join('') + (xs.length < 4 && ts.length ? '<i class="is-task"></i>' : '') + (n > 4 ? `<small>+${n - 4}</small>` : '');
-      const say = [nice(k, { weekday: 'long', day: 'numeric', month: 'long' }), xs.length ? plural(xs.length, 'session') : '', ts.length ? plural(ts.length, 'task') : '', exams[k] || ''].filter(Boolean).join(', ');
-      return `<button type="button" class="ps-day${k.slice(0, 7) !== ym ? ' is-out' : ''}${k === t ? ' is-today' : ''}${k === sel ? ' is-on' : ''}${exams[k] ? ' is-mock' : ''}" data-psday="${k}" aria-pressed="${k === sel}" aria-label="${esc(say)}"><b>${parseDay(k).getDate()}</b><span class="ps-dots">${dots}</span></button>`;
+      const say = [nice(k, { weekday: 'long', day: 'numeric', month: 'long' }), xs.length ? plural(xs.length, 'session') : '', ts.length ? plural(ts.length, 'task') : '', exams[k] || '', isOff(k) ? 'not a revision day' : ''].filter(Boolean).join(', ');
+      return `<button type="button" class="ps-day${k.slice(0, 7) !== ym ? ' is-out' : ''}${k === t ? ' is-today' : ''}${k === sel ? ' is-on' : ''}${exams[k] ? ' is-mock' : ''}${isOff(k) ? ' is-off' : ''}" data-psday="${k}" aria-pressed="${k === sel}" aria-label="${esc(say)}"><b>${parseDay(k).getDate()}</b><span class="ps-dots">${dots}</span></button>`;
     }).join('');
     const subs = Object.keys(R.subs).filter((id) => BY[id]).sort((a, b) => SUBJ.indexOf(BY[a]) - SUBJ.indexOf(BY[b]));
     const key = subs.map((id) => `<span><i style="--hue:${BY[id].hue}"></i>${esc(BY[id].name)}</span>`).join('') + (tasks.length ? '<span><i class="is-task"></i>To-do task</span>' : '') + (Object.keys(exams).length ? `<span><i class="is-mockkey"></i>${isOwn() ? 'Plan ends' : 'Mocks'}</span>` : '');
@@ -159,7 +177,7 @@
     const xs = byDay[sel] || [], ts = tByDay[sel] || [], times = timesOf(R, sel), dayName = nice(sel, { weekday: 'long', day: 'numeric', month: 'long' }), late = tasks.filter((x) => !x.done && x.date < t).length;
     const dayHtml = `<h2>${sel === t ? 'Today · ' : ''}${dayName}</h2>
       ${exams[sel] ? `<p class="ps-flag">${esc(exams[sel])}</p>` : ''}
-      ${xs.length || ts.length ? `<ul class="ps-list">${xs.map((x) => `<li style="--hue:${BY[x.s].hue}"${x.done ? ' class="is-done"' : ''}><input type="checkbox" data-pstick="${esc(x.id)}"${x.done ? ' checked' : ''} aria-label="Done: ${esc(BY[x.s].name)}, ${esc(label(R, x))}"><time>${times[x.id] || ''}</time><div><span>${esc(BY[x.s].name)}</span><b>${esc(label(R, x))}</b></div></li>`).join('')}${ts.map((x) => `<li class="is-task${x.done ? ' is-done' : ''}"><input type="checkbox" data-pstask="${esc(x.id)}"${x.done ? ' checked' : ''} aria-label="Done: ${esc(x.text)}"><time>To do</time><div>${x.subject ? `<span>${esc(x.subject)}</span>` : ''}<b>${esc(x.text)}</b></div><button type="button" class="pl-x" data-psdel="${esc(x.id)}" aria-label="Delete task: ${esc(x.text)}">×</button></li>`).join('')}</ul>` : `<p class="pl-empty">Nothing planned${sel === t ? ' today' : ' on this day'}.</p>`}
+      ${xs.length || ts.length ? `<ul class="ps-list">${xs.map((x) => `<li style="--hue:${BY[x.s].hue}"${x.done ? ' class="is-done"' : ''}><input type="checkbox" data-pstick="${esc(x.id)}"${x.done ? ' checked' : ''} aria-label="Done: ${esc(BY[x.s].name)}, ${esc(label(R, x))}"><time>${times[x.id] || ''}</time><div><span>${esc(BY[x.s].name)}</span><b>${esc(label(R, x))}</b>${window.FreshGo ? window.FreshGo.html(x) : ''}</div></li>`).join('')}${ts.map((x) => `<li class="is-task${x.done ? ' is-done' : ''}"><input type="checkbox" data-pstask="${esc(x.id)}"${x.done ? ' checked' : ''} aria-label="Done: ${esc(x.text)}"><time>To do</time><div>${x.subject ? `<span>${esc(x.subject)}</span>` : ''}<b>${esc(x.text)}</b></div><button type="button" class="pl-x" data-psdel="${esc(x.id)}" aria-label="Delete task: ${esc(x.text)}">×</button></li>`).join('')}</ul>` : `<p class="pl-empty">Nothing planned${sel === t ? ' today' : ' on this day'}.</p>`}
       <form class="ps-add" id="psAdd"><input type="text" id="psTask" maxlength="200" autocomplete="off" placeholder="Add a task for this day" aria-label="Add a task for ${esc(dayName)}"><button type="submit" class="pl-btn pl-btn-2">Add</button></form>
       ${sel === t && late ? `<p class="pl-note ps-late"><span>${plural(late, 'unfinished task')} from earlier days.</span><button type="button" class="pl-chip" data-ps="movelate">Move to today</button></p>` : ''}
       ${xs.length ? `<div class="pl-row ps-dayacts"><button type="button" class="pl-btn" data-ps="openday">${sel === t ? 'Start today’s sessions' : 'Open this day in the schedule'}</button></div>` : ''}`;
@@ -177,7 +195,7 @@
             <button type="button" class="pl-chip" data-ps="month:-1" aria-label="Previous month">←</button><button type="button" class="pl-chip" data-ps="month:1" aria-label="Next month">→</button><button type="button" class="pl-chip" data-ps="month:0">Today</button></div>
           <div class="ps-wd" aria-hidden="true">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => `<span>${d}</span>`).join('')}</div>
           <div class="ps-month">${cal}</div>
-          ${key ? `<p class="ps-key">${key}</p>` : ''}</section>
+          ${key ? `<p class="ps-key">${key}</p>` : ''}${has ? '<p class="ps-rebuild"><button type="button" class="pl-chip" data-ps="rebuild">Rebuild my timetable</button></p>' : ''}</section>
         <section class="pl-card ps-dayp" aria-live="polite">${dayHtml}</section>
       </div>${subHtml}
       <div class="ps-quick"><button type="button" class="ps-q" data-ps="tab:revise"><b>Schedule</b><span>Every session, your topic checklist, rebuild</span></button>
@@ -251,12 +269,23 @@
         <p class="ps-count" id="psCount" aria-live="polite"></p>${nav(true)}</div>`;
       countHard();
     } else if (step === 5) {
-      const txt = { light: ['Light', '45 minutes on school days, 2 hours at weekends'], steady: ['Steady', '1½ hours on school days, 3 hours at weekends'], intense: ['Intense', '2½ hours on school days, 5 hours at weekends'] };
-      body.innerHTML = `<div class="ps-q4"><h2 id="psTitle" tabindex="-1">How much time can you study?</h2><p class="ps-hint">Pick the week that looks like yours. You can set each day, and add busy days and holidays, in the Schedule tab.</p>
-        <div class="ps-paces" role="radiogroup" aria-label="Study time each week">${Object.keys(PACES).map((k) => `<button type="button" class="ps-pace" role="radio" aria-checked="${W.pace === k}" data-pace="${k}"><b>${txt[k][0]}</b>
-          <span class="ps-bars" aria-hidden="true">${[1, 2, 3, 4, 5, 6, 0].map((d) => `<i style="--h:${(PACES[k][d] / 300 * 100).toFixed(0)}%"></i>`).join('')}</span><span>${txt[k][1]}</span></button>`).join('')}</div>
+      const cells = freeCells(t, endOf()), days = cells.filter(Boolean), end = W.mode === 'mocks' ? 'your mocks' : 'the end';
+      W.days = new Set(days); W.off = new Set([...W.off].filter((d) => W.days.has(d)));
+      body.innerHTML = `<div class="ps-q5"><h2 id="psTitle" tabindex="-1">When are you free to revise?</h2><p class="ps-hint">Every day starts as free. Tap a day to take it off. ${matchMedia('(pointer: coarse)').matches ? 'To change several days at once, swipe along a row, or hold a day and then drag.' : 'Drag across the calendar to change several days at once.'}</p>
+        <div class="ps-when"><div class="ps-free">
+          <div class="ps-free-top"><b id="psFreeN"></b><span class="ps-seg"><button type="button" data-fall="1">Every day</button><button type="button" data-fall="0">No days</button></span></div>
+          <div class="ps-fgrid" id="psFree" role="group" aria-label="Days you are free to revise">${[1, 2, 3, 4, 5, 6, 0].map((w) => `<button type="button" class="ps-fwd" data-fwd="${w}" aria-label="Every ${WDAY[w]}: free or not">${WDAY[w].slice(0, 3)}</button>`).join('')}${cells.map((k) => (k ? `<button type="button" class="ps-fday${k === t ? ' is-today' : ''}" data-free="${k}" aria-pressed="${!W.off.has(k)}" aria-label="${nice(k, { weekday: 'long', day: 'numeric', month: 'long' })}">${parseDay(k).getDate() === 1 || k === days[0] ? `<small>${nice(k, { month: 'short' })}</small>` : ''}${parseDay(k).getDate()}</button>` : '<span></span>')).join('')}</div>
+          ${between(t, endOf()) > days.length ? `<p class="ps-small">The first ${MAXW} weeks are shown. Later days count as free.</p>` : ''}</div>
+        <div class="ps-how">
+          <div class="ps-hours"><label for="psHours">On a free day I can study for about</label><output id="psHoursOut" for="psHours"></output>
+            <input type="range" id="psHours" min="1" max="8" step="1" value="${W.hours}"><small id="psHoursNote"></small></div>
+          <div class="ps-fit" role="radiogroup" aria-label="How to fit your sessions in">${[[1, 'Spread out', `Some on every free day, right up to ${end}.`, [55, 55, 55, 55, 55, 55, 55]], [0, 'Packed in', 'Full days from the start, so you finish early.', [100, 100, 100, 100, 0, 0, 0]]].map(([v, name, note, bars]) => `<button type="button" class="ps-fitb" role="radio" aria-checked="${W.spread === !!v}" data-fit="${v}"><span class="ps-bars" aria-hidden="true">${bars.map((h) => `<i style="--h:${h}%"></i>`).join('')}</span><b>${name}</b><span>${note}</span></button>`).join('')}</div>
+        </div></div>
         <p class="ps-count" id="psCount" aria-live="polite"></p>${nav(true, 'Build my calendar')}</div>`;
-      count4();
+      // a finger held on a day can then drag any way without the page scrolling
+      $('#psFree').addEventListener('touchmove', (e) => { if (drag && drag.held && e.cancelable) e.preventDefault(); }, { passive: false });
+      $('#psFree').addEventListener('contextmenu', (e) => e.preventDefault());
+      paintFree();
     } else {
       body.innerHTML = `<div class="ps-build"><h2 id="psTitle" tabindex="-1">Building your calendar</h2><p class="ps-hint" id="psStatus" aria-live="polite">Reading your subjects</p>
         <div class="ps-build-cal" id="psBuildCal">${weeksHtml(() => [])}</div><div class="ps-result" id="psResult" hidden></div></div>`;
@@ -289,15 +318,27 @@
     $('#psCount').textContent = n ? `${plural(n, 'hard topic')}: each comes early and gets two sessions.` : 'Nothing picked: topics go in syllabus order.';
     if (b) b.textContent = n ? 'Continue' : 'Skip this';
   }
-  function count4() {
-    const ids = [...W.plan], s = slotsFor(PACES[W.pace], today(), endOf()), need = needFor(ids, SUBJ) + hardIds().length;
-    $('#psCount').innerHTML = `<b>${plural(s.sessions, 'session')}</b> of 45 minutes on ${plural(s.days, 'day')} before ${W.mode === 'mocks' ? 'your mocks' : nice(endOf(), { day: 'numeric', month: 'long' })}. ${s.sessions >= need ? 'That covers every topic and past paper, with time left to review.' : `A full run of ${plural(ids.length, 'subject')} needs about ${need}, so some topics will share a session${W.pace === 'intense' ? '.' : ': a fuller week gives them more room.'}`}`;
+  // the free-days step: show which days are on, the hours, and what that adds up to
+  const WDAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  function freeRange(a, b, on, base) { if (base) W.off = new Set(base); span(a, b).forEach((d) => { if (W.days.has(d)) { if (on) W.off.delete(d); else W.off.add(d); } }); paintFree(); }
+  function paintFree() {
+    const grid = $('#psFree'); if (!grid) return;
+    let n = 0, all = 0;
+    grid.querySelectorAll('[data-free]').forEach((b) => { const on = !W.off.has(b.dataset.free); all++; if (on) n++; if (b.getAttribute('aria-pressed') !== String(on)) b.setAttribute('aria-pressed', on); });
+    $('#psFreeN').textContent = `${n} of ${plural(all, 'day')} free`;
+    $('#psHoursOut').textContent = plural(W.hours, 'hour'); $('#psHours').setAttribute('aria-valuetext', `${plural(W.hours, 'hour')} a day`);
+    $('#psHoursNote').textContent = W.hours === 1 ? 'One session of 45 minutes' : `${W.hours} sessions of 45 minutes, with a break between`;
+    const ids = [...W.plan], s = slotsFor(Array(7).fill(W.hours * 60), today(), endOf(), LEN, BRK, W.off), need = needFor(ids, SUBJ) + hardIds().length, b = $('[data-ps="next"]', stage);
+    // packed in: the days a full run takes, with the review sessions the schedule adds (one for every four topics)
+    const full = Math.ceil(Math.min(s.sessions, need + ids.reduce((a, id) => a + Math.ceil(BY[id].topics.length / 4), 0)) / W.hours);
+    if (b) b.disabled = !s.sessions;
+    $('#psCount').innerHTML = !s.sessions ? 'Choose at least one free day.' : `<b>${plural(s.sessions, 'session')}</b> of 45 minutes on ${plural(s.days, 'free day')} before ${W.mode === 'mocks' ? 'your mocks' : nice(endOf(), { day: 'numeric', month: 'long' })}. ${s.sessions >= need ? (W.spread || full >= s.days ? 'That covers every topic and past paper, with time left to review.' : `That covers every topic and past paper, with reviews, in about ${plural(full, 'full day')}: about ${plural(s.days - full, 'free day')} stay spare.`) : `A full run of ${plural(ids.length, 'subject')} needs about ${need}, so some topics will share a session: more free days or more hours give them room.`}`;
   }
 
   function open(first) {
     const R = getR(), t = today(), keep = Object.keys(R.subs).filter((id) => BY[id]);
     const mine = A.mine.length ? A.mine : keep;
-    W = { mine: new Set(mine), mode: A.mode, weeks: A.weeks, pace: A.pace, pri: Object.assign({}, A.pri), plan: new Set(A.plan.length ? A.plan : keep),
+    W = { mine: new Set(mine), mode: A.mode, weeks: A.weeks, pace: A.pace, hours: A.hours, spread: A.spread, off: new Set(A.off), days: new Set(), pri: Object.assign({}, A.pri), plan: new Set(A.plan.length ? A.plan : keep),
       mock: A.mode === 'mocks' && A.end > t ? A.end : isDay(R.setup.mock) && R.setup.mock > t && !isOwn() ? R.setup.mock : GIS_MOCKS.from > t ? GIS_MOCKS.from : '' };
     W.weak = Object.fromEntries(Object.entries(A.weak).map(([id, ids]) => [id, new Set(ids)]));
     W.seen = new Set(A.plan.length || keep.length ? mine : []);
@@ -318,12 +359,12 @@
 
   // hand the answers to the Revision schedule and let it build: it re-reads its saved state, then its own form is sent
   function build() {
-    const t = today(), a = { mode: W.mode, end: endOf(), pace: W.pace, plan: SUBJ.filter((s) => W.plan.has(s.id)).map((s) => s.id), pri: W.pri };
+    const t = today(), a = { mode: W.mode, end: endOf(), pace: W.pace, hours: W.hours, spread: W.spread, off: [...W.off], plan: SUBJ.filter((s) => W.plan.has(s.id)).map((s) => s.id), pri: W.pri };
     a.weak = Object.fromEntries(a.plan.filter((id) => W.weak[id] && W.weak[id].size).map((id) => [id, [...W.weak[id]]]));
     a.unweak = Object.values(A.weak).flat().filter((id) => !(a.weak[id.split(':')[0]] || []).includes(id));   // picked last time, not this time
     const json = JSON.stringify(compose(read(RKEY), a, t, SUBJ));
     try { localStorage.setItem(RKEY, json); } catch { return null; }
-    A = cleanStart({ done: true, mode: a.mode, mine: [...W.mine], plan: a.plan, pri: a.pri, weak: a.weak, pace: a.pace, end: a.end, weeks: W.weeks }, SUBJ); saveA();
+    A = cleanStart({ done: true, mode: a.mode, mine: [...W.mine], plan: a.plan, pri: a.pri, weak: a.weak, pace: a.pace, end: a.end, weeks: W.weeks, off: a.off.filter((d) => d < a.end), hours: a.hours, spread: a.spread }, SUBJ); saveA();
     window.dispatchEvent(new StorageEvent('storage', { key: RKEY, newValue: json }));
     const f = document.getElementById('rvSetup'); if (!f) return null;
     f.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
@@ -356,10 +397,34 @@
       $('#psTitle').textContent = 'Your calendar is ready'; status('');
       $('#psResult').hidden = false;
       $('#psResult').innerHTML = `<ul class="ps-nums"><li><b>${left.length}</b><span>sessions</span></li><li><b>${days}</b><span>study days</span></li><li><b>${ids.length}</b><span>subject${ids.length === 1 ? '' : 's'}</span></li><li><b>${papers}</b><span>past papers</span></li></ul>
-        <p class="ps-first-up">First up: <b>${esc(BY[first.s].name)}</b>, ${first.d === t ? 'today' : nice(first.d, { weekday: 'long', day: 'numeric', month: 'short' })}${at ? ` at ${at}` : ''}. ${esc(label(R, first))}.</p>
+        <p class="ps-first-up">First up: <b>${esc(BY[first.s].name)}</b>, ${first.d === t ? 'today' : nice(first.d, { weekday: 'long', day: 'numeric', month: 'short' })}${at ? ` at ${at}` : ''}. ${esc(label(R, first))}.${left.length > 1 ? ` Your last session is on ${nice(left[left.length - 1].d, { weekday: 'long', day: 'numeric', month: 'long' })}.` : ''}</p>
         <div class="ps-nav"><span></span><button type="button" class="ps-btn ps-btn-big" data-ps="done">Open my planner</button></div>`;
       const b = $('[data-ps="done"]', stage); if (b) b.focus({ preventScroll: true });
     })();
+  }
+
+  /* ---------- rebuild my timetable: from today, with new answers, or a new one ---------- */
+  function rebuildBox(show) {
+    let d = $('#psRebuild');
+    if (!d) {
+      if (!show) return;
+      d = document.createElement('dialog'); d.id = 'psRebuild'; d.className = 'ps-dlg'; d.setAttribute('aria-labelledby', 'psRebuildT');
+      d.innerHTML = `<h2 id="psRebuildT">Rebuild my timetable</h2><div class="ps-dlg-opts">
+        <button type="button" data-ps="rb:today"><b>Rebuild from today</b><span>Fits every session you have not done into your free days from today. Sessions you ticked, moved or added stay.</span></button>
+        <button type="button" data-ps="rb:change"><b>Change my answers first</b><span>Go through the questions again: subjects, confidence, free days and hours. Ticked sessions stay.</span></button>
+        <button type="button" data-ps="rb:new"><b>Start a new timetable</b><span>Clears every session, ticked ones too, and starts from the first question. Your topic ratings stay.</span></button>
+      </div><button type="button" class="pl-chip" data-ps="rb:close">Cancel</button>`;
+      d.addEventListener('click', (e) => { if (e.target === d) d.close(); });   // a click outside the box
+      document.body.append(d);
+    }
+    if (!show) { if (d.open) d.close(); } else if (!d.open) d.showModal();
+  }
+  function rebuild(how) {
+    if (how === 'new' && !confirm('Clear this timetable and make a new one? Every session is removed, ticked ones too.')) return;
+    rebuildBox(false);
+    if (how === 'today') { const app = $('#rvApp'); if (app) { const b = document.createElement('button'); b.hidden = true; b.dataset.act = 'rebuild'; app.append(b); b.click(); b.remove(); } refresh(); return; }
+    if (how === 'new') patchR((o) => { o.plan = []; });
+    if (how === 'change' || how === 'new') open(false);
   }
 
   /* ---------- changes written into the Revision schedule's saved state ---------- */
@@ -421,11 +486,18 @@
     const chip = e.target.closest('[data-chip]'); if (chip) { held = held === chip.dataset.chip ? '' : chip.dataset.chip; paintTiers(chip.dataset.chip); return; }
     const tier = e.target.closest('.ps-tier'); if (tier) { if (held) moveTo(held, +tier.dataset.tier); return; }
     const wt = e.target.closest('[data-weak]'); if (wt) { const id = wt.dataset.weak, sid = id.split(':')[0], set = W.weak[sid] = W.weak[sid] || new Set(); set.has(id) ? set.delete(id) : set.add(id); wt.setAttribute('aria-pressed', set.has(id)); countHard(); return; }
-    const pace = e.target.closest('[data-pace]'); if (pace) { W.pace = pace.dataset.pace; stage.querySelectorAll('[data-pace]').forEach((b) => b.setAttribute('aria-checked', b === pace)); count4(); return; }
+    const fday = e.target.closest('[data-free]');   // from the keyboard (a tap or a drag is handled as it happens, below)
+    if (fday) { if (eat) { eat = false; return; } const k = fday.dataset.free; if (e.shiftKey && lastFree) freeRange(lastFree, k, lastOn); else { lastOn = W.off.has(k); freeRange(k, k, lastOn); } lastFree = k; return; }
+    const fwd = e.target.closest('[data-fwd]'); if (fwd) { const ds = [...W.days].filter((d) => parseDay(d).getDay() === +fwd.dataset.fwd), on = ds.some((d) => W.off.has(d)); ds.forEach((d) => { if (on) W.off.delete(d); else W.off.add(d); }); paintFree(); return; }
+    const fall = e.target.closest('[data-fall]'); if (fall) { W.off = new Set(fall.dataset.fall === '1' ? [] : W.days); paintFree(); return; }
+    const fit = e.target.closest('[data-fit]'); if (fit) { W.spread = fit.dataset.fit === '1'; stage.querySelectorAll('[data-fit]').forEach((b) => b.setAttribute('aria-checked', b === fit)); paintFree(); return; }
     const a = e.target.closest('[data-ps]'); if (!a) return;
     const act = a.dataset.ps;
     if (act === 'setup') open(!A.done && !getR().plan.length);
     else if (act === 'change') open(false);
+    else if (act === 'rebuild') rebuildBox(true);
+    else if (act.startsWith('rb:')) rebuild(act.slice(3));
+    else if (act === 'days') { open(false); if (W.plan.size && isDay(endOf()) && endOf() > today()) { step = LAST; paint(); } }   // straight to the free-days calendar
     else if (act === 'skip') close(true);
     else if (act === 'next') { if (!validStep()) return; if (step === LAST) runBuild(); else { step++; paint(); } }
     else if (act === 'back') { if (step === 2 && $('#psMock')) W.mock = $('#psMock').value; step--; paint(); }
@@ -454,6 +526,10 @@
       e.preventDefault(); const order = TIERS.map((x) => x[0]), i = order.indexOf(tierOf(chip.dataset.chip)) + (e.key === 'ArrowUp' ? -1 : 1);
       if (i >= 0 && i < order.length) moveTo(chip.dataset.chip, order[i]); return;
     }
+    const fd = e.target.closest('[data-free]');
+    if (fd && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) {   // move around the free-days calendar
+      e.preventDefault(); const to = $(`[data-free="${addDays(fd.dataset.free, { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key])}"]`, stage); if (to) to.focus(); return;
+    }
     if (e.key === 'Escape' && held) { const id = held; held = ''; paintTiers(id); return; }
     if (e.key === 'Escape' && step !== BUILD) { close(true); return; }
     if (e.key !== 'Tab') return;   // keep the keyboard inside the setup
@@ -461,6 +537,36 @@
     if (e.shiftKey && (document.activeElement === f[0] || !stage.contains(document.activeElement) || document.activeElement.tabIndex === -1)) { e.preventDefault(); f[f.length - 1].focus(); }
     else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
   });
+  // free days: a tap changes one day, a drag changes every day from where it started to where it is now.
+  // Touch: a sideways swipe drags at once (up and down still scrolls the page); a held finger can then drag any way.
+  let drag = null, lastFree = '', lastOn = true, eat = false;
+  stage.addEventListener('input', (e) => { if (e.target.id === 'psHours') { W.hours = HOURS.includes(+e.target.value) ? +e.target.value : 2; paintFree(); } });
+  stage.addEventListener('pointerdown', (e) => {
+    const b = e.target.closest && e.target.closest('[data-free]'); if (!b || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    const k = b.dataset.free; eat = true;
+    if (e.shiftKey && lastFree) { freeRange(lastFree, k, lastOn); lastFree = k; return; }
+    drag = { a: k, cur: k, on: W.off.has(k), base: new Set(W.off), id: e.pointerId, touch: e.pointerType === 'touch', x: e.clientX, y: e.clientY, held: false, did: false, timer: 0 };
+    if (!drag.touch) { freeRange(k, k, drag.on, drag.base); return; }
+    drag.timer = setTimeout(() => { if (!drag) return; drag.held = true; const g = $('#psFree'); if (g) g.classList.add('is-held'); freeRange(drag.a, drag.cur, drag.on, drag.base); }, 260);
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = Math.abs(e.clientX - drag.x), dy = Math.abs(e.clientY - drag.y);
+    if (drag.touch && !drag.held) { if (dx + dy > 8) clearTimeout(drag.timer); if (!drag.did && dx <= dy) return; }
+    const el = document.elementFromPoint(e.clientX, e.clientY), b = el && el.closest && el.closest('[data-free]');
+    if (!b || b.dataset.free === drag.cur) return;
+    drag.cur = b.dataset.free; drag.did = true; freeRange(drag.a, drag.cur, drag.on, drag.base);
+  });
+  function dragEnd(e, cancelled) {
+    if (!cancelled) setTimeout(() => { eat = false; }, 350);   // the click that follows a tap is not counted twice
+    if (!drag || e.pointerId !== drag.id) return;
+    clearTimeout(drag.timer); const g = $('#psFree'); if (g) g.classList.remove('is-held');
+    if (cancelled) { W.off = drag.base; eat = false; paintFree(); }   // the page scrolled instead
+    else { if (drag.touch && !drag.did && !drag.held) freeRange(drag.a, drag.a, drag.on, drag.base); lastFree = drag.cur; lastOn = drag.on; }
+    drag = null;
+  }
+  stage.addEventListener('pointerup', (e) => dragEnd(e, false));
+  stage.addEventListener('pointercancel', (e) => dragEnd(e, true));
   // dragging a subject into a tier
   let dragging = '';
   stage.addEventListener('dragstart', (e) => { const c = e.target.closest && e.target.closest('[data-chip]'); if (!c) return; dragging = c.dataset.chip; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', dragging); c.classList.add('is-drag'); });
@@ -475,7 +581,7 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden) later(); });
 
   /* ---------- start ---------- */
-  window.FreshStart = { open: () => open(false), rate };
+  window.FreshStart = { open: () => open(false), rate, tick: (id) => { tickSession(id, true); refresh(); } };
   // someone who already made a schedule in the Revision schedule tab is set up
   if (!A.done && getR().plan.length) { A.done = true; A.mine = Object.keys(getR().subs).filter((id) => BY[id]); A.plan = A.mine.slice(); saveA(); }
   refresh();

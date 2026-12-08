@@ -44,7 +44,7 @@
 
   /* ---------- state ---------- */
   const SKIP = 4;   // topic states: 0 not started, 1 stuck, 2 nearly, 3 got it, 4 not in my mocks
-  const fresh = () => ({ v: 2, setup: { from: today(), mock: MOCKS, len: 45, brk: 10, order: 'syllabus', per: 2, days: [180, 90, 90, 90, 90, 90, 180], tWd: '16:30', tWe: '10:00', busy: [], subs: {} },
+  const fresh = () => ({ v: 2, setup: { from: today(), mock: MOCKS, len: 45, brk: 10, order: 'syllabus', per: 2, days: [180, 90, 90, 90, 90, 90, 180], tWd: '16:30', tWe: '10:00', busy: [], off: [], pack: false, subs: {} },
     topics: {}, custom: {}, plan: [], goals: [], view: 'setup' });
   function clean(o) {
     const out = fresh(); if (!o || typeof o !== 'object') return out;
@@ -56,6 +56,8 @@
     else if (s.wd !== undefined || s.we !== undefined) { S.days = [0, 1, 2, 3, 4, 5, 6].map((i) => (i === 0 || i === 6 ? +s.we : +s.wd) || 0).map((m) => MINS.includes(m) ? m : 90); if (/^[0-6]$/.test(String(s.off))) S.days[+s.off] = 0; }   // the first version
     if (isTime(s.tWd)) S.tWd = s.tWd; if (isTime(s.tWe)) S.tWe = s.tWe;
     if (Array.isArray(s.busy)) S.busy = s.busy.filter((b) => b && isDay(b.from) && isDay(b.to) && b.to >= b.from).slice(0, 40).map((b) => ({ id: String(b.id || uid()), from: b.from, to: b.to, min: MINS.includes(+b.min) ? +b.min : 0, why: typeof b.why === 'string' ? b.why.slice(0, 60) : '' }));
+    // days the student took off on the free-days calendar (planner-start.js), and packed in instead of spread out
+    if (Array.isArray(s.off)) S.off = [...new Set(s.off.filter(isDay))].sort().slice(0, 400); S.pack = !!s.pack;
     for (const [k, v] of Object.entries(s.subs || {})) {
       if (!BY[k] || k === 'other') continue; const x = typeof v === 'object' && v ? v : { pri: v };
       S.subs[k] = { pri: [1, 2, 3].includes(+x.pri) ? +x.pri : 2, exam: isDay(x.exam) ? x.exam : '', papers: Array.isArray(x.papers) ? x.papers.map(Number).filter((i) => i >= 0 && i < BY[k].papers.length) : BY[k].papers.map((_, i) => i) };
@@ -85,6 +87,7 @@
 
   /* ---------- how much time a day has ---------- */
   function minutesOn(d, st = R.setup) {
+    if (st.off && st.off.includes(d)) return 0;   // not a free day
     const b = st.busy.find((x) => d >= x.from && d <= x.to); if (b) return b.min;
     return st.days[parseDay(d).getDay()] || 0;
   }
@@ -147,8 +150,8 @@
       q.items = items.concat(q.review); q.total = q.items.length; q.used = 0; q.seen = 0;
     });
     const used = Math.min(T, Q.reduce((a, q) => a + q.total, 0));
-    // spread over the whole period, then hand each slot to the subject furthest behind its own pace
-    const pick = []; for (let i = 0; i < used; i++) pick.push(slots[Math.floor(i * T / Math.max(1, used))]);
+    // spread over the whole period (or packed into the first days), then hand each slot to the subject furthest behind its own pace
+    const pick = []; for (let i = 0; i < used; i++) pick.push(slots[st.pack ? i : Math.floor(i * T / Math.max(1, used))]);
     const plan = []; let dc = {}, day = '', prev = '';
     pick.forEach((d) => {
       if (d !== day) { dc = {}; day = d; prev = ''; }
@@ -189,12 +192,13 @@
   }
   function sessionHtml(x, opts = {}) {
     const s = BY[x.s], t = today(), late = !x.done && x.d < t, at = (opts.times || timesOf(x.d))[x.id];
+    const go = window.FreshGo ? window.FreshGo.html(x) : '';   // links to the topic's notes and questions (planner-go.js)
     return `<li class="rv-s${x.done ? ' is-done' : ''}${late ? ' is-late' : ''}" style="--hue:${s.hue}">
       <label class="rv-tick"><input type="checkbox" data-sdone="${x.id}"${x.done ? ' checked' : ''}><span class="visually-hidden">Done: ${esc(label(x))}</span></label>
       <div class="rv-s-main"><span class="rv-s-sub">${at != null ? `<time>${clock(at)}</time> · ` : ''}${esc(s.name)}${late ? ' · missed' : ''}${x.pin && x.k !== 'own' ? ' · moved' : ''}</span><b>${esc(label(x))}</b>
         ${opts.full && hint(x) ? `<small>${esc(hint(x))}</small>` : ''}
         ${x.done && (x.k === 'topic' || x.k === 'more') ? `<span class="rv-rate" role="group" aria-label="How did it go?">${[[3, 'Got it'], [2, 'Nearly'], [1, 'Still stuck']].map(([v, l]) => `<button type="button" class="rv-r${v}${x.r === v ? ' is-on' : ''}" data-rate="${x.id}|${v}" aria-pressed="${x.r === v}">${l}</button>`).join('')}</span>` : ''}
-        <span class="rv-links">${x.s !== 'other' ? `<a href="${esc(s.url)}">Revise on Fresh</a>` : ''}${pastPapers(s) && (x.k === 'paper' || opts.full) ? `<a href="${pastPapers(s)}" target="_blank" rel="noopener">Past papers</a>` : ''}</span>
+        ${go}<span class="rv-links">${!go && x.s !== 'other' ? `<a href="${esc(s.url)}">Revise on Fresh</a>` : ''}${pastPapers(s) && (x.k === 'paper' || opts.full) ? `<a href="${pastPapers(s)}" target="_blank" rel="noopener">Past papers</a>` : ''}</span>
       </div>
       <details class="rv-edit"><summary aria-label="Change this session">⋯</summary><div class="rv-edit-box">
         <label>Move to<input type="date" data-move="${x.id}" value="${x.d}" min="${t}"></label>
@@ -224,6 +228,7 @@
           <label>Each session lasts<select name="len">${[30, 45, 60].map((m) => `<option value="${m}"${m === st.len ? ' selected' : ''}>${m} minutes</option>`).join('')}</select></label>
           <label>Break between sessions<select name="brk">${[0, 5, 10, 15].map((m) => `<option value="${m}"${m === st.brk ? ' selected' : ''}>${m ? m + ' minutes' : 'No break'}</option>`).join('')}</select></label>
           <label>Topic order<select name="order"><option value="syllabus"${st.order === 'syllabus' ? ' selected' : ''}>Syllabus order</option><option value="weak"${st.order === 'weak' ? ' selected' : ''}>Weakest topics first</option></select></label>
+          <label>Fit the sessions in<select name="pack"><option value="0"${st.pack ? '' : ' selected'}>Spread out over all my days</option><option value="1"${st.pack ? ' selected' : ''}>Packed into the first days</option></select></label>
           <label>Most sessions of one subject a day<select name="per">${[1, 2, 3].map((n) => `<option value="${n}"${n === st.per ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
         </div></section>
       <section class="pl-card"><h2>2 · Your week</h2><p class="pl-note rv-tip">How long can you study each day? Pick a ready-made week or set each day yourself.</p>
@@ -233,7 +238,8 @@
       <section class="pl-card"><h2>3 · Busy days and holidays</h2><p class="pl-note rv-tip">Add days with no study (a trip, Christmas) or a different amount of time (more in the holidays). They override your week.</p>
         <ul class="rv-busy">${st.busy.map((b) => `<li><b>${b.why ? esc(b.why) : 'Busy'}</b><span>${nice(b.from)}${b.to !== b.from ? ' to ' + nice(b.to) : ''} · ${b.min ? fmtMin(b.min) + ' a day' : 'no study'}</span><button type="button" class="pl-x" data-delbusy="${b.id}" aria-label="Remove ${esc(b.why || 'busy days')}">×</button></li>`).join('') || '<li class="pl-empty">None yet.</li>'}</ul>
         <div class="rv-busy-add"><label>From<input type="date" id="rvBFrom" min="${t}"></label><label>To<input type="date" id="rvBTo" min="${t}"></label><label>Study time<select id="rvBMin">${minOpts(0)}</select></label><label>What<input id="rvBWhy" maxlength="60" placeholder="e.g. Family trip"></label><button type="button" class="pl-btn pl-btn-2" data-act="addbusy">Add</button></div>
-        <span class="rv-quick"><button type="button" class="pl-chip" data-hol="xmas">Christmas Day off</button><button type="button" class="pl-chip" data-hol="ny">New Year’s Day off</button></span></section>
+        <span class="rv-quick"><button type="button" class="pl-chip" data-hol="xmas">Christmas Day off</button><button type="button" class="pl-chip" data-hol="ny">New Year’s Day off</button></span>
+        <p class="pl-note rv-tip rv-off">${(() => { const n = st.off.filter((d) => d >= t).length; return n ? `<b>${n} day${n === 1 ? '' : 's'}</b> marked as not free on your calendar.` : 'Away for a few days? Mark them on a calendar.'; })()} <button type="button" class="pl-chip" data-ps="days">Choose my free days</button></p></section>
       <section class="pl-card"><h2>4 · Your subjects</h2><p class="pl-note rv-tip">Tick each subject you sit. Set how much work it needs, its mock date if you know it (so it finishes in time) and the papers you sit.</p>
         <ul class="rv-subs">${SUBJ.map((s) => { const v = on[s.id]; return `<li class="rv-sub${v ? ' is-on' : ''}" style="--hue:${s.hue}">
           <label class="rv-sub-name"><input type="checkbox" name="sub" value="${s.id}"${v ? ' checked' : ''}><span><b>${esc(s.name)}</b><small>${s.code} · ${s.topics.length} topics</small></span></label>
@@ -260,7 +266,7 @@
   function readSetup(f) {
     const fd = new FormData(f), subs = {};
     fd.getAll('sub').forEach((k) => { if (BY[k]) subs[k] = { pri: +fd.get('pri-' + k) || 2, exam: fd.get('exam-' + k) || '', papers: fd.getAll('pp-' + k).map(Number) }; });
-    return { ...R.setup, busy: R.setup.busy.slice(), from: fd.get('from') || today(), mock: fd.get('mock') || MOCKS, len: +fd.get('len') || 45, brk: +fd.get('brk') || 0, order: fd.get('order') || 'syllabus', per: +fd.get('per') || 2,
+    return { ...R.setup, busy: R.setup.busy.slice(), off: (R.setup.off || []).slice(), pack: fd.get('pack') === '1', from: fd.get('from') || today(), mock: fd.get('mock') || MOCKS, len: +fd.get('len') || 45, brk: +fd.get('brk') || 0, order: fd.get('order') || 'syllabus', per: +fd.get('per') || 2,
       days: [0, 1, 2, 3, 4, 5, 6].map((i) => +fd.get('day' + i) || 0), tWd: isTime(fd.get('tWd')) ? fd.get('tWd') : '16:30', tWe: isTime(fd.get('tWe')) ? fd.get('tWe') : '10:00', subs };
   }
   function countSetup() {

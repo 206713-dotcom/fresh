@@ -428,3 +428,262 @@ html.dark:root body .fcx-tile.is-flip { background: var(--card); }
 /* ---------- inputs / placeholders / caret ---------- */
 html.dark:root body input::placeholder, html.dark:root body textarea::placeholder { color: var(--muted); }
 html.dark:root body input, html.dark:root body textarea, html.dark:root body select { caret-color: var(--ink); }
+
+/* ============ Midnight (html.dark) overrides — part 3 ============
+   Remaining light-on-light surfaces from biz.css, practice.css, tools.css,
+   app.css and tour.css. The home hero and the Fresh subject strip live in
+   biz.css part 3 instead, because 404.html does not load this file.
+
+   Every rule is html.dark:root body <same class chain as the light rule>
+   (0,3,2 or deeper), so it beats the light rule loaded earlier and the
+   runtime <style id="biz-theme-live-style"> from theme-shop.js (0,3,1).
+   Daylight is untouched: only html.dark rules are appended, nothing edited.
+
+   Vars: --paper page bg, --card surface, --ink text, --ink-2 body text,
+   --muted muted text, --line / --line-2 borders, --green active state.
+   In Midnight --lime === --green, so no text ever uses var(--lime). */
+
+/* ---------- B2: one fix for every active chip / segment ----------
+   theme-shop.js sets color:var(--tint) (=#152a22) on .chip.is-on,
+   .seg button.is-on and .orb-chips button.is-on: 2.4:1 on --green. */
+html.dark:root body .seg button.is-on, html.dark:root body .orb-chips button.is-on { background: var(--green); border-color: var(--green); color: #fff; }
+html.dark:root body .bt-room .seg button.is-on { background: var(--a2); border-color: var(--a2); color: #120f2a; }
+
+/* ---------- A2 / A3 / B6: practice + past papers + terms notes ----------
+   .wr-sec (mark scheme, command-word coach, "Word tier", AO helper) and
+   .wq-scheme are white/cream surfaces with pale text: 1.7:1. */
+html.dark:root body .wq textarea { background: var(--card); border-color: var(--line); color: var(--ink); caret-color: var(--ink); }
+html.dark:root body .wr-sec { background: var(--card); border-color: var(--line); color: var(--ink-2); }
+html.dark:root body .wr-sec q { color: var(--muted); }
+html.dark:root body .wq-scheme { background: var(--card); border-color: var(--line); }
+html.dark:root body .bm-live-body { color: var(--ink-2); }
+html.dark:root body .wr { background: var(--card); border-color: var(--line); }
+html.dark:root body .ring { background: radial-gradient(closest-side, var(--card) 78%, transparent 79%), conic-gradient(var(--hue) calc(var(--p) * 1%), var(--line) 0); }
+
+/* ---------- A4: lesson rail, key-term flip card, word drop ---------- */
+html.dark:root body .rail a.is-on { background: var(--green); color: #fff; box-shadow: inset 3px 0 0 var(--green); }
+html.dark:root body .rail a.is-on b { color: #fff; }
+html.dark:root body .fc-front b { color: #fff; }
+html.dark:root body .fc-back { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .fc-back .fc-meta { color: var(--muted); }
+html.dark:root body .ble-worddrop .hm-note { color: #132c27; }
+
+/* ---------- A5: boss picker (styles are injected by views/boss.js) ---------- */
+html.dark:root body .bb-picker button:not([aria-pressed="true"]) { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .bb-picker button:not([aria-pressed="true"]):hover { border-color: var(--green); }
+html.dark:root body .bb-picker small { color: var(--muted); }
+html.dark:root body .bb-diff button:not([aria-pressed="true"]) { background: var(--card); border-color: var(--line); }
+html.dark:root body .bb-diff button small { color: var(--muted); }
+html.dark:root body .bb-diff button span { color: var(--ink-2); }
+html.dark:root body .bb-btn { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .bb-btn:hover { border-color: var(--green); color: var(--ink); }
+html.dark:root body .bb-overlay .bb-btn { background: #292929; border-color: #525252; color: #f5f5f5; }
+html.dark:root body .bb-overlay .bb-btn.main { background: #e4eeb2; border-color: #e4eeb2; color: #132c27; }
+html.dark:root body .bb-filter-chip { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .bb-filter-chip.is-on { background: var(--green); border-color: var(--green); color: #fff; }
+html.dark:root body .bb-coins { color: var(--gold); }
+html.dark:root body .bb-cta { background: var(--green); color: #fff; }
+html.dark:root body .bb-cta:hover { background: color-mix(in srgb, var(--green) 82%, #000); color: #fff; }
+
+/* ---------- A6: drill unit pills + "Wrong Only" card ---------- */
+html.dark:root body .bt-dr-secs button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+html.dark:root body .bt-dr-secs button[aria-pressed="true"] b { color: #fff; }
+html.dark:root body .bt-dr-wrong { background: var(--card); border-color: color-mix(in srgb, #c05d6f 55%, transparent); }
+html.dark:root body .bt-dr-wrong small { color: var(--muted); }
+html.dark:root body .bt-dr-wrong[aria-pressed="true"] { background: color-mix(in srgb, #c05d6f 22%, var(--card)); border-color: #c05d6f; color: var(--ink); }
+html.dark:root body .bt-dr-wrong[aria-pressed="true"] small { color: var(--muted); }
+
+/* ---------- A7: compare cards ---------- */
+html.dark:root body .bt-cmp-b { background: var(--card); border-color: color-mix(in srgb, var(--c) 45%, transparent); }
+html.dark:root body .bt-cmp-b h4 { color: color-mix(in srgb, var(--c) 35%, #fff); }
+html.dark:root body .bt-cmp-b ul { color: var(--ink); }
+
+/* ---------- A8: sheets stat tiles + lessons-index progress bubbles ---------- */
+html.dark:root body .bt-sheet-head dl div { background: var(--card); border: 1px solid var(--line); }
+html.dark:root body .bt-sheet-head dt { color: var(--muted); }
+html.dark:root body .bt-sheet-head dd { color: var(--ink); }
+html.dark:root body .sec-ring { background: radial-gradient(closest-side, var(--card) 76%, transparent 77%), conic-gradient(var(--hue) calc(var(--p) * 1%), var(--line) 0); }
+html.dark:root body .sec-ring i { color: var(--ink); }
+html.dark:root body .sec-tile b { color: color-mix(in srgb, var(--hue) 45%, #fff); }
+html.dark:root body .sh-card em { color: color-mix(in srgb, var(--tone) 45%, #fff); }
+html.dark:root body .sh-formula .tok.result small { color: #dcebe2; }
+html.dark:root body .sh-take span { color: #ffe9a8; }
+
+/* ---------- B3: flashcards ---------- */
+html.dark:root body .fcx-how li { background: var(--card); border-color: var(--line); color: var(--ink-2); }
+html.dark:root body .fcx-how li::before { background: var(--green); color: #fff; }
+html.dark:root body .fcx-deck:hover, html.dark:root body .fcx-deck.is-on { background: var(--card); border-color: var(--green); }
+html.dark:root body .fcx-dn b { color: color-mix(in srgb, var(--hue) 45%, #fff); }
+
+/* ---------- B4: models ----------
+   The chart itself is painted by models.js, which now picks a light ink palette
+   in Midnight (see C_NIGHT there), so the canvas stays on --card and the labels
+   read at ~7:1. Only the DOM text around it needs CSS. */
+html.dark:root body .dg-used { color: var(--ink-2); }
+html.dark:root body .dg-used a { color: color-mix(in srgb, var(--green) 55%, #fff); }
+
+/* ---------- tour card ---------- */
+html.dark:root body .biz-tour-card { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .biz-tour-title { color: var(--ink); }
+html.dark:root body .biz-tour-body { color: var(--ink-2); }
+html.dark:root body .biz-tour-kicker { color: color-mix(in srgb, var(--green) 55%, #fff); }
+html.dark:root body .biz-tour-btn { background: var(--card); border-color: var(--line); color: var(--ink); }
+html.dark:root body .biz-tour-next { background: var(--green); border-color: var(--green); color: #fff; }
+html.dark:root body .biz-tour-next:hover { background: color-mix(in srgb, var(--green) 82%, #000); border-color: color-mix(in srgb, var(--green) 82%, #000); color: #fff; }
+html.dark:root body .biz-tour-skip { background: transparent; border-color: transparent; color: var(--muted); }
+html.dark:root body .biz-tour-skip:hover { background: transparent; color: var(--ink); }
+
+/* ---------- straggler surfaces found on the routes above ---------- */
+html.dark:root body .bhb-points { background: var(--card); border-color: var(--line); }
+html.dark:root body .bhb-field select { background: var(--card); border-color: var(--line); color: var(--ink); }
+
+/* ============ Midnight (html.dark) overrides — part 4: residual contrast ============
+   From the computed-style audit of all 21 routes. Five root causes; each rule
+   only touches text (or one bubble fill), so the same tokens keep working as
+   fills, borders and accent bars. Daylight untouched. */
+
+/* R1. --hue / --ch0..5 used as TEXT on --card is 3.4–4.4:1 (400+ items:
+   kickers, tags, eyebrows, term-row unit codes, section smalls). Lighten the
+   text to the same 55% mix already used on .dg-used a: 8.0–8.5:1. */
+html.dark:root body .kicker,
+html.dark:root body .tag,
+html.dark:root body .sh-eyebrow,
+html.dark:root body .def-item i,
+html.dark:root body .sec-row-head small,
+html.dark:root body .lesson-steps a b,
+html.dark:root body .syl-group h5,
+html.dark:root body .sh-metric code,
+html.dark:root body .bt-q-meta,
+html.dark:root body .wq-case h6,
+html.dark:root body .sub-codes,
+html.dark:root body .bt-cl-sub h4 > span,
+html.dark:root body .bt-ao-card > div > span,
+html.dark:root body .bt-vid,
+html.dark:root body .bt-sheet-foot a,
+html.dark:root body .pr-cmd .tag { color: color-mix(in srgb, var(--hue, var(--green)) 55%, #fff); }
+
+/* R2. The chrome footer links are injected by chrome.js at (0,1,1) and land
+   last, so the selector has to carry html.dark:root body to win. 4.31 → 8.5. */
+html.dark:root body .biz-chrome-footer a { color: color-mix(in srgb, var(--accent) 55%, #fff); }
+
+/* R3. --accent links sitting on a card (4.22): progress tiles, home counters,
+   the sheets footer link. */
+html.dark:root body .bt-stat.panel > a,
+html.dark:root body .chip > b,
+html.dark:root body .bt-sheet-foot a { color: color-mix(in srgb, var(--accent) 55%, #fff); }
+
+/* R4. The word-drop block deliberately keeps its light paper surface in
+   Midnight (see biz.css), so its cream head needs dark ink, not R1's light
+   mix — this rule is more specific, so it wins for those two elements. */
+html.dark:root body .ble-head p.kicker,
+html.dark:root body .ble-bank .ble-head p.kicker { color: #132c27; }
+
+/* R5. Numbered flag bubble: white on the raw unit tone was 3.23 (gold) and
+   4.18 (teal). Darken the fill, keep the white numeral: 8.2 / 9.8. */
+html.dark:root body .bf-n { background: color-mix(in srgb, var(--bf-a, var(--accent)) 55%, #000); color: #fff; }
+
+/* .tag is a tinted pill (app.css: color-mix(var(--hue) 10%, #fff)), not plain
+   card, so R1's light text needs the tint flipped to the dark side too:
+   light hue text on color-mix(hue 18%, --card) = 5.9–6.6:1. */
+html.dark:root body .tag,
+html.dark:root body .bt-vid { background: color-mix(in srgb, var(--hue, var(--green)) 18%, var(--card)); }
+
+/* ============ Daylight repair — part 5: the Study space room (#tool/focus) ============
+   Daylight only, and only inside .bt-room. Two measured faults on that room:
+
+   1. The chips. tools.css paints .bt-chip-dark as a see-through white tint with
+      cream text, but the .chip rule at line 131 above repaints every chip with
+      --lx-card (#fbfdf9, as theme.css:7 redefines it) at (0,3,2) and outranks it, so the pill went near-white
+      under cream text: 1.12:1 on all 14 unselected chips.
+   2. The room-card status line ("In use", "Unlock · N GIS Points") uses --a as
+      text on the card tint: 3.54:1 (purple) and 4.07:1 (pink).
+
+   Every rule below carries html.lx-on:root body, so Midnight (html.dark, where
+   luxe.js removes lx-on) is untouched. .bt-room exists only on this room, so the
+   boss arena's .bt-chip-dark buttons are outside this block entirely — part 6,
+   appended at the end of this file, is what repairs those. Nothing else changes:
+   the kickers, timer, badges, .seg, .btn, .bt-input, the note and the four link
+   chips below the room already pass and are left alone.
+
+   Now FIXED, but not here: the boss arena (.bt-arena, "Leave" /
+   "Back to the lobby" in tools.js) had the same 1.12:1 chip fault for the same
+   reason, outside .bt-room. Part 6, appended at the end of this file, repairs
+   it; this block stays .bt-room-scoped and never touches the arena. */
+
+/* ---------- P5.1: chips — the see-through white tint tools.css intends ----------
+   html.lx-on:root body .bt-room .chip is (0,4,2) and beats the (0,3,2) .chip
+   rule above plus app.css .chip (0,1,0) and .bt-chip-dark (0,1,0). */
+html.lx-on:root body .bt-room .chip { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .28); color: #f6efd8; }
+html.lx-on:root body .bt-room .chip:hover { background: rgba(255, 255, 255, .22); border-color: rgba(255, 255, 255, .5); color: #fff; }
+
+/* selected: the focus presets use .is-on; Ghost mode and the ambient sounds use
+   aria-pressed. (0,5,2) clears html.lx-on:root body .chip.is-on (0,4,2), the
+   color:#fff from theme.css:79 (0,4,2) and theme-shop's injected
+   html[data-theme] .chip.is-on (0,3,1). Same lime tools.css already intends. */
+html.lx-on:root body .bt-room .chip.is-on,
+html.lx-on:root body .bt-room .chip[aria-pressed="true"] { background: #e4eeb2; border-color: #e4eeb2; color: #132c27; }
+
+/* keep the brass keyboard ring: the global :focus-visible (app.css:25) is
+   repainted by theme.css to --lx-brass-lite, i.e. rgb(217,191,122) — stated
+   literally so a chip's own background can never swallow it. */
+html.lx-on:root body .bt-room .chip:focus-visible { outline: 3px solid #d9bf7a; outline-offset: 2px; }
+
+/* ---------- P5.2: room cards — the status line under each room ----------
+   Each .bt-rooms button sets its own --a, so one rule covers all three rooms.
+   Lightening --a 45% towards white keeps the room's hue and clears 4.5:1 with
+   margin on every card: purple 3.54 → ~8.0, pink 4.07 → ~8.2, green 5.97 → ~10.
+   Beats tools.css .bt-rooms span (0,1,1). */
+html.lx-on:root body .bt-room .bt-rooms button > span { color: color-mix(in srgb, var(--a) 45%, #fff); }
+
+/* ============ Daylight repair — part 6: the boss arena (.bt-arena) ============
+   Daylight only, and only inside .bt-arena — the sibling of part 5, with the
+   same single fault:
+
+   The chips. tools.css paints .bt-chip-dark as a see-through white tint with
+   cream text, but the .chip rule at line 131 above repaints every chip with
+   --lx-card (#fbfdf9) at (0,3,2) and outranks .bt-chip-dark (0,1,0) on
+   background only, so the pill went near-white under cream text: 1.12:1 on
+   both arena chips — "Leave" in .bt-battle > .bt-b-top and "Back to the lobby"
+   in .bt-end > .hm-row.
+
+   Every rule below carries html.lx-on:root body, and luxe.js removes lx-on
+   whenever html.dark is set, so Midnight is untouched. .bt-arena exists only on
+   the boss arena, so no other page or room is affected. The arena background
+   (tools.css:287) is a dark gradient, but not a uniform one: the "Leave" chip
+   sits at the top-right, inside the --boss radial wash at 85% 10%, so a
+   translucent white tint lightens the very backdrop the cream text sits on —
+   measured 3.65:1 on the gold boss and 4.23:1 on the green one. A dark scrim
+   keeps the pill dark whatever --boss is, which is what holds ~10:1 across all
+   six boss colours.
+
+   Why this wins: the selector html.lx-on:root body .bt-arena .chip.bt-chip-dark
+   is (0,5,2) and beats the (0,3,2) .chip rule above, app.css .chip (0,1,0) and
+   tools.css .bt-chip-dark (0,1,0), so nothing needs escalating.
+
+   The arena chips have no pressed state today; the [aria-pressed="true"] half
+   is defensive only, so a future pressed chip cannot fall back to the broken
+   look. */
+
+/* ---------- P6.1: chips — a dark scrim, because the boss wash is bright ----------
+   Part 5's border, cream text and brass ring are kept, but the fill is a dark
+   scrim instead of part 5's white tint: the arena's boss-coloured wash makes a
+   white tint unreadable. */
+html.lx-on:root body .bt-arena .chip.bt-chip-dark { background: rgba(10, 26, 22, .58); border-color: rgba(255, 255, 255, .28); color: #f6efd8; }
+
+/* hover: the same scrim, lighter, with white ink — hover still brightens. */
+html.lx-on:root body .bt-arena .chip.bt-chip-dark:hover { background: rgba(10, 26, 22, .42); border-color: rgba(255, 255, 255, .5); color: #fff; }
+
+/* selected: neither arena chip sets .is-on or aria-pressed today, so this is
+   the defensive half. Without it a pressed arena chip would fall to
+   html.lx-on:root body .chip.is-on (line 132), i.e. the Daylight ledger green;
+   with it the chip is lime, which is what tools.css .bt-chip-dark.is-on asks
+   for and what the Study space already does. */
+html.lx-on:root body .bt-arena .chip.bt-chip-dark.is-on,
+html.lx-on:root body .bt-arena .chip.bt-chip-dark[aria-pressed="true"] { background: #e4eeb2; border-color: #e4eeb2; color: #132c27; }
+
+/* keep the brass keyboard ring: theme.css:29 already sets it on
+   html.lx-on:root body :focus-visible as var(--lx-brass-lite) = rgb(217,191,122),
+   so this is a no-op today. It is stated literally as #d9bf7a so the arena chip
+   keeps the ring even if that variable is retuned or the theme's blanket rule
+   is narrowed. */
+html.lx-on:root body .bt-arena .chip.bt-chip-dark:focus-visible { outline: 3px solid #d9bf7a; outline-offset: 2px; }

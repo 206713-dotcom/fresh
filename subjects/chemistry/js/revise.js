@@ -194,6 +194,7 @@
   async function welcome() {
     if (tried || M || !GC.IDX) return; const loading = document.getElementById('science-loading'), h = location.hash.slice(1);
     if (html.classList.contains('intro') || (window.GCIntro && window.GCIntro.playing) || (loading && !loading.hidden) || $('.lt-pop') || h === 'level-test' || h === 'record' || h === 'mistakes' || h.startsWith('hw=') || h.startsWith('teach')) return;
+    if (/[?&]from=planner\b/.test(location.search)) { tried = true; return; }   // a topic link from the Fresh Planner opens the topic itself
     tried = true; let seen = false; try { seen = sessionStorage.getItem('gc.rv') === '1'; sessionStorage.setItem('gc.rv', '1'); } catch (e) { }
     const ids = recent([...BEFORE], 3); if (seen || !ids.length) return;
     html.classList.add('rv-pending');

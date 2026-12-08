@@ -163,6 +163,11 @@ export function renderMockExams(exams, state, { element, action, link, reveal, s
           const task = makeHistoryTask(exam.paper, part, { background: group.background, sources });
           const assessment = markingPanel(answer, task);
           item.append(element('p', prompt + ' [' + marks + ']'), answer, assessment.panel, scheme);
+          if (run.finished && group.topic) {
+            scheme.append(link('Review with the source annotation desk',
+              '../study-workspaces/?subject=history&pack=' + encodeURIComponent(group.topic) +
+              '&part=' + 'abcde'.indexOf(letter) + '#paper2'));
+          }
           parts.append(item);
           answers.push(answer);
           schemes.push(scheme);
