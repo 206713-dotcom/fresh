@@ -10,20 +10,17 @@
 <title>The Gallery · IGCSE History 0470 | Fresh</title>
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="history.css?v=field-contrast">
-<script type="module" src="history.js?v=gallery-unified-source-desk"></script>
+<script type="module" src="history.js?v=chemistry-layout"></script>
 <link rel="icon" href="../fresh.svg" type="image/svg+xml">
 
 <link rel="stylesheet" href="../fresh-subject-header.css?v=2">
 <link rel="stylesheet" href="history-devices.css?v=devices2">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&display=swap">
-<link rel="stylesheet" href="history-theme.css?v=gallery-unified">
+<link rel="stylesheet" href="history-theme.css?v=chemistry-layout">
 <link rel="stylesheet" href="../photo-ocr/photo-ocr.css">
 <link rel="stylesheet" href="economics/site/photo-answer.css?v=photo-review">
 <link rel="stylesheet" href="history-workspace.css?v=gallery-unified">
 <link rel="stylesheet" href="chemistry/fonts.css?v=quilio-2711">
-<link rel="stylesheet" href="history-landing.css?v=gallery-unified">
+<link rel="stylesheet" href="history-landing.css?v=chemistry-layout">
 </head>
 <body class="history-gallery">
 
@@ -47,9 +44,9 @@
   <symbol id="gallery-icon-settings" viewBox="0 0 24 24"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"></path><circle cx="13" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle></symbol>
 </svg>
 <a class="skip" href="#main">Skip to content</a>
-<header class="gallery-nav">
+<header class="gallery-nav" id="history-study-bar" hidden>
   <div class="gallery-nav-inner">
-    <a class="gallery-brand" href="#history-home" aria-label="The Gallery, History home">The Gallery</a>
+    <a class="gallery-brand" href="#history-home" aria-label="The Gallery, History home">IGCSE History</a>
     <details id="history-menu" class="history-mobile-menu"><summary>Menu</summary><nav aria-label="History shortcuts"></nav></details>
     <nav class="gallery-links history-nav" aria-label="History">
       <a href="#history-home"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-exhibitions"></use></svg><span>Home</span></a>
@@ -66,27 +63,60 @@
   </div>
 </header>
 <main id="main" tabindex="-1">
-<section id="history-home" class="history-view" aria-labelledby="history-title">
-  <div class="history-hero">
-    <div class="history-hero-copy">
-      <p class="gallery-eyebrow">Cambridge IGCSE History 0470 · 2027</p>
-      <h1 id="history-title">Objects of<br> the past.</h1>
-      <p class="history-hero-intro">Explore the documents, institutions and decisions behind Cambridge IGCSE History.</p>
-      <div class="gallery-hero-actions">
-        <a class="history-action" data-exhibit href="#history-topic-versailles"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-exhibitions"></use></svg><span>Enter exhibition</span></a>
-        <a class="gallery-button" href="#history-topics"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-topics"></use></svg><span>Browse all topics</span></a>
+<section id="history-home" class="history-view start" aria-labelledby="history-title">
+  <div class="history-course-hero">
+    <canvas id="orb" aria-hidden="true"></canvas>
+    <div class="start-top">
+      <a class="dev-btn" href="#history-settings">Course settings</a>
+      <div class="xp">
+        <button type="button" class="xp-btn" aria-expanded="false" aria-controls="history-explore"><span class="xp-orb" aria-hidden="true"><i></i><i></i><i></i><b></b></span><span class="xp-lbl">Explore</span><svg class="xp-car" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <nav class="xp-panel" id="history-explore" aria-label="Explore History" inert>
+          <button type="button" class="xp-x" aria-label="Close Explore">×</button>
+          <div class="xp-head"><div><span class="xp-k">The Gallery</span><h3>Where do you want to go?</h3></div>
+            <div class="xp-stages"><a href="#history-topics" style="--c:#1673dc;--i:0">IGCSE</a></div>
+          </div>
+          <div class="xp-grid" id="history-explore-links"></div>
+        </nav>
+        <div class="xp-dim" aria-hidden="true"></div>
       </div>
-      <a class="history-hero-source" href="../study-workspaces/?subject=history#paper2">Paper 2 source practice <span aria-hidden="true">→</span></a>
+      <span class="history-home-spacer"></span>
+      <a class="tool on-sky" href="#history-skills">Skills</a>
+      <a class="tool on-sky" href="#history-review">Tracker</a>
+      <a class="tool on-sky" href="#history-mocks">Mock exams</a>
+      <a class="lab-card" href="../study-workspaces/?subject=history#paper2">
+        <span class="lab-art" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none">
+          <defs><radialGradient id="history-paper-glow"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfe3f8" stop-opacity="0"/></radialGradient></defs>
+          <circle cx="60" cy="60" r="56" fill="url(#history-paper-glow)"/>
+          <path d="M35 27h37l13 13v49H35z" fill="#fbfdff" stroke="#0a2440" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M72 27v13h13M45 48h25M45 58h19M45 68h13" stroke="#0a2440" stroke-width="2.4" stroke-linecap="round"/>
+          <circle class="history-lens" cx="76" cy="73" r="13" fill="#8fcbfa" fill-opacity=".7" stroke="#1673dc" stroke-width="2.4"/>
+          <path class="history-lens" d="m86 83 10 10" stroke="#1673dc" stroke-width="3" stroke-linecap="round"/>
+          <circle class="lab-p p1" cx="93" cy="40" r="3" fill="#f09a2e"/><circle class="lab-p p2" cx="101" cy="31" r="2.2" fill="#f09a2e"/>
+        </svg></span>
+        <span class="lab-txt"><span class="lab-kick">2027 · Document questions</span><b>Paper 2 source practice</b><span class="lab-sub">Read the source and answer</span><span class="lab-go">Open source desk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+      </a>
     </div>
-    <section class="history-hero-timeline" aria-labelledby="history-hero-timeline-title">
-      <div class="history-hero-timeline-top">
-        <h2 id="history-hero-timeline-title">Live timeline</h2>
-        <a href="#history-timeline-title">Explore periods <span aria-hidden="true">↓</span></a>
+    <div class="start-main">
+      <div class="start-copy">
+        <p class="eyebrow">Cambridge IGCSE History 0470 · 2027</p>
+        <h1 id="history-title">Understand the events that shaped history.</h1>
+        <p class="lede">Explore the documents, institutions and decisions behind Cambridge IGCSE History.</p>
+        <nav class="stage-pick" aria-label="Your course"><a href="#history-topics"><b>IGCSE</b><i>Years 10–11</i><i>12 Core topics · 5 depth studies</i></a></nav>
+        <div class="start-cta">
+          <a class="btn" href="#history-topics">Start learning <span aria-hidden="true">→</span></a>
+          <a class="btn ghost" data-exhibit href="#history-topic-versailles">Enter exhibition</a>
+        </div>
       </div>
-      <div class="history-timeline-art"><canvas id="orb" aria-hidden="true"></canvas></div>
-      <div id="history-orb-chips" role="group" aria-label="Choose a year"></div>
-      <p id="history-orb-name" aria-live="polite"></p>
-    </section>
+    </div>
+    <div class="start-foot">
+      <details class="live-note"><summary>Live timeline</summary><div><p>Pick a year to see the events around it. Drag the figure to turn it, or read the same events in the timeline below.</p></div></details>
+      <div class="orb-ctl">
+        <p class="orb-name" id="history-orb-name" aria-live="polite"></p>
+        <div class="orb-chips" id="history-orb-chips" role="group" aria-label="Choose a year"></div>
+        <p class="orb-key"><span><i style="background:#093c99"></i>Context</span><span><i style="background:#ed6e0f"></i>Selected event</span><span>drag to turn</span></p>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#history-home-more">Try a timeline and a question <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
   </div>
   <div class="home-more" id="history-home-more">
     <section class="hm-strip" aria-label="History course in numbers">
@@ -95,8 +125,8 @@
     </section>
     <section class="hm-sec" aria-labelledby="history-timeline-title">
       <header><p class="kicker">Interactive timelines</p><h2 id="history-timeline-title">Put events in order.</h2><p>Choose a period and move through its turning points to see how one event led to another.</p></header>
-      <div class="history-timeline-controls" id="history-timeline-tabs" role="group" aria-label="Choose a period"></div>
-      <div id="history-timeline" class="history-panel"></div>
+      <div class="seg" id="history-timeline-tabs" role="group" aria-label="Choose a period"></div>
+      <div id="history-timeline" class="fig"></div>
       <p class="hm-note"><a id="history-timeline-lesson" href="#history-topics">Open the lesson <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
       <div class="gallery-sectionhead">
     <h2>Explore the collection</h2>
@@ -244,10 +274,13 @@
 </section>
 <section class="history-section history-view" id="history-notes" aria-labelledby="history-notes-title" hidden>
   <a class="gallery-button history-notes-back" href="#history-topics"><span aria-hidden="true">←</span> Back to topics</a>
-  <article class="history-card history-notes-card">
-    <h2 id="history-notes-title" tabindex="-1"></h2>
-    <div id="history-notes-content"></div>
-  </article>
+  <div class="history-lecture">
+    <aside id="history-lesson-rail" class="history-lesson-rail" aria-label="Lesson navigation"></aside>
+    <article class="history-card history-notes-card">
+      <h2 id="history-notes-title" tabindex="-1"></h2>
+      <div id="history-notes-content"></div>
+    </article>
+  </div>
 </section>
 <section class="history-section history-view" id="history-practice" hidden>
   <h2><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-practice"></use></svg><span>Exam practice</span></h2>
