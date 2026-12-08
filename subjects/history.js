@@ -1,4 +1,4 @@
-import { mountHistoryLanding } from './history-landing.js?v=gallery-unified';
+import { mountHistoryLanding } from './history-landing.js?v=chemistry-layout';
 import { gallerySources, glossary, interpretations, misconceptionQuestions, turningPoints } from './history-gallery-content.js?v=archive';
 import { documentSets } from './history-mock-sources.js?v=2027';
 import { expandHistoryRecall } from './history-recall-expansion.js?v=section-filters';
@@ -278,6 +278,7 @@ function openTopic(id, sectionId = '') {
   const [, title, overview, question, advice] = allTopics.find(([topic]) => id === topic);
   const heading = byId('history-notes-title');
   const notes = byId('history-notes-content');
+  const rail = byId('history-lesson-rail');
   if (notes.dataset.topic !== id) {
     notes.dataset.topic = id;
     heading.textContent = title;
@@ -295,7 +296,8 @@ function openTopic(id, sectionId = '') {
     argumentLink.append(link('Build an argument', '#history-topic-' + id + '/argument'));
     list.append(argumentLink);
     contents.append(element('strong', 'In this topic'), list);
-    notes.replaceChildren(element('p', overview), toolLinks(id, 'notes'), field, contents);
+    rail.replaceChildren(field, contents);
+    notes.replaceChildren(element('p', overview), toolLinks(id, 'notes'));
     for (const [index, { title: sectionTitle, facts }] of studyTopics[id].entries()) {
       const section = element('section', '', 'history-note-section');
       const subheading = element('h3', sectionTitle);
@@ -363,7 +365,7 @@ function openTopic(id, sectionId = '') {
   }
   showView('history-notes');
   const target = sectionId && byId('history-note-' + sectionId);
-  for (const shortcut of notes.querySelectorAll('.history-notes-contents a')) {
+  for (const shortcut of rail.querySelectorAll('.history-notes-contents a')) {
     if (target && shortcut.hash === hash) shortcut.setAttribute('aria-current', 'location');
     else shortcut.removeAttribute('aria-current');
   }
@@ -1570,6 +1572,7 @@ const tabs = [...document.querySelectorAll('.history-nav a')];
 
 function showView(id) {
   for (const view of views) view.hidden = view.id !== id;
+  byId('history-study-bar').hidden = id === 'history-home';
   const tabId = id === 'history-notes' ? 'history-topics' : id;
   byId('history-menu').open = false;
   for (const tab of document.querySelectorAll('.history-nav a, #history-menu nav a')) {
