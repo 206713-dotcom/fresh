@@ -42,6 +42,7 @@ function setTextGuideView(id) {
         <input type="range" data-position min="0" max="1000" value="0">
         <span data-time>0:00</span>
       </label>
+      <label>Playback speed <select data-playback-rate><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label>
       <label class="set-text-option"><input type="checkbox" data-show-captions checked> Captions</label>
       <label class="set-text-option"><input type="checkbox" data-mute> Play without audio</label>
     </div>
@@ -57,7 +58,7 @@ function setTextGuideView(id) {
           ${phrase ? `<q>${phrase}</q>${speaker ? ` <span>(${speaker})</span>` : ""}. ` : ""}
           ${analysis}</p>
         <button type="button" class="secondary" data-watch="${i}">Watch this ${guide.unit.toLowerCase()}</button>
-        <details class="set-text-transcript"><summary>Video transcript</summary>
+        <details class="set-text-transcript"><summary>Study-guide narration transcript</summary>
           ${setTextStoryboards[id][entry[0]].map(([, , heading, text]) =>
             `<p><strong>${heading}</strong>${text}</p>`).join("")}
         </details>
@@ -89,6 +90,7 @@ function wireSetTextPlayer(id) {
   const status = find("[data-film-status]");
   const showCaptions = find("[data-show-captions]");
   const mute = find("[data-mute]");
+  const speed = find("[data-playback-rate]");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
   const drama = guide.unit === "Scene";
@@ -112,6 +114,17 @@ function wireSetTextPlayer(id) {
 
   let chapter = 0, position = 0, anchor = 0, ticket = 0, frameId, prefetch;
   let narrated = false, playing = false, starting = false, closed = false, finished = false, resumeSeek = false, failed = false;
+  const studyKey = "fresh-workspace:literature:narration:" + id;
+  let restored;
+  try { restored = JSON.parse(localStorage.getItem(studyKey)); } catch {}
+  const speeds = [.75, 1, 1.25, 1.5];
+  let rate = speeds.includes(restored?.rate) ? restored.rate : 1;
+  speed.value = String(rate);
+  audio.playbackRate = rate;
+  let lastSavedSecond = -1;
+  function savePosition(value = elapsed()) {
+    try { localStorage.setItem(studyKey, JSON.stringify({ chapter, position:value, rate })); } catch {}
+  }
   let activeShot = -1, activeCue = -1, lastPaint = -Infinity;
   const lesson = () => chapters[chapter];
   const now = () => performance.now() / 1000;
@@ -122,7 +135,7 @@ function wireSetTextPlayer(id) {
 
   function elapsed() {
     if (!playing) return position;
-    const value = narrated ? audio.currentTime : now() - anchor;
+    const value = narrated ? audio.currentTime : (now() - anchor) * rate;
     return Math.min(lesson().duration, value);
   }
 
@@ -219,6 +232,7 @@ function wireSetTextPlayer(id) {
     }
     failed = false;
     audio.src = warmed.get(chapter) || lesson().url;
+    audio.playbackRate = rate;
     audio.load();
     // A loaded blob remains valid for the selected audio element until it is replaced.
     for (const [index, url] of warmed) {
@@ -258,6 +272,11 @@ function wireSetTextPlayer(id) {
     if (!playing) return;
     const value = elapsed();
     renderPosition(value);
+    const seconds = Math.floor(value);
+    if (seconds !== lastSavedSecond && seconds % 5 === 0) {
+      lastSavedSecond = seconds;
+      savePosition(value);
+    }
     if (mute.checked && value >= lesson().duration) advance();
     else frameId = requestAnimationFrame(animate);
   }
@@ -266,7 +285,7 @@ function wireSetTextPlayer(id) {
     narrated = withNarration;
     starting = false;
     playing = true;
-    anchor = now() - position;
+    anchor = now() - position / rate;
     status.textContent = "";
     updateButton();
     animate();
@@ -282,6 +301,7 @@ function wireSetTextPlayer(id) {
   async function play() {
     if (playing || starting) {
       stop();
+      savePosition(position);
       status.textContent = "";
       updateButton();
       return;
@@ -325,6 +345,7 @@ function wireSetTextPlayer(id) {
     loadChapter();
     renderChapter();
     updateButton();
+    savePosition(0);
     if (playAfter) void play();
   }
 
@@ -334,10 +355,18 @@ function wireSetTextPlayer(id) {
     finished = false;
     status.textContent = "";
     renderPosition(value, true);
+    savePosition(value);
     updateButton();
     if (playAfter) void play();
   }
 
+  speed.onchange = () => {
+    const value = elapsed();
+    rate = Number(speed.value);
+    audio.playbackRate = rate;
+    anchor = now() - value / rate;
+    savePosition(value);
+  };
   playButton.onclick = play;
   back.onclick = () => select(chapter - 1, playing || starting);
   next.onclick = () => select(chapter + 1, playing || starting);
@@ -366,13 +395,19 @@ function wireSetTextPlayer(id) {
     };
   });
 
-  select(0);
+  const chapterToRestore = Number.isInteger(restored?.chapter) && chapters[restored.chapter] ? restored.chapter : 0;
+  select(chapterToRestore);
+  if (Number.isFinite(restored?.position) && restored.position > 0 && restored.position < lesson().duration) seek(restored.position, false);
+  const rememberOnLeave = () => savePosition();
+  window.addEventListener("pagehide", rememberOnLeave);
   setTextArt.preload(drama, () => {
     if (!closed) renderPosition(elapsed(), true);
   });
   stopSetTextPlayer = () => {
     closed = true;
     stop();
+    savePosition(position);
+    window.removeEventListener("pagehide", rememberOnLeave);
     prefetch?.controller.abort();
     audio.removeAttribute("src");
     audio.load();

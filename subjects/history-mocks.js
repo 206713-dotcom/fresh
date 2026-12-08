@@ -92,7 +92,7 @@ export const paperTwoMocks = Object.entries(prescribed).flatMap(([year, seriesLi
     return {
       id: 'core-' + option,
       title: 'Core option ' + option,
-      groups: [{ ...pack, number: position + 1, parts: letters(parts) }]
+      groups: [{ ...pack, topic, number: position + 1, parts: letters(parts) }]
     };
   })
 })));

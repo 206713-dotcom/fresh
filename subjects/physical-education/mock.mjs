@@ -89,6 +89,25 @@ function showScore() {
     const score = attempt?.finished ? Object.values(attempt.marks).reduce((total, values) => total + values.length, 0) : null;
     const row = element('li', exam.label + (score === null ? '' : ' · current: ' + score + ' / 100') +
       (archive.length ? ' · earlier: ' + archive.map(entry => entry.score + ' / 100').join(', ') : ''));
+    if (archive.some(entry => entry.attempt?.answers)) {
+      const detail = element('details');
+      detail.append(element('summary', 'Read archived answers'));
+      for (const entry of archive.filter(item => item.attempt?.answers)) {
+        const record = element('details');
+        record.append(element('summary', new Date(entry.date).toLocaleDateString() + ' · ' + entry.score + ' marks'));
+        for (const [index, answer] of Object.entries(entry.attempt.answers)) {
+          const question = exam.questions[index];
+          if (!question) continue;
+          const selected = entry.attempt.marks?.[index]?.length || 0;
+          record.append(element('h4', 'Question ' + (Number(index) + 1) + ' · ' + selected + '/' + question.points.length),
+            element('p', question.prompt), element('blockquote', answer));
+          const feedback = feedbackTypes[entry.attempt.feedback?.[index]];
+          if (feedback) record.append(element('p', feedback[0]));
+        }
+        detail.append(record);
+      }
+      row.append(detail);
+    }
     comparison.append(row);
   }
   if (comparison.childElementCount) summary.append(element('h3', 'Compare your papers'), comparison);
@@ -211,7 +230,8 @@ restart.addEventListener('click', () => {
   const archive = read('paper1-history', {});
   const previous = archive[picker.value] ??= [];
   previous.unshift({ date: run.finishedAt || Date.now(),
-    score: Object.values(run.marks).reduce((total, values) => total + values.length, 0) });
+    score: Object.values(run.marks).reduce((total, values) => total + values.length, 0),
+    attempt: { answers: run.answers, marks: run.marks, feedback: run.feedback } });
   write('paper1-history', archive);
   write(storageKey(), null);
   render();
