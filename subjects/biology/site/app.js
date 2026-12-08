@@ -633,12 +633,14 @@ function stagePick() {
   $('#stagePick').innerHTML = [['core', 'Core', 'Papers 1 and 3 · grades C–G', `${n('core')} lessons`, 'var(--ch0)'], ['extended', 'Extended', 'Papers 2 and 4 · grades A*–G', `${n('extended')} lessons`, 'var(--ch2)'], ['lab', 'Practical', 'Papers 5 and 6', `${BioLab.list.length} virtual investigations`, 'var(--ch3)'], ['/exams', 'Exam centre', 'All six papers', 'mini mocks', 'var(--ch5)']]
     .map(([k, a, b, c, hue]) => `<a href="${k === 'lab' ? '#lab' : k.startsWith('/') ? '#' + k.slice(1) : '#biology'}" ${k === 'lab' || k.startsWith('/') ? '' : `data-tier="${k}"`} style="--hue:${hue}"><b>${a}</b><i>${b}</i><i>${c}</i></a>`).join('');
 }
-await Promise.all(topics.map(t => fetch(`site/extra/${t.id}.json?v=2`).then(r => r.ok ? r.json() : null).then(d => { if (d && d.topic === t.id) EXTRA[t.id] = d; }).catch(() => { })));
-await Promise.all([fetch('site/extra/syllabus.json?v=2').then(r => r.ok ? r.json() : null).then(d => { if (d) { SYLLABUS = d.objectives || []; SUBTOPICS = d.subtopics || null; } }).catch(() => { }),
+// the three lots of start-up data and the tools module are fetched together, not one lot after another
+const bootExtra = Promise.all(topics.map(t => fetch(`site/extra/${t.id}.json?v=2`).then(r => r.ok ? r.json() : null).then(d => { if (d && d.topic === t.id) EXTRA[t.id] = d; }).catch(() => { })));
+const bootTools = import('./tools.js?v=5'); bootTools.catch(() => { });
+await Promise.all([bootExtra, fetch('site/extra/syllabus.json?v=2').then(r => r.ok ? r.json() : null).then(d => { if (d) { SYLLABUS = d.objectives || []; SUBTOPICS = d.subtopics || null; } }).catch(() => { }),
   fetch('site/films2/index.json?v=1').then(r => r.ok ? r.json() : { topics: [] }).then(ix => Promise.all((ix.topics || []).map(id => fetch(`site/films2/${id}.json?v=1`).then(r => r.ok ? r.json() : null).then(d => { if (d && d.topic === id) FILMS2[id] = d; }).catch(() => { })))).catch(() => { }),
   ...topics.map(t => fetch(`site/extra2/${t.id}.json?v=1`).then(r => r.ok ? r.json() : null).then(d => { if (d && d.topic === t.id) EXTRA2[t.id] = d; }).catch(() => { }))]);
 mergeExtra();
-try { const m = await import('./tools.js?v=5'); TOOLS = m.createTools({ view, $, $$, esc, crumbs, plural, ARROW, TICK, topics, lessons, questions, glossary, papers, TOPIC, BY, num, hueOf, eligible, extended, loadState, saveState, qHtml, wirePractice, record, points, syllabus: SYLLABUS, subtopics: SUBTOPICS, cardList, coverage, BioLab }); } catch (e) { console.warn('tools not loaded', e); }
+try { const m = await bootTools; TOOLS = m.createTools({ view, $, $$, esc, crumbs, plural, ARROW, TICK, topics, lessons, questions, glossary, papers, TOPIC, BY, num, hueOf, eligible, extended, loadState, saveState, qHtml, wirePractice, record, points, syllabus: SYLLABUS, subtopics: SUBTOPICS, cardList, coverage, BioLab }); } catch (e) { console.warn('tools not loaded', e); }
 stagePick();
 $('#tabs').innerHTML = `<button type="button" data-tier="core" style="--hue:var(--ch0)" title="Core: Papers 1 and 3">Core</button><button type="button" data-tier="extended" style="--hue:var(--ch2)" title="Extended: Papers 2 and 4, with the Supplement">Extended</button>`;
 document.addEventListener('click', e => { const t = e.target.closest('#tabs [data-tier]'); if (t) { setTier(t.dataset.tier); return; } const s = e.target.closest('#stagePick [data-tier]'); if (!s) return; S = loadState(); S.prefs.tier = s.dataset.tier; saveState(S); if (location.hash === '#biology') { e.preventDefault(); route(); } });
