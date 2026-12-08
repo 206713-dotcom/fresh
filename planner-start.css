@@ -376,8 +376,15 @@ html.ps-open { overflow: hidden; }
   .ps-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* ---------- rebuild my timetable: the button under the calendar and its three choices ---------- */
-.ps-rebuild { display: flex; flex-wrap: wrap; gap: .5rem; margin: .9rem 0 0; }
+/* ---------- under the calendar: rebuild my timetable (three choices in a box) or reset the planner ---------- */
+.ps-rebuild { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin: 1rem 0 0; }
+.ps-rebuild button { display: grid; align-content: start; gap: .15rem; padding: .7rem .9rem; border: 1.5px solid var(--line); border-radius: .9rem; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.ps-rebuild button:hover { border-color: var(--leaf); }
+.ps-rebuild b { font-size: .98rem; }
+.ps-rebuild span { color: var(--muted); font-size: .86rem; line-height: 1.35; }
+.ps-rebuild .is-reset b, .ps-dlg-opts .is-reset b { color: #a3361f; }
+.ps-rebuild .is-reset:hover, .ps-dlg-opts .is-reset:hover { border-color: #a3361f; }
+@media (max-width: 640px) { .ps-rebuild { grid-template-columns: minmax(0, 1fr); } }
 .ps-dlg { width: min(30rem, calc(100vw - 2rem)); padding: 1.3rem; border: 1px solid var(--line); border-radius: 1.2rem; background: var(--white); color: var(--ink); box-shadow: 0 24px 60px #00000033; }
 .ps-dlg::backdrop { background: #12251fa6; }
 .ps-dlg h2 { margin: 0 0 .9rem; font-size: 1.3rem; letter-spacing: -.02em; }

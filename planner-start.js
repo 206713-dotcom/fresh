@@ -227,7 +227,7 @@
             <button type="button" class="pl-chip" data-ps="month:-1" aria-label="Previous month">←</button><button type="button" class="pl-chip" data-ps="month:1" aria-label="Next month">→</button><button type="button" class="pl-chip" data-ps="month:0">Today</button></div>
           <div class="ps-wd" aria-hidden="true">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => `<span>${d}</span>`).join('')}</div>
           <div class="ps-month">${cal}</div>
-          ${key ? `<p class="ps-key">${key}</p>` : ''}${has ? '<p class="ps-rebuild"><button type="button" class="pl-chip" data-ps="rebuild">Rebuild my timetable</button><button type="button" class="pl-chip" data-ps="rb:new">Create a new timetable</button></p>' : ''}</section>
+          ${key ? `<p class="ps-key">${key}</p>` : ''}${has ? '<div class="ps-rebuild"><button type="button" data-ps="rebuild"><b>Rebuild my timetable</b><span>Keeps what you have done and fits the rest into your free days.</span></button><button type="button" class="is-reset" data-ps="rb:new"><b>Reset my planner</b><span>Clears this timetable and takes you back to the Start page.</span></button></div>' : ''}</section>
         <section class="pl-card ps-dayp" aria-live="polite">${dayHtml}</section>
       </div>${subHtml}
       <div class="ps-quick"><button type="button" class="ps-q" data-ps="tab:revise"><b>Schedule</b><span>Every session, your topic checklist, rebuild</span></button>
@@ -523,7 +523,7 @@
     })();
   }
 
-  /* ---------- rebuild my timetable: from today, with new answers, or a new one ---------- */
+  /* ---------- rebuild my timetable: from today or with new answers; or reset the planner ---------- */
   function rebuildBox(show) {
     let d = $('#psRebuild');
     if (!d) {
@@ -532,7 +532,7 @@
       d.innerHTML = `<h2 id="psRebuildT">Rebuild my timetable</h2><div class="ps-dlg-opts">
         <button type="button" data-ps="rb:today"><b>Rebuild from today</b><span>Fits every session you have not done into your free days from today. Sessions you ticked, moved or added stay.</span></button>
         <button type="button" data-ps="rb:change"><b>Change my answers first</b><span>Go through the questions again: subjects, what is in your mocks, confidence, free days and hours. Ticked sessions stay.</span></button>
-        <button type="button" data-ps="rb:new"><b>Create a new timetable</b><span>Clears every session, ticked ones too, and starts again from the first question. Your topic ratings stay.</span></button>
+        <button type="button" class="is-reset" data-ps="rb:new"><b>Reset my planner</b><span>Clears your timetable, your ticks and your topic ratings, and takes you back to the Start page.</span></button>
       </div><button type="button" class="pl-chip" data-ps="rb:close">Cancel</button>`;
       d.addEventListener('click', (e) => { if (e.target === d) d.close(); });   // a click outside the box
       document.body.append(d);
@@ -540,11 +540,12 @@
     if (!show) { if (d.open) d.close(); } else if (!d.open) d.showModal();
   }
   function rebuild(how) {
-    if (how === 'new' && !confirm('Create a new timetable from the start? Every session in this one is removed, ticked ones too.')) return;
+    if (how === 'new' && !confirm('Reset your planner? Your timetable, your ticks and your topic ratings are cleared, and you start again from the Start page. Your to-do tasks stay.')) return;
     rebuildBox(false);
     if (how === 'today') { const app = $('#rvApp'); if (app) { const b = document.createElement('button'); b.hidden = true; b.dataset.act = 'rebuild'; app.append(b); b.click(); b.remove(); } refresh(); return; }
-    if (how === 'new') patchR((o) => { o.plan = []; });
-    if (how === 'change' || how === 'new') open(false);
+    // a reset is a first visit again: no schedule, no answers, and the Start page
+    if (how === 'new') { patchR((o) => { Object.keys(o).forEach((k) => { delete o[k]; }); }); A = cleanStart(null, SUBJ); saveA(); open(true); }
+    if (how === 'change') open(false);
   }
 
   /* ---------- changes written into the Revision schedule's saved state ---------- */
