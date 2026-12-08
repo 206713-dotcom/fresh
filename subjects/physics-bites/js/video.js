@@ -9,12 +9,18 @@
    PB.video.mount(host, topic, { L, D, X }) -> stop()        Saved: pb-vid (where each video was left, and the score) */
 (function () {
   const PB = (window.PB = window.PB || {});
+  const MEDIA = window.PB_MEDIA || 'https://junyi-chai.github.io/fresh-media/';
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* not saved */ } }
   };
-  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  // a topic's video is built the same way every time (seeded by its id), so its narration can be recorded
+  function seeded(str) { let h = 2166136261; for (const c of str) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } let a = h >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  let rnd = Math.random;
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  // the key of a spoken sentence in a recording
+  const sayKey = (say) => { let h = 2166136261; for (const c of String(say).trim()) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
   const fmtT = (s) => { s = Math.max(0, Math.round(s)); const m = Math.floor(s / 60); return m + ':' + String(s % 60).padStart(2, '0'); };
 
   /* ---------- words: HTML to what is shown in captions and what is spoken ---------- */
@@ -66,6 +72,7 @@
 
   /* ---------- building the video ---------- */
   function compose(t, L, D, X, saved) {
+    rnd = seeded(t.id + '#v1');
     const S = [], chapters = [];
     const art0 = PB.art.forTopic(t.id), art1 = PB.art.alt(art0);
     let ch = -1;
@@ -78,7 +85,7 @@
       X.filter((x) => x.t === 'mc').map((x) => ({ type: 'mc', html: x.q, opts: x.o, k: x.k, why: x.w }))
     ));
     const gen = (d) => {
-      const g = PB.makeQ(t.id, d); if (!g) return null;
+      const g = PB.makeQ(t.id, d, Math.floor(rnd() * 2147483647)); if (!g) return null;
       return g.kind === 'mc' ? { type: 'mc', html: esc(g.q), opts: g.o.map(esc), k: g.k, why: esc(g.w || ''), gid: g.id }
         : { type: 'num', html: esc(g.q), n: g.n, u: g.u || '', steps: (g.steps || []).map(esc), why: esc(g.w || ''), gid: g.id };
     };
@@ -87,7 +94,7 @@
     let qi = 0;
     const nextQ = (d) => { qi++; const g = qi % 2 ? genNew(d || 1 + (qi % 3)) : null; return g || mcs.shift() || genNew(d) || null; };
     const ask = (q, lead) => { if (!q) return; add({ k: 'q', q, beats: [{ say: lead || 'Your turn. Answer in the chat.' }] }); };
-    const est = () => S.reduce((a, s) => a + sceneSecs(s), 0);
+    const est = () => S.reduce((a, s) => a + sceneSecs(s, 1), 0);
 
     /* 1. introduction */
     chap('Introduction', `${plainOf(t.t)}.`);
@@ -168,13 +175,20 @@
 
     plan.beats = [{ say: 'Here is the plan for this lesson.' }].concat([{ say: chapters.slice(1).map((c) => plainOf(c.title)).join('. ') + '.' }]);
     plan.list = chapters.slice(1).map((c) => c.title);
+    rnd = Math.random;
     return { S, chapters };
   }
   // how long a scene takes, in seconds (the timeline and the "about 30 minutes")
   const QSECS = { mc: 40, num: 60, part: 70, written: 100, try: 50 };
-  function beatSecs(b) { return 0.5 + words(b.say || '') / 2.55 / (VO.rate || 1); }
-  function sceneSecs(s) {
-    const talk = s.beats.reduce((a, b) => a + beatSecs(b), 0) + 0.6;
+  // with a recording, a sentence lasts as long as its clip; otherwise it is guessed from its words
+  let REC = null;
+  function beatSecs(b, rate) {
+    rate = rate || VO.rate || 1;
+    const c = REC && rate === (VO.rate || 1) && REC.m[sayKey(b.say || '')];
+    return c ? 0.3 + c[1] / rate : 0.5 + words(b.say || '') / 2.55 / rate;
+  }
+  function sceneSecs(s, rate) {
+    const talk = s.beats.reduce((a, b) => a + beatSecs(b, rate), 0) + 0.6;
     if (s.k === 'q' || s.k === 'try') return talk + (QSECS[s.q.type] || 45);
     if (s.k === 'sim') return talk + 60;
     return talk;
@@ -218,7 +232,14 @@
 
   function mount(host, t, deps) {
     const saved = store.get('pb-vid', {}), mine = saved[t.id] || null;
+    REC = null;
     const { S, chapters } = compose(t, deps.L, deps.D, deps.X || [], mine);
+    // the recorded narration (Kokoro, voice af_heart, as Vertex Maths): audio/<id>.js gives each sentence's clip in the MP3
+    const rec = (window.PB_AUD || {})[t.id];
+    REC = rec && rec.m ? rec : null;
+    let aud = null, audPoll = 0;
+    if (REC) { aud = new Audio(MEDIA + 'subjects/physics-bites/audio/' + t.id + '.mp3?h=' + (REC.h || '')); aud.preload = 'auto'; }
+    PB.video.last = { id: t.id, says: S.flatMap((s) => s.beats.map((b) => b.say || '')) };
     // the timeline: where each scene starts
     const starts = []; let tot = 0; S.forEach((s) => { starts.push(tot); tot += sceneSecs(s); });
     const nQ = S.filter((s) => s.k === 'q' || (s.k === 'try' && s.q.n != null)).length;
@@ -304,7 +325,7 @@
     }
     function reveal(k) { lay.querySelectorAll('[data-b]').forEach((e) => { const b = +e.dataset.b; e.classList.toggle('in', b <= k); e.classList.toggle('now', b === k); }); if (S[si].k === 'mistake' && k >= 1) { const w = lay.querySelector('.wrong'); if (w) w.classList.add('struck'); } }
     let capChunks = [], capBoundary = -1;
-    function chunks(text) { const ws = text.split(/\s+/), out = []; for (let i = 0; i < ws.length; i += 11) out.push(ws.slice(i, i + 11).join(' ')); return out; }
+    function chunks(text) { const ws = text.split(/\s+/), out = [], n = Math.ceil(ws.length / 11), size = Math.ceil(ws.length / Math.max(1, n)); for (let i = 0; i < ws.length; i += size) out.push(ws.slice(i, i + size).join(' ')); return out; }   // even pieces, so none is a lone word
     function runBeat() {
       clearTimeout(timer); clearTimeout(dog);
       const s = S[si], b = s.beats[bi]; if (!b) return endScene();
@@ -314,6 +335,17 @@
       const shown = b.html ? plainOf(b.html) : b.say;
       capChunks = chunks(shown); capBoundary = -1; cap.textContent = capChunks[0] || '';
       const next = () => { if (my !== token || !playing) return; clearTimeout(dog); timer = setTimeout(() => { if (my !== token || !playing) return; bi++; if (bi < s.beats.length) runBeat(); else endScene(); }, 260); };
+      const clip = REC && VO.on && REC.m[sayKey(b.say || '')];
+      if (REC && VO.on) {
+        if (!clip) { timer = setTimeout(next, beatLen * 1000); return; }
+        const [c0, cl] = clip, end = c0 + cl - 0.03;
+        clearInterval(audPoll);
+        try { aud.pause(); aud.playbackRate = VO.rate; aud.currentTime = c0; } catch (e) { /* not ready yet */ }
+        const go = aud.play(); if (go && go.catch) go.catch(() => { if (my === token) timer = setTimeout(next, beatLen * 1000); });
+        audPoll = setInterval(() => { if (my !== token) { clearInterval(audPoll); return; } if (aud.currentTime >= end) { clearInterval(audPoll); aud.pause(); next(); } }, 40);
+        dog = setTimeout(() => { clearInterval(audPoll); next(); }, (cl / VO.rate * 3 + 8) * 1000);   // a stalled download never holds the video for long
+        return;
+      }
       if (hasVoice()) {
         try {
           speechSynthesis.cancel();
@@ -334,7 +366,7 @@
       if (si >= S.length - 1 && bi >= S[si].beats.length) { si = 0; bi = 0; showScene(); }
       playing = true; big.hidden = true; setPlayIcon(); runBeat(); kick();
     }
-    function pause() { playing = false; token++; clearTimeout(timer); clearTimeout(dog); if (VO.ok) speechSynthesis.cancel(); setPlayIcon(); if (!waiting) big.hidden = false; }
+    function pause() { playing = false; token++; clearTimeout(timer); clearTimeout(dog); clearInterval(audPoll); if (aud) aud.pause(); if (VO.ok) speechSynthesis.cancel(); setPlayIcon(); if (!waiting) big.hidden = false; }
     function jump(i) {
       if (waiting) { waiting = false; closeAsk(); }
       const was = playing; pause(); si = Math.max(0, Math.min(S.length - 1, i)); bi = 0; showScene(); if (was) play(); else big.hidden = false;
@@ -443,8 +475,8 @@
       if (a === 'play') { if (waiting) return; playing ? pause() : play(); }
       else if (a === 'back') jump(bi > 0 ? si : si - 1);
       else if (a === 'fwd') jump(si + 1);
-      else if (a === 'vo') { VO.on = !VO.on; store.set('pb-vo', VO.on); b.innerHTML = VO.on ? ICON.vol : ICON.mute; if (playing && !waiting) { token++; if (VO.ok) speechSynthesis.cancel(); runBeat(); } }
-      else if (a === 'rate') { const R = [0.85, 1, 1.15, 1.3, 1.5]; VO.rate = R[(R.indexOf(VO.rate) + 1) % R.length]; store.set('pb-rate', VO.rate); b.textContent = VO.rate + '×'; }
+      else if (a === 'vo') { VO.on = !VO.on; store.set('pb-vo', VO.on); b.innerHTML = VO.on ? ICON.vol : ICON.mute; if (playing && !waiting) { token++; clearInterval(audPoll); if (aud) aud.pause(); if (VO.ok) speechSynthesis.cancel(); runBeat(); } }
+      else if (a === 'rate') { const R = [0.85, 1, 1.15, 1.3, 1.5]; VO.rate = R[(R.indexOf(VO.rate) + 1) % R.length]; store.set('pb-rate', VO.rate); b.textContent = VO.rate + '×'; if (aud) aud.playbackRate = VO.rate; }
       else if (a === 'cc') { capOn = !capOn; store.set('pb-cc', capOn); cap.hidden = !capOn; }
       else if (a === 'ch') { const c = host.querySelector('.vp-chaps'); c.hidden = !c.hidden; }
       else if (a === 'full') { const el = host.querySelector('.vp-main'); if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen().catch(() => {}); }
@@ -463,9 +495,9 @@
     if (si > 0) { const m = bot(`<p>Welcome back. You stopped at ${fmtT(starts[si])}.</p>`); const b = document.createElement('button'); b.type = 'button'; b.className = 'vc-skip'; b.textContent = 'Start from the beginning instead'; b.addEventListener('click', () => { b.remove(); jump(0); }); m.appendChild(b); }
     else bot(`<p>Hi! I will ask you <b>${nQ} questions</b> as the video goes. The video waits for your answer.</p><p>Press play to start.</p>`);
 
-    return function stop() { alive = false; pause(); token++; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener('visibilitychange', onVis); if (simStop) simStop(); };
+    return function stop() { alive = false; pause(); if (aud) { aud.removeAttribute('src'); aud.load(); } token++; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener('visibilitychange', onVis); if (simStop) simStop(); };
   }
 
   // how long a topic's video is, before it is built (for lists): about 30 minutes
-  PB.video = { mount, compose, sayOf, plainOf, VO };
+  PB.video = { mount, compose, sayOf, plainOf, VO, sayKey };
 })();
