@@ -460,7 +460,7 @@
 #history-home .gallery-collection .art { display: block; width: 100%; height: auto; }
 #history-home .gallery-pedestal .gallery-caption { display: flex; flex-wrap: wrap; }
 
-/* A typeset dispatch emerges from a newspaper press before the Gallery comes into view. */
+/* The press and paper share a scene so the camera follows the sheet out of the rollers. */
 .history-gallery .history-opening {
   position: fixed;
   inset: 0;
@@ -487,67 +487,43 @@
   inset: 0;
   display: grid;
   place-items: center;
-  perspective: 1050px;
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% 40%, #665447 0%, #332b23 46%, #181817 82%);
+  background:
+    radial-gradient(ellipse at 35% 15%, #b197694d, transparent 49%),
+    radial-gradient(ellipse at 50% 43%, #514a3d 0%, #302c23 52%, #171a17 88%);
 }
 .history-film-press {
-  position: absolute;
-  width: min(1170px, max(95vw, 68vh));
+  display: block;
+  width: min(1150px, 96vw, 168vh);
+  max-width: none;
   height: auto;
-  transform-origin: 50% 61%;
-  animation: history-film-camera var(--history-opening-time) cubic-bezier(.36, .1, .32, 1) both;
+  transform-origin: 49.45% 66%;
+  animation: history-film-camera var(--history-opening-time) cubic-bezier(.38, .08, .27, 1) both;
 }
 .history-film-wheel {
   transform-box: fill-box;
   transform-origin: center;
-  animation: history-film-wheel 1s linear infinite;
+  animation: history-film-wheel 1.55s linear infinite;
 }
-.history-film-wheel-small { animation-direction: reverse; animation-duration: .74s; }
-.history-film-roller-shine { animation: history-film-rollers .23s ease-in-out infinite alternate; }
+.history-film-wheel-small {
+  animation-direction: reverse;
+  animation-duration: .83s;
+}
 .history-film-news {
-  width: min(32rem, 78vw);
-  max-height: 80vh;
-  box-sizing: border-box;
-  overflow: hidden;
-  padding: clamp(1rem, 4vw, 2.5rem);
-  background: repeating-linear-gradient(8deg, #916d3a11 0 1px, transparent 1px 5px), #f0ddba;
-  border: 1px solid #9d7c52;
-  box-shadow: 0 1.4rem 5.5rem #0f0e0dcc, inset 0 0 2.4rem #a4815144;
-  color: #292019;
-  font-family: Georgia, serif;
-  line-height: 1.05;
-  animation: history-film-paper var(--history-opening-time) cubic-bezier(.35, .12, .27, 1) both;
-}
-.history-film-edition {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: .5rem;
-  padding-block: .55rem;
-  border-block: 1px solid #65513c;
-  font: bold clamp(.62rem, 2.5vw, .95rem) Georgia, serif;
-  text-transform: uppercase;
-  letter-spacing: .09em;
+  animation: history-film-paper var(--history-opening-time) cubic-bezier(.27, .05, .24, 1) both;
 }
 .history-film-headline {
-  margin: .35em 0 .1em;
-  color: #292019;
-  font: 900 clamp(2.1rem, 8.2vw, 5.2rem)/.92 Georgia, serif;
-  letter-spacing: -.065em;
-  text-transform: uppercase;
+  fill: #2d251b;
+  font: 700 40px Georgia, serif;
+  letter-spacing: -1.4px;
 }
-.history-film-deck {
-  margin: .75em 0;
-  color: #463223;
-  font: italic clamp(.9rem, 3.2vw, 1.29rem) Georgia, serif;
+.history-film-code {
+  fill: #48351f;
+  font: 700 24px Georgia, serif;
+  letter-spacing: 4px;
 }
-.history-film-columns {
-  height: clamp(1.6rem, 10vh, 5rem);
-  background:
-    linear-gradient(90deg, transparent 31%, #eeddba 31% 34%, transparent 34% 65%, #eeddba 65% 68%, transparent 68%),
-    repeating-linear-gradient(#755b4280 0 1px, transparent 1px 6px);
-  border-top: 1px solid #65513c;
+@media (max-width: 600px) and (orientation: portrait) {
+  .history-film-press { width: 109vw; }
 }
 .history-gallery .history-film-skip {
   position: absolute;
@@ -575,20 +551,18 @@
 }
 .history-opening-preference input { accent-color: var(--gallery-action); }
 @keyframes history-film-camera {
-  0% { opacity: 1; transform: scale(.95); }
-  36% { opacity: 1; transform: scale(1.35); }
-  60%, 100% { opacity: 0; transform: scale(2.35); }
+  0% { transform: translateY(-1.35%) scale(.94); }
+  38% { transform: translateY(-7%) scale(1.24); }
+  62%, 76% { transform: translateY(-10%) scale(1.78); }
+  100% { transform: translateY(-4%) scale(1.07); }
 }
 @keyframes history-film-paper {
-  0%, 13% { opacity: 0; transform: translateY(19vh) rotateX(73deg) scale(.24); }
-  23% { opacity: 1; transform: translateY(15vh) rotateX(61deg) scale(.42); }
-  49% { opacity: 1; transform: translateY(0) rotateX(0) scale(1.03); }
-  73% { opacity: 1; transform: scale(1); }
-  100% { opacity: 0; transform: translateY(-9vh) scale(.65); }
+  0%, 8% { transform: translateY(-150px); }
+  24% { transform: translateY(-102px); }
+  45%, 100% { transform: translateY(0); }
 }
 @keyframes history-film-wheel { to { transform: rotate(360deg); } }
-@keyframes history-film-rollers { to { transform: translateY(7px); opacity: .42; } }
-@keyframes history-film-dissolve { 0%, 75% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes history-film-dissolve { 0%, 79% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .history-gallery .history-opening[open] { display: none; }
 }
