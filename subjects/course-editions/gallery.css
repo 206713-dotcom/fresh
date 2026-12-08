@@ -277,6 +277,21 @@ body.history-gallery[data-edition="pe"] {
   box-shadow: 0 7px 18px -9px var(--gallery-action);
 }
 
+.history-gallery[data-edition] #history-home .xp-orb {
+  flex: 0 0 32px;
+  background: color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.history-gallery[data-edition] #history-home .xp-orb .gallery-icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .history-gallery[data-edition] #history-home :is(.xp-lbl, .xp-car) { color: inherit; }
 
 .history-gallery[data-edition] #history-home .xp-panel {
