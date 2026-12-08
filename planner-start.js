@@ -195,7 +195,7 @@
             <button type="button" class="pl-chip" data-ps="month:-1" aria-label="Previous month">←</button><button type="button" class="pl-chip" data-ps="month:1" aria-label="Next month">→</button><button type="button" class="pl-chip" data-ps="month:0">Today</button></div>
           <div class="ps-wd" aria-hidden="true">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => `<span>${d}</span>`).join('')}</div>
           <div class="ps-month">${cal}</div>
-          ${key ? `<p class="ps-key">${key}</p>` : ''}</section>
+          ${key ? `<p class="ps-key">${key}</p>` : ''}${has ? '<p class="ps-rebuild"><button type="button" class="pl-chip" data-ps="rebuild">Rebuild my timetable</button></p>' : ''}</section>
         <section class="pl-card ps-dayp" aria-live="polite">${dayHtml}</section>
       </div>${subHtml}
       <div class="ps-quick"><button type="button" class="ps-q" data-ps="tab:revise"><b>Schedule</b><span>Every session, your topic checklist, rebuild</span></button>
@@ -403,6 +403,30 @@
     })();
   }
 
+  /* ---------- rebuild my timetable: from today, with new answers, or a new one ---------- */
+  function rebuildBox(show) {
+    let d = $('#psRebuild');
+    if (!d) {
+      if (!show) return;
+      d = document.createElement('dialog'); d.id = 'psRebuild'; d.className = 'ps-dlg'; d.setAttribute('aria-labelledby', 'psRebuildT');
+      d.innerHTML = `<h2 id="psRebuildT">Rebuild my timetable</h2><div class="ps-dlg-opts">
+        <button type="button" data-ps="rb:today"><b>Rebuild from today</b><span>Fits every session you have not done into your free days from today. Sessions you ticked, moved or added stay.</span></button>
+        <button type="button" data-ps="rb:change"><b>Change my answers first</b><span>Go through the questions again: subjects, confidence, free days and hours. Ticked sessions stay.</span></button>
+        <button type="button" data-ps="rb:new"><b>Start a new timetable</b><span>Clears every session, ticked ones too, and starts from the first question. Your topic ratings stay.</span></button>
+      </div><button type="button" class="pl-chip" data-ps="rb:close">Cancel</button>`;
+      d.addEventListener('click', (e) => { if (e.target === d) d.close(); });   // a click outside the box
+      document.body.append(d);
+    }
+    if (!show) { if (d.open) d.close(); } else if (!d.open) d.showModal();
+  }
+  function rebuild(how) {
+    if (how === 'new' && !confirm('Clear this timetable and make a new one? Every session is removed, ticked ones too.')) return;
+    rebuildBox(false);
+    if (how === 'today') { const app = $('#rvApp'); if (app) { const b = document.createElement('button'); b.hidden = true; b.dataset.act = 'rebuild'; app.append(b); b.click(); b.remove(); } refresh(); return; }
+    if (how === 'new') patchR((o) => { o.plan = []; });
+    if (how === 'change' || how === 'new') open(false);
+  }
+
   /* ---------- changes written into the Revision schedule's saved state ---------- */
   // it re-reads its state on a storage event and redraws itself
   function patchR(fn) {
@@ -471,6 +495,8 @@
     const act = a.dataset.ps;
     if (act === 'setup') open(!A.done && !getR().plan.length);
     else if (act === 'change') open(false);
+    else if (act === 'rebuild') rebuildBox(true);
+    else if (act.startsWith('rb:')) rebuild(act.slice(3));
     else if (act === 'days') { open(false); if (W.plan.size && isDay(endOf()) && endOf() > today()) { step = LAST; paint(); } }   // straight to the free-days calendar
     else if (act === 'skip') close(true);
     else if (act === 'next') { if (!validStep()) return; if (step === LAST) runBuild(); else { step++; paint(); } }

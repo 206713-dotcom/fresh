@@ -308,6 +308,18 @@ html.ps-open { overflow: hidden; }
   .ps-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* ---------- rebuild my timetable: the button under the calendar and its three choices ---------- */
+.ps-rebuild { margin: .9rem 0 0; }
+.ps-dlg { width: min(30rem, calc(100vw - 2rem)); padding: 1.3rem; border: 1px solid var(--line); border-radius: 1.2rem; background: var(--white); color: var(--ink); box-shadow: 0 24px 60px #00000033; }
+.ps-dlg::backdrop { background: #12251fa6; }
+.ps-dlg h2 { margin: 0 0 .9rem; font-size: 1.3rem; letter-spacing: -.02em; }
+.ps-dlg-opts { display: grid; gap: .5rem; margin-bottom: .9rem; }
+.ps-dlg-opts button { display: grid; gap: .2rem; padding: .8rem 1rem; border: 1.5px solid var(--line); border-radius: .9rem; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ps-dlg-opts button:hover { border-color: var(--leaf); }
+.ps-dlg-opts button:focus-visible, .ps-dlg .pl-chip:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.ps-dlg-opts b { font-size: 1.02rem; }
+.ps-dlg-opts span { color: var(--muted); font-size: .9rem; line-height: 1.35; }
+
 /* ---------- topic links on a session (planner-go.js): its notes and questions on the subject site ---------- */
 .pg { display: grid; gap: .35rem; margin-top: .4rem; }
 .pg-t { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .4rem; margin: 0; font-size: .86rem; line-height: 1.3; }
