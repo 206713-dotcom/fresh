@@ -1,92 +1,39 @@
-/* Fresh homepage: the Fresh mascot and the falling logo cube (home-mascot.js).
+/* Fresh homepage: the Fresh mascot on the logo cube (home-mascot.js).
    Each pose is a pre-drawn picture and only one shows at a time; only transforms and opacity ever change. */
 .fresh-home .fresh-mascot-layer { position: absolute; left: 0; top: 0; z-index: 15; width: 100%; height: 0; overflow-x: clip; pointer-events: none; }
 .fresh-home .fresh-mascot { position: absolute; left: 0; top: 0; overflow: clip; pointer-events: none; will-change: transform; transform-origin: 50% 60%; }
 .fresh-home .fresh-mascot[hidden] { display: none; }
 .fresh-home .fm-in { position: absolute; inset: 0; transform-origin: 50% 90%; }
 .fresh-home .fm-in img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; user-select: none; -webkit-user-select: none; }
-.fresh-home .fresh-mascot[data-f="sit"] .fm-sit, .fresh-home .fresh-mascot[data-f="t0"] .fm-t0, .fresh-home .fresh-mascot[data-f="t1"] .fm-t1,
-.fresh-home .fresh-mascot[data-f="t2"] .fm-t2, .fresh-home .fresh-mascot[data-f="t3"] .fm-t3, .fresh-home .fresh-mascot[data-f="t4"] .fm-t4,
-.fresh-home .fresh-mascot[data-f="hangA"] .fm-hangA, .fresh-home .fresh-mascot[data-f="fallA"] .fm-fallA,
-.fresh-home .fresh-mascot[data-f="lie"] .fm-lie { opacity: 1; }
-@keyframes fm-flip { 50% { opacity: 1; } }
+.fresh-home .fresh-mascot[data-f="sit"] .fm-sit, .fresh-home .fresh-mascot[data-f="t0"] .fm-t0 { opacity: 1; }
 
 /* Sitting: it bobs with the cube */
 .fresh-home .fresh-mascot.is-resting .fm-in { animation: roll-bob 5.5s ease-in-out infinite; }
+/* The bump as it lands back on the cube */
+.fresh-home .fresh-mascot.is-jolt .fm-in { animation: fm-land .45s cubic-bezier(.3, .7, .4, 1); }
+@keyframes fm-land { 0% { translate: 0 -6px; } 40% { translate: 0 2px; scale: 1.07 .92; } 100% { translate: 0 0; scale: 1 1; } }
 
-/* Hanging from the edge: shaking all over, legs kicking */
-.fresh-home .fresh-mascot.is-hang .fm-hangA, .fresh-home .fresh-mascot.is-hang .fm-hangB { animation: fm-shake .12s steps(2) infinite; }
-.fresh-home .fresh-mascot.is-hang .fm-hangB { animation: fm-shake .12s steps(2) infinite, fm-flip .36s steps(1) infinite; }
-@keyframes fm-shake { 0% { translate: -1.4px .4px; } 100% { translate: 1.4px -.4px; } }
-/* the jolt as it catches the edge */
-.fresh-home .fresh-mascot.is-hang.is-jolt .fm-in { animation: fm-catch .5s cubic-bezier(.3, .7, .4, 1); }
-@keyframes fm-catch { 0% { translate: 0 -10px; } 35% { translate: 0 7px; scale: 1 1.06; } 70% { translate: 0 -2px; } 100% { translate: 0 0; } }
-
-/* Falling down the page: flapping, wobbling, with wind rushing past */
-.fresh-home .fresh-mascot.is-fall .fm-in { animation: fm-wobble .9s ease-in-out infinite alternate; }
-.fresh-home .fresh-mascot.is-fall .fm-fallB { animation: fm-flip .26s steps(1) infinite; }
-@keyframes fm-wobble { from { rotate: -14deg; } to { rotate: 14deg; } }
-.fresh-home .fm-wind { position: absolute; left: 30%; right: 30%; top: 0; height: 40%; display: none; }
-.fresh-home .fresh-mascot.is-fall .fm-wind { display: block; }
-.fresh-home .fm-wind i { position: absolute; top: 0; width: 2px; height: 34%; border-radius: 2px; background: linear-gradient(#e4eeb200, #e4eeb2aa); opacity: 0; animation: fm-wind .5s linear infinite; }
-.fresh-home .fm-wind i:nth-child(1) { left: 8%; }
-.fresh-home .fm-wind i:nth-child(2) { left: 52%; height: 46%; animation-delay: -.17s; }
-.fresh-home .fm-wind i:nth-child(3) { left: 92%; animation-delay: -.34s; }
-@keyframes fm-wind { 0% { translate: 0 120%; opacity: 0; } 30% { opacity: 1; } 100% { translate: 0 -60%; opacity: 0; } }
-
-/* At the bottom of the page: on its side, asleep */
-/* lowered inside its box so it lies right on the bottom of the page (the box clips, so the page never grows) */
-.fresh-home .fm-lie { rotate: -90deg; translate: 0 24%; }
-.fresh-home .fresh-mascot.is-lie.is-jolt .fm-in { animation: fm-land .55s cubic-bezier(.3, .7, .4, 1); }
-@keyframes fm-land { 0% { translate: 0 -14px; } 40% { translate: 0 3px; scale: 1.06 .92; } 100% { translate: 0 0; scale: 1 1; } }
-.fresh-home .fresh-mascot.is-lie::after {
-  content: "z";
-  position: absolute;
-  left: 24%;
-  top: 44%;
-  color: #e4eeb2;
-  font: 700 clamp(14px, 1.6vw, 22px)/1 system-ui, sans-serif;
-  animation: fm-snore 2.4s ease-out infinite;
-}
-/* Off screen (home-mascot.js): nothing animates, and the student's own avatar (many 3D layers) is not drawn */
-.fresh-home .fresh-mascot.is-away::after, .fresh-home .fresh-mascot.is-away *, .fresh-home .fresh-mascot.is-away *::before, .fresh-home .fresh-mascot.is-away *::after { animation-play-state: paused !important; }
+/* Off screen (home-mascot.js): nothing animates, and an avatar drawn live (many 3D layers) is not drawn */
+.fresh-home .fresh-mascot.is-away *, .fresh-home .fresh-mascot.is-away *::before, .fresh-home .fresh-mascot.is-away *::after { animation-play-state: paused !important; }
 .fresh-home .fresh-mascot.is-away .fm-in { content-visibility: hidden; }
-@keyframes fm-snore { 0% { translate: 0 0; opacity: 0; } 25% { opacity: 1; } 100% { translate: -10px -36px; opacity: 0; scale: 1.5; } }
 
-/* ---------- the student's own avatar ----------
-   Once they have dressed it in the Shop, the mascot is their avatar (fresh-shop.js), drawn once and posed here just
-   as scripts/render-mascot.py poses the pictures. Between poses it turns and moves its arms smoothly. */
+/* ---------- an avatar drawn live ----------
+   Once a student has dressed it in the Shop, the mascot is their avatar (fresh-shop.js), drawn once and posed here
+   just as scripts/render-mascot.py poses the pictures. Between poses it moves its arms and legs smoothly. */
 .fresh-home .fm-av { position: absolute; left: 0; top: 0; }
 .fresh-home .fm-av .fa-shadow { display: none; }
 .fresh-home .fm-av .fa-stage { transform: rotateX(-16deg); transition: translate .2s ease-out; }
-.fresh-home .fm-av .fa-rig { transform: rotateY(var(--fm-yaw, -28deg)); transition: transform .22s ease-out; }
+.fresh-home .fm-av .fa-rig { transform: rotateY(-28deg); }
 .fresh-home .fm-av :is(.fa-arm-l, .fa-arm-r) { transition: rotate .2s ease-out, scale .2s ease-out, translate .2s ease-out; }
 .fresh-home .fm-av :is(.fa-leg, .fa-shoe) { transition: transform .2s ease-out; }
-/* which way it faces, and how its arms are raised, in each pose */
-.fresh-home .fresh-mascot[data-f="t1"] { --fm-yaw: 16deg; --fm-arm: 158deg; }
-.fresh-home .fresh-mascot[data-f="t2"] { --fm-yaw: 60deg; --fm-arm: 166deg; }
-.fresh-home .fresh-mascot[data-f="t3"] { --fm-yaw: 110deg; --fm-arm: 172deg; }
-.fresh-home .fresh-mascot[data-f="t4"] { --fm-yaw: 160deg; --fm-arm: 178deg; --fm-stretch: 1.5; --fm-out: 7; }
-.fresh-home .fresh-mascot[data-f="hangA"] { --fm-yaw: 160deg; --fm-arm: 180deg; --fm-stretch: 2.05; --fm-out: 7.4; }
-.fresh-home .fresh-mascot[data-f="fallA"] { --fm-yaw: -20deg; --fm-arm: 132deg; }
-.fresh-home .fresh-mascot[data-f="lie"] { --fm-yaw: -14deg; }
 /* sitting: legs out in front, hands on the edge (each leg and shoe is placed from its hip, 5.4 units down) */
 .fresh-home .fresh-mascot[data-f="sit"] .fm-av .fa-stage { translate: 0 calc(var(--u) * 2); }
 .fresh-home .fresh-mascot[data-f="sit"] .fm-av .fa-leg { transform: translate3d(0, calc(var(--u) * .2), calc(var(--u) * 2.4)) rotateX(-90deg); }
 .fresh-home .fresh-mascot[data-f="sit"] .fm-av .fa-shoe { transform: translate3d(0, calc(var(--u) * -.3), calc(var(--u) * 4.4)) rotateX(-90deg); }
 .fresh-home .fresh-mascot[data-f="sit"] .fm-av :is(.fa-arm-l, .fa-arm-r) { rotate: x -38deg; }
-/* in the air and hanging: arms up, out to the sides, clear of the head */
-.fresh-home .fresh-mascot:is([data-f^="t"], [data-f="hangA"], [data-f="fallA"]) .fm-av .fa-arm-l { --x: calc(-1 * var(--fm-out, 6.2)) !important; rotate: z var(--fm-arm, 150deg); scale: 1 var(--fm-stretch, 1); }
-.fresh-home .fresh-mascot:is([data-f^="t"], [data-f="hangA"], [data-f="fallA"]) .fm-av .fa-arm-r { --x: var(--fm-out, 6.2) !important; rotate: z calc(-1 * var(--fm-arm, 150deg)); scale: 1 var(--fm-stretch, 1); }
-.fresh-home .fresh-mascot.is-hang .fm-av { animation: fm-shake .12s steps(2) infinite; }
-.fresh-home .fresh-mascot.is-hang .fm-av :is(.fa-leg, .fa-shoe) { animation: fm-kick .36s steps(1) infinite; }
-.fresh-home .fresh-mascot.is-hang .fm-av .fa-leg-r > b { animation-delay: -.18s; }
-@keyframes fm-kick { 0% { translate: 0 calc(var(--u) * -.9); } 50% { translate: 0 calc(var(--u) * .3); } }
-.fresh-home .fresh-mascot.is-fall .fm-av .fa-arm-l { animation: fm-flap-l .26s steps(1) infinite; }
-.fresh-home .fresh-mascot.is-fall .fm-av .fa-arm-r { animation: fm-flap-r .26s steps(1) infinite; }
-@keyframes fm-flap-l { 50% { rotate: z 168deg; } }
-@keyframes fm-flap-r { 50% { rotate: z -168deg; } }
-.fresh-home .fresh-mascot[data-f="lie"] .fm-av { rotate: -90deg; translate: 0 24%; }
+/* in the air: arms up, out to the sides, clear of the head */
+.fresh-home .fresh-mascot[data-f="t0"] .fm-av .fa-arm-l { --x: -6.2 !important; rotate: z 150deg; }
+.fresh-home .fresh-mascot[data-f="t0"] .fm-av .fa-arm-r { --x: 6.2 !important; rotate: z -150deg; }
 
 /* no mascot on phones */
 @media (max-width: 760px) { .fresh-home .fresh-mascot-layer { display: none; } }

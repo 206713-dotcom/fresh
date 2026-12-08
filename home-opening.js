@@ -1,7 +1,9 @@
-// Fresh homepage opening: a 3D Fresh logo cube centered below the copy.
-// On scroll it descends in place, turns forward once, then rests near the stage bottom before the Browse control.
-// Near the mouse it turns a little to face it. Decorative only.
-// Frames are drawn only while something is still moving; with "reduce motion" the cube stays centered.
+// Fresh homepage opening: a 3D Fresh logo cube centered below the copy, with the mascot sitting on it (home-mascot.js).
+// When the page is first scrolled the cube drops a little and spins once on the spot, and the mascot hops off it and
+// lands back on it. Back at the top it plays backwards. Near the mouse the cube turns a little to face it.
+// It is one short timed move that the scroll only starts: scrolling itself does no work here, and the cube and the
+// mascot stay in their own band between the headline and the Browse button, so they never cover anything.
+// Frames are drawn only while something is still moving; with "reduce motion" the cube stays centered. Decorative only.
 (() => {
   const stage = document.querySelector('[data-roll-stage]');
   const cube = stage?.querySelector('.roll-cube');
@@ -15,24 +17,27 @@
   const mouse = matchMedia('(hover: hover) and (pointer: fine)');
   const PITCH = -16;   // the resting pose: seen a little from above and from the left
   const YAW = -28;
+  const START = 24;    // the move starts once the page has been scrolled this far
+  const TIME = 950;    // and lasts this long, in milliseconds
   const clamp = (n, low, high) => Math.min(high, Math.max(low, n));
   const smooth = (q) => q * q * (3 - 2 * q);
 
   let size = 0;
   let from = [0, 0];      // top left of the cube at the center of its stage
-  let to = [0, 0];        // and when it has landed
-  let end = 1;            // scroll distance of the whole fall
+  let to = [0, 0];        // and when it has dropped
   let stageLeft = 0;
   let stageTop = 0;       // from the top of the page
   let at = [0, 0];
-  let progress = null;
+  let progress = 0;       // 0 at rest at the top, 1 once the move is done
+  let goal = 0;
+  let last = 0;           // the time of the last frame, while the move is playing
   let tilt = [0, 0];
   let tiltTo = [0, 0];
   let frame = 0;
   let needsMeasure = true;
 
-  // Hold the visual center in place and let the cube gather downward speed through the short fall.
-  const along = (q) => [from[0], from[1] + (to[1] - from[1]) * (.75 * q + .25 * q * q)];
+  // The cube drops in the first 60% of the move, so it is waiting when the mascot comes down
+  const along = (q) => [from[0], from[1] + (to[1] - from[1]) * smooth(clamp(q / .6, 0, 1))];
 
   function measure() {
     size = cube.offsetWidth;
@@ -41,7 +46,7 @@
     if (compact.matches) {
       stage.style.height = `${size * 2.025}px`;
     } else {
-      // Reserve the avatar's measured visible rise, plus a small allowance for its leap and a taller hat.
+      // Reserve the avatar's measured visible rise, plus a small allowance for its hop and a taller hat.
       reserve = Math.max(1.3, (Number.isFinite(window.FreshRoll?.rise) ? window.FreshRoll.rise : 1.1) + .22);
       stage.style.height = `${(reserve + 1.55) * size}px`;
     }
@@ -59,28 +64,26 @@
       to = [from[0], floor];
     }
     shadow.style.transform = `translate3d(${(to[0] - .3 * size).toFixed(1)}px, ${(to[1] + 1.03 * size).toFixed(1)}px, 0)`;
-    // Let the cube finish its short descent within the first 55% of its physical travel.
-    end = Math.max(12, .55 * (to[1] - from[1]));
-    window.FreshRoll = Object.assign(window.FreshRoll || {}, { stage, along, size, end, left: stageLeft + scrollX, top: stageTop, remeasure: scheduleMeasure });
+    window.FreshRoll = Object.assign(window.FreshRoll || {}, { stage, along, size, left: stageLeft + scrollX, top: stageTop, remeasure: scheduleMeasure });
   }
 
-  function paint() {
+  function paint(now) {
     frame = 0;
     if (needsMeasure) {
       needsMeasure = false;
       measure();
     }
     const live = motion.matches;
-    const y = scrollY;   // read before anything below is moved, so the browser need not lay the page out again to answer
-    const target = live ? clamp(y / end, 0, 1) : 0;
-    // Reduced motion returns directly to the exact centered rest pose.
+    goal = live && scrollY > START ? 1 : 0;
     if (!live) {
+      // Reduced motion returns directly to the exact centered rest pose.
       progress = 0;
       tilt = [0, 0];
       tiltTo = [0, 0];
-    } else {
-      // Glide towards the scroll position and pointer tilt instead of jumping.
-      progress = progress === null || Math.abs(target - progress) < .0005 ? target : progress + (target - progress) * .14;
+    } else if (progress !== goal) {
+      // The move plays in real time, whatever the scroll does next
+      const step = (last ? clamp(now - last, 0, 50) : 16) / TIME;
+      progress = goal ? Math.min(1, progress + step) : Math.max(0, progress - step);
     }
     const aim = live ? tiltTo : [0, 0];
     let turning = false;
@@ -89,21 +92,23 @@
       turning = true;
       return value + (aim[i] - value) * .12;
     });
-    if (live && (progress !== target || turning)) frame = requestAnimationFrame(paint);
+    last = live && progress !== goal ? now : 0;
+    if (last || (live && turning)) frame = requestAnimationFrame(paint);
 
     at = along(progress);
     cube.style.transform = `translate3d(${at[0].toFixed(2)}px, ${at[1].toFixed(2)}px, 0)`;
-    // A single end-over-end turn about screen X returns the cube to its logo-up resting pose.
+    // One turn about its own upright axis, so its top stays up for the mascot to land on
     const spin = 360 * smooth(progress);
-    body.style.transform = `rotateX(${(PITCH + tilt[1] - spin).toFixed(2)}deg) rotateY(${(YAW + tilt[0]).toFixed(2)}deg)`;
-    stage.style.setProperty('--p', progress.toFixed(3));
+    body.style.transform = `rotateX(${(PITCH + tilt[1]).toFixed(2)}deg) rotateY(${(YAW + tilt[0] + spin).toFixed(2)}deg)`;
+    shadow.style.opacity = (.3 + .7 * progress * progress).toFixed(3);
     stage.classList.toggle('is-resting', live && progress === 0);
-    window.FreshRoll?.paint?.(progress, at, size, live, tilt, y);
+    window.FreshRoll?.paint?.(progress, at, size, live);
   }
 
+  // On scroll: nothing to do unless the page has just crossed the start line
   function schedule() {
     if (frame) return;
-    if (!needsMeasure && (!motion.matches || (progress === 1 && scrollY >= end) || (progress === 0 && scrollY <= 0))) return;
+    if (!needsMeasure && (!motion.matches || (progress === goal && goal === (scrollY > START ? 1 : 0)))) return;
     frame = requestAnimationFrame(paint);
   }
 

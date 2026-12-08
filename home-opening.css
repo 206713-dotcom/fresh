@@ -1,4 +1,6 @@
-/* FRESH homepage opening: a centered editorial statement above the existing 3D logo cube. */
+/* FRESH homepage opening: a centered editorial statement above the existing 3D logo cube.
+   As the page opens the headline rises line by line, its underline is drawn, the cube drops in and the mascot pops
+   up on it (home-mascot.js). Everything that moves is a transform or an opacity. */
 @font-face {
   font-family: "Bodoni Moda";
   src: url("assets/home/fonts/bodoni-moda-latin-700-normal.woff2") format("woff2");
@@ -15,7 +17,7 @@
 
 .fresh-home .opening {
   --display: "Bodoni Moda", Georgia, "Times New Roman", serif;
-  --cube: clamp(108px, 10.8vw, 150px);
+  --cube: clamp(88px, min(10.8vw, 15.5vh), 150px);   /* by the height too, so the first screen holds it on a short laptop */
   position: relative;
   isolation: isolate;
   display: flex;
@@ -46,10 +48,15 @@
   max-width: 100%;
   margin: 0;
   color: var(--cream);
-  font: 700 clamp(40px, 11.25vw, 168px)/.89 var(--display);
+  font: 700 clamp(40px, min(11.25vw, 17.5vh), 168px)/.89 var(--display);
   letter-spacing: -.045em;
   text-wrap: balance;
 }
+/* Each line sits in a window a little bigger than itself (room for the letters' tops, tails and the underline) */
+.fresh-home .opening h1 .h-line { display: block; overflow: hidden; margin: -.12em -.08em -.24em; padding: .12em .08em .24em; }
+.fresh-home .opening h1 .h-line > span { display: block; animation: open-line .8s cubic-bezier(.2, .75, .2, 1) both; }
+.fresh-home .opening h1 .h-line + .h-line > span { animation-delay: .1s; }
+@keyframes open-line { from { translate: 0 120%; } }
 .fresh-home .opening h1 em { position: relative; display: inline-block; color: var(--lime); font-style: italic; font-weight: 500; }
 /* The peach swash under “revision.” from the live homepage */
 .fresh-home .opening h1 em::after {
@@ -60,7 +67,10 @@
   bottom: -.1em;
   height: .16em;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M3 11C52 4 128 3 197 8' fill='none' stroke='%23f6bb83' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  transform-origin: 0 50%;
+  animation: open-swash .5s cubic-bezier(.3, .7, .3, 1) .72s both;
 }
+@keyframes open-swash { from { scale: 0 1; } }
 .fresh-home .opening-inner > .home-points-area {
   justify-content: center;
   width: 100%;
@@ -106,31 +116,9 @@
   width: min(100%, 800px);
   height: var(--stage-height);
   margin: 16px auto 0;
+  z-index: 0;   /* under the headline, so the cube drops in from behind it */
   pointer-events: none;
 }
-/* One continuous studio ticker runs behind the logo, with the opening itself clipping the viewport edges. */
-.fresh-home .subject-ribbon-layer {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  z-index: 0;
-  width: 100vw;
-  height: 100%;
-  overflow: visible;
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-.fresh-home .subject-ribbon {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  display: block;
-  width: auto;
-  height: 100%;
-  overflow: visible;
-  transform: translateX(-50%);
-}
-.fresh-home .subject-ribbon text { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 .fresh-home .roll-shadow {
   position: absolute;
   z-index: 1;
@@ -140,9 +128,11 @@
   height: calc(.22 * var(--cube));
   border-radius: 50%;
   background: radial-gradient(closest-side, #020907a8, #02090742 55%, transparent);
-  opacity: calc(.3 + .7 * var(--p, 0) * var(--p, 0));
+  opacity: .3;   /* home-opening.js darkens it as the cube drops onto it */
   transform: translateX(-50%);
+  animation: open-shadow .58s cubic-bezier(.5, 0, .9, .5) .3s backwards;
 }
+@keyframes open-shadow { from { opacity: 0; scale: .3; } }
 .fresh-home .roll-cube {
   position: absolute;
   z-index: 2;
@@ -152,13 +142,26 @@
   height: var(--cube);
   perspective: calc(5.5 * var(--cube));
   transform: translateX(-50%);
+  transform-origin: 50% 100%;
+  animation: open-cube 1s linear .3s both;
+}
+/* The cube falls from behind the headline, tumbling once, and settles with two small bounces */
+@keyframes open-cube {
+  0% { translate: 0 -260%; opacity: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
+  14% { opacity: 1; }
+  58% { translate: 0 0; scale: 1.07 .93; animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+  74% { translate: 0 -13%; scale: 1 1; animation-timing-function: cubic-bezier(.5, 0, .8, .5); }
+  88% { translate: 0 0; scale: 1.03 .97; animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+  94% { translate: 0 -3%; scale: 1 1; animation-timing-function: cubic-bezier(.5, 0, .8, .5); }
+  100% { translate: 0 0; opacity: 1; }
 }
 .fresh-home .roll-stage.is-placed .roll-cube { top: 0; left: 0; }
 .fresh-home .roll-stage.is-placed .roll-shadow { top: 0; left: 0; bottom: auto; }
 .fresh-home .roll-bob { position: absolute; inset: 0; transform-style: preserve-3d; }
 .fresh-home .roll-stage.is-resting .roll-bob { animation: roll-bob 5.5s ease-in-out infinite; }
 @keyframes roll-bob { 50% { transform: translateY(-7px); } }
-.fresh-home .roll-body { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(-16deg) rotateY(-28deg); }
+.fresh-home .roll-body { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(-16deg) rotateY(-28deg); animation: open-tumble .58s cubic-bezier(.3, .4, .5, 1) .3s backwards; }
+@keyframes open-tumble { from { rotate: x 300deg; } to { rotate: x 0deg; } }
 .fresh-home .roll-face { position: absolute; inset: 0; backface-visibility: hidden; box-shadow: inset 0 0 0 1px #e4eeb224; }
 .fresh-home .roll-face-front { background: linear-gradient(155deg, #2c5242, #203e32 65%); transform: translateZ(calc(var(--cube) / 2)); }
 .fresh-home .roll-face-back { background: linear-gradient(155deg, #24443a, #1b382d 65%); transform: rotateY(180deg) translateZ(calc(var(--cube) / 2)); }
@@ -189,9 +192,8 @@
   .fresh-home .opening-inner { padding-top: 22px; }
   .fresh-home .opening h1 { font-size: clamp(45px, 15vw, 78px); }
   .fresh-home .roll-stage { --stage-height: calc(2.025 * var(--cube)); margin-top: 26px; }
-  .fresh-home .subject-ribbon { transform: translate(-50%, 61%); }
   .fresh-home .roll-cube { top: calc(.5125 * var(--cube)); }
-  .fresh-home .opening-inner > .browse-link { margin-top: clamp(66px, 18vw, 84px); }
+  .fresh-home .opening-inner > .browse-link { margin-top: clamp(20px, 6vw, 30px); }
   .fresh-home .opening-inner > .home-points-area { margin-top: 8px; padding-top: 9px; }
   .fresh-home .roll-shadow { bottom: 31px; }
 }
@@ -207,5 +209,50 @@
   .fresh-home .site-header .brand > span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fresh-home .roll-stage.is-resting .roll-bob { animation: none; }
+  .fresh-home .roll-stage.is-resting .roll-bob,
+  .fresh-home .opening h1 .h-line > span, .fresh-home .opening h1 em::after,
+  .fresh-home .roll-cube, .fresh-home .roll-body, .fresh-home .roll-shadow { animation: none; }
+}
+
+/* ---------- Christmas (home-festive.js adds these pieces, mid-November to Twelfth Night) ----------
+   Snow falls behind everything in the opening and a string of lights hangs under the header.
+   Only transforms and opacity move; home.css stops it all while the opening is off screen. */
+.fresh-home .festive-snow, .fresh-home .festive-lights { position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; }
+.fresh-home .festive-snow { top: 0; bottom: 0; overflow: hidden; }
+/* Each sheet is one repeating picture of flakes, a tile taller than the opening; it slides down by exactly one tile
+   and starts again, so the loop cannot be seen. The near sheet has bigger flakes and falls faster. */
+.fresh-home .festive-snow i {
+  position: absolute;
+  --tile: 520px;
+  inset: calc(-1 * var(--tile)) 0 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 420' fill='%23f6efd8'%3E%3Ccircle cx='38' cy='44' r='1.8' opacity='.6'/%3E%3Ccircle cx='171' cy='18' r='1.3' opacity='.45'/%3E%3Ccircle cx='302' cy='77' r='2' opacity='.55'/%3E%3Ccircle cx='96' cy='168' r='1.4' opacity='.5'/%3E%3Ccircle cx='232' cy='139' r='1.7' opacity='.6'/%3E%3Ccircle cx='377' cy='203' r='1.3' opacity='.4'/%3E%3Ccircle cx='24' cy='287' r='1.6' opacity='.5'/%3E%3Ccircle cx='158' cy='262' r='2' opacity='.6'/%3E%3Ccircle cx='289' cy='318' r='1.4' opacity='.45'/%3E%3Ccircle cx='401' cy='371' r='1.8' opacity='.55'/%3E%3Ccircle cx='76' cy='392' r='1.3' opacity='.45'/%3E%3Ccircle cx='214' cy='366' r='1.6' opacity='.5'/%3E%3C/svg%3E") 0 0 / var(--tile) var(--tile);
+  animation: festive-fall 26s linear infinite;
+  will-change: transform;
+}
+.fresh-home .festive-snow i:last-child {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 420' fill='%23f6efd8'%3E%3Ccircle cx='112' cy='61' r='3' opacity='.75'/%3E%3Ccircle cx='331' cy='128' r='2.6' opacity='.7'/%3E%3Ccircle cx='57' cy='224' r='3.2' opacity='.8'/%3E%3Ccircle cx='251' cy='247' r='2.7' opacity='.65'/%3E%3Ccircle cx='389' cy='322' r='3' opacity='.75'/%3E%3Ccircle cx='168' cy='381' r='2.6' opacity='.7'/%3E%3C/svg%3E");
+  --tile: 370px;
+  background-position: 90px 0;
+  animation-duration: 15s;
+}
+@keyframes festive-fall { to { transform: translate3d(0, var(--tile), 0); } }
+.fresh-home .festive-lights {
+  top: calc(var(--header-h) + 1px + env(safe-area-inset-top));
+  height: 30px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 144 30'%3E%3Cpath d='M0 3Q72 27 144 3' fill='none' stroke='%23e4eeb2' stroke-opacity='.38' stroke-width='1.3'/%3E%3C/svg%3E") repeat-x 50% 0 / 144px 30px;
+}
+.fresh-home .festive-lights i { position: absolute; inset: 0; animation: festive-twinkle 1.9s ease-in-out infinite alternate; }
+.fresh-home .festive-lights i:first-child {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 144 30'%3E%3Cpath fill='%2347785f' d='M22 8h4v3.4h-4zM118 8h4v3.4h-4z'/%3E%3Cellipse cx='24' cy='16' rx='3.4' ry='4.6' fill='%23f6bb83'/%3E%3Cellipse cx='120' cy='16' rx='3.4' ry='4.6' fill='%23f6efd8'/%3E%3C/svg%3E") repeat-x 50% 0 / 144px 30px;
+}
+.fresh-home .festive-lights i:last-child {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 144 30'%3E%3Cpath fill='%2347785f' d='M70 14.4h4v3.4h-4z'/%3E%3Cellipse cx='72' cy='22.4' rx='3.4' ry='4.6' fill='%23e4eeb2'/%3E%3C/svg%3E") repeat-x 50% 0 / 144px 30px;
+  animation-delay: -1.9s;
+}
+@keyframes festive-twinkle { from { opacity: 1; } to { opacity: .4; } }
+/* room for the lights above the headline */
+.is-festive .fresh-home .opening-inner { padding-top: 38px; }
+@media (prefers-reduced-motion: reduce) {
+  .fresh-home .festive-snow { display: none; }
+  .fresh-home .festive-lights i { animation: none; }
 }
