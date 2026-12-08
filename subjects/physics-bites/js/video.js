@@ -417,6 +417,7 @@
         return;
       }
       if (q.type === 'num' || q.type === 'try') {
+        if (!PB.grade.numbers(txt).length) { bot(`<p>Type your answer as a number${q.u ? ', with the unit (' + esc(q.u) + ')' : ''}.</p>`); composer(true, 'Your answer'); return; }
         const r = PB.grade.num(txt, q.n, q.u); cur.tries++;
         if (r.ok) { if (q.type !== 'try') { asked++; right++; score(); } contBtn(bot(`<p><b class="ok">✓ Right${r.note ? '' : '!'}</b> ${esc(r.note || '')}</p>${q.type === 'try' ? '<p>Now watch the method.</p>' : stepsHTML(q)}`, 'good')); closeAsk2(); return; }
         if (cur.tries < 2 && q.type !== 'try') { bot(`<p><b class="no">Not quite.</b> ${esc(r.note || 'Check your working and try once more.')}</p>`, 'bad'); composer(true, 'Try again'); return; }
