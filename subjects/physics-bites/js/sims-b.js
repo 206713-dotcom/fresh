@@ -7,6 +7,9 @@
   const FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif';
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const minus = (s) => String(s).replace('-', '−');
+  /* Night picture: magnet poles are deep tints (solid, so what is behind stays hidden) with bright outlines and letters;
+     PANEL is a lighter indigo for solid objects such as the lamp and the metal plate */
+  const NPOLE = '#3b293f', SPOLE = '#243054', PANEL = '#2b3175';
   /* n significant figures, keeping trailing zeros (0.200, 30.0) */
   function sf(x, n) {
     if (!isFinite(x)) return '∞';
@@ -48,7 +51,7 @@
       k.choice([['t', 'Transverse'], ['l', 'Longitudinal'], ['s', 'Stationary']], mode, (v) => { mode = v; if (v === 's') snap(); });
       const fq = k.slider('Frequency', 0.5, 3, 0.1, 1, (v) => v.toFixed(1) + ' Hz', () => { if (mode === 's') snap(); });
       const am = k.slider('Amplitude', 0.1, 0.5, 0.05, 0.3, (v) => v.toFixed(2) + ' m');
-      const BEAD = '#93a6ee';
+      const BEAD = '#6f8fd0';
       return {
         frame(dt, t) {
           k.clear();
@@ -81,7 +84,7 @@
               k.line(X0, YC, X1, YC, C.grid, 1);
               const N = 41, H = 20, p = [];
               for (let i = 0; i < N; i++) { const x = X0 + (X1 - X0) * i / (N - 1); p.push([x, YC - A * Math.sin(w * t - TAU * (x - X0) / lp)]); }
-              poly(k, p, '#c9d3f7', 2);
+              poly(k, p, 'rgba(127,180,255,0.32)', 2);
               p.forEach(([x, y], i) => { if (i !== H) k.circle(x, y, 4.5, BEAD); });
               const [hx, hy] = p[H];
               dashed(k, [4, 4], () => k.line(hx, YC - A - 6, hx, YC + A + 6, C.soft, 1.2));
@@ -122,7 +125,7 @@
       const ang = k.slider('Angle of incidence', 0, 89, 1, 35, (v) => v + '°');
       const mat = k.choice([['water', 'Water'], ['glass', 'Glass'], ['diamond', 'Diamond']], 'glass');
       const dir = k.choice([['in', 'Air → material'], ['out', 'Material → air']], 'in');
-      const OX = 300, OY = 168, L = 160, TINT = '#dfe7f8';
+      const OX = 300, OY = 168, L = 160, TINT = '#1d2648';
       function ray(x1, y1, x2, y2, w, alpha) {
         k.ctx.globalAlpha = alpha;
         k.line(x1, y1, x2, y2, C.blue, w);
@@ -140,7 +143,7 @@
           const s = n1 * Math.sin(i) / n2, tir = s > 1, r = tir ? 0 : Math.asin(s), crit = Math.asin(1 / n);
           k.clear();
           k.rect(0, out ? 0 : OY, 600, out ? OY : H - OY, TINT);
-          k.line(0, OY, 600, OY, '#9fb2da', 2);
+          k.line(0, OY, 600, OY, 'rgba(127,180,255,0.55)', 2);
           const ml = `${name}  (n = ${n.toFixed(2)})`;
           k.text(out ? ml : 'Air  (n = 1.00)', 16, 22, C.ink, 14, 'left', 600);
           k.text(out ? 'Air  (n = 1.00)' : ml, 16, H - 20, C.ink, 14, 'left', 600);
@@ -193,7 +196,7 @@
           const v = atInf ? Infinity : u * F / (u - F), m = atInf ? Infinity : -v / u;
           k.clear();
           k.line(0, AY, 600, AY, C.line, 1.5);
-          ctx.beginPath(); ctx.ellipse(LX, AY, 11, 150, 0, 0, TAU); ctx.fillStyle = 'rgba(13,148,136,0.10)'; ctx.fill();
+          ctx.beginPath(); ctx.ellipse(LX, AY, 11, 150, 0, 0, TAU); ctx.fillStyle = 'rgba(95,214,200,0.14)'; ctx.fill();
           ctx.strokeStyle = C.teal; ctx.lineWidth = 2; ctx.stroke();
           for (const q of [-2, -1, 1, 2]) {
             const x = LX + q * FP; k.line(x, AY - 5, x, AY + 5, C.soft, 2);
@@ -265,7 +268,7 @@
         ph[key] = ((ph[key] || 0) + Math.min(320, 80 * I) * dt) % SP;
         for (let s = ph[key]; s < path.tot; s += SP) { const [x, y] = at(path, s); k.circle(x, y, 3.2, C.blue); }
       }
-      function res(x, y, vert) { if (vert) k.rect(x - 12, y - 32, 24, 64, '#fff', C.ink, 2); else k.rect(x - 32, y - 12, 64, 24, '#fff', C.ink, 2); }
+      function res(x, y, vert) { if (vert) k.rect(x - 12, y - 32, 24, 64, C.paper, C.ink, 2); else k.rect(x - 32, y - 12, 64, 24, C.paper, C.ink, 2); }
       function sideLabels(x, name, V, I) {
         k.text(name, x + 20, BY - 20, C.ink, 13, 'left', 600);
         k.text(sf(V, 3) + ' V', x + 20, BY, C.green, 13, 'left', 700);
@@ -290,7 +293,7 @@
           k.text('+', L - 34, BY - 9, C.ink, 15, 'center', 700); k.text('−', L - 34, BY + 9, C.ink, 15, 'center', 700);
           k.text(V.toFixed(1) + ' V', L + 30, BY, C.ink, 14, 'left', 700);
           // ammeter in the main line
-          k.circle(AX, T, 15, '#fff', C.ink, 2); k.text('A', AX, T + 1, C.ink, 14, 'center', 700);
+          k.circle(AX, T, 15, C.paper, C.ink, 2); k.text('A', AX, T + 1, C.ink, 14, 'center', 700);
           k.text(sf(I, 3) + ' A', AX, T + 30, C.blue, 13, 'center', 700);
           if (ser) {
             res(340, T); res(R, BY, true);
@@ -329,15 +332,15 @@
           if (!moving) { y = target; vy = 0; }
           const ctx = k.ctx, wy = CY + y;
           k.clear();
-          k.rect(40, 56, 120, 224, '#f9dfe0', C.red, 2); k.text('N', 100, 168, C.red, 40, 'center', 800);
-          k.rect(440, 56, 120, 224, '#dfe6fb', C.blue, 2); k.text('S', 500, 168, C.blue, 40, 'center', 800);
+          k.rect(40, 56, 120, 224, NPOLE, C.red, 2); k.text('N', 100, 168, C.red, 40, 'center', 800);
+          k.rect(440, 56, 120, 224, SPOLE, C.blue, 2); k.text('S', 500, 168, C.blue, 40, 'center', 800);
           if (B > 0) {
             ctx.globalAlpha = 0.25 + 0.75 * B;
             for (const fy of [80, 124, 168, 212, 256]) { k.line(160, fy, 440, fy, C.teal, 1.5); k.arrow(378, fy, 398, fy, C.teal, 1.5); }
             ctx.globalAlpha = 1;
             k.text('field', 166, 68, C.teal, 12, 'left', 600);
           }
-          k.circle(CX, wy, 20, '#fff', C.blue, 3);
+          k.circle(CX, wy, 20, C.paper, C.blue, 3);
           if (I > 0) k.circle(CX, wy, 5.5, C.blue);
           else if (I < 0) { k.line(CX - 9, wy - 9, CX + 9, wy + 9, C.blue, 3); k.line(CX - 9, wy + 9, CX + 9, wy - 9, C.blue, 3); }
           if (F > 0) {
@@ -362,7 +365,7 @@
     try: 'Push the magnet in fast, then slowly, and compare the needle.',
     build(k) {
       k.aspect = 0.62;
-      const C = k.C, AY = 140, ML = 150, MH = 36, CU = '#b5651d', CUB = '#e2b48c', COIL = [];
+      const C = k.C, AY = 140, ML = 150, MH = 36, CU = '#e39a5f', CUB = '#7a5236', COIL = [];
       for (let x = 322; x <= 482; x += 16) COIL.push(x);
       const XC = 402, REST = 40, IN = XC - ML / 2, PXPS = 500; // 1 px = 2 mm, so 1 m/s = 500 px/s
       const flux = (m) => { const c = m + ML / 2; let s = 0; for (const x of COIL) { const d = (x - c) / 46; s += 1 / Math.pow(1 + d * d, 1.5); } return s; };
@@ -397,7 +400,7 @@
           // wires and meter
           poly(k, [[X0, AY + 44], [X0, 322], [326, 322]], CU, 2);
           poly(k, [[X1, AY + 44], [X1, 322], [478, 322]], CU, 2);
-          ctx.fillStyle = '#fff'; ctx.strokeStyle = C.line; ctx.lineWidth = 2;
+          ctx.fillStyle = C.paper; ctx.strokeStyle = C.line; ctx.lineWidth = 2;
           ctx.beginPath(); ctx.roundRect ? ctx.roundRect(326, 270, 152, 94, 10) : ctx.rect(326, 270, 152, 94); ctx.fill(); ctx.stroke();
           const PX = XC, PY = 352;
           ctx.strokeStyle = C.soft; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(PX, PY, 54, -Math.PI / 2 - 60 * DEG, -Math.PI / 2 + 60 * DEG); ctx.stroke();
@@ -411,8 +414,8 @@
           // coil back halves, magnet, coil front halves
           ctx.lineWidth = 2; ctx.strokeStyle = CUB;
           for (const x of COIL) { ctx.beginPath(); ctx.ellipse(x, AY, 8, 44, 0, Math.PI / 2, Math.PI * 1.5); ctx.stroke(); }
-          k.rect(mx, AY - MH / 2, ML / 2, MH, C.blue); k.rect(mx + ML / 2, AY - MH / 2, ML / 2, MH, C.red);
-          k.text('S', mx + ML / 4, AY + 1, '#fff', 18, 'center', 800); k.text('N', mx + ML * 0.75, AY + 1, '#fff', 18, 'center', 800);
+          k.rect(mx, AY - MH / 2, ML / 2, MH, SPOLE, C.blue, 2); k.rect(mx + ML / 2, AY - MH / 2, ML / 2, MH, NPOLE, C.red, 2);
+          k.text('S', mx + ML / 4, AY + 1, C.blue, 18, 'center', 800); k.text('N', mx + ML * 0.75, AY + 1, C.red, 18, 'center', 800);
           ctx.lineWidth = 2.5; ctx.strokeStyle = CU;
           for (const x of COIL) { ctx.beginPath(); ctx.ellipse(x, AY, 8, 44, 0, -Math.PI / 2, Math.PI / 2); ctx.stroke(); }
           const e = Math.abs(emf) < 0.05 ? 0 : emf;
@@ -468,10 +471,10 @@
             k.arrow(gx - ux, gy - uy, gx + ux, gy + uy, C.ink, 1.6);
           }
           ctx.globalAlpha = 1;
-          for (const q of qs) { k.circle(q.x, q.y, 17, q.s > 0 ? C.red : C.blue); k.text(q.s > 0 ? '+' : '−', q.x, q.y + 1, '#fff', 22, 'center', 800); }
+          for (const q of qs) { k.circle(q.x, q.y, 17, q.s > 0 ? C.red : C.blue); k.text(q.s > 0 ? '+' : '−', q.x, q.y + 1, C.onFill, 22, 'center', 800); }
           const [ex, ey] = E(test.x, test.y), m = Math.hypot(ex, ey);
           if (m > 0) { const len = Math.min(80, 30 * Math.log10(1 + m / 300)); k.arrow(test.x, test.y, test.x + ex / m * (len + 8), test.y + ey / m * (len + 8), C.orange, 3); }
-          k.circle(test.x, test.y, 7.5, '#fff', C.ink, 1.5); k.text('+', test.x, test.y + 0.5, C.ink, 12, 'center', 800);
+          k.circle(test.x, test.y, 7.5, C.paper, C.ink, 1.5); k.text('+', test.x, test.y + 0.5, C.ink, 12, 'center', 800);
           k.text('test charge', test.x + 12, test.y - 14, C.soft, 12, 'left', 600);
           k.readout(`Field at the test charge <b>${fmtE(m)} N/C</b> · Charges <b>${pair.value === 'pm' ? '+5 nC and −5 nC' : '+5 nC each'}</b> · Arrows <b>3 cm</b> apart`);
           return false;
@@ -559,7 +562,7 @@
         const d = img.data, w = TAU * 0.8 * t;
         for (let q = 0, p = 0; q < kr1.length; q++, p += 4) {
           const v = (Math.cos(kr1[q] - w) + Math.cos(kr2[q] - w) + 2) / 4; // 0 trough … 1 crest
-          d[p] = 240 - 193 * v; d[p + 1] = 244 - 153 * v; d[p + 2] = 253 - 19 * v; d[p + 3] = 255;
+          d[p] = 16 + 82 * v; d[p + 1] = 19 + 120 * v; d[p + 2] = 47 + 165 * v; d[p + 3] = 255; // dark trough … blue crest
         }
         octx.putImageData(img, 0, 0);
       }
@@ -571,23 +574,23 @@
           k.clear();
           ctx.imageSmoothingEnabled = true; ctx.drawImage(off, 0, 0, RW, HH);
           const [y1, y2] = src();
-          for (const yy of [y1, y2]) k.circle(SX, yy, 5, C.ink, '#fff', 2);
+          for (const yy of [y1, y2]) k.circle(SX, yy, 5, C.ink, C.bg, 2);
           // screen strip and brightness graph
-          k.rect(SCX, 0, 18, HH, '#1d1d1f');
+          k.rect(SCX, 0, 18, HH, C.onFill);
           const gr = ctx.createLinearGradient(0, 0, 0, HH);
           scr.forEach((I, n) => gr.addColorStop(clamp((n * 2 + 1) / HH, 0, 1), `rgba(255,226,120,${I.toFixed(3)})`));
           ctx.fillStyle = gr; ctx.fillRect(SCX, 0, 18, HH);
-          k.rect(462, 0, 138, HH, '#fff'); k.line(462, 0, 462, HH, C.line, 1);
+          k.rect(462, 0, 138, HH, C.paper); k.line(462, 0, 462, HH, C.line, 1);
           const pts = scr.map((I, n) => [470 + I * 110, n * 2 + 1]);
           poly(k, pts, C.blue, 2);
           k.line(470, 0, 470, HH, C.grid, 1);
           if (firstMax != null && YM - firstMax < YM - 14) {
             const xb = 590;
             k.line(xb, firstMax, xb, YM, C.ink, 1.5); k.line(xb - 6, firstMax, xb + 6, firstMax, C.ink, 1.5); k.line(xb - 6, YM, xb + 6, YM, C.ink, 1.5);
-            tag(k, 'x', xb - 12, (firstMax + YM) / 2, C.ink, 14, 'center', 700, '#fff');
+            tag(k, 'x', xb - 12, (firstMax + YM) / 2, C.ink, 14, 'center', 700, C.paper);
           }
-          else { tag(k, 'Next bright fringe', 531, HH - 40, C.soft, 12, 'center', 600, '#fff'); tag(k, 'is off the screen', 531, HH - 22, C.soft, 12, 'center', 600, '#fff'); }
-          tag(k, 'Screen', 531, 14, C.ink, 13, 'center', 700, '#fff');
+          else { tag(k, 'Next bright fringe', 531, HH - 40, C.soft, 12, 'center', 600, C.paper); tag(k, 'is off the screen', 531, HH - 22, C.soft, 12, 'center', 600, C.paper); }
+          tag(k, 'Screen', 531, 14, C.ink, 13, 'center', 700, C.paper);
           const x = lam.value * D / sep.value;
           k.readout(`Fringe spacing x = λD/a = <b>${x.toFixed(1)} cm</b> (screen D = <b>${D} cm</b> away)`);
           return true;
@@ -599,13 +602,13 @@
   /* 10. Photoelectric effect --------------------------------------------------------------------------- */
   function band(nm) { return nm < 380 ? 'UV' : nm < 450 ? 'violet' : nm < 495 ? 'blue' : nm < 570 ? 'green' : nm < 590 ? 'yellow' : nm < 620 ? 'orange' : nm <= 750 ? 'red' : 'IR'; }
   function wlRGB(nm) {
-    if (nm < 380) return [124, 77, 255];
-    if (nm > 750) return [139, 26, 26];
+    if (nm < 380) return [160, 120, 255];
+    if (nm > 750) return [215, 80, 80];
     let r = 0, g = 0, b = 0;
     if (nm < 440) { r = (440 - nm) / 60; b = 1; } else if (nm < 490) { g = (nm - 440) / 50; b = 1; }
     else if (nm < 510) { g = 1; b = (510 - nm) / 20; } else if (nm < 580) { r = (nm - 510) / 70; g = 1; }
     else if (nm < 645) { r = 1; g = (645 - nm) / 65; } else r = 1;
-    return [r, g, b].map((c) => Math.round(c * 205));
+    return [r, g, b].map((c) => Math.round(90 + c * 165)); // lifted so every colour reads on the night picture
   }
   PB.sim('photo', {
     title: 'Photoelectric effect',
@@ -640,7 +643,7 @@
             ctx.globalAlpha = 1;
           }
           // lamp
-          k.rect(30, 36, 84, 40, '#3b3f46'); k.rect(LX - 4, LY0 - 2, 6, LY1 - LY0 + 4, col);
+          k.rect(30, 36, 84, 40, PANEL, C.line, 1); k.rect(LX - 4, LY0 - 2, 6, LY1 - LY0 + 4, col);
           k.text('Lamp', 72, 92, C.soft, 12, 'center', 600);
           k.text(`${band(nm) === 'UV' || band(nm) === 'IR' ? band(nm) + ' (invisible)' : band(nm)[0].toUpperCase() + band(nm).slice(1) + ' light'}, ${nm} nm`, 16, 124, col, 14, 'left', 700);
           // photons as short wiggles
@@ -651,7 +654,7 @@
             poly(k, pts, col, 2);
           }
           // plate
-          k.rect(250, PY, 290, 18, '#a7adb6', '#7b818a', 1.5);
+          k.rect(250, PY, 290, 18, '#3a4086', C.soft, 1.5);
           k.text(`${name} plate · work function φ = ${phi} eV`, 395, 302, C.ink, 13, 'center', 600);
           for (const e of elec) k.circle(e.x, e.y, 4, C.blue);
           k.circle(498, 24, 4, C.blue); k.text('electron', 508, 24, C.soft, 12);
