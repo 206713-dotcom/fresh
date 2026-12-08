@@ -1,3 +1,4 @@
+import { mountHistoryLanding } from './history-landing.js?v=2027';
 import { gallerySources, glossary, interpretations, misconceptionQuestions, turningPoints } from './history-gallery-content.js';
 import { documentSets } from './history-mock-sources.js?v=2027';
 import { expandHistoryRecall } from './history-recall-expansion.js?v=section-filters';
@@ -1545,6 +1546,7 @@ const examYear = form.elements.year;
 for (const year of examYears) examYear.insertBefore(new Option(year), examYear.lastElementChild);
 mountBackup(byId('history-progress-backup'), storageKey, state, element, action);
 mountResearchLog(byId('history-research-entries'), state, { element, action, save });
+state.course.year ||= '2027';
 for (const control of form.querySelectorAll('select')) control.value = state.course[control.name] || '';
 form.addEventListener('submit', (event) => {
   event.preventDefault();
@@ -1629,6 +1631,7 @@ function navigate() {
     settings.querySelector('summary').focus({ preventScroll: true });
   }
   if (leavingNotes && target?.id === 'history-topics') byId('history-topics-title').focus({ preventScroll: true });
+  if (view?.id === 'history-home' && target === view) view.scrollTop = 0;
   if (target === view && view) window.scrollTo(0, 0);
   else if (view) target.scrollIntoView();
   const heading = target?.matches('h4') ? target : target?.querySelector('h1, h2, h3');
@@ -1678,11 +1681,19 @@ document.querySelector('.skip').addEventListener('click', (event) => {
   main.focus({ preventScroll: true });
   main.scrollIntoView();
 });
-document.querySelector('.gallery-nav-settings').addEventListener('click', (event) => {
-  if (location.hash === '#history-settings' && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+document.addEventListener('click', (event) => {
+  const settingsLink = event.target.closest('a[href="#history-settings"]');
+  if (settingsLink && location.hash === settingsLink.hash && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
     event.preventDefault();
     navigate();
   }
+});
+mountHistoryLanding({
+  recallQuestions,
+  recallCount: () => misconceptionQuestions.length + recallQuestions.length + questions.length + recallBank().quizzes.length,
+  writtenCount: Object.values(studyTopics).flat().reduce((total, section) => total + section.parts.length, 0),
+  topicTitles,
+  prescribed: prescribed[2027]
 });
 window.addEventListener('hashchange', navigate);
 navigate();
