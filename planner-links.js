@@ -1,10 +1,14 @@
 /* Fresh Planner · where each revision topic lives on its subject site.
    planner-go.js uses this to put "Notes" and "Questions" links on every session and to see when the questions
-   are done. Topics are numbered as in revision-data.js. Every link is a page inside Fresh, opened at the topic.
+   are done, and "Flashcards" and "Video" links where the site has them. Topics are numbered as in revision-data.js.
+   Every link is a page inside Fresh, opened at the topic.
 
    A subject has:
      topics   { topicNumber: [page, ...] }   a page is { name, notes, quiz, both } (both: the questions are on the notes page)
               nset / qset on a page: a [key, value] the site reads to open the right pane, saved as the link is clicked
+              cards / video on a page: its flashcards and its video lesson, where the site can open them at the topic
+              (cset: the [key, value] for the flashcards)
+     deck     the site's flashcards as one deck, for a site that cannot open them at a topic
      need     how many questions finish a topic (a function of the topic's pages where it differs)
      unit     what is being counted, for the small "3/10 questions" label
      count    (pages, since) => a number that grows as the student works on that site. It reads the site's own
@@ -23,7 +27,7 @@
 
   /* ---------- Mathematics and Additional Mathematics: both are courses on the Elements site ---------- */
   const EL = 'subjects/elements/?from=planner#t/';
-  const el = (id, name) => Object.assign(pg(name || '', `${EL}${id}/learn`, `${EL}${id}/practise`), { id });
+  const el = (id, name) => Object.assign(pg(name || '', `${EL}${id}/learn`, `${EL}${id}/practise`), { id, video: `${EL}${id}/watch` });
   const elements = (topics) => ({
     topics, need: 5, unit: 'questions',   // Elements questions have several parts each
     count: (pages) => { const p = obj(obj(J('el-learn')).p); return sum(pages.map((x) => (Array.isArray(p[x.id]) ? p[x.id][1] : 0))); },
@@ -61,7 +65,7 @@
 
   /* ---------- Biology: the topic page, then exam practice on that topic ---------- */
   const BI = 'subjects/biology/index.html#';
-  const bi = (n) => { const t = `t${String(n).padStart(2, '0')}`; return Object.assign(pg('', BI + t, `${BI}practice`), { t, qset: ['bio.pr', JSON.stringify({ topic: t, type: '' })] }); };
+  const bi = (n) => { const t = `t${String(n).padStart(2, '0')}`; return Object.assign(pg('', BI + t, `${BI}practice`), { t, qset: ['bio.pr', JSON.stringify({ topic: t, type: '' })], cards: `${BI}flashcards`, cset: ['bio.fcstart', JSON.stringify(t)] }); };
   const biology = {
     topics: each(Array.from({ length: 21 }, (_, i) => i + 1), (n) => [bi(n)]),
     need: 10, unit: 'questions',
@@ -72,7 +76,7 @@
   const CH = 'subjects/chemistry/index.html?from=planner#';
   // how many questions each lecture page has
   const CHQ = { '1-1': 7, '1-2': 6, '2-1': 5, '2-2': 7, '2-3': 7, '2-4': 7, '2-5': 7, '2-6': 7, '2-7': 6, '3-1': 8, '3-2': 7, '3-3': 10, '4-1': 8, '4-2': 5, '5-1': 8, '6-1': 5, '6-2': 8, '6-3': 7, '6-4': 7, '7-1': 8, '7-2': 5, '7-3': 7, '8-1': 7, '8-2': 6, '8-3': 6, '8-4': 5, '8-5': 5, '9-1': 5, '9-2': 5, '9-3': 6, '9-4': 7, '9-5': 7, '9-6': 7, '10-1': 7, '10-2': 6, '10-3': 8, '11-1': 7, '11-2': 7, '11-3': 7, '11-4': 7, '11-5': 8, '11-6': 7, '11-7': 7, '11-8': 9, '12-1': 7, '12-2': 7, '12-3': 7, '12-4': 7, '12-5': 10 };
-  const chT = (n, lecs) => Object.assign(pg('', `${CH}igcse-t${n}`, `${CH}practice-sets/igcse-t${n}`), { lecs: Array.from({ length: lecs }, (_, i) => `${n}-${i + 1}`), sets: `igcse-t${n}/` });   // a whole topic
+  const chT = (n, lecs) => Object.assign(pg('', `${CH}igcse-t${n}`, `${CH}practice-sets/igcse-t${n}`), { lecs: Array.from({ length: lecs }, (_, i) => `${n}-${i + 1}`), sets: `igcse-t${n}/`, video: `${CH}video/igcse-t${n}` });   // a whole topic
   const chL = (id, name) => Object.assign(pg(name || '', `${CH}ci-${id}`), { lecs: [id] });   // one lecture
   const chemistry = {
     topics: {
@@ -82,7 +86,7 @@
       14: [chL('11-1', 'Formulae and functional groups'), chL('11-2', 'Naming organic compounds'), chL('11-3', 'Fuels'), chL('11-4', 'Alkanes'), chL('11-5', 'Alkenes')],
       15: [chL('11-6', 'Alcohols'), chL('11-7', 'Carboxylic acids'), chL('11-8', 'Polymers')], 16: [chT(12, 5)],
     },
-    need: (pages) => Math.min(10, sum(pages.flatMap((x) => x.lecs.map((id) => CHQ[id])))), unit: 'questions',
+    need: (pages) => Math.min(10, sum(pages.flatMap((x) => x.lecs.map((id) => CHQ[id])))), unit: 'questions', deck: `${CH}flashcards`,
     // questions answered on the lecture pages since the link was opened, and ten for each practice set finished
     count: (pages, since) => {
       const L = obj(obj(J('gc.rec')).L), S = obj(J('qps.done'));
@@ -93,7 +97,7 @@
 
   /* ---------- Physics (Twistor): one page per topic; the site remembers which pane to open ---------- */
   const PH = 'subjects/physics/index.html?from=planner#t-gcse-';
-  const ph = (id, name) => Object.assign(pg(name || '', PH + id, PH + id), { id: `gcse-${id}`, nset: ['wl-pane', 'notes'], qset: ['wl-pane', 'practice'] });
+  const ph = (id, name) => Object.assign(pg(name || '', PH + id, PH + id), { id: `gcse-${id}`, nset: ['wl-pane', 'notes'], qset: ['wl-pane', 'practice'], cards: `subjects/physics/index.html?from=planner#cards-gcse-${id}` });
   const physics = {
     topics: {
       0: [ph('measurement')], 1: [ph('suvat')], 2: [ph('mass-weight')], 3: [ph('forces', 'Forces and Hooke’s law'), ph('moments', 'Moments')], 4: [ph('newton')],
@@ -111,8 +115,8 @@
 
   /* ---------- Computer Science: a lesson and a practice round per syllabus section ---------- */
   const CS = 'subjects/igcse-cs/index.html?from=planner#/topic/';
-  const cs = (t, sub, from, to, name) => Object.assign(pg(name || '', `${CS}${t}/learn/${sub}`, `${CS}${t}/practice/${sub}`), { keys: Array.from({ length: to - from + 1 }, (_, i) => `${t}:${from + i}`) });
-  const csAll = (t, to) => Object.assign(pg('', `${CS}${t}/learn/${t}.1`, `${CS}${t}/practice/all`), { keys: Array.from({ length: to + 1 }, (_, i) => `${t}:${i}`) });
+  const cs = (t, sub, from, to, name) => Object.assign(pg(name || '', `${CS}${t}/learn/${sub}`, `${CS}${t}/practice/${sub}`), { keys: Array.from({ length: to - from + 1 }, (_, i) => `${t}:${from + i}`), cards: `${CS}${t}/cards` });
+  const csAll = (t, to) => Object.assign(pg('', `${CS}${t}/learn/${t}.1`, `${CS}${t}/practice/all`), { keys: Array.from({ length: to + 1 }, (_, i) => `${t}:${i}`), cards: `${CS}${t}/cards` });
   const computing = {
     topics: {
       0: [cs(1, '1.1', 0, 9)], 1: [cs(1, '1.2', 10, 16, 'Text, sound and images'), cs(1, '1.3', 17, 24, 'Storage and compression')], 2: [csAll(2, 23)], 3: [cs(3, '3.1', 0, 7)],
@@ -131,7 +135,7 @@
   const DT = 'subjects/design-and-technology/index.html#';
   // the question ids of each lesson, as in the site's content files
   const DTQ = { 'des-process-brief': 'des-pb-1 des-pb-2 des-pb-3 des-pb-4 des-pb-5 des-pb-6 des-process-brief-m7 des-process-brief-m8', 'des-spec': 'des-sp-1 des-sp-2 des-sp-3 des-sp-4 des-sp-5 des-sp-6 des-spec-m7 des-spec-m8', 'des-research': 'des-rs-1 des-rs-2 des-rs-3 des-rs-4 des-rs-5 des-rs-6 des-research-m7 des-research-m8', 'des-ideas': 'des-id-1 des-id-2 des-id-3 des-id-4 des-id-5 des-id-6 des-id-7 des-id-8', 'des-develop': 'des-dv-1 des-dv-2 des-dv-3 des-dv-4 des-dv-5 des-dv-6 des-dv-7 des-dv-8', 'des-sketching': 'des-sk-1 des-sk-2 des-sk-3 des-sk-4 des-sk-5 des-sk-6 des-sk-7 des-sk-8', 'des-ortho': 'des-or-1 des-or-2 des-or-3 des-or-4 des-or-5 des-or-6 des-or-7 des-or-8 des-or-9', 'des-exploded-cad': 'des-ex-1 des-ex-2 des-ex-3 des-ex-4 des-ex-5 des-ex-6 des-ex-7 des-ex-8', 'des-anthro': 'des-an-1 des-an-2 des-an-3 des-an-4 des-an-5 des-an-7 des-an-6 des-anthro-m8', 'des-evaluate': 'des-ev-1 des-ev-2 des-ev-3 des-ev-4 des-ev-5 des-ev-6 des-ev-7 des-ev-8', 'des-sustain': 'des-su-1 des-su-2 des-su-3 des-su-4 des-su-5 des-su-6 des-su-7 des-su-8', 'des-aesthetics': 'des-ae-1 des-ae-2 des-ae-3 des-ae-4 des-ae-5 des-ae-6 des-aesthetics-m7 des-aesthetics-m8', 'mat-timber': 'mat-tb-1 mat-tb-2 mat-tb-3 mat-tb-4 mat-tb-5 mat-tb-6 mat-tb-7 mat-timber-m8', 'mat-hardwoods': 'mat-hw-1 mat-hw-2 mat-hw-3 mat-hw-4 mat-hw-5 mat-hw-6 mat-hw-7 mat-hardwoods-m8', 'mat-softwoods': 'mat-sw-1 mat-sw-2 mat-sw-3 mat-sw-4 mat-sw-5 mat-sw-6 mat-softwoods-m7 mat-softwoods-m8', 'mat-boards': 'mat-bd-1 mat-bd-2 mat-bd-3 mat-bd-4 mat-bd-5 mat-bd-6 mat-bd-7 mat-bd-8', 'mat-ferrous': 'mat-fe-1 mat-fe-2 mat-fe-3 mat-fe-4 mat-fe-5 mat-fe-6 mat-fe-7 mat-fe-8', 'mat-nonferrous': 'mat-nf-1 mat-nf-2 mat-nf-3 mat-nf-4 mat-nf-5 mat-nf-6 mat-nf-7 mat-nf-8', 'mat-thermo': 'mat-tp-1 mat-tp-2 mat-tp-3 mat-tp-4 mat-tp-5 mat-tp-6 mat-tp-7 mat-tp-8', 'mat-thermoset': 'mat-ts2-1 mat-ts2-2 mat-ts2-3 mat-ts2-4 mat-ts2-5 mat-ts2-6 mat-ts2-7 mat-ts2-8', 'mat-composites': 'mat-cp-1 mat-cp-2 mat-cp-3 mat-cp-4 mat-cp-5 mat-cp-6 mat-cp-7 mat-cp-8', 'mat-smart': 'mat-sm-1 mat-sm-2 mat-sm-3 mat-sm-4 mat-sm-5 mat-sm-6 mat-sm-7 mat-sm-8', 'mat-heat': 'mat-ht-1 mat-ht-2 mat-ht-3 mat-ht-4 mat-ht-5 mat-ht-6 mat-ht-7 mat-ht-8 mat-ht-9', 'mak-marking': 'mak-mark-1 mak-mark-2 mak-mark-3 mak-mark-4 mak-mark-5 mak-mark-6 mak-mark-7 mak-marking-m8', 'mak-cutting': 'mak-cut-1 mak-cut-2 mak-cut-3 mak-cut-4 mak-cut-5 mak-cut-6 mak-cut-7 mak-cutting-m8', 'mak-drill-turn': 'mak-dt-1 mak-dt-2 mak-dt-3 mak-dt-4 mak-dt-5 mak-dt-6 mak-dt-7 mak-dt-8', 'mak-forming': 'mak-frm-1 mak-frm-2 mak-frm-3 mak-frm-4 mak-frm-5 mak-frm-6 mak-frm-7 mak-frm-8', 'mak-casting': 'mak-cst-1 mak-cst-2 mak-cst-3 mak-cst-4 mak-cst-5 mak-cst-6 mak-cst-7 mak-casting-m8', 'mak-moulding': 'mak-mld-1 mak-mld-2 mak-mld-3 mak-mld-4 mak-mld-5 mak-mld-6 mak-mld-7 mak-moulding-m8', 'mak-joints': 'mak-jnt-1 mak-jnt-2 mak-jnt-3 mak-jnt-4 mak-jnt-5 mak-jnt-6 mak-jnt-7 mak-jnt-8', 'mak-components': 'mak-cmp-1 mak-cmp-2 mak-cmp-3 mak-cmp-4 mak-cmp-5 mak-cmp-6 mak-cmp-7 mak-cmp-8 mak-cmp-9', 'mak-heat-joining': 'mak-hj-1 mak-hj-2 mak-hj-3 mak-hj-4 mak-hj-5 mak-hj-6 mak-hj-7 mak-hj-8', 'mak-adhesives': 'mak-adh-1 mak-adh-2 mak-adh-3 mak-adh-4 mak-adh-5 mak-adh-6 mak-adh-7 mak-adhesives-m8', 'mak-finish-wood': 'mak-fw-1 mak-fw-2 mak-fw-3 mak-fw-4 mak-fw-5 mak-fw-6 mak-fw-7 mak-fw-8', 'mak-finish-metal': 'mak-fm-1 mak-fm-2 mak-fm-3 mak-fm-4 mak-fm-5 mak-fm-6 mak-fm-7 mak-fm-8', 'mak-technology': 'mak-tec-1 mak-tec-2 mak-tec-3 mak-tec-4 mak-tec-5 mak-tec-6 mak-tec-7 mak-tec-8 mak-tec-9', 'mak-safety': 'mak-saf-1 mak-saf-2 mak-saf-3 mak-saf-4 mak-saf-5 mak-saf-6 mak-saf-7 mak-saf-8', 'mak-production': 'mak-prd-1 mak-prd-2 mak-prd-3 mak-prd-4 mak-prd-5 mak-prd-6 mak-prd-7 mak-prd-8' };
-  const dt = (id, name) => Object.assign(pg(name || '', DT + id), { ids: (DTQ[id] || '').split(' ').filter(Boolean) });
+  const dt = (id, name) => Object.assign(pg(name || '', DT + id), { ids: (DTQ[id] || '').split(' ').filter(Boolean), cards: `${DT}revise/cards/${{ des: 'design', mat: 'materials', mak: 'making' }[id.slice(0, 3)]}` });
   const design = {
     topics: {
       0: [dt('des-process-brief')], 1: [dt('des-spec')], 2: [dt('des-research')], 3: [dt('des-ideas')], 4: [dt('des-develop')], 5: [dt('des-sketching')],
@@ -162,7 +166,7 @@
 
   /* ---------- History: notes and a quiz for each key question ---------- */
   const HI = 'subjects/history.html#';
-  const hi = (notes, quiz) => Object.assign(pg('', HI + notes, quiz ? `${HI}history-quiz/${quiz}` : ''), { q: quiz || '' });
+  const hi = (notes, quiz) => Object.assign(pg('', HI + notes, quiz ? `${HI}history-quiz/${quiz}` : ''), { q: quiz || '', cards: quiz ? `${HI}history-flashcards/${quiz}` : '' });
   const history = {
     topics: Object.assign(each(['versailles', 'league', 'outbreak-1939', 'cold-war', 'containment', 'eastern-europe'], (id) => [hi(`history-topic-${id}`, id)]), {
       6: [hi('history-topic-germany/section-1', 'germany')], 7: [hi('history-topic-germany/section-2', 'germany')], 8: [hi('history-topic-germany/section-3', 'germany')], 9: [hi('history-topic-germany/section-4', 'germany')],
@@ -174,7 +178,8 @@
 
   /* ---------- Economics: the lesson, then multiple-choice practice on each syllabus point ---------- */
   const EC = 'subjects/economics/index.html#';
-  const ec = (notes, codes) => (codes.length > 1 ? [pg('', EC + notes, null), ...codes.map((c) => pg(c, '', `${EC}practice/followup/${c}`))] : [pg('', EC + notes, `${EC}practice/followup/${codes[0]}`)]);
+  const ecCards = (notes) => ({ cards: notes[0] === 'l' ? `${EC}${notes}/cards` : `${EC}flashcards` });
+  const ec = (notes, codes) => (codes.length > 1 ? [Object.assign(pg('', EC + notes, null), ecCards(notes)), ...codes.map((c) => pg(c, '', `${EC}practice/followup/${c}`))] : [Object.assign(pg('', EC + notes, `${EC}practice/followup/${codes[0]}`), ecCards(notes))]);
   const economics = {
     topics: { 0: ec('c1', ['1.1', '1.3', '1.4']), 1: ec('l2873', ['2.1', '2.2', '2.3', '2.4', '2.5']), 2: ec('l2881', ['2.6', '2.7']), 3: ec('l2886', ['2.9', '2.10']), 4: ec('l2892', ['3.1', '3.2']), 5: ec('l2895', ['3.3']), 6: ec('l2902', ['3.4', '3.5', '3.6']), 7: ec('l2912', ['3.7']), 8: ec('l2914', ['4.1', '4.2']), 9: ec('l2919', ['4.3', '4.4']), 10: ec('l2922', ['4.5', '4.6']), 11: ec('l2929', ['4.7']), 12: ec('c5', ['5.1', '5.2', '5.3']), 13: ec('l2939', ['6.1', '6.2']), 14: ec('l2945', ['6.3', '6.4']) },
     need: 10, unit: 'questions',
@@ -190,14 +195,14 @@
       9: [bz('3-3', 'The marketing mix'), bz('3-4', 'Strategy and legal controls')], 10: [bz('4-1', 'Production and productivity'), bz('4-2', 'Technology and sustainable production')], 11: [bz('4-3')], 12: [bz('4-4')], 13: [bz('5-1')], 14: [bz('5-2')],
       15: [bz('5-3', 'The income statement'), bz('5-4', 'Financial position')], 16: [bz('5-4')], 17: [bz('6-1')], 18: [bz('6-3', 'Business and the environment'), bz('6-4', 'Ethics and pressure groups')], 19: [bz('6-2')],
     },
-    need: 5, unit: 'questions',
+    need: 5, unit: 'questions', deck: 'subjects/business/learn/index.html#flashcards',
     count: () => num(obj(J('biz.stats')).c),
   };
 
   /* ---------- Sociology: the topic page lists its lectures, each with notes and five questions ---------- */
   const sociology = {
     topics: each([1, 2, 3, 4, 5, 6, 7], (n) => [pg('', `subjects/sociology/index.html#igcse-t${n}`)]),
-    need: 10, unit: 'questions',
+    need: 10, unit: 'questions', deck: 'subjects/sociology/index.html#flashcards',
     count: () => num(obj(J('soc.stats')).c),
   };
 
@@ -223,7 +228,7 @@
 
   /* ---------- Co-ordinated Sciences: a lesson and a practice tab for each syllabus topic ---------- */
   const CO = 'subjects/coordinated-science/index.html?from=planner#/';
-  const co = (id) => Object.assign(pg('', `${CO}topic/${id}/learn`, `${CO}topic/${id}/practice`), { id });
+  const co = (id) => Object.assign(pg('', `${CO}topic/${id}/learn`, `${CO}topic/${id}/practice`), { id, cards: `${CO}topic/${id}/cards` });
   const coordsci = {
     topics: Object.assign(each(['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'B10', 'B11', 'B12', 'B13', 'B14', 'B15', 'B16', 'B17', 'B18', 'B19', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'C9', 'C10', 'C11', 'C12', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6'], (id) => [co(id)]), { 37: [pg('', `${CO}practicals`, null)] }),
     need: 8, unit: 'questions right', whole: true, quiet: [37],   // the practicals page has no score to read

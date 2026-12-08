@@ -76,15 +76,42 @@ test('a session shows links for its topics', () => {
   assert.match(P.go.html(session('a', 'physics', ['physics:1'])), /data-goset="\[&quot;wl-pane&quot;,&quot;practice&quot;\]"/);
   // two topics: each is named
   assert.match(P.go.html(session('a', 'pe', ['pe:0', 'pe:1'])), /<i>Skeleton, joints and movement<\/i>.*<i>Muscles and levers<\/i>/);
-  // nothing to link: a past paper, a topic with no page, a topic the student added
+  // nothing to link: a past paper, a topic the student added
   assert.equal(P.go.html(session('a', 'pe', [], { k: 'paper' })), '');
-  assert.equal(P.go.html(session('a', 'geography', ['geography:1'])), '');
   assert.equal(P.go.html(session('a', 'pe', ['pe:c1'])), '');
+  // a topic with no page yet, or a subject with no site yet: it says so, with no links
+  const own = P.go.html(session('a', 'geography', ['geography:1']));
+  assert.match(own, /In progress on Fresh\. Revise this one on your own for now\./); assert.doesNotMatch(own, /<a |Ticks itself/);
+  assert.match(P.go.html(session('a', 'art', ['art:0'])), /class="pg-t pg-own"/);
   // a finished session keeps its links, without the counter or the hint
   const done = P.go.html(session('a', 'pe', ['pe:0'], { done: true }));
   assert.match(done, />Questions</); assert.doesNotMatch(done, /Ticks itself|data-gon/);
   // a topic the Planner cannot follow has links and no promise
   assert.doesNotMatch(P.go.html(session('a', 'music', ['music:4'])), /Ticks itself/);
+});
+
+test('flashcards and videos are linked where the site has them', () => {
+  const P = page([]), html = (sid, i) => P.go.html(session('a', sid, [`${sid}:${i}`])), count = (s, re) => (s.match(re) || []).length;
+  // opened at the topic
+  assert.match(html('physics', 1), /href="subjects\/physics\/index\.html\?from=planner#cards-gcse-suvat"[^>]*>Flashcards</);
+  assert.match(html('history', 0), /href="subjects\/history\.html#history-flashcards\/versailles"[^>]*>Flashcards</);
+  assert.match(html('coordsci', 0), /#\/topic\/B1\/cards"[^>]*>Flashcards</);
+  assert.match(html('economics', 1), /#l2873\/cards"[^>]*>Flashcards</);
+  assert.match(html('biology', 0), /#flashcards"[^>]*data-goset="\[&quot;bio\.fcstart&quot;,&quot;\\&quot;t01\\&quot;&quot;\]"[^>]*>Flashcards</);
+  // pages that share a deck show it once: a D&T unit, a Computer Science topic
+  assert.equal(count(html('dt', 10), />Flashcards</g), 1); assert.match(html('dt', 10), /#revise\/cards\/materials"/);
+  assert.equal(count(html('cs', 1), />Flashcards</g), 1);
+  // each Physics page has its own
+  assert.equal(count(html('physics', 3), />Flashcards</g), 2);
+  // a site with one deck for everything
+  assert.match(html('business', 0), /href="subjects\/business\/learn\/index\.html#flashcards"[^>]*>Flashcards</); assert.equal(count(html('business', 0), />Flashcards</g), 1);
+  assert.match(html('sociology', 0), /sociology\/index\.html#flashcards"/);
+  assert.match(html('chemistry', 2), /chemistry\/index\.html\?from=planner#flashcards"/);
+  // videos: every Mathematics topic, and the whole Chemistry topics
+  assert.match(html('maths', 1), /#t\/ig-surds\/watch"[^>]*>Video</);
+  assert.match(html('chemistry', 0), /#video\/igcse-t1"[^>]*>Video</); assert.doesNotMatch(html('chemistry', 2), />Video</);
+  // nothing more to link: Music, English, PE
+  ['music', 'english', 'literature', 'pe'].forEach((sid) => assert.doesNotMatch(html(sid, 0), />Flashcards<|>Video</, sid));
 });
 
 test('questions done after opening the link tick the session, once', () => {

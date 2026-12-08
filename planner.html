@@ -10,19 +10,16 @@
   <link rel="stylesheet" href="points.css?v=5">
   <link rel="stylesheet" href="planner.css?v=1">
   <link rel="stylesheet" href="revision.css?v=4">
-  <link rel="stylesheet" href="planner-start.css?v=10">
-  <link rel="stylesheet" href="strength.css?v=1">
+  <link rel="stylesheet" href="planner-start.css?v=11">
   <!-- first visit: cover the page straight away, so the setup does not flash in after it (planner-start.js) -->
   <script>try{var s=JSON.parse(localStorage.getItem('fresh:plan-start')||'null'),r=localStorage.getItem('fresh:revision')||'';if(!(s&&(s.done||s.skipped))&&!/"plan":\[\{/.test(r)){document.documentElement.classList.add('ps-first');setTimeout(function(){if(!window.FreshStart)document.documentElement.classList.remove('ps-first')},5000)}}catch(e){}</script>
   <script defer src="revision-data.js?v=4"></script>
   <script defer src="planner-syllabus.js?v=2"></script>
-  <script defer src="strength-data.js?v=1"></script>
-  <script defer src="planner-links.js?v=2"></script>
-  <script defer src="planner-go.js?v=1"></script>
-  <script defer src="planner.js?v=4"></script>
+  <script defer src="planner-links.js?v=3"></script>
+  <script defer src="planner-go.js?v=2"></script>
+  <script defer src="planner.js?v=5"></script>
   <script defer src="revision.js?v=6"></script>
-  <script defer src="planner-start.js?v=10"></script>
-  <script defer src="strength.js?v=1"></script>
+  <script defer src="planner-start.js?v=11"></script>
 </head>
 <body class="planner">
   <a class="skip" href="#main">Skip to content</a>
@@ -56,7 +53,6 @@
       <div class="pl-tabs" role="tablist" aria-label="Planner">
         <button type="button" role="tab" id="tab-home" data-tab="home" aria-controls="pl-home" aria-selected="true">Overview</button>
         <button type="button" role="tab" id="tab-revise" data-tab="revise" aria-controls="pl-revise" aria-selected="false" tabindex="-1">Schedule</button>
-        <button type="button" role="tab" id="tab-strength" data-tab="strength" aria-controls="pl-strength" aria-selected="false" tabindex="-1">Strength test</button>
         <button type="button" role="tab" id="tab-tracker" data-tab="tracker" aria-controls="pl-tracker" aria-selected="false" tabindex="-1">Timer</button>
       </div>
     </div></div>
@@ -80,11 +76,6 @@
     <!-- Revision schedule (revision.js) -->
     <section id="pl-revise" class="pl-panel" role="tabpanel" aria-labelledby="tab-revise" hidden>
       <div id="rvApp" class="rv-app"><p class="pl-empty">Loading the revision schedule…</p></div>
-    </section>
-
-    <!-- Strength test: a short check for each subject (strength.js) -->
-    <section id="pl-strength" class="pl-panel" role="tabpanel" aria-labelledby="tab-strength" hidden>
-      <div id="stApp"></div>
     </section>
 
     <!-- Study tracker -->

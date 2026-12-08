@@ -4,7 +4,6 @@
    spread out or packed in), then hands the answers to the Revision schedule (revision.js), which builds the sessions.
    The band and the Overview show what the Planner (fresh:planner) and the Revision schedule (fresh:revision) have
    saved. On the Overview's day a student ticks sessions, and adds and ticks to-do tasks (kept by planner.js).
-   FreshStart.rate() takes a Strength test result (strength.js) into the schedule and rebuilds it.
    The answers are saved in this browser only (localStorage key fresh:plan-start). No names, no server. */
 (function () {
   'use strict';
@@ -135,7 +134,6 @@
       plan: Array.isArray(o.plan) ? o.plan.filter((x) => x && isDay(x.d) && BY[x.s]) : [] };
   }
   const getTasks = () => { const o = read(PKEY) || {}; return Array.isArray(o.tasks) ? o.tasks.filter((x) => x && isDay(x.date) && typeof x.text === 'string') : []; };
-  const tested = () => { const o = read('fresh:strength'); return o && typeof o === 'object' ? o : {}; };   // Strength test results (strength.js)
   function topicName(R, id) {
     const [sid, i] = String(id).split(':'), s = BY[sid]; if (!s) return 'Topic';
     if (/^\d+$/.test(i)) return (s.topics[+i] || 'Topic').split(' | ')[0];
@@ -215,10 +213,10 @@
       ${xs.length ? `<div class="pl-row ps-dayacts"><button type="button" class="pl-btn" data-ps="openday">${sel === t ? 'Start today’s sessions' : 'Open this day in the schedule'}</button></div>` : ''}`;
 
     // subjects: how far each one is through its sessions
-    const also = A.mine.filter((id) => !R.subs[id]).map((id) => BY[id].name), ST = tested(), bank = window.FRESH_STRENGTH || {};
+    const also = A.mine.filter((id) => !R.subs[id]).map((id) => BY[id].name);
     const subHtml = subs.length ? `<section class="pl-card ps-subcard"><div class="pl-row"><h2>My subjects</h2><button type="button" class="pl-chip" data-ps="change">Change my plan</button></div>
       <ul class="ps-subs">${subs.map((id) => { const s = BY[id], all = R.plan.filter((x) => x.s === id), d = all.filter((x) => x.done).length, got = Object.values(R.topics[id] || {}).filter((v) => +v === 3).length, hard = Object.values(R.topics[id] || {}).filter((v) => +v === 1).length;
-        return `<li style="--hue:${s.hue}"><i class="ps-dot"></i><b>${esc(s.name)}<em class="ps-tag ps-tag-${[1, 2, 3].includes(+R.subs[id].pri) ? +R.subs[id].pri : 2}">${['Confident', 'Getting there', 'Need work'][([1, 2, 3].includes(+R.subs[id].pri) ? +R.subs[id].pri : 2) - 1]}</em></b><span class="rv-bar"><i style="width:${all.length ? (d / all.length * 100).toFixed(0) : 0}%"></i></span><small>${d} / ${all.length} sessions${got ? ` · ${got} topic${got === 1 ? '' : 's'} got` : ''}${hard ? ` · ${hard} hard` : ''}${ST[id] && ST[id].total ? ` · test ${Math.round(ST[id].right / ST[id].total * 100)}%` : ''}</small>${(bank[id] || []).length ? `<button type="button" class="pl-chip ps-test" data-pstest="${id}">${ST[id] ? 'Test again' : 'Test me'}<span class="visually-hidden"> on ${esc(s.name)}</span></button>` : '<span></span>'}${s.url ? `<a href="${esc(s.url)}">Revise<span class="visually-hidden"> ${esc(s.name)} on Fresh</span></a>` : '<span></span>'}</li>`; }).join('')}</ul>
+        return `<li style="--hue:${s.hue}"><i class="ps-dot"></i><b>${esc(s.name)}<em class="ps-tag ps-tag-${[1, 2, 3].includes(+R.subs[id].pri) ? +R.subs[id].pri : 2}">${['Confident', 'Getting there', 'Need work'][([1, 2, 3].includes(+R.subs[id].pri) ? +R.subs[id].pri : 2) - 1]}</em></b><span class="rv-bar"><i style="width:${all.length ? (d / all.length * 100).toFixed(0) : 0}%"></i></span><small>${d} / ${all.length} sessions${got ? ` · ${got} topic${got === 1 ? '' : 's'} got` : ''}${hard ? ` · ${hard} hard` : ''}</small>${s.url ? `<a href="${esc(s.url)}">Revise<span class="visually-hidden"> ${esc(s.name)} on Fresh</span></a>` : '<span class="ps-soon">In progress</span>'}</li>`; }).join('')}</ul>
       ${also.length ? `<p class="pl-note">Not in this plan: ${esc(also.join(', '))}.</p>` : ''}</section>` : '';
 
     const html = `${has ? '' : `<section class="ps-invite"><div><h2>Build your plan in a minute</h2><p>Tell Fresh your subjects and how much time you have. It lays out every topic and past paper on this calendar, finished before your mocks.</p></div><button type="button" class="ps-btn" data-ps="setup">Build my plan</button></section>`}
@@ -231,12 +229,11 @@
         <section class="pl-card ps-dayp" aria-live="polite">${dayHtml}</section>
       </div>${subHtml}
       <div class="ps-quick"><button type="button" class="ps-q" data-ps="tab:revise"><b>Schedule</b><span>Every session, your topic checklist, rebuild</span></button>
-        <button type="button" class="ps-q" data-ps="tab:strength"><b>Strength test</b><span>${subs.filter((id) => ST[id]).length ? `${subs.filter((id) => ST[id]).length} of ${plural(subs.length, 'subject')} tested` : 'A short quiz per subject that tunes your plan'}</span></button>
         <button type="button" class="ps-q" data-ps="tab:tracker"><b>Timer</b><span>Time a session and see your week</span></button></div>`;
     // only redraw when something changed, and put back the focus and anything half typed
     if (html === drawn) return;
     const on = document.activeElement, box = $('#psTask'), typed = box && drawnSel === sel ? box.value : '';
-    const back = on && el.contains(on) ? (on.id ? `#${on.id}` : ['psday', 'pstick', 'pstask', 'psdel', 'pstest', 'ps'].map((k) => (k in on.dataset ? `[data-${k}="${CSS.escape(on.dataset[k])}"]` : '')).find(Boolean)) : '';
+    const back = on && el.contains(on) ? (on.id ? `#${on.id}` : ['psday', 'pstick', 'pstask', 'psdel', 'ps'].map((k) => (k in on.dataset ? `[data-${k}="${CSS.escape(on.dataset[k])}"]` : '')).find(Boolean)) : '';
     el.innerHTML = html; drawn = html; drawnSel = sel;
     if (typed) $('#psTask').value = typed;
     if (back) { const n = $(back, el); if (n) n.focus({ preventScroll: true }); }
@@ -300,7 +297,7 @@
       if (!subs.some((x) => x.id === W.sub)) W.sub = (subs.find((x) => !subState(x).ok) || subs[0]).id;
       const s = BY[W.sub];
       body.innerHTML = `<div class="ps-q4" style="--hue:${s.hue}" data-msub="${s.id}"><h2 id="psTitle" tabindex="-1">${mocks ? `What is in your ${esc(s.name)} mock?` : `What do you want to revise in ${esc(s.name)}?`}</h2>
-        <p class="ps-hint">Tick the topics ${mocks ? 'in your mock' : 'you want to revise'}, then rate each one. <b>Weak</b> topics come first and get a second session.</p>
+        ${coach ? coachHtml(mocks) : `<p class="ps-hint"><b>Untick anything ${mocks ? 'that is not in your mock' : 'you do not need to revise'}</b>, then rate what is left. Weak topics come first and get a second session. <button type="button" class="ps-how-link" data-coach="1">How this page works</button></p>`}
         ${subs.length > 1 ? `<ol class="ps-mrail" aria-label="Your subjects">${subs.map((x) => `<li><button type="button" style="--hue:${x.hue}" data-msubj="${x.id}"${x.id === s.id ? ' aria-current="step"' : ''}${subState(x).ok ? ' class="is-ok"' : ''}><i aria-hidden="true"></i>${esc(x.name)}<span class="visually-hidden">${subState(x).ok ? ', done' : ''}</span></button></li>`).join('')}</ol>` : ''}
         <div class="ps-mbody" data-mbody="${s.id}"></div>
         <div class="ps-nav"><button type="button" class="ps-btn ps-btn-2" data-ps="back">Back</button>
@@ -354,6 +351,18 @@
 
   /* ---------- question 4: what is in the mocks, and how confident in each topic ---------- */
   const RATES = [[1, 'Weak'], [2, 'OK'], [3, 'Strong']];
+  // the three steps of this page, shown until "Got it" (remembered in this browser); each has a small moving picture
+  const TIP = 'fresh:plan-tip4';
+  let coach = (() => { try { return localStorage.getItem(TIP) !== '1'; } catch { return false; } })();
+  function coachHtml(mocks) {
+    const steps = [
+      ['<span class="ps-demo ps-demo-1"><i></i><b>Not on the test</b></span>', `Untick what is not ${mocks ? 'in your mock' : 'on your list'}`, 'Take out what you do not need, so your plan spends its time on what counts.'],
+      [`<span class="ps-demo ps-demo-2">${RATES.map(([, l]) => `<i>${l}</i>`).join('')}</span>`, 'Rate what is left', 'Weak topics come first and get a second session.'],
+      ['<span class="ps-demo ps-demo-3"><i>Next subject</i></span>', 'Go on to your next subject', 'Each subject has its own page.'],
+    ];
+    return `<section class="ps-coach" aria-label="How this page works"><ol>${steps.map(([pic, name, note]) => `<li><span class="ps-coach-pic" aria-hidden="true">${pic}</span><p><b>${name}</b><span>${note}</span></p></li>`).join('')}</ol>
+      <button type="button" class="ps-btn" data-coach="0">Got it</button></section>`;
+  }
   const tids = (s) => s.topics.map((_, i) => `${s.id}:${i}`);
   const partIds = (tid) => { const [sid, i] = tid.split(':'); return SYL.subs(sid, i).map((_, j) => `${tid}.${j}`); };
   const isIn = (id) => !W.skip.has(id);
@@ -401,7 +410,7 @@
           ${parts.length ? `<button type="button" class="ps-mchip" data-mparts="${id}" aria-expanded="false" aria-controls="mp-${s.id}-${i}"></button>` : ''}
           <span class="ps-mrate" role="group" aria-label="How confident are you in ${esc(name)}?">${RATES.map(([v, l]) => `<button type="button" data-mconf="${id}|${v}" data-v="${v}" aria-pressed="false">${l}</button>`).join('')}</span>
           ${parts.length ? `<small class="ps-mleft" data-mleft hidden></small><ul class="ps-mparts" id="mp-${s.id}-${i}" hidden>${parts.map((x, j) => `<li><label><input type="checkbox" data-mpart="${id}.${j}"><span>${esc(x)}</span></label></li>`).join('')}</ul>` : ''}</li>`; };
-    return `<div class="ps-mhead">${W.preset[s.id] ? `<p class="ps-mnote">Filled in from the ${esc(SYL.list)}. Check it against what your teacher said.</p>` : ''}
+    return `<div class="ps-mhead">${W.preset[s.id] ? `<p class="ps-mnote">Filled in from the ${esc(SYL.list)}. Check it against what your teacher said.</p>` : `<p class="ps-mnote ps-mfull" data-mfull hidden>Every topic is ticked. Untick the ones ${W.mode === 'mocks' ? 'that are not in your mock' : 'you do not need to revise'}.</p>`}
       <div class="ps-mtools"><span class="ps-seg" role="group" aria-label="Tick ${esc(s.name)} topics"><button type="button" data-mall="${s.id}|1">Tick all</button><button type="button" data-mall="${s.id}|0">Untick all</button>${gis ? `<button type="button" data-mall="${s.id}|g">GIS list</button>` : ''}</span>
         <span class="ps-mrest" data-mrest="${s.id}"><span></span><span class="ps-seg" role="group" aria-label="Rate the topics not rated yet">${RATES.map(([v, l]) => `<button type="button" data-mfill="${s.id}|${v}">${l}</button>`).join('')}</span></span></div>
       <div class="ps-mpap" role="group" aria-label="Papers you sit"><b>Papers</b>${s.papers.map((p, i) => `<label><input type="checkbox" data-mpap="${s.id}|${i}"${W.pap[s.id].has(i) ? ' checked' : ''}><span>${esc(p)}</span></label>`).join('')}</div></div>
@@ -425,11 +434,13 @@
   function syncSub(sid) {
     const s = BY[sid], st = subState(s), box = $(`.ps-q4[data-msub="${sid}"]`, stage); if (!box) return;
     const rest = $(`[data-mrest="${sid}"]`, box), bar = $('[data-mbar]', box), chip = $(`[data-msubj="${sid}"]`, box), b = $('.ps-nav [data-ps="next"]', box), nx = subAfter(sid);
+    const out = s.topics.length - st.n, full = $('[data-mfull]', box);
+    if (full) full.hidden = out > 0;
     if (bar) bar.style.width = `${st.n ? Math.round(((st.n - st.un) / st.n) * 100) : 0}%`;
     box.classList.toggle('is-ok', st.ok);
     if (rest) { rest.hidden = !st.un; rest.firstElementChild.textContent = st.un === st.n ? 'Rate all as' : 'Rate the rest as'; }
     if (chip) { chip.classList.toggle('is-ok', st.ok); chip.lastElementChild.textContent = st.ok ? ', done' : ''; }
-    $('#psCount').textContent = !st.n ? 'Tick at least one topic.' : !st.pap ? 'Tick at least one paper.' : st.un ? `${st.n - st.un} of ${st.n} rated` : `All ${plural(st.n, 'topic')} rated`;
+    $('#psCount').textContent = !st.n ? 'Tick at least one topic.' : !st.pap ? 'Tick at least one paper.' : `${st.un ? `${st.n - st.un} of ${st.n} rated` : `All ${plural(st.n, 'topic')} rated`}${out ? `, ${out} left out` : ''}`;
     // the button says what is missing, then where it goes: the next subject still to do, or on to the free days
     if (b) { b.disabled = !st.ok; b.textContent = !st.n ? 'Tick a topic' : !st.pap ? 'Tick a paper' : st.un ? `Rate ${st.un} more` : nx ? `Next: ${nx.name}` : 'Continue'; }
   }
@@ -565,27 +576,6 @@
       if (on && Array.isArray(x.t)) x.t.forEach((tid) => { const sid = String(tid).split(':')[0]; o.topics = o.topics && typeof o.topics === 'object' ? o.topics : {}; const m = o.topics[sid] = o.topics[sid] && typeof o.topics[sid] === 'object' ? o.topics[sid] : {}; if (!m[tid]) m[tid] = 2; });
     });
   }
-  // a Strength test result: topic ratings ({ 'sid:i': 1 | 2 }) and, if given, a new tier for the subject.
-  // With a plan made, the schedule is rebuilt around them. Returns true when it was rebuilt.
-  function rate(sid, ratings, pri) {
-    if (!BY[sid]) return false;
-    const vals = Object.entries(ratings || {}).filter(([id, v]) => String(id).startsWith(`${sid}:`) && [1, 2].includes(v));
-    let inPlan = false;
-    const ok = patchR((o) => {
-      o.topics = o.topics && typeof o.topics === 'object' ? o.topics : {};
-      const m = o.topics[sid] = o.topics[sid] && typeof o.topics[sid] === 'object' ? o.topics[sid] : {};
-      vals.forEach(([id, v]) => { m[id] = v; });
-      const st = o.setup && typeof o.setup === 'object' ? o.setup : null, sub = st && st.subs && st.subs[sid];
-      if (st && vals.some(([, v]) => v === 1)) st.order = 'weak';
-      if (sub && [1, 2, 3].includes(pri)) sub.pri = pri;
-      inPlan = !!sub && Array.isArray(o.plan) && o.plan.length > 0;
-    });
-    if (ok && inPlan && [1, 2, 3].includes(pri)) { A.pri[sid] = pri; saveA(); }
-    const app = $('#rvApp');
-    if (ok && inPlan && app) { const b = document.createElement('button'); b.hidden = true; b.dataset.act = 'rebuild'; app.append(b); b.click(); b.remove(); }
-    later();
-    return !!(ok && inPlan && app);
-  }
 
   /* ---------- events ---------- */
   function validStep() {
@@ -600,7 +590,6 @@
   document.addEventListener('click', (e) => {
     const d = e.target.closest('[data-psday]'); if (d) { sel = d.dataset.psday; if (sel.slice(0, 7) !== ym) ym = sel.slice(0, 7); home(); const b = $(`[data-psday="${sel}"]`); if (b) b.focus({ preventScroll: true }); return; }
     const del = e.target.closest('[data-psdel]'); if (del) { if (TK()) TK().remove(del.dataset.psdel); home(); const i = $('#psTask'); if (i) i.focus({ preventScroll: true }); return; }
-    const tst = e.target.closest('[data-pstest]'); if (tst) { if (window.FreshStrength) window.FreshStrength.start(tst.dataset.pstest); return; }
     const pick = e.target.closest('[data-pick]'); if (pick) { const id = pick.dataset.pick; W.mine.has(id) ? W.mine.delete(id) : W.mine.add(id); pick.setAttribute('aria-pressed', W.mine.has(id)); count1(); return; }
     const mode = e.target.closest('[data-mode]'); if (mode) { W.mode = mode.dataset.mode; if ($('#psMock')) W.mock = $('#psMock').value; paint(); $(`[data-mode="${W.mode}"]`).focus({ preventScroll: true }); return; }
     const wk = e.target.closest('[data-weeks]'); if (wk) { W.weeks = +wk.dataset.weeks; wk.parentElement.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === wk)); return; }
@@ -617,6 +606,8 @@
     const mf = e.target.closest('[data-mfill]');
     if (mf) { const [sid, v] = mf.dataset.mfill.split('|'); tids(BY[sid]).filter((id) => isIn(id) && !W.conf[id]).forEach((id) => { W.conf[id] = +v; syncRow(id); }); syncSub(sid); const n = $('.ps-q4 > .ps-nav [data-ps="next"]', stage); if (n && !n.disabled) n.focus({ preventScroll: true }); return; }
     const ms = e.target.closest('[data-msubj]'); if (ms) { W.sub = ms.dataset.msubj; paint(); return; }   // jump to a subject's page
+    const co = e.target.closest('[data-coach]');   // the how-to of the checklist page: "Got it" puts it away, the link brings it back
+    if (co) { coach = co.dataset.coach === '1'; if (!coach) { try { localStorage.setItem(TIP, '1'); } catch { /* it comes back next visit */ } } paint(); return; }
     const fday = e.target.closest('[data-free]');   // from the keyboard (a tap or a drag is handled as it happens, below)
     if (fday) { if (eat) { eat = false; return; } const k = fday.dataset.free; if (e.shiftKey && lastFree) freeRange(lastFree, k, lastOn); else { lastOn = W.off.has(k); freeRange(k, k, lastOn); } lastFree = k; return; }
     const fwd = e.target.closest('[data-fwd]'); if (fwd) { const ds = [...W.days].filter((d) => parseDay(d).getDay() === +fwd.dataset.fwd), on = ds.some((d) => W.off.has(d)); ds.forEach((d) => { if (on) W.off.delete(d); else W.off.add(d); }); paintFree(); return; }
@@ -722,13 +713,13 @@
   stage.addEventListener('drop', (e) => { const t = dragging && e.target.closest && e.target.closest('.ps-tier'); if (!t) return; e.preventDefault(); const id = dragging; dragging = ''; moveTo(id, +t.dataset.tier); });
   // anything ticked, added or rebuilt on the page, in another tab, or while away: show it here too
   ['click', 'change', 'submit'].forEach((ev) => document.addEventListener(ev, (e) => { if (e.target.closest && e.target.closest('.pl-body, .pl-backup')) later(); }));
-  window.addEventListener('storage', (e) => { if (e.key === KEY) A = cleanStart(read(KEY), SUBJ); if ([KEY, RKEY, PKEY, 'fresh:strength', null].includes(e.key)) later(); });
+  window.addEventListener('storage', (e) => { if (e.key === KEY) A = cleanStart(read(KEY), SUBJ); if ([KEY, RKEY, PKEY, null].includes(e.key)) later(); });
   document.addEventListener('planner:tab', later);
   document.addEventListener('planner:data', later);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) later(); });
 
   /* ---------- start ---------- */
-  window.FreshStart = { open: () => open(false), rate, tick: (id) => { tickSession(id, true); refresh(); } };
+  window.FreshStart = { open: () => open(false), tick: (id) => { tickSession(id, true); refresh(); } };
   // someone who already made a schedule in the Revision schedule tab is set up
   if (!A.done && getR().plan.length) { A.done = true; A.mine = Object.keys(getR().subs).filter((id) => BY[id]); A.plan = A.mine.slice(); saveA(); }
   refresh();
