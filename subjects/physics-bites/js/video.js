@@ -134,7 +134,15 @@
     const worked = [].concat(L.worked || [], (D.ideas || []).filter((x) => x.x).map((x) => ({ q: x.x.q, steps: x.x.s, ans: x.x.a })), (L.exam || []).map((e) => ({ q: e.q, steps: e.sol, ans: '' })));
     const workedScene = (w) => {
       add({ k: 'try', q: { type: 'try', html: w.q, n: w.n, u: w.u }, beats: [{ say: 'Here is a question. Try it first: work it out on paper' + (w.n != null ? ' and type your answer in the chat.' : ', then press continue.') }] });
-      add({ k: 'worked', w, beats: [{ say: 'Here is how to do it.' }].concat(w.steps.map((h) => ({ say: sayOf(h) }))).concat(w.ans ? [{ say: 'So the answer is ' + sayOf(w.ans) }] : []) });
+      // a long solution goes over more than one screen (the same sentences, so recordings still match)
+      const cost = (h) => plainOf(h).length + 40, pages = [[]]; let used = cost(w.q);
+      w.steps.forEach((h) => { const c = cost(h); if (pages[pages.length - 1].length && used + c > 620) { pages.push([]); used = 0; } pages[pages.length - 1].push(h); used += c; });
+      let from = 0;
+      pages.forEach((st, pi) => {
+        const last = pi === pages.length - 1;
+        add({ k: 'worked', w: Object.assign({}, w, { steps: st, ans: last ? w.ans : '', cont: pi > 0, from }), beats: (pi ? [] : [{ say: 'Here is how to do it.' }]).concat(st.map((h) => ({ say: sayOf(h) }))).concat(last && w.ans ? [{ say: 'So the answer is ' + sayOf(w.ans) }] : []) });
+        from += st.length;
+      });
     };
     worked.slice(0, 4).forEach(workedScene);
     const genWorked = (d) => { const g = genNew(d, 'num'); if (!g || g.type !== 'num') return null; return { q: g.html, steps: g.steps, ans: esc(PB.sf(g.n, 3) + (g.u ? ' ' + g.u : '')), n: g.n, u: g.u }; };
@@ -170,7 +178,9 @@
     for (let i = 0; i < 5; i++) ask(i % 2 ? (mcs.shift() || nextQ(2)) : nextQ(1 + (i % 3)), ['Question one.', 'Question two.', 'Question three.', 'Question four.', 'Last one.'][i]);
     chap('Summary', 'To sum up.');
     const keys = (L.keys || []).length ? L.keys : (D.ideas || []).map((x) => x.h);
-    add({ k: 'keys', keys, beats: keys.map((h) => ({ say: sayOf(h) })) });
+    // long summaries go over two screens (the same sentences, so recordings still match)
+    const kc = keys.reduce((a, h) => a + plainOf(h).length + 40, 0), half = kc > 640 ? Math.ceil(keys.length / 2) : keys.length;
+    [keys.slice(0, half), keys.slice(half)].forEach((ks, pi) => { if (ks.length) add({ k: 'keys', keys: ks, from: pi ? half : 0, beats: ks.map((h) => ({ say: sayOf(h) })) }); });
     add({ k: 'end', beats: [{ say: 'That is the end of the lesson. Well done for sticking with it.' }] });
 
     plan.beats = [{ say: 'Here is the plan for this lesson.' }].concat([{ say: chapters.slice(1).map((c) => plainOf(c.title)).join('. ') + '.' }]);
@@ -198,7 +208,7 @@
   function layer(s, t) {
     const B = (i, html, cls, tag) => `<${tag || 'div'} class="b ${cls || ''}" data-b="${i}">${html}</${tag || 'div'}>`;
     switch (s.k) {
-      case 'title': return `<div class="vs vs-title"><p class="kick">${t.course === 'alevel' ? 'A Level' : 'IGCSE'} Physics · Topic ${t.n}</p><h2>${esc(t.t)}</h2><p class="sub b" data-b="1">${s.sub}</p></div>`;
+      case 'title': return `<div class="vs vs-title"><p class="kick">${esc(((PB.app && PB.app.COURSES[t.course]) || { name: 'IGCSE' }).name)} Physics · Topic ${t.n}</p><h2>${esc(t.t)}</h2><p class="sub b" data-b="1">${s.sub}</p></div>`;
       case 'plan': return `<div class="vs vs-plan"><p class="kick">In this lesson</p><ol>${s.list.map((c, i) => `<li class="b" data-b="1" style="transition-delay:${i * 0.12}s">${c}</li>`).join('')}</ol></div>`;
       case 'chap': return `<div class="vs vs-chap"><span>Part ${s.n}</span><h2>${s.title}</h2></div>`;
       case 'text': return `<div class="vs vs-text"><p class="kick">${s.head}</p><p class="flow">${s.beats.map((b, i) => B(i, b.html, '', 'span')).join(' ')}</p></div>`;
@@ -206,9 +216,9 @@
       case 'box': return `<div class="vs vs-box ${s.tone}"><span class="ic">${s.tone === 'warn' ? '!' : '★'}</span><p>${s.html}</p></div>`;
       case 'derive': return `<div class="vs vs-der"><p class="kick">Derivation · step ${s.i + 1} of ${s.n}</p>${B(0, s.d.say, 'say', 'p')}${s.d.eq ? B(1, s.d.eq, 'big m') : ''}${s.d.why ? B(s.d.eq ? 2 : 1, s.d.why, 'why', 'p') : ''}</div>`;
       case 'try': return `<div class="vs vs-try"><p class="kick">Try it first</p><p class="wq">${s.q.html}</p><p class="go">Work it out, then answer in the chat</p></div>`;
-      case 'worked': return `<div class="vs vs-work"><p class="kick">Worked example</p><p class="wq">${s.w.q}</p><ol>${s.w.steps.map((h, i) => B(i + 1, h, '', 'li')).join('')}</ol>${s.w.ans ? B(s.w.steps.length + 1, 'Answer: ' + s.w.ans, 'wa', 'p') : ''}</div>`;
+      case 'worked': { const o = s.w.cont ? 0 : 1; return `<div class="vs vs-work"><p class="kick">Worked example${s.w.cont ? ', continued' : ''}</p>${s.w.cont ? '' : `<p class="wq">${s.w.q}</p>`}<ol start="${(s.w.from || 0) + 1}">${s.w.steps.map((h, i) => B(i + o, h, '', 'li')).join('')}</ol>${s.w.ans ? B(s.w.steps.length + o, 'Answer: ' + s.w.ans, 'wa', 'p') : ''}</div>`; }
       case 'mistake': return `<div class="vs vs-mis"><p class="kick">Common mistake</p><p class="wrong">${s.a}</p>${B(1, s.b, 'fix', 'p')}</div>`;
-      case 'keys': return `<div class="vs vs-keys"><p class="kick">Key points</p><ol>${s.keys.map((h, i) => B(i, h, '', 'li')).join('')}</ol></div>`;
+      case 'keys': return `<div class="vs vs-keys"><p class="kick">Key points</p><ol start="${(s.from || 0) + 1}">${s.keys.map((h, i) => B(i, h, '', 'li')).join('')}</ol></div>`;
       case 'q': return `<div class="vs vs-q"><span class="ic">?</span><p class="kick">${s.q.type === 'part' || s.q.type === 'written' ? 'Exam question' : 'Your turn'}</p>${s.q.stem ? `<p class="stem">${s.q.stem}</p>` : ''}<p class="qq">${s.q.html}</p><p class="go">Answer in the chat</p></div>`;
       case 'sim': return `<div class="vs vs-chap"><span>Try it yourself</span><h2>${esc(PB.sims[s.sim].title)}</h2><p class="sub">The simulation is under the video. Press continue when you are ready.</p></div>`;
       case 'end': return `<div class="vs vs-end"><p class="kick">Lesson complete</p><h2>Well done.</h2><p class="sub" id="vpEndScore"></p></div>`;

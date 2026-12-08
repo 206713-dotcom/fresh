@@ -2,19 +2,19 @@ G('oly-collisions', [
   // centre of mass of two bodies
   { d: 1, make(R) {
     const m1 = R.step(0.5, 6, 0.5), m2 = R.step(0.5, 6, 0.5), L = R.step(0.5, 5, 0.5), X = m2 * L / (m1 + m2);
-    return N(`A ${f(m1)} kg mass sits at <i>x</i> = 0 and a ${f(m2)} kg mass at <i>x</i> = ${f(L)} m. Where is their centre of mass?`, X, 'm',
+    return N(`${AN(m1)} kg mass sits at <i>x</i> = 0 and ${aN(m2)} kg mass at <i>x</i> = ${f(L)} m. Where is their centre of mass?`, X, 'm',
       ['X = (m₁x₁ + m₂x₂) ÷ (m₁ + m₂)', `= (${f(m1)} × 0 + ${f(m2)} × ${f(L)}) ÷ ${f(m1 + m2)}`, `= ${ans(X, 'm')}`], 'The centre of mass is the mass-weighted average position, nearer the heavier body.');
   } },
   // person walking on a boat
   { d: 1, make(R) {
     const m = R.int(40, 90), M = R.int(10, 60) * 10, L = R.step(2, 8, 0.5), x = m * L / (m + M);
-    return N(`A ${f(m)} kg person walks ${f(L)} m from one end of a ${f(M)} kg boat to the other. The boat floats at rest on still water at the start, and water resistance is negligible. How far does the boat move?`, x, 'm',
+    return N(`${AN(m)} kg person walks ${f(L)} m from one end of ${aN(M)} kg boat to the other. The boat floats at rest on still water at the start, and water resistance is negligible. How far does the boat move?`, x, 'm',
       ['No horizontal external force and everything starts at rest, so the centre of mass stays put', `${f(m)}(${f(L)} − x) = ${f(M)}x, so x = ${f(m)} × ${f(L)} ÷ ${f(m + M)}`, `= ${ans(x, 'm')}`], 'The boat moves backwards so that the centre of mass of person and boat stays still.');
   } },
   // perfectly inelastic: energy lost
   { d: 1, make(R) {
     const m1 = R.step(0.5, 5, 0.5), m2 = R.step(0.5, 5, 0.5), u = R.int(2, 12), V = m1 * u / (m1 + m2), loss = 0.5 * m1 * u * u - 0.5 * (m1 + m2) * V * V;
-    return N(`A ${f(m1)} kg trolley moving at ${f(u)} m/s hits a ${f(m2)} kg trolley at rest, and they stick together. How much kinetic energy is lost?`, loss, 'J',
+    return N(`${AN(m1)} kg trolley moving at ${f(u)} m/s hits ${aN(m2)} kg trolley at rest, and they stick together. How much kinetic energy is lost?`, loss, 'J',
       [`V = ${f(m1)} × ${f(u)} ÷ ${f(m1 + m2)} = ${s3(V)} m/s`, `loss = ½ × ${f(m1)} × ${f(u)}² − ½ × ${f(m1 + m2)} × ${s3(V)}²`, `= ${ans(loss, 'J')}`], 'All the kinetic energy in the CM frame is lost; the ½MV² of the centre of mass survives.');
   } },
   // elastic head-on, via the CM frame
@@ -28,13 +28,13 @@ G('oly-collisions', [
     }
     const pf = (x) => (x < 0 ? '(−' + f(-x) + ')' : f(x)), ps = (x) => (x < 0 ? '(−' + s3(-x) + ')' : s3(x));
     const st = u2 === 0 ? 'at rest' : u2 < 0 ? `moving towards it at ${f(-u2)} m/s` : `moving the same way at ${f(u2)} m/s`;
-    return N(`A ${f(m1)} kg ball moving at ${f(u1)} m/s collides head-on and elastically with a ${f(m2)} kg ball ${st}. Taking the first ball’s original direction as positive, what is the final velocity of the ${f(which === 1 ? m1 : m2)} kg ball?`, v, 'm/s',
+    return N(`${AN(m1)} kg ball moving at ${f(u1)} m/s collides head-on and elastically with ${aN(m2)} kg ball ${st}. Taking the first ball’s original direction as positive, what is the final velocity of the ${f(which === 1 ? m1 : m2)} kg ball?`, v, 'm/s',
       [`V = (${f(m1)} × ${f(u1)} + ${f(m2)} × ${pf(u2)}) ÷ ${f(m1 + m2)} = ${s3(V).replace('-', '−')} m/s`, `In the CM frame the velocity reverses, so v = 2V − u = 2 × ${ps(V)} − ${pf(which === 1 ? u1 : u2)}`, `= ${ans(v, 'm/s')}`], 'Elastic in one dimension: subtract V, reverse, add V back, so v = 2V − u.');
   } },
   // energy lost from e and the reduced mass
   { d: 2, make(R) {
     const m1 = R.step(0.5, 5, 0.5), m2 = R.step(0.5, 5, 0.5), ur = R.int(2, 15), e = R.step(0.1, 0.9, 0.1), mu = m1 * m2 / (m1 + m2), loss = 0.5 * mu * ur * ur * (1 - e * e);
-    return N(`A ${f(m1)} kg body and a ${f(m2)} kg body approach each other head-on with a relative speed of ${f(ur)} m/s. The coefficient of restitution is ${f(e)}. How much kinetic energy is lost in the collision?`, loss, 'J',
+    return N(`${AN(m1)} kg body and ${aN(m2)} kg body approach each other head-on with a relative speed of ${f(ur)} m/s. The coefficient of restitution is ${f(e)}. How much kinetic energy is lost in the collision?`, loss, 'J',
       [`μ = ${f(m1)} × ${f(m2)} ÷ ${f(m1 + m2)} = ${s3(mu)} kg`, `ΔE = ½μu²(1 − e²) = ½ × ${s3(mu)} × ${f(ur)}² × (1 − ${f(e)}²)`, `= ${ans(loss, 'J')}`], 'Only the CM-frame energy ½μu² can be lost, and the relative speed shrinks by a factor e.');
   } },
   // rocket equation
@@ -107,7 +107,7 @@ G('oly-collisions', [
   // partly elastic collision in the CM frame
   { d: 3, make(R) {
     const m1 = R.int(1, 6), m2 = R.int(1, 6), u1 = R.int(3, 12), e = R.step(0.2, 0.9, 0.1), V = m1 * u1 / (m1 + m2), v2 = (1 + e) * V;
-    return N(`A ${f(m1)} kg ball moving at ${f(u1)} m/s strikes a ${f(m2)} kg ball at rest, head-on. The coefficient of restitution is ${f(e)}. What is the speed of the ${f(m2)} kg ball after the collision?`, v2, 'm/s',
+    return N(`${AN(m1)} kg ball moving at ${f(u1)} m/s strikes ${aN(m2)} kg ball at rest, head-on. The coefficient of restitution is ${f(e)}. What is the speed of the ${f(m2)} kg ball after the collision?`, v2, 'm/s',
       [`V = ${f(m1)} × ${f(u1)} ÷ ${f(m1 + m2)} = ${s3(V)} m/s; in the CM frame the second ball moves at −${s3(V)} m/s`, `After: +e × ${s3(V)} in the CM frame, so v = V + eV = (1 + e)V`, `= ${f(1 + e)} × ${s3(V)} = ${ans(v2, 'm/s')}`], 'In the CM frame the collision reverses each velocity and multiplies it by e.');
   } }
 ]);

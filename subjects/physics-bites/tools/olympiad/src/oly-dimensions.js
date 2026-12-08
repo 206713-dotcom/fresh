@@ -59,7 +59,7 @@ module.exports = {
         h: 'Dimensionless groups and the Reynolds number',
         p: [
           'Rayleigh’s method fails when there are more variables than base dimensions. The fix is to look for <b>dimensionless groups</b>: combinations of the variables with no dimensions at all. Buckingham’s theorem says that if a problem has <i>n</i> variables built from <i>k</i> base dimensions, the physics can be written as a relation between <i>n</i> − <i>k</i> dimensionless groups.',
-          'The drag force on a sphere moving through a fluid depends on the force <i>F</i>, the fluid’s density ρ and viscosity η, the speed <i>v</i> and the diameter <i>d</i>. That is five variables and three dimensions, so there are two groups. One is <i>F</i>/(ρ<i>v</i>²<i>d</i>²). The other is the <b>Reynolds number</b>, Re = ρ<i>v</i><i>d</i>/η, which compares the inertia of the fluid with its viscous stickiness. So the drag must have the form <i>F</i> = ρ<i>v</i>²<i>d</i>² multiplied by some function of Re.',
+          'The drag on a sphere moving through a fluid involves five quantities: the drag force <i>F</i> itself, the fluid’s density ρ and viscosity η, the speed <i>v</i> and the diameter <i>d</i>. That is five variables and three dimensions, so there are two groups. One is <i>F</i>/(ρ<i>v</i>²<i>d</i>²). The other is the <b>Reynolds number</b>, Re = ρ<i>v</i><i>d</i>/η, which compares the inertia of the fluid with its viscous stickiness. So the drag must have the form <i>F</i> = ρ<i>v</i>²<i>d</i>² multiplied by some function of Re.',
           'At large Reynolds number, for a car, a ball or a swimmer, viscosity hardly matters and the drag is close to ρ<i>v</i>²<i>d</i>² times a constant. At small Reynolds number, for a bacterium or a fine droplet, inertia hardly matters, ρ must drop out, and the drag becomes proportional to η<i>v</i><i>d</i>. Two flows with the same Reynolds number look the same, which is why engineers can test a small model in a wind tunnel.'
         ],
         f: 'Re = <span class="fr"><span>ρ<i>v</i><i>d</i></span><span>η</span></span>,<span class="q2"></span> <i>F</i> = ρ<i>v</i><sup>2</sup><i>d</i><sup>2</sup> φ(Re)',
@@ -127,7 +127,7 @@ module.exports = {
         q: 'Which of these combinations of fluid density ρ, speed <i>v</i>, length <i>d</i> and viscosity η (unit Pa s) is dimensionless?',
         o: ['ρ<i>v</i>η/<i>d</i>', 'ρ<i>v</i><i>d</i>/η', 'η<i>v</i><i>d</i>/ρ', 'ρ<i>v</i>²<i>d</i>/η'],
         a: 1,
-        w: ['This has dimensions M² L⁻⁴ T⁻², not zero powers.', '', 'This has dimensions L⁵ T⁻², not zero powers.', 'This is the Reynolds number times a speed, so it has the dimensions of a speed.'],
+        w: ['This has dimensions M² L⁻⁴ T⁻², not zero powers.', '', 'This has dimensions L⁴ T⁻², not zero powers.', 'This is the Reynolds number times a speed, so it has the dimensions of a speed.'],
         e: '[η] = M L⁻¹ T⁻¹ and [ρ<i>v</i><i>d</i>] = M L⁻³ × L T⁻¹ × L = M L⁻¹ T⁻¹. They cancel, so ρ<i>v</i><i>d</i>/η, the Reynolds number, is a pure number.'
       }
     ]

@@ -8,7 +8,7 @@ G('oly-frames', [
   // apparent weight in a lift
   { d: 1, make(R) {
     const m = R.int(40, 95), a = R.step(0.5, 4, 0.5), up = R.r() < 0.5, F = m * (g + (up ? a : -a));
-    return N(`A ${f(m)} kg person stands on scales in a lift that accelerates ${up ? 'upwards' : 'downwards'} at ${f(a)} m/s². What do the scales read?`, F, 'N',
+    return N(`${AN(m)} kg person stands on scales in a lift that accelerates ${up ? 'upwards' : 'downwards'} at ${f(a)} m/s². What do the scales read?`, F, 'N',
       [`In the lift’s frame, g_eff = 9.81 ${up ? '+' : '−'} ${f(a)} = ${s3(g + (up ? a : -a))} m/s²`, `reading = m g_eff = ${f(m)} × ${s3(g + (up ? a : -a))}`, `= ${ans(F, 'N')}`], 'The pseudo-force −ma adds to or subtracts from the weight.');
   } },
   // river crossing
@@ -53,10 +53,10 @@ G('oly-frames', [
   // wedge on a frictionless table
   { d: 3, make(R) {
     const m = R.step(0.5, 3, 0.5), M = R.step(2, 8, 0.5), th = R.int(20, 50), s = sin(th), co = cos(th), D = M + m * s * s;
-    if (R.r() < 0.6) { const A = m * g * s * co / D; return N(`A ${f(m)} kg block slides down the frictionless ${f(th)}° face of a ${f(M)} kg wedge that rests on a frictionless horizontal table. What is the acceleration of the wedge?`, A, 'm/s²',
+    if (R.r() < 0.6) { const A = m * g * s * co / D; return N(`${AN(m)} kg block slides down the frictionless ${f(th)}° face of ${aN(M)} kg wedge that rests on a frictionless horizontal table. What is the acceleration of the wedge?`, A, 'm/s²',
       ['Wedge: N sin θ = MA. Block, perpendicular to the slope in the wedge’s frame: N + mA sin θ = mg cos θ', `A = mg sin θ cos θ ÷ (M + m sin²θ) = ${f(m)} × 9.81 × ${s3(s * co)} ÷ ${s3(D)}`, `= ${ans(A, 'm/s²')}`], 'The wedge recoils, so the block presses on it with less than mg cos θ.'); }
     const N2 = M * m * g * co / D;
-    return N(`A ${f(m)} kg block slides down the frictionless ${f(th)}° face of a ${f(M)} kg wedge that rests on a frictionless horizontal table. What is the normal force between the block and the wedge?`, N2, 'N',
+    return N(`${AN(m)} kg block slides down the frictionless ${f(th)}° face of ${aN(M)} kg wedge that rests on a frictionless horizontal table. What is the normal force between the block and the wedge?`, N2, 'N',
       ['N sin θ = MA and N + mA sin θ = mg cos θ', `N = Mmg cos θ ÷ (M + m sin²θ) = ${f(M)} × ${f(m)} × 9.81 × ${s3(co)} ÷ ${s3(D)}`, `= ${ans(N2, 'N')}`], 'Because the wedge moves away, the normal force is less than mg cos θ.');
   } },
   // artificial gravity
@@ -72,7 +72,7 @@ G('oly-frames', [
   { d: 3, make(R) {
     const m = R.int(2, 20) * 1000, v = R.int(10, 80), lat = R.int(20, 70), W = 2 * PI / 86164, F = 2 * m * W * v * sin(lat);
     const what = R.pick(['lorry', 'train carriage', 'boat']);
-    return N(`A ${f(m)} kg ${what} moves at ${f(v)} m/s due north at latitude ${f(lat)}° N. The Earth turns once in 86 164 s. What horizontal Coriolis force acts on it, as seen in the Earth’s frame?`, F, 'N',
+    return N(`${AN(m)} kg ${what} moves at ${f(v)} m/s due north at latitude ${f(lat)}° N. The Earth turns once in 86 164 s. What horizontal Coriolis force acts on it, as seen in the Earth’s frame?`, F, 'N',
       [`Ω = 2π ÷ 86 164 = 7.29 × 10⁻⁵ rad/s`, `F = 2mΩv sin λ = 2 × ${f(m)} × 7.29 × 10⁻⁵ × ${f(v)} × sin ${f(lat)}°`, `= ${ans(F, 'N')}, towards the east`], 'Only the vertical part of the Earth’s spin, Ω sin λ, gives a horizontal Coriolis force for horizontal motion.');
   } },
   // movable pulley
@@ -80,7 +80,7 @@ G('oly-frames', [
     let m1 = R.int(1, 6), m2 = R.int(1, 10);
     if (2 * m1 === m2) m2 += 1;
     const a1 = g * (2 * m1 - m2) / (2 * m1 + m2 / 2), a = Math.abs(a1);
-    return N(`A string tied to the ceiling passes under a light movable pulley carrying a ${f(m2)} kg mass, then over a fixed pulley to a hanging ${f(m1)} kg mass. What is the size of the acceleration of the ${f(m1)} kg mass?`, a, 'm/s²',
+    return N(`A string tied to the ceiling passes under a light movable pulley carrying ${aN(m2)} kg mass, then over a fixed pulley to a hanging ${f(m1)} kg mass. What is the size of the acceleration of the ${f(m1)} kg mass?`, a, 'm/s²',
       [`Constraint: the pulley moves at half the acceleration of the free end. ${f(m1)} × 9.81 − T = ${f(m1)}a and 2T − ${f(m2)} × 9.81 = ${f(m2)} × a/2`, `a = g(2 × ${f(m1)} − ${f(m2)}) ÷ (2 × ${f(m1)} + ${f(m2)}/2) = ${s3(a1)} m/s²`, `size = ${ans(a, 'm/s²')}, ${a1 > 0 ? 'downwards' : 'upwards'}`], 'The string pulls up on the movable pulley with twice its tension, and the pulley moves half as fast.');
   } },
   // bounce off a moving wall

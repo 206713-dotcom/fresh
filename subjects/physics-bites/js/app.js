@@ -7,9 +7,9 @@
   const IDX = window.PB_INDEX;
   const app = document.getElementById('app');
   const COURSES = {
-    igcse: { stage: 'gcse', name: 'IGCSE', long: 'Cambridge IGCSE Physics (0625)', years: 'Years 10–11', hue: 'var(--igcse)' },
-    alevel: { stage: 'alevel', name: 'A Level', long: 'Cambridge AS & A Level Physics (9702)', years: 'Years 12–13', hue: 'var(--alevel)' },
-    olympiad: { stage: 'olympiad', name: 'Olympiad', long: 'Physics Olympiad, in the style of BPhO, USAPhO and IPhO problems', years: 'Beyond A Level', hue: 'var(--olympiad)' }
+    igcse: { stage: 'gcse', name: 'IGCSE', long: 'Cambridge IGCSE Physics (0625)', years: 'Years 10–11', hue: 'var(--igcse)', mins: 30 },
+    alevel: { stage: 'alevel', name: 'A Level', long: 'Cambridge AS & A Level Physics (9702)', years: 'Years 12–13', hue: 'var(--alevel)', mins: 30 },
+    olympiad: { stage: 'olympiad', name: 'Olympiad', long: 'Physics Olympiad, in the style of BPhO, USAPhO and IPhO problems', years: 'Beyond A Level', hue: 'var(--olympiad)', mins: 45 }
   };
   const STRANDS = {
     gcse: { M: 'Motion, forces & energy', T: 'Thermal physics', W: 'Waves, light & sound', E: 'Electricity & magnetism', Q: 'Nuclear physics', S: 'Space physics' },
@@ -29,7 +29,7 @@
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
   /* ---------- loading: content comes in when it is first needed ---------- */
-  const V = '3', scripts = {};
+  const V = '4', scripts = {};
   function script(src) {
     return (scripts[src] = scripts[src] || new Promise((ok, no) => {
       const s = document.createElement('script'); s.src = src + (src.includes('?') ? '' : '?v=' + V);
@@ -96,7 +96,7 @@
         <div>
           <p class="kicker">Physics · IGCSE, A Level and Olympiad</p>
           <h1>Understand physics from the inside out.</h1>
-          <p class="lead">Thirty-minute video lessons that stop and ask you questions. Type your answer, get it marked, keep going.</p>
+          <p class="lead">Long video lessons that stop and ask you questions. Type your answer, get it marked, keep going.</p>
           <div class="levels">${lvl('igcse')}${lvl('alevel')}${lvl('olympiad')}</div>
           <div class="row">
             <a class="btn primary big" href="${last ? '#t/' + last.id : '#igcse'}">${last ? 'Continue: ' + esc(last.t.length > 26 ? last.t.slice(0, 24) + '…' : last.t) : 'Start learning'} →</a>
@@ -108,7 +108,7 @@
       </section>
       ${lastV ? `<a class="cont card" href="#v/${last.id}"><div><span class="small">Pick up the video where you left off</span><b>${esc(last.t)}</b></div><span class="btn primary">Resume ▶</span></a>` : ''}
       <div class="do">
-        <a class="card" href="#videos"><span class="ic">${IC.video}</span><b>Video lessons</b><span>About 30 minutes each, with questions in the chat as you watch.</span></a>
+        <a class="card" href="#videos"><span class="ic">${IC.video}</span><b>Video lessons</b><span>30 to 45 minutes each, with questions in the chat as you watch.</span></a>
         <a class="card" href="#exam"><span class="ic">${IC.exam}</span><b>Exam prep</b><span>Pick your topics and do as many exam-style questions as you like.</span></a>
         <a class="card" href="#level"><span class="ic">${IC.level}</span><b>Level test</b><span>15 random questions that adapt to you. Find where to start.</span></a>
         <a class="card" href="#sims"><span class="ic">${IC.sim}</span><b>Simulations</b><span>${Object.keys(PB.sims).length} to play with: circuits, waves, orbits and more.</span></a>
@@ -128,13 +128,13 @@
     const picks = lv && lv.course === key ? (lv.start || []).filter((id) => TOPIC[id] && !d[id]) : [];
     app.innerHTML = `<div class="wrap">
       <p class="crumbs"><a href="#home">Physics</a> › ${C.name}</p>
-      <div class="page-h"><p class="kicker" style="color:${C.hue}">${C.years}</p><h1>${C.name} Physics</h1><p class="read">${C.long}. Every topic has a video lesson of about 30 minutes with questions as you go, the key ideas, and exam practice.</p>
+      <div class="page-h"><p class="kicker" style="color:${C.hue}">${C.years}</p><h1>${C.name} Physics</h1><p class="read">${C.long}. Every topic has a video lesson of about ${C.mins} minutes with questions as you go, the key ideas, and exam practice.</p>
         <div class="meter"><i style="width:${(nDone / list.length) * 100}%"></i></div><p class="small" style="margin-top:6px">${nDone} of ${list.length} done</p></div>
       ${picks.length ? `<div class="hint card">Your level test says start with <a href="#t/${picks[0]}">${esc(TOPIC[picks[0]].t)}</a>.</div>`
         : next ? `<div class="hint card">Next up: <a href="#t/${next.id}">${esc(next.t)}</a></div>` : '<div class="hint card">You have done every topic. Nice work.</div>'}
       ${groups.map((g) => `<section class="group" style="--hue:${HUES[g.s] || 'var(--accent)'}"><h2>${STRANDS[C.stage][g.s] || g.s}</h2><ul class="tgrid">${g.items.map(([t, n]) => {
         const r = d[t.id], v = vids[t.id];
-        const bits = ['▶ 30 min video', t.sim ? 'simulation' : '', v && !r ? 'in progress' : ''].filter(Boolean).map((b) => `<span>${b}</span>`).join('');
+        const bits = [`▶ ${C.mins} min video`, t.sim ? 'simulation' : '', v && !r ? 'in progress' : ''].filter(Boolean).map((b) => `<span>${b}</span>`).join('');
         return `<li class="${r ? 'done' : ''}"><a class="card" href="#t/${t.id}"><span class="n">${n}</span><span class="t">${esc(t.t)}</span><span class="m">${bits}</span></a></li>`;
       }).join('')}</ul></section>`).join('')}
       <p class="foot"><a href="#level">Take the level test</a> to find where to start, or <a href="#exam">practise for the exam</a>.</p>
@@ -152,7 +152,7 @@
       <div class="page-h"><p class="kicker" style="color:${HUES[t.s]}">${STRANDS[t.stage][t.s] || ''}</p><h1>${esc(t.t)}</h1><p class="read">${esc(t.d)}</p></div>
       <div class="tp"><div>
         <a class="vcard card" href="#v/${t.id}"><div class="thumb"><canvas aria-hidden="true"></canvas><span class="play">${IC.play}</span></div>
-          <div class="body"><span class="kicker">Video lesson</span><b>${v && v.si > 2 ? 'Carry on watching' : 'Watch the lesson'}</b><span class="read">About 30 minutes. It stops for questions: answer in the chat, and the video waits for you.</span><span class="small">Narrated, with captions.</span></div></a>
+          <div class="body"><span class="kicker">Video lesson</span><b>${v && v.si > 2 ? 'Carry on watching' : 'Watch the lesson'}</b><span class="read">About ${C.mins} minutes. It stops for questions: answer in the chat, and the video waits for you.</span><span class="small">Narrated, with captions.</span></div></a>
         <h2 class="sect">Key ideas</h2><div class="ideas" id="ideas"><p class="small">Loading…</p></div>
         <h2 class="sect">Quick check</h2><div id="check"></div>
       </div>
@@ -222,10 +222,10 @@
     const vids = store.get('pb-vid', {});
     app.innerHTML = `<div class="wrap"><p class="crumbs"><a href="#home">Physics</a> › Video lessons</p>
       <div class="page-h"><p class="kicker">Watch · one long video for every topic</p><h1>Video lessons</h1>
-      <p class="read">About 30 minutes each, from the basics to exam standard: the ideas, where the equations come from, worked examples to try first, common mistakes and exam questions. The video stops for questions and waits for your answer in the chat.</p></div>
+      <p class="read">About 30 minutes each (45 for Olympiad), from the basics to exam standard: the ideas, where the equations come from, worked examples to try first, common mistakes and exam questions. The video stops for questions and waits for your answer in the chat.</p></div>
       ${Object.keys(COURSES).map((key) => `<section class="group" style="--hue:${COURSES[key].hue}"><h2>${COURSES[key].name}</h2><ul class="tgrid">${IDX[COURSES[key].stage].map((t, i) => {
         const v = vids[t.id];
-        return `<li><a class="card" href="#v/${t.id}"><span class="n">${i + 1}</span><span class="t">${esc(t.t)}</span><span class="m"><span>${v && v.si > 2 ? (v.si >= v.of - 1 ? '✓ watched' : '▶ carry on') : '▶ about 30 min'}</span>${v && v.asked ? `<span>${v.right}/${v.asked} right</span>` : ''}</span></a></li>`;
+        return `<li><a class="card" href="#v/${t.id}"><span class="n">${i + 1}</span><span class="t">${esc(t.t)}</span><span class="m"><span>${v && v.si > 2 ? (v.si >= v.of - 1 ? '✓ watched' : '▶ carry on') : '▶ about ' + COURSES[key].mins + ' min'}</span>${v && v.asked ? `<span>${v.right}/${v.asked} right</span>` : ''}</span></a></li>`;
       }).join('')}</ul></section>`).join('')}<div style="height:50px"></div></div>`;
   }
 

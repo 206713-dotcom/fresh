@@ -5,7 +5,7 @@
   --paper: #fdfbff; --glass: rgba(255, 255, 255, .86); --glass-2: rgba(255, 255, 255, .6);
   --ink: #21134a; --ink-2: #4b3f72; --ink-3: #7c719c; --line: rgba(36, 20, 78, .13); --line-2: rgba(36, 20, 78, .07);
   --accent: #6b3fd4; --accent-2: #5229b0; --tint: #f0e9ff; --sun: #f09a2e; --sun-tint: #fff3df;
-  --igcse: #1673dc; --alevel: #b0388c; --olympiad: #c9851a; --basics: #0c9a8a;
+  --igcse: #1673dc; --alevel: #b0388c; --olympiad: #b46d0e; --basics: #0c9a8a;
   --good: #16935a; --good-tint: #e3f6ec; --bad: #cf4338; --bad-tint: #fdeceb;
   --display: "Jost", "Avenir Next", "Century Gothic", system-ui, sans-serif;
   --body: "Source Serif 4", "Iowan Old Style", Georgia, serif;
@@ -46,6 +46,7 @@ p { margin: 0; }
 .tool:hover { border-color: var(--accent); color: var(--accent); background: #fff; }
 .tool.on { background: var(--ink); color: #fff; border-color: var(--ink); }
 @media (max-width: 760px) { .tool span { display: none; } .tool { width: 38px; padding: 0; justify-content: center; } .top .wrap { width: calc(100% - 20px); } }
+@media (max-width: 520px) { .tabs a { padding: 6px 9px; font-size: 13.5px; } .tabs a::before { display: none; } .tools { gap: 4px; } .tool { width: 34px; height: 34px; } .top .wrap { gap: 6px; } }
 
 /* ---------- buttons ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font: 500 15.5px/1.2 var(--display); color: var(--ink); text-align: center; transition: border-color .15s, background .15s, transform .1s; }
