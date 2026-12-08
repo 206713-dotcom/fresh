@@ -298,7 +298,7 @@
       initMocks(); W.seen4 = true;
       body.innerHTML = `<div class="ps-q4"><h2 id="psTitle" tabindex="-1">${mocks ? 'What is in your mocks?' : 'What do you want to revise?'}</h2>
         <p class="ps-hint">Open each subject. Tick the topics ${mocks ? 'in your mocks' : 'you want to revise'}, then rate every one: <b>Weak</b> topics come first and get a second session.${subs.some((x) => W.preset[x.id]) ? ` Some subjects are filled in from the ${esc(SYL.list)}: check them against what your teachers said.` : ''}</p>
-        <div class="ps-topics" id="psMk">${subs.map((x) => `<details class="ps-tsub ps-msub" style="--hue:${x.hue}" data-msub="${x.id}"><summary><b>${esc(x.name)}</b><span data-mstat="${x.id}"></span></summary><div class="ps-mbody" data-mbody="${x.id}"></div></details>`).join('')}</div>
+        <div class="ps-topics" id="psMk">${subs.map((x) => `<details class="ps-tsub ps-msub" style="--hue:${x.hue}" data-msub="${x.id}"><summary><b>${esc(x.name)}</b><i class="ps-mbar" aria-hidden="true"><i data-mbar="${x.id}"></i></i><span data-mstat="${x.id}"></span></summary><div class="ps-mbody" data-mbody="${x.id}"></div></details>`).join('')}</div>
         <p class="ps-count" id="psCount" aria-live="polite"></p>${nav(false)}</div>`;
       subs.forEach((x) => syncSub(x.id));
       const first = subs.find((x) => !subState(x).ok); if (first) openSub(first.id, false);
@@ -383,33 +383,43 @@
   }
   const todoSubs = () => SUBJ.filter((s) => W.plan.has(s.id) && !subState(s).ok);
   const partsText = (n, all) => (n && n < all ? `${n} of ${all} parts` : plural(all, 'part'));
+  // one subject's list: a line for each topic (tick, parts, rating); each section is two lists, side by side on a wide screen
   function mockBody(s) {
     const P = SYL.data[s.id] || {}, head = Object.fromEntries((P.groups || []).map(([i, name]) => [i, name])), gis = W.mode === 'mocks' && (SYL.off(s.id).length > 0 || (P.papersOff || []).length > 0);
-    return `${W.preset[s.id] ? `<p class="ps-mnote">Filled in from the ${esc(SYL.list)}. Check it against what your teacher said, and change anything that is different.</p>` : ''}
+    const cuts = [...new Set([0, ...Object.keys(head).map(Number)])].filter((i) => i < s.topics.length).sort((a, b) => a - b);
+    const row = (tp, i) => { const id = `${s.id}:${i}`, name = tp.split(' | ')[0], parts = SYL.subs(s.id, i);
+      return `<li class="ps-mt" data-mt="${id}">
+          <label class="ps-mtick"><input type="checkbox" data-mtop="${id}"><span>${esc(name)}</span></label>
+          ${parts.length ? `<button type="button" class="ps-mchip" data-mparts="${id}" aria-expanded="false" aria-controls="mp-${s.id}-${i}"></button>` : ''}
+          <span class="ps-mrate" role="group" aria-label="How confident are you in ${esc(name)}?">${RATES.map(([v, l]) => `<button type="button" data-mconf="${id}|${v}" data-v="${v}" aria-pressed="false">${l}</button>`).join('')}</span>
+          ${parts.length ? `<small class="ps-mleft" data-mleft hidden></small><ul class="ps-mparts" id="mp-${s.id}-${i}" hidden>${parts.map((x, j) => `<li><label><input type="checkbox" data-mpart="${id}.${j}"><span>${esc(x)}</span></label></li>`).join('')}</ul>` : ''}</li>`; };
+    return `${W.preset[s.id] ? `<p class="ps-mnote">Filled in from the ${esc(SYL.list)}. Check it against what your teacher said.</p>` : ''}
       <div class="ps-mtools"><span class="ps-seg" role="group" aria-label="Tick ${esc(s.name)} topics"><button type="button" data-mall="${s.id}|1">Tick all</button><button type="button" data-mall="${s.id}|0">Untick all</button>${gis ? `<button type="button" data-mall="${s.id}|g">GIS list</button>` : ''}</span>
         <span class="ps-mrest" data-mrest="${s.id}"><span></span><span class="ps-seg" role="group" aria-label="Rate the topics not rated yet">${RATES.map(([v, l]) => `<button type="button" data-mfill="${s.id}|${v}">${l}</button>`).join('')}</span></span></div>
-      <fieldset class="ps-mpap"><legend>Papers you sit</legend>${s.papers.map((p, i) => `<label><input type="checkbox" data-mpap="${s.id}|${i}"${W.pap[s.id].has(i) ? ' checked' : ''}><span>${esc(p)}</span></label>`).join('')}</fieldset>
-      ${s.topics.map((tp, i) => { const id = `${s.id}:${i}`, name = tp.split(' | ')[0], parts = SYL.subs(s.id, i);
-        return `${head[i] ? `${i ? '</ul>' : ''}<h3 class="ps-mg">${esc(head[i])}</h3><ul class="ps-ml">` : i ? '' : '<ul class="ps-ml">'}<li class="ps-mt" data-mt="${id}">
-          <label class="ps-mtick"><input type="checkbox" data-mtop="${id}"><span>${esc(name)}</span></label>
-          <span class="ps-mrate" role="group" aria-label="How confident are you in ${esc(name)}?">${RATES.map(([v, l]) => `<button type="button" data-mconf="${id}|${v}" data-v="${v}" aria-pressed="false">${l}</button>`).join('')}</span>
-          ${parts.length ? `<details class="ps-mparts"${isIn(id) && parts.some((_, j) => !isIn(`${id}.${j}`)) ? ' open' : ''}><summary></summary><ul>${parts.map((x, j) => `<li><label><input type="checkbox" data-mpart="${id}.${j}"><span>${esc(x)}</span></label></li>`).join('')}</ul></details>` : ''}</li>`; }).join('')}</ul>
+      <div class="ps-mpap" role="group" aria-label="Papers you sit"><b>Papers</b>${s.papers.map((p, i) => `<label><input type="checkbox" data-mpap="${s.id}|${i}"${W.pap[s.id].has(i) ? ' checked' : ''}><span>${esc(p)}</span></label>`).join('')}</div>
+      ${cuts.map((a, k) => { const b = k + 1 < cuts.length ? cuts[k + 1] : s.topics.length, rows = s.topics.slice(a, b).map((tp, j) => row(tp, a + j)), half = Math.ceil(rows.length / 2);
+        return `${head[a] ? `<h3 class="ps-mg">${esc(head[a])}</h3>` : ''}<div class="ps-mcols"><ul class="ps-ml">${rows.slice(0, half).join('')}</ul>${rows.length > 1 ? `<ul class="ps-ml">${rows.slice(half).join('')}</ul>` : ''}</div>`; }).join('')}
       <div class="ps-mdone"><p data-mwhy="${s.id}"></p><button type="button" class="ps-btn ps-btn-2" data-mnext="${s.id}">Next subject</button></div>`;
   }
   // show one topic's row as it is saved: its tick (a dash when only some parts are in), its rating and its parts
   function syncRow(id) {
     const li = $(`[data-mt="${id}"]`, stage); if (!li) return;
-    const parts = partIds(id), on = isIn(id), n = parts.filter(isIn).length, box = $('[data-mtop]', li), sm = $('summary', li);
+    const parts = partIds(id), on = isIn(id), n = parts.filter(isIn).length, box = $('[data-mtop]', li), chip = $('[data-mparts]', li);
     li.classList.toggle('is-out', !on); box.checked = on; box.indeterminate = on && n < parts.length;
     li.querySelectorAll('[data-mconf]').forEach((b) => { b.setAttribute('aria-pressed', on && W.conf[id] === +b.dataset.v); b.disabled = !on; });
     li.querySelectorAll('[data-mpart]').forEach((c) => { c.checked = isIn(c.dataset.mpart); });
-    if (sm) sm.textContent = partsText(on ? n : 0, parts.length);
+    if (!chip) return;
+    // the parts stay folded away: the button says how many are in, and a line names the ones left out
+    const names = SYL.subs(...id.split(':')), off = on ? names.filter((_, j) => !isIn(parts[j])) : [], left = $('[data-mleft]', li);
+    chip.textContent = partsText(on ? n : 0, parts.length); chip.classList.toggle('is-part', off.length > 0);
+    left.hidden = !off.length; left.textContent = off.length ? `Left out: ${off.join(', ')}` : '';
   }
   function syncSub(sid) {
     const s = BY[sid], st = subState(s), box = $(`[data-msub="${sid}"]`, stage); if (!box) return;
     box.classList.toggle('is-ok', st.ok);
     $(`[data-mstat="${sid}"]`, box).textContent = st.ok ? `${st.n} of ${plural(s.topics.length, 'topic')}` : !st.n ? 'Tick a topic' : !st.pap ? 'Tick a paper' : `${st.un} to rate`;
-    const rest = $(`[data-mrest="${sid}"]`, box), why = $(`[data-mwhy="${sid}"]`, box), next = $(`[data-mnext="${sid}"]`, box);
+    const rest = $(`[data-mrest="${sid}"]`, box), why = $(`[data-mwhy="${sid}"]`, box), next = $(`[data-mnext="${sid}"]`, box), bar = $(`[data-mbar="${sid}"]`, box);
+    if (bar) bar.style.width = `${st.n ? Math.round(((st.n - st.un) / st.n) * 100) : 0}%`;
     if (rest) { rest.hidden = !st.un; rest.firstElementChild.textContent = st.un === st.n ? 'Rate all as' : 'Rate the rest as'; }
     if (why) why.textContent = st.ok ? `${s.name} is done.` : !st.n ? 'Tick at least one topic.' : !st.pap ? 'Tick at least one paper.' : `Rate ${st.un} more topic${st.un === 1 ? '' : 's'} to finish ${s.name}.`;
     if (next) { next.disabled = !st.ok; next.textContent = todoSubs().some((x) => x.id !== sid) ? 'Next subject' : 'Done'; }
@@ -596,6 +606,8 @@
     const chip = e.target.closest('[data-chip]'); if (chip) { held = held === chip.dataset.chip ? '' : chip.dataset.chip; paintTiers(chip.dataset.chip); return; }
     const tier = e.target.closest('.ps-tier'); if (tier) { if (held) moveTo(held, +tier.dataset.tier); return; }
     const mc = e.target.closest('[data-mconf]'); if (mc) { const [id, v] = mc.dataset.mconf.split('|'); W.conf[id] = +v; syncRow(id); syncSub(id.split(':')[0]); return; }
+    const mp = e.target.closest('[data-mparts]');   // show or hide the parts of a topic
+    if (mp) { const ul = document.getElementById(mp.getAttribute('aria-controls')), on = mp.getAttribute('aria-expanded') !== 'true'; mp.setAttribute('aria-expanded', on); if (ul) ul.hidden = !on; return; }
     const ma = e.target.closest('[data-mall]');
     if (ma) { const [sid, v] = ma.dataset.mall.split('|'), s = BY[sid], no = (SYL.data[sid] || {}).papersOff || [];
       tids(s).forEach((id) => tickTopic(id, v !== '0'));
