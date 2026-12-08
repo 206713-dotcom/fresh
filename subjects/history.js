@@ -1,5 +1,5 @@
 import { mountHistoryLanding } from './history-landing.js?v=gallery-unified';
-import { gallerySources, glossary, interpretations, misconceptionQuestions, turningPoints } from './history-gallery-content.js';
+import { gallerySources, glossary, interpretations, misconceptionQuestions, turningPoints } from './history-gallery-content.js?v=archive';
 import { documentSets } from './history-mock-sources.js?v=2027';
 import { expandHistoryRecall } from './history-recall-expansion.js?v=section-filters';
 import { paperFourModels } from './history-paper-four-models.js';
@@ -9,7 +9,7 @@ import { modelAnswers, questions } from './history-practice.js';
 import { markHistory } from './history-marker.js?v=history-rubrics';
 import { levelsFor, makeHistoryTask } from './history-mark-rubric.mjs';
 import { recallQuestions, studyTopics } from './history-study.js?v=section-filters';
-import { paperFourMocks } from './history-mocks.js?v=gallery-upgrades';
+import { paperFourMocks } from './history-mocks.js?v=source-desk';
 import { examYears, courseworkSyllabus, overviewPrompts } from './history-coursework.js?v=gallery-upgrades';
 import { loadAnswerPhoto, mountBackup, mountResearchLog, recallKey, nextReview } from './history-workspace.mjs';
 
@@ -255,6 +255,7 @@ function galleryObject(id, inDialog = false) {
     image.alt = source.alt;
     image.loading = 'lazy';
     figure.append(image);
+    if (source.imageRef) figure.append(link(source.imageCredit, source.imageRef));
   }
   const credit = element('figcaption', source.credit + ' ');
   credit.append(link('View archive record and rights information', source.url));
@@ -262,7 +263,9 @@ function galleryObject(id, inDialog = false) {
   const related = element('p', 'Related notes: ');
   for (const topic of source.related) related.append(link(topicTitles[topic], '#history-topic-' + topic), ' ');
   const issues = 'https://github.com/206713-dotcom/fresh/issues/new?title=History%3A%20' + encodeURIComponent(source.title);
-  section.append(title, figure, element('p', source.prompt), related, link('Report a source or link issue', issues));
+  section.append(title, figure, element('p', source.prompt), related,
+    link('Investigate the archival source', '../study-workspaces/?subject=history#archive'),
+    link('Report a source or link issue', issues));
   return section;
 }
 
@@ -1414,6 +1417,8 @@ function renderPractice(focus) {
     link('Check the original and edited documents', emsUrl));
   miniDrills.append(examples);
   paper2.append(miniDrills);
+  paper2.append(link('Open the annotation and comparison desk',
+    '../study-workspaces/?subject=history' + (focus ? '&pack=' + encodeURIComponent(focus[0]) : '') + '#paper2', 'history-action'));
   grid.append(paper2);
 
   if (state.course.route !== '3') {
@@ -1428,8 +1433,8 @@ function renderPractice(focus) {
   mocks.addEventListener('history-open', () => {
     if (loaded) return;
     loaded = Promise.all([
-      import('./history-mock-view.js?v=gallery-upgrades'),
-      import('./history-mocks.js?v=gallery-upgrades')
+      import('./history-mock-view.js?v=source-desk'),
+      import('./history-mocks.js?v=source-desk')
     ]).then(([{ renderMockExams }, { paperOneMocks, paperTwoMocks }]) => {
       const exams = [...paperOneMocks, ...paperTwoMocks, ...(state.course.route === '3' ? [] : paperFourMocks)];
       const player = renderMockExams(exams, state, { element, action, link, reveal, save, topicSelector, writing, markingPanel });

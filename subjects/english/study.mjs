@@ -121,6 +121,29 @@ function focusDeskEditor() {
   editor.focus();
 }
 
+const practiceEvidence = get('practice-evidence');
+const practiceEvidenceHost = get('practice-evidence-host');
+let evidenceGeneration = 0;
+async function refreshPracticeEvidence() {
+  const revision = ++evidenceGeneration;
+  practiceEvidenceHost.replaceChildren();
+  const available = Boolean(task?.source) && !examActive();
+  practiceEvidence.hidden = !available;
+  if (!available || !practiceEvidence.open) return;
+  try {
+    const { evidenceDesk } = await import('../../study-workspaces/evidence.mjs');
+    if (revision !== evidenceGeneration) return;
+    evidenceDesk({
+      subject: 'language', id: 'editor-' + task.id, mode: 'sentence',
+      sources: [{ id: 'A', title: task.title + ' · original practice passage', text: task.source }],
+      mount: practiceEvidenceHost, existingDraft: editor
+    });
+  } catch {
+    if (revision === evidenceGeneration) practiceEvidenceHost.textContent = 'Annotations could not load. You can still use the source and write your answer.';
+  }
+}
+practiceEvidence.addEventListener('toggle', refreshPracticeEvidence);
+
 function showTask() {
   task = tasks.find(item => item.id === select.value) ?? tasks[0];
   get('task-title').textContent = task.title;
@@ -131,6 +154,7 @@ function showTask() {
   get('specimen-scheme').href = papers.find(paper => paper.id === task.paper).markScheme;
   get('source-panel').hidden = !task.source;
   get('source').textContent = task.source ?? '';
+  refreshPracticeEvidence();
   editor.value = attempt?.answer ?? read('draft:' + task.id) ?? '';
   storage.textContent = editor.value ? 'Draft restored' : '';
   get('example').textContent = task.example;
