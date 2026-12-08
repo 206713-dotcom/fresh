@@ -5,6 +5,8 @@
   if (!PB || !PB.sim) return;
   const g = 9.8, PI = Math.PI;
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  /* Solid objects on the night picture (roads, beams, supports, pistons): a lighter indigo, never a white block */
+  const SOLID = '#232866', SOLID2 = '#343a85';
 
   /* Number with d decimals, a real minus sign and no "-0.0" */
   function fx(v, d) {
@@ -29,7 +31,7 @@
   function chart(k, x, y, w, h, o) {
     const ctx = k.ctx, C = k.C;
     const X = (v) => x + (v - o.x0) / (o.x1 - o.x0) * w, Y = (v) => y + h - (v - o.y0) / (o.y1 - o.y0) * h;
-    k.rect(x, y, w, h, '#fff');
+    k.rect(x, y, w, h, C.paper);
     const xs = o.xt || nice(o.x1 - o.x0, 5), ys = o.yt || nice(o.y1 - o.y0, 4);
     const xv = [], yv = [];
     for (let i = Math.ceil(o.x0 / xs - 1e-9); i * xs <= o.x1 + xs * 1e-6; i++) xv.push(i * xs);
@@ -80,7 +82,7 @@
         ctx.fillStyle = C.blue; ctx.beginPath();
         ctx.moveTo(x - 50, 58); ctx.lineTo(x - 50, 46); ctx.lineTo(x - 38, 44); ctx.lineTo(x - 30, 33); ctx.lineTo(x - 14, 33);
         ctx.lineTo(x - 6, 44); ctx.lineTo(x, 46); ctx.lineTo(x, 58); ctx.closePath(); ctx.fill();
-        k.circle(x - 39, 59, 6, C.ink); k.circle(x - 11, 59, 6, C.ink);
+        k.circle(x - 39, 59, 6, C.soft); k.circle(x - 11, 59, 6, C.soft);
       }
 
       return {
@@ -91,7 +93,7 @@
           const vMax = niceCeil(Math.max(u.value, at(TEND)[1], 2) * 1.08);
           k.clear();
           // road with distance marks
-          k.rect(0, 65, 600, 14, '#e4e6ea');
+          k.rect(0, 65, 600, 14, SOLID);
           const R0 = 60, R1 = 570, step = nice(sMax, 5);
           for (let d = 0; d <= sMax + 1e-9; d += step) {
             const px = R0 + d / sMax * (R1 - R0);
@@ -110,7 +112,7 @@
           const vt = chart(k, 345, 134, 235, 180, { x0: 0, x1: TEND, y0: 0, y1: vMax, xt: 2, title: 'Velocity (m/s)', xl: 'time (s)' });
           if (t > 0) {
             vt.clip(() => {
-              ctx.fillStyle = 'rgba(47,91,234,0.12)'; ctx.beginPath(); ctx.moveTo(vt.X(0), vt.Y(0));
+              ctx.fillStyle = 'rgba(127,180,255,0.18)'; ctx.beginPath(); ctx.moveTo(vt.X(0), vt.Y(0));
               pts.forEach((q) => ctx.lineTo(vt.X(q), vt.Y(at(q)[1]))); ctx.lineTo(vt.X(t), vt.Y(0)); ctx.closePath(); ctx.fill();
             });
             vt.plot(pts.map((q) => [q, at(q)[1]]), C.blue);
@@ -159,7 +161,7 @@
         frame(dt) {
           if (fly) { tf += dt; if (tf >= cur.T) { tf = cur.T; fly = false; } }
           k.clear();
-          k.rect(0, GY, 600, 40, '#e9ebef'); k.line(0, GY, 600, GY, C.line, 2);
+          k.rect(0, GY, 600, 40, SOLID); k.line(0, GY, 600, GY, C.line, 2);
           for (let m = 0; m <= 95; m += 10) { const px = OX + m * S; k.line(px, GY, px, GY + 6, C.soft, 1); k.text(m + (m === 90 ? ' m' : ''), px, GY + 18, C.soft, 12, 'center'); }
           if (prev) {
             path(prev, prev.T, C.soft, 1.5, [5, 5]);
@@ -169,7 +171,7 @@
           // launcher and the launch velocity
           const th = ang.value * PI / 180, L = 2.4 * spd.value;
           k.arrow(OX, GY, OX + L * Math.cos(th), GY - L * Math.sin(th), C.blue, 2.5);
-          ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(OX, GY, 9, PI, 0); ctx.fill();
+          ctx.fillStyle = C.soft; ctx.beginPath(); ctx.arc(OX, GY, 9, PI, 0); ctx.fill();
           if (cur) {
             path(cur, tf, C.blue, 2.5);
             const p = P(cur, tf);
@@ -222,8 +224,8 @@
           // trolley
           const x0 = 165, x1 = 265;
           k.rect(x0, 82, 100, 30, C.blue);
-          k.text(m.value + ' kg', 215, 97, '#fff', 13, 'center', 600);
-          k.circle(x0 + 20, 115, 7, C.ink); k.circle(x1 - 20, 115, 7, C.ink);
+          k.text(m.value + ' kg', 215, 97, C.onFill, 13, 'center', 600);
+          k.circle(x0 + 20, 115, 7, C.soft); k.circle(x1 - 20, 115, 7, C.soft);
           if (F.value > 0) {
             k.arrow(x1, 90, x1 + F.value * FS, 90, C.orange, 3);
             k.text('Push ' + F.value + ' N', x1 + 4, 72, C.orange, 13, 'left', 600);
@@ -289,12 +291,12 @@
           const rest = restEnd(), end = rest + x * PXM, cy = end + bh / 2, restC = rest + bh / 2;
           k.clear();
           // support
-          k.rect(55, TOP - 12, 100, 12, '#d4d7dd'); k.line(55, TOP, 155, TOP, C.soft, 2);
+          k.rect(55, TOP - 12, 100, 12, SOLID); k.line(55, TOP, 155, TOP, C.soft, 2);
           spring(end);
           k.rect(AX - bw / 2, end, bw, bh, C.blue);
-          k.text(fx(m.value, 1) + ' kg', AX, cy, '#fff', 12, 'center', 600);
+          k.text(fx(m.value, 1) + ' kg', AX, cy, C.onFill, 12, 'center', 600);
           // graph: position against time, at the same height as the mass
-          k.rect(GX, GY, GW, GH, '#fff', C.line, 1);
+          k.rect(GX, GY, GW, GH, C.paper, C.line, 1);
           k.text('Position against time (last 5 s)', GX, GY - 14, C.ink, 13, 'left', 600);
           dline(k, AX + bw / 2 + 4, restC, GX + GW, restC, C.line, 1.5, [5, 5]);
           k.text('rest', GX - 6, restC - 10, C.soft, 12, 'right');
@@ -345,15 +347,15 @@
           th += (target - th) * (1 - Math.exp(-dt * 5));
           k.clear();
           k.line(20, PY + 54, 580, PY + 54, C.line, 2);
-          ctx.fillStyle = '#9aa0aa'; ctx.beginPath(); ctx.moveTo(PX, PY + 5); ctx.lineTo(PX - 26, PY + 54); ctx.lineTo(PX + 26, PY + 54); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = SOLID2; ctx.beginPath(); ctx.moveTo(PX, PY + 5); ctx.lineTo(PX - 26, PY + 54); ctx.lineTo(PX + 26, PY + 54); ctx.closePath(); ctx.fill();
           // beam, drawn turned with the tilt
           ctx.save(); ctx.translate(PX, PY); ctx.rotate(th);
-          k.rect(-HALF * S, -5, 2 * HALF * S, 10, '#cfd4dc', C.soft, 1);
+          k.rect(-HALF * S, -5, 2 * HALF * S, 10, SOLID, C.soft, 1);
           for (let i = -10; i <= 10; i++) if (i) k.line(i * 0.1 * S, -5, i * 0.1 * S, i % 5 ? -1 : 3, C.soft, 1);
           for (let i = 0; i < 2; i++) {
             const s = size(W[i].value), lx = (i ? 1 : -1) * d[i] * S;
             k.rect(lx - s / 2, -5 - s, s, s, i ? C.green : C.blue);
-            k.text(W[i].value + ' N', lx, -5 - s / 2, '#fff', 12, 'center', 600);
+            k.text(W[i].value + ' N', lx, -5 - s / 2, C.onFill, 12, 'center', 600);
             const col = i ? C.green : C.blue;
             k.line(0, 14, lx, 14, col, 1.5); k.line(0, 9, 0, 19, col, 1.5); k.line(lx, 9, lx, 19, col, 1.5);
             k.text(fx(d[i], 2) + ' m', lx / 2, 27, col, 12, 'center', 600);
@@ -413,7 +415,7 @@
           // track
           ctx.beginPath();
           for (let i = 0; i <= 60; i++) { const xm = -XM + 2 * XM * i / 60, [px, py] = P(xm, f(xm)); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
-          ctx.lineTo(X0 + XM * S, 330); ctx.lineTo(X0 - XM * S, 330); ctx.closePath(); ctx.fillStyle = '#e9ebef'; ctx.fill();
+          ctx.lineTo(X0 + XM * S, 330); ctx.lineTo(X0 - XM * S, 330); ctx.closePath(); ctx.fillStyle = SOLID; ctx.fill();
           ctx.beginPath();
           for (let i = 0; i <= 60; i++) { const xm = -XM + 2 * XM * i / 60, [px, py] = P(xm, f(xm)); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
           ctx.strokeStyle = C.soft; ctx.lineWidth = 4; ctx.stroke();
@@ -468,8 +470,8 @@
       function cart(xm, w, v, m, col, name) {
         const cx = 20 + xm * S;
         k.rect(cx - w / 2, RY - 42, w, 32, col);
-        k.text(name + ' ' + fx(m, 1) + ' kg', cx, RY - 26, '#fff', 12, 'center', 600);
-        k.circle(cx - w / 2 + 12, RY - 6, 6, C.ink); k.circle(cx + w / 2 - 12, RY - 6, 6, C.ink);
+        k.text(name + ' ' + fx(m, 1) + ' kg', cx, RY - 26, C.onFill, 12, 'center', 600);
+        k.circle(cx - w / 2 + 12, RY - 6, 6, C.soft); k.circle(cx + w / 2 - 12, RY - 6, 6, C.soft);
         if (Math.abs(v) > 0.01) {
           k.arrow(cx, RY - 54, cx + v * 12, RY - 54, col, 2.5);
           k.text(fx(v, 1) + ' m/s', cx, RY - 70, col, 12, 'center', 600);
@@ -507,7 +509,7 @@
           if (stuck && Math.abs(va) > 0.01) { const cx = 20 + (xa + xb) / 2 * S; k.arrow(cx, RY - 92, cx + va * 12, RY - 92, C.ink, 2.5); k.text('together ' + fx(va, 1) + ' m/s', cx, RY - 106, C.ink, 12, 'center', 600); }
           let msg = '';
           if (ua.value <= ub.value) msg = 'A never catches B: give A more speed.';
-          else if (hit) msg = kind.value === 'el' ? 'Elastic: momentum and kinetic energy are both kept.' : 'Sticky: momentum is kept, some kinetic energy becomes heat and sound.';
+          else if (hit) msg = kind.value === 'el' ? 'Elastic: momentum and kinetic energy are both kept.' : 'Sticky: momentum kept, some KE lost as heat.';
           if (msg) k.text(msg, 300, 22, C.ink, 13, 'center', 600);
           // before and after
           const ps = 300 / Math.max(Math.abs(pB()), Math.abs(pA), 1), ks = 300 / Math.max(kB(), 1);
@@ -612,11 +614,11 @@
           const p = kpa(impE, V);
           k.clear();
           // box: three walls and a piston
-          k.rect(BX, BY, wOf(V) + 2, BH, '#fff');
+          k.rect(BX, BY, wOf(V) + 2, BH, C.paper);
           ctx.strokeStyle = C.ink; ctx.lineWidth = 3; ctx.beginPath();
           ctx.moveTo(right + 14, BY - 1.5); ctx.lineTo(BX - 1.5, BY - 1.5); ctx.lineTo(BX - 1.5, BY + BH + 1.5); ctx.lineTo(right + 14, BY + BH + 1.5); ctx.stroke();
-          k.rect(right, BY, 12, BH, '#9aa0aa');
-          k.rect(right + 12, BY + BH / 2 - 5, 524 - right - 12, 10, '#c3c8d0');
+          k.rect(right, BY, 12, BH, SOLID2, C.soft, 1);
+          k.rect(right + 12, BY + BH / 2 - 5, 524 - right - 12, 10, SOLID, C.line, 1);
           ctx.fillStyle = C.blue; ctx.beginPath();
           for (let i = 0; i < N; i++) { ctx.moveTo(xs[i] + RP, ys[i]); ctx.arc(xs[i], ys[i], RP, 0, 2 * PI); }
           ctx.fill();
@@ -624,7 +626,7 @@
           // pressure gauge, with the pV = nRT value marked
           const gx = 556, gw = 24, gy0 = 300, gh = 256, sc = gh / 450;
           k.text('Pressure', gx + gw, 20, C.ink, 13, 'right', 600);
-          k.rect(gx, gy0 - gh, gw, gh, '#fff', C.line, 1);
+          k.rect(gx, gy0 - gh, gw, gh, C.paper, C.line, 1);
           k.rect(gx + 1, gy0 - Math.min(p, 450) * sc, gw - 2, Math.min(p, 450) * sc, C.green);
           for (let q = 0; q <= 400; q += 100) { k.line(gx - 4, gy0 - q * sc, gx, gy0 - q * sc, C.soft, 1); k.text(String(q), gx - 7, gy0 - q * sc, C.soft, 12, 'right'); }
           const pe = pExp(Ts.value, V);
@@ -673,9 +675,9 @@
           // beaker on a hot plate
           const L = 44, R = 166, TOPY = 104, BOT = 250, inner = BOT - 3;
           const liquid = st.melt * (1 - st.boil), wh = 92 * liquid;
-          if (wh > 0.5) k.rect(L, inner - wh, R - L, wh, 'rgba(47,91,234,0.22)');
+          if (wh > 0.5) k.rect(L, inner - wh, R - L, wh, 'rgba(127,180,255,0.24)');
           const ice = 1 - st.melt, cubes = [[60, 230], [92, 230], [124, 230], [150, 232], [76, 202], [110, 204]];
-          if (ice > 0.001) cubes.forEach(([cx, cy]) => { const s = 26 * Math.sqrt(ice); k.rect(cx - s / 2, cy - s / 2 + (26 - s) / 2, s, s, '#d6e8fa', '#9cc3ea', 1.5); });
+          if (ice > 0.001) cubes.forEach(([cx, cy]) => { const s = 26 * Math.sqrt(ice); k.rect(cx - s / 2, cy - s / 2 + (26 - s) / 2, s, s, 'rgba(190,220,255,0.22)', '#b4d4ff', 1.5); });
           if (st.name === 'water boiling' && run) {
             ctx.strokeStyle = C.blue; ctx.lineWidth = 1.2; ctx.beginPath();
             for (let i = 0; i < 9; i++) {
@@ -694,7 +696,7 @@
           }
           ctx.strokeStyle = C.ink; ctx.lineWidth = 2.5; ctx.beginPath();
           ctx.moveTo(L - 3, TOPY); ctx.lineTo(L - 3, BOT); ctx.lineTo(R + 3, BOT); ctx.lineTo(R + 3, TOPY); ctx.stroke();
-          k.rect(30, BOT + 4, 150, 14, '#4b5563');
+          k.rect(30, BOT + 4, 150, 14, SOLID2);
           if (run) k.line(38, BOT + 4, 172, BOT + 4, C.orange, 3);
           k.text(fx(st.T, 1) + ' °C', 105, 26, C.ink, 18, 'center', 700);
           k.text(st.name, 105, 48, C.soft, 13, 'center', 600);
@@ -786,7 +788,7 @@
           ctx.moveTo(270, 220); ctx.lineTo(270, 172); ctx.moveTo(210, 172); ctx.lineTo(210, 262);
           ctx.stroke();
           k.line(26, 158, 74, 158, C.ink, 4); k.line(26, 172, 74, 172, C.ink, 4); // capacitor plates
-          k.rect(115, 60, 60, 20, '#fff', C.ink, 2); // resistor
+          k.rect(115, 60, 60, 20, C.paper, C.ink, 2); // resistor
           k.line(256, 222, 284, 222, C.ink, 2); k.line(263, 236, 277, 236, C.ink, 4); // cell: long plate is +
           k.text('6 V', 292, 229, C.ink, 12, 'left', 600);
           k.circle(240, 124, 4, C.ink); k.circle(210, 168, 4, C.ink); k.circle(270, 168, 4, C.ink);

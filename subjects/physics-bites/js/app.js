@@ -69,21 +69,22 @@
     const count = (key) => IDX[COURSES[key].stage].filter((t) => d[t.id]).length;
     const card = (key) => {
       const n = IDX[COURSES[key].stage].length, c = count(key);
-      return `<a class="course" href="#${key}"><h2>${COURSES[key].name}</h2><p>${n} topics${c ? ` · ${c} done` : ''}</p><div class="meter"><i style="width:${(c / n) * 100}%"></i></div></a>`;
+      return `<a class="course card" href="#${key}"><h2>${COURSES[key].name}</h2><p>${n} topics${c ? ` · ${c} done` : ''}</p><div class="meter"><i style="width:${(c / n) * 100}%"></i></div></a>`;
     };
     app.innerHTML = `<div class="wrap">
       <section class="hero">
+        <p class="kicker">Physics for Cambridge IGCSE and AS &amp; A Level</p>
         <h1>Physics, one bite at a time.</h1>
-        <p>IGCSE and A Level physics in short topics. Each one takes about five minutes.</p>
-        <ul class="steps4"><li>1 · Watch <span>20 s</span></li><li>2 · Key ideas</li><li>3 · Play <span>simulation</span></li><li>4 · Check <span>2 questions</span></li></ul>
+        <p class="lead">Short topics, about five minutes each. Watch, get the idea, play with it, check yourself.</p>
+        <ul class="steps4"><li class="card"><b>1 · Watch</b><span>a 20-second clip</span></li><li class="card"><b>2 · Key ideas</b><span>and the formulas</span></li><li class="card"><b>3 · Play</b><span>a simulation</span></li><li class="card"><b>4 · Check</b><span>two questions</span></li></ul>
       </section>
-      ${last ? `<a class="cont" href="#t/${last.id}"><div><span class="small">Pick up where you left off</span><b>${esc(last.t)}</b></div><span class="arrow">→</span></a>` : ''}
-      <div class="start">
+      ${last ? `<a class="cont card" href="#t/${last.id}"><div><span class="small">Pick up where you left off</span><b>${esc(last.t)}</b></div><span class="arrow">→</span></a>` : ''}
+      <div class="start card">
         <div><b>${lv ? 'Your level: ' + esc(lv.label) : 'Not sure where to start?'}</b><span>${lv ? 'Take the test again any time.' : '12 quick questions tell you your level and where to begin. About 3 minutes.'}</span></div>
         <a class="btn primary big" href="#level">${lv ? 'Retake the level test' : 'Take the level test'}</a>
       </div>
       <div class="courses">${card('igcse')}${card('alevel')}</div>
-      <a class="cont" href="#sims"><div><b>Simulations</b><span class="small">${Object.keys(PB.sims).length} to play with: circuits, waves, orbits and more</span></div><span class="arrow">→</span></a>
+      <a class="cont card" href="#sims"><div><b>Simulations</b><span class="small">${Object.keys(PB.sims).length} to play with: circuits, waves, orbits and more</span></div><span class="arrow">→</span></a>
       <p class="foot">Physics Bites is part of Fresh. Your progress is saved in this browser only.</p>
     </div>`;
   }
@@ -99,9 +100,9 @@
     const picks = lv && lv.course === key ? lv.start.filter((id) => TOPIC[id] && !d[id]) : [];
     app.innerHTML = `<div class="wrap">
       <div class="page-h"><h1>${C.name} Physics</h1><p>${C.long} · ${nDone} of ${list.length} done</p>
-        <div class="meter" style="background:var(--panel)"><i style="width:${(nDone / list.length) * 100}%"></i></div></div>
-      ${picks.length ? `<div class="hint">Your level test says start with <a class="link" href="#t/${picks[0]}">${esc(TOPIC[picks[0]].t)}</a>.</div>`
-        : next ? `<div class="hint">Next up: <a class="link" href="#t/${next.id}">${esc(next.t)}</a></div>` : `<div class="hint">You have done every topic. Nice work.</div>`}
+        <div class="meter"><i style="width:${(nDone / list.length) * 100}%"></i></div></div>
+      ${picks.length ? `<div class="hint card">Your level test says start with <a class="link" href="#t/${picks[0]}">${esc(TOPIC[picks[0]].t)}</a>.</div>`
+        : next ? `<div class="hint card">Next up: <a class="link" href="#t/${next.id}">${esc(next.t)}</a></div>` : `<div class="hint card">You have done every topic. Nice work.</div>`}
       ${groups.map((g) => `<section class="group"><h2>${STRANDS[C.stage][g.s] || g.s}</h2><ul class="tlist">${g.items.map(([t, n]) => {
         const r = d[t.id];
         const bits = [minutes(t) + ' min', t.v ? 'video' : '', t.sim ? 'simulation' : '', r ? `${r.s}/${r.n} right` : ''].filter(Boolean).join(' · ');
@@ -135,7 +136,7 @@
     if (kind === 'play') {
       const S = PB.sims[t.sim];
       app.innerHTML = `<div class="wrap">${head}
-        <div class="sim-card"><h2>${esc(S.title)}</h2><p class="sim-try">Try this: ${esc(S.try)}</p><div id="simhost"></div></div>
+        <div class="sim-card card"><h2>${esc(S.title)}</h2><p class="sim-try">Try this: ${esc(S.try)}</p><div id="simhost"></div></div>
         ${nextBtn()}</div>`;
       stopSim = PB.mountSim(t.sim, document.getElementById('simhost'));
       return;
@@ -153,10 +154,10 @@
   function ideas(t, c, head, next) {
     app.innerHTML = `<div class="wrap">${head}
       <p class="lead"><b>${esc(t.d)}</b></p>
-      <div class="ideas">${c.ideas.map((it, i) => `<div class="idea">
+      <div class="ideas">${c.ideas.map((it, i) => `<div class="idea card">
         <div class="idea-h"><span class="idea-n">${i + 1}</span><span>${it.h}</span></div>
         ${it.f ? `<div class="formula">${it.f}</div>` : ''}
-        <div class="more"><button class="link" type="button" data-more="${i}" aria-expanded="false">Explain this</button></div>
+        <div class="more"><button class="whybtn" type="button" data-more="${i}" aria-expanded="false">Explain this</button></div>
         <div class="more-body" id="more-${i}" hidden>${it.p.map((p) => `<p>${p}</p>`).join('')}
           ${it.x ? `<div class="ex"><b>Worked example.</b> ${it.x.q}<ol>${it.x.s.map((s) => `<li>${s}</li>`).join('')}</ol><div class="ans">Answer: ${it.x.a}</div></div>` : ''}</div>
       </div>`).join('')}</div>
@@ -181,7 +182,7 @@
           o.classList.add(k === q.a ? 'right' : k === i ? 'wrong' : 'dim');
         });
         const w = !right && i >= 0 && q.w && q.w[i] ? `<p>${esc(q.w[i])}</p>` : '';
-        host.querySelector('.why-host').innerHTML = `<div class="why">${right ? '<b class="ok">Right.</b>' : i < 0 ? '<b class="no">Here’s the answer.</b>' : '<b class="no">Not quite.</b>'}${w}<p>${esc(q.e)}</p></div>`;
+        host.querySelector('.why-host').innerHTML = `<div class="why card">${right ? '<b class="ok">Right.</b>' : i < 0 ? '<b class="no">Here’s the answer.</b>' : '<b class="no">Not quite.</b>'}${w}<p>${esc(q.e)}</p></div>`;
       } else b.classList.add('chosen');
       opts.onAnswer(right, i);
     }));
@@ -230,15 +231,15 @@
     const used = {};
     Object.values(TOPIC).forEach((t) => { if (t.sim) (used[t.sim] = used[t.sim] || []).push(t); });
     app.innerHTML = `<div class="wrap"><div class="page-h"><h1>Simulations</h1><p>Move the sliders and see what happens.</p></div>
-      <div class="simgrid">${Object.keys(PB.sims).map((id) => `<a href="#sim/${id}"><b>${esc(PB.sims[id].title)}</b><span>${esc((used[id] || []).map((t) => COURSES[t.course].name).filter((v, i, a) => a.indexOf(v) === i).join(' · '))}</span></a>`).join('')}</div></div>`;
+      <div class="simgrid">${Object.keys(PB.sims).map((id) => `<a class="card" href="#sim/${id}"><b>${esc(PB.sims[id].title)}</b><span>${esc((used[id] || []).map((t) => COURSES[t.course].name).filter((v, i, a) => a.indexOf(v) === i).join(' · '))}</span></a>`).join('')}</div></div>`;
   }
   function simPage(id) {
     const S = PB.sims[id];
     document.title = S.title + ' · Physics Bites';
     const topics = Object.values(TOPIC).filter((t) => t.sim === id);
     app.innerHTML = `<div class="wrap"><div class="topic-h"><a class="back" href="#sims">← All simulations</a><h1>${esc(S.title)}</h1></div>
-      <div class="sim-card" style="margin-top:16px"><p class="sim-try" style="margin-top:4px">Try this: ${esc(S.try)}</p><div id="simhost"></div></div>
-      ${topics.length ? `<h2 class="sec">Learn the topic</h2><ul class="picks">${topics.map((t) => `<li><a href="#t/${t.id}">${esc(t.t)} <small class="small">${COURSES[t.course].name}</small><span>→</span></a></li>`).join('')}</ul>` : ''}
+      <div class="sim-card card" style="margin-top:16px"><p class="sim-try" style="margin-top:4px">Try this: ${esc(S.try)}</p><div id="simhost"></div></div>
+      ${topics.length ? `<h2 class="sec">Learn the topic</h2><ul class="picks">${topics.map((t) => `<li><a class="card" href="#t/${t.id}">${esc(t.t)} <small class="small">${COURSES[t.course].name}</small><span>→</span></a></li>`).join('')}</ul>` : ''}
       <div style="height:60px"></div></div>`;
     stopSim = PB.mountSim(id, document.getElementById('simhost'));
   }
@@ -324,7 +325,7 @@
         <div class="scale" aria-hidden="true">${LEVELS.map((x, i) => `<div class="${i === li ? 'on' : ''}">${x.label}</div>`).join('')}</div>
         <p class="lead" style="margin-top:18px">${L.say}</p>
         ${start.length ? '<h2 class="sec">Start with these</h2>' : ''}
-        <ul class="picks">${start.map((id) => `<li><a href="#t/${id}">${esc(TOPIC[id].t)} <small class="small">${COURSES[TOPIC[id].course].name}</small><span>→</span></a></li>`).join('')}</ul>
+        <ul class="picks">${start.map((id) => `<li><a class="card" href="#t/${id}">${esc(TOPIC[id].t)} <small class="small">${COURSES[TOPIC[id].course].name}</small><span>→</span></a></li>`).join('')}</ul>
         <h2 class="sec">Your answers</h2>
         ${asked.map((x, i) => `<details class="rev"><summary><span class="mark ${x.right ? 'ok' : 'no'}">${x.right ? '✓' : '✗'}</span>${i + 1}. ${esc(x.it.q.q)} <span class="small">(${bandName[x.it.band]})</span></summary>
           <p>${x.chosen < 0 ? 'You said you didn’t know.' : 'You said: ' + esc(x.it.q.o[x.chosen])}</p>
