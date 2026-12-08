@@ -83,10 +83,12 @@ html:has(body.fresh-home) { scroll-padding-top: 64px; background: #0e211b; }
   padding: .5rem .8rem;
   border-radius: .7rem;
   color: var(--on-dark-2);
-  font-size: .92rem;
+  font-size: 1.04rem;
   font-weight: 650;
   transition: color .15s ease, background-color .15s ease;
 }
+/* between a phone and a laptop six links share the row: the size they had before, so none of them wraps */
+@media (min-width: 641px) and (max-width: 819px) { .fresh-home .topbar > a:not(.brand) { font-size: .92rem; } }
 .fresh-home .topbar > a:not(.brand):hover { color: var(--on-dark); background: #e4eeb21a; text-decoration: none; }
 .fresh-home .topbar a:hover { text-decoration: none; }
 
@@ -336,6 +338,26 @@ html:has(body.fresh-home) { scroll-padding-top: 64px; background: #0e211b; }
   text-shadow: 0 1px 10px #0b1c16cc;
 }
 .fresh-home .home-points-guide:hover { color: var(--lime); }
+/* Low graphics mode on and off (fresh-lite.js): the word in the pill says which */
+.fresh-home .home-lite {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--on-dark);
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.fresh-home .home-lite b { min-width: 2.4rem; padding: .12rem .5rem; border: 1px solid #e4eeb259; border-radius: 99px; color: var(--on-dark-2); font-size: .8rem; text-align: center; }
+.fresh-home .home-lite:hover b { border-color: var(--lime); color: var(--on-dark); }
+.fresh-home .home-lite[aria-pressed="true"] b { border-color: var(--lime); background: var(--lime); color: var(--deep); }
+/* In low graphics mode nothing is blurred behind glass either: blur is the dearest thing to draw */
+.is-lite .fresh-home *, .is-lite .fresh-home *::before, .is-lite .fresh-home *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 /* the Shop, beside GIS Points: the student's avatar (fresh-shop.js) rocks gently in its tile */
 .fresh-home .home-shop {
   display: inline-flex;
@@ -893,7 +915,7 @@ html:has(body.fresh-home) { scroll-padding-top: 64px; background: #0e211b; }
   .fresh-home { --header-h: 58px; }
   .fresh-home .brand { font-size: 1.3rem; }
   .fresh-home .brand img { width: 32px; height: 32px; }
-  .fresh-home .topbar > a:not(.brand) { padding: .5rem .6rem; font-size: .9rem; }
+  .fresh-home .topbar > a:not(.brand) { padding: .5rem .6rem; font-size: .96rem; }
   .fresh-home .nav-long { display: none; }
   .fresh-home .hero h1 { font-size: clamp(2.6rem, 12vw, 3.7rem); }
   .fresh-home .hero .hero-lede { margin-top: 1.15rem; font-size: 1.02rem; }
@@ -1567,7 +1589,8 @@ html:has(body.fresh-home) { scroll-padding-top: 64px; background: #0e211b; }
 
 /* Planner link: narrow phones fit all header links on one line */
 @media (max-width: 420px) {
-  .fresh-home .topbar > a:not(.brand) { padding-inline: .28rem; font-size: .78rem; }
+  .fresh-home .topbar > a:not(.brand) { padding-inline: .28rem; font-size: .86rem; }
+  @media (max-width: 345px) { .fresh-home .topbar > a:not(.brand) { font-size: .78rem; } }
   .fresh-home .topbar .brand { font-size: 1.15rem; }
 }
 
