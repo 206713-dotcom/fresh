@@ -75,7 +75,7 @@ void main(){
   const FS = `precision mediump float; varying float vSign; varying float vDepth; uniform float uAlpha;
 void main(){ vec2 c = gl_PointCoord - 0.5; float d = dot(c,c); if (d > 0.25) discard;
   float a = smoothstep(0.25, 0.02, d) * uAlpha * (0.55 + 0.45*smoothstep(-1.0, 1.0, vDepth));
-  vec3 col = mix(vec3(0.05, 0.25, 0.55), vec3(0.94, 0.6, 0.18), smoothstep(-0.9, 0.9, vSign)); gl_FragColor = vec4(col*a, a); }`;
+  vec3 col = mix(vec3(0.26, 0.13, 0.6), vec3(0.94, 0.6, 0.18), smoothstep(-0.9, 0.9, vSign)); gl_FragColor = vec4(col*a, a); }`;
   const mk = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
   const vs = mk(gl.VERTEX_SHADER, VS), fs = mk(gl.FRAGMENT_SHADER, FS), prog = gl.createProgram();
   if (!vs || !fs) return finish(true);
@@ -93,7 +93,7 @@ void main(){ vec2 c = gl_PointCoord - 0.5; float d = dot(c,c); if (d > 0.25) dis
   const ez = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
 
   /* ---------- the graphs ---------- */
-  const NAVY = '#0b3566', AMBER = '#e8962c', BLUE = '#1f6fd1', INK = 'rgba(6,32,60,', F = '"Jost", system-ui, sans-serif';
+  const NAVY = '#3b218a', AMBER = '#e8962c', BLUE = '#7b4fe0', INK = 'rgba(33,19,74,', F = '"Jost", system-ui, sans-serif';
   const font = (px, w) => `${w || 500} ${px}px ${F}`;
   // draw the first p (0..1) of a curve given as points
   function trace(pts, p, col, lw, dash) {
@@ -105,11 +105,11 @@ void main(){ vec2 c = gl_PointCoord - 0.5; float d = dot(c,c); if (d > 0.25) dis
   function card(x, y, w, h, a, p, title, xl, yl, fn) {
     if (a <= 0.01) return;
     g.save(); g.globalAlpha = a; g.translate(x, y + (1 - a) * 10);
-    g.fillStyle = 'rgba(255,255,255,.78)'; g.strokeStyle = 'rgba(10,36,64,.12)'; g.lineWidth = 1;
+    g.fillStyle = 'rgba(255,255,255,.78)'; g.strokeStyle = 'rgba(36,20,78,.12)'; g.lineWidth = 1;
     g.beginPath(); g.roundRect ? g.roundRect(0, 0, w, h, 14) : g.rect(0, 0, w, h); g.fill(); g.stroke();
     const pl = 34, pb = 26, pt = 34, pr = 14, x0 = pl, y0 = h - pb, pw = w - pl - pr, ph = h - pb - pt;
     // grid
-    g.strokeStyle = 'rgba(10,36,64,.06)'; g.beginPath();
+    g.strokeStyle = 'rgba(36,20,78,.06)'; g.beginPath();
     for (let i = 1; i < 6; i++) { const gx = x0 + (pw * i) / 6; g.moveTo(gx, y0); g.lineTo(gx, y0 - ph * ez(p * 2)); }
     for (let i = 1; i < 4; i++) { const gy = y0 - (ph * i) / 4; g.moveTo(x0, gy); g.lineTo(x0 + pw * ez(p * 2), gy); }
     g.stroke();
@@ -131,13 +131,13 @@ void main(){ vec2 c = gl_PointCoord - 0.5; float d = dot(c,c); if (d > 0.25) dis
     { title: 'Superposition', xl: 'x', yl: 'y', eq: 'y = A sin(kx − ωt)', draw(x0, y0, w, h, p, s) {
       const mid = y0 - h / 2, f1 = [], f2 = [], sum = [];
       for (let i = 0; i <= 120; i++) { const u = i / 120, X = x0 + u * w, a = Math.sin(u * 13 - s * 4), b = Math.sin(u * 9.2 - s * 2.6 + 1); f1.push([X, mid - a * h * 0.18]); f2.push([X, mid - b * h * 0.18]); sum.push([X, mid - (a + b) * h * 0.2]); }
-      trace(f1, p, 'rgba(31,111,209,.55)', 1.2, [4, 3]); trace(f2, p, 'rgba(232,150,44,.6)', 1.2, [4, 3]); trace(sum, p, NAVY, 2);
+      trace(f1, p, 'rgba(123,79,224,.55)', 1.2, [4, 3]); trace(f2, p, 'rgba(232,150,44,.6)', 1.2, [4, 3]); trace(sum, p, NAVY, 2);
       if (p > 0.9) { lab('sum', sum[118][0], sum[118][1] - 8, NAVY, 'right'); }
     } },
     // 2. the inverse-square law
     { title: 'Inverse-square law', xl: 'r', yl: 'F', eq: 'F = kq₁q₂ / r²', draw(x0, y0, w, h, p) {
       const pts = []; for (let i = 0; i <= 100; i++) { const r = 0.5 + (i / 100) * 4.5; pts.push([x0 + ((r - 0.3) / 4.8) * w, y0 - Math.min(1.2, 1 / (r * r) * 1.0) * h * 0.82]); }
-      g.fillStyle = 'rgba(31,111,209,.1)'; if (p > 0) { g.beginPath(); g.moveTo(pts[0][0], y0); const n = Math.floor(pts.length * p); for (let i = 0; i < n; i++) g.lineTo(pts[i][0], pts[i][1]); g.lineTo(pts[Math.max(0, n - 1)][0], y0); g.fill(); }
+      g.fillStyle = 'rgba(123,79,224,.1)'; if (p > 0) { g.beginPath(); g.moveTo(pts[0][0], y0); const n = Math.floor(pts.length * p); for (let i = 0; i < n; i++) g.lineTo(pts[i][0], pts[i][1]); g.lineTo(pts[Math.max(0, n - 1)][0], y0); g.fill(); }
       trace(pts, p, NAVY, 2);
       [1, 2, 3].forEach((r, i) => { if (p > 0.35 + i * 0.2) { const X = x0 + ((r - 0.3) / 4.8) * w, Y = y0 - (1 / (r * r)) * h * 0.82; g.strokeStyle = 'rgba(232,150,44,.7)'; g.setLineDash([2, 3]); g.beginPath(); g.moveTo(X, y0); g.lineTo(X, Y); g.stroke(); g.setLineDash([]); dot(X, Y, 3, AMBER); lab(['F', 'F/4', 'F/9'][i], X + 6, Y - 4, NAVY); } });
     } },
@@ -156,7 +156,7 @@ void main(){ vec2 c = gl_PointCoord - 0.5; float d = dot(c,c); if (d > 0.25) dis
       // hydrogen's levels, spaced out so they can be read (−13.6, −3.4, −1.51, −0.85 eV)
       const lev = [0.06, 0.5, 0.7, 0.83], names = ['n = 1   −13.6 eV', 'n = 2   −3.4 eV', 'n = 3', 'n = 4'], Yl = (u) => y0 - u * h;
       lev.forEach((u, i) => { const q = ez(p * 1.6 - i * 0.12); if (q <= 0) return; g.strokeStyle = i ? INK + '.6)' : NAVY; g.lineWidth = i ? 1.2 : 2; g.beginPath(); g.moveTo(x0 + 10, Yl(u)); g.lineTo(x0 + 10 + (w - 20) * q, Yl(u)); g.stroke(); if (q > 0.9) lab(names[i], x0 + w - 8, Yl(u) - 4, NAVY, 'right'); });
-      if (p > 0.5) { g.strokeStyle = 'rgba(10,36,64,.25)'; g.setLineDash([2, 4]); g.beginPath(); g.moveTo(x0 + 10, Yl(0.97)); g.lineTo(x0 + w - 10, Yl(0.97)); g.stroke(); g.setLineDash([]); lab('n = ∞   0 eV', x0 + w - 8, Yl(0.97) - 4, INK + '.5)', 'right'); }
+      if (p > 0.5) { g.strokeStyle = 'rgba(36,20,78,.25)'; g.setLineDash([2, 4]); g.beginPath(); g.moveTo(x0 + 10, Yl(0.97)); g.lineTo(x0 + w - 10, Yl(0.97)); g.stroke(); g.setLineDash([]); lab('n = ∞   0 eV', x0 + w - 8, Yl(0.97) - 4, INK + '.5)', 'right'); }
       // an electron falls from n = 3 to n = 1 and a photon leaves
       const fall = ez((p - 0.45) / 0.3), ex = x0 + w * 0.36, ey = Yl(lev[2]) + (Yl(lev[0]) - Yl(lev[2])) * fall;
       if (p > 0.4) { g.strokeStyle = AMBER; g.lineWidth = 1.6; g.beginPath(); g.moveTo(ex, Yl(lev[2])); g.lineTo(ex, ey); g.stroke(); dot(ex, ey, 4.5, AMBER); }
@@ -176,10 +176,10 @@ void main(){ vec2 c = gl_PointCoord - 0.5; float d = dot(c,c); if (d > 0.25) dis
     // a faint graph paper over the whole screen, with a slow scan line
     const paper = ez(s / 0.6) * (1 - ez((s - FALL + 0.2) / 0.6));
     if (paper > 0.01) {
-      g.strokeStyle = `rgba(10,53,102,${0.05 * paper})`; g.lineWidth = 1; g.beginPath();
+      g.strokeStyle = `rgba(60,30,130,${0.05 * paper})`; g.lineWidth = 1; g.beginPath();
       const step = small ? 36 : 48; for (let x = (W / 2) % step; x < W; x += step) { g.moveTo(x, 0); g.lineTo(x, H); } for (let y = (H / 2) % step; y < H; y += step) { g.moveTo(0, y); g.lineTo(W, y); } g.stroke();
-      g.strokeStyle = `rgba(10,53,102,${0.12 * paper})`; g.beginPath(); g.moveTo(W / 2, 0); g.lineTo(W / 2, H); g.moveTo(0, H / 2); g.lineTo(W, H / 2); g.stroke();
-      const sy = ((s * 0.22) % 1) * H; g.fillStyle = `rgba(31,111,209,${0.05 * paper})`; g.fillRect(0, sy, W, 2);
+      g.strokeStyle = `rgba(60,30,130,${0.12 * paper})`; g.beginPath(); g.moveTo(W / 2, 0); g.lineTo(W / 2, H); g.moveTo(0, H / 2); g.lineTo(W, H / 2); g.stroke();
+      const sy = ((s * 0.22) % 1) * H; g.fillStyle = `rgba(123,79,224,${0.05 * paper})`; g.fillRect(0, sy, W, 2);
     }
     // the graph cards: left and right in turn (on phones, at the top)
     const cw = small ? Math.min(W - 32, 300) : Math.min(340, W * 0.27), ch = small ? 170 : 210;
@@ -189,7 +189,7 @@ void main(){ vec2 c = gl_PointCoord - 0.5; float d = dot(c,c); if (d > 0.25) dis
       const x = small ? (W - cw) / 2 : i % 2 ? W - cw - 40 : 40, y = small ? 70 : Math.max(40, H * 0.12);
       card(x, y, cw, ch, a, p, sc.title, sc.xl, sc.yl, (x0, y0, w, h, q) => sc.draw(x0, y0, w, h, q, s));
       // the equation, in a pill under the card
-      if (a > 0.05) { g.save(); g.globalAlpha = a * ez((p - 0.5) / 0.4); g.font = font(14, 500); const tw = g.measureText(sc.eq).width + 26, px = x + 14, py = y + ch + 12; g.fillStyle = 'rgba(11,53,102,.92)'; g.beginPath(); g.roundRect ? g.roundRect(px, py, tw, 30, 15) : g.rect(px, py, tw, 30); g.fill(); g.fillStyle = '#fff'; g.textAlign = 'left'; g.fillText(sc.eq, px + 13, py + 20); g.restore(); }
+      if (a > 0.05) { g.save(); g.globalAlpha = a * ez((p - 0.5) / 0.4); g.font = font(14, 500); const tw = g.measureText(sc.eq).width + 26, px = x + 14, py = y + ch + 12; g.fillStyle = 'rgba(59,33,138,.94)'; g.beginPath(); g.roundRect ? g.roundRect(px, py, tw, 30, 15) : g.rect(px, py, tw, 30); g.fill(); g.fillStyle = '#fff'; g.textAlign = 'left'; g.fillText(sc.eq, px + 13, py + 20); g.restore(); }
     });
   }
 

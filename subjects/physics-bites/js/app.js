@@ -150,7 +150,7 @@
       <div class="page-h"><p class="kicker" style="color:${HUES[t.s]}">${STRANDS[t.stage][t.s] || ''}</p><h1>${esc(t.t)}</h1><p class="read">${esc(t.d)}</p></div>
       <div class="tp"><div>
         <a class="vcard card" href="#v/${t.id}"><div class="thumb"><canvas aria-hidden="true"></canvas><span class="play">${IC.play}</span></div>
-          <div class="body"><span class="kicker">Video lesson</span><b>${v && v.si > 2 ? 'Carry on watching' : 'Watch the lesson'}</b><span class="read">About 30 minutes. It stops for questions: answer in the chat, and the video waits for you.</span><span class="small">Narrated by your device’s voice, with captions.</span></div></a>
+          <div class="body"><span class="kicker">Video lesson</span><b>${v && v.si > 2 ? 'Carry on watching' : 'Watch the lesson'}</b><span class="read">About 30 minutes. It stops for questions: answer in the chat, and the video waits for you.</span><span class="small">Narrated, with captions.</span></div></a>
         <h2 class="sect">Key ideas</h2><div class="ideas" id="ideas"><p class="small">Loading…</p></div>
         <h2 class="sect">Quick check</h2><div id="check"></div>
       </div>
@@ -164,7 +164,7 @@
     // a still frame of the video's picture on the card
     script('js/art.js').then(() => {
       const cv = app.querySelector('.vcard canvas'); if (!cv) return; const r = cv.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1);
-      cv.width = r.width * k; cv.height = r.height * k; const x = cv.getContext('2d'); x.scale(k, k); x.fillStyle = '#0d1530'; x.fillRect(0, 0, r.width, r.height);
+      cv.width = r.width * k; cv.height = r.height * k; const x = cv.getContext('2d'); x.scale(k, k); x.fillStyle = '#1a1040'; x.fillRect(0, 0, r.width, r.height);
       x.globalAlpha = 0.85; x.translate(r.width * 0.05, r.height * 0.08); PB.art.paint(PB.art.forTopic(t.id), x, r.width * 0.9, r.height * 0.84, 1.3);
     }).catch(() => {});
     need(t.stage).then((data) => {
