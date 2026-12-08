@@ -192,7 +192,7 @@ function render() {
   const category = ["practice","lessons"].includes(route) ? cat(sub) : null;
   const guide = route === "texts" && Object.hasOwn(setTextGuides, sub) ? setTextGuides[sub] : null;
   const title = currentLesson?.[2] || category?.title || guide?.title || titles[route];
-  document.title = route==="home" ? "English Study Desk | Cambridge IGCSE Literature (0475)" : title+" | English Study Desk";
+  document.title = route==="home" ? "Literature Desk · IGCSE Literature in English (0475) | Fresh" : title+" | Literature Desk";
   document.querySelectorAll(".nav nav a").forEach(a=>{
     if (a.hash==="#"+(route==="lesson"?"lessons":["timed","quotes"].includes(route)?"practice":route)) a.setAttribute("aria-current","page");
     else a.removeAttribute("aria-current");
