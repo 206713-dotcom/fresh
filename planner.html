@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="points.css?v=5">
   <link rel="stylesheet" href="planner.css?v=1">
   <link rel="stylesheet" href="revision.css?v=3">
-  <link rel="stylesheet" href="planner-start.css?v=3">
+  <link rel="stylesheet" href="planner-start.css?v=4">
   <link rel="stylesheet" href="strength.css?v=1">
   <!-- first visit: cover the page straight away, so the setup does not flash in after it (planner-start.js) -->
   <script>try{var s=JSON.parse(localStorage.getItem('fresh:plan-start')||'null'),r=localStorage.getItem('fresh:revision')||'';if(!(s&&(s.done||s.skipped))&&!/"plan":\[\{/.test(r)){document.documentElement.classList.add('ps-first');setTimeout(function(){if(!window.FreshStart)document.documentElement.classList.remove('ps-first')},5000)}}catch(e){}</script>
@@ -19,8 +19,8 @@
   <script defer src="planner-links.js?v=1"></script>
   <script defer src="planner-go.js?v=1"></script>
   <script defer src="planner.js?v=4"></script>
-  <script defer src="revision.js?v=4"></script>
-  <script defer src="planner-start.js?v=3"></script>
+  <script defer src="revision.js?v=5"></script>
+  <script defer src="planner-start.js?v=4"></script>
   <script defer src="strength.js?v=1"></script>
 </head>
 <body class="planner">
@@ -149,7 +149,7 @@
     </div>
   </main>
 
-  <!-- First-visit setup: intro, five questions, then the calendar builds (planner-start.js) -->
+  <!-- First-visit setup: intro, five questions (the last is the free-days calendar), then the calendar builds (planner-start.js) -->
   <div id="psStage" class="ps-stage" role="dialog" aria-modal="true" aria-labelledby="psTitle">
     <div class="ps-top">
       <span class="ps-mark"><img src="fresh.svg" width="30" height="30" alt="">Fresh Planner</span>

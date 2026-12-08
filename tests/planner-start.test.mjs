@@ -49,3 +49,26 @@ test('the answers go into the revision schedule and keep what it already holds',
   const n = S.compose(null, { mode: 'own', end: '2027-02-01', pace: 'light', plan: ['biology'], pri: {} }, '2026-12-07', SUBJECTS);
   assert.deepEqual(n.setup.subs, { biology: { pri: 2, exam: '', papers: [0, 1, 2] } }); assert.equal(n.setup.order, 'syllabus'); assert.equal(n.setup.brk, 10);
 });
+
+test('free days: the calendar, a drag, and what is saved', () => {
+  // Tuesday 8 December 2026 up to the mocks on Monday 11 January: 34 days, shown as five whole weeks
+  const cells = S.freeCells('2026-12-08', '2027-01-11');
+  assert.equal(cells.length, 35); assert.equal(cells[0], ''); assert.equal(cells[1], '2026-12-08'); assert.equal(cells[34], '2027-01-10');
+  assert.equal(S.daysIn('2026-12-08', '2027-01-11').length, 34); assert.equal(S.freeCells('2026-12-08', '2026-12-08').length, 0);
+  assert.equal(S.daysIn('2026-12-08', '2028-12-08').length, 26 * 7);   // a far-off date: the first 26 weeks
+  // a drag covers every day between its two ends, either way round
+  assert.deepEqual(S.span('2026-12-30', '2027-01-02'), ['2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02']);
+  assert.deepEqual(S.span('2027-01-02', '2026-12-30'), S.span('2026-12-30', '2027-01-02')); assert.deepEqual(S.span('2026-12-30', '2026-12-30'), ['2026-12-30']);
+  // 3 hours a day is 3 sessions; days taken off give none
+  assert.deepEqual(S.slotsFor(Array(7).fill(180), '2026-12-07', '2026-12-14', 45, 10, ['2026-12-08', '2026-12-09']), { sessions: 15, days: 5 });
+  S.HOURS.forEach((h) => assert.equal(S.slotsFor(Array(7).fill(h * 60), '2026-12-07', '2026-12-08').sessions, h));
+  // saved answers
+  const a = S.cleanStart({ plan: [], off: ['2026-12-25', '2026-12-25', 'x', 7, '2026-12-24'], hours: 4, spread: false }, SUBJECTS);
+  assert.deepEqual(a.off, ['2026-12-24', '2026-12-25']); assert.equal(a.hours, 4); assert.equal(a.spread, false);
+  const b = S.cleanStart({ pace: 'intense', hours: 9, spread: 'no' }, SUBJECTS);   // made before free days: the hours come from the old pace
+  assert.deepEqual(b.off, []); assert.equal(b.hours, 3); assert.equal(b.spread, true);
+  // into the schedule: the same hours every day, the days off inside the plan, packed in or spread out
+  const o = S.compose(null, { mode: 'mocks', end: '2027-01-11', pace: 'steady', hours: 4, spread: false, off: ['2026-12-25', '2026-12-01', '2027-01-11', '2026-12-24'], plan: ['maths'], pri: {} }, '2026-12-07', SUBJECTS);
+  assert.deepEqual(o.setup.days, Array(7).fill(240)); assert.deepEqual(o.setup.off, ['2026-12-24', '2026-12-25']); assert.equal(o.setup.pack, true);
+  assert.equal(S.compose(o, { mode: 'mocks', end: '2027-01-11', pace: 'steady', hours: 2, spread: true, off: [], plan: ['maths'], pri: {} }, '2026-12-07', SUBJECTS).setup.pack, false);
+});
