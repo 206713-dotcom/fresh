@@ -15,7 +15,7 @@ const coarse = matchMedia('(pointer:coarse)').matches;
 
 /* ---------- page furniture ---------- */
 const wrap = document.createElement('div'); wrap.id = 'l3d'; wrap.hidden = true;
-wrap.innerHTML = `<canvas id="l3dCanvas" tabindex="0" aria-label="3D lab. Click to look around, W A S D to walk."></canvas>
+wrap.innerHTML = `<canvas id="l3dCanvas" tabindex="0" aria-label="3D lab. Drag to look around, W A S D to walk."></canvas>
   <div class="l3-cross" aria-hidden="true"></div>
   <div class="l3-tag" hidden></div>
   <div class="l3-how" hidden></div>
@@ -25,7 +25,7 @@ wrap.innerHTML = `<canvas id="l3dCanvas" tabindex="0" aria-label="3D lab. Click 
 q('#stage').after(wrap);
 const canvas = q('#l3dCanvas'), elBar = wrap.querySelector('.l3-bar'), elHow = wrap.querySelector('.l3-how'), elTag = wrap.querySelector('.l3-tag'),
   elHint = wrap.querySelector('.l3-hint'), elStick = wrap.querySelector('.l3-stick');
-elHint.textContent = coarse ? 'Left thumb walks · drag to look · tap an option below' : 'Click to look around · W A S D to walk · Esc frees the mouse';
+elHint.textContent = coarse ? 'Left thumb walks · drag to look · tap an option below' : 'Drag to look around · W A S D to walk · click or F to use';
 const bView = document.createElement('button'); bView.className = 'tb'; bView.id = 'bView3d'; bView.type = 'button';
 bView.title = 'Switch between the 3D lab and the flat 2D bench'; q('.tools').prepend(bView);
 
@@ -34,7 +34,7 @@ let on = false, ready = false, renderer, scene, camera, hands, sun, flameLight, 
 let X0 = 0;                                 // bench unit that sits at the middle of the room
 const P = { x: 0, z: 0.85, yaw: 0, pitch: -0.36, speed: 0 };
 const nodes = new Map(), keys = new Set();
-let heldSide = 0, locked = false, shadowDirty = true, target = null, held = null, heldFrom = null, snap = null, pourT = null, pourAmt3 = 10, acts = [], barKey = '', pourAnim = 0;
+let heldSide = 0, inHand = false, shadowDirty = true, target = null, held = null, heldFrom = null, snap = null, pourT = null, pourAmt3 = 10, acts = [], barKey = '', pourAnim = 0;
 /* the notes start open where there is room for them, closed on a small view; H or a tap changes it and that choice is kept */
 let howPref = null; try { howPref = localStorage.getItem('chemlab.3d.how'); } catch (e) {}
 const howOpen = () => howPref ? howPref === '1' : wrap.clientWidth >= 620;
@@ -158,10 +158,19 @@ function sync(dt) {
     live.add(it.id); const n = nodes.get(it.id) || makeNode(it), sig = artCache.get(it.id);   // the 2D art string changes exactly when the look does
     if (sig !== n.sig || it.variant !== n.variant) { n.sig = sig; n.variant = it.variant; rebuild(n, it); }
     const px = wx(it.x), py = wy(it.y), p = n.g.position;
+    if (it === held && inHand) { holdInView(n, it); continue; }
+    if (n.g.rotation.y) { n.g.rotation.y = 0; shadowDirty = true; }
     if (n.fresh || it === held) { if (p.x !== px || p.y !== py) { p.set(px, py, 0); shadowDirty = true; } n.fresh = false; }
     else if (Math.abs(p.x - px) + Math.abs(p.y - py) > 1e-5) { p.x += (px - p.x) * k; p.y += (py - p.y) * k; if (Math.abs(p.x - px) + Math.abs(p.y - py) < 2e-4) p.set(px, py, 0); shadowDirty = true; }
   }
   for (const [id, n] of nodes) if (!live.has(id)) { disposeObj(n.g); nodes.delete(id); shadowDirty = true; }
+}
+
+/* looking away from the bench: the thing stays in your hand, in front of you */
+const holdV = new THREE.Vector3();
+function holdInView(n, it) {
+  const hS = dims(it).h * S; holdV.set(0.22, -0.12 - hS * 0.5, -0.6 - Math.max(0, hS - 0.3)); camera.localToWorld(holdV);
+  n.g.position.copy(holdV); n.g.rotation.set(0, P.yaw, 0); n.fresh = true;
 }
 
 /* ---------- bubbles, flames ---------- */
@@ -195,9 +204,9 @@ let stick = null, lookTouch = null;
 canvas.addEventListener('pointerdown', e => {
   canvas.focus({ preventScroll: true });
   if (e.pointerType === 'mouse') {
-    if (locked) { if (e.button === 0) primary(); return; }
-    try { const r = canvas.requestPointerLock?.(); r?.catch?.(() => {}); } catch (_) {}
-    lookTouch = { id: e.pointerId, x: e.clientX, y: e.clientY }; return;
+    if (e.button !== 0) return;
+    lookTouch = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY };
+    try { canvas.setPointerCapture(e.pointerId); } catch (_) {} return;
   }
   const r = canvas.getBoundingClientRect();
   if (!stick && e.clientX - r.left < r.width * 0.42 && e.clientY - r.top > r.height * 0.35) {
@@ -207,7 +216,6 @@ canvas.addEventListener('pointerdown', e => {
   try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
 });
 canvas.addEventListener('pointermove', e => {
-  if (locked) { look(e.movementX, e.movementY); return; }
   if (stick && e.pointerId === stick.id) {
     let dx = e.clientX - stick.x0, dy = e.clientY - stick.y0; const l = Math.hypot(dx, dy), m = 46; if (l > m) { dx *= m / l; dy *= m / l; }
     stick.dx = dx / m; stick.dy = dy / m; elStick.firstElementChild.style.transform = `translate(${dx}px,${dy}px)`;
@@ -215,9 +223,8 @@ canvas.addEventListener('pointermove', e => {
     look((e.clientX - lookTouch.x) * (e.pointerType === 'mouse' ? 1 : 1.6), (e.clientY - lookTouch.y) * (e.pointerType === 'mouse' ? 1 : 1.6)); lookTouch.x = e.clientX; lookTouch.y = e.clientY;
   }
 });
-const endPtr = e => { if (stick && e.pointerId === stick.id) { stick = null; elStick.hidden = true; } if (lookTouch && e.pointerId === lookTouch.id) lookTouch = null; };
+const endPtr = e => { if (stick && e.pointerId === stick.id) { stick = null; elStick.hidden = true; } if (lookTouch && e.pointerId === lookTouch.id) { if (e.type === 'pointerup' && e.pointerType === 'mouse' && Math.hypot(e.clientX - lookTouch.x0, e.clientY - lookTouch.y0) < 5) primary(); lookTouch = null; } };
 canvas.addEventListener('pointerup', endPtr); canvas.addEventListener('pointercancel', endPtr);
-document.addEventListener('pointerlockchange', () => { locked = document.pointerLockElement === canvas; wrap.classList.toggle('locked', locked); if (!locked) keys.clear(); });
 const MOVE = { w: [0, -1], arrowup: [0, -1], s: [0, 1], arrowdown: [0, 1], a: [-1, 0], arrowleft: [-1, 0], d: [1, 0], arrowright: [1, 0] };
 window.addEventListener('keydown', e => {
   if (!on || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -283,9 +290,11 @@ function setTarget(it) {
 const canPour = it => it.type === 'reagent' || (isContainer(it) && analyse(it).V > 0);
 function pickUp(it) { held = it; heldFrom = { x: it.x, y: it.y, mount: it.mount }; it.mount = null; target = null; barKey = ''; }
 function carry() {
-  if (!held) { snap = null; pourT = null; return; }
+  if (!held) { snap = null; pourT = null; inHand = false; return; }
   if (!items.includes(held)) { held = null; barKey = ''; return; }
   const p = aimPoint(), { w, h } = dims(held);
+  if (!p !== inHand) { inHand = !p; barKey = ''; shadowDirty = true; }
+  if (inHand) { snap = null; pourT = null; return; }
   const n = nodes.get(held.id), th = n ? Math.abs(n.g.rotation.z) : 0;
   if (p) {
     pourT = canPour(held) ? containerAt(p, held) : null;
@@ -298,7 +307,7 @@ function carry() {
   snap = held.type === 'reagent' || pourT ? null : findSnap(held);
   if (n) { const tilt = pourT ? heldSide * (pourAnim > 0 ? 1.5 : 0.75) : 0; n.g.rotation.z += (tilt - n.g.rotation.z) * 0.2; }
 }
-function release(it) { const n = nodes.get(it.id); if (n) n.g.rotation.z = 0; heldSide = 0; held = null; heldFrom = null; snap = null; pourT = null; barKey = ''; shadowDirty = true; }
+function release(it) { const n = nodes.get(it.id); if (n) n.g.rotation.z = 0; heldSide = 0; inHand = false; held = null; heldFrom = null; snap = null; pourT = null; barKey = ''; shadowDirty = true; }
 function putDown(floating) {
   const it = held; if (!it) return;
   if (it.type === 'reagent') { it.mount = null; if (!floating) it.y = FLOOR; }
@@ -326,7 +335,8 @@ function buildActs() {
   const a = [];
   if (held) {
     const it = held, C = CHEM[it.state.chem];
-    if (pourT) {
+    if (inHand) a.push({ k: 'F', label: 'Look at the bench to put it down', run: () => toast('Turn to the bench to put it down.') });
+    else if (pourT) {
       if (it.type === 'reagent') {
         const opts = POUR[bottleKind(C)], i = opts.findIndex(o => o[0] === it.state.pour);
         a.push({ k: 'F', label: `Add ${fmtAmt(C, it.state.pour)} to the ${nameOf(pourT).toLowerCase()}`, run: doPour });
@@ -440,7 +450,7 @@ function perf(dt) {
 const tagV = new THREE.Vector3();
 function overlay() {
   const it = held || target;
-  if (!it || !items.includes(it)) { ring.visible = false; elTag.hidden = true; snapMark.visible = false; return; }
+  if (!it || !items.includes(it) || (held && inHand)) { ring.visible = false; elTag.hidden = true; snapMark.visible = false; return; }
   const { w, h } = dims(it);
   ring.visible = !held; if (!held) { const r = Math.max(0.03, Math.min(w, 110) * S * 0.62); ring.scale.set(r, r, r); ring.position.set(wx(it.x), Math.max(BY, wy(it.y)) + 0.004, 0); }
   snapMark.visible = !!(held && snap); if (snapMark.visible) { const m = snap.m; snapMark.position.set(wx(m.type === 'surface' ? held.x : m.wx), wy(m.wy), 0); }
@@ -458,7 +468,8 @@ function frame(t) {
   if (pourAnim > 0) pourAnim -= dt;
   effects(t); drawBar(t); overlay();
   let mode = 'idle', hv = null;
-  if (held) { const { w, h } = dims(held), a = nodes.get(held.id)?.g.rotation.z || 0, r = Math.min(w, 70) * 0.5; handV.set(wx(held.x) + (r * 0.6 * Math.cos(a) - h * 0.45 * Math.sin(a)) * S, wy(held.y) + (r * 0.6 * Math.sin(a) + h * 0.45 * Math.cos(a)) * S, r * S * 0.8 + 0.01); hv = camera.worldToLocal(handV); mode = 'hold'; }
+  if (held && inHand) { const { w, h } = dims(held), r = Math.min(w, 70) * 0.5 * S; hv = handV.set(0.22 + r * 0.6, -0.12 - h * S * 0.05, -0.6 - Math.max(0, h * S - 0.3) + r * 0.8 + 0.01); mode = 'hold'; }
+  else if (held) { const { w, h } = dims(held), a = nodes.get(held.id)?.g.rotation.z || 0, r = Math.min(w, 70) * 0.5; handV.set(wx(held.x) + (r * 0.6 * Math.cos(a) - h * 0.45 * Math.sin(a)) * S, wy(held.y) + (r * 0.6 * Math.sin(a) + h * 0.45 * Math.cos(a)) * S, r * S * 0.8 + 0.01); hv = camera.worldToLocal(handV); mode = 'hold'; }
   else if (target) mode = 'ready';
   hands.update(dt, mode, hv, P.speed > 0.05);
   if (shadowDirty) { renderer.shadowMap.needsUpdate = true; shadowDirty = false; }
@@ -473,7 +484,7 @@ function setOn(v, save = true) {
   if (save) try { localStorage.setItem(PREF, v ? '3d' : '2d'); } catch (e) {}
   cancelAnimationFrame(raf);
   if (v) { recentre(true); resize(); last = performance.now(); raf = requestAnimationFrame(frame); }
-  else { if (held) cancelCarry(); if (document.pointerLockElement === canvas) document.exitPointerLock(); }
+  else { if (held) cancelCarry(); }
   renderAll();
 }
 bView.addEventListener('click', () => setOn(!on));
