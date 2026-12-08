@@ -1,24 +1,24 @@
-/* History study views use the sky, typography and surface treatment of Quilio Chemistry. */
+/* History study views use the original Gallery’s walnut, brass and parchment palette. */
 body.history-gallery {
-  --gallery-bg: #cbe8ff;
-  --gallery-ink: #0a2440;
-  --gallery-muted: #20354c;
-  --gallery-accent: #09335e;
-  --gallery-action: #0a2440;
-  --gallery-action-hover: #0e345c;
-  --gallery-action-ink: #fff;
-  --gallery-card: #fbfdff;
-  --gallery-teal: #fbfdff;
-  --gallery-slate: #eaf5ff;
-  --gallery-clay: #fff3df;
-  --gallery-field: #f6fbff;
-  --gallery-inset: #e6f2fe;
-  --gallery-card-line: #c3d7e9;
-  --gallery-line: #c3d7e9;
-  --gallery-form-paper: #fff;
-  --gallery-form-ink: #0a2440;
-  --gallery-form-muted: #3a5673;
-  --gallery-field-line: #798fa6;
+  --gallery-bg: #ebd8b9;
+  --gallery-ink: #302119;
+  --gallery-muted: #513c2e;
+  --gallery-accent: #60391d;
+  --gallery-action: #304637;
+  --gallery-action-hover: #223629;
+  --gallery-action-ink: #fff7e8;
+  --gallery-card: #fff5e2;
+  --gallery-teal: #edf0e4;
+  --gallery-slate: #f3e9d7;
+  --gallery-clay: #f4e2d7;
+  --gallery-field: #faf0dc;
+  --gallery-inset: #ead8bc;
+  --gallery-card-line: #b69b77;
+  --gallery-line: #b69b77;
+  --gallery-form-paper: #fff9ee;
+  --gallery-form-ink: #302119;
+  --gallery-form-muted: #624737;
+  --gallery-field-line: #81684c;
   --gallery-correct-bg: #e8f4ea;
   --gallery-correct: #286344;
   --gallery-missed-bg: #fbebe3;
@@ -26,13 +26,13 @@ body.history-gallery {
   --gallery-gutter: clamp(1rem, 2vw, 1.5rem);
   --gallery-content-width: 75rem;
   --gallery-display: Jost, "Avenir Next", system-ui, sans-serif;
-  --gallery-lift: 0 1px 2px #0a32640f, 0 12px 32px #0a3c781a;
-  --gallery-night: #0a2440;
-  --gallery-gold: #ffd49b;
+  --gallery-lift: 0 1px 2px #51301d0f, 0 12px 32px #51301d1a;
+  --gallery-night: #29201a;
+  --gallery-gold: #e8bf7c;
   --gallery-nav-offset: 4rem;
   background:
-    radial-gradient(60vmax 60vmax at 88% -14%, #fff6dcd9, transparent 62%),
-    linear-gradient(#4fa3ec, #8fcbfa 30%, #cbe8ff 64%, #eff8ff);
+    radial-gradient(60vmax 60vmax at 88% -14%, #fff4d7d9, transparent 62%),
+    linear-gradient(#d9bf94, #ead6b4 30%, #f2e1c7 64%, #f8edda);
   background-attachment: fixed;
   color: var(--gallery-ink);
   color-scheme: light;
@@ -41,7 +41,7 @@ body.history-gallery {
 .history-gallery :where(main, nav, footer) { color: var(--gallery-ink); }
 .history-gallery > #main { min-width: 0; width: 100%; padding: 0; margin: 0; max-width: none; }
 .history-gallery .history-view[hidden] { display: none; }
-.history-gallery ::selection { background: #cbe8ff; color: var(--gallery-ink); }
+.history-gallery ::selection { background: #e9cfaa; color: var(--gallery-ink); }
 .history-gallery a:not([class]) { color: var(--gallery-action); text-underline-offset: .18em; }
 .history-gallery .fresh-subject-bar { background: var(--gallery-card); border-color: var(--gallery-line); }
 .history-gallery .fresh-subject-bar .fresh-subject-title { color: var(--gallery-ink); }
@@ -50,8 +50,8 @@ body.history-gallery {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: #ffffffe0;
-  border-color: #fff;
+  background: #fff5e8f2;
+  border-color: #fff8eb;
   backdrop-filter: saturate(1.5) blur(18px);
 }
 .history-gallery .gallery-nav-inner {
@@ -67,7 +67,7 @@ body.history-gallery {
   padding: .65rem .85rem;
   border: 1px solid var(--gallery-line);
   border-radius: 999px;
-  background: #fff;
+  background: #fff8eb;
 }
 .history-gallery .gallery-links {
   display: flex;
@@ -79,7 +79,7 @@ body.history-gallery {
   max-width: 100%;
   box-sizing: border-box;
   overflow-x: auto;
-  background: #0a244012;
+  background: #51301d16;
   border-radius: 1.4rem;
   scrollbar-width: thin;
 }
@@ -93,10 +93,10 @@ body.history-gallery {
 }
 .history-gallery .gallery-nav-settings { grid-area: auto; }
 .history-gallery :is(.gallery-links a:hover, .gallery-nav-settings:hover, .gallery-links a[aria-current="page"]) {
-  background: #fff;
+  background: #fff8eb;
   color: var(--gallery-ink);
   border-color: transparent;
-  box-shadow: 0 1px 3px #0a326429;
+  box-shadow: 0 1px 3px #51301d29;
 }
 .history-gallery .gallery-links a:focus-visible { outline-offset: -3px; }
 .history-gallery .gallery-foot { background: var(--gallery-card); padding-inline: max(var(--gallery-gutter), calc((100% - var(--gallery-content-width)) / 2)); }
@@ -159,8 +159,8 @@ body.history-gallery {
   transition: border-color .18s, background-color .18s;
 }
 .history-gallery a.history-topic-button:is(:hover, :focus-visible) { background: var(--gallery-field); border-color: var(--gallery-accent); }
-.history-gallery .history-topic-group { --topic-art: #164778; --topic-highlight: #d2e9ff; }
-.history-gallery .history-topic-group[data-group="depth"] { --topic-art: #394b83; --topic-highlight: #e4e9ff; }
+.history-gallery .history-topic-group { --topic-art: #354b3f; --topic-highlight: #f4dab2; }
+.history-gallery .history-topic-group[data-group="depth"] { --topic-art: #654335; --topic-highlight: #f6dfb8; }
 .history-gallery .history-topic-title { font: 500 clamp(1.25rem, 2.1vw, 1.6rem)/1.05 var(--gallery-display); }
 .history-gallery .history-quiz-form { margin-inline: auto; }
 .history-gallery .history-study-panel { margin-inline: auto; }
@@ -216,7 +216,7 @@ body.history-gallery {
   padding: .85rem;
   border: 1px solid var(--gallery-line);
   border-radius: 1rem;
-  background: #ffffffe0;
+  background: #fff5e8f2;
   box-shadow: var(--gallery-lift);
 }
 .history-gallery .history-lesson-rail .history-writing { margin: 0; }
@@ -271,8 +271,11 @@ body.history-gallery {
 
 @media (prefers-contrast: more) {
   body.history-gallery {
-    --gallery-muted: #263240;
-    --gallery-card-line: #6d737b;
-    --gallery-field-line: #263240;
+    --gallery-muted: #37251c;
+    --gallery-card-line: #715742;
+    --gallery-field-line: #37251c;
   }
 }
+
+.history-gallery .history-topic-title, .history-gallery .history-topic-cue { color: var(--gallery-ink); }
+.history-gallery #history-exhibit-dialog :focus-visible { outline-color: var(--gallery-accent); }
