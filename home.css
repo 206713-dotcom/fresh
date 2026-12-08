@@ -76,6 +76,8 @@ html:has(body.fresh-home) { scroll-padding-top: 64px; background: #0e211b; }
 .fresh-home .site-header.is-top { background: rgb(16 37 31 / 0); border-bottom-color: #e4eeb200; box-shadow: none; }
 .fresh-home .site-header.is-top .topbar a { text-shadow: 0 1px 10px #0b1c16cc; }
 .fresh-home .topbar { min-height: var(--header-h); gap: .25rem; }
+/* on a wide screen the links stand a little further apart */
+@media (min-width: 1240px) { .fresh-home .topbar { gap: .8rem; } }
 .fresh-home .brand { gap: .6rem; margin-right: auto; color: var(--on-dark); font-size: 1.45rem; font-weight: 850; letter-spacing: -.055em; }
 .fresh-home .brand img { display: block; border-radius: 9px; }
 .fresh-home .topbar a { display: inline-flex; align-items: center; min-height: 44px; }
