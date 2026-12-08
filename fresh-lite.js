@@ -1,5 +1,5 @@
 /* Fresh · Low graphics mode, for slow phones and laptops.
-   With it on the page stands still: no snow, no entrance, no moving pictures. It is the page a device asking for
+   With it on the page stands still: no entrance, no twinkling, no moving pictures. It is the page a device asking for
    reduced motion already gets, so there is one still version of everything, not two.
 
    On when the student turns it on (saved in this browser only: fresh:lite is '1' or '0'). Until they choose, it is
