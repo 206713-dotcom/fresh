@@ -42,21 +42,21 @@ const timelines = [
 ];
 
 const shortcuts = [
-  ['Learn', '#2f7cf6', [
+  ['Learn', '#405849', [
     ['Topics', 'Core and depth-study lessons', '#history-topics', 'topics'],
     ['Historical skills', 'Causes, sources and explanations', '#history-skills', 'skills'],
     ['Exhibitions', 'Explore documents and artefacts', '#history-home-more', 'exhibitions']
   ]],
-  ['Practise', '#e8743b', [
+  ['Practise', '#874635', [
     ['Exam practice', 'Structured and source questions', '#history-practice', 'practice'],
     ['Mock exams', 'Practise under exam conditions', '#history-mocks', 'practice'],
     ['MCQs', 'Check topic recall', '#history-quiz', 'quiz']
   ]],
-  ['Review', '#16a37f', [
+  ['Review', '#765321', [
     ['Flashcards', 'Practise active recall', '#history-flashcards', 'topics'],
     ['Review', 'Return to missed and flagged work', '#history-review', 'review']
   ]],
-  ['Your course', '#8b5cf6', [
+  ['Your course', '#5c4654', [
     ['Course settings', 'Choose your Core option and depth study', '#history-settings', 'settings'],
     ['Coursework', 'Use the research log and checklist', '#history-coursework', 'practice'],
     ['Source desk', 'Compare and annotate documents', '../study-workspaces/?subject=history#paper2', 'skills']
@@ -108,81 +108,98 @@ function mountExplore(home) {
   });
 }
 
+const archiveMotifs = {
+  armistice: 'M18 69H81M26 68V22H72V68M36 32H62M36 41H62M36 50H54M31 78H69',
+  conference: 'M12 67H88M23 67V82M77 67V82M28 58V44M50 58V44M72 58V44M17 58H83M28 33a5 5 0 1 0 0-10 5 5 0 0 0 0 10ZM50 33a5 5 0 1 0 0-10 5 5 0 0 0 0 10ZM72 33a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z',
+  treaty: 'M19 79V16H64L79 31V79H19ZM64 16V31H79M30 35H54M30 46H67M30 57H55M59 75l-3 11 7-4 6 4 3-11M64 77a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z',
+  ledger: 'M16 23H84V77H16ZM16 36H84M34 36V77M63 36V77M22 47H29M42 47H55M71 47H78M22 59H29M42 59H55M71 59H78M22 70H29M42 70H55M71 70H78',
+  assembly: 'M11 36L50 16 89 36ZM15 80H85M20 73H80M25 40V73M41 40V73M59 40V73M75 40V73',
+  frontier: 'M13 25L38 16 63 27 87 19V75L63 83 38 74 13 83ZM38 16V74M63 27V83M23 55L32 45 48 60 56 50 74 61',
+  field: 'M15 76H86M23 70L38 50 48 63 64 38 83 70M16 42H40M28 31V55M68 26H85M76 18V33',
+  proclamation: 'M21 80V23H79V80M15 80H85M29 31H71V71H29ZM36 60L39 44 48 52 50 41 54 52 62 44 65 60ZM38 65H64',
+  league: 'M50 78a28 28 0 1 0 0-56 28 28 0 0 0 0 56ZM50 22C34 25 32 74 50 78M50 22C66 25 68 74 50 78M23 50H77M31 34H69M31 66H69',
+  islands: 'M12 79Q27 64 41 78T70 78 90 78M12 88Q27 73 41 87T70 87 90 87M20 61L27 43 39 39 51 55 42 66H26ZM58 42L66 27 79 28 87 38 73 50Z',
+  dispatch: 'M16 25H84V75H16ZM16 26L50 55 84 26M16 75L41 51M84 75L58 51M29 16H72M28 84H68',
+  boundary: 'M12 36H88V76H12ZM12 49H88M12 62H88M30 36V49M63 36V49M44 49V62M29 62V76M68 62V76M20 30L34 21 50 30 66 21 81 30',
+  newspaper: 'M17 20H77V76H17ZM77 30H87V68Q87 76 77 76M26 30H65M26 39H65M26 49H45V65H26ZM52 49H68M52 57H68M52 65H68',
+  opening: 'M12 81H88M22 81V21H61V81M61 21L80 31V72L61 81M69 50H72M12 21H22M40 70L53 63 40 55'
+};
+
+const exhibitionPlates = {
+  versailles: ['armistice', 'conference', 'treaty', 'ledger'],
+  'german-unification': ['assembly', 'frontier', 'field', 'proclamation'],
+  league: ['league', 'islands', 'dispatch', 'ledger'],
+  'eastern-europe': ['newspaper', 'boundary', 'dispatch', 'opening']
+};
+
 function mountFigure() {
   const canvas = id('orb');
-  const hero = canvas.parentElement;
   const context = canvas.getContext('2d');
-  if (!context) return () => {};
+  if (!context || typeof Path2D !== 'function') return () => {};
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const paths = Object.fromEntries(Object.entries(archiveMotifs).map(([name, path]) => [name, new Path2D(path)]));
   let width = 0;
   let height = 0;
-  let angle = -0.25;
-  let selected = 0;
-  let dragStart = null;
-  let visible = false;
-  let nextFrame = 0;
-  let lastTick = 0;
+  let selection;
+  let frame = 0;
+  let gesture;
 
-  // Deterministic points give each event the same visible shape on every visit.
-  const particles = Array.from({ length: 2600 }, (_, index) => {
-    const step = index % 4;
-    const phi = index * 2.3999632297;
-    const radius = Math.sqrt(((index * 337) % 2609) / 2609);
-    const spread = 0.2 + radius * 0.8;
-    return [step, Math.cos(phi) * spread, Math.sin(phi) * spread, Math.sin(index * 0.173) * spread];
-  });
-
-  function draw() {
-    if (!width || !height) return;
+  function draw(progress = 1) {
+    if (!selection || !width || !height) return;
+    const { topic, year, step, eventCount } = selection;
+    const narrow = width < 1060;
+    const size = Math.min(width * (narrow ? .43 : .25), height * .48, 385);
+    const centerX = width * (narrow ? .78 : .80);
+    const centerY = height * (narrow ? .43 : .52);
     context.clearRect(0, 0, width, height);
-    const compact = width < 800;
-    const centerX = width * (compact ? 0.67 : 0.74);
-    const centerY = height * (compact ? 0.43 : 0.51);
-    const scale = Math.min(width * (compact ? 0.13 : 0.105), height * 0.24);
-    const cos = Math.cos(angle);
-    const sin = Math.sin(angle);
-    const project = (x, y, z) => {
-      const depth = -x * sin + z * cos;
-      const perspective = 5.5 / (5.5 + depth);
-      return [centerX + (x * cos + z * sin) * scale * perspective, centerY + y * scale * perspective];
-    };
-    const centers = [0, 1, 2, 3].map((step) => [(step - 1.5) * 0.83, Math.sin(step * 1.4) * 0.48 - 0.2, Math.cos(step * 1.4) * 0.62]);
+    context.save();
+    context.translate(centerX, centerY + (1 - progress) * 12);
+    context.scale(size / 300, size / 300);
+    context.globalAlpha = (narrow ? .14 : 1) * (.35 + .65 * progress);
+    context.rotate(-.055);
+    context.fillStyle = '#80503a';
+    context.fillRect(-137, -113, 279, 245);
+    context.rotate(.095);
+    context.fillStyle = '#354b3f';
+    context.fillRect(-133, -125, 276, 246);
+    context.rotate(-.04);
+    context.fillStyle = '#f5e5c9';
+    context.fillRect(-140, -128, 275, 240);
+    context.lineWidth = 2;
+    context.strokeStyle = '#80583a';
+    context.strokeRect(-130, -118, 255, 220);
+    context.strokeStyle = '#704332';
     context.beginPath();
-    centers.forEach((point, step) => {
-      const [x, y] = project(...point);
-      if (step === 0) context.moveTo(x, y);
-      else context.lineTo(x, y);
-    });
-    context.strokeStyle = '#094a9e70';
-    context.lineWidth = 1.25;
+    context.moveTo(-109, -74);
+    context.lineTo(104, -74);
+    context.moveTo(-109, 65);
+    context.lineTo(104, 65);
     context.stroke();
-    for (const active of [false, true]) {
-      context.beginPath();
-      for (const [step, dx, dy, dz] of particles) {
-        if ((step === selected) !== active) continue;
-        const [x, y, z] = centers[step];
-        const [px, py] = project(x + dx * 0.42, y + dy * 0.52, z + dz * 0.45);
-        context.rect(px, py, active ? 1.7 : 1.4, active ? 1.7 : 1.4);
-      }
-      context.fillStyle = active ? '#ed6e0f8f' : compact ? '#093c994d' : '#093c9980';
-      context.fill();
+    context.fillStyle = '#432b21';
+    context.textAlign = 'center';
+    context.font = 'bold 21px Georgia, serif';
+    context.fillText(year, -2, -87);
+    context.save();
+    context.translate(-57, -59);
+    context.scale(1.1, 1.1);
+    context.lineWidth = 1.8;
+    context.lineJoin = 'round';
+    context.lineCap = 'round';
+    context.stroke(paths[exhibitionPlates[topic][step]]);
+    context.restore();
+    const left = -92;
+    const right = 88;
+    context.beginPath();
+    context.moveTo(left, 84);
+    context.lineTo(right, 84);
+    context.stroke();
+    for (let index = 0; index < eventCount; index++) {
+      const x = left + (right - left) * index / (eventCount - 1);
+      context.fillStyle = index === step ? '#854636' : '#f5e5c9';
+      context.fillRect(x - 5, 79, 10, 10);
+      context.strokeRect(x - 5, 79, 10, 10);
     }
-  }
-
-  function frame(now) {
-    nextFrame = 0;
-    if (!visible || document.hidden || reducedMotion.matches) return;
-    if (lastTick && dragStart === null) angle += Math.min(now - lastTick, 50) * 0.00023;
-    lastTick = now;
-    draw();
-    nextFrame = requestAnimationFrame(frame);
-  }
-
-  function syncAnimation() {
-    lastTick = 0;
-    cancelAnimationFrame(nextFrame);
-    nextFrame = visible && !document.hidden && !reducedMotion.matches ? requestAnimationFrame(frame) : 0;
-    draw();
+    context.restore();
   }
 
   new ResizeObserver(() => {
@@ -192,32 +209,81 @@ function mountFigure() {
     canvas.height = Math.round(height * density);
     context.setTransform(density, 0, 0, density, 0, 0);
     draw();
-  }).observe(hero);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    syncAnimation();
-  }).observe(hero);
-  document.addEventListener('visibilitychange', syncAnimation);
-  reducedMotion.addEventListener('change', syncAnimation);
+  }).observe(canvas.parentElement);
+
   canvas.addEventListener('pointerdown', (event) => {
     if (!event.isPrimary || event.button !== 0) return;
+    gesture = event.clientX;
     canvas.setPointerCapture(event.pointerId);
-    dragStart = { x: event.clientX, angle };
-    canvas.classList.add('is-drag');
   });
-  canvas.addEventListener('pointermove', (event) => {
-    if (dragStart === null || !event.isPrimary) return;
-    angle = dragStart.angle + (event.clientX - dragStart.x) * 0.012;
-    draw();
+  canvas.addEventListener('pointerup', (event) => {
+    if (gesture === undefined || !selection) return;
+    const delta = event.clientX - gesture;
+    gesture = undefined;
+    const next = selection.step - Math.sign(delta);
+    if (Math.abs(delta) >= 45 && next >= 0 && next < selection.eventCount) selection.select(next);
   });
-  canvas.addEventListener('lostpointercapture', () => {
-    dragStart = null;
-    canvas.classList.remove('is-drag');
-  });
-  return (step) => {
-    selected = step;
-    draw();
+  canvas.addEventListener('lostpointercapture', () => { gesture = undefined; });
+
+  return (next) => {
+    const first = !selection;
+    selection = next;
+    cancelAnimationFrame(frame);
+    if (first || reducedMotion.matches || document.hidden) {
+      draw();
+      return;
+    }
+    const start = performance.now();
+    function reveal(now) {
+      const progress = Math.min(1, (now - start) / 360);
+      draw(1 - (1 - progress) ** 3);
+      if (progress < 1) frame = requestAnimationFrame(reveal);
+    }
+    draw(0);
+    frame = requestAnimationFrame(reveal);
   };
+}
+
+function playArchiveOpening(home) {
+  const key = 'fresh.history.gallery-intro';
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (home.hidden || !['', '#history-home'].includes(location.hash) || motion.matches ||
+      typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) return;
+  try {
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, '1');
+  } catch {
+    // The opening still works when browser storage is unavailable.
+  }
+  const intro = document.createElement('dialog');
+  intro.className = 'history-opening';
+  intro.setAttribute('aria-labelledby', 'history-opening-title');
+  intro.innerHTML = `
+    <div class="history-opening-sheet">
+      <svg class="history-opening-mark gallery-icon" aria-hidden="true"><use href="#gallery-icon-exhibitions"></use></svg>
+      <p>Cambridge IGCSE History 0470</p>
+      <h2 id="history-opening-title">The Gallery</h2>
+    </div>
+    <button type="button" autofocus>Skip intro</button>
+  `;
+  const previousFocus = document.activeElement;
+  document.body.append(intro);
+  intro.showModal();
+  const close = () => intro.close();
+  const timer = setTimeout(close, 3100);
+  intro.querySelector('button').addEventListener('click', close);
+  intro.addEventListener('animationend', (event) => {
+    if (event.target === intro && event.animationName === 'history-opening-reveal') close();
+  });
+  window.addEventListener('hashchange', close, { once: true });
+  motion.addEventListener('change', close, { once: true });
+  intro.addEventListener('close', () => {
+    clearTimeout(timer);
+    window.removeEventListener('hashchange', close);
+    motion.removeEventListener('change', close);
+    intro.remove();
+    if (previousFocus instanceof HTMLElement && !home.hidden) previousFocus.focus({ preventScroll: true });
+  }, { once: true });
 }
 
 function choices(container, labels, select) {
@@ -265,7 +331,7 @@ function mountTimelines() {
       const [year, name, description] = events[step];
       setHeroDate(step);
       setAxisDate(step);
-      setFigure(step);
+      setFigure({ topic, year, step, eventCount: events.length, select });
       eventName.textContent = year + ' · ' + name;
       eventDescription.textContent = description;
       orbTitle.textContent = year + ' · ' + name;
@@ -322,6 +388,7 @@ function mountQuestion(questions, topicTitles) {
 
 export function mountHistoryLanding({ recallQuestions, recallCount, writtenCount, topicTitles, prescribed }) {
   const home = id('history-home');
+  playArchiveOpening(home);
   mountExplore(home);
   mountTimelines();
   mountQuestion(recallQuestions, topicTitles);
