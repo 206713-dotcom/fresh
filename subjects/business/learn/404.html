@@ -10,10 +10,29 @@
 <meta name="description" content="That EcBiz Business page was not found. Head back to the lessons, concept videos or exam practice.">
 <meta name="robots" content="noindex">
 <title>Page not found — EcBiz Business</title>
+<!-- Midnight on this page only: 404.html does not load theme-shop.js, so the
+     dark tokens it would normally set at runtime are declared here instead.
+     Everything is html.dark-scoped, so the Daylight page is untouched. -->
+<script>
+(function () { try {
+  var t = localStorage.getItem('ecbiz_theme');
+  if (t === 'dark' || t === 'midnight' || t === '"midnight"') {
+    document.documentElement.classList.add('dark');
+    document.documentElement.style.colorScheme = 'dark';
+  }
+} catch (e) {} })();
+</script>
+<style>
+html.dark { --paper:#0d1613; --card:#16211c; --ink:#e8f0eb; --ink-2:#b8c9c0; --ink-3:#9fb3aa; --muted:#9fb3aa; --line:rgba(232,240,235,.16); --line-2:rgba(232,240,235,.08); --green:#2f6b52; --fresh:#2f6b52; --accent:#3f8f6b; --accent-2:#2f6b52; --tint:#152a22; --lime:#2f6b52; --lime-2:#152a22; --cream:#1a2a23; }
+html.dark body { background: var(--paper); color: var(--ink); }
+html.dark .start { background: linear-gradient(180deg, #10251f 0, var(--paper) 100%); }
+html.dark .start .btn { background: var(--green); color: #fff; }
+html.dark .start .btn:hover { background: var(--accent); color: #fff; }
+</style>
 <link rel="stylesheet" href="site/fonts.css?v=biz-7">
 <link rel="stylesheet" href="site/app.css?v=biz-8">
 <link rel="stylesheet" href="site/base.css?v=biz-7">
-<link rel="stylesheet" href="site/biz.css?v=biz-10">
+<link rel="stylesheet" href="site/biz.css?v=biz-12">
 <link rel="stylesheet" href="site/vplayer.css?v=1">
 <link rel="stylesheet" href="site/tools.css?v=1">
 <link rel="stylesheet" href="../../science-loading.css?v=1">

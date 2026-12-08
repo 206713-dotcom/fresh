@@ -4,7 +4,14 @@
   'use strict';
   const TAU = Math.PI * 2, M = {}, kills = new Set(); let uid = 0;
   const reduce = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const C = { g: '#2f7a55', p: '#b8672f', ink: '#142a23', ink2: '#3f5a50', ink3: '#4f6759', gold: '#8a6800', lav: '#6a5a9a', red: '#c2483c', blue: '#3c7298', line: 'rgba(20,42,35,.12)', lime: '#cfe2b0' };
+  /* Chart palette. Midnight (html.dark) paints on a dark canvas, so the inks are light there and the
+     fills are lifted a step; C.on is text drawn inside a filled bar, C.surface is the canvas colour the
+     dot halo punches out. Daylight keeps the original values exactly. Picked at mount time, not at
+     script load, because theme-shop.js applies html.dark after this file has been parsed. */
+  const C_DAY = { g: '#2f7a55', p: '#b8672f', ink: '#142a23', ink2: '#3f5a50', ink3: '#4f6759', gold: '#8a6800', lav: '#6a5a9a', red: '#c2483c', blue: '#3c7298', line: 'rgba(20,42,35,.12)', lime: '#cfe2b0', on: '#ffffff', surface: '#fffefa' };
+  const C_NIGHT = { g: '#6fc394', p: '#e59a63', ink: '#e8f0eb', ink2: '#b8c9c0', ink3: '#9fb3aa', gold: '#dcb45c', lav: '#b2a1ef', red: '#ef8f84', blue: '#7fb6e3', line: 'rgba(232,240,235,.18)', lime: '#2f4a3c', on: '#0d1613', surface: '#16211c' };
+  const dark = () => { try { return document.documentElement.classList.contains('dark'); } catch (e) { return false; } };
+  let C = dark() ? C_NIGHT : C_DAY;
   const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), f0 = x => Math.round(x).toLocaleString('en-GB'), f1 = x => (Math.round(x * 10) / 10).toFixed(1), f2 = x => (Math.round(x * 100) / 100).toFixed(2);
   const money = x => (x < 0 ? '−£' : '£') + f0(Math.abs(x));
   function cv(canvas, h) { const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.max(280, canvas.clientWidth || canvas.parentElement.clientWidth || 600); canvas.style.height = h + 'px'; canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); const g = canvas.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return { g, w, h }; }
@@ -40,7 +47,7 @@
   }
   function txt(g, s, x, y, col = C.ink, px = 13, al = 'left', w = 500) { g.fillStyle = col; g.font = `${w} ${px}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y); }
   function ln(g, P, x1, y1, x2, y2, col, w = 3, dash) { g.save(); g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; if (dash) g.setLineDash(dash); g.beginPath(); g.moveTo(P.X(x1), P.Y(y1)); g.lineTo(P.X(x2), P.Y(y2)); g.stroke(); g.restore(); }
-  function dot(g, P, x, y, col = C.gold, r = 5) { const px = P.X(x), py = P.Y(y); g.save(); g.globalAlpha = 0.16; g.fillStyle = col; g.beginPath(); g.arc(px, py, r * 2.3, 0, TAU); g.fill(); g.restore(); g.fillStyle = '#fff'; g.beginPath(); g.arc(px, py, r + 2, 0, TAU); g.fill(); g.fillStyle = col; g.beginPath(); g.arc(px, py, r, 0, TAU); g.fill(); }
+  function dot(g, P, x, y, col = C.gold, r = 5) { const px = P.X(x), py = P.Y(y); g.save(); g.globalAlpha = 0.16; g.fillStyle = col; g.beginPath(); g.arc(px, py, r * 2.3, 0, TAU); g.fill(); g.restore(); g.fillStyle = C.surface; g.beginPath(); g.arc(px, py, r + 2, 0, TAU); g.fill(); g.fillStyle = col; g.beginPath(); g.arc(px, py, r, 0, TAU); g.fill(); }
   function bar(g, x, y0, y1, w, col, a = 1, r = 6) { const top = Math.min(y0, y1), hh = Math.abs(y1 - y0); g.save(); g.globalAlpha = a; g.fillStyle = col; g.beginPath(); g.roundRect ? g.roundRect(x - w / 2, top, w, Math.max(1, hh), r) : g.rect(x - w / 2, top, w, hh); g.fill(); g.restore(); }
   const ease = (o, k, target, dt) => { o[k] += (target - o[k]) * cl(dt * 7); return o[k]; };
 
@@ -54,7 +61,7 @@
       read.innerHTML = `<span>Added value per item</span><span class="big">${money(av)}</span><span class="eqn">£${S.price} − £${S.mat} = ${money(av)}</span><span>${av <= 0 ? 'The product sells for no more than its inputs cost: no value is being added.' : `That is ${Math.round(av / S.price * 100)}% of the selling price. Branding, quality, packaging or convenience can raise the price customers will pay.`}</span>`; }
     const L = loop(c, dt => { const p = ease(sh, 'p', S.price, dt), m = ease(sh, 'm', S.mat, dt); g.clearRect(0, 0, w, h); const base = h - 34, top = 22, k = (base - top) / 400, bx = w * 0.32, bw = Math.min(120, w * 0.22);
       txt(g, 'Bought-in materials', bx, base + 18, C.ink2, 12, 'center'); bar(g, bx, base, base - m * k, bw, C.p, 0.9); txt(g, '£' + Math.round(m), bx, base - m * k - 12, C.p, 14, 'center', 700);
-      const x2 = Math.min(w * 0.68, w - bw / 2 - 86); txt(g, 'Selling price', x2, base + 18, C.ink2, 12, 'center'); bar(g, x2, base, base - Math.min(p, m) * k, bw, C.p, 0.35, 0); if (p > m) { bar(g, x2, base - m * k, base - p * k, bw, C.g, 0.9, 0); txt(g, 'Added value', x2 + bw / 2 + 8, base - (m + p) / 2 * k, C.g, 13, 'left', 700); txt(g, '£' + Math.round(p - m), x2, base - (m + p) / 2 * k, '#fff', 15, 'center', 700); }
+      const x2 = Math.min(w * 0.68, w - bw / 2 - 86); txt(g, 'Selling price', x2, base + 18, C.ink2, 12, 'center'); bar(g, x2, base, base - Math.min(p, m) * k, bw, C.p, 0.35, 0); if (p > m) { bar(g, x2, base - m * k, base - p * k, bw, C.g, 0.9, 0); txt(g, 'Added value', x2 + bw / 2 + 8, base - (m + p) / 2 * k, C.g, 13, 'left', 700); txt(g, '£' + Math.round(p - m), x2, base - (m + p) / 2 * k, C.on, 15, 'center', 700); }
       txt(g, '£' + Math.round(p), x2, base - p * k - 12, C.ink, 14, 'center', 700); g.strokeStyle = C.ink3; g.setLineDash([3, 4]); g.beginPath(); g.moveTo(bx + bw / 2, base - m * k); g.lineTo(x2 - bw / 2, base - m * k); g.stroke(); g.setLineDash([]); });
     wire(body, S, ui, L); ui();
   };
@@ -222,7 +229,7 @@
     /* Canvases are sized when a model is drawn, so redraw the model (keeping its slider and button settings)
        when its box changes width: rotating a phone or iPad, resizing a window, opening a side panel. */
     mount(name, el) {
-      const run = () => { const before = new Set(kills); try { M[name](el); } catch (e) { el.remove(); console.error('model ' + name, e); return null; } return [...kills].filter(k => !before.has(k)); };
+      const run = () => { C = dark() ? C_NIGHT : C_DAY; const before = new Set(kills); try { M[name](el); } catch (e) { el.remove(); console.error('model ' + name, e); return null; } return [...kills].filter(k => !before.has(k)); };
       let mine = run(); if (!mine || !window.ResizeObserver) return;
       let lastW = el.clientWidth, timer = 0;
       const redraw = () => {
