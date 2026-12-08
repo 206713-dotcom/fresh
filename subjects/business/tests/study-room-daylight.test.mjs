@@ -19,8 +19,12 @@ function block() {
   const css = read('learn/site/luxe.css');
   const at = css.indexOf(MARKER);
   assert.ok(at > 0, 'luxe.css has a "part 5" Daylight block');
+  // part 5 is no longer the last block: part 6 (the boss arena, .bt-arena) is
+  // appended after it, so stop at that banner or its rules get attributed here.
+  const next = css.indexOf('part 6:', at);
+  const end = next > at ? css.lastIndexOf('/*', next) : css.length;
   // include the comment that opens the block
-  return css.slice(css.lastIndexOf('/*', at), css.length);
+  return css.slice(css.lastIndexOf('/*', at), end);
 }
 
 function rules(src) {

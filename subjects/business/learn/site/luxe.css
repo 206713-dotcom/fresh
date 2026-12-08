@@ -600,14 +600,15 @@ html.dark:root body .bt-vid { background: color-mix(in srgb, var(--hue, var(--gr
 
    Every rule below carries html.lx-on:root body, so Midnight (html.dark, where
    luxe.js removes lx-on) is untouched. .bt-room exists only on this room, so the
-   boss arena's .bt-chip-dark buttons keep their own look. Nothing else changes:
+   boss arena's .bt-chip-dark buttons are outside this block entirely — part 6,
+   appended at the end of this file, is what repairs those. Nothing else changes:
    the kickers, timer, badges, .seg, .btn, .bt-input, the note and the four link
    chips below the room already pass and are left alone.
 
-   Known and deliberately NOT fixed here: the boss arena (.bt-arena, "Leave" /
-   "Back to the lobby" in tools.js) has the same 1.12:1 chip fault for the same
-   reason, outside .bt-room. It was broken before this block and is unchanged by
-   it; it needs its own ticket, scoped to .bt-arena. */
+   Now FIXED, but not here: the boss arena (.bt-arena, "Leave" /
+   "Back to the lobby" in tools.js) had the same 1.12:1 chip fault for the same
+   reason, outside .bt-room. Part 6, appended at the end of this file, repairs
+   it; this block stays .bt-room-scoped and never touches the arena. */
 
 /* ---------- P5.1: chips — the see-through white tint tools.css intends ----------
    html.lx-on:root body .bt-room .chip is (0,4,2) and beats the (0,3,2) .chip
@@ -633,3 +634,56 @@ html.lx-on:root body .bt-room .chip:focus-visible { outline: 3px solid #d9bf7a; 
    margin on every card: purple 3.54 → ~8.0, pink 4.07 → ~8.2, green 5.97 → ~10.
    Beats tools.css .bt-rooms span (0,1,1). */
 html.lx-on:root body .bt-room .bt-rooms button > span { color: color-mix(in srgb, var(--a) 45%, #fff); }
+
+/* ============ Daylight repair — part 6: the boss arena (.bt-arena) ============
+   Daylight only, and only inside .bt-arena — the sibling of part 5, with the
+   same single fault:
+
+   The chips. tools.css paints .bt-chip-dark as a see-through white tint with
+   cream text, but the .chip rule at line 131 above repaints every chip with
+   --lx-card (#fbfdf9) at (0,3,2) and outranks .bt-chip-dark (0,1,0) on
+   background only, so the pill went near-white under cream text: 1.12:1 on
+   both arena chips — "Leave" in .bt-battle > .bt-b-top and "Back to the lobby"
+   in .bt-end > .hm-row.
+
+   Every rule below carries html.lx-on:root body, and luxe.js removes lx-on
+   whenever html.dark is set, so Midnight is untouched. .bt-arena exists only on
+   the boss arena, so no other page or room is affected. The arena background
+   (tools.css:287) is a dark gradient, but not a uniform one: the "Leave" chip
+   sits at the top-right, inside the --boss radial wash at 85% 10%, so a
+   translucent white tint lightens the very backdrop the cream text sits on —
+   measured 3.65:1 on the gold boss and 4.23:1 on the green one. A dark scrim
+   keeps the pill dark whatever --boss is, which is what holds ~10:1 across all
+   six boss colours.
+
+   Why this wins: the selector html.lx-on:root body .bt-arena .chip.bt-chip-dark
+   is (0,5,2) and beats the (0,3,2) .chip rule above, app.css .chip (0,1,0) and
+   tools.css .bt-chip-dark (0,1,0), so nothing needs escalating.
+
+   The arena chips have no pressed state today; the [aria-pressed="true"] half
+   is defensive only, so a future pressed chip cannot fall back to the broken
+   look. */
+
+/* ---------- P6.1: chips — a dark scrim, because the boss wash is bright ----------
+   Part 5's border, cream text and brass ring are kept, but the fill is a dark
+   scrim instead of part 5's white tint: the arena's boss-coloured wash makes a
+   white tint unreadable. */
+html.lx-on:root body .bt-arena .chip.bt-chip-dark { background: rgba(10, 26, 22, .58); border-color: rgba(255, 255, 255, .28); color: #f6efd8; }
+
+/* hover: the same scrim, lighter, with white ink — hover still brightens. */
+html.lx-on:root body .bt-arena .chip.bt-chip-dark:hover { background: rgba(10, 26, 22, .42); border-color: rgba(255, 255, 255, .5); color: #fff; }
+
+/* selected: neither arena chip sets .is-on or aria-pressed today, so this is
+   the defensive half. Without it a pressed arena chip would fall to
+   html.lx-on:root body .chip.is-on (line 132), i.e. the Daylight ledger green;
+   with it the chip is lime, which is what tools.css .bt-chip-dark.is-on asks
+   for and what the Study space already does. */
+html.lx-on:root body .bt-arena .chip.bt-chip-dark.is-on,
+html.lx-on:root body .bt-arena .chip.bt-chip-dark[aria-pressed="true"] { background: #e4eeb2; border-color: #e4eeb2; color: #132c27; }
+
+/* keep the brass keyboard ring: theme.css:29 already sets it on
+   html.lx-on:root body :focus-visible as var(--lx-brass-lite) = rgb(217,191,122),
+   so this is a no-op today. It is stated literally as #d9bf7a so the arena chip
+   keeps the ring even if that variable is retuned or the theme's blanket rule
+   is narrowed. */
+html.lx-on:root body .bt-arena .chip.bt-chip-dark:focus-visible { outline: 3px solid #d9bf7a; outline-offset: 2px; }
