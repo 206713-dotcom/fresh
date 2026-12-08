@@ -32,6 +32,13 @@
      numbering, so each lesson lists the topics it covers in that numbering too. */
   const OLD = { '1.1': ['1.1', '1.2'], '1.2': ['1.3'], '1.3': ['1.4'], '1.4': ['1.5'], '2.1': ['2.3'], '2.2': ['2.2'], '2.3': ['2.4'], '2.4': ['2.1'], '3.1': ['3.1'], '3.2': ['3.2'], '3.3': ['3.3'], '3.4': ['3.4'], '4.1': ['4.1'], '4.2': [], '4.3': ['4.2'], '4.4': ['4.3', '4.4'], '5.1': ['5.1'], '5.2': ['5.2'], '5.3': ['5.3'], '5.4': ['5.4', '5.5'], '6.1': ['6.1'], '6.2': ['6.3'], '6.3': ['6.2'], '6.4': ['6.2'] };
   const SHEET = Object.assign({}, OLD, { '3.3': ['3.3', '3.4', '3.5', '3.6'], '3.4': ['3.7'] });
+  /* The printable chapter-sheets tool lists blocks by their old code. Map each
+     old code to the lesson that owns it now, so that tool can label a page with
+     the 2027 number the rest of the site shows. First lesson wins where two
+     lessons share a code (old 6.2 is used by lessons 6.3 and 6.4). */
+  const SHEET_LESSON = {};
+  Object.keys(SHEET).forEach(k => SHEET[k].forEach(c => { if (!SHEET_LESSON[c]) SHEET_LESSON[c] = k; }));
+  window.BizSheetLesson = SHEET_LESSON;
   const MCQ_NEW = { '4.1': ['4.1'], '4.2': ['4.2', '4.3'], '4.3': ['4.4'], '4.4': ['4.5', '4.6'], '5.1': ['5.1'], '5.2': ['5.2'], '5.3': ['5.3'], '5.4': ['5.4', '5.5'] };
   const topic2 = c => c.split('.').slice(0, 2).join('.');
 

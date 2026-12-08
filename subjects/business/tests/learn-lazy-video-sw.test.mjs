@@ -78,7 +78,7 @@ test('service worker takes over immediately and never serves a stale HTML shell'
   assert.ok(htmlTag, 'learn/index.html must tag sw-register.js with a biz-SW version');
   assert.ok(jsTag, 'sw-register.js must register ../sw.js with a biz-SW version');
   assert.equal(jsTag[1], htmlTag[1], 'the biz-SW tag in sw-register.js must match learn/index.html');
-  assert.match(html, /<script defer src="site\/app\.js\?v=mint-2"/);
+  assert.match(html, /<script defer src="site\/app\.js\?v=mint-3"/);
   assert.ok(html.includes('site/sw-register.js?v=' + htmlTag[1]), 'html uses the current biz-SW tag');
   assert.ok(registerJs.includes('../sw.js?v=' + jsTag[1]), 'sw-register.js uses the current biz-SW tag');
 });
