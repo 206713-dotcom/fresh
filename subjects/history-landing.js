@@ -41,76 +41,11 @@ const timelines = [
   }
 ];
 
-const shortcuts = [
-  ['Learn', '#2f7cf6', [
-    ['Topics', 'Core and depth-study lessons', '#history-topics', 'topics'],
-    ['Historical skills', 'Causes, sources and explanations', '#history-skills', 'skills'],
-    ['Exhibitions', 'Explore documents and artefacts', '#history-home-more', 'exhibitions']
-  ]],
-  ['Practise', '#e8743b', [
-    ['Exam practice', 'Structured and source questions', '#history-practice', 'practice'],
-    ['Mock exams', 'Practise under exam conditions', '#history-mocks', 'practice'],
-    ['MCQs', 'Check topic recall', '#history-quiz', 'quiz']
-  ]],
-  ['Review', '#16a37f', [
-    ['Flashcards', 'Practise active recall', '#history-flashcards', 'topics'],
-    ['Review', 'Return to missed and flagged work', '#history-review', 'review']
-  ]],
-  ['Your course', '#8b5cf6', [
-    ['Course settings', 'Choose your Core option and depth study', '#history-settings', 'settings'],
-    ['Coursework', 'Use the research log and checklist', '#history-coursework', 'practice'],
-    ['Paper 2', 'Practise document questions', '#history-paper-2', 'skills']
-  ]]
-];
-
-const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const id = (key) => document.getElementById(key);
-
-function mountExplore(home) {
-  const menu = home.querySelector('.xp');
-  const toggle = menu.querySelector('.xp-btn');
-  const panel = id('history-explore');
-  let order = 1;
-  id('history-explore-links').innerHTML = shortcuts.map(([title, colour, items]) =>
-    `<section class="xp-col" style="--c:${colour}"><h4 style="--i:${order++}">${title}</h4>${items.map(([label, copy, href, icon]) =>
-      `<a class="xp-it" style="--i:${order++}" href="${href}"><span class="xp-ic"><svg class="gallery-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#gallery-icon-${icon}"></use></svg></span><span class="xp-tx"><b>${label}</b><small>${copy}</small></span>${arrow}</a>`).join('')}</section>`
-  ).join('');
-  const setOpen = (open, restoreFocus = false) => {
-    menu.classList.toggle('is-open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    panel.inert = !open;
-    if (restoreFocus) toggle.focus();
-  };
-  toggle.addEventListener('click', () => setOpen(panel.inert));
-  menu.querySelector('.xp-x').addEventListener('click', () => setOpen(false, true));
-  panel.addEventListener('click', (event) => {
-    if (event.target.closest('a')) setOpen(false);
-  });
-  menu.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !panel.inert) setOpen(false, true);
-  });
-  const hover = matchMedia('(hover: hover) and (pointer: fine)');
-  menu.addEventListener('pointerenter', () => { if (hover.matches) setOpen(true); });
-  menu.addEventListener('pointerleave', () => {
-    if (hover.matches && !panel.contains(document.activeElement)) setOpen(false);
-  });
-  menu.querySelector('.xp-dim').addEventListener('click', () => setOpen(false, true));
-  window.addEventListener('hashchange', () => setOpen(false));
-  panel.addEventListener('pointermove', (event) => {
-    const { left, top, width, height } = panel.getBoundingClientRect();
-    if (width && height) {
-      panel.style.setProperty('--mx', 100 * (event.clientX - left) / width + '%');
-      panel.style.setProperty('--my', 100 * (event.clientY - top) / height + '%');
-    }
-  });
-  document.addEventListener('pointerdown', (event) => {
-    if (!menu.contains(event.target)) setOpen(false);
-  });
-}
 
 function mountFigure() {
   const canvas = id('orb');
-  const hero = canvas.parentElement;
+  const figure = canvas.parentElement;
   const context = canvas.getContext('2d');
   if (!context) return () => {};
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -135,10 +70,9 @@ function mountFigure() {
   function draw() {
     if (!width || !height) return;
     context.clearRect(0, 0, width, height);
-    const compact = width < 800;
-    const centerX = width * (compact ? 0.67 : 0.74);
-    const centerY = height * (compact ? 0.43 : 0.51);
-    const scale = Math.min(width * (compact ? 0.13 : 0.105), height * 0.24);
+    const centerX = width / 2;
+    const centerY = height * 0.53;
+    const scale = Math.min(width * 0.24, height * 0.55);
     const cos = Math.cos(angle);
     const sin = Math.sin(angle);
     const project = (x, y, z) => {
@@ -153,7 +87,7 @@ function mountFigure() {
       if (step === 0) context.moveTo(x, y);
       else context.lineTo(x, y);
     });
-    context.strokeStyle = '#094a9e70';
+    context.strokeStyle = '#c0ccdc75';
     context.lineWidth = 1.25;
     context.stroke();
     for (const active of [false, true]) {
@@ -164,7 +98,7 @@ function mountFigure() {
         const [px, py] = project(x + dx * 0.42, y + dy * 0.52, z + dz * 0.45);
         context.rect(px, py, active ? 1.7 : 1.4, active ? 1.7 : 1.4);
       }
-      context.fillStyle = active ? '#ed6e0f8f' : compact ? '#093c994d' : '#093c9980';
+      context.fillStyle = active ? '#e6aa71bf' : '#9eb8d292';
       context.fill();
     }
   }
@@ -192,11 +126,11 @@ function mountFigure() {
     canvas.height = Math.round(height * density);
     context.setTransform(density, 0, 0, density, 0, 0);
     draw();
-  }).observe(hero);
+  }).observe(figure);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     syncAnimation();
-  }).observe(hero);
+  }).observe(figure);
   document.addEventListener('visibilitychange', syncAnimation);
   reducedMotion.addEventListener('change', syncAnimation);
   canvas.addEventListener('pointerdown', (event) => {
@@ -240,7 +174,7 @@ function mountTimelines() {
   const setFigure = mountFigure();
   const dates = id('history-orb-chips');
   const panel = id('history-timeline');
-  panel.innerHTML = '<div class="history-timeline-inner"><h3></h3><div class="seg history-timeline-axis" role="group" aria-label="Choose a turning point"></div><div class="history-timeline-event" aria-live="polite"><strong></strong><p></p></div></div>';
+  panel.innerHTML = '<div class="history-timeline-inner"><h3></h3><div class="history-timeline-controls history-timeline-axis" role="group" aria-label="Choose a turning point"></div><div class="history-timeline-event" aria-live="polite"><strong></strong><p></p></div></div>';
   const title = panel.querySelector('h3');
   const axis = panel.querySelector('.history-timeline-axis');
   const eventName = panel.querySelector('strong');
@@ -284,7 +218,7 @@ function mountQuestion(questions, topicTitles) {
   const prompt = document.createElement('p');
   prompt.className = 'hm-q-text';
   const options = document.createElement('div');
-  options.className = 'opts';
+  options.className = 'history-home-options';
   const feedback = document.createElement('p');
   feedback.setAttribute('role', 'status');
   host.replaceChildren(source, prompt, options, feedback);
@@ -297,7 +231,7 @@ function mountQuestion(questions, topicTitles) {
     source.textContent = 'IGCSE · ' + topicTitles[topic];
     prompt.textContent = question;
     feedback.textContent = '';
-    feedback.className = 'fb';
+    feedback.className = 'history-home-feedback';
     feedback.hidden = true;
     choices(options, answers, (answer) => {
       for (const [position, button] of [...options.children].entries()) {
@@ -307,7 +241,6 @@ function mountQuestion(questions, topicTitles) {
       }
       const result = answer === correct;
       feedback.hidden = false;
-      feedback.className = 'fb ' + (result ? 'ok' : 'no');
       feedback.textContent = (result ? 'Correct. ' : 'Not quite. ') + explanation;
     });
   }
@@ -321,8 +254,6 @@ function mountQuestion(questions, topicTitles) {
 }
 
 export function mountHistoryLanding({ recallQuestions, recallCount, writtenCount, topicTitles, prescribed }) {
-  const home = id('history-home');
-  mountExplore(home);
   mountTimelines();
   mountQuestion(recallQuestions, topicTitles);
 
