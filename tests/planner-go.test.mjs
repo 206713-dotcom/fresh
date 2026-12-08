@@ -55,9 +55,13 @@ test('every linked topic is a Planner topic, and every link is a page in Fresh',
     }
   }
   assert.ok(links > 300);
-  // all sixteen subjects are linked; only Geography and English Language have topics without a page yet
-  assert.equal(P.subjects.filter((s) => !P.links[s.id]).map((s) => s.id).join(), '');
-  assert.equal(P.subjects.filter((s) => Object.keys(P.links[s.id].topics).length < s.topics.length).map((s) => s.id).sort().join(), 'english,geography');
+  // the sixteen subjects with a Fresh site are linked (the rest are timetable only: url is '')
+  assert.equal(P.subjects.filter((s) => s.url).length, 16);
+  assert.equal(P.subjects.filter((s) => !!s.url !== !!P.links[s.id]).map((s) => s.id).join(), '');
+  // topics without a page yet: some of Geography and English Language, and the practical work and coursework added at the end of a list
+  const bare = Object.fromEntries(P.subjects.filter((s) => s.url).map((s) => [s.id, s.topics.map((_, i) => i).filter((i) => !P.links[s.id].topics[i])]).filter(([, v]) => v.length));
+  assert.equal(Object.keys(bare).sort().join(), 'biology,chemistry,dt,english,geography,music,pe,physics');
+  assert.equal(JSON.stringify([bare.biology, bare.chemistry, bare.physics, bare.dt, bare.pe, bare.music]), '[[21],[17],[23],[24],[10],[7,8]]');
 });
 
 test('a session shows links for its topics', () => {

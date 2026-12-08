@@ -28,26 +28,45 @@ test('a month view is whole weeks from Monday', () => {
 
 test('saved answers are checked before they are used', () => {
   assert.equal(S.cleanStart(null, SUBJECTS).done, false);
-  const a = S.cleanStart({ done: 1, mode: 'own', mine: ['maths', 'maths', 'x'], plan: ['maths', 'biology'], pri: { maths: 3, biology: 1 }, weak: { maths: ['maths:1', 'maths:9', 'biology:0', 7] }, pace: 'fast', end: 'soon', weeks: 5 }, SUBJECTS);
+  const a = S.cleanStart({ done: 1, mode: 'own', mine: ['maths', 'maths', 'x'], plan: ['maths', 'biology'], pri: { maths: 3, biology: 1 }, weak: { maths: ['maths:1', 'maths:9', 'biology:0', 7] }, conf: { 'maths:0': 3, 'maths:2': 5, 'maths:7': 1, 'biology:0': 2 }, checked: ['maths', 'biology', 'x'], pace: 'fast', end: 'soon', weeks: 5 }, SUBJECTS);
   assert.deepEqual(a.mine, ['maths']); assert.deepEqual(a.plan, ['maths']); assert.deepEqual(a.pri, { maths: 3 });
-  assert.deepEqual(a.weak, { maths: ['maths:1'] });
+  assert.deepEqual(a.conf, { 'maths:1': 1, 'maths:0': 3 });   // a topic picked as hard before ratings existed is weak; ratings for real topics of planned subjects only
+  assert.deepEqual(a.checked, ['maths']);
   assert.equal(a.mode, 'own'); assert.equal(a.pace, 'steady'); assert.equal(a.end, ''); assert.equal(a.weeks, 8);
 });
 
 test('the answers go into the revision schedule and keep what it already holds', () => {
   const prev = { v: 2, setup: { len: 60, busy: [{ id: 'b', from: '2026-12-25', to: '2026-12-25', min: 0 }], subs: { maths: { pri: 2, exam: '2027-01-12', papers: [1] }, biology: { pri: 2, exam: '', papers: [0, 1, 2] } } },
     topics: { maths: { 'maths:0': 3, 'maths:2': 1 } }, plan: [{ id: 'k', d: '2026-12-01', s: 'maths', done: true }], goals: [{ id: 'g', text: 'x' }] };
-  const o = S.compose(prev, { mode: 'mocks', end: '2027-01-11', pace: 'intense', plan: ['maths'], pri: { maths: 3 }, weak: { maths: ['maths:1'] }, unweak: ['maths:2', 'maths:0'] }, '2026-12-07', SUBJECTS);
+  const o = S.compose(prev, { mode: 'mocks', end: '2027-01-11', pace: 'intense', plan: ['maths'], pri: { maths: 3 } }, '2026-12-07', SUBJECTS);
   assert.equal(o.setup.from, '2026-12-07'); assert.equal(o.setup.mock, '2027-01-11'); assert.deepEqual(o.setup.days, S.PACES.intense);
   assert.equal(o.setup.len, 60); assert.equal(o.setup.busy.length, 1);                       // kept
   assert.deepEqual(o.setup.subs, { maths: { pri: 3, exam: '2027-01-12', papers: [1] } });      // its mock date and papers kept, biology left out
-  assert.deepEqual(o.topics.maths, { 'maths:0': 3, 'maths:1': 1, 'maths:2': 0 });              // hard topic rated stuck, the dropped one cleared, a "got it" left alone
-  assert.equal(o.setup.order, 'weak'); assert.equal(o.view, 'setup');
+  assert.deepEqual(o.topics.maths, { 'maths:0': 3, 'maths:2': 1 });                            // question 4 not reached: the topic ratings are left alone
+  assert.equal(o.view, 'setup'); assert.equal(o.picked, undefined);
   assert.equal(o.plan.length, 1); assert.equal(o.goals.length, 1);
   assert.equal(prev.setup.subs.biology.pri, 2);                                                // the saved state is not changed in place
   // from nothing, for own study: every paper, no mock date
   const n = S.compose(null, { mode: 'own', end: '2027-02-01', pace: 'light', plan: ['biology'], pri: {} }, '2026-12-07', SUBJECTS);
   assert.deepEqual(n.setup.subs, { biology: { pri: 2, exam: '', papers: [0, 1, 2] } }); assert.equal(n.setup.order, 'syllabus'); assert.equal(n.setup.brk, 10);
+});
+
+test('what is in the mocks and the ratings go into the topic checklist', () => {
+  const SUBJ = [{ id: 'bio', name: 'Biology', topics: ['Cells', 'Enzymes | 2', 'Reproduction', 'Inheritance', 'Ecology'], papers: ['Paper 2', 'Paper 4', 'Paper 6'] }];
+  const a = { mode: 'mocks', end: '2027-01-11', pace: 'steady', plan: ['bio'], pri: { bio: 2 }, papers: { bio: [0, 1, 9] },
+    skip: ['bio:3', 'bio:3.0', 'bio:3.1', 'bio:2.1', 'other:0'], conf: { 'bio:0': 1, 'bio:1': 2, 'bio:2': 3, 'bio:3': 1, 'bio:4': 2 }, conf0: {} };
+  const o = S.compose(null, a, '2026-12-07', SUBJ);
+  // weak is "stuck" (1), OK is not started (0), strong is "nearly" (2), a topic or a part left out is 4
+  assert.deepEqual(o.topics.bio, { 'bio:3.0': 4, 'bio:3.1': 4, 'bio:2.1': 4, 'bio:0': 1, 'bio:1': 0, 'bio:2': 2, 'bio:3': 4, 'bio:4': 0 });
+  assert.deepEqual(o.setup.subs.bio.papers, [0, 1]); assert.equal(o.setup.order, 'weak'); assert.equal(o.picked, true);
+  // later: Cells was revised and rated "got it" (3), Ecology ticked off (2). The same answers again keep that progress;
+  // a part put back in and a rating that changed are taken, and a topic put back in starts from its rating
+  o.topics.bio['bio:0'] = 3; o.topics.bio['bio:4'] = 2;
+  const b = S.compose(o, { ...a, skip: ['bio:2.0'], conf: { ...a.conf, 'bio:1': 1 }, conf0: { 'bio:0': 1, 'bio:1': 2, 'bio:2': 3, 'bio:3': 1, 'bio:4': 2 }, papers: { bio: [] } }, '2026-12-08', SUBJ);
+  assert.deepEqual(b.topics.bio, { 'bio:2.0': 4, 'bio:0': 3, 'bio:1': 1, 'bio:2': 2, 'bio:3': 1, 'bio:4': 2 });
+  assert.deepEqual(b.setup.subs.bio.papers, [0, 1]);   // no paper sent: the papers saved before
+  // all the same rating: syllabus order stays
+  assert.equal(S.compose(null, { ...a, skip: [], conf: { 'bio:0': 2, 'bio:1': 2 } }, '2026-12-07', SUBJ).setup.order, 'syllabus');
 });
 
 test('free days: the calendar, a drag, and what is saved', () => {

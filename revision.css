@@ -54,6 +54,7 @@
 .rv-s-sub { font-size: .76rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: color-mix(in srgb, var(--hue) 75%, var(--ink)); }
 .rv-s-main > b { color: var(--ink); font-weight: 650; line-height: 1.35; }
 .rv-s-main > small { color: var(--muted); font-size: .86rem; }
+.rv-left { display: block; color: var(--muted); font-size: .84rem; font-weight: 550; }
 .rv-s-min { font: 700 .8rem var(--font); color: var(--muted); padding-top: .2rem; }
 .rv-s.is-done { background: var(--paper); }
 .rv-s.is-done .rv-s-main > b { color: var(--muted); text-decoration: line-through; }
