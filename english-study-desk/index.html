@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Study Cambridge IGCSE Literature in English (0475) with worked examples, quizzes, exam guides and revision downloads.">
 <meta name="theme-color" content="#f6f8fa">
-<title>English Study Desk | Cambridge IGCSE Literature (0475)</title>
+<title>The Gallery · IGCSE Literature in English 0475 | Fresh</title>
+<link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="style.css?v=study-enhancements">
 <script src="content.js?v=library1" defer></script>
 <script src="practice-sets.js?v=varied-practice" defer></script>
@@ -28,66 +29,256 @@
 <script src="quote-practice.js?v=evidence-drill" defer></script>
 <script src="app.js?v=study-enhancements" defer></script>
 <link rel="stylesheet" href="study-navigation.css?v=varied-practice">
-<link rel="stylesheet" href="../subjects/english/literature-hero.css?v=rotation-controls">
-<script type="module" src="../subjects/english/room-hero.mjs?v=rotation-controls"></script>
 <link rel="stylesheet" href="../fresh-subject-header.css?v=text-return">
 <link rel="stylesheet" href="devices.css?v=devices1">
 <link rel="stylesheet" href="set-text-guides.css?v=clear-frame-1">
 <script>/* Page-view counts (GoatCounter: no cookies, no personal data), live site only */(function(){if(!/^(www\.)?gisfresh\.me$/.test(location.hostname)||document.querySelector('script[data-goatcounter]'))return;var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://gisfresh.goatcounter.com/count');document.head.appendChild(s);})();</script>
 <link rel="stylesheet" href="../study-workspaces/bridge.css">
-<link rel="stylesheet" href="../subjects/course-editions/edition.css?v=1">
-<script src="../subjects/course-editions/opening.js?v=1" defer></script>
+<link rel="stylesheet" href="../subjects/history.css">
+<link rel="stylesheet" href="../subjects/history-devices.css">
+<link rel="stylesheet" href="../subjects/history-theme.css">
+<link rel="stylesheet" href="../subjects/history-workspace.css">
+<link rel="stylesheet" href="../subjects/chemistry/fonts.css">
+<link rel="stylesheet" href="../subjects/history-landing.css">
+<link rel="stylesheet" href="../subjects/course-editions/gallery.css">
 <link rel="stylesheet" href="../subjects/course-editions/film.css?v=1">
+<script src="../subjects/course-editions/opening.js?v=1" defer></script>
+<script src="../subjects/course-editions/gallery.js?v=1" defer></script>
 </head>
-<body data-edition="literature" data-edition-entrance>
-<a class="skip" href="#main">Skip to content</a>
-
+<body class="history-gallery" data-edition="literature" data-edition-entrance>
 <nav class="fresh-subject-bar" aria-label="Fresh navigation">
-  <a class="fresh-subject-return" href="../">Return to Fresh</a>
-  <a class="fresh-subject-title" href="#home">English Study Desk</a>
-  <details class="edition-settings">
-    <summary>Settings</summary>
-    <div class="edition-settings-panel">
-      <label><input type="checkbox" data-edition-opening checked> Play opening animation</label>
-      <p>Plays when you open or refresh the course.</p>
-    </div>
-  </details>
+  <a class="fresh-subject-logo" href="../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../fresh-bright.svg" width="36" height="36" alt=""></a>
+  <a class="fresh-subject-title" href="#home">The Gallery</a>
 </nav>
-<header class="bar"><div class="shell nav">
-<a class="brand" href="#home"><span class="logo" data-icon="book"></span>English Study Desk</a>
-<nav aria-label="Main navigation"><a href="#home">Home</a><a href="#skills">Skills</a><a href="#reference">Essay reference</a><a href="#texts">Set texts</a><a href="#anthology">Songs of Ourselves</a><a href="#practice">Practice</a><a href="#mcq">MCQ bank</a><a href="#syllabus">Exam guide</a></nav>
-<div class="tools"><button id="search-open" class="iconbtn" aria-label="Search study resources" data-icon="search"></button><button id="type" class="iconbtn type" aria-label="Toggle larger text" aria-pressed="false">Aa</button><button id="theme" class="iconbtn" type="button">Dark</button><a href="#progress" class="progress-link"><span data-icon="chart"></span><span>My progress</span></a></div>
-</div></header>
-<main id="main" class="shell" tabindex="-1">
+<svg class="gallery-icon-defs" aria-hidden="true" focusable="false">
+  <symbol id="gallery-icon-exhibitions" viewBox="0 0 24 24"><path d="M3 9h18L12 3 3 9Zm2 12h14M7 12v6m5-6v6m5-6v6"></path></symbol>
+  <symbol id="gallery-icon-topics" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v13"></path></symbol>
+  <symbol id="gallery-icon-skills" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"></circle><path d="m15 15 5 5"></path></symbol>
+  <symbol id="gallery-icon-practice" viewBox="0 0 24 24"><path d="M13 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9l-6-6Zm0 0v6h6M8 13h8m-8 4h6"></path></symbol>
+  <symbol id="gallery-icon-quiz" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="m8 12 2.5 2.5L16 9"></path></symbol>
+  <symbol id="gallery-icon-review" viewBox="0 0 24 24"><path d="M6 5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v15l-6-4-6 4V5Z"></path></symbol>
+  <symbol id="gallery-icon-movement" viewBox="0 0 24 24"><path d="M3 20h18M5 16l5-5 4 2 5-8m-5 0h5v5"></path></symbol>
+  <symbol id="gallery-icon-territory" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"></path></symbol>
+  <symbol id="gallery-icon-rivalry" viewBox="0 0 24 24"><path d="M4 8h16m-4-4 4 4-4 4m4 4H4m4-4-4 4 4 4"></path></symbol>
+  <symbol id="gallery-icon-globe" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 0c-4 4-4 14 0 18m0-18c4 4 4 14 0 18M3 12h18"></path></symbol>
+  <symbol id="gallery-icon-settlement" viewBox="0 0 24 24"><path d="M6 7V5a2 2 0 0 1 2-2h10v14H8a2 2 0 1 0 0 4h10v-4M6 7v12M10 7h4m-4 4h4"></path></symbol>
+  <symbol id="gallery-icon-economy" viewBox="0 0 24 24"><path d="M4 4v16h16m-13-5 4-5 4 3 5-7m-4 0h4v4"></path></symbol>
+  <symbol id="gallery-icon-settings" viewBox="0 0 24 24"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"></path><circle cx="13" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="gallery-nav" id="history-study-bar" hidden>
+  <div class="gallery-nav-inner">
+    <a class="gallery-brand" href="#home" aria-label="The Gallery, Literature in English home">IGCSE Literature in English</a>
+    <details id="history-menu" class="history-mobile-menu"><summary>Menu</summary><nav aria-label="Literature in English shortcuts"></nav></details>
+    <nav class="gallery-links history-nav" aria-label="Literature in English">
+      <a href="#home"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-exhibitions"></use></svg><span>Home</span></a>
+      <a href="#lessons"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-topics"></use></svg><span>Topics</span></a>
+      <a href="#skills"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-skills"></use></svg><span>Skills</span></a>
+      <a href="#timed"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-practice"></use></svg><span>Exam practice</span></a>
+      <a href="#anthology"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-practice"></use></svg><span>Anthology</span></a>
+      <a href="#quotes"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-topics"></use></svg><span>Quote practice</span></a>
+      <a href="#mcq"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-quiz"></use></svg><span>MCQs</span></a>
+      <a href="#progress"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-review"></use></svg><span>Review</span></a>
+      <a href="#reference"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-exhibitions"></use></svg><span>Essay reference</span></a>
+    </nav>
+    <a class="gallery-nav-settings" href="#history-settings" aria-label="Course settings"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-settings"></use></svg><span>Course settings</span></a>
+  </div>
+</header>
+<main id="main" tabindex="-1">
 <div id="home">
-<section class="hero literature-hero" aria-labelledby="literature-title">
-<div class="hero-copy"><span class="eyebrow">Cambridge IGCSE · 0475</span><h1 id="literature-title">Literature<br><em>in English.</em></h1><p>Explore how writers shape meaning in poems, novels and plays. Then try a question and review your response.</p><div class="actions"><a class="primary" href="#practice">Start practising</a><a class="secondary" href="#texts">Browse set texts</a></div></div>
-<div class="room-photos" aria-hidden="true">
-  <img class="room-photo is-current" src="../subjects/english/literature-bookshop.webp" width="1600" height="900" alt="">
-  <img class="room-photo" data-src="../subjects/english/literature-archive.webp" width="1600" height="900" alt="">
-  <img class="room-photo" data-src="../subjects/english/literature-open-mic.webp" width="1600" height="900" alt="">
-  <img class="room-photo" data-src="../subjects/english/literature-train.webp" width="1600" height="900" alt="">
+<section id="history-home" class="history-view start" aria-labelledby="history-title">
+  <div class="history-course-hero">
+    <canvas id="orb" aria-hidden="true"></canvas>
+    <div class="start-top">
+      <a class="dev-btn" href="#history-settings">Course settings</a>
+      <span class="history-home-spacer"></span>
+      <a class="tool on-sky" href="#skills">Skills</a>
+      <a class="tool on-sky progress-link" href="#progress">Tracker</a>
+      <a class="tool on-sky" href="#timed">Mock exams</a>
+      <div class="xp">
+        <button type="button" class="xp-btn" aria-expanded="false" aria-controls="history-explore"><span class="xp-orb" aria-hidden="true"><i></i><i></i><i></i><b></b></span><span class="xp-lbl">Explore</span><svg class="xp-car" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <nav class="xp-panel" id="history-explore" aria-label="Explore Literature in English" inert>
+          <button type="button" class="xp-x" aria-label="Close Explore">×</button>
+          <div class="xp-head"><div><span class="xp-k">The Gallery</span><h3>Where do you want to go?</h3></div>
+            <div class="xp-stages"><a href="#lessons" style="--c:var(--gallery-action);--i:0">IGCSE</a></div>
+          </div>
+          <div class="xp-grid" id="history-explore-links"></div>
+        </nav>
+        <div class="xp-dim" aria-hidden="true"></div>
+      </div>
+      <a class="lab-card" href="#timed/poetry">
+        <span class="lab-art" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none">
+          <defs><radialGradient id="history-paper-glow"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfe3f8" stop-opacity="0"/></radialGradient></defs>
+          <circle cx="60" cy="60" r="56" fill="url(#history-paper-glow)"/>
+          <path d="M35 27h37l13 13v49H35z" fill="#fbfdff" stroke="#0a2440" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M72 27v13h13M45 48h25M45 58h19M45 68h13" stroke="#0a2440" stroke-width="2.4" stroke-linecap="round"/>
+          <circle class="history-lens" cx="76" cy="73" r="13" fill="#8fcbfa" fill-opacity=".7" stroke="#1673dc" stroke-width="2.4"/>
+          <path class="history-lens" d="m86 83 10 10" stroke="#1673dc" stroke-width="3" stroke-linecap="round"/>
+          <circle class="lab-p p1" cx="93" cy="40" r="3" fill="#f09a2e"/><circle class="lab-p p2" cx="101" cy="31" r="2.2" fill="#f09a2e"/>
+        </svg></span>
+        <span class="lab-txt"><span class="lab-kick">Paper 1 · Poetry and prose</span><b>Passage-based practice</b><span class="lab-sub">Read a passage and answer</span><span class="lab-go">Open practice desk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+      </a>
+    </div>
+    <div class="start-main">
+      <div class="start-copy">
+        <p class="eyebrow">Cambridge IGCSE Literature in English 0475</p>
+        <h1 id="history-title">Understand how writers shape meaning.</h1>
+        <p class="lede">Explore the poems, prose and plays behind Cambridge IGCSE Literature in English.</p>
+        <nav class="stage-pick" aria-label="Your course"><a href="#lessons"><b>IGCSE</b><i>Years 10–11</i><i>Poetry · Prose · Drama</i></a></nav>
+        <div class="start-cta">
+          <a class="btn" href="#lessons">Start learning <span aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="#texts">Explore a set text</a>
+        </div>
+      </div>
+    </div>
+    <div class="start-foot">
+      <details class="live-note"><summary>Live course guide</summary><div><p>Choose a stage to reveal an illustrated course card. Swipe across the illustration or use the stage buttons to move between stages.</p></div></details>
+      <div class="orb-ctl">
+        <p class="orb-name" id="history-orb-name" aria-live="polite"></p>
+        <div class="orb-chips" id="history-orb-chips" role="group" aria-label="Choose a stage"></div>
+        <p class="orb-key"><span><i style="background:var(--gallery-action)"></i>Context</span><span><i style="background:var(--gallery-accent)"></i>Selected stage</span><span>swipe to browse</span></p>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#history-home-more">Try a course guide and a question <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </div>
+  <div class="home-more" id="history-home-more">
+    <section class="hm-strip" aria-label="Literature in English course in numbers">
+      <div><b>3</b><span>Literary genres</span></div><div><b>0475</b><span>Syllabus code</span></div><div><b>IGCSE</b><span>Course</span></div><div><b>Poetry</b><span>Recall and analysis</span></div><div><b>Prose</b><span>Written practice</span></div><div><b>Drama</b><span>Set texts</span></div>
+    </section>
+    <section class="hm-sec" aria-labelledby="history-timeline-title">
+      <header><p class="kicker">Interactive course guides</p><h2 id="history-timeline-title">Put the steps in order.</h2><p>Choose a topic and move through its stages to see how the ideas fit together.</p></header>
+      <div class="seg" id="history-timeline-tabs" role="group" aria-label="Choose a topic"></div>
+      <div id="history-timeline" class="fig"></div>
+      <p class="hm-note"><a id="history-timeline-lesson" href="#lessons">Open the lesson <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      <div class="gallery-sectionhead">
+    <h2>Explore the collection</h2>
+  </div>
+  <div class="gallery-collection">
+    <a class="gallery-exhibit" href="#anthology">
+      <small>Room 01 / Poetry</small>
+      <svg class="art" viewBox="0 0 400 230" aria-hidden="true" fill="none" stroke="var(--gallery-gold)" stroke-width="2"><path d="M20 20h360v190H20z" opacity=".18"/><path d="M29 29h342v172H29z" opacity=".12"/><circle cx="200" cy="113" r="73" opacity=".45"/><use href="#gallery-icon-topics" x="151" y="64" width="98" height="98"/></svg>
+      <div><h3>Poetry and Songs of Ourselves</h3><p>View exhibit <span aria-hidden="true">→</span></p></div>
+    </a>
+    <a class="gallery-exhibit" href="#texts">
+      <small>Room 02 / Prose</small>
+      <svg class="art" viewBox="0 0 400 230" aria-hidden="true" fill="none" stroke="var(--gallery-gold)" stroke-width="2"><path d="M20 20h360v190H20z" opacity=".18"/><path d="M29 29h342v172H29z" opacity=".12"/><circle cx="200" cy="113" r="73" opacity=".45"/><use href="#gallery-icon-settlement" x="151" y="64" width="98" height="98"/></svg>
+      <div><h3>Set-text guides</h3><p>View exhibit <span aria-hidden="true">→</span></p></div>
+    </a>
+    <a class="gallery-exhibit" href="#skills/drama">
+      <small>Room 03 / Drama</small>
+      <svg class="art" viewBox="0 0 400 230" aria-hidden="true" fill="none" stroke="var(--gallery-gold)" stroke-width="2"><path d="M20 20h360v190H20z" opacity=".18"/><path d="M29 29h342v172H29z" opacity=".12"/><circle cx="200" cy="113" r="73" opacity=".45"/><use href="#gallery-icon-exhibitions" x="151" y="64" width="98" height="98"/></svg>
+      <div><h3>Drama skills</h3><p>View exhibit <span aria-hidden="true">→</span></p></div>
+    </a>
+  </div>
+    </section>
+    <section class="hm-sec hm-two" aria-label="Quick practice">
+      <article class="hm-card history-panel"><header><p class="kicker">One question</p><h2>Can you get this one?</h2></header>
+        <div id="history-home-question"></div>
+        <div class="hm-row"><button type="button" class="history-home-chip" id="history-next-question">Another question</button><a class="history-home-chip" href="#mcq">Open the quiz</a></div>
+      </article>
+      <article class="hm-card history-panel"><header><p class="kicker">The permanent exhibition</p><h2>Meet a source.</h2></header>
+        <figure class="gallery-pedestal">
+      <div class="gallery-archive-frame">
+        <img src="../subjects/english/literature-bookshop.webp" width="1600" height="900" alt="Literature study collection" loading="lazy">
+      </div>
+      <figcaption class="gallery-caption">
+        <span><strong>Literature study collection</strong><small>Poetry, prose and drama</small></span>
+        <a href="#texts">Browse set texts</a>
+      </figcaption>
+        </figure>
+      </article>
+    </section>
+    <section class="hm-sec" aria-labelledby="history-2027-title">
+      <div class="hm-card history-panel"><header><p class="kicker">Assessment</p><h2 id="history-2027-title">Choose a paper</h2><p>Choose a paper or component to see what it assesses and find practice.</p></header>
+        <div class="gallery-workbench">
+  <section class="gallery-papers history-panel" aria-labelledby="gallery-papers-title">
+    <h3 id="gallery-papers-title">Papers and coursework</h3>
+    <nav class="gallery-paper-links" aria-label="Literature in English exam papers">
+      <a href="#syllabus"><strong>Paper 1</strong><span>Poetry and prose<small>Prepare both genres</small></span></a>
+      <a href="#syllabus"><strong>Drama</strong><span>Drama papers<small>Check your assessment route</small></span></a>
+      <a href="#skills"><strong>Unseen</strong><span>Unseen analysis<small>Practise reading a new text</small></span></a>
+    </nav>
+  </section>
+  <section class="gallery-source" aria-labelledby="gallery-source-title">
+    <h2 id="gallery-source-title">Passage-based practice</h2>
+    <figure>
+      <blockquote>“What does a detail make the reader notice?”</blockquote>
+      <figcaption>Literature · close reading</figcaption>
+    </figure>
+    <a class="history-action" href="#timed/poetry">Read a passage and answer</a>
+  </section>
 </div>
-<button class="room-rotation" type="button" data-slide-duration="5000" aria-label="Pause images" hidden></button>
-</section>
-<a href="../study-workspaces/?subject=literature#coverage" class="secondary edition-workspace">Reading rooms and essay tools <span aria-hidden="true">↗</span></a>
-<section class="home-progress"><div><h2>Continue studying</h2><p id="home-progress"></p></div><div class="actions"><a id="resume-study" class="primary" href="#timed/poetry">Try a poetry question</a><span id="home-exam-year"></span></div></section>
-<section class="quick" aria-label="Study resources">
-<a href="#syllabus"><span class="tile blue" data-icon="map"></span><span><strong>Exam guide</strong><small>Find your papers and exam route</small></span></a>
-<a href="#writing"><span class="tile purple" data-icon="edit"></span><span><strong>Writing help</strong><small>Models, techniques and templates</small></span></a>
-<a href="#quotes"><span class="tile amber" data-icon="edit"></span><span><strong>Quote and line practice</strong><small>Analyse one detail and self-mark</small></span></a>
-<a href="#strategies"><span class="tile green" data-icon="clock"></span><span><strong>Exam strategies</strong><small>Plan revision and manage your time</small></span></a>
-</section>
-<section class="paths"><div class="section-head"><h2>Explore the study library</h2><a href="#skills">All skills</a></div><div id="home-cards" class="cards"></div></section>
-
-<section class="home-progress" aria-labelledby="competitions-title">
-  <h2 id="competitions-title">Competitions</h2>
-  <a class="primary" href="../subjects/english-competitions.html">View English competitions</a>
-</section>
+        <div class="hm-row"><a class="history-action" href="#timed">Open mock exams</a><a class="history-home-chip" href="#syllabus">Exam guide</a></div>
+      </div>
+    </section>
+    <section class="hm-sec" aria-labelledby="history-lesson-flow-title">
+      <header><p class="kicker">Inside a lesson</p><h2 id="history-lesson-flow-title">How a lesson works.</h2></header>
+      <ol class="hm-how">
+        <li><b>1</b><h3>First look</h3><p>Read the text and identify its central idea.</p></li>
+        <li><b>2</b><h3>Notes</h3><p>Find the details that develop the meaning.</p></li>
+        <li><b>3</b><h3>Source or worked example</h3><p>Examine how a word, image or structural choice affects the reader.</p></li>
+        <li><b>4</b><h3>Exam practice</h3><p>Draft an answer and compare it with an example.</p></li>
+        <li><b>5</b><h3>Recall and review</h3><p>Return to quotations and challenging questions.</p></li>
+      </ol>
+    </section>
+    <section class="hm-sec" aria-labelledby="history-course-title">
+      <header><p class="kicker">One syllabus</p><h2 id="history-course-title">Start where you are.</h2></header>
+      <div class="hm-stages"><a class="hm-stage history-panel" href="#lessons"><b>IGCSE</b><span>Cambridge Literature in English · 0475</span><small>Poetry · Prose · Drama</small></a></div>
+      <p id="history-active-course"></p>
+      <div class="history-dashboard">
+  <section class="history-panel">
+    <h2>Your course</h2>
+    <p id="history-course">Manage your course preferences.</p>
+    <details id="history-settings">
+      <summary>Course settings</summary>
+      <div id="home-exam-year"></div><div class="history-section-links"><button id="search-open" type="button" class="gallery-button">Search study resources</button><button id="type" type="button" class="gallery-button" aria-pressed="false">Larger text</button><button id="theme" type="button" class="gallery-button">Dark</button></div>
+      <label class="history-opening-preference">
+        <input type="checkbox" data-edition-opening checked>
+        <span>Play opening animation when Literature in English loads</span>
+      </label>
+    </details>
+  </section>
+  <section class="history-panel history-focus">
+    <h2>Your study focus</h2>
+    <p id="history-focus">Read a passage and answer.</p>
+    <a class="history-action history-action-secondary" href="#timed/poetry">Open practice desk</a>
+  </section>
+</div>
+      <section class="gallery-studyroom" aria-labelledby="history-studyroom-title">
+    <div class="gallery-sectionhead"><h2 id="history-studyroom-title">Literature in English studyroom</h2></div>
+<nav class="history-quick" aria-label="Study shortcuts">
+  <a class="history-panel" href="#lessons"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-topics"></use></svg><strong id="history-resume-label">Browse topics</strong><span>Find a topic and open the notes.</span></a>
+  <a class="history-panel" href="#skills"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-skills"></use></svg><strong>Practise study skills</strong><span>Work through examples and check your understanding.</span></a>
+  <a class="history-panel" href="#timed"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-practice"></use></svg><strong>Open exam practice</strong><span>Draft answers and explore exam practice.</span></a>
+  <a class="history-panel" href="#mcq"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-quiz"></use></svg><strong>Take an MCQ quiz</strong><span>Check recall and save missed topics for review.</span></a>
+  <a class="history-panel" href="#progress"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-review"></use></svg><strong>Review your work</strong><span>Return to the areas you want to strengthen.</span></a>
+</nav></section>
+    </section>
+    <section class="hm-sec" aria-label="More study resources">
+        <div class="hm-card history-panel"><header><p class="kicker">Study resources</p><h2>Continue studying</h2><p id="home-progress"></p></header>
+        <div class="hm-row"><a class="history-action" id="resume-study" href="#timed/poetry">Try a poetry question</a><a class="history-home-chip" href="../study-workspaces/?subject=literature#coverage">Reading rooms and essay tools</a><a class="history-home-chip" href="../subjects/english-competitions.html">English competitions</a></div>
+        </div><div id="home-cards" class="cards"></div></section>
+    <footer class="hm-foot" aria-label="Literature in English tools">
+      <a href="#lessons">All topics</a><a href="#skills">Skills</a><a href="#timed">Exam practice</a><a href="#timed">Mock exams</a><a href="#mcq">MCQs</a><a href="#progress">Review</a><a href="#quotes">Quote practice</a><a href="#anthology">Anthology</a><a href="#history-settings">Course settings</a><a href="../index.html#subjects">All subjects</a><a href="../privacy.html">Privacy notice</a>
+    </footer>
+  </div>
 
 </div>
-<section id="page" hidden></section>
+<section id="page" class="history-section" hidden></section>
 </main>
-<footer><div class="shell footer"><div><a class="brand" href="#home"><span class="logo" data-icon="book"></span>English Study Desk</a><p>Independent study resources for Cambridge IGCSE Literature in English (0475).</p></div><div><a href="../subjects/english-literature.html">Fresh quick practice</a><a href="#writing">Writing help</a><a href="#strategies">Exam strategies</a><a href="#resources">Resources</a><a href="#about">About &amp; contact</a></div></div></footer>
+<footer class="gallery-foot">
+  <span>LITERATURE IN ENGLISH / Cambridge IGCSE 0475</span>
+  <nav aria-label="Fresh resources">
+    <a href="#syllabus">Cambridge Literature in English exam guide</a>
+    <a href="../index.html#subjects">All subjects</a>
+    <a href="../privacy.html">Privacy notice</a>
+    <a href="../subjects/english-literature.html">Fresh quick practice</a>
+    <a href="#resources">Resources</a>
+    <a href="#strategies">Exam strategies</a>
+    <a href="#about">About &amp; contact</a>
+  </nav>
+</footer>
+
+
 <dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-head"><h2 id="search-title">Search the study desk</h2><button id="search-close" class="iconbtn" aria-label="Close search" data-icon="close"></button></div><label class="sr" for="search">Search topics</label><input id="search" type="search" placeholder="Try ‘inference’ or ‘Paper 1’" autocomplete="off"><div id="suggestions" aria-live="polite"></div></dialog>
 </body></html>

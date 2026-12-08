@@ -13,76 +13,226 @@
   <script defer src="../gis-points.js?v=9"></script>
   <script type="module" src="physical-education/overview.mjs"></script>
   <link rel="stylesheet" href="physical-education/studio.css">
-  <script type="module" src="physical-education/studio-nav.mjs"></script>
-<link rel="stylesheet" href="course-editions/edition.css?v=1">
-<script src="course-editions/opening.js?v=1" defer></script>
+  <link rel="stylesheet" href="history.css">
+<link rel="stylesheet" href="history-devices.css">
+<link rel="stylesheet" href="history-theme.css">
+<link rel="stylesheet" href="history-workspace.css">
+<link rel="stylesheet" href="chemistry/fonts.css">
+<link rel="stylesheet" href="history-landing.css">
+<link rel="stylesheet" href="course-editions/gallery.css">
 <link rel="stylesheet" href="course-editions/film.css?v=1">
+<script src="course-editions/opening.js?v=1" defer></script>
+<script src="course-editions/gallery.js?v=1" defer></script>
 </head>
-<body data-edition="pe" data-edition-entrance class="pe">
-  <a class="skip" href="#main">Skip to content</a>
-  <nav class="fresh-subject-bar" aria-label="Fresh navigation">
-    <a class="fresh-subject-logo" href="../" aria-label="Fresh homepage"><img src="../fresh-bright.svg" width="36" height="36" alt=""></a>
-    <a class="fresh-subject-title" href="physical-education.html">Fresh PE</a>
-    <div class="edition-bar-actions">
-    <a class="fresh-subject-action" href="../#subjects">All subjects</a>
-    <details class="edition-settings">
-      <summary>Settings</summary>
-      <div class="edition-settings-panel">
-        <label><input type="checkbox" data-edition-opening checked> Play opening animation</label>
-        <p>Plays when you open or refresh the course.</p>
-      </div>
-    </details>
-  </div>
+<body data-edition="pe" data-edition-entrance class="pe history-gallery">
+<nav class="fresh-subject-bar" aria-label="Fresh navigation">
+  <a class="fresh-subject-logo" href="../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../fresh-bright.svg" width="36" height="36" alt=""></a>
+  <a class="fresh-subject-title" href="physical-education.html">The Gallery</a>
 </nav>
-  <nav class="pe-nav" aria-label="Physical Education sections">
-    <div class="wrap">
-      <a href="physical-education.html" aria-current="page">Overview</a>
-<a href="physical-education/learn.html">Theory lessons</a>
-<a href="physical-education/quiz.html">Multiple-choice quiz</a>
-<a href="physical-education/written.html">Longer answers</a>
-<a href="physical-education/coursework.html">Coursework advice</a>
-      <a href="physical-education/studio.html">Performance lab</a>
-      <a href="physical-education/mock.html">Paper 1 mock</a>
-    <a href="../study-workspaces/?subject=pe#movement">Advanced workshop</a>
-</div>
-  </nav>
-  <main id="main" class="wrap">
-    <header class="pe-hero pe-cover">
-      <div class="pe-hero-copy">
-        <p class="pe-kicker">Cambridge IGCSE · 0413</p>
-        <h1>Physical<br><em>Education.</em></h1>
-        <p>Study what drives performance, apply it to sport and prepare for theory and practical assessment.</p>
-        <div class="pe-actions">
-          <a class="pe-button" href="physical-education/learn.html#lesson-1">Explore the course <span aria-hidden="true">→</span></a>
-          <a class="pe-cover-link" href="physical-education/studio.html">Open performance lab <span aria-hidden="true">→</span></a>
+<svg class="gallery-icon-defs" aria-hidden="true" focusable="false">
+  <symbol id="gallery-icon-exhibitions" viewBox="0 0 24 24"><path d="M3 9h18L12 3 3 9Zm2 12h14M7 12v6m5-6v6m5-6v6"></path></symbol>
+  <symbol id="gallery-icon-topics" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v13"></path></symbol>
+  <symbol id="gallery-icon-skills" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"></circle><path d="m15 15 5 5"></path></symbol>
+  <symbol id="gallery-icon-practice" viewBox="0 0 24 24"><path d="M13 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9l-6-6Zm0 0v6h6M8 13h8m-8 4h6"></path></symbol>
+  <symbol id="gallery-icon-quiz" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="m8 12 2.5 2.5L16 9"></path></symbol>
+  <symbol id="gallery-icon-review" viewBox="0 0 24 24"><path d="M6 5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v15l-6-4-6 4V5Z"></path></symbol>
+  <symbol id="gallery-icon-movement" viewBox="0 0 24 24"><path d="M3 20h18M5 16l5-5 4 2 5-8m-5 0h5v5"></path></symbol>
+  <symbol id="gallery-icon-territory" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"></path></symbol>
+  <symbol id="gallery-icon-rivalry" viewBox="0 0 24 24"><path d="M4 8h16m-4-4 4 4-4 4m4 4H4m4-4-4 4 4 4"></path></symbol>
+  <symbol id="gallery-icon-globe" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 0c-4 4-4 14 0 18m0-18c4 4 4 14 0 18M3 12h18"></path></symbol>
+  <symbol id="gallery-icon-settlement" viewBox="0 0 24 24"><path d="M6 7V5a2 2 0 0 1 2-2h10v14H8a2 2 0 1 0 0 4h10v-4M6 7v12M10 7h4m-4 4h4"></path></symbol>
+  <symbol id="gallery-icon-economy" viewBox="0 0 24 24"><path d="M4 4v16h16m-13-5 4-5 4 3 5-7m-4 0h4v4"></path></symbol>
+  <symbol id="gallery-icon-settings" viewBox="0 0 24 24"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"></path><circle cx="13" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="gallery-nav" id="history-study-bar" hidden>
+  <div class="gallery-nav-inner">
+    <a class="gallery-brand" href="physical-education.html" aria-label="The Gallery, Physical Education home">IGCSE Physical Education</a>
+    <details id="history-menu" class="history-mobile-menu"><summary>Menu</summary><nav aria-label="Physical Education shortcuts"></nav></details>
+    <nav class="gallery-links history-nav" aria-label="Physical Education">
+      <a href="physical-education.html"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-exhibitions"></use></svg><span>Home</span></a>
+      <a href="physical-education/learn.html"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-topics"></use></svg><span>Topics</span></a>
+      <a href="physical-education/studio.html"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-skills"></use></svg><span>Skills</span></a>
+      <a href="physical-education/written.html"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-practice"></use></svg><span>Exam practice</span></a>
+      <a href="physical-education/coursework.html"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-practice"></use></svg><span>Coursework</span></a>
+      <a href="physical-education/learn.html#lessons"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-topics"></use></svg><span>Theory lessons</span></a>
+      <a href="physical-education/quiz.html"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-quiz"></use></svg><span>MCQs</span></a>
+      <a href="physical-education/studio.html#review"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-review"></use></svg><span>Review</span></a>
+      <a href="../study-workspaces/?subject=pe#movement"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-exhibitions"></use></svg><span>Performance desk</span></a>
+    </nav>
+    <a class="gallery-nav-settings" href="physical-education.html#history-settings" aria-label="Course settings"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-settings"></use></svg><span>Course settings</span></a>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<section id="history-home" class="history-view start" aria-labelledby="history-title">
+  <div class="history-course-hero">
+    <canvas id="orb" aria-hidden="true"></canvas>
+    <div class="start-top">
+      <a class="dev-btn" href="#history-settings">Course settings</a>
+      <span class="history-home-spacer"></span>
+      <a class="tool on-sky" href="physical-education/studio.html">Skills</a>
+      <a class="tool on-sky" href="physical-education/studio.html#review">Tracker</a>
+      <a class="tool on-sky" href="physical-education/mock.html">Mock exams</a>
+      <div class="xp">
+        <button type="button" class="xp-btn" aria-expanded="false" aria-controls="history-explore"><span class="xp-orb" aria-hidden="true"><i></i><i></i><i></i><b></b></span><span class="xp-lbl">Explore</span><svg class="xp-car" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <nav class="xp-panel" id="history-explore" aria-label="Explore Physical Education" inert>
+          <button type="button" class="xp-x" aria-label="Close Explore">×</button>
+          <div class="xp-head"><div><span class="xp-k">The Gallery</span><h3>Where do you want to go?</h3></div>
+            <div class="xp-stages"><a href="physical-education/learn.html" style="--c:var(--gallery-action);--i:0">IGCSE</a></div>
+          </div>
+          <div class="xp-grid" id="history-explore-links"></div>
+        </nav>
+        <div class="xp-dim" aria-hidden="true"></div>
+      </div>
+      <a class="lab-card" href="physical-education/studio.html">
+        <span class="lab-art" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none">
+          <defs><radialGradient id="history-paper-glow"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfe3f8" stop-opacity="0"/></radialGradient></defs>
+          <circle cx="60" cy="60" r="56" fill="url(#history-paper-glow)"/>
+          <path d="M35 27h37l13 13v49H35z" fill="#fbfdff" stroke="#0a2440" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M72 27v13h13M45 48h25M45 58h19M45 68h13" stroke="#0a2440" stroke-width="2.4" stroke-linecap="round"/>
+          <circle class="history-lens" cx="76" cy="73" r="13" fill="#8fcbfa" fill-opacity=".7" stroke="#1673dc" stroke-width="2.4"/>
+          <path class="history-lens" d="m86 83 10 10" stroke="#1673dc" stroke-width="3" stroke-linecap="round"/>
+          <circle class="lab-p p1" cx="93" cy="40" r="3" fill="#f09a2e"/><circle class="lab-p p2" cx="101" cy="31" r="2.2" fill="#f09a2e"/>
+        </svg></span>
+        <span class="lab-txt"><span class="lab-kick">Paper 1 · Application questions</span><b>Performance lab</b><span class="lab-sub">Analyse movement and performance</span><span class="lab-go">Open performance lab <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+      </a>
+    </div>
+    <div class="start-main">
+      <div class="start-copy">
+        <p class="eyebrow">Cambridge IGCSE Physical Education 0413</p>
+        <h1 id="history-title">Understand what drives sporting performance.</h1>
+        <p class="lede">Explore the body, training and decisions behind Cambridge IGCSE Physical Education.</p>
+        <nav class="stage-pick" aria-label="Your course"><a href="physical-education/learn.html"><b>IGCSE</b><i>Years 10–11</i><i>12 Theory lessons · 4 syllabus areas</i></a></nav>
+        <div class="start-cta">
+          <a class="btn" href="physical-education/learn.html">Start learning <span aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="physical-education/studio.html">Enter the performance lab</a>
         </div>
       </div>
-      <div class="pe-hero-image" aria-hidden="true"></div>
-    </header>
-    <div class="pe-section-title"><h2>Choose how to study</h2><a href="physical-education/studio.html#diagnostic">Find your weak spots →</a></div>
-    <section id="revision" class="pe-routes" aria-label="Choose how to study">
-      <a class="pe-route pe-route-learn" href="physical-education/learn.html">
-        <span class="pe-route-type">Course</span><h2>Theory lessons</h2>
-        <p>12 lessons with sporting examples, diagrams and quick recall.</p><span>Browse lessons →</span>
-      </a>
-      <a class="pe-route pe-route-quiz" href="physical-education/quiz.html" id="practice">
-        <span class="pe-route-type">Recall</span><h2>Knowledge checks</h2>
-        <p>Build a quiz by topic and revisit the questions you missed.</p><span>Start a quiz →</span>
-      </a>
-      <a class="pe-route pe-route-written" href="physical-education/written.html">
-        <span class="pe-route-type">Application</span><h2>Written answers</h2>
-        <p>Apply your knowledge, compare model answers and self-mark a draft.</p><span>Practise writing →</span>
-      </a>
-      <a class="pe-route pe-route-coursework" href="physical-education/coursework.html" id="assessment">
-        <span class="pe-route-type">Practical</span><h2>Coursework</h2>
-        <p>Plan four activities, track progress and prepare for assessment.</p><span>Open your plan →</span>
-      </a>
+    </div>
+    <div class="start-foot">
+      <details class="live-note"><summary>Live course guide</summary><div><p>Choose a stage to reveal an illustrated course card. Swipe across the illustration or use the stage buttons to move between stages.</p></div></details>
+      <div class="orb-ctl">
+        <p class="orb-name" id="history-orb-name" aria-live="polite"></p>
+        <div class="orb-chips" id="history-orb-chips" role="group" aria-label="Choose a stage"></div>
+        <p class="orb-key"><span><i style="background:var(--gallery-action)"></i>Context</span><span><i style="background:var(--gallery-accent)"></i>Selected stage</span><span>swipe to browse</span></p>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#history-home-more">Try a course guide and a question <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </div>
+  <div class="home-more" id="history-home-more">
+    <section class="hm-strip" id="revision" aria-label="Physical Education course in numbers">
+      <div><b>12</b><span>Theory lessons</span></div><div><b>4</b><span>Syllabus areas</span></div><div><b>2</b><span>Assessment components</span></div><div><b>50%</b><span>Theory</span></div><div><b>50%</b><span>Coursework</span></div><div><b>0413</b><span>Syllabus code</span></div>
     </section>
-    <section class="pe-feature-grid" aria-label="Exam and performance practice">
-      <a href="physical-education/studio.html" class="pe-feature pe-feature-lab"><span class="pe-kicker">Interactive practice</span><h2>Performance lab</h2><p>Step through movement, interpret fitness data and practise coaching decisions.</p><span>Explore the lab →</span></a>
-      <a href="physical-education/mock.html" class="pe-feature pe-feature-exam"><span class="pe-kicker">Paper 1</span><h2>Mock exams</h2><p>Two full papers. Compare your marks and turn weak areas into a revision plan.</p><span>Choose a mock →</span></a>
+    <section class="hm-sec" aria-labelledby="history-timeline-title">
+      <header><p class="kicker">Interactive course guides</p><h2 id="history-timeline-title">Put the steps in order.</h2><p>Choose a topic and move through its stages to see how the ideas fit together.</p></header>
+      <div class="seg" id="history-timeline-tabs" role="group" aria-label="Choose a topic"></div>
+      <div id="history-timeline" class="fig"></div>
+      <p class="hm-note"><a id="history-timeline-lesson" href="physical-education/learn.html">Open the lesson <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      <div class="gallery-sectionhead">
+    <h2>Explore the collection</h2>
+  </div>
+  <div class="gallery-collection">
+    <a class="gallery-exhibit" href="physical-education/learn.html#lesson-1">
+      <small>Room 01 / Movement</small>
+      <svg class="art" viewBox="0 0 400 230" aria-hidden="true" fill="none" stroke="var(--gallery-gold)" stroke-width="2"><path d="M20 20h360v190H20z" opacity=".18"/><path d="M29 29h342v172H29z" opacity=".12"/><circle cx="200" cy="113" r="73" opacity=".45"/><use href="#gallery-icon-movement" x="151" y="64" width="98" height="98"/></svg>
+      <div><h3>Anatomy and physiology</h3><p>View exhibit <span aria-hidden="true">→</span></p></div>
+    </a>
+    <a class="gallery-exhibit" href="physical-education/learn.html#lesson-4">
+      <small>Room 02 / Fitness</small>
+      <svg class="art" viewBox="0 0 400 230" aria-hidden="true" fill="none" stroke="var(--gallery-gold)" stroke-width="2"><path d="M20 20h360v190H20z" opacity=".18"/><path d="M29 29h342v172H29z" opacity=".12"/><circle cx="200" cy="113" r="73" opacity=".45"/><use href="#gallery-icon-economy" x="151" y="64" width="98" height="98"/></svg>
+      <div><h3>Health, fitness and training</h3><p>View exhibit <span aria-hidden="true">→</span></p></div>
+    </a>
+    <a class="gallery-exhibit" href="physical-education/learn.html#lesson-7">
+      <small>Room 03 / Performance</small>
+      <svg class="art" viewBox="0 0 400 230" aria-hidden="true" fill="none" stroke="var(--gallery-gold)" stroke-width="2"><path d="M20 20h360v190H20z" opacity=".18"/><path d="M29 29h342v172H29z" opacity=".12"/><circle cx="200" cy="113" r="73" opacity=".45"/><use href="#gallery-icon-exhibitions" x="151" y="64" width="98" height="98"/></svg>
+      <div><h3>Skill acquisition and psychology</h3><p>View exhibit <span aria-hidden="true">→</span></p></div>
+    </a>
+  </div>
     </section>
-    <section id="pe-progress-summary" class="pe-panel" aria-labelledby="pe-progress-heading" hidden>
+    <section class="hm-sec hm-two" id="practice" aria-label="Quick practice">
+      <article class="hm-card history-panel"><header><p class="kicker">One question</p><h2>Can you get this one?</h2></header>
+        <div id="history-home-question"></div>
+        <div class="hm-row"><button type="button" class="history-home-chip" id="history-next-question">Another question</button><a class="history-home-chip" href="physical-education/quiz.html">Open the quiz</a></div>
+      </article>
+      <article class="hm-card history-panel"><header><p class="kicker">The permanent exhibition</p><h2>Meet a sporting example.</h2></header>
+        <figure class="gallery-pedestal">
+      <div class="gallery-archive-frame">
+        <img src="physical-education/sprint-cover.webp" width="1600" height="900" alt="The running track" loading="lazy">
+      </div>
+      <figcaption class="gallery-caption">
+        <span><strong>The running track</strong><small>Movement and performance</small></span>
+        <a href="physical-education/studio.html">Open performance lab</a>
+      </figcaption>
+        </figure>
+      </article>
+    </section>
+    <section class="hm-sec" aria-labelledby="history-2027-title">
+      <div class="hm-card history-panel"><header><p class="kicker">Assessment</p><h2 id="history-2027-title">Choose a paper</h2><p>Choose a paper or component to see what it assesses and find practice.</p></header>
+        <div class="gallery-workbench">
+  <section class="gallery-papers history-panel" aria-labelledby="gallery-papers-title">
+    <h3 id="gallery-papers-title">Papers and coursework</h3>
+    <nav class="gallery-paper-links" aria-label="Physical Education exam papers">
+      <a href="physical-education/mock.html"><strong>Paper 1</strong><span>Theory<small>1 hour 45 minutes · 100 marks</small></span></a>
+      <a href="physical-education/coursework.html"><strong>Component 2</strong><span>Practical coursework<small>4 practical activities</small></span></a>
+      <a href="physical-education/studio.html#diagnostic"><strong>Exam review</strong><span>Diagnostic and practice<small>Revisit your weak areas</small></span></a>
+    </nav>
+  </section>
+  <section class="gallery-source" aria-labelledby="gallery-source-title">
+    <h2 id="gallery-source-title">Performance lab</h2>
+    <figure>
+      <blockquote>“How does the movement change at the joint?”</blockquote>
+      <figcaption>Paper 1 · anatomy and physiology</figcaption>
+    </figure>
+    <a class="history-action" href="physical-education/studio.html">Analyse movement and performance</a>
+  </section>
+</div>
+        <div class="hm-row"><a class="history-action" href="physical-education/mock.html">Open mock exams</a><a class="history-home-chip" href="physical-education/mock.html">Exam guide</a></div>
+      </div>
+    </section>
+    <section class="hm-sec" aria-labelledby="history-lesson-flow-title">
+      <header><p class="kicker">Inside a lesson</p><h2 id="history-lesson-flow-title">How a lesson works.</h2></header>
+      <ol class="hm-how">
+        <li><b>1</b><h3>First look</h3><p>Read the overview and the key sporting question.</p></li>
+        <li><b>2</b><h3>Notes</h3><p>Learn the theory and its key terms.</p></li>
+        <li><b>3</b><h3>Source or worked example</h3><p>Apply the theory to a movement or sporting decision.</p></li>
+        <li><b>4</b><h3>Exam practice</h3><p>Draft an answer and compare it with the marking guidance.</p></li>
+        <li><b>5</b><h3>Recall and review</h3><p>Use the MCQs and review your missed topics.</p></li>
+      </ol>
+    </section>
+    <section class="hm-sec" id="assessment" aria-labelledby="history-course-title">
+      <header><p class="kicker">One syllabus</p><h2 id="history-course-title">Start where you are.</h2></header>
+      <div class="hm-stages"><a class="hm-stage history-panel" href="physical-education/learn.html"><b>IGCSE</b><span>Cambridge Physical Education · 0413</span><small>12 Theory lessons · 4 syllabus areas</small></a></div>
+      <p id="history-active-course"></p>
+      <div class="history-dashboard">
+  <section class="history-panel">
+    <h2>Your course</h2>
+    <p id="history-course">Manage your course preferences.</p>
+    <details id="history-settings">
+      <summary>Course settings</summary>
+      
+      <label class="history-opening-preference">
+        <input type="checkbox" data-edition-opening checked>
+        <span>Play opening animation when Physical Education loads</span>
+      </label>
+    </details>
+  </section>
+  <section class="history-panel history-focus">
+    <h2>Your study focus</h2>
+    <p id="history-focus">Analyse movement and performance.</p>
+    <a class="history-action history-action-secondary" href="physical-education/studio.html">Open performance lab</a>
+  </section>
+</div>
+      <section class="gallery-studyroom" aria-labelledby="history-studyroom-title">
+    <div class="gallery-sectionhead"><h2 id="history-studyroom-title">Physical Education studyroom</h2></div>
+<nav class="history-quick" aria-label="Study shortcuts">
+  <a id="history-resume" class="history-panel" href="physical-education/learn.html"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-topics"></use></svg><strong id="history-resume-label">Browse topics</strong><span>Find a topic and open the notes.</span></a>
+  <a class="history-panel" href="physical-education/studio.html"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-skills"></use></svg><strong>Practise study skills</strong><span>Work through examples and check your understanding.</span></a>
+  <a class="history-panel" href="physical-education/written.html"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-practice"></use></svg><strong>Open exam practice</strong><span>Draft answers and explore exam practice.</span></a>
+  <a class="history-panel" href="physical-education/quiz.html"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-quiz"></use></svg><strong>Take an MCQ quiz</strong><span>Check recall and save missed topics for review.</span></a>
+  <a class="history-panel" href="physical-education/studio.html#review"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-review"></use></svg><strong>Review your work</strong><span>Return to the areas you want to strengthen.</span></a>
+</nav></section>
+    </section>
+    <section class="hm-sec"><section id="pe-progress-summary" class="pe-panel" aria-labelledby="pe-progress-heading" hidden>
       <h2 id="pe-progress-heading">Your PE study</h2>
       <p id="pe-progress-copy"></p>
       <div class="pe-actions">
@@ -90,16 +240,21 @@
         <a href="physical-education/studio.html#review">Open exam review</a>
         <a href="physical-education/coursework.html">Open coursework plan</a>
       </div>
-    </section>
-    <section class="pe-exam-strip" aria-label="Assessment at a glance">
-      <div><p class="pe-kicker">Paper 1 · 50%</p><p><strong>Theory</strong> · 1 hour 45 minutes · 100 marks</p></div>
-      <div><p class="pe-kicker">Component 2 · 50%</p><p><strong>Coursework</strong> · 4 practical activities</p></div>
-      <a href="physical-education/coursework.html#resources">Cambridge resources</a>
-    </section>
-  </main>
-  <footer class="wrap pe-footer">
-    <span>Fresh · Independent IGCSE revision</span>
+    </section></section>
+    <footer class="hm-foot" aria-label="Physical Education tools">
+      <a href="physical-education/learn.html">All topics</a><a href="physical-education/studio.html">Skills</a><a href="physical-education/written.html">Exam practice</a><a href="physical-education/mock.html">Mock exams</a><a href="physical-education/quiz.html">MCQs</a><a href="physical-education/studio.html#review">Review</a><a href="physical-education/learn.html#lessons">Theory lessons</a><a href="physical-education/coursework.html">Coursework</a><a href="#history-settings">Course settings</a><a href="../index.html#subjects">All subjects</a><a href="../privacy.html">Privacy notice</a>
+    </footer>
+  </div>
+
+</main>
+  <footer class="gallery-foot">
+  <span>PHYSICAL EDUCATION / Cambridge IGCSE 0413</span>
+  <nav aria-label="Fresh resources">
+    <a href="physical-education/mock.html">Cambridge Physical Education exam guide</a>
+    <a href="../index.html#subjects">All subjects</a>
     <a href="../privacy.html">Privacy notice</a>
-  </footer>
+  </nav>
+</footer>
+
 </body>
 </html>
