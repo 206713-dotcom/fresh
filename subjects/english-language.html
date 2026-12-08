@@ -5,6 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Practise Cambridge IGCSE First Language English with original questions, a timed writing workspace and guided feedback.">
 <title>First Language English (0500) | Fresh</title>
+<style>
+html[data-edition-opening-pending] { background: #132e35; }
+html[data-edition-opening-pending] body { visibility: hidden; }
+html[data-edition-opening-pending] .edition-film { visibility: visible; }
+</style>
+<script>
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.HTMLDialogElement?.prototype.showModal) return;
+  try {
+    if (localStorage.getItem('fresh.language.opening-disabled') === '1') return;
+  } catch {
+    // Play by default when storage is unavailable.
+  }
+  const root = document.documentElement;
+  root.setAttribute('data-edition-opening-pending', '');
+  // Keep the course accessible if its opening script stalls or fails.
+  setTimeout(() => root.removeAttribute('data-edition-opening-pending'), 5000);
+})();
+</script>
+<link rel="stylesheet" href="course-editions/film.css?v=1">
+<script src="course-editions/opening.js?v=first-frame" defer onerror="document.documentElement.removeAttribute('data-edition-opening-pending')"></script>
 <link rel="icon" href="../fresh.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../gis-points.css?v=6">
 <script src="../gis-points.js?v=9" defer></script>
@@ -26,8 +47,6 @@
 <link rel="stylesheet" href="chemistry/fonts.css">
 <link rel="stylesheet" href="history-landing.css">
 <link rel="stylesheet" href="course-editions/gallery.css?v=polish-1">
-<link rel="stylesheet" href="course-editions/film.css?v=1">
-<script src="course-editions/opening.js?v=1" defer></script>
 <script src="course-editions/gallery.js?v=1" defer></script>
 </head>
 <body data-edition="language" data-edition-entrance class="language-studio history-gallery">

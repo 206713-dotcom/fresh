@@ -6,6 +6,27 @@
 <meta name="description" content="Study Cambridge IGCSE Literature in English (0475) with worked examples, quizzes, exam guides and revision downloads.">
 <meta name="theme-color" content="#f6f8fa">
 <title>The Gallery · IGCSE Literature in English 0475 | Fresh</title>
+<style>
+html[data-edition-opening-pending] { background: #251a27; }
+html[data-edition-opening-pending] body { visibility: hidden; }
+html[data-edition-opening-pending] .edition-film { visibility: visible; }
+</style>
+<script>
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.HTMLDialogElement?.prototype.showModal) return;
+  try {
+    if (localStorage.getItem('fresh.literature.opening-disabled') === '1') return;
+  } catch {
+    // Play by default when storage is unavailable.
+  }
+  const root = document.documentElement;
+  root.setAttribute('data-edition-opening-pending', '');
+  // Keep the course accessible if its opening script stalls or fails.
+  setTimeout(() => root.removeAttribute('data-edition-opening-pending'), 5000);
+})();
+</script>
+<link rel="stylesheet" href="../subjects/course-editions/film.css?v=1">
+<script src="../subjects/course-editions/opening.js?v=first-frame" defer onerror="document.documentElement.removeAttribute('data-edition-opening-pending')"></script>
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="style.css?v=study-enhancements">
 <script src="content.js?v=library1" defer></script>
@@ -41,8 +62,6 @@
 <link rel="stylesheet" href="../subjects/chemistry/fonts.css">
 <link rel="stylesheet" href="../subjects/history-landing.css">
 <link rel="stylesheet" href="../subjects/course-editions/gallery.css?v=polish-1">
-<link rel="stylesheet" href="../subjects/course-editions/film.css?v=1">
-<script src="../subjects/course-editions/opening.js?v=1" defer></script>
 <script src="../subjects/course-editions/gallery.js?v=1" defer></script>
 </head>
 <body class="history-gallery" data-edition="literature" data-edition-entrance>

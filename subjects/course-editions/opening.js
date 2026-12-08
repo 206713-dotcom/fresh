@@ -1,39 +1,50 @@
 (() => {
-  const { edition, editionEntrance } = document.body.dataset;
-  const setting = document.querySelector('[data-edition-opening]');
-  if (!setting) return;
-
-  const key = 'fresh.' + edition + '.opening-disabled';
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const root = document.documentElement;
+  const pending = 'data-edition-opening-pending';
   try {
-    setting.checked = localStorage.getItem(key) !== '1';
-  } catch {
-    // Use the default if storage is unavailable.
+    initialize();
+  } finally {
+    // Reveal the course only after the dialog has drawn its first frame.
+    root.removeAttribute(pending);
   }
 
-  setting.addEventListener('change', () => {
+  function initialize() {
+    const { edition, editionEntrance } = document.body.dataset;
+    const setting = document.querySelector('[data-edition-opening]');
+    if (!setting) return;
+
+    const key = 'fresh.' + edition + '.opening-disabled';
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
     try {
-      localStorage.setItem(key, setting.checked ? '0' : '1');
+      setting.checked = localStorage.getItem(key) !== '1';
     } catch {
-      // The setting still applies to this document.
+      // Use the default if storage is unavailable.
     }
-  });
-  window.addEventListener('storage', event => {
-    if (event.key === key) setting.checked = event.newValue !== '1';
-  });
 
-  if (editionEntrance === undefined || !setting.checked || motion.matches ||
-      typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) return;
+    setting.addEventListener('change', () => {
+      try {
+        localStorage.setItem(key, setting.checked ? '0' : '1');
+      } catch {
+        // The setting still applies to this document.
+      }
+    });
+    window.addEventListener('storage', event => {
+      if (event.key === key) setting.checked = event.newValue !== '1';
+    });
 
-  const films = {
-    literature: { name: 'Literature in English', draw: book, field: '#251a27', target: [142, -15] },
-    language: { name: 'First Language English', draw: manuscript, field: '#132e35', target: [0, 2] },
-    pe: { name: 'Physical Education', draw: track, field: '#10292b', target: [4, 6] },
-  };
-  const film = films[edition];
-  if (film) play(film);
+    if (!root.hasAttribute(pending) || editionEntrance === undefined || !setting.checked || motion.matches ||
+        typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) return;
 
-  function play({ name, draw, field, target }) {
+    const films = {
+      literature: { name: 'Literature in English', draw: book, field: '#251a27', target: [142, -15] },
+      language: { name: 'First Language English', draw: manuscript, field: '#132e35', target: [0, 2] },
+      pe: { name: 'Physical Education', draw: track, field: '#10292b', target: [4, 6] },
+    };
+    const film = films[edition];
+    if (film) play(film, motion);
+  }
+
+  function play({ name, draw, field, target }, motion) {
     const dialog = document.createElement('dialog');
     dialog.className = 'edition-film';
     dialog.setAttribute('aria-label', name + ' opening animation');
@@ -56,7 +67,6 @@
     const started = performance.now();
     dialog.append(canvas, skip);
     document.body.append(dialog);
-    dialog.showModal();
 
     function resize() {
       const size = dialog.getBoundingClientRect();
@@ -115,8 +125,13 @@
     window.addEventListener('pagehide', close);
     motion.addEventListener('change', close);
     const timer = setTimeout(close, duration + 90);
-    resize();
-    render(started);
+    try {
+      dialog.showModal();
+      resize();
+      render(started);
+    } catch {
+      close();
+    }
   }
 
   function clamp(number) {
