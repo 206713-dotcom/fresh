@@ -227,7 +227,7 @@
             <button type="button" class="pl-chip" data-ps="month:-1" aria-label="Previous month">←</button><button type="button" class="pl-chip" data-ps="month:1" aria-label="Next month">→</button><button type="button" class="pl-chip" data-ps="month:0">Today</button></div>
           <div class="ps-wd" aria-hidden="true">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => `<span>${d}</span>`).join('')}</div>
           <div class="ps-month">${cal}</div>
-          ${key ? `<p class="ps-key">${key}</p>` : ''}${has ? '<p class="ps-rebuild"><button type="button" class="pl-chip" data-ps="rebuild">Rebuild my timetable</button></p>' : ''}</section>
+          ${key ? `<p class="ps-key">${key}</p>` : ''}${has ? '<p class="ps-rebuild"><button type="button" class="pl-chip" data-ps="rebuild">Rebuild my timetable</button><button type="button" class="pl-chip" data-ps="rb:new">Create a new timetable</button></p>' : ''}</section>
         <section class="pl-card ps-dayp" aria-live="polite">${dayHtml}</section>
       </div>${subHtml}
       <div class="ps-quick"><button type="button" class="ps-q" data-ps="tab:revise"><b>Schedule</b><span>Every session, your topic checklist, rebuild</span></button>
@@ -522,7 +522,7 @@
       d.innerHTML = `<h2 id="psRebuildT">Rebuild my timetable</h2><div class="ps-dlg-opts">
         <button type="button" data-ps="rb:today"><b>Rebuild from today</b><span>Fits every session you have not done into your free days from today. Sessions you ticked, moved or added stay.</span></button>
         <button type="button" data-ps="rb:change"><b>Change my answers first</b><span>Go through the questions again: subjects, what is in your mocks, confidence, free days and hours. Ticked sessions stay.</span></button>
-        <button type="button" data-ps="rb:new"><b>Start a new timetable</b><span>Clears every session, ticked ones too, and starts from the first question. Your topic ratings stay.</span></button>
+        <button type="button" data-ps="rb:new"><b>Create a new timetable</b><span>Clears every session, ticked ones too, and starts again from the first question. Your topic ratings stay.</span></button>
       </div><button type="button" class="pl-chip" data-ps="rb:close">Cancel</button>`;
       d.addEventListener('click', (e) => { if (e.target === d) d.close(); });   // a click outside the box
       document.body.append(d);
@@ -530,7 +530,7 @@
     if (!show) { if (d.open) d.close(); } else if (!d.open) d.showModal();
   }
   function rebuild(how) {
-    if (how === 'new' && !confirm('Clear this timetable and make a new one? Every session is removed, ticked ones too.')) return;
+    if (how === 'new' && !confirm('Create a new timetable from the start? Every session in this one is removed, ticked ones too.')) return;
     rebuildBox(false);
     if (how === 'today') { const app = $('#rvApp'); if (app) { const b = document.createElement('button'); b.hidden = true; b.dataset.act = 'rebuild'; app.append(b); b.click(); b.remove(); } refresh(); return; }
     if (how === 'new') patchR((o) => { o.plan = []; });

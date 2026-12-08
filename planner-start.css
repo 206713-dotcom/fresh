@@ -352,7 +352,7 @@ html.ps-open { overflow: hidden; }
 }
 
 /* ---------- rebuild my timetable: the button under the calendar and its three choices ---------- */
-.ps-rebuild { margin: .9rem 0 0; }
+.ps-rebuild { display: flex; flex-wrap: wrap; gap: .5rem; margin: .9rem 0 0; }
 .ps-dlg { width: min(30rem, calc(100vw - 2rem)); padding: 1.3rem; border: 1px solid var(--line); border-radius: 1.2rem; background: var(--white); color: var(--ink); box-shadow: 0 24px 60px #00000033; }
 .ps-dlg::backdrop { background: #12251fa6; }
 .ps-dlg h2 { margin: 0 0 .9rem; font-size: 1.3rem; letter-spacing: -.02em; }
