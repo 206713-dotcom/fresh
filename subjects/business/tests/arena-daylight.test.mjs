@@ -39,8 +39,12 @@ function block() {
   const css = read('learn/site/luxe.css');
   const at = css.indexOf(MARKER);
   assert.ok(at > 0, 'luxe.css has a "part 6" Daylight block for the arena');
+  // Part 6 is no longer the last block: part 7 (the arena kicker) follows it, so
+  // stop at that banner instead of running to EOF.
+  const next = css.indexOf('part 7: the boss arena');
+  const stop = next > at ? css.lastIndexOf('/*', next) : css.length;
   // include the comment that opens the block
-  return css.slice(css.lastIndexOf('/*', at), css.length);
+  return css.slice(css.lastIndexOf('/*', at), stop);
 }
 
 function rules(src) {

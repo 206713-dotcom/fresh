@@ -14,90 +14,241 @@
 <link rel="stylesheet" href="../photo-ocr/photo-ocr.css?v=1">
 <script src="../photo-ocr/answer-import.js?v=1" defer></script>
 <script type="module" src="english/study.mjs?v=evidence-annotations"></script>
-<script type="module" src="english/room-hero.mjs?v=rotation-controls"></script>
 <link rel="stylesheet" href="../fresh-subject-header.css?v=text-return">
 <link rel="stylesheet" href="english/devices.css?v=devices1">
 <link rel="stylesheet" href="english/theme.css?v=en1">
 <link rel="stylesheet" href="english/workspace.css?v=study-enhancements">
 <link rel="stylesheet" href="../study-workspaces/bridge.css">
+<link rel="stylesheet" href="history.css">
+<link rel="stylesheet" href="history-devices.css">
+<link rel="stylesheet" href="history-theme.css">
+<link rel="stylesheet" href="history-workspace.css">
+<link rel="stylesheet" href="chemistry/fonts.css">
+<link rel="stylesheet" href="history-landing.css">
+<link rel="stylesheet" href="course-editions/gallery.css">
+<link rel="stylesheet" href="course-editions/film.css?v=1">
+<script src="course-editions/opening.js?v=1" defer></script>
+<script src="course-editions/gallery.js?v=1" defer></script>
 </head>
-<body class="language-studio">
-<a class="skip" href="#main">Skip to content</a>
-
+<body data-edition="language" data-edition-entrance class="language-studio history-gallery">
 <nav class="fresh-subject-bar" aria-label="Fresh navigation">
-  <a class="fresh-subject-return" href="../">Return to Fresh</a>
-  <a class="fresh-subject-title" href="#reading-room">English Studio</a>
+  <a class="fresh-subject-logo" href="../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../fresh-bright.svg" width="36" height="36" alt=""></a>
+  <a class="fresh-subject-title" href="#reading-room">The Gallery</a>
 </nav>
-<header class="studio-header">
-  <div class="wrap studio-header-inner">
-    <a class="brand" href="#reading-room">English Studio</a>
-    <nav class="studio-header-nav studio-tabs" aria-label="Main navigation" data-exam-help>
-      <a href="#reading-room">Home</a>
-      <a href="#workshop">Skills</a>
-      <a href="#practice">Practice</a>
-      <a href="#paper-mocks">Paper mocks</a>
-      <a href="#quizzes">Quizzes</a>
-      <a href="#reading-lab">Reading Lab</a>
-      <a href="#course-guide">Exam guide</a>
-      <a id="notebook-link" href="#notebook">Notebook</a>
+<svg class="gallery-icon-defs" aria-hidden="true" focusable="false">
+  <symbol id="gallery-icon-exhibitions" viewBox="0 0 24 24"><path d="M3 9h18L12 3 3 9Zm2 12h14M7 12v6m5-6v6m5-6v6"></path></symbol>
+  <symbol id="gallery-icon-topics" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v13"></path></symbol>
+  <symbol id="gallery-icon-skills" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"></circle><path d="m15 15 5 5"></path></symbol>
+  <symbol id="gallery-icon-practice" viewBox="0 0 24 24"><path d="M13 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9l-6-6Zm0 0v6h6M8 13h8m-8 4h6"></path></symbol>
+  <symbol id="gallery-icon-quiz" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="m8 12 2.5 2.5L16 9"></path></symbol>
+  <symbol id="gallery-icon-review" viewBox="0 0 24 24"><path d="M6 5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v15l-6-4-6 4V5Z"></path></symbol>
+  <symbol id="gallery-icon-movement" viewBox="0 0 24 24"><path d="M3 20h18M5 16l5-5 4 2 5-8m-5 0h5v5"></path></symbol>
+  <symbol id="gallery-icon-territory" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"></path></symbol>
+  <symbol id="gallery-icon-rivalry" viewBox="0 0 24 24"><path d="M4 8h16m-4-4 4 4-4 4m4 4H4m4-4-4 4 4 4"></path></symbol>
+  <symbol id="gallery-icon-globe" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 0c-4 4-4 14 0 18m0-18c4 4 4 14 0 18M3 12h18"></path></symbol>
+  <symbol id="gallery-icon-settlement" viewBox="0 0 24 24"><path d="M6 7V5a2 2 0 0 1 2-2h10v14H8a2 2 0 1 0 0 4h10v-4M6 7v12M10 7h4m-4 4h4"></path></symbol>
+  <symbol id="gallery-icon-economy" viewBox="0 0 24 24"><path d="M4 4v16h16m-13-5 4-5 4 3 5-7m-4 0h4v4"></path></symbol>
+  <symbol id="gallery-icon-settings" viewBox="0 0 24 24"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"></path><circle cx="13" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="gallery-nav" id="history-study-bar" data-exam-help hidden>
+  <div class="gallery-nav-inner">
+    <a class="gallery-brand" href="#reading-room" aria-label="The Gallery, First Language English home">IGCSE First Language English</a>
+    <details id="history-menu" class="history-mobile-menu"><summary>Menu</summary><nav aria-label="First Language English shortcuts"></nav></details>
+    <nav class="gallery-links history-nav studio-header-nav" aria-label="First Language English">
+      <a href="#reading-room"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-exhibitions"></use></svg><span>Home</span></a>
+      <a href="#revision-library"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-topics"></use></svg><span>Topics</span></a>
+      <a href="#workshop"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-skills"></use></svg><span>Skills</span></a>
+      <a href="#practice"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-practice"></use></svg><span>Exam practice</span></a>
+      <a href="#course-guide"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-practice"></use></svg><span>Exam guide</span></a>
+      <a href="#syllabus-checklist"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-topics"></use></svg><span>Checklist</span></a>
+      <a href="#quizzes"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-quiz"></use></svg><span>MCQs</span></a>
+      <a href="#notebook"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-review"></use></svg><span>Review</span></a>
+      <a href="#reading-lab"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-exhibitions"></use></svg><span>Reading Lab</span></a>
     </nav>
-    <div class="studio-header-tools">
-      <button id="theme" type="button" aria-pressed="false">Dark mode</button>
-    </div>
+    <a class="gallery-nav-settings" href="#history-settings" aria-label="Course settings"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-settings"></use></svg><span>Course settings</span></a>
   </div>
 </header>
-<main id="main" class="wrap">
-  <section id="reading-room" class="studio-home" aria-labelledby="room-title">
-    <div class="room-hero">
-      <div class="room-copy">
-        <p class="eyebrow">Cambridge IGCSE · 0500 · 2027–2029</p>
-        <h1 id="room-title">Read closely.<br><span>Write precisely.</span></h1>
-        <p>First Language English revision, timed practice and worked examples.</p>
-        <a class="button" id="continue-practice" href="#practice">Open Practice Desk</a>
-        <p id="continue-detail"></p>
+<main id="main" tabindex="-1">
+  <section id="reading-room" aria-labelledby="history-title">
+<section id="history-home" class="history-view start" aria-labelledby="history-title">
+  <div class="history-course-hero">
+    <canvas id="orb" aria-hidden="true"></canvas>
+    <div class="start-top">
+      <a class="dev-btn" href="#history-settings">Course settings</a>
+      <span class="history-home-spacer"></span>
+      <a class="tool on-sky" href="#workshop">Skills</a>
+      <a class="tool on-sky" href="#notebook">Tracker</a>
+      <a class="tool on-sky" href="#paper-mocks">Mock exams</a>
+      <div class="xp">
+        <button type="button" class="xp-btn" aria-expanded="false" aria-controls="history-explore"><span class="xp-orb" aria-hidden="true"><i></i><i></i><i></i><b></b></span><span class="xp-lbl">Explore</span><svg class="xp-car" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <nav class="xp-panel" id="history-explore" aria-label="Explore First Language English" inert>
+          <button type="button" class="xp-x" aria-label="Close Explore">×</button>
+          <div class="xp-head"><div><span class="xp-k">The Gallery</span><h3>Where do you want to go?</h3></div>
+            <div class="xp-stages"><a href="#revision-library" style="--c:var(--gallery-action);--i:0">IGCSE</a></div>
+          </div>
+          <div class="xp-grid" id="history-explore-links"></div>
+        </nav>
+        <div class="xp-dim" aria-hidden="true"></div>
       </div>
-      <div class="room-photos" aria-hidden="true">
-        <img class="room-photo is-current" src="english/reading-room.webp" width="1600" height="900" alt="">
-        <img class="room-photo" data-src="english/woodland-path.webp" width="1600" height="900" alt="">
-        <img class="room-photo" data-src="english/quiet-lake.webp" width="1600" height="900" alt="">
-        <img class="room-photo" data-src="english/coastal-lookout.webp" width="1600" height="900" alt="">
-        <img class="room-photo" data-src="english/night-market.webp" width="1600" height="900" alt="">
-      </div>
-      <button class="room-rotation" type="button" aria-label="Pause images" hidden></button>
+      <a class="lab-card" href="#reading-lab">
+        <span class="lab-art" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none">
+          <defs><radialGradient id="history-paper-glow"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfe3f8" stop-opacity="0"/></radialGradient></defs>
+          <circle cx="60" cy="60" r="56" fill="url(#history-paper-glow)"/>
+          <path d="M35 27h37l13 13v49H35z" fill="#fbfdff" stroke="#0a2440" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M72 27v13h13M45 48h25M45 58h19M45 68h13" stroke="#0a2440" stroke-width="2.4" stroke-linecap="round"/>
+          <circle class="history-lens" cx="76" cy="73" r="13" fill="#8fcbfa" fill-opacity=".7" stroke="#1673dc" stroke-width="2.4"/>
+          <path class="history-lens" d="m86 83 10 10" stroke="#1673dc" stroke-width="3" stroke-linecap="round"/>
+          <circle class="lab-p p1" cx="93" cy="40" r="3" fill="#f09a2e"/><circle class="lab-p p2" cx="101" cy="31" r="2.2" fill="#f09a2e"/>
+        </svg></span>
+        <span class="lab-txt"><span class="lab-kick">Paper 1 · Reading questions</span><b>Paper 1 source practice</b><span class="lab-sub">Read the source and answer</span><span class="lab-go">Open Reading Lab <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+      </a>
     </div>
-    <section class="studio-continue" aria-labelledby="continue-title">
-      <div>
-        <h2 id="continue-title">Continue studying</h2>
-        <p id="home-practice-detail">Choose a task from the Practice Desk.</p>
-        <p id="home-completion"></p>
+    <div class="start-main">
+      <div class="start-copy">
+        <p class="eyebrow">Cambridge IGCSE First Language English 0500 · 2027–2029</p>
+        <h1 id="history-title">Understand how language shapes meaning.</h1>
+        <p class="lede">Explore the passages, techniques and writing choices behind Cambridge IGCSE First Language English.</p>
+        <nav class="stage-pick" aria-label="Your course"><a href="#revision-library"><b>IGCSE</b><i>Years 10–11</i><i>Reading · Directed writing · Composition</i></a></nav>
+        <div class="start-cta">
+          <a class="btn" href="#revision-library">Start learning <span aria-hidden="true">→</span></a>
+          <a class="btn ghost" id="continue-practice" href="#practice">Open Practice Desk</a>
+        </div>
       </div>
-      <a class="button" id="home-resume-practice" href="#practice">Start practising</a>
+    </div>
+    <div class="start-foot">
+      <details class="live-note"><summary>Live course guide</summary><div><p>Choose a stage to reveal an illustrated course card. Swipe across the illustration or use the stage buttons to move between stages.</p></div></details>
+      <div class="orb-ctl">
+        <p class="orb-name" id="history-orb-name" aria-live="polite"></p>
+        <div class="orb-chips" id="history-orb-chips" role="group" aria-label="Choose a stage"></div>
+        <p class="orb-key"><span><i style="background:var(--gallery-action)"></i>Context</span><span><i style="background:var(--gallery-accent)"></i>Selected stage</span><span>swipe to browse</span></p>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#history-home-more">Try a course guide and a question <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </div>
+  <div class="home-more" id="history-home-more">
+    <section class="hm-strip" aria-label="First Language English course in numbers">
+      <div><b>2</b><span>Exam papers</span></div><div><b>0500</b><span>Syllabus code</span></div><div><b>IGCSE</b><span>Course</span></div><div><b>Reading</b><span>Passage practice</span></div><div><b>Writing</b><span>Timed practice</span></div><div><b>2027–29</b><span>Exam years</span></div>
     </section>
-
-    <nav class="studio-quick" aria-label="Quick links">
-      <a class="studio-card" href="#course-guide"><span class="studio-tile blue" aria-hidden="true">▤</span><span><strong>Exam guide</strong><small>Paper structure and mark schemes</small></span></a>
-      <a class="studio-card" href="#syllabus-checklist"><span class="studio-tile green" aria-hidden="true">✓</span><span><strong>Syllabus checklist</strong><small>Track your confidence by objective</small></span></a>
-      <a class="studio-card" href="#notebook"><span class="studio-tile purple" aria-hidden="true">▣</span><span><strong>Mistake Notebook</strong><small>Review feedback and recurring errors</small></span></a>
+    <section class="hm-sec" aria-labelledby="history-timeline-title">
+      <header><p class="kicker">Interactive course guides</p><h2 id="history-timeline-title">Put the steps in order.</h2><p>Choose a topic and move through its stages to see how the ideas fit together.</p></header>
+      <div class="seg" id="history-timeline-tabs" role="group" aria-label="Choose a topic"></div>
+      <div id="history-timeline" class="fig"></div>
+      <p class="hm-note"><a id="history-timeline-lesson" href="#revision-library">Open the lesson <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      <div class="gallery-sectionhead">
+    <h2>Explore the collection</h2>
+  </div>
+  <div class="gallery-collection">
+    <a class="gallery-exhibit" href="#reading-lab">
+      <small>Room 01 / Reading</small>
+      <svg class="art" viewBox="0 0 400 230" aria-hidden="true" fill="none" stroke="var(--gallery-gold)" stroke-width="2"><path d="M20 20h360v190H20z" opacity=".18"/><path d="M29 29h342v172H29z" opacity=".12"/><circle cx="200" cy="113" r="73" opacity=".45"/><use href="#gallery-icon-topics" x="151" y="64" width="98" height="98"/></svg>
+      <div><h3>Reading Lab</h3><p>View exhibit <span aria-hidden="true">→</span></p></div>
+    </a>
+    <a class="gallery-exhibit" href="#practice">
+      <small>Room 02 / Directed writing</small>
+      <svg class="art" viewBox="0 0 400 230" aria-hidden="true" fill="none" stroke="var(--gallery-gold)" stroke-width="2"><path d="M20 20h360v190H20z" opacity=".18"/><path d="M29 29h342v172H29z" opacity=".12"/><circle cx="200" cy="113" r="73" opacity=".45"/><use href="#gallery-icon-settlement" x="151" y="64" width="98" height="98"/></svg>
+      <div><h3>Practice Desk</h3><p>View exhibit <span aria-hidden="true">→</span></p></div>
+    </a>
+    <a class="gallery-exhibit" href="#workshop">
+      <small>Room 03 / Composition</small>
+      <svg class="art" viewBox="0 0 400 230" aria-hidden="true" fill="none" stroke="var(--gallery-gold)" stroke-width="2"><path d="M20 20h360v190H20z" opacity=".18"/><path d="M29 29h342v172H29z" opacity=".12"/><circle cx="200" cy="113" r="73" opacity=".45"/><use href="#gallery-icon-exhibitions" x="151" y="64" width="98" height="98"/></svg>
+      <div><h3>Writing Skills</h3><p>View exhibit <span aria-hidden="true">→</span></p></div>
+    </a>
+  </div>
+    </section>
+    <section class="hm-sec hm-two" aria-label="Quick practice">
+      <article class="hm-card history-panel"><header><p class="kicker">One question</p><h2>Can you get this one?</h2></header>
+        <div id="history-home-question"></div>
+        <div class="hm-row"><button type="button" class="history-home-chip" id="history-next-question">Another question</button><a class="history-home-chip" href="#quizzes">Open the quiz</a></div>
+      </article>
+      <article class="hm-card history-panel"><header><p class="kicker">The permanent exhibition</p><h2>Meet a source.</h2></header>
+        <figure class="gallery-pedestal">
+      <div class="gallery-archive-frame">
+        <img src="english/reading-room.webp" width="1600" height="900" alt="The Reading Lab" loading="lazy">
+      </div>
+      <figcaption class="gallery-caption">
+        <span><strong>The Reading Lab</strong><small>Passages and worked examples</small></span>
+        <a href="#reading-lab">Open Reading Lab</a>
+      </figcaption>
+        </figure>
+      </article>
+    </section>
+    <section class="hm-sec" aria-labelledby="history-2027-title">
+      <div class="hm-card history-panel"><header><p class="kicker">Assessment</p><h2 id="history-2027-title">Choose a paper</h2><p>Choose a paper or component to see what it assesses and find practice.</p></header>
+        <div class="gallery-workbench">
+  <section class="gallery-papers history-panel" aria-labelledby="gallery-papers-title">
+    <h3 id="gallery-papers-title">Papers and coursework</h3>
+    <nav class="gallery-paper-links" aria-label="First Language English exam papers">
+      <a href="#paper-mocks"><strong>Paper 1</strong><span>Reading<small>Practise the reading paper</small></span></a>
+      <a href="#paper-mocks"><strong>Paper 2</strong><span>Directed writing and composition<small>Practise the writing paper</small></span></a>
+      <a href="#course-guide"><strong>Exam guide</strong><span>Assessment and syllabus<small>Check your course route</small></span></a>
     </nav>
-
-    <section class="studio-library" aria-labelledby="library-home-title">
-      <div class="studio-section-heading">
-        <h2 id="library-home-title">Explore the study library</h2>
-        <div class="studio-library-links"><a href="#quizzes">Quizzes</a><a href="#revision-library">Revision library</a></div>
-      </div>
-      <div class="studio-paths">
-        <a class="studio-card" href="#reading-lab"><span class="studio-tile blue" aria-hidden="true">¶</span><h3>Reading Lab</h3><p>Practise inference, close reading and picking out evidence.</p></a>
-        <a class="studio-card" href="#practice"><span class="studio-tile purple" aria-hidden="true">✎</span><h3>Practice Desk</h3><p>Write timed responses and review them against the criteria.</p></a>
-        <a class="studio-card" href="#workshop"><span class="studio-tile green" aria-hidden="true">◇</span><h3>Skills Map</h3><p>Try a skill and compare your response with worked examples.</p></a>
-        <a class="studio-card" href="#revision-library"><span class="studio-tile amber" aria-hidden="true">▤</span><h3>Revision guides</h3><p>Review summary, writer’s effects, source evaluation and composition.</p></a>
-      </div>
-    </section>
-    <section class="studio-continue" aria-labelledby="competitions-title">
-      <h2 id="competitions-title">Competitions</h2>
-      <a class="button" href="english-competitions.html">View English competitions</a>
-    </section>
   </section>
-  <section class="section" id="course-guide" aria-labelledby="course">
+  <section class="gallery-source" aria-labelledby="gallery-source-title">
+    <h2 id="gallery-source-title">Paper 1 source practice</h2>
+    <figure>
+      <blockquote>“What is the effect of the writer’s choice?”</blockquote>
+      <figcaption>Paper 1 · writer’s effects</figcaption>
+    </figure>
+    <a class="history-action" href="#reading-lab">Read the source and answer</a>
+  </section>
+</div>
+        <div class="hm-row"><a class="history-action" href="#paper-mocks">Open mock exams</a><a class="history-home-chip" href="#paper-mocks">Exam guide</a></div>
+      </div>
+    </section>
+    <section class="hm-sec" aria-labelledby="history-lesson-flow-title">
+      <header><p class="kicker">Inside a lesson</p><h2 id="history-lesson-flow-title">How a lesson works.</h2></header>
+      <ol class="hm-how">
+        <li><b>1</b><h3>First look</h3><p>Read the passage and check what the task asks.</p></li>
+        <li><b>2</b><h3>Notes</h3><p>Identify relevant ideas and supporting details.</p></li>
+        <li><b>3</b><h3>Source or worked example</h3><p>Examine the wording or plan for the audience and purpose.</p></li>
+        <li><b>4</b><h3>Exam practice</h3><p>Write your answer and compare it with the marking guidance.</p></li>
+        <li><b>5</b><h3>Recall and review</h3><p>Return to the skills and errors in your notebook.</p></li>
+      </ol>
+    </section>
+    <section class="hm-sec" aria-labelledby="history-course-title">
+      <header><p class="kicker">One syllabus</p><h2 id="history-course-title">Start where you are.</h2></header>
+      <div class="hm-stages"><a class="hm-stage history-panel" href="#revision-library"><b>IGCSE</b><span>Cambridge First Language English · 0500</span><small>Reading · Directed writing · Composition</small></a></div>
+      <p id="history-active-course"></p>
+      <div class="history-dashboard">
+  <section class="history-panel">
+    <h2>Your course</h2>
+    <p id="history-course">Manage your course preferences.</p>
+    <details id="history-settings">
+      <summary>Course settings</summary>
+      <button id="theme" type="button" class="gallery-button" aria-pressed="false">Dark mode</button>
+      <label class="history-opening-preference">
+        <input type="checkbox" data-edition-opening checked>
+        <span>Play opening animation when First Language English loads</span>
+      </label>
+    </details>
+  </section>
+  <section class="history-panel history-focus">
+    <h2>Your study focus</h2>
+    <p id="history-focus">Read the source and answer.</p>
+    <a class="history-action history-action-secondary" href="#reading-lab">Open Reading Lab</a>
+  </section>
+</div>
+      <section class="gallery-studyroom" aria-labelledby="history-studyroom-title">
+    <div class="gallery-sectionhead"><h2 id="history-studyroom-title">First Language English studyroom</h2></div>
+<nav class="history-quick" aria-label="Study shortcuts">
+  <a id="history-resume" class="history-panel" href="#revision-library"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-topics"></use></svg><strong id="history-resume-label">Browse topics</strong><span>Find a topic and open the notes.</span></a>
+  <a class="history-panel" href="#workshop"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-skills"></use></svg><strong>Practise reading and writing</strong><span>Work through examples and check your understanding.</span></a>
+  <a class="history-panel" href="#practice"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-practice"></use></svg><strong>Open exam practice</strong><span>Draft answers and explore exam practice.</span></a>
+  <a class="history-panel" href="#quizzes"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-quiz"></use></svg><strong>Take an MCQ quiz</strong><span>Check recall and save missed topics for review.</span></a>
+  <a class="history-panel" href="#notebook"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-review"></use></svg><strong>Review your work</strong><span>Return to the areas you want to strengthen.</span></a>
+</nav></section>
+    </section>
+    <section class="hm-sec" aria-label="More study resources">
+        <div class="hm-card history-panel"><header><p class="kicker">Study resources</p><h2>Continue studying</h2><p id="home-practice-detail">Choose a task from the Practice Desk.</p><p id="home-completion"></p><p id="continue-detail"></p></header>
+        <div class="hm-row"><a class="history-action" id="home-resume-practice" href="#practice">Start practising</a><a class="history-home-chip" href="#revision-library">Revision library</a><a class="history-home-chip" href="english-competitions.html">English competitions</a></div></div></section>
+    <footer class="hm-foot" aria-label="First Language English tools">
+      <a href="#revision-library">All topics</a><a href="#workshop">Skills</a><a href="#practice">Exam practice</a><a href="#paper-mocks">Mock exams</a><a href="#quizzes">MCQs</a><a href="#notebook">Review</a><a href="#syllabus-checklist">Checklist</a><a href="#course-guide">Exam guide</a><a href="#history-settings">Course settings</a><a href="../index.html#subjects">All subjects</a><a href="../privacy.html">Privacy notice</a>
+    </footer>
+  </div>
+
+</section>
+<section class="section history-section" id="course-guide" aria-labelledby="course">
     <div class="tool-heading"><p class="eyebrow">Course guide</p><h2 id="course">Know your papers</h2></div>
     <div class="papers">
       <article><p class="eyebrow">Paper 1 · 2 hours · 80 marks</p><h3>Reading</h3><ol><li>Comprehension · 20</li><li>Summary and attitude · 20</li><li>Short answers and language analysis · 20</li><li>Extended response to reading · 20</li></ol></article>
@@ -106,7 +257,7 @@
     <details><summary>Coursework and speaking routes</summary><p>Component 3 can replace Paper 2. The coursework portfolio includes a source-based argumentative, discursive or persuasive assignment (30 marks), description (25) and narrative (25). Optional Component 4 is a separately endorsed individual talk and conversation worth 40 marks.</p></details>
     <p class="resources"><a href="#paper-mocks">Try a full-paper mock</a> · <a href="https://www.cambridgeinternational.org/Images/718783-2027-2029-syllabus.pdf">Official syllabus</a><a href="https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-english-first-language-0500/past-papers/">Specimen papers and mark schemes</a></p>
   </section>
-  <section id="practice" class="section split-desk" aria-labelledby="work-title">
+  <section id="practice" class="section history-section split-desk" aria-labelledby="work-title">
     <div class="tool-heading desk-heading">
       <h2 id="work-title">Practice Desk</h2>
       <p>Read the source and draft your response. Your work is saved in this browser.</p>
@@ -164,11 +315,11 @@
       <div id="criteria"></div><p class="note" id="rubric-version"></p><a id="specimen-scheme">Cambridge specimen mark scheme</a>
     </details>
   </section>
-  <section class="section" id="paper-mocks" aria-labelledby="paper-mocks-title">
+  <section class="section history-section" id="paper-mocks" aria-labelledby="paper-mocks-title">
     <h2 id="paper-mocks-title">Full-paper mocks</h2>
     <div id="paper-mock-app"></div>
   </section>
-  <section class="section" id="workshop" aria-labelledby="skills-map">
+  <section class="section history-section" id="workshop" aria-labelledby="skills-map">
     <div class="map-banner"><h2 id="skills-map">Skills Map</h2><p>Practise a skill, write your own response and compare three worked examples.</p></div>
     <div class="map-body">
       <label for="workshop-skill">Choose a skill</label><div class="actions"><select id="workshop-skill"></select><button id="workshop-new-question" type="button">New question</button></div>
@@ -182,7 +333,7 @@
       <section class="panel" id="map-compare" hidden><h3 tabindex="-1">Compare worked examples</h3><p id="map-your-draft"></p><div class="skills" id="workshop-versions"></div><a id="workshop-practice" href="#practice">Try the related timed task</a></section>
     </div>
   </section>
-  <section class="section" id="quizzes" aria-labelledby="quiz-hub-title">
+  <section class="section history-section" id="quizzes" aria-labelledby="quiz-hub-title">
     <div class="tool-heading"><h2 id="quiz-hub-title">Quizzes</h2><p>Choose a technique set or practise one question at a time in the MCQ bank.</p></div>
     <nav class="quiz-paths" aria-label="Quiz pathways">
       <a class="panel" href="#technique-quiz"><strong>Technique quizzes</strong><span>Explore six topics, with feedback in short sets.</span></a>
@@ -206,7 +357,7 @@
       </form>
     </section>
   </section>
-  <section class="section" id="mcq-bank" aria-labelledby="mcq-title">
+  <section class="section history-section" id="mcq-bank" aria-labelledby="mcq-title">
     <div class="tool-heading"><h2 id="mcq-title">MCQ bank</h2><p>Work through original passages one question at a time and check the explanation after each answer.</p></div>
     <p><a href="#quizzes">Back to Quizzes</a></p>
     <div class="actions">
@@ -234,7 +385,7 @@
       </form>
     </div>
   </section>
-  <section class="section" id="revision-library" aria-labelledby="skills-title">
+  <section class="section history-section" id="revision-library" aria-labelledby="skills-title">
     <div class="tool-heading"><p class="eyebrow">Revision library</p><h2 id="skills-title">Common marking priorities</h2></div>
     <div class="skills">
       <article id="topic-1"><h3>Inference</h3><p>Use a detail as evidence and explain the conclusion it supports. Repeatedly checking a message before sending it can suggest concern about how it will be received.</p><p>“Lina reread the message three times before pressing send.” What might this suggest about Lina?</p><details><summary>Reveal example answer</summary><p>Lina may be nervous about how the message will be received. Reading it three times implies she wants to avoid a mistake.</p></details></article>
@@ -245,12 +396,12 @@
       <article><h3>Narrative</h3><p>Build the story around a consequential decision. Develop what the character wants, what stands in their way and what their choice changes.</p></article>
     </div>
   </section>
-  <section class="section" id="syllabus-checklist" aria-labelledby="checklist-title">
+  <section class="section history-section" id="syllabus-checklist" aria-labelledby="checklist-title">
     <div class="tool-heading"><p class="eyebrow">2027–2029 syllabus</p><h2 id="checklist-title">Confidence checklist</h2>
     <p>Record the objectives you feel ready to apply. Use a practice task to check your confidence.</p></div>
     <div id="objectives" class="panel"></div>
   </section>
-  <section class="section" id="reading-lab" aria-labelledby="lab-title">
+  <section class="section history-section" id="reading-lab" aria-labelledby="lab-title">
     <div class="tool-heading reader-heading">
       <h2 id="lab-title">Reading Lab</h2>
       <p>Highlight a phrase to copy it into your note, or choose a paragraph and type the phrase yourself.</p>
@@ -269,7 +420,7 @@
       </article>
     </div>
   </section>
-  <section class="section" id="notebook" aria-labelledby="notebook-title">
+  <section class="section history-section" id="notebook" aria-labelledby="notebook-title">
     <div class="tool-heading journal-heading">
       <h2 id="notebook-title">Mistake Notebook</h2>
       <p>Save an excerpt and the change you want to make. Mark a note resolved after practising the revision.</p>
@@ -305,17 +456,16 @@
     </div>
   </section>
 </main>
-<footer class="wrap studio-footer" data-exam-help>
-  <div><strong>English Studio</strong><p>Cambridge IGCSE First Language English · 0500</p></div>
-  <nav aria-label="English Studio footer navigation">
-    <a href="#reading-room">Studio home</a><a href="#practice">Practice Desk</a>
-    <a href="#quizzes">Quizzes</a><a href="#workshop">Skills Map</a>
-    <a href="#reading-lab">Reading Lab</a><a href="#notebook">Mistake Notebook</a>
-    <a href="#course-guide">Exam guide</a><a href="#revision-library">Revision library</a>
-    <a href="#syllabus-checklist">Syllabus checklist</a>
-    <a href="../index.html">Return to Fresh</a><a href="english-literature.html">Literature in English</a>
+<footer class="gallery-foot" data-exam-help>
+  <span>FIRST LANGUAGE ENGLISH / Cambridge IGCSE 0500</span>
+  <nav aria-label="Fresh resources">
+    <a href="#paper-mocks">Cambridge First Language English exam guide</a>
+    <a href="../index.html#subjects">All subjects</a>
     <a href="../privacy.html">Privacy notice</a>
+    <a href="english-literature.html">Literature in English</a>
+    <a href="#syllabus-checklist">Syllabus checklist</a>
   </nav>
 </footer>
+
 </body>
 </html>

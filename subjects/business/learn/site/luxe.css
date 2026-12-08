@@ -687,3 +687,28 @@ html.lx-on:root body .bt-arena .chip.bt-chip-dark[aria-pressed="true"] { backgro
    keeps the ring even if that variable is retuned or the theme's blanket rule
    is narrowed. */
 html.lx-on:root body .bt-arena .chip.bt-chip-dark:focus-visible { outline: 3px solid #d9bf7a; outline-offset: 2px; }
+
+/* ============ Daylight repair — part 7: the boss arena's kicker ============
+   Daylight only, and only inside .bt-arena — the third block of the same repair
+   as parts 5 and 6.
+
+   tools.css paints .bt-arena .kicker #e4eeb2, but the Daylight label rule at
+   line 47 above (html.lx-on:root body .kicker, (0,3,1), --lx-brass #a8822c)
+   outranks it (0,2,0) on colour, so the arena kicker went brass-on-dark-green:
+   measured 3.08:1 on the win screen ("Stage 1 cleared") and 3.19-3.97:1 on the
+   loss screen ("Game over · stage 1") across all six boss colours. #e4eeb2 is
+   what tools.css already asks for, it clears 4.5:1 on the win gradient and on
+   the loss screen, and it stays quieter than the white h2 under it.
+
+   Every rule below carries html.lx-on:root body, so Midnight — where the arena
+   kicker already measures 5.55:1 on the win screen and 6.38:1 on the loss
+   screen — is untouched. .bt-arena exists only on the boss arena.
+
+   The VS divider is deliberately NOT fixed here: tools.css .bt-b-vs was
+   rgba(255,255,255,.35) and measured 3.16:1 in BOTH themes, so a Daylight-only
+   rule could not meet the both-themes requirement. It is raised to .55 in
+   tools.css instead, which only ever paints inside .bt-arena. */
+
+/* kicker: the lime tools.css intends, which clears 4.5:1 on the win gradient and
+   on the loss screen in every boss colour. */
+html.lx-on:root body .bt-arena .kicker { color: #e4eeb2; }

@@ -1,4 +1,4 @@
-import { mountHistoryLanding } from './history-landing.js?v=archive-edition';
+import { mountHistoryLanding } from './history-landing.js?v=press-film';
 import { gallerySources, glossary, interpretations, misconceptionQuestions, turningPoints } from './history-gallery-content.js?v=archive';
 import { documentSets } from './history-mock-sources.js?v=2027';
 import { expandHistoryRecall } from './history-recall-expansion.js?v=section-filters';

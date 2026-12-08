@@ -244,48 +244,6 @@ function mountFigure() {
   };
 }
 
-function playArchiveOpening(home) {
-  const key = 'fresh.history.gallery-intro';
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  if (home.hidden || !['', '#history-home'].includes(location.hash) || motion.matches ||
-      typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) return;
-  try {
-    if (sessionStorage.getItem(key)) return;
-    sessionStorage.setItem(key, '1');
-  } catch {
-    // The opening still works when browser storage is unavailable.
-  }
-  const intro = document.createElement('dialog');
-  intro.className = 'history-opening';
-  intro.setAttribute('aria-labelledby', 'history-opening-title');
-  intro.innerHTML = `
-    <div class="history-opening-sheet">
-      <svg class="history-opening-mark gallery-icon" aria-hidden="true"><use href="#gallery-icon-exhibitions"></use></svg>
-      <p>Cambridge IGCSE History 0470</p>
-      <h2 id="history-opening-title">The Gallery</h2>
-    </div>
-    <button type="button" autofocus>Skip intro</button>
-  `;
-  const previousFocus = document.activeElement;
-  document.body.append(intro);
-  intro.showModal();
-  const close = () => intro.close();
-  const timer = setTimeout(close, 3100);
-  intro.querySelector('button').addEventListener('click', close);
-  intro.addEventListener('animationend', (event) => {
-    if (event.target === intro && event.animationName === 'history-opening-reveal') close();
-  });
-  window.addEventListener('hashchange', close, { once: true });
-  motion.addEventListener('change', close, { once: true });
-  intro.addEventListener('close', () => {
-    clearTimeout(timer);
-    window.removeEventListener('hashchange', close);
-    motion.removeEventListener('change', close);
-    intro.remove();
-    if (previousFocus instanceof HTMLElement && !home.hidden) previousFocus.focus({ preventScroll: true });
-  }, { once: true });
-}
-
 function choices(container, labels, select) {
   const buttons = labels.map((label, index) => {
     const button = document.createElement('button');
@@ -388,7 +346,6 @@ function mountQuestion(questions, topicTitles) {
 
 export function mountHistoryLanding({ recallQuestions, recallCount, writtenCount, topicTitles, prescribed }) {
   const home = id('history-home');
-  playArchiveOpening(home);
   mountExplore(home);
   mountTimelines();
   mountQuestion(recallQuestions, topicTitles);

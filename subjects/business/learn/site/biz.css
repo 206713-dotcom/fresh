@@ -284,7 +284,7 @@ html[data-theme="midnight"] .pr-select option { background: var(--card); color: 
 .case-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline; }
 .case-head h2 { font: 400 26px/1.2 var(--display); margin: 0; }
 .case-box { padding: 18px; display: grid; gap: 10px; }
-@media (max-width: 760px) { .ai-card { grid-template-columns: 44px minmax(0, 1fr); } .ai-ico { width: 44px; height: 44px; } .ai-ico svg { width: 20px; height: 20px; } .ai-act { grid-column: 1 / -1; justify-items: start; text-align: left; } .wr-ao div { grid-template-columns: 90px minmax(0, 1fr) 40px; } }
+@media (max-width: 760px) { .ai-card { grid-template-columns: 44px minmax(0, 1fr); column-gap: 20px; row-gap: 16px; padding-left: 20px; } .ai-ico { width: 44px; height: 44px; } .ai-ico svg { width: 20px; height: 20px; } .ai-act { grid-column: 2 / -1; justify-items: start; text-align: left; } .ai-act .btn { white-space: normal; } .wr-ao div { grid-template-columns: 90px minmax(0, 1fr) 40px; } }
 .bar .tool-practice.is-on, .bar .tool-practice[aria-current] { background: #132c27 !important; color: #e4eeb2 !important; box-shadow: 0 0 0 2px #e4eeb2 inset; }
 #prPaper a { display: inline-flex; align-items: center; }
 #prPaper a { height: 34px; padding: 0 14px; border-radius: 999px; font: 500 14px var(--display); color: var(--ink-2); }
