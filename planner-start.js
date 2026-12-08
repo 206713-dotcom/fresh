@@ -159,7 +159,7 @@
     const xs = byDay[sel] || [], ts = tByDay[sel] || [], times = timesOf(R, sel), dayName = nice(sel, { weekday: 'long', day: 'numeric', month: 'long' }), late = tasks.filter((x) => !x.done && x.date < t).length;
     const dayHtml = `<h2>${sel === t ? 'Today · ' : ''}${dayName}</h2>
       ${exams[sel] ? `<p class="ps-flag">${esc(exams[sel])}</p>` : ''}
-      ${xs.length || ts.length ? `<ul class="ps-list">${xs.map((x) => `<li style="--hue:${BY[x.s].hue}"${x.done ? ' class="is-done"' : ''}><input type="checkbox" data-pstick="${esc(x.id)}"${x.done ? ' checked' : ''} aria-label="Done: ${esc(BY[x.s].name)}, ${esc(label(R, x))}"><time>${times[x.id] || ''}</time><div><span>${esc(BY[x.s].name)}</span><b>${esc(label(R, x))}</b></div></li>`).join('')}${ts.map((x) => `<li class="is-task${x.done ? ' is-done' : ''}"><input type="checkbox" data-pstask="${esc(x.id)}"${x.done ? ' checked' : ''} aria-label="Done: ${esc(x.text)}"><time>To do</time><div>${x.subject ? `<span>${esc(x.subject)}</span>` : ''}<b>${esc(x.text)}</b></div><button type="button" class="pl-x" data-psdel="${esc(x.id)}" aria-label="Delete task: ${esc(x.text)}">×</button></li>`).join('')}</ul>` : `<p class="pl-empty">Nothing planned${sel === t ? ' today' : ' on this day'}.</p>`}
+      ${xs.length || ts.length ? `<ul class="ps-list">${xs.map((x) => `<li style="--hue:${BY[x.s].hue}"${x.done ? ' class="is-done"' : ''}><input type="checkbox" data-pstick="${esc(x.id)}"${x.done ? ' checked' : ''} aria-label="Done: ${esc(BY[x.s].name)}, ${esc(label(R, x))}"><time>${times[x.id] || ''}</time><div><span>${esc(BY[x.s].name)}</span><b>${esc(label(R, x))}</b>${window.FreshGo ? window.FreshGo.html(x) : ''}</div></li>`).join('')}${ts.map((x) => `<li class="is-task${x.done ? ' is-done' : ''}"><input type="checkbox" data-pstask="${esc(x.id)}"${x.done ? ' checked' : ''} aria-label="Done: ${esc(x.text)}"><time>To do</time><div>${x.subject ? `<span>${esc(x.subject)}</span>` : ''}<b>${esc(x.text)}</b></div><button type="button" class="pl-x" data-psdel="${esc(x.id)}" aria-label="Delete task: ${esc(x.text)}">×</button></li>`).join('')}</ul>` : `<p class="pl-empty">Nothing planned${sel === t ? ' today' : ' on this day'}.</p>`}
       <form class="ps-add" id="psAdd"><input type="text" id="psTask" maxlength="200" autocomplete="off" placeholder="Add a task for this day" aria-label="Add a task for ${esc(dayName)}"><button type="submit" class="pl-btn pl-btn-2">Add</button></form>
       ${sel === t && late ? `<p class="pl-note ps-late"><span>${plural(late, 'unfinished task')} from earlier days.</span><button type="button" class="pl-chip" data-ps="movelate">Move to today</button></p>` : ''}
       ${xs.length ? `<div class="pl-row ps-dayacts"><button type="button" class="pl-btn" data-ps="openday">${sel === t ? 'Start today’s sessions' : 'Open this day in the schedule'}</button></div>` : ''}`;
@@ -475,7 +475,7 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden) later(); });
 
   /* ---------- start ---------- */
-  window.FreshStart = { open: () => open(false), rate };
+  window.FreshStart = { open: () => open(false), rate, tick: (id) => { tickSession(id, true); refresh(); } };
   // someone who already made a schedule in the Revision schedule tab is set up
   if (!A.done && getR().plan.length) { A.done = true; A.mine = Object.keys(getR().subs).filter((id) => BY[id]); A.plan = A.mine.slice(); saveA(); }
   refresh();

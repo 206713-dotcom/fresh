@@ -843,7 +843,7 @@ footer { border-top-color: var(--line); font-family: var(--f-text); }
     </div>
   </details>
 </div>
-<script>try{if(sessionStorage.getItem('tw-intro')){document.getElementById('gate').hidden=true;document.body.classList.remove('locked')}}catch(e){}</script>
+<script>try{if(/[?&]from=planner\b/.test(location.search))sessionStorage.setItem('tw-intro','1');/* a topic link from the Fresh Planner opens the topic itself */if(sessionStorage.getItem('tw-intro')){document.getElementById('gate').hidden=true;document.body.classList.remove('locked')}}catch(e){}</script>
 <script>/* first visit: show how much of the course has arrived while the scripts below download. W = file size in units of 10 KB (test/boot_test.py checks it lists every script).
    Downloads run in parallel but scripts run in order, so the bar follows finished downloads (Resource Timing), with load events as a fallback,
    and creeps slowly between them, never more than 8% ahead of what has arrived */
@@ -930,7 +930,7 @@ footer { border-top-color: var(--line); font-family: var(--f-text); }
 <script>WL.twPost && WL.twPost();</script>
 <script src="js/tw-cosmos.js?v=1"></script>
 <script src="js/app.js?v=3"></script>
-<script src="js/tour.js?v=2"></script>
+<script src="js/tour.js?v=3"></script>
 <script src="js/tw-qft.js?v=1"></script>
 <script src="js/tw-film.js?v=1"></script>
 <script src="js/tw-gate.js?v=film1"></script>

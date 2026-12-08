@@ -1,0 +1,144 @@
+// Fresh Planner topic links (planner-links.js, planner-go.js). Run: node --test tests/planner-go.test.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import { readFileSync, existsSync, statSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const src = (f) => readFileSync(join(ROOT, f), 'utf8');
+
+// a small page: localStorage, the listeners planner-go.js adds, and the Planner functions it calls
+function page(plan, saved = {}) {
+  const store = new Map(Object.entries(saved).map(([k, v]) => [k, typeof v === 'string' ? v : JSON.stringify(v)]));
+  store.set('fresh:revision', JSON.stringify({ plan }));
+  const heard = {}, ticked = [], toasts = [];
+  const listen = (ev, fn) => { (heard[ev] = heard[ev] || []).push(fn); };
+  const window = { addEventListener: listen, FreshStart: { tick: (id) => { ticked.push(id); const r = JSON.parse(store.get('fresh:revision')); r.plan.find((x) => x.id === id).done = true; store.set('fresh:revision', JSON.stringify(r)); } }, FreshPlanner: { toast: (m) => toasts.push(m) } };
+  const ctx = vm.createContext({
+    window, console, JSON, Date, Math, Object, Array, String, Number, Set, isFinite,
+    localStorage: { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)) },
+    document: { addEventListener: listen, querySelectorAll: () => [], dispatchEvent: () => true, hidden: false },
+    CustomEvent: class { constructor(type) { this.type = type; } },
+    setTimeout: () => 0, clearTimeout: () => {},
+  });
+  ['revision-data.js', 'planner-links.js', 'planner-go.js'].forEach((f) => vm.runInContext(src(f), ctx, { filename: f }));
+  const put = (k, v) => store.set(k, typeof v === 'string' ? v : JSON.stringify(v));
+  // what a click on a session's link does
+  const open = (sid, tid, set) => heard.click.forEach((fn) => fn({ button: 0, target: { closest: () => ({ dataset: { go: `${sid}|${tid}`, goset: set ? JSON.stringify(set) : '' } }) } }));
+  return { window, go: window.FreshGo, links: window.FRESH_PLANNER_LINKS, subjects: window.FRESH_REVISION_SUBJECTS, store, put, open, ticked, toasts };
+}
+const session = (id, s, t, more = {}) => ({ id, d: '2026-12-08', s, k: 'topic', t, p: '', done: false, r: 0, pin: false, ...more });
+
+test('every linked topic is a Planner topic, and every link is a page in Fresh', () => {
+  const P = page([]);
+  const by = Object.fromEntries(P.subjects.map((s) => [s.id, s]));
+  let links = 0;
+  for (const [sid, L] of Object.entries(P.links)) {
+    assert.ok(by[sid], `${sid} is a Planner subject`);
+    for (const [i, pages] of Object.entries(L.topics)) {
+      assert.ok(by[sid].topics[+i], `${sid}:${i} is a Planner topic`);
+      assert.ok(Array.isArray(pages) && pages.length, `${sid}:${i} has a page`);
+      const need = typeof L.need === 'function' ? L.need(pages) : L.need;
+      assert.ok(Number.isInteger(need) && need >= 1, `${sid}:${i} needs a whole number of questions`);
+      if (typeof L.count === 'function') assert.equal(L.count(pages, 0), 0, `${sid}:${i} counts nothing before any work`);
+      for (const p of pages) {
+        assert.ok(p.notes || p.quiz, `${sid}:${i} page has a link`);
+        for (const url of [p.notes, p.quiz].filter(Boolean)) {
+          assert.ok(!/^[a-z]+:|^\//i.test(url), `${url} stays inside Fresh`);
+          const file = join(ROOT, url.split('#')[0].split('?')[0]);
+          assert.ok(existsSync(file) && (statSync(file).isFile() || existsSync(join(file, 'index.html'))), `${url} exists`);
+          links++;
+        }
+      }
+    }
+  }
+  assert.ok(links > 300);
+  // all sixteen subjects are linked; only Geography and English Language have topics without a page yet
+  assert.equal(P.subjects.filter((s) => !P.links[s.id]).map((s) => s.id).join(), '');
+  assert.equal(P.subjects.filter((s) => Object.keys(P.links[s.id].topics).length < s.topics.length).map((s) => s.id).sort().join(), 'english,geography');
+});
+
+test('a session shows links for its topics', () => {
+  const P = page([]);
+  const one = P.go.html(session('a', 'pe', ['pe:0']));
+  assert.match(one, /href="subjects\/physical-education\/learn\.html#lesson-1"[^>]*data-go="a\|pe:0"[^>]*>Notes</);
+  assert.match(one, /href="subjects\/physical-education\/quiz\.html\?lesson=0"[^>]*>Questions</);
+  assert.match(one, /target="_blank" rel="noopener"/);
+  assert.match(one, /Ticks itself/);
+  assert.match(P.go.html(session('a', 'business', ['business:1'])), />Notes and questions</);
+  assert.match(P.go.html(session('a', 'dt', ['dt:10'])), />Timber<.*>Hardwoods<.*>Softwoods<.*>Manufactured boards</);
+  assert.match(P.go.html(session('a', 'physics', ['physics:1'])), /data-goset="\[&quot;wl-pane&quot;,&quot;practice&quot;\]"/);
+  // two topics: each is named
+  assert.match(P.go.html(session('a', 'pe', ['pe:0', 'pe:1'])), /<i>Skeleton, joints and movement<\/i>.*<i>Muscles and levers<\/i>/);
+  // nothing to link: a past paper, a topic with no page, a topic the student added
+  assert.equal(P.go.html(session('a', 'pe', [], { k: 'paper' })), '');
+  assert.equal(P.go.html(session('a', 'geography', ['geography:1'])), '');
+  assert.equal(P.go.html(session('a', 'pe', ['pe:c1'])), '');
+  // a finished session keeps its links, without the counter or the hint
+  const done = P.go.html(session('a', 'pe', ['pe:0'], { done: true }));
+  assert.match(done, />Questions</); assert.doesNotMatch(done, /Ticks itself|data-gon/);
+  // a topic the Planner cannot follow has links and no promise
+  assert.doesNotMatch(P.go.html(session('a', 'music', ['music:4'])), /Ticks itself/);
+});
+
+test('questions done after opening the link tick the session, once', () => {
+  const P = page([session('a', 'business', ['business:1'])], { 'biz.stats': { c: 7, cr: 3 } });
+  P.go.check(); assert.deepEqual(P.ticked, []);
+  assert.equal(P.go.state('a', 'business:1').open, false);
+  P.open('a', 'business:1');
+  assert.deepEqual({ ...P.go.state('a', 'business:1') }, { need: 5, got: 0, open: true, ok: false, before: false, unit: 'questions' });
+  P.put('biz.stats', { c: 11, cr: 5 }); P.go.check();
+  assert.equal(P.go.state('a', 'business:1').got, 4); assert.deepEqual(P.ticked, []);   // the seven done earlier do not count
+  P.put('biz.stats', { c: 12, cr: 5 }); P.go.check();
+  assert.deepEqual(P.ticked, ['a']); assert.match(P.toasts[0], /Business Studies session ticked/);
+  // the student unticks it: it is not ticked again
+  const r = JSON.parse(P.store.get('fresh:revision')); r.plan[0].done = false; P.put('fresh:revision', r);
+  P.put('biz.stats', { c: 30, cr: 9 }); P.go.check();
+  assert.deepEqual(P.ticked, ['a']);
+});
+
+test('a session with two topics waits for both', () => {
+  const P = page([session('a', 'history', ['history:0', 'history:1'])]);
+  P.open('a', 'history:0'); P.open('a', 'history:1');
+  P.put('fresh.history.0470.v1', { quizStats: { versailles: { attempted: 10, correct: 6 } } }); P.go.check();
+  assert.deepEqual(P.ticked, []); assert.equal(P.go.state('a', 'history:0').ok, true);
+  P.put('fresh.history.0470.v1', { quizStats: { versailles: { attempted: 10, correct: 6 }, league: { attempted: 10, correct: 9 } } }); P.go.check();
+  assert.deepEqual(P.ticked, ['a']);
+});
+
+test('Design & Technology counts each question of the lesson, answered after the link was opened', () => {
+  const P = page([session('a', 'dt', ['dt:0'])]);
+  const ids = P.links.dt.topics[0][0].ids; assert.equal(ids.length, 8);
+  P.put('dt.mcq', Object.fromEntries(ids.map((id) => [id, { n: 1, ok: 1, last: Date.now() - 86400000, lastOk: true }])));   // all done yesterday
+  P.open('a', 'dt:0'); P.go.check();
+  assert.equal(P.go.state('a', 'dt:0').got, 0); assert.deepEqual(P.ticked, []);
+  const later = Date.now() + 60000;
+  P.put('dt.mcq', Object.fromEntries(ids.map((id, i) => [id, { n: 2, ok: 1, last: i < 7 ? later : 1, lastOk: true }]))); P.go.check();
+  assert.equal(P.go.state('a', 'dt:0').got, 7); assert.deepEqual(P.ticked, []);
+  P.put('dt.mcq', Object.fromEntries(ids.map((id) => [id, { n: 2, ok: 1, last: later, lastOk: true }]))); P.go.check();
+  assert.deepEqual(P.ticked, ['a']);
+});
+
+test('a task already reviewed before is left for the student to tick', () => {
+  const P = page([session('a', 'english', ['english:1']), session('b', 'english', ['english:2'])], { 'fresh-english-0500:review:summary': '1' });
+  P.open('a', 'english:1'); P.open('b', 'english:2'); P.go.check();
+  assert.equal(P.go.state('a', 'english:1').before, true); assert.deepEqual(P.ticked, []);
+  P.put('fresh-english-0500:review:language', '1'); P.go.check();
+  assert.deepEqual(P.ticked, ['b']);
+});
+
+test('a link can set the pane its page opens on, and old links are forgotten', () => {
+  const P = page([session('a', 'biology', ['biology:4'])]);
+  P.open('a', 'biology:4', ['bio.pr', '{"topic":"t05","type":""}']);
+  assert.equal(P.store.get('bio.pr'), '{"topic":"t05","type":""}');
+  assert.ok(JSON.parse(P.store.get('fresh:planner-go')).trips['a|biology:4']);
+  // only answers on that topic, after the link was opened, count
+  const at = Date.now() + 1000;
+  P.put('bio.practice', Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`q-t06-${i}`, { score: 1, max: 1, at }])));
+  P.go.check(); assert.equal(P.go.state('a', 'biology:4').got, 0);
+  // the session leaves the plan: its link record goes too
+  P.put('fresh:revision', { plan: [] }); P.go.check();
+  assert.deepEqual(JSON.parse(P.store.get('fresh:planner-go')).trips, {});
+});

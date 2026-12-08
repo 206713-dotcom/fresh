@@ -171,7 +171,7 @@
   subjectLists();
   window.addEventListener('storage', (e) => { if (e.key === 'fresh:plan-start') subjectLists(); });
   // for planner-start.js and strength.js: switch tab, the to-do tasks, refresh the subject lists
-  window.FreshPlanner = { showTab, tasks, subjectLists };
+  window.FreshPlanner = { showTab, tasks, subjectLists, toast };
   $('#plLDate').value = today(); $('#plLDate').max = today();
   renderAll(); showTab(location.hash.slice(1));
   setInterval(() => { if (S.timer) tick(); if (today() !== renderAll.day) { renderAll.day = today(); renderExams(); renderTracker(); } }, 1000);

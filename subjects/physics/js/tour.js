@@ -137,7 +137,7 @@
     const A = WL.auth; if (A && A.onEnter) A.onEnter(() => settle()); else settle();
   }
   function maybe(name) {
-    if (seen()[name] || cur) return;
+    if (seen()[name] || cur || /[?&]from=planner(&|$)/.test(location.search)) return;   // a topic link from the Fresh Planner opens the topic itself; the tour waits for a normal visit
     const page = name === 'topic' ? 'topic' : 'home';
     ready(() => { if (!cur && !seen()[name] && document.body.dataset.page === page) start(name); });
   }

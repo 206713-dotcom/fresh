@@ -285,3 +285,23 @@ html.ps-open { overflow: hidden; }
   .ps-intro .ps-btn-big, .ps-build .ps-btn-big { width: 100%; }
   .ps-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ---------- topic links on a session (planner-go.js): its notes and questions on the subject site ---------- */
+.pg { display: grid; gap: .35rem; margin-top: .4rem; }
+.pg-t { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .4rem; margin: 0; font-size: .86rem; line-height: 1.3; }
+.pg-t > i { flex-basis: 100%; font-style: normal; font-weight: 700; color: var(--ink); }
+.pg-p { display: flex; flex: 1 0 100%; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.pg-p > i { font-style: normal; font-weight: 650; color: var(--muted); }
+.pg a { display: inline-flex; align-items: center; min-height: 30px; padding: .1rem .75rem; border: 1.5px solid var(--leaf); border-radius: 99px; background: var(--white); color: var(--deep); font-size: .86rem; font-weight: 700; text-decoration: none; }
+.pg a:hover { background: var(--lime); }
+.pg a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.pg .pg-n { margin-left: .15rem; font-style: normal; font-weight: 750; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pg .pg-n:empty { display: none; }
+.pg .pg-n.is-ok { color: var(--leaf); }
+.pg .pg-auto { color: var(--muted); font-size: .8rem; font-weight: 500; }
+.ps-list li:has(.pg) { align-items: start; }
+.ps-list li:has(.pg) > time { padding-top: .2rem; }
+.is-done > div > .pg a, .rv-s.is-done .pg a { border-color: var(--line); }
+@media (max-width: 640px) { .pg a { min-height: 36px; } .pg-p > i { flex-basis: 100%; } }
+
+body.rv-printing .pg { display: none !important; }

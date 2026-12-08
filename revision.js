@@ -189,12 +189,13 @@
   }
   function sessionHtml(x, opts = {}) {
     const s = BY[x.s], t = today(), late = !x.done && x.d < t, at = (opts.times || timesOf(x.d))[x.id];
+    const go = window.FreshGo ? window.FreshGo.html(x) : '';   // links to the topic's notes and questions (planner-go.js)
     return `<li class="rv-s${x.done ? ' is-done' : ''}${late ? ' is-late' : ''}" style="--hue:${s.hue}">
       <label class="rv-tick"><input type="checkbox" data-sdone="${x.id}"${x.done ? ' checked' : ''}><span class="visually-hidden">Done: ${esc(label(x))}</span></label>
       <div class="rv-s-main"><span class="rv-s-sub">${at != null ? `<time>${clock(at)}</time> · ` : ''}${esc(s.name)}${late ? ' · missed' : ''}${x.pin && x.k !== 'own' ? ' · moved' : ''}</span><b>${esc(label(x))}</b>
         ${opts.full && hint(x) ? `<small>${esc(hint(x))}</small>` : ''}
         ${x.done && (x.k === 'topic' || x.k === 'more') ? `<span class="rv-rate" role="group" aria-label="How did it go?">${[[3, 'Got it'], [2, 'Nearly'], [1, 'Still stuck']].map(([v, l]) => `<button type="button" class="rv-r${v}${x.r === v ? ' is-on' : ''}" data-rate="${x.id}|${v}" aria-pressed="${x.r === v}">${l}</button>`).join('')}</span>` : ''}
-        <span class="rv-links">${x.s !== 'other' ? `<a href="${esc(s.url)}">Revise on Fresh</a>` : ''}${pastPapers(s) && (x.k === 'paper' || opts.full) ? `<a href="${pastPapers(s)}" target="_blank" rel="noopener">Past papers</a>` : ''}</span>
+        ${go}<span class="rv-links">${!go && x.s !== 'other' ? `<a href="${esc(s.url)}">Revise on Fresh</a>` : ''}${pastPapers(s) && (x.k === 'paper' || opts.full) ? `<a href="${pastPapers(s)}" target="_blank" rel="noopener">Past papers</a>` : ''}</span>
       </div>
       <details class="rv-edit"><summary aria-label="Change this session">⋯</summary><div class="rv-edit-box">
         <label>Move to<input type="date" data-move="${x.id}" value="${x.d}" min="${t}"></label>
