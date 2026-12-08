@@ -401,7 +401,10 @@
     'al-current': 'circuit', 'al-resistivity': 'circuit', 'al-dc-circuits': 'circuit', 'al-potential-divider': 'circuit', 'al-particles': 'quarks', 'al-circular': 'circle',
     'al-gravfields': 'orbit', 'al-temperature': 'thermo', 'al-ideal-gas': 'gas', 'al-thermodynamics': 'gas', 'al-shm': 'shm', 'al-damping': 'shm', 'al-efields': 'efield',
     'al-capacitors': 'capacitor', 'al-bfields': 'magnet', 'al-induction': 'coil', 'al-ac': 'coil', 'al-photons': 'photon', 'al-photoelectric': 'photon', 'al-spectra': 'levels',
-    'al-nuclear': 'atom', 'al-decay': 'decay', 'al-medical': 'ultra', 'al-astro': 'star', 'al-cosmology': 'cosmos'
+    'al-nuclear': 'atom', 'al-decay': 'decay', 'al-medical': 'ultra', 'al-astro': 'star', 'al-cosmology': 'cosmos',
+    'oly-dimensions': 'measure', 'oly-frames': 'vectors', 'oly-collisions': 'forces', 'oly-rotation': 'circle', 'oly-oscillations': 'shm', 'oly-orbits': 'orbit',
+    'oly-fluids': 'pressure', 'oly-thermo': 'gas', 'oly-kinetic': 'heat', 'oly-electrostatics': 'efield', 'oly-circuits': 'circuit', 'oly-magnetism': 'magnet',
+    'oly-waves': 'wave', 'oly-optics': 'refract', 'oly-relativity': 'cosmos', 'oly-quantum': 'photon'
   };
   // a second diagram per topic, so long videos change picture
   const ALT = { motion: 'vectors', forces: 'vectors', spring: 'forces', energy: 'motion', gas: 'heat', heat: 'thermo', thermo: 'gas', wave: 'interf', refract: 'lens', lens: 'refract', doppler: 'wave',

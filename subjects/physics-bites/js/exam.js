@@ -206,16 +206,17 @@
   };
 
   /* ================= Level test =================
-     15 questions from four bands: basics, IGCSE, IGCSE Extended / early A Level, A Level. Each question is drawn at random
+     15 questions from five bands: basics, IGCSE, IGCSE Extended / early A Level, A Level, Olympiad. Each question is drawn at random
      (from every topic in its band and every kind of question), so no two tests are alike. Ability θ moves up after a
      right answer and down after a wrong one, by how surprising it was, and the next band is the one nearest θ. */
   const LEVELS = [
     { at: -Infinity, label: 'Getting started', course: 'igcse', say: 'Start at the beginning of IGCSE. The first topics build everything else.' },
     { at: 0.8, label: 'IGCSE', course: 'igcse', say: 'You know the basics. Work through IGCSE, starting with the topics you missed.' },
     { at: 1.7, label: 'Ready for A Level', course: 'alevel', say: 'Your IGCSE is solid. Start A Level, and fill the IGCSE gaps below.' },
-    { at: 2.4, label: 'A Level', course: 'alevel', say: 'Strong. Go straight to the A Level topics you missed.' }
+    { at: 2.4, label: 'A Level', course: 'alevel', say: 'Strong. Go straight to the A Level topics you missed.' },
+    { at: 3.15, label: 'Olympiad', course: 'olympiad', say: 'Excellent. Your A Level physics is secure: stretch yourself with the Olympiad course, and pick up any A Level topics you missed.' }
   ];
-  const BAND_B = [0.2, 1.1, 1.9, 2.7], N_Q = 15;
+  const BAND_B = [0.2, 1.1, 1.9, 2.7, 3.5], N_Q = 15;
   PB.level = function () {
     const A = X(), { esc, store, TOPIC, COURSES, IDX, app } = A;
     document.title = 'Level test · Physics Bites';
@@ -227,16 +228,17 @@
     let alive = true;
     document.getElementById('go').addEventListener('click', () => {
       app.innerHTML = A.loading();
-      Promise.all([loadFor(['gcse', 'alevel']), A.needKs3()]).then(([, k3]) => { if (alive) runL(k3); }).catch(() => { if (alive) app.innerHTML = A.loadErr('level'); });
+      Promise.all([loadFor(['gcse', 'alevel', 'olympiad']), A.needKs3()]).then(([, k3]) => { if (alive) runL(k3); }).catch(() => { if (alive) app.innerHTML = A.loadErr('level'); });
     });
     function draw(band, used, k3) {
-      const gc = IDX.gcse.map((t) => t.id), al = IDX.alevel.map((t) => t.id);
+      const gc = IDX.gcse.map((t) => t.id), al = IDX.alevel.map((t) => t.id), ol = (IDX.olympiad || []).map((t) => t.id);
       for (let i = 0; i < 20; i++) {
         let q = null;
         if (band === 0) { const x = Math.random() < 0.6 ? pick(k3) : null; q = x ? Object.assign(fromCq(x, ''), { topic: x.id, d: 1 }) : drawOne(pick(gc), { d: 1, kind: 'mc' }, used); }
         else if (band === 1) q = drawOne(pick(gc), { d: Math.random() < 0.5 ? 1 : 2 }, used);
         else if (band === 2) q = Math.random() < 0.5 ? drawOne(pick(gc), { d: 3 }, used) : drawOne(pick(al), { d: 1 }, used);
-        else q = drawOne(pick(al), { d: Math.random() < 0.5 ? 2 : 3 }, used);
+        else if (band === 3 || !ol.length) q = drawOne(pick(al), { d: Math.random() < 0.5 ? 2 : 3 }, used);
+        else q = drawOne(pick(ol), { d: Math.random() < 0.5 ? 1 : 2 }, used);
         if (!q || q.kind === 'sq' || used.has('L:' + q.key)) continue;
         used.add('L:' + q.key); q.band = band; return q;
       }
@@ -274,7 +276,7 @@
         missed.forEach((x) => add(x.q.topic));
         IDX[COURSES[L.course].stage].forEach((t) => { if (!d[t.id]) add(t.id); });
         store.set('pb-level', { theta, label: L.label, course: L.course, start, right, of: asked.length, at: Date.now() });
-        const bandName = ['Basics', 'IGCSE', 'IGCSE+', 'A Level'];
+        const bandName = ['Basics', 'IGCSE', 'IGCSE+', 'A Level', 'Olympiad'];
         app.innerHTML = `<div class="wrap">
           <div class="finish"><p class="kicker">Your level</p><h1>${L.label}</h1><p class="read">${right} of ${asked.length} right</p></div>
           <div class="scale" aria-hidden="true">${LEVELS.map((x, i) => `<div class="${i === li ? 'on' : ''}">${x.label}</div>`).join('')}</div>

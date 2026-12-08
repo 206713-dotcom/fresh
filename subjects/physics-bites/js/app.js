@@ -1,5 +1,5 @@
 /* Physics Bites: the pages, laid out like Quilio Chemistry. Hash routes:
-   #home · #igcse · #alevel · #t/<topic> · #v/<topic> (video lesson) · #videos · #level · #exam · #sims · #sim/<id>
+   #home · #igcse · #alevel · #olympiad · #t/<topic> · #v/<topic> (video lesson) · #videos · #level · #exam · #sims · #sim/<id>
    Saved in the browser only: pb-done (topics finished), pb-level (last level test), pb-last (last topic), pb-vid (videos),
    pb-exam (Exam prep choices). */
 (function () {
@@ -8,15 +8,17 @@
   const app = document.getElementById('app');
   const COURSES = {
     igcse: { stage: 'gcse', name: 'IGCSE', long: 'Cambridge IGCSE Physics (0625)', years: 'Years 10–11', hue: 'var(--igcse)' },
-    alevel: { stage: 'alevel', name: 'A Level', long: 'Cambridge AS & A Level Physics (9702)', years: 'Years 12–13', hue: 'var(--alevel)' }
+    alevel: { stage: 'alevel', name: 'A Level', long: 'Cambridge AS & A Level Physics (9702)', years: 'Years 12–13', hue: 'var(--alevel)' },
+    olympiad: { stage: 'olympiad', name: 'Olympiad', long: 'Physics Olympiad, in the style of BPhO, USAPhO and IPhO problems', years: 'Beyond A Level', hue: 'var(--olympiad)' }
   };
   const STRANDS = {
     gcse: { M: 'Motion, forces & energy', T: 'Thermal physics', W: 'Waves, light & sound', E: 'Electricity & magnetism', Q: 'Nuclear physics', S: 'Space physics' },
-    alevel: { M: 'Mechanics & materials', W: 'Waves', E: 'Electricity & fields', Q: 'Particles, quantum & nuclear', S: 'Circular motion, gravity & space', T: 'Thermal physics' }
+    alevel: { M: 'Mechanics & materials', W: 'Waves', E: 'Electricity & fields', Q: 'Particles, quantum & nuclear', S: 'Circular motion, gravity & space', T: 'Thermal physics' },
+    olympiad: { M: 'Mechanics', T: 'Thermal physics', E: 'Electricity & magnetism', W: 'Waves & optics', Q: 'Relativity & modern physics' }
   };
   const HUES = { M: '#1673dc', T: '#d4651c', W: '#0c9a8a', E: '#5b55df', Q: '#b0388c', S: '#3b6aa8' };
   const TOPIC = {};
-  for (const key in COURSES) IDX[COURSES[key].stage].forEach((t, i) => { TOPIC[t.id] = Object.assign({ course: key, stage: COURSES[key].stage, n: i + 1 }, t); });
+  for (const key in COURSES) (IDX[COURSES[key].stage] = IDX[COURSES[key].stage] || []).forEach((t, i) => { TOPIC[t.id] = Object.assign({ course: key, stage: COURSES[key].stage, n: i + 1 }, t); });
 
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const store = {
@@ -92,10 +94,10 @@
     app.innerHTML = `<div class="wrap">
       <section class="hero">
         <div>
-          <p class="kicker">Physics · Cambridge IGCSE to A Level</p>
+          <p class="kicker">Physics · IGCSE, A Level and Olympiad</p>
           <h1>Understand physics from the inside out.</h1>
           <p class="lead">Thirty-minute video lessons that stop and ask you questions. Type your answer, get it marked, keep going.</p>
-          <div class="levels">${lvl('igcse')}${lvl('alevel')}</div>
+          <div class="levels">${lvl('igcse')}${lvl('alevel')}${lvl('olympiad')}</div>
           <div class="row">
             <a class="btn primary big" href="${last ? '#t/' + last.id : '#igcse'}">${last ? 'Continue: ' + esc(last.t.length > 26 ? last.t.slice(0, 24) + '…' : last.t) : 'Start learning'} →</a>
             <a class="btn big" href="#level">${lv ? 'Your level: ' + esc(lv.label) : 'Find your level'}</a>

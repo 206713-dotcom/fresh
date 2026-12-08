@@ -8,7 +8,7 @@ const OUT = path.join(__dirname, 'cues.json');
 (async () => {
   global.window = global;
   require(path.join(ROOT, 'data/index.js'));
-  const all = [].concat(window.PB_INDEX.gcse, window.PB_INDEX.alevel).map((t) => t.id);
+  const all = [].concat(window.PB_INDEX.gcse, window.PB_INDEX.alevel, window.PB_INDEX.olympiad || []).map((t) => t.id);
   const want = process.argv.slice(2).length ? process.argv.slice(2) : all;
   const cues = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : {};
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1280, height: 800 } });
