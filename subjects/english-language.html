@@ -13,12 +13,13 @@
 <script src="english/studio-navigation.js?v=paper-mocks" defer></script>
 <link rel="stylesheet" href="../photo-ocr/photo-ocr.css?v=1">
 <script src="../photo-ocr/answer-import.js?v=1" defer></script>
-<script type="module" src="english/study.mjs?v=study-enhancements"></script>
+<script type="module" src="english/study.mjs?v=evidence-annotations"></script>
 <script type="module" src="english/room-hero.mjs?v=rotation-controls"></script>
 <link rel="stylesheet" href="../fresh-subject-header.css?v=text-return">
 <link rel="stylesheet" href="english/devices.css?v=devices1">
 <link rel="stylesheet" href="english/theme.css?v=en1">
 <link rel="stylesheet" href="english/workspace.css?v=study-enhancements">
+<link rel="stylesheet" href="../study-workspaces/bridge.css">
 </head>
 <body class="language-studio">
 <a class="skip" href="#main">Skip to content</a>
@@ -110,7 +111,8 @@
       <h2 id="work-title">Practice Desk</h2>
       <p>Read the source and draft your response. Your work is saved in this browser.</p>
     </div>
-    <div class="desk-task actions"><label for="task">Practice task</label><select id="task"></select><button id="desk-new-question" type="button">New question</button></div>
+    <a href="../study-workspaces/?subject=language#desk" class="button">Explore the writing workshop</a>
+<div class="desk-task actions"><label for="task">Practice task</label><select id="task"></select><button id="desk-new-question" type="button">New question</button></div>
     <div class="desk-bar"><div class="desk-time"><span>Time remaining</span><span id="timer" role="timer"></span></div><span id="words"></span></div>
     <p id="completion" role="status"></p>
     <details class="reading-settings" data-exam-help><summary>Reading and writing display</summary>
@@ -144,6 +146,10 @@
         <p id="mark-status" role="status"></p><div id="feedback" aria-live="polite"></div>
       </article>
     </div>
+    <details id="practice-evidence" data-exam-help>
+      <summary>Annotate this source and cite it in your draft</summary>
+      <div id="practice-evidence-host" class="fresh-source-tools"></div>
+    </details>
     <details id="analysis" data-exam-help><summary>Draft analysis</summary><p>Average sentence length and distinct words describe your draft. Use them to guide revision alongside the rubric.</p><div id="metrics"></div></details>
     <details id="model-answer" data-exam-help>
       <summary>Model answer</summary>
@@ -268,7 +274,8 @@
       <h2 id="notebook-title">Mistake Notebook</h2>
       <p>Save an excerpt and the change you want to make. Mark a note resolved after practising the revision.</p>
     </div>
-    <details id="notebook-exercises" hidden>
+    <a href="../study-workspaces/?subject=language#rewrite">Practise a related rewrite</a>
+<details id="notebook-exercises" hidden>
       <summary>Practice questions</summary>
       <p>Choose an excerpt to revise, then compare your response with an example.</p>
       <label for="notebook-question">Question</label><select id="notebook-question"></select> <button id="notebook-new-question" type="button">New question</button>

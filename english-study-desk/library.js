@@ -54,6 +54,7 @@ function textsView(id) {
     const topic = timedTopics[id];
     return examYearPicker()+`<p class="set-text-byline">${book.author} · ${book.type} · ${textEligibility(book)}</p>`+
       setTextCoverageView(id)+setTextGuideView(id)+
+      '<p><a href="../study-workspaces/?subject=literature#evidence">Collect evidence for an essay</a> · <a href="../study-workspaces/?subject=literature#relationships">Follow a theme or relationship</a></p>'+
       panel("Key moments",book.moments.map(([title,analysis])=>"<h3>"+title+"</h3><p>"+analysis+"</p>").join(""))+
       panel("Practice questions",list(topic.questions.slice(0,topic.taskCount).map((q,index)=>link("#timed/"+id+"/"+index,q.prompt))));
   }
@@ -120,17 +121,32 @@ function wireSetTextCoverage(id) {
         <label>Write a short analysis<textarea rows="3" maxlength="4000" data-coverage-draft="extract"></textarea></label></details>
       <details><summary>Plan an essay on this part of the text</summary><p>${essay}</p>
         <p>Choose two details from this part and one connection to elsewhere in the text.</p>
-        <label>Plan your response<textarea rows="4" maxlength="4000" data-coverage-draft="essay"></textarea></label></details>`;
+        <label>Plan your response<textarea rows="4" maxlength="4000" data-coverage-draft="essay"></textarea></label>
+        <details class="fresh-source-tools"><summary>Collect evidence for this essay</summary><div data-coverage-evidence></div></details></details>`;
     for (const field of host.querySelectorAll("[data-coverage-draft]")) {
       const draftKey = key + "/" + field.dataset.coverageDraft;
       field.value = saved.coverageDrafts?.[draftKey] || "";
-      field.onchange = () => {
+      field.oninput = () => {
         saved.coverageDrafts ??= {};
         if (field.value.trim()) saved.coverageDrafts[draftKey] = field.value;
         else delete saved.coverageDrafts[draftKey];
         persist();
       };
     }
+    const holder = host.querySelector('[data-coverage-evidence]');
+    if (!holder) return;
+    holder.parentElement.addEventListener('toggle', async () => {
+      if (!holder.parentElement.open || holder.childElementCount) return;
+      try {
+        const { evidenceDesk } = await import('../study-workspaces/evidence.mjs');
+        if (!holder.isConnected || holder.childElementCount) return;
+        evidenceDesk({
+          subject:'literature', id:'text-'+id+'-'+unit,
+          sources:[{id:'A',title:title+' · original study notes',text:summary+'\n\n'+analysis}],
+          mount:holder, existingDraft:host.querySelector('[data-coverage-draft="essay"]')
+        });
+      } catch { holder.textContent = 'Evidence tools could not load. Your essay plan remains available.'; }
+    });
   }
   select.onchange = show;
   show();
