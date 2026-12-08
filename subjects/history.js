@@ -1,4 +1,4 @@
-import { mountHistoryLanding } from './history-landing.js?v=2027';
+import { mountHistoryLanding } from './history-landing.js?v=gallery-unified';
 import { gallerySources, glossary, interpretations, misconceptionQuestions, turningPoints } from './history-gallery-content.js';
 import { documentSets } from './history-mock-sources.js?v=2027';
 import { expandHistoryRecall } from './history-recall-expansion.js?v=section-filters';
@@ -1567,7 +1567,7 @@ function showView(id) {
   for (const view of views) view.hidden = view.id !== id;
   const tabId = id === 'history-notes' ? 'history-topics' : id;
   byId('history-menu').open = false;
-  for (const tab of tabs) {
+  for (const tab of document.querySelectorAll('.history-nav a, #history-menu nav a')) {
     if (tab.hash === '#' + tabId) tab.setAttribute('aria-current', 'page');
     else tab.removeAttribute('aria-current');
   }
@@ -1631,7 +1631,6 @@ function navigate() {
     settings.querySelector('summary').focus({ preventScroll: true });
   }
   if (leavingNotes && target?.id === 'history-topics') byId('history-topics-title').focus({ preventScroll: true });
-  if (view?.id === 'history-home' && target === view) view.scrollTop = 0;
   if (target === view && view) window.scrollTo(0, 0);
   else if (view) target.scrollIntoView();
   const heading = target?.matches('h4') ? target : target?.querySelector('h1, h2, h3');
@@ -1688,6 +1687,10 @@ document.addEventListener('click', (event) => {
     navigate();
   }
 });
+
+window.addEventListener('hashchange', navigate);
+navigate();
+
 mountHistoryLanding({
   recallQuestions,
   recallCount: () => misconceptionQuestions.length + recallQuestions.length + questions.length + recallBank().quizzes.length,
@@ -1695,5 +1698,3 @@ mountHistoryLanding({
   topicTitles,
   prescribed: prescribed[2027]
 });
-window.addEventListener('hashchange', navigate);
-navigate();
