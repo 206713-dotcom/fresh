@@ -269,7 +269,7 @@ module.exports = {
           'C to D and D to A both have falling temperature, so heat leaves. Q_in = 15 500 J.',
           'η = 2000 ÷ 15 500 = 12.9%.',
           '(d) Carnot between 1444 K and 241 K: 1 − 241/1444 = 83.3%.',
-          'The cycle takes in most of its heat while the gas is far below its highest temperature, and rejects much of it far above its lowest. Heat flowing across these large temperature differences is irreversible, creates entropy, and wastes the chance to do work.'
+          'The cycle takes in much of its heat while the gas is well below its highest temperature, and rejects much of it well above its lowest. Heat flowing across these large temperature differences is irreversible, creates entropy, and wastes the chance to do work.'
         ]
       },
       {
