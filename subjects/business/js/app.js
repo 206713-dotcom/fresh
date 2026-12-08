@@ -20,7 +20,7 @@
     progress: './js/views/progress.js?v=auditfix1',
     compare: './js/views/compare.js',
     'boss-battle': './js/views/boss-redirect.js?v=1', boss: './js/views/boss-redirect.js?v=1',
-    mocks: './js/views/mocks.js?v=resume1', 'ai-marker': './js/views/ai-marker.js?v=fresh-9',
+    mocks: './js/views/mocks.js?v=resume1', 'ai-marker': './js/views/ai-marker.js?v=fresh-10',
     videos: './js/views/videos.js?v=49',
     misc: './js/views/misc.js?v=auditfix3', review: './js/views/misc.js?v=auditfix3',
     sections: './js/views/misc.js?v=auditfix3', 'chapter-sheets': './js/views/misc.js?v=auditfix3',

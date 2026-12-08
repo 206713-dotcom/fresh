@@ -239,7 +239,7 @@
     let reasons = '';
     OVERRIDE_REASONS.forEach(r => { reasons += `<button type="button" class="chip ov-reason" data-bh-reason="${esc(r)}" aria-pressed="false">${esc(r)}</button>`; });
     return `<section class="hist-ov panel" data-bh-ov data-bh-key="${esc(key)}"><p class="kicker">Self-assessment</p><h3>Adjust your mark</h3><p>The examiner marked this <b>${ai}/${max}</b>. If it missed valid work, choose the mark you believe it deserves and pick a preset reason. Your choice is recorded separately — the AI mark is kept.</p>
-      <p class="ov-pick">Choose your mark: <b data-bh-sel>${ai}/${max}</b></p><div class="ov-marks" role="group" aria-label="Choose your mark">${marks}</div>
+      <p class="ov-pick">Examiner mark: <b>${ai}/${max}</b> · Your mark (self-assessed): <b data-bh-sel>${ai}/${max}</b></p><div class="ov-marks" role="group" aria-label="Your mark (self-assessed)">${marks}</div>
       <p class="ov-pick">Reason for self-assessment (required):</p><div class="ov-reasons" role="group" aria-label="Reason for self-assessment">${reasons}</div>
       <p class="ov-pick">Optional note:<input type="text" data-bh-note placeholder="e.g. AI missed my application to the case figures" aria-label="Optional self-assessment note"></p>
       <p class="ov-hint" data-bh-hint hidden>Pick a preset reason before saving.</p>

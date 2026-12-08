@@ -9,7 +9,7 @@
   'use strict';
   window.LearnTools = window.LearnTools || {};
 
-  var MARKER_SRC = '../js/views/ai-marker.js?v=fresh-9';
+  var MARKER_SRC = '../js/views/ai-marker.js?v=fresh-10';
   var STYLE_ID = 'learn-ai-marker-style';
 
   /* ---------- tiny helpers (the engine expects a small EC shim) ---------- */
