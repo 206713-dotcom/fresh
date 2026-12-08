@@ -176,8 +176,9 @@
   .fresh-home .roll-fallback { display: block; width: 100%; height: 100%; }
 }
 
-/* The wordmark sits on the viewport center; the current link groups stay in their existing order. */
-@media (min-width: 1100px) {
+/* The wordmark sits on the viewport center; the current link groups stay in their existing order.
+   From 1160px: below that the links on either side would reach it. */
+@media (min-width: 1160px) {
   .fresh-home .site-header .topbar { position: relative; }
   .fresh-home .site-header .topbar .brand {
     position: absolute;
@@ -219,18 +220,18 @@
    Only transforms and opacity move; home.css stops it all while the opening is off screen. */
 .fresh-home .festive-snow, .fresh-home .festive-lights { position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; }
 .fresh-home .festive-snow { top: 0; bottom: 0; overflow: hidden; }
-/* Each sheet is one repeating picture of flakes, a tile taller than the opening; it slides down by exactly one tile
-   and starts again, so the loop cannot be seen. The near sheet has bigger flakes and falls faster. */
+/* Each sheet is one repeating picture of snowflakes, a tile taller than the opening; it slides down by exactly one
+   tile and starts again, so the loop cannot be seen. The near sheet has bigger flakes and falls faster. */
 .fresh-home .festive-snow i {
   position: absolute;
   --tile: 520px;
   inset: calc(-1 * var(--tile)) 0 0;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 420' fill='%23f6efd8'%3E%3Ccircle cx='38' cy='44' r='1.8' opacity='.6'/%3E%3Ccircle cx='171' cy='18' r='1.3' opacity='.45'/%3E%3Ccircle cx='302' cy='77' r='2' opacity='.55'/%3E%3Ccircle cx='96' cy='168' r='1.4' opacity='.5'/%3E%3Ccircle cx='232' cy='139' r='1.7' opacity='.6'/%3E%3Ccircle cx='377' cy='203' r='1.3' opacity='.4'/%3E%3Ccircle cx='24' cy='287' r='1.6' opacity='.5'/%3E%3Ccircle cx='158' cy='262' r='2' opacity='.6'/%3E%3Ccircle cx='289' cy='318' r='1.4' opacity='.45'/%3E%3Ccircle cx='401' cy='371' r='1.8' opacity='.55'/%3E%3Ccircle cx='76' cy='392' r='1.3' opacity='.45'/%3E%3Ccircle cx='214' cy='366' r='1.6' opacity='.5'/%3E%3C/svg%3E") 0 0 / var(--tile) var(--tile);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 420' fill='none' stroke='%23f6efd8' stroke-width='2.5' stroke-linecap='round'%3E%3Cdefs%3E%3Cpath id='a' d='M0 0V-10M0-5.6l-2.9-2.9M0-5.6l2.9-2.9'/%3E%3Cg id='f'%3E%3Cuse href='%23a'/%3E%3Cuse href='%23a' transform='rotate(60)'/%3E%3Cuse href='%23a' transform='rotate(120)'/%3E%3Cuse href='%23a' transform='rotate(180)'/%3E%3Cuse href='%23a' transform='rotate(240)'/%3E%3Cuse href='%23a' transform='rotate(300)'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23f' transform='translate(38 44) rotate(10) scale(0.5)' opacity='0.6'/%3E%3Cuse href='%23f' transform='translate(302 77) rotate(25) scale(0.56)' opacity='0.55'/%3E%3Cuse href='%23f' transform='translate(232 139) rotate(0) scale(0.46)' opacity='0.6'/%3E%3Cuse href='%23f' transform='translate(24 287) rotate(18) scale(0.5)' opacity='0.5'/%3E%3Cuse href='%23f' transform='translate(158 262) rotate(8) scale(0.58)' opacity='0.6'/%3E%3Cuse href='%23f' transform='translate(401 371) rotate(30) scale(0.5)' opacity='0.55'/%3E%3Cuse href='%23f' transform='translate(96 168) rotate(22) scale(0.42)' opacity='0.5'/%3E%3Ccircle cx='171' cy='18' r='1.3' fill='%23f6efd8' stroke='none' opacity='0.45'/%3E%3Ccircle cx='377' cy='203' r='1.3' fill='%23f6efd8' stroke='none' opacity='0.4'/%3E%3Ccircle cx='289' cy='318' r='1.4' fill='%23f6efd8' stroke='none' opacity='0.45'/%3E%3Ccircle cx='76' cy='392' r='1.3' fill='%23f6efd8' stroke='none' opacity='0.45'/%3E%3Ccircle cx='214' cy='366' r='1.5' fill='%23f6efd8' stroke='none' opacity='0.5'/%3E%3C/svg%3E") 0 0 / var(--tile) var(--tile);
   animation: festive-fall 26s linear infinite;
   will-change: transform;
 }
 .fresh-home .festive-snow i:last-child {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 420' fill='%23f6efd8'%3E%3Ccircle cx='112' cy='61' r='3' opacity='.75'/%3E%3Ccircle cx='331' cy='128' r='2.6' opacity='.7'/%3E%3Ccircle cx='57' cy='224' r='3.2' opacity='.8'/%3E%3Ccircle cx='251' cy='247' r='2.7' opacity='.65'/%3E%3Ccircle cx='389' cy='322' r='3' opacity='.75'/%3E%3Ccircle cx='168' cy='381' r='2.6' opacity='.7'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 420' fill='none' stroke='%23f6efd8' stroke-width='1.7' stroke-linecap='round'%3E%3Cdefs%3E%3Cpath id='a' d='M0 0V-10M0-5.6l-2.9-2.9M0-5.6l2.9-2.9'/%3E%3Cg id='f'%3E%3Cuse href='%23a'/%3E%3Cuse href='%23a' transform='rotate(60)'/%3E%3Cuse href='%23a' transform='rotate(120)'/%3E%3Cuse href='%23a' transform='rotate(180)'/%3E%3Cuse href='%23a' transform='rotate(240)'/%3E%3Cuse href='%23a' transform='rotate(300)'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23f' transform='translate(112 61) rotate(12) scale(0.95)' opacity='0.8'/%3E%3Cuse href='%23f' transform='translate(331 128) rotate(28) scale(0.8)' opacity='0.7'/%3E%3Cuse href='%23f' transform='translate(57 224) rotate(5) scale(1.05)' opacity='0.8'/%3E%3Cuse href='%23f' transform='translate(251 247) rotate(20) scale(0.82)' opacity='0.7'/%3E%3Cuse href='%23f' transform='translate(389 322) rotate(0) scale(0.92)' opacity='0.75'/%3E%3Cuse href='%23f' transform='translate(168 381) rotate(15) scale(0.78)' opacity='0.7'/%3E%3C/svg%3E");
   --tile: 370px;
   background-position: 90px 0;
   animation-duration: 15s;
@@ -250,8 +251,9 @@
   animation-delay: -1.9s;
 }
 @keyframes festive-twinkle { from { opacity: 1; } to { opacity: .4; } }
-/* room for the lights above the headline */
-.is-festive .fresh-home .opening-inner { padding-top: 38px; }
+/* room for the lights, and air between them and the headline (less on a short screen, so the first screen still fits) */
+.is-festive .fresh-home .opening-inner { padding-top: clamp(48px, 8vh, 74px); }
+@media (max-width: 760px) { .is-festive .fresh-home .opening-inner { padding-top: 52px; } }
 @media (prefers-reduced-motion: reduce) {
   .fresh-home .festive-snow { display: none; }
   .fresh-home .festive-lights i { animation: none; }

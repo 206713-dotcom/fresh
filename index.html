@@ -20,12 +20,14 @@
 }
 </script>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="home.css?v=19">
-<link rel="stylesheet" href="home-opening.css?v=13">
+<link rel="stylesheet" href="home.css?v=21">
+<link rel="stylesheet" href="home-opening.css?v=14">
 <link rel="stylesheet" href="home-mascot.css?v=9">
 <link rel="preload" href="assets/home/fonts/bodoni-moda-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/home/fonts/bodoni-moda-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fresh-avatar.css?v=5" data-fresh-avatar-css>
+<!-- low graphics mode: after the stylesheets, before the page's scripts -->
+<script src="fresh-lite.js?v=1"></script>
 <link rel="icon" href="fresh.svg" type="image/svg+xml">
 <script defer src="search.js?v=3"></script>
 <script defer src="home.js?v=16"></script>
@@ -81,6 +83,7 @@
         <span class="home-shop-label"><span>Shop</span><small>Avatar, pets &amp; themes</small></span>
       </a>
       <a class="home-points-guide" href="points.html">How to earn points</a>
+      <button class="home-lite" type="button" data-fresh-lite aria-pressed="false" hidden>Low graphics mode <b>Off</b></button>
     </div>
   </div>
   </div>
