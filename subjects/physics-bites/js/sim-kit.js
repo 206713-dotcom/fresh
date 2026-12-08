@@ -7,10 +7,11 @@
   const defs = (PB.sims = PB.sims || {});
   PB.sim = (id, def) => { defs[id] = def; };
 
-  /* Colours, one meaning each across every simulation */
+  /* Colours, one meaning each across every simulation: Twistor's night (the deep indigo of its pages, light for meaning).
+     paper: graph boxes and panels drawn on the picture; onFill: text written on a coloured shape. */
   const C = PB.C = {
-    bg: '#f6f7f9', ink: '#1d1d1f', soft: '#6b7280', line: '#d4d7dd', grid: '#e8eaee',
-    blue: '#2f5bea', orange: '#f08a24', green: '#1a9d55', red: '#e0464b', purple: '#7c4dff', yellow: '#e8b400', teal: '#0d9488'
+    bg: '#10132f', paper: '#171b47', ink: '#eef0ff', soft: '#a3a8d2', line: 'rgba(164, 172, 255, 0.32)', grid: 'rgba(164, 172, 255, 0.11)',
+    blue: '#7fb4ff', orange: '#ffb86b', green: '#86e3b6', red: '#ff8f8a', purple: '#c49bff', yellow: '#ffd36b', teal: '#5fd6c8', onFill: '#0c0e26'
   };
 
   function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
@@ -95,7 +96,7 @@
       },
       /* A small graph box. pts = [[x, y], ...] in data units; opts = { x0, x1, y0, y1, color, xl, yl } */
       graph(x, y, w, h, pts, o) {
-        kit.rect(x, y, w, h, '#fff', C.line, 1);
+        kit.rect(x, y, w, h, C.paper, C.line, 1);
         const X = (v) => x + (v - o.x0) / (o.x1 - o.x0) * w, Y = (v) => y + h - (v - o.y0) / (o.y1 - o.y0) * h;
         if (o.y0 < 0 && o.y1 > 0) kit.line(x, Y(0), x + w, Y(0), C.line, 1);
         ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
