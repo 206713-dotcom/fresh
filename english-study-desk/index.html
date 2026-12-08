@@ -35,13 +35,23 @@
 <link rel="stylesheet" href="set-text-guides.css?v=clear-frame-1">
 <script>/* Page-view counts (GoatCounter: no cookies, no personal data), live site only */(function(){if(!/^(www\.)?gisfresh\.me$/.test(location.hostname)||document.querySelector('script[data-goatcounter]'))return;var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://gisfresh.goatcounter.com/count');document.head.appendChild(s);})();</script>
 <link rel="stylesheet" href="../study-workspaces/bridge.css">
+<link rel="stylesheet" href="../subjects/course-editions/edition.css?v=1">
+<script src="../subjects/course-editions/opening.js?v=1" defer></script>
+<link rel="stylesheet" href="../subjects/course-editions/film.css?v=1">
 </head>
-<body>
+<body data-edition="literature" data-edition-entrance>
 <a class="skip" href="#main">Skip to content</a>
 
 <nav class="fresh-subject-bar" aria-label="Fresh navigation">
   <a class="fresh-subject-return" href="../">Return to Fresh</a>
   <a class="fresh-subject-title" href="#home">English Study Desk</a>
+  <details class="edition-settings">
+    <summary>Settings</summary>
+    <div class="edition-settings-panel">
+      <label><input type="checkbox" data-edition-opening checked> Play opening animation</label>
+      <p>Plays when you open or refresh the course.</p>
+    </div>
+  </details>
 </nav>
 <header class="bar"><div class="shell nav">
 <a class="brand" href="#home"><span class="logo" data-icon="book"></span>English Study Desk</a>
@@ -51,7 +61,7 @@
 <main id="main" class="shell" tabindex="-1">
 <div id="home">
 <section class="hero literature-hero" aria-labelledby="literature-title">
-<div class="hero-copy"><span class="eyebrow">CAMBRIDGE IGCSE · 0475</span><h1 id="literature-title">Study Literature<br>in English.</h1><p>Explore how writers shape meaning in poems, novels and plays. Then try a question and review your response.</p><div class="actions"><a class="primary" href="#practice">Start practising</a><a class="secondary" href="#texts">Browse set texts</a></div></div>
+<div class="hero-copy"><span class="eyebrow">Cambridge IGCSE · 0475</span><h1 id="literature-title">Literature<br><em>in English.</em></h1><p>Explore how writers shape meaning in poems, novels and plays. Then try a question and review your response.</p><div class="actions"><a class="primary" href="#practice">Start practising</a><a class="secondary" href="#texts">Browse set texts</a></div></div>
 <div class="room-photos" aria-hidden="true">
   <img class="room-photo is-current" src="../subjects/english/literature-bookshop.webp" width="1600" height="900" alt="">
   <img class="room-photo" data-src="../subjects/english/literature-archive.webp" width="1600" height="900" alt="">
@@ -60,9 +70,9 @@
 </div>
 <button class="room-rotation" type="button" data-slide-duration="5000" aria-label="Pause images" hidden></button>
 </section>
-<a href="../study-workspaces/?subject=literature#coverage" class="primary">Explore reading rooms and essay tools</a>
+<a href="../study-workspaces/?subject=literature#coverage" class="secondary edition-workspace">Reading rooms and essay tools <span aria-hidden="true">↗</span></a>
 <section class="home-progress"><div><h2>Continue studying</h2><p id="home-progress"></p></div><div class="actions"><a id="resume-study" class="primary" href="#timed/poetry">Try a poetry question</a><span id="home-exam-year"></span></div></section>
-<section class="quick" aria-label="Quick links">
+<section class="quick" aria-label="Study resources">
 <a href="#syllabus"><span class="tile blue" data-icon="map"></span><span><strong>Exam guide</strong><small>Find your papers and exam route</small></span></a>
 <a href="#writing"><span class="tile purple" data-icon="edit"></span><span><strong>Writing help</strong><small>Models, techniques and templates</small></span></a>
 <a href="#quotes"><span class="tile amber" data-icon="edit"></span><span><strong>Quote and line practice</strong><small>Analyse one detail and self-mark</small></span></a>

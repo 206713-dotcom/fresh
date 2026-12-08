@@ -14,14 +14,26 @@
   <script type="module" src="physical-education/overview.mjs"></script>
   <link rel="stylesheet" href="physical-education/studio.css">
   <script type="module" src="physical-education/studio-nav.mjs"></script>
+<link rel="stylesheet" href="course-editions/edition.css?v=1">
+<script src="course-editions/opening.js?v=1" defer></script>
+<link rel="stylesheet" href="course-editions/film.css?v=1">
 </head>
-<body class="pe">
+<body data-edition="pe" data-edition-entrance class="pe">
   <a class="skip" href="#main">Skip to content</a>
   <nav class="fresh-subject-bar" aria-label="Fresh navigation">
     <a class="fresh-subject-logo" href="../" aria-label="Fresh homepage"><img src="../fresh-bright.svg" width="36" height="36" alt=""></a>
     <a class="fresh-subject-title" href="physical-education.html">Fresh PE</a>
+    <div class="edition-bar-actions">
     <a class="fresh-subject-action" href="../#subjects">All subjects</a>
-  </nav>
+    <details class="edition-settings">
+      <summary>Settings</summary>
+      <div class="edition-settings-panel">
+        <label><input type="checkbox" data-edition-opening checked> Play opening animation</label>
+        <p>Plays when you open or refresh the course.</p>
+      </div>
+    </details>
+  </div>
+</nav>
   <nav class="pe-nav" aria-label="Physical Education sections">
     <div class="wrap">
       <a href="physical-education.html" aria-current="page">Overview</a>
@@ -39,7 +51,7 @@
       <div class="pe-hero-copy">
         <p class="pe-kicker">Cambridge IGCSE · 0413</p>
         <h1>Physical<br><em>Education.</em></h1>
-        <p>Understand what drives performance. Apply the theory to real sporting decisions and prepare for both assessments.</p>
+        <p>Study what drives performance, apply it to sport and prepare for theory and practical assessment.</p>
         <div class="pe-actions">
           <a class="pe-button" href="physical-education/learn.html#lesson-1">Explore the course <span aria-hidden="true">→</span></a>
           <a class="pe-cover-link" href="physical-education/studio.html">Open performance lab <span aria-hidden="true">→</span></a>

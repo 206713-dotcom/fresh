@@ -1,0 +1,45 @@
+html:has(.edition-film[open]) { overflow: hidden; }
+
+dialog.edition-film {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: #fff9ed;
+  touch-action: manipulation;
+}
+
+.edition-film::backdrop { background: transparent; }
+
+.edition-film canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.edition-film .edition-film-skip {
+  position: absolute;
+  inset: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) auto auto;
+  min-height: 44px;
+  padding: .55rem 1rem;
+  border: 1px solid #fffa;
+  border-radius: 99px;
+  background: #142120eb;
+  color: #fff9ed;
+  font: 700 .9rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.edition-film .edition-film-skip:is(:focus-visible, :hover) {
+  outline: 2px solid #fff9ed;
+  outline-offset: 3px;
+}

@@ -14,14 +14,25 @@
   <script defer type="module" src="study.js?v=studio"></script>
   <link rel="stylesheet" href="studio.css">
   <script type="module" src="studio-nav.mjs"></script>
+<link rel="stylesheet" href="../course-editions/edition.css?v=1">
+<script src="../course-editions/opening.js?v=1" defer></script>
 </head>
-<body class="pe">
+<body data-edition="pe" class="pe">
   <a class="skip" href="#main">Skip to content</a>
   <nav class="fresh-subject-bar" aria-label="Fresh navigation">
     <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
     <a class="fresh-subject-title" href="../physical-education.html">Fresh PE</a>
+    <div class="edition-bar-actions">
     <a class="fresh-subject-action" href="../../#subjects">All subjects</a>
-  </nav>
+    <details class="edition-settings">
+      <summary>Settings</summary>
+      <div class="edition-settings-panel">
+        <label><input type="checkbox" data-edition-opening checked> Play opening animation</label>
+        <p>Plays when you open or refresh the course.</p>
+      </div>
+    </details>
+  </div>
+</nav>
   <nav class="pe-nav" aria-label="Physical Education sections">
     <div class="wrap">
       <a href="../physical-education.html">Overview</a>

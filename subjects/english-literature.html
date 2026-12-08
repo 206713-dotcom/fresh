@@ -15,19 +15,31 @@
 <link rel="stylesheet" href="../fresh-subject-header.css?v=2">
 <link rel="stylesheet" href="humanities-devices.css?v=devices1">
 <link rel="stylesheet" href="english/theme.css?v=en1">
+<link rel="stylesheet" href="course-editions/edition.css?v=1">
+<script src="course-editions/opening.js?v=1" defer></script>
+<link rel="stylesheet" href="course-editions/film.css?v=1">
 </head>
-<body>
+<body data-edition="literature" data-edition-entrance>
 <a class="skip" href="#main">Skip to content</a>
 <nav class="fresh-subject-bar" aria-label="Fresh navigation">
   <a class="fresh-subject-logo" href="../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../fresh-bright.svg" width="36" height="36" alt=""></a>
   <span class="fresh-subject-title">Literature in English</span>
-  <a class="fresh-subject-action" href="../#subjects">All subjects</a>
+  <div class="edition-bar-actions">
+    <a class="fresh-subject-action" href="../#subjects">All subjects</a>
+    <details class="edition-settings">
+      <summary>Settings</summary>
+      <div class="edition-settings-panel">
+        <label><input type="checkbox" data-edition-opening checked> Play opening animation</label>
+        <p>Plays when you open or refresh the course.</p>
+      </div>
+    </details>
+  </div>
 </nav>
 <main id="main" class="wrap">
 <section class="subject-hero humanities">
-  <div><p class="eyebrow">English &amp; humanities · CAMBRIDGE 0475</p>
-  <h1>Literature in English</h1><p>Explore how writers shape meaning in poetry, prose and drama.</p></div>
-  <span class="symbol" aria-hidden="true">¶</span>
+  <div><p class="eyebrow">Cambridge IGCSE · 0475</p>
+  <h1>Literature in English</h1><p>Explore how writers shape meaning in poetry, prose and drama.</p><a class="button" href="../english-study-desk/#texts">Browse set texts <span aria-hidden="true">→</span></a></div>
+
 </section>
 <div class="study-layout">
   <nav class="contents" aria-label="On this page">
