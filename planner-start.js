@@ -294,14 +294,20 @@
         <div class="ps-tiers" id="psTiers"></div><p class="ps-count" id="psCount" aria-live="polite"></p>${nav(W.plan.size > 0)}</div>`;
       paintTiers();
     } else if (step === 4) {
-      const subs = SUBJ.filter((x) => W.plan.has(x.id)).sort((x, y) => tierOf(y.id) - tierOf(x.id)), mocks = W.mode === 'mocks';   // the least confident subject first
+      // one subject on each page, the least confident first; the row of subjects jumps to any of them
+      const subs = subs4(), mocks = W.mode === 'mocks';
       initMocks(); W.seen4 = true;
-      body.innerHTML = `<div class="ps-q4"><h2 id="psTitle" tabindex="-1">${mocks ? 'What is in your mocks?' : 'What do you want to revise?'}</h2>
-        <p class="ps-hint">Open each subject. Tick the topics ${mocks ? 'in your mocks' : 'you want to revise'}, then rate every one: <b>Weak</b> topics come first and get a second session.${subs.some((x) => W.preset[x.id]) ? ` Some subjects are filled in from the ${esc(SYL.list)}: check them against what your teachers said.` : ''}</p>
-        <div class="ps-topics" id="psMk">${subs.map((x) => `<details class="ps-tsub ps-msub" style="--hue:${x.hue}" data-msub="${x.id}"><summary><b>${esc(x.name)}</b><i class="ps-mbar" aria-hidden="true"><i data-mbar="${x.id}"></i></i><span data-mstat="${x.id}"></span></summary><div class="ps-mbody" data-mbody="${x.id}"></div></details>`).join('')}</div>
-        <p class="ps-count" id="psCount" aria-live="polite"></p>${nav(false)}</div>`;
-      subs.forEach((x) => syncSub(x.id));
-      const first = subs.find((x) => !subState(x).ok); if (first) openSub(first.id, false);
+      if (!subs.some((x) => x.id === W.sub)) W.sub = (subs.find((x) => !subState(x).ok) || subs[0]).id;
+      const s = BY[W.sub];
+      body.innerHTML = `<div class="ps-q4" style="--hue:${s.hue}" data-msub="${s.id}"><h2 id="psTitle" tabindex="-1">${mocks ? `What is in your ${esc(s.name)} mock?` : `What do you want to revise in ${esc(s.name)}?`}</h2>
+        <p class="ps-hint">Tick the topics ${mocks ? 'in your mock' : 'you want to revise'}, then rate each one. <b>Weak</b> topics come first and get a second session.</p>
+        ${subs.length > 1 ? `<ol class="ps-mrail" aria-label="Your subjects">${subs.map((x) => `<li><button type="button" style="--hue:${x.hue}" data-msubj="${x.id}"${x.id === s.id ? ' aria-current="step"' : ''}${subState(x).ok ? ' class="is-ok"' : ''}><i aria-hidden="true"></i>${esc(x.name)}<span class="visually-hidden">${subState(x).ok ? ', done' : ''}</span></button></li>`).join('')}</ol>` : ''}
+        <div class="ps-mbody" data-mbody="${s.id}"></div>
+        <div class="ps-nav"><button type="button" class="ps-btn ps-btn-2" data-ps="back">Back</button>
+          <div class="ps-mprog"><i class="ps-mbar" aria-hidden="true"><i data-mbar></i></i><p class="ps-count" id="psCount" aria-live="polite"></p></div>
+          <button type="button" class="ps-btn" data-ps="next" disabled>Continue</button></div></div>`;
+      fillBody(s.id);
+      const rail = $('.ps-mrail', body), cur = rail && $('[aria-current]', rail); if (cur) rail.scrollLeft = cur.offsetLeft - rail.offsetLeft - 16;
     } else if (step === 5) {
       const cells = freeCells(t, endOf()), days = cells.filter(Boolean), end = W.mode === 'mocks' ? 'your mocks' : 'the end';
       W.days = new Set(days); W.off = new Set([...W.off].filter((d) => W.days.has(d)));
@@ -381,7 +387,9 @@
     const ids = tids(s).filter(isIn), un = ids.filter((id) => !W.conf[id]).length, pap = W.pap[s.id] ? W.pap[s.id].size : 0;
     return { n: ids.length, un, pap, ok: ids.length > 0 && !un && pap > 0 };
   }
-  const todoSubs = () => SUBJ.filter((s) => W.plan.has(s.id) && !subState(s).ok);
+  // the subjects of question 4 in page order (the least confident first), and the next one still to do after a subject
+  const subs4 = () => SUBJ.filter((x) => W.plan.has(x.id)).sort((x, y) => tierOf(y.id) - tierOf(x.id));
+  const subAfter = (sid) => { const subs = subs4(), i = subs.findIndex((x) => x.id === sid); return subs.slice(i + 1).concat(subs.slice(0, i)).find((x) => !subState(x).ok) || null; };
   const partsText = (n, all) => (n && n < all ? `${n} of ${all} parts` : plural(all, 'part'));
   // one subject's list: a line for each topic (tick, parts, rating); each section is two lists, side by side on a wide screen
   function mockBody(s) {
@@ -393,19 +401,18 @@
           ${parts.length ? `<button type="button" class="ps-mchip" data-mparts="${id}" aria-expanded="false" aria-controls="mp-${s.id}-${i}"></button>` : ''}
           <span class="ps-mrate" role="group" aria-label="How confident are you in ${esc(name)}?">${RATES.map(([v, l]) => `<button type="button" data-mconf="${id}|${v}" data-v="${v}" aria-pressed="false">${l}</button>`).join('')}</span>
           ${parts.length ? `<small class="ps-mleft" data-mleft hidden></small><ul class="ps-mparts" id="mp-${s.id}-${i}" hidden>${parts.map((x, j) => `<li><label><input type="checkbox" data-mpart="${id}.${j}"><span>${esc(x)}</span></label></li>`).join('')}</ul>` : ''}</li>`; };
-    return `${W.preset[s.id] ? `<p class="ps-mnote">Filled in from the ${esc(SYL.list)}. Check it against what your teacher said.</p>` : ''}
+    return `<div class="ps-mhead">${W.preset[s.id] ? `<p class="ps-mnote">Filled in from the ${esc(SYL.list)}. Check it against what your teacher said.</p>` : ''}
       <div class="ps-mtools"><span class="ps-seg" role="group" aria-label="Tick ${esc(s.name)} topics"><button type="button" data-mall="${s.id}|1">Tick all</button><button type="button" data-mall="${s.id}|0">Untick all</button>${gis ? `<button type="button" data-mall="${s.id}|g">GIS list</button>` : ''}</span>
         <span class="ps-mrest" data-mrest="${s.id}"><span></span><span class="ps-seg" role="group" aria-label="Rate the topics not rated yet">${RATES.map(([v, l]) => `<button type="button" data-mfill="${s.id}|${v}">${l}</button>`).join('')}</span></span></div>
-      <div class="ps-mpap" role="group" aria-label="Papers you sit"><b>Papers</b>${s.papers.map((p, i) => `<label><input type="checkbox" data-mpap="${s.id}|${i}"${W.pap[s.id].has(i) ? ' checked' : ''}><span>${esc(p)}</span></label>`).join('')}</div>
+      <div class="ps-mpap" role="group" aria-label="Papers you sit"><b>Papers</b>${s.papers.map((p, i) => `<label><input type="checkbox" data-mpap="${s.id}|${i}"${W.pap[s.id].has(i) ? ' checked' : ''}><span>${esc(p)}</span></label>`).join('')}</div></div>
       ${cuts.map((a, k) => { const b = k + 1 < cuts.length ? cuts[k + 1] : s.topics.length, rows = s.topics.slice(a, b).map((tp, j) => row(tp, a + j)), half = Math.ceil(rows.length / 2);
-        return `${head[a] ? `<h3 class="ps-mg">${esc(head[a])}</h3>` : ''}<div class="ps-mcols"><ul class="ps-ml">${rows.slice(0, half).join('')}</ul>${rows.length > 1 ? `<ul class="ps-ml">${rows.slice(half).join('')}</ul>` : ''}</div>`; }).join('')}
-      <div class="ps-mdone"><p data-mwhy="${s.id}"></p><button type="button" class="ps-btn ps-btn-2" data-mnext="${s.id}">Next subject</button></div>`;
+        return `${head[a] ? `<h3 class="ps-mg">${esc(head[a])}</h3>` : ''}<div class="ps-mcols"><ul class="ps-ml">${rows.slice(0, half).join('')}</ul>${rows.length > 1 ? `<ul class="ps-ml">${rows.slice(half).join('')}</ul>` : ''}</div>`; }).join('')}`;
   }
   // show one topic's row as it is saved: its tick (a dash when only some parts are in), its rating and its parts
   function syncRow(id) {
     const li = $(`[data-mt="${id}"]`, stage); if (!li) return;
     const parts = partIds(id), on = isIn(id), n = parts.filter(isIn).length, box = $('[data-mtop]', li), chip = $('[data-mparts]', li);
-    li.classList.toggle('is-out', !on); box.checked = on; box.indeterminate = on && n < parts.length;
+    li.classList.toggle('is-out', !on); li.dataset.c = on ? W.conf[id] || 0 : ''; box.checked = on; box.indeterminate = on && n < parts.length;
     li.querySelectorAll('[data-mconf]').forEach((b) => { b.setAttribute('aria-pressed', on && W.conf[id] === +b.dataset.v); b.disabled = !on; });
     li.querySelectorAll('[data-mpart]').forEach((c) => { c.checked = isIn(c.dataset.mpart); });
     if (!chip) return;
@@ -414,26 +421,19 @@
     chip.textContent = partsText(on ? n : 0, parts.length); chip.classList.toggle('is-part', off.length > 0);
     left.hidden = !off.length; left.textContent = off.length ? `Left out: ${off.join(', ')}` : '';
   }
+  // the page of one subject: its bar, what is left to do, and where the big button goes next
   function syncSub(sid) {
-    const s = BY[sid], st = subState(s), box = $(`[data-msub="${sid}"]`, stage); if (!box) return;
-    box.classList.toggle('is-ok', st.ok);
-    $(`[data-mstat="${sid}"]`, box).textContent = st.ok ? `${st.n} of ${plural(s.topics.length, 'topic')}` : !st.n ? 'Tick a topic' : !st.pap ? 'Tick a paper' : `${st.un} to rate`;
-    const rest = $(`[data-mrest="${sid}"]`, box), why = $(`[data-mwhy="${sid}"]`, box), next = $(`[data-mnext="${sid}"]`, box), bar = $(`[data-mbar="${sid}"]`, box);
+    const s = BY[sid], st = subState(s), box = $(`.ps-q4[data-msub="${sid}"]`, stage); if (!box) return;
+    const rest = $(`[data-mrest="${sid}"]`, box), bar = $('[data-mbar]', box), chip = $(`[data-msubj="${sid}"]`, box), b = $('.ps-nav [data-ps="next"]', box), nx = subAfter(sid);
     if (bar) bar.style.width = `${st.n ? Math.round(((st.n - st.un) / st.n) * 100) : 0}%`;
+    box.classList.toggle('is-ok', st.ok);
     if (rest) { rest.hidden = !st.un; rest.firstElementChild.textContent = st.un === st.n ? 'Rate all as' : 'Rate the rest as'; }
-    if (why) why.textContent = st.ok ? `${s.name} is done.` : !st.n ? 'Tick at least one topic.' : !st.pap ? 'Tick at least one paper.' : `Rate ${st.un} more topic${st.un === 1 ? '' : 's'} to finish ${s.name}.`;
-    if (next) { next.disabled = !st.ok; next.textContent = todoSubs().some((x) => x.id !== sid) ? 'Next subject' : 'Done'; }
-    const todo = todoSubs(), b = $('#psStage .ps-q4 > .ps-nav [data-ps="next"]');
-    $('#psCount').textContent = todo.length ? `Still to do: ${todo.map((x) => x.name).join(', ')}.` : 'Every subject is done.';
-    if (b) b.disabled = todo.length > 0;
+    if (chip) { chip.classList.toggle('is-ok', st.ok); chip.lastElementChild.textContent = st.ok ? ', done' : ''; }
+    $('#psCount').textContent = !st.n ? 'Tick at least one topic.' : !st.pap ? 'Tick at least one paper.' : st.un ? `${st.n - st.un} of ${st.n} rated` : `All ${plural(st.n, 'topic')} rated`;
+    // the button says what is missing, then where it goes: the next subject still to do, or on to the free days
+    if (b) { b.disabled = !st.ok; b.textContent = !st.n ? 'Tick a topic' : !st.pap ? 'Tick a paper' : st.un ? `Rate ${st.un} more` : nx ? `Next: ${nx.name}` : 'Continue'; }
   }
   function fillBody(sid) { const b = $(`[data-mbody="${sid}"]`, stage); if (!b) return; b.innerHTML = mockBody(BY[sid]); tids(BY[sid]).forEach(syncRow); syncSub(sid); }
-  function openSub(sid, go) {
-    const d = $(`[data-msub="${sid}"]`, stage); if (!d) return;
-    if (!$('[data-mbody]', d).firstChild) fillBody(sid);
-    d.open = true;
-    if (go) { d.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' }); $('summary', d).focus({ preventScroll: true }); }
-  }
   // the sessions the plan needs now: one per topic in the mocks (big topics more, weak topics twice) and two per paper
   const needNow = () => SUBJ.filter((s) => W.plan.has(s.id)).reduce((a, s) => a + (W.pap[s.id] ? W.pap[s.id].size : s.papers.length) * 2 + s.topics.reduce((b, x, i) => (isIn(`${s.id}:${i}`) ? b + (+x.split(' | ')[1] || 1) * (W.conf[`${s.id}:${i}`] === 1 ? 2 : 1) : b), 0), 0);
   // the free-days step: show which days are on, the hours, and what that adds up to
@@ -615,12 +615,8 @@
       if (v === 'g') { SYL.off(sid).forEach((id) => W.skip.add(id)); W.pap[sid] = new Set(s.papers.map((_, i) => i).filter((i) => !no.includes(i))); }
       fillBody(sid); const again = $(`[data-mall="${ma.dataset.mall}"]`, stage); if (again) again.focus({ preventScroll: true }); return; }
     const mf = e.target.closest('[data-mfill]');
-    if (mf) { const [sid, v] = mf.dataset.mfill.split('|'); tids(BY[sid]).filter((id) => isIn(id) && !W.conf[id]).forEach((id) => { W.conf[id] = +v; syncRow(id); }); syncSub(sid); const n = $(`[data-mnext="${sid}"]`, stage); if (n) n.focus({ preventScroll: true }); return; }
-    const mn = e.target.closest('[data-mnext]');
-    if (mn) { const subs = [...stage.querySelectorAll('[data-msub]')].map((d) => d.dataset.msub), i = subs.indexOf(mn.dataset.mnext), nx = subs.slice(i + 1).concat(subs.slice(0, i)).find((id) => !subState(BY[id]).ok), cur = $(`[data-msub="${mn.dataset.mnext}"]`, stage);
-      if (cur) cur.open = false;
-      if (nx) openSub(nx, true); else { const b = $('#psStage .ps-q4 > .ps-nav [data-ps="next"]'); if (b) { b.scrollIntoView({ block: 'nearest' }); b.focus({ preventScroll: true }); } }
-      return; }
+    if (mf) { const [sid, v] = mf.dataset.mfill.split('|'); tids(BY[sid]).filter((id) => isIn(id) && !W.conf[id]).forEach((id) => { W.conf[id] = +v; syncRow(id); }); syncSub(sid); const n = $('.ps-q4 > .ps-nav [data-ps="next"]', stage); if (n && !n.disabled) n.focus({ preventScroll: true }); return; }
+    const ms = e.target.closest('[data-msubj]'); if (ms) { W.sub = ms.dataset.msubj; paint(); return; }   // jump to a subject's page
     const fday = e.target.closest('[data-free]');   // from the keyboard (a tap or a drag is handled as it happens, below)
     if (fday) { if (eat) { eat = false; return; } const k = fday.dataset.free; if (e.shiftKey && lastFree) freeRange(lastFree, k, lastOn); else { lastOn = W.off.has(k); freeRange(k, k, lastOn); } lastFree = k; return; }
     const fwd = e.target.closest('[data-fwd]'); if (fwd) { const ds = [...W.days].filter((d) => parseDay(d).getDay() === +fwd.dataset.fwd), on = ds.some((d) => W.off.has(d)); ds.forEach((d) => { if (on) W.off.delete(d); else W.off.add(d); }); paintFree(); return; }
@@ -634,8 +630,17 @@
     else if (act.startsWith('rb:')) rebuild(act.slice(3));
     else if (act === 'days') { open(false); if (W.plan.size && isDay(endOf()) && endOf() > today()) { step = LAST; paint(); } }   // straight to the free-days calendar
     else if (act === 'skip') close(true);
-    else if (act === 'next') { if (!validStep()) return; if (step === LAST) runBuild(); else { step++; paint(); } }
-    else if (act === 'back') { if (step === 2 && $('#psMock')) W.mock = $('#psMock').value; step--; paint(); }
+    else if (act === 'next') {
+      if (!validStep()) return;
+      if (step === 4) { const nx = subState(BY[W.sub]).ok ? subAfter(W.sub) : BY[W.sub]; if (nx) { W.sub = nx.id; paint(); return; } }   // the next subject's page
+      if (step === 3) W.sub = '';
+      if (step === LAST) runBuild(); else { step++; paint(); }
+    }
+    else if (act === 'back') {
+      if (step === 2 && $('#psMock')) W.mock = $('#psMock').value;
+      if (step === 4) { const subs = subs4(), i = subs.findIndex((x) => x.id === W.sub); if (i > 0) { W.sub = subs[i - 1].id; paint(); return; } }
+      step--; paint();
+    }
     else if (act === 'backlast') { step = LAST; paint(); }
     else if (act === 'done') { close(false); FP().showTab('home'); window.scrollTo(0, 0); requestAnimationFrame(() => window.scrollTo(0, 0)); const m = $('.pl-main'); if (m && !calm.matches) { m.classList.remove('ps-arrive'); void m.offsetWidth; m.classList.add('ps-arrive'); } }
     else if (act.startsWith('tab:')) { FP().showTab(act.slice(4)); window.scrollTo({ top: 0 }); }
@@ -655,14 +660,13 @@
     if (!TK() || !TK().add(sel, i.value)) { i.focus(); return; }
     i.value = ''; home(); $('#psTask').focus({ preventScroll: true });
   });
-  // question 4: ticking a topic, a part of a topic or a paper; a subject's list is drawn when it is first opened
+  // question 4: ticking a topic, a part of a topic or a paper
   stage.addEventListener('change', (e) => {
     const t = e.target, d = t.dataset || {};
     if (d.mtop) { tickTopic(d.mtop, t.checked); syncRow(d.mtop); syncSub(d.mtop.split(':')[0]); }
     else if (d.mpart) { tickPart(d.mpart, t.checked); syncRow(d.mpart.slice(0, d.mpart.lastIndexOf('.'))); syncSub(d.mpart.split(':')[0]); }
     else if (d.mpap) { const [sid, i] = d.mpap.split('|'); if (t.checked) W.pap[sid].add(+i); else W.pap[sid].delete(+i); syncSub(sid); }
   });
-  stage.addEventListener('toggle', (e) => { const d = e.target; if (d.dataset && d.dataset.msub && d.open && !$('[data-mbody]', d).firstChild) fillBody(d.dataset.msub); }, true);
   stage.addEventListener('keydown', (e) => {
     const chip = e.target.closest('[data-chip]');
     if (chip && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {   // move a subject up or down a tier
