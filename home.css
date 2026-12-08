@@ -76,12 +76,10 @@ html:has(body.fresh-home) { scroll-padding-top: 64px; background: #0e211b; }
 .fresh-home .site-header.is-top { background: rgb(16 37 31 / 0); border-bottom-color: #e4eeb200; box-shadow: none; }
 .fresh-home .site-header.is-top .topbar a { text-shadow: 0 1px 10px #0b1c16cc; }
 .fresh-home .topbar { min-height: var(--header-h); gap: .25rem; }
-/* on a wide screen the links stand a little further apart */
-@media (min-width: 1240px) { .fresh-home .topbar { gap: .8rem; } }
 .fresh-home .brand { gap: .6rem; margin-right: auto; color: var(--on-dark); font-size: 1.45rem; font-weight: 850; letter-spacing: -.055em; }
 .fresh-home .brand img { display: block; border-radius: 9px; }
 .fresh-home .topbar a { display: inline-flex; align-items: center; min-height: 44px; }
-.fresh-home .topbar > a:not(.brand) {
+.fresh-home .topbar a:not(.brand) {
   padding: .5rem .8rem;
   border-radius: .7rem;
   color: var(--on-dark-2);
@@ -89,9 +87,7 @@ html:has(body.fresh-home) { scroll-padding-top: 64px; background: #0e211b; }
   font-weight: 650;
   transition: color .15s ease, background-color .15s ease;
 }
-/* between a phone and a laptop six links share the row: the size they had before, so none of them wraps */
-@media (min-width: 641px) and (max-width: 819px) { .fresh-home .topbar > a:not(.brand) { font-size: .92rem; } }
-.fresh-home .topbar > a:not(.brand):hover { color: var(--on-dark); background: #e4eeb21a; text-decoration: none; }
+.fresh-home .topbar a:not(.brand):hover { color: var(--on-dark); background: #e4eeb21a; text-decoration: none; }
 .fresh-home .topbar a:hover { text-decoration: none; }
 
 /* ---------- 2. Hero ---------- */
@@ -881,7 +877,7 @@ html:has(body.fresh-home) { scroll-padding-top: 64px; background: #0e211b; }
 }
 @media (max-width: 900px) {
   .fresh-home .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .fresh-home .topbar > a.nav-points { display: none; }
+  .fresh-home .topbar a.nav-points { display: none; }
 }
 /* iPad portrait: still two columns, with a smaller headline */
 @media (min-width: 701px) and (max-width: 860px) {
@@ -917,7 +913,7 @@ html:has(body.fresh-home) { scroll-padding-top: 64px; background: #0e211b; }
   .fresh-home { --header-h: 58px; }
   .fresh-home .brand { font-size: 1.3rem; }
   .fresh-home .brand img { width: 32px; height: 32px; }
-  .fresh-home .topbar > a:not(.brand) { padding: .5rem .6rem; font-size: .96rem; }
+  .fresh-home .topbar a:not(.brand) { padding: .5rem .6rem; font-size: .96rem; }
   .fresh-home .nav-long { display: none; }
   .fresh-home .hero h1 { font-size: clamp(2.6rem, 12vw, 3.7rem); }
   .fresh-home .hero .hero-lede { margin-top: 1.15rem; font-size: 1.02rem; }
@@ -948,7 +944,7 @@ html:has(body.fresh-home) { scroll-padding-top: 64px; background: #0e211b; }
   .fresh-home .site-footer { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 360px) {
-  .fresh-home .topbar > a:not(.brand) { padding-inline: .45rem; font-size: .85rem; }
+  .fresh-home .topbar a:not(.brand) { padding-inline: .45rem; font-size: .85rem; }
   .fresh-home .finder-go { display: none; }
 }
 @media (pointer: coarse) {
@@ -1125,11 +1121,11 @@ html:has(body.fresh-home) { scroll-padding-top: 64px; background: #0e211b; }
   .fresh-home .beyond-go { width: 100%; justify-content: center; }
 }
 /* the header's Beyond link reads as its own place, not a subject */
-.fresh-home .topbar > a.nav-beyond { color: var(--on-dark); }
-.fresh-home .topbar > a.nav-beyond::before { content: ''; width: .45rem; height: .45rem; margin-right: .45rem; border-radius: 50%; background: var(--peach); }
+.fresh-home .topbar a.nav-beyond { color: var(--on-dark); }
+.fresh-home .topbar a.nav-beyond::before { content: ''; width: .45rem; height: .45rem; margin-right: .45rem; border-radius: 50%; background: var(--peach); }
 @media (max-width: 640px) {
-  .fresh-home .topbar > a.nav-science { display: none; }
-  .fresh-home .topbar > a.nav-beyond::before { display: none; }
+  .fresh-home .topbar a.nav-science { display: none; }
+  .fresh-home .topbar a.nav-beyond::before { display: none; }
 }
 
 /* =========================================================
@@ -1591,22 +1587,59 @@ html:has(body.fresh-home) { scroll-padding-top: 64px; background: #0e211b; }
 
 /* Planner link: narrow phones fit all header links on one line */
 @media (max-width: 420px) {
-  .fresh-home .topbar > a:not(.brand) { padding-inline: .28rem; font-size: .86rem; }
-  @media (max-width: 345px) { .fresh-home .topbar > a:not(.brand) { font-size: .78rem; } }
+  .fresh-home .topbar a:not(.brand) { padding-inline: .28rem; font-size: .86rem; }
+  @media (max-width: 345px) { .fresh-home .topbar a:not(.brand) { font-size: .78rem; } }
   .fresh-home .topbar .brand { font-size: 1.15rem; }
 }
 
 /* Planner / Exams is the main thing in the header: a lime pill */
-.fresh-home .topbar > a.nav-planner { min-height: 38px; margin-inline: .3rem; padding-inline: 1rem; border-radius: 999px; background: var(--lime); color: var(--deep); font-weight: 800; line-height: 1.2; white-space: nowrap; }
-.fresh-home .site-header.is-top .topbar > a.nav-planner { text-shadow: none; }
-.fresh-home .topbar > a.nav-planner:hover { background: var(--cream); color: var(--deep); }
+.fresh-home .topbar a.nav-planner { min-height: 38px; margin-inline: .3rem; padding-inline: 1rem; border-radius: 999px; background: var(--lime); color: var(--deep); font-weight: 800; line-height: 1.2; white-space: nowrap; }
+.fresh-home .site-header.is-top .topbar a.nav-planner { text-shadow: none; }
+.fresh-home .topbar a.nav-planner:hover { background: var(--cream); color: var(--deep); }
 @media (max-width: 860px) {
   .fresh-home .nav-planner .nav-long { display: none; }   /* just "Planner" where the header is tight */
-  .fresh-home .topbar > a.nav-planner { margin-inline: 0; padding-inline: .8rem; }
+  .fresh-home .topbar a.nav-planner { margin-inline: 0; padding-inline: .8rem; }
 }
 @media (max-width: 640px) {
-  .fresh-home .topbar > a.nav-planner { margin-inline: .15rem; padding-inline: .75rem; }
+  .fresh-home .topbar a.nav-planner { margin-inline: .15rem; padding-inline: .75rem; }
 }
 @media (max-width: 420px) {
-  .fresh-home .topbar > a.nav-planner { margin-inline: .1rem; padding-inline: .55rem; }
+  .fresh-home .topbar a.nav-planner { margin-inline: .1rem; padding-inline: .55rem; }
 }
+
+/* ---------- The top menu, large ----------
+   The links are in two groups (.nav-side), one on each side of Fresh. One size (--nav) sets the links, the Fresh
+   mark and the Planner pill, and it grows with the screen as far as the row has room.
+   Up to 900px the groups do nothing: Fresh is on the left and the links follow it, as before. Phones keep the
+   sizes above, since their row is already full. */
+.fresh-home .nav-side { display: contents; }
+@media (min-width: 641px) {
+  .fresh-home { --header-h: 72px; }
+  .fresh-home .site-header { --nav: clamp(.96rem, 2.4vw, 1.3rem); }
+  .fresh-home .topbar a:not(.brand) { font-size: var(--nav); white-space: nowrap; }
+  .fresh-home .topbar .brand { font-size: calc(var(--nav) * 1.42); }
+  .fresh-home .topbar .brand img { width: calc(var(--nav) * 2.1); height: calc(var(--nav) * 2.1); }
+  .fresh-home .topbar a.nav-planner { min-height: max(38px, calc(var(--nav) * 2.15)); padding-inline: .85em; }
+  .fresh-home .nav-about .nav-long { display: none; }   /* "About": with the longer name the right side outweighs the left */
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .fresh-home .nav-planner .nav-long { display: none; }
+}
+/* From here there are three links on each side: Fresh sits on the exact centre of the screen, each group starts
+   beside it, and every space in the row is the same (--nav-gap, plus the links' own padding). The space grows
+   with the screen so the row reaches out to the edges of the page: the first part of max() is for the widths
+   where the text is still growing too, the second for where it has stopped. */
+@media (min-width: 901px) {
+  .fresh-home { --header-h: 78px; }
+  .fresh-home .site-header { --nav: clamp(.98rem, calc(2.05vw - 2.6px), 1.45rem); --nav-pad: .6rem; --nav-gap: clamp(1.2rem, max(5.4vw - 28px, 16vw - 161px), 3.6rem); }
+  .fresh-home .site-header .topbar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0; max-width: 1560px; }
+  .fresh-home .site-header .topbar .brand { grid-area: 1 / 2; margin: 0 calc(var(--nav-gap) + var(--nav-pad)); }
+  .fresh-home .nav-side { display: flex; align-items: center; gap: var(--nav-gap); grid-row: 1; }
+  .fresh-home .nav-left { grid-column: 1; justify-content: flex-end; }
+  .fresh-home .nav-right { grid-column: 3; justify-content: flex-start; }
+  .fresh-home .site-header .topbar a:not(.brand) { padding-inline: var(--nav-pad); }
+  .fresh-home .site-header .topbar a.nav-planner { margin: 0 var(--nav-pad); padding-inline: .85em; }
+  .fresh-home .nav-planner .nav-long { display: none; }
+}
+@media (min-width: 1240px) { .fresh-home { --header-h: 86px; } }
+@media (min-width: 1560px) { .fresh-home .nav-planner .nav-long { display: inline; } }
