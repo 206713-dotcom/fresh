@@ -55,8 +55,8 @@ test('every linked topic is a Planner topic, and every link is a page in Fresh',
     }
   }
   assert.ok(links > 300);
-  // the sixteen subjects with a Fresh site are linked (the rest are timetable only: url is '')
-  assert.equal(P.subjects.filter((s) => s.url).length, 16);
+  // the seventeen subjects with a Fresh site are linked (the rest are timetable only: url is '')
+  assert.equal(P.subjects.filter((s) => s.url).length, 17);
   assert.equal(P.subjects.filter((s) => !!s.url !== !!P.links[s.id]).map((s) => s.id).join(), '');
   // topics without a page yet: some of Geography and English Language, and the practical work and coursework added at the end of a list
   const bare = Object.fromEntries(P.subjects.filter((s) => s.url).map((s) => [s.id, s.topics.map((_, i) => i).filter((i) => !P.links[s.id].topics[i])]).filter(([, v]) => v.length));

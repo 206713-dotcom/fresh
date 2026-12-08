@@ -221,5 +221,15 @@
     count: (pages) => { const s = obj(J('score-room-quiz')); return sum(pages.map((x) => obj(s[x.q]).n)); },
   };
 
-  window.FRESH_PLANNER_LINKS = { maths, addmaths, english, literature, biology, chemistry, physics, cs: computing, dt: design, geography, history, economics, business, sociology, pe: physical, music };
+  /* ---------- Co-ordinated Sciences: a lesson and a practice tab for each syllabus topic ---------- */
+  const CO = 'subjects/coordinated-science/index.html?from=planner#/';
+  const co = (id) => Object.assign(pg('', `${CO}topic/${id}/learn`, `${CO}topic/${id}/practice`), { id });
+  const coordsci = {
+    topics: Object.assign(each(['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'B10', 'B11', 'B12', 'B13', 'B14', 'B15', 'B16', 'B17', 'B18', 'B19', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'C9', 'C10', 'C11', 'C12', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6'], (id) => [co(id)]), { 37: [pg('', `${CO}practicals`, null)] }),
+    need: 8, unit: 'questions right', whole: true, quiet: [37],   // the practicals page has no score to read
+    // the site saves each multiple-choice question answered correctly as 'B1:0'
+    count: (pages) => { const m = obj(obj(J('fresh:coordsci:v1')).mcq); return sum(pages.map((x) => Object.keys(m).filter((k) => m[k] && k.startsWith(`${x.id}:`)).length)); },
+  };
+
+  window.FRESH_PLANNER_LINKS = { maths, addmaths, english, literature, biology, chemistry, physics, cs: computing, dt: design, geography, history, economics, business, sociology, pe: physical, music, coordsci };
 })();

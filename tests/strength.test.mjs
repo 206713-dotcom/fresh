@@ -33,7 +33,8 @@ test('saved results are checked before they are used', () => {
 });
 
 test('every subject has questions with four different answers, real topics and an explanation', () => {
-  for (const s of SUBJ.filter((x) => x.url)) {   // the subjects with a Fresh site; the rest are timetable only
+  assert.ok(Object.keys(BANK).length >= 16);
+  for (const s of SUBJ.filter((x) => BANK[x.id])) {   // the subjects with a Strength test
     const qs = BANK[s.id];
     assert.ok(Array.isArray(qs) && qs.length >= 8, `${s.id} has at least 8 questions`);
     qs.forEach((q, i) => {

@@ -31,6 +31,8 @@ test('every subject is well formed, and the syllabus matches the topic lists', (
 
 test('the GIS Year 11 mock list', () => {
   for (const sid of ['maths', 'english', 'pe', 'cs', 'history', 'sociology', 'dt', 'music', 'french', 'coordsci']) assert.deepEqual(Y.off(sid), [], `${sid}: everything`);
+  // Co-ordinated Sciences follows its Fresh site: B1 to B19, C1 to C12, P1 to P6, then the practical work
+  assert.equal(BY.coordsci.topics.length, 38); assert.ok(BY.coordsci.topics[19].startsWith('C1 ') && BY.coordsci.topics[31].startsWith('P1 ') && BY.coordsci.url);
   assert.deepEqual(names('addmaths'), ['Permutations and combinations', 'Vectors', 'Kinematics']);
   // Physics: sections 1, 3 and 4 (and the practical work)
   assert.deepEqual(Y.off('physics').filter((id) => !id.includes('.')).map((id) => +id.split(':')[1]), [7, 8, 9, 19, 20, 21, 22]);
