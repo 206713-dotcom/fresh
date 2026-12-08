@@ -312,7 +312,7 @@ html.bt-exam-on body { background: linear-gradient(180deg, #f2f7da, #fffdf3) fix
 .bt-b-you, .bt-b-boss { position: relative; display: grid; gap: 10px; justify-items: center; }
 .bt-you-ico { font-size: 64px; line-height: 1; filter: drop-shadow(0 8px 16px rgba(228, 238, 178, .35)); } .bt-you-ico.is-hit { animation: btHit .45s ease; }
 .bt-b-boss .bt-boss-ico { font-size: clamp(70px, 11vw, 110px); }
-.bt-b-vs { font: 700 18px var(--display); color: rgba(255, 255, 255, .35); padding-bottom: 46px; }
+.bt-b-vs { font: 700 18px var(--display); color: rgba(255, 255, 255, .55); padding-bottom: 46px; }
 .bt-hp { width: 100%; max-width: 240px; display: grid; gap: 4px; font: 500 12.5px var(--display); } .bt-hp span { color: #f6efd8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .bt-hp small { color: #cfd9b8; font-size: 11.5px; }
 .bt-hp i { display: block; height: 10px; border-radius: 99px; background: rgba(255, 255, 255, .12); overflow: hidden; } .bt-hp i b { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #7fd39a, #e4eeb2); transition: width .5s ease; }
 .bt-hp.is-boss i b { background: linear-gradient(90deg, var(--boss), color-mix(in srgb, var(--boss) 50%, #fff)); }
