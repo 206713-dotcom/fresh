@@ -185,7 +185,9 @@
     if (state.answerEl && window.BizPractice && typeof window.BizPractice.resultHtml === 'function' && result) {
       var box = state.answerEl.querySelector('[data-ppm-review]');
       if (box) {
-        try { box.innerHTML = window.BizPractice.resultHtml(result, (p && p.question) || {}); } catch (e) { }
+        /* The live result card below already owns the self-assessment control;
+           this read-only feedback copy must not show a second, dead button. */
+        try { box.innerHTML = window.BizPractice.resultHtml(result, (p && p.question) || {}, undefined, { selfAssess: false }); } catch (e) { }
         box.hidden = true;
         var chip = state.answerEl.querySelector('[data-ppm-review-toggle]');
         if (chip) { chip.hidden = false; chip.textContent = 'Marking feedback'; }

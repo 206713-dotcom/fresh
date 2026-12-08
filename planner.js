@@ -56,7 +56,7 @@
   function toast(msg) { const t = $('#plToast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => { t.hidden = true; }, 2600); }
 
   /* ---------- tabs ---------- */
-  const TABS = ['home', 'revise', 'strength', 'tracker'];
+  const TABS = ['home', 'revise', 'tracker'];
   function showTab(id) {
     if (!TABS.includes(id)) id = 'home';
     TABS.forEach((t) => { $('#pl-' + t).hidden = t !== id; const b = $(`[data-tab="${t}"]`); b.setAttribute('aria-selected', t === id); b.tabIndex = t === id ? 0 : -1; });
@@ -170,7 +170,7 @@
   }
   subjectLists();
   window.addEventListener('storage', (e) => { if (e.key === 'fresh:plan-start') subjectLists(); });
-  // for planner-start.js and strength.js: switch tab, the to-do tasks, refresh the subject lists
+  // for planner-start.js: switch tab, the to-do tasks, refresh the subject lists
   window.FreshPlanner = { showTab, tasks, subjectLists, toast };
   $('#plLDate').value = today(); $('#plLDate').max = today();
   renderAll(); showTab(location.hash.slice(1));

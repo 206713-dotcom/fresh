@@ -14,7 +14,7 @@
   };
   let ready = null; const subs = new Set();
   function load() {
-    return ready || (ready = new Promise((res, rej) => { const s = document.createElement('script'); s.src = '../js/views/ai-marker.js?v=fresh-9'; s.onload = () => { if (!EC.autoMark) return rej(new Error('marker missing')); if (EC.ai && EC.ai.onChange) EC.ai.onChange(() => subs.forEach(f => f())); res(EC); }; s.onerror = () => { ready = null; rej(new Error('The marker did not load. Check your connection.')); }; document.head.append(s); }));
+    return ready || (ready = new Promise((res, rej) => { const s = document.createElement('script'); s.src = '../js/views/ai-marker.js?v=fresh-10'; s.onload = () => { if (!EC.autoMark) return rej(new Error('marker missing')); if (EC.ai && EC.ai.onChange) EC.ai.onChange(() => subs.forEach(f => f())); res(EC); }; s.onerror = () => { ready = null; rej(new Error('The marker did not load. Check your connection.')); }; document.head.append(s); }));
   }
   const ai = () => (window.EC && EC.ai) || null;
   /* The engine persists an explicit Instant Examiner choice under this raw
@@ -159,7 +159,7 @@
      Only the published BizHistory API is used (history / forQuestion / render /
      renderOverride / wireOverride / add happens in wireOverride). The markup
      reuses the learn classes panel / chip / kicker / wr-sec / btn small. */
-  const histOvUnwires = new WeakMap(); /* question card -> wireOverride cleanup */
+  const ovUnwires = new WeakMap(); /* override host element -> wireOverride cleanup */
   function historyHtml(id) {
     let n = 0; const H = window.BizHistory;
     if (H && typeof H.forQuestion === 'function') { try { n = H.forQuestion(id).length; } catch (e) { n = 0; } }
@@ -176,12 +176,16 @@
         <p class="def-wait" data-bp-hist-saved hidden></p>
       </div></div>`;
   }
+  function unwireHost(host) {
+    if (!host) return;
+    const u = ovUnwires.get(host);
+    if (u) { ovUnwires.delete(host); try { u(); } catch (e) { } }
+  }
   function unwireHist(root) {
     if (!root || typeof root.querySelectorAll !== 'function') return;
-    const cards = [root].concat(Array.prototype.slice.call(root.querySelectorAll('[data-wq]')));
-    cards.forEach(card => {
-      const u = histOvUnwires.get(card);
-      if (u) { histOvUnwires.delete(card); try { u(); } catch (e) { } }
+    ['data-bp-hist-ov', 'data-bp-result-ov'].forEach(attr => {
+      if (root.getAttribute && root.getAttribute(attr) !== null) unwireHost(root);
+      Array.prototype.forEach.call(root.querySelectorAll('[' + attr + ']'), unwireHost);
     });
   }
   function paintHist(card, find) {
@@ -197,9 +201,28 @@
       count.classList.toggle('is-on', n > 0);
     }
   }
-  function openOverride(card, find) {
+  /* Reflect the latest self-assessment beside the examiner mark on the result
+     card. The maths is history.js's own: e.override.total when present. */
+  function paintResultMarks(card) {
+    if (!card || typeof card.querySelector !== 'function') return;
+    const wrap = card.querySelector('[data-bp-yours]'); if (!wrap) return;
     const H = window.BizHistory, id = card.dataset.wq;
-    const host = card.querySelector('[data-bp-hist-ov]');
+    let past = []; try { if (H && typeof H.forQuestion === 'function') past = H.forQuestion(id); } catch (e) { past = []; }
+    const last = past.length ? past[past.length - 1] : null;
+    const ov = last && last.override;
+    if (ov && ov.total != null) {
+      const b = wrap.querySelector('[data-bp-yours-mark]');
+      if (b) b.textContent = ov.total + '/' + (last.marks != null ? last.marks : '');
+      wrap.hidden = false;
+    } else {
+      wrap.hidden = true;
+    }
+  }
+  /* host: the override panel's mount point. Defaults to the collapsed history
+     panel; the result-card button passes its own [data-bp-result-ov] host. */
+  function openOverride(card, find, host) {
+    const H = window.BizHistory, id = card.dataset.wq;
+    host = host || card.querySelector('[data-bp-hist-ov]');
     if (!H || typeof H.renderOverride !== 'function' || typeof H.wireOverride !== 'function' || !host) return;
     const hit = typeof find === 'function' && find(id), q = (hit && hit[1]) || {}, paper = hit && hit[2];
     const written = saved()[id];
@@ -213,13 +236,14 @@
     /* the exact result of the attempt just marked, when it is still the latest one */
     const live = card._bpLastResult && last && card._bpLastAt === last.at ? card._bpLastResult : null;
     const result = live || { totalScore: total, maxMarks: marks, answer: answer };
-    const previous = histOvUnwires.get(card);
-    if (previous) { histOvUnwires.delete(card); try { previous(); } catch (e) { } }
+    const previous = ovUnwires.get(host);
+    if (previous) { ovUnwires.delete(host); try { previous(); } catch (e) { } }
     host.innerHTML = H.renderOverride(q, result, elapsed, { id: id, paper: paper, marks: marks, answer: answer });
     const ov = host.querySelector('[data-bh-ov]'); if (!ov) return;
     const unwire = H.wireOverride(ov, {
       onSaved(entry, mark) {
         paintHist(card, find);
+        paintResultMarks(card);
         const note = card.querySelector('[data-bp-hist-saved]');
         if (note) { note.hidden = false; note.textContent = 'Self-assessment saved: you awarded ' + mark + '/' + marks + '. It is recorded in Past attempts; the original mark is kept.'; }
       },
@@ -228,7 +252,7 @@
         const note = card.querySelector('[data-bp-hist-saved]'); if (note) note.hidden = true;
       }
     });
-    if (typeof unwire === 'function') histOvUnwires.set(card, unwire);
+    if (typeof unwire === 'function') ovUnwires.set(host, unwire);
   }
 
   /* ---------- the panel that offers the download ---------- */
@@ -496,8 +520,21 @@
     if (r && r.isAiEvaluated) return String(r.modelAnswerSnippet || '').trim();
     return '';
   }
-  function resultHtml(r, q, writing) {
+  /* The visible self-assessment entry point on every marking result. It shows
+     the examiner mark beside the self-assessed mark and opens the existing
+     BizHistory renderOverride/wireOverride panel (never a second override
+     system). The self-assessed chip is filled in by paintResultMarks() after a
+     save; until then only the examiner mark is shown. */
+  function selfAssessHtml(r, max) {
+    return `<div class="wq-marks" data-bp-marks style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0">` +
+      `<span class="chip">Examiner mark <b data-bp-examiner>${esc(r.totalScore)}/${esc(max)}</b></span>` +
+      `<span class="chip is-on" data-bp-yours hidden>Your mark (self-assessed) <b data-bp-yours-mark></b></span>` +
+      `<button type="button" class="btn small" data-bp-result-self>Self-assess / change mark</button>` +
+      `</div><div data-bp-result-ov></div>`;
+  }
+  function resultHtml(r, q, writing, opts) {
     const max = r.maxMarks || q.mark_value, pct = Math.round((r.totalScore || 0) / max * 100), ao = r.aoBreakdown || {};
+    const selfAssess = !(opts && opts.selfAssess === false);
     const list = (t, a) => a && a.length ? `<div class="wr-sec"><h5>${t}</h5><ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
     const st = ai() && typeof ai().state === 'function' ? ai().state() : null;
     const localRequested = !!(st && st.localAiRequested === true);
@@ -511,7 +548,7 @@
     const again = !r.isAiEvaluated && readyLocal
       ? `<p class="wr-again" style="margin:6px 0 0"><button type="button" class="chip" data-wq-remark-local>Mark again with Local AI</button></p>` : '';
     const model = modelAnswerText(r, q);
-    return `<div class="wr"><div class="wr-score"><div class="ring" style="--p:${pct}"><b>${esc(r.totalScore)}</b><span>/ ${max}</span></div><div><p class="kicker">${esc(byline)}${r.level ? ' · ' + esc(r.level) : ''}</p><p>${esc(String(r.examinerNotes || r.feedback || '').replace(/^\[[^\]]*\]\s*/, ''))}</p>${again}</div></div>${localNote}${aiNoteHtml(writing)}
+    return `<div class="wr"><div class="wr-score"><div class="ring" style="--p:${pct}"><b>${esc(r.totalScore)}</b><span>/ ${max}</span></div><div><p class="kicker">${esc(byline)}${r.level ? ' · ' + esc(r.level) : ''}</p><p>${esc(String(r.examinerNotes || r.feedback || '').replace(/^\[[^\]]*\]\s*/, ''))}</p>${again}</div></div>${selfAssess ? selfAssessHtml(r, max) : ''}${localNote}${aiNoteHtml(writing)}
       ${Object.keys(AO).some(k => ao[k] && ao[k].max) ? `<div class="wr-sec wr-ao"><h5>Assessment objectives</h5>${Object.keys(AO).filter(k => ao[k] && ao[k].max).map(k => `<div><span>${AO[k]}</span><span class="meter"><i style="--v:${Math.round(ao[k].score / ao[k].max * 100)}%"></i></span><b>${ao[k].score}/${ao[k].max}</b>${ao[k].feedback ? `<small>${esc(ao[k].feedback)}</small>` : ''}</div>`).join('')}</div>` : ''}
       ${list('What worked', r.strengths)}${list('How to reach full marks', r.improvements)}
       ${model ? `<details class="wr-model"><summary>Model answer</summary>${para(model)}</details>` : ''}</div>`;
@@ -567,6 +604,7 @@
         return;
       }
       if (e.target.closest('[data-bp-hist-self]')) { openOverride(card, find); return; }
+      if (e.target.closest('[data-bp-result-self]')) { openOverride(card, find, card.querySelector('[data-bp-result-ov]')); return; }
       const tt = e.target.closest('[data-bp-timer-toggle]');
       if (tt) { const t = timerOf(card); if (t) { t.dataset.bpRunning = t.dataset.bpRunning === '1' ? '0' : '1'; paintClock(t); } return; }
       if (e.target.closest('[data-bp-timer-reset]')) { const t = timerOf(card); if (t) { t.dataset.bpElapsed = '0'; t.dataset.bpRunning = '1'; paintClock(t); } return; }
@@ -610,6 +648,7 @@
       try {
         await load(); const r = await Promise.resolve(EC.autoMark(payload(sc, q, paper, answer))); if (!r) throw new Error('The answer could not be marked.');
         card.querySelector('.wq-result').innerHTML = resultHtml(r, q, writingCheck(provenance.get(ta), answer, ta.value)); st.textContent = '';
+        paintResultMarks(card);
         if (window.BizExaminerPanel && typeof window.BizExaminerPanel.update === 'function') {
           window.BizExaminerPanel.update(Object.assign({}, r, { questionId: card.dataset.wq }));
         }

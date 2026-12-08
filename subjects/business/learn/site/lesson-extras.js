@@ -56,6 +56,7 @@
     '.ble-word.is-selected{border-color:#203e32;background:#e4eeb2;color:#213b30;box-shadow:0 0 0 2px rgba(32,62,50,.25);}',
     '.ble-word.is-used{border-style:dashed;opacity:.5;text-decoration:line-through;cursor:default;}',
     '.ble-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;}',
+    '.ble-actions+p.hm-note{margin:8px 0 0;}',
     '.ble-status{padding:4px 8px;border-radius:8px;font:600 12px/1.4 var(--mono,monospace);background:#e6f2dc;color:#2f5323;}',
     '.ble-status.is-no{background:#f9e5de;color:#7b3b2b;}',
     '.ble-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;padding:8px 10px;border:1px solid var(--line,#d7ddcd);border-radius:10px;}',
@@ -287,12 +288,18 @@
       if (st.assignments[wd.gaps[i].id]) filled += 1;
       if (st.checked && gapIsCorrect(wd.gaps[i], st.assignments[wd.gaps[i].id])) correct += 1;
     }
+    var empty = wd.gaps.length - filled;
+    var resultText = !st.checked
+      ? filled + '/' + wd.gaps.length + ' filled'
+      : correct === wd.gaps.length
+        ? 'All ' + wd.gaps.length + ' correct'
+        : correct + '/' + wd.gaps.length + ' correct' + (empty ? ' · ' + empty + ' empty' : '');
     out.push('<section class="ble-worddrop" aria-label="Word drop gap-fill">');
     out.push('<div class="ble-head"><div><p class="kicker">Word drop · gap fill</p>' +
       '<h3>Drag the words into the gaps</h3>' +
       '<p class="hm-note">Tap a word then a gap, or drag it. ' + wd.decoyCount + ' extra words are decoys.</p></div>' +
       '<span class="ble-status' + (st.checked && correct !== wd.gaps.length ? ' is-no' : '') + '">' +
-      (st.checked ? correct + '/' + wd.gaps.length + ' correct' : filled + '/' + wd.gaps.length + ' filled') + '</span></div>');
+      resultText + '</span></div>');
     out.push('<ol class="ble-gaps">');
     for (i = 0; i < wd.concepts.length; i++) {
       out.push('<li><strong>' + esc(wd.concepts[i].lead) + '</strong> ');
@@ -327,19 +334,11 @@
     out.push('<div class="ble-actions"><button type="button" class="btn small" data-le-action="word-check"' +
       (st.checked ? ' disabled' : '') + '>Check answers</button>' +
       '<button type="button" class="chip" data-le-action="word-reset">' +
-      (st.checked ? (correct === wd.gaps.length ? 'Try again' : 'Retry wrong ones') : 'Clear') + '</button>');
-    if (st.checked) {
-      var resultEmpty = wd.gaps.length - filled;
-      var resultText = filled === wd.gaps.length
-        ? correct + ' of ' + wd.gaps.length + ' correct'
-        : filled + ' of ' + wd.gaps.length + ' filled, ' + correct + ' correct. ' + resultEmpty + ' blank' + (resultEmpty !== 1 ? 's' : '') + ' still empty.';
-      out.push('<span class="ble-status' + (resultEmpty !== 0 ? ' is-no' : '') + '">' + resultText + '</span>');
-    }
+      (st.checked ? (correct === wd.gaps.length ? 'Try again' : correct ? 'Retry wrong ones' : 'Clear') : 'Clear') + '</button></div>');
     if (st.checked && correct !== wd.gaps.length) {
-      out.push('<button type="button" class="chip" data-le-action="word-clear">Start over</button>');
-      out.push('<span class="hm-note">Green gaps are correct and stay in place. Interchangeable answers such as growth/boom are accepted.</span>');
+      out.push('<p class="hm-note">Green gaps are correct and stay in place. Interchangeable answers such as growth/boom are accepted.</p>');
     }
-    out.push('</div></section>');
+    out.push('</section>');
     return out.join('');
   }
 
@@ -475,11 +474,13 @@
       return;
     }
     if (action === 'word-reset') {
-      if (rel.state.checked && rel.lesson) retryWrongGaps(rel.state, buildWordDrop(rel.lesson).gaps);
-      else resetLocal(rel.state);
+      if (rel.state.checked && rel.lesson) {
+        var wdGaps = buildWordDrop(rel.lesson).gaps, i2, allRight = true;
+        for (i2 = 0; i2 < wdGaps.length; i2++) { if (!gapIsCorrect(wdGaps[i2], rel.state.assignments[wdGaps[i2].id])) { allRight = false; break; } }
+        if (allRight) resetLocal(rel.state); else retryWrongGaps(rel.state, wdGaps);
+      } else resetLocal(rel.state);
       draw(rel); return;
     }
-    if (action === 'word-clear') { resetLocal(rel.state); draw(rel); return; }
     if (action === 'sort') { sortGlossary(rel.host, node.getAttribute('data-sort')); return; }
     if (action === 'reset-toggle') { rel.confirming = true; draw(rel); return; }
     if (action === 'reset-cancel') { rel.confirming = false; draw(rel); return; }

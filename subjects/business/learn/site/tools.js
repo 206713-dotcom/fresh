@@ -739,13 +739,16 @@
     const st = { code: SECS.includes(arg) ? arg : String(S.get('chapterSheet', '1') || '1'), q: '' };
     let sheets = [];
     const blockText = b => JSON.stringify(b).toLowerCase();
+    /* Old sheet code -> the 2027 lesson number that owns it (app.js builds the
+       map). Falls back to the block's own code if the map is missing. */
+    const sheetNum = c => (window.BizSheetLesson && window.BizSheetLesson[c]) || c;
     function draw() {
       const i = Math.max(0, sheets.findIndex(s => s.code === st.code)), sh = sheets[i], prev = sheets[i - 1], next = sheets[i + 1];
-      const q = st.q.trim().toLowerCase(), blocks = sh.blocks || [], vis = q ? blocks.filter(b => blockText(b).includes(q)) : blocks, panels = blocks.reduce((a, b) => a + (b.visuals || []).length, 0);
+      const q = st.q.trim().toLowerCase(), blocks = (sh.blocks || []).slice().sort((a, b) => { const x = sheetNum(a.code), y = sheetNum(b.code); return x === y ? 0 : x < y ? -1 : 1; }), vis = q ? blocks.filter(b => blockText(b).includes(q)) : blocks, panels = blocks.reduce((a, b) => a + (b.visuals || []).length, 0);
       body.querySelectorAll('[data-bt="sel"]').forEach(b => b.classList.toggle('is-on', b.dataset.v === sh.code));
       body.querySelector('.bt-sheet').innerHTML = `<header class="bt-sheet-head" style="${secHue(sh.code)}"><div><p class="kicker">Section ${esc(sh.code)} · Chapter summary · Cambridge IGCSE Business 0264</p><h2>${esc(sh.title)}</h2>${sh.strap ? `<p>${esc(sh.strap)}</p>` : ''}</div><dl><div><dt>Topics</dt><dd>${blocks.length}</dd></div><div><dt>Panels</dt><dd>${panels}</dd></div></dl></header>
         ${q ? `<p class="bt-filter-note bt-noprint">${vis.length} of ${blocks.length} topics match “${esc(st.q)}” <button type="button" class="bt-link" data-bt="clr">Clear</button></p>` : ''}
-        <div class="sheets">${vis.map(b => window.Sheets ? window.Sheets.block(b, b.code) : `<section class="sheet-block"><h3>${esc(b.title)}</h3></section>`).join('')}</div>
+        <div class="sheets">${vis.map(b => window.Sheets ? window.Sheets.block(b, sheetNum(b.code)) : `<section class="sheet-block"><h3>${esc(b.title)}</h3></section>`).join('')}</div>
         <footer class="bt-sheet-foot"><span>EcBiz · Section ${esc(sh.code)} chapter summary · Cambridge IGCSE Business 0264</span><a class="bt-noprint" href="#s${esc(sh.code)}">Section ${esc(sh.code)} lessons ${ARROW}</a></footer>`;
       body.querySelector('.bt-sheet-pager').innerHTML = `${prev ? `<button type="button" class="bt-pg" data-bt="sel" data-v="${esc(prev.code)}"><small>Previous</small>← Section ${esc(prev.code)}: ${esc(prev.title)}</button>` : '<span></span>'}${next ? `<button type="button" class="bt-pg bt-pg-next" data-bt="sel" data-v="${esc(next.code)}"><small>Next</small>Section ${esc(next.code)}: ${esc(next.title)} →</button>` : '<span></span>'}`;
     }

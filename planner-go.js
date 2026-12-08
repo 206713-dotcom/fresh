@@ -1,5 +1,6 @@
 /* Fresh Planner · from a session straight to its topic on the subject site.
-   Every session with topics gets "Notes" and "Questions" links (planner-links.js says where each topic lives).
+   Every session with topics gets "Notes" and "Questions" links (planner-links.js says where each topic lives),
+   and "Flashcards" where the subject's site has them. A topic with no page on Fresh yet says so.
    When a link is opened the Planner notes how far the student already is on that site; once the questions are
    done there, the session ticks itself. The checkbox always still works by hand.
 
@@ -44,6 +45,9 @@
   }
   const chip = (st) => (!st || !st.open ? '' : st.ok ? 'Questions done' : st.before ? 'Done before: tick it yourself' : `${st.got}/${st.need} ${st.unit}`);
   const hasTopics = (x) => x && (x.k === 'topic' || x.k === 'more') && Array.isArray(x.t) && x.t.length > 0;
+  // a syllabus topic's name, whether or not it has a page (a topic the student added has none here)
+  const named = (tid) => { const [sid, i] = String(tid).split(':'), s = BY[sid]; return s && /^\d+$/.test(i) && s.topics[+i] ? s.topics[+i].split(' | ')[0] : ''; };
+  const OWN = 'In progress on Fresh. Revise this one on your own for now.';
 
   /* ---------- the links under a session ---------- */
   function link(url, text, sid, tid, set, name) {
@@ -52,12 +56,18 @@
   function html(x) {
     if (!hasTopics(x)) return '';
     const rows = x.t.map((tid) => {
-      const T = topic(tid); if (!T) return '';
+      const T = topic(tid);
+      if (!T) { const name = named(tid); return name ? `<p class="pg-t pg-own">${x.t.length > 1 ? `<i>${esc(name)}</i>` : ''}<span>${OWN}</span></p>` : ''; }
       const a = (url, text, set) => link(url, text, x.id, tid, set, T.name);
+      // flashcards and a video where the site has them: beside each page when its pages have their own,
+      // once for the topic when they share one (or the site only has one deck)
+      const same = (k) => { const u = [...new Set(T.pages.map((p) => p[k] || ''))]; return T.pages.length > 1 && u.length === 1 ? u[0] : ''; };
+      const cards = same('cards') || (T.pages.some((p) => p.cards) ? '' : T.L.deck || ''), video = same('video');
+      const more = (p) => (!cards && p.cards ? a(p.cards, 'Flashcards', p.cset) : '') + (!video && p.video ? a(p.video, 'Video') : '');
       const links = T.pages.map((p) => {
-        if (p.name && p.notes && p.quiz) return `<span class="pg-p"><i>${esc(p.name)}</i>${a(p.notes, 'Notes', p.nset)}${a(p.quiz, 'Questions', p.qset)}</span>`;
-        return (p.notes ? a(p.notes, p.name || (p.both ? 'Notes and questions' : 'Notes'), p.nset) : '') + (p.quiz ? a(p.quiz, p.name ? `Questions: ${p.name}` : 'Questions', p.qset) : '');
-      }).join('');
+        if (p.name && p.notes && p.quiz) return `<span class="pg-p"><i>${esc(p.name)}</i>${a(p.notes, 'Notes', p.nset)}${a(p.quiz, 'Questions', p.qset)}${more(p)}</span>`;
+        return (p.notes ? a(p.notes, p.name || (p.both ? 'Notes and questions' : 'Notes'), p.nset) : '') + (p.quiz ? a(p.quiz, p.name ? `Questions: ${p.name}` : 'Questions', p.qset) : '') + more(p);
+      }).join('') + (cards ? a(cards, 'Flashcards', T.pages[0].cset) : '') + (video ? a(video, 'Video') : '');
       const st = x.done ? null : state(x.id, tid);
       return `<p class="pg-t">${x.t.length > 1 ? `<i>${esc(T.name)}</i>` : ''}${links}${T.tracked && !x.done ? `<em class="pg-n${st && st.ok ? ' is-ok' : ''}" data-gon="${esc(x.id)}|${esc(tid)}">${esc(chip(st))}</em>` : ''}</p>`;
     }).join('');

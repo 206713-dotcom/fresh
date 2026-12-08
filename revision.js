@@ -11,6 +11,7 @@
   'use strict';
   const SUBJ = window.FRESH_REVISION_SUBJECTS || [], OTHER = { id: 'other', name: 'Other', hue: '#6b7a86', url: './', topics: [], papers: [] };
   const BY = Object.fromEntries(SUBJ.map((s) => [s.id, s])); BY.other = OTHER;
+  const SYL = window.FreshSyllabus || { left: () => [] };   // the parts of each topic (planner-syllabus.js)
   const KEY = 'fresh:revision', MOCKS = '2027-01-11';
   const app = document.getElementById('rvApp'); if (!app || !SUBJ.length) return;
 
@@ -41,6 +42,8 @@
       .concat((R.custom[sid] || []).map((c) => ({ id: c.id, name: c.name, n: 1, own: true })));
   }
   const topicName = (id) => { const t = topicsOf(id.split(':')[0]).find((x) => x.id === id); return t ? t.name : 'Topic'; };
+  // the parts of a topic the student left out of their mocks in the setup (planner-start.js)
+  const leftOut = (ids) => ids.flatMap((id) => SYL.left(R.topics[id.split(':')[0]], id));
 
   /* ---------- state ---------- */
   const SKIP = 4;   // topic states: 0 not started, 1 stuck, 2 nearly, 3 got it, 4 not in my mocks
@@ -196,9 +199,10 @@
     return `<li class="rv-s${x.done ? ' is-done' : ''}${late ? ' is-late' : ''}" style="--hue:${s.hue}">
       <label class="rv-tick"><input type="checkbox" data-sdone="${x.id}"${x.done ? ' checked' : ''}><span class="visually-hidden">Done: ${esc(label(x))}</span></label>
       <div class="rv-s-main"><span class="rv-s-sub">${at != null ? `<time>${clock(at)}</time> · ` : ''}${esc(s.name)}${late ? ' · missed' : ''}${x.pin && x.k !== 'own' ? ' · moved' : ''}</span><b>${esc(label(x))}</b>
+        ${(x.k === 'topic' || x.k === 'more') && leftOut(x.t).length ? `<small class="rv-left">Leave out: ${esc(leftOut(x.t).join(', '))}</small>` : ''}
         ${opts.full && hint(x) ? `<small>${esc(hint(x))}</small>` : ''}
         ${x.done && (x.k === 'topic' || x.k === 'more') ? `<span class="rv-rate" role="group" aria-label="How did it go?">${[[3, 'Got it'], [2, 'Nearly'], [1, 'Still stuck']].map(([v, l]) => `<button type="button" class="rv-r${v}${x.r === v ? ' is-on' : ''}" data-rate="${x.id}|${v}" aria-pressed="${x.r === v}">${l}</button>`).join('')}</span>` : ''}
-        ${go}<span class="rv-links">${!go && x.s !== 'other' ? `<a href="${esc(s.url)}">Revise on Fresh</a>` : ''}${pastPapers(s) && (x.k === 'paper' || opts.full) ? `<a href="${pastPapers(s)}" target="_blank" rel="noopener">Past papers</a>` : ''}</span>
+        ${go}<span class="rv-links">${!go && x.s !== 'other' && s.url ? `<a href="${esc(s.url)}">Revise on Fresh</a>` : ''}${pastPapers(s) && (x.k === 'paper' || opts.full) ? `<a href="${pastPapers(s)}" target="_blank" rel="noopener">Past papers</a>` : ''}</span>
       </div>
       <details class="rv-edit"><summary aria-label="Change this session">⋯</summary><div class="rv-edit-box">
         <label>Move to<input type="date" data-move="${x.id}" value="${x.d}" min="${t}"></label>
@@ -339,8 +343,8 @@
       const s = BY[sid], tps = topicsOf(sid), live = tps.filter((x) => stateOf(x.id) !== SKIP), n = live.filter((x) => stateOf(x.id) === 3).length, cov = new Set(R.plan.filter((x) => x.done && x.s === sid).flatMap((x) => x.t));
       const cnt = [3, 2, 1, 0, SKIP].map((v) => tps.filter((x) => stateOf(x.id) === v).length);
       return `<details class="pl-card rv-topics" style="--hue:${s.hue}"${subs.length === 1 || vTopics.open === sid ? ' open' : ''} data-sid="${sid}"><summary><span class="rv-dot"></span><b>${esc(s.name)}</b><span class="rv-mini">${cnt[0]} got it · ${cnt[1]} nearly · ${cnt[2]} stuck · ${cnt[3]} not started${cnt[4] ? ` · ${cnt[4]} skipped` : ''}</span><span class="rv-bar"><i style="width:${(n / Math.max(1, live.length) * 100).toFixed(0)}%"></i></span></summary>
-        <div class="rv-links rv-top-links"><a href="${esc(s.url)}">Revise ${esc(s.name)} on Fresh</a><a href="${pastPapers(s)}" target="_blank" rel="noopener">Cambridge ${s.code} past papers</a><button type="button" class="rv-linkbtn" data-allnew="${sid}">Reset ratings</button></div>
-        <ol class="rv-tlist">${tps.map((tp) => { const v = stateOf(tp.id); return `<li class="rv-t is-${v}"><span class="rv-tname">${esc(tp.name)}${cov.has(tp.id) ? ' <i class="rv-cov">✓ revised</i>' : ''}</span>
+        <div class="rv-links rv-top-links">${s.url ? `<a href="${esc(s.url)}">Revise ${esc(s.name)} on Fresh</a>` : ''}${pastPapers(s) ? `<a href="${pastPapers(s)}" target="_blank" rel="noopener">Cambridge ${s.code} past papers</a>` : ''}<button type="button" class="rv-linkbtn" data-allnew="${sid}">Reset ratings</button></div>
+        <ol class="rv-tlist">${tps.map((tp) => { const v = stateOf(tp.id); return `<li class="rv-t is-${v}"><span class="rv-tname">${esc(tp.name)}${cov.has(tp.id) ? ' <i class="rv-cov">✓ revised</i>' : ''}${v !== SKIP && leftOut([tp.id]).length ? `<small class="rv-left">Left out: ${esc(leftOut([tp.id]).join(', '))}</small>` : ''}</span>
           <span class="rv-rate" role="group" aria-label="${esc(tp.name)}: ${L[v]}">${[[3, 'Got it'], [2, 'Nearly'], [1, 'Stuck'], [SKIP, 'Not in mocks']].map(([k, l]) => `<button type="button" class="rv-r${k}${v === k ? ' is-on' : ''}" data-topic="${tp.id}|${k}" aria-pressed="${v === k}">${l}</button>`).join('')}</span>
           ${tp.own ? `<button type="button" class="pl-x" data-deltopic="${tp.id}" aria-label="Remove ${esc(tp.name)}">×</button>` : ''}</li>`; }).join('')}</ol>
         <form class="pl-add" data-addtopic="${sid}"><label class="visually-hidden" for="rvT-${sid}">Add a topic to ${esc(s.name)}</label><input id="rvT-${sid}" maxlength="80" placeholder="Add your own topic" autocomplete="off"><button class="pl-btn pl-btn-2" type="submit">Add</button></form>
