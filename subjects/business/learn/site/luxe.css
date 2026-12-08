@@ -587,3 +587,49 @@ html.dark:root body .bf-n { background: color-mix(in srgb, var(--bf-a, var(--acc
    light hue text on color-mix(hue 18%, --card) = 5.9–6.6:1. */
 html.dark:root body .tag,
 html.dark:root body .bt-vid { background: color-mix(in srgb, var(--hue, var(--green)) 18%, var(--card)); }
+
+/* ============ Daylight repair — part 5: the Study space room (#tool/focus) ============
+   Daylight only, and only inside .bt-room. Two measured faults on that room:
+
+   1. The chips. tools.css paints .bt-chip-dark as a see-through white tint with
+      cream text, but the .chip rule at line 131 above repaints every chip with
+      --lx-card (#fbfdf9, as theme.css:7 redefines it) at (0,3,2) and outranks it, so the pill went near-white
+      under cream text: 1.12:1 on all 14 unselected chips.
+   2. The room-card status line ("In use", "Unlock · N GIS Points") uses --a as
+      text on the card tint: 3.54:1 (purple) and 4.07:1 (pink).
+
+   Every rule below carries html.lx-on:root body, so Midnight (html.dark, where
+   luxe.js removes lx-on) is untouched. .bt-room exists only on this room, so the
+   boss arena's .bt-chip-dark buttons keep their own look. Nothing else changes:
+   the kickers, timer, badges, .seg, .btn, .bt-input, the note and the four link
+   chips below the room already pass and are left alone.
+
+   Known and deliberately NOT fixed here: the boss arena (.bt-arena, "Leave" /
+   "Back to the lobby" in tools.js) has the same 1.12:1 chip fault for the same
+   reason, outside .bt-room. It was broken before this block and is unchanged by
+   it; it needs its own ticket, scoped to .bt-arena. */
+
+/* ---------- P5.1: chips — the see-through white tint tools.css intends ----------
+   html.lx-on:root body .bt-room .chip is (0,4,2) and beats the (0,3,2) .chip
+   rule above plus app.css .chip (0,1,0) and .bt-chip-dark (0,1,0). */
+html.lx-on:root body .bt-room .chip { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .28); color: #f6efd8; }
+html.lx-on:root body .bt-room .chip:hover { background: rgba(255, 255, 255, .22); border-color: rgba(255, 255, 255, .5); color: #fff; }
+
+/* selected: the focus presets use .is-on; Ghost mode and the ambient sounds use
+   aria-pressed. (0,5,2) clears html.lx-on:root body .chip.is-on (0,4,2), the
+   color:#fff from theme.css:79 (0,4,2) and theme-shop's injected
+   html[data-theme] .chip.is-on (0,3,1). Same lime tools.css already intends. */
+html.lx-on:root body .bt-room .chip.is-on,
+html.lx-on:root body .bt-room .chip[aria-pressed="true"] { background: #e4eeb2; border-color: #e4eeb2; color: #132c27; }
+
+/* keep the brass keyboard ring: the global :focus-visible (app.css:25) is
+   repainted by theme.css to --lx-brass-lite, i.e. rgb(217,191,122) — stated
+   literally so a chip's own background can never swallow it. */
+html.lx-on:root body .bt-room .chip:focus-visible { outline: 3px solid #d9bf7a; outline-offset: 2px; }
+
+/* ---------- P5.2: room cards — the status line under each room ----------
+   Each .bt-rooms button sets its own --a, so one rule covers all three rooms.
+   Lightening --a 45% towards white keeps the room's hue and clears 4.5:1 with
+   margin on every card: purple 3.54 → ~8.0, pink 4.07 → ~8.2, green 5.97 → ~10.
+   Beats tools.css .bt-rooms span (0,1,1). */
+html.lx-on:root body .bt-room .bt-rooms button > span { color: color-mix(in srgb, var(--a) 45%, #fff); }
