@@ -10,22 +10,24 @@
 <title>IGCSE study hub | Fresh</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="home.css?v=19">
-<link rel="stylesheet" href="home-opening.css?v=8">
+<link rel="stylesheet" href="home-opening.css?v=12">
 <link rel="stylesheet" href="home-mascot.css?v=8">
 <link rel="preload" href="assets/home/fonts/bodoni-moda-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/home/fonts/bodoni-moda-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fresh-avatar.css?v=5" data-fresh-avatar-css>
 <link rel="icon" href="fresh.svg" type="image/svg+xml">
 <script defer src="search.js?v=3"></script>
 <script defer src="home.js?v=16"></script>
 <script defer src="fresh-shop.js?v=6"></script>
 <script defer src="home-mascot.js?v=11"></script>
-<script defer src="home-opening.js?v=12"></script>
+<script defer src="home-opening-stripes.js?v=2"></script>
+<script defer src="home-opening.js?v=15"></script>
 </head>
 <body class="fresh-home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <nav class="wrap topbar" aria-label="Main navigation">
-    <a class="brand" href="index.html"><img src="fresh.svg" width="36" height="36" alt=""> Fresh</a>
+    <a class="brand" href="index.html" aria-label="Fresh homepage"><img src="fresh.svg" width="36" height="36" alt=""><span>Fresh</span></a>
     <a href="index.html#subjects">Subjects</a>
     <a class="nav-beyond" href="beyond/">Beyond</a>
     <a class="nav-science" href="subjects/science.html">Science hub</a>
@@ -36,49 +38,46 @@
 </header>
 <main id="main">
 <section class="opening" aria-labelledby="hero-title">
-  <div class="roll-stage" data-roll-stage aria-hidden="true">
-    <span class="roll-shadow"></span>
-    <div class="roll-cube"><div class="roll-bob"><div class="roll-body">
-      <span class="roll-face roll-face-front"><svg viewBox="0 0 64 64"><g id="roll-logo"><path fill="#f6efd8" d="M16 18h31l-6 8H25v8h13l-6 8h-7v8h-9z"/><path fill="#e4eeb2" d="M37 35h12l-8 13H29z"/><path fill="#f6bb83" d="M46 15h7l-4 6h-7z"/></g></svg></span>
-      <span class="roll-face roll-face-back"><svg viewBox="0 0 64 64"><use href="#roll-logo"/></svg></span>
-      <span class="roll-face roll-face-right"><svg viewBox="0 0 64 64"><use href="#roll-logo"/></svg></span>
-      <span class="roll-face roll-face-left"><svg viewBox="0 0 64 64"><use href="#roll-logo"/></svg></span>
-      <span class="roll-face roll-face-top"><svg viewBox="0 0 64 64"><use href="#roll-logo"/></svg></span>
-      <span class="roll-face roll-face-bottom"><svg viewBox="0 0 64 64"><use href="#roll-logo"/></svg></span>
-    </div></div><img class="roll-fallback" src="fresh.svg" width="96" height="96" alt=""></div>
-  </div>
   <div class="wrap">
   <div class="opening-inner">
     <div class="opening-copy">
       <h1 id="hero-title">A fresh take<br>on <em>revision.</em></h1>
-      <p class="hero-lede">Clear notes, practice questions and interactive tools for <span data-count="igcse">13</span> IGCSE subjects, plus <span data-count="extras">Python and the Digital SAT</span>.</p>
-      <form class="finder" role="search" action="#subjects" data-finder>
-        <label class="finder-label" for="finder-input">Find your subject</label>
-        <div class="finder-field">
-          <svg class="finder-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-          <input id="finder-input" type="search" name="q" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Biology, 0478, flashcards…" aria-describedby="finder-hint">
-          <button class="finder-go" type="submit">Find</button>
-        </div>
-        <p class="finder-hint" id="finder-hint">Search by subject, syllabus code or feature, or <a href="#subjects">browse all <span data-count="total">16</span> subjects</a>.</p>
-        <div class="finder-results" id="finder-results" aria-live="polite"></div>
-      </form>
-      <div class="home-points-area">
-        <button class="gisp-button home-points" type="button" data-gis-points-trigger hidden>
-          <span class="home-points-icon" aria-hidden="true">✦</span>
-          <span class="home-points-label">
-            <span>GIS Points</span>
-            <small>View your activity</small>
-          </span>
-          <strong data-gisp-count>0</strong>
-          <span class="home-points-arrow" aria-hidden="true">↗</span>
-        </button>
-        <a class="home-shop" href="shop.html">
-          <span class="home-shop-avatar" data-fresh-avatar="sway" aria-hidden="true"></span>
-          <span class="home-shop-label"><span>Shop</span><small>Avatar, pets &amp; themes</small></span>
-        </a>
-        <a class="home-points-guide" href="points.html">How to earn points</a>
+    </div>
+    <div class="roll-stage" data-roll-stage aria-hidden="true">
+      <div class="subject-ribbon-layer" aria-hidden="true">
+        <svg class="subject-ribbon" xmlns="http://www.w3.org/2000/svg" width="2400" height="440" viewBox="0 0 2400 440" focusable="false">
+          <path id="subject-ribbon-path" d="M -520 342 C 10 342 190 325 800 250 S 1470 218 1900 210 S 2500 208 2920 210" fill="none" stroke="#f6bb83" stroke-width="88" stroke-linecap="round"/>
+          <text fill="#10271f" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="42" font-weight="900" letter-spacing="-.02em" dy="14">
+            <textPath href="#subject-ribbon-path" startOffset="88">MATHEMATICS  •  BIOLOGY  •  PHYSICS  •  PYTHON  •  CHEMISTRY  •  GEOGRAPHY  •  HISTORY  •  ECONOMICS  •  MUSIC  •  COMPUTER SCIENCE  •  MATHEMATICS  •  BIOLOGY  •  PHYSICS  •  PYTHON  •  CHEMISTRY  •  GEOGRAPHY  •  HISTORY  •  ECONOMICS  •  MUSIC  •  COMPUTER SCIENCE</textPath>
+          </text>
+        </svg>
       </div>
-      <a class="browse-link" href="#subjects">Browse subjects <span aria-hidden="true">↓</span></a>
+      <span class="roll-shadow"></span>
+      <div class="roll-cube"><div class="roll-bob"><div class="roll-body">
+        <span class="roll-face roll-face-front"><svg viewBox="0 0 64 64"><g id="roll-logo"><path fill="#f6efd8" d="M16 18h31l-6 8H25v8h13l-6 8h-7v8h-9z"/><path fill="#e4eeb2" d="M37 35h12l-8 13H29z"/><path fill="#f6bb83" d="M46 15h7l-4 6h-7z"/></g></svg></span>
+        <span class="roll-face roll-face-back"><svg viewBox="0 0 64 64"><use href="#roll-logo"/></svg></span>
+        <span class="roll-face roll-face-right"><svg viewBox="0 0 64 64"><use href="#roll-logo"/></svg></span>
+        <span class="roll-face roll-face-left"><svg viewBox="0 0 64 64"><use href="#roll-logo"/></svg></span>
+        <span class="roll-face roll-face-top"><svg viewBox="0 0 64 64"><use href="#roll-logo"/></svg></span>
+        <span class="roll-face roll-face-bottom"><svg viewBox="0 0 64 64"><use href="#roll-logo"/></svg></span>
+      </div></div><img class="roll-fallback" src="fresh.svg" width="96" height="96" alt=""></div>
+    </div>
+    <a class="browse-link" href="#subjects">Browse subjects <span aria-hidden="true">↓</span></a>
+    <div class="home-points-area">
+      <button class="gisp-button home-points" type="button" data-gis-points-trigger hidden>
+        <span class="home-points-icon" aria-hidden="true">✦</span>
+        <span class="home-points-label">
+          <span>GIS Points</span>
+          <small>View your activity</small>
+        </span>
+        <strong data-gisp-count>0</strong>
+        <span class="home-points-arrow" aria-hidden="true">↗</span>
+      </button>
+      <a class="home-shop" href="shop.html">
+        <span class="home-shop-avatar" data-fresh-avatar="sway" aria-hidden="true"></span>
+        <span class="home-shop-label"><span>Shop</span><small>Avatar, pets &amp; themes</small></span>
+      </a>
+      <a class="home-points-guide" href="points.html">How to earn points</a>
     </div>
   </div>
   </div>

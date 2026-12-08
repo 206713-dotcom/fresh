@@ -1,19 +1,14 @@
-// Fresh homepage opening: a 3D Fresh logo cube that falls as the page scrolls.
-// It starts level with the headline, falls in an arc beside the words while tumbling once, and lands on the edge of
-// the subjects sheet with the logo upright. A dotted trail shows where it will fall. Near the mouse it turns a little
-// to face it. The cube idea is from the homepage redesign by 206302-ship-it (huanghl0829-bit/fresh). Decorative only.
-// Frames are drawn only while something is still moving; with "reduce motion" the cube just rests at the top.
+// Fresh homepage opening: a 3D Fresh logo cube centered below the copy.
+// On scroll it descends in place, turns forward once, then rests near the stage bottom before the Browse control.
+// Near the mouse it turns a little to face it. Decorative only.
+// Frames are drawn only while something is still moving; with "reduce motion" the cube stays centered.
 (() => {
   const stage = document.querySelector('[data-roll-stage]');
   const cube = stage?.querySelector('.roll-cube');
   const body = stage?.querySelector('.roll-body');
   const shadow = stage?.querySelector('.roll-shadow');
   const opening = stage?.closest('.opening');
-  const wrap = opening?.querySelector('.wrap');
-  const title = opening?.querySelector('h1');
-  const header = document.querySelector('.site-header');
-  if (!stage || !cube || !body || !shadow || !wrap || !title || !header) return;
-  const copy = [...opening.querySelectorAll('.opening-copy > *')];
+  if (!stage || !cube || !body || !shadow || !opening) return;
 
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   const compact = matchMedia('(max-width: 760px)');
@@ -21,16 +16,10 @@
   const PITCH = -16;   // the resting pose: seen a little from above and from the left
   const YAW = -28;
   const clamp = (n, low, high) => Math.min(high, Math.max(low, n));
-  const dots = Array.from({ length: 15 }, (_, i) => {
-    const dot = document.createElement('i');
-    dot.className = 'roll-dot';
-    dot.style.setProperty('--q', ((i + 1) / 16).toFixed(3));
-    stage.insertBefore(dot, shadow);
-    return dot;
-  });
+  const smooth = (q) => q * q * (3 - 2 * q);
 
   let size = 0;
-  let from = [0, 0];      // top left of the cube at rest
+  let from = [0, 0];      // top left of the cube at the center of its stage
   let to = [0, 0];        // and when it has landed
   let end = 1;            // scroll distance of the whole fall
   let stageLeft = 0;
@@ -42,59 +31,36 @@
   let frame = 0;
   let needsMeasure = true;
 
-  // Sideways at a steady pace, downwards faster and faster: a thrown object's arc.
-  // It already has some downward speed at the start, so it never drifts up behind the header.
-  const along = (q) => [from[0] + (to[0] - from[0]) * q, from[1] + (to[1] - from[1]) * (.55 * q + .45 * Math.pow(q, 2.4))];
+  // Hold the visual center in place and let the cube gather downward speed through the short fall.
+  const along = (q) => [from[0], from[1] + (to[1] - from[1]) * (.75 * q + .25 * q * q)];
 
   function measure() {
-    const box = stage.getBoundingClientRect();
     size = cube.offsetWidth;
+    let reserve = 0;
+    stage.classList.add('is-placed');
+    if (compact.matches) {
+      stage.style.height = `${size * 2.025}px`;
+    } else {
+      // Reserve the avatar's measured visible rise, plus a small allowance for its leap and a taller hat.
+      reserve = Math.max(1.3, (Number.isFinite(window.FreshRoll?.rise) ? window.FreshRoll.rise : 1.1) + .22);
+      stage.style.height = `${(reserve + 1.55) * size}px`;
+    }
+    const box = stage.getBoundingClientRect();
     stageLeft = box.left;
     stageTop = box.top + scrollY;
-    // Where the words and buttons end (their content, not their full-width boxes)
-    const range = document.createRange();
-    let copyRight = 0;
-    let copyBottom = 0;
-    for (const element of copy) {
-      range.selectNodeContents(element);
-      const rect = range.getBoundingClientRect();
-      if (!rect.height) continue;
-      copyRight = Math.max(copyRight, rect.right - box.left);
-      copyBottom = Math.max(copyBottom, rect.bottom - box.top);
-    }
-    const edge = wrap.getBoundingClientRect().right - box.left;
-    const gap = Math.max(20, size * .3);
-    const over = .25 * size;   // turned in 3D, the cube looks about a quarter wider than its box on each side
-    // Standing on the top edge of the subjects sheet: its front corner dips just behind the sheet
-    const floor = box.height - 1.11 * size;
-    let fits = true;
+    const floor = box.height - 1.15 * size;
     if (compact.matches) {
-      // Phones: a short fall in the band below the words
-      from = [edge - size - over, Math.min(floor, copyBottom + 22)];
-      to = [Math.max(over + 8, from[0] - Math.min(1.7 * size, box.width * .4)), floor];
+      // Phones keep the mascot offstage and give the centered cube a short drop.
+      from = [(box.width - size) / 2, (box.height - size) / 2];
+      to = [from[0], Math.max(from[1] + .4 * size, floor)];
     } else {
-      // Wider screens: top level with the headline, right edge on the page's right margin; it lands further left,
-      // but never left of where the words end
-      // and low enough for the mascot sitting on it, hat and all, to clear the header (home-mascot.js says how tall it is)
-      const headerBottom = header.getBoundingClientRect().height;
-      const rise = window.FreshRoll?.rise || 0;
-      const top = Math.max(headerBottom + 28, title.getBoundingClientRect().top - box.top + over, rise ? headerBottom + 10 + rise * size : 0);
-      from = [edge - size - over, Math.min(floor, top)];
-      to = [Math.min(from[0], Math.max(copyRight + gap + over, from[0] - 2.1 * size)), floor];
-      fits = from[0] - over >= copyRight + gap;
+      // Keep the desktop cube centered beneath the copy and the personalized mascot above it.
+      from = [(box.width - size) / 2, reserve * size];
+      to = [from[0], floor];
     }
-    stage.classList.toggle('is-off', !fits);
-    stage.classList.toggle('is-live', motion.matches);
-
-    dots.forEach((dot, i) => {
-      const [x, y] = along((i + 1) / 16);
-      dot.style.left = `${(x + size / 2).toFixed(1)}px`;
-      dot.style.top = `${(y + size / 2).toFixed(1)}px`;
-    });
-    shadow.style.transform = `translate3d(${(to[0] - .3 * size).toFixed(1)}px, ${(box.height - .2 * size).toFixed(1)}px, 0)`;
-    // It lands when the subjects sheet has come about two fifths of the way up the screen
-    end = Math.max(220, stageTop + box.height - innerHeight * .62);
-    cube.classList.add('is-placed');
+    shadow.style.transform = `translate3d(${(to[0] - .3 * size).toFixed(1)}px, ${(to[1] + 1.03 * size).toFixed(1)}px, 0)`;
+    // Let the cube finish its short descent within the first 55% of its physical travel.
+    end = Math.max(12, .55 * (to[1] - from[1]));
     window.FreshRoll = Object.assign(window.FreshRoll || {}, { stage, along, size, end, left: stageLeft + scrollX, top: stageTop, remeasure: scheduleMeasure });
   }
 
@@ -107,8 +73,15 @@
     const live = motion.matches;
     const y = scrollY;   // read before anything below is moved, so the browser need not lay the page out again to answer
     const target = live ? clamp(y / end, 0, 1) : 0;
-    // Glide towards the scroll position, and towards the mouse, instead of jumping
-    progress = progress === null || Math.abs(target - progress) < .0005 ? target : progress + (target - progress) * .14;
+    // Reduced motion returns directly to the exact centered rest pose.
+    if (!live) {
+      progress = 0;
+      tilt = [0, 0];
+      tiltTo = [0, 0];
+    } else {
+      // Glide towards the scroll position and pointer tilt instead of jumping.
+      progress = progress === null || Math.abs(target - progress) < .0005 ? target : progress + (target - progress) * .14;
+    }
     const aim = live ? tiltTo : [0, 0];
     let turning = false;
     tilt = tilt.map((value, i) => {
@@ -116,13 +89,13 @@
       turning = true;
       return value + (aim[i] - value) * .12;
     });
-    if (progress !== target || turning) frame = requestAnimationFrame(paint);
+    if (live && (progress !== target || turning)) frame = requestAnimationFrame(paint);
 
     at = along(progress);
     cube.style.transform = `translate3d(${at[0].toFixed(2)}px, ${at[1].toFixed(2)}px, 0)`;
-    // One full tumble about a slanted axis, eased at both ends, so it lands exactly as it started
-    const spin = -360 * progress * progress * (3 - 2 * progress);
-    body.style.transform = `rotate3d(.45, .2, 1, ${spin.toFixed(2)}deg) rotateX(${(PITCH + tilt[1]).toFixed(2)}deg) rotateY(${(YAW + tilt[0]).toFixed(2)}deg)`;
+    // A single end-over-end turn about screen X returns the cube to its logo-up resting pose.
+    const spin = 360 * smooth(progress);
+    body.style.transform = `rotateX(${(PITCH + tilt[1] - spin).toFixed(2)}deg) rotateY(${(YAW + tilt[0]).toFixed(2)}deg)`;
     stage.style.setProperty('--p', progress.toFixed(3));
     stage.classList.toggle('is-resting', live && progress === 0);
     window.FreshRoll?.paint?.(progress, at, size, live, tilt, y);
