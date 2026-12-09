@@ -138,15 +138,10 @@ const MODELS = [
 ];
 const BLUE = '11, 74, 170', ORANGE = '240, 140, 40';
 function isPrime(n) { if (n < 2) return false; if (n % 2 === 0) return n === 2; for (let d = 3; d * d <= n; d += 2) if (n % d === 0) return false; return true; }
-function drawModel(cv, id) {
-  const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
-  const W = Math.max(1, Math.round(r.width)), H = Math.max(1, Math.round(r.height));
-  cv.width = W * dpr; cv.height = H * dpr;
-  const g = cv.getContext('2d');
-  g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  g.clearRect(0, 0, W, H);
-  const cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.46;
-  const dot = (x, y, rad, col, a) => { g.fillStyle = `rgba(${col}, ${a})`; g.beginPath(); g.arc(x, y, rad, 0, 6.2832); g.fill(); };
+/** The dots of a pattern in a W × H box: [x, y, radius, blue?, alpha]. The entrance film lands its dots on these. */
+function modelDots(id, W, H) {
+  const out = [], cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.46;
+  const dot = (x, y, rad, col, a) => out.push([x, y, rad, col === BLUE ? 1 : 0, a]);
   if (id === 'golden') {
     const N = 1500, step = R / Math.sqrt(N);
     for (let n = 1; n <= N; n++) {
@@ -167,12 +162,24 @@ function drawModel(cv, id) {
       if ((k & (n - k)) === 0) dot(cx + (k - n / 2) * s, top + n * s * 0.866, Math.max(0.9, s * 0.42), n % 32 > 15 ? ORANGE : BLUE, 0.78);
     }
   } else {
-    const N = 200, P = i => [cx + R * Math.cos(-Math.PI / 2 + 2 * Math.PI * i / N), cy + R * Math.sin(-Math.PI / 2 + 2 * Math.PI * i / N)];
+    for (let i = 0; i < 200; i++) dot(cx + R * Math.cos(-Math.PI / 2 + 2 * Math.PI * i / 200), cy + R * Math.sin(-Math.PI / 2 + 2 * Math.PI * i / 200), 1.8, i % 25 === 0 ? ORANGE : BLUE, 0.85);
+  }
+  return out;
+}
+function drawModel(cv, id) {
+  const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+  const W = Math.max(1, Math.round(r.width)), H = Math.max(1, Math.round(r.height));
+  cv.width = W * dpr; cv.height = H * dpr;
+  const g = cv.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, W, H);
+  if (id === 'cardioid') {
+    const N = 200, cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.46, P = i => [cx + R * Math.cos(-Math.PI / 2 + 2 * Math.PI * i / N), cy + R * Math.sin(-Math.PI / 2 + 2 * Math.PI * i / N)];
     g.strokeStyle = `rgba(${BLUE}, 0.32)`; g.lineWidth = 0.8; g.beginPath();
     for (let i = 0; i < N; i++) { const [x1, y1] = P(i), [x2, y2] = P((2 * i) % N); g.moveTo(x1, y1); g.lineTo(x2, y2); }
     g.stroke();
-    for (let i = 0; i < N; i++) { const [x1, y1] = P(i); dot(x1, y1, 1.8, i % 25 === 0 ? ORANGE : BLUE, 0.85); }
   }
+  for (const [x, y, rad, blue, a] of modelDots(id, W, H)) { g.fillStyle = `rgba(${blue ? BLUE : ORANGE}, ${a})`; g.beginPath(); g.arc(x, y, rad, 0, 6.2832); g.fill(); }
 }
 function heroModel(ctx) {
   const cv = h('canvas', {class: 'qh-cv', role: 'img'});
@@ -191,6 +198,9 @@ function heroModel(ctx) {
   chips.append(...MODELS.map(m => h('button', {type: 'button', dataset: {m: m.id}, 'aria-pressed': 'false', on: {click: () => show(m.id)}}, m.chip)));
   const box = h('div', {class: 'qh-model'}, h('div', {class: 'qh-cvbox'}, cv), h('div', {class: 'qh-mctl'}, name, chips));
   requestAnimationFrame(() => show(cur));
+  // the entrance film (js/intro.js) lands on this pattern: where it is and its dots
+  window.VXHero = () => { const r = cv.getBoundingClientRect(); return {rect: r, dots: modelDots(cur, Math.round(r.width), Math.round(r.height))}; };
+  ctx.onCleanup(() => { delete window.VXHero; });
   let w = 0;
   const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(es => { const nw = Math.round(es[0].contentRect.width); if (nw && nw !== w) { w = nw; drawModel(cv, cur); } }) : null;
   ro?.observe(cv);

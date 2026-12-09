@@ -455,3 +455,24 @@ a.chip:hover { border-color: var(--accent); color: var(--accent); }
 .imo-hero .btn-secondary, :root[data-theme] .imo-hero .btn-secondary { background: rgb(255 255 255 / 0.08); border-color: rgb(255 255 255 / 0.3); color: #fff; }
 .imo-hero .btn-ghost, .imo-hero a:not(.btn) { color: #cfe0f5; }
 .imo-art { height: auto; aspect-ratio: 1; max-width: 300px; object-fit: cover; }
+
+/* ---------- Entrance film (js/intro.js), as Quilio's ---------- */
+#intro { display: none; }
+html.intro #intro { display: block; position: fixed; inset: 0; z-index: 400; background: #fff; overflow: hidden; cursor: pointer; }
+html.intro body { overflow: hidden; }
+#introSky { position: absolute; inset: 0; opacity: 0; background: radial-gradient(70vmax 70vmax at 92% -20%, rgba(255, 247, 224, .9), rgba(255, 247, 224, 0) 60%), linear-gradient(180deg, #3f97e8 0%, #7cc1f7 34%, #bfe3ff 68%, #eaf6ff 100%); }
+#introGL { position: absolute; inset: 0; width: 100%; height: 100%; }
+#introFlash { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, #fff 0%, #fff 30%, rgba(255, 255, 255, .8) 100%); }
+#introCap { position: absolute; left: 0; right: 0; bottom: 11vh; margin: 0; text-align: center; color: #06203c; opacity: 0; transform: translateY(10px); transition: opacity .16s ease, transform .16s ease; pointer-events: none; }
+#introCap.on, #introEq.on { opacity: 1; transform: none; }
+#introCap b { display: block; font: 300 clamp(52px, 9vw, 124px)/1 var(--display); letter-spacing: -.02em; }
+#introCap span { font: 500 13px/1.4 var(--display); letter-spacing: .16em; text-transform: uppercase; color: #0b3566; }
+#introEq { position: absolute; left: max(24px, 5vw); top: 14vh; margin: 0; display: grid; gap: 6px; color: #0a2440; font: italic 400 clamp(14px, 1.5vw, 19px)/1.35 'Source Serif 4', Georgia, serif; opacity: 0; transform: translateX(-8px); transition: opacity .2s ease, transform .2s ease; pointer-events: none; }
+#introEq span { display: block; }
+#introEq span:last-child { font-style: normal; font-size: .8em; letter-spacing: .04em; color: #2c4a69; }
+#introHud { position: absolute; right: max(20px, 4vw); top: 14vh; margin: 0; color: #0b3566; font: 500 12px/1.4 var(--display); letter-spacing: .12em; font-variant-numeric: tabular-nums; white-space: pre; pointer-events: none; }
+#introSkip { position: absolute; right: 20px; bottom: 18px; height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(10, 36, 64, .2); background: rgba(255, 255, 255, .7); font: 500 13px var(--display); color: var(--ink-2); }
+@media (max-width: 700px) {
+  #introEq { top: 9vh; left: 16px; font-size: 14px; }
+  #introHud { top: auto; bottom: 22px; left: 16px; right: auto; font-size: 10.5px; }
+}
