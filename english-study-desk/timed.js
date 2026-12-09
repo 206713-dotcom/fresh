@@ -110,7 +110,8 @@ function timedView() {
       <p id="timed-poem" hidden></p>
       <details id="poem-reader" hidden>
         <summary>Read the poem</summary>
-        <pre id="poem-text"></pre>
+        <pre id="poem-text" data-reading-glossary="poem-definitions"></pre>
+        <details class="reading-glossary" id="poem-definitions" hidden><summary>Words in context</summary></details>
         <p id="poem-source" hidden><a>Text source</a> · Compare wording and line breaks with your anthology edition.</p>
         <div id="poem-local" hidden>
           <p>The text for this poem is supplied by your copy of the anthology. Paste it to keep it alongside the questions on this device.</p>
@@ -120,7 +121,17 @@ function timedView() {
         </div>
       </details>
       <p id="timed-skill" class="timed-skill"></p>
-      <div id="timed-passage" class="example model" hidden></div>
+      <div id="timed-passage" data-reading-glossary="passage-definitions" class="example model" hidden></div>
+      <details class="reading-glossary" id="passage-definitions" hidden><summary>Words in context</summary></details>
+      <p id="hullabaloo-links" hidden><a href="#timed/bank-hullabaloo">Browse 400 chapter questions</a> · <a href="https://www.litcharts.com/lit/hullabaloo-in-the-guava-orchard/quotes">Chapter quotation reference</a></p>
+      <label id="hullabaloo-chapter-choice" hidden>Jump to chapter <select id="hullabaloo-chapter"></select></label>
+      <details id="hullabaloo-extract" hidden>
+        <summary>Use a passage from your copy</summary>
+        <p id="hullabaloo-extract-help"></p>
+        <label>Passage from your copy <textarea id="hullabaloo-extract-input" rows="5" maxlength="20000"></textarea></label>
+        <div class="actions"><button id="save-hullabaloo-extract" class="secondary" type="button">Save passage on this device</button><button id="remove-hullabaloo-extract" class="secondary" type="button">Remove saved passage</button></div>
+        <p id="hullabaloo-extract-status" role="status"></p>
+      </details>
       <h2 id="timed-prompt" tabindex="-1"></h2>
       <div class="actions">
         <button id="next-question" class="secondary" type="button">Change question</button>
@@ -219,8 +230,41 @@ function wireTimed(section) {
     const text = entry?.text || poemInput.value;
     $("#poem-text").textContent = text;
     $("#poem-text").hidden = !text;
+    renderReadingGlossary($("#poem-definitions"), text);
     poemReader.open = Boolean(text);
   }
+
+  function showPassage() {
+    const item = currentItem();
+    const passage = $("#timed-passage");
+    const chapter = item.chapter;
+    const extract = chapter ? savedPoemText("hullabaloo/" + chapter) : "";
+    passage.hidden = !item.passage;
+    passage.textContent = (item.passage || "") + (extract ? "\n\nPassage from your copy\n" + extract : "");
+    renderReadingGlossary($("#passage-definitions"), passage.textContent);
+    $("#hullabaloo-extract").hidden = !chapter;
+    $("#hullabaloo-links").hidden = !chapter;
+    $("#hullabaloo-extract").open = false;
+    $("#hullabaloo-extract-input").value = extract;
+    $("#hullabaloo-extract-help").textContent = chapter
+      ? "Paste a short passage from Chapter " + chapter + ". It will appear with the question and stay on this device."
+      : "";
+    $("#hullabaloo-extract-status").textContent = "";
+  }
+
+  function updateExtract(text) {
+    const chapter = currentItem().chapter;
+    if (!chapter) return;
+    const savedLocally = savePoemText("hullabaloo/" + chapter, text);
+    showPassage();
+    $("#hullabaloo-extract").open = true;
+    $("#hullabaloo-extract-status").textContent = text
+      ? (savedLocally ? "Passage saved on this device." : "Passage available for this session.")
+      : "Saved passage cleared.";
+  }
+
+  $("#save-hullabaloo-extract").onclick = () => updateExtract($("#hullabaloo-extract-input").value.trim());
+  $("#remove-hullabaloo-extract").onclick = () => updateExtract("");
 
   $("#save-poem").onclick = () => {
     const {poemKey} = currentItem();
@@ -293,9 +337,10 @@ function wireTimed(section) {
     $("#timed-poem").textContent = question.text || "";
     showPoem();
     $("#anthology-mode").toggleAttribute("aria-current",Boolean(question.text));
-    const passage = $("#timed-passage");
-    passage.hidden = !question.passage;
-    passage.textContent = question.passage || "";
+    showPassage();
+    const chapterBank = session.topic === "bank-hullabaloo";
+    $("#hullabaloo-chapter-choice").hidden = !chapterBank;
+    if (chapterBank) $("#hullabaloo-chapter").value = String(question.chapter);
     prompt.textContent = question.prompt;
     $("#timed-hint").textContent = question.hint;
     $("#timed-help").open = false;
@@ -368,6 +413,9 @@ function wireTimed(section) {
     persist();
     $("#target-status").textContent = storageFailed ? "Saved for this session." : "Improvement saved.";
   };
+  const chapterSelect = $("#hullabaloo-chapter");
+  chapterSelect.append(...setTextGuides.hullabaloo.entries.map(([unit,title]) => new Option(unit + " · " + title, unit)));
+  chapterSelect.onchange = () => changeQuestion("bank-hullabaloo", (Number(chapterSelect.value) - 1) * hullabalooAngles.length);
   select.onchange = () => changeQuestion(select.value, 0);
   $("#timed-task").onchange = event => changeQuestion(session.topic,Number(event.target.value));
   $("#next-question").onclick = () => {

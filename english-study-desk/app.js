@@ -86,7 +86,9 @@ function syllabus() {
 function lessonView(id) {
   const [category,lessonId,title,explanation,example,prompt,answer] = lesson(id);
   const complete = saved.lessons.includes(lessonId);
-  return panel("Learn the skill",'<p>'+explanation+'</p><div class="steps" aria-label="Study sequence"><span>Read the task</span><span>Pick a detail</span><span>Explain your choice</span></div><h3>Worked example</h3><div class="example">'+example+'</div><h3>Try it</h3><p>'+prompt+'</p><details><summary>Reveal a sample response</summary><p>'+answer+'</p></details><p id="lesson-status" aria-live="polite">'+(complete?"Completed":"")+'</p><div class="actions"><button id="complete" class="primary" type="button" '+(complete?"disabled":"")+'>Mark complete</button><a class="secondary" href="#practice/'+category+'">Practise '+cat(category).title.toLowerCase()+'</a></div>');
+  const steps = lessonTeaching[lessonId];
+  const teaching = steps ? '<h3>How to apply it</h3><ol>' + steps.map(step=>'<li><p>'+step+'</p></li>').join("") + '</ol>' : '';
+  return panel("Learn the skill",'<p>'+explanation+'</p>'+teaching+'<h3>Worked example</h3><div class="example">'+example+'</div><h3>Try it</h3><p>'+prompt+'</p><details><summary>Reveal a sample response</summary><p>'+answer+'</p></details><p id="lesson-status" aria-live="polite">'+(complete?"Completed":"")+'</p><div class="actions"><button id="complete" class="primary" type="button" '+(complete?"disabled":"")+'>Mark complete</button><a class="secondary" href="#practice/'+category+'">Practise '+cat(category).title.toLowerCase()+'</a></div>');
 }
 
 function lessonList(category) {

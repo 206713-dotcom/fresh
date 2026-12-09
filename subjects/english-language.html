@@ -38,11 +38,11 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
 <link rel="stylesheet" href="../gis-points.css?v=6">
 <script src="../gis-points.js?v=9" defer></script>
 <script src="../fresh-class.js?v=1" data-subject="english-language" defer></script>
-<link rel="stylesheet" href="english/study.css?v=rotation-controls">
+<link rel="stylesheet" href="english/study.css?v=question-parts">
 <script src="english/studio-navigation.js?v=paper-mocks" defer></script>
 <link rel="stylesheet" href="../photo-ocr/photo-ocr.css?v=1">
 <script src="../photo-ocr/answer-import.js?v=1" defer></script>
-<script type="module" src="english/study.mjs?v=editable-draft"></script>
+<script type="module" src="english/study.mjs?v=comprehension-papers"></script>
 <link rel="stylesheet" href="../fresh-subject-header.css?v=text-return">
 <link rel="stylesheet" href="english/devices.css?v=devices1">
 <link rel="stylesheet" href="english/theme.css?v=en1">
@@ -292,7 +292,7 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
       <p>Read the source and draft your response. Your work is saved in this browser.</p>
     </div>
     <a href="../study-workspaces/?subject=language#desk" class="button">Explore the writing workshop</a>
-<div class="desk-task actions"><label for="task">Practice task</label><select id="task"></select><button id="desk-new-question" type="button">New question</button></div>
+<div class="desk-task actions"><label for="task">Practice task</label><select id="task"></select><button id="desk-new-question" type="button">New question</button><a href="?task=comprehension-clock-museum-1#practice" data-exam-help>Open the Question 1 bank</a></div>
     <div class="desk-bar"><div class="desk-time"><span>Time remaining</span><span id="timer" role="timer"></span></div><span id="words"></span></div>
     <p id="completion" role="status"></p>
     <details class="reading-settings" data-exam-help><summary>Reading and writing display</summary>
@@ -312,7 +312,7 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
     </div>
     <div class="workspace desk-workspace">
       <article class="panel desk-source" id="desk-source">
-        <p class="eyebrow" id="task-meta"></p><h3 id="task-title"></h3><p id="prompt"></p><p class="note" id="task-objectives" data-exam-help></p>
+        <p class="eyebrow" id="task-meta"></p><h3 id="task-title"></h3><div id="prompt"></div><p class="note" id="task-objectives" data-exam-help></p>
         <div id="source-panel"><h4>Source text</h4><div id="source" class="source"></div></div>
       </article>
       <article class="panel desk-write" id="desk-write">

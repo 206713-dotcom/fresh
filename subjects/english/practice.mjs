@@ -1,3 +1,4 @@
+import { comprehensionBank, comprehensionTask } from './comprehension.mjs';
 import { languageEssays } from './large-practice.mjs';
 import { extraDeskTasks } from './expanded-bank.mjs';
 const harbour = `At six on Saturday, the harbour gates were already open. Volunteers had moved the repair workshop indoors after overnight rain. The new hall was harder to find, so Mina chalked arrows on the pavement. By noon, thirty bicycles had been repaired. She counted the untouched bicycles twice before deciding to keep the doors open another hour.
@@ -46,10 +47,14 @@ export const papers = [
 ];
 
 const exercises = [
-  { id: 'comprehension', paper: 'p1', number: '1', title: 'Comprehension', marks: 4, timing: 5, source: harbour,
-    prompt: 'Why was the workshop moved? Give two details about the response to the change. What does Mina’s decision at noon suggest about her attitude?',
-    example: 'It had rained overnight (1). The volunteers put the workshop inside the hall (1), and Mina marked the route with arrows (1). Mina is determined to help the remaining cyclists (1).',
-    criteria: [['Reading', 4, 'Award one mark per distinct valid point: rain; indoor location; arrows to guide visitors; a supported inference that Mina wanted to help those still waiting. Accept equivalent wording.']] },
+  comprehensionTask('comprehension', 'Comprehension', harbour, [
+    ['Why was the repair workshop moved indoors?', 1, 'It had rained overnight.'],
+    ['Explain in your own words why the chalk arrows alone were insufficient and how Mina responded.', 4, 'People following the old notice could reach the locked shed and never see the arrows. Mina sent a helper to the gate to redirect people arriving from the other direction.'],
+    ['Give two details about what had happened by noon.', 2, 'Thirty bicycles had been repaired. Mina counted the untouched bicycles twice. Accept her decision to extend the session as an alternative.'],
+    ['Give two reasons why work on loose brakes had to stay inside the hall.', 2, 'The volunteers needed a bicycle stand and enough light.'],
+    ['Explain how the organisers adapted the workshop to different needs. Give three examples and explain why each was useful.', 6, 'The helper redirected people who could miss the arrows; Mina found out which owners needed bicycles by Monday, so urgent jobs could be identified; the team gave accurate times or stored a non-urgent bicycle somewhere dry, so owners could plan. Accept other supported examples.'],
+    ['(i) Explain what the man with two wheels had done before reaching the hall [2]. (ii) What does his arrival help Mina and the reader understand about the directions? Explain using the text [3].', 5, 'He had walked past the hall twice while carrying the wheels. His experience makes it clear that signs only help people who see them. A person can get close to the right building and still miss the entrance, making direct help worthwhile.'],
+  ]),
   { id: 'summary', paper: 'p1', number: '2(a)', title: 'Selective summary', marks: 15, timing: 18, target: [0,120], source: library,
     prompt: 'Summarise the ways the station library makes its services easier to access. Write in continuous prose, in your own words as far as possible, using no more than 120 words.',
     example: 'Later opening gives students a place to study and lets people who finish work late visit. Better lighting makes the study room usable at night. Visitors can borrow tablets, reserve desks when home internet is poor and get help with digital paperwork. The station location avoids an extra bus fare, and deliveries serve people who struggle to travel. Workshops are free, tools can be borrowed, and visitors can now move between shelves more easily.',
@@ -130,7 +135,7 @@ const compositionBands = [
   '21–24: precise vocabulary, purposeful sentence variety, consistent register and high accuracy. 17–20: mostly precise and accurate with range. 13–16: some precision and variety with generally secure control. 9–12: straightforward expression with uneven control. 5–8: limited range and frequent errors. 1–4: substantial imprecision or errors impede meaning. 0: no creditable content.',
 ];
 
-export const rubricVersion = 'Fresh 0500 practice · 2027 specimen v2 adaptation';
+export const rubricVersion = 'Fresh 0500 practice · 2027 specimen v3 adaptation';
 const objectiveMap = {
   comprehension: ['R1','R2','R5'],
   summary: ['R1','R2','R5','W1','W2','W3'],
@@ -144,7 +149,7 @@ const objectiveMap = {
 };
 const compositionObjectives = ['W1','W2','W3','W4','W5'];
 
-export const tasks = [...exercises, ...extraDeskTasks, ...languageEssays()].map(task => {
+export const tasks = [...exercises, ...comprehensionBank(), ...extraDeskTasks, ...languageEssays()].map(task => {
   const bands = task.marks === 40 ? compositionBands : bandGuides[task.id]
     ?? (task.id.startsWith('section-0500-directed-') ? bandGuides.directed : []);
   return {
