@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reactivity Royale · Quilio Games | Fresh</title>
+<link rel="icon" href="../../../fresh.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Reactivity Royale: the Cambridge IGCSE 0620 reactivity series (K Na Ca Mg Al C Zn Fe H Cu Ag Au) as arena duels.
+   Displacement from salts and oxides, cold water, dilute acid, extraction method, and which is more reactive. */
+:root{--bg:#0a0d1c;--panel:#131834;--panel2:#1a2046;--line:#2b3368;--ink:#eef1ff;--dim:#98a2d4;--gold:#ffc24d;--hot:#ff5d73;--ok:#5fe3a1;--vio:#a06bff;--cy:#52d6ff;
+  --fd:"Chakra Petch",system-ui,sans-serif;--fb:"IBM Plex Sans",system-ui,sans-serif;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+[hidden]{display:none!important}
+body{font:16px/1.5 var(--fb);background:radial-gradient(ellipse 80% 50% at 50% -10%,#2a2f7a 0%,transparent 70%),radial-gradient(ellipse 60% 40% at 100% 100%,#3a1a5e 0%,transparent 70%),var(--bg);background-attachment:fixed;min-height:100vh}
+.wrap{max-width:1080px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:14px}
+.topnav{display:flex;gap:8px;flex-wrap:wrap;font-size:14px}
+.topnav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 14px}
+.topnav a:hover{border-color:var(--cy)}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+h1{font:700 clamp(30px,5vw,42px)/1 var(--fd);margin:0;letter-spacing:.03em;text-transform:uppercase}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),#ff7a59);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 small{display:block;font:400 15px/1.4 var(--fb);color:var(--dim);text-transform:none;letter-spacing:0;margin-top:8px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{display:flex;flex-direction:column;align-items:center;gap:1px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:7px 14px;min-width:76px}
+.stat b{font:700 20px/1.2 var(--fd);font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+#sScore{color:var(--gold)} #sLives{color:var(--hot);letter-spacing:.1em}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1fr) 250px}}
+.panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 14px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.05);min-width:0}
+.ph{font:600 12px/1 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:flex;justify-content:space-between;gap:8px;margin-bottom:12px}
+.ph b{color:var(--cy);font-weight:500}
+
+/* the storm = the timer */
+.storm{height:8px;border-radius:6px;background:#0a0d1c;border:1px solid var(--line);overflow:hidden;margin-bottom:12px}
+.storm i{display:block;height:100%;width:100%;border-radius:6px;background:linear-gradient(90deg,var(--vio),var(--hot));transform-origin:left}
+.storm.run i{animation:drain var(--t,10s) linear forwards}
+@keyframes drain{to{transform:scaleX(0)}}
+
+/* arena */
+.arena{position:relative;height:clamp(250px,42vw,330px);border-radius:16px;overflow:hidden;border:1px solid var(--line);
+  background:radial-gradient(ellipse 60% 55% at 50% 45%,rgba(255,255,255,.10),transparent 70%),linear-gradient(180deg,#0d1130 0%,#151a45 55%,#0b0e26 100%);
+  display:flex;align-items:center;justify-content:space-around;padding:0 4% 56px}
+.arena::before{content:"";position:absolute;left:-30%;right:-30%;bottom:-10%;height:70%;transform:perspective(420px) rotateX(64deg);transform-origin:50% 100%;
+  background-image:linear-gradient(rgba(82,214,255,.28) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(82,214,255,.28) 1.5px,transparent 1.5px);background-size:46px 46px;
+  -webkit-mask-image:linear-gradient(transparent,#000 60%);mask-image:linear-gradient(transparent,#000 60%)}
+.arena::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 70px 18px rgba(160,107,255,.85),inset 0 0 0 3px rgba(255,93,115,.6);opacity:0}
+.arena.run::after{animation:close var(--t,10s) ease-in forwards}
+@keyframes close{to{opacity:1}}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.vs{position:relative;z-index:1;font:700 clamp(22px,4vw,34px)/1 var(--fd);color:var(--gold);text-shadow:0 0 18px rgba(255,194,77,.6);letter-spacing:.06em}
+.tok{position:relative;z-index:2;width:clamp(92px,21vw,150px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;flex:none;
+  background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.85) 0 5%,transparent 20%),radial-gradient(circle at 35% 30%,var(--c1),var(--c2) 78%);
+  box-shadow:inset 0 -10px 22px rgba(0,0,0,.4),inset 0 5px 10px rgba(255,255,255,.4),0 18px 34px rgba(0,0,0,.55),0 0 0 5px rgba(255,255,255,.07),0 0 40px -6px var(--c1)}
+.tok::after{content:"";position:absolute;left:14%;right:14%;top:104%;height:12%;border-radius:50%;background:rgba(0,0,0,.5);filter:blur(6px)}
+.tok b{font:700 clamp(26px,6vw,46px)/1 var(--fd);color:#14171f;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.tok.lt b{color:#f2f4f8;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.tok.sol{box-shadow:inset 0 -14px 26px rgba(0,0,0,.3),inset 0 0 0 6px rgba(255,255,255,.28),0 18px 34px rgba(0,0,0,.55),0 0 40px -6px var(--c1)}
+.tok.ox{border-radius:38% 46% 42% 50%/46% 40% 52% 44%}
+.tok span{position:absolute;top:calc(100% + 24px);left:50%;transform:translateX(-50%);width:max-content;max-width:42vw;text-align:center;font:500 15px/1.2 var(--fb);color:var(--ink)}
+.arena.hit .L{animation:dash .7s cubic-bezier(.5,0,.3,1)} .arena.hit .R{animation:ko .7s forwards}
+.arena.hitR .R{animation:dashR .7s cubic-bezier(.5,0,.3,1)} .arena.hitR .L{animation:koL .7s forwards}
+.arena.miss .L{animation:bump .7s cubic-bezier(.5,0,.3,1)} .arena.miss .R{animation:shield .7s}
+.arena.bad{animation:shake .4s}
+@keyframes dash{45%{transform:translateX(min(24vw,190px)) scale(1.1)}}
+@keyframes dashR{45%{transform:translateX(max(-24vw,-190px)) scale(1.1)}}
+@keyframes ko{0%,40%{transform:none}60%{transform:translateX(30px) rotate(16deg) scale(.92)}100%{transform:translateX(14px) rotate(9deg) scale(.9);filter:grayscale(.85) brightness(.55)}}
+@keyframes koL{0%,40%{transform:none}60%{transform:translateX(-30px) rotate(-16deg) scale(.92)}100%{transform:translateX(-14px) rotate(-9deg) scale(.9);filter:grayscale(.85) brightness(.55)}}
+@keyframes bump{40%{transform:translateX(min(15vw,120px))}58%{transform:translateX(min(6vw,50px)) rotate(-8deg)}}
+@keyframes shield{40%{box-shadow:0 0 0 10px rgba(82,214,255,.7),0 0 50px 10px rgba(82,214,255,.6)}}
+@keyframes shake{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+
+.q{font:500 clamp(18px,2.6vw,22px)/1.4 var(--fb);margin:16px 2px 12px;min-height:2.8em}
+.q b{color:var(--gold);font-weight:600}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;font:600 17px/1.3 var(--fb);
+  background:linear-gradient(180deg,#27307a,#1d2560);border:1px solid #3f4aa6;box-shadow:0 6px 0 #121740,0 12px 24px rgba(0,0,0,.3);transition:transform .12s,box-shadow .12s}
+.opt kbd{font:700 13px var(--fd);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.12);flex:none}
+.opt:hover{transform:translateY(-2px)} .opt:active{transform:translateY(4px);box-shadow:0 2px 0 #121740}
+.opt:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.opt[disabled]{cursor:default;transform:none;opacity:.55}
+.opt.right{opacity:1;background:linear-gradient(180deg,#1f8a5c,#176b47);border-color:var(--ok);box-shadow:0 6px 0 #0d3f2a}
+.opt.wrong{opacity:1;background:linear-gradient(180deg,#a3364a,#7d2437);border-color:var(--hot);box-shadow:0 6px 0 #4a1320}
+.fb{margin-top:14px;border-radius:14px;padding:14px 16px;border:1px solid var(--line);background:#0e1230;display:flex;flex-direction:column;gap:8px;border-left:4px solid var(--ok)}
+.fb.no{border-left-color:var(--hot)}
+.fb h3{margin:0;font:700 19px/1.2 var(--fd);letter-spacing:.04em;color:var(--ok)} .fb.no h3{color:var(--hot)}
+.fb p{margin:0}
+.eq{font:600 17px/1.4 var(--fd);color:var(--gold);background:rgba(255,194,77,.08);border:1px solid rgba(255,194,77,.3);border-radius:10px;padding:8px 12px;align-self:flex-start}
+.btn{all:unset;cursor:pointer;align-self:flex-start;font:700 16px/1 var(--fd);letter-spacing:.06em;text-transform:uppercase;padding:13px 22px;border-radius:12px;color:#1a1205;
+  background:linear-gradient(180deg,#ffd77a,var(--gold));box-shadow:0 5px 0 #a87412,0 12px 24px rgba(255,194,77,.25);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px)} .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a87412}
+.btn:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+
+/* the series */
+.ladder{display:flex;flex-direction:column;gap:5px;list-style:none;margin:0;padding:0}
+.ladder li{display:flex;align-items:center;gap:10px;padding:5px 10px 5px 6px;border-radius:10px;border:1px solid transparent;font-size:15px;transition:background .3s,border-color .3s}
+.ladder i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 var(--fd);font-style:normal;color:#14171f;flex:none;
+  background:radial-gradient(circle at 35% 30%,var(--c1),var(--c2) 80%);box-shadow:inset 0 -3px 6px rgba(0,0,0,.35)}
+.ladder li.lt i{color:#f2f4f8}
+.ladder li.hid i{background:#232a5c;color:var(--dim);box-shadow:none} .ladder li.hid span{color:var(--dim)}
+.ladder li.hot{background:rgba(255,194,77,.12);border-color:rgba(255,194,77,.5)}
+.ladder li.cut{margin-top:0}
+.cap{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:8px;margin:2px 0}
+.cap::after{content:"";flex:1;height:1px;background:var(--line)}
+@media(max-width:899px){.ladder{flex-direction:row;flex-wrap:wrap}.ladder li{padding:4px 10px 4px 4px;background:rgba(255,255,255,.03)}.cap{display:none}.ladnote{display:block}}
+.ladnote{display:none;font-size:13px;color:var(--dim);margin:0 0 10px}
+
+/* start and results */
+.over{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:18px;background:rgba(6,8,22,.86);backdrop-filter:blur(6px);overflow:auto}
+.card{width:min(560px,100%);background:linear-gradient(180deg,#1d2452,#131834);border:1px solid #3f4aa6;border-radius:22px;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:14px}
+.card h2{margin:0;font:700 30px/1.1 var(--fd);text-transform:uppercase;letter-spacing:.03em}
+.card p{margin:0;color:var(--dim)} .card ol,.card ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:460px){.modes{grid-template-columns:1fr}}
+.mode{all:unset;box-sizing:border-box;cursor:pointer;padding:16px;border-radius:16px;border:1px solid #3f4aa6;background:#1a2156;display:flex;flex-direction:column;gap:4px;transition:transform .15s,border-color .15s}
+.mode:hover{transform:translateY(-3px);border-color:var(--gold)} .mode:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.mode b{font:700 20px/1.2 var(--fd);text-transform:uppercase} .mode span{color:var(--dim);font-size:14.5px}
+.mode.hero{background:linear-gradient(160deg,#5a2a8a,#a3364a);border-color:#ff8aa0}
+.mode.hero span{color:#ffe1e7}
+.big{font:700 54px/1 var(--fd);color:var(--gold)}
+.row{display:flex;gap:18px;flex-wrap:wrap;color:var(--dim)} .row b{color:var(--ink)}
+.miss{max-height:180px;overflow:auto;font-size:14.5px;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.arena *,.arena,.storm i,.arena::after{animation:none!important}}
+</style></head><body>
+<div class="wrap">
+  <nav class="topnav" aria-label="Back"><a href="./">← All games</a><a href="../index.html#chemistry">Quilio Chemistry</a></nav>
+  <header>
+    <h1>Reactivity <em>Royale</em><small>The more reactive one always wins. Know the series, win the duel.</small></h1>
+    <div class="stats">
+      <div class="stat"><b id="sLevel">1</b><span>Level</span></div>
+      <div class="stat"><b id="sScore">0</b><span>Score</span></div>
+      <div class="stat"><b id="sStreak">×1</b><span>Streak</span></div>
+      <div class="stat"><b id="sLives">♥♥♥</b><span>Lives</span></div>
+    </div>
+  </header>
+  <div class="grid">
+    <section class="panel">
+      <div class="storm" id="storm"><i></i></div>
+      <div class="arena" id="arena"><canvas id="fx"></canvas><div class="tok L" id="tL"></div><div class="vs">VS</div><div class="tok R" id="tR"></div></div>
+      <div class="q" id="q" aria-live="polite"></div>
+      <div class="opts" id="opts"></div>
+      <div class="fb" id="fb" hidden></div>
+    </section>
+    <aside class="panel">
+      <div class="ph"><span>Reactivity series</span><b id="ladTag"></b></div>
+      <p class="ladnote">Most reactive first.</p>
+      <div class="cap">Most reactive</div>
+      <ol class="ladder" id="ladder"></ol>
+      <div class="cap">Least reactive</div>
+    </aside>
+  </div>
+</div>
+<div class="over" id="over"><div class="card" id="card"></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const M=[{s:'K',n:'potassium',c:['#efe9fb','#8f86ad']},{s:'Na',n:'sodium',c:['#f6f2e4','#a59d84']},{s:'Ca',n:'calcium',c:['#f0f2f4','#8f979e']},
+ {s:'Mg',n:'magnesium',c:['#f7f9fb','#98a3ad']},{s:'Al',n:'aluminium',c:['#e9f0f6','#8494a2']},{s:'C',n:'carbon',c:['#646a73','#17191d'],lt:1},
+ {s:'Zn',n:'zinc',c:['#d6e2ea','#70828d']},{s:'Fe',n:'iron',c:['#b4bbc3','#474e56']},{s:'H',n:'hydrogen',c:['#c9eeff','#3f97cc']},
+ {s:'Cu',n:'copper',c:['#ffc08e','#b25426']},{s:'Ag',n:'silver',c:['#ffffff','#a6b0b9']},{s:'Au',n:'gold',c:['#ffe88f','#bd8612']}];
+const R=s=>M.findIndex(m=>m.s===s),G=s=>M[R(s)];
+const pick=a=>a[Math.random()*a.length|0],cap=s=>s[0].toUpperCase()+s.slice(1);
+const mt=s=>({sym:s,name:G(s).n,c:G(s).c,kind:'metal',lt:G(s).lt});
+const W=['#e4f5fb','#69a6bf'];
+const SALT={Mg:{n:'magnesium sulfate',ion:'Mg²⁺',c:W},Zn:{n:'zinc sulfate',ion:'Zn²⁺',c:W},Fe:{n:'iron(II) sulfate',ion:'Fe²⁺',c:['#def4cf','#68ab63']},
+ Cu:{n:'copper(II) sulfate',ion:'Cu²⁺',c:['#a6d8ff','#1c6ad0']},Ag:{n:'silver nitrate',ion:'Ag⁺',c:W}};
+const OX={Mg:['MgO','magnesium oxide',['#f4f4f0','#9a9a92']],Al:['Al₂O₃','aluminium oxide',['#f1f1ee','#8f9396']],Zn:['ZnO','zinc oxide',['#f3f1e4','#a09a7c']],
+ Fe:['Fe₂O₃','iron(III) oxide',['#c9693f','#6e2a14']],Cu:['CuO','copper(II) oxide',['#5a5d63','#17181b']]};
+const WATER={K:'2K + 2H₂O → 2KOH + H₂',Na:'2Na + 2H₂O → 2NaOH + H₂',Ca:'Ca + 2H₂O → Ca(OH)₂ + H₂'};
+
+// ---------- the six kinds of duel ----------
+const GEN={
+ disp(){const S=['Mg','Zn','Fe','Cu','Ag'];let a=pick(S),y;do y=pick(S);while(y===a);const ok=R(a)<R(y),A=G(a),Y=G(y),s=SALT[y];
+  return{key:'d'+a+y,inv:[a,y],anim:ok?'hit':'miss',L:mt(a),R:{sym:s.ion,name:s.n+' solution',c:s.c,kind:'sol'},
+   q:`<b>${cap(A.n)}</b> is added to <b>${s.n}</b> solution.`,opts:[`${cap(A.n)} displaces ${Y.n}`,'No reaction'],ans:ok?0:1,
+   why:ok?`${cap(A.n)} is more reactive than ${Y.n}, so it displaces ${Y.n} from its salt.`+(y==='Cu'?' The blue solution fades and pink-brown copper forms.':''):`${cap(A.n)} is less reactive than ${Y.n}, so it cannot displace it.`,
+   eq:ok?(y==='Ag'?`${a} + 2AgNO₃ → ${a}(NO₃)₂ + 2Ag`:`${a} + ${y}SO₄ → ${a}SO₄ + ${y}`):''};},
+ oxide(){const a=pick(['C','C','Mg','Zn']);let y;do y=pick(Object.keys(OX));while(y===a);const ok=R(a)<R(y),A=G(a),Y=G(y),o=OX[y];
+  return{key:'o'+a+y,inv:[a,y],anim:ok?'hit':'miss',L:mt(a),R:{sym:o[0],name:o[1],c:o[2],kind:'ox',lt:y==='Cu'||y==='Fe'},
+   q:`<b>${cap(A.n)}</b> is heated with <b>${o[1]}</b>.`,opts:[`${cap(A.n)} reduces it to ${Y.n}`,'No reaction'],ans:ok?0:1,
+   why:ok?`${cap(A.n)} is more reactive than ${Y.n}, so it takes the oxygen from ${o[1]}.`:`${cap(A.n)} is less reactive than ${Y.n}, so it cannot take the oxygen.`,
+   eq:ok?(a==='C'?`carbon + ${o[1]} → ${Y.n} + carbon dioxide`:`${A.n} + ${o[1]} → ${A.n} oxide + ${Y.n}`):''};},
+ water(){const ok=Math.random()<.5,a=pick(ok?['K','Na','Ca']:['Zn','Cu','Ag','Au']),A=G(a);
+  return{key:'w'+a,inv:[a],anim:ok?'hit':'miss',L:mt(a),R:{sym:'H₂O',name:'cold water',c:['#c4e8ff','#2b82d4'],kind:'sol'},
+   q:`<b>${cap(A.n)}</b> is added to <b>cold water</b>.`,opts:['Reacts: hydrogen is given off','No reaction'],ans:ok?0:1,
+   why:ok?`${cap(A.n)} is near the top of the series. It reacts with cold water to make a metal hydroxide and hydrogen.`:`${cap(A.n)} does not react with cold water.`,eq:ok?WATER[a]:''};},
+ acid(){const ok=Math.random()<.5,a=pick(ok?['Mg','Zn','Fe']:['Cu','Ag','Au']),A=G(a);
+  return{key:'a'+a,inv:[a,'H'],anim:ok?'hit':'miss',L:mt(a),R:{sym:'HCl',name:'dilute hydrochloric acid',c:['#f5f7c8','#b5bf43'],kind:'sol'},
+   q:`<b>${cap(A.n)}</b> is added to <b>dilute hydrochloric acid</b>.`,opts:['Reacts: hydrogen is given off','No reaction'],ans:ok?0:1,
+   why:ok?`${cap(A.n)} is above hydrogen in the series, so it displaces hydrogen from the acid.`:`${cap(A.n)} is below hydrogen in the series, so it cannot displace hydrogen from an acid.`,
+   eq:ok?`${a} + 2HCl → ${a}Cl₂ + H₂`:''};},
+ extract(){const el=Math.random()<.6,a=pick(el?['K','Na','Ca','Mg','Al']:['Zn','Fe']),A=G(a);
+  return{key:'x'+a,inv:[a,'C'],anim:'',L:mt(a),R:{sym:'ore',name:'how is it extracted?',c:['#c9a078','#63432a'],kind:'ox',lt:1},
+   q:`How is <b>${A.n}</b> extracted from its ore?`,opts:['Electrolysis','Heating with carbon'],ans:el?0:1,
+   why:el?`${cap(A.n)} is above carbon in the series, so carbon cannot take the oxygen from its oxide. Electrolysis is needed.`:`${cap(A.n)} is below carbon in the series, so heating its oxide with carbon removes the oxygen.`,eq:''};},
+ rank(){const a=pick(M).s;let b;do b=pick(M).s;while(b===a);const first=R(a)<R(b),hi=G(first?a:b),lo=G(first?b:a);
+  return{key:'r'+[a,b].sort().join(''),inv:[a,b],anim:first?'hit':'hitR',L:mt(a),R:mt(b),q:'Which is <b>more reactive</b>?',opts:[cap(G(a).n),cap(G(b).n)],ans:first?0:1,
+   why:`${cap(hi.n)} is above ${lo.n} in the reactivity series.`,eq:''};}
+};
+const BAG=['disp','disp','disp','rank','rank','rank','oxide','oxide','acid','acid','extract','extract','water'];
+
+// ---------- state ----------
+let S={},cur=null,timer=0,lastKey='';
+let best=0;try{best=+localStorage.getItem('royale_best')||0}catch(e){}
+const mult=()=>Math.min(5,1+Math.floor(S.streak/3));
+const secs=()=>Math.max(5,13-S.level);
+
+function tok(el,t){el.className='tok '+(el.id==='tL'?'L':'R')+(t.kind==='metal'?'':' '+t.kind)+(t.lt?' lt':'');
+  el.style.setProperty('--c1',t.c[0]);el.style.setProperty('--c2',t.c[1]);el.innerHTML=`<b>${t.sym}</b><span>${t.name}</span>`;}
+function ladder(hot){const L=$('ladder');L.innerHTML='';
+  M.forEach(m=>{const show=!S.royale||S.seen.has(m.s),li=document.createElement('li');
+    li.className=(show?'':'hid ')+(m.lt&&show?'lt ':'')+(hot&&hot.includes(m.s)?'hot':'');
+    if(show){li.style.setProperty('--c1',m.c[0]);li.style.setProperty('--c2',m.c[1]);}
+    li.innerHTML=show?`<i>${m.s}</i><span>${cap(m.n)}</span>`:'<i>?</i><span>? ? ?</span>';L.appendChild(li);});
+  $('ladTag').textContent=S.royale?`${S.seen.size}/12 revealed`:'';}
+function stats(){$('sLevel').textContent=S.level;$('sScore').textContent=S.score;$('sStreak').textContent='×'+mult();
+  $('sLives').textContent=S.royale?'♥'.repeat(S.lives)+'♡'.repeat(3-S.lives):'∞';}
+function stopClock(){clearTimeout(timer);$('storm').classList.remove('run');$('arena').classList.remove('run');}
+function next(){
+  do cur=GEN[pick(BAG)]();while(cur.key===lastKey);lastKey=cur.key;
+  const ar=$('arena');ar.className='arena';tok($('tL'),cur.L);tok($('tR'),cur.R);
+  $('q').innerHTML=cur.q;$('fb').hidden=true;ladder();
+  const o=$('opts');o.innerHTML='';
+  cur.opts.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML=`<kbd>${i+1}</kbd><span>${t}</span>`;b.onclick=()=>answer(i);o.appendChild(b);});
+  if(S.royale){const t=secs();[$('storm'),ar].forEach(e=>{e.style.setProperty('--t',t+'s');void e.offsetWidth;e.classList.add('run');});timer=setTimeout(()=>answer(-1),t*1000);}
+}
+function answer(i){
+  if(!cur||cur.done)return;cur.done=true;stopClock();
+  const ok=i===cur.ans,ar=$('arena');S.asked++;
+  [...$('opts').children].forEach((b,k)=>{b.disabled=true;if(k===cur.ans)b.classList.add('right');else if(k===i)b.classList.add('wrong');});
+  if(cur.anim)ar.classList.add(cur.anim);if(!ok)ar.classList.add('bad');
+  if(!reduce&&cur.anim&&cur.anim!=='miss')setTimeout(()=>burst(cur.anim==='hitR'?.25:.75,cur.anim==='hitR'?cur.R.c:cur.L.c),310);
+  let pts=0;
+  if(ok){pts=100*mult();S.score+=pts;S.streak++;S.right++;S.level=1+Math.floor(S.right/5);cur.inv.forEach(s=>S.seen.add(s));}
+  else{S.streak=0;if(S.royale)S.lives--;S.missed.push(cur.why+(cur.eq?' '+cur.eq:''));}
+  stats();ladder(cur.inv);
+  const dead=S.royale&&S.lives<1,fb=$('fb');fb.className='fb'+(ok?'':' no');fb.hidden=false;
+  fb.innerHTML=`<h3>${ok?'Correct  +'+pts:i<0?'Out of time':'Not quite'}</h3><p>${cur.why}</p>${cur.eq?`<div class="eq">${cur.eq}</div>`:''}<button class="btn" id="go" type="button">${dead?'See results':'Next duel'}</button>`;
+  $('go').onclick=dead?results:next;$('go').focus({preventScroll:true});
+}
+function results(){
+  const nb=S.score>best;if(nb){best=S.score;try{localStorage.setItem('royale_best',best)}catch(e){}}
+  const miss=[...new Set(S.missed)];
+  $('card').innerHTML=`<h2>Eliminated</h2><div class="big">${S.score}</div>
+   <div class="row"><span>Level <b>${S.level}</b></span><span>Correct <b>${S.right}/${S.asked}</b></span><span>Best <b>${best}</b>${nb?' · new best!':''}</span></div>
+   ${miss.length?`<p>Learn these before the next round:</p><ul class="miss">${miss.map(m=>`<li>${m}</li>`).join('')}</ul>`:''}
+   <div class="modes"><button class="mode hero" id="mR" type="button"><b>Play again</b><span>Royale</span></button><button class="mode" id="mT" type="button"><b>Training</b><span>Series on show</span></button></div>`;
+  $('mR').onclick=()=>start(true);$('mT').onclick=()=>start(false);$('over').hidden=false;
+}
+function start(royale){S={royale,score:0,streak:0,lives:3,level:1,right:0,asked:0,missed:[],seen:new Set()};$('over').hidden=true;$('storm').hidden=!royale;stats();next();}
+function menu(){
+  $('card').innerHTML=`<h2>Reactivity Royale</h2><p>Every duel is decided by the reactivity series. Say what happens before the storm closes in.</p>
+   <ol><li>Read the duel: a metal meets a solution, an oxide, water or acid.</li><li>Pick the outcome. The <b>more reactive</b> one wins.</li><li>Streaks multiply your score, up to ×5.</li></ol>
+   <div class="modes"><button class="mode hero" id="mR" type="button"><b>Royale</b><span>Timer, 3 lives, series hidden until you earn it.${best?' Best: '+best:''}</span></button>
+   <button class="mode" id="mT" type="button"><b>Training</b><span>No timer, no lives, series on show.</span></button></div>`;
+  $('mR').onclick=()=>start(true);$('mT').onclick=()=>start(false);
+}
+addEventListener('keydown',e=>{if(!$('over').hidden)return;
+  if((e.key==='1'||e.key==='2')&&cur&&!cur.done)answer(+e.key-1);
+  else if(e.key==='Enter'&&cur&&cur.done&&document.activeElement!==$('go'))$('go').click();});
+
+// ---------- impact sparks (runs only while sparks are alive) ----------
+const cv=$('fx'),cx=cv.getContext('2d');let P=[],raf=0;
+function burst(fx,cols){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);
+  const x=r.width*fx,y=r.height*.42;
+  for(let i=0;i<46;i++){const a=Math.random()*6.283,v=2+Math.random()*7;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,l:1,s:2+Math.random()*4,c:i%3?cols[0]:i%2?'#ffc24d':'#fff'});}
+  if(!raf)raf=requestAnimationFrame(tick);}
+function tick(){const r=cv.getBoundingClientRect();cx.clearRect(0,0,r.width,r.height);
+  P=P.filter(p=>p.l>0);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.28;p.l-=.022;cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.s*Math.max(0,p.l),0,6.283);cx.fill();});
+  cx.globalAlpha=1;raf=P.length?requestAnimationFrame(tick):0;}
+
+S={royale:false,seen:new Set(),level:1,score:0,streak:0,lives:3};stats();ladder();
+tok($('tL'),mt('Mg'));tok($('tR'),{sym:'Cu²⁺',name:'copper(II) sulfate solution',c:SALT.Cu.c,kind:'sol'});menu();
+</script>
+<script src="../../../fresh-back.js" defer></script>
+</body></html>
