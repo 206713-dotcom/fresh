@@ -288,3 +288,44 @@ body.pe {
 }
 .pe .pe-recovery-chart { display: block; max-width: 28rem; width: 100%; margin-block: .6rem; }
 .pe #written-points label { display: inline-flex; align-items: baseline; min-height: 28px; gap: .25rem; }
+
+/* Lessons: the card list and a lesson's notes are separate views (lessons.js toggles .pe-reading) */
+body:not(.pe-reading) .pe-curriculum { display: none; }
+.pe-reading .edition-topic-index, .pe-reading .pe-heading { display: none; }
+.pe-back { display: inline-block; margin-bottom: .8rem; font-weight: 700; color: var(--pe-green); }
+.pe-syllabus nav ol { list-style: none; padding-left: 0; }
+
+/* Notes: bigger text, green section headings with a lime bar, highlighted key phrases */
+.pe-lesson h2 { color: var(--pe-green); }
+.pe-lesson .pe-lead { margin-top: .6rem; font-size: 1.15rem; line-height: 1.6; max-width: 66ch; }
+.pe-note { margin: 1.8rem 0; }
+.pe-note :is(p, li), .pe-keypoints li, .pe-keyterms :is(dt, dd), .pe-worked :is(p, li), .pe-table { font-size: 1.08rem; line-height: 1.7; }
+.pe-note :is(p, ul, .pe-table) + :is(p, ul, .pe-table) { margin-top: .7rem; }
+.pe-note li + li { margin-top: .35rem; }
+.pe-lesson :is(.pe-note, .pe-worked, .pe-keypoints, .pe-keyterms) > h3 {
+  margin-bottom: .7rem;
+  padding-left: .65rem;
+  border-left: 5px solid #a9d146;
+  color: var(--pe-green);
+  font-size: 1.3rem;
+}
+.pe-key { padding: 0 .15em; border-radius: .2em; background: var(--pe-lime); color: var(--pe-green); }
+.pe-exam-tip { margin-top: .9rem; padding: .75rem 1rem; border-left: 4px solid var(--pe-clay); border-radius: .5rem; background: #fbf1ec; }
+.pe-exam-tip strong:first-child { margin-right: .35rem; color: var(--pe-clay); }
+.pe-marks { font-weight: 700; color: var(--pe-clay); white-space: nowrap; }
+.pe-table { width: 100%; border-collapse: collapse; }
+.pe-table :is(th, td) { padding: .5rem .65rem; border-bottom: 1px solid var(--pe-line); text-align: left; vertical-align: top; }
+.pe-table thead th { background: #e4eedc; color: var(--pe-green); }
+.pe-keypoints, .pe-keyterms { margin-top: 1.4rem; padding: 1.1rem 1.3rem; border-radius: .9rem; }
+.pe-keypoints { background: #eef6e4; }
+.pe-keyterms { background: #fffefa; border: 1px solid var(--pe-line); }
+.pe-keyterms .pe-notes { display: grid; grid-template-columns: minmax(9rem, max-content) 1fr; gap: .45rem 1.1rem; margin: 0; }
+.pe-keyterms dt { color: var(--pe-green); }
+.pe-keyterms dd { margin: 0; }
+@media (max-width: 640px) {
+  .pe-table { display: block; overflow-x: auto; }
+  .pe-keyterms .pe-notes { grid-template-columns: 1fr; gap: .1rem; }
+  .pe-keyterms dd { margin-bottom: .5rem; }
+}
+/* Topic headings on the lesson list: PE green instead of the faint gallery tint */
+.pe .edition-topic-index .history-topic-group > h3 { color: var(--pe-green); font-weight: 700; }

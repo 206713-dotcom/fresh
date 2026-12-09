@@ -1,20 +1,6 @@
 import { read, write } from './progress.mjs';
 
 const syllabus = 'https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-physical-education-0413/';
-const objectives = [
-  ['Skeleton and joints', 'Antagonistic muscle action', 'Joint structures'],
-  ['Lever classes', 'Fulcrum, effort and load', 'Force, mass and acceleration'],
-  ['Blood flow and ventilation', 'Aerobic and anaerobic respiration', 'Immediate responses and long-term adaptations'],
-  ['Physical, mental and social health', 'Diet and hydration'],
-  ['Components of fitness', 'Fitness test selection and interpretation'],
-  ['Training methods and principles', 'Warm-up and injury prevention'],
-  ['Open–closed skills', 'Self- and externally paced skills', 'Other skill continua'],
-  ['Stages of learning', 'Guidance', 'Types of feedback'],
-  ['Intrinsic and extrinsic motivation', 'Arousal and performance'],
-  ['Barriers to participation', 'Participation opportunities'],
-  ['Media and sponsorship', 'Technology in sport'],
-  ['Fair play', 'Performance-enhancing substances']
-];
 
 function element(tag, content, className) {
   const node = document.createElement(tag);
@@ -33,14 +19,15 @@ function details(title) {
   return box;
 }
 
+// Keyed by lesson id. A lesson's syllabus checklist comes from its own section headings.
 const diagrams = {
-  0: ['Elbow extension in a chest pass', ['Triceps contracts', 'Tendon transmits pull', 'Elbow straightens'],
+  'lesson-1-2': ['Elbow extension in a chest pass', ['Triceps contracts', 'Tendon transmits pull', 'Elbow straightens'],
     'The triceps pulls through its tendon to extend the elbow. The opposing biceps lengthens during active extension.'],
-  1: ['Find the middle part of each lever', ['Effort / fulcrum / load', 'Fulcrum / load / effort', 'Fulcrum / effort / load'],
-    'First class has the fulcrum in the middle. Second class has the load in the middle. Third class has the effort in the middle. A curl is a third-class lever.'],
-  2: ['Route of oxygen to the working muscles', ['Airways', 'Alveoli', 'Lung capillaries', 'Heart', 'Muscle capillaries'],
+  'lesson-1-6': ['Find the middle part of each lever', ['Effort / fulcrum / resistance', 'Fulcrum / resistance / effort', 'Fulcrum / effort / resistance'],
+    'First class has the fulcrum in the middle. Second class has the resistance in the middle. Third class has the effort in the middle. A curl is a third-class lever.'],
+  'lesson-1-4': ['Route of oxygen to the working muscles', ['Airways', 'Alveoli', 'Lung capillaries', 'Heart', 'Muscle capillaries'],
     'Oxygen diffuses from the alveoli into lung capillaries. Oxygenated blood returns to the heart, which pumps it around the body.'],
-  4: ['Heart rate during recovery in one example', ['End of exercise: 156 bpm', 'After 1 minute: 118 bpm', 'After 2 minutes: 98 bpm'],
+  'lesson-2-4': ['Heart rate during recovery in one example', ['End of exercise: 156 bpm', 'After 1 minute: 118 bpm', 'After 2 minutes: 98 bpm'],
     'The heart rate dropped 38 bpm in the first minute and 20 bpm in the second. Compare recovery under the same test conditions. These values are example data.']
 };
 
@@ -58,8 +45,8 @@ function recoveryChart() {
   return svg;
 }
 
-function diagram(index) {
-  const [title, labels, caption] = diagrams[index];
+function diagram(key) {
+  const [title, labels, caption] = diagrams[key];
   const figure = element('figure', '', 'pe-learning-figure');
   const diagram = element('ol', '', 'pe-diagram');
   for (const [index, label] of labels.entries()) {
@@ -80,7 +67,7 @@ function diagram(index) {
     toggle.setAttribute('aria-pressed', String(hidden));
   });
   figure.append(element('figcaption', title));
-  if (index === 4) figure.append(recoveryChart());
+  if (key === 'lesson-2-4') figure.append(recoveryChart());
   figure.append(diagram, toggle, reveal);
   return figure;
 }
@@ -122,30 +109,32 @@ function showDue() {
   lessons.forEach((lesson, index) => {
     if (!(reviews[lesson.id] <= Date.now())) return;
     const item = element('li');
-    item.append(link('Lesson ' + (index + 1) + ' · ' + lesson.querySelector('h2').textContent, '#' + lesson.id));
+    item.append(link('Lesson ' + lesson.id.slice(7).replace('-', '.') + ' · ' + lesson.querySelector('h2').textContent, '#' + lesson.id));
     dueList.append(item);
   });
   if (!dueList.childElementCount) dueList.append(element('li', 'Rate a recall question to schedule another review.'));
 }
 showDue();
 
-lessons.forEach((lesson, index) => {
+lessons.forEach((lesson) => {
   const nav = lesson.querySelector('nav');
-  nav.append(link('Quiz this lesson', 'quiz.html?lesson=' + index), link('Practise a written answer', 'written.html?lesson=' + index));
+  const unit = lesson.dataset.quiz;
+  nav.append(link('Quiz this topic', 'quiz.html?lesson=' + unit), link('Practise a written answer', 'written.html?lesson=' + unit));
   const checklist = details('Syllabus objectives covered here');
   checklist.append(element('p', 'Use this checklist with the full Cambridge syllabus for your exam year.'));
-  for (const [item, objective] of objectives[index].entries()) {
+  const objectives = [...lesson.querySelectorAll('.pe-note > h3')].map(heading => heading.textContent);
+  for (const [item, objective] of objectives.entries()) {
     const label = element('label', '', 'pe-objective');
     const check = document.createElement('input');
     check.type = 'checkbox';
-    const key = index + '/' + item;
+    const key = lesson.id + '/' + item;
     check.checked = mastery[key] === true;
     check.addEventListener('change', () => { mastery[key] = check.checked; write('objectives', mastery); });
     label.append(check, ' ' + objective);
     checklist.append(label);
   }
   checklist.append(link('Cambridge syllabus and assessment objectives', syllabus));
-  lesson.querySelector('h2').after(checklist);
+  (lesson.querySelector('.pe-lead') || lesson.querySelector('h2')).after(checklist);
   const recall = lesson.querySelector('.pe-worked details');
   if (recall) {
     const group = element('div', '', 'pe-actions');
@@ -163,7 +152,7 @@ lessons.forEach((lesson, index) => {
     }
     recall.append(group, feedback);
   }
-  if (Object.hasOwn(diagrams, index)) lesson.querySelector('.pe-notes').after(diagram(index));
+  if (Object.hasOwn(diagrams, lesson.id)) lesson.querySelector('.pe-worked').before(diagram(lesson.id));
   const issues = 'https://github.com/206713-dotcom/fresh/issues/new?title=' +
     encodeURIComponent('Fresh PE: ' + lesson.querySelector('h2').textContent);
   lesson.append(link('Report an issue with this lesson', issues));

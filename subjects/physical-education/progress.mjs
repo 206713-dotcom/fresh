@@ -41,7 +41,7 @@ const attempt = value => value === null || (object(value) && record(value.answer
   (value.finishedAt === undefined || integer(value.finishedAt)) &&
   (value.feedback === undefined || record(value.feedback, text)));
 const schemas = {
-  'resume': value => text(value) && /^(?:learn\.html#lesson-(?:[1-9]|1[0-2])|written\.html#written-[\w-]+)$/.test(value),
+  'resume': value => text(value) && /^(?:learn\.html#lesson-(?:[1-4]-[1-7]|[1-9]|1[0-2])|written\.html#written-[\w-]+)$/.test(value),
   'lesson-progress': value => record(value, item => typeof item === 'boolean'),
   'objectives': value => record(value, item => typeof item === 'boolean'),
   'recall-review': value => record(value, integer),
@@ -85,9 +85,8 @@ export function restoreStudy(bundle) {
   if (bundle?.app !== 'Fresh PE' || bundle.version !== 1 || !object(bundle.values)) throw new Error('Choose a valid Fresh PE backup.');
   const changes = Object.entries(bundle.values);
   if (changes.some(([key, value]) => !Object.hasOwn(schemas, key) || !schemas[key](value))) throw new Error('Some records in this PE backup are invalid.');
-  for (let number = 1; number <= 12; number++) {
-    const id = 'lesson-' + number;
-    if (Object.hasOwn(bundle.values['lesson-progress'] || {}, id)) changes.push(['reviewed:' + id, bundle.values['lesson-progress'][id]]);
+  for (const [id, done] of Object.entries(bundle.values['lesson-progress'] || {})) {
+    if (/^lesson-\d+(?:-\d+)?$/.test(id)) changes.push(['reviewed:' + id, done]);
   }
   const previous = [];
   try {

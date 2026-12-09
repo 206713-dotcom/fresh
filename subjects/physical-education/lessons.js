@@ -6,11 +6,11 @@
   const storageNote = document.querySelector('#storage-note');
   const storagePrefix = 'fresh:pe:reviewed:';
   const legacyLessonIds = {
-    '#topic-1': '#lesson-1',
-    '#topic-2': '#lesson-4',
-    '#topic-3': '#lesson-6',
-    '#skill-acquisition': '#lesson-7',
-    '#social-influences': '#lesson-10'
+    '#topic-1': '#lesson-1-1',
+    '#topic-2': '#lesson-2-2',
+    '#topic-3': '#lesson-2-6',
+    '#skill-acquisition': '#lesson-3-1',
+    '#social-influences': '#lesson-4-4'
   };
 
   function loadCompletion(box, unit) {
@@ -52,28 +52,41 @@
     });
   }
 
+  // A lesson hash opens that lesson as its own notes page; no lesson hash shows the lesson cards.
+  // Old links (#lesson-1 … #lesson-12) open the lesson that replaced them (data-was).
   function showLesson(focus) {
-    const target = legacyLessonIds[location.hash] ?? location.hash;
-    const active = lessons.find((lesson) => '#' + lesson.id === target) ?? lessons[0];
-    try {
-      localStorage.setItem('fresh:pe:resume', JSON.stringify('learn.html#' + active.id));
-    } catch {
-      // Navigation works without storage.
-    }
+    const replaced = lessons.find((lesson) => '#' + lesson.dataset.was === location.hash);
+    const target = legacyLessonIds[location.hash] ?? (replaced ? '#' + replaced.id : location.hash);
+    const active = lessons.find((lesson) => '#' + lesson.id === target);
+    document.body.classList.toggle('pe-reading', Boolean(active));
     lessons.forEach((lesson) => { lesson.hidden = lesson !== active; });
     lessonLinks.forEach((link) => {
-      if (link.hash === '#' + active.id) {
+      if (active && link.hash === '#' + active.id) {
         link.setAttribute('aria-current', 'location');
       } else {
         link.removeAttribute('aria-current');
       }
     });
-    if (focus && target.startsWith('#lesson-')) {
+    if (!active) return;
+    try {
+      localStorage.setItem('fresh:pe:resume', JSON.stringify('learn.html#' + active.id));
+    } catch {
+      // Navigation works without storage.
+    }
+    if (focus) {
+      window.scrollTo(0, 0);
       active.focus({ preventScroll: true });
-      active.scrollIntoView({ block: 'start' });
     }
   }
 
+  lessons.forEach((lesson) => {
+    const back = document.createElement('a');
+    back.className = 'pe-back';
+    back.href = '#lessons';
+    back.textContent = '← All lessons';
+    lesson.prepend(back);
+  });
+  progress.max = lessons.length;
   document.querySelector('.pe-progress').hidden = false;
   updateProgress();
   showLesson(Boolean(location.hash));
