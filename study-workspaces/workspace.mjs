@@ -3,7 +3,7 @@ import { history } from './content-history.mjs';
 import { language, literature } from './content-english.mjs';
 import { el, link, label, button, input, status, details, table } from './dom.mjs';
 import { get, write, key, download } from './storage.mjs';
-import { evidenceDesk } from './evidence.mjs';
+import { evidenceDesk } from './evidence.mjs?v=numbered-lines';
 import { listJump, backupPanel, planner, practiceSets, offlinePack, generics } from './shared-tools.mjs';
 
 const all={pe,history,language,literature};
@@ -31,8 +31,8 @@ const baseTools=generics();
 const moduleLoaders={
   pe:()=>import('./tools-pe.mjs').then(module=>module.peTools),
   history:()=>import('./tools-history.mjs').then(module=>module.historyTools),
-  language:()=>import('./tools-english.mjs').then(module=>module.englishTools),
-  literature:()=>import('./tools-english.mjs').then(module=>module.englishTools)
+  language:()=>import('./tools-english.mjs?v=numbered-lines').then(module=>module.englishTools),
+  literature:()=>import('./tools-english.mjs?v=numbered-lines').then(module=>module.englishTools)
 };
 const nativeResources = Object.entries(all).flatMap(([subject,data])=>data.resources.map(([title,url])=>({
   title,url,context:names[subject],searchable:title.toLowerCase()
