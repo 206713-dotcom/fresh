@@ -848,6 +848,11 @@
   PAGES.mocks = ({ body, alive, cleanup }) => {
     const cl = []; cleanup(() => cl.forEach(f => f()));
     let stage = 'select', exam = null, answers = {}, results = {}, deadline = 0, left = 0, timer = 0, cur = 0, out = false, saveT = 0, p1Unit = 'mixed';
+    /* The chooser has two tabs. "papers" is the picker as it always was; "formulas"
+       is the revision tab, built only when it is opened, so nothing from it runs
+       while a paper is on screen. The tab is remembered for this session. */
+    let mockTab = (() => { try { const v = sessionStorage.getItem('fresh:mock-tab'); return v === 'formulas' ? 'formulas' : 'papers'; } catch (e) { return 'papers'; } })();
+    let mfMounted = false;
     let layout = (() => { const v = S.get('exam_layout'); if (v === 'stacked' || v === 'columns') return v; const o = S.get('mock_layout'); if (o === 'stacked' || o === 'columns') { S.set('exam_layout', o); S.del('mock_layout'); return o; } return 'stacked'; })();
     const examMode = on => document.documentElement.classList.toggle('bt-exam-on', !!on);
     cl.push(() => { clearInterval(timer); examMode(false); clearTimeout(saveT); });
@@ -970,17 +975,75 @@
           ${q.scheme.length ? `<details class="bt-rec"><summary><b>Mark scheme</b></summary>${q.scheme.map(s => `<p class="hm-note"><b>${esc(s.label)}</b></p><ul class="bt-ul">${s.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</details>` : ''}</article>`).join('')}</div>
         <div class="hm-row bt-center bt-gap"><button type="button" class="btn small" data-bt="retake">Retake with new questions</button><button type="button" class="chip" data-bt="choose">Choose another paper</button><a class="chip" href="#tool/progress">My progress ${ARROW}</a></div>`;
     }
+    /* Days to mock. The date lives in /mock-date.js — the same module the Fresh
+       planner band reads — so the two can never show different numbers. Nothing
+       here guesses a date: if the module is missing the chip says so. */
+    function countdownHtml() {
+      const M = window.FreshMockDate;
+      let text = 'Mock dates not set', live = false;
+      if (M && typeof M.label === 'function') {
+        try { text = M.label(); } catch (e) { /* keep the fallback wording */ }
+        live = text === 'Today' || text === 'Mocks have started';
+      }
+      return `<p class="mf-countdown${live ? ' is-live' : ''}" data-mf-countdown>${esc(text)}</p>`;
+    }
+    function tabsHtml() {
+      const tab = (id, label) => `<button type="button" class="chip mf-tab" role="tab" id="mf-tab-${id}" data-mf-tab="${id}" aria-controls="mf-panel-${id}" aria-selected="${mockTab === id}" tabindex="${mockTab === id ? 0 : -1}">${label}</button>`;
+      return `<div class="mf-tabs" role="tablist" aria-label="Mock exam sections" data-mf-tablist>${tab('papers', 'Choose a paper')}${tab('formulas', 'Study formulas<span class="mf-tab-n" data-mf-tab-n hidden></span>')}</div>`;
+    }
+    function applyTab(name, focus) {
+      if (name !== 'formulas') name = 'papers';
+      mockTab = name;
+      try { sessionStorage.setItem('fresh:mock-tab', name); } catch (e) { }
+      body.querySelectorAll('[data-mf-tab]').forEach(t => {
+        const on = t.dataset.mfTab === name;
+        t.setAttribute('aria-selected', String(on));
+        t.setAttribute('tabindex', on ? '0' : '-1');
+        t.classList.toggle('is-on', on);
+      });
+      body.querySelectorAll('[data-mf-panel]').forEach(p => { p.hidden = p.dataset.mfPanel !== name; });
+      if (focus) { const t = body.querySelector(`[data-mf-tab="${name}"]`); if (t) t.focus(); }
+      if (name === 'formulas') openFormulas();
+    }
+    /* Built on first open and then kept, so switching back is instant and a paper
+       that is running never carries any of it. */
+    function openFormulas() {
+      const host = body.querySelector('[data-mf-panel="formulas"]');
+      if (!host) return;
+      /* drawSelect() rebuilds the page (after a paper is discarded or exited), so
+         an empty host means the tab has to be built again, not skipped. */
+      if (mfMounted && host.firstElementChild) return;
+      if (!window.BizMockFormulas || typeof window.BizMockFormulas.mount !== 'function') {
+        host.innerHTML = '<div class="bt-empty panel"><p>The formulas did not load. Reload the page to try again.</p></div>';
+        return;
+      }
+      mfMounted = true;
+      const stop = window.BizMockFormulas.mount(host, {
+        onCount: n => {
+          const badge = body.querySelector('[data-mf-tab-n]');
+          if (!badge || !alive()) return;
+          badge.textContent = String(n);
+          badge.hidden = false;
+        }
+      });
+      if (typeof stop === 'function') cl.push(stop);
+    }
     function drawSelect() {
       stage = 'select'; const d = readDraft(), R = S.arr('mocks_results');
-      body.innerHTML = `<p class="bt-lede">Sit a timed Cambridge 0264 paper with real case material. The clock runs, the site steps out of the way, and when you finish every answer is marked on your device with the Cambridge rules for knowledge, application, analysis and evaluation.</p><div data-bt-ai></div>
+      body.innerHTML = countdownHtml() + tabsHtml() +
+        `<div id="mf-panel-papers" role="tabpanel" aria-labelledby="mf-tab-papers" data-mf-panel="papers"><p class="bt-lede">Sit a timed Cambridge 0264 paper with real case material. The clock runs, the site steps out of the way, and when you finish every answer is marked on your device with the Cambridge rules for knowledge, application, analysis and evaluation.</p><div data-bt-ai></div>
         ${d ? `<div class="bt-draft panel"><div><span class="kicker">Paper in progress</span><b>${esc(cfg(d.examId).title)}</b><small>${clock(num(d.deadline) ? Math.ceil((num(d.deadline) - Date.now()) / 1000) : num(d.timeLeft))} left · saved ${esc(dateLabel(d.savedAt))}</small></div><div class="hm-row"><button type="button" class="btn small" data-bt="resume">Resume the paper ${ARROW}</button><button type="button" class="chip bt-danger" data-bt="discard">Discard</button></div></div>` : ''}
         <div class="bt-row-between bt-gap"><h2 class="bt-h3">Choose a paper</h2><label class="bt-inline">Paper 1 topics <select class="bt-input" data-bt-unit-sel><option value="mixed">Mixed sections</option>${SECS.map(n => `<option value="${n}"${p1Unit === n ? ' selected' : ''}>Section ${n} · ${SHORT[n]}</option>`).join('')}</select></label></div>
         <div class="bt-exams">${EXAMS.map(c => `<button type="button" class="bt-exam-card panel" data-bt="start" data-id="${c.id}" data-p="${c.paper}"><span class="tag">${esc(c.label)}</span><b>${esc(c.title)}</b><span>${esc(c.desc)}</span><small>${esc(c.mix)}</small><span class="bt-exam-foot"><i>⏱ ${esc(c.dur)}</i><i>${c.total} marks</i><em>Start ${ARROW}</em></span></button>`).join('')}</div>
         <section class="panel bt-pad bt-gap"><h2 class="bt-h3">Your mock history</h2>${R.length ? `<div class="bt-hist">${R.slice(0, 12).map(r => { const p = num(r.percentage), g = gradeFor(p); return `<div class="bt-hist-row"><div><b>${esc(r.title || r.examId)}</b><small>${esc(dateLabel(r.date))} · ${clock(num(r.timeUsedSeconds))} used · ${num(r.questionsAnswered)}/${num(r.questionCount)} answered${r.marking ? ' · auto-marked' : ' · self-marked'}${r.ranOutOfTime ? ' · ran out of time' : ''}</small></div><span>${num(r.selfScore)} / ${num(r.totalMarks)}</span><i class="bt-grade" data-g="${g.grade}">${g.grade}</i></div>`; }).join('')}</div>` : '<p class="hm-note">No mocks yet. Your results will be kept here, and in My progress.</p>'}</section>
-        <p class="hm-note">Before you start: the paper fills the screen while the clock runs, and submits itself at zero. You can finish early at any time.</p>`;
+        <p class="hm-note">Before you start: the paper fills the screen while the clock runs, and submits itself at zero. You can finish early at any time.</p></div>
+        <div id="mf-panel-formulas" role="tabpanel" aria-labelledby="mf-tab-formulas" data-mf-panel="formulas" hidden></div>`;
+      applyTab(mockTab, false);
       aiPanel(body.querySelector('[data-bt-ai]'), cl); loadMarker().catch(() => { });
     }
     body.addEventListener('click', e => {
+      const tabBtn = e.target.closest('[data-mf-tab]');
+      if (tabBtn) { applyTab(tabBtn.dataset.mfTab, false); return; }
       const photoBtn = e.target.closest('[data-photo-answer]');
       if (photoBtn && typeof photoBtn.closest === 'function') {
         const part = photoBtn.closest('.bt-part');
@@ -1017,6 +1080,16 @@
     });
     body.addEventListener('input', e => { const t = e.target.closest('[data-bt-part]'); if (!t) return; answers[t.dataset.btPart] = t.value; const wc = body.querySelector(`[data-bt-wc="${CSS.escape(t.dataset.btPart)}"]`); if (wc) wc.textContent = words(t.value) + ' words'; const s = stats(), c = body.querySelector('[data-bt-count]'); if (c) { c.textContent = `${s.a} of ${s.t} parts answered · ${totalWords()} words`; c.previousElementSibling.firstChild.style.setProperty('--v', Math.round(s.a / Math.max(1, s.t) * 100) + '%'); } body.querySelectorAll('.bt-qnav button').forEach((n, i) => n.classList.toggle('is-done', answered(exam.questions[i]))); clearTimeout(saveT); saveT = setTimeout(saveDraft, 400); });
     body.addEventListener('change', e => { if (e.target.matches('[data-bt-unit-sel]')) p1Unit = e.target.value; });
+    /* The chooser tabs are a real tablist: Left/Right wrap, Home/End jump. */
+    body.addEventListener('keydown', e => {
+      const list = e.target.closest && e.target.closest('[data-mf-tablist]');
+      if (!list || ['ArrowLeft', 'ArrowRight', 'Home', 'End'].indexOf(e.key) < 0) return;
+      e.preventDefault();
+      const names = Array.prototype.map.call(list.querySelectorAll('[data-mf-tab]'), t => t.dataset.mfTab);
+      const at = names.indexOf(mockTab);
+      const next = e.key === 'Home' ? 0 : e.key === 'End' ? names.length - 1 : e.key === 'ArrowRight' ? (at + 1) % names.length : (at - 1 + names.length) % names.length;
+      applyTab(names[next], true);
+    });
     drawSelect();
   };
 
