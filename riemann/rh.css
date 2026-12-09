@@ -183,6 +183,7 @@ h1, h2, h3, h4, .ui { font-family: Jost, system-ui, sans-serif; }
 .film-next .go.ghost { background: #0009; color: var(--ink); border: 1px solid #ffffff44; }
 .film-credit { margin: .8rem 0 0; color: var(--dim); font-size: .78rem; }
 .film:fullscreen .film-credit { display: none; }
+.film-bar button.off { color: var(--dim); text-decoration: line-through; }
 .film:fullscreen { display: flex; flex-direction: column; justify-content: center; padding: 1rem; background: #040b08; overflow: auto; }
 .film:fullscreen .film-head, .film:fullscreen .film-chapters { display: none; }
 .film:fullscreen .film-stage { width: min(100%, calc((100vh - 10rem) * 16 / 9)); margin: 0 auto; }

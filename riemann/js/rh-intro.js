@@ -1043,6 +1043,95 @@
     v.fillStyle = gr; v.fillRect(0, 0, 320, 180);
   }
 
+
+  // ---------- the score: an original piece made live in the browser (Web Audio; no music file) ----------
+  // Each scene has its own chords, spread evenly over the scene, a soft string pad, a low bass and a few piano notes
+  // on its beat. It follows the film's clock, so seeking, pausing and the narration's timing all stay in step.
+  const MUSIC = [
+    { ch: ['Dm', 'Bbadd9', 'F', 'Csus'], beat: 2.6, p: 0.35 },   // Göttingen at night
+    { ch: ['Dm9'], beat: 2.2, p: 0.5 },                           // the title
+    { ch: ['F', 'C', 'Dm', 'Bb'], beat: 1.6, p: 0.5 },            // the old question
+    { ch: ['G', 'Em', 'C', 'D'], beat: 1.8, p: 0.5 },             // a pastor's son
+    { ch: ['G', 'D', 'Em', 'C'], beat: 1.2, p: 0.6 },             // nine hundred pages
+    { ch: ['Bb', 'F', 'Gm', 'Eb'], beat: 2, p: 0.45 },            // Gauss's Göttingen
+    { ch: ['Am', 'F', 'C', 'Gsus'], beat: 2.2, p: 0.4 },          // curved space
+    { ch: ['Dm', 'Bb', 'F', 'C'], beat: 1.3, p: 0.55 },           // eight pages
+    { ch: ['Dm9', 'BbM7'], beat: 3, p: 0.3 },                     // very probable
+    { ch: ['Am', 'F', 'C', 'E'], beat: 2.4, p: 0.4 },             // Lake Maggiore
+    { ch: ['Cm', 'Ab', 'Eb', 'Bb'], beat: 2, p: 0.4 },            // what he left
+    { ch: ['Bm', 'G', 'D', 'A', 'Dadd9'], beat: 1.6, p: 0.5 }     // after him
+  ];
+  const PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+  const IV = { '': [0, 4, 7], m: [0, 3, 7], m9: [0, 3, 7, 14], M7: [0, 4, 7, 11], sus: [0, 2, 7], add9: [0, 4, 7, 14] };
+  function chordOf(name) {
+    const m = /^([A-G])(b|#)?(.*)$/.exec(name), pc = (PC[m[1]] + (m[2] === 'b' ? -1 : m[2] === '#' ? 1 : 0) + 12) % 12, iv = IV[m[3]] || IV[''];
+    const base = 53 + ((pc - 5 + 12) % 12);   // pad notes from F3 up
+    return { bass: 36 + pc, pad: iv.map((i) => base + i), top: iv.map((i) => base + 12 + i) };
+  }
+  const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+  const hash = (a, b) => { const x = Math.sin(a * 91.37 + b * 12.9898) * 43758.5453; return x - Math.floor(x); };
+  function makeScore() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    const ctx = new AC(), out = ctx.createGain(), comp = ctx.createDynamicsCompressor(), rev = ctx.createConvolver(), wet = ctx.createGain();
+    out.gain.value = 0; wet.gain.value = 0.55;
+    // a hall: three seconds of fading noise
+    const n = Math.round(ctx.sampleRate * 3.2), ir = ctx.createBuffer(2, n, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.6); }
+    rev.buffer = ir;
+    out.connect(comp); rev.connect(wet); wet.connect(comp); comp.connect(ctx.destination);
+    const live = new Set();
+    function voice(when, len, rel, build) {
+      const g = ctx.createGain(), nodes = build(g);
+      const v = { g, nodes, end: when + len + rel };
+      live.add(v);
+      nodes.forEach((o) => { o.start(when); o.stop(when + len + rel + 0.1); });
+      nodes[0].onended = () => live.delete(v);
+      return v;
+    }
+    // a chord: string pad (three slightly detuned saws per note, softened) and a bass
+    function chord(when, len, name, last) {
+      const c = chordOf(name), rel = last ? 6 : 2.6, att = Math.min(2.4, len * 0.4);
+      const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 900; f.Q.value = 0.4;
+      f.connect(out); f.connect(rev);
+      voice(when, len, rel, (g) => {
+        g.connect(f);
+        g.gain.setValueAtTime(0, when); g.gain.linearRampToValueAtTime(0.045, when + att);
+        g.gain.setValueAtTime(0.045, when + len); g.gain.linearRampToValueAtTime(0, when + len + rel);
+        const os = [];
+        for (const m of c.pad) for (const dt of [-7, 0, 6]) { const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = mtof(m); o.detune.value = dt; o.connect(g); os.push(o); }
+        return os;
+      });
+      voice(when, len, rel, (g) => {
+        g.connect(out);
+        g.gain.setValueAtTime(0, when); g.gain.linearRampToValueAtTime(0.11, when + att);
+        g.gain.setValueAtTime(0.11, when + len); g.gain.linearRampToValueAtTime(0, when + len + rel);
+        const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = mtof(c.bass); o.connect(g); return [o];
+      });
+    }
+    // a piano-like note: a quick strike that rings away into the hall
+    function note(when, m, vel) {
+      const g2 = ctx.createGain(); g2.gain.value = 0.35;
+      voice(when, 0, 3.2, (g) => {
+        g.connect(out); g.connect(rev);
+        g.gain.setValueAtTime(0, when); g.gain.linearRampToValueAtTime(0.085 * vel, when + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0001, when + 3.2);
+        const a = ctx.createOscillator(), b = ctx.createOscillator(), c = ctx.createOscillator();
+        a.type = 'triangle'; a.frequency.value = mtof(m);
+        b.type = 'sine'; b.frequency.value = mtof(m) * 2; b.connect(g2); g2.connect(g);
+        c.type = 'sine'; c.frequency.value = mtof(m) * 1.002; a.connect(g); c.connect(g);
+        return [a, b, c];
+      });
+    }
+    function hush(fade) {
+      const now = ctx.currentTime;
+      for (const v of live) { try { v.g.gain.cancelScheduledValues(now); v.g.gain.setValueAtTime(v.g.gain.value, now); v.g.gain.linearRampToValueAtTime(0, now + fade); v.nodes.forEach((o) => o.stop(now + fade + 0.05)); } catch (e) { /* already ended */ } }
+      live.clear();
+    }
+    function level(v, fade) { const now = ctx.currentTime; out.gain.cancelScheduledValues(now); out.gain.setValueAtTime(out.gain.value, now); out.gain.linearRampToValueAtTime(v, now + (fade || 0.6)); wet.gain.cancelScheduledValues(now); wet.gain.setValueAtTime(wet.gain.value, now); wet.gain.linearRampToValueAtTime(v * 0.55 / 0.6, now + (fade || 0.6)); }
+    return { ctx, chord, note, hush, level };
+  }
+
   // ---------- the player ----------
   function mmss(s) { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
 
@@ -1053,7 +1142,58 @@
     const cap = root.querySelector('.film-cap'), playB = root.querySelector('[data-play]'), timeEl = root.querySelector('.film-time');
     const track = root.querySelector('.film-track'), fill = root.querySelector('.film-fill'), knob = root.querySelector('.film-knob');
     const ccB = root.querySelector('[data-cc]'), fullB = root.querySelector('[data-full]'), list = root.querySelector('.film-chapters');
-    const sndB = root.querySelector('[data-sound]');
+    const sndB = root.querySelector('[data-sound]'), musB = root.querySelector('[data-music]');
+    // the music: made when play is first pressed (browsers allow sound only after a tap)
+    let sc = null, mT = -1, music = true;
+    try { music = localStorage.getItem('rh-intro-music') !== 'off'; } catch (e) { /* private mode */ }
+    function musicUI() { if (!musB) return; musB.setAttribute('aria-pressed', String(music)); musB.setAttribute('aria-label', music ? 'Music on' : 'Music off'); musB.classList.toggle('off', !music); }
+    musicUI();
+    // music under the voice is quieter than music under captions alone
+    const musicLevel = () => (music ? (voiceOn() ? 0.28 : 0.5) : 0);
+    function musicStart() {
+      if (!music) return;
+      if (!sc) { try { sc = makeScore(); } catch (e) { sc = null; } if (!sc) { if (musB) musB.hidden = true; return; } }
+      if (sc.ctx.state !== 'running') sc.ctx.resume().catch(() => {});
+      mT = -1; sc.level(musicLevel(), 1.2);
+    }
+    function musicStop(fade) { if (!sc) return; sc.level(0, fade || 0.5); sc.hush((fade || 0.5) + 0.2); mT = -1; }
+    // schedule what falls in the next quarter of a second of film time
+    function musicTick() {
+      if (!sc || !music || !playing) return;
+      const ahead = 0.3, now = sc.ctx.currentTime, at = (ft) => now + Math.max(0, ft - T);
+      if (mT < 0 || T < mT - 0.8 || T > mT + 1.2) {       // a jump: start the chord under the new moment
+        sc.hush(0.4);
+        const i = sceneAt(T), S = SCENES[i], M = MUSIC[i], L = S.dur / M.ch.length, k = Math.min(M.ch.length - 1, Math.floor((T - S.start) / L));
+        const left = S.start + (k + 1) * L - T;
+        sc.chord(now + 0.05, Math.max(0.5, left), M.ch[k], i === SCENES.length - 1 && k === M.ch.length - 1);
+        mT = T;
+      }
+      const a = mT, b = T + ahead;
+      if (b <= a) return;
+      for (let i = 0; i < SCENES.length; i++) {
+        const S = SCENES[i], M = MUSIC[i], e = S.start + S.dur;
+        if (e <= a || S.start >= b) continue;
+        const L = S.dur / M.ch.length;
+        for (let k = 0; k < M.ch.length; k++) {
+          const tk = S.start + k * L;
+          if (tk >= a && tk < b) sc.chord(at(tk), L, M.ch[k], i === SCENES.length - 1 && k === M.ch.length - 1);
+        }
+        for (let j = 1; S.start + j * M.beat < e - 1.2; j++) {
+          const tb = S.start + j * M.beat;
+          if (tb < a || tb >= b) continue;
+          if (hash(i + 1, j) > M.p) continue;
+          const k = Math.min(M.ch.length - 1, Math.floor((tb - S.start) / L)), c = chordOf(M.ch[k]);
+          const r = hash(j, i + 7), m = c.top[Math.floor(r * c.top.length)] + (r > 0.8 ? 12 : 0);
+          sc.note(at(tb), m, 0.6 + 0.4 * hash(j * 3, i));
+        }
+      }
+      mT = b;
+    }
+    if (musB) musB.addEventListener('click', () => {
+      music = !music; musicUI();
+      try { localStorage.setItem('rh-intro-music', music ? 'on' : 'off'); } catch (e) { /* private mode */ }
+      if (music && playing) musicStart(); else musicStop(0.6);
+    });
     let T = 0, started = false, playing = false, last = 0, raf = 0, cur = -1, capIdx = -1, scale = 1, gi = 0, gf = 0;
     const ticks = [];
     SCENES.forEach((sc, i) => {
@@ -1068,7 +1208,7 @@
     function marks() {
       ticks.forEach((tk, j) => { tk.style.left = (SCENES[j + 1].start / TOTAL * 100) + '%'; });
       chapBtns.forEach((b, j) => { b.querySelector('small').textContent = mmss(SCENES[j].start); });
-      big.querySelector('small').textContent = mmss(TOTAL) + ' · ' + SCENES.length + ' scenes · ' + (au ? 'narrated, captions on' : 'captions on');
+      big.querySelector('small').textContent = mmss(TOTAL) + ' · ' + SCENES.length + ' scenes · ' + (au ? 'narrated, with music' : 'with music and captions');
       timeEl.textContent = mmss(T) + ' / ' + mmss(TOTAL);
       track.setAttribute('aria-valuemax', Math.round(TOTAL));
     }
@@ -1093,6 +1233,7 @@
       sound = !sound; soundUI();
       try { localStorage.setItem('rh-film-sound', sound ? 'on' : 'off'); } catch (e) { /* private mode */ }
       if (sound) voicePlay(); else if (au) au.pause();
+      if (sc && playing && music) sc.level(musicLevel(), 0.8);
     });
     marks();
 
@@ -1161,6 +1302,7 @@
       else T += dt;
       if (T >= TOTAL) { T = TOTAL - 0.001; pause(); render(); if (next) next.hidden = false; return; }
       render();
+      musicTick();
       raf = requestAnimationFrame(loop);
     }
     function play() {
@@ -1170,12 +1312,13 @@
       playing = true; big.hidden = true; if (next) next.hidden = true;
       playB.textContent = '❚❚'; playB.setAttribute('aria-label', 'Pause');
       if (au && au.preload === 'none') au.preload = 'auto';
-      voicePlay();
+      voicePlay(); musicStart();
       last = performance.now(); raf = requestAnimationFrame(loop);
     }
     function pause() {
       playing = false; cancelAnimationFrame(raf);
       if (au) au.pause();
+      musicStop(T >= TOTAL - 0.01 ? 4 : 0.5);
       playB.textContent = '▶'; playB.setAttribute('aria-label', 'Play');
     }
     function seek(t) { T = clamp(t, 0, TOTAL - 0.001); data(); loadImgs(); started = true; big.hidden = true; if (next) next.hidden = true; render(); if (au && playing) { au.currentTime = T; wait = 0; } }
@@ -1213,7 +1356,7 @@
   }
   const players = [];
 
-  window.RHIntro = { init, scenes: SCENES, total: () => TOTAL, sig, players };
+  window.RHIntro = { init, scenes: SCENES, total: () => TOTAL, sig, players, music: { MUSIC, makeScore, chordOf, hash } };
   if (typeof document !== 'undefined' && document.addEventListener) {
     const go = () => init(document.querySelector('.film-intro'));
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
