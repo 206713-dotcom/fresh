@@ -132,11 +132,12 @@ function heroBoard(ctx) {
    new choice), as Quilio draws an orbital */
 const MODELS = [
   {id: 'golden', chip: 'Golden angle', name: 'The golden angle', text: '1,500 seeds, each turned 137.5° from the last. Count the spirals: 21 one way, 34 the other. Fibonacci numbers.'},
-  {id: 'primes', chip: 'Primes', name: 'The Ulam spiral', text: 'Write 1, 2, 3, … in a square spiral and mark the primes. They gather on diagonals that nobody has fully explained. Orange primes are one more than a multiple of 4.'},
+  {id: 'primes', chip: 'Primes', name: 'The Ulam spiral', text: 'Write 1, 2, 3, … in a square spiral and mark the primes. They gather on diagonals that nobody has fully explained. Red primes are one more than a multiple of 4.'},
   {id: 'pascal', chip: 'Pascal', name: 'Pascal’s triangle, mod 2', text: 'Mark the odd numbers in 128 rows of Pascal’s triangle and Sierpiński’s triangle appears.'},
   {id: 'cardioid', chip: '×2', name: 'Times two on a circle', text: 'Join each of 200 points round a circle to the point at twice its number. The lines wrap a cardioid.'}
 ];
-const BLUE = '11, 74, 170', ORANGE = '240, 140, 40';
+// the two dot colours, indigo and crimson, read well on the sunset sky (js/intro.js uses the same two)
+const BLUE = '55, 48, 163', ORANGE = '190, 30, 70';
 function isPrime(n) { if (n < 2) return false; if (n % 2 === 0) return n === 2; for (let d = 3; d * d <= n; d += 2) if (n % d === 0) return false; return true; }
 /** The dots of a pattern in a W × H box: [x, y, radius, blue?, alpha]. The entrance film lands its dots on these. */
 function modelDots(id, W, H) {
