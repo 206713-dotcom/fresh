@@ -158,7 +158,8 @@
       if (b.k === 'std') return `${box('', lab('number'), f0)}<span class="qa-t">× 10</span><sup class="qa-sup">${box('qa-e', lab('power of 10'), '')}</sup>`;
       return `<span class="qa-vec">${box('', lab('top'), f0)}${box('', lab('bottom'), '')}</span>`;
     });
-    const html = `<span class="qa">${sh.segs.map((s, j) => { const t = plain(s).trim(); return (t ? `<span class="qa-t">${t}</span>` : '') + (j < parts.length ? parts[j] : ''); }).join('')}${keys(NUM_KEYS, true)}</span>`;
+    /* each box keeps the words in front of it (x =, or x =) on its line */
+    const html = `<span class="qa">${sh.segs.map((s, j) => { const t = plain(s).trim(), w = t ? `<span class="qa-t">${t}</span>` : ''; return j < parts.length ? `<span class="qa-g">${w}${parts[j]}</span>` : w; }).join('')}${keys(NUM_KEYS, true)}</span>`;
     return { kind: 'boxes', html, mount: (f, raw, typed) => control(f, sh, raw, typed) };
   };
   const clean = (r) => String(r || '').trim().replace(/[−–]/g, '-').replace(/(\d)[,\s](?=\d{3}(?!\d))/g, '$1');
