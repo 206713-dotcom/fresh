@@ -8,7 +8,7 @@ const library=language.groups.flatMap(group=>group.sources||[]).filter((source,i
 function sourceLibrary({mount}) {
   const genre=select([['all','All genres'],...new Set(library.map(item=>item.genre))].map(item=>Array.isArray(item)?item:[item,item]));
   const level=select([['all','All levels'],['Core','Core'],['Stretch','Stretch']]);
-  const length=select([['all','Any length'],['short','Under 45 words'],['long','45 words or more']]);
+  const length=select([['all','Any length'],['short','Under 200 words'],['long','200 words or more']]);
   const focus=select([['Inference','Inference'],['Writer’s effect','Writer’s effect'],['Evidence','Evidence selection']]);
   const choose=select([]);
   const controls=el('div',undefined,'sw-controls');
@@ -25,7 +25,7 @@ function sourceLibrary({mount}) {
   function filter() {
     choose.replaceChildren();
     library.forEach((item,index)=>{
-      const short=item.text.split(/\s+/).length<45;
+      const short=item.text.split(/\s+/).length<200;
       if ((genre.value==='all'||genre.value===item.genre)&&(level.value==='all'||level.value===item.difficulty)&&
         (length.value==='all'||(length.value==='short')===short)) choose.add(new Option(item.title,index));
     });

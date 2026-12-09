@@ -136,3 +136,15 @@ test('technique quizzes offer 6,800 distinct questions with answer keys', async 
   }
   assert.equal(total, 6800);
 });
+
+test('generated English passages have enough material for multi-point analysis', async () => {
+  const { languageEssays, literatureEssayTopic, quizQuestion } = await import('../subjects/english/large-practice.mjs');
+  const written = languageEssays().filter(task => task.source);
+  assert.ok(written.every(task => task.source.split(/\s+/).length >= 300));
+  for (const section of ['poetry', 'prose', 'drama', 'unseen']) {
+    const questions = literatureEssayTopic(section).questions;
+    const minimum = section === 'poetry' ? 90 : 180;
+    assert.ok(questions.every(task => task.passage.split(/\s+/).length >= minimum));
+    assert.ok(quizQuestion('literature', section, 0).passage.split(/\s+/).length >= minimum);
+  }
+});

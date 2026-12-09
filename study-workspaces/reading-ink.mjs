@@ -7,6 +7,80 @@ const namespace = 'http://www.w3.org/2000/svg';
 const session = new Map();
 const mounted = new Map();
 let serial = 0;
+const colours = { yellow:'#ffdb24', green:'#55dc78', pink:'#ff71b8', blue:'#65b6ff', orange:'#ff9a41' };
+
+function focusParts(source) {
+  if (source.closest('[data-paper-sources]')) return ['[data-question-prompt]','#mock-paper-answer'];
+  if (source.matches('#source')) return ['#prompt','#response'];
+  if (source.matches('#lab-text')) return ['#lab-questions','#annotation-note'];
+  if (source.matches('[data-workshop-source]')) return ['#workshop-brief','#workshop-draft'];
+  if (source.matches('#mcq-passage')) return ['#mcq-prompt','#mcq-choices'];
+  if (source.matches('#technique-passage')) return ['#technique-questions',''];
+  if (source.matches('#timed-passage,#poem-text')) return ['#timed-prompt','#timed-answer'];
+  if (source.matches('#quote-line')) return ['#quote-prompt','#quote-draft'];
+  if (source.closest('.sw-view')) return ['.sw-draft-column h4 + p','.sw-draft-column textarea'];
+  return ['',''];
+}
+
+function focusReader(source, reader, toggle, viewport) {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'fresh-ink-focus';
+  dialog.setAttribute('aria-label', 'Expanded passage');
+  const grid = document.createElement('div');
+  grid.className = 'fresh-ink-focus-grid';
+  const work = document.createElement('section');
+  work.className = 'fresh-ink-focus-work';
+  const scope = source.closest('.sw-view') || document;
+  const markers = [];
+  const positions = viewport.scrollTop;
+  function move(element, parent, preserveForm = false) {
+    if (!element) return;
+    const marker = document.createComment('expanded reader position');
+    element.before(marker);
+    const form = preserveForm && element.form;
+    const originalForm = element.getAttribute('form');
+    if (form?.id) element.setAttribute('form', form.id);
+    parent.append(element);
+    markers.push(() => {
+      if (marker.parentNode) marker.replaceWith(element);
+      if (originalForm === null) element.removeAttribute('form');
+      else element.setAttribute('form', originalForm);
+    });
+  }
+  const [question, answer] = focusParts(source).map(selector => selector ? scope.querySelector(selector) : null);
+  const questionNode = question?.matches('legend') ? Object.assign(document.createElement('p'), {textContent:question.textContent}) : question;
+  move(reader, grid);
+  if (questionNode === question) move(question,work);
+  else if (questionNode) work.append(questionNode);
+  if (answer) {
+    if (answer.matches('textarea')) {
+      if (!answer.id) answer.id = 'focus-answer-' + serial;
+      const label = document.createElement('label');
+      label.htmlFor = answer.id;
+      label.textContent = 'Your answer';
+      work.append(label);
+    }
+    move(answer, work, true);
+  }
+  work.hidden = !question && !answer;
+  grid.append(work);
+  dialog.append(grid);
+  document.body.append(dialog);
+  dialog.addEventListener('close', () => {
+    for (const restore of markers.reverse()) restore();
+    dialog.remove();
+    viewport.scrollTop = positions;
+    toggle.textContent = 'Expand';
+    toggle.setAttribute('aria-expanded','false');
+    toggle.focus();
+  }, {once:true});
+  dialog.showModal();
+  viewport.scrollTop = positions;
+  toggle.textContent = 'Collapse';
+  toggle.setAttribute('aria-expanded','true');
+  viewport.focus({preventScroll:true});
+  return dialog;
+}
 
 function fingerprint(text) {
   let hash = 2166136261;
@@ -49,6 +123,12 @@ function mount(source) {
   const overlay = document.createElementNS(namespace, 'svg');
   overlay.classList.add('fresh-ink-overlay');
   overlay.setAttribute('aria-hidden', 'true');
+  const defs = document.createElementNS(namespace, 'defs');
+  const cursor = document.createElementNS(namespace, 'circle');
+  cursor.setAttribute('r', '9');
+  cursor.classList.add('fresh-ink-eraser-cursor');
+  cursor.setAttribute('visibility', 'hidden');
+  overlay.append(defs,cursor);
   const footer = document.createElement('div');
   footer.className = 'fresh-ink-footer';
   const controls = document.createElement('div');
@@ -64,7 +144,7 @@ function mount(source) {
   footer.append(controls);
   reader.append(viewport, footer, status);
 
-  let text, key, strokes = [], active, pointer, dirty, expanded = false, tool = 'read';
+  let text, key, strokes = [], active, pointer, dirty, focus, lastErase, tool = 'read', colour = 'yellow';
   let nodes = [], locations = new Map();
   const modes = new Map();
   const paths = new Map();
@@ -130,8 +210,29 @@ function mount(source) {
     if (!line) {
       line = document.createElementNS(namespace, 'path');
       line.dataset.inkMark = stroke.tool;
-      overlay.append(line);
+      overlay.insertBefore(line,cursor);
       paths.set(stroke, line);
+    }
+    if (stroke.tool === 'highlighter') line.style.stroke = colours[stroke.colour] || colours.yellow;
+    if (stroke.erased?.length) {
+      let mask = line.inkMask;
+      if (!mask) {
+        mask = document.createElementNS(namespace,'mask');
+        mask.id = 'fresh-ink-mask-' + (++serial);
+        mask.setAttribute('maskUnits','userSpaceOnUse');
+        mask.setAttribute('width','100%');
+        mask.setAttribute('height','100%');
+        const base = document.createElementNS(namespace,'rect');
+        base.setAttribute('width','100%');base.setAttribute('height','100%');base.setAttribute('fill','white');
+        const cut = document.createElementNS(namespace,'path');
+        cut.setAttribute('fill','none');cut.setAttribute('stroke','black');cut.setAttribute('stroke-width','18');cut.setAttribute('stroke-linecap','round');
+        mask.append(base,cut);defs.append(mask);
+        line.setAttribute('mask','url(#'+mask.id+')');
+        line.inkMask = mask;
+      }
+      mask.lastElementChild.setAttribute('d',stroke.erased.map(item=>{
+        const [x,y]=project(item,box);return 'M'+x+' '+y+'h.01';
+      }).join(' '));
     }
     const points = stroke.points.map(point => project(point, box));
     if (points.length === 1) points.push([points[0][0] + .01, points[0][1]]);
@@ -156,35 +257,38 @@ function mount(source) {
   }
 
   function choose(mode) {
-    tool = mode;
+    tool = mode === tool ? 'read' : mode;
+    mode = tool;
+    if (tool !== 'eraser') cursor.setAttribute('visibility','hidden');
     reader.dataset.inkTool = mode;
     for (const [name, control] of modes) control.setAttribute('aria-pressed', String(mode === name));
   }
 
-  for (const [mode, title] of [['read', 'Read / scroll'], ['pen', 'Pen'], ['highlighter', 'Highlighter'], ['eraser', 'Eraser']]) {
+  for (const [mode, title] of [['pen', 'Pen'], ['highlighter', 'Highlighter'], ['eraser', 'Eraser']]) {
     const control = button(title, () => choose(mode));
+    control.title = title + ' · select again to return to scrolling';
     modes.set(mode, control);
     controls.append(control);
   }
   choose('read');
+  const palette = document.createElement('select');
+  palette.setAttribute('aria-label','Highlighter colour');
+  for (const name of Object.keys(colours)) palette.add(new Option(name[0].toUpperCase()+name.slice(1),name));
+  palette.addEventListener('change',()=>{colour=palette.value;if(tool!=='highlighter')choose('highlighter');});
+  controls.insertBefore(palette,modes.get('eraser'));
   const clear = button('Clear all', () => {
     if (!strokes.length) { status.textContent = 'There are no annotations to clear.'; return; }
     if (!window.confirm('Clear all pen and highlighter annotations for this passage? This cannot be undone.')) return;
     strokes = [];
     paths.clear();
-    overlay.replaceChildren();
+    overlay.replaceChildren(defs,cursor);
+    defs.replaceChildren();
     save('All annotations cleared.');
   });
   controls.append(clear);
   const toggle = button('Expand', () => {
-    const scroll = viewport.scrollTop;
-    const box = viewport.getBoundingClientRect();
-    expanded = !expanded;
-    reader.dataset.expanded = String(expanded);
-    toggle.textContent = expanded ? 'Collapse' : 'Expand';
-    toggle.setAttribute('aria-expanded', String(expanded));
-    if (expanded && scroll) window.scrollBy(0, scroll);
-    if (!expanded && (box.top < 0 || toggle.getBoundingClientRect().bottom > innerHeight)) reader.scrollIntoView({ block: 'nearest' });
+    if (focus?.open) focus.close();
+    else focus = focusReader(source,reader,toggle,viewport);
     redraw();
   });
   toggle.className = 'fresh-ink-expand';
@@ -194,18 +298,30 @@ function mount(source) {
 
   function erase(event, box) {
     const point = [event.clientX - box.left, event.clientY - box.top];
-    strokes = strokes.filter(stroke => {
-      const points = stroke.points.map(item => project(item, box));
-      const radius = stroke.tool === 'highlighter' ? 19 : 12;
-      const hit = points.some((end, i) => distance(point, points[i - 1] || end, end) <= radius);
-      if (hit) {
-        paths.get(stroke)?.remove();
-        paths.delete(stroke);
-        dirty = true;
+    const start=lastErase || point;
+    const steps=Math.max(1,Math.ceil(Math.hypot(point[0]-start[0],point[1]-start[1])/4));
+    const projected=strokes.map(stroke=>[stroke,stroke.points.map(item=>project(item,box))]);
+    for(let i=1;i<=steps;i++){
+      const p=[start[0]+(point[0]-start[0])*i/steps,start[1]+(point[1]-start[1])*i/steps];
+      for (const [stroke,points] of projected) {
+        const radius=stroke.tool==='highlighter'?16.5:10.25;
+        if (!points.some((end,n)=>distance(p,points[n-1]||end,end)<=radius)) continue;
+        (stroke.erased??=[]).push(sample({clientX:box.left+p[0], clientY:box.top+p[1]},box));
+        dirty=true;
       }
-      return !hit;
-    });
+    }
+    lastErase=point;
+    if(dirty) for(const [stroke] of projected) if(stroke.erased?.length)paint(stroke,box);
   }
+
+  overlay.addEventListener('pointerleave',()=>cursor.setAttribute('visibility','hidden'));
+  overlay.addEventListener('pointermove',event=>{
+    if(tool!=='eraser')return;
+    const box=bounds();
+    cursor.setAttribute('cx',event.clientX-box.left);
+    cursor.setAttribute('cy',event.clientY-box.top);
+    cursor.setAttribute('visibility','visible');
+  });
 
   overlay.addEventListener('pointerdown', event => {
     if (tool === 'read' || pointer !== undefined || event.button !== 0) return;
@@ -214,7 +330,7 @@ function mount(source) {
     overlay.setPointerCapture(pointer);
     const box = bounds();
     if (tool === 'eraser') { erase(event, box); return; }
-    active = { tool, points: [sample(event, box)] };
+    active = { tool, colour, points: [sample(event, box)] };
     strokes.push(active);
     paint(active, box);
     dirty = true;
@@ -233,7 +349,7 @@ function mount(source) {
 
   function finish(event) {
     if (pointer !== event.pointerId) return;
-    pointer = active = undefined;
+    pointer = active = lastErase = undefined;
     if (dirty) save();
     dirty = false;
   }
@@ -249,10 +365,7 @@ function mount(source) {
       if (reader.hidden !== hidden) reader.hidden = hidden;
       if (content === text) return;
       if (text !== undefined) {
-        expanded = false;
-        reader.dataset.expanded = 'false';
-        toggle.textContent = 'Expand';
-        toggle.setAttribute('aria-expanded', 'false');
+        if (focus?.open) focus.close();
         choose('read');
       }
       text = content;
@@ -260,13 +373,16 @@ function mount(source) {
       active = pointer = undefined;
       dirty = false;
       paths.clear();
-      overlay.replaceChildren();
+      overlay.replaceChildren(defs,cursor);
+      defs.replaceChildren();
       strokes = [];
       try {
         const value = session.get(key) || JSON.parse(localStorage.getItem(key));
+        const pointList = points => Array.isArray(points) && points.every(point =>
+          Array.isArray(point) && [2,5].includes(point.length) && point.every(Number.isFinite));
         if (Array.isArray(value)) strokes = value.filter(stroke =>
-          ['pen','highlighter'].includes(stroke?.tool) && Array.isArray(stroke.points) && stroke.points.length &&
-          stroke.points.every(point => Array.isArray(point) && [2,5].includes(point.length) && point.every(Number.isFinite)));
+          ['pen','highlighter'].includes(stroke?.tool) && pointList(stroke.points) && stroke.points.length &&
+          (!stroke.erased || pointList(stroke.erased)));
       } catch {}
       viewport.scrollTop = 0;
       status.textContent = '';
