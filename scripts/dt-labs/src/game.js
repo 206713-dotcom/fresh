@@ -372,12 +372,12 @@ const Game = {
 };
 
 /* ---------- privacy: what is saved, and deleting it ---------- */
-const PRIV_UPDATED = '5 December 2026';
+const PRIV_UPDATED = '9 December 2026';
 const Privacy = {
   groups() {
-    let all = []; try { all = Object.keys(localStorage).filter(k => /^rm/.test(k)); } catch (e) { } const has = re => all.filter(k => re.test(k));
+    let all = []; try { all = Object.keys(localStorage).filter(k => /^(rm|dt\.)/.test(k)); } catch (e) { } const has = re => all.filter(k => re.test(k));
     return [
-      { id: 'progress', t: 'Progress and profile', d: 'Ticks, quiz scores, lessons done, XP, cosmetics, your display name, sketches and settings.', keys: has(/^(rmrev_|rmlocal_db|rm_changed|rm_lastsync|rm_applied|rmpop|rmdemo|rmauth)/) },
+      { id: 'progress', t: 'Progress and profile', d: 'Lessons read, question and written-answer results, flashcards, papers, ticks, XP, cosmetics, your display name, sketches and settings.', keys: has(/^(rmrev_|rmlocal_db|rm_changed|rm_lastsync|rm_applied|rmpop|rmdemo|rmauth|dt\.)/) },
       { id: 'friends', t: 'Friends you added', d: 'The cards (names and scores) of friends you added to your leaderboard.', keys: has(/^rm_friends$/) },
       { id: 'class', t: 'Class updates', d: 'Announcements, goals, questions and the class board from your teacher.', keys: has(/^(rm_pack|rm_trust)$/) },
       { id: 'admin', t: 'Admin key and drafts', d: 'Only on a teacher\'s or admin\'s device: the signing key, unpublished drafts and publish history.', keys: has(/^(rm_adminkey|rm_draft|rm_pubhist)$/) },

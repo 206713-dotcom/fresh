@@ -271,7 +271,7 @@ function vFilms(arg) {
 const labsOn = () => !!(window.DTLabs && typeof window.DTLabs.render === 'function');
 let labsP = null; const labQ = [];
 export function loadLabs() {
-  if (!labsP) labsP = (labsOn() ? Promise.resolve() : loadScript('site/labs.js?v=17')).then(() => { if (!labsOn()) throw new Error('the workshop did not start'); wireLabs(); }).catch(e => { labsP = null; throw e; });
+  if (!labsP) labsP = (labsOn() ? Promise.resolve() : loadScript('site/labs.js?v=18')).then(() => { if (!labsOn()) throw new Error('the workshop did not start'); wireLabs(); }).catch(e => { labsP = null; throw e; });
   return labsP;
 }
 function wireLabs() {
