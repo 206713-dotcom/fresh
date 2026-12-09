@@ -1,5 +1,6 @@
 /* Elements — the three courses and their lessons, in the order the exam boards and textbooks use.
    IGCSE follows the Cambridge IGCSE Mathematics 0580 syllabus (Extended, 2025–2027): every topic code E1.1–E9.7, in order.
+   IGCSE Core follows the same syllabus's Core content (2025–2027): every topic code C1.1–C9.5, in order, and nothing Extended only.
    A Level follows Pearson Edexcel 9MA0 chapter by chapter (Pure, Statistics and Mechanics, Year 1 then Year 2).
    Further follows Pearson Edexcel 9FM0 chapter by chapter: Core Pure 1 and 2, then all eight optional papers.
    Additional Maths follows the Cambridge IGCSE Additional Mathematics 0606 syllabus (2025–2027), topic by topic.
@@ -11,6 +12,8 @@
   EL.books = [
     { id: 'ig', n: 'I', short: 'IGCSE', title: 'IGCSE Mathematics', board: 'Cambridge IGCSE 0580 · Extended', sym: '√',
       blurb: 'Every topic of the 0580 Extended syllabus, E1.1 to E9.7, in syllabus order.' },
+    { id: 'ic', n: 'I', short: 'IGCSE Core', title: 'IGCSE Core Mathematics', board: 'Cambridge IGCSE 0580 · Core', sym: '√',
+      blurb: 'Every topic of the 0580 Core syllabus, C1.1 to C9.5, in syllabus order.' },
     { id: 'am', n: 'I+', short: 'Add Maths', title: 'Additional Mathematics', board: 'Cambridge IGCSE 0606', sym: 'f',
       blurb: 'All fourteen topics of the 0606 syllabus, from functions to calculus, in syllabus order.' },
     { id: 'ma', n: 'II', short: 'A Level', title: 'A Level Mathematics', board: 'Pearson Edexcel 9MA0', sym: '∫',
@@ -21,6 +24,7 @@
 
   EL.chapters = {
     ig: [['num', 'Number'], ['alg', 'Algebra and graphs'], ['coord', 'Coordinate geometry'], ['geo', 'Geometry'], ['mens', 'Mensuration'], ['trig', 'Trigonometry'], ['vec', 'Transformations and vectors'], ['prob', 'Probability'], ['stat', 'Statistics']],
+    ic: [['num', 'Number'], ['alg', 'Algebra and graphs'], ['coord', 'Coordinate geometry'], ['geo', 'Geometry'], ['mens', 'Mensuration'], ['trig', 'Trigonometry'], ['vec', 'Transformations'], ['prob', 'Probability'], ['stat', 'Statistics']],
     am: [['fn', 'Functions'], ['qf', 'Quadratic functions'], ['poly', 'Factors of polynomials'], ['eq', 'Equations, inequalities and graphs'], ['sim', 'Simultaneous equations'], ['log', 'Logarithmic and exponential functions'], ['line', 'Straight-line graphs'], ['circ', 'Coordinate geometry of the circle'], ['rad', 'Circular measure'], ['trig', 'Trigonometry'], ['pc', 'Permutations and combinations'], ['ser', 'Series'], ['vec', 'Vectors in two dimensions'], ['calc', 'Differentiation and integration']],
     ma: [['p1', 'Pure · Year 1'], ['s1', 'Statistics · Year 1'], ['m1', 'Mechanics · Year 1'], ['p2', 'Pure · Year 2'], ['s2', 'Statistics · Year 2'], ['m2', 'Mechanics · Year 2']],
     fm: [['cp1', 'Core Pure 1'], ['cp2', 'Core Pure 2'], ['fp1', 'Further Pure 1 · Paper 3A'], ['fp2', 'Further Pure 2 · Paper 4A'], ['fs1', 'Further Statistics 1 · Paper 3B'], ['fs2', 'Further Statistics 2 · Paper 4B'],
@@ -288,6 +292,207 @@
     R`To estimate the frequency in part of a class, take that fraction of the bar's area.`,
     R`There are no gaps between bars, because the data are continuous.`
   ], R`With unequal widths, a taller bar does not mean a larger frequency; compare areas.`);
+
+  /* ===================== IGCSE · Cambridge 0580 Core ===================== */
+  t('ic', 'num', 'ic-types', 'Types of number and sets', 'C1.1–C1.2', 'ℕ', 'Natural numbers, integers, primes, squares and cubes, factors and multiples, HCF and LCM, rational and irrational numbers, reciprocals, and sets with Venn diagrams.', [
+    R`Natural numbers are $1, 2, 3, \dots$; integers also include $0$ and the negative whole numbers. Six billion is $6\,000\,000\,000$, and $10\,007$ is ten thousand and seven.`,
+    R`A prime has exactly two factors, 1 and itself. Squares are $1, 4, 9, 16, \dots$ and cubes are $1, 8, 27, 64, \dots$. As a product of prime factors, $72 = 2^3 \times 3^2$.`,
+    R`The HCF is the biggest number that divides both; the LCM is the smallest number both divide into. For $12$ and $18$: HCF $= 6$, LCM $= 36$.`,
+    R`A rational number can be written as a fraction of two integers, e.g. $0.75 = \frac34$; $\sqrt 2$ and $\pi$ are irrational. The reciprocal of $\frac23$ is $\frac32$, and of $5$ is $\frac15$.`,
+    R`Sets: $n(A)$ counts the elements, $A \cup B$ is in $A$ or $B$ or both, $A \cap B$ is in both, $A'$ is not in $A$, and $\mathscr E$ is everything. In a Venn diagram, fill the overlap first.`
+  ], R`1 is not a prime number (it has only one factor), and $A \cup B$ counts the overlap once, not twice.`);
+  t('ic', 'num', 'ic-fdp', 'Powers, roots, fractions and decimals', 'C1.3–C1.6', '¾', 'Squares, cubes and their roots, fractions, decimals and percentages, ordering with inequality symbols, and the four operations with negative numbers, fractions and mixed numbers.', [
+    R`Know the squares from $1^2$ to $15^2$ and the cubes of 1, 2, 3, 4, 5 and 10: $\sqrt{169} = 13$, $\sqrt[3]{125} = 5$, so $5^2 \times \sqrt[3]{8} = 25 \times 2 = 50$.`,
+    R`To convert, divide the top by the bottom, then multiply by 100 for a percentage: $\frac38 = 0.375 = 37.5\%$. Always give fractions in their simplest form.`,
+    R`To order fractions, decimals and percentages, write them all as decimals first. Use $=$, $\ne$, $<$, $>$, $\le$ and $\ge$.`,
+    R`Add or subtract fractions over a common denominator; multiply tops and bottoms; to divide, multiply by the reciprocal: $\frac23 \div \frac45 = \frac23 \times \frac54 = \frac56$.`,
+    R`Order of operations: brackets, then powers, then $\times$ and $\div$, then $+$ and $-$. With negatives: a temperature of $-4\,^\circ\text{C}$ that rises by $9$ degrees becomes $5\,^\circ\text{C}$.`
+  ], R`Make mixed numbers improper before multiplying or dividing: $1\frac12 \times 1\frac12 = \frac32 \times \frac32 = \frac94 = 2\frac14$, not $1\frac14$.`);
+  t('ic', 'num', 'ic-stdform', 'Indices and standard form', 'C1.7–C1.8', '10ⁿ', 'Positive, zero and negative integer indices, the rules of indices, and writing, converting and calculating with numbers in standard form.', [
+    R`The rules of indices: $a^m \times a^n = a^{m+n}$, $\;a^m \div a^n = a^{m-n}$, $\;(a^m)^n = a^{mn}$. So $(2^3)^2 = 2^6 = 64$.`,
+    R`A zero index gives 1 and a negative index gives a reciprocal: $5^0 = 1$, $\;7^{-2} = \frac{1}{49}$, $\;2^{-3} \times 2^4 = 2^1 = 2$.`,
+    R`Standard form is $A \times 10^n$ with $1 \le A < 10$ and $n$ an integer: $45\,000 = 4.5 \times 10^4$ and $0.0063 = 6.3 \times 10^{-3}$.`,
+    R`To write a number in full, move the digits $n$ places: a positive $n$ makes it bigger, a negative $n$ makes it smaller. $3.2 \times 10^5 = 320\,000$ and $7 \times 10^{-3} = 0.007$.`,
+    R`With a calculator, use the $\times 10^x$ key, then put the answer back into standard form: $15 \times 10^7 = 1.5 \times 10^8$.`
+  ], R`$2^{-3} = \frac18$, not $-8$; and $34 \times 10^5$ is not in standard form (it is $3.4 \times 10^6$).`);
+  t('ic', 'num', 'ic-accuracy', 'Estimation and limits of accuracy', 'C1.9–C1.10', '≈', 'Rounding to decimal places, significant figures and the nearest 10, 100 or 1000, estimating calculations, sensible accuracy, and upper and lower bounds of rounded values.', [
+    R`Round by looking at the next digit: 5 or more rounds up. $3.4572 = 3.46$ (2 d.p.), $0.004\,816 = 0.0048$ (2 s.f.), and $5764 = 6000$ to the nearest thousand.`,
+    R`Estimate by rounding every number to 1 significant figure: $\dfrac{48.7 \times 3.1}{0.52} \approx \dfrac{50 \times 3}{0.5} = 300$.`,
+    R`Give answers to a sensible accuracy for the context: money to the nearest cent, and round up for the number of buses or boxes needed.`,
+    R`A value rounded to the nearest unit lies half a unit either side: 7.3 cm to 1 d.p. means $7.25 \le l < 7.35$.`
+  ], R`The upper bound of 7.3 (to 1 d.p.) is 7.35, not 7.34 or 7.349.`);
+  t('ic', 'num', 'ic-ratio', 'Ratio, proportion and rates', 'C1.11–C1.12', ':', 'Simplifying ratios, sharing in a ratio, recipes, map scales and best value, rates such as pay, exchange rates, density and pressure, and average speed.', [
+    R`Simplify a ratio by dividing every part by the same number: $20 : 30 : 40 = 2 : 3 : 4$. Make the units the same first.`,
+    R`To share in a ratio, add the parts, find one part, then multiply: $60$ in the ratio $2 : 3$ is $5$ parts of $12$, giving $24$ and $36$.`,
+    R`Proportion: find one, then scale. Recipes, map scales ($1 : 50\,000$ means $1$ cm stands for $500$ m) and best value (the lowest cost for each unit).`,
+    R`A rate compares two quantities: pay per hour, an exchange rate, litres per minute, km per litre. Density $= \dfrac{\text{mass}}{\text{volume}}$ and pressure $= \dfrac{\text{force}}{\text{area}}$ are given in the question.`,
+    R`$\text{average speed} = \dfrac{\text{total distance}}{\text{total time}}$: $45$ km in $3$ hours $45$ minutes is $45 \div 3.75 = 12$ km/h.`
+  ], R`3 hours 45 minutes is 3.75 hours, not 3.45 hours.`);
+  t('ic', 'num', 'ic-percent', 'Percentages, calculators, time and money', 'C1.13–C1.16', '%', 'Percentages of amounts, percentage change, profit and loss, discount and deposit, simple and compound interest, using a calculator, the 12- and 24-hour clock, timetables and time zones, and money and currency.', [
+    R`$15\%$ of $240 = 0.15 \times 240 = 36$. To write $18$ as a percentage of $24$: $\frac{18}{24} \times 100 = 75\%$. Percentages can be over $100\%$.`,
+    R`An increase of $r\%$ multiplies by $1 + \frac{r}{100}$, a decrease by $1 - \frac{r}{100}$. Percentage profit or loss $= \dfrac{\text{change}}{\text{original}} \times 100$.`,
+    R`Simple interest each year is the same: $I = \dfrac{P \times R \times T}{100}$. Compound interest is added on each year: $P\left(1 + \frac{R}{100}\right)^n$.`,
+    R`On a calculator, round only the final answer. Enter 2 h 30 min as $2.5$ h; a display of $4.8$ in money means 4.80 dollars, and $3.25$ hours is 3 h 15 min.`,
+    R`3.15 p.m. is 15 15 on the 24-hour clock. Find time differences by counting on to the next hour. To change currency, multiply by the rate: 50 dollars at 1 dollar $=$ 0.92 euros is 46 euros.`
+  ], R`3.25 hours is 3 hours 15 minutes, not 3 hours 25 minutes.`);
+  t('ic', 'alg', 'ic-manip', 'Algebraic manipulation', 'C2.1–C2.2', 'x²', 'Letters for numbers, substituting into expressions and formulas, collecting like terms, expanding brackets and factorising by taking out a common factor.', [
+    R`A letter stands for a number. To substitute, put the number in place of the letter and follow the order of operations: when $a = 3$ and $b = -2$, $4a - 5b = 12 + 10 = 22$ and $b^2 = (-2)^2 = 4$.`,
+    R`Collect like terms: only terms with the same letters and powers combine, so $2a + 3b + 5a - 9b = 7a - 6b$.`,
+    R`To expand a bracket, multiply every term inside by the term outside: $3x(2x - 4y) = 6x^2 - 12xy$ and $-2(x - 4) = -2x + 8$.`,
+    R`To expand two brackets, multiply every term in one by every term in the other, then collect: $(2x + 1)(x - 4) = 2x^2 - 8x + x - 4 = 2x^2 - 7x - 4$.`,
+    R`To factorise, take out the highest common factor of every term, numbers and letters: $9x^2 + 15xy = 3x(3x + 5y)$. Check by expanding.`
+  ], R`A minus sign in front of a bracket multiplies every term inside: $-2(x - 4) = -2x + 8$, not $-2x - 8$.`);
+  t('ic', 'alg', 'ic-indices', 'Indices in algebra', 'C2.4', 'xⁿ', 'Positive, zero and negative indices, the rules of indices with numbers and letters, and simple equations such as $2^x = 32$.', [
+    R`Any number (except 0) to the power 0 is 1, and a negative index means a reciprocal: $5^0 = 1$, $2^{-3} = \dfrac{1}{2^3} = \dfrac18$.`,
+    R`The rules of indices: $x^a \times x^b = x^{a + b}$, $\;x^a \div x^b = x^{a - b}$ and $(x^a)^b = x^{ab}$.`,
+    R`Deal with the numbers and each letter separately: $6x^7y^4 \times 5x^{-5}y = 30x^2y^5$ and $12a^5 \div 3a^{-2} = 4a^7$.`,
+    R`A power of a bracket applies to everything inside, the number too: $(5x^3)^2 = 25x^6$.`,
+    R`To solve an index equation, write both sides as powers of the same number: $2^x = 32 = 2^5$, so $x = 5$.`
+  ], R`$(5x^3)^2 = 25x^6$, not $5x^6$ or $10x^6$: the number in the bracket is squared as well.`);
+  t('ic', 'alg', 'ic-linear', 'Equations, formulas and simultaneous equations', 'C2.5', '=', 'Writing expressions, equations and formulas from words, solving linear equations, solving simultaneous linear equations and changing the subject of simple formulas.', [
+    R`Write expressions and equations from words: a number $2$ more than $n$ is $n + 2$; "I multiply a number by $3$ and add $4$ and get $10$" is $3x + 4 = 10$.`,
+    R`Solve a linear equation by doing the same to both sides. Expand any brackets first, then collect the letter on one side: $5 - 2x = 3(x + 7) \Rightarrow 5 - 2x = 3x + 21 \Rightarrow x = -3.2$.`,
+    R`Simultaneous equations: make the number in front of one letter the same in both, then subtract (same signs) or add (different signs) to eliminate it. Solve, then substitute back.`,
+    R`Problems in words can give two equations: $3$ pens and $2$ rulers cost $4.20$ dollars becomes $3p + 2r = 4.20$.`,
+    R`Change the subject by undoing the operations in reverse order: $v = u + at \Rightarrow v - u = at \Rightarrow t = \dfrac{v - u}{a}$.`
+  ], R`Do the same to every term on both sides: from $\dfrac{x}{3} + 2 = 5$, subtract $2$ first; multiplying only $\dfrac{x}{3}$ by $3$ gives a wrong equation.`);
+  t('ic', 'alg', 'ic-ineq', 'Inequalities', 'C2.6', '<', 'Reading and writing inequalities, showing them on a number line, and listing the whole numbers that satisfy them.', [
+    R`$<$ means less than, $>$ greater than, $\le$ less than or equal to, $\ge$ greater than or equal to. $x > 3$ includes every number above $3$, such as $3.1$, not just whole numbers.`,
+    R`On a number line an open circle means the end number is not included ($<$, $>$); a closed (filled) circle means it is included ($\le$, $\ge$).`,
+    R`$-3 \le x < 1$ means $x$ lies between $-3$ and $1$: closed circle at $-3$, open circle at $1$, joined by a line.`,
+    R`The integers that satisfy $-3 \le x < 1$ are $-3, -2, -1, 0$. Check each end: is it included or not?`,
+    R`Words into symbols: "at least $18$" is $\ge 18$, "under $12$" is $< 12$ and "no more than $5$" is $\le 5$.`
+  ], R`An open circle leaves its number out: the integers with $-3 \le x < 1$ do not include $1$.`);
+  t('ic', 'alg', 'ic-seq', 'Sequences', 'C2.7', 'uₙ', 'Continuing number sequences and patterns, term-to-term rules, and the nth term of linear, simple quadratic and simple cubic sequences.', [
+    R`Continue a sequence by finding how it changes: $1, 3, 6, 10, 15$ goes up by $2, 3, 4, 5$, so the next two terms are $21$ and $28$.`,
+    R`A term-to-term rule takes you from one term to the next ("add $3$"); the $n$th term gives any term from its position: for $5, 8, 11, 14, \dots$ it is $3n + 2$.`,
+    R`Linear sequences have a common difference $d$: the $n$th term is $dn + (\text{first term} - d)$. For $20, 17, 14, \dots$ it is $23 - 3n$.`,
+    R`Simple quadratic sequences come from the square numbers $1, 4, 9, 16, \dots$: $2, 5, 10, 17, \dots$ is $n^2 + 1$, and $2, 8, 18, 32, \dots$ is $2n^2$.`,
+    R`Simple cubic sequences come from the cube numbers $1, 8, 27, 64, \dots$: $3, 10, 29, 66, \dots$ is $n^3 + 2$.`
+  ], R`The $n$th term of $5, 8, 11, \dots$ is $3n + 2$, not $n + 3$: the common difference goes in front of $n$.`);
+  t('ic', 'alg', 'ic-practical', 'Graphs in practical situations', 'C2.9', 'v', 'Reading and drawing travel graphs and conversion graphs, and the gradient of a straight-line graph as a rate of change.', [
+    R`On a distance–time graph the gradient is the speed: a steeper line is faster, and a horizontal line means stopped.`,
+    R`$\text{speed} = \dfrac{\text{distance}}{\text{time}}$ and $\text{average speed} = \dfrac{\text{total distance}}{\text{total time}}$, with the time in hours for km/h: $15$ minutes $= 0.25$ hours.`,
+    R`The gradient of any straight-line graph is a rate of change: litres per minute, dollars per hour, metres per second.`,
+    R`A conversion graph is a straight line through $(0, 0)$. Read across to the line, then down; for values off the graph, scale up: $200 = 4 \times 50$.`,
+    R`To draw a distance–time graph, put time across and distance up, plot the end of each stage and join with straight lines; a stop is a horizontal line.`
+  ], R`Change minutes to hours before working out a speed in km/h: $30$ km in $20$ minutes is $90$ km/h, not $1.5$ km/h.`);
+  t('ic', 'alg', 'ic-graphs', 'Graphs of functions and sketching curves', 'C2.10–C2.11', 'f', 'Tables of values and graphs of $ax + b$, $\\pm x^2 + ax + b$ and $\\frac{a}{x}$, solving equations graphically, and sketching lines and quadratics using their symmetry and roots.', [
+    R`Make a table of values by substituting each $x$: for $y = x^2 - 2x - 3$ at $x = -2$, $y = 4 + 4 - 3 = 5$. Plot the points and join them with a smooth curve.`,
+    R`Know the shapes: $y = ax + b$ is a straight line; $y = x^2 + ax + b$ is a U shape; $y = -x^2 + ax + b$ is upside down; $y = \dfrac{a}{x}$ has two separate branches and no value at $x = 0$.`,
+    R`The roots of $x^2 + ax + b = 0$ are where the graph crosses the $x$-axis: $y = x^2 - 2x - 3$ crosses at $x = -1$ and $x = 3$.`,
+    R`To solve an equation with graphs, read the $x$-coordinates where the two graphs cross: where $y = x^2$ meets $y = x + 2$, $x = -1$ or $x = 2$.`,
+    R`A quadratic graph is symmetrical: its line of symmetry is halfway between the roots, $x = \dfrac{-1 + 3}{2} = 1$. A sketch shows the shape and where the graph meets the axes.`
+  ], R`Join plotted points with a smooth curve, not ruled lines, and never join the two branches of $y = \dfrac{a}{x}$ across $x = 0$.`);
+  t('ic', 'coord', 'ic-lines', 'Coordinates, straight-line graphs and gradient', 'C3.1–C3.3', 'm', 'Plotting and reading coordinates in all four quadrants, drawing straight-line graphs from a table of values, and finding the gradient of a line drawn on a grid.', [
+    R`A point is written $(x, y)$: across first, then up or down. $(-3, 2)$ is 3 to the left of the origin and 2 up.`,
+    R`To draw $y = 2x - 1$, make a table of values: $x = 0, 1, 2$ give $y = -1, 1, 3$. Plot at least three points and join them with a ruler.`,
+    R`Gradient $=$ rise $\div$ run. Pick two points where the line crosses grid corners, then count the units up and the units across: up 6 and across 3 gives $6 \div 3 = 2$.`,
+    R`A line going up from left to right has a positive gradient, one going down has a negative gradient, and a horizontal line has gradient $0$.`,
+    R`Read the scale on each axis: count units, not squares, when the two axes have different scales.`
+  ], R`A line that slopes down from left to right has a negative gradient: down 6 and across 3 is $-6 \div 3 = -2$, not $2$.`);
+  t('ic', 'coord', 'ic-lineq', 'Equations of lines and parallel lines', 'C3.5–C3.6', '∥', 'Reading the gradient and y-intercept from y = mx + c, finding the equation of a line from its graph, the lines x = k and y = k, and lines parallel to a given line.', [
+    R`In $y = mx + c$, $m$ is the gradient and $c$ is the $y$-intercept: $y = 6x + 3$ has gradient $6$ and crosses the $y$-axis at $(0, 3)$.`,
+    R`From a graph: read $c$ where the line crosses the $y$-axis, count rise over run for $m$, then write $y = mx + c$, e.g. $y = 2x - 1$.`,
+    R`$x = k$ is a vertical line and $y = k$ is a horizontal line: every point on $x = 4$ has $x$-coordinate $4$.`,
+    R`Parallel lines have the same gradient. Parallel to $y = 4x - 1$ through $(1, -3)$: $-3 = 4 \times 1 + c$, so $c = -7$ and $y = 4x - 7$.`
+  ], R`In $y = 5 - 2x$ the gradient is $-2$, not $5$: the gradient is the number multiplying $x$, sign included.`);
+
+  t('ic', 'geo', 'ic-construct', 'Geometrical terms, constructions and scale drawings', 'C4.1–C4.3', '⌒', 'The words for angles, triangles, quadrilaterals, polygons, solids and circles, measuring and drawing, constructing a triangle from three sides, nets, scale drawings and three-figure bearings.', [
+    R`Angles: acute (less than $90^\circ$), right ($90^\circ$), obtuse (between $90^\circ$ and $180^\circ$), reflex (between $180^\circ$ and $360^\circ$). Polygons: pentagon 5 sides, hexagon 6, octagon 8, decagon 10.`,
+    R`Circle words: radius, diameter $= 2 \times$ radius, circumference, chord, tangent, arc, sector, segment. Solids have faces, edges and vertices; a net folds up to make the solid.`,
+    R`To construct a triangle from three sides, draw one side with a ruler, then draw arcs from its two ends with compasses set to the other two lengths. Join the ends to where the arcs cross, and leave the arcs showing.`,
+    R`A scale of $1 : 50\,000$ means 1 cm on the map is $50\,000$ cm $= 500$ m $= 0.5$ km in real life.`,
+    R`Bearings are measured clockwise from north and written with three figures: $045^\circ$. The bearing back differs by $180^\circ$: if $B$ from $A$ is $025^\circ$, then $A$ from $B$ is $205^\circ$.`
+  ], R`Measure a bearing clockwise from the north line at the point you are travelling from, and write three figures: $070^\circ$, not $70^\circ$.`);
+  t('ic', 'geo', 'ic-similar', 'Similarity', 'C4.4', '∼', 'Similar shapes: equal angles, matching lengths in the same ratio, and finding missing lengths with the scale factor.', [
+    R`Similar shapes have equal angles, and every length is multiplied by the same scale factor. Congruent shapes are the same shape and the same size.`,
+    R`Scale factor $=$ new length $\div$ matching original length: a side of 6 cm that becomes 15 cm gives $15 \div 6 = 2.5$.`,
+    R`To find a missing length, multiply by the scale factor to go from small to large, and divide by it to go from large to small.`,
+    R`Match corresponding sides: the shortest with the shortest, or the sides opposite equal angles. When $DE$ is parallel to $BC$, triangle $ADE$ is similar to triangle $ABC$.`
+  ], R`Find the scale factor by dividing, not by subtracting: from 4 cm to 10 cm is $\times 2.5$, not $+6$.`);
+  t('ic', 'geo', 'ic-angles', 'Symmetry and angles', 'C4.5–C4.6', '∠', 'Line symmetry and rotational symmetry, angle facts with reasons, angles with parallel lines, and the angles of regular polygons.', [
+    R`Angles at a point add up to $360^\circ$ and on a straight line to $180^\circ$; vertically opposite angles are equal; a triangle's angles add up to $180^\circ$ and a quadrilateral's to $360^\circ$.`,
+    R`With parallel lines: corresponding angles are equal, alternate angles are equal, and co-interior angles add up to $180^\circ$.`,
+    R`The interior angles of an $n$-sided polygon add up to $(n - 2) \times 180^\circ$, and its exterior angles add up to $360^\circ$.`,
+    R`In a regular polygon, exterior angle $= 360^\circ \div n$ and interior angle $= 180^\circ -$ exterior angle. A regular hexagon: $60^\circ$ and $120^\circ$.`,
+    R`Symmetry: a square has 4 lines of symmetry and rotational symmetry of order 4; a parallelogram has no lines of symmetry and order 2.`
+  ], R`Give reasons with the proper words: "alternate angles are equal", not "Z angles".`);
+  t('ic', 'geo', 'ic-circles', 'Circle theorems', 'C4.7', '○', 'The angle in a semicircle and the angle between a tangent and a radius, used with angle facts to find unknown angles and give reasons.', [
+    R`The angle in a semicircle is $90^\circ$: if $AB$ is a diameter and $C$ is on the circle, angle $ACB = 90^\circ$.`,
+    R`A tangent is perpendicular to the radius at the point where it touches: if $PT$ touches the circle at $T$, angle $OTP = 90^\circ$.`,
+    R`Two radii make an isosceles triangle: if $OA$ and $OB$ are radii, angle $OAB =$ angle $OBA$.`,
+    R`Finish with angle facts and name every one as a reason: in triangle $ACB$ with angle $ACB = 90^\circ$ and angle $CAB = 35^\circ$, angle $ABC = 180 - 90 - 35 = 55^\circ$.`
+  ], R`The right angle in a semicircle is at the point on the circle, not at the centre or at the ends of the diameter.`);
+  t('ic', 'mens', 'ic-area', 'Units, area and circles', 'C5.1–C5.3', 'πr²', 'Metric units and converting between them, the perimeter and area of rectangles, triangles, parallelograms and trapezia, and circles, arcs and sectors.', [
+    R`Length $1\ \text{cm} = 10\ \text{mm}$, $1\ \text{m} = 100\ \text{cm}$, $1\ \text{km} = 1000\ \text{m}$; mass $1\ \text{kg} = 1000\ \text{g}$; capacity $1\ \text{l} = 1000\ \text{ml}$.`,
+    R`$1\ \text{m}^2 = 100 \times 100 = 10\,000\ \text{cm}^2$, $\;1\ \text{cm}^3 = 1\ \text{ml}$, $\;1\ \text{litre} = 1000\ \text{cm}^3$ and $1\ \text{m}^3 = 1000$ litres.`,
+    R`Rectangle $lw$, triangle $\frac12bh$, parallelogram $bh$, trapezium $\frac12(a + b)h$, with $h$ the perpendicular height; the perimeter is the distance all the way round.`,
+    R`Circle: circumference $C = 2\pi r = \pi d$ and area $A = \pi r^2$; leave $\pi$ in the answer when asked for it in terms of $\pi$.`,
+    R`A sector with angle $90^\circ$ is $\frac{90}{360} = \frac14$ of the circle: its arc is $\frac14$ of the circumference and its area $\frac14$ of the area.`
+  ], R`Area units convert by the square of the length factor: $1\ \text{cm}^2 = 100\ \text{mm}^2$, not 10.`);
+  t('ic', 'mens', 'ic-volume', 'Surface area and volume', 'C5.4–C5.5', 'V', 'Surface area and volume of cuboids, prisms, cylinders, spheres, pyramids and cones, and of compound solids and parts of solids.', [
+    R`Cuboid $V = lwh$; its surface area is the total area of its six faces.`,
+    R`Prism $V = \text{area of cross-section} \times \text{length}$; cylinder $V = \pi r^2h$ with curved surface area $2\pi rh$.`,
+    R`Pyramid $V = \frac13 \times \text{base area} \times h$; cone $V = \frac13\pi r^2h$ with curved surface area $\pi rl$.`,
+    R`Sphere $V = \frac43\pi r^3$ and surface area $4\pi r^2$; half a sphere has half the volume.`,
+    R`Compound solids and parts of solids: split into simple pieces, then add or subtract their volumes or areas.`
+  ], R`The curved surface of a cone uses the slant height $l$, not the vertical height $h$.`);
+  t('ic', 'trig', 'ic-pyth', "Pythagoras' theorem", 'C6.1', 'a²+b²', "Using Pythagoras' theorem to find a missing side of a right-angled triangle, and to solve problems with ladders, diagonals and journeys.", [
+    R`In a right-angled triangle $a^2 + b^2 = c^2$, where $c$ is the hypotenuse: the longest side, opposite the right angle.`,
+    R`For the hypotenuse, square the two shorter sides, add, then square root: $c = \sqrt{a^2 + b^2}$.`,
+    R`For a shorter side, square, subtract, then square root: $a = \sqrt{c^2 - b^2}$.`,
+    R`In a problem, find the right angle first: a ladder against a wall, the diagonal of a rectangle, the height of an isosceles triangle, a journey north then east.`
+  ], R`Adding the squares when you want a shorter side: the hypotenuse must come out as the longest side.`);
+  t('ic', 'trig', 'ic-trig', 'Right-angled triangles', 'C6.2', 'sin', 'Sine, cosine and tangent in right-angled triangles to find sides and angles, and two-dimensional problems with bearings.', [
+    R`Name the sides from the angle $\theta$: the hypotenuse (opposite the right angle), the opposite side and the adjacent side (next to $\theta$).`,
+    R`$\sin\theta = \dfrac{\text{opp}}{\text{hyp}}$, $\;\cos\theta = \dfrac{\text{adj}}{\text{hyp}}$, $\;\tan\theta = \dfrac{\text{opp}}{\text{adj}}$ (SOH CAH TOA).`,
+    R`For a side, write the ratio and rearrange: $\text{opp} = 10\sin 35^\circ$, but $\text{hyp} = \dfrac{6}{\sin 35^\circ}$ when the unknown is on the bottom.`,
+    R`For an angle, use the inverse: $\theta = \tan^{-1}\frac{5}{12} = 22.6^\circ$, correct to 1 decimal place.`,
+    R`Bearings are measured clockwise from north, with three figures; draw north lines and a right-angled triangle, then use Pythagoras and trigonometry.`
+  ], R`Check your calculator is in degrees, and choose the ratio from the two sides you know or want.`);
+  t('ic', 'vec', 'ic-transform', 'Transformations', 'C7.1', '↻', 'Reflections in vertical and horizontal lines, rotations through multiples of $90^\\circ$, enlargements and translations: recognising, drawing and describing them.', [
+    R`Reflection in a vertical line $x = a$ or a horizontal line $y = b$: each point lands the same distance from the mirror line on the other side.`,
+    R`Rotation through $90^\circ$, $180^\circ$ or $270^\circ$ about the origin, a vertex or the midpoint of an edge: give the centre, the angle and the direction.`,
+    R`Enlargement: give the centre and the scale factor; distances from the centre are multiplied by it, and a fraction such as $\frac12$ makes the shape smaller.`,
+    R`Translation by a column vector $\begin{pmatrix} x \\ y \end{pmatrix}$: $x$ to the right (left if negative), $y$ up (down if negative).`
+  ], R`A full description names one transformation and all its details: a rotation needs the centre, the angle and the direction.`);
+  t('ic', 'prob', 'ic-prob', 'Probability and expected frequency', 'C8.1–C8.2', 'P', 'The probability scale from 0 to 1, the probability of a single event, the probability that an event does not happen, relative frequency from experiments, expected frequency, and what fair, biased and random mean.', [
+    R`Probabilities go from $0$ (impossible) to $1$ (certain), and can be written as a fraction, a decimal or a percentage: $\frac14 = 0.25 = 25\%$.`,
+    R`When the outcomes are equally likely, probability $= \dfrac{\text{number of outcomes you want}}{\text{total number of outcomes}}$: a red from $3$ red and $7$ blue counters is $\frac{3}{10}$.`,
+    R`The probability that an event does not happen $= 1 -$ the probability that it happens. If the probability of blue is $0.8$, the probability of not blue is $1 - 0.8 = 0.2$.`,
+    R`Relative frequency $= \dfrac{\text{number of times it happened}}{\text{number of trials}}$. It is an estimate of the probability, and more trials give a better estimate.`,
+    R`Expected frequency $=$ number of trials $\times$ probability: a fair dice rolled $120$ times should land on six about $120 \times \frac16 = 20$ times. A fair dice is equally likely to land on each number; a biased one is not. Chosen at random means every item has the same chance.`
+  ], R`A probability is never more than $1$ or less than $0$, and the expected frequency is only an estimate: the real result will usually be close to it, not equal to it.`);
+  t('ic', 'prob', 'ic-combined', 'Combined events', 'C8.3', '⋀', 'Probabilities of two events together, with replacement, using sample space diagrams, two-set Venn diagrams and tree diagrams.', [
+    R`A sample space diagram lists every outcome of two events. Two dice give $6 \times 6 = 36$ equally likely outcomes.`,
+    R`Count the outcomes you want and divide by the total: a total of $7$ with two dice comes up in $6$ of the $36$ outcomes, so its probability is $\frac{6}{36} = \frac16$.`,
+    R`In a Venn diagram, add the numbers in the regions you want and divide by the total of all the numbers, including the number outside both circles.`,
+    R`On a tree diagram, multiply along the branches to find the probability of one outcome, then add the outcomes that give what you want. Each pair of branches adds up to $1$.`,
+    R`With replacement, the second-stage probabilities are the same as the first: from $3$ red and $2$ blue counters, two reds is $\frac35 \times \frac35 = \frac{9}{25}$.`
+  ], R`Multiply along the branches, never add along them; add only the separate outcomes at the ends of the branches.`);
+
+  t('ic', 'stat', 'ic-averages', 'Data, averages and range', 'C9.1–C9.3', 'x̄', 'Tally tables and two-way tables, the mean, median, mode and range from a list or an ungrouped frequency table, choosing the right average, and comparing two sets of data.', [
+    R`A tally table counts data in groups of five. A two-way table sorts the data by two things at once, with a total for each row and each column.`,
+    R`Mean $= \dfrac{\text{total of the values}}{\text{number of values}}$. From a frequency table, multiply each value by its frequency, add these up, then divide by the total frequency.`,
+    R`The median is the middle value once the data are in order: the $\frac{n+1}{2}$th of $n$ values. The mode is the most common value. Range $=$ largest value $-$ smallest value.`,
+    R`The mode suits the most popular choice, the median is not pulled about by one extreme value, and the mean uses every value.`,
+    R`Compare two sets of data with an average and the range, in words about the context. A small or unrepresentative sample limits what you can conclude.`
+  ], R`In a frequency table, the mode is the value with the highest frequency, not the highest frequency itself; and the mean is divided by the total frequency, not by the number of columns.`);
+  t('ic', 'stat', 'ic-charts', 'Statistical charts and diagrams', 'C9.4', '◔', 'Drawing and reading bar charts (including composite and dual bar charts), pie charts, pictograms, ordered stem-and-leaf diagrams with a key, and simple frequency distributions.', [
+    R`Bar charts have bars of equal width with equal gaps. A dual bar chart puts two bars side by side for each category; a composite bar chart stacks the parts into one bar.`,
+    R`A pictogram needs a key: if one symbol stands for $4$ cars, half a symbol stands for $2$ cars.`,
+    R`Pie chart angle $= \dfrac{\text{frequency}}{\text{total frequency}} \times 360^\circ$, and all the angles add up to $360^\circ$.`,
+    R`A stem-and-leaf diagram has its leaves in order and a key, such as $3 \mid 7$ means $37$. The median, mode and range can be read straight from it.`,
+    R`A frequency table shows how often each value occurs; the total of the frequencies is the number of items in the data.`
+  ], R`A pie chart shows shares, not numbers: a bigger angle in one pie chart does not mean more people than in another pie chart with a different total.`);
+  t('ic', 'stat', 'ic-scatter', 'Scatter diagrams', 'C9.5', '⋰', 'Plotting scatter diagrams, describing positive, negative and zero correlation, and drawing and using a straight line of best fit by eye.', [
+    R`Each pair of values is plotted as one point, marked with a small cross at $(x, y)$.`,
+    R`Positive correlation: as one value increases, the other tends to increase. Negative correlation: as one increases, the other tends to decrease. Zero correlation: no pattern.`,
+    R`A line of best fit is one straight ruled line drawn by eye across the whole set of data, with roughly as many points on each side of it.`,
+    R`To estimate, go from the value on one axis to the line, then across to the other axis. Estimates inside the range of the data are reliable; far outside it they are not.`,
+    R`Correlation describes a pattern in the data; it does not prove that one thing causes the other.`
+  ], R`Do not join the points dot to dot or force the line through the origin: draw one straight line through the middle of the points.`);
 
   /* ===================== Additional Maths · Cambridge 0606 ===================== */
   t('am', 'fn', 'am-func', 'Functions', 'Topic 1', 'f', 'Function notation, domain and range, one-one functions, composite functions, inverse functions and their graphs.', [

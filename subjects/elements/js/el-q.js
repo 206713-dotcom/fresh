@@ -27,7 +27,7 @@
 
   /* ---------- generated exam questions ---------- */
   /* the courses with templates written as past-paper questions, one file each, loaded with the first question */
-  X.files = ['am', 'ig', 'ma', 'fm'];
+  X.files = ['am', 'ig', 'ic', 'ma', 'fm'];
   /* small helpers for writing templates */
   const sgn = (v) => (v === 0 ? '' : v < 0 ? `- ${Math.abs(v)}` : `+ ${v}`);
   const fr = (v) => { if (Number.isInteger(v)) return String(v); for (let d = 2; d <= 1000; d++) { const n = Math.round(v * d); if (Math.abs(n / d - v) < 1e-9) return EL.frac(n, d); } return String(EL.round(v, 4)); };
@@ -268,7 +268,7 @@
           ${o.num ? `<span class="qc-n">${esc(o.num)}</span>` : ''}
           ${o.link !== false && lesson ? `<a class="qc-t" href="#t/${lesson.id}/learn">${esc(EL.num(lesson.id))} ${esc(lesson.title)}</a>` : ''}
           <span class="qc-mk">${x.tm} mark${x.tm > 1 ? 's' : ''}</span>
-          ${x.c === 0 && lesson && (lesson.b === 'ig' || lesson.b === 'am') ? '<span class="qc-nc" title="In the exam, this would be on the non-calculator paper">Non-calculator</span>' : ''}
+          ${x.c === 0 && lesson && (lesson.b === 'ig' || lesson.b === 'ic' || lesson.b === 'am') ? '<span class="qc-nc" title="In the exam, this would be on the non-calculator paper">Non-calculator</span>' : ''}
           <span class="qc-tools">${EL.tools ? EL.tools.buttons() : ''}${window.FreshReport ? '<button type="button" class="tb-b qc-rep" title="Report a mistake in this question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4.5M6 4.5h10.5l-1.8 3.75 1.8 3.75H6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Report</span></button>' : ''}${o.save !== false ? `<button type="button" class="tb-b qc-save" aria-haspopup="true" title="Save to a question set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Save</span></button>` : ''}</span>
         </header>
         ${stem && !single ? `<div class="qc-stem">${EL.mtext(stem)}</div>` : ''}

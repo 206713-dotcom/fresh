@@ -14,7 +14,7 @@
   const short = (b) => (EL.books.find((x) => x.id === b) || {}).short || '';
   const plain = (s) => String(s || '').toLowerCase().replace(/\$[^$]*\$/g, ' ').replace(/\s+/g, ' ');
   let I = null;
-  const index = () => I || (I = EL.topics.map((t) => ({ t, title: t.title.toLowerCase(), hay: plain([t.title, t.ref, t.s, short(t.b), t.b === 'ig' ? 'igcse' : t.b === 'ma' ? 'a level' : 'further'].join(' ')) })));
+  const index = () => I || (I = EL.topics.map((t) => ({ t, title: t.title.toLowerCase(), hay: plain([t.title, t.ref, t.s, short(t.b), t.b === 'ig' ? 'igcse' : t.b === 'ic' ? 'igcse core' : t.b === 'ma' ? 'a level' : 'further'].join(' ')) })));
 
   function find(q) {
     q = q.trim().toLowerCase();

@@ -49,7 +49,7 @@
   // sentences, keeping "e.g." and "1.1" whole
   function sents(t) {
     const s = String(t || '').replace(/\be\.g\./g, 'e\u2024g\u2024').replace(/\bi\.e\./g, 'i\u2024e\u2024');
-    return s.replace(/([.!?])\s+(?=[A-Z0-9〈“"(*\u3400-\u9fff])/g, '$1\u0001').split('\u0001').map(x => x.replace(/\u2024/g, '.').trim()).filter(Boolean);
+    return s.replace(/([.!?])\s+(?=[A-Z0-9〈“"(*\u3400-\u9fff])/g, '$1\u0001').replace(/([。！？]+[”’」』）]?)(?=\S)/g, '$1\u0001').split('\u0001').map(x => x.replace(/\u2024/g, '.').trim()).filter(Boolean);
   }
   const est = ps => ps.reduce((a, p) => a + (p.l === 'zh' ? (p.t.match(/[\u3400-\u9fff]/g) || []).length / 3.1 + 0.45 : p.t.split(/\s+/).length / 2.55 + 0.25), 0);
   const say = (cap, ps) => ({ cap: plainText(cap), ps: ps || parts(cap) });
@@ -236,7 +236,7 @@
       g.globalAlpha = appear(t, .25); drawLines(g, s._lay.lines, 64, ty + 26 + s._lay.px, s._lay.px, s._lay.lh, { f: F.head, wt: 300 }); g.globalAlpha = 1;
       txt(g, `About ${Math.max(1, Math.round(v.dur / 60))} minutes · captions under the picture · it stops for you to try`, 64, 470, 16, { f: F.body, col: C.dim, a: appear(t, .5) });
     },
-    look(g, s, t) { kicker(g, 'First look'); card(g, 48, 100, W - 96, 360, { bar: C.gold }); sentencesBox(g, s, s.ss, t, 84, 128, W - 168, 310, [30, 27, 24, 22, 20]); },
+    look(g, s, t) { kicker(g, 'First look'); card(g, 48, 100, W - 96, 380, { bar: C.gold }); sentencesBox(g, s, s.ss, t, 84, 128, W - 168, 330, [30, 27, 24, 22, 20, 18, 17]); },
     head(g, s, t) {
       txt(g, String(s.n), 64, 300, 150, { wt: 200, col: C.gold, a: appear(t, 0) });
       if (!s._lay) s._lay = fit(runs(s.title), W - 288, 200, [52, 46, 40, 34], { f: F.head, wt: 400, lh: 1.15 });
@@ -278,8 +278,9 @@
     },
     ex(g, s, t) {
       kicker(g, s.kick || 'Example');
-      if (!s._lay) { const one = [52, 46, 40].map(px => ({ lines: layout(runs('〈' + s.zh + '〉'), W - 160, px), px, lh: Math.round(px * 1.3) })).find(o => o.lines.length === 1); s._lay = { zh: one || fit(runs('〈' + s.zh + '〉'), W - 160, narrow() ? 240 : 180, [52, 46, 40, 34, 30, 27], { lh: 1.3 }), py: fit(runs(s.py), W - 160, 80, [24, 22, 20, 18, 16], { f: F.py }), en: fit(runs(s.en), W - 160, 90, [24, 22, 20, 18, 16], {}) }; }
-      const { zh, py, en } = s._lay; let y = 130;
+      if (!s._lay) { const long = (s.zh.match(/[\u3400-\u9fff]/g) || []).length > (narrow() ? 30 : 44);   // a whole model passage: no pinyin under it, smaller type
+        const one = [52, 46, 40].map(px => ({ lines: layout(runs('〈' + s.zh + '〉'), W - 160, px), px, lh: Math.round(px * 1.3) })).find(o => o.lines.length === 1); s._lay = { zh: one || fit(runs('〈' + s.zh + '〉'), W - (long ? 120 : 160), long ? 250 : narrow() ? 240 : 180, long ? [34, 30, 27, 24, 22, 20, 18] : [52, 46, 40, 34, 30, 27], { lh: 1.35 }), py: fit(runs(long ? '' : s.py), W - 160, 80, [24, 22, 20, 18, 16], { f: F.py }), en: fit(runs(s.en), W - (long ? 120 : 160), long ? 124 : 90, [24, 22, 20, 18, 16, 15, 14], {}) }; }
+      const { zh, py, en } = s._lay; let y = s.zh.length > 60 ? 96 : 130;
       g.globalAlpha = appear(t, 0.1); y = drawLines(g, zh.lines, W / 2, y + zh.px, zh.px, zh.lh, { align: 'center', zh: C.ink }); g.globalAlpha = 1;
       y = drawLines(g, py.lines, W / 2, y + 10 + py.px * .3, py.px, py.lh, { align: 'center', f: F.py, col: C.red, alpha: () => appear(t, .3) });
       drawLines(g, en.lines, W / 2, y + 22 + en.px * .3, en.px, en.lh, { align: 'center', col: C.dim, alpha: () => (s.beats.length > 2 ? appear(t, s.bt[1]) : 0) });
@@ -376,14 +377,70 @@
     en.sort((a, b) => sc(b) - sc(a)); EN = en[0]; return EN;
   }
   const zhVoice = () => (window.XYSay && (XYSay.voice || XYSay.pick())) || null;
-  if (SS) try { SS.addEventListener('voiceschanged', () => { EN = null; }); } catch (e) { }
+  const voiceList = () => { try { return SS ? SS.getVoices() || [] : []; } catch (e) { return []; } };
+  const SND = { heard: false, tried: 0, blocked: false, on: [] };   // what the voices have done so far, for the sound line under the player
+  const sndNote = () => SND.on.forEach(f => { try { f(); } catch (e) { } });
+  if (SS) try { SS.addEventListener('voiceschanged', () => { EN = null; sndNote(); }); } catch (e) { }
+  const keep = new Set();   // Chrome forgets to say "finished" for a line it has already thrown away, so hold on to each one
+  // long English is said a sentence at a time: some voices stop after about 15 seconds
+  function chunks(p) {
+    const zh = p.l === 'zh', max = zh ? 60 : 200;
+    if (p.t.length < (zh ? 70 : 170)) return [p.t];
+    const out = [];
+    sents(p.t).forEach(x => {
+      if (x.length <= max * 1.1) { out.push(x); return; }
+      let cur = ''; x.split(zh ? /(?=[，；])/ : /,\s/).forEach((y, k, a) => { const bit = zh ? y : y + (k < a.length - 1 ? ',' : ''); const join = zh ? cur + bit : (cur ? cur + ' ' + bit : bit); if (join.length > max && cur) { out.push(cur); cur = zh ? bit.replace(/^[，；]/, '') : bit; } else cur = join; });
+      if (cur) out.push(cur);
+    });
+    return out.filter(x => x.trim());
+  }
+  function utter(text, l, v, rate) {
+    const u = new SpeechSynthesisUtterance(text);
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = l === 'zh' ? 'zh-CN' : 'en-GB';   // no voice list yet (some phones): the browser picks one for the language
+    u.rate = cl(rate * (l === 'zh' ? 0.82 : 1), 0.5, 2); return u;
+  }
   function speak(p, rate) {
     return new Promise(ok => {
-      const v = p.l === 'zh' ? zhVoice() : enVoice(), guess = est([p]) / rate;
-      if (!SS || !v) { setTimeout(ok, guess * 1000); return; }   // no voice for this language: wait as long as it would take
-      let done = false; const fin = () => { if (!done) { done = true; clearTimeout(safe); ok(); } }, safe = setTimeout(fin, guess * 2600 + 2500);
-      try { const u = new SpeechSynthesisUtterance(p.t); u.voice = v; u.lang = v.lang; u.rate = cl(rate * (p.l === 'zh' ? 0.82 : 1), 0.5, 2); u.onend = fin; u.onerror = fin; SS.speak(u); } catch (e) { fin(); }
+      const guess = est([p]) / rate;
+      const v = p.l === 'zh' ? zhVoice() : enVoice(), known = voiceList().length > 0;
+      if (!SS || (!v && known && p.l === 'zh')) { setTimeout(ok, guess * 1000); return; }   // no Chinese voice: the Chinese is shown, and the video waits as long as it would take
+      const bits = chunks(p); let i = 0, done = false;
+      const fin = () => { if (!done) { done = true; clearTimeout(safe); ok(); } }, safe = setTimeout(fin, guess * 2600 + 2500);
+      const next = () => {
+        if (done) return; if (i >= bits.length) { fin(); return; }
+        let u; try { u = utter(bits[i++], p.l, v, rate); } catch (e) { fin(); return; }
+        keep.add(u); SND.tried++;
+        u.onstart = () => { if (!SND.heard) { SND.heard = true; sndNote(); } };
+        u.onend = () => { keep.delete(u); next(); };
+        u.onerror = e => { keep.delete(u); if (e && e.error === 'not-allowed') { SND.blocked = true; sndNote(); } next(); };
+        try { SS.speak(u); } catch (e) { keep.delete(u); fin(); }
+      };
+      next();
     });
+  }
+  // the line under the player: which voices are speaking, a test, and how to add a Chinese voice
+  const HOWTO = [['iPhone or iPad', 'Settings › Accessibility › Spoken Content › Voices › Chinese (China mainland), then download a voice. Switch off silent mode and turn the volume up.'], ['Android', 'Settings › System › Languages › Text-to-speech output › the engine’s settings › Install voice data › Chinese (Mandarin).'], ['Windows', 'Settings › Time & language › Speech › Add voices › Chinese (Simplified, China). Then restart the browser.'], ['Mac', 'System Settings › Accessibility › Spoken Content › System voice › Manage Voices › Chinese (China mainland). Then restart the browser.'], ['Chromebook', 'Chrome’s Google voices work online. Settings › Accessibility › Text-to-speech can add more.']];
+  function soundLine(box) {
+    const draw = () => {
+      if (!box.isConnected) { SND.on = SND.on.filter(f => f !== draw); return; }
+      const en = enVoice(), zh = zhVoice(), any = voiceList().length > 0;
+      let msg;
+      if (!SS) msg = '<b>This browser cannot speak.</b> Read the captions, or open the video in Chrome, Safari or Edge.';
+      else if (SND.blocked) msg = '<b>The browser stopped the voice.</b> Press play again: speech can only start after a tap.';
+      else if (SND.tried > 2 && !SND.heard) msg = '<b>No voice yet?</b> Turn the volume up (on iPhone, switch off silent mode), then press Test sound.';
+      else if (any && !zh) msg = `Voices: English${en ? ' (' + esc(en.name) + ')' : ''}. <b>No Chinese voice on this device</b>, so the Chinese is shown but not said.`;
+      else if (any) msg = `Voices: English (${esc(en ? en.name : 'default')}) and Chinese (${esc(zh.name)}).`;
+      else msg = 'The video is read aloud by your device’s own voices.';
+      box.querySelector('.vl-snd-msg').innerHTML = msg;
+      box.querySelector('details').open = box.querySelector('details').open || (any && !zh);
+    };
+    box.innerHTML = `<p><span class="vl-snd-msg"></span> <button type="button" class="chip vl-test">Test sound</button></p><details><summary>No sound, or no Chinese voice? How to fix it</summary><ul>${HOWTO.map(h => `<li><b>${h[0]}:</b> ${h[1]}</li>`).join('')}</ul><p>The voices come from your device, so nothing is downloaded from Fresh. If Test sound says nothing, the page cannot reach your speakers: check the volume and that the tab is not muted.</p></details>`;
+    box.querySelector('.vl-test').addEventListener('click', () => {
+      if (!SS) return; try { SS.cancel(); } catch (e) { }
+      const en = enVoice(), zh = zhVoice(), a = utter('Hello! This is your English voice.', 'en', en, 1); keep.add(a); a.onstart = () => { SND.heard = true; sndNote(); }; a.onend = a.onerror = () => keep.delete(a);
+      try { SS.speak(a); if (zh || !voiceList().length) { const b = utter('你好！我会说中文。', 'zh', zh, 1); keep.add(b); b.onend = b.onerror = () => keep.delete(b); SS.speak(b); } } catch (e) { }
+    });
+    SND.on.push(draw); draw(); setTimeout(draw, 1200);
   }
 
   /* ---------- the player ---------- */
@@ -451,8 +508,18 @@
         if (T >= v.dur - 0.05) T = 0;
         // back to the start of the line being said, so nothing is half heard
         const s = S[at(T)], bi = beatOf(s, T - s.t0); if (bi >= 0 && s.beats[bi].ps.length) T = s.t0 + s.bt[bi];
-        if (SS && voice) try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; SS.speak(u); } catch (e) { }   // iPad lets speech start only inside a tap
-        last = performance.now(); talking = null; raf = requestAnimationFrame(tick);
+        last = performance.now(); talking = null;
+        if (SS && voice) {   // phones let speech start only inside a tap: say the first line now, not on the next frame
+          try { SS.cancel(); } catch (e) { }
+          let si = at(T), s2 = S[si], b2 = beatOf(s2, T - s2.t0);
+          if (!(b2 >= 0 && s2.beats[b2].ps.length)) {   // a silent moment: jump to the next spoken line if it is close
+            const nx = s2.beats.findIndex((b, k) => k > b2 && b.ps.length);
+            if (nx >= 0 && s2.t0 + s2.bt[nx] - T < 1.5) { T = s2.t0 + s2.bt[nx]; b2 = nx; }
+          }
+          if (b2 >= 0 && s2.beats[b2].ps.length) talk(si, b2);
+          else try { const u = new SpeechSynthesisUtterance('a'); u.volume = 0; u.rate = 2; keep.add(u); u.onend = u.onerror = () => keep.delete(u); SS.speak(u); } catch (e) { }
+        }
+        raf = requestAnimationFrame(tick);
       } else { hush(); store.set(KEY, T); if (raf) cancelAnimationFrame(raf); raf = 0; draw(); }
     }
     const seek = t2 => { hush(); T = cl(t2, 0, v.dur - 0.05); draw(); if (playing) { last = performance.now(); talking = null; } };
@@ -489,13 +556,14 @@
     document.title = `Video: ${L.title} · Xinyu Mandarin`;
     el.innerHTML = `<div class="page vl-page" style="--hue:var(--${L.stage.id})">${x.crumbs([['#mandarin', 'Mandarin'], ['#videos', 'Videos'], ['', `${L.stage.label} ${L.code}`]])}
       <header class="page-head vl-head"><p class="kicker">${esc(L.stage.label)} ${esc(L.code)} · video lesson</p><h1>${esc(L.title)}</h1><p class="vl-meta" id="vlMeta">Loading…</p></header>
-      <div class="vl-wrap"><div class="vl-main" id="vlMain"></div><aside class="vl-side panel"><h4>Chapters</h4><ol id="vlCh"></ol><p class="vl-meta" style="margin-top:12px"><a href="#${L.id}">Open the notes for this lesson →</a></p></aside></div>
+      <div class="vl-wrap"><div class="vl-main"><div id="vlMain"></div><div class="vl-snd" id="vlSnd"></div></div><aside class="vl-side panel"><h4>Chapters</h4><ol id="vlCh"></ol><p class="vl-meta" style="margin-top:12px"><a href="#${L.id}">Open the notes for this lesson →</a></p></aside></div>
       <details class="vl-script panel"><summary>Read the whole script</summary><div id="vlScript"></div></details></div>`;
     let rec; try { rec = (await x.lectData(L))[L.id]; } catch (e) { rec = null; }
     if (location.hash !== '#video/' + L.id) return;
     if (!rec) { document.getElementById('vlMeta').textContent = 'This video did not load. Check your connection and open it again.'; return; }
-    const v = build(L, rec), zh = !!zhVoice();
-    document.getElementById('vlMeta').innerHTML = `About ${mins(v)} minutes · ${v.chapters.length} chapters · narrated by your device's voices${SS && !zh ? '. <b>This device has no Chinese voice</b>, so the Chinese is shown but not said' : ''}. It stops for you to say things and try questions.`;
+    const v = build(L, rec);
+    document.getElementById('vlMeta').innerHTML = `About ${mins(v)} minutes · ${v.chapters.length} chapters · read aloud by your device's voices. It stops for you to say things and try questions.`;
+    soundLine(document.getElementById('vlSnd'));
     const P = player(document.getElementById('vlMain'), v); x.onLeave(() => P.stop());
     const ch = document.getElementById('vlCh');
     ch.innerHTML = v.chapters.map((c, i) => `<li><button type="button" data-ch="${i}"><span>${esc(c.t)}</span><small>${mmss(c.t0)}</small></button></li>`).join('');
@@ -508,8 +576,8 @@
     document.title = 'Video lessons · Xinyu Mandarin';
     el.innerHTML = `<div class="page">${x.crumbs([['#mandarin', 'Mandarin'], ['', 'Videos']])}
       <header class="page-head"><h1>Video lessons <span class="zh-h" lang="zh-CN">视频</span></h1><p>One for every lesson, made from its notes: the ideas, every new word and example said out loud, then a turn for you to speak and a quick check. Captions sit under the picture.</p></header>
-      ${x.IDX.stages.map(S => `<section class="vl-stage" style="--hue:var(--${S.id})"><h2>${esc(S.label)}</h2><div class="vl-grid">${S.all.map(L => `<a class="vl-card panel" href="#video/${L.id}"><span class="vl-play" aria-hidden="true">▶</span><span><small>${esc(S.label)} ${esc(L.code)}</small><b>${esc(L.title)}</b><i data-vlmin="${L.id}"></i></span></a>`).join('')}</div></section>`).join('')}</div>`;
-    for (const S of x.IDX.stages) {
+      ${x.mine().concat(x.others()).map((S, k, A) => `${k === x.mine().length && k ? '<h2 class="vl-more">Other courses</h2>' : ''}<section class="vl-stage" style="--hue:var(--${S.id})"><h2>${esc(S.label)}</h2><div class="vl-grid">${S.all.map(L => `<a class="vl-card panel" href="#video/${L.id}"><span class="vl-play" aria-hidden="true">▶</span><span><small>${esc(S.label)} ${esc(L.code)}</small><b>${esc(L.title)}</b><i data-vlmin="${L.id}"></i></span></a>`).join('')}</div></section>`).join('')}</div>`;
+    for (const S of x.mine().concat(x.others())) {
       let G; try { G = await x.stageData(S); } catch (e) { continue; }
       if (location.hash !== '#videos') return;
       S.all.forEach(L => { const r = G[L.id]; const tag = el.querySelector(`[data-vlmin="${L.id}"]`); if (r && tag) tag.textContent = `${mins(build(L, r))} min`; });
