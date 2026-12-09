@@ -60,3 +60,20 @@ test('the diagnostic covers four subject areas and data drills have valid answer
     new Set(options).size === options.length && options[correct] && explanation));
   assert.deepEqual(drills.map(drill => drill.answer), [39, 1.4, 60]);
 });
+
+test('technique check covers every coursework activity with a drawable fault and a real lesson link', async () => {
+  const { SCENARIOS, CATEGORIES, LESSONS } = await import('../subjects/physical-education/technique-data.mjs');
+  const { figure, PARTS } = await import('../subjects/physical-education/technique-figure.mjs');
+  const learn = readFileSync(new URL('../subjects/physical-education/learn.html', import.meta.url), 'utf8');
+  assert.equal(new Set(SCENARIOS.map(item => item.activity)).size, 36);
+  for (const item of SCENARIOS) {
+    assert.ok(CATEGORIES.includes(item.category), item.activity);
+    assert.ok(PARTS.some(([key]) => key === item.part), item.activity);
+    assert.ok(LESSONS[item.lesson] && learn.includes(`id="lesson-${item.lesson}"`), item.activity);
+    for (const list of [item.fault, item.fix]) assert.equal(new Set(list).size, 3, item.activity);
+    for (const pose of [item.wrong, item.right]) {
+      const markup = figure(pose, item.props);
+      assert.ok(!markup.includes('NaN') && markup.includes(`data-part="${item.part}"`), item.activity);
+    }
+  }
+});
