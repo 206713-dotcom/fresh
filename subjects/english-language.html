@@ -6,12 +6,20 @@
 <meta name="description" content="Practise Cambridge IGCSE First Language English with original questions, a timed writing workspace and guided feedback.">
 <title>Language Studio · IGCSE First Language English (0500) | Fresh</title>
 <style>
-html[data-edition-opening-pending] { background: #132e35; }
+html[data-edition-opening-pending] { background: #e9f3f1; }
+html[data-theme="dark"][data-edition-opening-pending] { background: #152329; }
 html[data-edition-opening-pending] body { visibility: hidden; }
 html[data-edition-opening-pending] .edition-film { visibility: visible; }
 </style>
 <script>
 (() => {
+  let theme = 'light';
+  try {
+    if (localStorage.getItem('fresh-english-0500:theme') === 'dark') theme = 'dark';
+  } catch {
+    // Keep the default theme if storage is unavailable.
+  }
+  document.documentElement.dataset.theme = theme;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.HTMLDialogElement?.prototype.showModal) return;
   try {
     if (localStorage.getItem('fresh.language.opening-disabled') === '1') return;
@@ -24,8 +32,8 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
   setTimeout(() => root.removeAttribute('data-edition-opening-pending'), 5000);
 })();
 </script>
-<link rel="stylesheet" href="course-editions/film.css?v=1">
-<script src="course-editions/opening.js?v=first-frame" defer onerror="document.documentElement.removeAttribute('data-edition-opening-pending')"></script>
+<link rel="stylesheet" href="course-editions/film.css?v=course-palette">
+<script src="course-editions/opening.js?v=course-palette" defer onerror="document.documentElement.removeAttribute('data-edition-opening-pending')"></script>
 <link rel="icon" href="../fresh.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../gis-points.css?v=6">
 <script src="../gis-points.js?v=9" defer></script>
@@ -46,7 +54,7 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
 <link rel="stylesheet" href="history-workspace.css">
 <link rel="stylesheet" href="chemistry/fonts.css">
 <link rel="stylesheet" href="history-landing.css">
-<link rel="stylesheet" href="course-editions/gallery.css?v=subject-icons">
+<link rel="stylesheet" href="course-editions/gallery.css?v=selected-contrast">
 <script src="course-editions/gallery.js?v=1" defer></script>
 </head>
 <body data-edition="language" data-edition-entrance class="language-studio history-gallery">

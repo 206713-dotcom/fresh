@@ -13,7 +13,7 @@ dialog.edition-film {
   overflow: hidden;
   border: 0;
   background: transparent;
-  color: #fff9ed;
+  color: var(--gallery-action-ink, #fff9ed);
   touch-action: manipulation;
 }
 
@@ -31,15 +31,16 @@ dialog.edition-film {
   inset: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) auto auto;
   min-height: 44px;
   padding: .55rem 1rem;
-  border: 1px solid #fffa;
+  border: 1px solid var(--gallery-action-ink, #fff9ed);
   border-radius: 99px;
-  background: #142120eb;
-  color: #fff9ed;
+  background: var(--gallery-action, #142120);
+  color: var(--gallery-action-ink, #fff9ed);
   font: 700 .9rem/1.2 system-ui, sans-serif;
   cursor: pointer;
 }
 
 .edition-film .edition-film-skip:is(:focus-visible, :hover) {
-  outline: 2px solid #fff9ed;
+  outline: 2px solid var(--gallery-action-ink, #fff9ed);
+  box-shadow: 0 0 0 6px var(--gallery-action, #142120);
   outline-offset: 3px;
 }

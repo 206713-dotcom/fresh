@@ -7,12 +7,21 @@
 <meta name="theme-color" content="#f6f8fa">
 <title>Literature Desk · IGCSE Literature in English (0475) | Fresh</title>
 <style>
-html[data-edition-opening-pending] { background: #251a27; }
+html[data-edition-opening-pending] { background: #f4e9ed; }
+html[data-theme="dark"][data-edition-opening-pending] { background: #181724; }
 html[data-edition-opening-pending] body { visibility: hidden; }
 html[data-edition-opening-pending] .edition-film { visibility: visible; }
 </style>
 <script>
 (() => {
+  const fallback = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  let theme = fallback;
+  try {
+    theme = JSON.parse(localStorage.getItem('english-study-desk-v1'))?.theme || fallback;
+  } catch {
+    // Keep the system theme if the saved preference is unavailable.
+  }
+  document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.HTMLDialogElement?.prototype.showModal) return;
   try {
     if (localStorage.getItem('fresh.literature.opening-disabled') === '1') return;
@@ -25,8 +34,8 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
   setTimeout(() => root.removeAttribute('data-edition-opening-pending'), 5000);
 })();
 </script>
-<link rel="stylesheet" href="../subjects/course-editions/film.css?v=1">
-<script src="../subjects/course-editions/opening.js?v=first-frame" defer onerror="document.documentElement.removeAttribute('data-edition-opening-pending')"></script>
+<link rel="stylesheet" href="../subjects/course-editions/film.css?v=course-palette">
+<script src="../subjects/course-editions/opening.js?v=course-palette" defer onerror="document.documentElement.removeAttribute('data-edition-opening-pending')"></script>
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="style.css?v=study-enhancements">
 <script src="content.js?v=library1" defer></script>
@@ -61,7 +70,7 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
 <link rel="stylesheet" href="../subjects/history-workspace.css">
 <link rel="stylesheet" href="../subjects/chemistry/fonts.css">
 <link rel="stylesheet" href="../subjects/history-landing.css">
-<link rel="stylesheet" href="../subjects/course-editions/gallery.css?v=subject-icons">
+<link rel="stylesheet" href="../subjects/course-editions/gallery.css?v=selected-contrast">
 <script src="../subjects/course-editions/gallery.js?v=1" defer></script>
 </head>
 <body class="history-gallery" data-edition="literature" data-edition-entrance>
