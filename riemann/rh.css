@@ -280,3 +280,19 @@ html.intro body { overflow: hidden; }
 #rh-enter .cap b { display: block; font: 400 clamp(34px, 5vw, 64px)/1.05 'Source Serif 4', Georgia, serif; letter-spacing: -.01em; }
 #rh-enter .cap span { font: 500 13px/1.4 Jost, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
 #rh-enter .skip-in { position: absolute; right: 20px; top: 18px; height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid #ffffff2e; background: #0b1c16cc; color: var(--soft); font: 500 13px Jost, sans-serif; cursor: pointer; }
+#rh-enter .ask { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(90vw, 26rem); padding: 1.4rem 1.5rem 1.2rem; border-radius: 1rem; background: #0b1c16f2; border: 1px solid #ffffff26; box-shadow: 0 20px 60px #0009; text-align: center; cursor: default; }
+#rh-enter .ask[hidden] { display: none; }
+#rh-enter .ask h2 { margin: 0 0 .4rem; font: 400 1.6rem/1.2 'Source Serif 4', Georgia, serif; color: var(--ink); }
+#rh-enter .ask p { margin: 0 0 1.1rem; color: var(--soft); font: 400 .98rem/1.5 Jost, sans-serif; }
+#rh-enter .ask div { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+#rh-enter .ask button { min-height: 44px; padding: 0 1.1rem; border-radius: 999px; font: 600 .95rem Jost, sans-serif; cursor: pointer; border: 1px solid #ffffff33; background: transparent; color: var(--ink); }
+#rh-enter .ask button[data-stay] { background: var(--lime); color: var(--bg); border-color: var(--lime); }
+.rh-note { position: fixed; left: 50%; bottom: 1.2rem; z-index: 450; translate: -50% 1rem; opacity: 0; transition: opacity .3s ease, translate .3s ease; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; width: min(94vw, 34rem); padding: .8rem 2.6rem .8rem 1rem; border-radius: .9rem; background: #0f241c; border: 1px solid #dcef9f44; box-shadow: 0 12px 40px #0008; color: var(--ink); font: 400 .95rem/1.45 Jost, sans-serif; }
+.rh-note.on { opacity: 1; translate: -50% 0; }
+.rh-note p { flex: 1 1 16rem; margin: 0; }
+.rh-note b { color: var(--lime); font-weight: 600; }
+.rh-note [data-again] { min-height: 40px; padding: 0 1rem; border-radius: 999px; border: 0; background: var(--lime); color: var(--bg); font: 600 .9rem Jost, sans-serif; cursor: pointer; }
+.rh-note .x { position: absolute; right: .4rem; top: .4rem; width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: var(--soft); font-size: 1.3rem; cursor: pointer; }
+.hero .again-row { margin: .9rem 0 0; }
+.hero .again { padding: .4rem 0; border: 0; background: none; color: var(--soft); font: 500 .92rem Jost, sans-serif; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #ffffff40; }
+.hero .again:hover { color: var(--lime); }
