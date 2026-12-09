@@ -2,8 +2,8 @@
    An answer is still checked as one line of typed text (EL.checkPart): the row only writes that line for the student.
    In the IGCSE courses (EL.boxed) each number of the written answer (p.a) becomes a box and the rest of it is printed
    round the boxes, like the answer line of a Cambridge paper: x = ▢ or x = ▢, ▢ cm², (▢, ▢), ▢ : ▢, a fraction as ▢
-   over ▢, standard form as ▢ × 10^▢, a column vector as two boxes in brackets. A minus sign between terms of the
-   answer, as in (x − ▢)² − ▢, stays printed and the box takes the size. An expression, or an answer whose numbers
+   over ▢, standard form as ▢ × 10^▢, a column vector as two boxes in brackets. A sign between terms is printed as +
+   and the box takes the sign: (x + ▢)² + ▢, the form the question asks for. An expression, or an answer whose numbers
    cannot be lined up with boxes, keeps one box, with a row of maths keys and a preview of what was typed, drawn as
    maths. Every other course keeps the plain box. */
 (function () {
@@ -31,7 +31,8 @@
       if (sm) {
         const pre = (a.slice(0, m.index - sm[0].length)).replace(/\s+$/, '');
         if (!pre || /[=(,{&<>:;]$|\\(?:le|ge|leq|geq|lt|gt|leqslant|geqslant)$|\\text\{[^{}]*\}$|\\\\$|\\[,;! ]$/.test(pre)) { seg = seg.slice(0, seg.length - sm[0].length); tok.v = -tok.v; tok.r[0] = '-' + tok.r[0]; }
-        else tok.neg = true;
+        /* between terms, (x − 3)² − 14: printed as + with the sign in the box, the question's own (x + p)² + q */
+        else { seg = seg.slice(0, seg.length - sm[0].length) + '+ '; tok.v = -tok.v; tok.r[0] = '-' + tok.r[0]; }
       }
       segs.push(seg); toks.push(tok); last = m.index + m[0].length;
     }
@@ -40,7 +41,7 @@
   }
   function fits(toks, p) {
     const n = p.n; if (toks.length !== n.length) return false;
-    const v = toks.map((t) => (t.neg ? -t.v : t.v));
+    const v = toks.map((t) => t.v);
     if (p.ord) return v.every((x, k) => close(x, n[k]));
     const used = n.map(() => false);
     return v.every((x) => { const j = n.findIndex((w, k) => !used[k] && close(x, w)); if (j < 0) return false; used[j] = true; return true; });
@@ -57,7 +58,7 @@
   /* what the row looks like: { k: 'boxes', segs, boxes } or { k: 'line', pre } */
   function shapeOf(p, boxed) {
     if (!boxed) return { k: 'plain' };
-    const a = String(p.a || '').replace(/\\left|\\right|\\displaystyle/g, '').replace(/(\d)(?:\\,|\{,\}|\\ )(?=\d{3}(?!\d))/g, '$1');
+    const a = String(p.a || '').replace(/\\left|\\right|\\displaystyle/g, '').replace(/(\d)(?:\\,|\{,\}|\\ )(?=\d{3}(?!\d))/g, '$1').replace(/\\[,;:! ]|~/g, ' ');
     if (p.e) { const m = /^\s*([a-zA-Z](?:\s*\(\s*[a-z]\s*\))?)\s*=/.exec(a); return { k: 'line', pre: m ? plain(m[1]) + ' =' : '', expr: true }; }
     if (!p.n || !p.n.length) return { k: 'line', pre: '' };
     if (p.n.length === 1) {
@@ -171,7 +172,7 @@
       else if (b.k === 'std') v = r[0] && r[1] ? `${r[0]} x 10^${r[1]}` : r[0];
       else { if (!r[0] || !r[1]) missing = true; out.push(r[0], r[1]); return; }
       if (!v) missing = true;
-      out.push(b.neg && v ? `-(${v})` : v);
+      out.push(v);
     });
     return { text: missing ? '' : out.join(', '), any: raw.some((r) => String(r || '').trim()), missing };
   }

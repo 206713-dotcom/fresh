@@ -18,7 +18,7 @@ function test(id, p, qtext) {
   count[kind] = (count[kind] || 0) + 1;
   if (SHOW && !shown[p.a] && Object.keys(shown).length < 400) { shown[p.a] = 1; console.log(kind.padEnd(26), JSON.stringify(p.a)); }
   if (sh.k !== 'boxes') return;
-  const raw = [].concat(...sh.boxes.map((b) => (b.k === 'num' ? [b.neg ? b.r[0].replace(/^-/, '') : b.r[0]] : b.r)));
+  const raw = [].concat(...sh.boxes.map((b) => b.r));
   const typed = line(sh, raw).text;
   if (!EL.checkPart(Object.assign({}, p, { q: qtext }), typed)) fails.push(`${id}: ${JSON.stringify(p.a)} → ${typed}  (n ${JSON.stringify(p.n)}, sf ${p.sf}, dp ${p.dp})`);
 }
