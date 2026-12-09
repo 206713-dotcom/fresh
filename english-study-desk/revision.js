@@ -276,6 +276,7 @@ for (const [id,selection] of Object.entries(anthologySets)) {
 }
 
 for (const [id,topic] of Object.entries(timedTopics)) expandLiteratureTaskSet(topic,id);
+installHullabalooQuestions();
 
 const recallTopics = {
   hullabaloo:{title:"Hullabaloo in the Guava Orchard",questions:[

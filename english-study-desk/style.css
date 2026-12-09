@@ -91,3 +91,14 @@
 .paragraph-comparison p { white-space:pre-wrap; overflow-wrap:anywhere; }
 .paragraph-comparison textarea { width:100%; }
 #paragraph-revision input[type=checkbox] { width:auto; }
+
+.reading-glossary { margin-block:.55rem 1rem; }
+.reading-glossary summary { cursor:pointer; font-weight:650; }
+.reading-glossary dl { display:grid; grid-template-columns:minmax(5rem,max-content) minmax(0,1fr); gap:.35rem .8rem; margin:.55rem 0; font-size:.9rem; }
+.reading-glossary dt { font-weight:700; }
+.reading-glossary dd { margin:0; }
+@media (max-width:440px) {
+  .reading-glossary dl { display:block; }
+  .reading-glossary dd { margin-block-end:.5rem; }
+}
+.fresh-ink-focus .reading-glossary[open] { max-height:20vh; overflow:auto; }
