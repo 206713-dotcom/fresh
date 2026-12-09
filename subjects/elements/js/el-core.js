@@ -70,7 +70,7 @@
     const tk = []; let i = 0;
     while (i < s.length) {
       const c = s[i];
-      if (/[0-9.]/.test(c)) { const m = /^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/.exec(s.slice(i)); tk.push({ t: 'n', v: parseFloat(m[0]) }); i += m[0].length; continue; }
+      if (/[0-9.]/.test(c)) { const m = /^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/.exec(s.slice(i)); if (!m) return null; tk.push({ t: 'n', v: parseFloat(m[0]) }); i += m[0].length; continue; }
       if (/[a-z]/.test(c)) {
         let j = i; while (j < s.length && /[a-z]/.test(s[j])) j++; let w = s.slice(i, j);
         /* split runs like "xy" or "2pix" into known names */

@@ -102,6 +102,37 @@
     all: () => RV
   };
 
+  /* ---------- Welcome back: el-back = { id: { need, done, due, miss } }, and the new lessons of each day ----------
+     Every lesson studied comes back as a question on a later visit until it has been answered right `need` times:
+     2 to begin with, one more each time it is answered wrong, at most 5. Right answers space it out (1, 3, 7, 14
+     days); a wrong one brings it back the next day. el-new = { day, ids } counts the lessons first studied today. */
+  const BK = get('el-back', {}), GAPS = [1, 3, 7, 14, 30];
+  let NEW = get('el-new', { day: '', ids: [] });
+  EL.back = {
+    add(id) { if (BK[id]) return; BK[id] = { need: 2, done: 0, due: EL.dayAdd(EL.day(), 1), miss: 0 }; put('el-back', BK); },
+    /* lessons with a question waiting today, the longest waiting first (only lessons with a question generator) */
+    due(n = 5) {
+      const t = EL.day();
+      Object.keys(RV).forEach((id) => { if (!BK[id] && EL.byId[id]) { BK[id] = { need: 2, done: 0, due: RV[id].due, miss: 0 }; put('el-back', BK); } });
+      return Object.keys(BK).filter((id) => EL.byId[id] && EL.gens[id] && EL.my.takes(id) && BK[id].done < BK[id].need && BK[id].due <= t)
+        .sort((a, b) => (BK[a].due < BK[b].due ? -1 : BK[a].due > BK[b].due ? 1 : 0)).slice(0, n);
+    },
+    /* ok: answered right at the first go */
+    mark(id, ok) {
+      const o = BK[id] || { need: 2, done: 0, miss: 0 };
+      if (ok) { o.done++; o.due = EL.dayAdd(EL.day(), GAPS[Math.min(GAPS.length - 1, o.done - 1)]); }
+      else { o.miss = (o.miss || 0) + 1; o.need = Math.min(5, o.need + 1); o.due = EL.dayAdd(EL.day(), 1); }
+      BK[id] = o; put('el-back', BK); return o;
+    },
+    get: (id) => BK[id] || null,
+    /* the lessons first studied today */
+    fresh() { return NEW.day === EL.day() ? NEW.ids : []; },
+    started(id) { if (NEW.day !== EL.day()) NEW = { day: EL.day(), ids: [] }; if (!NEW.ids.includes(id)) { NEW.ids.push(id); put('el-new', NEW); } }
+  };
+  /* a lesson studied for the first time joins Welcome back, and counts as today's new lesson */
+  const revAdd = EL.rev.add;
+  EL.rev.add = (id) => { if (!RV[id]) EL.back.started(id); revAdd(id); EL.back.add(id); };
+
   /* ---------- question sets: el-sets = [{ id, name, items: [item], at }] ----------
      An item is { k: 'bank', q: 'lesson:3' } or { k: 'gen', t: lesson, s: seed }. "Mistakes" fills itself. */
   let S = get('el-sets', null);

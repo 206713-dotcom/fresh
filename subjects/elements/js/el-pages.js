@@ -1,4 +1,4 @@
-/* Elements — the study pages: your courses (#courses), Study (#study: a random question, review, today's plan and
+/* Elements — the study pages: your courses (#courses), Welcome back (#back: questions on lessons studied before), Study (#study: a random question, review, today's plan and
    your sets), Tests (#test: make one, sit it, mark it), Plan (#plan: a revision timetable, and #plan/sets: question
    sets) and Activity (#activity: time on the site and questions answered, as charts). The router in el-app.js calls
    EL.pages[name](view, ...rest of the address). */
@@ -7,7 +7,7 @@
   const P = (EL.pages = {});
   const book = (id) => EL.books.find((b) => b.id === id);
   /* each page's header has a still line drawing from the film at its right (el-art.js) */
-  const ART = { 'Your courses': 'courses', Study: 'study', Review: 'review', Tests: 'tests', 'Test result': 'tests', 'Level test': 'tests', Plan: 'plan', 'Question set': 'sets', Practise: 'sets', Activity: 'activity' };
+  const ART = { 'Your courses': 'courses', Study: 'study', Review: 'review', 'Welcome back': 'review', Tests: 'tests', 'Test result': 'tests', 'Level test': 'tests', Plan: 'plan', 'Question set': 'sets', Practise: 'sets', Activity: 'activity' };
   const head = (k, t, sub, extra = '') => `<header class="ph" id="ph"><canvas class="ph-art" data-art="${ART[k] || 'study'}" aria-hidden="true"></canvas><div class="ph-in"><p class="ph-k">${k}</p><h1 class="ph-t">${t}</h1>${sub ? `<p class="ph-sub">${sub}</p>` : ''}${extra}</div></header>`;
   const body = (html) => `<div class="pb"><div class="pb-in">${html}</div></div>`;
   const mine = () => (EL.my.courses().length ? EL.my.courses() : EL.books.map((b) => b.id));
@@ -157,6 +157,57 @@
     if (!ids.length) host.innerHTML = '<div class="card"><h2 class="card-h">Nothing is due.</h2><p>Lessons join your review list the day after you first study them.</p><p><a class="pill" href="#study">Back to Study</a></p></div>';
     else next();
   }
+
+  /* ---------- Welcome back: a question from each lesson that is waiting (EL.back in el-store.js) ----------
+     One question per lesson, from memory. Right at the first go spaces the lesson out; wrong brings it back tomorrow
+     and asks for it once more (2 to 5 times in all). A question missed twice suggests the part of the lesson's video
+     with its worked examples, and another question of the same kind to try. Today's set is kept in el-back-run. */
+  const seedOf = () => Math.floor(Math.random() * 1e9);
+  EL.backRun = () => {
+    let r = EL.get('el-back-run', null);
+    if (r && r.day === EL.day()) return r;
+    const ids = EL.back.due();
+    return ids.length ? { day: EL.day(), k: 0, list: ids.map((id) => ({ id, s: seedOf(), res: null, again: 0 })) } : null;
+  };
+  /* how many questions are still to do today (for the home page) */
+  EL.backLeft = () => { const r = EL.backRun(); return r ? r.list.length - r.k : 0; };
+  P.back = function (view) {
+    const r = EL.backRun();
+    const save = () => EL.put('el-back-run', r);
+    view.innerHTML = head('Welcome back', 'Welcome back.', 'A few questions on lessons you have studied before. Answer from memory first: remembering is what makes it stick.', r && r.k < r.list.length ? '<p class="wb-later"><a class="ax-link" href="#">Later ›</a></p>' : '') + body('<div id="wb"></div>');
+    const host = $('#wb');
+    if (!r) { host.innerHTML = `<div class="card"><h2 class="card-h">Nothing is waiting today.</h2><p>Lessons join Welcome back the day after you first study them, and each comes back 2 to 5 times, more often when it is hard.</p><p><a class="pill" href="#">Back home</a></p></div>`; return; }
+    save();
+    const next = () => {
+      if (r.k >= r.list.length) {
+        const first = r.list.filter((x) => x.res === 'right').length;
+        host.innerHTML = `<div class="card"><h2 class="card-h">That is everything for today.</h2><p>${first} of ${r.list.length} right at the first go. ${first < r.list.length ? 'The ones you missed come back tomorrow, and once more after that. ' : ''}Each lesson comes back 2 to 5 times in all, more often when it is hard.</p><p><a class="pill" href="#">Back home</a></p></div>`;
+        return;
+      }
+      const x = r.list[r.k], t = EL.byId[x.id];
+      if (!t || !EL.gens[x.id]) { r.k++; save(); return next(); }
+      host.innerHTML = `<p class="wb-from">${r.k + 1} of ${r.list.length} · from ${esc(book(t.b).short)} lesson ${esc(EL.num(t.id))}, ${esc(t.title)}${x.again ? ' · another try' : ''}</p><div id="wb-q"></div><div class="wb-help card" hidden></div>`;
+      const help = $('.wb-help', host);
+      EL.qcard($('#wb-q'), { k: 'gen', t: x.id, s: x.s }, {
+        num: `${r.k + 1} of ${r.list.length}`, link: false, more: false, uid: 'wb', focus: true,
+        next: r.k + 1 < r.list.length ? 'Next question' : 'Finish',
+        onNext: () => { r.k++; save(); next(); scrollTo(0, 0); },
+        /* right at the first go spaces the lesson out; anything else brings it back tomorrow */
+        onDone: (sc, it) => { EL.record(it, sc); if (x.res == null) { x.res = sc.got === sc.of ? 'right' : 'wrong'; EL.back.mark(x.id, x.res === 'right'); save(); } },
+        /* wrong twice (or the answer shown): the worked examples in the video, then another question like it */
+        onMiss: () => {
+          if (x.res == null) { x.res = 'wrong'; EL.back.mark(x.id, false); save(); }
+          const video = (EL.lectureIds || []).includes(x.id);
+          help.hidden = false;
+          help.innerHTML = `<h2 class="card-h">Not yet, and that is fine.</h2><p>${video ? 'Watch the worked examples in this lesson’s video, then try another question like this one.' : 'Read the worked examples in this lesson’s notes, then try another question like this one.'}</p>
+            <p class="wb-acts">${video ? `<a class="pill" href="#t/${x.id}/watch" id="wb-watch">Watch the worked examples</a>` : `<a class="pill" href="#t/${x.id}/learn" id="wb-watch">Read the worked examples</a>`}<button type="button" class="pill glass" id="wb-again">Try another question</button></p>`;
+          $('#wb-watch').onclick = () => { try { sessionStorage.setItem('el-vx-go', JSON.stringify({ id: x.id, ch: 'Worked examples' })); } catch (e) {} x.s = seedOf(); x.again++; save(); };
+          $('#wb-again').onclick = () => { x.s = seedOf(); x.again++; save(); next(); };
+        }
+      });
+    };
+    next();
+  };
 
   /* ---------- Tests ---------- */
   const RUN = 'el-run';
