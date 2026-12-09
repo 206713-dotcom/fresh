@@ -9,6 +9,7 @@
   const R = window.RH;
   const W = 1280, H = 720, BAR = 84, PT = BAR, PB = H - BAR;   // the picture sits between the bars
   const SCRIPT_SRC = document.currentScript && document.currentScript.src;
+  const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const SANS = 'Jost, system-ui, sans-serif', SERIF = "'Source Serif 4', Georgia, serif";
   const C = { bg: '#050605', ink: '#f1e9d8', cream: '#eadfc6', paper: '#dccdaa', sepia: '#a48a63', dim: '#9a917f',
     gold: '#f3c77a', amber: '#f0a35e', ember: '#d0662d', lime: '#dcef9f', sky: '#8ec5ff', inkDark: '#2a1c10' };
@@ -172,14 +173,84 @@
     for (let i = 3; i < 20; i++) { const u = i * 10; g.beginPath(); g.moveTo(u, -1 - u * 0.02); g.lineTo(u + 8, -12 + Math.abs(u - 110) * 0.05); g.stroke(); }
     g.restore();
   }
-  // a sheet of paper (rotated about its centre)
+  // paper's grain, made once: fibres, a little mottling and fine noise, laid over a sheet by multiplying
+  let PAPER = null;
+  function paperTex() {
+    if (PAPER) return PAPER;
+    const c = document.createElement('canvas'); c.width = c.height = 256;
+    const x = c.getContext('2d'), r = rng(31);
+    x.fillStyle = '#fff'; x.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 26; i++) {
+      const px = r() * 256, py = r() * 256, rr = 20 + r() * 60, gr = x.createRadialGradient(px, py, 0, px, py, rr);
+      gr.addColorStop(0, `rgba(150,120,80,${0.05 + r() * 0.07})`); gr.addColorStop(1, 'rgba(150,120,80,0)');
+      x.fillStyle = gr;
+      for (const ox of [-256, 0, 256]) for (const oy of [-256, 0, 256]) { x.save(); x.translate(ox, oy); x.fillRect(px - rr, py - rr, 2 * rr, 2 * rr); x.restore(); }
+    }
+    x.lineCap = 'round';
+    for (let i = 0; i < 420; i++) {
+      const px = r() * 256, py = r() * 256, a = r() * 6.28, l = 3 + r() * 11;
+      x.strokeStyle = r() < 0.7 ? `rgba(120,95,60,${0.08 + r() * 0.12})` : `rgba(255,250,235,${0.25})`; x.lineWidth = 0.5 + r() * 0.6;
+      for (const ox of [-256, 0, 256]) for (const oy of [-256, 0, 256]) {
+        const qx = px + ox, qy = py + oy; if (qx < -20 || qx > 276 || qy < -20 || qy > 276) continue;
+        x.beginPath(); x.moveTo(qx, qy); x.quadraticCurveTo(qx + Math.cos(a + 0.6) * l * 0.5, qy + Math.sin(a + 0.6) * l * 0.5, qx + Math.cos(a) * l, qy + Math.sin(a) * l); x.stroke();
+      }
+    }
+    const im = x.getImageData(0, 0, 256, 256), d = im.data;
+    for (let i = 0; i < d.length; i += 4) { const n = (r() - 0.5) * 14; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+    x.putImageData(im, 0, 0);
+    return (PAPER = c);
+  }
+  // grain and darker, foxed edges over a paper rectangle already drawn at (x, y, w, h)
+  function paperize(g, x, y, w, h, a) {
+    g.save(); g.globalAlpha = a == null ? 1 : a;
+    g.globalCompositeOperation = 'multiply';
+    g.fillStyle = g.createPattern(paperTex(), 'repeat'); g.fillRect(x, y, w, h);
+    const m = Math.max(w, h), gr = g.createRadialGradient(x + w / 2, y + h / 2, m * 0.25, x + w / 2, y + h / 2, m * 0.75);
+    gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(150,115,70,1)');
+    g.globalAlpha *= 0.55; g.fillStyle = gr; g.fillRect(x, y, w, h);
+    g.restore();
+  }
+  // a sheet of paper (rotated about its centre), with a soft shadow under it
   function sheet(g, cx, cy, w, h, rot, a, warm) {
-    g.save(); g.translate(cx, cy); g.rotate(rot || 0); g.globalAlpha = a == null ? 1 : a;
-    g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillRect(-w / 2 + 6, -h / 2 + 8, w, h);
+    g.save(); g.translate(cx, cy); g.rotate(rot || 0); g.globalAlpha *= a == null ? 1 : a;
     const gr = g.createLinearGradient(-w / 2, 0, w / 2, 0);
     gr.addColorStop(0, warm ? '#b3a07c' : '#a99a7c'); gr.addColorStop(1, warm ? '#eadbb9' : '#ddd1b6');
+    g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowBlur = 22 * (g.getTransform().a || 1); g.shadowOffsetX = 5 * (g.getTransform().a || 1); g.shadowOffsetY = 10 * (g.getTransform().a || 1);
     g.fillStyle = gr; g.fillRect(-w / 2, -h / 2, w, h);
-    g.strokeStyle = 'rgba(80,60,35,0.35)'; g.lineWidth = 1; g.strokeRect(-w / 2 + 0.5, -h / 2 + 0.5, w - 1, h - 1);
+    g.shadowColor = 'transparent'; g.shadowBlur = 0; g.shadowOffsetX = g.shadowOffsetY = 0;
+    paperize(g, -w / 2, -h / 2, w, h, 1);
+    g.strokeStyle = 'rgba(80,60,35,0.3)'; g.lineWidth = 1; g.strokeRect(-w / 2 + 0.5, -h / 2 + 0.5, w - 1, h - 1);
+    g.restore();
+  }
+  // light out of focus, drifting slowly in front of the scene: a few soft discs, sprite made once per colour
+  const BOKEH = {};
+  function bokehSprite(rgb) {
+    if (BOKEH[rgb]) return BOKEH[rgb];
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const x = c.getContext('2d'), gr = x.createRadialGradient(32, 32, 0, 32, 32, 31);
+    gr.addColorStop(0, `rgba(${rgb},0.9)`); gr.addColorStop(0.7, `rgba(${rgb},0.75)`); gr.addColorStop(0.9, `rgba(${rgb},0.95)`); gr.addColorStop(1, `rgba(${rgb},0)`);
+    x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
+    return (BOKEH[rgb] = c);
+  }
+  function bokeh(g, t, rgb, a, seed) {
+    if (!(a > 0)) return;
+    const sp = bokehSprite(rgb), r = rng(seed || 5);
+    g.save(); g.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 11; i++) {
+      const sz = 30 + r() * 90, px = r(), py = r(), vx = (r() - 0.5) * 0.012, vy = -0.004 - r() * 0.008, ph = r() * 6.28;
+      const x = (((px + vx * t) % 1) + 1) % 1 * (W + 200) - 100, y = (((py + vy * t) % 1) + 1) % 1 * (PB - PT + 200) + PT - 100;
+      g.globalAlpha = a * (0.4 + 0.6 * (0.5 + 0.5 * Math.sin(t * 0.35 + ph))) * (40 / sz);
+      g.drawImage(sp, x - sz / 2, y - sz / 2, sz, sz);
+    }
+    g.restore();
+  }
+  // a shaft of light falling through a window (polygon), fading along its length
+  function shaft(g, pts, x0, y0, x1, y1, rgb, a) {
+    if (!(a > 0)) return;
+    const gr = g.createLinearGradient(x0, y0, x1, y1);
+    gr.addColorStop(0, `rgba(${rgb},${a})`); gr.addColorStop(1, `rgba(${rgb},0)`);
+    g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = gr;
+    g.beginPath(); g.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) g.lineTo(pts[i], pts[i + 1]); g.closePath(); g.fill();
     g.restore();
   }
 
@@ -321,6 +392,10 @@
         // the desk
         vgrad(g, -200, 440, 1700, 600, [[0, '#2c1b0e'], [0.3, '#1d1209'], [1, '#0a0604']]);
         line(g, -200, 440, 1500, 440, '#5a3d24', 2, 0.7);
+        // moonlight through the window, falling across the desk, with dust turning in it
+        shaft(g, [wx + 8, wy + 8, wx + ww - 8, wy + 8, wx + ww + 360, wy + wh + 330, wx + 250, wy + wh + 380], wx + ww / 2, wy + wh / 2, wx + ww / 2 + 300, wy + wh + 340, '120,150,215', 0.085);
+        g.save(); g.beginPath(); g.moveTo(wx, wy); g.lineTo(wx + ww, wy); g.lineTo(wx + ww + 360, wy + wh + 330); g.lineTo(wx + 250, wy + wh + 380); g.closePath(); g.clip();
+        motes(g, t, 34, wx, wy, ww + 360, wh + 380, 41, 0.45); g.restore();
         // the pages: eight sheets under the one being written
         const pages = 1 + Math.floor(7 * B(S, t, 3, 2.2));
         for (let k = pages - 1; k >= 1; k--) sheet(g, 660 - k * 9, 545 - k * 4, 400, 270, -0.05 - k * 0.012, 0.95, false);
@@ -523,9 +598,10 @@
           // left and right pages
           const lg = g.createLinearGradient(-BW, 0, 0, 0); lg.addColorStop(0, '#cdbd98'); lg.addColorStop(0.92, '#e6d8b6'); lg.addColorStop(1, '#a8966f');
           g.fillStyle = lg; g.globalAlpha = open; g.fillRect(-BW, -BH / 2, BW, BH); g.globalAlpha = 1;
+          paperize(g, -BW, -BH / 2, BW, BH, open);
         }
         const rg = g.createLinearGradient(0, 0, BW, 0); rg.addColorStop(0, '#a8966f'); rg.addColorStop(0.08, '#e9dcbc'); rg.addColorStop(1, '#d6c6a1');
-        g.fillStyle = rg; g.fillRect(0, -BH / 2, BW, BH);
+        g.fillStyle = rg; g.fillRect(0, -BH / 2, BW, BH); paperize(g, 0, -BH / 2, BW, BH, 1);
         // printed lines, as text seen across a desk
         const printed = (x0, seed, a, skip) => {
           const r = rng(seed);
@@ -1023,7 +1099,20 @@
     return (h >>> 0).toString(36);
   }
   // each scene draws in its silent time; S.c and S.dur are the silent caption starts and length
-  function drawScene(g, sc, lt) { sc.draw(g, design(sc, lt), { c: sc.c0, dur: sc.dur0 }); }
+  // each scene's air: the colour and strength of the light drifting out of focus in front of it
+  const AIR = [['255,190,120', 0.05], ['255,200,140', 0.045], ['170,190,230', 0.05], ['150,180,220', 0.04], ['255,180,110', 0.06], ['255,200,140', 0.05],
+    ['150,185,230', 0.05], ['255,205,140', 0.045], ['243,199,122', 0.05], ['170,180,230', 0.035], ['255,190,120', 0.05], ['243,199,122', 0.055]];
+  // a slow push in on every scene (the first has its own camera), then the air on top
+  function drawScene(g, sc, lt) {
+    const i = SCENES.indexOf(sc), u = clamp(lt / sc.dur);
+    if (i > 0 && !REDUCED) {
+      const z = 1 + 0.035 * u, dx = (i % 2 ? 1 : -1) * 10 * u;
+      g.translate(640 + dx, 360); g.scale(z, z); g.translate(-640, -360);
+    }
+    sc.draw(g, design(sc, lt), { c: sc.c0, dur: sc.dur0 });
+    g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+    const air = AIR[i]; if (air) bokeh(g, lt + i * 7, air[0], air[1] * clamp(lt / 1.5), 11 + i);
+  }
 
   // ---------- the score (rh-cinema.js plays it): each scene's chords, the beat of its piano notes and how many fall ----------
   const MUSIC = [
