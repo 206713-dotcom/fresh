@@ -54,6 +54,7 @@ body.history-gallery[data-edition="pe"] {
 }
 
 :root body.history-gallery[data-edition] {
+  --gallery-selected-surface: color-mix(in srgb, var(--gallery-action) 14%, var(--gallery-card));
   --gallery-teal: var(--gallery-field);
   --gallery-slate: var(--gallery-inset);
   --gallery-clay: var(--gallery-field);
@@ -410,7 +411,7 @@ body.history-gallery[data-edition="pe"] {
 
 .history-gallery[data-edition] #history-home .seg button { min-height: 36px; }
 
-.history-gallery[data-edition] #history-home :is(.seg button.is-on, .opts button) {
+.history-gallery[data-edition] #history-home .opts button {
   background: var(--paper);
   color: var(--ink);
 }
@@ -562,4 +563,60 @@ body.history-gallery[data-edition="pe"] {
 @media (pointer: coarse) {
   .history-gallery[data-edition] :is(.gallery-links a, .gallery-nav-settings),
   .history-gallery[data-edition] #history-home :is(.orb-chips, .seg) button { min-height: 44px; }
+}
+
+/* Keep active foreground and background paired, including on dark-mode navigation. */
+.history-gallery[data-edition] #history-home :is(.seg button.is-on, .orb-chips button.is-on, .xp-btn[aria-expanded="true"]),
+.history-gallery[data-edition] .history-section :is(
+  .studio-tabs a, .map-steps button, .pe-studio-tabs a, .pe-syllabus a,
+  .timed-modes a, .set-text-shots button, .history-notes-contents a
+)[aria-current]:not([aria-current="false"]),
+.history-gallery[data-edition] .history-section :is(
+  button[aria-selected="true"], .desk-switch button[aria-pressed="true"], .pe-lesson button[aria-pressed="true"]
+) {
+  color: var(--gallery-action-ink);
+  background: var(--gallery-action);
+  border-color: var(--gallery-action);
+  font-weight: 650;
+}
+
+.history-gallery[data-edition] #history-home :is(.seg button.is-on, .orb-chips button.is-on):focus-visible,
+.history-gallery[data-edition] :is(.gallery-links, .history-mobile-menu) [aria-current="page"]:focus-visible {
+  outline: 2px solid var(--gallery-action-ink);
+  outline-offset: -3px;
+}
+
+.history-gallery[data-edition] .history-section :is(
+  .quiz-paths a[aria-current="page"],
+  .mcq-choices label:has(input:checked),
+  #mcq-choices label:has(input:checked),
+  #technique-questions label:has(input:checked),
+  label.choice:has(input:checked),
+  .pe-practice fieldset label:has(input:checked),
+  .pe-diag-item label:has(input:checked)
+) {
+  color: var(--gallery-ink);
+  background: var(--gallery-selected-surface);
+  border-color: var(--gallery-action);
+  box-shadow: inset 3px 0 var(--gallery-action);
+}
+
+.history-gallery[data-edition] .history-section .mcq-choices label[data-result="correct"] {
+  color: var(--gallery-correct);
+  background: var(--gallery-correct-bg);
+  box-shadow: inset 3px 0 var(--gallery-correct);
+}
+
+.history-gallery[data-edition] .history-section .mcq-choices label[data-result="incorrect"] {
+  color: var(--gallery-missed);
+  background: var(--gallery-missed-bg);
+  box-shadow: inset 3px 0 var(--gallery-missed);
+}
+
+@media (forced-colors: active) {
+  .history-gallery[data-edition] #history-home :is(.seg button.is-on, .orb-chips button.is-on),
+  .history-gallery[data-edition] .history-section :is([aria-selected="true"], [aria-current]:not([aria-current="false"]), label:has(input:checked)) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
 }
