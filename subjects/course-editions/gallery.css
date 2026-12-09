@@ -588,7 +588,7 @@ body.history-gallery[data-edition="pe"] {
 
 .history-gallery[data-edition] .history-section :is(
   .quiz-paths a[aria-current="page"],
-  .mcq-choices label:has(input:checked),
+  .mcq-choices label:not([data-result]):has(input:checked),
   #mcq-choices label:has(input:checked),
   #technique-questions label:has(input:checked),
   label.choice:has(input:checked),
