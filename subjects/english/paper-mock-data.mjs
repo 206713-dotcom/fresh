@@ -1,3 +1,5 @@
+import { additionalMocks } from './additional-mocks.mjs';
+
 const archive = `1. The town of Calder keeps its earliest photographs in a converted fire station. The collection began when school pupils asked older neighbours to name the people in a photograph of a street party. Their teacher had expected a list of names. Instead, she received accounts of shops that had disappeared, streets that had changed names and families that had moved away. The pupils called the project the Memory Map. They were soon given permission to make a display, but the project grew when people began to ask about places they had known rather than streets they had been told were historically important. Each new photograph seemed to bring a question from somewhere else in the town.
 
 2. At first, volunteers expected to scan the borrowed photographs at the public library. The scanner was available only on weekday mornings, however, and many owners were reluctant to leave fragile originals overnight. The fire station offered a room with a lockable cupboard, and a local repair shop lent a scanner that could be used in the evenings. A volunteer could now make a copy while the owner waited.
@@ -54,7 +56,7 @@ const compositionGuide = 'Assess content and structure out of 16 and style and a
 
 export const paperMocks = [
   {
-    id: 'reading', title: 'Paper 1 · Reading', sources: { A:archive, B:repairs, C:ferry },
+    id: 'reading', kind:'p1', title: '1 · The Memory Map', sources: { A:archive, B:repairs, C:ferry },
     questions: [
       { id:'1', source:'A', marks:20, title:'Comprehension', prompt:`(a) Give the project’s name. [1]
 (b) Explain in your own words why the library arrangements were unsuitable and how the fire station improved them. [4]
@@ -78,7 +80,7 @@ export const paperMocks = [
     ]
   },
   {
-    id:'writing', title:'Paper 2 · Directed Writing and Composition', sources:{ A:cyclists, B:neighbour },
+    id:'writing', kind:'p2', title:'1 · The youth cycling scheme', sources:{ A:cyclists, B:neighbour },
     questions:[
       { id:'1a', source:'B', marks:5, title:'Source evaluation', prompt:'In Text B, what is the resident’s attitude to the proposed scheme? Explain what the comparison “as useful as a paper umbrella in a storm” contributes to that attitude.',
         review:'The resident supports repair and may accept a smaller trial, but doubts the full proposal protects current users. The comparison imagines protection failing under pressure and makes the cones sound inadequate at the point of greatest risk.' },
@@ -91,5 +93,6 @@ export const paperMocks = [
         '5 · Write a story with the title “The Second Crossing”.'
       ], review:compositionGuide }
     ]
-  }
+  },
+  ...additionalMocks(compositionGuide),
 ];
