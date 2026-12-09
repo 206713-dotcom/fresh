@@ -566,15 +566,18 @@
   /* the endless drill: fresh questions every time, checked as you type, eight of the last answers shown as dots */
   function quick(host, t, refresh) {
     const gen = EL.gens[t.id];
-    let seed = (Date.now() % 1e9) | 0, q = null, s0 = 0, tries = 0;
+    let seed = (Date.now() % 1e9) | 0, q = null, s0 = 0, tries = 0, ctl = null;
+    /* A Level: worked on paper, then the student says whether they got it */
+    const self = EL.selfOnly(t.b), boxed = EL.boxed(t.b);
     EL.P.h = EL.P.h || {};
     host.innerHTML = `<div class="card prac">
       <div class="prac-top"><div class="dots" aria-hidden="true"></div><p class="prac-score">Quick practice: short questions that keep coming.</p><span class="qc-tools">${EL.tools.buttons()}</span></div>
       <div class="q-q" id="q-q"></div>
-      <form class="q-form" id="q-form" autocomplete="off"><label class="sr" for="q-in">Your answer</label><input id="q-in" class="q-in" inputmode="text" spellcheck="false" placeholder="Your answer"><button class="pill" type="submit">Check</button></form>
+      <form class="q-form" id="q-form" autocomplete="off"${self ? ' hidden' : ''}></form>
       <p class="q-how" id="q-how"></p><div class="q-fb" id="q-fb" aria-live="polite"></div>
       <div class="q-sol" id="q-sol" hidden></div>
       <p class="q-go"><button type="button" class="ax-link dark" id="q-show">Show the solution ${chev}</button><button type="button" class="pill" id="q-next" hidden>Next question</button></p>
+      <p class="q-go q-self" id="q-self" hidden><span>Did you get it?</span><button type="button" class="pill" data-ok="1">I got it</button><button type="button" class="ax-link dark" data-ok="0">Not yet</button></p>
       <span class="stamp" aria-hidden="true">∎</span>
     </div>`;
     const sheet = $('.prac', host);
@@ -582,26 +585,33 @@
     const record = (ok) => { EL.record({ k: 'gen', t: t.id, s: s0 }, { got: ok ? 1 : 0, of: 1 }); dots(); refresh(); };
     function fresh() {
       s0 = seed++; q = gen(EL.rng(s0)); tries = 0; sheet.classList.remove('won');
-      $('#q-q').innerHTML = EL.mtext(q.q); $('#q-how').textContent = q.how || '';
-      $('#q-in').value = ''; $('#q-in').disabled = false; $('#q-fb').innerHTML = ''; $('#q-sol').hidden = true; $('#q-next').hidden = true; $('#q-show').hidden = false;
-      $('#q-in').focus({ preventScroll: true });
+      const row = EL.ansRow(part(), { id: 'q-in', boxed });
+      $('#q-form').innerHTML = `<label class="sr" for="q-in">Your answer</label>${row.html}<button class="pill" type="submit">Check</button>`; ctl = row.mount($('#q-form'));
+      $('#q-q').innerHTML = EL.mtext(q.q); $('#q-how').textContent = self ? 'Work it out on paper, then check it against the worked solution.' : row.kind === 'boxes' ? EL.boxHow(part()) : q.how || '';
+      $('#q-fb').innerHTML = ''; $('#q-sol').hidden = true; $('#q-next').hidden = true; $('#q-self').hidden = true; $('#q-show').hidden = false;
+      if (!self) ctl.focus();
     }
     function solution() {
       $('#q-sol').innerHTML = `<p class="sol-h">Worked solution</p>${q.sol.map((s) => `<div class="sol-l">${EL.tex(s, true)}</div>`).join('')}<p class="sol-a">Answer: ${EL.tex(q.a)}</p>`;
       $('#q-sol').hidden = false; $('#q-show').hidden = true; $('#q-next').hidden = false; $('#q-next').focus({ preventScroll: true });
     }
-    const part = () => ({ n: q.nums, e: q.expr, vars: q.vars, tol: q.tol, sf: q.sf, dp: q.dp, ord: q.ordered, diffConst: q.diffConst, q: q.q });
+    const part = () => ({ n: q.nums, e: q.expr, vars: q.vars, tol: q.tol, sf: q.sf, dp: q.dp, ord: q.ordered, diffConst: q.diffConst, q: q.q, a: q.a, how: q.how });
     $('#q-form').onsubmit = (e) => {
-      e.preventDefault(); const v = $('#q-in').value.trim(); if (!v || $('#q-in').disabled) return;
-      const ok = EL.checkPart(part(), v), why = ok ? '' : EL.diagnose(part(), v); tries++;
+      e.preventDefault(); if (ctl.locked()) return; const v = ctl.value();
+      if (!v) { if (ctl.partial()) $('#q-fb').innerHTML = '<p class="fb try">Fill in every box first.</p>'; return; }
+      const ok = EL.checkPart(part(), v), why = ok ? '' : String(EL.diagnose(part(), v) || '').replace(boxed ? /,? separated by commas/g : /$^/, ''); tries++;
       if (ok || tries >= 2) {
-        record(ok && tries === 1); $('#q-in').disabled = true;
+        record(ok && tries === 1); ctl.lock();
         if (ok && tries === 1) { sheet.classList.remove('won'); void sheet.offsetWidth; sheet.classList.add('won'); }
         $('#q-fb').innerHTML = ok ? `<p class="fb ok">${tries === 1 ? 'Right.' : 'Right on the second try, scored as a miss.'}${EL.ansNote(part(), v)}</p>` : `<p class="fb no">Not this time.${why ? ' ' + why : ''} The answer is ${EL.tex(q.a)}.</p>`;
         solution();
       } else $('#q-fb').innerHTML = `<p class="fb try">Not quite. ${why || 'Check your working.'} Try once more.</p>`;
     };
-    $('#q-show').onclick = () => { if (!$('#q-in').disabled) { record(false); $('#q-in').disabled = true; } solution(); };
+    $('#q-show').onclick = () => {
+      if (self) { solution(); $('#q-next').hidden = true; $('#q-self').hidden = false; $('#q-self .pill').focus({ preventScroll: true }); return; }
+      if (!ctl.locked()) { record(false); ctl.lock(); } solution();
+    };
+    $('#q-self').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; record(b.dataset.ok === '1'); fresh(); };
     $('#q-next').onclick = fresh;
     dots(); fresh();
   }

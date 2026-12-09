@@ -382,7 +382,7 @@
       const st = R.items.map((it, i) => {
         const x = EL.qOf(it), s = R.st[i] || { ans: x.p.map(() => ''), got: x.p.map(() => null), auto: x.p.map(() => false), tries: x.p.map(() => 0) };
         /* a wrong answer keeps the method marks its working earns (js/el-q.js), never all of them */
-        x.p.forEach((p, j) => { if (s.got[j] != null) return; if (p.n || p.e) { const qt = [x.p.length === 1 ? x.q : '', p.q].filter(Boolean).join(' '); if (EL.checkPart(Object.assign({}, p, { q: qt }), s.ans[j])) { s.got[j] = p.m || 1; s.auto[j] = true; } else s.got[j] = Math.min(EL.methodMarks(p, (s.work || [])[j], [x.q, p.q].filter(Boolean).join(' ')).got, Math.max(0, (p.m || 1) - 1)); } });
+        x.p.forEach((p, j) => { if (s.got[j] != null) return; if ((p.n || p.e) && !EL.selfOnly((EL.byId[x.t] || {}).b)) { const qt = [x.p.length === 1 ? x.q : '', p.q].filter(Boolean).join(' '); if (EL.checkPart(Object.assign({}, p, { q: qt }), s.ans[j])) { s.got[j] = p.m || 1; s.auto[j] = true; } else s.got[j] = Math.min(EL.methodMarks(p, (s.work || [])[j], [x.q, p.q].filter(Boolean).join(' ')).got, Math.max(0, (p.m || 1) - 1)); } });
         return s;
       });
       const res = { when: EL.day(), at: R.at, title: R.title, b: R.cfg.b, ids: R.cfg.ids, d: R.cfg.d, calc: R.cfg.calc, lim: R.lim, used: Math.min(R.lim || 1e9, Math.round((Date.now() - R.at) / 1000)), timeUp, items: R.items, st };
@@ -530,7 +530,7 @@
       $('.lvx-n').textContent = `${k + 1} of ${LV.n}`; $('.lvx-prog i').style.width = ((100 * k) / LV.n).toFixed(1) + '%';
       next.textContent = k + 1 === LV.n ? 'Finish' : 'Next question'; msg.textContent = '';
       await EL.itemReady(it);
-      ctrl = EL.qcard(host, it, { mode: 'test', num: `Question ${k + 1}`, state: R.st[k] || undefined, uid: 'lv', save: false, link: false, focus: true, onChange: () => { R.st[k] = ctrl.state; lvPut(R); msg.textContent = ''; } });
+      ctrl = EL.qcard(host, it, { mode: 'test', typed: true, num: `Question ${k + 1}`, state: R.st[k] || undefined, uid: 'lv', save: false, link: false, focus: true, onChange: () => { R.st[k] = ctrl.state; lvPut(R); msg.textContent = ''; } });
       window.scrollTo(0, 0);
     };
     const answer = async (dontKnow) => {
@@ -582,7 +582,7 @@
       <p class="sec-p">Each question with your answer, the mark scheme and the working.</p>
       <div id="lvx-rev">${r.items.map((_, k) => `<div class="res-i" id="lv-${k}"></div>`).join('')}</div>
       <p class="nextstep"><a class="pill" href="#test/level">Take it again with new questions</a> <a class="ax-link dark" href="#test">All tests</a></p>`);
-    r.items.forEach((it, k) => { const st = JSON.parse(JSON.stringify(r.st[k] || {})); if (r.resp[k] && r.resp[k].idk) st.ans = (st.ans || []).map(() => ''); EL.qcard($('#lv-' + k), it, { mode: 'review', num: `Question ${k + 1}${r.resp[k] && r.resp[k].idk ? ' · I don\'t know' : ''}`, state: st.ans ? st : undefined, uid: 'lr' + k, save: true }); });
+    r.items.forEach((it, k) => { const st = JSON.parse(JSON.stringify(r.st[k] || {})); if (r.resp[k] && r.resp[k].idk) st.ans = (st.ans || []).map(() => ''); EL.qcard($('#lv-' + k), it, { mode: 'review', typed: true, num: `Question ${k + 1}${r.resp[k] && r.resp[k].idk ? ' · I don\'t know' : ''}`, state: st.ans ? st : undefined, uid: 'lr' + k, save: true }); });
   }
 
   /* ---------- Plan ---------- */

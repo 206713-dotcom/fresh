@@ -137,7 +137,13 @@
 
   /* ---------- the card ---------- */
   const MARKS = /\[((?:d?M|A|B|E|SC)\d(?:ft)?(?:[ ,]+(?:d?M|A|B|E|SC)\d(?:ft)?)*)\]/g;
-  const msLine = (s) => EL.mtext(String(s).replace(MARKS, (m, c) => '\u0002' + c + '\u0003')).replace(/\u0002([^\u0003]*)\u0003/g, (m, c) => `<span class="mk">${esc(c)}</span>`);
+  /* a line of a mark scheme: what earns the mark, with its marks set to the right */
+  const msLine = (s) => { const tags = []; const body = String(s).replace(MARKS, (m, c) => { tags.push(...c.split(/[ ,]+/)); return ''; }).trim(); return (tags.length ? `<span class="ms-m">${tags.map((t) => `<span class="mk">${esc(t)}</span>`).join('')}</span>` : '') + EL.mtext(body); };
+  const MS_KEY = '<p class="ms-key"><span class="mk">M</span> a method mark <span class="mk">A</span> an accuracy mark, which needs the M mark before it <span class="mk">B</span> a mark on its own</p>';
+  /* A Level is worked on paper and marked against the mark scheme; every other course types its answers */
+  EL.selfOnly = (b) => b === 'ma' || b === 'fm';
+  /* the hint under answer boxes: the accuracy asked for, never how to type a list */
+  EL.boxHow = (p) => (p.sf ? `Give your answer to ${p.sf} significant figures.` : p.dp != null ? `Give your answer to ${p.dp} decimal place${p.dp === 1 ? '' : 's'}.` : p.how && !/comma|separated|\btype\b/i.test(p.how) ? p.how : '');
   const hintOf = (p) => (p.e ? 'Type an expression, e.g. 3x^2 - 2x + 1.' : p.sf ? `Give your answer to ${p.sf} significant figures.` : p.dp != null ? `Give your answer to ${p.dp} decimal place${p.dp === 1 ? '' : 's'}.` : p.n && p.n.length > 1 ? 'Type each value, separated by commas.' : 'Fractions like 3/4 and roots like sqrt(2) are fine.');
   /* ---------- method marks from the working ----------
      A Cambridge examiner gives M1 and B1 for a right step even when the answer is wrong, and A1 for a right value that
@@ -260,7 +266,15 @@
     const mode = o.mode || 'practise', st = o.state || { ans: parts.map(() => ''), got: parts.map(() => null), auto: parts.map(() => false), tries: parts.map(() => 0) };
     st.work = st.work || parts.map(() => '');
     const single = parts.length === 1;
-    const autoP = (p) => !!(p.n || p.e);
+    /* typed: answers typed and checked (o.typed, else every course but A Level); boxed: answer boxes (IGCSE) */
+    const typed = o.typed != null ? !!o.typed : !(lesson && EL.selfOnly(lesson.b)), boxed = !!(lesson && EL.boxed(lesson.b));
+    const autoP = (p) => typed && !!(p.n || p.e);
+    st.box = st.box || parts.map(() => null);
+    const rows = parts.map((p, i) => (autoP(p) ? EL.ansRow(p, { id: `qi-${o.uid || ''}${i}`, boxed }) : null));
+    const howOf = (p, i) => (rows[i].kind === 'boxes' ? EL.boxHow(p) : rows[i].kind === 'line' && p.e ? p.how || 'Use the keys for powers, roots and π. The line under the box shows how your answer reads.' : p.how || hintOf(p));
+    const tidy = (s) => (boxed ? String(s || '').replace(/,? separated by commas/g, '') : s);
+    /* worked on paper: "Type a, then b" is not needed */
+    const say = (s) => (typed ? s : String(s || '').replace(/\s*\bType (?:[^.$]|\$[^$]*\$)*\.(?=\s|$)/g, ''));
     host.innerHTML = `
       <article class="qc lv${x.d}" aria-label="${esc(o.num || 'Question')}">
         <header class="qc-h">
@@ -271,21 +285,23 @@
           ${x.c === 0 && lesson && (lesson.b === 'ig' || lesson.b === 'ic' || lesson.b === 'am') ? '<span class="qc-nc" title="In the exam, this would be on the non-calculator paper">Non-calculator</span>' : ''}
           <span class="qc-tools">${EL.tools ? EL.tools.buttons() : ''}${window.FreshReport ? '<button type="button" class="tb-b qc-rep" title="Report a mistake in this question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4.5M6 4.5h10.5l-1.8 3.75 1.8 3.75H6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Report</span></button>' : ''}${o.save !== false ? `<button type="button" class="tb-b qc-save" aria-haspopup="true" title="Save to a question set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Save</span></button>` : ''}</span>
         </header>
-        ${stem && !single ? `<div class="qc-stem">${EL.mtext(stem)}</div>` : ''}
+        ${stem && !single ? `<div class="qc-stem">${EL.mtext(say(stem))}</div>` : ''}
         ${x.f ? `<figure class="qc-fig">${x.f}</figure>` : ''}
         <ol class="qc-parts${single ? ' one' : ''}">${parts.map((p, i) => `
           <li class="qp" data-i="${i}">
-            <div class="qp-q">${label(i, parts.length) ? `<span class="qp-l">${label(i, parts.length)}</span>` : ''}<div class="qp-t">${EL.mtext(single ? [stem, p.q].filter(Boolean).join(' ') : p.q)}</div><span class="qp-m">[${p.m || 1}]</span></div>
-            ${autoP(p) ? `<form class="qp-f" autocomplete="off"><label class="sr" for="qi-${o.uid || ''}${i}">Answer${label(i, parts.length) ? ' to part ' + label(i, parts.length) : ''}</label><input class="q-in" id="qi-${o.uid || ''}${i}" spellcheck="false" placeholder="Your answer" value="${esc(st.ans[i] || '')}">${mode === 'practise' ? '<button class="pill" type="submit">Check</button>' : ''}</form><label class="sr" for="qw-${o.uid || ''}${i}">Working</label><textarea class="q-work" id="qw-${o.uid || ''}${i}" rows="2" spellcheck="false" placeholder="Working, one step per line (optional: it can earn method marks)">${esc((st.work || [])[i] || '')}</textarea><p class="qp-how">${esc(p.how || hintOf(p))}</p>` : mode === 'test' ? '<p class="qp-how">Work this part on paper. You will mark it yourself against the mark scheme at the end.</p>' : ''}
+            <div class="qp-q">${label(i, parts.length) ? `<span class="qp-l">${label(i, parts.length)}</span>` : ''}<div class="qp-t">${EL.mtext(say(single ? [stem, p.q].filter(Boolean).join(' ') : p.q))}</div><span class="qp-m">[${p.m || 1}]</span></div>
+            ${autoP(p) ? `<form class="qp-f${rows[i].kind === 'plain' ? '' : ' qa-f'}" autocomplete="off"><label class="sr" for="qi-${o.uid || ''}${i}">Answer${label(i, parts.length) ? ' to part ' + label(i, parts.length) : ''}</label>${rows[i].html}${mode === 'practise' ? '<button class="pill" type="submit">Check</button>' : ''}</form><label class="sr" for="qw-${o.uid || ''}${i}">Working</label><textarea class="q-work" id="qw-${o.uid || ''}${i}" rows="2" spellcheck="false" placeholder="Working, one step per line (optional: it can earn method marks)">${esc((st.work || [])[i] || '')}</textarea>${howOf(p, i) ? `<p class="qp-how">${esc(howOf(p, i))}</p>` : ''}` : mode === 'test' ? '<p class="qp-how">Work this part on paper. You will mark it yourself against the mark scheme at the end.</p>' : ''}
             <div class="qp-fb" aria-live="polite"></div>
             <div class="qp-ms" hidden></div>
             <div class="qp-self" hidden></div>
           </li>`).join('')}</ol>
+        ${!typed && mode === 'practise' ? '<p class="qc-paper">Work it out on paper, then open the mark scheme and give yourself the marks you earned.</p>' : ''}
         ${mode === 'practise' ? `<footer class="qc-f"><button type="button" class="ax-link dark qc-show">${single && autoP(parts[0]) ? 'Show the answer' : 'Show the mark scheme'} ${chev}</button>${o.more !== false && X.like(x) ? `<button type="button" class="ax-link dark qc-more">More like this ${chev}</button>` : ''}${o.next ? `<button type="button" class="pill qc-next" hidden>${esc(o.next)}</button>` : ''}<p class="qc-score" aria-live="polite"></p></footer>` : ''}
         <span class="stamp" aria-hidden="true">∎</span>
       </article>`;
     const card = host.querySelector('.qc'), P = [...host.querySelectorAll('.qp')];
-    const msHtml = (p) => p.ms ? `<p class="ms-h">Mark scheme</p><ol class="ms">${p.ms.map((s) => `<li>${msLine(s)}</li>`).join('')}</ol>${p.a ? `<p class="ms-a">Answer: ${EL.tex(p.a)}</p>` : ''}`
+    const C = P.map((el, i) => (rows[i] ? rows[i].mount(el.querySelector('.qp-f'), st.box[i], st.ans[i]) : null));
+    const msHtml = (p) => p.ms ? `<p class="ms-h">Mark scheme</p><ol class="ms">${p.ms.map((s) => `<li>${msLine(s)}</li>`).join('')}</ol>${p.a ? `<p class="ms-a">Answer: ${EL.tex(p.a)}</p>` : ''}${p.ms.some((s) => /\[d?[MAB]\d/.test(s)) ? MS_KEY : ''}`
       : `<p class="ms-h">Worked solution</p>${(p.steps || []).map((s) => `<div class="sol-l">${EL.tex(s, true)}</div>`).join('')}${p.a ? `<p class="ms-a">Answer: ${EL.tex(p.a)}</p>` : ''}`;
     const done = () => st.got.every((g) => g != null);
     const score = () => ({ got: st.got.reduce((s, g) => s + (g || 0), 0), of: x.tm, pending: st.got.filter((g) => g == null).length });
@@ -319,7 +335,7 @@
     function reveal(i, why) {
       const p = parts[i], el = P[i];
       const ms = el.querySelector('.qp-ms'); ms.innerHTML = msHtml(p); ms.hidden = false;
-      const inp = el.querySelector('.q-in'); if (inp) inp.disabled = true;
+      if (C[i]) C[i].lock();
       const btn = el.querySelector('.qp-f .pill'); if (btn) btn.disabled = true;
       const mh = autoP(p) ? method(i) : '';
       if (why || mh) el.querySelector('.qp-fb').innerHTML = (why || '') + mh;
@@ -333,28 +349,29 @@
       const p = parts[i], m = p.m || 1, second = st.tries[i] > 1, el = P[i], note = v ? EL.ansNote(p, v) : '';
       st.got[i] = second ? Math.max(0, m - 1) : m; st.auto[i] = true; el.classList.add('ok');
       el.querySelector('.qp-fb').innerHTML = `<p class="fb ok">${second ? `Right on the second try: ${st.got[i]} of ${m} mark${m > 1 ? 's' : ''}, because a second try costs one mark (an exam gives no second chance).` : `Right: ${m} mark${m > 1 ? 's' : ''}.`}${note}</p>`;
-      const inp = el.querySelector('.q-in'); if (inp) inp.disabled = true; const b = el.querySelector('.qp-f .pill'); if (b) b.disabled = true;
+      if (C[i]) C[i].lock(); const b = el.querySelector('.qp-f .pill'); if (b) b.disabled = true;
       const ms = el.querySelector('.qp-ms'); ms.innerHTML = msHtml(p); ms.hidden = false;
     };
     if (mode === 'practise') {
       P.forEach((el, i) => {
         const f = el.querySelector('.qp-f'); if (!f) return;
         f.onsubmit = (e) => {
-          e.preventDefault(); const inp = f.querySelector('.q-in'), v = inp.value.trim(); if (!v || inp.disabled) return;
-          st.ans[i] = v; st.tries[i]++;
+          e.preventDefault(); if (C[i].locked()) return; const v = C[i].value();
+          if (!v) { if (C[i].partial()) el.querySelector('.qp-fb').innerHTML = '<p class="fb try">Fill in every box first.</p>'; return; }
+          st.ans[i] = v; st.box[i] = C[i].raw(); st.tries[i]++;
           if (checkPart(asked(i), v)) { right(i, v); finish(); return; }
-          const why = EL.diagnose(asked(i), v);
+          const why = tidy(EL.diagnose(asked(i), v));
           if (st.tries[i] >= 2) { reveal(i, `<p class="fb no">Not this time.${why ? ' ' + why : ''} Any method marks your working earned are counted below; check them against the mark scheme and change them if you need to.</p>`); if (o.onMiss) o.onMiss(i); }
           else el.querySelector('.qp-fb').innerHTML = `<p class="fb try">Not quite. ${why || 'Check your working.'} Try once more.</p>`;
         };
       });
       const sh = card.querySelector('.qc-show');
-      sh.onclick = () => { P.forEach((el, i) => { if (st.got[i] == null || !st.auto[i]) reveal(i); }); sh.hidden = true; if (o.onMiss) o.onMiss(-1); };
+      sh.onclick = () => { P.forEach((el, i) => { if (st.got[i] == null || !st.auto[i]) reveal(i); }); sh.hidden = true; if (o.onMiss && typed) o.onMiss(-1); };
       const nx = card.querySelector('.qc-next'); if (nx && o.onNext) nx.onclick = o.onNext;
       const mo = card.querySelector('.qc-more');
       if (mo) mo.onclick = async () => { const it2 = X.like(x); if (!it2) return; await EL.itemReady(it2); EL.qcard(host, it2, Object.assign({}, o, { state: undefined, focus: true })); host.scrollIntoView({ block: 'nearest', behavior: EL.reduced() ? 'auto' : 'smooth' }); };
     }
-    if (mode === 'test') P.forEach((el, i) => { const inp = el.querySelector('.q-in'); if (inp) { inp.addEventListener('input', () => { st.ans[i] = inp.value; if (o.onChange) o.onChange(); }); el.querySelector('.qp-f').onsubmit = (e) => e.preventDefault(); } const w = el.querySelector('.q-work'); if (w) w.addEventListener('input', () => { st.work[i] = w.value; if (o.onChange) o.onChange(); }); });
+    if (mode === 'test') P.forEach((el, i) => { if (C[i]) { C[i].onInput(() => { st.ans[i] = C[i].value(); st.box[i] = C[i].raw(); if (o.onChange) o.onChange(); }); el.querySelector('.qp-f').onsubmit = (e) => e.preventDefault(); } const w = el.querySelector('.q-work'); if (w) w.addEventListener('input', () => { st.work[i] = w.value; if (o.onChange) o.onChange(); }); });
     /* after a test: answers checked, mark schemes out, the rest marked by hand */
     function mark() {
       P.forEach((el, i) => {
@@ -362,11 +379,11 @@
         let mh = '';
         if (a && st.got[i] == null && checkPart(asked(i), st.ans[i])) { st.got[i] = m; st.auto[i] = true; }
         if (a && !st.auto[i]) { mh = method(i); if (st.got[i] == null) st.got[i] = 0; }
-        if (a) { const why = !st.auto[i] && st.ans[i] ? EL.diagnose(asked(i), st.ans[i]) : ''; el.querySelector('.qp-fb').innerHTML = (st.auto[i] ? `<p class="fb ok">Right: ${m} mark${m > 1 ? 's' : ''}.</p>` : st.ans[i] ? `<p class="fb no">Your answer, ${esc(st.ans[i])}, is not right.${why ? ' ' + why : ''} Method marks your working earned are counted below; change them if you need to.</p>` : '<p class="fb no">No answer given.</p>') + mh; }
+        if (a) { const why = !st.auto[i] && st.ans[i] ? tidy(EL.diagnose(asked(i), st.ans[i])) : ''; el.querySelector('.qp-fb').innerHTML = (st.auto[i] ? `<p class="fb ok">Right: ${m} mark${m > 1 ? 's' : ''}.</p>` : st.ans[i] ? `<p class="fb no">${C[i] && C[i].kind === 'boxes' ? 'Your answer is not right.' : `Your answer, ${esc(st.ans[i])}, is not right.`}${why ? ' ' + why : ''} Method marks your working earned are counted below; change them if you need to.</p>` : '<p class="fb no">No answer given.</p>') + mh; }
         const w = el.querySelector('.q-work'); if (w) w.disabled = true;
         if (st.auto[i]) el.classList.add('ok');
         const ms = el.querySelector('.qp-ms'); ms.innerHTML = msHtml(p); ms.hidden = false;
-        const inp = el.querySelector('.q-in'); if (inp) inp.disabled = true;
+        if (C[i]) C[i].lock();
         if (!st.auto[i]) selfMark(i);
       });
       if (done()) finish();
