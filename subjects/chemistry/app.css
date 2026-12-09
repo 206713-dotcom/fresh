@@ -1417,3 +1417,15 @@ html.hw-report-on #freshly-root, html.hw-report-on .lt2-fab, html.hw-report-on .
 .vl-cc.off { opacity: .55; text-decoration: line-through; }
 .vl-player:fullscreen .vl-cap { font-size: 22px; }
 @media (max-width: 640px) { .vl-cap { font-size: 14px; min-height: 3.2em; padding: .45em .8em; } }
+
+/* Chem Lab Bench: choose the 2D bench or the 3D lab */
+.lab-choose { width: min(440px, calc(100% - 32px)); box-sizing: border-box; padding: 22px 22px 20px; border: 0; border-radius: 20px; background: #fff; color: var(--ink); box-shadow: 0 30px 70px rgba(10, 50, 100, .28); }
+.lab-choose::backdrop { background: rgba(10, 30, 60, .35); }
+.lab-choose h2 { margin: 0 30px 14px 0; font-size: 20px; font-weight: 500; }
+.lab-choose-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.lab-choose-opts a { display: grid; align-content: start; gap: 4px; padding: 14px; border-radius: 14px; border: 1px solid rgba(10, 60, 120, .14); background: #f3f8fe; color: var(--ink); transition: transform .18s, background .18s; }
+.lab-choose-opts a:hover, .lab-choose-opts a:focus-visible { transform: translateY(-2px); background: #e6f0fc; outline: none; }
+.lab-choose-opts b { font-size: 17px; font-weight: 500; color: #1673dc; }
+.lab-choose-opts span { font-size: 13px; color: var(--ink-3); line-height: 1.4; }
+.lab-choose-x { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: #eef3f8; color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; }
+@media (max-width: 420px) { .lab-choose-opts { grid-template-columns: 1fr; } }
