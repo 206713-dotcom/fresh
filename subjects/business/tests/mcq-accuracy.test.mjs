@@ -15,9 +15,10 @@ const BOSS = new URL('boss-canvas.js', site);
 const toolsSrc = existsSync(TOOLS) ? readFileSync(TOOLS, 'utf8') : '';
 const bossSrc = existsSync(BOSS) ? readFileSync(BOSS, 'utf8') : '';
 
-/* One shape serves both pages: drill reads options/correctOption, quiz builds
-   its options from the correctAnswer strings. Every question shares the same
-   answer, so a Practice round's single option is always the right one. */
+/* One shape serves both pages: drill reads options/correctOption, and the quiz
+   card now shows the question's own four options (shuffled) too. Every fixture
+   question has the same four option texts and correct option 'A' = 'a', so the
+   card always contains 'a' exactly once and the tests click that one. */
 const QUESTIONS = Array.from({ length: 4 }, (_, i) => ({
   id: 'U1_TEST_' + i, question: 'Question ' + i, section: '1',
   chapter: '1.1 Business activity',
@@ -87,8 +88,16 @@ test('a correct Practice round moves both accuracy counters', async () => {
   reveal.click();
 
   const opts = host.querySelectorAll('[data-bt="opt"]');
-  assert.ok(opts.length, 'answer options are rendered');
-  opts[0].click();
+  assert.equal(opts.length, 4, 'the four bank options are rendered');
+  /* The card carries the question's own four options, shuffled, so the correct
+     one is no longer the only option (or always slot 0). The fixture's correct
+     option text is 'a'; click that one wherever it landed. */
+  const correct = opts.find(o => {
+    const span = o.querySelector('span');
+    return span && span.textContent.trim() === 'a';
+  });
+  assert.ok(correct, 'the correct option (a) is on the card');
+  correct.click();
 
   assert.equal(h.localStorage.getItem('ecbiz_mcq_acc_answered'), '1');
   assert.equal(h.localStorage.getItem('ecbiz_mcq_acc_correct'), '1', 'a correct practice answer counts on both sides');

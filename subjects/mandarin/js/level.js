@@ -28,9 +28,9 @@
     return BANK;
   }
   // questions made from each lesson's new words: the meaning of a word, and the characters for a meaning
-  const wordLevel = id => id[0] === 'f' ? 2 : /^[ab]-/.test(id) ? 3 : /^[cd]-/.test(id) ? 4 : /^e-\d$/.test(id) ? 5 : 6;
+  const wordLevel = id => /^sl-/.test(id) ? 7 : id[0] === 'f' ? 2 : /^[ab]-/.test(id) ? 3 : /^[cd]-/.test(id) ? 4 : /^e-\d$/.test(id) ? 5 : 6;
   function wordItems() {
-    const pool = X().ALL.flatMap(L => (L.defs || []).map(d => ({ ...d, L }))).filter(w => w.zh && w.en);
+    const pool = X().ALL.flatMap(L => (L.defs || []).map(d => ({ ...d, L }))).filter(w => w.zh && w.en && w.L.stage.id !== 'fl');   // First Language terms (比喻, 通假字) are not a learner's words
     const out = [];
     pool.forEach((w, i) => {
       const others = shuffle(pool.filter(o => o.zh !== w.zh && plainEn(o.en) !== plainEn(w.en))), d = wordLevel(w.L.id);
@@ -89,7 +89,8 @@
   function vStart() {
     const x = X(), past = x.store.get(RES, []), saved = x.store.get(RUN, null);
     let conf = (saved && saved.conf) || (past[0] && past[0].conf) || 5;
-    shell(`<section class="panel lv-card">
+    const tr = window.XYTrack && XYTrack.get();
+    shell(`${tr && tr.lang === 'fl' ? '<p class="panel lv-card lv-note">This test is made for students learning Chinese as a second or foreign language. As a First Language student you will probably reach the top level quickly; your own course is <a href="#first">First Language</a>.</p>' : ''}<section class="panel lv-card">
       <p class="kicker">Step 1</p><h2>How confident do you feel in Mandarin?</h2>
       <p class="sub">1 is "I'm new", 10 is "I could teach it". Your test starts at the level you choose, so each number gives a different test. Then every answer moves it: right answers bring harder questions, wrong ones easier questions.</p>
       <div class="lv-conf" role="radiogroup" aria-label="Confidence from 1 to 10">${Array.from({ length: 10 }, (_, i) => `<button type="button" role="radio" data-conf="${i + 1}" aria-checked="${i + 1 === conf}">${i + 1}</button>`).join('')}</div>

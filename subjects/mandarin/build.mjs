@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const here = new URL('.', import.meta.url), require = createRequire(import.meta.url), Guide = require('./js/parse.js');
-const V = '1';   // bump with app.js's fetch of data/tree.json when the lesson text changes, so browsers fetch it again
+const V = '2';   // bump with app.js's fetch of data/tree.json when the lesson text changes, so browsers fetch it again
 
 const OUTLINE = [
   { id: 'found', hash: 'foundations', label: 'Foundations', zh: '基础', years: 'Start here', spec: 'Sounds, characters, first sentences', sub: 'Pinyin and tones, how characters are written and built, and your first sentences', source: 'Covers what the whole course rests on: the sound system, stroke order and radicals, and Part 1 basics of the 0547 grammar list.', files: ['src/foundations.txt'], topics: [
@@ -30,6 +30,21 @@ const OUTLINE = [
     ['2', 'Speaking', 'speak', [['e-2-1', 'Paper 3: the role play', 'Five transactional tasks, two marks each: how to get both.'], ['e-2-2', 'Paper 3: topic conversations', 'Two conversations: develop, give opinions, justify.']]],
     ['3', 'Writing', 'write', [['e-3-1', 'Paper 4: the form and 80–100 characters', 'Question 1 and Question 2: cover every point.'], ['e-3-2', 'Paper 4: the 150-character email or blog', 'Question 3: plan, structure and range for the top band.']]],
   ] },
+  { id: 'sl', hash: 'second', label: 'Second Language', zh: '二语', years: 'IGCSE 0523', spec: 'Reading, writing, listening, speaking', sub: 'Cambridge IGCSE Chinese as a Second Language: every exercise of Papers 1 and 2, the Speaking test, its topic areas, and the accuracy that keeps marks', source: 'Follows the Cambridge IGCSE Chinese as a Second Language 0523 syllabus for 2026 and 2027: Paper 1 Reading and Writing (60%), Paper 2 Listening (20%), Component 3 Speaking (20%).', files: ['src/second.txt'], topics: [
+    ['1', 'Reading', 'read', [['sl-1-1', 'Exercises 1 and 3: forms and matching', 'Transfer information to a form and match sentences to paragraphs.'], ['sl-1-2', 'Exercise 2: short answers and what is implied', 'Answer briefly and exactly, including what the writer means but does not say.']]],
+    ['2', 'Writing', 'write', [['sl-2-1', 'Exercise 4: the 100–120 character email', 'Cover every prompt in the right format, register and length.'], ['sl-2-2', 'Exercise 5: articles, reports and reviews', 'Plan and write 250–300 characters that reach the top band.'], ['sl-2-3', 'Linking ideas and the right register', 'Join ideas into paragraphs and sound right for the reader.']]],
+    ['3', 'Listening', 'listen', [['sl-3-1', 'Exercises 1 and 2: short answers and gap-fill', 'Catch the detail in short texts and complete notes from a longer one.'], ['sl-3-2', 'Exercises 3 and 4: correcting notes and discussions', 'Spot what is wrong in notes and follow two speakers who disagree.']]],
+    ['4', 'Speaking', 'speak', [['sl-4-1', 'Part 1: the presentation', 'Two to three minutes on Chinese-speaking life or culture, with a cue card and no script.'], ['sl-4-2', 'Parts 2 and 3: the conversations', 'Discuss your presentation, then two general topics: develop and justify.']]],
+    ['5', 'Topic areas', 'topic', [['sl-5-1', 'Young people, education and society', 'Areas A and B: school, careers, friends, family, health, media and technology.'], ['sl-5-2', 'The world and cultural diversity', 'Areas C and D: town and country, travel, the environment, festivals, customs and food.']]],
+    ['6', 'Accuracy', 'acc', [['sl-6-1', 'Characters and punctuation that cost marks', 'The characters that are often confused, and Chinese punctuation done right.']]],
+  ] },
+  { id: 'fl', hash: 'first', label: 'First Language', zh: '母语', years: 'IGCSE 0509', spec: 'Reading, directed writing, 文言文, composition', sub: 'Cambridge IGCSE First Language Chinese: reading fiction closely, directed writing from two passages, Ming dynasty Classical Chinese, and the four kinds of composition', source: 'Follows the Cambridge IGCSE First Language Chinese 0509 syllabus for 2026 and 2027: Paper 1 Reading, Directed Writing and Classical Chinese (60 marks, 2 h 15 min) and Paper 2 Writing (50 marks, 2 h).', files: ['src/first.txt'], topics: [
+    ['1', 'Reading', 'read', [['fl-1-1', '显性与隐含信息 Explicit and implicit meaning', 'Paper 1 Section 1: find what the passage says and what it only suggests.'], ['fl-1-2', '修辞手法及其效果 Figures of speech', 'Name the device, quote it, and explain its effect on the reader.'], ['fl-1-3', '语言与结构 How writers create effects', 'Word choice, sentence length, viewpoint and structure, and what they do.']]],
+    ['2', 'Directed writing', 'dw', [['fl-2-1', '读懂两篇文章 Reading two passages', 'Select, compare and evaluate the ideas in Passages 2 and 3.'], ['fl-2-2', '写好250–350字 Writing the response', 'An argumentative or discursive answer in your own words, from the texts only.']]],
+    ['3', 'Classical Chinese', 'gu', [['fl-3-1', '文言实词 Content words', '古今异义, 一词多义 and 通假字: what the words meant then.'], ['fl-3-2', '文言虚词 Function words', '之, 其, 而, 以, 于, 者, 也 and friends.'], ['fl-3-3', '句式与明代短文 Sentence patterns and Ming prose', '判断句, 被动句, 倒装句, 省略句, and a method for an unseen passage.']]],
+    ['4', 'Composition', 'essay', [['fl-4-1', '议论文与讨论文 Argumentative and discursive', 'Take a clear position, or weigh both sides, in 400–600 characters.'], ['fl-4-2', '描写文 Descriptive writing', 'Paint a person, place or moment so the reader can see it.'], ['fl-4-3', '记叙文 Narrative writing', 'Tell a story with a shape, a turning point and a meaning.']]],
+    ['5', 'Accuracy and words', 'acc', [['fl-5-1', '标点、错别字与病句 Punctuation, wrong characters, faulty sentences', 'The W5 marks: write every character and sentence correctly.'], ['fl-5-2', '成语与词语运用 Idioms and word choice', 'Use 成语 accurately, and choose the word that fits the effect.']]],
+  ] },
 ];
 
 const warn = [], texts = {};
@@ -39,7 +54,7 @@ const tree = { v: V, stages: OUTLINE.map(S => {
   const fileOf = id => { const k = S.files.findIndex(f => new RegExp('^==\\+?\\s+' + id + '\\s*$', 'm').test(read(f))); return k; };
   const ids = new Set();
   const topics = S.topics.map(([n, title, domain, ls]) => ({ n, title, domain, lectures: ls.map(([id, t, blurb]) => {
-    ids.add(id); const g = G[id], code = /^[a-e]-\d$/.test(id) ? id.toUpperCase().replace('-', '.') : id.replace(/^[a-z]-/, '').replace('-', '.');
+    ids.add(id); const g = G[id], code = /^[a-e]-\d$/.test(id) ? id.toUpperCase().replace('-', '.') : id.replace(/^[a-z]+-/, '').replace('-', '.');
     if (!g) { warn.push(id + ': no text in ' + S.files.join(', ')); return { id, code, title: t, blurb, mins: 1, ns: 0, nd: 0, q: 0 }; }
     const words = (g.s + ' ' + JSON.stringify(g.b) + g.m.map(m => m.join(' ')).join(' ')).length;
     const ns = g.b.filter(b => b[0] === 'h2').length, nd = g.b.filter(b => b[0] === 'def').length, q = g.c.length + g.q.length;

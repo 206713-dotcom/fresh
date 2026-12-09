@@ -1,3 +1,4 @@
+import { passage } from './expanded-bank.mjs';
 import { scenarios } from './bank-scenarios.mjs';
 import { imageNotes } from './bank-image-notes.mjs';
 
@@ -41,9 +42,7 @@ const response = s => s.name + ' ' + s.action + '.';
 const precaution = s => s.name + ' ' + s.check + '.';
 
 function evidence(s) {
-  return `${s.title}
-${sentence(s.problem)} ${precaution(s)} ${response(s)} ${sentence(s.benefit)} ${sentence(s.limit)}
-“${s.image}.”`;
+  return s.title + '\n' + passage(s);
 }
 
 const exercises = {
