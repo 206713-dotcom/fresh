@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07130f">
-<meta name="description" content="The Riemann Hypothesis from scratch: counting primes, the zeta function, complex numbers, the zeros, the explicit formula and every proof we have so far. A narrated-caption film and interactive figures. Recommended for teachers and Years 12–13.">
+<meta name="description" content="The Riemann Hypothesis from scratch: counting primes, the zeta function, complex numbers, the zeros, the explicit formula, the classical proofs and the proof announced in November 2026. A narrated-caption film and interactive figures. Recommended for teachers and Years 12–13.">
 <title>The Riemann Hypothesis · Fresh Beyond</title>
 <link rel="icon" href="../fresh.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../gis-points.css?v=8">
 <script src="../gis-points.js?v=13"></script>
 <link rel="stylesheet" href="../beyond/fonts.css?v=b3">
 <link rel="stylesheet" href="../beyond/katex-core.css?v=b3">
-<link rel="stylesheet" href="rh.css?v=1">
+<link rel="stylesheet" href="rh.css?v=2">
 <script defer src="../beyond/js/katex.min.js?v=b3"></script>
 <script defer src="js/rh-math.js?v=1"></script>
-<script defer src="js/rh-film.js?v=1"></script>
-<script defer src="js/rh-figs.js?v=1"></script>
+<script defer src="js/rh-film.js?v=2"></script>
+<script defer src="js/rh-figs.js?v=2"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -43,7 +43,7 @@
       <p class="rec"><i aria-hidden="true">★</i><span>Recommended for <b>teachers</b> and <b>Years 12–13</b></span></p>
       <p class="kicker">Fresh Beyond · From scratch to the frontier</p>
       <h1>The Riemann <em>Hypothesis</em></h1>
-      <p class="lede">One sentence, written in 1859, about where a single function equals zero. It decides how evenly the prime numbers are spread, it carries a million-dollar prize, and nobody has proved it. This page starts from counting primes and goes, step by step, to the edge of what is proven.</p>
+      <p class="lede">One sentence, written in 1859, about where a single function equals zero. It decides how evenly the prime numbers are spread, it carries a million-dollar prize, and for 167 years nobody could prove it. In November 2026 a proof was announced and checked by computer. This page starts from counting primes and goes, step by step, to that proof.</p>
       <p class="claim">Every non-trivial zero of the Riemann zeta function has real part ½.<small>The statement. By the end of chapter 6 every word of it will make sense.</small></p>
       <ul class="facts" aria-label="This page in numbers">
         <li><b>13</b><span>film chapters</span></li>
@@ -226,6 +226,7 @@
   <div class="box thm"><span class="tag">The Riemann Hypothesis</span>
     <p>If <span class="m">\zeta(\rho) = 0</span> and <span class="m">0 \lt \operatorname{Re}\rho \lt 1</span>, then <span class="m">\operatorname{Re}\rho = \tfrac12</span>.</p>
     <p>Equivalently: every zero of <span class="m">\xi(s)</span> lies on the <strong>critical line</strong> <span class="m">s = \tfrac12 + it</span>.</p>
+    <p><strong>Status:</strong> open from 1859 until 20 November 2026, when Levent Alpöge announced a proof, found working with the AI Claude and checked by the Lean proof assistant. See <a href="#proof-2026">chapter 8</a>.</p>
   </div>
   <h3>Seeing the zeros: Hardy's Z function</h3>
   <p>On the critical line, <span class="m">\zeta(\tfrac12 + it)</span> is complex, which makes its zeros hard to spot on a graph. A trick fixes this. There is a real function <span class="m">\theta(t)</span> (the Riemann–Siegel theta function, <span class="m">\theta(t) \approx \frac{t}{2}\ln\frac{t}{2\pi} - \frac t2 - \frac\pi8</span>) such that</p>
@@ -295,8 +296,8 @@
 <!-- 8 -->
 <section class="ch" id="proofs" aria-labelledby="h-proofs">
   <p class="ch-num">Chapter 8</p>
-  <h2 id="h-proofs">Proving it: how far we can get</h2>
-  <p>Nobody has proved the Riemann Hypothesis. But a great deal around it <em>is</em> proved, and the proofs show both the power of the method and exactly where it runs out. Here they are, in the order they push into the critical strip.</p>
+  <h2 id="h-proofs">Proving it</h2>
+  <p>For 167 years nobody could prove the Riemann Hypothesis. But a great deal around it was proved, and those proofs show both the power of the classical methods and exactly where they run out. Here they are, in the order they push into the critical strip, followed by the proof announced in 2026.</p>
 
   <h3>Step 1 · Nothing to the right of the strip</h3>
   <p>Proof 5 showed <span class="m">\zeta(s) \ne 0</span> for <span class="m">\operatorname{Re}s > 1</span>, straight from the Euler product. The next step is the edge itself.</p>
@@ -326,7 +327,7 @@
       <li>Finally <span class="m">\vartheta(x) \le \pi(x)\ln x</span>, and for any <span class="m">\varepsilon > 0</span>, <span class="m">\vartheta(x) \ge (1-\varepsilon)\ln x\,\bigl(\pi(x) - x^{1-\varepsilon}\bigr)</span>, which squeezes <span class="m">\pi(x) \sim x/\ln x</span>. <span class="qed">∎</span></li>
     </ol>
   </div>
-  <p>De la Vallée Poussin pushed further: there are no zeros in a thin region <span class="m">\sigma > 1 - \frac{c}{\ln |t|}</span> (for large <span class="m">|t|</span>), which gives the error term <span class="m">\pi(x) = \operatorname{Li}(x) + O\!\left(x e^{-c\sqrt{\ln x}}\right)</span>. Notice the problem: this region gets <em>thinner</em> as <span class="m">t</span> grows. Nobody can prove there are no zeros with <span class="m">\sigma > 0.999</span>, let alone <span class="m">\sigma > \tfrac12</span>.</p>
+  <p>De la Vallée Poussin pushed further: there are no zeros in a thin region <span class="m">\sigma > 1 - \frac{c}{\ln |t|}</span> (for large <span class="m">|t|</span>), which gives the error term <span class="m">\pi(x) = \operatorname{Li}(x) + O\!\left(x e^{-c\sqrt{\ln x}}\right)</span>. Notice the problem: this region gets <em>thinner</em> as <span class="m">t</span> grows. With these methods nobody could prove there are no zeros with <span class="m">\sigma > 0.999</span>, let alone <span class="m">\sigma > \tfrac12</span>.</p>
 
   <h3>Step 4 · Zeros on the line: infinitely many, then a positive share</h3>
   <div class="box thm"><span class="tag">Theorem · Hardy (1914)</span>
@@ -352,7 +353,21 @@
   </ul>
 
   <h3>The missing step</h3>
-  <p>To prove RH you must rule out a zero <span class="m">\beta + i\gamma</span> with <span class="m">\tfrac12 \lt \beta \lt 1</span>, for every height <span class="m">\gamma</span>. The 3–4–1 trick works only beside the pole. The integral methods behind Hardy and Conrey find zeros <em>on</em> the line, but cannot show that <em>all</em> of them are there. Something genuinely new is needed.</p>
+  <p>To prove RH you must rule out a zero <span class="m">\beta + i\gamma</span> with <span class="m">\tfrac12 \lt \beta \lt 1</span>, for every height <span class="m">\gamma</span>. The 3–4–1 trick works only beside the pole. The integral methods behind Hardy and Conrey find zeros <em>on</em> the line, but cannot show that <em>all</em> of them are there. Something genuinely new was needed.</p>
+
+  <h3 id="proof-2026">Step 6 · November 2026: a proof</h3>
+  <div class="box thm"><span class="tag">Announced 20 November 2026 · Levent Alpöge, working with Claude</span>
+    <p>Every non-trivial zero of <span class="m">\zeta(s)</span> has real part <span class="m">\tfrac12</span>. The same work proves the Generalized Riemann Hypothesis for Dirichlet <span class="m">L</span>-functions (every modulus, every character).</p>
+  </div>
+  <p>The proof came in an unusual form. Alpöge, a number theorist, found it working with the AI model Claude, and released it not as a paper but as a <strong>Lean</strong> formalisation: about 17 million lines of code that a computer checks step by step, with a four-page note describing it. Lean is a <em>proof assistant</em>: it accepts a proof only if every single step follows from the axioms and from results already checked in its library, Mathlib.</p>
+  <ul>
+    <li><strong>Checked by machine.</strong> Many people compiled the code independently with no errors, and separate tools confirmed that the theorem proved is exactly the Riemann Hypothesis as Mathlib states it. On 21 November the Lean FRO and the Mathlib community issued a statement certifying that both the statement and the proof are correct.</li>
+    <li><strong>The idea.</strong> Alpöge describes the argument as a descendant of Sergei Stepanov's method, the elementary way of proving the Riemann Hypothesis for curves over finite fields from chapter 9. Commentators have noted that it is more algebraic than the analytic attacks of chapters 7 and 8.</li>
+    <li><strong>Not yet understood by people.</strong> The proof is not yet a readable paper and has not been refereed. Alpöge has said he wants to understand the argument, simplify it and write it up, and mathematicians have started writing human-readable outlines. James Maynard told <em>Nature</em> he suspects the proof will turn out to be correct.</li>
+  </ul>
+  <div class="box note"><span class="tag">What does "proved" mean here?</span>
+    <p>A Lean check means a computer has verified every logical step, which is far stronger than a referee's reading. But mathematicians want more than a guarantee: they want to <em>understand why</em> it is true, so the ideas can be used elsewhere. That is the work now under way. (As of this page's last update we have found no decision yet from the Clay Mathematics Institute about its prize.)</p>
+  </div>
 </section>
 
 <!-- 9 -->
@@ -378,7 +393,7 @@
     <div class="ctrl"><label><span>Try a prime p</span><input type="number" name="p" min="3" max="199999" value="101" inputmode="numeric"></label></div>
     <p class="read"></p>
   </div>
-  <p>André Weil proved the analogue for every curve over a finite field (1948), and Pierre Deligne proved it for every variety over a finite field (1974), a result that earned him the Fields Medal. Their proofs use <strong>geometry</strong>: the Frobenius map <span class="m">x \mapsto x^p</span> acts on the curve, the zeros are its eigenvalues, and positivity of intersection numbers forces them onto the "critical line". For ordinary whole numbers there is no known Frobenius and no known geometry to intersect in. Finding one (people speak of the "field with one element") is one of the great dreams of modern mathematics.</p>
+  <p>André Weil proved the analogue for every curve over a finite field (1948), and Pierre Deligne proved it for every variety over a finite field (1974), a result that earned him the Fields Medal. Sergei Stepanov (1969) found an elementary route for curves, using cleverly chosen auxiliary polynomials, and it is this method that Alpöge says his 2026 proof grew from. Their proofs use <strong>geometry</strong>: the Frobenius map <span class="m">x \mapsto x^p</span> acts on the curve, the zeros are its eigenvalues, and positivity of intersection numbers forces them onto the "critical line". For ordinary whole numbers there is no known Frobenius and no known geometry to intersect in. Finding one (people speak of the "field with one element") is one of the great dreams of modern mathematics.</p>
 </section>
 
 <!-- 10 -->
@@ -407,6 +422,7 @@
       <li><strong>Series and proof by contradiction</strong> (Year 12): Proofs 1, 2 and 4. Students can test Oresme's grouping on a spreadsheet and meet the idea that the harmonic series diverges while <span class="m">\sum 1/n^2</span> converges.</li>
       <li><strong>Complex numbers and Euler's formula</strong> (Further Maths): chapter 4 and Figure 2. Ask: why is the length of <span class="m">n^{-s}</span> independent of <span class="m">t</span>? What happens to the arrows when <span class="m">t</span> doubles?</li>
       <li><strong>Trigonometric identities</strong>: Proof 8 rests on <span class="m">3 + 4\cos\theta + \cos2\theta = 2(1+\cos\theta)^2</span>, a nice A Level exercise with a famous payoff.</li>
+      <li><strong>What counts as a proof?</strong> The 2026 proof was checked by a computer before any person could read it (chapter 8). Is a machine-checked proof that no one yet understands a proof? A lively debate for a Year 13 class.</li>
       <li><strong>Mathematical evidence</strong>: the "Evidence can mislead" box (Littlewood, Mertens) is a good discussion on why ten trillion examples are not a proof.</li>
     </ul>
     <p>The film's chapters can be shown one at a time (use the chapter buttons under it); every chapter has captions, and each starts with its own equation in the corner.</p>
@@ -430,6 +446,8 @@
     <li><b>Marcus du Sautoy, <em>The Music of the Primes</em> (2003)</b><small>The story of the people, from Riemann to random matrices.</small></li>
     <li><b>H. M. Edwards, <em>Riemann's Zeta Function</em> (1974)</b><small>Goes through Riemann's paper line by line, with a translation. University level.</small></li>
     <li><b>Don Zagier, <em>Newman's short proof of the Prime Number Theorem</em> (American Mathematical Monthly, 1997)</b><small>Four pages; readable after a first course in complex analysis.</small></li>
+    <li><b>Nature news, <em>Mathematicians astounded by AI and human-written proofs of iconic Riemann hypothesis</em> (2026)</b><small>The announcement and first reactions: <a href="https://www.nature.com/articles/d41586-026-03812-7" rel="noopener">nature.com</a></small></li>
+    <li><b>Michael Rubinstein (Waterloo), <em>The Alpöge–Claude proof of the Riemann hypothesis explained for the Riemann zeta function</em></b><small>A human-readable outline of the 2026 proof, for university readers: <a href="https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/" rel="noopener">math.uwaterloo.ca</a></small></li>
     <li><b>Enrico Bombieri, <em>The Riemann Hypothesis</em> (Clay Mathematics Institute)</b><small>The official problem description: <a href="https://www.claymath.org/millennium/riemann-hypothesis/" rel="noopener">claymath.org</a></small></li>
   </ul>
 </section>

@@ -619,7 +619,8 @@
         'Hardy, 1914: infinitely many zeros lie on the critical line.',
         'Selberg showed a positive proportion do; Levinson more than a third; Conrey more than two-fifths; and since 2020, more than five-twelfths.',
         'Computers have checked the first ten trillion zeros. Every one is on the line.',
-        'But 41.7% is not 100%, and ten trillion is not infinity.'],
+        'But 41.7% is not 100%, and ten trillion is not infinity.',
+        'The last step waited until November 2026: a proof by Levent Alpöge, working with Claude, checked line by line by computer.'],
       draw(g, u) {
         const d = data();
         const X = (s) => 100 + (s + 0.25) * 230, Y = (t) => 660 - t * 5.2;
@@ -660,6 +661,8 @@
           txt(g, r[2], bx + bw * r[1] * f + 10, y + 23, { size: 16, w: 600, color: i === 3 ? C.lime : C.mint, alpha: f });
         });
         const ag = seg(u, 0.68, 0.72);
+        const fin = ease(seg(u, 0.88, 0.96));
+        if (fin > 0) { g.fillStyle = C.gold; g.globalAlpha = 0.85; g.fillRect(bx, 190 + 4 * 62 + 8, bw * fin, 18); g.globalAlpha = 1; txt(g, '2026: proof announced, checked in Lean', bx + bw, 190 + 4 * 62, { size: 15, w: 600, color: C.gold, align: 'right', alpha: fin }); }
         if (ag > 0) { g.strokeStyle = C.gold; g.globalAlpha = ag; g.setLineDash([6, 6]); g.strokeRect(bx, 190 + 4 * 62 + 8, bw, 18); g.setLineDash([]); g.globalAlpha = 1; txt(g, 'RH: all of them (100%)', bx, 190 + 4 * 62, { size: 16, w: 600, color: C.gold, alpha: ag }); }
         const c = seg(u, 0.74, 0.9);
         if (c > 0) {
@@ -708,12 +711,13 @@
         txt(g, n + ' gaps', 1200, 170, { size: 20, w: 600, color: C.lime, align: 'right' });
       } },
 
-    { title: 'The open door', eq: '\\text{RH:}\\quad \\zeta(\\rho) = 0,\\ 0 < \\operatorname{Re}\\rho < 1 \\ \\Longrightarrow\\ \\operatorname{Re}\\rho = \\tfrac12', at: 'tc', from: 0.82,
+    { title: 'The door opens', eq: '\\text{RH:}\\quad \\zeta(\\rho) = 0,\\ 0 < \\operatorname{Re}\\rho < 1 \\ \\Longrightarrow\\ \\operatorname{Re}\\rho = \\tfrac12', at: 'tc', from: 0.82,
       caps: ['In 1859 Riemann wrote that it is “very probable” that all the zeros lie on the line.',
         'He added that he had set the search for a proof aside.',
         'In 1900 Hilbert put it on his list of the great problems for the new century.',
         'In 2000 the Clay Mathematics Institute offered a million dollars for a proof.',
-        'It is still open. Below, every step you have just seen is explained, with the proofs we have.'],
+        'On 20 November 2026 Levent Alpöge announced a proof, found working with the AI Claude, and checked by the Lean proof assistant.',
+        'Mathematicians are now reading it, to understand why it is true. Below, every step you have just seen is explained.'],
       draw(g, u) {
         const d = data();
         const tc = 1400 * Math.pow(seg(u, 0, 0.95), 2.3) + 10, ky = Math.max(7, 46 / (1 + tc / 25));
@@ -728,7 +732,7 @@
           if (ky > 8) txt(g, z.toFixed(3), X(0.5) + 14, y + 5, { size: 13, color: C.dim });
         }
         txt(g, 'height ' + fmt(tc, 0), X(1) + 14, 700, { size: 16, color: C.dim });
-        const items = [['1859', 'Riemann: “very probably”', 0.02], ['1900', 'Hilbert’s 8th problem', 0.28], ['2000', 'Clay Millennium Prize: $1,000,000', 0.48], ['Today', 'still open', 0.7]];
+        const items = [['1859', 'Riemann: “very probably”', 0.02], ['1900', 'Hilbert’s 8th problem', 0.28], ['2000', 'Clay Millennium Prize: $1,000,000', 0.48], ['2026', 'a proof, checked by computer', 0.68]];
         items.forEach(([y, s, at], i) => {
           const f = seg(u, at, at + 0.06);
           if (f <= 0) return;
