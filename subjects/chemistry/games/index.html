@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Games · Quilio Chemistry | Fresh</title>
+<link rel="icon" href="../../../fresh.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts.css?v=quilio-2711">
+<style>
+/* Quilio Games: the list of chemistry games. Starts with Qual Bench; more are added as cards. */
+:root { color-scheme: dark; --ink: #eef6ff; --dim: #9db3cf; --line: rgba(255,255,255,.14); }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body { font-family: Jost, system-ui, sans-serif; color: var(--ink); background: #0a1630; overflow-x: hidden; }
+/* slow coloured light behind the page: two blurred orbs, transform-only motion */
+.sky { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: radial-gradient(120% 80% at 50% -10%, #1d3f86 0%, #0a1630 60%); }
+.sky i { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(70px); opacity: .5; will-change: transform; }
+.sky i:nth-child(1) { left: -20vmax; top: -10vmax; background: #3fb7ff; animation: drift 22s ease-in-out infinite alternate; }
+.sky i:nth-child(2) { right: -25vmax; bottom: -25vmax; background: #b44dff; animation: drift 26s ease-in-out infinite alternate-reverse; }
+@keyframes drift { to { transform: translate(10vmax, 8vmax) scale(1.1); } }
+.wrap { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 22px max(18px, env(safe-area-inset-left)) 60px; }
+.top { display: flex; gap: 8px; flex-wrap: wrap; }
+.top a { color: var(--ink); text-decoration: none; font-size: 14px; border: 1px solid var(--line); background: rgba(255,255,255,.06); border-radius: 999px; padding: 7px 14px; }
+.top a:hover { background: rgba(255,255,255,.12); }
+header { margin: clamp(30px, 6vw, 60px) 0 clamp(26px, 4vw, 40px); }
+.kicker { font: 500 13px/1 Jost, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #8fd6ff; margin: 0 0 12px; }
+h1 { margin: 0; font-weight: 300; font-size: clamp(46px, 8vw, 92px); line-height: .95; letter-spacing: -.03em; }
+h1 b { font-weight: 500; background: linear-gradient(90deg, #6fe0ff, #b98bff, #ff8fd0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+header p { max-width: 560px; color: var(--dim); font-size: 18px; line-height: 1.5; margin: 16px 0 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.game { position: relative; display: grid; grid-template-rows: auto 1fr auto; gap: 14px; padding: 22px; border-radius: 22px; text-decoration: none; color: var(--ink);
+  background: linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.04)); border: 1px solid var(--line); overflow: hidden;
+  transition: transform .25s cubic-bezier(.3,.7,.4,1), border-color .25s; }
+.game:hover { transform: translateY(-4px); border-color: rgba(143,214,255,.6); }
+.game:focus-visible { outline: 3px solid #8fd6ff; outline-offset: 3px; }
+.art { height: 170px; border-radius: 14px; background: #0e1a1f; display: grid; place-items: center; position: relative; overflow: hidden;
+  background-image: linear-gradient(#24434c 1px, transparent 1px), linear-gradient(90deg, #24434c 1px, transparent 1px); background-size: 22px 22px; }
+.art svg { height: 150px; }
+.tag { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.tag span { font-size: 12px; letter-spacing: .06em; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.1); color: #cfe6ff; }
+.game h2 { margin: 8px 0 6px; font-weight: 500; font-size: 28px; letter-spacing: -.01em; }
+.game p { margin: 0; color: var(--dim); line-height: 1.5; }
+.play { justify-self: start; display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 16px; padding: 11px 20px; border-radius: 999px;
+  background: linear-gradient(90deg, #39c6ff, #9b6bff); color: #fff; box-shadow: 0 8px 26px rgba(80,120,255,.35); }
+.soon { display: grid; place-items: center; text-align: center; min-height: 300px; padding: 22px; border-radius: 22px; border: 1px dashed var(--line); color: var(--dim); }
+.soon b { display: block; color: var(--ink); font-weight: 500; font-size: 20px; margin-bottom: 6px; }
+.bub { animation: bub 1.6s ease-in infinite; }
+@keyframes bub { from { transform: translateY(0); opacity: .9; } to { transform: translateY(-50px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sky i, .bub { animation: none; } }
+</style>
+</head><body>
+<div class="sky" aria-hidden="true"><i></i><i></i></div>
+<div class="wrap">
+  <nav class="top" aria-label="Back"><a href="../index.html#chemistry">← Quilio Chemistry</a></nav>
+  <header>
+    <p class="kicker">Quilio · Games</p>
+    <h1>Explore <b>games</b></h1>
+    <p>Chemistry you play. Every game follows the Cambridge syllabus, so the practice counts.</p>
+  </header>
+  <div class="grid">
+    <a class="game" href="qual-bench.html">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 120 170">
+          <defs><clipPath id="t"><path d="M44 16 V128 a16 16 0 0 0 32 0 V16 Z"/></clipPath></defs>
+          <rect x="38" y="8" width="44" height="8" rx="2" fill="#2a4a54"/>
+          <g clip-path="url(#t)"><rect x="40" y="62" width="40" height="100" fill="#4f9de0" opacity=".85"/><rect x="40" y="128" width="40" height="30" fill="#8ec3f0"/>
+            <circle class="bub" cx="54" cy="140" r="2.5" fill="none" stroke="#e8f6ff"/><circle class="bub" cx="66" cy="136" r="2" fill="none" stroke="#e8f6ff" style="animation-delay:.5s"/><circle class="bub" cx="60" cy="146" r="2.8" fill="none" stroke="#e8f6ff" style="animation-delay:1s"/></g>
+          <path d="M44 16 V128 a16 16 0 0 0 32 0 V16" fill="none" stroke="#9fc4cc" stroke-width="2"/>
+          <path d="M98 150 C104 136 110 128 108 116 C106 106 101 102 98 96 C95 102 90 106 88 116 C86 128 92 136 98 150Z" fill="#2fd6a8" opacity=".9"/>
+        </svg>
+      </div>
+      <div>
+        <div class="tag"><span>Qualitative analysis</span><span>Cambridge IGCSE</span></div>
+        <h2>Qual Bench</h2>
+        <p>An unknown salt arrives at the lab. Run tests with NaOH, NH₃, flame tests, silver nitrate and more, keep a notebook, and identify the cation and anion before your sample runs out. Then beat your streak in the flame drill.</p>
+      </div>
+      <span class="play">Play <span aria-hidden="true">→</span></span>
+    </a>
+    <div class="soon"><div><b>More games on the way</b>New chemistry games will appear here.</div></div>
+  </div>
+</div>
+<script src="../../../fresh-back.js" defer></script>
+</body></html>
