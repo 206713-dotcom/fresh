@@ -154,9 +154,10 @@
     }
     return questionScripts.get(file);
   }
-  const loadPaper1 = () => loadQuestionScript('paper1-bank.js?v=2027-rebuild-1');
+  const loadPaper1 = () => loadQuestionScript('paper1-bank.js?v=text-visual-1');
   let previousMCQs = new Map();
-  const archivedQuestion = id => previousMCQs.get(id);
+  const archivedQuestion = id => previousMCQs.get(id) ??
+    (id?.startsWith('0455-2027-P1-CH') && typeof EconPaper1 !== 'undefined' ? EconPaper1.archivedPractice(id) : undefined);
   const archiveFor = ids => Array.from(ids, archivedQuestion).filter(Boolean);
   let qbank;
   function loadQuestions() {
@@ -665,7 +666,12 @@
       return loadQuestions().then(all => {
         if (!box.isConnected || id !== request) return;
         const pool = MCQ(all).filter(q => chapter < 0 || q.c === chapter);
-        Q = seeded(pool, Date.now() % 100000).slice(0, 10);
+        const seed = Date.now() % 100000;
+        const ordered = seeded(pool, seed);
+        const text = ordered.filter(EconPaper1.isText);
+        const visual = ordered.filter(q => !EconPaper1.isText(q));
+        const textCount = Math.min(text.length, Math.max(5, 10 - visual.length));
+        Q = seeded([...text.slice(0, textCount), ...visual.slice(0, 10 - textCount)], seed + 1);
         right = n = 0;
         box.innerHTML = Q.length ? mcqHtml(Q) : '<p class="def-wait">No questions are available for this chapter.</p>';
       }, () => {

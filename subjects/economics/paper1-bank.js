@@ -1119,7 +1119,7 @@ family('1.1.2',(i,next)=>{
   });
 
 
-  function collect(chapter, limit) {
+  function collect(chapter, limit = Infinity) {
     const subset = families.filter(entry => Number(entry.outcome[0]) === chapter + 1);
     const queues = subset.map(() => []);
     const unique = new Set();
@@ -1136,7 +1136,7 @@ family('1.1.2',(i,next)=>{
     const grouped = [], order = shuffle(queues, random(chapter + 803));
     for (let i = 0; grouped.length < limit; i++) {
       const row = shuffle(order.map(queue => queue[i]).filter(Boolean), random(chapter * 443 + 5397 + i * 4559));
-      if (!row.length) throw new Error('Insufficient Paper 1 questions for Chapter ' + (chapter + 1));
+      if (!row.length) break;
       grouped.push(...row);
     }
     return grouped.slice(0, limit);
@@ -1157,9 +1157,7 @@ family('1.1.2',(i,next)=>{
   const count = 50;
   const dataQuestions = [2, 4, 4, 4, 4, 2];
   const hasStimulus = q => Boolean(q.data || q.graph || q.optionGraphs);
-  let cached;
-  function build() {
-    if (cached) return cached;
+  function firstEdition() {
     const pools = perMock.map((n, c) => collect(c, 650 + n * count));
     const practice = pools.flatMap((pool, c) => {
       const next = random(14276 + c * 731);
@@ -1181,7 +1179,66 @@ family('1.1.2',(i,next)=>{
       })
         .map((item, k) => format(item, '0455-2027-P1-FORM-' + (i+1) + '-' + (k+1), keys[k], next));
     });
-    cached = { practice, mocks, byId: new Map([...practice, ...mocks.flat()].map(item => [item.id, item])) };
+    return {practice,mocks};
+  }
+  const hasDiagram = q => Boolean(q.graph || q.optionGraphs);
+  const isText = q => !(hasStimulus(q) || q.rows);
+  const textKey = q => JSON.stringify([q.q, [...q.options].sort()]);
+
+  // Keep the first-edition questions addressable so saved answers and timed attempts
+  // retain the exact stem, options and key that the learner originally saw.
+  let cached;
+  function build() {
+    if (cached) return cached;
+    const original = firstEdition();
+    const originals = [...original.practice, ...original.mocks.flat()];
+    const used = new Set(originals.filter(isText).map(textKey));
+    const spares = chapters.map((_, chapter) => collect(chapter).filter(isText));
+    function takeText(item, next) {
+      const candidates = spares[item.c];
+      const available = q => !used.has(textKey(q));
+      const raw = candidates.find(q => q.outcome === item.outcome && available(q)) ?? candidates.find(available);
+      if (!raw) return null;
+      used.add(textKey(raw));
+      return format(raw, item.id + '-TEXT', item.answer, next);
+    }
+    function rebalance(items, target, seed, keepCoverage = false) {
+      const next = random(seed);
+      const result = items.slice();
+      let remaining = target - items.filter(isText).length;
+      const diagrams = items.filter(hasDiagram).length;
+      let diagramReplacements = Math.round(diagrams * remaining / (items.length - target));
+      diagramReplacements = Math.min(Math.max(0, diagrams - 1), Math.max(0, diagramReplacements));
+      const topics = new Map();
+      for (const {outcome} of items) topics.set(outcome, (topics.get(outcome) ?? 0) + 1);
+      const order = shuffle(items.map((_, i) => i), next);
+      for (const index of [...order.filter(i => hasDiagram(items[i])), ...order.filter(i => !hasDiagram(items[i]))]) {
+        if (remaining <= 0) break;
+        const item = items[index];
+        const diagram = hasDiagram(item);
+        if (isText(item) || (diagram && diagramReplacements <= 0) || (keepCoverage && topics.get(item.outcome) <= 1)) continue;
+        const replacement = takeText(item, next);
+        if (!replacement) continue;
+        result[index] = replacement;
+        topics.set(item.outcome, topics.get(item.outcome) - 1);
+        topics.set(replacement.outcome, (topics.get(replacement.outcome) ?? 0) + 1);
+        remaining--;
+        if (diagram) diagramReplacements--;
+      }
+      if (remaining !== 0) throw new Error('Could not balance the Paper 1 text and visual questions');
+      return result;
+    }
+
+    const practice = chapters.flatMap((_, chapter) => {
+      const items = rebalance(original.practice.filter(q => q.c === chapter), 250, 1321 + chapter * 997, true);
+      const text = items.filter(isText), visual = items.filter(q => !isText(q));
+      return text.flatMap((item, i) => [item, visual[i]]);
+    });
+    const mocks = original.mocks.map((paper, i) => rebalance(paper, 20, 2417 + i * 997));
+    const active = [...practice, ...mocks.flat()];
+    const byId = new Map([...originals, ...active].map(item => [item.id, item]));
+    const currentPracticeIds = new Set(practice.map(item => item.id));
+    cached = { practice, mocks, byId, currentPracticeIds };
     return cached;
   }
   function mixedPaper() {
@@ -1192,8 +1249,8 @@ family('1.1.2',(i,next)=>{
     return source.map(template => {
       const candidates = practice.filter(q=>q.c===template.c && q.answer===template.answer && !used.has(q.id));
       const pool = candidates.filter(q=>shape(q)===shape(template) && !familiesUsed.has(q.variantKey));
-      const sameFormat = candidates.filter(q=>shape(q)===shape(template));
-      const preferred = pool.length ? pool : sameFormat.length ? sameFormat : candidates;
+      const sameFormat = candidates.filter(q=>isText(q)===isText(template));
+      const preferred = pool.length ? pool : sameFormat;
       const picked = preferred[Math.floor(Math.random()*preferred.length)];
       used.add(picked.id);
       familiesUsed.add(picked.variantKey);
@@ -1203,6 +1260,10 @@ family('1.1.2',(i,next)=>{
   function topicCheck(topic) {
     return build().practice.find(q => q.topic===topic && !q.optionGraphs && q.why);
   }
-  return { build, count, mixedPaper, topicCheck };
+  function archivedPractice(id) {
+    const {byId, currentPracticeIds} = build();
+    return currentPracticeIds.has(id) ? undefined : byId.get(id);
+  }
+  return { build, count, mixedPaper, topicCheck, isText, archivedPractice };
 })();
 
