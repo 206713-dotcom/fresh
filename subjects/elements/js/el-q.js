@@ -344,12 +344,12 @@
           st.ans[i] = v; st.tries[i]++;
           if (checkPart(asked(i), v)) { right(i, v); finish(); return; }
           const why = EL.diagnose(asked(i), v);
-          if (st.tries[i] >= 2) reveal(i, `<p class="fb no">Not this time.${why ? ' ' + why : ''} Any method marks your working earned are counted below; check them against the mark scheme and change them if you need to.</p>`);
+          if (st.tries[i] >= 2) { reveal(i, `<p class="fb no">Not this time.${why ? ' ' + why : ''} Any method marks your working earned are counted below; check them against the mark scheme and change them if you need to.</p>`); if (o.onMiss) o.onMiss(i); }
           else el.querySelector('.qp-fb').innerHTML = `<p class="fb try">Not quite. ${why || 'Check your working.'} Try once more.</p>`;
         };
       });
       const sh = card.querySelector('.qc-show');
-      sh.onclick = () => { P.forEach((el, i) => { if (st.got[i] == null || !st.auto[i]) reveal(i); }); sh.hidden = true; };
+      sh.onclick = () => { P.forEach((el, i) => { if (st.got[i] == null || !st.auto[i]) reveal(i); }); sh.hidden = true; if (o.onMiss) o.onMiss(-1); };
       const nx = card.querySelector('.qc-next'); if (nx && o.onNext) nx.onclick = o.onNext;
       const mo = card.querySelector('.qc-more');
       if (mo) mo.onclick = async () => { const it2 = X.like(x); if (!it2) return; await EL.itemReady(it2); EL.qcard(host, it2, Object.assign({}, o, { state: undefined, focus: true })); host.scrollIntoView({ block: 'nearest', behavior: EL.reduced() ? 'auto' : 'smooth' }); };

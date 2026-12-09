@@ -1,5 +1,7 @@
-// Topic page: header (breadcrumb, chips, mastery), tabs Watch / Learn / Practise / Quick check,
-// and a sidebar with mastery, prerequisite links and key facts. Stub topics show the v1 summary.
+// Topic page, laid out like a Quilio lecture (the Chemistry site): the unit's topics on the left, the topic on a white
+// sheet in the middle (crumbs, tags, title, First look, the steps Watch / Learn / Practise / Quick check, previous and
+// next), and "In this topic" with your progress on the right. Mastery, prerequisites, contest problems, the Lab and
+// key facts sit under the sheet. Stub topics show the v1 summary.
 import {h, icon, clear, meter, STATUS, statusChip, ring, showRewards, toast, throttle, fmtDur, relDay, uiPrefs} from '../ui.js';
 import {rich, texBlock, texWrap} from '../tex.js';
 import {COURSES, courseUnit, courseUnits, courseTopics, unitName, tierLabel, graph, topicMeta, unitStrand, STRANDS, UNIT_ORDER} from '../catalog.js';
@@ -20,24 +22,16 @@ function later(build) {
 }
 
 const TAB_LABEL = {watch: 'Watch', learn: 'Learn', practise: 'Practise', check: 'Quick check'};
-const TAB_SHORT = {check: 'Check'};
-const TAB_ICON = {watch: 'play', learn: 'book', practise: 'target', check: 'clipboard'};
 const TAB_SUB = {watch: 'Narrated video', learn: 'Key ideas and examples', practise: 'Questions at your level', check: 'Five quick questions'};
 const DOT = {new: '', gap: ' begun', developing: ' begun', secure: ' begun', mastered: ' qed'};
 const pct = p => `${Math.round((Number.isFinite(p) ? p : 0) * 100)}%`;
 
-function syllabusChips(meta) {
-  const out = [];
-  for (const c of meta.contests || []) out.push(h('span', {class: 'chip chip-sm chip-outline'}, c));
-  return out;
-}
-
-/** Previous and next topic, at the foot of the page (Elements' lesson footer). */
+/** Previous and next topic, at the foot of the sheet (Quilio's lecture footer). */
 function prevNext(prev, next) {
   if (!prev && !next) return null;
-  return h('nav', {class: 'pn', 'aria-label': 'Previous and next topic'}, h('div', {class: 'pn-in'},
-    prev ? h('a', {href: href('topic', {id: prev.id})}, h('small', null, 'Previous'), h('span', null, prev.title)) : h('span'),
-    next ? h('a', {class: 'pn-n', href: href('topic', {id: next.id})}, h('small', null, 'Next'), h('span', null, next.title)) : null));
+  return h('nav', {class: 'lect-nav', 'aria-label': 'Previous and next topic'},
+    prev ? h('a', {href: href('topic', {id: prev.id})}, h('small', null, '← Previous'), h('span', null, prev.title)) : h('span'),
+    next ? h('a', {class: 'is-next', href: href('topic', {id: next.id})}, h('small', null, 'Next →'), h('span', null, next.title)) : null);
 }
 
 function linkList(ids, state, empty) {
@@ -174,19 +168,20 @@ export async function render(view, ctx) {
   const headCta = h('span', {class: 'tp-cta'});
   const headChip = h('span', null, statusChip(st0));
   const len = meta.video ? fmtDur(Math.floor(meta.video.dur || meta.video.est || 0)) : null;   // floored, like the player's clock
-  const header = h('header', {class: `tp-head tone-${tone}${meta.stub ? ' is-stub' : ''}`},
-    h('div', {class: 'tp-head-main'},
-      h('nav', {class: 'tp-crumbs', 'aria-label': 'Breadcrumb'}, h('ol', {class: 'crumbs'},
-        h('li', null, h('a', {href: '#/topics'}, 'Topics')), h('li', null, h('a', {href: href('topics', {unit})}, unitName(course, unit))))),
-      h('p', {class: 'lp-num'}, uNum > 0 && tNum > 0 ? `Topic ${uNum}.${tNum} · ` : '', tierLabel(meta.tier)),
-      h('h1', null, meta.title),
-      meta.summary ? h('p', {class: 'tp-summary', html: rich(meta.summary)}) : null,
-      h('div', {class: 'tp-chips'}, ...syllabusChips(meta),
-        len ? h('span', {class: 'chip chip-sm chip-outline tp-len'}, icon('film', 13), h('span', null, `${len} video`)) : null)),
-    meta.stub ? null : h('div', {class: 'tp-mastery'},
-      h('div', {class: 'tp-m-top'}, h('span', {class: 'tp-m-label'}, 'Mastery'), headPct),
-      headMeter, h('div', {class: 'tp-m-foot'}, headChip, headCta)));
-  view.append(header);
+  const tierName = tierLabel(meta.tier);
+  const header = h('header', {class: `lect-head tone-${tone}${meta.stub ? ' is-stub' : ''}`},
+    h('nav', {'aria-label': 'Breadcrumb'}, h('ol', {class: 'crumbs'},
+      h('li', null, h('a', {href: '#/topics'}, 'Topics')), h('li', null, h('a', {href: href('topics', {unit})}, unitName(course, unit))),
+      uNum > 0 && tNum > 0 ? h('li', {'aria-current': 'page'}, `${uNum}.${tNum}`) : null)),
+    h('div', {class: 'lect-tags'},
+      h('span', {class: 'lect-code'}, uNum > 0 && tNum > 0 ? `${tierName} ${uNum}.${tNum}` : tierName),
+      len ? h('span', {class: 'tp-len'}, '▶ ', h('span', null, `${len} video`)) : null,
+      meta.contests?.length ? h('span', {class: 'lect-contests'}, meta.contests.join(' · ')) : null),
+    h('h1', null, meta.title),
+    meta.summary ? h('div', {class: 'first-look'}, h('b', {class: 'lbl'}, 'First look'), h('p', {class: 'tp-summary', html: rich(meta.summary)})) : null);
+  const progressBox = meta.stub ? null : h('div', {class: 'tp-mastery'},
+    h('div', {class: 'tp-m-top'}, h('span', {class: 'tp-m-label'}, 'Mastery'), headPct),
+    headMeter, h('div', {class: 'tp-m-foot'}, headChip, headCta));
 
   // ---- sidebar
   const masteryCard = h('section', {class: 'card card-pad side-mastery', 'aria-labelledby': 'sm-h'});
@@ -220,16 +215,23 @@ export async function render(view, ctx) {
     clear(headChip).append(statusChip(st));
     const act = nextAction(r, st);
     clear(headCta);
-    if (act) headCta.append(h('button', {type: 'button', class: 'btn btn-primary btn-sm', on: {click: () => { select(act.tab, {push: true, focusPanel: true}); }}}, icon(act.icon, 16), act.label));
+    if (act) {
+      const go = () => select(act.tab, {push: true, focusPanel: true, scroll: true});
+      headCta.append(h('button', {type: 'button', class: 'btn btn-primary btn-sm', on: {click: go}}, icon(act.icon, 16), act.label));
+      masteryCard.append(h('button', {type: 'button', class: 'btn btn-primary btn-sm sm-cta', on: {click: go}}, icon(act.icon, 16), act.label));
+    }
   };
   const facts = (topic?.learn?.keyFacts || meta.keyFacts || []).slice(0, 6);
-  const unitList = inUnit.length > 1 ? h('nav', {class: 'side-unit', 'aria-label': `Topics in ${unitName(course, unit)}`},
-    h('p', {class: 'side-k'}, unitName(course, unit), h('span', {class: 'side-c'}, `Topic ${tNum} of ${inUnit.length}`)),
-    h('ol', null, inUnit.map((t, i) => h('li', null, h('a', {href: href('topic', {id: t.id}), class: t.id === id ? 'on' : null, 'aria-current': t.id === id ? 'page' : null},
-      h('span', {class: `sd${DOT[topicStatus(s0, t.id)] ?? ''}`, 'aria-hidden': 'true'}), h('span', {class: 'side-n tnum'}, `${uNum}.${i + 1}`), h('span', null, t.title))))),
-    h('a', {class: 'side-all', href: href('topics', {unit})}, 'All topics in this unit ', icon('chevron', 14))) : null;
-  const aside = h('aside', {class: 'tp-side', 'aria-label': 'About this topic'},
-    unitList,
+  const unitList = h('nav', {class: 'rail-box panel side-unit', 'aria-label': `Topics in ${unitName(course, unit)}`},
+    h('h4', null, course ? `${course.label} · Unit ${uNum}` : `Unit ${uNum}`),
+    h('p', {class: 'side-k'}, unitName(course, unit)),
+    h('ol', null, inUnit.map((t, i) => h('li', null, h('a', {href: href('topic', {id: t.id}), class: t.id === id ? 'is-on' : null, 'aria-current': t.id === id ? 'page' : null},
+      h('b', {class: 'tnum'}, `${uNum}.${i + 1}`), h('span', null, h('span', {class: `sd${DOT[topicStatus(s0, t.id)] ?? ''}`, 'aria-hidden': 'true'}), t.title))))),
+    h('h4', null, 'Go to'),
+    h('a', {class: 'side-go', href: href('topics', {unit})}, `Unit ${uNum} overview`),
+    h('a', {class: 'side-go', href: '#/topics'}, course ? `All ${course.label} topics` : 'All topics'));
+  const leftRail = h('aside', {class: 'rail side', 'aria-label': 'This unit'}, unitList);
+  const more = h('div', {class: 'lect-more', 'aria-label': 'More on this topic', role: 'region'},
     meta.stub ? null : masteryCard,
     h('section', {class: 'card card-pad'}, h('h2', {class: 'side-h'}, 'Builds on'), linkList(requires, s0, 'Nothing — a good place to start.')),
     h('section', {class: 'card card-pad'}, h('h2', {class: 'side-h'}, 'Leads to'), linkList(dependents, s0, 'This topic is a final step.')),
@@ -249,7 +251,7 @@ export async function render(view, ctx) {
         h('p', {class: 'muted'}, loadError ? loadError.message : 'This topic is being rebuilt with a video and new practice — check back soon.'),
         h('div', {class: 'btn-row'}, loadError ? h('button', {type: 'button', class: 'btn btn-primary', on: {click: () => ctx.go(location.hash)}}, icon('refresh', 18), 'Try again') : null,
           h('a', {class: 'btn btn-secondary', href: '#/topics'}, 'Browse ready topics'))));
-    view.append(h('div', {class: 'tp-layout'}, body, aside));
+    view.append(h('div', {class: 'lecture'}, leftRail, h('div', {class: 'lect-col'}, h('article', {class: 'sheet'}, header, body), more)));
     return null;
   }
 
@@ -261,7 +263,7 @@ export async function render(view, ctx) {
   const tablist = h('div', {class: 'tabs', role: 'tablist', 'aria-label': 'Topic sections'});
   const panels = {};
   const tabBtns = tabs.map(t => {
-    const b = h('button', {type: 'button', role: 'tab', id: `tab-${t}`, class: 'tab', 'aria-label': TAB_LABEL[t], 'aria-selected': 'false', 'aria-controls': `panel-${t}`, tabindex: '-1', dataset: {tab: t}}, h('span', {class: 'tab-i', 'aria-hidden': 'true'}, String(tabs.indexOf(t) + 1)), h('span', {class: 'tab-b'}, h('span', {class: TAB_SHORT[t] ? 'tab-long' : null}, TAB_LABEL[t]), TAB_SHORT[t] ? h('span', {class: 'tab-short', 'aria-hidden': 'true'}, TAB_SHORT[t]) : null, h('small', {'aria-hidden': 'true'}, t === 'watch' && len ? `${len} video` : TAB_SUB[t])));
+    const b = h('button', {type: 'button', role: 'tab', id: `tab-${t}`, class: 'tab', 'aria-label': TAB_LABEL[t], 'aria-selected': 'false', 'aria-controls': `panel-${t}`, tabindex: '-1', dataset: {tab: t}}, `${tabs.indexOf(t) + 1}. `, h('span', null, TAB_LABEL[t]));
     panels[t] = h('div', {role: 'tabpanel', id: `panel-${t}`, class: 'tabpanel', 'aria-labelledby': `tab-${t}`, hidden: true, tabindex: '0'});
     b.addEventListener('click', () => select(t, {push: true}));
     b.addEventListener('keydown', e => {
@@ -280,8 +282,15 @@ export async function render(view, ctx) {
   });
   tablist.append(...tabBtns);
   const main = h('div', {class: 'tp-main'}, ...Object.values(panels));
-  header.append(tablist);
-  view.append(h('div', {class: 'tp-layout'}, main, aside), prevNext(prevT, nextT));
+  // "In this topic", on the right: the same steps, with what each holds, and your progress
+  const tocBtns = tabs.map((t, i) => h('button', {type: 'button', dataset: {tab: t}, on: {click: () => select(t, {push: true, focusPanel: true, scroll: true})}},
+    h('span', null, `${i + 1}. ${TAB_LABEL[t]}`), h('small', null, t === 'watch' && len ? `${len} video` : TAB_SUB[t])));
+  const rightRail = h('aside', {class: 'rail toc', 'aria-label': 'In this topic'},
+    h('div', {class: 'rail-box panel'}, h('h4', null, 'In this topic'), ...tocBtns),
+    progressBox ? h('div', {class: 'rail-box panel'}, h('h4', null, 'Your progress'), progressBox) : null);
+  view.append(h('div', {class: 'lecture'}, leftRail,
+    h('div', {class: 'lect-col'}, h('article', {class: 'sheet'}, header, tablist, main, prevNext(prevT, nextT)), more),
+    rightRail));
 
   function nudges() {
     return h('div', {class: 'nudges'},
@@ -357,6 +366,7 @@ export async function render(view, ctx) {
       b.tabIndex = on ? 0 : -1;
     });
     for (const [k, p] of Object.entries(panels)) p.hidden = k !== t;
+    for (const b of tocBtns) b.classList.toggle('is-on', b.dataset.tab === t);
     const want = href('topic', {id, tab: t});
     if (push && location.hash !== want) history.replaceState(history.state, '', location.pathname + location.search + want);
     const panel = panels[t];
