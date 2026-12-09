@@ -41,6 +41,7 @@ function vStart() {
   const quick = `      ${examStrip()}
       <a class="home-daily${dly.done ? ' is-done' : ''}" href="#practise/mcq/daily"><span class="hd-n">10</span><span class="hd-t"><b>${dly.done ? 'Today’s 10 done ✓' : 'Today’s 10'}</b><span>${dly.done ? 'Come back tomorrow to keep your streak, or do another set.' : 'Ten questions picked for you: your mistakes and weakest lessons first.'}</span></span><span class="hd-s"><b>${dly.streak}</b>day streak</span></a>
       ${mis ? `<a class="home-mis" href="#practise/mcq/mistakes">${plural(mis, 'mistake')} to redo ${ARROW}</a>` : ''}
+      <a class="home-mis home-ml" href="#me/profile">Master link: take your progress to another device ${ARROW}</a>
       <nav class="home-quick" aria-label="Quick links">
        <a class="is-main" href="#${next ? esc(next.id) : 'learn'}"><b>${lastL ? 'Continue' : 'Start learning'} ${ARROW}</b><span>${next ? esc(sheetNo(next) + ' · ' + next.title) : 'The syllabus map'}</span></a>
        <a href="#practise"><b>Practise</b><span>Quick questions and written answers, marked</span></a>
@@ -270,7 +271,7 @@ function vFilms(arg) {
 const labsOn = () => !!(window.DTLabs && typeof window.DTLabs.render === 'function');
 let labsP = null; const labQ = [];
 export function loadLabs() {
-  if (!labsP) labsP = (labsOn() ? Promise.resolve() : loadScript('site/labs.js?v=15')).then(() => { if (!labsOn()) throw new Error('the workshop did not start'); wireLabs(); }).catch(e => { labsP = null; throw e; });
+  if (!labsP) labsP = (labsOn() ? Promise.resolve() : loadScript('site/labs.js?v=16')).then(() => { if (!labsOn()) throw new Error('the workshop did not start'); wireLabs(); }).catch(e => { labsP = null; throw e; });
   return labsP;
 }
 function wireLabs() {
@@ -350,7 +351,7 @@ function jumpList() {
     ['Go to', [['#start', 'Home'], ['#exams', 'Exams & mocks'], ['#learn', 'Syllabus map'], ...(next ? [['#' + next.id, 'Next sheet: ' + sheetNo(next) + ' ' + next.title]] : [])]],
     ['Practise', [['#practise/mcq/daily', 'Today’s 10'], ['#practise/mcq', 'Quick questions'], ['#practise/written', 'Written answers'], ['#practise/weak', 'Weak spots'], ['#practise/mcq/mistakes', 'Redo my mistakes'], ['#practise/paper', 'Mini papers'], ['#practise/mock', 'Mock papers']]],
     ['Revise', [['#revise/cards', 'Flashcards'], ['#revise/notes', 'Quick notes'], ['#revise/glossary', 'Glossary'], ['#revise/hooks', 'Memory hooks'], ['#films', 'Films']]],
-    ['You', [['#me', 'My record'], ['#me/shop', 'Shop'], ['#me/leaderboard', 'Leaderboard'], ['#lab', 'Workshop']]]
+    ['You', [['#me', 'My record'], ['#me/profile', 'Master link (move my progress)'], ['#me/shop', 'Shop'], ['#me/leaderboard', 'Leaderboard'], ['#lab', 'Workshop']]]
   ];
   return `<p class="pal-hint">Type to search every lesson, question and key term, or jump straight to a page.</p><nav class="pal-jump" aria-label="Jump to">${G.map(([h, xs]) => `<div><b>${esc(h)}</b>${xs.map(([u, t]) => `<a href="${u}">${esc(t)}</a>`).join('')}</div>`).join('')}</nav>`;
 }

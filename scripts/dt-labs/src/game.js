@@ -85,8 +85,25 @@ const Pack = {
     if (typeof CompressionStream !== 'undefined') { try { const out = await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer(); return 'z' + B64.enc(new Uint8Array(out)); } catch (e) { } }
     return 'j' + B64.enc(raw);
   },
+  // a link locked with a PIN: the packed data is encrypted (AES-GCM, key from the PIN by PBKDF2), so the link alone shows nothing
+  async key(pin, salt) { const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(String(pin)), 'PBKDF2', false, ['deriveKey']); return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 200000 }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); },
+  async lock(code, pin) {
+    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await this.key(pin, salt), new TextEncoder().encode(code)));
+    const all = new Uint8Array(28 + ct.length); all.set(salt); all.set(iv, 16); all.set(ct, 28); return 'e' + B64.enc(all);
+  },
+  async unlock(t, pin) { const b = B64.dec(t.slice(1)); const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(16, 28) }, await this.key(pin, b.slice(0, 16)), b.slice(28)); return new TextDecoder().decode(pt); },
+  askPin() {
+    return new Promise(res => {
+      const b = openModal(`<p class="dl-kicker">Master link</p><h2>This link is locked</h2><p class="dl-small dl-muted">Type the PIN you chose when you made it.</p><form class="dl-row" data-pinf><label class="dl-grow"><span class="dl-vh">PIN</span><input type="password" inputmode="numeric" autocomplete="off" data-pin autofocus></label><button class="dl-btn dl-sm" type="submit">Unlock</button></form>`, 'Locked link');
+      let done = false; const fin = v => { if (done) return; done = true; res(v); };
+      b.querySelector('[data-pinf]').onsubmit = e => { e.preventDefault(); const v = b.querySelector('[data-pin]').value; fin(v); closeModal(); };
+      const iv = setInterval(() => { if (!b.isConnected) { clearInterval(iv); fin(null); } }, 300);
+    });
+  },
   async dec(t) {
     t = String(t || '').trim(); const m = t.match(/#(?:sync|card|class)=([A-Za-z0-9_-]+)/); if (m) t = m[1]; else t = t.replace(/^(sync|card|class)[:=]/, '');
+    if (t[0] === 'e') { const pin = await this.askPin(); if (pin == null || pin === '') throw new Error('cancelled'); try { t = await this.unlock(t, pin); } catch (e) { throw new Error('wrong PIN'); } }
     const kind = t[0], bytes = B64.dec(t.slice(1)); let txt;
     if (kind === 'z') { const out = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer(); txt = new TextDecoder().decode(out); }
     else if (kind === 'j') txt = new TextDecoder().decode(bytes); else throw new Error('That link or code is not complete');
@@ -124,7 +141,7 @@ if (FP()) window.addEventListener(FP().changeEvent, () => { if (!Auth.S.user) re
 const Links = {
   async open(code) {
     const kind = Pack.kindOf(code); let d;
-    try { d = await Pack.dec(code); } catch (e) { toast('That link or code is not complete. Copy the whole thing.'); return; }
+    try { d = await Pack.dec(code); } catch (e) { toast(e.message === 'wrong PIN' ? 'Wrong PIN. Open the link again to retry.' : e.message === 'cancelled' ? 'Link not opened' : 'That link or code is not complete. Copy the whole thing.'); return; }
     const k = d.k || kind; if (k === 'sync') return Sync.ask(d); if (k === 'card') return Friends.add(d); if (k === 'class') return Classroom.receive(d);
     toast('That is not an RM Revise or Blueprint link');
   }
@@ -132,18 +149,45 @@ const Links = {
 
 /* ---------- personal sync link ---------- */
 const Sync = {
-  async make() {
+  // Blueprint's own progress (lessons read, questions, written answers, flashcards, papers, mocks, Today's 10), packed small
+  SITE_KEYS: ['read', 'mcq', 'written', 'cards', 'papers', 'mocks', 'daily', 'edition', 'mockdate'],
+  site() {
+    const o = {}; this.SITE_KEYS.forEach(k => { const v = lget('dt.' + k, null); if (v != null) o[k] = v; });
+    if (o.mcq) { const m = {}; Object.keys(o.mcq).forEach(id => { const r = o.mcq[id]; m[id] = [r.n | 0, r.ok | 0, r.lastOk ? 1 : 0, Math.round((r.last || 0) / 60000)]; }); o.mcq = m; }
+    if (o.written) { const w = {}; Object.keys(o.written).forEach(id => { w[id] = (o.written[id] || []).slice(-2).map(a => { const c = Object.assign({}, a); if (typeof c.text === 'string' && c.text.length > 600) c.text = c.text.slice(0, 600); return c; }); }); o.written = w; }
+    if (Array.isArray(o.papers)) o.papers = o.papers.slice(-10); if (Array.isArray(o.mocks)) o.mocks = o.mocks.slice(-10);
+    return o;
+  },
+  siteCount(site) { const s = site || {}; return { read: Object.keys(s.read || {}).length, mcq: Object.keys(s.mcq || {}).length, written: Object.keys(s.written || {}).length }; },
+  loadSite(site, merge) {
+    if (!site || typeof site !== 'object') return false;
+    const get = k => lget('dt.' + k, null), put = (k, v) => { try { localStorage.setItem('dt.' + k, JSON.stringify(v)); } catch (e) { } };
+    const mcq = {}; Object.keys(site.mcq || {}).forEach(id => { const a = site.mcq[id]; if (Array.isArray(a)) mcq[id] = { n: a[0] | 0, ok: a[1] | 0, lastOk: !!a[2], last: (a[3] || 0) * 60000 }; });
+    const byT = (a, b) => { const seen = new Set(), out = []; [].concat(a || [], b || []).forEach(x => { const key = JSON.stringify([x && x.t, x && x.id, x && x.score]); if (!seen.has(key)) { seen.add(key); out.push(x); } }); return out.sort((x, y) => ((x && x.t) || 0) - ((y && y.t) || 0)); };
+    if (!merge) { this.SITE_KEYS.forEach(k => localStorage.removeItem('dt.' + k)); Object.keys(site).forEach(k => { if (this.SITE_KEYS.includes(k)) put(k, k === 'mcq' ? mcq : site[k]); }); return true; }
+    if (site.read) { const R = get('read') || {}; Object.keys(site.read).forEach(id => { if (!R[id]) R[id] = site.read[id]; }); put('read', R); }
+    if (site.mcq) { const M = get('mcq') || {}; Object.keys(mcq).forEach(id => { if (!M[id] || (mcq[id].last || 0) > (M[id].last || 0)) M[id] = mcq[id]; }); put('mcq', M); }
+    if (site.written) { const W = get('written') || {}; Object.keys(site.written).forEach(id => { W[id] = byT(W[id], site.written[id]).slice(-8); }); put('written', W); }
+    if (site.cards) put('cards', this.mergeVal(get('cards'), site.cards));
+    if (site.papers) put('papers', byT(get('papers'), site.papers).slice(-50)); if (site.mocks) put('mocks', byT(get('mocks'), site.mocks).slice(-60));
+    if (site.daily) { const d = get('daily') || {}; put('daily', { days: [...new Set([].concat(d.days || [], site.daily.days || []))].sort().slice(-120) }); }
+    ['edition', 'mockdate'].forEach(k => { if (site[k] != null && get(k) == null) put(k, site[k]); });
+    return true;
+  },
+  async make(pin) {
     const u = localCore().raw().users || []; const pk = lget(LKEY.pack, null); const user = u[0] ? Object.assign({}, u[0]) : null; if (user) delete user.coins;
-    const d = { k: 'sync', v: 1, t: Date.now(), user, prog: this.progress(), friends: lget(LKEY.friends, []), applied: lget(LKEY.applied, []), pack: pk && pk.raw || null };
+    const d = { k: 'sync', v: 1, t: Date.now(), user, prog: this.progress(), site: this.site(), friends: lget(LKEY.friends, []), applied: lget(LKEY.applied, []), pack: pk && pk.raw || null };
     let code = await Pack.enc(d); if (code.length > 6000 && d.pack) { d.pack = null; code = await Pack.enc(d); }
-    lset(LKEY.lastSync, Date.now()); return { code, link: SITE() + '#sync=' + code };
+    if (pin) code = await Pack.lock(code, pin);
+    lset(LKEY.lastSync, Date.now()); return { code, link: SITE() + '#sync=' + code, locked: !!pin };
   },
   progress() { const p = Auth.snapshot(); if (p.sketch && JSON.stringify(p.sketch).length > 6000) delete p.sketch; return p; },
   summary(user, prog) { const s = user ? JSON.parse(user.stats || '{}') : {}; return { name: user ? user.name : '–', xp: user ? +user.xp : 0, syl: Object.values((prog || {}).syl || {}).filter(Boolean).length, quizzes: +s.quizzes || 0 }; },
   ask(d) {
     const here = this.summary((localCore().raw().users || [])[0], Auth.snapshot()), there = this.summary(d.user, d.prog);
-    const b = openModal(`<p class="dl-kicker">Sync link</p><h2>Load progress from another device?</h2><p class="dl-small dl-muted">Saved ${new Date(d.t).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}.</p>
-     ${H.table(['', 'From the link', 'On this device'], [['Name', esc(there.name), esc(here.name)], ['XP', fmt(there.xp), fmt(here.xp)], ['Syllabus ticks', there.syl, here.syl], ['Quizzes', there.quizzes, here.quizzes]], 'Compare progress')}
+    const sc = this.siteCount(d.site), hc = this.siteCount(this.site());
+    const b = openModal(`<p class="dl-kicker">Master link</p><h2>Load progress from another device?</h2><p class="dl-small dl-muted">Saved ${new Date(d.t).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}.</p>
+     ${H.table(['', 'From the link', 'On this device'], [['Name', esc(there.name), esc(here.name)], ['XP', fmt(there.xp), fmt(here.xp)], ['Lessons read', sc.read, hc.read], ['Questions answered', sc.mcq, hc.mcq], ['Written answers', sc.written, hc.written], ['Syllabus ticks', there.syl, here.syl], ['Quizzes', there.quizzes, here.quizzes]], 'Compare progress')}
      <div class="dl-row"><button type="button" class="dl-btn" data-m autofocus>Combine both</button><button type="button" class="dl-btn dl-ghost" data-r>Replace this device</button><button type="button" class="dl-btn dl-ghost" data-x>Cancel</button></div>
      <p class="dl-small dl-muted"><b>Combine</b> keeps every tick, the higher scores and all cosmetics. Your shared GIS Points stay as they are.</p>`, 'Load progress');
     b.querySelector('[data-x]').onclick = closeModal;
@@ -169,7 +213,9 @@ const Sync = {
     localCore().replace(S); const fr = merge ? lget(LKEY.friends, []) : []; (d.friends || []).forEach(f => { const i = fr.findIndex(x => x.uid === f.uid); if (i < 0) fr.push(f); else if (f.t > fr[i].t) fr[i] = f; }); lset(LKEY.friends, fr);
     lset(LKEY.applied, [...new Set((merge ? lget(LKEY.applied, []) : []).concat(d.applied || []))]);
     if (d.pack) { const cur = lget(LKEY.pack, null); if (!cur || cur.t < (d.pack.t || 0)) await Classroom.receive(d.pack, true); }
+    const site = this.loadSite(d.site, merge);
     await Auth.reload(); toast(merge ? 'Progress combined on this device' : 'Progress loaded on this device'); refreshAll();
+    if (site) setTimeout(() => location.reload(), 900);   // the lesson pages read their progress when they open
   },
   stale() { return (lget(LKEY.changed, 0) || 0) > (lget(LKEY.lastSync, 0) || 0); }
 };

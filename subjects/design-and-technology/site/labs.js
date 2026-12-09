@@ -2590,8 +2590,25 @@ const Pack = {
     if (typeof CompressionStream !== 'undefined') { try { const out = await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer(); return 'z' + B64.enc(new Uint8Array(out)); } catch (e) { } }
     return 'j' + B64.enc(raw);
   },
+  // a link locked with a PIN: the packed data is encrypted (AES-GCM, key from the PIN by PBKDF2), so the link alone shows nothing
+  async key(pin, salt) { const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(String(pin)), 'PBKDF2', false, ['deriveKey']); return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 200000 }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); },
+  async lock(code, pin) {
+    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await this.key(pin, salt), new TextEncoder().encode(code)));
+    const all = new Uint8Array(28 + ct.length); all.set(salt); all.set(iv, 16); all.set(ct, 28); return 'e' + B64.enc(all);
+  },
+  async unlock(t, pin) { const b = B64.dec(t.slice(1)); const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(16, 28) }, await this.key(pin, b.slice(0, 16)), b.slice(28)); return new TextDecoder().decode(pt); },
+  askPin() {
+    return new Promise(res => {
+      const b = openModal(`<p class="dl-kicker">Master link</p><h2>This link is locked</h2><p class="dl-small dl-muted">Type the PIN you chose when you made it.</p><form class="dl-row" data-pinf><label class="dl-grow"><span class="dl-vh">PIN</span><input type="password" inputmode="numeric" autocomplete="off" data-pin autofocus></label><button class="dl-btn dl-sm" type="submit">Unlock</button></form>`, 'Locked link');
+      let done = false; const fin = v => { if (done) return; done = true; res(v); };
+      b.querySelector('[data-pinf]').onsubmit = e => { e.preventDefault(); const v = b.querySelector('[data-pin]').value; fin(v); closeModal(); };
+      const iv = setInterval(() => { if (!b.isConnected) { clearInterval(iv); fin(null); } }, 300);
+    });
+  },
   async dec(t) {
     t = String(t || '').trim(); const m = t.match(/#(?:sync|card|class)=([A-Za-z0-9_-]+)/); if (m) t = m[1]; else t = t.replace(/^(sync|card|class)[:=]/, '');
+    if (t[0] === 'e') { const pin = await this.askPin(); if (pin == null || pin === '') throw new Error('cancelled'); try { t = await this.unlock(t, pin); } catch (e) { throw new Error('wrong PIN'); } }
     const kind = t[0], bytes = B64.dec(t.slice(1)); let txt;
     if (kind === 'z') { const out = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer(); txt = new TextDecoder().decode(out); }
     else if (kind === 'j') txt = new TextDecoder().decode(bytes); else throw new Error('That link or code is not complete');
@@ -2629,7 +2646,7 @@ if (FP()) window.addEventListener(FP().changeEvent, () => { if (!Auth.S.user) re
 const Links = {
   async open(code) {
     const kind = Pack.kindOf(code); let d;
-    try { d = await Pack.dec(code); } catch (e) { toast('That link or code is not complete. Copy the whole thing.'); return; }
+    try { d = await Pack.dec(code); } catch (e) { toast(e.message === 'wrong PIN' ? 'Wrong PIN. Open the link again to retry.' : e.message === 'cancelled' ? 'Link not opened' : 'That link or code is not complete. Copy the whole thing.'); return; }
     const k = d.k || kind; if (k === 'sync') return Sync.ask(d); if (k === 'card') return Friends.add(d); if (k === 'class') return Classroom.receive(d);
     toast('That is not an RM Revise or Blueprint link');
   }
@@ -2637,18 +2654,45 @@ const Links = {
 
 /* ---------- personal sync link ---------- */
 const Sync = {
-  async make() {
+  // Blueprint's own progress (lessons read, questions, written answers, flashcards, papers, mocks, Today's 10), packed small
+  SITE_KEYS: ['read', 'mcq', 'written', 'cards', 'papers', 'mocks', 'daily', 'edition', 'mockdate'],
+  site() {
+    const o = {}; this.SITE_KEYS.forEach(k => { const v = lget('dt.' + k, null); if (v != null) o[k] = v; });
+    if (o.mcq) { const m = {}; Object.keys(o.mcq).forEach(id => { const r = o.mcq[id]; m[id] = [r.n | 0, r.ok | 0, r.lastOk ? 1 : 0, Math.round((r.last || 0) / 60000)]; }); o.mcq = m; }
+    if (o.written) { const w = {}; Object.keys(o.written).forEach(id => { w[id] = (o.written[id] || []).slice(-2).map(a => { const c = Object.assign({}, a); if (typeof c.text === 'string' && c.text.length > 600) c.text = c.text.slice(0, 600); return c; }); }); o.written = w; }
+    if (Array.isArray(o.papers)) o.papers = o.papers.slice(-10); if (Array.isArray(o.mocks)) o.mocks = o.mocks.slice(-10);
+    return o;
+  },
+  siteCount(site) { const s = site || {}; return { read: Object.keys(s.read || {}).length, mcq: Object.keys(s.mcq || {}).length, written: Object.keys(s.written || {}).length }; },
+  loadSite(site, merge) {
+    if (!site || typeof site !== 'object') return false;
+    const get = k => lget('dt.' + k, null), put = (k, v) => { try { localStorage.setItem('dt.' + k, JSON.stringify(v)); } catch (e) { } };
+    const mcq = {}; Object.keys(site.mcq || {}).forEach(id => { const a = site.mcq[id]; if (Array.isArray(a)) mcq[id] = { n: a[0] | 0, ok: a[1] | 0, lastOk: !!a[2], last: (a[3] || 0) * 60000 }; });
+    const byT = (a, b) => { const seen = new Set(), out = []; [].concat(a || [], b || []).forEach(x => { const key = JSON.stringify([x && x.t, x && x.id, x && x.score]); if (!seen.has(key)) { seen.add(key); out.push(x); } }); return out.sort((x, y) => ((x && x.t) || 0) - ((y && y.t) || 0)); };
+    if (!merge) { this.SITE_KEYS.forEach(k => localStorage.removeItem('dt.' + k)); Object.keys(site).forEach(k => { if (this.SITE_KEYS.includes(k)) put(k, k === 'mcq' ? mcq : site[k]); }); return true; }
+    if (site.read) { const R = get('read') || {}; Object.keys(site.read).forEach(id => { if (!R[id]) R[id] = site.read[id]; }); put('read', R); }
+    if (site.mcq) { const M = get('mcq') || {}; Object.keys(mcq).forEach(id => { if (!M[id] || (mcq[id].last || 0) > (M[id].last || 0)) M[id] = mcq[id]; }); put('mcq', M); }
+    if (site.written) { const W = get('written') || {}; Object.keys(site.written).forEach(id => { W[id] = byT(W[id], site.written[id]).slice(-8); }); put('written', W); }
+    if (site.cards) put('cards', this.mergeVal(get('cards'), site.cards));
+    if (site.papers) put('papers', byT(get('papers'), site.papers).slice(-50)); if (site.mocks) put('mocks', byT(get('mocks'), site.mocks).slice(-60));
+    if (site.daily) { const d = get('daily') || {}; put('daily', { days: [...new Set([].concat(d.days || [], site.daily.days || []))].sort().slice(-120) }); }
+    ['edition', 'mockdate'].forEach(k => { if (site[k] != null && get(k) == null) put(k, site[k]); });
+    return true;
+  },
+  async make(pin) {
     const u = localCore().raw().users || []; const pk = lget(LKEY.pack, null); const user = u[0] ? Object.assign({}, u[0]) : null; if (user) delete user.coins;
-    const d = { k: 'sync', v: 1, t: Date.now(), user, prog: this.progress(), friends: lget(LKEY.friends, []), applied: lget(LKEY.applied, []), pack: pk && pk.raw || null };
+    const d = { k: 'sync', v: 1, t: Date.now(), user, prog: this.progress(), site: this.site(), friends: lget(LKEY.friends, []), applied: lget(LKEY.applied, []), pack: pk && pk.raw || null };
     let code = await Pack.enc(d); if (code.length > 6000 && d.pack) { d.pack = null; code = await Pack.enc(d); }
-    lset(LKEY.lastSync, Date.now()); return { code, link: SITE() + '#sync=' + code };
+    if (pin) code = await Pack.lock(code, pin);
+    lset(LKEY.lastSync, Date.now()); return { code, link: SITE() + '#sync=' + code, locked: !!pin };
   },
   progress() { const p = Auth.snapshot(); if (p.sketch && JSON.stringify(p.sketch).length > 6000) delete p.sketch; return p; },
   summary(user, prog) { const s = user ? JSON.parse(user.stats || '{}') : {}; return { name: user ? user.name : '–', xp: user ? +user.xp : 0, syl: Object.values((prog || {}).syl || {}).filter(Boolean).length, quizzes: +s.quizzes || 0 }; },
   ask(d) {
     const here = this.summary((localCore().raw().users || [])[0], Auth.snapshot()), there = this.summary(d.user, d.prog);
-    const b = openModal(`<p class="dl-kicker">Sync link</p><h2>Load progress from another device?</h2><p class="dl-small dl-muted">Saved ${new Date(d.t).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}.</p>
-     ${H.table(['', 'From the link', 'On this device'], [['Name', esc(there.name), esc(here.name)], ['XP', fmt(there.xp), fmt(here.xp)], ['Syllabus ticks', there.syl, here.syl], ['Quizzes', there.quizzes, here.quizzes]], 'Compare progress')}
+    const sc = this.siteCount(d.site), hc = this.siteCount(this.site());
+    const b = openModal(`<p class="dl-kicker">Master link</p><h2>Load progress from another device?</h2><p class="dl-small dl-muted">Saved ${new Date(d.t).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}.</p>
+     ${H.table(['', 'From the link', 'On this device'], [['Name', esc(there.name), esc(here.name)], ['XP', fmt(there.xp), fmt(here.xp)], ['Lessons read', sc.read, hc.read], ['Questions answered', sc.mcq, hc.mcq], ['Written answers', sc.written, hc.written], ['Syllabus ticks', there.syl, here.syl], ['Quizzes', there.quizzes, here.quizzes]], 'Compare progress')}
      <div class="dl-row"><button type="button" class="dl-btn" data-m autofocus>Combine both</button><button type="button" class="dl-btn dl-ghost" data-r>Replace this device</button><button type="button" class="dl-btn dl-ghost" data-x>Cancel</button></div>
      <p class="dl-small dl-muted"><b>Combine</b> keeps every tick, the higher scores and all cosmetics. Your shared GIS Points stay as they are.</p>`, 'Load progress');
     b.querySelector('[data-x]').onclick = closeModal;
@@ -2674,7 +2718,9 @@ const Sync = {
     localCore().replace(S); const fr = merge ? lget(LKEY.friends, []) : []; (d.friends || []).forEach(f => { const i = fr.findIndex(x => x.uid === f.uid); if (i < 0) fr.push(f); else if (f.t > fr[i].t) fr[i] = f; }); lset(LKEY.friends, fr);
     lset(LKEY.applied, [...new Set((merge ? lget(LKEY.applied, []) : []).concat(d.applied || []))]);
     if (d.pack) { const cur = lget(LKEY.pack, null); if (!cur || cur.t < (d.pack.t || 0)) await Classroom.receive(d.pack, true); }
+    const site = this.loadSite(d.site, merge);
     await Auth.reload(); toast(merge ? 'Progress combined on this device' : 'Progress loaded on this device'); refreshAll();
+    if (site) setTimeout(() => location.reload(), 900);   // the lesson pages read their progress when they open
   },
   stale() { return (lget(LKEY.changed, 0) || 0) > (lget(LKEY.lastSync, 0) || 0); }
 };
@@ -3966,17 +4012,18 @@ page('profile', 'My Space', 'Your profile, goals, display name, and the sync lin
   R.innerHTML = `${H.head('Me', 'My Space', 'Your profile, goals, and the link that carries your progress to your other devices.')}
   <div class="dl-grid dl-g2"><div class="dl-card dl-pcard">${Game.avatar(u.equipped, u.name, 96)}<h2>${esc(u.name)}</h2>${Game.title(u.equipped)}<p class="dl-small dl-muted">Revising since ${new Date(u.joined).toLocaleDateString([], { month: 'long', year: 'numeric' })}</p><div class="dl-row dl-centerrow"><a class="dl-btn dl-sm" href="${href('shop')}">Shop</a><button type="button" class="dl-btn dl-ghost dl-sm" data-ps="view">Preview my card</button></div></div>
    <div class="dl-card">${statTiles([[`<span data-bal>${fmt(u.coins)}</span>`, 'GIS Points', 'dl-stat-warm'], [fmt(u.xp), 'total XP'], [fmt(u.weekXp), 'XP this week'], [u.streak, 'day streak'], [s.quizzes || 0, 'quizzes'], [s.perfect || 0, 'perfect scores'], [s.sylHigh || 0, 'syllabus ticks'], [s.wqHigh || 0, 'written marks'], [u.chal && u.chal.main ? u.chal.main.score + '/' + u.chal.main.total : '–', 'challenge']])}</div></div>
-  <div class="dl-card dl-sync"><div class="dl-synctop"><div><p class="dl-kicker">Your sync link</p><h3>Carry your progress to your phone, laptop or a school computer</h3><p class="dl-small dl-muted">Everything is saved in this browser only. Your link holds a copy of it, so open it on another device and your ticks, scores and cosmetics come with you.${stale ? ' <b class="dl-stale" data-ps="stale">You have revised since your last link, so make a new one before you switch.</b>' : ''}</p></div><div class="dl-qr" data-ps="qr"></div></div>
-   <div class="dl-row"><button type="button" class="dl-btn dl-warm dl-sm" data-ps="make">Make my link</button><button type="button" class="dl-btn dl-ghost dl-sm" data-ps="copy" disabled>Copy link</button><button type="button" class="dl-btn dl-ghost dl-sm" data-ps="mail" disabled>Email it to myself</button><button type="button" class="dl-btn dl-ghost dl-sm" data-ps="code" disabled>Copy as text code</button></div>
-   <details class="dl-details"><summary>Got a link or code from your other device?</summary><div class="dl-row"><label class="dl-grow"><span class="dl-vh">Sync link or code</span><input type="text" data-ps="in" placeholder="Paste your sync link or code"></label><button type="button" class="dl-btn dl-sm" data-ps="load">Load</button></div></details>
-   <p class="dl-small dl-muted">Keep it private. Anyone with your link can copy your progress, though they cannot change yours. The data sits after the # in the link, which browsers never send to a website, so it never leaves the devices you open it on.</p></div>
+  <div class="dl-card dl-sync"><div class="dl-synctop"><div><p class="dl-kicker">Your master link</p><h3>One link carries all your Blueprint progress to your phone, laptop or a school computer</h3><p class="dl-small dl-muted">Everything is saved in this browser only. Your master link holds a copy of all of it: lessons read, every question and written answer, flashcards, mock papers, your Today’s 10 streak, workshop ticks, shop items and themes. Open it on another device and it all comes with you.${stale ? ' <b class="dl-stale" data-ps="stale">You have revised since your last link, so make a new one before you switch.</b>' : ''}</p></div><div class="dl-qr" data-ps="qr"></div></div>
+   <div class="dl-row"><label class="dl-pinl"><span>Lock it with a PIN (recommended)</span><input type="password" inputmode="numeric" autocomplete="off" maxlength="12" data-ps="pin" placeholder="4 or more digits"></label></div>
+   <div class="dl-row"><button type="button" class="dl-btn dl-warm dl-sm" data-ps="make">Make my master link</button><button type="button" class="dl-btn dl-ghost dl-sm" data-ps="copy" disabled>Copy link</button><button type="button" class="dl-btn dl-ghost dl-sm" data-ps="mail" disabled>Email it to myself</button><button type="button" class="dl-btn dl-ghost dl-sm" data-ps="code" disabled>Copy as text code</button></div>
+   <details class="dl-details"><summary>Got a master link or code from your other device?</summary><div class="dl-row"><label class="dl-grow"><span class="dl-vh">Sync link or code</span><input type="text" data-ps="in" placeholder="Paste your sync link or code"></label><button type="button" class="dl-btn dl-sm" data-ps="load">Load</button></div></details>
+   <p class="dl-small dl-muted">With a PIN the link is encrypted: nobody can read it without the PIN, so do not send the PIN with the link. Without a PIN, anyone with the link can copy your progress, though they cannot change yours. The data sits after the # in the link, which browsers never send to a website, so it never leaves the devices you open it on.</p></div>
   <div class="dl-grid dl-g2">${H.card('Goals', Game.goalsHTML())}${H.card('From your teacher', (Game.annHTML(6) || '<p class="dl-muted dl-small">Nothing yet. When your teacher sends a class update link, open it (or paste it above) and the news shows up here.</p>') + (Auth.S.packInfo ? `<p class="dl-small dl-muted">Last class update: ${esc(Auth.S.packInfo.by)}, ${new Date(Auth.S.packInfo.t).toLocaleDateString()}</p>` : ''))}</div>
   <div class="dl-grid dl-g2">${H.card('Display name', `<div class="dl-row"><label class="dl-grow"><span class="dl-vh">Display name</span><input type="text" data-ps="name" maxlength="20" value="${esc(u.name)}"></label><button type="button" class="dl-btn dl-sm" data-ps="nameGo">Save</button></div><p class="dl-small dl-muted">Shown on your card and on friends' boards. Use a nickname, not your full name.</p>`)}
    ${H.card('This device', `<p class="dl-small dl-muted">Clearing your browser data deletes your progress, so keep a recent sync link somewhere safe (emailing it to yourself is easiest).</p><div class="dl-row dl-between"><a class="dl-btn dl-ghost dl-sm" href="${href('privacy')}">Privacy and delete my data</a><a class="dl-small" href="${href('admin')}">Teacher tools</a></div>`)}</div>`;
   const q = x => R.querySelector(`[data-ps="${x}"]`); let cur = null;
-  q('make').onclick = async () => { q('make').disabled = true; try { cur = await Sync.make(); ['copy', 'mail', 'code'].forEach(id => q(id).disabled = false); q('qr').innerHTML = qrSVG(cur.link, 'Scan with your phone camera') || '<p class="dl-small dl-muted">Too much progress to fit in a QR code. Copy or email the link instead.</p>'; copyText(cur.link); const st = q('stale'); if (st) st.remove(); } catch (e) { toast('Could not make the link: ' + e.message); } q('make').disabled = false; };
+  q('make').onclick = async () => { q('make').disabled = true; try { const pin = q('pin').value.trim(); if (pin && pin.length < 4) { toast('Use at least 4 digits for the PIN'); q('make').disabled = false; return; } cur = await Sync.make(pin || null); toast(cur.locked ? 'Link made and locked with your PIN. Copied.' : 'Link made without a PIN. Copied.'); ['copy', 'mail', 'code'].forEach(id => q(id).disabled = false); q('qr').innerHTML = qrSVG(cur.link, 'Scan with your phone camera') || '<p class="dl-small dl-muted">Too much progress to fit in a QR code. Copy or email the link instead.</p>'; copyText(cur.link); const st = q('stale'); if (st) st.remove(); } catch (e) { toast('Could not make the link: ' + e.message); } q('make').disabled = false; };
   q('copy').onclick = () => cur && copyText(cur.link); q('code').onclick = () => cur && copyText('sync:' + cur.code);
-  q('mail').onclick = () => { if (!cur) return; location.href = 'mailto:?subject=' + encodeURIComponent('My Blueprint D&T sync link') + '&body=' + encodeURIComponent('Open this on any device to load my Design & Technology progress:\n\n' + cur.link); };
+  q('mail').onclick = () => { if (!cur) return; location.href = 'mailto:?subject=' + encodeURIComponent('My Blueprint master link') + '&body=' + encodeURIComponent('Open this on any device to load my Design & Technology progress:\n\n' + cur.link); };
   q('load').onclick = () => { const v = q('in').value.trim(); if (!v) { toast('Paste the link or code first'); return; } Links.open(v); };
   q('view').onclick = () => Game.profile(u.uid);
   q('nameGo').onclick = async () => { try { Auth.apply(await Api.call('setName', { name: q('name').value })); toast('Name updated'); refreshAll('profile', 'progress'); } catch (e) { toast(e.message); } };
