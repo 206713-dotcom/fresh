@@ -29,7 +29,7 @@ function keysFor(spec, {exact = false} = {}) {
 }
 
 /** Whether a typed answer is worth showing back as maths (anything beyond a plain number). */
-const needsPreview = (s, spec) => spec?.type === 'expr' ? !!s : /[\/√π^²³a-z(]/i.test(s);
+const needsPreview = (s, spec) => spec?.type === 'expr' ? !!s : spec?.type === 'number' || spec?.type === 'set' ? /[\/√π^²³]|sqrt|pi/i.test(s) : false;
 
 function previewHtml(src, spec) {
   if (spec?.type === 'set') {
