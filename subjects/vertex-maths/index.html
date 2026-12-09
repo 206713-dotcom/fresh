@@ -12,18 +12,18 @@
 <meta property="og:url" content="https://gisfresh.me/subjects/vertex-maths/">
 <meta property="og:image" content="https://gisfresh.me/subjects/vertex-maths/assets/orbital-diagram.jpg">
 <link rel="canonical" href="https://gisfresh.me/subjects/vertex-maths/">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#4fa3ec">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>(function(){var d=document.documentElement,t='system';try{var s=JSON.parse(localStorage.getItem('vertex.v2')||'null');if(s&&s.settings){if(/^(light|dark|system)$/.test(s.settings.theme))t=s.settings.theme;if(s.settings.reduceMotion===true)d.classList.add('reduce-motion');}}catch(e){}var k=t!=='light';d.setAttribute('data-theme',k?'dark':'light');d.setAttribute('data-theme-pref',t);d.style.colorScheme=k?'dark':'light';if(!k){var m=document.querySelector('meta[name="theme-color"]');if(m)m.content='#ffffff';}})();</script>
-<link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var d=document.documentElement;d.setAttribute('data-theme','light');d.style.colorScheme='light';try{var s=JSON.parse(localStorage.getItem('vertex.v2')||'null');if(s&&s.settings&&s.settings.reduceMotion===true)d.classList.add('reduce-motion');}catch(e){}})();</script>
+<link rel="preload" href="fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <link rel="stylesheet" href="css/video.css">
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/vertex.css">
 <link rel="stylesheet" href="css/device.css?v=1">
-<link rel="stylesheet" href="css/el-skin.css?v=1">
+<link rel="stylesheet" href="css/qu-skin.css?v=1">
 <link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
 <script src="vendor/katex/katex.min.js" defer></script>
 <script type="module" src="js/app.js"></script>
@@ -36,31 +36,26 @@
   <a class="fresh-subject-title" href="#/">Vertex Maths</a>
 </nav>
 <div class="app" id="app">
-  <header class="gn topbar" id="topbar">
-    <div class="gn-in">
-      <a class="gn-home" href="#/">Vertex Maths</a>
-      <nav class="gn-links" aria-label="Sections">
-        <a href="#/topics" data-nav="topics">Topics</a>
-        <a href="#/problems" data-nav="problems">Problems</a>
-        <a href="#/mock" data-nav="mock">Simulator</a>
-        <a href="#/drill" data-nav="drill">Drill</a>
-        <a href="#/lab" data-nav="lab">Lab</a>
-        <a href="#/review" data-nav="review">Review<span class="nav-badge" data-review-badge hidden>0</span></a>
-      </nav>
-      <div class="tb-actions">
-        <button type="button" class="gn-b tb-search-btn" id="search-btn" aria-label="Search topics and problems" title="Search (press /)"><svg data-icon="search" width="20" height="20" aria-hidden="true"></svg></button>
-        <button type="button" class="gn-b" id="theme-btn" aria-pressed="false" aria-label="White screen" title="White screen"><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5 7 7M17 17l1.5 1.5M5.5 18.5 7 17M17 7l1.5-1.5"/></g></svg><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19.6 14.7A7.6 7.6 0 0 1 9.3 4.4a7.7 7.7 0 1 0 10.3 10.3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
-        <button type="button" class="mq-wallet" data-gis-points-trigger><span aria-hidden="true">✦</span> <strong data-gisp-count>0</strong> <span class="mq-wallet-w">GIS Points</span></button>
-        <button type="button" class="gn-b tb-menu" id="menu-btn" aria-label="All of Vertex Maths" title="Menu" aria-controls="sidebar" aria-expanded="false"><svg data-icon="menu" width="20" height="20" aria-hidden="true"></svg></button>
-        <button type="button" class="pill course-chip" id="course-chip" aria-haspopup="dialog"><span class="sr-only" id="course-label">Your level</span><span class="cc-name" id="course-name">Choose a level</span></button>
-      </div>
-    </div>
+  <header class="qb topbar" id="topbar">
+    <div class="lv-tabs" id="lv-tabs" role="group" aria-label="Your level"></div>
+    <span class="qb-grow"></span>
     <div class="tb-search" id="tb-search"></div>
+    <nav class="qb-tools" aria-label="Sections">
+      <a class="tool" href="#/topics" data-nav="topics"><svg data-icon="book" width="17" height="17" aria-hidden="true"></svg><span>Topics</span></a>
+      <a class="tool" href="#/problems" data-nav="problems"><svg data-icon="medal" width="17" height="17" aria-hidden="true"></svg><span>Problems</span></a>
+      <a class="tool is-ic" href="#/mock" data-nav="mock" title="Contest simulator" aria-label="Contest simulator"><svg data-icon="clock" width="17" height="17" aria-hidden="true"></svg></a>
+      <a class="tool is-ic" href="#/drill" data-nav="drill" title="Speed drill" aria-label="Speed drill"><svg data-icon="bolt" width="17" height="17" aria-hidden="true"></svg></a>
+      <a class="tool is-ic" href="#/lab" data-nav="lab" title="Maths Lab" aria-label="Maths Lab"><svg data-icon="flask" width="17" height="17" aria-hidden="true"></svg></a>
+      <a class="tool is-ic" href="#/review" data-nav="review" title="Review" aria-label="Review"><svg data-icon="refresh" width="17" height="17" aria-hidden="true"></svg><span class="nav-badge" data-review-badge hidden>0</span></a>
+    </nav>
+    <button type="button" class="icon-btn tb-search-btn" id="search-btn" aria-label="Search topics and problems" title="Search (press /)"><svg data-icon="search" width="18" height="18" aria-hidden="true"></svg></button>
+    <button type="button" class="mq-wallet" data-gis-points-trigger><span aria-hidden="true">✦</span> <strong data-gisp-count>0</strong> <span class="mq-wallet-w">GIS Points</span></button>
+    <button type="button" class="icon-btn tb-menu" id="menu-btn" aria-label="All of Vertex Maths" title="Menu" aria-controls="sidebar" aria-expanded="false"><svg data-icon="menu" width="18" height="18" aria-hidden="true"></svg></button>
   </header>
   <aside class="sidebar" id="sidebar" aria-label="Main menu">
     <div class="sb-top">
       <p class="sb-h">Vertex Maths</p>
-      <button type="button" class="gn-b sb-close" id="sb-close" aria-label="Close menu"><svg data-icon="x" width="20" height="20" aria-hidden="true"></svg></button>
+      <button type="button" class="icon-btn sb-close" id="sb-close" aria-label="Close menu"><svg data-icon="x" width="20" height="20" aria-hidden="true"></svg></button>
     </div>
     <nav class="sb-nav" aria-label="Everything">
       <div class="sb-col">

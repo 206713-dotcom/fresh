@@ -3,7 +3,7 @@
 import {createStore} from './store.js';
 import {createRouter, href, legacyHash} from './router.js';
 import {h, iconSvg, toast, clear, openDialog} from './ui.js';
-import {COURSES} from './catalog.js';
+import {COURSES, COURSE_ORDER} from './catalog.js';
 import {dueCards} from './review.js';
 import {SITE, SUPPORT, VERSION} from './config.js';
 import {mountSearch} from './components/search.js';
@@ -20,21 +20,11 @@ const $ = id => document.getElementById(id);
 
 // ------------------------------------------------------------------------------------------ theme & motion
 
-// Like Elements: black unless the student chooses the white screen (the sun / moon button in the bar). The page head
-// sets <html data-theme> before anything is drawn; "system" (the old default) now means black.
+// Like Quilio (the Chemistry site): one light sky-blue screen.
 function applyTheme() {
-  const pref = store.get().settings.theme;
-  const dark = pref !== 'light';
-  root.dataset.theme = dark ? 'dark' : 'light';
-  root.dataset.themePref = pref;
-  root.style.colorScheme = dark ? 'dark' : 'light';
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = dark ? '#000000' : '#ffffff';
-  const btn = $('theme-btn');
-  if (btn) {
-    btn.setAttribute('aria-pressed', String(!dark));
-    btn.title = dark ? 'White screen' : 'Black screen';
-  }
+  root.dataset.theme = 'light';
+  root.dataset.themePref = 'light';
+  root.style.colorScheme = 'light';
 }
 function applyMotion() {
   root.classList.toggle('reduce-motion', !!store.get().settings.reduceMotion);
@@ -54,9 +44,10 @@ const NAV_OF = {home: 'home', topics: 'topics', topic: 'topics', 'unit-check': '
 
 function markNav(name) {
   const key = NAV_OF[name] || 'home';
-  for (const a of document.querySelectorAll('.sb-nav a, .gn-links a')) {
+  for (const a of document.querySelectorAll('.sb-nav a, .qb-tools a')) {
     if (a.dataset.nav === key) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
+    a.classList.toggle('is-on', a.dataset.nav === key);
   }
 }
 
@@ -95,10 +86,18 @@ function refreshChrome() {
     badge.textContent = n > 99 ? '99+' : String(n);
     badge.setAttribute('aria-label', `${n} due`);
   }
-  const cn = $('course-name');
-  if (cn) cn.textContent = s.courseId ? courseShort(s.courseId) : 'Choose a level';
-  const cl = $('course-label');
-  if (cl) cl.textContent = s.courseId ? 'Your level:' : 'No level yet:';
+  // the level tabs in the bar, as Quilio's stage tabs (KS3 · IGCSE · AS · A Level)
+  const tabs = $('lv-tabs');
+  if (tabs) {
+    if (!tabs.childElementCount) tabs.append(...COURSE_ORDER.map(id => h('button', {type: 'button', class: `lv-tab hue-${id}`, dataset: {course: id},
+      on: {click: () => { if (store.get().courseId !== id) store.setCourse(id); router.go('#/topics'); }}}, COURSES[id].label)));
+    for (const b of tabs.children) {
+      const on = b.dataset.course === s.courseId;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', String(on));
+      b.title = on ? `Your level: ${COURSES[b.dataset.course].label} (${COURSES[b.dataset.course].tier})` : `Switch to ${COURSES[b.dataset.course].label} (${COURSES[b.dataset.course].tier})`;
+    }
+  }
   // The menu's "Me" link shows the avatar's head once any gear is worn.
   const av = $('nav-avatar');
   const look = JSON.stringify(s.gear?.equipped || {});
@@ -161,18 +160,6 @@ function setupChrome() {
     }
   });
   setDrawer(false, {focus: false});
-
-  $('course-chip').addEventListener('click', () => {
-    setDrawer(false, {focus: false});
-    // On a phone the chip sits in the (now inert) drawer, so the dialog cannot hand focus back to it.
-    openCourseDialog(store).then(() => setTimeout(() => {
-      const a = document.activeElement;
-      if (!a || a === document.body) $('course-chip').focus();
-    }, 0));
-  });
-  $('theme-btn').addEventListener('click', () => {
-    store.setSetting('theme', store.get().settings.theme === 'light' ? 'dark' : 'light');
-  });
 
   search = mountSearch({onOpen: id => { closeSearch(); router.go(href('topic', {id})); }, getCourse: () => store.get().courseId});
   $('tb-search').append(search.el);
