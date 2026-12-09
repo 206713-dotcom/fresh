@@ -33,12 +33,17 @@
 .fresh-ink-eraser-cursor { fill:#f8f8f844; stroke:#263344; stroke-width:1; pointer-events:none; }
 .fresh-ink[data-ink-tool="eraser"] .fresh-ink-overlay { cursor:none; }
 @media(max-width:720px) {
-  .fresh-ink-focus-grid { grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(50dvh, 1.35fr) minmax(0,1fr); gap:.55rem; }
-  .fresh-ink-focus-grid:has(.fresh-ink-focus-work[hidden]) { grid-template-rows: minmax(0,1fr); }
-}
-@media(max-width:720px) {
-  .fresh-ink-focus-grid { grid-template-rows: minmax(62dvh, 1.6fr) minmax(0,1fr); }
-  .fresh-ink-focus .fresh-ink-viewport { min-height:50dvh; }
+  .fresh-ink-focus[open] { overflow-y:auto; }
+  .fresh-ink-focus-grid {
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto;
+    height:auto;
+    min-height:100%;
+    gap:.55rem;
+  }
+  .fresh-ink-focus .fresh-ink-viewport { min-height:50dvh; height:50dvh; flex:none; }
+  .fresh-ink-focus-work { overflow:visible; }
+  .fresh-ink-focus-work textarea { min-height:8rem; }
 }
 .fresh-ink-sheet { padding-inline-start: 1.9rem; }
 .fresh-ink-sheet > #lab-text { list-style: none; padding-inline-start: .55rem; }
