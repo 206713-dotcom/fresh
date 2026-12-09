@@ -188,7 +188,11 @@ makeKit = function () { const K = _makeKit(); if (!K.__marked) { K.__marked = 1;
 /* ---------- RM Revise's joint models, now as real 3D meshes ---------- */
 function facesGeo(faces, s) {
   const P = [], N = [], U = [];
-  faces.forEach(f => { const p = f.p.map(q => q.map(v => v * s)); for (let i = 1; i < p.length - 1; i++) [p[0], p[i], p[i + 1]].forEach(v => { P.push(v[0], v[1], v[2]); N.push(f.n[0], f.n[1], f.n[2]); U.push(0, 0); }); });
+  // the old drawings were painted back to front, so their corners run either way round: here every face is wound to match its normal, or the wrong-way ones are culled and show as holes
+  faces.forEach(f => { let p = f.p.map(q => q.map(v => v * s)); const n = f.n; let gx = 0, gy = 0, gz = 0;
+    for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length]; gx += (a[1] - b[1]) * (a[2] + b[2]); gy += (a[2] - b[2]) * (a[0] + b[0]); gz += (a[0] - b[0]) * (a[1] + b[1]); }
+    if (gx * n[0] + gy * n[1] + gz * n[2] < 0) p = p.slice().reverse();
+    for (let i = 1; i < p.length - 1; i++) [p[0], p[i], p[i + 1]].forEach(v => { P.push(v[0], v[1], v[2]); N.push(f.n[0], f.n[1], f.n[2]); U.push(0, 0); }); });
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2));
   return g;
 }
