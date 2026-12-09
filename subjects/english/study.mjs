@@ -7,7 +7,7 @@ import { setupTechniqueQuiz } from './technique-quiz.mjs?v=expanded';
 import { wireSectionQuiz } from './section-quiz.mjs?v=integrated';
 import { readAttempt, timeRemaining } from './exam.mjs';
 import { mountSelfMark } from './self-mark.mjs';
-import { mountPaperMocks } from './paper-mocks.mjs?v=numbered-lines';
+import { mountPaperMocks } from './paper-mocks.mjs?v=answer-label';
 
 const get = id => document.getElementById(id);
 const select = get('task');
@@ -375,6 +375,7 @@ function showAttempt() {
   select.disabled = Boolean(attempt);
   get('desk-new-question').disabled = select.disabled;
   editor.readOnly = Boolean(attempt && !active);
+  get('response-label').textContent = editor.readOnly ? 'Submitted response · read only' : 'Your response';
   resetPhoto();
   get('desk-clear').disabled = editor.readOnly;
   showSelfMark(task, attempt);
@@ -454,7 +455,12 @@ function showAttemptList() {
   }
 }
 
-attempt = readAttempt(read('active-attempt'), tasks);
+const savedAttempt = readAttempt(read('active-attempt'), tasks);
+if (savedAttempt?.submittedAt === null) {
+  if (timeRemaining(savedAttempt.endsAt)) attempt = savedAttempt;
+  else write('submitted:' + savedAttempt.task, JSON.stringify({...savedAttempt, submittedAt:savedAttempt.endsAt}), null);
+}
+if (savedAttempt && !attempt) write('active-attempt', 'null', null);
 const query = new URLSearchParams(location.search);
 const initialTask = attempt?.task ?? query.get('task') ?? (location.hash === '#notebook' ? read('last-practice') : null);
 if (tasks.some(item => item.id === initialTask)) select.value = initialTask;
