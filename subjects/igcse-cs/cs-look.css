@@ -119,7 +119,7 @@ body.sky.cs-igcse .ide-doc .notes .objectives label:hover { background: #fff; }
 
 /* sections: a numbered heading over each */
 body.sky.cs-igcse .ide-doc .notes .note { margin: 22px 0 0; padding: 24px 0 2px; border-top: 1px solid var(--ide-line); }
-body.sky.cs-igcse .ide-doc .notes .note h3 { display: flex; gap: 12px; align-items: baseline; }
+body.sky.cs-igcse .ide-doc .notes .note h3 { display: flex; gap: 12px; align-items: baseline; margin-bottom: 14px; font-size: clamp(24px, 3vw, 30px); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
 body.sky.cs-igcse .ide-doc .notes .note-num { flex: none; font: 300 1.15em/1 var(--q-display); font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--k) 78%, #000); }
 
 /* lesson text blocks: definition, key idea, labelled list, steps, sub-heading (built by prose() in app.js) */

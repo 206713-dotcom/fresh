@@ -217,7 +217,6 @@ function home() {
   const overall = Math.round(all.reduce((n, s) => n + s.mastery, 0) / all.length);
   const last = store.last && topicById(store.last.topic);
   const weakest = TOPICS.map((t, i) => [t, all[i]]).filter(([, s]) => s.correct > 0 || s.ticked > 0).sort((a, b) => a[1].mastery - b[1].mastery)[0];
-  const paperSecs = p => TOPICS.filter(t => t.paper === p).reduce((n, t) => n + t.subtopics.length, 0);
   const card = t => {
     const s = topicStats(t);
     return `<a class="topic-card t-${esc(t.id)}" href="${href('topic', t.id)}">
@@ -233,12 +232,6 @@ function home() {
       <p class="eyebrow">Cambridge IGCSE · 0478 · Exams 2026–2028</p>
       <h1>Computer Science,<br><em>one objective at a time.</em></h1>
       <p class="lead">All ten syllabus topics in order. Every idea explained, run live and tested, with every mark accounted for.</p>
-      <div class="lp-levels">
-        <a href="#topics"><i class="dot p1"></i><strong>Paper 1</strong><small>Computer systems</small><em>6 topics · ${paperSecs(1)} lessons</em></a>
-        <a href="#topics"><i class="dot p2"></i><strong>Paper 2</strong><small>Algorithms, programming &amp; logic</small><em>4 topics · ${paperSecs(2)} lessons</em></a>
-        <a href="${href('tools')}"><i class="dot sim"></i><strong>Simulations</strong><small>Run it yourself</small><em>${ALLTOOLS.length} live tools</em></a>
-        <a href="${href('exam')}"><i class="dot desk"></i><strong>Exam desk</strong><small>Pseudocode, SQL, scenarios</small><em>15-mark practice</em></a>
-      </div>
       <div class="hero-actions">
         ${last ? `<a class="btn btn-sun" href="${href('topic', last.id, store.last.tab || 'learn', store.last.sub || '')}">Continue: ${esc(last.title)} →</a>` : `<a class="btn btn-sun" href="${href('topic', '1')}">Start learning →</a>`}
         <a class="btn btn-ghost" href="${href('test')}">Level test</a>
