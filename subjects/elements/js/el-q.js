@@ -8,7 +8,9 @@
    question's id, <lesson>:x<template>.<seed>, is made the first time it is asked for, so it works everywhere a bank
    question does (tests, sets, mistakes). Every lesson with a practice generator has three templates built from it
    (x1 Easy, x2 Medium, x3 Hard); js/xq/<course>.js adds templates written as past-paper questions.
-   question: { d: 1 | 2 | 3, c: 0 for non-calculator, q: stem, f: svg figure, p: [part] } or a single part inline.
+   Challenge (d: 4) questions go beyond the syllabus in thinking, not in content: only what the lesson teaches, used in
+   ways an exam never asks. They sit after the others in a bank file, have a hint (h), and are left out of tests.
+   question: { d: 1 | 2 | 3 | 4, h: a hint, c: 0 for non-calculator, q: stem, f: svg figure, p: [part] } or a single part inline.
    part: { q, m: marks, n: [numbers] | e: 'expression in x', sf, dp, ord, a: answer (TeX), ms: [mark-scheme lines] }. */
 (function () {
   const EL = window.EL, esc = EL.esc, chev = '<span class="chev" aria-hidden="true">›</span>';
@@ -92,7 +94,7 @@
   };
   /* another question like this one: the same template, or for a written bank question one at its level */
   X.like = (x) => {
-    if (!x || !x.t) return null;
+    if (!x || !x.t || x.d > 3) return null;
     if (x.xk) return { k: 'bank', q: `${x.t}:x${x.xk}.${(Math.random() * 1e9) | 0}` };
     return X.at(x.t, x.d);
   };
@@ -123,7 +125,7 @@
     return { q: q.q, m, n: q.nums, e: q.expr, vars: q.vars, tol: q.tol, sf: q.sf, dp: q.dp, ord: q.ordered, diffConst: q.diffConst, a: q.a, ms: ms.length ? ms : [`$${q.a}$ [B1]`], how: q.how, c: exact(q) ? 0 : 1 };
   }
   B.of = (id, d) => (B.by[id] || []).map((k) => B.q[k]).filter((x) => !d || x.d === d);
-  EL.LEVEL = ['', 'Easy', 'Medium', 'Hard'];
+  EL.LEVEL = ['', 'Easy', 'Medium', 'Hard', 'Challenge'];
 
   /* generated questions: one or two worked steps count as Easy, three or more as Medium */
   EL.genLevel = (q) => q.d || (q.sol.length >= 3 ? 2 : 1);
@@ -287,6 +289,7 @@
         </header>
         ${stem && !single ? `<div class="qc-stem">${EL.mtext(say(stem))}</div>` : ''}
         ${x.f ? `<figure class="qc-fig">${x.f}</figure>` : ''}
+        ${x.h && mode !== 'test' ? `<details class="qc-hint"><summary>A hint</summary><div>${EL.mtext(x.h)}</div></details>` : ''}
         <ol class="qc-parts${single ? ' one' : ''}">${parts.map((p, i) => `
           <li class="qp" data-i="${i}">
             <div class="qp-q">${label(i, parts.length) ? `<span class="qp-l">${label(i, parts.length)}</span>` : ''}<div class="qp-t">${EL.mtext(say(single ? [stem, p.q].filter(Boolean).join(' ') : p.q))}</div><span class="qp-m">[${p.m || 1}]</span></div>

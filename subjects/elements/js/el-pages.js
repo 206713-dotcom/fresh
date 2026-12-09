@@ -315,7 +315,7 @@
   /* questions for a test: exam questions from each lesson in turn (easier first), topped up with generated ones */
   EL.pickTest = async function (ids, n, d, calc) {
     await EL.bank.load(ids);
-    const by = shuffle(ids).map((id) => ({ id, qs: shuffle(EL.bank.of(id).filter((x) => !d || x.d === d)).sort((a, b) => (calc ? 0 : (a.c === 0 ? 0 : 1) - (b.c === 0 ? 0 : 1))) }));
+    const by = shuffle(ids).map((id) => ({ id, qs: shuffle(EL.bank.of(id).filter((x) => (d ? x.d === d : x.d < 4))).sort((a, b) => (calc ? 0 : (a.c === 0 ? 0 : 1) - (b.c === 0 ? 0 : 1))) }));
     const out = [];
     for (let round = 0; out.length < n && round < 40; round++) {
       let added = false;

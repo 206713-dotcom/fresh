@@ -8,7 +8,7 @@
   const LECTURES = (EL.lectureIds = EL.topics.map((t) => t.id));
   const LEN = new Proxy(HAND, { get: (o, k) => o[k] || 10 });
   const VX_MEDIA = 'https://junyi-chai.github.io/fresh-media/subjects/elements/audio/vx/';
-  const V = (EL.V = '25');
+  const V = (EL.V = '26');
 
   /* written exercises for the lessons a generator cannot mark (proofs and constructions) */
   EL.written = {
@@ -520,7 +520,7 @@
     const written = (list) => list.map((w, k) => `<div class="card wq"><p class="wq-n">Question ${k + 1}</p><div class="wq-q">${EL.mtext(w.q)}</div><details><summary>Show a model answer</summary><div class="wq-a">${EL.mtext(w.a)}</div></details></div>`).join('') + '<p class="wq-tip">Write your answer on paper first, then compare it with the model, line by line.</p>';
     const onward = nextLesson ? `<p class="nextstep"><a class="pill" href="#t/${nextLesson.id}">Next lesson: ${esc(nextLesson.title)}</a></p>` : '';
     const more = (d) => !!EL.xq.at(t.id, d, 0);
-    const tabs = [1, 2, 3].map((d) => [String(d), EL.LEVEL[d], more(d) ? 'Endless exam questions' : has(d) ? `${has(d)} exam question${has(d) === 1 ? '' : 's'}` : 'Being written']).concat(gen ? [['q', 'Quick practice', 'Endless drill']] : []);
+    const tabs = [1, 2, 3].concat(has(4) ? [4] : []).map((d) => [String(d), EL.LEVEL[d], d === 4 ? 'Beyond the syllabus' : more(d) ? 'Endless exam questions' : has(d) ? `${has(d)} exam question${has(d) === 1 ? '' : 's'}` : 'Being written']).concat(gen ? [['q', 'Quick practice', 'Endless drill']] : []);
     if (!gen && !EL.bank.count(t.id) && wr) { pane.innerHTML = `<h2 class="sec-t">Written practice</h2>${written(wr)}${onward}`; return; }
     let lv = EL.get('el-lv', '2'); if (!tabs.some((x) => x[0] === lv)) lv = tabs[0][0];
     pane.innerHTML = `
@@ -542,7 +542,7 @@
       const nx = async () => { const it = EL.xq.at(t.id, d); if (!it) return; await EL.itemReady(it); if (!box.isConnected) return; k++; EL.qcard(box, it, { num: `Question ${k}`, link: false, next: 'Another question', uid: 'e' + d, onNext: nx, onDone: (sc, it2) => { EL.record(it2, sc); refresh(); }, focus: k > n0 + 1 }); };
       nx();
     };
-    const INTRO = ['', 'Short questions on one idea at a time, worth a mark or two each.', 'Exam questions in several parts, like most of a real paper.', 'The longest questions on a paper: several steps, and sometimes an idea from another lesson.'];
+    const INTRO = ['', 'Short questions on one idea at a time, worth a mark or two each.', 'Exam questions in several parts, like most of a real paper.', 'The longest questions on a paper: several steps, and sometimes an idea from another lesson.', 'Beyond the syllabus in thinking, not in content: only what this lesson teaches, used in ways an exam never asks. Take your time, open the hint if you are stuck, and read the mark scheme even when you are right.'];
     const levelPane = (d) => {
       const list = EL.bank.of(t.id, d);
       if (list.length) {
