@@ -348,13 +348,29 @@ page('privacy', 'Privacy & your data', 'What is saved in this browser, what is n
   R.querySelector('[data-pv="go"]').onclick = () => { const ids = [...box.querySelectorAll('input:checked')].map(i => i.value); if (!ids.length) { toast('Tick what you want to delete'); return; } const names = Privacy.groups().filter(g => ids.includes(g.id)).map(g => g.t.toLowerCase()).join(', '); askConfirm(`Delete ${names} from this browser? This cannot be undone.`, 'Delete', () => Privacy.wipe(ids)); };
 });
 
-/* ---------------- OWNER PANEL (opened from the search box with the owner's passphrase; only its SHA-256 is here) ---------------- */
-const OWNER = { salt: 'c39b4aac5d0fa246', hash: '04612da3cc85edda8f461dc6cf071d0ce3699973e6a0afec32afc2fa811bc9ad', len: 26 };
+/* ---------------- OWNER PANEL (opened from the search box with the owner's passphrase) ----------------
+   Only a slow salted hash of the passphrase is here (PBKDF2-SHA-256, 310 000 rounds), never the passphrase.
+   Five wrong tries lock the check for 5 minutes, doubling each time (up to a day). The panel locks itself after
+   10 minutes without a click, and keeps a short log of what was done. All of this is in this browser: the site has no server. */
+const OWNER = { salt: '52472df2432ac0a341c990786384a265', hash: '35ec978e18f176f328b2f892b58694e8c66fc8b7ae99a8ccb564d23fde5ae9e1', len: 26, rounds: 310000 };
+const OWNER_TRY = 'dt.owner.try', OWNER_LOG = 'dt.owner.log';
+const ownerRead = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
+const ownerWrite = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+const ownerNote = what => { const l = ownerRead(OWNER_LOG, []); l.unshift({ t: Date.now(), what: String(what).slice(0, 80) }); ownerWrite(OWNER_LOG, l.slice(0, 20)); };
 async function ownerCheck(text) {
   text = String(text || '').toLowerCase().replace(/[\u2010-\u2015\u2212]/g, '-').replace(/\s+/g, '');
   if (!text || text.length !== OWNER.len || !(window.crypto && crypto.subtle)) return false;
-  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(OWNER.salt + text));
-  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('') === OWNER.hash;
+  const tr = ownerRead(OWNER_TRY, {}), now = Date.now();
+  if (tr.until > now) { toast(`Too many wrong tries. Try again in ${Math.ceil((tr.until - now) / 60000)} min.`); return false; }
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(text), 'PBKDF2', false, ['deriveBits']);
+  const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode(OWNER.salt), iterations: OWNER.rounds }, key, 256));
+  const hex = [...bits].map(x => x.toString(16).padStart(2, '0')).join('');
+  let diff = hex.length ^ OWNER.hash.length; for (let i = 0; i < hex.length; i++) diff |= hex.charCodeAt(i) ^ OWNER.hash.charCodeAt(i % OWNER.hash.length);   // same time whatever matches
+  if (diff === 0) { ownerWrite(OWNER_TRY, {}); ownerNote('Unlocked'); return true; }
+  const n = (tr.n || 0) + 1, locks = tr.locks || 0;
+  if (n >= 5) { const mins = Math.min(1440, 5 * 2 ** locks); ownerWrite(OWNER_TRY, { n: 0, locks: locks + 1, until: now + mins * 60000 }); ownerNote(`Locked for ${mins} min after 5 wrong tries`); }
+  else ownerWrite(OWNER_TRY, { n, locks, until: 0 });
+  return false;
 }
 const OWNER_ITEMS = [
   { id: 'fr_admin', name: 'Admin frame', type: 'frame', value: 'admin', price: 0, active: 'false', desc: 'Only for the site owner.' },
@@ -368,22 +384,33 @@ async function ownerPanel() {
   const parse = (v, d) => { try { return typeof v === 'string' ? JSON.parse(v || 'null') || d : v || d; } catch (e) { return d; } };
   const ensureItems = () => { const rows = core().db.rows('shop'); OWNER_ITEMS.forEach(it => { if (!rows.some(r => r.id === it.id)) core().db.insert('shop', SH, it); }); };
   const setUser = patch => { const u = me(); if (u) core().db.update('users', 'uid', u.uid, patch); };
-  const b = openModal(`<p class="dl-kicker">Owner</p><h2>Admin panel</h2><div data-own></div>`, 'Admin panel');
-  const box = b.querySelector('[data-own]');
+  const b = openModal(`<div class="dl-own-head"><span class="dl-own-shield" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.6 7 9 4.1-1.4 7-4.7 7-9V6z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg></span><div><p class="dl-kicker">Owner</p><h2>Admin panel</h2></div>
+    <div class="dl-own-lock"><span class="dl-own-st"><i></i>Unlocked · locks in <b data-left>10:00</b></span><button type="button" class="dl-btn dl-ghost dl-sm" data-lock>Lock now</button></div></div><div data-own></div>`, 'Admin panel');
+  const box = b.querySelector('[data-own]'), IDLE = 10 * 60000; let last = Date.now();
+  const lock = why => { clearInterval(tick); if (b.isConnected) closeModal(); ownerNote(why); toast(why); };
+  const tick = setInterval(() => { if (!b.isConnected) { clearInterval(tick); return; } const left = IDLE - (Date.now() - last); if (left <= 0) { lock('Admin panel locked'); return; } const el = b.querySelector('[data-left]'); if (el) el.textContent = `${Math.floor(left / 60000)}:${String(Math.floor(left / 1000) % 60).padStart(2, '0')}`; }, 1000);
+  b.addEventListener('pointerdown', () => { last = Date.now(); }); b.addEventListener('keydown', () => { last = Date.now(); });
+  b.querySelector('[data-lock]').onclick = () => lock('Admin panel locked');
   const draw = () => {
     const bal = FP() ? FP().balance() : (Auth.S.user ? Auth.S.user.coins : 0);
-    box.innerHTML = `<div class="dl-card dl-own"><span class="dl-kicker">GIS Points</span><b class="dl-points">${fmt(bal)}</b>
+    const rows = core().db.rows('shop'), u0 = me(), owned = u0 ? parse(u0.owned, []).length : 0, log = ownerRead(OWNER_LOG, []);
+    box.innerHTML = `<div class="dl-own-stats"><div><span>GIS Points</span><b>${fmt(bal)}</b></div><div><span>Items owned</span><b>${owned} / ${rows.length}</b></div><div><span>Protection</span><b>On</b></div></div>
+      <div class="dl-own-grid"><div class="dl-card dl-own"><span class="dl-kicker">GIS Points</span><b class="dl-points">${fmt(bal)}</b>
       <div class="dl-row">${[1000, 10000, 100000].map(n => `<button type="button" class="dl-btn dl-sm" data-add="${n}">+${fmt(n)}</button>`).join('')}</div>
       <div class="dl-row"><label class="dl-grow"><span class="dl-vh">Amount</span><input type="number" min="1" step="1" data-amt placeholder="Any amount"></label><button type="button" class="dl-btn dl-sm" data-addc>Add</button></div></div>
       <div class="dl-card dl-own"><span class="dl-kicker">Shop</span><p class="dl-small dl-muted">Own every avatar, frame, title and theme, then equip what you like in the shop.</p><div class="dl-row"><button type="button" class="dl-btn dl-sm" data-all>Unlock everything</button></div></div>
       <div class="dl-card dl-own"><span class="dl-kicker">Admin look</span><div class="dl-row">${Game.avatar({ frame: 'fr_admin' }, Auth.S.user ? Auth.S.user.name : 'A', 56)}<p class="dl-small dl-muted dl-grow">The Admin frame and the "Blueprint Admin" title. Nobody else can get them.</p></div>
-      <div class="dl-row"><button type="button" class="dl-btn dl-sm" data-wear>Wear the Admin frame and title</button><button type="button" class="dl-btn dl-ghost dl-sm" data-off>Take them off</button></div></div>`;
+      <div class="dl-row"><button type="button" class="dl-btn dl-sm" data-wear>Wear the Admin frame and title</button><button type="button" class="dl-btn dl-ghost dl-sm" data-off>Take them off</button></div></div>
+      <div class="dl-card dl-own"><span class="dl-kicker">Security</span><ul class="dl-own-sec"><li>Passphrase kept only as a slow salted hash</li><li>5 wrong tries lock it for 5 minutes, then longer</li><li>This panel locks after 10 minutes idle</li><li>Nothing leaves this browser</li></ul></div></div>
+      <div class="dl-card dl-own"><div class="dl-row dl-between"><span class="dl-kicker">Activity on this device</span><button type="button" class="dl-btn dl-ghost dl-sm" data-clearlog>Clear</button></div>
+      <ol class="dl-own-log">${log.length ? log.slice(0, 8).map(x => `<li><time>${new Date(x.t).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</time><span>${esc(x.what)}</span></li>`).join('') : '<li><span>Nothing yet.</span></li>'}</ol></div>`;
   };
-  const done = async msg => { await Auth.reload(); Game.refresh(); refreshAll(); draw(); toast(msg); };
+  const done = async msg => { ownerNote(msg); await Auth.reload(); Game.refresh(); refreshAll(); draw(); toast(msg); };
   ensureItems(); await Auth.reload(); draw();
   box.onclick = async e => {
     const t = e.target.closest('button'); if (!t) return;
     try {
+      if (t.dataset.clearlog !== undefined) { ownerWrite(OWNER_LOG, []); draw(); return; }
       if (t.dataset.add || t.dataset.addc !== undefined) {
         const n = t.dataset.add ? +t.dataset.add : Math.floor(+box.querySelector('[data-amt]').value);
         if (!Number.isSafeInteger(n) || n < 1) { toast('Type a whole number'); return; }

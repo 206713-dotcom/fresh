@@ -664,3 +664,18 @@ body.dl-maxed { overflow: hidden; }
 .dl-fr-aurora { background: linear-gradient(135deg, #0b1f3a, #34d399 35%, #818cf8 65%, #0b1f3a); box-shadow: 0 0 10px rgba(52, 211, 153, .5); }
 .dl-fr-diamond { background: conic-gradient(from 0deg, #ecfeff, #67e8f9, #ffffff, #a5f3fc, #f0abfc, #ecfeff, #67e8f9, #ecfeff); box-shadow: 0 0 0 2px #a5f3fc, 0 0 16px rgba(103, 232, 249, .7); }
 .dl-fr-supernova { background: radial-gradient(circle, #fff 0 40%, #fde68a 50%, #fb7185 62%, #8b5cf6 76%, #1e1b4b 90%); box-shadow: 0 0 0 2px #fde68a, 0 0 22px rgba(251, 113, 133, .8); }
+/* owner panel */
+.dl-own-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: -4px 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--dl-line); }
+.dl-own-head h2 { margin: 0; } .dl-own-head .dl-kicker { margin: 0; }
+.dl-own-shield { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--dl-blue2); color: #fff; }
+.dl-own-lock { margin-left: auto; margin-right: 34px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.dl-own-st { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--dl-ink2, #475569); font-variant-numeric: tabular-nums; }
+.dl-own-st i { width: 9px; height: 9px; border-radius: 50%; background: #16a34a; }
+.dl-own-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.dl-own-stats div { display: grid; gap: 2px; padding: 10px 12px; border-radius: 12px; background: var(--dl-bsoft); border: 1px solid var(--dl-line2); }
+.dl-own-stats span { font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--dl-blue2); }
+.dl-own-stats b { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.dl-own-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0 12px; }
+.dl-own-sec { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13.5px; }
+.dl-own-log { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13.5px; }
+.dl-own-log li { display: flex; gap: 10px; } .dl-own-log time { flex: none; width: 108px; color: var(--dl-ink2, #64748b); font-variant-numeric: tabular-nums; }
