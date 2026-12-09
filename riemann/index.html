@@ -11,15 +11,23 @@
 <script src="../gis-points.js?v=13"></script>
 <link rel="stylesheet" href="../beyond/fonts.css?v=b3">
 <link rel="stylesheet" href="../beyond/katex-core.css?v=b3">
-<link rel="stylesheet" href="rh.css?v=5">
+<link rel="stylesheet" href="rh.css?v=6">
+<script>
+/* The entrance film plays on the first visit of a browser session (or with #enter), as Chemistry's. */
+(function () { var h = location.hash.slice(1), seen = false, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try { seen = !!sessionStorage.getItem('rh.intro'); } catch (e) {}
+  if (!still && (h === 'enter' || (!h && !seen))) document.documentElement.classList.add('intro'); })();
+</script>
 <script defer src="../beyond/js/katex.min.js?v=b3"></script>
 <script defer src="js/rh-math.js?v=1"></script>
 <script defer src="js/rh-cinema.js?v=1"></script>
 <script defer src="js/rh-film.js?v=4"></script>
 <script defer src="js/rh-intro.js?v=3"></script>
 <script defer src="js/rh-figs.js?v=3"></script>
+<script defer src="js/rh-enter.js?v=1"></script>
 </head>
 <body>
+<div id="rh-enter" aria-hidden="true"><canvas></canvas><p class="cap"><b></b><span></span></p><button type="button" class="skip-in" tabindex="-1">Skip</button></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <a class="home" href="../" aria-label="Back to the Fresh homepage" title="Back to Fresh"><span class="arr" aria-hidden="true">←</span><img src="../fresh-bright.svg" width="28" height="28" alt=""><span>Fresh</span></a>
