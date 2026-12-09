@@ -111,7 +111,10 @@ function showDeskPane(pane) {
 }
 
 for (const button of deskButtons) {
-  button.addEventListener('click', () => showDeskPane(button.dataset.deskPane));
+  button.addEventListener('click', () => {
+    if (button.dataset.deskPane === 'write') focusDeskEditor();
+    else showDeskPane('source');
+  });
 }
 showDeskPane('source');
 deskSwitch.hidden = false;
