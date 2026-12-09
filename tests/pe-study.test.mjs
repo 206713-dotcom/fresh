@@ -14,7 +14,9 @@ test('PE question IDs, answers, marking points and lesson links are valid', () =
     for (const question of bank) {
       assert.ok(question.prompt.trim());
       assert.ok(units[question.unit]);
-      assert.ok(lesson.includes('id="lesson-' + (question.unit + 1) + '"'));
+      // Question links use #lesson-(unit + 1); the lesson that replaced it carries data-was.
+      assert.ok(lesson.includes('data-was="lesson-' + (question.unit + 1) + '"'));
+      assert.ok(lesson.includes('data-quiz="' + question.unit + '"'));
     }
   }
   for (const { options, answer, explanation } of mcqs) {
