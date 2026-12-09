@@ -366,7 +366,7 @@
         };
       });
       const sh = card.querySelector('.qc-show');
-      sh.onclick = () => { P.forEach((el, i) => { if (st.got[i] == null || !st.auto[i]) reveal(i); }); sh.hidden = true; if (o.onMiss && typed) o.onMiss(-1); };
+      sh.onclick = () => { P.forEach((el, i) => { if (st.got[i] == null || !st.auto[i]) reveal(i); }); sh.hidden = true; const pp = card.querySelector('.qc-paper'); if (pp) pp.hidden = true; if (o.onMiss && typed) o.onMiss(-1); };
       const nx = card.querySelector('.qc-next'); if (nx && o.onNext) nx.onclick = o.onNext;
       const mo = card.querySelector('.qc-more');
       if (mo) mo.onclick = async () => { const it2 = X.like(x); if (!it2) return; await EL.itemReady(it2); EL.qcard(host, it2, Object.assign({}, o, { state: undefined, focus: true })); host.scrollIntoView({ block: 'nearest', behavior: EL.reduced() ? 'auto' : 'smooth' }); };

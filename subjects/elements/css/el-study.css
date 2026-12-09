@@ -594,6 +594,9 @@
 .qa-done .qa-keys { display: none !important; }
 .qa-pv { flex-basis: 100%; min-height: 0; color: var(--gray2); font-size: 18px; }
 .qa-pv:empty { display: none; }
+.qa-pv > span { margin-right: 6px; font-size: 13px; }
+.qa-f { align-items: flex-start; }
+.qa-f > .pill { flex: 0 0 auto; }
 .qa .q-in:disabled { color: var(--ink); opacity: 1; background: #f5f5f7; }
 .qp.ok .qa .q-in { background: #f3fbf5; }
 

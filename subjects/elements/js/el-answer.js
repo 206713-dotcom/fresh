@@ -187,7 +187,7 @@
     const draw = () => {
       if (!pv) return;
       const v = ins[0].value.trim(), t = v && /[\^/*()a-zA-Zπ√]/.test(v) ? EL.typedTex(v) : null;
-      pv.innerHTML = t ? '= ' + EL.tex(t) : '';
+      pv.innerHTML = t ? '<span>Reads as</span> ' + EL.tex(t) : '';
     };
     f.addEventListener('focusin', (e) => { if (e.target.classList.contains('q-in')) at = e.target; });
     f.addEventListener('input', draw);
