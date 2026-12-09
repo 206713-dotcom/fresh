@@ -246,7 +246,7 @@ def selected_questions(data, code, tier, period, component, syllabus="0580"):
             continue
         if period.isdecimal() and year != int(period):
             continue
-        for ref, marks, source_page, codes in paper["questions"]:
+        for ref, marks, source_page, codes, *_ in paper["questions"]:
             key = (year, session, variant, ref)
             if code in codes and key not in seen:
                 seen.add(key)

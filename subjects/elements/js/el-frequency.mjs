@@ -73,7 +73,7 @@ function tally(papers) {
   const seen = new Set();
   let taggedMarks = 0;
   for (const paper of papers) {
-    for (const [ref, marks, page, codes] of paper.questions) {
+    for (const [ref, marks, page, codes, msPage] of paper.questions) {
       const key = paperKey(paper) + ':' + ref;
       if (seen.has(key)) continue;
       seen.add(key);
@@ -86,7 +86,7 @@ function tally(papers) {
         const stats = bySkill.get(code);
         stats.marks += credit;
         stats.papers.add(paper);
-        stats.questions.push({ paper, ref, marks, page, credit });
+        stats.questions.push({ paper, ref, marks, page, msPage, credit });
       }
     }
   }
@@ -100,13 +100,22 @@ function bandFor(marks, total) {
   return marks ? 'low' : 'unseen';
 }
 
-function questionRow({ paper, ref, marks, page, credit }, syllabus) {
+/* the question, and beside it the page of the mark scheme where its answer starts */
+function questionRow({ paper, ref, marks, page, msPage, credit }, syllabus) {
   const row = element('li', '', 'frequency-question');
   const label = paperLabel(paper, syllabus);
   const target = link('Q' + ref, paperUrl(paper, 'qp', syllabus, page));
   target.setAttribute('aria-label', 'Question ' + ref + ', ' + label);
+  const links = element('span', '', 'frequency-links');
+  links.append(target);
+  if (msPage) {
+    const scheme = link('Mark scheme p.' + msPage, paperUrl(paper, 'ms', syllabus, msPage));
+    scheme.className = 'frequency-ms';
+    scheme.setAttribute('aria-label', 'Mark scheme for question ' + ref + ', page ' + msPage);
+    links.append(scheme);
+  }
   const detail = plural(marks, 'mark') + (credit < marks ? ' · ' + fmt(credit) + ' credited to this concept' : '');
-  row.append(target, element('span', label, 'frequency-meta'), element('span', detail));
+  row.append(links, element('span', label, 'frequency-meta'), element('span', detail));
   return row;
 }
 
@@ -176,7 +185,7 @@ function coreLesson(code) {
 export async function mountFrequency(panel, course) {
   const addMaths = course === 'am';
   const syllabus = addMaths ? '0606' : '0580';
-  const dataset = addMaths ? 'reviewed-papers-0606.json?v=2' : 'reviewed-papers.json?v=3';
+  const dataset = addMaths ? 'reviewed-papers-0606.json?v=3' : 'reviewed-papers.json?v=4';
   const response = await fetch(new URL('../data/' + dataset, import.meta.url));
   if (!response.ok) throw new Error('Reviewed papers HTTP ' + response.status);
   const data = await response.json();

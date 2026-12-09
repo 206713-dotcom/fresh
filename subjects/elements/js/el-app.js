@@ -636,7 +636,7 @@
         <p class="frequency-status" role="status">Loading reviewed papers…</p>
       </section>`;
     const panel = $('.frequency', view);
-    import('./el-frequency.mjs?v=10')
+    import('./el-frequency.mjs?v=11')
       .then(({ mountFrequency }) => mountFrequency(panel, c))
       .catch(() => {
         const status = $('.frequency-status', panel);
