@@ -65,8 +65,8 @@ test('evaluation reports error and agreement while rejecting leaked passage grou
   const input = {
     rubricVersion, markerVersion:'test model', calibrationGroups:['training'],
     cases:[
-      { id:'a', task:'comprehension', passageGroup:'test A', reference:'fixture A', human:[4], model:[2], repeat:[2] },
-      { id:'b', task:'comprehension', passageGroup:'test B', reference:'fixture B', human:[3], model:[3], repeat:[4] },
+      { id:'a', task:'comprehension', passageGroup:'test A', reference:'fixture A', human:[1,3,0,0,0,0], model:[1,1,0,0,0,0], repeat:[1,1,0,0,0,0] },
+      { id:'b', task:'comprehension', passageGroup:'test B', reference:'fixture B', human:[1,2,0,0,0,0], model:[1,2,0,0,0,0], repeat:[1,3,0,0,0,0] },
     ],
   };
   assert.deepEqual(evaluateMarking(input).tasks.comprehension, {
@@ -74,7 +74,7 @@ test('evaluation reports error and agreement while rejecting leaked passage grou
     meanAbsoluteError:1, meanSignedError:-1, repeatCases:2, repeatExact:1,
   });
   assert.throws(() => evaluateMarking({ ...input, calibrationGroups:['test A'] }), /held-out/);
-  assert.throws(() => evaluateMarking({ ...input, cases:[{ ...input.cases[0], model:[5] }] }), /criterion marks/);
+  assert.throws(() => evaluateMarking({ ...input, cases:[{ ...input.cases[0], model:[2,0,0,0,0,0] }] }), /criterion marks/);
 });
 
 test('the expanded bank has 400 questions per workspace and valid timed-task links', async () => {
@@ -146,5 +146,32 @@ test('generated English passages have enough material for multi-point analysis',
     const minimum = section === 'poetry' ? 90 : 180;
     assert.ok(questions.every(task => task.passage.split(/\s+/).length >= minimum));
     assert.ok(quizQuestion('literature', section, 0).passage.split(/\s+/).length >= minimum);
+  }
+});
+
+test('Question 1 has 400 distinct six-part sets with answers that total 20 marks', () => {
+  const bank = tasks.filter(task => task.group === 'Question 1 · Comprehension (A–F)');
+  assert.equal(bank.length, 400);
+  assert.equal(new Set(bank.map(task => task.prompt)).size, 400);
+  for (const task of [...bank, tasks.find(task => task.id === 'comprehension')]) {
+    const letters = text => [...text.matchAll(/^\(([a-f])\)/gm)].map(match => match[1]).join('');
+    assert.equal(letters(task.prompt), 'abcdef');
+    assert.equal(letters(task.example), 'abcdef');
+    assert.deepEqual(task.criteria.map(([, marks]) => marks), [1, 4, 2, 2, 6, 5]);
+    assert.ok(countWords(task.source) >= 240);
+  }
+});
+
+test('the mock catalogue has 51 complete 80-mark papers per component', async () => {
+  const { paperMocks } = await import('../subjects/english/paper-mock-data.mjs');
+  assert.equal(new Set(paperMocks.map(paper => paper.id)).size, 102);
+  for (const kind of ['p1', 'p2']) assert.equal(paperMocks.filter(paper => paper.kind === kind).length, 51);
+  for (const paper of paperMocks) {
+    assert.equal(paper.questions.reduce((total, question) => total + question.marks, 0), 80);
+    for (const question of paper.questions) {
+      assert.ok(question.review && (question.prompt || question.options?.length === 4));
+      if (question.source === 'both') assert.ok(paper.sources.A && paper.sources.B);
+      else if (question.source) assert.ok(paper.sources[question.source]);
+    }
   }
 });

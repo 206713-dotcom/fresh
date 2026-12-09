@@ -1,5 +1,6 @@
+import { renderQuestionPrompt } from './question-parts.mjs';
 import { groupedQuestions, setupClearWriting, setupNewQuestion } from './question-controls.mjs?v=question-bank';
-import { countWords, papers, rubricVersion, tasks } from './practice.mjs?v=section-bank';
+import { countWords, papers, rubricVersion, tasks } from './practice.mjs?v=q1-bank';
 import { setupLearningTools, setupNotebook, setupReadingLab, updateMetrics } from './learning.mjs?v=notebook-followup';
 import { read, write as writeStorage } from './storage.mjs';
 import { setupWorkshop } from './workshop.mjs?v=notebook-followup';
@@ -7,7 +8,7 @@ import { setupTechniqueQuiz } from './technique-quiz.mjs?v=expanded';
 import { wireSectionQuiz } from './section-quiz.mjs?v=integrated';
 import { readAttempt, timeRemaining } from './exam.mjs';
 import { mountSelfMark } from './self-mark.mjs';
-import { mountPaperMocks } from './paper-mocks.mjs?v=answer-label';
+import { mountPaperMocks } from './paper-mocks.mjs?v=paper-catalogue';
 
 const get = id => document.getElementById(id);
 const select = get('task');
@@ -151,7 +152,7 @@ function showTask() {
   task = tasks.find(item => item.id === select.value) ?? tasks[0];
   get('task-title').textContent = task.title;
   get('task-meta').textContent = (task.paper === 'p1' ? 'Paper 1' : 'Paper 2') + ' · Question ' + task.number + ' · ' + task.marks + ' practice marks';
-  get('prompt').textContent = task.prompt;
+  renderQuestionPrompt(get('prompt'), task.prompt);
   get('task-objectives').textContent = 'Assessment objectives · ' + task.objectives.join(', ');
   get('rubric-version').textContent = rubricVersion;
   get('specimen-scheme').href = papers.find(paper => paper.id === task.paper).markScheme;
