@@ -8,8 +8,9 @@
   <link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
   <link rel="stylesheet" href="study.css?v=pe-upgrades">
-  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="studio.css?v=technique">
   <script type="module" src="studio.mjs"></script>
+  <script type="module" src="technique.mjs"></script>
   <link rel="stylesheet" href="../history.css">
 <link rel="stylesheet" href="../history-devices.css">
 <link rel="stylesheet" href="../history-theme.css">
@@ -61,7 +62,7 @@
       <p>Analyse movement, investigate results and decide what a performer should do next.</p>
     </header>
     <nav class="pe-studio-tabs" aria-label="Performance lab tools">
-      <a href="#movement">Movement analysis</a><a href="#data">Data drills</a><a href="#coaching">Coaching case</a><a href="#diagnostic">Diagnostic</a><a href="#review">Exam review</a>
+      <a href="#movement">Movement analysis</a><a href="#technique">Technique check</a><a href="#data">Data drills</a><a href="#coaching">Coaching case</a><a href="#diagnostic">Diagnostic</a><a href="#review">Exam review</a>
     <a href="../../study-workspaces/?subject=pe#movement">Movement footage and analysis</a>
 </nav>
     <section class="pe-studio-body" id="movement" aria-labelledby="movement-title">
@@ -99,6 +100,18 @@
           </svg><p>Put arousal on the horizontal axis and performance on the vertical axis. Performance rises toward an optimum and then falls. An over-aroused performer sits on the descending right-hand part of the curve.</p></details>
         <p>Draw a third-class lever for a biceps curl and mark the pivot, effort and load.</p>
         <details class="pe-worked"><summary>Check the lever</summary><p>From the elbow toward the hand, mark the fulcrum at the elbow, the effort from the biceps near the elbow and the load at the hand.</p></details>
+      </article>
+    </section>
+    <section class="pe-studio-body" id="technique" aria-labelledby="technique-title">
+      <article class="pe-panel pe-tq">
+        <div class="pe-tq-head"><h2 id="technique-title" tabindex="-1">Technique check</h2><p id="tq-streak"></p></div>
+        <p>A performer from one of the IGCSE practical activities is making a technique error. Find the body part, say what is wrong, then choose the fix.</p>
+        <div class="pe-tq-stage">
+          <figure class="pe-tq-figure"><svg id="tq-svg" role="img" aria-labelledby="tq-svg-title"><title id="tq-svg-title">Performer with a technique fault</title></svg><figcaption id="tq-activity"></figcaption></figure>
+          <div><p id="tq-step" class="pe-tq-step"></p><div id="tq-choices" class="pe-tq-choices"></div><p id="tq-feedback" role="status"></p></div>
+        </div>
+        <div id="tq-result" class="pe-tq-result" hidden tabindex="-1"></div>
+        <div class="pe-actions"><button id="tq-next" class="pe-button" type="button">New performer</button></div>
       </article>
     </section>
     <section class="pe-studio-body" id="data" aria-labelledby="data-title">
