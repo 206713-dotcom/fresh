@@ -208,7 +208,7 @@
         <ol class="hm-how">${[['First look', 'The whole lecture in a few sentences, before any detail.'], ['Notes, studies and diagrams', 'Every concept the syllabus asks for, with the key studies and evaluation that earn the top marks.'], ['Live model or film', 'A model you can change, or a short film, on the lectures marked Live or Film.'], ['What earns the marks', 'The wording mark schemes reward, with a mode that hides the answers.'], ['Check yourself', 'Multiple choice, short answers marked on your device, and an essay question with a plan.']].map((x, i) => `<li><b>${i + 1}</b><h3>${x[0]}</h3><p>${x[1]}</p></li>`).join('')}</ol></section>
       <section class="hm-sec"><header><p class="kicker">Four stages, one straight path</p><h2>Start where you are.</h2></header><div id="hmResume"></div>
         <div class="hm-stages" id="hmStages"></div></section>
-      <footer class="hm-foot"><a href="#sociology">All lectures</a><a href="#studies">Key studies</a><a href="#models">Live models</a><a href="#films">Films</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quick quiz</a><a href="#definitions">Definitions</a><a href="#coverage">Syllabus coverage</a><a href="#record">Your record</a><a href="#about-us">About this site</a><a href="../../">All Fresh subjects</a></footer>`;
+      <footer class="hm-foot"><a href="#sociology">All lectures</a><a href="#studies">Key studies</a><a href="#models">Live models</a><a href="#films">Films</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quick quiz</a><a href="#dictionary">Dictionary</a><a href="#coverage">Syllabus coverage</a><a href="#record">Your record</a><a href="#about-us">About this site</a><a href="../../">All Fresh subjects</a></footer>`;
     host.addEventListener('click', e => {
       const lab = e.target.closest('[data-lab]'); if (lab) { labAt = +lab.dataset.lab; Widgets.clear(); labMount(); Snd.tick(); return; }
       const fp = e.target.closest('[data-filmpick]'); if (fp) { filmAt = fp.dataset.filmpick; filmMount(); Snd.tick(); return; }
@@ -363,33 +363,45 @@
     $('#stStage').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (!b) return; only = only === b.dataset.st ? null : b.dataset.st; $$('#stStage .chip').forEach(c => c.classList.toggle('is-on', c.dataset.st === only)); draw(); });
   }
 
-  function vDefs() {
-    document.title = 'Definitions · Fresh Sociology';
-    view.innerHTML = `<div class="page">${crumbs([['#sociology', 'Sociology'], ['', 'Definitions']])}<header class="page-head"><h1>Definitions</h1><p>Every definition from every lecture. These are the ones worth learning word for word. Prefer cards? Try the <a href="#flashcards">flashcards</a>.</p></header>
-      <div class="filterbar"><input id="defFilter" type="search" placeholder="Filter definitions" aria-label="Filter definitions" autocomplete="off">${IDX.stages.map(S => `<a class="chip" href="#definitions" data-jump="defs-${S.id}" style="${hue(S)}">${S.label}</a>`).join('')}</div>
-      <div class="defs">${IDX.stages.map(S => `<section id="defs-${S.id}" style="${hue(S)}"><h2>${S.label}</h2><div class="def-list" data-defs="${S.id}"><p class="def-wait">Loading the ${S.label} definitions…</p></div></section>`).join('')}</div></div>`;
-    const input = $('#defFilter'), apply = () => { const q = input.value.trim().toLowerCase(); $$('.def-item').forEach(a => a.hidden = !!q && !a.dataset.t.includes(q)); $$('.defs section').forEach(x => x.hidden = !!q && !$$('.def-item:not([hidden])', x).length); };
+  let DICT = null;
+  function vDict() {
+    document.title = 'Dictionary · Fresh Sociology';
+    view.innerHTML = `<div class="page">${crumbs([['#sociology', 'Sociology'], ['', 'Dictionary']])}<header class="page-head"><h1>Dictionary</h1><p>Every key term, topic by topic, worded the way the mark scheme rewards. Learn them word for word, or turn them into <a href="#flashcards">flashcards</a>.</p></header>
+      <div class="filterbar"><input id="defFilter" type="search" placeholder="Search the dictionary" aria-label="Search the dictionary" autocomplete="off">${IDX.stages.map(S => `<a class="chip" href="#dictionary" data-jump="dict-${S.id}" style="${hue(S)}">${S.label}</a>`).join('')}</div>
+      <div class="defs" id="dictBox"><p class="def-wait">Loading the dictionary…</p></div></div>`;
+    const input = $('#defFilter'), apply = () => { const q = input.value.trim().toLowerCase(); $$('.def-item').forEach(a => a.hidden = !!q && !a.dataset.t.includes(q)); $$('.dict-topic, .defs > section').forEach(x => x.hidden = !!q && !$$('.def-item:not([hidden])', x).length); };
     input.addEventListener('input', apply);
-    IDX.stages.forEach(S => { const box = $(`[data-defs="${S.id}"]`); stageData(S).then(() => { if (!here('definitions') || !box.isConnected) return; const items = S.all.flatMap(l => (l.defs || []).map(d => `<a class="def-item panel" href="#${l.id}" data-t="${esc((plain(d[0]) + ' ' + plain(d[1])).toLowerCase())}"><b>${inline(d[0])}</b><span>${inline(d[1])}</span><i>${S.label} ${l.code} · ${esc(l.title)}</i></a>`)); box.innerHTML = items.join('') || '<p class="def-wait">None yet.</p>'; apply(); }).catch(() => { box.innerHTML = '<p class="def-wait">These definitions did not load.</p>'; }); });
+    (DICT ? Promise.resolve(DICT) : fetch('data/dictionary.json?v=dict1').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => DICT = d)).then(d => {
+      if (!here('dictionary') && !here('definitions')) return;
+      $('#dictBox').innerHTML = IDX.stages.map(S => `<section id="dict-${S.id}" style="${hue(S)}"><h2>${S.label}</h2>${S.topics.map(T => { const list = d[`${S.id}-${T.n}`] || []; return list.length ? `<div class="dict-topic"><h3>Topic ${T.n} · ${esc(T.title)}</h3><div class="def-list">${list.map(x => `<div class="def-item panel" data-t="${esc((x.t + ' ' + x.d).toLowerCase())}"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div>`).join('')}</div></div>` : ''; }).join('')}</section>`).join('');
+      apply();
+    }).catch(() => { $('#dictBox').innerHTML = '<p class="def-wait">The dictionary did not load. Check your connection.</p>'; });
   }
 
   function vCards() {
     document.title = 'Flashcards · Fresh Sociology';
-    let stage = store.get('soc.fcStage', 'igcse'); if (!STAGE[stage]) stage = IDX.stages[0].id;
-    view.innerHTML = `<div class="page">${crumbs([['#sociology', 'Sociology'], ['', 'Flashcards']])}<header class="page-head"><h1>Flashcards</h1><p>Every definition on the site, one card at a time. Say the definition out loud, then flip the card to check. Keys: space to flip, arrows to move.</p></header>
-      <div class="quiz-top"><span class="seg" id="fcStage">${IDX.stages.map(S => `<button type="button" data-v="${S.id}" class="${S.id === stage ? 'is-on' : ''}">${S.label}</button>`).join('')}</span><button type="button" class="chip" id="fcShuffle">Shuffle</button></div>
+    let stage = store.get('soc.fcStage', 'igcse'); if (stage !== 'mine' && !STAGE[stage]) stage = IDX.stages[0].id;
+    view.innerHTML = `<div class="page">${crumbs([['#sociology', 'Sociology'], ['', 'Flashcards']])}<header class="page-head"><h1>Flashcards</h1><p>Every definition on the site, one card at a time, plus cards you make yourself. Say the definition out loud, then flip the card to check. Keys: space to flip, arrows to move.</p></header>
+      <div class="quiz-top"><span class="seg" id="fcStage">${IDX.stages.map(S => `<button type="button" data-v="${S.id}" class="${S.id === stage ? 'is-on' : ''}">${S.label}</button>`).join('')}<button type="button" data-v="mine" class="${stage === 'mine' ? 'is-on' : ''}">My cards</button></span><button type="button" class="chip" id="fcShuffle">Shuffle</button></div>
       <div class="fc-wrap"><button type="button" class="fc" id="fc" aria-live="polite"><div class="fc-in"><div class="fc-face fc-front"><span class="fc-meta"></span><b>Loading…</b></div><div class="fc-face fc-back"><span class="fc-meta"></span><span></span></div></div></button>
-      <div class="fc-ctl"><button type="button" class="chip" data-fc="-1">← Back</button><span class="fc-count" id="fcCount"></span><button type="button" class="chip" data-fc="1">Next →</button></div></div></div>`;
+      <div class="fc-ctl"><button type="button" class="chip" data-fc="-1">← Back</button><span class="fc-count" id="fcCount"></span><button type="button" class="chip" data-fc="1">Next →</button></div></div>
+      <section class="fc-make panel" aria-labelledby="fcMakeH"><h2 id="fcMakeH">Make your own cards</h2><p>Write a term or question on the front and the answer on the back. Your cards are saved on this device only. Study them under <b>My cards</b>.</p>
+        <form id="fcForm"><label>Front<input id="fcFront" maxlength="200" required autocomplete="off"></label><label>Back<textarea id="fcBack" maxlength="600" rows="3" required></textarea></label><button class="btn" type="submit">Add card</button></form>
+        <ol class="fc-mine" id="fcMine"></ol></section></div>`;
     let deck = [], at = 0;
-    const show = () => { const c = $('#fc'); if (!c) return; c.classList.remove('is-flip'); if (!deck.length) { $('.fc-front b', c).textContent = 'No cards yet for this stage.'; $('#fcCount').textContent = ''; return; } const [d, L] = deck[at]; $('.fc-front b', c).innerHTML = inline(d[0]); $$('.fc-meta', c).forEach(m => m.textContent = `${L.stage.label} ${L.code} · ${L.title}`); setTimeout(() => { $('.fc-back span:last-child', c).innerHTML = inline(d[1]); }, 120); $('#fcCount').textContent = `${at + 1} of ${deck.length}`; };
-    const load = () => stageData(STAGE[stage]).then(() => { if (!here('flashcards')) return; deck = STAGE[stage].all.flatMap(L => (L.defs || []).map(d => [d, L])); at = 0; show(); }).catch(() => { });
+    const show = () => { const c = $('#fc'); if (!c) return; c.classList.remove('is-flip'); if (!deck.length) { $('.fc-front b', c).textContent = stage === 'mine' ? 'No cards yet. Make one below.' : 'No cards yet for this stage.'; $$('.fc-meta', c).forEach(m => m.textContent = ''); $('#fcCount').textContent = ''; return; } const [d, L] = deck[at]; $('.fc-front b', c).innerHTML = inline(d[0]); $$('.fc-meta', c).forEach(m => m.textContent = L ? `${L.stage.label} ${L.code} · ${L.title}` : 'My card'); setTimeout(() => { $('.fc-back span:last-child', c).innerHTML = inline(d[1]); }, 120); $('#fcCount').textContent = `${at + 1} of ${deck.length}`; };
+    const mine = () => store.get('soc.myCards', []);
+    const list = () => { $('#fcMine').innerHTML = mine().map((c, i) => `<li><b>${esc(c[0])}</b><span>${esc(c[1])}</span><button type="button" class="chip" data-del="${i}" aria-label="Delete card: ${esc(c[0])}">Delete</button></li>`).join(''); };
+    const load = () => stage === 'mine' ? (deck = mine().map(c => [c, null]), at = 0, show()) : stageData(STAGE[stage]).then(() => { if (!here('flashcards')) return; deck = STAGE[stage].all.flatMap(L => (L.defs || []).map(d => [d, L])); at = 0; show(); }).catch(() => { });
     $('#fcStage').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; stage = b.dataset.v; store.set('soc.fcStage', stage); $$('#fcStage button').forEach(x => x.classList.toggle('is-on', x === b)); load(); });
     $('#fcShuffle').addEventListener('click', () => { for (let i = deck.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [deck[i], deck[j]] = [deck[j], deck[i]]; } at = 0; show(); Snd.tick(); });
     $('#fc').addEventListener('click', () => { $('#fc').classList.toggle('is-flip'); Snd.tick(); });
     view.addEventListener('click', e => { const b = e.target.closest('[data-fc]'); if (!b || !deck.length) return; at = (at + +b.dataset.fc + deck.length) % deck.length; show(); });
     const key = e => { if (!here('flashcards') || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return; if (e.key === ' ') { e.preventDefault(); $('#fc').classList.toggle('is-flip'); } if (e.key === 'ArrowRight' && deck.length) { at = (at + 1) % deck.length; show(); } if (e.key === 'ArrowLeft' && deck.length) { at = (at - 1 + deck.length) % deck.length; show(); } };
     document.addEventListener('keydown', key); cleanups.push(() => document.removeEventListener('keydown', key));
-    load();
+    $('#fcForm').addEventListener('submit', e => { e.preventDefault(); const f = $('#fcFront').value.trim(), b = $('#fcBack').value.trim(); if (!f || !b) return; store.set('soc.myCards', [...mine(), [f, b]]); $('#fcFront').value = $('#fcBack').value = ''; $('#fcFront').focus(); list(); if (stage === 'mine') load(); Snd.tick(); });
+    $('#fcMine').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; const all = mine(); all.splice(+b.dataset.del, 1); store.set('soc.myCards', all); list(); if (stage === 'mine') load(); });
+    list(); load();
   }
 
   function vQuiz() {
@@ -488,7 +500,7 @@
     if (h === 'enter') { try { history.replaceState(null, '', '#start'); } catch (e) { } }
     if (!h || h === 'start' || h === 'enter' || h === 'home') return startShow();
     startHide(); let st = null;
-    if (h === 'sociology') vSoc(); else if (h === 'about-us') vAbout(); else if (h === 'models' || h === 'simulations') vModels(); else if (h === 'films') vFilms(); else if (h === 'studies') vStudies(); else if (h === 'definitions') vDefs(); else if (h === 'flashcards') vCards(); else if (h === 'quiz') vQuiz(); else if (h === 'record') vRecord(); else if (h === 'coverage') vCoverage();
+    if (h === 'sociology') vSoc(); else if (h === 'about-us') vAbout(); else if (h === 'models' || h === 'simulations') vModels(); else if (h === 'films') vFilms(); else if (h === 'studies') vStudies(); else if (h === 'dictionary' || h === 'definitions') vDict(); else if (h === 'flashcards') vCards(); else if (h === 'quiz') vQuiz(); else if (h === 'record') vRecord(); else if (h === 'coverage') vCoverage();
     else if (STAGE[h]) { vStage(STAGE[h]); st = h; } else if (TOPIC[h]) { vTopic(TOPIC[h]); st = TOPIC[h].stage.hash; } else if (BY[h]) { vLecture(BY[h]); st = BY[h].stage.hash; } else vSoc();
     $$('#tabs a').forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + st));
     $$('.bar .tool[data-tool]').forEach(a => a.classList.toggle('is-on', a.dataset.tool === (h === 'simulations' ? 'models' : h)));
