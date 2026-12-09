@@ -5,11 +5,11 @@ import { readFileSync, existsSync } from 'node:fs';
 const lab = new URL('../subjects/chemistry/lab/', import.meta.url);
 const read = f => readFileSync(new URL(f, lab), 'utf8');
 
-test('the lab page loads the 3D view after the bench engine', () => {
+test('the lab page loads the 3D view after the bench engine, only when ?view=3d', () => {
   const html = read('index.html');
   assert.match(html, /<link rel="stylesheet" href="3d\/lab3d\.css/);
   assert.ok(html.indexOf('3d/lab3d.js') > html.indexOf('boot.js'), '3D module must come after boot.js');
-  assert.match(html, /<script type="module" src="3d\/lab3d\.js/);
+  assert.match(html, /get\('view'\) === '3d'[^\n]*s\.type = 'module'; s\.src = '3d\/lab3d\.js/);
 });
 
 test('three.js is the copy already in the site, not a new download', () => {
