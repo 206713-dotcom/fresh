@@ -497,6 +497,8 @@ body.rv-printing .pg { display: none !important; }
 .ps-put:hover, .ps-put:focus-visible { background: var(--lime); color: var(--deep); }
 .ps-tt-say { margin: 0 0 .6rem; padding: .5rem .75rem; border-radius: .7rem; background: var(--lime); color: var(--deep); font-size: .9rem; }
 .ps-tt-more { min-height: 40px; margin-top: .3rem; padding: 0; border: 0; background: none; color: var(--leaf); font: 700 .85rem var(--font); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ps-tt-ok { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .8rem; margin: .7rem 0 0; }
+.ps-tt-ok small { color: var(--muted); font-size: .82rem; }
 .ps-tt + .ps-list { margin-top: .6rem; }
 .ps-slot.is-flash .ps-sess { animation: ps-flash 1.8s ease-out; }
 @keyframes ps-flash { 0%, 55% { box-shadow: 0 0 0 3px var(--peach); } 100% { box-shadow: 0 0 0 3px #f6bb8300; } }

@@ -187,7 +187,17 @@
 
   /* ---------- the Overview tab: month calendar, the chosen day, subjects ---------- */
   let ym = today().slice(0, 7), sel = today(), drawn = '', drawnSel = '';
-  let moving = '', wholeDay = false;   // the session being moved to another slot; whether every slot of the day is shown
+  let moving = '';   // the session being moved to another slot
+  // The days whose times the student has confirmed: { day: its session ids }. A day shows all its slots until then,
+  // and again when its sessions change (a rebuilt timetable), because the ids no longer match.
+  const SET = 'fresh:plan-set';
+  const setDays = () => { try { const o = JSON.parse(localStorage.getItem(SET)); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch { return {}; } };
+  const sig = (xs) => xs.map((x) => x.id).sort().join(',');
+  function setDay(d, xs) {
+    const o = setDays(), t = today(); Object.keys(o).forEach((k) => { if (k < t) delete o[k]; });
+    if (xs) o[d] = sig(xs); else delete o[d];
+    try { localStorage.setItem(SET, JSON.stringify(o)); } catch { /* the day stays open for this visit */ }
+  }
   function home() {
     const el = $('#psHome'); if (!el) return;
     const R = getR(), tasks = getTasks(), t = today(), exams = examDays(R), cells = monthCells(ym), has = R.plan.length > 0;
@@ -205,13 +215,15 @@
     // the chosen day: its sessions and tasks, ticked off right here
     const xs = byDay[sel] || [], ts = tByDay[sel] || [], at = slotsOf(R, sel), dayName = nice(sel, { weekday: 'long', day: 'numeric', month: 'long' }), late = tasks.filter((x) => !x.done && x.date < t).length;
     // The day's time slots. A session sits in one. "Move" picks it up; a tap on another slot then puts it there, and
-    // a tap on another session swaps the two. Until something is moved only the hours around the sessions show.
+    // a tap on another session swaps the two. The whole day shows until the student confirms the times; after that
+    // only the hours round the sessions show (a past day is like that from the start).
     const mv = xs.find((x) => x.id === moving); if (!mv) moving = '';
+    const isSet = xs.length > 0 && setDays()[sel] === sig(xs), small = isSet || sel < t;
     const used = xs.map((x) => at[x.id]), lo = Math.min(...used) - SL.STEP, hi = Math.max(...used) + SL.STEP, nowAt = sel === t ? new Date().getHours() * 60 : -1;
     const sess = (x) => `<div class="ps-sess${x.done ? ' is-done' : ''}${x.id === moving ? ' is-moving' : ''}" style="--hue:${BY[x.s].hue}"><input type="checkbox" data-pstick="${esc(x.id)}"${x.done ? ' checked' : ''} aria-label="Done: ${esc(BY[x.s].name)}, ${esc(label(R, x))}"><div><span>${esc(BY[x.s].name)}</span><b>${esc(label(R, x))}</b>${leftHtml(R, x)}${window.FreshGo ? window.FreshGo.html(x) : ''}</div>${mv ? (x === mv ? '<button type="button" class="pl-chip" data-tt="cancel">Cancel</button>' : `<button type="button" class="pl-chip" data-ttput="${at[x.id]}">Swap<span class="visually-hidden"> with ${esc(BY[x.s].name)} at ${SL.say(at[x.id])}</span></button>`) : x.done ? '' : `<button type="button" class="pl-chip" data-ttpick="${esc(x.id)}">Move<span class="visually-hidden"> ${esc(BY[x.s].name)}, ${SL.say(at[x.id])}, to another time</span></button>`}</div>`;
     const slots = xs.length ? `<div class="ps-tt">${mv ? `<p class="ps-tt-say" role="status"><b>Moving ${esc(BY[mv.s].name)}.</b> Choose its new time.</p>` : ''}
-        <ol class="ps-slots">${SL.SLOTS.filter((m) => mv || wholeDay || (m >= lo && m <= hi)).map((m) => { const here = xs.filter((x) => at[x.id] === m); return `<li class="ps-slot${here.length ? ' is-full' : ''}${m === nowAt ? ' is-now' : ''}"><time>${SL.clock(m)}</time>${here.length ? here.map(sess).join('') : mv ? `<button type="button" class="ps-put" data-ttput="${m}">Put it here<span class="visually-hidden"> at ${SL.say(m)}</span></button>` : '<i class="ps-gap" aria-hidden="true"></i>'}</li>`; }).join('')}</ol>
-        ${mv ? '' : `<button type="button" class="ps-tt-more" data-tt="all" aria-expanded="${wholeDay}">${wholeDay ? 'Show less of the day' : 'Show the whole day, 7am to midnight'}</button>`}</div>` : '';
+        <ol class="ps-slots">${SL.SLOTS.filter((m) => mv || !small || (m >= lo && m <= hi)).map((m) => { const here = xs.filter((x) => at[x.id] === m); return `<li class="ps-slot${here.length ? ' is-full' : ''}${m === nowAt ? ' is-now' : ''}"><time>${SL.clock(m)}</time>${here.length ? here.map(sess).join('') : mv ? `<button type="button" class="ps-put" data-ttput="${m}">Put it here<span class="visually-hidden"> at ${SL.say(m)}</span></button>` : '<i class="ps-gap" aria-hidden="true"></i>'}</li>`; }).join('')}</ol>
+        ${mv || sel < t ? '' : isSet ? '<button type="button" class="ps-tt-more" data-tt="edit">Change these times</button>' : '<p class="ps-tt-ok"><button type="button" class="pl-btn" data-tt="ok">Confirm these times</button><small>Move a session to the time you want first.</small></p>'}</div>` : '';
     // reminders: a pop-up when a session's slot starts (planner-remind.js)
     const RM = window.FreshRemind, rs = RM ? RM.state() : 'off';
     const remind = has && RM ? `<div class="ps-remind"><span><b>Reminders</b><small>${rs === 'off' ? 'Get a pop-up when a session starts.' : rs === 'system' ? 'On. A notification pops up when a session starts, while the Planner is open in a tab.' : 'On. It pops up on this page when a session starts. To see it outside the page too, allow notifications for Fresh in your browser.'}</small></span><button type="button" class="ps-switch" role="switch" aria-checked="${rs !== 'off'}" data-tt="remind" aria-label="Remind me when a session starts"><i></i></button></div>` : '';
@@ -670,7 +682,12 @@
     if (tt) {
       const v = tt.dataset.tt, id = moving, again = () => { const b = $(`[data-tt="${v}"]`); if (b) b.focus({ preventScroll: true }); };
       if (v === 'cancel') { moving = ''; home(); const b = $(`[data-ttpick="${CSS.escape(id)}"]`); if (b) b.focus({ preventScroll: true }); }
-      else if (v === 'all') { wholeDay = !wholeDay; home(); again(); }
+      else if (v === 'ok') {   // the times are set: every session of the day keeps its slot, and the day closes up round them
+        const R = getR(), xs = R.plan.filter((x) => x.d === sel), map = slotsOf(R, sel);
+        patchR((o) => { (Array.isArray(o.plan) ? o.plan : []).forEach((y) => { if (y && map[y.id] != null) y.at = map[y.id]; }); });
+        setDay(sel, xs); if (FP().toast) FP().toast('Times confirmed.'); refresh(); const b = $('[data-tt="edit"]'); if (b) b.focus({ preventScroll: true });
+      }
+      else if (v === 'edit') { setDay(sel, null); home(); const b = $('[data-tt="ok"]'); if (b) b.focus({ preventScroll: true }); }
       else if (v === 'remind' && window.FreshRemind) window.FreshRemind.set(window.FreshRemind.state() === 'off').then(() => { home(); again(); });
       return;
     }
