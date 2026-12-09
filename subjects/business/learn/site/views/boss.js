@@ -566,6 +566,8 @@
       id: entry.id, question: entry.question, options: entry.options,
       correctIndex: entry.correctIndex, chapter: entry.chapter, unit: entry.unit,
       explanation: entry.explanation, reason: entry.reason || '',
+      optionKeys: entry.optionKeys || [], reasons: entry.reasons || [],
+      correctReason: entry.correctReason || '',
       difficulty: entry.difficulty, missedAt: now(),
       missCount: toInt(old.missCount, 0) + 1
     };
@@ -611,7 +613,17 @@
             if (item && item.correctAnswer == null && item.options && item.correctOption) {
               item.correctAnswer = item.options[item.correctOption];
             }
-            if (item && item.question) out.push(item);
+            if (!item || !item.question) continue;
+            /* Every boss card must show the question's own four options. A bank
+             * entry that cannot supply them is dropped here, once, rather than
+             * borrowing text from another question at pick time. */
+            if (!ownOptions(item)) {
+              if (typeof console !== 'undefined' && console.warn) {
+                console.warn('Boss bank: skipping ' + (item.id || '?') + ' — needs four usable options');
+              }
+              continue;
+            }
+            out.push(item);
           }
         }
         return out;
@@ -689,29 +701,17 @@
     for (i = 0; i < order.length; i++) out.push(tally[order[i]]);
     return out;
   }
-  function buildDistractors(st, target) {
-    var bank = st.bank || [], same = [], diff = [], other = [], i;
-    for (i = 0; i < bank.length; i++) {
-      var it = bank[i];
-      if (it.id === target.id || it.correctAnswer === target.correctAnswer) continue;
-      other.push(it);
-      if (it.chapter === target.chapter) same.push(it); else diff.push(it);
-    }
-    same = shuffle(same); diff = shuffle(diff);
-    var picked = [], j, val;
-    for (j = 0; j < same.length && picked.length < 2; j++) {
-      val = same[j].correctAnswer;
-      if (val && picked.indexOf(val) === -1) picked.push(val);
-    }
-    for (j = 0; j < diff.length && picked.length < 3; j++) {
-      val = diff[j].correctAnswer;
-      if (val && picked.indexOf(val) === -1) picked.push(val);
-    }
-    while (picked.length < 3 && other.length) {
-      val = other[Math.floor(Math.random() * other.length)].correctAnswer;
-      if (val && picked.indexOf(val) === -1) picked.push(val);
-    }
-    return picked.slice(0, 3);
+  /* The question's own four options, keyed as in the bank. Returns null when
+   * the entry cannot supply four non-empty options and a matching correct
+   * option, so the caller never has to invent one. */
+  function ownOptions(item) {
+    var src = (item && item.options) || {};
+    var keys = Object.keys(src).filter(function (k) { return String(src[k] || '').trim(); });
+    if (keys.length !== 4) return null;
+    if (!item || keys.indexOf(item.correctOption) === -1) return null;
+    var texts = [], i;
+    for (i = 0; i < keys.length; i++) texts.push(src[keys[i]]);
+    return { keys: keys, texts: texts };
   }
   function pickQuestion(st, difficulty) {
     var filter = st.filter, wrong = loadBossWrong();
@@ -750,11 +750,34 @@
     }
     if (!target) return null;
 
+    var own = ownOptions(target);
+    if (!own) {
+      /* Defensive only: loadBank() already removed such entries. */
+      if (typeof console !== 'undefined' && console.warn) {
+        console.warn('Boss battle: refusing question without four options — ' + (target.id || '?'));
+      }
+      return null;
+    }
     st.recent = (recent.concat([target.id])).slice(-6);
-    var options = shuffle([target.correctAnswer].concat(buildDistractors(st, target)));
-    var correctIndex = options.indexOf(target.correctAnswer);
-    if (correctIndex < 0) { options = [target.correctAnswer, '', '', '']; correctIndex = 0; }
     var exp = target.explanation || {};
+    var distractorReasons = exp.distractor_reasons || {};
+    var order = [], idx, slot, key;
+    for (idx = 0; idx < own.keys.length; idx++) order.push(idx);
+    order = shuffle(order);
+    var options = [], optionKeys = [], reasons = [], correctIndex = -1;
+    for (slot = 0; slot < order.length; slot++) {
+      idx = order[slot];
+      key = own.keys[idx];
+      options.push(own.texts[idx]);
+      optionKeys.push(key);
+      if (key === target.correctOption) {
+        correctIndex = slot;
+        reasons.push(exp.correct_reason || '');
+      } else {
+        reasons.push(distractorReasons[key] || '');
+      }
+    }
+    if (correctIndex < 0) return null;
     return {
       id: target.id,
       questionNumber: target.questionNumber || target.id,
@@ -764,6 +787,8 @@
       correctIndex: correctIndex,
       explanation: 'Cambridge Mark Scheme: "' + target.correctAnswer + '"',
       reason: exp.correct_reason || '',
+      optionKeys: optionKeys,
+      reasons: reasons,
       unit: target.section || '',
       difficulty: difficulty,
       item: target
@@ -2138,6 +2163,8 @@
     if (!g || !g.question || g.feedback || (g.state !== 'question' && g.state !== 'revive')) return;
     clearQuestionTimer(st);
     var q = g.question, correct = idx === q.correctIndex, text = '', action = null;
+    /* When the player picked a wrong option, explain that option specifically. */
+    var wrongReason = (!correct && idx >= 0 && q.reasons && q.reasons[idx]) ? q.reasons[idx] : '';
 
     if (correct) {
       recordBossHit(q.id);
@@ -2148,7 +2175,8 @@
       recordReviewMiss({
         id: q.id, question: q.question, options: q.options, correctIndex: q.correctIndex,
         chapter: q.chapter, unit: q.unit, explanation: q.explanation,
-        reason: q.reason, difficulty: q.difficulty
+        reason: wrongReason || q.reason, optionKeys: q.optionKeys, reasons: q.reasons,
+        correctReason: q.reason, difficulty: q.difficulty
       });
     }
     g.selected = idx;
@@ -2171,7 +2199,8 @@
         }
       } else {
         g.reviveUsed = true; g.reviveCorrect = 0;
-        text = 'REVIVE FAILED — the trial needs ' + REVIVE_REQUIRED + ' correct in a row. ' + q.explanation;
+        text = 'REVIVE FAILED — the trial needs ' + REVIVE_REQUIRED + ' correct in a row. ' + q.explanation +
+          (wrongReason ? ' ' + wrongReason : '');
         action = function () { g.question = null; g.feedback = null; g.state = 'gameover'; renderOverlay(st); };
       }
       g.feedback = { isCorrect: correct, text: text };
@@ -2208,7 +2237,7 @@
       g.playerHp = Math.max(0, g.playerHp - mitigated);
       text = (idx === -1 ? 'Time ran out.' : 'Incorrect.') +
         ' Streak reset to 0. Boss struck through defense! -' + mitigated + ' HP. (Armour absorbed ' +
-        (raw - mitigated) + ' damage). ' + q.explanation;
+        (raw - mitigated) + ' damage). ' + q.explanation + (wrongReason ? ' ' + wrongReason : '');
       action = function () {
         if (g.playerHp > 0) returnToFight(st);
         else if (g.lives > 0) {
@@ -2523,10 +2552,17 @@
     r.selected = idx;
     if (idx === toInt(entry.correctIndex, -1)) {
       removeReview(entry.id);
-      r.feedback = { correct: true, message: 'Correct — this question has been cleared from your review list.' };
+      r.feedback = {
+        correct: true, reason: entry.correctReason || entry.reason || '',
+        message: 'Correct — this question has been cleared from your review list.'
+      };
     } else {
       bumpReviewMiss(entry.id);
-      r.feedback = { correct: false, message: 'Not quite. It stays in your review list so you can try again another time.' };
+      r.feedback = {
+        correct: false,
+        reason: (entry.reasons && entry.reasons[idx]) || entry.reason || '',
+        message: 'Not quite. It stays in your review list so you can try again another time.'
+      };
     }
     renderReview(st);
   }
@@ -2587,8 +2623,9 @@
         }
         out.push('</div>');
         if (r.feedback) {
+          var fbReason = r.feedback.reason || active.reason;
           out.push('<div class="bb-notice' + (r.feedback.correct ? '' : '') + '">' + esc(r.feedback.message) +
-            '<p>' + esc(active.explanation) + (active.reason ? ' — ' + esc(active.reason) : '') + '</p>' +
+            '<p>' + esc(active.explanation) + (fbReason ? ' — ' + esc(fbReason) : '') + '</p>' +
             '<div class="bb-lobby-actions"><button type="button" data-act="revnext" class="bb-btn is-on">' +
             (r.index < r.ids.length - 1 ? 'Next Question' : 'Finish Practice') + '</button>' +
             (reviewEntry(active.id) ? '<button type="button" data-act="revmove" data-id="' + esc(active.id) + '" class="bb-btn">Move to Wrong Only</button>' : '') +
