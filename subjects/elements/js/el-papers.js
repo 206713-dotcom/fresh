@@ -11,6 +11,8 @@
   EL.papers = [
     { id: 'ig-p2', b: 'ig', code: '0580 Paper 2', name: 'Extended, non-calculator', mins: 120, marks: 100, calc: false, mix: IG, ids: all('ig') },
     { id: 'ig-p4', b: 'ig', code: '0580 Paper 4', name: 'Extended, calculator', mins: 120, marks: 100, calc: true, mix: [0.15, 0.45, 0.4], ids: all('ig') },
+    { id: 'ic-p1', b: 'ic', code: '0580 Paper 1', name: 'Core, non-calculator', mins: 90, marks: 80, calc: false, mix: [0.35, 0.45, 0.2], ids: all('ic') },
+    { id: 'ic-p3', b: 'ic', code: '0580 Paper 3', name: 'Core, calculator', mins: 90, marks: 80, calc: true, mix: [0.25, 0.45, 0.3], ids: all('ic') },
     { id: 'am-p1', b: 'am', code: '0606 Paper 1', name: 'Non-calculator', mins: 120, marks: 80, calc: false, mix: AL, ids: all('am') },
     { id: 'am-p2', b: 'am', code: '0606 Paper 2', name: 'Calculator', mins: 120, marks: 80, calc: true, mix: AL, ids: all('am') },
     { id: 'al-p1', b: 'ma', code: '9709 Paper 1', name: 'Pure Mathematics 1', mins: 110, marks: 75, calc: true, mix: AL,

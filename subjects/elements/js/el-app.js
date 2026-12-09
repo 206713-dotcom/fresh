@@ -8,7 +8,7 @@
   const LECTURES = (EL.lectureIds = EL.topics.map((t) => t.id));
   const LEN = new Proxy(HAND, { get: (o, k) => o[k] || 10 });
   const VX_MEDIA = 'https://junyi-chai.github.io/fresh-media/subjects/elements/audio/vx/';
-  const V = (EL.V = '24');
+  const V = (EL.V = '25');
 
   /* written exercises for the lessons a generator cannot mark (proofs and constructions) */
   EL.written = {
@@ -126,6 +126,7 @@
   /* line drawings for the courses */
   const ART = {
     ig: `<svg viewBox="0 0 300 200" aria-hidden="true"><circle cx="120" cy="120" r="60"/><circle cx="180" cy="120" r="60"/><path class="a" d="M120 120H180L150 68Z"/><circle class="d" cx="120" cy="120" r="3.5"/><circle class="d" cx="180" cy="120" r="3.5"/><circle class="d" cx="150" cy="68" r="3.5"/></svg>`,
+    ic: `<svg viewBox="0 0 300 200" aria-hidden="true"><path class="g" d="M60 160H240M60 160V30"/><path d="M90 150H210V60Z"/><path class="a" d="M90 150L210 60"/><path d="M196 150V136H210"/><circle class="d" cx="90" cy="150" r="3.5"/><circle class="d" cx="210" cy="150" r="3.5"/><circle class="d" cx="210" cy="60" r="3.5"/></svg>`,
     am: `<svg viewBox="0 0 300 200" aria-hidden="true"><path class="g" d="M30 150H270M150 190V20"/><path d="M30 50Q50 110 70 150M230 150Q250 110 270 50"/><path class="a" d="M70 150Q150 -10 230 150"/><circle class="d" cx="70" cy="150" r="4"/><circle class="d" cx="230" cy="150" r="4"/></svg>`,
     ma: `<svg viewBox="0 0 300 200" aria-hidden="true"><path d="M40 170C90 168 120 150 150 118S210 40 262 30"/><path class="a" d="M70 196L250 46"/><circle class="d" cx="160" cy="105" r="4"/><path class="g" d="M40 180H270M50 190V20"/></svg>`,
     fm: `<svg viewBox="0 0 300 200" aria-hidden="true"><path class="g" d="M40 110H260M150 190V20"/><circle cx="150" cy="110" r="70"/><path class="a" d="M150 110L211 75"/><path d="M150 110L115 49"/><path class="a" d="M190 95A40 40 0 0 1 172 78"/><circle class="d" cx="211" cy="75" r="4"/><circle class="d" cx="115" cy="49" r="4"/></svg>`
@@ -265,6 +266,7 @@
           <div class="cp-prog"><span class="cp-bar" aria-hidden="true"><i style="width:${((c.qed / c.n) * 100).toFixed(1)}%"></i></span><span>${c.qed} of ${c.n} lessons mastered</span></div>
           ${EL.my.chosen() && !EL.my.has(b) ? '<button type="button" class="pill glass" id="cp-add">Add to my courses</button>' : ''}
           ${b === 'ig' ? '<a class="pill glass" href="#frequency">Past paper frequency</a>' : ''}
+          ${b === 'ic' ? '<a class="pill glass" href="#frequency/core">Past paper frequency</a>' : ''}
           ${b === 'am' ? '<a class="pill glass" href="#frequency/am">Past-paper frequency</a>' : ''}
         </div>
       </header>
@@ -370,6 +372,8 @@
       host.innerHTML = '';
       lecture = vx.P.mountPlayer(host, {
         topicId: t.id, title: t.title, video: vx.r.video, narrationBase: 'audio/vx/', audioBase: VX_MEDIA, initialT: vt[t.id] || 0, settings: set,
+        /* IGCSE Core has no recorded narration yet: the device voice reads it, with no lookup for a recording */
+        ...(t.b === 'ic' ? { narration: false } : {}),
         onProgress: (sec) => {
           EL.act.lecture(true); clearTimeout(actT); actT = setTimeout(() => EL.act.lecture(false), 3000);
           vt[t.id] = Math.round(sec); EL.P.w[t.id] = Math.max(EL.P.w[t.id] || 0, Math.round(sec));
@@ -604,19 +608,19 @@
 
   /* ---------- router ---------- */
   function frequencyPage(view, course) {
-    const addMaths = course === 'am';
+    const addMaths = course === 'am', core = course === 'core';
     view.innerHTML = `
       <header class="cp">
         <p class="cp-k">Cambridge IGCSE ${addMaths ? 'Additional Mathematics · 0606' : 'Mathematics · 0580'}</p>
         <h1 class="cp-t">Past-paper frequency.</h1>
         <p class="cp-sub">Check how important a concept is in the actual exam and how many marks it has been worth in recent years’ papers.</p>
-        <div class="cp-row"><a class="pill glass" href="#book/${addMaths ? 'am' : 'ig'}">${addMaths ? 'Back to Add Maths' : 'Back to IGCSE Mathematics'}</a></div>
+        <div class="cp-row"><a class="pill glass" href="#book/${addMaths ? 'am' : core ? 'ic' : 'ig'}">${addMaths ? 'Back to Add Maths' : core ? 'Back to IGCSE Core Mathematics' : 'Back to IGCSE Mathematics'}</a></div>
       </header>
       <section class="frequency" aria-label="Skill frequency">
         <p class="frequency-status" role="status">Loading reviewed papers…</p>
       </section>`;
     const panel = $('.frequency', view);
-    import('./el-frequency.mjs?v=9')
+    import('./el-frequency.mjs?v=10')
       .then(({ mountFrequency }) => mountFrequency(panel, course))
       .catch(() => {
         const status = $('.frequency-status', panel);

@@ -165,6 +165,14 @@ function skillRow({ skill: [code, name, lesson], topic, stats }, total, syllabus
   return row;
 }
 
+/* in the Core tier, a concept links to the IGCSE Core lesson whose syllabus codes cover it (C2.7 → Sequences, C2.7) */
+function coreLesson(code) {
+  const m = /^[CE](\d+)\.(\d+)/.exec(code), EL = window.EL;
+  if (!m || !EL || !EL.ofBook) return null;
+  const t = EL.ofBook('ic').find((x) => { const r = /^C(\d+)\.(\d+)(?:–C(\d+)\.(\d+))?$/.exec(x.ref); return r && +r[1] === +m[1] && +m[2] >= +r[2] && +m[2] <= +(r[4] || r[2]); });
+  return t ? t.id : null;
+}
+
 export async function mountFrequency(panel, course) {
   const addMaths = course === 'am';
   const syllabus = addMaths ? '0606' : '0580';
@@ -204,6 +212,7 @@ export async function mountFrequency(panel, course) {
 
   const search = panel.querySelector('[name="skill"]');
   const tier = panel.querySelector('[name="tier"]');
+  if (tier && course === 'core') tier.value = 'core';
   const period = panel.querySelector('[name="period"]');
   const component = panel.querySelector('[name="component"]');
   const status = panel.querySelector('.frequency-status');
@@ -261,7 +270,8 @@ export async function mountFrequency(panel, course) {
     const ranked = catalogue
       .filter(({ keywords, skill: [code] }) => (tier?.value !== 'core' || code.startsWith('C') || bySkill.has(code))
         && words.every(word => keywords.toLowerCase().includes(word)))
-      .map(entry => ({ ...entry, stats: bySkill.get(entry.skill[0]) }))
+      .map(entry => ({ ...entry, stats: bySkill.get(entry.skill[0]),
+        ...(tier?.value === 'core' ? { skill: [entry.skill[0], entry.skill[1], coreLesson(entry.skill[0])] } : {}) }))
       .sort((a, b) => (b.stats?.marks ?? 0) - (a.stats?.marks ?? 0) || a.skill[1].localeCompare(b.skill[1]));
 
     const packFilters = canPreview ? { syllabus, tier: tier?.value ?? 'extended', period: period.value, component: component.value } : null;
