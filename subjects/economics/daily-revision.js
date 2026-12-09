@@ -54,19 +54,17 @@ function createDailyRevision() {
 
 function dailyQuestion(plan) {
   if (plan.step === 1 && plan.retry?.[0] === 'topic') {
-    const topic = revisionLab.topics.find(item => item.code === plan.retry[1]);
-    return topic && { id:'topic-' + topic.code, topic:topic.code, q:topic.prompt, answer:topic.answer,
-      options:topic.options.map(([option]) => option), why:topic.options[topic.answer][1] };
+    return EconPaper1.topicCheck(plan.retry[1]);
   }
   const id = plan.step === 1 ? plan.retry?.[1] : plan.check.ids[plan.answers.length];
-  return questions.find(q => q.id === id);
+  return questions.find(q => q.id === id) ?? window.ECON.archivedQuestion(id);
 }
 
 function dailyQuestionForm(question) {
   return '<form id="daily-question"><p><strong>' + escapeHtml(question.q) + '</strong></p>' +
     (question.case ? '<p>' + escapeHtml(question.case) + '</p>' : '') +
-    question.options.map((option, i) => '<label class="choice"><input type="radio" required name="answer" value="' + i + '"> ' +
-      escapeHtml(option) + '</label>').join('') + '<button class="primary">Check answer</button></form>';
+    EconPaper1View.stimulus(question) + EconPaper1View.radios(question, 'answer') +
+    '<button class="primary">Check answer</button></form>';
 }
 
 function dailyRevisionView() {

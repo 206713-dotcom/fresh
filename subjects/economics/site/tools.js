@@ -86,14 +86,14 @@ const EconTools = (() => {
 
   const revisionFiles = [
     'study-improvements.js?v=native-tools-1',
-    'study-tools.js?v=written-retries-1',
+    'study-tools.js?v=paper1-rebuild-1',
     'written-retries.js?v=1',
-    'daily-revision.js?v=1',
+    'daily-revision.js?v=paper1-rebuild-1',
     'source-drills.js?v=1',
     'mock-workspace.js?v=full-extracts-1',
     'mock-corrections.js?v=prepared-answers-1',
-    'revision-lab.js?v=prepared-answers-1',
-    'progress.js?v=practice-bookmarks-1'
+    'revision-lab.js?v=paper1-rebuild-1',
+    'progress.js?v=paper1-rebuild-1'
   ];
   const gameFiles = ['games-campaign.js?v=1', 'games-missions.js?v=1', 'games.js?v=native-tools-1', 'games-guis.js?v=native-tools-1'];
   const needsMocks = new Set(['revision-test', 'revision-retry', 'revision-corrections']);
@@ -103,7 +103,7 @@ const EconTools = (() => {
 
   async function loadMockBanks() {
     await Promise.all([
-      load('mock-paper-1.js?v=mock-load-1'), load('mock-paper-2-choices.js?v=1'),
+      load('mock-paper-1.js?v=paper1-rebuild-1'), load('mock-paper-2-choices.js?v=1'),
       load('mock-source-extensions.js?v=1')
     ]);
     await load('mock-paper-2.js?v=paper-source-1');
@@ -127,6 +127,7 @@ const EconTools = (() => {
       : needsMockBanks || needsQuestions.has(page);
     await Promise.all([
       needsMockBanks ? loadMockBanks() : null,
+      needsMockBanks || page === 'revision-topics' ? window.ECON.loadPaper1() : null,
       needsPracticeBank ? loadQuestions() : null
     ]);
     if (usesMarker.has(page) && page !== 'revision-test' && page !== 'revision-written-retry') await loadEconomicsMarker();
