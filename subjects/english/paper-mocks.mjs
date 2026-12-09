@@ -122,7 +122,15 @@ export function mountPaperMocks(host, read, write, questionExamActive) {
       heading.textContent = 'Text ' + id;
       const passage = document.createElement('p');
       passage.className = 'source paper-text';
-      passage.textContent = paper.sources[id];
+      // Keep the source string stable for saved ink and retain paragraph references in the question.
+      for (const line of paper.sources[id].split(/(?<=\n)/)) {
+        const prefix = /^\d+\. /.exec(line)?.[0];
+        if (!prefix) { passage.append(line); continue; }
+        const number = document.createElement('span');
+        number.hidden = true;
+        number.textContent = prefix;
+        passage.append(number,line.slice(prefix.length));
+      }
       const section = document.createElement('details');
       section.open = true;
       section.append(heading, passage);

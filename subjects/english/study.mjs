@@ -7,7 +7,7 @@ import { setupTechniqueQuiz } from './technique-quiz.mjs?v=expanded';
 import { wireSectionQuiz } from './section-quiz.mjs?v=integrated';
 import { readAttempt, timeRemaining } from './exam.mjs';
 import { mountSelfMark } from './self-mark.mjs';
-import { mountPaperMocks } from './paper-mocks.mjs';
+import { mountPaperMocks } from './paper-mocks.mjs?v=numbered-lines';
 
 const get = id => document.getElementById(id);
 const select = get('task');
@@ -131,7 +131,7 @@ async function refreshPracticeEvidence() {
   practiceEvidence.hidden = !available;
   if (!available || !practiceEvidence.open) return;
   try {
-    const { evidenceDesk } = await import('../../study-workspaces/evidence.mjs');
+    const { evidenceDesk } = await import('../../study-workspaces/evidence.mjs?v=numbered-lines');
     if (revision !== evidenceGeneration) return;
     evidenceDesk({
       subject: 'language', id: 'editor-' + task.id, mode: 'sentence',

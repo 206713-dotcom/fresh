@@ -7,7 +7,59 @@ const namespace = 'http://www.w3.org/2000/svg';
 const session = new Map();
 const mounted = new Map();
 let serial = 0;
-const colours = { yellow:'#ffdb24', green:'#55dc78', pink:'#ff71b8', blue:'#65b6ff', orange:'#ff9a41' };
+const palettes = {
+  pen: [
+    ['Classic', [['blue','#2354b5'],['black','#202b37'],['red','#ad283b']]],
+    ['Cool', [['teal','#08786e'],['purple','#7045a3'],['forest','#376327']]],
+    ['Warm', [['burgundy','#8e3457'],['rust','#a74d24'],['brown','#674235']]]
+  ],
+  highlighter: [
+    ['Classic', [['yellow','#ffdb24'],['green','#55dc78'],['orange','#ff9a41']]],
+    ['Cool', [['blue','#65b6ff'],['mint','#57e0cd'],['lavender','#b397ff']]],
+    ['Warm', [['pink','#ff71b8'],['peach','#ffb383'],['rose','#fb91a2']]]
+  ]
+};
+const defaultColours = {pen:'blue',highlighter:'yellow'};
+
+function iconButton(control, expanded) {
+  const label = expanded ? 'Collapse' : 'Expand';
+  const icon = document.createElementNS(namespace,'svg');
+  icon.setAttribute('viewBox','0 0 24 24');
+  icon.setAttribute('aria-hidden','true');
+  const path = document.createElementNS(namespace,'path');
+  path.setAttribute('d', expanded ? 'M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5' : 'M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5');
+  icon.append(path);
+  control.replaceChildren(icon);
+  control.setAttribute('aria-label',label);
+  control.setAttribute('aria-expanded',String(expanded));
+  control.title=label;
+}
+
+function confirmClear(confirmed) {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'fresh-ink-confirm';
+  const icon = document.createElement('span');
+  icon.className = 'fresh-ink-confirm-icon';
+  icon.setAttribute('aria-hidden','true');
+  icon.textContent = '!';
+  const heading = document.createElement('h2');
+  heading.id = 'fresh-ink-confirm-' + (++serial);
+  heading.textContent = 'Clear all annotations?';
+  dialog.setAttribute('aria-labelledby',heading.id);
+  const note = document.createElement('p');
+  note.textContent = 'This removes every pen stroke and highlight on this passage. Your written answer stays saved.';
+  const actions = document.createElement('div');
+  actions.className = 'fresh-ink-confirm-actions';
+  const keep = button('Keep annotations', () => dialog.close());
+  keep.autofocus = true;
+  const clear = button('Clear all annotations', () => { confirmed(); dialog.close(); });
+  clear.className = 'fresh-ink-confirm-danger';
+  actions.append(keep,clear);
+  dialog.append(icon,heading,note,actions);
+  document.body.append(dialog);
+  dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+  dialog.showModal();
+}
 
 function focusParts(source) {
   if (source.closest('[data-paper-sources]')) return ['[data-question-prompt]','#mock-paper-answer'];
@@ -70,14 +122,12 @@ function focusReader(source, reader, toggle, viewport) {
     for (const restore of markers.reverse()) restore();
     dialog.remove();
     viewport.scrollTop = positions;
-    toggle.textContent = 'Expand';
-    toggle.setAttribute('aria-expanded','false');
+    iconButton(toggle,false);
     toggle.focus();
   }, {once:true});
   dialog.showModal();
   viewport.scrollTop = positions;
-  toggle.textContent = 'Collapse';
-  toggle.setAttribute('aria-expanded','true');
+  iconButton(toggle,true);
   viewport.focus({preventScroll:true});
   return dialog;
 }
@@ -139,12 +189,20 @@ function mount(source) {
   status.className = 'fresh-ink-status';
   status.setAttribute('role', 'status');
   source.before(reader);
-  sheet.append(source, overlay);
+  const gutter = document.createElement('div');
+  gutter.className = 'fresh-ink-line-numbers';
+  gutter.setAttribute('aria-hidden','true');
+  sheet.append(source, gutter, overlay);
   viewport.append(sheet);
-  footer.append(controls);
+  const palette = document.createElement('div');
+  palette.className = 'fresh-ink-palette';
+  palette.setAttribute('role','group');
+  palette.hidden = true;
+  footer.append(controls,palette);
   reader.append(viewport, footer, status);
 
-  let text, key, strokes = [], active, pointer, dirty, focus, lastErase, tool = 'read', colour = 'yellow';
+  let text, key, strokes = [], active, pointer, dirty, focus, lastErase, tool = 'read';
+  const selectedColours = {...defaultColours};
   let nodes = [], locations = new Map();
   const modes = new Map();
   const paths = new Map();
@@ -213,7 +271,9 @@ function mount(source) {
       overlay.insertBefore(line,cursor);
       paths.set(stroke, line);
     }
-    if (stroke.tool === 'highlighter') line.style.stroke = colours[stroke.colour] || colours.yellow;
+    const entries = palettes[stroke.tool].flatMap(([,group])=>group);
+    line.style.stroke = (entries.find(([name])=>name === stroke.colour) ||
+      entries.find(([name])=>name === defaultColours[stroke.tool]))[1];
     if (stroke.erased?.length) {
       let mask = line.inkMask;
       if (!mask) {
@@ -239,10 +299,39 @@ function mount(source) {
     line.setAttribute('d', points.map(([x, y], index) => (index ? 'L' : 'M') + x + ' ' + y).join(' '));
   }
 
+  function numberLines(box) {
+    const range = document.createRange();
+    const rects = [];
+    for (const {node} of nodes) {
+      const text = node.textContent;
+      const start = text.search(/\S/);
+      if (start < 0) continue;
+      range.setStart(node,start);
+      range.setEnd(node,text.trimEnd().length);
+      for (const rect of range.getClientRects()) if (rect.width > 0 && rect.height > 0) rects.push(rect);
+    }
+    rects.sort((a,b)=>a.top-b.top);
+    const lines = [];
+    for (const rect of rects) {
+      const middle = rect.top + rect.height / 2;
+      const last = lines.at(-1);
+      if (last && middle < last.bottom && middle > last.top) continue;
+      lines.push(rect);
+    }
+    gutter.replaceChildren(...lines.flatMap((line,index)=>{
+      if ((index+1)%5) return [];
+      const mark = document.createElement('span');
+      mark.textContent = String(index+1);
+      mark.style.top = (line.top + line.height / 2 - box.top)+'px';
+      return [mark];
+    }));
+  }
+
   function redraw() {
     locations.clear();
     if (!overlay.clientWidth) return;
     const box = bounds();
+    numberLines(box);
     for (const stroke of strokes) paint(stroke, box);
   }
 
@@ -256,12 +345,41 @@ function mount(source) {
     }
   }
 
+  function renderPalette() {
+    palette.hidden = !Object.hasOwn(palettes,tool);
+    if (palette.hidden) { palette.replaceChildren(); return; }
+    const name = tool === 'pen' ? 'Pen' : 'Highlighter';
+    palette.setAttribute('aria-label',name+' colours');
+    palette.replaceChildren(...palettes[tool].map(([scheme,group])=>{
+      const card = document.createElement('div');
+      const title = document.createElement('span');
+      title.textContent = scheme;
+      const swatches = document.createElement('div');
+      swatches.className = 'fresh-ink-swatches';
+      for (const [colour,hex] of group) {
+        const label = colour[0].toUpperCase()+colour.slice(1);
+        const swatch = button('',()=>{
+          selectedColours[tool]=colour;
+          for (const option of palette.querySelectorAll('button')) option.setAttribute('aria-pressed',String(option===swatch));
+        });
+        swatch.style.setProperty('--swatch',hex);
+        swatch.setAttribute('aria-label',name+' colour: '+label);
+        swatch.setAttribute('aria-pressed',String(selectedColours[tool]===colour));
+        swatch.title=label;
+        swatches.append(swatch);
+      }
+      card.append(title,swatches);
+      return card;
+    }));
+  }
+
   function choose(mode) {
     tool = mode === tool ? 'read' : mode;
     mode = tool;
     if (tool !== 'eraser') cursor.setAttribute('visibility','hidden');
     reader.dataset.inkTool = mode;
     for (const [name, control] of modes) control.setAttribute('aria-pressed', String(mode === name));
+    renderPalette();
   }
 
   for (const [mode, title] of [['pen', 'Pen'], ['highlighter', 'Highlighter'], ['eraser', 'Eraser']]) {
@@ -271,19 +389,15 @@ function mount(source) {
     controls.append(control);
   }
   choose('read');
-  const palette = document.createElement('select');
-  palette.setAttribute('aria-label','Highlighter colour');
-  for (const name of Object.keys(colours)) palette.add(new Option(name[0].toUpperCase()+name.slice(1),name));
-  palette.addEventListener('change',()=>{colour=palette.value;if(tool!=='highlighter')choose('highlighter');});
-  controls.insertBefore(palette,modes.get('eraser'));
   const clear = button('Clear all', () => {
     if (!strokes.length) { status.textContent = 'There are no annotations to clear.'; return; }
-    if (!window.confirm('Clear all pen and highlighter annotations for this passage? This cannot be undone.')) return;
-    strokes = [];
-    paths.clear();
-    overlay.replaceChildren(defs,cursor);
-    defs.replaceChildren();
-    save('All annotations cleared.');
+    confirmClear(()=>{
+      strokes = [];
+      paths.clear();
+      overlay.replaceChildren(defs,cursor);
+      defs.replaceChildren();
+      save('All annotations cleared.');
+    });
   });
   controls.append(clear);
   const toggle = button('Expand', () => {
@@ -292,7 +406,7 @@ function mount(source) {
     redraw();
   });
   toggle.className = 'fresh-ink-expand';
-  toggle.setAttribute('aria-expanded', 'false');
+  iconButton(toggle,false);
   toggle.setAttribute('aria-controls', viewport.id);
   footer.append(toggle);
 
@@ -330,7 +444,7 @@ function mount(source) {
     overlay.setPointerCapture(pointer);
     const box = bounds();
     if (tool === 'eraser') { erase(event, box); return; }
-    active = { tool, colour, points: [sample(event, box)] };
+    active = { tool, colour:selectedColours[tool], points: [sample(event, box)] };
     strokes.push(active);
     paint(active, box);
     dirty = true;
@@ -410,7 +524,7 @@ function sync() {
 
 let pending = false;
 new MutationObserver(mutations => {
-  if (pending || mutations.every(({target}) => (target.nodeType === 1 ? target : target.parentElement)?.closest('.fresh-ink-overlay,.fresh-ink-footer,.fresh-ink-status'))) return;
+  if (pending || mutations.every(({target}) => (target.nodeType === 1 ? target : target.parentElement)?.closest('.fresh-ink-overlay,.fresh-ink-footer,.fresh-ink-status,.fresh-ink-line-numbers'))) return;
   pending = true;
   requestAnimationFrame(() => { pending = false; sync(); });
 }).observe(document.body, { subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:['hidden'] });

@@ -34,7 +34,10 @@ export function evidenceDesk({ subject, id, heading, sources, prompt, mode, moun
     rendered.replaceChildren(el('h4', source.title));
     chosen.replaceChildren();
     for (const [i, text] of parts(source).entries()) {
-      const paragraph = el('p', (i+1) + '. ' + text);
+      const paragraph = el('p');
+      const prefix = el('span',(i+1) + '. ');
+      if (subject === 'language' || subject === 'literature') prefix.hidden = true;
+      paragraph.append(prefix,text);
       paragraph.dataset.sourcePart = i;
       rendered.append(paragraph);
       chosen.add(new Option(scope + ' ' + (i+1), i));
