@@ -226,7 +226,7 @@
         ${mv || sel < t ? '' : isSet ? '<button type="button" class="ps-tt-more" data-tt="edit">Change these times</button>' : '<p class="ps-tt-ok"><button type="button" class="pl-btn" data-tt="ok">Confirm these times</button><small>Move a session to the time you want first.</small></p>'}</div>` : '';
     // reminders: a pop-up when a session's slot starts (planner-remind.js)
     const RM = window.FreshRemind, rs = RM ? RM.state() : 'off';
-    const remind = has && RM ? `<div class="ps-remind"><span><b>Reminders</b><small>${rs === 'off' ? 'Get a pop-up when a session starts.' : rs === 'system' ? 'On. A notification pops up when a session starts, while the Planner is open in a tab.' : 'On. It pops up on this page when a session starts. To see it outside the page too, allow notifications for Fresh in your browser.'}</small></span><button type="button" class="ps-switch" role="switch" aria-checked="${rs !== 'off'}" data-tt="remind" aria-label="Remind me when a session starts"><i></i></button></div>` : '';
+    const remind = has && RM ? `<div class="ps-remind"><span><b>Reminders</b><small>${rs === 'off' ? 'Off. Turn on to get a pop-up when a session starts.' : rs === 'system' ? 'On. A notification pops up when a session starts, while the Planner is open in a tab.' : 'On. A reminder pops up on this page when a session starts.'}</small>${rs === 'page' && RM.canAsk() ? '<button type="button" class="pl-chip" data-tt="allow">Allow notifications too</button>' : ''}</span><button type="button" class="ps-switch" role="switch" aria-checked="${rs !== 'off'}" data-tt="remind" aria-label="Remind me when a session starts"><i></i></button></div>` : '';
     const dayHtml = `<h2>${sel === t ? 'Today · ' : ''}${dayName}</h2>
       ${exams[sel] ? `<p class="ps-flag">${esc(exams[sel])}</p>` : ''}
       ${remind}${slots}
@@ -688,6 +688,7 @@
         setDay(sel, xs); if (FP().toast) FP().toast('Times confirmed.'); refresh(); const b = $('[data-tt="edit"]'); if (b) b.focus({ preventScroll: true });
       }
       else if (v === 'edit') { setDay(sel, null); home(); const b = $('[data-tt="ok"]'); if (b) b.focus({ preventScroll: true }); }
+      else if (v === 'allow' && window.FreshRemind) window.FreshRemind.ask().then(() => { home(); const b = $('[data-tt="remind"]'); if (b) b.focus({ preventScroll: true }); });
       else if (v === 'remind' && window.FreshRemind) window.FreshRemind.set(window.FreshRemind.state() === 'off').then(() => { home(); again(); });
       return;
     }

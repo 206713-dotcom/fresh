@@ -507,6 +507,7 @@ body.rv-printing .pg { display: none !important; }
 .ps-remind > span { display: grid; min-width: 0; }
 .ps-remind b { font-size: .92rem; }
 .ps-remind small { color: var(--muted); font-size: .8rem; line-height: 1.35; }
+.ps-remind .pl-chip { justify-self: start; min-height: 36px; margin: .4rem 0 .15rem; padding: .2rem .75rem; font-size: .82rem; }
 .ps-switch { flex: none; position: relative; width: 58px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
 .ps-switch::before { content: ""; position: absolute; inset: 7px 3px; border: 1px solid var(--line); border-radius: 99px; background: var(--white); transition: background-color .18s ease, border-color .18s ease; }
 .ps-switch i { position: absolute; top: 11px; left: 7px; width: 22px; height: 22px; border-radius: 50%; background: var(--muted); transition: transform .18s ease, background-color .18s ease; }

@@ -3,8 +3,10 @@
    notification too. It works while the Planner is open in a tab (the tab can be in the background); there is no
    server, so nothing can be sent to a closed browser. For that there is "Add to my calendar" in the Schedule tab.
 
-   Off until the student turns it on (the switch on the Overview's day). Saved in this browser only:
-     fresh:plan-remind     '1' when on
+   On from the start; the switch on the Overview's day turns it off. The card on the page needs no permission. The
+   device's own notification does, and a browser only lets a page ask after a click, so the day has an "Allow
+   notifications" button for that. Saved in this browser only:
+     fresh:plan-remind     '0' when the student turned it off
      fresh:plan-reminded   the sessions already announced today, so a reload or a second tab does not repeat them
    The day's sessions and their slots come from planner-start.js (FreshStart.todays). */
 (function () {
@@ -15,7 +17,7 @@
   const clock = (m) => `${pad(Math.floor(m / 60) % 24)}:${pad(m % 60)}`;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const can = 'Notification' in window;
-  let on = false; try { on = localStorage.getItem(KEY) === '1'; } catch { /* storage is blocked: reminders stay off */ }
+  let on = true; try { on = localStorage.getItem(KEY) !== '0'; } catch { /* storage is blocked: reminders stay on */ }
 
   // 'off', 'system' (the device shows a notification as well) or 'page' (the card on the page only)
   const state = () => (!on ? 'off' : can && Notification.permission === 'granted' ? 'system' : 'page');
@@ -28,11 +30,17 @@
     navigator.serviceWorker.register('planner-sw.js', { scope: './planner.html' }).then((r) => { reg = r; }).catch(() => { /* the page shows its own */ });
   }
 
+  // whether the browser can still be asked to show notifications
+  const canAsk = () => on && can && Notification.permission === 'default';
+  async function ask() {
+    if (canAsk()) { try { await Notification.requestPermission(); } catch { /* the card still shows */ } }
+    if (state() === 'system') worker();
+    return state();
+  }
   async function set(value) {
     on = !!value;
     try { localStorage.setItem(KEY, on ? '1' : '0'); } catch { /* it lasts for this visit */ }
-    if (on && can && Notification.permission === 'default') { try { await Notification.requestPermission(); } catch { /* the card still shows */ } }
-    if (on) worker(); else close();
+    if (on) await ask(); else close();
     check();
     return state();
   }
@@ -92,8 +100,8 @@
     timer = setTimeout(check, (60 - now.getSeconds()) * 1000 + 250);
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (title) { document.title = title; title = ''; } check(); } });
-  window.addEventListener('storage', (e) => { if (e.key === KEY) { on = e.newValue === '1'; if (!on) close(); document.dispatchEvent(new CustomEvent('planner:data')); } if (e.key === KEY || e.key === 'fresh:revision') check(); });
-  document.addEventListener('DOMContentLoaded', () => { if (on) worker(); check(); });
+  window.addEventListener('storage', (e) => { if (e.key === KEY) { on = e.newValue !== '0'; if (!on) close(); document.dispatchEvent(new CustomEvent('planner:data')); } if (e.key === KEY || e.key === 'fresh:revision') check(); });
+  document.addEventListener('DOMContentLoaded', () => { if (state() === 'system') worker(); check(); });
 
-  window.FreshRemind = { state, set, check };
+  window.FreshRemind = { state, set, check, canAsk, ask };
 })();
