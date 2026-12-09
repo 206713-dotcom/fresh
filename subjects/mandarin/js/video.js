@@ -236,7 +236,7 @@
       g.globalAlpha = appear(t, .25); drawLines(g, s._lay.lines, 64, ty + 26 + s._lay.px, s._lay.px, s._lay.lh, { f: F.head, wt: 300 }); g.globalAlpha = 1;
       txt(g, `About ${Math.max(1, Math.round(v.dur / 60))} minutes · captions under the picture · it stops for you to try`, 64, 470, 16, { f: F.body, col: C.dim, a: appear(t, .5) });
     },
-    look(g, s, t) { kicker(g, 'First look'); card(g, 48, 100, W - 96, 360, { bar: C.gold }); sentencesBox(g, s, s.ss, t, 84, 128, W - 168, 310, [30, 27, 24, 22, 20]); },
+    look(g, s, t) { kicker(g, 'First look'); card(g, 48, 100, W - 96, 380, { bar: C.gold }); sentencesBox(g, s, s.ss, t, 84, 128, W - 168, 330, [30, 27, 24, 22, 20, 18, 17]); },
     head(g, s, t) {
       txt(g, String(s.n), 64, 300, 150, { wt: 200, col: C.gold, a: appear(t, 0) });
       if (!s._lay) s._lay = fit(runs(s.title), W - 288, 200, [52, 46, 40, 34], { f: F.head, wt: 400, lh: 1.15 });
@@ -278,8 +278,9 @@
     },
     ex(g, s, t) {
       kicker(g, s.kick || 'Example');
-      if (!s._lay) { const one = [52, 46, 40].map(px => ({ lines: layout(runs('〈' + s.zh + '〉'), W - 160, px), px, lh: Math.round(px * 1.3) })).find(o => o.lines.length === 1); s._lay = { zh: one || fit(runs('〈' + s.zh + '〉'), W - 160, narrow() ? 240 : 180, [52, 46, 40, 34, 30, 27], { lh: 1.3 }), py: fit(runs(s.py), W - 160, 80, [24, 22, 20, 18, 16], { f: F.py }), en: fit(runs(s.en), W - 160, 90, [24, 22, 20, 18, 16], {}) }; }
-      const { zh, py, en } = s._lay; let y = 130;
+      if (!s._lay) { const long = (s.zh.match(/[\u3400-\u9fff]/g) || []).length > (narrow() ? 30 : 44);   // a whole model passage: no pinyin under it, smaller type
+        const one = [52, 46, 40].map(px => ({ lines: layout(runs('〈' + s.zh + '〉'), W - 160, px), px, lh: Math.round(px * 1.3) })).find(o => o.lines.length === 1); s._lay = { zh: one || fit(runs('〈' + s.zh + '〉'), W - (long ? 120 : 160), long ? 250 : narrow() ? 240 : 180, long ? [34, 30, 27, 24, 22, 20, 18] : [52, 46, 40, 34, 30, 27], { lh: 1.35 }), py: fit(runs(long ? '' : s.py), W - 160, 80, [24, 22, 20, 18, 16], { f: F.py }), en: fit(runs(s.en), W - (long ? 120 : 160), long ? 124 : 90, [24, 22, 20, 18, 16, 15, 14], {}) }; }
+      const { zh, py, en } = s._lay; let y = s.zh.length > 60 ? 96 : 130;
       g.globalAlpha = appear(t, 0.1); y = drawLines(g, zh.lines, W / 2, y + zh.px, zh.px, zh.lh, { align: 'center', zh: C.ink }); g.globalAlpha = 1;
       y = drawLines(g, py.lines, W / 2, y + 10 + py.px * .3, py.px, py.lh, { align: 'center', f: F.py, col: C.red, alpha: () => appear(t, .3) });
       drawLines(g, en.lines, W / 2, y + 22 + en.px * .3, en.px, en.lh, { align: 'center', col: C.dim, alpha: () => (s.beats.length > 2 ? appear(t, s.bt[1]) : 0) });
