@@ -66,6 +66,7 @@
 .study-note{padding:24px 26px;scroll-margin-top:20px}
 .study-note h2{font-size:clamp(1.35rem,3vw,1.8rem)}
 .study-note p{max-width:66ch;line-height:1.72}.study-note strong{color:#482d79}
+.study-note mark.key{color:#3a2266;font-weight:700;background:linear-gradient(transparent 58%,#ffe48a 58%);padding:0 .08em}
 .study-apply{display:grid;grid-template-columns:1fr 1fr;gap:1px;overflow:hidden;background:#e0d6ed;border:1px solid #e0d6ed;border-radius:14px;margin:18px 0}
 .study-apply>div{background:#f1ebfb;padding:18px 20px}.study-apply>div+div{background:var(--white)}
 .study-apply h2{font-size:1.4rem}.study-apply p:last-child{margin-bottom:0}

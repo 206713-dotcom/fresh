@@ -121,7 +121,7 @@ const AREAS={
  ensemble:{n:6,color:'#219a7f',years:'Traditions across the world',short:'Small ensemble',focus:'San Liu · Rāga khamāj · Wasla en sabā',
   look:[
    ['Chinese sizhu','Silk (strings) and bamboo (winds): erhu, pipa, yangqin, dizi, xiao. Pentatonic melodies shared in heterophony, each player ornamenting the same tune.'],
-   ['Hindustani music','Rāga (melodic framework), tāla (rhythmic cycle), the tanpura drone, sitar or sarod for melody and tabla for rhythm. Ālāp, jor, jhālā, gat.'],
+   ['Hindustani music','Rāga (melodic framework), tāla (rhythmic cycle), the tanpura drone, sitar or sarod for melody and tabla for rhythm. Ālāp, jōr, gat, jhālā.'],
    ['Arab takht','Oud, qānūn, nāy, violin and riqq. Maqām (modes with notes between Western semitones) and īqāʿ (rhythmic cycles of dum and tak). Taqsīm is an improvised solo.'],
    ['Western chamber music','One player per part: the string quartet, the piano trio, the wind quintet, Mozart’s piano and wind quintet.'],
    ['Texture','Heterophony, drone with melody, melody with accompaniment, imitation between parts.'],
@@ -254,22 +254,131 @@ function worldDemo(k,btn){
 
 
 // ------------------------------------------------------------------ glossary
+// Grouped and ordered like the syllabus subject content (0410, 2026–2028), then the areas of study.
+// [group, term, meaning, example to hear]
+const GLOSS_CHAPTER={'Melody':'melody','Scales and modes':'melody','Rhythm and metre':'rhythm','Tempo':'rhythm','Tonality':'harmony','Harmony':'harmony','Texture':'texture','Musical devices':'texture','Dynamics':'expression','Articulation and ornaments':'expression','Instruments, ensembles and voices':'sound','Techniques and word-setting':'sound','Structure':'form','Music technology':'form','Notation':'staff','Areas of study 1–3':'baroque','Areas of study 4–7':'words'};
 const GLOSS=[
- ['Melody','Conjunct','Moving by step, smoothly.'],['Melody','Disjunct','Moving by leap, with wide intervals.'],['Melody','Sequence','A phrase repeated straight away at a higher or lower pitch.','sequence'],['Melody','Motif','A short musical idea that is developed.'],['Melody','Ornament','Decoration added to a note: trill, mordent, turn, acciaccatura, appoggiatura.','trill'],['Melody','Range','The distance from the lowest to the highest note.'],['Melody','Chromatic','Moving by semitones, using notes outside the key.','chromatic'],['Melody','Pentatonic','A five-note scale, such as C D E G A.','pentatonic'],['Melody','Countermelody','A second melody played against the main one.'],['Melody','Inversion','A melody turned upside down: up becomes down.'],['Melody','Imitation','One part copies another a little later.','imitation'],['Melody','Phrase','A musical sentence, often ending with a cadence.'],
- ['Harmony','Tonic','Chord I, the home chord of the key.'],['Harmony','Dominant','Chord V, built on the fifth note of the scale.'],['Harmony','Perfect cadence','V–I: sounds finished.','perfect'],['Harmony','Imperfect cadence','Ends on V: sounds unfinished, like a comma.','imperfect'],['Harmony','Plagal cadence','IV–I: the “Amen” cadence.','plagal'],['Harmony','Interrupted cadence','V–vi: a surprise ending on the minor chord.','interrupted'],['Harmony','Modulation','Changing key during a piece.'],['Harmony','Pedal','A note held or repeated in the bass while the harmony changes above.','pedal'],['Harmony','Drone','Notes (often tonic and fifth) held throughout.','drone'],['Harmony','Dissonance','Notes that clash and want to resolve.'],['Harmony','Consonance','Notes that sound stable together.'],['Harmony','Tierce de Picardie','A minor-key piece ending on a major chord.'],['Harmony','Diatonic','Using only the notes of the key.'],['Harmony','Relative minor','The minor key sharing a major key’s key signature, a minor third lower.'],['Harmony','Atonal','No key at all.'],['Harmony','Suspension','A note held over from one chord, clashing, then falling to resolve.'],
- ['Rhythm and metre','Simple time','Beats divide into two: 2/4, 3/4, 4/4.'],['Rhythm and metre','Compound time','Beats divide into three: 6/8, 9/8, 12/8.'],['Rhythm and metre','Syncopation','Accents on weak beats or off the beat.','syncopation'],['Rhythm and metre','Dotted rhythm','A long note followed by a short one, as in a dotted quaver and semiquaver.','dotted'],['Rhythm and metre','Ostinato','A short pattern repeated many times.','ostinato'],['Rhythm and metre','Anacrusis','An upbeat before the first full bar.'],['Rhythm and metre','Hemiola','Two bars of 3/4 felt as three bars of 2/4.'],['Rhythm and metre','Triplet','Three notes in the time of two.'],['Rhythm and metre','Polyrhythm','Different rhythms played together.'],['Rhythm and metre','Irregular metre','Uneven beats, such as 5/4 or 7/8.'],['Rhythm and metre','Rubato','Pushing and pulling the tempo for expression.'],['Rhythm and metre','Swing','Uneven quavers, long–short, in jazz.'],
- ['Tempo and dynamics','Largo','Very slow and broad.'],['Tempo and dynamics','Adagio','Slow.'],['Tempo and dynamics','Andante','At a walking pace.'],['Tempo and dynamics','Moderato','At a moderate speed.'],['Tempo and dynamics','Allegro','Fast and lively.'],['Tempo and dynamics','Presto','Very fast.'],['Tempo and dynamics','Accelerando','Gradually getting faster.','accel'],['Tempo and dynamics','Rallentando','Gradually getting slower.'],['Tempo and dynamics','Crescendo','Gradually getting louder.','cresc'],['Tempo and dynamics','Diminuendo','Gradually getting quieter.'],['Tempo and dynamics','Sforzando','A sudden strong accent.'],['Tempo and dynamics','Terraced dynamics','Sudden changes between loud and soft, as in Baroque music.'],
- ['Texture','Monophonic','A single melody line, with nothing else.','mono'],['Texture','Homophonic','A melody with chords that move with it.','homo'],['Texture','Polyphonic','Several independent melodies at once (contrapuntal).','poly'],['Texture','Heterophonic','Several versions of the same melody at the same time.','hetero'],['Texture','Unison','Everyone plays or sings the same notes.'],['Texture','Canon','Strict imitation: a round.','imitation'],['Texture','Antiphonal','Two groups answering each other.'],['Texture','Call and response','A leader sings or plays and a group answers.'],['Texture','Alberti bass','A broken-chord accompaniment: low, high, middle, high.','alberti'],
- ['Timbre and technique','Pizzicato','Plucking a bowed string.'],['Timbre and technique','Arco','Playing with the bow.'],['Timbre and technique','Tremolo','Rapid repetition of one note, or fast alternation of two.','tremolo'],['Timbre and technique','Vibrato','A small, fast wobble in pitch to warm the sound.'],['Timbre and technique','Glissando','A slide between two notes.'],['Timbre and technique','Con sordino','With a mute.'],['Timbre and technique','Double stopping','Playing two strings at once.'],['Timbre and technique','Staccato','Short and detached.','staccato'],['Timbre and technique','Legato','Smooth and connected.','legato'],['Timbre and technique','Falsetto','A light, high male voice above the normal range.'],['Timbre and technique','A cappella','Singing without instruments.'],['Timbre and technique','Melisma','Many notes sung to one syllable.'],
- ['Structure','Binary','AB: two sections, often both repeated.'],['Structure','Ternary','ABA: the first section returns.'],['Structure','Rondo','ABACA: a main theme alternating with episodes.'],['Structure','Theme and variations','A theme followed by changed versions of it.'],['Structure','Ritornello','A returning orchestral passage between solo episodes.'],['Structure','Sonata form','Exposition, development, recapitulation.'],['Structure','Ground bass','A repeated bass line with changing music above.'],['Structure','Strophic','The same music for every verse.'],['Structure','Through-composed','New music throughout, following the words.'],['Structure','Verse–chorus','Alternating verses and a repeated chorus, often with a bridge.'],['Structure','Minuet and trio','A dance in 3/4: minuet, contrasting trio, minuet again.'],['Structure','Coda','An ending section.'],
- ['Technology','Sampling','Reusing a recorded sound in a new piece.'],['Technology','Loop','A section repeated over and over.'],['Technology','Reverb','Echoes that make a space sound larger.'],['Technology','Delay','A distinct, timed echo.'],['Technology','Multitracking','Recording parts separately and mixing them.'],['Technology','Double-tracking','Recording the same part twice and layering it.'],['Technology','Panning','Placing a sound left or right in stereo.'],['Technology','Filter sweep','Gradually opening or closing a filter, often in a build-up.']
+ ...[
+  ['Ascending','Moving up in pitch.'],['Descending','Moving down in pitch.'],['By step (conjunct)','Moving to the next note of the scale, smoothly.'],['In leaps (disjunct)','Jumping over notes, with wider intervals.'],
+  ['Scalic','Running up or down a scale, note after note.'],['Broken chord','The notes of a chord played one after another.'],['Arpeggio','A broken chord played in order, up or down, often over several octaves.'],
+  ['Countermelody','A second, less important melody heard with the main one.'],['Phrase','A musical sentence, usually ending with a cadence.'],['Improvisation','Music made up on the spot while performing, within agreed rules.'],
+  ['Leitmotif','A recurring idea linked to a character, object, place or emotion.'],['Range','The distance from the lowest to the highest note.'],['Fanfare','A short, bold brass melody built from a major chord, used to announce.'],
+  ['Hook','A short, catchy phrase that makes a pop song memorable.'],['Riff','A short repeated pattern in pop, rock or jazz.','ostinato'],['Motif','A short musical idea that is developed.'],
+  ['Rāga','The melodic framework of Hindustani music: notes, characteristic phrases, mood and time of day.'],['Quarter-tone','An interval half the size of a semitone, used in maqām.']
+ ].map(x=>['Melody',...x]),
+ ...[
+  ['Major','A scale with the pattern T T S T T T S. Usually bright.'],['Minor','A scale with a flattened 3rd: natural, harmonic (raised 7th) or melodic (raised 6th and 7th going up).'],
+  ['Chromatic','Moving by semitones, using all twelve notes.','chromatic'],['Modal','Built on a mode such as Dorian (D–D) or Mixolydian (G–G), often with no leading note.'],
+  ['Pentatonic','A five-note scale with no semitones, e.g. C D E G A.','pentatonic'],['Rāga','A Hindustani melodic framework with its own ascending and descending notes and phrases.'],
+  ['Maqām','An Arab melodic mode with characteristic phrases, often using quarter-tones.']
+ ].map(x=>['Scales and modes',...x]),
+ ...[
+  ['Duple metre','Two beats in a bar.'],['Triple metre','Three beats in a bar.'],['Quadruple metre','Four beats in a bar.'],['Irregular metre','Uneven beats grouped unequally, e.g. 5/4 or 7/8.'],
+  ['Simple time','Beats divide into two: 2/4, 3/4, 4/4.'],['Compound time','Beats divide into three: 6/8, 9/8, 12/8.'],
+  ['Syncopation','Accents on weak beats or off the beat.','syncopation'],['Hemiola','Two bars of triple time felt as three bars of duple time.'],['Anacrusis','An upbeat before the first full bar.'],
+  ['Cross-rhythm','Two conflicting rhythms at the same time, e.g. three against two.'],['Polyrhythm','Several different rhythms layered at once.'],
+  ['Habanera','A rhythm of dotted quaver, semiquaver and two quavers in 2/4, heard in tango.'],['Marcado','Tango accompaniment marking all four beats strongly.'],
+  ['Forward clave','The salsa clave in 3-2 order: three strokes, then two.'],['Reverse clave','The salsa clave in 2-3 order: two strokes, then three.'],
+  ['Tāla','A repeating rhythmic cycle in Hindustani music, e.g. tīntāl (16 beats). Sam is the first beat.'],['Īqā’ (plural īqā’āt)','A rhythmic mode of Arab music made of low dum and high tak strokes.'],
+  ['Swing','Uneven quavers, long–short, in jazz.']
+ ].map(x=>['Rhythm and metre',...x]),
+ ...[
+  ['Largo','Very slow and broad.'],['Larghetto','Rather slow.'],['Adagio','Slow.'],['Andante','At a walking pace.'],['Moderato','At a moderate speed.'],['Allegro','Fast and lively.'],['Presto','Very fast.'],
+  ['Accelerando','Gradually getting faster.','accel'],['Rallentando','Gradually getting slower.'],['A tempo','Return to the original speed.'],['Rubato','Pushing and pulling the tempo for expression.'],['BPM','Beats per minute: an exact measure of tempo.']
+ ].map(x=>['Tempo',...x]),
+ ...[
+  ['Tonic','The home note and chord of the key.'],['Tonic major and minor','Keys sharing the same tonic, e.g. C major and C minor.'],['Relative major and minor','Keys sharing a key signature, e.g. C major and A minor.'],
+  ['Modulation','Changing key during a piece.'],['Related keys','The dominant, subdominant and relative major or minor of the tonic.'],['Atonal','No key at all.']
+ ].map(x=>['Tonality',...x]),
+ ...[
+  ['Primary chords','Chords I, IV and V.'],['Secondary chords','Chords ii, iii, vi and vii°.'],['Dominant','Chord V, built on the 5th note of the scale.'],
+  ['Dominant seventh','Chord V with an added 7th, e.g. G–B–D–F in C major. It pulls to the tonic.'],['Diminished seventh','A tense chord built from minor 3rds, e.g. B–D–F–A♭.'],
+  ['Perfect cadence','V–I: sounds finished.','perfect'],['Imperfect cadence','Ends on V: sounds unfinished, like a comma.','imperfect'],['Interrupted cadence','V–vi: a surprise ending on the minor chord.','interrupted'],['Plagal cadence','IV–I: the “Amen” cadence.','plagal'],
+  ['Consonant','Notes that sound stable together.'],['Dissonant','Notes that clash and want to resolve.'],['Diatonic','Using only the notes of the key.'],['Chromatic harmony','Chords using notes from outside the key.'],
+  ['Suspension','A note held over from one chord, clashing, then falling by step to resolve.'],['Tonic pedal','The tonic held or repeated in the bass while the harmony changes.','pedal'],['Dominant pedal','The dominant held or repeated in the bass, building tension.'],
+  ['Tierce de Picardie','A minor-key piece ending on a major chord.']
+ ].map(x=>['Harmony',...x]),
+ ...[
+  ['Monophonic','A single melody line, with nothing else.','mono'],['Unison','Everyone plays or sings the same notes at the same pitch.'],['Doubled in octaves','The same line played at different octaves at once.'],
+  ['Homophonic','Parts moving together in chords, or a melody with accompaniment.','homo'],['Melody and accompaniment','A clear tune with supporting chords below.','alberti'],
+  ['Polyphonic','Several independent melodies at once (contrapuntal).','poly'],['Heterophonic','Several versions of the same melody at the same time.','hetero'],['Imitative','One part copies a melody another part has just played.','imitation'],
+  ['Parallel motion','Parts moving in the same direction, keeping the same interval.'],['Solo','One performer.'],['Tutti','Everyone playing together.'],['Antiphonal','Two groups answering each other.'],
+  ['Cluster chord','A chord of notes right next to each other. Very dissonant.'],['Drone','Notes (often tonic and 5th) held throughout.','drone'],['Canon','Strict imitation all the way through: a round.','imitation']
+ ].map(x=>['Texture',...x]),
+ ...[
+  ['Repetition','An idea repeated exactly.'],['Ascending sequence','An idea repeated straight away at a higher pitch.','sequence'],['Descending sequence','An idea repeated straight away at a lower pitch.'],
+  ['Imitation','Another part copies an idea shortly after.','imitation'],['Ostinato','A short pattern repeated many times.','ostinato'],['Riff','The pop, rock and jazz word for an ostinato.'],
+  ['Alberti bass','A broken-chord accompaniment: low, high, middle, high.','alberti'],['Ground bass','A repeated bass line with changing music above.'],['Inversion','A melody turned upside down: up becomes down.']
+ ].map(x=>['Musical devices',...x]),
+ ...[
+  ['pp · pianissimo','Very quiet.'],['p · piano','Quiet.'],['mp · mezzo piano','Moderately quiet.'],['mf · mezzo forte','Moderately loud.'],['f · forte','Loud.'],['ff · fortissimo','Very loud.'],
+  ['Crescendo','Gradually getting louder.','cresc'],['Diminuendo','Gradually getting quieter.'],['Terraced dynamics','Sudden changes between loud and soft, as in Baroque music.']
+ ].map(x=>['Dynamics',...x]),
+ ...[
+  ['Legato','Smooth and connected.','legato'],['Staccato','Short and detached.','staccato'],['Accent','A note played with extra emphasis (>).'],['Sforzando','A sudden strong accent (sfz).'],['Slur','A curve over different notes: play them smoothly in one bow or breath.'],
+  ['Trill','Rapid alternation of a note and the note above.','trill'],['Mordent','A quick flick: main note, neighbour, main note.'],['Turn','Above, main, below, main: circling the note.'],
+  ['Appoggiatura','A leaning note on the beat that clashes, then resolves by step.'],['Acciaccatura','A crushed note played as fast as possible before the main note.']
+ ].map(x=>['Articulation and ornaments',...x]),
+ ...[
+  ['Concertino','The small group of soloists in a concerto grosso.'],['Ripieno','The full group in a concerto grosso.'],['Basso continuo','The Baroque bass line and chords, e.g. cello and harpsichord.'],
+  ['String quartet','Two violins, viola and cello.'],['Piano trio','Piano, violin and cello.'],['Orchestral families','Strings, woodwind, brass and percussion.'],
+  ['Piano','Strings struck by hammers. Can play loud and soft by touch.'],['Harpsichord','Strings plucked by quills. Cannot vary dynamics by touch.'],['Organ','Air through pipes. Sustains notes and has pedals.'],
+  ['SATB','Soprano, alto, tenor, bass: the four voice types, highest to lowest.'],['Pop and rock band','Vocals, electric guitar, bass guitar, drum kit, keyboards.'],
+  ['Orquesta típica','The tango orchestra: bandoneóns, violins, piano, double bass.'],['Bandoneón','A square button accordion, the sound of tango.'],
+  ['Salsa band','Singer and coro, piano, bass, trumpets and trombones, congas, bongos, timbales, claves, maracas, güiro.'],
+  ['Hindustani instruments','Sitar, sarod, tabla, tanpura, bansurī, sarangi, harmonium.'],['Silk and bamboo instruments','Erhu, pipa, yangqin, sanxian, zheng (silk); dizi, xiao, sheng (bamboo).'],
+  ['Takht instruments','Oud, qānūn, nāy, violin, riqq.']
+ ].map(x=>['Instruments, ensembles and voices',...x]),
+ ...[
+  ['Pizzicato','Plucking a bowed string.'],['Arco','Playing with the bow.'],['Glissando','A slide across a range of notes.'],['Portamento','An expressive slide from one note to the next.'],['Pitch-bending','Bending a note slightly up or down.'],
+  ['Tremolo','Rapid repetition of one note, or fast alternation of two.','tremolo'],['Double stopping','Playing two strings at once.'],['Roll','Rapid drum strokes making a sustained sound.'],
+  ['Vibrato','A small, fast wobble in pitch to warm the sound.'],['Con sordino','With a mute.'],['Falsetto','A light, high male voice above the normal range.'],['A cappella','Singing without instruments.'],
+  ['Syllabic','One note per syllable.'],['Melisma','Many notes sung to one syllable.'],['Rap','Rhythmic spoken lyrics over a beat.'],['Word-painting','Music imitating the meaning of the words.']
+ ].map(x=>['Techniques and word-setting',...x]),
+ ...[
+  ['Binary','AB: two sections, often both repeated.'],['Ternary','ABA: the first section returns.'],['Rondo','ABACA: a main theme alternating with episodes.'],
+  ['Ritornello','A returning tutti passage in a Baroque concerto.'],['Episode','A contrasting passage between returns of the main theme or ritornello.'],
+  ['Sonata form','Exposition, development, recapitulation.'],['Exposition','First subject (tonic), transition, second subject (dominant), codetta.'],['Development','Ideas broken up and taken through several keys.'],['Recapitulation','Both subjects return in the tonic.'],
+  ['First subject','The main theme in the tonic.'],['Second subject','The contrasting theme, in the dominant or relative major.'],['Transition','A passage linking the subjects, usually modulating.'],['Codetta','A short closing section at the end of the exposition.'],['Coda','An ending section.'],
+  ['Introduction','An opening section before the main music.'],['Cadenza','A virtuoso solo passage in free time, near the end of a concerto movement.'],
+  ['Minuet and trio','A dance in triple time: minuet, contrasting trio, minuet again.'],['Theme and variations','A theme followed by changed versions of it.'],
+  ['Strophic','The same music for every verse.'],['Through-composed','New music throughout, following the words.'],
+  ['Intro, verse, chorus, outro','The sections of a pop song. The chorus repeats with the same words.'],['Bridge / middle eight','A contrasting section, often eight bars, usually heard once.'],
+  ['Breakdown','An EDM section with the beat and most layers removed.'],['Build up','Rising tension before a drop: more layers, a filter sweep, a faster drum roll.'],['Drop','The EDM climax where the full beat and bass return.'],
+  ['Call and response','A leader sings or plays and a group answers.'],['Ālāp','The slow, free opening of a rāga performance, with no tabla.'],['Jōr','The section where a steady pulse begins, still without tabla.'],
+  ['Gat','A fixed composition with tabla, in tāla.'],['Jhālā','The fast climax with rapid strokes on the drone strings.']
+ ].map(x=>['Structure',...x]),
+ ...[
+  ['Sample','A recorded sound reused in a new piece.'],['Loop','A section repeated over and over.'],['Chorus (effect)','Slightly delayed, detuned copies that make a sound thicker.'],['Reverb','Reflections that make a sound seem to be in a larger space.'],
+  ['Delay','A distinct, timed echo.'],['Overdubbing','Recording a new part on top of an existing recording.'],['Double-tracking','Recording the same part twice and layering it.'],['Multi-tracking','Recording parts on separate tracks and mixing them.'],
+  ['Drum machine','An electronic instrument that plays programmed drum patterns.'],['Panning','Placing a sound left or right in stereo.'],['Filter sweep','Gradually opening or closing a filter, often in a build up.']
+ ].map(x=>['Music technology',...x]),
+ ...[
+  ['Treble, bass and alto clefs','Clefs marking G4 (line 2), F3 (line 4) and middle C (middle line).'],['Key signature','The sharps or flats at the start of each line, up to four in this course.'],
+  ['Dotted rhythm','A long note followed by a short one, e.g. dotted quaver and semiquaver.','dotted'],['Triplet','Three notes in the time of two.'],['Rest','A silence of a set length.'],
+  ['Pause (fermata)','Hold the note longer than its value.'],['Interval','The distance between two notes: major, minor or perfect.'],
+  ['Transposing instrument','An instrument that sounds at a different pitch from the written note, e.g. B♭ clarinet (down a major 2nd), horn in F (down a perfect 5th).']
+ ].map(x=>['Notation',...x]),
+ ...[
+  ['Solo concerto','A work contrasting one soloist with the orchestra.'],['Concerto grosso','A Baroque work contrasting the concertino with the ripieno.'],['Performance practice','How music of a period was played: period instruments, added ornaments, continuo.'],
+  ['Chamber music','Music for a small group, one player per part.'],['Programme music','Instrumental music that tells a story or depicts a scene.'],['Symphonic poem','A single-movement orchestral piece of programme music.'],
+  ['National identity','Expressing a country through music, e.g. folk dances and landscapes in Smetana’s Vltava.']
+ ].map(x=>['Areas of study 1–3',...x]),
+ ...[
+  ['Art song','A composed setting of a poem for solo voice and piano.'],['Song from a musical','A song that moves a story on or reveals a character.'],['Tango','Dance music from Buenos Aires and Montevideo, with bandoneón, habanera rhythm and marcado.'],
+  ['Nuevo tango','Piazzolla’s new tango, adding jazz and classical influences.'],['Salsa','Latin dance music from Cuban son, built on the clave.'],['Montuno','A repeated syncopated piano pattern in salsa.'],
+  ['EDM','Electronic dance music, built with music technology, usually 4/4 at about 120–130 BPM.'],['Silk and bamboo (sizhu)','Chinese ensemble music of strings and winds, heterophonic and pentatonic.'],
+  ['Taqsīm','An unmetred solo improvisation exploring a maqām.'],['Wasla','An Arab suite of pieces in the same maqām.'],
+  ['Diegetic music','Music that belongs to the story world, heard by the characters.'],['Non-diegetic music','Underscore heard only by the audience.'],
+  ['Horizontal resequencing','Game music switching between segments as the game changes.'],['Vertical layering','Game music adding or removing layers as the game changes.']
+ ].map(x=>['Areas of study 4–7',...x])
 ];
 function glossaryPage(){
  const groups=[...new Set(GLOSS.map(g=>g[0]))];
- return '<article class="inner sr-page"><h1>Glossary</h1><p class="lede">'+GLOSS.length+' terms the exam expects you to use, grouped by element. Press ▶ to hear an example made for that term.</p>'+
+ return '<article class="inner sr-page"><h1>Glossary</h1><p class="lede">'+GLOSS.length+' terms the exam expects you to use, grouped by topic in the order of the 0410 syllabus. Press ▶ to hear an example made for that term.</p>'+
  '<div class="row"><input type="search" id="gloss-search" placeholder="Find a term, e.g. ostinato" aria-label="Find a term"><span class="small muted" id="gloss-count" aria-live="polite"></span></div>'+
  '<nav class="sr-tabs" aria-label="Elements">'+groups.map(g=>'<a href="#gl-'+g.replace(/\W+/g,'-')+'" data-jump>'+g+'</a>').join('')+'</nav>'+
- groups.map(g=>'<section class="sr-gloss" id="gl-'+g.replace(/\W+/g,'-')+'"><h2>'+g+'</h2><dl>'+GLOSS.filter(x=>x[0]===g).map(([,t,d,h])=>'<div data-term="'+(t+' '+d).toLowerCase()+'"><dt>'+t+(h?' <button type="button" class="sr-mini" data-hear="'+h+'" aria-label="Hear '+t+'">▶</button>':'')+'</dt><dd>'+d+'</dd></div>').join('')+'</dl></section>').join('')+'</article>';
+ groups.map(g=>'<section class="sr-gloss" id="gl-'+g.replace(/\W+/g,'-')+'"><h2>'+g+'</h2>'+(GLOSS_CHAPTER[g]?'<p class="small"><a href="#'+GLOSS_CHAPTER[g]+'">Read the notes →</a></p>':'')+'<dl>'+GLOSS.filter(x=>x[0]===g).map(([,t,d,h])=>'<div data-term="'+(t+' '+d).toLowerCase()+'"><dt>'+t+(h?' <button type="button" class="sr-mini" data-hear="'+h+'" aria-label="Hear '+t+'">▶</button>':'')+'</dt><dd>'+d+'</dd></div>').join('')+'</dl></section>').join('')+'</article>';
 }
 // Examples for terms, made from recorded notes. Also used by the ear gym.
 function hearTerm(k){

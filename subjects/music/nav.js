@@ -24,16 +24,16 @@ const ICON={
 };
 const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(ICON[k]||ICON.score)+'"/></svg>';
 const SECTIONS={
- learn:{name:'Learn',h:'Theory first, one chapter at a time.',lede:'Six theory chapters in order, the notation and forms you need to name, and a keyboard to try every idea on.',
+ learn:{name:'Learn',h:'Theory first, one chapter at a time.',lede:'Eight theory chapters in the order of the 0410 syllabus, the notation and forms you need to name, and a keyboard to try every idea on.',
   cards:[['desk','Theory desk','Keyboard, staff, chords in any key and the circle of fifths.','desk'],['notation','Notation guide','Note values, rests, time signatures, dynamics, articulation and repeats, drawn out.','notation'],['forms','Forms and structure','Binary to sonata form as pictures you can play.','forms'],['glossary','Glossary','Every key term, many with an example to hear.','glossary']]},
  areas:{name:'Areas of study',h:'Seven areas, one listening paper.',lede:'Paper 1 draws its eight extracts from all seven areas. Each area has its sound, its focus works and the words to describe them.',
   cards:[['timeline','Periods','Medieval to film music: what each period sounds like.','timeline'],['world','World traditions','Rāga, tāla, maqām, sizhu and clave, with recordings.','world'],['eras','Period rooms','Hear Baroque, Classical and Romantic performances.','rooms'],['ensembles','Ensemble studio','Solo and mute the parts of real ensembles.','lab']]},
  listen:{name:'Listen',h:'Train your ears for Paper 1.',lede:'Drills that play recorded instruments, simulations that show what you hear, and rooms with real performances.',
-  cards:[['ear','Ear gym','Seven drills: intervals to texture, with explanations.','ear'],['sims','Simulations','The orchestra, sound waves, rhythm, texture, form and chords.','sims'],['instruments','Instrument gallery','Turn 3D instruments and hear their timbre.','gallery'],['lab','Listening lab','Staff, scales, metre, cadences and clave side by side.','lab']]},
+  cards:[['listening','Listening practice','Paper 1 with real recordings, limited hearings and a mark scheme.','ear'],['ear','Ear gym','Seven drills: intervals to texture, with explanations.','ear'],['sims','Simulations','The orchestra, sound waves, rhythm, texture, form and chords.','sims'],['instruments','Instrument gallery','Turn 3D instruments and hear their timbre.','gallery'],['lab','Listening lab','Staff, scales, metre, cadences and clave side by side.','lab']]},
  create:{name:'Create',h:'Compose, perform, then explain your choices.',lede:'Components 2 and 3 are 60% of the grade. Plan your pieces, write and hear your own score, and find music to perform.',
   cards:[['compose','Compose','Write on a grand staff, add parts and hear them.','compose'],['composing','Composing guide','From the brief to the final score, step by step.','score'],['performing','Performing guide','Choosing pieces, rehearsing and recording.','perform'],['repertoire','Sheet music library','Solo and ensemble pieces, Grades 1–6.','score']]},
  exam:{name:'Exam',h:'Know the papers, then practise them.',lede:'Paper 1 Listening is 40% of the grade and the only written paper. Learn how its questions work, then practise under exam conditions.',
-  cards:[['quiz','Quiz room','Hundreds of questions on every chapter, in rounds of ten.','quiz'],['mock','Exam-style listening','Four extracts, 43 marks, with mark schemes.','mock'],['technique','Exam technique','Command words, timing and model answers.','technique'],['examcoach','Paper 1 coach','Cambridge’s specimen with worked feedback.','coach']]}
+  cards:[['listening','Listening practice','Sit Paper 1: eight extracts, 75 minutes, marked.','mock'],['quiz','Quiz room','Hundreds of questions on every chapter, in rounds of ten.','quiz'],['mock','Exam-style listening','Four extracts, 43 marks, with mark schemes.','mock'],['technique','Exam technique','Command words, timing and model answers.','technique'],['examcoach','Paper 1 coach','Cambridge’s specimen with worked feedback.','coach']]}
 };
 // Which section a page belongs to
 function sectionOf(id){
@@ -43,12 +43,12 @@ function sectionOf(id){
  if(l)return l.group==='Areas of study'?'areas':'learn';
  if(['desk','notation','forms','glossary'].includes(base))return 'learn';
  if(['timeline','world','eras','ensembles'].includes(base))return 'areas';
- if(['ear','lab','sims','instruments','challenges','explore'].includes(base)||base.startsWith('sim-'))return 'listen';
+ if(['listening','ear','lab','sims','instruments','challenges','explore'].includes(base)||base.startsWith('sim-'))return 'listen';
  if(['compose','composing','performing','repertoire'].includes(base))return 'create';
  if(['mock','examcoach','practice','review','technique','quiz'].includes(base))return 'exam';
  return '';
 }
-const PAGE_NAMES={quiz:'Quiz room',desk:'Theory desk',notation:'Notation guide',forms:'Forms and structure',glossary:'Glossary',timeline:'Periods',world:'World traditions',ear:'Ear gym',lab:'Listening lab',sims:'Simulations',composing:'Composing guide',performing:'Performing guide',technique:'Exam technique',practice:'Practice questions',review:'Question Bank',compose:'Compose',sources:'Sources'};
+const PAGE_NAMES={listening:'Listening practice',quiz:'Quiz room',desk:'Theory desk',notation:'Notation guide',forms:'Forms and structure',glossary:'Glossary',timeline:'Periods',world:'World traditions',ear:'Ear gym',lab:'Listening lab',sims:'Simulations',composing:'Composing guide',performing:'Performing guide',technique:'Exam technique',practice:'Practice questions',review:'Question Bank',compose:'Compose',sources:'Sources'};
 function pageName(id){
  const base=String(id).split('.')[0];
  return lessons.find(x=>x.id===base)?.title||PAGE_NAMES[base]||(typeof SIMS!=='undefined'&&SIMS[base]?.name)||explorePages[base]?.[0]||'';
