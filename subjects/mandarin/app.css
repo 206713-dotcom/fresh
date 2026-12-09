@@ -5,7 +5,7 @@
   --paper: #fffcf7; --glass: rgba(255, 255, 255, .86); --glass-2: rgba(255, 255, 255, .56);
   --ink: #2b1510; --ink-2: #5d4037; --ink-3: #8d6e63; --line: rgba(43, 21, 16, .13); --line-2: rgba(43, 21, 16, .07);
   --accent: #b4281e; --accent-2: #8e1f17; --tint: #fdeee6; --sun: #f09a2e; --sun-tint: #fff3df;
-  --found: #12836f; --topics: #c8372d; --grammar: #4757b0; --exam: #a8661a;
+  --found: #12836f; --topics: #c8372d; --grammar: #4757b0; --exam: #a8661a; --sl: #8a3f8f; --fl: #1d6e8c;
   --good: #16935a; --good-tint: #e3f6ec; --bad: #cf4338; --bad-tint: #fdeceb;
   --display: "Jost", "Avenir Next", "Century Gothic", system-ui, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   --body: "Source Serif 4", "Iowan Old Style", Georgia, "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", "Source Han Serif SC", "Microsoft YaHei", serif;
@@ -135,7 +135,7 @@ main { display: block; }
 .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } .fact { padding: 16px 18px; } .fact b { display: block; font-weight: 300; font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; } .fact span { font-size: 14px; color: var(--ink-2); }
 
 /* ---------- chemistry home: the board ---------- */
-.board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.board { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 14px; align-items: start; }
 .col { padding: 18px 16px 12px; display: grid; gap: 12px; border-top: 4px solid var(--hue); }
 .col-head { display: grid; gap: 4px; } .col-head h2 { font-size: 28px; } .col-head h2 a { color: var(--ink); } .col-head p { font-size: 13.5px; color: var(--ink-2); line-height: 1.4; }
 .col-stat { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
