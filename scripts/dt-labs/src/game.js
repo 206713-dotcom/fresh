@@ -105,9 +105,29 @@ const Pack = {
     t = String(t || '').trim(); const m = t.match(/#(?:sync|card|class)=([A-Za-z0-9_-]+)/); if (m) t = m[1]; else t = t.replace(/^(sync|card|class)[:=]/, '');
     if (t[0] === 'e') { const pin = await this.askPin(); if (pin == null || pin === '') throw new Error('cancelled'); try { t = await this.unlock(t, pin); } catch (e) { throw new Error('wrong PIN'); } }
     const kind = t[0], bytes = B64.dec(t.slice(1)); let txt;
-    if (kind === 'z') { const out = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer(); txt = new TextDecoder().decode(out); }
+    if (bytes.length > 400000) throw new Error('too big');
+    if (kind === 'z') {   // unpacked a piece at a time and stopped at 3 MB, so a link made to swell up cannot freeze the page
+      const rd = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(), parts = []; let n = 0;
+      for (;;) { const { done, value } = await rd.read(); if (done) break; n += value.length; if (n > 3e6) { try { rd.cancel(); } catch (e) { } throw new Error('too big'); } parts.push(value); }
+      txt = await new Blob(parts).text();
+    }
     else if (kind === 'j') txt = new TextDecoder().decode(bytes); else throw new Error('That link or code is not complete');
-    return JSON.parse(txt);
+    const raw = JSON.parse(txt), out = this.clean(raw, 0);
+    // a class update is signed: its signed text must stay exactly as written or the signature check would fail (it is checked, then cleaned when read)
+    const keep = (r, o) => { if (r && o && typeof r.p === 'string' && typeof r.s === 'string') { o.p = r.p.slice(0, 400000); o.s = r.s.slice(0, 400); } };
+    keep(raw, out); if (raw && out) keep(raw.pack, out.pack);
+    return out;
+  },
+  // everything that arrives in a link is treated as untrusted: no markup characters in any text, no keys that reach an object's prototype,
+  // nothing nested too deep or too long. A link someone else made can then only ever carry plain progress data.
+  clean(v, depth) {
+    if (depth > 12) return null;
+    if (typeof v === 'string') return v.slice(0, 20000).replace(/[<>]/g, c => c === '<' ? '\u2039' : '\u203a').replace(/javascript:/gi, '');
+    if (typeof v === 'number') return Number.isFinite(v) ? v : 0;
+    if (v === null || typeof v === 'boolean') return v;
+    if (Array.isArray(v)) return v.slice(0, 5000).map(x => this.clean(x, depth + 1));
+    if (typeof v === 'object') { const o = {}; Object.keys(v).slice(0, 5000).forEach(k => { if (k === '__proto__' || k === 'constructor' || k === 'prototype') return; o[String(k).slice(0, 200).replace(/[<>"'`]/g, '')] = this.clean(v[k], depth + 1); }); return o; }
+    return null;
   },
   kindOf(t) { const m = String(t || '').match(/#(sync|card|class)=/) || String(t || '').match(/^(sync|card|class)[:=]/); return m ? m[1] : ''; }
 };
@@ -271,7 +291,7 @@ const Classroom = {
       if (!window.crypto || !crypto.subtle) throw new Error('This browser cannot check class updates');
       const role = Admin.roleOf(raw.key); if (!role) throw new Error('This class update was not made by an admin of this site, so it was ignored');
       if (!(await Admin.verify(raw.p, raw.s, raw.key))) throw new Error('This class update has been changed since it was made, so it was ignored');
-      const body = JSON.parse(raw.p), cur = lget(LKEY.pack, null); if (cur && cur.t >= body.t) { if (!quiet) toast('You already have this class update (or a newer one)'); return; }
+      const body = Pack.clean(JSON.parse(raw.p), 0), cur = lget(LKEY.pack, null); if (cur && cur.t >= body.t) { if (!quiet) toast('You already have this class update (or a newer one)'); return; }
       const msgs = this.apply(body, role) || []; lset(LKEY.pack, { id: body.id, t: body.t, by: body.by, data: body.data, raw }); await Auth.reload();
       if (!quiet) toast(`Class update from ${body.by} loaded`); msgs.forEach((m, i) => setTimeout(() => toast(m), 1500 * (i + 1))); if (!quiet) refreshAll();
       Game.popups();
