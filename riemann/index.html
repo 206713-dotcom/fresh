@@ -14,8 +14,9 @@
 <link rel="stylesheet" href="rh.css?v=5">
 <script defer src="../beyond/js/katex.min.js?v=b3"></script>
 <script defer src="js/rh-math.js?v=1"></script>
-<script defer src="js/rh-film.js?v=3"></script>
-<script defer src="js/rh-intro.js?v=2"></script>
+<script defer src="js/rh-cinema.js?v=1"></script>
+<script defer src="js/rh-film.js?v=4"></script>
+<script defer src="js/rh-intro.js?v=3"></script>
 <script defer src="js/rh-figs.js?v=3"></script>
 </head>
 <body>
@@ -85,7 +86,7 @@
 
 <section class="film-sec" id="film" aria-labelledby="film-title">
   <div class="film" tabindex="-1">
-    <div class="film-head"><h2 id="film-title">The film</h2><p>Every picture is computed live in your browser from the real mathematics. Narrated, with captions under the picture.</p></div>
+    <div class="film-head"><h2 id="film-title">The film</h2><p>Every picture is computed live in your browser from the real mathematics. Narrated, with music and captions under the picture.</p></div>
     <div class="film-stage">
       <canvas aria-hidden="true"></canvas>
       <p class="film-chap" aria-hidden="true"></p>
@@ -98,6 +99,7 @@
       <span class="film-time">0:00 / 9:44</span>
       <div class="film-track" role="slider" tabindex="0" aria-label="Position in the film" aria-valuemin="0" aria-valuemax="600" aria-valuenow="0"><span class="film-fill"></span><span class="film-knob"></span></div>
       <button type="button" data-sound aria-pressed="true" aria-label="Sound on" hidden>🔊</button>
+      <button type="button" data-music aria-pressed="true" aria-label="Music on" title="Music">♪</button>
       <button type="button" data-cc aria-pressed="true" aria-label="Captions">CC</button>
       <button type="button" data-full aria-label="Full screen">⤢</button>
     </div>

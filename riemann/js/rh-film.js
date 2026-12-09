@@ -769,6 +769,23 @@
     return (h >>> 0).toString(36);
   }
 
+  // ---------- the score (played by rh-cinema.js): each chapter's chords, the beat of its piano notes and how many fall ----------
+  const MUSIC = [
+    { ch: ['Am', 'F', 'C', 'G'], beat: 1.6, p: 0.45 },            // counting primes
+    { ch: ['F', 'C', 'Dm', 'Bb'], beat: 1.8, p: 0.45 },           // Gauss's guess
+    { ch: ['C', 'G', 'Am', 'F'], beat: 1.5, p: 0.5 },             // infinite sums
+    { ch: ['D', 'Bm', 'G', 'A'], beat: 1.6, p: 0.5 },             // Euler's golden key
+    { ch: ['Em', 'C', 'G', 'D'], beat: 1.4, p: 0.5 },             // spinning arrows
+    { ch: ['Dm9', 'BbM7', 'F', 'Csus'], beat: 2.2, p: 0.4 },      // continuing the map
+    { ch: ['Am', 'F', 'C', 'Gsus'], beat: 2, p: 0.45 },           // the critical line
+    { ch: ['Dm9', 'BbM7'], beat: 2.6, p: 0.35 },                  // the hypothesis
+    { ch: ['C', 'Am', 'F', 'G'], beat: 1.2, p: 0.6 },             // the music of the primes
+    { ch: ['Gm', 'Eb', 'Bb', 'F'], beat: 1.8, p: 0.45 },          // why ½ matters
+    { ch: ['Cm', 'Ab', 'Eb', 'Bb'], beat: 2, p: 0.4 },            // what is proven
+    { ch: ['Em', 'C', 'G', 'D'], beat: 1.5, p: 0.5 },             // zeros that repel
+    { ch: ['Bm', 'G', 'D', 'A', 'Dadd9'], beat: 1.6, p: 0.5 }     // the door opens
+  ];
+
   // ---------- the player ----------
   function mmss(s) { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
   function tex(s) { try { return window.katex ? katex.renderToString(s, { throwOnError: false, displayMode: false }) : s; } catch (e) { return s; } }
@@ -779,7 +796,13 @@
     const cap = root.querySelector('.film-cap'), playB = root.querySelector('[data-play]'), timeEl = root.querySelector('.film-time');
     const track = root.querySelector('.film-track'), fill = root.querySelector('.film-fill'), knob = root.querySelector('.film-knob');
     const ccB = root.querySelector('[data-cc]'), fullB = root.querySelector('[data-full]'), list = root.querySelector('.film-chapters');
-    const sndB = root.querySelector('[data-sound]');
+    const sndB = root.querySelector('[data-sound]'), musB = root.querySelector('[data-music]');
+    // the cinema: grain and a light vignette (the graphs reach the edges), and the music, quieter under the voice
+    const CIN = window.RHCinema;
+    const fx = CIN ? CIN.look({ edge: 0.45, grain: 0.035 }) : null;
+    const mus = CIN ? CIN.music({ scenes: SCENES, table: MUSIC, button: musB, key: 'rh-film-music', level: () => (voiceOn() ? 0.26 : 0.45) })
+      : { start() {}, stop() {}, tick() {}, relevel() {} };
+    if (!CIN && musB) musB.hidden = true;
     let T = 0, started = false, playing = false, last = 0, raf = 0, cur = -1, capIdx = -1, scale = 1, visible = true;
     // chapter ticks and list
     const ticks = [];
@@ -795,7 +818,7 @@
     function marks() {
       ticks.forEach((tk, j) => { tk.style.left = (SCENES[j + 1].start / TOTAL * 100) + '%'; });
       chapBtns.forEach((b, j) => { b.querySelector('small').textContent = mmss(SCENES[j].start); });
-      big.querySelector('small').textContent = mmss(TOTAL) + ' · 13 chapters · ' + (au ? 'narrated, captions on' : 'captions on');
+      big.querySelector('small').textContent = mmss(TOTAL) + ' · 13 chapters · ' + (au ? 'narrated, with music' : 'with music and captions');
       timeEl.textContent = mmss(T) + ' / ' + mmss(TOTAL);
       track.setAttribute('aria-valuemax', Math.round(TOTAL));
     }
@@ -814,12 +837,13 @@
       layout(); T = Math.min(TOTAL - 0.001, SCENES[i].start + frac * SCENES[i].dur);
       au = new Audio(); au.preload = 'none'; au.src = MEDIA;
       au.addEventListener('error', () => { au = null; sndB.hidden = true; marks(); });
-      sndB.hidden = false; soundUI(); marks(); render(); voicePlay();
+      sndB.hidden = false; soundUI(); marks(); render(); voicePlay(); mus.relevel();
     }).catch(() => {});
     sndB.addEventListener('click', () => {
       sound = !sound; soundUI();
       try { localStorage.setItem('rh-film-sound', sound ? 'on' : 'off'); } catch (e) { /* private mode */ }
       if (sound) voicePlay(); else if (au) au.pause();
+      mus.relevel();
     });
     marks();
 
@@ -838,9 +862,13 @@
       g.setTransform(scale, 0, 0, scale, 0, 0);
       g.fillStyle = C.bg; g.fillRect(0, 0, W, H);
       try { sc.draw(g, u, lt); } catch (e) { console.error(e); }
-      // fade between scenes
+      g.setTransform(scale, 0, 0, scale, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+      // the chapter's title card, over its first moments
+      card(i, sc, lt);
+      // a dip to black between chapters
       const edge = Math.min(lt, sc.dur - lt);
-      if (edge < 0.45) { g.fillStyle = C.bg; g.globalAlpha = 1 - edge / 0.45; g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
+      if (edge < 0.7) { g.fillStyle = '#000'; g.globalAlpha = 1 - edge / 0.7; g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
+      if (fx) fx.draw(g, W, H, playing);
       if (i !== cur) {
         cur = i;
         chap.innerHTML = '<b>' + String(i + 1).padStart(2, '0') + '</b>';
@@ -858,11 +886,24 @@
       timeEl.textContent = mmss(T) + ' / ' + mmss(TOTAL);
       track.setAttribute('aria-valuenow', Math.round(T)); track.setAttribute('aria-valuetext', mmss(T) + ', ' + sc.title);
     }
+    // a title card: the chapter's number and name, which give way to the picture
+    function card(i, sc, lt) {
+      const a = 1 - seg(lt, 1.5, 2.6);
+      if (a <= 0) return;
+      g.fillStyle = '#020604'; g.globalAlpha = 0.82 * a; g.fillRect(0, 0, W, H); g.globalAlpha = 1;
+      const ls = (v) => { if ('letterSpacing' in g) g.letterSpacing = v; };
+      const r = eo(seg(lt, 0.15, 1.1));
+      ls('8px'); txt(g, 'CHAPTER ' + String(i + 1).padStart(2, '0'), 640, 318, { size: 17, w: 500, color: C.gold, align: 'center', alpha: a * r }); ls('0px');
+      txt(g, sc.title, 640, 386 + (1 - r) * 8, { size: 58, serif: true, color: C.ink, align: 'center', alpha: a * r });
+      line(g, 640 - 150 * r, 420, 640 + 150 * r, 420, C.gold, 1.2, null, 0.7 * a);
+    }
     // before the first play: a still from chapter 7, once the numbers are ready
     function poster() {
       g.setTransform(scale, 0, 0, scale, 0, 0);
       g.fillStyle = C.bg; g.fillRect(0, 0, W, H);
       if (D) { try { SCENES[6].draw(g, 0.86, 0); } catch (e) { /* plain poster */ } }
+      g.setTransform(scale, 0, 0, scale, 0, 0); g.globalAlpha = 1;
+      if (fx) g.drawImage(fx.vignette(), 0, 0, W, H);
       cap.textContent = 'Press play: thirteen chapters, from counting primes to the edge of what is proven.';
     }
     function loop(now) {
@@ -873,6 +914,7 @@
       else T += dt;
       if (T >= TOTAL) { T = TOTAL - 0.001; pause(); render(); return; }
       render();
+      mus.tick(T);
       raf = requestAnimationFrame(loop);
     }
     function play() {
@@ -882,12 +924,13 @@
       playing = true; big.hidden = true;
       playB.textContent = '❚❚'; playB.setAttribute('aria-label', 'Pause');
       if (au && au.preload === 'none') au.preload = 'auto';
-      voicePlay();
+      voicePlay(); mus.start();
       last = performance.now(); raf = requestAnimationFrame(loop);
     }
     function pause() {
       playing = false; cancelAnimationFrame(raf);
       if (au) au.pause();
+      mus.stop(T >= TOTAL - 0.01 ? 4 : 0.5);
       playB.textContent = '▶'; playB.setAttribute('aria-label', 'Play');
     }
     function seek(t) { T = clamp(t, 0, TOTAL - 0.001); data(); started = true; big.hidden = true; render(); if (au && playing) { au.currentTime = T; wait = 0; } }
