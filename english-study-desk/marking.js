@@ -192,7 +192,7 @@ function examinerPrompt({topic,question,draft,bands,essay}) {
   ];
   const context = {
     practiceType:item.markPaper,
-    text:item.text || bank.title, question:item.prompt, passage:item.passage || null, referenceNotes:item.hint,
+    text:item.text || bank.title, question:item.prompt, passage:item.chapter ? document.getElementById("timed-passage")?.textContent || item.passage : item.passage || null, referenceNotes:item.hint,
     objectives:markingObjectives.map(([id,title,tip])=>id+" "+title+" "+tip),
     levels:bands.map(([low,high,label],level)=>({level,low,high,label})), studentResponse:draft
   };
@@ -203,10 +203,10 @@ function examinerPrompt({topic,question,draft,bands,essay}) {
 function modelAnswerPrompt(topic,question,essay) {
   const bank = timedTopics[topic];
   const item = bank.questions[question];
-  const context = JSON.stringify({text:item.text || bank.title,question:item.prompt,passage:item.passage || null,planningNotes:item.hint, workedParagraph:timedModels[topic]?.[question]}).replaceAll("<","\\u003c");
+  const context = JSON.stringify({text:item.text || bank.title,question:item.prompt,passage:item.chapter ? document.getElementById("timed-passage")?.textContent || item.passage : item.passage || null,planningNotes:item.hint, workedParagraph:timedModels[topic]?.[question]}).replaceAll("<","\\u003c");
   const length = essay ? "Write a complete 0475 literature response in about 220–300 words, with a thesis and developed analytical paragraphs." :
     "Write one developed analytical paragraph in about 90–120 words.";
-  return "<|im_start|>system\n"+length+" Answer the exact question. Develop a direct interpretation and connect each specific reference to a writer’s choice and its effect on the reader or audience. Trace a meaningful shift or contrast where the question calls for it. Use the worked paragraph as one example, and write your own answer. Avoid retelling and unsupported claims about author intent or historical audiences. Use double quotation marks for brief, exact quotations from the supplied passage only. If there is no passage, use precise paraphrases and do not use quotation marks. Never invent line numbers or events. Output only the answer in plain text with paragraph breaks.<|im_end|>\n<|im_start|>user\n"+context+"<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n";
+  return "<|im_start|>system\n"+length+" Answer the exact question. Develop a direct interpretation and connect each specific reference to a writer’s choice and its effect on the reader or audience. Trace a meaningful shift or contrast where the question calls for it. Use the worked paragraph as one example, and write your own answer. Avoid retelling and unsupported claims about author intent or historical audiences. Use double quotation marks only for exact wording from source excerpts or the passage supplied by the student. Never quote wording from a scene summary as if it were the novel. If there is no passage, use precise paraphrases and do not use quotation marks. Never invent line numbers or events. Output only the answer in plain text with paragraph breaks.<|im_end|>\n<|im_start|>user\n"+context+"<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n";
 }
 
 function verifyModelAnswer(answer,passage) {

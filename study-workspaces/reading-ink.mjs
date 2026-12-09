@@ -104,6 +104,7 @@ function focusReader(source, reader, toggle, viewport) {
   const questionNode = question?.matches('legend') ? Object.assign(document.createElement('p'), {textContent:question.textContent}) : question;
   let answerState;
   move(reader, grid);
+  if (source.dataset.readingGlossary) move(document.getElementById(source.dataset.readingGlossary), reader);
   if (questionNode === question) move(question,work);
   else if (questionNode) work.append(questionNode);
   if (answer) {
