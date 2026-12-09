@@ -1,0 +1,98 @@
+/* Xinyu: what Mandarin adds to Quilio's layout. Loaded after app.css. */
+:root { --zh: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif; --zh-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", serif; --jade: #12836f; --py: "Source Serif 4", Georgia, "Times New Roman", serif; }
+[lang="zh-CN"], .zh { font-family: var(--zh); }
+.zh { font-size: 1.12em; color: var(--ink); }
+.zh-h { font-family: var(--zh-serif); font-weight: 400; color: #9b2c1c; letter-spacing: .02em; }
+.zh-s { font-family: var(--zh-serif); font-weight: 400; color: var(--hue, #9b2c1c); font-size: .78em; margin-left: .15em; }
+.notes strong, .ms strong, .first-look strong { background: linear-gradient(transparent 62%, rgba(212, 154, 40, .32) 0); }
+:focus-visible { outline-color: #d49a28; }
+
+/* ---------- the entrance film: ink on rice paper ---------- */
+html.intro #intro { background: #f8f0e2 radial-gradient(90vmax 70vmax at 50% 40%, #fdf8ef, #f3e7d3 100%); }
+#introSky { background: radial-gradient(70vmax 70vmax at 92% -20%, rgba(255, 240, 214, .9), rgba(255, 240, 214, 0) 60%), linear-gradient(180deg, #cf4f3b 0%, #ee9470 34%, #f9d2b4 68%, #fff3e6 100%); }
+#introInk { position: absolute; inset: 0; width: 100%; height: 100%; }
+#introCap { color: #2a0e08; }
+#introCap b { font-family: var(--py); font-weight: 400; font-size: clamp(40px, 6vw, 84px); }
+#introCap span { color: #9b2c1c; }
+#introSkip { border-color: rgba(43, 21, 16, .2); }
+
+/* ---------- home screen: the tone model ---------- */
+#toneCv { position: absolute; inset: 0; width: 100%; height: 100%; }
+.start-top .grow { pointer-events: none; }
+.tone-acts { gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.tone-acts .chip { height: 30px; background: rgba(255, 255, 255, .8); }
+.orb-name b { font-family: var(--py); font-weight: 400; } .orb-name b span { font-family: var(--zh-serif); font-weight: 400; }
+.hm-word { display: flex; gap: 18px; align-items: center; }
+.hm-word-tile { flex: none; width: 124px; height: 124px; border-radius: 18px; display: grid; place-items: center; background: #fff8ee; border: 1px solid rgba(180, 40, 30, .2); box-shadow: inset 0 0 0 6px #fff, inset 0 0 0 7px rgba(180, 40, 30, .12); }
+.hm-word-tile b { font: 400 54px/1 var(--zh-serif); color: var(--ink); }
+.hm-word-from { font-size: 13.5px !important; }
+.say-lbl { font-size: 13.5px; color: var(--ink-3); vertical-align: middle; }
+.hm-papers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.hm-paper { padding: 18px 20px; display: grid; gap: 6px; align-content: start; color: var(--ink); border-top: 3px solid var(--exam); }
+.hm-paper:hover { background: #fff; color: var(--ink); }
+.hm-paper > b { font-weight: 300; font-size: 34px; line-height: 1; color: var(--exam); } .hm-paper h3 { font-size: 22px; } .hm-paper small { font-size: 13px; color: var(--ink-3); } .hm-paper p { font: 400 15px/1.45 var(--body); color: var(--ink-2); }
+.hm-how b { color: #c8372d; }
+
+/* ---------- topics: a character instead of an icon ---------- */
+.topic-glyph { font: 400 30px/1 var(--zh-serif); color: var(--hue); opacity: .85; }
+
+/* ---------- lessons ---------- */
+.say { flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--accent); vertical-align: middle; padding: 0; }
+.say:hover { border-color: var(--accent); background: var(--tint); } .say svg { width: 17px; height: 17px; }
+.ex { display: flex; gap: 14px; align-items: flex-start; padding: 12px 16px; border-radius: 12px; background: #fffaf3; border: 1px solid var(--line-2); }
+.ex > div { display: grid; gap: 2px; min-width: 0; }
+.ex-zh { font: 400 22px/1.45 var(--zh); color: var(--ink); }
+.ex-py { font: 400 15px/1.4 var(--py); color: #9b2c1c; }
+.ex-en { font: italic 400 16px/1.45 var(--body); color: var(--ink-2); }
+.call.word { display: flex; gap: 14px; align-items: flex-start; }
+.call.word b.term { display: inline; font: 400 24px/1.3 var(--zh); margin-right: 10px; }
+.py { font: 400 15.5px var(--py); color: #9b2c1c; margin-right: 6px; }
+.call.culture { background: #f1f8f5; border-left-color: var(--jade); } .call.culture .lbl { color: var(--jade); }
+.call.key { background: #fdf3ec; }
+.wordlist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; border: 1px solid var(--line); border-radius: 12px; padding: 4px 12px; background: #fff; }
+.wl-row { display: grid; grid-template-columns: 34px auto auto 1fr; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line-2); font-size: 15px; }
+.wl-row b { font: 400 21px/1.2 var(--zh); } .wl-row > span:last-child { color: var(--ink-2); font-family: var(--body); }
+.formulas .pat { font: 400 19px/1.4 var(--zh); color: var(--ink); }
+.ms dd { font-family: var(--zh); }
+.ms dd strong { font-weight: 600; }
+.q textarea { font-family: var(--zh); font-size: 17px; }
+
+/* ---------- vocabulary ---------- */
+.voc-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.voc-item { display: grid; grid-template-columns: 34px auto auto 1fr auto; gap: 10px; align-items: center; padding: 9px 12px; }
+.voc-item b { font: 400 22px/1.2 var(--zh); } .voc-item .en { font: 400 15px/1.4 var(--body); color: var(--ink-2); min-width: 0; } .voc-item > a { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+.filterbar input { flex: 1 1 260px; height: 36px; border-radius: 999px; border: 1px solid var(--line); background: #fff; padding: 0 14px; font: 400 15px var(--display); color: var(--ink); }
+
+/* ---------- flashcards ---------- */
+.fc-opts { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
+.fc-opts select { height: 36px; border-radius: 999px; border: 1px solid var(--line); background: #fff; padding: 0 12px; font: 500 14px var(--display); color: var(--ink); }
+.seg { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(43, 21, 16, .07); } .seg button { border: 0; background: none; height: 30px; padding: 0 13px; border-radius: 999px; font-weight: 500; font-size: 13.5px; color: var(--ink-2); } .seg button.is-on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(80, 30, 15, .16); }
+.fc { position: relative; max-width: 560px; min-height: 280px; margin: 0 auto; display: grid; place-items: center; padding: 28px; text-align: center; cursor: pointer; background: #fffaf2; box-shadow: var(--shadow), inset 0 0 0 10px #fff, inset 0 0 0 11px rgba(180, 40, 30, .14); }
+.fc .say { position: absolute; right: 18px; top: 18px; }
+.fc-face { display: grid; gap: 8px; justify-items: center; }
+.fc-zh { font: 400 clamp(64px, 12vw, 104px)/1.05 var(--zh-serif); color: var(--ink); }
+.fc-en { font: 400 26px/1.35 var(--body); color: var(--ink); }
+.fc-py { font: 400 24px var(--py); color: #9b2c1c; } .fc-en2 { font: 400 19px/1.4 var(--body); color: var(--ink-2); } .fc-face a { font-size: 13px; margin-top: 6px; }
+.fc-row { display: flex; gap: 10px; justify-content: center; margin: 16px 0 8px; } .fc-row .btn { min-width: 130px; }
+.fc-stat { text-align: center; font-size: 13.5px; color: var(--ink-3); }
+
+.xy-toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); z-index: 300; max-width: min(520px, calc(100vw - 32px)); padding: 12px 18px; border-radius: 14px; background: var(--ink); color: #fff; font-size: 14.5px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+.xy-toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* keep the tone controls clear of the floating Game and GIS Points buttons on the right */
+@media (min-width: 981px) { .start-foot { padding-right: 150px; } }
+/* the home sections below the hero, narrowing as in Quilio */
+@media (max-width: 980px) { .hm-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } .hm-two { grid-template-columns: minmax(0, 1fr); } .hm-how, .hm-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .hm-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hm-how, .hm-stages { grid-template-columns: minmax(0, 1fr); } .home-more { gap: 40px; } }
+@media (max-width: 980px) { .hm-papers { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wordlist, .voc-list { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 620px) {
+  .hm-papers { grid-template-columns: minmax(0, 1fr); } .hm-word-tile { width: 96px; height: 96px; } .hm-word-tile b { font-size: 42px; }
+  .voc-item { grid-template-columns: 34px auto 1fr; } .voc-item .en { grid-column: 2 / -1; } .voc-item > a { display: none; }
+  .wl-row { grid-template-columns: 34px auto 1fr; } .wl-row > span:last-child { grid-column: 2 / -1; }
+  .ex-zh { font-size: 20px; } .orb-ctl { justify-items: stretch; text-align: left; } .tone-acts { justify-content: flex-start; }
+  /* phones: the top links fit on one row, and the scroll hint steps aside as in Quilio */
+  .start-top { gap: 4px; padding: 12px 12px; } .start-top .tool { padding: 0 10px; font-size: 13.5px; }
+  .scroll-cue { display: none !important; }
+  .orb-chips { flex-wrap: wrap; } .orb-key.tone-acts { display: flex; flex-wrap: wrap; gap: 6px; }   /* Quilio hides .orb-key on phones; Hear and Say stay here */
+}
+@media (pointer: coarse) { .say { width: 44px; height: 44px; } #bar .search input { font-size: 16px; } }

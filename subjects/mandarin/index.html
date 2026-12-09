@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../../gis-points.css?v=6">
+<script src="../../gis-points.js?v=9"></script>
+<script src="../../fresh-class.js?v=1" data-subject="mandarin" defer></script>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://gisfresh.goatcounter.com; font-src 'self' data:; connect-src 'self' https://gisfresh.goatcounter.com; media-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../../fresh.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Xinyu: Cambridge IGCSE Mandarin Chinese (0547) on Fresh. Pinyin and tones, characters, topic areas A to E, the grammar list and all four papers.">
+<title>Xinyu Mandarin | Fresh</title>
+<link rel="stylesheet" href="fonts.css?v=1">
+<link rel="stylesheet" href="app.css?v=1">
+<link rel="stylesheet" href="mandarin.css?v=1">
+<script>
+/* The entrance film plays when you open Mandarin from Fresh (#enter), or on the first visit of a session with no address. */
+(function () { var h = location.hash.slice(1), seen = false, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try { seen = !!sessionStorage.getItem('xy.intro'); } catch (e) {}
+  if (!still && (h === 'enter' || (!h && !seen))) document.documentElement.classList.add('intro'); })();
+</script>
+<link rel="stylesheet" href="../science-loading.css?v=1">
+<link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
+</head>
+<body>
+
+<nav class="fresh-subject-bar fresh-subject-course" aria-label="Fresh navigation">
+  <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
+  <a class="fresh-subject-title" href="#start">Xinyu</a>
+</nav>
+<div class="science-loading" id="science-loading" data-subject="Mandarin">
+  <div>
+    <span class="science-spinner" aria-hidden="true"></span>
+    <h1>Opening Mandarin</h1>
+    <p role="status">Loading lessons and study tools…</p>
+    <div class="science-loading-actions" hidden>
+      <button type="button">Try again</button>
+      <a href="../../">Back to Fresh</a>
+    </div>
+  </div>
+</div>
+<noscript><style>#science-loading { display: none; }</style><p>Enable JavaScript to use Mandarin. <a href="../../">Back to Fresh</a></p></noscript>
+<script src="../science-loading.js?v=1"></script>
+<div id="intro" aria-hidden="true"><div id="introSky"></div><canvas id="introInk"></canvas><p id="introCap"><b></b><span></span></p><button type="button" id="introSkip" tabindex="-1">Skip</button></div>
+<canvas id="air" aria-hidden="true"></canvas>
+
+<section class="start" id="start" aria-label="Mandarin home">
+<nav class="fresh-subject-bar" aria-label="Fresh navigation">
+  <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
+  <a class="fresh-subject-title" href="#start">Xinyu</a>
+</nav>
+ <div class="hero">
+  <canvas id="toneCv" role="img" aria-label="The pitch of the four Mandarin tones, drawn on a five-level scale."></canvas>
+  <div class="start-top">
+    <span class="grow" style="flex:1"></span>
+    <a class="tool on-sky" href="#vocabulary">Vocabulary</a>
+    <a class="tool on-sky" href="#flashcards">Flashcards</a>
+    <a class="tool on-sky" href="#exam">Exam papers</a>
+    <button class="icon-btn snd" type="button" aria-pressed="false" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg></button>
+  </div>
+  <div class="start-main">
+    <div class="start-copy">
+      <p class="eyebrow">Mandarin Chinese · Cambridge IGCSE 0547</p>
+      <h1>Hear it, write it, <span class="zh-h">说出来</span>.</h1>
+      <p class="lede">Every tone, every stroke, every topic the syllabus names, and the wording that scores in all four papers.</p>
+      <nav class="stage-pick" id="stagePick" aria-label="Choose where to start"></nav>
+      <div class="start-cta">
+        <a class="btn" href="#mandarin">Start learning <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="start-foot">
+    <details class="live-note">
+      <summary>Live model: what you are looking at</summary>
+      <div>
+        <p>The pitch of your voice, drawn on the five-level scale that linguists use for Mandarin (5 is high, 1 is low). The first tone stays high (55). The second rises (35). The third dips and rises (214). The fourth falls from the top (51). The neutral tone is short and light.</p>
+        <p>Press <b>Hear the pitch</b> to hum the shape, or <b>Say it</b> to hear the word, if your device has a Chinese voice. Nothing is sent anywhere: the sound is made on your device.</p>
+        <p>Honest caveats: real voices do not land exactly on these numbers. In a sentence the third tone usually only dips (21) and does not rise again, and two third tones together change (see Foundations 1.2).</p>
+      </div>
+    </details>
+    <div class="orb-ctl">
+      <p class="orb-name" id="toneName" aria-live="polite"></p>
+      <div class="orb-chips" id="toneChips" role="group" aria-label="Choose a tone"></div>
+      <p class="orb-key tone-acts"><button type="button" class="chip" id="toneHum">Hear the pitch</button><button type="button" class="chip" id="toneSay">Say it</button><button type="button" class="chip" id="toneNext">Another syllable</button></p>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#start" data-jump="homeMore">A word, a question and where to start <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+ </div>
+ <div class="home-more" id="homeMore"></div>
+</section>
+
+<header class="bar" id="bar" hidden>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  <span class="grow"></span>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    <input id="q" type="search" placeholder="Search lessons, words, 汉字" autocomplete="off" aria-label="Search lessons and words">
+    <div class="results" id="results" hidden></div>
+  </div>
+  <a class="tool" href="#vocabulary" data-tool="vocabulary" title="Vocabulary" aria-label="Vocabulary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/></svg><span>Vocabulary</span></a>
+  <a class="tool" href="#flashcards" data-tool="flashcards" title="Flashcards" aria-label="Flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6.5" width="13" height="13" rx="2"/><path d="M7.5 4.5h11a2 2 0 0 1 2 2v11"/></svg><span>Flashcards</span></a>
+  <button class="icon-btn snd" type="button" aria-pressed="false" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg></button>
+</header>
+
+<main id="view" tabindex="-1" hidden></main>
+
+<script defer src="js/tones.js?v=1"></script>
+<script defer src="js/intro.js?v=1"></script>
+<script defer src="js/parse.js?v=1"></script>
+<script defer src="js/app.js?v=1"></script>
+</body>
+</html>

@@ -83,6 +83,12 @@ Keep chemistry and biology terms in English.
 ### Biology
 - Follows the school's GIS Biology Google Site curriculum, by Year 9/10/11 and Term 1/2/3, to Cambridge IGCSE mark-scheme standard.
 
+### Mandarin Chinese (Xinyu, subjects/mandarin)
+- Cambridge IGCSE Mandarin Chinese 0547 in Quilio's format (start screen, stage, topic, lesson pages, Check yourself), in vermilion and rice-paper colours. Its own entrance film (js/intro.js): a brush writes 中文 and a seal stamps it. The hero is a tone model (js/tones.js).
+- Lessons are text in src/*.txt (format at the top of js/parse.js; `> 中文 | pinyin | English` example lines and `!culture`). After changing them run `node subjects/mandarin/build.mjs` (writes data/tree.json; no warnings allowed). Every model answer must still score full marks against its own mark points.
+- Listening uses the device's Chinese voice (speechSynthesis); no audio files.
+- Pinyin is set in Source Serif 4: the bundled Jost draws ā ī ō wrongly and has no ǎ.
+
 ### Python (PyQuest, subjects/pyquest)
 - Styled like Elements (the owner's choice): sticky top bar instead of a sidebar, big titles on black, light grey reading sections with white tiles, soft blue buttons, sun/moon white screen (`pq-theme.js`, key `pq-theme`). The look lives in pq-elements.css, loaded last; code editors stay dark on both screens.
 - Pseudocode (#pseudo): runs Cambridge 0478 and 9618 pseudocode in the browser (pseudocode.js: lexer, parser, interpreter, trace table, translation to Python; page in pseudocode-ui.js). INPUT re-runs the program from the start with the inputs so far. Errors name the line and give a hint. Run `node` on a quick script importing pseudocode.js after changing it.

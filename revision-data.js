@@ -106,7 +106,7 @@ window.FRESH_REVISION_SUBJECTS = [
       'Listening: longer talks and interviews', 'Speaking: interview, short talk and discussion', 'Vocabulary and grammar'] },
   ...[['french', 'French', '0520', '#3a5fcf', 'french-foreign-language-0520'], ['spanish', 'Spanish', '0530', '#d1512f', 'spanish-foreign-language-0530'],
     ['mandarin', 'Mandarin Chinese', '0547', '#c0392b', 'chinese-mandarin-foreign-language-0547'], ['malay', 'Malay', '0546', '#b7791f', 'malay-foreign-language-0546']].map(([id, name, code, hue, cam]) => ({
-    id, name, code, hue, url: '', cam, papers: ['Paper 1 (listening)', 'Paper 2 (reading)', 'Paper 3 (speaking)', 'Paper 4 (writing)'],
+    id, name, code, hue, url: id === 'mandarin' ? 'subjects/mandarin.html' : '', cam, papers: ['Paper 1 (listening)', 'Paper 2 (reading)', 'Paper 3 (speaking)', 'Paper 4 (writing)'],
     topics: ['Everyday activities', 'Personal and social life', 'The world around us', 'The world of work', 'The international world', id === 'mandarin' ? 'Vocabulary and characters' : 'Vocabulary: the core list',
       'Grammar: tenses and structures | 2', 'Listening', 'Reading', 'Writing: messages and longer pieces', 'Speaking: role plays and topic conversations'] })),
   { id: 'chinese2', name: 'Chinese as a Second Language', code: '0523', hue: '#a83250', url: '', cam: 'chinese-second-language-0523',
