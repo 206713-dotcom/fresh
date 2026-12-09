@@ -1,4 +1,4 @@
-/* Vertex Maths in the format of Quilio, the Chemistry site on Fresh (subjects/chemistry): a sky-blue page, light Jost
+/* Vertex Maths in the format of Quilio, the Chemistry site on Fresh (subjects/chemistry), under a sunset sky instead of Quilio's blue: a sky page, light Jost
    headings, Source Serif for reading, white glass panels, a navy pill for the main button, the level tabs with coloured
    dots in the bar. Loaded after app.css, vertex.css and device.css, so it only restyles: the pages work as before.
    Fonts: Jost and Source Serif 4 (SIL Open Font License, see fonts/*-OFL.txt), the same files as Quilio's. */
@@ -13,20 +13,20 @@
 :root, :root[data-theme] {
   --display: 'Jost', 'Avenir Next', 'Century Gothic', system-ui, sans-serif;
   --body: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
-  --sky-1: #4fa3ec; --sky-2: #8fcbfa; --sky-3: #cbe8ff; --sky-4: #eff8ff;
+  --sky-1: #e98a7a; --sky-2: #f5b48f; --sky-3: #fcdcc3; --sky-4: #fff4ea;
   --glass: rgb(255 255 255 / 0.86); --edge: rgb(255 255 255 / 0.9);
-  --sun: #f09a2e; --tint: #e6f2fe; --navy: #0a2440;
+  --sun: #dd6a2c; --tint: #fbeee6; --navy: #0a2440;
   --w: min(1200px, calc(100% - 48px));
   --topbar: 60px; --gutter: 0px;
-  --paper: #fbfdff; --panel: rgb(255 255 255 / 0.9); --panel-2: #eef6fe; --panel-3: #dcebfa;
+  --paper: #fffbf8; --panel: rgb(255 255 255 / 0.9); --panel-2: #fdf4ee; --panel-3: #f6e3d6;
   --ink: #0a2440; --ink-2: #2c4a69; --muted: #3a5673; --faint: #5b7590;
   --line: rgb(10 36 64 / 0.13); --line-strong: rgb(10 36 64 / 0.24); --card-border: var(--edge);
-  --accent: #0b5fca; --accent-hover: #094a9e; --accent-text: #0b5fca; --accent-soft: #e6f2fe; --accent-soft-2: #cfe6fd; --on-accent: #fff;
-  --focus: #f09a2e; --grid: transparent; --grid-major: transparent; --chalk: #0c2340;
+  --accent: #4338ca; --accent-hover: #3730a3; --accent-text: #4338ca; --accent-soft: #fbeee6; --accent-soft-2: #f6dccb; --on-accent: #fff;
+  --focus: #dd6a2c; --grid: transparent; --grid-major: transparent; --chalk: #0c2340;
   --topbar-bg: rgb(255 255 255 / 0.86);
-  --shadow-1: 0 1px 2px rgb(10 50 100 / 0.06);
-  --shadow-2: 0 1px 2px rgb(10 50 100 / 0.06), 0 12px 32px rgb(10 60 120 / 0.10);
-  --shadow-3: 0 2px 6px rgb(10 50 100 / 0.08), 0 24px 56px rgb(10 60 120 / 0.22);
+  --shadow-1: 0 1px 2px rgb(90 40 40 / 0.06);
+  --shadow-2: 0 1px 2px rgb(90 40 40 / 0.06), 0 12px 32px rgb(110 50 40 / 0.10);
+  --shadow-3: 0 2px 6px rgb(90 40 40 / 0.08), 0 24px 56px rgb(110 50 40 / 0.20);
   --radius: 16px; --radius-sm: 10px; --radius-lg: 20px;
   color-scheme: light;
 }
@@ -196,7 +196,7 @@ a.chip:hover { border-color: var(--accent); color: var(--accent); }
 }
 @media (max-width: 520px) {
   .app .sb-nav { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .app .sidebar, .drawer-open .app .sidebar { bottom: 0; background: #f6fbff; }
+  .app .sidebar, .drawer-open .app .sidebar { bottom: 0; background: #fffaf5; }
   .topbar .mq-wallet { padding: 0 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .btn, .app .sidebar { transition: none; } }
@@ -256,7 +256,7 @@ a.chip:hover { border-color: var(--accent); color: var(--accent); }
 .hm-q-t { margin: 0; font: 500 20px/1.3 var(--display); }
 .hm-q-text { margin: 0; font: 400 18px/1.5 var(--body); color: var(--ink); }
 .hm-q-text p { margin: 0 0 .5em; }
-.hm-fx { padding: 14px 16px; border-radius: 12px; background: #f2f7fc; overflow-x: auto; font-size: 1.12em; }
+.hm-fx { padding: 14px 16px; border-radius: 12px; background: #fbf3ec; overflow-x: auto; font-size: 1.12em; }
 .hm-note { margin: 0; color: var(--ink-2); font: 400 15.5px/1.55 var(--body); }
 .hm-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .hm-board { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(220px, 1fr); gap: 22px; align-items: center; padding: 16px; }
@@ -284,7 +284,7 @@ a.chip:hover { border-color: var(--accent); color: var(--accent); }
 .hm-local { margin: -36px 0 0; text-align: center; color: var(--muted); font: 400 14px var(--body); }
 /* the student's day keeps its cards, now glass */
 .home-row { margin-top: 0; }
-.today-stat { border-radius: 12px; background: #f2f7fc; }
+.today-stat { border-radius: 12px; background: #fbf3ec; }
 .today-next { border-radius: 12px; border-color: var(--line-strong); }
 .today-next-label { font-family: var(--display); font-weight: 500; }
 .card-head h2 { font: 400 22px var(--display); }
@@ -398,7 +398,7 @@ a.chip:hover { border-color: var(--accent); color: var(--accent); }
 .lect-tags .chip { min-height: 26px; border: 0; background: none; padding: 0; color: var(--ink-2); font-weight: 400; font-size: 13.5px; }
 .lect-tags .chip + .chip::before { content: "·"; margin-right: 10px; color: var(--faint); }
 .app .main .lect-head h1 { margin: 0; font: 300 clamp(30px, 3.6vw, 44px)/1.08 var(--display); letter-spacing: -.015em; color: var(--ink); }
-.first-look { padding: 16px 20px; border-radius: 14px; background: linear-gradient(135deg, var(--tint), #f3f9ff); }
+.first-look { padding: 16px 20px; border-radius: 14px; background: linear-gradient(135deg, var(--tint), #fff8f2); }
 .first-look .lbl { display: block; margin-bottom: 8px; color: var(--accent); font: 500 11.5px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; }
 .first-look .tp-summary { margin: 0; color: var(--ink); font: 400 19px/1.55 var(--body); max-width: none; }
 /* the steps, as Quilio's section chips under a rule */
@@ -413,7 +413,7 @@ a.chip:hover { border-color: var(--accent); color: var(--accent); }
 .learn p, .learn li, .learn-intro, .ex-q, .ex-text, .mk-why, .tip { font-family: var(--body); }
 .learn p, .learn-intro { font-size: 17.5px; line-height: 1.62; }
 .learn-sec h2, .learn .keyfacts h2 { font: 400 26px/1.2 var(--display); }
-.formula, .kf dd { background: #f2f7fc; border-radius: 12px; }
+.formula, .kf dd { background: #fbf3ec; border-radius: 12px; }
 .lect-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 34px; }
 .lect-nav a { display: grid; gap: 2px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink); text-decoration: none; }
 .lect-nav a:hover { border-color: var(--accent); color: var(--ink); text-decoration: none; }
@@ -460,7 +460,7 @@ a.chip:hover { border-color: var(--accent); color: var(--accent); }
 #intro { display: none; }
 html.intro #intro { display: block; position: fixed; inset: 0; z-index: 400; background: #fff; overflow: hidden; cursor: pointer; }
 html.intro body { overflow: hidden; }
-#introSky { position: absolute; inset: 0; opacity: 0; background: radial-gradient(70vmax 70vmax at 92% -20%, rgba(255, 247, 224, .9), rgba(255, 247, 224, 0) 60%), linear-gradient(180deg, #3f97e8 0%, #7cc1f7 34%, #bfe3ff 68%, #eaf6ff 100%); }
+#introSky { position: absolute; inset: 0; opacity: 0; background: radial-gradient(70vmax 70vmax at 92% -20%, rgba(255, 247, 224, .9), rgba(255, 247, 224, 0) 60%), linear-gradient(180deg, #e47f72 0%, #f3ab88 34%, #fbd6bb 68%, #fff2e6 100%); }
 #introGL { position: absolute; inset: 0; width: 100%; height: 100%; }
 #introFlash { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, #fff 0%, #fff 30%, rgba(255, 255, 255, .8) 100%); }
 #introCap { position: absolute; left: 0; right: 0; bottom: 11vh; margin: 0; text-align: center; color: #06203c; opacity: 0; transform: translateY(10px); transition: opacity .16s ease, transform .16s ease; pointer-events: none; }

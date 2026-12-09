@@ -211,7 +211,7 @@ void main(){
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(U.uMix, mix); gl.uniform1f(U.uYaw, yaw); gl.uniform1f(U.uPitch, pitch); gl.uniform1f(U.uAspect, asp); gl.uniform1f(U.uZoom, zoom); gl.uniform1f(U.uBurst, burst);
     gl.uniform1f(U.uLand, land ? 1 : 0); gl.uniform2f(U.uCentre, 0, 0); gl.uniform1f(U.uSize, h * 0.0125 * Math.sqrt(24000 / N)); gl.uniform1f(U.uTint, tint);
-    gl.uniform3f(U.uPos, 11 / 255, 74 / 255, 170 / 255); gl.uniform3f(U.uNeg, 240 / 255, 140 / 255, 40 / 255); gl.uniform3f(U.uTintCol, 0.04, 0.14, 0.25);
+    gl.uniform3f(U.uPos, 55 / 255, 48 / 255, 163 / 255); gl.uniform3f(U.uNeg, 190 / 255, 30 / 255, 70 / 255); gl.uniform3f(U.uTintCol, 0.04, 0.14, 0.25);
     gl.uniform1f(U.uHalo, 1); gl.uniform1f(U.uGrow, 3.0); gl.uniform1f(U.uAlpha, 0.12 * (1 - tint) * (1 - lp)); gl.drawArrays(gl.POINTS, 0, Math.floor(N * 0.3));
     gl.uniform1f(U.uHalo, 0); gl.uniform1f(U.uGrow, 1 + 0.25 * tint); gl.uniform1f(U.uAlpha, (0.5 + 0.35 * tint) * (1 - lp) + lp); gl.drawArrays(gl.POINTS, 0, N);
   }
