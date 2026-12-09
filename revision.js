@@ -12,6 +12,7 @@
   const SUBJ = window.FRESH_REVISION_SUBJECTS || [], OTHER = { id: 'other', name: 'Other', hue: '#6b7a86', url: './', topics: [], papers: [] };
   const BY = Object.fromEntries(SUBJ.map((s) => [s.id, s])); BY.other = OTHER;
   const SYL = window.FreshSyllabus || { left: () => [] };   // the parts of each topic (planner-syllabus.js)
+  const SL = window.FreshSlots || { isSlot: () => false, inOrder: (xs) => xs };   // the day's time slots (planner-slots.js)
   const KEY = 'fresh:revision', MOCKS = '2027-01-11';
   const app = document.getElementById('rvApp'); if (!app || !SUBJ.length) return;
 
@@ -69,7 +70,7 @@
     for (const [k, v] of Object.entries(o.custom || {})) if (BY[k] && Array.isArray(v)) out.custom[k] = v.filter((c) => c && typeof c.name === 'string' && c.name.trim()).slice(0, 40).map((c) => ({ id: String(c.id || `${k}:c${uid()}`), name: c.name.slice(0, 80) }));
     if (Array.isArray(o.plan)) out.plan = o.plan.filter((x) => x && isDay(x.d) && BY[x.s]).slice(0, 4000).map((x) => ({ id: String(x.id || uid()), d: x.d, s: x.s,
       k: ['topic', 'more', 'paper', 'review', 'own'].includes(x.k) ? x.k : 'topic', t: Array.isArray(x.t) ? x.t.map(String).slice(0, 6) : [], p: typeof x.p === 'string' ? x.p.slice(0, 120) : '',
-      done: !!x.done, r: [1, 2, 3].includes(+x.r) ? +x.r : 0, pin: !!x.pin }));
+      done: !!x.done, r: [1, 2, 3].includes(+x.r) ? +x.r : 0, pin: !!x.pin, ...(SL.isSlot(x.at) ? { at: x.at } : {}) }));   // at: the slot the student put it in
     if (Array.isArray(o.goals)) out.goals = o.goals.filter((g) => g && typeof g.text === 'string' && g.text.trim()).slice(0, 60).map((g) => ({ id: String(g.id || uid()), text: g.text.slice(0, 140), done: !!g.done }));
     out.picked = !!o.picked;
     out.view = ['today', 'days', 'topics', 'setup'].includes(o.view) ? o.view : (out.plan.length ? 'today' : 'setup');
@@ -187,8 +188,10 @@
     return 'Read your notes, make flashcards or a mind map, then try 5 to 10 exam questions without notes.';
   }
   const pastPapers = (s) => s.cam ? `https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-${s.cam}/past-papers/` : '';
-  // clock times: the day's start time, then one session after another with a break between
+  // clock times: each session's time slot (planner-slots.js). Without that file: the day's start time, then one
+  // session after another with a break between.
   function timesOf(d) {
+    if (SL.times) return SL.times(R.plan, d, startOf(d));
     const out = {}; let m = startOf(d);
     R.plan.filter((x) => x.d === d).forEach((x) => { out[x.id] = m; m += R.setup.len + R.setup.brk; });
     return out;
@@ -307,7 +310,7 @@
       <section class="pl-card">
         <div class="rv-daybar"><button type="button" class="pl-chip" data-day="${addDays(cur, -7)}" aria-label="Previous week">←</button><div class="rv-dstrip">${strip}</div><button type="button" class="pl-chip" data-day="${addDays(cur, 7)}" aria-label="Next week">→</button></div>
         <div class="pl-row rv-dayhead"><h2>${cur === t ? 'Today · ' : ''}${nice(cur, { weekday: 'long', day: 'numeric', month: 'long' })}</h2>${cur !== t ? `<button type="button" class="pl-chip" data-day="${t}">Back to today</button>` : ''}<small class="rv-muted">${mine.length ? `${mine.filter((x) => x.done).length} of ${mine.length} done · ${fmtMin(mine.length * R.setup.len)}` : ''}</small></div>
-        ${mine.length ? `<ul class="rv-list">${mine.map((x) => sessionHtml(x, { full: true, times })).join('')}</ul>` : `<p class="pl-empty">Nothing scheduled${cur === t ? ' today' : ' on this day'}.${next ? ` Next: <b>${esc(BY[next.s].name)}</b>, ${nice(next.d, { weekday: 'long', day: 'numeric', month: 'short' })}.` : ''}</p>`}
+        ${mine.length ? `<ul class="rv-list">${SL.inOrder(mine, times).map((x) => sessionHtml(x, { full: true, times })).join('')}</ul>` : `<p class="pl-empty">Nothing scheduled${cur === t ? ' today' : ' on this day'}.${next ? ` Next: <b>${esc(BY[next.s].name)}</b>, ${nice(next.d, { weekday: 'long', day: 'numeric', month: 'short' })}.` : ''}</p>`}
         ${mine.length && mine.every((x) => x.done) ? '<p class="rv-yay">Everything for this day is done. Well done.</p>' : ''}
         ${addOwnHtml(cur < t ? t : cur)}
       </section>
@@ -332,7 +335,7 @@
       ${addOwnHtml(t)}</div>` + weeks.map((w) => {
       const xs = byWeek[w], d = xs.filter((x) => x.done).length, days = [...new Set(xs.map((x) => x.d))].sort();
       return `<details class="pl-card rv-week${w === mondayOf(t) ? ' is-now' : ''}"${printing || w === firstOpen ? ' open' : ''}><summary><b>Week of ${nice(w, { day: 'numeric', month: 'long' })}</b><span>${d} / ${xs.length} done · ${fmtMin(xs.length * R.setup.len)}</span><span class="rv-bar"><i style="width:${(d / xs.length * 100).toFixed(0)}%"></i></span></summary>
-        ${days.map((k) => { const tm = timesOf(k); return `<div class="rv-day${k === t ? ' is-today' : ''}"><h3>${k === t ? 'Today · ' : ''}${nice(k, { weekday: 'long', day: 'numeric', month: 'short' })}</h3><ul class="rv-list">${xs.filter((x) => x.d === k).map((x) => sessionHtml(x, { times: tm })).join('')}</ul></div>`; }).join('')}</details>`;
+        ${days.map((k) => { const tm = timesOf(k); return `<div class="rv-day${k === t ? ' is-today' : ''}"><h3>${k === t ? 'Today · ' : ''}${nice(k, { weekday: 'long', day: 'numeric', month: 'short' })}</h3><ul class="rv-list">${SL.inOrder(xs.filter((x) => x.d === k), tm).map((x) => sessionHtml(x, { times: tm })).join('')}</ul></div>`; }).join('')}</details>`;
     }).join('');
   }
   function vTopics() {
@@ -361,7 +364,8 @@
     const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Fresh//Revision schedule//EN', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Revision schedule'];
     xs.forEach((x) => { const tm = cache[x.d] = cache[x.d] || timesOf(x.d), a = tm[x.id], ds = x.d.replace(/-/g, '');
       lines.push('BEGIN:VEVENT', `UID:${x.id}@gisfresh.me`, `DTSTAMP:${stamp}`, `DTSTART:${ds}T${clock(a).replace(':', '')}00`, `DTEND:${ds}T${clock(a + R.setup.len).replace(':', '')}00`,
-        `SUMMARY:${E(BY[x.s].name + ': ' + label(x))}`, `DESCRIPTION:${E(hint(x))}`, 'END:VEVENT'); });
+        `SUMMARY:${E(BY[x.s].name + ': ' + label(x))}`, `DESCRIPTION:${E(hint(x))}`,
+        'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${E('Time to revise: ' + BY[x.s].name)}`, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT'); });
     lines.push('END:VCALENDAR');
     download(`revision-schedule-${t}.ics`, 'text/calendar', lines.join('\r\n'));
     say(`Saved ${xs.length} sessions. Open the file to add them to your calendar.`);

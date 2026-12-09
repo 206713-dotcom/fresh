@@ -113,6 +113,7 @@
   BY.other = { id: 'other', name: 'Other', hue: '#6b7a86', url: './', topics: [], papers: [] };
   // the parts of each topic and the GIS mock list (planner-syllabus.js)
   const SYL = window.FreshSyllabus || { data: {}, list: '', subs: () => [], off: () => [], left: () => [] };
+  const SL = window.FreshSlots;   // the day's time slots (planner-slots.js)
   const KEY = 'fresh:plan-start', RKEY = 'fresh:revision', PKEY = 'fresh:planner';
   const stage = document.getElementById('psStage'), root = document.documentElement;
   if (!stage || !SUBJ.length) { root.classList.remove('ps-first'); return; }
@@ -152,13 +153,10 @@
     const out = (Array.isArray(x.t) ? x.t : []).flatMap((id) => SYL.left(R.topics[x.s], id));
     return out.length ? `<small class="ps-left">Leave out: ${esc(out.join(', '))}</small>` : '';
   }
-  // clock times: the day's start time, then one session after another with a break between
-  function timesOf(R, d) {
-    const w = parseDay(d).getDay(), t = String((w === 0 || w === 6 ? R.setup.tWe : R.setup.tWd) || '16:30').split(':').map(Number), len = +R.setup.len || LEN, brk = +R.setup.brk || 0;
-    const out = {}; let m = (t[0] || 0) * 60 + (t[1] || 0);
-    R.plan.filter((x) => x.d === d).forEach((x) => { out[x.id] = `${pad(Math.floor(m / 60) % 24)}:${pad(m % 60)}`; m += len + brk; });
-    return out;
-  }
+  // clock times: every session has a time slot (planner-slots.js); the free ones fill from the day's start time
+  const startOf = (R, d) => { const w = parseDay(d).getDay(), t = String((w === 0 || w === 6 ? R.setup.tWe : R.setup.tWd) || '16:30').split(':').map(Number); return (t[0] || 0) * 60 + (t[1] || 0); };
+  const slotsOf = (R, d) => SL.times(R.plan, d, startOf(R, d));   // { id: minutes from midnight }
+  function timesOf(R, d) { const at = slotsOf(R, d), out = {}; Object.keys(at).forEach((id) => { out[id] = SL.clock(at[id]); }); return out; }
   const isOwn = () => A.mode === 'own';
   // the days marked as exams on the calendar
   function examDays(R) {
@@ -189,6 +187,7 @@
 
   /* ---------- the Overview tab: month calendar, the chosen day, subjects ---------- */
   let ym = today().slice(0, 7), sel = today(), drawn = '', drawnSel = '';
+  let moving = '', wholeDay = false;   // the session being moved to another slot; whether every slot of the day is shown
   function home() {
     const el = $('#psHome'); if (!el) return;
     const R = getR(), tasks = getTasks(), t = today(), exams = examDays(R), cells = monthCells(ym), has = R.plan.length > 0;
@@ -204,10 +203,23 @@
     const key = subs.map((id) => `<span><i style="--hue:${BY[id].hue}"></i>${esc(BY[id].name)}</span>`).join('') + (tasks.length ? '<span><i class="is-task"></i>To-do task</span>' : '') + (Object.keys(exams).length ? `<span><i class="is-mockkey"></i>${isOwn() ? 'Plan ends' : 'Mocks'}</span>` : '');
 
     // the chosen day: its sessions and tasks, ticked off right here
-    const xs = byDay[sel] || [], ts = tByDay[sel] || [], times = timesOf(R, sel), dayName = nice(sel, { weekday: 'long', day: 'numeric', month: 'long' }), late = tasks.filter((x) => !x.done && x.date < t).length;
+    const xs = byDay[sel] || [], ts = tByDay[sel] || [], at = slotsOf(R, sel), dayName = nice(sel, { weekday: 'long', day: 'numeric', month: 'long' }), late = tasks.filter((x) => !x.done && x.date < t).length;
+    // The day's time slots. A session sits in one. "Move" picks it up; a tap on another slot then puts it there, and
+    // a tap on another session swaps the two. Until something is moved only the hours around the sessions show.
+    const mv = xs.find((x) => x.id === moving); if (!mv) moving = '';
+    const used = xs.map((x) => at[x.id]), lo = Math.min(...used) - SL.STEP, hi = Math.max(...used) + SL.STEP, nowAt = sel === t ? new Date().getHours() * 60 : -1;
+    const sess = (x) => `<div class="ps-sess${x.done ? ' is-done' : ''}${x.id === moving ? ' is-moving' : ''}" style="--hue:${BY[x.s].hue}"><input type="checkbox" data-pstick="${esc(x.id)}"${x.done ? ' checked' : ''} aria-label="Done: ${esc(BY[x.s].name)}, ${esc(label(R, x))}"><div><span>${esc(BY[x.s].name)}</span><b>${esc(label(R, x))}</b>${leftHtml(R, x)}${window.FreshGo ? window.FreshGo.html(x) : ''}</div>${mv ? (x === mv ? '<button type="button" class="pl-chip" data-tt="cancel">Cancel</button>' : `<button type="button" class="pl-chip" data-ttput="${at[x.id]}">Swap<span class="visually-hidden"> with ${esc(BY[x.s].name)} at ${SL.say(at[x.id])}</span></button>`) : x.done ? '' : `<button type="button" class="pl-chip" data-ttpick="${esc(x.id)}">Move<span class="visually-hidden"> ${esc(BY[x.s].name)}, ${SL.say(at[x.id])}, to another time</span></button>`}</div>`;
+    const slots = xs.length ? `<div class="ps-tt">${mv ? `<p class="ps-tt-say" role="status"><b>Moving ${esc(BY[mv.s].name)}.</b> Choose its new time.</p>` : ''}
+        <ol class="ps-slots">${SL.SLOTS.filter((m) => mv || wholeDay || (m >= lo && m <= hi)).map((m) => { const here = xs.filter((x) => at[x.id] === m); return `<li class="ps-slot${here.length ? ' is-full' : ''}${m === nowAt ? ' is-now' : ''}"><time>${SL.clock(m)}</time>${here.length ? here.map(sess).join('') : mv ? `<button type="button" class="ps-put" data-ttput="${m}">Put it here<span class="visually-hidden"> at ${SL.say(m)}</span></button>` : '<i class="ps-gap" aria-hidden="true"></i>'}</li>`; }).join('')}</ol>
+        ${mv ? '' : `<button type="button" class="ps-tt-more" data-tt="all" aria-expanded="${wholeDay}">${wholeDay ? 'Show less of the day' : 'Show the whole day, 7am to midnight'}</button>`}</div>` : '';
+    // reminders: a pop-up when a session's slot starts (planner-remind.js)
+    const RM = window.FreshRemind, rs = RM ? RM.state() : 'off';
+    const remind = has && RM ? `<div class="ps-remind"><span><b>Reminders</b><small>${rs === 'off' ? 'Get a pop-up when a session starts.' : rs === 'system' ? 'On. A notification pops up when a session starts, while the Planner is open in a tab.' : 'On. It pops up on this page when a session starts. To see it outside the page too, allow notifications for Fresh in your browser.'}</small></span><button type="button" class="ps-switch" role="switch" aria-checked="${rs !== 'off'}" data-tt="remind" aria-label="Remind me when a session starts"><i></i></button></div>` : '';
     const dayHtml = `<h2>${sel === t ? 'Today · ' : ''}${dayName}</h2>
       ${exams[sel] ? `<p class="ps-flag">${esc(exams[sel])}</p>` : ''}
-      ${xs.length || ts.length ? `<ul class="ps-list">${xs.map((x) => `<li style="--hue:${BY[x.s].hue}"${x.done ? ' class="is-done"' : ''}><input type="checkbox" data-pstick="${esc(x.id)}"${x.done ? ' checked' : ''} aria-label="Done: ${esc(BY[x.s].name)}, ${esc(label(R, x))}"><time>${times[x.id] || ''}</time><div><span>${esc(BY[x.s].name)}</span><b>${esc(label(R, x))}</b>${leftHtml(R, x)}${window.FreshGo ? window.FreshGo.html(x) : ''}</div></li>`).join('')}${ts.map((x) => `<li class="is-task${x.done ? ' is-done' : ''}"><input type="checkbox" data-pstask="${esc(x.id)}"${x.done ? ' checked' : ''} aria-label="Done: ${esc(x.text)}"><time>To do</time><div>${x.subject ? `<span>${esc(x.subject)}</span>` : ''}<b>${esc(x.text)}</b></div><button type="button" class="pl-x" data-psdel="${esc(x.id)}" aria-label="Delete task: ${esc(x.text)}">×</button></li>`).join('')}</ul>` : `<p class="pl-empty">Nothing planned${sel === t ? ' today' : ' on this day'}.</p>`}
+      ${remind}${slots}
+      ${ts.length ? `<ul class="ps-list">${ts.map((x) => `<li class="is-task${x.done ? ' is-done' : ''}"><input type="checkbox" data-pstask="${esc(x.id)}"${x.done ? ' checked' : ''} aria-label="Done: ${esc(x.text)}"><time>To do</time><div>${x.subject ? `<span>${esc(x.subject)}</span>` : ''}<b>${esc(x.text)}</b></div><button type="button" class="pl-x" data-psdel="${esc(x.id)}" aria-label="Delete task: ${esc(x.text)}">×</button></li>`).join('')}</ul>` : ''}
+      ${xs.length || ts.length ? '' : `<p class="pl-empty">Nothing planned${sel === t ? ' today' : ' on this day'}.</p>`}
       <form class="ps-add" id="psAdd"><input type="text" id="psTask" maxlength="200" autocomplete="off" placeholder="Add a task for this day" aria-label="Add a task for ${esc(dayName)}"><button type="submit" class="pl-btn pl-btn-2">Add</button></form>
       ${sel === t && late ? `<p class="pl-note ps-late"><span>${plural(late, 'unfinished task')} from earlier days.</span><button type="button" class="pl-chip" data-ps="movelate">Move to today</button></p>` : ''}
       ${xs.length ? `<div class="pl-row ps-dayacts"><button type="button" class="pl-btn" data-ps="openday">${sel === t ? 'Start today’s sessions' : 'Open this day in the schedule'}</button></div>` : ''}`;
@@ -233,7 +245,7 @@
     // only redraw when something changed, and put back the focus and anything half typed
     if (html === drawn) return;
     const on = document.activeElement, box = $('#psTask'), typed = box && drawnSel === sel ? box.value : '';
-    const back = on && el.contains(on) ? (on.id ? `#${on.id}` : ['psday', 'pstick', 'pstask', 'psdel', 'ps'].map((k) => (k in on.dataset ? `[data-${k}="${CSS.escape(on.dataset[k])}"]` : '')).find(Boolean)) : '';
+    const back = on && el.contains(on) ? (on.id ? `#${on.id}` : ['psday', 'pstick', 'pstask', 'psdel', 'ttpick', 'ttput', 'tt', 'ps'].map((k) => (k in on.dataset ? `[data-${k}="${CSS.escape(on.dataset[k])}"]` : '')).find(Boolean)) : '';
     el.innerHTML = html; drawn = html; drawnSel = sel;
     if (typed) $('#psTask').value = typed;
     if (back) { const n = $(back, el); if (n) n.focus({ preventScroll: true }); }
@@ -597,6 +609,14 @@
     window.dispatchEvent(new StorageEvent('storage', { key: RKEY, newValue: json }));
     return true;
   }
+  // put a session into a time slot; every session of that day then remembers its slot, so nothing else shifts
+  function placeSession(id, at) {
+    const R = getR(), x = R.plan.find((y) => y.id === id); if (!x) return false;
+    const map = SL.place(R.plan, x.d, startOf(R, x.d), id, at);
+    const ok = patchR((o) => { (Array.isArray(o.plan) ? o.plan : []).forEach((y) => { if (y && map[y.id] != null) y.at = map[y.id]; }); });
+    if (ok && window.FreshRemind) window.FreshRemind.check();
+    return ok;
+  }
   // tick a session on the Overview: as in the schedule, its unrated topics become "nearly"
   function tickSession(id, on) {
     patchR((o) => {
@@ -617,7 +637,7 @@
     return true;
   }
   document.addEventListener('click', (e) => {
-    const d = e.target.closest('[data-psday]'); if (d) { sel = d.dataset.psday; if (sel.slice(0, 7) !== ym) ym = sel.slice(0, 7); home(); const b = $(`[data-psday="${sel}"]`); if (b) b.focus({ preventScroll: true }); return; }
+    const d = e.target.closest('[data-psday]'); if (d) { sel = d.dataset.psday; moving = ''; if (sel.slice(0, 7) !== ym) ym = sel.slice(0, 7); home(); const b = $(`[data-psday="${sel}"]`); if (b) b.focus({ preventScroll: true }); return; }
     const del = e.target.closest('[data-psdel]'); if (del) { if (TK()) TK().remove(del.dataset.psdel); home(); const i = $('#psTask'); if (i) i.focus({ preventScroll: true }); return; }
     const pick = e.target.closest('[data-pick]'); if (pick) { const id = pick.dataset.pick; W.mine.has(id) ? W.mine.delete(id) : W.mine.add(id); pick.setAttribute('aria-pressed', W.mine.has(id)); count1(); return; }
     const mode = e.target.closest('[data-mode]'); if (mode) { W.mode = mode.dataset.mode; if ($('#psMock')) W.mock = $('#psMock').value; paint(); $(`[data-mode="${W.mode}"]`).focus({ preventScroll: true }); return; }
@@ -642,6 +662,18 @@
     const fwd = e.target.closest('[data-fwd]'); if (fwd) { const ds = [...W.days].filter((d) => parseDay(d).getDay() === +fwd.dataset.fwd), on = ds.some((d) => W.off.has(d)); ds.forEach((d) => { if (on) W.off.delete(d); else W.off.add(d); }); paintFree(); return; }
     const fall = e.target.closest('[data-fall]'); if (fall) { W.off = new Set(fall.dataset.fall === '1' ? [] : W.days); paintFree(); return; }
     const fit = e.target.closest('[data-fit]'); if (fit) { W.spread = fit.dataset.fit === '1'; stage.querySelectorAll('[data-fit]').forEach((b) => b.setAttribute('aria-checked', b === fit)); paintFree(); return; }
+    // the day's time slots: pick a session up, put it into a slot, show the whole day, reminders on and off
+    const tp = e.target.closest('[data-ttpick]'); if (tp) { moving = tp.dataset.ttpick; home(); const c = $('[data-tt="cancel"]'); if (c) c.focus({ preventScroll: true }); return; }
+    const tu = e.target.closest('[data-ttput]');
+    if (tu) { const id = moving, m = +tu.dataset.ttput; moving = ''; if (id && placeSession(id, m) && FP().toast) FP().toast(`Moved to ${SL.clock(m)}.`); refresh(); const b = id && $(`[data-ttpick="${CSS.escape(id)}"]`); if (b) b.focus({ preventScroll: true }); return; }
+    const tt = e.target.closest('[data-tt]');
+    if (tt) {
+      const v = tt.dataset.tt, id = moving, again = () => { const b = $(`[data-tt="${v}"]`); if (b) b.focus({ preventScroll: true }); };
+      if (v === 'cancel') { moving = ''; home(); const b = $(`[data-ttpick="${CSS.escape(id)}"]`); if (b) b.focus({ preventScroll: true }); }
+      else if (v === 'all') { wholeDay = !wholeDay; home(); again(); }
+      else if (v === 'remind' && window.FreshRemind) window.FreshRemind.set(window.FreshRemind.state() === 'off').then(() => { home(); again(); });
+      return;
+    }
     const a = e.target.closest('[data-ps]'); if (!a) return;
     const act = a.dataset.ps;
     if (act === 'setup') open(!A.done && !getR().plan.length);
@@ -669,6 +701,7 @@
     else if (act === 'openday') openDay(sel);
     else if (act === 'movelate') { if (TK()) TK().moveLate(); home(); const i = $('#psTask'); if (i) i.focus({ preventScroll: true }); }
   });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && moving) { const id = moving; moving = ''; home(); const b = $(`[data-ttpick="${CSS.escape(id)}"]`); if (b) b.focus({ preventScroll: true }); } });
   // ticking a session or a task, and adding a task, on the Overview's day
   document.addEventListener('change', (e) => {
     const c = e.target.closest && e.target.closest('[data-pstick], [data-pstask]'); if (!c) return;
@@ -749,7 +782,14 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden) later(); });
 
   /* ---------- start ---------- */
-  window.FreshStart = { open: () => open(false), tick: (id) => { tickSession(id, true); refresh(); } };
+  window.FreshStart = { open: () => open(false), tick: (id) => { tickSession(id, true); refresh(); },
+    // for the reminders (planner-remind.js): today's sessions with their slots, and a way to bring one into view
+    todays() { const R = getR(), t = today(), at = slotsOf(R, t); return R.plan.filter((x) => x.d === t).map((x) => ({ id: x.id, at: at[x.id], done: !!x.done, subject: BY[x.s].name, hue: BY[x.s].hue, label: label(R, x), len: +R.setup.len || LEN })); },
+    showDay(id) {
+      sel = today(); ym = sel.slice(0, 7); moving = ''; FP().showTab('home'); home();
+      const box = id && $(`[data-pstick="${CSS.escape(id)}"]`), row = box && box.closest('.ps-slot'); if (!row) return;
+      row.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); row.classList.add('is-flash'); setTimeout(() => row.classList.remove('is-flash'), 1800);
+    } };
   // someone who already made a schedule in the Revision schedule tab is set up
   if (!A.done && getR().plan.length) { A.done = true; A.mine = Object.keys(getR().subs).filter((id) => BY[id]); A.plan = A.mine.slice(); saveA(); }
   refresh();
