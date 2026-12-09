@@ -638,7 +638,7 @@
     tex.push(T(say.length - 2, q.a, 50, Math.min(92, stepY + Math.min(steps.length, fit) * gap + 2), { cls: 'gold box', still: true }));
     const pb = exam ? -1 : say.indexOf(pause);
     return {
-      say, tex, vx: { kind: exam ? 'sol' : 'ex', label, q: q.q, steps, a: q.a },
+      say, tex, vx: { kind: exam ? 'sol' : 'ex', label, q: q.q, steps, a: q.a, seed: q.seed },
       draw: (g, S) => {
         g.text(`${n}`, 1540, 62, { ...SANS, size: 22, col: C.dim, align: 'right' });
         if (pb >= 0) ring(g, S, pb, pause, C.gold, 'Try it first');
@@ -655,6 +655,8 @@
     };
   }
 
+  /* for the videos (js/vx/build.js): the same sentences for any question */
+  LEC.kit = { exampleScene, stepSay, ansSay };
   LEC.compose = function (Lz) {
     const t = EL.byId[Lz.id]; if (!t) return;
     (LEC.specs = LEC.specs || {})[Lz.id] = Lz;   /* Learn reads the hook, the ideas and the worked examples from here */
@@ -663,7 +665,9 @@
     /* worked examples: from the generator with fixed seeds, or written out in the lesson file */
     const pool = [];
     const shape = (q) => String(q.q).replace(/-?\d+(\.\d+)?/g, '#');
-    if (gen) { const seen = new Set(); for (let s = 1; pool.length < 30 && s < 260; s++) { let q; try { q = gen(EL.rng(4099 * s + 17)); } catch (e) { continue; } q = { ...q, q: clean(q.q) }; if (seen.has(q.q)) continue; seen.add(q.q); pool.push(q); } }
+    /* the lecture takes its examples from the first 30; the videos take more from the next 30 (`more`) */
+    const spare = [];
+    if (gen) { const seen = new Set(); for (let s = 1; spare.length < 30 && s < 640; s++) { if (pool.length < 30 && s >= 260) continue; let q; try { q = gen(EL.rng(4099 * s + 17)); } catch (e) { continue; } q = { ...q, q: clean(q.q), seed: 4099 * s + 17 }; if (seen.has(q.q)) continue; seen.add(q.q); (pool.length < 30 ? pool : spare).push(q); } }
     const authored = (Lz.examples || []).map((e) => ({ q: e.q, sol: e.steps, a: e.a, say: e.say }));
     /* examples: authored ones first, then generated ones, at most two of each kind of question */
     const makePool = (cap) => { const used = {}, ex = authored.slice(), others = []; pool.forEach((q) => { const k = shape(q); if ((used[k] || 0) < cap && ex.length < 9 + authored.length) { used[k] = (used[k] || 0) + 1; ex.push(q); } else others.push(q); }); return [ex, others]; };
@@ -685,7 +689,7 @@
       const ex = exPool.slice(0, nEx).map((q, k) => exampleScene(q, `${k + 1} / ${nEx}`, `Example ${k + 1}`, pause, false));
       const left = exPool.slice(nEx).concat(rest), exQ = left.slice(0, 2), quick = left.slice(2, 2 + nQ);
       const exam = exQ.map((q, k) => [
-        { say: [`Exam question ${k + 1}. ${LEC.speakText(q.q)}`, 'Work it out on paper. When you have an answer, press continue to see the mark-scheme working.', 0.5], tex: [T(0, `<p class="lx-qn">Exam question ${k + 1}</p>${EL.mtext(q.q)}`, 7, 13, { html: true, cls: 'lx-q', still: true })], ask: { q: q.q, a: `Answer: $${q.a}$` }, draw: (g) => g.text('Your turn', 1540, 62, { ...SANS, size: 22, col: C.gold, align: 'right' }) },
+        { vx: { kind: 'examq', q: q.q, a: q.a, seed: q.seed }, say: [`Exam question ${k + 1}. ${LEC.speakText(q.q)}`, 'Work it out on paper. When you have an answer, press continue to see the mark-scheme working.', 0.5], tex: [T(0, `<p class="lx-qn">Exam question ${k + 1}</p>${EL.mtext(q.q)}`, 7, 13, { html: true, cls: 'lx-q', still: true })], ask: { q: q.q, a: `Answer: $${q.a}$` }, draw: (g) => g.text('Your turn', 1540, 62, { ...SANS, size: 22, col: C.gold, align: 'right' }) },
         exampleScene(q, 'Solution', `Exam question ${k + 1}: the working`, 0, true)
       ]).flat();
       /* a lesson without a generator uses its written questions, with the model answer read out afterwards */
@@ -698,7 +702,7 @@
       const sum = { vx: { kind: 'sum', k: t.k }, say: ['Here is everything in one place.', ...sentences(LEC.speakText(t.s)), 'Now read the notes on the Learn tab, then practise until you get eight answers right at eighty percent or better. That is mastery.', 1],
         tex: [T(0, `<ol class="lx-sumlist">${t.k.map((k) => `<li>${EL.mtext(k)}</li>`).join('')}</ol>`, 50, 53, { html: true, cls: 'lx-sum', still: true })],
         draw: (g, S) => { g.text('Summary', 800, 92, { ...SANS, size: 34, weight: 700, col: C.cyan, a: S.at(0) }); } };
-      return { id: Lz.id, topic: Lz.id, title: t.title, chapters: [['Overview', open], ['Key ideas', ideaScenes], ['Worked examples', ex], ['Exam practice', exam], ['Quick fire', qf], ['Summary', trap.concat([sum])]].filter((c) => c[1].length) };
+      return { id: Lz.id, topic: Lz.id, title: t.title, more: left.slice(2 + quick.length).concat(spare), chapters: [['Overview', open], ['Key ideas', ideaScenes], ['Worked examples', ex], ['Exam practice', exam], ['Quick fire', qf], ['Summary', trap.concat([sum])]].filter((c) => c[1].length) };
     };
     /* about 17 minutes: add examples until the plan is long enough, then fit the pauses */
     const len = () => LEC.length(Lz.id);

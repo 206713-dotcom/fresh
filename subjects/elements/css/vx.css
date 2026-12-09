@@ -698,3 +698,8 @@
   .mqv-player:not(:fullscreen) .mqv-frame { max-width: calc((100svh - 96px) * 16 / 9); }
 }
 .lec-host .mqv-player { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1); }
+
+/* Elements: a "Your turn" question opens under the video while it waits for the answer */
+.vx-ask { margin: 18px 0 0; }
+.vx-ask[hidden] { display: none; }
+.vx-ask-go { display: flex; justify-content: flex-end; margin: 12px 0 0; }

@@ -4,6 +4,8 @@
 //   { v: 1, voice, speed, sig, b: [[start, length] for each spoken beat, 0 for a silent one] } (seconds in the MP3).
 // The MP3 goes to the fresh-media repo, the JSON to subjects/elements/audio/lec/ in Fresh.
 // Usage: node render.mjs <out dir> <worker k> <workers n>   (needs ./setup.sh first; skips lectures already done)
+// With EL_EXTRA=1 it records instead the video sentences no lecture has (xcues.json, from `node vx.mjs --cues`) as
+// <id>.x.mp3 and <id>.x.json.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -22,7 +24,8 @@ const [model, tokenizer] = await Promise.all([
   AutoTokenizer.from_pretrained(id)
 ]);
 const tts = new KokoroTTS(model, tokenizer);
-const cues = JSON.parse(readFileSync(fileURLToPath(new URL('cues.json', HERE)), 'utf8'));
+const X = process.env.EL_EXTRA ? '.x' : '';
+const cues = JSON.parse(readFileSync(fileURLToPath(new URL(X ? 'xcues.json' : 'cues.json', HERE)), 'utf8'));
 mkdirSync(out, { recursive: true });
 
 /* what the voice reads: the caption, with stray spaces before hyphens closed ("x -coordinate") */
@@ -42,7 +45,7 @@ function chunks(text) {
 
 const ids = Object.keys(cues).sort().filter((_, i) => i % n === k);
 for (const lid of ids) {
-  if (existsSync(`${out}/${lid}.json`)) continue;
+  if (existsSync(`${out}/${lid}${X}.json`) && JSON.parse(readFileSync(`${out}/${lid}${X}.json`, 'utf8')).sig === cues[lid].sig) continue;
   const t0 = Date.now(), { sig, beats } = cues[lid], clips = [], b = [];
   let at = GAP;
   for (const text of beats) {
@@ -64,9 +67,9 @@ for (const lid of ids) {
   for (const c of clips) { track.set(c, o); o += c.length + g.length; }
   const pcm = Buffer.from(track.buffer, track.byteOffset, track.byteLength);
   execFileSync('ffmpeg', ['-nostdin', '-loglevel', 'error', '-y', '-f', 'f32le', '-ar', String(RATE), '-ac', '1', '-i', 'pipe:0',
-    '-map_metadata', '-1', '-af', 'loudnorm=I=-18:TP=-2:LRA=7', '-ac', '1', '-ar', '16000', '-c:a', 'libmp3lame', '-b:a', '24k', `${out}/${lid}.tmp.mp3`], { input: pcm, maxBuffer: 1 << 30 });
-  renameSync(`${out}/${lid}.tmp.mp3`, `${out}/${lid}.mp3`);
-  writeFileSync(`${out}/${lid}.json`, JSON.stringify({ v: 1, voice: VOICE, speed: SPEED, sig, b }) + '\n');
+    '-map_metadata', '-1', '-af', 'loudnorm=I=-18:TP=-2:LRA=7', '-ac', '1', '-ar', '16000', '-c:a', 'libmp3lame', '-b:a', '24k', `${out}/${lid}${X}.tmp.mp3`], { input: pcm, maxBuffer: 1 << 30 });
+  renameSync(`${out}/${lid}${X}.tmp.mp3`, `${out}/${lid}${X}.mp3`);
+  writeFileSync(`${out}/${lid}${X}.json`, JSON.stringify({ v: 1, voice: VOICE, speed: SPEED, sig, b }) + '\n');
   console.log(`${lid}: ${(at / 60).toFixed(1)} min of speech in ${((Date.now() - t0) / 60000).toFixed(1)} min`);
 }
 console.log(`worker ${k} done`);

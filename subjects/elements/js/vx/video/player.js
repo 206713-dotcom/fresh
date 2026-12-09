@@ -5,8 +5,10 @@
 // the audio errors — a virtual clock (performance.now deltas × speed) runs with captions on, optionally
 // reading each beat aloud with the device voice (speechSynthesis).
 //
-// mountPlayer(host, {topicId, title, video, narrationBase, initialT, settings, onProgress, onComplete, onSettings})
+// mountPlayer(host, {topicId, title, video, narrationBase, initialT, settings, onProgress, onComplete, onSettings, onAsk, onAskEnd})
 //   → {play(), pause(), seek(t), destroy(), el, state(), settled(), timeline, stage}
+// Elements: a beat with an `{ask}` action stops the video at the end of its sentence (always, whatever pauseAtTry says)
+// and calls onAsk(ask); the next play, or a seek, calls onAskEnd(ask).
 import {compileVideo, createStage, narrationHash} from './engine.js';
 import {escapeHtml} from '../tex.js';
 
@@ -101,7 +103,7 @@ export function mountPlayer(host, opts = {}) {
   // ---- state ----
   const st = {
     ready: false, t: Math.max(0, Number(initialT) || 0), playing: false, wantPlay: false, started: false, ended: false,
-    mode: 'virtual', captions: settings.captions !== false, tryStop: false, destroyed: false
+    mode: 'virtual', captions: settings.captions !== false, tryStop: false, asking: null, destroyed: false
   };
   let timeline = null, stage = null, audio = null, audioSrc = null, raf = 0;
   let vt0 = st.t, wall0 = 0;                    // virtual clock anchor
@@ -160,6 +162,17 @@ export function mountPlayer(host, opts = {}) {
   // ---- helpers ----
   const total = () => timeline ? timeline.total : 0;
   const beats = () => timeline ? timeline.beats : [];
+  /* the questions for the student: where each one stops the video */
+  let askList = null;
+  const asks = () => askList || (askList = !timeline ? [] : timeline.beats.map(b => {
+    const a = ((video.scenes[b.scene] || {}).beats || [])[b.idx], q = a && (a.do || []).find(x => x && x.ask);
+    return q ? {at: Math.max(b.s, Math.min(b.s + b.speech, b.s + b.d) - 0.08), ask: q.ask} : null;   // still inside the asking beat
+  }).filter(Boolean));
+  function endAsk() {
+    const a = st.asking; if (!a) return;
+    st.asking = null;
+    try { (opts.onAskEnd || (() => {}))(a.ask); } catch (e) { console.warn(e); }
+  }
   const chapters = () => timeline ? timeline.chapters : [];
   const beatIndexAt = t => { const b = beats(); let i = 0; for (let k = 0; k < b.length; k++) if (b[k].s <= t + 1e-6) i = k; return i; };
   const chapterIndexAt = t => { const c = chapters(); let i = 0; for (let k = 0; k < c.length; k++) if (c[k].t <= t + 1e-6) i = k; return i; };
@@ -241,7 +254,8 @@ export function mountPlayer(host, opts = {}) {
     root.classList.toggle('is-playing', st.playing);
     bigPlay.hidden = st.started || st.playing || !st.ready;
     replay.hidden = !st.ended || st.playing;
-    tryChip.hidden = !st.tryStop || st.playing;
+    tryChip.hidden = !(st.tryStop || st.asking) || st.playing;
+    tryChip.textContent = st.asking ? 'Your turn: answer under the video, then press continue' : 'Your turn — try it, then press play';
   }
 
   // ---- progress ----
@@ -283,6 +297,20 @@ export function mountPlayer(host, opts = {}) {
     raf = 0;
     if (!st.playing || st.destroyed) return;
     let t = clockTime();
+    // a question for the student: stop where its sentence ends
+    const ah = asks().find(x => prevT < x.at - 1e-6 && t >= x.at - 1e-6);
+    if (ah) {
+      t = ah.at;
+      st.asking = ah;
+      pauseInternal(t);
+      trackWatched(prevT, t);
+      prevT = t;
+      paint(t);
+      emitProgress(t);
+      if (isFs()) toggleFullscreen();   // the answer card is under the video
+      try { (opts.onAsk || (() => {}))(ah.ask); } catch (e) { console.warn(e); }
+      return;
+    }
     // pause-and-try: stop exactly where the countdown starts
     if (settings.pauseAtTry) {
       const hit = beats().find(b => b.tryAt != null && prevT < b.tryAt - 1e-6 && t >= b.tryAt - 1e-6);
@@ -333,6 +361,7 @@ export function mountPlayer(host, opts = {}) {
     if (st.ended || st.t >= total() - 0.05) { st.t = 0; prevT = 0; st.ended = false; }
     st.started = true;
     st.tryStop = false;
+    endAsk();
     st.playing = true;
     if (st.mode === 'audio' && audio) {
       if (!audio.getAttribute('src')) audio.src = audioSrc;      // first play: only now is the mp3 downloaded
@@ -374,6 +403,7 @@ export function mountPlayer(host, opts = {}) {
     st.t = t;
     prevT = t;
     st.tryStop = false;
+    endAsk();
     st.ended = st.ended && t >= total() - 0.05;
     stopSpeech();
     if (st.mode === 'audio' && audio) { audio.currentTime = t; anchor = {a: -1, w: 0}; }
@@ -687,6 +717,7 @@ export function mountPlayer(host, opts = {}) {
   const readyPromise = loadNarration(topicId, video, {base: narrationBase, audio: opts.audioBase, narration}).then(res => {
     if (st.destroyed) return;
     timeline = res.timeline;
+    askList = null;
     if (res.audioSrc) {
       st.mode = 'audio';
       // The mp3 src is set on the first play, not now: opening a topic (Watch is the default tab) should not

@@ -1,14 +1,18 @@
 // Elements lectures as Vertex Maths videos (the player in ./video/, copied from Vertex Maths).
 // buildVideo(EL, id) turns a composed lecture (EL.lec.all[id], built by el-lectkit.js) into a Vertex video spec of
-// about ten minutes: the opening, every key idea, worked examples with a pause to try, quick-fire questions, the
-// usual trap and the summary. Every beat's `say` is one sentence of the lecture, unchanged, so the lecture's
-// recorded narration can be cut into the video's (.elements-narration/vx.mjs); `src[i]` is the lecture beat that
-// video beat i comes from. Runs in the browser and in Node, and is deterministic: the same lecture gives the same video.
-// → {video: {scenes}, src: [beat index]} or null (a lecture not built by the kit).
+// about thirty minutes: the opening, every key idea, worked examples with a pause to try, and between them "Your turn"
+// questions the student answers in a card under the video (a beat with an `{ask: {t, s}}` action: the player stops at
+// the end of its sentence and the page shows the checked question; the working follows when the video goes on), then
+// quick-fire questions, the usual trap and the summary. Sentences are the lecture's own (so its recording is cut into
+// the video's, .elements-narration/vx.mjs) or made by the kit's own phrasing for the lecture's unused questions
+// (`more`, recorded separately). `src[i]` is the lecture beat that video beat i comes from, or null for a new one.
+// Runs in the browser and in Node, and is deterministic: the same lecture gives the same video.
+// → {video: {scenes}, src: [beat index | null]} or null (a lecture not built by the kit).
 import {compile} from './expr.js';
 
-export const TARGET = 600;      // seconds, estimated as the player estimates without audio
+export const TARGET = 1800;      // seconds, estimated as the player estimates without audio
 const TRY_EX = 15, TRY_QUICK = 8, PER_PAGE = 5;
+export const ASK_SAY = 'Type your answer in the box under the video and check it. Then press continue to see the working.';
 const COLS = ['blue', 'yellow', 'pink', 'green', 'orange'];
 const words = s => String(s).trim().split(/\s+/).filter(Boolean).length;
 const est = s => words(s) / 2.6 + 0.4;
@@ -84,26 +88,66 @@ export function buildVideo(EL, id) {
   const quick = (s, n) => s.lines.map((l, i) => ({say: l.say, g: l.g,
     do: i === 0 ? [{title: `Quick fire ${n}`}, {text: s.vx.q}, {try: 'Your turn', seconds: TRY_QUICK}] : i === 1 ? [{answer: `$${s.vx.a}$`}] : []}));
 
-  /* fill to about ten minutes with worked examples, then quick-fire questions */
+  /* a question for the student: read out, then the video stops for the answer card, then the working */
+  const asking = (q, n) => {
+    const K = EL.lec.kit, steps = q.sol || [];
+    const lines = [`Your turn. ${EL.lec.speakText(q.q)}`, ASK_SAY, 'Here is the working.', ...steps.map((st, j) => (q.say && q.say[j]) || K.stepSay(st, j, steps.length) || 'Look at the next line.'), K.ansSay(q.a)];
+    return {vx: {q: q.q, steps, a: q.a}, lines: lines.map(say => ({say, g: null}))};
+  };
+  const ask = (s, n, q) => s.lines.map((l, i) => {
+    const d = [];
+    if (i === 0) d.push({title: `Your turn ${n}`}, {text: s.vx.q, id: 'q'});
+    else if (i === 1) d.push({text: 'Answer in the box under the video.', tone: 'muted'}, {ask: {t: id, s: q.seed}});
+    else if (i === 2) d.push({clear: 'all'}, {text: s.vx.q, id: 'q2'});
+    else if (i === s.lines.length - 1) { if (s.vx.a) d.push({math: String(s.vx.a), id: 'ans'}, {box: 'ans'}); }
+    else { const k = i - 3; if (k > 0 && k % PER_PAGE === 0) d.push({clear: 'board'}); if (k < s.vx.steps.length) d.push({math: String(s.vx.steps[k]), id: 's' + k}); }
+    return {say: l.say, g: l.g, do: d};
+  });
+  /* a worked example from a question the lecture did not use, in the kit's words */
+  const fresh = (q, n) => {
+    const sc = EL.lec.kit.exampleScene(q, '', `Example ${n}`, TRY_EX, false);
+    return {vx: {q: q.q, steps: q.sol || [], a: q.a}, lines: sc.say.filter(x => typeof x === 'string').map(say => ({say, g: null}))};
+  };
+
+  /* fill to about thirty minutes: the lecture's examples, each followed by a question for the student (the lecture's
+     exam questions first, then its unused ones), then more of both from the unused questions; then quick fire */
   const len = list => list.reduce((n, sc) => n + sc.beats.reduce((m, b) => m + est(b.say) + (b.do || []).reduce((k, a) => k + (a.try ? a.seconds : 0), 0), 0), 0);
   const tailLen = len(tail.map(([, , , beats]) => ({beats})));
-  const exs = of('ex'), qs = of('quick'), extra = [];
+  const qs = of('quick'), quickLen = len(qs.map((s, k) => ({beats: quick(s, k + 1)})));
+  const room = () => TARGET + 30 - len(scenes) - len(extra) - tailLen - quickLen;
+  const exs = of('ex'), extra = [], lecQ = new Set(old.filter(s => s.vx && s.vx.q).map(s => s.vx.q));
+  const asks = old.filter(s => s.vx && s.vx.kind === 'examq' && s.vx.seed != null).map(s => old.find(o => o.vx && o.vx.kind === 'sol' && o.vx.q === s.vx.q))
+    .filter(Boolean).map(s => ({q: s.vx.q, sol: s.vx.steps, a: s.vx.a, seed: old.find(o => o.vx && o.vx.kind === 'examq' && o.vx.q === s.vx.q).vx.seed}));
+  const more = (L.more || []).filter(q => q.seed != null && !lecQ.has(q.q));
+  const pool = id && EL.gens && EL.gens[id] ? asks.concat(more) : [];
+  let nEx = 0, nAsk = 0, take = 0;
+  const addAsk = () => {
+    if (take >= pool.length) return false;
+    const q = pool[take], beats = ask(asking(q, nAsk + 1), nAsk + 1, q);
+    if ((nAsk || nEx > 2) && len([{beats}]) > room()) return false;
+    take++; nAsk++; extra.push({chapter: 'Worked examples', beats}); return true;
+  };
   for (const s of exs) {
-    const beats = example(s, extra.length + 1);
-    if (extra.length >= 2 && len(scenes) + len(extra) + len([{beats}]) + tailLen > TARGET + 30) break;
-    extra.push({chapter: 'Worked examples', beats});
+    const beats = example(s, nEx + 1);
+    if (nEx >= 2 && len([{beats}]) > room()) break;
+    extra.push({chapter: 'Worked examples', beats}); nEx++;
+    addAsk();
+  }
+  while (take < pool.length) {
+    if (pool.length - take >= 2) {
+      const q = pool[take], beats = example(fresh(q, nEx + 1), nEx + 1);
+      if (len([{beats}]) > room()) break;
+      take++; extra.push({chapter: 'Worked examples', beats}); nEx++;
+    }
+    if (!addAsk()) break;
   }
   let nq = 0;
-  for (const s of qs) {
-    const beats = quick(s, nq + 1);
-    if (len(scenes) + len(extra) + len([{beats}]) + tailLen > TARGET + 15) break;
-    extra.push({chapter: 'Quick fire', beats}); nq++;
-  }
+  for (const s of qs) { extra.push({chapter: 'Quick fire', beats: quick(s, nq + 1)}); nq++; }
   extra.forEach(x => scene(x.chapter, 'board', null, x.beats));
   tail.forEach(x => scene(...x));
   /* the opening ends with what the video holds */
-  const nEx = extra.filter(x => x.chapter === 'Worked examples').length, n = c => (c === 1 ? '' : 's');
-  const outline = [`${t.k.length} key idea${n(t.k.length)}`, nEx && `${nEx} worked example${n(nEx)}, each with a pause to try it`, nq && `${nq} quick-fire question${n(nq)}`, t.x && 'the usual trap', 'a summary'].filter(Boolean);
+  const n = c => (c === 1 ? '' : 's');
+  const outline = [`${t.k.length} key idea${n(t.k.length)}`, nEx && `${nEx} worked example${n(nEx)}, each with a pause to try it`, nAsk && `${nAsk} question${n(nAsk)} for you to answer, checked as you go`, nq && `${nq} quick-fire question${n(nq)}`, t.x && 'the usual trap', 'a summary'].filter(Boolean);
   const open = scenes[0] && scenes[0].chapter === 'Overview' ? scenes[0].beats : null;
   if (open && open.length > 1) open[open.length - 1].do.push({text: 'In this video', tone: 'accent'}, {list: outline});
   return {video: {scenes}, src};

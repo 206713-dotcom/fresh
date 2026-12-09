@@ -3,12 +3,12 @@
    Watch → Learn → Practise. Routes: #home, #book/<course>, #frequency, #t/<lesson>[/watch|learn|practise]. */
 (function () {
   const EL = window.EL, $ = EL.$, $$ = EL.$$, esc = EL.esc;
-  /* every lesson has a lecture: three drawn by hand, the rest built from the lesson by el-lectkit.js and played as ten-minute Vertex Maths videos (js/vx/) */
+  /* every lesson has a lecture: three drawn by hand, the rest built from the lesson by el-lectkit.js and played as thirty-minute Vertex Maths videos with questions in between (js/vx/) */
   const HAND = { 'ig-quadratic': 18, 'ma-diff1': 17, 'fm-complex1': 17 };
   const LECTURES = (EL.lectureIds = EL.topics.map((t) => t.id));
   const LEN = new Proxy(HAND, { get: (o, k) => o[k] || 10 });
   const VX_MEDIA = 'https://junyi-chai.github.io/fresh-media/subjects/elements/audio/vx/';
-  const V = (EL.V = '22');
+  const V = (EL.V = '23');
 
   /* written exercises for the lessons a generator cannot mark (proofs and constructions) */
   EL.written = {
@@ -196,7 +196,7 @@
       <section class="hm-how" aria-labelledby="how-h">
         <h2 class="ax-h2 ax-c" id="how-h">How a lesson works.</h2>
         <ol class="flow">
-          <li><b>Watch</b><span>One question to think about first, then a ten-minute video lesson that pauses so you can try each example first.</span></li>
+          <li><b>Watch</b><span>One question to think about first, then a thirty-minute video lesson that stops for you to answer questions as you go.</span></li>
           <li><b>Learn</b><span>Think first again, then the key ideas, every formula taken apart, worked examples, one exam question solved in full, and the usual trap.</span></li>
           <li><b>Practise</b><span>Fresh questions every time, checked as you type them, each with a full worked solution.</span></li>
           <li><b>Master</b><span>Eight answers at 80% or better, and the lesson is marked ∎. Your progress stays in this browser.</span></li>
@@ -342,9 +342,9 @@
         <ol class="keys">${t.k.map((k) => `<li>${EL.mtext(k)}</li>`).join('')}</ol></div>${after}`;
       return;
     }
-    pane.innerHTML = `<div class="tf-slot" id="tf-w"></div><div class="lec-host" id="lec-host"><p class="loading">Setting up the board…</p></div><p class="lec-note">The narration uses your browser’s own voice. Turn it off with Voice and follow the captions instead. Space pauses; the arrow keys skip five seconds.</p>${after}`;
+    pane.innerHTML = `<div class="tf-slot" id="tf-w"></div><div class="lec-host" id="lec-host"><p class="loading">Setting up the board…</p></div><div class="vx-ask" id="vx-ask" hidden></div><p class="lec-note">The narration uses your browser’s own voice. Turn it off with Voice and follow the captions instead. Space pauses; the arrow keys skip five seconds.</p>${after}`;
     const host = $('#lec-host'), note = $('.lec-note', pane), slot = $('#tf-w');
-    /* a lecture built by the kit plays as a Vertex Maths video (js/vx/): about ten minutes, with recorded narration
+    /* a lecture built by the kit plays as a Vertex Maths video (js/vx/): about thirty minutes, with recorded narration
        from the media repo; the three drawn by hand keep the board player, with its recorded narration looked up first,
        so a tap on Play can start its sound (phones allow sound only from a tap) */
     let vx = null;
@@ -374,7 +374,17 @@
           if (Date.now() - saved > 15000) { saved = Date.now(); EL.rev.add(t.id); EL.save(); }
         },
         onComplete: () => { vt[t.id] = 0; EL.P.w[t.id] = Math.max(EL.P.w[t.id] || 0, 301); EL.save(); EL.rev.add(t.id); refreshSteps(t.id); if (tf) tf.open(); },
-        onSettings: (n) => { set = { ...set, ...n }; try { localStorage.setItem('el-vx', JSON.stringify(set)); } catch (e) {} }
+        onSettings: (n) => { set = { ...set, ...n }; try { localStorage.setItem('el-vx', JSON.stringify(set)); } catch (e) {} },
+        /* a "Your turn" question: the video stops and the checked question card opens under it */
+        onAsk: (a) => {
+          const box = $('#vx-ask'); if (!box) return;
+          box.hidden = false;
+          box.innerHTML = '<div class="vx-ask-q"></div><p class="vx-ask-go"><button type="button" class="pill">Continue the video</button></p>';
+          EL.qcard($('.vx-ask-q', box), { k: 'gen', t: a.t, s: a.s }, { num: 'Your turn', link: false, more: false, uid: 'vx', onDone: (sc, it2) => EL.record(it2, sc) });
+          $('.vx-ask-go button', box).onclick = () => { lecture.play(); host.scrollIntoView({ block: 'nearest', behavior: EL.reduced() ? 'auto' : 'smooth' }); };
+          box.scrollIntoView({ block: 'nearest', behavior: EL.reduced() ? 'auto' : 'smooth' });
+        },
+        onAskEnd: () => { const box = $('#vx-ask'); if (box) { box.hidden = true; box.innerHTML = ''; } }
       });
       note.textContent = 'Space pauses; the arrow keys skip five seconds. Captions, speed and the transcript are in the player.';
       if (play) lecture.play();
