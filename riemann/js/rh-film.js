@@ -745,14 +745,28 @@
 
   // ---------- timing ----------
   function capDur(s) { return Math.max(2.8, Math.min(8, 1 + s.split(/\s+/).length * 0.36)); }
-  let TOTAL = 0;
+  // the drawings are timed to these silent caption times (cap0, dur0); the narration, when it loads, sets capT and dur
   for (const sc of SCENES) {
-    sc.start = TOTAL;
-    sc.capT = [];
+    sc.cap0 = [];
     let t = 0.6;
-    for (const c of sc.caps) { sc.capT.push(t); t += capDur(c); }
-    sc.dur = t + 0.8;
-    TOTAL += sc.dur;
+    for (const c of sc.caps) { sc.cap0.push(t); t += capDur(c); }
+    sc.dur0 = t + 0.8; sc.capT = sc.cap0; sc.dur = sc.dur0;
+  }
+  let TOTAL = 0;
+  function layout() { TOTAL = 0; for (const sc of SCENES) { sc.start = TOTAL; TOTAL += sc.dur; } }
+  layout();
+  // a moment of a narrated chapter → the moment of the silent one, caption by caption, so each picture stays with its words
+  function design(sc, lt) {
+    if (sc.capT === sc.cap0) return lt;
+    const a = [0, ...sc.capT, sc.dur], b = [0, ...sc.cap0, sc.dur0];
+    let k = 0; while (k < a.length - 2 && lt >= a[k + 1]) k++;
+    return b[k] + clamp((lt - a[k]) / (a[k + 1] - a[k])) * (b[k + 1] - b[k]);
+  }
+  // the captions' signature: a recording is used only for the words it was made from
+  function sig() {
+    const s = SCENES.map((sc) => sc.caps.join('\n')).join('\n\n'); let h = 2166136261;
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return (h >>> 0).toString(36);
   }
 
   // ---------- the player ----------
@@ -765,19 +779,49 @@
     const cap = root.querySelector('.film-cap'), playB = root.querySelector('[data-play]'), timeEl = root.querySelector('.film-time');
     const track = root.querySelector('.film-track'), fill = root.querySelector('.film-fill'), knob = root.querySelector('.film-knob');
     const ccB = root.querySelector('[data-cc]'), fullB = root.querySelector('[data-full]'), list = root.querySelector('.film-chapters');
+    const sndB = root.querySelector('[data-sound]');
     let T = 0, started = false, playing = false, last = 0, raf = 0, cur = -1, capIdx = -1, scale = 1, visible = true;
-    big.querySelector('small').textContent = mmss(TOTAL) + ' · 13 chapters · captions on';
-    timeEl.textContent = '0:00 / ' + mmss(TOTAL);
     // chapter ticks and list
+    const ticks = [];
     SCENES.forEach((sc, i) => {
-      if (i) { const tk = document.createElement('span'); tk.className = 'film-tick'; tk.style.left = (sc.start / TOTAL * 100) + '%'; track.appendChild(tk); }
+      if (i) { const tk = document.createElement('span'); tk.className = 'film-tick'; track.appendChild(tk); ticks.push(tk); }
       const li = document.createElement('li'), b = document.createElement('button');
-      b.type = 'button'; b.innerHTML = '<i>' + String(i + 1).padStart(2, '0') + '</i><span></span><small>' + mmss(sc.start) + '</small>';
+      b.type = 'button'; b.innerHTML = '<i>' + String(i + 1).padStart(2, '0') + '</i><span></span><small></small>';
       b.querySelector('span').textContent = sc.title;
-      b.addEventListener('click', () => { seek(sc.start + 0.01); if (!playing) play(); });
+      b.addEventListener('click', () => { seek(SCENES[i].start + 0.01); if (!playing) play(); });
       li.appendChild(b); list.appendChild(li);
     });
     const chapBtns = list.querySelectorAll('button');
+    function marks() {
+      ticks.forEach((tk, j) => { tk.style.left = (SCENES[j + 1].start / TOTAL * 100) + '%'; });
+      chapBtns.forEach((b, j) => { b.querySelector('small').textContent = mmss(SCENES[j].start); });
+      big.querySelector('small').textContent = mmss(TOTAL) + ' · 13 chapters · ' + (au ? 'narrated, captions on' : 'captions on');
+      timeEl.textContent = mmss(T) + ' / ' + mmss(TOTAL);
+      track.setAttribute('aria-valuemax', Math.round(TOTAL));
+    }
+
+    // ---------- the narration: one recording (Kokoro, af_heart) from the media site, used only if it matches the captions ----------
+    const MEDIA = 'https://junyi-chai.github.io/fresh-media/riemann/audio/film.mp3';
+    let au = null, wait = 0, sound = true;
+    try { sound = localStorage.getItem('rh-film-sound') !== 'off'; } catch (e) { /* private mode */ }
+    function soundUI() { sndB.textContent = sound ? '🔊' : '🔇'; sndB.setAttribute('aria-pressed', String(sound)); sndB.setAttribute('aria-label', sound ? 'Sound on' : 'Sound off'); }
+    const voiceOn = () => au && sound;
+    function voicePlay() { if (!voiceOn() || !playing) return; if (Math.abs(au.currentTime - T) > 0.25) au.currentTime = T; wait = 0; au.play().catch(() => {}); }
+    fetch(new URL('../audio/film.json', SCRIPT_SRC || location.href)).then((r) => (r.ok ? r.json() : null)).then((n) => {
+      if (!n || n.sig !== sig() || !n.d || n.d.length !== SCENES.length || n.c.some((c, i) => c.length !== SCENES[i].caps.length)) return;
+      const i = sceneAt(T), lt = T - SCENES[i].start, frac = lt / SCENES[i].dur;
+      SCENES.forEach((sc, j) => { sc.dur = n.d[j]; sc.capT = n.c[j]; });
+      layout(); T = Math.min(TOTAL - 0.001, SCENES[i].start + frac * SCENES[i].dur);
+      au = new Audio(); au.preload = 'none'; au.src = MEDIA;
+      au.addEventListener('error', () => { au = null; sndB.hidden = true; marks(); });
+      sndB.hidden = false; soundUI(); marks(); render(); voicePlay();
+    }).catch(() => {});
+    sndB.addEventListener('click', () => {
+      sound = !sound; soundUI();
+      try { localStorage.setItem('rh-film-sound', sound ? 'on' : 'off'); } catch (e) { /* private mode */ }
+      if (sound) voicePlay(); else if (au) au.pause();
+    });
+    marks();
 
     function size() {
       const r = stage.getBoundingClientRect();
@@ -790,7 +834,7 @@
     function sceneAt(t) { for (let i = SCENES.length - 1; i >= 0; i--) if (t >= SCENES[i].start) return i; return 0; }
     function render() {
       if (!D || !started) { poster(); return; }
-      const i = sceneAt(T), sc = SCENES[i], lt = T - sc.start, u = clamp(lt / sc.dur);
+      const i = sceneAt(T), sc = SCENES[i], lt = T - sc.start, u = clamp(design(sc, lt) / sc.dur0);
       g.setTransform(scale, 0, 0, scale, 0, 0);
       g.fillStyle = C.bg; g.fillRect(0, 0, W, H);
       try { sc.draw(g, u, lt); } catch (e) { console.error(e); }
@@ -823,7 +867,10 @@
     }
     function loop(now) {
       const dt = Math.min(0.1, (now - last) / 1000); last = now;
-      T += dt;
+      // the voice keeps the time while it plays; while it loads, the film waits for it (a few seconds at most)
+      if (voiceOn() && !au.paused && au.readyState >= 3) { const a = au.currentTime; if (Math.abs(a - T - dt) < 0.4) T = a; else { T += dt; au.currentTime = T; } wait = 0; }
+      else if (voiceOn() && !au.paused && !au.ended && (wait += dt) < 6) { /* hold */ }
+      else T += dt;
       if (T >= TOTAL) { T = TOTAL - 0.001; pause(); render(); return; }
       render();
       raf = requestAnimationFrame(loop);
@@ -834,13 +881,16 @@
       data(); started = true;
       playing = true; big.hidden = true;
       playB.textContent = '❚❚'; playB.setAttribute('aria-label', 'Pause');
+      if (au && au.preload === 'none') au.preload = 'auto';
+      voicePlay();
       last = performance.now(); raf = requestAnimationFrame(loop);
     }
     function pause() {
       playing = false; cancelAnimationFrame(raf);
+      if (au) au.pause();
       playB.textContent = '▶'; playB.setAttribute('aria-label', 'Play');
     }
-    function seek(t) { T = clamp(t, 0, TOTAL - 0.001); data(); started = true; big.hidden = true; render(); }
+    function seek(t) { T = clamp(t, 0, TOTAL - 0.001); data(); started = true; big.hidden = true; render(); if (au && playing) { au.currentTime = T; wait = 0; } }
     big.addEventListener('click', play);
     playB.addEventListener('click', () => (playing ? pause() : play()));
     ccB.addEventListener('click', () => { const on = ccB.getAttribute('aria-pressed') !== 'true'; ccB.setAttribute('aria-pressed', String(on)); cap.classList.toggle('off', !on); });
@@ -873,6 +923,6 @@
     size();
   }
 
-  window.RHFilm = { init, scenes: SCENES, total: () => TOTAL };
+  window.RHFilm = { init, scenes: SCENES, total: () => TOTAL, sig };
   void SCRIPT_SRC;
 })();
