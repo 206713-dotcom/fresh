@@ -36,7 +36,7 @@ export function mountPaperMocks(host, read, write, questionExamActive) {
           <div data-paper-sources></div>
         </article>
         <article class="panel">
-          <label for="mock-paper-answer">Your response</label>
+          <label data-paper-answer-label for="mock-paper-answer">Your response</label>
           <textarea id="mock-paper-answer" rows="12" maxlength="9000"></textarea>
           <output data-paper-words for="mock-paper-answer"></output>
           <button type="button" data-paper-photo>Import answer photo</button>
@@ -138,6 +138,7 @@ export function mountPaperMocks(host, read, write, questionExamActive) {
     }));
     editor.value = attempt.answers[question.id] || '';
     editor.readOnly = !active();
+    get('[data-paper-answer-label]').textContent = editor.readOnly ? 'Submitted response · read only' : 'Your response';
     editor.spellcheck = false;
     resetPhoto();
     photoButton.hidden = !active();

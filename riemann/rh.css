@@ -173,6 +173,17 @@ h1, h2, h3, h4, .ui { font-family: Jost, system-ui, sans-serif; }
   .film-chapters button { grid-template-columns: auto 1fr; font-size: .82rem; }
   .film-chapters small { display: none; }
 }
+/* ---------- the story film (rh-intro.js): cinema framing, black bars drawn on the canvas ---------- */
+.intro-sec { background: #030404; }
+.film-intro .film-stage { background: #000; }
+.film-intro .film-chap b { color: var(--gold); }
+.film-next { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: .6rem; padding-bottom: 14%; background: linear-gradient(#0000 50%, #000a); }
+.film-next[hidden] { display: none; }
+.film-next .go { display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1.2rem; min-height: 44px; border-radius: 999px; border: 0; background: var(--lime); color: var(--bg); font: 600 1rem Jost, sans-serif; text-decoration: none; cursor: pointer; }
+.film-next .go.ghost { background: #0009; color: var(--ink); border: 1px solid #ffffff44; }
+.film-credit { margin: .8rem 0 0; color: var(--dim); font-size: .78rem; }
+.film:fullscreen .film-credit { display: none; }
+.film-bar button.off { color: var(--dim); text-decoration: line-through; }
 .film:fullscreen { display: flex; flex-direction: column; justify-content: center; padding: 1rem; background: #040b08; overflow: auto; }
 .film:fullscreen .film-head, .film:fullscreen .film-chapters { display: none; }
 .film:fullscreen .film-stage { width: min(100%, calc((100vh - 10rem) * 16 / 9)); margin: 0 auto; }

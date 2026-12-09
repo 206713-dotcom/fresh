@@ -42,7 +42,7 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
 <script src="english/studio-navigation.js?v=paper-mocks" defer></script>
 <link rel="stylesheet" href="../photo-ocr/photo-ocr.css?v=1">
 <script src="../photo-ocr/answer-import.js?v=1" defer></script>
-<script type="module" src="english/study.mjs?v=answer-focus"></script>
+<script type="module" src="english/study.mjs?v=editable-draft"></script>
 <link rel="stylesheet" href="../fresh-subject-header.css?v=text-return">
 <link rel="stylesheet" href="english/devices.css?v=devices1">
 <link rel="stylesheet" href="english/theme.css?v=en1">
@@ -57,7 +57,7 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
 <link rel="stylesheet" href="course-editions/gallery.css?v=selected-contrast">
 <script src="course-editions/gallery.js?v=1" defer></script>
 <link rel="stylesheet" href="../study-workspaces/reading-ink.css?v=answer-focus">
-<script type="module" src="../study-workspaces/reading-ink.mjs?v=palettes"></script>
+<script type="module" src="../study-workspaces/reading-ink.mjs?v=keyboard-answer"></script>
 </head>
 <body data-edition="language" data-edition-entrance class="language-studio history-gallery">
 <nav class="fresh-subject-bar" aria-label="Fresh navigation">
@@ -275,8 +275,8 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
       <a href="#revision-library">All topics</a><a href="#workshop">Skills</a><a href="#practice">Exam practice</a><a href="#paper-mocks">Mock exams</a><a href="#quizzes">MCQs</a><a href="#notebook">Review</a><a href="#syllabus-checklist">Checklist</a><a href="#course-guide">Exam guide</a><a href="#history-settings">Course settings</a><a href="../index.html#subjects">All subjects</a><a href="../privacy.html">Privacy notice</a>
     </footer>
   </div>
-
 </section>
+  </section>
 <section class="section history-section" id="course-guide" aria-labelledby="course">
     <div class="tool-heading"><p class="eyebrow">Course guide</p><h2 id="course">Know your papers</h2></div>
     <div class="papers">
@@ -316,7 +316,7 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
         <div id="source-panel"><h4>Source text</h4><div id="source" class="source"></div></div>
       </article>
       <article class="panel desk-write" id="desk-write">
-        <label for="response">Your response</label>
+        <label id="response-label" for="response">Your response</label>
         <textarea id="response" rows="11" maxlength="9000" aria-describedby="words storage"></textarea>
         <div id="storage" role="status"></div>
         <div class="actions"><button id="desk-photo" type="button" aria-controls="desk-photo-import" hidden>Import answer photo</button><button id="desk-clear" type="button">Clear writing</button><button id="timer-toggle" type="button">Start timer</button><button id="timer-reset" type="button">Reset timer</button><button id="download" type="button">Download draft</button></div>

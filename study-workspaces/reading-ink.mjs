@@ -63,7 +63,7 @@ function confirmClear(confirmed) {
 
 function focusParts(source) {
   if (source.closest('[data-paper-sources]')) return ['[data-question-prompt]','#mock-paper-answer'];
-  if (source.matches('#source')) return ['#prompt','#response'];
+  if (source.matches('#source') || source.closest('#practice-evidence-host')) return ['#prompt','#response'];
   if (source.matches('#lab-text')) return ['#lab-questions','#annotation-note'];
   if (source.matches('[data-workshop-source]')) return ['#workshop-brief','#workshop-draft'];
   if (source.matches('#mcq-passage')) return ['#mcq-prompt','#mcq-choices'];
@@ -82,7 +82,8 @@ function focusReader(source, reader, toggle, viewport) {
   grid.className = 'fresh-ink-focus-grid';
   const work = document.createElement('section');
   work.className = 'fresh-ink-focus-work';
-  const scope = source.closest('.sw-view') || document;
+  const scope = source.closest('#practice-evidence-host') ? document : source.closest('.sw-view') || document;
+  const origin = reader.parentElement;
   const markers = [];
   const positions = viewport.scrollTop;
   function move(element, parent, preserveForm = false) {
@@ -94,13 +95,14 @@ function focusReader(source, reader, toggle, viewport) {
     if (form?.id) element.setAttribute('form', form.id);
     parent.append(element);
     markers.push(() => {
-      if (marker.parentNode) marker.replaceWith(element);
+      if (marker.isConnected) marker.replaceWith(element);
       if (originalForm === null) element.removeAttribute('form');
       else element.setAttribute('form', originalForm);
     });
   }
   const [question, answer] = focusParts(source).map(selector => selector ? scope.querySelector(selector) : null);
   const questionNode = question?.matches('legend') ? Object.assign(document.createElement('p'), {textContent:question.textContent}) : question;
+  let answerState;
   move(reader, grid);
   if (questionNode === question) move(question,work);
   else if (questionNode) work.append(questionNode);
@@ -109,7 +111,12 @@ function focusReader(source, reader, toggle, viewport) {
       if (!answer.id) answer.id = 'focus-answer-' + serial;
       const label = document.createElement('label');
       label.htmlFor = answer.id;
-      label.textContent = 'Your answer';
+      const updateLabel = () => {
+        label.textContent = answer.readOnly ? 'Submitted answer · read only' : 'Your answer';
+      };
+      updateLabel();
+      answerState = new MutationObserver(updateLabel);
+      answerState.observe(answer, {attributes:true, attributeFilter:['readonly']});
       work.append(label);
     }
     move(answer, work, true);
@@ -119,6 +126,7 @@ function focusReader(source, reader, toggle, viewport) {
   dialog.append(grid);
   document.body.append(dialog);
   dialog.addEventListener('close', () => {
+    answerState?.disconnect();
     for (const restore of markers.reverse()) restore();
     dialog.remove();
     viewport.scrollTop = positions;
@@ -128,8 +136,9 @@ function focusReader(source, reader, toggle, viewport) {
   dialog.showModal();
   viewport.scrollTop = positions;
   iconButton(toggle,true);
-  viewport.focus({preventScroll:true});
-  return dialog;
+  if (answer?.matches('textarea:enabled:not([readonly])')) answer.focus({preventScroll:true});
+  else viewport.focus({preventScroll:true});
+  return { dialog, origin };
 }
 
 function fingerprint(text) {
@@ -401,7 +410,7 @@ function mount(source) {
   });
   controls.append(clear);
   const toggle = button('Expand', () => {
-    if (focus?.open) focus.close();
+    if (focus?.dialog.open) focus.dialog.close();
     else focus = focusReader(source,reader,toggle,viewport);
     redraw();
   });
@@ -474,12 +483,13 @@ function mount(source) {
 
   return {
     sync() {
+      if (focus?.dialog.open && !focus.origin.isConnected) focus.dialog.close();
       const content = source.textContent;
       const hidden = source.hidden || !content.trim();
       if (reader.hidden !== hidden) reader.hidden = hidden;
       if (content === text) return;
       if (text !== undefined) {
-        if (focus?.open) focus.close();
+        if (focus?.dialog.open) focus.dialog.close();
         choose('read');
       }
       text = content;
