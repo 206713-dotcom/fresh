@@ -141,13 +141,17 @@
         <div class="hm-card panel"><header><p class="kicker">One word</p><h2>Learn a word.</h2></header><div id="hmW"></div><div class="hm-row"><button type="button" class="chip" data-hm="w">Another word</button><a class="chip" href="#flashcards">Flashcards</a></div></div>
         <div class="hm-card panel"><header><p class="kicker">One question</p><h2>Can you get this one?</h2></header><div id="hmQ"></div><div class="hm-row"><button type="button" class="chip" data-hm="q">Another question</button></div></div>
       </section>
+      <section class="hm-sec hm-two">
+        <a class="hm-card panel hm-go" href="#level"><p class="kicker">Level test</p><h2>How good is your Chinese?</h2><p>Say how confident you feel, from 1 to 10. The test starts there, gets harder when you are right and easier when you are not, and ends with your level and where to start.</p><span class="chip">Take the level test ${ARROW}</span></a>
+        <a class="hm-card panel hm-go" href="#videos"><p class="kicker">Video lessons</p><h2>Watch, listen, say it back.</h2><p>Every lesson as a video: each idea explained, every new word and example said aloud, then pauses for you to speak and quick checks.</p><span class="chip">Browse the videos ${ARROW}</span></a>
+      </section>
       <section class="hm-sec"><header><p class="kicker">The exam</p><h2>Four papers, a quarter each.</h2><p>Cambridge IGCSE Mandarin Chinese 0547, for exams in 2025 to 2027. Every paper has its own lesson, with the tasks, the marks and how to earn them.</p></header>
         <div class="hm-papers">${[['1', 'Listening', 'About 40 minutes · 30 marks', 'Multiple choice and matching. You hear everything twice.', 'e-1-1'], ['2', 'Reading', '1 hour 15 minutes · 40 marks', 'Multiple choice, matching and short answers in Chinese.', 'e-1-2'], ['3', 'Speaking', 'About 10 minutes · 40 marks', 'One role play, then conversations on two topics.', 'e-2-1'], ['4', 'Writing', '1 hour 15 minutes · 45 marks', 'A form, about 80–100 characters, then about 150.', 'e-3-1']].map(p => `<a class="hm-paper panel" href="#${p[4]}"><b>${p[0]}</b><h3>${p[1]}</h3><small>${p[2]}</small><p>${p[3]}</p></a>`).join('')}</div></section>
       <section class="hm-sec"><header><p class="kicker">Inside every lesson</p><h2>How a lesson works.</h2></header>
         <ol class="hm-how">${[['First look', 'The whole lesson in a few sentences, before any detail.'], ['Notes', 'Every idea in order, with example sentences you can listen to.'], ['New words', 'Characters, pinyin and meaning. They all go into Vocabulary and Flashcards.'], ['What earns the marks', 'The phrases examiners reward, with a mode that hides them so you can test yourself.'], ['Check yourself', 'Original exam-style questions, marked here on your device.']].map((x, i) => `<li><b>${i + 1}</b><h3>${x[0]}</h3><p>${x[1]}</p></li>`).join('')}</ol></section>
       <section class="hm-sec"><header><p class="kicker">Four parts, one straight path</p><h2>Start where you are.</h2></header><div id="hmResume"></div>
         <div class="hm-stages" id="hmStages"></div></section>
-      <footer class="hm-foot"><a href="#mandarin">All lessons</a><a href="#vocabulary">Vocabulary</a><a href="#flashcards">Flashcards</a><a href="#exam">Exam papers</a><a href="#about">About this site</a><a href="${FRESH_HOME}">Fresh home</a></footer>`;
+      <footer class="hm-foot"><a href="#mandarin">All lessons</a><a href="#videos">Videos</a><a href="#level">Level test</a><a href="#vocabulary">Vocabulary</a><a href="#flashcards">Flashcards</a><a href="#exam">Exam papers</a><a href="#about">About this site</a><a href="${FRESH_HOME}">Fresh home</a></footer>`;
     host.addEventListener('click', e => {
       const hm = e.target.closest('[data-hm]'); if (hm) { if (hm.dataset.hm === 'q') hmQuestion(); else hmWord(); Snd.tick(); return; }
       const o = e.target.closest('[data-hmo]'); if (o && hmQ) {
@@ -241,7 +245,9 @@
     $('#tocBox').innerHTML = '<h4>In this lesson</h4>' + L.secs.map((x, i) => `<a href="#${L.id}" data-sec="${i + 1}"><span>${i + 1}. ${inline(x)}</span></a>`).join('') + (L.defs.length ? `<a href="#${L.id}" data-jump="wordsBlock"><span>New words</span></a>` : '');
     $('#firstLook').innerHTML = `<span class="lbl">First look</span>${inline(rec.s)}`;
     const isDone = done.has(L.id);
+    const vmin = window.XYV ? window.XYV.mins(window.XYV.build(L, rec)) : 0;
     $('#lectBody').innerHTML = `
+      ${vmin ? `<a class="vl-banner" href="#video/${L.id}"><span class="vl-play" aria-hidden="true">▶</span><span><b>Watch the video lesson</b><small>About ${vmin} minutes · every example said aloud, with captions and pauses for you to speak</small></span></a>` : ''}
       <div class="sec-chips" role="group" aria-label="Jump to an idea">${L.secs.map((s, i) => `<button type="button" class="chip" data-sec="${i + 1}">${i + 1}. ${esc(plain(s))}</button>`).join('')}</div>
       <div class="notes">${blocks(rec.b)}</div>
       ${L.defs.length ? `<section class="block" id="wordsBlock"><h2>New words in this lesson <a class="chip" href="#flashcards/${L.id}">Practise them as flashcards</a></h2><div class="wordlist">${L.defs.map(d => `<div class="wl-row">${sayBtn(d.zh)}<b lang="zh-CN">${esc(d.zh)}</b><span class="py">${esc(d.py)}</span><span>${inline(d.en)}</span></div>`).join('')}</div></section>` : ''}
@@ -363,6 +369,7 @@
     if (!h || h === 'start' || h === 'enter') return startShow();
     startHide(); let st = null;
     if (h === 'mandarin') vHome(); else if (h === 'about') vAbout(); else if (h === 'vocabulary') vVocab(); else if (h === 'flashcards' || h.startsWith('flashcards/')) vCards(h);
+    else if (h === 'videos') window.XYV.hub(); else if (h.startsWith('video/') && BY[h.slice(6)]) { window.XYV.view(BY[h.slice(6)]); st = BY[h.slice(6)].stage.hash; } else if (h === 'level' || h.startsWith('level/')) window.XYLevel.view(h);
     else if (STAGE[h]) { vStage(STAGE[h]); st = h; } else if (TOPIC[h]) { vTopic(TOPIC[h]); st = TOPIC[h].stage.hash; } else if (BY[h]) { vLecture(BY[h]); st = BY[h].stage.hash; } else vHome();
     $$('#tabs a').forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + st));
     $$('.bar .tool[data-tool]').forEach(a => a.classList.toggle('is-on', h === a.dataset.tool || h.startsWith(a.dataset.tool + '/')));
@@ -422,7 +429,7 @@
     window.addEventListener('resize', () => { size(); draw(0); }); draw(0); if (!still) requestAnimationFrame(frame);
   }
 
-  window.XY = { blocks, inline, plain, esc, store, done, ALL, BY, cur: () => CUR, stageData, get IDX() { return IDX; } };
+  window.XY = { blocks, inline, plain, esc, store, done, ALL, BY, cur: () => CUR, stageData, lectData, allData, crumbs, sayBtn, toast, hue, plural, tick: ok => Snd.tick(ok), onLeave: f => cleanups.push(f), glyphOf: L => GLYPH[L.topic.domain] || '文', get IDX() { return IDX; } };
 
   /* ---------- boot ---------- */
   async function boot() {

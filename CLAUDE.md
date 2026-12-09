@@ -88,6 +88,8 @@ Keep chemistry and biology terms in English.
 - Lessons are text in src/*.txt (format at the top of js/parse.js; `> 中文 | pinyin | English` example lines and `!culture`). After changing them run `node subjects/mandarin/build.mjs` (writes data/tree.json; no warnings allowed). Every model answer must still score full marks against its own mark points.
 - Listening uses the device's Chinese voice (speechSynthesis); no audio files.
 - Pinyin is set in Source Serif 4: the bundled Jost draws ā ī ō wrongly and has no ǎ.
+- Video lessons (#video/<id>, hub #videos; js/video.js) are built from each lesson's notes when opened: drawn on a canvas (960 wide, 600 on phones), Quilio's player, narrated by the device's English and Chinese voices (no audio files; with no Chinese voice the Chinese is shown but not said). Changing a lesson changes its video.
+- Level test (#level; js/level.js, questions in js/level-bank.js plus words from the lessons): the student first gives their confidence from 1 to 10, which sets the starting level; each answer moves the estimate up or down (Bayesian, levels 1–10, five skills in turn), up to 20 questions, no right/wrong shown until the end. Result kept in `xy.level`, a paused run in `xy.level.run`.
 
 ### Python (PyQuest, subjects/pyquest)
 - Styled like Elements (the owner's choice): sticky top bar instead of a sidebar, big titles on black, light grey reading sections with white tiles, soft blue buttons, sun/moon white screen (`pq-theme.js`, key `pq-theme`). The look lives in pq-elements.css, loaded last; code editors stay dark on both screens.

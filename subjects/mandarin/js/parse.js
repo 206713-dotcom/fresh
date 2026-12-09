@@ -20,7 +20,7 @@
       }
       if (/^\$\$.*\$\$\s*$/.test(L)) { B.push(['eq', L.trim().slice(2, -2).trim()]); i++; continue; }
       if (L.startsWith('!mol')) { const cap = L.slice(4).trim(), body = []; i++; while (i < lines.length && lines[i].trim() !== '!end') { body.push(lines[i].replace(/\s+$/, '')); i++; } i++; B.push(['mol', cap, body.join('\n')]); continue; }
-      if (L.startsWith('> ')) { const p = L.slice(2).split(' | '); B.push(['ex', p[0].trim(), (p[1] || '').trim(), (p[2] || '').trim()]); i++; continue; }   // an example sentence: Chinese | pinyin | English
+      if (L.startsWith('> ')) { const p = L.slice(2).split(' |'); B.push(['ex', p[0].trim(), (p[1] || '').trim(), (p[2] || '').trim()]); i++; continue; }   // an example sentence: Chinese | pinyin | English
       if (L.startsWith('!def ')) { const s = L.slice(5), k = s.indexOf('|'); B.push(['def', s.slice(0, k).trim(), s.slice(k + 1).trim()]); i++; continue; }
       const m = /^!(key|warn|exam|note|analogy|culture)\s+(.*)$/.exec(L);
       if (m) { B.push([m[1], m[2].trim()]); i++; continue; }
