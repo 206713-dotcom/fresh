@@ -296,3 +296,68 @@ html.intro body { overflow: hidden; }
 .hero .again-row { margin: .9rem 0 0; }
 .hero .again { padding: .4rem 0; border: 0; background: none; color: var(--soft); font: 500 .92rem Jost, sans-serif; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #ffffff40; }
 .hero .again:hover { color: var(--lime); }
+
+/* ---------- the look: depth, chapter openers, accents (light: CSS only, plus rh-reveal.js) ---------- */
+.bar .progress { background: linear-gradient(90deg, var(--lime), var(--gold)); }
+/* hero: the complex plane, faint, behind the title */
+.hero::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(#ffffff09 1px, transparent 1px), linear-gradient(90deg, #ffffff09 1px, transparent 1px);
+  background-size: 56px 56px; background-position: center;
+  -webkit-mask-image: radial-gradient(48rem 30rem at 72% 45%, #000, transparent 75%); mask-image: radial-gradient(48rem 30rem at 72% 45%, #000, transparent 75%);
+}
+.hero h1 em { background: linear-gradient(100deg, var(--lime) 30%, #f0dc98); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero canvas.hero-art { background: radial-gradient(closest-side, #dcef9f0d, transparent 80%); }
+.facts li + li { padding-left: 1.6rem; border-left: 1px solid var(--line); }
+.claim { background: linear-gradient(90deg, #dcef9f14, #dcef9f05); box-shadow: 0 18px 40px -28px #000; }
+/* the films sit on a stage */
+.film-stage { box-shadow: 0 40px 90px -45px #000, 0 0 0 1px #ffffff08; }
+/* chapters: a hairline between them, a soft light at the top, and the chapter's number large and outlined */
+.ch { position: relative; isolation: isolate; }
+.ch::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 26rem; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, transparent, #ffffff14, transparent) top / 100% 1px no-repeat,
+    radial-gradient(44rem 16rem at 50% 0, #dcef9f0a, transparent 70%);
+}
+.ch-num { display: flex; align-items: center; gap: .9rem; }
+.ch-num::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, #dcef9f55, transparent); }
+.ch-num[data-n] { position: relative; }
+.ch-num[data-n]::before {
+  content: attr(data-n); position: absolute; right: 0; top: -.15em; z-index: -1;
+  font: 600 clamp(4.5rem, 11vw, 8.5rem)/1 Jost, sans-serif; letter-spacing: -.04em;
+  color: transparent; -webkit-text-stroke: 1px #dcef9f2e; pointer-events: none;
+}
+/* boxes: a coloured edge and a little depth */
+.box { box-shadow: inset 0 1px 0 #ffffff08, 0 22px 44px -30px #000; }
+.box.thm { border-left: 3px solid var(--lime); }
+.box.note { border-left: 3px solid var(--gold); background: linear-gradient(180deg, #f3c77a0a, transparent 60%), var(--panel); }
+.box.warn { border-left: 3px solid var(--coral); background: linear-gradient(180deg, #ff8f7a0a, transparent 60%), var(--panel); }
+.box.teach { border-left: 3px solid var(--sky); background: linear-gradient(180deg, #8ec5ff0a, transparent 60%), var(--panel); }
+.box.proof { border-left: 3px solid #ffffff22; background: linear-gradient(180deg, #ffffff06, transparent 50%), var(--panel); }
+/* figures */
+.fig { background: linear-gradient(180deg, #0c1f17, #081510); box-shadow: inset 0 1px 0 #ffffff0a, 0 34px 70px -40px #000; }
+.fig h4 { letter-spacing: .01em; }
+.fig canvas { box-shadow: inset 0 0 0 1px #ffffff0a; }
+/* tables */
+table.t th { letter-spacing: .02em; color: var(--gold); border-bottom-color: #f3c77a40; }
+table.t tbody tr:nth-child(even) td { background: #ffffff04; }
+table.t tbody tr:hover td { background: #dcef9f0c; }
+/* quiz: lettered answers */
+.quiz > li { box-shadow: inset 0 1px 0 #ffffff08, 0 18px 40px -30px #000; }
+.quiz .opts { counter-reset: o; }
+.quiz .opts button { display: flex; align-items: center; gap: .75rem; transition: border-color .15s ease, background-color .15s ease; }
+.quiz .opts button::before {
+  counter-increment: o; content: counter(o, upper-alpha); flex: none;
+  display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%;
+  border: 1px solid #ffffff2a; color: var(--dim); font: 600 .8rem Jost, sans-serif;
+}
+.quiz .opts button.right::before { border-color: var(--lime); background: var(--lime); color: var(--bg); }
+.quiz .opts button.wrong::before { border-color: var(--coral); color: var(--coral); }
+/* reading list */
+.books li { transition: padding-left .2s ease; }
+.books li:hover { padding-left: .5rem; }
+/* coming into view: a short rise and fade (rh-reveal.js adds .rv; nothing moves with reduced motion) */
+.rv { opacity: 0; translate: 0 16px; transition: opacity .7s ease, translate .7s cubic-bezier(.2, .7, .2, 1); }
+.rv.in { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; translate: none; transition: none; } }
+@media print { .rv { opacity: 1; translate: none; } }

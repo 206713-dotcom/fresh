@@ -11,7 +11,7 @@
 <script src="../gis-points.js?v=13"></script>
 <link rel="stylesheet" href="../beyond/fonts.css?v=b3">
 <link rel="stylesheet" href="../beyond/katex-core.css?v=b3">
-<link rel="stylesheet" href="rh.css?v=7">
+<link rel="stylesheet" href="rh.css?v=8">
 <script>
 /* The entrance film plays on the first visit of a browser session (or with #enter), as Chemistry's. */
 (function () { var h = location.hash.slice(1), seen = false, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -25,6 +25,7 @@
 <script defer src="js/rh-intro.js?v=4"></script>
 <script defer src="js/rh-figs.js?v=3"></script>
 <script defer src="js/rh-enter.js?v=2"></script>
+<script defer src="js/rh-reveal.js?v=1"></script>
 </head>
 <body>
 <div id="rh-enter"><canvas></canvas><p class="cap"><b></b><span></span></p><button type="button" class="skip-in" tabindex="-1">Skip</button></div>
@@ -118,7 +119,7 @@
 
 <!-- 1 -->
 <section class="ch" id="primes" aria-labelledby="h-primes">
-  <p class="ch-num">Chapter 1</p>
+  <p class="ch-num" data-n="01">Chapter 1</p>
   <h2 id="h-primes">The question: how are the primes spread out?</h2>
   <p>A <strong>prime</strong> is a whole number greater than 1 whose only positive factors are 1 and itself: 2, 3, 5, 7, 11, 13, … Every whole number greater than 1 can be written as a product of primes in exactly one way (the Fundamental Theorem of Arithmetic), so the primes are the atoms of arithmetic. Yet they appear with no obvious pattern: 89 and 97 are neighbours with seven non-primes between them, while 101 and 103 are only two apart.</p>
   <div class="box proof"><span class="tag">Proof 1 · Euclid, about 300 BC</span>
@@ -155,7 +156,7 @@
 
 <!-- 2 -->
 <section class="ch" id="zeta" aria-labelledby="h-zeta">
-  <p class="ch-num">Chapter 2</p>
+  <p class="ch-num" data-n="02">Chapter 2</p>
   <h2 id="h-zeta">A function made from every whole number</h2>
   <p>The route to the primes goes, surprisingly, through infinite sums over <em>all</em> whole numbers. Start with the harmonic series.</p>
   <div class="box proof"><span class="tag">Proof 2 · Oresme, about 1350</span>
@@ -173,7 +174,7 @@
 
 <!-- 3 -->
 <section class="ch" id="euler" aria-labelledby="h-euler">
-  <p class="ch-num">Chapter 3</p>
+  <p class="ch-num" data-n="03">Chapter 3</p>
   <h2 id="h-euler">Euler's golden key: zeta is made of primes</h2>
   <p>Euler's greatest discovery about <span class="m">\zeta</span> links it directly to the primes. This is the identity the film shows with falling bars (chapter 4 of the film).</p>
   <div class="box thm"><span class="tag">Theorem · Euler product (1737)</span>
@@ -201,7 +202,7 @@
 
 <!-- 4 -->
 <section class="ch" id="complex" aria-labelledby="h-complex">
-  <p class="ch-num">Chapter 4</p>
+  <p class="ch-num" data-n="04">Chapter 4</p>
   <h2 id="h-complex">Riemann's leap: into the complex plane</h2>
   <p>In November 1859 Bernhard Riemann sent the Berlin Academy an eight-page paper, <em>On the Number of Primes Less Than a Given Magnitude</em>. Its first move was to let <span class="m">s</span> be a <strong>complex number</strong>, <span class="m">s = \sigma + it</span>. (Writing <span class="m">\sigma</span> for the real part and <span class="m">t</span> for the imaginary part is Riemann's own habit, and everyone still follows it.)</p>
   <p>What does <span class="m">n^{-s}</span> mean when <span class="m">s</span> is complex? Use <span class="m">n = e^{\ln n}</span> and Euler's formula <span class="m">e^{i\theta} = \cos\theta + i\sin\theta</span>:</p>
@@ -223,7 +224,7 @@
 
 <!-- 5 -->
 <section class="ch" id="continuation" aria-labelledby="h-cont">
-  <p class="ch-num">Chapter 5</p>
+  <p class="ch-num" data-n="05">Chapter 5</p>
   <h2 id="h-cont">Continuing past the wall</h2>
   <p>The sum defines <span class="m">\zeta(s)</span> only for <span class="m">\operatorname{Re} s > 1</span>. But there is a way to extend it. Consider the <strong>alternating</strong> zeta function</p>
   <div class="md">\eta(s) = 1 - \frac{1}{2^s} + \frac{1}{3^s} - \frac{1}{4^s} + \cdots</div>
@@ -252,7 +253,7 @@
 
 <!-- 6 -->
 <section class="ch" id="zeros" aria-labelledby="h-zeros">
-  <p class="ch-num">Chapter 6</p>
+  <p class="ch-num" data-n="06">Chapter 6</p>
   <h2 id="h-zeros">The zeros, and the hypothesis</h2>
   <p>We now know where <span class="m">\zeta</span> has <em>no</em> zeros: none with <span class="m">\operatorname{Re}s > 1</span> (Proof 5), and by the functional equation none with <span class="m">\operatorname{Re}s \lt 0</span> except the trivial ones. Every other zero, a <strong>non-trivial zero</strong>, lies in the <strong>critical strip</strong> <span class="m">0 \le \operatorname{Re}s \le 1</span>. They are traditionally written <span class="m">\rho = \beta + i\gamma</span>.</p>
   <p>Two symmetries pair them up:</p>
@@ -293,7 +294,7 @@
 
 <!-- 7 -->
 <section class="ch" id="music" aria-labelledby="h-music">
-  <p class="ch-num">Chapter 7</p>
+  <p class="ch-num" data-n="07">Chapter 7</p>
   <h2 id="h-music">Why the zeros control the primes</h2>
   <p>Here is the heart of the matter: the zeros of <span class="m">\zeta</span> are not just a curiosity, they <em>are</em> the irregularities of the primes. The cleanest way to see it uses a weighted prime count. Let <span class="m">\Lambda(n) = \ln p</span> if <span class="m">n = p^k</span> is a prime power and <span class="m">0</span> otherwise (the von Mangoldt function), and</p>
   <div class="md">\psi(x) = \sum_{n \le x} \Lambda(n) = \sum_{p^k \le x} \ln p.</div>
@@ -333,7 +334,7 @@
 
 <!-- 8 -->
 <section class="ch" id="proofs" aria-labelledby="h-proofs">
-  <p class="ch-num">Chapter 8</p>
+  <p class="ch-num" data-n="08">Chapter 8</p>
   <h2 id="h-proofs">Proving it</h2>
   <p>For 167 years nobody could prove the Riemann Hypothesis. But a great deal around it was proved, and those proofs show both the power of the classical methods and exactly where they run out. Here they are, in the order they push into the critical strip, followed by the proof announced in 2026.</p>
 
@@ -410,7 +411,7 @@
 
 <!-- 9 -->
 <section class="ch" id="proved-world" aria-labelledby="h-world">
-  <p class="ch-num">Chapter 9</p>
+  <p class="ch-num" data-n="09">Chapter 9</p>
   <h2 id="h-world">A world where it is proved</h2>
   <p>There is a parallel universe of arithmetic where the Riemann Hypothesis has been proved: arithmetic with <strong>polynomials over a finite field</strong>. Studying it shows what a proof might look like.</p>
   <h3>The warm-up: RH for polynomials, in one line</h3>
@@ -436,7 +437,7 @@
 
 <!-- 10 -->
 <section class="ch" id="roads" aria-labelledby="h-roads">
-  <p class="ch-num">Chapter 10</p>
+  <p class="ch-num" data-n="10">Chapter 10</p>
   <h2 id="h-roads">Roads to a proof, and other faces of RH</h2>
   <h3>Hilbert–Pólya: zeros as energy levels</h3>
   <p>Around 1912–1914, Hilbert and Pólya each suggested: perhaps the numbers <span class="m">\gamma</span> (with zeros at <span class="m">\tfrac12 + i\gamma</span>) are the eigenvalues of some <strong>self-adjoint operator</strong>. Self-adjoint operators (the "observables" of quantum mechanics) always have real eigenvalues, so all <span class="m">\gamma</span> would be real, which is exactly RH.</p>
