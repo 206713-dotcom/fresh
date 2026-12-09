@@ -196,7 +196,7 @@ function one(view, ctx) {
         inputmode: exact ? 'text' : 'numeric', maxlength: exact ? '60' : '12'});
       if (!exact && p.contest === 'aime') pad.el.querySelector('.ap-keys')?.remove();
       form.append(h('label', {class: 'pq-label', for: 'pq-int'}, 'Your answer'), pad.el,
-        h('span', {class: 'muted small', id: 'pq-fmt'}, exact ? `${kindHint(p.answer)}. Use the keys for √ and π, and write a fraction as 7/3.` : p.contest === 'aime' ? 'An integer from 0 to 999' : 'A whole number'));
+        h('span', {class: 'muted small', id: 'pq-fmt'}, exact ? `${kindHint(p.answer)}. The keys add −, fractions, √ and π.` : p.contest === 'aime' ? 'An integer from 0 to 999' : 'A whole number'));
       pick = () => pad.value();
     }
     form.append(h('div', {class: 'btn-row'}, h('button', {type: 'submit', class: 'btn btn-primary'}, icon('check', 18), 'Check answer')), feedback);

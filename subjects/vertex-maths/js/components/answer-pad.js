@@ -34,9 +34,11 @@ const needsPreview = (s, spec) => spec?.type === 'expr' ? !!s : /[\/√π^²³a-
 function previewHtml(src, spec) {
   if (spec?.type === 'set') {
     const parts = src.split(/[,;]/).map(s => s.trim()).filter(Boolean).map(s => sourceToTex(s.replace(/^[a-z]\s*=\s*/i, '')));
-    return parts.length && parts.every(Boolean) ? texSafe(parts.join(',\\ ')) : null;
+    return parts.length && parts.every(Boolean) ? texSafe('\\displaystyle ' + parts.join(',\\ ')) : null;
   }
-  return texSafe(sourceToTex(src.replace(/^[a-z]\s*=\s*/i, '')));
+  // display size, so a fraction is not shrunk
+  const tex = sourceToTex(src.replace(/^[a-z]\s*=\s*/i, ''));
+  return tex ? texSafe('\\displaystyle ' + tex) : null;
 }
 
 /** Insert text at the caret of an input and tell its listeners. */
