@@ -377,7 +377,7 @@
   const RATES = [[1, 'Weak'], [2, 'OK'], [3, 'Strong']];
   // The tour of this page, shown until it is finished or skipped (remembered in this browser). It has three steps and
   // each waits for the student to do the thing on the real list: untick a topic, rate one, then go on.
-  const TIP = 'fresh:plan-tip4';
+  const TIP = 'fresh:plan-tip5';   // a new number shows the tour once more to students who finished an older one
   /* The tour of the checklist page. A note points at one control at a time and says what it does; the student can use
      the control there and then, which moves the tour on, or press Next. A control that is not on the page (one
      subject only, nothing left to rate) is left out. */
