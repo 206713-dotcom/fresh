@@ -1185,6 +1185,55 @@ family('1.1.2',(i,next)=>{
   const isText = q => !(hasStimulus(q) || q.rows);
   const textKey = q => JSON.stringify([q.q, [...q.options].sort()]);
 
+  function spreadMockFormats(papers) {
+    const diagramCounts = papers.map(paper => paper.filter(hasDiagram).length);
+    const total = diagramCounts.reduce((sum, n) => sum + n, 0);
+    const each = Math.floor(total / papers.length);
+    const extra = total % papers.length;
+    const ranked = papers.map((_, i) => i).sort((a, b) => diagramCounts[b] - diagramCounts[a]);
+    const targets = papers.map(() => each);
+    for (const i of ranked.slice(0, extra)) targets[i]++;
+
+    // Trade equal-key questions in the same chapter so both forms keep their
+    // chapter mix, key distribution, and original question IDs.
+    for (const [i, paper] of papers.entries()) {
+      while (diagramCounts[i] < targets[i]) {
+        let moved = false;
+        for (const j of ranked) {
+          if (diagramCounts[j] <= targets[j]) continue;
+          const source = papers[j];
+          const slot = paper.findIndex(item => !isText(item) && !hasDiagram(item) &&
+            source.some(other => hasDiagram(other) && other.c === item.c && other.answer === item.answer));
+          if (slot === -1) continue;
+          const item = paper[slot];
+          const donor = source.findIndex(other => hasDiagram(other) && other.c === item.c && other.answer === item.answer);
+          [paper[slot], source[donor]] = [source[donor], item];
+          diagramCounts[i]++;
+          diagramCounts[j]--;
+          moved = true;
+          break;
+        }
+        if (!moved) throw new Error('Could not even out Paper 1 diagrams across mocks');
+      }
+    }
+    return papers.map((paper, i) => {
+      const next = random(1703 + i * 673);
+      const diagrams = paper.filter(hasDiagram);
+      const tables = paper.filter(q => !hasDiagram(q) && !isText(q));
+      const prose = paper.filter(isText);
+      const extras = new Set(shuffle([0, 1, 2, 3], next).slice(0, diagrams.length - 4));
+      const masks = ['TVVTVTTVTV', 'TTVTVVTVTV', 'TVTVTTVVTV', 'TVTVTVVTTV'];
+      return [0, 1, 2, 3].flatMap(block => {
+        const mask = masks[Math.floor(next() * masks.length)];
+        const order = next() < 0.5 ? [...mask] : [...mask].reverse();
+        const diagramPositions = extras.has(block) ? [1, 3] : [1 + Math.floor(next() * 3)];
+        let visualIndex = 0;
+        return order.map(kind => kind === 'T' ? prose.shift() :
+          diagramPositions.includes(visualIndex++) ? diagrams.shift() : tables.shift());
+      });
+    });
+  }
+
   // Keep the first-edition questions addressable so saved answers and timed attempts
   // retain the exact stem, options and key that the learner originally saw.
   let cached;
@@ -1234,7 +1283,7 @@ family('1.1.2',(i,next)=>{
       const text = items.filter(isText), visual = items.filter(q => !isText(q));
       return text.flatMap((item, i) => [item, visual[i]]);
     });
-    const mocks = original.mocks.map((paper, i) => rebalance(paper, 20, 2417 + i * 997));
+    const mocks = spreadMockFormats(original.mocks.map((paper, i) => rebalance(paper, 20, 2417 + i * 997)));
     const active = [...practice, ...mocks.flat()];
     const byId = new Map([...originals, ...active].map(item => [item.id, item]));
     const currentPracticeIds = new Set(practice.map(item => item.id));
@@ -1249,7 +1298,7 @@ family('1.1.2',(i,next)=>{
     return source.map(template => {
       const candidates = practice.filter(q=>q.c===template.c && q.answer===template.answer && !used.has(q.id));
       const pool = candidates.filter(q=>shape(q)===shape(template) && !familiesUsed.has(q.variantKey));
-      const sameFormat = candidates.filter(q=>isText(q)===isText(template));
+      const sameFormat = candidates.filter(q=>isText(q)===isText(template) && hasDiagram(q)===hasDiagram(template));
       const preferred = pool.length ? pool : sameFormat;
       const picked = preferred[Math.floor(Math.random()*preferred.length)];
       used.add(picked.id);

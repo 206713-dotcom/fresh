@@ -10,7 +10,8 @@ vm.runInContext(sources.join('\n') + '\nglobalThis.paper1 = EconPaper1; globalTh
 const { paper1, view } = context;
 const { practice, mocks, byId } = paper1.build();
 const keyCounts = items => [0, 1, 2, 3].map(k => items.filter(item => item.answer === k).length);
-const hasVisual = item => Boolean(item.data || item.graph || item.optionGraphs || item.rows);
+const hasDiagram = item => Boolean(item.graph || item.optionGraphs);
+const hasVisual = item => Boolean(item.data || hasDiagram(item) || item.rows);
 
 function longestOptionAccuracy(items) {
   const correct = items.reduce((sum, item) => {
@@ -42,6 +43,12 @@ test('numbered and random papers have 20 text and 20 visual questions', () => {
     assert.equal(new Set(paper.map(item => item.id)).size, 40);
     assert.deepEqual(keyCounts(paper), [10, 10, 10, 10]);
     assert.equal(paper.filter(hasVisual).length, 20);
+    assert.ok([5, 6].includes(paper.filter(hasDiagram).length));
+    for (let offset = 0; offset < paper.length; offset += 10) {
+      const block = paper.slice(offset, offset + 10);
+      assert.equal(block.filter(hasVisual).length, 5);
+      assert.ok([1, 2].includes(block.filter(hasDiagram).length));
+    }
   }
   assert.ok(longestOptionAccuracy(mocks.flat()) <= 0.26);
   const active = [...practice, ...mocks.flat()];
