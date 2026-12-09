@@ -1046,6 +1046,17 @@
   }
 
   /* ---------- challenge mode ---------- */
+  /* The question's own four option texts, or null when the entry cannot
+   * supply four non-empty options and a matching correct option. */
+  function ownChallengeOptions(item) {
+    var src = (item && item.options) || {};
+    var keys = Object.keys(src).filter(function (k) { return String(src[k] || '').trim(); });
+    if (keys.length !== 4) return null;
+    if (!item || keys.indexOf(item.correctOption) === -1) return null;
+    var texts = [], i;
+    for (i = 0; i < keys.length; i++) texts.push(src[keys[i]]);
+    return { texts: texts, correct: src[item.correctOption] };
+  }
   function buildChallenge(st) {
     st.records = readHistory();
     st.challengeId = st.challengeType === 'daily' ? 'daily-' + todayUTC() : 'weekly-' + isoWeekKey();
@@ -1059,21 +1070,16 @@
     }
     if (!pool.length) { st.challengeQ = null; renderChallenge(st); return; }
     var rng = mulberry32(hashString(st.challengeId));
-    var target = pool[Math.floor(rng() * pool.length)], others = [];
-    for (a = 0; a < pool.length; a++) {
-      var q = pool[a];
-      if (q.id !== target.id && q.correctAnswer !== target.correctAnswer) others.push(q);
+    var target = null, own = null, tries;
+    for (tries = 0; tries < pool.length && tries < 40; tries++) {
+      var cand = pool[Math.floor(rng() * pool.length)];
+      var candOptions = ownChallengeOptions(cand);
+      if (candOptions) { target = cand; own = candOptions; break; }
     }
-    others.sort(function () { return rng() - 0.5; });
-    var distractors = [], same = [], i;
-    for (i = 0; i < others.length; i++) if (others[i].chapter === target.chapter) same.push(others[i]);
-    for (i = 0; i < Math.min(2, same.length); i++) distractors.push(same[i].correctAnswer);
-    for (i = 0; i < others.length && distractors.length < 3; i++) {
-      if (distractors.indexOf(others[i].correctAnswer) === -1) distractors.push(others[i].correctAnswer);
-    }
-    var all = [target.correctAnswer].concat(distractors);
+    if (!target) { st.challengeQ = null; renderChallenge(st); return; }
+    var all = own.texts.slice();
     all.sort(function () { return rng() - 0.5; });
-    st.challengeQ = { target: target, options: all, correctAnswer: target.correctAnswer };
+    st.challengeQ = { target: target, options: all, correctAnswer: own.correct };
     st.seconds = TIMER_SECONDS; st.running = false; st.revealed = false;
     st.submitted = false; st.selectedOption = null;
     renderChallenge(st);

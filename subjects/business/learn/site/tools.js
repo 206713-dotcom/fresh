@@ -1085,11 +1085,21 @@
       if (practice) st.id = 'practice';
       let pool = mFilter(items); if (st.type === 'weekly') { const adv = pool.filter(q => q.questionType !== '2-Mark'); if (adv.length) pool = adv; }
       if (!pool.length) { st.q = null; draw(); return; }
-      const target = pool[Math.floor(rng() * pool.length)], others = pool.filter(q => q.id !== target.id && q.correctAnswer !== target.correctAnswer);
-      others.sort(() => rng() - .5); const dis = [], same = others.filter(o => o.chapter === target.chapter);
-      for (let i = 0; i < Math.min(2, same.length); i++) dis.push(same[i].correctAnswer);
-      for (let i = 0; i < others.length && dis.length < 3; i++) if (!dis.includes(others[i].correctAnswer)) dis.push(others[i].correctAnswer);
-      const all = [target.correctAnswer].concat(dis); all.sort(() => rng() - .5); st.q = { target, options: all, correct: target.correctAnswer }; draw();
+      /* The question's own four option texts, or null when the entry cannot
+       * supply four non-empty options and a matching correct option. */
+      const own = q => {
+        const src = (q && q.options) || {}, keys = Object.keys(src).filter(k => String(src[k] || '').trim());
+        if (keys.length !== 4 || !q || !keys.includes(q.correctOption)) return null;
+        return { texts: keys.map(k => src[k]), correct: src[q.correctOption] };
+      };
+      let target = null, ownOpts = null;
+      for (let n = 0; n < pool.length && n < 40; n++) {
+        const cand = pool[Math.floor(rng() * pool.length)], o = own(cand);
+        if (o) { target = cand; ownOpts = o; break; }
+      }
+      if (!target) { st.q = null; draw(); return; }
+      const all = ownOpts.texts.slice(); all.sort(() => rng() - .5);
+      st.q = { target, options: all, correct: ownOpts.correct }; draw();
     }
     function save(sel, ok, bonus) { if (st.type === 'practice') return; const h = hist(); h[st.id] = { challengeId: st.id, dateCompleted: new Date().toISOString(), isCorrect: !!ok, timeRemainingSeconds: st.secs, bonusCoinsEarned: bonus || 0, selectedOption: sel }; S.set('challenge_history', h); }
     function reveal() { st.revealed = true; st.running = true; st.secs = CH_SECS; st.submitted = false; st.sel = null; tone([600, .1]); draw(); clearInterval(timer); timer = setInterval(() => { if (!alive() || !st.running) { clearInterval(timer); return; } st.secs--; if (st.secs <= 0) { clearInterval(timer); st.running = false; st.submitted = true; st.sel = 'TIME_EXPIRED'; save('TIME_EXPIRED', false, 0); if (st.type === 'practice') { st.rounds++; st.streak = 0; } tone([300, .2]); draw(); return; } if (st.secs <= 10) tone([950, .05]); paintTimer(); }, 1000); }
