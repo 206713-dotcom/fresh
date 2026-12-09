@@ -35,9 +35,17 @@ function makeEl(extra) {
     removeAttribute() {},
     addEventListener(t, fn) { (this.listeners[t] || (this.listeners[t] = [])).push(fn); },
     removeEventListener() {},
+    /* A laid-out element by default: fresh-avatar.css applied, host measures 143x143.
+       brokenAvatar mode overrides this with a 0x0 box. */
+    getBoundingClientRect() { return { width: 143, height: 143, top: 0, left: 0, right: 143, bottom: 143 }; },
     ...extra,
   };
   return el;
+}
+
+/* An element that never got styled: fresh-avatar.css failed to load, so it has no box. */
+function zeroRect() {
+  return { width: 0, height: 0, top: 0, left: 0, right: 0, bottom: 0 };
 }
 
 /* ---------- fake canvas context ---------- */
@@ -53,11 +61,16 @@ function makeCtx() {
     fillStyle: '',
     fillRect() { },
     beginPath() { }, arc() { }, fill() { }, stroke() { },
+    moveTo() { }, lineTo() { }, quadraticCurveTo() { }, bezierCurveTo() { },
+    closePath() { }, clip() { },
+    strokeRect() { }, roundRect() { }, setLineDash() { },
     strokeStyle: '', lineWidth: 0,
     shadowColor: '', shadowBlur: 0,
     measureText() { return { width: 0 }; },
     fillText() { }, textAlign: '', textBaseline: '',
     createLinearGradient() { return { addColorStop() { } }; },
+    createRadialGradient() { return { addColorStop() { } }; },
+    createPattern() { return null; },
     drawImage() { },
     ellipse() { },
     reset() { state.alpha = 1; },
@@ -99,7 +112,9 @@ function makeState() {
 
   const arena = makeEl({
     querySelector(sel) { return sel === '#eb-canvas' ? canvasEl : null; },
-    appendChild(c) { },
+    /* real DOM: appending a child gives it a parent, so the avatar host is reused, not
+       rebuilt every frame (avatarHost caches on parentNode) */
+    appendChild(c) { c.parentNode = arena; this._children.push(c); return c; },
   });
   const content = makeEl({
     querySelector(sel) { return sel === '#eb-arena' ? arena : (sel === '#eb-canvas' ? canvasEl : null); },
@@ -147,10 +162,15 @@ function makeState() {
   return { st, g };
 }
 
-function runModule({ withItems = false, nowFn } = {}) {
+function runModule({ withItems = false, nowFn, brokenAvatar = false } = {}) {
   const doc = {
     title: '', documentElement: makeEl(), body: makeEl(),
-    querySelector: () => null, getElementById: () => null, createElement: () => makeEl(),
+    querySelector: () => null, getElementById: () => null,
+    /* brokenAvatar reproduces "fresh-avatar.css never applied": every element the module
+       creates reports a 0x0 box, so the host cannot be measured. */
+    createElement: () => (brokenAvatar
+      ? makeEl({ getBoundingClientRect: zeroRect })
+      : makeEl()),
     addEventListener() { }, removeEventListener() { },
   };
   let simulatedNow = 10000;
@@ -354,4 +374,128 @@ test('boss avatar: hit flash always ends at full alpha', (t) => {
   drawPlayer(st, st.ctx, g, 900, t0 + 900, false, false);
   assert.strictEqual(st.playerLastDraw.alpha, 1, 'alpha restored to 1 after invincibility ends');
   assert.strictEqual(st.playerLastDraw.pose, 'idle', 'pose back to idle');
+});
+
+/* ---------- broken styles: the DOM avatar has no box, the scholar must stand in ---------- */
+
+test('boss avatar: styles missing — falls back to the scholar, never leaves the player invisible', (t) => {
+  const { API, win } = runModule({ brokenAvatar: true });
+  const { drawPlayer, placeAvatar } = API._test;
+  const { st, g } = makeState();
+  const setNow = (v) => { win._setNow(v); };
+  const t0 = 10000;
+
+  setNow(t0);
+  placeAvatar(st, g.player, 0, true, false);
+
+  for (let i = 0; i < 8; i++) {
+    const ts = i * 16;
+    setNow(t0 + ts);
+    drawPlayer(st, st.ctx, g, ts, t0 + ts, false, false);
+    const d = st.playerLastDraw;
+    assert.strictEqual(d.drawn, false, `frame ${i}: DOM avatar must not count as drawn with a 0x0 host`);
+    assert.strictEqual(d.scholar, true, `frame ${i}: scholar fallback must be drawn`);
+    assert.strictEqual(d.halo, true, `frame ${i}: halo + rim must be drawn for the fallback`);
+    assert.strictEqual(d.body, true, `frame ${i}: something must be on screen as the player`);
+    assert.strictEqual(d.avatarPx, 0, `frame ${i}: no CSS size when the host is not drawn`);
+  }
+
+  assert.strictEqual(st.avatarHost.hidden, true, 'unmeasurable host must stay hidden');
+  assert.strictEqual(st.avatarPainted, false, 'failed paint must not be recorded as painted');
+});
+
+test('boss avatar: fallback retries the paint at most once every 5 seconds', (t) => {
+  const { API, win } = runModule({ brokenAvatar: true });
+  const { drawPlayer } = API._test;
+  const { st, g } = makeState();
+  const setNow = (v) => { win._setNow(v); };
+
+  let paints = 0;
+  const realAvatar = win.FreshShop.avatar;
+  win.FreshShop.avatar = function (host, look, opts) { paints++; return realAvatar(host, look, opts); };
+
+  const t0 = 10000;
+  /* ~4s of frames at 30fps — well inside the 5s retry window */
+  for (let i = 1; i <= 120; i++) {
+    const ts = i * 33;
+    setNow(t0 + ts);
+    drawPlayer(st, st.ctx, g, ts, t0 + ts, false, false);
+  }
+  assert.ok(paints <= 3, `avatar painted ${paints} times over ~4s; must not repaint once per frame`);
+
+  /* past the 5s window: the paint is retried */
+  const before = paints;
+  setNow(t0 + 6000);
+  drawPlayer(st, st.ctx, g, 6000, t0 + 6000, false, false);
+  assert.ok(paints > before, 'paint must be retried once the 5s window has passed');
+});
+
+test('boss avatar: avatar is at least 25% of the arena height at 390px and 1024px', (t) => {
+  for (const width of [390, 1024]) {
+    const { API, win } = runModule();
+    const { drawPlayer, placeAvatar } = API._test;
+    const { st, g } = makeState();
+    st.canvas.clientWidth = width;
+    st.canvas.clientHeight = Math.round(270 * width / 760);
+    const t0 = 10000;
+
+    win._setNow(t0);
+    placeAvatar(st, g.player, 0, true, false);
+    st.avatarBorn = 0; /* no entrance run-in */
+    drawPlayer(st, st.ctx, g, 0, t0, false, false);
+
+    const d = st.playerLastDraw;
+    assert.strictEqual(d.drawn, true, `${width}px: DOM avatar drawn`);
+    assert.ok(d.arenaH > 0, `${width}px: arena height recorded`);
+    assert.ok(d.avatarPx / d.arenaH >= 0.25,
+      `${width}px: avatar ${d.avatarPx}px must be >= 25% of arena ${d.arenaH}px`);
+    assert.ok(d.avatarPx >= 84, `${width}px: avatar ${d.avatarPx}px must not shrink below 84px`);
+  }
+});
+
+test('boss avatar: hitbox unchanged — drawing never moves or resizes the player box', (t) => {
+  const { API, win } = runModule();
+  const { drawPlayer, placeAvatar } = API._test;
+  const { st, g } = makeState();
+  const t0 = 10000;
+
+  win._setNow(t0);
+  placeAvatar(st, g.player, 0, true, false);
+  st.avatarBorn = 0;
+
+  const frames = [
+    { y: 190, jumping: false },
+    { y: 190, jumping: true },
+    { y: 110, jumping: true },
+    { y: 190, jumping: false },
+  ];
+  frames.forEach((f, i) => {
+    g.player.x = 80;
+    g.player.y = f.y;
+    g.player.isJumping = f.jumping;
+    const ts = i * 16;
+    win._setNow(t0 + ts);
+    drawPlayer(st, st.ctx, g, ts, t0 + ts, false, false);
+
+    assert.strictEqual(g.player.width, 38, `frame ${i}: hitbox width`);
+    assert.strictEqual(g.player.height, 48, `frame ${i}: hitbox height`);
+    assert.strictEqual(g.player.x, 80, `frame ${i}: drawing must not move the hitbox in x`);
+    assert.strictEqual(g.player.y, f.y, `frame ${i}: drawing must not move the hitbox in y`);
+    assert.strictEqual(st.playerLastDraw.w, 38, `frame ${i}: reported width`);
+    assert.strictEqual(st.playerLastDraw.h, 48, `frame ${i}: reported height`);
+  });
+});
+
+test('boss avatar: dark shop colours brighten inside the arena (luma helper)', (t) => {
+  const { API } = runModule();
+  const { avatarLuma } = API._test;
+
+  for (const colour of ['#24345e', '#1a1530', '#2a2633', '#3d4a46']) {
+    const l = avatarLuma(colour);
+    assert.strictEqual(typeof l, 'number', `${colour} must parse to a number`);
+    assert.ok(l < 0.35, `${colour} luma ${l} must be below 0.35 (too dark to read on the arena)`);
+  }
+  assert.ok(avatarLuma('#ffffff') > 0.9, '#ffffff must be near-white');
+  assert.strictEqual(avatarLuma(''), null, 'empty string is unparseable');
+  assert.strictEqual(avatarLuma('nonsense'), null, 'garbage is unparseable');
 });
