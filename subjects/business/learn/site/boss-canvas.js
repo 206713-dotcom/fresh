@@ -411,7 +411,10 @@
     /* The player is the student's Fresh avatar from the main site, a real DOM box sitting
        over the canvas (fresh-shop.js draws it in CSS, not pixels), moved every frame.
        Two classes: fresh-avatar.css sets .fa{position:relative} and is injected later. */
-    '.bb-arena-wrap .bb-avatar{position:absolute;left:0;top:0;z-index:2;pointer-events:none;transform-origin:50% 50%;will-change:transform;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}',
+    /* The arena backdrop is the same near-black gradient on all six stages, so the player
+       carries its own light: a white rim that follows the avatar's real silhouette (the
+       canvas halo behind it is drawn by drawPlayerGlow). */
+    '.bb-arena-wrap .bb-avatar{position:absolute;left:0;top:0;z-index:2;pointer-events:none;transform-origin:50% 50%;will-change:transform;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;filter:drop-shadow(0 0 5px rgba(255,255,255,.65)) drop-shadow(0 0 2px rgba(255,255,255,.45))}',
     '.bb-arena-wrap .bb-avatar[hidden]{display:none}',
     /* the boss stands on the right, so the player squares up to it instead of facing the camera */
     '.bb-arena-wrap .bb-avatar .fa-stage{transform:rotateX(-6deg) rotateY(46deg)}',
@@ -492,11 +495,17 @@
     '.bb-face-slot{display:inline-flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px;overflow:hidden;border-radius:50%;background:rgba(19,44,39,.08)}',
     '.bb-face-slot .fa{--fa-size:42px;transform:translateY(-8px)}',
     '.bb-face-slot .fa-stage{transform:rotateX(-6deg) rotateY(0deg)!important}',
+    /* shown only when the avatar cannot paint, so the row never looks broken */
+    '.bb-face-empty{display:block;margin:2px auto 0}',
     '.bb-arena-wrap.bb-paused .bb-avatar *{animation-play-state:paused!important}',
     '.bb-canvas:focus-visible{outline:2px solid #38bdf8;outline-offset:-3px}',
     '.bb-floats{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:20;overflow:hidden}',
     '.bb-float{position:absolute;font:800 14px var(--display,inherit);text-shadow:0 2px 4px #000}',
     '.bb-jetstat{position:absolute;top:10px;left:10px;z-index:10;pointer-events:none}',
+    /* On a phone the jetpack chip is 87% of the arena width and sits exactly over the player's
+       head: at 390px the avatar box is 38..122px and the chip covered all of it, so a jump put
+       the character behind the status text. Keep it in the top-right corner instead. */
+    '@media (max-width:620px){.bb-arena-wrap .bb-jetstat{left:auto;right:8px;max-width:58%;font-size:11px;line-height:1.3}}',
     '.bb-jetstat span{display:inline-block;padding:4px 10px;border:1px solid #155e75;border-radius:999px;background:rgba(8,47,73,.7);color:#a5f3fc;font:700 11px var(--mono,inherit)}',
     '.bb-overlay{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;color:#fff;background:rgba(0,0,0,.86)}',
     '.bb-overlay[hidden],.bb-arena-wrap[hidden]{display:none}',
@@ -1968,10 +1977,45 @@
     ctx.beginPath(); ctx.moveTo(0, GROUND_Y); ctx.lineTo(CANVAS_W, GROUND_Y); ctx.stroke();
   }
 
+  /* A soft halo and a light rim behind the player. The arena backdrop is the same near-black
+     gradient on every stage, and several shop colours are near black too, so the character
+     carries its own light. Cheap on purpose: one radial gradient and one stroke, no
+     shadowBlur, nothing to reset afterwards. */
+  function drawPlayerGlow(ctx, p, bodyH) {
+    var cx = p.x + p.width / 2, feet = p.y + p.height;
+    /* the light belongs to the drawn figure, not to the empty top of the .fa box */
+    var fh = Math.max(p.height, (bodyH || p.height) * AVATAR_FIGURE);
+    var rx = Math.max(12, p.width * 0.95), ry = Math.max(12, fh * 0.62);
+    var cy = feet - fh * 0.5;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(1, ry / rx);
+    var grd = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+    grd.addColorStop(0, 'rgba(255,255,255,0.16)');
+    grd.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = grd;
+    ctx.beginPath(); ctx.arc(0, 0, rx, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    /* rim: a light edge around the body box, so the silhouette reads against the floor */
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+    ctx.lineWidth = 1.5;
+    var rw = p.width + 4, rh = fh + 4;
+    ctxRoundRect(ctx, cx - rw / 2, feet - rh + 2, rw, rh, Math.min(rw, rh) * 0.32);
+    ctx.stroke();
+    ctx.restore();
+  }
+
   /* The player: the student's own Fresh avatar, drawn as DOM over the canvas, plus its
      ground shadow. The limb animation runs in CSS (see ensureStyle) from data-anim. */
   function drawPlayer(st, ctx, g, ts, t, reduce, flying) {
     var p = g.player;
+    var k = avatarScale(st);
+    var size = avatarFit(st, p);          /* px: the one number the transform and --fa-size share */
+    var bodyH = size / k;                 /* the same box in canvas units */
+    /* behind the body, and before anything is placed, so a broken stylesheet still leaves
+       a lit figure on the floor rather than a capsule */
+    drawPlayerGlow(ctx, p, bodyH);
     ctx.save();
     ctx.translate(p.x + p.width / 2, p.y + p.height / 2);
     ctx.rotate(p.rotation);
@@ -1980,15 +2024,26 @@
        invincibility ends; the canvas blink only affects canvas-drawn fallbacks. */
     if (t < g.invincibleUntil) ctx.globalAlpha = reduce ? 0.6 : (Math.sin(t / 40) > 0 ? 0.35 : 0.85);
     var bob = p.isJumping || reduce ? 0 : Math.sin(ts / 80) * 2;
-    /* the player is the student's Fresh avatar; the drawn scholar is only the fallback
-       for the moment before fresh-shop.js has finished loading */
-    var drawn = placeAvatar(st, p, bob, true, t < g.invincibleUntil);
-    if (!drawn) drawScholar(ctx, bob);
-    if (hasJetpack()) drawJetpack(ctx, bob, flying, reduce);
+    /* the player is the student's Fresh avatar; the drawn scholar is the fallback for the
+       moments before fresh-shop.js has loaded, and for a stylesheet that never arrived */
+    var drawn = placeAvatar(st, p, bob, true, t < g.invincibleUntil, size);
+    var scholar = false;
+    if (!drawn) { drawScholar(ctx, bob, (bodyH * AVATAR_FIGURE) / SCHOLAR_UNITS, p.height / 2); scholar = true; }
+    var body = drawn || scholar;
+    var jet = false;
+    /* the jetpack is worn on the body: on its own it is a capsule floating over the floor,
+       which is exactly what the player looked like when the avatar failed to paint */
+    if (body && hasJetpack()) { drawJetpack(ctx, bob, flying, reduce); jet = true; }
     ctx.restore();
     /* record the last draw for the battle test harness */
     st.playerLastDraw = {
       drawn: drawn,
+      scholar: scholar,
+      halo: true,
+      body: body,
+      jetpack: jet,
+      avatarPx: drawn ? size : 0,
+      arenaH: (st.canvas && st.canvas.clientHeight) || CANVAS_H,
       alpha: (t < g.invincibleUntil) ? 0.45 : 1,
       x: p.x, y: p.y, w: p.width, h: p.height,
       pose: drawn ? (st.avatarAnim || 'idle') : 'scholar',
@@ -2314,8 +2369,89 @@
      fresh-avatar.css itself. It sits at the repo root, above the subject folders, and is
      fetched the first time a battle arena opens — never on a plain page load. */
   var SHOP_SRC = '../../../fresh-shop.js?v=3';
-  var AVATAR_UNITS = 99;   /* avatar box height in canvas units (the player box is 48) */
+  var AVATAR_CSS_SRC = '../../../fresh-avatar.css?v=6';
+  var AVATAR_UNITS = 118;  /* avatar box height in canvas units (the player box is 48) */
+  var SCHOLAR_UNITS = 47;  /* the drawn scholar's natural height, so it can be fitted to the box */
+  var AVATAR_FIGURE = 0.7; /* the drawn figure fills the lower ~70% of the .fa box */
+  var AVATAR_MIN_PX = 84;  /* floor in px: below this the player stops reading on a phone */
+  var AVATAR_MIN_BOX = 8;  /* a painted avatar smaller than this is not on screen at all */
+  var AVATAR_CHECK_MS = 1000;
+  var AVATAR_RETRY_MS = 5000;
+  var AVATAR_GLOW = 'drop-shadow(0 0 5px rgba(255,255,255,.65)) drop-shadow(0 0 2px rgba(255,255,255,.45))';
   var shopState = 0, shopWaiters = [];
+  var avatarCssHealed = false;
+
+  /* canvas units per CSS pixel, and back */
+  function avatarScale(st) {
+    var w = st.canvas && st.canvas.clientWidth ? st.canvas.clientWidth : CANVAS_W;
+    return w / CANVAS_W;
+  }
+  /* One number for the transform and for --fa-size; they must never diverge. Floored so the
+     avatar stays readable on a 390px phone, then clamped so the head never leaves the top of
+     the canvas while the player flies. */
+  function avatarFit(st, p) {
+    var k = avatarScale(st);
+    var size = AVATAR_UNITS * k;
+    if (size < AVATAR_MIN_PX) size = AVATAR_MIN_PX;
+    var room = (p.y + p.height) * k - 4;
+    if (room > 0 && size > room) size = room;
+    return Math.max(0, Math.round(size));
+  }
+  /* What is actually on screen, not what we believe we painted. The host is the .fa box itself
+     (width and height come from --fa-size), so a box far smaller than the size we asked for
+     means the stylesheet only half-applied. */
+  function avatarBoxOk(host, sizePx) {
+    if (!host || typeof host.getBoundingClientRect !== 'function') return false;
+    var box = host.getBoundingClientRect();
+    if (!box || box.width < AVATAR_MIN_BOX || box.height < AVATAR_MIN_BOX) return false;
+    if (sizePx > 0 && box.width < sizePx * 0.5) return false;
+    return true;
+  }
+  /* fresh-shop.js adds fresh-avatar.css with no onerror handler, so a failed, blocked or
+     stale load leaves every .fa-* box at 0x0 and nothing retries. Add our own copy exactly
+     once and repaint; fresh-shop.js itself stays untouched. */
+  function healAvatarCss() {
+    if (avatarCssHealed) return;
+    avatarCssHealed = true;
+    try {
+      if (document.querySelector && document.querySelector('link[data-bb-avatar-css]')) return;
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = AVATAR_CSS_SRC;
+      link.setAttribute('data-bb-avatar-css', '1');
+      (document.head || document.documentElement).appendChild(link);
+    } catch (e) { /* the scholar fallback takes over */ }
+  }
+  /* Relative luminance of a shop colour, so only the near-black palettes are brightened
+     inside the arena. Returns null when the value cannot be parsed. */
+  function avatarLuma(colour) {
+    var raw = String(colour == null ? '' : colour).trim(), r, g, b;
+    var hex = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(raw);
+    if (hex) {
+      var h = hex[1];
+      if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+      r = parseInt(h.slice(0, 2), 16); g = parseInt(h.slice(2, 4), 16); b = parseInt(h.slice(4, 6), 16);
+    } else {
+      var rgb = /^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/i.exec(raw);
+      if (!rgb) return null;
+      r = parseFloat(rgb[1]); g = parseFloat(rgb[2]); b = parseFloat(rgb[3]);
+      if (!isFinite(r) || !isFinite(g) || !isFinite(b)) return null;
+    }
+    function lin(v) { v = v / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+    return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+  }
+  function faColour(host) {
+    try {
+      var cs = window.getComputedStyle ? window.getComputedStyle(host) : null;
+      return cs && cs.getPropertyValue ? (cs.getPropertyValue('--fa-c') || '') : '';
+    } catch (e) { return ''; }
+  }
+  /* Midnight, Void, Obsidian and Charcoal vanish against the arena backdrop; brighten them
+     here only, so the shop page keeps the exact colours it has today. */
+  function avatarFilter(host) {
+    var lum = avatarLuma(faColour(host));
+    return lum !== null && lum < 0.35 ? AVATAR_GLOW + ' brightness(1.35) saturate(1.05)' : AVATAR_GLOW;
+  }
 
   function withShop(fn) {
     if (window.FreshShop) { fn(); return; }
@@ -2334,9 +2470,12 @@
   }
 
   function avatarHost(st) {
-    if (st.avatarHost && st.avatarHost.parentNode) return st.avatarHost;
+    /* renderBattle rebuilds #eb-arena on every new fight, so a cached host whose parentNode is
+       the *old* arena is detached from the document: it measures 0x0 and paints nothing. Only
+       reuse the host while it is still a child of the arena that is on screen right now. */
     var arena = st.content ? st.content.querySelector('#eb-arena') : null;
     if (!arena) return null;
+    if (st.avatarHost && st.avatarHost.parentNode === arena) return st.avatarHost;
     var host = document.createElement('div');
     host.className = 'bb-avatar';
     host.hidden = true;
@@ -2345,6 +2484,8 @@
     st.avatarHost = host;
     st.avatarPainted = false;
     st.avatarT = st.avatarS = st.avatarO = '';
+    st.avatarCheckAt = 0;
+    st.avatarRetryAt = 0;
     return host;
   }
 
@@ -2358,11 +2499,32 @@
     paintFace(st);
     return host;
   }
+  /* a light ring with a plain silhouette: what the info bar shows when the avatar itself
+     cannot paint, so the "Your avatar" row never looks broken */
+  var FACE_FALLBACK = '<svg class="bb-face-empty" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">' +
+    '<circle cx="12" cy="12" r="10.4" fill="none" stroke="rgba(19,44,39,.34)" stroke-width="1.6"/>' +
+    '<circle cx="12" cy="9.4" r="3.3" fill="rgba(19,44,39,.42)"/>' +
+    '<path d="M5.9 19.8a6.3 6.3 0 0 1 12.2 0z" fill="rgba(19,44,39,.42)"/></svg>';
+  function faceFallback(st) {
+    var host = st.faceHost;
+    if (!host) return false;
+    /* compare the content, not a flag: a retry that repaints the avatar wipes this node, and a
+       sticky flag would leave the row blank for the rest of the battle */
+    if (host.innerHTML === FACE_FALLBACK) return false;
+    st.faceEmpty = true;
+    st.facePainted = false;
+    try { host.innerHTML = FACE_FALLBACK; } catch (e) { return false; }
+    return true;
+  }
   function paintFace(st) {
     var host = st.faceHost;
-    if (!host || !window.FreshShop || !window.FreshShop.avatar) return false;
-    try { window.FreshShop.avatar(host, null, { motion: 'none', backdrop: false }); } catch (e) { return false; }
+    if (!host || !window.FreshShop || !window.FreshShop.avatar) { faceFallback(st); return false; }
+    try { window.FreshShop.avatar(host, null, { motion: 'none', backdrop: false }); }
+    catch (e) { faceFallback(st); return false; }
+    /* same trap as the arena avatar: painted is not the same as visible */
+    if (!avatarBoxOk(host)) { faceFallback(st); return false; }
     st.facePainted = true;
+    st.faceEmpty = false;
     return true;
   }
 
@@ -2375,7 +2537,12 @@
        pet are all still worn and drawn. */
     try { window.FreshShop.avatar(host, null, { motion: 'none', backdrop: false }); } catch (e) { return false; }
     st.avatarPainted = true;
+    /* measure on the next frame, not a second later: an unstyled avatar is invisible now */
+    st.avatarCheckAt = 0;
     if (!st.avatarBorn) st.avatarBorn = now();
+    /* inline, because the brighten depends on the equipped colour; identical to the CSS rule
+       for light colours, and it survives a missing stylesheet too */
+    try { host.style.filter = avatarFilter(host); } catch (e) {}
     return true;
   }
 
@@ -2393,24 +2560,78 @@
     return 'idle';
   }
 
-  /* Keep it on the player's feet. One transform per frame, written only when it changes. */
-  function placeAvatar(st, p, bob, show, dim) {
+  /* The avatar was painted once but measured too small — usually a stylesheet that was still
+     loading when the first frame ran. The DOM is already built, so re-measuring (one layout
+     read on the check tick) recovers in a second instead of waiting for the 5s repaint. */
+  function avatarRemeasure(st, sizePx, t) {
+    var host = st.avatarHost;
+    if (!host || !host.firstChild) return false;
+    /* nothing to measure while the arena has no layout (a question round replaces it) */
+    if (!st.canvas || !st.canvas.clientWidth) return false;
+    /* fresh-shop.js adds fresh-avatar.css at the same moment it paints, so on a cold load the
+       first box is always 0x0. Watch closely for the first 1.5s, then fall back to the tick. */
+    var grace = st.avatarBorn ? t - st.avatarBorn < 1500 : false;
+    if (!grace && t < (st.avatarCheckAt || 0)) return false;
+    st.avatarCheckAt = t + AVATAR_CHECK_MS;
+    host.hidden = false;
+    if (!avatarBoxOk(host, sizePx)) { host.hidden = true; return false; }
+    st.avatarPainted = true;
+    st.avatarRetryAt = 0;
+    st.avatarT = '';   /* the transform was written while hidden: write it again */
+    return true;
+  }
+
+  /* Keep it on the player's feet. One transform per frame, written only when it changes.
+     Returns true only when the avatar is really on screen: painted is not the same as visible. */
+  function placeAvatar(st, p, bob, show, dim, sizePx) {
+    var host = st.avatarHost;
     if (!show) {
-      if (st.avatarHost && !st.avatarHost.hidden) st.avatarHost.hidden = true;
+      if (host && !host.hidden) host.hidden = true;
       return false;
     }
-    if (!st.avatarPainted && !paintAvatar(st)) return false;
-    var host = st.avatarHost;
+    var t = now();
+    var k = avatarScale(st);
+    var size = sizePx > 0 ? sizePx : avatarFit(st, p);
+    if (!st.avatarPainted) {
+      if (t < (st.avatarRetryAt || 0)) {
+        /* one paint every five seconds at most, but a cheap re-measure in between */
+        if (!avatarRemeasure(st, size, t)) return false;
+      } else if (!paintAvatar(st)) {
+        st.avatarRetryAt = t + AVATAR_RETRY_MS;
+        return false;
+      }
+    }
+    host = st.avatarHost;
     if (!host) return false;
     if (host.hidden) host.hidden = false;
-    var k = (st.canvas && st.canvas.clientWidth ? st.canvas.clientWidth : CANVAS_W) / CANVAS_W;
-    var size = AVATAR_UNITS * k;
+    /* Measure what is actually on screen. A missing or stale fresh-avatar.css leaves the host
+       at 0x0 (its width only comes from .fa{width:var(--fa-size)}), and the old code returned
+       true regardless — which is how the student ended up with a jetpack and no player.
+       Skip the judgement entirely while the arena itself has no layout (a question round
+       replaces it), or a hidden arena would read as a broken stylesheet. */
+    var laidOut = !!(st.canvas && st.canvas.clientWidth > 0);
+    if (laidOut && t >= (st.avatarCheckAt || 0)) {
+      st.avatarCheckAt = t + AVATAR_CHECK_MS;
+      if (!avatarBoxOk(host, size)) {
+        st.avatarPainted = false;
+        st.avatarRetryAt = t + AVATAR_RETRY_MS;
+        host.hidden = true;
+        healAvatarCss();
+        if (!st.avatarWarned) {
+          st.avatarWarned = true;
+          try { console.warn('[boss] avatar stylesheet missing — drawing the scholar instead'); } catch (e) {}
+        }
+        faceFallback(st);
+        return false;
+      }
+      st.avatarRetryAt = 0;
+    }
     /* entrance: the avatar runs in from the left edge over 620ms (visual only, p.x never moves) */
     var run = st.avatarBorn ? clamp((now() - st.avatarBorn) / 620, 0, 1) : 1;
     var slide = run < 1 ? -1 * (1 - run) * (1 - run) * 150 : 0;
-    var t = 'translate3d(' + (((p.x + p.width / 2) * k - size / 2) + slide * k).toFixed(1) + 'px,' +
+    var t2 = 'translate3d(' + (((p.x + p.width / 2) * k - size / 2) + slide * k).toFixed(1) + 'px,' +
       ((p.y + p.height) * k - size + bob * k).toFixed(1) + 'px,0) rotate(' + (p.rotation || 0).toFixed(3) + 'rad)';
-    if (t !== st.avatarT) { st.avatarT = t; host.style.transform = t; }
+    if (t2 !== st.avatarT) { st.avatarT = t2; host.style.transform = t2; }
     var s = size.toFixed(1) + 'px';
     if (s !== st.avatarS) { st.avatarS = s; host.style.setProperty('--fa-size', s); }
     var o = dim ? '0.45' : '1';
@@ -2423,7 +2644,19 @@
     return true;
   }
 
-  function drawScholar(ctx, bob) {
+  /* The drawn scholar is the fallback body. It is fitted to the avatar box (same height, feet
+     on the hitbox floor) so the halo and rim around that box belong to it, and so it reads as
+     a player rather than a stick. */
+  function drawScholar(ctx, bob, scale, anchorY) {
+    var s = scale > 0 ? scale : 1;
+    ctx.save();
+    /* the scholar's own feet sit at +22 units; put them on the player's floor */
+    ctx.translate(0, (anchorY || 0) - 22 * s);
+    if (Math.abs(s - 1) >= 0.001) ctx.scale(s, s);
+    drawScholarBody(ctx, bob);
+    ctx.restore();
+  }
+  function drawScholarBody(ctx, bob) {
     var custom = storeGet('avatar_customization', {}) || {};
     var skin = AV_SKINS[custom.skinToneId] || AV_SKINS['skin-1'];
     var hair = AV_HAIR[custom.hairId] || AV_HAIR['hair-1'];
@@ -3210,5 +3443,9 @@
     drawPlayer,
     placeAvatar,
     avatarPose,
+    avatarFit,
+    avatarLuma,
+    drawPlayerGlow,
+    drawScholar,
   };
 })();

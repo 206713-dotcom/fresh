@@ -5,80 +5,89 @@
 <script src="gis-points.js?v=13"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Revision notes, practice questions and interactive study sites for IGCSE subjects, plus Python and the Digital SAT.">
+<meta name="description" content="GIS Fresh is a student-made revision hub with IGCSE notes, practice questions and interactive lessons, plus Python and Digital SAT prep.">
 <meta name="theme-color" content="#12291f">
-<title>IGCSE study hub | Fresh</title>
+<title>GIS Fresh | Student-made IGCSE Revision</title>
+<link rel="canonical" href="https://gisfresh.me/">
+<meta name="google-site-verification" content="HAkF4_3mpDjvhoaZdcNwXnoCXG9kb61gLkH7kfkYm6w">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "GIS Fresh",
+  "alternateName": "GISFresh",
+  "url": "https://gisfresh.me/"
+}
+</script>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="home.css?v=19">
-<link rel="stylesheet" href="home-opening.css?v=8">
-<link rel="stylesheet" href="home-mascot.css?v=8">
+<link rel="stylesheet" href="home.css?v=22">
+<link rel="stylesheet" href="home-opening.css?v=15">
+<link rel="stylesheet" href="home-mascot.css?v=9">
 <link rel="preload" href="assets/home/fonts/bodoni-moda-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/home/fonts/bodoni-moda-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fresh-avatar.css?v=5" data-fresh-avatar-css>
+<!-- low graphics mode: after the stylesheets, before the page's scripts -->
+<script src="fresh-lite.js?v=1"></script>
 <link rel="icon" href="fresh.svg" type="image/svg+xml">
 <script defer src="search.js?v=3"></script>
 <script defer src="home.js?v=16"></script>
 <script defer src="fresh-shop.js?v=6"></script>
-<script defer src="home-mascot.js?v=11"></script>
-<script defer src="home-opening.js?v=12"></script>
+<script defer src="home-festive.js?v=2"></script>
+<script defer src="home-mascot.js?v=12"></script>
+<script defer src="home-opening.js?v=16"></script>
 </head>
 <body class="fresh-home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <nav class="wrap topbar" aria-label="Main navigation">
-    <a class="brand" href="index.html"><img src="fresh.svg" width="36" height="36" alt=""> Fresh</a>
-    <a href="index.html#subjects">Subjects</a>
-    <a class="nav-beyond" href="beyond/">Beyond</a>
-    <a class="nav-science" href="subjects/science.html">Science hub</a>
-    <a class="nav-planner" href="planner.html">Planner<span class="nav-long">&nbsp;/ Exams</span></a>
-    <a class="nav-points" href="points.html">GIS Points</a>
-    <a href="contacts.html">About<span class="nav-long">&nbsp;us &amp; contacts</span></a>
+    <a class="brand" href="index.html" aria-label="Fresh homepage"><img src="fresh.svg" width="36" height="36" alt=""><span>Fresh</span></a>
+    <span class="nav-side nav-left">
+      <a href="index.html#subjects">Subjects</a>
+      <a class="nav-beyond" href="beyond/">Beyond</a>
+      <a class="nav-science" href="subjects/science.html">Science hub</a>
+    </span>
+    <span class="nav-side nav-right">
+      <a class="nav-planner" href="planner.html">Planner<span class="nav-long">&nbsp;/ Exams</span></a>
+      <a class="nav-points" href="points.html">GIS Points</a>
+      <a class="nav-about" href="contacts.html">About<span class="nav-long">&nbsp;us &amp; contacts</span></a>
+    </span>
   </nav>
 </header>
 <main id="main">
 <section class="opening" aria-labelledby="hero-title">
-  <div class="roll-stage" data-roll-stage aria-hidden="true">
-    <span class="roll-shadow"></span>
-    <div class="roll-cube"><div class="roll-bob"><div class="roll-body">
-      <span class="roll-face roll-face-front"><svg viewBox="0 0 64 64"><g id="roll-logo"><path fill="#f6efd8" d="M16 18h31l-6 8H25v8h13l-6 8h-7v8h-9z"/><path fill="#e4eeb2" d="M37 35h12l-8 13H29z"/><path fill="#f6bb83" d="M46 15h7l-4 6h-7z"/></g></svg></span>
-      <span class="roll-face roll-face-back"><svg viewBox="0 0 64 64"><use href="#roll-logo"/></svg></span>
-      <span class="roll-face roll-face-right"><svg viewBox="0 0 64 64"><use href="#roll-logo"/></svg></span>
-      <span class="roll-face roll-face-left"><svg viewBox="0 0 64 64"><use href="#roll-logo"/></svg></span>
-      <span class="roll-face roll-face-top"><svg viewBox="0 0 64 64"><use href="#roll-logo"/></svg></span>
-      <span class="roll-face roll-face-bottom"><svg viewBox="0 0 64 64"><use href="#roll-logo"/></svg></span>
-    </div></div><img class="roll-fallback" src="fresh.svg" width="96" height="96" alt=""></div>
-  </div>
   <div class="wrap">
   <div class="opening-inner">
     <div class="opening-copy">
-      <h1 id="hero-title">A fresh take<br>on <em>revision.</em></h1>
-      <p class="hero-lede">Clear notes, practice questions and interactive tools for <span data-count="igcse">13</span> IGCSE subjects, plus <span data-count="extras">Python and the Digital SAT</span>.</p>
-      <form class="finder" role="search" action="#subjects" data-finder>
-        <label class="finder-label" for="finder-input">Find your subject</label>
-        <div class="finder-field">
-          <svg class="finder-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-          <input id="finder-input" type="search" name="q" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Biology, 0478, flashcards…" aria-describedby="finder-hint">
-          <button class="finder-go" type="submit">Find</button>
-        </div>
-        <p class="finder-hint" id="finder-hint">Search by subject, syllabus code or feature, or <a href="#subjects">browse all <span data-count="total">16</span> subjects</a>.</p>
-        <div class="finder-results" id="finder-results" aria-live="polite"></div>
-      </form>
-      <div class="home-points-area">
-        <button class="gisp-button home-points" type="button" data-gis-points-trigger hidden>
-          <span class="home-points-icon" aria-hidden="true">✦</span>
-          <span class="home-points-label">
-            <span>GIS Points</span>
-            <small>View your activity</small>
-          </span>
-          <strong data-gisp-count>0</strong>
-          <span class="home-points-arrow" aria-hidden="true">↗</span>
-        </button>
-        <a class="home-shop" href="shop.html">
-          <span class="home-shop-avatar" data-fresh-avatar="sway" aria-hidden="true"></span>
-          <span class="home-shop-label"><span>Shop</span><small>Avatar, pets &amp; themes</small></span>
-        </a>
-        <a class="home-points-guide" href="points.html">How to earn points</a>
-      </div>
-      <a class="browse-link" href="#subjects">Browse subjects <span aria-hidden="true">↓</span></a>
+      <h1 id="hero-title"><span class="h-line"><span>A fresh take</span></span> <span class="h-line"><span>on <em>revision.</em></span></span></h1>
+    </div>
+    <div class="roll-stage" data-roll-stage aria-hidden="true">
+      <span class="roll-shadow"></span>
+      <div class="roll-cube"><div class="roll-bob"><div class="roll-body">
+        <span class="roll-face roll-face-front"><svg viewBox="0 0 64 64"><g id="roll-logo"><path fill="#f6efd8" d="M16 18h31l-6 8H25v8h13l-6 8h-7v8h-9z"/><path fill="#e4eeb2" d="M37 35h12l-8 13H29z"/><path fill="#f6bb83" d="M46 15h7l-4 6h-7z"/></g></svg></span>
+        <span class="roll-face roll-face-back"><svg viewBox="0 0 64 64"><use href="#roll-logo"/></svg></span>
+        <span class="roll-face roll-face-right"><svg viewBox="0 0 64 64"><use href="#roll-logo"/></svg></span>
+        <span class="roll-face roll-face-left"><svg viewBox="0 0 64 64"><use href="#roll-logo"/></svg></span>
+        <span class="roll-face roll-face-top"><svg viewBox="0 0 64 64"><use href="#roll-logo"/></svg></span>
+        <span class="roll-face roll-face-bottom"><svg viewBox="0 0 64 64"><use href="#roll-logo"/></svg></span>
+      </div></div><img class="roll-fallback" src="fresh.svg" width="96" height="96" alt=""></div>
+    </div>
+    <a class="browse-link" href="#subjects">Browse subjects <span aria-hidden="true">↓</span></a>
+    <div class="home-points-area">
+      <button class="gisp-button home-points" type="button" data-gis-points-trigger hidden>
+        <span class="home-points-icon" aria-hidden="true">✦</span>
+        <span class="home-points-label">
+          <span>GIS Points</span>
+          <small>View your activity</small>
+        </span>
+        <strong data-gisp-count>0</strong>
+        <span class="home-points-arrow" aria-hidden="true">↗</span>
+      </button>
+      <a class="home-shop" href="shop.html">
+        <span class="home-shop-avatar" data-fresh-avatar="sway" aria-hidden="true"></span>
+        <span class="home-shop-label"><span>Shop</span><small>Avatar, pets &amp; themes</small></span>
+      </a>
+      <a class="home-points-guide" href="points.html">How to earn points</a>
+      <button class="home-lite" type="button" data-fresh-lite aria-pressed="false" hidden>Low graphics mode <b>Off</b></button>
     </div>
   </div>
   </div>

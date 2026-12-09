@@ -3,6 +3,10 @@ export const gallerySources = {
     title: 'The Treaty of Versailles, Part V',
     credit: 'Peace treaty, 1919 · Yale Law School Avalon Project transcription',
     url: 'https://avalon.law.yale.edu/imt/partv.asp',
+    image: '../study-workspaces/media/versailles-signatures.webp',
+    alt: 'A page of signatures on the Treaty of Versailles dated 28 June 1919.',
+    imageCredit: 'Signature page · Public domain',
+    imageRef: 'https://commons.wikimedia.org/wiki/File:Signatures_du_trait%C3%A9_de_Versailles_28_juin_1919_-_page_213.jpg',
     prompt: 'Read Article 160. What does the restriction tell you about the kind of security the treaty tried to create?',
     related: ['germany', 'league']
   },

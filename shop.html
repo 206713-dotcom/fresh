@@ -5,16 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Spend your GIS Points in the Fresh Shop: dress your 3D avatar, adopt a pet and change the colours of the whole site. The Christmas collection is in.">
   <meta name="theme-color" content="#132c27">
+  <link rel="preload" href="assets/home/fonts/bodoni-moda-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <title>Shop | Fresh</title>
   <link rel="icon" href="fresh.svg" type="image/svg+xml">
   <link rel="stylesheet" href="gis-points.css?v=8">
   <link rel="stylesheet" href="points.css?v=4">
   <link rel="stylesheet" href="fresh-avatar.css?v=5" data-fresh-avatar-css>
-  <link rel="stylesheet" href="shop.css?v=2">
+  <link rel="stylesheet" href="shop.css?v=5">
   <script src="gis-points.js?v=12"></script>
   <script defer src="fresh-shop.js?v=6"></script>
   <script defer src="fresh-badges.js?v=1"></script>
-  <script defer src="shop.js?v=2"></script>
+  <script defer src="shop.js?v=3"></script>
 </head>
 <body class="shop-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +39,7 @@
     <div class="shop-layout">
       <section class="shop-stage" aria-labelledby="shop-title">
         <div class="shop-head">
-          <h1 id="shop-title">Shop</h1>
+          <h1 id="shop-title">The <em>Shop.</em></h1>
           <button class="gisp-button" type="button" data-gis-points-trigger hidden>
             <span class="gisp-star" aria-hidden="true">✦</span><strong data-gisp-count>0</strong><span>GIS Points</span>
           </button>
@@ -56,8 +57,8 @@
       </section>
       <section class="shop-items" aria-label="Items">
         <button class="shop-feature" type="button" data-shop-feature hidden>
-          <span class="shop-feature-text"><small>Featured · Christmas collection</small><b>Santa hats, a penguin pal, elf tunics and winter themes</b><span data-shop-feature-count></span></span>
-          <span class="shop-feature-go" aria-hidden="true">Browse →</span>
+          <span class="shop-feature-text"><small>In the Shop for Christmas</small><b>The Christmas <em>collection.</em></b><span>Santa hats, a penguin pal, elf tunics and winter themes</span><span data-shop-feature-count></span></span>
+          <span class="shop-feature-go" aria-hidden="true">Browse <i>→</i></span>
         </button>
         <div class="shop-tabs" role="group" aria-label="Collections" data-shop-tabs></div>
         <ul class="shop-grid" data-shop-grid></ul>

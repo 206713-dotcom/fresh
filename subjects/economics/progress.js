@@ -1,6 +1,6 @@
 function economicsProgress() {
   const saved = readPracticeAnswers();
-  const attempts = questions.filter(question => typeof saved[question.id]?.answer === 'string' && saved[question.id].answer.trim());
+  const attempts = [...questions, ...window.ECON.archiveFor(Object.keys(saved))].filter(question => typeof saved[question.id]?.answer === 'string' && saved[question.id].answer.trim());
   const checked = checklistProgress();
   const taskCount = checklistOutcomes.length * checklistColumns.length;
   const complete = checklistOutcomes.reduce((count, [code]) => count + checklistColumns.filter((_, column) => checked.has(code + ':' + column)).length, 0);

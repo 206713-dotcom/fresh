@@ -71,7 +71,7 @@
     const g = $('#gate'); if (!g) return;
     let asked = false, seen = false;
     try { asked = sessionStorage.getItem('el-film') === '1'; sessionStorage.removeItem('el-film'); seen = sessionStorage.getItem('el-in') === '1'; } catch (e) {}
-    if (!asked && (seen || location.hash.split('/')[0] === '#frequency')) { g.remove(); return; }
+    if (!asked && (seen || /[?&]from=planner\b/.test(location.search) || location.hash.split('/')[0] === '#frequency')) { g.remove(); return; }   // a topic link from the Fresh Planner opens the lesson itself
     g.hidden = false;
     document.body.classList.add('gated');
     const enter = $('#gate-enter'), msg = $('#gate-msg'), load = $('#gate-load'), snd = $('#gate-sound');

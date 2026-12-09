@@ -1,7 +1,7 @@
 .history-gallery .photo-answer-dialog {
-  --paper: #211915;
-  --ink: #f5ecdb;
-  color-scheme: dark;
+  --paper: var(--gallery-card);
+  --ink: var(--gallery-ink);
+  color-scheme: light;
 }
 .history-gallery .photo-answer-dialog button {
   padding: .5rem .85rem;

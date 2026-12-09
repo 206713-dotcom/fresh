@@ -780,6 +780,199 @@
     return { total: total, level: levelLabelFor(total, marks, ctx.qtype), note: note };
   }
 
+  /* ================================================================ */
+  /* Points-required accounting (down-only strictness)                 */
+  /* ================================================================ */
+  /* Cambridge "Explain two advantages and two disadvantages" questions
+   * are marked per POINT, not per paragraph: an answer with three of the
+   * four required points cannot be a Level 3 response, however well the
+   * three are written. Everything here can only LOWER a mark. */
+
+  var POINT_NUM_WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5 };
+  /* Quantities that describe the case, not the task ("two years", "two cafes"). */
+  var POINT_UNIT_STOP = {
+    year: 1, month: 1, week: 1, day: 1, hour: 1, minute: 1, second: 1, time: 1,
+    percent: 1, percentage: 1, kilometre: 1, kilometer: 1, metre: 1, meter: 1,
+    mile: 1, kilo: 1, kilogram: 1, gram: 1, litre: 1, liter: 1, pound: 1, dollar: 1, euro: 1,
+    cafe: 1, shop: 1, store: 1, branch: 1, outlet: 1, employee: 1, worker: 1, staff: 1,
+    customer: 1, person: 1, people: 1
+  };
+  var POINT_NOUN_RE = "(?:advantages?|disadvantages?|drawbacks?|benefits?|reasons?|ways?|methods?|factors?|problems?|issues?|effects?|impacts?|risks?|sources?|strategies?|stakeholders?|objectives?|steps?|features?|challenges?|examples?|points?|options?|limitations?|causes?|results?|consequences?)";
+
+  function numWord(n) {
+    return n === 1 ? "one" : n === 2 ? "two" : n === 3 ? "three" : n === 4 ? "four" : n === 5 ? "five" : String(n);
+  }
+
+  function pointSideOf(noun) {
+    if (/^(?:advantage|benefit)$/.test(noun)) return "advantage";
+    if (/^(?:disadvantage|drawback|limitation|risk|problem|issue)$/.test(noun)) return "disadvantage";
+    return "other";
+  }
+
+  /* Reads the command words and the numbers attached to them:
+   *   "two advantages and two disadvantages" -> 4 points, 2 per side
+   *   "two reasons" / "three benefits"       -> 2 / 3 points
+   *   "one advantage and one disadvantage"   -> 2 points, 1 per side
+   * Falls back to the mark-scheme shape when the question states nothing.
+   * Only "explain/describe/state/identify"-type questions are scored this
+   * way; evaluate/recommend/justify keep the levels rubric. */
+  function requiredPointCount(questionText, marks) {
+    var q = String(questionText || "").toLowerCase();
+    var out = { applies: false, total: 0, detected: false, sides: [], twoSided: false, perPoint: 0 };
+    /* Calculation questions ("Calculate X and explain what it indicates") are
+     * not point-count questions: the mark is the figure plus the comment. */
+    if (/\bcalculate\b/.test(q)) return out;
+    if (!/\b(?:explain|describe|state|identify|outline|give|list)\b/.test(q)) return out;
+    out.applies = true;
+
+    /* Multi-part questions ("Outline two sources ... and explain one advantage
+     * of each") are not N-point questions: the levels rubric already handles
+     * them, and summing both halves would over-count. */
+    var cmdAll = q.match(/\b(?:explain|describe|state|identify|outline|give|list)\b/g) || [];
+    if (cmdAll.length > 1) return out;
+
+    /* Only the command clause carries the requirement: "MGS plans to open
+     * three treatment rooms ... Explain two possible conflicts" asks for two,
+     * not five. Scope from the command word and stop at a sentence end. */
+    var cmdAt = q.search(/\b(?:explain|describe|state|identify|outline|give|list)\b/);
+    var scope = cmdAt >= 0 ? q.slice(cmdAt) : q;
+    scope = scope.split(/[.;?]/)[0];
+
+    /* De-duplicate on the full phrase ("one internal source" and "one external
+     * source" are two points), not on the bare noun. */
+    var seenKeys = {}, order = [];
+    function addPoint(key, noun, n) {
+      if (!noun || !key || seenKeys[key]) return;
+      seenKeys[key] = 1; order.push({ key: key, noun: noun, n: n });
+    }
+    /* Pass 1: the named point nouns ("two advantages", "three reasons"). */
+    var re = new RegExp("\\b(one|two|three|four|five|[1-5])\\s+(?:[a-z][a-z-]*\\s+){0,2}?(" + POINT_NOUN_RE + ")\\b", "g");
+    var m;
+    while ((m = re.exec(scope)) !== null) {
+      var n = POINT_NUM_WORDS[m[1]] || parseInt(m[1], 10);
+      if (!n || n < 1 || n > 5) continue;
+      addPoint(String(m[0]).replace(/^(?:one|two|three|four|five|[1-5])\s+/, ""), String(m[2] || "").replace(/s$/, ""), n);
+    }
+    /* Pass 2: the first "<number> <plural noun>" in the command clause, so
+     * "two technical economies of scale" is read as two points. Quantities
+     * that describe the case ("two years", "two cafes") are skipped. */
+    if (!order.length) {
+      var gre = new RegExp("\\b(one|two|three|four|five)\\s+(?:[a-z][a-z-]*\\s+){0,2}?([a-z][a-z-]*(?:ies|es|s))\\b", "g");
+      var gm = gre.exec(scope);
+      while (gm !== null) {
+        var gn = String(gm[2] || "").toLowerCase();
+        var gsing = gn.replace(/ies$/, "y").replace(/es$/, "").replace(/s$/, "");
+        var gnum = POINT_NUM_WORDS[gm[1]] || 0;
+        if (gnum && !POINT_UNIT_STOP[gn] && !POINT_UNIT_STOP[gsing]) {
+          addPoint(String(gm[0]).replace(/^(?:one|two|three|four|five)\s+/, ""), gsing, gnum); break;
+        }
+        gm = gre.exec(scope);
+      }
+    }
+    var total = 0, sides = [], sideMap = {};
+    for (var i = 0; i < order.length; i++) {
+      total += order[i].n;
+      var side = pointSideOf(order[i].noun);
+      if (side !== "other") {
+        if (!sideMap[side]) { sideMap[side] = 0; sides.push(side); }
+        sideMap[side] += order[i].n;
+      }
+    }
+    if (total > 0) { out.detected = true; out.total = total; }
+    else out.total = marks >= 8 ? 4 : marks >= 6 ? 3 : marks >= 4 ? 2 : 1;
+    out.perPoint = out.total > 0 ? Math.floor(marks / out.total) : 2;
+    /* A question that asks for more points than it has marks for is
+     * mis-specified or multi-part: the per-point cap would be punitive, so the
+     * levels rubric is left in charge. */
+    if (out.perPoint < 2) { out.applies = false; out.detected = false; out.total = 0; out.sides = []; return out; }
+    out.sides = sides.map(function (s) { return { side: s, n: sideMap[s] }; });
+    out.twoSided = out.sides.length === 2;
+    return out;
+  }
+
+  var POINT_ADV_RE = /\b(?:advantages?|benefits?|beneficial|helps?|helping|allows?|easier|limited liability|protect(?:s|ed|ion)?|separate legal entity|raise (?:more |additional |extra )?(?:capital|finance|funds)|sell(?:ing)? shares (?:privately|to family|to friends)|private investors?|permanent source|shareholders? only lose)\b/i;
+  var POINT_DIS_RE = /\b(?:disadvantages?|drawbacks?|limitations?|cannot|can not|restrict(?:s|ed|ing)?|risks?|risky|costs?|costly|slow(?:s|ed|ing)?|lose|loses|losing|paperwork|formalities?|publish(?:es|ed)? accounts|disagree(?:ment)?s?|delay(?:s|ed)?|expensive|difficult|small group|control stays)\b/i;
+
+  /* Which side of a two-sided question a paragraph argues. The opening
+   * sentence ("One advantage is...", "However, a disadvantage is...") is
+   * weighted 3x because it names the point being made. */
+  function pointSideOfText(text) {
+    var t = String(text || "").toLowerCase();
+    var first = t.split(/[.!?]\s+/)[0] || t;
+    function count(re, s) { var c = 0, g = new RegExp(re.source, "gi"), mm; while ((g.exec(s)) !== null) { c++; if (c > 20) break; } return c; }
+    var adv = count(POINT_ADV_RE, first) * 3 + count(POINT_ADV_RE, t);
+    var dis = count(POINT_DIS_RE, first) * 3 + count(POINT_DIS_RE, t);
+    if (adv > dis) return "advantage";
+    if (dis > adv) return "disadvantage";
+    return "other";
+  }
+
+  /* Counts distinct credited points: paragraphs with k_score = 1 that are
+   * not duplicates, not case-echo and not the conclusion. For a two-sided
+   * question each side is capped at the number the question asks for, so
+   * two advantages and no disadvantage counts as 2, never 4. */
+  function creditedPointStats(audits, req) {
+    var out = { credited: 0, raw: 0, sides: { advantage: 0, disadvantage: 0, other: 0 }, perSide: [] };
+    var list = [];
+    for (var i = 0; i < (audits || []).length; i++) {
+      var a = audits[i];
+      if (!a || a.is_duplicate || a.is_echo) continue;
+      if (a.role === "conclusion") continue;
+      if (!a.k_score) continue;
+      list.push(String(a.isolated_quote || ""));
+    }
+    out.raw = list.length;
+    for (var j = 0; j < list.length; j++) out.sides[pointSideOfText(list[j])]++;
+    if (req && req.twoSided) {
+      var sum = 0;
+      for (var s = 0; s < req.sides.length; s++) {
+        var side = req.sides[s].side;
+        var found = out.sides[side] || 0;
+        var use = Math.min(found, req.sides[s].n);
+        out.perSide.push({ side: side, required: req.sides[s].n, found: found, credited: use });
+        sum += use;
+      }
+      out.credited = sum;
+      /* Every credited point landed in "other": fall back to a plain count
+         rather than zeroing a genuine answer. */
+      if (out.credited === 0 && out.raw > 0) out.credited = Math.min(out.raw, req.total);
+    } else {
+      out.credited = req && req.total ? Math.min(out.raw, req.total) : out.raw;
+    }
+    return out;
+  }
+
+  /* Student-facing line naming the missing side/point. */
+  function missingPointLine(req, stats) {
+    if (!req || !stats) return "";
+    if (req.twoSided) {
+      for (var i = 0; i < stats.perSide.length; i++) {
+        var s = stats.perSide[i];
+        if (s.found < s.required) {
+          var gave = s.found === 0 ? "no" : s.found === 1 ? "only one" : "only " + numWord(s.found);
+          return "You gave " + gave + " " + s.side + (s.found === 1 ? "" : "s") + "; the question asks for " + numWord(s.required) + ".";
+        }
+      }
+      return "";
+    }
+    var short = (req.total || 0) - (stats.credited || 0);
+    if (short <= 0) return "";
+    return "You gave " + numWord(stats.credited || 0) + " of the " + numWord(req.total) + " points the question asks for; add " +
+      numWord(short) + " more distinct point" + (short === 1 ? "" : "s") + ".";
+  }
+
+  /* "This means that..." / "This provides..." with no because/therefore
+   * chain and no conditional consequence is a restatement, not analysis. */
+  function analysisIsRestatementOnly(text) {
+    var t = String(text || "").toLowerCase();
+    var restate = /\bthis (?:means|shows|provides|gives|allows|leads? to|results? in)\b/.test(t);
+    if (!restate) return false;
+    var realChain = /\b(?:because|therefore|since|as a result|due to|owing to|thus|hence|which (?:means|leads|allows|reduces|increases|raises|lowers|helps)|so that|so)\b/.test(t);
+    if (realChain) return false;
+    /* "if X fails ... the owners will lose Y" is a conditional chain. */
+    return !/\bif\b[^.]{0,140}\b(?:will|would|can|could|may|might|must)\b/.test(t);
+  }
+
   /* Last-line safety net. Never throws; clamps, recomputes and relabels only. */
   function validateMarkResult(result, ctx) {
     if (!result || typeof result !== "object") return result;
@@ -1519,7 +1712,9 @@
     return "Below target standard; review the mark scheme points and model answer carefully.";
   }
 
-  function autoMark(answer, questionInfo, aiParagraphs) {
+  /* The engine proper. `aiParagraphs` are the local model's per-paragraph
+   * scores; passing null gives the rule-only mark. */
+  function markCore(answer, questionInfo, aiParagraphs) {
     var info = questionInfo || {};
 
     /* Compatibility with the paper1.js hook: autoMark({ answer, markValue, ... }). */
@@ -1551,6 +1746,11 @@
     var modelAnswer = info.model_answer || info.modelAnswer || "";
     var markScheme = info.mark_scheme || info.markScheme || {};
     var qtext = info.question_text || info.questionText || "";
+    /* How many points the question actually asks for, and whether it names
+     * two sides (advantages AND disadvantages). Down-only: used for caps. */
+    var pointReq = requiredPointCount(qtext, marks);
+    var qTwoSided = /\badvantages?\b/i.test(qtext) && /\bdisadvantages?\b/i.test(qtext);
+    var extraImprovements = [];
     var words = wc(text);
     var ruleNotes = [];
     var validationCtx = { marks: marks, caps: caps, qtype: qtype, blank: false, offTopic: false };
@@ -1829,7 +2029,8 @@
         caseStem: caseStem, topic: topic, isConclusion: segIsConclusion
       });
       if (!r.duplicate && !r.echo && segments[s].trim()) prior.push(segments[s]);
-      var detailed = r.an && (p2Causal.validatedChains >= 1 || wc(segments[s]) >= 12) && consequenceHits(segments[s].toLowerCase()).length > 0;
+      var detailed = r.an && (p2Causal.validatedChains >= 1 || wc(segments[s]) >= 12) && consequenceHits(segments[s].toLowerCase()).length > 0 &&
+        !analysisIsRestatementOnly(segments[s]);
       var paraEcho = !!(r.echo || (r.hadEcho && !r.k && !r.app && !r.an));
       audits.push({
         paragraph_number: s + 1,
@@ -1926,6 +2127,7 @@
     }
 
     /* ----- Level gating: mark decided by Level, not paragraph addition ----- */
+    var pointStats = creditedPointStats(audits, pointReq);
     var total = 0, level = "Level 0 (0 marks)", levelDesc = "", requirement = "";
     var onTopic = validKCount > 0 || knowledge.matchedCount > 0 || countSyllabusTerms(text.toLowerCase()) > 0;
 
@@ -1983,6 +2185,9 @@
       if (!validKCount) { total = 0; level = "Level 0 (0 marks)"; levelDesc = "No Creditworthy Points"; }
       else if (detailedCount >= 2 && concSatisfied) {
         var eight = detailedCount >= 3 || p2Causal.validatedChains >= 2 || (detailedCount >= 2 && words >= 65 && completeCount >= 2);
+        /* 8/8 needs three fully developed points, or two plus every point the
+         * question asks for. A short answer never takes the top mark. */
+        if (eight && detailedCount < 3 && pointReq.applies && pointStats.credited < pointReq.total) eight = false;
         total = eight ? 8 : 7;
         level = "Level 3 (7–8 marks)";
         levelDesc = "Developed Contextual Analysis — 2+ paragraphs with strong Knowledge, Case Application and multi-step Analysis.";
@@ -2048,6 +2253,61 @@
       }
     }
 
+    /* ----- Points / balance / conclusion / generic caps (all down-only) -----
+     * Applied after level gating and before the case-copy cap. AO scores are
+     * reduced in the order AO3 -> AO2 -> AO1 (then AO4) so the breakdown still
+     * adds up to the capped total. */
+    function lowerTotal(ceiling, note) {
+      if (!(total > ceiling)) return false;
+      var over = total - ceiling;
+      total = ceiling;
+      var aosArr = [ao1, ao2, ao3, ao4], order = [2, 1, 0, 3];
+      for (var oi = 0; oi < order.length && over > 0; oi++) {
+        var idx = order[oi];
+        var take = Math.min(aosArr[idx], over);
+        aosArr[idx] -= take; over -= take;
+      }
+      ao1 = aosArr[0]; ao2 = aosArr[1]; ao3 = aosArr[2]; ao4 = aosArr[3];
+      if (over > 0) total = ao1 + ao2 + ao3 + ao4;
+      level = levelLabelFor(total, marks, qtype);
+      if (note) ruleNotes.push(note);
+      return true;
+    }
+
+    if (marks >= 4 && marks <= 12) {
+      /* 1. Points-required cap: two marks per point for an 8-mark question,
+       *    three per point when a 6-mark question asks for only two. */
+      if (pointReq.applies && pointStats.credited < pointReq.total) {
+        var pointCap = Math.max(0, pointReq.perPoint * pointStats.credited);
+        lowerTotal(pointCap, "");
+        ruleNotes.push("[Points Rule] The question asks for " + pointReq.total + " points; " +
+          pointStats.credited + " credited, so the mark is capped at " + pointCap + ".");
+        var missingLine = missingPointLine(pointReq, pointStats);
+        if (missingLine) extraImprovements.push(missingLine);
+      }
+
+      /* 2. Judgement questions: a one-sided or unjustified answer cannot be
+       *    Level 3 (Cambridge 0264: Level 2 tops out at 6/8). */
+      if (marks === 8 && askedConclusion) {
+        if (!concSatisfied) {
+          lowerTotal(6, "[Conclusion Rule] No conclusion states a decision with a reason in context: capped at Level 2 (6/8).");
+        }
+        if (qTwoSided && (pointStats.sides.advantage === 0 || pointStats.sides.disadvantage === 0)) {
+          if (lowerTotal(5, "[Balance Rule] Only one side of the question is discussed: a one-sided answer cannot reach Level 3.")) {
+            extraImprovements.push(pointStats.sides.advantage === 0
+              ? "You discussed only the disadvantages; the question asks you to weigh the advantages against them."
+              : "You discussed only the advantages; the question asks you to weigh the disadvantages against them.");
+          }
+        }
+      }
+
+      /* 3. Generic answers: no case figure, product or name used. */
+      if (requiresApp && appCount === 0) {
+        var genericCap = marks >= 12 ? 4 : marks >= 8 ? 3 : marks >= 6 ? 3 : 2;
+        lowerTotal(genericCap, "[Generic Rule] No case fact, figure or product is used: an answer that would fit any business is capped at Level 1.");
+      }
+    }
+
     /* Part 2.5: down-only level cross-check, before the copy cap (the cap wins). */
     var cross = crossCheckAward({ total: total, level: level }, {
       marks: marks, qtype: qtype, audits: audits, aos: [ao1, ao2, ao3, ao4],
@@ -2100,6 +2360,7 @@
     if (caps[2] > 0 && ao3 < caps[2]) improvements.push("Extend causal analytical chains using 'because -> therefore -> business impact' inside each body paragraph.");
     if (caps[3] > 0 && ao4 < caps[3]) improvements.push(ao4Result && ao4Result.feedback ? ao4Result.feedback : "In the Conclusion, compare why your choice is better than the rejected option using case study context.");
     if (requirement && /^Requirement|^To reach/.test(requirement)) improvements.push(requirement);
+    for (var ei = 0; ei < extraImprovements.length; ei++) improvements.push(extraImprovements[ei]);
 
     /* Part 2.8: one short WHY line per paragraph from pointAudit.
      * Student-facing: no internal point ids ("P1") and no doubled full stops. */
@@ -2168,6 +2429,30 @@
       ao3fb: caps[2] === 0 ? "Not assessed for this mark tier." : (ao3 === 0 ? "0/" + caps[2] + ": lacks explanatory connectives with a business mechanism." : ao3 < caps[2] ? "Partial analysis (" + ao3 + "/" + caps[2] + "): deepen causal chains inside each body paragraph." : "Clear multi-step cause-and-effect analysis linking decisions to commercial outcomes."),
       ao4fb: caps[3] === 0 ? "Not assessed for this mark tier." : (ao4Result ? ao4Result.feedback : "AO4 score: " + ao4 + "/" + caps[3] + ".")
     });
+  }
+
+  /* Final mark = the LOWER of the Qwen-assisted mark and the rule-only mark.
+   * The local model may sharpen a paragraph judgement, but it can never lift
+   * an award above what the deterministic audit supports. */
+  function autoMark(answer, questionInfo, aiParagraphs) {
+    /* The single-object payload form (Paper 1 / AI Marker page) is detected by
+     * arity inside markCore, so the wrapper must forward the same arity. */
+    var single = arguments.length === 1;
+    function run(paras) { return single ? markCore(answer) : markCore(answer, questionInfo, paras); }
+    var withAi = run(aiParagraphs);
+    if (!aiParagraphs || !aiParagraphs.length || !withAi) return withAi;
+    var ruleOnly = run(null);
+    if (!ruleOnly || typeof ruleOnly.totalScore !== "number") return withAi;
+    if (Number(ruleOnly.totalScore) >= Number(withAi.totalScore)) return withAi;
+    var note = "[AI Agreement Rule] The local model scored this answer higher than the rule audit; the lower mark (" +
+      ruleOnly.totalScore + "/" + ruleOnly.maxMarks + ") is awarded.";
+    try {
+      ruleOnly.examinerNotes = (ruleOnly.examinerNotes || "") + " " + note;
+      ruleOnly.feedback = ruleOnly.examinerNotes;
+      if (ruleOnly.ruleEnforcement && ruleOnly.ruleEnforcement.ruleNotes) ruleOnly.ruleEnforcement.ruleNotes.push(note);
+      ruleOnly.isAiEvaluated = false;
+    } catch (e) {}
+    return ruleOnly;
   }
 
   /* ================================================================ */
@@ -3666,11 +3951,17 @@
     var schemeText = info.model_answer ? ("Model answer:\n" + String(info.model_answer)) : JSON.stringify(info.mark_scheme || {});
     var localKp = flattenScheme(info.mark_scheme || {});
     var localTopic = buildQuestionTopic(cleanQuestion, info.mark_scheme || {}, info.model_answer || "", localKp);
+    var localPointReq = requiredPointCount(cleanQuestion, marks);
     var context = "RUBRIC: " + describeRubricForQuestionType(qtype) +
       "\nQUESTION (" + marks + " marks): " + cleanQuestion +
       (caseFacts ? "\nCASE STUDY FACTS (for verifying Application INSIDE each isolated paragraph):\n" + caseFacts.slice(0, 750) : "") +
       (keywords.length ? "\nTARGET CASE CONTEXT KEYWORDS (non-company-name facts): " + keywords.slice(0, 12).join(", ") : "") +
       "\n\nMARK SCHEME:\n" + schemeText +
+      "\n\nSCORING RULES: Score each paragraph on its own, in isolation. If you are unsure whether a paragraph earns " +
+      "knowledge or analysis, give k_score = 0 and an_score = 0 — never guess a 1. " +
+      (localPointReq.applies ? "This question asks for " + localPointReq.total + " points" +
+        (localPointReq.twoSided ? " (" + localPointReq.sides.map(function (sd) { return sd.n + " " + sd.side + (sd.n === 1 ? "" : "s"); }).join(" and ") + ")" : "") +
+        "; an answer with fewer distinct points cannot reach the top level." : "") +
       "\n\n" + formatRulePreScanForPrompt(String(answer || ""), effectiveWords, caseFacts, {
         topic: localTopic, kp: localKp, modelAnswer: info.model_answer || "", marks: marks
       });
@@ -4368,6 +4659,9 @@
       validateMarkResult: validateMarkResult, crossCheckAward: crossCheckAward,
       buildQuestionTopic: buildQuestionTopic, caseCopyProfile: caseCopyProfile,
       topicHits: topicHits, levelLabelFor: levelLabelFor,
+      requiredPointCount: requiredPointCount, creditedPointStats: creditedPointStats,
+      pointSideOfText: pointSideOfText, missingPointLine: missingPointLine,
+      analysisIsRestatementOnly: analysisIsRestatementOnly,
       photoTranscriptCheck: photoTranscriptCheck,
       /* Test-only: set module-level AI state so photoTranscriptCheck can be
          driven with a stubbed generator without downloading the model. */

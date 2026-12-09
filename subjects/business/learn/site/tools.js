@@ -739,13 +739,16 @@
     const st = { code: SECS.includes(arg) ? arg : String(S.get('chapterSheet', '1') || '1'), q: '' };
     let sheets = [];
     const blockText = b => JSON.stringify(b).toLowerCase();
+    /* Old sheet code -> the 2027 lesson number that owns it (app.js builds the
+       map). Falls back to the block's own code if the map is missing. */
+    const sheetNum = c => (window.BizSheetLesson && window.BizSheetLesson[c]) || c;
     function draw() {
       const i = Math.max(0, sheets.findIndex(s => s.code === st.code)), sh = sheets[i], prev = sheets[i - 1], next = sheets[i + 1];
-      const q = st.q.trim().toLowerCase(), blocks = sh.blocks || [], vis = q ? blocks.filter(b => blockText(b).includes(q)) : blocks, panels = blocks.reduce((a, b) => a + (b.visuals || []).length, 0);
+      const q = st.q.trim().toLowerCase(), blocks = (sh.blocks || []).slice().sort((a, b) => { const x = sheetNum(a.code), y = sheetNum(b.code); return x === y ? 0 : x < y ? -1 : 1; }), vis = q ? blocks.filter(b => blockText(b).includes(q)) : blocks, panels = blocks.reduce((a, b) => a + (b.visuals || []).length, 0);
       body.querySelectorAll('[data-bt="sel"]').forEach(b => b.classList.toggle('is-on', b.dataset.v === sh.code));
       body.querySelector('.bt-sheet').innerHTML = `<header class="bt-sheet-head" style="${secHue(sh.code)}"><div><p class="kicker">Section ${esc(sh.code)} · Chapter summary · Cambridge IGCSE Business 0264</p><h2>${esc(sh.title)}</h2>${sh.strap ? `<p>${esc(sh.strap)}</p>` : ''}</div><dl><div><dt>Topics</dt><dd>${blocks.length}</dd></div><div><dt>Panels</dt><dd>${panels}</dd></div></dl></header>
         ${q ? `<p class="bt-filter-note bt-noprint">${vis.length} of ${blocks.length} topics match “${esc(st.q)}” <button type="button" class="bt-link" data-bt="clr">Clear</button></p>` : ''}
-        <div class="sheets">${vis.map(b => window.Sheets ? window.Sheets.block(b, b.code) : `<section class="sheet-block"><h3>${esc(b.title)}</h3></section>`).join('')}</div>
+        <div class="sheets">${vis.map(b => window.Sheets ? window.Sheets.block(b, sheetNum(b.code)) : `<section class="sheet-block"><h3>${esc(b.title)}</h3></section>`).join('')}</div>
         <footer class="bt-sheet-foot"><span>EcBiz · Section ${esc(sh.code)} chapter summary · Cambridge IGCSE Business 0264</span><a class="bt-noprint" href="#s${esc(sh.code)}">Section ${esc(sh.code)} lessons ${ARROW}</a></footer>`;
       body.querySelector('.bt-sheet-pager').innerHTML = `${prev ? `<button type="button" class="bt-pg" data-bt="sel" data-v="${esc(prev.code)}"><small>Previous</small>← Section ${esc(prev.code)}: ${esc(prev.title)}</button>` : '<span></span>'}${next ? `<button type="button" class="bt-pg bt-pg-next" data-bt="sel" data-v="${esc(next.code)}"><small>Next</small>Section ${esc(next.code)}: ${esc(next.title)} →</button>` : '<span></span>'}`;
     }
@@ -928,7 +931,7 @@
         <nav class="bt-qnav" aria-label="Questions">${exam.questions.map((x, i) => `<button type="button" data-bt="go" data-i="${i}" class="${i === cur ? 'is-on' : ''}${answered(x) ? ' is-done' : ''}" aria-current="${i === cur}">${esc(String(x.number).replace(/^Question\s*/, 'Q'))}<small>${x.marks}m</small></button>`).join('')}</nav>
         <div class="bt-exam-grid${layout === 'columns' ? ' is-cols' : ''}"><div class="bt-exam-case">${caseHtml(q)}</div>
           <section class="bt-exam-q panel" style="${secHue(secOfId(q.sc.scenario_id) || 1)}"><div class="bt-row-between"><span class="tag">${esc(q.number)}</span><span class="bt-muted">${q.marks} marks</span></div>
-            ${q.parts.map(p => `<div class="bt-part"><p class="wq-q">${p.label ? `<b>${esc(p.label)}</b> ` : ''}${esc(p.text)} <span class="mk">[${p.marks}]</span></p><textarea class="bt-ta" data-bt-part="${esc(p.id)}" rows="${p.marks >= 8 ? 10 : p.marks >= 4 ? 6 : 3}" placeholder="Write your answer here…" aria-label="Your answer to ${esc(q.number)} ${esc(p.label)}">${esc(answers[p.id] || '')}</textarea>${window.BizPhotoAnswer ? window.BizPhotoAnswer.markup() : ''}<small class="bt-muted" data-bt-wc="${esc(p.id)}">${words(answers[p.id])} words</small></div>`).join('')}
+            ${q.parts.map(p => `<div class="bt-part" data-bt-part="${esc(p.id)}"><p class="wq-q">${p.label ? `<b>${esc(p.label)}</b> ` : ''}${esc(p.text)} <span class="mk">[${p.marks}]</span></p><textarea class="bt-ta" data-bt-part="${esc(p.id)}" rows="${p.marks >= 8 ? 10 : p.marks >= 4 ? 6 : 3}" placeholder="Write your answer here…" aria-label="Your answer to ${esc(q.number)} ${esc(p.label)}">${esc(answers[p.id] || '')}</textarea>${window.BizPhotoAnswer ? window.BizPhotoAnswer.markup() : ''}<small class="bt-muted" data-bt-wc="${esc(p.id)}">${words(answers[p.id])} words</small></div>`).join('')}
             <div class="bt-row-between"><button type="button" class="chip" data-bt="go" data-i="${cur - 1}"${cur === 0 ? ' disabled' : ''}>← Previous</button>${cur < exam.questions.length - 1 ? `<button type="button" class="btn small" data-bt="go" data-i="${cur + 1}">Next question ${ARROW}</button>` : '<button type="button" class="btn small" data-bt="submit">Finish and mark</button>'}</div></section></div>
         <p class="hm-note bt-center">The paper submits itself when the clock reaches zero. Your answers are saved as you type, so a reload carries on where you stopped.</p></div>`;
     }

@@ -154,6 +154,10 @@
     }
     return questionScripts.get(file);
   }
+  const loadPaper1 = () => loadQuestionScript('paper1-bank.js?v=2027-rebuild-1');
+  let previousMCQs = new Map();
+  const archivedQuestion = id => previousMCQs.get(id);
+  const archiveFor = ids => Array.from(ids, archivedQuestion).filter(Boolean);
   let qbank;
   function loadQuestions() {
     if (!qbank) {
@@ -161,7 +165,12 @@
         for (const file of ['study.js?v=20261106-credit-points', 'practice-2027.js?v=study-improvements', 'exam-practice.js?v=calculation-marking-1', 'structured-practice.js?v=1']) {
           await loadQuestionScript(file);
         }
-        questions.push(...examPracticeQuestions);
+        await loadPaper1();
+        const merged = [...questions, ...examPracticeQuestions];
+        previousMCQs = new Map(merged.filter(question => question.options).map(question => [question.id, question]));
+        const written = merged.filter(question => !question.options);
+        questions.length = 0;
+        questions.push(...EconPaper1.build().practice, ...written);
         return questions;
       })().catch(error => {
         qbank = undefined;
@@ -247,7 +256,7 @@
   async function hmQuestion() {
     const box = $('#hmQ'); if (!box) return; box.innerHTML = '<p class="def-wait">Finding a question…</p>';
     try { const Q = MCQ(await loadQuestions()); const q = Q[Math.random() * Q.length | 0]; hmQ = q;
-      box.innerHTML = `<p class="hm-q-from">Chapter ${q.c + 1} · ${esc(q.topicName || q.chapter)}</p><p class="hm-q-text">${esc(q.q)}</p>${EconPractice.sourceHtml(q)}<div class="opts">${q.options.map((o, k) => `<button type="button" data-hmo="${k}">${esc(o)}</button>`).join('')}</div><div class="fb" hidden></div>`;
+      box.innerHTML = `<p class="hm-q-from">Chapter ${q.c + 1} · ${esc(q.topicName || q.chapter)}</p><p class="hm-q-text">${esc(q.q)}</p>${EconPractice.sourceHtml(q)}${EconPaper1View.stimulus(q)}${EconPaper1View.buttons(q, 'data-hmo')}<div class="fb" hidden></div>`;
     } catch (e) { box.innerHTML = '<p class="def-wait">The question did not load. Check your connection.</p>'; }
   }
   let hmW = [];
@@ -278,7 +287,7 @@
       const lab = e.target.closest('[data-lab]'); if (lab) { homeDiagram(BY[lab.dataset.lab]); return; }
       const example = e.target.closest('[data-example]'); if (example) { homeExample(BY[example.dataset.example]); return; }
       const hm = e.target.closest('[data-hm]'); if (hm) { if (hm.dataset.hm === 'q') hmQuestion(); else if (hm.dataset.hm === 'w') hmWritten(); else hmTerm(); return; }
-      const o = e.target.closest('[data-hmo]'); if (o && hmQ) { const q = hmQ, pick = +o.dataset.hmo, ok = pick === q.answer; EconPractice.saveAttempt(q.id, String(pick), Number(ok)); $$('#hmQ .opts button').forEach((b, k) => { b.disabled = true; if (k === q.answer) b.classList.add('is-right'); else if (k === pick) b.classList.add('is-wrong'); }); const fb = $('#hmQ .fb'); fb.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.innerHTML = `<b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(q.why || '')}`; if (ok) points(3, 'Correct quiz answer', 'question:' + q.id); }
+      const o = e.target.closest('[data-hmo]'); if (o && hmQ) { const q = hmQ, pick = +o.dataset.hmo, ok = pick === q.answer; EconPractice.saveAttempt(q.id, String(pick), Number(ok)); $('#hmQ [data-hmo]').forEach((b, k) => { b.disabled = true; if (k === q.answer) b.classList.add('is-right'); else if (k === pick) b.classList.add('is-wrong'); }); const fb = $('#hmQ .fb'); fb.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.innerHTML = `<b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(q.why || '')}`; if (ok) points(3, 'Correct quiz answer', 'question:' + q.id); }
     });
     $('#hmPractice').insertAdjacentHTML('beforebegin', markingSettingsHtml());
     mountMarkingSettings($('.hm-practice .marking-settings'));
@@ -321,7 +330,7 @@
     d.addEventListener('click', e => { if (e.target.closest('[data-flip]')) { $('.fc', d).classList.toggle('is-flip'); return; } const m = e.target.closest('[data-deckmove]'); if (m) { at = (at + +m.dataset.deckmove + deck.length) % deck.length; show(); } if (e.target.closest('[data-deckshuffle]')) { deck = seeded(deck, Date.now() % 100000); at = 0; show(); } });
     show();
   }
-  function mcqHtml(qs) { return qs.map((q, i) => `<div class="q" data-qid="${esc(q.id)}"><div class="q-top"><p>${esc(q.q)}</p><i>1 mark</i></div>${EconPractice.sourceHtml(q)}<div class="opts">${q.options.map((o, k) => `<button type="button" data-o="${k}">${esc(o)}</button>`).join('')}</div><div class="fb" hidden></div></div>`).join(''); }
+  function mcqHtml(qs) { return qs.map((q, i) => `<div class="q" data-qid="${esc(q.id)}"><div class="q-top"><p>${esc(q.q)}</p><i>1 mark</i></div>${EconPractice.sourceHtml(q)}${EconPaper1View.stimulus(q)}${EconPaper1View.buttons(q, 'data-o')}<div class="fb" hidden></div></div>`).join(''); }
   function vLesson(L) {
     const T = L.topic, k = LESSONS.indexOf(L), prev = LESSONS[k - 1], next = LESSONS[k + 1], id = L.num; store.set('econ.last', L.id);
     document.title = `${L.title} · EcBiz Economics`;
@@ -402,7 +411,7 @@
   }
   function answer(qEl, q, pick) {
     const ok = pick === q.answer; stats.c++; if (ok) stats.cr++; store.set('econ.stats', stats);
-    $$('.opts button', qEl).forEach((b, k) => { b.disabled = true; if (k === q.answer) b.classList.add('is-right'); else if (k === pick) b.classList.add('is-wrong'); });
+    $('[data-o]', qEl).forEach((b, k) => { b.disabled = true; if (k === q.answer) b.classList.add('is-right'); else if (k === pick) b.classList.add('is-wrong'); });
     const fb = $('.fb', qEl); fb.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.innerHTML = `<b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(q.why || q.scheme || '')}`;
     EconPractice.saveAttempt(q.id, String(pick), Number(ok));
     if (ok) points(3, 'Correct quiz answer', 'question:' + q.id);
@@ -461,7 +470,7 @@
         }
         selectedId = pick.id;
       }
-      const match = selectedId ? Q.find(q => q.id === selectedId)
+      const match = selectedId ? Q.find(q => q.id === selectedId) ?? archivedQuestion(selectedId)
         : ['topic', 'followup'].includes(preset) ? Q.find(q => q.topic === value) : null;
       if (match) Object.assign(P, { c: match.c, topic: match.topic, marks: 0 });
       if (match && selectedId) P.mode = match.options ? 'm' : 'w';
@@ -479,7 +488,8 @@
         $('#prFilters').hidden = savedOnly;
         $('#prMarks').hidden = savedOnly || P.mode !== 'w'; $('#prMarks').innerHTML = [[0, 'All marks'], [2, '2 marks'], [4, '4 marks'], [6, '6 marks'], [8, '8 marks']].map(([v, t]) => `<button type="button" data-v="${v}" class="${v === P.marks ? 'is-on' : ''}">${t}</button>`).join('');
         const bookmarked = bookmarks();
-        list = (P.mode === 'w' ? W : M).filter(q => savedOnly ? bookmarked.has(q.id) :
+        const archived = savedOnly ? archiveFor(bookmarked) : selectedId ? archiveFor([selectedId]) : [];
+        list = (P.mode === 'w' ? W : [...M, ...archived]).filter(q => savedOnly ? bookmarked.has(q.id) :
           q.c === P.c && (!P.topic || q.topic === P.topic) && (P.mode !== 'w' || !P.marks || q.marks === P.marks) && (!selectedId || q.id === selectedId));
         if (P.mode === 'w') list.sort((a, b) => a.topic.localeCompare(b.topic, undefined, { numeric: true }) || a.marks - b.marks);
         const saved = EconPractice.saved();
@@ -549,7 +559,7 @@
       $('#prTopic').addEventListener('change', e => { selectedId = ''; P.topic = e.target.value; draw(); });
       $('#prMore').addEventListener('click', more);
       EconPractice.wire($('#prList'), qid => W.find(x => x.id === qid), writtenDone);
-      $('#prList').addEventListener('click', e => { const o = e.target.closest('[data-o]'), qEl = e.target.closest('.q'); if (!o || !qEl || o.disabled) return; const q = M.find(x => x.id === qEl.dataset.qid); if (q) answer(qEl, q, +o.dataset.o); });
+      $('#prList').addEventListener('click', e => { const o = e.target.closest('[data-o]'), qEl = e.target.closest('.q'); if (!o || !qEl || o.disabled) return; const q = M.find(x => x.id === qEl.dataset.qid); if (q || archivedQuestion(qEl.dataset.qid)) answer(qEl, q ?? archivedQuestion(qEl.dataset.qid), +o.dataset.o); });
       draw();
     }
     openBank();
@@ -822,5 +832,5 @@
   bar.hidden = false; measureBar();
   addEventListener('hashchange', route); route();
   dispatchEvent(new Event('fresh-science-ready'));
-  window.ECON = { LESSONS, BY, CH, loadQuestions, cardList };
+  window.ECON = { LESSONS, BY, CH, loadQuestions, loadPaper1, archivedQuestion, archiveFor, cardList };
 })();

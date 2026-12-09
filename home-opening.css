@@ -1,7 +1,6 @@
-/* Fresh homepage opening: a serif headline and a 3D Fresh logo cube that falls in an arc beside the words, tumbling,
-   and lands on the subjects sheet with the logo upright, as the page scrolls.
-   The rolling cube idea comes from the homepage redesign by 206302-ship-it (huanghl0829-bit/fresh), recoloured in the Fresh palette.
-   The search box, GIS Points and Shop keep their home.css styles. */
+/* FRESH homepage opening: a centered editorial statement above the existing 3D logo cube.
+   As the page opens the headline rises line by line, its underline is drawn, the cube drops in and the mascot pops
+   up on it (home-mascot.js). Everything that moves is a transform or an opacity. */
 @font-face {
   font-family: "Bodoni Moda";
   src: url("assets/home/fonts/bodoni-moda-latin-700-normal.woff2") format("woff2");
@@ -18,44 +17,48 @@
 
 .fresh-home .opening {
   --display: "Bodoni Moda", Georgia, "Times New Roman", serif;
-  --cube: clamp(92px, 10.5vw, 164px);
+  --cube: clamp(88px, min(10.8vw, 15.5vh), 150px);   /* by the height too, so the first screen holds it on a short laptop */
   position: relative;
   isolation: isolate;
-  /* Fills the first screen; the floor under the words leaves room for the cube */
   display: flex;
   flex-direction: column;
-  min-height: calc(100vh + var(--sheet));
-  min-height: calc(100svh + var(--sheet));
   margin: calc(-1 * (var(--header-h) + 1px + env(safe-area-inset-top))) 0 0;
-  padding: calc(var(--header-h) + 1px + env(safe-area-inset-top)) 0 calc(var(--sheet) + clamp(1.5rem, 4vh, 3rem));
+  padding: calc(var(--header-h) + 1px + env(safe-area-inset-top)) 0 calc(var(--sheet) + 20px);
   overflow: clip;
   color: var(--on-dark);
-  background:
-    radial-gradient(46rem 30rem at 82% 30%, #2f584766, transparent 68%),
-    radial-gradient(36rem 26rem at 0% 110%, #f6bb8314, transparent 70%),
-    linear-gradient(170deg, #17372c 0%, #10271f 60%, var(--night) 100%);
+  background: linear-gradient(145deg, #142f24 0%, #12291f 56%, #10271e 100%);
 }
-.fresh-home .opening > .wrap { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; }
+.fresh-home .opening > .wrap { position: relative; z-index: 2; display: flex; flex-direction: column; flex: 1; }
 .fresh-home .opening-inner {
-  flex: 1;
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: 24px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  flex: 1;
+  padding-top: 22px;
 }
 .fresh-home .opening-copy {
-  grid-column: 1 / 8;
-  padding-block: clamp(1.5rem, 3.5vw, 2.75rem) .5rem;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1120px;
+  padding: 0;
+  text-align: center;
 }
 .fresh-home .opening h1 {
+  max-width: 100%;
   margin: 0;
   color: var(--cream);
-  font: 700 clamp(3.4rem, 6.6vw, 6rem)/.98 var(--display);
+  font: 700 clamp(40px, min(11.25vw, 17.5vh), 168px)/.89 var(--display);
   letter-spacing: -.045em;
-  white-space: nowrap;
+  text-wrap: balance;
 }
+/* Each line sits in a window a little bigger than itself (room for the letters' tops, tails and the underline) */
+.fresh-home .opening h1 .h-line { display: block; overflow: hidden; margin: -.12em -.08em -.24em; padding: .12em .08em .24em; }
+.fresh-home .opening h1 .h-line > span { display: block; animation: open-line .8s cubic-bezier(.2, .75, .2, 1) both; }
+.fresh-home .opening h1 .h-line + .h-line > span { animation-delay: .1s; }
+@keyframes open-line { from { translate: 0 120%; } }
 .fresh-home .opening h1 em { position: relative; display: inline-block; color: var(--lime); font-style: italic; font-weight: 500; }
-/* The peach swash under "revision." from the old homepage */
+/* The peach swash under “revision.” from the live homepage */
 .fresh-home .opening h1 em::after {
   content: "";
   position: absolute;
@@ -64,78 +67,102 @@
   bottom: -.1em;
   height: .16em;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M3 11C52 4 128 3 197 8' fill='none' stroke='%23f6bb83' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  transform-origin: 0 50%;
+  animation: open-swash .5s cubic-bezier(.3, .7, .3, 1) .72s both;
 }
-.fresh-home .opening .hero-lede {
-  max-width: 30rem;
-  margin: 1.5rem 0 0;
-  color: var(--on-dark-2);
-  font-size: 1.06rem;
-  line-height: 1.55;
+@keyframes open-swash { from { scale: 0 1; } }
+.fresh-home .opening-inner > .home-points-area {
+  justify-content: center;
+  width: 100%;
+  max-width: 680px;
+  min-height: 61px;
+  margin: 12px auto 0;
+  padding-top: 11px;
 }
-.fresh-home .browse-link {
+.fresh-home .opening .home-points-guide { text-shadow: none; }
+.fresh-home .opening-inner > .browse-link {
   display: inline-flex;
   align-items: center;
-  gap: .7rem;
+  justify-content: center;
+  gap: 12px;
   min-height: 44px;
-  margin-top: .6rem;
+  margin-top: clamp(18px, 2vw, 26px);
+  padding: 6px 7px 6px 16px;
+  border: 1px solid #e4eeb246;
+  border-radius: 999px;
   color: var(--on-dark);
   font-weight: 700;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 5px;
+  text-decoration: none;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease;
 }
-.fresh-home .browse-link:hover { color: var(--lime); }
-.fresh-home .browse-link span { color: var(--lime); font-size: 1.2rem; line-height: 1; }
-
-/* ---------- the falling cube ----------
-   home-opening.js moves it: it starts level with the headline, falls in an arc as the page scrolls, tumbling,
-   and lands on the edge of the subjects sheet with the logo upright. It never crosses the words. */
-.fresh-home .roll-stage {
-  position: absolute;
-  inset: 0 0 var(--sheet);
-  z-index: 1;
-  pointer-events: none;
-}
-.fresh-home .roll-stage.is-off { display: none; }
-/* The dotted trail of where it will fall: wider apart lower down, like a strobe photo of a falling object.
-   Dots the cube has passed go out. */
-.fresh-home .roll-dot {
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  margin: -2.5px 0 0 -2.5px;
+.fresh-home .opening-inner > .browse-link:hover { border-color: #e4eeb280; background: #1d3b30; color: var(--cream); }
+.fresh-home .opening-inner > .browse-link span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   background: var(--lime);
-  opacity: calc(.42 * clamp(0, (var(--q) - var(--p, 0)) * 30 - 2.4, 1));
+  color: var(--deep);
+  font-size: 1.35rem;
+  line-height: 1;
 }
-/* The shadow where it will land; it darkens as the cube comes down */
+
+/* The mascot has its own reserved band above the centered cube. Both move in normal flow with the copy. */
+.fresh-home .roll-stage {
+  --stage-height: calc(2.85 * var(--cube));
+  position: relative;
+  flex: none;
+  width: min(100%, 800px);
+  height: var(--stage-height);
+  margin: 16px auto 0;
+  z-index: 0;   /* under the headline, so the cube drops in from behind it */
+  pointer-events: none;
+}
 .fresh-home .roll-shadow {
   position: absolute;
-  top: 0;
-  left: 0;
+  z-index: 1;
+  left: 50%;
+  bottom: 54px;
   width: calc(1.6 * var(--cube));
   height: calc(.22 * var(--cube));
   border-radius: 50%;
-  background: radial-gradient(closest-side, #020907d9, #02090759 55%, transparent);
-  opacity: calc(.3 + .7 * var(--p, 0) * var(--p, 0));
+  background: radial-gradient(closest-side, #020907a8, #02090742 55%, transparent);
+  opacity: .3;   /* home-opening.js darkens it as the cube drops onto it */
+  transform: translateX(-50%);
+  animation: open-shadow .58s cubic-bezier(.5, 0, .9, .5) .3s backwards;
 }
-.fresh-home .roll-stage:not(.is-live) .roll-dot, .fresh-home .roll-stage:not(.is-live) .roll-shadow { display: none; }
-/* The cube carries its own camera, so it looks the same wherever it is */
+@keyframes open-shadow { from { opacity: 0; scale: .3; } }
 .fresh-home .roll-cube {
   position: absolute;
-  top: 0;
-  left: 0;
+  z-index: 2;
+  top: calc(1.3 * var(--cube));
+  left: 50%;
   width: var(--cube);
   height: var(--cube);
   perspective: calc(5.5 * var(--cube));
-  visibility: hidden;
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+  animation: open-cube 1s linear .3s both;
 }
-.fresh-home .roll-cube.is-placed { visibility: visible; }
+/* The cube falls from behind the headline, tumbling once, and settles with two small bounces */
+@keyframes open-cube {
+  0% { translate: 0 -260%; opacity: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
+  14% { opacity: 1; }
+  58% { translate: 0 0; scale: 1.07 .93; animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+  74% { translate: 0 -13%; scale: 1 1; animation-timing-function: cubic-bezier(.5, 0, .8, .5); }
+  88% { translate: 0 0; scale: 1.03 .97; animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+  94% { translate: 0 -3%; scale: 1 1; animation-timing-function: cubic-bezier(.5, 0, .8, .5); }
+  100% { translate: 0 0; opacity: 1; }
+}
+.fresh-home .roll-stage.is-placed .roll-cube { top: 0; left: 0; }
+.fresh-home .roll-stage.is-placed .roll-shadow { top: 0; left: 0; bottom: auto; }
 .fresh-home .roll-bob { position: absolute; inset: 0; transform-style: preserve-3d; }
 .fresh-home .roll-stage.is-resting .roll-bob { animation: roll-bob 5.5s ease-in-out infinite; }
 @keyframes roll-bob { 50% { transform: translateY(-7px); } }
-.fresh-home .roll-body { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(-16deg) rotateY(-28deg); }
+.fresh-home .roll-body { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(-16deg) rotateY(-28deg); animation: open-tumble .58s cubic-bezier(.3, .4, .5, 1) .3s backwards; }
+@keyframes open-tumble { from { rotate: x 300deg; } to { rotate: x 0deg; } }
 .fresh-home .roll-face { position: absolute; inset: 0; backface-visibility: hidden; box-shadow: inset 0 0 0 1px #e4eeb224; }
-/* Fresh logo green on every face, in six shades, as if lit from above */
 .fresh-home .roll-face-front { background: linear-gradient(155deg, #2c5242, #203e32 65%); transform: translateZ(calc(var(--cube) / 2)); }
 .fresh-home .roll-face-back { background: linear-gradient(155deg, #24443a, #1b382d 65%); transform: rotateY(180deg) translateZ(calc(var(--cube) / 2)); }
 .fresh-home .roll-face-right { background: linear-gradient(155deg, #1b382e, #132a22 65%); transform: rotateY(90deg) translateZ(calc(var(--cube) / 2)); }
@@ -149,22 +176,53 @@
   .fresh-home .roll-fallback { display: block; width: 100%; height: 100%; }
 }
 
-/* Big screens: a larger headline, search box and buttons */
-@media (min-width: 1200px) {
-  .fresh-home .opening-copy { grid-column: 1 / 9; }
-  .fresh-home .opening h1 { font-size: clamp(6rem, 5.8vw, 7.6rem); }
-  .fresh-home .opening .hero-lede { max-width: 36rem; font-size: 1.22rem; }
-  .fresh-home .opening .finder { max-width: 40rem; }
-  .fresh-home .opening .finder-label { font-size: 1.1rem; }
-  .fresh-home .opening .finder-field input { min-height: 60px; font-size: 1.12rem; }
-  .fresh-home .opening .finder-go { min-height: 56px; padding-inline: 1.6rem; font-size: 1.05rem; }
-  .fresh-home .opening .finder-hint { font-size: .98rem; }
-  .fresh-home .browse-link { font-size: 1.08rem; }
-}
-/* Phones: the cube falls in a band below the words */
 @media (max-width: 760px) {
-  .fresh-home .opening { --cube: clamp(56px, 17vw, 76px); padding-bottom: calc(var(--sheet) + 2.9 * var(--cube) + 20px); }
-  .fresh-home .opening-inner { display: block; }
-  .fresh-home .opening-copy { padding-block: 1.5rem 0; }
-  .fresh-home .opening h1 { font-size: clamp(2.7rem, 12vw, 3.6rem); }
+  .fresh-home .opening { --cube: clamp(86px, 25vw, 112px); padding-bottom: calc(var(--sheet) + 12px); }
+  .fresh-home .opening-inner { padding-top: 22px; }
+  .fresh-home .opening h1 { font-size: clamp(45px, 15vw, 78px); }
+  .fresh-home .roll-stage { --stage-height: calc(2.025 * var(--cube)); margin-top: 26px; }
+  .fresh-home .roll-cube { top: calc(.5125 * var(--cube)); }
+  .fresh-home .opening-inner > .browse-link { margin-top: clamp(20px, 6vw, 30px); }
+  .fresh-home .opening-inner > .home-points-area { margin-top: 8px; padding-top: 9px; }
+  .fresh-home .roll-shadow { bottom: 31px; }
+}
+@media (max-width: 360px) {
+  .fresh-home .site-header .brand {
+    flex: 0 0 44px;
+    width: 44px;
+    min-width: 44px;
+    justify-content: center;
+    gap: 0;
+    margin-right: 0;
+  }
+  .fresh-home .site-header .brand > span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fresh-home .roll-stage.is-resting .roll-bob,
+  .fresh-home .opening h1 .h-line > span, .fresh-home .opening h1 em::after,
+  .fresh-home .roll-cube, .fresh-home .roll-body, .fresh-home .roll-shadow { animation: none; }
+}
+
+/* ---------- Christmas (home-festive.js adds these pieces, mid-November to Twelfth Night) ----------
+   A string of lights hangs under the header. Only opacity moves; home.css stops it while the opening is off screen. */
+.fresh-home .festive-lights { position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; }
+.fresh-home .festive-lights {
+  top: calc(var(--header-h) + 1px + env(safe-area-inset-top));
+  height: 30px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 144 30'%3E%3Cpath d='M0 3Q72 27 144 3' fill='none' stroke='%23e4eeb2' stroke-opacity='.38' stroke-width='1.3'/%3E%3C/svg%3E") repeat-x 50% 0 / 144px 30px;
+}
+.fresh-home .festive-lights i { position: absolute; inset: 0; animation: festive-twinkle 1.9s ease-in-out infinite alternate; }
+.fresh-home .festive-lights i:first-child {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 144 30'%3E%3Cpath fill='%2347785f' d='M22 8h4v3.4h-4zM118 8h4v3.4h-4z'/%3E%3Cellipse cx='24' cy='16' rx='3.4' ry='4.6' fill='%23f6bb83'/%3E%3Cellipse cx='120' cy='16' rx='3.4' ry='4.6' fill='%23f6efd8'/%3E%3C/svg%3E") repeat-x 50% 0 / 144px 30px;
+}
+.fresh-home .festive-lights i:last-child {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 144 30'%3E%3Cpath fill='%2347785f' d='M70 14.4h4v3.4h-4z'/%3E%3Cellipse cx='72' cy='22.4' rx='3.4' ry='4.6' fill='%23e4eeb2'/%3E%3C/svg%3E") repeat-x 50% 0 / 144px 30px;
+  animation-delay: -1.9s;
+}
+@keyframes festive-twinkle { from { opacity: 1; } to { opacity: .4; } }
+/* room for the lights, and air between them and the headline (less on a short screen, so the first screen still fits) */
+.is-festive .fresh-home .opening-inner { padding-top: clamp(48px, 8vh, 74px); }
+@media (max-width: 760px) { .is-festive .fresh-home .opening-inner { padding-top: 52px; } }
+@media (prefers-reduced-motion: reduce) {
+  .fresh-home .festive-lights i { animation: none; }
 }

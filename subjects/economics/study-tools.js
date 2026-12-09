@@ -31,8 +31,12 @@ function mockSummary(state) {
     ids:state.mode==='p1'?state.ids:[], evidence:state.evidence, corrections:snapshotMockCorrections(state)};
 }
 
-function fixedMockKey({mode, paper}) {
-  if ((mode === 'p1' || mode === 'p2') && paper > 0) return mode + '-' + paper;
+function fixedMockKey({mode, paper, ids}) {
+  if (mode === 'p1' && paper > 0) {
+    const archive = ids && !ids.some(id => id.startsWith('0455-2027-P1-FORM-'));
+    return (archive ? 'archived-p1-' : 'p1-') + paper;
+  }
+  if (mode === 'p2' && paper > 0) return 'p2-' + paper;
   return mode === 'p2' ? 'p2-original' : null;
 }
 
@@ -167,7 +171,7 @@ function studyQueueKey(code) {
 
 function studyQueue(code) {
   const plan = revisionState(studyQueueKey(code),null) ?? suggestStudy(code);
-  const q = plan && questions.find(q=>q.id===plan.question && q.options);
+  const q = plan && (questions.find(q=>q.id===plan.question && q.options) ?? window.ECON.archivedQuestion(plan.question));
   const lesson = plan && lessons.find(l=>l.id===plan.lesson);
   if (!q || !lesson) return revisionHeading('Your revision','10-minute review','Open a practice topic to keep revising.')+
     link('Browse practice','#practice');
@@ -188,7 +192,7 @@ function studyQueue(code) {
   } else if (plan.step===2) {
     body = '<h2>3. Check your understanding</h2><form id="study-review-check"><p>'+escapeHtml(q.q)+'</p>'+
       (q.case?'<p>'+escapeHtml(q.case)+'</p>':'')+
-      q.options.map((option,i)=>'<label class="choice"><input name="answer" type="radio" value="'+i+'" required> '+escapeHtml(option)+'</label>').join('')+
+      EconPaper1View.stimulus(q) + EconPaper1View.radios(q, 'answer') +
       '<button class="primary">Check answer</button></form>';
   } else {
     const outcome = mcqOutcome(plan.answer,q.answer);

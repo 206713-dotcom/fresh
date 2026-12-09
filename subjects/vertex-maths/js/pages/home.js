@@ -1,13 +1,14 @@
-// Home, laid out like Elements' home page: a big centred title, the four levels as tiles, the student's day,
-// "How Vertex Maths works", then sections that pair a short text with a picture (the animated board, the problem
-// of the day) and one clear next step at the end. First visit (no level yet) asks for a level instead.
+// Home, laid out like Quilio's (the Chemistry site): a light title on the sky with the four levels and Start learning,
+// a still dot picture of a famous pattern beside it (pick another with the chips), a strip of numbers, the student's
+// day, the board, a problem and a formula to try, the olympiad, how a topic works and the four levels again.
 import {h, icon, ring, plural, fmtDate, fmtDur, uiPrefs, relDay} from '../ui.js';
 import {VERSION} from '../config.js';
 import {COURSES, COURSE_ORDER, courseTopics} from '../catalog.js';
 import {compileVideo, createStage} from '../video/engine.js';
 import {courseShort} from '../components/course.js';
-import {ART} from '../components/art.js';
-import {nextTopic, unitSummary, dueNow, continueWatching, watchNext, latestReport, reasonText, authoredCourseTopics, checkable} from '../components/progress.js';
+import {listedTopics} from '../topics.js';
+import {texBlock, rich} from '../tex.js';
+import {nextTopic, dueNow, continueWatching, watchNext, latestReport, reasonText, authoredCourseTopics} from '../components/progress.js';
 import {href} from '../router.js';
 import {GOAL} from '../store.js';
 // The contest problem bank (and the simulator, which uses it) is big, so it loads after the page shows:
@@ -127,95 +128,194 @@ function heroBoard(ctx) {
   return wrap;
 }
 
-/* behind the home title: a complete graph on seven points, and squares wrapped in a Fibonacci spiral (faint, still) */
-const K7 = (() => {
-  const pts = Array.from({length: 7}, (_, i) => [130 + 110 * Math.cos(-Math.PI / 2 + 2 * Math.PI * i / 7), 160 + 110 * Math.sin(-Math.PI / 2 + 2 * Math.PI * i / 7)].map(v => Math.round(v * 10) / 10));
-  let d = '';
-  for (let i = 0; i < 7; i++) for (let j = i + 1; j < 7; j++) d += `M${pts[i]}L${pts[j]}`;
-  return `<circle cx="130" cy="160" r="110"/><path d="${d}"/>${pts.map(p => `<circle class="d" cx="${p[0]}" cy="${p[1]}" r="3.2"/>`).join('')}`;
-})();
-const FIB = '<path d="M760 70h220v220H760zM980 70h136v136H980zM1032 206h84v84h-84zM980 238h52v52h-52zM980 206h32v32h-32z"/><path class="a" d="M760 290A220 220 0 0 1 980 70A136 136 0 0 1 1116 206A84 84 0 0 1 1032 290A52 52 0 0 1 980 238A32 32 0 0 1 1012 206"/>';
-const heroArt = () => h('div', {class: 'hm-art', 'aria-hidden': 'true', html: `<svg viewBox="0 0 1200 330" preserveAspectRatio="xMidYMid slice">${K7}${FIB}</svg>`});
-
-const STEPS = [
-  ['Watch', 'A narrated video writes each idea and contest problem out step by step, with captions.'],
-  ['Learn', 'Key facts, worked examples that explain every step, and the traps contests set.'],
-  ['Practise', 'Type your answers, from integers to expressions, and get real feedback. Reviews come back before you forget.'],
-  ['Compete', 'Contest problems in the style of AMC, UKMT, AIME and the IMO, with hints and full solutions.']
+/* ---- the picture beside the title: a famous pattern drawn as a cloud of dots (still; drawn again only on resize or a
+   new choice), as Quilio draws an orbital */
+const MODELS = [
+  {id: 'golden', chip: 'Golden angle', name: 'The golden angle', text: '1,500 seeds, each turned 137.5° from the last. Count the spirals: 21 one way, 34 the other. Fibonacci numbers.'},
+  {id: 'primes', chip: 'Primes', name: 'The Ulam spiral', text: 'Write 1, 2, 3, … in a square spiral and mark the primes. They gather on diagonals that nobody has fully explained. Red primes are one more than a multiple of 4.'},
+  {id: 'pascal', chip: 'Pascal', name: 'Pascal’s triangle, mod 2', text: 'Mark the odd numbers in 128 rows of Pascal’s triangle and Sierpiński’s triangle appears.'},
+  {id: 'cardioid', chip: '×2', name: 'Times two on a circle', text: 'Join each of 200 points round a circle to the point at twice its number. The lines wrap a cardioid.'}
 ];
-function howItWorks() {
-  return h('section', {class: 'hm-how', 'aria-labelledby': 'how-h'},
-    h('h2', {class: 'ax-h2 ax-c', id: 'how-h'}, 'How Vertex Maths works.'),
-    h('ol', {class: 'flow'}, STEPS.map(([t, x]) => h('li', null, h('b', null, t), h('span', null, x)))));
+// the two dot colours, indigo and crimson, read well on the sunset sky (js/intro.js uses the same two)
+const BLUE = '55, 48, 163', ORANGE = '190, 30, 70';
+function isPrime(n) { if (n < 2) return false; if (n % 2 === 0) return n === 2; for (let d = 3; d * d <= n; d += 2) if (n % d === 0) return false; return true; }
+/** The dots of a pattern in a W × H box: [x, y, radius, blue?, alpha]. The entrance film lands its dots on these. */
+function modelDots(id, W, H) {
+  const out = [], cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.46;
+  const dot = (x, y, rad, col, a) => out.push([x, y, rad, col === BLUE ? 1 : 0, a]);
+  if (id === 'golden') {
+    const N = 1500, step = R / Math.sqrt(N);
+    for (let n = 1; n <= N; n++) {
+      const rr = step * Math.sqrt(n), th = n * 2.39996323;
+      dot(cx + rr * Math.cos(th), cy + rr * Math.sin(th), (1.1 + 2.1 * rr / R) * Math.min(1, Math.max(0.5, R / 230)), n % 13 < 5 ? ORANGE : BLUE, 0.5 + 0.4 * rr / R);
+    }
+  } else if (id === 'primes') {
+    const S = 81, cell = (2 * R) / S;
+    let x = 0, y = 0, dx = 1, dy = 0, len = 1, run = 0, turns = 0;
+    for (let n = 1; n <= S * S; n++) {
+      if (isPrime(n)) dot(cx + x * cell, cy + y * cell, Math.max(1.1, cell * 0.46), n % 4 === 1 ? ORANGE : BLUE, 0.85);
+      x += dx; y += dy;
+      if (++run === len) { run = 0; [dx, dy] = [dy, -dx]; if (++turns % 2 === 0) len++; }
+    }
+  } else if (id === 'pascal') {
+    const rows = 128, s = (2 * R) / rows, top = cy - rows * s * 0.433;
+    for (let n = 0; n < rows; n++) for (let k = 0; k <= n; k++) {
+      if ((k & (n - k)) === 0) dot(cx + (k - n / 2) * s, top + n * s * 0.866, Math.max(0.9, s * 0.42), n % 32 > 15 ? ORANGE : BLUE, 0.78);
+    }
+  } else {
+    for (let i = 0; i < 200; i++) dot(cx + R * Math.cos(-Math.PI / 2 + 2 * Math.PI * i / 200), cy + R * Math.sin(-Math.PI / 2 + 2 * Math.PI * i / 200), 1.8, i % 25 === 0 ? ORANGE : BLUE, 0.85);
+  }
+  return out;
+}
+function drawModel(cv, id) {
+  const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+  const W = Math.max(1, Math.round(r.width)), H = Math.max(1, Math.round(r.height));
+  cv.width = W * dpr; cv.height = H * dpr;
+  const g = cv.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, W, H);
+  if (id === 'cardioid') {
+    const N = 200, cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.46, P = i => [cx + R * Math.cos(-Math.PI / 2 + 2 * Math.PI * i / N), cy + R * Math.sin(-Math.PI / 2 + 2 * Math.PI * i / N)];
+    g.strokeStyle = `rgba(${BLUE}, 0.32)`; g.lineWidth = 0.8; g.beginPath();
+    for (let i = 0; i < N; i++) { const [x1, y1] = P(i), [x2, y2] = P((2 * i) % N); g.moveTo(x1, y1); g.lineTo(x2, y2); }
+    g.stroke();
+  }
+  for (const [x, y, rad, blue, a] of modelDots(id, W, H)) { g.fillStyle = `rgba(${blue ? BLUE : ORANGE}, ${a})`; g.beginPath(); g.arc(x, y, rad, 0, 6.2832); g.fill(); }
+}
+function heroModel(ctx) {
+  const cv = h('canvas', {class: 'qh-cv', role: 'img'});
+  const name = h('p', {class: 'qh-mname'});
+  const chips = h('div', {class: 'qh-chips', role: 'group', 'aria-label': 'Choose a pattern'});
+  let cur = uiPrefs.get('homeModel', 'golden');
+  if (!MODELS.some(m => m.id === cur)) cur = 'golden';
+  const show = id => {
+    cur = id; uiPrefs.set('homeModel', id);
+    const m = MODELS.find(x => x.id === id);
+    cv.setAttribute('aria-label', `${m.name}: ${m.text}`);
+    name.replaceChildren(h('b', null, m.name), m.text);
+    for (const b of chips.children) b.setAttribute('aria-pressed', String(b.dataset.m === id));
+    drawModel(cv, id);
+  };
+  chips.append(...MODELS.map(m => h('button', {type: 'button', dataset: {m: m.id}, 'aria-pressed': 'false', on: {click: () => show(m.id)}}, m.chip)));
+  const box = h('div', {class: 'qh-model'}, h('div', {class: 'qh-cvbox'}, cv), h('div', {class: 'qh-mctl'}, name, chips));
+  requestAnimationFrame(() => show(cur));
+  // the entrance film (js/intro.js) lands on this pattern: where it is and its dots
+  window.VXHero = () => { const r = cv.getBoundingClientRect(); return {rect: r, dots: modelDots(cur, Math.round(r.width), Math.round(r.height))}; };
+  ctx.onCleanup(() => { delete window.VXHero; });
+  let w = 0;
+  const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(es => { const nw = Math.round(es[0].contentRect.width); if (nw && nw !== w) { w = nw; drawModel(cv, cur); } }) : null;
+  ro?.observe(cv);
+  ctx.onCleanup(() => ro?.disconnect());
+  return box;
 }
 
-/** The four levels, as tiles: the student's own first. A tile opens its topics, choosing that level. */
-function levelTiles(s, store, go) {
-  const order = s.courseId ? [s.courseId, ...COURSE_ORDER.filter(id => id !== s.courseId)] : COURSE_ORDER;
-  return h('div', {class: 'lv-tiles'}, order.map(id => {
-    const c = COURSES[id], list = courseTopics(id);
-    const mastered = list.filter(t => s.topics?.[t.id]?.mastered).length;
-    const mine = id === s.courseId;
-    const next = mine ? nextTopic(s, id) : null;
-    const open = () => { if (!mine) store.setCourse(id); go('#/topics'); };
-    return h('button', {type: 'button', class: `lv${mine ? ' is-mine' : ''}`, dataset: {course: id}, on: {click: open}},
-      h('span', {class: 'lv-art', html: ART[id] || ''}),
-      h('span', {class: 'lv-k'}, c.tier),
-      h('span', {class: 'lv-t'}, c.label),
-      h('span', {class: 'lv-u'}, `${list.length} topics${mastered ? ` · ${mastered} mastered` : ''}`),
-      h('span', {class: 'lv-bar', 'aria-hidden': 'true'}, h('i', {style: `width:${list.length ? (mastered / list.length * 100).toFixed(1) : 0}%`})),
-      h('span', {class: 'lv-go'}, mine ? (next ? `Continue with ${next.meta?.title ?? 'your next topic'}` : 'Open your topics') : 'Choose this level', icon('chevron', 15)));
+const hue = id => `hue-${id}`;
+/** The four levels as small cards (Quilio's stage picker). One opens its topics, choosing that level. */
+function stagePick(s, store, go) {
+  return h('div', {class: 'stage-pick'}, COURSE_ORDER.map(id => {
+    const c = COURSES[id];
+    return h('button', {type: 'button', class: `${hue(id)}${id === s.courseId ? ' is-mine' : ''}`, 'aria-pressed': String(id === s.courseId),
+      on: {click: () => { if (id !== s.courseId) store.setCourse(id); go('#/topics'); }}},
+      h('b', null, c.label), h('i', null, c.tier.split(' · ')[0]), h('i', null, plural(courseTopics(id).length, 'topic')));
   }));
 }
 
-/** "Videos that write every step": the animated board, with Continue watching and Watch next beside it. */
-function videoSplit(s, ctx) {
+/** A strip of numbers, as Quilio's (lectures, topics, concepts, questions…). The bank's numbers fill in once it loads. */
+function strip() {
+  const all = listedTopics();
+  const vids = all.filter(t => t.video);
+  const mins = Math.round(vids.reduce((a, t) => a + (t.video.dur || t.video.est || 0), 0) / 60);
+  const cell = (n, label) => h('div', null, h('b', {class: 'tnum'}, n), h('span', null, label));
+  const probs = h('b', {class: 'tnum'}, '300+'), comps = h('b', {class: 'tnum'}, '8'), proofs = h('b', {class: 'tnum'}, '—');
+  bank().then(({PROBLEMS, CONTESTS}) => {
+    probs.textContent = PROBLEMS.length.toLocaleString('en-GB');
+    comps.textContent = String(CONTESTS.length);
+    proofs.textContent = String(PROBLEMS.filter(p => p.format === 'proof').length);
+  }).catch(() => {});
+  return h('div', {class: 'hm-strip'},
+    cell(String(all.length), 'topics, in order'), cell(String(vids.length), 'narrated videos'), cell(mins.toLocaleString('en-GB'), 'minutes of video'),
+    h('div', null, probs, h('span', null, 'contest problems')), h('div', null, comps, h('span', null, 'competitions covered')), h('div', null, proofs, h('span', null, 'olympiad proofs')));
+}
+
+const secHead = (kick, title, text, id) => h('header', null, h('p', {class: 'kicker'}, kick), h('h2', {id}, title), text ? h('p', null, text) : null);
+
+/** The board: the silent animation, with Continue watching and Watch next beside it. */
+function boardSection(s, ctx) {
   const links = [];
   const cw = s.courseId ? continueWatching(s, uiPrefs.get('lastVideo')) : null;
   if (cw) {
     const total = cw.meta?.video?.dur || cw.meta?.video?.est || 0;
-    links.push(h('li', null, h('a', {href: href('topic', {id: cw.id, tab: 'watch'})},
-      h('span', {class: 'll-t'}, cw.meta?.title ?? cw.id, ' ', icon('chevron', 15)),
-      h('span', {class: 'll-k'}, `Continue watching · from ${fmtDur(cw.t)}${total ? ` of ${fmtDur(total)}` : ''}`))));
+    links.push(h('a', {class: 'hm-link', href: href('topic', {id: cw.id, tab: 'watch'})}, h('small', null, `Continue watching · from ${fmtDur(cw.t)}${total ? ` of ${fmtDur(total)}` : ''}`), h('span', null, cw.meta?.title ?? cw.id)));
   }
   const wn = s.courseId ? watchNext(s, s.courseId, {exclude: cw?.id ?? null}) : null;
   if (wn) {
     const len = wn.meta.video?.dur || wn.meta.video?.est || 0;
-    links.push(h('li', null, h('a', {href: href('topic', {id: wn.meta.id, tab: 'watch'})},
-      h('span', {class: 'll-t'}, wn.meta.title, ' ', icon('chevron', 15)),
-      h('span', {class: 'll-k'}, `Watch next${len ? ` · ${fmtDur(len)}` : ''}`))));
+    links.push(h('a', {class: 'hm-link', href: href('topic', {id: wn.meta.id, tab: 'watch'})}, h('small', null, `Watch next${len ? ` · ${fmtDur(len)}` : ''}`), h('span', null, wn.meta.title)));
   }
-  links.push(h('li', null, h('a', {href: '#/topics'}, h('span', {class: 'll-t'}, 'Every topic ', icon('chevron', 15)), h('span', {class: 'll-k'}, 'Number theory, algebra, counting, geometry'))));
-  return h('section', {class: 'ax-sec', 'aria-labelledby': 'vid-h'},
-    h('div', {class: 'ax-split'},
-      h('div', {class: 'ax-copy'},
-        h('h2', {class: 'ax-h2', id: 'vid-h'}, 'Videos that', h('br'), 'write every step.'),
-        h('p', {class: 'ax-p'}, 'Each idea is drawn and written out as it is explained, then the video stops so you can try the next step first.'),
-        h('ul', {class: 'lect-links'}, links)),
-      heroBoard(ctx)));
+  links.push(h('a', {class: 'hm-link', href: '#/topics'}, h('small', null, 'Number theory, algebra, counting, geometry, proof'), h('span', null, 'Every topic')));
+  links.push(h('a', {class: 'hm-link', href: '#/lab'}, h('small', null, 'Move a slider and watch the idea respond'), h('span', null, 'Maths Lab')),
+    h('a', {class: 'hm-link', href: '#/formulas'}, h('small', null, 'Every formula and fact, with flashcards'), h('span', null, 'Toolkit')));
+  return h('section', {class: 'hm-sec', 'aria-labelledby': 'vid-h'},
+    secHead('Narrated videos', 'Watch every step being written.', 'Each idea is drawn and written out as it is explained, and the video stops so you can try the next step first.', 'vid-h'),
+    h('div', {class: 'hm-board panel'}, heroBoard(ctx), h('div', {class: 'hm-links'}, links)));
 }
 
-/** Contest problems: the problem of the day on a light card, with the competitions beside it. */
-function contestSection(s) { return later(b => contestSectionNow(s, b)); }
-function contestSectionNow(s, {PROBLEMS, CONTESTS, cp}) {
-  const p = featured({PROBLEMS, cp});
-  const c = CONTESTS.find(x => x.id === p.contest);
-  const done = PROBLEMS.filter(x => cp.statusOf(x.id)).length;
-  return h('section', {class: 'ax-sec', 'aria-labelledby': 'cp-h'},
-    h('div', {class: 'ax-split is-flip'},
-      h('div', {class: 'ax-copy'},
-        h('h2', {class: 'ax-h2', id: 'cp-h'}, 'Contest problems,', h('br'), 'with hints.'),
-        h('p', {class: 'ax-p'}, `${Math.floor(PROBLEMS.length / 10) * 10}+ original problems in the style of real papers, each with hints and a full solution. You have done ${done}.`),
-        h('ul', {class: 'chip-list ax-chips'}, CONTESTS.map(x => h('li', null, h('a', {class: 'fchip', href: href('contest', {id: x.id})}, x.name)))),
-        h('ul', {class: 'lect-links'},
-          h('li', null, h('a', {href: '#/problems'}, h('span', {class: 'll-t'}, 'All problems ', icon('chevron', 15)), h('span', {class: 'll-k'}, `${done} of ${PROBLEMS.length} done`))),
-          h('li', null, h('a', {href: '#/mock'}, h('span', {class: 'll-t'}, 'Contest simulator ', icon('chevron', 15)), h('span', {class: 'll-k'}, 'Timed papers, scored with the real rules'))),
-          h('li', null, h('a', {href: '#/imo'}, h('span', {class: 'll-t'}, 'IMO prep ', icon('chevron', 15)), h('span', {class: 'll-k'}, 'Learn to write a proof'))))),
-      h('a', {class: 'demo-card feat', href: href('problem', {id: p.id})},
-        h('p', {class: 'demo-k'}, 'Problem of the day · ', p.track || c?.name),
-        h('h3', {class: 'demo-t'}, p.title),
-        h('p', {class: 'feat-prompt demo-q', html: p.prompt}),
-        h('span', {class: 'btn btn-primary'}, 'Try this problem'))));
+/** "Can you get this one?" (the problem of the day) beside "Meet a formula" (a key fact from a topic of the day). */
+function dayDuo(s) {
+  const day = Math.floor(Date.now() / 864e5);
+  const pool = (s.courseId ? courseTopics(s.courseId) : listedTopics()).filter(t => !t.stub && t.keyFacts?.length);
+  const t = pool.length ? pool[day % pool.length] : null;
+  const f = t ? t.keyFacts[day % t.keyFacts.length] : null;
+  const formula = h('article', {class: 'hm-card panel'},
+    h('header', null, h('p', {class: 'kicker'}, 'One formula'), h('h2', null, 'Meet a formula.')),
+    t && f ? [h('p', {class: 'hm-q-from'}, t.title), h('div', {class: 'hm-fx', html: texBlock(f.tex)}), h('p', {class: 'hm-note', html: rich(f.label)}),
+      h('div', {class: 'hm-row'}, h('a', {class: 'btn btn-secondary btn-sm', href: href('topic', {id: t.id, tab: 'learn'})}, 'Open the notes'), h('a', {class: 'btn btn-ghost btn-sm', href: '#/formulas'}, 'Toolkit'))]
+      : h('p', {class: 'hm-note'}, 'Every formula you need, in the toolkit.'));
+  const problem = later(({PROBLEMS, CONTESTS, cp}) => {
+    const p = featured({PROBLEMS, cp});
+    const c = CONTESTS.find(x => x.id === p.contest);
+    return h('article', {class: 'hm-card panel', 'aria-labelledby': 'cp-h'},
+      h('header', null, h('p', {class: 'kicker'}, 'One problem'), h('h2', {id: 'cp-h'}, 'Can you get this one?')),
+      h('p', {class: 'hm-q-from'}, `Problem of the day · ${p.track || c?.name || ''}`),
+      h('h3', {class: 'hm-q-t'}, p.title),
+      h('div', {class: 'hm-q-text feat-prompt', html: p.prompt}),
+      h('div', {class: 'hm-row'}, h('a', {class: 'btn btn-primary btn-sm', href: href('problem', {id: p.id})}, 'Try this problem'), h('a', {class: 'btn btn-ghost btn-sm', href: '#/problems'}, 'All problems')));
+  });
+  return h('section', {class: 'hm-sec hm-two', 'aria-label': 'A problem and a formula'}, problem, formula);
+}
+
+function olympiadCard() {
+  return later(({PROBLEMS, CONTESTS}) => h('section', {class: 'hm-card panel hm-oly', 'aria-labelledby': 'oly-h'},
+    h('header', null, h('p', {class: 'kicker'}, 'Contests and olympiads'), h('h2', {id: 'oly-h'}, 'Ready for the olympiad?')),
+    h('p', {class: 'hm-note'}, `${CONTESTS.length} competitions from Kangaroo to the IMO, each with its rules and links to the official papers; ${PROBLEMS.length} original problems with hints and worked solutions; timed mock papers scored with the real rules; and a course in writing olympiad proofs.`),
+    h('div', {class: 'hm-row'}, ...[['Competitions', '#/competitions'], ['Contest problems', '#/problems'], ['Contest simulator', '#/mock'], ['IMO prep', '#/imo'], ['Speed drill', '#/drill']]
+      .map(([l, u]) => h('a', {class: 'chip', href: u}, l)))));
+}
+
+const STEPS = [
+  ['Watch', 'A narrated video writes the idea out step by step, with captions.'],
+  ['Learn', 'Key facts, worked examples that say why at every step, and the traps.'],
+  ['Practise', 'Type your answer, from a number to an expression, and see what went wrong.'],
+  ['Quick check', 'Five questions to show it has stuck. Reviews come back before you forget.'],
+  ['Compete', 'Contest problems on the same idea, with hints and full solutions.']
+];
+function howItWorks() {
+  return h('section', {class: 'hm-sec', 'aria-labelledby': 'how-h'},
+    secHead('Inside every topic', 'How a topic works.', null, 'how-h'),
+    h('ol', {class: 'hm-how'}, STEPS.map(([t, x], i) => h('li', null, h('b', null, String(i + 1)), h('h3', null, t), h('p', null, x)))));
+}
+
+/** "Start where you are": the four levels with your progress in each. */
+function stages(s, store, go) {
+  return h('section', {class: 'hm-sec', 'aria-labelledby': 'stg-h'},
+    secHead('Four levels, one straight path', 'Start where you are.', null, 'stg-h'),
+    h('div', {class: 'hm-stages'}, COURSE_ORDER.map(id => {
+      const c = COURSES[id], list = courseTopics(id);
+      const m = list.filter(t => s.topics?.[t.id]?.mastered).length;
+      return h('button', {type: 'button', class: `hm-stage panel ${hue(id)}${id === s.courseId ? ' is-mine' : ''}`, on: {click: () => { if (id !== s.courseId) store.setCourse(id); go('#/topics'); }}},
+        h('b', null, c.label), h('span', null, c.tier), h('span', {class: 'meter', 'aria-hidden': 'true'}, h('i', {style: `--v:${list.length ? (m / list.length * 100).toFixed(1) : 0}%`})),
+        h('small', null, `${plural(list.length, 'topic')} · ${m} mastered${id === s.courseId ? ' · your level' : ''}`));
+    })));
 }
 
 export async function render(view, ctx) {
@@ -226,34 +326,30 @@ export async function render(view, ctx) {
   const rep = course ? latestReport(s, s.courseId) : null;
   const next = course ? nextTopic(s, s.courseId) : null;
 
-  // ---- the title, then the student's day, then the four levels
-  const hero = h('section', {class: 'hm', 'aria-labelledby': 'hero-h'}, heroArt(),
-    h('div', {class: 'hm-in'},
-      h('h1', {class: 'ax-word', id: 'hero-h'}, 'Vertex Maths'),
-      h('p', {class: 'ax-tag'}, 'Think like a problem solver.'),
-      h('p', {class: 'hm-sub'}, 'Train for AMC, UKMT, AIME, Kangaroo and the olympiads. Narrated videos, practice that checks what you type, contest problems with hints, and a level test that shows you where to start.')));
-  const inner = hero.lastChild;
-  if (!course) {
-    inner.append(h('div', {class: 'choose'},
-      h('p', {class: 'choose-t'}, 'Start by choosing your level.'),
-      h('p', {class: 'choose-s'}, 'Junior, Intermediate, Senior or Olympiad. It picks your topics, level test and toolkit, and you can change it any time.'),
-      h('button', {type: 'button', class: 'btn btn-primary', on: {click: () => ctx.openCourse()}}, 'Choose my level')));
-  } else {
-    const ctas = h('div', {class: 'quick'});
-    if (!rep) ctas.append(h('a', {class: 'btn btn-primary', href: '#/test'}, 'Find your level'));
-    else if (next) ctas.append(h('a', {class: 'btn btn-primary', href: href('topic', {id: next.id})}, 'Continue: ', next.meta?.title ?? next.id));
-    else ctas.append(h('a', {class: 'btn btn-primary', href: '#/path'}, 'See my path'));
-    ctas.append(h('a', {class: 'btn btn-secondary', href: '#/topics'}, 'Browse topics'), h('a', {class: 'btn btn-secondary', href: '#/problems'}, 'Contest problems'));
-    inner.append(ctas);
-  }
-  inner.append(levelTiles(s, store, ctx.go));
-  view.append(hero);
+  // ---- the title on the sky
+  const start = next ? h('a', {class: 'btn btn-primary', href: href('topic', {id: next.id})}, rep || s.topics?.[next.id] ? 'Continue learning ' : 'Start learning ', icon('arrow', 16))
+    : course ? h('a', {class: 'btn btn-primary', href: '#/topics'}, 'Start learning ', icon('arrow', 16))
+      : h('button', {type: 'button', class: 'btn btn-primary', on: {click: () => ctx.openCourse()}}, 'Start learning ', icon('arrow', 16));
+  view.append(h('section', {class: 'qh', 'aria-labelledby': 'hero-h'},
+    h('div', {class: 'qh-copy'},
+      h('p', {class: 'eyebrow'}, 'Competition maths · from Junior to Olympiad'),
+      h('h1', {id: 'hero-h'}, 'Think like a', h('br'), 'problem solver.'),
+      h('p', {class: 'qh-lede'}, 'Every idea in order. Every contest trick explained. Every answer checked as you type it.'),
+      stagePick(s, store, ctx.go),
+      h('div', {class: 'qh-cta'}, start,
+        rep ? h('a', {class: 'btn btn-secondary', href: '#/test/result/0'}, 'Your level test') : h('a', {class: 'btn btn-secondary', href: '#/test'}, 'Find your level'),
+        h('a', {class: 'btn btn-secondary', href: '#/problems'}, 'Contest problems')),
+      next ? h('p', {class: 'qh-next'}, 'Next for you: ', h('a', {href: href('topic', {id: next.id})}, next.meta?.title ?? next.id), ` · ${reasonText(next)}`) : null),
+    heroModel(ctx)));
 
+  const more = h('div', {class: 'home-more'});
+  view.append(more);
+  more.append(strip());
   const news = whatsNew();
-  if (news) view.append(h('div', {class: 'hm-band'}, news));
+  if (news) more.append(news);
 
   if (course) {
-    // ---- today: goal, streak, reviews, the next step and the level test, as one row of tiles
+    // ---- today: goal, streak, reviews, the next step and the level test
     const st = store.streak();
     const due = dueNow(s);
     const dueN = due.topics.length + due.mistakes.length;
@@ -289,50 +385,23 @@ export async function render(view, ctx) {
         h('h2', {id: 'tc-h'}, 'Find your level'),
         h('p', {class: 'muted'}, 'A 15–20 minute adaptive test. It recommends a level, estimates your award band and builds your study path.'),
         h('a', {class: 'btn btn-primary', href: '#/test'}, 'Start the level test'));
-    const band = h('section', {class: 'hm-band', 'aria-label': 'Your day'},
+    const day = h('section', {class: 'hm-sec', 'aria-labelledby': 'day-h'},
+      secHead(`${course.label} · ${courseShort(s.courseId)}`, 'Your day.', null, 'day-h'),
       h('div', {class: 'home-row'}, today, testCard),
       later(b => b.dailyCard(ctx)));
     const ck = startChecklist(s);
-    if (ck) band.append(ck);
-    view.append(band);
+    if (ck) day.append(ck);
+    more.append(day);
   }
 
-  view.append(howItWorks());
-  view.append(videoSplit(s, ctx));
+  more.append(boardSection(s, ctx), dayDuo(s), olympiadCard(), howItWorks(), stages(s, store, ctx.go));
 
-  if (course) {
-    // ---- the units of this level, each with its mastery
-    const units = unitSummary(s, s.courseId);
-    const total = courseTopics(s.courseId).length;
-    view.append(h('section', {class: 'ax-sec hm-units', 'aria-labelledby': 'units-h'},
-      h('div', {class: 'ax-head'}, h('h2', {class: 'ax-h2', id: 'units-h'}, 'Your units.'),
-        h('p', {class: 'ax-p'}, `${courseShort(s.courseId)} · ${plural(total, 'topic')}. `, h('a', {href: '#/topics'}, 'All topics ', icon('chevron', 15)))),
-      h('ul', {class: 'units'}, units.map(u => h('li', null,
-        h('div', {class: `unit-card tone-${u.tone}`},
-          h('span', {class: 'unit-band', 'aria-hidden': 'true'}),
-          h('span', {class: 'unit-main'},
-            h('a', {class: 'unit-link', href: href('topics', {unit: u.unit})}, h('strong', {class: 'unit-name'}, u.name)),
-            h('span', {class: 'muted small'}, plural(u.topics.length, 'topic'), u.authored < u.topics.length ? ` · ${u.authored} ready` : ''),
-            u.topics.some(checkable) ? h('a', {class: 'unit-check', href: href('unit-check', {unit: u.unit}), 'aria-label': `Check this unit: ${u.name}`}, icon('clipboard', 14), h('span', null, 'Check this unit')) : null),
-          h('span', {class: 'unit-side'},
-            ring(u.avg, {size: 44, stroke: 5, label: `${u.name}: ${Math.round(u.avg * 100)}% average mastery`, tone: 'ring-tone', text: `${Math.round(u.avg * 100)}%`}),
-            h('span', {class: 'unit-mastered small muted tnum', title: 'Topics mastered'}, `${u.mastered}/${u.topics.length} ★`))))))));
-  }
-
-  view.append(contestSection(s));
-
-  // ---- the end: one clear next step
-  view.append(h('section', {class: 'ax-end'},
-    h('h2', {class: 'ax-h2 ax-c'}, next ? 'Pick up where you left off.' : course ? 'Find your level.' : 'Start with a level.'),
-    h('div', {class: 'ax-cta'},
-      next ? h('a', {class: 'btn btn-primary btn-lg', href: href('topic', {id: next.id})}, next.meta?.title ?? 'Next topic')
-        : course ? h('a', {class: 'btn btn-primary btn-lg', href: '#/test'}, 'Start the level test')
-          : h('button', {type: 'button', class: 'btn btn-primary btn-lg', on: {click: () => ctx.openCourse()}}, 'Choose my level'),
-      h('a', {class: 'ax-link', href: '#/drill'}, 'Speed drill ', icon('chevron', 15)),
-      h('a', {class: 'ax-link', href: '#/lab'}, 'Maths Lab ', icon('chevron', 15)),
-      h('a', {class: 'ax-link', href: '#/competitions'}, 'Competitions ', icon('chevron', 15))),
-    rep ? h('p', {class: 'ax-local'}, `Last level test: ${fmtDate(rep.at)} · ${plural(rep.n, 'question')}.`) : null,
-    h('p', {class: 'ax-local'}, 'No account and no sign-in. Your progress stays in this browser.')));
+  // ---- the foot: every part of the site, as Quilio's
+  more.append(h('nav', {class: 'hm-foot', 'aria-label': 'Everything on Vertex Maths'},
+    ...[['Topics', '#/topics'], ['Level test', '#/test'], ['My path', '#/path'], ['Review', '#/review'], ['Toolkit', '#/formulas'], ['Contest problems', '#/problems'],
+      ['Contest simulator', '#/mock'], ['Speed drill', '#/drill'], ['Competitions', '#/competitions'], ['IMO prep', '#/imo'], ['Maths Lab', '#/lab'], ['Gear', '#/gear'], ['Me', '#/me']]
+      .map(([l, u]) => h('a', {href: u}, l))),
+  h('p', {class: 'hm-local'}, rep ? `Last level test: ${fmtDate(rep.at)} · ${plural(rep.n, 'question')}. ` : '', 'No account and no sign-in. Your progress stays in this browser.'));
 }
 
 
