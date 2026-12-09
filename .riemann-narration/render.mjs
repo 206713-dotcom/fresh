@@ -4,6 +4,7 @@
 // Setup once: bash .riemann-narration/setup.sh (KOKORO=<folder>, default /home/user/rhnarr).
 // Run from the repo root: node .riemann-narration/render.mjs   → riemann/audio/film.json here, film.mp3 in $KOKORO/out/
 // The MP3 goes to the media repo (Junyi-chai/fresh-media) at riemann/audio/film.mp3, never into Fresh.
+// With --intro it records the story film (riemann/js/rh-intro.js, say-intro.js) instead: intro.json here, intro.mp3 there.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -12,16 +13,22 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const KOK = (process.env.KOKORO || '/home/user/rhnarr').replace(/\/?$/, '/'), CACHE = KOK + 'cache/', OUT = KOK + 'out/';
-const VOICE = 'af_heart', SPEED = 1.0, RATE = 24000;
-const LEAD = 0.6, GAP = 0.55, MIN = 2.6, TAIL = 0.9;   // first line at 0.6 s, as without sound; each caption at least 2.6 s
+const INTRO = process.argv.includes('--intro');
+const F = INTRO ? { js: 'rh-intro.js', api: 'RHIntro', say: './say-intro.js', name: 'intro' } : { js: 'rh-film.js', api: 'RHFilm', say: './say.js', name: 'film' };
+const VOICE = 'af_heart', SPEED = INTRO ? 0.94 : 1.0, RATE = 24000;   // the story is told a little slower, with longer pauses
+const LEAD = 0.6, GAP = INTRO ? 0.85 : 0.55, MIN = 2.6, TAIL = INTRO ? 1.4 : 0.9;   // first line at 0.6 s, as without sound; each caption at least 2.6 s
 
 // the film's captions, read as the page reads them
 globalThis.window = globalThis; globalThis.self = globalThis; globalThis.document = { currentScript: { src: 'x' } };
-require(ROOT + 'riemann/js/rh-math.js'); require(ROOT + 'riemann/js/rh-film.js');
-const SCENES = window.RHFilm.scenes, SAY = require('./say.js'), sig = window.RHFilm.sig();
-if (SAY.length !== SCENES.length) throw Error('say.js has ' + SAY.length + ' chapters, the film ' + SCENES.length);
+require(ROOT + 'riemann/js/rh-math.js'); require(ROOT + 'riemann/js/' + F.js);
+const SCENES = window[F.api].scenes, SAY = require(F.say), sig = window[F.api].sig();
+if (SAY.length !== SCENES.length) throw Error(F.say + ' has ' + SAY.length + ' chapters, the film ' + SCENES.length);
 // names the voice would get wrong
-const NAMES = [[/\bEuler/g, 'Oiler'], [/\bRiemann/g, 'Reeman'], [/\bGauss/g, 'Gowss'], [/…/g, ','], [/[“”]/g, ''], [/’/g, "'"], [/\s+/g, ' ']];
+const STORY = INTRO ? [[/Göttingen/g, 'Gurtingen'], [/Breselenz/g, 'Brayzelents'], [/Lüneburg/g, 'Lewneburg'], [/Schmalfuss/g, 'Shmahlfoos'],
+  [/Legendre/g, 'Luhzhondruh'], [/Jacobi/g, 'Yakobee'], [/Dirichlet/g, 'Deereeklay'], [/Steiner/g, 'Shtyner'], [/Eisenstein/g, 'Eyezenshtine'],
+  [/Selasca/g, 'Selaska'], [/Maggiore/g, 'Majoray'], [/Biganzolo/g, 'Beegantsolo'], [/Siegel/g, 'Zeegel'], [/Elise Koch/g, 'Eleeza Kokh'],
+  [/Johanneum/g, 'Yohannayum'], [/\bGeorg\b/g, 'Gay org'], [/Friedrich/g, 'Freedrikh'], [/Bernhard/g, 'Bairnhart'], [/Ludwig/g, 'Loodvig']] : [];
+const NAMES = [...STORY, [/\bEuler/g, 'Oiler'], [/\bRiemann/g, 'Reeman'], [/\bGauss/g, 'Gowss'], [/…/g, ','], [/[“”]/g, ''], [/’/g, "'"], [/\s+/g, ' ']];
 const lines = SCENES.map((sc, i) => {
   if (SAY[i].length !== sc.caps.length) throw Error(`chapter ${i + 1}: ${sc.caps.length} captions, ${SAY[i].length} spoken lines`);
   return sc.caps.map((c, j) => {
@@ -61,13 +68,13 @@ for (const [i, ls] of lines.entries()) {
     const a = await speak(text); clips.push(a); starts.push(+at.toFixed(3));
     at += Math.max(MIN, a.length / RATE + GAP); words += text.split(/\s+/).length;
   }
-  const len = at - GAP + TAIL, buf = new Float32Array(Math.round(len * RATE));
+  const len = at - GAP + TAIL + (SCENES[i].hold || 0), buf = new Float32Array(Math.round(len * RATE));
   clips.forEach((a, j) => buf.set(a, Math.round(starts[j] * RATE)));
   pieces.push(buf); d.push(+(buf.length / RATE).toFixed(3)); c.push(starts);
   process.stdout.write(`\rchapter ${i + 1}/${lines.length}   `);
 }
 const N = pieces.reduce((a, p) => a + p.length, 0), track = new Float32Array(N); let o = 0; for (const p of pieces) { track.set(p, o); o += p.length; }
-const wav = OUT + 'film.tmp.wav', mp3 = OUT + 'film.mp3';
+const wav = OUT + F.name + '.tmp.wav', mp3 = OUT + F.name + '.mp3';
 writeFileSync(wav, Buffer.from(new RawAudio(track, RATE).toWav()));
 // two-pass loudness normalisation (−16 LUFS, limited so it never clips), then 24 kHz mono 48 kb/s MP3
 const pre = 'highpass=f=70,lowpass=f=11000';
@@ -77,5 +84,5 @@ const af = `${pre},loudnorm=I=-16:TP=-2.5:LRA=11:measured_I=${m.input_i}:measure
 execFileSync(FFMPEG, ['-nostdin', '-loglevel', 'error', '-y', '-i', wav, '-af', af, '-map_metadata', '-1', '-ac', '1', '-ar', String(RATE), '-c:a', 'libmp3lame', '-b:a', '48k', mp3]);
 rmSync(wav, { force: true });
 mkdirSync(ROOT + 'riemann/audio', { recursive: true });
-writeFileSync(ROOT + 'riemann/audio/film.json', JSON.stringify({ v: 1, voice: VOICE, speed: SPEED, sig, d, c }) + '\n');
+writeFileSync(ROOT + 'riemann/audio/' + F.name + '.json', JSON.stringify({ v: 1, voice: VOICE, speed: SPEED, sig, d, c }) + '\n');
 console.log(`\r${lines.length} chapters, ${(N / RATE / 60).toFixed(2)} min, ${words} words, in ${Math.round((Date.now() - t0) / 1000)} s → ${mp3}`);

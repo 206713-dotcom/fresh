@@ -308,7 +308,7 @@
   function start() {
     typeset();
     hero();
-    if (window.RHFilm) RHFilm.init($('.film'));
+    if (window.RHFilm) RHFilm.init($('#film .film'));
     lazy('#fig-pi', figPi); lazy('#fig-arrows', figArrows); lazy('#fig-z', figZ);
     lazy('#fig-explicit', figExplicit); lazy('#fig-hasse', figHasse); lazy('#fig-robin', figRobin);
     quiz(); bar();

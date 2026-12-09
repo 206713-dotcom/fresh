@@ -11,11 +11,12 @@
 <script src="../gis-points.js?v=13"></script>
 <link rel="stylesheet" href="../beyond/fonts.css?v=b3">
 <link rel="stylesheet" href="../beyond/katex-core.css?v=b3">
-<link rel="stylesheet" href="rh.css?v=3">
+<link rel="stylesheet" href="rh.css?v=5">
 <script defer src="../beyond/js/katex.min.js?v=b3"></script>
 <script defer src="js/rh-math.js?v=1"></script>
 <script defer src="js/rh-film.js?v=3"></script>
-<script defer src="js/rh-figs.js?v=2"></script>
+<script defer src="js/rh-intro.js?v=2"></script>
+<script defer src="js/rh-figs.js?v=3"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -23,6 +24,7 @@
   <a class="home" href="../" aria-label="Back to the Fresh homepage" title="Back to Fresh"><span class="arr" aria-hidden="true">←</span><img src="../fresh-bright.svg" width="28" height="28" alt=""><span>Fresh</span></a>
   <a class="brand" href="#top">The Riemann Hypothesis</a>
   <nav aria-label="Chapters">
+    <a href="#story">Story</a>
     <a href="#film">Film</a>
     <a href="#primes">Primes</a>
     <a href="#zeta">Zeta</a>
@@ -51,9 +53,33 @@
         <li><b>9</b><span>proofs, in full or sketched</span></li>
         <li><b>6</b><span>figures to play with</span></li>
       </ul>
-      <a class="go" href="#film">Watch the film <span aria-hidden="true">↓</span></a><a class="go ghost" href="#primes">Start reading</a>
+      <a class="go" href="#story">Watch the films <span aria-hidden="true">↓</span></a><a class="go ghost" href="#primes">Start reading</a>
     </div>
     <canvas class="hero-art" aria-label="The path traced by zeta of one half plus i t for t from 0 to 42, looping through the origin at each zero" role="img"></canvas>
+  </div>
+</section>
+
+<section class="film-sec intro-sec" id="story" aria-labelledby="story-title">
+  <div class="film film-intro" tabindex="-1">
+    <div class="film-head"><h2 id="story-title">Before the maths: Riemann’s story</h2><p>The history behind the hypothesis, and the man who wrote it. Narrated, with its own music and captions under the picture.</p></div>
+    <div class="film-stage">
+      <canvas aria-hidden="true"></canvas>
+      <p class="film-chap" aria-hidden="true"></p>
+      <button class="film-big" type="button"><span class="ring" aria-hidden="true">▶</span><b>Play: Riemann, the man and the question</b><small></small></button>
+      <div class="film-next" hidden><a class="go" href="#film">Next: the mathematics <span aria-hidden="true">↓</span></a><button class="go ghost" type="button" data-again>Watch again</button></div>
+    </div>
+    <p class="film-cap" aria-live="polite"></p>
+    <div class="film-bar">
+      <button type="button" data-play aria-label="Play">▶</button>
+      <span class="film-time">0:00 / 6:00</span>
+      <div class="film-track" role="slider" tabindex="0" aria-label="Position in the story film" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0"><span class="film-fill"></span><span class="film-knob"></span></div>
+      <button type="button" data-sound aria-pressed="true" aria-label="Sound on" hidden>🔊</button>
+      <button type="button" data-music aria-pressed="true" aria-label="Music on" title="Music">♪</button>
+      <button type="button" data-cc aria-pressed="true" aria-label="Captions">CC</button>
+      <button type="button" data-full aria-label="Full screen">⤢</button>
+    </div>
+    <ol class="film-chapters" aria-label="Story film scenes"></ol>
+    <p class="film-credit">Portraits: Bernhard Riemann, photograph, 1863; Carl Friedrich Gauss, painting by Christian Albrecht Jensen, 1840 (both public domain).</p>
   </div>
 </section>
 
