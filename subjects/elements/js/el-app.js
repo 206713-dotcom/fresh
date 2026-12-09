@@ -8,7 +8,7 @@
   const LECTURES = (EL.lectureIds = EL.topics.map((t) => t.id));
   const LEN = new Proxy(HAND, { get: (o, k) => o[k] || 10 });
   const VX_MEDIA = 'https://junyi-chai.github.io/fresh-media/subjects/elements/audio/vx/';
-  const V = (EL.V = '23');
+  const V = (EL.V = '24');
 
   /* written exercises for the lessons a generator cannot mark (proofs and constructions) */
   EL.written = {
@@ -180,6 +180,7 @@
           <h1 id="hero-h" class="ax-word">Elements</h1>
           <p class="ax-tag">Maths, from first principles.</p>
           <p class="hm-sub">Choose your course. Every lesson has a lecture, notes with worked examples, and practice that never runs out.</p>
+          ${chosen && EL.backLeft() ? (() => { const n = EL.backLeft(); return `<a class="resume wb-go" href="#back"><span class="resume-b"><span class="resume-k">Welcome back</span><span class="resume-t">${n} question${n === 1 ? '' : 's'} on lessons you studied before. Answer from memory first.</span></span>${chev}</a>`; })() : ''}
           ${chosen ? todayHtml() : `<div class="choose"><p class="choose-t">Start by choosing your courses.</p><p class="choose-s">IGCSE, Add Maths, A Level, Further, or any mix. It is saved in this browser, and you can change it any time.</p><a class="pill" href="#courses">Choose my courses</a></div>`}
           ${last ? `<a class="resume" href="#t/${last.id}"><span class="resume-b"><span class="resume-k">Continue where you left off</span><span class="resume-t">${esc(book(last.b).short)}, lesson ${EL.num(last.id)}: ${esc(last.title)}</span></span>${chev}</a>` : ''}
           <div class="courses${shown.length < 3 ? ' few' : ''}">${shown.map((b) => { const c = counts(b.id), n = nextIn(b.id); return `
@@ -312,6 +313,7 @@
         <p class="lp-num">Lesson ${EL.num(id)} · ${esc(t.ref)}</p>
         <h1 class="lp-t">${esc(t.title)}${EL.state(id) === 'qed' ? ' <span class="qed-mark" title="Mastered">∎</span>' : ''}</h1>
         <p class="lp-sum">${EL.mtext(t.s)}</p>
+        ${!EL.studied(id) && EL.back.fresh().length >= 3 ? `<p class="lp-much">You have started ${EL.back.fresh().length} new lessons today. New lessons stick better spread over a few days, so this one may be better left for tomorrow. <a href="#back">Review what you know instead</a>, or carry on if you like.</p>` : ''}
         <ol class="steps" role="tablist" aria-label="Steps in this lesson">${STEPS.map(([k, l, s], n) => `<li><a role="tab" href="#t/${id}/${k}" aria-selected="${k === tab}" class="step${k === tab ? ' on' : ''}${sp[k] ? ' done' : ''}${k === 'watch' && !hasLec ? ' off' : ''}"><span class="step-i">${sp[k] ? '✓' : n + 1}</span><span class="step-b"><b>${l}</b><small>${s}</small></span></a></li>`).join('')}</ol>
       </header>
       <div class="lb tab-${tab}">
@@ -387,6 +389,13 @@
         onAskEnd: () => { const box = $('#vx-ask'); if (box) { box.hidden = true; box.innerHTML = ''; } }
       });
       note.textContent = 'Space pauses; the arrow keys skip five seconds. Captions, speed and the transcript are in the player.';
+      /* sent from Welcome back after a question missed twice: start at the worked examples, with the way back */
+      let go = null; try { go = JSON.parse(sessionStorage.getItem('el-vx-go')); sessionStorage.removeItem('el-vx-go'); } catch (e) {}
+      if (go && go.id === t.id) {
+        const p = lecture;
+        p.settled().then(() => { const c = p.timeline && p.timeline.chapters.find((x) => x.title === go.ch); if (c && lecture === p) p.seek(c.t); });
+        note.innerHTML = 'The video starts at the worked examples. When you have watched one or two, <a href="#back">go back to your Welcome back questions</a> and try another.';
+      }
       if (play) lecture.play();
     }
     const fail = () => { if (host.isConnected) host.innerHTML = '<p class="loading">The lecture could not be loaded. Check your connection and reload the page.</p>'; };
@@ -625,7 +634,12 @@
       });
   }
 
-  const PAGE_T = { study: 'Study', test: 'Tests', plan: 'Plan', activity: 'Activity', courses: 'Your courses', frequency: 'Past-paper frequency' };
+  const PAGE_T = { back: 'Welcome back', study: 'Study', test: 'Tests', plan: 'Plan', activity: 'Activity', courses: 'Your courses', frequency: 'Past-paper frequency' };
+  /* the first time a visit reaches the home page, questions waiting on earlier lessons open first (Welcome back) */
+  function welcome() {
+    let shown = true; try { shown = sessionStorage.getItem('el-wb') === '1'; sessionStorage.setItem('el-wb', '1'); } catch (e) {}
+    return !shown && EL.my.chosen() && EL.backLeft() > 0;
+  }
   function route() {
     teardown();
     const view = $('#view'), h = location.hash.replace(/^#/, '').split('/');
@@ -635,6 +649,7 @@
     else if (h[0] === 't' && EL.byId[h[1]]) topicPage(view, h[1], h[2]);
     else if (h[0] === 'frequency') { sec = 'frequency'; frequencyPage(view, h[1]); }
     else if (PAGE_T[h[0]] && EL.pages[h[0]]) { sec = h[0]; EL.pages[h[0]](view, h[1], h[2], h[3]); }
+    else if (welcome()) { location.replace('#back'); return; }
     else home(view);
     const cur = h[0] === 'book' ? h[1] : h[0] === 't' && EL.byId[h[1]] ? EL.byId[h[1]].b : '';
     EL.act.at(cur || null);
@@ -645,6 +660,17 @@
     document.title = h[0] === 't' && EL.byId[h[1]] ? EL.byId[h[1]].title + ' · Elements' : h[0] === 'book' && book(h[1]) ? book(h[1]).title + ' · Elements' : sec ? PAGE_T[sec] + ' · Elements' : 'Elements · Mathematics';
     window.scrollTo(0, 0); const f = view.querySelector('h1'); if (f && h[0]) { f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); }
   }
+  /* not too much in one day: a calm note after an hour and after two hours of study (once each per day) */
+  function enough() {
+    const s = EL.act.get(EL.day()).s || 0, lv = s >= 7200 ? 2 : s >= 3600 ? 1 : 0;
+    const seen = EL.get('el-enough', {}); if (!lv || (seen.day === EL.day() && seen.lv >= lv) || document.body.classList.contains('gated') || $('.enough')) return;
+    EL.put('el-enough', { day: EL.day(), lv });
+    const n = document.createElement('div'); n.className = 'enough'; n.setAttribute('role', 'status');
+    n.innerHTML = `<p>${lv === 2 ? '<b>Two hours today.</b> That is plenty. Stop here and come back tomorrow: your Welcome back questions will be waiting.' : '<b>An hour of study today.</b> Well done. Your memory keeps working while you rest, so a break now helps more than another hour.'}</p><button type="button" class="pill quiet">OK</button>`;
+    n.querySelector('button').onclick = () => n.remove();
+    document.body.appendChild(n);
+  }
+  setInterval(enough, 60000); setTimeout(enough, 4000);
   window.addEventListener('hashchange', () => { if (!document.body.classList.contains('gated')) route(); });
   /* the screen colour buttons (in the bar and on the start screen) */
   const themeButtons = () => { const w = EL.theme.get() === 'light'; $$('.el-theme-b').forEach((b) => { b.setAttribute('aria-pressed', w); b.title = w ? 'Dark screen' : 'White screen'; b.setAttribute('aria-label', 'White screen'); }); };
