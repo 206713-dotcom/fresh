@@ -24,6 +24,7 @@ Fresh is a student-led organisation. These are the people who run it and the peo
 | Fresh team | Shared work | [Blueprint](https://gisfresh.me/subjects/design-and-technology/index.html#enter) · [Fresh Mathematics](https://gisfresh.me/subjects/mathematics.html) · [Fresh Sociology](https://gisfresh.me/subjects/sociology.html) · [Fresh SAT](https://gisfresh.me/subjects/sat/) · Freshly |
 | Luke Huang | UI Design | [Fresh](https://gisfresh.me/) |
 | Xiang YUAN | Function Design , Optimising , Study Tools, Developing | [Fresh](https://gisfresh.me/) · [Math question frequency organiser](https://gisfresh.me/subjects/elements/#frequency) |
+| Dylan LIAO | Optimising | [Fresh](https://gisfresh.me/) |
 
 Since 1958 was made by Team Concinendial: Semin Cheon (Managing Head), Ian Lee (Team Leader) and Junyi Chai (Advisor for mobile experience). The full list, site by site, is under [Who built what](#who-built-what).
 

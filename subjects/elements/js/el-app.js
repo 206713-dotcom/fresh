@@ -1,6 +1,6 @@
 /* Elements — the app. A course nav bar on every page; the home page (choose a course, then the lectures and a
    scroll-driven story); course pages (units in order, lessons in order); lesson pages that lead through
-   Watch → Learn → Practise. Routes: #home, #book/<course>, #frequency, #t/<lesson>[/watch|learn|practise]. */
+   Watch → Learn → Practise. Routes: #home, #book/<course>, #papers[/<course>] (also #frequency), #t/<lesson>[/watch|learn|practise]. */
 (function () {
   const EL = window.EL, $ = EL.$, $$ = EL.$$, esc = EL.esc;
   /* every lesson has a lecture: three drawn by hand, the rest built from the lesson by el-lectkit.js and played as ten-minute Vertex Maths videos (js/vx/) */
@@ -71,7 +71,7 @@
     const g = $('#gate'); if (!g) return;
     let asked = false, seen = false;
     try { asked = sessionStorage.getItem('el-film') === '1'; sessionStorage.removeItem('el-film'); seen = sessionStorage.getItem('el-in') === '1'; } catch (e) {}
-    if (!asked && (seen || /[?&]from=planner\b/.test(location.search) || location.hash.split('/')[0] === '#frequency')) { g.remove(); return; }   // a topic link from the Fresh Planner opens the lesson itself
+    if (!asked && (seen || /[?&]from=planner\b/.test(location.search) || ['#frequency', '#papers'].includes(location.hash.split('/')[0]))) { g.remove(); return; }   // a topic link from the Fresh Planner opens the lesson itself
     g.hidden = false;
     document.body.classList.add('gated');
     const enter = $('#gate-enter'), msg = $('#gate-msg'), load = $('#gate-load'), snd = $('#gate-sound');
@@ -617,28 +617,34 @@
   }
 
   /* ---------- router ---------- */
+  /* Past papers: how often each concept comes up in the real papers and what it is worth, with the papers and mark
+     schemes themselves (el-frequency.mjs), for IGCSE Extended, IGCSE Core or Add Maths. */
   function frequencyPage(view, course) {
-    const addMaths = course === 'am', core = course === 'core';
+    /* the course shown: the one in the link, else the student's own (IGCSE Extended, then Core, then Add Maths) */
+    const mine = (id) => !EL.my.chosen() || EL.my.has(id);
+    const c = ['ig', 'core', 'am'].includes(course) ? course : mine('ig') ? 'ig' : EL.my.has('ic') ? 'core' : EL.my.has('am') ? 'am' : 'ig';
+    const addMaths = c === 'am', core = c === 'core';
+    const tab = (id, label) => `<a class="pill${id === c ? '' : ' glass'}" href="#papers/${id}"${id === c ? ' aria-current="page"' : ''}>${label}</a>`;
     view.innerHTML = `
       <header class="cp">
-        <p class="cp-k">Cambridge IGCSE ${addMaths ? 'Additional Mathematics · 0606' : 'Mathematics · 0580'}</p>
-        <h1 class="cp-t">Past-paper frequency.</h1>
-        <p class="cp-sub">Check how important a concept is in the actual exam and how many marks it has been worth in recent years’ papers.</p>
-        <div class="cp-row"><a class="pill glass" href="#book/${addMaths ? 'am' : core ? 'ic' : 'ig'}">${addMaths ? 'Back to Add Maths' : core ? 'Back to IGCSE Core Mathematics' : 'Back to IGCSE Mathematics'}</a></div>
+        <p class="cp-k">Cambridge IGCSE ${addMaths ? 'Additional Mathematics · 0606' : core ? 'Mathematics · 0580 Core' : 'Mathematics · 0580 Extended'}</p>
+        <h1 class="cp-t">Past papers.</h1>
+        <p class="cp-sub">See which concepts come up most and how many marks they have been worth since 2018. Open any concept for its questions in the real papers, with the mark schemes.</p>
+        <div class="cp-row pp-row"><span class="pp-tabs" role="group" aria-label="Course">${tab('ig', 'IGCSE Extended')}${tab('core', 'IGCSE Core')}${tab('am', 'Add Maths')}</span><a class="pp-sit" href="#test">Sit a past-paper style paper</a></div>
       </header>
       <section class="frequency" aria-label="Skill frequency">
         <p class="frequency-status" role="status">Loading reviewed papers…</p>
       </section>`;
     const panel = $('.frequency', view);
     import('./el-frequency.mjs?v=10')
-      .then(({ mountFrequency }) => mountFrequency(panel, course))
+      .then(({ mountFrequency }) => mountFrequency(panel, c))
       .catch(() => {
         const status = $('.frequency-status', panel);
         if (status) status.textContent = 'The reviewed papers could not load. Reload the page to try again.';
       });
   }
 
-  const PAGE_T = { back: 'Welcome back', study: 'Study', test: 'Tests', plan: 'Plan', activity: 'Activity', courses: 'Your courses', frequency: 'Past-paper frequency' };
+  const PAGE_T = { back: 'Welcome back', study: 'Study', test: 'Tests', plan: 'Plan', activity: 'Activity', courses: 'Your courses', papers: 'Past papers' };
   /* the first time a visit reaches the home page, questions waiting on earlier lessons open first (Welcome back) */
   function welcome() {
     let shown = true; try { shown = sessionStorage.getItem('el-wb') === '1'; sessionStorage.setItem('el-wb', '1'); } catch (e) {}
@@ -651,7 +657,7 @@
     let sec = '';
     if (h[0] === 'book' && book(h[1])) bookPage(view, h[1]);
     else if (h[0] === 't' && EL.byId[h[1]]) topicPage(view, h[1], h[2]);
-    else if (h[0] === 'frequency') { sec = 'frequency'; frequencyPage(view, h[1]); }
+    else if (h[0] === 'papers' || h[0] === 'frequency') { sec = 'papers'; frequencyPage(view, h[1]); }
     else if (PAGE_T[h[0]] && EL.pages[h[0]]) { sec = h[0]; EL.pages[h[0]](view, h[1], h[2], h[3]); }
     else if (welcome()) { location.replace('#back'); return; }
     else home(view);

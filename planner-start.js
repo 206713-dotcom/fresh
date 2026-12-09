@@ -11,7 +11,14 @@
   /* ---------- pure helpers (tested in tests/planner-start.test.mjs) ---------- */
   // minutes a day, Sunday first: the same three weeks as the Revision schedule's Light, Steady and Intense
   const PACES = { light: [120, 45, 45, 45, 45, 45, 120], steady: [180, 90, 90, 90, 90, 90, 180], intense: [300, 150, 150, 150, 150, 120, 300] };
-  const LEN = 45, BRK = 10, GIS_MOCKS = { from: '2027-01-11', to: '2027-01-22' };
+  // mock-date.js is the single place the GIS mock window is defined. In the browser it is a plain script
+  // (window.FreshMockDate); the tests load this file in Node, where require is the way in.
+  const MOCK_DATE = (function () {
+    if (typeof window !== 'undefined' && window.FreshMockDate) return window.FreshMockDate;
+    try { return require('./mock-date.js'); } catch (e) { /* loaded as a plain script and the module is missing */ }
+    return { span: { from: '2027-01-11', to: '2027-01-22' } };
+  })();
+  const LEN = 45, BRK = 10, GIS_MOCKS = MOCK_DATE.span;
   const pad = (n) => String(n).padStart(2, '0');
   const dayKey = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const parseDay = (k) => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
@@ -176,7 +183,11 @@
       el.innerHTML = `<div class="ps-cta"><div><b>You have no plan yet.</b><span>Answer five quick questions and Fresh builds your calendar: every topic and past paper, day by day.</span></div><button type="button" class="ps-btn" data-ps="setup">Build my plan</button></div>`;
       return;
     }
-    const end = R.setup.mock, left = isDay(end) ? between(t, end) : 0, own = isOwn();
+    // When the plan ends on the GIS mock start (the default), take the countdown from mock-date.js: the Business
+    // mock screen reads the same module, so the two cannot disagree. For the default end the sum is the same
+    // whole days to GIS_MOCKS.from; a student's own end date stays plan-relative.
+    const end = R.setup.mock, own = isOwn();
+    const left = isDay(end) ? (!own && end === GIS_MOCKS.from && MOCK_DATE.daysToMock ? MOCK_DATE.daysToMock() : between(t, end)) : 0;
     const mine = R.plan.filter((x) => x.d === t), done = R.plan.filter((x) => x.done).length, pct = Math.round(done / R.plan.length * 100);
     const next = R.plan.find((x) => !x.done && x.d > t), len = +R.setup.len || LEN;
     el.className = 'ps-band';
