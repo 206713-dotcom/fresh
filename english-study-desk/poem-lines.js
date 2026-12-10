@@ -47,13 +47,20 @@ function lineLabel([start, end]) {
   return start === end ? "Line " + start : "Lines " + start + "–" + end;
 }
 
+// In-copyright poems show a short summary of each group in our own words, never the poet's lines.
+function noteGist(note) {
+  const first = String(note.gist || note.meaning || "").split(/(?<=[.!?])\s/)[0];
+  if (first.length <= 90) return first;
+  return first.slice(0, 90).replace(/\s+\S*$/, "") + "…";
+}
+
 // Lay the poem out as one clickable button per note. Blank lines in the source become stanza breaks.
 function poemGroupsHtml(notes, text) {
   const rows = text ? text.replace(/\r/g, "").split("\n") : null;
   if (!rows) {
     return notes.map((note, i) => `<button type="button" class="poem-group poem-group-cue" data-note="${i}" aria-pressed="false">
       <span class="poem-num">${note.lines[0]}${note.lines[1] !== note.lines[0] ? "–" + note.lines[1] : ""}</span>
-      <span class="poem-cue">${escPoem(note.cue)}<span aria-hidden="true"> …</span></span></button>`).join("");
+      <span class="poem-cue">${escPoem(noteGist(note))}</span></button>`).join("");
   }
   const groupOf = number => notes.findIndex(note => number >= note.lines[0] && number <= note.lines[1]);
   let number = 0, html = "", open = -2, pendingBreak = false;
@@ -127,7 +134,7 @@ async function wirePoemLines(volume, index) {
     <section class="poem-reading" aria-label="Line-by-line notes">
       <div class="poem-column">
         <h2>${publicText ? "The poem" : own ? "Your copy of the poem" : "Line map"}</h2>
-        <p class="poem-help">${publicText || own ? "Click a line to open its note." : "This poem is still in copyright, so the full text is not shown here. Open your anthology beside this page and click a line range for its note."} <span class="poem-keys">Keys: ← → move between notes.</span></p>
+        <p class="poem-help">${publicText || own ? "Click a line to open its note." : "This poem is still in copyright, so its text is not shown here. Open your anthology beside this page and click a line range for its note."} <span class="poem-keys">Keys: ← → move between notes.</span></p>
         <div class="poem-lines" role="group" aria-label="Lines of the poem">${poemGroupsHtml(data.notes, publicText || own)}</div>
         <p class="poem-count-warn" hidden></p>
         ${data.unverified ? '<p class="poem-count-warn">Line numbers for this poem are approximate. Check them against your anthology.</p>' : ""}
@@ -141,7 +148,19 @@ async function wirePoemLines(volume, index) {
       </div>
       <aside class="poem-note" aria-live="polite" tabindex="-1"></aside>
     </section>
-    ${data.examFocus ? `<section class="poem-exam"><h2>In the exam</h2><p>${escPoem(data.examFocus)}</p><p><a href="#timed/${entry.key}">Write a practice answer on this poem</a></p></section>` : ""}`;
+    ${data.examFocus ? `<section class="poem-exam"><h2>In the exam</h2><p>${escPoem(data.examFocus)}</p><p><a href="#timed/${entry.key}">Write a practice answer on this poem</a></p></section>` : ""}
+    <section class="poem-practice" aria-labelledby="poem-practice-title" hidden>
+      <h2 id="poem-practice-title">Test yourself</h2>
+      <div class="poem-practice-tabs" role="group" aria-label="Question type">
+        <button type="button" class="secondary" data-tab="mcq" aria-pressed="true">Quick quiz</button>
+        <button type="button" class="secondary" data-tab="short" aria-pressed="false">Short questions</button>
+        <button type="button" class="secondary" data-tab="exam" aria-pressed="false">Exam questions</button>
+      </div>
+      <div class="poem-practice-panel" data-panel="mcq"></div>
+      <div class="poem-practice-panel" data-panel="short" hidden></div>
+      <div class="poem-practice-panel" data-panel="exam" hidden></div>
+    </section>`;
+  wirePoemPractice(entry.key, body.querySelector(".poem-practice"));
 
   const lines = body.querySelector(".poem-lines");
   const note = body.querySelector(".poem-note");
@@ -194,7 +213,7 @@ async function wirePoemLines(volume, index) {
   const onKey = event => {
     if (!note.isConnected) { document.removeEventListener("keydown", onKey); return; }
     if (!["ArrowLeft", "ArrowRight"].includes(event.key) || event.altKey || event.ctrlKey || event.metaKey) return;
-    if (event.target.closest("input, textarea, select, [contenteditable]")) return;
+    if (event.target.closest("input, textarea, select, [contenteditable], .poem-practice")) return;
     event.preventDefault();
     select(current + (event.key === "ArrowRight" ? 1 : -1), false);
     lines.querySelector('.poem-group[data-note="' + current + '"]')?.focus({preventScroll: true});
@@ -213,4 +232,117 @@ async function wirePoemLines(volume, index) {
     });
   }
   select(0, false, false);
+}
+
+// Test yourself: a fresh set of multiple-choice questions each go, short questions to reveal, and exam questions to self-mark.
+const poemQuizCache = new Map();
+const QUIZ_SET = 8;
+
+function loadPoemQuiz(key) {
+  if (!poemQuizCache.has(key)) {
+    poemQuizCache.set(key, fetch("poem-quiz/" + key.replace("/", "-") + ".json?v=1")
+      .then(response => { if (!response.ok) throw new Error(response.status); return response.json(); })
+      .catch(error => { poemQuizCache.delete(key); throw error; }));
+  }
+  return poemQuizCache.get(key);
+}
+
+function shuffled(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+async function wirePoemPractice(key, section) {
+  let quiz;
+  try { quiz = await loadPoemQuiz(key); } catch { return; }
+  if (!section.isConnected || !quiz?.mcq?.length) return;
+  section.hidden = false;
+  const panels = Object.fromEntries([...section.querySelectorAll("[data-panel]")].map(panel => [panel.dataset.panel, panel]));
+
+  section.querySelector(".poem-practice-tabs").addEventListener("click", event => {
+    const tab = event.target.closest("[data-tab]");
+    if (!tab) return;
+    for (const button of section.querySelectorAll("[data-tab]")) button.setAttribute("aria-pressed", String(button === tab));
+    for (const [name, panel] of Object.entries(panels)) panel.hidden = name !== tab.dataset.tab;
+  });
+
+  // Quick quiz: one question at a time, options shuffled, explanation after each answer.
+  let set = [], position = 0, score = 0;
+  function newSet() {
+    set = shuffled(quiz.mcq).slice(0, Math.min(QUIZ_SET, quiz.mcq.length)).map(item => {
+      const options = shuffled(item.options.map((text, index) => ({text, right: index === item.answer})));
+      return {...item, options};
+    });
+    position = 0;
+    score = 0;
+    showQuestion();
+  }
+  function showQuestion() {
+    const panel = panels.mcq;
+    if (position >= set.length) {
+      panel.innerHTML = `<div class="poem-quiz-end"><p class="poem-quiz-score">${score} / ${set.length}</p>
+        <p>${score === set.length ? "Full marks. Try a new set to meet different questions." : score >= set.length * .6 ? "Good work. Reread the notes for the ones you missed, then try a new set." : "Go back through the line-by-line notes, then try a new set."}</p>
+        <button type="button" class="primary" data-quiz="new">Try a new set</button></div>`;
+      return;
+    }
+    const item = set[position];
+    panel.innerHTML = `<p class="poem-quiz-meta">Question ${position + 1} of ${set.length} · ${score} correct so far</p>
+      <fieldset class="poem-quiz-q"><legend>${escPoem(item.q)}</legend>
+        <div class="poem-quiz-options">${item.options.map((option, i) =>
+          `<button type="button" class="poem-quiz-option" data-option="${i}">${escPoem(option.text)}</button>`).join("")}</div>
+      </fieldset>
+      <div class="poem-quiz-feedback" role="status"></div>`;
+  }
+  panels.mcq.addEventListener("click", event => {
+    if (event.target.closest('[data-quiz="new"]')) { newSet(); panels.mcq.querySelector("legend")?.scrollIntoView({block: "nearest"}); return; }
+    if (event.target.closest('[data-quiz="next"]')) { position++; showQuestion(); panels.mcq.querySelector(".poem-quiz-option, [data-quiz]")?.focus(); return; }
+    const choice = event.target.closest("[data-option]");
+    if (!choice || choice.disabled) return;
+    const item = set[position];
+    const picked = item.options[Number(choice.dataset.option)];
+    if (picked.right) score++;
+    panels.mcq.querySelectorAll("[data-option]").forEach(button => {
+      button.disabled = true;
+      const option = item.options[Number(button.dataset.option)];
+      if (option.right) button.dataset.result = "correct";
+      else if (button === choice) button.dataset.result = "incorrect";
+    });
+    const feedback = panels.mcq.querySelector(".poem-quiz-feedback");
+    feedback.innerHTML = `<p><strong>${picked.right ? "Correct." : "Not quite."}</strong> ${escPoem(item.why)}</p>
+      <button type="button" class="primary" data-quiz="next">${position + 1 < set.length ? "Next question" : "See your score"}</button>`;
+    feedback.querySelector("button").focus({preventScroll: true});
+  });
+  newSet();
+
+  // Short questions: think first, then reveal a model answer.
+  panels.short.innerHTML = quiz.short?.length
+    ? `<p class="poem-practice-help">Answer in your head or on paper first, then open the model answer.</p>
+      <ol class="poem-short">${quiz.short.map(item => `<li><p>${escPoem(item.q)}</p>
+        <details><summary>Model answer</summary><p>${escPoem(item.a)}</p></details></li>`).join("")}</ol>`
+    : "<p>No short questions for this poem yet.</p>";
+
+  // Exam questions: plan or write, then tick what you covered.
+  panels.exam.innerHTML = quiz.exam?.length
+    ? `<p class="poem-practice-help">These are 25-mark Paper 1 style questions. Plan or write an answer, then tick what you covered.</p>
+      ${quiz.exam.map((item, n) => `<article class="poem-exam-q">
+        <h3>${escPoem(item.q)}</h3>
+        <details><summary>What a top answer covers</summary>
+          <ul class="poem-exam-points">${item.points.map((point, i) =>
+            `<li><label><input type="checkbox" data-exam="${n}"> ${escPoem(point)}</label></li>`).join("")}</ul>
+          <p class="poem-exam-tally" data-tally="${n}" role="status"></p>
+        </details>
+      </article>`).join("")}
+      <p><a href="#timed/${key}">Write a timed answer on this poem</a></p>`
+    : "<p>No exam questions for this poem yet.</p>";
+  panels.exam.addEventListener("change", event => {
+    const n = event.target.dataset.exam;
+    if (n === undefined) return;
+    const boxes = [...panels.exam.querySelectorAll('[data-exam="' + n + '"]')];
+    panels.exam.querySelector('[data-tally="' + n + '"]').textContent =
+      "You covered " + boxes.filter(box => box.checked).length + " of " + boxes.length + " points.";
+  });
 }

@@ -44,7 +44,7 @@
 .poem-group-cue { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: .5rem; align-items: baseline; padding-block: .55rem; }
 .poem-group-cue + .poem-group-cue { border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent); border-radius: 0; }
 .poem-group-cue[aria-pressed="true"], .poem-group-cue:hover { border-radius: .5rem; }
-.poem-cue { font: italic 1rem/1.5 Georgia, serif; overflow-wrap: anywhere; }
+.poem-cue { font: .98rem/1.45 "Source Serif 4", Georgia, serif; overflow-wrap: anywhere; }
 
 .poem-note {
   position: sticky; top: calc(var(--gallery-nav-offset, 4.5rem) + 1rem);
@@ -107,3 +107,37 @@
 .poem-keys { white-space: nowrap; }
 @media (hover: none) { .poem-keys { display: none; } }
 .poem-jump span { white-space: nowrap; }
+
+/* Test yourself */
+.poem-practice { margin-top: 1.25rem; padding: clamp(1rem, 2.5vw, 1.5rem); border: 1px solid var(--line); border-top: 4px solid var(--gallery-gold, var(--blue)); border-radius: 1rem; background: var(--white); box-shadow: var(--gallery-lift, none); }
+.poem-practice > h2 { margin: 0 0 .8rem; font-size: 1.3rem; }
+.poem-practice-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.poem-practice-tabs [aria-pressed="true"] { color: var(--gallery-action-ink, #fff) !important; background: var(--gallery-action, var(--blue)) !important; border-color: var(--gallery-action, var(--blue)) !important; }
+.poem-practice-help, .poem-quiz-meta { margin: 0 0 .8rem; color: var(--muted); font-size: .92rem; }
+.poem-quiz-q { margin: 0; padding: 0; border: 0; min-width: 0; }
+.poem-quiz-q legend { padding: 0; margin-bottom: .8rem; font-weight: 700; font-size: 1.08rem; line-height: 1.45; }
+.poem-quiz-options { display: grid; gap: .55rem; }
+.poem-quiz-option {
+  display: block; width: 100%; min-height: 44px; padding: .7rem .9rem; text-align: start; font: inherit; line-height: 1.45; color: var(--ink);
+  background: var(--paper); border: 1px solid var(--line); border-radius: .7rem; cursor: pointer; transition: border-color .15s, background-color .15s;
+}
+.poem-quiz-option:hover:not(:disabled) { border-color: var(--blue); }
+.poem-quiz-option:disabled { cursor: default; }
+.poem-quiz-option[data-result="correct"] { border-color: var(--gallery-correct, #16935a); background: var(--gallery-correct-bg, #e3f6ec); border-inline-start-width: 4px; }
+.poem-quiz-option[data-result="incorrect"] { border-color: var(--gallery-missed, #cf4338); background: var(--gallery-missed-bg, #fdeceb); border-inline-start-width: 4px; }
+.poem-quiz-feedback:empty { display: none; }
+.poem-quiz-feedback { margin-top: .9rem; padding: .85rem 1rem; border-radius: .7rem; background: var(--paper); }
+.poem-quiz-feedback p { margin: 0 0 .7rem; line-height: 1.6; }
+.poem-quiz-end { text-align: center; padding: .5rem 0; }
+.poem-quiz-score { margin: 0; font: 500 2.6rem/1 var(--gallery-display, inherit); color: var(--blue); }
+.poem-short { display: grid; gap: .8rem; margin: 0; padding-inline-start: 1.3rem; }
+.poem-short p { margin: 0 0 .35rem; line-height: 1.55; }
+.poem-short summary, .poem-exam-q summary { cursor: pointer; font-weight: 700; color: var(--blue); }
+.poem-short details p { margin-top: .4rem; padding: .6rem .8rem; border-radius: .6rem; background: var(--paper); }
+.poem-exam-q { padding: .9rem 1rem; margin-bottom: .8rem; border: 1px solid var(--line); border-radius: .8rem; }
+.poem-exam-q h3 { margin: 0 0 .5rem; font-size: 1.02rem; line-height: 1.45; }
+.poem-exam-points { margin: .6rem 0; padding: 0; list-style: none; display: grid; gap: .45rem; }
+.poem-exam-points label { display: flex; gap: .55rem; align-items: flex-start; line-height: 1.5; cursor: pointer; }
+.poem-exam-points input { flex: none; margin-top: .3em; width: auto; }
+.poem-exam-tally { margin: 0; color: var(--muted); font-size: .9rem; }
+.poem-exam-tally:empty { display: none; }
