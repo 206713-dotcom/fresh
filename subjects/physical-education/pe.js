@@ -1,7 +1,7 @@
 // PE Training Ground: AQA GCSE Physical Education (8582). One page, hash routes:
 //   #/  home · #/p1 #/p2 papers · #/t/<id>[/quiz|/exam] topic · #/terms[/cards] · #/formulas · #/mock[/run|/result] · #/guide · #/review
 // Topic content is in data/topics/<id>.json; data/index.json holds what the lists, search and key terms need.
-const V = '2';
+const V = '3';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const view = $('#view');
@@ -174,14 +174,15 @@ async function home() {
   const d = done(), m = missed(), last = load('last', null);
   const counts = TOPICS.reduce((a, t) => { const x = meta(t.id); if (x) { a.mcq += x.nMcq; a.exam += x.nExam; a.terms += x.terms.length; } return a; }, { mcq: 0, exam: 0, terms: 0 });
   const paperCard = (p) => {
-    const P = PAPERS[p], list = inPaper(p), n = list.filter((t) => d.has(t.id)).length;
+    const P = PAPERS[p], list = inPaper(p), n = list.filter((t) => d.has(t.id)).length, sp = load('spec', {});
+    const specAll = list.reduce((a, t) => a + (meta(t.id).nSpec || 0), 0), specGot = list.reduce((a, t) => a + (sp[t.id] || []).length, 0);
     return `<section class="panel paper ${P.cls}">
       <span class="kicker">${P.short} · 1 hour 15 minutes · 78 marks · 30%</span>
       <h3><a href="#/p${p}" style="color:inherit">${esc(P.title)}</a></h3>
       <p class="meta">${esc(P.blurb)}</p>
       <ol>${list.map((t) => `<li class="${d.has(t.id) ? 'done' : ''}"><a href="#/t/${t.id}"><span class="n">${t.n}</span><span>${esc(t.title)}</span></a></li>`).join('')}</ol>
       <div class="bar-prog"><i style="width:${(100 * n / list.length).toFixed(1)}%"></i></div>
-      <div class="foot-row"><span>${n} of ${list.length} topics done</span><a class="btn small" href="#/p${p}">Open ${P.short}</a></div>
+      <div class="foot-row"><span>${n} of ${list.length} topics done${specAll ? ` · ${specGot} of ${specAll} AQA points ticked` : ''}</span><a class="btn small" href="#/p${p}">Open ${P.short}</a></div>
     </section>`;
   };
   const tool = (href, icon, h, p) => `<a class="panel tcard-tool" href="${href}"><span class="ic">${icon}</span><h3>${h}</h3><p>${p}</p></a>`;
@@ -272,7 +273,7 @@ async function topicPage(id, tab = 'learn') {
       <hr><div class="rail-extra"><a href="#/p${P}">${PAPERS[P].short} overview</a><a href="#/terms">All key terms</a></div></nav>
     <article class="panel sheet">
       <nav class="crumbs" aria-label="Breadcrumbs"><a href="#/">PE</a>${t.paper ? `<a href="#/p${t.paper}">Paper ${t.paper}</a>` : '<span>Both papers</span>'}<span>${t.n}</span></nav>
-      <div class="chips"><span class="chip hue">AQA ${t.sec === 'data' ? '3.1.4 and 3.2.4' : t.sec}</span><span class="chip">${x.minutes} min read</span><span class="chip">${data.terms.length} key terms</span><span class="chip">${data.mcq.length + data.exam.length} questions</span>${d.has(id) ? '<span class="chip" style="background:var(--ok-soft);color:var(--ok)">✓ Done</span>' : ''}</div>
+      <div class="chips"><span class="chip hue">AQA ${t.sec === 'data' ? '3.1.4 and 3.2.4' : t.sec}</span><span class="chip">${x.minutes} min read</span><span class="chip">${data.terms.length} key terms</span><span class="chip">${data.mcq.length + data.exam.length} questions</span>${data.spec?.length ? `<a class="chip" href="#/t/${id}#spec">AQA checklist ${(load('spec', {})[id] || []).length}/${data.spec.length}</a>` : ''}${d.has(id) ? '<span class="chip" style="background:var(--ok-soft);color:var(--ok)">✓ Done</span>' : ''}</div>
       <h1>${esc(t.title)}</h1>
       <div class="first-look"><span class="kicker">First look</span><p>${rich(data.look)}</p></div>
       <nav class="tabs" aria-label="Sections">${tabs.map(([k, label, n]) => `<a href="#/t/${id}${k === 'learn' ? '' : '/' + k}"${k === tab ? ' aria-current="page"' : ''}>${label}${n ? ` <small>${n}</small>` : ''}</a>`).join('')}</nav>
@@ -281,7 +282,7 @@ async function topicPage(id, tab = 'learn') {
         <span style="color:var(--muted);font-size:14px">${best ? `Best quiz score ${best.best}/${data.mcq.length}` : 'No quiz yet'} · ${Object.keys(marks).some((k) => k.startsWith(id + '|')) ? `Exam questions ${got}/${tot}` : 'Exam questions not marked yet'}</span></div>
     </article>
     <aside class="panel aside" aria-label="In this topic"><p class="kicker">In this topic</p>
-      ${data.notes.map((s, i) => `<a href="#/t/${id}#s-${i + 1}">${esc(plain(s.h))}</a>`).join('')}<a href="#/t/${id}#terms">Key terms</a>
+      ${data.spec?.length ? `<a href="#/t/${id}#spec">AQA checklist</a>` : ''}${data.notes.map((s, i) => `<a href="#/t/${id}#s-${i + 1}">${esc(plain(s.h))}</a>`).join('')}<a href="#/t/${id}#terms">Key terms</a>
       <div class="mini"><b>${data.mcq.length}</b> quiz questions<br><b>${data.exam.length}</b> exam questions, ${tot} marks</div></aside>
   </div>
   <div class="wrap pn">${prev ? `<a class="panel" href="#/t/${prev.id}"><small>Previous</small>${prev.n} ${esc(prev.title)}</a>` : `<a class="panel" href="#/p${P}"><small>Back to</small>${PAPERS[P].short} overview</a>`}
@@ -299,24 +300,39 @@ async function topicPage(id, tab = 'learn') {
   $$('.aside a, .jump a').forEach((a) => a.addEventListener('click', (e) => { const target = a.getAttribute('href').split('#')[2]; if (tab === 'learn' && target) { e.preventDefault(); document.getElementById(target)?.scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', a.getAttribute('href')); } }));
 }
 
+function specBlock(data, t) {
+  if (!data.spec?.length) return '';
+  const got = new Set(load('spec', {})[t.id] || []);
+  return `<details class="spec" id="spec"${got.size < data.spec.length ? ' open' : ''}><summary><span class="kicker">AQA checklist</span><span class="spec-count">${got.size} of ${data.spec.length} ticked</span></summary>
+    <p class="spec-intro">What the AQA 8582 specification says you need to know for this topic. Tick each point when you can explain it without notes.</p>
+    <ul>${data.spec.map((p, i) => `<li><label><input type="checkbox" data-spec="${i}"${got.has(i) ? ' checked' : ''}><span>${rich(p)}</span></label></li>`).join('')}</ul></details>`;
+}
+function wireSpec(box, data, t) {
+  box.querySelector('.spec')?.addEventListener('change', (e) => {
+    const on = $('[data-spec]:checked', box).map((c) => +c.dataset.spec), all = load('spec', {}); all[t.id] = on; save('spec', all);
+    $('.spec-count', box).textContent = `${on.length} of ${data.spec.length} ticked`;
+    if (on.length === data.spec.length) toast('Every AQA point ticked for this topic.');
+  });
+}
 function learnTab(box, data, t) {
-  box.innerHTML = `<nav class="jump" aria-label="Jump to">${data.notes.map((s, i) => `<a href="#/t/${t.id}#s-${i + 1}">${i + 1}. ${esc(plain(s.h))}</a>`).join('')}<a href="#/t/${t.id}#terms">Key terms</a></nav>
+  box.innerHTML = specBlock(data, t) + `<nav class="jump" aria-label="Jump to">${data.notes.map((s, i) => `<a href="#/t/${t.id}#s-${i + 1}">${i + 1}. ${esc(plain(s.h))}</a>`).join('')}<a href="#/t/${t.id}#terms">Key terms</a></nav>
     ${data.notes.map((s, i) => `<section class="note" id="s-${i + 1}"><h2><span class="n">${t.n === 'D' ? 'D' : t.n}.${i + 1}</span>${rich(s.h)}</h2><p>${rich(s.p)}</p>
       ${s.list ? `<ul>${s.list.map((l) => `<li>${rich(l)}</li>`).join('')}</ul>` : ''}
       ${s.eg ? `<div class="box eg"><b class="l">In sport</b><span>${rich(s.eg)}</span></div>` : ''}
       ${s.tip ? `<div class="box tip"><b class="l">Exam tip</b><span>${rich(s.tip)}</span></div>` : ''}</section>`).join('')}
     <section class="terms-block" id="terms"><h2>Key terms</h2><dl class="terms">${data.terms.map(([a, b]) => `<dt id="term-${slug(a)}">${rich(a)}</dt><dd>${rich(b)}</dd>`).join('')}</dl>
       <p style="margin-top:14px"><a class="btn small" href="#/terms/cards?topic=${t.id}">Flashcards for this topic</a> <a class="btn small main" href="#/t/${t.id}/quiz">Quick quiz</a></p></section>`;
+  wireSpec(box, data, t);
 }
 
 function quizTab(box, data, t, only) {
   // only: indexes to ask (a retry of the ones missed)
-  const order = shuffle(only || data.mcq.map((_, k) => k));
+  const QN = 12, order = only ? shuffle(only) : shuffle(data.mcq.map((_, k) => k)).slice(0, QN);
   let i = 0, right = 0; const wrong = [];
   const step = () => {
     if (i >= order.length) return end();
     const k = order[i], q = data.mcq[k];
-    box.innerHTML = `<div class="qz"><div class="qz-top"><span>Question ${i + 1} of ${order.length}</span><span>${right} right so far</span></div><div class="qz-track"><i style="width:${100 * i / order.length}%"></i></div>
+    box.innerHTML = `<div class="qz"><div class="qz-top"><span>Question ${i + 1} of ${order.length}${only ? ' · retry' : ` · a new set from ${data.mcq.length} each go`}</span><span>${right} right so far</span></div><div class="qz-track"><i style="width:${100 * i / order.length}%"></i></div>
       <div class="qz-q">${rich(q.q)}</div><div class="opts"></div><div class="why" hidden></div><div class="qz-next" hidden><button class="btn main" type="button">${i + 1 < order.length ? 'Next question' : 'See my score'}</button></div></div>`;
     mcq(box, q, (ok) => { if (ok) { right++; setMissed(`${t.id}|${k}`, false); } else { wrong.push(k); setMissed(`${t.id}|${k}`, true); } const nx = $('.qz-next', box); nx.hidden = false; $('button', nx).focus(); });
     $('.qz-next button', box).addEventListener('click', () => { i++; step(); });
@@ -325,7 +341,7 @@ function quizTab(box, data, t, only) {
     if (!only) { const all = load('quiz', {}); const prev = all[t.id] || { best: 0, tries: 0 }; all[t.id] = { best: Math.max(prev.best, right), tries: prev.tries + 1, last: right }; save('quiz', all); }
     const pct = right / order.length;
     box.innerHTML = `<div class="qz-end"><div class="score">${right}/${order.length}</div><p>${pct === 1 ? 'Full marks. Try the exam questions next.' : pct >= .75 ? 'Strong. Retry the ones you missed to lock them in.' : pct >= .5 ? 'Getting there. Reread the notes for the ones you missed, then retry.' : 'Read the notes once more, then have another go.'}</p>
-      <div class="row">${wrong.length ? '<button class="btn main" type="button" data-retry>Retry the ones I missed</button>' : ''}<button class="btn" type="button" data-again>Start again</button><a class="btn" href="#/t/${t.id}/exam">Exam questions</a></div></div>`;
+      <div class="row">${wrong.length ? '<button class="btn main" type="button" data-retry>Retry the ones I missed</button>' : ''}<button class="btn" type="button" data-again>A new set of ${QN}</button><a class="btn" href="#/t/${t.id}/exam">Exam questions</a></div></div>`;
     $('[data-retry]', box)?.addEventListener('click', () => quizTab(box, data, t, wrong));
     $('[data-again]', box).addEventListener('click', () => quizTab(box, data, t));
   };
@@ -384,9 +400,11 @@ function wireExam(root, lookup) {
   });
 }
 function examTab(box, data, t) {
-  const tot = data.exam.reduce((a, q) => a + q.m, 0);
+  const tot = data.exam.reduce((a, q) => a + q.m, 0), ext = data.exam.filter((q) => q.ext).length;
   box.innerHTML = `<p style="margin-top:16px;color:var(--ink-2);font:400 16px/1.55 var(--body)">${data.exam.length} questions in the AQA style, ${tot} marks. Answer first, then open the mark scheme and mark yourself honestly. Your answers stay on this device.</p>
-    ${data.exam.map((q, k) => examQuestion(q, `${t.id}|${k}`, `${k + 1}`)).join('')}`;
+    <div class="seg-ctl" role="group" aria-label="Show" style="margin-top:14px"><button type="button" data-x="all" aria-pressed="true">All ${data.exam.length}</button><button type="button" data-x="short" aria-pressed="false">Short answers ${data.exam.length - ext}</button><button type="button" data-x="ext" aria-pressed="false">6 and 9 markers ${ext}</button></div>
+    ${data.exam.map((q, k) => examQuestion(q, `${t.id}|${k}`, `${k + 1}`).replace('<div class="xq"', `<div class="xq" data-ext="${q.ext ? 1 : 0}"`)).join('')}`;
+  $('[data-x]', box).forEach((b) => b.addEventListener('click', () => { $('[data-x]', box).forEach((x) => x.setAttribute('aria-pressed', x === b)); $('.xq', box).forEach((c) => { c.hidden = b.dataset.x !== 'all' && (b.dataset.x === 'ext') !== (c.dataset.ext === '1'); }); }));
   wireExam(box, (key) => data.exam[+key.split('|')[1]]);
 }
 

@@ -18,19 +18,22 @@ test('the app lists the 23 AQA topics and each has its content', () => {
   for (const id of ids) assert.ok(existsSync(new URL(`data/topics/${id}.json`, dir)), id);
 });
 
-test('every topic has notes, key terms, 12 quiz questions and 8 exam questions in the right shape', () => {
+test('every topic has an AQA checklist, notes, key terms, 30 quiz questions and 18 exam questions in the right shape', () => {
   for (const id of ids) {
     const t = JSON.parse(read(`data/topics/${id}.json`));
     assert.equal(t.id, id);
     assert.ok(t.look.length > 60 && t.notes.length >= 5, id);
     assert.ok(t.notes.every((n) => n.h && n.p), id);
+    assert.ok(t.spec.length >= 4 && t.spec.every((p) => p.length > 10), `${id}: AQA checklist`);
     assert.ok(t.terms.length >= 8 && t.terms.every(([a, b]) => a && b), id);
-    assert.equal(t.mcq.length, 12, id);
+    assert.equal(t.mcq.length, 30, id);
+    assert.equal(new Set(t.mcq.map((q) => q.q)).size, 30, `${id}: no repeated quiz question`);
     for (const q of t.mcq) {
       assert.equal(new Set(q.o).size, 4, `${id}: ${q.q}`);
       assert.ok([0, 1, 2, 3].includes(q.a) && q.why, `${id}: ${q.q}`);
     }
-    assert.equal(t.exam.length, 8, id);
+    assert.equal(t.exam.length, 18, id);
+    assert.equal(new Set(t.exam.map((q) => q.q)).size, 18, `${id}: no repeated exam question`);
     assert.ok(t.exam.some((q) => q.ext), `${id}: an extended question`);
     for (const q of t.exam) {
       assert.ok(q.q && q.cmd && q.ans, `${id}: ${q.q}`);
@@ -39,7 +42,8 @@ test('every topic has notes, key terms, 12 quiz questions and 8 exam questions i
     }
     assert.ok(!/Cambridge|0413|IGCSE/.test(JSON.stringify(t)), `${id} is AQA content`);
     const meta = index.topics[id];
-    assert.equal(meta.nMcq, 12); assert.equal(meta.nExam, 8); assert.equal(meta.terms.length, t.terms.length);
+    assert.equal(meta.nMcq, 30); assert.equal(meta.nExam, 18); assert.equal(meta.nSpec, t.spec.length); assert.equal(meta.terms.length, t.terms.length);
+    assert.equal(new Set(t.terms.map(([a]) => a.toLowerCase())).size, t.terms.length, `${id}: no repeated key term`);
   }
 });
 
