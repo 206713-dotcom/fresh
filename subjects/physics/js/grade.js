@@ -538,13 +538,16 @@
   function negated(term, text) {
     const t = norm(text).toLowerCase();
     return variants(term).every((alt) => {
-      const ws = words(alt).filter((w) => !STOP.has(w) && w.length > 2), toks = t.match(/[a-z][a-z']*/g) || [];
+      const ws = words(alt).filter((w) => !STOP.has(w) && w.length > 2), toks = [], CLAUSE_END = new Set();
+      for (const m of t.matchAll(/[a-z][a-z']*|[.;:?!]/g)) { if (/^[.;:?!]$/.test(m[0]) || /^(?:but|while|whereas|so|because|although|however|therefore|whereby)$/.test(m[0])) CLAUSE_END.add(toks.length); if (/[a-z]/.test(m[0])) toks.push(m[0]); }
       /* the idea is denied when one of its words is denied wherever it appears ("the driving force never equals the friction") */
       return ws.some((w) => {
         if (/[가-힣]/.test(w)) { const at = []; let i = -1; while ((i = t.indexOf(w, i + 1)) >= 0) at.push(i + w.length); return at.length > 0 && at.every((e) => negK(t, e) || /^\s?(?:이|가|은|는|도)?\s?없/.test(t.slice(e))); }
         const s = stem(w), hit = [];
         toks.forEach((x, j) => { const sx = stem(x); if (sx === s || (sx.length > 4 && s.length > 4 && (sx.startsWith(s) || s.startsWith(sx)))) hit.push(j); });
-        return hit.length > 0 && hit.every((j) => toks.slice(Math.max(0, j - 3), j).some((x) => NEGW.test(x)));
+        /* denied when a not, never or no comes before it in the same clause ("it is not the stretched afterglow of a hot,
+           dense early universe" denies all of it); a clause ends at . ; : ? ! or at but, while, whereas, so, because */
+        return hit.length > 0 && hit.every((j) => { for (let i = j - 1; i >= 0 && !CLAUSE_END.has(i); i--) if (NEGW.test(toks[i])) return true; return false; });
       });
     });
   }
