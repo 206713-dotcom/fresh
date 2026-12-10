@@ -11,7 +11,7 @@ function poemEntryFor(volume, index) {
 
 function loadPoemNotes(key) {
   if (!poemNoteCache.has(key)) {
-    poemNoteCache.set(key, fetch("poem-notes/" + key.replace("/", "-") + ".json?v=1")
+    poemNoteCache.set(key, fetch("poem-notes/" + key.replace("/", "-") + ".json?v=2")
       .then(response => { if (!response.ok) throw new Error(response.status); return response.json(); })
       .catch(error => { poemNoteCache.delete(key); throw error; }));
   }
@@ -275,7 +275,7 @@ function notePoemProgress(key, change) {
 
 function loadPoemQuiz(key) {
   if (!poemQuizCache.has(key)) {
-    poemQuizCache.set(key, fetch("poem-quiz/" + key.replace("/", "-") + ".json?v=1")
+    poemQuizCache.set(key, fetch("poem-quiz/" + key.replace("/", "-") + ".json?v=2")
       .then(response => { if (!response.ok) throw new Error(response.status); return response.json(); })
       .catch(error => { poemQuizCache.delete(key); throw error; }));
   }
