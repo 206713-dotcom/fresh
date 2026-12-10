@@ -313,3 +313,15 @@ body[data-edition="literature"] .lit-resume:hover { border-color: var(--gallery-
   body[data-edition="literature"] .lit-start-grid a:not(.lit-start-lead) span { font-size: .8rem; }
   body[data-edition="literature"] .lit-start-grid a:last-child { grid-column: span 2; }
 }
+
+/* "On this page" jump links on long pages */
+body[data-edition="literature"] #page .page-jumps { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: 0 0 1.2rem; }
+body[data-edition="literature"] #page .page-jumps span { margin-inline-end: .3rem; color: var(--muted); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+body[data-edition="literature"] #page .page-jumps a {
+  padding: .3rem .8rem; border: 1px solid var(--line); border-radius: 999px; background: var(--paper);
+  color: var(--ink); font-size: .85rem; font-weight: 600; text-decoration: none;
+}
+body[data-edition="literature"] #page .page-jumps a:hover { border-color: var(--blue); color: var(--blue); }
+body[data-edition="literature"] #page :is(h2, h3)[tabindex="-1"]:focus { outline: none; }
+body[data-edition="literature"] #page h2[id^="part-"] { scroll-margin-top: 7rem; }
+@media (pointer: coarse) { body[data-edition="literature"] #page .page-jumps a { min-height: 40px; display: inline-flex; align-items: center; } }

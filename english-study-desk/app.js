@@ -91,6 +91,27 @@ function lessonView(id) {
   return panel("Learn the skill",'<p>'+explanation+'</p>'+teaching+'<h3>Worked example</h3><div class="example">'+example+'</div><h3>Try it</h3><p>'+prompt+'</p><details><summary>Reveal a sample response</summary><p>'+answer+'</p></details><p id="lesson-status" aria-live="polite">'+(complete?"Completed":"")+'</p><div class="actions"><button id="complete" class="primary" type="button" '+(complete?"disabled":"")+'>Mark complete</button><a class="secondary" href="#practice/'+category+'">Practise '+cat(category).title.toLowerCase()+'</a></div>')+lessonExtrasHtml(lessonId);
 }
 
+// Long pages get a row of jump links to their sections.
+function addPageJumps() {
+  const page = $("#page");
+  const heads = [...page.querySelectorAll(":scope > .panel > h2, :scope > section > h2, :scope > .panel > header > h2")].filter(h=>h.textContent.trim());
+  if (heads.length < 4) return;
+  const links = heads.map((h,i)=>{
+    h.id ||= "part-"+i+"-"+h.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,40);
+    return '<a href="#'+location.hash.slice(1)+'" data-jump="'+h.id+'">'+h.textContent.trim()+'</a>';
+  }).join("");
+  page.querySelector(".page-title").insertAdjacentHTML("afterend",'<nav class="page-jumps" aria-label="On this page"><span>On this page</span>'+links+'</nav>');
+  page.querySelector(".page-jumps").addEventListener("click",event=>{
+    const jump = event.target.closest("[data-jump]");
+    if (!jump) return;
+    event.preventDefault();
+    const target = document.getElementById(jump.dataset.jump);
+    target.setAttribute("tabindex","-1");
+    target.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
+    target.focus({preventScroll:true});
+  });
+}
+
 // Richer teaching for a lesson (lesson-extras.js): key terms, a weak and a strong answer, common mistakes, a check and set poems.
 function lessonExtrasHtml(id) {
   const x = typeof lessonExtras === "object" ? lessonExtras[id] : null;
@@ -296,6 +317,7 @@ function render() {
   if (route==="timed") wireTimed(detail === undefined ? sub : sub+"/"+detail);
   if (route==="anthology") wireAnthology();
   if (route==="poem") wirePoemLines(sub, detail);
+  if ((route==="texts" && sub) || route==="reference") addPageJumps();
   if (route==="reference") wireWritingReference();
   if (guide) {
     wireSetTextPlayer(sub);
