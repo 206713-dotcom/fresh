@@ -37,7 +37,7 @@ function poemLinesView(volume, index) {
     </header>
     <div class="poem-study-body" aria-busy="true"><p class="poem-loading">Loading the line-by-line notes…</p></div>
     <nav class="poem-study-pager" aria-label="Other poems in ${escPoem(set.title)}">
-      ${prev ? `<a href="#poem/${volume}/${position - 1}"><small>Previous poem</small><span>${escPoem(prev[1])}</span></a>` : "<span></span>"}
+      ${prev ? `<a class="prev" href="#poem/${volume}/${position - 1}"><small>Previous poem</small><span>${escPoem(prev[1])}</span></a>` : "<span></span>"}
       ${next ? `<a class="next" href="#poem/${volume}/${position + 1}"><small>Next poem</small><span>${escPoem(next[1])}</span></a>` : "<span></span>"}
     </nav>
   </article>`;

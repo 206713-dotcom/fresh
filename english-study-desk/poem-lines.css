@@ -141,3 +141,7 @@
 .poem-exam-points input { flex: none; margin-top: .3em; width: auto; }
 .poem-exam-tally { margin: 0; color: var(--muted); font-size: .9rem; }
 .poem-exam-tally:empty { display: none; }
+.poem-quiz-option[data-result]::before { margin-inline-end: .45rem; font-weight: 800; }
+.poem-quiz-option[data-result="correct"]::before { content: "✓"; color: var(--gallery-correct, #127a4b); }
+.poem-quiz-option[data-result="incorrect"]::before { content: "✗"; color: var(--gallery-missed, #b8372d); }
+.poem-quiz-option[data-result="correct"] { font-weight: 700; }
