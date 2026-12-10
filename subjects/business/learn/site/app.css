@@ -279,7 +279,7 @@ html.lx-on:root body .fig-head .live-dot { color: #7fd8a8; }
 .cf-close td.is-neg .cf-flag { display: inline-block; }
 .cf-say { margin: 0; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line); border-left: 3px solid var(--good); background: color-mix(in srgb, var(--good) 7%, transparent); font: 400 15px/1.5 var(--display); color: var(--ink); }
 .cf-say.is-bad { border-left-color: var(--bad); background: color-mix(in srgb, var(--bad) 8%, transparent); }
-.cf-try { padding-top: 0; margin-top: -8px; }
+.cf-try { padding-top: 2px; }
 html.dark:root body .cf-scroll { background: var(--card); border-color: var(--line); }
 html.lx-on:root body .cf-scroll { background: #fcfefb; border-color: var(--lx-hair); }
 
