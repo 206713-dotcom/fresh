@@ -106,3 +106,4 @@
 .poem-jump select { max-width: min(16rem, 60vw); min-height: 44px; padding: .4rem .6rem; }
 .poem-keys { white-space: nowrap; }
 @media (hover: none) { .poem-keys { display: none; } }
+.poem-jump span { white-space: nowrap; }

@@ -49,7 +49,9 @@
   --lit-sun: rgba(246, 190, 120, .16);
 }
 /* The sky sits on a fixed layer, as in Chemistry, so scrolling never repaints it. */
-:root body.history-gallery[data-edition="literature"] { background: var(--lit-sky-3); }
+:root body.history-gallery[data-edition="literature"] { background: transparent; }
+:root:has(body[data-edition="literature"]) { background: #e2e5ff; }
+:root[data-theme="dark"]:has(body[data-edition="literature"]) { background: #0f1335; }
 body.history-gallery[data-edition="literature"]::before {
   content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
   background: radial-gradient(60vmax 60vmax at 88% -14%, var(--lit-sun), transparent 62%),
