@@ -130,6 +130,7 @@ async function wirePoemLines(volume, index) {
         <p class="poem-help">${publicText || own ? "Click a line to open its note." : "This poem is still in copyright, so the full text is not shown here. Open your anthology beside this page and click a line range for its note."} <span class="poem-keys">Keys: ← → move between notes.</span></p>
         <div class="poem-lines" role="group" aria-label="Lines of the poem">${poemGroupsHtml(data.notes, publicText || own)}</div>
         <p class="poem-count-warn" hidden></p>
+        ${data.unverified ? '<p class="poem-count-warn">Line numbers for this poem are approximate. Check them against your anthology.</p>' : ""}
         ${publicText ? (source ? `<p class="poem-source">Public-domain text · <a href="${escPoem(source)}" rel="noopener">source</a>. Line breaks can differ slightly from your anthology.</p>` : "") : `
         <details class="poem-own">
           <summary>${own ? "Change or remove your copy" : "Read it here with your own copy"}</summary>
