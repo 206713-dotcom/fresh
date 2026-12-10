@@ -88,7 +88,54 @@ function lessonView(id) {
   const complete = saved.lessons.includes(lessonId);
   const steps = lessonTeaching[lessonId];
   const teaching = steps ? '<h3>How to apply it</h3><ol>' + steps.map(step=>'<li><p>'+step+'</p></li>').join("") + '</ol>' : '';
-  return panel("Learn the skill",'<p>'+explanation+'</p>'+teaching+'<h3>Worked example</h3><div class="example">'+example+'</div><h3>Try it</h3><p>'+prompt+'</p><details><summary>Reveal a sample response</summary><p>'+answer+'</p></details><p id="lesson-status" aria-live="polite">'+(complete?"Completed":"")+'</p><div class="actions"><button id="complete" class="primary" type="button" '+(complete?"disabled":"")+'>Mark complete</button><a class="secondary" href="#practice/'+category+'">Practise '+cat(category).title.toLowerCase()+'</a></div>');
+  return panel("Learn the skill",'<p>'+explanation+'</p>'+teaching+'<h3>Worked example</h3><div class="example">'+example+'</div><h3>Try it</h3><p>'+prompt+'</p><details><summary>Reveal a sample response</summary><p>'+answer+'</p></details><p id="lesson-status" aria-live="polite">'+(complete?"Completed":"")+'</p><div class="actions"><button id="complete" class="primary" type="button" '+(complete?"disabled":"")+'>Mark complete</button><a class="secondary" href="#practice/'+category+'">Practise '+cat(category).title.toLowerCase()+'</a></div>')+lessonExtrasHtml(lessonId);
+}
+
+// Richer teaching for a lesson (lesson-extras.js): key terms, a weak and a strong answer, common mistakes, a check and set poems.
+function lessonExtrasHtml(id) {
+  const x = typeof lessonExtras === "object" ? lessonExtras[id] : null;
+  if (!x) return "";
+  const m = x.model;
+  return (x.terms?.length ? panel("Key terms",'<dl class="lesson-terms">'+x.terms.map(([term,meaning])=>'<div><dt>'+term+'</dt><dd>'+meaning+'</dd></div>').join("")+'</dl>') : "")+
+    (m ? panel("Weak answer, strong answer",'<figure class="lesson-extract"><blockquote>'+m.extract.split("\n").join("<br>")+'</blockquote><figcaption>'+m.source+'</figcaption></figure><p class="lesson-question"><b>Question:</b> '+m.question+'</p>'+
+      '<div class="lesson-compare"><div class="lesson-weak"><h3>Weak</h3><p>'+m.weak+'</p></div><div class="lesson-strong"><h3>Strong</h3><p>'+m.strong+'</p></div></div><h3>Why the strong one scores higher</h3>'+list(m.why)) : "")+
+    (x.mistakes?.length ? panel("Common mistakes",list(x.mistakes)) : "")+
+    (x.check?.length ? '<section class="panel lesson-check" aria-live="polite"><h2>Check your understanding</h2><div class="lesson-check-body"></div></section>' : "")+
+    (x.poems?.length ? panel("Use it on a set poem",'<ul class="lesson-poems">'+x.poems.map(p=>'<li>'+link("#poem/"+p.key,p.label)+'</li>').join("")+'</ul>') : "");
+}
+
+function wireLessonCheck(id) {
+  const items = typeof lessonExtras === "object" ? lessonExtras[id]?.check : null;
+  const host = document.querySelector(".lesson-check-body");
+  if (!items || !host) return;
+  let at = 0, right = 0;
+  const show = () => {
+    if (at >= items.length) {
+      host.innerHTML = '<p class="lesson-check-score">'+right+' / '+items.length+'</p><p>'+(right===items.length?"All correct.":"Reread the steps and key terms for the ones you missed.")+'</p><button type="button" class="secondary" data-check="again">Try again</button>';
+      return;
+    }
+    const item = items[at];
+    host.innerHTML = '<p class="lesson-check-meta">Question '+(at+1)+' of '+items.length+'</p><fieldset><legend>'+item.q+'</legend>'+item.options.map((o,i)=>'<button type="button" class="lesson-check-option" data-option="'+i+'">'+o+'</button>').join("")+'</fieldset><p class="lesson-check-why" hidden></p>';
+  };
+  host.onclick = event => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    if (button.dataset.check === "again") { at = 0; right = 0; return show(); }
+    if (button.dataset.check === "next") { at++; return show(); }
+    const item = items[at];
+    const pick = Number(button.dataset.option);
+    if (pick === item.answer) right++;
+    host.querySelectorAll(".lesson-check-option").forEach((option,i)=>{
+      option.disabled = true;
+      if (i === item.answer) option.dataset.result = "correct";
+      else if (i === pick) option.dataset.result = "incorrect";
+    });
+    const why = host.querySelector(".lesson-check-why");
+    why.hidden = false;
+    why.innerHTML = '<b>'+(pick===item.answer?"Correct.":"Not quite.")+'</b> '+item.why;
+    why.insertAdjacentHTML("afterend",'<button type="button" class="primary" data-check="next">'+(at+1<items.length?"Next question":"See your score")+'</button>');
+  };
+  show();
 }
 
 function lessonList(category) {
@@ -219,6 +266,7 @@ function render() {
   if (currentLesson) count("lessonViews");
   $("#page").innerHTML = '<div class="crumb" aria-label="Breadcrumb">'+link("#home","Home")+trail+' / '+title+'</div><h1 class="page-title" tabindex="-1">'+title+'</h1>'+(guide || route === "poem" ? '' : '<p class="intro">'+(descriptions[route] || '')+'</p>')+
     (currentLesson ? lessonView(sub) : route === "poem" ? poemLinesView(sub, detail) : views[route](["skills","texts","mcq"].includes(route) ? sub : category?.id));
+  if (currentLesson) wireLessonCheck(sub);
   if (currentLesson) $("#complete").onclick = () => {
     saved.lessons.push(sub);
     persist();
