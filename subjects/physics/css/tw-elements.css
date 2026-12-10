@@ -153,6 +153,19 @@ html[data-theme="light"] .tour-card.up::before, html[data-theme="light"] .tour-c
 .tour-spot { animation: none; box-shadow: 0 0 0 200vmax var(--tour-dim), 0 0 0 3px #eceefa; }
 html[data-theme="light"] .tour-spot { box-shadow: 0 0 0 200vmax var(--tour-dim), 0 0 0 3px #15173a; }
 
+/* ---------- practicals: room to read (the owner found the bench text cramped and overlapping) ---------- */
+.bc .btn { white-space: normal; height: auto; min-height: 44px; padding: 10px 14px; line-height: 1.3; text-align: left; }
+.prlab .bench-side { gap: 18px 26px; padding: 20px 22px 18px; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); line-height: 1.5; }
+.prlab .bench-ctl { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px 14px; }
+.bench-tip, .bench-hint { line-height: 1.55; }
+.bc label, .bench-read dt { font-size: 14.5px; }
+.bench-read { gap: 8px; }
+.prerr { gap: 22px 34px; }
+.bench-sp button { white-space: nowrap; }
+.prerr li { line-height: 1.55; margin-bottom: 6px; }
+@media (max-width: 640px) { .prlab .bench-side { grid-template-columns: 1fr; padding: 18px 16px; } }
+@media (max-width: 640px) { .ttabs.prtabs { gap: 20px; overflow-x: auto; scrollbar-width: none; } .ttabs.prtabs [role=tab] { flex: none; white-space: nowrap; font-size: 15.5px; padding: 10px 0 12px; } }   /* the tabs stay on one line on a phone */
+
 @media (prefers-reduced-motion: reduce) { .tw-side-ar { transition: none; } }
 @media print {
   .tw-left, .tw-next, .tw-side, .tw-mine, .tw-cont { display: none !important; }
