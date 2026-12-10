@@ -9,7 +9,7 @@
 const LitVideo = (() => {
   const W = 960, H = 540, TAU = Math.PI * 2;
   // Recorded narration for whole videos (set once .lit-narration has published a matching recording).
-  const AUDIO_BASE = null;
+  const AUDIO_BASE = "https://raw.githubusercontent.com/206713-dotcom/fresh/4190438099958a35fcbc7dd76a97c139a2cd11d4/lit-video-audio/";
   const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ez = x => { x = cl(x); return x * x * (3 - 2 * x); }, sg = (u, a, b) => ez((u - a) / (b - a));
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
   const mmss = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
