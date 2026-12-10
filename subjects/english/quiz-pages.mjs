@@ -1,7 +1,8 @@
 const activePager = new WeakMap();
 
-export function mountQuizPages(form, fields, firstQuestion = 1) {
+export function mountQuizPages(form, fields, firstQuestion = 1, randomIndex) {
   activePager.get(form)?.abort();
+  if (!fields.length) return;
   const pager = new AbortController();
   activePager.set(form, pager);
   const {signal} = pager;
@@ -16,7 +17,15 @@ export function mountQuizPages(form, fields, firstQuestion = 1) {
   next.textContent = 'Next question';
   const progress = document.createElement('p');
   progress.setAttribute('role', 'status');
-  controls.append(previous, next, progress);
+  controls.append(previous, next);
+  if (randomIndex && fields.length > 1) {
+    const random = document.createElement('button');
+    random.type = 'button';
+    random.textContent = 'Random question';
+    random.addEventListener('click', () => show(randomIndex(fields.length, current), true), {signal});
+    controls.append(random);
+  }
+  controls.append(progress);
   fields.at(-1).after(controls);
   signal.addEventListener('abort', () => controls.remove(), {once:true});
 
