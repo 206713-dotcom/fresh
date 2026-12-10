@@ -140,7 +140,10 @@ function wireLessonCheck(id) {
 
 function lessonList(category) {
   if (!category) return categoryCards("lessons");
-  return lessons.filter(l=>l[0]===category).map(l=>panel(l[2],'<p>'+l[3]+'</p><a class="secondary" href="#lesson/'+l[1]+'">'+(saved.lessons.includes(l[1])?"Review lesson":"Open lesson")+'</a>')).join("");
+  return '<ol class="lesson-rows">'+lessons.filter(l=>l[0]===category).map((l,i)=>{
+    const done = saved.lessons.includes(l[1]);
+    return '<li><a href="#lesson/'+l[1]+'"'+(done?' data-done':'')+'><b aria-hidden="true">'+(i+1)+'</b><span><strong>'+l[2]+'</strong><small>'+l[3]+'</small></span><i>'+(done?"Done · review":"Start")+' <span aria-hidden="true">→</span></i></a></li>';
+  }).join("")+'</ol>';
 }
 function practice(category) {
   if (!category) return panel("Quote and line practice",'<p>Write a short analysis of a single quote or line and mark it out of three.</p><a class="primary" href="#quotes">Practise a quote</a>')+panel("Writing practice",'<p>Practise a poetry or set-text response with a timer and word counter.</p><div class="actions"><a class="primary" href="#timed/poetry">Poetry skills</a><a class="secondary" href="#timed/texts">Set-text skills</a><a class="secondary" href="#timed/unseen">Unseen prose</a><a class="secondary" href="#anthology">Songs of Ourselves</a><a class="secondary" href="#mcq">Multiple-choice practice</a></div>')+categoryCards("practice")+panel("Exam-style practice",'<p>Start with a topic quiz, then apply the skill to an original timed prompt or a Cambridge paper from your exam series.</p>'+list([download("timed-practice.txt","Timed practice prompts by topic"),link("#resources","Official past papers and mark schemes")]));
