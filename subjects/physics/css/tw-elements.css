@@ -17,11 +17,11 @@ header.top.nav-more::after { display: none; }
 .top.nav-more .nav { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 30px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 30px), transparent); }
 .top #progress-pill { display: none; }
 .top .msearch-btn { display: inline-grid; }
-.tw-cont { flex: none; display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 999px; font: 500 15px/1 var(--f-body); color: #0c0e26; text-decoration: none; white-space: nowrap; background: linear-gradient(100deg, #a6ecff, #c2b6ff 52%, #ffc2e4); }
-.tw-cont:hover { background: linear-gradient(100deg, #c4f3ff, #d6ceff 52%, #ffd6ec); }
-.tw-cont:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-html[data-theme="light"] .tw-cont { color: #ffffff; background: var(--tw-g); }
-html[data-theme="light"] .tw-cont:hover { filter: brightness(1.08); }
+.tw-cont { flex: none; display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 999px; font: 500 15px/1 var(--f-body); color: #0c0e26; text-decoration: none; white-space: nowrap; background: #eceefa; }
+.tw-cont:hover { background: #ffffff; }
+.tw-cont:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+html[data-theme="light"] .tw-cont { color: #ffffff; background: #15173a; }
+html[data-theme="light"] .tw-cont:hover { background: #262a5c; }
 
 /* search: a button in the bar; on a computer the field opens under it, on a phone across the top (v5.css) */
 @media (min-width: 761px) {
@@ -83,7 +83,7 @@ html[data-theme="light"] .tw-cont:hover { filter: brightness(1.08); }
 .tw-side ol a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .tw-side-n { color: var(--dim); font-size: 13px; font-weight: 400; font-variant-numeric: tabular-nums; }
 .tw-dot { width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--line-2); display: grid; place-items: center; font-style: normal; font-size: 9px; font-weight: 700; line-height: 1; color: transparent; }
-.tw-dot.on { border-color: var(--good); background: var(--good); color: var(--on-ink); }
+.tw-dot.on { border-color: var(--ink); background: var(--ink); color: var(--on-ink); }
 .tw-side-all { display: inline-flex; align-items: center; gap: 0.3em; min-height: 40px; margin-top: 4px; padding: 0 10px; color: var(--accent); font-size: 14px; text-decoration: none; }
 .tw-side-all:hover { text-decoration: underline; }
 .tw-mine { margin-top: 14px; }
@@ -93,8 +93,8 @@ html[data-theme="light"] .tw-cont:hover { filter: brightness(1.08); }
 /* under the open step: the way on to the next one */
 .tw-next { margin: 34px 0 0; }
 .tw-next:empty { display: none; }
-.tw-next .tw-nextb { min-height: 44px; padding: 0 22px; border-radius: 999px; font-size: 16px; font-weight: 500; border: 1.5px solid transparent; color: var(--ink); background: linear-gradient(var(--tw-solid), var(--tw-solid)) padding-box, var(--tw-g) border-box; }
-.tw-next .tw-nextb:hover { box-shadow: var(--tw-glow); }
+.tw-next .tw-nextb { min-height: 44px; padding: 0 22px; border-radius: 999px; font-size: 16px; font-weight: 500; border: 1px solid var(--line-2); color: var(--ink); background: transparent; box-shadow: none; }
+.tw-next .tw-nextb:hover { border-color: var(--tw-card-line-h); background: var(--btn-bg-h); }
 
 /* what used to sit in the right-hand column comes after the topic: syllabus, practical, maths, what it builds on */
 .side.tw-more { position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0 34px; margin: 44px 0 0; padding-top: 4px; border-top: 1px solid var(--line); }
@@ -122,6 +122,37 @@ html[data-theme="light"] .tw-cont:hover { filter: brightness(1.08); }
   .tw-lp .glance { margin-top: 20px; }
   .tw-lp .glance ol.study { gap: 8px; }
 }
+/* ---------- no gradient colours (the owner's choice, December 2026) ----------
+   The cyan → violet → pink gradient that marked what can be pressed, its glows, the aurora and the coloured haze behind
+   the stars are gone. Pressable things are plain: light on the night screen, ink on the white one. The night sky, the
+   stars and the type stay, and so do the colours that carry meaning (strands, right and wrong, the lecture's chalk). */
+:root { --tw-g: linear-gradient(#eceefa, #eceefa); --tw-g-soft: linear-gradient(rgba(238, 240, 255, 0.08), rgba(238, 240, 255, 0.08)); --tw-glow: 0 0 0 0 transparent; --tw-glow-h: 0 0 0 0 transparent; --tw-title: linear-gradient(#ffffff, #ffffff); }
+html[data-theme="light"] { --tw-g: linear-gradient(#15173a, #15173a); --tw-g-soft: linear-gradient(rgba(21, 23, 58, 0.06), rgba(21, 23, 58, 0.06)); --tw-glow: 0 0 0 0 transparent; --tw-glow-h: 0 0 0 0 transparent; --tw-title: linear-gradient(#14163a, #14163a); }
+body::before, #far::before { display: none; }
+html:not([data-theme="light"]) body, html[data-theme="light"] body { background: var(--bg); }
+.top::after { background: var(--line); opacity: 1; }
+.readbar i { background: var(--ink); opacity: 0.5; }
+.tw-gate .gate-load i { background: #eceefa; }
+#view .hh h1, #view .sbanner h1, .tw-word { background: linear-gradient(currentColor, currentColor); -webkit-background-clip: text; background-clip: text; }
+.btn:focus-visible { outline-color: var(--ink); }
+.hbtn:hover { box-shadow: 0 0 0 1px var(--tw-card-line-h); }
+.search input#search:focus, .pcq textarea:focus, #lv-a:focus, .td-card input:focus, .tbsearch:focus { box-shadow: 0 0 0 2px var(--line-2); }
+.tw-askbtn, .tw-askbtn:hover { background: transparent; }
+.top .btn.tw-askbtn, .top .btn.tw-askbtn:hover { border: 1px solid var(--line-2); background: transparent; box-shadow: none; }
+.top .btn.tw-askbtn:hover { border-color: var(--tw-card-line-h); background: var(--btn-bg-h); }
+.ustate { border: 1px solid var(--line-2); background: transparent; }
+.ustate:hover { border-color: var(--tw-card-line-h); background: var(--btn-bg-h); box-shadow: none; }
+.ustate[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+.hh.gx .cta .btn.primary { background: #eceefa; color: #0c0e26; }
+.hh.gx .cta .btn.primary:hover { background: #ffffff; box-shadow: none; }
+.tw-gate .btn.tw-enter, .tw-gate .btn.tw-enter:hover:not(:disabled) { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.24); }
+.cc-o.sel { box-shadow: none; }
+.tour-card { box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8); }
+.tour-card.up::before, .tour-card.down::before { border-color: #eceefa; }
+html[data-theme="light"] .tour-card.up::before, html[data-theme="light"] .tour-card.down::before { border-color: #15173a; }
+.tour-spot { animation: none; box-shadow: 0 0 0 200vmax var(--tour-dim), 0 0 0 3px #eceefa; }
+html[data-theme="light"] .tour-spot { box-shadow: 0 0 0 200vmax var(--tour-dim), 0 0 0 3px #15173a; }
+
 @media (prefers-reduced-motion: reduce) { .tw-side-ar { transition: none; } }
 @media print {
   .tw-left, .tw-next, .tw-side, .tw-mine, .tw-cont { display: none !important; }
