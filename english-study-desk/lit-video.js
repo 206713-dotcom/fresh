@@ -514,7 +514,8 @@ const LitVideo = (() => {
     const guide = setTextGuides[id], parts = setTextPath[id]?.parts;
     const indexOf = value => guide.entries.findIndex(entry => entry[0] === String(value));
     if (!parts?.length) return [["All " + unitName(id) + "s", 0, guide.entries.length - 1, ""]];
-    return parts.map(([name, from, to, about]) => [name, indexOf(from), indexOf(to), about]);
+    // a part of one unit may give just its start: [name, from, about]
+    return parts.map(([name, from, to, about]) => indexOf(to) < 0 && about === undefined ? [name, indexOf(from), indexOf(from), to] : [name, indexOf(from), indexOf(to), about]);
   }
 
   // A topic card, as on Chemistry's video hub: number, title and where you are with it.
@@ -544,7 +545,7 @@ const LitVideo = (() => {
     const target = next < 0 ? 0 : next, entry = guide.entries[target];
     const minutes = Math.round(guide.entries.reduce((sum, _, i) => sum + get(id, i).dur, 0) / 60);
     const questions = guide.entries.reduce((sum, _, i) => sum + get(id, i).questions, 0);
-    return `<a class="panel vl-banner" href="#video/${id}/${target + 1}"><span class="vl-play">▶</span><span>
+    return `<a class="vl-banner" href="#video/${id}/${target + 1}"><span class="vl-play">▶</span><span>
       <b>${next < 0 ? "Path complete · watch again from the start" : (done ? "Carry on: " : "Start the path: ") + esc(setTextLabel(guide, entry)) + " · " + esc(entry[1])}</b>
       <small>${total} ${unitName(id)} videos · ${minutes} min · ${questions} pause-and-think questions · ${done} of ${total} done</small></span>
       <span class="vl-ring" style="--done:${Math.round(done / total * 100)}" aria-hidden="true"></span></a>`;

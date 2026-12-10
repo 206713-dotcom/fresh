@@ -17,7 +17,7 @@ setTextPath.hullabaloo = {
       ],
       check: [
         ["What does Kulfi do with the crayons she finds during her pregnancy?", ["She writes letters to her family", "She draws foods, plants and animals over the walls", "She marks off the days until the monsoon", "She sketches the faces of the neighbours"], 1, "Why: trapped and hungry, Kulfi covers the walls with drawings of the foods and living things she longs for, giving her appetite a visible form."],
-        ["What causes the loud crash heard just after Sampath’s birth?", ["Thunder splitting the house in two", "The roof collapsing under heavy rain", "A Red Cross supply crate dropped from a plane", "A neighbour’s wall falling in the storm"], 2, "Why: a relief crate falls from a plane into the jamun tree in the courtyard, scattering food for the neighbours."],
+        ["What causes the loud crash heard just after Sampath’s birth?", ["Thunder splitting the house in two", "The roof collapsing under heavy rain", "A Red Cross supply crate dropped from a plane", "A neighbour’s wall falling in the storm"], 2, "Why: a Red Cross relief crate falls from a plane beside the house, scattering food for the neighbours."],
         ["What does Mr Chawla’s early enrolment of his unborn child at school suggest about him?", ["He wants order and control even over the unpredictable", "He secretly shares Kulfi’s wild imagination", "He is indifferent to the coming child", "He trusts Ammaji’s superstitions completely"], 0, "Why: planning a school place before the birth shows his anxious need to organise life, in contrast with Kulfi’s strange, uncontrolled behaviour."],
         ["Why does Desai make the rain, the birth and the crate happen together?", ["To show that the government has solved the drought", "To prove that Sampath really has magic powers", "To suggest that Kulfi caused the drought", "To show how coincidence can be turned into a story of good fortune"], 3, "Why: the neighbours read a chance sequence of events as a sign, which prepares for the town’s later habit of mistaking ordinary things for miracles."]
       ],
@@ -119,7 +119,7 @@ setTextPath.hullabaloo = {
       ],
       check: [
         ["What does the holy man consulted by the family recommend?", ["Locking Sampath in the house", "Marrying Sampath off", "Cutting down the tree", "Sending him to hospital"], 1, "Why: he rules out madness and suggests marriage, so a prospective bride is brought to the orchard."],
-        ["What happens when the prospective bride reaches Sampath?", ["He jumps when she touches him and she falls", "He agrees to marry her", "She refuses to climb the tree", "He recites a poem to her"], 0, "Why: nervous, he startles at her touch and she tumbles to the ground, so the match is declared inauspicious."],
+        ["What happens when the prospective bride reaches Sampath?", ["He jumps when she touches him and she falls", "He agrees to marry her", "She refuses to climb the tree", "He recites a poem to her"], 0, "Why: nervous, he startles at her touch and she tumbles to the ground, ending the marriage plan."],
         ["Why does the crowd believe Sampath has special powers?", ["He performs miracles in front of them", "He correctly predicts the monsoon", "Mr Chawla pays them to believe", "They do not know he read their secrets in letters"], 3, "Why: the crowd sees only the result, while the reader knows the secrets came from the post office mail."],
         ["What does Kulfi’s response to Sampath in the tree show?", ["She is ashamed of her son", "She wants him married quickly", "She understands his longing to escape", "She plans to profit from him"], 2, "Why: she recalls feeling trapped herself and asks the family to let him be, showing a quiet sympathy the others lack."]
       ],
@@ -146,15 +146,15 @@ setTextPath.hullabaloo = {
     "9": {
       goal: "Show how Desai introduces Pinky’s romance through comedy and embarrassment.",
       points: [
-        "Pinky, ignored at the orchard, dresses up for town trips until Mr Chawla orders plain cotton dresses.",
-        "To cheer her up, Ammaji takes Pinky to a film and then to the Hungry Hop ice-cream stall.",
+        "Pinky, ignored at the orchard, dresses up for town trips until Mr Chawla makes her dress plainly.",
+        "To cheer her up, Ammaji takes Pinky to a film and then to the Hungry Hop ice-cream van.",
         "The Cinema Monkey snatches an ice cream with Ammaji’s new dentures stuck in it.",
-        "The Hungry Hop boy chases it and returns the dentures; Pinky is attracted but embarrassed and later cries."
+        "The Hungry Hop boy scares it off and returns the dentures; Pinky is attracted but embarrassed and later cries."
       ],
       check: [
-        ["What does the Cinema Monkey run off with?", ["Ammaji’s dentures, stuck in an ice cream", "Pinky’s handbag", "Mr Chawla’s newspaper", "The Hungry Hop boy’s cap"], 0, "Why: Ammaji’s new false teeth are stuck in her ice cream, and the monkey grabs it thinking it is food."],
-        ["Who gets the stolen item back?", ["Pinky", "The Hungry Hop boy", "A policeman", "Sampath"], 1, "Why: the ice-cream seller chases the monkey, which drops the cone, and he calmly returns the dentures to Ammaji."],
-        ["Why does Pinky feel embarrassed at the stall?", ["She has lost her money", "She is caught lying", "Her father suddenly arrives", "She is dressed plainly when she meets someone she likes"], 3, "Why: forced into plain cotton by her father, she meets an attractive young man at the very moment she cannot look her best."],
+        ["What does the Cinema Monkey run off with?", ["Ammaji’s dentures, stuck in an ice cream", "Pinky’s handbag", "Mr Chawla’s newspaper", "The Hungry Hop boy’s cap"], 0, "Why: Ammaji’s new false teeth are stuck in her ice cream, and the monkey grabs the ice cream, teeth and all."],
+        ["Who gets the stolen item back?", ["Pinky", "The Hungry Hop boy", "A policeman", "Sampath"], 1, "Why: the ice-cream seller waves sticks to scare the monkey off and gets Ammaji’s dentures back for her."],
+        ["Why does Pinky feel embarrassed at the ice-cream van?", ["She has lost her money", "She is caught lying", "Her father suddenly arrives", "She is dressed plainly when she meets someone she likes"], 3, "Why: made to dress plainly by her father, she meets an attractive young man at the very moment she cannot look her best."],
         ["What is the effect of making dentures the cause of Pinky’s first meeting?", ["It makes the scene frightening", "It shows that Ammaji is careless", "It undercuts romance with physical comedy", "It explains why Pinky dislikes the boy"], 2, "Why: a rescue that could be romantic is about a set of false teeth, so Desai makes Pinky’s desire funny and vulnerable at once."]
       ],
       think: "How does Desai present Pinky’s feelings in Chapter 9?",
@@ -164,12 +164,12 @@ setTextPath.hullabaloo = {
       goal: "Explain how Desai exposes the business behind the holy man and introduces the spy.",
       points: [
         "Electricity, water and supplies reach the orchard, and transport to it becomes a source of money.",
-        "Mr Chawla collects pilgrims’ offerings each evening and sells them again the next day.",
+        "Mr Chawla’s family collects pilgrims’ offerings and sells them again the next day.",
         "He keeps his profits out of sight, knowing a holy man must appear to live simply.",
         "A spy from the Atheist Society, an unhappy teacher, questions Sampath and notices the smell of cooking."
       ],
       check: [
-        ["What does Mr Chawla do with the offerings left for Sampath?", ["Gives them to the poor", "Burns them in a ritual", "Collects them and sells them again", "Feeds them to the monkeys"], 2, "Why: he gathers the offerings each evening and puts them back on sale, so one gift earns money more than once."],
+        ["What does Mr Chawla do with the offerings left for Sampath?", ["Gives them to the poor", "Burns them in a ritual", "Collects them and sells them again", "Feeds them to the monkeys"], 2, "Why: the family gathers the offerings and puts them back on sale the next day, so one gift earns money more than once."],
         ["Which organisation does the spy belong to?", ["The Atheist Society", "The Hanuman Temple", "The police", "The post office"], 0, "Why: he works for the Atheist Society and wants to prove that Sampath is a fraudulent holy man."],
         ["Why does Mr Chawla keep his profits hidden?", ["He fears robbers", "People expect a holy man to live simply", "Sampath demands it", "The bank refuses his money"], 1, "Why: visible wealth would damage Sampath’s reputation for self-denial, so the business depends on concealment."],
         ["What does the reselling of offerings show the reader?", ["That pilgrims are cleverer than the Chawlas", "That Sampath controls the business", "That the spy is completely mistaken", "The commercial machinery hidden behind public devotion"], 3, "Why: Desai lets the reader see a trade that sincere pilgrims cannot, which satirises the mixing of belief and money."]
@@ -186,7 +186,7 @@ setTextPath.hullabaloo = {
         "The spy becomes convinced that the secret of Sampath’s power lies hidden in Kulfi’s pot."
       ],
       check: [
-        ["Where does Kulfi find her ingredients?", ["At the town bazaar", "In the forest around the orchard", "Among the pilgrims’ offerings", "At the Hungry Hop stall"], 1, "Why: she roams the surrounding forest for unusual birds, plants and roots, ingredients her old life never gave her."],
+        ["Where does Kulfi find her ingredients?", ["At the town bazaar", "In the forest around the orchard", "Among the pilgrims’ offerings", "At the Hungry Hop van"], 1, "Why: she roams the surrounding forest for unusual birds, plants and roots, ingredients her old life never gave her."],
         ["How does Kulfi show that her food is safe?", ["She eats it first herself", "She asks a doctor to taste it", "She feeds it to the spy", "She tests it on a chicken"], 3, "Why: she feeds a little to a chicken, which is comic but also reminds us how risky her experiments are."],
         ["Why does the spy fix his attention on Kulfi’s pot?", ["He is hungry", "Mr Chawla tells him to", "He believes it hides the secret of Sampath’s powers", "He wants to steal her recipes"], 2, "Why: as a sceptic, he looks for an ordinary cause and decides the strange-smelling food must explain the holy man."],
         ["What does cooking in the orchard give Kulfi?", ["Freedom to follow her own imagination", "A way to earn money", "Status among the devotees", "A chance to please her husband"], 0, "Why: away from the house, she can create without being supervised, turning her early cravings into a bold, private art."]
@@ -197,30 +197,30 @@ setTextPath.hullabaloo = {
     "12": {
       goal: "Explain how the arrival of the monkeys and Pinky’s bite both bring new disorder into the story.",
       points: [
-        "The Cinema Monkey returns with a troop that settles near Sampath and snatches offerings, spoiling Mr Chawla’s resale trade.",
-        "Ammaji senses the monkeys mean trouble, while devotees claim Sampath has charmed them.",
-        "Encouraged by Sampath, Pinky confronts the Hungry Hop boy at the bazaar and bites his ear.",
+        "The Cinema Monkey returns with a troop that settles beside Sampath, drawn by all the food around his tree.",
+        "The monkeys groom and tend Sampath, and amazed devotees claim he has charmed them.",
+        "Encouraged by Sampath’s advice, Pinky goes into town to confront the Hungry Hop boy and bites his ear.",
         "Police take her home politely because she is the holy man’s sister; the spy rants against Sampath at his society."
       ],
       check: [
-        ["What does Pinky do to the Hungry Hop boy?", ["Slaps him", "Writes him a love letter", "Pushes him into a fountain", "Bites his ear"], 3, "Why: instead of the kiss she half intends, she bites his ear, a shocking act that makes her impossible to ignore."],
-        ["How do the monkeys upset Mr Chawla’s business?", ["They snatch the offerings he planned to resell", "They frighten away the buses", "They break the pulley", "They steal his savings"], 0, "Why: the troop grabs the food offerings as soon as they are made, so there is nothing left for him to sell again."],
+        ["What does Pinky do to the Hungry Hop boy?", ["Slaps him", "Writes him a love letter", "Pushes him into a fountain", "Bites his ear"], 3, "Why: overcome by a rush of joy and rage, she bites his ear, a shocking act that makes her impossible to ignore."],
+        ["Why does the troop of monkeys settle beside Sampath?", ["They are drawn by the food around his tree", "Mr Chawla pays a trainer to bring them", "The army has driven them out of town", "The Hanuman Temple sends them to guard him"], 0, "Why: the tree is surrounded by food and scraps, so the monkeys stay close to him, and devotees take their tameness as a sign of his power."],
         ["Why do the police treat Pinky gently?", ["She has been injured", "The Hungry Hop boy forgives her", "She is the holy man’s sister", "She bribes them"], 2, "Why: once they realise who her brother is, they take her home without trouble, showing how Sampath’s fame bends authority."],
         ["What does the devotees’ belief that Sampath charmed the monkeys show?", ["The monkeys really obey him", "People read ordinary events as proof of holiness", "The spy has convinced them", "Ammaji has trained the monkeys"], 1, "Why: the monkeys come for the food, yet devotees take their closeness as another sign of his power, as they did with the letters."]
       ],
       think: "How does Desai make the monkeys both comic and threatening in Chapter 12?",
-      link: "Ammaji’s sense of trouble is proved right in Chapter 13, when the monkeys discover alcohol."
+      link: "The troop’s calm does not last: in Chapter 13 the monkeys discover alcohol."
     },
     "13": {
       goal: "Show how a single bag of rum turns the monkeys from an attraction into a danger.",
       points: [
-        "About a month after the troop arrives, the monkeys find bottles of rum in a visitor’s bag.",
-        "They drink it all and rampage through the orchard, ignoring requests to be quiet.",
+        "The monkeys find bottles of rum in a visitor’s bag.",
+        "They drink it all and rampage noisily through the orchard, keeping Sampath awake.",
         "Craving more, they raid visitors’ bags and bare their teeth, driving travellers back.",
         "Sampath defends the monkeys and blames the humans who brought the alcohol."
       ],
       check: [
-        ["Where do the monkeys first find alcohol?", ["At a liquor stall in the bazaar", "In a visitor’s bag", "In Kulfi’s kitchen", "At the army mess"], 1, "Why: a visitor stopping for a blessing on his way to a wedding has bottles of rum in his bag, and the monkeys get at them."],
+        ["Where do the monkeys first find alcohol?", ["At a liquor stall in the bazaar", "In a visitor’s bag", "In Kulfi’s kitchen", "At the army mess"], 1, "Why: a visitor to the orchard has brought bottles of rum in his bag, and the monkeys get at them."],
         ["What drink do the monkeys find in the bag?", ["Rum", "Beer", "Toddy", "Whisky"], 0, "Why: the bag holds rum, and once they taste it the monkeys keep searching for more alcohol."],
         ["Why is it significant that the alcohol came from a human visitor?", ["It proves the visitor is the spy", "It shows the monkeys are naturally wicked", "It makes humans partly responsible for the chaos", "It shows Mr Chawla sells alcohol"], 2, "Why: the trouble that looks like wild nature has a human cause, which complicates any simple contrast between orderly town and wild orchard."],
         ["How does the monkeys’ behaviour change the orchard?", ["It becomes holier", "It becomes quieter", "It becomes empty", "It turns from an attraction to a growing danger"], 3, "Why: the troop that drew visitors now raids them, so the pilgrimage site starts to feel unsafe."]
@@ -231,10 +231,10 @@ setTextPath.hullabaloo = {
     "14": {
       goal: "Explain why Mr Chawla’s concrete hermitage plan clashes with what the tree means to Sampath.",
       points: [
-        "Worried about his business and the coming monsoon, Mr Chawla proposes moving Sampath into a concrete hermitage.",
+        "Worried about the drunken monkeys and his business, Mr Chawla proposes moving Sampath into a concrete hermitage.",
         "Sampath refuses to leave the tree he feels bound to, and Kulfi takes his side.",
         "The monkeys drink an old woman’s illegal liquor from the bazaar and wreck the compound, including Kulfi’s kitchen.",
-        "Mr Chawla decides the authorities must act, though Shahkot is waiting for a new District Collector."
+        "Mr Chawla decides things have gone too far and that the authorities must act."
       ],
       check: [
         ["What does Mr Chawla want to build for Sampath?", ["A tree house", "A new post office", "A concrete hermitage", "A temple in Shahkot"], 2, "Why: he wants a solid, controllable building that keeps Sampath away from the drunken monkeys."],
@@ -248,13 +248,13 @@ setTextPath.hullabaloo = {
     "15": {
       goal: "Explain how Desai satirises the officials who are supposed to solve the monkey crisis.",
       points: [
-        "The Chief Medical Officer reads about the monkeys over breakfast and worries first about his own health.",
+        "The Chief Medical Officer hears of the monkeys’ latest exploits over his morning tea and worries first about his ulcers.",
         "He turns to Verma for advice about how to deal with the animals.",
         "The Brigadier takes an interest once he realises the monkeys might raid the army mess.",
         "Desai sets grand titles against petty worries, so official authority looks comic and self-serving."
       ],
       check: [
-        ["How does the Chief Medical Officer first hear about the monkeys?", ["From Sampath", "From the newspaper", "From the Brigadier", "From a radio broadcast"], 1, "Why: the news reaches him in the morning paper, and his first thoughts are about his own ailments."],
+        ["Whom does the Chief Medical Officer turn to for ideas about the monkeys?", ["Sampath", "Verma, the university biologist", "The Superintendent of Police", "Mr D.P.S."], 1, "Why: wanting a quiet solution, he passes the problem to Verma, who is eager to test his theories on the troop."],
         ["Why does the Brigadier become involved?", ["The monkeys threaten the army mess", "His son is a devotee", "Mr Chawla pays him", "The District Collector orders him"], 0, "Why: he only cares once the problem touches the army mess, which shows how personal interest drives the officials."],
         ["What does the Chief Medical Officer’s first reaction reveal?", ["Deep concern for the public", "Fear of the Atheist Society", "Self-interest behind an important title", "Respect for Sampath"], 2, "Why: the man responsible for public health thinks first about his own body, which makes his title look hollow."],
         ["What is the effect of Desai moving between several officials?", ["It slows the plot to build suspense about Sampath", "It shows the officials working in harmony", "It makes the crisis seem truly frightening", "It shows many people with titles but no shared plan"], 3, "Why: each viewpoint reveals a different private concern, so the reader sees authority as scattered rather than assured."]
@@ -272,7 +272,7 @@ setTextPath.hullabaloo = {
       ],
       check: [
         ["What does Pinky do after biting the Hungry Hop boy?", ["Leaves Shahkot", "Tells the police", "Sends Sampath to apologise", "Writes him an apology"], 3, "Why: she writes a letter apologising for the bite, which starts their secret courtship."],
-        ["How does the boy’s family respond when they discover the courtship?", ["They try to keep Pinky away from him", "They welcome Pinky warmly", "They visit Sampath for a blessing", "They let the pair meet openly"], 0, "Why: his family disapproves and closes in around him, which sets up their later plan to arrange his marriage."],
+        ["How does the boy’s family respond when they discover the courtship?", ["They try to keep Pinky away from him", "They welcome Pinky warmly", "They visit Sampath for a blessing", "They let the pair meet openly"], 0, "Why: his family disapproves and closes in around him, keen to arrange a marriage for him instead."],
         ["How do Pinky’s and Sampath’s desires differ here?", ["Both want to leave India", "Pinky looks to town and romance; Sampath looks to nature and stillness", "Both want to marry soon", "Sampath wants romance; Pinky wants solitude"], 1, "Why: Pinky’s longing pulls her back to Shahkot and the boy, while Sampath’s pulls him deeper into the landscape."],
         ["What does the boy’s mix of fear and longing suggest about the romance?", ["It is calm and sensible", "It is arranged by the families", "It is comic, intense and unstable", "It is purely a business deal"], 2, "Why: he is both scared of Pinky and drawn to her, so the courtship is funny but never secure."]
       ],
@@ -317,7 +317,7 @@ setTextPath.hullabaloo = {
       goal: "Explain how the officials’ rival plans reflect their own interests and how the noise affects Sampath.",
       points: [
         "Verma proposes killing the lead monkey and displaying its body as a warning to the troop.",
-        "The Brigadier wants soldiers to fire and scare the troop; the Chief Medical Officer wants liquor licences revoked.",
+        "The Brigadier wants his soldiers to shoot the monkeys; the Chief Medical Officer wants liquor licences revoked.",
         "The Superintendent of Police does nothing, preferring a quiet life in Shahkot.",
         "Arguments reach the orchard, and Sampath, overwhelmed by the noise, feels used and physically ill."
       ],
@@ -333,8 +333,8 @@ setTextPath.hullabaloo = {
     "20": {
       goal: "Show how Desai introduces the new District Collector as a hesitant, out-of-place figure.",
       points: [
-        "A shy new District Collector arrives by train and is swamped by plans and messages about the monkeys.",
-        "His secretary is Mr Gupta, formerly of the post office, who enjoys being near the centre of events.",
+        "A shy new District Collector arrives from Delhi and is swamped by plans and messages about the monkeys.",
+        "His secretary is Mr Gupta, formerly of the post office, who greets him with stacks of proposals.",
         "The Collector is sympathetic but uncertain, and the crisis overwhelms him from the start.",
         "Like Sampath, he seems unsuited to the role other people expect him to play."
       ],
@@ -342,7 +342,7 @@ setTextPath.hullabaloo = {
         ["Who becomes the new District Collector’s secretary?", ["Verma", "Mr D.P.S.", "The spy", "Mr Gupta"], 3, "Why: Mr Gupta, Sampath’s old colleague from the post office, now briefs the Collector on the monkey crisis."],
         ["How is the new District Collector presented?", ["Bold and decisive", "Shy and hesitant", "Cruel and greedy", "Old and experienced"], 1, "Why: he is timid and easily overwhelmed, so his arrival does not bring the clear leadership a reader might expect."],
         ["Why might the Collector be seen as a version of Sampath?", ["Both are pushed into roles that do not suit them", "Both love the monkeys", "Both once worked at the post office", "Both want to marry Pinky"], 0, "Why: like Sampath, he holds a position others value but feels uncomfortable carrying its demands."],
-        ["What is comic about Mr Gupta’s position?", ["He is afraid of the monkeys", "He wants to become Collector", "The junior man enjoys more command of events than his new boss", "He refuses to help"], 2, "Why: the secretary knows the situation and relishes it, while the official with the power is still finding his feet."]
+        ["What is comic about the Collector’s first meeting with Mr Gupta?", ["Gupta is afraid of the monkeys", "Gupta wants to become Collector", "The junior man is better prepared for the crisis than his new boss", "Gupta refuses to help"], 2, "Why: the secretary arrives with piles of plans already gathered, while the official with the power is new to the crisis and still finding his feet."]
       ],
       think: "How does Desai present the District Collector in Chapter 20?",
       link: "The Collector’s uncertainty shapes Chapter 21, where he accepts Mr Chawla’s plan."
@@ -350,7 +350,7 @@ setTextPath.hullabaloo = {
     "21": {
       goal: "Explain how the roundup plan is chosen and why it threatens Sampath’s world.",
       points: [
-        "The Collector and Gupta visit Sampath for a blessing, but crowds and protesters disrupt the visit.",
+        "The Collector visits Sampath, but crowds of protesters disrupt the visit.",
         "Meetings stall: protesters oppose gunfire and café owners resist losing their liquor licences.",
         "Mr Chawla proposes catching every monkey at once and moving them to a distant forest; the Collector approves.",
         "The plan threatens to part Sampath from the monkeys he loves."
@@ -369,13 +369,13 @@ setTextPath.hullabaloo = {
       points: [
         "The Brigadier drills his soldiers in absurd exercises while the police prepare nets for the roundup.",
         "Sampath can barely eat or sleep as he waits to lose the monkeys.",
-        "He watches the troop groom and play, unaware, and looks to the mountains as a new escape.",
+        "He sadly watches the troop play, unaware of the raid, and looks to the mountains as a new escape.",
         "Kulfi plans a grand dish to restore his appetite, unsure how to cook her chosen creature."
       ],
       check: [
         ["What does Sampath consider as he looks at the distant mountains?", ["Escaping again", "Building a hermitage", "Joining the army", "Returning to the post office"], 0, "Why: the mountains promise the distance and peace the orchard once gave him, so he thinks of fleeing once more."],
         ["Why does Kulfi plan a special dish?", ["To impress the Collector", "To feed the soldiers", "To sell to pilgrims", "To restore Sampath’s appetite"], 3, "Why: Sampath has almost stopped eating, and she hopes an extraordinary meal will lift his spirits."],
-        ["What is the effect of showing the monkeys grooming and playing?", ["It shows they are planning to escape", "It makes them seem dangerous", "It creates pathos, since they do not know what is coming", "It proves they are sacred"], 2, "Why: their calm, ordinary behaviour sits against the preparations for capture, making the reader feel the coming loss."],
+        ["What is the effect of showing the monkeys playing happily?", ["It shows they are planning to escape", "It makes them seem dangerous", "It creates pathos, since they do not know what is coming", "It proves they are sacred"], 2, "Why: their calm, ordinary behaviour sits against the preparations for capture, making the reader feel the coming loss."],
         ["Why are the Brigadier’s drills comic?", ["They succeed brilliantly", "Their military seriousness is out of proportion to catching monkeys", "Sampath joins in with them", "They take place in secret"], 1, "Why: soldiers training with great purpose for a troop of monkeys makes official power look absurd."]
       ],
       think: "How does Desai create sympathy for Sampath in Chapter 22?",
@@ -391,9 +391,9 @@ setTextPath.hullabaloo = {
       ],
       check: [
         ["How does the Hungry Hop boy get a message to Pinky?", ["By telephone", "Through the milkman", "Through Sampath", "Through Ammaji"], 1, "Why: kept indoors by his family, he sends his note secretly through the milkman."],
-        ["When do the lovers plan to escape?", ["On the day of the monkey roundup", "On Pinky’s birthday", "During the monsoon", "After the boy’s wedding"], 0, "Why: they choose the roundup because the town will be busy and distracted."],
+        ["When do the lovers plan to escape?", ["On the day of the monkey roundup", "On Pinky’s birthday", "During the monsoon", "After the boy’s wedding"], 0, "Why: they plan to slip away in the van early on the morning of the roundup, so the two plots meet on the same day."],
         ["Why does Sampath refuse to join the elopement?", ["He fears the Hungry Hop boy", "Mr Chawla forbids it", "Life on the road offers him no peace", "He wants to marry first"], 2, "Why: Pinky’s idea of freedom is movement and excitement, but the road sounds noisy and oppressive to Sampath."],
-        ["Why does the roundup make a good day to elope?", ["The boy’s family will be away", "The van will be needed for the monkeys", "Sampath has predicted it", "The town’s attention will be fixed elsewhere"], 3, "Why: with everyone focused on the monkeys, the lovers hope to slip away unnoticed."]
+        ["Why might the roundup seem a good day to elope?", ["The boy’s family will be away", "The van will be needed for the monkeys", "Sampath has predicted it", "The town’s attention will be fixed elsewhere"], 3, "Why: with everyone focused on the monkeys, the lovers could hope to slip away unnoticed."]
       ],
       think: "How does Desai present Pinky’s idea of freedom in Chapter 23?",
       link: "The van at the centre of the plan becomes a literal obstruction in Chapter 24."
@@ -419,7 +419,7 @@ setTextPath.hullabaloo = {
       goal: "Explain how Desai ties the plot strands together while leaving Sampath’s fate open.",
       points: [
         "Kulfi’s pot simmers, waiting for its main ingredient, and the spy climbs the tree above it to take samples.",
-        "The Hungry Hop boy ends up tied up in the Brigadier’s jeep, and Pinky scorns him for failing her.",
+        "The Hungry Hop boy ends up tied up by the army, and Pinky scorns him for failing her.",
         "Sampath has vanished; in his place lies a large guava marked like his birthmark.",
         "The Cinema Monkey carries it off with the troop; a crack and a splash suggest the spy fell into the pot."
       ],
