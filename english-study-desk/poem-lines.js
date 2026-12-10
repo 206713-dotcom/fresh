@@ -98,6 +98,13 @@ function poemNoteHtml(data, i) {
     </div>`;
 }
 
+// Every note in order, for reading straight through or printing as a revision sheet.
+function poemSheetHtml(data) {
+  return data.notes.map(note => `<li><h3>${lineLabel(note.lines)}</h3><p>${escPoem(note.meaning)}</p>
+    ${(note.methods || []).length ? `<ul>${note.methods.map(method => `<li><strong>${escPoem(method.name)}</strong>${method.quote ? ` <q>${escPoem(method.quote)}</q>` : ""}: ${escPoem(method.effect)}</li>`).join("")}</ul>` : ""}
+    ${note.links ? `<p class="poem-sheet-links">${escPoem(note.links)}</p>` : ""}</li>`).join("");
+}
+
 function poemOverviewHtml(data) {
   const themes = (data.themes || []).map(theme => `<li><strong>${escPoem(theme.name)}</strong> ${escPoem(theme.desc)}</li>`).join("");
   return `<p class="poem-summary">${escPoem(data.summary)}</p>
@@ -150,6 +157,11 @@ async function wirePoemLines(volume, index) {
       <aside class="poem-note" aria-live="polite" tabindex="-1"></aside>
     </section>
     ${data.examFocus ? `<section class="poem-exam"><h2>In the exam</h2><p>${escPoem(data.examFocus)}</p><p><a href="#timed/${entry.key}">Write a practice answer on this poem</a></p></section>` : ""}
+    <details class="poem-sheet">
+      <summary>All notes on one page <small>Read straight through or print a revision sheet</small></summary>
+      <button type="button" class="secondary poem-sheet-print">Print or save as PDF</button>
+      <ol class="poem-sheet-list">${poemSheetHtml(data)}</ol>
+    </details>
     <section class="poem-practice" aria-labelledby="poem-practice-title" hidden>
       <h2 id="poem-practice-title">Test yourself</h2>
       <div class="poem-practice-tabs" role="group" aria-label="Question type">
@@ -162,6 +174,17 @@ async function wirePoemLines(volume, index) {
       <div class="poem-practice-panel" data-panel="exam" hidden></div>
     </section>`;
   wirePoemPractice(entry.key, body.querySelector(".poem-practice"));
+  const sheet = body.querySelector(".poem-sheet");
+  sheet.querySelector(".poem-sheet-print").onclick = () => {
+    const overview = body.querySelector(".poem-overview");
+    const wasOpen = overview.open;
+    sheet.open = true;
+    overview.open = true;
+    document.documentElement.classList.add("poem-printing");
+    window.print();
+    document.documentElement.classList.remove("poem-printing");
+    overview.open = wasOpen;
+  };
 
   const lines = body.querySelector(".poem-lines");
   const note = body.querySelector(".poem-note");

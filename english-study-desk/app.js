@@ -258,6 +258,13 @@ function render() {
   $("#home").hidden = route !== "home";
   $("#page").hidden = route === "home";
   $("#home-progress").textContent = saved.lessons.length ? saved.lessons.length+" of "+lessons.length+" lessons completed." : "Your lesson and quiz progress will appear here.";
+  const lastPoem = typeof poemProgress === "function" ? Object.entries(poemProgress()).filter(([,mine])=>mine.seen).sort((a,b)=>b[1].seen-a[1].seen)[0] : null;
+  const lastEntry = lastPoem && anthologySets[lastPoem[0].split("/")[0]]?.poems[lastPoem[0].split("/")[1]];
+  const resume = $("#lit-resume");
+  if (resume) {
+    resume.hidden = !lastEntry;
+    if (lastEntry) { resume.href = "#poem/"+lastPoem[0]; resume.querySelector("b").textContent = lastEntry[1]+" · "+lastEntry[0]; }
+  }
   $("#home-exam-year").innerHTML = examYearPicker();
   $("#home-exam-year .exam-year").onchange = updateExamYear;
   updateResume();

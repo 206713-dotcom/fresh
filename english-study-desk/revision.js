@@ -322,6 +322,7 @@ function anthologyView() {
     <label>Volume <select id="poem-volume"><option value="">All volumes</option>
       ${selections.map(([id,selection])=>'<option value="'+id+'">'+selection.title+'</option>').join("")}
     </select></label>
+    ${typeof poemThemes === "object" ? `<div class="anthology-themes" role="group" aria-label="Filter by theme"><button type="button" data-theme-filter="" aria-pressed="true">All themes</button>${Object.keys(poemThemes).filter(theme=>poemThemes[theme].length).map(theme=>`<button type="button" data-theme-filter="${theme}" aria-pressed="false">${theme}</button>`).join("")}</div>` : ""}
     <p class="anthology-resources">${link(cambridge+"Images/"+pdf[1],pdf[0]+" (PDF)")} · ${link(official.lit,"Cambridge syllabus updates")}</p>
   </section>
   <p id="poem-count" role="status"></p>
@@ -347,16 +348,19 @@ function wireAnthology() {
   const groups = [...document.querySelectorAll(".anthology-volume")];
   const normalize = value => value.normalize("NFKD").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
   const cards = groups.map(group=>[...group.querySelectorAll(".poem-cards li")].map(card=>({
-    element:card, text:normalize([...card.querySelectorAll("strong, span")].map(part=>part.textContent).join(" "))
+    element:card, key:group.dataset.volume+"/"+[...group.querySelectorAll(".poem-cards li")].indexOf(card), text:normalize([...card.querySelectorAll("strong, span")].map(part=>part.textContent).join(" "))
   })));
+  let theme = "";
+  const themed = () => theme && typeof poemThemes === "object" ? new Set(poemThemes[theme]) : null;
   function filter() {
     const words = normalize(search.value).split(" ").filter(Boolean);
+    const inTheme = themed();
     let total = 0;
     groups.forEach((group,index)=>{
       const matchVolume = !volume.value || group.dataset.volume===volume.value;
       let matches = 0;
       for (const card of cards[index]) {
-        const show = matchVolume && words.every(word=>card.text.includes(word));
+        const show = matchVolume && (!inTheme || inTheme.has(card.key)) && words.every(word=>card.text.includes(word));
         card.element.hidden = !show;
         if (show) matches++;
       }
@@ -368,6 +372,13 @@ function wireAnthology() {
   }
   search.addEventListener("input",filter);
   volume.addEventListener("change",filter);
+  document.querySelector(".anthology-themes")?.addEventListener("click",event=>{
+    const chip = event.target.closest("[data-theme-filter]");
+    if (!chip) return;
+    theme = chip.dataset.themeFilter;
+    for (const other of document.querySelectorAll("[data-theme-filter]")) other.setAttribute("aria-pressed",String(other===chip));
+    filter();
+  });
   filter();
 }
 

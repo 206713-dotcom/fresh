@@ -145,3 +145,24 @@
 .poem-quiz-option[data-result="correct"]::before { content: "✓"; color: var(--gallery-correct, #127a4b); }
 .poem-quiz-option[data-result="incorrect"]::before { content: "✗"; color: var(--gallery-missed, #b8372d); }
 .poem-quiz-option[data-result="correct"] { font-weight: 700; }
+
+/* All notes on one page / printable revision sheet */
+.poem-sheet { margin-top: 1.5rem; padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--white); }
+.poem-sheet summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; }
+.poem-sheet summary small { display: block; font-weight: 400; color: var(--muted); font-size: .88rem; margin-top: .15rem; }
+.poem-sheet-print { margin: 1rem 0 .5rem; }
+.poem-sheet-list { margin: 0; padding: 0; list-style: none; display: grid; gap: .9rem; }
+.poem-sheet-list > li { padding: .8rem 0 0; border-top: 1px solid var(--line); }
+.poem-sheet-list h3 { margin: 0 0 .3rem; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); }
+.poem-sheet-list p { margin: 0 0 .4rem; line-height: 1.6; }
+.poem-sheet-list ul { margin: 0 0 .4rem; padding-inline-start: 1.1rem; line-height: 1.55; }
+.poem-sheet-list q { font-style: italic; }
+.poem-sheet-links { color: var(--muted); font-size: .92rem; }
+@media print {
+  .poem-printing body > :not(main), .poem-printing main > :not(#page), .poem-printing #page > :not(.page-title, .poem-study) { display: none !important; }
+  .poem-printing body::before, .poem-printing body::after { content: none !important; display: none !important; }
+  .poem-printing :is(.poem-study-actions, .poem-study-pager, .poem-reading, .poem-practice, .poem-exam p:last-child, .poem-sheet-print, .poem-sheet summary small) { display: none !important; }
+  .poem-printing, .poem-printing body, .poem-printing #page { background: #fff !important; color: #000 !important; }
+  .poem-printing .poem-sheet { border: 0; padding: 0; background: none; }
+  .poem-printing .poem-sheet-list > li { break-inside: avoid; }
+}
