@@ -1,9 +1,10 @@
-/* Live model 10: the six-month cash-flow forecast.
+/* The retired six-month cash-flow forecast (model 10).
  *
- * The model exists to teach one thing — a business can be trading well and still run out of cash — so the
- * numbers matter more than the drawing. These tests pin:
+ * The model was retired when Cash-flow forecast (model 4) became the single cash-flow entry: its controls now live
+ * there, so this file keeps testing the maths it still ships through Models.cashForecastRows. These tests pin:
  *
- * 1. The model is registered like the other nine (NAMES, the lesson map, the count the home page prints).
+ * 1. The model is no longer offered — not in the chip row, not in lesson 5.2, not in the live count — but its code
+ *    and its rows helper stay in the file, marked retired.
  * 2. The default settings dip below zero in month 2 or 3 and recover later, which is the whole point of the
  *    model, and the equipment purchase is what causes it: without it the balance never goes negative.
  * 3. Every row adds up in every month, against the spec's formulas re-implemented here, for three settings.
@@ -47,14 +48,15 @@ const with_ = patch => Object.assign({}, BASE, patch);
 const firstNegative = list => list.findIndex(v => v < 0);
 
 /* ------------------------------------------------------------ registration */
-test('the forecast is the tenth model and sits in the cash-flow lesson', () => {
-  assert.equal(Models.count, 10, 'ten live models');
-  assert.deepEqual(Array.from(Models.list('l5-2')), ['cashFlow', 'cashForecast'], 'lesson 5.2 keeps its old model and gains this one');
-  const mine = Models.all().find(m => m.name === 'cashForecast');
-  assert.ok(mine, 'listed for the models page');
-  assert.equal(mine.title, 'Six-month cash-flow forecast');
-  assert.deepEqual(Array.from(mine.lectures), ['l5-2']);
-  assert.equal(Models.all()[3].name, 'cashFlow', 'the existing cash-flow model is untouched and still listed');
+test('the six-month forecast is retired: still in the file, no longer offered', () => {
+  assert.equal(Models.count, 9, 'nine live models');
+  assert.deepEqual(Array.from(Models.list('l5-2')), ['cashFlow'], 'lesson 5.2 offers one cash-flow model');
+  assert.equal(Models.all().find(m => m.name === 'cashForecast'), undefined, 'not in the chip row');
+  assert.equal(Models.all()[3].name, 'cashFlow', 'the live cash-flow model is still listed, in the same place');
+  /* The code stays, and stays working, so reviving it does not mean rewriting the maths. */
+  assert.equal(typeof Models.cashForecastRows, 'function', 'its rows helper is still exported');
+  assert.match(src, /six-month cash-flow forecast — RETIRED/, 'the block says it is retired');
+  assert.match(src, /M\.cashForecast = function/, 'and the model itself is still defined');
 });
 
 /* ------------------------------------------------------------ the dip */
