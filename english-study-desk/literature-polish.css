@@ -410,3 +410,8 @@ body[data-edition="literature"] #page .poem-sheet.is-test .poem-sheet-list > li 
 body[data-edition="literature"] #page .poem-sheet.is-test .poem-sheet-list > li > p.is-open:first-of-type * { visibility: visible; }
 body[data-edition="literature"] #page .poem-sheet-tools { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 .5rem; }
 body[data-edition="literature"] #page .poem-sheet-tools button[aria-pressed="true"] { background: var(--gallery-action); color: var(--gallery-action-ink, #fff); border-color: var(--gallery-action); }
+/* Poem pages sit under the anthology: show its tab as current (the shared nav does not know the poem route) */
+body[data-edition="literature"][data-lit-route="poem"] :is(.gallery-links, .history-mobile-menu) a[href="#anthology"] {
+  color: var(--gallery-action-ink); background: var(--gallery-action); border-color: var(--gallery-action); box-shadow: none;
+}
+body[data-edition="literature"] #history-home .eyebrow { background: var(--gallery-inset); color: var(--gallery-accent); }
