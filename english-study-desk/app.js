@@ -43,7 +43,7 @@ function applyTheme() {
   document.documentElement.dataset.theme = dark ? "dark" : "light";
   $("#theme").textContent = dark ? "Light" : "Dark";
   $("#theme").setAttribute("aria-label",dark ? "Switch to light theme" : "Switch to dark theme");
-  $('meta[name="theme-color"]').content = dark ? "#101a29" : "#f6f8fa";
+  $('meta[name="theme-color"]').content = dark ? "#0e1231" : "#e2e5ff";
 }
 applyTheme();
 $("#theme").onclick = () => {

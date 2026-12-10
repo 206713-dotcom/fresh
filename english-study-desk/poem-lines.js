@@ -30,8 +30,9 @@ function poemLinesView(volume, index) {
       <p class="poem-study-kicker">Songs of Ourselves · ${escPoem(set.title)} · Poem ${position + 1} of ${set.poems.length}</p>
       <p class="poem-study-poet">${escPoem(author)}</p>
       <div class="poem-study-actions">
+        <label class="poem-jump"><span>Jump to</span> <select aria-label="Jump to another poem in ${escPoem(set.title)}">${set.poems.map(([, name], i) =>
+          `<option value="${i}"${i === position ? " selected" : ""}>${escPoem(name)}</option>`).join("")}</select></label>
         <a class="primary" href="#timed/${entry.key}">Practise an essay</a>
-        <a class="secondary" href="#anthology">All poems</a>
       </div>
     </header>
     <div class="poem-study-body" aria-busy="true"><p class="poem-loading">Loading the line-by-line notes…</p></div>
@@ -105,6 +106,8 @@ function poemOverviewHtml(data) {
 
 async function wirePoemLines(volume, index) {
   const entry = poemEntryFor(volume, index);
+  const jump = document.querySelector(".poem-jump select");
+  if (jump) jump.onchange = () => { location.hash = "#poem/" + volume + "/" + jump.value; };
   const body = document.querySelector(".poem-study-body");
   if (!entry || !body) return;
   let data;
@@ -124,7 +127,7 @@ async function wirePoemLines(volume, index) {
     <section class="poem-reading" aria-label="Line-by-line notes">
       <div class="poem-column">
         <h2>${publicText ? "The poem" : own ? "Your copy of the poem" : "Line map"}</h2>
-        <p class="poem-help">${publicText || own ? "Click a line to open its note." : "This poem is still in copyright, so the full text is not shown here. Open your anthology beside this page and click a line range for its note."}</p>
+        <p class="poem-help">${publicText || own ? "Click a line to open its note." : "This poem is still in copyright, so the full text is not shown here. Open your anthology beside this page and click a line range for its note."} <span class="poem-keys">Keys: ← → move between notes.</span></p>
         <div class="poem-lines" role="group" aria-label="Lines of the poem">${poemGroupsHtml(data.notes, publicText || own)}</div>
         <p class="poem-count-warn" hidden></p>
         ${publicText ? (source ? `<p class="poem-source">Public-domain text · <a href="${escPoem(source)}" rel="noopener">source</a>. Line breaks can differ slightly from your anthology.</p>` : "") : `
@@ -186,6 +189,16 @@ async function wirePoemLines(volume, index) {
     lines.querySelector('.poem-group[data-note="' + current + '"]')?.focus({preventScroll: true});
   });
   narrow.onchange = () => { if (note.isConnected) select(current, false, false); };
+
+  const onKey = event => {
+    if (!note.isConnected) { document.removeEventListener("keydown", onKey); return; }
+    if (!["ArrowLeft", "ArrowRight"].includes(event.key) || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.target.closest("input, textarea, select, [contenteditable]")) return;
+    event.preventDefault();
+    select(current + (event.key === "ArrowRight" ? 1 : -1), false);
+    lines.querySelector('.poem-group[data-note="' + current + '"]')?.focus({preventScroll: true});
+  };
+  document.addEventListener("keydown", onKey);
 
   const ownBox = body.querySelector(".poem-own");
   if (ownBox) {

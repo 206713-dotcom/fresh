@@ -101,3 +101,8 @@
   .poem-words { font-size: 1rem; }
   .poem-note-nav button { flex: 1; }
 }
+
+.poem-jump { display: inline-flex; align-items: center; gap: .45rem; font-weight: 700; font-size: .9rem; }
+.poem-jump select { max-width: min(16rem, 60vw); min-height: 44px; padding: .4rem .6rem; }
+.poem-keys { white-space: nowrap; }
+@media (hover: none) { .poem-keys { display: none; } }

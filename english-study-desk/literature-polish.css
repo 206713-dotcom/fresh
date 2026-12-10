@@ -1,3 +1,62 @@
+/* Literature Desk palette: Chemistry's sky-and-sun scheme (Jost + Source Serif, white glass on a sky gradient,
+   warm sun glow), shifted from Chemistry's blue to an ink-indigo so the two subjects feel related but distinct. */
+:root body.history-gallery[data-edition="literature"] {
+  --gallery-bg: #e2e5ff;
+  --gallery-ink: #141a45;
+  --gallery-muted: #414a78;
+  --gallery-accent: #4844c8;
+  --gallery-action: #3c38b6;
+  --gallery-action-hover: #2c2891;
+  --gallery-action-ink: #ffffff;
+  --gallery-card: #fcfcff;
+  --gallery-field: #f2f3ff;
+  --gallery-inset: #e7e8fd;
+  --gallery-deep: #b9bff6;
+  --gallery-line: #d0d4f3;
+  --gallery-field-line: #7e85c4;
+  --gallery-gold: #f6bd6a;
+  --gallery-night: #1b1f4d;
+  --gallery-wash: #fff0d8;
+  --lit-sky-1: #8e98f4;
+  --lit-sky-2: #bcc2fb;
+  --lit-sky-3: #e2e5ff;
+  --lit-sky-4: #f6f7ff;
+  --lit-sun: rgba(255, 240, 214, .85);
+  --lit-sun-dot: #f09a2e;
+  font-family: "Jost", "Avenir Next", system-ui, sans-serif;
+}
+:root[data-theme="dark"] body.history-gallery[data-edition="literature"] {
+  --gallery-bg: #0e1231;
+  --gallery-ink: #f1f2ff;
+  --gallery-muted: #c3c7ee;
+  --gallery-accent: #aeb4ff;
+  --gallery-action: #aab0ff;
+  --gallery-action-hover: #c9cdff;
+  --gallery-action-ink: #12163a;
+  --gallery-card: #181d46;
+  --gallery-field: #13173b;
+  --gallery-inset: #232a5d;
+  --gallery-deep: #2b3271;
+  --gallery-line: #3d4582;
+  --gallery-field-line: #7c84c4;
+  --gallery-gold: #f6c27a;
+  --gallery-night: #0b0e29;
+  --gallery-wash: #2a2a57;
+  --lit-sky-1: #1d2360;
+  --lit-sky-2: #151a48;
+  --lit-sky-3: #0f1335;
+  --lit-sky-4: #0c0f2b;
+  --lit-sun: rgba(246, 190, 120, .16);
+}
+/* The sky sits on a fixed layer, as in Chemistry, so scrolling never repaints it. */
+:root body.history-gallery[data-edition="literature"] { background: var(--lit-sky-3); }
+body.history-gallery[data-edition="literature"]::before {
+  content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background: radial-gradient(60vmax 60vmax at 88% -14%, var(--lit-sun), transparent 62%),
+    linear-gradient(180deg, var(--lit-sky-1) 0%, var(--lit-sky-2) 30%, var(--lit-sky-3) 64%, var(--lit-sky-4) 100%);
+}
+body[data-edition="literature"] #page :is(p, li, dd, .intro, .poem-note, .poem-overview) { font-family: "Source Serif 4", Georgia, serif; }
+
 /* Literature Desk inner pages: carry the course's plum Gallery palette into every page under #page.
    Scoped to this site only; the shared Gallery and History styles are untouched. */
 body.history-gallery[data-edition="literature"] #page {
