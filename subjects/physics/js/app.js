@@ -208,10 +208,10 @@
       h += `<div class="qz-foot"><button type="button" class="btn" data-qz-prev>Previous</button><span class="qz-pos" aria-live="polite"></span><button type="button" class="btn primary" data-qz-next>Next question</button></div>`;
       const QC = WL.qgen ? WL.qgen.count(id) : { plain: 0, exam: 0 };
       if (QC.plain) h += `<section class="endless" data-endless><div class="endless-h"><div><h3 class="plevel">Endless practice</h3><p class="sec-sub">${QC.plain} kinds of question with new numbers every time, each with its worked solution.</p></div><button type="button" class="btn" data-endless-new>New question</button></div><div class="endless-q" id="endless-q"></div><p class="endless-tally" id="endless-tally">${tallyLine(A.endless)}</p></section>`;
-      h += `${moreHTML(id)}${quizHTML(n.quiz)}</div>
+      h += `${moreHTML(id)}${quizHTML(n.quiz, id)}</div>
         <div class="ppanel" data-pp="exam"${mode === 'exam' ? '' : ' hidden'}>${examHTML(id, n)}</div>${NX ? `<div class="ppanel" data-pp="xq"${mode === 'xq' ? '' : ' hidden'}><div class="xq-host" data-xq="${id}"></div></div>` : ''}`;
-    } else if (NX) h += `<div class="xq-host" data-xq="${id}"></div>` + quizHTML(n.quiz);
-    else h += '<p class="pempty">A problem set for this topic is being written.</p>' + quizHTML(n.quiz);
+    } else if (NX) h += `<div class="xq-host" data-xq="${id}"></div>` + quizHTML(n.quiz, id);
+    else h += '<p class="pempty">A problem set for this topic is being written.</p>' + quizHTML(n.quiz, id);
     h += '</div>';
     if (NX) setTimeout(() => WL.xq.mountAll(document), 0);
     return h;
@@ -1073,10 +1073,22 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
     };
   }
 
-  function quizHTML(q) {
+  /* the options in a fixed shuffled order per topic, as Biology does it and the concept checks already do, so the right answer is not nearly always B.
+     data-i keeps each option's own index, which the check compares with quiz.c */
+  function quizOrder(q, id) {
+    const order = q.a.map((_, i) => i);
+    /* numbers go smallest first, as exam papers list them (they were written with the answer nearly always second) */
+    const val = (o) => { const m = String(o).trim().replace(/(\d)[\s,](?=\d{3}\b)/g, '$1').match(/^([−-]?)(\d+(?:\.\d+)?)(?:\/(\d+(?:\.\d+)?))?/); return m ? (m[1] ? -1 : 1) * (m[3] ? m[2] / m[3] : +m[2]) : NaN; };
+    const vs = q.a.map(val); if (vs.every((v) => isFinite(v))) return order.sort((x, y) => vs[x] - vs[y]);
+    let h = 2166136261; for (const c of 'quiz:' + id) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }   // seeded as the concept checks are (v6.js)
+    const rnd = () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+    return order;
+  }
+  function quizHTML(q, id) {
     if (!q) return '';
     return `<section class="quiz" aria-labelledby="qz-h"><h2 class="sec" id="qz-h">Check yourself</h2><p class="qq">${pr(q.q)}</p>
-      <div class="qopts">${q.a.map((o, i) => `<button type="button" class="qopt" data-i="${i}"><span class="ql">${String.fromCharCode(65 + i)}</span>${pr(o)}</button>`).join('')}</div>
+      <div class="qopts">${quizOrder(q, id).map((i, pos) => `<button type="button" class="qopt" data-i="${i}"><span class="ql">${String.fromCharCode(65 + pos)}</span>${pr(q.a[i])}</button>`).join('')}</div>
       <p class="qfb" hidden></p></section>`;
   }
 
@@ -1231,6 +1243,9 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
     if (WL.notebook) WL.notebook.bind(view, id);
     if (WL.concept) WL.concept.mount(id, view);
     if (WL.pq) WL.pq.mount(view, id);
+    /* where the topic has written problems: how they are marked, and the shared on-device AI to download (its own notice) */
+    const qmNote = () => { const pp = $('#pane-practice', view); if (!pp || !pp.isConnected || $('.qm-note', pp) || !window.QuilioMarker || !WL.grade) return; if (!((NOTES[id] || {}).probs || []).some((q) => WL.grade.kind(q) === 'written')) return; try { if (sessionStorage.getItem('qm.note.x') === '1') return; } catch (e) {} pp.insertBefore(window.QuilioMarker.note('practice'), pp.firstChild); };
+    if (window.QuilioMarker) qmNote(); else addEventListener('load', qmNote, { once: true });
     { const col = $('.tw-left', view), on = $('.tw-side a.on', view); if (col && on && col.scrollHeight > col.clientHeight + 2) col.scrollTop = Math.max(0, on.offsetTop - col.clientHeight / 3); }   // a long list opens at this topic
     let explore = null, LEC = null;   // LEC: the lecture playing in the lesson
     const openTab = (which) => {
@@ -1328,7 +1343,7 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
       const qo = e.target.closest('.qopt');
       if (qo && n.quiz) {
         const k = +qo.dataset.i, ok = k === n.quiz.c, box = qo.closest('.quiz'), fb = box.querySelector('.qfb');
-        $$('.qopt', box).forEach((b, j) => { b.classList.remove('right', 'wrong'); if (j === n.quiz.c && ok) b.classList.add('right'); });
+        $$('.qopt', box).forEach((b) => { b.classList.remove('right', 'wrong'); if (+b.dataset.i === n.quiz.c && ok) b.classList.add('right'); });
         qo.classList.add(ok ? 'right' : 'wrong');
         fb.hidden = false; fb.className = 'qfb ' + (ok ? 'good' : 'bad'); fb.innerHTML = `<b>${ok ? 'Correct.' : 'Not quite, try another option.'}</b> ${ok ? pr(n.quiz.ex) : ''}`; typeset(fb); return;
       }

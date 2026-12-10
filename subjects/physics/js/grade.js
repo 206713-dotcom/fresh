@@ -532,10 +532,32 @@
     return { issues, list: explain && listOnly(ans) };
   }
 
+  /* a key word said only after not, never or no ("there is no resultant force", "it does not stop") is not the idea:
+     it counts only where the model answer negates it too. Korean: the verb after it negated (않/못) or 없다 */
+  const NEGW = /^(?:not|never|no|cannot|nor|isn't|aren't|wasn't|weren't|doesn't|don't|didn't|won't|can't|couldn't|shouldn't|hasn't|haven't)$/;
+  function negated(term, text) {
+    const t = norm(text).toLowerCase();
+    return variants(term).every((alt) => {
+      const ws = words(alt).filter((w) => !STOP.has(w) && w.length > 2), toks = [], CLAUSE_END = new Set();
+      for (const m of t.matchAll(/[a-z][a-z']*|[.;:?!]/g)) { if (/^[.;:?!]$/.test(m[0]) || /^(?:but|while|whereas|so|because|although|however|therefore|whereby)$/.test(m[0])) CLAUSE_END.add(toks.length); if (/[a-z]/.test(m[0])) toks.push(m[0]); }
+      /* the idea is denied when one of its words is denied wherever it appears ("the driving force never equals the friction") */
+      return ws.some((w) => {
+        if (/[가-힣]/.test(w)) { const at = []; let i = -1; while ((i = t.indexOf(w, i + 1)) >= 0) at.push(i + w.length); return at.length > 0 && at.every((e) => negK(t, e) || /^\s?(?:이|가|은|는|도)?\s?없/.test(t.slice(e))); }
+        const s = stem(w), hit = [];
+        toks.forEach((x, j) => { const sx = stem(x); if (sx === s || (sx.length > 4 && s.length > 4 && (sx.startsWith(s) || s.startsWith(sx)))) hit.push(j); });
+        /* denied when a not, never or no comes before it in the same clause ("it is not the stretched afterglow of a hot,
+           dense early universe" denies all of it); a clause ends at . ; : ? ! or at but, while, whereas, so, because */
+        return hit.length > 0 && hit.every((j) => { for (let i = j - 1; i >= 0 && !CLAUSE_END.has(i); i--) if (NEGW.test(toks[i])) return true; return false; });
+      });
+    });
+  }
+
   /* ---------- local (offline) verdict ---------- */
-  function local(p, ans) {
+  function local(p, ans, extra) {   // extra: key ideas the on-device AI found in the answer
     const k = keyIdeas(p), at = norm(ans).toLowerCase(), st = new Set(words(ans).map(stem));
-    const found = k.filter((t) => termHit(t, st, at)), missing = k.filter((t) => !found.includes(t));
+    const model = [p.a || ''].concat((p.k || []).flatMap((x) => String(x).split('|'))).join('. ');
+    const hit = k.filter((t) => termHit(t, st, at) || (extra || []).includes(t)), denied = hit.filter((t) => negated(t, ans) && !negated(t, model));
+    const found = hit.filter((t) => !denied.includes(t)), missing = k.filter((t) => !found.includes(t));
     const cov = k.length ? found.length / k.length : 0, num = numberCheck(p, ans), wc = words(ans).length;
     let verdict;
     if (kind(p) === 'numeric' && num) verdict = num.ok ? (mixed(p) && cov < 0.4 ? 'partial' : num.bare.length ? 'partial' : 'correct') : num.hits || num.order ? 'partial' : 'incorrect';
@@ -545,7 +567,8 @@
     const sev = mean.issues.reduce((a, x) => a + x.sev, 0);
     if (sev >= 2) verdict = 'incorrect';
     else if ((sev === 1 || mean.list) && verdict === 'correct') verdict = 'partial';
-    const said = mean.issues.map((x) => x.msg).concat(mean.list && verdict !== 'incorrect' ? ['These are the right ideas, but only listed. Join them into sentences that say how they connect: what equals what, and what follows from it.'] : []);
+    const said = mean.issues.map((x) => x.msg).concat(mean.list && verdict !== 'incorrect' ? ['These are the right ideas, but only listed. Join them into sentences that say how they connect: what equals what, and what follows from it.'] : [])
+      .concat(denied.length ? [`You wrote ${denied.slice(0, 2).map((t) => '“' + t + '”').join(' and ')} with not, never or no in front, which says the opposite, so ${denied.length > 1 ? 'they do' : 'it does'} not count.`] : []);
     return { verdict, cov, found, missing, num, keys: k, said };
   }
 
@@ -661,6 +684,29 @@ ${String(ans).slice(0, 2500)}
     /* values attached to the wrong parts, or guesses, cannot be marked right by anyone */
     const cap = (r) => { if (num && !num.ok && (num.labelSwap || num.order || num.extra.length) && r.verdict === 'correct') r.verdict = 'partial'; if (num && num.labelSwap && !num.hits) r.verdict = 'incorrect'; return r; };
     const kwNote = (why) => (L.said.length ? L.said.join(' ') + ' ' : '') + (why || 'Checked by key words.');
+    /* the on-device AI the other Fresh subjects use (Chemistry's js/ai-engine.js and js/ai-marker.js, one model for all
+       of Fresh, downloaded only when the student presses Download): it checks each key idea the key words missed, one at
+       a time, and can only add. A denied idea (not, never, no) stays out. Nothing leaves the device. */
+    const QM = window.QuilioMarker, QA = window.QuilioAI;
+    if (!WL.ai && kind(p) === 'written' && L.missing.length && QM && QA && QM.availability && QM.availability().use) {
+      try {
+        /* four ideas at a time: the shared marker asks about every point of a short scheme, but only about the words the
+           answer mentions in a longer one, and an idea said in other words ("grips" for friction) is what it is for */
+        let r = null; const got = [];
+        for (let i = 0; i < Math.min(L.missing.length, 8); i += 4) {
+          const part = L.missing.slice(i, i + 4);
+          r = await QM.mark({ q: p.q || '', a: p.a || '', k: part.length, p: part.map((t) => [t, '']) }, ans, { complete: QA.complete });
+          if (r.via !== 'ai') break;
+          r.points.forEach((x) => { if (x.hit && x.by === 'ai') got.push(x.text); });
+        }
+        if (r && r.via === 'ai') {
+          const L2 = got.length ? local(p, ans, got) : L;
+          const kw2 = (why) => (L2.said.length ? L2.said.join(' ') + ' ' : '') + why;
+          return withDg(Object.assign({}, L2, { via: 'local AI on your device', note: kw2(got.length ? `Key words, then the local AI on your device found ${got.length === 1 ? 'one more idea' : got.length + ' more ideas'}.` : 'Key words, then the local AI on your device checked the ideas they missed.') }));
+        }
+        if (r.reason && r.via === 'keywords') return withDg(Object.assign({}, L, { via: 'keywords', note: kwNote(r.reason) }));
+      } catch (e) { /* the key-word result stands */ }
+    }
     if (!WL.ai) return num && !mixed(p) ? byNumbers('') : withDg(Object.assign({}, L, { via: 'keywords', note: kwNote() }));
     try {
       const r = await WL.ai.ask(SYS, [{ role: 'user', content: prompt(p, ans, o.topic) }], { json: true, signal: o.signal });
