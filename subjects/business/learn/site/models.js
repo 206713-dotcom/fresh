@@ -27,10 +27,14 @@
   function frame(root, title, note) { root.className = 'fig'; root.innerHTML = `<div class="fig-head"><h3>${title}</h3><span class="live-dot">Live</span></div><div class="fig-body"></div>${note ? `<p class="fig-note">${note}</p>` : ''}`; return root.querySelector('.fig-body'); }
   const id = p => `bm${++uid}-${p}`;
   const slider = (label, min, max, step, val, key) => { const i = id(key); return `<label for="${i}"><span>${label} <b data-out="${key}"></b></span><input id="${i}" data-k="${key}" type="range" min="${min}" max="${max}" step="${step}" value="${val}"></label>`; };
-  const seg = (items, on, key) => `<div class="seg" role="group" data-seg="${key}">${items.map(([v, t]) => `<button type="button" data-v="${v}" class="${String(v) === String(on) ? 'is-on' : ''}">${t}</button>`).join('')}</div>`;
+  /* Which button in a group is the selected one. It compares the button's own value with the model's state, so the
+     pill follows what the model is doing rather than where the button sits in the markup, and a group cannot read
+     inverted however its options are ordered. */
+  const segOn = (value, state) => String(value) === String(state);
+  const seg = (items, on, key) => `<div class="seg" role="group" data-seg="${key}">${items.map(([v, t]) => `<button type="button" data-v="${v}" class="${segOn(v, on) ? 'is-on' : ''}">${t}</button>`).join('')}</div>`;
   /* A seg with a visible name of its own: the buttons are a group, so the name goes on the group rather than on
      a <label>, which would only reach the first button. */
-  const pick = (label, items, on, key) => { const lid = id('l' + key); return `<div class="cf-field"><span class="cf-flab" id="${lid}">${label}</span><div class="seg" role="group" aria-labelledby="${lid}" data-seg="${key}">${items.map(([v, t]) => `<button type="button" data-v="${v}" class="${String(v) === String(on) ? 'is-on' : ''}">${t}</button>`).join('')}</div></div>`; };
+  const pick = (label, items, on, key) => { const lid = id('l' + key); return `<div class="cf-field"><span class="cf-flab" id="${lid}">${label}</span><div class="seg" role="group" aria-labelledby="${lid}" data-seg="${key}">${items.map(([v, t]) => `<button type="button" data-v="${v}" class="${segOn(v, on) ? 'is-on' : ''}">${t}</button>`).join('')}</div></div>`; };
   function wire(body, state, ui, L) {
     body.addEventListener('input', e => { const k = e.target.dataset.k; if (!k) return; state[k] = +e.target.value; ui(); L.poke(); });
     body.addEventListener('click', e => { const b = e.target.closest('[data-seg] button'); if (!b) return; const s = b.parentElement; [...s.children].forEach(c => c.classList.toggle('is-on', c === b)); state[s.dataset.seg] = isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v; ui(); L.poke(); });
@@ -114,11 +118,17 @@
   M.cashFlow = function (root) {
     const body = frame(root, 'Cash-flow forecast', 'Closing balance = opening balance + cash in − cash out, and each month’s closing balance is the next month’s opening balance. Giving customers credit delays the cash in.');
     const S = { open: 2000, sales: 6000, credit: 50, costs: 5200, kit: 1 };
-    body.innerHTML = `<div class="fig-split"><canvas></canvas><div class="ctl">${slider('Opening balance', 0, 6000, 250, 2000, 'open')}${slider('Sales each month', 2000, 10000, 250, 6000, 'sales')}${slider('Sales paid a month later', 0, 100, 10, 50, 'credit')}${slider('Cash out each month', 2000, 9000, 100, 5200, 'costs')}${seg([[1, 'Buy a £4,000 machine in month 2'], [0, 'No machine']], 1, 'kit')}<div class="read"></div></div></div>`;
+    body.innerHTML = `<div class="fig-split"><canvas></canvas><div class="ctl">${slider('Opening balance', 0, 6000, 250, 2000, 'open')}${slider('Sales each month', 2000, 10000, 250, 6000, 'sales')}${slider('Sales paid a month later', 0, 100, 10, 50, 'credit')}${slider('Cash out each month', 2000, 9000, 100, 5200, 'costs')}${seg([[1, 'Buy a £4,000 machine in month 2'], [0, 'No machine']], S.kit, 'kit')}<div class="read"></div></div></div>`;
     const c = body.querySelector('canvas'), { g, w, h } = cv(c, 340), read = body.querySelector('.read'), sh = [0, 0, 0, 0, 0, 0];
     const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
     const rows = () => { let bal = S.open; return MON.map((m, i) => { const cin = S.sales * (1 - S.credit / 100) + (i ? S.sales * S.credit / 100 : 0), cout = S.costs + (S.kit && i === 1 ? 4000 : 0), o = bal; bal = o + cin - cout; return { m, o, cin, cout, net: cin - cout, close: bal }; }); };
-    function ui() { out(body, 'open', money(S.open)); out(body, 'sales', money(S.sales)); out(body, 'credit', S.credit + '%'); out(body, 'costs', money(S.costs)); const R = rows(), low = R.reduce((a, r) => r.close < a.close ? r : a, R[0]);
+    function ui() { out(body, 'open', money(S.open)); out(body, 'sales', money(S.sales)); out(body, 'credit', S.credit + '%'); out(body, 'costs', money(S.costs));
+      /* The pill follows S on every render, so the selected option is the one the model is actually using. */
+      body.querySelectorAll('[data-seg]').forEach(group => {
+        const val = S[group.dataset.seg];
+        [...group.querySelectorAll('button')].forEach(b => b.classList.toggle('is-on', segOn(b.dataset.v, val)));
+      });
+      const R = rows(), low = R.reduce((a, r) => r.close < a.close ? r : a, R[0]);
       read.innerHTML = `<span>Lowest closing balance</span><span class="big" style="color:${low.close < 0 ? C.red : 'inherit'}">${money(low.close)}</span><span>${low.close < 0 ? `In <b>${low.m}</b> the business would need an <b>overdraft</b> of ${money(-low.close)}. It could chase customers to pay sooner, delay paying suppliers or lease the machine instead.` : 'The balance stays positive all six months.'}</span><span><b>June closing balance:</b> ${money(R[5].close)}</span>`; }
     const L = loop(c, dt => { const R = rows(); g.clearRect(0, 0, w, h); const pad = { l: 56, r: 14, t: 20, b: 34 }, lo = -10000, hi = 12000, Y = v => pad.t + (hi - v) / (hi - lo) * (h - pad.t - pad.b), cw = (w - pad.l - pad.r) / 6;
       [-10000, -5000, 0, 5000, 10000].forEach(v => { g.strokeStyle = v ? C.line : C.ink2; g.lineWidth = v ? 1 : 1.6; g.beginPath(); g.moveTo(pad.l, Y(v)); g.lineTo(w - pad.r, Y(v)); g.stroke(); txt(g, (v < 0 ? '−' : '') + '£' + Math.abs(v / 1000) + 'k', pad.l - 8, Y(v), C.ink3, 11, 'right'); });
