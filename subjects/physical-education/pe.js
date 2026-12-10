@@ -1,7 +1,7 @@
 // PE Training Ground: AQA GCSE Physical Education (8582). One page, hash routes:
 //   #/  home · #/p1 #/p2 papers · #/t/<id>[/quiz|/exam] topic · #/terms[/cards] · #/formulas · #/mock[/run|/result] · #/guide · #/review
 // Topic content is in data/topics/<id>.json; data/index.json holds what the lists, search and key terms need.
-const V = '3';
+const V = '4';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const view = $('#view');
@@ -309,7 +309,7 @@ function specBlock(data, t) {
 }
 function wireSpec(box, data, t) {
   box.querySelector('.spec')?.addEventListener('change', (e) => {
-    const on = $('[data-spec]:checked', box).map((c) => +c.dataset.spec), all = load('spec', {}); all[t.id] = on; save('spec', all);
+    const on = $$('[data-spec]:checked', box).map((c) => +c.dataset.spec), all = load('spec', {}); all[t.id] = on; save('spec', all);
     $('.spec-count', box).textContent = `${on.length} of ${data.spec.length} ticked`;
     if (on.length === data.spec.length) toast('Every AQA point ticked for this topic.');
   });
@@ -404,7 +404,7 @@ function examTab(box, data, t) {
   box.innerHTML = `<p style="margin-top:16px;color:var(--ink-2);font:400 16px/1.55 var(--body)">${data.exam.length} questions in the AQA style, ${tot} marks. Answer first, then open the mark scheme and mark yourself honestly. Your answers stay on this device.</p>
     <div class="seg-ctl" role="group" aria-label="Show" style="margin-top:14px"><button type="button" data-x="all" aria-pressed="true">All ${data.exam.length}</button><button type="button" data-x="short" aria-pressed="false">Short answers ${data.exam.length - ext}</button><button type="button" data-x="ext" aria-pressed="false">6 and 9 markers ${ext}</button></div>
     ${data.exam.map((q, k) => examQuestion(q, `${t.id}|${k}`, `${k + 1}`).replace('<div class="xq"', `<div class="xq" data-ext="${q.ext ? 1 : 0}"`)).join('')}`;
-  $('[data-x]', box).forEach((b) => b.addEventListener('click', () => { $('[data-x]', box).forEach((x) => x.setAttribute('aria-pressed', x === b)); $('.xq', box).forEach((c) => { c.hidden = b.dataset.x !== 'all' && (b.dataset.x === 'ext') !== (c.dataset.ext === '1'); }); }));
+  $$('[data-x]', box).forEach((b) => b.addEventListener('click', () => { $$('[data-x]', box).forEach((x) => x.setAttribute('aria-pressed', x === b)); $$('.xq', box).forEach((c) => { c.hidden = b.dataset.x !== 'all' && (b.dataset.x === 'ext') !== (c.dataset.ext === '1'); }); }));
   wireExam(box, (key) => data.exam[+key.split('|')[1]]);
 }
 
