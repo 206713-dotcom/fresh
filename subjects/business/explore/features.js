@@ -53,7 +53,7 @@
           },
           {
             name: 'Live models',
-            desc: 'Nine interactive models that turn Business formulas into live charts.',
+            desc: 'Ten interactive models that turn Business formulas into live charts.',
             icon: '📈',
             hrefs: { learn: '#models' },
             sites: ['learn']
