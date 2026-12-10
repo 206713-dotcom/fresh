@@ -175,3 +175,6 @@ body[data-edition="literature"] #page .poem-cards .poem-card-essay:hover { color
 /* style.css colours dark-mode nav links with an ID-strength selector; keep the selected Gallery tab readable */
 body[data-edition="literature"] #history-study-bar :is(.gallery-links, .history-mobile-menu) a[aria-current="page"] { color: var(--gallery-action-ink, #fff); }
 body[data-edition="literature"] #page .timed-poem-notes { color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+/* Topic group headings sit on the sky, so they use the readable accent; the gold stays on the dark topic art */
+body[data-edition="literature"] #page .history-topic-group > :is(h2, h3) { color: var(--gallery-accent); }
+body[data-edition="literature"] #page .exam-choice { white-space: nowrap; }
