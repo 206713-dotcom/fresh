@@ -4,7 +4,9 @@ const anthologySets = {
     "years": [
       2026,
       2027,
-      2028
+      2028,
+      2029,
+      2030
     ],
     "poems": [
       [
@@ -327,7 +329,7 @@ function anthologyView() {
   ${selections.map(([id,selection])=>`<section class="anthology-volume" data-volume="${id}">
     <header><h2>${selection.title}</h2>${link("#mcq/"+id,"Poet and title quiz")}</header>
     <ul class="poem-cards">
-      ${selection.poems.map(([author,title],i)=>`<li><a href="#timed/${id}/${i}"><strong>${title}</strong><span>${author}</span></a></li>`).join("")}
+      ${selection.poems.map(([author,title],i)=>`<li><a href="#poem/${id}/${i}"><strong>${title}</strong><span>${author}</span><small>Line by line <span aria-hidden="true">→</span></small></a><a class="poem-card-essay" href="#timed/${id}/${i}" aria-label="Practise an essay on ${title}">Essay</a></li>`).join("")}
     </ul>
   </section>`).join("")}`;
 }

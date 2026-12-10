@@ -13,7 +13,7 @@ const icon = name => '<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[name]+
 const $ = selector => document.querySelector(selector);
 document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = icon(el.dataset.icon));
 
-const titles = {home:"Home",syllabus:"Exam guide",skills:"Skills",texts:"Set texts",lessons:"Lessons & study guides",practice:"Practice exercises",quotes:"Quote and line practice",mcq:"Multiple-choice practice",anthology:"Songs of Ourselves",timed:"Writing practice",writing:"Writing help & samples",reference:"Essay reference",strategies:"Exam strategies",resources:"Resources & downloads",about:"About & contact",progress:"My progress"};
+const titles = {home:"Home",syllabus:"Exam guide",skills:"Skills",texts:"Set texts",lessons:"Lessons & study guides",practice:"Practice exercises",quotes:"Quote and line practice",mcq:"Multiple-choice practice",anthology:"Songs of Ourselves",poem:"Line by line",timed:"Writing practice",writing:"Writing help & samples",reference:"Essay reference",strategies:"Exam strategies",resources:"Resources & downloads",about:"About & contact",progress:"My progress"};
 const key = "english-study-desk-v1";
 let saved = {lessons:[],scores:{},large:false,activity:{},examYear:2027};
 try { saved = {...saved,...JSON.parse(localStorage.getItem(key))}; } catch {}
@@ -193,7 +193,8 @@ function render() {
   const currentLesson = route === "lesson" ? lesson(sub) : null;
   const category = ["practice","lessons"].includes(route) ? cat(sub) : null;
   const guide = route === "texts" && Object.hasOwn(setTextGuides, sub) ? setTextGuides[sub] : null;
-  const title = currentLesson?.[2] || category?.title || guide?.title || titles[route];
+  const poemEntry = route === "poem" ? poemEntryFor(sub, detail) : null;
+  const title = currentLesson?.[2] || category?.title || guide?.title || poemEntry?.poem[1] || titles[route];
   document.title = route==="home" ? "Literature Desk · IGCSE Literature in English (0475) | Fresh" : title+" | Literature Desk";
   document.querySelectorAll(".nav nav a").forEach(a=>{
     if (a.hash==="#"+(route==="lesson"?"lessons":["timed","quotes"].includes(route)?"practice":route)) a.setAttribute("aria-current","page");
@@ -208,10 +209,11 @@ function render() {
   if (route === "home") return;
   const trail = currentLesson
     ? " / "+link("#lessons","Lessons")+" / "+link("#lessons/"+currentLesson[0],cat(currentLesson[0]).title)
-    : category || guide ? " / "+link("#"+route,titles[route]) : "";
+    : category || guide ? " / "+link("#"+route,titles[route])
+    : route === "poem" ? " / "+link("#anthology",titles.anthology) : "";
   if (currentLesson) count("lessonViews");
-  $("#page").innerHTML = '<div class="crumb" aria-label="Breadcrumb">'+link("#home","Home")+trail+' / '+title+'</div><h1 class="page-title" tabindex="-1">'+title+'</h1>'+(guide ? '' : '<p class="intro">'+(descriptions[route] || '')+'</p>')+
-    (currentLesson ? lessonView(sub) : views[route](["skills","texts","mcq"].includes(route) ? sub : category?.id));
+  $("#page").innerHTML = '<div class="crumb" aria-label="Breadcrumb">'+link("#home","Home")+trail+' / '+title+'</div><h1 class="page-title" tabindex="-1">'+title+'</h1>'+(guide || route === "poem" ? '' : '<p class="intro">'+(descriptions[route] || '')+'</p>')+
+    (currentLesson ? lessonView(sub) : route === "poem" ? poemLinesView(sub, detail) : views[route](["skills","texts","mcq"].includes(route) ? sub : category?.id));
   if (currentLesson) $("#complete").onclick = () => {
     saved.lessons.push(sub);
     persist();
@@ -224,6 +226,7 @@ function render() {
   if (route==="quotes") wireQuotePractice();
   if (route==="timed") wireTimed(detail === undefined ? sub : sub+"/"+detail);
   if (route==="anthology") wireAnthology();
+  if (route==="poem") wirePoemLines(sub, detail);
   if (route==="reference") wireWritingReference();
   if (guide) {
     wireSetTextPlayer(sub);
@@ -264,9 +267,9 @@ async function wireQuiz(category,questions = quizzes[category]) {
 const search = $("#search");
 const dialog = $("#search-dialog");
 const index = [
-  ...Object.entries(titles).map(([id,title])=>[id,title,descriptions[id]||""]),
+  ...Object.entries(titles).filter(([id])=>id!=="poem").map(([id,title])=>[id,title,descriptions[id]||""]),
   ...Object.keys(textLibrary).map(id=>["texts/"+id,timedTopics[id].title,textLibrary[id].author+" plot characters themes chapters scenes analysis video"]),
-  ...Object.entries(anthologySets).flatMap(([id,set])=>set.poems.map(([author,title],i)=>["timed/"+id+"/"+i,title,author+" Songs of Ourselves "+set.title])),
+  ...Object.entries(anthologySets).flatMap(([id,set])=>set.poems.map(([author,title],i)=>["poem/"+id+"/"+i,title+" · line by line",author+" Songs of Ourselves "+set.title+" poem notes analysis"])),
   ["mcq/bank","Literature question bank","Multiple-choice poetry prose drama unseen"],
   ...Object.entries(recallTopics).map(([id,topic])=>["mcq/"+id,topic.title+" quiz","MCQ recall multiple choice"]),
   ["timed/poetry","Poetry skills writing practice","Unseen poetry imagery sound structure timer word counter"],

@@ -1,0 +1,102 @@
+/* Line-by-line poem study view (#poem/<volume>/<index>). */
+.poem-study { max-width: 76rem; }
+.poem-study-head { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.25rem; margin: -.35rem 0 1.25rem; }
+.poem-study-kicker { flex-basis: 100%; order: -1; margin: 0; font-size: .78rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--blue); }
+.poem-study-poet { margin: 0; font: 400 1.35rem/1.3 var(--gallery-display, inherit); color: var(--muted); }
+.poem-study-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-inline-start: auto; }
+.poem-study-actions a { text-decoration: none !important; }
+.poem-loading { padding: 1.5rem; color: var(--muted); }
+
+.poem-overview { margin: 0 0 1.25rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--white); }
+.poem-overview > summary { padding: .95rem 1.2rem; font-weight: 750; cursor: pointer; }
+.poem-overview-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.6rem; padding: 0 1.2rem 1.2rem; }
+.poem-overview h3,
+.poem-note h3 { margin: 0 0 .35rem; font-size: .76rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); }
+.poem-overview p,
+.poem-themes { margin: 0; line-height: 1.6; }
+.poem-themes { padding-inline-start: 1.1rem; }
+.poem-themes li + li { margin-top: .35rem; }
+
+.poem-reading { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 1.25rem; align-items: start; }
+.poem-column { min-width: 0; padding: clamp(1rem, 2.5vw, 1.5rem); border: 1px solid var(--line); border-radius: 1rem; background: var(--white); }
+.poem-column h2 { margin: 0 0 .25rem; font-size: 1.2rem; }
+.poem-help, .poem-source, .poem-count-warn { margin: 0 0 1rem; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.poem-source { margin: 1rem 0 0; }
+.poem-source a { color: var(--blue); text-decoration: underline; }
+.poem-count-warn { margin-top: 1rem; }
+
+.poem-lines { display: grid; gap: 2px; }
+.poem-group {
+  display: block; width: 100%; padding: .3rem .55rem; margin: 0;
+  font: inherit; text-align: start; color: inherit;
+  background: transparent; border: 0; border-inline-start: 3px solid transparent; border-radius: .5rem;
+  cursor: pointer; transition: background-color .15s, border-color .15s;
+}
+.poem-group:hover { background: var(--paper); border-inline-start-color: var(--line); }
+.poem-group[aria-pressed="true"] { background: var(--gallery-selected-surface, var(--paper)); border-inline-start-color: var(--blue); }
+.poem-group:disabled { cursor: default; }
+.poem-group.stanza-start { margin-top: .9rem; }
+.poem-stanza-gap { display: block; height: .9rem; }
+.poem-line { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .35rem; }
+.poem-num { padding-top: .2em; font: 600 .72rem/1.6 system-ui, sans-serif; color: var(--muted); font-variant-numeric: tabular-nums; }
+.poem-words { font: 1.06rem/1.62 Georgia, "Times New Roman", serif; overflow-wrap: anywhere; }
+.poem-group-cue { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: .5rem; align-items: baseline; padding-block: .55rem; }
+.poem-group-cue + .poem-group-cue { border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent); border-radius: 0; }
+.poem-group-cue[aria-pressed="true"], .poem-group-cue:hover { border-radius: .5rem; }
+.poem-cue { font: italic 1rem/1.5 Georgia, serif; overflow-wrap: anywhere; }
+
+.poem-note {
+  position: sticky; top: calc(var(--gallery-nav-offset, 4.5rem) + 1rem);
+  max-height: calc(100vh - var(--gallery-nav-offset, 4.5rem) - 2rem); overflow: auto;
+  padding: clamp(1rem, 2.5vw, 1.5rem); border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: 1rem;
+  background: var(--white); box-shadow: var(--gallery-lift, none); outline: none;
+}
+.poem-note > header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: .9rem; }
+.poem-note-lines { font: 500 1.3rem/1.2 var(--gallery-display, inherit); }
+.poem-note-count { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.poem-note p { margin: 0 0 1rem; line-height: 1.62; }
+.poem-methods { display: grid; gap: .65rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+.poem-methods li { padding: .7rem .85rem; border-radius: .7rem; background: var(--paper); }
+.poem-methods p { margin: .3rem 0 0; }
+.poem-method-name { display: inline-block; margin-inline-end: .45rem; padding: .1rem .55rem; border-radius: 99px; font-size: .78rem; font-weight: 750; color: var(--gallery-action-ink, #fff); background: var(--gallery-action, var(--blue)); }
+.poem-methods q { font: italic 1rem/1.5 Georgia, serif; }
+.poem-note-alt { padding: .7rem .85rem; border-inline-start: 3px solid var(--blue); border-radius: .2rem; background: var(--paper); }
+.poem-note-alt strong { display: block; font-size: .8rem; color: var(--blue); }
+.poem-note-nav { display: flex; justify-content: space-between; gap: .6rem; margin-top: .25rem; }
+.poem-note-nav button:disabled { opacity: .45; cursor: default; }
+
+.poem-own { margin-top: 1rem; }
+.poem-own summary { cursor: pointer; font-weight: 700; color: var(--blue); }
+.poem-own p { color: var(--muted); }
+.poem-own textarea { width: 100%; font: 1rem/1.6 Georgia, serif; }
+
+.poem-exam { margin-top: 1.25rem; padding: clamp(1rem, 2.5vw, 1.5rem); border: 1px solid var(--line); border-radius: 1rem; background: var(--paper); }
+.poem-exam h2 { margin: 0 0 .4rem; font-size: 1.15rem; }
+.poem-exam p { margin: 0 0 .5rem; line-height: 1.6; }
+.poem-exam a { color: var(--blue); text-decoration: underline; }
+
+.poem-study-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.poem-study-pager a { display: grid; gap: .2rem; padding: .9rem 1.1rem; border: 1px solid var(--line); border-radius: .9rem; background: var(--white); }
+.poem-study-pager a:hover { border-color: var(--blue); }
+.poem-study-pager .next { text-align: end; }
+.poem-study-pager small { color: var(--muted); }
+.poem-study-pager span { font-weight: 700; overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .poem-note > * { animation: poem-note-in .18s ease-out; }
+  @keyframes poem-note-in { from { opacity: 0; transform: translateY(4px); } }
+}
+
+@media (max-width: 860px) {
+  .poem-reading { grid-template-columns: minmax(0, 1fr); }
+  .poem-note { position: static; max-height: none; margin: .4rem 0 .8rem; box-shadow: none; }
+  .poem-overview-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .poem-study-actions { margin-inline-start: 0; }
+  .poem-study-pager { grid-template-columns: minmax(0, 1fr); }
+  .poem-study-pager .next { text-align: start; }
+  .poem-line { grid-template-columns: 1.6rem minmax(0, 1fr); }
+  .poem-words { font-size: 1rem; }
+  .poem-note-nav button { flex: 1; }
+}
