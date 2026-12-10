@@ -43,7 +43,7 @@ function applyTheme() {
   document.documentElement.dataset.theme = dark ? "dark" : "light";
   $("#theme").textContent = dark ? "Light" : "Dark";
   $("#theme").setAttribute("aria-label",dark ? "Switch to light theme" : "Switch to dark theme");
-  $('meta[name="theme-color"]').content = dark ? "#0e1231" : "#e2e5ff";
+  $('meta[name="theme-color"]').content = dark ? "#0c1f15" : "#e4f5e7";
 }
 applyTheme();
 $("#theme").onclick = () => {
@@ -120,7 +120,7 @@ function lessonExtrasHtml(id) {
   return (x.terms?.length ? panel("Key terms",'<dl class="lesson-terms">'+x.terms.map(([term,meaning])=>'<div><dt>'+term+'</dt><dd>'+meaning+'</dd></div>').join("")+'</dl>') : "")+
     (m ? panel("Weak answer, strong answer",'<figure class="lesson-extract"><blockquote>'+m.extract.split("\n").join("<br>")+'</blockquote><figcaption>'+m.source+'</figcaption></figure><p class="lesson-question"><b>Question:</b> '+m.question+'</p>'+
       '<div class="lesson-compare"><div class="lesson-weak"><h3>Weak</h3><p>'+m.weak+'</p></div><div class="lesson-strong"><h3>Strong</h3><p>'+m.strong+'</p></div></div><h3>Why the strong one scores higher</h3>'+list(m.why)) : "")+
-    (x.mistakes?.length ? panel("Common mistakes",list(x.mistakes)) : "")+
+    (x.mistakes?.length ? '<section class="panel lesson-mistakes"><h2>Watch out: common mistakes</h2>'+list(x.mistakes)+'</section>' : "")+
     (x.check?.length ? '<section class="panel lesson-check" aria-live="polite"><h2>Check your understanding</h2><div class="lesson-check-body"></div></section>' : "")+
     (x.poems?.length ? panel("Use it on a set poem",'<ul class="lesson-poems">'+x.poems.map(p=>'<li>'+link("#poem/"+p.key,p.label)+'</li>').join("")+'</ul>') : "");
 }

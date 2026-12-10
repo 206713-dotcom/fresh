@@ -1,57 +1,57 @@
 /* Literature Desk palette: Chemistry's sky-and-sun scheme (Jost + Source Serif, white glass on a sky gradient,
-   warm sun glow), shifted from Chemistry's blue to an ink-indigo so the two subjects feel related but distinct. */
+   warm sun glow), shifted from Chemistry's blue to an light green so the two subjects feel related but distinct. */
 :root body.history-gallery[data-edition="literature"] {
-  --gallery-bg: #e2e5ff;
-  --gallery-ink: #141a45;
-  --gallery-muted: #414a78;
-  --gallery-accent: #4844c8;
-  --gallery-action: #3c38b6;
-  --gallery-action-hover: #2c2891;
+  --gallery-bg: #e4f5e7;
+  --gallery-ink: #12301e;
+  --gallery-muted: #3f5c49;
+  --gallery-accent: #1e8a4f;
+  --gallery-action: #19773f;
+  --gallery-action-hover: #135f32;
   --gallery-action-ink: #ffffff;
-  --gallery-card: #fcfcff;
-  --gallery-field: #f2f3ff;
-  --gallery-inset: #e7e8fd;
-  --gallery-deep: #b9bff6;
-  --gallery-line: #d0d4f3;
-  --gallery-field-line: #7e85c4;
+  --gallery-card: #fbfefb;
+  --gallery-field: #f0f9f1;
+  --gallery-inset: #dff2e4;
+  --gallery-deep: #b5e2c0;
+  --gallery-line: #cce8d3;
+  --gallery-field-line: #7fb18e;
   --gallery-gold: #f6bd6a;
-  --gallery-night: #1b1f4d;
+  --gallery-night: #133d26;
   --gallery-wash: #fff0d8;
-  --lit-sky-1: #8e98f4;
-  --lit-sky-2: #bcc2fb;
-  --lit-sky-3: #e2e5ff;
-  --lit-sky-4: #f6f7ff;
+  --lit-sky-1: #8fd6a3;
+  --lit-sky-2: #bfe9c9;
+  --lit-sky-3: #e4f5e7;
+  --lit-sky-4: #f6fcf7;
   --lit-sun: rgba(255, 240, 214, .85);
   --lit-sun-dot: #f09a2e;
   font-family: "Jost", "Avenir Next", system-ui, sans-serif;
 }
 :root[data-theme="dark"] body.history-gallery[data-edition="literature"] {
-  --gallery-bg: #0e1231;
-  --gallery-ink: #f1f2ff;
-  --gallery-muted: #c3c7ee;
-  --gallery-accent: #aeb4ff;
-  --gallery-action: #aab0ff;
-  --gallery-action-hover: #c9cdff;
-  --gallery-action-ink: #12163a;
-  --gallery-card: #181d46;
-  --gallery-field: #13173b;
-  --gallery-inset: #232a5d;
-  --gallery-deep: #2b3271;
-  --gallery-line: #3d4582;
-  --gallery-field-line: #7c84c4;
+  --gallery-bg: #0c1f15;
+  --gallery-ink: #eefaf1;
+  --gallery-muted: #b9d9c3;
+  --gallery-accent: #8fe0a8;
+  --gallery-action: #86d9a0;
+  --gallery-action-hover: #aeeac0;
+  --gallery-action-ink: #0b2215;
+  --gallery-card: #15301f;
+  --gallery-field: #112619;
+  --gallery-inset: #1d3d29;
+  --gallery-deep: #255035;
+  --gallery-line: #33613f;
+  --gallery-field-line: #6fae82;
   --gallery-gold: #f6c27a;
-  --gallery-night: #0b0e29;
-  --gallery-wash: #2a2a57;
-  --lit-sky-1: #1d2360;
-  --lit-sky-2: #151a48;
-  --lit-sky-3: #0f1335;
-  --lit-sky-4: #0c0f2b;
+  --gallery-night: #08170e;
+  --gallery-wash: #2a3d22;
+  --lit-sky-1: #1b4a2c;
+  --lit-sky-2: #143a22;
+  --lit-sky-3: #0f2a19;
+  --lit-sky-4: #0b1f13;
   --lit-sun: rgba(246, 190, 120, .16);
 }
 /* The sky sits on a fixed layer, as in Chemistry, so scrolling never repaints it. */
 :root body.history-gallery[data-edition="literature"] { background: transparent; }
-:root:has(body[data-edition="literature"]) { background: #e2e5ff; }
-:root[data-theme="dark"]:has(body[data-edition="literature"]) { background: #0f1335; }
+:root:has(body[data-edition="literature"]) { background: #e4f5e7; }
+:root[data-theme="dark"]:has(body[data-edition="literature"]) { background: #0f2a19; }
 body.history-gallery[data-edition="literature"]::before {
   content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
   background: radial-gradient(60vmax 60vmax at 88% -14%, var(--lit-sun), transparent 62%),
@@ -189,10 +189,10 @@ body[data-edition="literature"] .lit-start-grid a {
   display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: .75rem; row-gap: .2rem; align-content: start;
   padding: 1rem 1.1rem; border: 1px solid var(--gallery-line); border-radius: 1.1rem;
   background: var(--gallery-card); color: var(--gallery-ink); text-decoration: none;
-  box-shadow: 0 1px 2px rgb(20 26 69 / .06), 0 8px 24px -14px rgb(20 26 69 / .25);
+  box-shadow: 0 1px 2px rgb(18 48 30 / .06), 0 8px 24px -14px rgb(18 48 30 / .25);
   transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
 }
-body[data-edition="literature"] .lit-start-grid a:hover { transform: translateY(-2px); border-color: var(--gallery-accent); box-shadow: 0 2px 4px rgb(20 26 69 / .08), 0 14px 30px -14px rgb(20 26 69 / .35); }
+body[data-edition="literature"] .lit-start-grid a:hover { transform: translateY(-2px); border-color: var(--gallery-accent); box-shadow: 0 2px 4px rgb(18 48 30 / .08), 0 14px 30px -14px rgb(18 48 30 / .35); }
 body[data-edition="literature"] .lit-start-grid a:focus-visible { outline: 3px solid var(--gallery-accent); outline-offset: 2px; }
 body[data-edition="literature"] .lit-start-grid svg {
   grid-row: span 2; width: 2.4rem; height: 2.4rem; padding: .5rem; border-radius: .75rem;
@@ -202,7 +202,7 @@ body[data-edition="literature"] .lit-start-grid b { font: 600 1.05rem/1.25 var(-
 body[data-edition="literature"] .lit-start-grid span { color: var(--gallery-muted); font-size: .88rem; line-height: 1.45; }
 body[data-edition="literature"] .lit-start-grid .lit-start-lead {
   grid-column: span 2; grid-row: span 2; grid-template-columns: minmax(0, 1fr); align-content: end; gap: .5rem; padding: 1.4rem;
-  background: linear-gradient(150deg, var(--gallery-night), #2c2891); color: #fff; border-color: transparent;
+  background: linear-gradient(150deg, var(--gallery-night), #135f32); color: #fff; border-color: transparent;
 }
 body[data-edition="literature"] .lit-start-grid .lit-start-lead svg { grid-row: auto; width: 3rem; height: 3rem; background: rgb(255 255 255 / .12); color: var(--gallery-gold); margin-bottom: auto; }
 body[data-edition="literature"] .lit-start-grid .lit-start-lead b { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
@@ -260,7 +260,7 @@ body[data-edition="literature"] #page .text-library { grid-template-columns: rep
 body[data-edition="literature"] #page .text-library .card { padding: 0 0 1.1rem; overflow: hidden; gap: 0; }
 body[data-edition="literature"] #page .text-library .card .tile {
   display: grid; place-items: center; width: 100%; height: 8.5rem; margin: 0 0 1rem; border-radius: 0;
-  background: radial-gradient(circle at 75% 20%, rgb(246 189 106 / .35), transparent 45%), linear-gradient(150deg, var(--gallery-night), #2c2891);
+  background: radial-gradient(circle at 75% 20%, rgb(246 189 106 / .35), transparent 45%), linear-gradient(150deg, var(--gallery-night), #135f32);
   color: var(--gallery-gold);
 }
 body[data-edition="literature"] #page .text-library .card .tile svg { width: 2.6rem; height: 2.6rem; }
@@ -272,7 +272,7 @@ body[data-edition="literature"] #page .lesson-rows { display: grid; gap: .7rem; 
 body[data-edition="literature"] #page .lesson-rows a {
   display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) auto; align-items: center; gap: 1rem;
   padding: 1rem 1.2rem; border: 1px solid var(--gallery-line); border-radius: 1rem; background: var(--gallery-card);
-  color: var(--gallery-ink); text-decoration: none; box-shadow: 0 1px 2px rgb(20 26 69 / .06), 0 8px 24px -16px rgb(20 26 69 / .3);
+  color: var(--gallery-ink); text-decoration: none; box-shadow: 0 1px 2px rgb(18 48 30 / .06), 0 8px 24px -16px rgb(18 48 30 / .3);
   transition: border-color .15s ease, transform .15s ease;
 }
 body[data-edition="literature"] #page .lesson-rows a:hover { border-color: var(--gallery-accent); transform: translateY(-1px); }
@@ -336,3 +336,77 @@ body[data-edition="literature"] #page .review-stat:hover { border-color: var(--g
 body[data-edition="literature"] #page .review-stat b { font: 600 1.8rem/1.1 var(--gallery-display, inherit); color: var(--gallery-accent); }
 body[data-edition="literature"] #page .review-stat span { color: var(--gallery-muted); font-size: .85rem; }
 @media (max-width: 640px) { body[data-edition="literature"] #page .review-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ===== Chemistry-style highlighting ===== */
+/* Highlighter marks on quotations and key phrases, as in Chemistry's notes */
+body[data-edition="literature"] #page :is(mark.lit-quote, .poem-methods q, .poem-sheet-list q, .lesson-compare strong, .poem-note strong) {
+  color: inherit; font-weight: 600; padding: 0 .08em;
+  background: linear-gradient(transparent 58%, rgba(240, 154, 46, .32) 0);
+}
+:root[data-theme="dark"] body[data-edition="literature"] #page :is(mark.lit-quote, .poem-methods q, .poem-sheet-list q, .lesson-compare strong, .poem-note strong) {
+  background: linear-gradient(transparent 58%, rgba(246, 189, 106, .3) 0);
+}
+body[data-edition="literature"] #page .poem-methods q, body[data-edition="literature"] #page .poem-sheet-list q { font-style: italic; quotes: "‘" "’"; }
+
+/* Technique words you can tap */
+body[data-edition="literature"] .lit-term {
+  display: inline; margin: 0; padding: 0 .12em; border: 0; border-radius: .25em;
+  font: inherit; color: var(--gallery-accent); font-weight: 600; cursor: pointer;
+  background: color-mix(in srgb, var(--gallery-accent) 10%, transparent);
+  text-decoration: underline dotted 1.5px; text-underline-offset: .22em;
+}
+body[data-edition="literature"] .lit-term:hover, body[data-edition="literature"] .lit-term[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--gallery-accent) 20%, transparent); text-decoration-style: solid;
+}
+body[data-edition="literature"] .lit-term:focus-visible { outline: 2px solid var(--gallery-accent); outline-offset: 1px; }
+body[data-edition="literature"] .lit-term-pop {
+  position: absolute; z-index: 60; width: min(340px, calc(100vw - 24px)); padding: .9rem 1rem 1rem;
+  border: 1px solid var(--gallery-line); border-top: 4px solid var(--gallery-accent); border-radius: .9rem;
+  background: var(--gallery-card); color: var(--gallery-ink);
+  box-shadow: 0 18px 40px -16px rgb(18 48 30 / .45), 0 2px 6px rgb(18 48 30 / .12);
+  font-family: "Source Serif 4", Georgia, serif; animation: lit-pop .14s ease-out;
+}
+body[data-edition="literature"] .lit-term-pop[hidden] { display: none; }
+body[data-edition="literature"] .lit-term-pop.is-sheet { position: fixed; left: 0; right: 0; bottom: 0; top: auto; width: auto; border-radius: 1.1rem 1.1rem 0 0; padding-bottom: calc(1.1rem + env(safe-area-inset-bottom)); }
+body[data-edition="literature"] .lit-term-pop-head { display: flex; justify-content: space-between; align-items: center; }
+body[data-edition="literature"] .lit-term-pop-kicker { font: 700 .72rem/1 var(--gallery-display, "Jost", sans-serif); letter-spacing: .1em; text-transform: uppercase; color: var(--gallery-accent); }
+body[data-edition="literature"] .lit-term-pop-x { width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--gallery-inset); color: var(--gallery-ink); font-size: 1.2rem; line-height: 1; cursor: pointer; }
+body[data-edition="literature"] .lit-term-pop h3 { margin: .35rem 0 .3rem; font: 600 1.2rem/1.25 var(--gallery-display, "Jost", sans-serif); outline: none; }
+body[data-edition="literature"] .lit-term-pop p { margin: 0 0 .6rem; line-height: 1.55; font-size: .96rem; }
+body[data-edition="literature"] .lit-term-pop-tip { padding: .55rem .7rem; border-radius: .6rem; background: var(--gallery-inset); }
+body[data-edition="literature"] .lit-term-pop-tip strong { display: block; font: 700 .78rem/1.3 var(--gallery-display, "Jost", sans-serif); color: var(--gallery-accent); }
+body[data-edition="literature"] .lit-term-pop a { font: 600 .88rem/1 var(--gallery-display, "Jost", sans-serif); color: var(--gallery-accent); }
+@keyframes lit-pop { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { body[data-edition="literature"] .lit-term-pop { animation: none; } }
+
+/* Callout boxes, as in Chemistry: Definition, Key idea, Watch out, Exam tip */
+body[data-edition="literature"] #page :is(.poem-exam, .poem-note-alt, .example, .lesson-mistakes, .lesson-terms > div) {
+  position: relative; border: 0; border-inline-start: 4px solid var(--c, var(--gallery-accent)); border-radius: .8rem;
+  background: color-mix(in srgb, var(--c, var(--gallery-accent)) 9%, var(--gallery-card));
+}
+body[data-edition="literature"] #page .poem-exam { --c: #16935a; padding: 1rem 1.2rem; }
+body[data-edition="literature"] #page .poem-exam h2::before { content: "Exam tip · "; color: var(--c); }
+body[data-edition="literature"] #page .poem-note-alt { --c: #2f7fc4; padding: .7rem .9rem; }
+body[data-edition="literature"] #page .example { --c: #2f7fc4; padding: .8rem 1rem; }
+body[data-edition="literature"] #page .example::before { content: "Key idea"; display: block; margin-bottom: .3rem; font: 700 .74rem/1 var(--gallery-display, "Jost", sans-serif); letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
+body[data-edition="literature"] #page .lesson-mistakes { --c: #e08a1e; padding: 1.1rem 1.3rem; }
+body[data-edition="literature"] #page .lesson-mistakes h2 { color: #a85d00; }
+:root[data-theme="dark"] body[data-edition="literature"] #page .lesson-mistakes h2 { color: #f6bd6a; }
+body[data-edition="literature"] #page .lesson-terms > div { --c: var(--gallery-accent); }
+
+/* Method names in the notes read as labelled chips */
+body[data-edition="literature"] #page .poem-method-name {
+  display: inline-block; margin-inline-end: .35rem; padding: .1rem .55rem; border-radius: 999px;
+  background: var(--gallery-accent); color: var(--gallery-action-ink, #fff); font: 600 .8rem/1.5 var(--gallery-display, "Jost", sans-serif);
+}
+
+/* Revision sheet: Test yourself hides the meanings until tapped */
+body[data-edition="literature"] #page .poem-sheet.is-test .poem-sheet-list > li > p:first-of-type {
+  color: transparent; cursor: pointer; user-select: none; border-radius: .5rem;
+  background: repeating-linear-gradient(-45deg, var(--gallery-inset), var(--gallery-inset) 8px, var(--gallery-field) 8px, var(--gallery-field) 16px);
+}
+body[data-edition="literature"] #page .poem-sheet.is-test .poem-sheet-list > li > p:first-of-type * { visibility: hidden; }
+body[data-edition="literature"] #page .poem-sheet.is-test .poem-sheet-list > li > p.is-open:first-of-type { color: inherit; background: none; cursor: auto; user-select: auto; }
+body[data-edition="literature"] #page .poem-sheet.is-test .poem-sheet-list > li > p.is-open:first-of-type * { visibility: visible; }
+body[data-edition="literature"] #page .poem-sheet-tools { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 .5rem; }
+body[data-edition="literature"] #page .poem-sheet-tools button[aria-pressed="true"] { background: var(--gallery-action); color: var(--gallery-action-ink, #fff); border-color: var(--gallery-action); }

@@ -158,8 +158,8 @@ async function wirePoemLines(volume, index) {
     </section>
     ${data.examFocus ? `<section class="poem-exam"><h2>In the exam</h2><p>${escPoem(data.examFocus)}</p><p><a href="#timed/${entry.key}">Write a practice answer on this poem</a></p></section>` : ""}
     <details class="poem-sheet">
-      <summary>All notes on one page <small>Read straight through or print a revision sheet</small></summary>
-      <button type="button" class="secondary poem-sheet-print">Print or save as PDF</button>
+      <summary>All notes on one page <small>Read straight through, test yourself, or print a revision sheet</small></summary>
+      <div class="poem-sheet-tools"><button type="button" class="secondary poem-sheet-test" aria-pressed="false">Test yourself</button><button type="button" class="secondary poem-sheet-print">Print or save as PDF</button></div>
       <ol class="poem-sheet-list">${poemSheetHtml(data)}</ol>
     </details>
     <section class="poem-practice" aria-labelledby="poem-practice-title" hidden>
@@ -175,14 +175,29 @@ async function wirePoemLines(volume, index) {
     </section>`;
   wirePoemPractice(entry.key, body.querySelector(".poem-practice"));
   const sheet = body.querySelector(".poem-sheet");
+  const testButton = sheet.querySelector(".poem-sheet-test");
+  testButton.onclick = () => {
+    const on = !sheet.classList.contains("is-test");
+    sheet.classList.toggle("is-test", on);
+    sheet.querySelectorAll(".is-open").forEach(p => p.classList.remove("is-open"));
+    testButton.setAttribute("aria-pressed", String(on));
+    testButton.textContent = on ? "Show all meanings" : "Test yourself";
+  };
+  sheet.querySelector(".poem-sheet-list").addEventListener("click", event => {
+    const meaning = event.target.closest(".poem-sheet-list > li > p:first-of-type");
+    if (meaning && sheet.classList.contains("is-test")) meaning.classList.add("is-open");
+  });
   sheet.querySelector(".poem-sheet-print").onclick = () => {
     const overview = body.querySelector(".poem-overview");
     const wasOpen = overview.open;
     sheet.open = true;
     overview.open = true;
+    const testing = sheet.classList.contains("is-test");
+    sheet.classList.remove("is-test");
     document.documentElement.classList.add("poem-printing");
     window.print();
     document.documentElement.classList.remove("poem-printing");
+    sheet.classList.toggle("is-test", testing);
     overview.open = wasOpen;
   };
 

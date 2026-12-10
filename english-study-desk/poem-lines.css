@@ -161,7 +161,7 @@
 @media print {
   .poem-printing body > :not(main), .poem-printing main > :not(#page), .poem-printing #page > :not(.page-title, .poem-study) { display: none !important; }
   .poem-printing body::before, .poem-printing body::after { content: none !important; display: none !important; }
-  .poem-printing :is(.poem-study-actions, .poem-study-pager, .poem-reading, .poem-practice, .poem-exam p:last-child, .poem-sheet-print, .poem-sheet summary small) { display: none !important; }
+  .poem-printing :is(.poem-study-actions, .poem-study-pager, .poem-reading, .poem-practice, .poem-exam p:last-child, .poem-sheet-tools, .poem-sheet summary small) { display: none !important; }
   .poem-printing, .poem-printing body, .poem-printing #page { background: #fff !important; color: #000 !important; }
   .poem-printing .poem-sheet { border: 0; padding: 0; background: none; }
   .poem-printing .poem-sheet-list > li { break-inside: avoid; }
