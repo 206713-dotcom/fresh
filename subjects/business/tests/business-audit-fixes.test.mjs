@@ -226,9 +226,9 @@ test('B4: the stat strip total is live models + videos from the counts file', ()
   const models = read('learn/site/models.js');
   const names = /const NAMES = \{([\s\S]*?)\};/.exec(models)[1];
   const modelCount = (names.match(/[a-zA-Z]+:\s*'/g) || []).length;
-  assert.equal(modelCount, 10, 'ten live models');
+  assert.equal(modelCount, 9, 'nine live models: the retired six-month forecast is no longer listed');
   assert.equal(counts.total, 86, 'eighty-six videos');
-  assert.equal(modelCount + counts.total, 96);
+  assert.equal(modelCount + counts.total, 95);
   /* the placeholder "…" is gone and the strip is filled from the counts file */
   assert.doesNotMatch(app, /\['…', 'live models and videos'\]/, 'no unfilled placeholder');
   assert.match(app, /loadVideoCounts\(\)\.then/, 'the strip reads the counts file');
