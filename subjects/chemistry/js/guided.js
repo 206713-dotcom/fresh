@@ -37,8 +37,9 @@
   const chosen = () => { const S = stage(), sel = st.sel[S.id]; return new Set(sel && sel.length ? sel : S.topics.map(T => T.hash)); };
 
   /* ---------------- the local AI: this section opens once it is downloaded ---------------- */
-  const engine = () => window.QuilioAI || null;
+  const engine = () => window.FreshMarker || window.QuilioAI || null;   // the AI marker (../../fresh-marker.js) when it is on the page
   const asAI = s => s.saved || s.phase === 'ready' || s.phase === 'loading' || s.phase === 'saved' ? { phase: 'ready' }
+    : s.phase === 'blocked' ? { phase: 'blocked', why: String((engine() && engine().device().blocked) || '') }
     : { phase: s.phase === 'unknown' ? 'checking' : s.phase, loaded: s.loaded, total: s.total, error: s.error };
   function watchAI() {
     if (watching) return; const A = engine();
@@ -167,7 +168,7 @@
   }
 
   function lockPage() {
-    const A = engine(), size = Math.round(((window.FreshAIModel || {}).size || 4e8) / 1e6);
+    const A = engine(), size = Math.round(((A && A.model) || window.FreshAIModel || {}).size / 1e6 || 400);
     const checking = ai.phase === 'checking';
     const body = ai.phase === 'none' ? '<p>The local AI could not load on this page. Reload to try again.</p>'
       : ai.phase === 'blocked' ? `<p>${esc(ai.why)}</p><p class="gp-muted">The lectures, Practice sets and their questions still work on this device.</p>`
@@ -252,7 +253,7 @@
   function onClick(e) {
     const b = e.target.closest('button, input[type=checkbox]'); if (!b || !root.contains(b)) return;
     const a = b.dataset.gp, A = engine();
-    if (a === 'dl') { if (A) { A.download().then(() => A.load()).catch(() => { }); ai = Object.assign({}, ai, { phase: 'downloading', loaded: 0, total: (window.FreshAIModel || {}).size || 0 }); paintLock(); } return; }
+    if (a === 'dl') { if (A && A.gate) { A.gate().open(); return; } if (A) { A.download().then(() => A.load()).catch(() => { }); ai = Object.assign({}, ai, { phase: 'downloading', loaded: 0, total: (window.FreshAIModel || {}).size || 0 }); paintLock(); } return; }
     if (a === 'cancel') { if (A) A.cancel(); return; }
     if (a === 'retry') { draw(); return; }
     if (a === 'side') { const set = $('.gp-set', root); if (set) set.open = true; const sd = $('#gp-side', root); if (sd) sd.scrollIntoView({ block: 'start' }); return; }
@@ -304,7 +305,7 @@
     const complete = (p, o) => { n++; say(`The local AI is checking point ${Math.min(n, total)} of ${total}…`); return A.complete(p, o); };
     say('The local AI is checking your answer…');
     let r;
-    try { r = await QM.mark(q, answer, ready ? { complete, every: true, timeoutMs: 20000 + 9000 * total } : { why: 'The local AI could not start on this device.' }); }
+    try { r = await QM.mark(q, answer, ready ? { complete, every: true, reader: A.reader, timeoutMs: (A.reader ? 60000 : 20000) + 9000 * total } : { why: 'The local AI could not start on this device.' }); }
     catch (e) { r = await QM.mark(q, answer, { why: 'The local AI could not run.' }); }
     mine.result = r; mine.busy = false; mine.done = true;
     record(mine.item, r.score); if (r.score > 0) reward(mine.item, 10, 'Written practice marked');

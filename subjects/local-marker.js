@@ -14,9 +14,9 @@
 (function (root) {
   'use strict';
   const doc = typeof document !== 'undefined' ? document : null;
-  const AI = () => root.QuilioAI || null;       // ../chemistry/js/ai-engine.js
+  const AI = () => root.FreshMarker || root.QuilioAI || null;   // ../fresh-marker.js (the AI marker), else ../chemistry/js/ai-engine.js
   const QM = () => root.QuilioMarker || null;   // ../chemistry/js/ai-marker.js
-  const TIMEOUT = 25000, TIMEOUT_ALL = 60000;
+  const TIMEOUT = 25000, TIMEOUT_ALL = 120000;
   const YES_AT = 0.8;   // Quilio's measured line between a point that is really made and a look-alike
   const FRAC = 0.6;     // how much of a point's key words an answer needs
 
@@ -312,7 +312,7 @@
   // which rule, if any, an answer breaks: blank · short · copy · offtopic (score 0) · list · trick (key words only)
   function flagOf(w, txt, subject) {
     const t = String(txt || '').trim(); if (!t) return 'blank';
-    const toks = t.match(/[A-Za-z0-9Ͱ-Ͽ]+/g) || []; if (toks.length < 2) return 'short';
+    const toks = t.match(/[A-Za-z0-9Ͱ-Ͽ]+/g) || []; if (toks.length < 2 && !/\d/.test(t)) return 'short';   // a lone number (00100101, 37) can be the answer
     const a = content(t), qs = new Set(content(w.q));
     if (a.length) {
       // a copy of the question: most of the answer's runs of three words are the question's, and it adds almost nothing
@@ -364,7 +364,8 @@
       pYes: t => QM().pYes(t), readVerdict: t => QM().readVerdict(t) };
   })();
   const READERS = { cs: CS };
-  const readerOf = o => { const r = o && o.reader; return typeof r === 'string' ? (QM() ? READERS[r] : null) : r || QM(); };
+  // the AI marker has its own question to the model, for every subject; Quilio's small engine uses the readers above
+  const readerOf = o => { if (root.FreshMarker && o && o.complete === root.FreshMarker.complete) return root.FreshMarker.reader; const r = o && o.reader; return typeof r === 'string' ? (QM() ? READERS[r] : null) : r || QM(); };
   const localAI = s => String(s || '').replace(/Chemistry AI/g, 'local AI');
   function deadlineError() { return Object.assign(new Error('The local AI took too long'), { name: 'TimeoutError' }); }
   const failReason = e => e && e.name === 'TimeoutError' ? 'The local AI took too long, so key words were used.'
@@ -377,6 +378,7 @@
   }
   // ask about each point in turn (Quilio's question, Quilio's reading of the reply); stop when the marks are reached
   async function askPoints(w, answer, list, o, need) {
+    if (o.prepare) await o.prepare();   // the model is read into memory first: that time does not count against the limit
     const M = readerOf(o), at = M.yesAt || YES_AT, limit = o.timeoutMs || (o.aiAll ? TIMEOUT_ALL : TIMEOUT), ac = typeof AbortController === 'function' ? new AbortController() : null;
     let timer = null, readable = 0, yes = 0;
     const out = new Map();
@@ -456,7 +458,7 @@
   const ss = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { } } };
   const S = { o: {}, items: new Map(), results: new Map(), busy: new Set(), subject: null, on: false, kicked: false };
   const subject = () => S.subject || (S.subject = subjectOf(S.o.topics));
-  const sizeText = () => { const A = AI(), n = A && A.model && A.model.size; return 'about ' + (n ? Math.round(n / 1e8) * 100 : 400) + ' MB'; };
+  const sizeText = () => { const A = AI(), n = A && A.model && A.model.size; return !n ? 'about 400 MB' : n >= 1e9 ? 'about ' + (n / 1e9).toFixed(1) + ' GB' : 'about ' + Math.round(n / 1e8) * 100 + ' MB'; };
 
   /* The engine, when this page can use it: both Chemistry scripts are here, and the page's own Content-Security-Policy
      lets in the model's host and the engine's runtime (as Chemistry's page does). If not, marking is by key words. */
@@ -478,7 +480,7 @@
   const who = p => p.by === 'ai' ? 'local AI' : p.by === 'rules' ? 'fair-play rule' : 'key words';
   const CHECK = ' Check your answer against the mark scheme as well.';
   function byLine(r) {
-    if (r.via === 'ai') return `<p class="lm-by is-ai">${ICON}<span><b>Marked by local AI on your device.</b> ${S.o.aiAll ? 'The AI checked every mark-scheme point.' : 'Key words gave the first marks, then the AI checked the points they missed.'}</span></p>`;
+    if (r.via === 'ai') return `<p class="lm-by is-ai">${ICON}<span><b>Marked by the AI marker on your device.</b> ${S.o.aiAll || (AI() && AI().reader) ? 'The AI checked every mark-scheme point.' : 'Key words gave the first marks, then the AI checked the points they missed.'}</span></p>`;
     if (r.via === 'rules') return `<p class="lm-by">${ICON}<span><b>Fair-play rule.</b> ${esc(r.reason)}</span></p>`;
     if (r.flag || r.score >= r.max || r.aiReady) return `<p class="lm-by">${ICON}<span><b>Marked by key words on your device.</b> ${esc(r.reason)}${r.score >= r.max ? '' : CHECK}</span></p>`;
     return `<p class="lm-by">${ICON}<span><b>Quick marking by key words.</b> ${esc(r.reason)}${CHECK}</span></p>`;
@@ -515,12 +517,12 @@
     const card = box.closest('section, article, .card') || box.parentNode, ta = card && card.querySelector('textarea'), answer = ta ? ta.value : '';
     if (!answer.trim()) { S.results.delete(k); S.msg = k; repaint(k); if (ta) ta.focus(); return; }
     S.msg = null;
-    const av = availability(), A = engine();
-    if (av.use && S.o.aiAll) {
+    const av = availability(), A = engine(), all = S.o.aiAll || !!(A && A.reader);
+    if (av.use && all) {
       // the site asks for the AI to decide every point: no key-word result first
       S.busy.add(k); S.results.delete(k); repaint(k);
       let r;
-      try { r = await mark(it.w, answer, { subject: subject(), complete: A.complete, reader: S.o.reader, aiAll: true }); }
+      try { r = await mark(it.w, answer, { subject: subject(), complete: A.complete, reader: S.o.reader, aiAll: true, prepare: A.reader ? A.load : null }); }
       catch (e) { r = Object.assign(await mark(it.w, answer, { subject: subject() }), { reason: failReason(e) }); }
       S.busy.delete(k); S.results.set(k, r); repaint(k, true);
       if (r.via !== 'rules' && typeof S.o.saved === 'function') { try { await S.o.saved(k, r); } catch (e) { } repaint(k, true); }
@@ -551,19 +553,19 @@
     dl.hidden = true; cancel.hidden = true; bar.hidden = true; meter.hidden = true;
     if (ready) {
       t.textContent = 'Marked by local AI on your device.';
-      s.textContent = (S.o.aiAll ? 'The AI checks every mark-scheme point in your answer.' : 'Key words give marks at once, then the AI checks the points they missed.') + ' Nothing you write leaves this device.' + (st.phase === 'loading' ? ' Starting the AI…' : '');
+      s.textContent = (S.o.aiAll || A.reader ? 'The AI checks every mark-scheme point in your answer.' : 'Key words give marks at once, then the AI checks the points they missed.') + ' Nothing you write leaves this device.' + (st.phase === 'loading' ? ' Starting the AI…' : '');
     } else if (busy) {
-      t.textContent = st.phase === 'verifying' ? 'Checking the download…' : 'Downloading the local AI…';
-      s.textContent = 'Answers are marked by key words until it is ready.';
+      t.textContent = st.phase === 'verifying' ? 'Checking the download…' : 'Downloading the AI marker…';
+      s.textContent = 'Answering opens as soon as it is ready.';
       const pct = st.total ? Math.min(100, Math.round(st.loaded / st.total * 100)) : 0;
       bar.hidden = false; bar.firstChild.style.width = pct + '%';
       meter.hidden = false; meter.textContent = `${Math.round(st.loaded / 1e6)} of ${Math.round(st.total / 1e6)} MB · ${pct}%`;
       cancel.hidden = st.phase !== 'downloading';
     } else {
-      t.textContent = 'Marked by key words on your device.';
+      t.textContent = d.blocked ? 'Marked by key words on your device.' : 'Download the AI marker to answer written questions.';
       if (d.blocked) { s.textContent = localAI(d.blocked); return; }
       s.textContent = (st.phase === 'error' && st.error ? 'The download stopped: ' + localAI(st.error) + ' ' : '') +
-        `For smarter marking, download the local AI (${sizeText()}, once, stays on this device). Chemistry uses the same download.` +
+        `It marks your answers on this device (${sizeText()}, once, stays on this device). Chemistry uses the same download.` +
         (d.phone || d.mobile ? ' Best on Wi-Fi.' : '') + (d.saveData ? ' Data Saver is on: nothing downloads unless you press Download.' : '');
       dl.hidden = st.phase === 'checking' || st.phase === 'unknown'; dl.textContent = st.phase === 'error' ? 'Try again' : 'Download';
     }
@@ -583,11 +585,14 @@
     const b = e.target.closest && e.target.closest('[data-lm]'); if (!b) return; const a = b.dataset.lm, A = engine();
     if (a === 'mark') { const box = b.closest('.lm[data-lm-key]'); if (box) run(box.dataset.lmKey, box); return; }
     if (a === 'x') { ss.set('lm.note.x', '1'); $$('.lm-note').forEach(n => n.remove()); return; }
-    if (a === 'dl' && A) { A.download().then(() => A.load()).catch(() => { }).then(paintNotes); paintNotes(); return; }
+    if (a === 'dl' && A) { if (A.gate) { A.gate().open(); return; } A.download().then(() => A.load()).catch(() => { }).then(paintNotes); paintNotes(); return; }
     if (a === 'cancel' && A) A.cancel();
   }
   function mount(o) {
-    S.o = o || {}; S.subject = null; if (S.on) return; S.on = true;
+    S.o = o || {}; S.subject = null;
+    // the answer boxes and mark buttons stay locked until the AI marker is on this device (../fresh-ai-gate.js)
+    if (root.FreshMarker && policy) root.FreshMarker.mount({ subject: S.o.name, lock: 'textarea[data-draft], [data-lm="mark"], textarea[data-gp-ans], [data-gp="mark"]' });
+    if (S.on) return; S.on = true;
     doc.addEventListener('click', onClick);
     const A = engine(); if (A) A.on(paintNotes);
   }

@@ -17,9 +17,10 @@
   'use strict';
   const doc = typeof document !== 'undefined' ? document : null;
   const GCx = () => root.GC || null;
-  const AI = () => root.QuilioAI || null;
-  const TIMEOUT = 25000;
-  const MB = 'about 400 MB';
+  // the AI marker (../../fresh-marker.js, Qwen3 4B) when the page has it; Quilio's own small engine otherwise
+  const AI = () => root.FreshMarker || root.QuilioAI || null;
+  const TIMEOUT = 25000, TIMEOUT_DECIDE = 120000;
+  const MB = 'about 2.3 GB';
 
   /* ================= text ================= */
   // the key-word rules, exactly as js/app.js has them (app.js's own copy is used when it is on the page)
@@ -159,7 +160,9 @@
   function deadlineError() { return Object.assign(new Error('The local AI took too long'), { name: 'TimeoutError' }); }
   // ask the AI about each point in order; stop when the question's marks are reached
   async function askPoints(question, answer, list, complete, o, need) {
-    const t0 = Date.now(), limit = o.timeoutMs || TIMEOUT, ac = typeof AbortController === 'function' ? new AbortController() : null;
+    const R = o.reader || { promptFor, pYes, yesAt: YES_AT };
+    if (o.prepare) await o.prepare();   // the model is read into memory first: that time does not count against the limit
+    const t0 = Date.now(), limit = o.timeoutMs || (o.reader ? TIMEOUT_DECIDE : TIMEOUT), ac = typeof AbortController === 'function' ? new AbortController() : null;
     let timer = null, readable = 0, yes = 0;
     const out = new Map();
     const stop = new Promise((_, no) => { timer = later(limit, () => { try { if (ac) ac.abort(); } catch (e) { } no(deadlineError()); }); });
@@ -167,9 +170,9 @@
     try {
       for (const it of list) {
         if (need != null && yes >= need) break;
-        const r = await Promise.race([Promise.resolve().then(() => complete(promptFor(question, answer, it.point), { max_tokens: 3, stop: ['"', '}', '\n'], logprobs: 10, signal: ac && ac.signal })), stop]);
-        const py = r && typeof r === 'object' ? pYes(r.top) : null;   // the calibrated reading when the engine gives probabilities
-        const v = py != null ? py >= YES_AT : readVerdict(r && typeof r === 'object' && 'text' in r ? r.text : r);
+        const r = await Promise.race([Promise.resolve().then(() => complete(R.promptFor(question, answer, it.point), { max_tokens: 3, stop: ['"', '}', '\n'], logprobs: 10, signal: ac && ac.signal })), stop]);
+        const py = r && typeof r === 'object' ? R.pYes(r.top) : null;   // the calibrated reading when the engine gives probabilities
+        const v = py != null ? py >= (R.yesAt || YES_AT) : readVerdict(r && typeof r === 'object' && 'text' in r ? r.text : r);
         if (v !== null) readable++;
         out.set(it.i, v === true); if (v === true) yes++;
       }
@@ -195,6 +198,20 @@
     const done = (via, reason) => ({ score: Math.min(q.k, count(points.map(p => p.hit))), max: q.k, via, reason: reason || '', flag: base.flag, points, ms: Date.now() - t0, aiReady: typeof o.complete === 'function' });
     if (ZERO.has(base.flag)) return done('rules', base.reason);
     if (base.flag) return done('keywords', base.reason);
+    /* The AI marker (fresh-marker.js, o.reader): it decides every point, key-word ones too, so an answer that has the
+       key words but says the wrong thing ("the particles get bigger, so the balloon expands") does not keep the mark.
+       Measured with the real model on 28 points: 27 agreed with the examiner. Every point is asked, so each one shows
+       what the AI decided. */
+    if (o.reader && typeof o.complete === 'function') {
+      try {
+        const r = await askPoints(q.q, answer, q.p.map((p, i) => ({ i, point: p[0] })), o.complete, o, null);
+        r.out.forEach((v, i) => { points[i].asked = true; points[i].by = 'ai'; points[i].hit = v; });
+        return done('ai', '');
+      } catch (e) {
+        points.forEach((p, i) => { p.hit = base.hits[i]; p.by = 'keywords'; p.asked = false; });
+        return done('keywords', failReason(e));
+      }
+    }
     const need = q.k - base.score, every = !!o.every;
     if (need <= 0 && !every) return done('keywords', 'Every mark was found by key words.');
     if (typeof o.complete !== 'function') return done('keywords', o.why || 'The Chemistry AI is not downloaded on this device.');
@@ -246,9 +263,9 @@
     if (A.ready()) return { use: true };
     const st = A.state(), d = A.device();
     if (st.saved || st.phase === 'loading' || st.phase === 'saved') return { use: true };   // it loads within the time allowed
-    if (st.phase === 'downloading' || st.phase === 'verifying') return { use: false, why: 'The Chemistry AI is still downloading.' };
+    if (st.phase === 'downloading' || st.phase === 'verifying') return { use: false, why: 'The AI marker is still downloading.' };
     if (d && d.blocked) return { use: false, why: d.blocked };
-    return { use: false, why: 'The Chemistry AI is not downloaded on this device.' };
+    return { use: false, why: 'The AI marker is not downloaded on this device.' };
   }
   const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3.5V7M9.5 12h.01M14.5 12h.01M9.5 15h5M3 11v3M21 11v3"/></svg>';
   const who = p => p.by === 'ai' ? 'local AI' : p.by === 'rules' ? 'fair-play rule' : 'key words';
@@ -261,7 +278,7 @@
     fb.innerHTML = `<b>${r.score} out of ${q.k}.</b>${q.p.length > q.k ? ` Any ${q.k} of these points score.` : ''}${r.via === 'rules' ? ` ${esc(r.reason)}` : ''}` +
       `<ul class="pts">${r.points.map(p => `<li class="${p.hit ? 'hit' : 'miss'}">${il(p.text)} <small class="qm-who">${who(p)}</small></li>`).join('')}</ul>` +
       `<p style="margin-top:8px"><b>Model answer.</b> ${il(q.a)}</p>` +
-      (pending ? `<p class="qm-by qm-pending">${ICON}<span><i class="qm-spin" aria-hidden="true"></i>Checking the points the key words missed, with the local AI on your device…</span></p>` : label(r));
+      (pending ? `<p class="qm-by qm-pending">${ICON}<span><i class="qm-spin" aria-hidden="true"></i>${AI() && AI().reader ? 'The AI marker on your device is checking every mark-scheme point…' : 'Checking the points the key words missed, with the local AI on your device…'}</span></p>` : label(r));
   }
   /* The hook the marking code calls after its instant key-word result (js/app.js lectures, js/revise.js cards).
      follow(el, q, answer, hits, { il, quiet, done }) shows who marked it, and returns true when the local AI will check
@@ -274,7 +291,8 @@
       points: q.p.map((p, i) => ({ text: p[0], hit: base.hits[i], by: ZERO.has(base.flag) ? 'rules' : 'keywords' })), aiReady: !!av.use };
     el.dataset.pts = bits(base.hits);
     const ansStems = new Set(content(answer));
-    const ask = av.use && !base.flag && base.score < q.k && q.p.some((p, i) => !base.hits[i] && (q.p.length <= 4 || mentions(p[0], p[1], ansStems)));
+    const A0 = AI(), decide = !!(A0 && A0.reader);   // the AI marker decides every point
+    const ask = av.use && !base.flag && (decide || (base.score < q.k && q.p.some((p, i) => !base.hits[i] && (q.p.length <= 4 || mentions(p[0], p[1], ansStems)))));
     if (!ask) {
       if (av.use && !base.flag && base.score < q.k) r0.reason = 'None of the missing points is mentioned, so the AI had nothing to check.';
       if (!quiet && fb && !fb.hidden) paint(fb, q, r0, o, false);
@@ -284,7 +302,7 @@
     btns.forEach(b => { b.disabled = true; }); el.classList.add('qm-busy'); el.setAttribute('aria-busy', 'true');
     if (!quiet && fb) paint(fb, q, r0, o, true);
     else if (fb) { fb.hidden = false; fb.className = 'fb qm-quietfb'; fb.textContent = 'Saving your answer…'; }
-    mark(q, answer, { complete: A.complete, timeoutMs: o.timeoutMs }).then(r => r, e => Object.assign(r0, { reason: failReason(e) })).then(r => {
+    mark(q, answer, { complete: A.complete, timeoutMs: o.timeoutMs, reader: A.reader, prepare: A.reader ? A.load : null }).then(r => r, e => Object.assign(r0, { reason: failReason(e) })).then(r => {
       const pts = r.points.map(p => p.hit);
       el.dataset.pts = bits(pts); el.classList.remove('qm-busy'); el.removeAttribute('aria-busy');
       if (!quiet) btns.forEach(b => { b.disabled = false; });
@@ -349,11 +367,12 @@
     if (ready) {
       t.textContent = kind === 'olympiad' ? 'Written parts are marked by local AI on your device' : 'Marked by local AI on your device';
       s.textContent = (kind === 'olympiad' ? 'Write an answer to a written part and it is checked against the model answer, point by point. Numerical parts are checked as before.'
-        : 'Written answers get key-word marks at once, then the AI checks the points the key words missed. Nothing leaves this device.') + hw +
+        : AI().reader ? 'Written answers are marked by the AI marker on this device: it checks every mark-scheme point. Nothing leaves this device.'
+          : 'Written answers get key-word marks at once, then the AI checks the points the key words missed. Nothing leaves this device.') + hw +
         (st.phase === 'loading' ? ' Starting the AI…' : '');
     } else if (busy) {
-      t.textContent = st.phase === 'verifying' ? 'Checking the Chemistry AI download…' : 'Downloading the Chemistry AI…';
-      s.textContent = 'Quick keyword marking until it is ready.';
+      t.textContent = st.phase === 'verifying' ? 'Checking the AI marker download…' : 'Downloading the AI marker…';
+      s.textContent = 'Answering opens as soon as it is ready.';
       bar.hidden = false; const pct = st.total ? Math.min(100, Math.round(st.loaded / st.total * 100)) : 0; bar.firstChild.style.width = pct + '%';
       meter.hidden = false; meter.textContent = `${Math.round(st.loaded / 1e6)} of ${Math.round(st.total / 1e6)} MB · ${pct}%`;
       cancel.hidden = st.phase !== 'downloading';
@@ -361,8 +380,8 @@
       t.textContent = 'Quick keyword marking.'; s.textContent = d.blocked + hw;
     } else {
       const extra = (d.phone || d.mobile ? ' Best on Wi-Fi.' : '') + (d.saveData ? ' Data Saver is on: nothing downloads unless you press Download.' : '');
-      if (kind === 'olympiad') { t.textContent = 'Numerical parts are checked as you type.'; s.textContent = `Written parts: compare with the model answer, or download the Chemistry AI (${MB}, once, stays on this device) to have them marked.` + extra; }
-      else { t.textContent = 'Quick keyword marking.'; s.textContent = `Download the Chemistry AI (${MB}, once, stays on this device) for smarter marking.` + extra + hw; }
+      if (kind === 'olympiad') { t.textContent = 'Numerical parts are checked as you type.'; s.textContent = `Written parts: compare with the model answer, or download the AI marker (${MB}, once, stays on this device) to have them marked.` + extra; }
+      else { t.textContent = 'Download the AI marker to answer written questions.'; s.textContent = `It marks your answers on this device (${MB}, once, stays on this device).` + extra + hw; }
       if (st.phase === 'error' && st.error) s.textContent = 'The download stopped: ' + st.error + ' ' + s.textContent;
       dl.hidden = !A || st.phase === 'checking' || st.phase === 'unknown'; dl.textContent = st.phase === 'error' ? 'Try again' : 'Download';
     }
@@ -393,7 +412,7 @@
     const av = availability();
     if (!av.use) { fb.innerHTML = `<p class="qm-by" style="margin-top:0">${ICON}<span>${esc(av.why)} Compare your answer with the model answer.</span></p>${model}`; return; }
     btn.disabled = true; fb.innerHTML = `<p class="qm-by qm-pending" style="margin-top:0">${ICON}<span><i class="qm-spin" aria-hidden="true"></i>Checking your answer with the local AI on your device…</span></p>`;
-    const r = await markFree((p.s ? plain(p.s).slice(0, 300) + ' ' : '') + q.q, q.w, txt, { complete: AI().complete });
+    const A = AI(), r = await markFree((p.s ? plain(p.s).slice(0, 300) + ' ' : '') + q.q, q.w, txt, { complete: A.complete, reader: A.reader, prepare: A.reader ? A.load : null });
     btn.disabled = false; if (!li.isConnected) return;
     if (r.via !== 'ai') { fb.className = 'fb' + (r.via === 'rules' ? ' no' : ''); fb.innerHTML = `<b>${esc(r.reason)}</b>${r.via === 'none' ? ' Compare your answer with the model answer.' : ''}${model}`; return; }
     fb.className = 'fb qm-fb ' + (r.got === r.n ? 'ok' : r.got ? '' : 'no');
@@ -418,15 +437,19 @@
   }
   // at most a few times a second, and never starved by a page that changes all the time (live simulations, clocks)
   let scanT = 0; const soon = () => { if (!scanT) scanT = setTimeout(() => { scanT = 0; scan(); }, 120); };
+  // the answer boxes and mark buttons that stay locked until the AI marker is on this device (lectures, practice sets,
+  // homework, revision cards, the olympiad's written parts, Guided practice)
+  const LOCK = '.q[data-k="q"] textarea, [data-act="mark"], [data-rv="mark"], .qm-ol textarea, [data-qm="olmark"], textarea[data-gp-ans], [data-gp="mark"]';
   function start() {
     addCss();
+    if (root.FreshMarker && /\/chemistry\//.test(location.pathname)) root.FreshMarker.mount({ subject: 'Chemistry', lock: LOCK });   // CS and Coordinated Science lock their own boxes (../../local-marker.js)
     new MutationObserver(soon).observe(doc.body, { childList: true, subtree: true });
     soon();
     const A = AI(); if (A) { A.on(() => { paintAll(); soon(); }); A.check().catch(() => { }); }
     doc.addEventListener('click', e => {
       const b = e.target.closest && e.target.closest('[data-qm]'); if (!b) return; const a = b.dataset.qm, A = AI();
       if (a === 'x') { ss.set('qm.note.x', '1'); notes.forEach(n => n.remove()); notes.clear(); return; }
-      if (a === 'dl' && A) { A.download().then(() => A.load()).catch(() => { }).then(paintAll); paintAll(); return; }
+      if (a === 'dl' && A) { if (A.gate) { A.gate().open(); return; } A.download().then(() => A.load()).catch(() => { }).then(paintAll); paintAll(); return; }
       if (a === 'cancel' && A) { A.cancel(); return; }
       if (a === 'olmark') markOly(b);
     });
