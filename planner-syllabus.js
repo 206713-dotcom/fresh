@@ -21,7 +21,7 @@
     addmaths: { off: [10, 13, 16] },
     english: { groups: [[0, 'Paper 1: reading'], [4, 'Paper 2: writing']] },
     literature: { groups: [[0, 'Poetry'], [2, 'Prose'], [4, 'Drama'], [6, 'Skills']], off: [4, 5, 7], papersOff: [1] },
-    biology: { groups: [[21, PRACTICAL]], off: ['15.2', '15.3', '15.4', 16, 17], subs: {
+    biology: { groups: [[21, PRACTICAL]], off: ['3.2', '15.2', '15.3', '15.4', 16, 17], subs: {
       0: ['Characteristics of living organisms', 'Classification and binomial names', 'Dichotomous keys', 'Features of the kingdoms, vertebrates and arthropods', 'Viruses'],
       1: ['Animal, plant and bacterial cells', 'Specialised cells', 'Tissues, organs and organ systems', 'Size of specimens and magnification'],
       2: ['Diffusion', 'Osmosis', 'Active transport'],
@@ -89,7 +89,7 @@
       22: ['The Sun as a star', 'The life cycle of stars', 'The Universe, redshift and the Big Bang'],
       23: ['Measuring length, time, mass and volume', 'Springs, pendulums and moments', 'Cooling and specific heat capacity', 'Light: reflection, refraction and lenses', 'Circuits: current, voltage and resistance', 'Planning, tables, graphs and evaluation'] } },
     cs: { groups: [[0, 'Paper 1: computer systems'], [8, 'Paper 2: algorithms, programming and logic']] },
-    dt: { groups: [[0, 'Product design'], [10, 'Resistant materials'], [24, PRACTICAL]] },
+    dt: { groups: [[0, 'Product design'], [10, 'Resistant materials'], [24, PRACTICAL], [25, 'Resistant materials: properties']] },
     geography: { groups: [[0, 'Population and settlement'], [7, 'The natural environment'], [12, 'Economic development'], [19, 'Skills and fieldwork'], [22, 'Global issues']], off: [10, 11, 13, 14, 15, 16, 17, 18], subs: {
       0: ['Population growth, over-population and under-population', 'Birth rate, death rate and natural change', 'Population policies'],
       1: ['Types and causes of migration', 'Impacts of migration'],
@@ -109,8 +109,9 @@
       12: ['Living standards', 'Poverty', 'Population', 'Differences in development between countries'],
       13: ['Specialisation and free trade', 'Globalisation and trade restrictions'],
       14: ['Foreign exchange rates', 'Current account of the balance of payments'] } },
-    business: { groups: [[0, '1 Understanding business activity'], [3, '2 People in business'], [7, '3 Marketing'], [10, '4 Operations management'], [13, '5 Financial information and decisions'], [17, '6 External influences on business activity']], off: [17, 18, 19] },
-    sociology: { groups: [[0, 'Paper 1'], [3, 'Paper 2']] },
+    business: { groups: [[0, '1 Understanding business activity'], [3, '2 People in business'], [7, '3 Marketing'], [10, '4 Operations management'], [13, '5 Financial information and decisions'], [17, '6 External influences on business activity']], off: [17, 18, 19], subs: {
+      5: ['Recruitment: the stages, internal and external', 'Selection, interviews and employment contracts', 'Legal controls over employment', 'Induction, on-the-job and off-the-job training'] } },   // the HR lesson on the Business site (2.1)
+    sociology: { groups: [[0, 'Paper 1'], [3, 'Paper 2'], [6, 'Extension']], off: [6] },   // Media is not examined at IGCSE (the Fresh site says so)
     pe: { groups: [[0, 'Paper 1'], [7, 'Paper 2'], [11, 'Both papers'], [12, PRACTICAL]], subs: {   // AQA 8582, the topics of the Fresh PE site
       0: ['The skeletal system', 'Joints and movement'],
       2: ['The cardiovascular system', 'The respiratory system'],
