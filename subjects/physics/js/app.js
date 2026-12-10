@@ -26,7 +26,7 @@
   const deepAll = () => store.get(deepKey(), {}) || {};
   function notesHTML(id, n) {
     const d = NOTES[id], pr = prb, KT = WL.kw ? WL.kw.termsHTML(id, esc, prb) : '';
-    if (!d) return KT + `<p class="pempty">Full notes for this topic are being written. Until then, the lesson tab has the idea, the derivation and the hidden assumptions${WL.tutor ? ', and Einstein, the AI tutor, can explain any part in your own words' : ''}.</p>`;
+    if (!d) return KT + `<p class="pempty">Full notes for this topic are being written. Until then, the Derive step has the idea, the derivation and the hidden assumptions${WL.tutor ? ', and Einstein, the AI tutor, can explain any part in your own words' : ''}.</p>`;
     const mode = noteMode(id), D = deepAll();
     const deepOut = (i) => { const c = D[id + ':' + i]; return c ? `<div class="ndeep" id="nd-${i}"><div class="ndeep-body">${WL.tutor && WL.tutor.md ? WL.tutor.md(c.t) : esc(c.t)}</div><p class="ndeep-foot">Written by Einstein for this section. It can be wrong: check it against the notes. <button type="button" class="linkbtn" data-ndeep-del="${i}">Remove</button></p></div>` : `<div class="ndeep" id="nd-${i}" hidden></div>`; };
     const sec = (x, i) => `<section class="nsec${x.beyond ? ' nbeyond-s' : ''}" id="ns-${i + 1}"${x.cam ? ' data-cam="1"' : ''}><h3><span class="nnum" aria-hidden="true">${i + 1}</span>${pr(x.h)}${x.beyond ? `<span class="nbeyond">${esc(x.beyond)}</span>` : ''}</h3>${(x.p || []).map((q) => `<p>${pr(q)}</p>`).join('')}${WL.geo ? WL.geo.fig(id + ':s' + i) : ''}${x.eq ? `<div class="tex">\\[${esc(x.eq)}\\]</div>` : ''}${(x.after || []).map((q) => `<p>${pr(q)}</p>`).join('')}${x.list ? `<ul>${x.list.map((q) => `<li>${pr(q)}</li>`).join('')}</ul>` : ''}${x.box ? `<p class="nbox"><span class="nbox-k">Remember</span>${pr(x.box)}</p>` : ''}${x.warn ? `<p class="nbox nwarn"><span class="nbox-k">Watch out</span>${pr(x.warn)}</p>` : ''}
@@ -671,6 +671,9 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
     $$('[data-nav]').forEach((a) => (a.dataset.nav === k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
     $$('.navstudy').forEach((a) => a.classList.toggle('cur', STUDY.includes(k)));
     $$('.navddb').forEach((b) => b.classList.toggle('cur', (b.dataset.navgroup || '').split(' ').includes(k)));
+    /* on a narrow screen the links scroll sideways: bring the current one into view */
+    const nav = $('header.top .nav'), cur = nav && nav.querySelector('[aria-current="page"], .navstudy.cur');
+    if (cur && nav.scrollWidth > nav.clientWidth + 2) { const r = cur.getBoundingClientRect(), b = nav.getBoundingClientRect(); if (r.left < b.left || r.right > b.right - 24) nav.scrollLeft += r.left - b.left - (b.width - r.width) / 2; }
   };
   /* the Practise menu in the top bar: opens on click, sits under its button even when the bar scrolls sideways on phones */
   (function navMenus() {
@@ -886,6 +889,7 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
     }
     const nx = nextUp(trId), st = tr.stages.find((x) => x.id === sid) || tr.stages.find((x) => x.id === nodes[nx].stage) || tr.stages[0], si = tr.stages.indexOf(st);
     const ids = tr.order.filter((id) => nodes[id].stage === st.id), k = stageStats(trId, st.id), prevS = tr.stages[si - 1], nextS = tr.stages[si + 1];
+    if (trId === 'physics') setNav('stage-' + st.id);   // the stage's own link in the top bar
     const tabs = `<a class="st-all" href="#${trId}-stages"><b>All stages</b><small>${doneIn(tr.order)}/${tr.order.length}</small></a>` + tr.stages.map((x) => { const q = stageStats(trId, x.id); return `<a href="#${tr.stageHash}${x.id}" style="--hue:${x.hue}"${x.id === st.id ? ' aria-current="page"' : ''}><b>${esc(x.short)}</b><small>${q.d}/${q.all}</small></a>`; }).join('');
     const CU = WL.cam && WL.cam.units[st.id];
     const groups = []; ids.forEach((id) => { const u = CU && camUnit(id), s = u ? u.key : nodes[id].strand; let g = groups.find((x) => x.s === s); if (!g) groups.push((g = { s, ids: [], u })); g.ids.push(id); });
@@ -1092,13 +1096,40 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
   const topicVid = (id) => { const n = nodes[id] || {}; return n.stub ? (WL.svideos || {})[id] || null : (WL.videos || {})[id] || null; };
   const studyOf = (id) => { loadLS(); const s = LS.s[id] || {}, sc = pScore(id), np = nprobs(id); return { watch: !!s.v, read: !!s.n, derive: !!s.d, practise: np > 0 && sc.ok >= Math.min(3, np) }; };
   function markStudy(id, k) { loadLS(); const s = (LS.s[id] = LS.s[id] || {}); if (s[k]) return false; s[k] = 1; touchDay(); saveLS(); return true; }
-  function studyHTML(id, n) {
-    const s = studyOf(id), sc = pScore(id), np = nprobs(id), vid = topicVid(id);
+  /* a topic's four steps, laid out as Elements lays out a lesson: each step is a tab that shows its own part of the page.
+     [study key, pane, label] */
+  const STEPS = [['watch', 'lesson', 'Watch'], ['read', 'notes', 'Learn'], ['derive', 'derive', 'Derive'], ['practise', 'practice', 'Practise']];
+  function studyHTML(id, n, cur) {
+    const s = studyOf(id), sc = pScore(id), np = nprobs(id);
     const lm = WL.tlec && WL.tlec.minsOf ? WL.tlec.minsOf(id) : null;
-    const items = [['watch', 'Watch', `<span data-tlmin>${lm ? lm + ' min lecture' : 'the lecture'}</span>`], ['read', 'Read', NOTES[id] ? 'the notes' : 'notes soon'], ['derive', 'Derive', n.steps ? n.steps.length + ' steps' : 'outline'], ['practise', 'Practise', np ? (sc.tried ? `${sc.ok} of ${np} right` : np + ' problems') : 'soon']];
-    return `<ol class="study" aria-label="Study steps for this topic">${items.map(([k, t, d], i) => `<li class="${s[k] ? 'done' : ''}"><button type="button" data-go="${k}"><i aria-hidden="true">${s[k] ? '✓' : i + 1}</i><span><b>${t}</b><small>${d}</small></span>${s[k] ? '<span class="sr"> (done)</span>' : ''}</button></li>`).join('')}</ol>`;
+    const sub = { watch: `<span data-tlmin>${lm ? lm + ' min lecture' : 'the lecture'}</span>`, read: NOTES[id] ? 'Notes and examples' : 'Notes soon', derive: n.steps ? n.steps.length + ' steps' : 'Outline', practise: np ? (sc.tried ? `${sc.ok} of ${np} right` : np + ' problems') : 'Soon' };
+    return `<ol class="study" role="tablist" aria-label="Steps in this topic">${STEPS.map(([k, p, t], i) => `<li class="${s[k] ? 'done' : ''}" role="presentation"><button type="button" role="tab" id="tt-${p}" data-pane="${p}" aria-controls="pane-${p}" aria-selected="${p === cur}"><i aria-hidden="true">${s[k] ? '✓' : i + 1}</i><span><b>${t}</b><small>${sub[k]}</small></span>${s[k] ? '<span class="sr"> (done)</span>' : ''}</button></li>`).join('')}</ol>`;
   }
-  const refreshStudy = (id) => { const el = $('.study', view); if (el && nodes[id]) el.outerHTML = studyHTML(id, nodes[id]); };
+  const refreshStudy = (id) => { const el = $('.study', view); if (!el || !nodes[id]) return; const on = el.querySelector('[aria-selected="true"]'); el.outerHTML = studyHTML(id, nodes[id], on ? on.dataset.pane : 'lesson'); };
+  /* the unit a topic belongs to, grouped as its stage page groups it: a numbered Cambridge syllabus topic, or (Key Stage 3)
+     a strand. The list down the left shows the unit; the AS & A Level syllabus topics hold one to three lessons each, so
+     there it shows the whole of AS (topics 1–11) or of A Level (12–25), with each syllabus topic as a heading. */
+  function unitOf(id) {
+    const n = nodes[id], tr = trackOf(id), key = (x) => { const c = camUnit(x); return c ? c.key : nodes[x].strand; };
+    const ids = tr.order.filter((x) => nodes[x].stage === n.stage), keys = [...new Set(ids.map(key))];
+    const all = keys.map((k) => { const list = ids.filter((x) => key(x) === k), c = camUnit(list[0]); return { k, ids: list, num: c ? c.n : String(keys.indexOf(k) + 1), name: c ? c.name : strandOf(list[0]).name, level: c ? c.level : '' }; });
+    const me = all.find((u) => u.k === key(id)), units = me.level ? all.filter((u) => u.level === me.level) : [me], flat = units.flatMap((u) => u.ids);
+    return Object.assign({}, me, { i: me.ids.indexOf(id), units, title: me.level ? (me.level === 'AS' ? 'AS Level' : 'A Level') : me.name, pos: flat.indexOf(id), total: flat.length });
+  }
+  /* those topics down the left, as Elements lists a unit's lessons; on phones it folds into one line that opens */
+  function sideHTML(id, U, st) {
+    const dot = (x) => (done.has(x) ? '<i class="tw-dot on" aria-hidden="true">✓</i><span class="sr">Understood: </span>' : '<i class="tw-dot" aria-hidden="true"></i>');
+    const items = (u) => u.ids.map((x, j) => `<li><a href="#t-${x}"${x === id ? ' class="on" aria-current="page"' : ''}>${dot(x)}<span class="tw-side-n">${esc(u.num)}.${j + 1}</span><span class="tw-side-t">${esc(nodes[x].title)}</span></a></li>`).join('');
+    const list = U.units.length > 1 ? `<ol class="tw-side-us">${U.units.map((u) => `<li><p class="tw-side-u">${esc(u.num)} ${esc(u.name)}</p><ol>${items(u)}</ol></li>`).join('')}</ol>` : `<ol>${items(U)}</ol>`;
+    return `<aside class="tw-side" id="tw-side" aria-label="Topics in ${esc(U.title)}">
+      <button type="button" class="tw-side-tog" aria-expanded="false" aria-controls="tw-side-p"><span><b>${esc(U.title)}</b> · topic ${U.pos + 1} of ${U.total}</span><span class="tw-side-ar" aria-hidden="true">›</span></button>
+      <div class="tw-side-p" id="tw-side-p">
+        <p class="tw-side-k">${esc(U.title)}<span>Topic ${U.pos + 1} of ${U.total}</span></p>
+        ${list}
+        <a class="tw-side-all" href="#${trackOf(id).stageHash}${st.id}">Every topic in ${esc(st.short)} <span aria-hidden="true">›</span></a>
+      </div>
+    </aside>`;
+  }
   function stepsHTML(n, vid, id) {
     return `<div class="rdbar"><button type="button" class="btn small" data-readsteps="${esc(id || '')}" aria-pressed="false"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 8v4h3l4 3V5L6 8z" fill="currentColor"/><path d="M13 7.2a4 4 0 0 1 0 5.6M15.2 5a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Read the derivation aloud</span></button><small>Each step, its equation in words and why it holds, at a pace you can follow.</small></div><ol class="steps">${n.steps.map((s, k) => `
         <li class="step"><div class="num">${k + 1}</div><div class="sbody${vid && vid.steps > k ? ' has-vid' : ''}">
@@ -1117,32 +1148,34 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
   }
   function renderTopic(id) {
     let pane = 'lesson'; try { pane = localStorage.getItem('wl-pane') || 'lesson'; } catch (e) {}
-    if (!['lesson', 'notes', 'practice'].includes(pane)) pane = 'lesson';
+    if (!['lesson', 'notes', 'derive', 'practice'].includes(pane)) pane = 'lesson';
     const svid = (nodes[id] || {}).stub ? (WL.svideos || {})[id] || null : null;
     const vid = (WL.videos || {})[id] && !(nodes[id] || {}).stub ? WL.videos[id] : svid;
     loadLS(); LS.last = id; touchDay(); store.set(LK, LS);
     const n = nodes[id], tr = trackOf(id), st = stageOf(id), sd = strandOf(id), ord = tr.order, i = ord.indexOf(id), prev = ord[i - 1], next = ord[i + 1], isDone = done.has(id);
-    setNav(tr.id);
+    setNav(tr.id === 'physics' ? 'stage-' + st.id : tr.id);
+    const U = unitOf(id), ref = WL.cam && WL.cam.ref[id];
     const link = (pid) => `<li><a href="#t-${pid}"><i style="background:${strandOf(pid).colour}"></i>${esc(nodes[pid].title)} <span class="muted">${esc(stageOf(pid).short)}</span></a></li>`;
     const lecBox = (tabbed) => `<div id="watch" class="watch tlx"${tabbed ? ' role="tabpanel" aria-labelledby="tab-watch"' : ''}>
         <div class="lec-host tlx-host" id="tlx-host"><div class="lec-loading">Building the lecture from this topic…</div></div>
         <div class="tlx-bar"><ol class="tlx-chs" id="tlx-chs" aria-label="Chapters of the lecture"></ol><a class="tlx-full" href="#tl-${id}">Chapters, transcript and your notes</a></div>
       </div>`;
     const afterLec = `${WL.concept && WL.concept.has(id) ? WL.concept.slot('post') : ''}<div class="gd-slot" data-gd="start"></div>${WL.lecIndex ? WL.lecIndex.banner(id) : ''}`;
-    const body = n.stub ? `
-      ${lecBox(false)}${afterLec}
+    /* Watch: the lecture (and the live sliders). Derive: the idea, the derivation and where it breaks */
+    const watchBody = n.stub ? `${lecBox(false)}${afterLec}` : `
+      <div class="mtabs" role="tablist" aria-label="How to view this topic">
+        <button type="button" role="tab" id="tab-watch" aria-selected="true" aria-controls="watch"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Watch <small data-tlmin>the lecture</small></button>
+        ${n.anim ? `<button type="button" role="tab" id="tab-explore" aria-selected="false" aria-controls="scene"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6"/><circle cx="5" cy="4" r="1.8" fill="currentColor"/><circle cx="11" cy="8" r="1.8" fill="currentColor"/><circle cx="7" cy="12" r="1.8" fill="currentColor"/></svg>Explore <small>live sliders</small></button>` : ''}
+      </div>
+      ${lecBox(true)}
+      <div id="scene" class="scene-host" role="tabpanel" aria-labelledby="tab-explore" hidden></div>${afterLec}`;
+    const deriveBody = n.stub ? `
       ${n.steps ? '' : '<div class="stubnote"><b>The full derivation is still in production.</b> The lecture, the Notes and the practice problems are complete.</div>'}
       ${n.steps ? `<h2 class="sec" id="deriv-h">Derivation</h2>
       <p class="sec-sub">Before opening a Why?, try to see how each line follows from the one above.</p>
       ${stepsHTML(n, null, id)}
       ${n.dassume.length ? `<h2 class="sec">Assumptions &amp; where it breaks</h2><ul class="assume">${n.dassume.map((x) => `<li>${pr(x)}</li>`).join('')}</ul>` : ''}` : `<h2 class="sec">Planned derivation</h2>
       <ol class="outline">${(n.outline || []).map((o) => `<li>${pr(o)}</li>`).join('')}</ol>`}` : `
-      <div class="mtabs" role="tablist" aria-label="How to view this topic">
-        <button type="button" role="tab" id="tab-watch" aria-selected="true" aria-controls="watch"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Watch <small data-tlmin>the lecture</small></button>
-        ${n.anim ? `<button type="button" role="tab" id="tab-explore" aria-selected="false" aria-controls="scene"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6"/><circle cx="5" cy="4" r="1.8" fill="currentColor"/><circle cx="11" cy="8" r="1.8" fill="currentColor"/><circle cx="7" cy="12" r="1.8" fill="currentColor"/></svg>Explore <small>live sliders</small></button>` : ''}
-      </div>
-      ${lecBox(true)}
-      <div id="scene" class="scene-host" role="tabpanel" aria-labelledby="tab-explore" hidden></div>${afterLec}
       <p class="idea">${n.idea}</p>${deepKeys(DEEP[id])}
       <h2 class="sec" id="deriv-h">Derivation</h2>
       <p class="sec-sub">Before opening a Why?, try to see how each line follows from the one above.</p>
@@ -1154,29 +1187,26 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
     const mathsCard = tr.id === 'physics'
       ? (!(n.maths || []).length && !(mlinks[id] || []).length ? '' : `<div class="card"><h3>Maths needed</h3><ul>${(n.maths || []).map(([a, b]) => `<li class="mi"><b>${pr(a)}</b>${b ? `<span>${pr(b)}</span>` : ''}</li>`).join('')}</ul>${(mlinks[id] || []).length ? `<h4>Learn it</h4><div class="mchips">${mlinks[id].map((m) => `<a class="mchip" href="#t-${m}" style="--lane:${strandOf(m).colour}">${esc(nodes[m].title)}</a>`).join('')}</div>` : ''}</div>`)
       : `<div class="card"><h3>Used in physics</h3>${(usedIn[id] || []).length ? `<div class="mchips">${usedIn[id].map((p) => `<a class="mchip" href="#t-${p}" style="--lane:${strandOf(p).colour}">${esc(nodes[p].title)} <small>${esc(stageOf(p).short)}</small></a>`).join('')}</div>` : '<p class="muted">Underpins much of what follows.</p>'}${(n.maths || []).length ? `<h4>You’ll need</h4><ul>${n.maths.map(([a, b]) => `<li class="mi"><b>${pr(a)}</b>${b ? `<span>${pr(b)}</span>` : ''}</li>`).join('')}</ul>` : ''}</div>`;
+    /* laid out like an Elements lesson: the steps along the top, the unit's topics down the left, one step's page at a time */
     view.innerHTML = `
-      <header class="thead" style="--lane:${sd.colour};--hue:${st.hue}">
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="#${tr.id}">${esc(tr.name)}</a><span>›</span><a href="#${tr.stageHash}${st.id}">${esc(st.short)}</a><span>›</span><span>${esc(camUnitName(id) || sd.name)}</span></nav>
-        <div class="thead-row">
-          <div>
-            <span class="tag"><i></i>${esc(camUnitName(id) || sd.name)} · ${esc(st.name)}</span>${WL.cam && WL.cam.ref[id] ? `<span class="camref" title="Cambridge syllabus reference">${esc(WL.cam.ref[id])}</span>` : ''}
-            <h1>${esc(n.title)}</h1>
-            <p class="lede">${pr(n.summary)}</p>
-          </div>
-          <div class="tstage" aria-hidden="true"><span>${st.n}</span><small>${esc(st.short)}</small></div>
-        </div>
-        <div class="glance">${studyHTML(id, n)}<button type="button" class="ustate${isDone ? ' on' : ''}" data-utoggle aria-pressed="${isDone}">${isDone ? '✓ Understood' : 'Mark as understood'}</button></div>
+      <header class="thead tw-lp" style="--lane:${sd.colour};--hue:${st.hue}">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="#${tr.stageHash}${st.id}">${esc(st.name)}</a><span>›</span><span>${esc(U.name)}</span></nav>
+        <p class="tw-num">Topic ${esc(U.num)}.${U.i + 1}${ref ? ` · <span title="Cambridge syllabus reference">${esc(ref.replace(' · ', ' '))}</span>` : ''}</p>
+        <h1>${esc(n.title)}</h1>
+        <p class="lede">${pr(n.summary)}</p>
+        <div class="glance">${studyHTML(id, n, pane)}<button type="button" class="ustate${isDone ? ' on' : ''}" data-utoggle aria-pressed="${isDone}">${isDone ? '✓ Understood' : 'Mark as understood'}</button></div>
       </header>
-      <div class="topic" style="--lane:${sd.colour}">
+      <div class="topic tw-lb" style="--lane:${sd.colour}">
+        <div class="tw-left">
+          ${sideHTML(id, U, st)}
+          ${WL.notebook ? `<div class="side tw-mine">${WL.notebook.asideCard(id)}</div>` : ''}
+        </div>
         <article>
-          <div class="ttabs" role="tablist" aria-label="Topic sections">
-            <button type="button" role="tab" id="tt-lesson" data-pane="lesson" aria-controls="pane-lesson" aria-selected="${pane === 'lesson'}">Lesson</button>
-            <button type="button" role="tab" id="tt-notes" data-pane="notes" aria-controls="pane-notes" aria-selected="${pane === 'notes'}">Notes${NOTES[id] ? '' : ' <small>soon</small>'}</button>
-            <button type="button" role="tab" id="tt-practice" data-pane="practice" aria-controls="pane-practice" aria-selected="${pane === 'practice'}">Practice${nprobs(id) ? ` <small>${nprobs(id)}</small>` : ''}</button>
-          </div>
-          <div class="pane" id="pane-lesson" role="tabpanel" aria-labelledby="tt-lesson"${pane === 'lesson' ? '' : ' hidden'}>${WL.concept && WL.concept.has(id) ? WL.concept.slot('pre') : pretestHTML(id)}${fyIn(body)}</div>
+          <div class="pane" id="pane-lesson" role="tabpanel" aria-labelledby="tt-lesson"${pane === 'lesson' ? '' : ' hidden'}>${WL.concept && WL.concept.has(id) ? WL.concept.slot('pre') : pretestHTML(id)}${watchBody}</div>
           <div class="pane" id="pane-notes" role="tabpanel" aria-labelledby="tt-notes"${pane === 'notes' ? '' : ' hidden'}>${notesHTML(id, n)}${NOTES[id] ? '<i class="sentinel" data-end="n"></i>' : ''}</div>
+          <div class="pane" id="pane-derive" role="tabpanel" aria-labelledby="tt-derive"${pane === 'derive' ? '' : ' hidden'}>${fyIn(deriveBody)}</div>
           <div class="pane" id="pane-practice" role="tabpanel" aria-labelledby="tt-practice"${pane === 'practice' ? '' : ' hidden'}>${practiceHTML(id, n)}</div>
+          <p class="tw-next" id="tw-next"></p>
           ${WL.tutor ? `<section class="asktopic" aria-labelledby="ask-h">
             <h2 class="sec" id="ask-h">Ask Einstein</h2>
             <button type="button" class="askfake" data-tutor-open><span class="emark" aria-hidden="true">E</span><span>Ask Einstein anything about ${esc(n.title)}</span><i aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 15.5V4.5M5 9.5l5-5 5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
@@ -1184,17 +1214,16 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
           </section>` : ''}
           <div class="donebar${isDone ? ' is-done' : ''}"><button type="button" class="btn${isDone ? '' : ' primary'}" id="done-btn" data-utoggle>${isDone ? 'Understood ✓ · undo' : 'Mark as understood'}</button><span class="muted" id="done-msg">${doneMsg(id)}</span></div>
           ${WL.pages && WL.pages.advanced ? `<p class="advlink"><a href="#adv-from-${id}">Teach me something advanced that builds on this</a></p>` : ''}
-          <div class="pn">${prev ? `<a href="#t-${prev}"><small>← Previous</small>${esc(nodes[prev].title)}</a>` : '<span></span>'}${next ? `<a class="r" href="#t-${next}"><small>Next →</small>${esc(nodes[next].title)}</a>` : ''}</div>
-        </article>
-        <aside class="side">
-          ${WL.notebook ? WL.notebook.asideCard(id) : ''}
+          <aside class="side tw-more" aria-label="More on this topic">
           ${(sylOf[id] || []).length ? `<div class="card sylcard"><h3>Syllabus coverage</h3><ul>${sylOf[id].map((x) => `<li><a href="#coverage-${x.sy.id}" class="sylcode">${esc(sylShort[x.sy.id] || x.sy.id)} · ${esc(x.code)}</a><span>${pr(x.text)}</span></li>`).join('')}</ul></div>` : ''}
           ${WL.labs ? WL.labs.topicCard(id) : ''}
           ${mathsCard}
           <div class="card links"><h3>Builds on</h3><ul>${(prereq[id] || []).length ? prereq[id].map(link).join('') : '<li class="none">Nothing: a good starting point.</li>'}</ul>
             <h3 style="margin-top:16px">Leads to</h3><ul>${(unlocks[id] || []).length ? unlocks[id].map(link).join('') : '<li class="none">The end of this strand, for now.</li>'}</ul></div>
           ${WL.tutor ? `<div class="card ecard"><h3><span class="emark" aria-hidden="true">E</span>Einstein <small>AI tutor</small></h3><p class="ai-status" id="ai-status">Checking…</p><div class="row"><button type="button" class="btn small primary" data-tutor-open>Ask Einstein</button><button type="button" class="btn small" data-open-ai>AI settings</button></div></div>` : ''}
-        </aside>
+          </aside>
+          <div class="pn">${prev ? `<a href="#t-${prev}"><small>← Previous</small>${esc(nodes[prev].title)}</a>` : '<span></span>'}${next ? `<a class="r" href="#t-${next}"><small>Next →</small>${esc(nodes[next].title)}</a>` : ''}</div>
+        </article>
       </div>`;
     typeset(view);
     if (WL.guideFill) Promise.resolve(WL.guideFill(view, id)).then(() => { const art = $('.notes', view); if (art && !$('.nm-learn .gd', art)) { art.classList.add('no-guide'); setNoteMode(id, 'revise', false); } if (WL.notebook) WL.notebook.paint($('.topic article', view), id); });
@@ -1202,6 +1231,7 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
     if (WL.notebook) WL.notebook.bind(view, id);
     if (WL.concept) WL.concept.mount(id, view);
     if (WL.pq) WL.pq.mount(view, id);
+    { const col = $('.tw-left', view), on = $('.tw-side a.on', view); if (col && on && col.scrollHeight > col.clientHeight + 2) col.scrollTop = Math.max(0, on.offsetTop - col.clientHeight / 3); }   // a long list opens at this topic
     let explore = null, LEC = null;   // LEC: the lecture playing in the lesson
     const openTab = (which) => {
       const v = $('#vid'), w = $('#watch'), sc = $('#scene'); if (!w || !$('#tab-watch') || !$('#tab-explore')) return;
@@ -1240,12 +1270,18 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
       }).catch(() => { lh.innerHTML = '<p class="muted vfail">The lecture could not be loaded. Check your connection, then reload the page.</p>'; });
     scenes.push({ destroy() { if (LEC) { LEC.P.kill(); LEC = null; } } });
     if (WL.ai) refreshAI(); if (WL.tutor) WL.tutor.setTopic(tutorTopic(n));
+    /* under each step's page, a button to the next step; it brings the steps back into view */
+    const NEXT = { lesson: ['notes', 'Next: Learn it from the notes'], notes: ['derive', 'Next: Derive it'], derive: ['practice', 'Next: Practise'] };
     const showPane = (pn) => {
-      $$('.ttabs [role=tab]', view).forEach((b) => b.setAttribute('aria-selected', b.dataset.pane === pn));
-      ['lesson', 'notes', 'practice'].forEach((k) => { const el = document.getElementById('pane-' + k); if (el) el.hidden = k !== pn; });
+      $$('.study [role=tab]', view).forEach((b) => b.setAttribute('aria-selected', b.dataset.pane === pn));
+      ['lesson', 'notes', 'derive', 'practice'].forEach((k) => { const el = document.getElementById('pane-' + k); if (el) el.hidden = k !== pn; });
       try { localStorage.setItem('wl-pane', pn); } catch (er) {}
       if (pn !== 'lesson') { const v = $('#vid'); if (v) v.pause(); if (LEC) LEC.P.pause(); }
+      const nx = $('#tw-next', view), to = NEXT[pn];
+      if (nx) nx.innerHTML = to ? `<button type="button" class="btn tw-nextb" data-tw-step="${to[0]}">${to[1]}</button>` : '';
     };
+    showPane(pane);
+    const toSteps = () => { const g = $('.glance', view); if (g) g.scrollIntoView({ behavior: WL.reduced ? 'auto' : 'smooth', block: 'start' }); };
     const studied = (k) => { if (markStudy(id, k)) refreshStudy(id); if (k === 'v' && WL.concept) WL.concept.lectureDone(id, view); };
     const vEl = $('#vid'); if (vEl) vEl.addEventListener('timeupdate', () => { if (vEl.duration && vEl.currentTime > 0.9 * vEl.duration) studied('v'); });
     const dwell = {}; let io = null;
@@ -1259,19 +1295,21 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
     view.onclick = (e) => {
       const go = e.target.closest('[data-go]');
       if (go) {
-        const k = go.dataset.go; showPane(k === 'read' ? 'notes' : k === 'practise' ? 'practice' : 'lesson');
+        const k = go.dataset.go; showPane(k === 'read' ? 'notes' : k === 'practise' ? 'practice' : k === 'derive' ? 'derive' : 'lesson');
         if (go.hasAttribute('data-gd-open')) setNoteMode(id, 'learn');
-        const tgt = k === 'derive' ? $('#deriv-h', view) : k === 'watch' ? ($('#watch', view) || $('#scene', view)) : (go.hasAttribute('data-gd-open') && $('#gd', view)) || $('.ttabs', view);
+        const tgt = k === 'derive' ? $('#deriv-h', view) : k === 'watch' ? ($('#watch', view) || $('#scene', view)) : (go.hasAttribute('data-gd-open') && $('#gd', view)) || $('.glance', view);
         if (tgt) tgt.scrollIntoView({ behavior: WL.reduced ? 'auto' : 'smooth', block: 'start' });
         return;
       }
+      const ns = e.target.closest('[data-tw-step]'); if (ns) { showPane(ns.dataset.twStep); toSteps(); onScroll(); return; }
+      const sg = e.target.closest('.tw-side-tog'); if (sg) { const o = $('#tw-side', view).classList.toggle('open'); sg.setAttribute('aria-expanded', o); return; }
       const tb = e.target.closest('.mtabs [role=tab]'); if (tb) { openTab(tb.id === 'tab-watch' ? 'watch' : 'explore'); return; }
       const lg = e.target.closest('[data-lg]'); if (lg && LEC) { LEC.P.seekG(+lg.dataset.lg); LEC.P.play(); return; }
       const lst = e.target.closest('[data-lstep]');
-      if (lst) { openTab('watch'); if (LEC) { const g = WL.tlec.stepG(LEC.PL, +lst.dataset.lstep); if (g != null) { LEC.P.seekG(g); LEC.P.play(); } } const w = $('#watch'); if (w) w.scrollIntoView({ behavior: WL.reduced ? 'auto' : 'smooth', block: 'center' }); return; }
+      if (lst) { showPane('lesson'); openTab('watch'); if (LEC) { const g = WL.tlec.stepG(LEC.PL, +lst.dataset.lstep); if (g != null) { LEC.P.seekG(g); LEC.P.play(); } } const w = $('#watch'); if (w) w.scrollIntoView({ behavior: WL.reduced ? 'auto' : 'smooth', block: 'center' }); return; }
       const sp = e.target.closest('.svplay'); if (sp && vid) { playStep(sp.closest('.stepvid')); return; }
       const vp = e.target.closest('#vposter'); if (vp) { const v = $('#vid'); vp.hidden = true; v.play().catch(() => {}); return; }
-      const tt = e.target.closest('.ttabs [role=tab]');
+      const tt = e.target.closest('.study [role=tab]');
       if (tt) { showPane(tt.dataset.pane); onScroll(); return; }
       if (e.target.closest('[data-print]')) { window.print(); return; }
       const nm = e.target.closest('button[data-nmode]'); if (nm && nm.closest('.notes')) { setNoteMode(id, nm.dataset.nmode); const art = $('.notes', view); if (nm.closest('.nm-next') && art) art.scrollIntoView({ behavior: WL.reduced ? 'auto' : 'smooth', block: 'start' }); return; }
@@ -1279,7 +1317,7 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
       const ndb = e.target.closest('[data-ndeep]'); if (ndb) { goDeeper(id, n, +ndb.dataset.ndeep, ndb); return; }
       const ndd = e.target.closest('[data-ndeep-del]'); if (ndd) { const i = +ndd.dataset.ndeepDel, all = deepAll(); delete all[id + ':' + i]; store.set(deepKey(), all); const out = $('#nd-' + i, view); if (out) { out.hidden = true; out.innerHTML = ''; } const b = $(`[data-ndeep="${i}"]`, view); if (b) b.hidden = false; return; }
       const sk = e.target.closest('[data-seek]');
-      if (sk && vid && $('#vid')) { openTab('watch'); const v = $('#vid'); v.currentTime = +sk.dataset.seek; v.play().catch(() => {}); if (sk.classList.contains('stepplay')) $('#watch').scrollIntoView({ behavior: WL.reduced ? 'auto' : 'smooth', block: 'center' }); return; }
+      if (sk && vid && $('#vid')) { showPane('lesson'); openTab('watch'); const v = $('#vid'); v.currentTime = +sk.dataset.seek; v.play().catch(() => {}); if (sk.classList.contains('stepplay')) $('#watch').scrollIntoView({ behavior: WL.reduced ? 'auto' : 'smooth', block: 'center' }); return; }
       const w = e.target.closest('.whybtn');
       if (w) { const box = document.getElementById(w.getAttribute('aria-controls')), open = w.getAttribute('aria-expanded') === 'true'; w.setAttribute('aria-expanded', !open); box.hidden = open; w.textContent = open ? 'Why?' : 'Hide'; if (!open) typeset(box); return; }
       const ts = e.target.closest('[data-tutor-step]'); if (ts) { WL.tutor.open({ topic: tutorTopic(n), chip: stepChip(n, +ts.dataset.tutorStep) }); return; }
@@ -1338,6 +1376,9 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
       if (pg) { setNav(pg.nav || ''); document.body.dataset.page = 'page'; pg.render(h, view); }
       else { renderHome(); document.title = 'Twistor'; }
     }
+    /* Continue (the last topic opened) or Start, at the end of the top bar, as in Elements */
+    const go = $('#tw-cont'), last = LS.last && nodes[LS.last] ? LS.last : null;
+    if (go) { go.href = last ? '#t-' + last : '#physics'; go.textContent = last ? 'Continue' : 'Start'; go.title = last ? 'Continue: ' + nodes[last].title : 'Choose where to start'; }
     window.scrollTo(0, 0);
   }
 
@@ -1364,7 +1405,7 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
   addEventListener('hashchange', closeMS);
   sRes.addEventListener('click', () => { sIn.value = ''; sRes.hidden = true; closeMS(); });
   document.addEventListener('click', (e) => { if (!e.target.closest('.search')) { sRes.hidden = true; closeMS(); } });
-  document.addEventListener('keydown', (e) => { if (e.key === '/' && !e.target.matches('input, textarea, select')) { e.preventDefault(); sIn.focus(); } });
+  document.addEventListener('keydown', (e) => { if (e.key === '/' && !e.target.matches('input, textarea, select')) { e.preventDefault(); document.body.classList.add('msearch'); requestAnimationFrame(() => sIn.focus()); } });   // the field opens from the search button in the top bar
 
   /* ---------- AI settings dialog ---------- */
   const dlg = $('#ai-dialog');

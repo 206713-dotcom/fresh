@@ -1,0 +1,121 @@
+/* Twistor laid out like Elements (the owner's choice, December 2026). The top bar is one row at every width: the
+   wordmark, the three stages, then Practicals, Tests and Study, with the tools and Continue at the end. A topic page
+   has its steps along the top as tabs, the unit's topics down the left, and one step's page at a time. Only the
+   structure follows Elements: Twistor keeps its own colours, type and night sky. Loaded last. */
+
+/* ---------- the top bar ---------- */
+.top .wrap { position: relative; flex-wrap: nowrap; height: 60px; gap: 10px; padding-top: 0; padding-bottom: 0; row-gap: 0; }
+.tw-home { flex: none; margin-right: 4px; font: 400 27px/1 var(--f-hero); letter-spacing: -0.01em; text-decoration: none; color: var(--ink); background: var(--tw-title); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding: 4px 0.08em 4px 0; }
+.tw-home:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.top .wrap > :not(.nav) { flex-shrink: 0; }   /* only the links give way; they scroll sideways */
+.top .nav { order: 0; flex: 0 1 auto; min-width: 0; width: auto; margin: 0 auto 0 0; padding: 0; display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.top .nav::-webkit-scrollbar { display: none; }
+.top .nav a { flex: none; font-size: 16px; padding: 7px 14px; }
+.nav-sep { flex: none; width: 1px; height: 18px; margin: 0 8px; background: var(--line-2); }
+/* while there is more of the row to see, its right edge fades (the old fade sat at the far end of the whole bar) */
+header.top.nav-more::after { display: none; }
+.top.nav-more .nav { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 30px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 30px), transparent); }
+.top #progress-pill { display: none; }
+.top .msearch-btn { display: inline-grid; }
+.tw-cont { flex: none; display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 999px; font: 500 15px/1 var(--f-body); color: #0c0e26; text-decoration: none; white-space: nowrap; background: linear-gradient(100deg, #a6ecff, #c2b6ff 52%, #ffc2e4); }
+.tw-cont:hover { background: linear-gradient(100deg, #c4f3ff, #d6ceff 52%, #ffd6ec); }
+.tw-cont:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+html[data-theme="light"] .tw-cont { color: #ffffff; background: var(--tw-g); }
+html[data-theme="light"] .tw-cont:hover { filter: brightness(1.08); }
+
+/* search: a button in the bar; on a computer the field opens under it, on a phone across the top (v5.css) */
+@media (min-width: 761px) {
+  .top .search { display: none; }
+  body.msearch .top .search { display: flex; position: absolute; top: calc(100% + 8px); right: 20px; z-index: 60; width: min(460px, calc(100vw - 40px)); max-width: none; min-width: 0; margin: 0; padding: 10px; gap: 8px; align-items: center; border: 1px solid var(--line-2); border-radius: 16px; background: var(--dialog-bg); box-shadow: 0 22px 48px -20px rgba(0, 0, 0, 0.65); }
+  body.msearch .top .search input { flex: 1; font-size: 16px; padding: 10px 14px 10px 36px; }
+  body.msearch .top .search svg { left: 22px; }
+  body.msearch .top .search::after { display: none; }
+  body.msearch .top .msearch-x { display: inline-block; flex: none; font: inherit; font-size: 15px; background: none; border: 0; color: var(--ink); padding: 8px 6px; cursor: pointer; }
+  body.msearch .top .sres { top: calc(100% + 6px); left: 0; right: 0; max-height: 60vh; overflow-y: auto; }
+}
+@media (max-width: 1100px) { .top .wrap { height: 56px; } }
+@media (max-width: 760px) {
+  .top .wrap { height: 54px; gap: 6px; }
+  .tw-home { display: none; }
+  .top .nav a { font-size: 15.5px; padding: 6px 12px; }
+}
+@media (max-width: 560px) { .tw-cont { display: none; } }
+
+/* ---------- a topic page ---------- */
+.thead.tw-lp { padding-top: 26px; }
+.tw-lp .crumbs { margin: 0 0 12px; }
+.tw-num { margin: 0; color: var(--dim); font: 500 15px/1.35 var(--f-body); letter-spacing: 0.01em; font-variant-numeric: tabular-nums; }
+.tw-lp h1 { margin-top: 6px; }
+.tw-lp .glance { margin-top: 26px; padding: 0; border: 0; gap: 12px 16px; }
+/* the steps: four tabs of equal width; the open one has the Twistor gradient round it */
+.tw-lp .glance ol.study { flex: 1 1 680px; max-width: 900px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.tw-lp .study li { display: block; min-width: 0; }
+.tw-lp .study li + li::before { display: none; }
+.tw-lp .glance ol.study li > button { width: 100%; min-width: 0; }
+.tw-lp .study button span { min-width: 0; }
+.tw-lp .study small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tw-lp .glance ol.study li > button[aria-selected="true"] { border: 1.5px solid transparent; background: var(--tw-g-soft) padding-box, linear-gradient(var(--tw-solid), var(--tw-solid)) padding-box, var(--tw-g) border-box; }
+.tw-lp .glance ol.study li > button[aria-selected="true"] b { color: var(--ink); }
+.tw-lp .glance ol.study li > button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* the unit's topics down the left, with Your study under them; the column stays in view and scrolls on its own */
+.topic.tw-lb { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: clamp(24px, 3.2vw, 46px); align-items: start; margin-top: 34px; }
+.topic.tw-lb > article { min-width: 0; }
+.tw-left { position: sticky; top: calc(var(--hdr-h, 60px) + 18px); max-height: calc(100vh - var(--hdr-h, 60px) - 36px); overflow-y: auto; scrollbar-width: thin; padding: 0 4px 12px 0; }
+.tw-side-tog { display: none; }
+.tw-side-k { display: grid; gap: 2px; margin: 0 0 8px; padding: 0 10px; font: 600 15px/1.3 var(--f-body); color: var(--ink); }
+.tw-side-k span { font-weight: 400; font-size: 13px; color: var(--dim); }
+.tw-side ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.tw-side-us { gap: 6px; }
+.tw-side-u { margin: 10px 10px 4px; color: var(--dim); font: 500 13px/1.3 var(--f-body); }
+.tw-side-us > li:first-child .tw-side-u { margin-top: 2px; }
+.tw-side ol a { display: grid; grid-template-columns: 16px 36px minmax(0, 1fr); gap: 6px; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 12px; color: var(--t-soft); text-decoration: none; font: 400 14.5px/1.3 var(--f-body); }
+.tw-side ol a:hover { background: var(--tint-2); color: var(--ink); }
+.tw-side ol a.on { background: var(--tw-g-soft); box-shadow: inset 0 0 0 1px var(--tw-card-line); color: var(--ink); font-weight: 500; }
+.tw-side ol a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tw-side-n { color: var(--dim); font-size: 13px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.tw-dot { width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--line-2); display: grid; place-items: center; font-style: normal; font-size: 9px; font-weight: 700; line-height: 1; color: transparent; }
+.tw-dot.on { border-color: var(--good); background: var(--good); color: var(--on-ink); }
+.tw-side-all { display: inline-flex; align-items: center; gap: 0.3em; min-height: 40px; margin-top: 4px; padding: 0 10px; color: var(--accent); font-size: 14px; text-decoration: none; }
+.tw-side-all:hover { text-decoration: underline; }
+.tw-mine { margin-top: 14px; }
+.side.tw-mine .card, .side.tw-mine .card:first-child { border-top: 1px solid var(--line); padding: 18px 10px 4px; }
+.tw-mine textarea { width: 100%; box-sizing: border-box; }
+
+/* under the open step: the way on to the next one */
+.tw-next { margin: 34px 0 0; }
+.tw-next:empty { display: none; }
+.tw-next .tw-nextb { min-height: 44px; padding: 0 22px; border-radius: 999px; font-size: 16px; font-weight: 500; border: 1.5px solid transparent; color: var(--ink); background: linear-gradient(var(--tw-solid), var(--tw-solid)) padding-box, var(--tw-g) border-box; }
+.tw-next .tw-nextb:hover { box-shadow: var(--tw-glow); }
+
+/* what used to sit in the right-hand column comes after the topic: syllabus, practical, maths, what it builds on */
+.side.tw-more { position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0 34px; margin: 44px 0 0; padding-top: 4px; border-top: 1px solid var(--line); }
+.side.tw-more .card, .side.tw-more .card:first-child { border-top: 0; padding: 20px 0 8px; }
+.side.tw-more:not(:has(.card)) { display: none; }
+
+/* tablets and phones: one column; the unit folds into a line that opens, and Your study follows the topic */
+@media (max-width: 960px) {
+  .topic.tw-lb { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 24px; }
+  .tw-left { display: contents; }
+  .tw-side { order: 0; }
+  .topic.tw-lb > article { order: 1; }
+  .tw-mine { order: 2; margin-top: 8px; }
+  .side.tw-mine .card, .side.tw-mine .card:first-child { padding: 18px 0 4px; }
+  .tw-side-tog { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 10px 16px; border: 1px solid var(--tw-card-line); border-radius: 14px; background: var(--tw-card); color: var(--ink); font: 400 15px/1.3 var(--f-body); text-align: left; cursor: pointer; }
+  .tw-side-tog b { font-weight: 600; }
+  .tw-side-ar { font-size: 20px; line-height: 1; color: var(--dim); transition: transform 0.2s ease; }
+  .tw-side.open .tw-side-ar { transform: rotate(90deg); }
+  .tw-side-p { display: none; padding-top: 8px; }
+  .tw-side.open .tw-side-p { display: block; }
+  .tw-side-k { display: none; }
+}
+@media (max-width: 760px) {
+  .thead.tw-lp { padding-top: 18px; }
+  .tw-lp .glance { margin-top: 20px; }
+  .tw-lp .glance ol.study { gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .tw-side-ar { transition: none; } }
+@media print {
+  .tw-left, .tw-next, .tw-side, .tw-mine, .tw-cont { display: none !important; }
+  .topic.tw-lb { display: block; }
+}
