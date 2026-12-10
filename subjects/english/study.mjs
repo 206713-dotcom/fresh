@@ -4,7 +4,7 @@ import { countWords, papers, rubricVersion, tasks } from './practice.mjs?v=q1-ba
 import { setupLearningTools, setupNotebook, setupReadingLab, updateMetrics } from './learning.mjs?v=notebook-followup';
 import { read, write as writeStorage } from './storage.mjs';
 import { setupWorkshop } from './workshop.mjs?v=notebook-followup';
-import { setupTechniqueQuiz } from './technique-quiz.mjs?v=expanded';
+import { setupTechniqueQuiz } from './technique-quiz.mjs?v=single-mcq';
 import { wireSectionQuiz } from './section-quiz.mjs?v=integrated';
 import { readAttempt, timeRemaining } from './exam.mjs';
 import { mountSelfMark } from './self-mark.mjs';
