@@ -283,6 +283,8 @@ function render() {
   });
   // On narrow screens, slide the section strip so the current tab is in view.
   setTimeout(()=>{
+    // Poem pages live under the anthology, which the shared nav does not know about.
+    if (route === "poem") document.querySelectorAll('#history-study-bar a[href="#anthology"]').forEach(a => a.setAttribute("aria-current", "page"));
     const strip = document.querySelector("nav.gallery-links");
     const on = strip?.querySelector('a[aria-current="page"]');
     if (strip && on && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = on.offsetLeft - strip.offsetLeft - (strip.clientWidth - on.offsetWidth) / 2;
