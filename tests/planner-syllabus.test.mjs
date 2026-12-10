@@ -53,5 +53,5 @@ test('the GIS Year 11 mock list', () => {
 test('the parts a student left out of a topic', () => {
   assert.deepEqual(Y.left({ 'chemistry:7.2': 4, 'chemistry:7.3': 4, 'chemistry:7': 1, 'chemistry:8.0': 4 }, 'chemistry:7'), ['The Haber process', 'The Contact process']);
   assert.deepEqual(Y.left(undefined, 'chemistry:7'), []); assert.deepEqual(Y.left({}, 'maths:3'), []);
-  assert.equal(Y.subs('pe', 5).length, 10); assert.deepEqual(Y.subs('nope', 0), []);
+  assert.equal(Y.subs('pe', 7).length, 3); assert.deepEqual(Y.subs('nope', 0), []);
 });
