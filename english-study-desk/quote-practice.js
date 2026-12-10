@@ -140,7 +140,7 @@ function drawQuote(previous, hullabalooOnly = false, random = Math.random) {
 }
 
 function quotePracticeView() {
-  return `<section class="panel">
+  return `<section class="panel quote-practice">
     <div class="actions">
       <button type="button" class="secondary" id="next-quote">Draw a mixed quote</button>
       <button type="button" class="primary" id="hullabaloo-quote">Draw a Hullabaloo quote</button>

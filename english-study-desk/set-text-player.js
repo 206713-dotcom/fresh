@@ -14,57 +14,10 @@ function setTextGuideView(id) {
   const listTitle = drama ? "Scene-by-scene summaries" : "Chapter-by-chapter summaries";
   const cards = (rows) => `<dl class="set-text-cards">${rows.map(([label, value]) =>
     `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl>`;
-  return `<section class="panel set-text-film ${drama ? "set-text-drama" : ""}" data-set-text-player>
-    <h2>Illustrated video guide</h2>
-    <div class="set-text-screen">
-      <div class="set-text-frame">
-        <canvas width="960" height="480" aria-hidden="true"></canvas>
-      </div>
-      <div class="set-text-shot-label">
-        <span data-frame-number></span>
-        <span data-frame-focus></span>
-      </div>
-      <p class="set-text-captions" data-captions></p>
-    </div>
-    <div class="set-text-controls" role="group" aria-label="Video controls">
-      <button type="button" class="primary" data-play>Play video</button>
-      <button type="button" class="secondary" data-back aria-label="Previous ${guide.unit.toLowerCase()}">←</button>
-      <button type="button" class="secondary" data-next aria-label="Next ${guide.unit.toLowerCase()}">→</button>
-      <button type="button" class="secondary" data-replay>Replay</button>
-      <label class="set-text-jump">Jump to ${guide.unit.toLowerCase()}
-        <select data-jump>${entries.map((entry, i) =>
-          `<option value="${i}">${setTextLabel(guide, entry)} · ${entry[1]}</option>`).join("")}
-        </select>
-      </label>
-      <div class="set-text-shots" data-shots role="group" aria-label="Video sections"></div>
-      <label class="set-text-progress">
-        <span>Playback position</span>
-        <input type="range" data-position min="0" max="1000" value="0">
-        <span data-time>0:00</span>
-      </label>
-      <label>Playback speed <select data-playback-rate><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label>
-      <label class="set-text-option"><input type="checkbox" data-show-captions checked> Captions</label>
-      <label class="set-text-option"><input type="checkbox" data-mute> Play without audio</label>
-    </div>
-    <p data-film-status role="status" class="set-text-status"></p>
-  </section>
+  // The learning path: one Chemistry-style video lesson for every chapter or scene (lit-video.js).
+  return `${LitVideo.heroView(id)}
+  ${panel("Learning path: " + guide.unit.toLowerCase() + " by " + guide.unit.toLowerCase(), `<p class="vl-path-intro">Watch each video in order. Every one tells the story with illustrated scenes, then gives the key points, a quotation, pause-and-think questions and an exam tip.</p>${LitVideo.pathView(id)}`)}
   ${panel("Main plot", `<p>${guide.plot}</p>`)}
-  ${panel(listTitle, `<div class="set-text-reading">${entries.map((entry, i) => {
-    const [, title, , , summary, phrase, analysis, speaker] = entry;
-    return `<details>
-      <summary><span>${setTextLabel(guide, entry)}</span> ${title}</summary>
-      <div class="set-text-notes"><p>${summary}</p>
-        <p><strong>${phrase ? "Phrase to analyse" : "Find a phrase to analyse"}</strong>
-          ${phrase ? `<q>${phrase}</q>${speaker ? ` <span>(${speaker})</span>` : ""}. ` : ""}
-          ${analysis}</p>
-        <button type="button" class="secondary" data-watch="${i}">Watch this ${guide.unit.toLowerCase()}</button>
-        <details class="set-text-transcript"><summary>Study-guide narration transcript</summary>
-          ${setTextStoryboards[id][entry[0]].map(([, , heading, text]) =>
-            `<p><strong>${heading}</strong>${text}</p>`).join("")}
-        </details>
-      </div>
-    </details>`;
-  }).join("")}</div>`)}
   ${panel("Character overview", cards(guide.characters))}
   ${panel("Themes", cards(guide.themes))}
   ${panel("Text references", list(guide.sources.map(([label, url]) => link(url, label))))}`;

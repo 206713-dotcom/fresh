@@ -1,0 +1,120 @@
+/* Literature video lessons: Chemistry's video-lesson layout (player, chapter list, topic cards), in Literature green. */
+body[data-edition="literature"] #page {
+  --vl-bg: #08190f; --vl-ink: #eefaf1; --vl-dim: #a9cdb5; --vl-gold: #ffd84a; --vl-line: rgba(190, 240, 205, .28);
+}
+body[data-edition="literature"] #page .page-head { display: grid; gap: 8px; margin: 0 0 22px; }
+body[data-edition="literature"] #page .page-head p { margin: 0; font-size: 1.08rem; line-height: 1.5; max-width: 44em; }
+body[data-edition="literature"] #page .page-head p.kicker { font: 600 .76rem/1.4 var(--gallery-display, "Jost", sans-serif); letter-spacing: .14em; text-transform: uppercase; color: var(--gallery-accent); }
+body[data-edition="literature"] #page .vl-meta { color: var(--gallery-muted, #5d7466); font-size: .92rem; }
+
+/* the player */
+body[data-edition="literature"] .vl-player { overflow: hidden; border-radius: 18px; background: var(--vl-bg); color: var(--vl-ink); box-shadow: 0 22px 50px -24px rgb(8 25 15 / .7); }
+body[data-edition="literature"] .film-stage { position: relative; background: var(--vl-bg); }
+body[data-edition="literature"] .film-stage canvas { display: block; width: 100%; aspect-ratio: 16 / 9; cursor: pointer; }
+body[data-edition="literature"] .film-big { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 84px; height: 84px; padding: 0; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .94); color: #0b2416; display: grid; place-items: center; box-shadow: 0 10px 34px rgba(0, 0, 0, .4); cursor: pointer; transition: transform .15s; }
+body[data-edition="literature"] .film-big:hover { transform: translate(-50%, -50%) scale(1.06); }
+body[data-edition="literature"] .film-big[hidden] { display: none; }
+body[data-edition="literature"] .film-big svg { width: 38px; height: 38px; margin-left: 4px; }
+body[data-edition="literature"] .vl-flash { position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%; background: rgba(0, 0, 0, .55); color: #fff; display: grid; place-items: center; opacity: 0; pointer-events: none; }
+body[data-edition="literature"] .vl-flash svg { width: 34px; height: 34px; }
+body[data-edition="literature"] .vl-flash.on { animation: litVlFlash .65s ease-out; }
+@keyframes litVlFlash { 0% { opacity: .9; transform: scale(.8); } 100% { opacity: 0; transform: scale(1.25); } }
+body[data-edition="literature"] .vl-cap { min-height: 3.4em; display: flex; align-items: center; justify-content: center; padding: .55em 1.2em; background: #06140c; color: #f2fbf4; text-align: center; font: 400 17px/1.45 "Source Serif 4", Georgia, serif; border-top: 1px solid var(--vl-line); }
+body[data-edition="literature"] .vl-cap span { max-width: 46em; opacity: 0; transition: opacity .18s; }
+body[data-edition="literature"] .vl-cap.on span { opacity: 1; }
+body[data-edition="literature"] .vl-cap[hidden] { display: none; }
+body[data-edition="literature"] .vl-bar { position: relative; padding: 10px 14px 0; }
+body[data-edition="literature"] .vl-track { position: relative; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .15); overflow: hidden; }
+body[data-edition="literature"] .vl-fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--vl-gold); }
+body[data-edition="literature"] .vl-track b { position: absolute; top: 0; bottom: 0; width: 2px; background: rgba(8, 25, 15, .9); }
+body[data-edition="literature"] .vl-bar input[type=range] { position: absolute; left: 14px; right: 14px; top: 2px; width: calc(100% - 28px); height: 22px; opacity: 0; cursor: pointer; margin: 0; }
+body[data-edition="literature"] .film-ctl { display: flex; align-items: center; gap: 8px; padding: 8px 14px 12px; }
+body[data-edition="literature"] .film-pp { flex: none; width: 38px; height: 38px; padding: 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .08); color: #fff; font-size: 13px; cursor: pointer; }
+body[data-edition="literature"] .film-pp:hover { background: rgba(255, 255, 255, .18); }
+body[data-edition="literature"] .vl-player .chip { height: 30px; min-height: 30px; padding: 0 10px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px; background: transparent; color: var(--vl-ink); font: 500 13px var(--gallery-display, "Jost", sans-serif); cursor: pointer; }
+body[data-edition="literature"] .vl-player .chip:hover { background: rgba(255, 255, 255, .1); }
+body[data-edition="literature"] .vl-player .vl-voice[aria-pressed="true"] { background: var(--vl-gold); border-color: var(--vl-gold); color: #0b2416; }
+body[data-edition="literature"] .vl-player .vl-voice[hidden] { display: none; }
+body[data-edition="literature"] .vl-cc.off { opacity: .55; text-decoration: line-through; }
+body[data-edition="literature"] .film-time { font-size: 13px; color: var(--vl-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+body[data-edition="literature"] .vl-sp { flex: 1; }
+body[data-edition="literature"] .vl-player:fullscreen { display: flex; flex-direction: column; justify-content: center; border-radius: 0; }
+body[data-edition="literature"] .vl-player:fullscreen canvas { max-height: 80vh; width: auto; margin: 0 auto; }
+body[data-edition="literature"] .vl-player:fullscreen .vl-cap { font-size: 22px; }
+
+/* the lesson page: video beside its chapter list */
+body[data-edition="literature"] #page .vl-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 18px; align-items: start; margin-bottom: 22px; }
+body[data-edition="literature"] #page .vl-side { padding: 14px; position: sticky; top: 90px; margin: 0; }
+body[data-edition="literature"] #page .vl-side h4 { margin: 0 0 8px; font: 600 .95rem var(--gallery-display, "Jost", sans-serif); }
+body[data-edition="literature"] #page .vl-side ol { list-style: none; margin: 0 0 12px; padding: 0; counter-reset: c; }
+body[data-edition="literature"] #page .vl-side li { counter-increment: c; margin: 0; }
+body[data-edition="literature"] #page .vl-side li button { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; align-items: baseline; width: 100%; min-height: 0; text-align: left; padding: 9px 8px; border: 0; border-radius: 10px; background: transparent; font: 400 15px/1.3 var(--gallery-display, "Jost", sans-serif); color: var(--gallery-ink); cursor: pointer; box-shadow: none; }
+body[data-edition="literature"] #page .vl-side li button::before { content: counter(c); font: 600 13px var(--gallery-display, "Jost", sans-serif); color: var(--gallery-accent); }
+body[data-edition="literature"] #page .vl-side li button small { color: var(--gallery-muted, #5d7466); font-variant-numeric: tabular-nums; }
+body[data-edition="literature"] #page .vl-side li button:hover { background: color-mix(in srgb, var(--gallery-accent) 10%, transparent); }
+body[data-edition="literature"] #page .vl-side li button.is-on { background: color-mix(in srgb, var(--gallery-accent) 16%, transparent); font-weight: 600; }
+body[data-edition="literature"] #page .vl-done { width: 100%; }
+@media (max-width: 900px) { body[data-edition="literature"] #page .vl-wrap { grid-template-columns: minmax(0, 1fr); } body[data-edition="literature"] #page .vl-side { position: static; } }
+@media (max-width: 620px) {
+  body[data-edition="literature"] .film-ctl { flex-wrap: wrap; } body[data-edition="literature"] .film-time { display: none; }
+  body[data-edition="literature"] .film-big { width: 64px; height: 64px; }
+  body[data-edition="literature"] .vl-cap { font-size: 14.5px; min-height: 3.6em; padding: .45em .8em; }
+}
+
+/* check yourself, under the video */
+body[data-edition="literature"] #page .vl-check ol { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: q; }
+body[data-edition="literature"] #page .vl-q { counter-increment: q; padding: 14px 16px; border-radius: 14px; background: var(--gallery-inset); }
+body[data-edition="literature"] #page .vl-q > p:first-child { margin: 0 0 10px; font-weight: 600; }
+body[data-edition="literature"] #page .vl-q > p:first-child::before { content: counter(q) ". "; color: var(--gallery-accent); }
+body[data-edition="literature"] #page .vl-q-options { display: grid; gap: 8px; }
+body[data-edition="literature"] #page .vl-q-options button { display: flex; gap: 10px; align-items: baseline; width: 100%; min-height: 44px; padding: 10px 14px; text-align: left; border: 1px solid var(--gallery-line); border-radius: 12px; background: var(--gallery-card); color: var(--gallery-ink); font: 400 1rem/1.4 "Source Serif 4", Georgia, serif; cursor: pointer; box-shadow: none; }
+body[data-edition="literature"] #page .vl-q-options button span { flex: none; font: 700 .85rem var(--gallery-display, "Jost", sans-serif); color: var(--gallery-accent); }
+body[data-edition="literature"] #page .vl-q-options button:not(:disabled):hover { border-color: var(--gallery-accent); }
+body[data-edition="literature"] #page .vl-q-options button:disabled { cursor: default; opacity: .75; }
+body[data-edition="literature"] #page .vl-q-options button[data-result="right"] { opacity: 1; border-color: #16935a; background: color-mix(in srgb, #16935a 14%, var(--gallery-card)); }
+body[data-edition="literature"] #page .vl-q-options button[data-result="wrong"] { opacity: 1; border-color: #cf4338; background: color-mix(in srgb, #cf4338 12%, var(--gallery-card)); }
+body[data-edition="literature"] #page .vl-q-why { margin: 10px 0 0; line-height: 1.5; }
+body[data-edition="literature"] #page .vl-q[data-answered="right"] .vl-q-why b { color: #16935a; }
+body[data-edition="literature"] #page .vl-q[data-answered="wrong"] .vl-q-why b { color: #cf4338; }
+body[data-edition="literature"] #page .vl-q-score:empty { display: none; }
+body[data-edition="literature"] #page .vl-q-score { margin: 14px 0 0; font-weight: 600; }
+body[data-edition="literature"] #page .vl-script summary { cursor: pointer; font-weight: 600; color: var(--gallery-accent); }
+body[data-edition="literature"] #page .vl-script h3 { margin: 16px 0 4px; font-size: 1.05rem; }
+body[data-edition="literature"] #page .lect-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+body[data-edition="literature"] #page .lect-nav a { display: grid; gap: 2px; padding: 14px 16px; border: 1px solid var(--gallery-line); border-radius: 14px; background: var(--gallery-card); color: var(--gallery-ink); text-decoration: none; }
+body[data-edition="literature"] #page .lect-nav a:last-child { text-align: right; }
+body[data-edition="literature"] #page .lect-nav a:hover { border-color: var(--gallery-accent); }
+body[data-edition="literature"] #page .lect-nav small { font-size: .78rem; color: var(--gallery-muted, #5d7466); }
+@media (max-width: 560px) { body[data-edition="literature"] #page .lect-nav { grid-template-columns: 1fr; } body[data-edition="literature"] #page .lect-nav a:last-child { text-align: left; } }
+
+/* the path: Chemistry's topic cards, grouped into parts or acts */
+body[data-edition="literature"] #page .vl-text { margin: 0 0 34px; }
+body[data-edition="literature"] #page .vl-text > h2 { display: grid; margin: 0 0 4px; font: 400 clamp(1.6rem, 3vw, 2.1rem)/1.15 var(--gallery-display, "Jost", sans-serif); }
+body[data-edition="literature"] #page .vl-text > h2 small { font: 600 .74rem/1.6 var(--gallery-display, "Jost", sans-serif); letter-spacing: .14em; text-transform: uppercase; color: var(--gallery-accent); }
+body[data-edition="literature"] #page .vl-text-more { margin: 0 0 14px; }
+body[data-edition="literature"] #page .vl-banner { display: flex; align-items: center; gap: 16px; padding: 16px 20px; margin: 0 0 22px; border: 0; border-radius: 16px; text-decoration: none; color: #eefaf1; background: linear-gradient(120deg, #0d3220, #1e5a37); box-shadow: 0 16px 34px -22px rgb(8 25 15 / .8); }
+body[data-edition="literature"] #page .vl-banner b { display: block; font: 500 1.15rem/1.3 var(--gallery-display, "Jost", sans-serif); }
+body[data-edition="literature"] #page .vl-banner small { color: #bfe3cb; font-size: .9rem; }
+body[data-edition="literature"] #page .vl-banner > span:nth-child(2) { flex: 1; min-width: 0; }
+body[data-edition="literature"] .vl-play { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: #ffd84a; color: #0d3220; font-size: 18px; box-shadow: 0 0 0 6px rgba(255, 216, 74, .18); transition: transform .2s; }
+body[data-edition="literature"] #page .vl-banner:hover .vl-play { transform: scale(1.08); }
+body[data-edition="literature"] .vl-ring { flex: none; width: 44px; height: 44px; border-radius: 50%; background: conic-gradient(#ffd84a calc(var(--done) * 1%), rgba(255, 255, 255, .16) 0); -webkit-mask: radial-gradient(circle, transparent 15px, #000 16px); mask: radial-gradient(circle, transparent 15px, #000 16px); }
+body[data-edition="literature"] #page .vl-part { margin: 0 0 22px; }
+body[data-edition="literature"] #page .vl-part header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+body[data-edition="literature"] #page .vl-part h3 { margin: 0; font: 500 1.2rem/1.3 var(--gallery-display, "Jost", sans-serif); color: var(--gallery-accent); }
+body[data-edition="literature"] #page .vl-part header span { flex: none; font-size: .85rem; color: var(--gallery-muted, #5d7466); }
+body[data-edition="literature"] #page .vl-part > p { margin: 2px 0 10px; color: var(--gallery-muted, #5d7466); font-size: .95rem; }
+body[data-edition="literature"] #page .ps-topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+body[data-edition="literature"] #page .ps-topic { position: relative; display: grid; gap: 4px; align-content: start; margin: 0; padding: 14px 16px 16px; overflow: hidden; border: 1px solid var(--gallery-line); border-radius: 14px; background: var(--gallery-card); color: var(--gallery-ink); text-decoration: none; transition: border-color .15s, transform .15s; }
+body[data-edition="literature"] #page .ps-topic:hover { border-color: var(--gallery-accent); transform: translateY(-1px); }
+body[data-edition="literature"] #page .ps-topic b { font: 500 1.05rem/1.3 var(--gallery-display, "Jost", sans-serif); }
+body[data-edition="literature"] #page .ps-topic small { font-size: .84rem; color: var(--gallery-muted, #5d7466); }
+body[data-edition="literature"] #page .ps-n { font: 600 .76rem var(--gallery-display, "Jost", sans-serif); color: var(--gallery-accent); letter-spacing: .02em; }
+body[data-edition="literature"] #page .ps-topic.is-done { border-color: color-mix(in srgb, #16935a 55%, var(--gallery-line)); }
+body[data-edition="literature"] #page .ps-topic.is-done small { color: #16935a; font-weight: 600; }
+body[data-edition="literature"] #page .ps-topic.is-next { border: 2px solid var(--gallery-accent); box-shadow: 0 10px 24px -16px var(--gallery-accent); }
+body[data-edition="literature"] #page .ps-topic.is-next small { color: var(--gallery-accent); font-weight: 600; }
+body[data-edition="literature"] .vl-topic-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: color-mix(in srgb, var(--gallery-accent) 12%, transparent); }
+body[data-edition="literature"] .vl-topic-bar::after { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--seen) * 100%); background: var(--gallery-accent); }
+body[data-edition="literature"] #page .vl-path-intro { margin-top: 0; }
+:root[data-theme="dark"] body[data-edition="literature"] #page :is(.ps-topic.is-done small, .vl-q[data-answered="right"] .vl-q-why b) { color: #7fe0a6; }

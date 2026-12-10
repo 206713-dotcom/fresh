@@ -53,7 +53,7 @@ function textsView(id) {
     const book = textLibrary[id];
     const topic = timedTopics[id];
     return examYearPicker()+`<p class="set-text-byline">${book.author} · ${book.type} · ${textEligibility(book)}</p>`+
-      setTextCoverageView(id)+setTextGuideView(id)+
+      setTextGuideView(id)+setTextCoverageView(id)+
       '<p><a href="../study-workspaces/?subject=literature#evidence">Collect evidence for an essay</a> · <a href="../study-workspaces/?subject=literature#relationships">Follow a theme or relationship</a></p>'+
       panel("Key moments",book.moments.map(([title,analysis])=>"<h3>"+title+"</h3><p>"+analysis+"</p>").join(""))+
       panel("Practice questions",list(topic.questions.slice(0,topic.taskCount).map((q,index)=>link("#timed/"+id+"/"+index,q.prompt))));

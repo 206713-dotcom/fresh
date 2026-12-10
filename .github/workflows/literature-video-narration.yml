@@ -1,0 +1,89 @@
+name: Render Literature video-lesson narration
+on:
+  push:
+    branches: [main, english-lit-poetry]
+    paths: ['.lit-narration/**', '.github/workflows/literature-video-narration.yml', 'english-study-desk/lit-video.js', 'english-study-desk/set-text-path*.js', 'english-study-desk/set-text-guides.js', 'english-study-desk/set-text-storyboards.js']
+  workflow_dispatch:
+concurrency:
+  group: literature-video-narration
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      todo: ${{ steps.p.outputs.todo }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      # the recordings already made, so only changed scripts are recorded again
+      - uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: literature-video-audio
+          path: existing
+      - name: Read the video scripts
+        run: node .lit-narration/cues.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cues
+          path: .lit-narration/cues.json
+          retention-days: 2
+      - id: p
+        run: echo "todo=$(node .lit-narration/plan.mjs)" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    if: needs.plan.outputs.todo != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        id: ${{ fromJSON(needs.plan.outputs.todo) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: /.lit-narration/
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: cues
+          path: .lit-narration
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Set up and render
+        run: |
+          set -o pipefail
+          { bash -x .lit-narration/setup.sh && cd .lit-narration && node render.mjs "${{ matrix.id }}"; } 2>&1 | tee /tmp/render.log
+      - name: Report the log
+        if: failure()
+        run: echo "::error title=render log::$(tail -n 60 /tmp/render.log | cut -c1-300 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audio-${{ matrix.id }}
+          path: .lit-narration/out/*
+          if-no-files-found: error
+          retention-days: 2
+  publish:
+    needs: [plan, render]
+    if: always() && needs.plan.outputs.todo != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: /.lit-narration/
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: audio-*
+          path: .lit-narration/out
+          merge-multiple: true
+      - run: cd .lit-narration && bash publish.sh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
