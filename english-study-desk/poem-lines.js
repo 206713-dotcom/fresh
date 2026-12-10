@@ -92,10 +92,10 @@ function poemNoteHtml(data, i) {
 
 function poemOverviewHtml(data) {
   const themes = (data.themes || []).map(theme => `<li><strong>${escPoem(theme.name)}</strong> ${escPoem(theme.desc)}</li>`).join("");
-  return `<details class="poem-overview" open>
-      <summary>About the poem</summary>
+  return `<p class="poem-summary">${escPoem(data.summary)}</p>
+    <details class="poem-overview">
+      <summary>Form, context and themes</summary>
       <div class="poem-overview-grid">
-        <div><h3>In short</h3><p>${escPoem(data.summary)}</p></div>
         <div><h3>Form and structure</h3><p>${escPoem(data.form)}</p></div>
         <div><h3>Context</h3><p>${escPoem(data.context)}</p></div>
         ${themes ? `<div><h3>Themes</h3><ul class="poem-themes">${themes}</ul></div>` : ""}
