@@ -1,3 +1,4 @@
+import { randomQuestionIndex } from './random-question.mjs';
 import { sets } from './mock-data.mjs';
 import { read, write } from './progress.mjs';
 
@@ -7,6 +8,8 @@ const status = byId('mock-status');
 const output = byId('mock-questions');
 const finish = byId('mock-finish');
 const restart = byId('mock-restart');
+const random = byId('mock-random');
+let lastRandomQuestion = -1;
 let timer;
 let run;
 let summary;
@@ -199,6 +202,9 @@ function render() {
   restart.hidden = !run?.finished;
   status.setAttribute('aria-live', 'polite');
   output.replaceChildren();
+  random.hidden = !run;
+  random.disabled = questions.length < 2;
+  lastRandomQuestion = -1;
   status.textContent = '';
   if (!run) return;
   renderQuestions();
@@ -218,6 +224,15 @@ for (const [id, { label }] of Object.entries(sets)) picker.add(new Option(label,
 const selected = new URLSearchParams(location.search).get('set') || read('mock-selected', 'full');
 if (Object.hasOwn(sets, selected)) picker.value = selected;
 picker.addEventListener('change', () => { write('mock-selected', picker.value); render(); });
+random.addEventListener('click', () => {
+  const cards = output.querySelectorAll('.pe-mock-question');
+  lastRandomQuestion = randomQuestionIndex(cards.length, lastRandomQuestion);
+  const heading = cards[lastRandomQuestion]?.querySelector('h2');
+  if (heading) {
+    heading.tabIndex = -1;
+    heading.focus();
+  }
+});
 byId('mock-timed').addEventListener('click', () => start(true));
 byId('mock-untimed').addEventListener('click', () => start(false));
 finish.addEventListener('click', () => {

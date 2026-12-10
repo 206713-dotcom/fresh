@@ -1,3 +1,4 @@
+import { randomQuestionIndex } from './random-question.mjs';
 import { read, write } from './progress.mjs';
 import { loadAnswerPhoto } from '../history-workspace.mjs';
 import { buildWritten, units } from './question-bank.mjs';
@@ -14,6 +15,7 @@ const points = document.querySelector('#written-points');
 const model = document.querySelector('#written-model');
 const previous = document.querySelector('#written-prev');
 const next = document.querySelector('#written-next');
+const random = document.querySelector('#written-random');
 const drafts = read('written-drafts', {});
 const snapshots = read('written-versions', {});
 const assessments = read('written-assessments', {});
@@ -94,6 +96,7 @@ function openQuestion(target, focus = true) {
   model.textContent = question.model;
   previous.disabled = index === 0;
   next.disabled = index === questions.length - 1;
+  random.disabled = questions.length < 2;
   if (focus) position.focus();
 }
 
@@ -133,6 +136,7 @@ document.querySelector('#written-photo').addEventListener('click', async () => {
 });
 previous.addEventListener('click', () => openQuestion(index - 1));
 next.addEventListener('click', () => openQuestion(index + 1));
+random.addEventListener('click', () => openQuestion(randomQuestionIndex(questions.length, index)));
 function followLink() {
   const choice = allQuestions.find(question => '#' + question.id === location.hash);
   const lesson = new URLSearchParams(location.search).get('lesson');

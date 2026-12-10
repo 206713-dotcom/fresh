@@ -1,3 +1,5 @@
+import { mountQuizPages } from '../english/quiz-pages.mjs?v=pe-pager';
+import { randomQuestionIndex } from './random-question.mjs';
 import { diagnostic, drills } from './studio-data.mjs';
 import { read, write, downloadBackup, exportStudy, restoreStudy } from './progress.mjs';
 import { buildMcqs, units } from './question-bank.mjs';
@@ -114,6 +116,10 @@ function renderDrill() {
   byId('data-task').replaceChildren(table, element('p', prompt), form, feedback, worked);
 }
 dataPicker.addEventListener('change', renderDrill);
+byId('data-random').addEventListener('click', () => {
+  dataPicker.selectedIndex = randomQuestionIndex(drills.length, dataPicker.selectedIndex);
+  renderDrill();
+});
 renderDrill();
 
 const form = byId('diagnostic-form');
@@ -128,7 +134,6 @@ diagnostic.forEach(([, skill, prompt, options], index) => {
     input.type = 'radio';
     input.name = String(index);
     input.value = String(value);
-    input.required = true;
     label.append(input, text);
     group.append(label);
   });
@@ -138,7 +143,9 @@ diagnostic.forEach(([, skill, prompt, options], index) => {
 });
 const assess = element('button', 'Build my revision plan');
 assess.className = 'pe-button';
+assess.type = 'submit';
 form.append(assess);
+mountQuizPages(form, [...form.querySelectorAll('fieldset')], 1, randomQuestionIndex);
 function task(label, href) {
   const item = element('li');
   item.append(link(label, href));

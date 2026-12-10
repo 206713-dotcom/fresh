@@ -1,3 +1,5 @@
+import { mountQuizPages } from '../english/quiz-pages.mjs?v=pe-pager';
+import { randomQuestionIndex } from './random-question.mjs';
 import { read, write } from './progress.mjs';
 import { buildMcqs, units } from './question-bank.mjs';
 
@@ -62,7 +64,6 @@ function renderQuestion({ prompt, options }, index) {
     input.type = 'radio';
     input.name = 'question-' + index;
     input.value = optionIndex;
-    input.required = true;
     label.append(input, document.createTextNode(option));
     group.append(label);
   });
@@ -75,22 +76,30 @@ function renderQuestion({ prompt, options }, index) {
   return group;
 }
 
-function startSet() {
+function startSet(random = false) {
   reviewing = false;
   if (activeTopic !== topic.value || remaining.length === 0) {
     activeTopic = topic.value;
     remaining = practiceOrder(buildMcqs(activeTopic));
   }
-  questions = remaining.splice(0, Number(size.value));
+  if (random) {
+    const current = questions.length === 1 ? remaining.findIndex(item => item.id === questions[0].id) : -1;
+    questions = remaining.splice(randomQuestionIndex(remaining.length, current), 1);
+  } else {
+    questions = remaining.splice(0, Number(size.value));
+  }
   display();
-  setStatus.textContent = questions.length + ' questions · ' + topic.selectedOptions[0].textContent +
+  const label = random ? 'Random question' : questions.length + ' questions';
+  setStatus.textContent = label + ' · ' + topic.selectedOptions[0].textContent +
     ' · ' + remaining.length.toLocaleString('en-GB') + ' unused in this pool';
+  if (random) questionList.querySelector('legend')?.focus();
 }
 
 function display() {
   feedback = [];
   submitted = false;
   questionList.replaceChildren(...questions.map(renderQuestion));
+  mountQuizPages(quiz, [...questionList.children], 1, reviewing ? randomQuestionIndex : undefined);
   result.textContent = '';
   quiz.hidden = !questions.length;
 }
@@ -99,6 +108,8 @@ setup.addEventListener('submit', (event) => {
   event.preventDefault();
   startSet();
 });
+
+document.querySelector('#quiz-random').addEventListener('click', () => startSet(true));
 
 quiz.addEventListener('submit', (event) => {
   event.preventDefault();
