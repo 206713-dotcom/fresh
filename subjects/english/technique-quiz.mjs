@@ -1,3 +1,4 @@
+import { mountQuizPages } from './quiz-pages.mjs';
 import { techniqueSet, techniqueSetCount, techniqueSetSize } from './technique-bank.mjs?v=expanded';
 
 export const techniqueTopics = [
@@ -77,7 +78,6 @@ export function setupTechniqueQuiz({read,write}) {
         input.type = 'radio';
         input.name = 'technique-'+i;
         input.value = j;
-        input.required = true;
         label.append(input,' '+choice);
         field.append(label);
       });
@@ -87,6 +87,7 @@ export function setupTechniqueQuiz({read,write}) {
       field.append(explanation);
       return field;
     }));
+    mountQuizPages(form, [...questions.children], start);
     const best = read(bestKey());
     score.textContent = best === undefined ? '' : 'Best score: '+best+'/'+items.length+'.';
   }
