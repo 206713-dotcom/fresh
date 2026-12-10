@@ -1,7 +1,7 @@
 // PE Training Ground: AQA GCSE Physical Education (8582). One page, hash routes:
 //   #/  home · #/p1 #/p2 papers · #/t/<id>[/quiz|/exam] topic · #/terms[/cards] · #/formulas · #/mock[/run|/result] · #/guide · #/review
 // Topic content is in data/topics/<id>.json; data/index.json holds what the lists, search and key terms need.
-const V = '4';
+const V = '5';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const view = $('#view');
@@ -311,6 +311,7 @@ function wireSpec(box, data, t) {
   box.querySelector('.spec')?.addEventListener('change', (e) => {
     const on = $$('[data-spec]:checked', box).map((c) => +c.dataset.spec), all = load('spec', {}); all[t.id] = on; save('spec', all);
     $('.spec-count', box).textContent = `${on.length} of ${data.spec.length} ticked`;
+    const chip = $(`a.chip[href="#/t/${t.id}#spec"]`); if (chip) chip.textContent = `AQA checklist ${on.length}/${data.spec.length}`;
     if (on.length === data.spec.length) toast('Every AQA point ticked for this topic.');
   });
 }
