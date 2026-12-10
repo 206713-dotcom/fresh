@@ -288,13 +288,14 @@ const LitVideo = (() => {
     },
     quote(g, s, u, t, T, v) {
       backdrop(g, v, s, T); topbar(g, v, s, u);
-      const a = sg(u, 0, 0.1);
-      glass(g, 60, 84, 840, 420, a, {r: 26});
-      text(g, "QUOTATION TO LEARN", 100, 108, {px: 14, wt: 600, col: COL.gold, a});
-      text(g, "“", 92, 118, {px: 130, serif: true, col: COL.gold, a: a * 0.5});
-      const big = s.q.length > 90, qo = {px: big ? 30 : 38, serif: true, it: true, max: 720, lh: big ? 42 : 52};
+      const a = sg(u, 0, 0.1), big = s.q.length > 90, qo = {px: big ? 30 : 38, serif: true, it: true, max: 720, lh: big ? 42 : 52};
       g.save(); g.font = font(qo); const lines = wrap(g, s.q, qo.max); g.restore();
-      let y = 156; const sweep = sg(u, 0.12, 0.34);
+      const px = fit(g, [s.p], {px: 21, max: 700, k: 1.42}, 150), ph = measure(g, s.p, {px, max: 700, lh: px * 1.42});
+      const h = 70 + lines.length * qo.lh + (s.who ? 34 : 0) + 22 + ph + 40, top = Math.max(80, (H - h) / 2 + 12);
+      glass(g, 60, top, 840, h, a, {r: 26});
+      text(g, "QUOTATION TO LEARN", 100, top + 24, {px: 14, wt: 600, col: COL.gold, a});
+      text(g, "“", 92, top + 34, {px: 130, serif: true, col: COL.gold, a: a * 0.5});
+      let y = top + 70; const sweep = sg(u, 0.12, 0.34);
       lines.forEach((line, i) => {   // the highlighter sweeps under each line, as in Chemistry's notes
         g.save(); g.font = font(qo); const lw = g.measureText(line).width; g.restore();
         const p = cl(sweep * lines.length - i);
@@ -303,7 +304,6 @@ const LitVideo = (() => {
         y += qo.lh;
       });
       if (s.who) y = text(g, "— " + s.who, 150, y + 6, {px: 20, wt: 500, col: COL.gold, a: sg(u, 0.1, 0.22)});
-      const px = fit(g, [s.p], {px: 21, max: 700, k: 1.42}, 480 - (y + 22));
       text(g, s.p, 150, y + 22, {px, max: 700, lh: px * 1.42, col: COL.dim, a: sg(u, 0.18, 0.32)});
     },
     q(g, s, u, t, T, v) {
@@ -333,16 +333,18 @@ const LitVideo = (() => {
     tip(g, s, u, t, T, v) {
       backdrop(g, v, s, T); topbar(g, v, s, u);
       const col = s.link ? COL.blue : COL.green, a = sg(u, 0, 0.1);
-      glass(g, 60, 96, 840, 400, a, {r: 26});
-      g.save(); g.globalAlpha = a; g.fillStyle = col; g.beginPath(); g.arc(128, 166, 36, 0, TAU); g.fill(); g.restore();
+      const hh = measure(g, s.h, {px: 32, max: 680}), px = fit(g, [s.p], {px: 30, max: 680, serif: !s.link, k: 1.4}, 300), ph = measure(g, s.p, {px, max: 680, serif: !s.link, lh: px * 1.4});
+      const h = Math.max(150, 44 + 22 + hh + 22 + ph + 40), top = Math.max(84, (H - h) / 2 + 14);
+      glass(g, 60, top, 840, h, a, {r: 26});
+      const cx = 128, cy = top + 70;
+      g.save(); g.globalAlpha = a; g.fillStyle = col; g.beginPath(); g.arc(cx, cy, 36, 0, TAU); g.fill(); g.restore();
       g.save(); g.globalAlpha = a; g.strokeStyle = "#0b2416"; g.lineWidth = 4; g.lineCap = "round"; g.lineJoin = "round"; g.beginPath();
-      if (s.link) { g.arc(118, 166, 10, Math.PI * 0.5, Math.PI * 1.5); g.moveTo(118, 156); g.lineTo(138, 156); g.arc(138, 166, 10, -Math.PI * 0.5, Math.PI * 0.5); g.lineTo(118, 176); }
-      else { g.moveTo(112, 182); g.lineTo(140, 154); g.moveTo(108, 186); g.lineTo(114, 180); }
+      if (s.link) { g.arc(cx - 10, cy, 10, Math.PI * 0.5, Math.PI * 1.5); g.moveTo(cx - 10, cy - 10); g.lineTo(cx + 10, cy - 10); g.arc(cx + 10, cy, 10, -Math.PI * 0.5, Math.PI * 0.5); g.lineTo(cx - 10, cy + 10); }
+      else { g.moveTo(cx - 16, cy + 16); g.lineTo(cx + 12, cy - 12); g.moveTo(cx - 20, cy + 20); g.lineTo(cx - 14, cy + 14); }
       g.stroke(); g.restore();
-      text(g, s.link ? "THE BIG PICTURE" : "EXAM TIP", 186, 140, {px: 14, wt: 600, col, a});
-      const y = text(g, s.h, 186, 162, {px: 32, wt: 400, max: 680, a: sg(u, 0.03, 0.15)});
-      const px = fit(g, [s.p], {px: 28, max: 680, serif: !s.link, k: 1.4}, 470 - (y + 26));
-      text(g, s.p, 186, y + 26, {px, max: 680, lh: px * 1.4, serif: !s.link, a: sg(u, 0.1, 0.25)});
+      text(g, s.link ? "THE BIG PICTURE" : "EXAM TIP", 186, top + 44, {px: 14, wt: 600, col, a});
+      const y = text(g, s.h, 186, top + 66, {px: 32, wt: 400, max: 680, a: sg(u, 0.03, 0.15)});
+      text(g, s.p, 186, y + 22, {px, max: 680, lh: px * 1.4, serif: !s.link, a: sg(u, 0.1, 0.25)});
     },
     sum(g, s, u, t, T, v) {
       backdrop(g, v, s, T); topbar(g, v, s, u);

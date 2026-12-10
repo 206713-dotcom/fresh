@@ -62,7 +62,7 @@
   if (!terms.size) return;
   const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const pattern = new RegExp("(‘[^‘\\n]{1,90}?’(?![A-Za-z])|“[^“”\\n]{1,120}”|(?<=^|[\\s(])'[^'\\n]{2,70}'(?![A-Za-z]))|\\b(" + [...terms.keys()].sort((a, b) => b.length - a.length).map(escRe).join("|") + ")\\b", "gi");
-  const skip = "a, button, input, textarea, select, label, h1, h2, h3, h4, legend, summary, code, q, blockquote, mark, nav, .crumb, .poem-lines, .lesson-extract, .poem-study-head, .poem-study-pager, .page-jumps, .lit-term-pop, [contenteditable], .reading-ink, .poem-own, .lesson-terms, .lit-start, .poem-method-name, .poem-sheet-list strong";
+  const skip = "a, button, input, textarea, select, label, h1, h2, h3, h4, legend, summary, code, q, blockquote, mark, nav, .crumb, .poem-lines, .lesson-extract, .poem-study-head, .poem-study-pager, .page-jumps, .lit-term-pop, [contenteditable], .reading-ink, .poem-own, .lesson-terms, .lit-start, .poem-method-name, .poem-sheet-list strong, .vl-player, .vl-side, .ps-topic, .vl-banner, .vl-q-options";
   const blockOf = node => node.parentElement.closest("p, li, dd, dt, td, figcaption, .poem-note, div") || node.parentElement;
 
   function highlight(root) {
