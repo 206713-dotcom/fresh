@@ -178,3 +178,45 @@ body[data-edition="literature"] #page .timed-poem-notes { color: var(--blue); fo
 /* Topic group headings sit on the sky, so they use the readable accent; the gold stays on the dark topic art */
 body[data-edition="literature"] #page .history-topic-group > :is(h2, h3) { color: var(--gallery-accent); }
 body[data-edition="literature"] #page .exam-choice { white-space: nowrap; }
+
+/* Home: one clear "Start here" grid; drop the template sections that repeat it */
+body[data-edition="literature"] :is(.hm-strip, section[aria-labelledby="history-lesson-flow-title"], .hm-stages, #history-active-course, section[aria-labelledby="history-course-title"] > header, .gallery-studyroom, #home-cards) { display: none; }
+body[data-edition="literature"] .lit-start { width: min(1120px, calc(100% - 2rem)); margin: 0 auto 2.5rem; }
+body[data-edition="literature"] .lit-start header { margin-bottom: 1rem; }
+body[data-edition="literature"] .lit-start h2 { margin: .2rem 0 0; font: 500 clamp(1.6rem, 3.4vw, 2.3rem)/1.15 var(--gallery-display, inherit); color: var(--gallery-ink); }
+body[data-edition="literature"] .lit-start-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+body[data-edition="literature"] .lit-start-grid a {
+  display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: .75rem; row-gap: .2rem; align-content: start;
+  padding: 1rem 1.1rem; border: 1px solid var(--gallery-line); border-radius: 1.1rem;
+  background: var(--gallery-card); color: var(--gallery-ink); text-decoration: none;
+  box-shadow: 0 1px 2px rgb(20 26 69 / .06), 0 8px 24px -14px rgb(20 26 69 / .25);
+  transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+body[data-edition="literature"] .lit-start-grid a:hover { transform: translateY(-2px); border-color: var(--gallery-accent); box-shadow: 0 2px 4px rgb(20 26 69 / .08), 0 14px 30px -14px rgb(20 26 69 / .35); }
+body[data-edition="literature"] .lit-start-grid a:focus-visible { outline: 3px solid var(--gallery-accent); outline-offset: 2px; }
+body[data-edition="literature"] .lit-start-grid svg {
+  grid-row: span 2; width: 2.4rem; height: 2.4rem; padding: .5rem; border-radius: .75rem;
+  background: var(--gallery-inset); color: var(--gallery-accent); fill: none; stroke: currentColor;
+}
+body[data-edition="literature"] .lit-start-grid b { font: 600 1.05rem/1.25 var(--gallery-display, inherit); }
+body[data-edition="literature"] .lit-start-grid span { color: var(--gallery-muted); font-size: .88rem; line-height: 1.45; }
+body[data-edition="literature"] .lit-start-grid .lit-start-lead {
+  grid-column: span 2; grid-row: span 2; grid-template-columns: minmax(0, 1fr); align-content: end; gap: .5rem; padding: 1.4rem;
+  background: linear-gradient(150deg, var(--gallery-night), #2c2891); color: #fff; border-color: transparent;
+}
+body[data-edition="literature"] .lit-start-grid .lit-start-lead svg { grid-row: auto; width: 3rem; height: 3rem; background: rgb(255 255 255 / .12); color: var(--gallery-gold); margin-bottom: auto; }
+body[data-edition="literature"] .lit-start-grid .lit-start-lead b { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+body[data-edition="literature"] .lit-start-grid .lit-start-lead span { color: rgb(255 255 255 / .82); font-size: 1rem; max-width: 34ch; }
+body[data-edition="literature"] .lit-start-grid .lit-start-lead i { font-style: normal; font-weight: 700; color: var(--gallery-gold); }
+@media (max-width: 860px) { body[data-edition="literature"] .lit-start-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) {
+  body[data-edition="literature"] .lit-start-grid { grid-template-columns: minmax(0, 1fr); }
+  body[data-edition="literature"] .lit-start-grid .lit-start-lead { grid-column: auto; grid-row: auto; min-height: 12rem; }
+}
+@media (prefers-reduced-motion: reduce) { body[data-edition="literature"] .lit-start-grid a { transition: none; } body[data-edition="literature"] .lit-start-grid a:hover { transform: none; } }
+body[data-edition="literature"] .hm-note a { display: inline-flex; align-items: center; gap: .35em; }
+body[data-edition="literature"] .hm-note a svg { width: 1em; height: 1em; }
+body[data-edition="literature"] #page .poem-cards .poem-card-done {
+  display: inline-block; margin-inline-end: .4rem; padding: .05rem .5rem; border-radius: 999px;
+  background: var(--gallery-inset); color: var(--gallery-accent); font-size: .74rem; font-weight: 700;
+}

@@ -125,6 +125,7 @@ async function wirePoemLines(volume, index) {
     return;
   }
   if (!body.isConnected) return;
+  notePoemProgress(entry.key, () => ({seen: Date.now()}));
   const site = anthologyTexts[entry.key];
   const publicText = site?.text || data.text || "";
   const source = site?.source || data.source || "";
@@ -238,6 +239,17 @@ async function wirePoemLines(volume, index) {
 const poemQuizCache = new Map();
 const QUIZ_SET = 8;
 
+// Which poems a student has opened and their best quiz score, kept in this browser (backed up with Literature work).
+const POEM_PROGRESS_KEY = "fresh-literature-poem:progress";
+function poemProgress() {
+  try { return JSON.parse(localStorage.getItem(POEM_PROGRESS_KEY)) || {}; } catch { return {}; }
+}
+function notePoemProgress(key, change) {
+  const all = poemProgress();
+  all[key] = {...all[key], ...change(all[key] || {})};
+  try { localStorage.setItem(POEM_PROGRESS_KEY, JSON.stringify(all)); } catch {}
+}
+
 function loadPoemQuiz(key) {
   if (!poemQuizCache.has(key)) {
     poemQuizCache.set(key, fetch("poem-quiz/" + key.replace("/", "-") + ".json?v=1")
@@ -284,6 +296,7 @@ async function wirePoemPractice(key, section) {
   function showQuestion() {
     const panel = panels.mcq;
     if (position >= set.length) {
+      notePoemProgress(key, old => ({best: Math.max(old.best || 0, score), out: set.length}));
       panel.innerHTML = `<div class="poem-quiz-end"><p class="poem-quiz-score">${score} / ${set.length}</p>
         <p>${score === set.length ? "Full marks. Try a new set to meet different questions." : score >= set.length * .6 ? "Good work. Reread the notes for the ones you missed, then try a new set." : "Go back through the line-by-line notes, then try a new set."}</p>
         <button type="button" class="primary" data-quiz="new">Try a new set</button></div>`;
