@@ -55,3 +55,12 @@ test('old 0413 page addresses still lead into the site', () => {
   assert.equal(Object.keys(old).length, 26);
   for (const id of Object.values(old)) assert.ok(ids.includes(id), id);
 });
+
+test('random question selection respects pool boundaries and skips the current question', async () => {
+  const { randomQuestionIndex } = await import('../subjects/physical-education/random-question.mjs');
+  assert.equal(randomQuestionIndex(1, 0), 0);
+  assert.equal(randomQuestionIndex(4, -1, () => 0.99), 3);
+  assert.equal(randomQuestionIndex(4, 0, () => 0), 1);
+  assert.equal(randomQuestionIndex(4, 2, () => 0.50), 1);
+  assert.equal(randomQuestionIndex(4, 2, () => 0.99), 3);
+});

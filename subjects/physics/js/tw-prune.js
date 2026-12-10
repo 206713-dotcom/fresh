@@ -94,18 +94,19 @@ window.WL.twPost = function () {
 window.WL.tourSteps = function (h) {
   const NAV = h.NAV;
   const rings = '<svg viewBox="0 0 64 40" width="64" height="40"><defs><linearGradient id="tt-g" x1="0" x2="1"><stop offset="0" stop-color="#5cd6ff"/><stop offset="0.5" stop-color="#9a8cff"/><stop offset="1" stop-color="#ff7fc9"/></linearGradient></defs><circle cx="24" cy="20" r="15" fill="none" stroke="url(#tt-g)" stroke-width="3"/><circle cx="40" cy="20" r="15" fill="none" stroke="url(#tt-g)" stroke-width="3"/></svg>';
-  const steps4 = '<span class="tt-steps"><b><i>1</i>Watch</b><b><i>2</i>Read</b><b><i>3</i>Derive</b><b><i>4</i>Practise</b></span>';
+  const steps4 = '<span class="tt-steps"><b><i>1</i>Watch</b><b><i>2</i>Learn</b><b><i>3</i>Derive</b><b><i>4</i>Practise</b></span>';
   return {
     home: [
       { title: 'Welcome to Twistor', art: rings, body: 'Physics from Key Stage 3 to Cambridge IGCSE and AS & A Level. Here is how it works, in a few quick steps.', next: 'Show me' },
-      { at: [NAV('physics')], title: 'Choose a topic', body: 'All the physics is here, in three stages: Key Stage 3, Cambridge IGCSE and Cambridge AS & A Level. Start with the one you are in.' },
+      { at: [NAV('stage-ks3'), NAV('stage-gcse'), NAV('stage-alevel')], title: 'Choose your stage', body: 'All the physics is here, in three stages: Key Stage 3, Cambridge IGCSE and Cambridge AS & A Level. Start with the one you are in.' },
       { at: ['#tw-ask-open'], title: 'Stuck? Ask', body: 'Type a question in your own words. Twistor finds the answer in its own lessons.' },
       { at: [NAV('study')], title: 'A few minutes a day', body: 'Your mistakes and flashcards come back here when they are due. The number shows how many are waiting.' },
       { at: ['#search', '#msearch-btn'], title: 'Find anything', body: 'Type a topic or a formula. On a keyboard, press <kbd>/</kbd> to jump here.' },
       { title: 'Where shall we start?', art: rings, body: 'Not sure? A few quick questions find your stage in about three minutes.', end: [['Find my level', '#level'], ['Choose a stage', '#physics']] }
     ],
     topic: [
-      { at: ['.glance ol.study'], title: 'Every topic, four steps', art: steps4, body: 'Go from left to right. Tap a step to jump straight to it.' },
+      { at: ['.glance ol.study'], title: 'Every topic, four steps', art: steps4, body: 'Go from left to right. Tap a step to open it.' },
+      { at: ['.tw-side ol', '.tw-side-tog'], title: 'The rest of the unit', body: 'Every topic in this unit, in order. A tick means you marked it understood.' },
       { at: ['#tt-practice'], title: 'Practise', body: 'Type your answer and it is checked at once. A wrong number gets a hint about what slipped.' },
       { at: ['.glance .ustate'], title: 'Got it? Mark it', body: 'The topic comes back for a quick review in a few days, so it sticks.', last: 'Got it' }
     ]

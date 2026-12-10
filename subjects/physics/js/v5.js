@@ -609,7 +609,7 @@ const TX = (() => {
     }
     const wb = ch.findIndex((x) => /where it breaks/i.test(x[1]));
     if (wb >= 0) { const k = lastBefore(ch[wb + 1] ? ch[wb + 1][0] : 1e9); (G.m || []).slice(0, 2).forEach(([a, b]) => put(k, 'A common mistake: ' + String(a).replace(/[.]?$/, '.') + ' ' + b)); }
-    put(caps.length - 1, 'The full step-by-step guide, with a worked example and a quick check for each idea, is in the Notes tab.');
+    put(caps.length - 1, 'The full step-by-step guide, with a worked example and a quick check for each idea, is in the notes, under Learn.');
     const out = [];
     caps.forEach((c, i) => { out.push(c); (add[i] || []).forEach((s, j) => out.push({ t: +(c.t + 0.002 * (j + 1)).toFixed(3), s, x: true })); });
     return out;

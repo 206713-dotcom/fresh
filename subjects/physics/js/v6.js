@@ -1139,7 +1139,7 @@
         ${o.c ? `<details class="gd-ck"><summary><span class="gd-ckh">Quick check</span> ${pr(o.c[0])}</summary><p>${pr(o.c[1])}</p></details>` : ''}
       </li>`; }).join('')}</ol>
       ${(g.m || []).length ? `<section class="gd-mis"><h3>Common mistakes</h3><ul>${g.m.map(([a, b]) => `<li><b>${pr(a)}</b> ${pr(b)}</li>`).join('')}</ul></section>` : ''}
-      <p class="gd-next">Next: the summary notes below, then the Practice tab.</p>
+      <p class="gd-next">Next: the summary notes below, then the Derive and Practise steps.</p>
     </section>`;
   }
   // fill the guide slots on a topic page once the stage's file has loaded
