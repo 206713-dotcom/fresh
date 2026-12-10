@@ -325,3 +325,14 @@ body[data-edition="literature"] #page .page-jumps a:hover { border-color: var(--
 body[data-edition="literature"] #page :is(h2, h3)[tabindex="-1"]:focus { outline: none; }
 body[data-edition="literature"] #page h2[id^="part-"] { scroll-margin-top: 7rem; }
 @media (pointer: coarse) { body[data-edition="literature"] #page .page-jumps a { min-height: 40px; display: inline-flex; align-items: center; } }
+
+/* Review: summary numbers */
+body[data-edition="literature"] #page .review-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; margin-bottom: 1rem; }
+body[data-edition="literature"] #page .review-stat {
+  display: grid; gap: .2rem; padding: 1rem 1.1rem; border: 1px solid var(--gallery-line); border-radius: 1rem;
+  background: var(--gallery-card); color: var(--gallery-ink); text-decoration: none;
+}
+body[data-edition="literature"] #page .review-stat:hover { border-color: var(--gallery-accent); }
+body[data-edition="literature"] #page .review-stat b { font: 600 1.8rem/1.1 var(--gallery-display, inherit); color: var(--gallery-accent); }
+body[data-edition="literature"] #page .review-stat span { color: var(--gallery-muted); font-size: .85rem; }
+@media (max-width: 640px) { body[data-edition="literature"] #page .review-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

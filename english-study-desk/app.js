@@ -195,7 +195,12 @@ function progress() {
   const studied = poems.filter(p=>mine[p.key]);
   const poemPanel = panel("Poems line by line",'<p>'+studied.length+' of '+poems.length+' poems in your anthology studied.</p><progress aria-label="Poems studied" max="'+poems.length+'" value="'+studied.length+'"></progress>'+
     (studied.length?list(studied.map(p=>link("#poem/"+p.key,p.title)+" · "+(mine[p.key].out?"best quiz "+mine[p.key].best+" / "+mine[p.key].out:"quiz not tried yet"))):'<p><a href="#anthology">Open the anthology to start</a>.</p>'));
-  return practicePanel+revisionPanel+recallPanel+poemPanel+panel("Lesson progress",'<p>'+count+' of '+lessons.length+' lessons completed.</p><progress aria-label="Completed lessons" max="'+lessons.length+'" value="'+count+'"></progress>'+ (count?list(saved.lessons.map(id=>lesson(id)).filter(Boolean).map(l=>link("#lesson/"+l[1],l[2]))):'<p><a href="#lessons">Choose a lesson to get started</a>.</p>'))+
+  const quizzed = studied.filter(p=>mine[p.key].out);
+  const average = quizzed.length ? Math.round(100*quizzed.reduce((sum,p)=>sum+mine[p.key].best/mine[p.key].out,0)/quizzed.length) : null;
+  const stat = (value,label,href) => '<a class="review-stat" href="'+href+'"><b>'+value+'</b><span>'+label+'</span></a>';
+  const stats = '<div class="review-stats">'+stat(count+"/"+lessons.length,"lessons done","#lessons")+stat(studied.length+"/"+poems.length,"poems studied","#anthology")+
+    stat(quizzed.length,"poem quizzes taken","#anthology")+stat(average===null?"–":average+"%","average best poem quiz","#anthology")+'</div>';
+  return stats+practicePanel+revisionPanel+recallPanel+poemPanel+panel("Lesson progress",'<p>'+count+' of '+lessons.length+' lessons completed.</p><progress aria-label="Completed lessons" max="'+lessons.length+'" value="'+count+'"></progress>'+ (count?list(saved.lessons.map(id=>lesson(id)).filter(Boolean).map(l=>link("#lesson/"+l[1],l[2]))):'<p><a href="#lessons">Choose a lesson to get started</a>.</p>'))+
     panel("Best quiz scores",list(categories.map(c=>link("#practice/"+c.id,c.title)+" · "+(saved.scores[c.id]===undefined?"Awaiting first attempt":saved.scores[c.id]+" / "+quizzes[c.id].length)))+'<p>'+(storageFailed?"Browser storage is unavailable. Progress will last for this session.":"Progress and study activity are stored in this browser.")+'</p><p>Lessons opened: '+(saved.activity.lessonViews||0)+' · Quizzes submitted: '+(saved.activity.quizSubmissions||0)+'</p>');
 }
 
