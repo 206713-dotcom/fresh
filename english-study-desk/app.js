@@ -101,7 +101,7 @@ function practice(category) {
 }
 
 function quizForm(questions) {
-  return '<form id="quiz" class="panel">'+questions.map(([question,answers],i)=>'<fieldset><legend>'+(i+1)+'. '+question+'</legend>'+answers.map((a,j)=>'<label class="choice"><input type="radio" name="q'+i+'" value="'+j+'" '+(j===0?"required":"")+'> '+a+'</label>').join("")+'<p class="feedback" id="feedback-'+i+'"></p></fieldset>').join("")+'<div class="actions"><button class="primary" type="submit">Check answers</button><button class="secondary" type="reset">Try again</button></div><p id="quiz-result" role="status"></p></form>';
+  return '<form id="quiz" class="panel">'+questions.map(([question,answers],i)=>'<fieldset'+(i ? ' hidden' : '')+'><legend>'+(i+1)+'. '+question+'</legend>'+answers.map((a,j)=>'<label class="choice"><input type="radio" name="q'+i+'" value="'+j+'"> '+a+'</label>').join("")+'<p class="feedback" id="feedback-'+i+'"></p></fieldset>').join("")+'<div class="actions"><button class="primary" type="submit" disabled>Check answers</button><button class="secondary" type="reset">Try again</button></div><p id="quiz-result" role="status"></p></form>';
 }
 
 function progress() {
@@ -232,8 +232,11 @@ function render() {
   if (route==="syllabus" || route==="anthology" || route==="texts") $("#page .exam-year").onchange = updateExamYear;
   if (route==="progress") $("#next-improvement").textContent = saved.improvement || "Save an improvement after reviewing a response.";
 }
-function wireQuiz(category,questions = quizzes[category]) {
+async function wireQuiz(category,questions = quizzes[category]) {
   const form = $("#quiz");
+  const {mountQuizPages} = await import("../subjects/english/quiz-pages.mjs");
+  if (!form.isConnected) return;
+  mountQuizPages(form, [...form.querySelectorAll("fieldset")]);
   form.onsubmit = event => {
     event.preventDefault();
     const answers = new FormData(form);

@@ -106,12 +106,12 @@ export function planner(mount,catalog) {
     const data=get(key(task.subject,'task:'+task.group?.id),{});
     if(data.draft?.trim()&&!data.reviewed){const row=el('li');row.append(link('Review draft · '+task.title,task.url));follow.append(row);}
   }
-  const peMistakes=Object.keys(get('fresh:pe:quiz-mistakes',{})).length;
+  const peMistakes=Object.keys(get('fresh:pe:aqa:missed',[])).length;
   const history=get('fresh.history.0470.v1',{});
   const historyDue=Object.values(history.flashcardRatings||{}).filter(card=>card?.due<=Date.now()).length;
   const historyMisses=Object.keys(history.quizMistakes||{}).length;
   for (const [count,title,href] of [
-    [peMistakes,'PE quiz mistakes','../subjects/physical-education/quiz.html?review=1'],
+    [peMistakes,'PE quiz mistakes','../subjects/physical-education/index.html#/review'],
     [historyDue,'History flashcards due','../subjects/history.html#history-flashcards/due'],
     [historyMisses,'History quiz mistakes','../subjects/history.html#history-quiz/missed']
   ]) {

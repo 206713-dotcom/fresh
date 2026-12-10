@@ -206,12 +206,18 @@
     count: () => num(obj(J('soc.stats')).c),
   };
 
-  /* ---------- Physical Education: a lesson to read, then a quiz on it ---------- */
-  const pe = (n) => pg('', `subjects/physical-education/learn.html#lesson-${n}`, `subjects/physical-education/quiz.html?lesson=${n - 1}`);
+  /* ---------- Physical Education (AQA 8582): a topic's notes, then its quick quiz (12 questions a go) ---------- */
+  const PE = 'subjects/physical-education/index.html#/t/';
+  const PEN = { skeleton: 'Skeletal system', joints: 'Joints and movement', heart: 'Cardiovascular system', breathing: 'Respiratory system', energy: 'Aerobic and anaerobic exercise',
+    effects: 'Effects of exercise', levers: 'Lever systems', planes: 'Planes and axes', fitness: 'Components of fitness', testing: 'Fitness testing', training: 'Principles and methods of training',
+    injury: 'Injury, warm up and cool down', skills: 'Skill classification', goals: 'Goal setting', info: 'Information processing', engagement: 'Participation', commercial: 'Commercialisation',
+    ethics: 'Ethical issues', health: 'Health and well-being', diet: 'Diet and hydration' };
+  const pe = (id) => pg(PEN[id] || '', PE + id, PE + id + '/quiz');
   const physical = {
-    topics: each([1, 2, 3, 3, 5, 6, 8, 9, 4, 10], (n) => [pe(n)]),
-    need: 10, unit: 'questions',
-    count: () => sum(Object.values(obj(J('fresh:pe:quiz-stats'))).map((v) => obj(v).attempted)),
+    topics: each([['skeleton', 'joints'], ['muscles'], ['heart', 'breathing'], ['energy', 'effects'], ['levers', 'planes'], ['fitness', 'testing'], ['training', 'injury'],
+      ['skills', 'goals', 'info'], ['mental'], ['engagement', 'commercial', 'ethics'], ['health', 'diet'], ['data']], (ids) => ids.map(pe)),
+    need: 12, unit: 'questions',
+    count: () => sum(Object.values(obj(J('fresh:pe:aqa:quiz'))).map((v) => 12 * num(obj(v).tries))),
   };
 
   /* ---------- Music: a chapter to read, then rounds of ten in the Quiz room ---------- */
