@@ -532,10 +532,29 @@
     return { issues, list: explain && listOnly(ans) };
   }
 
+  /* a key word said only after not, never or no ("there is no resultant force", "it does not stop") is not the idea:
+     it counts only where the model answer negates it too. Korean: the verb after it negated (않/못) or 없다 */
+  const NEGW = /^(?:not|never|no|cannot|nor|isn't|aren't|wasn't|weren't|doesn't|don't|didn't|won't|can't|couldn't|shouldn't|hasn't|haven't)$/;
+  function negated(term, text) {
+    const t = norm(text).toLowerCase();
+    return variants(term).every((alt) => {
+      const ws = words(alt).filter((w) => !STOP.has(w) && w.length > 2), toks = t.match(/[a-z][a-z']*/g) || [];
+      /* the idea is denied when one of its words is denied wherever it appears ("the driving force never equals the friction") */
+      return ws.some((w) => {
+        if (/[가-힣]/.test(w)) { const at = []; let i = -1; while ((i = t.indexOf(w, i + 1)) >= 0) at.push(i + w.length); return at.length > 0 && at.every((e) => negK(t, e) || /^\s?(?:이|가|은|는|도)?\s?없/.test(t.slice(e))); }
+        const s = stem(w), hit = [];
+        toks.forEach((x, j) => { const sx = stem(x); if (sx === s || (sx.length > 4 && s.length > 4 && (sx.startsWith(s) || s.startsWith(sx)))) hit.push(j); });
+        return hit.length > 0 && hit.every((j) => toks.slice(Math.max(0, j - 3), j).some((x) => NEGW.test(x)));
+      });
+    });
+  }
+
   /* ---------- local (offline) verdict ---------- */
   function local(p, ans) {
     const k = keyIdeas(p), at = norm(ans).toLowerCase(), st = new Set(words(ans).map(stem));
-    const found = k.filter((t) => termHit(t, st, at)), missing = k.filter((t) => !found.includes(t));
+    const model = [p.a || ''].concat((p.k || []).flatMap((x) => String(x).split('|'))).join('. ');
+    const hit = k.filter((t) => termHit(t, st, at)), denied = hit.filter((t) => negated(t, ans) && !negated(t, model));
+    const found = hit.filter((t) => !denied.includes(t)), missing = k.filter((t) => !found.includes(t));
     const cov = k.length ? found.length / k.length : 0, num = numberCheck(p, ans), wc = words(ans).length;
     let verdict;
     if (kind(p) === 'numeric' && num) verdict = num.ok ? (mixed(p) && cov < 0.4 ? 'partial' : num.bare.length ? 'partial' : 'correct') : num.hits || num.order ? 'partial' : 'incorrect';
@@ -545,7 +564,8 @@
     const sev = mean.issues.reduce((a, x) => a + x.sev, 0);
     if (sev >= 2) verdict = 'incorrect';
     else if ((sev === 1 || mean.list) && verdict === 'correct') verdict = 'partial';
-    const said = mean.issues.map((x) => x.msg).concat(mean.list && verdict !== 'incorrect' ? ['These are the right ideas, but only listed. Join them into sentences that say how they connect: what equals what, and what follows from it.'] : []);
+    const said = mean.issues.map((x) => x.msg).concat(mean.list && verdict !== 'incorrect' ? ['These are the right ideas, but only listed. Join them into sentences that say how they connect: what equals what, and what follows from it.'] : [])
+      .concat(denied.length ? [`You wrote ${denied.slice(0, 2).map((t) => '“' + t + '”').join(' and ')} with not, never or no in front, which says the opposite, so ${denied.length > 1 ? 'they do' : 'it does'} not count.`] : []);
     return { verdict, cov, found, missing, num, keys: k, said };
   }
 
