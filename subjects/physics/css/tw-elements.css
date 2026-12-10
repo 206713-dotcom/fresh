@@ -153,6 +153,13 @@ html[data-theme="light"] .tour-card.up::before, html[data-theme="light"] .tour-c
 .tour-spot { animation: none; box-shadow: 0 0 0 200vmax var(--tour-dim), 0 0 0 3px #eceefa; }
 html[data-theme="light"] .tour-spot { box-shadow: 0 0 0 200vmax var(--tour-dim), 0 0 0 3px #15173a; }
 
+/* ---------- the shared on-device AI's notice and labels (its own styles assume a light page) ---------- */
+#view .qm-note, #view .qm-note[data-state="ready"], #view .qm-note[data-state="saved"] { background: var(--panel); border-color: var(--line-2); color: var(--ink); }
+#view .qm-note .qm-ico { background: var(--tint-2); color: var(--ink); }
+#view .qm-note .qm-main span, #view .qm-note .qm-meter, #view .qm-note .qm-x, #view .qm-by, #view .qm-who { color: var(--dim); }
+#view .qm-note .qm-bar { background: var(--line); }
+#view .qm-note .qm-bar i { background: var(--ink); }
+
 /* ---------- practicals: room to read (the owner found the bench text cramped and overlapping) ---------- */
 .bc .btn { white-space: normal; height: auto; min-height: 44px; padding: 10px 14px; line-height: 1.3; text-align: left; }
 .prlab .bench-side { gap: 18px 26px; padding: 20px 22px 18px; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); line-height: 1.5; }

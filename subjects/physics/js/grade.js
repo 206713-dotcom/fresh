@@ -550,10 +550,10 @@
   }
 
   /* ---------- local (offline) verdict ---------- */
-  function local(p, ans) {
+  function local(p, ans, extra) {   // extra: key ideas the on-device AI found in the answer
     const k = keyIdeas(p), at = norm(ans).toLowerCase(), st = new Set(words(ans).map(stem));
     const model = [p.a || ''].concat((p.k || []).flatMap((x) => String(x).split('|'))).join('. ');
-    const hit = k.filter((t) => termHit(t, st, at)), denied = hit.filter((t) => negated(t, ans) && !negated(t, model));
+    const hit = k.filter((t) => termHit(t, st, at) || (extra || []).includes(t)), denied = hit.filter((t) => negated(t, ans) && !negated(t, model));
     const found = hit.filter((t) => !denied.includes(t)), missing = k.filter((t) => !found.includes(t));
     const cov = k.length ? found.length / k.length : 0, num = numberCheck(p, ans), wc = words(ans).length;
     let verdict;
@@ -681,6 +681,29 @@ ${String(ans).slice(0, 2500)}
     /* values attached to the wrong parts, or guesses, cannot be marked right by anyone */
     const cap = (r) => { if (num && !num.ok && (num.labelSwap || num.order || num.extra.length) && r.verdict === 'correct') r.verdict = 'partial'; if (num && num.labelSwap && !num.hits) r.verdict = 'incorrect'; return r; };
     const kwNote = (why) => (L.said.length ? L.said.join(' ') + ' ' : '') + (why || 'Checked by key words.');
+    /* the on-device AI the other Fresh subjects use (Chemistry's js/ai-engine.js and js/ai-marker.js, one model for all
+       of Fresh, downloaded only when the student presses Download): it checks each key idea the key words missed, one at
+       a time, and can only add. A denied idea (not, never, no) stays out. Nothing leaves the device. */
+    const QM = window.QuilioMarker, QA = window.QuilioAI;
+    if (!WL.ai && kind(p) === 'written' && L.missing.length && QM && QA && QM.availability && QM.availability().use) {
+      try {
+        /* four ideas at a time: the shared marker asks about every point of a short scheme, but only about the words the
+           answer mentions in a longer one, and an idea said in other words ("grips" for friction) is what it is for */
+        let r = null; const got = [];
+        for (let i = 0; i < Math.min(L.missing.length, 8); i += 4) {
+          const part = L.missing.slice(i, i + 4);
+          r = await QM.mark({ q: p.q || '', a: p.a || '', k: part.length, p: part.map((t) => [t, '']) }, ans, { complete: QA.complete });
+          if (r.via !== 'ai') break;
+          r.points.forEach((x) => { if (x.hit && x.by === 'ai') got.push(x.text); });
+        }
+        if (r && r.via === 'ai') {
+          const L2 = got.length ? local(p, ans, got) : L;
+          const kw2 = (why) => (L2.said.length ? L2.said.join(' ') + ' ' : '') + why;
+          return withDg(Object.assign({}, L2, { via: 'local AI on your device', note: kw2(got.length ? `Key words, then the local AI on your device found ${got.length === 1 ? 'one more idea' : got.length + ' more ideas'}.` : 'Key words, then the local AI on your device checked the ideas they missed.') }));
+        }
+        if (r.reason && r.via === 'keywords') return withDg(Object.assign({}, L, { via: 'keywords', note: kwNote(r.reason) }));
+      } catch (e) { /* the key-word result stands */ }
+    }
     if (!WL.ai) return num && !mixed(p) ? byNumbers('') : withDg(Object.assign({}, L, { via: 'keywords', note: kwNote() }));
     try {
       const r = await WL.ai.ask(SYS, [{ role: 'user', content: prompt(p, ans, o.topic) }], { json: true, signal: o.signal });

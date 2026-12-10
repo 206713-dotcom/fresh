@@ -1243,6 +1243,9 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
     if (WL.notebook) WL.notebook.bind(view, id);
     if (WL.concept) WL.concept.mount(id, view);
     if (WL.pq) WL.pq.mount(view, id);
+    /* where the topic has written problems: how they are marked, and the shared on-device AI to download (its own notice) */
+    const qmNote = () => { const pp = $('#pane-practice', view); if (!pp || !pp.isConnected || $('.qm-note', pp) || !window.QuilioMarker || !WL.grade) return; if (!((NOTES[id] || {}).probs || []).some((q) => WL.grade.kind(q) === 'written')) return; try { if (sessionStorage.getItem('qm.note.x') === '1') return; } catch (e) {} pp.insertBefore(window.QuilioMarker.note('practice'), pp.firstChild); };
+    if (window.QuilioMarker) qmNote(); else addEventListener('load', qmNote, { once: true });
     { const col = $('.tw-left', view), on = $('.tw-side a.on', view); if (col && on && col.scrollHeight > col.clientHeight + 2) col.scrollTop = Math.max(0, on.offsetTop - col.clientHeight / 3); }   // a long list opens at this topic
     let explore = null, LEC = null;   // LEC: the lecture playing in the lesson
     const openTab = (which) => {
