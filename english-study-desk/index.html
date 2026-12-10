@@ -56,15 +56,19 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
 <script src="set-text-direction.js?v=1" defer></script>
 <script src="set-text-art.js?v=cinema-1" defer></script>
 <script src="set-text-recordings.js?v=clear-voice-1" defer></script>
-<script src="set-text-player.js?v=resume-speed" defer></script>
-<script src="library.js?v=hullabaloo-study" defer></script>
+<script src="set-text-player.js?v=path1" defer></script>
+<script src="set-text-path.js?v=1" defer></script>
+<script src="set-text-path-hullabaloo.js?v=1" defer></script>
+<script src="set-text-path-midsummer.js?v=1" defer></script>
+<script src="lit-video.js?v=1" defer></script>
+<script src="library.js?v=path1" defer></script>
 <script src="marking.js?v=hullabaloo-study" defer></script>
 <script src="mcq-bank.js?v=techniques" defer></script>
 <script src="poem-themes.js?v=1" defer></script>
 <script src="revision.js?v=themes1" defer></script>
 <script src="poem-lines.js?v=7" defer></script>
-<script src="quote-practice.js?v=hullabaloo-study" defer></script>
-<script src="app.js?v=green3" defer></script>
+<script src="quote-practice.js?v=path1" defer></script>
+<script src="app.js?v=path1" defer></script>
 <link rel="stylesheet" href="study-navigation.css?v=varied-practice">
 <link rel="stylesheet" href="../fresh-subject-header.css?v=text-return">
 <link rel="stylesheet" href="devices.css?v=devices1">
@@ -81,8 +85,9 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
 <script src="../subjects/course-editions/gallery.js?v=1" defer></script>
 <link rel="stylesheet" href="../study-workspaces/reading-ink.css?v=answer-focus">
 <script type="module" src="../study-workspaces/reading-ink.mjs?v=reading-glossary"></script>
-<link rel="stylesheet" href="literature-polish.css?v=green3">
+<link rel="stylesheet" href="literature-polish.css?v=path1">
 <link rel="stylesheet" href="poem-lines.css?v=7">
+<link rel="stylesheet" href="lit-video.css?v=1">
 </head>
 <body class="history-gallery" data-edition="literature" data-edition-entrance>
 <nav class="fresh-subject-bar" aria-label="Fresh navigation">
@@ -102,6 +107,7 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
   <symbol id="gallery-icon-globe" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 0c-4 4-4 14 0 18m0-18c4 4 4 14 0 18M3 12h18"></path></symbol>
   <symbol id="gallery-icon-settlement" viewBox="0 0 24 24"><path d="M6 7V5a2 2 0 0 1 2-2h10v14H8a2 2 0 1 0 0 4h10v-4M6 7v12M10 7h4m-4 4h4"></path></symbol>
   <symbol id="gallery-icon-economy" viewBox="0 0 24 24"><path d="M4 4v16h16m-13-5 4-5 4 3 5-7m-4 0h4v4"></path></symbol>
+  <symbol id="gallery-icon-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="m10 9 5 3-5 3V9Z"></path></symbol>
   <symbol id="gallery-icon-settings" viewBox="0 0 24 24"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"></path><circle cx="13" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle></symbol>
 </svg>
 <a class="skip" href="#main">Skip to content</a>
@@ -115,6 +121,7 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
       <a href="#skills"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-skills"></use></svg><span>Skills</span></a>
       <a href="#timed"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-practice"></use></svg><span>Exam practice</span></a>
       <a href="#anthology"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-practice"></use></svg><span>Anthology</span></a>
+      <a href="#videos"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-video"></use></svg><span>Video lessons</span></a>
       <a href="#quotes"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-topics"></use></svg><span>Quote practice</span></a>
       <a href="#mcq"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-quiz"></use></svg><span>MCQs</span></a>
       <a href="#progress"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-review"></use></svg><span>Review</span></a>
@@ -185,7 +192,7 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
       <header><p class="kicker">Start here</p><h2 id="lit-start-title">Everything for the exam, in one place.</h2><a id="lit-resume" class="lit-resume" href="#anthology" hidden>Pick up where you left off: <b></b> <span aria-hidden="true">→</span></a></header>
       <nav class="lit-start-grid" aria-label="Literature study areas">
         <a class="lit-start-lead" href="#anthology"><svg aria-hidden="true" focusable="false"><use href="#gallery-icon-topics"></use></svg><b>Poems line by line</b><span>All 45 Songs of Ourselves poems. Tap a line for its meaning, methods and themes, then take the poem's quiz.</span><i>Open the anthology →</i></a>
-        <a href="#texts"><svg aria-hidden="true" focusable="false"><use href="#gallery-icon-settlement"></use></svg><b>Set texts</b><span>Plot, characters, themes and key scenes.</span></a>
+        <a href="#videos"><svg aria-hidden="true" focusable="false"><use href="#gallery-icon-video"></use></svg><b>Video lessons</b><span>The novel and the play, one video per chapter and scene.</span></a>
         <a href="#lessons"><svg aria-hidden="true" focusable="false"><use href="#gallery-icon-skills"></use></svg><b>Lessons</b><span>Close reading, essays, unseen and drama.</span></a>
         <a href="#timed"><svg aria-hidden="true" focusable="false"><use href="#gallery-icon-practice"></use></svg><b>Exam practice</b><span>Write timed answers to real-style questions.</span></a>
         <a href="#mcq"><svg aria-hidden="true" focusable="false"><use href="#gallery-icon-quiz"></use></svg><b>MCQs</b><span>Quick recall checks, one question at a time.</span></a>
@@ -311,7 +318,7 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
         <div class="hm-row"><a class="history-action" id="resume-study" href="#timed/poetry">Try a poetry question</a><a class="history-home-chip" href="../study-workspaces/?subject=literature#coverage">Reading rooms and essay tools</a><a class="history-home-chip" href="../subjects/english-competitions.html">English competitions</a></div>
         </div><div id="home-cards" class="cards"></div></section>
     <footer class="hm-foot" aria-label="Literature in English tools">
-      <a href="#lessons">All topics</a><a href="#skills">Skills</a><a href="#timed">Exam practice</a><a href="#timed">Mock exams</a><a href="#mcq">MCQs</a><a href="#progress">Review</a><a href="#quotes">Quote practice</a><a href="#anthology">Anthology</a><a href="#history-settings">Course settings</a><a href="../index.html#subjects">All subjects</a><a href="../privacy.html">Privacy notice</a>
+      <a href="#lessons">All topics</a><a href="#skills">Skills</a><a href="#timed">Exam practice</a><a href="#timed">Mock exams</a><a href="#mcq">MCQs</a><a href="#progress">Review</a><a href="#quotes">Quote practice</a><a href="#anthology">Anthology</a><a href="#videos">Video lessons</a><a href="#history-settings">Course settings</a><a href="../index.html#subjects">All subjects</a><a href="../privacy.html">Privacy notice</a>
     </footer>
   </div>
 

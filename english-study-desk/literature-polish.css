@@ -387,8 +387,9 @@ body[data-edition="literature"] #page :is(.poem-exam, .poem-note-alt, .example, 
 body[data-edition="literature"] #page .poem-exam { --c: #16935a; padding: 1rem 1.2rem; }
 body[data-edition="literature"] #page .poem-exam h2::before { content: "Exam tip · "; color: var(--c); }
 body[data-edition="literature"] #page .poem-note-alt { --c: #2f7fc4; padding: .7rem .9rem; }
-body[data-edition="literature"] #page .example { --c: #2f7fc4; padding: .8rem 1rem; }
-body[data-edition="literature"] #page .example::before { content: "Key idea"; display: block; margin-bottom: .3rem; font: 700 .74rem/1 var(--gallery-display, "Jost", sans-serif); letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
+body[data-edition="literature"] #page .example { --c: var(--gallery-accent); padding: .8rem 1rem; }
+body[data-edition="literature"] #page .example.lesson-worked { --c: #2f7fc4; }
+body[data-edition="literature"] #page .example.lesson-worked::before { content: "Worked example"; display: block; margin-bottom: .3rem; font: 700 .74rem/1 var(--gallery-display, "Jost", sans-serif); letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
 body[data-edition="literature"] #page .lesson-mistakes { --c: #e08a1e; padding: 1.1rem 1.3rem; }
 body[data-edition="literature"] #page .lesson-mistakes h2 { color: #a85d00; }
 :root[data-theme="dark"] body[data-edition="literature"] #page .lesson-mistakes h2 { color: #f6bd6a; }
@@ -415,3 +416,31 @@ body[data-edition="literature"][data-lit-route="poem"] :is(.gallery-links, .hist
   color: var(--gallery-action-ink); background: var(--gallery-action); border-color: var(--gallery-action); box-shadow: none;
 }
 body[data-edition="literature"] #history-home .eyebrow { background: var(--gallery-inset); color: var(--gallery-accent); }
+
+/* ===== Quote practice: clear steps instead of one long column ===== */
+body[data-edition="literature"] #page .quote-practice > .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 .9rem; }
+body[data-edition="literature"] #page .quote-practice > details:not(.reading-glossary, .marking-panel) {
+  margin: 0 0 1.4rem; padding: .55rem .9rem; border: 1px dashed var(--gallery-line); border-radius: .8rem; font-size: .95rem;
+}
+body[data-edition="literature"] #page .quote-practice > details > summary { cursor: pointer; font-weight: 600; color: var(--gallery-accent); }
+body[data-edition="literature"] #page .quote-practice #quote-category { margin: .2rem 0 .1rem; }
+body[data-edition="literature"] #page .quote-practice #quote-source { margin: 0; font-weight: 600; }
+body[data-edition="literature"] #page .quote-practice #quote-line {
+  position: relative; margin: 1rem 0 .4rem; padding: 1.4rem 1.4rem 1.2rem 3.4rem; border-radius: 1rem;
+  font: italic 500 clamp(1.15rem, 2.4vw, 1.45rem)/1.45 "Source Serif 4", Georgia, serif;
+  background: linear-gradient(135deg, var(--gallery-inset), var(--gallery-card)); border-inline-start: 5px solid var(--gallery-accent);
+}
+body[data-edition="literature"] #page .quote-practice #quote-line::before {
+  content: "“"; position: absolute; left: .9rem; top: .2rem; font: 700 3.4rem/1 Georgia, serif; color: var(--gallery-accent); opacity: .55;
+}
+body[data-edition="literature"] #page .quote-practice #quote-prompt { display: block; margin-top: 1.2rem; font-size: 1.08rem; color: var(--gallery-ink); }
+body[data-edition="literature"] #page .quote-practice .editor { counter-reset: none; display: grid; gap: .35rem; padding: 1rem 1.1rem; border-radius: 1rem; background: var(--gallery-inset); }
+body[data-edition="literature"] #page .quote-practice .editor label { margin-top: .5rem; font-weight: 600; }
+body[data-edition="literature"] #page .quote-practice .editor :is(input, textarea) { background: var(--gallery-card); }
+/* Pen, highlighter and eraser: Fresh pills instead of grey system buttons */
+body[data-edition="literature"] .fresh-ink-footer button:not(.fresh-ink-swatches button) {
+  border: 1px solid var(--gallery-line); background: var(--gallery-card); color: var(--gallery-ink);
+  font: 600 .85rem/1 var(--gallery-display, "Jost", sans-serif); border-radius: 999px; padding: .4rem .85rem; cursor: pointer;
+}
+body[data-edition="literature"] .fresh-ink-footer button:not(.fresh-ink-swatches button):hover { border-color: var(--gallery-accent); color: var(--gallery-accent); }
+body[data-edition="literature"] .fresh-ink-footer button[aria-pressed="true"]:not(.fresh-ink-swatches button) { background: var(--gallery-action); border-color: var(--gallery-action); color: var(--gallery-action-ink, #fff); outline: 0; }

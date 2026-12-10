@@ -13,7 +13,7 @@ const icon = name => '<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[name]+
 const $ = selector => document.querySelector(selector);
 document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = icon(el.dataset.icon));
 
-const titles = {home:"Home",syllabus:"Exam guide",skills:"Skills",texts:"Set texts",lessons:"Lessons & study guides",practice:"Practice exercises",quotes:"Quote and line practice",mcq:"Multiple-choice practice",anthology:"Songs of Ourselves",poem:"Line by line",timed:"Writing practice",writing:"Writing help & samples",reference:"Essay reference",strategies:"Exam strategies",resources:"Resources & downloads",about:"About & contact",progress:"My progress"};
+const titles = {home:"Home",syllabus:"Exam guide",skills:"Skills",texts:"Set texts",lessons:"Lessons & study guides",practice:"Practice exercises",quotes:"Quote and line practice",mcq:"Multiple-choice practice",anthology:"Songs of Ourselves",poem:"Line by line",timed:"Writing practice",writing:"Writing help & samples",reference:"Essay reference",strategies:"Exam strategies",resources:"Resources & downloads",about:"About & contact",progress:"My progress",videos:"Video lessons",video:"Video lesson"};
 const key = "english-study-desk-v1";
 let saved = {lessons:[],scores:{},large:false,activity:{},examYear:2027};
 try { saved = {...saved,...JSON.parse(localStorage.getItem(key))}; } catch {}
@@ -88,7 +88,7 @@ function lessonView(id) {
   const complete = saved.lessons.includes(lessonId);
   const steps = lessonTeaching[lessonId];
   const teaching = steps ? '<h3>How to apply it</h3><ol>' + steps.map(step=>'<li><p>'+step+'</p></li>').join("") + '</ol>' : '';
-  return panel("Learn the skill",'<p>'+explanation+'</p>'+teaching+'<h3>Worked example</h3><div class="example">'+example+'</div><h3>Try it</h3><p>'+prompt+'</p><details><summary>Reveal a sample response</summary><p>'+answer+'</p></details><p id="lesson-status" aria-live="polite">'+(complete?"Completed":"")+'</p><div class="actions"><button id="complete" class="primary" type="button" '+(complete?"disabled":"")+'>Mark complete</button><a class="secondary" href="#practice/'+category+'">Practise '+cat(category).title.toLowerCase()+'</a></div>')+lessonExtrasHtml(lessonId);
+  return panel("Learn the skill",'<p>'+explanation+'</p>'+teaching+'<h3>Worked example</h3><div class="example lesson-worked">'+example+'</div><h3>Try it</h3><p>'+prompt+'</p><details><summary>Reveal a sample response</summary><p>'+answer+'</p></details><p id="lesson-status" aria-live="polite">'+(complete?"Completed":"")+'</p><div class="actions"><button id="complete" class="primary" type="button" '+(complete?"disabled":"")+'>Mark complete</button><a class="secondary" href="#practice/'+category+'">Practise '+cat(category).title.toLowerCase()+'</a></div>')+lessonExtrasHtml(lessonId);
 }
 
 // Long pages get a row of jump links to their sections.
@@ -275,16 +275,18 @@ function render() {
   const category = ["practice","lessons"].includes(route) ? cat(sub) : null;
   const guide = route === "texts" && Object.hasOwn(setTextGuides, sub) ? setTextGuides[sub] : null;
   const poemEntry = route === "poem" ? poemEntryFor(sub, detail) : null;
-  const title = currentLesson?.[2] || category?.title || guide?.title || poemEntry?.poem[1] || titles[route];
+  const videoTitle = route === "video" && typeof LitVideo === "object" ? LitVideo.titleFor(sub, Number(detail)) : null;
+  if (route === "video" && !videoTitle) { location.replace("#videos"); return; }
+  const title = currentLesson?.[2] || category?.title || guide?.title || poemEntry?.poem[1] || videoTitle || titles[route];
   document.title = route==="home" ? "Literature Desk · IGCSE Literature in English (0475) | Fresh" : title+" | Literature Desk";
   document.querySelectorAll(".nav nav a").forEach(a=>{
-    if (a.hash==="#"+(route==="lesson"?"lessons":["timed","quotes"].includes(route)?"practice":route)) a.setAttribute("aria-current","page");
+    if (a.hash==="#"+(route==="lesson"?"lessons":route==="video"?"videos":["timed","quotes"].includes(route)?"practice":route)) a.setAttribute("aria-current","page");
     else a.removeAttribute("aria-current");
   });
   // On narrow screens, slide the section strip so the current tab is in view.
   setTimeout(()=>{
     const strip = document.querySelector("nav.gallery-links");
-    const on = strip?.querySelector(route === "poem" ? 'a[href="#anthology"]' : 'a[aria-current="page"]');
+    const on = strip?.querySelector(route === "poem" ? 'a[href="#anthology"]' : route === "video" ? 'a[href="#videos"]' : 'a[aria-current="page"]');
     if (strip && on && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = on.offsetLeft - strip.offsetLeft - (strip.clientWidth - on.offsetWidth) / 2;
   }, 80);
   document.body.dataset.litRoute = route; // lets CSS mark Anthology as the current tab on poem pages
@@ -305,10 +307,11 @@ function render() {
   const trail = currentLesson
     ? " / "+link("#lessons","Lessons")+" / "+link("#lessons/"+currentLesson[0],cat(currentLesson[0]).title)
     : category || guide ? " / "+link("#"+route,titles[route])
-    : route === "poem" ? " / "+link("#anthology",titles.anthology) : "";
+    : route === "poem" ? " / "+link("#anthology",titles.anthology)
+    : route === "video" ? " / "+link("#videos",titles.videos)+" / "+link("#texts/"+sub,setTextGuides[sub].title) : "";
   if (currentLesson) count("lessonViews");
-  $("#page").innerHTML = '<div class="crumb" aria-label="Breadcrumb">'+link("#home","Home")+trail+' / '+title+'</div><h1 class="page-title" tabindex="-1">'+title+'</h1>'+(guide || route === "poem" ? '' : '<p class="intro">'+(descriptions[route] || '')+'</p>')+
-    (currentLesson ? lessonView(sub) : route === "poem" ? poemLinesView(sub, detail) : views[route](["skills","texts","mcq"].includes(route) ? sub : category?.id));
+  $("#page").innerHTML = '<div class="crumb" aria-label="Breadcrumb">'+link("#home","Home")+trail+' / '+title+'</div><h1 class="page-title" tabindex="-1">'+title+'</h1>'+(guide || ["poem","video","videos"].includes(route) ? '' : '<p class="intro">'+(descriptions[route] || '')+'</p>')+
+    (currentLesson ? lessonView(sub) : route === "poem" ? poemLinesView(sub, detail) : route === "videos" ? LitVideo.hub() : route === "video" ? LitVideo.lessonView(sub, Number(detail)) : views[route](["skills","texts","mcq"].includes(route) ? sub : category?.id));
   if (currentLesson) wireLessonCheck(sub);
   if (currentLesson) $("#complete").onclick = () => {
     saved.lessons.push(sub);
@@ -323,6 +326,7 @@ function render() {
   if (route==="timed") wireTimed(detail === undefined ? sub : sub+"/"+detail);
   if (route==="anthology") wireAnthology();
   if (route==="poem") wirePoemLines(sub, detail);
+  if (route==="video") LitVideo.wireLesson(sub, Number(detail));
   if ((route==="texts" && sub) || route==="reference") addPageJumps();
   if (route==="reference") wireWritingReference();
   if (guide) {
