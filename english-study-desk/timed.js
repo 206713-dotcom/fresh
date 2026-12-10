@@ -335,6 +335,13 @@ function wireTimed(section) {
     $("#timed-skill").textContent = question.skill;
     $("#timed-poem").hidden = !question.text;
     $("#timed-poem").textContent = question.text || "";
+    if (question.poemKey) {
+      const notes = document.createElement("a");
+      notes.className = "timed-poem-notes";
+      notes.href = "#poem/" + question.poemKey;
+      notes.textContent = "Line-by-line notes";
+      $("#timed-poem").append(" · ", notes);
+    }
     showPoem();
     $("#anthology-mode").toggleAttribute("aria-current",Boolean(question.text));
     showPassage();

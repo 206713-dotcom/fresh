@@ -110,3 +110,7 @@ body[data-edition="literature"] #page .poem-cards .poem-card-essay:hover { color
   body[data-edition="literature"] #page :is(.panel, .anthology-tools) { padding: 1rem; }
   body[data-edition="literature"] #page .cards { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* style.css colours dark-mode nav links with an ID-strength selector; keep the selected Gallery tab readable */
+body[data-edition="literature"] #history-study-bar :is(.gallery-links, .history-mobile-menu) a[aria-current="page"] { color: var(--gallery-action-ink, #fff); }
+body[data-edition="literature"] #page .timed-poem-notes { color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
