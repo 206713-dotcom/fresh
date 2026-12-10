@@ -4071,7 +4071,7 @@ WL.lecMeta = [{"id":"calculus","title":"Calculus: the derivative and the integra
   const loading = {}, settled = {};
   function loadStage(st) {
     return loading[st] || (loading[st] = new Promise((res) => {
-      const s = document.createElement('script'); s.src = 'js/cq-' + st + '.js'; s.async = true;
+      const s = document.createElement('script'); s.src = 'js/cq-' + st + '.js?v=2'; s.async = true;
       s.onload = s.onerror = () => { settled[st] = 1; res(); };
       document.head.appendChild(s);
     }));
