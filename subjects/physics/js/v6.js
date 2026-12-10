@@ -259,9 +259,11 @@
     for (let k = 0; k < 40; k++) {
       const v = draw(V, R), v0 = Object.assign({}, v), D = Object.assign({}, V), lines = f.split(';').map((x) => x.trim()).filter(Boolean), steps = []; let last = null, name = null, ok = true;
       for (const ln of lines) {
-        const m = ln.match(/^([A-Za-z_]\w*)\s*=\s*(.+)$/); if (!m) return null;
+        const m = ln.replace(/^~/, '').match(/^([A-Za-z_]\w*)\s*=\s*(.+)$/); if (!m) return null;
         const c = compile(m[2]), val = c.run(v); if (!isFinite(val)) { ok = false; break; }
-        const [a, b] = show(m[2], v, D); v[m[1]] = val; D[m[1]] = 'c'; last = val; name = m[1];
+        const [a, b] = show(m[2], v, D); v[m[1]] = val; D[m[1]] = 'c';
+        if (ln[0] === '~') continue;   // a value worked out to set the question (an orbit's period from its radius), not a step of the answer
+        last = val; name = m[1];
         steps.push(`${nice(m[1])} = ${a} = ${b} = ${isInt(val) ? String(Math.round(val)).replace('-', '−') : sf(val, sig)}`);
       }
       if (!ok) continue;
@@ -410,7 +412,7 @@
     ['gcse-radioactivity', 'A source has a half-life of {t12} days. What fraction of the original nuclei is left after {t} days? Give a decimal.', 't12=2..10/1 k=1..6/1', 't = k*t12; n = t/t12; fraction = 0.5^n', '', 3],
     ['gcse-atom', 'A nucleus has a mass number of {A} and an atomic number of {Z}. How many neutrons does it have?', 'A=12..240/1 Z=6..94/1', 'N = A - Z', '', 3, 'N>=Z && N<1.6*Z'],
     ['gcse-radiation', 'A worker receives {d} mSv a year at work. Over how many years would that add up to {D} mSv?', 'd=0.5..6.0/0.5 D=10..100/5', 'years = D/d', 'years', 3],
-    ['gcse-orbits', 'A satellite moves in a circular orbit of radius {r} km and takes {T} minutes to go round once. What is its orbital speed?', 'r=6800..42000/100 T=90..1440/10', 'v = 2*pi*r*1000/(T*60)', 'm/s', 3, 'v>2500 && v<8200'],
+    ['gcse-orbits', 'A satellite moves round the Earth in a circular orbit of radius {r} km and takes {T} minutes to go round once. What is its orbital speed?', 'r=6800..42000/100', '~T = floor(2*pi*sqrt((r*1000)^3/3.986e14)/60 + 0.5); v = 2*pi*r*1000/(T*60)', 'm/s', 3, 'v>2500 && v<8200'],   // T follows from r (Kepler's third law for the Earth), as a real satellite's would
     ['gcse-stars', 'A star’s light takes {t} years to reach us. How far away is it in metres? (1 light-year = 9.46 × 10¹⁵ m)', 't=4..2000/1 ly=9.46e15', 'd = t*ly', 'm', 3],
     ['gcse-solar-system', 'A comet is {d} AU from the Sun. How long does its light take to reach the Sun’s distance from it, in minutes? (1 AU = 1.50 × 10¹¹ m, c = 3.00 × 10⁸ m/s)', 'd=0.5..40/0.5 AU=1.5e11 c=3e8', 't = d*AU/c/60', 'min', 3],
     ['gcse-heat-transfer', 'A wall of area {A} m² loses heat at {P} W when the temperature difference across it is {dT} °C. What is the heat loss per square metre per degree (the U-value)?', 'A=4..30/1 P=100..2000/10 dT=5..25/1', 'U = P/(A*dT)', 'W/m² °C', 3, 'U>0.2 && U<6'],
@@ -1108,7 +1110,7 @@
   function loadFile(st) {
     if (!st) return Promise.reject(new Error('no stage'));
     return loading[st] || (loading[st] = new Promise((res, rej) => {
-      const s = document.createElement('script'); s.src = 'js/guide-' + st + '.js'; s.async = true;
+      const s = document.createElement('script'); s.src = 'js/guide-' + st + '.js?v=2'; s.async = true;
       s.onload = () => res(); s.onerror = () => rej(new Error('guide file'));   // a stage with no guide file yet is asked for once per visit
       document.head.appendChild(s);
     }));
