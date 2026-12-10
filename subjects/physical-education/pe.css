@@ -26,7 +26,7 @@ html { scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
 body { margin: 0; min-height: 100vh; color: var(--ink); font: 400 16px/1.5 var(--display); background: #dff1e8; }
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background: radial-gradient(55vmax 55vmax at 90% -12%, rgb(255 240 205 / .85), rgb(255 240 205 / 0) 60%),
-    linear-gradient(180deg, #2f9c86 0%, #86cfba 26%, #d2eee2 58%, #f3faf6 100%); }
+    linear-gradient(180deg, #2a937e 0%, #6fc2ab 30%, #c6e9dc 60%, #f3faf6 100%); }
 h1, h2, h3, h4 { margin: 0; font-family: var(--display); font-weight: 400; letter-spacing: -.005em; text-wrap: balance; }
 h1 { font-weight: 300; }
 p { margin: 0; }
@@ -161,7 +161,7 @@ main { display: block; padding: 34px 0 64px; outline: none; }
 .page-head h1 { margin: 6px 0 8px; font-size: clamp(32px, 4.6vw, 50px); text-shadow: 0 2px 20px rgb(0 60 50 / .25); }
 .page-head p { max-width: 46em; font: 400 18px/1.55 var(--body); color: #f4fffb; }
 .page-head .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.page-head .facts span { padding: 4px 12px; border-radius: 99px; background: rgb(255 255 255 / .2); color: #fff; font-size: 14px; }
+.page-head .facts span { padding: 4px 12px; border-radius: 99px; background: rgb(255 255 255 / .82); color: var(--ink); font-size: 14px; }
 .sect-title { display: flex; align-items: baseline; gap: 12px; margin: 34px 0 12px; }
 .sect-title h2 { font-size: 22px; font-weight: 500; }
 .sect-title span { color: var(--muted); font-size: 14px; }
@@ -180,6 +180,7 @@ main { display: block; padding: 34px 0 64px; outline: none; }
 .lec { display: grid; grid-template-columns: 230px minmax(0, 1fr) 210px; gap: 22px; align-items: start; }
 .rail { position: sticky; top: 76px; max-height: calc(100vh - 92px); overflow: auto; padding: 14px 10px; }
 .rail .kicker { padding: 0 10px 8px; }
+.rail { scroll-behavior: auto; }
 .rail a { display: flex; gap: 10px; padding: 7px 10px; border-radius: 10px; color: var(--ink-2); font-size: 14px; line-height: 1.3; }
 .rail a .n { flex: none; width: 30px; color: var(--hue); font-weight: 500; }
 .rail a:hover { background: var(--tint); color: var(--ink); }

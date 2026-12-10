@@ -1,7 +1,7 @@
 // PE Training Ground: AQA GCSE Physical Education (8582). One page, hash routes:
 //   #/  home · #/p1 #/p2 papers · #/t/<id>[/quiz|/exam] topic · #/terms[/cards] · #/formulas · #/mock[/run|/result] · #/guide · #/review
 // Topic content is in data/topics/<id>.json; data/index.json holds what the lists, search and key terms need.
-const V = '1';
+const V = '2';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const view = $('#view');
@@ -287,6 +287,7 @@ async function topicPage(id, tab = 'learn') {
   <div class="wrap pn">${prev ? `<a class="panel" href="#/t/${prev.id}"><small>Previous</small>${prev.n} ${esc(prev.title)}</a>` : `<a class="panel" href="#/p${P}"><small>Back to</small>${PAPERS[P].short} overview</a>`}
     ${next ? `<a class="panel next" href="#/t/${next.id}"><small>Next</small>${next.n} ${esc(next.title)}</a>` : `<a class="panel next" href="#/mock"><small>Finished the paper?</small>Take a ${PAPERS[P].short} mock</a>`}</div>`;
   if (t.paper) save('paperctx', t.paper);
+  { const rail = $('.rail'), cur = $('.rail [aria-current]'); if (rail && cur && rail.scrollWidth > rail.clientWidth) rail.scrollLeft = cur.offsetLeft - (rail.clientWidth - cur.offsetWidth) / 2; }
   $('.done-btn').addEventListener('click', (e) => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; setDone(id, on); e.currentTarget.setAttribute('aria-pressed', on); e.currentTarget.textContent = on ? '✓ Done' : 'Mark this topic done'; toast(on ? 'Topic marked done. One more lap segment.' : 'Marked as not done.'); });
   const box = $('#tab');
   if (tab === 'learn') learnTab(box, data, t);
@@ -531,7 +532,7 @@ async function mockRun() {
   if (!run || run.finished) { location.replace('#/mock'); return; }
   const qs = await mockQuestions(run), P = PAPERS[run.p];
   // the mock keeps its own answers: stored in run.answers, not in the topic answers
-  view.innerHTML = `<div class="wrap ${P.cls}"><div class="panel mock-head"><span><b>${P.short} mock</b> · ${MOCK_MARKS} marks</span><span class="time" aria-live="off"></span><button class="btn main small" type="button" data-finish>Finish and mark</button></div>
+  view.innerHTML = `<div class="wrap ${P.cls}"><h1 class="sr">${P.short} mock</h1><div class="panel mock-head"><span><b>${P.short} mock</b> · ${MOCK_MARKS} marks</span><span class="time" aria-live="off"></span><button class="btn main small" type="button" data-finish>Finish and mark</button></div>
     <div class="panel prose" id="mock-paper"><p style="color:var(--ink-2)">Answer every question. For multiple-choice questions pick one answer. The clock is a guide: it does not stop you.</p>
     ${qs.map((x) => x.mc ? `<div class="xq mock-q" data-i="${x.n - 1}"><div class="xq-head"><span class="qn">${x.n}</span><span class="chip">Multiple choice</span><span class="marks">[1 mark]</span></div><div class="xq-q">${rich(x.q.q)}</div>
         <div class="opts">${x.order.map((o, j) => `<button class="opt${run.answers[x.n - 1] === o ? ' picked' : ''}" type="button" data-o="${o}" aria-pressed="${run.answers[x.n - 1] === o}"><span class="k">${LETTERS[j]}</span><span>${rich(x.q.o[o])}</span></button>`).join('')}</div></div>`
