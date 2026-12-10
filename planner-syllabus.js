@@ -109,7 +109,8 @@
       12: ['Living standards', 'Poverty', 'Population', 'Differences in development between countries'],
       13: ['Specialisation and free trade', 'Globalisation and trade restrictions'],
       14: ['Foreign exchange rates', 'Current account of the balance of payments'] } },
-    business: { groups: [[0, '1 Understanding business activity'], [3, '2 People in business'], [7, '3 Marketing'], [10, '4 Operations management'], [13, '5 Financial information and decisions'], [17, '6 External influences on business activity']], off: [17, 18, 19] },
+    business: { groups: [[0, '1 Understanding business activity'], [3, '2 People in business'], [7, '3 Marketing'], [10, '4 Operations management'], [13, '5 Financial information and decisions'], [17, '6 External influences on business activity']], off: [17, 18, 19], subs: {
+      5: ['Recruitment: the stages, internal and external', 'Selection, interviews and employment contracts', 'Legal controls over employment', 'Induction, on-the-job and off-the-job training'] } },   // the HR lesson on the Business site (2.1)
     sociology: { groups: [[0, 'Paper 1'], [3, 'Paper 2'], [6, 'Extension']], off: [6] },   // Media is not examined at IGCSE (the Fresh site says so)
     pe: { groups: [[0, 'Paper 1'], [7, 'Paper 2'], [11, 'Both papers'], [12, PRACTICAL]], subs: {   // AQA 8582, the topics of the Fresh PE site
       0: ['The skeletal system', 'Joints and movement'],

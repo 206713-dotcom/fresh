@@ -77,7 +77,7 @@ window.FRESH_REVISION_SUBJECTS = [
   { id: 'business', name: 'Business Studies', code: '0264', hue: '#c99a12', url: 'subjects/business.html', cam: 'business-0264',
     papers: ['Paper 1 (short answer and data response)', 'Paper 2 (case study)'],
     topics: ['Business activity, sectors and enterprise', 'Types of business organisation', 'Business objectives and stakeholders', 'Motivating employees', 'Organisation and management',
-      'Recruitment, selection and training', 'Communication', 'Marketing, competition and the customer', 'Market research', 'The marketing mix | 2', 'Production and productivity',
+      'Human resource management: recruitment, selection, contracts and training', 'Communication', 'Marketing, competition and the customer', 'Market research', 'The marketing mix | 2', 'Production and productivity',
       'Costs, scale and break-even', 'Quality and location decisions', 'Sources of finance', 'Cash-flow forecasting and working capital', 'Income statements and statements of financial position',
       'Analysing accounts: ratios', 'Economic issues and government policy', 'Environmental and ethical issues', 'International business and exchange rates'] },
   { id: 'sociology', name: 'Sociology', code: '0495', hue: '#d1495b', url: 'subjects/sociology.html', cam: 'sociology-0495',
