@@ -44,7 +44,7 @@ const LitVideo = (() => {
       ]},
     ];
     if (data.check?.length) chapters.push({t: "Your turn", sub: `${data.check.length} questions. Pause the video and decide before the answer appears.`,
-      s: data.check.map(([q, opts, ai, why]) => ({k: "q", q, opts, ai, w: why ? String(why).replace(/^Why:\s*/i, "") : ""}))});
+      s: data.check.map(([q, opts, ai, why]) => ({k: "q", q, opts, ai, w: why ? String(why).replace(/^Why:\s*/i, "").replace(/^./, c => c.toUpperCase()) : ""}))});
     const exam = [];
     if (data.think) exam.push({k: "tip", h: "Plan this exam question", p: data.think});
     if (data.link) exam.push({k: "tip", link: 1, h: "Link it to the whole " + whole, p: data.link});
@@ -202,11 +202,18 @@ const LitVideo = (() => {
   // the four answer cards for a question, laid out once per scene
   function qLayout(g, s) {
     if (s._q) return s._q;
-    const qo = {px: s.q.length > 120 ? 24 : 28, max: 820, lh: (s.q.length > 120 ? 24 : 28) * 1.3};
-    const qh = measure(g, s.q, qo), top = 108 + qh + 22, room = H - top - 36;
-    let px = 20, cardH = 0;
-    for (; px > 13; px--) { cardH = Math.max(...s.opts.map(o => measure(g, o, {px, max: 330, lh: px * 1.3}))) + 26; if (cardH * 2 + 12 <= room * (s.phase ? 0.62 : 1)) break; }
-    s._q = {qo, top, px, cardH, cards: s.opts.map((o, j) => ({x: j % 2 ? 490 : 60, y: top + Math.floor(j / 2) * (cardH + 12), w: 410, h: cardH, o}))};
+    const qpx = s.q.length > 120 ? 26 : 30, qo = {px: qpx, max: 820, lh: qpx * 1.28};
+    const qh = measure(g, s.q, qo);
+    let px = 24, cardH = 0, whyPx = 21, whyH = 0;
+    for (; px > 14; px--) {
+      cardH = Math.max(76, Math.max(...s.opts.map(o => measure(g, o, {px, max: 330, lh: px * 1.3}))) + 30);
+      whyPx = Math.min(21, px);
+      whyH = s.w ? measure(g, s.w, {px: whyPx, max: 790, lh: whyPx * 1.35}) + 52 : 0;
+      if (qh + 24 + cardH * 2 + 12 + (whyH ? whyH + 16 : 0) <= H - 104) break;
+    }
+    const block = qh + 24 + cardH * 2 + 12 + (whyH ? whyH + 16 : 0);
+    const qy = Math.max(106, 84 + (H - 104 - block) / 2), top = qy + qh + 24;
+    s._q = {qo, qy, top, px, cardH, whyPx, whyH, cards: s.opts.map((o, j) => ({x: j % 2 ? 490 : 60, y: top + Math.floor(j / 2) * (cardH + 12), w: 410, h: cardH, o}))};
     return s._q;
   }
 
@@ -302,24 +309,25 @@ const LitVideo = (() => {
     q(g, s, u, t, T, v) {
       backdrop(g, v, s, T); topbar(g, v, s, u);
       const L = qLayout(g, s), answer = !!s.phase;
-      text(g, answer ? `QUESTION ${s.qi} OF ${s.qt} · THE ANSWER` : `YOUR TURN · QUESTION ${s.qi} OF ${s.qt}`, 60, 80, {px: 14, wt: 600, col: answer ? COL.green : COL.pink});
-      text(g, s.q, 60, 106, L.qo);
+      text(g, answer ? `QUESTION ${s.qi} OF ${s.qt} · THE ANSWER` : `YOUR TURN · QUESTION ${s.qi} OF ${s.qt}`, 60, L.qy - 26, {px: 14, wt: 600, col: answer ? COL.green : COL.pink});
+      text(g, s.q, 60, L.qy, L.qo);
       L.cards.forEach((c, j) => {
         const right = j === s.ai, enter = answer ? 1 : sg(u, 0.04 + j * 0.05, 0.12 + j * 0.05);
         const dim = answer && !right ? 1 - 0.62 * sg(u, 0, 0.12) : 1;
         const glow = answer && right ? sg(u, 0, 0.12) : 0;
         g.save(); g.globalAlpha = dim;
         glass(g, c.x, c.y + (1 - enter) * 12, c.w, c.h, enter, {r: 16, fill: glow ? `rgba(85,220,146,${0.1 + glow * 0.16})` : "rgba(7,26,15,.62)", stroke: glow ? COL.green : answer ? COL.line : "rgba(255,143,194,.4)", lw: glow ? 2.5 : 1.5});
-        numberBadge(g, c.x + 26, c.y + 13 + L.px * 0.66 + (1 - enter) * 12, 14, glow ? "✓" : "ABCD"[j], glow ? COL.green : answer ? "rgba(255,255,255,.18)" : COL.pink, "#0b2416", enter);
-        text(g, c.o, c.x + 52, c.y + 13 + (1 - enter) * 12, {px: L.px, max: 340, lh: L.px * 1.3, a: enter});
+        const th = measure(g, c.o, {px: L.px, max: 330, lh: L.px * 1.3}), ty = c.y + (c.h - th) / 2 + (1 - enter) * 12;
+        numberBadge(g, c.x + 30, c.y + c.h / 2 + (1 - enter) * 12, 16, glow ? "✓" : "ABCD"[j], glow ? COL.green : answer ? "rgba(255,255,255,.18)" : COL.pink, "#0b2416", enter);
+        text(g, c.o, c.x + 60, ty, {px: L.px, max: 330, lh: L.px * 1.3, a: enter});
         g.restore();
       });
-      if (!answer) { ring(g, u, s.d, COL.pink, W - 74, 100, 26); return; }
+      if (!answer) { ring(g, u, s.d, COL.pink, W - 74, L.qy - 8, 26); return; }
       if (s.w) {
-        const y = L.cards[3].y + L.cardH + 16, a = sg(u, 0.12, 0.25), px = fit(g, [s.w], {px: 20, max: 790, k: 1.35}, H - 24 - y - 30);
-        glass(g, 60, y, 840, H - 20 - y, a, {r: 16, fill: "rgba(85,220,146,.08)", stroke: "rgba(85,220,146,.35)"});
-        text(g, "WHY", 84, y + 12, {px: 13, wt: 600, col: COL.green, a});
-        text(g, s.w, 84, y + 32, {px, max: 790, lh: px * 1.35, a});
+        const y = L.cards[3].y + L.cardH + 16, a = sg(u, 0.12, 0.25);
+        glass(g, 60, y, 840, L.whyH, a, {r: 16, fill: "rgba(85,220,146,.1)", stroke: "rgba(85,220,146,.4)"});
+        text(g, "WHY", 84, y + 14, {px: 13, wt: 600, col: COL.green, a});
+        text(g, s.w, 84, y + 34, {px: L.whyPx, max: 790, lh: L.whyPx * 1.35, a});
       }
     },
     tip(g, s, u, t, T, v) {
