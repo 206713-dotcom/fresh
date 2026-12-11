@@ -2,7 +2,8 @@ import { banks, writtenBank, writtenMarks } from './bank.mjs';
 import { pythonModels } from './python-models.mjs';
 import { books } from './skills.mjs';
 import { wireCodeEditor } from './editor.mjs';
-import { markAnswer } from './marking.mjs?v=qwen3-3';
+import { markAnswer } from './marking.mjs?v=qwen3-9';
+import { markPoints } from './mark-points.mjs?v=6';
 
 // marked by the on-device AI: answer boxes stay locked until it is downloaded (fresh-ai-gate.js)
 window.FreshAIGate?.essay('Computer Science', 'textarea[data-ai-answer], [data-ai-mark]');
@@ -186,7 +187,7 @@ function questionView(task, coding, language) {
     try {
       const result = await markAnswer({
         subject: 'computer-science', prompt: task.prompt, criteria: task.criteria,
-        example: model, target: coding ? 'Paper 2 scenario algorithm written in ' + language + '.' : 'Extended written answer.'
+        example: model, points: coding ? undefined : markPoints[task.id], target: coding ? 'Paper 2 scenario algorithm written in ' + language + '.' : 'Extended written answer.'
       }, answer, (message) => { status.textContent = message; });
       if (draft.input.value.trim() !== answer) {
         status.textContent = 'Your draft changed during marking. Submit it again for updated feedback.';

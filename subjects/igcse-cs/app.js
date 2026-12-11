@@ -538,7 +538,7 @@ function render(focus = false) {
   if (route.page === 'exam') {
     const work = document.getElementById('cs-practice-work');
     const section = route.section;
-    import('./exam/practice.mjs?v=ai-gate').then(({mountPractice}) => {
+    import('./exam/practice.mjs?v=ai-gate-3').then(({mountPractice}) => {
       if (!work.isConnected) return;
       work.replaceChildren();
       mountPractice(work, section);

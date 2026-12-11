@@ -355,7 +355,7 @@ button:focus-visible{outline:3px solid #8fb39f;outline-offset:2px}
      FreshAIGate.essay('History', 'textarea[data-x], [data-x-mark]') */
   const ESSAY = { base: 'Qwen3-4B', sizeMB: 2263 };
   const essay = (subject, lock) => webllm({ id: 'fresh-marker', base: ESSAY.base, sizeMB: ESSAY.sizeMB, subject, lock, noPhones: true,
-    note: 'Chemistry, Computer Science, Coordinated Science, English Language, English Literature and History share this one download.',
+    note: 'Chemistry, Computer Science, Coordinated Science, Economics, Business, English Language, English Literature and History share this one download.',
     without: 'Mark it yourself with the mark scheme and the self-marking guide on the page.' });
 
   root.FreshAIGate = { create, get: id => gates.get(id) || null, webllm, essay, ESSAY, webllmCached, webllmModel, webllmBlocked, webgpu, isPhone };

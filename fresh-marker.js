@@ -30,7 +30,7 @@
     if (!gateObj) {
       gateObj = G.webllm({
         id: 'fresh-marker', base: BASE, sizeMB: SIZE_MB, noPhones: true,
-        subject: o.subject, note: o.note || 'Chemistry, Computer Science, Coordinated Science, English Language, English Literature and History share this one download.',
+        subject: o.subject, note: o.note || 'Chemistry, Computer Science, Coordinated Science, Economics, Business, English Language, English Literature and History share this one download.', intro: o.intro, waiting: o.waiting,
         fallback: o.fallback || 'by key words from the mark scheme', without: o.without, lock: o.lock || ''
       });
       gateObj.on(g => {
@@ -49,7 +49,7 @@
   const pending = new Map();
   function spawn() {
     if (worker) return worker;
-    worker = new Worker(HERE + 'fresh-marker-worker.mjs?v=4', { type: 'module' });
+    worker = new Worker(HERE + 'fresh-marker-worker.mjs?v=8', { type: 'module' });
     worker.onmessage = ({ data }) => {
       if (data.id != null && pending.has(data.id)) { const p = pending.get(data.id); pending.delete(data.id); data.error ? p.no(new Error(data.error)) : p.yes('text' in data ? data.text : data.pYes); return; }
       if (loadP && loadP.watch) loadP.watch(data);
@@ -83,11 +83,12 @@
     const lp = x => Math.log(Math.max(1e-9, x));
     return { text: p >= 0.5 ? 'yes' : 'no', top: [{ yes: lp(p), no: lp(1 - p) }] };
   }
-  // a free reply to a conversation (messages: [{ role, content }]); resolves the text
+  // a free reply to a conversation (messages: [{ role, content }]); resolves the text. o.think lets the model reason
+  // first (Qwen3's thinking; slower, and the reasoning is dropped from the text)
   async function chat(messages, o) {
     await load();
     const id = ++nextId;
-    return new Promise((yes, no) => { pending.set(id, { yes, no }); spawn().postMessage({ type: 'chat', id, messages, max_tokens: o && o.max_tokens }); });
+    return new Promise((yes, no) => { pending.set(id, { yes, no }); spawn().postMessage({ type: 'chat', id, messages, max_tokens: o && o.max_tokens, think: !!(o && o.think) }); });
   }
   // how a mark-scheme point is put to the model, and how its reply is read (the markers' "reader")
   const reader = {

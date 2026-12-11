@@ -1,5 +1,6 @@
 import { MLCEngine } from 'https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.86/+esm';
 import { validateFeedback, withoutInstructions } from './marking.mjs?v=qwen3-3';
+import { pointCheck } from '../../fresh-point-check.mjs?v=3';
 
 // the model: FreshAIGate.ESSAY in fresh-ai-gate.js downloads the same one before a student can answer
 const BASE = 'Qwen3-4B';
@@ -35,6 +36,69 @@ const schema = {
 };
 
 let engine;
+
+// mark points, one list per criterion (task.points), or else the reference answer's sentences shared out to the
+// criteria in order by their marks, each checked yes or no by the same model; with task.points a criterion's mark is
+// the points earned, otherwise the higher of that and its overall mark; never above its cap
+/* A point about one of a contrasting pair (linear or binary search, lossy or lossless compression) is earned only by
+   words said about that one: "binary search checks every item one at a time" does not earn "linear search checks each
+   item in turn". The pairs are read from the points themselves: two-word names that share their second word. A
+   sentence or clause that names neither keeps the one named before it (it, this). */
+const lower = text => String(text).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+const SKIP = new Set('the and that this with from each every item items data than more less only when then which will into have does done they them their there what about'.split(' '));
+const stem = word => word.replace(/(ing|ed|es|s)$/, '');
+// the second word of a name is a noun (search, compression), not what it does (is, sends, stores)
+const VERB = /^(is|are|was|were|has|have|can|will|does|uses|sends|stores|takes|gets|makes|gives|holds|reads|keeps|needs|works)$|ed$/;
+function rivals(all) {
+  const names = [...new Set(all.map(text => lower(text).replace(/^the /, '').split(' ').slice(0, 2).join(' ')))]
+    .filter(name => /^[a-z]+ [a-z]{4,}$/.test(name) && !VERB.test(name.split(' ')[1]));
+  return names.filter(name => names.some(other => other !== name && other.split(' ')[1] === name.split(' ')[1]));
+}
+function pinned(answer, alternative, pairs) {
+  const name = pairs.find(pair => lower(alternative).replace(/^the /, '').startsWith(pair));
+  if (!name) return true;
+  const others = pairs.filter(pair => pair !== name && pair.split(' ')[1] === name.split(' ')[1]);
+  const want = lower(alternative).replace(/^the /, '').slice(name.length).split(' ').filter(word => word.length > 2 && !SKIP.has(word)).map(stem);
+  // one shared word is too little to call it a swap
+  if (want.length < 2) return true;
+  let current = '';
+  const said = { [name]: false }, rival = { value: false };
+  for (const clause of String(answer).split(/[.;!?]|,|\band\b|\bbut\b|\bwhereas\b|\bwhile\b/i)) {
+    const text = lower(clause);
+    const at = pair => { const i = text.indexOf(pair.split(' ')[0]); return i < 0 ? -1 : i; };
+    const here = [name, ...others].filter(pair => at(pair) >= 0).sort((a, b) => at(a) - at(b));
+    if (here.length) current = here[here.length - 1];
+    if (!current) continue;
+    const hits = new Set(text.split(' ').map(stem).filter(word => want.includes(word))).size;
+    if (hits && current === name) said[name] = true;
+    if (hits >= 2 && current !== name) rival.value = true;
+  }
+  return said[name] || !rival.value;
+}
+async function withPoints(result, criteria, example, answer, given) {
+  const pairs = given ? rivals(given.flat(2)) : [];
+  const points = String(example).split(/(?<=[.!?])\s+/).map(text => text.trim()).filter(text => text.length > 8);
+  let next = 0;
+  const criteriaOut = [];
+  for (const [index, entry] of result.criteria.entries()) {
+    const cap = criteria[index][1];
+    const mine = Array.isArray(given?.[index]) ? given[index] : points.slice(next, index === criteria.length - 1 ? points.length : next + cap);
+    if (!given) next += mine.length;
+    const earned = [];
+    for (const point of mine) {
+      if (earned.length >= cap) break;
+      for (const alternative of [].concat(point)) {
+        if (pinned(answer, alternative, pairs) && (await pointCheck(engine, answer, alternative)) >= 0.5) { earned.push(alternative); break; }
+      }
+    }
+    // a written mark scheme decides the mark; the reference answer's sentences can only add to the overall reading
+    const mark = Math.min(cap, given ? earned.length : Math.max(entry.mark, earned.length));
+    if (mark === entry.mark) criteriaOut.push(entry);
+    else if (mark > entry.mark) criteriaOut.push({ ...entry, mark, comment: entry.comment + ' Credited: ' + earned.join('; ') + '.' });
+    else criteriaOut.push({ ...entry, mark, evidence: mark ? entry.evidence : '', comment: mark ? 'Credited: ' + earned.join('; ') + '.' : 'No mark-scheme point for this part is stated clearly.' });
+  }
+  return { ...result, criteria: criteriaOut, total: criteriaOut.reduce((sum, item) => sum + item.mark, 0) };
+}
 // Qwen3 may open with an empty <think></think> before its answer
 const withoutThinking = (text = '') => text.replace(/^\s*<think>[\s\S]*?<\/think>\s*/, '');
 let ready = false;
@@ -108,7 +172,11 @@ self.onmessage = async ({ data: { task, answer, mode } }) => {
         parsed.criteria?.forEach((entry, index) => {
           if (Number.isInteger(entry?.mark)) entry.mark = Math.max(0, Math.min(criteria[index][1], entry.mark));
         });
-        self.postMessage({ result: validateFeedback(parsed, task, answer) });
+        let result = validateFeedback(parsed, task, answer);
+        // a Computer Science written answer is also checked point by point against the reference answer (one mark per point):
+        // the overall reading tends to miss a single correct point said briefly
+        if (subject === 'computer-science' && example && !/algorithm/i.test(target || '')) result = await withPoints(result, criteria, example, answer, task.points);
+        self.postMessage({ result });
         return;
       } catch (error) {
         if (attempt) throw error;

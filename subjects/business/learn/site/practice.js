@@ -263,8 +263,19 @@
   }
   const MB = b => Math.round((b || 0) / 1e6);
   const INTRO = 'Answers are marked on your device with the Cambridge 0264 rules: knowledge, application, analysis and evaluation. Nothing is sent anywhere.';
+  function paintShared(card) {
+    const g = window.FreshMarker.gate().state(), on = window.FreshScheme.usable(), busy = g.phase === 'downloading', A = ai();
+    card.dataset.state = on ? 'ready' : busy ? 'loading' : 'missing';
+    card.querySelector('[data-ai-title]').textContent = on ? 'The AI marker is ready' : busy ? 'Downloading the AI marker…' : 'Instant marking is ready. Download the AI marker for marking against the mark scheme.';
+    card.querySelector('[data-ai-note]').textContent = on ? 'It reads each answer against the mark scheme for knowledge, application, analysis and evaluation, on this device. Choose Instant for quicker marks.'
+      : 'One download of about 2.3 GB, shared with Chemistry, Computer Science, Coordinated Science, Economics, English and History. Instant marking works meanwhile.';
+    const dl = card.querySelector('[data-ai-download]'); dl.hidden = on; dl.textContent = busy ? 'Show progress' : 'Download the AI marker (2.3 GB)';
+    const mode = card.querySelector('[data-ai-mode]'); mode.hidden = !on || !A; if (on && A) [...mode.children].forEach(b => b.classList.toggle('is-on', b.dataset.v === (A.getMode() === 'instant' ? 'instant' : 'local')));
+    ['[data-ai-cancel]', '[data-ai-remove]', '[data-ai-size]', '.ai-bar', '[data-ai-meter]'].forEach(s => { const el = card.querySelector(s); if (el) el.hidden = true; });
+  }
   function paint(root) {
-    const card = root && root.querySelector('[data-ai]'); if (!card) return; const A = ai(), st = A ? A.state() : null;
+    const card = root && root.querySelector('[data-ai]'); if (!card) return; if (shared) return paintShared(card);
+    const A = ai(), st = A ? A.state() : null;
     const readyAI = !!(A && A.isReady()), loading = !!(A && A.isLoading());
     const dev = A && typeof A.device === 'function' ? A.device() : null;
     const blocked = !readyAI && !loading && st && st.errorKind === 'unsupported';
@@ -309,9 +320,27 @@
   /* The download itself goes through Fresh's shared pop-up (fresh-ai-gate.js): size, one time, progress, Try again.
      Answers do not wait for it: Instant marking works without the local AI. */
   let gate = null;
+  // a device that can run Fresh's shared AI marker (WebGPU, not a phone) uses it instead of Business' own: it marks
+  // against the mark scheme's assessment objectives (fresh-scheme-marker.js) and agrees with the examiner more often
+  let shared = false;
+  const sharedChoice = (window.FreshMarker && window.FreshScheme && window.FreshAIGate
+    ? window.FreshAIGate.webllmBlocked({ noPhones: true }).then(why => !why, () => false) : Promise.resolve(false)).then(use => {
+      shared = use;
+      if (use) {
+        gate = window.FreshMarker.mount({ subject: 'Business',
+          intro: 'Your answers are already marked instantly with the Cambridge rules. The AI marker reads each answer against the mark scheme for knowledge, application, analysis and evaluation.',
+          waiting: 'You can keep this open, or hide it and keep answering: Instant marking works meanwhile.',
+          without: 'Your answers are still marked instantly with the Cambridge rules.' });
+        gate.on(() => subs.forEach(f => { try { f(); } catch (e) { } }));
+      }
+      subs.forEach(f => { try { f(); } catch (e) { } });
+      return use;
+    });
+  // the shared marker marks this answer: it is there, and the student has not chosen Instant
+  const sharedOn = () => shared && window.FreshScheme.usable() && !(ai() && ai().getMode && ai().getMode() === 'instant');
   const savedOnDevice = () => { const A = ai(), st = A && A.state(), dev = A && typeof A.device === 'function' ? A.device() : null; return !!(A && (A.isReady() || (dev && dev.cached) || ((st && st.cachedBytes) || 0) >= 639e6)); };
   function bizGate() {
-    if (gate || !window.FreshAIGate) return gate;
+    if (gate || shared || !window.FreshAIGate) return gate;
     gate = window.FreshAIGate.create({
       id: 'business-marker', subject: 'Business', sizeMB: 639,
       note: 'It is Business’ own marker, trained on Cambridge 0264 answers.',
@@ -353,6 +382,7 @@
       if (e.target.closest('[data-ai-download]')) {
         const A = ai();
         if (!A) return;
+        if (shared) { if (!window.FreshScheme.usable()) gate.open(); f(); return; }
         // not on this device yet: the shared pop-up explains the download and shows its progress
         if (!savedOnDevice() && bizGate()) { bizGate().open(); return; }
         const consent = localStorage.getItem('biz.ai_consent');
@@ -575,7 +605,7 @@
     const localNote = !r.isAiEvaluated && localRequested
       ? `<p style="margin:0"><small>Marked by the Instant Examiner — local AI: ${esc(r.localAiNote || '')}</small></p>` : '';
     /* Who marked it, in one short line, plus the offer to mark again locally. */
-    const readyLocal = !!(ai() && typeof ai().isReady === 'function' && ai().isReady());
+    const readyLocal = shared ? window.FreshScheme.usable() : !!(ai() && typeof ai().isReady === 'function' && ai().isReady());
     const byline = r.isAiEvaluated
       ? 'Marked by Local AI, on this device'
       : 'Marked by Instant Examiner, a rules-based marker' + (readyLocal ? '' : ' (the local AI is not loaded yet)');
@@ -677,10 +707,11 @@
       if (!answer) { st.textContent = 'Write an answer first.'; ta.focus(); return; }
       cancelDraft(card.dataset.wq);
       const all = saved(); all[card.dataset.wq] = { answer, at: Date.now() }; store.set('biz.written', all);
-      btn.disabled = true; st.textContent = ai() && ai().isReady() && ai().getMode() !== 'instant' ? 'The local AI is marking your answer… this can take a minute.' : 'Marking…';
+      btn.disabled = true; st.textContent = sharedOn() || (ai() && ai().isReady() && ai().getMode() !== 'instant') ? 'The AI is marking your answer… this can take a minute.' : 'Marking…';
       const tm = timerOf(card); if (tm) { tm.dataset.bpRunning = '0'; paintClock(tm); }
       try {
-        await load(); const r = await Promise.resolve(EC.autoMark(payload(sc, q, paper, answer))); if (!r) throw new Error('The answer could not be marked.');
+        await load(); const pl = payload(sc, q, paper, answer);
+        const r = (sharedOn() && await window.FreshScheme.business(pl, m => { st.textContent = m; })) || await Promise.resolve(EC.autoMark(pl)); if (!r) throw new Error('The answer could not be marked.');
         card.querySelector('.wq-result').innerHTML = resultHtml(r, q, writingCheck(provenance.get(ta), answer, ta.value)); st.textContent = '';
         paintResultMarks(card);
         if (window.BizExaminerPanel && typeof window.BizExaminerPanel.update === 'function') {
