@@ -14,7 +14,7 @@ export function markHistory(task, answer, onProgress = () => {}) {
 
 function runMarker(task, answer, onProgress) {
   return new Promise((resolve, reject) => {
-    worker ??= new Worker(new URL('./history-mark-worker.mjs?v=qwen3-2', import.meta.url), { type: 'module' });
+    worker ??= new Worker(new URL('./history-mark-worker.mjs?v=qwen3-3', import.meta.url), { type: 'module' });
     function finish(error, result, restart = false) {
       clearTimeout(timeout);
       worker.onmessage = null;

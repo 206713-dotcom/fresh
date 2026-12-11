@@ -6,6 +6,7 @@
 // Messages in:  { type: 'load', model }                       -> { loaded, total } / { phase: 'loading', ratio } ... { ready }
 //               { type: 'check', id, question, answer, claim } -> { id, pYes } or { id, error }
 //               { type: 'chat', id, messages, max_tokens, think } -> { id, text } or { id, error }   (a free answer, e.g. Literature's essay marking)
+//               an error has lost: true when the graphics device was lost; the next load loads the model again
 // load may give ctx, the longest prompt plus answer in tokens (4096 if not given; Literature asks for 8192)
 import { MLCEngine } from 'https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.86/+esm';
 import { downloadWeights, reloadRetry, friendly } from './fresh-webllm-weights.mjs';
@@ -13,6 +14,14 @@ import { pointCheck } from './fresh-point-check.mjs?v=3';
 
 
 let engine = null, loading = null, queue = Promise.resolve();
+// the graphics device can be lost (a driver reset, or the GPU busy with something else): the engine is dead then, so it
+// is dropped and the page loads it again from the saved weights (lost: true in the reply)
+const LOST = /instance|disposed|device.*lost|lost.*device|gpudevice|mapasync/i;
+function fail(id, e) {
+  const lost = LOST.test(String(e && e.message || e));
+  if (lost) { try { engine && engine.unload && engine.unload(); } catch (x) { } engine = null; }
+  self.postMessage({ id, error: friendly(e), lost });
+}
 function load(model, ctx) {
   if (engine) return Promise.resolve();
   if (loading) return loading;
@@ -38,7 +47,7 @@ self.onmessage = ({ data }) => {
         const r = await engine.chat.completions.create({ messages: data.messages, max_tokens: data.max_tokens || 600, temperature: 0, extra_body: { enable_thinking: !!data.think } });
         const text = String(r.choices[0]?.message?.content || '').replace(/^\s*<think>[\s\S]*?<\/think>\s*/, '').trim();
         self.postMessage({ id: data.id, text });
-      } catch (e) { self.postMessage({ id: data.id, error: friendly(e) }); }
+      } catch (e) { fail(data.id, e); }
     });
     return;
   }
@@ -48,7 +57,7 @@ self.onmessage = ({ data }) => {
       try {
         if (!engine) throw new Error('The AI marker is not loaded.');
         self.postMessage({ id: data.id, pYes: await pointCheck(engine, data.answer, data.claim) });
-      } catch (e) { self.postMessage({ id: data.id, error: friendly(e) }); }
+      } catch (e) { fail(data.id, e); }
     });
   }
 };

@@ -102,7 +102,10 @@ async function withPoints(result, criteria, example, answer, given) {
 // Qwen3 may open with an empty <think></think> before its answer
 const withoutThinking = (text = '') => text.replace(/^\s*<think>[\s\S]*?<\/think>\s*/, '');
 let ready = false;
-self.onmessage = async ({ data: { task, answer, mode } }) => {
+// the graphics device can be lost (a driver reset, or the GPU busy with something else): the engine is dead then, so it
+// is loaded again from the saved weights and the answer is marked once more
+const LOST = /instance|disposed|device.*lost|lost.*device|gpudevice|mapasync/i;
+self.onmessage = async ({ data: { task, answer, mode, retried } }) => {
   const progress = message => self.postMessage({ progress: message });
   try {
     if (!ready) {
@@ -183,6 +186,11 @@ self.onmessage = async ({ data: { task, answer, mode } }) => {
       }
     }
   } catch (error) {
+    if (LOST.test(String(error && error.message)) && !retried) {
+      try { engine && engine.unload && engine.unload(); } catch (e) { }
+      ready = false;
+      return self.onmessage({ data: { task, answer, mode, retried: true } });
+    }
     const message = /quota/i.test(error.message)
       ? 'The browser has too little storage for the model download.'
       : error.message;

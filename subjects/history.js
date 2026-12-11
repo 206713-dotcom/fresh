@@ -6,7 +6,7 @@ import { paperFourModels } from './history-paper-four-models.js';
 import { skillMarking } from './history-skills-marking.js';
 import { core, depths, prescribed } from './history-content.js';
 import { modelAnswers, questions } from './history-practice.js';
-import { markHistory } from './history-marker.js?v=qwen3-2';
+import { markHistory } from './history-marker.js?v=qwen3-3';
 
 window.FreshAIGate?.essay('History', 'textarea[data-ai-answer], [data-ai-mark]');
 import { levelsFor, makeHistoryTask } from './history-mark-rubric.mjs';

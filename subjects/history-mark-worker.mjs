@@ -59,7 +59,10 @@ async function init() {
   engine = model;
 }
 
-self.onmessage = async ({ data: { task, answer } }) => {
+// the graphics device can be lost (a driver reset, or the GPU busy with something else): the engine is dead then, so it
+// is loaded again from the saved weights and the answer is marked once more
+const LOST = /instance|disposed|device.*lost|lost.*device|gpudevice|mapasync/i;
+self.onmessage = async ({ data: { task, answer, retried } }) => {
   try {
     if (!engine) await init();
     progress('Marking on this device…');
@@ -90,6 +93,11 @@ self.onmessage = async ({ data: { task, answer } }) => {
       }
     }
   } catch (error) {
+    if (LOST.test(String(error && error.message)) && !retried) {
+      try { engine && engine.unload && engine.unload(); } catch (e) { }
+      engine = null;
+      return self.onmessage({ data: { task, answer, retried: true } });
+    }
     self.postMessage({ error: /quota/i.test(error.message)
       ? 'There is too little browser storage to download the model.'
       : error.message });
