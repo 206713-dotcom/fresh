@@ -49,7 +49,7 @@
     e: 'Taking the initial direction as positive, the change is (−mv) − (+mv) = −2mv: size 2mv.' } ],
 'al-equilibrium': [
   { q: 'What must be true for a rigid body to be in equilibrium?',
-    o: ['The resultant force is zero', 'The resultant moment about any point is zero', 'The resultant force and the resultant moment are both zero', 'The body is at rest'], a: 2,
+    o: ['The resultant force on it is zero, whatever the forces’ lines of action', 'The resultant moment about any point is zero, whatever the forces add up to', 'The resultant force and the resultant moment are both zero', 'The body is at rest, with no part of it moving at all'], a: 2,
     w: ['Zero resultant force is not enough: two equal and opposite forces along different lines still make the body spin.', 'Zero moment is not enough either: the body could still accelerate in a straight line.', '', 'A body moving at constant velocity without rotating is also in equilibrium.'],
     e: 'Equilibrium needs no linear acceleration (zero resultant force) and no angular acceleration (zero resultant moment).' },
   { q: 'A couple is a pair of equal and opposite parallel forces whose lines of action do not coincide. What does a couple produce?',
@@ -85,7 +85,7 @@
     e: 'The Young modulus is stress ÷ strain. Dividing out the area and the length makes it a property of the material, not of the particular sample.' } ],
 'al-waves': [
   { q: 'The amplitude of a wave is doubled. What happens to its intensity?',
-    o: ['It doubles', 'It becomes four times as large', 'It stays the same', 'It halves'], a: 1,
+    o: ['It doubles, like the amplitude', 'It becomes four times as large', 'It stays the same as before', 'It halves, because it spreads out'], a: 1,
     w: ['Intensity is not proportional to amplitude.', '', 'A larger amplitude carries more energy.', 'A larger amplitude never means less power.'],
     e: 'Intensity is proportional to amplitude squared, so doubling the amplitude gives four times the intensity.' },
   { q: 'Two points on a progressive wave are half a wavelength apart. What is their phase difference?',
@@ -98,7 +98,7 @@
     w: ['The sound gets louder as it nears, but the shift in frequency depends on the speed, not on the distance.', '', 'Relative motion along the line between you changes the frequency received.', 'Lower frequency is heard when the source moves away.'],
     e: 'The Doppler shift depends on the source’s velocity towards the observer. At steady speed straight towards you, the shift is constant; the pitch drops only as it passes.' },
   { q: 'Why does a moving source produce a Doppler shift?',
-    o: ['The waves travel faster when the source moves', 'The source vibrates faster when it moves', 'Each wavefront is emitted from a position closer to the one ahead, so the waves in front are bunched together', 'The amplitude of the waves increases'], a: 2,
+    o: ['The waves travel faster in front of a moving source, because it pushes on the medium, so more of them pass each second', 'The source vibrates faster when it moves, so it gives out more waves each second', 'Each wavefront is emitted from a position closer to the one ahead, so the waves in front are bunched together', 'The amplitude of the waves in front increases, because the moving source pushes harder on the medium ahead of it'], a: 2,
     w: ['The wave speed is set by the medium and is unchanged.', 'The source emits the same number of waves each second as when it is at rest.', '', 'Amplitude affects loudness, not frequency.'],
     e: 'The source moves between emitting one wavefront and the next, so the wavelength ahead of it is shortened. At the same wave speed, a shorter wavelength means a higher frequency received.' } ],
 'al-polarisation': [
@@ -121,11 +121,11 @@
     e: 'Diffraction is greatest when the gap width is close to the wavelength. That is why sound, with wavelengths of about a metre, bends through doorways while light does not.' } ],
 'al-interference': [
   { q: 'In Young’s double-slit experiment, what is the path difference from the two slits to a dark fringe?',
-    o: ['A whole number of wavelengths', 'A whole number of wavelengths plus half a wavelength', 'Zero', 'Any value'], a: 1,
+    o: ['A whole number of wavelengths, so the waves meet in step', 'A whole number of wavelengths plus half a wavelength', 'Zero, so that the two waves meet at the same moment', 'Any value, as long as the two waves are coherent'], a: 1,
     w: ['A whole number of wavelengths brings the waves in step: a bright fringe.', '', 'Zero path difference gives the central bright fringe.', 'Fringes appear at definite places because definite path differences are needed.'],
     e: 'The waves cancel when they arrive exactly out of phase, which needs a path difference of (n + ½)λ.' },
   { q: 'No light arrives at the dark fringes of an interference pattern. What has happened to the energy?',
-    o: ['It has been destroyed', 'It has been absorbed by the slits', 'It has been redistributed: the bright fringes are brighter than two separate beams would give', 'It has been transferred to heating the screen at the dark fringes'], a: 2,
+    o: ['It has been destroyed where the two waves cancel each other out at the dark fringes', 'It has been absorbed by the material around the slits, so less light reaches the screen', 'It has been redistributed: the bright fringes are brighter than two separate beams would give', 'It has been transferred to heating the screen at the dark fringes'], a: 2,
     w: ['Energy is conserved in interference, as everywhere.', 'The slits pass the same light whether or not the beams later overlap.', '', 'No light reaches the dark fringes, so nothing is heated there.'],
     e: 'Interference moves energy about without changing the total. At a bright fringe the amplitude doubles, so the intensity is four times that of one slit, making up for the dark fringes.' } ],
 'al-current': [
@@ -139,7 +139,7 @@
     e: 'The charge carriers in a metal are free electrons, drifting from negative to positive. Conventional current is defined in the opposite direction.' } ],
 'al-resistivity': [
   { q: 'A wire is stretched to twice its original length, its volume staying the same. What happens to its resistance?',
-    o: ['It doubles', 'It becomes four times as large', 'It stays the same', 'It halves'], a: 1,
+    o: ['It doubles, like the length', 'It becomes four times as large', 'It stays the same, as volume is fixed', 'It halves, as the wire is thinner'], a: 1,
     w: ['Doubling the length doubles R, but the wire has also become thinner.', '', 'Both the length and the area have changed.', 'A longer, thinner wire has more resistance, not less.'],
     e: 'R = ρL/A. With the volume fixed, doubling L halves A, so R is multiplied by 2 × 2 = 4.' },
   { q: 'The current–voltage graph of a filament lamp curves, becoming less steep at higher voltages. Why?',
@@ -170,7 +170,7 @@
     w: ['', 'up, down, down is the neutron, with total charge zero.', 'Three up quarks would have charge +2.', 'A quark–antiquark pair is a meson, not a baryon.'],
     e: 'Charges: up +⅔, down −⅓. Two ups and a down give +⅔ + ⅔ − ⅓ = +1, the charge of the proton.' },
   { q: 'Where does the electron emitted in β⁻ decay come from?',
-    o: ['One of the electron shells of the atom', 'It was inside the nucleus all along', 'It is created when a neutron in the nucleus changes into a proton', 'It is created from the antineutrino'], a: 2,
+    o: ['It is knocked out of one of the electron shells of the atom', 'It was inside the nucleus all along, held there with the protons', 'It is created when a neutron in the nucleus changes into a proton', 'It is created from the antineutrino as it leaves the nucleus'], a: 2,
     w: ['Beta particles come from the nucleus. Shell electrons are not involved.', 'There are no electrons in a nucleus before the decay.', '', 'The electron and the antineutrino are created together.'],
     e: 'A down quark in a neutron changes into an up quark by the weak interaction, turning the neutron into a proton and creating an electron and an antineutrino.' } ],
 'al-circular': [
@@ -179,7 +179,7 @@
     w: ['Its velocity is changing direction, so it is accelerating and needs a resultant force.', '', 'An outward force would make it curve the other way. The outward “force” you feel is your own tendency to go straight on.', 'A forward force would change its speed, which is constant.'],
     e: 'Motion in a circle at constant speed needs a centripetal force towards the centre, here friction from the road, of size mv²/r.' },
   { q: 'A stone is whirled in a horizontal circle on a string, and the string breaks. Seen from above, how does the stone move just afterwards?',
-    o: ['Straight outwards from the centre', 'In a straight line along the tangent to the circle', 'It carries on in a curve', 'It spirals outwards'], a: 1,
+    o: ['Straight outwards, directly away from the centre', 'In a straight line along the tangent to the circle', 'It carries on in a curve with the same radius', 'It spirals outwards, getting further from the centre'], a: 1,
     w: ['No force pushes it outwards. It simply keeps the velocity it had.', '', 'To keep curving it would need a force towards the centre, and the string has gone.', 'A spiral would also need a sideways force.'],
     e: 'With the string gone there is no horizontal force, so by Newton’s first law the stone continues in the direction it was moving: along the tangent.' } ],
 'al-gravfields': [
@@ -197,7 +197,7 @@
     w: ['A bath and a cup of water at the same temperature have very different internal energies.', '', 'Mass plays no part in whether energy flows between them.', 'Different materials can be in thermal equilibrium.'],
     e: 'Thermal equilibrium means no net transfer of energy between objects in contact, and that happens exactly when their temperatures are equal.' },
   { q: 'Why does steam at 100 °C cause a worse burn than the same mass of water at 100 °C?',
-    o: ['The steam is at a higher temperature', 'The steam is at a higher pressure', 'The steam gives out its latent heat as it condenses on the skin', 'Water cools down more quickly than steam'], a: 2,
+    o: ['The steam is at a higher temperature than the water beside it', 'The steam is at a higher pressure, so it is forced into the skin', 'The steam gives out its latent heat as it condenses on the skin', 'Water cools down more quickly than steam once it touches the skin'], a: 2,
     w: ['Both are at 100 °C.', 'Steam from a kettle is at atmospheric pressure.', '', 'How fast each cools is not the point. What matters is how much energy each gives to the skin.'],
     e: 'Condensing releases the specific latent heat of vaporisation, about 2.3 MJ per kilogram, before the water formed even starts to cool. That is several times the energy from cooling the water itself.' } ],
 'al-ideal-gas': [
@@ -229,7 +229,7 @@
     e: 'For small angles T = 2π√(l/g): the period does not depend on the amplitude. This is the defining feature of simple harmonic motion.' } ],
 'al-damping': [
   { q: 'When does resonance occur?',
-    o: ['When the driving frequency equals the natural frequency of the system', 'When the driving force is as large as possible', 'When the damping is as large as possible', 'When the driving frequency is very low'], a: 0,
+    o: ['When the driving frequency equals the natural frequency of the system', 'When the driving force is as large as possible, at any driving frequency', 'When the damping is as large as possible, so that energy builds up', 'When the driving frequency is very low compared with the natural frequency'], a: 0,
     w: ['', 'A large force makes a large response at any frequency, but resonance is about matching frequencies.', 'Heavy damping suppresses resonance.', 'At very low frequency the system simply follows the driver.'],
     e: 'At resonance the driver pushes in step with the system’s own oscillation, so energy is transferred most effectively and the amplitude is greatest.' },
   { q: 'How does increasing the damping change the resonance curve (amplitude against driving frequency)?',
@@ -238,7 +238,7 @@
     e: 'Damping dissipates energy, so the amplitude at resonance is smaller and the response is spread over a wider range of frequencies.' } ],
 'al-efields': [
   { q: 'An electron is placed between two parallel charged plates. Where between the plates is the force on it greatest?',
-    o: ['Close to the negative plate', 'Close to the positive plate', 'It is the same everywhere between the plates', 'Midway between the plates'], a: 2,
+    o: ['Close to the negative plate, where it is repelled most', 'Close to the positive plate, where it is attracted most', 'It is the same everywhere between the plates', 'Midway between the plates, where the pulls add up'], a: 2,
     w: ['The field does not get stronger near a plate, as it would near a point charge.', 'The electron moves towards the positive plate, but the force on it does not grow as it gets nearer.', '', 'There is nothing special about the middle.'],
     e: 'The field between parallel plates is uniform: E = V/d everywhere, away from the edges. The force F = eE is therefore the same at every point.' },
   { q: 'The electric field strength is zero at a certain point. What can you say about the electric potential there?',
@@ -265,7 +265,7 @@
     e: 'The magnetic force is always at right angles to the velocity. It changes the direction of motion but never the speed, so it does no work.' } ],
 'al-induction': [
   { q: 'A magnet dropped down a vertical copper tube falls much more slowly than down a plastic tube. Why?',
-    o: ['Copper is attracted to magnets', 'Currents induced in the copper produce a magnetic field that opposes the motion of the magnet', 'There is more friction in the copper tube', 'Air is trapped in the copper tube'], a: 1,
+    o: ['Copper is attracted to magnets, so the magnet is held back by the walls of the tube as it falls', 'Currents induced in the copper produce a magnetic field that opposes the motion of the magnet', 'There is more friction in the copper tube, because copper is rougher than plastic on the inside', 'Air is trapped in the copper tube below the magnet and pushes up on it like a cushion as it falls'], a: 1,
     w: ['Copper is not a magnetic material: a stationary magnet does not stick to it.', '', 'The magnet need not touch the tube at all.', 'Both tubes are open at the ends.'],
     e: 'The moving magnet changes the flux through the copper, inducing eddy currents. By Lenz’s law their field opposes the change that causes them, so the magnet is slowed.' },
   { q: 'A flat coil moves at a constant velocity, staying entirely inside a uniform magnetic field that is perpendicular to its plane. What is the emf induced in the coil?',
@@ -278,7 +278,7 @@
     w: ['230 V is the r.m.s. value, which is smaller than the peak.', '163 V is 230 ÷ √2. The peak is larger than the r.m.s., not smaller.', '', 'The peak is √2 times the r.m.s., not double.'],
     e: 'For a sinusoidal supply V₀ = √2 × V r.m.s. = 1.41 × 230 ≈ 325 V.' },
   { q: 'What is the r.m.s. value of an alternating current?',
-    o: ['Its average value over a cycle', 'The steady direct current that would give the same heating effect', 'Its peak value', 'Half of its peak value'], a: 1,
+    o: ['Its average value, taken over one complete cycle of the current', 'The steady direct current that would give the same heating effect', 'Its peak value, the largest current it reaches in each cycle', 'Half of its peak value, halfway between zero and the peak'], a: 1,
     w: ['The average of a sine wave over a whole cycle is zero.', '', 'The peak is reached only for an instant in each half cycle.', 'It is the peak divided by √2: about 0.71 of the peak, not 0.5.'],
     e: 'Heating depends on I², which is always positive. The r.m.s. current is the square root of the mean of I²: the direct current that dissipates the same power in a resistor.' } ],
 'al-photons': [
@@ -287,7 +287,7 @@
     w: ['Red light has the lower frequency, so each of its photons carries less energy.', '', 'Photon energy depends on frequency, and the two colours differ in frequency.', 'Brightness sets the number of photons arriving each second, not the energy of each.'],
     e: 'E = hf. Blue light has a higher frequency (shorter wavelength) than red, so each blue photon carries more energy.' },
   { q: 'Electrons are sent one at a time through a double slit towards a detecting screen. After many electrons, what pattern has built up?',
-    o: ['Two bands, one behind each slit', 'An interference pattern of many bright and dark fringes', 'An even spread over the whole screen', 'A single spot in the centre'], a: 1,
+    o: ['Two bright bands on the screen, one behind each of the slits', 'An interference pattern of many bright and dark fringes', 'An even spread of arrivals over the whole of the screen', 'A single bright spot in the centre, between the two slits'], a: 1,
     w: ['That is what tiny bullets would give. Electrons do not behave like that here.', '', 'The arrival points are not evenly spread: some places are never hit.', 'A single spot would mean no spreading at all.'],
     e: 'Each electron arrives at one point, like a particle, but the points build up the fringes of a wave passing through both slits. This is wave–particle duality, with wavelength λ = h/p.' } ],
 'al-photoelectric': [
@@ -296,7 +296,7 @@
     w: ['That is what a wave picture predicts, and it is not what happens.', 'No delay is ever observed, and no build-up occurs: an electron absorbs one photon or none.', '', 'Below the threshold no electron gets enough energy to leave at all.'],
     e: 'One electron absorbs one photon. If hf is less than the work function, no single photon can free an electron, however many photons arrive each second.' },
   { q: 'Light above the threshold frequency releases electrons from a metal. The intensity is increased without changing the frequency. What changes?',
-    o: ['The maximum kinetic energy of the electrons increases', 'More electrons are emitted each second, with the same maximum kinetic energy', 'Both the number and the maximum kinetic energy increase', 'Nothing changes'], a: 1,
+    o: ['The maximum kinetic energy of the electrons increases, with the same number each second', 'More electrons are emitted each second, with the same maximum kinetic energy', 'Both the number of electrons and their maximum kinetic energy increase together', 'Nothing changes, because the frequency is the same as before'], a: 1,
     w: ['The maximum kinetic energy is hf − φ, which depends on the frequency, not the intensity.', '', 'Only the number changes. The energy of each photon is the same as before.', 'More photons arrive each second, so more electrons are released.'],
     e: 'Intensity sets the number of photons per second, and so the number of electrons. Each photon still has energy hf, so the maximum kinetic energy hf − φ is unchanged.' } ],
 'al-spectra': [
@@ -305,7 +305,7 @@
     w: ['', 'A continuous range of energies would give a continuous spectrum.', 'The lines say nothing directly about the shape of any path.', 'The lines come from electrons moving between levels inside the atom.'],
     e: 'Each line comes from an electron dropping between two definite energy levels, emitting a photon with hf = E₁ − E₂. Discrete lines mean discrete levels.' },
   { q: 'An atom is in its ground state. Which photons can it absorb, without being ionised?',
-    o: ['Photons of any energy', 'Only photons whose energy equals the difference between two of its energy levels', 'Only photons of visible light', 'None'], a: 1,
+    o: ['Photons of any energy, as long as it is less than the ionisation energy', 'Only photons whose energy equals the difference between two of its energy levels', 'Only photons of visible light, since those are the colours we see in its spectrum', 'None, because in its ground state it already has all the energy it can hold'], a: 1,
     w: ['A photon that does not match a gap cannot be absorbed partly: it passes straight through.', '', 'The matching energies may lie in the ultraviolet or infrared.', 'Atoms do absorb: that is how dark absorption lines arise.'],
     e: 'A photon is absorbed whole or not at all, and the electron must end in an allowed level. So only photons with exactly the right energies are absorbed, giving dark lines in the spectrum.' } ],
 'al-nuclear': [
@@ -314,7 +314,7 @@
     w: ['A bound system has less energy, and so less mass, than its separated parts.', 'Careful measurement shows a difference of nearly 1%.', '', 'Temperature does not affect nuclear masses measurably.'],
     e: 'Energy is released when nucleons bind, and by E = mc² the nucleus has correspondingly less mass. This mass defect, times c², is the binding energy.' },
   { q: 'Energy is released when very heavy nuclei split and also when very light nuclei fuse. How can both be true?',
-    o: ['In both cases the products have a higher binding energy per nucleon', 'In both cases mass is created', 'In both cases nucleons are destroyed', 'Fission and fusion are the same process'], a: 0,
+    o: ['In both cases the products have a higher binding energy per nucleon', 'In both cases some mass is created and turned into energy', 'In both cases some of the nucleons are destroyed and become energy', 'Fission and fusion are the same process, seen from opposite ends'], a: 0,
     w: ['', 'The total mass falls in both cases. That is where the energy comes from.', 'The number of nucleons is conserved in both.', 'One splits nuclei and the other joins them.'],
     e: 'Binding energy per nucleon peaks near iron. Heavy nuclei move towards the peak by splitting and light ones by fusing; either way the nucleons end up more tightly bound and energy is released.' } ],
 'al-decay': [
@@ -328,11 +328,11 @@
     e: 'Halving three times: 800 → 400 → 200 → 100 Bq. After n half-lives the activity is the original divided by 2ⁿ.' } ],
 'al-medical': [
   { q: 'Why is a gel put between an ultrasound probe and the skin?',
-    o: ['Without it, almost all of the ultrasound is reflected at the layer of air next to the skin', 'To keep the skin cool', 'To amplify the ultrasound', 'Only to help the probe slide'], a: 0,
+    o: ['Without it, almost all of the ultrasound is reflected at the layer of air next to the skin', 'To keep the skin cool, since the ultrasound beam would otherwise heat it up', 'To amplify the ultrasound, so that a stronger beam enters the body and returns', 'Only to help the probe slide smoothly over the skin without it rubbing or catching'], a: 0,
     w: ['', 'The power used is far too low to heat the skin noticeably.', 'A gel cannot add energy to the wave.', 'It does help the probe slide, but water would do that. Its real job is acoustic.'],
     e: 'The fraction reflected at a boundary depends on the difference in acoustic impedance. Air and skin differ enormously, so about 99.9% would reflect. The gel’s impedance is close to that of skin, and it excludes the air.' },
   { q: 'Why do bones show up clearly on an X-ray image?',
-    o: ['Bone gives out X-rays', 'Bone absorbs X-rays much more strongly than soft tissue does', 'Bone reflects X-rays back to the source', 'Bone is warmer than the tissue around it'], a: 1,
+    o: ['Bone gives out X-rays of its own when the beam hits it', 'Bone absorbs X-rays much more strongly than soft tissue does', 'Bone reflects the X-rays back towards the tube they came from', 'Bone is warmer than the soft tissue around it, so it shows up'], a: 1,
     w: ['The X-rays come from the tube. Bone only blocks them.', '', 'X-rays are hardly reflected at all. They are absorbed or pass through.', 'Temperature has no effect on an X-ray image.'],
     e: 'Bone contains calcium, which has a higher proton number and so attenuates X-rays more than soft tissue. Fewer X-rays reach the detector behind bone, leaving a shadow.' } ],
 'al-astro': [
@@ -346,7 +346,7 @@
     e: 'Stefan’s law: L = 4πr²σT⁴. At the same temperature, doubling the radius multiplies the surface area, and so the luminosity, by 4.' } ],
 'al-cosmology': [
   { q: 'Nearly all galaxies are moving away from us, with speeds proportional to their distances (Hubble’s law). What does this imply?',
-    o: ['Our galaxy is at the centre of the universe', 'Space is expanding, and an observer in any galaxy would see the same thing', 'The galaxies were thrown outwards from one point in space', 'The nearest galaxies are moving away fastest'], a: 1,
+    o: ['Our galaxy is at the centre of the universe, with everything else moving away from it', 'Space is expanding, and an observer in any galaxy would see the same thing', 'The galaxies were thrown outwards from one point in space', 'The nearest galaxies are moving away fastest, and the furthest ones more slowly'], a: 1,
     w: ['Every observer sees all the others receding. No galaxy is special.', '', 'There is no central point in space. The expansion happens everywhere.', 'Hubble’s law says the opposite: the speed grows with distance.'],
     e: 'If all distances grow by the same factor, every galaxy sees every other receding at a speed proportional to its distance. The expansion has no centre.' },
   { q: 'What does 1/H₀, the reciprocal of the Hubble constant, estimate?',
