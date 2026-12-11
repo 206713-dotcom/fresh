@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Formula Forge · Quilio Games | Fresh</title>
+<link rel="icon" href="../../../fresh.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Formula Forge: drag across touching atoms to bond them into the compounds of Cambridge IGCSE 0620.
+   Orders are given by NAME, so the student has to recall the formula. A compound tile counts as its atoms,
+   so CaO + CO2 makes CaCO3. Only transforms and opacity move. */
+:root{--ink:#1c2554;--dim:#6470a0;--line:#e4e9fb;--vio:#7c5cff;--pink:#ff5fb0;--blue:#2f7bff;--ok:#12a866;--hot:#ef3b5d;--gold:#ffb703;
+  --fd:"Fredoka",system-ui,sans-serif;--fb:"IBM Plex Sans",system-ui,sans-serif;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;color:var(--ink)}
+[hidden]{display:none!important}
+body{font:16px/1.5 var(--fb);min-height:100vh;background:radial-gradient(ellipse 50% 40% at 8% 0%,#c9f3ff 0%,transparent 70%),radial-gradient(ellipse 50% 45% at 100% 20%,#ffe0f1 0%,transparent 70%),radial-gradient(ellipse 60% 50% at 50% 110%,#e3dcff 0%,transparent 70%),#f4f7ff;background-attachment:fixed}
+.wrap{max-width:1120px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:14px}
+.topnav{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:500}
+.topnav a{color:var(--ink);text-decoration:none;background:#fff;border-radius:999px;padding:7px 14px;box-shadow:0 4px 12px rgba(60,70,160,.12)}
+.topnav a:hover{color:var(--vio)}
+@media(max-width:1240px){.topnav{margin-left:54px;width:fit-content}}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+h1{font:700 clamp(32px,5.4vw,50px)/1 var(--fd);margin:0;letter-spacing:.005em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--blue),var(--vio) 45%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 small{display:block;font:500 15.5px/1.4 var(--fb);color:var(--dim);margin-top:8px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{display:flex;flex-direction:column;align-items:center;gap:1px;background:#fff;border-radius:18px;padding:8px 16px;min-width:78px;box-shadow:0 5px 0 #dfe5fb,0 12px 22px rgba(60,70,160,.12)}
+.stat b{font:700 22px/1.15 var(--fd);font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+#sStage{color:var(--vio)} #sScore{color:#f08a00} #sMoves{color:var(--blue)} #sMoves.low{color:var(--hot)}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:940px){.grid{grid-template-columns:minmax(0,1fr) 320px}}
+.panel{background:rgba(255,255,255,.95);border:2px solid #fff;border-radius:26px;padding:16px;box-shadow:0 18px 44px rgba(60,70,160,.16);min-width:0}
+.ph{font:600 12px/1 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}
+.ph b{color:var(--vio);font-weight:600}
+
+/* orders */
+.orders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.ord{position:relative;display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;border-radius:18px;background:linear-gradient(180deg,#f5f7ff,#e9edff);box-shadow:inset 0 0 0 2px #dbe2ff;min-height:58px;transition:transform .2s}
+.ord .ot{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.ord .ot b{font:600 17px/1.2 var(--fd);overflow-wrap:anywhere}
+.ord .fx{font:600 14.5px/1.2 var(--fd);color:var(--vio);min-height:1.2em}
+.ord .rw{font:700 13px/1 var(--fd);color:#b86a00;background:#fff1c7;border-radius:999px;padding:5px 8px;flex:none}
+.hint{all:unset;cursor:pointer;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 16px/1 var(--fd);color:var(--vio);background:#fff;box-shadow:0 3px 0 #cfd6fa;flex:none}
+.hint:hover{background:#f0ecff} .hint:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+.ord.done{background:linear-gradient(180deg,#e6fbef,#cff5df);box-shadow:inset 0 0 0 2px #8fe6b8;animation:tick .5s}
+.ord.done .hint,.ord.done .rw{display:none}
+.ord.done::after{content:"✓";font:700 22px/1 var(--fd);color:var(--ok);margin-right:6px}
+.ord.done .fx{color:var(--ok)}
+@keyframes tick{40%{transform:scale(1.06)}}
+@media(max-width:640px){.orders{grid-template-columns:1fr;gap:7px}.ord{min-height:0;padding:7px 8px 7px 12px}.ord .ot{flex-direction:row;align-items:baseline;gap:8px;flex-wrap:wrap}.ord .ot b{font-size:16px}}
+
+/* readout */
+.read{min-height:46px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 12px;border-radius:16px;background:#f3f5ff;margin-bottom:10px;font-size:15.5px;color:var(--dim)}
+.read.ok{background:#e6fbef;color:#0b6e43} .read.no{background:#ffeef1;color:#b21f3e}
+.read b{color:var(--ink);font-weight:600} .read.ok b{color:#0b6e43}
+.chip{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:10px;font:600 15px/1 var(--fd);color:var(--k,#1c2554);background:linear-gradient(160deg,var(--c1,#fff),var(--c2,#dfe5fb));box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.plus{color:#a5aed6;font-weight:600}
+
+/* board */
+.boardwrap{width:100%;max-width:min(580px,max(320px,calc(100vh - 372px)));margin:0 auto}
+.board{position:relative;aspect-ratio:1;border-radius:24px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;container-type:inline-size;
+  background:linear-gradient(180deg,#eef2ff,#e2e8ff);box-shadow:inset 0 3px 10px rgba(60,70,160,.16),0 0 0 4px #fff,0 12px 28px rgba(60,70,160,.2)}
+.board::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.75) 0 34%,transparent 36%);background-size:calc(100%/6) calc(100%/6)}
+.tile{position:absolute;left:0;top:0;width:calc(100%/6);aspect-ratio:1;transition:transform .42s cubic-bezier(.3,1.25,.5,1),opacity .24s;will-change:transform;z-index:1}
+.face{position:absolute;inset:6%;border-radius:26%;font-size:min(1.55vw,11px);font-size:2cqw;display:grid;place-items:center;color:var(--ink2,#1c2554);
+  background:radial-gradient(circle at 28% 20%,rgba(255,255,255,.95) 0 5%,rgba(255,255,255,0) 30%),linear-gradient(160deg,var(--c1),var(--c2));
+  box-shadow:inset 0 -.55em .9em rgba(0,0,0,.16),inset 0 .3em .5em rgba(255,255,255,.65),0 0 0 1px rgba(20,30,90,.07),0 .32em 0 rgba(20,30,90,.16),0 .7em .9em rgba(40,50,140,.2);
+  transition:transform .18s,box-shadow .18s,opacity .24s}
+.face i{position:absolute;left:.75em;top:.5em;font:600 .95em/1 var(--fd);font-style:normal;opacity:.7}
+.face b{font:700 3.05em/1 var(--fd);margin-top:-.12em}
+.face span{position:absolute;left:0;right:0;bottom:.55em;text-align:center;font:500 .88em/1 var(--fb);opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 .3em}
+.face sub{font-size:.62em;vertical-align:-.22em;line-height:0}
+.face.cp{background:var(--g);color:#1c2554}
+.face.cp::before{content:"";position:absolute;inset:10%;border-radius:20%;background:linear-gradient(180deg,#fff,rgba(255,255,255,.86));box-shadow:0 .1em .3em rgba(20,30,90,.18)}
+.face.cp::after{content:"✦";position:absolute;right:.55em;top:.3em;font-size:1em;color:#fff;text-shadow:0 0 .3em rgba(255,255,255,.9)}
+.face.cp b{position:relative;font-size:2.2em;margin-top:-.55em} .face.cp.l b{font-size:1.62em;margin-top:-.8em} .face.cp.xl b{font-size:1.24em;margin-top:-1em}
+.face.cp span{bottom:.85em;left:.9em;right:.9em;padding:0;font-size:.74em;font-weight:600;line-height:1.05;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;opacity:.8}
+@media(max-width:640px){.face:not(.cp) span,.face i{display:none}.face b{font-size:3.5em;margin:0}.face.cp span{display:none}.face.cp b{font-size:2.5em;margin:0}.face.cp.l b{font-size:1.85em}.face.cp.xl b{font-size:1.45em}}
+.tile.sel{z-index:4}
+.tile.sel .face{transform:scale(1.1);box-shadow:inset 0 -.55em .9em rgba(0,0,0,.16),inset 0 .3em .5em rgba(255,255,255,.65),0 0 0 .32em #fff,0 0 0 .66em var(--vio),0 .9em 1.4em rgba(90,60,220,.4)}
+.tile.gone{opacity:0;z-index:5} .tile.gone .face{transform:scale(.3)}
+.tile.pop .face{animation:pop .5s cubic-bezier(.3,1.5,.5,1)}
+.tile.bad .face{animation:bad .4s}
+.tile.glow .face{animation:glow 1.5s ease-in-out}
+@keyframes pop{0%{transform:scale(.2) rotate(-12deg)}60%{transform:scale(1.18)}100%{transform:none}}
+@keyframes bad{20%{transform:translateX(-10%) rotate(-5deg)}50%{transform:translateX(10%) rotate(5deg)}80%{transform:translateX(-5%)}}
+@keyframes glow{0%,100%{transform:none}25%,75%{transform:scale(1.12);box-shadow:0 0 0 .32em #fff,0 0 0 .66em var(--gold),0 .9em 1.4em rgba(255,183,3,.5)}50%{transform:scale(1.04)}}
+.link{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+.banner{position:absolute;inset:0;z-index:7;display:grid;place-items:center;background:rgba(255,255,255,.72);pointer-events:none;opacity:0}
+.banner.go{animation:ban 1.25s ease-out}
+.banner b{font:700 clamp(30px,9cqw,56px)/1.05 var(--fd);text-align:center;background:linear-gradient(90deg,var(--blue),var(--vio),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.banner small{display:block;font:600 .36em/1.4 var(--fb);color:var(--dim);-webkit-text-fill-color:var(--dim)}
+@keyframes ban{0%{opacity:0;transform:scale(.8)}18%,80%{opacity:1;transform:none}100%{opacity:0}}
+.fly{position:fixed!important;inset:auto!important;z-index:30;pointer-events:none;transition:transform .55s cubic-bezier(.5,0,.3,1),opacity .55s}
+.ctrl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.btn{all:unset;cursor:pointer;font:600 16px/1 var(--fd);padding:13px 22px;border-radius:16px;color:#fff;background:linear-gradient(180deg,#9a82ff,var(--vio));box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 6px 0 #5335d6,0 12px 22px rgba(90,60,220,.25);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px)} .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #5335d6}
+.btn:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.btn.soft{color:var(--ink);background:#fff;box-shadow:0 5px 0 #d5dcf8,0 10px 18px rgba(60,70,160,.12)} .btn.soft:active{box-shadow:0 1px 0 #d5dcf8}
+.btn small{font:500 12.5px/1 var(--fb);opacity:.75;margin-left:6px}
+
+/* phones: a short header so the orders and the whole board share one screen */
+@media(max-width:640px){.wrap{gap:10px;padding-top:12px}h1{font-size:30px}h1 small{display:none}header{gap:8px}
+  .stat{flex-direction:row;align-items:baseline;gap:6px;padding:6px 12px;min-width:0;border-radius:14px;box-shadow:0 3px 0 #dfe5fb,0 8px 14px rgba(60,70,160,.1)}.stat b{font-size:18px}
+  .panel{padding:12px;border-radius:22px}.ph{margin-bottom:8px}.read{min-height:40px;font-size:14.5px;padding:6px 10px;margin-bottom:8px}.orders{margin-bottom:8px}.ctrl{margin-top:10px}.btn{padding:11px 18px}}
+
+/* lab book */
+.book h4{margin:14px 0 6px;font:600 12px/1 var(--fb);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.book h4:first-child{margin-top:0}
+.bks{display:flex;flex-wrap:wrap;gap:6px}
+.bk{display:inline-flex;flex-direction:column;gap:1px;padding:6px 10px;border-radius:12px;background:#f1f3fb;color:#b3bbdb;font:600 14px/1.2 var(--fd);min-width:34px;text-align:center}
+.bk.on{background:linear-gradient(180deg,#f3efff,#e6dfff);color:var(--ink);box-shadow:inset 0 0 0 1.5px #cfc3ff}
+.bk b{font-weight:600}
+.bk small{font:500 11.5px/1.2 var(--fb);color:var(--dim)}
+.bk sub,.ord sub,.read sub,.card sub{font-size:.68em;vertical-align:-.2em;line-height:0}
+.how{margin:0 0 14px;padding:0 0 0 18px;font-size:14.5px;color:var(--dim);display:flex;flex-direction:column;gap:4px}
+
+.over{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:18px;background:rgba(228,233,255,.72);backdrop-filter:blur(8px);overflow:auto}
+.card{width:min(560px,100%);background:#fff;border-radius:30px;padding:26px;box-shadow:0 30px 80px rgba(60,70,160,.35),0 0 0 6px rgba(255,255,255,.6);display:flex;flex-direction:column;gap:14px}
+.card h2{margin:0;font:700 34px/1.05 var(--fd)} .card h2 em{font-style:normal;background:linear-gradient(90deg,var(--blue),var(--vio),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card p{margin:0;color:var(--dim)} .card ol,.card ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.demo{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:20px;background:#f3f5ff;font:700 22px/1 var(--fd)}
+.demo .chip{min-width:46px;height:46px;font-size:22px;border-radius:14px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:460px){.modes{grid-template-columns:1fr}}
+.mode{all:unset;box-sizing:border-box;cursor:pointer;padding:16px;border-radius:20px;background:linear-gradient(180deg,#f1f3ff,#e2e7ff);box-shadow:0 6px 0 #cbd3f7;display:flex;flex-direction:column;gap:4px;transition:transform .15s}
+.mode:hover{transform:translateY(-3px)} .mode:active{transform:translateY(3px)} .mode:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.mode b{font:700 21px/1.2 var(--fd)} .mode span{color:var(--dim);font-size:14.5px}
+.mode.hero{background:linear-gradient(150deg,var(--blue),var(--vio) 55%,var(--pink));box-shadow:0 6px 0 #5335d6;color:#fff} .mode.hero span{color:#f0ecff}
+.big{font:700 60px/1 var(--fd);color:#f08a00}
+.row{display:flex;gap:18px;flex-wrap:wrap;color:var(--dim)} .row b{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.tile,.face,.fly{transition:none}.tile.pop .face,.tile.bad .face,.tile.glow .face,.ord.done{animation:none}}
+</style></head><body>
+<div class="wrap">
+  <nav class="topnav" aria-label="Back"><a href="./">← All games</a><a href="../index.html#chemistry">Quilio Chemistry</a></nav>
+  <header>
+    <h1>Formula <em>Forge</em><small>Join atoms into real compounds. You get the name, you supply the formula.</small></h1>
+    <div class="stats">
+      <div class="stat"><b id="sStage">1</b><span>Stage</span></div>
+      <div class="stat"><b id="sScore">0</b><span>Score</span></div>
+      <div class="stat"><b id="sMoves">16</b><span>Moves</span></div>
+    </div>
+  </header>
+  <div class="grid">
+    <section class="panel">
+      <div class="ph"><span>Orders</span><b id="stageName"></b></div>
+      <div class="orders" id="orders"></div>
+      <div class="read" id="read" aria-live="polite"></div>
+      <div class="boardwrap">
+        <div class="board" id="board">
+          <svg class="link" viewBox="0 0 6 6" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f7bff"/><stop offset=".5" stop-color="#7c5cff"/><stop offset="1" stop-color="#ff5fb0"/></linearGradient></defs>
+            <polyline id="line" points="" fill="none" stroke="url(#lg)" stroke-width=".11" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/></svg>
+          <canvas id="fx"></canvas>
+          <div class="banner" id="banner"><b></b></div>
+        </div>
+      </div>
+      <div class="ctrl"><button class="btn soft" id="shuf" type="button">Shuffle<small id="shufCost">−1 move</small></button><button class="btn soft" id="menuB" type="button">End game</button></div>
+    </section>
+    <aside class="panel book">
+      <div class="ph"><span>How to play</span></div>
+      <ol class="how"><li>Drag across touching atoms (any direction) and let go to bond them.</li><li>Make the three compounds on order.</li><li>A compound counts as its atoms: CaO + CO₂ makes CaCO₃.</li><li>Tap a compound to bottle it and clear the space.</li></ol>
+      <div class="ph"><span>Lab book</span><b id="bookN"></b></div>
+      <div id="book"></div>
+    </aside>
+  </div>
+</div>
+<div class="over" id="over"><div class="card" id="card"></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=6,C=6,pick=a=>a[Math.random()*a.length|0];
+const EL={H:{n:'Hydrogen',z:1,c:['#ffffff','#c5dbf2'],k:'#1c2554'},C:{n:'Carbon',z:6,c:['#6f7b8c','#2b333f'],k:'#fff'},N:{n:'Nitrogen',z:7,c:['#7db4ff','#2f6bff'],k:'#fff'},
+ O:{n:'Oxygen',z:8,c:['#ff9a8f','#e5383b'],k:'#fff'},Na:{n:'Sodium',z:11,c:['#d2b5ff','#8a5cf6'],k:'#fff'},Mg:{n:'Magnesium',z:12,c:['#aef5cf','#1fbf7a'],k:'#08361f'},
+ Al:{n:'Aluminium',z:13,c:['#eef3f7','#9fb0c0'],k:'#1c2554'},S:{n:'Sulfur',z:16,c:['#fff6a8','#f5c400'],k:'#4a3800'},Cl:{n:'Chlorine',z:17,c:['#c8f78f','#5dc21f'],k:'#173d00'},
+ K:{n:'Potassium',z:19,c:['#ffbfe9','#e0489b'],k:'#fff'},Ca:{n:'Calcium',z:20,c:['#ffe0b5','#ff9a3c'],k:'#4a2600'},Fe:{n:'Iron',z:26,c:['#f2ad85','#b5532a'],k:'#fff'},
+ Cu:{n:'Copper',z:29,c:['#ffc9a0','#d9772f'],k:'#fff'},Zn:{n:'Zinc',z:30,c:['#c2dbee','#5f8fb3'],k:'#fff'}};
+// formula, name, stage it is ordered in, kind
+const RAW=[['H2','Hydrogen',1,'e'],['O2','Oxygen',1,'e'],['N2','Nitrogen',1,'e'],['Cl2','Chlorine',1,'e'],['H2O','Water',1,'m'],['CO2','Carbon dioxide',1,'m'],['CO','Carbon monoxide',1,'m'],['CH4','Methane',1,'m'],['NH3','Ammonia',1,'m'],['HCl','Hydrogen chloride',1,'m'],
+ ['NaCl','Sodium chloride',2,'i'],['KCl','Potassium chloride',2,'i'],['MgO','Magnesium oxide',2,'i'],['CaO','Calcium oxide',2,'i'],['CuO','Copper(II) oxide',2,'i'],['ZnO','Zinc oxide',2,'i'],['Na2O','Sodium oxide',2,'i'],['K2O','Potassium oxide',2,'i'],['MgCl2','Magnesium chloride',2,'i'],['CaCl2','Calcium chloride',2,'i'],['CuCl2','Copper(II) chloride',2,'i'],['ZnCl2','Zinc chloride',2,'i'],['FeCl2','Iron(II) chloride',2,'i'],['FeCl3','Iron(III) chloride',2,'i'],['AlCl3','Aluminium chloride',2,'i'],['Al2O3','Aluminium oxide',2,'i'],['Fe2O3','Iron(III) oxide',2,'i'],
+ ['SO2','Sulfur dioxide',3,'m'],['SO3','Sulfur trioxide',3,'m'],['NO','Nitrogen monoxide',3,'m'],['NO2','Nitrogen dioxide',3,'m'],['H2O2','Hydrogen peroxide',3,'m'],['NaOH','Sodium hydroxide',3,'b'],['KOH','Potassium hydroxide',3,'b'],['Ca(OH)2','Calcium hydroxide',3,'b'],['Mg(OH)2','Magnesium hydroxide',3,'b'],['HNO3','Nitric acid',3,'a'],['H2SO4','Sulfuric acid',3,'a'],
+ ['CaCO3','Calcium carbonate',4,'s'],['Na2CO3','Sodium carbonate',4,'s'],['MgCO3','Magnesium carbonate',4,'s'],['CuCO3','Copper(II) carbonate',4,'s'],['ZnCO3','Zinc carbonate',4,'s'],['CuSO4','Copper(II) sulfate',4,'s'],['ZnSO4','Zinc sulfate',4,'s'],['MgSO4','Magnesium sulfate',4,'s'],['CaSO4','Calcium sulfate',4,'s'],['FeSO4','Iron(II) sulfate',4,'s'],['Na2SO4','Sodium sulfate',4,'s'],['NaNO3','Sodium nitrate',4,'s'],['KNO3','Potassium nitrate',4,'s'],['NH4Cl','Ammonium chloride',4,'s'],['NH4NO3','Ammonium nitrate',4,'s'],
+ ['C2H6','Ethane',5,'o'],['C2H4','Ethene',5,'o'],['C3H8','Propane',5,'o'],['CH3OH','Methanol',5,'o'],['C2H5OH','Ethanol',5,'o'],['HCOOH','Methanoic acid',5,'o'],['CH3COOH','Ethanoic acid',5,'o']];
+const KIND={e:'an element (diatomic molecule)',m:'a simple molecule',i:'an ionic compound',a:'an acid',b:'a base',s:'a salt',o:'an organic compound'};
+const STAGES=['Simple molecules','Ionic compounds','Acids, bases and oxides','Salts','Organic compounds','Mixed'];
+const POOL=[{H:6,O:4,C:2,N:2,Cl:2},{Na:2,K:1,Mg:2,Ca:2,Cl:5,O:4,Al:1,Fe:1,Cu:1,Zn:1},{H:5,O:6,N:2,S:2,Na:1,K:1,Ca:1,Mg:1},{O:7,C:2,S:2,N:2,H:3,Na:2,Ca:1,Mg:1,Cu:1,Zn:1,K:1,Cl:1,Fe:1},{C:4,H:8,O:3},{H:4,O:5,C:2,N:1,S:1,Cl:2,Na:1,Ca:1,Mg:1}];
+function parse(f){const st=[{}];let i=0;const dig=()=>{let n='';while(/\d/.test(f[i]||''))n+=f[i++];return +n||1;};
+  while(i<f.length){const ch=f[i];
+    if(ch==='('){st.push({});i++;}
+    else if(ch===')'){i++;const m=dig(),g=st.pop(),top=st[st.length-1];for(const k in g)top[k]=(top[k]||0)+g[k]*m;}
+    else{let s=ch;i++;if(/[a-z]/.test(f[i]||''))s+=f[i++];const top=st[st.length-1];top[s]=(top[s]||0)+dig();}}
+  return st[0];}
+const keyOf=a=>Object.keys(a).sort().map(k=>k+a[k]).join('');
+const sizeOf=a=>Object.values(a).reduce((x,y)=>x+y,0);
+const fmt=f=>f.replace(/\d+/g,'<sub>$&</sub>');
+const COMPS=RAW.map(([f,n,t,k])=>{const a=parse(f);return{f,n,t,k,a,key:keyOf(a),size:sizeOf(a)};});
+const BY={};COMPS.forEach(c=>BY[c.key]=c);
+
+// ---------- state ----------
+const board=$('board');let grid=[],G=null,busy=false,path=[],drag=false,uid=0;
+let best=0,book=new Set();
+try{best=+localStorage.getItem('forge_best')||0;book=new Set(JSON.parse(localStorage.getItem('forge_book')||'[]'));}catch(e){}
+const saveBook=()=>{try{localStorage.setItem('forge_book',JSON.stringify([...book]));}catch(e){}};
+const open=()=>G.orders.filter(o=>!o.done);
+
+function place(t){t.el.style.transform=`translate(${t.c*100}%,${t.r*100}%)`;}
+function mk(a,comp,r,c){
+  const el=document.createElement('div');el.className='tile';
+  if(comp){const cols=Object.keys(comp.a).map(s=>EL[s].c[1]);if(cols.length<2)cols.push(EL[Object.keys(comp.a)[0]].c[0]);
+    const len=comp.f.length;el.innerHTML=`<div class="face cp${len>6?' xl':len>4?' l':''}" style="--g:linear-gradient(135deg,${cols.join(',')})"><b>${fmt(comp.f)}</b><span>${comp.n}</span></div>`;}
+  else{const s=Object.keys(a)[0],e=EL[s];el.innerHTML=`<div class="face" style="--c1:${e.c[0]};--c2:${e.c[1]};--ink2:${e.k}"><i>${e.z}</i><b>${s}</b><span>${e.n}</span></div>`;}
+  const t={id:++uid,a,comp,r,c,el};place(t);board.appendChild(el);return t;
+}
+// New atoms lean towards what the open orders still lack on the board (twice what they need, so chains can form),
+// then towards the stage's own mix.
+function pickAtom(){
+  const need={},have={};open().forEach(o=>{for(const k in o.comp.a)need[k]=(need[k]||0)+o.comp.a[k]*2;});
+  for(let r=0;r<R;r++)for(let c=0;c<C;c++){const t=grid[r][c];if(t&&!t.comp){const k=Object.keys(t.a)[0];have[k]=(have[k]||0)+1;}}
+  const lack=[];for(const k in need)for(let i=(have[k]||0);i<need[k];i++)lack.push(k);
+  if(lack.length&&Math.random()<.8)return pick(lack);
+  const p=POOL[Math.min(G.stage,6)-1],bag=Object.keys(need);for(const k in p)for(let i=0;i<p[k];i++)bag.push(k);return pick(bag);
+}
+function settle(){
+  for(let c=0;c<C;c++){let w=R-1;
+    for(let r=R-1;r>=0;r--){const t=grid[r][c];if(t){if(r!==w){grid[w][c]=t;grid[r][c]=null;t.r=w;place(t);}w--;}}
+    for(let r=w,k=1;r>=0;r--,k++){const t=mk({[pickAtom()]:1},null,-k,c);void t.el.offsetWidth;t.r=r;grid[r][c]=t;place(t);}}
+}
+function clearBoard(){board.querySelectorAll('.tile').forEach(e=>e.remove());grid=Array.from({length:R},()=>Array(C).fill(null));}
+function drop(t){grid[t.r][t.c]=null;t.el.remove();}
+
+// ---------- drawing the side parts ----------
+function stats(){$('sStage').textContent=G.stage;$('sScore').textContent=G.score;const m=$('sMoves');m.textContent=G.free?'∞':G.moves;m.classList.toggle('low',!G.free&&G.moves<=4);
+  $('stageName').textContent=STAGES[Math.min(G.stage,6)-1];$('shufCost').textContent=G.free?'':'−1 move';}
+function drawOrders(){$('orders').innerHTML=G.orders.map((o,i)=>`<div class="ord${o.done?' done':''}" data-i="${i}"><div class="ot"><b>${o.comp.n}</b><span class="fx">${o.done||o.hint?fmt(o.comp.f):''}</span></div><span class="rw">+${o.hint?o.reward/2:o.reward}</span>${o.hint?'':`<button class="hint" type="button" data-i="${i}" aria-label="Show the formula of ${o.comp.n} (halves the reward)" title="Show the formula (halves the reward)">?</button>`}</div>`).join('');}
+function drawBook(){let h='';for(let t=1;t<=5;t++){h+=`<h4>${STAGES[t-1]}</h4><div class="bks">`+COMPS.filter(c=>c.t===t).map(c=>book.has(c.key)?`<span class="bk on"><b>${fmt(c.f)}</b><small>${c.n}</small></span>`:'<span class="bk">?</span>').join('')+'</div>';}
+  $('book').innerHTML=h;$('bookN').textContent=`${book.size}/${COMPS.length} found`;}
+function say(html,cls){const r=$('read');r.className='read'+(cls?' '+cls:'');r.innerHTML=html;}
+const chipOf=t=>t.comp?`<span class="chip" style="--c1:#fff;--c2:#e6dfff">${fmt(t.comp.f)}</span>`:(e=>`<span class="chip" style="--c1:${e.c[0]};--c2:${e.c[1]};--k:${e.k}">${Object.keys(t.a)[0]}</span>`)(EL[Object.keys(t.a)[0]]);
+function paint(){
+  board.querySelectorAll('.tile.sel').forEach(e=>e.classList.remove('sel'));path.forEach(t=>t.el.classList.add('sel'));
+  $('line').setAttribute('points',path.map(t=>`${t.c+.5},${t.r+.5}`).join(' '));
+  if(path.length)say(path.map(chipOf).join('<span class="plus">+</span>'));
+}
+function newOrders(){
+  const tier=G.stage<=5?G.stage:0;let c=COMPS.filter(x=>(tier?x.t===tier:x.t>=2)&&!G.used.has(x.key));
+  if(c.length<3){COMPS.forEach(x=>{if(!tier||x.t===tier)G.used.delete(x.key);});c=COMPS.filter(x=>tier?x.t===tier:x.t>=2);}
+  G.orders=[];while(G.orders.length<3){const x=c.splice(Math.random()*c.length|0,1)[0];G.used.add(x.key);G.orders.push({comp:x,reward:60+20*x.size,hint:false,done:false});}
+  drawOrders();
+}
+
+// ---------- a chain of touching tiles that makes `need` (for hints) ----------
+function findPath(need){
+  let res=null;const fits=(t,rem)=>{for(const k in t.a)if((rem[k]||0)<t.a[k])return false;return true;};
+  const go=(t,rem,left,p)=>{if(res)return;const r2={...rem};for(const k in t.a)r2[k]-=t.a[k];left-=sizeOf(t.a);p.push(t);
+    if(left===0)res=[...p];
+    else for(let dr=-1;dr<=1&&!res;dr++)for(let dc=-1;dc<=1&&!res;dc++){if(!dr&&!dc)continue;const n=(grid[t.r+dr]||[])[t.c+dc];if(n&&!p.includes(n)&&fits(n,r2))go(n,r2,left,p);}
+    p.pop();};
+  const tot=sizeOf(need);for(let r=0;r<R&&!res;r++)for(let c=0;c<C&&!res;c++){const t=grid[r][c];if(t&&fits(t,need))go(t,{...need},tot,[]);}
+  return res;
+}
+
+// ---------- playing ----------
+function tileAt(e,loose){const b=board.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*C,y=(e.clientY-b.top)/b.height*R,c=Math.floor(x),r=Math.floor(y);
+  if(r<0||c<0||r>=R||c>=C)return null;if(!loose){const dx=x-c-.5,dy=y-r-.5;if(dx*dx+dy*dy>.17)return null;}return grid[r][c];}
+board.addEventListener('pointerdown',e=>{if(busy||!G||G.over)return;const t=tileAt(e,true);if(!t)return;e.preventDefault();try{board.setPointerCapture(e.pointerId);}catch(_){}
+  drag=true;path=[t];paint();});
+board.addEventListener('pointermove',e=>{if(!drag)return;const t=tileAt(e,false);if(!t)return;const last=path[path.length-1];if(t===last)return;
+  if(path.length>1&&t===path[path.length-2]){path.pop();paint();return;}
+  if(!path.includes(t)&&Math.abs(t.r-last.r)<=1&&Math.abs(t.c-last.c)<=1){path.push(t);paint();}});
+const release=()=>{if(!drag)return;drag=false;const p=path;path=[];paint();
+  if(p.length===1){if(p[0].comp)tapCompound(p[0]);else say('Drag from one atom to the next to bond them.');return;}
+  bond(p);};
+board.addEventListener('pointerup',release);board.addEventListener('pointercancel',release);
+
+function spend(n){if(!G.free)G.moves=Math.max(0,G.moves-n);}
+function bond(p){
+  const sum={};p.forEach(t=>{for(const k in t.a)sum[k]=(sum[k]||0)+t.a[k];});
+  const comp=BY[keyOf(sum)];spend(1);busy=true;
+  if(!comp){p.forEach(t=>t.el.classList.add('bad'));say(`<b>✗ No bond.</b> Those atoms do not make a compound in the lab book.${G.free?'':' −1 move'}`,'no');
+    setTimeout(()=>{p.forEach(t=>t.el.classList.remove('bad'));busy=false;after();},420);stats();return;}
+  const last=p[p.length-1],r=last.r,c=last.c;
+  p.forEach(t=>{t.el.style.transform=`translate(${c*100}%,${r*100}%)`;t.el.classList.add('gone');});
+  setTimeout(()=>{
+    p.forEach(drop);const t=mk(comp.a,comp,r,c);grid[r][c]=t;t.el.classList.add('pop');burst(c,r,Object.keys(comp.a).map(s=>EL[s].c[1]));
+    const isNew=!book.has(comp.key);if(isNew){book.add(comp.key);saveBook();drawBook();}
+    const pts=10*comp.size;G.score+=pts;
+    say(`<b>✓ ${comp.n}, ${fmt(comp.f)}</b> · ${KIND[comp.k]} · +${pts}${isNew?' · new in your lab book!':''}`,'ok');stats();
+    const o=G.orders.find(o=>!o.done&&o.comp===comp);
+    if(o)setTimeout(()=>deliver(t,o),reduce?0:380);else setTimeout(()=>{settle();setTimeout(()=>{busy=false;after();},440);},160);
+  },reduce?0:250);
+}
+function deliver(t,o){
+  const i=G.orders.indexOf(o),card=document.querySelector(`.ord[data-i="${i}"]`),face=t.el.firstChild,a=face.getBoundingClientRect(),b=card.getBoundingClientRect();
+  const fly=face.cloneNode(true);fly.classList.add('fly');fly.style.fontSize=getComputedStyle(face).fontSize;
+  Object.assign(fly.style,{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px'});document.body.appendChild(fly);
+  drop(t);void fly.offsetWidth;
+  fly.style.transform=`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top-a.height/2}px) scale(.3)`;fly.style.opacity='.25';
+  setTimeout(()=>{fly.remove();o.done=true;const pts=o.hint?o.reward/2:o.reward;G.score+=pts;if(!G.free)G.moves=Math.min(24,G.moves+2);
+    drawOrders();stats();say(`<b>✓ Order delivered: ${o.comp.n}, ${fmt(o.comp.f)}</b> · +${pts}${G.free?'':' · +2 moves'}`,'ok');
+    settle();setTimeout(()=>{busy=false;after();},440);},reduce?0:560);
+}
+function tapCompound(t){
+  if(busy)return;const o=G.orders.find(o=>!o.done&&o.comp===t.comp);busy=true;
+  if(o)return deliver(t,o);
+  t.el.classList.add('gone');say(`Bottled <b>${fmt(t.comp.f)}</b> (${t.comp.n}).`);
+  setTimeout(()=>{drop(t);settle();setTimeout(()=>{busy=false;},440);},200);
+}
+function after(){
+  if(G.over)return;
+  if(!open().length)return stageClear();
+  if(!G.free&&G.moves<=0)finish();
+}
+function stageClear(){
+  busy=true;if(!G.free)G.moves=Math.min(24,G.moves+4);G.score+=100*G.stage;stats();
+  const b=$('banner');b.firstChild.innerHTML=`Stage ${G.stage} clear!<small>+${100*G.stage} points${G.free?'':' · +4 moves'}</small>`;b.classList.remove('go');void b.offsetWidth;b.classList.add('go');
+  for(let i=0;i<5;i++)setTimeout(()=>burst(Math.random()*5+.5,Math.random()*4+.5,['#2f7bff','#7c5cff','#ff5fb0','#ffb703']),i*140);
+  setTimeout(()=>{G.stage++;clearBoard();newOrders();settle();stats();say(`<b>Stage ${G.stage}: ${STAGES[Math.min(G.stage,6)-1]}.</b> Three new orders.`);setTimeout(()=>{busy=false;},460);},reduce?200:1150);
+}
+$('orders').addEventListener('click',e=>{const h=e.target.closest('.hint');if(!h||busy||!G||G.over)return;const o=G.orders[+h.dataset.i];o.hint=true;drawOrders();
+  const p=findPath(o.comp.a);
+  if(p){p.forEach(t=>{t.el.classList.remove('glow');void t.el.offsetWidth;t.el.classList.add('glow');});say(`<b>${o.comp.n} is ${fmt(o.comp.f)}.</b> ${p.length>1?'The glowing tiles make it in one chain.':'It is already on the board: tap it.'}`);}
+  else say(`<b>${o.comp.n} is ${fmt(o.comp.f)}.</b> No single chain makes it right now. Build it in steps, or shuffle.`);});
+$('shuf').addEventListener('click',()=>{if(busy||!G||G.over)return;if(!G.free&&G.moves<=1){say('Not enough moves left to shuffle.','no');return;}
+  spend(1);const ts=[];for(let r=0;r<R;r++)for(let c=0;c<C;c++)ts.push(grid[r][c]);
+  for(let i=ts.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[ts[i],ts[j]]=[ts[j],ts[i]];}
+  ts.forEach((t,i)=>{t.r=i/C|0;t.c=i%C;grid[t.r][t.c]=t;place(t);});busy=true;setTimeout(()=>{busy=false;},440);stats();say('Shuffled.');});
+$('menuB').addEventListener('click',()=>{if(G&&!G.over&&!busy)finish();});
+
+function finish(){
+  G.over=true;const nb=!G.free&&G.score>best;if(nb){best=G.score;try{localStorage.setItem('forge_best',best);}catch(e){}}
+  const left=open();
+  $('card').innerHTML=`<h2>${G.free?'Session over':G.moves<=0?'Out of moves':'Game over'}</h2><div class="big">${G.score}</div>
+   <div class="row"><span>Stage <b>${G.stage}</b></span><span>Lab book <b>${book.size}/${COMPS.length}</b></span>${G.free?'':`<span>Best <b>${best}</b>${nb?' · new best!':''}</span>`}</div>
+   ${left.length?`<p>The orders you still had. Learn these formulae:</p><ul>${left.map(o=>`<li><b>${o.comp.n}</b> is ${fmt(o.comp.f)}</li>`).join('')}</ul>`:''}
+   <div class="modes"><button class="mode hero" id="mC" type="button"><b>Play again</b><span>Challenge</span></button><button class="mode" id="mF" type="button"><b>Free play</b><span>No move limit</span></button></div>`;
+  $('mC').onclick=()=>start(false);$('mF').onclick=()=>start(true);$('over').hidden=false;
+}
+function start(free){
+  G={free,stage:1,score:0,moves:16,orders:[],used:new Set(),over:false};busy=true;path=[];paint();$('over').hidden=true;$('menuB').textContent=free?'End session':'End game';
+  clearBoard();newOrders();settle();stats();drawBook();say('Drag across touching atoms to bond them. Start with the three orders above.');setTimeout(()=>{busy=false;},460);
+}
+function menu(){
+  const ch=s=>{const e=EL[s];return `<span class="chip" style="--c1:${e.c[0]};--c2:${e.c[1]};--k:${e.k}">${s}</span>`;};
+  $('card').innerHTML=`<h2>Formula <em>Forge</em></h2><p>The board is full of atoms. The orders give you a compound's <b style="color:var(--ink)">name</b>. You have to know its formula.</p>
+   <div class="demo">${ch('H')}<span class="plus">+</span>${ch('H')}<span class="plus">+</span>${ch('O')}<span class="plus">→</span><span class="chip" style="--c1:#fff;--c2:#e6dfff">H<sub>2</sub>O</span></div>
+   <ol><li><b>Drag</b> across touching atoms, then let go to bond them.</li><li>A wrong set of atoms makes nothing and costs a move.</li><li>Stuck on a name? Press <b>?</b> to see the formula for half the reward.</li></ol>
+   <div class="modes"><button class="mode hero" id="mC" type="button"><b>Challenge</b><span>16 moves. Orders win moves back.${best?' Best: '+best:''}</span></button>
+   <button class="mode" id="mF" type="button"><b>Free play</b><span>No move limit. Fill your lab book.</span></button></div>`;
+  $('mC').onclick=()=>start(false);$('mF').onclick=()=>start(true);
+}
+
+// ---------- sparks (drawn only while any are alive) ----------
+const cv=$('fx'),cx=cv.getContext('2d');let P=[],raf=0;
+function burst(c,r,cols){if(reduce)return;const b=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round(b.width*d)){cv.width=b.width*d;cv.height=b.height*d;}cx.setTransform(d,0,0,d,0,0);
+  const x=(c+.5)/C*b.width,y=(r+.5)/R*b.height;cols=[...cols,'#fff','#ffd23f'];
+  for(let i=0;i<30;i++){const a=Math.random()*6.283,v=1.5+Math.random()*5;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.5,l:1,s:2.5+Math.random()*4.5,c:cols[i%cols.length]});}
+  if(!raf)raf=requestAnimationFrame(tick);}
+function tick(){const b=cv.getBoundingClientRect();cx.clearRect(0,0,b.width,b.height);
+  P=P.filter(p=>p.l>0);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.22;p.l-=.026;cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.s*Math.max(0,p.l),0,6.283);cx.fill();});
+  cx.globalAlpha=1;raf=P.length?requestAnimationFrame(tick):0;}
+
+// a quiet board behind the start card
+G={free:true,stage:1,score:0,moves:16,orders:[],used:new Set(),over:true};clearBoard();newOrders();settle();stats();drawBook();say('Drag across touching atoms to bond them.');menu();
+</script>
+<script src="../../../fresh-back.js" defer></script>
+</body></html>
