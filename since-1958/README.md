@@ -109,8 +109,7 @@ We also wanted it to work for as many people as possible. It works on phones, wi
 To run it yourself, serve the folder with any web server (ES modules will not load from `file://`):
 
 ```bash
-git clone https://github.com/guembitangerine314-eng/since-1958.git
-cd since-1958
+cd since-1958   # this folder of the Fresh repository
 python3 -m http.server 8000
 ```
 
@@ -137,6 +136,4 @@ Our code is released under the [MIT licence](LICENSE). Third-party material (NAS
 
 ## Team Concinendial
 
-1. **Semin Cheon**, Garden International School, 10M (Managing Head)
-2. **Ian Lee**, Garden International School, 10M (Team Leader)
-3. **Junyi Chai**, Garden International School, 11W (Advisor for mobile experience)
+Made by Team Concinendial. The team is credited in the Fresh README.

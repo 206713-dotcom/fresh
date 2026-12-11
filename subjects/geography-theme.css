@@ -1,0 +1,174 @@
+/* Geography theme: cartographic field guide.
+   Loaded last on geography.html only, so these overrides cannot reach other pages.
+   Static gradients and small SVG patterns only; no animation loops. */
+
+:root {
+  --geo-ink: #18302c;
+  --geo-paper: #f3efe3;
+  --geo-card: #fffdf6;
+  --geo-sand: #e8dec4;
+  --geo-line: #d5c9ac;
+  --geo-sea: #1b5e66;
+  --geo-sea-dark: #134850;
+  --geo-moss: #4d6a35;
+  --geo-clay: #9a4f25;
+  --geo-sans: "Avenir Next", Avenir, "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --geo-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --geo-contour: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='300' viewBox='0 0 420 300'%3E%3Cdefs%3E%3Cpath id='c' d='M210 38C312 30 380 104 362 168C344 236 250 270 176 252C96 232 44 172 72 110C92 66 146 42 210 38Z'/%3E%3C/defs%3E%3Cg fill='none' stroke='%238a6a3b' stroke-width='1.3'%3E%3Cuse href='%23c' stroke-opacity='.34'/%3E%3Cuse href='%23c' transform='translate(214 152) scale(.8) translate(-206 -150)' stroke-opacity='.3'/%3E%3Cuse href='%23c' transform='translate(218 154) scale(.6) translate(-206 -150)' stroke-opacity='.28'/%3E%3Cuse href='%23c' transform='translate(222 156) scale(.41) translate(-206 -150)' stroke-opacity='.26'/%3E%3Cuse href='%23c' transform='translate(226 158) scale(.22) translate(-206 -150)' stroke-opacity='.24'/%3E%3Cuse href='%23c' transform='translate(206 150) scale(1.22) translate(-206 -150)' stroke-opacity='.22'/%3E%3Cuse href='%23c' transform='translate(200 148) scale(1.46) translate(-206 -150)' stroke-opacity='.16'/%3E%3C/g%3E%3C/svg%3E");
+  --muted: #45524b;
+  --line: var(--geo-line);
+  --white: var(--geo-card);
+  color: var(--geo-ink);
+  /* Faint map graticule on survey paper. */
+  background:
+    linear-gradient(#1b5e660d 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, #1b5e660d 1px, transparent 1px) 0 0 / 56px 56px,
+    var(--geo-paper);
+}
+
+a:focus-visible, summary:focus-visible { outline-color: var(--geo-clay); }
+
+/* Back link: a small map-legend pill. */
+.back {
+  display: inline-flex;
+  align-items: center;
+  padding: .35rem .95rem;
+  border: 1px solid var(--geo-line);
+  border-radius: 999px;
+  background: var(--geo-card);
+  color: var(--geo-sea);
+  text-decoration: none;
+  box-shadow: 0 1px 2px #18302c14;
+  transition: border-color .2s, color .2s;
+}
+.back:hover { border-color: var(--geo-sea); color: var(--geo-sea-dark); text-decoration: underline; }
+
+/* Hero: terrain tint with contour lines. */
+.subject-hero {
+  position: relative;
+  border: 1px solid #cdbf9c;
+  background:
+    var(--geo-contour) right -60px center / 520px auto no-repeat,
+    radial-gradient(circle at 12% 18%, #f7f1df 0, transparent 55%),
+    linear-gradient(135deg, #e9dfc2 0%, #dbe2c6 55%, #c9dccf 100%);
+  box-shadow: 0 1px 0 #fffdf6 inset, 0 14px 30px -18px #18302c59;
+}
+.subject-hero .eyebrow {
+  color: #7a3f1c;
+  font-family: var(--geo-mono);
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+.subject-hero h1, .study h2 {
+  font-family: var(--geo-sans);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  color: var(--geo-ink);
+}
+.subject-hero > div > p:last-child { color: #2f4740; font-size: 1.08rem; }
+/* The triangle symbol becomes a compass badge. */
+.subject-hero .symbol {
+  border-radius: 50%;
+  border: 2px solid var(--geo-sea);
+  background: var(--geo-card);
+  color: var(--geo-sea);
+  font-family: var(--geo-sans);
+  box-shadow: 0 0 0 6px #fffdf680, 0 0 0 7px #1b5e6640, 0 6px 14px -6px #18302c66;
+}
+
+/* Contents rail styled like a map legend. */
+.contents {
+  border-color: var(--geo-line);
+  border-top: 4px solid var(--geo-sea);
+  background: var(--geo-card);
+  box-shadow: 0 6px 18px -14px #18302c66;
+}
+.contents .eyebrow { color: var(--geo-sea); font-family: var(--geo-mono); font-weight: 700; }
+@media (min-width: 631px) { .contents ol { list-style: decimal-leading-zero; } }
+.contents li::marker { color: var(--geo-clay); font-family: var(--geo-mono); font-size: .85em; }
+.contents li a { text-decoration: none; font-weight: 600; }
+.contents li a:hover { color: var(--geo-sea); text-decoration: underline; }
+.contents > a { color: var(--geo-clay); font-weight: 650; }
+
+.study > p { color: var(--muted); }
+
+/* Topic cards: field-guide sheets with a terrain strip and a contour watermark. */
+.topic {
+  position: relative;
+  border-color: var(--geo-line);
+  border-radius: 1rem;
+  background:
+    var(--geo-contour) right -150px top -110px / 380px auto no-repeat,
+    var(--geo-card);
+  box-shadow: 0 1px 2px #18302c0f, 0 10px 24px -20px #18302c59;
+}
+.topic::before {
+  content: "";
+  position: absolute;
+  inset: -1px -1px auto;
+  height: 5px;
+  border-radius: 1rem 1rem 0 0;
+  background: linear-gradient(90deg, var(--geo-sea) 0 34%, var(--geo-moss) 34% 67%, var(--geo-clay) 67%);
+}
+.topic > .eyebrow {
+  display: inline-block;
+  padding: .2rem .55rem;
+  border-radius: .35rem;
+  background: var(--geo-sea);
+  color: #fff;
+  font-family: var(--geo-mono);
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+.topic h3 {
+  font-family: var(--geo-sans);
+  font-weight: 750;
+  letter-spacing: -.02em;
+  color: var(--geo-ink);
+}
+.topic > p { color: #3f4f48; }
+
+/* Practice boxes: quick = sea, written = clay. */
+.practice {
+  border: 1px solid #d9dfcb;
+  border-left: 4px solid var(--geo-sea);
+  background: #eef2e6;
+}
+.practice + .practice { border-color: #e6d8bf; border-left-color: var(--geo-clay); background: #f6efe2; }
+.practice > strong {
+  font-family: var(--geo-mono);
+  font-size: .8rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--geo-sea-dark);
+}
+.practice + .practice > strong { color: #7a3f1c; }
+.practice summary { color: var(--geo-sea-dark); }
+.practice summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+.practice details > summary + p {
+  padding: .55rem .75rem;
+  border-left: 3px solid var(--geo-moss);
+  border-radius: 0 .4rem .4rem 0;
+  background: var(--geo-card);
+  color: var(--geo-ink);
+}
+
+/* Next-subject button. */
+.study .button {
+  background: var(--geo-sea);
+  color: #fff;
+  box-shadow: 0 6px 14px -8px #134850b3;
+  transition: background-color .2s;
+}
+.study .button:hover { background: var(--geo-sea-dark); }
+.study .button:focus-visible { outline: 3px solid var(--geo-clay); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .study .button [aria-hidden="true"] { display: inline-block; transition: transform .2s; }
+  .study .button:hover [aria-hidden="true"] { transform: translateX(4px); }
+}
+
+.footer { border-top: 2px solid var(--geo-line); color: var(--muted); }
+
+@media (max-width: 630px) {
+  .subject-hero { background-position: right -200px center, 0 0, 0 0; }
+}

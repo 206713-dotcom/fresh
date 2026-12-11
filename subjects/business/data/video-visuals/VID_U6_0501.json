@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "video_id": "VID_U6_0501",
+  "scenes": {
+    "1": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Sales: a boycott",
+              "s": "customers are asked to stop buying",
+              "tag": "route 1",
+              "c": "accent"
+            },
+            {
+              "l": "Reputation: publicity",
+              "s": "news, posts, petitions, peaceful protests",
+              "tag": "route 2",
+              "c": "accent2"
+            },
+            {
+              "l": "The law: lobbying",
+              "s": "persuade government to change the rules",
+              "tag": "route 3",
+              "c": "warn"
+            }
+          ],
+          "note": "At Brewline the group uses all three routes"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Video of cups in the river",
+              "s": "posted by Clear Waters Coalition",
+              "tag": "step 1",
+              "c": "accent"
+            },
+            {
+              "l": "News and social media",
+              "s": "carry the story to regular customers",
+              "tag": "step 2",
+              "c": "warn"
+            },
+            {
+              "l": "Cups sold each week fall",
+              "s": "4,000 to 3,520",
+              "tag": "step 3",
+              "c": "bad"
+            },
+            {
+              "l": "Managers must decide",
+              "s": "on the cups",
+              "tag": "step 4",
+              "c": "good"
+            }
+          ],
+          "note": "Managers now face a decision, not a debate"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "15%",
+              "l": "of members sign",
+              "s": "4,500 of 30,000",
+              "c": "accent"
+            },
+            {
+              "v": "480 cups",
+              "l": "lost each week",
+              "s": "a 12% fall in sales",
+              "c": "bad"
+            },
+            {
+              "v": "£1,200",
+              "l": "lost sales a week",
+              "s": "480 × £2.50",
+              "c": "bad"
+            },
+            {
+              "v": "£800",
+              "l": "extra for recyclable cups",
+              "s": "each week",
+              "c": "warn"
+            }
+          ],
+          "note": "Changing is £400 a week cheaper than resisting"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "The issue is easy to explain",
+              "s": "the public can grasp it quickly",
+              "c": "accent"
+            },
+            {
+              "l": "The media carries the story",
+              "s": "coverage reaches the public",
+              "c": "warn"
+            },
+            {
+              "l": "The public knows the brand",
+              "s": "the business sells to them directly",
+              "c": "accent2"
+            },
+            {
+              "l": "Customers can switch easily",
+              "s": "they can buy somewhere else",
+              "c": "good"
+            },
+            {
+              "l": "The change asked for is affordable",
+              "s": "the business can pay for it",
+              "c": "accent"
+            }
+          ],
+          "note": "Each filter adds influence: a small group struggles against a firm selling only to other businesses"
+        }
+      },
+      "layout": "full"
+    },
+    "7": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "Weeks 1–2",
+              "l": "Protest and petition",
+              "s": "video, then news coverage",
+              "c": "accent"
+            },
+            {
+              "when": "Week 4",
+              "l": "Sales fall",
+              "s": "urgent board meeting",
+              "c": "bad"
+            },
+            {
+              "when": "Week 6",
+              "l": "Talks with the group",
+              "s": "Clear Waters meets Brewline",
+              "c": "warn"
+            },
+            {
+              "when": "Week 8",
+              "l": "Recyclable cups announced",
+              "c": "good"
+            },
+            {
+              "when": "Week 10",
+              "l": "Clear Waters praises Brewline",
+              "s": "visitors return",
+              "c": "good"
+            }
+          ],
+          "note": "A pressure group can be a critic today and an advert tomorrow"
+        }
+      },
+      "layout": "full"
+    },
+    "8": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Decision",
+            "Example campaign",
+            "The change"
+          ],
+          "rows": [
+            {
+              "l": "What to produce",
+              "cells": [
+                "About an ingredient",
+                "Drops the ingredient"
+              ]
+            },
+            {
+              "l": "How to produce",
+              "cells": [
+                "About river waste",
+                "Cleaner equipment added"
+              ]
+            },
+            {
+              "l": "Where to locate",
+              "cells": [
+                "Local residents object",
+                "Moves the site"
+              ]
+            },
+            {
+              "l": "Which suppliers to use",
+              "cells": [
+                "Names a wasteful supplier",
+                {
+                  "t": "Switches supplier",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "Each route ends in a decision on the manager's desk"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

@@ -1,10 +1,17 @@
+import { mountHistoryLanding } from './history-landing.js?v=press-film';
+import { gallerySources, glossary, interpretations, misconceptionQuestions, turningPoints } from './history-gallery-content.js?v=archive';
+import { documentSets } from './history-mock-sources.js?v=2027';
+import { expandHistoryRecall } from './history-recall-expansion.js?v=section-filters';
+import { paperFourModels } from './history-paper-four-models.js';
+import { skillMarking } from './history-skills-marking.js';
 import { core, depths, prescribed } from './history-content.js';
 import { modelAnswers, questions } from './history-practice.js';
 import { markHistory } from './history-marker.js?v=history-rubrics';
-import { makeHistoryTask } from './history-mark-rubric.mjs';
-import { recallQuestions, studyTopics } from './history-study.js?v=2027';
-import { paperOneMocks, paperTwoMocks, paperFourMocks } from './history-mocks.js?v=2027';
-import { renderMockExams } from './history-mock-view.js?v=history-rubrics';
+import { levelsFor, makeHistoryTask } from './history-mark-rubric.mjs';
+import { recallQuestions, studyTopics } from './history-study.js?v=section-filters';
+import { paperFourMocks } from './history-mocks.js?v=source-desk';
+import { examYears, courseworkSyllabus, overviewPrompts } from './history-coursework.js?v=gallery-upgrades';
+import { loadAnswerPhoto, mountBackup, mountResearchLog, recallKey, nextReview } from './history-workspace.mjs';
 
 const byId = (id) => document.getElementById(id);
 const storageKey = 'fresh.history.0470.v1';
@@ -14,12 +21,13 @@ try {
 } catch {
   // Study tools remain usable when browser storage is unavailable.
 }
-const state = { course: {}, completed: {}, review: {}, drafts: {}, mockRuns: {}, flashcardProgress: {}, practiceSelections: {}, last: '', ...stored };
+const state = { course: {}, completed: {}, review: {}, drafts: {}, mockRuns: {}, flashcardProgress: {}, practiceSelections: {}, flashcardRatings: {}, quizMistakes: {}, quizStats: {}, researchEntries: [], last: '', ...stored };
 const settings = byId('history-settings');
 const form = byId('history-form');
 const search = byId('history-search');
 const topicScope = byId('history-topic-scope');
 const practiceLinks = [...document.querySelectorAll('.history-practice-nav a')];
+const studyTopicRoutes = new Map();
 const topicGroups = [
   ['a', 'Core option A', core.A],
   ['b', 'Core option B', core.B],
@@ -27,7 +35,19 @@ const topicGroups = [
 ];
 const allTopics = topicGroups.flatMap(([, , topics]) => topics);
 const topicTitles = Object.fromEntries(allTopics.map(([id, title]) => [id, title]));
-const allQuestions = [...recallQuestions, ...questions];
+let extraRecall;
+let allQuestions;
+let quizLoaded = false;
+let flashcardsLoaded = false;
+function recallBank() {
+  return extraRecall ??= expandHistoryRecall(studyTopics);
+}
+
+function randomOther(size, current) {
+  if (size < 2) return 0;
+  const offset = Math.floor(Math.random() * (size - (current >= 0 ? 1 : 0)));
+  return current >= 0 && offset >= current ? offset + 1 : offset;
+}
 
 function courseTopics() {
   const { core: option, depth } = state.course;
@@ -69,6 +89,72 @@ function groupedTopicSelector(label, selected, first = []) {
   const groups = topicGroups.map(([, name, topics]) => [name, topics.filter(([id]) => courseIds.has(id))]);
   const other = allTopics.filter(([id]) => !courseIds.has(id));
   return topicSelector(first, label, selected, [...groups, ['Other syllabus topics', other]]);
+}
+
+function studyTopicControls(tool, label, selected, includeAll = false) {
+  const scopeKey = tool + 'Scope';
+  const initialScope = state[scopeKey] || (Object.hasOwn(topicTitles, selected) && !courseTopics().some(([id]) => id === selected) ? 'all' : 'course');
+  const { field: scopeField, select: scope } = topicSelector([
+    ['course', 'My course'], ['all', 'All syllabus topics'],
+    ...topicGroups.map(([id, name]) => [id, name])
+  ], 'Course section', initialScope);
+  const { field, select } = topicSelector([], label);
+  select.id = 'history-' + tool + '-topic';
+  scope.id = 'history-' + tool + '-scope';
+
+  function availableTopics() {
+    if (scope.value === 'course') return courseTopics();
+    if (scope.value === 'all') return allTopics;
+    return topicGroups.find(([id]) => id === scope.value)[2];
+  }
+
+  function loadTopics(preferred) {
+    const topics = availableTopics();
+    select.replaceChildren();
+    if (includeAll) {
+      const allLabel = { course: 'All course topics', all: 'All syllabus topics' }[scope.value] ?? 'All topics in this section';
+      addOptions(select, [['all', allLabel]]);
+    }
+    addOptions(select, topics);
+    if ([...select.options].some(({ value }) => value === preferred)) select.value = preferred;
+    random.disabled = topics.length < 2 && select.value !== 'all';
+  }
+
+  const random = action('Randomise topic', () => {
+    const topics = availableTopics();
+    const current = topics.findIndex(([id]) => id === select.value);
+    select.value = topics[randomOther(topics.length, current)][0];
+    select.dispatchEvent(new Event('change'));
+  });
+
+  select.addEventListener('change', () => {
+    random.disabled = availableTopics().length < 2 && select.value !== 'all';
+  });
+  scope.addEventListener('change', () => {
+    state[scopeKey] = scope.value;
+    loadTopics(select.value);
+    select.dispatchEvent(new Event('change'));
+  });
+  studyTopicRoutes.set(select.id, (topic) => {
+    if (![...select.options].some(({ value }) => value === topic)) {
+      scope.value = 'all';
+      state[scopeKey] = scope.value;
+      loadTopics(topic);
+      select.dispatchEvent(new Event('change'));
+    } else if (select.value !== topic) {
+      select.value = topic;
+      select.dispatchEvent(new Event('change'));
+    }
+  });
+  loadTopics(selected);
+  return { field, select, scopeField, availableTopics, random };
+}
+
+function loadStudySections(select, topic, savedSection) {
+  select.replaceChildren();
+  addOptions(select, [['all', 'All sections'], ...(studyTopics[topic] || []).map(({ title }, index) => [String(index), title])]);
+  select.value = [...select.options].some(({ value }) => value === savedSection) ? savedSection : 'all';
+  select.disabled = select.options.length < 2;
 }
 
 function matchingText(value) {
@@ -155,6 +241,34 @@ function reveal(label, text) {
   return details;
 }
 
+function galleryObject(id, inDialog = false) {
+  const source = gallerySources[id];
+  if (!source) return null;
+  const section = element('section', '', 'history-note-section history-gallery-object');
+  const title = element('h3', source.title);
+  if (!inDialog) title.id = 'history-note-source';
+  title.tabIndex = -1;
+  const figure = element('figure');
+  if (source.image) {
+    const image = element('img');
+    image.src = source.image;
+    image.alt = source.alt;
+    image.loading = 'lazy';
+    figure.append(image);
+    if (source.imageRef) figure.append(link(source.imageCredit, source.imageRef));
+  }
+  const credit = element('figcaption', source.credit + ' ');
+  credit.append(link('View archive record and rights information', source.url));
+  figure.append(credit);
+  const related = element('p', 'Related notes: ');
+  for (const topic of source.related) related.append(link(topicTitles[topic], '#history-topic-' + topic), ' ');
+  const issues = 'https://github.com/206713-dotcom/fresh/issues/new?title=History%3A%20' + encodeURIComponent(source.title);
+  section.append(title, figure, element('p', source.prompt), related,
+    link('Investigate the archival source', '../study-workspaces/?subject=history#archive'),
+    link('Report a source or link issue', issues));
+  return section;
+}
+
 function openTopic(id, sectionId = '') {
   const hash = '#history-topic-' + id + (sectionId ? '/' + sectionId : '');
   if (location.hash !== hash) {
@@ -164,6 +278,7 @@ function openTopic(id, sectionId = '') {
   const [, title, overview, question, advice] = allTopics.find(([topic]) => id === topic);
   const heading = byId('history-notes-title');
   const notes = byId('history-notes-content');
+  const rail = byId('history-lesson-rail');
   if (notes.dataset.topic !== id) {
     notes.dataset.topic = id;
     heading.textContent = title;
@@ -181,7 +296,8 @@ function openTopic(id, sectionId = '') {
     argumentLink.append(link('Build an argument', '#history-topic-' + id + '/argument'));
     list.append(argumentLink);
     contents.append(element('strong', 'In this topic'), list);
-    notes.replaceChildren(element('p', overview), toolLinks(id, 'notes'), field, contents);
+    rail.replaceChildren(field, contents);
+    notes.replaceChildren(element('p', overview), toolLinks(id, 'notes'));
     for (const [index, { title: sectionTitle, facts }] of studyTopics[id].entries()) {
       const section = element('section', '', 'history-note-section');
       const subheading = element('h3', sectionTitle);
@@ -195,7 +311,41 @@ function openTopic(id, sectionId = '') {
       section.append(evidence);
       notes.append(section);
     }
+    if (overviewPrompts[id]) {
+      const overview = element('section', '', 'history-note-section');
+      const title = element('h3', 'Focus questions');
+      title.id = 'history-note-focus';
+      title.tabIndex = -1;
+      overview.append(title);
+      for (const [question, guidance] of overviewPrompts[id]) overview.append(reveal(question, guidance));
+      overview.append(element('p', 'Adapted from the 2025–7 IGCSE History Overview.'));
+      const shortcut = element('li');
+      shortcut.append(link('Focus questions', '#history-topic-' + id + '/focus'));
+      list.insertBefore(shortcut, argumentLink);
+      notes.append(overview);
+    }
     if (id === 'versailles') versaillesLesson(notes);
+    const source = galleryObject(id);
+    if (source) {
+      notes.append(source);
+      const shortcut = element('li');
+      shortcut.append(link('Historical source', '#history-topic-' + id + '/source'));
+      list.insertBefore(shortcut, argumentLink);
+    }
+    if (glossary[id]) {
+      const terms = element('dl');
+      for (const [term, example] of glossary[id]) terms.append(element('dt', term), element('dd', example));
+      notes.append(element('h3', 'Key terms'), terms);
+    }
+    if (turningPoints[id]) {
+      const timeline = element('ol');
+      for (const [date, event] of turningPoints[id]) timeline.append(element('li', date + ' · ' + event));
+      notes.append(element('h3', 'Turning points'), timeline);
+    }
+    if (interpretations[id]) {
+      const [first, second, challenge] = interpretations[id];
+      notes.append(element('h3', 'Compare interpretations'), element('p', first), element('p', second), element('p', challenge));
+    }
     const argument = element('h3', 'Build an argument');
     argument.id = 'history-note-argument';
     argument.tabIndex = -1;
@@ -207,14 +357,15 @@ function openTopic(id, sectionId = '') {
     actions.append(link('Back to top of notes', '#history-topic-' + id, 'gallery-button'));
     notes.append(actions);
   }
-  if (state.last !== id) {
+  if (state.last !== id || state.lastSection !== sectionId) {
     state.last = id;
+    state.lastSection = sectionId;
     renderResume();
     save();
   }
   showView('history-notes');
   const target = sectionId && byId('history-note-' + sectionId);
-  for (const shortcut of notes.querySelectorAll('.history-notes-contents a')) {
+  for (const shortcut of rail.querySelectorAll('.history-notes-contents a')) {
     if (target && shortcut.hash === hash) shortcut.setAttribute('aria-current', 'location');
     else shortcut.removeAttribute('aria-current');
   }
@@ -230,6 +381,30 @@ function renderReview() {
   list.replaceChildren();
   const items = Object.entries(state.review).filter(([id]) => id.startsWith('topic-') || byId('history-' + id));
   if (!items.length) list.append(element('li', 'Items you flag for review will appear here.'));
+  const session = byId('history-review-session');
+  const missed = Object.values(state.quizMistakes);
+  const due = Object.values(state.flashcardRatings).filter(({ due }) => due <= Date.now());
+  const stats = Object.values(state.quizStats);
+  const attempted = stats.reduce((total, item) => total + item.attempted, 0);
+  const correct = stats.reduce((total, item) => total + item.correct, 0);
+  const written = Object.entries(state.drafts).filter(([id, value]) => id !== 'coursework-log' && value.trim()).length;
+  session.replaceChildren(element('h3', 'Quick review'),
+    element('p', missed.length + ' missed questions · ' + due.length + ' cards due · ' +
+      attempted + ' quiz answers checked' + (attempted ? ' (' + Math.round(correct / attempted * 100) + '% correct)' : '') +
+      ' · ' + written + ' written responses saved'),
+    link('Retry missed questions', '#history-quiz/missed', 'gallery-button'),
+    link('Study cards due', '#history-flashcards/due', 'gallery-button'));
+  if (missed.length) {
+    const details = element('details');
+    const mistakes = element('ul');
+    for (const { id, question, chosen } of missed.slice(0, 10)) {
+      const item = element('li');
+      item.append(link(question, '#history-topic-' + id), element('p', 'Your answer: ' + chosen));
+      mistakes.append(item);
+    }
+    details.append(element('summary', 'See recent mistakes'), mistakes);
+    session.append(details);
+  }
   for (const [id, label] of items) {
     const item = element('li');
     const link = element('a', label);
@@ -262,7 +437,9 @@ function flagButton(id, title) {
 }
 
 function writing(id, labelText) {
-  const label = element('label', labelText, 'history-writing');
+  const wrapper = element('div', '', 'history-writing');
+  wrapper.dataset.historyDraft = id;
+  const label = element('label', labelText);
   const input = element('textarea');
   input.value = state.drafts[id] || '';
   input.addEventListener('input', () => {
@@ -270,7 +447,28 @@ function writing(id, labelText) {
     save();
   });
   label.append(input);
-  return label;
+  wrapper.append(label);
+  if (id !== 'coursework-log') {
+    const status = element('p');
+    status.setAttribute('role', 'status');
+    const photo = action('Use handwritten photo', async () => {
+      photo.disabled = true;
+      status.textContent = '';
+      try {
+        const importer = await loadAnswerPhoto();
+        if (!wrapper.hidden && !wrapper.closest('[hidden]')) importer.open(input, {
+          replace: () => input.dispatchEvent(new Event('input', { bubbles: true }))
+        });
+      } catch {
+        status.textContent = 'The photo tool could not load. Try again or type your answer.';
+      } finally {
+        photo.disabled = input.readOnly;
+      }
+    });
+    photo.dataset.historyPhoto = '';
+    wrapper.append(photo, status);
+  }
+  return wrapper;
 }
 
 function versaillesLesson(card) {
@@ -316,10 +514,10 @@ function renderResume() {
   const last = allTopics.find(([id]) => id === state.last);
   const link = byId('history-resume');
   byId('history-resume-label').textContent = last ? 'Resume ' + last[1] : 'Browse topics';
-  link.href = last ? '#history-topic-' + last[0] : '#history-topics';
+  link.href = last ? '#history-topic-' + last[0] + (state.lastSection ? '/' + state.lastSection : '') : '#history-topics';
   link.onclick = last ? (event) => {
     event.preventDefault();
-    openTopic(last[0]);
+    openTopic(last[0], state.lastSection || '');
   } : null;
 }
 
@@ -358,7 +556,8 @@ function topicCard(id, title) {
 
 function renderTopics() {
   const output = byId('history-topic-list');
-  const query = matchingText(search.value);
+  const aliases = { ww1: 'first world war', ww2: 'second world war', usa: 'united states', ussr: 'soviet', lon: 'league of nations' };
+  const query = matchingText(search.value).replace(/\b(ww1|ww2|usa|ussr|lon)\b/g, key => aliases[key]);
   const selected = topicScope.value;
   const courseIds = new Set(courseTopics().map(([id]) => id));
   output.replaceChildren();
@@ -376,7 +575,19 @@ function renderTopics() {
         const haystack = matchingText(text.join(' '));
         if (!query.split(/\s+/).every((term) => haystack.includes(term))) continue;
       }
-      grid.append(topicCard(id, title));
+      const item = topicCard(id, title);
+      if (query) {
+        const terms = query.split(/\s+/);
+        for (const [index, section] of studyTopics[id].entries()) {
+          const excerpt = [section.title, ...section.facts.map(({ answer, explanation }) => answer + ' · ' + explanation)]
+            .find(text => terms.every(term => matchingText(text).includes(term)));
+          if (!excerpt) continue;
+          item.append(link(excerpt.length > 145 ? excerpt.slice(0, 142) + '…' : excerpt,
+            '#history-topic-' + id + '/section-' + (index + 1), 'history-search-excerpt'));
+          break;
+        }
+      }
+      grid.append(item);
       count++;
     }
     if (!grid.childElementCount) continue;
@@ -415,6 +626,12 @@ function markingPanel(draft, task) {
   status.setAttribute('role', 'status');
   const results = element('div');
   const button = action('Mark answer on this device', assess);
+  if (!navigator.gpu) {
+    button.disabled = true;
+    status.textContent = 'Use the self-marking guidance on this browser. On-device marking requires WebGPU.';
+  } else {
+    panel.append(element('p', 'The first mark may download a local model. Use the rubric to check the practice estimate.'));
+  }
 
   async function assess() {
     if (button.disabled) return null;
@@ -436,6 +653,9 @@ function markingPanel(draft, task) {
         return null;
       }
       status.textContent = 'Practice estimate · ' + result.total + '/' + result.max;
+      state.answerFeedback ??= {};
+      state.answerFeedback[draft.dataset.historyDraft] = { score: result.total, maximum: result.max, next: result.nextStep };
+      save();
       for (const item of result.evidence) {
         results.append(element('blockquote', item.quote), element('p', item.comment));
       }
@@ -450,18 +670,75 @@ function markingPanel(draft, task) {
   }
 
   input.addEventListener('input', () => {
+    if (state.answerFeedback?.[draft.dataset.historyDraft]) {
+      delete state.answerFeedback[draft.dataset.historyDraft];
+      save();
+    }
     results.replaceChildren();
-    if (!button.disabled) status.textContent = '';
+    if (!button.disabled && navigator.gpu) status.textContent = '';
   });
   panel.append(button, status, results);
   return { panel, assess };
 }
 
+function selfAssessment(draft, task) {
+  const id = draft.dataset.historyDraft;
+  const panel = element('details', '', 'history-self-assessment');
+  panel.append(element('summary', 'Self-assess or compare a rewrite'));
+  const scoreBands = levelsFor(task);
+  if (scoreBands?.length) {
+    const { field, select } = topicSelector([['', 'Choose a level'], ...scoreBands.map(([low, high], level) =>
+      [String(level), 'Level ' + level + ' · ' + (low === high ? low : low + '–' + high) + ' marks'])], 'Your rubric level');
+    select.selectedIndex = state.selfAssessments?.[id] === undefined ? 0 : Number(state.selfAssessments[id]) + 1;
+    select.addEventListener('change', () => {
+      state.selfAssessments ??= {};
+      if (select.value) state.selfAssessments[id] = select.value;
+      else delete state.selfAssessments[id];
+      save();
+    });
+    panel.append(field);
+  }
+  const response = draft.querySelector('textarea');
+  const output = element('div');
+  const status = element('p');
+  status.setAttribute('role', 'status');
+  function showSnapshot() {
+    const snapshot = state.answerSnapshots?.[id];
+    output.replaceChildren();
+    if (!snapshot) return;
+    output.append(element('h5', 'Saved earlier draft'), element('blockquote', snapshot.text, 'history-saved-answer'));
+    if (snapshot.feedback) {
+      const { score, maximum, next } = snapshot.feedback;
+      output.append(element('p', 'Earlier practice estimate · ' + score + '/' + maximum), element('p', next));
+    }
+  }
+  panel.append(action('Save this version for comparison', () => {
+    if (!response.value.trim()) { status.textContent = 'Write an answer before saving a version.'; return; }
+    state.answerSnapshots ??= {};
+    state.answerSnapshots[id] = { text: response.value, feedback: state.answerFeedback?.[id] };
+    save();
+    showSnapshot();
+    status.textContent = 'Version saved. Edit the original answer box to compare your rewrite.';
+  }), status, output);
+  showSnapshot();
+  return panel;
+}
+
 function markedWriting(id, label, task) {
   const draft = writing(id, label);
-  const guidance = reveal('Show marking guidance', task.guidance);
-  return [draft, markingPanel(draft, task).panel, guidance,
-    ...(task.example ? [reveal('Show model answer', task.example)] : [])];
+  const guidance = reveal('Self-marking scheme · ' + task.marks + ' marks', task.guidance);
+  if (task.type.startsWith('p4-')) {
+    const bands = element('ol');
+    const descriptions = task.type === 'p4-account'
+      ? ['No creditable material.', 'Isolated relevant knowledge.', 'Some relevant developments with mostly accurate detail and some structure.', 'The main developments are accurately covered in a logical sequence.']
+      : ['No creditable material.', 'General knowledge with limited focus.', 'Assertions about significance with little support.', 'One aspect of significance explained.', 'Several aspects explained, with any judgement partly supported.', 'Several well-supported aspects weighed in a clear, evidenced judgement.'];
+    for (const [level, [low, high]] of levelsFor(task).entries()) {
+      bands.append(element('li', (low === high ? low : low + '–' + high) + ' marks. ' + descriptions[level]));
+    }
+    guidance.append(bands);
+  }
+  return [draft, markingPanel(draft, task).panel, guidance, selfAssessment(draft, task),
+    ...(task.example ? [reveal(task.type.startsWith('p4-') ? 'Show model answer excerpt' : 'Show model answer', task.example)] : [])];
 }
 
 function topicDrill(id, prompt, guidance) {
@@ -470,31 +747,30 @@ function topicDrill(id, prompt, guidance) {
 }
 
 function renderSkillMarking() {
-  const rubrics = {
-    causes: ['p1-explain', 'p1-explain'],
-    sources: ['p1-describe', 'p1-explain'],
-    comparison: ['p1-describe', 'p1-evaluate']
-  };
   for (const exercise of document.querySelectorAll('.history-skill-exercise')) {
     for (const [index, practice] of [...exercise.querySelectorAll('.practice')].entries()) {
-      const type = rubrics[exercise.dataset.skill][index];
-      const marks = { 'p1-describe': 4, 'p1-explain': 6, 'p1-evaluate': 10 }[type];
+      const [marks, example, guidance] = skillMarking[exercise.dataset.skill][index];
       const prompt = practice.querySelector('p').textContent;
-      const example = practice.querySelector('details p').textContent;
-      const task = makeHistoryTask('1', { marks, prompt, guidance: example }, { example });
+      const model = practice.querySelector('details');
+      model.querySelector('summary').textContent = 'Show model answer';
+      model.querySelector('p').textContent = example;
+      const task = makeHistoryTask('1', { marks, prompt, guidance }, { example });
       const draft = writing('skills-' + exercise.dataset.skill + '-' + index, 'Your answer');
-      practice.append(draft, markingPanel(draft, task).panel);
+      const scheme = element('section', '', 'history-skill-scheme');
+      scheme.append(element('h5', 'Self-marking scheme · ' + marks + ' marks'), element('p', guidance));
+      model.before(draft, markingPanel(draft, task).panel, scheme);
     }
   }
 }
 
 function renderFlashcards() {
-  const { field, select } = groupedTopicSelector('Flashcard topic', state.flashcardTopic);
-  select.id = 'history-flashcard-topic';
+  const { field, select, scopeField, random: randomTopic } =
+    studyTopicControls('flashcard', 'Flashcard topic', state.flashcardTopic);
   const { field: sectionField, select: sectionSelect } = topicSelector([], 'Section');
+  sectionSelect.setAttribute('aria-label', 'Section');
   const { field: jumpField, select: jumpSelect } = topicSelector([], 'Jump to a card');
   const filters = element('div', '', 'history-study-filters');
-  filters.append(field, sectionField);
+  filters.append(scopeField, field, sectionField, randomTopic);
   const panel = element('section', '', 'history-card history-study-panel history-flashcard-panel');
   const deckHeader = element('div', '', 'history-flashcard-deck-header');
   const position = element('p');
@@ -522,10 +798,39 @@ function renderFlashcards() {
   const related = element('div', '', 'history-study-related');
   let facts = [];
   let index = 0;
+  let dueOnly = false;
+  const dueToggle = action('Study cards due', () => {
+    location.hash = dueOnly ? '#history-flashcards' : '#history-flashcards/due';
+  });
+  const typed = element('label', 'Try recalling the answer before you flip');
+  const attempt = element('input');
+  attempt.type = 'text';
+  typed.append(attempt);
+  const recallFeedback = element('p');
+  recallFeedback.setAttribute('role', 'status');
+  const ratings = element('div', '', 'history-recall-ratings');
+  for (const rating of ['Again', 'Hard', 'Got it']) {
+    ratings.append(action(rating, () => {
+      const current = facts[index];
+      const key = recallKey(current.topic, current.prompt);
+      state.flashcardRatings[key] = { ...nextReview(rating, state.flashcardRatings[key]?.interval),
+        topic: current.topic, prompt: current.prompt };
+      save();
+      renderReview();
+      if (dueOnly) loadDue();
+      else if (index < facts.length - 1) move(1);
+      else showAnswer(false);
+      (panel.hidden ? dueToggle : card).focus();
+    }));
+  }
+  const empty = element('p', 'No cards due. Rate cards while browsing to schedule them for review.');
+  empty.setAttribute('role', 'status');
+  empty.hidden = true;
   const previous = action('Previous', () => move(-1, previous));
   const next = action('Next', () => move(1, next));
-  controls.append(previous, next);
-  panel.append(deckHeader, meter, card, announcement, controls, jumpField);
+  const random = action('Randomise card', () => move(randomOther(facts.length, index) - index));
+  controls.append(previous, next, random);
+  panel.append(deckHeader, meter, typed, card, announcement, recallFeedback, ratings, controls, jumpField);
 
   function createFace(title, content, hint, side) {
     const face = element('span', '', 'history-flashcard-face history-flashcard-' + side);
@@ -543,7 +848,13 @@ function renderFlashcards() {
     card.setAttribute('aria-describedby', flipped ? answer.id : prompt.id);
     front.setAttribute('aria-hidden', String(flipped));
     back.setAttribute('aria-hidden', String(!flipped));
+    ratings.hidden = !flipped;
     const current = facts[index];
+    const typed = matchingText(attempt.value);
+    const expected = matchingText(current.answer);
+    recallFeedback.textContent = !flipped || !typed ? '' : typed === expected
+      ? 'Your recall matches the card.'
+      : 'Compare your wording with the card, then rate what you recalled.';
     announcement.textContent = !animate ? '' : flipped
       ? 'Answer: ' + current.answer + '. ' + current.explanation
       : 'Question: ' + current.prompt;
@@ -551,6 +862,7 @@ function renderFlashcards() {
 
   function renderCard() {
     const fact = facts[index];
+    attempt.value = '';
     position.textContent = 'Card ' + (index + 1) + ' of ' + facts.length;
     sectionTitle.textContent = fact.title;
     meter.max = facts.length;
@@ -562,6 +874,7 @@ function renderFlashcards() {
     jumpSelect.value = String(index);
     previous.disabled = index === 0;
     next.disabled = index === facts.length - 1;
+    random.disabled = facts.length < 2;
   }
 
   function progress() {
@@ -570,28 +883,47 @@ function renderFlashcards() {
 
   function move(offset, control) {
     index += offset;
-    progress().cards[sectionSelect.value] = index;
+    if (!dueOnly) progress().cards[sectionSelect.value] = index;
     renderCard();
     save();
     if (control?.disabled) card.focus();
   }
 
-  function loadSection() {
-    const sections = studyTopics[select.value];
-    const current = sectionSelect.value;
-    facts = (current === 'all' ? sections : [sections[Number(current)]])
-      .flatMap(({ title, facts }) => facts.map((fact) => ({ ...fact, title })));
-    index = Math.min(progress().cards[current] ?? 0, facts.length - 1);
+  function deck(topic, section = 'all') {
+    const sections = studyTopics[topic];
+    const selected = section === 'all' ? sections.map((_, index) => index) : [Number(section)];
+    const extra = recallBank().flashcards[topic];
+    return selected.flatMap(i => [...sections[i].facts, ...extra[i]].map(fact =>
+      ({ ...fact, topic, title: sections[i].title })));
+  }
+
+  function showDeck() {
+    panel.hidden = !facts.length;
+    empty.hidden = facts.length > 0;
     jumpSelect.replaceChildren();
     addOptions(jumpSelect, facts.map((fact, number) => [String(number), (number + 1) + '. ' + fact.prompt]));
-    renderCard();
+    if (facts.length) renderCard();
+  }
+
+  function loadSection() {
+    const current = sectionSelect.value;
+    facts = deck(select.value, current);
+    index = Math.min(progress().cards[current] ?? 0, facts.length - 1);
+    showDeck();
+  }
+
+  function loadDue() {
+    const topics = new Set(Object.values(state.flashcardRatings).filter(item => item.due <= Date.now()).map(item => item.topic));
+    facts = [...topics].filter(topic => Object.hasOwn(studyTopics, topic)).flatMap(topic => deck(topic))
+      .filter(fact => state.flashcardRatings[recallKey(fact.topic, fact.prompt)]?.due <= Date.now())
+      .slice(0, 10);
+    index = 0;
+    showDeck();
   }
 
   function loadDeck() {
     state.flashcardTopic = select.value;
-    sectionSelect.replaceChildren();
-    addOptions(sectionSelect, [['all', 'All sections'], ...studyTopics[select.value].map(({ title }, index) => [String(index), title])]);
-    sectionSelect.value = progress().section;
+    loadStudySections(sectionSelect, select.value, progress().section);
     loadSection();
     related.replaceChildren(toolLinks(select.value, 'flashcards'));
   }
@@ -608,33 +940,109 @@ function renderFlashcards() {
   });
   jumpSelect.addEventListener('change', () => move(Number(jumpSelect.value) - index));
   loadDeck();
-  byId('history-flashcards-list').replaceChildren(filters, related, panel);
+  byId('history-flashcards-list').replaceChildren(dueToggle, filters, related, empty, panel);
+  studyTopicRoutes.set('history-flashcards-due', enabled => {
+    if (enabled === dueOnly) return;
+    dueOnly = enabled;
+    filters.hidden = related.hidden = enabled;
+    dueToggle.textContent = enabled ? 'Browse flashcard decks' : 'Study cards due';
+    if (enabled) loadDue();
+    else loadDeck();
+  });
 }
 
 function renderQuiz() {
+  allQuestions ??= [...misconceptionQuestions, ...recallQuestions, ...questions, ...recallBank().quizzes];
   const output = byId('history-quiz-list');
-  const topics = courseTopics();
-  const { field, select } = groupedTopicSelector('Quiz topic', state.quizTopic, [['all', 'All course topics']]);
-  select.id = 'history-quiz-topic';
+  const { field, select, scopeField, random: randomTopic, availableTopics } =
+    studyTopicControls('quiz', 'Quiz topic', state.quizTopic, true);
+  const { field: sectionField, select: sectionSelect } = topicSelector([], 'Section');
+  sectionSelect.setAttribute('aria-label', 'Section');
+  const savedSections = state.quizSections ??= {};
+  const savedSets = state.quizSets ??= {};
   const { field: setField, select: setSelect } = topicSelector([], 'Question set');
   const controls = element('div', '', 'history-study-filters');
-  controls.append(field, setField);
+  controls.append(scopeField, field, sectionField, setField, randomTopic);
   const body = element('div');
   const related = element('div', '', 'history-study-related');
-  output.replaceChildren(controls, related, body);
+  const retry = action('Retry missed questions', () => {
+    location.hash = missedOnly ? '#history-quiz' : '#history-quiz/missed';
+  });
+  output.replaceChildren(controls, retry, related, body);
+  studyTopicRoutes.set('history-quiz-missed', (enabled) => {
+    if (missedOnly === enabled) return;
+    missedOnly = enabled;
+    controls.hidden = enabled;
+    retry.textContent = enabled ? 'Browse regular quizzes' : 'Retry missed questions';
+    updateTopic();
+  });
+  let missedOnly = false;
   const setSize = 10;
   let bank = [];
+  let currentSet = [];
+  let randomOrder;
+
+  const random = action('Randomise questions', () => {
+    const candidates = bank.filter((question) => !currentSet.includes(question));
+    const shuffled = [...candidates, ...currentSet];
+    // Draw from unseen-in-this-set questions first, then fill a small topic's remaining slots.
+    for (let i = 0; i < Math.min(setSize, shuffled.length); i++) {
+      const limit = Math.max(i + 1, i < candidates.length ? candidates.length : shuffled.length);
+      const j = i + Math.floor(Math.random() * (limit - i));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    randomOrder = shuffled;
+    setSelect.selectedIndex = 0;
+    renderSet();
+  });
+  const mixed = action('Mix my course topics', () => {
+    const ids = new Set(courseTopics().map(([id]) => id));
+    const grouped = new Map();
+    for (const item of allQuestions) {
+      if (!ids.has(item[0])) continue;
+      if (!grouped.has(item[0])) grouped.set(item[0], []);
+      grouped.get(item[0]).push(item);
+    }
+    const topics = [...grouped.keys()].sort((a, b) => {
+      const weight = id => {
+        const { attempted = 0, correct = 0 } = state.quizStats[id] || {};
+        return attempted ? (attempted - correct) / attempted : 1;
+      };
+      return weight(b) - weight(a);
+    });
+    bank = topics.flatMap(id => grouped.get(id));
+    const first = topics.map(id => {
+      const items = grouped.get(id);
+      const misses = items.filter(([topic, question]) => Object.hasOwn(state.quizMistakes, recallKey(topic, question)));
+      const pool = misses.length ? misses : items;
+      return pool[Math.floor(Math.random() * pool.length)];
+    });
+    bank = [...first, ...bank.filter(item => !first.includes(item))].slice(0, setSize);
+    randomOrder = undefined;
+    setSelect.replaceChildren(new Option('Mixed course set', '0'));
+    related.replaceChildren(element('p', 'Topics are mixed using your course and past practice.'));
+    renderSet();
+  });
+  controls.append(random, mixed);
 
   function renderSet() {
     const start = Number(setSelect.value) * setSize;
+    if (!missedOnly && !randomOrder && setSelect.selectedOptions[0]?.text !== 'Mixed course set') {
+      savedSets[select.value + '/' + sectionSelect.value] = Number(setSelect.value);
+      save();
+    }
     const quiz = element('form', '', 'history-quiz-form');
+    if (!bank.length) { body.replaceChildren(element('p', 'No missed questions to retry.')); return; }
     const score = element('p');
     score.setAttribute('role', 'status');
-    const cards = bank.slice(start, start + setSize).map(([id, question, choices, correct, explanation], index) => {
+    currentSet = (randomOrder || bank).slice(start, start + setSize);
+    if (missedOnly) currentSet = currentSet.map(([id, question, choices, correct, ...rest]) =>
+      [id, question, [...choices.slice(1), choices[0]], (correct + choices.length - 1) % choices.length, ...rest]);
+    const cards = currentSet.map(([id, question, choices, correct, explanation], index) => {
       const fieldset = element('fieldset', '', 'history-card');
       const name = 'quiz-question-' + (start + index + 1);
       fieldset.append(element('legend', (start + index + 1) + '. ' + question));
-      if (select.value === 'all') fieldset.append(element('p', topicTitles[id], 'history-study-label'));
+      if (select.value === 'all' || missedOnly) fieldset.append(element('p', topicTitles[id], 'history-study-label'));
       for (const [choiceIndex, choice] of choices.entries()) {
         const label = element('label');
         const radio = element('input');
@@ -649,12 +1057,13 @@ function renderQuiz() {
       feedback.hidden = true;
       fieldset.append(feedback);
       quiz.append(fieldset);
-      return { id, name, choices, correct, explanation, fieldset, feedback };
+      return { id, question, name, choices, correct, explanation, fieldset, feedback };
     });
     const submit = element('button', 'Check answers', 'history-action');
     const reset = action('Try again', () => {
       quiz.reset();
       score.textContent = '';
+      actions.querySelector('[data-load-remaining]')?.remove();
       for (const { fieldset, feedback } of cards) {
         fieldset.disabled = false;
         fieldset.classList.remove('history-correct', 'history-missed');
@@ -668,7 +1077,8 @@ function renderQuiz() {
     function moveSet(offset) {
       setSelect.selectedIndex += offset;
       renderSet();
-      setSelect.focus();
+      if (missedOnly) body.querySelector('input')?.focus();
+      else setSelect.focus();
     }
     const previous = action('Previous set', () => moveSet(-1));
     const next = action('Next set', () => moveSet(1));
@@ -681,16 +1091,33 @@ function renderQuiz() {
       event.preventDefault();
       const answers = new FormData(quiz);
       let correctCount = 0;
-      for (const { id, name, choices, correct, explanation, fieldset, feedback } of cards) {
+      for (const { id, question, name, choices, correct, explanation, fieldset, feedback } of cards) {
         const isCorrect = answers.get(name) === String(correct);
-        if (isCorrect) correctCount++;
-        else state.review['topic-' + id] = topicTitles[id];
+        const key = recallKey(id, question);
+        const stats = state.quizStats[id] ??= { attempted: 0, correct: 0 };
+        stats.attempted++;
+        if (isCorrect) {
+          correctCount++;
+          stats.correct++;
+          delete state.quizMistakes[key];
+        } else {
+          state.quizMistakes[key] = { id, question, chosen: choices[Number(answers.get(name))] };
+        }
         fieldset.disabled = true;
         fieldset.classList.add(isCorrect ? 'history-correct' : 'history-missed');
         feedback.textContent = (isCorrect ? 'Correct. ' : 'Correct answer: ' + choices[correct] + '. ') + explanation;
+        if (!isCorrect) {
+          const row = currentSet.find((entry) => entry[0] === id && entry[1] === question);
+          if (Number.isInteger(row?.[5])) feedback.append(' ', link('Review this section', '#history-topic-' + id + '/section-' + (row[5] + 1)));
+        }
         feedback.hidden = false;
       }
       score.textContent = correctCount + '/' + cards.length + ' correct';
+      if (missedOnly) {
+        const nextReview = action('Load remaining mistakes', updateTopic);
+        nextReview.dataset.loadRemaining = '';
+        actions.append(nextReview);
+      }
       submit.hidden = true;
       reset.hidden = false;
       reset.focus();
@@ -702,25 +1129,43 @@ function renderQuiz() {
 
   function updateTopic() {
     state.quizTopic = select.value;
-    const included = new Set(select.value === 'all' ? topics.map(([id]) => id) : [select.value]);
-    bank = allQuestions.filter(([id]) => included.has(id));
+    const included = new Set(select.value === 'all' ? availableTopics().map(([id]) => id) : [select.value]);
+    const section = sectionSelect.value;
+    bank = allQuestions.filter(([id, question, , , , sectionIndex]) => missedOnly
+      ? Object.hasOwn(state.quizMistakes, recallKey(id, question))
+      : included.has(id) && (section === 'all' || sectionIndex === Number(section)));
+    randomOrder = undefined;
+    random.disabled = bank.length < 2;
     setSelect.replaceChildren();
     for (let start = 0; start < bank.length; start += setSize) {
       const option = element('option', 'Questions ' + (start + 1) + '–' + Math.min(start + setSize, bank.length) + ' of ' + bank.length);
       option.value = String(start / setSize);
       setSelect.append(option);
     }
+    if (!missedOnly && setSelect.options.length) {
+      setSelect.selectedIndex = Math.min(savedSets[select.value + '/' + sectionSelect.value] ?? 0, setSelect.options.length - 1);
+    }
     related.replaceChildren(select.value === 'all' ? link('Browse topic notes', '#history-topics', 'gallery-button') : toolLinks(select.value, 'quiz'));
     renderSet();
   }
 
-  select.addEventListener('change', () => {
+  function loadTopic() {
+    loadStudySections(sectionSelect, select.value, savedSections[select.value]);
     updateTopic();
+  }
+
+  select.addEventListener('change', () => {
+    loadTopic();
     rememberToolTopic('history-quiz', select.value);
     save();
   });
+  sectionSelect.addEventListener('change', () => {
+    savedSections[select.value] = sectionSelect.value;
+    updateTopic();
+    save();
+  });
   setSelect.addEventListener('change', renderSet);
-  updateTopic();
+  loadTopic();
 }
 
 function practiceCard(id, title, description) {
@@ -728,6 +1173,66 @@ function practiceCard(id, title, description) {
   card.id = 'history-' + id;
   card.append(element('h3', title), element('p', description));
   return card;
+}
+
+function renderPaperFour(container, activeDepth) {
+  const { field, select } = topicSelector(Object.values(depths), 'Paper 4 depth study', state.paperFourDepth || activeDepth);
+  const { field: setField, select: setSelect } = topicSelector([], 'Paper 4 question set');
+  const filters = element('div', '', 'history-study-filters');
+  const workspace = element('section', '', 'history-question-workspace');
+  const random = action('Randomise question set', () => {
+    setSelect.selectedIndex = randomOther(setSelect.length, setSelect.selectedIndex);
+    showSet();
+  });
+  filters.append(field, setField, random);
+  container.append(filters, workspace, flagButton('paper-4', 'Paper 4 depth-study practice'));
+  let groups;
+
+  function showSet() {
+    const index = setSelect.selectedIndex;
+    const depthId = select.value;
+    const group = groups[index];
+    state.practiceSelections['paper4-' + depthId] = index;
+    workspace.replaceChildren(element('h4', group.parts[0].prompt.slice('Write an account of '.length, -1)
+      .replace(/^./, (initial) => initial.toUpperCase())));
+    group.parts.forEach((part, partIndex) => {
+      const section = element('section', '', 'history-paper-four-part');
+      section.append(element('h5', 'Part ' + part.letter.toUpperCase() + ' · ' + part.marks + ' marks'),
+        element('p', part.prompt),
+        ...markedWriting('paper-4-direct-' + depthId + '-' + index + '-' + part.letter, 'Your answer to part ' + part.letter.toUpperCase(),
+          makeHistoryTask('4', part, { example: paperFourModels[depthId][index]?.[partIndex] })));
+      workspace.append(section);
+    });
+    save();
+  }
+
+  function loadDepth() {
+    const depthId = select.value;
+    groups = paperFourMocks.flatMap((exam) => exam.sections.find(({ id }) => id === depthId).groups);
+    setSelect.replaceChildren();
+    addOptions(setSelect, groups.map(({ parts }, index) =>
+      [String(index), (index + 1) + '. ' + parts[0].prompt.slice('Write an account of '.length, -1)]));
+    setSelect.selectedIndex = Math.min(state.practiceSelections['paper4-' + depthId] ?? 0, groups.length - 1);
+    showSet();
+  }
+
+  select.addEventListener('change', () => {
+    state.paperFourDepth = select.value;
+    loadDepth();
+  });
+  setSelect.addEventListener('change', showSet);
+  loadDepth();
+
+  const oldDrafts = Object.values(depths).filter(([id]) => state.drafts['paper-4-' + id]?.trim());
+  if (oldDrafts.length) {
+    const earlier = element('details');
+    earlier.append(element('summary', 'Earlier depth-study drafts'));
+    for (const [id, title, , prompt, guidance] of oldDrafts) {
+      earlier.append(element('h4', title), element('p', prompt),
+        ...markedWriting('paper-4-' + id, 'Your earlier answer', topicDrill(id, prompt, guidance)));
+    }
+    container.append(earlier);
+  }
 }
 
 function renderPractice(focus) {
@@ -762,6 +1267,13 @@ function renderPractice(focus) {
   browser.append(results, prompt);
   const related = element('div', '', 'history-study-related');
   let entries = [];
+  let matches = [];
+  const random = action('Randomise question', () => {
+    const current = matches.findIndex(({ key }) => key === state.practiceSelections[topicSelect.value]);
+    showQuestion(matches[randomOther(matches.length, current)], true);
+    save();
+  });
+  filters.append(random);
 
   function questionMeta(entry) {
     return [entry.marks && entry.marks + ' marks', state.drafts[entry.draftId]?.trim() && 'Saved draft'].filter(Boolean).join(' · ');
@@ -796,9 +1308,10 @@ function renderPractice(focus) {
     const query = matchingText(questionSearch.value);
     const type = marksSelect.value;
     list.replaceChildren();
-    const matches = entries.filter(({ key, marks, prompt, section }) =>
+    matches = entries.filter(({ key, marks, prompt, section }) =>
       (type === 'all' || (type === 'ai' ? key === 'ai' : type === String(marks))) &&
       matchingText(prompt + ' ' + section).includes(query));
+    random.disabled = matches.length === 0;
     count.textContent = matches.length === 1 ? '1 question' : matches.length + ' questions';
     let group;
     for (const entry of matches) {
@@ -864,28 +1377,80 @@ function renderPractice(focus) {
       makeHistoryTask('2', { letter: 'd', marks: 8, prompt: sourceQuestion, guidance: sourceGuidance },
         { example: modelAnswers.source, sources: [{ label: 'A', provenance, passage: source.textContent }] })),
     flagButton('paper-2', 'Paper 2 source practice'));
+  const comparison = element('section', '', 'history-paper2-lab');
+  const heading = element('h4', 'Compare the Ems Dispatch'); heading.id = 'history-ems';
+  const ems = documentSets['german-unification'];
+  const pair = element('div', '', 'history-source-workspace');
+  for (const [provenance, text, url] of ems.sources.slice(3)) {
+    const figure = element('figure');
+    figure.append(element('figcaption', 'Adapted · ' + provenance), element('blockquote', text), link('View both documents', url));
+    pair.append(figure);
+  }
+  const [marks, comparisonPrompt, guidance] = ems.parts[2];
+  comparison.append(heading, pair, element('p', comparisonPrompt),
+    ...markedWriting('paper-2-ems', 'Your comparison', makeHistoryTask('2', { letter: 'c', marks, prompt: comparisonPrompt, guidance },
+      { sources: ems.sources.slice(3).map(([provenance, passage], index) => ({ label: 'DE'[index], provenance, passage })) })));
+  paper2.append(comparison);
+  const miniDrills = element('section', '', 'history-paper2-lab');
+  const drillTitle = element('h4', 'Practice individual source skills');
+  drillTitle.id = 'history-source-skills';
+  miniDrills.append(drillTitle);
+  const emsUrl = ems.sources[4][2];
+  miniDrills.append(element('p', 'Use the adapted dispatch above for the first three questions.'),
+    link('See the Ems Dispatch comparison', '#history-ems'));
+  const drills = [
+    ['Inference', 'What impression of the encounter does the edited telegram create?', 'Point to the compressed wording and explain the impression it creates.'],
+    ['Provenance', 'How does knowing this version was prepared for publication affect what you can infer?', 'Distinguish the public audience and timing from the words themselves.'],
+    ['Purpose', 'Why might Bismarck have shortened the account before publishing it?', 'Connect the changed impression with the diplomatic confrontation and public reaction.'],
+    ['Usefulness', 'How useful is the edited telegram for reconstructing the original conversation?', 'Compare what it preserves or omits with the original and judge usefulness for that exact question.'],
+    ['Cross-reference', 'Which detail in the original most changes your reading of the published wording?', 'Use a specific difference and explain why this changes the interpretation.'],
+    ['Evaluate a claim', 'How far do the two versions support the view that the confrontation became more serious because of publication?', 'Use both versions and explain what further evidence would establish the public effect.']
+  ];
+  for (const [label, prompt, guidance] of drills) {
+    const drill = element('details');
+    drill.append(element('summary', label), element('p', prompt), reveal('Check your reasoning', guidance));
+    miniDrills.append(drill);
+  }
+  const examples = element('details');
+  examples.append(element('summary', 'What a stronger comparison adds'),
+    element('p', 'Identifies a similarity: Both reports say there would be no further meeting.'),
+    element('p', 'Explains a difference: The original gives a reason for ending the exchange; the published text compresses that context and makes the refusal sound sharper.'),
+    element('p', 'Reaches a supported judgment: The original explains the basic event, while the editing explains why a reader might perceive a deliberate snub.'),
+    link('Check the original and edited documents', emsUrl));
+  miniDrills.append(examples);
+  paper2.append(miniDrills);
+  paper2.append(link('Open the annotation and comparison desk',
+    '../study-workspaces/?subject=history' + (focus ? '&pack=' + encodeURIComponent(focus[0]) : '') + '#paper2', 'history-action'));
   grid.append(paper2);
 
   if (state.course.route !== '3') {
     const paper4 = practiceCard('paper-4', 'Paper 4 · Alternative to Coursework', '1 hour · 40 marks. Practise a structured account followed by an assessment of significance.');
-    if (depth) {
-      paper4.append(element('h4', depth[1]), element('p', depth[3]),
-        ...markedWriting('paper-4-' + depth[0], 'Your answer', topicDrill(depth[0], depth[3], depth[4])),
-        flagButton('paper-4', 'Paper 4 depth-study practice'));
-    } else paper4.append(element('p', 'Choose a depth study in Course settings to see the writing prompt.'));
+    renderPaperFour(paper4, depth?.[0]);
     grid.append(paper4);
   }
 
-  if (state.course.route !== '4') {
-    const coursework = practiceCard('coursework', 'Component 3 · Coursework', 'Use your school’s assignment question to organise your own research.');
-    coursework.append(writing('coursework-log', 'Research log · Record the source, page number, and how the evidence relates to your argument'),
-      reveal('Show revision checklist', 'Check your argument answers the exact question, supports each judgement with evidence, and gives complete references.'),
-      flagButton('coursework', 'Coursework research log'));
-    grid.append(coursework);
-  }
   const mocks = practiceCard('mocks', 'Mock exams', 'Original Cambridge-style papers with a timer and marking guidance.');
-  const exams = [...paperOneMocks, ...paperTwoMocks, ...(state.course.route === '3' ? [] : paperFourMocks)];
-  mocks.append(renderMockExams(exams, state, { element, action, link, reveal, save, topicSelector, writing, markingPanel }));
+  mocks.append(element('p', 'Loading mock exams…'));
+  let loaded;
+  mocks.addEventListener('history-open', () => {
+    if (loaded) return;
+    loaded = Promise.all([
+      import('./history-mock-view.js?v=source-desk'),
+      import('./history-mocks.js?v=source-desk')
+    ]).then(([{ renderMockExams }, { paperOneMocks, paperTwoMocks }]) => {
+      const exams = [...paperOneMocks, ...paperTwoMocks, ...(state.course.route === '3' ? [] : paperFourMocks)];
+      const player = renderMockExams(exams, state, { element, action, link, reveal, save, topicSelector, writing, markingPanel });
+      mocks.lastElementChild.replaceWith(player);
+      mocks.dispatchEvent(new Event('history-mock-ready'));
+    }).catch(() => {
+      loaded = undefined;
+      mocks.lastElementChild.replaceWith(action('Retry loading mocks', () => mocks.dispatchEvent(new Event('history-open'))));
+    });
+  });
+  mocks.addEventListener('history-mock-ready', () => {
+    const [route, exam] = location.hash.slice(1).split('/');
+    if (route === 'history-mocks' && exam) mocks.querySelector('.history-mock-player')?.dispatchEvent(new CustomEvent('history-mock-link', { detail: exam }));
+  });
   const resources = element('nav', '', 'history-section-links');
   resources.setAttribute('aria-label', 'History teaching and exam references');
   resources.append(
@@ -898,31 +1463,97 @@ function renderPractice(focus) {
   output.append(grid);
 }
 
+const courseworkYear = byId('history-coursework-year');
+
+function renderCoursework() {
+  const selectedYear = state.courseworkYear || state.course.year;
+  courseworkYear.value = [...courseworkYear.options].some((option) => option.value === selectedYear)
+    ? selectedYear : 'other';
+  const syllabus = courseworkSyllabus(courseworkYear.value);
+  byId('history-coursework-syllabus').replaceChildren(link(syllabus.title, syllabus.url));
+  byId('history-coursework-route').hidden = state.course.route !== '4';
+}
+
+courseworkYear.addEventListener('change', () => {
+  state.courseworkYear = courseworkYear.value;
+  renderCoursework();
+  save();
+});
+
+byId('history-coursework-editor').append(
+  writing('coursework-log', 'Your research notes'),
+  flagButton('coursework', 'Coursework research log')
+);
+
+function renderRevisionPlan() {
+  const output = byId('history-plan-steps');
+  const focus = prescribed[state.course.year]?.[state.course.series]?.[state.course.core];
+  const selected = courseTopics();
+  const days = Math.max(0, Math.ceil((new Date(state.examDate + 'T23:59:59').getTime() - Date.now()) / 86400000));
+  output.replaceChildren();
+  if (!days) return;
+  const topics = selected.filter(([id]) => id !== focus).slice().sort(([a], [b]) =>
+    Number(Boolean(state.completed[a])) - Number(Boolean(state.completed[b])));
+  const depth = state.course.depth && depths[state.course.depth];
+  const steps = [
+    ...(focus ? [['15 min · Paper 2 focus: ' + topicTitles[focus], '#history-topic-' + focus]] : []),
+    ...(topics[0] ? [['15 min · Core recall: ' + topics[0][1], '#history-flashcards/' + topics[0][0]]] : []),
+    ...(depth ? [['20 min · Depth study: ' + depth[1], '#history-topic-' + depth[0]]] : []),
+    ['20 min · Timed practice and review', '#history-mocks'],
+    ['5 min · Retry mistakes', '#history-review']
+  ];
+  output.append(element('p', days + (days === 1 ? ' day' : ' days') + ' until your exam. ' +
+    (days <= 2 ? 'Start with the first task and review mistakes before the exam.' : 'Spread these sessions over the coming days.')));
+  const list = element('ol');
+  for (const [label, href] of steps) {
+    const item = element('li');
+    item.append(link(label, href));
+    list.append(item);
+  }
+  output.append(list);
+}
+
 function renderCourse() {
   const { year, series, core: option, depth, route } = state.course;
   const description = [year === 'other' ? 'Other exam year' : year, series, option && 'Option ' + option,
     depths[depth]?.[1], route === '3' ? 'Coursework' : route === '4' ? 'Paper 4' : ''].filter(Boolean);
   byId('history-course').textContent = description.join(' · ') || 'Choose the course your school teaches.';
+  byId('history-active-course').textContent = description.join(' · ') || 'Set your course to see the right topics and papers.';
+  renderRevisionPlan();
   const focusId = prescribed[year]?.[series]?.[option];
   const focus = allTopics.find(([id]) => id === focusId);
   byId('history-focus').textContent = focus ? focus[1] : year === 'other'
     ? 'Use Cambridge’s syllabus for your exam year to check the prescribed topic.'
-    : 'Select your exam year, series, and Core option.';
+    : year && !prescribed[year] ? 'Use Cambridge’s syllabus to check the prescribed topic for your exam year.'
+      : 'Select your exam year, series, and Core option.';
   delete byId('history-notes-content').dataset.topic;
   renderTopics();
   renderPractice(focus);
+  renderCoursework();
   const coursework = route === '3';
   byId('gallery-route').href = coursework ? '#history-coursework' : '#history-paper-4';
   byId('gallery-route-title').textContent = coursework ? 'Coursework' : 'Paper 4';
   byId('gallery-route-description').textContent = coursework ? 'Research log and checklist' : 'Depth-study practice';
   byId('gallery-route-time').hidden = coursework;
   selectPracticePaper(location.hash.slice(1).split('/')[0]);
-  renderQuiz();
-  renderFlashcards();
+  if (quizLoaded) renderQuiz();
+  if (flashcardsLoaded) renderFlashcards();
   renderResume();
   renderReview();
 }
 
+const examDate = byId('history-exam-date');
+examDate.value = state.examDate || '';
+examDate.addEventListener('change', () => {
+  state.examDate = examDate.value;
+  save();
+  renderRevisionPlan();
+});
+const examYear = form.elements.year;
+for (const year of examYears) examYear.insertBefore(new Option(year), examYear.lastElementChild);
+mountBackup(byId('history-progress-backup'), storageKey, state, element, action);
+mountResearchLog(byId('history-research-entries'), state, { element, action, save });
+state.course.year ||= '2027';
 for (const control of form.querySelectorAll('select')) control.value = state.course[control.name] || '';
 form.addEventListener('submit', (event) => {
   event.preventDefault();
@@ -941,8 +1572,10 @@ const tabs = [...document.querySelectorAll('.history-nav a')];
 
 function showView(id) {
   for (const view of views) view.hidden = view.id !== id;
+  byId('history-study-bar').hidden = id === 'history-home';
   const tabId = id === 'history-notes' ? 'history-topics' : id;
-  for (const tab of tabs) {
+  byId('history-menu').open = false;
+  for (const tab of document.querySelectorAll('.history-nav a, #history-menu nav a')) {
     if (tab.hash === '#' + tabId) tab.setAttribute('aria-current', 'page');
     else tab.removeAttribute('aria-current');
   }
@@ -955,7 +1588,7 @@ function selectPracticePaper(id) {
   byId('history-practice-list').classList.toggle('history-single-paper', Boolean(selected));
   for (const paper of papers) paper.hidden = Boolean(selected && paper !== selected);
   for (const link of practiceLinks) {
-    link.hidden = link.hash !== '#history-practice' && !papers.some((paper) => '#' + paper.id === link.hash);
+    link.hidden = !['#history-practice', '#history-coursework'].includes(link.hash) && !papers.some((paper) => '#' + paper.id === link.hash);
     if (link.hash === currentHash) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   }
@@ -964,6 +1597,16 @@ function selectPracticePaper(id) {
 
 function navigate() {
   const [id, detail] = location.hash.slice(1).split('/');
+  if (id === 'history-quiz' && !quizLoaded) {
+    renderQuiz();
+    quizLoaded = true;
+  }
+  if (id === 'history-flashcards' && !flashcardsLoaded) {
+    renderFlashcards();
+    flashcardsLoaded = true;
+  }
+  studyTopicRoutes.get('history-quiz-missed')?.(id === 'history-quiz' && detail === 'missed');
+  studyTopicRoutes.get('history-flashcards-due')?.(id === 'history-flashcards' && detail === 'due');
   if (id.startsWith('history-topic-') && Object.hasOwn(topicTitles, id.slice(14))) {
     openTopic(id.slice(14), detail);
     return;
@@ -975,16 +1618,20 @@ function navigate() {
   };
   if (Object.hasOwn(selectors, id) && Object.hasOwn(topicTitles, detail)) {
     const select = byId(selectors[id]);
-    if (select.value !== detail) {
+    const openStudyTopic = studyTopicRoutes.get(select.id);
+    if (openStudyTopic) openStudyTopic(detail);
+    else if (select.value !== detail) {
       select.value = detail;
       select.dispatchEvent(new Event('change'));
     }
   }
   const leavingNotes = !byId('history-notes').hidden;
-  const paper = selectPracticePaper(id);
-  const unavailablePaper = !paper && practiceLinks.some((link) => link.hash === '#' + id);
+  const paper = selectPracticePaper(['history-ems', 'history-source-skills'].includes(id) ? 'history-paper-2' : id);
+  const unavailablePaper = !paper && !byId(id) && practiceLinks.some((link) => link.hash === '#' + id);
   const targetId = id === 'history-notes' ? 'history-topics' : id;
   const target = byId(unavailablePaper ? 'history-practice' : targetId);
+  if (id === 'history-mocks' || id === 'history-practice') byId('history-mocks')?.dispatchEvent(new Event('history-open'));
+  if (id === 'history-mocks' && detail) target?.querySelector('.history-mock-player')?.dispatchEvent(new CustomEvent('history-mock-link', { detail }));
   const view = target?.closest('.history-view');
   showView(view?.id || 'history-home');
   if (target === settings) {
@@ -994,13 +1641,16 @@ function navigate() {
   if (leavingNotes && target?.id === 'history-topics') byId('history-topics-title').focus({ preventScroll: true });
   if (target === view && view) window.scrollTo(0, 0);
   else if (view) target.scrollIntoView();
-  if (Object.hasOwn(selectors, id) && view) {
-    const heading = target.querySelector(id === 'history-paper-1' ? 'h3' : 'h2');
+  const heading = target?.matches('h4') ? target : target?.querySelector('h1, h2, h3');
+  if (view && heading && target !== settings && (target === view || paper || ['history-ems', 'history-source-skills'].includes(id))) {
     heading.tabIndex = -1;
     heading.focus({ preventScroll: true });
   }
 }
 
+const menu = byId('history-menu');
+for (const tab of tabs) menu.querySelector('nav').append(tab.cloneNode(true));
+menu.querySelector('nav').append(link('Course settings', '#history-settings'), link('Mock exams', '#history-mocks'));
 const exhibitDialog = byId('history-exhibit-dialog');
 for (const exhibit of document.querySelectorAll('[data-exhibit]')) {
   exhibit.addEventListener('click', (event) => {
@@ -1026,6 +1676,8 @@ for (const exhibit of document.querySelectorAll('[data-exhibit]')) {
     const label = element('span', exhibit.querySelector('small')?.textContent || '1919 / Peace settlements', 'gallery-eyebrow');
     content.replaceChildren(label, heading, art, element('p', overview),
       element('p', question), studiedButton(id), lesson);
+    const source = galleryObject(id, true);
+    if (source) content.append(source);
     exhibitDialog.showModal();
   });
 }
@@ -1036,11 +1688,21 @@ document.querySelector('.skip').addEventListener('click', (event) => {
   main.focus({ preventScroll: true });
   main.scrollIntoView();
 });
-document.querySelector('.gallery-nav-settings').addEventListener('click', (event) => {
-  if (location.hash === '#history-settings' && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+document.addEventListener('click', (event) => {
+  const settingsLink = event.target.closest('a[href="#history-settings"]');
+  if (settingsLink && location.hash === settingsLink.hash && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
     event.preventDefault();
     navigate();
   }
 });
+
 window.addEventListener('hashchange', navigate);
 navigate();
+
+mountHistoryLanding({
+  recallQuestions,
+  recallCount: () => misconceptionQuestions.length + recallQuestions.length + questions.length + recallBank().quizzes.length,
+  writtenCount: Object.values(studyTopics).flat().reduce((total, section) => total + section.parts.length, 0),
+  topicTitles,
+  prescribed: prescribed[2027]
+});

@@ -4,8 +4,8 @@
 <!-- RM Revise has been replaced by Blueprint (index.html). This page only redirects there. -->
 <script src="../fresh-embed.js?v=dt1" data-site="dt" id="fresh-embed-boot"></script>
 <noscript><meta http-equiv="refresh" content="0; url=index.html"></noscript>
-<link rel="stylesheet" href="../../gis-points.css?v=5">
-<script src="../../gis-points.js?v=8"></script>
+<link rel="stylesheet" href="../../gis-points.css?v=6">
+<script src="../../gis-points.js?v=9"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RM Revise — IGCSE Design &amp; Technology 0445 (Resistant Materials)</title>
@@ -739,7 +739,7 @@ body:has(#lbar) #privbar{bottom:96px}
 <link rel="canonical" href="https://gisfresh.me/subjects/design-and-technology/">
   <link rel="stylesheet" href="../fresh-home-link.css">
 <script src="config.js"></script>
-<link rel="stylesheet" href="../../fresh-subject-header.css?v=1">
+<link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
 </head>
 <body>
 
@@ -4110,7 +4110,7 @@ PAGES.topics={t:'All topics',html:()=>{let n=0;const IDX={};try{searchIndex().fo
   tpQ.oninput=filt;tpP.onclick=e=>{const b=e.target.closest('button');if(!b)return;pp=b.dataset.p;tpP.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));filt();};}};
 
 /* ================= PRIVACY: notice, first-visit banner, delete my data ================= */
-const PRIV_UPDATED='25 November 2026';
+const PRIV_UPDATED='5 December 2026';
 const Privacy={
  groups(){const all=Object.keys(localStorage).filter(k=>/^rm/.test(k));const has=re=>all.filter(k=>re.test(k));
   return [
@@ -4125,16 +4125,16 @@ const Privacy={
   if(ids.includes('progress')||ids.includes('class')||ids.includes('admin')){location.hash='privacy';location.reload();}else{toast('Deleted');route();}},
  notice(){try{if(localStorage.getItem('rm_privacy_ok'))return;}catch(e){return;}if(document.getElementById('privbar'))return;
   const b=document.createElement('div');b.id='privbar';b.setAttribute('role','region');b.setAttribute('aria-label','Privacy');
-  b.innerHTML=`<p><b>Your data stays on this device.</b> RM Revise has no accounts, no cookies, no tracking and no adverts. Your progress is saved in this browser only, and you can delete it at any time.</p><div class="pb-a"><a class="btn ghost sm" href="#privacy">Privacy notice</a><button class="btn sm" id="pbOk">Got it</button></div>`;
+  b.innerHTML=`<p><b>Your data stays on this device.</b> RM Revise has no accounts, no cookies and no adverts. Page visits are only counted anonymously. Your progress is saved in this browser only, and you can delete it at any time.</p><div class="pb-a"><a class="btn ghost sm" href="#privacy">Privacy notice</a><button class="btn sm" id="pbOk">Got it</button></div>`;
   document.body.appendChild(b);document.getElementById('pbOk').onclick=()=>{try{localStorage.setItem('rm_privacy_ok','1');}catch(e){}b.remove();};
   b.querySelector('a').addEventListener('click',()=>{});}};
 
-PAGES.privacy={t:'Privacy',html:()=>`${head('About','Privacy notice',`Short version: everything you do on RM Revise is saved in your own browser and nowhere else. No accounts, no cookies, no tracking, no adverts. Last updated ${PRIV_UPDATED}.`)}
+PAGES.privacy={t:'Privacy',html:()=>`${head('About','Privacy notice',`Short version: everything you do on RM Revise is saved in your own browser and nowhere else. No accounts, no cookies, no adverts. Page visits are only counted anonymously. Last updated ${PRIV_UPDATED}.`)}
  <div class="privgrid">
- <div class="card"><h3 style="margin-top:0">What is saved, and where</h3><p>Only in this browser, on this device, using its built-in storage (localStorage). RM Revise has no server or database, and nothing you do is sent to the website, to the school, or to anyone else.</p>
+ <div class="card"><h3 style="margin-top:0">What is saved, and where</h3><p>Only in this browser, on this device, using its built-in storage (localStorage). RM Revise has no server or database, and your progress is never sent to the website, to the school, or to anyone else.</p>
   <ul class="plist"><li><b>Your progress</b>: syllabus ticks, lessons done, quiz and challenge scores, written-question marks, sketches.</li><li><b>Your game stats</b>: XP, streak, cosmetics, and the display name you pick.</li><li><b>Friends you add</b>: their card (display name, avatar, scores).</li><li><b>Class updates</b> you open: your teacher's announcements, goals, questions and class board.</li></ul>
   <p class="small muted">Tip: use a nickname as your display name. RM Revise never asks for your real name, email, student number or password.</p></div>
- <div class="card"><h3 style="margin-top:0">What is not collected</h3><ul class="plist"><li>No sign-in, email address, student number or password.</li><li>No cookies, analytics, tracking pixels or adverts.</li><li>No location, camera, microphone or contacts.</li><li>No outside services: the fonts and the 3D library are part of the site, so your browser does not contact Google or any other company while you revise.</li></ul>
+ <div class="card"><h3 style="margin-top:0">What is not collected</h3><ul class="plist"><li>No sign-in, email address, student number or password.</li><li>No cookies, tracking pixels or adverts.</li><li>Page visits are counted with GoatCounter, as on every Fresh page: the page address, the site you came from, your browser, screen size and approximate country. It sets no cookies, does not store your IP address and cannot identify you.</li><li>No location, camera, microphone or contacts.</li><li>The fonts and the 3D library are part of the site, so your browser does not contact Google while you revise.</li></ul>
   <p class="small muted">The only outside links are to Cambridge (syllabus and past papers), and those open only when you click them.</p></div>
  <div class="card"><h3 style="margin-top:0">Links you share</h3><ul class="plist"><li><b>Sync link</b>: holds a copy of your progress so you can open it on your other devices. The data sits after the # in the link, and browsers never send that part to a website. Keep it private: anyone with it can copy your progress, though they can't change yours.</li><li><b>Card link</b>: holds only your display name, avatar and scores. Share it with people you want on your leaderboard.</li><li><b>Class board</b>: your teacher only sees your card if you send it to them yourself.</li></ul>
   <p class="small muted">A link you have already sent is a copy. Deleting data here cannot recall it, so ask the person to remove you (friends can tap your name, then "Remove from my leaderboard").</p></div>
@@ -4326,7 +4326,7 @@ PAGES.admin={t:'Admin',html:()=>`${head('Teachers','Admin','Write announcements,
  async init(){const root=document.getElementById('adRoot');await Admin.load();const K=Admin.mine;
   /* ---------- no key / not approved yet ---------- */
   if(!K||!K.trusted){root.innerHTML=K?`<div class="card"><h3 style="margin-top:0">Your admin key is waiting for approval</h3><p class="small">Send this code to the site owner. They add it under <b>Admins</b> and publish an update. After that, your updates are accepted too.</p><textarea readonly id="pubK" style="min-height:70px;font-family:ui-monospace,monospace;font-size:.76rem">${esc(K.name)} | ${esc(K.key)}</textarea><div class="ctrl"><button class="btn sm" id="pkC">Copy</button><button class="btn ghost sm" id="pkF">Remove this key from this device</button></div></div>`
-   :`<div class="grid g2"><div class="card"><h3 style="margin-top:0">Set up admin on this device</h3><p class="small muted" style="margin-top:0">This makes a private signing key that stays in this browser. Updates you publish are signed with it, so students can tell they really came from you.</p><div class="ctrl"><input type="text" id="akN" placeholder="Your name, e.g. Mr Tan or 306643" maxlength="40" style="flex:1;min-width:180px"><button class="btn sm" id="akGo">Create my admin key</button></div></div>
+   :`<div class="grid g2"><div class="card"><h3 style="margin-top:0">Set up admin on this device</h3><p class="small muted" style="margin-top:0">This makes a private signing key that stays in this browser. Updates you publish are signed with it, so students can tell they really came from you.</p><div class="ctrl"><input type="text" id="akN" placeholder="Your name, e.g. Ms Rivera or 000000" maxlength="40" style="flex:1;min-width:180px"><button class="btn sm" id="akGo">Create my admin key</button></div></div>
     <div class="card"><h3 style="margin-top:0">Already an admin on another device?</h3><p class="small muted" style="margin-top:0">Paste the key backup you saved.</p><div class="ctrl"><input type="text" id="akR" placeholder="RMKEY.…" style="flex:1;min-width:180px"><button class="btn ghost sm" id="akRgo">Restore</button></div></div></div>`;
    const G=id=>document.getElementById(id);
    if(G('akGo'))G('akGo').onclick=async()=>{const n=G('akN').value.trim();if(n.length<2){toast('Type your name first');return;}try{await Admin.create(n);buildNav();route();}catch(e){toast('This browser cannot make keys: '+e.message);}};

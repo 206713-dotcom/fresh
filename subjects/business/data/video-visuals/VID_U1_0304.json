@@ -1,0 +1,257 @@
+{
+  "schema": 1,
+  "video_id": "VID_U1_0304",
+  "scenes": {
+    "2": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "How they manage",
+            "Nadia",
+            "Liam"
+          ],
+          "rows": [
+            {
+              "l": "Records",
+              "cells": [
+                {
+                  "t": "Writes down everything that sells",
+                  "c": "good"
+                },
+                {
+                  "t": "Recorded nothing",
+                  "c": "bad",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Daily stock",
+              "cells": [
+                {
+                  "t": "Counts the flour each morning",
+                  "c": "good"
+                },
+                {
+                  "t": "Baked by guesswork",
+                  "c": "bad",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Watching sales",
+              "cells": [
+                {
+                  "t": "Checks tomorrow's order list",
+                  "c": "good"
+                },
+                {
+                  "t": "Never checked why sales fell",
+                  "c": "bad",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "Decisions get made too late, or not at all"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Money in from sales",
+              "v": 12000,
+              "c": "accent",
+              "sub": "each month"
+            },
+            {
+              "l": "Bills to pay",
+              "v": 14000,
+              "c": "bad",
+              "sub": "each month"
+            },
+            {
+              "l": "Short every month",
+              "v": 2000,
+              "c": "warn",
+              "hl": true
+            }
+          ],
+          "prefix": "£",
+          "max": 16000,
+          "note": "£10,000 in the bank covers five months of the gap"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "series": {
+          "series": [
+            {
+              "l": "Loaves sold a week",
+              "c": "accent",
+              "values": [
+                400,
+                300,
+                250,
+                200
+              ]
+            }
+          ],
+          "xlabels": [
+            "Spring",
+            "Summer",
+            "Autumn",
+            "Winter"
+          ],
+          "ymax": 500,
+          "yl": "Loaves sold a week",
+          "xl": "One year",
+          "values": false,
+          "marks": [
+            {
+              "s": 0,
+              "i": 3,
+              "l": "Half of spring's sales",
+              "c": "bad"
+            }
+          ],
+          "note": "Every oven kept the old recipe, so loaves went in the bin"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Unwanted product",
+              "s": "dry pastries nobody ordered",
+              "c": "warn"
+            },
+            {
+              "l": "No repeat sales",
+              "s": "shoppers stopped returning",
+              "c": "warn"
+            },
+            {
+              "l": "Falling takings",
+              "s": "less money over the counter",
+              "c": "bad"
+            },
+            {
+              "l": "Bills still due",
+              "s": "rent and suppliers want paying",
+              "c": "bad"
+            },
+            {
+              "l": "Notice on the door",
+              "s": "the bakery closes",
+              "c": "bad"
+            }
+          ],
+          "note": "A suitable product is one buyers actually want"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "February",
+              "l": "Packing plant closes",
+              "s": "hundreds lose their income",
+              "c": "accent"
+            },
+            {
+              "when": "March",
+              "l": "Fewer treats bought",
+              "s": "morning pastries go unsold",
+              "c": "warn"
+            },
+            {
+              "when": "April",
+              "l": "Old schedule continues",
+              "s": "rent and deliveries stay",
+              "c": "warn"
+            },
+            {
+              "when": "Later",
+              "l": "Loaves turn into debt",
+              "s": "bills outlast the sales",
+              "c": "bad"
+            }
+          ],
+          "note": "When local spending falls, demand falls with it"
+        }
+      },
+      "layout": "full"
+    },
+    "7": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Pressure",
+            "On the street",
+            "For Copper Kettle"
+          ],
+          "rows": [
+            {
+              "l": "New outlets",
+              "cells": [
+                "Rolling Ovens opens two",
+                "Four shops, not two"
+              ]
+            },
+            {
+              "l": "Loaf prices",
+              "cells": [
+                {
+                  "t": "Cut to win customers",
+                  "c": "warn"
+                },
+                {
+                  "t": "Held its old prices",
+                  "c": "bad",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Sales",
+              "cells": [
+                "Customers spread across four shops",
+                {
+                  "t": "Queue shrank",
+                  "c": "bad"
+                }
+              ]
+            },
+            {
+              "l": "Bills to pay",
+              "cells": [
+                "The same bills arrive",
+                {
+                  "t": "Paid by fewer sales",
+                  "c": "bad",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "Price cuts only work while the money lasts"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

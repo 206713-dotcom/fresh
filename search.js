@@ -6,7 +6,6 @@
   if (!grid) return;
   const filters = document.querySelector('.filters');
   const search = document.querySelector('#search');
-  const areaSelect = document.querySelector('#area');
   const chipsBox = document.querySelector('#group-chips');
   const count = document.querySelector('#count');
   const empty = document.querySelector('#empty');
@@ -14,19 +13,33 @@
   const emptyReset = document.querySelector('#empty-reset');
   const finder = document.querySelector('[data-finder]');
   const finderInput = document.querySelector('#finder-input');
+  // The owner's passphrase typed into a search box opens the owner panel (fresh-owner.js, loaded only then).
+  const ownerTry = text => {
+    if (String(text || '').replace(/\s+/g, '').length < 21) return Promise.resolve(false);
+    const go = () => window.FreshOwner ? window.FreshOwner.open(text) : false;
+    if (window.FreshOwner) return go();
+    return new Promise(resolve => {
+      const el = document.createElement('script');
+      el.src = 'fresh-owner.js?v=1';
+      el.onload = () => Promise.resolve(go()).then(resolve, () => resolve(false));
+      el.onerror = () => resolve(false);
+      document.head.append(el);
+    });
+  };
   const finderResults = document.querySelector('#finder-results');
   const finderHint = document.querySelector('#finder-hint');
 
   // Subject areas in display order. A card with a group not listed here still shows under "All"
   // and gets its own chip named after the group.
+  // A card's area is its data-area (falls back to data-group); data-group keeps setting the card colour.
   const AREAS = [
     ['', 'All'],
-    ['science', 'Sciences'],
-    ['technology', 'Maths & tech'],
     ['languages', 'Languages'],
-    ['humanities', 'Humanities'],
-    ['business', 'Business'],
-    ['test-prep', 'Test prep'],
+    ['sciences', 'Sciences + Math'],
+    ['technology', 'Technology'],
+    ['social', 'Social Sciences'],
+    ['others', 'Others'],
+    ['sat', 'SAT'],
   ];
 
   const fold = text => text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/&/g, 'and').replace(/\s+/g, ' ').trim();
@@ -37,15 +50,17 @@
     const name = text(element.querySelector('h3'));
     const code = text(element.querySelector('.code'));
     const group = element.dataset.group || (element.className.match(/\bcard\s+(\S+)/) || [])[1] || '';
+    const tags = [...element.querySelectorAll('.card-tags > span')].map(text);
     return {
-      element, name, code, group,
+      element, name, code, group, tags, area: element.dataset.area || group,
       href: link ? link.getAttribute('href') : '#subjects',
+      symbol: text(element.querySelector('.symbol')),
       short: element.dataset.short || name,
       igcse: /^\d{4}$/.test(code),
       title: fold(name),
       codeKey: fold(code),
       aliases: (element.dataset.aliases || '').split('|').map(fold).filter(Boolean),
-      body: fold([text(element.querySelector('.card-reason')), element.dataset.search || ''].join(' ')),
+      body: fold([text(element.querySelector('p')), ...tags, text(element.querySelector('.card-link'))].join(' ')),
     };
   });
 
@@ -86,12 +101,11 @@
   const chips = [];
   if (chipsBox) {
     const known = new Set(AREAS.map(([value]) => value));
-    const extraAreas = [...new Set(cards.map(card => card.group))].filter(value => value && !known.has(value))
+    const extraAreas = [...new Set(cards.map(card => card.area))].filter(value => value && !known.has(value))
       .map(value => [value, value.replace(/[-_]/g, ' ').replace(/^./, letter => letter.toUpperCase())]);
     for (const [value, label] of [...AREAS, ...extraAreas]) {
-      const amount = value ? cards.filter(card => card.group === value).length : total;
+      const amount = value ? cards.filter(card => card.area === value).length : total;
       if (!amount) continue;
-      if (value) areaSelect?.add(new Option(label, value));
       const chip = document.createElement('button');
       chip.type = 'button';
       chip.className = 'chip';
@@ -109,21 +123,16 @@
       chips.push(chip);
     }
   }
-  areaSelect?.addEventListener('change', () => {
-    area = areaSelect.value;
-    update();
-  });
 
   function update() {
     const query = fold(search ? search.value : '');
     let visible = 0;
     for (const card of cards) {
-      const show = (!area || card.group === area) && score(card, query) > 0;
+      const show = (!area || card.area === area) && score(card, query) > 0;
       card.element.hidden = !show;
       if (show) visible++;
     }
     chips.forEach(chip => chip.setAttribute('aria-pressed', String(chip.dataset.area === area)));
-    if (areaSelect) areaSelect.value = area;
     grid.dataset.area = area;
     if (count) {
       count.textContent = visible === total ? `${total} subjects`
@@ -144,6 +153,12 @@
       update();
     });
     search.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && search.value.replace(/\s+/g, '').length > 20) {
+        event.preventDefault();
+        const typed = search.value;
+        ownerTry(typed).then(ok => { if (ok) { search.value = ''; search.dispatchEvent(new Event('input')); } });
+        return;
+      }
       if (event.key === 'Escape' && search.value) {
         search.value = '';
         search.dispatchEvent(new Event('input'));
@@ -186,7 +201,8 @@
       link.href = card.href;
       link.className = index === 0 ? 'is-best' : '';
       link.dataset.group = card.group;
-      link.innerHTML = '<span class="result-mark" aria-hidden="true"></span><span class="result-name"></span><span class="result-code"></span>';
+      link.innerHTML = '<span class="result-symbol" aria-hidden="true"></span><span class="result-name"></span><span class="result-code"></span>';
+      link.children[0].textContent = card.symbol;
       link.children[1].textContent = card.name;
       link.children[2].textContent = card.code;
       item.append(link);
@@ -222,6 +238,11 @@
     });
     finder.addEventListener('submit', event => {
       event.preventDefault();
+      if (finderInput.value.replace(/\s+/g, '').length > 20) {
+        const typed = finderInput.value;
+        ownerTry(typed).then(ok => { if (ok) { finderInput.value = ''; finderInput.dispatchEvent(new Event('input')); } });
+        return;
+      }
       const query = fold(finderInput.value);
       const matches = query ? ranked(query) : [];
       if (matches.length === 1 || (matches.length && score(matches[0], query) >= 70)) {

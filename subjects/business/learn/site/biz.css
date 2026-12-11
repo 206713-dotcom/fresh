@@ -59,6 +59,19 @@
 .kt-pop .kt-tip span { display: block; font: 600 11px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--hue); margin-bottom: 2px; }
 .kt-x { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 17px; line-height: 1; cursor: pointer; color: var(--ink-2); }
 
+/* Midnight: light-surfaced cards keep dark ink so text stays readable on
+   the light surface (Daylight is untouched). */
+html[data-theme="midnight"] .kt { color: #132c27; }
+html[data-theme="midnight"] .ble-worddrop,
+html[data-theme="midnight"] .ble-worddrop h3,
+html[data-theme="midnight"] .ble-worddrop .ble-gap,
+html[data-theme="midnight"] .ble-worddrop .ble-word,
+html[data-theme="midnight"] .ble-worddrop .ble-gaps li strong,
+html[data-theme="midnight"] .ble-worddrop li { color: #132c27; }
+/* Flashcards deck picker: readable in Midnight (theme-scoped). */
+html[data-theme="midnight"] .pr-select { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+html[data-theme="midnight"] .pr-select option { background: var(--card); color: var(--ink); }
+
 /* concept videos */
 .vid { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 16px; margin: 14px 0; border-radius: 16px; color: var(--ink); background: linear-gradient(120deg, #132c27, #1d3b30); border: 0; }
 .vid:hover { transform: translateY(-1px); box-shadow: 0 14px 28px -16px rgba(19, 44, 39, .7); }
@@ -71,7 +84,7 @@
 .vid-go { font: 500 14px var(--display); color: #e4eeb2; display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; }
 .vid-sec { margin-top: 26px; } .vid-sec h2 { display: flex; gap: 12px; align-items: center; font: 400 24px/1.2 var(--display); }
 .vid-sec .chap-ico { width: 38px; height: 38px; border-radius: 12px; } .vid-sec .chap-ico svg { width: 20px; height: 20px; }
-.vid-in { margin: -6px 0 0 70px; }
+.vid-in { margin: 10px 0 0 70px; padding: 0 16px 8px 16px; font: 400 13.5px/1.5 var(--body); color: var(--ink-2); white-space: normal; }
 
 /* compare notes, syllabus points, practice */
 .cmp-list { display: grid; gap: 8px; margin-top: 10px; }
@@ -104,14 +117,24 @@
 
 /* one-page sheets */
 .sheets { display: grid; gap: 16px; margin-top: 12px; }
-.sheet-block { border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(180deg, #f6f9e6, #fff 140px); padding: 16px; display: grid; gap: 14px; }
+.sheet-block { border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(180deg, #f6f9e6, #fff 140px); padding: 16px; display: grid; gap: 14px; min-width: 0; overflow-x: auto; }
 .sheet-block > header { display: flex; gap: 12px; align-items: center; }
 .sh-code { flex: none; min-width: 46px; height: 46px; padding: 0 8px; border-radius: 14px; display: grid; place-items: center; font: 600 16px var(--display); color: #fff; background: linear-gradient(140deg, var(--hue), color-mix(in srgb, var(--hue) 55%, #fff)); }
 .sh-eyebrow { font: 500 11.5px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--hue); }
 .sheet-block h3 { font: 400 22px/1.2 var(--display); color: var(--ink); }
-.sh-visuals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.sheet-v { margin: 0; padding: 14px; border-radius: 14px; background: #fff; border: 1px solid var(--line-2, rgba(19, 44, 39, .08)); min-width: 0; }
+.sh-visuals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; min-width: 0; }
+.sheet-v { margin: 0; padding: 14px; border-radius: 14px; background: #fff; border: 1px solid var(--line-2, rgba(19, 44, 39, .08)); min-width: 0; width: 100%; max-width: 100%; }
 .sheet-v.wide { grid-column: 1 / -1; }
+.sh-swipe-hint { display: none; text-align: center; font-size: 12px; color: var(--ink-3); margin-top: 8px; padding: 4px 0; }
+.sh-scroll-wrap { overflow-x: auto; }
+@media (max-width: 600px) {
+  .sheet-v.wide { min-width: 0; width: 100%; max-width: 100%; }
+  .sheet-v.wide .sh-scroll-wrap { min-width: 0; overflow-x: auto; }
+  .sheet-v.wide .org-chart { min-width: 560px; }
+  .sheet-v.wide .maslow-chart { min-width: 520px; }
+  /* Swipe hint for wide charts */
+  .sheet-v.wide .sh-swipe-hint { display: block; }
+}
 .sh-title { font: 500 15px var(--display); color: var(--ink); margin: 0 0 10px; }
 .sh-note { margin-top: 10px; font: 400 14px/1.5 var(--body); color: var(--ink-2); }
 .sh-ico { width: 22px; height: 22px; flex: none; }
@@ -160,7 +183,14 @@
 .sh-svg .org text { font-size: 13px; font-weight: 500; fill: var(--ink); }
 .sh-svg .org-l { fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawOn 1s .2s ease forwards; }
 .sh-svg .org-chain { stroke: var(--hue); stroke-width: 2.5; fill: none; marker-end: none; stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawOn 1.2s .5s ease forwards; }
-.sh-svg .org-span { stroke: var(--t-sand); stroke-width: 2; } .sh-svg .org-cap { font-size: 12px; font-weight: 600; fill: var(--ink-2); }
+.sh-svg .org-span { stroke: var(--t-sand); stroke-width: 2; }
+.sh-svg .org-cap { font-size: 12px; font-weight: 600; fill: var(--ink-2); }
+@media (max-width: 600px) {
+  .sh-svg .org text,
+  .sh-svg g.org text { font-size: 14.5px; }
+  .sh-svg .org-cap,
+  .sh-svg text.org-cap { font-size: 14px; }
+}
 @keyframes drawOn { to { stroke-dashoffset: 0; } }
 .sh-points { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
 .sh-point { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 10px 12px; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
@@ -179,6 +209,19 @@
 
 @media (max-width: 760px) { .sh-visuals, .cmp-grid, .sh-maslow { grid-template-columns: minmax(0, 1fr); } .sh-quad, .sh-contrast { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sh-ext { grid-template-columns: minmax(0, 1fr); } .sh-water li, .sh-channels > div { grid-template-columns: minmax(0, 1fr); gap: 4px; } .vid { grid-template-columns: 44px minmax(0, 1fr); } .vid-go { display: none; } .vid-play { width: 44px; height: 44px; } .vid-in { margin-left: 0; } }
 @media (max-width: 620px) { .stage-pick.chapters { grid-template-columns: repeat(2, 1fr); } .chap-grid { grid-template-columns: minmax(0, 1fr); } .sh-quad, .sh-contrast { grid-template-columns: minmax(0, 1fr); } .sh-flow li { margin-right: 0; flex-basis: 100%; } .sh-flow li::after { display: none; } }
+/* "Weigh it up" accordion on phone: title on its own full-width line, hint
+   below, chevron at the right; the title keeps the full width before wrapping. */
+@media (max-width: 600px) {
+  .cmp summary { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 16px; }
+  .cmp summary b { width: 100%; }             /* title: own full-width line */
+  .cmp summary span { width: 100%; }          /* hint below the title */
+  .cmp summary::after { align-self: flex-end; } /* chevron at the right */
+  /* Phone formula: stack the parts vertically so an operator (−, =) stays
+     centred between its cards instead of drifting to the far right edge. */
+  .sh-formula { flex-direction: column; align-items: center; gap: 4px; }
+  .sh-formula .tok { flex: none; width: auto; }
+  .sh-formula .op { align-self: center; }
+}
 
 /* ---------- exam practice and local AI marking ---------- */
 .ai-card { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 16px; margin: 14px 0; border-radius: 16px; color: #f6efd8; background: linear-gradient(120deg, #132c27, #1d3b30); border: 0; }
@@ -241,7 +284,7 @@
 .case-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline; }
 .case-head h2 { font: 400 26px/1.2 var(--display); margin: 0; }
 .case-box { padding: 18px; display: grid; gap: 10px; }
-@media (max-width: 760px) { .ai-card { grid-template-columns: 44px minmax(0, 1fr); } .ai-ico { width: 44px; height: 44px; } .ai-ico svg { width: 20px; height: 20px; } .ai-act { grid-column: 1 / -1; justify-items: start; text-align: left; } .wr-ao div { grid-template-columns: 90px minmax(0, 1fr) 40px; } }
+@media (max-width: 760px) { .ai-card { grid-template-columns: 44px minmax(0, 1fr); column-gap: 20px; row-gap: 16px; padding-left: 20px; } .ai-ico { width: 44px; height: 44px; } .ai-ico svg { width: 20px; height: 20px; } .ai-act { grid-column: 2 / -1; justify-items: start; text-align: left; } .ai-act .btn { white-space: normal; } .wr-ao div { grid-template-columns: 90px minmax(0, 1fr) 40px; } }
 .bar .tool-practice.is-on, .bar .tool-practice[aria-current] { background: #132c27 !important; color: #e4eeb2 !important; box-shadow: 0 0 0 2px #e4eeb2 inset; }
 #prPaper a { display: inline-flex; align-items: center; }
 #prPaper a { height: 34px; padding: 0 14px; border-radius: 999px; font: 500 14px var(--display); color: var(--ink-2); }
@@ -391,3 +434,148 @@
   .dx-key { width: 28px; height: 28px; font-size: 12px; }
   .dx-why { padding-left: 36px; font-size: 12.5px; }
 }
+
+/* Room under the last card for the fixed Freshly mascot and GIS Points pill.
+   One clearance value drives every Business scroll container so a new route
+   cannot forget it; phones raise it for the taller stack of fixed controls
+   (Class button stacked over the GIS Points pill).
+   Desktop measured at 1280x900: the Class button starts 108px above the bottom
+   edge, so 120px leaves the last line of the footer 12px clear. */
+:root { --float-clearance: calc(120px + env(safe-area-inset-bottom, 0px)); }
+.start, #homeMore, #view { padding-bottom: var(--float-clearance); }
+/* The footer is appended to <body> after #view, so its own bottom padding is
+   what lifts "Progress on this device" and "Report a problem" clear of the
+   fixed buttons — at every width, not just on phones (at 1280 the Freshly
+   launcher was sitting on the footer's first line). The ID beats chrome.js's
+   injected .biz-chrome-footer padding shorthand. */
+#biz-chrome-footer { padding-bottom: var(--float-clearance); }
+
+/* Phones: the mascot and the GIS Points pill are smaller, the page keeps room
+   for both, and Freshly tucks away while you read down the page (html.fresh-tuck
+   is set by freshly.js; the mascot lives in a shadow root, so it is scaled from
+   the host element and hidden from the host's own class). */
+@media (max-width: 600px) {
+  :root { --float-clearance: calc(124px + env(safe-area-inset-bottom, 0px)); }
+  #freshly-root { zoom: .82; }
+  .gisp-floating.gisp-button {
+    font-size: .72rem;
+    padding: .3rem .55rem;
+    min-height: 34px;
+    bottom: max(.5rem, env(safe-area-inset-bottom));
+    right: max(.5rem, env(safe-area-inset-right));
+  }
+  /* The footer is appended to <body> after #view, so its own bottom padding
+     is what lifts "Progress on this device" and "Report a problem" clear of
+     the fixed buttons. The ID beats chrome.js's injected .biz-chrome-footer
+     padding shorthand. */
+  #biz-chrome-footer { padding-bottom: var(--float-clearance); }
+  html.fresh-tuck #freshly-root { opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+}
+
+/* Practice: "Case N" jump box in the case toolbar. */
+.pr-jump { display: inline-flex; align-items: center; gap: 6px; font: 500 12px/1 var(--display); color: var(--ink-2); }
+.pr-jump input { width: 4.2em; height: 32px; padding: 0 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--glass); color: var(--ink); font: inherit; }
+@media (max-width: 600px) { .pr-jump { width: 100%; } .pr-jump input { flex: 1; width: auto; } }
+
+/* Key terms: one toolbar row (filter + count + A–Z sort), no stray panels. */
+.tm-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+.tm-bar input { flex: 1 1 220px; min-width: 0; }
+.tm-bar .tm-sort { margin-left: auto; }
+.tm-bar .bm-command-help { margin: 0; }
+@media (max-width: 600px) { .tm-bar .tm-sort { margin-left: 0; } }
+
+/* Very narrow phones (320-360px): the header gives the search field 5 of its 7
+   grid columns, so at 320px only ~149px of text room is left after the 40px icon
+   gutter and the 14px right padding. "Search lessons and terms" is ~171px at
+   16px and was clipped to "Search lessons and". Trim the gutter and shrink the
+   placeholder glyphs — not the input itself, because devices.css keeps text
+   inputs at 16px so iOS Safari does not zoom the page on focus. */
+@media (max-width: 360px) {
+  html .bar .search input { padding-left: 28px; padding-right: 6px; }
+  html .bar .search input::placeholder { font-size: 14px; }
+  html .bar .search svg { left: 10px; }
+}
+
+/* ============ Midnight (html.dark) overrides ============
+   Midnight vars (inline on <html> by themes.js): --paper #0d1613, --card #16211c,
+   --ink #e8f0eb, --muted #9fb3aa, --line #2b3d35, --green #2f6b52.
+   html.dark:root body <X> gives enough specificity to beat biz.css's own light rules;
+   appended later in the same file wins on equal specificity.
+   Daylight is untouched: only html.dark rules are added below. */
+
+/* 1. Lesson tabs (3.1 / 3.2 / …): .lesson-steps a + .lesson-steps a.is-on */
+html.dark:root body .lesson-steps a { background: var(--card); color: var(--ink); border-color: var(--line); }
+html.dark:root body .lesson-steps a.is-on { background: var(--green); border-color: transparent; color: var(--ink); }
+html.dark:root body .lesson-steps a.is-on b { color: var(--ink); }
+html.dark:root body .lesson-steps a.is-done::after { color: var(--green); }
+
+/* 2. Section chips in lesson headers: .chip + .sec-tile-style (defensive; not found as classes in this file) */
+html.dark:root body .chip { background: var(--card); color: var(--ink); border-color: var(--line); }
+html.dark:root body .sec-tile-style { background: var(--card); color: var(--ink); border-color: var(--line); }
+html.dark:root body .chip.is-on, html.dark:root body .sec-tile-style.is-on { background: var(--green); border-color: transparent; color: var(--ink); }
+
+/* 3. Practice case-text box: .pr-case */
+html.dark:root body .pr-case { background: var(--card); color: var(--ink); border-color: var(--line); border-left-color: var(--green); }
+
+/* 4. Key points .kp ; weigh-it-up .cmp-grid/.cmp ; syllabus .syl-group */
+html.dark:root body .kp { background: var(--card); color: var(--ink); border-color: var(--line); border-left-color: var(--green); }
+html.dark:root body .kp b { background: var(--green) !important; color: var(--ink); }
+html.dark:root body .kp span { color: var(--ink); }
+html.dark:root body .cmp-grid > div { background: var(--card); color: var(--ink); border-color: var(--line); }
+html.dark:root body .cmp-grid .cmp-adv, html.dark:root body .cmp-grid .cmp-dis { background: var(--card); }
+html.dark:root body .cmp-grid h5, html.dark:root body .cmp-grid ul { color: var(--ink); }
+html.dark:root body .syl-group { background: var(--card); color: var(--ink); border-color: var(--line); }
+
+/* One-page sheet surfaces: .sheet-block, .sheet-v, .sh-card, .sh-flow, .sh-contrast, .sh-metric, .sh-water, .sh-points(.sh-point), .sh-formula .tok, .sh-table heads */
+html.dark:root body .sheet-block { background: var(--card); color: var(--ink); border-color: var(--line); }
+html.dark:root body .sheet-block > header { color: var(--ink); }
+html.dark:root body .sh-code { background: var(--green); color: var(--ink); }
+html.dark:root body .sheet-v { background: var(--card); color: var(--ink); border-color: var(--line); }
+html.dark:root body .sh-card { background: var(--card); color: var(--ink); border-top-color: var(--green); }
+html.dark:root body .sh-flow li { background: var(--card); color: var(--ink); border-color: var(--line); }
+html.dark:root body .sh-flow li:not(:last-child)::after { color: var(--green); }
+html.dark:root body .sh-contrast { color: var(--ink); }
+html.dark:root body .sh-metric { background: var(--card); color: var(--ink); }
+html.dark:root body .sh-water li { background: var(--card); color: var(--ink); border-left-color: var(--green); }
+html.dark:root body .sh-point { background: var(--card); color: var(--ink); border-color: var(--line); }
+html.dark:root body .sh-formula .tok { background: var(--card); color: var(--ink); border-color: var(--line); }
+html.dark:root body .sh-formula .tok.result { background: var(--green); border-color: transparent; }
+html.dark:root body .sh-formula .tok.result b { color: var(--ink); }
+html.dark:root body .sh-table thead th { background: var(--card); color: var(--ink); }
+
+/* 5. Written-answer case box .wq-case and diagnostic options .dx-opt */
+html.dark:root body .wq-case { background: var(--card); color: var(--ink); border-color: var(--line); }
+html.dark:root body .wq-case table { background: var(--card); color: var(--ink); }
+html.dark:root body .dx-opt { background: var(--card); color: var(--ink); border-color: var(--line); }
+html.dark:root body .dx-opt.is-muted { background: var(--card); color: var(--muted); }
+
+/* 6. Practice case-nav chips (Previous / Next / Random case): .case-nav .chip */
+html.dark:root body .case-nav .chip { background: var(--card); color: var(--ink); border-color: var(--line); }
+html.dark:root body .case-nav .chip.is-on { background: var(--green); border-color: transparent; color: var(--ink); }
+
+/* 7. .sheet-block header gradients and .sh-table heads that are near-white (covered above) */
+
+/* ============ Midnight (html.dark) overrides — part 3 ============
+   The home hero and the Fresh subject strip. They live here as well as in
+   luxe.css part 3 because 404.html loads biz.css but not luxe.css, and it
+   uses the same .start markup. 404 has no theme script of its own, so these
+   rules are inert there today and stay correct if it ever gains one.
+   Daylight is untouched: only html.dark rules are added below. */
+
+/* ---------- home hero: headline, lede, eyebrow, scene chips, live note ---------- */
+html.dark:root body .start h1 { color: var(--ink); }
+html.dark:root body .start h1 em { color: var(--ink); }
+html.dark:root body .start .lede { color: var(--ink-2); }
+html.dark:root body .start .eyebrow { color: var(--ink); background: rgba(232, 240, 235, .10); border-color: var(--line); }
+html.dark:root body .start .orb-chips { background: rgba(232, 240, 235, .06); border-color: var(--line); }
+html.dark:root body .start .orb-chips button { color: var(--ink-2); }
+html.dark:root body .start .orb-chips button:hover { color: var(--ink); }
+html.dark:root body .start .orb-name, html.dark:root body .start .orb-key, html.dark:root body .start .live-note { color: var(--ink-2); }
+html.dark:root body .start .orb-name b { color: var(--ink); }
+html.dark:root body .start .live-note summary { color: var(--ink); }
+html.dark:root body .start .live-note div { background: var(--card); color: var(--ink); border-color: var(--line); }
+
+/* ---------- top bar: the Fresh subject strip (its own file is outside this folder) ---------- */
+html.dark:root body .fresh-subject-bar { background: var(--paper); border-bottom-color: var(--line); color: var(--ink); }
+html.dark:root body .fresh-subject-bar .fresh-subject-return:hover { color: color-mix(in srgb, var(--green) 55%, #fff); }
+html.dark:root body .fresh-subject-bar a:focus-visible { outline-color: var(--green); }

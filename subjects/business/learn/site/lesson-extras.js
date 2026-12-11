@@ -43,7 +43,8 @@
     '.ble-worddrop h3{margin:6px 0 0;font:600 17px/1.35 var(--display,inherit);color:var(--ink,#192e28);}',
     '.ble-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between;}',
     '.ble-gaps{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px;}',
-    '.ble-gaps li{line-height:2.1;}',
+    '.ble-gaps li{line-height:1.5;}',
+    '.ble-gaps li strong{display:block;margin:0 0 6px;font:600 16px/1.3 var(--display,inherit);color:var(--ink,#192e28);}',
     '.ble-gap{display:inline-block;min-height:32px;min-width:88px;margin:0 3px;padding:3px 8px;border:1px dashed #96a48f;border-radius:8px;background:var(--surface,#fffefa);color:var(--ink,#192e28);font:inherit;cursor:pointer;vertical-align:baseline;}',
     '.ble-gap.is-filled{border-style:solid;border-color:#8ba577;box-shadow:0 0 0 1px rgba(139,165,119,.25);}',
     '.ble-gap.is-right{border-color:#5f8a4b;background:#e6f2dc;color:#2f5323;}',
@@ -55,14 +56,13 @@
     '.ble-word.is-selected{border-color:#203e32;background:#e4eeb2;color:#213b30;box-shadow:0 0 0 2px rgba(32,62,50,.25);}',
     '.ble-word.is-used{border-style:dashed;opacity:.5;text-decoration:line-through;cursor:default;}',
     '.ble-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;}',
+    '.ble-actions+p.hm-note{margin:8px 0 0;}',
     '.ble-status{padding:4px 8px;border-radius:8px;font:600 12px/1.4 var(--mono,monospace);background:#e6f2dc;color:#2f5323;}',
     '.ble-status.is-no{background:#f9e5de;color:#7b3b2b;}',
     '.ble-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;padding:8px 10px;border:1px solid var(--line,#d7ddcd);border-radius:10px;}',
     '.ble-tools .chip{cursor:pointer;}',
-    /* Remove global .notes strong highlighter from Word drop labels */
-    '.ble-worddrop .ble-gaps li strong{background:none;}',
     '.ble-root :focus-visible{outline:2px solid var(--sun,#a3701f);outline-offset:2px;}',
-    '@media(max-width:480px){.ble-worddrop{padding:10px;}.ble-gap{min-width:76px;}}'
+    '@media(max-width:480px){.ble-worddrop{padding:10px;}.ble-gap{min-width:76px;}.ble-gaps li{line-height:1.4;}}'
   ].join('\n');
 
   /* ---------------------------------------------------------- pure helpers */
@@ -288,12 +288,18 @@
       if (st.assignments[wd.gaps[i].id]) filled += 1;
       if (st.checked && gapIsCorrect(wd.gaps[i], st.assignments[wd.gaps[i].id])) correct += 1;
     }
+    var empty = wd.gaps.length - filled;
+    var resultText = !st.checked
+      ? filled + '/' + wd.gaps.length + ' filled'
+      : correct === wd.gaps.length
+        ? 'All ' + wd.gaps.length + ' correct'
+        : correct + '/' + wd.gaps.length + ' correct' + (empty ? ' · ' + empty + ' empty' : '');
     out.push('<section class="ble-worddrop" aria-label="Word drop gap-fill">');
     out.push('<div class="ble-head"><div><p class="kicker">Word drop · gap fill</p>' +
       '<h3>Drag the words into the gaps</h3>' +
       '<p class="hm-note">Tap a word then a gap, or drag it. ' + wd.decoyCount + ' extra words are decoys.</p></div>' +
       '<span class="ble-status' + (st.checked && correct !== wd.gaps.length ? ' is-no' : '') + '">' +
-      (st.checked ? correct + '/' + wd.gaps.length + ' correct' : filled + '/' + wd.gaps.length + ' filled') + '</span></div>');
+      resultText + '</span></div>');
     out.push('<ol class="ble-gaps">');
     for (i = 0; i < wd.concepts.length; i++) {
       out.push('<li><strong>' + esc(wd.concepts[i].lead) + '</strong> ');
@@ -326,14 +332,13 @@
     }
     out.push('</div></div>');
     out.push('<div class="ble-actions"><button type="button" class="btn small" data-le-action="word-check"' +
-      (filled !== wd.gaps.length || st.checked ? ' disabled' : '') + '>Check answers</button>' +
+      (st.checked ? ' disabled' : '') + '>Check answers</button>' +
       '<button type="button" class="chip" data-le-action="word-reset">' +
-      (st.checked ? (correct === wd.gaps.length ? 'Try again' : 'Retry wrong ones') : 'Clear') + '</button>');
+      (st.checked ? (correct === wd.gaps.length ? 'Try again' : correct ? 'Retry wrong ones' : 'Clear') : 'Clear') + '</button></div>');
     if (st.checked && correct !== wd.gaps.length) {
-      out.push('<button type="button" class="chip" data-le-action="word-clear">Start over</button>');
-      out.push('<span class="hm-note">Green gaps are correct and stay in place. Interchangeable answers such as growth/boom are accepted.</span>');
+      out.push('<p class="hm-note">Green gaps are correct and stay in place. Interchangeable answers such as growth/boom are accepted.</p>');
     }
-    out.push('</div></section>');
+    out.push('</section>');
     return out.join('');
   }
 
@@ -464,18 +469,18 @@
     }
     if (action === 'word-check') {
       if (!rel.lesson) return;
-      wd = buildWordDrop(rel.lesson);
-      var filled = 0;
-      for (i = 0; i < wd.gaps.length; i++) if (rel.state.assignments[wd.gaps[i].id]) filled += 1;
-      if (filled === wd.gaps.length) { rel.state.checked = true; draw(rel); }
+      rel.state.checked = true;
+      draw(rel);
       return;
     }
     if (action === 'word-reset') {
-      if (rel.state.checked && rel.lesson) retryWrongGaps(rel.state, buildWordDrop(rel.lesson).gaps);
-      else resetLocal(rel.state);
+      if (rel.state.checked && rel.lesson) {
+        var wdGaps = buildWordDrop(rel.lesson).gaps, i2, allRight = true;
+        for (i2 = 0; i2 < wdGaps.length; i2++) { if (!gapIsCorrect(wdGaps[i2], rel.state.assignments[wdGaps[i2].id])) { allRight = false; break; } }
+        if (allRight) resetLocal(rel.state); else retryWrongGaps(rel.state, wdGaps);
+      } else resetLocal(rel.state);
       draw(rel); return;
     }
-    if (action === 'word-clear') { resetLocal(rel.state); draw(rel); return; }
     if (action === 'sort') { sortGlossary(rel.host, node.getAttribute('data-sort')); return; }
     if (action === 'reset-toggle') { rel.confirming = true; draw(rel); return; }
     if (action === 'reset-cancel') { rel.confirming = false; draw(rel); return; }

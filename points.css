@@ -131,6 +131,9 @@ p { text-wrap: pretty; }
 }
 .site-nav .nav-beyond { color: var(--on-dark); }
 .site-nav .nav-beyond::before { content: ""; width: .45rem; height: .45rem; margin-right: .45rem; border-radius: 50%; background: var(--peach); }
+/* Planner / Exams is the main thing in the header: a lime pill */
+.site-nav .nav-planner, .site-nav .nav-planner[aria-current="page"] { min-height: 38px; margin-inline: .3rem; padding-inline: 1rem; border-radius: 999px; background: var(--lime); color: var(--deep); font-weight: 800; line-height: 1.2; white-space: nowrap; }
+.site-nav .nav-planner:hover { background: var(--cream); color: var(--deep); }
 .site-header :focus-visible { outline-color: var(--lime); }
 
 .site-footer {
@@ -653,8 +656,16 @@ p { text-wrap: pretty; }
   .brand { font-size: 1.3rem; }
   .site-header .brand img { width: 32px; height: 32px; }
 }
+@media (max-width: 860px) {
+  .site-nav .nav-planner .nav-long { display: none; }   /* just "Planner" where the header is tight */
+  .site-nav .nav-planner, .site-nav .nav-planner[aria-current="page"] { margin-inline: 0; padding-inline: .8rem; }
+}
+@media (max-width: 640px) {
+  .site-nav .nav-planner, .site-nav .nav-planner[aria-current="page"] { margin-inline: .15rem; padding-inline: .75rem; }
+}
 @media (max-width: 380px) {
   .site-nav a { padding-inline: .45rem; font-size: .85rem; }
+  .site-nav .nav-planner, .site-nav .nav-planner[aria-current="page"] { padding-inline: .6rem; }
 }
 @media (max-width: 760px) {
   .earn-intro-inner { grid-template-columns: minmax(0, 1fr); padding-bottom: 5.25rem; }
@@ -688,3 +699,6 @@ p { text-wrap: pretty; }
   .earn-more { break-inside: avoid; }
   .earn-subject { break-inside: avoid; box-shadow: none; }
 }
+
+/* touch: links inside the earning lists are finger-sized */
+@media (pointer: coarse) { .earn-subject dt a { display: inline-flex; align-items: center; min-height: 44px; } }

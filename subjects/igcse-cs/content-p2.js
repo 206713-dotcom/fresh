@@ -1273,243 +1273,353 @@ export const PAPER2 = [
     "questions": [
       {
         "sub": "7.1",
-        "q": "Which stage of the program development life cycle involves abstraction and decomposition of the problem?",
+        "q": "A developer interviews the school office staff. She finds that the bus system must store each pupil’s stop and print a list of pupils for each driver, and writes these points down. Which stage is she in, and what is she producing?",
         "options": [
-          "Analysis",
-          "Coding",
-          "Testing",
-          "Design"
+          "Design – a structure diagram of the bus system",
+          "Testing – a test plan with the expected results",
+          "Analysis – a requirements specification",
+          "Coding – a set of separately tested modules"
         ],
-        "correct": 0,
-        "hint": "Which stage is about understanding the problem before planning the solution?",
-        "why": "Abstraction and decomposition are used in analysis to understand the problem and identify the requirements. Design comes next and uses those results to plan the solution with flowcharts, pseudocode and structure diagrams."
+        "correct": 2,
+        "hint": "Has anything been planned, written or run yet, or is she still finding out what the program must do?",
+        "why": "Finding out what the program must do and writing it down is analysis, and its output is the requirements specification. A structure diagram is tempting, but it shows HOW the system is split up, which is planned later in design."
       },
       {
         "sub": "7.1",
-        "q": "A program for a school bus timetable stores stop names and departure times but ignores the colour and make of the buses. What is this an example of?",
+        "q": "A program will work out the fare for a taxi journey from the distance travelled and the time of day. Which of these is an example of **abstraction** during analysis?",
         "options": [
-          "Iteration",
-          "Abstraction",
-          "Validation",
-          "Decomposition"
+          "Splitting the whole program into input journey, calculate fare and print the receipt",
+          "Ignoring the car’s colour and the driver’s name, keeping only distance and time",
+          "Writing the fare rules as pseudocode before choosing a language",
+          "Checking that the distance entered is from 0.1 to 500 kilometres"
         ],
         "correct": 1,
-        "hint": "Details are being removed, not split up.",
-        "why": "Removing details that are not needed to solve the problem is abstraction. Decomposition would split the problem into smaller sub-problems, such as \"enter stops\" and \"display timetable\"."
+        "hint": "Abstraction is about which details are kept and which are thrown away.",
+        "why": "Abstraction removes details that do not affect the answer, so only distance and time are kept. Splitting the program into input, calculate and print is decomposition, not abstraction, and the distance check is validation."
       },
       {
         "sub": "7.1",
-        "q": "Why is the program development life cycle described as iterative?",
+        "q": "During testing, a module that calculates discounts gives the wrong total for orders over $100. According to the program development life cycle, what should happen next?",
         "options": [
-          "Stages can be repeated, e.g. returning to coding after testing finds an error",
-          "Testing is always done before coding",
-          "The analysis stage uses loops",
-          "Each stage is only ever done once"
+          "Go back to coding (or design), fix it, then re-test the module",
+          "Record the result as abnormal data and move on to the next test",
+          "Restart at analysis and write a new requirements specification",
+          "Finish testing the other modules, then release the program"
         ],
         "correct": 0,
-        "hint": "Think about what happens when a test fails.",
-        "why": "Iterative means stages are repeated: errors found during testing send the developer back to coding (or design), then testing is repeated. It does not mean that the analysis stage itself uses loops."
+        "hint": "The life cycle is iterative – which earlier stage does a failed test send you back to?",
+        "why": "The PDLC is iterative: a failed test sends the developer back to coding (or design if the plan was wrong), and the test is repeated after the fix. The requirements have not changed, so restarting at analysis is unnecessary, and the order total is not abnormal data – the program is simply wrong."
+      },
+      {
+        "sub": "7.1",
+        "q": "Which of these would be produced in the **design** stage, rather than in analysis, coding or testing?",
+        "options": [
+          "A list of what the users need the new system to do",
+          "A record of actual results compared with expected ones",
+          "A Python file containing the fare calculation module",
+          "A flowchart showing the steps of the fare calculation"
+        ],
+        "correct": 3,
+        "hint": "Design answers “how will it work?” without writing real code.",
+        "why": "Flowcharts, structure diagrams and pseudocode are design tools: they plan how the program works before it is coded. The list of user needs comes from analysis, the Python file from coding, and comparing actual with expected results is testing."
       },
       {
         "sub": "7.2",
-        "q": "Which flowchart symbol is used to represent an INPUT or OUTPUT?",
+        "q": "A flowchart is drawn for a car-park ticket machine. Which step must be drawn in a **parallelogram**?",
         "options": [
-          "Rounded rectangle",
-          "Rectangle",
-          "Diamond",
-          "Parallelogram"
+          "`Total ← Total + Coin`",
+          "`Is Total >= Fee?`",
+          "`INPUT CoinValue`",
+          "`CALL PrintTicket`"
         ],
-        "correct": 3,
-        "hint": "It is a slanted shape.",
-        "why": "Input and output use a parallelogram. A rectangle is a process, a diamond is a decision and a rounded rectangle is a terminator (start/stop)."
+        "correct": 2,
+        "hint": "Each shape has one job: process, decision, input/output or subroutine.",
+        "why": "A parallelogram is used for INPUT and OUTPUT, so `INPUT CoinValue` goes in one. The assignment is a process (rectangle), the question is a decision (diamond) and `CALL PrintTicket` uses the subroutine symbol."
       },
       {
         "sub": "7.2",
         "q": "What is the purpose of this algorithm?",
-        "code": "Count ← 0\nFOR Index ← 1 TO 20\n    INPUT Temperature\n    IF Temperature < 0\n      THEN\n        Count ← Count + 1\n    ENDIF\nNEXT Index\nOUTPUT Count",
+        "code": "Count ← 0\nTotal ← 0\nINPUT Value\nWHILE Value <> -1 DO\n    IF Value >= 50\n      THEN\n        Total ← Total + Value\n        Count ← Count + 1\n    ENDIF\n    INPUT Value\nENDWHILE\nOUTPUT Total / Count",
         "options": [
-          "To output the 20 temperatures entered",
-          "To output the lowest of 20 temperatures",
-          "To count and output how many of 20 temperatures are below 0",
-          "To keep inputting temperatures until one is below 0"
+          "To output the mean of all values entered before -1",
+          "To output how many values of 50 or more were entered",
+          "To output the mean of the values of 50 or more entered",
+          "To output the total of the values of 50 or more entered"
         ],
         "correct": 2,
-        "hint": "What happens to Count, and when is it output?",
-        "why": "The FOR loop inputs exactly 20 temperatures and adds 1 to Count for each one less than 0, then outputs Count. It does not find the lowest value (no comparison with a stored minimum) and it does not stop early."
+        "hint": "Look at what happens to Total and Count, and at the calculation in the final OUTPUT.",
+        "why": "Only values of 50 or more are added to Total and counted, and the output is Total / Count, so it outputs the mean of those values; -1 is a rogue value that stops the loop. It is not the mean of all values, because values under 50 are skipped, and it does not output Count or Total on its own."
       },
       {
         "sub": "7.2",
-        "q": "In a structure diagram, what does a box on a lower level represent?",
+        "q": "In a structure diagram for an online shop, the box “Payment” has three boxes joined below it: “Check card”, “Contact bank” and “Record transaction”. Which statement is correct?",
         "options": [
-          "A decision with two possible outcomes",
-          "A smaller sub-task that is part of the box above it",
-          "A variable used by the program",
-          "The order in which data is stored"
-        ],
-        "correct": 1,
-        "hint": "Structure diagrams show decomposition.",
-        "why": "Each level of a structure diagram breaks the box above into smaller sub-tasks (sub-systems). Decisions are shown in flowcharts, not structure diagrams."
-      },
-      {
-        "sub": "7.3",
-        "q": "The list 6, 2, 8, 4 is sorted into ascending order using a bubble sort. What is the list after the FIRST pass?",
-        "options": [
-          "2, 6, 8, 4",
-          "6, 2, 4, 8",
-          "2, 6, 4, 8",
-          "2, 4, 6, 8"
-        ],
-        "correct": 2,
-        "hint": "Compare pairs left to right: 6 and 2, then 6 and 8, then 8 and 4.",
-        "why": "6 > 2 swap → 2, 6, 8, 4; 6 < 8 no swap; 8 > 4 swap → 2, 6, 4, 8. The list is not fully sorted after one pass – 2, 4, 6, 8 is only reached after the second pass."
-      },
-      {
-        "sub": "7.3",
-        "q": "A linear search looks for 31 in the list 12, 5, 31, 8, 19, stopping when it is found. How many comparisons are made?",
-        "options": [
-          "3",
-          "1",
-          "5",
-          "2"
+          "The three lower boxes are sub-tasks that together make up Payment",
+          "The three lower boxes are decisions, so only one of them is carried out",
+          "Payment is a sub-task of each of the three boxes drawn below it",
+          "The three lower boxes show the data types used by the Payment module"
         ],
         "correct": 0,
-        "hint": "Count each item checked, including the one that matches.",
-        "why": "31 is checked against 12 (1), 5 (2) and 31 (3) – found, so the search stops after 3 comparisons. 5 would only be needed if the item were last or missing."
+        "hint": "A structure diagram is a hierarchy: what does going down one level mean?",
+        "why": "Each lower level breaks the box above it into smaller sub-tasks, so Payment is made up of those three tasks. Structure diagrams do not show decisions (that is a flowchart’s diamond), and the hierarchy runs the other way: the lower boxes are parts of Payment, not the reverse."
+      },
+      {
+        "sub": "7.2",
+        "q": "A program inputs five test marks for a student, works out the average, displays “Pass” or “Fail” and saves the average to a file for next term. When it is decomposed into inputs, processes, outputs and storage, which of these is a **process**?",
+        "options": [
+          "Comparing the average with 50",
+          "The five test marks typed in",
+          "The message “Pass” or “Fail”",
+          "The average saved in the file"
+        ],
+        "correct": 0,
+        "hint": "A process is something that is done to the data, not the data itself.",
+        "why": "Comparing the average with the pass mark is a decision carried out on the data, so it is a process (as is calculating the average). The marks are inputs, the message is an output, and the saved average is storage."
       },
       {
         "sub": "7.3",
-        "q": "The values -4, -9 and -2 are input to this algorithm. What is output?",
-        "code": "Highest ← 0\nFOR Count ← 1 TO 3\n    INPUT Temp\n    IF Temp > Highest\n      THEN\n        Highest ← Temp\n    ENDIF\nNEXT Count\nOUTPUT Highest",
+        "q": "The list 5, 1, 4, 2, 8, 3 is sorted into ascending order using a bubble sort. What is the list after the **second** pass?",
         "options": [
-          "-9",
-          "-4",
-          "-2",
-          "0"
+          "1, 4, 2, 5, 3, 8",
+          "1, 2, 4, 5, 3, 8",
+          "1, 2, 3, 4, 5, 8",
+          "1, 2, 4, 3, 5, 8"
         ],
         "correct": 3,
-        "hint": "Is any input ever greater than the starting value of Highest?",
-        "why": "Highest starts at 0 and none of the negative inputs is greater than 0, so Highest never changes and 0 is output – even though 0 was never entered. This is why Highest should be initialised to the first value input."
+        "hint": "Do one full pass at a time, comparing every neighbouring pair, and write the list down after each.",
+        "why": "Pass 1 gives 1, 4, 2, 5, 3, 8 and pass 2 gives 1, 2, 4, 3, 5, 8 (swaps 4↔2 and 5↔3). The fully sorted list only appears after pass 3, and 1, 2, 4, 5, 3, 8 misses the 5↔3 swap in pass 2."
       },
       {
-        "sub": "7.4",
-        "q": "A student ID must be exactly 6 characters long. Which validation check makes sure of this?",
+        "sub": "7.3",
+        "q": "The array Values[1:6] holds 12, 31, 8, 31, 19, 7. What is output by this algorithm?",
+        "code": "Pos ← 0\nFOR Index ← 1 TO 6\n    IF Values[Index] = 31\n      THEN\n        Pos ← Index\n    ENDIF\nNEXT Index\nOUTPUT Pos",
         "options": [
-          "Presence check",
-          "Check digit",
-          "Length check",
-          "Range check"
-        ],
-        "correct": 2,
-        "hint": "The rule is about the number of characters.",
-        "why": "A length check tests the number of characters. A range check tests whether a value is between two limits (e.g. 1 to 100), not how many characters it has."
-      },
-      {
-        "sub": "7.4",
-        "q": "Which of these is a method of verification?",
-        "options": [
-          "Double entry",
-          "Type check",
-          "Format check",
-          "Range check"
-        ],
-        "correct": 0,
-        "hint": "Verification checks data was entered accurately.",
-        "why": "Double entry asks for the data twice and compares the two copies – a verification method. Type, format and range checks are validation checks."
-      },
-      {
-        "sub": "7.4",
-        "q": "A user's real age is 15, but they type 51 into a field validated by a range check of 0 to 120. What happens?",
-        "options": [
-          "The program crashes",
-          "The value is rejected by the range check",
-          "The value is accepted because 51 is within the range",
-          "The value is changed to 15 automatically"
-        ],
-        "correct": 2,
-        "hint": "Validation checks that data is reasonable, not that it is correct.",
-        "why": "51 lies between 0 and 120, so it passes. Validation cannot detect data that is reasonable but wrong; a verification method such as a visual check could catch it."
-      },
-      {
-        "sub": "7.5",
-        "q": "A program accepts ages from 13 to 18 inclusive. Which pair is boundary data for the UPPER limit?",
-        "options": [
-          "19 and 20",
-          "17 and 18",
-          "13 and 18",
-          "18 and 19"
-        ],
-        "correct": 3,
-        "hint": "Boundary data tests the value on the limit and the value just past it.",
-        "why": "At the upper limit, 18 should be accepted and 19 rejected. 13 and 18 are the extreme values (both valid), and 17 and 18 are both valid so they do not test the rejection side."
-      },
-      {
-        "sub": "7.5",
-        "q": "A mark must be from 0 to 100 inclusive. Which value is EXTREME test data?",
-        "options": [
-          "101",
-          "0",
-          "-1",
-          "50"
-        ],
-        "correct": 1,
-        "hint": "Extreme data is valid.",
-        "why": "0 is the smallest valid mark, so it is extreme data (100 would be the other). -1 and 101 are invalid and would be used as boundary or abnormal data; 50 is normal data."
-      },
-      {
-        "sub": "7.6",
-        "q": "What is output by this algorithm?",
-        "code": "X ← 3\nY ← 1\nWHILE X > 0 DO\n    Y ← Y * 2\n    X ← X - 1\nENDWHILE\nOUTPUT Y",
-        "options": [
-          "16",
-          "8",
-          "6",
-          "4"
-        ],
-        "correct": 1,
-        "hint": "Trace X and Y: the loop runs while X > 0.",
-        "why": "X = 3, 2, 1 at the start of each pass, so the loop runs 3 times: Y = 2, 4, 8. Then X = 0 and the loop stops. 16 would come from running the loop once too often."
-      },
-      {
-        "sub": "7.6",
-        "q": "What is output by this algorithm?",
-        "code": "Count ← 1\nREPEAT\n    Count ← Count + 3\nUNTIL Count > 10\nOUTPUT Count",
-        "options": [
-          "13",
-          "12",
+          "2",
           "4",
-          "10"
-        ],
-        "correct": 0,
-        "hint": "A REPEAT loop checks the condition after the body. Is 10 > 10?",
-        "why": "Count goes 1 → 4 → 7 → 10 → 13. At 10 the condition Count > 10 is FALSE, so the loop runs again to give 13, which is output. 10 is the common wrong answer from treating > as >=."
-      },
-      {
-        "sub": "7.7",
-        "q": "This algorithm should output the numbers 1 to 10. What is wrong with it?",
-        "code": "FOR Count ← 0 TO 10\n    OUTPUT Count\nNEXT Count",
-        "options": [
-          "It outputs 1 to 9",
-          "It never stops",
-          "Nothing – it outputs 1 to 10",
-          "It outputs 0 to 10, which is 11 numbers"
-        ],
-        "correct": 3,
-        "hint": "What is the first value of Count?",
-        "why": "Count starts at 0, so the loop outputs 0, 1, 2 … 10 – eleven numbers. It should be FOR Count ← 1 TO 10."
-      },
-      {
-        "sub": "7.7",
-        "q": "This algorithm should count how many of 20 numbers are positive. With 20 inputs, what will it always output, and why?",
-        "code": "Positive ← 0\nFOR Index ← 1 TO 20\n    INPUT Number\n    IF Number > 0\n      THEN\n        OUTPUT \"Positive number\"\n    ENDIF\n    Positive ← Positive + 1\nNEXT Index\nOUTPUT Positive",
-        "options": [
-          "0, because Positive is reset each time",
-          "20, because the count is outside the IF statement",
-          "The correct count of positive numbers",
-          "1, because the loop only runs once"
+          "6",
+          "31"
         ],
         "correct": 1,
-        "hint": "Look at which statements are inside the IF.",
-        "why": "Positive ← Positive + 1 has been placed after ENDIF, so it runs on every pass, giving 20 whatever is entered. It should be moved inside the IF, after THEN."
+        "hint": "The loop does not stop when it finds a match – what happens to Pos at the second 31?",
+        "why": "There is no flag, so the loop checks every element and Pos is overwritten at each match: first 2, then 4, so 4 (the last position of 31) is output. 2 would be output by the flagged search that stops at the first match, and 31 is the value, not its position."
+      },
+      {
+        "sub": "7.3",
+        "q": "The values 15, 9, 22 and 6 are input to this algorithm. What is output?",
+        "code": "Total ← 0\nLowest ← 0\nFOR Count ← 1 TO 4\n    INPUT Num\n    Total ← Total + Num\n    IF Num < Lowest\n      THEN\n        Lowest ← Num\n    ENDIF\nNEXT Count\nOUTPUT Lowest, \" \", Total / 4",
+        "options": [
+          "0 13",
+          "6 13",
+          "0 52",
+          "6 52"
+        ],
+        "correct": 0,
+        "hint": "Check the starting value of Lowest against the values that are input.",
+        "why": "Lowest starts at 0 and no input is below 0, so Lowest stays 0; the total 52 is divided by 4, giving 13. 6 would only be output if Lowest started at the first value input, and 52 is the total before dividing."
+      },
+      {
+        "sub": "7.3",
+        "q": "This bubble sort is run twice: once with Numbers[1:5] holding P = 9, 1, 3, 4, 5, and once with Q = 3, 4, 5, 6, 1. How many passes does it make for each list?",
+        "code": "Top ← 5\nREPEAT\n    Swap ← FALSE\n    FOR Index ← 1 TO Top - 1\n        IF Numbers[Index] > Numbers[Index + 1]\n          THEN\n            Temp ← Numbers[Index]\n            Numbers[Index] ← Numbers[Index + 1]\n            Numbers[Index + 1] ← Temp\n            Swap ← TRUE\n        ENDIF\n    NEXT Index\n    Top ← Top - 1\nUNTIL Swap = FALSE OR Top = 1",
+        "options": [
+          "P: 1 pass, Q: 4 passes",
+          "P: 2 passes, Q: 5 passes",
+          "P: 4 passes, Q: 4 passes",
+          "P: 2 passes, Q: 4 passes"
+        ],
+        "correct": 3,
+        "hint": "A large value bubbles to the end in one pass, but a small value at the end only moves one place left per pass.",
+        "why": "For P, pass 1 moves 9 to the end and pass 2 makes no swaps, so it stops after 2 passes (the pass with no swaps still counts). For Q, the 1 moves one place per pass, so it needs 4 passes, and then Top reaches 1 and the loop stops, so 5 is not possible."
+      },
+      {
+        "sub": "7.4",
+        "q": "A product code 5 0 3 8 2 6 gets a check digit: multiply the digits alternately by 1 and 3 (starting with 1), add the results, find the remainder when divided by 10, and subtract it from 10 (a result of 10 becomes 0). What is the check digit?",
+        "options": [
+          "2",
+          "6",
+          "4",
+          "8"
+        ],
+        "correct": 3,
+        "hint": "Write each weighted product out separately before adding.",
+        "why": "5×1 + 0×3 + 3×1 + 8×3 + 2×1 + 6×3 = 52; 52 MOD 10 = 2 and 10 − 2 = 8. 2 forgets the final subtraction from 10, and 6 comes from starting the weights with 3 instead of 1."
+      },
+      {
+        "sub": "7.4",
+        "q": "A clerk copies a customer’s date of birth, 12/07/2008, from a paper form but types 21/07/2008. Which check is most likely to detect this error?",
+        "options": [
+          "A format check for DD/MM/YYYY",
+          "A range check: not later than today",
+          "A visual check against the form",
+          "A presence check on the field"
+        ],
+        "correct": 2,
+        "hint": "The typed date is a real, sensible date. What kind of check compares it with the original?",
+        "why": "21/07/2008 is a valid date in the right format and in the past, so every validation check accepts it. Only verification – here a visual check against the paper form – compares the entry with the source and can spot the swapped digits."
+      },
+      {
+        "sub": "7.4",
+        "q": "This loop is meant to make the user re-enter a mark until it is from 0 to 100. What does it actually do?",
+        "code": "REPEAT\n    OUTPUT \"Enter a mark from 0 to 100\"\n    INPUT Mark\nUNTIL Mark >= 0 OR Mark <= 100",
+        "options": [
+          "It rejects every value, as no mark meets both conditions",
+          "It accepts any number, as every number meets one condition",
+          "It rejects 0 and 100, because >= should have been >",
+          "It works correctly as a range check from 0 to 100"
+        ],
+        "correct": 1,
+        "hint": "Try a value such as 250 or -40 in the UNTIL condition.",
+        "why": "With OR, the condition is TRUE if either part is TRUE, and every number is either at least 0 or at most 100, so the loop ends after any input. The condition should be `Mark >= 0 AND Mark <= 100`; using >= and <= is correct, so 0 and 100 are not the problem."
+      },
+      {
+        "sub": "7.4",
+        "q": "A website asks new users to type their email address twice and compares the two entries. A user types sam@gmial.com both times. Which statement is correct?",
+        "options": [
+          "It is accepted, as double entry only finds entries that differ",
+          "It is rejected, as double entry checks the email is correct",
+          "It is rejected by the presence check, as the domain is wrong",
+          "It is accepted, as double entry is a type of validation check"
+        ],
+        "correct": 0,
+        "hint": "What exactly does the computer compare in a double entry check?",
+        "why": "Double entry is verification that compares the two entries with each other; they match, so the mistake is not detected. It cannot know what the correct address is, and it is verification, not validation."
+      },
+      {
+        "sub": "7.5",
+        "q": "A program should accept ages from 13 to 18 inclusive, but it uses `IF Age > 13 AND Age <= 18`. Which single test would reveal this error?",
+        "options": [
+          "Normal data: 15",
+          "Extreme data: 13",
+          "Abnormal data: 19",
+          "Extreme data: 18"
+        ],
+        "correct": 1,
+        "hint": "Which valid value does the faulty condition treat differently from the rule?",
+        "why": "13 is the smallest valid age (extreme data) and should be accepted, but `Age > 13` rejects it. The program handles 15, 18 and 19 correctly, so those tests all pass and would not show the error."
+      },
+      {
+        "sub": "7.5",
+        "q": "A field accepts a whole number of guests from 1 to 12 inclusive. Which set gives **normal**, **extreme** and **abnormal** data, in that order?",
+        "options": [
+          "6, 11, 0",
+          "6, 13, 12",
+          "6, 12, 0",
+          "1, 12, 6"
+        ],
+        "correct": 2,
+        "hint": "Extreme data must still be valid.",
+        "why": "6 is a typical valid value, 12 is the largest value still accepted (extreme), and 0 is outside the range (abnormal). 11 is valid but not the limit, so it is normal, and 13 should be rejected, so it cannot be extreme."
+      },
+      {
+        "sub": "7.5",
+        "q": "A password must be from 8 to 20 characters long, inclusive. Which statement about test data is correct?",
+        "options": [
+          "A 20-character password is extreme data and part of a boundary pair",
+          "A 21-character password is extreme data because it is at the edge",
+          "The upper boundary pair is a 19-character and a 20-character password",
+          "Extreme data should be rejected by the program, but boundary data accepted"
+        ],
+        "correct": 0,
+        "hint": "Extreme data is always valid; boundary data is one value on the limit and one just beyond it.",
+        "why": "20 characters is the longest valid length, so it is extreme, and it is also the “on the limit” half of the upper boundary pair (20 and 21). 21 characters is invalid, so it cannot be extreme, and the boundary pair uses the value just beyond the limit, not 19."
+      },
+      {
+        "sub": "7.6",
+        "q": "What is output by this algorithm?",
+        "code": "A ← 2\nB ← 30\nWHILE A < B DO\n    A ← A * 2\n    B ← B - A\nENDWHILE\nOUTPUT A, \" \", B",
+        "options": [
+          "16 2",
+          "16 16",
+          "8 18",
+          "32 -30"
+        ],
+        "correct": 0,
+        "hint": "Write a row in a trace table for each pass and test the condition before every pass.",
+        "why": "A and B go 4, 26 → 8, 18 → 16, 2; then 16 < 2 is FALSE, so 16 2 is output. 8 18 stops one pass early, and 16 16 comes from subtracting A before doubling it."
+      },
+      {
+        "sub": "7.6",
+        "q": "What is output by this algorithm?",
+        "code": "Num ← 4072\nRev ← 0\nREPEAT\n    Rev ← Rev * 10 + Num MOD 10\n    Num ← Num DIV 10\nUNTIL Num = 0\nOUTPUT Rev",
+        "options": [
+          "4072",
+          "2740",
+          "274",
+          "2704"
+        ],
+        "correct": 3,
+        "hint": "Num MOD 10 gives the last digit and Num DIV 10 removes it.",
+        "why": "The digits are taken from the right: Rev becomes 2, 27, 270, 2704, so the number is reversed to 2704. The 0 is kept because it is multiplied by 10 like any other digit, so 274 and 2740 are slips."
+      },
+      {
+        "sub": "7.6",
+        "q": "What is output by this algorithm?",
+        "code": "Count ← 0\nX ← 100\nWHILE X > 1 DO\n    X ← X DIV 3\n    Count ← Count + 1\nENDWHILE\nOUTPUT Count, \" \", X",
+        "options": [
+          "3 1",
+          "4 1",
+          "5 0",
+          "4 0"
+        ],
+        "correct": 1,
+        "hint": "DIV discards the remainder; trace X carefully as 100 shrinks.",
+        "why": "X goes 100 → 33 → 11 → 3 → 1, with Count going up each time, so Count is 4; then 1 > 1 is FALSE and the loop stops with X = 1. 5 0 would need one more pass, which the condition does not allow."
+      },
+      {
+        "sub": "7.6",
+        "q": "The array Data[1:5] holds 3, 8, 2, 9, 12. What is output?",
+        "code": "Total ← 0\nFOR Index ← 1 TO 4\n    IF Data[Index] < Data[Index + 1]\n      THEN\n        Total ← Total + Data[Index + 1]\n      ELSE\n        Total ← Total - Data[Index]\n    ENDIF\nNEXT Index\nOUTPUT Total",
+        "options": [
+          "27",
+          "6",
+          "21",
+          "29"
+        ],
+        "correct": 2,
+        "hint": "Use a trace table with columns for Index, Data[Index], Data[Index + 1] and Total.",
+        "why": "Index 1: 3 < 8, add 8 (8). Index 2: 8 < 2 is FALSE, subtract 8 (0). Index 3: add 9 (9). Index 4: add 12 (21). 29 ignores the ELSE branch, and 27 subtracts Data[Index + 1] instead of Data[Index]."
+      },
+      {
+        "sub": "7.7",
+        "q": "This algorithm should count how many of 10 marks are a pass (50 or more). Which test mark shows the error, and what is the correction?",
+        "code": "01 Passes ← 0\n02 FOR Count ← 1 TO 10\n03     INPUT Mark\n04     IF Mark > 50\n05       THEN\n06         Passes ← Passes + 1\n07     ENDIF\n08 NEXT Count\n09 OUTPUT Passes",
+        "options": [
+          "Mark 51; change line 04 to `IF Mark >= 50`",
+          "Mark 50; change line 01 to `Passes ← 1`",
+          "Mark 49; change line 04 to `IF Mark < 50`",
+          "Mark 50; change line 04 to `IF Mark >= 50`"
+        ],
+        "correct": 3,
+        "hint": "Which mark sits exactly on the pass limit?",
+        "why": "A mark of exactly 50 is a pass but `Mark > 50` does not count it, so 50 reveals the off-by-one error and line 04 must become `IF Mark >= 50`. A mark of 51 is counted correctly, so it would not show the error."
+      },
+      {
+        "sub": "7.7",
+        "q": "The values 5, 8 and -1 are typed in, in that order. What happens, and how should the algorithm be corrected?",
+        "code": "01 Total ← 0\n02 INPUT Price\n03 WHILE Price <> -1 DO\n04     Total ← Total + Price\n05 ENDWHILE\n06 OUTPUT Total",
+        "options": [
+          "It outputs 13, so no change is needed",
+          "It never ends; add `INPUT Price` after line 04",
+          "It outputs 12; move line 02 into the loop",
+          "It outputs 5; add `INPUT Price` after line 04"
+        ],
+        "correct": 1,
+        "hint": "Does Price ever change inside the loop?",
+        "why": "Price is input only once, so it stays 5, the condition is always TRUE and the loop never ends; inputting the next price at the end of the loop body fixes it. It cannot output 13 or 12, because the loop is never left."
+      },
+      {
+        "sub": "7.7",
+        "q": "This algorithm should output the largest of 10 whole numbers, which may all be negative. Which change makes it correct for any input?",
+        "code": "01 Largest ← 0\n02 FOR Count ← 1 TO 10\n03     INPUT Number\n04     IF Number > Largest\n05       THEN\n06         Largest ← Number\n07     ENDIF\n08 NEXT Count\n09 OUTPUT Largest",
+        "options": [
+          "Line 01: `Largest ← -1`, so negatives can be stored",
+          "Line 04: `IF Number >= Largest`, to include ties",
+          "Line 01: `INPUT Largest`; line 02: `FOR Count ← 2 TO 10`",
+          "Line 01: `Largest ← 999`, so every value is compared"
+        ],
+        "correct": 2,
+        "hint": "What is the safest starting value for a maximum?",
+        "why": "Starting Largest at the first number input means it is always one of the real values, and the loop then reads the other 9. Starting at -1 still fails if every number is below -1, and 999 would be output whenever all numbers are smaller."
       }
     ],
     "written": [
@@ -1590,6 +1700,30 @@ export const PAPER2 = [
           "Verification checks that data has been entered accurately / matches the original",
           "Verification example: double entry – the email is typed twice and the two entries compared (or a visual check)"
         ]
+      },
+      {
+        "sub": "7.1",
+        "q": "A program is needed to record and display the results of a school sports day. Describe what happens in the analysis stage and in the design stage of the program development life cycle for this program.",
+        "marks": 4,
+        "markScheme": [
+          "Analysis: the problem and the requirements are identified, e.g. which events, results and house points are needed",
+          "Analysis: abstraction is used to remove details that are not needed, e.g. what the competitors wear",
+          "Analysis: decomposition breaks the problem into smaller parts, e.g. enter results, calculate points, display table",
+          "Design: the solution is planned using structure diagrams, flowcharts and/or pseudocode",
+          "Design: the inputs, processes, outputs and storage needed are decided"
+        ]
+      },
+      {
+        "sub": "7.2",
+        "q": "An online cinema ticket system lets customers choose a film, choose seats, pay, and receive a confirmation. Draw a structure diagram for this system with three levels.",
+        "marks": 4,
+        "markScheme": [
+          "Top level: one box for the whole system, e.g. “Cinema ticket system”",
+          "Second level: at least three suitable sub-systems, e.g. Choose film, Choose seats, Take payment, Send confirmation",
+          "Third level: at least one sub-system broken down further, e.g. Take payment → Enter card details, Validate card, Confirm payment",
+          "Boxes joined by lines in a hierarchy, with each lower box being part of the box above it"
+        ],
+        "model": "Cinema ticket system\n├── Choose film\n│   ├── Show film list\n│   └── Select showing time\n├── Choose seats\n│   ├── Show seat plan\n│   └── Reserve seats\n├── Take payment\n│   ├── Enter card details\n│   ├── Validate card\n│   └── Confirm payment\n└── Send confirmation\n    └── Email e-ticket"
       }
     ]
   },
@@ -2589,241 +2723,353 @@ export const PAPER2 = [
     "questions": [
       {
         "sub": "8.1a",
-        "q": "What is the value of 27 MOD 4?",
+        "q": "What is the value of X after this statement is executed?",
+        "code": "X ← (47 MOD 6) + (47 DIV 6) * 2",
+        "options": [
+          "24",
+          "17",
+          "19",
+          "20.67"
+        ],
+        "correct": 2,
+        "hint": "Work out each bracket first, then remember multiplication comes before addition.",
+        "why": "47 MOD 6 = 5 and 47 DIV 6 = 7, so X = 5 + 7 × 2 = 19. 24 adds before multiplying, 17 mixes up MOD and DIV, and 20.67 uses / instead of DIV."
+      },
+      {
+        "sub": "8.1a",
+        "q": "A program stores a postcode such as KL 50490, the number of items in a basket, a single grade letter such as A, and whether an order has been paid. Which data types are most suitable, in that order?",
+        "options": [
+          "STRING, INTEGER, CHAR, BOOLEAN",
+          "INTEGER, INTEGER, CHAR, STRING",
+          "STRING, REAL, STRING, BOOLEAN",
+          "STRING, INTEGER, STRING, CHAR"
+        ],
+        "correct": 0,
+        "hint": "Choose the simplest type that fits each item exactly.",
+        "why": "A postcode mixes letters, digits and a space (STRING), a count of items is a whole number (INTEGER), one letter is a CHAR and paid/not paid is BOOLEAN. Items in a basket are never fractional, so REAL is not the best choice, and a postcode cannot be an INTEGER."
+      },
+      {
+        "sub": "8.1a",
+        "q": "A shop program uses `CONSTANT VatRate ← 0.2` in several calculations. Which statement about VatRate is correct?",
+        "options": [
+          "If the rate changes, only one line of code needs editing",
+          "It is declared with DECLARE and given its value by INPUT",
+          "It can be given a new value later with `VatRate ← 0.25`",
+          "It makes the program run faster than using a variable"
+        ],
+        "correct": 0,
+        "hint": "Think about what happens when the government changes the rate.",
+        "why": "A constant is set once where it is defined, so a new rate means editing that one line. Its value cannot be changed by assignment or input while the program runs, and the benefit is easier maintenance, not speed."
+      },
+      {
+        "sub": "8.1a",
+        "q": "Which condition is TRUE exactly when Age is from 13 to 18 inclusive?",
+        "options": [
+          "`Age >= 13 OR Age <= 18`",
+          "`Age > 13 AND Age < 18`",
+          "`NOT (Age < 13 OR Age > 18)`",
+          "`Age >= 13 AND <= 18`"
+        ],
+        "correct": 2,
+        "hint": "Test each condition with 13, 18, 10 and 25.",
+        "why": "Age < 13 OR Age > 18 is TRUE when Age is outside the range, so NOT of it is TRUE exactly when Age is 13 to 18. The OR version is TRUE for every age, > and < leave out 13 and 18, and `AND <= 18` is not a complete comparison."
+      },
+      {
+        "sub": "8.1b",
+        "q": "A program must keep asking for a PIN until the correct one is entered, and must always ask at least once. Which loop is most suitable, and why?",
+        "options": [
+          "REPEAT … UNTIL, as its condition is tested after each pass",
+          "WHILE … ENDWHILE, as its condition is tested after each pass",
+          "FOR … NEXT, as the number of attempts is fixed at the start",
+          "WHILE … ENDWHILE, as it always runs at least once"
+        ],
+        "correct": 0,
+        "hint": "Which loop checks its condition at the end?",
+        "why": "REPEAT … UNTIL is a post-condition loop, so the body always runs at least once and it stops when the PIN is correct. WHILE tests before each pass, so it may run zero times, and FOR is unsuitable because the number of attempts is not known."
+      },
+      {
+        "sub": "8.1b",
+        "q": "Which marks are given the grade “Distinction” by this code?",
+        "code": "IF Mark >= 50\n  THEN\n    Grade ← \"Pass\"\n  ELSE\n    IF Mark >= 70\n      THEN\n        Grade ← \"Distinction\"\n      ELSE\n        Grade ← \"Fail\"\n    ENDIF\nENDIF",
+        "options": [
+          "Every mark of 70 or more",
+          "Every mark from 50 to 69",
+          "No mark, whatever is input",
+          "Only a mark of exactly 70"
+        ],
+        "correct": 2,
+        "hint": "Follow a mark of 85 through the code. Which branch does it take first?",
+        "why": "Any mark of 70 or more is also at least 50, so it takes the first THEN branch and gets “Pass”; the inner IF is only reached by marks below 50, which can never be 70 or more. So no mark ever gets “Distinction” – the tests are in the wrong order."
+      },
+      {
+        "sub": "8.1b",
+        "q": "How many times does this loop output a value, and what is the last value output?",
+        "code": "FOR Count ← 20 TO 1 STEP -3\n    OUTPUT Count\nNEXT Count",
+        "options": [
+          "6 times, last value 5",
+          "7 times, last value 1",
+          "8 times, last value -1",
+          "7 times, last value 2"
+        ],
+        "correct": 3,
+        "hint": "List the values of Count: 20, 17, … and stop before going below 1.",
+        "why": "Count takes 20, 17, 14, 11, 8, 5, 2 – seven values – and the next value, -1, is below the end value of 1, so the loop stops. The end value 1 is never reached because the steps of 3 jump past it."
+      },
+      {
+        "sub": "8.1b",
+        "q": "What is output by this pseudocode?",
+        "code": "Score ← 0\nFOR Index ← 1 TO 5\n    Remainder ← Index MOD 3\n    CASE OF Remainder\n        0 : Score ← Score + 10\n        1 : Score ← Score + 1\n        OTHERWISE : Score ← Score - 2\n    ENDCASE\nNEXT Index\nOUTPUT Score",
+        "options": [
+          "8",
+          "12",
+          "23",
+          "18"
+        ],
+        "correct": 0,
+        "hint": "Work out Remainder for each value of Index from 1 to 5.",
+        "why": "Remainders are 1, 2, 0, 1, 2, so Score changes by +1, −2, +10, +1, −2, giving 8. 12 ignores the OTHERWISE subtractions, and 23 uses DIV instead of MOD."
+      },
+      {
+        "sub": "8.1b",
+        "q": "What is output by this pseudocode?",
+        "code": "Total ← 0\nFOR Outer ← 1 TO 4\n    FOR Inner ← Outer TO 4\n        Total ← Total + Inner\n    NEXT Inner\nNEXT Outer\nOUTPUT Total",
+        "options": [
+          "30",
+          "10",
+          "20",
+          "40"
+        ],
+        "correct": 0,
+        "hint": "The inner loop starts at Outer, so it gets shorter each time. Add up the values of Inner, not the number of passes.",
+        "why": "Outer 1 adds 1+2+3+4 = 10, Outer 2 adds 9, Outer 3 adds 7 and Outer 4 adds 4, giving 30. 10 is the number of inner passes, 20 adds Outer instead of Inner, and 40 assumes the inner loop always runs from 1 to 4."
+      },
+      {
+        "sub": "8.1c",
+        "q": "What is returned by `SUBSTRING(\"Programming\", 4, 5)`?",
+        "options": [
+          "\"rammi\"",
+          "\"gramm\"",
+          "\"ogram\"",
+          "\"gr\""
+        ],
+        "correct": 1,
+        "hint": "Number the letters from 1. The third value is a length, not an end position.",
+        "why": "Position 4 is “g”, and taking 5 characters gives “gramm”. “gr” treats 5 as the end position, and “rammi” counts positions from 0."
+      },
+      {
+        "sub": "8.1c",
+        "q": "Which expression gives a random whole number from 10 to 20 inclusive?",
+        "options": [
+          "`ROUND(RANDOM() * 20, 0) + 10`",
+          "`ROUND(RANDOM() * 10, 0) + 11`",
+          "`ROUND(RANDOM() * 11, 0) + 10`",
+          "`ROUND(RANDOM() * 10, 0) + 10`"
+        ],
+        "correct": 3,
+        "hint": "Work out the smallest and largest result of each expression, using RANDOM() = 0 and RANDOM() = 1.",
+        "why": "RANDOM() * 10 lies from 0 to 10, rounding gives 0 to 10, and adding 10 gives 10 to 20. Multiplying by 20 gives up to 30, adding 11 gives 11 to 21, and multiplying by 11 gives up to 21."
+      },
+      {
+        "sub": "8.1c",
+        "q": "What is output by `OUTPUT ROUND(17 / 6, 1), \" \", 17 DIV 6`?",
+        "options": [
+          "2.8 2",
+          "2.83 2",
+          "2.8 5",
+          "3 2"
+        ],
+        "correct": 0,
+        "hint": "17 / 6 = 2.8333…; the second value in ROUND is the number of decimal places.",
+        "why": "ROUND(2.8333…, 1) gives 2.8 and 17 DIV 6 is the whole part, 2. 2.83 rounds to two places, and 5 is 17 MOD 6, the remainder."
+      },
+      {
+        "sub": "8.1c",
+        "q": "What is output by this pseudocode?",
+        "code": "Word ← \"Committee\"\nCount ← 0\nFOR Index ← 1 TO LENGTH(Word) - 1\n    IF SUBSTRING(Word, Index, 1) = SUBSTRING(Word, Index + 1, 1)\n      THEN\n        Count ← Count + 1\n    ENDIF\nNEXT Index\nOUTPUT Count",
         "options": [
           "6",
+          "2",
           "3",
-          "6.75",
-          "7"
-        ],
-        "correct": 1,
-        "hint": "MOD gives the remainder.",
-        "why": "4 goes into 27 six times (24) with 3 left over, so 27 MOD 4 = 3. 6 is 27 DIV 4 and 6.75 is 27 / 4."
-      },
-      {
-        "sub": "8.1a",
-        "q": "Which data type is most suitable for storing a mobile phone number such as 07700 900123?",
-        "options": [
-          "INTEGER",
-          "REAL",
-          "STRING",
-          "BOOLEAN"
-        ],
-        "correct": 2,
-        "hint": "Would you ever do arithmetic on it? What about the leading 0?",
-        "why": "A phone number is not used in calculations, can start with 0 and may contain spaces, so it should be a STRING. Stored as an INTEGER the leading zero would be lost."
-      },
-      {
-        "sub": "8.1a",
-        "q": "Which is the best reason for using a constant called VatRate instead of typing 0.2 throughout a program?",
-        "options": [
-          "Constants make the program run faster",
-          "Constants can be changed by the user while the program runs",
-          "Constants use less memory than variables",
-          "The value only needs changing in one place and cannot be changed accidentally while the program runs"
-        ],
-        "correct": 3,
-        "hint": "Think about maintenance.",
-        "why": "A constant gives the value a meaningful name, is changed in only one place if the rate changes, and cannot be altered while the program runs. A constant can never be changed by the user during execution."
-      },
-      {
-        "sub": "8.1b",
-        "q": "Which type of loop always executes its statements at least once?",
-        "options": [
-          "WHILE … ENDWHILE",
-          "FOR … NEXT with a count of 0",
-          "None of them",
-          "REPEAT … UNTIL"
-        ],
-        "correct": 3,
-        "hint": "Where is the condition tested?",
-        "why": "REPEAT … UNTIL is a post-condition loop: the condition is tested after the body, so the body always runs at least once. A WHILE loop tests first, so it may run zero times."
-      },
-      {
-        "sub": "8.1b",
-        "q": "What is output when Mark is 65?",
-        "code": "IF Mark >= 70\n  THEN\n    OUTPUT \"Distinction\"\n  ELSE\n    IF Mark >= 50\n      THEN\n        OUTPUT \"Pass\"\n      ELSE\n        OUTPUT \"Fail\"\n    ENDIF\nENDIF",
-        "options": [
-          "Distinction",
-          "Pass",
-          "Fail",
-          "Pass and Fail"
-        ],
-        "correct": 1,
-        "hint": "Test the conditions in order.",
-        "why": "65 >= 70 is FALSE, so the ELSE part runs. Inside it, 65 >= 50 is TRUE, so \"Pass\" is output. Only one branch of an IF is ever executed, so \"Fail\" is not output as well."
-      },
-      {
-        "sub": "8.1b",
-        "q": "How many times is \"Hi\" output?",
-        "code": "FOR Count ← 2 TO 10 STEP 2\n    OUTPUT \"Hi\"\nNEXT Count",
-        "options": [
-          "5",
-          "9",
-          "10",
           "4"
         ],
-        "correct": 0,
-        "hint": "List the values Count takes.",
-        "why": "Count takes the values 2, 4, 6, 8 and 10, so \"Hi\" is output 5 times. 10 would be the answer without STEP 2; 4 forgets that 10 itself is included."
-      },
-      {
-        "sub": "8.1b",
-        "q": "What is output if Choice is 4?",
-        "code": "CASE OF Choice\n    1 : OUTPUT \"Easy\"\n    2 : OUTPUT \"Medium\"\n    3 : OUTPUT \"Hard\"\n    OTHERWISE : OUTPUT \"Invalid\"\nENDCASE",
-        "options": [
-          "Invalid",
-          "Easy",
-          "Hard",
-          "Nothing is output"
-        ],
-        "correct": 0,
-        "hint": "Which line handles values not listed?",
-        "why": "4 does not match 1, 2 or 3, so the OTHERWISE line runs and outputs \"Invalid\"."
-      },
-      {
-        "sub": "8.1c",
-        "q": "What is returned by SUBSTRING(\"Keyboard\", 4, 3)?",
-        "options": [
-          "\"eyb\"",
-          "\"board\"",
-          "\"ybo\"",
-          "\"boa\""
-        ],
-        "correct": 3,
-        "hint": "Number the letters from 1. The 3 is how many characters to take.",
-        "why": "K=1, e=2, y=3, b=4, o=5, a=6. Starting at position 4 and taking 3 characters gives \"boa\". \"ybo\" would come from counting positions from 0."
-      },
-      {
-        "sub": "8.1c",
-        "q": "What is returned by LENGTH(\"IGCSE 2026\")?",
-        "options": [
-          "9",
-          "8",
-          "10",
-          "11"
-        ],
         "correct": 2,
-        "hint": "Spaces are characters too.",
-        "why": "I-G-C-S-E is 5 characters, the space is 1 and 2-0-2-6 is 4, giving 10. 9 forgets to count the space."
+        "hint": "Compare each letter with the one after it: C-o, o-m, m-m, …",
+        "why": "“Committee” has three pairs of identical neighbouring letters (mm, tt, ee), so Count is 3. 6 counts both letters of each pair, and the loop runs to LENGTH(Word) − 1 = 8, which still includes the last pair, so 2 is an off-by-one slip."
       },
       {
         "sub": "8.1c",
-        "q": "What is the value of ROUND(7.456, 1)?",
+        "q": "What is output by this pseudocode?",
+        "code": "Word ← \"Algorithm\"\nResult ← \"\"\nFOR Index ← 1 TO LENGTH(Word) STEP 2\n    Result ← Result & UCASE(SUBSTRING(Word, Index, 1))\nNEXT Index\nOUTPUT Result",
         "options": [
-          "7",
-          "7.5",
-          "7.4",
-          "7.46"
+          "LOIH",
+          "AGRTM",
+          "AGRT",
+          "ALGORITHM"
         ],
         "correct": 1,
-        "hint": "Round to 1 decimal place – look at the second decimal digit.",
-        "why": "To 1 decimal place, 7.456 is between 7.4 and 7.5; the next digit is 5, so it rounds up to 7.5. 7.4 would be truncating, not rounding."
-      },
-      {
-        "sub": "8.1c",
-        "q": "Word ← \"Planet\". What is output by OUTPUT UCASE(SUBSTRING(Word, LENGTH(Word) - 2, 3))?",
-        "options": [
-          "\"LAN\"",
-          "\"NET\"",
-          "\"ANE\"",
-          "\"net\""
-        ],
-        "correct": 1,
-        "hint": "Work out LENGTH(Word) - 2 first.",
-        "why": "LENGTH(\"Planet\") = 6, so the start position is 4. Positions 4–6 are \"net\", and UCASE turns it into \"NET\"."
+        "hint": "STEP 2 from 1 gives odd positions. Does the loop reach position 9?",
+        "why": "“Algorithm” has 9 letters, so Index takes 1, 3, 5, 7, 9, giving A, g, r, t, m, each converted to upper case: AGRTM. LOIH uses the even positions, AGRT stops one letter early, and ALGORITHM ignores STEP 2."
       },
       {
         "sub": "8.1d",
-        "q": "What is the main difference between a function and a procedure?",
+        "q": "A function is defined as `FUNCTION Area(L : REAL, W : REAL) RETURNS REAL`. Which statement uses it correctly?",
         "options": [
-          "A procedure must be declared globally",
-          "A function can only be called once",
-          "A function can have parameters but a procedure cannot",
-          "A function returns a value; a procedure does not"
+          "`Total ← CALL Area(4.5, 3)`",
+          "`Total ← Area(\"4.5\", \"3\")`",
+          "`Area(4.5, 3) ← Total`",
+          "`OUTPUT Area(4.5, 3) * 2`"
         ],
         "correct": 3,
-        "hint": "Think about RETURNS.",
-        "why": "A function always returns a single value and is used in an expression; a procedure performs a task and is run with CALL. Both can have parameters."
-      },
-      {
-        "sub": "8.1d",
-        "q": "Which statement about a local variable is true?",
-        "options": [
-          "It can only be accessed within the subroutine where it is declared",
-          "It must have the same name as a global variable",
-          "It can be used anywhere in the program",
-          "It keeps its value after the program ends"
-        ],
-        "correct": 0,
-        "hint": "Local = inside the subroutine.",
-        "why": "A local variable is declared inside a subroutine and exists only while that subroutine runs. A global variable, declared in the main program, can be used anywhere."
+        "hint": "A function returns a value, so where can it appear in a statement?",
+        "why": "A function is used inside an expression, so `OUTPUT Area(4.5, 3) * 2` is correct. Functions are not run with CALL, the arguments must be REAL values rather than strings, and a function call cannot be assigned to."
       },
       {
         "sub": "8.1d",
         "q": "What is output by this pseudocode?",
-        "code": "FUNCTION Mystery(N : INTEGER) RETURNS INTEGER\n    RETURN N * N - 1\nENDFUNCTION\n\nOUTPUT Mystery(4)",
+        "code": "DECLARE Total : INTEGER\n\nPROCEDURE AddOn(Amount : INTEGER)\n    DECLARE Total : INTEGER\n    Total ← Amount + 10\n    OUTPUT Total\nENDPROCEDURE\n\nFUNCTION Double(N : INTEGER) RETURNS INTEGER\n    RETURN N * 2\nENDFUNCTION\n\nTotal ← 3\nCALL AddOn(Total)\nTotal ← Double(Total) + 1\nOUTPUT Total",
         "options": [
-          "15",
-          "12",
-          "16",
-          "8"
+          "13, then 7",
+          "3, then 7",
+          "13, then 27",
+          "13, then 26"
         ],
         "correct": 0,
-        "hint": "Work out N * N first, then subtract 1.",
-        "why": "Mystery(4) returns 4 * 4 - 1 = 15, because multiplication is done before subtraction. 12 comes from wrongly working out 4 * (4 - 1), and 16 forgets the - 1."
+        "hint": "Which Total does the procedure change – the local one or the global one?",
+        "why": "The procedure outputs its local Total, 3 + 10 = 13, but the global Total is still 3, so Double(3) + 1 = 7 is output. 27 assumes the procedure changed the global Total to 13, and 26 also forgets the + 1."
       },
       {
-        "sub": "8.2",
-        "q": "How many elements are in the array DECLARE Grid : ARRAY[1:5, 1:8] OF CHAR?",
+        "sub": "8.1d",
+        "q": "A procedure has the header `PROCEDURE DrawLine(Size : INTEGER, Symbol : CHAR)` and is run with `CALL DrawLine(5, '*')`. Which statement is correct?",
         "options": [
-          "40",
-          "58",
-          "8",
-          "13"
-        ],
-        "correct": 0,
-        "hint": "Rows × columns.",
-        "why": "5 rows × 8 columns = 40 elements. 13 adds the dimensions instead of multiplying them."
-      },
-      {
-        "sub": "8.2",
-        "q": "The array Nums[1:4] holds 4, 9, 2, 7. What is output by OUTPUT Nums[Nums[3]]?",
-        "options": [
-          "7",
-          "4",
-          "9",
-          "2"
-        ],
-        "correct": 2,
-        "hint": "Work out the inner index first.",
-        "why": "Nums[3] = 2, so the statement becomes OUTPUT Nums[2], which is 9. 2 is the value of the inner expression only."
-      },
-      {
-        "sub": "8.3",
-        "q": "Why might a program store data in a file instead of only in variables?",
-        "options": [
-          "Files are faster to access than RAM",
-          "Variables cannot store text",
-          "Data in a file remains after the program has ended",
-          "Files do not need to be opened before use"
-        ],
-        "correct": 2,
-        "hint": "What happens to variables when the program closes?",
-        "why": "Variables are held in RAM and lost when the program ends. Files are on secondary storage, so the data persists and can be used next time. Files are actually slower to access than RAM, and must be opened first."
-      },
-      {
-        "sub": "8.3",
-        "q": "Which statement correctly reads one line from the file Data.txt into the variable Line?",
-        "options": [
-          "WRITEFILE \"Data.txt\", Line",
-          "READFILE \"Data.txt\", Line",
-          "INPUT \"Data.txt\", Line",
-          "OPENFILE \"Data.txt\" FOR Line"
+          "5 and '*' are parameters; Size and Symbol are arguments",
+          "5 and '*' are arguments; Size and Symbol are parameters",
+          "Size and Symbol are global variables set by the CALL",
+          "DrawLine returns the value 5 to the main program"
         ],
         "correct": 1,
-        "hint": "Reading uses READFILE.",
-        "why": "READFILE followed by the file name and the variable reads the next line. WRITEFILE would write Line to the file, and INPUT reads from the keyboard."
+        "hint": "Which names appear in the header, and which values appear in the call?",
+        "why": "Parameters are the names in the subroutine header; arguments are the actual values passed in the CALL, in the same order. The two words are often swapped, and a procedure returns no value, while parameters are local to the procedure, not global."
+      },
+      {
+        "sub": "8.1d",
+        "q": "Which version of the statement `x ← y * 0.2` is the most maintainable while still giving the same result?",
+        "options": [
+          "`Tax ← Price * 0.2`, retyped wherever it is needed",
+          "`x ← y / 5`, as it is shorter and gives the same value",
+          "`Tax ← Price * VatRate`, with `CONSTANT VatRate ← 0.2`",
+          "`INPUT VatRate`, then `Tax ← Price * VatRate`"
+        ],
+        "correct": 2,
+        "hint": "Look for meaningful names AND a value that only has to be changed in one place.",
+        "why": "Meaningful identifiers plus a named constant make the line readable and mean the rate is changed in one place only. Retyping 0.2 everywhere keeps the “magic number”, and inputting the rate changes how the program behaves."
+      },
+      {
+        "sub": "8.2",
+        "q": "How many elements are in the array `DECLARE Seats : ARRAY[0:9, 1:20] OF BOOLEAN`?",
+        "options": [
+          "180",
+          "190",
+          "210",
+          "200"
+        ],
+        "correct": 3,
+        "hint": "Count the indexes in each dimension – is 0 one of them?",
+        "why": "The rows run 0 to 9, which is 10 rows, and the columns 1 to 20, which is 20 columns, so 10 × 20 = 200. 180 forgets that index 0 counts, and 210 adds an extra column."
+      },
+      {
+        "sub": "8.2",
+        "q": "The array Nums[1:5] holds 4, 1, 5, 2, 3. What is output by `OUTPUT Nums[Nums[Nums[2]]]`?",
+        "options": [
+          "1",
+          "2",
+          "4",
+          "3"
+        ],
+        "correct": 1,
+        "hint": "Work from the innermost brackets outwards.",
+        "why": "Nums[2] = 1, then Nums[1] = 4, then Nums[4] = 2, so 2 is output. 4 stops one step too early, and 1 is only the innermost value."
+      },
+      {
+        "sub": "8.2",
+        "q": "Marks[1:3, 1:4] stores 3 students (rows) and 4 tests (columns). Row 1 holds 12, 15, 9, 18; row 2 holds 20, 17, 14, 19; row 3 holds 8, 11, 16, 13. What is output?",
+        "code": "Best ← 0\nFOR Column ← 1 TO 4\n    Total ← 0\n    FOR Row ← 1 TO 3\n        Total ← Total + Marks[Row, Column]\n    NEXT Row\n    IF Total > Best\n      THEN\n        Best ← Total\n        BestCol ← Column\n    ENDIF\nNEXT Column\nOUTPUT BestCol, \" \", Best",
+        "options": [
+          "2 70",
+          "4 50",
+          "4 70",
+          "2 50"
+        ],
+        "correct": 1,
+        "hint": "The OUTER loop here is the column. What is being totalled each time Total is reset?",
+        "why": "Total is reset for each column and adds the 3 marks down it, so the column totals are 40, 43, 39 and 50; the best is test 4 with 50. 2 70 would come from totalling rows (student 2 has 70), which this loop order does not do."
+      },
+      {
+        "sub": "8.2",
+        "q": "The array Nums[1:5] holds 3, 8, 1, 6, 4. A programmer wants to move every item one place to the right, with the last item wrapping round to the front. What does the array hold after this code has run?",
+        "code": "Temp ← Nums[5]\nFOR Index ← 2 TO 5\n    Nums[Index] ← Nums[Index - 1]\nNEXT Index\nNums[1] ← Temp",
+        "options": [
+          "4, 3, 8, 1, 6",
+          "3, 3, 3, 3, 3",
+          "4, 3, 3, 3, 3",
+          "8, 1, 6, 4, 3"
+        ],
+        "correct": 2,
+        "hint": "Trace it one element at a time: what is Nums[2] when it is copied into Nums[3]?",
+        "why": "Because the loop counts upwards, Nums[2] becomes 3 and that 3 is then copied into Nums[3], Nums[4] and Nums[5]; finally Nums[1] becomes Temp (4). The intended 4, 3, 8, 1, 6 needs the loop to run from 5 down to 2."
+      },
+      {
+        "sub": "8.3",
+        "q": "A quiz program keeps each player’s scores in an array while it runs. Why should it also write them to a file?",
+        "options": [
+          "Files in storage are faster to access than arrays in RAM",
+          "An array can only hold one data type, so it cannot hold scores",
+          "An array cannot be processed by a loop, but a file can",
+          "An array is held in RAM, so its contents are lost when it ends"
+        ],
+        "correct": 3,
+        "hint": "What happens to RAM when a program closes?",
+        "why": "Arrays are stored in volatile RAM, so the scores disappear when the program ends; a file on secondary storage keeps them for next time. Secondary storage is slower than RAM, not faster, and an array of INTEGER holds scores perfectly well."
+      },
+      {
+        "sub": "8.3",
+        "q": "After each game, a program runs `OPENFILE \"Scores.txt\" FOR WRITE`, writes the new score with WRITEFILE, then closes the file. Three games are played, scoring 40, 75 and 60. What does the file contain?",
+        "options": [
+          "40, 75, 60",
+          "60 only",
+          "75 only",
+          "60, 75, 40"
+        ],
+        "correct": 1,
+        "hint": "What does opening an existing file FOR WRITE do to its contents?",
+        "why": "Opening a file FOR WRITE replaces its contents, so each game wipes the earlier score and only 60 is left. Keeping all three would need the scores to be written while the file is still open, and nothing in the code picks the highest score."
+      },
+      {
+        "sub": "8.3",
+        "q": "The file Data.txt contains four lines: Ali, 17, Bea, 21. What is output?",
+        "code": "OPENFILE \"Data.txt\" FOR READ\nREADFILE \"Data.txt\", Name\nREADFILE \"Data.txt\", Age\nREADFILE \"Data.txt\", Name\nCLOSEFILE \"Data.txt\"\nOUTPUT Name, \" \", Age",
+        "options": [
+          "Ali 17",
+          "Bea 17",
+          "Bea 21",
+          "Ali 21"
+        ],
+        "correct": 1,
+        "hint": "Each READFILE reads the NEXT line, and a variable keeps only its latest value.",
+        "why": "Name gets Ali, Age gets 17, then Name is overwritten by the third line, Bea. Age is never read again, so it is still 17 and “Bea 17” is output."
+      },
+      {
+        "sub": "8.3",
+        "q": "What is output by this pseudocode?",
+        "code": "OPENFILE \"Nums.txt\" FOR WRITE\nFOR Count ← 1 TO 4\n    WRITEFILE \"Nums.txt\", Count * Count\nNEXT Count\nCLOSEFILE \"Nums.txt\"\nOPENFILE \"Nums.txt\" FOR READ\nTotal ← 0\nFOR Count ← 1 TO 3\n    READFILE \"Nums.txt\", Value\n    Total ← Total + Value\nNEXT Count\nCLOSEFILE \"Nums.txt\"\nOUTPUT Total",
+        "options": [
+          "30",
+          "29",
+          "6",
+          "14"
+        ],
+        "correct": 3,
+        "hint": "First work out the four lines written to the file, then how many are read back.",
+        "why": "The file holds 1, 4, 9 and 16. Reopening it FOR READ starts at the first line, and only three lines are read, so Total = 1 + 4 + 9 = 14. 30 reads all four lines, and 29 skips the first line."
       }
     ],
     "written": [
@@ -2915,6 +3161,33 @@ export const PAPER2 = [
           "Function used in an expression, e.g. OUTPUT Largest(X, Y) (not with CALL)"
         ],
         "model": "FUNCTION Largest(A : INTEGER, B : INTEGER) RETURNS INTEGER\n    IF A > B\n      THEN\n        RETURN A\n      ELSE\n        RETURN B\n    ENDIF\nENDFUNCTION\n\nOUTPUT Largest(X, Y)"
+      },
+      {
+        "sub": "8.1a",
+        "q": "A sports club program stores the following data. Give the most appropriate data type for each: (a) the number of members, (b) the average age of the members, (c) a member’s grade letter, e.g. B, (d) whether a member has paid the annual fee, (e) the club’s postcode, e.g. KL 50480.",
+        "marks": 5,
+        "markScheme": [
+          "(a) Integer",
+          "(b) Real",
+          "(c) Char",
+          "(d) Boolean",
+          "(e) String – it contains letters and a space, and no calculations are done with it"
+        ]
+      },
+      {
+        "sub": "8.2",
+        "q": "The arrays Names[1:30] and Scores[1:30] hold the names and test scores of 30 students; Names[n] and Scores[n] belong to the same student. Write pseudocode that outputs the name of every student who achieved the highest score (there may be more than one), and then outputs how many students scored above the mean score.",
+        "marks": 6,
+        "markScheme": [
+          "Loops through all 30 elements (e.g. FOR Index ← 1 TO 30)",
+          "Highest initialised suitably (e.g. to Scores[1] or -1) and updated using >",
+          "Running total of the scores, and mean calculated as Total / 30 after the loop",
+          "A second loop, after the highest is known, outputs Names[Index] for EVERY score equal to the highest",
+          "Counts the scores that are greater than the mean",
+          "Outputs the count after the loop",
+          "Uses the same index for Names and Scores"
+        ],
+        "model": "DECLARE Index : INTEGER\nDECLARE Highest : INTEGER\nDECLARE Total : INTEGER\nDECLARE AboveCount : INTEGER\nDECLARE Mean : REAL\nHighest ← Scores[1]\nTotal ← 0\nFOR Index ← 1 TO 30\n    Total ← Total + Scores[Index]\n    IF Scores[Index] > Highest\n      THEN\n        Highest ← Scores[Index]\n    ENDIF\nNEXT Index\nMean ← Total / 30\nAboveCount ← 0\nFOR Index ← 1 TO 30\n    IF Scores[Index] = Highest\n      THEN\n        OUTPUT Names[Index]\n    ENDIF\n    IF Scores[Index] > Mean\n      THEN\n        AboveCount ← AboveCount + 1\n    ENDIF\nNEXT Index\nOUTPUT \"Number above the mean: \", AboveCount"
       }
     ]
   },
@@ -3169,7 +3442,7 @@ export const PAPER2 = [
           },
           {
             "h": "Choosing a primary key",
-            "body": "To pick a primary key, look for a field that will **always** be different for every record, both now and in the future. ID numbers or codes (`StudentID`, `GameID`, `OrderNumber`) are designed for exactly this.\n\nBe careful with fields that just happen to be unique in a small sample. In the GAMES table every title is currently different, but `Title` is still a poor choice because a different game could share a name in future. Fields such as `Genre`, `Price`, `Stock` and `ReleaseDate` already contain repeated values, and names and dates of birth are very likely to repeat. If a table has no suitable field, a new ID field is added."
+            "body": "To pick a primary key, look for a field that will **always** be different for every record, both now and in the future. ID numbers or codes (`StudentID`, `GameID`, `OrderNumber`) are designed for exactly this.\n\nBe careful with fields that just happen to be unique in a small sample. In the GAMES table every title is currently different, but `Title` is still a poor choice because a different game could share a name in future. Fields such as `Genre` and `Multiplayer` already contain repeated values, a `Price`, `Stock` or `ReleaseDate` could easily repeat as more games are added, and names and dates of birth are very likely to repeat. If a table has no suitable field, a new ID field is added."
           }
         ],
         "keyTerms": [
@@ -3605,204 +3878,317 @@ export const PAPER2 = [
     "questions": [
       {
         "sub": "9.1",
-        "q": "In a database table, what is a single row called?",
+        "q": "A sports club stores each member’s mobile number, such as 07700 900123. Which data type should the MobileNumber field have?",
         "options": [
-          "A primary key",
-          "A query",
-          "A field",
-          "A record"
-        ],
-        "correct": 3,
-        "hint": "A row holds all the data about one item.",
-        "why": "A row is a record – all the data about one item. A field is a column (one category of data)."
-      },
-      {
-        "sub": "9.1",
-        "q": "Which data type is most suitable for the Price field (e.g. 29.99) in the GAMES table?",
-        "options": [
-          "Real",
-          "Boolean",
-          "Integer",
-          "Text"
-        ],
-        "correct": 0,
-        "hint": "Prices have a decimal part.",
-        "why": "Prices include a fractional part, so real is needed. Integer would lose the .99, and text would stop calculations such as totals."
-      },
-      {
-        "sub": "9.1",
-        "q": "Which data type is most suitable for a field that records whether a game is multiplayer?",
-        "options": [
-          "Date/time",
-          "Boolean",
-          "Character",
-          "Integer"
+          "Integer, because the value is made only of digits",
+          "Text, so the leading zero and the space are kept",
+          "Real, because the value is too large for an integer",
+          "Character, because each digit is one character"
         ],
         "correct": 1,
-        "hint": "There are only two possible values.",
-        "why": "A field with only two values (true/false, yes/no) should be Boolean. Character would allow any single character, such as 'Q'."
+        "hint": "Will a phone number ever be used in a calculation?",
+        "why": "A phone number is never used in arithmetic, and a number field would drop the leading 0 and cannot hold the space, so Text is used. Being written with digits does not make it a number, and Character holds exactly one character, not a whole string."
       },
       {
         "sub": "9.1",
-        "q": "How many fields does this table have?",
-        "code": "Table: PETS\nPetID  PetName  Species  Age\nP01    Biscuit  Dog      4\nP02    Luna     Cat      2\nP03    Pip      Rabbit   1\nP04    Shadow   Cat      7\nP05    Rex      Dog      3",
+        "q": "A table has 6 fields and 40 records. A new field, Supplier, is added and then 5 records are deleted. How many data items (single field values) does the table now hold?",
+        "options": [
+          "210",
+          "280",
+          "252",
+          "245"
+        ],
+        "correct": 3,
+        "hint": "Data items = fields × records. Is the row of field names a record?",
+        "why": "There are now 7 fields and 35 records, so 7 × 35 = 245. 210 forgets the new field, 280 ignores the deleted records, and 252 wrongly counts the heading row as a record."
+      },
+      {
+        "sub": "9.1",
+        "q": "GameID must be the letter G followed by exactly three digits, e.g. G007. A clerk types **G12A**. Which validation check would reject this entry?",
+        "options": [
+          "Format check",
+          "Length check",
+          "Presence check",
+          "Type check"
+        ],
+        "correct": 0,
+        "hint": "G12A has the right number of characters. What else is wrong with it?",
+        "why": "Only a format check tests the pattern (G then three digits), and the final A breaks it. A length check accepts G12A because it has exactly 4 characters, and GameID is a text field, so a type check accepts it too."
+      },
+      {
+        "sub": "9.1",
+        "q": "A garden centre designs a PLANTS table. Which field has been given an unsuitable data type?",
+        "code": "Field      Data type   Example value\nPlantID    Text        P017\nName       Text        Peace Lily\nHeightCm   Integer     42.5\nPotSize    Character   M\nIndoor     Boolean     TRUE",
+        "options": [
+          "PotSize – Character",
+          "PlantID – Text",
+          "HeightCm – Integer",
+          "Indoor – Boolean"
+        ],
+        "correct": 2,
+        "hint": "Check each example value against what its data type can hold.",
+        "why": "Heights such as 42.5 have a decimal part, so HeightCm needs Real; Integer would lose the .5. PotSize is always a single letter, so Character suits it, and PlantID contains a letter, so it must be Text."
+      },
+      {
+        "sub": "9.1",
+        "q": "Stock has a validation rule: it must be an integer from 0 to 500. A worker means to type 15 but types 51. What happens?",
+        "options": [
+          "It is rejected, because 51 is not the real stock level",
+          "It is accepted, because 51 obeys the validation rule",
+          "It is rejected by a type check, as the digits are swapped",
+          "It is accepted, but only because there is no presence check"
+        ],
+        "correct": 1,
+        "hint": "Validation checks that data is reasonable, not that it is true.",
+        "why": "51 is an integer from 0 to 500, so it passes the validation rule. Validation cannot know the real stock level or spot swapped digits; catching this slip needs verification, such as a visual check or double entry."
+      },
+      {
+        "sub": "9.1",
+        "q": "Which statement about the GAMES table is correct?",
+        "code": "Table: GAMES\nGameID  Title           Genre      Price  Stock  ReleaseDate  Multiplayer\nG001    Star Racer      Racing     29.99  12     15/03/2024   TRUE\nG002    Castle Quest    Adventure  19.99  0      02/11/2022   FALSE\nG003    Pixel Football  Sports     39.99  7      20/08/2025   TRUE\nG004    Ocean Explorer  Adventure  24.50  15     30/06/2023   FALSE\nG005    Turbo Kart      Racing     34.99  4      10/01/2025   TRUE\nG006    Puzzle Planet   Puzzle     9.99   25     05/09/2021   FALSE\nG007    Dragon Isle     Adventure  44.99  3      01/10/2025   TRUE\nG008    Court Kings     Sports     27.50  9      12/12/2024   TRUE",
+        "options": [
+          "The Price field holds all of the data about a single game",
+          "There are 9 records, as the row of field names is included",
+          "Each game is a field, so the table has 8 fields altogether",
+          "The record for G005 holds one value in each of the 7 fields"
+        ],
+        "correct": 3,
+        "hint": "Records are rows; fields are columns.",
+        "why": "A record is one row, holding a value for every field: G005 has 7 values, one per column. A field such as Price is one column for every game, and the row of field names is not a record, so there are 8 records and 7 fields."
+      },
+      {
+        "sub": "9.2",
+        "q": "Every value in each field below is currently different. Which field is the most suitable primary key, and why?",
+        "code": "Table: MEMBERS\nMemberID  Surname  Email             Phone\nM101      Okafor   ada.o@mail.com    0161 496 0201\nM102      Tan      jtan@mail.com     0161 496 0778\nM103      Silva    rsilva@mail.com   0161 496 0310",
+        "options": [
+          "MemberID, as it is issued so that no two members share it",
+          "Surname, as every surname in the table is currently unique",
+          "Phone, as a primary key must be a number rather than text",
+          "Email, as a primary key must contain letters and digits"
+        ],
+        "correct": 0,
+        "hint": "The key must stay unique for every member who joins in future, not just these three.",
+        "why": "MemberID is created specially so every member gets a different value, now and in future. Surnames only happen to be unique in this sample and will repeat as members join; a key does not have to be numeric (Phone is really text anyway) or contain letters."
+      },
+      {
+        "sub": "9.2",
+        "q": "The database refuses to save the new record shown under the table. What is the reason?",
+        "code": "Table: GAMES (ReleaseDate field not shown)\nGameID  Title           Genre      Price  Stock  Multiplayer\nG001    Star Racer      Racing     29.99  12     TRUE\nG002    Castle Quest    Adventure  19.99  0      FALSE\nG003    Pixel Football  Sports     39.99  7      TRUE\nG004    Ocean Explorer  Adventure  24.50  15     FALSE\nG005    Turbo Kart      Racing     34.99  4      TRUE\nG006    Puzzle Planet   Puzzle     9.99   25     FALSE\nG007    Dragon Isle     Adventure  44.99  3      TRUE\nG008    Court Kings     Sports     27.50  9      TRUE\n\nNew record:\nG004    Star Racer      Racing     29.99  0      TRUE",
+        "options": [
+          "Its Title Star Racer is already used by game G001",
+          "Its Stock value 0 is already held by Castle Quest",
+          "Its GameID G004 is already used by Ocean Explorer",
+          "Its Genre Racing is already used by two records"
+        ],
+        "correct": 2,
+        "hint": "Only one field in the table is required to be unique.",
+        "why": "GameID is the primary key, so a value that already exists (G004, Ocean Explorer) is rejected. Titles, stock levels and genres are allowed to repeat – a re-released Star Racer would save with a new GameID."
+      },
+      {
+        "sub": "9.2",
+        "q": "A car-hire firm records every hire in this table. Which field is the most suitable primary key?",
+        "code": "Table: HIRES\nHireNumber  RegNumber  CustomerName  StartDate\nH0001       KX21 ABC   J Patel       03/06/2026\nH0002       LM70 XYZ   S Wong        03/06/2026\nH0003       KX21 ABC   A Mensah      10/06/2026",
+        "options": [
+          "RegNumber",
+          "CustomerName",
+          "StartDate",
+          "HireNumber"
+        ],
+        "correct": 3,
+        "hint": "Each record is one hire, not one car.",
+        "why": "Each hire gets its own HireNumber, so it is unique for every record. RegNumber identifies a car, but the same car is hired many times (KX21 ABC appears twice), and customers and start dates can also repeat."
+      },
+      {
+        "sub": "9.2",
+        "q": "Which statement about primary keys is correct?",
+        "options": [
+          "A key must be numeric so that the records can be sorted",
+          "A key may be text, such as G001, if every value is unique",
+          "A field that is unique in today’s data is always a good key",
+          "A key may be left blank until the record is fully complete"
+        ],
+        "correct": 1,
+        "hint": "Think about GameID in the GAMES table.",
+        "why": "A primary key can be text, like GameID, as long as every value is unique and present. A key can never be blank, and a field that is only unique by chance today (such as Title) may repeat in future."
+      },
+      {
+        "sub": "9.3",
+        "q": "Which query lists the Title and Price of every Racing game, most expensive first?",
+        "options": [
+          "SELECT Title, Price FROM GAMES ORDER BY Price DESC WHERE Genre = 'Racing';",
+          "SELECT Title, Price FROM GAMES WHERE Genre = 'Racing' ORDER BY Price ASC;",
+          "SELECT Title, Price FROM GAMES WHERE Genre = 'Racing' ORDER BY Price DESC;",
+          "SELECT Title, Price FROM GAMES WHERE Genre = Racing ORDER BY Price DESC;"
+        ],
+        "correct": 2,
+        "hint": "Check the clause order, the sort direction and how text values are written.",
+        "why": "The clauses must be SELECT, FROM, WHERE, ORDER BY; text values go in quotes; and most expensive first is DESC. One option puts ORDER BY before WHERE, one sorts cheapest first, and one leaves out the quotes round Racing."
+      },
+      {
+        "sub": "9.3",
+        "q": "What is in the THIRD row of the result of this query?",
+        "code": "Table: GAMES (ReleaseDate field not shown)\nGameID  Title           Genre      Price  Stock  Multiplayer\nG001    Star Racer      Racing     29.99  12     TRUE\nG002    Castle Quest    Adventure  19.99  0      FALSE\nG003    Pixel Football  Sports     39.99  7      TRUE\nG004    Ocean Explorer  Adventure  24.50  15     FALSE\nG005    Turbo Kart      Racing     34.99  4      TRUE\nG006    Puzzle Planet   Puzzle     9.99   25     FALSE\nG007    Dragon Isle     Adventure  44.99  3      TRUE\nG008    Court Kings     Sports     27.50  9      TRUE\n\nSELECT Title\nFROM GAMES\nWHERE Stock <= 7\nORDER BY Stock DESC;",
+        "options": [
+          "Dragon Isle",
+          "Castle Quest",
+          "Turbo Kart",
+          "Pixel Football"
+        ],
+        "correct": 0,
+        "hint": "Does <= 7 include the game with exactly 7 in stock?",
+        "why": "Stock <= 7 picks Pixel Football (7), Turbo Kart (4), Dragon Isle (3) and Castle Quest (0); sorted largest first, Dragon Isle is third. Using < 7 would make Castle Quest third, and sorting ASC would make Turbo Kart third."
+      },
+      {
+        "sub": "9.3",
+        "q": "How many rows and columns does the result of this query have?",
+        "code": "Table: FLIGHTS\nFlightID  Destination  Airline  Seats  Price   Direct\nF01       Paris        SkyJet   180    89.50   TRUE\nF02       Rome         AirBlue  150    120.00  FALSE\nF03       Madrid       SkyJet   200    75.00   TRUE\nF04       Berlin       Nordic   120    99.99   TRUE\nF05       Paris        AirBlue  160    110.00  FALSE\nF06       Oslo         Nordic   90     145.00  TRUE\nF07       Rome         SkyJet   180    95.00   TRUE\nF08       Lisbon       AirBlue  140    82.50   FALSE\n\nSELECT FlightID, Destination, Price\nFROM FLIGHTS\nWHERE Seats < 150;",
+        "options": [
+          "4 rows and 3 columns",
+          "3 rows and 3 columns",
+          "3 rows and 6 columns",
+          "4 rows and 6 columns"
+        ],
+        "correct": 1,
+        "hint": "Rows come from WHERE; columns come from SELECT.",
+        "why": "Only F04 (120), F06 (90) and F08 (140) have fewer than 150 seats, and SELECT lists 3 fields, so 3 rows and 3 columns. F02 has exactly 150 seats, so it would only be included with <=; the table’s other fields are not shown."
+      },
+      {
+        "sub": "9.3",
+        "q": "Which query produces exactly this output?",
+        "code": "Table: FLIGHTS\nFlightID  Destination  Airline  Seats  Price   Direct\nF01       Paris        SkyJet   180    89.50   TRUE\nF02       Rome         AirBlue  150    120.00  FALSE\nF03       Madrid       SkyJet   200    75.00   TRUE\nF04       Berlin       Nordic   120    99.99   TRUE\nF05       Paris        AirBlue  160    110.00  FALSE\nF06       Oslo         Nordic   90     145.00  TRUE\nF07       Rome         SkyJet   180    95.00   TRUE\nF08       Lisbon       AirBlue  140    82.50   FALSE\n\nOutput:\nDestination  Price\nOslo         145.00\nRome         120.00\nParis        110.00",
+        "options": [
+          "SELECT Destination, Price FROM FLIGHTS WHERE Price > 100 ORDER BY Destination DESC;",
+          "SELECT Destination, Price FROM FLIGHTS WHERE Price > 100 ORDER BY Price;",
+          "SELECT Destination, Price FROM FLIGHTS WHERE Price >= 99.99 ORDER BY Price DESC;",
+          "SELECT Destination, Price FROM FLIGHTS WHERE Price > 100 ORDER BY Price DESC;"
+        ],
+        "correct": 3,
+        "hint": "Check which records each query picks AND the order it puts them in.",
+        "why": "Price > 100 picks Oslo, Rome and Paris, and Price DESC puts them in the order 145, 120, 110. Sorting by Destination DESC gives Rome, Paris, Oslo; plain ORDER BY Price sorts ascending; and >= 99.99 also includes Berlin."
+      },
+      {
+        "sub": "9.3",
+        "q": "This query should list games under 30, cheapest first, but it will not run. What is wrong?",
+        "code": "SELECT Title\nFROM GAMES\nORDER BY Price ASC\nWHERE Price < 30;",
+        "options": [
+          "ORDER BY must be the last clause, after WHERE",
+          "Price must be in the SELECT list to use it in WHERE",
+          "ASC must be written in full as ASCENDING",
+          "The number 30 must be written in quotes as '30'"
+        ],
+        "correct": 0,
+        "hint": "Think about the order the clauses must appear in.",
+        "why": "The clauses must appear as SELECT, FROM, WHERE, ORDER BY, so ORDER BY has to come last. A field can be used in WHERE or ORDER BY without being displayed, ASC is the correct keyword, and numbers are written without quotes."
+      },
+      {
+        "sub": "9.3",
+        "q": "What are the first and last rows of the result of this query?",
+        "code": "Table: FLIGHTS\nFlightID  Destination  Airline  Seats  Price   Direct\nF01       Paris        SkyJet   180    89.50   TRUE\nF02       Rome         AirBlue  150    120.00  FALSE\nF03       Madrid       SkyJet   200    75.00   TRUE\nF04       Berlin       Nordic   120    99.99   TRUE\nF05       Paris        AirBlue  160    110.00  FALSE\nF06       Oslo         Nordic   90     145.00  TRUE\nF07       Rome         SkyJet   180    95.00   TRUE\nF08       Lisbon       AirBlue  140    82.50   FALSE\n\nSELECT Destination\nFROM FLIGHTS\nWHERE Direct = TRUE\nORDER BY Destination DESC;",
+        "options": [
+          "First Berlin, last Rome",
+          "First Paris, last Rome",
+          "First Rome, last Berlin",
+          "First Rome, last Lisbon"
+        ],
+        "correct": 2,
+        "hint": "Keep only the direct flights, then sort Z to A.",
+        "why": "The direct flights go to Paris, Madrid, Berlin, Oslo and Rome; sorted Z to A that is Rome, Paris, Oslo, Madrid, Berlin. Berlin first is ascending order, Paris first is the unsorted table order, and Lisbon is not a direct flight."
+      },
+      {
+        "sub": "9.3",
+        "q": "Which game is in the SECOND row of the result of this query?",
+        "code": "Table: GAMES\nGameID  Title           Genre      Price  Stock  ReleaseDate  Multiplayer\nG001    Star Racer      Racing     29.99  12     15/03/2024   TRUE\nG002    Castle Quest    Adventure  19.99  0      02/11/2022   FALSE\nG003    Pixel Football  Sports     39.99  7      20/08/2025   TRUE\nG004    Ocean Explorer  Adventure  24.50  15     30/06/2023   FALSE\nG005    Turbo Kart      Racing     34.99  4      10/01/2025   TRUE\nG006    Puzzle Planet   Puzzle     9.99   25     05/09/2021   FALSE\nG007    Dragon Isle     Adventure  44.99  3      01/10/2025   TRUE\nG008    Court Kings     Sports     27.50  9      12/12/2024   TRUE\n\nSELECT Title\nFROM GAMES\nWHERE Multiplayer = TRUE\nORDER BY ReleaseDate DESC;",
+        "options": [
+          "Court Kings",
+          "Pixel Football",
+          "Dragon Isle",
+          "Star Racer"
+        ],
+        "correct": 1,
+        "hint": "Dates are dd/mm/yyyy. DESC on a date means latest first.",
+        "why": "The multiplayer games from latest to earliest are Dragon Isle (01/10/2025), Pixel Football (20/08/2025), Turbo Kart, Court Kings and Star Racer, so Pixel Football is second. Court Kings would be second with ASC, and Dragon Isle is the first row."
+      },
+      {
+        "sub": "9.4",
+        "q": "What does this query return?",
+        "code": "Table: GAMES (ReleaseDate field not shown)\nGameID  Title           Genre      Price  Stock  Multiplayer\nG001    Star Racer      Racing     29.99  12     TRUE\nG002    Castle Quest    Adventure  19.99  0      FALSE\nG003    Pixel Football  Sports     39.99  7      TRUE\nG004    Ocean Explorer  Adventure  24.50  15     FALSE\nG005    Turbo Kart      Racing     34.99  4      TRUE\nG006    Puzzle Planet   Puzzle     9.99   25     FALSE\nG007    Dragon Isle     Adventure  44.99  3      TRUE\nG008    Court Kings     Sports     27.50  9      TRUE\n\nSELECT COUNT(*)\nFROM GAMES\nWHERE Genre = 'Adventure' OR Genre = 'Sports' AND Stock > 8;",
         "options": [
           "4",
-          "20",
+          "2",
+          "5",
+          "3"
+        ],
+        "correct": 0,
+        "hint": "With no brackets, which is worked out first: AND or OR?",
+        "why": "AND is done before OR, so this means \"Adventure, or (Sports and Stock > 8)\": the 3 Adventure games plus Court Kings = 4. 2 is the answer with brackets round the OR, and 5 ignores the stock condition."
+      },
+      {
+        "sub": "9.4",
+        "q": "What does this query return?",
+        "code": "Table: FLIGHTS\nFlightID  Destination  Airline  Seats  Price   Direct\nF01       Paris        SkyJet   180    89.50   TRUE\nF02       Rome         AirBlue  150    120.00  FALSE\nF03       Madrid       SkyJet   200    75.00   TRUE\nF04       Berlin       Nordic   120    99.99   TRUE\nF05       Paris        AirBlue  160    110.00  FALSE\nF06       Oslo         Nordic   90     145.00  TRUE\nF07       Rome         SkyJet   180    95.00   TRUE\nF08       Lisbon       AirBlue  140    82.50   FALSE\n\nSELECT SUM(Price)\nFROM FLIGHTS\nWHERE Price >= 89.50 AND Price < 120;",
+        "options": [
+          "514.49",
+          "304.99",
+          "394.49",
+          "4"
+        ],
+        "correct": 2,
+        "hint": "Check the boundary values 89.50 and 120.00 carefully.",
+        "why": "The prices included are 89.50, 99.99, 110.00 and 95.00, which total 394.49. 514.49 wrongly includes 120.00 (that needs <=), 304.99 leaves out 89.50 (that would be >), and 4 is what COUNT(*) would return."
+      },
+      {
+        "sub": "9.4",
+        "q": "A manager wants the total number of seats on all SkyJet flights. Which query gives this?",
+        "options": [
+          "SELECT COUNT(Seats) FROM FLIGHTS WHERE Airline = 'SkyJet';",
+          "SELECT SUM(Seats) FROM FLIGHTS WHERE Airline = SkyJet;",
+          "SELECT SUM(Seats) FROM FLIGHTS WHERE Seats = 'SkyJet';",
+          "SELECT SUM(Seats) FROM FLIGHTS WHERE Airline = 'SkyJet';"
+        ],
+        "correct": 3,
+        "hint": "Do you want to add up values or count records?",
+        "why": "SUM(Seats) adds the seats of the matching records: 180 + 200 + 180 = 560. COUNT(Seats) returns 3, the number of SkyJet flights; SkyJet needs quotes because it is text; and the condition must test the Airline field, not Seats."
+      },
+      {
+        "sub": "9.4",
+        "q": "Which WHERE clause selects only the Adventure games priced from 20 to 45 inclusive?",
+        "options": [
+          "WHERE Genre = 'Adventure' AND (Price >= 20 OR Price <= 45)",
+          "WHERE Genre = 'Adventure' AND Price >= 20 AND Price <= 45",
+          "WHERE Genre = 'Adventure' OR Price >= 20 AND Price <= 45",
+          "WHERE Genre = 'Adventure' AND Price >= 20 AND <= 45"
+        ],
+        "correct": 1,
+        "hint": "All three conditions must be true, and each one must be complete.",
+        "why": "All three conditions must hold, so they are joined with AND, and each needs its own field name. Price >= 20 OR Price <= 45 is true for every price, so Castle Quest (19.99) would slip in; the OR version also adds non-Adventure games; and \"AND <= 45\" is not a complete condition."
+      },
+      {
+        "sub": "9.4",
+        "q": "What does this query return?",
+        "code": "Table: GAMES (ReleaseDate field not shown)\nGameID  Title           Genre      Price  Stock  Multiplayer\nG001    Star Racer      Racing     29.99  12     TRUE\nG002    Castle Quest    Adventure  19.99  0      FALSE\nG003    Pixel Football  Sports     39.99  7      TRUE\nG004    Ocean Explorer  Adventure  24.50  15     FALSE\nG005    Turbo Kart      Racing     34.99  4      TRUE\nG006    Puzzle Planet   Puzzle     9.99   25     FALSE\nG007    Dragon Isle     Adventure  44.99  3      TRUE\nG008    Court Kings     Sports     27.50  9      TRUE\n\nSELECT COUNT(*)\nFROM GAMES\nWHERE Multiplayer = FALSE OR Stock < 5;",
+        "options": [
           "6",
+          "1",
+          "3",
           "5"
         ],
-        "correct": 0,
-        "hint": "Fields are columns. Do not count the heading row as data.",
-        "why": "There are 4 fields (columns): PetID, PetName, Species and Age. 5 is the number of records (rows of data), and 20 is the number of individual data items."
-      },
-      {
-        "sub": "9.2",
-        "q": "Why must the values in a primary key field be unique?",
-        "options": [
-          "So the database uses less storage",
-          "So the table can be sorted alphabetically",
-          "So each record can be identified without confusion",
-          "So the field can be used in a SUM"
-        ],
-        "correct": 2,
-        "hint": "What would happen if two records had the same key?",
-        "why": "The primary key is used to identify exactly one record. If two records shared a key value, the database could not tell which record was meant when looking up, updating or deleting."
-      },
-      {
-        "sub": "9.2",
-        "q": "A table stores StudentID, FirstName, Surname and DateOfBirth. Which field should be the primary key?",
-        "options": [
-          "DateOfBirth",
-          "StudentID",
-          "FirstName",
-          "Surname"
-        ],
-        "correct": 1,
-        "hint": "Which value is guaranteed to be different for every student?",
-        "why": "StudentID is issued uniquely to each student. Names and dates of birth can be shared by different students, so they cannot reliably identify a record."
-      },
-      {
-        "sub": "9.3",
-        "q": "Which SQL query lists the titles of all Puzzle games?",
-        "options": [
-          "SELECT Genre FROM GAMES WHERE Title = 'Puzzle';",
-          "SELECT Title FROM GAMES WHERE Genre = 'Puzzle';",
-          "SELECT GAMES FROM Title WHERE Genre = 'Puzzle';",
-          "SELECT Title FROM GAMES ORDER BY 'Puzzle';"
-        ],
-        "correct": 1,
-        "hint": "SELECT field FROM table WHERE condition.",
-        "why": "SELECT names the field (Title), FROM names the table (GAMES), WHERE gives the condition. The second option swaps the field and table names; the last one shows the genre of a game called Puzzle."
-      },
-      {
-        "sub": "9.3",
-        "q": "Which game appears in the FIRST row of the result of this query?",
-        "code": "Table: GAMES (ReleaseDate field not shown)\nGameID  Title            Genre       Price   Stock   Multiplayer\nG001    Star Racer       Racing      29.99   12      TRUE\nG002    Castle Quest     Adventure   19.99   0       FALSE\nG003    Pixel Football   Sports      39.99   7       TRUE\nG004    Ocean Explorer   Adventure   24.50   15      FALSE\nG005    Turbo Kart       Racing      34.99   4       TRUE\nG006    Puzzle Planet    Puzzle      9.99    25      FALSE\nG007    Dragon Isle      Adventure   44.99   3       TRUE\nG008    Court Kings      Sports      27.50   9       TRUE\n\nSELECT Title\nFROM GAMES\nORDER BY Price DESC;",
-        "options": [
-          "Turbo Kart",
-          "Puzzle Planet",
-          "Pixel Football",
-          "Dragon Isle"
-        ],
         "correct": 3,
-        "hint": "DESC means largest first.",
-        "why": "ORDER BY Price DESC puts the most expensive game first: Dragon Isle at 44.99. Puzzle Planet is the cheapest, so it would be first with ASC."
+        "hint": "A record that meets both conditions is still only one record.",
+        "why": "Multiplayer = FALSE gives G002, G004 and G006; Stock < 5 gives G002, G005 and G007. Counting G002 once gives 5. 6 counts G002 twice, and 1 is the answer with AND."
       },
       {
-        "sub": "9.3",
-        "q": "How many records are returned by this query?",
-        "code": "Table: GAMES (ReleaseDate field not shown)\nGameID  Title            Genre       Price   Stock   Multiplayer\nG001    Star Racer       Racing      29.99   12      TRUE\nG002    Castle Quest     Adventure   19.99   0       FALSE\nG003    Pixel Football   Sports      39.99   7       TRUE\nG004    Ocean Explorer   Adventure   24.50   15      FALSE\nG005    Turbo Kart       Racing      34.99   4       TRUE\nG006    Puzzle Planet    Puzzle      9.99    25      FALSE\nG007    Dragon Isle      Adventure   44.99   3       TRUE\nG008    Court Kings      Sports      27.50   9       TRUE\n\nSELECT Title, Price\nFROM GAMES\nWHERE Price > 30;",
+        "sub": "9.4",
+        "q": "What does this query return?",
+        "code": "Table: GAMES (ReleaseDate field not shown)\nGameID  Title           Genre      Price  Stock  Multiplayer\nG001    Star Racer      Racing     29.99  12     TRUE\nG002    Castle Quest    Adventure  19.99  0      FALSE\nG003    Pixel Football  Sports     39.99  7      TRUE\nG004    Ocean Explorer  Adventure  24.50  15     FALSE\nG005    Turbo Kart      Racing     34.99  4      TRUE\nG006    Puzzle Planet   Puzzle     9.99   25     FALSE\nG007    Dragon Isle     Adventure  44.99  3      TRUE\nG008    Court Kings     Sports     27.50  9      TRUE\n\nSELECT SUM(Stock)\nFROM GAMES\nWHERE Genre <> 'Adventure' AND Price < 35;",
         "options": [
-          "3",
-          "4",
-          "5",
-          "2"
-        ],
-        "correct": 0,
-        "hint": "Check each price: is it strictly greater than 30?",
-        "why": "Pixel Football (39.99), Turbo Kart (34.99) and Dragon Isle (44.99) cost more than 30, giving 3 records. Star Racer (29.99) and Court Kings (27.50) are below 30."
-      },
-      {
-        "sub": "9.3",
-        "q": "Which clause would sort the results so that titles appear from Z to A?",
-        "options": [
-          "SORT Title DESC",
-          "WHERE Title DESC",
-          "ORDER BY Title DESC",
-          "ORDER BY Title ASC"
+          "57",
+          "15",
+          "50",
+          "4"
         ],
         "correct": 2,
-        "hint": "The sorting clause is ORDER BY; Z to A is descending.",
-        "why": "ORDER BY Title DESC sorts text in descending order, Z to A. ASC would give A to Z; SORT is not an SQL keyword."
-      },
-      {
-        "sub": "9.4",
-        "q": "What is returned by this query?",
-        "code": "Table: GAMES (ReleaseDate field not shown)\nGameID  Title            Genre       Price   Stock   Multiplayer\nG001    Star Racer       Racing      29.99   12      TRUE\nG002    Castle Quest     Adventure   19.99   0       FALSE\nG003    Pixel Football   Sports      39.99   7       TRUE\nG004    Ocean Explorer   Adventure   24.50   15      FALSE\nG005    Turbo Kart       Racing      34.99   4       TRUE\nG006    Puzzle Planet    Puzzle      9.99    25      FALSE\nG007    Dragon Isle      Adventure   44.99   3       TRUE\nG008    Court Kings      Sports      27.50   9       TRUE\n\nSELECT SUM(Stock)\nFROM GAMES\nWHERE Multiplayer = TRUE;",
-        "options": [
-          "75",
-          "5",
-          "35",
-          "27"
-        ],
-        "correct": 2,
-        "hint": "Add the Stock of the multiplayer games only.",
-        "why": "The multiplayer games have stock 12, 7, 4, 3 and 9, which add up to 35. 5 is the number of multiplayer games (that would be COUNT), and 75 is the total stock of all games."
-      },
-      {
-        "sub": "9.4",
-        "q": "What is returned by this query?",
-        "code": "Table: GAMES (ReleaseDate field not shown)\nGameID  Title            Genre       Price   Stock   Multiplayer\nG001    Star Racer       Racing      29.99   12      TRUE\nG002    Castle Quest     Adventure   19.99   0       FALSE\nG003    Pixel Football   Sports      39.99   7       TRUE\nG004    Ocean Explorer   Adventure   24.50   15      FALSE\nG005    Turbo Kart       Racing      34.99   4       TRUE\nG006    Puzzle Planet    Puzzle      9.99    25      FALSE\nG007    Dragon Isle      Adventure   44.99   3       TRUE\nG008    Court Kings      Sports      27.50   9       TRUE\n\nSELECT COUNT(*)\nFROM GAMES\nWHERE Price < 25;",
-        "options": [
-          "2",
-          "4",
-          "53.98",
-          "3"
-        ],
-        "correct": 3,
-        "hint": "COUNT counts records; it does not add prices.",
-        "why": "Castle Quest (19.99), Ocean Explorer (24.50) and Puzzle Planet (9.99) cost less than 25, so COUNT returns 3. COUNT does not add up the prices."
-      },
-      {
-        "sub": "9.4",
-        "q": "What is wrong with the clause WHERE Genre = 'Racing' OR 'Sports'?",
-        "options": [
-          "OR cannot be used in SQL",
-          "Text values must not be in quotes",
-          "The second condition is missing the field name: it should be OR Genre = 'Sports'",
-          "It should use AND instead of OR"
-        ],
-        "correct": 2,
-        "hint": "Each side of OR must be a full condition.",
-        "why": "Each condition must be complete: Genre = 'Racing' OR Genre = 'Sports'. Changing to AND would return no records, because a game cannot have two genres at once."
-      },
-      {
-        "sub": "9.4",
-        "q": "How many records are returned by this query?",
-        "code": "Table: GAMES (ReleaseDate field not shown)\nGameID  Title            Genre       Price   Stock   Multiplayer\nG001    Star Racer       Racing      29.99   12      TRUE\nG002    Castle Quest     Adventure   19.99   0       FALSE\nG003    Pixel Football   Sports      39.99   7       TRUE\nG004    Ocean Explorer   Adventure   24.50   15      FALSE\nG005    Turbo Kart       Racing      34.99   4       TRUE\nG006    Puzzle Planet    Puzzle      9.99    25      FALSE\nG007    Dragon Isle      Adventure   44.99   3       TRUE\nG008    Court Kings      Sports      27.50   9       TRUE\n\nSELECT Title\nFROM GAMES\nWHERE Genre = 'Adventure' AND Stock > 5;",
-        "options": [
-          "0",
-          "1",
-          "7",
-          "3"
-        ],
-        "correct": 1,
-        "hint": "Both conditions must be true for a record to be included.",
-        "why": "Adventure games are Castle Quest (stock 0), Ocean Explorer (15) and Dragon Isle (3). Only Ocean Explorer also has Stock > 5, so 1 record is returned. 7 would be the answer if OR were used, and 3 is just the number of Adventure games."
-      },
-      {
-        "sub": "9.3",
-        "q": "Which part of an SQL query decides which RECORDS are included in the results?",
-        "options": [
-          "WHERE",
-          "ORDER BY",
-          "SELECT",
-          "FROM"
-        ],
-        "correct": 0,
-        "hint": "One clause chooses the fields; another chooses the records.",
-        "why": "WHERE gives the condition that each record must meet. SELECT chooses which fields (columns) are shown, FROM names the table and ORDER BY only sorts."
+        "hint": "<> means \"not equal to\". Then check each price.",
+        "why": "The non-Adventure games under 35 are Star Racer (12), Turbo Kart (4), Puzzle Planet (25) and Court Kings (9): 12 + 4 + 25 + 9 = 50. 57 forgets the price condition (adding Pixel Football’s 7), 15 reads <> as =, and 4 is the COUNT."
       }
     ],
     "written": [
@@ -3879,6 +4265,31 @@ export const PAPER2 = [
           "Length check on GameID – exactly 4 characters",
           "Type check on Stock – must be an integer"
         ]
+      },
+      {
+        "sub": "9.2",
+        "q": "A sports centre stores court bookings in a table with the fields MemberName, CourtNumber, BookingDate and StartTime. Explain why none of these fields would be suitable as the primary key, and suggest a suitable primary key.",
+        "marks": 3,
+        "markScheme": [
+          "A member can make many bookings, so MemberName values repeat",
+          "Each court is booked many times, and many bookings share a date or start time, so these fields repeat too",
+          "A primary key must have a unique value for every record",
+          "Add a new field, e.g. BookingID, with a unique value for each booking"
+        ]
+      },
+      {
+        "sub": "9.3",
+        "q": "Using the FLIGHTS table, write an SQL query to display the Destination and Price of every direct flight, with the most expensive first. State the first row of the output.",
+        "code": "Table: FLIGHTS\nFlightID  Destination  Airline  Seats  Price   Direct\nF01       Paris        SkyJet   180    89.50   TRUE\nF02       Rome         AirBlue  150    120.00  FALSE\nF03       Madrid       SkyJet   200    75.00   TRUE\nF04       Berlin       Nordic   120    99.99   TRUE\nF05       Paris        AirBlue  160    110.00  FALSE\nF06       Oslo         Nordic   90     145.00  TRUE\nF07       Rome         SkyJet   180    95.00   TRUE\nF08       Lisbon       AirBlue  140    82.50   FALSE",
+        "marks": 5,
+        "markScheme": [
+          "SELECT Destination, Price",
+          "FROM FLIGHTS",
+          "WHERE Direct = TRUE",
+          "ORDER BY Price DESC",
+          "First row: Oslo 145.00"
+        ],
+        "model": "SELECT Destination, Price\nFROM FLIGHTS\nWHERE Direct = TRUE\nORDER BY Price DESC;\n\nFirst row: Oslo  145.00"
       }
     ]
   },
@@ -5045,211 +5456,316 @@ export const PAPER2 = [
     "questions": [
       {
         "sub": "10.1",
-        "q": "Which gate gives an output of 1 only when BOTH of its inputs are 1?",
+        "q": "The output of a two-input AND gate is 0. Which conclusion is certain?",
         "options": [
-          "OR",
-          "XOR",
-          "AND",
-          "NAND"
+          "At least one of the inputs is 0",
+          "Both of the inputs are 0",
+          "Exactly one of the inputs is 0",
+          "Input A is 0 and input B is 1"
         ],
-        "correct": 2,
-        "hint": "Both must be on.",
-        "why": "AND outputs 1 only for inputs 1, 1. OR outputs 1 if either input is 1, and NAND outputs 0 for inputs 1, 1."
+        "correct": 0,
+        "hint": "List every input pair that makes an AND gate output 0.",
+        "why": "AND outputs 1 only for inputs 1, 1, so an output of 0 comes from 00, 01 or 10 – all you can be sure of is that at least one input is 0. “Both 0” and “exactly one 0” are each possible, but neither is certain."
       },
       {
         "sub": "10.1",
-        "q": "How many rows (not counting the heading) are needed in a truth table for a circuit with three inputs?",
+        "q": "A truth table for inputs A, B and C is set out in standard binary order. In how many of its rows is A OR B equal to 0?",
         "options": [
-          "8",
-          "3",
-          "6",
-          "9"
+          "1",
+          "2",
+          "4",
+          "6"
         ],
-        "correct": 0,
-        "hint": "Each input doubles the number of combinations.",
-        "why": "2 × 2 × 2 = 8 combinations (000 to 111). 6 comes from wrongly multiplying 3 × 2."
+        "correct": 1,
+        "hint": "A OR B = 0 needs A and B both 0. What can C be?",
+        "why": "A OR B is 0 only when A = 0 and B = 0, and C can still be 0 or 1, giving rows 000 and 001. 1 forgets that C takes both values, and 6 is the number of rows where A OR B is 1."
       },
       {
         "sub": "10.1",
-        "q": "Which description matches the symbol for a NOT gate?",
+        "q": "A gate symbol has a curved back on the input side and two sides that curve to a point at the output. There is no bubble and no extra curved line. What is its output when A = 0 and B = 1?",
         "options": [
-          "A D shape with a flat back",
-          "A triangle with a small circle at its tip",
-          "A D shape with a small circle on the output",
-          "A shield shape with an extra curved line behind it"
-        ],
-        "correct": 1,
-        "hint": "NOT has one input and inverts it.",
-        "why": "NOT is a triangle with an inverting bubble. A D shape with a bubble is NAND, the shield with an extra line is XOR and the plain D shape is AND."
-      },
-      {
-        "sub": "10.2",
-        "q": "What is the output of an XOR gate when A = 1 and B = 1?",
-        "options": [
-          "1",
-          "0",
-          "It depends on the previous output",
-          "Undefined"
-        ],
-        "correct": 1,
-        "hint": "XOR is 1 only when the inputs are different.",
-        "why": "Both inputs are the same, so XOR outputs 0. An OR gate would output 1 here – that row is the only difference between OR and XOR."
-      },
-      {
-        "sub": "10.2",
-        "q": "Which gate gives an output of 1 ONLY when both inputs are 0?",
-        "options": [
-          "XOR",
-          "NOT",
-          "NOR",
-          "NAND"
+          "XOR gate; output 1",
+          "AND gate; output 0",
+          "OR gate; output 1",
+          "OR gate; output 0"
         ],
         "correct": 2,
-        "hint": "Neither A nor B.",
-        "why": "NOR is the opposite of OR: OR is 0 only for 0, 0, so NOR is 1 only for 0, 0. NAND is 1 for three of the four rows."
+        "hint": "Which gates use the shield shape, and what marks them apart?",
+        "why": "The plain shield shape is OR, and OR outputs 1 when at least one input is 1. XOR has an extra curved line behind its back, and AND is the D shape with a flat back."
       },
       {
-        "sub": "10.2",
-        "q": "What is the output of a NAND gate when A = 1 and B = 0?",
+        "sub": "10.1",
+        "q": "For X = (NOT A) OR B, for how many of the four combinations of A and B is X = 0?",
         "options": [
-          "1",
-          "0",
-          "It cannot be determined",
-          "The same as an AND gate"
-        ],
-        "correct": 0,
-        "hint": "Work out AND first, then flip it.",
-        "why": "1 AND 0 = 0, so NAND gives NOT 0 = 1. A NAND gate only outputs 0 when both inputs are 1."
-      },
-      {
-        "sub": "10.2",
-        "q": "The output column of a two-input gate, for inputs 00, 01, 10, 11 in that order, is 0, 1, 1, 0. Which gate is it?",
-        "options": [
-          "XOR",
-          "NAND",
-          "OR",
-          "NOR"
-        ],
-        "correct": 0,
-        "hint": "Output is 1 when the inputs are different.",
-        "why": "XOR gives 0110. OR would give 0111 (1 for inputs 1, 1), NAND 1110 and NOR 1000."
-      },
-      {
-        "sub": "10.3",
-        "q": "A and B go into an OR gate, and the output of the OR gate goes into a NOT gate whose output is X. Which expression describes this circuit?",
-        "options": [
-          "X = (NOT A) OR B",
-          "X = NOT (A OR B)",
-          "X = (NOT A) OR (NOT B)",
-          "X = A NOT B"
-        ],
-        "correct": 1,
-        "hint": "The NOT acts on the output of the OR gate.",
-        "why": "The NOT inverts the whole OR result, so X = NOT (A OR B) – this behaves like a NOR gate. (NOT A) OR B would put the NOT only on input A."
-      },
-      {
-        "sub": "10.3",
-        "q": "For X = (A AND B) OR (NOT C), what is X when A = 0, B = 1 and C = 0?",
-        "options": [
-          "It cannot be worked out without a circuit diagram",
-          "It depends on the previous output",
-          "1",
-          "0"
-        ],
-        "correct": 2,
-        "hint": "Work out each bracket separately.",
-        "why": "A AND B = 0 AND 1 = 0. NOT C = NOT 0 = 1. Then 0 OR 1 = 1. Forgetting to apply NOT to C gives 0."
-      },
-      {
-        "sub": "10.3",
-        "q": "How many logic gates are needed to draw the circuit for X = (A OR B) AND (NOT C)?",
-        "options": [
-          "5",
           "2",
           "3",
-          "4"
-        ],
-        "correct": 2,
-        "hint": "Count the gate names in the expression.",
-        "why": "There are three gate names: OR, NOT and AND, so three gates. NOT is a gate even though it has only one input."
-      },
-      {
-        "sub": "10.4",
-        "q": "For X = (A XOR B) AND C, in how many rows of the 8-row truth table is X = 1?",
-        "options": [
-          "1",
-          "3",
-          "4",
-          "2"
+          "0",
+          "1"
         ],
         "correct": 3,
-        "hint": "C must be 1, and A and B must be different.",
-        "why": "X = 1 needs C = 1 and A ≠ B: rows 011 and 101 only, so 2 rows. 4 would be the count if only C = 1 were needed."
+        "hint": "An OR gate gives 0 only when both of its inputs are 0.",
+        "why": "X = 0 needs NOT A = 0 and B = 0, so A = 1 and B = 0: just 1 combination. 3 is the number of combinations that give X = 1, not X = 0."
       },
       {
-        "sub": "10.4",
-        "q": "For X = (NOT (A AND B)) OR C, which input combination gives X = 0?",
+        "sub": "10.1",
+        "q": "Input A is split at a junction. One branch goes straight into an AND gate; the other goes through a NOT gate into the AND gate’s second input. What is the output X?",
         "options": [
-          "A = 0, B = 0, C = 0",
-          "A = 1, B = 1, C = 1",
-          "A = 0, B = 1, C = 0",
-          "A = 1, B = 1, C = 0"
-        ],
-        "correct": 3,
-        "hint": "For OR to give 0, both of its inputs must be 0.",
-        "why": "X = 0 only if C = 0 and NOT (A AND B) = 0, which means A AND B = 1, so A = 1 and B = 1. With C = 1 the output would be 1."
-      },
-      {
-        "sub": "10.4",
-        "q": "In the standard binary order for a 3-input truth table (A, B, C), what is the 6th row?",
-        "options": [
-          "0 1 1",
-          "1 0 0",
-          "1 1 0",
-          "1 0 1"
-        ],
-        "correct": 3,
-        "hint": "The rows count 0 to 7 in binary; the 6th row is the number 5.",
-        "why": "Rows are 000, 001, 010, 011, 100, 101, … so the 6th row is 101 (5 in binary). 110 is the 7th row."
-      },
-      {
-        "sub": "10.5",
-        "q": "A light L comes on when it is dark (D = 1) and either movement is detected (M = 1) or a manual switch is on (S = 1). Which expression is correct?",
-        "options": [
-          "L = D OR (M AND S)",
-          "L = D AND (M OR S)",
-          "L = D AND M AND S",
-          "L = (D AND M) OR S"
-        ],
-        "correct": 1,
-        "hint": "\"Either … or\" groups two inputs together.",
-        "why": "It must be dark AND (movement OR switch). (D AND M) OR S would turn the light on in daylight whenever the switch was on."
-      },
-      {
-        "sub": "10.5",
-        "q": "A heater H turns on when the temperature is low (T = 1) and the window is closed. The window input W is 1 when the window is open. Which expression is correct?",
-        "options": [
-          "H = T AND (NOT W)",
-          "H = T OR (NOT W)",
-          "H = (NOT T) AND W",
-          "H = T AND W"
+          "0 for every value of A",
+          "1 for every value of A",
+          "The same value as A",
+          "The opposite value of A"
         ],
         "correct": 0,
-        "hint": "Window closed means W = 0.",
-        "why": "A closed window is W = 0, which is NOT W, so H = T AND (NOT W). T AND W would heat the room only when the window is open."
+        "hint": "Try A = 0 and then A = 1.",
+        "why": "X = A AND (NOT A). The two AND inputs are always opposite (0 and 1), so AND never sees 1, 1 and X is always 0. It would only be 1 every time if the final gate were OR."
       },
       {
-        "sub": "10.5",
-        "q": "A buzzer sounds when either switch A or switch B is pressed, but not when both are pressed. Which gate is needed?",
+        "sub": "10.2",
+        "q": "For which input combination do an OR gate and an XOR gate give different outputs?",
         "options": [
-          "OR",
+          "A = 0, B = 0: OR gives 0, XOR gives 1",
+          "A = 1, B = 0: OR gives 1, XOR gives 0",
+          "A = 1, B = 1: OR gives 0, XOR gives 1",
+          "A = 1, B = 1: OR gives 1, XOR gives 0"
+        ],
+        "correct": 3,
+        "hint": "XOR means “one or the other, but not both”.",
+        "why": "OR and XOR agree for 00, 01 and 10; they differ only when both inputs are 1, where OR gives 1 and XOR gives 0. For 1, 0 both gates give 1."
+      },
+      {
+        "sub": "10.2",
+        "q": "One input of an XOR gate is permanently connected to 1. The other input is A. How does the gate behave?",
+        "options": [
+          "It passes A through unchanged",
+          "It acts like a NOT gate on A",
+          "It outputs 1 whatever A is",
+          "It outputs 0 whatever A is"
+        ],
+        "correct": 1,
+        "hint": "Work out 0 XOR 1 and 1 XOR 1.",
+        "why": "If A = 0 the inputs differ, so the output is 1; if A = 1 they are the same, so the output is 0. The output is always the opposite of A. Fixing the input at 0 instead would pass A through unchanged."
+      },
+      {
+        "sub": "10.2",
+        "q": "A two-input gate gives the outputs 1, 1, 1, 0 for the inputs 00, 01, 10, 11. Which statement is correct?",
+        "options": [
+          "NOR, the same as NOT (A OR B)",
+          "NAND, the same as (NOT A) AND (NOT B)",
+          "NAND, the same as NOT (A AND B)",
+          "OR, the same as NOT (A AND B)"
+        ],
+        "correct": 2,
+        "hint": "Which gate is 0 only when both inputs are 1? Then test each expression on the row 0, 0.",
+        "why": "0 only for 1, 1 is NAND, which is AND followed by NOT: NOT (A AND B). (NOT A) AND (NOT B) gives 1 only for 0, 0 (that is NOR), and OR gives 0 for 0, 0, not 1."
+      },
+      {
+        "sub": "10.2",
+        "q": "The inputs A = 1 and B = 0 are applied to an AND, OR, NAND, NOR and XOR gate. How many of the five gates output 1?",
+        "options": [
+          "3",
+          "2",
+          "4",
+          "1"
+        ],
+        "correct": 0,
+        "hint": "Work out AND and OR first; NAND and NOR are their opposites.",
+        "why": "AND gives 0 and OR gives 1, so NAND gives 1 and NOR gives 0; XOR gives 1 because the inputs differ. That is OR, NAND and XOR: 3 gates. 2 forgets XOR or NAND."
+      },
+      {
+        "sub": "10.2",
+        "q": "Which gate outputs 0 for exactly three of the four input combinations, and outputs 1 when both inputs are 0?",
+        "options": [
           "NAND",
+          "NOR",
           "AND",
           "XOR"
         ],
+        "correct": 1,
+        "hint": "“Neither A nor B.”",
+        "why": "NOR gives 1, 0, 0, 0: it is 1 only when neither input is 1. NAND is the reverse pattern (1 for three rows, 0 only for 1, 1), AND is 0 for 0, 0, and XOR is 0 for 0, 0 as well."
+      },
+      {
+        "sub": "10.3",
+        "q": "Input A goes into a NOT gate (output P). P and B go into an AND gate (output Q). Q and C go into a NOR gate, whose output is X. Which expression is correct?",
+        "options": [
+          "X = (NOT (A AND B)) NOR C",
+          "X = ((NOT A) AND B) OR C",
+          "X = ((NOT A) AND B) NOR C",
+          "X = (NOT A) AND (B NOR C)"
+        ],
+        "correct": 2,
+        "hint": "Write P, then Q, then X, substituting as you go.",
+        "why": "P = NOT A, Q = (NOT A) AND B, and X = Q NOR C. NOT (A AND B) inverts after the AND instead of before it, the OR version drops the NOR’s bubble, and the last option feeds B and C into the NOR instead of Q and C."
+      },
+      {
+        "sub": "10.3",
+        "q": "How many logic gates are needed to draw the circuit for X = (A NAND B) OR ((NOT B) AND C)?",
+        "options": [
+          "3",
+          "5",
+          "2",
+          "4"
+        ],
         "correct": 3,
-        "hint": "\"Either … but not both\".",
-        "why": "XOR outputs 1 when exactly one input is 1. OR would also sound the buzzer when both switches are pressed."
+        "hint": "Count every gate name, including any one-input gates.",
+        "why": "The gates are NAND, NOT, AND and OR: 4. 3 forgets that NOT is a gate, and 5 counts B twice – B being used twice needs a junction (a dot), not another gate."
+      },
+      {
+        "sub": "10.3",
+        "q": "For X = NOT ((A OR B) AND (B XOR C)), which input combination gives X = 1?",
+        "options": [
+          "A = 1, B = 0, C = 0",
+          "A = 0, B = 1, C = 0",
+          "A = 1, B = 0, C = 1",
+          "A = 1, B = 1, C = 0"
+        ],
+        "correct": 0,
+        "hint": "Find the value inside the outer brackets first, then apply the NOT.",
+        "why": "For 1, 0, 0: A OR B = 1 and B XOR C = 0, so the AND gives 0 and NOT makes X = 1. In each of the other options both brackets are 1, so the AND gives 1 and X = 0 – forgetting the final NOT would make those look correct."
+      },
+      {
+        "sub": "10.3",
+        "q": "With A = 1, B = 0 and C = 1, which expression gives X = 1?",
+        "options": [
+          "X = (NOT (A AND C)) OR B",
+          "X = (A NAND B) AND (B XOR C)",
+          "X = (A NOR B) OR (NOT C)",
+          "X = (A XOR C) OR (B AND C)"
+        ],
+        "correct": 1,
+        "hint": "Work out each bracket separately before the final gate.",
+        "why": "1 NAND 0 = 1 and 0 XOR 1 = 1, so 1 AND 1 = 1. In the others every input to the final OR is 0: A AND C = 1 so its NOT is 0; 1 NOR 0 = 0 and NOT C = 0; 1 XOR 1 = 0 and 0 AND 1 = 0."
+      },
+      {
+        "sub": "10.3",
+        "q": "Which statement about the circuit for X = (A AND B) OR (B XOR C) is correct?",
+        "options": [
+          "C splits at a junction to feed the AND and XOR gates",
+          "The OR gate takes input A and the output of the XOR gate",
+          "Four gates are needed, because input B is used twice",
+          "B splits at a junction to feed the AND and XOR gates"
+        ],
+        "correct": 3,
+        "hint": "Which input letter appears in both brackets?",
+        "why": "B appears in both brackets, so its line splits (marked with a dot) to feed both gates. C only goes into the XOR gate, the OR gate takes the outputs of the AND and XOR gates, and a reused input needs a junction, not an extra gate – there are 3 gates."
+      },
+      {
+        "sub": "10.4",
+        "q": "For X = (A NAND B) AND (B OR C), in how many rows of the 8-row truth table is X = 1?",
+        "options": [
+          "2",
+          "5",
+          "4",
+          "6"
+        ],
+        "correct": 2,
+        "hint": "Use working columns: one for A NAND B, one for B OR C.",
+        "why": "B OR C is 1 in 6 rows (all but 000 and 100); A NAND B removes the two where A = B = 1 (110, 111), leaving 001, 010, 011 and 101: 4 rows. 6 ignores the NAND, and 2 uses AND instead of NAND."
+      },
+      {
+        "sub": "10.4",
+        "q": "A student completed this truth table for X = (A AND C) OR (NOT B). Which row contains an error?",
+        "code": "Row  A  B  C  X\n1    0  0  0  1\n2    0  0  1  1\n3    0  1  0  0\n4    0  1  1  0\n5    1  0  0  1\n6    1  0  1  1\n7    1  1  0  0\n8    1  1  1  0",
+        "options": [
+          "Row 6 (A = 1, B = 0, C = 1)",
+          "Row 4 (A = 0, B = 1, C = 1)",
+          "Row 2 (A = 0, B = 0, C = 1)",
+          "Row 8 (A = 1, B = 1, C = 1)"
+        ],
+        "correct": 3,
+        "hint": "Check the rows where NOT B is 0: then X depends only on A AND C.",
+        "why": "In row 8, A AND C = 1, so X = 1 even though NOT B = 0; the student wrote 0. Row 6 is correctly 1, and rows 2 and 4 are right because NOT B decides them (1 and 0) when A = 0."
+      },
+      {
+        "sub": "10.4",
+        "q": "For X = (A NOR B) OR (B AND C), which input combination gives X = 0?",
+        "options": [
+          "A = 0, B = 0, C = 0",
+          "A = 0, B = 1, C = 0",
+          "A = 0, B = 1, C = 1",
+          "A = 1, B = 1, C = 1"
+        ],
+        "correct": 1,
+        "hint": "For the OR to give 0, both brackets must be 0.",
+        "why": "For 0, 1, 0: A NOR B = 0 (B is 1) and B AND C = 0 (C is 0), so X = 0. For 0, 0, 0 the NOR gives 1, and for 0, 1, 1 and 1, 1, 1 the AND gives 1, so X = 1 in each."
+      },
+      {
+        "sub": "10.4",
+        "q": "For X = (A XOR B) OR (NOT C), what is the X column for the rows 000 to 111 in standard order?",
+        "options": [
+          "1 0 1 1 1 1 1 0",
+          "0 1 1 1 1 1 0 1",
+          "1 0 1 1 1 1 1 1",
+          "0 0 1 0 1 0 0 0"
+        ],
+        "correct": 0,
+        "hint": "NOT C is 1 on every odd-numbered row (C = 0), and A XOR B is 1 in rows 3 to 6.",
+        "why": "X is 0 only when A XOR B = 0 and C = 1: rows 001 and 111. The second option forgets the NOT on C, the third uses OR instead of XOR (making 111 a 1), and the last uses AND instead of the final OR."
+      },
+      {
+        "sub": "10.5",
+        "q": "A pump P runs when the tank is not full (T = 0) and no leak is detected (L = 0), or whenever the manual override is on (M = 1). Which expression is correct?",
+        "options": [
+          "P = (T NAND L) OR M",
+          "P = (T NOR L) OR M",
+          "P = (T NOR L) AND M",
+          "P = (T XOR L) OR M"
+        ],
+        "correct": 1,
+        "hint": "“T = 0 and L = 0” is the same as “neither T nor L”.",
+        "why": "(NOT T) AND (NOT L) is 1 only when both are 0, which is T NOR L, and the override works on its own, so it is ORed. NAND would also run the pump when just one of T or L is 1, and AND M would need the override every time."
+      },
+      {
+        "sub": "10.5",
+        "q": "A front door (F = 1 when locked) and a rear door (R = 1 when locked) are monitored. A warning light W is on unless both doors are locked. Which expression is correct?",
+        "options": [
+          "W = NOT (F OR R)",
+          "W = (NOT F) AND R",
+          "W = NOT (F AND R)",
+          "W = (NOT F) OR R"
+        ],
+        "correct": 2,
+        "hint": "For which single combination is the light off?",
+        "why": "The light is off only when F = 1 and R = 1, so W = NOT (F AND R), which is NAND. NOT (F OR R) would light only when both doors are unlocked, and (NOT F) AND R would ignore an unlocked rear door."
+      },
+      {
+        "sub": "10.5",
+        "q": "A greenhouse fan F turns on when the temperature is high (T = 1) and either the window is closed or the humidity is high (H = 1). W = 1 means the window is open. Which inputs leave the fan OFF even though the temperature is high?",
+        "options": [
+          "T = 1, W = 0, H = 0",
+          "T = 1, W = 0, H = 1",
+          "T = 1, W = 1, H = 1",
+          "T = 1, W = 1, H = 0"
+        ],
+        "correct": 3,
+        "hint": "The window is closed when W = 0, so the bracket is (NOT W) OR H.",
+        "why": "F = T AND ((NOT W) OR H), so with T = 1 the fan is off only when the window is open (W = 1) and humidity is low (H = 0). Reading W = 0 as “open” gives T = 1, W = 0, H = 0 by mistake."
+      },
+      {
+        "sub": "10.5",
+        "q": "A vending machine releases a drink D when a coin is inserted (C = 1) and the item is in stock (S = 1), but never while the machine is in service mode (M = 1). Which expression is correct?",
+        "options": [
+          "D = (C AND S) AND (NOT M)",
+          "D = (C AND S) OR (NOT M)",
+          "D = (C OR S) AND (NOT M)",
+          "D = (C AND S) AND M"
+        ],
+        "correct": 0,
+        "hint": "“Never while M = 1” means M must be 0 for every release.",
+        "why": "All three conditions must hold: coin, stock and not in service mode. OR (NOT M) would release drinks with no coin whenever M = 0, and (C OR S) would release one without payment if the item is in stock."
+      },
+      {
+        "sub": "10.5",
+        "q": "A safety system has three sensors A, B and C. The output X must be 1 when at least two of the sensors give 1. Which expression is correct?",
+        "options": [
+          "X = (A AND B) OR (B AND C)",
+          "X = (A OR B) AND (B OR C)",
+          "X = (A AND B) OR (C AND (A OR B))",
+          "X = (A AND B) XOR (C AND (A OR B))"
+        ],
+        "correct": 2,
+        "hint": "Test the rows 101 and 111 in each expression.",
+        "why": "A AND B covers A and B together, and C AND (A OR B) covers C with either of the others, so all four rows with two or three 1s give 1. (A AND B) OR (B AND C) misses 101, (A OR B) AND (B OR C) gives 1 for B alone, and the XOR version gives 0 for 111."
       }
     ],
     "written": [
@@ -5315,6 +5831,66 @@ export const PAPER2 = [
           "(b) Rows 110, 111: X = 0, 0"
         ],
         "model": "X = (A AND B) NOR (B XOR C)\n\nA  B  C  P = A AND B  Q = B XOR C  X = P NOR Q\n0  0  0       0            0            1\n0  0  1       0            1            0\n0  1  0       0            1            0\n0  1  1       0            0            1\n1  0  0       0            0            1\n1  0  1       0            1            0\n1  1  0       1            1            0\n1  1  1       1            0            0"
+      },
+      {
+        "sub": "10.1",
+        "q": "Complete the truth table for P = NOT (A AND B) and Q = (NOT A) AND (NOT B). State whether P and Q are equivalent, and explain your answer.",
+        "table": {
+          "head": [
+            "A",
+            "B",
+            "P = NOT (A AND B)",
+            "Q = (NOT A) AND (NOT B)"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "",
+              ""
+            ],
+            [
+              "0",
+              "1",
+              "",
+              ""
+            ],
+            [
+              "1",
+              "0",
+              "",
+              ""
+            ],
+            [
+              "1",
+              "1",
+              "",
+              ""
+            ]
+          ]
+        },
+        "marks": 4,
+        "markScheme": [
+          "P column: 1, 1, 1, 0",
+          "Q column: 1, 0, 0, 0",
+          "P and Q are not equivalent",
+          "They give different outputs when exactly one input is 1 (rows 01 and 10)"
+        ],
+        "model": "A  B  P  Q\n0  0  1  1\n0  1  1  0\n1  0  1  0\n1  1  0  0\n\nNot equivalent: P = 1 but Q = 0 for inputs 01 and 10."
+      },
+      {
+        "sub": "10.3",
+        "q": "In a logic circuit, A and B are the inputs to an XOR gate (output P). C is the input to a NOT gate (output Q). P and Q are the inputs to an AND gate (output R). R and A are the inputs to an OR gate whose output is X. (a) Write the logic expression for X. (b) State the value of X when A = 0, B = 1, C = 0, and when A = 0, B = 1, C = 1. (c) State the value of X whenever A = 1, and explain why.",
+        "marks": 5,
+        "markScheme": [
+          "(a) A XOR B for P, and NOT C for Q",
+          "(a) The two joined by AND: (A XOR B) AND (NOT C)",
+          "(a) X = ((A XOR B) AND (NOT C)) OR A, with correct brackets",
+          "(b) A = 0, B = 1, C = 0 gives X = 1",
+          "(b) A = 0, B = 1, C = 1 gives X = 0",
+          "(c) X = 1, because A is an input to the final OR gate, so its output is 1 whatever R is"
+        ],
+        "model": "X = ((A XOR B) AND (NOT C)) OR A\n\nA = 0, B = 1, C = 0: P = 1, Q = 1, R = 1, X = 1\nA = 0, B = 1, C = 1: P = 1, Q = 0, R = 0, X = 0"
       }
     ]
   }

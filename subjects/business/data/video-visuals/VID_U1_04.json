@@ -1,0 +1,207 @@
+{
+  "schema": 1,
+  "video_id": "VID_U1_04",
+  "scenes": {
+    "1": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "One owner controls the firm",
+              "s": "Rillstone Pottery; decisions are quick",
+              "c": "accent"
+            },
+            {
+              "l": "Keeps all the profit",
+              "s": "nothing is divided between owners",
+              "c": "good"
+            },
+            {
+              "l": "Unlimited liability",
+              "s": "the owner is responsible for business debts",
+              "c": "bad"
+            },
+            {
+              "l": "Personal savings at risk",
+              "s": "capital is limited to the owner's own money",
+              "c": "bad"
+            }
+          ],
+          "note": "No separate legal identity, so limited liability never protects a sole trader"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Agree to own together",
+              "s": "two or more joint owners",
+              "tag": "formed",
+              "c": "accent"
+            },
+            {
+              "l": "Extra capital, shared skills",
+              "s": "so the studio buys a second kiln",
+              "tag": "growth",
+              "c": "good"
+            },
+            {
+              "l": "Share profit and decisions",
+              "s": "partners usually share both",
+              "tag": "together",
+              "c": "accent2"
+            },
+            {
+              "l": "Usually unlimited liability",
+              "s": "each partner is responsible for debts",
+              "tag": "risk",
+              "c": "bad"
+            }
+          ],
+          "note": "An agreement sets out profit shares and responsibilities; it is always recommended"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "",
+            {
+              "h": "The business",
+              "c": "accent"
+            },
+            {
+              "h": "Shareholders",
+              "c": "warn"
+            }
+          ],
+          "rows": [
+            {
+              "l": "Legal identity",
+              "cells": [
+                {
+                  "t": "Separate legal identity",
+                  "c": "good",
+                  "hl": true
+                },
+                "Own shares, not the firm's assets"
+              ]
+            },
+            {
+              "l": "Liability",
+              "cells": [
+                "Debts belong to the business",
+                {
+                  "t": "Only what they invested",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Selling shares",
+              "cells": [
+                "Privately, not to the public",
+                "Family, friends, specialist investors"
+              ]
+            }
+          ],
+          "note": "Personal savings protected; the trade-off is more paperwork and published accounts"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "flow": {
+          "vertical": true,
+          "steps": [
+            {
+              "l": "Shares sold to the public",
+              "s": "shareholders still have limited liability",
+              "tag": "Plc",
+              "c": "accent"
+            },
+            {
+              "l": "Tradeable on the Stock Exchange",
+              "s": "raises far more capital for new sites and equipment",
+              "tag": "gain",
+              "c": "good"
+            },
+            {
+              "l": "More information disclosed",
+              "s": "the public sees more of the business",
+              "tag": "cost",
+              "c": "bad"
+            },
+            {
+              "l": "Original owners may lose control",
+              "s": "new shareholders vote; profits may go out as dividends",
+              "tag": "cost",
+              "c": "bad"
+            }
+          ],
+          "note": "Growth brings scrutiny as well as funds"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "",
+            {
+              "h": "Franchise",
+              "c": "warn"
+            },
+            {
+              "h": "Joint venture",
+              "c": "accent"
+            }
+          ],
+          "rows": [
+            {
+              "l": "Example",
+              "cells": [
+                "Thornfield Market Goods",
+                "Kestrel and Vale Designs"
+              ]
+            },
+            {
+              "l": "The deal",
+              "cells": [
+                {
+                  "t": "Fee for brand and trading methods",
+                  "c": "warn"
+                },
+                {
+                  "t": "Shared capital, risks and profits",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "The result",
+              "cells": [
+                {
+                  "t": "Support and a proven model, but rules and less independence",
+                  "c": "warn"
+                },
+                "One project; firms remain separate"
+              ]
+            }
+          ],
+          "note": "The franchisor expands with less capital"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

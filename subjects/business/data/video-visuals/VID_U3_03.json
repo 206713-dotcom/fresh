@@ -1,0 +1,204 @@
+{
+  "schema": 1,
+  "video_id": "VID_U3_03",
+  "scenes": {
+    "2": {
+      "spec": {
+        "series": {
+          "series": [
+            {
+              "l": "Sales (units)",
+              "c": "accent",
+              "values": [
+                2000,
+                9000,
+                14000,
+                6000
+              ]
+            }
+          ],
+          "xlabels": [
+            "Introduction",
+            "Growth",
+            "Maturity",
+            "Decline"
+          ],
+          "ymax": 16000,
+          "yl": "Sales in units",
+          "xl": "Stages of the life cycle",
+          "marks": [
+            {
+              "s": 0,
+              "i": 2,
+              "l": "14,000 at maturity",
+              "c": "warn",
+              "dy": -26
+            }
+          ],
+          "note": "Read the curve before acting: launch spending early, differentiation at maturity, cost control late"
+        }
+      }
+    },
+    "3": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "New markets",
+              "s": "bring buyers but need research",
+              "c": "accent"
+            },
+            {
+              "l": "New uses",
+              "s": "widen appeal but may confuse the brand",
+              "c": "warn"
+            },
+            {
+              "l": "Adapt the product or packaging",
+              "s": "a sports version and a gift pack: cheap but short lived",
+              "c": "good"
+            },
+            {
+              "l": "More advertising and sales promotion",
+              "s": "increased spend lifts the curve again",
+              "c": "accent2"
+            }
+          ],
+          "note": "Choose the extension that fits the segment"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "cols": [
+          {
+            "h": "Cost plus",
+            "b": "Cost of manufacture plus a profit mark up",
+            "i": "coinF"
+          },
+          {
+            "h": "Competitive",
+            "b": "Set in line with rivals to protect market share",
+            "i": "people"
+          },
+          {
+            "h": "Dynamic",
+            "b": "Changes online as demand shifts",
+            "i": "chartF"
+          },
+          {
+            "h": "Loss leader",
+            "b": "One item sold cheaply to draw shoppers into the range",
+            "i": "cartF"
+          }
+        ]
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "At launch",
+            "Penetration",
+            "Skimming"
+          ],
+          "rows": [
+            {
+              "l": "Starting price",
+              "cells": [
+                {
+                  "t": "Below rivals",
+                  "c": "good",
+                  "hl": true
+                },
+                {
+                  "t": "High",
+                  "c": "warn",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Aim",
+              "cells": [
+                "Enter the market, gain share",
+                "Recover costs first"
+              ]
+            },
+            {
+              "l": "How it moves",
+              "cells": [
+                "Low line climbs as buyers join",
+                "Starts high, eases as buyers are served"
+              ]
+            }
+          ],
+          "note": "Premium Nimbus One: skimming recovers costs first, then promotion can follow"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Producer",
+              "s": "Auralis Audio",
+              "c": "accent"
+            },
+            {
+              "l": "Wholesaler",
+              "s": "the indirect route",
+              "c": "warn"
+            },
+            {
+              "l": "Retailer",
+              "s": "with an agent",
+              "c": "good"
+            },
+            {
+              "l": "Buyer",
+              "s": "the customer",
+              "c": "accent2"
+            }
+          ],
+          "note": "Direct keeps control; indirect widens reach. Ecommerce adds delivery, returns and security costs"
+        }
+      },
+      "layout": "full"
+    },
+    "7": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Informative advertising",
+              "s": "explains the features of the product",
+              "c": "accent"
+            },
+            {
+              "l": "Persuasive advertising",
+              "s": "builds feeling and status",
+              "c": "warn"
+            },
+            {
+              "l": "Channels",
+              "s": "social media, emails, leaflets and billboards show both",
+              "c": "accent2"
+            },
+            {
+              "l": "Sales promotion",
+              "s": "short-term incentives: vouchers, offers, rewards",
+              "c": "good"
+            }
+          ],
+          "note": "Information builds understanding, persuasion lifts desire, offers trigger action"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

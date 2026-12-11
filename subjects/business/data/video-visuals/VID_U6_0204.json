@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "video_id": "VID_U6_0204",
+  "scenes": {
+    "1": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "",
+            "Appreciation",
+            "Depreciation"
+          ],
+          "rows": [
+            {
+              "l": "Value against another currency",
+              "cells": [
+                {
+                  "t": "Rises",
+                  "c": "good",
+                  "hl": true
+                },
+                {
+                  "t": "Falls",
+                  "c": "bad",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "The pound abroad",
+              "cells": [
+                "Buys more",
+                "Buys less"
+              ]
+            },
+            {
+              "l": "Overseas goods",
+              "cells": [
+                "Need fewer pounds",
+                "Cost more pounds"
+              ]
+            }
+          ],
+          "note": "Up or down decides who gains and who loses"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Pound appreciates",
+              "s": "each pound is worth more",
+              "tag": "cause",
+              "c": "accent"
+            },
+            {
+              "l": "Frames need fewer pounds",
+              "s": "carbon fibre from overseas",
+              "tag": "import",
+              "c": "accent2"
+            },
+            {
+              "l": "Import costs fall",
+              "s": "cheaper in pound terms",
+              "tag": "effect",
+              "c": "good"
+            }
+          ],
+          "note": "Cut prices to win customers, or keep prices for a bigger margin"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Pound appreciates",
+              "s": "each pound is worth more",
+              "tag": "cause",
+              "c": "accent"
+            },
+            {
+              "l": "Buyers need more of their money",
+              "s": "to pay the same pound price",
+              "tag": "export",
+              "c": "warn"
+            },
+            {
+              "l": "British bikes look dearer",
+              "s": "in overseas shops",
+              "tag": "effect",
+              "c": "bad"
+            }
+          ],
+          "note": "Less competitive against local makers; sales and profits under pressure"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "All year",
+              "l": "Imports components, exports bikes",
+              "s": "exposed on both sides",
+              "c": "accent"
+            },
+            {
+              "when": "Spring",
+              "l": "Pound appreciates sharply",
+              "s": "imported frames cost less",
+              "c": "good"
+            },
+            {
+              "when": "Summer",
+              "l": "Export orders dry up",
+              "s": "Canada and Europe stop ordering",
+              "c": "bad"
+            }
+          ],
+          "note": "The same movement strikes Merrison twice, from two directions"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "The pound depreciates",
+              "s": "reverse the arrows",
+              "c": "bad"
+            },
+            {
+              "l": "Import costs rise",
+              "s": "foreign goods need more pounds",
+              "c": "bad"
+            },
+            {
+              "l": "Absorb it or raise prices",
+              "s": "thinner profit or lost customers",
+              "c": "warn"
+            },
+            {
+              "l": "Exports cheaper abroad",
+              "s": "overseas buyers need less of their money",
+              "c": "good"
+            },
+            {
+              "l": "Competitiveness improves",
+              "s": "demand may rise",
+              "c": "good"
+            }
+          ],
+          "note": "Depreciation flips every effect you have seen"
+        }
+      },
+      "layout": "full"
+    },
+    "7": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Pound movement",
+            "Importer",
+            "Exporter"
+          ],
+          "rows": [
+            {
+              "l": "Appreciates",
+              "cells": [
+                {
+                  "t": "Gains: costs fall",
+                  "c": "good",
+                  "hl": true
+                },
+                {
+                  "t": "Loses: buyers pay more",
+                  "c": "bad"
+                }
+              ]
+            },
+            {
+              "l": "Depreciates",
+              "cells": [
+                {
+                  "t": "Loses: inputs cost more",
+                  "c": "bad"
+                },
+                {
+                  "t": "Gains: cheaper abroad",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Ask yourself",
+              "cells": [
+                "Which way do my costs move?",
+                "Which way do my prices abroad move?"
+              ]
+            }
+          ],
+          "note": "Direction is everything; nothing here needs a calculator"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

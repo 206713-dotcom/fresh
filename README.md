@@ -4,6 +4,39 @@
 
 **[Open Fresh](https://gisfresh.me/)** · [Browse subjects](https://gisfresh.me/#subjects) · [Explore Fresh Science](https://gisfresh.me/subjects/science.html) · [Read the privacy notice](https://gisfresh.me/privacy.html)
 
+## The team
+
+Fresh is a student-led organisation. These are the people who run it and the people who built each subject site.
+
+| Who | Role | Sites |
+| --- | --- | --- |
+| Junyi Chai | Founder | [Fresh](https://gisfresh.me/) (homepage, About, GIS Points, Privacy) · [Fresh Beyond](https://gisfresh.me/beyond/) · [Since 1958](https://gisfresh.me/since-1958/) |
+| Lucas Tan | Executive Director · English Literature and English Language Lead · History Co-Lead · Computer Science Contributor | [Literature Study Desk](https://gisfresh.me/english-study-desk/) · [English Language Studio](https://gisfresh.me/subjects/english-language.html) · [Fresh History](https://gisfresh.me/subjects/history.html) · [IGCSE Computer Science](https://gisfresh.me/subjects/igcse-cs/) |
+| Jeremy Tan | Chief Technology Officer · EcBiz Lead · History Co-Lead | [EcBiz Economics](https://gisfresh.me/subjects/economics/index.html#enter) · [Fresh History](https://gisfresh.me/subjects/history.html) |
+| Semin Cheon | Lead Developer & Co-Executive Director · Chemistry Lead | [Quilio Chemistry](https://gisfresh.me/subjects/chemistry.html) · [Since 1958](https://gisfresh.me/since-1958/) |
+| Jayden Tan | AI Management Head · Business Lead | [EcBiz Business](https://gisfresh.me/subjects/business/learn/index.html#enter) |
+| Ian Lee | Physics and Elements Lead | [Twistor Physics](https://gisfresh.me/subjects/physics.html) · [Since 1958](https://gisfresh.me/since-1958/) | [Elements](https://gisfresh.me/subjects/elements/) |
+| danny7074210-jpg (GitHub) | Biology Lead | [Fresh Biology](https://gisfresh.me/subjects/biology.html) |
+| linze933-spec (GitHub) | Computer Science, Python and MathQuest Lead | [IGCSE Computer Science](https://gisfresh.me/subjects/igcse-cs/) · [PyQuest](https://gisfresh.me/subjects/pyquest/) · [MathQuest & Vertex Maths](https://gisfresh.me/subjects/mathquest/) |
+| PENGUINPLAZE (GitHub) | Design & Technology Lead | [Blueprint](https://gisfresh.me/subjects/design-and-technology/) |
+| Cindy Liu | Music | [Score Room](https://gisfresh.me/subjects/music/) |
+| Mike | Chess | [Capture](https://junyi-chai.github.io/fresh-extracurricular/chess/) |
+| Fresh team | Shared work | [Blueprint](https://gisfresh.me/subjects/design-and-technology/index.html#enter) · [Fresh Mathematics](https://gisfresh.me/subjects/mathematics.html) · [Fresh Sociology](https://gisfresh.me/subjects/sociology.html) · [Fresh SAT](https://gisfresh.me/subjects/sat/) · Freshly |
+| Luke Huang | UI Design | [Fresh](https://gisfresh.me/) |
+| Xiang YUAN | Function Design , Optimising , Study Tools, Developing | [Fresh](https://gisfresh.me/) · [Math question frequency organiser](https://gisfresh.me/subjects/elements/#frequency) |
+| Dylan LIAO | Optimising | [Fresh](https://gisfresh.me/) |
+
+Since 1958 was made by Team Concinendial: Semin Cheon (Managing Head), Ian Lee (Team Leader) and Junyi Chai (Advisor for mobile experience). The full list, site by site, is under [Who built what](#who-built-what).
+
+## Two repositories
+
+Fresh is split across two repositories so the site stays under the GitHub Pages 1 GB limit:
+
+- **[206713-dotcom/fresh](https://github.com/206713-dotcom/fresh)** (this one): every page, script, style and data file, served at gisfresh.me.
+- **[Junyi-chai/fresh-media](https://github.com/Junyi-chai/fresh-media)**: every MP3 (narration and sound), served at https://junyi-chai.github.io/fresh-media/. Each file sits at the same path it would have here, for example `subjects/chemistry/audio/vl/igcse-t1.mp3`.
+
+New MP3s go in fresh-media, not here. Their timing and caption files (JSON, VTT) stay here.
+
 ## Why we built Fresh
 
 Revision can involve finding notes in one place, looking for practice in another, and keeping track of what you have already understood somewhere else. Fresh brings those steps together. Students contribute the subjects they know, and the hub gives each project a place alongside the others. Our aim is for someone to find a topic and start practising without setting up an account.
@@ -40,7 +73,7 @@ Business Studies and Economics also offer **AI feedback for written exam practic
 The Maths page has worked examples for linear equations, right-angled trigonometry and probability. From there you can choose MathQuest for IGCSE practice or Vertex Maths for competition questions. [Open Fresh Mathematics](https://gisfresh.me/subjects/mathematics.html)
 
 - **MathQuest** covers 122 topics across IGCSE 0580, 0980 and 0607, Additional Maths 0606 and A Level 9709. Every topic has a narrated animated video, worked examples, common mistakes and practice that checks typed answers. An adaptive level test recommends a track and builds a study path, and unit checks and spaced review keep topics fresh. Progress exports as a Fresh progress CSV, and practice, videos and mastered topics earn GIS Points. [Open MathQuest](https://gisfresh.me/subjects/mathquest/)
-- **Vertex Maths** trains students for AMC, UKMT, AIME, Kangaroo and the olympiads. Version 2 runs on the MathQuest v2 engine: 26 competition topics across number theory, algebra, counting and probability, geometry and proof, each with a narrated animated video, worked examples, common traps and practice that checks typed answers. An adaptive level test recommends a Junior, Intermediate, Senior or Olympiad level and builds a study path. The contest problem bank, IMO proof track and Maths Lab from version 1 are kept, along with saved progress. [Open Vertex Maths](https://gisfresh.me/subjects/vertex-maths/)
+- **Vertex Maths** trains students for AMC, UKMT, AIME, Kangaroo and the olympiads on the MathQuest v2 engine: 38 competition topics across number theory, algebra, counting and probability, geometry and proof, each with a narrated animated video, worked examples, common traps and practice that checks typed answers. An adaptive level test recommends a Junior, Intermediate, Senior or Olympiad level and builds a study path. The contest simulator sits timed AMC 8/10/12, AIME and UKMT-style papers scored with each contest's rules (plus a Daily five and printable papers), and over 360 original, verified contest problems come with hints, worked solutions and an IMO-style proof self-marking rubric. A speed drill, flashcards, over 30 interactive Maths Lab visuals, readiness dashboards, a contest countdown planner and pathways to the IMO round it off. [Open Vertex Maths](https://gisfresh.me/subjects/vertex-maths/)
 
 **How AI helped.** AI helped draft compact worked examples for the Fresh starter page. During integration it helped fit both maths sites under the same domain, test the two launch paths and connect MathQuest rewards to the shared GIS Points balance. For Vertex Maths v2, AI helped port the MathQuest v2 engine, draft the competition topics, videos and practice generators (every answer is checked by an automated content checker), and render the narration with the same Kokoro voice MathQuest uses. Vertex Maths topic practice, videos, mastery, level tests and contest problems also contribute to that balance. MathQuest and Vertex Maths were created by [`linze933-spec`](https://github.com/linze933-spec).
 
@@ -90,7 +123,7 @@ PyQuest opens directly to the IGCSE 0478 study area. Choose a topic from Paper 1
 
 RM Revise covers Product Design and Resistant Materials. Use the learning path, syllabus checklist, topic quizzes, flashcards and 3D workshop to connect material choices and workshop processes to design decisions. Start by picking a material or process and explaining why it suits a particular product. [Open RM Revise](https://gisfresh.me/subjects/design-and-technology/)
 
-**How AI helped.** AI supported the Fresh integration by checking the app’s routes and assets under the custom domain and linking its shop to the shared balance. Students can earn points in RM Revise and spend points earned while studying another Fresh subject. Alexey Lykosov created and maintains RM Revise. [RM Revise source project](https://github.com/PENGUINPLAZE/RM_REVISION)
+**How AI helped.** AI supported the Fresh integration by checking the app’s routes and assets under the custom domain and linking its shop to the shared balance. Students can earn points in RM Revise and spend points earned while studying another Fresh subject. [Original D&T source project](https://github.com/PENGUINPLAZE/RM_REVISION)
 
 ### Geography (0460)
 
@@ -122,6 +155,10 @@ EcBiz combines revision lessons, a syllabus checklist, multiple-choice practice,
 
 **How AI helped.** Jayden Tan designed, built and tested EcBiz with AI coding tools. He documents using Gemini to generate exam-style practice based on model answers, then checking and editing those questions. EcBiz also keeps a verified past-paper archive identified by source. Its browser AI marker gives provisional feedback on responses, and Jayden describes comparing sample marks with Cambridge marking criteria to improve the rules. [Jayden’s development notes and EcBiz credits](subjects/business/README.md)
 
+## Extracurricular activities
+
+- [Capture](https://junyi-chai.github.io/fresh-extracurricular/chess/) is Fresh’s Chess activity, credited to Mike. It covers openings, gambits and tactics.
+
 ## Progress, GIS Points and privacy
 
 | Feature | How it works |
@@ -141,6 +178,14 @@ From the repository root, start a local HTTP server with Python 3 and open [loca
 ```sh
 python -m http.server 8000
 ```
+
+To use **Show practice PDF** in Elements, start the practice PDF server instead. Install PyMuPDF with `python -m pip install PyMuPDF`, then pass the path to a local folder of Cambridge IGCSE Mathematics (0580) question papers. Keep that folder outside the website. The server recognizes Cambridge filenames such as `0580_m25_qp_42.pdf`.
+
+```sh
+python tools/maths-packs.py --papers-dir /path/to/question-papers --port 8002
+```
+
+Open [Past-paper frequency](http://127.0.0.1:8002/subjects/elements/#frequency), expand a concept, and choose **Show practice PDF**. The pack follows the selected tier, years, and paper filters and includes question excerpts from the topic index.
 
 To assemble the static site and run the Biology regression checks with a current Node.js version, use the following commands. The tests check routing, study data, points and build output.
 
@@ -171,20 +216,22 @@ Fresh brings together sites made by different students. The website keeps names 
 | [Fresh Beyond](https://gisfresh.me/beyond/) | University maths and olympiad physics | Junyi Chai |
 | [Since 1958: Beyond](https://gisfresh.me/since-1958/) | Interactive 3D space history | Team Concinendial: Semin Cheon, Ian Lee, Junyi Chai |
 | [Quilio Chemistry](https://gisfresh.me/subjects/chemistry.html) | Chemistry | Semin Cheon |
-| [Twistor Physics](https://gisfresh.me/subjects/physics.html) | Physics | Ian |
+| [Twistor Physics](https://gisfresh.me/subjects/physics.html) | Physics | Ian Lee |
 | [Fresh Biology](https://gisfresh.me/subjects/biology.html) | Biology | danny7074210-jpg (GitHub) |
 | [EcBiz Economics](https://gisfresh.me/subjects/economics/index.html#enter) | Economics | Jeremy Tan |
 | [EcBiz Business](https://gisfresh.me/subjects/business/learn/index.html#enter) | Business Studies | Jayden Tan |
-| [English Language Studio, Reading Lab & Mistake Notebook](https://gisfresh.me/subjects/english-language.html) | First Language English | Jeremy Tan |
-| [Literature Study Desk](https://gisfresh.me/english-study-desk/) | Literature in English | Jeremy Tan |
-| [Fresh History](https://gisfresh.me/subjects/history.html) | History | Jeremy Tan |
+| [English Language Studio, Reading Lab & Mistake Notebook](https://gisfresh.me/subjects/english-language.html) | First Language English | Jeremy Tan, Lucas Tan |
+| [Literature Study Desk](https://gisfresh.me/english-study-desk/) | Literature in English | Jeremy Tan, Lucas Tan |
+| [Fresh History](https://gisfresh.me/subjects/history.html) | History | Jeremy Tan, Lucas Tan |
 | [MathQuest & Vertex Maths](https://gisfresh.me/subjects/mathquest/) | Mathematics | linze933-spec (GitHub) |
-| [IGCSE Computer Science](https://gisfresh.me/subjects/igcse-cs/) | Computer Science | linze933-spec (GitHub) |
+| [IGCSE Computer Science](https://gisfresh.me/subjects/igcse-cs/) | Computer Science | linze933-spec (GitHub), Lucas Tan |
 | [PyQuest](https://gisfresh.me/subjects/pyquest/) | Python | linze933-spec (GitHub) |
-| [RM Revise](https://gisfresh.me/subjects/design-and-technology/legacy.html) | Design & Technology | Alexey Lykosov |
+| [Blueprint](https://gisfresh.me/subjects/design-and-technology/) | Design & Technology | PENGUINPLAZE |
 | [Blueprint](https://gisfresh.me/subjects/design-and-technology/index.html#enter) | Design & Technology | Fresh team |
 | [Fresh Mathematics](https://gisfresh.me/subjects/mathematics.html) | Mathematics | Fresh team |
 | [Fresh Sociology](https://gisfresh.me/subjects/sociology.html) | Sociology | Fresh team |
+| [Score Room](https://gisfresh.me/subjects/music/) | Music | Cindy Liu |
+| [Capture](https://junyi-chai.github.io/fresh-extracurricular/chess/) | Chess | Mike |
 | [Fresh SAT](https://gisfresh.me/subjects/sat/) | Digital SAT | Fresh team |
 | [Freshly](https://gisfresh.me/) | Site helper and Site AI | Fresh team |
 

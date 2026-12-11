@@ -198,7 +198,7 @@ test('Freshly escapes everything and checks every message', () => {
   assert.match(src, /s\.innerHTML = markup;/);
   for (const m of src.matchAll(/svg\(([^,)]+)/g)) assert.match(m[1].trim(), /^(MASCOT|ICON\.\w+|markup)$/, 'svg() only takes static icons');
   // links: only the index's own, and only on this origin
-  assert.match(src, /if \(BRAIN && !BRAIN\.allowed\(url\) && !LIB\.allowed\(url\)\) return null;/);
+  assert.match(src, /if \(BRAIN && !BRAIN\.allowed\(url\) && !LIB\.allowed\(url\) && !TUTOR_OK\.has\(url\)\) return null;/);
   assert.match(src, /u\.origin === location\.origin \? u\.href : null/);
   // postMessage: both sides check the sender and the origin, and post only to this origin
   assert.match(src, /e\.source !== frame\.contentWindow \|\| e\.origin !== location\.origin/);
@@ -211,7 +211,7 @@ test('the model reply is cleaned to plain text', () => {
   assert.match(src, /https\?:\\\/\\\/\\S\+\|www\\\.\\S\+/, 'addresses are stripped from model text');
   assert.match(src, /textBlock\(out\.text \+ keep\)/);
   // the model only ever links to the index's or the installed packs' own links
-  assert.match(src, /\(BRAIN\.allowed\(u\) \|\| LIB\.allowed\(u\)\)/);
+  assert.match(src, /\(BRAIN\.allowed\(u\) \|\| LIB\.allowed\(u\) \|\| TUTOR_OK\.has\(u\)\)/);
 });
 
 /* ---------- the engine ---------- */
@@ -303,7 +303,8 @@ test('every pack is compact, plain text, and links to real pages and routes', ()
   const bad = [];
   for (const e of PACKS.packs) {
     const file = path.join(root, 'freshly/packs', e.file);
-    assert.equal(statSync(file).size, e.bytes, e.id + ': size in the list');
+    // the size as committed (LF), whatever line endings this checkout uses
+    assert.equal(Buffer.byteLength(readFileSync(file, 'utf8').replace(/\r\n/g, '\n')), e.bytes, e.id + ': size in the list');
     assert.ok(e.bytes < 1.5e6, e.id + ' stays under 1.5 MB');
     const p = packOf(e.id);
     assert.equal(p.v, 1); assert.equal(p.id, e.id); assert.equal(p.hash, e.hash); assert.equal(p.n, p.p.length); assert.ok(p.n >= 20);
@@ -390,4 +391,46 @@ test('with the Chemistry pack, Mr and equations are worked out exactly by chem-t
   assert.notEqual(api.answerWith(brain, lib, 'Mr of CaCO3', HOME, { findMr() { throw new Error('x'); } }).kind, 'exact');
   assert.notEqual(api.answerWith(brain, lib, 'Mr of CaCO3', HOME, null).kind, 'exact');
   assert.equal(api.chemAnswer('what is an ionic bond', QC), null);
+});
+
+/* ---------- Quilio's Chemistry Tutor inside Freshly ---------- */
+const fakeTutor = (found = true, lock = { off: false }) => ({
+  lockState: () => lock, currentLecture: () => 'ci-2-4', keywords: ms => ms.length ? ['electrostatic attraction', 'oppositely charged ions'] : [],
+  answerFromQuilio: () => found ? {
+    found: true,
+    ms: [{ d: { id: 'ci-2-4', key: 'Ionic bond', body: 'a strong **electrostatic attraction** between oppositely charged ions' } }],
+    qa: [{ d: { id: 'ci-2-4', key: 'Explain what is meant by an ionic bond.', body: 'An ionic bond is a strong electrostatic attraction between oppositely charged ions.' } }],
+    sentences: ['Metals lose electrons to form positive ions.'], lectures: [{ id: 'ci-2-4', label: 'IGCSE 2.4 Ions and ionic bonds' }],
+  } : { found: false, ms: [], qa: [], sentences: [], lectures: [] },
+});
+test('the Tutor inside Freshly answers from Quilio, gives only key words in hints mode, and links only to real lectures', () => {
+  const a = api.tutorAnswer('what is an ionic bond', fakeTutor(), false);
+  assert.equal(a.kind, 'pack'); assert.ok(a.tutor);
+  assert.match(a.text, /What examiners want: Ionic bond: a strong electrostatic attraction/);
+  assert.doesNotMatch(a.text, /\*\*/, 'mark-scheme bold markers are removed');
+  assert.match(a.text, /Model answer:/); assert.match(a.text, /From Quilio’s Chemistry Tutor\./);
+  assert.equal(a.links.map(l => l[1]).join(), 'subjects/chemistry/index.html#ci-2-4');
+  assert.ok(api.TUTOR_OK.has('subjects/chemistry/index.html#ci-2-4'), 'its lecture links are allowed');
+  const hint = api.tutorAnswer('what is an ionic bond', fakeTutor(), true);
+  assert.equal(hint.kind, 'hint');
+  assert.match(hint.text, /key words: electrostatic attraction, oppositely charged ions/);
+  assert.doesNotMatch(hint.text, /Model answer|between oppositely charged ions\./, 'hints mode never gives the answer');
+  assert.equal(api.tutorAnswer('football scores', fakeTutor(false), false), null, 'nothing found: Freshly answers as usual');
+  // a lecture id that is not a plain id is never turned into a link
+  const odd = fakeTutor(); const base = odd.answerFromQuilio; odd.answerFromQuilio = () => ({ ...base(), lectures: [{ id: 'x"><script>', label: 'bad' }] });
+  assert.equal(api.tutorAnswer('ionic bond', odd, false).links.length, 0);
+});
+test('the Tutor rules carry over: off during the Level Test and homework, hints for exact questions', () => {
+  const L = api.tutorLock(fakeTutor(true, { off: true, why: 'The Tutor is off during the Level Test.' }));
+  assert.equal(L.off, true); assert.equal(L.why, 'The Tutor is off during the Level Test.');
+  assert.equal(api.tutorLock({ lockState() { throw new Error('x'); } }).off, false);
+  assert.equal(api.tutorLock(null).off, false);
+  const QC = { findEquation: q => /->/.test(q) ? { text: 'x' } : null, findMr: q => /Mr/.test(q) ? [{}] : [] };
+  assert.match(api.tutorHintExact('balance H2 + O2 -> H2O', QC), /count the atoms/);
+  assert.match(api.tutorHintExact('Mr of CaCO3', QC), /relative atomic masses/);
+  assert.equal(api.tutorHintExact('what is an ion', QC), '');
+  const src = read('freshly/freshly.js');
+  assert.match(src, /else if \(QT && !siteQ && lock\.off\) ans = \{ kind: 'locked'/, 'a locked page gets no chemistry answers');
+  assert.match(src, /!\/\^\(greet\|thanks\|exact\|locked\|hint\|here\)\$\/\.test\(ans\.kind\)/, 'locked and hint answers are never rewritten by the AI');
+  assert.match(read('subjects/chemistry/js/local-tutor.js'), /el\.fab\.style\.display = "none";/, 'the floating Ask Tutor button is not shown');
 });

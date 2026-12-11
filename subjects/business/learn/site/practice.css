@@ -49,3 +49,34 @@
 @media (min-width: 1181px) {
   .bp-case { top: calc(var(--bar, 60px) + 12px); max-height: calc(100vh - var(--bar, 60px) - 24px); }
 }
+
+/* ============ Midnight (html.dark) overrides ============ */
+/* Dark surfaces: bg var(--card), text var(--ink), muted var(--muted), borders var(--line),
+   pressed/on state var(--green) with light text. html.dark prefix raises specificity above
+   the matching light rules; appended last in this file so equal-specificity light rules lose. */
+
+/* layout bar: label text */
+html.dark .bp-layout-label { color: var(--muted); }
+
+/* practice page chips — Split/Stacked toggle (.bp-seg, .bp-layout-btn) */
+html.dark .bp-seg { border-color: var(--line); background: var(--card); }
+html.dark .bp-layout-btn { color: var(--ink); }
+html.dark .bp-layout-btn:hover { background: var(--line); color: var(--ink); }
+html.dark .bp-layout-btn[aria-pressed="true"] { background: var(--green); color: var(--ink); box-shadow: none; }
+
+/* Previous / Next / Random case / Bookmarked only / 0 saved / Show bookmarked list chips (.chip) */
+html.dark .chip { border-color: var(--line); background: var(--card); color: var(--ink); }
+html.dark .chip:hover { border-color: var(--green); color: var(--ink); }
+html.dark .chip.is-on { background: var(--green); color: var(--ink); border-color: var(--green); }
+
+/* case-text box: .bp-case collapsible panel and .bp-case-head button */
+html.dark .bp-case { border-color: var(--line); background: var(--card); box-shadow: 0 8px 22px -16px rgba(0,0,0,.75); }
+html.dark .bp-case-head b { color: var(--ink); }
+html.dark .bp-case-head button { border-color: var(--line); background: var(--card); color: var(--ink); }
+html.dark .bp-case-head button:hover { border-color: var(--green); }
+
+/* tool-page chips / is-on buttons and per-question timer in practice */
+html.dark .wq-timer { border-color: var(--line); background: var(--card); }
+html.dark .bp-t-clock { color: var(--ink); }
+html.dark .bp-t-btn { color: var(--muted); }
+html.dark .bp-t-btn:hover { background: var(--line); color: var(--ink); }

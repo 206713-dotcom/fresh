@@ -1,0 +1,47 @@
+/* Fresh badges (fresh-badges.js): the unlock toast. Loaded only when a badge or certificate is reached. */
+.fb-toast {
+  position: fixed;
+  z-index: 2147483600;
+  left: 50%;
+  top: max(.9rem, env(safe-area-inset-top));
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  width: max-content;
+  max-width: min(26rem, calc(100vw - 1.5rem));
+  padding: .6rem 1.1rem .6rem .6rem;
+  border: 1px solid #e0b85a;
+  border-radius: 1.1rem;
+  background: linear-gradient(115deg, #10251f, #1f3f32 60%, #3b3311);
+  color: #f6efd8;
+  box-shadow: 0 18px 40px -12px #061c2ea8, 0 0 0 4px #e0b85a22;
+  font: 400 .85rem/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
+  text-decoration: none;
+  opacity: 0;
+  transform: translate(-50%, -140%);
+  transition: transform .5s cubic-bezier(.2, 1.3, .3, 1), opacity .3s;
+}
+.fb-toast.is-in { opacity: 1; transform: translate(-50%, 0); }
+.fb-toast-medal { position: relative; display: grid; place-items: center; flex: none; width: 52px; height: 60px; }
+.fb-toast.is-in .fb-toast-medal { animation: fb-pop .7s .15s cubic-bezier(.2, 1.6, .4, 1) both; }
+.fb-toast-text { display: grid; min-width: 0; }
+.fb-toast small { color: #e0b85a; font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.fb-toast b { font-size: 1.02rem; color: #fff; }
+.fb-toast-text span { color: #c3d3c6; }
+.fb-toast-burst { position: absolute; left: 32px; top: 50%; pointer-events: none; }
+.fb-toast-burst i { position: absolute; width: 6px; height: 6px; border-radius: 2px; background: #ffd23f; opacity: 0; }
+.fb-toast-burst i:nth-child(3n) { background: #f6bb83; }
+.fb-toast-burst i:nth-child(3n + 1) { background: #e4eeb2; }
+.fb-toast.is-in .fb-toast-burst i { animation: fb-burst .9s .2s ease-out both; }
+.fb-toast-burst i:nth-child(1) { --dx: -34px; --dy: -30px; } .fb-toast-burst i:nth-child(2) { --dx: 30px; --dy: -34px; }
+.fb-toast-burst i:nth-child(3) { --dx: 40px; --dy: 6px; } .fb-toast-burst i:nth-child(4) { --dx: -42px; --dy: 4px; }
+.fb-toast-burst i:nth-child(5) { --dx: -26px; --dy: 32px; } .fb-toast-burst i:nth-child(6) { --dx: 22px; --dy: 34px; }
+.fb-toast-burst i:nth-child(7) { --dx: 4px; --dy: -42px; } .fb-toast-burst i:nth-child(8) { --dx: -6px; --dy: 40px; }
+.fb-toast-burst i:nth-child(9) { --dx: 46px; --dy: -18px; } .fb-toast-burst i:nth-child(10) { --dx: -46px; --dy: -14px; }
+@keyframes fb-pop { from { transform: scale(.3) rotate(-25deg); } to { transform: none; } }
+@keyframes fb-burst { 0% { opacity: 1; transform: translate(0, 0) rotate(0); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(200deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .fb-toast { transition: opacity .3s; transform: translate(-50%, 0); }
+  .fb-toast.is-in .fb-toast-medal, .fb-toast.is-in .fb-toast-burst i { animation: none; }
+}
+@media print { .fb-toast { display: none; } }

@@ -1,0 +1,80 @@
+/* Fresh Mathematics on phones and iPads. Loaded last (after plain.css and the Fresh header), so it only adjusts layout,
+   tap targets and type sizes; the colours, content and desktop layout are untouched. */
+
+/* ---------- touch screens: 44 px targets, 16 px inputs (iOS Safari zooms into smaller ones) ---------- */
+@media (pointer: coarse) {
+  .bar input, .search input, .filterbar input, .q-in input, .page input[type=text], .page input[type=search], .page input:not([type]), .page select, .page textarea { font-size: 16px !important; }
+  .search input { height: 44px; }
+  .tabs a { min-height: 44px; }
+  .bar .tool { min-height: 44px; min-width: 44px; justify-content: center; }
+  .icon-btn, .bar .icon-btn.snd { width: 44px; height: 44px; }
+  .chip, .btn.small, .btn { min-height: 44px; }
+  .seg button { min-height: 44px; }
+  .rail-box a, .lect-list a, .hm-stages a, .col ol a { min-height: 44px; }
+  .q-in button, .wex-q .chip, .arc-start .btn, .arc-back .chip { min-height: 44px; }
+  /* small inline links get a taller hit area without moving the text */
+  .crumbs a { display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0; }
+  .page h2 > a, .col-head h2 > a, .oly-tag { display: inline-flex; align-items: center; min-height: 44px; margin-block: -6px; }
+  .opts button { min-height: 48px; }
+  input[type=range] { min-height: 32px; }
+}
+
+/* ---------- iPad and small laptops (761-1180 px): the bar becomes two deliberate rows ----------
+   Row 1: stages on the left, search on the right. Row 2: every study tool with its name, evenly spaced. */
+@media (min-width: 761px) and (max-width: 1180px) {
+  .bar { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); align-items: center; column-gap: 8px; row-gap: 8px; padding: 10px max(20px, env(safe-area-inset-right)) 10px max(20px, env(safe-area-inset-left)); }
+  .bar .grow { display: none; }
+  .bar .tabs { grid-column: 1 / span 4; grid-row: 1; margin: 0; justify-self: start; max-width: 100%; }
+  .bar .search { grid-column: 5 / -1; grid-row: 1; max-width: none; min-width: 0; width: 100%; }
+  .bar .tool, .bar .icon-btn.snd { grid-row: 2; justify-self: stretch; }
+  .bar .tool { flex-direction: column; gap: 3px; height: auto; min-height: 52px; padding: 6px 4px; border-radius: 14px; justify-content: center; }
+  .bar .tool span { display: inline !important; font-size: 13px; line-height: 1.1; }
+  .bar .icon-btn.snd { width: 52px; height: 52px; justify-self: center; }
+}
+
+/* ---------- phones (up to 760 px) ---------- */
+@media (max-width: 760px) {
+  /* the bar: search on its own row, the tools in one even row, then the three stages filling the width */
+  .bar { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); align-items: center; gap: 6px 2px; padding: 10px max(10px, env(safe-area-inset-right)) 10px max(10px, env(safe-area-inset-left)); }
+  .bar .grow { display: none; }
+  .bar .search { grid-column: 1 / -1; grid-row: 1; max-width: none; min-width: 0; width: 100%; }
+  .bar .tool, .bar .icon-btn.snd { grid-row: 2; justify-self: center; }
+  .bar .tool { width: 100%; max-width: 48px; padding: 0; }
+  .bar .tool span { display: none; }
+  .bar .tabs { grid-column: 1 / -1; grid-row: 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; max-width: none; overflow: visible; }
+  .bar .tabs a { justify-content: center; padding: 6px 8px; font-size: 15px; }
+  .search .results { left: 0; right: 0; width: auto; max-width: none; }
+
+  /* reading: a little more width for the text, comfortable line length */
+  .lecture { padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); }
+  .sheet { padding: 24px 16px 30px; border-radius: 18px; }
+  .page, .hub { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+  .notes { line-height: 1.6; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; -webkit-overflow-scrolling: touch; }
+  .notes table, .sheet table { display: block; max-width: 100%; overflow-x: auto; }
+
+  /* type: nothing that carries meaning below 14 px */
+  .lect-list b, .lect-list i, .lect-list span { font-size: 14px; }
+  .lcard li, .lcard-foot, .lcard-foot span, .q-top i, .q-meta i, .pr-code, .pr-stat, .form-item i, .def-item i, .wex-a b, .wex-q .chip, .hm-row .chip, .sec-chips .chip, .q-in .chip, .seg button { font-size: 14px; }
+  .page h2 small, .topic-main h2 small, .col-head p, .hm-stage span, .oly-tag, .oly-unit span, .crumbs, .crumbs a { font-size: 14px; }
+  .tr-bar small, .rec-nums span, .record small { font-size: 13px; }
+  .call .lbl, .lbl, .page-head .kicker, .kicker { font-size: 12.5px; }
+  .wex-why summary, details summary { font-size: 14px; }
+}
+@media (max-width: 380px) {
+  .bar .tabs a { font-size: 14px; padding: 6px 4px; gap: 5px; }
+  .sheet { padding: 22px 14px 28px; }
+}
+
+/* ---------- landscape phones: short screens ---------- */
+@media (max-height: 500px) and (orientation: landscape) {
+  .bar { row-gap: 4px; padding-top: 6px; padding-bottom: 6px; }
+  .bar .tool { flex-direction: row; min-height: 44px; padding: 0; }
+  .bar .tool span { display: none !important; }
+  .bar .icon-btn.snd { width: 44px; height: 44px; }
+  .film { max-width: min(100%, calc((100svh - 150px) * 16 / 9 + 32px)); margin-left: auto; margin-right: auto; }
+  .lt-pop-card { max-height: calc(100svh - 24px); overflow: auto; }
+}
+
+/* touch: the pop-up close button is finger-sized */
+@media (pointer: coarse) { .lt-pop .lt-pop-x { min-width: 44px; min-height: 44px; } }

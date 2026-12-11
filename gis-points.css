@@ -68,6 +68,31 @@ html.fresh-tuck .gisp-floating { transform: translateY(calc(100% + 40px)); opaci
 .gisp-balance > div { padding: .75rem; border: 1px solid #d0ebe0; border-radius: .75rem; background: #eaf8f1; }
 .gisp-balance span, .gisp-balance strong, .gisp-dialog small { display: block; }
 .gisp-balance strong { color: #124b38; font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+/* the Shop and Trophies buttons in the panel; the Shop one shows the student's avatar (fresh-shop.js) */
+.gisp-links { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; margin-top: .7rem; }
+.gisp-shop {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  min-width: 0;
+  padding: .45rem .7rem .45rem .45rem;
+  border: 1px solid #93cbb7;
+  border-radius: .85rem;
+  background: linear-gradient(100deg, #1d3d31, #2a5242);
+  color: #f3f6ea;
+  text-decoration: none;
+  transition: transform .15s, box-shadow .15s;
+}
+.gisp-trophies { background: linear-gradient(100deg, #5a3f0c, #8a6416); border-color: #e0b85a; }
+.gisp-shop:hover { box-shadow: 0 6px 18px #0a27243a; }
+.gisp-avatar, .gisp-avatar.fa { display: block; flex: none; width: 52px; height: 52px; border-radius: .65rem; background: #e4eeb21f; --fa-size: 52px; }
+.gisp-cup { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: .65rem; background: #ffe5961f; color: #ffe596; }
+.gisp-shop-text { flex: 1; min-width: 0; }
+.gisp-shop b { display: block; font-size: 1rem; }
+.gisp-dialog .gisp-shop small { color: #c3d3c6; font-size: .74rem; line-height: 1.25; }
+.gisp-dialog .gisp-trophies small { color: #f1dfb0; }
+@media (prefers-reduced-motion: no-preference) { .gisp-shop:hover { transform: translateY(-1px); } }
+@media (max-width: 380px) { .gisp-links { grid-template-columns: 1fr; } }
 .gisp-views { display: flex; gap: .4rem; margin: .9rem 0 .55rem; }
 .gisp-views button {
   padding: .42rem .68rem;
@@ -116,3 +141,21 @@ html.fresh-tuck .gisp-floating { transform: translateY(calc(100% + 40px)); opaci
 
 /* touch: the dialog close button at full finger size */
 @media (pointer: coarse) { .gisp-close { width: 44px; height: 44px; } }
+
+/* touch screens of every size (phones, iPads): full finger-size targets on the button and inside the dialog */
+@media (pointer: coarse) {
+  .gisp-button.gisp-floating { min-height: 44px; font-size: .875rem; }
+  .gisp-views button { min-height: 44px; padding-inline: .85rem; font-size: .875rem; }
+  .gisp-dialog footer a { display: inline-flex; align-items: center; min-height: 44px; }
+  .gisp-dialog p > a[data-gisp-earn] { display: inline-block; padding-block: .6rem; }
+  .gisp-subject-table th a { display: flex; align-items: center; min-height: 44px; }
+  .gisp-subject-table th small { margin-top: -.45rem; padding-bottom: .3rem; }
+  .gisp-subject-table td { vertical-align: middle; }
+  .gisp-practice { min-height: 44px; }
+}
+/* phones: the small print in the dialog a little larger */
+@media (max-width: 560px) {
+  .gisp-subject-table { font-size: .875rem; }
+  .gisp-subject-table thead th, .gisp-subject-table small, .gisp-dialog .gisp-earlier, .gisp-dialog li small, .gisp-dialog footer { font-size: .8125rem; }
+  .gisp-dialog { padding: 1.1rem 1rem; }
+}

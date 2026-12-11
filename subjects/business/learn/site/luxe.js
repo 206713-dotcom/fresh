@@ -90,6 +90,8 @@
   try { seen = sessionStorage.getItem('lx-intro') === '1'; } catch (e) { }
   var hsh = (location.hash || '').replace('#', '');
   if (reduce || seen || (hsh && hsh !== 'start')) return;
+  // one entrance only: the shared EcBiz film (cities and trade, ../../ecbiz-intro.js) is Business's intro now, so this older skyline stays off
+  if (document.querySelector('script[src*="ecbiz-intro.js"]')) return;
   try { sessionStorage.setItem('lx-intro', '1'); } catch (e) { }
 
   var VW = window.innerWidth || 1200, VH = window.innerHeight || 800;
@@ -216,7 +218,7 @@
     oy.appendChild(it); ox.appendChild(oy); add(ox);
   }
 
-  var TERMS = ['Added value', 'Break-even', 'Cash flow', 'Economies of scale', 'Market segmentation', 'Stakeholders', 'Motivation', 'Market share', 'Exchange rates', 'Product life cycle', 'Gross profit', 'Lean production', 'Interest rates', 'Sole trader', 'Price elasticity', 'Branding'];
+  var TERMS = ['Added value', 'Break-even', 'Cash flow', 'Economies of scale', 'Market segmentation', 'Stakeholders', 'Motivation', 'Market share', 'Exchange rates', 'Product life cycle', 'Gross profit', 'Lean production', 'Interest rates', 'Sole trader', 'Market research', 'Branding'];
   var tape = TERMS.map(function (t, i) { return '<span><i class="' + (i % 3 === 1 ? 'dn' : 'up') + '"></i>' + t + '</span>'; }).join('');
   var word = 'EcBiz'.split('').map(function (ch, i) { return '<span style="--i:' + i + '">' + ch + '</span>'; }).join('');
 

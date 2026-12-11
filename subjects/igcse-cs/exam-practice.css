@@ -75,3 +75,101 @@ body:has(.page-igcse) .side-bottom .fresh-python-back { display: none; }
 .cs-flowchart .cs-flow-branch { grid-column: auto; width: 100%; }
 .cs-flowchart .cs-flow-branch select { width: 100%; }
 .cs-flowchart .cs-flow-branch + .cs-flow-terminal::before { content: none; }
+
+.cs-igcse .cs-practice { padding-block-start: 0; }
+.cs-practice .cs-card { color: #192e28; }
+.cs-practice .cs-card > p { margin-block: .6rem 1rem; }
+.cs-practice :is(.cs-tabs a, .cs-action) { min-height: 44px; }
+.cs-practice .cs-controls { margin-block: .5rem; }
+.cs-practice .cs-controls label { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.cs-practice .cs-controls input[type="number"] { width: 7rem; margin: 0; }
+.cs-practice .cs-card pre { color: #192e28; }
+
+/* Use the same editor colours and typography as the revision workspace. */
+.cs-igcse .cs-desk-launch {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(.8rem, 3vw, 1.5rem);
+  margin-block: 1.2rem 2rem;
+  padding: clamp(1rem, 3vw, 1.55rem);
+  border: 1px solid #2e4a50;
+  border-radius: 1.15rem;
+  background: var(--c-editor-bg);
+  color: #fff;
+  box-shadow: 0 12px 30px -22px #0b1020;
+  text-decoration: none;
+}
+.cs-igcse .cs-desk-launch:hover { border-color: var(--c-mint-ink); box-shadow: 0 10px 25px -15px #08755a; }
+.cs-desk-launch strong, .cs-desk-launch small { display: block; }
+.cs-desk-launch strong { font: 700 clamp(1.1rem, 3vw, 1.45rem)/1.25 var(--c-mono); }
+.cs-desk-launch small { margin-top: .35rem; color: #c6cfdf; font-size: .95rem; }
+.cs-desk-icon, .cs-desk-arrow { color: var(--c-mint); font: 700 1.2rem var(--c-mono); }
+.cs-desk-icon { padding: .65rem; background: #16283c; border: 1px solid #3e6967; border-radius: .7rem; }
+.cs-igcse .cs-hero { background: var(--c-editor-bg); border: 1px solid #2b3750; }
+.cs-igcse .cs-hero h1 { font-family: var(--c-mono); }
+.cs-igcse .cs-hero > p:first-child { color: var(--c-mint); font: 700 .8rem var(--c-mono); }
+.cs-igcse .cs-hero > p:last-child { color: #c6cfdf; max-width: 62ch; }
+
+.cs-desk-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .8rem;
+  margin-block: 1rem;
+  padding: .8rem 1rem;
+  background: #fff;
+  border: 1px solid var(--c-line);
+  border-radius: .75rem;
+}
+.cs-desk-settings label { font-weight: 700; }
+.cs-desk-settings select { padding: .45rem .65rem; min-height: 44px; border: 1px solid #8290a4; border-radius: .45rem; background: #fff; color: var(--c-ink); font: inherit; }
+.cs-desk-settings p { margin: 0; color: var(--c-muted); font-size: .9rem; }
+
+.cs-igcse .cs-tabs a { background: #fff; color: var(--c-ink); border-color: var(--c-line); }
+.cs-igcse .cs-tabs a:is(:hover, [aria-current]) { background: #dcfbef; color: #075941; border-color: #55a78d; }
+.cs-igcse .cs-practice .cs-card { background: #fff; border-color: var(--c-line); color: var(--c-ink); }
+.cs-igcse .cs-card :is(h2,h3) { font-family: var(--c-mono); }
+.cs-igcse .cs-action { background: var(--c-editor-2); color: #fff; border-color: #41506b; }
+.cs-igcse .cs-action:hover:not(:disabled) { background: #203857; }
+.cs-igcse .cs-card pre { background: var(--c-editor); color: #e0ecfa; }
+.cs-igcse .cs-output { max-width: min(100%, 24rem); font-family: var(--c-mono); background: #f4f7fc; }
+
+.cs-editor { overflow: hidden; margin-block: 1rem; border: 1px solid #41506b; border-radius: .8rem; background: var(--c-editor); color: #e0ecfa; }
+.cs-editor-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; padding: .6rem .75rem; background: var(--c-editor-2); }
+.cs-editor-language { margin-inline-end: auto; color: var(--c-mint); font: 700 .85rem var(--c-mono); }
+.cs-editor-tools button { min-height: 44px; border: 1px solid #647595; border-radius: .4rem; padding: .3rem .55rem; background: transparent; color: #edf6ff; font: inherit; cursor: pointer; }
+.cs-editor-tools button:hover { background: #243552; }
+.cs-editor > label { padding: .7rem .8rem; }
+.cs-igcse .cs-editor textarea.cs-code {
+  margin-block: .45rem 0;
+  min-height: 15rem;
+  background: #0b1020;
+  color: #e0ecfa;
+  caret-color: var(--c-mint);
+  border-color: #647595;
+  font-family: var(--c-mono);
+  line-height: 1.6;
+  tab-size: 4;
+}
+
+.cs-question-tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: end;
+  gap: .65rem 1rem;
+  padding: .7rem .85rem;
+  border: 1px solid var(--c-line);
+  border-radius: .65rem;
+  background: #f6f8fb;
+}
+.cs-question-tools :is(select, .cs-controls) { margin-block-end: 0; }
+.cs-question-tools .cs-controls { align-items: end; }
+.cs-question-tools .cs-controls label { display: grid; }
+.cs-question-tools .cs-controls input[type="number"] { min-height: 44px; }
+.cs-question-position { margin-block: .75rem 1rem; color: var(--c-muted); font: 650 .85rem var(--c-mono); }
+
+@media (min-width: 561px) {
+  .cs-igcse .cs-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cs-igcse .cs-tabs a { display: grid; place-items: center; text-align: center; }
+}

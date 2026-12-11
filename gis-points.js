@@ -1,3 +1,46 @@
+// Page-view counts for Fresh with GoatCounter (gisfresh.goatcounter.com): no cookies and no personal data.
+// Only on the live site.
+(() => {
+  if (!/^(www\.)?gisfresh\.me$/.test(location.hostname)) return;
+  if (document.querySelector('script[data-goatcounter]')) return;
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://gc.zgo.at/count.js';
+  s.dataset.goatcounter = 'https://gisfresh.goatcounter.com/count';
+  (document.head || document.documentElement).appendChild(s);
+})();
+
+// Shop themes (shop.html): a theme the student bought and wears recolours Fresh. Set here, in the page head, so the
+// first frame already has it. With the default theme nothing is added at all.
+(() => {
+  const css = new URL("fresh-themes.css?v=2", document.currentScript.src).href;
+  const themes = ["ocean", "sunset", "lavender", "sakura", "aurora", "xmas", "frost", "candy", "gold"];
+  // Quilio's header stays exactly as it is, and Blueprint has its own shop themes: the Fresh theme leaves both alone
+  const own = /\/subjects\/(chemistry|design-and-technology)\//.test(location.pathname);
+  // apply() shows the theme the student wears; apply("xmas") shows another one for a moment (trying it on in the Shop)
+  function apply(preview) {
+    let theme = typeof preview === "string" ? preview : "";
+    if (typeof preview !== "string") try {
+      const shop = JSON.parse(localStorage.getItem("fresh:shop:v1"));
+      const id = shop && shop.equipped && shop.equipped.theme;
+      if (typeof id === "string" && Array.isArray(shop.owned) && shop.owned.includes(id)) theme = id.replace(/^theme-/, "");
+    } catch {}
+    const root = document.documentElement;
+    if (own || !themes.includes(theme)) { delete root.dataset.freshTheme; return; }
+    root.dataset.freshTheme = theme;
+    if (!document.querySelector("link[data-fresh-themes]")) {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = css;
+      link.dataset.freshThemes = "";
+      (document.head || root).append(link);
+    }
+  }
+  window.FreshTheme = {apply};
+  apply();
+  window.addEventListener("storage", event => { if (event.key === "fresh:shop:v1" || event.key === null) apply(); });
+})();
+
 (() => {
   "use strict";
   const key = "fresh:gis-points:v1";
@@ -17,6 +60,7 @@
     ["biology", "Biology", "biology.html", "Complete a revision lesson"],
     ["chemistry", "Chemistry", "chemistry.html", "Mark a lecture done"],
     ["physics", "Physics", "physics.html", "Mark a topic understood"],
+    ["coordinated-science", "Coordinated Science", "coordinated-science/", "Answer a Coordinated Science question", "IGCSE Coordinated Science"],
     ["computer-science", "Computer Science", "igcse-cs/", "Answer an IGCSE Computer Science question", "PyQuest", "IGCSE Computer Science"],
     ["design-and-technology", "Design & Technology", "design-and-technology/", "Answer a question or finish a lesson in Blueprint", "RM Revise", "Design and Technology", "Blueprint"],
     ["geography", "Geography", "geography.html", "Complete a quick practice"],
@@ -180,8 +224,23 @@
   window.FreshPoints = {
     key, changeEvent, transaction, earn, mountReview,
     balance: () => readWallet().balance,
-    hasClaim: (subject, claim) => readWallet().claims.includes(subject + "/" + claim)
+    hasClaim: (subject, claim) => readWallet().claims.includes(subject + "/" + claim),
+    subjects: subjects.map(([id, name]) => ({id, name}))
   };
+  // Badges (fresh-badges.js) are checked whenever points change: the file is fetched the first time that happens
+  let badgeScript = null, badgeTimer = 0;
+  function checkBadges() {
+    clearTimeout(badgeTimer);
+    badgeTimer = setTimeout(() => {
+      if (window.FreshBadges) { window.FreshBadges.check().catch(() => {}); return; }
+      if (badgeScript || window.top !== window) return;
+      badgeScript = document.createElement("script");
+      badgeScript.src = new URL("fresh-badges.js?v=1", home).href;
+      badgeScript.addEventListener("load", () => window.FreshBadges && window.FreshBadges.check().catch(() => {}), {once: true});
+      (document.head || document.documentElement).append(badgeScript);
+    }, 600);
+  }
+  window.addEventListener(changeEvent, checkBadges);
   window.addEventListener("storage", event => {
     if (event.key === key || event.key === null) window.dispatchEvent(new Event(changeEvent));
   });
@@ -223,7 +282,17 @@
         <div><span>Available</span><strong data-gisp-balance>0</strong></div>
         <div><span>Earned on Fresh</span><strong data-gisp-earned>0</strong></div>
       </div>
-      <p>Earn points across Fresh and use your shared balance in subject shops. <a data-gisp-earn>How to earn GIS Points →</a></p>
+      <div class="gisp-links">
+        <a class="gisp-shop" data-gisp-shop>
+          <span class="gisp-avatar" data-gisp-avatar aria-hidden="true"></span>
+          <span class="gisp-shop-text"><b>Shop</b><small>Avatar, pets and themes</small></span>
+        </a>
+        <a class="gisp-shop gisp-trophies" data-gisp-trophies>
+          <span class="gisp-cup" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4a3 3 0 0 0 3 4.5M17 5h3a3 3 0 0 1-3 4.5M12 13v4M8.5 21h7M9.5 17h5v4h-5z"/></svg></span>
+          <span class="gisp-shop-text"><b>Trophies</b><small>Badges and certificates</small></span>
+        </a>
+      </div>
+      <p>Earn points across Fresh and spend your shared balance in the Shop or in subject shops. <a data-gisp-earn>How to earn GIS Points →</a></p>
       <div class="gisp-views" role="group" aria-label="Points views">
         <button type="button" data-gisp-toggle="subjects" aria-pressed="true" aria-controls="gisp-by-subject">By subject</button>
         <button type="button" data-gisp-toggle="activity" aria-pressed="false" aria-controls="gisp-activity">Recent activity</button>
@@ -244,6 +313,21 @@
     document.body.append(dialog);
     dialog.querySelector("[data-gisp-subjects]").href = new URL("#subjects", home);
     dialog.querySelector("[data-gisp-earn]").href = new URL("points.html#ways-to-earn", home);
+    dialog.querySelector("[data-gisp-shop]").href = new URL("shop.html", home);
+    dialog.querySelector("[data-gisp-trophies]").href = new URL("me.html", home);
+    // the avatar in the Shop button: fresh-shop.js is only fetched the first time the panel opens
+    let shopScript = null;
+    function showAvatar() {
+      const host = dialog.querySelector("[data-gisp-avatar]");
+      const draw = () => { try { window.FreshShop.avatar(host, null, {motion: "none"}); } catch {} };
+      if (window.FreshShop) return draw();
+      if (!shopScript) {
+        shopScript = document.createElement("script");
+        shopScript.src = new URL("fresh-shop.js?v=2", home).href;
+        (document.head || document.documentElement).append(shopScript);
+      }
+      shopScript.addEventListener("load", draw, {once: true});
+    }
 
     const totalsBody = dialog.querySelector("[data-gisp-totals]");
     const totalsCells = subjects.map(([id, name, url, activity]) => {
@@ -308,8 +392,8 @@
       dialog.querySelector("[data-gisp-history]").replaceChildren(...rows);
     }
 
-    button.addEventListener("click", () => { dialog.showModal(); render(); });
-    for (const link of dialog.querySelectorAll("[data-gisp-subjects], [data-gisp-earn]")) {
+    button.addEventListener("click", () => { dialog.showModal(); render(); showAvatar(); });
+    for (const link of dialog.querySelectorAll("[data-gisp-subjects], [data-gisp-earn], [data-gisp-shop], [data-gisp-trophies]")) {
       link.addEventListener("click", () => dialog.close());
     }
     window.addEventListener(changeEvent, render);
@@ -348,7 +432,7 @@
   if (!walletOnly && window.top === window && !document.getElementById("freshly-boot")) {
     const helper = document.createElement("script");
     helper.id = "freshly-boot";
-    helper.src = new URL("freshly/freshly.js?v=9", home).href;
+    helper.src = new URL("freshly/freshly.js?v=12", home).href;
     (document.head || document.documentElement).append(helper);
   }
 

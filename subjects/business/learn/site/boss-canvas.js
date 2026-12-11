@@ -33,6 +33,7 @@
   var MASTERY_DAYS = 2;
   var JETPACK_COST = 200;
   var JETPACK_SECONDS = 3;
+  var JETPACK_HOLD_MS = 1000;
   var REVIVE_REQUIRED = 10;
   var FLAG_MAX_TRACKED = 500;
   var FLAG_MAX_NOTE = 240;
@@ -41,11 +42,17 @@
   var GROUND_Y = 230;
   var CANVAS_W = 760;
   var CANVAS_H = 270;
+  var BOSS_X = CANVAS_W - 110;    /* where the boss stands */
+  var BOSS_Y = GROUND_Y - 85;
+  var BOSS_LUNGE_MS = 620;        /* wind-up + lunge when the boss fires */
+  var BOSS_OUTRO_MS = 1200;       /* defeat / victory animation after the fight ends */
 
   /* Verified on disk: all three files exist in subjects/business/assets/.
-   * These URLs are correct relative to subjects/business/learn/index.html. */
+   * These URLs are correct relative to subjects/business/learn/index.html.
+   * The Kraken is the cut-out (transparent background, cropped to the character); the painted
+   * 1536x1024 original is never loaded, so the boss can never appear as a rectangle again. */
   var ART = {
-    kraken: '../assets/boss-kraken-CYEgYL7e.webp',
+    kraken: '../assets/boss-kraken-cut.webp',
     desk: '../assets/study-desk-CKSFKB68.webp',
     session: '../assets/study-session-CoD4ngfB.webp'
   };
@@ -103,16 +110,10 @@
       description: 'Zero damage taken. You are the examiner now.' }
   ];
 
+  /* One character: the student's own Fresh avatar from the main site (see placeAvatar).
+     The paid emoji skins were removed — the avatar is what the student wears. */
   var CHARACTERS = [
-    { id: 'custom', name: 'Custom Scholar', icon: '\uD83E\uDDD1\u200D\uD83C\uDF93', cost: 0, flip: false, custom: true },
-    { id: 'dino', name: 'Dino Scholar', icon: '\uD83E\uDD96', cost: 0, flip: true },
-    { id: 'knight', name: 'Business Knight', icon: '\uD83E\uDD40', cost: 30, flip: true },
-    { id: 'analyst', name: 'Chief Financial Mage', icon: '\uD83E\uDDD9\u200D♂️', cost: 80, flip: true },
-    { id: 'cyber', name: 'Audit Cyborg', icon: '\uD83E\uDD16', cost: 150, flip: false },
-    { id: 'lion', name: 'Audit Lion', icon: '\uD83E\uDD81', cost: 220, flip: true },
-    { id: 'phoenix', name: 'Phoenix Rising Intern', icon: '\uD83E\uDD85', cost: 260, flip: true },
-    { id: 'phantom', name: 'Cambridge Phantom', icon: '\uD83D\uDC7B', cost: 380, flip: true },
-    { id: 'dean', name: 'The Dean', icon: '\uD83C\uDF93', cost: 520, flip: true }
+    { id: 'custom', name: 'Your avatar', icon: '\uD83E\uDDD1\u200D\uD83C\uDF93', cost: 0, flip: false, custom: true },
   ];
 
   var AMMO_LADDER = [
@@ -320,6 +321,11 @@
     '.bb-hero-art{position:absolute;inset:0;background:url("' + ART.session + '") center 38%/cover no-repeat;opacity:.22;pointer-events:none}',
     '.bb-hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(19,44,39,.88),rgba(19,44,39,.55) 60%,rgba(43,92,70,.7))}',
     '.bb-hero>*{position:relative;z-index:1}',
+    '.bb-hero-boss{position:absolute;right:26px;top:50%;transform:translateY(-50%);z-index:2;display:grid;justify-items:center;gap:4px;width:230px;padding:18px 16px;border-radius:18px;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--bb-boss,#6fd3b0) 26%,transparent),rgba(8,24,19,.55) 70%);border:1px solid rgba(246,241,223,.16);text-align:center}',
+    '.bb-hero-boss-ico{font-size:64px;line-height:1;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}',
+    '.bb-hero-boss b{font:600 14px/1.2 var(--display,inherit);color:#fff}',
+    '.bb-hero-boss small{font:400 11.5px/1.3 var(--display,inherit);color:#cfe0d2}',
+    '.bb-hero-boss-hp{margin-top:2px;font:600 11px var(--display,inherit);letter-spacing:.08em;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.28);color:#e9f5d8}',
     '.bb-hero p{margin:0 0 4px;font:500 12px var(--display,inherit);letter-spacing:.16em;color:#d9eca6}',
     '.bb-hero h1{margin:0 0 8px;font:300 clamp(30px,4vw,48px)/1.05 var(--display,inherit)}',
     '.bb-hero div.bb-lead{max-width:56ch;color:#dbe9dc;font:400 16px/1.5 var(--body,inherit)}',
@@ -402,10 +408,104 @@
     '.bb-lives{color:#9b2c23}',
     '.bb-arena-wrap{position:relative;margin-top:12px;overflow:hidden;border:1px solid #3f3f46;border-radius:16px;background:#090f19}',
     '.bb-canvas{display:block;width:100%;height:auto;touch-action:none;outline:none}',
+    /* The player is the student's Fresh avatar from the main site, a real DOM box sitting
+       over the canvas (fresh-shop.js draws it in CSS, not pixels), moved every frame.
+       Two classes: fresh-avatar.css sets .fa{position:relative} and is injected later. */
+    /* The arena backdrop is the same near-black gradient on all six stages, so the player
+       carries its own light: a white rim that follows the avatar's real silhouette (the
+       canvas halo behind it is drawn by drawPlayerGlow). */
+    '.bb-arena-wrap .bb-avatar{position:absolute;left:0;top:0;z-index:2;pointer-events:none;transform-origin:50% 50%;will-change:transform;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;filter:drop-shadow(0 0 5px rgba(255,255,255,.65)) drop-shadow(0 0 2px rgba(255,255,255,.45))}',
+    '.bb-arena-wrap .bb-avatar[hidden]{display:none}',
+    /* the boss stands on the right, so the player squares up to it instead of facing the camera */
+    '.bb-arena-wrap .bb-avatar .fa-stage{transform:rotateX(-6deg) rotateY(46deg)}',
+    /* the character stands on the arena floor: the canvas draws its ground shadow, so the
+       avatar's own soft ellipse (which belongs to the shop tile) is switched off here */
+    '.bb-arena-wrap .bb-avatar .fa-shadow{display:none}',
+    /* ---- player limb animation (arms, legs, head, body, pet) ------------------------------
+       Each limb hangs from a 0x0 joint group (fa-arm-l/r at the shoulder, fa-leg-l/r at the
+       hip, fa-hg at the neck, fa-pet beside the feet), so a rotation turns it on the joint.
+       Poses are declared flat so they survive prefers-reduced-motion; the looping motion is
+       added again only when motion is welcome. */
+    '.bb-arena-wrap .bb-avatar[data-anim="run"] .fa-leg-l{rotate:x 22deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="run"] .fa-leg-r{rotate:x -22deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="run"] .fa-arm-l{rotate:x -28deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="run"] .fa-arm-r{rotate:x 28deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="jump"] .fa-leg-l{rotate:x 36deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="jump"] .fa-leg-r{rotate:x 24deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="jump"] .fa-arm-l{rotate:z 134deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="jump"] .fa-arm-r{rotate:z -134deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="shoot"] .fa-arm-r{rotate:z -104deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="shoot"] .fa-arm-l{rotate:x -16deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="hit"] .fa-arm-l{rotate:z 56deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="hit"] .fa-arm-r{rotate:z -56deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="hit"] .fa-hg{rotate:x -15deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="win"] .fa-arm-l{rotate:z 148deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="win"] .fa-arm-r{rotate:z -148deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="lose"] .fa-rig{rotate:z 12deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="lose"] .fa-hg{rotate:x 22deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="lose"] .fa-arm-l{rotate:z 7deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="lose"] .fa-arm-r{rotate:z -7deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="lose"] .fa-leg-l{rotate:x -8deg}',
+    '.bb-arena-wrap .bb-avatar[data-anim="lose"] .fa-leg-r{rotate:x 8deg}',
+    '@media (prefers-reduced-motion: no-preference){' +
+      '.bb-arena-wrap .bb-avatar .fa-eye{animation:bb-fa-blink 4.8s infinite}' +
+      '.bb-arena-wrap .bb-avatar .fa-eye-r{animation-delay:.12s}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="idle"] .fa-stage{animation:bb-fa-idle 3.2s ease-in-out infinite}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="idle"] .fa-body{animation:bb-fa-breathe 3.2s ease-in-out infinite}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="idle"] .fa-arm-l{animation:bb-fa-sway 3.4s ease-in-out infinite}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="idle"] .fa-arm-r{animation:bb-fa-sway 3.4s ease-in-out infinite reverse}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="idle"] .fa-hg{animation:bb-fa-nod 4.6s ease-in-out infinite}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="idle"] .fa-pet{animation:bb-fa-pet 2.6s ease-in-out infinite}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="run"] .fa-stage{animation:bb-fa-runbob .52s ease-in-out infinite}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="run"] .fa-leg-l{animation:bb-fa-leg .52s ease-in-out infinite}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="run"] .fa-leg-r{animation:bb-fa-leg .52s ease-in-out infinite reverse}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="run"] .fa-arm-l{animation:bb-fa-armswing .52s ease-in-out infinite reverse}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="run"] .fa-arm-r{animation:bb-fa-armswing .52s ease-in-out infinite}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="run"] .fa-pet{animation:bb-fa-pet .52s ease-in-out infinite}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="jump"] .fa-stage{animation:bb-fa-tuck .55s ease-out}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="shoot"] .fa-arm-r{animation:bb-fa-recoil .3s ease-out}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="shoot"] .fa-stage{animation:bb-fa-kick .3s ease-out}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="hit"] .fa-stage{animation:bb-fa-flinch .45s ease-out}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="hit"] .fa-rig{animation:bb-fa-reel .45s ease-out}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="win"] .fa-stage{animation:bb-fa-hop 1.1s ease-in-out infinite}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="win"] .fa-arm-l{animation:bb-fa-cheer-l .9s ease-in-out infinite}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="win"] .fa-arm-r{animation:bb-fa-cheer-r .9s ease-in-out infinite}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="win"] .fa-pet{animation:bb-fa-pet .7s ease-in-out infinite}' +
+      '.bb-arena-wrap .bb-avatar[data-anim="lose"] .fa-stage{animation:bb-fa-slump 1s ease-out both}' +
+    '}',
+    '@keyframes bb-fa-idle{0%,100%{translate:0 0}50%{translate:0 calc(var(--u) * -.55)}}',
+    '@keyframes bb-fa-breathe{0%,100%{scale:1 1 1}50%{scale:1.02 1.04 1}}',
+    '@keyframes bb-fa-sway{0%,100%{rotate:x -7deg}50%{rotate:x 9deg}}',
+    '@keyframes bb-fa-nod{0%,100%{rotate:z -3deg}50%{rotate:z 3deg}}',
+    '@keyframes bb-fa-pet{0%,60%,100%{transform:translateY(0)}75%{transform:translateY(calc(var(--u) * -1.2))}}',
+    '@keyframes bb-fa-blink{0%,92%,100%{scale:1 1}95%{scale:1 .1}}',
+    '@keyframes bb-fa-runbob{0%,100%{translate:0 0}50%{translate:0 calc(var(--u) * -.75)}}',
+    '@keyframes bb-fa-leg{0%,100%{rotate:x 24deg}50%{rotate:x -24deg}}',
+    '@keyframes bb-fa-armswing{0%,100%{rotate:x -30deg}50%{rotate:x 30deg}}',
+    '@keyframes bb-fa-tuck{0%{translate:0 0}45%{translate:0 calc(var(--u) * -.9)}100%{translate:0 0}}',
+    '@keyframes bb-fa-recoil{0%{rotate:z -104deg}30%{rotate:z -130deg}100%{rotate:z -104deg}}',
+    '@keyframes bb-fa-kick{0%,100%{translate:0 0}40%{translate:calc(var(--u) * -.55) 0}}',
+    '@keyframes bb-fa-flinch{0%,100%{translate:0 0}25%{translate:calc(var(--u) * -1.3) calc(var(--u) * .3)}60%{translate:calc(var(--u) * .5) 0}}',
+    '@keyframes bb-fa-reel{0%,100%{rotate:z 0deg}30%{rotate:z -9deg}}',
+    '@keyframes bb-fa-hop{0%,100%{translate:0 0}50%{translate:0 calc(var(--u) * -1.7)}}',
+    '@keyframes bb-fa-cheer-l{0%,100%{rotate:z 148deg}50%{rotate:z 116deg}}',
+    '@keyframes bb-fa-cheer-r{0%,100%{rotate:z -148deg}50%{rotate:z -116deg}}',
+    '@keyframes bb-fa-slump{0%{translate:0 0}100%{translate:0 calc(var(--u) * 1.4)}}',
+    /* the info bar shows the student's own face instead of the old scholar emoji */
+    '.bb-face-slot{display:inline-flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px;overflow:hidden;border-radius:50%;background:rgba(19,44,39,.08)}',
+    '.bb-face-slot .fa{--fa-size:42px;transform:translateY(-8px)}',
+    '.bb-face-slot .fa-stage{transform:rotateX(-6deg) rotateY(0deg)!important}',
+    /* shown only when the avatar cannot paint, so the row never looks broken */
+    '.bb-face-empty{display:block;margin:2px auto 0}',
+    '.bb-arena-wrap.bb-paused .bb-avatar *{animation-play-state:paused!important}',
     '.bb-canvas:focus-visible{outline:2px solid #38bdf8;outline-offset:-3px}',
     '.bb-floats{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:20;overflow:hidden}',
     '.bb-float{position:absolute;font:800 14px var(--display,inherit);text-shadow:0 2px 4px #000}',
     '.bb-jetstat{position:absolute;top:10px;left:10px;z-index:10;pointer-events:none}',
+    /* On a phone the jetpack chip is 87% of the arena width and sits exactly over the player's
+       head: at 390px the avatar box is 38..122px and the chip covered all of it, so a jump put
+       the character behind the status text. Keep it in the top-right corner instead. */
+    '@media (max-width:620px){.bb-arena-wrap .bb-jetstat{left:auto;right:8px;max-width:58%;font-size:11px;line-height:1.3}}',
     '.bb-jetstat span{display:inline-block;padding:4px 10px;border:1px solid #155e75;border-radius:999px;background:rgba(8,47,73,.7);color:#a5f3fc;font:700 11px var(--mono,inherit)}',
     '.bb-overlay{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;color:#fff;background:rgba(0,0,0,.86)}',
     '.bb-overlay[hidden],.bb-arena-wrap[hidden]{display:none}',
@@ -487,7 +587,7 @@
     /* Reduced motion: no flashing, pulsing or parallax; the game loop still runs. */
     '.bb-root.bb-reduce *,.bb-root.bb-reduce *:before,.bb-root.bb-reduce *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}',
     '@media (prefers-reduced-motion:reduce){.bb-root *,.bb-root *:before,.bb-root *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}',
-    '@media (max-width:620px){.bb-hero{padding:22px}.bb-panel{padding:15px}.bb-opts{grid-template-columns:1fr}.bb-controls{grid-template-columns:repeat(2,1fr)}.bb-enemy-hp{text-align:left}}'
+    '@media (max-width:620px){.bb-hero{padding:22px}.bb-hero-boss{display:none}.bb-panel{padding:15px}.bb-opts{grid-template-columns:1fr}.bb-controls{grid-template-columns:repeat(2,1fr)}.bb-enemy-hp{text-align:left}}'
   ].join('\n');
 
   var styleAdded = false;
@@ -635,6 +735,8 @@
       id: entry.id, question: entry.question, options: entry.options,
       correctIndex: entry.correctIndex, chapter: entry.chapter, unit: entry.unit,
       explanation: entry.explanation, reason: entry.reason || '',
+      optionKeys: entry.optionKeys || [], reasons: entry.reasons || [],
+      correctReason: entry.correctReason || '',
       difficulty: entry.difficulty, missedAt: now(),
       missCount: toInt(old.missCount, 0) + 1
     };
@@ -681,7 +783,17 @@
             if (item && item.correctAnswer == null && item.options && item.correctOption) {
               item.correctAnswer = item.options[item.correctOption];
             }
-            if (item && item.question) out.push(item);
+            if (!item || !item.question) continue;
+            /* Every boss card must show the question's own four options. A bank
+             * entry that cannot supply them is dropped here, once, rather than
+             * borrowing text from another question at pick time. */
+            if (!ownOptions(item)) {
+              if (typeof console !== 'undefined' && console.warn) {
+                console.warn('Boss bank: skipping ' + (item.id || '?') + ' — needs four usable options');
+              }
+              continue;
+            }
+            out.push(item);
           }
         }
         return out;
@@ -759,29 +871,17 @@
     for (i = 0; i < order.length; i++) out.push(tally[order[i]]);
     return out;
   }
-  function buildDistractors(st, target) {
-    var bank = st.bank || [], same = [], diff = [], other = [], i;
-    for (i = 0; i < bank.length; i++) {
-      var it = bank[i];
-      if (it.id === target.id || it.correctAnswer === target.correctAnswer) continue;
-      other.push(it);
-      if (it.chapter === target.chapter) same.push(it); else diff.push(it);
-    }
-    same = shuffle(same); diff = shuffle(diff);
-    var picked = [], j, val;
-    for (j = 0; j < same.length && picked.length < 2; j++) {
-      val = same[j].correctAnswer;
-      if (val && picked.indexOf(val) === -1) picked.push(val);
-    }
-    for (j = 0; j < diff.length && picked.length < 3; j++) {
-      val = diff[j].correctAnswer;
-      if (val && picked.indexOf(val) === -1) picked.push(val);
-    }
-    while (picked.length < 3 && other.length) {
-      val = other[Math.floor(Math.random() * other.length)].correctAnswer;
-      if (val && picked.indexOf(val) === -1) picked.push(val);
-    }
-    return picked.slice(0, 3);
+  /* The question's own four options, keyed as in the bank. Returns null when
+   * the entry cannot supply four non-empty options and a matching correct
+   * option, so the caller never has to invent one. */
+  function ownOptions(item) {
+    var src = (item && item.options) || {};
+    var keys = Object.keys(src).filter(function (k) { return String(src[k] || '').trim(); });
+    if (keys.length !== 4) return null;
+    if (!item || keys.indexOf(item.correctOption) === -1) return null;
+    var texts = [], i;
+    for (i = 0; i < keys.length; i++) texts.push(src[keys[i]]);
+    return { keys: keys, texts: texts };
   }
   function pickQuestion(st, difficulty) {
     var filter = st.filter, wrong = loadBossWrong();
@@ -821,11 +921,34 @@
     }
     if (!target) return null;
 
+    var own = ownOptions(target);
+    if (!own) {
+      /* Defensive only: loadBank() already removed such entries. */
+      if (typeof console !== 'undefined' && console.warn) {
+        console.warn('Boss battle: refusing question without four options — ' + (target.id || '?'));
+      }
+      return null;
+    }
     st.recent = (recent.concat([target.id])).slice(-6);
-    var options = shuffle([target.correctAnswer].concat(buildDistractors(st, target)));
-    var correctIndex = options.indexOf(target.correctAnswer);
-    if (correctIndex < 0) { options = [target.correctAnswer, '', '', '']; correctIndex = 0; }
     var exp = target.explanation || {};
+    var distractorReasons = exp.distractor_reasons || {};
+    var order = [], idx, slot, key;
+    for (idx = 0; idx < own.keys.length; idx++) order.push(idx);
+    order = shuffle(order);
+    var options = [], optionKeys = [], reasons = [], correctIndex = -1;
+    for (slot = 0; slot < order.length; slot++) {
+      idx = order[slot];
+      key = own.keys[idx];
+      options.push(own.texts[idx]);
+      optionKeys.push(key);
+      if (key === target.correctOption) {
+        correctIndex = slot;
+        reasons.push(exp.correct_reason || '');
+      } else {
+        reasons.push(distractorReasons[key] || '');
+      }
+    }
+    if (correctIndex < 0) return null;
     return {
       id: target.id,
       questionNumber: target.questionNumber || target.id,
@@ -835,6 +958,8 @@
       correctIndex: correctIndex,
       explanation: 'Cambridge Mark Scheme: "' + target.correctAnswer + '"',
       reason: exp.correct_reason || '',
+      optionKeys: optionKeys,
+      reasons: reasons,
       unit: target.section || '',
       difficulty: difficulty,
       item: target
@@ -980,17 +1105,22 @@
   }
   function cleanup(st) {
     st.destroyed = true;
+    if (st.game) jumpEnd(st);
     stopLoop(st);
+    stopOutro(st);
     clearQuestionTimer(st);
     clearFloats(st);
     closeFlagDialog(st, true);
     if (st.controlsCleanup) { st.controlsCleanup(); st.controlsCleanup = null; }
     if (st.pointsCleanup) { st.pointsCleanup(); st.pointsCleanup = null; }
+    if (st.avatarCleanup) { st.avatarCleanup(); st.avatarCleanup = null; }
     if (st.motionCleanup) { st.motionCleanup(); st.motionCleanup = null; }
     st.game = null;
   }
   function showScreen(st, screen) {
+    if (st.game) jumpEnd(st);
     stopLoop(st);
+    stopOutro(st);
     clearQuestionTimer(st);
     clearFloats(st);
     closeFlagDialog(st, true);
@@ -1071,6 +1201,13 @@
       '<p>IGCSE BUSINESS</p><h1 id="bb-lobby-title">Boss Battle</h1>' +
       '<div class="bb-lead">Dodge attacks and answer Business questions to deal damage and earn GIS Points.</div>' +
       '<button type="button" class="bb-cta" data-act="start">' + ico('swords', 19) + ' Start battle ' + ico('arrow-right', 18) + '</button>' +
+      '</div>' +
+      /* F5: the right half of the hero used to be empty. Show the boss you are
+         about to fight: its portrait, name, title and HP. */
+      '<div class="bb-hero-boss" aria-hidden="true" style="--bb-boss:' + esc(boss.color || '#6fd3b0') + '">' +
+      '<span class="bb-hero-boss-ico">' + esc(boss.icon || '') + '</span>' +
+      '<b>' + esc(boss.name || 'Boss') + '</b><small>' + esc(boss.title || '') + '</small>' +
+      '<span class="bb-hero-boss-hp">' + esc(boss.maxHp) + ' HP</span>' +
       '</div></section>');
 
     if (st.bankError) {
@@ -1103,7 +1240,6 @@
     out.push('</div><p class="bb-hint">' + esc(diff.description) + '</p>');
     out.push('<div class="bb-sel-match"><span>' + esc(boss.icon) + ' <strong>' + esc(boss.name) + '</strong></span><span>' + boss.maxHp + ' HP</span></div>');
     out.push('<div class="bb-lobby-actions">' +
-      '<button type="button" class="bb-btn" data-act="wardrobe">' + ico('palette', 15) + ' Wardrobe</button>' +
       (st.stage > 1 ? '<button type="button" class="bb-btn" data-act="boss" data-stage="1">' + ico('rotate', 15) + ' Select Stage 1</button>' : '') +
       '<button type="button" class="bb-btn" data-act="review">' + ico('clipboard-list', 15) + ' Review mistakes (' + reviewList().length + ')</button>' +
       '</div></section></div>');
@@ -1164,7 +1300,7 @@
     storeSet('boss_ammo', v);
   }
   function getArmour() { return findById(ARMOUR, storeGet('armour_id', 'starter')) || ARMOUR[0]; }
-  function getChar() { return findById(CHARACTERS, storeGet('char_id', 'custom')) || CHARACTERS[0]; }
+  function getChar() { return CHARACTERS[0]; }   /* one character now: the student's Fresh avatar */
   function hasJetpack() { return storeGet('jetpack_unlocked', false) === true; }
   function studyBonus() {
     var subs = storeGet('submissions', []);
@@ -1179,6 +1315,7 @@
   }
 
   function startBattle(st, stage, diffId, continueRun) {
+    if (st.game) jumpEnd(st);
     if (!st.bank.length) {
       st.bankError = 'The question bank is not available yet — the fight needs questions.';
       showScreen(st, 'lobby');
@@ -1208,8 +1345,9 @@
       player: { x: 80, y: 190, vy: 0, isJumping: false, width: 38, height: 48, rotation: 0 },
       lastQuestion: now(), lastBossAttack: now(),
       invincibleUntil: 0, shake: 0, flash: 0,
+      startedAt: now(), hitUntil: 0, lungeUntil: 0, endedAt: 0,
       jetpackActive: false, jetpackEnd: 0, jetpackCooldownEnd: 0,
-      holdStart: 0, holdTriggered: false, pendingSalvo: 0,
+      holdStart: 0, holdTriggered: false, holdSource: '', pendingSalvo: 0,
       question: null, selected: -1, qTimer: 0, feedback: null, pendingAction: null,
       state: 'playing', pausedAt: 0, lastHud: 0,
       sky: null, floor: null
@@ -1257,6 +1395,23 @@
     st.ctx = st.canvas ? st.canvas.getContext('2d') : null;
     if (!st.ctx) return;
     getArt();
+    /* the player character is the main site's avatar: fetch it once the arena exists */
+    withShop(function () { paintAvatar(st); });
+    /* the worn look changes in the main site's shop: repaint when this tab hears about it
+       (fresh:shop-change) or when another tab writes it (storage) */
+    function repaintAvatar() {
+      if (!st.avatarPainted) return;
+      st.avatarPainted = false;
+      paintAvatar(st);
+      paintFace(st);
+    }
+    function onShopStorage(e) { if (!e.key || e.key === 'fresh:shop:v1') repaintAvatar(); }
+    window.addEventListener('fresh:shop-change', repaintAvatar);
+    window.addEventListener('storage', onShopStorage);
+    st.avatarCleanup = function () {
+      window.removeEventListener('fresh:shop-change', repaintAvatar);
+      window.removeEventListener('storage', onShopStorage);
+    };
     var sky = st.ctx.createLinearGradient(0, 0, CANVAS_W, GROUND_Y);
     sky.addColorStop(0, '#090f19'); sky.addColorStop(1, '#280d1a');
     var floor = st.ctx.createLinearGradient(0, GROUND_Y, 0, CANVAS_H);
@@ -1268,13 +1423,23 @@
      * pen and mouse without any extra libraries. */
     function down(e) {
       if (e.currentTarget.setPointerCapture) { try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {} }
-      jumpStart(st);
+      jumpStart(st, 'canvas');
     }
-    function up() { jumpEnd(st); }
+    function up() { jumpEnd(st, 'canvas'); }
+    function jetDown(e) {
+      var node = e.target && e.target.closest ? e.target.closest('[data-act="jetpack"]') : null;
+      if (!node || node.disabled) return;
+      if (node.setPointerCapture) { try { node.setPointerCapture(e.pointerId); } catch (err) {} }
+      e.preventDefault();
+      startJetpackHold(st, 'button');
+    }
+    function jetUp() { jumpEnd(st, 'button'); }
     canvas.addEventListener('pointerdown', down);
     canvas.addEventListener('pointerup', up);
     canvas.addEventListener('lostpointercapture', up);
     canvas.addEventListener('pointercancel', up);
+    st.content.addEventListener('pointerdown', jetDown);
+    st.content.addEventListener('lostpointercapture', jetUp);
 
     var onKeyDown = function (e) { handleKeyDown(st, e); };
     var onKeyUp = function (e) { handleKeyUp(st, e); };
@@ -1282,6 +1447,8 @@
     var onBlur = function () { jumpEnd(st); };
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
+    window.addEventListener('pointerup', jetUp);
+    window.addEventListener('pointercancel', jetUp);
     window.addEventListener('blur', onBlur);
     document.addEventListener('visibilitychange', onVis);
     st.controlsCleanup = function () {
@@ -1289,8 +1456,12 @@
       canvas.removeEventListener('pointerup', up);
       canvas.removeEventListener('lostpointercapture', up);
       canvas.removeEventListener('pointercancel', up);
+      st.content.removeEventListener('pointerdown', jetDown);
+      st.content.removeEventListener('lostpointercapture', jetUp);
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('pointerup', jetUp);
+      window.removeEventListener('pointercancel', jetUp);
       window.removeEventListener('blur', onBlur);
       document.removeEventListener('visibilitychange', onVis);
     };
@@ -1308,9 +1479,9 @@
       var flying = g.jetpackActive && now() < g.jetpackEnd;
       var cool = Math.max(0, Math.ceil((g.jetpackCooldownEnd - now()) / 1000));
       jet = '<button type="button" data-act="jetpack" class="kbd-jet"' + (flying || cool > 0 ? ' disabled' : '') +
-        ' title="Activate 3-second sustained rocket flight (Hold Space or click)">' + ico('rocket', 14) +
+        ' title="Shift fires instantly; Space, W, J, arena or this button hold for 1 second">' + ico('rocket', 14) +
         '<span>' + (flying ? 'FLYING (' + Math.max(0, (g.jetpackEnd - now()) / 1000).toFixed(1) + 's)'
-          : cool > 0 ? 'Cooldown (' + cool + 's)' : '🚀 JETPACK (Hold Space)') + '</span></button>';
+          : cool > 0 ? 'Cooldown (' + cool + 's)' : '🚀 JETPACK (Hold 1s)') + '</span></button>';
     } else {
       jet = '<button type="button" data-act="buyjet" class="kbd-jet" title="Purchase Quantum Jetpack for ' + JETPACK_COST + ' GIS Points">' +
         ico('rocket', 14) + '<span>Get Jetpack (' + JETPACK_COST + '✦)</span></button>';
@@ -1373,7 +1544,7 @@
         '<span>' + (isQuestion ? 'Question round' : 'Next question in ' + eta + 's') + '</span></div></div>');
 
     out.push('<div class="bb-player"><div class="bb-player-id">' +
-      '<span aria-hidden="true">' + esc(char.icon) + '</span><div><b>' + esc(char.name) + '</b>' +
+      '<span class="bb-face-slot" data-bb-face aria-hidden="true"></span><div><b>' + esc(char.name) + '</b>' +
       '<small>(' + esc(armour.name) + ' · takes ' + armour.damagePerHit + ' dmg) · HP: ' + g.playerHp + ' / ' + g.maxPlayerHp + '</small></div></div>' +
       '<div class="bb-player-meta"><div class="bb-player-hp" aria-label="Player health"><i style="width:' + hpPct + '%"></i></div>' +
       '<span>Ammo: ' + g.ammo + '/' + g.maxAmmo + '</span>' +
@@ -1383,6 +1554,12 @@
 
     var hudHtml = out.join('');
     if (hudHtml !== st._hudHtml) { bar.innerHTML = hudHtml; st._hudHtml = hudHtml; }
+    /* the info bar shows a small face crop of the student's own avatar, not the old emoji */
+    var faceSlot = bar.querySelector('[data-bb-face]');
+    if (faceSlot) {
+      faceSlot.appendChild(faceHost(st));
+      if (!st.facePainted) withShop(function () { paintFace(st); });
+    }
     var jetHost = st.content.querySelector('#eb-jetstat');
     if (jetHost) {
       var jetHtml = '';
@@ -1391,7 +1568,7 @@
         var cool = Math.max(0, Math.ceil((g.jetpackCooldownEnd - now()) / 1000));
         jetHtml = '<span>' + (flying
           ? '🚀 JETPACK ACTIVE: ' + Math.max(0, (g.jetpackEnd - now()) / 1000).toFixed(1) + 's'
-          : cool > 0 ? '⏳ Thruster cool: ' + cool + 's' : 'Jetpack ready [Shift / W]') + '</span>';
+          : cool > 0 ? '⏳ Thruster cool: ' + cool + 's' : 'Jetpack ready [Shift instant · Space hold 1s]') + '</span>';
       }
       if (jetHtml !== st._jetHtml) { jetHost.innerHTML = jetHtml; st._jetHtml = jetHtml; }
     }
@@ -1574,12 +1751,13 @@
         '<div class="bb-overlay-actions">' +
           '<button type="button" data-act="ascend" class="bb-btn main">Ascend to Stage ' + (g.stage + 1) + ' (Harder Boss) ' + ico('chevron-right', 15) + '</button>' +
           '<button type="button" data-act="retry" class="bb-btn">↺ Replay Stage ' + g.stage + '</button>' +
-          '<button type="button" data-act="wardrobe" class="bb-btn">Spend GIS Points in Wardrobe 🎨</button>' +
           '</div></div>';
     }
 
     qbox.innerHTML = qhtml;
     box.innerHTML = html;
+    /* the card is only on screen when it has something to say (pause, defeat, victory) */
+    box.hidden = !html;
     var wrap = st.content.querySelector('#eb-arena');
     if (wrap) { if (questionRound) wrap.setAttribute('hidden', 'hidden'); else wrap.removeAttribute('hidden'); }
     syncControls(st);
@@ -1665,16 +1843,31 @@
   /* Controls                                                             */
   /* ------------------------------------------------------------------ */
 
-  function jumpStart(st) {
+  function startShiftJetpack(st) {
     var g = st.game;
-    if (!g || g.state !== 'playing') return;
-    if (!g.holdStart) { g.holdStart = now(); g.holdTriggered = false; handleJump(st); }
+    if (!g || g.state !== 'playing' || g.holdStart || g.jetpackActive) return;
+    g.holdTriggered = true;
+    g.holdSource = 'shift';
+    handleJetpack(st);
   }
-  function jumpEnd(st) {
+  function startJetpackHold(st, source) {
+    var g = st.game;
+    if (!g || g.state !== 'playing' || g.holdStart) return false;
+    g.holdStart = now();
+    g.holdTriggered = false;
+    g.holdSource = source || 'key';
+    return true;
+  }
+  function endJetpackHold(st, source) {
     var g = st.game;
     if (!g) return;
-    g.holdStart = 0; g.holdTriggered = false;
+    if (source && g.holdSource && g.holdSource !== source) return;
+    g.holdStart = 0; g.holdTriggered = false; g.holdSource = '';
   }
+  function jumpStart(st, source) {
+    if (startJetpackHold(st, source || 'key')) handleJump(st);
+  }
+  function jumpEnd(st, source) { endJetpackHold(st, source); }
   function handleJump(st) {
     var g = st.game;
     if (!g || g.state !== 'playing') return;
@@ -1687,6 +1880,7 @@
     if (g.ammo <= 0) { addFloat(st, 'NO AMMO! Press [R] to Refill 🎯', 150, 100, '#fbbf24'); return; }
     g.ammo--;
     var p = g.player;
+    st.shootUntil = now() + 300;   /* the avatar raises an arm at the boss */
     g.shots.push({ x: p.x + p.width, y: p.y + 18, vx: 14, color: '#38bdf8', id: Math.random() });
     sShoot(st);
     renderHud(st);
@@ -1740,19 +1934,24 @@
     if (g.state !== 'playing') return;
     if (target && target.closest && target.closest('button, a')) return;
     if (e.code === 'Space' || e.code === 'ArrowUp') {
-      e.preventDefault(); jumpStart(st);
+      e.preventDefault();
+      if (!e.repeat) jumpStart(st, 'key');
     } else if (e.code === 'KeyF' && !e.repeat) {
       e.preventDefault(); handleShoot(st);
     } else if (e.code === 'KeyR' && !e.repeat) {
       e.preventDefault(); handleRefill(st);
-    } else if ((e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyW' || e.code === 'KeyJ') && !e.repeat) {
-      e.preventDefault(); handleJetpack(st);
+    } else if ((e.code === 'ShiftLeft' || e.code === 'ShiftRight') && !e.repeat) {
+      e.preventDefault(); startShiftJetpack(st);
+    } else if ((e.code === 'KeyW' || e.code === 'KeyJ') && !e.repeat) {
+      e.preventDefault(); startJetpackHold(st, 'thrust');
     } else if (e.code === 'Escape' || e.code === 'KeyP') {
       e.preventDefault(); pauseBattle(st);
     }
   }
   function handleKeyUp(st, e) {
-    if (e.code === 'Space' || e.code === 'ArrowUp') jumpEnd(st);
+    if (e.code === 'Space' || e.code === 'ArrowUp') jumpEnd(st, 'key');
+    else if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') jumpEnd(st, 'shift');
+    else if (e.code === 'KeyW' || e.code === 'KeyJ') jumpEnd(st, 'thrust');
   }
   function addFloat(st, text, x, y, color) {
     var host = st.content && st.content.querySelector('#eb-floats');
@@ -1778,6 +1977,213 @@
   /* ------------------------------------------------------------------ */
   /* Canvas loop and sprites                                              */
   /* ------------------------------------------------------------------ */
+
+  /* The arena backdrop is drawn by the battle loop and again by the short outro that plays
+     after the fight ends (the loop stops then, but the characters still have to finish their
+     victory and defeat animation). */
+  function drawArenaBackdrop(st, ctx, ts, reduce) {
+    var g = st.game;
+    if (!g) return;
+    ctx.fillStyle = g.sky; ctx.fillRect(0, 0, CANVAS_W, GROUND_Y);
+    ctx.fillStyle = g.floor; ctx.fillRect(0, GROUND_Y, CANVAS_W, CANVAS_H - GROUND_Y);
+    /* study-desk.webp: faint arena backdrop; parallax only when motion is allowed. */
+    if (hasImage(art.desk)) {
+      var dx = reduce ? 0 : (ts / 60) % 18;
+      ctx.save(); ctx.globalAlpha = 0.16;
+      ctx.drawImage(art.desk, -dx, 0, CANVAS_W + 18, GROUND_Y);
+      ctx.restore();
+    }
+    ctx.strokeStyle = 'rgba(244,117,129,0.22)'; ctx.lineWidth = 1;
+    var off = reduce ? 0 : (ts / 20) % 30;
+    for (var i = -30; i < CANVAS_W + 30; i += 30) {
+      ctx.beginPath(); ctx.moveTo(i - off, GROUND_Y); ctx.lineTo(i - off - 25, CANVAS_H); ctx.stroke();
+    }
+    ctx.strokeStyle = '#ef647c'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, GROUND_Y); ctx.lineTo(CANVAS_W, GROUND_Y); ctx.stroke();
+  }
+
+  /* A soft halo and a light rim behind the player. The arena backdrop is the same near-black
+     gradient on every stage, and several shop colours are near black too, so the character
+     carries its own light. Cheap on purpose: one radial gradient and one stroke, no
+     shadowBlur, nothing to reset afterwards. */
+  function drawPlayerGlow(ctx, p, bodyH) {
+    var cx = p.x + p.width / 2, feet = p.y + p.height;
+    /* the light belongs to the drawn figure, not to the empty top of the .fa box */
+    var fh = Math.max(p.height, (bodyH || p.height) * AVATAR_FIGURE);
+    var rx = Math.max(12, p.width * 0.95), ry = Math.max(12, fh * 0.62);
+    var cy = feet - fh * 0.5;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(1, ry / rx);
+    var grd = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+    grd.addColorStop(0, 'rgba(255,255,255,0.16)');
+    grd.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = grd;
+    ctx.beginPath(); ctx.arc(0, 0, rx, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    /* rim: a light edge around the body box, so the silhouette reads against the floor */
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+    ctx.lineWidth = 1.5;
+    var rw = p.width + 4, rh = fh + 4;
+    ctxRoundRect(ctx, cx - rw / 2, feet - rh + 2, rw, rh, Math.min(rw, rh) * 0.32);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  /* The player: the student's own Fresh avatar, drawn as DOM over the canvas, plus its
+     ground shadow. The limb animation runs in CSS (see ensureStyle) from data-anim. */
+  function drawPlayer(st, ctx, g, ts, t, reduce, flying) {
+    var p = g.player;
+    var k = avatarScale(st);
+    var size = avatarFit(st, p);          /* px: the one number the transform and --fa-size share */
+    var bodyH = size / k;                 /* the same box in canvas units */
+    /* behind the body, and before anything is placed, so a broken stylesheet still leaves
+       a lit figure on the floor rather than a capsule */
+    drawPlayerGlow(ctx, p, bodyH);
+    ctx.save();
+    ctx.translate(p.x + p.width / 2, p.y + p.height / 2);
+    ctx.rotate(p.rotation);
+    /* Invincibility flash after a hit: short blink that always ends at full alpha.
+       The DOM avatar's opacity is controlled by placeAvatar and restored to 1 once
+       invincibility ends; the canvas blink only affects canvas-drawn fallbacks. */
+    if (t < g.invincibleUntil) ctx.globalAlpha = reduce ? 0.6 : (Math.sin(t / 40) > 0 ? 0.35 : 0.85);
+    var bob = p.isJumping || reduce ? 0 : Math.sin(ts / 80) * 2;
+    /* the player is the student's Fresh avatar; the drawn scholar is the fallback for the
+       moments before fresh-shop.js has loaded, and for a stylesheet that never arrived */
+    var drawn = placeAvatar(st, p, bob, true, t < g.invincibleUntil, size);
+    var scholar = false;
+    if (!drawn) { drawScholar(ctx, bob, (bodyH * AVATAR_FIGURE) / SCHOLAR_UNITS, p.height / 2); scholar = true; }
+    var body = drawn || scholar;
+    var jet = false;
+    /* the jetpack is worn on the body: on its own it is a capsule floating over the floor,
+       which is exactly what the player looked like when the avatar failed to paint */
+    if (body && hasJetpack()) { drawJetpack(ctx, bob, flying, reduce); jet = true; }
+    ctx.restore();
+    /* record the last draw for the battle test harness */
+    st.playerLastDraw = {
+      drawn: drawn,
+      scholar: scholar,
+      halo: true,
+      body: body,
+      jetpack: jet,
+      avatarPx: drawn ? size : 0,
+      arenaH: (st.canvas && st.canvas.clientHeight) || CANVAS_H,
+      alpha: (t < g.invincibleUntil) ? 0.45 : 1,
+      x: p.x, y: p.y, w: p.width, h: p.height,
+      pose: drawn ? (st.avatarAnim || 'idle') : 'scholar',
+      inside: p.x >= 0 && p.x + p.width <= CANVAS_W && p.y >= 0 && p.y + p.height <= CANVAS_H
+    };
+    var altitude = Math.max(0, GROUND_Y - p.height - p.y);
+    var shadowScale = Math.max(0.28, 1 - altitude / 180);
+    ctx.save();
+    ctx.fillStyle = 'rgba(0,0,0,' + (0.35 * shadowScale).toFixed(2) + ')';
+    ctx.beginPath();
+    ctx.ellipse(p.x + p.width / 2, GROUND_Y + 4, 16 * shadowScale, 5 * shadowScale, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.restore();
+  }
+
+  /* Boss pose for this frame: entrance drop, idle breathing and sway, wind-up lunge when it
+     fires, a shake while it is being hit, and the defeat collapse. Pure maths on one sprite,
+     so it costs nothing and holds 60fps. */
+  function bossPose(g, t, reduce) {
+    var a = { x: 0, y: 0, rot: 0, scale: 1, alpha: 1, flash: false };
+    if (!g) return a;
+    if (!reduce) {
+      var age = t - (g.startedAt || t);
+      if (age < 650) {
+        var e = clamp(age / 650, 0, 1), ease = 1 - Math.pow(1 - e, 3);
+        a.scale = 0.55 + 0.45 * ease;
+        a.y = -22 * (1 - ease);
+        a.alpha = 0.15 + 0.85 * ease;
+      }
+      a.y += Math.sin(t / 640) * 3.4;
+      a.rot = Math.sin(t / 1450) * 0.05;
+      a.scale *= 1 + Math.sin(t / 900) * 0.014;
+      if (g.lungeUntil && g.lungeUntil > t) {
+        var k = clamp(1 - (g.lungeUntil - t) / BOSS_LUNGE_MS, 0, 1);
+        var punch = Math.sin(k * Math.PI);
+        a.x = -30 * punch; a.rot -= 0.1 * punch; a.scale *= 1 + 0.06 * punch;
+      }
+      if (g.flash > 0 || (g.hitUntil && g.hitUntil > t)) {
+        a.x += Math.sin(t / 22) * 5;
+        a.rot += Math.sin(t / 18) * 0.05;
+      }
+    }
+    a.flash = g.flash > 0;
+    if (g.state === 'victory') {
+      var dead = clamp((t - (g.endedAt || t)) / 900, 0, 1);
+      a.scale *= 1 - 0.88 * dead;
+      a.rot += reduce ? 0 : dead * Math.PI * 1.7;
+      a.alpha = 1 - dead;
+      a.y += dead * 12;
+    } else if (g.state === 'gameover') {
+      var loom = clamp((t - (g.endedAt || t)) / 900, 0, 1);
+      if (!reduce) a.scale *= 1 + 0.08 * loom;
+    }
+    return a;
+  }
+
+  /* The boss is a character on its own: the cut-out (or the drawn glyph for the bosses that
+     have no artwork) with a soft ground shadow under it. Never a rectangular picture. */
+  function drawBoss(st, ctx, g, ts, t, reduce) {
+    var a = bossPose(g, t, reduce);
+    var useArt = g.stage % BOSSES.length === 1 && hasImage(art.kraken);
+    var groundY = GROUND_Y + 2;
+    var sc = Math.max(0.35, a.scale);
+
+    ctx.save();
+    ctx.fillStyle = 'rgba(0,0,0,' + (0.34 * a.alpha * sc).toFixed(2) + ')';
+    ctx.beginPath();
+    ctx.ellipse(BOSS_X + a.x, groundY + 4, 62 * sc, 9 * sc, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    ctx.globalAlpha = a.alpha;
+    ctx.translate(BOSS_X + a.x, groundY + a.y);
+    ctx.rotate(a.rot);
+    ctx.scale(a.scale, a.scale);
+    if (a.flash) ctx.filter = 'brightness(2.4) saturate(.35)';
+    if (useArt) {
+      var nw = art.kraken.naturalWidth || 1, nh = art.kraken.naturalHeight || 1;
+      var bh = 146, bw = bh * nw / nh;
+      if (bw > 220) { bw = 220; bh = bw * nh / nw; }   /* never spill out of the arena */
+      ctx.drawImage(art.kraken, -bw / 2, -bh, bw, bh);
+    } else {
+      ctx.font = '92px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      ctx.fillText(g.boss.icon, 0, 0);
+    }
+    ctx.restore();
+    if (g.flash > 0) g.flash--;
+  }
+
+  /* After victory or defeat the fight loop stops, but the characters still finish their pose.
+     This short loop keeps drawing the scene for BOSS_OUTRO_MS, then hands over to the overlay. */
+  function startOutro(st) {
+    stopLoop(st);
+    var g = st.game, canvas = st.canvas, ctx = st.ctx;
+    if (!g || !canvas || !ctx || st.destroyed) return;
+    stopOutro(st);
+    var end = now() + BOSS_OUTRO_MS;
+    function step(ts) {
+      st.outro = 0;
+      var gg = st.game;
+      if (!gg || st.destroyed || st.screen !== 'battle') return;
+      var t = now();
+      ctx.save();
+      drawArenaBackdrop(st, ctx, ts, st.reduce);
+      drawPlayer(st, ctx, gg, ts, t, st.reduce, false);
+      drawBoss(st, ctx, gg, ts, t, st.reduce);
+      ctx.restore();
+      if (t < end) st.outro = requestAnimationFrame(step);
+    }
+    st.outro = requestAnimationFrame(step);
+  }
+  function stopOutro(st) {
+    if (st.outro) { cancelAnimationFrame(st.outro); st.outro = 0; }
+    if (st.outroTimer) { clearTimeout(st.outroTimer); st.outroTimer = 0; }
+  }
 
   function startLoop(st) {
     var g = st.game;
@@ -1808,27 +2214,12 @@
     } else g.shake = 0;
     if (g.ghostHp > g.bossHp) g.ghostHp = Math.max(g.bossHp, g.ghostHp - 1.8 * dt);
 
-    ctx.fillStyle = g.sky; ctx.fillRect(0, 0, CANVAS_W, GROUND_Y);
-    ctx.fillStyle = g.floor; ctx.fillRect(0, GROUND_Y, CANVAS_W, CANVAS_H - GROUND_Y);
-    /* study-desk.webp: faint arena backdrop; parallax only when motion is allowed. */
-    if (hasImage(art.desk)) {
-      var dx = reduce ? 0 : (ts / 60) % 18;
-      ctx.save(); ctx.globalAlpha = 0.16;
-      ctx.drawImage(art.desk, -dx, 0, CANVAS_W + 18, GROUND_Y);
-      ctx.restore();
-    }
-    ctx.strokeStyle = 'rgba(244,117,129,0.22)'; ctx.lineWidth = 1;
-    var off = reduce ? 0 : (ts / 20) % 30;
-    for (i = -30; i < CANVAS_W + 30; i += 30) {
-      ctx.beginPath(); ctx.moveTo(i - off, GROUND_Y); ctx.lineTo(i - off - 25, CANVAS_H); ctx.stroke();
-    }
-    ctx.strokeStyle = '#ef647c'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(0, GROUND_Y); ctx.lineTo(CANVAS_W, GROUND_Y); ctx.stroke();
+    drawArenaBackdrop(st, ctx, ts, reduce);
 
     var p = g.player;
     var flying = g.jetpackActive && t < g.jetpackEnd;
     if (g.jetpackActive && !flying) { g.jetpackActive = false; g.jetpackCooldownEnd = t + 7000; }
-    if (g.holdStart && !g.holdTriggered && t - g.holdStart >= 260) {
+    if (g.holdStart && !g.holdTriggered && t - g.holdStart > JETPACK_HOLD_MS) {
       g.holdTriggered = true;
       if (hasJetpack()) handleJetpack(st);
       else addFloat(st, '🚀 Hold to Fly! Get Jetpack in Shop (' + JETPACK_COST + '✦)', p.x, p.y - 25, '#fbbf24');
@@ -1847,46 +2238,20 @@
         p.y = GROUND_Y - p.height; p.vy = 0; p.isJumping = false; p.rotation = 0;
       } else p.rotation = p.vy * 0.03;
     }
+    /* the avatar runs whenever its feet actually move (walk cycle); the arena keeps p.x fixed
+       today, so this also feeds the run-in on entrance */
+    if (st.lastPX != null && Math.abs(p.x - st.lastPX) > 0.05) st.moveUntil = t + 160;
+    st.lastPX = p.x;
 
-    ctx.save();
-    ctx.translate(p.x + p.width / 2, p.y + p.height / 2);
-    ctx.rotate(p.rotation);
-    /* Invincibility is shown as a steady dim sprite under reduced motion. */
-    if (t < g.invincibleUntil) ctx.globalAlpha = reduce ? 0.6 : (Math.sin(t / 40) > 0 ? 0.35 : 0.85);
-    var bob = p.isJumping || reduce ? 0 : Math.sin(ts / 80) * 2;
-    var character = getChar();
-    if (character.custom) drawScholar(ctx, bob);
-    else {
-      if (character.flip) ctx.scale(-1, 1);
-      ctx.font = '38px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(character.icon, 0, bob);
-    }
-    if (hasJetpack()) drawJetpack(ctx, bob, flying, reduce);
-    ctx.restore();
-    var altitude = Math.max(0, GROUND_Y - p.height - p.y);
-    var shadowScale = Math.max(0.28, 1 - altitude / 180);
-    ctx.save();
-    ctx.fillStyle = 'rgba(0,0,0,' + (0.35 * shadowScale).toFixed(2) + ')';
-    ctx.beginPath();
-    ctx.ellipse(p.x + p.width / 2, GROUND_Y + 4, 16 * shadowScale, 5 * shadowScale, 0, 0, Math.PI * 2);
-    ctx.fill(); ctx.restore();
+    drawPlayer(st, ctx, g, ts, t, reduce, flying);
 
-    var bossX = CANVAS_W - 95;
-    var bossY = GROUND_Y - 85 + (reduce ? 0 : Math.sin(ts / 250) * 8);
-    ctx.save();
-    /* Hit flash is disabled under prefers-reduced-motion. */
-    if (g.flash > 0 && !reduce) { ctx.shadowColor = '#ffffff'; ctx.shadowBlur = 25; }
-    if (g.flash > 0) g.flash--;
-    if (g.stage % BOSSES.length === 1 && hasImage(art.kraken)) {
-      ctx.drawImage(art.kraken, bossX - 68, bossY - 34, 136, 136);
-    } else {
-      ctx.font = '68px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(g.boss.icon, bossX, bossY + 30);
-    }
-    ctx.restore();
+    drawBoss(st, ctx, g, ts, t, reduce);
+
+    var bossX = BOSS_X, bossY = BOSS_Y;
 
     if (t - g.lastBossAttack >= g.cadence()) {
       g.lastBossAttack = t;
+      g.lungeUntil = t + BOSS_LUNGE_MS;
       sBossAttack(st);
       spawnAttack(st);
       if (g.diff === 'nightmare' && Math.random() < 0.2) g.pendingSalvo = t + 1400;
@@ -1909,6 +2274,7 @@
             pHurt.y < bHit.y + bHit.h && pHurt.y + pHurt.h > bHit.y) {
           g.attacks.splice(i, 1);
           g.invincibleUntil = t + 850;
+          st.hitUntil = t + 520;   /* the avatar flinches */
           sHit(st);
           var armour = getArmour(), dmg = armour.damagePerHit;
           if (g.playerHp - dmg > 0) {
@@ -1951,7 +2317,7 @@
         sBossHurt(st);
         var hitDamage = Math.round(18 * studyBonus().damage);
         g.bossHp = Math.max(0, g.bossHp - hitDamage);
-        g.flash = reduce ? 0 : 3; g.score += 35;
+        g.flash = reduce ? 0 : 3; g.hitUntil = t + 280; g.score += 35;
         addFloat(st, '-' + hitDamage + ' Hit!', bossX - 20, bossY - 20, '#38bdf8');
         if (g.bossHp <= 0) { finishStage(st); ctx.restore(); return; }
         continue;
@@ -2021,7 +2387,301 @@
     ctx.lineTo(x, y + rr); ctx.quadraticCurveTo(x, y, x + rr, y);
     ctx.closePath();
   }
-  function drawScholar(ctx, bob) {
+  /* ------------------------------------------------------------------ */
+  /* The player is the student's Fresh avatar from the main site          */
+  /* ------------------------------------------------------------------ */
+  /* fresh-shop.js turns any host element into the avatar the student wears, and injects
+     fresh-avatar.css itself. It sits at the repo root, above the subject folders, and is
+     fetched the first time a battle arena opens — never on a plain page load. */
+  var SHOP_SRC = '../../../fresh-shop.js?v=3';
+  var AVATAR_CSS_SRC = '../../../fresh-avatar.css?v=6';
+  var AVATAR_UNITS = 118;  /* avatar box height in canvas units (the player box is 48) */
+  var SCHOLAR_UNITS = 47;  /* the drawn scholar's natural height, so it can be fitted to the box */
+  var AVATAR_FIGURE = 0.7; /* the drawn figure fills the lower ~70% of the .fa box */
+  var AVATAR_MIN_PX = 84;  /* floor in px: below this the player stops reading on a phone */
+  var AVATAR_MIN_BOX = 8;  /* a painted avatar smaller than this is not on screen at all */
+  var AVATAR_CHECK_MS = 1000;
+  var AVATAR_RETRY_MS = 5000;
+  var AVATAR_GLOW = 'drop-shadow(0 0 5px rgba(255,255,255,.65)) drop-shadow(0 0 2px rgba(255,255,255,.45))';
+  var shopState = 0, shopWaiters = [];
+  var avatarCssHealed = false;
+
+  /* canvas units per CSS pixel, and back */
+  function avatarScale(st) {
+    var w = st.canvas && st.canvas.clientWidth ? st.canvas.clientWidth : CANVAS_W;
+    return w / CANVAS_W;
+  }
+  /* One number for the transform and for --fa-size; they must never diverge. Floored so the
+     avatar stays readable on a 390px phone, then clamped so the head never leaves the top of
+     the canvas while the player flies. */
+  function avatarFit(st, p) {
+    var k = avatarScale(st);
+    var size = AVATAR_UNITS * k;
+    if (size < AVATAR_MIN_PX) size = AVATAR_MIN_PX;
+    var room = (p.y + p.height) * k - 4;
+    if (room > 0 && size > room) size = room;
+    return Math.max(0, Math.round(size));
+  }
+  /* What is actually on screen, not what we believe we painted. The host is the .fa box itself
+     (width and height come from --fa-size), so a box far smaller than the size we asked for
+     means the stylesheet only half-applied. */
+  function avatarBoxOk(host, sizePx) {
+    if (!host || typeof host.getBoundingClientRect !== 'function') return false;
+    var box = host.getBoundingClientRect();
+    if (!box || box.width < AVATAR_MIN_BOX || box.height < AVATAR_MIN_BOX) return false;
+    if (sizePx > 0 && box.width < sizePx * 0.5) return false;
+    return true;
+  }
+  /* fresh-shop.js adds fresh-avatar.css with no onerror handler, so a failed, blocked or
+     stale load leaves every .fa-* box at 0x0 and nothing retries. Add our own copy exactly
+     once and repaint; fresh-shop.js itself stays untouched. */
+  function healAvatarCss() {
+    if (avatarCssHealed) return;
+    avatarCssHealed = true;
+    try {
+      if (document.querySelector && document.querySelector('link[data-bb-avatar-css]')) return;
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = AVATAR_CSS_SRC;
+      link.setAttribute('data-bb-avatar-css', '1');
+      (document.head || document.documentElement).appendChild(link);
+    } catch (e) { /* the scholar fallback takes over */ }
+  }
+  /* Relative luminance of a shop colour, so only the near-black palettes are brightened
+     inside the arena. Returns null when the value cannot be parsed. */
+  function avatarLuma(colour) {
+    var raw = String(colour == null ? '' : colour).trim(), r, g, b;
+    var hex = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(raw);
+    if (hex) {
+      var h = hex[1];
+      if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+      r = parseInt(h.slice(0, 2), 16); g = parseInt(h.slice(2, 4), 16); b = parseInt(h.slice(4, 6), 16);
+    } else {
+      var rgb = /^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/i.exec(raw);
+      if (!rgb) return null;
+      r = parseFloat(rgb[1]); g = parseFloat(rgb[2]); b = parseFloat(rgb[3]);
+      if (!isFinite(r) || !isFinite(g) || !isFinite(b)) return null;
+    }
+    function lin(v) { v = v / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+    return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+  }
+  function faColour(host) {
+    try {
+      var cs = window.getComputedStyle ? window.getComputedStyle(host) : null;
+      return cs && cs.getPropertyValue ? (cs.getPropertyValue('--fa-c') || '') : '';
+    } catch (e) { return ''; }
+  }
+  /* Midnight, Void, Obsidian and Charcoal vanish against the arena backdrop; brighten them
+     here only, so the shop page keeps the exact colours it has today. */
+  function avatarFilter(host) {
+    var lum = avatarLuma(faColour(host));
+    return lum !== null && lum < 0.35 ? AVATAR_GLOW + ' brightness(1.35) saturate(1.05)' : AVATAR_GLOW;
+  }
+
+  function withShop(fn) {
+    if (window.FreshShop) { fn(); return; }
+    shopWaiters.push(fn);
+    if (shopState) return;
+    shopState = 1;
+    var s = document.createElement('script');
+    s.src = SHOP_SRC; s.async = true;
+    s.onload = function () {
+      shopState = 2;
+      var q = shopWaiters; shopWaiters = [];
+      for (var i = 0; i < q.length; i++) { try { q[i](); } catch (e) {} }
+    };
+    s.onerror = function () { shopState = 3; shopWaiters = []; };
+    (document.head || document.documentElement).appendChild(s);
+  }
+
+  function avatarHost(st) {
+    /* renderBattle rebuilds #eb-arena on every new fight, so a cached host whose parentNode is
+       the *old* arena is detached from the document: it measures 0x0 and paints nothing. Only
+       reuse the host while it is still a child of the arena that is on screen right now. */
+    var arena = st.content ? st.content.querySelector('#eb-arena') : null;
+    if (!arena) return null;
+    if (st.avatarHost && st.avatarHost.parentNode === arena) return st.avatarHost;
+    var host = document.createElement('div');
+    host.className = 'bb-avatar';
+    host.hidden = true;
+    host.setAttribute('aria-hidden', 'true');
+    arena.appendChild(host);
+    st.avatarHost = host;
+    st.avatarPainted = false;
+    st.avatarT = st.avatarS = st.avatarO = '';
+    st.avatarCheckAt = 0;
+    st.avatarRetryAt = 0;
+    return host;
+  }
+
+  /* a small face crop of the student's own avatar for the info bar (replaces the old emoji) */
+  function faceHost(st) {
+    if (st.faceHost) return st.faceHost;
+    var host = document.createElement('div');
+    host.className = 'bb-face';
+    host.setAttribute('aria-hidden', 'true');
+    st.faceHost = host;
+    paintFace(st);
+    return host;
+  }
+  /* a light ring with a plain silhouette: what the info bar shows when the avatar itself
+     cannot paint, so the "Your avatar" row never looks broken */
+  var FACE_FALLBACK = '<svg class="bb-face-empty" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">' +
+    '<circle cx="12" cy="12" r="10.4" fill="none" stroke="rgba(19,44,39,.34)" stroke-width="1.6"/>' +
+    '<circle cx="12" cy="9.4" r="3.3" fill="rgba(19,44,39,.42)"/>' +
+    '<path d="M5.9 19.8a6.3 6.3 0 0 1 12.2 0z" fill="rgba(19,44,39,.42)"/></svg>';
+  function faceFallback(st) {
+    var host = st.faceHost;
+    if (!host) return false;
+    /* compare the content, not a flag: a retry that repaints the avatar wipes this node, and a
+       sticky flag would leave the row blank for the rest of the battle */
+    if (host.innerHTML === FACE_FALLBACK) return false;
+    st.faceEmpty = true;
+    st.facePainted = false;
+    try { host.innerHTML = FACE_FALLBACK; } catch (e) { return false; }
+    return true;
+  }
+  function paintFace(st) {
+    var host = st.faceHost;
+    if (!host || !window.FreshShop || !window.FreshShop.avatar) { faceFallback(st); return false; }
+    try { window.FreshShop.avatar(host, null, { motion: 'none', backdrop: false }); }
+    catch (e) { faceFallback(st); return false; }
+    /* same trap as the arena avatar: painted is not the same as visible */
+    if (!avatarBoxOk(host)) { faceFallback(st); return false; }
+    st.facePainted = true;
+    st.faceEmpty = false;
+    return true;
+  }
+
+  /* paint once: the worn look only changes in the main shop, never mid battle */
+  function paintAvatar(st) {
+    var host = avatarHost(st);
+    if (!host || !window.FreshShop || !window.FreshShop.avatar) return false;
+    /* backdrop:false — the character alone. No tile, frame, rounded box or shop backdrop behind
+       it: the arena behind the avatar is the battle scene, never a card. Outfit, hat, extras and
+       pet are all still worn and drawn. */
+    try { window.FreshShop.avatar(host, null, { motion: 'none', backdrop: false }); } catch (e) { return false; }
+    st.avatarPainted = true;
+    /* measure on the next frame, not a second later: an unstyled avatar is invisible now */
+    st.avatarCheckAt = 0;
+    if (!st.avatarBorn) st.avatarBorn = now();
+    /* inline, because the brighten depends on the equipped colour; identical to the CSS rule
+       for light colours, and it survives a missing stylesheet too */
+    try { host.style.filter = avatarFilter(host); } catch (e) {}
+    return true;
+  }
+
+  /* Which pose the avatar is in. The limb keyframes live in the injected stylesheet below. */
+  function avatarPose(st, p) {
+    var g = st.game, t = now();
+    if (!g) return 'idle';
+    if (g.state === 'victory') return 'win';
+    if (g.state === 'gameover') return 'lose';
+    if (t < (st.shootUntil || 0)) return 'shoot';
+    if (t < (st.hitUntil || 0)) return 'hit';
+    if (p.isJumping) return 'jump';
+    if (t < (st.moveUntil || 0)) return 'run';
+    if (st.avatarBorn && t - st.avatarBorn < 620) return 'run';   /* runs in from the left */
+    return 'idle';
+  }
+
+  /* The avatar was painted once but measured too small — usually a stylesheet that was still
+     loading when the first frame ran. The DOM is already built, so re-measuring (one layout
+     read on the check tick) recovers in a second instead of waiting for the 5s repaint. */
+  function avatarRemeasure(st, sizePx, t) {
+    var host = st.avatarHost;
+    if (!host || !host.firstChild) return false;
+    /* nothing to measure while the arena has no layout (a question round replaces it) */
+    if (!st.canvas || !st.canvas.clientWidth) return false;
+    /* fresh-shop.js adds fresh-avatar.css at the same moment it paints, so on a cold load the
+       first box is always 0x0. Watch closely for the first 1.5s, then fall back to the tick. */
+    var grace = st.avatarBorn ? t - st.avatarBorn < 1500 : false;
+    if (!grace && t < (st.avatarCheckAt || 0)) return false;
+    st.avatarCheckAt = t + AVATAR_CHECK_MS;
+    host.hidden = false;
+    if (!avatarBoxOk(host, sizePx)) { host.hidden = true; return false; }
+    st.avatarPainted = true;
+    st.avatarRetryAt = 0;
+    st.avatarT = '';   /* the transform was written while hidden: write it again */
+    return true;
+  }
+
+  /* Keep it on the player's feet. One transform per frame, written only when it changes.
+     Returns true only when the avatar is really on screen: painted is not the same as visible. */
+  function placeAvatar(st, p, bob, show, dim, sizePx) {
+    var host = st.avatarHost;
+    if (!show) {
+      if (host && !host.hidden) host.hidden = true;
+      return false;
+    }
+    var t = now();
+    var k = avatarScale(st);
+    var size = sizePx > 0 ? sizePx : avatarFit(st, p);
+    if (!st.avatarPainted) {
+      if (t < (st.avatarRetryAt || 0)) {
+        /* one paint every five seconds at most, but a cheap re-measure in between */
+        if (!avatarRemeasure(st, size, t)) return false;
+      } else if (!paintAvatar(st)) {
+        st.avatarRetryAt = t + AVATAR_RETRY_MS;
+        return false;
+      }
+    }
+    host = st.avatarHost;
+    if (!host) return false;
+    if (host.hidden) host.hidden = false;
+    /* Measure what is actually on screen. A missing or stale fresh-avatar.css leaves the host
+       at 0x0 (its width only comes from .fa{width:var(--fa-size)}), and the old code returned
+       true regardless — which is how the student ended up with a jetpack and no player.
+       Skip the judgement entirely while the arena itself has no layout (a question round
+       replaces it), or a hidden arena would read as a broken stylesheet. */
+    var laidOut = !!(st.canvas && st.canvas.clientWidth > 0);
+    if (laidOut && t >= (st.avatarCheckAt || 0)) {
+      st.avatarCheckAt = t + AVATAR_CHECK_MS;
+      if (!avatarBoxOk(host, size)) {
+        st.avatarPainted = false;
+        st.avatarRetryAt = t + AVATAR_RETRY_MS;
+        host.hidden = true;
+        healAvatarCss();
+        if (!st.avatarWarned) {
+          st.avatarWarned = true;
+          try { console.warn('[boss] avatar stylesheet missing — drawing the scholar instead'); } catch (e) {}
+        }
+        faceFallback(st);
+        return false;
+      }
+      st.avatarRetryAt = 0;
+    }
+    /* entrance: the avatar runs in from the left edge over 620ms (visual only, p.x never moves) */
+    var run = st.avatarBorn ? clamp((now() - st.avatarBorn) / 620, 0, 1) : 1;
+    var slide = run < 1 ? -1 * (1 - run) * (1 - run) * 150 : 0;
+    var t2 = 'translate3d(' + (((p.x + p.width / 2) * k - size / 2) + slide * k).toFixed(1) + 'px,' +
+      ((p.y + p.height) * k - size + bob * k).toFixed(1) + 'px,0) rotate(' + (p.rotation || 0).toFixed(3) + 'rad)';
+    if (t2 !== st.avatarT) { st.avatarT = t2; host.style.transform = t2; }
+    var s = size.toFixed(1) + 'px';
+    if (s !== st.avatarS) { st.avatarS = s; host.style.setProperty('--fa-size', s); }
+    var o = dim ? '0.45' : '1';
+    /* Always restore full alpha once invincibility ends: never leave the avatar
+       dimmed after a hit. Force the write so a stale cached value cannot keep
+       the player invisible. */
+    if (o !== st.avatarO || (o === '1' && host.style.opacity !== '1')) { st.avatarO = o; host.style.opacity = o; }
+    var pose = avatarPose(st, p);
+    if (pose !== st.avatarAnim) { st.avatarAnim = pose; host.dataset.anim = pose; }
+    return true;
+  }
+
+  /* The drawn scholar is the fallback body. It is fitted to the avatar box (same height, feet
+     on the hitbox floor) so the halo and rim around that box belong to it, and so it reads as
+     a player rather than a stick. */
+  function drawScholar(ctx, bob, scale, anchorY) {
+    var s = scale > 0 ? scale : 1;
+    ctx.save();
+    /* the scholar's own feet sit at +22 units; put them on the player's floor */
+    ctx.translate(0, (anchorY || 0) - 22 * s);
+    if (Math.abs(s - 1) >= 0.001) ctx.scale(s, s);
+    drawScholarBody(ctx, bob);
+    ctx.restore();
+  }
+  function drawScholarBody(ctx, bob) {
     var custom = storeGet('avatar_customization', {}) || {};
     var skin = AV_SKINS[custom.skinToneId] || AV_SKINS['skin-1'];
     var hair = AV_HAIR[custom.hairId] || AV_HAIR['hair-1'];
@@ -2247,6 +2907,7 @@
   function triggerQuestion(st, revive) {
     var g = st.game;
     if (!g) return;
+    jumpEnd(st);
     stopLoop(st); clearQuestionTimer(st);
     var q = pickQuestion(st, g.diff);
     if (!q) {
@@ -2268,6 +2929,8 @@
     if (!g || !g.question || g.feedback || (g.state !== 'question' && g.state !== 'revive')) return;
     clearQuestionTimer(st);
     var q = g.question, correct = idx === q.correctIndex, text = '', action = null;
+    /* When the player picked a wrong option, explain that option specifically. */
+    var wrongReason = (!correct && idx >= 0 && q.reasons && q.reasons[idx]) ? q.reasons[idx] : '';
 
     bumpCompleted();
     if (correct) {
@@ -2280,7 +2943,8 @@
       recordReviewMiss({
         id: q.id, question: q.question, options: q.options, correctIndex: q.correctIndex,
         chapter: q.chapter, unit: q.unit, explanation: q.explanation,
-        reason: q.reason, difficulty: q.difficulty
+        reason: wrongReason || q.reason, optionKeys: q.optionKeys, reasons: q.reasons,
+        correctReason: q.reason, difficulty: q.difficulty
       });
     }
     bumpAccuracy(correct);
@@ -2304,8 +2968,9 @@
         }
       } else {
         g.reviveUsed = true; g.reviveCorrect = 0;
-        text = 'REVIVE FAILED — the trial needs ' + REVIVE_REQUIRED + ' correct in a row. ' + q.explanation;
-        action = function () { g.question = null; g.feedback = null; g.state = 'gameover'; renderOverlay(st); };
+        text = 'REVIVE FAILED — the trial needs ' + REVIVE_REQUIRED + ' correct in a row. ' + q.explanation +
+          (wrongReason ? ' ' + wrongReason : '');
+        action = function () { g.question = null; g.feedback = null; endGame(st); };
       }
       g.feedback = { isCorrect: correct, text: text };
       g.pendingAction = action;
@@ -2330,25 +2995,26 @@
       if (award) earn(award, 'Boss Battle answer', claim);
       syncCoins(st);
       g.score += Math.round(300 * mult);
-      g.shake = 10; g.flash = 8;
+      g.shake = 10; g.flash = 8; g.hitUntil = now() + 320;
       text = 'You dealt ' + damage + ' damage. ' + (award ? '+' + award + ' GIS Points. ' : '') +
         (added ? 'You earned an extra life. ' : '') + q.explanation;
       action = function () { if (g.bossHp <= 0) finishStage(st); else returnToFight(st); };
       sCrit(st);
     } else {
       g.streak = 0;
+      st.hitUntil = now() + 520;
       var raw = 40, mitigated = Math.max(5, raw - (30 - getArmour().damagePerHit));
       g.playerHp = Math.max(0, g.playerHp - mitigated);
       text = (idx === -1 ? 'Time ran out.' : 'Incorrect.') +
         ' Streak reset to 0. Boss struck through defense! -' + mitigated + ' HP. (Armour absorbed ' +
-        (raw - mitigated) + ' damage). ' + q.explanation;
+        (raw - mitigated) + ' damage). ' + q.explanation + (wrongReason ? ' ' + wrongReason : '');
       action = function () {
         if (g.playerHp > 0) returnToFight(st);
         else if (g.lives > 0) {
           g.lives--; g.playerHp = g.maxPlayerHp; g.invincibleUntil = now() + 1200;
           returnToFight(st);
           addFloat(st, 'Extra life used', 150, 100, '#10b981');
-        } else { g.question = null; g.feedback = null; g.state = 'gameover'; renderOverlay(st); }
+        } else { g.question = null; g.feedback = null; endGame(st); }
       };
       sHit(st);
     }
@@ -2395,6 +3061,7 @@
   function finishStage(st) {
     var g = st.game;
     if (!g || g.state === 'victory') return;
+    jumpEnd(st);
     var mult = (findById(DIFFICULTIES, g.diff) || DIFFICULTIES[0]).rewardMult;
     var claim = 'boss-stage:' + g.stage;
     g.stageReward = claimed(claim) ? 0 : 15;
@@ -2402,20 +3069,47 @@
     syncCoins(st);
     g.score += Math.round((600 + g.stage * 180) * mult);
     g.state = 'victory'; g.question = null; g.feedback = null;
+    g.endedAt = now();
     clearQuestionTimer(st); stopLoop(st);
-    renderOverlay(st); renderHud(st); celebrate(st);
+    renderHud(st); startOutro(st);
+    /* let the boss collapse and the avatar celebrate before the result card covers the arena */
+    outroThen(st, function () { renderOverlay(st); celebrate(st); });
   }
   function endGame(st) {
     var g = st.game;
-    if (!g) return;
+    if (!g || g.state === 'gameover') return;
+    jumpEnd(st);
     g.state = 'gameover'; g.question = null; g.feedback = null;
-    clearQuestionTimer(st); stopLoop(st); renderOverlay(st);
+    g.endedAt = now();
+    clearQuestionTimer(st); stopLoop(st);
+    /* the defeat animation plays in the arena: clear any question round and show it again */
+    if (st.content) {
+      var qbox = st.content.querySelector('#eb-question');
+      if (qbox) qbox.innerHTML = '';
+      var wrap = st.content.querySelector('#eb-arena');
+      if (wrap) wrap.removeAttribute('hidden');
+    }
+    startOutro(st);
+    outroThen(st, function () { renderOverlay(st); });
+  }
+  /* the result card waits for the defeat / victory animation to play out */
+  function outroThen(st, fn) {
+    if (st.outroTimer) clearTimeout(st.outroTimer);
+    st.outroTimer = setTimeout(function () {
+      st.outroTimer = 0;
+      if (st.destroyed || st.screen !== 'battle') return;
+      fn();
+    }, 820);
   }
   function pauseBattle(st) {
     var g = st.game;
     if (!g || g.state !== 'playing') return;
     g.pausedAt = now(); jumpEnd(st); g.state = 'paused';
-    stopLoop(st); clearQuestionTimer(st); renderOverlay(st);
+    stopLoop(st); clearQuestionTimer(st);
+    /* freeze the avatar's limb animation with the arena */
+    var wrap = st.content && st.content.querySelector('#eb-arena');
+    if (wrap) wrap.classList.add('bb-paused');
+    renderOverlay(st);
   }
   function resumeBattle(st) {
     var g = st.game;
@@ -2424,14 +3118,14 @@
     g.lastQuestion += paused; g.lastBossAttack += paused; g.invincibleUntil += paused;
     if (g.jetpackActive) g.jetpackEnd += paused;
     if (g.jetpackCooldownEnd > g.pausedAt) g.jetpackCooldownEnd += paused;
+    var wrap = st.content && st.content.querySelector('#eb-arena');
+    if (wrap) wrap.classList.remove('bb-paused');
     g.state = 'playing'; renderOverlay(st); startLoop(st);
   }
-
   /* ------------------------------------------------------------------ */
   /* Action dispatcher                                                    */
   /* ------------------------------------------------------------------ */
 
-  function openWardrobe() { go('#tool/open=avatar'); }
   function handleAction(st, act, node, e) {
     var g = st.game, id = node.getAttribute('data-id');
     switch (act) {
@@ -2440,7 +3134,6 @@
       case 'shop': showScreen(st, 'shop'); return;
       case 'review': showScreen(st, 'review'); return;
       case 'mcq': go('#quiz'); return;
-      case 'wardrobe': openWardrobe(); return;
       case 'retrybank':
         st.bankError = '';
         if (st.content) st.content.innerHTML = '<p class="def-wait">Retrying the question bank…</p>';
@@ -2499,7 +3192,8 @@
       case 'jump': handleJump(st); return;
       case 'shoot': handleShoot(st); return;
       case 'refill': handleRefill(st); return;
-      case 'jetpack': handleJetpack(st); return;
+      /* Jetpack is hold-only: pointerdown on this button starts the hold. */
+      case 'jetpack': return;
       case 'buyjet':
         if (points() < JETPACK_COST) {
           addFloat(st, 'Need ' + JETPACK_COST + ' GIS Points! (You have ' + points() + ')', 150, 100, '#ef4444');
@@ -2511,14 +3205,12 @@
           if (!ok || st.destroyed) return;
           syncCoins(st); sCrit(st);
           node.textContent = '🚀 Jetpack Unlocked!'; node.disabled = true;
-          addFloat(st, '🚀 QUANTUM JETPACK UNLOCKED! Press Shift / W to Fly!', 100, 120, '#06b6d4');
+          addFloat(st, '🚀 QUANTUM JETPACK UNLOCKED! Shift instant, Space / W hold 1s to Fly!', 100, 120, '#06b6d4');
           if (st.screen === 'shop') renderShop(st); else { renderHud(st); syncControls(st); }
         });
         return;
       case 'buyarmour': shopBuyArmour(st, id); return;
       case 'equiparmour': storeSet('armour_id', id); sJump(st); renderShop(st); return;
-      case 'buychar': shopBuyChar(st, id); return;
-      case 'equipchar': storeSet('char_id', id); sJump(st); renderShop(st); return;
       case 'upammo': shopUpgradeAmmo(st); return;
       case 'shoprefill':
         if (points() >= 15 && shopAmmo(st) < getMaxAmmo()) {
@@ -2581,17 +3273,6 @@
       syncCoins(st); sCrit(st); renderShop(st);
     });
   }
-  function shopBuyChar(st, id) {
-    var item = findById(CHARACTERS, id);
-    if (!item) return;
-    spend(item.cost, 'Boss Battle character', function () {
-      var list = unlockedList('unlocked_chars', ['custom', 'dino']);
-      return list.indexOf(id) === -1 && { unlocked_chars: list.concat(id), char_id: id };
-    }).then(function (ok) {
-      if (!ok || st.destroyed) return;
-      syncCoins(st); sCrit(st); renderShop(st);
-    });
-  }
   function shopUpgradeAmmo(st) {
     var next = null, i;
     for (i = 0; i < AMMO_LADDER.length; i++) if (AMMO_LADDER[i].from === getMaxAmmo()) next = AMMO_LADDER[i];
@@ -2619,9 +3300,7 @@
   function renderShop(st) {
     if (!st.content) return;
     var armourUnlocked = unlockedList('unlocked_armour', ['starter']);
-    var charUnlocked = unlockedList('unlocked_chars', ['custom', 'dino']);
     var armourId = storeGet('armour_id', 'starter');
-    var charId = storeGet('char_id', 'custom');
     var maxAmmo = getMaxAmmo(), nextAmmo = null, i;
     for (i = 0; i < AMMO_LADDER.length; i++) if (AMMO_LADDER[i].from === maxAmmo) nextAmmo = AMMO_LADDER[i];
     var out = [];
@@ -2636,14 +3315,6 @@
       var a = ARMOUR[i];
       out.push(shopCard(a, armourUnlocked.indexOf(a.id) !== -1, armourId === a.id,
         'buyarmour', 'equiparmour', '<p class="bb-cost">Takes ' + a.damagePerHit + ' dmg / hit</p>'));
-    }
-    out.push('</div>');
-
-    out.push('<h3>🎭 Character skins (who you play as)</h3><div class="bb-shop-grid">');
-    for (i = 0; i < CHARACTERS.length; i++) {
-      var c = CHARACTERS[i];
-      out.push(shopCard(c, charUnlocked.indexOf(c.id) !== -1, charId === c.id,
-        'buychar', 'equipchar', c.id === 'custom' ? '<p>Customise in the Wardrobe.</p>' : ''));
     }
     out.push('</div>');
 
@@ -2691,10 +3362,17 @@
     r.selected = idx;
     if (idx === toInt(entry.correctIndex, -1)) {
       removeReview(entry.id);
-      r.feedback = { correct: true, message: 'Correct — this question has been cleared from your review list.' };
+      r.feedback = {
+        correct: true, reason: entry.correctReason || entry.reason || '',
+        message: 'Correct — this question has been cleared from your review list.'
+      };
     } else {
       bumpReviewMiss(entry.id);
-      r.feedback = { correct: false, message: 'Not quite. It stays in your review list so you can try again another time.' };
+      r.feedback = {
+        correct: false,
+        reason: (entry.reasons && entry.reasons[idx]) || entry.reason || '',
+        message: 'Not quite. It stays in your review list so you can try again another time.'
+      };
     }
     renderReview(st);
   }
@@ -2755,8 +3433,9 @@
         }
         out.push('</div>');
         if (r.feedback) {
+          var fbReason = r.feedback.reason || active.reason;
           out.push('<div class="bb-notice">' + esc(r.feedback.message) +
-            '<p>' + esc(active.explanation) + (active.reason ? ' — ' + esc(active.reason) : '') + '</p>' +
+            '<p>' + esc(active.explanation) + (fbReason ? ' — ' + esc(fbReason) : '') + '</p>' +
             '<div class="bb-lobby-actions"><button type="button" data-act="revnext" class="bb-btn is-on">' +
             (r.index < r.ids.length - 1 ? 'Next Question' : 'Finish Practice') + '</button>' +
             (reviewEntry(active.id) ? '<button type="button" data-act="revmove" data-id="' + esc(active.id) + '" class="bb-btn">Move to Wrong Only</button>' : '') +
@@ -2795,4 +3474,15 @@
     out.push('</div>');
     st.content.innerHTML = out.join('');
   }
+
+  /* ---------- test hooks (exposed only for the battle test suite) ---------- */
+  API._test = {
+    drawPlayer,
+    placeAvatar,
+    avatarPose,
+    avatarFit,
+    avatarLuma,
+    drawPlayerGlow,
+    drawScholar,
+  };
 })();

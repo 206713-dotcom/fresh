@@ -37,7 +37,7 @@ for (const f of readdirSync(subjectsDir)) {
 // Static subject apps and their lesson data. The plain-file subject
 // folders are copied as-is; subjects/business/ is assembled separately below
 // so its React source/build tooling is never included in dist/.
-for (const subject of ["astronomy", "biology", "chemistry", "design-and-technology", "economics", "english", "igcse-cs", "mathquest", "physics", "pyquest", "sat", "sociology", "vertex-maths"]) {
+for (const subject of ["astronomy", "biology", "chemistry", "coordinated-science", "design-and-technology", "economics", "elements", "english", "igcse-cs", "mathquest", "music", "physical-education", "physics", "pyquest", "sat", "sociology", "vertex-maths"]) {
   const subjectDir = path.join(subjectsDir, subject);
   if (existsSync(subjectDir)) {
     cpSync(subjectDir, path.join(distSubjects, subject), { recursive: true });
@@ -51,14 +51,10 @@ if (existsSync(englishStudyDesk)) {
 }
 
 // freshly/ (the site helper) and beyond/ (university and olympiad courses) are plain static folders
-for (const d of ["freshly", "beyond"]) {
+for (const d of ["freshly", "beyond", "photo-ocr"]) {
   const src = path.join(root, d);
   if (existsSync(src)) cpSync(src, path.join(dist, d), { recursive: true });
 }
-
-// Homepage artwork slots and their local fallback.
-const homeAssets = path.join(root, "assets", "home");
-if (existsSync(homeAssets)) cpSync(homeAssets, path.join(dist, "assets", "home"), { recursive: true });
 
 // since-1958/ — the Since 1958 3D experience (a copy of the team's project), opened from the homepage
 const since1958 = path.join(root, "since-1958");
@@ -81,7 +77,7 @@ for (const f of ["Business.html", "video.html", "index.html", "404.html", "legac
   const src = path.join(businessDir, f);
   if (existsSync(src)) cpSync(src, path.join(distBusiness, f));
 }
-for (const d of ["assets", "js", "data", "learn"]) {
+for (const d of ["assets", "js", "data", "learn", "ocr-test"]) {
   const src = path.join(businessDir, d);
   if (existsSync(src)) cpSync(src, path.join(distBusiness, d), { recursive: true });
 }

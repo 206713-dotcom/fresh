@@ -1,0 +1,141 @@
+/* EcBiz Business: "Mint ledger" theme (visual layer only, loaded last), the sister of the Economics theme.
+   A calm, light take on luxe.css: soft sage paper, deep forest-green ink, a little banknote gold and the
+   Bodoni Moda headings and engraved rosettes from luxe.css. Like luxe.css, every rule sits under
+   html.lx-on (default theme only), so the Theme shop and dark mode are untouched. No blur, no new JS or fonts. */
+
+html.lx-on:root {
+  --lx-ledger: #1d4a3a; --lx-ledger-2: #2f6b54; --lx-paper: #f3f7f1; --lx-card: #fbfdf9;
+  --lx-ink: #142a23; --lx-ink-2: #3f5a50; --lx-brass: #a8822c; --lx-brass-lite: #d9bf7a;
+  --lx-hair: rgba(20, 42, 35, .13);
+  --lx-frame: inset 0 0 0 0 transparent;
+  --lx-lift: 0 1px 2px rgba(20, 42, 35, .05), 0 12px 28px -20px rgba(20, 42, 35, .38);
+  --mt-mint: #e4f0e6; --mt-gold-tint: #f5eedb;
+  /* the Fresh base tokens the rest of biz.css reads */
+  --accent: #2f6b54; --accent-2: #1d4a3a; --fresh: #1d4a3a; --fresh-deep: #12342a;
+  --tint: #e4f0e6; --lime: #d7ead9; --lime-2: #eef5ec;
+  --ch0: #2f7a55; --ch1: #a8822c; --ch2: #3c7298; --ch3: #a0525f; --ch4: #2a8577; --ch5: #6a5a9a;
+  --hue: #2f7a55;
+}
+
+/* ---------- page: soft sage paper ---------- */
+html.lx-on:root body {
+  background-color: var(--lx-paper);
+  background-image:
+    radial-gradient(90vmax 50vmax at 85% -10%, rgba(217, 191, 122, .12), rgba(217, 191, 122, 0) 60%),
+    linear-gradient(180deg, #e8f1e7 0, var(--lx-paper) 420px);
+  background-size: 100% 100%, 100% 100%;
+}
+html.lx-on:root body ::selection { background: rgba(217, 191, 122, .45); color: var(--lx-ink); }
+html.lx-on:root body :focus-visible { outline: 3px solid var(--lx-brass-lite); outline-offset: 2px; }
+
+/* ---------- headings: Bodoni from luxe.css, quieter engravings ---------- */
+html.lx-on:root body .start h1 em, html.lx-on:root body .page-head h1 em { color: var(--lx-ledger-2); }
+html.lx-on:root body .page-head::after { opacity: .2; }
+html.lx-on:root body .page-head::before, html.lx-on:root body .lect-head::after { opacity: .4; }
+html.lx-on:root body .notes h2::before { opacity: .35; }
+
+/* ---------- panels: soft round cards, a gentle lift on hover ---------- */
+html.lx-on:root body .panel:not(.ai-card):not(.vid) { border-radius: 14px; }
+html.lx-on:root body a.panel:not(.vid), html.lx-on:root body .lcard, html.lx-on:root body .toolcard, html.lx-on:root body .stage-pick a { transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, border-color .18s ease; }
+html.lx-on:root body a.panel:not(.vid):hover, html.lx-on:root body .lcard:hover, html.lx-on:root body .toolcard:hover {
+  background: #fff; border-color: rgba(47, 107, 84, .38); transform: translateY(-2px);
+  box-shadow: 0 1px 2px rgba(20, 42, 35, .05), 0 18px 32px -20px rgba(20, 42, 35, .42);
+}
+html.lx-on:root body .sec-row::before { width: 5px; box-shadow: none; }
+html.lx-on:root body .sec-tile { border-radius: 12px; }
+html.lx-on:root body .sec-tile:hover { box-shadow: 0 10px 20px -16px rgba(20, 42, 35, .5); }
+html.lx-on:root body .kp { border-radius: 12px; }
+
+/* section page numeral: a mint block with a forest figure */
+html.lx-on:root body .topic-no { background: linear-gradient(160deg, var(--mt-mint), #d3e6d6); }
+html.lx-on:root body .topic-no::after { opacity: .25; }
+html.lx-on:root body .topic-no b { color: var(--lx-ledger); }
+html.lx-on:root body .topic-no svg { color: var(--lx-ledger-2); opacity: .9; }
+
+/* the feature cards (Local AI, videos): forest green with a soft gold hairline */
+html.lx-on:root body .ai-card, html.lx-on:root body .ai-card:hover, html.lx-on:root body .vid, html.lx-on:root body .vid:hover {
+  background: linear-gradient(120deg, var(--lx-ledger), #285f4b); border: 1px solid rgba(217, 191, 122, .45); border-radius: 16px;
+}
+
+/* ---------- lesson page ---------- */
+html.lx-on:root body .first-look { border-radius: 12px; background: linear-gradient(135deg, var(--mt-mint), var(--lx-card)); }
+html.lx-on:root body .fig { border-radius: 16px; }
+html.lx-on:root body .fig-head { background: linear-gradient(135deg, var(--mt-mint), #f3f8f1); color: var(--lx-ink); border-bottom: 1px solid var(--lx-hair); }
+html.lx-on:root body .fig-head h3 { color: var(--lx-ink); }
+html.lx-on:root body .fig-head .live-dot { color: var(--lx-ledger); }
+html.lx-on:root body .fig canvas { background:
+    linear-gradient(rgba(29, 74, 58, .045) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, rgba(29, 74, 58, .045) 1px, transparent 1px) 0 0 / 22px 22px, #fcfefb; border-color: var(--lx-hair); }
+html.lx-on:root body .read { background: var(--lx-card); border-color: var(--lx-hair); }
+html.lx-on:root body .ctl input[type=range] { accent-color: var(--lx-ledger-2); }
+html.lx-on:root body .notes strong, html.lx-on:root body .ms strong, html.lx-on:root body .first-look strong { font-weight: 600; background-color: rgba(217, 191, 122, .4); padding: 0 .12em; border-radius: .2em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* ---------- controls ---------- */
+html.lx-on:root body .btn { border-radius: 999px; box-shadow: none; color: #fff; transition: transform .15s ease, background-color .15s ease; }
+html.lx-on:root body .btn:hover { background: var(--lx-ledger-2); border-color: var(--lx-ledger-2); transform: translateY(-1px); }
+html.lx-on:root body .btn.ghost { color: var(--lx-ledger); border-color: rgba(29, 74, 58, .28); }
+html.lx-on:root body .btn.ghost:hover { background: #fff; border-color: var(--lx-ledger-2); color: var(--lx-ledger); }
+html.lx-on:root body .chip { border-radius: 999px; }
+html.lx-on:root body .chip.is-on { color: #fff; }
+
+/* ---------- top bar: quiet paper with a hairline ---------- */
+html.lx-on:root body .bar { background: rgba(251, 253, 249, .97); color: var(--lx-ink); border-bottom: 1px solid var(--lx-hair); box-shadow: 0 10px 24px -22px rgba(20, 42, 35, .5); }
+html.lx-on:root body .bar .tabs a, html.lx-on:root body .bar .tool { color: var(--lx-ink-2); border-radius: 999px; }
+html.lx-on:root body .bar .tabs a:hover, html.lx-on:root body .bar .tool:hover { background: var(--mt-mint); border-color: transparent; color: var(--lx-ledger); }
+html.lx-on:root body .bar .tabs a.is-on, html.lx-on:root body .bar .tool.is-on { background: var(--mt-mint); border-color: rgba(29, 74, 58, .2); color: var(--lx-ledger); }
+html.lx-on:root body .bar .search input { background: var(--lx-card); border-color: var(--lx-hair); color: var(--lx-ink); border-radius: 999px; }
+html.lx-on:root body .bar .search input::placeholder, html.lx-on:root body .bar .search svg { color: #7a8f85; }
+html.lx-on:root body .bar .tool-practice { background: var(--lx-ledger) !important; color: #fff !important; border-color: var(--lx-ledger) !important; }
+html.lx-on:root body .bar .brand, html.lx-on:root body .bar .brand:hover { color: var(--lx-ink); }
+
+/* ---------- home (start) ---------- */
+html.lx-on:root body .hero { background:
+    radial-gradient(60vmax 50vmax at 72% 46%, rgba(255, 255, 255, .85), rgba(255, 255, 255, 0) 60%),
+    radial-gradient(40vmax 30vmax at 4% 0%, rgba(217, 191, 122, .16), rgba(217, 191, 122, 0) 60%),
+    linear-gradient(rgba(29, 74, 58, .045) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(29, 74, 58, .045) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(180deg, #dfece0, var(--lx-paper)); }
+html.lx-on:root body .hero::before { opacity: .12; }
+html.lx-on:root body .stage-pick a { border-radius: 14px; }
+html.lx-on:root body .stage-pick a::before { width: 4px; }
+html.lx-on:root body .stage-pick a:hover { background: #fff; border-color: rgba(47, 107, 84, .38); transform: translateY(-2px); }
+html.lx-on:root body .made-by { border-radius: 999px; }
+
+/* ---------- Live models page: one stage with model tabs (layout only, so it is not scoped to html.lx-on) ---------- */
+.dg-live { padding: 18px; margin: 22px 0 32px; display: grid; gap: 14px; }
+.dg-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.dg-tabs .chip { height: auto; min-height: 34px; padding-block: 5px; }
+.dg-stage .fig { margin: 0; }
+.dg-used { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 14px; color: var(--lx-ink-2); }
+.dg-used:empty { display: none; }
+.dg-used a { color: var(--lx-ledger); font-weight: 500; }
+@media (max-width: 700px) {
+  .dg-live { padding: 12px; }
+  .dg-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -12px; padding-inline: 12px; }
+  .dg-tabs .chip { flex: none; white-space: nowrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.lx-on:root body a.panel:not(.vid):hover, html.lx-on:root body .lcard:hover, html.lx-on:root body .toolcard:hover,
+  html.lx-on:root body .btn:hover, html.lx-on:root body .stage-pick a:hover { transform: none; }
+}
+
+/* ---------- big screens: the words grow with the screen and town.js puts the scene right beside them (no empty gap) ---------- */
+@media (min-width: 1560px) {
+  .start .start-main { grid-template-columns: minmax(0, min(40vw, 900px)) 1fr; padding-left: clamp(96px, 5vw, 150px); }
+  .start .start-foot { padding-left: clamp(96px, 5vw, 150px); padding-right: clamp(28px, 3vw, 72px); }
+  .start .start-copy { gap: clamp(18px, 1.3vw, 28px); }
+  html.lx-on:root body .start h1, .start h1 { font-size: clamp(88px, 5vw, 128px); }
+  html.lx-on:root body .start .lede, .start .lede { font-size: clamp(20px, 1.3vw, 28px); max-width: 32em; }
+  .start .btn { height: clamp(48px, 2.7vw, 62px); font-size: clamp(15px, .95vw, 20px); padding: 0 clamp(20px, 1.4vw, 30px); }
+  .start .stage-pick { max-width: min(40vw, 900px); }
+}
+
+/* ---------- section pages: a clean header, then the lessons in a tidy grid (layout only) ---------- */
+.topic { display: block; padding: 0; }
+.topic-no { display: none; }
+.topic-main { padding: 0; }
+.topic-main h2 { margin: 0; padding: 14px 20px; background: linear-gradient(90deg, color-mix(in srgb, var(--hue) 9%, #fff), transparent 70%); border-bottom: 1px solid rgba(20, 42, 35, .12); flex-wrap: wrap; gap: 4px 12px; }
+.topic-main .cards { padding: 16px 20px 20px; gap: 12px; }
+.topic .lcard p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 700px) { .topic-main h2 { padding: 12px 14px; } .topic-main .cards { padding: 12px 14px 14px; } }

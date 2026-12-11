@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "video_id": "VID_U1_03",
+  "scenes": {
+    "1": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Overview, objectives and resources",
+              "s": "summary, clear aims, what is needed",
+              "c": "accent"
+            },
+            {
+              "l": "Market research and marketing",
+              "s": "demand tested, strategy chosen",
+              "c": "accent2"
+            },
+            {
+              "l": "Operations, finance and people",
+              "s": "forecasts and the staff required",
+              "c": "warn"
+            }
+          ],
+          "note": "A written plan secures finance, tests assumptions and reduces risk"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Number of employees",
+              "s": "Northbeam is large by staff count",
+              "c": "accent"
+            },
+            {
+              "l": "Value or volume of output and sales",
+              "s": "Northbeam is small by sales value",
+              "c": "accent2"
+            },
+            {
+              "l": "Capital employed",
+              "s": "a third valid measure",
+              "c": "warn"
+            },
+            {
+              "l": "Profit is not a size measure",
+              "c": "bad"
+            }
+          ],
+          "note": "No single measure is perfect: exam answers compare at least two"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Measure",
+            "At launch",
+            "After expansion"
+          ],
+          "rows": [
+            {
+              "l": "Employees",
+              "cells": [
+                {
+                  "t": "40",
+                  "c": "muted"
+                },
+                {
+                  "t": "120",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Sales revenue",
+              "cells": [
+                {
+                  "t": "£1.2m",
+                  "c": "muted"
+                },
+                {
+                  "t": "£3.8m",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Capital employed",
+              "cells": [
+                {
+                  "t": "£0.4m",
+                  "c": "muted"
+                },
+                {
+                  "t": "£1.1m",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "Every measure grew: sales jumped most, and value added rose too"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "New products",
+              "s": "refrigerated delivery",
+              "c": "accent"
+            },
+            {
+              "l": "New markets",
+              "s": "a neighbouring city",
+              "c": "accent2"
+            },
+            {
+              "l": "Gradual growth",
+              "s": "own resources and existing staff",
+              "c": "warn"
+            },
+            {
+              "l": "Added value reinvested",
+              "s": "more vans and trained drivers",
+              "c": "good"
+            }
+          ],
+          "note": "Lower risk than a takeover and control is kept, but slower"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "",
+            "Merger",
+            "Takeover"
+          ],
+          "rows": [
+            {
+              "l": "What happens",
+              "cells": [
+                {
+                  "t": "Two firms combine",
+                  "c": "accent"
+                },
+                "One business buys another"
+              ]
+            },
+            {
+              "l": "Northbeam's move",
+              "cells": [
+                {
+                  "t": "+ Pinnacle Parcel Works",
+                  "c": "good",
+                  "hl": true
+                },
+                "Not used here"
+              ]
+            },
+            {
+              "l": "Type of growth",
+              "cells": [
+                {
+                  "t": "Horizontal integration",
+                  "c": "accent",
+                  "hl": true
+                },
+                {
+                  "t": "Horizontal integration",
+                  "c": "accent"
+                }
+              ]
+            }
+          ],
+          "note": "Same industry, same stage: more market share and bargaining power"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Vertex Van Bodies",
+              "s": "the supplier, bought",
+              "tag": "backward",
+              "c": "good"
+            },
+            {
+              "l": "Northbeam Couriers",
+              "s": "your firm",
+              "c": "accent"
+            },
+            {
+              "l": "Doorstep Direct",
+              "s": "closer to customers, linked",
+              "tag": "forward",
+              "c": "warn"
+            }
+          ],
+          "note": "Control of supply and customers, but poor communication, less control and the firm may lack manufacturing skill"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

@@ -4,19 +4,19 @@ const timedTopics = {
     questions: [
       {
         skill: "Imagery and atmosphere",
-        passage: "The station lights blinked in the rain.\nA paper cup rolled down the track.\nBeyond the glass, a single train\ncarried its windows into black.",
+        passage: "The station lights blinked in the rain.\nA paper cup rolled down the track.\nBeyond the glass, a single train\ncarried its windows into black.\n\nThe timetable shifted in its frame,\nits corners white with borrowed light.\nI put a finger on the place\nwhere your arrival should have been.\nThe glass was colder than the rain.\n\nA voice announced a different town.\nThe words passed over every seat\nand left the seats exactly as they were.\nI heard the drop below the gutter\nfall as if it were the only sound.\n\nAt the far end, a signal changed.\nA little red remained in all that dark.\nI kept my eyes upon it\nuntil it seemed to be the thing\nthat waited here, and I the thing that left.",
         prompt: "How does the poet use imagery to create a sense of isolation?",
         hint: "Compare the intermittent lights with the final darkness. Explain how the movement of the cup or train makes the speaker’s surroundings feel empty."
       },
       {
         skill: "Structure and changes in tone",
-        passage: "We shouted our names from the hill\nand waited to hear them return.\nThe valley gave back only wind.\nI walked home quietly.",
+        passage: "We shouted our names from the hill\nand waited to hear them return.\nThe valley gave back only wind.\n\nWe tried again, one name at a time,\nleaving room for the hill to answer.\nDown by the stream a gate clicked shut.\nEach of us said it sounded farther off\nthan anything had sounded before.\n\nThe light came out across the grass\nand left the track we had come by\nas clear as the line on a hand.\nWe put our coats on without asking\nwho had decided it was time to go.\n\nBehind us the hill was still a hill.\nThe names we had sent into the air\nwere names nobody needed to call.\nI walked home quietly.",
         prompt: "How does the movement from the first line to the last change the mood?",
         hint: "Trace the contrast between shouting and quiet. Consider how the change from ‘we’ to ‘I’ affects your reading of the ending."
       },
       {
         skill: "Sound and rhythm",
-        passage: "Tick, tap, the rain began,\nthen rattled down the drain.\nIt stopped. Across the yard\na blackbird tried one note.",
+        passage: "Tick, tap, the rain began,\nthen rattled down the drain.\nIt stopped. Across the yard\na blackbird tried one note.\n\nNo one in the house moved.\nA drop hung under the sill\nand the yard held still\nas if listening to it.\n\nThen the note came back,\nclearer, and a little longer.\nIt left a space for another bird\nthat did not answer.\n\nFar off, a tyre lifted water\nfrom the road and let it fall.\nHere a thin line of sunlight\nran slowly along the wall.",
         prompt: "How do sound and rhythm make the change in the scene vivid?",
         hint: "Compare the repeated hard sounds with the short sentence ‘It stopped.’ Consider how the final sound differs from the opening."
       },
@@ -26,8 +26,8 @@ const timedTopics = {
   unseen: {
     title:"Unseen prose",
     questions:[
-      {skill:"Narrative perspective",passage:"From the porch, Mae could see the lit kitchen. Her brother was laughing at something she could not hear. She tried her key, then put it away and knocked.",prompt:"How does the writer make an ordinary homecoming seem uncertain?",hint:"Compare what Mae can see with what she cannot hear. Consider why the sequence of actions at the door matters."},
-      {skill:"Pace and suspense",passage:"The museum clock drifted towards six. Lena took her time crossing the gallery, stopping at every frame and label. Then the portrait at the end moved.",prompt:"How does the writer use pace to make the final moment unsettling?",hint:"Compare the slow series of actions with the short final sentence and the change it introduces."}
+      {skill:"Narrative perspective",passage:"From the porch, Mae could see the lit kitchen. Her brother was laughing at something she could not hear. At that distance it was possible to imagine the joke and to be almost certain it was one she knew. When he turned towards someone beyond the edge of the window, she waited for a second face to come into view. None did. The kettle sent up a patch of steam and her reflection came to meet her in the glass.\n\nOn the porch lay the evening paper, folded the way her father used to fold it before bringing it in. One corner touched the wet boards. She picked it up, expecting to feel the old impatience with which she had always rescued it from the rain. The paper was dry under the top fold. It could not have been there long. Somebody must have stepped out, put it down and then forgotten it.\n\nHer brother laughed again. Mae raised one hand as if the movement might be visible to him from inside, but what she could see of the kitchen was brighter than anything on the porch. She remembered being able to walk the passage in the dark. The knowledge of where everything ought to be gave her much less confidence than the small certainty of the light under the door.\n\nShe tried her key, then put it away and knocked.",prompt:"How does the writer make an ordinary homecoming seem uncertain?",hint:"Compare what Mae can see with what she cannot hear. Consider why the sequence of actions at the door matters."},
+      {skill:"Pace and suspense",passage:"The museum clock drifted towards six. Lena took her time crossing the gallery, stopping at every frame and label. There were nineteen frames between the staircase and the far wall, though she counted eighteen on the way out and could not think which one she had missed. One label had been replaced with a white slip. The others had yellowed evenly, and that little rectangle looked as if it had arrived after the rest of the room had been shut. She read it twice. It gave a date and a surname and nothing else.\n\nIn the next gallery a guard called that the museum would close in five minutes. Lena meant to answer but there was no one at the door when she looked. She went back to the label and tried to remember what she had been reading before the voice interrupted her. Far overhead she could hear the air moving through a vent. Under it, each tick of the clock was short enough to be mistaken for the start of a footstep.\n\nShe advanced one picture at a time. The first showed a harbour in blue weather. The second held a yellow table that made her think of the kitchen lights at home. By the third she had stopped reading the labels. She was looking only to make sure each frame was like the one before it.\n\nThen the portrait at the end moved.",prompt:"How does the writer use pace to make the final moment unsettling?",hint:"Compare the slow series of actions with the short final sentence and the change it introduces."}
     ]
   },
   hullabaloo: {
@@ -110,7 +110,8 @@ function timedView() {
       <p id="timed-poem" hidden></p>
       <details id="poem-reader" hidden>
         <summary>Read the poem</summary>
-        <pre id="poem-text"></pre>
+        <pre id="poem-text" data-reading-glossary="poem-definitions"></pre>
+        <details class="reading-glossary" id="poem-definitions" hidden><summary>Words in context</summary></details>
         <p id="poem-source" hidden><a>Text source</a> · Compare wording and line breaks with your anthology edition.</p>
         <div id="poem-local" hidden>
           <p>The text for this poem is supplied by your copy of the anthology. Paste it to keep it alongside the questions on this device.</p>
@@ -120,7 +121,17 @@ function timedView() {
         </div>
       </details>
       <p id="timed-skill" class="timed-skill"></p>
-      <div id="timed-passage" class="example model" hidden></div>
+      <div id="timed-passage" data-reading-glossary="passage-definitions" class="example model" hidden></div>
+      <details class="reading-glossary" id="passage-definitions" hidden><summary>Words in context</summary></details>
+      <p id="hullabaloo-links" hidden><a href="#timed/bank-hullabaloo">Browse 400 chapter questions</a> · <a href="https://www.litcharts.com/lit/hullabaloo-in-the-guava-orchard/quotes">Chapter quotation reference</a></p>
+      <label id="hullabaloo-chapter-choice" hidden>Jump to chapter <select id="hullabaloo-chapter"></select></label>
+      <details id="hullabaloo-extract" hidden>
+        <summary>Use a passage from your copy</summary>
+        <p id="hullabaloo-extract-help"></p>
+        <label>Passage from your copy <textarea id="hullabaloo-extract-input" rows="5" maxlength="20000"></textarea></label>
+        <div class="actions"><button id="save-hullabaloo-extract" class="secondary" type="button">Save passage on this device</button><button id="remove-hullabaloo-extract" class="secondary" type="button">Remove saved passage</button></div>
+        <p id="hullabaloo-extract-status" role="status"></p>
+      </details>
       <h2 id="timed-prompt" tabindex="-1"></h2>
       <div class="actions">
         <button id="next-question" class="secondary" type="button">Change question</button>
@@ -131,9 +142,22 @@ function timedView() {
     </div>
     <div class="editor-pane"><div class="timed-editor-head">
       <label for="timed-answer"><strong>Your response</strong></label>
-      <output id="word-count" for="timed-answer" aria-live="off">0 words</output>
+      <div class="timed-editor-tools">
+        <output id="word-count" for="timed-answer" aria-live="off">0 words</output>
+        <button class="secondary photo-camera" id="pick-answer-photo" type="button"
+          aria-label="Import answer photo" title="Import answer photo" aria-controls="photo-import">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/>
+            <circle cx="12" cy="13" r="3.5"/>
+          </svg>
+        </button>
+      </div>
     </div>
     <textarea id="timed-answer" rows="10" aria-describedby="draft-status"></textarea>
+    <div id="photo-import">
+      ${AnswerPhotoImport.markup("ocr", true)}
+    </div>
     <div class="timed-controls">
       <div class="actions" id="clock-controls">
         <label>Practice time <select id="timer-limit">
@@ -157,6 +181,7 @@ function timedView() {
       <label for="practice-target">What will you improve next time?</label><input id="practice-target" maxlength="240">
       <button class="secondary" id="save-target" type="button">Save improvement</button>
       <p id="target-status" role="status"></p>
+      ${paragraphRevisionView()}
     </section>
     ${markingView()}
     ${selfMarkingView()}
@@ -185,6 +210,8 @@ function wireTimed(section) {
   const status = $("#timer-status");
   const prompt = $("#timed-prompt");
   const draftId = () => session.topic + "/" + session.question;
+  const resetPhoto = AnswerPhotoImport.wire($("#photo-import"), $("#pick-answer-photo"), editor, draftId, suggestOcrCorrections);
+  const resetRevision = wireParagraphRevision(editor, draftId);
   const currentItem = () => timedTopics[session.topic].questions[session.question];
   const taskCount = () => timedTopics[session.topic].taskCount;
   const poemReader = $("#poem-reader");
@@ -203,8 +230,41 @@ function wireTimed(section) {
     const text = entry?.text || poemInput.value;
     $("#poem-text").textContent = text;
     $("#poem-text").hidden = !text;
+    renderReadingGlossary($("#poem-definitions"), text);
     poemReader.open = Boolean(text);
   }
+
+  function showPassage() {
+    const item = currentItem();
+    const passage = $("#timed-passage");
+    const chapter = item.chapter;
+    const extract = chapter ? savedPoemText("hullabaloo/" + chapter) : "";
+    passage.hidden = !item.passage;
+    passage.textContent = (item.passage || "") + (extract ? "\n\nPassage from your copy\n" + extract : "");
+    renderReadingGlossary($("#passage-definitions"), passage.textContent);
+    $("#hullabaloo-extract").hidden = !chapter;
+    $("#hullabaloo-links").hidden = !chapter;
+    $("#hullabaloo-extract").open = false;
+    $("#hullabaloo-extract-input").value = extract;
+    $("#hullabaloo-extract-help").textContent = chapter
+      ? "Paste a short passage from Chapter " + chapter + ". It will appear with the question and stay on this device."
+      : "";
+    $("#hullabaloo-extract-status").textContent = "";
+  }
+
+  function updateExtract(text) {
+    const chapter = currentItem().chapter;
+    if (!chapter) return;
+    const savedLocally = savePoemText("hullabaloo/" + chapter, text);
+    showPassage();
+    $("#hullabaloo-extract").open = true;
+    $("#hullabaloo-extract-status").textContent = text
+      ? (savedLocally ? "Passage saved on this device." : "Passage available for this session.")
+      : "Saved passage cleared.";
+  }
+
+  $("#save-hullabaloo-extract").onclick = () => updateExtract($("#hullabaloo-extract-input").value.trim());
+  $("#remove-hullabaloo-extract").onclick = () => updateExtract("");
 
   $("#save-poem").onclick = () => {
     const {poemKey} = currentItem();
@@ -255,6 +315,8 @@ function wireTimed(section) {
   }
 
   function showQuestion() {
+    resetPhoto();
+    resetRevision();
     const poetry = session.topic === "poetry";
     const questions = timedTopics[session.topic].questions;
     const question = questions[session.question];
@@ -273,11 +335,19 @@ function wireTimed(section) {
     $("#timed-skill").textContent = question.skill;
     $("#timed-poem").hidden = !question.text;
     $("#timed-poem").textContent = question.text || "";
+    if (question.poemKey) {
+      const notes = document.createElement("a");
+      notes.className = "timed-poem-notes";
+      notes.href = "#poem/" + question.poemKey;
+      notes.textContent = "Line-by-line notes";
+      $("#timed-poem").append(" · ", notes);
+    }
     showPoem();
     $("#anthology-mode").toggleAttribute("aria-current",Boolean(question.text));
-    const passage = $("#timed-passage");
-    passage.hidden = !question.passage;
-    passage.textContent = question.passage || "";
+    showPassage();
+    const chapterBank = session.topic === "bank-hullabaloo";
+    $("#hullabaloo-chapter-choice").hidden = !chapterBank;
+    if (chapterBank) $("#hullabaloo-chapter").value = String(question.chapter);
     prompt.textContent = question.prompt;
     $("#timed-hint").textContent = question.hint;
     $("#timed-help").open = false;
@@ -350,6 +420,9 @@ function wireTimed(section) {
     persist();
     $("#target-status").textContent = storageFailed ? "Saved for this session." : "Improvement saved.";
   };
+  const chapterSelect = $("#hullabaloo-chapter");
+  chapterSelect.append(...setTextGuides.hullabaloo.entries.map(([unit,title]) => new Option(unit + " · " + title, unit)));
+  chapterSelect.onchange = () => changeQuestion("bank-hullabaloo", (Number(chapterSelect.value) - 1) * hullabalooAngles.length);
   select.onchange = () => changeQuestion(select.value, 0);
   $("#timed-task").onchange = event => changeQuestion(session.topic,Number(event.target.value));
   $("#next-question").onclick = () => {

@@ -1,0 +1,95 @@
+/* Interior views share the studio navigation, with a distinct cover for each workspace. */
+.language-studio main > .section:not(.studio-home) {
+  margin-block: clamp(1.1rem, 3vw, 2.5rem) clamp(2.5rem, 6vw, 5rem);
+  --workspace-photo: url("reading-room.webp");
+  --workspace-tone: #26384c;
+}
+
+.language-studio #workshop { --workspace-photo: url("skills-map-leaf.webp"); --workspace-tone: #213b35; }
+.language-studio #practice { --workspace-photo: url("woodland-path.webp"); --workspace-tone: #243d35; }
+.language-studio :is(#quizzes, #mcq-bank) { --workspace-photo: url("night-market.webp"); --workspace-tone: #30283e; }
+.language-studio #reading-lab { --workspace-photo: url("coastal-lookout.webp"); --workspace-tone: #213747; }
+.language-studio #notebook { --workspace-photo: url("quiet-lake.webp"); --workspace-tone: #3f303e; }
+
+.language-studio main > .section > :is(.tool-heading, .map-banner) {
+  margin-block: 0 1.25rem;
+  padding: clamp(1.4rem, 5vw, 3.5rem);
+  border: 1px solid #b8a582;
+  border-radius: 1rem;
+  background: linear-gradient(90deg, var(--workspace-tone) 25%, #1a2535b8 76%, #161e29b8), var(--workspace-photo) center 52% / cover;
+  color: #fff7e8;
+  box-shadow: var(--en-shadow);
+}
+
+.language-studio main > .section > :is(.tool-heading, .map-banner) h2 {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(2rem, 6vw, 3.75rem);
+  letter-spacing: -.025em;
+  line-height: 1.08;
+}
+
+.language-studio main > .section > :is(.tool-heading, .map-banner) p { color: #f8ecd6; }
+.language-studio main > .section > .tool-heading .eyebrow { margin: 0 0 .65rem; color: #edd09c; }
+
+.quiz-paths {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .85rem;
+  margin-bottom: 1.4rem;
+}
+
+.quiz-paths .panel {
+  display: grid;
+  gap: .3rem;
+  border-inline-start: 4px solid var(--en-gold);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.quiz-paths .panel[aria-current], .quiz-paths .panel:hover {
+  background: var(--studio-hover);
+  border-inline-start-color: var(--en-ox);
+}
+
+.quiz-paths strong { font: 700 1.45rem var(--en-serif); }
+.quiz-paths span { color: var(--muted); }
+.quiz-path h3 { margin-block: .6rem; font-size: clamp(1.5rem, 4vw, 2.15rem); }
+
+#technique-questions fieldset, #mcq-bank fieldset {
+  margin-block: 1rem;
+  padding: .75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .7rem;
+}
+
+#technique-questions label, #mcq-choices label {
+  display: flex;
+  align-items: baseline;
+  gap: .55rem;
+  padding: .35rem .5rem;
+  border-radius: .35rem;
+  font-weight: 500;
+}
+
+#technique-questions :is(label:hover, label:has(input:checked)), #mcq-choices :is(label:hover, label:has(input:checked)) {
+  background: var(--studio-hover);
+}
+
+#technique-questions input, #mcq-choices input { width: auto; flex: none; }
+#mcq-question-number, #technique-set { width: 6rem; }
+#mcq-passage, #technique-passage { white-space: pre-wrap; }
+#mcq-passage-title { font-size: 1.6rem; }
+#mcq-feedback[data-result="incorrect"] { border-inline-start: 3px solid var(--en-ox); padding-inline-start: .7rem; }
+
+#objectives > div + div { border-top: 1px solid var(--line); }
+#objectives > div { padding-block: .65rem; }
+
+#self-mark-checks fieldset, [data-composition] { display:grid; gap:.45rem; }
+#self-mark-checks fieldset label, [data-composition] label { display:flex; align-items:baseline; gap:.45rem; }
+#self-mark-checks input, [data-composition] input { width:auto; flex:none; }
+#paper-mock-app [data-paper-workspace] .workspace { align-items:start; }
+#paper-mock-app .paper-text { white-space:pre-wrap; }
+#paper-mock-app textarea { width:100%; }
+#paper-mock-app [data-clock], #paper-mock-app output { display:block; margin-block:.45rem; }
+#paper-mock-app [hidden] { display:none !important; }

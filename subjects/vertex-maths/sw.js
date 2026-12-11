@@ -18,7 +18,7 @@
 //   - the parent site's shared files (gis-points.js …): network first with a timeout, then the cached copy.
 // Registered by js/app.js only on the real site (not on localhost/127.0.0.1, not with ?nosw).
 // Bump VERSION with every release; it must start with js/config.js VERSION (tests/precache.test.mjs checks).
-const VERSION = '2.0.0-1';
+const VERSION = '2.3.0-4';
 const SHELL = `vx-shell-${VERSION}`;
 const RUNTIME = `vx-runtime-${VERSION}`;
 const CONTENT = 'vx-content';
@@ -29,17 +29,18 @@ const NETWORK_TIMEOUT = 3000;
 
 const PRECACHE = [
   './', 'index.html', 'manifest.webmanifest', 'favicon.svg', 'icons/icon-192.png',
-  'css/app.css', 'css/video.css', 'css/vertex.css',
+  'css/app.css', 'css/video.css', 'css/vertex.css', 'css/device.css', 'css/qu-skin.css',
   'js/app.js', 'js/config.js', 'js/router.js', 'js/ui.js', 'js/topics.js', 'js/tex.js', 'js/catalog.js', 'js/store.js',
   'js/mastery.js', 'js/review.js', 'js/cat.js', 'js/check.js', 'js/expr.js', 'js/gen.js',
   'js/components/search.js', 'js/components/course.js', 'js/components/progress.js', 'js/components/practice.js',
-  'js/components/question.js', 'js/components/charts.js',
-  'js/pages/home.js', 'js/pages/topics.js', 'js/pages/topic.js', 'js/pages/check.js', 'js/pages/test.js', 'js/pages/path.js',
+  'js/components/question.js', 'js/components/answer-pad.js', 'js/components/charts.js',
+  'js/intro.js', 'js/pages/home.js', 'js/pages/topics.js', 'js/pages/topic.js', 'js/pages/check.js', 'js/pages/test.js', 'js/pages/path.js',
   'js/pages/review.js', 'js/pages/formulas.js', 'js/pages/me.js', 'js/pages/gear.js', 'js/progress-export.js',
   'js/gear.js', 'js/avatar.js',
   'js/contest-progress.js', 'data/problems.js',
-  'js/pages/problems.js', 'js/pages/competitions.js', 'js/pages/imo.js', 'js/pages/lab.js',
-  'lab/globals.js', 'lab/lab-diagrams.js', 'lab/lab.js', 'assets/orbital-diagram.jpg',
+  'js/pages/problems.js', 'js/pages/competitions.js', 'js/pages/imo.js', 'js/pages/lab.js', 'js/pages/mock.js', 'js/mock.js', 'js/pages/drill.js', 'js/pages/cards.js',
+  'data/problems-na.js', 'data/problems-cg.js', 'data/problems-jk.js', 'data/problems-ol.js', 'data/problems-tp.js', 'data/problems-tq.js',
+  'lab/globals.js', 'lab/lab-diagrams.js', 'lab/lab.js', 'lab/lab-more.js', 'assets/orbital-diagram.jpg',
   'js/video/engine.js', 'js/video/figure.js', 'js/video/player.js',
   'content/index.js',
   'vendor/katex/katex.min.js', 'vendor/katex/katex.min.css',

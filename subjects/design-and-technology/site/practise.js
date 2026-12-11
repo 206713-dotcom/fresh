@@ -3,11 +3,31 @@
 import { $, $$, esc, plural, ARROW, store, KEYS, D, UNITS, UNIT, EDITIONS, ed, inEd, paperOf, lessonsNow, sheetNo, mcqMap, writtenMap, mcqNow, writtenNow, legacyBests, points, still } from './core.js?v=5';
 import { cleanups, mcqHtml, answerMcq, writtenHtml, markWritten, renderResult, crumbs, head, where, countWords, MCQ } from './ui.js?v=5';
 import { vMock } from './mock.js?v=5';
+import { vWeak, weakSummary } from './weak.js?v=1';
 
 const qPaper = q => q.lesson && D.byId[q.lesson] ? paperOf(D.byId[q.lesson]) : q.paper || (UNIT[q.unit] || {}).paper || 'p1';
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const crumbP = t => crumbs([['#practise', 'Practise'], ['', t]]);
 let V = null;
+
+/* Today's 10: mistakes first, then questions from the weakest lessons, then ones never tried. One set a day keeps a streak. */
+const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+export function dailyState() {
+  const days = (store.get('dt.daily', {}).days || []).filter(x => typeof x === 'string'), t = dayKey(), has = new Set(days);
+  let streak = 0; const d = new Date(); if (!has.has(t)) d.setDate(d.getDate() - 1);
+  while (has.has(dayKey(d))) { streak++; d.setDate(d.getDate() - 1); }
+  return { done: has.has(t), streak };
+}
+function dailySet() {
+  const M = mcqMap(), all = mcqNow().filter(q => q.src !== 'challenge'), out = [], take = (xs, n) => { for (const q of shuffle(xs)) { if (n <= 0) break; if (!out.includes(q)) { out.push(q); n--; } } };
+  take(all.filter(q => M[q.id] && !M[q.id].lastOk), 4);
+  const weak = new Set(weakSummary().S.filter(x => x.st === 'weak' || x.st === 'mid').map(x => x.l.id));
+  take(all.filter(q => weak.has(q.lesson)), 3);
+  take(all.filter(q => !M[q.id]), 10 - out.length);
+  take(all, 10 - out.length);
+  return shuffle(out);
+}
+const dailyDone = () => { const o = store.get('dt.daily', {}), days = (o.days || []).filter(x => x !== dayKey()); days.push(dayKey()); store.set('dt.daily', { days: days.slice(-120) }); };
 
 export function vPractise(view, sub, arg) {
   V = view;
@@ -16,6 +36,7 @@ export function vPractise(view, sub, arg) {
   if (sub === 'written') return arg && D.written.some(q => q.id === arg) ? vWrittenOne(arg) : vWritten(arg);
   if (sub === 'paper') return arg === '1' || arg === '3' ? vPaper(arg) : vPapers();
   if (sub === 'mock' || sub === 'mocks') return vMock(view, arg);
+  if (sub === 'weak' || sub === 'weak-spots') return vWeak(view);
   return vHub();
 }
 
@@ -25,11 +46,13 @@ function vHub() {
   const M = mcqMap(), qs = mcqNow(), tried = qs.filter(q => M[q.id]), right = tried.filter(q => M[q.id].lastOk).length, W = writtenMap(), wq = writtenNow(), wd = wq.filter(q => (W[q.id] || []).length), P = store.get(KEYS.papers, []), best = legacyBests();
   const ch = qs.filter(q => q.src === 'challenge').length;
   V.innerHTML = `<div class="page">${head('Practise', 'Exam practice', `Questions for <b>${esc(EDITIONS[ed()].label)}</b>. Written answers are marked on this device against the mark scheme; nothing is sent anywhere.`)}
+    <a class="ex-hint" href="#exams"><b>Got mocks coming up?</b><span>Exams &amp; mocks has a countdown, a four-step plan and every exam tool in one place.</span></a>
     <div class="job-grid">
       <a class="job" href="#practise/mcq"><span class="job-n">A</span><b>Quick questions</b><span>${plural(qs.length, 'multiple-choice question')} by unit or lesson, with the reason for every answer.</span><small>${tried.length ? `${right} / ${tried.length} right last time` : 'Not started'}</small></a>
       <a class="job" href="#practise/written"><span class="job-n">B</span><b>Written answers</b><span>${plural(wq.length, 'exam-style question')}. Write, then see which mark-scheme points you hit.</span><small>${wd.length ? `${wd.length} answered` : 'Not started'}</small></a>
       <a class="job" href="#practise/paper"><span class="job-n">C</span><b>Mini papers</b><span>Timed sets in the style of Paper 1 and Paper 3, marked at the end.</span><small>${P.length ? plural(P.length, 'paper') + ' done' : 'None yet'}</small></a>
       <a class="job" href="#practise/mock"><span class="job-n">D</span><b>Mock papers</b><span>Full papers in the real format for your exam year, against the clock, with a sketch area for the design question.</span><small>${(() => { const m = store.get(KEYS.mocks, []); const mine = Array.isArray(m) ? m.filter(x => x && x.edition === ed()) : []; return mine.length ? plural(mine.length, 'paper') + ' sat' : 'None yet'; })()}</small></a>
+      ${(() => { const w = weakSummary(), n = w.S.filter(x => x.st === 'weak' || x.st === 'mid').length; return `<a class="job" href="#practise/weak"><span class="job-n">${ch ? 'F' : 'E'}</span><b>Weak spots</b><span>The lessons to fix first, the questions you got wrong and a map of every lesson, from your own answers.</span><small>${w.mistakes ? plural(w.mistakes, 'mistake') + ' to redo' : n ? plural(n, 'lesson') + ' to work on' : 'Answer a few questions first'}</small></a>`; })()}
       ${ch ? `<a class="job" href="#practise/challenge"><span class="job-n">E</span><b>Challenge</b><span>${plural(ch, 'harder question')} that make you apply what you know.</span><small>From RM Revise</small></a>` : ''}
     </div>
     <h2 class="sec-h">By unit</h2>
@@ -43,7 +66,8 @@ function vMcq(arg) {
   document.title = 'Quick questions · Blueprint';
   const ui = store.get(KEYS.ui, {}), pre = arg || (ui.mcq || {}).scope || 'all';
   const ls = lessonsNow(), all = mcqNow();
-  const scopeOpts = `<option value="all">Every unit</option>${UNITS.map(u => `<optgroup label="${u.n} · ${esc(u.title)}"><option value="${u.key}">All of unit ${u.n}</option>${ls.filter(l => l.unit === u.key && (l.mcq || []).length).map(l => `<option value="${esc(l.id)}">${sheetNo(l)} ${esc(l.title)}</option>`).join('')}</optgroup>`).join('')}${all.some(q => q.src === 'challenge') ? '<option value="challenge">Challenge questions</option>' : ''}`;
+  const nMis = (() => { const M = mcqMap(); return all.filter(q => M[q.id] && !M[q.id].lastOk).length; })();
+  const scopeOpts = `<option value="all">Every unit</option><option value="daily">Today’s 10</option><option value="mistakes">My mistakes (${nMis})</option>${UNITS.map(u => `<optgroup label="${u.n} · ${esc(u.title)}"><option value="${u.key}">All of unit ${u.n}</option>${ls.filter(l => l.unit === u.key && (l.mcq || []).length).map(l => `<option value="${esc(l.id)}">${sheetNo(l)} ${esc(l.title)}</option>`).join('')}</optgroup>`).join('')}${all.some(q => q.src === 'challenge') ? '<option value="challenge">Challenge questions</option>' : ''}`;
   V.innerHTML = `<div class="page">${crumbP(arg === 'challenge' ? 'Challenge' : 'Quick questions')}${head('Practise', arg === 'challenge' ? 'Challenge questions' : 'Quick questions', 'Choose what to practise, then answer one at a time. Keys: 1–4 or A–D to answer, Enter for the next question.')}
     <form class="setup panel" id="mcqSetup">
       <label><span>Questions on</span><select id="mScope">${scopeOpts}</select></label>
@@ -55,13 +79,13 @@ function vMcq(arg) {
     <div id="session"></div></div>`;
   const sc = $('#mScope'), src = $('#mSrc'), nn = $('#mN'), nw = $('#mNew');
   sc.value = [...sc.options].some(o => o.value === pre) ? pre : 'all'; src.value = (ui.mcq || {}).src || 'all'; nn.value = String((ui.mcq || {}).n || 10); nw.checked = !!(ui.mcq || {}).fresh;
-  const pool = () => { const M = mcqMap(), s = sc.value; return all.filter(q => (s === 'all' ? q.src !== 'challenge' : s === 'challenge' ? q.src === 'challenge' : UNIT[s] ? q.unit === s && q.src !== 'challenge' : q.lesson === s) && (s === 'challenge' || src.value === 'all' || q.src === src.value) && (!nw.checked || !M[q.id] || !M[q.id].lastOk)); };
+  const pool = () => { const M = mcqMap(), s = sc.value; if (s === 'daily') return dailySet(); return all.filter(q => (s === 'all' ? q.src !== 'challenge' : s === 'mistakes' ? !!(M[q.id] && !M[q.id].lastOk) : s === 'challenge' ? q.src === 'challenge' : UNIT[s] ? q.unit === s && q.src !== 'challenge' : q.lesson === s) && (s === 'challenge' || s === 'mistakes' || src.value === 'all' || q.src === src.value) && (!nw.checked || !M[q.id] || !M[q.id].lastOk)); };
   const count = () => { $('#mCount').textContent = plural(pool().length, 'question') + ' match'; };
   [sc, src, nn, nw].forEach(x => x.addEventListener('change', count)); count();
-  $('#mcqSetup').addEventListener('submit', e => { e.preventDefault(); const u = store.get(KEYS.ui, {}); u.mcq = { scope: sc.value, src: src.value, n: +nn.value, fresh: nw.checked }; store.set(KEYS.ui, u); session(shuffle(pool()).slice(0, +nn.value)); });
-  if (arg) session(shuffle(pool()).slice(0, +nn.value));
+  $('#mcqSetup').addEventListener('submit', e => { e.preventDefault(); const u = store.get(KEYS.ui, {}); if (sc.value !== 'daily') { u.mcq = { scope: sc.value, src: src.value, n: +nn.value, fresh: nw.checked }; store.set(KEYS.ui, u); } session(shuffle(pool()).slice(0, sc.value === 'daily' ? 10 : +nn.value), sc.value === 'daily'); });
+  if (arg) session(shuffle(pool()).slice(0, arg === 'daily' ? 10 : +nn.value), arg === 'daily');
 }
-function session(list) {
+function session(list, daily) {
   const box = $('#session'); if (!list.length) { box.innerHTML = '<div class="empty-sheet"><b>No questions match.</b><p>Choose a different unit, or untick “only ones I have not tried”.</p></div>'; return; }
   let i = 0; const res = [];
   const show = () => {
@@ -73,9 +97,10 @@ function session(list) {
   const next = () => { i++; if (i < list.length) show(); else end(); };
   const end = () => {
     const n = res.filter(r => r.ok).length, wrong = res.filter(r => !r.ok);
+    if (daily) dailyDone();
     window.dispatchEvent(new CustomEvent('dt-progress', { detail: { type: 'quiz', payload: { score: n, total: list.length } } }));
     if (list.length >= 10 && n / list.length >= 0.8) points(5, 'D&T quiz set completed', 'mcqset:' + Math.floor(Date.now() / 3600000));
-    box.innerHTML = `<section class="run panel run-end" data-session><div class="score-big"><b>${n} / ${list.length}</b><span>${n === list.length ? 'Every one right.' : n / list.length >= 0.7 ? 'Good work.' : 'Keep going: the review below shows what to fix.'}</span></div>
+    box.innerHTML = `<section class="run panel run-end" data-session><div class="score-big"><b>${n} / ${list.length}</b><span>${daily ? `Today’s 10 done · ${dailyState().streak}-day streak. ` : ''}${n === list.length ? 'Every one right.' : n / list.length >= 0.7 ? 'Good work.' : 'Keep going: the review below shows what to fix.'}</span></div>
       <div class="cta"><button type="button" class="btn" data-again>New set ${ARROW}</button>${wrong.length ? '<button type="button" class="btn ghost" data-retry>Retry the ones I got wrong</button>' : ''}</div>
       ${wrong.length ? `<h3>To review</h3><ol class="review">${wrong.map(r => `<li><b>${esc(r.q.q)}</b><span class="rv-no">You said: ${esc(r.q.options[r.k])}</span><span class="rv-ok">Answer: ${esc(r.q.options[r.q.answer])}</span>${r.q.why ? `<span class="rv-why">${esc(r.q.why)}</span>` : ''}${r.q.lesson ? `<a href="#${esc(r.q.lesson)}">Open the lesson</a>` : ''}</li>`).join('')}</ol>` : ''}</section>`;
     $('[data-again]', box).addEventListener('click', () => $('#mcqSetup').requestSubmit());

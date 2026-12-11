@@ -1,0 +1,46 @@
+BVL.add('ofm-13-1', {
+  title: 'Engine test',
+  intro: 'Test of every scene kind.',
+  chapters: [
+    { t: 'Fields you can see', sub: 'Charges, lines and potentials', s: [
+      { k: 'draw', h: 'Two charges, one picture', n: 'Here is a positive charge. And here is a negative charge, the same size. Field lines leave the positive charge and end on the negative one. The dashed lines are equipotentials: they cross every field line at right angles.',
+        items: [
+          { t: 'charge', x: 360, y: 300, q: 1, at: 0 },
+          { t: 'charge', x: 600, y: 300, q: -1, at: 1 },
+          { t: 'field', charges: [{ x: 360, y: 300, q: 1 }, { x: 600, y: 300, q: -1 }], lines: 14, region: [40, 100, 920, 520], at: 2, dur: 2.5 },
+          { t: 'equip', charges: [{ x: 360, y: 300, q: 1 }, { x: 600, y: 300, q: -1 }], region: [40, 100, 920, 520], at: 3, dur: 1 },
+          { t: 'text', x: 330, y: 250, s: '$+Q$', col: 'rose', at: 0.5 },
+          { t: 'text', x: 620, y: 250, s: '$-Q$', col: 'blue', at: 1.5 } ] },
+      { k: 'def', term: 'Electric field strength', text: 'The force per unit positive charge at a point: $\\vec E = \\vec F / q$.', n: 'Electric field strength is the force per unit positive charge placed at that point. Learn that sentence word for word.' },
+      { k: 'eq', h: 'From force to field', lines: ['F = \\frac{1}{4\\pi\\varepsilon_0}\\frac{Qq}{r^2}', 'E = \\frac{F}{q}', 'E = \\frac{Q}{4\\pi\\varepsilon_0 r^2}'], box: 2, note: 'An inverse-square law.', n: 'Start from Coulomb\'s law. Divide by the test charge. The test charge cancels, leaving the field of a point charge. Notice it falls as one over r squared.' },
+      { k: 'pts', h: 'Field lines: the rules', p: ['Start on positive charge, end on negative', 'Never cross', 'Closer lines mean a stronger field'], n: 'Three rules. Lines start on positive charge and end on negative charge. Lines never cross. And where lines are closer together, the field is stronger.' },
+      { k: 'q', q: 'Two charges $+2Q$ and $-Q$. How many lines end on $-Q$ if 16 leave $+2Q$?', qn: 'Two charges, plus two Q and minus Q. If sixteen lines leave the plus two Q charge, how many end on the minus Q charge?', o: ['4', '8', '16', '32'], c: 1, a: '8 lines', w: ['The number of lines is proportional to charge.', 'Half the charge, half the lines: 8.'], an: 'Eight lines. The number of lines is proportional to the charge, so half the charge takes half the lines. The other eight go off to infinity.', m: 1 },
+      { k: 'tip', warn: true, h: 'A field line is not a path', wrong: 'A charge released at rest follows the field line.', p: 'Only if the line is straight. The force is along the line, but the velocity need not be.', n: 'A common mistake. Students say a charge released at rest follows the field line. That is wrong. The force points along the line, but once moving, the velocity need not follow a curved line.', strikeAt: 1 },
+    ] },
+    { t: 'Circuits and motion', s: [
+      { k: 'calc', h: 'A loop', q: 'A $12\\,\\text{V}$ cell with internal resistance $1\\,\\Omega$ drives a $5\\,\\Omega$ resistor. Find the current.', qn: 'A twelve volt cell with internal resistance one ohm drives a five ohm resistor. Find the current.',
+        fig: [ { t: 'circuit', parts: [ { t: 'cell', a: [600, 160], b: [800, 160] }, { t: 'wire', a: [800, 160], b: [880, 160] }, { t: 'wire', a: [880, 160], b: [880, 400] }, { t: 'res', a: [880, 400], b: [600, 400] }, { t: 'wire', a: [600, 400], b: [600, 160] } ] },
+          { t: 'flow', pts: [[600, 160], [880, 160], [880, 400], [600, 400]], close: true, speed: 60, step: 1 },
+          { t: 'text', x: 700, y: 120, s: '$12\\,\\text{V},\\ 1\\,\\Omega$', al: 'c' }, { t: 'text', x: 740, y: 440, s: '$5\\,\\Omega$', al: 'c' } ],
+        steps: [
+          { s: 'Total resistance $R + r = 5 + 1 = 6\\,\\Omega$', why: 'the internal resistance is in series', n: 'First, the internal resistance is in series with the load, so the total resistance is five plus one, six ohms.' },
+          { s: '$I = \\dfrac{E}{R + r} = \\dfrac{12}{6}$', n: 'The whole emf drives current through the whole resistance, so I equals E over R plus r, twelve over six.' },
+          { s: '$I = 2.0\\,\\text{A}$', n: 'So the current is two point zero amps.' } ] },
+      { k: 'draw', h: 'A charge in a magnetic field', n: 'The field points into the screen. A positive charge moves. The force is always at right angles to the velocity, so it goes round in a circle.',
+        items: [ { t: 'bfield', x: 80, y: 110, w: 800, h: 400, dir: 'in', at: 0 }, { t: 'particle', x: 480, y: 310, r: 130, q: 1, dir: 'in', w: 1, labels: true, at: 1 } ] },
+      { k: 'draw', h: 'Phasors and waves', n: 'A phasor turns at angular frequency omega. Its vertical shadow traces the sine wave. The current phasor leads the voltage by a quarter turn in a capacitor.',
+        items: [ { t: 'phasor', x: 220, y: 320, r: 120, w: 1, ph: [{ a: 1, p: 0, label: 'V' }, { a: .7, p: Math.PI / 2, label: 'I' }], wave: { x: 400, w: 500, cyc: 2 }, at: 0, dur: 2 } ] },
+      { k: 'draw', h: 'Wire, induction, drift', n: 'Current into the page: the field circles clockwise. A magnet moving in and out of a coil swings the meter. Electrons drift slowly against the field.',
+        items: [ { t: 'wirefield', x: 170, y: 300, dir: 'in', n: 3, at: 0 }, { t: 'magnet', x: '470+70*sin(1.5*t)', y: 230, w: 120, h: 36, at: 1 }, { t: 'coil', x: 560, y: 230, w: 160, h: 90, turns: 6, at: 1 }, { t: 'meter', x: 640, y: 380, r: 46, f: '-cos(1.5*t)', label: 'G', at: 1 },
+          { t: 'drift', x: 360, y: 430, w: 540, h: 80, v: -25, at: 2 } ] },
+      { k: 'draw', h: 'Charging a capacitor', n: 'The charge rises towards its final value. After one time constant it reaches sixty three percent.',
+        items: [ { t: 'graph', x: 120, y: 130, w: 700, h: 320, xr: [0, 5], yr: [0, 1.1], xt: [[1, 'τ'], [2, '2τ'], [3, '3τ'], [4, '4τ']], yt: [[0.632, '0.63'], [1, 'Q₀']], fns: [{ f: '1-exp(-x)', col: 'gold' }, { f: '1', col: 'dim', dash: [6, 6] }], guides: [{ x: 1, y1: 0.632 }, { y: 0.632, x1: 1 }], trace: { x: '5*(1-exp(-0.25*t))' }, at: 0, dur: 2.5 },
+          { t: 'text', x: 840, y: 470, s: '$t$', col: 'dim' }, { t: 'text', x: 70, y: 120, s: '$Q$', col: 'dim' } ] },
+      { k: 'tbl', h: 'Series and parallel', rows: [['', 'Resistors', 'Capacitors'], ['Series', '$R = R_1 + R_2$', '$1/C = 1/C_1 + 1/C_2$'], ['Parallel', '$1/R = 1/R_1 + 1/R_2$', '$C = C_1 + C_2$']], n: 'Here they are side by side. Resistors add in series. Capacitors add in parallel.' },
+      { k: 'xq', ctx: 'A capacitor of $10\\,\\mu\\text{F}$ is charged to $12\\,\\text{V}$.', ctxn: 'A ten microfarad capacitor is charged to twelve volts.', parts: [
+        { q: 'Find the charge stored.', qn: 'Find the charge stored.', m: 1, a: ['B1 $Q = CV = 1.2\\times10^{-4}\\,\\text{C}$'], an: 'Q equals C V, which is one point two times ten to the minus four coulombs. One mark.' },
+        { q: 'Find the energy stored.', qn: 'Find the energy stored.', m: 2, a: ['M1 $W = \\tfrac12 CV^2$', 'A1 $7.2\\times10^{-4}\\,\\text{J}$'], w: 'Using $QV$ without the half loses both marks.', an: 'The method mark is for a half C V squared. The answer mark for seven point two times ten to the minus four joules. Forgetting the half loses both.' } ] },
+      { k: 'sum', p: ['Field lines start on $+$ and end on $-$', '$E = F/q$', 'Capacitors add in parallel'], n: 'To sum up. Field lines start on positive charge and end on negative. Field strength is force per unit charge. Capacitors add in parallel.' },
+    ] },
+  ],
+});

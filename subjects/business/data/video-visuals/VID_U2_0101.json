@@ -1,0 +1,283 @@
+{
+  "schema": 1,
+  "video_id": "VID_U2_0101",
+  "scenes": {
+    "1": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Decide what the role needs",
+              "s": "the first stage of every hire",
+              "c": "accent"
+            },
+            {
+              "l": "Write the job description and person specification",
+              "s": "both written before advertising",
+              "c": "accent2"
+            },
+            {
+              "l": "Advertise the vacancy",
+              "s": "to attract applicants",
+              "c": "warn"
+            },
+            {
+              "l": "Shortlist and select",
+              "s": "selection methods: interviews and tests",
+              "c": "accent"
+            },
+            {
+              "l": "Make an offer and appoint",
+              "s": "the new employee starts",
+              "c": "good"
+            }
+          ],
+          "note": "Every hire follows the same sequence of stages"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            {
+              "h": "Document"
+            },
+            {
+              "h": "Job description",
+              "c": "accent"
+            },
+            {
+              "h": "Person specification",
+              "c": "accent2"
+            }
+          ],
+          "rows": [
+            {
+              "l": "Sets out",
+              "cells": [
+                {
+                  "t": "The work itself",
+                  "c": "accent",
+                  "hl": true
+                },
+                {
+                  "t": "The ideal applicant",
+                  "c": "accent2",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Lists",
+              "cells": [
+                "Main tasks, duties and responsibilities",
+                "Qualifications, skills, experience"
+              ]
+            },
+            {
+              "l": "Answers",
+              "cells": [
+                "What the job involves",
+                "Who fits that job"
+              ]
+            }
+          ],
+          "note": "Two papers: one sets out the work, the other the person who fits it"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            {
+              "h": "Recruitment route"
+            },
+            {
+              "h": "Internal",
+              "c": "accent"
+            },
+            {
+              "h": "External",
+              "c": "accent2"
+            }
+          ],
+          "rows": [
+            {
+              "l": "Speed and cost",
+              "cells": [
+                {
+                  "t": "Quick and cheap",
+                  "c": "good",
+                  "hl": true
+                },
+                {
+                  "t": "Costlier to advertise",
+                  "c": "bad"
+                }
+              ]
+            },
+            {
+              "l": "Choice of people",
+              "cells": [
+                {
+                  "t": "Smaller choice",
+                  "c": "warn"
+                },
+                {
+                  "t": "Wider talent pool",
+                  "c": "good"
+                }
+              ]
+            },
+            {
+              "l": "Effect on staff",
+              "cells": [
+                {
+                  "t": "Lifts morale, can spark rivalry",
+                  "c": "warn"
+                },
+                {
+                  "t": "Fresh ideas, needs time to settle",
+                  "c": "good"
+                }
+              ]
+            }
+          ],
+          "note": "Internal is quick and cheap; external brings fresh ideas for a price"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Forty applications arrive",
+              "s": "read each CV and application form",
+              "tag": "40",
+              "c": "accent"
+            },
+            {
+              "l": "Screen against the person specification",
+              "s": "rule out unsuitable applicants",
+              "tag": "sift",
+              "c": "warn"
+            },
+            {
+              "l": "Check references",
+              "s": "with previous employers",
+              "tag": "check",
+              "c": "accent2"
+            },
+            {
+              "l": "Four invited to interview",
+              "s": "only the best matches",
+              "tag": "4",
+              "c": "good"
+            }
+          ],
+          "note": "Step by step the pile shrinks from forty to four"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Assessment centre",
+              "s": "a practical baking test reveals real skill",
+              "c": "accent"
+            },
+            {
+              "l": "Panel interview",
+              "s": "question each candidate face to face",
+              "c": "accent2"
+            },
+            {
+              "l": "Judge team fit",
+              "s": "how they fit the team",
+              "c": "warn"
+            },
+            {
+              "l": "Compare the evidence",
+              "s": "test results plus interview notes",
+              "c": "good"
+            }
+          ],
+          "note": "Combining tests and interview notes gives a fairer, more reliable choice"
+        }
+      },
+      "layout": "full"
+    },
+    "7": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            {
+              "h": "Point"
+            },
+            {
+              "h": "Priya: external baker",
+              "c": "accent"
+            },
+            {
+              "h": "Leo: internal sous chef",
+              "c": "accent2"
+            }
+          ],
+          "rows": [
+            {
+              "l": "Strengths",
+              "cells": [
+                {
+                  "t": "Strong test results, excellent references",
+                  "c": "good"
+                },
+                {
+                  "t": "Knows the shop, needs less time",
+                  "c": "good"
+                }
+              ]
+            },
+            {
+              "l": "Downside",
+              "cells": [
+                {
+                  "t": "Expects a higher wage",
+                  "c": "bad"
+                },
+                {
+                  "t": "Weaker test scores",
+                  "c": "bad"
+                }
+              ]
+            },
+            {
+              "l": "For a head baker",
+              "cells": [
+                {
+                  "t": "Proven skill: safer from day one",
+                  "c": "good",
+                  "hl": true
+                },
+                {
+                  "t": "Needs time to adjust",
+                  "c": "muted"
+                }
+              ]
+            }
+          ],
+          "note": "Priya's proven skill makes her the safer choice"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

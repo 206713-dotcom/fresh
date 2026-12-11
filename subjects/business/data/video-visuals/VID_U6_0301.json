@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "video_id": "VID_U6_0301",
+  "scenes": {
+    "1": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Pollution",
+              "s": "dirty water in rivers, smoke and fumes, waste on land",
+              "c": "bad"
+            },
+            {
+              "l": "Depletion of resources",
+              "s": "lake water, oil, timber and minerals used up",
+              "c": "warn"
+            },
+            {
+              "l": "Waste",
+              "s": "packaging thrown away after a single use",
+              "c": "accent2"
+            }
+          ]
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "40,000",
+              "l": "bottles a week",
+              "s": "doubled from 20,000",
+              "c": "accent"
+            },
+            {
+              "v": "1.5 litres",
+              "l": "of lake water per bottle",
+              "c": "accent2"
+            },
+            {
+              "v": "60,000 litres",
+              "l": "drawn a week",
+              "s": "up from 30,000 litres",
+              "c": "bad"
+            },
+            {
+              "v": "3 tonnes",
+              "l": "plastic a week",
+              "s": "up from 1.5 tonnes",
+              "c": "warn"
+            }
+          ],
+          "note": "Growing sales meant using far more of the lake"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Stage",
+            "Before",
+            "After"
+          ],
+          "rows": [
+            {
+              "l": "Water",
+              "cells": [
+                "Raw lake water drawn",
+                {
+                  "t": "Filtered before it returns to the stream",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Packaging",
+              "cells": [
+                "New plastic bottles",
+                {
+                  "t": "Recycled bottles, crates reused",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Transport",
+              "cells": [
+                "Diesel lorries",
+                {
+                  "t": "Two lorries now electric vans",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "The drink is the same, yet less water, plastic and fuel is used"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Local paper reports",
+              "s": "the falling lake",
+              "tag": "bad news",
+              "c": "accent"
+            },
+            {
+              "l": "Shoppers share it online",
+              "s": "the story spreads",
+              "c": "accent2"
+            },
+            {
+              "l": "Reputation suffers",
+              "s": "shoppers switch brands, sales fall",
+              "c": "bad"
+            },
+            {
+              "l": "Clean up the plant",
+              "s": "win customers back, cut the risk of fines",
+              "c": "good"
+            }
+          ],
+          "note": "Looking after the environment protects the brand and the profit"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Legal control",
+            "What changes",
+            "At Tarnside"
+          ],
+          "rows": [
+            {
+              "l": "Waste water rules",
+              "cells": [
+                "How it produces",
+                "Discharge treated before release"
+              ]
+            },
+            {
+              "l": "Plastic charge",
+              "cells": [
+                "What it sells",
+                "Refillable bottles"
+              ]
+            },
+            {
+              "l": "Sales rules",
+              "cells": [
+                "Where it sells",
+                "Its outlets are limited"
+              ]
+            },
+            {
+              "l": "Protected catchment",
+              "cells": [
+                "Where it produces",
+                "New borehole refused"
+              ]
+            }
+          ],
+          "note": "Each rule adds to costs"
+        }
+      },
+      "layout": "full"
+    },
+    "7": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "£400 a tonne",
+              "s": "the charge on plastic used",
+              "tag": "rate",
+              "c": "accent"
+            },
+            {
+              "l": "3 tonnes = £1,200",
+              "s": "extra cost each week",
+              "tag": "× 3",
+              "c": "warn"
+            },
+            {
+              "l": "3p a bottle",
+              "s": "£1,200 ÷ 40,000 bottles",
+              "tag": "÷ output",
+              "c": "accent2"
+            },
+            {
+              "l": "£62,400 a year",
+              "s": "£1,200 × 52 weeks",
+              "tag": "× 52",
+              "c": "bad"
+            }
+          ],
+          "note": "Cost per bottle rises from 42p to 45p, so profit is squeezed"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

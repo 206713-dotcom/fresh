@@ -1,0 +1,81 @@
+/* Twistor on phones and iPads. Loaded last, after every other stylesheet; it only adds to them.
+   - touch screens: form fields at 16px (so iOS does not zoom in on focus) and controls at least 44px to tap
+   - phones: small print raised to 14px so it reads comfortably; the lecture bar gets a full-width scrubber
+   - iPad portrait (900-1060px): the topic page keeps its side column instead of dropping it below the article */
+
+/* ---------- touch screens (phones and iPads) ---------- */
+@media (pointer: coarse), (max-width: 760px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select, textarea { font-size: max(16px, 1em) !important; }
+  .lx-speed { font-size: 16px; min-height: 44px; padding: 4px 6px; }
+}
+@media (pointer: coarse) {
+  /* header and navigation */
+  .nav > a { min-height: 44px; display: flex; align-items: center; }
+  .hbtn, #msearch-btn, #theme-btn, #read-btn, #gate-btn { min-width: 44px; min-height: 44px; }
+  .crumbs > a { padding-block: 11px; margin-block: -11px; }
+  .crumb > a, .side li > a, .side .links a, .nb-links a, .km-node, .prnext > a, .fc-meta > a, .gl-src a { padding-block: 10px; }
+  .foot-tour, .dk-foot .linkbtn, .section-h > a { padding-block: 11px; margin-block: -11px; }
+  details > summary, .lec-tr > summary { padding-block: 9px; }
+  /* buttons that were 28-40px tall */
+  .conf > button, .qz-pill, .qz-chips > button, .act-tabs > button, .rf-stages > a, .bench-sp button { min-height: 44px; }
+  .qz-pill { min-width: 44px; }
+  .spot-nav .hbtn, .act-nav .hbtn { width: 44px; height: 44px; }
+  .gl-az > a { width: 44px; height: 44px; }
+  .lx-b { width: 44px; height: 44px; }
+  .lx-tl { height: 40px; }
+  .tl-ts { position: relative; }
+  .tl-ts::after { content: ""; position: absolute; inset: -10px -3px; }
+  .covtopics > a, .rf-topic h3 > a { padding-block: 10px; }
+  .cc-act .linkbtn { padding-block: 11px; margin-block: -11px; }
+  .lx-big { min-height: 44px; }
+  .prtabs [role="tab"] { min-width: 44px; }
+  #view select { min-height: 44px; }
+  .tl-stop input, .tbt input, .tball input, .tbck input, label > input[type="checkbox"], label > input[type="radio"] { width: 22px; height: 22px; }
+  #gate-sound { width: 44px; height: 44px; }
+  #tw-film-dots > button { position: relative; }
+  #tw-film-dots > button::after { content: ""; position: absolute; inset: -11px; }
+  /* keyboard shortcuts mean nothing without a keyboard */
+  .lec-keys, .btn > kbd { display: none; }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 640px) {
+  /* small print: nothing under 14px */
+  footer, .foot-tour, .tag, .sylcode, .side .links .muted, .nb-l, .nb-hint, .nb-links, .ttabs [role="tab"] small,
+  .pn a small, .rdbar small, .gd-exh, .tlx-chs button, .nmode button small, .practice .pcq .tagl, .practice .pmode button small,
+  .sylcard li, .rmaths li span, .side .mi span, .sb-meta, .gtools .muted, .sg-name small, .tlink .ts, .tmeta, .stabs a small,
+  .covmini, .covmini span, .covcode, .covtopics em, .hb-n, .hb-t small, .pathline small, .lnew-first, .olyband-k, .spot-nav,
+  .prnum, .prsc, .bc label, .bench-hint, .bench-read dt, .bench-sp button, .pqm, .shfb, .shl > li > b, .shsum, .sht small,
+  .tbnote, .tbstage summary small, .tl-st summary small, .fc-big-b small, .fc-meta, .fc-tops small, .km-key, .km-ready small,
+  .rf-trk, .gl-src, .sci-cards small, .sci-grid h4, .sci-tag, .act-d, .act-note, .act-rec span, .act-sm, .act-table summary,
+  .act-tile b small, .act-rec b small, .act-tl, .act-ts, .tl-ts { font-size: 14px; }
+  .tlx-chs button span, .tlx-chs button b { font-size: inherit; }
+  .fyn-k, .nb-links a small, .gl-src > small, .sitem > small, .fc-tops li > small, .km-ready li small { font-size: 14px; }
+  /* the lecture bar: the scrubber gets its own full-width row above the buttons */
+  .lx-bar { flex-wrap: wrap; row-gap: 2px; padding: 6px 8px 8px; }
+  .lx-tl { order: -1; flex: 1 1 100%; }
+  .lx-bar .lx-speed { margin-left: auto; }
+}
+
+/* ---------- iPad portrait and small laptops: keep the topic's side column ---------- */
+@media (min-width: 900px) and (max-width: 1060px) {
+  .topic { grid-template-columns: minmax(0, 1fr) 248px; gap: 34px; }
+}
+
+/* ---------- practicals on phones and iPads: the worksheet is a bottom sheet with a 54px handle;
+   lift the floating GIS Points button above that handle so it no longer covers the score ---------- */
+@media (max-width: 1099px) {
+  body:has(.prlab .prsheet) .gisp-floating { bottom: calc(62px + env(safe-area-inset-bottom)); }
+  .prsheet { padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
+}
+
+/* ---------- landscape phones: popovers fit the short screen ---------- */
+@media (max-height: 520px) {
+  #rs-pop { max-height: calc(100vh - 124px); max-height: calc(100dvh - 124px); overflow-y: auto; overscroll-behavior: contain; }
+}
+
+/* touch: the film's chapter dots get a 44px tap area without changing how they look */
+@media (pointer: coarse) {
+  #tw-film-dots button { position: relative; }
+  #tw-film-dots button::after { content: ""; position: absolute; inset: -11px; }
+}

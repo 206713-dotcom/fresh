@@ -13,7 +13,8 @@
  *
  * Engine:  @wllama/wllama (llama.cpp compiled to WebAssembly), the same engine Fresh Business uses. The model file,
  *          its download and the loaded engine are shared with the answer marker (js/ai-engine.js, js/fresh-ai-model.js).
- * Privacy: questions never leave the browser. Chats live in memory only. No names are asked for.
+ * Privacy: questions never leave the browser. This panel keeps its chat in memory only; asked through Freshly,
+ *          questions join Freshly's saved chat history in this browser. No names are asked for.
  */
 (function () {
   "use strict";
@@ -418,6 +419,9 @@
     foot.appendChild(el.input); foot.appendChild(el.send);
     el.panel.appendChild(head); el.panel.appendChild(el.tools); el.panel.appendChild(el.body); el.panel.appendChild(foot);
     document.body.appendChild(el.panel); document.body.appendChild(el.fab);
+    // The Tutor is now reached through Freshly (the site helper), which answers with this Tutor's own engine and
+    // follows the same homework and Level Test rules; the floating button is kept in the page but not shown.
+    el.fab.style.display = "none";
 
     el.fab.addEventListener("click", toggle);
     x.addEventListener("click", toggle);
@@ -579,6 +583,8 @@
 
   /* exposed for the build checks */
   window.QuilioTutor = { balance: balance, findEquation: findEquation, mrOf: mrOf, findMr: findMr, toks: toks, loadKB: loadKB, search: search, answerFromQuilio: answerFromQuilio,
+    lockState: lockState, currentLecture: currentLecture, keywords: keywords,
+    open: function () { if (el.panel && !el.panel.classList.contains("is-open")) toggle(); },
     _testEngine: function (e) { engine = e; } };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);

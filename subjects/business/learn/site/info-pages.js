@@ -1,8 +1,9 @@
 /* EcBiz Business — standalone information pages (P1 parity G10).
  *
  * Port of the `sources`, `help` and `export` views in js/views/extras.js into
- * the hash-routed learn site. This file is dependency-free: no fetch, no EC
- * API, no CSS/font/icon dependency. Everything is read from localStorage and
+ * the hash-routed learn site, plus an `about` page for this site. This file
+ * is dependency-free: no fetch, no EC API, no CSS/font/icon dependency.
+ * Everything is read from localStorage and
  * from the already-loaded window.BizMarkingView command-word list; no data
  * file is read or changed.
  *
@@ -17,7 +18,7 @@
  *   mount(host, name) – render one page into host (element or selector).
  *                       Idempotent; returns a cleanup/unwire function.
  *   render            – alias of mount.
- *   pages             – frozen ['export','sources','help'] for app.js routes.
+ *   pages             – frozen ['about','export','sources','help'] for app.js routes.
  *   list() / meta(n)  – titles, hints and canonical route for the Resources menu.
  *   route(n) / isPage(n) / title(n)
  *   buildRows() / buildCsv() / filename() – the export contract, also exposed
@@ -37,6 +38,7 @@
    * Page registry — used by app.js routes and the chrome Resources menu.
    * ------------------------------------------------------------------ */
   var PAGES = Object.freeze([
+    Object.freeze({ name: 'about', title: 'About', hint: 'What Fresh Business is, who made it, and how marking works', route: '#info/about' }),
     Object.freeze({ name: 'export', title: 'Export progress', hint: 'Download your local records as a CSV file', route: '#info/export' }),
     Object.freeze({ name: 'sources', title: 'Sources & coverage', hint: 'What is official, what is practice', route: '#info/sources' }),
     Object.freeze({ name: 'help', title: 'Help', hint: 'A short guide to using EcBiz', route: '#info/help' })
@@ -76,7 +78,8 @@
     return '<header class="page-head"><p class="kicker">' + esc(kicker) + '</p><h1>' + esc(title) + '</h1><p>' + esc(lede) + '</p></header>';
   }
   function related() {
-    return block('Related pages', '<p>' + internal('sources', 'Sources & coverage') + ' · ' +
+    return block('Related pages', '<p>' + internal('about', 'About') + ' · ' +
+      internal('sources', 'Sources & coverage') + ' · ' +
       internal('help', 'Help') + ' · ' + internal('export', 'Export progress') + ' · ' +
       ext('../../../privacy.html', 'Privacy notice') + '</p>');
   }
@@ -258,8 +261,7 @@
     ['Official 0264 Specimen Paper 2 (2027) — case study, 80 marks', 'https://www.cambridgeinternational.org/Images/718446-2027-specimen-paper-2.pdf'],
     ['Official 0264 Specimen Paper 2 mark scheme', 'https://www.cambridgeinternational.org/Images/718525-2027-specimen-paper-2-mark-scheme.pdf'],
     ['Official 0264 Specimen Paper 2 case insert', 'https://www.cambridgeinternational.org/Images/718535-2027-specimen-paper-2-insert.pdf'],
-    ['Cambridge IGCSE Business Studies 0264 Syllabus (2027–2029), served locally', './assets/aistudio/718123-2027-2029-syllabus_74cc6921.pdf'],
-    ['CAIE IGCSE Business Studies revision guide, served locally', './assets/aistudio/CAIE_-_IGCSE_-_Business_Studies__1__c3cb68cc.pdf']
+    ['Cambridge IGCSE Business Studies 0264 Syllabus (2027–2029)', 'https://www.cambridgeinternational.org/Images/718123-2027-2029-syllabus.pdf']
   ];
   var SECTIONS = [
     'Understanding business activity', 'People in business', 'Marketing',
@@ -427,6 +429,58 @@
   }
 
   /* ------------------------------------------------------------------ *
+   * about — what this site is, who made it, and how marking works.
+   * Plain, honest copy; no marketing. The disclaimer is copied verbatim
+   * from the sources page so the wording is identical everywhere.
+   * ------------------------------------------------------------------ */
+  function renderAbout(root) {
+    var feedback = window.BizFeedbackLink && window.BizFeedbackLink.URL
+      ? '<a href="' + esc(window.BizFeedbackLink.URL) + '" target="_blank" rel="noopener noreferrer" data-biz-report>' +
+        esc(window.BizFeedbackLink.label || 'Report a problem') + ' ↗</a>'
+      : '<a href="#info/sources">the Feedback / bug report link on Sources &amp; coverage</a>';
+    root.innerHTML = '<div class="page">' +
+      crumbs('About', root) +
+      pageHead('Cambridge IGCSE Business Studies · 0264',
+        'About Fresh Business',
+        'A free study site for one subject, built to run entirely in your browser.') +
+      block('What Fresh is', bullets([
+        'Fresh is a free study site for Cambridge IGCSE. It covers one subject per site, and this site is the Business Studies one.',
+        'Everything runs in the browser: lessons, practice, marking and your progress. There is no account, no server of ours and no sync between devices.'
+      ])) +
+      block('Who made it', '<p><strong>Made by Jayden Tan.</strong></p>' +
+        '<p>Fresh is an independent, student-built project. It is not connected to a school, a publisher or Cambridge.</p>') +
+      block('What is on the Business section', bullets([
+        'Videos: 25 topic videos and 61 syllabus-point videos.',
+        'Guided lessons and one-page sheets you can read and rate.',
+        'Live models you can change and watch update.',
+        'Key terms and flashcards for quick recall.',
+        'Paper 1 and Paper 2 practice: 6,000 Paper 1 cases, 3,000 Paper 2 case studies and 12,000 multiple-choice questions.',
+        'Mock exams, the syllabus checklist and a diagnostic test to find gaps.',
+        'Progress saved on this device, and Boss Battle for drilling questions as a game.'
+      ])) +
+      block('How marking works', bullets([
+        'Your written answers are marked against Cambridge-style rules by an engine inside the page. It applies the assessment objectives — knowledge, application, analysis and evaluation — and gives a score, feedback and a level where the question uses Level bands.',
+        'An optional local AI adds deeper feedback. It is not required: the rule-based marking works without it.',
+        'Nothing you write is uploaded. The marking runs on your device.',
+        'Marks are guidance, not official Cambridge marking. Always check the mark scheme and your teacher’s judgement.'
+      ])) +
+      block('How the local AI works', bullets([
+        'The AI is Qwen 3 0.6B, about 650 MB. It downloads once, then runs in the browser.',
+        'There is no account and no server. Your writing stays on your device.',
+        'Until it is downloaded, the rule-based marking still works.'
+      ])) +
+      block('A note on what this is',
+        '<div class="call warn"><span class="lbl">Not an official resource</span>' +
+        'EcBiz is an independent, student-built revision platform. It is not affiliated with, endorsed by, ' +
+        'or connected to Cambridge International. It is a revision aid, not an official qualification ' +
+        'resource. Always check the official syllabus and mark scheme.</div>') +
+      block('Report a problem', '<p>Spotted a mistake, a broken link or a wrong answer? ' + feedback +
+        ' and say what you saw. The form opens in a new tab.</p>') +
+      related() + footerNav() + '</div>';
+    return function () { };
+  }
+
+  /* ------------------------------------------------------------------ *
    * Public mount API.
    * ------------------------------------------------------------------ */
   function mount(host, name) {
@@ -442,6 +496,7 @@
     node.appendChild(root);
     document.title = titleFor(name) + ' · EcBiz Business';
 
+    if (name === 'about') return renderAbout(root);
     if (name === 'export') return renderExport(root);
     if (name === 'sources') return renderSources(root);
     if (name === 'help') return renderHelp(root);

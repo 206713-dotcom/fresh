@@ -1,0 +1,51 @@
+.daily-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  list-style: none;
+  padding: 0;
+}
+.daily-steps li {
+  border: 1px solid currentColor;
+  border-radius: 2rem;
+  padding: .35rem .8rem;
+  opacity: .8;
+}
+.daily-steps li[aria-current="step"] {
+  font-weight: 750;
+  opacity: 1;
+}
+#daily-revision h2, #source-drill-form h2 {
+  scroll-margin-top: 6rem;
+}
+.source-drill-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+  gap: 1rem;
+}
+.source-drill-source {
+  position: sticky;
+  top: 6rem;
+}
+.drill-table-wrap { overflow-x: auto; }
+.drill-table-wrap th, .drill-table-wrap td {
+  padding: .45rem;
+  text-align: left;
+  border-bottom: 1px solid currentColor;
+}
+#source-drill-form { display: grid; gap: 1rem; }
+#source-drill-form > button { justify-self: start; }
+.lesson-recall {
+  margin: 1rem 0 1.5rem;
+}
+.lesson-recall details {
+  margin-block: .5rem;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: .5rem;
+}
+.lesson-recall summary { cursor: pointer; }
+@media (max-width: 760px) {
+  .source-drill-layout { grid-template-columns: minmax(0, 1fr); }
+  .source-drill-source { position: static; }
+}

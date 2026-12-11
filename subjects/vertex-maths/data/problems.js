@@ -1,5 +1,11 @@
 // Vertex Maths contest directory and problem bank (carried over from Vertex Maths v1, ids unchanged so
 // saved progress and GIS Points claims still match). Each problem links to the v2 topic that teaches its idea.
+import {PROBLEMS_NUMBER_ALGEBRA} from './problems-na.js';
+import {PROBLEMS_COMB_GEOM} from './problems-cg.js';
+import {PROBLEMS_JUNIOR} from './problems-jk.js';
+import {PROBLEMS_OLYMPIAD} from './problems-ol.js';
+import {PROBLEMS_TOPIC_PRACTICE} from './problems-tp.js';
+import {PROBLEMS_MORE_PRACTICE} from './problems-tq.js';
 export const AREAS = {
  "algebra": {
   "name": "Algebra",
@@ -290,7 +296,8 @@ export const CONTESTS = [
  }
 ];
 
-export const PROBLEMS = [
+
+const V1_PROBLEMS = [
  {
   "id": "amc-stickers",
   "contest": "amc",
@@ -463,6 +470,7 @@ export const PROBLEMS = [
   "format": "integer",
   "title": "A grid with a detour",
   "prompt": "A path goes from (0, 0) to (6, 4) using unit steps right or up. How many such paths avoid the point (2, 2)?",
+  "figure": {"view": [-1, 7, -0.8, 4.8], "equal": true, "items": [{"seg": [[0, 0], [0, 4]], "color": "muted"}, {"seg": [[1, 0], [1, 4]], "color": "muted"}, {"seg": [[2, 0], [2, 4]], "color": "muted"}, {"seg": [[3, 0], [3, 4]], "color": "muted"}, {"seg": [[4, 0], [4, 4]], "color": "muted"}, {"seg": [[5, 0], [5, 4]], "color": "muted"}, {"seg": [[6, 0], [6, 4]], "color": "muted"}, {"seg": [[0, 0], [6, 0]], "color": "muted"}, {"seg": [[0, 1], [6, 1]], "color": "muted"}, {"seg": [[0, 2], [6, 2]], "color": "muted"}, {"seg": [[0, 3], [6, 3]], "color": "muted"}, {"seg": [[0, 4], [6, 4]], "color": "muted"}, {"point": [0, 0], "label": "$(0,0)$", "anchor": "sw", "color": "green"}, {"point": [6, 4], "label": "$(6,4)$", "anchor": "ne", "color": "green"}, {"point": [2, 2], "label": "$(2,2)$", "anchor": "ne", "color": "orange"}]},
   "answer": 120,
   "hints": [
    "Count all paths first, then subtract paths that pass through (2, 2).",
@@ -486,6 +494,7 @@ export const PROBLEMS = [
   "format": "integer",
   "title": "The inscribed circle",
   "prompt": "A right triangle has hypotenuse 65 and inradius 12. What is the area of the triangle?",
+  "figure": {"view": [-6, 62, -6, 39], "equal": true, "items": [{"poly": [[0, 33], [56, 0], [0, 0]], "color": "blue"}, {"circle": [[12, 12], 12], "color": "green"}, {"angle": [[0, 33], [0, 0], [56, 0]], "right": true, "color": "muted"}, {"seg": [[0, 33], [56, 0]], "color": "blue", "label": "$65$", "anchor": "ne"}, {"seg": [[12, 12], [12, 0]], "color": "yellow", "label": "$12$", "anchor": "e"}, {"point": [12, 12], "color": "white"}]},
   "answer": 924,
   "hints": [
    "The area of any triangle is its inradius times its semiperimeter.",
@@ -496,7 +505,7 @@ export const PROBLEMS = [
    "The semiperimeter is (89 + 65)/2 = 77. Splitting the triangle into three triangles with bases along the sides and height 12 shows that its area is 12 × 77 = 924."
   ],
   "lesson": "circles",
-  "topicId": "ge-areas"
+  "topicId": "ge-centres"
  },
  {
   "id": "aime-cubes",
@@ -529,6 +538,7 @@ export const PROBLEMS = [
   "format": "choice",
   "title": "Forty past three",
   "prompt": "An analogue clock shows 3:40. What is the smaller angle between its hour and minute hands?",
+  "figure": {"view": [-1.12, 1.12, -1.12, 1.12], "equal": true, "items": [{"circle": [[0, 0], 1], "color": "white"}, {"seg": [[0, 0.88], [0, 1]], "color": "muted"}, {"seg": [[0.44, 0.762], [0.5, 0.866]], "color": "muted"}, {"seg": [[0.762, 0.44], [0.866, 0.5]], "color": "muted"}, {"seg": [[0.88, 0], [1, 0]], "color": "muted"}, {"seg": [[0.762, -0.44], [0.866, -0.5]], "color": "muted"}, {"seg": [[0.44, -0.762], [0.5, -0.866]], "color": "muted"}, {"seg": [[0, -0.88], [0, -1]], "color": "muted"}, {"seg": [[-0.44, -0.762], [-0.5, -0.866]], "color": "muted"}, {"seg": [[-0.762, -0.44], [-0.866, -0.5]], "color": "muted"}, {"seg": [[-0.88, 0], [-1, 0]], "color": "muted"}, {"seg": [[-0.762, 0.44], [-0.866, 0.5]], "color": "muted"}, {"seg": [[-0.44, 0.762], [-0.5, 0.866]], "color": "muted"}, {"label": [0, 0.74], "text": "$12$", "color": "muted"}, {"label": [0.74, 0], "text": "$3$", "color": "muted"}, {"label": [0, -0.74], "text": "$6$", "color": "muted"}, {"label": [-0.74, 0], "text": "$9$", "color": "muted"}, {"seg": [[0, 0], [0.47, -0.171]], "color": "blue"}, {"seg": [[0, 0], [-0.693, -0.4]], "color": "green"}, {"point": [0, 0], "color": "white"}]},
   "choices": [
    "110°",
    "120°",
@@ -545,7 +555,7 @@ export const PROBLEMS = [
    "Their angular difference is 240° − 110° = 130°, which is the smaller angle."
   ],
   "lesson": "similarity",
-  "topicId": "ge-similarity"
+  "topicId": "ge-angles"
  },
  {
   "id": "ukmt-jug",
@@ -623,7 +633,7 @@ export const PROBLEMS = [
    "The corresponding pairs are (7, 42), (8, 24), (9, 18), (10, 15) and (12, 12). Each satisfies the factored equation, which is equivalent to the original equation for these positive values."
   ],
   "lesson": "divisibility",
-  "topicId": "nt-factors"
+  "topicId": "nt-diophantine"
  },
  {
   "id": "imo-inequality",
@@ -722,6 +732,7 @@ export const PROBLEMS = [
   "format": "proof",
   "title": "A smaller similar triangle",
   "prompt": "In an acute triangle ABC, let D and E be the feet of the altitudes from B and C respectively. Prove that triangles ADE and ABC are similar and that DE = BC · cos ∠BAC.",
+  "figure": {"view": [-0.6, 5.6, -0.6, 4.6], "equal": true, "items": [{"poly": [[1.4, 4], [0, 0], [5, 0]], "color": "blue"}, {"seg": [[0, 0], [2.762, 2.486]], "color": "muted", "dashed": true}, {"seg": [[5, 0], [0.546, 1.559]], "color": "muted", "dashed": true}, {"angle": [[0, 0], [2.762, 2.486], [5, 0]], "right": true, "color": "muted"}, {"angle": [[5, 0], [0.546, 1.559], [0, 0]], "right": true, "color": "muted"}, {"seg": [[2.762, 2.486], [0.546, 1.559]], "color": "yellow"}, {"point": [1.4, 4], "label": "$A$", "anchor": "n", "color": "white"}, {"point": [0, 0], "label": "$B$", "anchor": "sw", "color": "white"}, {"point": [5, 0], "label": "$C$", "anchor": "se", "color": "white"}, {"point": [2.762, 2.486], "label": "$D$", "anchor": "ne", "color": "yellow"}, {"point": [0.546, 1.559], "label": "$E$", "anchor": "w", "color": "yellow"}]},
   "hints": [
    "Express AD using the right triangle ABD and AE using the right triangle ACE.",
    "Compare AD/AB with AE/AC, and check the angle between those sides."
@@ -744,6 +755,7 @@ export const PROBLEMS = [
   "format": "proof",
   "title": "Reflecting the orthocentre",
   "prompt": "Let H be the orthocentre of an acute triangle ABC. Reflect H across the line BC to obtain H′. Prove that H′ lies on the circumcircle of ABC.",
+  "figure": {"view": [-0.903, 5.903, -1.928, 4.878], "equal": true, "items": [{"circle": [[2.5, 1.475], 2.903], "color": "green"}, {"poly": [[1.5, 4.2], [0, 0], [5, 0]], "color": "blue"}, {"seg": [[1.5, 4.2], [1.5, -1.25]], "color": "muted", "dashed": true}, {"seg": [[0, 0], [2.951, 2.459]], "color": "muted", "dashed": true}, {"seg": [[5, 0], [0.566, 1.584]], "color": "muted", "dashed": true}, {"angle": [[5, 0], [1.5, 0], [1.5, 4.2]], "right": true, "color": "muted"}, {"point": [1.5, 4.2], "label": "$A$", "anchor": "n", "color": "white"}, {"point": [0, 0], "label": "$B$", "anchor": "w", "color": "white"}, {"point": [5, 0], "label": "$C$", "anchor": "e", "color": "white"}, {"point": [1.5, 1.25], "label": "$H$", "anchor": "e", "color": "yellow"}, {"point": [1.5, -1.25], "label": "$H'$", "anchor": "e", "color": "yellow"}]},
   "hints": [
    "Use the perpendicular altitudes to show that ∠BHC = 180° − ∠BAC.",
    "Reflection preserves the angle at H. Where are H′ and A relative to BC?"
@@ -754,7 +766,7 @@ export const PROBLEMS = [
    "A and H′ lie on opposite sides of BC, so the opposite angles ∠BAC and ∠BH′C being supplementary makes quadrilateral ABH′C cyclic. Thus H′ lies on the circumcircle of ABC."
   ],
   "lesson": "circles",
-  "topicId": "ge-areas"
+  "topicId": "ge-centres"
  },
  {
   "id": "imo-divisibility",
@@ -819,7 +831,7 @@ export const PROBLEMS = [
    "Therefore p ≡ 1 modulo 3."
   ],
   "lesson": "modular",
-  "topicId": "nt-modular"
+  "topicId": "nt-olympiad"
  },
  {
   "id": "kangaroo-fold",
@@ -831,6 +843,7 @@ export const PROBLEMS = [
   "format": "choice",
   "title": "Fold, punch, unfold",
   "prompt": "A square sheet of paper is folded in half along a vertical midline, then in half along a horizontal midline. A single hole is punched through all layers, strictly inside the folded square. How many holes are visible when the sheet is fully unfolded?",
+  "figure": {"view": [-0.4, 8.4, -0.5, 4.4], "equal": true, "items": [{"rect": [[0, 0], 4, 4], "color": "blue"}, {"seg": [[2, 0], [2, 4]], "color": "muted", "dashed": true}, {"seg": [[0, 2], [4, 2]], "color": "muted", "dashed": true}, {"vector": [[4.6, 2], [5.6, 2]], "color": "muted"}, {"rect": [[6, 1], 2, 2], "color": "blue", "fill": true}, {"point": [6.65, 2.4], "color": "orange"}]},
   "choices": [
    "1",
    "2",
@@ -846,7 +859,7 @@ export const PROBLEMS = [
    "The first unfold reflects the hole across the horizontal fold, giving two holes. The second unfold reflects both across the vertical fold. Since the punch was strictly inside the folded square, none of the holes coincide. There are 4 holes."
   ],
   "lesson": "coordinates",
-  "topicId": "ge-coordinates"
+  "topicId": "ge-transform"
  },
  {
   "id": "kangaroo-cards",
@@ -895,7 +908,7 @@ export const PROBLEMS = [
    "Their product is the constant term, so c = 3 × 6 = 18."
   ],
   "lesson": "polynomials",
-  "topicId": "al-polynomials"
+  "topicId": "al-quadratics"
  },
  {
   "id": "euclid-circles",
@@ -907,6 +920,7 @@ export const PROBLEMS = [
   "format": "integer",
   "title": "A quadrilateral from two circles",
   "prompt": "Two circles with radius 5 have centres A = (0, 0) and B = (8, 0). The circles intersect at P and Q. Find the area of quadrilateral APBQ.",
+  "figure": {"view": [-5.8, 13.8, -5.8, 5.8], "equal": true, "items": [{"circle": [[0, 0], 5], "color": "blue"}, {"circle": [[8, 0], 5], "color": "green"}, {"poly": [[0, 0], [4, 3], [8, 0], [4, -3]], "color": "yellow", "fill": true}, {"seg": [[0, 0], [4, 3]], "color": "white", "label": "$5$", "anchor": "nw"}, {"point": [0, 0], "label": "$A$", "anchor": "w", "color": "white"}, {"point": [8, 0], "label": "$B$", "anchor": "e", "color": "white"}, {"point": [4, 3], "label": "$P$", "anchor": "n", "color": "white"}, {"point": [4, -3], "label": "$Q$", "anchor": "s", "color": "white"}]},
   "answer": 24,
   "hints": [
    "The intersection points are equally far from A and B, so they lie on the line x = 4."
@@ -976,6 +990,7 @@ export const PROBLEMS = [
   "format": "choice",
   "title": "The painted cube",
   "prompt": "A cube is painted on all six faces and cut into 4 × 4 × 4 equal small cubes. How many small cubes have exactly two painted faces?",
+  "figure": {"view": [-3.964, 3.964, -4.5, 4.5], "equal": true, "items": [{"poly": [[3.464, -2], [0, -4], [0, 0], [3.464, 2]], "color": "blue", "fill": true}, {"poly": [[-3.464, -2], [0, -4], [0, 0], [-3.464, 2]], "color": "blue", "fill": true}, {"poly": [[0, 4], [3.464, 2], [0, 0], [-3.464, 2]], "color": "green", "fill": true}, {"seg": [[2.598, -2.5], [2.598, 1.5]], "color": "blue"}, {"seg": [[3.464, -1], [0, -3]], "color": "blue"}, {"seg": [[-2.598, -2.5], [-2.598, 1.5]], "color": "blue"}, {"seg": [[-3.464, -1], [0, -3]], "color": "blue"}, {"seg": [[0.866, 3.5], [-2.598, 1.5]], "color": "green"}, {"seg": [[-0.866, 3.5], [2.598, 1.5]], "color": "green"}, {"seg": [[1.732, -3], [1.732, 1]], "color": "blue"}, {"seg": [[3.464, 0], [0, -2]], "color": "blue"}, {"seg": [[-1.732, -3], [-1.732, 1]], "color": "blue"}, {"seg": [[-3.464, 0], [0, -2]], "color": "blue"}, {"seg": [[1.732, 3], [-1.732, 1]], "color": "green"}, {"seg": [[-1.732, 3], [1.732, 1]], "color": "green"}, {"seg": [[0.866, -3.5], [0.866, 0.5]], "color": "blue"}, {"seg": [[3.464, 1], [0, -1]], "color": "blue"}, {"seg": [[-0.866, -3.5], [-0.866, 0.5]], "color": "blue"}, {"seg": [[-3.464, 1], [0, -1]], "color": "blue"}, {"seg": [[2.598, 2.5], [-0.866, 0.5]], "color": "green"}, {"seg": [[-2.598, 2.5], [0.866, 0.5]], "color": "green"}]},
   "choices": [
    "12",
    "16",
@@ -992,7 +1007,7 @@ export const PROBLEMS = [
    "The large cube has 12 edges, giving 12 × 2 = 24 small cubes."
   ],
   "lesson": "counting",
-  "topicId": "co-counting"
+  "topicId": "ge-3d"
  },
  {
   "id": "aus-remainders",
@@ -1034,7 +1049,7 @@ export const PROBLEMS = [
    "By the pigeonhole principle, two of the eleven integers have the same odd part. Write them as 2ᵃm and 2ᵇm, with a < b since the integers are distinct. The second is 2<sup>b−a</sup> times the first, so the first divides the second."
   ],
   "lesson": "counting",
-  "topicId": "co-counting"
+  "topicId": "co-pigeonhole"
  },
  {
   "id": "usamo-reciprocals",
@@ -1067,6 +1082,7 @@ export const PROBLEMS = [
   "format": "proof",
   "title": "Three distances",
   "prompt": "A point P lies inside an equilateral triangle ABC of altitude h. Prove that the sum of the perpendicular distances from P to the three sides is h.",
+  "figure": {"view": [-0.6, 6.6, -0.6, 5.8], "equal": true, "items": [{"poly": [[3, 5.196], [0, 0], [6, 0]], "color": "blue"}, {"seg": [[3, 5.196], [3, 0]], "color": "muted", "dashed": true, "label": "$h$", "anchor": "w"}, {"seg": [[3.9, 1.4], [3.9, 0]], "color": "yellow"}, {"seg": [[3.9, 1.4], [4.869, 1.959]], "color": "yellow"}, {"seg": [[3.9, 1.4], [1.581, 2.739]], "color": "yellow"}, {"angle": [[6, 0], [3.9, 0], [3.9, 1.4]], "right": true, "color": "muted"}, {"angle": [[3, 5.196], [4.869, 1.959], [3.9, 1.4]], "right": true, "color": "muted"}, {"angle": [[0, 0], [1.581, 2.739], [3.9, 1.4]], "right": true, "color": "muted"}, {"point": [3, 5.196], "label": "$A$", "anchor": "n", "color": "white"}, {"point": [0, 0], "label": "$B$", "anchor": "sw", "color": "white"}, {"point": [6, 0], "label": "$C$", "anchor": "se", "color": "white"}, {"point": [3.9, 1.4], "label": "$P$", "anchor": "sw", "color": "yellow"}]},
   "hints": [
    "Join P to the three vertices and compare the areas of the resulting triangles."
   ],
@@ -1334,7 +1350,7 @@ export const PROBLEMS = [
    "The largest angle has four parts, so it measures 80°."
   ],
   "lesson": "similarity",
-  "topicId": "ge-similarity"
+  "topicId": "ge-angles"
  },
  {
   "id": "similarity-shadow",
@@ -1374,6 +1390,7 @@ export const PROBLEMS = [
   "format": "choice",
   "title": "A slice of a triangle",
   "prompt": "In triangle ABC, D lies on AB and E lies on AC, with DE parallel to BC. The ratio AD : DB is 2 : 3 and the area of triangle ADE is 24. What is the area of quadrilateral DBCE?",
+  "figure": {"view": [-0.7, 7.2, -0.7, 5.7], "equal": true, "items": [{"poly": [[1.8, 5], [1.08, 3], [3.68, 3]], "color": "blue", "fill": true, "label": "$24$"}, {"poly": [[1.8, 5], [0, 0], [6.5, 0]], "color": "white"}, {"seg": [[1.08, 3], [3.68, 3]], "color": "blue"}, {"point": [1.8, 5], "label": "$A$", "anchor": "n", "color": "white"}, {"point": [0, 0], "label": "$B$", "anchor": "sw", "color": "white"}, {"point": [6.5, 0], "label": "$C$", "anchor": "se", "color": "white"}, {"point": [1.08, 3], "label": "$D$", "anchor": "w", "color": "white"}, {"point": [3.68, 3], "label": "$E$", "anchor": "e", "color": "white"}]},
   "choices": [
    "36",
    "60",
@@ -1596,6 +1613,7 @@ export const PROBLEMS = [
   "format": "integer",
   "title": "The common tangent",
   "prompt": "Circles with radii 8 and 5 touch externally. A line touches both circles at P and Q, and both centres lie on the same side of the line. Find PQ².",
+  "figure": {"view": [-9, 19, -2, 17], "equal": true, "items": [{"line": [[0, 0], [1, 0]], "color": "muted"}, {"circle": [[0, 8], 8], "color": "blue"}, {"circle": [[12.649, 5], 5], "color": "green"}, {"seg": [[0, 8], [12.649, 5]], "color": "white", "dashed": true}, {"point": [0, 0], "label": "$P$", "anchor": "s"}, {"point": [12.649, 0], "label": "$Q$", "anchor": "s"}, {"seg": [[0, 8], [0, 0]], "color": "blue", "label": "$8$", "anchor": "w"}, {"seg": [[12.649, 5], [12.649, 0]], "color": "green", "label": "$5$", "anchor": "e"}, {"point": [0, 8], "color": "white"}, {"point": [12.649, 5], "color": "white"}]},
   "answer": 160,
   "hints": [
    "The radii to P and Q are perpendicular to the line. The centres are 13 apart."
@@ -1605,7 +1623,7 @@ export const PROBLEMS = [
    "Along the tangent direction, their separation is PQ. The Pythagorean theorem gives PQ² + 3² = 13², so PQ² = 160."
   ],
   "lesson": "circles",
-  "topicId": "ge-areas"
+  "topicId": "ge-circles"
  },
  {
   "id": "counting-friends",
@@ -1762,7 +1780,7 @@ export const PROBLEMS = [
    "There are 64 equally likely outcomes, so the reduced probability is 21/64 and m + n = 85."
   ],
   "lesson": "probability",
-  "topicId": "co-probability"
+  "topicId": "co-recursion"
  },
  {
   "id": "coordinates-distance",
@@ -1862,7 +1880,7 @@ export const PROBLEMS = [
    "The reciprocal sum is (r + s)/(rs) = 7/10."
   ],
   "lesson": "polynomials",
-  "topicId": "al-polynomials"
+  "topicId": "al-quadratics"
  },
  {
   "id": "polynomials-cubes",
@@ -1951,7 +1969,7 @@ export const PROBLEMS = [
   ],
   "solution": [
    "For positive x, y and z, expand (x + y + z)(1/x + 1/y + 1/z). It is 3 plus three pairs of reciprocal ratios. Each pair is at least 2 by (x − y)² ≥ 0 and its analogues, so the product is at least 9, with equality exactly when x = y = z.",
-   "Set x = b + c, y = c + a and z = a + b. Their sum is 2S. Therefore S(1/x + 1/y + 1/z) ≥ 9/2.",
+   "Let S = a + b + c and set x = b + c, y = c + a and z = a + b. Their sum is 2S. Therefore S(1/x + 1/y + 1/z) ≥ 9/2.",
    "The sum in the question equals S(1/x + 1/y + 1/z) − 3, so it is at least 3/2. Equality is equivalent to x = y = z, or a = b = c."
   ],
   "lesson": "inequalities",
@@ -2102,6 +2120,7 @@ export const PROBLEMS = [
   "format": "proof",
   "title": "A square board with a missing cell",
   "prompt": "For every positive integer n, prove that a 2<sup>n</sup> × 2<sup>n</sup> board with any one cell removed can be tiled by L-shaped trominoes. Each tromino covers three cells of a 2 × 2 square and may be rotated.",
+  "figure": {"view": [-0.4, 7.9, -0.4, 4.4], "equal": true, "items": [{"rect": [[1, 2], 1, 1], "color": "muted", "fill": true}, {"seg": [[0, 0], [0, 4]], "color": "white"}, {"seg": [[0, 0], [4, 0]], "color": "white"}, {"seg": [[1, 0], [1, 4]], "color": "white"}, {"seg": [[0, 1], [4, 1]], "color": "white"}, {"seg": [[2, 0], [2, 4]], "color": "white"}, {"seg": [[0, 2], [4, 2]], "color": "white"}, {"seg": [[3, 0], [3, 4]], "color": "white"}, {"seg": [[0, 3], [4, 3]], "color": "white"}, {"seg": [[4, 0], [4, 4]], "color": "white"}, {"seg": [[0, 4], [4, 4]], "color": "white"}, {"poly": [[5.5, 1], [7.5, 1], [7.5, 2], [6.5, 2], [6.5, 3], [5.5, 3]], "color": "blue", "fill": true}, {"seg": [[6.5, 1], [6.5, 2]], "color": "blue"}, {"seg": [[5.5, 2], [6.5, 2]], "color": "blue"}]},
   "hints": [
    "Divide the board into four equally sized quadrants.",
    "Place one tromino at the centre so that every quadrant has one unavailable cell."
@@ -2115,3 +2134,6 @@ export const PROBLEMS = [
   "topicId": "pr-induction"
  }
 ];
+
+/** Every problem: v1's (ids unchanged) and the v2 additions. */
+export const PROBLEMS = [...V1_PROBLEMS, ...PROBLEMS_NUMBER_ALGEBRA, ...PROBLEMS_COMB_GEOM, ...PROBLEMS_JUNIOR, ...PROBLEMS_OLYMPIAD, ...PROBLEMS_TOPIC_PRACTICE, ...PROBLEMS_MORE_PRACTICE];

@@ -61,8 +61,83 @@ const referenceGroups = [
   ]],
 ];
 
+const referenceVideos = [
+  ["techniques-and-structure", "Techniques and essay structure", "See how word choice, a shift in a passage and a clear argument work together.", [
+      "Start with the question. If it asks how the writer makes a town feel threatening, your job is to explain how the writing creates that feeling. Begin with a claim. The town seems familiar at first, but gradually feels as though it is closing in.",
+      "Use a short quotation and identify the choice that matters. In this example, snapped makes the shutting sound abrupt and almost aggressive. Connect that impression to the question. An ordinary detail begins to make the town feel hostile.",
+      "Now look at how the details are arranged. The noise at the beginning contrasts with the final silence. Held its breath personifies the square and makes the quiet feel like suspense. Put these observations together to explain a change across the passage.",
+      "Give each paragraph one claim. Introduce a brief quotation, explain how the choice works in this scene, and link back to your interpretation. For prose, ask what the narrator reveals or withholds. For drama, consider what the audience sees or knows.",
+      "Start the essay with an interpretation that answers the question. Develop it in paragraphs that add something new, such as an opening impression, a change, and the effect of the ending. Finish by drawing those ideas together in a short judgement.",
+      "Pause and write two or three sentences. Use one detail from the opening and one from the ending. Explain how the change affects what the reader expects. Naming a technique is useful when it helps you explain that effect."
+  ]],
+  ["whole-text", "Whole-text essay", "Plan an argument using connected moments from a novel or play.", [
+      "Underline the exact focus. This question asks about loyalty and its cost. A useful thesis might argue that the writer first presents loyalty as a source of belonging, then exposes the pressure it puts on individuals.",
+      "Pick moments from different points in the work. Start with a private promise, then consider the public choice that tests it, and end with the consequences. Use precise references or short quotations you know accurately.",
+      "Give each paragraph a distinct job. For instance, contrast the character's private words with their public silence. Explain how the change makes loyalty look costly. A brief reference to the plot can orient the reader before you analyse the writing.",
+      "Return to the question with a final judgement. The ending might suggest that loyalty can offer protection while also limiting freedom. Before you finish, check that each paragraph explains a different part of your answer."
+  ]],
+  ["passage-based", "Passage-based essay", "Follow an extract from its opening impression to its ending.", [
+      "Read the question and locate what is at stake in the extract. Mark your first impression, then find the point where that impression changes or intensifies.",
+      "Use evidence from across the passage. A long pause after a question can delay an answer and raise expectations. A short reply may then intensify the tension by refusing to explain what the audience wants to know.",
+      "In prose, consider whose perceptions shape what you know. In drama, consider what the audience can see or hear, including silence or movement. Keep the extract at the centre. Add a wider reference only when it helps answer the question.",
+      "Make your final point about the significance of the ending. Does it confirm the opening impression, complicate it or reverse it? Check that your answer explains the passage's development as well as individual words."
+  ]],
+  ["unseen-commentary", "Unseen commentary", "Build a reading from the clues in an unfamiliar poem or passage.", [
+      "On a first reading, identify the situation, the voice or viewpoint and a feeling you can support. Use the question to decide which details matter. On a second reading, look for a pattern or a change.",
+      "An open door may first suggest welcome. If the room will not answer, personification can make the welcome seem uncertain. Use the later image to qualify your first impression and explain what the reader discovers.",
+      "In poetry, listen for pauses, repeated sounds or a line that carries into the next. In prose, ask how the narrator controls what you can see and when you learn it. Explain how a feature contributes to your reading of this text.",
+      "Write a short opening interpretation and two or more linked points that support it. Use the extract as your source of evidence. Where a detail is ambiguous, choose a plausible reading and show how the wording supports it."
+  ]],
+  ["set-poetry", "Set-poetry question", "Answer a question on a studied poem using its language, form and shifts.", [
+      "Begin with the feeling or idea named in the question. For an uncertain memory, you might argue that an assured opening becomes doubtful when the speaker admits what they cannot recall.",
+      "Follow a short example. I knew the road sounds certain at the line break. Or thought I did changes that impression. Discuss how the lineation controls when doubt enters, then connect it back to memory.",
+      "Plan around the poem's development. Bring in a sound pattern, image or pause only where it supports the connection you are making. Explain what the final lines make you reconsider about the opening.",
+      "If the task asks about one poem, keep the answer on that poem. If it asks you to compare, build each point around a shared focus. In both cases, use accurate quotations or precise references and connect them to your interpretation."
+  ]],
+  ["analytical-paragraph", "Analytical paragraph", "Build one paragraph by moving from a claim to a precise effect.", [
+      "Begin with a claim that answers part of the question. The writer makes the house feel unwelcoming is a point you can support. Give the paragraph one job.",
+      "Work a short quotation into your own sentence. Here, glared gives the light a human attitude. Its association with anger makes a normal sign of welcome feel confrontational.",
+      "Complete the reasoning. A light usually helps visitors find their way. Presenting it as angry makes the reader expect rejection rather than welcome. That connection answers the question. Read back and check that every sentence helps develop the same claim."
+  ]],
+  ["comparative-paragraph", "Comparative paragraph", "Use a shared focus to compare evidence from two texts.", [
+      "Find a shared focus that answers the question. Both speakers remember home, but one treats it as a place of safety while the other sees it as restrictive. This gives the comparison a direction.",
+      "Choose one short detail from each text. A lamp in the window suggests welcome and guidance. A lock on the gate suggests a barrier. Explain how each object turns the idea of home into a different emotional experience.",
+      "Bring the two readings together. One speaker values the shelter that home offers, while the other feels contained by it. Make the significance clear, then use a new shared point if you write another paragraph. Use this structure when the task calls for comparison."
+  ]]
+];
+
+function referenceVideoCard([slug,title,description,transcript]) {
+  const base = "reference-videos/"+slug;
+  return `<article class="reference-video-card">
+    <h3 id="video-${slug}">${title}</h3>
+    <p>${description}</p>
+    <video controls playsinline preload="none" poster="${base}.webp" aria-labelledby="video-${slug}" width="960" height="540">
+      <source src="${base}.mp4?v=kokoro-2" type="video/mp4">
+      <track kind="captions" label="English" srclang="en" src="${base}.vtt?v=kokoro-2">
+      <a href="${base}.mp4?v=kokoro-2">Download the video</a>
+    </video>
+    <details><summary>Read transcript</summary>
+      ${transcript.map(paragraph=>`<p>${paragraph}</p>`).join("")}
+    </details>
+  </article>`;
+}
+
+function referenceVideoView() {
+  const [walkthrough,...guides] = referenceVideos;
+  return `<section class="reference-video-library" aria-labelledby="reference-video-title">
+    <div class="section-head reference-video-heading">
+      <h2 id="reference-video-title">Essay walkthrough</h2>
+      <button class="secondary" id="jump-to-reference" type="button">Look up a technique</button>
+    </div>
+    ${referenceVideoCard(walkthrough)}
+    <h2>Question and paragraph guides</h2>
+    <div class="reference-video-grid">${guides.map(referenceVideoCard).join("")}</div>
+  </section>`;
+}
+
 function writingReferenceView() {
-  return `<section class="anthology-tools reference-tools" aria-label="Reference search">
+  return `${referenceVideoView()}
+  <section class="anthology-tools reference-tools" aria-label="Reference search">
     <label>Find a technique, word or format <input id="reference-search" type="search" autocomplete="off"></label>
   </section>
   <p id="reference-count" role="status"></p>
@@ -75,7 +150,12 @@ function writingReferenceView() {
 }
 
 function wireWritingReference() {
+  const videos = [...document.querySelectorAll(".reference-video-library video")];
+  videos.forEach((video) => video.addEventListener("play", () => {
+    videos.forEach((other) => { if (other !== video) other.pause(); });
+  }));
   const search = $("#reference-search");
+  $("#jump-to-reference").addEventListener("click", () => search.focus());
   const groups = [...document.querySelectorAll(".reference-group")];
   function filter() {
     const query = search.value.toLowerCase().trim();

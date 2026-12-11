@@ -5,28 +5,28 @@ WL.fy('gcse-atom', [
   'An atom is mostly empty space: a tiny, dense, positive **nucleus**, with the electrons spread far around it. An alpha particle that passes very close to a nucleus is flung back by the electric repulsion; the rest pass through the empty space and miss.',
   'To turn a fast alpha particle round, the positive charge must be packed into a region so small that the repulsion becomes enormous. Charge spread through the whole atom, as in the plum-pudding model, would barely deflect it. Counting how many come back, and at which angles, measures the nucleus’s size.',
   'The nucleus is about 10⁻¹⁴ m across and the atom about 10⁻¹⁰ m, ten thousand times larger. Make the nucleus a pea in the centre circle of a football stadium and the electrons are out in the stands.',
-  'The electrons are not little planets but spread-out waves, and what holds the nucleus together against its own repulsion is the strong nuclear force, which the electric picture leaves out.'
+  'What holds the nucleus together against the repulsion of its protons is the strong nuclear force, far stronger than the electric force but felt only over about the width of a proton. And the electrons cannot fall into the nucleus: quantum rules forbid an electron wave to be squeezed into so small a space without a huge cost in energy.'
 ]);
 WL.fy('gcse-circuits', [
   'Add a second lamp in series and both glow dimmer. Add it in parallel instead and both glow as brightly as one alone, while the battery runs down twice as fast.',
   '**Resistance** is how hard it is to push charge through. In series the charge has to get through both resistors, one after the other, so the difficulties add. In parallel it has two routes side by side, like opening a second door, so the combination is easier to get through than either alone.',
   'In series the same current flows through both and the voltages add: V = IR₁ + IR₂, so R = R₁ + R₂. In parallel the same voltage is across both and the currents add: I = V/R₁ + V/R₂, so 1/R = 1/R₁ + 1/R₂. Conductances (1/R) add in parallel exactly as resistances add in series.',
   'Two 10 Ω resistors make 20 Ω in series and 5 Ω in parallel. A 1 Ω and a 1000 Ω in parallel make 0.999 Ω: in parallel the smallest resistance dominates, which is why a short circuit across a component takes almost all the current.',
-  'Lamps are not fixed resistors: a filament’s resistance rises roughly tenfold as it heats, so a cold lamp draws a surge of current at the moment it is switched on.'
+  'A cold filament draws up to ten times its working current in the first instant after switching on, before it has heated up. That surge is why old-style bulbs usually failed at the moment they were switched on.'
 ]);
 WL.fy('gcse-series-parallel', [
   'Street lights switch themselves on at dusk using little more than two resistors in series, one of which changes with the light.',
   'Two resistors in series share the supply’s voltage in proportion to their resistances, like two hills on one path sharing a fixed total drop: the bigger hill takes the bigger share. If one resistor changes, say a light-dependent resistor going dark, its share changes, and that voltage can switch another circuit. This is a **potential divider**.',
   'The same current flows through both, so the voltage across each is IR, proportional to R. The two must add up to the supply voltage, so V₁ = V × R₁/(R₁ + R₂).',
   'A 6 V supply across a fixed 10 kΩ resistor and an LDR that is 1 kΩ in daylight and 100 kΩ in the dark: the LDR’s share goes from 6 × 1/11 ≈ 0.5 V to 6 × 100/110 ≈ 5.5 V. A switch that triggers at 3 V cannot miss dusk.',
-  'Anything connected across the output draws current and pulls the output voltage down, unless its resistance is much larger than the divider’s own resistors.'
+  'The rules for series and parallel are two conservation laws in disguise. Current splits and rejoins without loss because charge cannot pile up anywhere in a steady circuit, and the voltages round a loop add up to the cell’s voltage because each coulomb gives up, in the components, exactly the energy the cell gave it.'
 ]);
 WL.fy('gcse-current-pd', [
   'A car battery is only 12 V, yet it can turn a starter motor; a static shock from a door handle is thousands of volts, yet harmless. Voltage alone does not say what a source can do.',
   '**Current** is the rate of flow of charge: coulombs per second. **Potential difference** is energy per coulomb: how much each coulomb gives up between two points. Multiply them and you get energy per second, the power.',
   'P = IV is just energy bookkeeping: each coulomb carries V joules and I coulombs pass each second. A static spark has a large V but moves only a tiny charge, so its total energy is small; a car battery can push a hundred amps or more for several seconds.',
   'A starter motor takes about 12 V × 150 A ≈ 1.8 kW. A static shock at 10 kV from a body holding about 100 pF moves Q = CV = 1 μC and delivers ½CV² ≈ 5 mJ.',
-  'E.m.f. and p.d. are not the same: the e.m.f. is the energy the cell gives each coulomb, and part of it is lost inside the cell, so the terminal p.d. drops when a large current flows.'
+  'Where does a cell’s e.m.f. come from? Chemistry: the substances at the two electrodes hold on to electrons with different strengths, and the difference, a volt or two, is set by which chemicals they are, not by the size of the cell. A big cell and a small one of the same type have the same e.m.f.; the big one just lasts longer.'
 ]);
 WL.fy('gcse-earth-moon', [
   'In Britain the Sun is high and the days are long in June, yet the Earth is closest to the Sun in early January.',
@@ -40,7 +40,7 @@ WL.fy('gcse-electromagnets', [
   'Moving charge makes a **magnetic field** that circles the current. Coil the wire and the circles from every turn add up inside the coil, giving a field like a bar magnet’s. An iron core multiplies it by lining up its own atomic magnets with the coil’s field.',
   'Electric and magnetic fields are two sides of one thing: a charge at rest has an electric field, and a moving charge has a magnetic one too. Inside a long coil every turn adds its share, so the field grows with the turns per metre and with the current: B = μ₀nI.',
   'A coil of 500 turns over 10 cm carrying 2 A: B = 4π × 10⁻⁷ × 5000 × 2 ≈ 0.013 T, about 250 times the Earth’s field. An iron core multiplies this by hundreds, until the iron saturates at about 1.5 to 2 T.',
-  'Iron saturates: once its domains are all lined up, extra current adds little. Iron can also keep some magnetism after the current stops, which is why electromagnets use soft iron.'
+  'A current makes a magnetic field, and a changing magnetic field makes an electric field. In the 1860s Maxwell added the missing half, that a changing electric field makes a magnetic field too, and found that the two could then keep each other going through empty space as a wave travelling at the speed of light. Light is that wave.'
 ]);
 WL.fy('gcse-em-spectrum', [
   'Radio passes through walls and light does not; X-rays pass through flesh but not bone. Yet all of them are the same kind of wave, travelling at the same speed in empty space.',
@@ -61,14 +61,14 @@ WL.fy('gcse-expansion', [
   'Heating makes atoms vibrate harder, and the vibrations are lopsided: it is easier to pull neighbours apart than to squeeze them together. So the average spacing grows a little as the temperature rises, and the solid gets bigger.',
   'If the bond between atoms were a perfect spring, symmetric about its rest length, harder jiggling would not change the average spacing. Real bonds are stiff when squeezed and soft when stretched, so the average shifts outwards. Gases expand far more because nothing holds their particles together: at fixed pressure their volume is proportional to the kelvin temperature.',
   'Steel expands by about 12 millionths of its length per °C. A 1 km steel bridge warming by 30 °C grows by 1000 × 12 × 10⁻⁶ × 30 = 0.36 m, hence expansion joints. Air heated from 0 °C to 100 °C at constant pressure expands by 100/273, about 37 %.',
-  'Water does the opposite between 0 °C and 4 °C, contracting as it warms because of its open, hydrogen-bonded structure. That is why lakes freeze from the top down.'
+  'Why do things expand at all? The atoms in a solid jiggle in an energy valley that is steeper on the near side than the far side, because atoms resist being squashed together more than being pulled apart. As they jiggle harder they spend more time on the gentle far side, so their average spacing grows. If the valley were perfectly symmetrical, nothing would expand.'
 ]);
 WL.fy('gcse-forces', [
   'A spring stretches twice as far under twice the load, and a trolley pushed twice as hard speeds up twice as quickly. Two straight-line laws for two very different things.',
   'A spring is a chain of atoms whose bonds each stretch a tiny amount, like little springs, so small stretches give forces in proportion: **Hooke’s law**. **F = ma** says force is what changes motion, and the same push gives a heavier trolley a smaller acceleration.',
   'Any smooth force law looks straight close to its balance point, just as any smooth curve looks straight when you zoom in, so small stretches always follow Hooke’s law until the bonds start to slip or break. Newton’s second law is what makes force measurable: a force is known by the acceleration it gives a known mass, and experiment then shows forces add like arrows.',
-  'A 1200 kg car going from 0 to 100 km/h (28 m/s) in 10 s needs a = 2.8 m/s², so a resultant force of 1200 × 2.8 ≈ 3.3 kN, about a quarter of its weight.',
-  'Beyond the limit of proportionality a spring deforms permanently. And F = ma assumes the mass stays the same and speeds are far below the speed of light.'
+  'A 1200 kg car going from 0 to 100 km/h (27.8 m/s) in 10 s needs a = 2.78 m/s², so a resultant force of 1200 × 2.78 ≈ 3.3 kN: about 0.28 of its 11.8 kN weight, a little more than a quarter.',
+  'Why should a spring obey a law as simple as F = kx? The atoms in the steel sit at the bottom of an energy valley, and any smooth valley is shaped like a parabola near its bottom, so a small stretch gives a force in proportion to it. That is why rulers, bridges and even the bonds in molecules all obey Hooke’s law when they are stretched only a little.'
 ]);
 WL.fy('gcse-heat-transfer', [
   'A vacuum flask keeps tea hot for hours with a vacuum between two walls, silvered inner surfaces and a stopper. Each feature blocks a different way heat escapes.',
@@ -89,21 +89,28 @@ WL.fy('gcse-lenses', [
   'A convex lens is thicker in the middle, so light through the middle is delayed more than light near the edge. Rays from one point of an object are bent towards each other and meet at one point: the image. If the object is inside the focal length, the rays still spread out after the lens, and the eye traces them back to a larger, upright **virtual image**.',
   'Every path from a point on the object to its image point takes the same time: the extra glass in the middle exactly makes up for the shorter straight path through the centre. That equal-time condition is what fixes the lens formula 1/f = 1/u + 1/v.',
   'A lens with f = 10 cm and an object 15 cm away: 1/v = 1/10 − 1/15 = 1/30, so the image is 30 cm away, twice the size and inverted. With the object at 5 cm, 1/v = 1/10 − 1/5 = −1/10: a virtual image 10 cm away on the object’s side, twice the size.',
-  'Real lenses do not bring every colour, or every ray, to the same point (chromatic and spherical aberration), and the thin-lens formula assumes rays close to the axis.'
+  'A lens works because light travels more slowly in glass: the thick middle holds back the centre of a wave just enough that every path from the object to its image takes the same time. Even a perfect lens cannot focus light to a point, because light is a wave: a star’s image is a tiny blur whose size depends on the wavelength and the width of the lens, one reason telescopes are built so wide.'
+]);
+WL.fy('gcse-magnets', [
+  'A fridge magnet holds a sheet of paper against the door but ignores a copper coin, and a compass needle swings to point north wherever you carry it.',
+  'Think of iron as made of tiny magnetised regions, called domains, pointing every which way, so their effects cancel. A magnet nearby makes the domains that point along its field grow and the others shrink, so the iron becomes a magnet itself, with its near end the opposite pole, and it is pulled in. Copper has no domains, so nothing happens.',
+  'Why do like poles repel? At this level it is a fact found by experiment, and the field is defined to fit it: the field’s direction is the push on a north pole, so field lines leave a north pole. Deeper down, all magnetism comes from moving charges and from the spin of electrons.',
+  'The Earth’s field is about 50 μT. A fridge magnet gives about 5 mT at its surface, a hundred times more, and a strong neodymium magnet about 0.5 T: ten thousand times the Earth’s field. That is why a compass close to a magnet ignores north.',
+  'The domain picture does not say where each domain’s magnetism comes from: the spin of electrons, a quantum property with no everyday explanation. It also leaves out the fact that an electric current makes a magnetic field, which is how electromagnets work.'
 ]);
 WL.fy('gcse-magnetism', [
   'A loose wire carrying a current jumps sideways between the poles of a magnet. Reverse the current and it jumps the other way.',
   'The moving charges in the wire feel a sideways push from the magnetic field, at right angles both to the field and to the current. The wire’s own field adds to the magnet’s on one side and cancels it on the other, and the wire is pushed towards the weaker side: the **motor effect**.',
   'A magnetic field pushes sideways on each moving charge with F = qvB. Add up all the moving charges in a length L of wire and the total is BIL. The force is always at right angles to the charges’ motion, so the field itself does no work on them: the energy comes from the battery.',
   'One metre of wire carrying 10 A across the Earth’s field (5 × 10⁻⁵ T) feels 5 × 10⁻⁵ × 10 × 1 = 0.5 mN, the weight of about 50 mg. Between the poles of a motor magnet (0.5 T) the same wire feels 5 N.',
-  'F = BIL is for a straight wire at right angles to a uniform field. In general the force depends on the angle (BIL sin θ) and on the shape of the field.'
+  'F = BIL adds up tiny forces on the electrons drifting along the wire; they push sideways on the metal, and the wire moves. Look deeper and magnetism turns out to be electricity seen by a moving observer: relativity shows that a wire which is neutral for you looks slightly charged to a charge moving alongside it.'
 ]);
 WL.fy('gcse-mass-weight', [
   'An astronaut weighs about a sixth as much on the Moon, yet getting a heavy trolley moving there is just as hard as on Earth. Weight changed; something else did not.',
   '**Mass** measures how much stuff there is and how hard it is to accelerate. **Weight** is the pull of gravity on that mass, W = mg. On the Moon g is about 1.6 N/kg instead of 9.8, so the weight falls, but the mass, and the push needed to speed it up, stay the same.',
   'Two different-looking properties, how hard a thing is to accelerate and how strongly gravity pulls on it, turn out to be exactly proportional, to better than one part in 10¹⁴. That is why everything falls at the same rate, and it became Einstein’s starting point for general relativity.',
   'A 70 kg person weighs 70 × 9.8 ≈ 690 N on Earth and 70 × 1.6 ≈ 110 N on the Moon. People are about as dense as water (we only just float), so their volume is about 0.07 m³.',
-  'g is not quite the same everywhere on Earth: it ranges from about 9.78 N/kg at the equator to 9.83 N/kg at the poles, because the Earth spins and bulges.'
+  'Mass is really two ideas: how hard it is to get something moving, and how strongly gravity pulls on it. Every experiment finds the two exactly in step, to better than one part in a million million, which is why everything falls at the same rate in a vacuum. Newton could not say why; Einstein took that equality as the starting point of general relativity, where gravity is no longer a force at all.'
 ]);
 WL.fy('gcse-measurement', [
   'Walk 3 km east and then 4 km north. You have walked 7 km, but you are only 5 km from where you started.',
@@ -124,7 +131,7 @@ WL.fy('gcse-motor', [
   'The coil feels opposite forces on its two sides, one up and one down: a turning effect. Once it passes upright, the same forces would turn it back. The split-ring **commutator** swaps the connections every half turn, reversing the current just as the coil passes upright, so the push always turns it the same way.',
   'The turning effect on a coil is NBIA sin θ: zero when the coil faces the poles squarely and largest when its plane lies along the field. Reversing the current every half turn keeps the turning effect the same sign, so its average is not zero.',
   'With 100 turns, 0.2 T, 1 A and a coil 4 cm by 4 cm, the largest turning effect is 100 × 0.2 × 1 × 0.0016 = 0.032 N m: about the same as 32 g hanging on the end of a 10 cm arm.',
-  'A spinning motor is also a generator: it makes a back e.m.f. that opposes the battery and grows with speed, which is what limits its top speed and its current.'
+  'A motor and a generator are one machine run two ways. Electric cars use this when they brake: the wheels drive the motor, which charges the battery, turning motion back into stored energy instead of heating the brakes. Large motors are remarkably efficient, often turning more than 95 % of the electrical energy they take into work.'
 ]);
 WL.fy('gcse-newton', [
   'Jump from a small boat to a jetty and the boat shoots backwards, and you may land short. A rifle kicks back when it fires.',
@@ -145,7 +152,7 @@ WL.fy('gcse-particles', [
   'Gas **pressure** is the drumming of countless molecules on the walls. Heat the gas and the molecules move faster, hitting harder and more often. Squash it into less space and the same molecules hit the walls more often.',
   'Each hit hands momentum to the wall, and pressure is force per area, so it grows with the number of molecules per volume and with their speed squared: faster molecules hit harder and more often. Temperature measures their average kinetic energy, so at fixed volume p ∝ T, with T in kelvin.',
   'In room air about 3 × 10²⁷ molecules strike every square metre of wall each second, at about 500 m/s, and together they push with 10⁵ Pa. Heating a sealed can from 20 °C to 100 °C raises the pressure by 373/293, about 27 %.',
-  'Real molecules attract each other and take up room, so at high pressure or low temperature a gas stops obeying pV = nRT, and eventually it liquefies.'
+  'The pressure of a gas is nothing but the drumming of molecules on the walls: at room temperature every square centimetre of your skin is hit about 3 × 10²³ times a second. The molecules do not all move at the same speed, and the fastest few are the ones that escape when a puddle evaporates, which is why evaporation cools what is left.'
 ]);
 WL.fy('gcse-power-cost', [
   'A 3 kW kettle boils a litre of water in about two minutes. A 10 W LED bulb could run for ten hours on the same energy.',
@@ -159,7 +166,7 @@ WL.fy('gcse-pressure', [
   'The pressure at a depth comes from the weight of the water above each square metre. Only the depth matters, not the shape or width of the container, because the container’s sides take any extra weight.',
   'A column of water of height h and area A weighs ρAhg, spread over the area A: so p = ρgh. At any point the pressure is the same in every direction, and it is the same at every point at the same depth in connected water, or the water would flow.',
   'Every 10 m of water adds about one atmosphere: 1000 × 9.8 × 10 ≈ 10⁵ Pa. At the bottom of the Mariana Trench, 11 km down, the pressure is about 1100 atmospheres.',
-  'Water is very slightly compressible and seawater gets a little denser with depth. And moving fluids have lower pressure where they flow faster (Bernoulli), which p = ρgh does not cover.'
+  'Pressure in a still fluid pushes equally in every direction, because the molecules move every which way; that is why a submarine’s hull is squeezed from all sides, not just from above. And moving fluids have lower pressure where they flow faster (Bernoulli), which p = ρgh does not cover.'
 ]);
 WL.fy('gcse-radiation', [
   'Alpha particles are stopped by a sheet of paper or a few centimetres of air, beta by a few millimetres of aluminium, while gamma rays are only weakened by centimetres of lead.',
@@ -173,7 +180,7 @@ WL.fy('gcse-radioactivity', [
   'Each nucleus has a fixed small chance of decaying in each second, with no memory of how long it has already lasted. With enormous numbers of nuclei, the same fraction decays each second, so the number left falls by the same fraction in equal times: **exponential decay**.',
   'If each nucleus decays with probability λ per second, then dN/dt = −λN, and the solution is N = N₀e^(−λt); the **half-life** is ln 2/λ. Chance for one nucleus becomes near-certainty for 10²⁰ of them, because the fluctuations grow only as √N.',
   'Carbon-14 has a half-life of 5730 years. A bone with a quarter of the carbon-14 of living tissue is two half-lives old: about 11 500 years.',
-  'In small samples the chance shows: counts scatter by about √N, so 100 counts means ±10, which is why counts are repeated and background is subtracted.'
+  'Where does the energy come from? From mass: the products of a decay weigh slightly less than the nucleus they came from, and the missing mass appears as their energy, by E = mc². Gram for gram, that is about a million times more energy than burning any fuel.'
 ]);
 WL.fy('gcse-reflection-refraction', [
   'A straw in a glass of water looks bent at the surface, and optical fibres carry light round corners for kilometres with very little loss.',
@@ -187,7 +194,7 @@ WL.fy('gcse-resources', [
   'Every power station turns some store of energy into electricity: chemical (fossil fuels), nuclear, the motion of wind and water, or sunlight. The sources differ in how much energy they hold per kilogram, how much land they need, whether they can be switched on when wanted, and what they release.',
   'The trade-offs come from physics. Fuels store energy densely and can be burnt on demand, but burning carbon makes carbon dioxide. Wind and sunlight cost nothing to collect and release no carbon, but their energy is spread thin and comes and goes, so they need large areas and storage.',
   'Burning 1 kg of natural gas releases about 55 MJ; fission of 1 kg of uranium-235 releases about 80 000 000 MJ. Wind at 10 m/s through a rotor 100 m across carries ½ρAv³ ≈ ½ × 1.2 × 7850 × 1000 ≈ 4.7 MW, of which a turbine can capture at most 59 %.',
-  'A fair comparison also counts building, storage, grid upgrades and waste, and the cost per kilowatt-hour depends heavily on how much backup the whole system needs.'
+  'Almost every one of these resources is sunlight in disguise: the Sun heating the Earth unevenly drives the wind and the waves, it lifts the rain that fills reservoirs, and fossil fuels are sunlight stored by plants millions of years ago. Only nuclear, geothermal and tidal power come from somewhere else.'
 ]);
 WL.fy('gcse-safety', [
   'A faulty metal toaster can make its case live at 230 V, yet a fuse usually blows before anyone touches it. A plastic hairdryer has no earth wire at all.',
@@ -201,14 +208,14 @@ WL.fy('gcse-shc', [
   'Heating makes the particles move faster, so the temperature rises, until they have enough energy to break free of their neighbours. At the boiling point all the energy goes into pulling particles apart, the **latent heat**, not into making them faster.',
   '**Specific heat capacity** is the energy to warm 1 kg by 1 °C. Water’s is high because energy also goes into rotating and vibrating its molecules and stretching its hydrogen bonds. Latent heat is the energy to break those bonds at a fixed temperature; it is large because each particle has to be torn away from all its neighbours.',
   'Warming 1 kg of water from 20 °C to 100 °C takes 4200 × 80 = 336 kJ; boiling it all away takes 2260 kJ, almost seven times more. That is why a pan takes a long time to boil dry.',
-  'The boiling point depends on pressure: water boils at about 70 °C on top of Everest, which is why pressure cookers, at higher pressure, cook faster.'
+  'Why does water need so much energy to warm up, about five times as much per kilogram as rock? A kilogram holds a great many of its light molecules, and as water warms, energy also goes into breaking the hydrogen bonds that hold them together. That is why the oceans steady the climate, and why towns by the sea have milder seasons than towns far inland.'
 ]);
 WL.fy('gcse-solar-system', [
   'Mercury goes round the Sun in 88 days, the Earth in a year and Neptune in 165 years. The further out a planet is, the slower it moves.',
   'The Sun’s pull weakens with distance, as 1/r². A planet stays in orbit when that pull exactly supplies the centripetal force for its path; further out, a weaker pull can only hold a slower planet, and the path round is longer too.',
   'Setting GMm/r² = mv²/r gives v = √(GM/r), so the speed falls as 1/√r. The period T = 2πr/v then grows as r^(3/2): Kepler’s third law, T² ∝ r³.',
   'Jupiter is 5.2 times further from the Sun than the Earth, so its year is 5.2^1.5 ≈ 11.9 Earth years, and its speed is 30 km/s ÷ √5.2 ≈ 13 km/s.',
-  'Orbits are ellipses rather than circles, the planets tug on each other slightly, and Mercury’s orbit slowly turns in a way only general relativity explains.'
+  'The planets tug on each other. In 1846 Neptune was found where calculations said an unseen planet must be pulling Uranus off its path: a planet predicted with pen and paper before it was recognised in a telescope. Mercury’s orbit also slowly turns, by 43 arcseconds a century more than all those tugs explain, which only general relativity accounts for.'
 ]);
 WL.fy('gcse-sound', [
   'Bats catch insects in the dark, and doctors see babies in the womb, using sound too high for us to hear.',
@@ -222,7 +229,7 @@ WL.fy('gcse-stars', [
   'The Sun is a ball of hot gas, held together by its own gravity and held up by its pressure. In the core, at about 15 million kelvin, hydrogen nuclei **fuse** into helium, and the energy released keeps the core hot enough to hold the star up.',
   'Fusing hydrogen into helium turns about 0.7 % of the mass into energy (E = mc²), around ten million times more per kilogram than any burning. A star regulates itself: if fusion runs too fast, the core heats, expands and cools, and fusion slows down again.',
   'The Sun gives out 3.8 × 10²⁶ W, which is about 4 million tonnes of mass turned into energy every second, from about 600 million tonnes of hydrogen fused. Fusing about a tenth of its 2 × 10³⁰ kg this way lasts roughly 10 billion years.',
-  'How a star ends depends on its mass: the Sun will become a white dwarf, while stars above about eight solar masses explode as supernovae.'
+  'What holds a dead star up once its fusion stops? Not heat. In a white dwarf it is the electrons themselves, which quantum rules forbid from crowding into the same state, so they resist being squeezed. That support has a limit, about 1.4 times the Sun’s mass, worked out by the young Chandrasekhar in 1930: a heavier core cannot hold itself up this way.'
 ]);
 WL.fy('gcse-static', [
   'Rub a balloon on your hair and it sticks to the wall, though the wall has no charge of its own.',
@@ -236,14 +243,14 @@ WL.fy('gcse-suvat', [
   'With a steady acceleration, velocity grows in a straight line with time, and the distance covered is the area under that line: a triangle, plus a rectangle if the object was already moving. The five **suvat** equations are this one picture, rearranged.',
   'Constant a means v = u + at. Distance is the area under the velocity–time graph: s = ut + ½at². Eliminate t between the two and you get v² = u² + 2as. The average velocity is (u + v)/2 only because v grows in a straight line.',
   'A splash after 2 s means s = ½ × 9.8 × 2² ≈ 20 m, a little less in fact, because the sound takes about 0.06 s to come back up.',
-  'suvat holds only for constant acceleration. With air resistance, or a car braking unevenly, you need the full calculus.'
+  'Hidden in suvat is the idea that time ticks at the same rate for everyone and that speeds simply add. Both fail close to the speed of light. Push a rocket with a steady force for long enough and v = u + at would carry it past light, but its real speed creeps towards c and never gets there.'
 ]);
 WL.fy('gcse-transformer', [
   'Power stations generate at about 25 kV, the national grid carries 400 kV, and homes get 230 V. Why step up to such dangerous voltages only to step down again?',
   'A **transformer** is two coils on one iron core. Alternating current in the first coil makes a changing magnetic field in the iron, which induces a voltage in the second; the voltages are in the ratio of the turns. Stepping the voltage up steps the current down for the same power.',
   'The power wasted heating the cables is I²R. Sending the same power P = IV at 16 times the voltage cuts the current 16-fold and the losses 256-fold. Transformers only work with changing currents, which is why the grid uses alternating current.',
   'Sending 400 MW through lines of 10 Ω in total: at 25 kV the current would be 16 000 A and the loss I²R ≈ 2.6 GW, more than the power sent. At 400 kV the current is 1000 A and the loss 10 MW, 2.5 %.',
-  'Real transformers lose a few per cent to heating in the coils and in the iron, and very long lines now often use high-voltage direct current, converted electronically.'
+  'How does a transformer know what is plugged into it? With nothing on the secondary, the primary’s own changing flux makes a back e.m.f. that almost cancels the supply, so hardly any current flows. A load’s current opposes that flux, and the primary draws just enough extra current to restore it: that is how the energy is pulled through. The hum is the iron itself changing shape slightly, twice every cycle.'
 ]);
 WL.fy('gcse-waves', [
   'Waves from a distant storm reach a beach sorted, the long, fast swells first and shorter ones later. And at the beach they swing round to arrive almost parallel to the shore.',

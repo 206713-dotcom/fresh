@@ -4,9 +4,10 @@
    site/labs.js (window.DTLabs = { list, render(name, host, arg) }). Saved data: localStorage keys starting "dt." (core.js). */
 import { $, $$, esc, plural, ARROW, TICK, ico, still, store, KEYS, D, UNITS, UNIT, EDITIONS, LABS, ed, chosen, setEd, inEd, edTag, PAPERS, paperOf, lessonsNow, unitLessons, sheetNo, subtopicsNow, sylPoint, subOf, idCmp, load, importLegacy, readMap, mcqMap, writtenMap, lessonScore, mcqNow, writtenNow, cardsNow, filmsNow, glossNow, points } from './core.js?v=5';
 import { cleanups, clean, rich, closeTerm, mcqHtml, writtenHtml, figHtml, mountStills, mountFilm, crumbs, head, unitChip, countWords, FIG, loadFigs, figsReady, techFigHtml, closeZoom } from './ui.js?v=5';
-import { vPractise } from './practise.js?v=5';
-import { vRevise, searchIndex, resetSearch } from './revise.js?v=5';
-import { rank } from './search.js?v=5';
+import { vPractise, dailyState } from './practise.js?v=8';
+import { vRevise, searchIndex, resetSearch } from './revise.js?v=7';
+import { vExams, examStrip } from './exams.js?v=3';
+import { rank } from './search.js?v=6';
 
 const view = $('#view');
 const loadScript = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.async = true; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
@@ -36,10 +37,15 @@ function vStart() {
   const L = lessonsNow(), R = readMap(), done = L.filter(l => R[l.id]).length, M = mcqMap(), qs = mcqNow(), ans = qs.filter(q => M[q.id]).length, e = ed(), c = chosen();
   const last = store.get(KEYS.ui, {}).last, lastL = last && D.byId[last] && inEd(D.byId[last]) ? D.byId[last] : null, next = lastL || L.find(l => !R[l.id]) || L[0];
   const PARTS = window.DTHero ? window.DTHero.PARTS : [];
-  const quick = `      <nav class="home-quick" aria-label="Quick links">
+  const dly = dailyState(), mis = qs.filter(q => M[q.id] && !M[q.id].lastOk).length;
+  const quick = `      ${examStrip()}
+      <a class="home-daily${dly.done ? ' is-done' : ''}" href="#practise/mcq/daily"><span class="hd-n">10</span><span class="hd-t"><b>${dly.done ? 'Today’s 10 done ✓' : 'Today’s 10'}</b><span>${dly.done ? 'Come back tomorrow to keep your streak, or do another set.' : 'Ten questions picked for you: your mistakes and weakest lessons first.'}</span></span><span class="hd-s"><b>${dly.streak}</b>day streak</span></a>
+      ${mis ? `<a class="home-mis" href="#practise/mcq/mistakes">${plural(mis, 'mistake')} to redo ${ARROW}</a>` : ''}
+      <a class="home-mis home-ml" href="#me/profile">Master link: take your progress to another device ${ARROW}</a>
+      <nav class="home-quick" aria-label="Quick links">
        <a class="is-main" href="#${next ? esc(next.id) : 'learn'}"><b>${lastL ? 'Continue' : 'Start learning'} ${ARROW}</b><span>${next ? esc(sheetNo(next) + ' · ' + next.title) : 'The syllabus map'}</span></a>
        <a href="#practise"><b>Practise</b><span>Quick questions and written answers, marked</span></a>
-       <a href="#practise/mock"><b>Mock papers</b><span>Full papers against the clock</span></a>
+       <a href="#exams" class="is-exams"><b>Exams &amp; mocks</b><span>Mock plan, past papers and full mocks</span></a>
        <a href="#lab"><b>Workshop</b><span>Sketch, 3D views and labs</span></a>
       </nav>`;
   view.innerHTML = `<section class="home">
@@ -56,7 +62,7 @@ function vStart() {
       ${c ? '' : quick}
      </div>
      <div class="home-model" id="hero">
-      <div class="hero-stage"><canvas class="hero-gl" role="img" aria-label="A desk lamp, drawn in 3D, that turns and comes apart into its eight numbered parts"></canvas><div class="hero-balloons"></div><p class="hero-dwg" aria-hidden="true">DWG 0445-01 · DESK LAMP · EXPLODED VIEW</p></div>
+      <div class="hero-stage"><canvas class="hero-gl" role="img" aria-label="A desk lamp, drawn in 3D, that turns and comes apart into its ten numbered parts"></canvas><div class="hero-balloons"></div><p class="hero-dwg" aria-hidden="true">DWG 0445-01 · DESK LAMP · EXPLODED VIEW</p></div>
       <div class="hero-ctl"><button type="button" class="chip" data-hero="explode" aria-pressed="false">Explode it</button><button type="button" class="chip" data-hero="turn" aria-pressed="false">Stop turning</button></div>
       <p class="hero-say" aria-live="off"></p>
       <table class="bom"><caption>Parts list</caption><thead><tr><th scope="col">No.</th><th scope="col">Part</th><th scope="col">Material</th><th scope="col" class="bom-how">Process</th></tr></thead>
@@ -138,6 +144,7 @@ const UNITS_OF = { design: ['1.1', '1.2', '1.3'], systems: ['1.4', '1.5', '1.6',
 
 /* ---------- a lesson: the specification sheet ---------- */
 function vLesson(l) {
+  try { const r = store.get('dt.recent', []).filter(x => x !== l.id); r.unshift(l.id); store.set('dt.recent', r.slice(0, 5)); } catch (e) { }
   const e = ed(), ls = lessonsNow(), i = ls.indexOf(l), prev = ls[i - 1], next = ls[i + 1], R = readMap(), u = UNIT[l.unit];
   document.title = `${l.title} · Blueprint`;
   const ui = store.get(KEYS.ui, {}); ui.last = l.id; store.set(KEYS.ui, ui);
@@ -264,7 +271,7 @@ function vFilms(arg) {
 const labsOn = () => !!(window.DTLabs && typeof window.DTLabs.render === 'function');
 let labsP = null; const labQ = [];
 export function loadLabs() {
-  if (!labsP) labsP = (labsOn() ? Promise.resolve() : loadScript('site/labs.js?v=4')).then(() => { if (!labsOn()) throw new Error('the workshop did not start'); wireLabs(); }).catch(e => { labsP = null; throw e; });
+  if (!labsP) labsP = (labsOn() ? Promise.resolve() : loadScript('site/labs.js?v=18')).then(() => { if (!labsOn()) throw new Error('the workshop did not start'); wireLabs(); }).catch(e => { labsP = null; throw e; });
   return labsP;
 }
 function wireLabs() {
@@ -308,8 +315,9 @@ function vLab(name, arg) {
   document.title = 'Workshop · Blueprint';
   if (!labsOn()) return needLabs('lab');
   if (name) return renderLab(name, arg, 'lab');
-  const items = labsOn() ? labList().filter(x => !isMe(x)) : [], groups = [...new Set(items.map(x => x.group))];
+  const items = labsOn() ? labList().filter(x => !isMe(x) && x.group !== 'Exam kit') : [], groups = [...new Set(items.map(x => x.group))];
   view.innerHTML = `<div class="page">${head('Workshop', 'The workshop', 'Hands-on tools for the practical parts of the course: draw, build, test and choose.')}
+    <a class="ex-hint" href="#exams"><b>Revising for mocks or exams?</b><span>Past papers, the Exam Success Kit, cheat sheets and full mock papers are all in <u>Exams &amp; mocks</u>.</span></a>
     ${items.length ? groups.map(g => `${groups.length > 1 ? `<h2 class="sec-h">${esc(g ? g[0].toUpperCase() + g.slice(1) : 'Tools')}</h2>` : ''}<div class="tool-grid">${items.filter(x => x.group === g).map(x => labCard(x, 'lab')).join('')}</div>`).join('') : `${soon('lab')}<div class="tool-grid is-soon">${Object.entries(LABS).map(([k, t]) => `<span class="tool-card"><b>${esc(t)}</b><span>Coming soon</span></span>`).join('')}</div>`}</div>`;
 }
 function vMe(name, arg) {
@@ -321,6 +329,7 @@ function vMe(name, arg) {
   const wpct = wq.length ? Math.round(wq.reduce((a, q) => { const x = W[q.id][W[q.id].length - 1]; return a + x.score / Math.max(1, x.max); }, 0) / wq.length * 100) : 0;
   const n = window.FreshCards ? window.FreshCards.summary(KEYS.cards, cardsNow().map(c => c.id)) : { mastered: 0, learning: 0, due: 0 };
   view.innerHTML = `<div class="page">${head('Me', 'Your record', `Everything here is saved on this device only. Exam year: <b>${esc(EDITIONS[ed()].label)}</b>.`)}
+    <nav class="me-quick" aria-label="Points and rewards"><a href="#me/shop"><b>Shop</b><span>Avatars, frames, titles</span></a><a href="#me/shop/theme" class="mq-themes"><b>Themes</b><span><i data-t="sunset"></i><i data-t="violet"></i><i data-t="carbon"></i><i data-t="gold"></i> colour the whole site</span></a><a href="#me/leaderboard"><b>Leaderboard</b><span>You, friends and your class</span></a></nav>
     <div class="rec-grid">
       <a class="rec" href="#learn"><span class="kicker">Lesson sheets</span><b>${L.filter(l => R[l.id]).length} / ${L.length}</b><span>done</span></a>
       <a class="rec" href="#practise/mcq"><span class="kicker">Quick questions</span><b>${right} / ${tried.length}</b><span>right last time · ${qs.length} in the bank</span></a>
@@ -333,24 +342,38 @@ function vMe(name, arg) {
 }
 
 /* ---------- search: a palette (Ctrl+K or /) and a results page ---------- */
+// with nothing typed, the palette is a menu of every part of Blueprint (on phones the bar calls it Menu)
+function jumpList() {
+  const L = lessonsNow(), R = readMap(), next = L.find(l => !R[l.id]);
+  const recent = store.get('dt.recent', []).map(id => D.byId[id]).filter(l => l && L.includes(l)).slice(0, 4);
+  const G = [
+    ...(recent.length ? [['Recent sheets', recent.map(l => ['#' + l.id, sheetNo(l) + ' ' + l.title])]] : []),
+    ['Go to', [['#start', 'Home'], ['#exams', 'Exams & mocks'], ['#learn', 'Syllabus map'], ...(next ? [['#' + next.id, 'Next sheet: ' + sheetNo(next) + ' ' + next.title]] : [])]],
+    ['Practise', [['#practise/mcq/daily', 'Today’s 10'], ['#practise/mcq', 'Quick questions'], ['#practise/written', 'Written answers'], ['#practise/weak', 'Weak spots'], ['#practise/mcq/mistakes', 'Redo my mistakes'], ['#practise/paper', 'Mini papers'], ['#practise/mock', 'Mock papers']]],
+    ['Revise', [['#revise/cards', 'Flashcards'], ['#revise/notes', 'Quick notes'], ['#revise/glossary', 'Glossary'], ['#revise/hooks', 'Memory hooks'], ['#films', 'Films']]],
+    ['You', [['#me', 'My record'], ['#me/profile', 'Master link (move my progress)'], ['#me/shop', 'Shop'], ['#me/leaderboard', 'Leaderboard'], ['#lab', 'Workshop']]]
+  ];
+  return `<p class="pal-hint">Type to search every lesson, question and key term, or jump straight to a page.</p><nav class="pal-jump" aria-label="Jump to">${G.map(([h, xs]) => `<div><b>${esc(h)}</b>${xs.map(([u, t]) => `<a href="${u}">${esc(t)}</a>`).join('')}</div>`).join('')}</nav>`;
+}
 const pal = $('#palette'), pq = $('#pq'), pres = $('#pres'); let palFrom = null, palSel = 0;
 export const find = (q, max = 14) => rank(searchIndex(), q, max);
 function palDraw() {
   const r = find(pq.value, 12); palSel = Math.min(palSel, Math.max(0, r.length - 1));
-  pres.innerHTML = !pq.value.trim() ? '<p class="pal-hint">Try “tannic acid”, “tempering”, “specification” or “lever”.</p>' : r.length ? r.map((x, i) => `<a role="option" id="po${i}" href="${x.href}" class="${i === palSel ? 'is-on' : ''}" aria-selected="${i === palSel}"><b>${esc(x.k)}</b><span>${esc(x.t)}</span>${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</a>`).join('') + `<a class="pal-all" href="#search/${encodeURIComponent(pq.value.trim())}">See every result for “${esc(pq.value.trim())}”</a>` : '<p class="pal-hint">Nothing matches. Try one word.</p>';
+  pres.innerHTML = !pq.value.trim() ? jumpList() : r.length ? r.map((x, i) => `<a role="option" id="po${i}" href="${x.href}" class="${i === palSel ? 'is-on' : ''}" aria-selected="${i === palSel}"><b>${esc(x.k)}</b><span>${esc(x.t)}</span>${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</a>`).join('') + `<a class="pal-all" href="#search/${encodeURIComponent(pq.value.trim())}">See every result for “${esc(pq.value.trim())}”</a>` : '<p class="pal-hint">Nothing matches. Try one word.</p>';
   pq.setAttribute('aria-activedescendant', r.length ? 'po' + palSel : '');
 }
 // the results fit above an on-screen keyboard (it shrinks the visual viewport, not the page)
 const vv = window.visualViewport;
 function palFit() { if (!vv || pal.hidden) return; pal.style.setProperty('--vvh', Math.round(Math.max(180, Math.min(innerHeight * 0.76, vv.height - (parseFloat(getComputedStyle(pal).paddingTop) || 0) - 12))) + 'px'); }
 if (vv) vv.addEventListener('resize', palFit);
-function palOpen() { palFrom = document.activeElement; pal.hidden = false; document.body.classList.add('pal-open'); pq.value = ''; palSel = 0; palDraw(); palFit(); pq.focus(); }
+function palOpen() { palFrom = document.activeElement; pal.hidden = false; document.body.classList.add('pal-open'); pq.value = ''; palSel = 0; palDraw(); palFit(); pres.scrollTop = 0; if (matchMedia('(max-width: 699px)').matches) { const b = $('.palette-box', pal); b.tabIndex = -1; b.focus({ preventScroll: true }); } else pq.focus(); }
 function palClose() { if (pal.hidden) return; pal.hidden = true; document.body.classList.remove('pal-open'); if (palFrom && palFrom.focus) palFrom.focus({ preventScroll: true }); }
 $('#openSearch').addEventListener('click', palOpen);
 pq.addEventListener('input', () => { palSel = 0; palDraw(); });
 pq.addEventListener('keydown', e => {
   const opts = $$('a[role=option]', pres);
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!opts.length) return; palSel = (palSel + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length; palDraw(); const a = $('#po' + palSel); if (a) a.scrollIntoView({ block: 'nearest' }); }
+  else if (e.key === 'Enter' && pq.value.replace(/\s+/g, '').length > 20) { e.preventDefault(); const v = pq.value.trim(), a = opts[palSel], to = a ? a.getAttribute('href') : '#search/' + encodeURIComponent(v); palClose(); loadLabs().then(() => window.DTLabs.owner(v)).then(ok => { if (!ok) location.hash = to; }).catch(() => { location.hash = to; }); }
   else if (e.key === 'Enter') { e.preventDefault(); const a = opts[palSel]; location.hash = a ? a.getAttribute('href') : '#search/' + encodeURIComponent(pq.value.trim()); palClose(); }
   else if (e.key === 'Escape') { e.preventDefault(); palClose(); }
   else if (e.key === 'Tab') { e.preventDefault(); }   // focus stays in the dialog
@@ -360,6 +383,7 @@ document.addEventListener('keydown', e => {
   if ((e.key === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable)) { e.preventDefault(); pal.hidden ? palOpen() : palClose(); }
 });
 function vSearch(q) {
+  if (q.replace(/\s+/g, '').length > 20 && !vSearch.tried) { vSearch.tried = q; loadLabs().then(() => window.DTLabs.owner(q)).then(ok => { if (ok) history.replaceState(null, '', '#start'); }).catch(() => { }).finally(() => { setTimeout(() => { vSearch.tried = null; }, 1000); }); }
   document.title = `Search: ${q} · Blueprint`;
   const r = find(q, 120), groups = {};
   r.forEach(x => (groups[x.k] = groups[x.k] || []).push(x));
@@ -389,11 +413,12 @@ function route(keepScroll) {
   try {
     if (!h || a === 'start') { nav = 'start'; vStart(); }
     else if (a === 'learn') { nav = 'learn'; vLearn(b); }
-    else if (a === 'practise' || a === 'practice') { nav = 'practise'; vPractise(view, b || '', c); }
+    else if (a === 'exams' || a === 'exam' || a === 'mocks' || a === 'mock') { nav = 'exams'; vExams(view); }
+    else if (a === 'practise' || a === 'practice') { nav = b === 'mock' || b === 'mocks' || b === 'paper' ? 'exams' : 'practise'; vPractise(view, b || '', c); }
     else if (a === 'revise') { nav = 'revise'; vRevise(view, b || '', c); }
     else if (a === 'films') { nav = 'films'; vFilms(b); }
-    else if (a === 'lab' || a === 'workshop') { nav = 'lab'; vLab(b, c); }
-    else if (a === 'me') { nav = 'me'; vMe(b, c); }
+    else if (a === 'lab' || a === 'workshop') { nav = ['exam', 'success', 'cheats'].includes(b) ? 'exams' : 'lab'; vLab(b, c); }
+    else if (a === 'me') { nav = b === 'shop' ? 'shop' : b === 'leaderboard' ? 'ranks' : 'me'; vMe(b, c); }
     else if (a === 'search') { vSearch(h.slice(7)); }
     else if (a === 'lesson' && D.byId[b]) { nav = 'learn'; vLesson(D.byId[b]); }
     else if (D.byId[h]) { nav = 'learn'; if (inEd(D.byId[h])) vLesson(D.byId[h]); else notThisYear(D.byId[h]); }
@@ -403,11 +428,33 @@ function route(keepScroll) {
     console.error(err);
     if (!view.children.length) view.innerHTML = `<div class="page"><div class="empty-sheet"><b>This page could not be drawn.</b><p>Try again, or go back to the <a href="#learn">syllabus map</a>.</p></div></div>`;
   }
+  // not while sitting a mock paper: nothing to tap away from by mistake
+  TABAT = (a === 'practise' || a === 'practice' || a === 'revise' || a === 'me') && !((b === 'mock' || b === 'mocks') && c) ? [a, b] : null;
+  try { if (TABAT) secTabs(...TABAT); } catch (e) { }
   $$('#rail [data-nav]').forEach(x => { const on = x.dataset.nav === nav; x.classList.toggle('is-on', on); if (on) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
   document.body.dataset.route = a || 'start';
   if (fresh && lastHash) view.focus({ preventScroll: true });
   lastHash = h;
 }
+// tabs across the top of every Practise and Revise page, so the next tool is one tap away
+const TABS = {
+  practise: [['', '#practise', 'Overview'], ['mcq', '#practise/mcq', 'Quick questions'], ['written', '#practise/written', 'Written'], ['weak', '#practise/weak', 'Weak spots'], ['paper', '#practise/paper', 'Mini papers'], ['mock', '#practise/mock', 'Mock papers'], ['challenge', '#practise/challenge', 'Challenge']],
+  revise: [['', '#revise', 'Overview'], ['cards', '#revise/cards', 'Flashcards'], ['notes', '#revise/notes', 'Quick notes'], ['glossary', '#revise/glossary', 'Glossary'], ['hooks', '#revise/hooks', 'Memory hooks'], ['films', '#films', 'Films']]
+};
+const TAB_ALIAS = { practice: 'practise', flashcards: 'cards', terms: 'glossary', mocks: 'mock', 'weak-spots': 'weak' };
+function secTabs(a, b) {
+  const k = TAB_ALIAS[a] || a, page = $('.page', view);
+  const list = k === 'me' ? [['', '#me', 'My record'], ...(labsOn() ? labList().filter(isMe).map(x => [x.name, '#me/' + x.name, x.title]) : [['shop', '#me/shop', 'Shop'], ['leaderboard', '#me/leaderboard', 'Leaderboard']])] : TABS[k];
+  if (!list || !page || $('.sec-tabs', page)) return;
+  let cur = TAB_ALIAS[b] || b || ''; if (cur === 'mcq' && /challenge/.test(location.hash)) cur = 'challenge';
+  const nav = document.createElement('nav'); nav.className = 'sec-tabs'; nav.setAttribute('aria-label', { practise: 'Practise', revise: 'Revise', me: 'Me' }[k]);
+  nav.innerHTML = list.map(([key, href, t]) => `<a href="${href}"${key === cur ? ' aria-current="page" class="is-on"' : ''}>${esc(t)}</a>`).join('');
+  const cr = $('.crumbs', page); if (cr) cr.after(nav); else page.prepend(nav);
+  const on = $('.is-on', nav); if (on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = on.offsetLeft - 70;
+}
+// pages that draw themselves again once their data arrives (the mock papers) get their tabs back
+let TABAT = null;
+new MutationObserver(() => { try { if (TABAT) secTabs(...TABAT); } catch (e) { } }).observe(view, { childList: true });
 function notThisYear(l) {
   const other = l.editions[0];
   view.innerHTML = `<div class="page">${head('Not in your exam year', l.title, `This sheet is for the ${esc(EDITIONS[other].label)} syllabus, and you have chosen ${esc(EDITIONS[ed()].label)}.`)}<div class="cta"><button type="button" class="btn" data-switch="${other}">Switch to ${esc(EDITIONS[other].label)}</button><a class="btn ghost" href="#learn">Back to the map</a></div></div>`;

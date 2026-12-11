@@ -1,0 +1,306 @@
+{
+ "id": "m1",
+ "title": "Mock paper 1",
+ "q": [
+  {
+   "l": "ofm-1-1",
+   "q": "An accelerating charge radiates power $P$. Suppose $P$ depends only on the charge $q$, the permittivity of free space $\\varepsilon_0$, the acceleration $a$ and the speed of light $c$, as $P = K q^{\\alpha}\\varepsilon_0^{\\beta}a^{\\gamma}c^{\\delta}$ with $K$ a pure number. What are the exponents?",
+   "o": [
+    "$\\alpha=2,\\ \\beta=-1,\\ \\gamma=2,\\ \\delta=-3$",
+    "$\\alpha=2,\\ \\beta=-1,\\ \\gamma=1,\\ \\delta=-2$",
+    "$\\alpha=2,\\ \\beta=1,\\ \\gamma=2,\\ \\delta=-3$",
+    "$\\alpha=1,\\ \\beta=-1,\\ \\gamma=2,\\ \\delta=-3$"
+   ],
+   "a": 0,
+   "y": "From $F=q^2/(4\\pi\\varepsilon_0r^2)$, $[\\varepsilon_0]=\\mathrm{M^{-1}L^{-3}T^{4}I^{2}}$, and $[q]=\\mathrm{IT}$, $[P]=\\mathrm{ML^2T^{-3}}$. M gives $-\\beta=1$, so $\\beta=-1$; I gives $\\alpha+2\\beta=0$, so $\\alpha=2$; L gives $3+\\gamma+\\delta=2$ and T gives $2-4-2\\gamma-\\delta=-3$, so $\\gamma=2$, $\\delta=-3$: $P\\propto q^2a^2/(\\varepsilon_0c^3)$ (the Larmor formula). The set with $\\gamma=1,\\ \\delta=-2$ satisfies the length equation but fails time; $\\beta=+1$ comes from inverting the dimensions of $\\varepsilon_0$, and $\\alpha=1$ forgets that charge must appear as $q^2/\\varepsilon_0$ to cancel the current dimension."
+  },
+  {
+   "l": "ofm-2-1",
+   "q": "A body moving in a straight line has a retardation that depends on its speed: $a=-kv^{3/2}$, with $k=0.50\\ \\text{m}^{-1/2}\\,\\text{s}^{-1/2}$. Its speed at $t=0$ is $16\\ \\text{m s}^{-1}$. What is the total distance it travels from $t=0$ onwards, however long it moves?",
+   "o": [
+    "$4.0\\ \\text{m}$",
+    "$8.0\\ \\text{m}$",
+    "$11\\ \\text{m}$",
+    "$16\\ \\text{m}$"
+   ],
+   "a": 3,
+   "y": "Write $a=v\\,\\dfrac{dv}{dx}$: $v\\,\\dfrac{dv}{dx}=-kv^{3/2}$, so $v^{-1/2}dv=-k\\,dx$ and $2(\\sqrt{v_0}-\\sqrt v)=kx$. As $v\\to0$, $x\\to 2\\sqrt{v_0}/k=2(4)/0.50=16\\ \\text{m}$. (With $a=dv/dt$ the time to stop is infinite, yet the distance is finite.) $8.0\\ \\text{m}$ loses the factor 2 from integrating $v^{-1/2}$; $4.0\\ \\text{m}$ uses the initial retardation as if it were constant, and $11\\ \\text{m}$ uses the retardation at half speed as if constant."
+  },
+  {
+   "l": "ofm-3-1",
+   "q": "A block of mass $3.0\\ \\text{kg}$ on a rough horizontal table ($\\mu=0.20$) is tied to a light string that runs over a light pulley fixed at the table edge, down and under a light movable pulley, and up to a hook on the ceiling. A mass of $4.0\\ \\text{kg}$ hangs from the movable pulley, and the string segments are vertical. When released, what is the acceleration of the hanging mass?",
+   "o": [
+    "$1.72\\ \\text{m s}^{-2}$",
+    "$2.45\\ \\text{m s}^{-2}$",
+    "$3.43\\ \\text{m s}^{-2}$",
+    "$4.76\\ \\text{m s}^{-2}$"
+   ],
+   "a": 0,
+   "y": "The string length is fixed, so when the block moves $x$ the movable pulley drops $x/2$: $a_2=a_1/2$. Block: $T-\\mu m_1g=m_1a_1$. Hanging mass (two string segments): $m_2g-2T=m_2a_1/2$. Eliminating $T$: $a_1=\\dfrac{(m_2-2\\mu m_1)g}{2m_1+m_2/2}=\\dfrac{2.8(9.81)}{8.0}=3.43\\ \\text{m s}^{-2}$, so $a_2=1.72\\ \\text{m s}^{-2}$. $3.43$ is the block's acceleration, $2.45$ forgets friction, and $4.76$ treats the system as a simple two-mass chain with one tension and equal accelerations."
+  },
+  {
+   "l": "ofm-4-1",
+   "q": "A $0.50\\ \\text{kg}$ block on a rough horizontal floor is attached to a horizontal spring of stiffness $200\\ \\text{N m}^{-1}$ whose other end is fixed. The block is pushed in until the spring is compressed by $0.150\\ \\text{m}$, then released. The coefficients of static and kinetic friction are both $0.30$. Where does the block finally come to rest?",
+   "o": [
+    "exactly at the natural length",
+    "$2.85\\ \\text{mm}$ from it, compressed",
+    "$2.85\\ \\text{mm}$ from it, stretched",
+    "$7.36\\ \\text{mm}$ from it, compressed"
+   ],
+   "a": 1,
+   "y": "Friction $f=\\mu mg=1.4715\\ \\text{N}$ shifts the centre of each half-swing to $\\pm f/k=\\pm7.36\\ \\text{mm}$, so each half-swing reduces the distance of the turning point from the natural length by $2f/k=14.715\\ \\text{mm}$. From $150\\ \\text{mm}$: $150/14.715=10.2$, so after 10 half-swings the turning point is $150-147.15=2.85\\ \\text{mm}$ from the natural length, on the starting (compressed) side since 10 is even. There $k|x|=0.57\\ \\text{N}<f$, so it stays. The block does not reach the natural length because friction can hold it anywhere within $7.36\\ \\text{mm}$ of it; $7.36\\ \\text{mm}$ is only the edge of that dead zone, and the stretched side needs an odd number of half-swings."
+  },
+  {
+   "l": "ofm-5-1",
+   "q": "A curve of radius $50\\ \\text{m}$ is banked at $20^\\circ$. What is the least coefficient of static friction that lets a car take the curve at $22\\ \\text{m s}^{-1}$ without sliding up the bank?",
+   "o": [
+    "$0.364$",
+    "$0.458$",
+    "$0.585$",
+    "$0.623$"
+   ],
+   "a": 1,
+   "y": "Friction acts down the slope. Along the horizontal and vertical: $N\\sin\\theta+F\\cos\\theta=mv^2/r$ and $N\\cos\\theta-F\\sin\\theta=mg$. With $F=\\mu N$ and $q=v^2/(rg)=0.987$: $\\mu=\\dfrac{q-\\tan\\theta}{1+q\\tan\\theta}=\\dfrac{0.987-0.364}{1+0.359}=0.458$. Along the slope the friction needed is $F=mg(q\\cos\\theta-\\sin\\theta)$; $0.585$ divides this by $N=mg$, as on level ground, and $0.623=q-\\tan\\theta$ divides it by $N=mg\\cos\\theta$, as on a slope with nothing moving in a circle (both forget that the turn itself raises $N$). $0.364=\\tan\\theta$ is the condition for not sliding down when parked."
+  },
+  {
+   "l": "ofm-6-1",
+   "q": "Treat the Earth as a uniform sphere of radius $6.37\\times10^{6}\\ \\text{m}$ with $g=9.81\\ \\text{m s}^{-2}$ at its surface. A straight frictionless tunnel is dug between two cities whose straight-line separation is $2000\\ \\text{km}$. A capsule is released from rest at one end. What is its greatest speed?",
+   "o": [
+    "$1.24\\ \\text{km s}^{-1}$",
+    "$2.48\\ \\text{km s}^{-1}$",
+    "$3.13\\ \\text{km s}^{-1}$",
+    "$7.91\\ \\text{km s}^{-1}$"
+   ],
+   "a": 0,
+   "y": "Inside a uniform Earth $g(r)=g\\,r/R$, and its component along the tunnel is $g\\,s/R$ where $s$ is the distance from the tunnel's midpoint: SHM with $\\omega=\\sqrt{g/R}=1.241\\times10^{-3}\\ \\text{s}^{-1}$ and amplitude $1000\\ \\text{km}$ (half the chord). So $v_{\\max}=\\omega A=1.24\\ \\text{km s}^{-1}$, reached at the midpoint. $2.48$ uses the whole chord as amplitude, $7.91$ is $\\omega R$ for a tunnel through the centre, and $3.13$ is $\\sqrt{gs}$ with constant $g$."
+  },
+  {
+   "l": "ofm-7-1",
+   "q": "A uniform thin wire of total mass $M$ is bent into a square of side $a$. What is its moment of inertia about an axis through one corner, perpendicular to the plane of the square?",
+   "o": [
+    "$\\tfrac13Ma^2$",
+    "$\\tfrac23Ma^2$",
+    "$\\tfrac34Ma^2$",
+    "$\\tfrac56Ma^2$"
+   ],
+   "a": 3,
+   "y": "About the centre, each side (mass $M/4$, length $a$, centre $a/2$ away) gives $\\tfrac{M}{4}\\tfrac{a^2}{12}+\\tfrac M4\\tfrac{a^2}{4}$, so $I_0=4\\cdot\\tfrac{M a^2}{12}=\\tfrac13Ma^2$. The corner is $a/\\sqrt2$ from the centre: $I=\\tfrac13Ma^2+M\\tfrac{a^2}{2}=\\tfrac56Ma^2$. $\\tfrac23Ma^2$ is the answer for a solid square plate ($\\tfrac16Ma^2+\\tfrac12Ma^2$), $\\tfrac34Ma^2$ forgets each side's own $\\tfrac1{12}(M/4)a^2$, and $\\tfrac13Ma^2$ is the axis through the centre."
+  },
+  {
+   "l": "ofm-8-1",
+   "q": "A uniform ladder of length $5.0\\ \\text{m}$ and mass $12\\ \\text{kg}$ leans against a vertical wall at $60^\\circ$ to the horizontal floor. The coefficient of friction is $0.30$ at the floor and $0.20$ at the wall. How far along the ladder from its foot can a $60\\ \\text{kg}$ person climb before the ladder starts to slip?",
+   "o": [
+    "$2.10\\ \\text{m}$",
+    "$2.62\\ \\text{m}$",
+    "$2.78\\ \\text{m}$",
+    "$2.98\\ \\text{m}$"
+   ],
+   "a": 2,
+   "y": "At slipping both frictions are limiting: floor friction $0.30R$ towards the wall, wall friction $0.20S$ upwards. Horizontal: $S=0.30R$; vertical: $R+0.20S=W=72g$, so $R=W/1.06=666.3\\ \\text{N}$ and $S=199.9\\ \\text{N}$. Moments about the foot: $SL\\sin60^\\circ+0.20SL\\cos60^\\circ=12g\\tfrac L2\\cos60^\\circ+60g\\,x\\cos60^\\circ$ gives $x=2.78\\ \\text{m}$. $2.62\\ \\text{m}$ ignores wall friction, $2.98\\ \\text{m}$ uses it in the moments but not in the vertical balance, and $2.10\\ \\text{m}$ gives the wall friction's moment the wrong sense."
+  },
+  {
+   "l": "ofm-9-1",
+   "q": "A steel cable ($300\\ \\text{m}$ long) hangs down a shaft; joined to its lower end is a copper cable ($200\\ \\text{m}$ long), and a $20\\ \\text{kg}$ load hangs from the copper. Both cables have cross-section $2.0\\times10^{-5}\\ \\text{m}^2$. Steel: density $7800\\ \\text{kg m}^{-3}$, $E=2.0\\times10^{11}\\ \\text{Pa}$; copper: $8900\\ \\text{kg m}^{-3}$, $E=1.2\\times10^{11}\\ \\text{Pa}$. What is the total extension, including the effect of the cables' own weights?",
+   "o": [
+    "$31.1\\ \\text{mm}$",
+    "$62.8\\ \\text{mm}$",
+    "$76.7\\ \\text{mm}$",
+    "$89.0\\ \\text{mm}$"
+   ],
+   "a": 3,
+   "y": "Masses: steel $46.8\\ \\text{kg}$, copper $35.6\\ \\text{kg}$. Tension grows linearly up each cable, so each stretches as if carried its average tension: the load below it plus half its own weight. Steel: $(20+35.6+23.4)g\\cdot\\dfrac{300}{AE_s}=58.1\\ \\text{mm}$; copper: $(20+17.8)g\\cdot\\dfrac{200}{AE_c}=30.9\\ \\text{mm}$; total $89.0\\ \\text{mm}$. $31.1\\ \\text{mm}$ ignores the cables' weights, $62.8\\ \\text{mm}$ forgets that the steel also carries the whole copper cable, and $76.7\\ \\text{mm}$ uses the steel's modulus for the copper too."
+  },
+  {
+   "l": "ofm-10-1",
+   "q": "A container holds an equal number of moles of helium ($M=4.0\\ \\text{g mol}^{-1}$) and argon ($M=40\\ \\text{g mol}^{-1}$) at $300\\ \\text{K}$. What is the root-mean-square speed of all the atoms in the container taken together?",
+   "o": [
+    "$432\\ \\text{m s}^{-1}$",
+    "$583\\ \\text{m s}^{-1}$",
+    "$900\\ \\text{m s}^{-1}$",
+    "$1014\\ \\text{m s}^{-1}$"
+   ],
+   "a": 3,
+   "y": "The rms speed is the square root of the mean of $c^2$ over all atoms. Each gas has $\\langle c^2\\rangle=3RT/M$: $1.870\\times10^{6}$ for helium and $1.870\\times10^{5}\\ \\text{m}^2\\text{s}^{-2}$ for argon. Half the atoms are of each kind, so $\\langle c^2\\rangle=1.028\\times10^{6}$ and $c_{\\text{rms}}=1014\\ \\text{m s}^{-1}$. $583$ puts the mean molar mass $22\\ \\text{g mol}^{-1}$ into $\\sqrt{3RT/M}$ (that averages $M$, not $c^2$), $900$ averages the two rms speeds, and $432$ is argon alone."
+  },
+  {
+   "l": "ofm-11-1",
+   "q": "One mole of a monatomic ideal gas is taken round the cycle $A(p_0,V_0)\\to B(2p_0,2V_0)$ along a straight line on the $p$–$V$ diagram, then $B\\to C(p_0,2V_0)$ at constant volume, then $C\\to A$ at constant pressure. What is the efficiency of this cycle as a heat engine?",
+   "o": [
+    "5.6%",
+    "8.3%",
+    "11%",
+    "33%"
+   ],
+   "a": 1,
+   "y": "Net work = area of the triangle $=\\tfrac12p_0V_0$. Heat in: on $AB$, $p\\propto V$, so $dQ=\\tfrac32d(pV)+p\\,dV=4\\tfrac{p_0}{V_0}V\\,dV>0$ all the way, and $Q_{AB}=\\Delta U+W=\\tfrac32(3p_0V_0)+\\tfrac32p_0V_0=6p_0V_0$. $BC$ and $CA$ both reject heat. Efficiency $=0.5/6=8.3\\%$. $11\\%$ takes only $\\Delta U$ on $AB$ as heat in, $33\\%$ takes only the work on $AB$, and $5.6\\%$ counts the heat rejected on $BC$ as heat absorbed (a first-law sign error)."
+  },
+  {
+   "l": "ofm-13-1",
+   "q": "Charges of $+2.0\\ \\text{nC}$ and $+8.0\\ \\text{nC}$ are fixed $0.30\\ \\text{m}$ apart on a smooth, horizontal, insulating rod. A small bead of mass $1.0\\ \\text{g}$ carrying $+1.0\\ \\text{nC}$ is threaded on the rod between them. It rests where the field of the two charges is zero, and is then pushed slightly along the rod. What is the frequency of its oscillation?",
+   "o": [
+    "$26.1\\ \\text{mHz}$",
+    "$30.2\\ \\text{mHz}$",
+    "$37.0\\ \\text{mHz}$",
+    "$61.3\\ \\text{mHz}$"
+   ],
+   "a": 2,
+   "y": "The null point is where $2.0/x^2=8.0/(0.30-x)^2$: $0.30-x=2x$, $x=0.10\\ \\text{m}$ from the $2.0\\ \\text{nC}$ charge. Displaced by $s$ towards the $8.0\\ \\text{nC}$ charge, the push from the near charge falls and the push from the far one grows, both restoring: $F\\approx-2kq_b\\left(\\dfrac{q_1}{x_1^3}+\\dfrac{q_2}{x_2^3}\\right)s$, from $\\dfrac{d}{dx}\\dfrac1{x^2}=-\\dfrac2{x^3}$. The stiffness is $2(8.99\\times10^9)(10^{-9})\\left(\\dfrac{2.0\\times10^{-9}}{0.10^3}+\\dfrac{8.0\\times10^{-9}}{0.20^3}\\right)=5.39\\times10^{-5}\\ \\text{N m}^{-1}$, so $f=\\dfrac1{2\\pi}\\sqrt{k/m}=37.0\\ \\text{mHz}$. $26.1\\ \\text{mHz}$ loses the factor 2 from the derivative, $30.2\\ \\text{mHz}$ keeps only the nearer charge, and $61.3\\ \\text{mHz}$ puts the bead a third of the way from the larger charge."
+  },
+  {
+   "l": "ofm-14-1",
+   "q": "An air-filled parallel-plate capacitor (gap $d$) is charged to $100\\ \\text{V}$ and isolated. A dielectric slab ($\\kappa=4.0$) of thickness $d/2$ is then pushed in, resting on one plate, so that it covers exactly half the plate area. What is the new potential difference?",
+   "o": [
+    "$62.5\\ \\text{V}$",
+    "$76.9\\ \\text{V}$",
+    "$130\\ \\text{V}$",
+    "$160\\ \\text{V}$"
+   ],
+   "a": 1,
+   "y": "The two halves are in parallel. The empty half gives $\\tfrac12C_0$. The filled half is air ($d/2$) in series with dielectric ($d/2$): $C=\\dfrac{\\varepsilon_0A/2}{d/2+d/(2\\kappa)}=\\tfrac12C_0\\cdot\\dfrac{2\\kappa}{\\kappa+1}=0.8C_0$. Total $1.3C_0$; with $Q$ fixed, $V=100/1.3=76.9\\ \\text{V}$. $62.5\\ \\text{V}$ is for a half-thickness slab over the whole area ($1.6C_0$), and $130$ and $160\\ \\text{V}$ multiply by the capacitance ratio instead of dividing: with $Q$ fixed, $V=Q/C$ falls when $C$ rises."
+  },
+  {
+   "l": "ofm-15-1",
+   "q": "A copper conductor ($\\rho=1.7\\times10^{-8}\\ \\Omega\\,\\text{m}$) $1.0\\ \\text{m}$ long is a cone frustum: its radius increases uniformly from $0.50\\ \\text{mm}$ at one end to $1.0\\ \\text{mm}$ at the other. What is its resistance between the end faces?",
+   "o": [
+    "$5.41\\times10^{-3}\\ \\Omega$",
+    "$8.66\\times10^{-3}\\ \\Omega$",
+    "$9.62\\times10^{-3}\\ \\Omega$",
+    "$1.08\\times10^{-2}\\ \\Omega$"
+   ],
+   "a": 3,
+   "y": "Slices in series: $R=\\displaystyle\\int_0^L\\frac{\\rho\\,dx}{\\pi r^2}$ with $r$ linear in $x$, $dr=\\frac{r_2-r_1}{L}dx$, so $R=\\dfrac{\\rho L}{\\pi(r_2-r_1)}\\left(\\dfrac1{r_1}-\\dfrac1{r_2}\\right)=\\dfrac{\\rho L}{\\pi r_1r_2}=\\dfrac{1.7\\times10^{-8}}{\\pi(0.5\\times10^{-6})}=1.08\\times10^{-2}\\ \\Omega$. Using the mean radius gives $9.62\\times10^{-3}$, the mean area $8.66\\times10^{-3}$, and the larger radius $5.41\\times10^{-3}\\ \\Omega$; all three underestimate because the narrow part dominates."
+  },
+  {
+   "l": "ofm-16-1",
+   "q": "Two cells are connected in parallel, positive terminal to positive terminal: one has e.m.f. $12.0\\ \\text{V}$ and internal resistance $1.0\\ \\Omega$, the other $6.0\\ \\text{V}$ and $2.0\\ \\Omega$. A $4.0\\ \\Omega$ resistor is connected across them. At what rate is chemical energy being stored in the $6.0\\ \\text{V}$ cell?",
+   "o": [
+    "$3.31\\ \\text{W}$",
+    "$7.71\\ \\text{W}$",
+    "$11.0\\ \\text{W}$",
+    "$18.4\\ \\text{W}$"
+   ],
+   "a": 1,
+   "y": "Let the terminal p.d. be $V$. Kirchhoff's current law: $\\dfrac{12-V}{1.0}+\\dfrac{6-V}{2.0}=\\dfrac V{4.0}$, so $V=15/1.75=8.57\\ \\text{V}$. Current into the $6.0\\ \\text{V}$ cell's positive terminal $=(8.57-6.0)/2.0=1.29\\ \\text{A}$: it is being charged. Energy stored $=EI=6.0\\times1.29=7.71\\ \\text{W}$. $11.0\\ \\text{W}$ is $VI$, which also includes the $3.31\\ \\text{W}$ heating its internal resistance; $18.4\\ \\text{W}$ is the power in the $4.0\\ \\Omega$ resistor."
+  },
+  {
+   "l": "ofm-17-1",
+   "q": "Electrons accelerated from rest through $2.00\\ \\text{kV}$ leave a point on the axis of a long solenoid, spreading at small angles to the axis. The solenoid's uniform field is along the axis. A screen across the axis is $0.500\\ \\text{m}$ from the point. What is the smallest field that brings the beam back to a sharp point on the screen?",
+   "o": [
+    "$0.302\\ \\text{mT}$",
+    "$1.34\\ \\text{mT}$",
+    "$1.90\\ \\text{mT}$",
+    "$3.79\\ \\text{mT}$"
+   ],
+   "a": 2,
+   "y": "Speed $v=\\sqrt{2eV/m}=2.65\\times10^{7}\\ \\text{m s}^{-1}$. Each electron spirals with period $T=2\\pi m/(eB)$, the same for all, and returns to the axis once per turn; for small angles the axial speed is $\\approx v$, so the pitch is $2\\pi mv/(eB)$. Focusing first at the screen: pitch $=0.500\\ \\text{m}$, $B=\\dfrac{2\\pi mv}{eL}=1.90\\ \\text{mT}$. $0.302\\ \\text{mT}$ drops the $2\\pi$, $3.79\\ \\text{mT}$ thinks the electrons return to the axis after half a turn, and $1.34\\ \\text{mT}$ uses $eV=mv^2$."
+  },
+  {
+   "l": "ofm-18-1",
+   "q": "Two smooth parallel rails $0.25\\ \\text{m}$ apart run down a slope at $30^\\circ$ to the horizontal and are joined at the top by a $0.50\\ \\Omega$ resistor. A rod of mass $0.020\\ \\text{kg}$ slides down the rails, perpendicular to them. A uniform field of $0.40\\ \\text{T}$ points vertically upward. Ignoring other resistance, what is the rod's terminal speed?",
+   "o": [
+    "$3.68\\ \\text{m s}^{-1}$",
+    "$4.91\\ \\text{m s}^{-1}$",
+    "$5.66\\ \\text{m s}^{-1}$",
+    "$6.54\\ \\text{m s}^{-1}$"
+   ],
+   "a": 3,
+   "y": "Only the velocity component perpendicular to $B$ cuts flux: $\\mathcal E=BLv\\cos\\theta$, $I=\\mathcal E/R$. The force $BIL$ is horizontal, and its component up the slope is $BIL\\cos\\theta$. Terminal: $mg\\sin\\theta=\\dfrac{B^2L^2v\\cos^2\\theta}{R}$, so $v=\\dfrac{mgR\\sin\\theta}{B^2L^2\\cos^2\\theta}=\\dfrac{0.04905}{0.0075}=6.54\\ \\text{m s}^{-1}$. $4.91$ treats $B$ as perpendicular to the rails, $5.66$ includes only one factor of $\\cos\\theta$, and $3.68$ multiplies by $\\cos^2\\theta$ instead of dividing."
+  },
+  {
+   "l": "ofm-19-1",
+   "q": "A periodic voltage repeats every $4.0\\ \\text{ms}$: it rises linearly from $0$ to $6.0\\ \\text{V}$ in $2.0\\ \\text{ms}$, stays at $6.0\\ \\text{V}$ for $1.0\\ \\text{ms}$, then is $-3.0\\ \\text{V}$ for $1.0\\ \\text{ms}$. What is the mean power it delivers to a $10.0\\ \\Omega$ resistor?",
+   "o": [
+    "$0.506\\ \\text{W}$",
+    "$1.58\\ \\text{W}$",
+    "$1.73\\ \\text{W}$",
+    "$2.03\\ \\text{W}$"
+   ],
+   "a": 2,
+   "y": "Mean power $=\\langle V^2\\rangle/R$. Over one period: the ramp gives $\\int V^2dt=\\tfrac13(6.0)^2(2.0)=24$, the flat part $36$, the negative part $9.0$ (all in $\\text{V}^2\\,\\text{ms}$). $\\langle V^2\\rangle=69/4.0=17.25\\ \\text{V}^2$, $V_{\\text{rms}}=4.15\\ \\text{V}$, $P=1.73\\ \\text{W}$. $1.58\\ \\text{W}$ squares the ramp's mean ($3\\ \\text{V}$) instead of averaging $V^2$, $2.03\\ \\text{W}$ uses $V_0^2/2$ for the ramp as if it were a sine, and $0.506\\ \\text{W}$ uses the mean voltage."
+  },
+  {
+   "l": "ofm-20-1",
+   "q": "A $0.50\\ \\text{kg}$ block on a smooth table is attached to two light springs joined end to end ($30\\ \\text{N m}^{-1}$ and $60\\ \\text{N m}^{-1}$), the far end fixed. It oscillates with amplitude $0.10\\ \\text{m}$. How long does it take to go from $x=+0.050\\ \\text{m}$, moving away from equilibrium, to $x=-0.050\\ \\text{m}$ for the first time?",
+   "o": [
+    "$0.166\\ \\text{s}$",
+    "$0.234\\ \\text{s}$",
+    "$0.331\\ \\text{s}$",
+    "$0.497\\ \\text{s}$"
+   ],
+   "a": 3,
+   "y": "Springs in series: $k=\\dfrac{30\\times60}{90}=20\\ \\text{N m}^{-1}$, $\\omega=\\sqrt{20/0.50}=6.32\\ \\text{s}^{-1}$, $T=0.994\\ \\text{s}$. With $x=A\\cos\\phi$, moving outward at $+A/2$ means $\\phi=-60^\\circ$; the next time it is at $-A/2$ is $\\phi=120^\\circ$ (it goes out to $+A$ first). $\\Delta\\phi=180^\\circ$, so $t=T/2=0.497\\ \\text{s}$. $0.331\\ \\text{s}$ ($T/3$) ignores the direction of motion, $0.166\\ \\text{s}$ ($T/6$) is the time from $+A/2$ to $0$ moving inward, and $0.234\\ \\text{s}$ adds the springs as if in parallel."
+  },
+  {
+   "l": "ofm-21-1",
+   "q": "A wave $y=A\\sin(\\omega t-kx)$ with $A=0.020\\ \\text{m}$, frequency $25\\ \\text{Hz}$ and wavelength $1.2\\ \\text{m}$ travels along a string. Point $P$ is at $x=0.40\\ \\text{m}$ and $Q$ at $x=0.90\\ \\text{m}$. At an instant when $P$ is at $y=0$ moving upward, what is the velocity of $Q$?",
+   "o": [
+    "$-2.72\\ \\text{m s}^{-1}$",
+    "$-1.57\\ \\text{m s}^{-1}$",
+    "$+1.57\\ \\text{m s}^{-1}$",
+    "$+2.72\\ \\text{m s}^{-1}$"
+   ],
+   "a": 0,
+   "y": "$Q$ is $0.50\\ \\text{m}$ further along, so its phase lags by $2\\pi(0.50/1.2)=150^\\circ$. Take $P$'s phase $\\omega t-kx=0$ ($y=0$, velocity $+A\\omega$); $Q$'s phase is $-150^\\circ$. Its velocity is $A\\omega\\cos(-150^\\circ)=0.020(50\\pi)(-0.866)=-2.72\\ \\text{m s}^{-1}$ (moving down; $Q$ is at $y=-A/2$). $+2.72$ puts $Q$ ahead in phase (wave going the other way), and $\\pm1.57$ uses $\\sin$ instead of $\\cos$ for the velocity."
+  },
+  {
+   "l": "ofm-22-1",
+   "q": "In a resonance-tube experiment with a $500\\ \\text{Hz}$ fork, the first two resonances occur at air-column lengths of $15.5\\ \\text{cm}$ and $49.5\\ \\text{cm}$. A tube of the same radius, $1.000\\ \\text{m}$ long and open at both ends, is then sounded. What is its fundamental frequency?",
+   "o": [
+    "$83.7\\ \\text{Hz}$",
+    "$165\\ \\text{Hz}$",
+    "$167\\ \\text{Hz}$",
+    "$170\\ \\text{Hz}$"
+   ],
+   "a": 1,
+   "y": "$\\lambda/2=49.5-15.5=34.0\\ \\text{cm}$, so $\\lambda=0.680\\ \\text{m}$ and $v=340\\ \\text{m s}^{-1}$. End correction $c=\\lambda/4-L_1=17.0-15.5=1.5\\ \\text{cm}$. An open tube has a correction at each end: $f=\\dfrac{v}{2(L+2c)}=\\dfrac{340}{2(1.030)}=165\\ \\text{Hz}$. $170\\ \\text{Hz}$ ignores the end corrections, $167\\ \\text{Hz}$ applies only one, and $83.7\\ \\text{Hz}$ treats the tube as closed, $v/4(L+c)$."
+  },
+  {
+   "l": "ofm-23-1",
+   "q": "A small lamp lies on the bottom of a tank under $40.0\\ \\text{cm}$ of water ($n=1.33$), on which floats a $10.0\\ \\text{cm}$ layer of oil ($n=1.50$). An opaque disc is laid on the oil surface, centred above the lamp. What is the smallest radius of the disc that stops all light from escaping into the air?",
+   "o": [
+    "$0.447\\ \\text{m}$",
+    "$0.456\\ \\text{m}$",
+    "$0.546\\ \\text{m}$",
+    "$0.570\\ \\text{m}$"
+   ],
+   "a": 2,
+   "y": "$n\\sin\\theta$ is the same in every layer, so light escapes from the oil only if $1.33\\sin\\theta_w<1$: the limiting ray has $\\sin\\theta_w=1/1.33$ in water and $\\sin\\theta_o=1/1.50$ in oil (no total reflection at the water–oil boundary, going into the denser oil). Radius $=0.40\\tan\\theta_w+0.10\\tan\\theta_o=0.40/0.877+0.10/1.118=0.456+0.089=0.546\\ \\text{m}$. $0.570\\ \\text{m}$ treats the oil as water, $0.447\\ \\text{m}$ uses the oil's critical angle throughout, and $0.456\\ \\text{m}$ forgets the oil layer."
+  },
+  {
+   "l": "ofm-24-1",
+   "q": "In a Young's double-slit set-up ($d=0.500\\ \\text{mm}$, screen $1.00\\ \\text{m}$ away), one slit is covered by a plate $12.0\\ \\mu\\text{m}$ thick with $n=1.50$ and the other by a plate of the same thickness with $n=1.60$. The whole apparatus is immersed in water ($n=1.33$). How far is the central bright fringe from the point on the screen midway between the slits?",
+   "o": [
+    "$1.80\\ \\text{mm}$",
+    "$2.40\\ \\text{mm}$",
+    "$3.19\\ \\text{mm}$",
+    "$4.87\\ \\text{mm}$"
+   ],
+   "a": 0,
+   "y": "Each plate replaces water, so the extra optical paths are $(1.50-1.33)t$ and $(1.60-1.33)t$; their difference is $(n_2-n_1)t=1.2\\ \\mu\\text{m}$, the same as in air. The central fringe sits where the geometric paths make up this difference in water: $n_w\\dfrac{dy}{D}=(n_2-n_1)t$, so $y=\\dfrac{1.2\\times10^{-6}(1.00)}{1.33(5.0\\times10^{-4})}=1.80\\ \\text{mm}$. $2.40\\ \\text{mm}$ forgets the water around the light paths, $3.19\\ \\text{mm}$ multiplies by $n_w$, and $4.87\\ \\text{mm}$ uses only one plate. The wavelength is not needed."
+  },
+  {
+   "l": "ofm-25-1",
+   "q": "A graph of stopping potential against frequency for a metal is a straight line through $(6.0\\times10^{14}\\ \\text{Hz},\\ 0.40\\ \\text{V})$ and $(9.0\\times10^{14}\\ \\text{Hz},\\ 1.64\\ \\text{V})$. An isolated, initially uncharged sphere of this metal, radius $5.0\\ \\text{cm}$, far from other objects, is lit with $250\\ \\text{nm}$ ultraviolet light until emission stops. About how many electrons have left the sphere?",
+   "o": [
+    "$7.25\\times10^{7}$",
+    "$1.00\\times10^{8}$",
+    "$1.73\\times10^{8}$",
+    "$2.01\\times10^{8}$"
+   ],
+   "a": 1,
+   "y": "Each electron that leaves makes the sphere more positive; emission stops when the sphere's potential equals the stopping potential for this light, since then even the fastest electrons are pulled back. Extending the line (gradient $1.24\\ \\text{V}$ per $3.0\\times10^{14}\\ \\text{Hz}$) to $f=c/\\lambda=1.20\\times10^{15}\\ \\text{Hz}$: $V_s=0.40+6.0\\times10^{14}\\times4.13\\times10^{-15}=2.88\\ \\text{V}$. Charge $Q=\\dfrac{Vr}{k}=\\dfrac{2.88(0.050)}{8.99\\times10^{9}}=1.60\\times10^{-11}\\ \\text{C}$, which is $1.00\\times10^{8}$ electrons. $1.73\\times10^{8}$ uses the whole photon energy ($4.97\\ \\text{eV}$) instead of the stopping potential, $7.25\\times10^{7}$ uses the work function ($2.09\\ \\text{eV}$), and $2.01\\times10^{8}$ puts the diameter in $V=kQ/r$."
+  },
+  {
+   "l": "ofm-26-1",
+   "q": "The binding energies per nucleon are $^{9}\\text{Be}$: $6.4628\\ \\text{MeV}$, $^{8}\\text{Be}$: $7.0624\\ \\text{MeV}$ and $^{4}\\text{He}$: $7.0739\\ \\text{MeV}$. What is the least energy a gamma-ray photon must have to break a $^{9}\\text{Be}$ nucleus into two alpha particles and a neutron? Ignore the kinetic energy of the products.",
+   "o": [
+    "$1.57\\ \\text{MeV}$",
+    "$1.76\\ \\text{MeV}$",
+    "$6.46\\ \\text{MeV}$",
+    "$58.2\\ \\text{MeV}$"
+   ],
+   "a": 0,
+   "y": "The energy needed is the loss of binding energy, start to finish: $9(6.4628)-2\\times4(7.0739)=58.165-56.591=1.57\\ \\text{MeV}$ (a free neutron has none). Going through $^{8}\\text{Be}$ gives the same: removing the neutron costs $58.165-8(7.0624)=1.67\\ \\text{MeV}$, and $^{8}\\text{Be}$ then splits into two alphas releasing $0.09\\ \\text{MeV}$, because two alphas are bound more tightly than $^{8}\\text{Be}$. $1.76\\ \\text{MeV}$ adds that $0.09\\ \\text{MeV}$ instead of subtracting it, $6.46\\ \\text{MeV}$ takes the binding energy per nucleon as the cost of removing a nucleon, and $58.2\\ \\text{MeV}$ breaks the nucleus into all nine nucleons."
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "video_id": "VID_U5_01",
+  "scenes": {
+    "1": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Start-up capital",
+              "s": "assets before trading begins",
+              "c": "accent"
+            },
+            {
+              "l": "Expansion",
+              "s": "new premises and bigger output",
+              "c": "accent2"
+            },
+            {
+              "l": "Replace worn assets",
+              "s": "keeps production running",
+              "c": "warn"
+            },
+            {
+              "l": "New technology",
+              "s": "raises efficiency, lowers unit costs",
+              "c": "good"
+            },
+            {
+              "l": "Working capital",
+              "s": "pays day-to-day bills",
+              "c": "muted"
+            }
+          ],
+          "note": "Short-term: stock and bills, under one year. Long-term: machinery, many years."
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Moulding machine",
+              "v": 50000,
+              "c": "accent",
+              "sub": "lasts five years"
+            },
+            {
+              "l": "Stock: timber and fabric",
+              "v": 12000,
+              "c": "warn",
+              "sub": "sells in three months"
+            },
+            {
+              "l": "Total need",
+              "v": 62000,
+              "c": "accent2",
+              "hl": true,
+              "sub": "two time scales"
+            }
+          ],
+          "prefix": "£",
+          "note": "One source cannot fund both: the need splits into two streams"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Owner's savings",
+              "v": 10000,
+              "c": "accent",
+              "sub": "money from the owner"
+            },
+            {
+              "l": "Retained profit",
+              "v": 12000,
+              "c": "good",
+              "sub": "profit kept in the firm"
+            },
+            {
+              "l": "Sale of old trailer",
+              "v": 3000,
+              "c": "warn",
+              "sub": "no longer needed"
+            },
+            {
+              "l": "Internal total",
+              "v": 25000,
+              "c": "accent2",
+              "hl": true,
+              "sub": "no interest, control kept"
+            }
+          ],
+          "prefix": "£",
+          "note": "Limit: savings are finite, and spent profit is less cash for emergencies"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Five-year bank loan",
+              "v": 25000,
+              "c": "accent",
+              "sub": "pays for the machine"
+            },
+            {
+              "l": "Three-month overdraft",
+              "v": 12000,
+              "c": "warn",
+              "sub": "stock for three months"
+            },
+            {
+              "l": "External total",
+              "v": 37000,
+              "c": "accent2",
+              "hl": true,
+              "sub": "plus grants and shares"
+            }
+          ],
+          "prefix": "£",
+          "note": "Large sums come quickly, but interest and repayment continue when sales fall"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Criterion",
+            "Debt: bank loan",
+            "Equity: shares"
+          ],
+          "rows": [
+            {
+              "l": "Control",
+              "cells": [
+                {
+                  "t": "Kept by the founder",
+                  "c": "good",
+                  "hl": true
+                },
+                {
+                  "t": "Diluted",
+                  "c": "bad",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Cost",
+              "cells": [
+                {
+                  "t": "Interest, predictable",
+                  "c": "warn"
+                },
+                "No fixed repayment"
+              ]
+            },
+            {
+              "l": "If sales fall",
+              "cells": [
+                {
+                  "t": "Repayments continue; machine at risk",
+                  "c": "bad"
+                },
+                {
+                  "t": "Investors share the risk",
+                  "c": "good"
+                }
+              ]
+            }
+          ],
+          "note": "Neither source is free: choose on duration, cost and legal form"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "Months 1-3",
+              "l": "Overdraft repaid",
+              "s": "stock turns into cash as kayaks sell",
+              "c": "warn"
+            },
+            {
+              "when": "Years 1-5",
+              "l": "Bank loan repaid",
+              "s": "the machine earns revenue year by year",
+              "c": "accent"
+            },
+            {
+              "when": "Throughout",
+              "l": "Internal £25,000",
+              "s": "a cushion: less borrowing, lower risk",
+              "c": "good"
+            }
+          ],
+          "note": "Each source is matched to its purpose, so refinancing risk falls"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

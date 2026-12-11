@@ -113,7 +113,7 @@
 
   /* ---------- small pieces ---------- */
   function crumbs(list) { return `<nav class="crumbs" aria-label="Breadcrumb"><a href="#start">Beyond</a>${list.map(p => `<span>${p[0] ? `<a href="${p[0]}">${esc(p[1])}</a>` : esc(p[1])}</span>`).join('')}</nav>`; }
-  const tagsOf = L => `${window.Films && Films.has(L.id) ? '<span class="dot-film">Film</span>' : ''}${window.Labs && Labs.kinds(L).length ? '<span class="dot-lab">Lab</span>' : ''}`;
+  const tagsOf = L => `${window.BVL && BVL.has(L.id) ? '<span class="dot-film">Video</span>' : window.Films && Films.has(L.id) ? '<span class="dot-film">Film</span>' : ''}${window.Labs && Labs.kinds(L).length ? '<span class="dot-lab">Lab</span>' : ''}`;
   const lectRow = l => `<li><a href="#${l.id}" class="${done.has(l.id) ? 'is-done' : ''}${l.missing ? ' is-soon' : ''}"><span class="tick">${TICK}</span><b>${esc(l.code)}</b><span>${esc(l.title)}</span><i>${l.missing ? 'being written' : tagsOf(l) || `${l.mins || ''}${l.mins ? ' min' : ''}`}</i></a></li>`;
   const resumeCard = () => { const last = BY[store.get('bx.last', '')]; return last ? `<div class="resume panel"><div><span class="kicker">Carry on where you stopped</span><b>${esc(last.stage.label)} ${esc(last.code)} · ${esc(last.title)}</b></div><a class="btn small" href="#${last.id}">Open lecture ${ARROW}</a></div>` : ''; };
 
@@ -175,6 +175,7 @@
       <div class="stage-head"><header class="page-head"><p class="kicker">${esc(S.level || 'Course')}</p><h1>${esc(S.label)}</h1><p>${esc(S.sub)}</p></header>
         <div class="stage-meta panel"><span><b>${d}</b> of ${S.all.length} lectures done</span><div class="meter"><i style="--v:${pc(d, S.all.length)}%"></i></div><span id="stageNums">${plural(S.topics.length, 'topic')}</span>${next ? `<a class="btn small" href="#${next.id}">${d ? 'Continue' : 'Start'}: ${esc(next.code)} ${ARROW}</a>` : ''}</div></div>
       ${S.missingParts.length ? `<p class="note-soon">Some lectures of this course are still being written and will appear here when they are ready.</p>` : ''}
+      ${window.BVL && S.all.some(l => BVL.has(l.id)) ? `<a class="panel vl-banner" href="#videos"><span class="vl-play" aria-hidden="true">▶</span><span><b>Video lessons</b><small>${plural(S.all.filter(l => BVL.has(l.id)).length, 'narrated lesson')} of ten minutes or more, with worked examples, questions and exam-style questions</small></span></a>` : ''}
       ${S.mock && S.all.length ? `<div class="mock-cta panel"><div><span class="kicker">OFM practice</span><b>Take an OFM mock</b><span>25 multiple-choice questions in 60 minutes, from one semester's lectures, marked at the end with a full review.</span></div><a class="btn small" href="#mock/${S.id}">Start a mock ${ARROW}</a></div>` : ''}
       ${S.all.length ? `<ol class="route">${S.topics.map((T, ti) => { const dn = T.lectures.filter(l => done.has(l.id)).length, head = S.partTitles && S.partTitles[T.part] && (ti === 0 || S.topics[ti - 1].part !== T.part) ? `<li class="part-head"><p class="kicker">Part ${S.parts.findIndex(p => p.id === T.part) + 1}</p><h2>${esc(S.partTitles[T.part])}</h2></li>` : ''; return `${head}<li class="topic panel" id="${T.hash}"><div class="topic-no"><b>${esc(T.n)}</b><span>${dn}/${T.lectures.length}</span></div><div class="topic-main"><h2><a href="#${T.hash}">${esc(T.title)}</a><small>${plural(T.lectures.length, 'lecture')}</small></h2><ol class="lect-list">${T.lectures.map(lectRow).join('')}</ol></div></li>`; }).join('')}</ol>`
         : '<div class="panel empty"><h2>This course is being written</h2><p>The lectures will appear here as soon as they are ready.</p></div>'}
@@ -188,7 +189,7 @@
     view.innerHTML = `<div class="page">${crumbs([['#' + S.hash, S.label], ['', 'Topic ' + T.n]])}
       <header class="page-head"><p class="kicker">${esc(S.label)} · Topic ${esc(T.n)}</p><h1>${esc(T.title)}</h1><p>${plural(T.lectures.length, 'lecture')}. Work through them in order: each one builds on the last.</p></header>
       <div class="cards" id="tCards">${cards()}</div>
-      <div class="hm-row"><a class="chip" href="#practice-sets/${T.hash}">${ico(ICON.sets)} Practice sets for this topic</a><a class="chip" href="#flashcards/${T.hash}">${ico(ICON.cards)} Flashcards</a></div>
+      <div class="hm-row">${window.BVL ? T.lectures.filter(l => BVL.has(l.id)).map(l => `<a class="chip" href="#video/${l.id}">${ico(ICON.film)} Video lesson ${esc(l.code)}</a>`).join('') : ''}<a class="chip" href="#practice-sets/${T.hash}">${ico(ICON.sets)} Practice sets for this topic</a><a class="chip" href="#flashcards/${T.hash}">${ico(ICON.cards)} Flashcards</a></div>
       <nav class="lect-nav" aria-label="Topics">${prev ? `<a href="#${prev.hash}"><small>Previous topic</small><b>${esc(prev.n)} · ${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.hash}"><small>Next topic</small><b>${esc(next.n)} · ${esc(next.title)}</b></a>` : `<a href="#${S.hash}"><small>End of the course</small><b>Back to the course map</b></a>`}</nav></div>`;
     lectData(T.lectures).then(() => { if (here(T.hash)) $('#tCards').innerHTML = cards(); }).catch(() => { });
   }
@@ -316,7 +317,7 @@
     if (!rec) { $('#firstLook').innerHTML = `<span class="lbl">Being written</span>This lecture is still being written. It will appear here as soon as it is ready. <a href="#${S.hash}">Back to the course map</a>.`; return; }
     CUR = { L, rec }; window.dispatchEvent(new Event('gc-view'));
     const isDone = done.has(L.id), kinds = window.Labs ? Labs.kinds(L) : [], films = window.Films ? Films.of(L.id) : [];
-    $('#lTags').innerHTML = `${plural(L.ns, 'section')} · ${plural(L.q, 'question')}${L.wx ? ' · ' + plural(L.wx, 'worked example') : ''}${films.length ? ' · <span class="dot-film">Film</span>' : ''}${kinds.length ? ' · <span class="dot-lab">Lab</span>' : ''}`;
+    $('#lTags').innerHTML = `${plural(L.ns, 'section')} · ${plural(L.q, 'question')}${L.wx ? ' · ' + plural(L.wx, 'worked example') : ''}${window.BVL && BVL.has(L.id) ? ' · <span class="dot-film">Video</span>' : films.length ? ' · <span class="dot-film">Film</span>' : ''}${kinds.length ? ' · <span class="dot-lab">Lab</span>' : ''}`;
     $('#firstLook').innerHTML = `<span class="lbl">First look</span>${inline(rec.s)}`;
     const toc = L.secs.map((x, i) => `<a href="#${L.id}" data-sec="${i + 1}"><i>${i + 1}</i><span>${inline(x)}</span></a>`).join('') + `<a href="#${L.id}" data-jump="formulas" class="toc-x">Formulas and watch-outs</a><a href="#${L.id}" data-jump="questions" class="toc-x">Questions (${L.q})</a>`;
     $('#tocBox').innerHTML = `<h4>In this lecture</h4>${toc}<div class="toc-tools"><button type="button" class="chip" data-act="folds" aria-pressed="false">Open all proofs</button><button type="button" class="chip" data-act="print">Print</button></div>`;
@@ -324,7 +325,7 @@
     const nProof = rec.b.filter(b => b[0] === 'h3' && /^(proof|going deeper)\b/i.test(b[1])).length;
     $('#lectBody').innerHTML = `
       <div class="lect-actions"><button type="button" class="chip" data-jump="questions">Jump to the questions ↓</button>${nProof ? '<button type="button" class="chip" data-act="folds" aria-pressed="false">Open all proofs</button>' : ''}<span id="resumeAt"></span></div>
-      ${films.map((f, i) => `<div class="film-host" data-film="${i}"></div>`).join('')}
+      ${window.BVL && BVL.has(L.id) ? '<div class="vl-embed" data-vl></div>' : ''}${films.map((f, i) => `<div class="film-host" data-film="${i}"></div>`).join('')}
       <div class="notes" id="notes">${blocks(rec.b)}</div>
       ${kinds.length ? `<section class="block" id="labs"><h2>Explore it</h2><p class="sub">Live, on your device. Drag, slide and type your own functions.</p>${kinds.map(kd => `<div class="lab-host" data-lab="${kd}"></div>`).join('')}</section>` : ''}
       <section class="block" id="formulas">${rec.f.length ? `<h2>Formulas to know</h2><div class="formulas">${rec.f.map(f => `<div><span class="f-eq">${fTex(f[0], f[2])}</span><span>${inline(f[1])}</span></div>`).join('')}</div>` : ''}
@@ -333,6 +334,7 @@
       <div class="done-row"><p>${isDone ? 'You have finished this lecture.' : 'Read it, tried the questions, understood it?'}</p><button type="button" class="btn small${isDone ? ' ghost' : ''}" data-act="done">${isDone ? 'Done ✓ (undo)' : 'Mark as done'}</button></div>
       <nav class="lect-nav" aria-label="Lectures">${prev ? `<a href="#${prev.id}"><small>Previous</small><b>${esc(prev.code)} · ${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.id}"><small>Next</small><b>${esc(next.code)} · ${esc(next.title)}</b></a>` : `<a href="#${S.hash}"><small>End of ${esc(S.label)}</small><b>Back to the course map</b></a>`}</nav>`;
     $$('[data-film]', view).forEach(el => cleanups.push(Films.mount(el, films[+el.dataset.film])));
+    $$('[data-vl]', view).forEach(el => cleanups.push(BVL.embed(el, L.id)));
     $$('.lab-host', view).forEach(el => cleanups.push(Labs.mount(el, el.dataset.lab, { arg: el.dataset.arg, L })));
     reading(L);
   }
@@ -402,13 +404,14 @@
   /* ---------- router ---------- */
   function route() {
     const h = decodeURIComponent(location.hash.slice(1));
-    cleanups.forEach(f => { try { f && f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch();
+    cleanups.forEach(f => { try { f && f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); if (window.BVL) BVL.stop();
     if (h === 'enter') { try { history.replaceState(null, '', '#start'); } catch (e) { } }
     window.dispatchEvent(new Event('gc-view'));
     let st = null, tool = '';
     if (!h || h === 'start' || h === 'enter' || h === 'home') vHub();
     else if (h === 'about') vAbout();
     else if (h === 'films' || h.startsWith('films/')) { vFilms(h); tool = 'films'; }
+    else if ((h === 'videos' || h.startsWith('video/')) && window.BVL) { BVL.page(view, h); tool = 'videos'; }
     else if (h.startsWith('practice-sets') && window.PracticeSets) { PracticeSets.page(view, h); tool = 'practice-sets'; }
     else if ((h === 'mock' || h.startsWith('mock/')) && window.PracticeSets) { PracticeSets.mock(view, h); tool = 'practice-sets'; }
     else if (h.startsWith('flashcards') && window.Revise) { Revise.cards(view, h); tool = 'flashcards'; }
@@ -420,6 +423,7 @@
     else vHub();
     $$('#tabs a').forEach(a => { const on = a.getAttribute('href') === '#' + st; a.classList.toggle('is-on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     $$('.bar .tool[data-tool]').forEach(a => a.classList.toggle('is-on', a.dataset.tool === tool));
+    { const tb = $('#tabs'), on = tb && $('a.is-on', tb); if (on && tb.scrollWidth > tb.clientWidth + 1) tb.scrollLeft += on.getBoundingClientRect().left - tb.getBoundingClientRect().left - (tb.clientWidth - on.offsetWidth) / 2; }   // phones: the current course stays in view in the scrolling course tabs
     document.body.dataset.view = BY[h] ? 'lecture' : (!h || h === 'start') ? 'hub' : 'page';
     window.scrollTo(0, 0); try { view.focus({ preventScroll: true }); } catch (e) { }
   }

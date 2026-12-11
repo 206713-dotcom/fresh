@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Your Fresh trophies: your avatar, level, badges and certificates, all from the GIS Points you earn while revising.">
+  <meta name="theme-color" content="#132c27">
+  <title>Trophies | Fresh</title>
+  <link rel="icon" href="fresh.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="gis-points.css?v=8">
+  <link rel="stylesheet" href="points.css?v=4">
+  <link rel="stylesheet" href="fresh-avatar.css?v=5" data-fresh-avatar-css>
+  <link rel="stylesheet" href="fresh-badges.css?v=1" data-fresh-badges-css>
+  <link rel="stylesheet" href="me.css?v=1">
+  <script src="gis-points.js?v=12"></script>
+  <script defer src="fresh-shop.js?v=6"></script>
+  <script defer src="fresh-badges.js?v=1"></script>
+  <script defer src="me.js?v=1"></script>
+</head>
+<body class="me-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap topbar">
+      <a class="brand" href="./" aria-label="Fresh homepage"><img src="fresh.svg" width="36" height="36" alt=""><span>Fresh</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="./#subjects">Subjects</a>
+        <a class="nav-beyond" href="beyond/">Beyond</a>
+        <a class="nav-science" href="subjects/science.html">Science hub</a>
+        <a class="nav-points" href="points.html">GIS Points</a>
+        <a href="contacts.html">About<span class="nav-long">&nbsp;us &amp; contacts</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap me">
+    <nav class="me-crumbs" aria-label="Trophies links">
+      <a class="me-back" href="./"><span aria-hidden="true">←</span> Back to Fresh</a>
+      <a class="me-shop-link" href="shop.html">Shop <span aria-hidden="true">→</span></a>
+    </nav>
+
+    <section class="me-hero" aria-labelledby="me-title">
+      <div class="me-avatar-box">
+        <div class="me-avatar" data-me-avatar></div>
+        <a class="me-dress" href="shop.html">Change your look</a>
+      </div>
+      <div class="me-intro">
+        <p class="me-kicker">Your trophies</p>
+        <h1 id="me-title" data-me-title>Trophies</h1>
+        <label class="me-name">
+          <span>Your name on certificates</span>
+          <input type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Type your name" name="certificate-name" data-me-name>
+          <small>Saved in this browser only. It is never sent anywhere.</small>
+        </label>
+        <div class="me-level">
+          <span class="me-level-badge"><small>Level</small><b data-me-level>1</b></span>
+          <span class="me-level-bar"><span class="me-level-text" data-me-level-text></span><span class="me-xp" aria-hidden="true"><i data-me-xp></i></span></span>
+        </div>
+      </div>
+      <dl class="me-stats" data-me-stats></dl>
+    </section>
+
+    <section class="me-section" id="badges" aria-labelledby="badges-title">
+      <div class="me-section-head">
+        <h2 id="badges-title">Badges</h2>
+        <p data-me-badge-count></p>
+      </div>
+      <p class="me-lead">Each badge has bronze, silver and gold. Every tier pays bonus GIS Points once, and some give an item you can't buy in the Shop.</p>
+      <ul class="me-badges" data-me-badges></ul>
+    </section>
+
+    <section class="me-section" id="certificates" aria-labelledby="certs-title">
+      <div class="me-section-head">
+        <h2 id="certs-title">Certificates</h2>
+        <p data-me-cert-count></p>
+      </div>
+      <p class="me-lead">Reach a milestone and its certificate is yours to print or save as a picture, with your name and the date.</p>
+      <ul class="me-certs" data-me-certs></ul>
+    </section>
+
+    <section class="me-section" aria-labelledby="look-title">
+      <div class="me-section-head">
+        <h2 id="look-title">What you're wearing</h2>
+        <a href="shop.html" class="me-more">Open the Shop →</a>
+      </div>
+      <ul class="me-look" data-me-look></ul>
+    </section>
+
+    <p class="me-privacy">Badges and certificates come from the GIS Points saved in this browser. Nothing here is sent anywhere. <a href="privacy.html#progress">Privacy notice</a></p>
+  </main>
+
+  <dialog class="me-dialog" data-me-dialog aria-labelledby="me-dialog-title">
+    <div class="me-dialog-head">
+      <h2 id="me-dialog-title" data-me-dialog-title>Certificate</h2>
+      <button type="button" class="me-close" data-me-close aria-label="Close">×</button>
+    </div>
+    <div class="me-paper" data-me-paper></div>
+    <label class="me-dialog-name">
+      <span>Name on the certificate</span>
+      <input type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Type your name" name="certificate-name-dialog" data-me-dialog-name>
+    </label>
+    <div class="me-dialog-actions">
+      <button type="button" class="me-btn is-primary" data-me-print>Print or save as PDF</button>
+      <button type="button" class="me-btn" data-me-png>Download picture (PNG)</button>
+    </div>
+    <p class="me-dialog-note" data-me-dialog-note></p>
+  </dialog>
+  <div class="me-print" data-me-print-sheet aria-hidden="true"></div>
+
+  <footer class="site-footer">
+    <div class="wrap footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="./" aria-label="Fresh homepage"><img src="fresh.svg" width="36" height="36" alt=""><span>Fresh</span></a>
+        <p>Revision notes, practice and GIS Points across every subject. No account needed.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="./">Homepage</a>
+        <a href="./#subjects">All subjects</a>
+        <a href="points.html">GIS Points</a>
+        <a href="shop.html">Shop</a>
+        <a href="me.html" aria-current="page">Trophies</a>
+        <a href="privacy.html#progress">Privacy notice</a>
+      </nav>
+    </div>
+    <div class="wrap footer-base">
+      <span>Fresh · Independent IGCSE revision</span>
+      <a href="#main">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

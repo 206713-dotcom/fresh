@@ -1,0 +1,82 @@
+/* PyQuest: phone and iPad layer. Loaded last (after styles.css, workspace.css, redesign.css).
+   Additive only: layout breakpoints, touch targets, readable sizes. The PyQuest look is unchanged. */
+
+/* ---------- Touch: 44px targets, 16px form text (stops iOS zoom-on-focus) ---------- */
+@media (pointer: coarse) {
+  .workspace-layout :is(input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea) { font-size: max(16px, 1em); }
+  .workspace-layout .selector, #lab-select, #team-mode, #team-code { font-size: 16px; min-height: 44px; }
+  .workspace-layout .btn, .workspace-layout .btn-small { min-height: 44px; }
+  .workspace-layout .game-tabs button { min-height: 44px; }
+  .workspace-layout summary { min-height: 44px; }
+  .workspace-layout .text-link, .workspace-layout .team-new-tab { display: inline-flex; align-items: center; min-height: 44px; }
+  .workspace-layout label:has(> input[type=checkbox]), .workspace-layout label:has(> input[type=radio]) { min-height: 44px; display: inline-flex; align-items: center; }
+}
+
+/* the bottom tab bar never shows browser default button borders (they leaked in between 771 and 880px) */
+.mobile-bar > button { border: 0; background: transparent; }
+
+/* ---------- iPad portrait, small tablets and landscape phones: keep the sidebar ---------- */
+/* Between 744px and 880px the app used to fall back to the phone tab bar, leaving five
+   buttons spread across an iPad and the GIS Points button sitting on top of the last one. */
+@media (min-width: 744px) and (max-width: 880px) {
+  .workspace-layout { display: grid; grid-template-columns: 176px minmax(0, 1fr); }
+  .workspace-layout .sidebar { display: flex; gap: 22px; padding: 20px 11px 18px; }
+  .workspace-layout .logo { font-size: 21px; padding: 0 6px; }
+  .workspace-layout .nav button { padding: 9px 9px; gap: 10px; min-height: 44px; }
+  .workspace-layout .main { padding: 0 22px 48px; }
+  .workspace-layout .top { min-height: 64px; margin-bottom: 22px; }
+  .workspace-layout .top-title { display: none; }
+  .workspace-location { display: inline; }
+  .mobile-bar { display: none; }
+  .fresh-python-back-mobile { display: none; }
+  .toast { bottom: max(24px, calc(env(safe-area-inset-bottom) + 12px)); }
+}
+/* landscape phones get the same sidebar, packed for a short screen */
+@media (min-width: 744px) and (max-width: 940px) and (max-height: 500px) {
+  .workspace-layout .sidebar { gap: 12px; padding: 10px 10px 12px; }
+  .workspace-layout .logo { min-height: 40px; }
+  .workspace-layout .nav { gap: 1px; }
+  .workspace-layout .nav button { min-height: 44px; padding: 6px 9px; }
+}
+
+/* ---------- Phones: tab bar, floating buttons, keyboard ---------- */
+@media (max-width: 743px) {
+  /* GIS Points floats above the tab bar instead of covering "Game Zone" and "More" */
+  .gisp-floating { bottom: calc(74px + env(safe-area-inset-bottom)); }
+  .mobile-bar > button, .mobile-more summary { font-size: 12px; }
+  .workspace-layout .main { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 743px) and (pointer: coarse) {
+  /* while typing, the on-screen keyboard needs the room: hide the tab bar and the floating buttons */
+  body:has(.workspace-layout :is(textarea, input:not([type=checkbox]):not([type=radio]), select):focus) .mobile-bar,
+  body:has(.workspace-layout :is(textarea, input:not([type=checkbox]):not([type=radio]), select):focus) .gisp-floating { display: none; }
+}
+/* short viewports (keyboard open, landscape): the editor must leave room for Run and the output */
+@media (max-height: 560px) {
+  .workspace-layout .code-input { height: clamp(9.5rem, 52svh, 18rem); min-height: 9.5rem; }
+  .workspace-layout .output { max-height: 12em; }
+}
+
+@media (max-width: 640px), (max-height: 500px) and (pointer: coarse) {
+  /* readable sizes on phones (either orientation): copy and buttons 14px+, small labels 12px+ */
+  .workspace-layout .btn { font-size: 14px; }
+  .workspace-layout .muted, .workspace-layout p.muted, .level-warning, .lesson-mistake, .hint-step { font-size: 14px; }
+  .workspace-layout .output, .workspace-layout .example-output { font-size: 14px; }
+  .workspace-layout .sample, .workspace-layout pre.sample { font-size: 13.5px; }
+  .editor-output-label { font-size: 14px; }
+  .course-lesson-status, .course-unit-status { font-size: 13px; }
+  .course-unit-index, .course-label, .level-eyebrow { font-size: 12px; }
+  .workspace-layout small, .workspace-layout .fineprint { font-size: 12.5px; }
+  .workspace-layout .tag, .workspace-layout .rarity-tag, .workspace-layout .character-caption { font-size: 12px; }
+  .workspace-layout .xp, #xp-total { font-size: 13px; }
+  .lesson-activity-tabs button { font-size: 12px; }
+  .workspace-layout .game-tabs button { font-size: 12.5px; }
+  .workspace-layout .code-top { font-size: 12.5px; }
+}
+@media (max-width: 640px) {
+
+  /* editor: a little less chrome around the code on narrow screens */
+  .workspace-layout .code-input { padding: 14px; font-size: 16px; }
+  .editor-controls { gap: 8px; }
+  .editor-controls .btn { flex: 1 1 auto; }
+}

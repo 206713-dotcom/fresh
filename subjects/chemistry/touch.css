@@ -1,0 +1,41 @@
+/* Quilio Chemistry: finger-size targets on touch screens, and no iPhone zoom in the search box.
+   Loaded after app.css; layout and look are unchanged. */
+@media (pointer: coarse) {
+  #bar #tabs a { display: inline-flex; align-items: center; min-height: 44px; }
+  #bar a.tool { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+  #bar .search input { font-size: 16px; }
+  .rail .rail-box a { display: flex; align-items: center; min-height: 44px; }
+  .q .q-in button.btn.small, .q .q-in button.chip { min-height: 44px; }
+  .sheet nav.crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+  #lectBody .sec-chips button.chip { min-height: 44px; }
+  #bar button.icon-btn { min-width: 44px; min-height: 44px; }
+  .stage-pick { display: none; }   /* iPad and phone: no KS3 / IGCSE / AS / A Level cards on the home screen */
+}
+
+/* Small screens and tablets: the home screen's buttons and cards are smaller and in proportion.
+   Sizes only; nothing moves. */
+@media (max-width: 1180px), (any-pointer: coarse) {
+  .start-top { gap: 8px; padding: 12px 18px; }
+  .start-top .tool.on-sky { height: 30px; padding: 0 11px; font-size: 13px; }
+  .start-top .icon-btn { width: 30px; height: 30px; } .start-top .icon-btn svg { width: 15px; height: 15px; }
+  .start-top .dev-btn { height: 22px; padding: 0 9px; font-size: 10.5px; }
+  .xp-btn { height: 34px; gap: 7px; padding: 0 13px 0 5px; font-size: 14px; }
+  .xp-orb { width: 25px; height: 25px; }
+  .start-top .lab-card { width: 230px; grid-template-columns: 40px minmax(0, 1fr); gap: 10px; padding: 9px 12px 9px 8px; border-radius: 14px; }
+  .start-top .lab-art svg { width: 40px; height: 40px; }
+  .start-top .lab-kick { font-size: 9px; } .start-top .lab-txt b { font-size: 17px; } .start-top .lab-sub { display: none; } .start-top .lab-go { font-size: 12.5px; }
+  .start .btn { height: 40px; padding: 0 18px; font-size: 14.5px; }
+  .orb-name b { font-size: 18px; } .orb-name { font-size: 12.5px; }
+  .orb-chips button { height: 26px; min-width: 32px; padding: 0 7px; font-size: 12px; }
+}
+
+/* Sky-blue Explore button on every screen */
+.xp-btn { background: linear-gradient(120deg, #2f8fe0, #56b0f2 40%, #8fcdf7 70%, #c9e8fc); background-size: 250% 100%;
+  box-shadow: 0 10px 28px -8px rgba(22, 115, 220, .55), inset 0 1px 0 rgba(255, 255, 255, .45); }
+.xp-btn:hover, .xp.is-open .xp-btn { box-shadow: 0 16px 36px -10px rgba(22, 115, 220, .7), inset 0 1px 0 rgba(255, 255, 255, .5); }
+
+/* iPad (any touch input, 700px and wider; a trackpad iPad still counts): larger, wider headline (buttons stay small). */
+@media (any-pointer: coarse) and (min-width: 700px) {
+  .start-main { grid-template-columns: minmax(0, 1000px) 1fr; }
+  .start h1 { font-size: clamp(48px, 5.8vw, 72px); }
+}

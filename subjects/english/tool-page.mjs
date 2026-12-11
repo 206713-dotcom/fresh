@@ -10,5 +10,5 @@ if (document.getElementById('reading-lab')) {
 } else {
   const requested = new URLSearchParams(location.search).get('task') ?? read('last-practice');
   const task = tasks.find(item => item.id === requested) ?? tasks[0];
-  setupNotebook(read, write, task.id);
+  setupNotebook(read, write, () => task.id);
 }

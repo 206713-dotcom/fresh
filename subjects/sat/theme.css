@@ -1,0 +1,120 @@
+/* Fresh SAT theme: "Collegiate". Loaded last; colour, type and polish only, no layout changes.
+   Identity: deep navy and clean white like an answer booklet, royal blue for data, one bold gold accent,
+   answer-sheet bubbles in the hero, Plus Jakarta Sans for text with Georgia kept for the big numbers and titles. */
+:root {
+  --paper: #f4f7fc; --white: #ffffff; --ink: #0e1b33; --muted: #4a5873; --line: #d6deeb;
+  --green: #12285a; --green-2: #2a56c6; --lime: #ffc93c;
+  --practice: #edf2fb; --rw: #fde9dd; --rw-accent: #b2532a; --math: #e3e9fb; --math-accent: #3b4fb8;
+  --sat-gold-d: #8a5a00;
+  --sat-shadow: 0 1px 2px rgba(14, 27, 51, .05), 0 10px 26px -20px rgba(14, 27, 51, .45);
+  --sat-shadow-up: 0 2px 4px rgba(14, 27, 51, .06), 0 18px 36px -22px rgba(42, 86, 198, .55);
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --paper: #0b1222; --white: #121c31; --ink: #e8eef9; --muted: #a3b1c9; --line: #26344f;
+  --green-2: #8fb0ff; --practice: #111d33;
+  --rw: #3a2418; --rw-accent: #f0a27c; --math: #1d2547; --math-accent: #a6b4ff;
+  --sat-gold-d: #ffd76e;
+  --sat-shadow: 0 10px 26px -20px rgba(0, 0, 0, .8); --sat-shadow-up: 0 18px 36px -22px rgba(0, 0, 0, .9);
+}
+/* text in buttons and widgets set system-ui by hand: follow the page font instead (the test footer keeps system-ui: it is tuned to fit a phone) */
+.fresh-subject-title, .button, .icon-btn, .stats dd small, .dstat b em, .mock-tools a, .mock-tools button, .flag-btn, .navgrid button, .dots button, .lc-count, .daily-date, .lp-btn, .sc-skip { font-family: inherit; }
+
+/* page: an answer-sheet ruling under a soft royal glow */
+body { background-color: var(--paper);
+  background-image: radial-gradient(70rem 26rem at 100% 0, rgba(42, 86, 198, .09), transparent 70%),
+    repeating-linear-gradient(180deg, transparent 0 31px, rgba(14, 27, 51, .035) 31px 32px); }
+[data-theme="dark"] body { background-image: radial-gradient(70rem 26rem at 100% 0, rgba(143, 176, 255, .08), transparent 70%),
+    repeating-linear-gradient(180deg, transparent 0 31px, rgba(255, 255, 255, .025) 31px 32px); }
+::selection { background: #ffe39a; color: #0e1b33; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline-color: var(--green-2); }
+
+/* Fresh bar and section nav */
+.fresh-subject-bar { background: #fff; border-bottom: 1px solid var(--line); box-shadow: inset 0 -2px 0 var(--lime); color: var(--green); }
+.fresh-subject-title { font-weight: 800; letter-spacing: -.01em; }
+[data-theme="dark"] .fresh-subject-bar { background: #0e1729; border-color: var(--line); color: var(--lime); }
+.secnav a { transition: background-color .15s, color .15s; }
+.secnav a.on { background: var(--green); color: #fff; box-shadow: inset 0 -2px 0 var(--lime); }
+.theme-btn { transition: border-color .15s; } .theme-btn:hover { border-color: var(--green-2); }
+
+/* hero: navy booklet cover with faint answer bubbles and a gold glow */
+.track-intro { color: #fff;
+  background: radial-gradient(ellipse at 100% 0%, rgba(255, 201, 60, .22), transparent 55%),
+    radial-gradient(ellipse at 0% 100%, rgba(42, 86, 198, .55), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='30'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.08' stroke-width='1.2'%3E%3Ccircle cx='15' cy='15' r='8'/%3E%3Ccircle cx='45' cy='15' r='8'/%3E%3Ccircle cx='75' cy='15' r='8'/%3E%3Ccircle cx='105' cy='15' r='8'/%3E%3C/g%3E%3C/svg%3E") right top / 120px 30px,
+    linear-gradient(135deg, #12285a, #0c1c42); box-shadow: 0 24px 50px -34px rgba(12, 28, 66, .9); }
+.track-intro p:not(.eyebrow), .hero-stats span { color: #e3e9f7; }
+.hero-stats span { background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+.progress-line { color: #dbe3f5; }
+.score-badge { background: #fff; color: #0e1b33; box-shadow: inset 0 0 0 6px var(--lime), 0 14px 36px rgba(4, 12, 32, .45); }
+.score-badge b { color: #2a56c6; }
+
+/* buttons: gold primary, navy secondary */
+.button { color: #0e1b33; border-radius: .6rem; box-shadow: 0 1px 0 rgba(255, 255, 255, .5) inset, 0 6px 14px -8px rgba(138, 90, 0, .7); transition: background-color .15s, box-shadow .15s, transform .15s; }
+.button:hover { background: #ffd666; }
+.button.dark { box-shadow: 0 6px 14px -8px rgba(12, 28, 66, .8); }
+.button.dark:hover { background: #1d3d86; }
+.button.ghost { box-shadow: none; }
+.button.ghost:hover { border-color: var(--green-2); }
+[data-theme="dark"] .button.dark { background: #2a4a99; }
+[data-theme="dark"] .button.dark:hover { background: #3558b0; }
+[data-theme="dark"] .track-intro .button, .print-bar .button.dark { color: #0e1b33; }
+
+/* section headings: royal eyebrow with a gold tab */
+.section-top .eyebrow, .domain-intro > .eyebrow { display: flex; align-items: center; gap: .5rem; color: var(--green-2); }
+.section-top .eyebrow::before, .domain-intro > .eyebrow::before { content: ""; width: 1.1rem; height: .32rem; border-radius: 1rem; background: var(--lime); flex: none; }
+
+/* cards: one radius, one soft shadow, a royal edge on hover */
+.glance-card, .domain-card, .topic, .tips li, .resources a, .dstat, .dcard, .mock-type, .tool, .game, .video-grid li, .module-box, .adaptive, .mock-shell, .lesson-card, .review-item { border-radius: 1rem; box-shadow: var(--sat-shadow); }
+.domain-card, .resources a, .mock-type, .lesson-card { transition: border-color .2s, box-shadow .2s, transform .2s; }
+.domain-card:hover, .resources a:hover, .mock-type:hover, .lesson-card:hover { border-color: var(--green-2); box-shadow: var(--sat-shadow-up); }
+.fact, .plan li { background: linear-gradient(150deg, #1a3573, #12285a); box-shadow: var(--sat-shadow); }
+.fact span, .plan li { color: #dbe3f5; }
+.plan li span { color: #a9bbe3; }
+.tips .n { background: var(--lime); color: #0e1b33; }
+.mod.m1 { background: #fff1c7; border-color: #f0cf73; color: #0e1b33; }
+.note.trap { background: #fff6e6; border-color: #f1d9a8; }
+.passage { border-left-color: var(--green-2); }
+.flow svg path[stroke="#45683c"] { stroke: var(--green-2); }
+.rcard.total { background: linear-gradient(150deg, #1a3573, #12285a); }
+.rcard.total small, .rcard.total span { color: #dbe3f5; }
+.navgrid button.answered { background: #e3eafc; border-color: var(--green-2); }
+[data-theme="dark"] .navgrid button.answered { background: #1d2c52; }
+[data-theme="dark"] .navgrid button { border-color: #43567a; }
+[data-theme="dark"] .rcard.total { background: #1a3573; }
+[data-theme="dark"] .mock-type.full { background: linear-gradient(135deg, var(--white), #2b2a1a); }
+[data-theme="dark"] .gis-stat { background: linear-gradient(135deg, var(--white), #2b2a1a); }
+[data-theme="dark"] .list-details > summary::before { background: #2a4a99; }
+[data-theme="dark"] .note.trap { background: #2a2216; border-color: #4a3b22; }
+.print-bar { background: #12285a; }
+
+/* choices: crisp navy selection, royal hover */
+.choice { transition: border-color .15s, background-color .15s; }
+.choice:hover:not(:disabled) { border-color: var(--green-2); background: color-mix(in srgb, var(--green-2) 5%, var(--white)); }
+.choice:hover:not(:disabled) .letter { border-color: var(--green-2); }
+
+/* lesson player and flashcards: navy stage, gold highlights */
+.lp { background: #081430; }
+.lp-stage, .flash-face.front { background: radial-gradient(ellipse at 100% 0%, #2a56c6, transparent 62%), #12285a; }
+.flash-face.front small, .sc-eyebrow, .sc-skip, .lp-end p { color: #ffe08a; }
+.flash-face.front em { color: #c9d4ee; }
+.sc-sub, .lp-cap { color: #e3e9f7; }
+.sc-lines small, .lp-pos { color: #b5c3e3; }
+.lp-end { background: rgba(10, 24, 60, .94); }
+.lp-big, .sc-choices li.right, .sc-spr { background: var(--lime); color: #0e1b33; }
+.lp-big span { border-left-color: #12285a; }
+.sc-choices li.right .sc-l { background: #12285a; color: var(--lime); border-color: #12285a; }
+.sc-notes li::before, .lp-tick { color: #12285a; }
+.sc-explain { background: rgba(255, 201, 60, .12); }
+.lp-ptr::after { border-color: var(--lime); }
+mark.hl { background-image: linear-gradient(#ffe08a, #ffe08a); }
+mark.hl.on { background: #ffe08a; box-shadow: 0 0 0 .14em #ffe08a; }
+.sc-col mark.hl.on { color: #0e1b33; }
+.lp svg [stroke="#e4eeb2"] { stroke: #ffd15c; }
+.lp svg [fill="#e4eeb2"] { fill: #ffd15c; }
+.toast { background: #12285a; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .domain-card:hover, .resources a:hover, .mock-type:hover, .lesson-card:hover { transform: translateY(-2px); }
+  .button:active { transform: translateY(1px); }
+}

@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "video_id": "VID_U6_0401",
+  "scenes": {
+    "1": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Cotton grown",
+              "s": "on a farm",
+              "tag": "stage 1",
+              "c": "good"
+            },
+            {
+              "l": "Cloth spun",
+              "s": "at a mill",
+              "tag": "stage 2",
+              "c": "warn"
+            },
+            {
+              "l": "Hoodies stitched",
+              "s": "one workshop uses children",
+              "tag": "stage 3",
+              "c": "bad"
+            }
+          ],
+          "note": "Child labour: school-age children, long hours, very little pay"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Option A: lower rate",
+              "v": 7,
+              "c": "warn",
+              "sub": "saves money now"
+            },
+            {
+              "l": "Option B: fair wage",
+              "v": 9,
+              "c": "good",
+              "hl": true,
+              "sub": "enough to live on"
+            }
+          ],
+          "prefix": "£",
+          "suffix": "/hour",
+          "max": 10,
+          "note": "The fair wage adds £2 an hour: better morale, fewer leavers, higher costs"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Review every candidate mill",
+              "s": "check its environmental record",
+              "c": "accent"
+            },
+            {
+              "l": "Reject the mill that dumps waste",
+              "s": "waste harms rivers, soil and air",
+              "c": "bad"
+            },
+            {
+              "l": "Shortlist mills using cleaner methods",
+              "s": "less damage from the start",
+              "c": "good"
+            },
+            {
+              "l": "This is ethical sourcing",
+              "s": "narrower choice, often higher cost",
+              "c": "accent2"
+            }
+          ],
+          "note": "It may narrow the choice and cost more, but avoids supporting harmful practice"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "flow": {
+          "vertical": true,
+          "steps": [
+            {
+              "l": "Write a code of conduct",
+              "s": "the standards it expects",
+              "tag": "first",
+              "c": "accent"
+            },
+            {
+              "l": "Visit and audit suppliers",
+              "s": "check the standards are met",
+              "tag": "second",
+              "c": "accent"
+            },
+            {
+              "l": "Use fair-trade certification",
+              "s": "an outside body verifies a fair price",
+              "tag": "third",
+              "c": "good"
+            },
+            {
+              "l": "Change supplier if standards fail",
+              "s": "even when that costs more",
+              "tag": "fourth",
+              "c": "warn"
+            },
+            {
+              "l": "Tell customers honestly",
+              "s": "what changed",
+              "tag": "fifth",
+              "c": "accent2"
+            }
+          ]
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Stronger reputation",
+              "s": "a clear ethical stance builds trust",
+              "c": "accent"
+            },
+            {
+              "l": "Loyal customers return",
+              "s": "buyers who care about fairness",
+              "c": "accent2"
+            },
+            {
+              "l": "Proud staff who stay",
+              "s": "morale up, fewer leavers",
+              "c": "good"
+            },
+            {
+              "l": "Dependable suppliers",
+              "s": "less likely to fail without warning",
+              "c": "accent"
+            },
+            {
+              "l": "Less risk of a damaging story",
+              "s": "openness protects the brand",
+              "c": "good"
+            }
+          ],
+          "note": "Together these benefits can support sales even when costs are higher"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

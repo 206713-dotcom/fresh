@@ -15,7 +15,7 @@
  * on activate and the new worker takes over immediately.
  */
 'use strict';
-const CACHE_VERSION = 'v2';
+const CACHE_VERSION = 'v35';
 const PREFIX = 'ecbiz-business-';
 const ASSETS_CACHE = PREFIX + CACHE_VERSION + '-assets';
 const DATA_CACHE = PREFIX + CACHE_VERSION + '-data';
@@ -29,6 +29,52 @@ const OWNED_CACHES = new Set([
   'ecbiz-business-v1-data',
   'ecbiz-business-v2-assets',
   'ecbiz-business-v2-data',
+  'ecbiz-business-v3-assets',
+  'ecbiz-business-v3-data',
+  'ecbiz-business-v11-assets',
+  'ecbiz-business-v11-data',
+  'ecbiz-business-v12-assets',
+  'ecbiz-business-v12-data',
+  'ecbiz-business-v13-assets',
+  'ecbiz-business-v13-data',
+  'ecbiz-business-v16-assets',
+  'ecbiz-business-v16-data',
+  'ecbiz-business-v17-assets',
+  'ecbiz-business-v17-data',
+  'ecbiz-business-v18-assets',
+  'ecbiz-business-v18-data',
+  'ecbiz-business-v19-assets',
+  'ecbiz-business-v19-data',
+  'ecbiz-business-v20-assets',
+  'ecbiz-business-v20-data',
+  'ecbiz-business-v21-assets',
+  'ecbiz-business-v21-data',
+  'ecbiz-business-v22-assets',
+  'ecbiz-business-v22-data',
+  'ecbiz-business-v23-assets',
+  'ecbiz-business-v23-data',
+  'ecbiz-business-v24-assets',
+  'ecbiz-business-v24-data',
+  'ecbiz-business-v25-assets',
+  'ecbiz-business-v25-data',
+  'ecbiz-business-v26-assets',
+  'ecbiz-business-v26-data',
+  'ecbiz-business-v27-assets',
+  'ecbiz-business-v27-data',
+  'ecbiz-business-v28-assets',
+  'ecbiz-business-v28-data',
+  'ecbiz-business-v29-assets',
+  'ecbiz-business-v29-data',
+  'ecbiz-business-v30-assets',
+  'ecbiz-business-v30-data',
+  'ecbiz-business-v31-assets',
+  'ecbiz-business-v31-data',
+  'ecbiz-business-v32-assets',
+  'ecbiz-business-v32-data',
+  'ecbiz-business-v33-assets',
+  'ecbiz-business-v33-data',
+  'ecbiz-business-v34-assets',
+  'ecbiz-business-v34-data',
 ]);
 
 function openCache(name) {

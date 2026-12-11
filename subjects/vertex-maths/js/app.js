@@ -2,8 +2,8 @@
 // chip, review badge), the router and per-route page modules (loaded on demand).
 import {createStore} from './store.js';
 import {createRouter, href, legacyHash} from './router.js';
-import {h, iconSvg, toast, clear} from './ui.js';
-import {COURSES} from './catalog.js';
+import {h, iconSvg, toast, clear, openDialog} from './ui.js';
+import {COURSES, COURSE_ORDER} from './catalog.js';
 import {dueCards} from './review.js';
 import {SITE, SUPPORT, VERSION} from './config.js';
 import {mountSearch} from './components/search.js';
@@ -20,29 +20,15 @@ const $ = id => document.getElementById(id);
 
 // ------------------------------------------------------------------------------------------ theme & motion
 
-const darkMq = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : null;
-const THEMES = ['system', 'light', 'dark'];
-const THEME_ICON = {system: 'monitor', light: 'sun', dark: 'moon'};
-const THEME_NAME = {system: 'System', light: 'Light', dark: 'Dark'};
-
+// Like Quilio (the Chemistry site): one light sky-blue screen.
 function applyTheme() {
-  const pref = store.get().settings.theme;
-  const dark = pref === 'dark' || (pref === 'system' && !!darkMq?.matches);
-  root.dataset.theme = dark ? 'dark' : 'light';
-  root.dataset.themePref = pref;
-  root.style.colorScheme = dark ? 'dark' : 'light';
-  const btn = $('theme-btn');
-  if (btn) {
-    const next = THEMES[(THEMES.indexOf(pref) + 1) % THEMES.length];
-    btn.innerHTML = iconSvg(THEME_ICON[pref], 20);
-    btn.setAttribute('aria-label', `Theme: ${THEME_NAME[pref]}. Switch to ${THEME_NAME[next].toLowerCase()}`);
-    btn.title = `Theme: ${THEME_NAME[pref]}`;
-  }
+  root.dataset.theme = 'light';
+  root.dataset.themePref = 'light';
+  root.style.colorScheme = 'light';
 }
 function applyMotion() {
   root.classList.toggle('reduce-motion', !!store.get().settings.reduceMotion);
 }
-darkMq?.addEventListener?.('change', applyTheme);
 
 // ------------------------------------------------------------------------------------------ chrome
 
@@ -54,13 +40,14 @@ function fillIcons(scope = document) {
 }
 
 const NAV_OF = {home: 'home', topics: 'topics', topic: 'topics', 'unit-check': 'topics', test: 'test', 'test-run': 'test', 'test-result': 'test', path: 'path', review: 'review', formulas: 'formulas', gear: 'gear', me: 'me',
-  problems: 'problems', problem: 'problems', competitions: 'competitions', contest: 'competitions', imo: 'imo', lab: 'lab'};
+  problems: 'problems', problem: 'problems', mock: 'mock', 'mock-run': 'mock', 'mock-result': 'mock', 'mock-print': 'mock', 'mock-challenge': 'mock', drill: 'drill', cards: 'formulas', competitions: 'competitions', contest: 'competitions', imo: 'imo', lab: 'lab'};
 
 function markNav(name) {
   const key = NAV_OF[name] || 'home';
-  for (const a of document.querySelectorAll('.sb-nav a')) {
+  for (const a of document.querySelectorAll('.sb-nav a, .qb-tools a')) {
     if (a.dataset.nav === key) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
+    a.classList.toggle('is-on', a.dataset.nav === key);
   }
 }
 
@@ -68,35 +55,63 @@ function dueCount(s = store.get()) {
   const now = Date.now();
   const topics = dueCards(s.review, now).length;
   const mistakes = Object.values(s.mistakes || {}).filter(m => m.due <= now).length;
-  return topics + mistakes;
+  return topics + mistakes + contestDue(now);
+}
+// Contest problems answered wrong a day or more ago and still unsolved. Read straight from storage, so the
+// app shell does not have to load the whole problem bank (contest-progress.js imports it) on every page.
+let contestCleaned = false;
+function contestDue(now) {
+  const n = rawContestDue(now);
+  // Stale ids (a renamed problem, an old backup) would inflate the count: once there is anything to count,
+  // let contest-progress.js clean the record in idle time, then redraw the badge.
+  if (n && !contestCleaned) {
+    contestCleaned = true;
+    (globalThis.requestIdleCallback || setTimeout)(() => import('./contest-progress.js').then(cp => { cp.update(() => {}); refreshChrome(); }).catch(() => {}));
+  }
+  return n;
+}
+function rawContestDue(now) {
+  try {
+    const p = JSON.parse(localStorage.getItem('vertex-maths-progress-v1') || 'null');
+    const done = p?.completed || {};
+    return Object.entries(p?.misses || {}).filter(([id, t]) => !done[id] && Number.isSafeInteger(t) && t >= 0 && now - t >= 864e5).length;
+  } catch { return 0; }
 }
 
 function refreshChrome() {
   const s = store.get();
   const n = dueCount(s);
-  const badge = $('review-badge');
-  if (badge) {
+  for (const badge of document.querySelectorAll('[data-review-badge]')) {
     badge.hidden = n === 0;
     badge.textContent = n > 99 ? '99+' : String(n);
     badge.setAttribute('aria-label', `${n} due`);
   }
-  const cn = $('course-name');
-  if (cn) cn.textContent = s.courseId ? courseShort(s.courseId) : 'Choose a level';
-  const cl = $('course-label');
-  if (cl) cl.textContent = s.courseId ? 'Your level' : 'No level yet';
-  // The sidebar's "Me" link shows the avatar's head once any gear is worn.
+  // the level tabs in the bar, as Quilio's stage tabs (KS3 · IGCSE · AS · A Level)
+  const tabs = $('lv-tabs');
+  if (tabs) {
+    if (!tabs.childElementCount) tabs.append(...COURSE_ORDER.map(id => h('button', {type: 'button', class: `lv-tab hue-${id}`, dataset: {course: id},
+      on: {click: () => { if (store.get().courseId !== id) store.setCourse(id); router.go('#/topics'); }}}, COURSES[id].label)));
+    for (const b of tabs.children) {
+      const on = b.dataset.course === s.courseId;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', String(on));
+      b.title = on ? `Your level: ${COURSES[b.dataset.course].label} (${COURSES[b.dataset.course].tier})` : `Switch to ${COURSES[b.dataset.course].label} (${COURSES[b.dataset.course].tier})`;
+    }
+  }
+  // The menu's "Me" link shows the avatar's head once any gear is worn.
   const av = $('nav-avatar');
   const look = JSON.stringify(s.gear?.equipped || {});
   if (av && av.dataset.look !== look) {
     av.dataset.look = look;
     const worn = Object.keys(s.gear?.equipped || {}).length > 0;
     av.classList.toggle('is-avatar', worn);
-    av.innerHTML = worn ? renderAvatar(s.gear, {id: 'nav-av', crop: 'head', decorative: true}) : iconSvg('user', 20);
+    av.innerHTML = worn ? renderAvatar(s.gear, {id: 'nav-av', crop: 'head', decorative: true}) : '';
   }
 }
 
-// Drawer (< 960px): scrim, Esc, focus trap; the rest of the page is inert while it is open.
-const narrow = typeof matchMedia === 'function' ? matchMedia('(max-width: 959.98px)') : {matches: false};
+// The menu (every page of the site, opened from the bar at any width): scrim, Esc, focus trap; the rest of the page
+// is inert while it is open.
+const narrow = {matches: true};
 let drawerOpen = false;
 function setDrawer(open, {focus = true} = {}) {
   const sb = $('sidebar'), scrim = $('scrim'), btn = $('menu-btn'), col = $('main-col');
@@ -109,7 +124,6 @@ function setDrawer(open, {focus = true} = {}) {
   if (drawerOpen && focus) setTimeout(() => (sb.querySelector('[aria-current="page"]') || sb.querySelector('a'))?.focus(), 30);
   else if (!drawerOpen && focus && open === false && narrow.matches) btn.focus();
 }
-narrow.addEventListener?.('change', () => setDrawer(false, {focus: false}));
 
 function trapFocus(e) {
   if (!drawerOpen || e.key !== 'Tab') return;
@@ -137,21 +151,15 @@ function setupChrome() {
       e.preventDefault();
       openSearch();
     }
+    if (e.key === '?' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+      if (document.querySelector('dialog[open]')) return;
+      e.preventDefault();
+      showShortcuts();
+    }
   });
   setDrawer(false, {focus: false});
-
-  $('course-chip').addEventListener('click', () => {
-    setDrawer(false, {focus: false});
-    // On a phone the chip sits in the (now inert) drawer, so the dialog cannot hand focus back to it.
-    openCourseDialog(store).then(() => setTimeout(() => {
-      const a = document.activeElement;
-      if (narrow.matches && (!a || a === document.body)) $('menu-btn').focus();
-    }, 0));
-  });
-  $('theme-btn').addEventListener('click', () => {
-    const pref = store.get().settings.theme;
-    store.setSetting('theme', THEMES[(THEMES.indexOf(pref) + 1) % THEMES.length]);
-  });
 
   search = mountSearch({onOpen: id => { closeSearch(); router.go(href('topic', {id})); }, getCourse: () => store.get().courseId});
   $('tb-search').append(search.el);
@@ -174,6 +182,34 @@ function setupChrome() {
   refreshChrome();
   setInterval(refreshChrome, 60000);
 }
+/** The keyboard shortcuts, in a dialog ("?"). */
+const SHORTCUTS = [
+  ['/', 'Search topics, pages and contest problems'], ['?', 'Show these shortcuts'],
+  ['Space or K', 'Video: play and pause'], ['← →', 'Video: back or forward 5 seconds · Simulator: previous or next question'],
+  ['A – E', 'Choose an answer (contest problems and simulator papers)'], ['Enter', 'Check an answer, or go to the next question'],
+  ['Space', 'Flashcards: flip the card'], ['← / →', 'Flashcards: didn’t know it / knew it']
+];
+function showShortcuts() {
+  openDialog({title: 'Keyboard shortcuts', body: h('dl', {class: 'kb-list'}, SHORTCUTS.map(([k, x]) => h('div', null, h('dt', null, h('kbd', null, k)), h('dd', null, x)))),
+    actions: [{label: 'Close', kind: 'primary', value: null}]});
+}
+/**
+ * Wide maths (formulas, key facts, solutions) scrolls sideways inside its box. A box that really
+ * overflows gets a tab stop, so keyboard users can scroll it too (WCAG: scrollable region focusable).
+ */
+const SCROLLERS = '.fs-fact, .kf, .formula, .tex-display, .ex-step-body, .mistake p, .solution, .ans-prompt, .mini-facts li, .fc-back';
+function markScrollable() {
+  for (const el of document.querySelectorAll(`#main :is(${SCROLLERS})`)) {
+    const over = el.scrollWidth > el.clientWidth;
+    if (over && !el.hasAttribute('tabindex')) el.tabIndex = 0;
+    else if (!over && el.getAttribute('tabindex') === '0') el.removeAttribute('tabindex');
+  }
+}
+let scrollTimer = 0;
+const queueMark = () => { clearTimeout(scrollTimer); scrollTimer = setTimeout(markScrollable, 250); };
+if (typeof MutationObserver === 'function') new MutationObserver(queueMark).observe(document.getElementById('main'), {childList: true, subtree: true});
+addEventListener('resize', queueMark);
+
 function openSearch() {
   root.classList.add('search-open');
   search.focus();
@@ -203,7 +239,14 @@ const LOADERS = {
   competitions: () => import('./pages/competitions.js'),
   contest: () => import('./pages/competitions.js'),
   imo: () => import('./pages/imo.js'),
-  lab: () => import('./pages/lab.js')
+  lab: () => import('./pages/lab.js'),
+  mock: () => import('./pages/mock.js'),
+  'mock-run': () => import('./pages/mock.js'),
+  'mock-result': () => import('./pages/mock.js'),
+  'mock-print': () => import('./pages/mock.js'),
+  'mock-challenge': () => import('./pages/mock.js'),
+  drill: () => import('./pages/drill.js'),
+  cards: () => import('./pages/cards.js')
 };
 
 let current = null;     // {route, page, cleanups}
@@ -218,7 +261,6 @@ function setTitle(title, crumbs = []) {
     list.append(h('li', {'aria-current': 'page'}, h('span', null, title || 'Home')));
     return h('nav', {'aria-label': label}, list);
   };
-  clear($('tb-title')).append(make('Breadcrumb'));
   clear($('subbar')).append(make('You are here'));
 }
 

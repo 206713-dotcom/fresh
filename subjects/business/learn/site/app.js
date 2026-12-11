@@ -32,6 +32,13 @@
      numbering, so each lesson lists the topics it covers in that numbering too. */
   const OLD = { '1.1': ['1.1', '1.2'], '1.2': ['1.3'], '1.3': ['1.4'], '1.4': ['1.5'], '2.1': ['2.3'], '2.2': ['2.2'], '2.3': ['2.4'], '2.4': ['2.1'], '3.1': ['3.1'], '3.2': ['3.2'], '3.3': ['3.3'], '3.4': ['3.4'], '4.1': ['4.1'], '4.2': [], '4.3': ['4.2'], '4.4': ['4.3', '4.4'], '5.1': ['5.1'], '5.2': ['5.2'], '5.3': ['5.3'], '5.4': ['5.4', '5.5'], '6.1': ['6.1'], '6.2': ['6.3'], '6.3': ['6.2'], '6.4': ['6.2'] };
   const SHEET = Object.assign({}, OLD, { '3.3': ['3.3', '3.4', '3.5', '3.6'], '3.4': ['3.7'] });
+  /* The printable chapter-sheets tool lists blocks by their old code. Map each
+     old code to the lesson that owns it now, so that tool can label a page with
+     the 2027 number the rest of the site shows. First lesson wins where two
+     lessons share a code (old 6.2 is used by lessons 6.3 and 6.4). */
+  const SHEET_LESSON = {};
+  Object.keys(SHEET).forEach(k => SHEET[k].forEach(c => { if (!SHEET_LESSON[c]) SHEET_LESSON[c] = k; }));
+  window.BizSheetLesson = SHEET_LESSON;
   const MCQ_NEW = { '4.1': ['4.1'], '4.2': ['4.2', '4.3'], '4.3': ['4.4'], '4.4': ['4.5', '4.6'], '5.1': ['5.1'], '5.2': ['5.2'], '5.3': ['5.3'], '5.4': ['5.4', '5.5'] };
   const topic2 = c => c.split('.').slice(0, 2).join('.');
 
@@ -194,8 +201,8 @@
     } homeBuilt = true;
     const nConcepts = LESSONS.reduce((a, L) => a + L.raw.concepts.length, 0), nSheets = LESSONS.reduce((a, L) => a + L.sheets.length, 0);
     host.innerHTML = `
-      <section class="hm-strip" aria-label="The site in numbers">${[[LESSONS.length, 'lessons'], [SECS.length, 'sections, in syllabus order'], [nConcepts, 'key ideas explained'], [D.glossary.length, 'key terms'], ['12,000', 'multiple-choice questions'], ['…', 'live models and videos']].map((f, i) => `<div><b${i === 5 ? ' id="hmVideoCount"' : ''}>${f[0].toLocaleString('en-GB')}</b><span>${f[1]}</span></div>`).join('')}</section>
-      <section class="hm-sec hm-practice"><header><p class="kicker">Exam practice · marked by local AI</p><h2>Answer a real exam question. Get it marked now.</h2><p>Write your answer below. The local AI marks it on your device with the Cambridge rules for knowledge, application, analysis and evaluation, and tells you how to reach full marks. 6,000 Paper 1 cases and 3,000 Paper 2 case studies are waiting in Practice.</p></header>
+      <section class="hm-strip" aria-label="The site in numbers">${[[LESSONS.length, 'lessons'], [SECS.length, 'sections, in syllabus order'], [nConcepts, 'key ideas explained'], [D.glossary.length, 'key terms'], ['12,000', 'multiple-choice questions'], [Models.count, 'live models and videos']].map((f, i) => `<div><b${i === 5 ? ' id="hmVideoCount"' : ''}>${f[0].toLocaleString('en-GB')}</b><span>${f[1]}</span></div>`).join('')}</section>
+      <section class="hm-sec hm-practice"><header><p class="kicker">Exam practice · marked by local AI</p><h2>Answer a real exam question. Get it marked now.</h2><p>Write your answer below. The local AI marks it on your device with the Cambridge rules for knowledge, application, analysis and evaluation, and tells you how to reach full marks. <span id="hmP1Count">The whole Paper 1 bank</span> and <span id="hmP2Count">the Paper 2 case studies</span> are waiting in Practice.</p></header>
         <div id="hmPractice"><p class="def-wait">Finding a question…</p></div><div class="hm-row"><a class="btn small" href="#practice">Open all practice questions ${ARROW}</a><button type="button" class="chip" data-hm="w">Another question</button></div></section>
       <section class="hm-sec"><header><p class="kicker">Live models</p><h2>Do not just read the formula. Run the business.</h2><p>Every model below is running now. Change a price, a cost or a payment date and watch the numbers and the chart respond.</p></header>
         <div class="seg" id="hmLabTabs" role="group" aria-label="Choose a live model">${LAB.map((l, i) => `<button type="button" data-lab="${i}">${l[1]}</button>`).join('')}</div>
@@ -213,6 +220,18 @@
     if (window.BizHomeBanners && typeof window.BizHomeBanners.mount === 'function') {
       window.BizHomeBanners.mount(host);
     }
+    /* B4: fill the "live models and videos" stat from the counts file instead of
+       leaving the placeholder "…". B3: the case totals in the copy come from the
+       bank indexes, not from a hard-coded claim. */
+    const setText = (sel, text) => { const el = $(sel); if (el) el.textContent = text; };
+    loadVideoCounts().then(c => {
+      const n = c && Number(c.total);
+      setText('#hmVideoCount', (Models.count + (n > 0 ? n : 0)).toLocaleString('en-GB'));
+    }).catch(() => setText('#hmVideoCount', Models.count.toLocaleString('en-GB')));
+    Promise.all([getJSON('paper1-index.json').catch(() => null), getJSON('paper2-index.json').catch(() => null)]).then(([i1, i2]) => {
+      if (i1 && Number(i1.total)) setText('#hmP1Count', Number(i1.total).toLocaleString('en-GB') + ' Paper 1 cases');
+      if (i2 && Number(i2.total)) setText('#hmP2Count', Number(i2.total).toLocaleString('en-GB') + ' Paper 2 case studies');
+    });
     host.addEventListener('click', e => {
       const lab = e.target.closest('[data-lab]'); if (lab) { labAt = +lab.dataset.lab; Models.clear(); labMount(); return; }
       const hm = e.target.closest('[data-hm]'); if (hm) { if (hm.dataset.hm === 'q') hmQuestion(); else if (hm.dataset.hm === 'w') hmWritten(); else if (hm.dataset.hm === 's') { sheetAt++; sheetMount(); } else hmTerm(); return; }
@@ -236,7 +255,7 @@
   function vBoard() {
     document.title = 'EcBiz Business';
     const last = BY[store.get('biz.last', '')];
-    view.innerHTML = `<div class="page"><header class="page-head"><p class="kicker">Cambridge IGCSE Business Studies</p><h1>Six sections, one straight path.</h1><p>Pick a section, then a lesson. Every lesson has the notes, a one-page sheet, key points, the arguments for and against, key terms and questions for its part of the syllabus.</p></header>
+    view.innerHTML = `<div class="page"><header class="page-head"><p class="kicker">Cambridge IGCSE Business</p><h1>Six sections, one straight path.</h1><p>Pick a section, then a lesson. Every lesson has the notes, a one-page sheet, key points, the arguments for and against, key terms and questions for its part of the syllabus.</p></header>
       ${last ? `<div class="resume panel"><div><span class="kicker">Carry on where you stopped</span><b>${last.num} · ${esc(last.title)}</b></div><a class="btn small" href="#${last.id}">Open lesson ${ARROW}</a></div>` : ''}
       <div class="sec-rows">${SECS.map(T => { const d = T.lessons.filter(L => done.has(L.id)).length; return `<section class="sec-row panel" style="${hue(T)}"><a class="sec-row-head" href="#${T.hash}"><span class="sec-num">${T.n}</span><span><small>Section ${T.n}</small><b>${esc(T.title)}</b><em>${esc(T.desc)}</em></span><span class="sec-ring" style="--p:${Math.round(d / T.lessons.length * 100)}"><i>${d}/${T.lessons.length}</i></span></a><div class="sec-tiles">${T.lessons.map(L => `<a class="sec-tile${done.has(L.id) ? ' is-done' : ''}" href="#${L.id}"><b>${L.num}</b><span>${esc(L.title)}</span>${done.has(L.id) ? `<i class="tick is-done">${TICK}</i>` : Models.has(L.id) ? '<i class="live-dot">Live</i>' : ''}</a>`).join('')}</div></section>`; }).join('')}</div>
       <div class="toolrow" style="margin-top:22px">${TOOLS.map(t => `<a class="toolcard panel" href="${t[0]}"><b>${t[1]}</b><span>${t[2]}</span></a>`).join('')}</div></div>`;
@@ -287,7 +306,7 @@
     const isDone = done.has(L.id);
     view.innerHTML = `<div class="lecture biz-lecture" style="${hue(T)}"><aside class="rail side" hidden aria-label="Lessons in this section"><div class="rail-box panel"><h4>Section ${T.n}</h4>${T.lessons.map(x => `<a href="#${x.id}" class="${x === L ? 'is-on' : ''}${done.has(x.id) ? ' is-done' : ''}"><b>${x.num}</b><span>${esc(x.title)}</span></a>`).join('')}<h4 style="margin-top:10px">Go to</h4><a href="#${T.hash}" style="grid-template-columns:1fr">Section overview</a><a href="#business" style="grid-template-columns:1fr">All sections</a></div></aside>
       <article class="sheet"><nav class="lesson-steps" aria-label="Lessons in Section ${T.n}">${T.lessons.map((x, i) => `<a href="#${x.id}" class="${x === L ? 'is-on' : ''}${done.has(x.id) ? ' is-done' : ''}"><b>${x.num}</b><span>${esc(x.title)}</span></a>`).join('')}</nav>${crumbs([['#business', 'Business'], ['#' + T.hash, T.short], ['', L.num]])}
-      <header class="lect-head" style="margin-top:14px"><div class="lect-tags"><span class="tag">Lesson ${L.num}</span>${L.codes.map(c => `<span class="code-chip">${esc(c)}</span>`).join('')}<span>${L.mins} min</span><span>${esc(l.chapter || '')}</span>${Models.has(L.id) ? '<span class="live-dot">Live</span>' : ''}</div><h1>${esc(L.title)}</h1><div class="first-look"><span class="lbl">By the end</span>${esc(l.objective)}</div></header>
+      <header class="lect-head" style="margin-top:14px"><div class="lect-tags"><span class="tag">Lesson ${L.num}</span>${L.codes.length ? `<span class="code-chip" title="Cambridge syllabus point this lesson covers">Syllabus ${L.codes.map(c => esc(c)).join(' · ')}</span>` : ''}<span>${L.mins} min</span><span>${esc(l.chapter || '')}</span>${Models.has(L.id) ? '<span class="live-dot">Live</span>' : ''}</div><h1>${esc(L.title)}</h1><div class="first-look"><span class="lbl">By the end</span>${esc(l.objective)}</div></header>
       <div class="sec-chips" role="group" aria-label="Jump to a section">${secs.map((s, i) => `<button type="button" class="chip" data-sec="${i + 1}">${i + 1}. ${esc(s)}</button>`).join('')}</div>
       <div id="lessonFilms"></div>${Models.list(L.id).map(m => `<div class="fig" data-fig="${m}"></div>`).join('')}
       <div class="notes">
@@ -335,16 +354,27 @@
   function vPractice(paper) {
     document.title = 'Exam practice · EcBiz Business';
     const P = Object.assign({ unit: '1', at: {}, q: '' }, store.get('biz.pr', {}));
-    view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Exam practice']])}<header class="page-head"><p class="kicker">Cambridge IGCSE Business Studies</p><h1>Exam practice</h1><p>Every practice case, in one place. Write your answers and the local AI marks them on your device using the Cambridge rules for knowledge, application, analysis and evaluation, then shows you how to reach full marks.</p></header>
+    /* A saved search (P.q) would otherwise filter/hide cases the moment the
+       practice page loads in a new session, before the student has typed
+       anything in this visit. Clear it so the first load always shows every
+       case; the student can search again if they want. */
+    P.q = '';
+    view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Exam practice']])}<header class="page-head"><p class="kicker">Cambridge IGCSE Business</p><h1>Exam practice</h1><p>Every practice case, in one place. Write your answers and the local AI marks them on your device using the Cambridge rules for knowledge, application, analysis and evaluation, then shows you how to reach full marks.</p></header>
       <div id="prBank">
       <div id="prAi"></div>
-      <div class="quiz-top pr-top"><span class="seg" id="prPaper"><a class="${paper === 1 ? 'is-on' : ''}" href="#practice">Paper 1 · 6,000 cases</a><a class="${paper === 2 ? 'is-on' : ''}" href="#practice/p2">Paper 2 · 3,000 case studies</a></span><span class="quiz-score" id="prCount"></span></div>
+      <div class="quiz-top pr-top"><span class="seg" id="prPaper"><a class="${paper === 1 ? 'is-on' : ''}" href="#practice">Paper 1 · <span id="prN1">cases</span></a><a class="${paper === 2 ? 'is-on' : ''}" href="#practice/p2">Paper 2 · <span id="prN2">case studies</span></a></span><span class="quiz-score" id="prCount"></span></div>
       ${paper === 1 ? `<div class="quiz-top"><span class="seg" id="prUnit">${SECS.map(T => `<button type="button" data-v="${T.n}" class="${T.n === P.unit ? 'is-on' : ''}">Section ${T.n}</button>`).join('')}</span></div>` : ''}
-      <div class="case-nav"><button type="button" class="chip" data-nav="-1">← Previous</button><button type="button" class="chip" data-nav="1">Next →</button><button type="button" class="chip" data-nav="r">Random case</button><span class="grow"></span><input type="search" id="prFind" placeholder="Find a case: a word or topic" aria-label="Find a case" value="${esc(P.q || '')}"></div>
-      <div id="prCase"><p class="def-wait">Loading ${paper === 1 ? '6,000 Paper 1 cases' : '3,000 Paper 2 case studies'}… The first time takes a few seconds.</p></div>
+      <div class="case-nav"><button type="button" class="chip" data-nav="-1">← Previous</button><button type="button" class="chip" data-nav="1">Next →</button><button type="button" class="chip" data-nav="r">Random case</button><span class="grow"></span><input type="search" id="prFind" placeholder="Find a case: a word or topic" aria-label="Find a case" value="${esc(P.q || '')}"><label class="pr-jump"><span>Case</span><input type="number" id="prJump" min="1" inputmode="numeric" placeholder="#" aria-label="Jump to case number"><button type="button" class="chip" data-jump-go>Go</button></label></div>
+      <div id="prCase"><p class="def-wait">Loading ${paper === 1 ? 'the Paper 1 cases' : 'the Paper 2 case studies'}… The first time takes a few seconds.</p></div>
       <div class="case-nav"><button type="button" class="chip" data-nav="-1">← Previous case</button><button type="button" class="chip" data-nav="1">Next case →</button><span class="grow"></span><a class="chip" href="#tool/mocks">Timed mock exams ${ARROW}</a></div>
       </div></div>`;
     $('#prAi').innerHTML = BizPractice.panelHtml(); cleanups.push(BizPractice.mountPanel($('#prAi')));
+    /* Headline counts come from the data files, never from a hard-coded claim. */
+    Promise.all([getJSON('paper1-index.json').catch(() => null), getJSON('paper2-index.json').catch(() => null)]).then(([i1, i2]) => {
+      const n1 = i1 && Number(i1.total), n2 = i2 && Number(i2.total);
+      if (n1 && $('#prN1')) $('#prN1').textContent = n1.toLocaleString('en-GB') + ' cases';
+      if (n2 && $('#prN2')) $('#prN2').textContent = n2.toLocaleString('en-GB') + ' case studies';
+    });
     if (paper === 1 && window.BizPastPapersMode) {
       cleanups.push(window.BizPastPapersMode.mount($('#prBank'), {
         mode: 'practice',
@@ -354,27 +384,67 @@
     }
     loadPaper(paper).then(ALL => {
       if (!location.hash.startsWith('#practice')) return;
-      let list = [], cur = null; const key = paper === 1 ? 'p1-' + P.unit : 'p2';
+      let cur = null;
       const save = () => store.set('biz.pr', P);
-      function filter() { const q = (P.q || '').toLowerCase().trim(); list = ALL.filter(s => (paper === 2 || String(s.unit).startsWith('Unit ' + P.unit + ':')) && (!q || JSON.stringify(s).toLowerCase().includes(q))); }
-      function draw() {
-        const k = paper === 1 ? 'p1-' + P.unit : 'p2'; let i = Math.min(P.at[k] || 0, Math.max(0, list.length - 1)); P.at[k] = i; save();
-        cur = list[i]; const doneN = Object.keys(store.get('biz.written', {})).length;
-        /* Paper 2's lazy bank only holds one section until loadAll() runs, so its length is not the
-           real bank size. Show the full total until the case is actually filtered. */
+      const doneN = () => Object.keys(store.get('biz.written', {})).length;
+      const countFor = () => (ALL && typeof ALL.caseCount === 'function') ? ALL.caseCount(P.unit) : Number((ALL && ALL.total) || 0);
+      /* A search still needs the whole bank; navigation by number does not. */
+      let list = null;
+      function searchList() {
         const q = (P.q || '').toLowerCase().trim();
-        const total = paper === 2 && !q && ALL && ALL.total ? ALL.total : list.length;
-        $('#prCount').innerHTML = list.length ? `Case <b>${i + 1}</b> of ${Number(total).toLocaleString('en-GB')} · ${doneN} answers marked` : '';
-        $('#prCase').innerHTML = cur ? `<div class="case-box panel"><div class="case-head"><h2>${paper === 1 ? 'Section ' + esc(P.unit) + ' case ' + (i + 1) : 'Case study ' + (i + 1)}</h2><span class="code-chip">${esc(cur.scenario_id)}</span></div>${BizPractice.setHtml(cur, paper)}</div>` : '<p class="def-wait">No cases match. Try another word.</p>';
+        if (!q) return null;
+        return (ALL.filter ? ALL.filter(s => (paper === 2 || String(s.unit).startsWith('Unit ' + P.unit + ':')) && JSON.stringify(s).toLowerCase().includes(q)) : []);
       }
-      const step = d => { const k = paper === 1 ? 'p1-' + P.unit : 'p2'; if (!list.length) return; P.at[k] = d === 'r' ? Math.random() * list.length | 0 : Math.max(0, Math.min(list.length - 1, (P.at[k] || 0) + d)); draw(); window.scrollTo({ top: $('#prPaper').getBoundingClientRect().top + scrollY - 80 }); };
-      $('.page', view).addEventListener('click', e => { const n = e.target.closest('[data-nav]'); if (n) step(n.dataset.nav === 'r' ? 'r' : +n.dataset.nav); const u = e.target.closest('#prUnit button'); if (u) { P.unit = u.dataset.v; $$('#prUnit button').forEach(b => b.classList.toggle('is-on', b === u)); filter(); draw(); } });
+      function paintCase(sc, i, n, label) {
+        $('#prCount').innerHTML = n ? `Case <b>${i + 1}</b> of ${Number(n).toLocaleString('en-GB')} · ${doneN()} answers marked` : '';
+        $('#prCase').innerHTML = sc ? `<div class="case-box panel"><div class="case-head"><h2>${label}</h2><span class="code-chip">${esc(sc.scenario_id)}</span></div>${BizPractice.setHtml(sc, paper)}</div>` : '<p class="def-wait">No cases match. Try another word.</p>';
+      }
+      function draw() {
+        const k = paper === 1 ? 'p1-' + P.unit : 'p2';
+        const q = (P.q || '').toLowerCase().trim();
+        if (q) {
+          list = searchList();
+          let i = Math.min(P.at[k] || 0, Math.max(0, (list || []).length - 1)); P.at[k] = i; save();
+          cur = list && list[i];
+          paintCase(cur, i, (list || []).length, paper === 1 ? 'Section ' + esc(P.unit) + ' case ' + (i + 1) : 'Case study ' + (i + 1));
+          return;
+        }
+        list = null;
+        const n = countFor() || 1;
+        let i = Math.min(P.at[k] || 0, Math.max(0, n - 1)); P.at[k] = i; save();
+        if (!ALL || typeof ALL.caseAt !== 'function') return;
+        ALL.caseAt(P.unit, i).then(sc => {
+          if (!location.hash.startsWith('#practice') || P.at[k] !== i) return;
+          cur = sc;
+          paintCase(sc, i, n, paper === 1 ? 'Section ' + esc(P.unit) + ' case ' + (i + 1) : 'Case study ' + (i + 1));
+        });
+      }
+      const step = d => {
+        const k = paper === 1 ? 'p1-' + P.unit : 'p2';
+        const n = list ? list.length : countFor();
+        if (!n) return;
+        P.at[k] = d === 'r' ? Math.random() * n | 0 : Math.max(0, Math.min(n - 1, (P.at[k] || 0) + d));
+        draw(); window.scrollTo({ top: $('#prPaper').getBoundingClientRect().top + scrollY - 80 });
+      };
+      const goTo = () => {
+        const box = $('#prJump'), n = list ? list.length : countFor();
+        const want = Math.max(1, Math.min(n || 1, parseInt(box.value, 10) || 1));
+        P.at[paper === 1 ? 'p1-' + P.unit : 'p2'] = want - 1; box.value = ''; draw();
+        window.scrollTo({ top: $('#prPaper').getBoundingClientRect().top + scrollY - 80 });
+      };
+      $('.page', view).addEventListener('click', e => {
+        const n = e.target.closest('[data-nav]'); if (n) step(n.dataset.nav === 'r' ? 'r' : +n.dataset.nav);
+        if (e.target.closest('[data-jump-go]')) goTo();
+        const u = e.target.closest('#prUnit button'); if (u) { P.unit = u.dataset.v; $$('#prUnit button').forEach(b => b.classList.toggle('is-on', b === u)); P.at['p1-' + P.unit] = 0; save(); draw(); }
+      });
+      const jumpBox = $('#prJump');
+      if (jumpBox) jumpBox.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); goTo(); } });
       /* A lazy-bank finish calls p2Redraw(), which fires a synthetic #prFind input event. Read the
          flag now (before the debounce) so the redraw keeps the position the navigation just set. */
-      let tmr = 0; $('#prFind').addEventListener('input', e => { const redo = !!e.__p2redo; clearTimeout(tmr); tmr = setTimeout(() => { P.q = e.target.value; const k = paper === 1 ? 'p1-' + P.unit : 'p2'; if (!redo) P.at[k] = 0; filter(); draw(); }, 250); });
+      let tmr = 0; $('#prFind').addEventListener('input', e => { const redo = !!e.__p2redo; clearTimeout(tmr); tmr = setTimeout(() => { P.q = e.target.value; const k = paper === 1 ? 'p1-' + P.unit : 'p2'; if (!redo) P.at[k] = 0; draw(); }, 250); });
       BizPractice.wire($('#prCase'), id => { if (!cur) return; const q = cur.questions.find(x => BizPractice.qid(cur, x) === id); return q && [cur, q, paper]; }, writtenDone);
       if (window.BizFlagBookmark) cleanups.push(window.BizFlagBookmark.mount($('#prCase')));
-      filter(); draw();
+      draw();
     }).catch(() => { $('#prCase').innerHTML = `<p class="def-wait">The cases did not load. Check your connection, or try again in a moment.</p>`; });
   }
 
@@ -395,7 +465,7 @@
   /* Old links looked like "open=checklist&section=3"; new ones are "checklist/3". */
   const toolName = rest => /^open=/.test(rest) ? (new URLSearchParams(rest).get('open') || 'progress') : (rest.indexOf('/') > -1 ? rest.slice(0, rest.indexOf('/')) : rest);
   const TOOL_ALIAS = { 'ai-marker': 'marker', archive: 'papers', 'chapter-sheets': 'sheets', 'boss-battle': 'boss', 'study-space': 'focus', dashboard: 'progress', mistakes: 'review' };
-  const TOOL_NAMES = ['progress', 'checklist', 'review', 'achievements', 'mocks', 'marker', 'papers', 'quiz', 'drill', 'compare', 'sheets', 'formulas', 'boss', 'focus', 'themes', 'avatar', 'info', 'export', 'sources', 'help'];
+  const TOOL_NAMES = ['progress', 'checklist', 'review', 'achievements', 'mocks', 'marker', 'papers', 'quiz', 'drill', 'compare', 'sheets', 'formulas', 'boss', 'focus', 'themes', 'info', 'export', 'sources', 'help'];
   function knownTool(name) {
     if (!name) return false;
     if (name === 'pastpapers' || OLD_TOOL[name]) return true;
@@ -436,14 +506,6 @@
       if (navCleanup) cleanups.push(navCleanup);
       return;
     }
-    if (name === 'avatar' && window.BizAvatarStudio && typeof window.BizAvatarStudio.mount === 'function') {
-      document.title = 'Avatar studio · EcBiz Business';
-      const stop = window.BizAvatarStudio.mount(view);
-      if (typeof stop === 'function') cleanups.push(stop);
-      const navCleanup = addToolsNav('avatar');
-      if (navCleanup) cleanups.push(navCleanup);
-      return;
-    }
     if (window.BizInfoPages && window.BizInfoPages.isPage(name)) {
       const stopInfo = window.BizInfoPages.mount(view, name);
       if (typeof stopInfo === 'function') cleanups.push(stopInfo);
@@ -469,7 +531,7 @@
      stays fetch-free. render() returns a cleanup function, which belongs to the router's cleanup list. */
   function vPastPapers() {
     document.title = 'Verified past papers · EcBiz Business';
-    view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['#tools', 'Tools'], ['', 'Verified past papers']])}<header class="page-head"><p class="kicker">Cambridge IGCSE Business Studies</p><h1>Verified past papers</h1><p>Real Cambridge questions with their official mark schemes. Browse by paper and session, then open a question for the case context and links to the original PDFs.</p></header><div id="pastPapers"><p class="def-wait">Loading the past papers…</p></div></div>`;
+    view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['#tools', 'Tools'], ['', 'Verified past papers']])}<header class="page-head"><p class="kicker">Cambridge IGCSE Business</p><h1>Verified past papers</h1><p>Real Cambridge questions with their official mark schemes. Browse by paper and session, then open a question for the case context and links to the original PDFs.</p></header><div id="pastPapers"><p class="def-wait">Loading the past papers…</p></div></div>`;
     if (window.BizPastPapers && typeof window.BizPastPapers.render === 'function') {
       const stop = window.BizPastPapers.render($('#pastPapers'));
       if (typeof stop === 'function') cleanups.push(stop);
@@ -506,7 +568,23 @@
       </div>
     </section>`;
   }
-  function vModels() { document.title = 'Live models · EcBiz Business'; const all = Models.all(); view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Live models']])}<header class="page-head"><h1>Live models</h1><p>All ${all.length} live models on one page. Each one turns a Business formula or diagram into something you can change.</p></header><nav class="lm-pick panel"><div class="lm-list">${all.map(m => `<button type="button" class="chip" data-jump="sim-${m.name}">${esc(m.title)}</button>`).join('')}</div></nav>${all.map(m => `<div class="sim-item" id="sim-${m.name}" data-m="${m.name}"><div></div>${m.lectures.filter(id => BY[id]).length ? `<p class="hm-note">In the notes: ${m.lectures.filter(id => BY[id]).map(id => `<a href="#${id}">${BY[id].num} · ${esc(BY[id].title)}</a>`).join(' · ')}</p>` : ''}</div>`).join('')}</div>`; Models.clear(); $$('.sim-item', view).forEach(el => Models.mount(el.dataset.m, el.firstChild)); }
+  function vModels() {
+    document.title = 'Live models · EcBiz Business';
+    const all = Models.all();
+    view.innerHTML = `<div class="page dg-page">${crumbs([['#business', 'Business'], ['', 'Live models']])}<header class="page-head"><h1>Live models</h1><p>${all.length} live models. Each one turns a Business formula or diagram into something you can change: pick one, move the controls and watch the numbers follow.</p></header>
+      <section class="dg-live panel" aria-label="Live model"><div class="dg-tabs" role="group" aria-label="Choose a live model">${all.map((m, i) => `<button type="button" class="chip${i ? '' : ' is-on'}" data-sim="${m.name}">${esc(m.title)}</button>`).join('')}</div><div class="dg-stage" id="dgStage"></div><p class="dg-used" id="dgUsed"></p></section></div>`;
+    const stage = $('#dgStage'), used = $('#dgUsed');
+    const show = name => {
+      Models.clear();
+      stage.innerHTML = '<div></div>';
+      Models.mount(name, stage.firstChild);
+      const m = all.find(x => x.name === name), ls = m.lectures.filter(id => BY[id]).slice(0, 4);
+      used.innerHTML = ls.length ? `<span>In the notes:</span> ${ls.map(id => `<a href="#${id}">${BY[id].num} · ${esc(BY[id].title)}</a>`).join('')}` : '';
+      $$('[data-sim]', view).forEach(b => b.classList.toggle('is-on', b.dataset.sim === name));
+    };
+    $('.dg-tabs', view).addEventListener('click', e => { const b = e.target.closest('[data-sim]'); if (b) show(b.dataset.sim); });
+    show(all[0].name);
+  }
   function vFilms() {
     document.title = 'Videos · EcBiz Business';
     view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Videos']])}<header class="page-head"><h1>Concept videos</h1><p><span id="vidCount">…</span> narrated, animated videos: <span id="vidTopicCount">…</span> topic videos and <span id="vidSyllabusCount">…</span> syllabus point videos, with narration and quick questions inside. Captions are available on the topic videos. Press play on any of them to watch it here.</p></header><div id="vidList"><p class="def-wait">Loading the videos…</p></div></div>`;
@@ -525,20 +603,28 @@
   function vTerms() {
     document.title = 'Key terms · EcBiz Business';
     const rows = D.glossary.slice().sort((a, b) => a.term.localeCompare(b.term)), home = g => LESSONS.find(L => L.cards.includes(g));
-    view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Key terms']])}<header class="page-head"><h1>Key terms</h1><p>All ${rows.length} glossary terms, with exam advice. Prefer cards? Try the <a href="#flashcards">flashcards</a>.</p></header><div class="filterbar"><input id="tmFilter" type="search" placeholder="Filter terms" aria-label="Filter key terms" autocomplete="off"><span class="hm-note" id="tmCount"></span></div><div class="def-list">${rows.map(g => { const L = home(g); return `<a class="def-item panel" href="${L ? '#' + L.id : '#terms'}" data-t="${esc((g.term + ' ' + g.definition).toLowerCase())}"><b>${esc(g.term)}</b><span>${esc(g.definition)}</span>${g.examAdvice ? `<span class="def-tip">${esc(g.examAdvice)}</span>` : ''}<i>${L ? L.num + ' · ' + esc(L.title) : esc(g.syllabusRef || g.unit || '')}</i></a>`; }).join('')}</div></div>`;
-    const f = $('#tmFilter'), apply = () => { const q = f.value.trim().toLowerCase(); let n = 0; $$('.def-item', view).forEach(a => { a.hidden = !!q && !a.dataset.t.includes(q); if (!a.hidden) n++; }); $('#tmCount').textContent = `${n} ${n === 1 ? 'term' : 'terms'}`; }; f.addEventListener('input', apply); apply();
-    if (window.BizLessonExtras) {
-      const stopLE = window.BizLessonExtras.mount(view, { mode: 'glossary', glossary: true, sort: true });
-      if (typeof stopLE === 'function') cleanups.push(stopLE);
-    }
+    /* One toolbar: filter, count and the A–Z sort sit on the same row, and there
+       is no "Reset lesson progress" button or empty extra panel on a glossary. */
+    view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Key terms']])}<header class="page-head"><h1>Key terms</h1><p>All ${rows.length} glossary terms, with exam advice. Prefer cards? Try the <a href="#flashcards">flashcards</a>.</p></header><div class="filterbar tm-bar"><input id="tmFilter" type="search" placeholder="Filter terms" aria-label="Filter key terms" autocomplete="off"><span class="hm-note" id="tmCount"></span><span class="seg tm-sort" id="tmSort" role="group" aria-label="Sort key terms"><button type="button" data-sort="az" class="is-on" aria-pressed="true">A–Z</button><button type="button" data-sort="za" aria-pressed="false">Z–A</button></span></div><div class="def-list">${rows.map(g => { const L = home(g); return `<a class="def-item panel" href="${L ? '#' + L.id : '#terms'}" data-t="${esc((g.term + ' ' + g.definition).toLowerCase())}"><b>${esc(g.term)}</b><span>${esc(g.definition)}</span>${g.examAdvice ? `<span class="def-tip">${esc(g.examAdvice)}</span>` : ''}<i>${L ? L.num + ' · ' + esc(L.title) : esc(g.syllabusRef || g.unit || '')}</i></a>`; }).join('')}</div></div>`;
+    const f = $('#tmFilter'), list = $('.def-list', view);
+    const apply = () => { const q = f.value.trim().toLowerCase(); let n = 0; $$('.def-item', view).forEach(a => { a.hidden = !!q && !a.dataset.t.includes(q); if (!a.hidden) n++; }); $('#tmCount').textContent = `${n} ${n === 1 ? 'term' : 'terms'}`; };
+    f.addEventListener('input', apply); apply();
+    $('#tmSort').addEventListener('click', e => {
+      const b = e.target.closest('button[data-sort]'); if (!b || !list) return;
+      const dir = b.dataset.sort === 'za' ? -1 : 1;
+      $$('#tmSort button').forEach(x => { const on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      const items = Array.prototype.slice.call(list.children);
+      items.sort((x, y) => dir * String((x.querySelector('b') || {}).textContent || '').localeCompare(String((y.querySelector('b') || {}).textContent || '')));
+      items.forEach(el => list.appendChild(el));
+    });
     if (window.BizCommandCoach) {
       const stopCC = window.BizCommandCoach.mount(view, { scope: 'terms' });
       if (typeof stopCC === 'function') cleanups.push(stopCC);
+      /* the command-word list is a chip row, so it belongs in the toolbar too */
+      const cc = $('[data-biz-command-coach-list]', view);
+      const bar = $('.tm-bar');
+      if (cc && bar) bar.appendChild(cc);
     }
-    /* Both extras append to the host. On a 275-term page that put the A-Z sort
-       and the command list below ~25,000px of cards; bring them up to the filter. */
-    const bar = $('.filterbar');
-    if (bar) $$('.ble-root, [data-biz-command-coach-list]', view).forEach(el => bar.after(el));
   }
   function cardList() {
     const seen = new Set(), out = [];
@@ -547,7 +633,7 @@
   }
   function vCards() {
     document.title = 'Flashcards · EcBiz Business';
-    cleanups.push(FreshCards.mount(view, { storeKey: 'biz.cards', kicker: 'Cambridge IGCSE Business Studies', crumbs: crumbs([['#business', 'Business'], ['', 'Flashcards']]), cards: cardList(),
+    cleanups.push(FreshCards.mount(view, { storeKey: 'biz.cards', kicker: 'Cambridge IGCSE Business', crumbs: crumbs([['#business', 'Business'], ['', 'Flashcards']]), cards: cardList(),
       decks: SECS.map(T => ({ key: 's' + T.n, label: T.title, short: 'Section ' + T.n, hue: `var(--ch${T.i})` })),
       onRecall: (c, before) => { if (before === 'new') points(1, 'Flashcard recalled', 'biz-card:' + c.id); } }));
   }
@@ -574,7 +660,13 @@
     if (!window.BizVideo) { box.innerHTML = '<p class="def-wait">The video player did not load. Reload the page to try again.</p>'; return; }
     let stop = null; const close = () => { if (stop) stop(); stop = null; box.remove(); card.hidden = false; };
     stop = window.BizVideo.mount(box, id, { onClose: close }); cleanups.push(() => { if (stop) stop(); stop = null; });
-    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    /* Scroll the player below the sticky header, never under it: the title bar
+       and the close (X) button must stay visible. block:'center' ignored the
+       sticky bar and clipped both on phones. */
+    const sticky = $('#bar');
+    const barH = (sticky && !sticky.hidden ? sticky.getBoundingClientRect().height : 0) || 0;
+    const y = box.getBoundingClientRect().top + window.scrollY - barH - 12;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
   });
 
   /* ---------- clicks ---------- */
@@ -688,6 +780,12 @@
     SEARCH = LESSONS.flatMap(L => [{ L, t: L.title, k: 0 }, ...L.raw.concepts.map(c => ({ L, t: c.lead + ': ' + plain(c.text).slice(0, 90) + '…', k: 1 })), ...L.cards.map(g => ({ L, t: g.term, k: 2 }))]).map(x => ({ ...x, hay: (x.t + ' ' + x.L.num + ' ' + x.L.sec.short).toLowerCase() }));
     $('#stagePick').innerHTML = SECS.map(T => `<a href="#${T.hash}" style="${hue(T)}"><b>Section ${T.n}</b><i>${esc(T.short)}</i></a>`).join('');
     $('#tabs').innerHTML = SECS.map(T => `<a href="#${T.hash}" style="${hue(T)}" title="${esc(T.title)}">${T.n}</a>`).join('');
+    /* B3: the hero's case counts come from the bank indexes, not from the copy. */
+    Promise.all([getJSON('paper1-index.json').catch(() => null), getJSON('paper2-index.json').catch(() => null)]).then(([i1, i2]) => {
+      const a = $('#heroP1'), b = $('#heroP2');
+      if (a && i1 && Number(i1.total)) a.textContent = Number(i1.total).toLocaleString('en-GB');
+      if (b && i2 && Number(i2.total)) b.textContent = Number(i2.total).toLocaleString('en-GB');
+    });
     addEventListener('hashchange', route); route();
     try {
       /* The header ends at Tools: no BizChrome header mount. Only the footer. */

@@ -1,0 +1,217 @@
+{
+  "schema": 1,
+  "video_id": "VID_U2_0402",
+  "scenes": {
+    "1": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Time-based pay, piece-rate, salary",
+              "s": "financial method",
+              "c": "accent"
+            },
+            {
+              "l": "Bonus, commission, profit sharing",
+              "s": "financial method",
+              "c": "accent"
+            },
+            {
+              "l": "Fringe benefits",
+              "s": "financial method",
+              "c": "accent"
+            },
+            {
+              "l": "Job enrichment, rotation, training",
+              "s": "non-financial method",
+              "c": "good"
+            },
+            {
+              "l": "Promotion, praise, employee of the month",
+              "s": "non-financial method",
+              "c": "good"
+            }
+          ],
+          "note": "Keep the two lists apart, and always say which one you are using"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "£560",
+              "l": "Time-based pay",
+              "s": "£14 × 40 hours a week",
+              "c": "accent"
+            },
+            {
+              "v": "£2,600",
+              "l": "Salary",
+              "s": "£31,200 a year ÷ 12",
+              "c": "accent2"
+            },
+            {
+              "v": "£630",
+              "l": "Piece-rate",
+              "s": "90 frames × £7",
+              "c": "good"
+            }
+          ],
+          "note": "Piece-rate pays per unit made: £7 for every frame"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "series": {
+          "series": [
+            {
+              "l": "Time-based pay",
+              "c": "accent",
+              "values": [
+                560,
+                560,
+                560
+              ]
+            },
+            {
+              "l": "Piece-rate pay",
+              "c": "good",
+              "values": [
+                420,
+                560,
+                700
+              ]
+            }
+          ],
+          "xlabels": [
+            "60 frames",
+            "80 frames",
+            "100 frames"
+          ],
+          "ymin": 0,
+          "ymax": 800,
+          "yprefix": "£",
+          "yl": "Weekly pay",
+          "xl": "Frames completed",
+          "dots": true,
+          "marks": [
+            {
+              "s": 1,
+              "i": 1,
+              "l": "Crossover at 80 frames",
+              "c": "warn",
+              "at": 0.5
+            }
+          ],
+          "note": "Past 80 frames piece-rate pays more; a slow week cuts the pay"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Bonus",
+              "v": 500,
+              "c": "accent",
+              "hl": true,
+              "sub": "for the monthly target"
+            },
+            {
+              "l": "Commission",
+              "v": 240,
+              "c": "warn",
+              "sub": "5% of £4,800 sales"
+            },
+            {
+              "l": "Profit sharing",
+              "v": 500,
+              "c": "good",
+              "sub": "£10,000 ÷ 20 staff"
+            }
+          ],
+          "prefix": "£",
+          "max": 600,
+          "note": "Three methods link extra cash to results"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Method",
+            "How the job changes"
+          ],
+          "rows": [
+            {
+              "l": "Job enrichment",
+              "cells": [
+                {
+                  "t": "Adds responsibility and variety: the wheel-builder also fits gears and checks the bike",
+                  "c": "accent",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Job rotation",
+              "cells": [
+                "Moves staff between the frame, build and service benches"
+              ]
+            },
+            {
+              "l": "Training",
+              "cells": [
+                "Raises skill and confidence"
+              ]
+            },
+            {
+              "l": "Promotion",
+              "cells": [
+                "A ladder staff can see themselves climbing"
+              ]
+            }
+          ]
+        }
+      },
+      "layout": "full"
+    },
+    "7": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "Monday",
+              "l": "Specific praise",
+              "s": "same day, say exactly what was good",
+              "c": "accent"
+            },
+            {
+              "when": "Week 2",
+              "l": "One-to-one chat",
+              "s": "short, so staff see you are listening",
+              "c": "accent2"
+            },
+            {
+              "when": "Week 4",
+              "l": "Employee of the month",
+              "s": "the team names the month's builder",
+              "c": "good"
+            }
+          ],
+          "note": "Recognition must be fair and sincere, or it backfires"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

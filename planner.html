@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Plan your revision day by day, count down to your mock exams and track how long you study. Saved in your browser, no account needed.">
+  <meta name="theme-color" content="#132c27">
+  <title>Planner | Fresh</title>
+  <link rel="icon" href="fresh.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="points.css?v=5">
+  <link rel="stylesheet" href="planner.css?v=1">
+  <link rel="stylesheet" href="revision.css?v=4">
+  <link rel="stylesheet" href="planner-start.css?v=16">
+  <!-- first visit: cover the page straight away, so the setup does not flash in after it (planner-start.js) -->
+  <script>try{var s=JSON.parse(localStorage.getItem('fresh:plan-start')||'null'),r=localStorage.getItem('fresh:revision')||'';if(!(s&&(s.done||s.skipped))&&!/"plan":\[\{/.test(r)){document.documentElement.classList.add('ps-first');setTimeout(function(){if(!window.FreshStart)document.documentElement.classList.remove('ps-first')},5000)}}catch(e){}</script>
+  <script defer src="revision-data.js?v=4"></script>
+  <script defer src="planner-syllabus.js?v=2"></script>
+  <script defer src="planner-slots.js?v=1"></script>
+  <script defer src="planner-links.js?v=3"></script>
+  <script defer src="planner-go.js?v=2"></script>
+  <script defer src="planner.js?v=5"></script>
+  <script defer src="revision.js?v=7"></script>
+  <script defer src="planner-remind.js?v=2"></script>
+  <script defer src="mock-date.js?v=1"></script>
+  <script defer src="planner-start.js?v=18"></script>
+</head>
+<body class="planner">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap topbar">
+      <a class="brand" href="./" aria-label="Fresh homepage"><img src="fresh.svg" width="36" height="36" alt=""><span>Fresh</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="./#subjects">Subjects</a>
+        <a class="nav-beyond" href="beyond/">Beyond</a>
+        <a class="nav-science" href="subjects/science.html">Science hub</a>
+        <a class="nav-planner" href="planner.html" aria-current="page">Planner<span class="nav-long">&nbsp;/ Exams</span></a>
+        <a class="nav-points" href="points.html">GIS Points</a>
+        <a href="contacts.html">About<span class="nav-long">&nbsp;us &amp; contacts</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="pl-main">
+    <div class="pl-band"><div class="wrap">
+      <div class="pl-head">
+        <div>
+          <h1>Planner</h1>
+          <p class="pl-lead">Your revision, day by day. Saved in this browser only: no account, no names.</p>
+        </div>
+        <a class="pl-home" href="./"><span aria-hidden="true">←</span> Fresh homepage</a>
+      </div>
+
+      <!-- countdown, today and progress (planner-start.js) -->
+      <div id="psBand" class="ps-band"></div>
+
+      <div class="pl-tabs" role="tablist" aria-label="Planner">
+        <button type="button" role="tab" id="tab-home" data-tab="home" aria-controls="pl-home" aria-selected="true">Overview</button>
+        <button type="button" role="tab" id="tab-revise" data-tab="revise" aria-controls="pl-revise" aria-selected="false" tabindex="-1">Schedule</button>
+        <button type="button" role="tab" id="tab-tracker" data-tab="tracker" aria-controls="pl-tracker" aria-selected="false" tabindex="-1">Timer</button>
+      </div>
+    </div></div>
+
+    <div class="wrap pl-body">
+    <!-- Overview: month calendar, the chosen day with its sessions and to-do tasks, subjects (planner-start.js) -->
+    <section id="pl-home" class="pl-panel" role="tabpanel" aria-labelledby="tab-home">
+      <div id="psHome"></div>
+      <!-- the school's mock exam dates: shown once planner.js has some -->
+      <div id="pl-exams" class="pl-card" hidden>
+        <div class="pl-row">
+          <h2>Upcoming mock exams</h2>
+          <label class="pl-yr" hidden>Year group <select id="plYear"></select></label>
+        </div>
+        <div id="plNext"></div>
+        <ul class="pl-exams" id="plExams"></ul>
+        <p class="pl-note">“Plan revision” adds a revision task to each of the three days before that exam.</p>
+      </div>
+    </section>
+
+    <!-- Revision schedule (revision.js) -->
+    <section id="pl-revise" class="pl-panel" role="tabpanel" aria-labelledby="tab-revise" hidden>
+      <div id="rvApp" class="rv-app"><p class="pl-empty">Loading the revision schedule…</p></div>
+    </section>
+
+    <!-- Study tracker -->
+    <section id="pl-tracker" class="pl-panel" role="tabpanel" aria-labelledby="tab-tracker" hidden>
+      <div class="pl-grid">
+        <div class="pl-card pl-timer">
+          <h2>Timer</h2>
+          <label for="plTSubj">Subject</label>
+          <select id="plTSubj"></select>
+          <p class="pl-clock" id="plClock" aria-live="off">00:00:00</p>
+          <div class="pl-row">
+            <button type="button" class="pl-btn" id="plStart">Start</button>
+            <button type="button" class="pl-btn pl-btn-2" id="plStop" disabled>Stop and save</button>
+          </div>
+          <p class="pl-note">The timer keeps going if you close the page.</p>
+        </div>
+        <div class="pl-card">
+          <h2>Add time yourself</h2>
+          <form id="plLog" class="pl-log">
+            <label>Subject <select id="plLSubj"></select></label>
+            <label>Date <input type="date" id="plLDate"></label>
+            <div class="pl-hm">
+              <label>Hours <input type="number" id="plH" min="0" max="24" step="1" inputmode="numeric" placeholder="0"></label>
+              <label>Minutes <input type="number" id="plM" min="0" max="59" step="5" inputmode="numeric" placeholder="45"></label>
+            </div>
+            <button type="submit" class="pl-btn">Add time</button>
+          </form>
+        </div>
+      </div>
+
+      <ul class="pl-stats">
+        <li><span>Today</span><b id="plToday">0m</b></li>
+        <li><span>This week</span><b id="plWeek">0m</b></li>
+        <li><span>Last week</span><b id="plLastWeek">0m</b></li>
+        <li><span>Streak</span><b id="plStreak">0 days</b></li>
+      </ul>
+
+      <div class="pl-grid">
+        <div class="pl-card">
+          <h2>This week</h2>
+          <ul class="pl-bars" id="plBars" role="img"></ul>
+        </div>
+        <div class="pl-card">
+          <h2>By subject, this week</h2>
+          <ul class="pl-subs" id="plSubs"></ul>
+        </div>
+      </div>
+      <div class="pl-card">
+        <h2>Recent</h2>
+        <ul class="pl-recent" id="plRecent"></ul>
+      </div>
+    </section>
+
+    <details class="pl-card pl-backup">
+      <summary>Backup and other devices</summary>
+      <p>Your planner lives in this browser only. To use it on another device, save a backup file here and load it there.</p>
+      <div class="pl-row">
+        <button type="button" class="pl-btn" id="plExport">Save a backup file</button>
+        <label class="pl-btn pl-btn-2 pl-file">Load a backup file<input type="file" id="plImport" accept=".json,application/json"></label>
+        <button type="button" class="pl-chip pl-danger" id="plClear">Clear everything</button>
+      </div>
+    </details>
+    </div>
+  </main>
+
+  <!-- First-visit setup: intro, five questions (the last is the free-days calendar), then the calendar builds (planner-start.js) -->
+  <div id="psStage" class="ps-stage" role="dialog" aria-modal="true" aria-labelledby="psTitle">
+    <div class="ps-top">
+      <span class="ps-mark"><img src="fresh.svg" width="30" height="30" alt="">Fresh Planner</span>
+      <ol class="ps-steps" id="psSteps"></ol>
+      <button type="button" class="ps-skip" id="psSkip" data-ps="skip">Skip for now</button>
+    </div>
+    <div class="ps-body" id="psBody"></div>
+  </div>
+
+  <p class="pl-toast" id="plToast" role="status" hidden></p>
+
+  <footer class="site-footer">
+    <div class="wrap footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="./" aria-label="Fresh homepage"><img src="fresh.svg" width="36" height="36" alt=""><span>Fresh</span></a>
+        <p>Revision notes, practice and GIS Points across every subject. No account needed.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="./">Homepage</a>
+        <a href="./#subjects">All subjects</a>
+        <a href="planner.html" aria-current="page">Planner / Exams</a>
+        <a href="contacts.html">About us &amp; contacts</a>
+        <a href="privacy.html#progress">Privacy notice</a>
+      </nav>
+    </div>
+    <div class="wrap footer-base">
+      <span>Fresh · Independent IGCSE revision</span>
+      <a href="#main">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

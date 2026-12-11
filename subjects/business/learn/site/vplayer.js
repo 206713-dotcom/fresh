@@ -140,7 +140,7 @@
       c.fillStyle = cutCol(col); c.fillRect(-s * .22, s * .24, s * .44, s * .56); c.fillRect(-s * .7, s * .1, s * .32, s * .3); c.fillRect(s * .38, s * .1, s * .32, s * .3);
     },
     pin: function (c, s, col) { c.fillStyle = col; c.beginPath(); c.arc(0, -s * .3, s * .62, Math.PI * .82, Math.PI * 2.18); c.lineTo(0, s * .92); c.closePath(); c.fill(); c.fillStyle = cutCol(col); c.beginPath(); c.arc(0, -s * .3, s * .24, 0, 6.283); c.fill(); },
-    coinF: function (c, s, col) { c.fillStyle = col; c.beginPath(); c.arc(0, 0, s, 0, 6.283); c.fill(); c.strokeStyle = cutCol(col); c.lineWidth = s * .1; c.beginPath(); c.arc(0, 0, s * .74, 0, 6.283); c.stroke(); rawText(c, "$", 0, s * .06, Math.round(s * 1.15), cutCol(col), 900, "center"); },
+    coinF: function (c, s, col) { c.fillStyle = col; c.beginPath(); c.arc(0, 0, s, 0, 6.283); c.fill(); c.strokeStyle = cutCol(col); c.lineWidth = s * .1; c.beginPath(); c.arc(0, 0, s * .74, 0, 6.283); c.stroke(); rawText(c, "£", 0, s * .06, Math.round(s * 1.15), cutCol(col), 900, "center"); },
     tools: function (c, s, col) { c.strokeStyle = col; c.lineWidth = s * .24; c.lineCap = "round"; c.beginPath(); c.moveTo(-s * .8, s * .8); c.lineTo(s * .45, -s * .45); c.stroke(); c.fillStyle = col; c.beginPath(); c.arc(s * .58, -s * .58, s * .4, 0, 6.283); c.fill(); c.fillStyle = cutCol(col); c.beginPath(); c.arc(s * .7, -s * .7, s * .16, 0, 6.283); c.fill(); },
     star: function (c, s, col) { c.fillStyle = col; c.beginPath(); for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? s * .45 : s; c.lineTo(Math.cos(a) * r, Math.sin(a) * r); } c.closePath(); c.fill(); },
     truckF: function (c, s, col) { c.fillStyle = col; rr(c, -s, -s * .55, s * 1.25, s * 1.05, s * .12); c.fill(); rr(c, s * .3, -s * .15, s * .7, s * .65, s * .14); c.fill(); c.fillStyle = cutCol(col); c.fillRect(s * .45, -s * .02, s * .3, s * .22); c.fillStyle = col; c.beginPath(); c.arc(-s * .5, s * .62, s * .24, 0, 6.283); c.arc(s * .62, s * .62, s * .24, 0, 6.283); c.fill(); c.fillStyle = cutCol(col); c.beginPath(); c.arc(-s * .5, s * .62, s * .1, 0, 6.283); c.arc(s * .62, s * .62, s * .1, 0, 6.283); c.fill(); },
@@ -189,8 +189,8 @@
     return ["bulbF", "chartF", "people", "gearF", "globeF"][i % 5];
   }
   var CYCLE5 = ["accent", "good", "warn", "accent2", "bad"];
-  function money(v) { var s = Math.abs(v) >= 1000 ? Math.abs(v).toLocaleString("en-US") : String(Math.abs(v)); return (v < 0 ? "-" : "") + "$" + s; }
-  function usd(v) { return "$" + v.toLocaleString("en-US"); }
+  function money(v) { var s = Math.abs(v) >= 1000 ? Math.abs(v).toLocaleString("en-US") : String(Math.abs(v)); return (v < 0 ? "-" : "") + "£" + s; }
+  function usd(v) { return "£" + v.toLocaleString("en-US"); }
   function wfBars(steps, fmt, extra) { var o = { steps: steps, fmt: fmt }; if (extra) for (var k in extra) o[k] = extra[k]; return { wf: o }; }
   function splitHead(s) { var m = String(s).match(/^([^:]{2,34}):\s*(.+)$/); return m ? { h: m[1], b: m[2] } : { h: "", b: String(s) }; }
   function fade(c, a, fn) { if (a <= 0) return; c.save(); c.globalAlpha *= Math.min(1, a); fn(); c.restore(); }
@@ -239,56 +239,143 @@
     vals.forEach(function (d) { mx = Math.max(mx, d.v); mn = Math.min(mn, d.v); });
     var span = mx - mn || 1, Tp = R.y + 60, B = R.y + R.h - 56, Hh = B - Tp, zero = Tp + mx / span * Hh, bw = Math.min(110, (R.w - 60) / n - 30), gap = (R.w - 60 - bw * n) / n;
     if (mn < 0) { c.fillStyle = hexA(P.bad, .07); c.fillRect(R.x + 30, zero, R.w - 30, B - zero + 10); }
-    line(c, R.x + 30, zero, R.x + R.w, zero, hexA(P.ink, .6), 2); T(c, "$0", R.x + 24, zero - 12, 13, P.muted, 700, "right");
+    line(c, R.x + 30, zero, R.x + R.w, zero, hexA(P.ink, .6), 2); T(c, "£0", R.x + 24, zero - 12, 13, P.muted, 700, "right");
     vals.forEach(function (d, i) {
       var a = stage(p, i, n), x = R.x + 40 + gap / 2 + i * (bw + gap), h = Math.abs(d.v) / span * Hh * a, col = d.v < 0 ? P.bad : P.good;
       var y = d.v >= 0 ? zero - h : zero;
       if (h > .5) { c.fillStyle = barFill(c, x, y, bw, h, col); rr(c, x, y, bw, h, 8); c.fill(); }
-      fade(c, a * 1.5, function () { T(c, (d.v < 0 ? "-$" : "$") + Math.abs(d.v / 1000) + "k", x + bw / 2, d.v >= 0 ? y - 16 : y + h + 16, 18, P.ink, 850, "center"); });
+      fade(c, a * 1.5, function () { T(c, (d.v < 0 ? "-£" : "£") + Math.abs(d.v / 1000) + "k", x + bw / 2, d.v >= 0 ? y - 16 : y + h + 16, 18, P.ink, 850, "center"); });
       T(c, d.l, x + bw / 2, R.y + R.h - 14, 14, P.muted, 750, "center");
     });
     if (o.note) T(c, o.note, R.x + R.w / 2, R.y + 18, 16, P.warn, 800, "center", R.w - 20);
   }
 
-  /* break-even chart: fixed cost fc, variable cost $2, price $6, output 0..1,000 loaves */
+  /* break-even chart: fixed cost fc, variable cost vc a unit, price pr a unit, output 0..maxQ.
+     Options: fc, vc, pr, maxQ, maxV, cur, unit, xlabel, ylabel, static, zones, zoneLabels, profit, mos, actualQ. */
   function dBreakEven(c, R, p, o) {
-    var fc = o.fc || 2000, vc = 2, pr = 6, maxQ = 1000, maxV = Math.max(6000, fc * 3), L = R.x + 74, Rr = R.x + R.w - 14, Tp = R.y + 36, B = R.y + R.h - 58;
-    function X(q) { return L + q / maxQ * (Rr - L); } function Y(v) { return B - v / maxV * (B - Tp); }
-    for (var g = 0; g <= maxV / 1000; g++) { line(c, L, Y(g * 1000), Rr, Y(g * 1000), hexA(P.ink, .08), 1); T(c, "$" + g + "k", L - 10, Y(g * 1000), 12, P.muted, 600, "right"); }
-    for (var q = 0; q <= 1000; q += 250) T(c, q, X(q), B + 18, 12, P.muted, 600, "center");
-    line(c, L, Tp, L, B, P.ink, 2); line(c, L, B, Rr, B, P.ink, 2);
-    T(c, "Loaves sold (output)", (L + Rr) / 2, B + 42, 14, P.muted, 700, "center");
-    T(c, "Costs and revenue ($)", L, Tp - 16, 14, P.muted, 700, "left");
-    var all = o.static, bq = fc / (pr - vc);
+    var fc = o.fc != null ? o.fc : 2000, vc = o.vc != null ? o.vc : 2, pr = o.pr != null ? o.pr : 6;
+    var maxQ = o.maxQ || 1000, maxV = o.maxV || Math.max(6000, fc * 3);
+    var cur = o.cur || "£", unit = o.unit || "loaves";
+    var L = R.x + 92, Rr = R.x + R.w - 16, Tp = R.y + 42, B = R.y + R.h - 68;
+    var bq = fc / (pr - vc), brev = bq * pr, all = !!o.static;
+    function X(q) { return L + q / maxQ * (Rr - L); }
+    function Y(v) { return B - v / maxV * (B - Tp); }
+    function tag(txt, x, y, col, al) {
+      setFont(c, 16, 850);
+      var w = c.measureText(txt).width + 18, h = 26, tx = al === "right" ? x - w : al === "center" ? x - w / 2 : x;
+      c.fillStyle = P.panel; rr(c, tx, y - h / 2, w, h, 9); c.fill();
+      if (col) { c.strokeStyle = hexA(col, .5); c.lineWidth = 1.5; c.stroke(); }
+      T(c, txt, tx + w / 2, y, 16, col || P.ink, 850, "center");
+    }
+    var yStep = maxV >= 10000 ? maxV / 4 : 1000;
+    for (var gv = 0; gv <= maxV + 1; gv += yStep) {
+      line(c, L, Y(gv), Rr, Y(gv), hexA(P.ink, .08), 1);
+      T(c, yStep >= 1000 ? cur + Math.round(gv / 1000) + "k" : cur + Math.round(gv), L - 12, Y(gv), 16, P.muted, 700, "right");
+    }
+    for (var q = 0; q <= 4; q++) T(c, Math.round(maxQ * q / 4).toLocaleString("en-US"), X(maxQ * q / 4), B + 20, 16, P.muted, 700, "center");
+    line(c, L, Tp - 6, L, B, P.ink, 2); line(c, L, B, Rr, B, P.ink, 2);
+    T(c, o.xlabel || ("Output (" + unit + ")"), (L + Rr) / 2, B + 46, 16, P.muted, 700, "center", Rr - L);
+    T(c, o.ylabel || ("Costs and revenue (" + cur + ")"), L, Tp - 26, 16, P.muted, 700, "left", Rr - L);
+    c.save(); c.beginPath(); c.rect(L + 1, Tp - 8, Rr - L - 1, B - Tp + 8); c.clip();
     function seg(a, b, f, col) {
       var t = all ? 1 : ease(p * 3 - f); if (t <= 0) return;
       line(c, X(a[0]), Y(a[1]), X(a[0] + (b[0] - a[0]) * t), Y(a[1] + (b[1] - a[1]) * t), col, 5);
     }
-    if (all || p > .55) fade(c, all ? .18 : ease((p - .55) * 4) * .18, function () {
-      c.fillStyle = P.good; c.beginPath(); c.moveTo(X(bq), Y(bq * pr)); c.lineTo(X(maxQ), Y(pr * maxQ)); c.lineTo(X(maxQ), Y(fc + vc * maxQ)); c.closePath(); c.fill();
-      c.fillStyle = P.bad; c.beginPath(); c.moveTo(X(0), Y(fc)); c.lineTo(X(bq), Y(bq * pr)); c.lineTo(X(0), Y(0)); c.closePath(); c.fill();
+    if (o.zones !== false && (all || p > .55)) fade(c, all ? .18 : ease((p - .55) * 4) * .18, function () {
+      c.fillStyle = P.good; c.beginPath(); c.moveTo(X(bq), Y(brev)); c.lineTo(X(maxQ), Y(pr * maxQ)); c.lineTo(X(maxQ), Y(fc + vc * maxQ)); c.closePath(); c.fill();
+      c.fillStyle = P.bad; c.beginPath(); c.moveTo(X(0), Y(fc)); c.lineTo(X(bq), Y(brev)); c.lineTo(X(0), Y(0)); c.closePath(); c.fill();
     });
     seg([0, fc], [maxQ, fc], 0, P.muted);
     seg([0, fc], [maxQ, fc + vc * maxQ], .7, P.warn);
     seg([0, 0], [maxQ, pr * maxQ], 1.4, P.good);
-    T(c, "Fixed cost $" + fc.toLocaleString("en-US"), X(30), Y(fc) + 18, 13, P.muted, 800, "left");
-    T(c, "Total cost", X(maxQ) - 8, Y(fc + vc * maxQ) - 18, 14, P.warn, 850, "right");
-    T(c, "Revenue", X(maxQ) - 8, Y(pr * maxQ) + 16, 14, P.good, 850, "right");
+    if (all || p > .6) fade(c, all ? 1 : ease((p - .6) * 4), function () {
+      tag("Fixed cost " + cur + fc.toLocaleString("en-US"), X(maxQ * .04), Y(fc) + 22, P.muted, "left");
+      tag("Total cost", X(maxQ) - 6, Y(fc + vc * maxQ) - 22, P.warn, "right");
+      tag("Revenue", X(maxQ) - 6, Y(pr * maxQ) + 22, P.good, "right");
+    });
+    if (o.zoneLabels && (all || p > .55)) fade(c, all ? 1 : ease((p - .55) * 4), function () {
+      var ql = bq * .36, yl = (fc + vc * ql + pr * ql) / 2;
+      var qm = bq + (maxQ - bq) * .52, ym = (pr * qm + fc + vc * qm) / 2;
+      [["LOSS", X(ql), Y(yl), P.bad], ["PROFIT", X(qm), Y(ym), P.good]].forEach(function (z) {
+        setFont(c, 24, 900);
+        var zw = c.measureText(z[0]).width + 22;
+        c.fillStyle = P.panel; rr(c, z[1] - zw / 2, z[2] - 17, zw, 34, 10); c.fill();
+        T(c, z[0], z[1], z[2], 24, z[3], 900, "center");
+      });
+    });
     if (all || p > .55) fade(c, all ? 1 : ease((p - .55) * 4), function () {
-      line(c, X(bq), Y(bq * pr), X(bq), B, P.accent, 2, [6, 5]); line(c, L, Y(bq * pr), X(bq), Y(bq * pr), P.accent, 2, [6, 5]);
-      dot(c, X(bq), Y(bq * pr), 13, hexA(P.accent, .3)); dot(c, X(bq), Y(bq * pr), 8, P.accent);
-      T(c, "Break-even: " + bq + " loaves, $" + (bq * pr).toLocaleString("en-US"), X(bq) + 18, Y(bq * pr) + 32, 15, P.accent, 850, "left");
+      line(c, X(bq), Y(brev), X(bq), B, P.accent, 2, [6, 5]); line(c, L, Y(brev), X(bq), Y(brev), P.accent, 2, [6, 5]);
+      dot(c, X(bq), Y(brev), 13, hexA(P.accent, .3)); dot(c, X(bq), Y(brev), 8, P.accent);
+      tag("Break-even: " + bq.toLocaleString("en-US") + " " + unit + ", " + cur + brev.toLocaleString("en-US"), X(bq) + 16, Y(brev) + 32, P.accent, "left");
     });
-    if (o.profit && p > .3) fade(c, ease((p - .3) * 3), function () {
-      line(c, X(1000) - 24, Y(6000), X(1000) - 24, Y(4000), P.good, 6);
-      T(c, "Profit $2,000", X(1000) - 38, Y(5000), 16, P.good, 850, "right");
+    if (o.profit && (all || p > .3)) fade(c, ease((p - .3) * 3), function () {
+      var q = o.profitQ || maxQ, tc = fc + vc * q, rev = pr * q;
+      line(c, X(q), Y(tc), X(q), Y(rev), P.good, 6);
+      line(c, X(q) - 12, Y(tc), X(q) + 12, Y(tc), P.good, 6);
+      line(c, X(q) - 12, Y(rev), X(q) + 12, Y(rev), P.good, 6);
+      tag("Profit " + cur + (rev - tc).toLocaleString("en-US"), X(q) - 18, Y((tc + rev) / 2), P.good, "right");
     });
-    if (o.mos && p > .3) fade(c, ease((p - .3) * 3), function () {
-      line(c, X(700), B, X(700), Y(4200), P.accent2, 2, [6, 5]);
-      arrow(c, X(bq), B - 24, X(700), B - 24, P.accent2, 4);
-      T(c, "Margin of safety: 200 loaves", X(600), B - 44, 15, P.accent2, 850, "center");
-      T(c, "Actual 700", X(700), B + 30, 13, P.accent2, 800, "center");
+    if (o.mos && (all || p > .3)) fade(c, ease((p - .3) * 3), function () {
+      var aq = o.actualQ || Math.round(bq * 1.4), ay = B - 34;
+      line(c, X(aq), B, X(aq), Y(pr * aq), P.accent2, 2, [6, 5]);
+      arrow(c, X(bq), ay, X(aq), ay, P.accent2, 4); arrow(c, X(aq), ay, X(bq), ay, P.accent2, 4);
+      tag("Margin of safety: " + (aq - bq).toLocaleString("en-US") + " " + unit, (X(bq) + X(aq)) / 2, B - 64, P.accent2, "center");
+      tag("Actual " + aq.toLocaleString("en-US"), X(aq), Y(pr * aq) - 22, P.accent2, "center");
     });
+    c.restore();
+  }
+
+  /* a small break-even chart for the "testing decisions" scene: base point ghosted, new point solid */
+  function beMini(c, x, y, w, h, o) {
+    var fc = o.fc, vc = o.vc, pr = o.pr, maxQ = o.maxQ, maxV = o.maxV, cur = o.cur || "£";
+    var L = x + 54, Rr = x + w - 10, Tp = y + 24, B = y + h - 34;
+    function X(q) { return L + q / maxQ * (Rr - L); }
+    function Y(v) { return B - v / maxV * (B - Tp); }
+    var bq = fc / (pr - vc), brev = bq * pr;
+    for (var g = 0; g <= 2; g++) line(c, L, Y(maxV * g / 2), Rr, Y(maxV * g / 2), hexA(P.ink, .08), 1);
+    line(c, L, Tp - 4, L, B, P.ink, 2); line(c, L, B, Rr, B, P.ink, 2);
+    T(c, "0", L, B + 18, 16, P.muted, 700, "center");
+    T(c, maxQ.toLocaleString("en-US"), Rr, B + 18, 16, P.muted, 700, "right");
+    T(c, cur + "0", L - 8, B, 16, P.muted, 700, "right");
+    T(c, cur + Math.round(maxV / 1000) + "k", L - 8, Tp, 16, P.muted, 700, "right");
+    c.save(); c.beginPath(); c.rect(L + 1, Tp - 6, Rr - L - 1, B - Tp + 6); c.clip();
+    line(c, X(0), Y(fc), X(maxQ), Y(fc), P.muted, 4);
+    line(c, X(0), Y(fc), X(maxQ), Y(fc + vc * maxQ), P.warn, 4);
+    line(c, X(0), Y(0), X(maxQ), Y(pr * maxQ), P.good, 4);
+    if (o.baseQ) {
+      c.strokeStyle = hexA(P.muted, .85); c.lineWidth = 2; c.beginPath(); c.arc(X(o.baseQ), Y(o.baseV), 7, 0, 6.283); c.stroke();
+      T(c, "was " + o.baseQ.toLocaleString("en-US"), X(o.baseQ) + 11, Y(o.baseV) + 2, 16, P.muted, 700, "left");
+    }
+    line(c, X(bq), Y(brev), X(bq), B, P.accent, 2, [5, 4]);
+    dot(c, X(bq), Y(brev), 10, hexA(P.accent, .3)); dot(c, X(bq), Y(brev), 6, P.accent);
+    var txt = bq.toLocaleString("en-US") + " bottles";
+    setFont(c, 16, 850);
+    var tw = c.measureText(txt).width + 14, tx = X(bq) + 10;
+    if (tx + tw > Rr - 4) tx = X(bq) - 10 - tw;
+    c.fillStyle = hexA(P.panel, .94); rr(c, tx, Y(brev) - 34, tw, 24, 8); c.fill();
+    T(c, txt, tx + tw / 2, Y(brev) - 22, 16, P.accent, 850, "center");
+    c.restore();
+  }
+  function dBreakEvenMoves(c, R, p, o) {
+    var fc = o.fc || 24000, vc = o.vc || 9, pr = o.pr || 15, cur = o.cur || "£";
+    var gap = 22, w = (R.w - gap) / 2, y = R.y + 46, h = R.h - 116;
+    T(c, "Each change moves the lines", R.x + R.w / 2, R.y + 10, 20, P.ink, 850, "center", R.w - 20);
+    var panels = [
+      { x: R.x, t: "Raise the price to " + cur + "21", fc: fc, pr: 21, mv: 126000, note: "Contribution " + cur + "12: break-even 2,000" },
+      { x: R.x + w + gap, t: "Cut fixed costs to " + cur + "18,000", fc: 18000, pr: pr, mv: 90000, note: "Contribution " + cur + "6: break-even 3,000" }
+    ];
+    panels.forEach(function (pn, i) {
+      var t = stage(p, i, 2);
+      fade(c, t, function () {
+        c.save(); c.translate(0, (1 - t) * 14);
+        cardBox(c, pn.x, y - 8, w, h + 8, C(i ? "warn" : "accent"), 20);
+        T(c, pn.t, pn.x + w / 2, y + 18, 18, P.ink, 850, "center", w - 24);
+        beMini(c, pn.x + 6, y + 38, w - 12, h - 78, { fc: pn.fc, vc: vc, pr: pn.pr, maxQ: 6000, maxV: pn.mv, cur: cur, baseQ: 4000, baseV: 60000 });
+        T(c, pn.note, pn.x + w / 2, y + h - 18, 16, i ? P.warn : P.good, 850, "center", w - 24);
+        c.restore();
+      });
+    });
+    T(c, "Lower variable costs would lift contribution again", R.x + R.w / 2, R.y + R.h - 6, 16, P.muted, 700, "center", R.w - 20);
   }
 
   /* balance scale for the statement of financial position */
@@ -400,22 +487,34 @@
       });
       if (i < n - 1) fade(c, t, function () { arrow(c, x + w + 8, y + 95, x + w + gap - 8, y + 95, hexA(P.ink, .6), 3); });
     });
-    if (o.note) T(c, o.note, R.x + R.w / 2, R.y + R.h - 20, 16, P.warn, 800, "center", R.w - 20);
+    if (o.note) noteText(c, o.note, R.x + R.w / 2, R.y + R.h - 20, R.w - 20, P.warn);
   }
 
-  /* pyramid (Maslow) levels bottom -> top */
-  function dPyramid(c, R, p, o) {
-    var n = o.levels.length, bh = (R.h - 30) / n, cx = R.x + R.w / 2;
+  /* pyramid (Maslow) levels bottom -> top; the level being spoken is outlined */
+  function dPyramid(c, R, p, o, spoken) {
+    var n = o.levels.length, bh = (R.h - 34) / n, cx = R.x + R.w / 2;
+    var hit = -1, s = String(spoken || "").toLowerCase();
     o.levels.forEach(function (lv, i) {
-      var t = stage(p, i, n), yb = R.y + R.h - 10 - i * bh, yt = yb - bh + 5, wb = R.w * (1 - i / n) * .96, wt = R.w * (1 - (i + 1) / n) * .96, col = C(lv.c);
+      if (hit >= 0 || !s) return;
+      var key = String(lv.l || "").toLowerCase().split(/\s+/)[0].replace(/[^a-z\-]/g, "");
+      if (key.length > 4 && s.indexOf(key) >= 0) hit = i;
+    });
+    var active = hit >= 0 ? hit : Math.min(n - 1, Math.floor(p * n));
+    /* A small flat top keeps the self-actualisation label readable (a true apex squeezes it). */
+    var topW = .20;
+    o.levels.forEach(function (lv, i) {
+      var t = stage(p, i, n), yb = R.y + R.h - 12 - i * bh, yt = yb - bh + 5;
+      var wb = R.w * (topW + (1 - topW) * (1 - i / n)) * .96, wt = R.w * (topW + (1 - topW) * (1 - (i + 1) / n)) * .96;
+      var col = C(lv.c), on = i === active && t > .35;
       fade(c, t, function () {
         c.save(); c.translate(0, (1 - t) * 16);
         var g = c.createLinearGradient(cx - wb / 2, 0, cx + wb / 2, 0);
         g.addColorStop(0, hexA(col, .8)); g.addColorStop(.5, col); g.addColorStop(1, hexA(col, .8));
         c.fillStyle = g; c.beginPath(); c.moveTo(cx - wb / 2, yb); c.lineTo(cx + wb / 2, yb); c.lineTo(cx + wt / 2, yt); c.lineTo(cx - wt / 2, yt); c.closePath(); c.fill();
-        var top = i === n - 1, my = top ? yb - (yb - yt) * .3 : (yb + yt) / 2, mw = Math.max(90, (top ? wb * .62 : (wb + wt) / 2) - 24);
-        T(c, lv.l, cx, my - 10, 18, DARK, 850, "center", mw);
-        T(c, lv.s, cx, my + 13, 12, DARK, 700, "center", mw);
+        if (on) { c.strokeStyle = P.ink; c.lineWidth = 3; c.lineJoin = "round"; c.stroke(); }
+        var my = (yb + yt) / 2, mw = Math.max(120, (wb + wt) / 2 - 18);
+        T(c, lv.l, cx, my - 10, 18, DARK, on ? 900 : 850, "center", mw);
+        T(c, lv.s, cx, my + 13, 16, DARK, 700, "center", mw);
         c.restore();
       });
     });
@@ -529,7 +628,7 @@
   function dLiability(c, R, p, o) {
     var cy = R.y + R.h / 2 - 34, bx = R.x + R.w * .56, t = ease(p * 2);
     box(c, bx, cy - 104, 270, 208, hexA(C("accent"), .14), C("accent"), 20); T(c, o.biz, bx + 135, cy - 76, 16, C("accent"), 850, "center", 250);
-    pic(c, "factory", bx + 135, cy - 8, 34, C("accent")); T(c, "Business debts: $100,000", bx + 135, cy + 74, 15, P.bad, 850, "center", 250);
+    pic(c, "factory", bx + 135, cy - 8, 34, C("accent")); T(c, "Business debts: £100,000", bx + 135, cy + 74, 15, P.bad, 850, "center", 250);
     for (var i = 0; i < o.owners; i++) {
       var oy = cy - (o.owners - 1) * 56 + i * 112, ox = R.x + 84;
       dot(c, ox, oy - 10, 34, hexA(P.warn, .15)); pic(c, "person", ox, oy - 10, 22, C("warn")); T(c, o.ownerLabel, ox, oy + 40, 13, P.muted, 700, "center", 150);
@@ -709,8 +808,8 @@
     cardBox(c, cx - 196, R.y + R.h - 146, 392, 106, C("warn"), 20); pic(c, "factory", cx - 134, R.y + R.h - 93, 26, C("warn"));
     T(c, "Subsidiary", cx + 30, R.y + R.h - 110, 20, P.muted, 800, "center"); T(c, "Vantara Assembly Works", cx + 30, R.y + R.h - 74, 20, P.ink, 900, "center", 250);
     fade(c, t, function () {
-      arrow(c, cx - 90, R.y + 134, cx - 90, R.y + R.h - 154, C("good"), 8); T(c, "$2m capital flows down", cx - 114, R.y + R.h / 2, 22, C("good"), 900, "right");
-      arrow(c, cx + 90, R.y + R.h - 154, cx + 90, R.y + 134, C("warn"), 8); T(c, "$600,000 profit returns", cx + 114, R.y + R.h / 2, 22, C("warn"), 900, "left");
+      arrow(c, cx - 90, R.y + 134, cx - 90, R.y + R.h - 154, C("good"), 8); T(c, "£2m capital flows down", cx - 114, R.y + R.h / 2, 22, C("good"), 900, "right");
+      arrow(c, cx + 90, R.y + R.h - 154, cx + 90, R.y + 134, C("warn"), 8); T(c, "£600,000 profit returns", cx + 114, R.y + R.h / 2, 22, C("warn"), 900, "left");
     });
   }
 
@@ -842,17 +941,677 @@
     });
   }
 
+  /* ================================================================ the visual kit (opt-in)
+     Every diagram below is reached only when a video's own data/video-visuals/<ID>.json
+     asks for it, so the 86 existing videos keep exactly the picture they had before.
+     Text never drops below the 16px legibility floor, every label is measured before
+     it is drawn, and all reveal timing comes from the scene progress p (never a clock),
+     so 1x and 1.5x playback look the same. */
+
+  /* plain declarative number formatting for data files (no functions in JSON) */
+  function numFmt(v, o) {
+    o = o || {};
+    if (typeof v === "string") return v;
+    var n = Number(v) || 0, d = o.decimals || 0, neg = n < 0;
+    var fixed = d ? Math.abs(n).toFixed(d) : String(Math.round(Math.abs(n)));
+    var parts = fixed.split(".");
+    if (o.thousands !== false) parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    var s = (neg ? "-" : "") + parts.join(".");
+    return (o.prefix || "") + s + (o.suffix || "");
+  }
+  function niceMax(v) {
+    v = Math.abs(Number(v) || 0);
+    if (v <= 0) return 1;
+    var p = Math.pow(10, Math.floor(Math.log(v) / Math.LN10)), m = v / p;
+    var step = m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10;
+    return step * p;
+  }
+  function fitSize(c, s, maxW, size, min, wt) {
+    var z = size;
+    setFont(c, z, wt || 800);
+    while (z > min && c.measureText(String(s)).width > maxW) { z -= 1; setFont(c, z, wt || 800); }
+    return z;
+  }
+  /* wrap, then shrink the type until the text fits the given number of lines (never below min) */
+  function fitLines(c, str, maxW, maxLines, maxSize, minSize, wt) {
+    var size = maxSize, ls = [];
+    for (; size >= minSize; size -= 1) {
+      ls = wrap(c, String(str), maxW, size, wt || 750);
+      if (ls.length <= maxLines) break;
+    }
+    if (size < minSize) size = minSize;
+    return { size: size, lines: ls.slice(0, maxLines) };
+  }
+  function blockH(nl, size, sub) { return nl * (size + 4) + (sub ? 20 : 0); }
+  /* a takeaway line under a diagram: wraps to two lines instead of squashing the type */
+  function noteText(c, s, cx, y, maxW, col) {
+    if (!s) return;
+    var ls = wrap(c, String(s), maxW, 16, 800).slice(0, 2);
+    var top = y - (ls.length - 1) * 20;
+    ls.forEach(function (t, i) { T(c, t, cx, top + i * 20, 16, col || P.warn, 800, "center", maxW); });
+  }
+  function drawBlock(c, ls, x, cy, w, size, col, wt, al, sub, subCol) {
+    var h = blockH(ls.length, size, sub), y = cy - h / 2 + size * .78;
+    ls.forEach(function (s, i) { T(c, s, x, y + i * (size + 4), size, col, wt, al, w); });
+    if (sub) T(c, sub, x, y + ls.length * (size + 4) + 2, 16, subCol || P.muted, 650, al, w);
+  }
+
+  /* horizontal bars: a ranked, labelled comparison (market share, costs, sales) */
+  /* { items:[{l, v, sub?, c?, hl?}], max?, prefix?, suffix?, decimals?, note?, ref?:{v,l}, labelW? } */
+  function dHBars(c, R, p, o) {
+    var items = o.items || [], n = items.length;
+    if (!n) return;
+    var maxv = Number(o.max) || 0, i;
+    for (i = 0; i < n; i++) maxv = Math.max(maxv, Math.abs(Number(items[i].v) || 0));
+    maxv = maxv || 1;
+    var noteH = o.note ? 42 : 0;
+    var labelW = Math.min(o.labelW || 220, R.w * .4);
+    var x0 = R.x + labelW + 16, x1 = R.x + R.w - 92;
+    var top = R.y + 16, bottom = R.y + R.h - 12 - noteH;
+    var rowH = Math.min(n <= 2 ? 132 : 84, (bottom - top) / n), span = rowH * n;
+    top += Math.max(0, (bottom - top - span) / 2);
+    c.fillStyle = hexA(P.ink, .06); rr(c, x0, top + 4, x1 - x0, span - 8, 10); c.fill();
+    if (o.ref) {
+      var rx = x0 + Math.min(1, Math.abs(Number(o.ref.v) || 0) / maxv) * (x1 - x0);
+      line(c, rx, top - 4, rx, top + span + 4, P.warn, 2, [7, 5]);
+      T(c, o.ref.l, rx, top - 18, 16, P.warn, 800, "center", 220);
+    }
+    items.forEach(function (d, k) {
+      var y = top + k * rowH, cy = y + rowH / 2, t = stage(p, k, n);
+      var col = C(d.c || CYCLE5[k % 5]), val = Number(d.v) || 0;
+      fade(c, t, function () {
+        var lf = fitLines(c, d.l, labelW - 10, 2, 18, 16, d.hl ? 850 : 750);
+        drawBlock(c, lf.lines, R.x, cy, labelW - 10, lf.size, d.hl ? P.ink : P.ink, d.hl ? 850 : 750, "left", d.sub, P.muted);
+      });
+      var bh = Math.max(22, Math.min(38, rowH * .42));
+      var bw = Math.max(4, Math.abs(val) / maxv * (x1 - x0) * ease(Math.min(1, t * 1.15)));
+      c.fillStyle = hexA(P.ink, .1); rr(c, x0, cy - bh / 2, x1 - x0, bh, bh / 2); c.fill();
+      if (bw > 2) { c.fillStyle = barFill(c, x0, cy - bh / 2, bw, bh, col); rr(c, x0, cy - bh / 2, bw, bh, bh / 2); c.fill(); }
+      if (d.hl && bw > 2) { c.strokeStyle = P.ink; c.lineWidth = 2; rr(c, x0, cy - bh / 2, bw, bh, bh / 2); c.stroke(); }
+      if (t > .4) fade(c, (t - .4) / .6, function () {
+        T(c, numFmt(val, o), x1 + 14, cy, fitSize(c, numFmt(val, o), 84, 20, 16, 850), d.hl ? col : P.ink, 850, "left", 84);
+      });
+    });
+    if (o.note) noteText(c, o.note, R.x + R.w / 2, R.y + R.h - 16, R.w - 20, P.warn);
+  }
+
+  /* real-axis line chart with a legend and annotations (trends, cash flow, sales) */
+  /* { series:[{l, c?, dash?, delay?, values:[..]}], xlabels:[..], ymax?, ymin?,
+       yprefix?, ysuffix?, ydecimals?, xl?, yl?, values?:false, marks:[{s,i,l,c?,dy?}], note? } */
+  function dSeries(c, R, p, o) {
+    var series = o.series || [], xs = o.xlabels || o.x || [], n = xs.length, i, k;
+    if (!series.length || n < 2) return;
+    var all = [];
+    for (i = 0; i < series.length; i++) for (k = 0; k < series[i].values.length; k++) all.push(Number(series[i].values[k]) || 0);
+    var mn = o.ymin != null ? o.ymin : 0, mx = o.ymax != null ? o.ymax : niceMax(Math.max.apply(null, all));
+    if (mx <= mn) mx = mn + 1;
+    var yTitleH = o.yl ? 30 : 0, legendH = series.length > 1 ? 28 : 0;
+    var L = R.x + 70, Rr = R.x + R.w - 18, Tp = R.y + 10 + yTitleH + legendH + 8, B = R.y + R.h - (o.note ? 74 : 50);
+    function X(j) { return L + (j / (n - 1)) * (Rr - L); }
+    function Y(v) { return B - (Math.max(mn, Math.min(mx, v)) - mn) / (mx - mn) * (B - Tp); }
+    for (var g = 0; g <= 4; g++) {
+      var gv = mn + (mx - mn) * g / 4;
+      line(c, L, Y(gv), Rr, Y(gv), hexA(P.ink, .07), 1);
+      T(c, numFmt(gv, { prefix: o.yprefix, suffix: o.ysuffix, decimals: o.ydecimals }), L - 12, Y(gv), 16, P.muted, 700, "right");
+    }
+    line(c, L, Tp - 6, L, B, P.ink, 2); line(c, L, B, Rr, B, P.ink, 2);
+    if (o.yl) T(c, o.yl, R.x, R.y + 12, 17, P.ink, 800, "left", Rr - L);
+    if (o.xl) T(c, o.xl, R.x, B + 42, 16, P.muted, 700, "left", Rr - L);
+    var lx = R.x;
+    for (i = 0; i < series.length && series.length > 1; i++) {
+      var lc = C(series[i].c || CYCLE5[i % 5]);
+      c.fillStyle = lc; rr(c, lx, R.y + 8 + yTitleH, 18, 8, 4); c.fill();
+      setFont(c, 16, 800);
+      T(c, series[i].l || "", lx + 25, R.y + 13 + yTitleH, 16, P.muted, 800, "left");
+      lx += c.measureText(series[i].l || "").width + 46;
+    }
+    setFont(c, 16, 700);
+    var widest = 0;
+    xs.forEach(function (s) { widest = Math.max(widest, c.measureText(String(s)).width); });
+    var every = Math.max(1, Math.ceil((widest + 16) / Math.max(1, (Rr - L) / (n - 1))));
+    xs.forEach(function (s, j) { if (j % every === 0 || j === n - 1) T(c, s, X(j), B + 20, 16, P.muted, 700, "center", 120); });
+    series.forEach(function (sv, si) {
+      var col = C(sv.c || CYCLE5[si % 5]), t = ease(Math.min(1, p * 2.6 - (sv.delay || si * .12)));
+      if (t <= 0) return;
+      var lastJ = (n - 1) * t, whole = Math.floor(lastJ), frac = lastJ - whole;
+      c.save(); c.lineJoin = "round"; c.lineCap = "round"; if (sv.dash) c.setLineDash([10, 7]);
+      for (var pass = 0; pass < 2; pass++) {
+        c.strokeStyle = pass ? col : hexA(col, .2); c.lineWidth = pass ? 4 : 12; c.beginPath();
+        for (var j = 0; j <= whole; j++) {
+          var vx = X(j), vy = Y(Number(sv.values[j]) || 0);
+          if (j) c.lineTo(vx, vy); else c.moveTo(vx, vy);
+        }
+        if (frac > 0 && whole + 1 < n) {
+          var a0 = Number(sv.values[whole]) || 0, a1 = Number(sv.values[whole + 1]) || 0;
+          c.lineTo(X(whole + 1), Y(a0 + (a1 - a0) * frac));
+        }
+        c.stroke();
+      }
+      c.restore();
+      if (o.dots && t > .98) for (var dj = 0; dj < n; dj++) dot(c, X(dj), Y(Number(sv.values[dj]) || 0), 5, col);
+      if (t > .97 && o.values !== false && series.length <= 2) {
+        var lv = Number(sv.values[n - 1]) || 0;
+        T(c, numFmt(lv, { prefix: o.yprefix, suffix: o.ysuffix, decimals: o.ydecimals }), Rr, Y(lv) - 18, 16, col, 850, "right", 130);
+      }
+    });
+    (o.marks || []).forEach(function (m) {
+      var s = series[m.s || 0]; if (!s || m.i == null) return;
+      var mv = Number(s.values[m.i]) || 0, col = C(m.c || s.c || "accent"), mw = 200;
+      setFont(c, 16, 850);
+      var lw = Math.min(mw - 10, c.measureText(String(m.l || "")).width);
+      var lx = Math.max(L + lw / 2, Math.min(Rr - lw / 2, X(m.i)));
+      if (p > (m.at == null ? 0 : m.at)) fade(c, ease((p - (m.at == null ? 0 : m.at)) * 4), function () {
+        dot(c, X(m.i), Y(mv), 12, hexA(col, .3)); dot(c, X(m.i), Y(mv), 7, col);
+        T(c, m.l, lx, Math.max(Tp + 12, Math.min(B - 12, Y(mv) + (m.dy || -24))), 16, col, 850, "center", lw + 6);
+      });
+    });
+    if (o.note) noteText(c, o.note, R.x + R.w / 2, R.y + R.h - 14, R.w - 20, P.warn);
+  }
+
+  /* comparison table: first column is the row label, one column per option */
+  /* { cols:["Criterion","Site A","Site B"], rows:[{l, cells:["£450k",{t:"Low",c:"good",hl:true}]}], note? } */
+  function dMatrix(c, R, p, o) {
+    var cols = (o.cols || []).map(function (x) { return typeof x === "string" ? { h: x } : x; });
+    var rows = o.rows || [], nC = cols.length, nR = rows.length;
+    if (nC < 2 || !nR) return;
+    var noteH = o.note ? 42 : 0;
+    var firstW = Math.min(o.firstW || 250, R.w * .36), colW = (R.w - firstW) / (nC - 1);
+    var headH = 52, rowH = Math.min(92, (R.h - 16 - noteH - headH) / nR);
+    var top = R.y + 10 + Math.max(0, (R.h - 16 - noteH - (headH + rowH * nR)) / 2);
+    fade(c, ease(p * 3), function () { c.fillStyle = hexA(P.accent, .13); rr(c, R.x, top, R.w, headH, 12); c.fill(); });
+    T(c, cols[0].h || "", R.x + 18, top + headH / 2, 17, P.muted, 800, "left", firstW - 32);
+    cols.forEach(function (cl, j) {
+      if (!j) return;
+      var cx = R.x + firstW + (j - .5) * colW, col = C(cl.c || "accent");
+      T(c, cl.h || "", cx, top + headH / 2, fitSize(c, cl.h || "", colW - 18, 18, 16, 850), col, 850, "center", colW - 18);
+    });
+    rows.forEach(function (r, i) {
+      var y = top + headH + i * rowH, t = stage(p, i, nR);
+      if (i % 2 === 0) { c.fillStyle = hexA(P.ink, .035); c.fillRect(R.x, y, R.w, rowH); }
+      line(c, R.x, y + rowH, R.x + R.w, y + rowH, hexA(P.ink, .1), 1);
+      fade(c, t, function () {
+        var lf = fitLines(c, r.l, firstW - 28, 2, 18, 16, 800);
+        drawBlock(c, lf.lines, R.x + 18, y + rowH / 2, firstW - 34, lf.size, P.ink, 800, "left");
+        (r.cells || []).forEach(function (cell, j) {
+          var obj = typeof cell === "string" ? { t: cell } : (cell || {}), cx = R.x + firstW + (j + .5) * colW;
+          var col = obj.c ? C(obj.c) : P.ink;
+          if (obj.hl) {
+            fade(c, Math.min(1, t * 1.3), function () {
+              c.fillStyle = hexA(obj.c ? C(obj.c) : P.accent, .18);
+              rr(c, cx - colW / 2 + 8, y + 8, colW - 16, rowH - 16, 10); c.fill();
+            });
+          }
+          var cf = fitLines(c, obj.t || "", colW - 26, 2, 17, 16, obj.hl ? 850 : 700);
+          drawBlock(c, cf.lines, cx, y + rowH / 2, colW - 26, cf.size, col, obj.hl ? 850 : 700, "center");
+        });
+      });
+    });
+    if (o.note) noteText(c, o.note, R.x + R.w / 2, R.y + R.h - 14, R.w - 20, P.warn);
+  }
+
+  /* big-number tiles: three or four figures at a glance */
+  /* { items:[{v, l, s?, c?, delta?}], note? } */
+  function dStat(c, R, p, o) {
+    var items = o.items || [], n = items.length;
+    if (!n) return;
+    var noteH = o.note ? 42 : 0, cols = n === 3 ? 3 : n <= 2 ? n : 2, rows2 = Math.ceil(n / cols), gap = 20;
+    var w = (R.w - gap * (cols - 1)) / cols;
+    var h = Math.min(300, (R.h - 18 - noteH - gap * (rows2 - 1)) / rows2);
+    var top = R.y + 9 + Math.max(0, (R.h - 18 - noteH - (h * rows2 + gap * (rows2 - 1))) / 2);
+    items.forEach(function (it, i) {
+      var cc = i % cols, rw = Math.floor(i / cols), x = R.x + cc * (w + gap), y = top + rw * (h + gap);
+      var t = stage(p, i, n), col = C(it.c || CYCLE5[i % 5]);
+      fade(c, t, function () {
+        c.save(); c.translate(0, (1 - t) * 14);
+        cardBox(c, x, y, w, h, col, 20);
+        var vs = fitSize(c, String(it.v), w - 48, 62, 28, 900);
+        T(c, String(it.v), x + w / 2, y + h * .38, vs, col, 900, "center", w - 38);
+        lines(c, it.l, x + w / 2, y + h * .62, w - 44, 19, P.ink, 800, "center", 2);
+        if (it.s) T(c, it.s, x + w / 2, y + h - 24, 16, P.muted, 650, "center", w - 36);
+        if (it.delta) T(c, it.delta, x + w - 18, y + 20, 16, C(it.deltac || (it.c === "bad" ? "bad" : "good")), 850, "right", w / 2);
+        c.restore();
+      });
+    });
+    if (o.note) noteText(c, o.note, R.x + R.w / 2, R.y + R.h - 14, R.w - 20, P.warn);
+  }
+
+  /* timeline: dated milestones on a rail */
+  /* { items:[{when, l, s?, c?}], note? } */
+  function dTimeline(c, R, p, o) {
+    var items = o.items || [], n = items.length;
+    if (!n) return;
+    var noteH = o.note ? 38 : 0, gap = 18, w = (R.w - gap * (n - 1)) / n;
+    var lfs = items.map(function (it) { return fitLines(c, it.l, w - 28, 3, 20, 16, 850); });
+    var sfs = items.map(function (it) { return it.s ? fitLines(c, it.s, w - 32, 3, 17, 16, 650) : null; });
+    var inner = 0;
+    lfs.forEach(function (lf, k) { inner = Math.max(inner, lf.lines.length * (lf.size + 4) + (sfs[k] ? 10 + sfs[k].lines.length * (sfs[k].size + 4) : 0)); });
+    var h = Math.min(230, Math.max(120, inner + 76), R.y + R.h - noteH - 12 - (R.y + 132));
+    /* centre the rail + card block so a short timeline does not hug the header */
+    var off = Math.max(0, (R.h - noteH - 12 - (h + 78)) / 2);
+    var railY = R.y + 34 + off, cardY = railY + 44;
+    line(c, R.x + 12, railY, R.x + R.w - 12, railY, hexA(P.ink, .2), 3);
+    items.forEach(function (it, i) {
+      var cx = R.x + w / 2 + i * (w + gap), t = stage(p, i, n), col = C(it.c || CYCLE5[i % 5]);
+      fade(c, t, function () {
+        dot(c, cx, railY, 12, col);
+        dot(c, cx, railY, 5, DARK);
+        T(c, it.when, cx, railY - 26, 17, col, 850, "center", w - 8);
+        cardBox(c, cx - w / 2, cardY, w, h, col, 16);
+        var lf = lfs[i], sf = sfs[i];
+        var total = lf.lines.length * (lf.size + 4) + (sf ? 10 + sf.lines.length * (sf.size + 4) : 0);
+        var y = cardY + (h - total) / 2 + lf.size * .78;
+        lf.lines.forEach(function (ln, j) { T(c, ln, cx, y + j * (lf.size + 4), lf.size, P.ink, 850, "center", w - 28); });
+        if (sf) sf.lines.forEach(function (ln, j) { T(c, ln, cx, y + lf.lines.length * (lf.size + 4) + 10 + j * (sf.size + 4), sf.size, P.muted, 650, "center", w - 32); });
+      });
+      if (i) fade(c, t, function () {
+        var px = R.x + w / 2 + (i - 1) * (w + gap), mx = (px + cx) / 2;
+        line(c, mx - 9, railY - 7, mx, railY, hexA(P.ink, .5), 2);
+        line(c, mx - 9, railY + 7, mx, railY, hexA(P.ink, .5), 2);
+      });
+    });
+    if (o.note) noteText(c, o.note, R.x + R.w / 2, R.y + R.h - 14, R.w - 20, P.warn);
+  }
+
+  /* ================================================================ the numbered-list family
+     Every list scene (the old `flow` and `reveal` diagrams) is drawn by this one family, so the
+     number, the title, the subtitle and the tag can never collide. The geometry contract:
+       - the number owns a fixed-width slot and never shrinks; the text block starts at least
+         LIST_GAP px after the circle's edge, so a title can never creep under the circle;
+       - the text block is a min-width-0 column: it wraps inside its own width and never pushes
+         the slot, at 1280 px and at 360 px alike (the canvas scales, the geometry does not);
+       - wherever a rail is drawn, the rail, the dots and the badge centres share one x, and
+         every badge sits exactly on its row's vertical centre;
+       - cards keep a visible gap between them and the down-chevron lives in that gap, never on
+         a card border.
+     Seven treatments. The treatment is picked per scene from the scene's own content (item
+     count, frame width, a stable hash of the scene id) and then de-duplicated against the
+     previous scene, so two neighbouring scenes never share a look and a scene never changes
+     look between renders or between 1x and 1.5x. Only `cards` draws a box: about one scene in
+     five, down from every one of them. */
+  var LIST_GAP = 22;         /* circle edge -> first letter (16..24 px by design) */
+  var LIST_RAIL = 24;        /* rail x, measured from R.x */
+  var LIST_R = 17;           /* number circle radius */
+  var LIST_TAG = 150;        /* widest tag column */
+  var LIST_SUB = 18;         /* the T() legibility floor: nothing renders smaller */
+
+  /* one item shape for both authored diagrams: flow.steps and reveal.items */
+  function listItems(o) {
+    var raw = (o && (o.steps || o.items)) || [], out = [], i;
+    for (i = 0; i < raw.length; i++) {
+      var it = raw[i] || {};
+      out.push({ l: it.l || it.t || "", s: it.s || "", tag: it.tag || "", c: it.c || "" });
+    }
+    return out;
+  }
+  function listHash(s) {
+    var h = 2166136261, i;
+    s = String(s);
+    for (i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = (h * 16777619) >>> 0; }
+    return h >>> 0;
+  }
+  /* the treatments a list may take; `cards` is the only one that draws a box */
+  function listPool(n, full) {
+    var p = ["plain", "stair", "focus"];
+    if (n >= 4) p.push("twocol");
+    if (n <= 4) { p.push("rail"); if (full) p.push("chain"); }
+    p.push("cards", "plain", "stair");
+    if (n >= 4) p.push("twocol");
+    return p;
+  }
+  function listPick(seed, n, full) {
+    var p = listPool(n, full);
+    return p[listHash(seed) % p.length];
+  }
+  /* pick while avoiding the previous scene's look and, when the next scene is an authored
+     vertical chain, the card look that scene is written for */
+  function listPickAvoid(seed, n, full, a, b) {
+    var all = listPool(n, full), p = [], i;
+    for (i = 0; i < all.length; i++) if (all[i] !== a && all[i] !== b) p.push(all[i]);
+    if (!p.length) p = all;
+    return p[listHash(seed) % p.length];
+  }
+  /* the next treatment in the pool that is not `cur`, so neighbours never match */
+  function listNext(cur, seed, n, full) {
+    var p = listPool(n, full), k = p.indexOf(cur);
+    if (k < 0) k = listHash(seed) % p.length;
+    for (var j = 1; j <= p.length; j++) { var c2 = p[(k + j) % p.length]; if (c2 !== cur) return c2; }
+    return cur;
+  }
+  function listTagW(c, items, max) {
+    var w = 0, i;
+    setFont(c, LIST_SUB, 850);
+    for (i = 0; i < items.length; i++) if (items[i].tag) w = Math.max(w, Math.min(max, c.measureText(items[i].tag).width));
+    return w ? w + 14 : 0;
+  }
+  /* the largest common title size whose tallest block still fits maxH. Subtitles sit on the
+     18 px floor, so the size difference and the muted colour carry the hierarchy. */
+  function listPlan(c, items, tw, maxH, tMax) {
+    var i, t, tl, sl, out, need, ok, lf, sf, h, nl, ns;
+    for (t = tMax || 24; t >= 18; t -= 2) {
+      for (tl = 3; tl >= 1; tl--) {
+        for (sl = 3; sl >= 1; sl--) {
+          out = []; need = 0; ok = true;
+          for (i = 0; i < items.length; i++) {
+            /* never accept a size that would drop a word: count the real wrapped lines first */
+            nl = wrap(c, items[i].l, tw, t, 850).length;
+            ns = items[i].s ? wrap(c, items[i].s, tw, LIST_SUB, 650).length : 0;
+            if (nl > tl || ns > sl) { ok = false; break; }
+            lf = { size: t, lines: wrap(c, items[i].l, tw, t, 850) };
+            sf = ns ? { size: LIST_SUB, lines: wrap(c, items[i].s, tw, LIST_SUB, 650) } : null;
+            h = lf.lines.length * (lf.size + 5) + (sf ? 4 + sf.lines.length * (sf.size + 4) : 0);
+            if (h > maxH) { ok = false; break; }
+            if (h > need) need = h;
+            out.push({ lf: lf, sf: sf, h: h });
+          }
+          if (ok) return { rows: out, need: need, size: t };
+        }
+      }
+    }
+    /* nothing fits: the smallest legal type, every word kept, height reported honestly */
+    out = []; need = 0;
+    for (i = 0; i < items.length; i++) {
+      var ll = wrap(c, items[i].l, tw, 18, 850), ls = items[i].s ? wrap(c, items[i].s, tw, 18, 650) : [];
+      h = ll.length * 23 + (ls.length ? 4 + ls.length * 22 : 0);
+      out.push({ lf: { size: 18, lines: ll }, sf: ls.length ? { size: 18, lines: ls } : null, h: h });
+      if (h > need) need = h;
+    }
+    return { rows: out, need: need, size: 18 };
+  }
+  /* On a narrow column a right-hand tag steals the room the title needs, so the tag drops
+     under the subtitle instead. Returns the reserved width, whether it hangs below, and the
+     extra height that costs. */
+  function listTagPlan(c, items, wTot, max) {
+    var tw = listTagW(c, items, max);
+    if (tw && wTot - tw < 300) return { tagW: 0, below: true, extra: 22 };
+    return { tagW: tw, below: false, extra: 0 };
+  }
+  function listRowH(row, it, tagBelow) { return row.h + ((it.tag && tagBelow) ? 22 : 0); }
+  /* one row's text block: x = left edge of the column, cy = vertical centre, tw = title width,
+     tagW = the width reserved to its right (0 = draw the tag under the subtitle instead) */
+  function listDraw(c, row, it, x, cy, tw, col, tagW, tagBelow) {
+    var lf = row.lf, sf = row.sf, j;
+    var hh = listRowH(row, it, tagBelow), y = cy - hh / 2 + lf.size * .78;
+    for (j = 0; j < lf.lines.length; j++) T(c, lf.lines[j], x, y + j * (lf.size + 5), lf.size, P.ink, 850, "left", tw);
+    var yy = y + lf.lines.length * (lf.size + 5) + 4;
+    if (sf) for (j = 0; j < sf.lines.length; j++) T(c, sf.lines[j], x, yy + j * (sf.size + 4), sf.size, P.muted, 650, "left", tw);
+    if (!it.tag) return;
+    if (tagBelow) T(c, it.tag, x, yy + (sf ? sf.lines.length * (sf.size + 4) : 0) + 9, LIST_SUB, col, 850, "left", tw);
+    else if (tagW) T(c, it.tag, x + tw + tagW, y, LIST_SUB, col, 850, "right", tagW - 4);
+  }
+
+  /* 1. cards: the reference look. Number on the rail, generous padding, tag on the right,
+     a chevron in the gap between cards. The only treatment that draws a box. */
+  function listCards(c, R, p, items, o, active, seed) {
+    var n = items.length, noteH = o.note ? 36 : 0;
+    var gap = 12, avail = R.h - 10 - noteH;
+    var rowH = Math.max(46, Math.min(124, (avail - gap * (n - 1)) / n));
+    var totalH = rowH * n + gap * (n - 1);
+    var top = R.y + 5 + Math.max(0, (avail - totalH) / 2);
+    var railX = R.x + LIST_RAIL;
+    var cardX = railX + LIST_R + 7, cardW = R.x + R.w - cardX - 2;
+    var padL = 16, padR = 18, wTot = cardW - padL - padR;
+    var tp = listTagPlan(c, items, wTot, LIST_TAG), tagW = tp.tagW;
+    var plan = listPlan(c, items, wTot - tagW, rowH - 16 - tp.extra, 22);
+    var style = seed % 3, rad = [10, 14, 18][style];
+    var c0 = top + rowH / 2, c1 = top + (n - 1) * (rowH + gap) + rowH / 2;
+    line(c, railX, c0, railX, c1, hexA(P.ink, .14), 3);
+    line(c, railX, c0, railX, c0 + (c1 - c0) * Math.min(1, (active + .5) / n), P.accent, 3);
+    items.forEach(function (it, i) {
+      var y = top + i * (rowH + gap), cy = y + rowH / 2, t = stage(p, i, n), on = i === active;
+      var col = C(it.c || CYCLE5[i % 5]);
+      fade(c, t, function () {
+        c.save(); c.translate((1 - t) * 14, 0);
+        if (style === 0) box(c, cardX, y, cardW, rowH, hexA(col, on ? .17 : .07), on ? col : hexA(col, .3), rad);
+        else if (style === 1) box(c, cardX, y, cardW, rowH, hexA(P.panel, .95), on ? col : hexA(P.ink, .12), rad);
+        else {
+          box(c, cardX, y, cardW, rowH, hexA(P.panel, .95), hexA(P.ink, on ? .2 : .09), rad);
+          c.fillStyle = on ? col : hexA(col, .5); rr(c, cardX + 1, y + 9, 5, rowH - 18, 3); c.fill();
+        }
+        listDraw(c, plan.rows[i], it, cardX + padL, cy, wTot - tagW, col, tagW, tp.below);
+        c.restore();
+      });
+      fade(c, t, function () { badge(c, railX, cy, LIST_R, col, i + 1, 16); });
+      if (i < n - 1) fade(c, t, function () {
+        var gy = y + rowH + gap / 2;
+        line(c, railX - 5, gy - 5, railX, gy, hexA(P.ink, .55), 2);
+        line(c, railX + 5, gy - 5, railX, gy, hexA(P.ink, .55), 2);
+      });
+    });
+  }
+
+  /* 2. plain: no box at all. Big numerals, hairline dividers, an accent tick on the live row. */
+  function listPlain(c, R, p, items, o, active) {
+    var n = items.length, noteH = o.note ? 34 : 0;
+    var gap = 8, avail = R.h - 8 - noteH;
+    var rowH = (avail - gap * (n - 1)) / n;
+    var numX = R.x + 46, textX = R.x + 68;
+    var wTot = R.x + R.w - textX - 10;
+    var tp = listTagPlan(c, items, wTot, LIST_TAG), tagW = tp.tagW;
+    var plan = listPlan(c, items, wTot - tagW, rowH - 14 - tp.extra, 24);
+    items.forEach(function (it, i) {
+      var y = R.y + 4 + i * (rowH + gap), cy = y + rowH / 2, t = stage(p, i, n), on = i === active;
+      var col = C(it.c || CYCLE5[i % 5]);
+      if (i < n - 1) line(c, R.x + 4, y + rowH + gap / 2, R.x + R.w - 6, y + rowH + gap / 2, hexA(P.ink, .1), 1);
+      fade(c, t, function () {
+        c.save(); c.translate((1 - t) * 12, 0);
+        if (on) { c.fillStyle = col; rr(c, R.x + 2, cy - 13, 4, 26, 2); c.fill(); }
+        T(c, String(i + 1), numX, cy, Math.max(24, Math.min(42, rowH * .58)), on ? col : hexA(col, .42), 900, "right", 44);
+        listDraw(c, plan.rows[i], it, textX, cy, wTot - tagW, col, tagW, tp.below);
+        c.restore();
+      });
+    });
+  }
+
+  /* 3. stair: a stepped staircase. Each row is indented a little further, joined by a thin
+     riser and a chevron, so the order is read from the shape rather than a box. */
+  function listStair(c, R, p, items, o, active) {
+    var n = items.length, noteH = o.note ? 34 : 0;
+    var gap = 10, avail = R.h - 10 - noteH;
+    var rowH = (avail - gap * (n - 1)) / n;
+    var step = n > 1 ? Math.min(30, (R.w * .13) / (n - 1)) : 0;
+    var wMin = R.x + R.w - (R.x + 6 + (n - 1) * step + 20) - 8;
+    var tp = listTagPlan(c, items, wMin, LIST_TAG), tagW = tp.tagW;
+    var plan = listPlan(c, items, wMin - tagW, rowH - 14 - tp.extra, 22);
+    items.forEach(function (it, i) {
+      var x = R.x + 6 + i * step, y = R.y + 5 + i * (rowH + gap), cy = y + rowH / 2;
+      var t = stage(p, i, n), on = i === active, col = C(it.c || CYCLE5[i % 5]);
+      var textX = x + 20, wTot = R.x + R.w - textX - 8;
+      fade(c, t, function () {
+        c.save(); c.translate((1 - t) * 12, 0);
+        c.fillStyle = on ? col : hexA(col, .45);
+        rr(c, x, cy - rowH / 2 + 7, 4, rowH - 14, 2); c.fill();
+        listDraw(c, plan.rows[i], it, textX, cy, wTot - tagW, col, tagW, tp.below);
+        c.restore();
+      });
+      if (i < n - 1) fade(c, t, function () {
+        var ry = y + rowH + gap / 2, nx = x + step;
+        line(c, x + 2, y + rowH + 1, x + 2, ry, hexA(P.ink, .18), 2);
+        line(c, x + 2, ry, nx + 2, ry, hexA(P.ink, .18), 2);
+        line(c, nx - 3, ry - 5, nx + 2, ry, hexA(P.ink, .45), 2);
+        line(c, nx + 7, ry - 5, nx + 2, ry, hexA(P.ink, .45), 2);
+      });
+    });
+  }
+
+  /* 4. twocol: a two-column compare, read left to right, split by a dashed rule. */
+  function listTwoCol(c, R, p, items, o, active) {
+    var n = items.length, noteH = o.note ? 34 : 0;
+    var rows = Math.ceil(n / 2), gap = 10, avail = R.h - 10 - noteH;
+    var rowH = (avail - gap * (rows - 1)) / rows;
+    var colW = (R.w - 56) / 2, wTot = colW - 50;
+    var tp = listTagPlan(c, items, wTot, LIST_TAG), tagW = tp.tagW;
+    var plan = listPlan(c, items, wTot - tagW, rowH - 14 - tp.extra, 22);
+    var divX = R.x + colW + 28;
+    line(c, divX, R.y + 8, divX, R.y + R.h - 8 - noteH, hexA(P.ink, .14), 2, [8, 7]);
+    items.forEach(function (it, i) {
+      var x = R.x + (i % 2) * (colW + 56), rw = Math.floor(i / 2);
+      var y = R.y + 5 + rw * (rowH + gap), cy = y + rowH / 2;
+      var t = stage(p, i, n), on = i === active, col = C(it.c || CYCLE5[i % 5]);
+      fade(c, t, function () {
+        c.save(); c.translate(0, (1 - t) * 12);
+        badge(c, x + 16, cy, 15, col, i + 1, 16);
+        listDraw(c, plan.rows[i], it, x + 48, cy, wTot - tagW, col, tagW, tp.below);
+        c.restore();
+      });
+    });
+  }
+
+  /* 5. rail: a horizontal timeline. One rail, the numbers on it, the text hanging below. */
+  function listRail(c, R, p, items, o, active) {
+    var n = items.length, noteH = o.note ? 30 : 0;
+    var gap = 18, colW = (R.w - gap * (n - 1)) / n;
+    var tw = colW - 12, avail = R.h - 8 - noteH;
+    var plan = listPlan(c, items, tw, avail - 78, 22);
+    var off = Math.max(0, (avail - (78 + plan.need)) / 2);
+    var railY = R.y + 30 + off, textTop = railY + 26;
+    var cx0 = R.x + colW / 2, cxN = R.x + colW / 2 + (n - 1) * (colW + gap);
+    line(c, cx0, railY, cxN, railY, hexA(P.ink, .16), 3);
+    line(c, cx0, railY, cx0 + (cxN - cx0) * Math.min(1, (active + .5) / n), railY, P.accent, 3);
+    items.forEach(function (it, i) {
+      var cx = R.x + colW / 2 + i * (colW + gap), t = stage(p, i, n), on = i === active;
+      var col = C(it.c || CYCLE5[i % 5]);
+      fade(c, t, function () {
+        c.save(); c.translate(0, (1 - t) * 12);
+        if (on) dot(c, cx, railY, 20, hexA(col, .2));
+        badge(c, cx, railY, 16, col, i + 1, 16);
+        listDraw(c, plan.rows[i], it, cx - colW / 2 + 5, textTop + listRowH(plan.rows[i], it, true) / 2, tw, col, 0, true);
+        c.restore();
+      });
+    });
+  }
+
+  /* 6. chain: arrows and flow with no boxes: numbered chips, an arrow into the next one. */
+  function listChain(c, R, p, items, o, active) {
+    var n = items.length, noteH = o.note ? 30 : 0;
+    var gap = 46, colW = (R.w - gap * (n - 1)) / n;
+    var tw = colW - 12, avail = R.h - 8 - noteH;
+    var plan = listPlan(c, items, tw, avail - 92, 22);
+    var off = Math.max(0, (avail - (92 + plan.need)) / 2);
+    var chipY = R.y + 36 + off, textTop = chipY + 34;
+    items.forEach(function (it, i) {
+      var cx = R.x + colW / 2 + i * (colW + gap), t = stage(p, i, n), on = i === active;
+      var col = C(it.c || CYCLE5[i % 5]);
+      if (i < n - 1) fade(c, t, function () {
+        arrow(c, cx + 26, chipY, cx + colW / 2 + gap - 22, chipY, hexA(P.ink, .45), 3);
+      });
+      fade(c, t, function () {
+        c.save(); c.translate(0, (1 - t) * 12);
+        box(c, cx - 21, chipY - 21, 42, 42, on ? col : hexA(P.panel, .95), on ? col : hexA(col, .55), 11, true);
+        T(c, String(i + 1), cx, chipY + 1, 18, on ? DARK : col, 900, "center");
+        listDraw(c, plan.rows[i], it, cx - colW / 2 + 5, textTop + listRowH(plan.rows[i], it, true) / 2, tw, col, 0, true);
+        c.restore();
+      });
+    });
+  }
+
+  /* 7. focus: a big-number highlight with the rest small. Row centres are fixed, so the live
+     row only changes size: nothing moves, nothing replays. */
+  function listFocus(c, R, p, items, o, active) {
+    var n = items.length, noteH = o.note ? 34 : 0;
+    var gap = 8, avail = R.h - 8 - noteH;
+    var rowH = (avail - gap * (n - 1)) / n;
+    var numX = R.x + 46, textX = R.x + 70;
+    var wTot = R.x + R.w - textX - 10;
+    var tp = listTagPlan(c, items, wTot, 140), tagW = tp.tagW;
+    var small = listPlan(c, items, wTot - tagW, rowH - 10 - tp.extra, 22);
+    var big = listPlan(c, [items[active]], wTot - tagW, rowH - 10 - tp.extra, 28);
+    items.forEach(function (it, i) {
+      var y = R.y + 4 + i * (rowH + gap), cy = y + rowH / 2, t = stage(p, i, n), on = i === active;
+      var col = C(it.c || CYCLE5[i % 5]);
+      fade(c, t, function () {
+        var ns = on ? Math.max(26, Math.min(58, rowH * .5)) : 24;
+        T(c, String(i + 1), numX, cy, ns, on ? col : hexA(col, .38), 900, "right", 46);
+        listDraw(c, on ? big.rows[0] : small.rows[i], it, textX, cy, wTot - tagW, col, tagW, tp.below);
+      });
+    });
+  }
+
+  /* Safety net for content no scene has ever carried: if six long items still do not fit a
+     single column at the 18px floor, the rows would have to overlap to be drawn at all. Plain
+     is the widest column of the seven, so "plain does not fit" means none of them do, and the
+     two-column treatment halves the row count and does. Never fires on the real 200 scenes. */
+  function listSingleOverflows(c, items, o, R, n) {
+    var noteH = o.note ? 34 : 0, gap = 8, avail = R.h - 8 - noteH;
+    var rowH = (avail - gap * (n - 1)) / n;
+    var wTot = R.x + R.w - (R.x + 68) - 10;
+    var tp = listTagPlan(c, items, wTot, LIST_TAG);
+    var room = rowH - 14 - tp.extra;
+    return listPlan(c, items, wTot - tp.tagW, room, 24).need > room + .5;
+  }
+  /* the dispatcher: one list, one treatment, chosen once and never re-animated */
+  function listScene(c, R, p, items, o, layout, seed) {
+    var n = items.length;
+    if (!n) return;
+    var active = Math.min(n - 1, Math.floor(p * (n + .35)));
+    var v = layout || listPick(n + ":" + Math.round(R.w), n, R.w > 1000);
+    if (v === "twocol" && n < 4) v = "plain";
+    if ((v === "rail" || v === "chain") && n > 4) v = "plain";
+    if (v !== "twocol" && n >= 4 && listSingleOverflows(c, items, o, R, n)) v = "twocol";
+    if (v === "cards") listCards(c, R, p, items, o, active, seed == null ? listHash(v + ":" + n) : seed);
+    else if (v === "stair") listStair(c, R, p, items, o, active);
+    else if (v === "twocol") listTwoCol(c, R, p, items, o, active);
+    else if (v === "rail") listRail(c, R, p, items, o, active);
+    else if (v === "chain") listChain(c, R, p, items, o, active);
+    else if (v === "focus") listFocus(c, R, p, items, o, active);
+    else listPlain(c, R, p, items, o, active);
+    if (o.note) noteText(c, o.note, R.x + R.w / 2, R.y + R.h - 14, R.w - 20, P.warn);
+  }
+  /* One treatment per list scene, fixed for the life of the video: a stable hash of the scene id,
+     then rotated away from the previous list scene so neighbours never match. Authored vertical
+     chains keep the card look the scene was written for. */
+  function listLayoutsFor(videoId, scenes, vis) {
+    var out = [], info = [], prev = "", i, q, pick;
+    /* pass 1: what each scene needs (item count, frame width, whether the author wrote it vertical) */
+    for (i = 0; i < scenes.length; i++) {
+      var key = videoId + ":" + i, spec = SPECS[key] || autoSpec(scenes[i]);
+      var ov = vis && vis.scenes ? vis.scenes[String(i)] : null;
+      if (ov && ov.spec) spec = ov.spec;
+      var full = (ov && ov.layout) ? ov.layout === "full"
+        : (ov && ov.spec) ? fullWidth(spec)
+        : (!SPECS[key] || !!spec.cols || !!spec.recap || !!spec.evalr || !!spec.steps);
+      var fo = spec.flow || spec.reveal, n = fo ? listItems(fo).length : 0;
+      info.push(fo && n ? { n: n, full: full, forced: !!(spec.flow && spec.flow.vertical), seed: key } : null);
+    }
+    /* pass 2: assign, one look per scene, never the same as the scene before it */
+    for (i = 0; i < info.length; i++) {
+      q = info[i];
+      if (!q) { out.push(""); continue; }   /* a non-list scene in between does not license a repeat */
+      pick = q.forced ? "cards"
+        : listPickAvoid(q.seed, q.n, q.full, prev, (info[i + 1] && info[i + 1].forced) ? "cards" : "");
+      if (pick === prev) pick = listNext(pick, q.seed, q.n, q.full);
+      out.push(pick); prev = pick;
+    }
+    /* repair: two neighbouring list scenes never share a look. An authored card chain keeps
+       its boxes and its neighbour moves instead; a hash pick rotates away on its own. */
+    for (var pass = 0; pass < 4; pass++) {
+      var moved = false;
+      for (i = 1; i < out.length; i++) {
+        if (!out[i] || !out[i - 1] || out[i] !== out[i - 1]) continue;
+        if (info[i].forced && !info[i - 1].forced) {
+          out[i - 1] = listPickAvoid(info[i - 1].seed, info[i - 1].n, info[i - 1].full, out[i - 2] || "", "cards");
+          moved = true; i--; continue;
+        }
+        out[i] = listNext(out[i], info[i].seed, info[i].n, info[i].full);
+        moved = true; i = Math.max(0, i - 1);
+      }
+      if (!moved) break;
+    }
+    return out;
+  }
+  function dFlow(c, R, p, o, layout, seed) { listScene(c, R, p, listItems(o), o, layout, seed); }
+  function dReveal(c, R, p, o, layout, seed) { listScene(c, R, p, listItems(o), o, layout, seed); }
+
   /* ================================================================ scene specs
      Concept diagrams keyed "VIDEO_ID:sceneIndex", with the numbers from each scene's script (ported from the workspace player). */
   var TEACH = {
-    "VID_U1_01:1": { choice: { from: "One batch of resin", chosen: ["Custom deck", "$480"], forgone: ["Tail-pads", "$180"], note: "Opportunity cost = $180 (the forgone option)" } },
+    "VID_U1_01:1": { choice: { from: "One batch of resin", chosen: ["Custom deck", "£480"], forgone: ["Tail-pads", "£180"], note: "Opportunity cost = £180 (the forgone option)" } },
     "VID_U1_01:2": { hub: { center: "Factors of production", items: [{ l: "Land", s: "natural resources", i: "field", c: "good" }, { l: "Labour", s: "human effort", i: "person", c: "accent" }, { l: "Capital", s: "man-made resources", i: "factory", c: "warn" }, { l: "Enterprise", s: "risk-taking organiser", i: "bulb", c: "accent2" }] } },
-    "VID_U1_01:4": { wf: { steps: [{ l: "Selling price", v: 480, t: "total", c: "accent" }, { l: "Bought-in materials", v: 170, t: "down", c: "bad" }, { l: "Added value", t: "total", c: "good" }], fmt: function (v) { return "$" + v; } } },
+    "VID_U1_01:4": { wf: { steps: [{ l: "Selling price", v: 480, t: "total", c: "accent" }, { l: "Bought-in materials", v: 170, t: "down", c: "bad" }, { l: "Added value", t: "total", c: "good" }], fmt: function (v) { return "£" + v; } } },
     "VID_U1_02:0": { chain: { items: [{ l: "Primary", s: "extract resources", i: "field", c: "good" }, { l: "Secondary", s: "make goods", i: "factory", c: "warn" }, { l: "Tertiary", s: "provide services", i: "shop", c: "accent" }] } },
     "VID_U1_02:1": { chain: { hl: 0, items: [{ l: "Primary: Bramblefield Farms", s: "raw milk", i: "field", c: "good", tag: "farming, mining, forestry" }, { l: "Secondary", s: "manufacturing", i: "factory", c: "warn" }, { l: "Tertiary", s: "services", i: "shop", c: "accent" }] } },
     "VID_U1_02:2": { chain: { hl: 1, items: [{ l: "Primary", s: "raw milk", i: "field", c: "good" }, { l: "Secondary: Meadowline Dairy", s: "milk to cheese, yoghurt", i: "factory", c: "warn", tag: "goods are tangible" }, { l: "Tertiary", s: "services", i: "shop", c: "accent" }] } },
     "VID_U1_02:3": { chain: { hl: 2, items: [{ l: "Primary", s: "raw milk", i: "field", c: "good" }, { l: "Secondary", s: "cheese made", i: "factory", c: "warn" }, { l: "Tertiary: Harbourmart", s: "retail, banking, transport", i: "shop", c: "accent", tag: "services are intangible" }] } },
-    "VID_U1_02:4": { chain: { note: "Value is added at every stage: $2.00, $3.20, $4.50", items: [{ l: "Farm milk", i: "field", c: "good", price: "$2.00" }, { l: "Dairy sells cheese", i: "factory", c: "warn", price: "$3.20", add: "+$1.20" }, { l: "Shop sells", i: "shop", c: "accent", price: "$4.50", add: "+$1.30" }] } },
+    "VID_U1_02:4": { chain: { note: "Value is added at every stage: £2.00, £3.20, £4.50", items: [{ l: "Farm milk", i: "field", c: "good", price: "£2.00" }, { l: "Dairy sells cheese", i: "factory", c: "warn", price: "£3.20", add: "+£1.20" }, { l: "Shop sells", i: "shop", c: "accent", price: "£4.50", add: "+£1.30" }] } },
     "VID_U1_04:1": { liab: { biz: "Sole trader business", owners: 1, ownerLabel: "The owner", wall: false, result: "Unlimited liability: debts can reach the owner's savings" } },
     "VID_U1_04:2": { liab: { biz: "Partnership", owners: 2, ownerLabel: "Partner", wall: false, result: "Partners share skills, profit and unlimited liability" } },
     "VID_U1_04:3": { liab: { biz: "Private limited company (Ltd)", owners: 2, ownerLabel: "Shareholder", wall: true, result: "Limited liability: shareholders risk only their investment" } },
@@ -868,32 +1627,36 @@
     "VID_U2_03:1": { funnel: { stages: [{ l: "Job analysis" }, { l: "Job description" }, { l: "Person specification" }, { l: "Advertise" }, { l: "Applications", n: "48" }, { l: "Shortlist", n: "4" }, { l: "Interview" }, { l: "Offer", n: "1 hire" }] } },
     "VID_U2_04:1": { loop: { barrier: 1, barrierLabel: "Barrier: noise, jargon, overload", nodes: [{ l: "Sender encodes", i: "person", c: "accent" }, { l: "Message via channel", i: "bars", c: "warn" }, { l: "Receiver decodes", i: "person", c: "good" }, { l: "Feedback", i: "bulb", c: "accent2" }] } },
     "VID_U2_04:4": { loop: { barrier: 1, barrierLabel: "Barriers break the loop", nodes: [{ l: "Sender", i: "person", c: "accent" }, { l: "Message", i: "bars", c: "warn" }, { l: "Receiver", i: "person", c: "good" }, { l: "Feedback", i: "bulb", c: "accent2" }] } },
-    "VID_U3_01:2": { donut: { share: 0.2, sub: "market share", a: "Verdant Crunch $1.6m", b: "Total market $8m" } },
+    "VID_U3_01:2": { donut: { share: 0.2, sub: "market share", a: "Verdant Crunch £1.6m", b: "Total market £8m" } },
     "VID_U3_01:4": { hub: { center: "Segmenting a market", items: [{ l: "Age", i: "people", c: "accent" }, { l: "Gender", i: "person", c: "accent2" }, { l: "Income", i: "coinF", c: "warn" }, { l: "Location", i: "pin", c: "good" }, { l: "Lifestyle", i: "star", c: "bad" }] } },
     "VID_U3_03:0": { hub: { center: "The marketing mix", items: [{ l: "Product", s: "design, brand, packaging", i: "bulb", c: "accent" }, { l: "Price", s: "what customers pay", i: "coinF", c: "warn" }, { l: "Place", s: "distribution", i: "truckF", c: "good" }, { l: "Promotion", s: "advertising, offers", i: "star", c: "accent2" }] } },
     "VID_U3_04:2": { hub: { center: "The four Ps", items: [{ l: "Product", i: "bulb", c: "accent" }, { l: "Price", i: "coinF", c: "warn" }, { l: "Place", i: "truckF", c: "good" }, { l: "Promotion", i: "star", c: "accent2" }] } },
     "VID_U3_03:2": { curve: { yl: "Sales (units)", xl: "Time", bands: [{ x0: 0, x1: .22, l: "Introduction", c: "accent" }, { x0: .22, x1: .5, l: "Growth", c: "good" }, { x0: .5, x1: .76, l: "Maturity", c: "warn" }, { x0: .76, x1: 1, l: "Decline", c: "bad" }], curves: [{ c: "accent", f: function (u) { return .95 * Math.exp(-Math.pow((u - .58) / .27, 2)) + .03; } }], marks: [{ x: .1, y: .1, l: "2k", c: "accent", at: .4, dy: -18 }, { x: .38, y: .6, l: "9k", c: "good", at: .5, dy: -18 }, { x: .6, y: .95, l: "14k", c: "warn", at: .6, dy: -18 }, { x: .88, y: .38, l: "6k", c: "bad", at: .7, dy: -18 }] } },
     "VID_U3_03:3": { curve: { yl: "Sales (units)", xl: "Time", bands: [{ x0: 0, x1: .22, l: "Introduction", c: "accent" }, { x0: .22, x1: .5, l: "Growth", c: "good" }, { x0: .5, x1: .76, l: "Maturity", c: "warn" }, { x0: .76, x1: 1, l: "Decline", c: "bad" }], curves: [{ c: "muted", dash: 1, f: function (u) { return .95 * Math.exp(-Math.pow((u - .58) / .27, 2)) + .03; }, l: "without action", lx: .92, ly: 22 }, { c: "good", delay: .4, f: function (u) { var b = .95 * Math.exp(-Math.pow((u - .58) / .27, 2)) + .03; return u < .66 ? b : Math.max(b, Math.min(.9, b + .45 * ease((u - .66) / .1))); }, l: "with extension strategy", lx: .86, ly: -20 }] } },
     "VID_U3_03:5": { curve: { yl: "Price", xl: "Time after launch", bands: [{ x0: 0, x1: .5, l: "Launch", c: "accent" }, { x0: .5, x1: 1, l: "Later", c: "good" }], curves: [{ c: "accent", f: function (u) { return .22 + .25 * u; }, l: "Penetration: low start, share", lx: .7, ly: 22 }, { c: "warn", delay: .3, f: function (u) { return .88 - .38 * ease(u * 1.1); }, l: "Skimming: high start", lx: .3, ly: -20 }] } },
-    "VID_U4_02:1": { wf: { steps: [{ l: "Fixed cost", v: 2000, t: "up", c: "muted" }, { l: "Variable: 1,000 x $2", v: 2000, t: "up", c: "warn" }, { l: "Total cost", t: "total", c: "accent" }] } },
+    "VID_U4_02:1": { wf: { steps: [{ l: "Fixed cost", v: 2000, t: "up", c: "muted" }, { l: "Variable: 1,000 x £2", v: 2000, t: "up", c: "warn" }, { l: "Total cost", t: "total", c: "accent" }] } },
     "VID_U4_02:2": { curve: { yl: "Average cost per unit", xl: "Output (scale of production)", bands: [{ x0: 0, x1: .5, l: "Economies of scale", c: "good" }, { x0: .5, x1: 1, l: "Diseconomies of scale", c: "bad" }], curves: [{ c: "accent", f: function (u) { return .2 + 2.2 * Math.pow(u - .5, 2); } }], marks: [{ x: .5, y: .2, l: "lowest average cost", c: "accent", at: .7, dy: 26 }] } },
-    "VID_U4_02:3": { wf: { steps: [{ l: "Variable cost", v: 2, t: "up", c: "warn" }, { l: "Contribution", v: 4, t: "up", c: "good" }, { l: "Selling price", t: "total", c: "accent" }], fmt: function (v) { return "$" + v; } } },
-    "VID_U4_02:4": { be: { static: false } },
-    "VID_U4_02:5": { be: { static: true, profit: true } },
-    "VID_U4_02:6": { be: { static: true, mos: true } },
+    "VID_U4_02:3": { wf: { steps: [{ l: "Variable cost", v: 2, t: "up", c: "warn" }, { l: "Contribution", v: 4, t: "up", c: "good" }, { l: "Selling price", t: "total", c: "accent" }], fmt: function (v) { return "£" + v; } } },
+    "VID_U4_02:4": { be: { fc: 2000, vc: 2, pr: 6, maxQ: 1000, maxV: 6000, cur: "£", unit: "loaves", xlabel: "Loaves sold (output)" } },
+    "VID_U4_02:5": { be: { fc: 2000, vc: 2, pr: 6, maxQ: 1000, maxV: 6000, cur: "£", unit: "loaves", xlabel: "Loaves sold (output)", static: true, profit: true } },
+    "VID_U4_02:6": { be: { fc: 2000, vc: 2, pr: 6, maxQ: 1000, maxV: 6000, cur: "£", unit: "loaves", xlabel: "Loaves sold (output)", static: true, mos: true, actualQ: 700 } },
+    "VID_U4_0403:2": { be: { fc: 24000, vc: 9, pr: 15, maxQ: 8000, maxV: 120000, cur: "£", unit: "bottles", xlabel: "Output (bottles)", zones: false } },
+    "VID_U4_0403:4": { be: { fc: 24000, vc: 9, pr: 15, maxQ: 8000, maxV: 120000, cur: "£", unit: "bottles", xlabel: "Output (bottles)", static: true, zones: true, zoneLabels: true } },
+    "VID_U4_0403:5": { be: { fc: 24000, vc: 9, pr: 15, maxQ: 8000, maxV: 120000, cur: "£", unit: "bottles", xlabel: "Output (bottles)", static: true, mos: true, actualQ: 5500 } },
+    "VID_U4_0403:7": { bemoves: { fc: 24000, vc: 9, pr: 15, cur: "£", unit: "bottles" } },
     "VID_U4_04:0": { map: { note: "Which site minimises total annual cost?" } },
     "VID_U4_04:2": { map: { note: "Qualitative: skills, reputation, quality of life" } },
     "VID_U4_04:3": { wf: { max: 520000, steps: [{ l: "Labour", v: 300000, t: "up", c: "accent" }, { l: "Transport", v: 80000, t: "up", c: "warn" }, { l: "Materials", v: 40000, t: "up", c: "accent2" }, { l: "Utilities", v: 60000, t: "up", c: "good" }, { l: "Incentive", v: 30000, t: "down", c: "bad" }, { l: "Site A total", t: "total", c: "accent" }] } },
-    "VID_U4_04:4": { wf: { max: 520000, ref: { v: 450000, l: "Site A: $450,000" }, steps: [{ l: "Labour", v: 360000, t: "up", c: "accent" }, { l: "Transport", v: 20000, t: "up", c: "warn" }, { l: "Materials", v: 70000, t: "up", c: "accent2" }, { l: "Utilities", v: 50000, t: "up", c: "good" }, { l: "Site B total", t: "total", c: "accent" }] } },
-    "VID_U4_04:5": { wf: { max: 560000, ref: { v: 500000, l: "Site B: $500,000" }, steps: [{ l: "Labour", v: 300000, t: "up", c: "accent" }, { l: "Transport now 140k", v: 140000, t: "up", c: "bad" }, { l: "Materials", v: 40000, t: "up", c: "accent2" }, { l: "Utilities", v: 60000, t: "up", c: "good" }, { l: "Incentive", v: 30000, t: "down", c: "muted" }, { l: "Site A now", t: "total", c: "accent" }] } },
+    "VID_U4_04:4": { wf: { max: 520000, ref: { v: 450000, l: "Site A: £450,000" }, steps: [{ l: "Labour", v: 360000, t: "up", c: "accent" }, { l: "Transport", v: 20000, t: "up", c: "warn" }, { l: "Materials", v: 70000, t: "up", c: "accent2" }, { l: "Utilities", v: 50000, t: "up", c: "good" }, { l: "Site B total", t: "total", c: "accent" }] } },
+    "VID_U4_04:5": { wf: { max: 560000, ref: { v: 500000, l: "Site B: £500,000" }, steps: [{ l: "Labour", v: 300000, t: "up", c: "accent" }, { l: "Transport now 140k", v: 140000, t: "up", c: "bad" }, { l: "Materials", v: 40000, t: "up", c: "accent2" }, { l: "Utilities", v: 60000, t: "up", c: "good" }, { l: "Incentive", v: 30000, t: "down", c: "muted" }, { l: "Site A now", t: "total", c: "accent" }] } },
     "VID_U5_02:2": { signed: { vals: [{ l: "Month 1", v: 16000 }, { l: "Month 2", v: 11000 }], note: "Closing cash balance each month" } },
     "VID_U5_02:3": { signed: { vals: [{ l: "Month 1", v: 16000 }, { l: "Month 2", v: 11000 }, { l: "Month 3", v: 1000 }, { l: "Month 4", v: -4000 }], note: "Month 4 goes negative: a cash shortfall" } },
     "VID_U5_03:1": { wf: { steps: [{ l: "Revenue", v: 120000, t: "total", c: "accent" }, { l: "Cost of sales", v: 45000, t: "down", c: "bad" }, { l: "Gross profit", t: "total", c: "good" }] } },
     "VID_U5_03:2": { wf: { steps: [{ l: "Gross profit", v: 75000, t: "total", c: "good" }, { l: "Expenses", v: 38000, t: "down", c: "bad" }, { l: "Profit", t: "total", c: "accent" }] } },
     "VID_U5_03:3": { wf: { steps: [{ l: "Profit", v: 37000, t: "total", c: "accent" }, { l: "Tax", v: 7000, t: "down", c: "bad" }, { l: "Dividends", v: 10000, t: "down", c: "warn" }, { l: "Retained profit", t: "total", c: "good" }] } },
-    "VID_U5_04:1": { bal: { lt: "Assets", rt: "Liabilities + equity", left: [{ l: "Non-current", v: 180000, c: "accent" }, { l: "Current", v: 50000, c: "good" }], right: [], tilt0: -0.16, tiltEnd: -0.16, scale: 230000, note: "Total assets $230,000" } },
-    "VID_U5_04:2": { bal: { lt: "Assets $230k", rt: "Liabilities $110k", left: [{ l: "Non-current", v: 180000, c: "accent" }, { l: "Current", v: 50000, c: "good" }], right: [{ l: "Non-current liab.", v: 70000, c: "warn" }, { l: "Current liab.", v: 40000, c: "bad" }], tilt0: -0.16, tiltEnd: -0.12, scale: 230000, note: "Gap of $120,000: equity still to be added" } },
-    "VID_U5_04:3": { bal: { lt: "Total assets $230k", rt: "Liabilities + equity $230k", left: [{ l: "Non-current", v: 180000, c: "accent" }, { l: "Current", v: 50000, c: "good" }], right: [{ l: "Non-current liab.", v: 70000, c: "warn" }, { l: "Current liab.", v: 40000, c: "bad" }, { l: "Equity", v: 120000, c: "accent2" }], tilt0: -0.12, tiltEnd: 0, scale: 230000, note: "Balanced: assets = liabilities + equity" } },
+    "VID_U5_04:1": { bal: { lt: "Assets", rt: "Liabilities + equity", left: [{ l: "Non-current", v: 180000, c: "accent" }, { l: "Current", v: 50000, c: "good" }], right: [], tilt0: -0.16, tiltEnd: -0.16, scale: 230000, note: "Total assets £230,000" } },
+    "VID_U5_04:2": { bal: { lt: "Assets £230k", rt: "Liabilities £110k", left: [{ l: "Non-current", v: 180000, c: "accent" }, { l: "Current", v: 50000, c: "good" }], right: [{ l: "Non-current liab.", v: 70000, c: "warn" }, { l: "Current liab.", v: 40000, c: "bad" }], tilt0: -0.16, tiltEnd: -0.12, scale: 230000, note: "Gap of £120,000: equity still to be added" } },
+    "VID_U5_04:3": { bal: { lt: "Total assets £230k", rt: "Liabilities + equity £230k", left: [{ l: "Non-current", v: 180000, c: "accent" }, { l: "Current", v: 50000, c: "good" }], right: [{ l: "Non-current liab.", v: 70000, c: "warn" }, { l: "Current liab.", v: 40000, c: "bad" }, { l: "Equity", v: 120000, c: "accent2" }], tilt0: -0.12, tiltEnd: 0, scale: 230000, note: "Balanced: assets = liabilities + equity" } },
     "VID_U6_01:1": { curve: { yl: "Output (GDP)", xl: "Time", bands: [{ x0: 0, x1: .25, l: "Growth", c: "good" }, { x0: .25, x1: .5, l: "Boom", c: "warn" }, { x0: .5, x1: .75, l: "Recession", c: "bad" }, { x0: .75, x1: 1, l: "Slump", c: "accent2" }], curves: [{ c: "muted", dash: 1, f: function () { return .5; }, l: "trend", lx: .05, ly: -14 }, { c: "accent", f: function (u) { return .5 + .36 * Math.sin(u * 6.283 - .8); } }] } },
     "VID_U6_02:1": { wf: { steps: [{ l: "Private cost: treatment", v: 150000, t: "up", c: "accent" }, { l: "External cost: harm to town", v: 400000, t: "up", c: "bad" }, { l: "Social cost", t: "total", c: "accent2" }] } },
     "VID_U6_02:3": { pillars: { roof: "SUSTAINABLE DEVELOPMENT", items: [{ l: "Economic", s: "profit", i: "coin", c: "warn" }, { l: "Social", s: "fairness", i: "people", c: "accent" }, { l: "Environmental", s: "care", i: "field", c: "good" }] } },
@@ -904,34 +1667,34 @@
   };
   var TEACH2 = {
     "VID_U1_01:3": { chain: { note: "Output rises from 4 to 10 decks a week", items: [{ l: "Shape", i: "tools", c: "accent" }, { l: "Resin", i: "factory", c: "warn" }, { l: "Sand", i: "gearF", c: "good" }, { l: "Pack", i: "cartF", c: "accent2" }] } },
-    "VID_U1_01:5": { pairs: { la: "Before", lb: "After", pairs: [{ l: "Added value per deck", a: 310, b: 360, pre: "$" }] } },
-    "VID_U1_01:7": wfBars([{ l: "Price", v: 520, t: "total", c: "accent" }, { l: "Bought-in materials", v: 200, t: "down", c: "bad" }, { l: "Added value", t: "total", c: "good" }], function (v) { return "$" + v; }),
+    "VID_U1_01:5": { pairs: { la: "Before", lb: "After", pairs: [{ l: "Added value per deck", a: 310, b: 360, pre: "£" }] } },
+    "VID_U1_01:7": wfBars([{ l: "Price", v: 520, t: "total", c: "accent" }, { l: "Bought-in materials", v: 200, t: "down", c: "bad" }, { l: "Added value", t: "total", c: "good" }], function (v) { return "£" + v; }),
     "VID_U1_01:0": { cols: [{ h: "Need", b: "Essential for survival", i: "shieldF" }, { h: "Want", b: "Not essential for survival", i: "bulbF" }, { h: "Scarcity", b: "Unlimited wants, scarce resources", i: "scale" }] },
     "VID_U1_02:5": { curve: { yl: "Share of jobs", xl: "Time", bands: [{ x0: 0, x1: .4, l: "Industrialisation", c: "warn" }, { x0: .4, x1: 1, l: "De-industrialisation", c: "accent2" }], curves: [{ c: "good", f: function (u) { return .55 - .4 * ease(u * 1.2); }, l: "Primary", lx: .9, ly: 20 }, { c: "warn", delay: .3, f: function (u) { return .15 + .32 * Math.sin(Math.min(1, u * 1.2) * 3.0); }, l: "Secondary", lx: .5, ly: -22 }, { c: "accent", delay: .5, f: function (u) { return .2 + .5 * ease(u); }, l: "Tertiary (services)", lx: .88, ly: -20 }] } },
     "VID_U1_03:2": { hub: { center: "Business size", items: [{ l: "Employees", s: "number of staff", i: "people", c: "accent" }, { l: "Output / sales", s: "value or volume", i: "chartF", c: "good" }, { l: "Capital employed", s: "money invested", i: "coinF", c: "warn" }] } },
-    "VID_U1_03:3": { pairs: { la: "Launch", lb: "Later", pairs: [{ l: "Staff", a: 40, b: 120 }, { l: "Sales", a: 1.2, b: 3.8, pre: "$", suf: "m" }, { l: "Capital employed", a: 0.4, b: 1.1, pre: "$", suf: "m" }] } },
+    "VID_U1_03:3": { pairs: { la: "Launch", lb: "Later", pairs: [{ l: "Staff", a: 40, b: 120 }, { l: "Sales", a: 1.2, b: 3.8, pre: "£", suf: "m" }, { l: "Capital employed", a: 0.4, b: 1.1, pre: "£", suf: "m" }] } },
     "VID_U1_04:0": { hub: { center: "Business forms", items: [{ l: "Sole trader", i: "person", c: "accent" }, { l: "Partnership", i: "people", c: "warn" }, { l: "Private Ltd", i: "shop", c: "good" }, { l: "Public Plc", i: "bankF", c: "accent2" }, { l: "Franchise", i: "cartF", c: "bad" }, { l: "Joint venture", i: "globeF", c: "accent" }, { l: "Public corporation", i: "factory", c: "warn" }] } },
     "VID_U1_05:0": { hub: { center: "Objectives", items: [{ l: "Survival", i: "shieldF", c: "accent" }, { l: "Profit", i: "coinF", c: "warn" }, { l: "Growth", i: "chartF", c: "good" }, { l: "Market share", i: "globeF", c: "accent2" }, { l: "CSR", i: "people", c: "bad" }] } },
     "VID_U1_05:1": { smart: [{ k: "S", h: "Specific", t: "patient meal rating" }, { k: "M", h: "Measurable", t: "70% to 85%" }, { k: "A", h: "Achievable", t: "train the team, two menus" }, { k: "T", h: "Time-bound", t: "twelve months" }] },
     "VID_U1_05:5": { chain: { note: "Objectives change as the firm matures", items: [{ l: "Start: survival", i: "shieldF", c: "accent" }, { l: "Next: growth", i: "chartF", c: "good" }, { l: "Later: market share", i: "globeF", c: "warn" }] } },
     "VID_U2_01:0": wfBars([{ l: "Target tops per day", v: 200, t: "total", c: "accent" }, { l: "Missing (absence 12%)", v: 40, t: "down", c: "bad" }, { l: "Actual tops per day", t: "total", c: "good" }], function (v) { return String(v); }),
-    "VID_U2_01:2": { chain: { note: "160 tops x $0.40 = $64 a day", items: [{ l: "Time the seam", i: "clock", c: "accent" }, { l: "Standard: 20 tops/hour", i: "chartF", c: "warn" }, { l: "Piece rate $0.40", i: "coinF", c: "good" }, { l: "160 tops = $64", i: "cartF", c: "accent2" }] } },
+    "VID_U2_01:2": { chain: { note: "160 tops x £0.40 = £64 a day", items: [{ l: "Time the seam", i: "clock", c: "accent" }, { l: "Standard: 20 tops/hour", i: "chartF", c: "warn" }, { l: "Piece rate £0.40", i: "coinF", c: "good" }, { l: "160 tops = £64", i: "cartF", c: "accent2" }] } },
     "VID_U2_01:5": { chain: { items: [{ l: "Because: repetitive seams", i: "gearF", c: "bad" }, { l: "Therefore: rotation and recognition", i: "people", c: "warn" }, { l: "So: higher effort and output", i: "chartF", c: "good" }] } },
     "VID_U2_01:6": { pairs: { la: "Before", lb: "After trial", pairs: [{ l: "Output (tops)", a: 160, b: 215 }, { l: "Absence", a: 12, b: 7, suf: "%" }, { l: "Waste", a: 8, b: 4, suf: "%" }] } },
     "VID_U2_02:0": { org: true },
     "VID_U2_02:3": { chain: { note: "Responsibility stays with the manager", items: [{ l: "Plan", i: "doc", c: "accent" }, { l: "Organise", i: "people", c: "good" }, { l: "Coordinate", i: "gearF", c: "warn" }, { l: "Command", i: "bulbF", c: "accent2" }, { l: "Control", i: "shieldF", c: "bad" }] } },
     "VID_U2_02:4": { pairs: { la: "Before", lb: "After", pairs: [{ l: "Staff", a: 40, b: 32 }] } },
-    "VID_U2_02:6": { pairs: { la: "Before union", lb: "After agreement", pairs: [{ l: "Hourly pay", a: 12.0, b: 12.6, pre: "$" }] } },
+    "VID_U2_02:6": { pairs: { la: "Before union", lb: "After agreement", pairs: [{ l: "Hourly pay", a: 12.0, b: 12.6, pre: "£" }] } },
     "VID_U2_02:8": { pairs: { la: "Start of year", lb: "End of year", pairs: [{ l: "Approval days", a: 6, b: 1 }, { l: "Staff", a: 40, b: 32 }, { l: "Daily consignments", a: 120, b: 134 }] } },
-    "VID_U2_03:2": { pairs: { la: "Internal hire", lb: "External hire", pairs: [{ l: "Days to fill", a: 12, b: 35 }, { l: "Training cost", a: 600, b: 2400, pre: "$" }] } },
+    "VID_U2_03:2": { pairs: { la: "Internal hire", lb: "External hire", pairs: [{ l: "Days to fill", a: 12, b: 35 }, { l: "Training cost", a: 600, b: 2400, pre: "£" }] } },
     "VID_U2_03:3": { funnel: { stages: [{ l: "48 CVs received", n: "48" }, { l: "Shortlisted", n: "12" }, { l: "References and tests", n: "" }, { l: "Interviews", n: "4" }, { l: "Offer matched to person spec", n: "1" }] } },
     "VID_U2_03:5": wfBars([{ l: "Induction", v: 200, t: "total", c: "accent" }, { l: "On-the-job", v: 600, t: "total", c: "warn" }, { l: "Off-the-job", v: 2400, t: "total", c: "bad" }], usd),
-    "VID_U2_03:6": { pairs: { la: "External route", lb: "Internal route (Priya)", pairs: [{ l: "Training cost", a: 2400, b: 600, pre: "$" }, { l: "Days to start", a: 35, b: 12 }] } },
-    "VID_U2_04:3": wfBars([{ l: "Meeting", v: 0, t: "total", c: "good" }, { l: "Email", v: 0.02, t: "total", c: "accent" }, { l: "Text", v: 0.05, t: "total", c: "warn" }, { l: "Letter", v: 0.85, t: "total", c: "bad" }], function (v) { return "$" + v.toFixed(2); }),
+    "VID_U2_03:6": { pairs: { la: "External route", lb: "Internal route (Priya)", pairs: [{ l: "Training cost", a: 2400, b: 600, pre: "£" }, { l: "Days to start", a: 35, b: 12 }] } },
+    "VID_U2_04:3": wfBars([{ l: "Meeting", v: 0, t: "total", c: "good" }, { l: "Email", v: 0.02, t: "total", c: "accent" }, { l: "Text", v: 0.05, t: "total", c: "warn" }, { l: "Letter", v: 0.85, t: "total", c: "bad" }], function (v) { return "£" + v.toFixed(2); }),
     "VID_U2_04:6": { pairs: { la: "Before", lb: "After new handover", pairs: [{ l: "Missed callbacks a day", a: 18, b: 4 }, { l: "Complaints", a: 6, b: 2, suf: "%" }, { l: "Resolution", a: 58, b: 74, suf: "%" }] } },
     "VID_U3_01:1": { loop: { nodes: [{ l: "Customer need", i: "people", c: "accent" }, { l: "Product made", i: "factory", c: "warn" }, { l: "Satisfaction", i: "check", c: "good" }, { l: "Loyalty", i: "star", c: "accent2" }] } },
     "VID_U3_01:5": { hub: { center: "Spending shifts", items: [{ l: "Income, age, tech", i: "coinF", c: "accent" }, { l: "Fashion, climate", i: "chartF", c: "warn" }, { l: "Rivals respond", i: "people", c: "bad" }] } },
-    "VID_U3_01:6": { donut: { share: 0.2, sub: "of packs sold", a: "400,000 sold = $1.6m", b: "2,000,000 in market" } },
+    "VID_U3_01:6": { donut: { share: 0.2, sub: "of packs sold", a: "400,000 sold = £1.6m", b: "2,000,000 in market" } },
     "VID_U3_02:1": { cols: [{ h: "Primary", b: "Original, direct data (fieldwork)", i: "people" }, { h: "Secondary", b: "Data already collected (desk research)", i: "doc" }] },
     "VID_U3_02:4": { samp: { mode: "random", title: "Random sample: everyone has an equal chance", note: "Quota sampling instead fixes the mix by group" } },
     "VID_U3_02:5": { samp: { mode: "bias", title: "A biased sample", note: "Bias ruins reliability: check size and data age" } },
@@ -939,24 +1702,24 @@
     "VID_U3_03:1": { hub: { center: "Product", items: [{ l: "Brand image", s: "distinguishes rivals", i: "star", c: "accent" }, { l: "Packaging", s: "protects and promotes", i: "cartF", c: "warn" }, { l: "New products", s: "win buyers", i: "bulbF", c: "good" }] } },
     "VID_U3_03:6": { chain: { note: "Direct keeps control; indirect widens reach", items: [{ l: "Producer", i: "factory", c: "accent" }, { l: "Wholesaler", i: "truckF", c: "warn" }, { l: "Retailer", i: "shop", c: "good" }, { l: "Buyer", i: "people", c: "accent2" }] } },
     "VID_U3_04:1": { funnel: { stages: [{ l: "Target: eco-focused households" }, { l: "Positioning: affordable, trustworthy" }, { l: "Awareness", n: "" }, { l: "Interest", n: "" }, { l: "Loyalty", n: "" }] } },
-    "VID_U3_04:3": wfBars([{ l: "Home revenue", v: 2000000, t: "up", c: "accent" }, { l: "New country adds", v: 600000, t: "up", c: "good" }, { l: "Total", t: "total", c: "accent2" }], function (v) { return "$" + (v / 1000000).toFixed(1) + "m"; }),
+    "VID_U3_04:3": wfBars([{ l: "Home revenue", v: 2000000, t: "up", c: "accent" }, { l: "New country adds", v: 600000, t: "up", c: "good" }, { l: "Total", t: "total", c: "accent2" }], function (v) { return "£" + (v / 1000000).toFixed(1) + "m"; }),
     "VID_U4_01:1": { frac: { top: { l: "Total output", v: "1,200 frames" }, bottom: { l: "Number of workers", v: "20 workers" }, op: "divided by", res: "60", rl: "frames per worker" } },
     "VID_U4_01:2": { iconr: { rows: [{ title: "LABOUR-INTENSIVE", people: 20, machines: 2, ratio: "10 workers per machine" }, { title: "CAPITAL-INTENSIVE", people: 8, machines: 16, ratio: "0.5 workers per machine" }] } },
     "VID_U4_01:3": { chain: { items: [{ l: "Lean: fewer inputs, less waste", i: "shieldF", c: "accent" }, { l: "Just in time: stock arrives when needed", i: "truckF", c: "warn" }, { l: "Kaizen: continuous improvement", i: "chartF", c: "good" }] } },
     "VID_U4_01:4": { hub: { center: "Seven wastes", items: [{ l: "Overproduction", i: "factory", c: "bad" }, { l: "Waiting", i: "clock", c: "warn" }, { l: "Transport", i: "truckF", c: "accent" }, { l: "Over-processing", i: "gearF", c: "accent2" }, { l: "Inventory", i: "cartF", c: "good" }, { l: "Motion", i: "people", c: "warn" }, { l: "Defects", i: "cross", c: "bad" }] } },
     "VID_U4_01:5": { chain: { items: [{ l: "Job: one bespoke frame", i: "tools", c: "accent" }, { l: "Batch: ten red, then ten blue", i: "cartF", c: "warn" }, { l: "Flow: continuous high-volume line", i: "factory", c: "good" }] } },
     "VID_U4_01:6": { chain: { items: [{ l: "CAD: design on screen", i: "doc", c: "accent" }, { l: "CAM: computer-controlled machines", i: "gearF", c: "warn" }, { l: "Automation: minimal human control", i: "factory", c: "good" }] } },
-    "VID_U4_02:0": wfBars([{ l: "Rent a month (fixed)", v: 2000, t: "total", c: "muted" }, { l: "Flour and energy per loaf", v: 2, t: "total", c: "warn" }, { l: "Price per loaf", v: 6, t: "total", c: "good" }], function (v) { return "$" + v.toLocaleString("en-US"); }, { max: 2400 }),
-    "VID_U4_02:8": { be: { static: true, fc: 2400 } },
+    "VID_U4_02:0": wfBars([{ l: "Rent a month (fixed)", v: 2000, t: "total", c: "muted" }, { l: "Flour and energy per loaf", v: 2, t: "total", c: "warn" }, { l: "Price per loaf", v: 6, t: "total", c: "good" }], function (v) { return "£" + v.toLocaleString("en-US"); }, { max: 2400 }),
+    "VID_U4_02:8": { be: { fc: 2400, vc: 2, pr: 6, maxQ: 1000, maxV: 7200, cur: "£", unit: "loaves", xlabel: "Loaves sold (output)", static: true } },
     "VID_U4_03:1": { qc: true },
     "VID_U4_03:2": { chain: { items: [{ l: "TQM: quality is everyone's job", i: "people", c: "accent" }, { l: "Kaizen loops every week", i: "chartF", c: "warn" }, { l: "Quality circles fix defects at source", i: "shieldF", c: "good" }] } },
     "VID_U4_03:3": wfBars([{ l: "Northgate defects", v: 5, t: "total", c: "bad" }, { l: "Gap to close", v: 4, t: "down", c: "warn" }, { l: "Industry leader", t: "total", c: "good" }], function (v) { return v + "%"; }),
-    "VID_U4_03:4": { frac: { top: { l: "Defective units a week (5% of 2,000)", v: "100 units" }, bottom: { l: "Rework cost each", v: "$12" }, op: "multiplied by", res: "$1,200", rl: "failure cost a week" } },
+    "VID_U4_03:4": { frac: { top: { l: "Defective units a week (5% of 2,000)", v: "100 units" }, bottom: { l: "Rework cost each", v: "£12" }, op: "multiplied by", res: "£1,200", rl: "failure cost a week" } },
     "VID_U4_03:5": wfBars([{ l: "Before (100 defects)", v: 1200, t: "total", c: "bad" }, { l: "Saving", v: 720, t: "down", c: "good" }, { l: "After (40 defects)", t: "total", c: "accent" }], usd),
     "VID_U4_03:6": { cols: [{ h: "Internal failure", b: "Scrap and rework", i: "factory" }, { h: "External failure", b: "Returns and lost goodwill", i: "people" }, { h: "Prevention", b: "Stops defects upstream", i: "shieldF" }] },
     "VID_U4_04:1": wfBars([{ l: "Labour", v: 300000, t: "up", c: "accent" }, { l: "Transport", v: 80000, t: "up", c: "warn" }, { l: "Materials", v: 40000, t: "up", c: "accent2" }, { l: "Utilities", v: 60000, t: "up", c: "good" }, { l: "Site A before incentive", t: "total", c: "muted" }], usd, { max: 520000 }),
     "VID_U4_04:6": { map: { chosen: 1, note: "Buyers cluster near the capital: the cheaper site changes" } },
-    "VID_U4_04:8": wfBars([{ l: "Labour", v: 300000, t: "up", c: "accent" }, { l: "Transport now 160k", v: 160000, t: "up", c: "bad" }, { l: "Materials", v: 40000, t: "up", c: "accent2" }, { l: "Utilities", v: 60000, t: "up", c: "good" }, { l: "Incentive", v: 30000, t: "down", c: "muted" }, { l: "Site A now", t: "total", c: "accent" }], usd, { max: 600000, ref: { v: 500000, l: "Site B: $500,000" } }),
+    "VID_U4_04:8": wfBars([{ l: "Labour", v: 300000, t: "up", c: "accent" }, { l: "Transport now 160k", v: 160000, t: "up", c: "bad" }, { l: "Materials", v: 40000, t: "up", c: "accent2" }, { l: "Utilities", v: 60000, t: "up", c: "good" }, { l: "Incentive", v: 30000, t: "down", c: "muted" }, { l: "Site A now", t: "total", c: "accent" }], usd, { max: 600000, ref: { v: 500000, l: "Site B: £500,000" } }),
     "VID_U5_01:1": { hub: { center: "Why finance?", items: [{ l: "Start-up capital", i: "coinF", c: "accent" }, { l: "Expansion, new technology", i: "factory", c: "warn" }, { l: "Short term: under a year", i: "clock", c: "good" }, { l: "Long term: over a year", i: "bankF", c: "accent2" }] } },
     "VID_U5_01:2": wfBars([{ l: "Moulding machine", v: 50000, t: "up", c: "accent" }, { l: "Stock", v: 12000, t: "up", c: "warn" }, { l: "Total need", t: "total", c: "bad" }], usd),
     "VID_U5_01:3": wfBars([{ l: "Owner's savings", v: 10000, t: "up", c: "accent" }, { l: "Retained profit", v: 12000, t: "up", c: "good" }, { l: "Sale of trailer", v: 3000, t: "up", c: "warn" }, { l: "Internal total", t: "total", c: "accent2" }], usd),
@@ -967,15 +1730,15 @@
     "VID_U5_03:5": wfBars([{ l: "Revenue", v: 120000, t: "total", c: "accent" }, { l: "Costs take", v: 83000, t: "down", c: "bad" }, { l: "Profit", t: "total", c: "good" }], usd),
     "VID_U5_03:7": wfBars([{ l: "Revenue", v: 120000, t: "total", c: "accent" }, { l: "Cost of sales", v: 45000, t: "down", c: "bad" }, { l: "Expenses", v: 38000, t: "down", c: "bad" }, { l: "Tax", v: 7000, t: "down", c: "warn" }, { l: "Dividends", v: 10000, t: "down", c: "warn" }, { l: "Retained profit", t: "total", c: "good" }], usd),
     "VID_U5_04:0": { bal: { lt: "Assets", rt: "Liabilities + equity", left: [], right: [], tilt0: 0, tiltEnd: 0, scale: 230000, note: "Assets on the left, liabilities and equity on the right" } },
-    "VID_U5_04:4": { frac: { top: { l: "Total assets", v: "$230,000" }, bottom: { l: "Current liabilities", v: "$40,000" }, op: "minus", res: "$190,000", rl: "capital employed" } },
-    "VID_U5_04:5": { frac: { top: { l: "Current assets", v: "$50,000" }, bottom: { l: "Current liabilities", v: "$40,000" }, op: "divided by", res: "1.25 : 1", rl: "current ratio", barTitle: "Acid-test: remove inventory ($24,000)", bar: [26000, 50000, "Without inventory $26,000", "Current assets $50,000"] } },
-    "VID_U5_04:7": { bal: { lt: "Total assets $230k", rt: "Liabilities + equity $230k", left: [{ l: "Non-current", v: 180000, c: "accent" }, { l: "Current", v: 50000, c: "good" }], right: [{ l: "Non-current liab.", v: 70000, c: "warn" }, { l: "Current liab.", v: 40000, c: "bad" }, { l: "Equity", v: 120000, c: "accent2" }], tilt0: 0, tiltEnd: 0, scale: 230000, note: "Assets = liabilities + equity" } },
+    "VID_U5_04:4": { frac: { top: { l: "Total assets", v: "£230,000" }, bottom: { l: "Current liabilities", v: "£40,000" }, op: "minus", res: "£190,000", rl: "capital employed" } },
+    "VID_U5_04:5": { frac: { top: { l: "Current assets", v: "£50,000" }, bottom: { l: "Current liabilities", v: "£40,000" }, op: "divided by", res: "1.25 : 1", rl: "current ratio", barTitle: "Acid-test: remove inventory (£24,000)", bar: [26000, 50000, "Without inventory £26,000", "Current assets £50,000"] } },
+    "VID_U5_04:7": { bal: { lt: "Total assets £230k", rt: "Liabilities + equity £230k", left: [{ l: "Non-current", v: 180000, c: "accent" }, { l: "Current", v: 50000, c: "good" }], right: [{ l: "Non-current liab.", v: 70000, c: "warn" }, { l: "Current liab.", v: 40000, c: "bad" }, { l: "Equity", v: 120000, c: "accent2" }], tilt0: 0, tiltEnd: 0, scale: 230000, note: "Assets = liabilities + equity" } },
     "VID_U5_05:0": wfBars([{ l: "Revenue", v: 200000, t: "total", c: "accent" }, { l: "Cost of sales", v: 120000, t: "down", c: "bad" }, { l: "Expenses", v: 50000, t: "down", c: "warn" }, { l: "Profit", t: "total", c: "good" }], usd),
-    "VID_U5_05:1": { frac: { top: { l: "Current assets", v: "$90,000" }, bottom: { l: "Current liabilities", v: "$60,000" }, op: "divided by", res: "1.50 : 1", rl: "current ratio", barTitle: "Assets cover liabilities 1.5 times", bar: [60000, 90000, "Liabilities $60,000", "Assets $90,000"] } },
-    "VID_U5_05:2": { frac: { top: { l: "Current assets minus stock", v: "$90,000 - $18,000" }, bottom: { l: "Current liabilities", v: "$60,000" }, op: "divided by", res: "1.20 : 1", rl: "acid-test ratio", barTitle: "Stock removed", bar: [60000, 72000, "Liabilities $60,000", "Assets without stock $72,000"] } },
-    "VID_U5_05:3": { frac: { top: { l: "Gross profit", v: "$80,000" }, bottom: { l: "Revenue", v: "$200,000" }, op: "divided by, x 100", res: "40.00%", rl: "gross profit margin", barTitle: "40% of each sales dollar", bar: [80000, 200000, "Gross profit", "Revenue"] } },
-    "VID_U5_05:4": { frac: { top: { l: "Profit", v: "$30,000" }, bottom: { l: "Revenue", v: "$200,000" }, op: "divided by, x 100", res: "15.00%", rl: "profit margin", barTitle: "15% of each sales dollar", bar: [30000, 200000, "Profit", "Revenue"] } },
-    "VID_U5_05:5": { frac: { top: { l: "Profit", v: "$30,000" }, bottom: { l: "Capital employed", v: "$240,000" }, op: "divided by, x 100", res: "12.50%", rl: "ROCE", barTitle: "Return on every dollar invested", bar: [30000, 240000, "Profit", "Capital employed"] } },
+    "VID_U5_05:1": { frac: { top: { l: "Current assets", v: "£90,000" }, bottom: { l: "Current liabilities", v: "£60,000" }, op: "divided by", res: "1.50 : 1", rl: "current ratio", barTitle: "Assets cover liabilities 1.5 times", bar: [60000, 90000, "Liabilities £60,000", "Assets £90,000"] } },
+    "VID_U5_05:2": { frac: { top: { l: "Current assets minus stock", v: "£90,000 - £18,000" }, bottom: { l: "Current liabilities", v: "£60,000" }, op: "divided by", res: "1.20 : 1", rl: "acid-test ratio", barTitle: "Stock removed", bar: [60000, 72000, "Liabilities £60,000", "Assets without stock £72,000"] } },
+    "VID_U5_05:3": { frac: { top: { l: "Gross profit", v: "£80,000" }, bottom: { l: "Revenue", v: "£200,000" }, op: "divided by, x 100", res: "40.00%", rl: "gross profit margin", barTitle: "40% of each sales pound", bar: [80000, 200000, "Gross profit", "Revenue"] } },
+    "VID_U5_05:4": { frac: { top: { l: "Profit", v: "£30,000" }, bottom: { l: "Revenue", v: "£200,000" }, op: "divided by, x 100", res: "15.00%", rl: "profit margin", barTitle: "15% of each sales pound", bar: [30000, 200000, "Profit", "Revenue"] } },
+    "VID_U5_05:5": { frac: { top: { l: "Profit", v: "£30,000" }, bottom: { l: "Capital employed", v: "£240,000" }, op: "divided by, x 100", res: "12.50%", rl: "ROCE", barTitle: "Return on every pound invested", bar: [30000, 240000, "Profit", "Capital employed"] } },
     "VID_U5_05:6": { pairs: { la: "Liquidity (ratio)", lb: "Profitability (%)", pairs: [{ l: "Current 1.50 | Acid-test 1.20", a: 1.5, b: 1.2 }, { l: "Margins 40% and 15%", a: 40, b: 15, suf: "%" }, { l: "ROCE", a: 12.5, b: 12.5, suf: "%" }] } },
     "VID_U6_01:0": { curve: { yl: "Output (GDP)", xl: "Time", bands: [{ x0: 0, x1: .25, l: "Growth", c: "good" }, { x0: .25, x1: .5, l: "Boom", c: "warn" }, { x0: .5, x1: .75, l: "Recession", c: "bad" }, { x0: .75, x1: 1, l: "Slump", c: "accent2" }], curves: [{ c: "accent", f: function (u) { return .5 + .36 * Math.sin(u * 6.283 - .8); } }] } },
     "VID_U6_01:4": { chain: { items: [{ l: "Corporation tax cut: more retained profit", i: "bankF", c: "accent" }, { l: "Income tax cut: more disposable income", i: "coinF", c: "warn" }, { l: "Spending creates demand", i: "chartF", c: "good" }] } },
@@ -983,8 +1746,8 @@
     "VID_U6_01:7": { hub: { center: "Downturn response", items: [{ l: "Cut overtime, delay expansion", i: "clock", c: "accent" }, { l: "Change product mix", i: "bulbF", c: "warn" }, { l: "Negotiate supplier terms", i: "doc", c: "good" }, { l: "Keep training for recovery", i: "people", c: "accent2" }] } },
     "VID_U6_02:0": { cols: [{ h: "Private costs", b: "Paid by the factory", i: "coinF" }, { h: "Third-party harms", b: "Pollution, noise, congestion", i: "cross" }, { h: "Third-party gains", b: "Jobs, skills, local trade", i: "check" }] },
     "VID_U6_02:2": wfBars([{ l: "Private benefit: productivity", v: 120000, t: "up", c: "accent" }, { l: "External benefit: community skills", v: 200000, t: "up", c: "good" }, { l: "Social benefit", t: "total", c: "accent2" }], usd),
-    "VID_U6_02:4": wfBars([{ l: "Wages $8 to $10 (50 weeks)", v: 480000, t: "up", c: "accent" }, { l: "Cocoa $1,800 to $2,100 a tonne", v: 600000, t: "up", c: "warn" }, { l: "Extra cost of the ethical choice", t: "total", c: "bad" }], usd),
-    "VID_U6_02:5": wfBars([{ l: "Annual sales", v: 5000000, t: "total", c: "accent" }, { l: "8% lost to boycott", v: 400000, t: "down", c: "bad" }, { l: "Sales after campaign", t: "total", c: "warn" }], function (v) { return "$" + (v / 1000000).toFixed(1) + "m"; }),
+    "VID_U6_02:4": wfBars([{ l: "Wages £8 to £10 (50 weeks)", v: 480000, t: "up", c: "accent" }, { l: "Cocoa £1,800 to £2,100 a tonne", v: 600000, t: "up", c: "warn" }, { l: "Extra cost of the ethical choice", t: "total", c: "bad" }], usd),
+    "VID_U6_02:5": wfBars([{ l: "Annual sales", v: 5000000, t: "total", c: "accent" }, { l: "8% lost to boycott", v: 400000, t: "down", c: "bad" }, { l: "Sales after campaign", t: "total", c: "warn" }], function (v) { return "£" + (v / 1000000).toFixed(1) + "m"; }),
     "VID_U6_03:2": { parent: true },
     "VID_U6_03:8": { fx: { a: "$400", b: "? pounds", rate: "$1 = 0.75, then 0.60", rate2: "recalculate the bill", note: "At 0.75: 300 pounds. At 0.60: 240 pounds", nc: "accent" } }
   };
@@ -1001,16 +1764,22 @@
     if (/split_screen/.test(vt)) { var it = labels.map(splitHead); if (it.length <= 4) return { cols: it }; }
     return { steps: { items: labels.map(function (l) { return { t: l }; }) } };
   }
-  function drawSpec(c, spec, R, p) {
+  function drawSpec(c, spec, R, p, spoken, layout, seed) {
+    /* an optional diagram heading (opt-in; no existing spec carries one) */
+    if (spec.title) {
+      T(c, spec.title, R.x + R.w / 2, R.y + 12, fitSize(c, spec.title, R.w - 20, 22, 17, 850), P.ink, 850, "center", R.w - 20);
+      R = { x: R.x, y: R.y + 40, w: R.w, h: Math.max(80, R.h - 40) };
+    }
     if (spec.choice) dChoice(c, R, p, spec.choice);
     else if (spec.wf) dWaterfall(c, R, p, spec.wf);
     else if (spec.signed) dSigned(c, R, p, spec.signed);
     else if (spec.be) dBreakEven(c, R, p, spec.be);
+    else if (spec.bemoves) dBreakEvenMoves(c, R, p, spec.bemoves);
     else if (spec.bal) dBalance(c, R, p, spec.bal);
     else if (spec.curve) dCurve(c, R, p, spec.curve);
     else if (spec.hub) dHub(c, R, p, spec.hub);
     else if (spec.chain) dChain(c, R, p, spec.chain);
-    else if (spec.pyr) dPyramid(c, R, p, spec.pyr);
+    else if (spec.pyr) dPyramid(c, R, p, spec.pyr, spoken);
     else if (spec.see) dSeesaw(c, R, p, spec.see);
     else if (spec.loop) dLoop(c, R, p, spec.loop);
     else if (spec.org) dOrgPair(c, R, p);
@@ -1033,20 +1802,45 @@
     else if (spec.evalr) dEval(c, R, p, spec.evalr);
     else if (spec.cols) dCols(c, R, p, { items: Array.isArray(spec.cols) ? spec.cols : [] });
     else if (spec.steps) dSteps(c, R, p, spec.steps);
+    /* the opt-in visual kit (see data/video-visuals/<ID>.json) */
+    else if (spec.hbars) dHBars(c, R, p, spec.hbars);
+    else if (spec.series) dSeries(c, R, p, spec.series);
+    else if (spec.flow) dFlow(c, R, p, spec.flow, layout, seed);
+    else if (spec.matrix) dMatrix(c, R, p, spec.matrix);
+    else if (spec.stat) dStat(c, R, p, spec.stat);
+    else if (spec.timeline) dTimeline(c, R, p, spec.timeline);
+    else if (spec.reveal) dReveal(c, R, p, spec.reveal, layout, seed);
     else return false;
     return true;
   }
+  /* diagrams whose content reads best across the full frame (no label column) */
+  function fullWidth(spec) {
+    return !!(spec.cols || spec.recap || spec.evalr || spec.steps || spec.reveal || spec.matrix || spec.stat || spec.timeline);
+  }
   /* on-screen labels beside a concept diagram; the one being spoken lights up */
-  function labelCards(c, labels, x, y, w, p, active) {
+  function labelCards(c, labels, x, y, w, p, active, fit) {
     if (!labels || !labels.length) return;
-    var yy = y;
+    var yy = y, fs = 18, maxL = 4, step = 23, pad = 24;
+    /* opt-in safety for labels that would run past the bottom of the frame (long syllabus labels) */
+    if (fit) {
+      var avail = 700 - y;
+      function needFor(sz, ml) {
+        var n = 0;
+        labels.slice(0, 5).forEach(function (l) { n += 24 + Math.min(wrap(c, l, w - 34, sz, 700).length, ml) * (sz + 5) + 10; });
+        return n;
+      }
+      while (needFor(fs, maxL) > avail && (maxL > 2 || fs > 16)) {
+        if (maxL > 2) maxL -= 1; else fs -= 1;
+      }
+      step = fs + 5;
+    }
     labels.slice(0, 5).forEach(function (l, i) {
-      var a = Math.max(0, Math.min(1, (p * 5 - i * .6) * 2.5)), ls = wrap(c, l, w - 34, 18, 700).slice(0, 4), h = 24 + ls.length * 23, on = active === l;
+      var a = Math.max(0, Math.min(1, (p * 5 - i * .6) * 2.5)), ls = wrap(c, l, w - 34, fs, 700).slice(0, maxL), h = pad + ls.length * step, on = active === l;
       if (a > 0) fade(c, a, function () {
         c.save(); c.translate((1 - a) * 18, 0);
         box(c, x, yy, w, h, on ? hexA(P.accent, .2) : hexA(P.panel, .95), on ? P.accent : hexA(P.accent, .45), 14);
         c.fillStyle = on ? P.warn : P.accent; rr(c, x, yy + 9, 5, h - 18, 2); c.fill();
-        ls.forEach(function (s, k) { T(c, s, x + 20, yy + 24 + k * 23, 18, P.ink, k ? 600 : 750, "left", w - 30); });
+        ls.forEach(function (s, k) { T(c, s, x + 20, yy + 24 + k * step, fs, P.ink, k ? 600 : 750, "left", w - 30); });
         c.restore();
       });
       yy += h + 10;
@@ -1058,7 +1852,8 @@
     if (!spoken) return "";
     for (var i = 0; i < labels.length; i++) {
       var l = String(labels[i]).toLowerCase().replace(/^(the|a|an)\s+/, "");
-      var key = l.split(/\s+/).slice(0, 2).join(" ");
+      /* "Esteem: praise and status" must match the spoken word "esteem", so drop the colon and its tail. */
+      var key = l.split(":")[0].split(/\s+/).slice(0, 2).join(" ");
       if (key.length > 4 && spoken.indexOf(key.slice(0, 10)) >= 0) return String(labels[i]);
     }
     return "";
@@ -1113,7 +1908,9 @@
     c.fillStyle = r2; c.fillRect(0, 0, W, H);
     c.fillStyle = "rgba(246,241,223,.05)";
     for (var y = 20; y < H; y += 32) for (var x = 20; x < W; x += 32) c.fillRect(x, y, 2, 2);
-    c.globalAlpha = .06; pic(c, art[1], 150, 610, 120, P.ink); pic(c, art[2], 1150, 300, 130, P.ink); c.globalAlpha = 1;
+    /* bottom-left motif sits in the corner gutter, clear of the chart's axis
+       labels and the "Fixed cost" tag that occupy x 80-340, y 460-660 */
+    c.globalAlpha = .06; pic(c, art[1], 56, 714, 72, P.ink); pic(c, art[2], 1150, 300, 130, P.ink); c.globalAlpha = 1;
     var top = c.createLinearGradient(0, 0, 0, 126);
     top.addColorStop(0, "rgba(8,22,17,.92)"); top.addColorStop(1, "rgba(8,22,17,0)");
     c.fillStyle = top; c.fillRect(0, 0, W, 126);
@@ -1176,6 +1973,20 @@
     });
     dataPromise.catch(function () { dataPromise = null; });
     return dataPromise;
+  }
+  /* ---------- per-video visual files (data/video-visuals/<ID>.json) ----------
+     A video's own scene data can now point at the new diagrams without touching the
+     renderer, the timing, the words, the captions or the narration. A missing file
+     means exactly the picture the video had before, so all 86 stay backward compatible. */
+  var VIS_CACHE = {}, VIS_MISS = {};
+  function loadVisuals(root, id) {
+    if (VIS_CACHE[id]) return Promise.resolve(VIS_CACHE[id]);
+    if (VIS_MISS[id]) return Promise.resolve(null);
+    return getJSON(root + "data/video-visuals/" + encodeURIComponent(id) + ".json").then(function (v) {
+      var ok = v && typeof v === "object" && v.scenes && typeof v.scenes === "object" && (!v.video_id || v.video_id === id);
+      if (!ok) { VIS_MISS[id] = 1; return null; }
+      VIS_CACHE[id] = v; return v;
+    }, function () { VIS_MISS[id] = 1; return null; });
   }
   var CAN_OPUS = false;
   try { CAN_OPUS = !!document.createElement("audio").canPlayType('audio/webm; codecs="opus"'); } catch (e) {}
@@ -1285,17 +2096,20 @@
     /* read-only snapshot for debugging: document.querySelector(".bv").bizVideoState() */
     el.bizVideoState = function () {
       return { video: video && video.video_id, scene: idx + 1, local: +local.toFixed(2), sceneLength: L[idx] && +L[idx].toFixed(2), position: video ? +pos().toFixed(2) : 0, total: +total.toFixed(2),
-        playing: playing, ended: ended, voice: voiceOn, speed: speed, narration: narr.mode + ":" + narr.state, audioTime: +aud.currentTime.toFixed(2), audioPaused: aud.paused, caption: capText };
+        playing: playing, ended: ended, voice: voiceOn, speed: speed, narration: narr.mode + ":" + narr.state, audioTime: +aud.currentTime.toFixed(2), audioPaused: aud.paused, caption: capText,
+        layout: (LAYOUTS && LAYOUTS[idx]) || "" };
     };
     /* Resume / playlist state. `currentId` changes when Next/Previous swaps the video in place, so the
        cleanup returned to the caller stays valid (we never re-mount a second player). */
     var currentId = videoId, loadToken = 0, neighbours = { prev: null, next: null }, resumeCtl = null, saveTimer = 0;
     var dead = false, video = null, audioIndex = null, bg = null, scenes = [], sents = [], weights = [];
+    var VIS = null;   /* this video's own visual file, when it has one */
     var idx = 0, local = 0, playing = false, ended = false, endStart = 0, visible = true, scrubbing = false;
     var L = [], O = [], total = 0, measured = {}, clipBad = {}, blobs = {}, fadeAt = 0;
     var raf = 0, lastTick = 0, lastFrame = 0, capText = null, quizShown = false, started = false, seenOnScreen = false, playStart = 0;
     var narr = { token: 0, idx: -1, mode: "none", state: "idle", sent: 0, waitStart: 0, src: "", guard: 0 };
     var pxW = 0, pxH = 0, cssW = 0, cssH = 0;
+    var LAYOUTS = null, layoutSig = "";   /* per-scene numbered-list treatment, built once per video */
     var voiceOn = prefs.voice, ccOn = prefs.cc, speed = prefs.speed, ccAllowed = true;
 
     /* ---------- clips ---------- */
@@ -1307,19 +2121,22 @@
     function hasClip(i) { return !!clipMeta(i) && !clipBad[i]; }
     function clipDur(i) { return measured[i] || (clipMeta(i) ? clipMeta(i).duration : 0); }
     function clipUrls(i) {
-      var f = String(clipMeta(i).file), wav = f.replace(/\.webm$/i, ".wav");
-      return { webm: new URL(wav.replace(/\.wav$/i, ".webm"), root).href, wav: new URL(wav, root).href };
+      var f = String(clipMeta(i).file), wav = f.replace(/\.(webm|wav)$/i, ".mp3") /* every clip is one .mp3 now */
+        .replace(/^(\.\.?\/)?assets\/videos\/audio\//, "https://junyi-chai.github.io/fresh-media/subjects/business/assets/videos/audio/"); /* MP3 narration lives in the fresh-media repo (keeps Fresh under the GitHub Pages 1 GB limit) */
+      return { webm: new URL(wav, root).href, wav: new URL(wav, root).href };
     }
     /* Clips are fetched whole and played from blob: URLs, so seeking works even on a static server that ignores
        byte ranges. The compressed .webm (Opus) is preferred; the .wav is the fallback. */
+    var blobUrls = {};
+    function cachedClipUrl(i) { return blobUrls["" + i] || null; }
     function getClip(i, wavOnly) {
       var key = i + (wavOnly ? "w" : "");
       if (blobs[key]) return blobs[key];
       var u = clipUrls(i), first = (CAN_OPUS && !wavOnly) ? u.webm : u.wav;
       var pr = fetchBlob(first).catch(function (e) { if (first === u.wav) throw e; return fetchBlob(u.wav); })
-        .then(function (b) { return URL.createObjectURL(b); });
+        .then(function (b) { var ou = URL.createObjectURL(b); blobUrls[key] = ou; return ou; });
       blobs[key] = pr;
-      pr.catch(function () { delete blobs[key]; });
+      pr.catch(function () { delete blobs[key]; delete blobUrls[key]; });
       return pr;
     }
 
@@ -1330,7 +2147,7 @@
       total = 0;
       scenes.forEach(function (s, i) {
         var d = sceneDur(i);
-        if (voiceOn) d = Math.max(d, hasClip(i) ? clipDur(i) + .5 : speechEst(i));
+        if (voiceOn) d = hasClip(i) ? clipDur(i) + .6 : Math.max(d, speechEst(i));
         L[i] = d; O[i] = total; total += d;
       });
       marksEl.innerHTML = scenes.map(function (s, i) { return i ? '<i style="left:' + (O[i] / total * 100).toFixed(3) + '%"></i>' : ""; }).join("");
@@ -1360,7 +2177,9 @@
         narr.mode = "clip";
         if (offset >= clipDur(i) - .15) { narr.state = "done"; return; }
         narr.state = "loading"; narr.waitStart = performance.now();
-        getClip(i).then(function (url) {
+        var cached = cachedClipUrl(i);
+        if (cached) playClip(cached, offset, tok, i);
+        else getClip(i).then(function (url) {
           if (tok !== narr.token || dead) return;
           playClip(url, offset, tok, i);
         }, function () { if (tok === narr.token) clipFailed(i, offset); });
@@ -1370,12 +2189,16 @@
       startSpeech(offset, fromSentence, tok);
     }
     function playClip(url, offset, tok, i) {
-      if (narr.src !== url) { narr.src = url; aud.src = url; }
+      var switched = narr.src !== url;
+      if (switched) { narr.src = url; aud.src = url; }
+      aud.defaultPlaybackRate = speed; aud.playbackRate = speed;
+      function measure() {
+        if (isFinite(aud.duration) && aud.duration > 0 && Math.abs((measured[i] || 0) - aud.duration) > .05) { measured[i] = aud.duration; computeTimeline(); }
+      }
       function go() {
         if (tok !== narr.token) return;
-        if (isFinite(aud.duration) && aud.duration > 0 && Math.abs((measured[i] || 0) - aud.duration) > .05) { measured[i] = aud.duration; computeTimeline(); }
+        measure();
         try { if (Math.abs(aud.currentTime - offset) > .05) aud.currentTime = offset; } catch (e) {}
-        aud.defaultPlaybackRate = speed; aud.playbackRate = speed;
         if (!playing) { narr.state = "paused"; return; }
         var pr = aud.play();
         if (pr && pr.catch) pr.catch(function (err) {
@@ -1384,7 +2207,16 @@
           else if (err && err.name !== "AbortError") clipFailed(i, offset);
         });
       }
-      if (aud.readyState >= 1) go(); else aud.addEventListener("loadedmetadata", function once() { aud.removeEventListener("loadedmetadata", once); go(); });
+      if (switched && offset <= .05) {
+        /* fresh clip, no seek needed: start in this same tick instead of waiting on loadedmetadata.
+           The one-shot listener keeps the duration measurement up to date once metadata arrives. */
+        aud.addEventListener("loadedmetadata", function once() { aud.removeEventListener("loadedmetadata", once); measure(); });
+        go();
+        return;
+      }
+      if (aud.readyState >= 1) { go(); return; }
+      /* need metadata to seek: attach the one-shot before any state check can miss the event */
+      aud.addEventListener("loadedmetadata", function once() { aud.removeEventListener("loadedmetadata", once); go(); });
     }
     function clipFailed(i, offset) {
       /* a .webm that will not decode gets one more try as .wav, then speech synthesis takes the scene */
@@ -1462,7 +2294,8 @@
       if (!sw || !sh) return false;
       var w = Math.min(sw, sh * 16 / 9), h = w * 9 / 16;
       if (Math.abs(w - cssW) > .5 || Math.abs(h - cssH) > .5) { cssW = w; cssH = h; canvas.style.width = w + "px"; canvas.style.height = h + "px"; }
-      var dpr = Math.min(window.devicePixelRatio || 1, 2), pw = Math.round(Math.min(2560, w * dpr)), ph = Math.round(pw * 9 / 16);
+      /* 3x on high-DPI phones keeps fine chart labels crisp; the 2560px budget still bounds memory. */
+      var dpr = Math.min(window.devicePixelRatio || 1, 3), pw = Math.round(Math.min(2560, w * dpr)), ph = Math.round(pw * 9 / 16);
       if (pw !== pxW || ph !== pxH) { pxW = canvas.width = snap.width = pw; pxH = canvas.height = snap.height = ph; return true; }
       return false;
     }
@@ -1483,14 +2316,24 @@
           ctx.fillStyle = gl; ctx.fillRect(0, 0, W, H);
         }
         var spoken = updateCaption(), key = video.video_id + ":" + idx, spec = SPECS[key] || autoSpec(scene);
-        var full = !SPECS[key] || !!spec.cols || !!spec.recap || !!spec.evalr || !!spec.steps;
+        /* the video's own visual file may replace this scene's diagram; with no file (or no
+           entry for this scene) every line below is the untouched original behaviour */
+        var ov = VIS && VIS.scenes ? VIS.scenes[String(idx)] : null;
+        if (ov && ov.spec) spec = ov.spec;
+        var full = (ov && ov.layout) ? ov.layout === "full"
+          : (ov && ov.spec) ? fullWidth(spec)
+          : (!SPECS[key] || !!spec.cols || !!spec.recap || !!spec.evalr || !!spec.steps);
+        var sig = currentId + "|" + scenes.length + "|" + (VIS ? 1 : 0);
+        if (sig !== layoutSig) { layoutSig = sig; LAYOUTS = listLayoutsFor(currentId, scenes, VIS); }
+        var lay = LAYOUTS && LAYOUTS[idx] || "";
+        var labelFit = !!(ov && (ov.labelFit === true || (ov.spec && ov.spec.labelFit === true)));
         var R = { x: 49, y: 130, w: full ? W - 98 : W - 400, h: 546 };
         ctx.save();
         var z = REDUCED ? 1 : 1 + .035 * p;
         if (z !== 1) { ctx.translate(W / 2, H * .56); ctx.scale(z, z); ctx.translate(-W / 2, -H * .56); }
-        try { if (!drawSpec(ctx, spec, R, p)) dSteps(ctx, R, p, autoSpec(scene).steps || { items: [] }); }
+        try { if (!drawSpec(ctx, spec, R, p, spoken, lay, listHash(video.video_id + ":" + idx))) dSteps(ctx, R, p, autoSpec(scene).steps || { items: [] }); }
         catch (e) { ctx.restore(); ctx.save(); if (window.console) console.warn("BizVideo scene", key, e); }
-        if (!full) labelCards(ctx, scene.on_screen_labels, W - 340, 132, 300, p, activeLabel(scene, spoken));
+        if (!full) labelCards(ctx, scene.on_screen_labels, W - 340, 132, 300, p, activeLabel(scene, spoken), labelFit);
         ctx.restore();
         drawHeader(ctx, video, scene, idx, started || playing ? p : 0, lt);
         rawText(ctx, "EcBiz Business", W - 49, H - 24, 14, "rgba(246,241,223,.32)", 500, "right");
@@ -1842,9 +2685,17 @@
       stopNarr();
       try { aud.removeAttribute("src"); aud.load(); } catch (e) {}
       Object.keys(blobs).forEach(function (k) { blobs[k].then(function (u) { URL.revokeObjectURL(u); }, function () {}); });
-      blobs = {}; measured = {}; clipBad = {};
+      blobs = {}; blobUrls = {}; measured = {}; clipBad = {};
       playing = false; ended = false; started = false; seenOnScreen = false;
       idx = 0; local = 0; capText = null; uiPos = -1; uiScene = -1; fadeAt = 0; playStart = 0; endStart = 0;
+      VIS = null;
+      /* the video's own visual file is fetched alongside the data; it can only change the
+         picture, never a start/end time, the voiceover, captions or the narration clips */
+      loadVisuals(root, currentId).then(function (v) {
+        if (dead || tok !== loadToken || !v) return;
+        VIS = v;
+        if (!playing) render();
+      });
       quizHide();
       if (resumeCtl) { resumeCtl.destroy(); resumeCtl = null; }
       showAdjacent({ prev: null, next: null });
@@ -1901,6 +2752,7 @@
       stopNarr();
       try { aud.removeAttribute("src"); aud.load(); } catch (e) {}
       Object.keys(blobs).forEach(function (k) { blobs[k].then(function (u) { URL.revokeObjectURL(u); }, function () {}); });
+      blobUrls = {};
       if (io) io.disconnect(); if (ro) ro.disconnect(); else window.removeEventListener("resize", render);
       document.removeEventListener("visibilitychange", onVis);
       document.removeEventListener("fullscreenchange", onFs);
@@ -1914,6 +2766,14 @@
 
   window.BizVideo = {
     mount: mount,
-    stopAll: function () { PLAYERS.forEach(function (p) { p.pause(); }); }
+    stopAll: function () { PLAYERS.forEach(function (p) { p.pause(); }); },
+    /* read-only hook for the repo's diagram check (tests/): draws one spec, no UI use */
+    _diagram: {
+      draw: function (ctx, spec, R, p, spoken, unit, layout, seed) { setUnit(unit || 1); return drawSpec(ctx, spec, R, p, spoken, layout, seed); },
+      auto: autoSpec,
+      specs: SPECS,
+      full: fullWidth,
+      layouts: listLayoutsFor
+    }
   };
 })();

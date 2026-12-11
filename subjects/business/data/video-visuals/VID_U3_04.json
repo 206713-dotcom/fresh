@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "video_id": "VID_U3_04",
+  "scenes": {
+    "1": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Target: eco focused households",
+              "s": "a segment that buys refills every month",
+              "c": "accent"
+            },
+            {
+              "l": "Position: affordable and trustworthy",
+              "s": "not the cheapest",
+              "c": "accent2"
+            },
+            {
+              "l": "Awareness, then interest",
+              "s": "a cue at each step, from a social post",
+              "c": "warn"
+            },
+            {
+              "l": "Purchase",
+              "s": "clear labelling reduces hesitation",
+              "c": "warn"
+            },
+            {
+              "l": "Loyalty",
+              "s": "repeat buyers stay with the brand",
+              "c": "good"
+            }
+          ],
+          "note": "Marketing works when the message follows the customer, not the factory"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "hub": {
+          "center": "The four Ps",
+          "items": [
+            {
+              "l": "Product",
+              "s": "refill sachet",
+              "i": "bulb",
+              "c": "accent"
+            },
+            {
+              "l": "Price",
+              "s": "fair, not cheapest",
+              "i": "coinF",
+              "c": "warn"
+            },
+            {
+              "l": "Place",
+              "s": "local shops",
+              "i": "truckF",
+              "c": "good"
+            },
+            {
+              "l": "Promotion",
+              "s": "honest claims",
+              "i": "star",
+              "c": "accent2"
+            }
+          ]
+        }
+      }
+    },
+    "3": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "£2,000,000",
+              "l": "Home revenue",
+              "s": "one market only",
+              "c": "accent"
+            },
+            {
+              "v": "+£600,000",
+              "l": "New country adds",
+              "s": "overseas sales",
+              "c": "good"
+            },
+            {
+              "v": "£2,600,000",
+              "l": "Total revenue",
+              "s": "two markets instead of one",
+              "c": "accent2",
+              "delta": "+30%"
+            },
+            {
+              "v": "77%",
+              "l": "Dependence on home",
+              "s": "was the whole business",
+              "c": "warn"
+            }
+          ],
+          "note": "The gains are real, and so are the costs of learning a new market"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Control",
+            "What it is",
+            "Effect on Clearleaf"
+          ],
+          "rows": [
+            {
+              "l": "Tariff",
+              "cells": [
+                {
+                  "t": "A tax on imports",
+                  "c": "bad"
+                },
+                {
+                  "t": "£10 + £2 charge = £12",
+                  "c": "warn",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Quota",
+              "cells": [
+                "A limit on the quantity imported",
+                "The gate stops at a fixed number"
+              ]
+            },
+            {
+              "l": "Rules and standards",
+              "cells": [
+                "Extra tests and labels",
+                "More time and cost before entry"
+              ]
+            }
+          ],
+          "note": "They protect local producers but raise prices and reduce choice"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Faulty and unsafe goods",
+              "s": "laws protect consumers from harm",
+              "c": "accent"
+            },
+            {
+              "l": "Misleading promotion",
+              "s": "a claim of completely safe needs evidence",
+              "c": "warn"
+            },
+            {
+              "l": "Pricing",
+              "s": "the shown price includes compulsory charges",
+              "c": "accent2"
+            },
+            {
+              "l": "Labelling",
+              "s": "ingredients, origin and instructions must be clear",
+              "c": "good"
+            }
+          ],
+          "note": "Clearleaf rewrites its pack claims before shipping"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Compliance",
+              "s": "£30,000 and six weeks of checks",
+              "c": "bad"
+            },
+            {
+              "l": "Clear rules",
+              "s": "trust builds with customers",
+              "c": "accent"
+            },
+            {
+              "l": "Returns fall",
+              "s": "from 5% to 2%",
+              "c": "good"
+            },
+            {
+              "l": "Honest brands",
+              "s": "unfair rivals are deterred",
+              "c": "good"
+            }
+          ],
+          "note": "A short-term expense becomes long-term protection"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

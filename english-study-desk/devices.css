@@ -1,0 +1,74 @@
+/* English Study Desk (Literature 0475) on phones and iPads.
+   Loaded last, so it only adjusts what style.css and study-navigation.css set. */
+
+/* Room under the content for the floating Freshly and GIS Points buttons. */
+body { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+
+/* Touch screens: every control is at least 44px. */
+@media (pointer: coarse), (max-width: 760px) {
+  .iconbtn, .progress-link { min-height: 44px; }
+  .iconbtn, .nav .tools .iconbtn, .nav .progress-link { min-width: 44px; }
+  .nav nav a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; flex: none; padding-block: 0; }
+  .skill-path li a, .skill-path .actions a, #page p > a:only-child { display: inline-flex; align-items: center; min-height: 44px; }
+  .skill-path li + li { margin-top: 0; }
+  .brand { min-height: 44px; }
+  button, select, .primary, .secondary { min-height: 44px; }
+  input:not([type="checkbox"], [type="radio"], [type="range"]) { min-height: 44px; }
+  input[type="checkbox"], input[type="radio"] { width: 1.375rem; height: 1.375rem; flex: none; }
+  summary { padding-block: .7rem; }
+  .crumb a { min-width: 44px; justify-content: center; }
+  .anthology-volume header a, .crumb a, .section-head a, .textlink, .footer div + div a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer div + div { row-gap: 0; }
+  .fresh-subject-bar .fresh-subject-title { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
+  /* The page nav scrolls sideways; fade its edge so that is visible. */
+  .nav nav {
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2rem), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 2rem), transparent);
+    padding-right: 1.5rem;
+  }
+  .nav nav::-webkit-scrollbar { display: none; }
+  .nav nav a { scroll-snap-align: start; }
+}
+
+/* Phones, upright or sideways: small labels and captions are at least 14px. */
+@media (max-width: 650px), (max-height: 500px) and (orientation: landscape) {
+  .tools .iconbtn, .progress-link { font-size: .875rem; }
+  .eyebrow { font-size: .875rem; letter-spacing: .07em; }
+  .quick small, .card small, .footer p, .footer div + div, .crumb { font-size: .9rem; }
+}
+
+/* Phones */
+@media (max-width: 650px) {
+  .shell { width: calc(100% - 28px - env(safe-area-inset-left) - env(safe-area-inset-right)); }
+  .nav { row-gap: 4px; }
+  .tools { gap: 4px; }
+  .tools .iconbtn, .progress-link { padding-inline: 8px; }
+  /* Form controls in the practice views fill the card instead of stopping short. */
+  #page select, #page input[type="search"], #page input[type="text"], #page input[type="email"], #page input[type="number"] { width: 100%; max-width: 100%; }
+  .exam-choice { flex-wrap: wrap; }
+  #page textarea { min-height: 10rem; font-size: 16px; }
+  #timed-answer { min-height: max(16rem, 50svh); }
+  #search-dialog { width: calc(100% - 1.5rem); max-width: none; }
+}
+@media (max-width: 400px) {
+  .brand { font-size: .95rem; white-space: normal; line-height: 1.15; }
+  .nav > .brand { flex: 1 1 0; min-width: 0; }
+  .nav > .tools { flex: none; }
+  .logo { width: 32px; height: 32px; }
+}
+
+/* iPad portrait and landscape: keep the writing desk two-up and tall. */
+@media (min-width: 651px) and (max-width: 1180px) {
+  #timed-answer { min-height: max(18rem, 42vh); }
+}
+
+/* Phones held sideways: the sticky bar would cover a third of the screen. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .bar { position: static; }
+  #timed-answer { min-height: 14rem; }
+}
+
+/* Dialogs never run off a short screen. */
+#search-dialog { max-height: calc(100dvh - 1.5rem); overflow: auto; }

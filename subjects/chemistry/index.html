@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="stylesheet" href="../../gis-points.css?v=5">
-<script src="../../gis-points.js?v=8"></script>
+<link rel="stylesheet" href="../../gis-points.css?v=6">
+<script src="../../gis-points.js?v=9"></script>
+<script src="js/games-btn.js?v=3" defer></script>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co; media-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://gc.zgo.at; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://gisfresh.goatcounter.com; font-src 'self' data:; connect-src 'self' https://junyi-chai.github.io https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://gisfresh.goatcounter.com; media-src 'self' blob: https://junyi-chai.github.io; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="../../fresh.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quilio Chemistry | Fresh</title>
 <link rel="stylesheet" href="fonts.css?v=quilio-2711">
 <link rel="stylesheet" href="katex-core.css">
-<link rel="stylesheet" href="app.css?v=touch1">
+<link rel="stylesheet" href="app.css?v=touch1cd-st4-lab2">
 <script>
 /* The entrance film plays when you open Chemistry from Fresh (#enter), or on the first visit of a session with no address. */
 (function () { var h = location.hash.slice(1), seen = false, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -18,7 +19,9 @@
   if (!still && (h === 'enter' || (!h && !seen))) document.documentElement.classList.add('intro'); })();
 </script>
 <link rel="stylesheet" href="../science-loading.css?v=1">
-<link rel="stylesheet" href="../../fresh-subject-header.css?v=1">
+<link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
+<link rel="stylesheet" href="touch.css?v=8">
+<link rel="stylesheet" href="guided.css?v=2">
 </head>
 <body>
 
@@ -54,7 +57,6 @@
     <span class="grow" style="flex:1"></span>
     <a class="tool on-sky" href="#teach">For teachers</a>
     <a class="tool on-sky" href="#record">Tracker</a>
-    <a class="tool on-sky" href="#chemistry">Lectures</a>
     <a class="tool on-sky" href="#olympiad">Olympiad</a>
     <button class="icon-btn snd" type="button" aria-pressed="false" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg></button>
     <a class="lab-card" href="lab/" aria-label="Open Chem Lab Bench, the virtual chemistry lab">
@@ -135,29 +137,47 @@
 <script defer src="js/sims-as.js?v=4"></script>
 <script defer src="js/sims-a2.js?v=2"></script>
 <script defer src="js/narration.js?v=quilio-2711"></script>
-<script defer src="js/films.js?v=ks3b"></script>
+<script defer src="js/films.js?v=ks3b-m1"></script>
 <script defer src="js/vl-diagrams.js?v=3"></script>
 <script defer src="js/format.js?v=quilio-2711"></script>
-<script defer src="js/app.js?v=touch1"></script>
+<script defer src="js/app.js?v=touch5-gp1-pick-st1"></script>
 <script defer src="js/qpt.js?v=quilio-2711"></script>
 <script defer src="js/diagram-data.js?v=3"></script>
-<script defer src="js/diagram-data-more.js?v=ks3b"></script>
-<script defer src="js/diagrams.js?v=3"></script>
+<script defer src="js/diagram-data-more.js?v=pic1"></script>
+<script defer src="js/diagrams.js?v=4"></script>
 <script defer src="js/qlevel.js?v=lv1"></script>
-<script defer src="js/revise.js?v=ks3b-qm1"></script>
+<script defer src="js/revise.js?v=ks3b-qm2"></script>
 <script defer src="js/sync-config.js?v=1"></script>
-<script defer src="js/classroom.js?v=ks3b-n1"></script>
+<script defer src="js/classroom.js?v=ks3b-st5"></script>
 <script defer src="js/practice-sets.js?v=lv1"></script>
-<script defer src="js/video-lessons.js?v=fast24"></script>
-<script defer src="js/explore.js?v=touch1"></script>
+<script defer src="js/vl-steps.js?v=1"></script>
+<script defer src="js/video-lessons.js?v=slow1-m1"></script>
+<script defer src="js/explore.js?v=rv1"></script>
 <script defer src="js/dict-igcse.js?v=1"></script>
 <script defer src="js/dict-as.js?v=1"></script>
 <script defer src="js/dict-a2.js?v=1"></script>
 <script defer src="js/dict.js?v=df1"></script>
-<script defer src="js/local-tutor.js?v=6-qm1"></script>
+<script defer src="js/revision.js?v=1"></script>
+<script defer src="js/local-tutor.js?v=6-qm2"></script>
 <script defer src="js/fresh-ai-model.js?v=qm1"></script>
 <script defer src="js/chem-tools.js?v=qm1"></script>
 <script defer src="js/ai-engine.js?v=qm1"></script>
-<script defer src="js/ai-marker.js?v=qm6"></script>
+<script defer src="js/ai-marker.js?v=qm7"></script>
+<script defer src="js/guided.js?v=4"></script>
+<dialog class="lab-choose" id="labChoose" aria-labelledby="labChooseT">
+  <button type="button" class="lab-choose-x" aria-label="Close">&times;</button>
+  <h2 id="labChooseT">Open Chem Lab Bench</h2>
+  <div class="lab-choose-opts">
+    <a href="lab/"><b>2D bench</b><span>Drag apparatus onto a flat bench.</span></a>
+    <a href="lab/?view=3d"><b>3D lab</b><span>Walk round the lab and use the apparatus with your hands.</span></a>
+  </div>
+</dialog>
+<script>/* the lab card asks: 2D bench or 3D lab */
+(function () {
+  var d = document.getElementById('labChoose'), c = document.querySelector('.start-top .lab-card');
+  if (!d || !c || !d.showModal) return;
+  c.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); d.showModal(); });
+  d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('.lab-choose-x')) d.close(); });
+})();</script>
 </body>
 </html>

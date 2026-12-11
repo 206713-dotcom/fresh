@@ -131,7 +131,7 @@
   const KNOWLEDGE_TERMS = [
     'fixed costs', 'variable costs', 'fixed cost', 'variable cost', 'revenue', 'profit',
     'break-even', 'margin of safety', 'market segmentation', 'niche market', 'mass market',
-    'economies of scale', 'diseconomies of scale', 'product life cycle', 'price elasticity',
+    'economies of scale', 'diseconomies of scale', 'product life cycle',
     'demand', 'supply', 'equilibrium', 'sole trader', 'unlimited liability',
     'limited liability', 'partnership', 'private limited company', 'public limited company',
     'plc', 'ltd', 'joint venture', 'franchise', 'franchisee', 'franchisor',
@@ -345,52 +345,18 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * F6b — paragraph isolation audit (wording from paper1.js
-   * resultAuditHtml()). Absent / empty paragraphAudits render nothing.
+   * F6b — paragraph isolation audit.
+   *
+   * The paragraph audit is the MARKER'S OWN SCORING LOG (per-paragraph
+   * subtotals, isolation verdicts, internal point ids). It is not a model
+   * answer and it contradicts the headline mark whenever the audit's
+   * per-paragraph maxima differ from the question tariff ("Paragraph 1
+   * 1/3" under a 2/2 total). It must never be shown to students, so this
+   * renderer is deliberately a no-op and always returns "".
+   * Kept as an exported name so existing callers/tests keep working.
    * ------------------------------------------------------------------ */
-  function auditHtml(result) {
-    const audits = result && result.paragraphAudits;
-    if (!Array.isArray(audits) || !audits.length) return '';
-    const ao = (result && result.aoBreakdown) || {};
-    const twoMark = num(result && result.maxMarks, 0) === 2 ||
-      (!num(ao.ao2 && ao.ao2.max, 0) && !num(ao.ao3 && ao.ao3.max, 0) && !num(ao.ao4 && ao.ao4.max, 0));
-    let h = '<section class="panel" data-bm-audit style="padding:12px 14px;display:grid;gap:8px">' +
-      '<div><p class="kicker" style="margin:0">Cambridge 0264 Anti-Halo Paragraph Isolation Audit</p>' +
-      '<p class="am-card-note" style="margin:2px 0 0">Evaluated in vacuum · Total = Σ paragraph subtotals</p></div>' +
-      '<div class="wr-sec" style="display:grid;gap:10px">';
-    for (let i = 0; i < audits.length; i++) {
-      const p = audits[i] || {};
-      const role = String(p.role || 'body');
-      const roleLabel = role === 'conclusion' ? 'Conclusion' : role === 'option' ? 'Option' : 'Body Point';
-      const subtotal = num(p.subtotal, 0);
-      const maxSubtotal = p.max_subtotal != null ? num(p.max_subtotal, 0) : 3;
-      const bad = !!p.is_duplicate || subtotal === 0;
-      const good = !bad && p.max_subtotal != null && subtotal >= maxSubtotal;
-      const border = bad
-        ? 'border-left:3px solid #9b2c23;background:rgba(154,44,35,.06)'
-        : good ? 'border-left:3px solid #0e6b40;background:rgba(14,107,64,.06)' : 'border-left:3px solid var(--line)';
-      let marks;
-      if (twoMark) {
-        marks = 'K: ' + esc(num(p.k_score, 0)) + '/' + esc(maxSubtotal);
-      } else if (role === 'conclusion') {
-        marks = 'Eval: ' + esc(num(p.eval_score, 0)) + '/' + esc(maxSubtotal);
-      } else {
-        marks = 'K: ' + esc(num(p.k_score, 0)) + ' · App: ' + esc(num(p.app_score, 0)) +
-          (num(ao.ao3 && ao.ao3.max, 0) > 0 ? ' · An: ' + esc(num(p.an_score, 0)) : '');
-      }
-      h += '<div class="wr-sec" style="' + border + ';padding:10px 12px;display:grid;gap:6px">' +
-        '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">' +
-        '<span class="chip" style="height:26px;font-size:12px;padding:0 10px">Paragraph ' + esc(p.paragraph_number == null ? i + 1 : p.paragraph_number) + '</span>' +
-        '<span class="chip" style="height:26px;font-size:11px;padding:0 10px">' + roleLabel + '</span>' +
-        (p.is_duplicate ? '<span class="chip is-on" style="height:26px;font-size:11px;padding:0 10px">Duplicate · 0 marks</span>' : '') +
-        '<span class="chip is-on" style="height:26px;font-size:12px;padding:0 10px;margin-left:auto">' + esc(subtotal) + '/' + esc(maxSubtotal) + '</span>' +
-        '</div>' +
-        '<p class="am-card-note" style="margin:0">' + esc(marks) + '</p>' +
-        (p.isolated_quote ? '<blockquote class="mark-scheme" style="margin:0;padding-left:10px;border-left:2px solid var(--line);font-style:italic">“' + esc(p.isolated_quote) + '”</blockquote>' : '') +
-        (p.critique ? '<p class="am-card-note" style="margin:0">' + esc(p.critique) + '</p>' : '') +
-        '</div>';
-    }
-    return h + '</div></section>';
+  function auditHtml() {
+    return '';
   }
 
   window.BizMarkingView = Object.freeze({

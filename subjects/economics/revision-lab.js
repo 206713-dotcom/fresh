@@ -2,47 +2,43 @@ const revisionLab = (() => {
   // Each row supplies an original application task and an explanation for every option.
   // First option in the source is the key. Display order rotates by topic.
   const topics = [
-    ['1.1','Scarcity','Limited productive resources force households, firms and governments to choose how to use them.','A town has enough water for only one of two projects. Which concept explains why it must choose?','Scarcity|Available water cannot meet all planned uses.','Inflation|No change in the general price level is described.','Specialisation|The issue is limited resources, not focusing production.'],
-    ['1.2','Factors of production','Land is natural resources, labour is human effort, capital is produced equipment and enterprise organises production and takes risks. Their rewards are rent, wages, interest and profit respectively.','Which factor is the cold-storage equipment used by a fruit grower?','Capital|It is a manufactured input used to produce or deliver goods.','Land|The land and other natural resources are separate inputs.','Enterprise|Enterprise is the organisation and risk-taking.'],
-    ['1.3','Opportunity cost','Identify the most valuable alternative given up when making a choice.','A council funds a library. Its next preference was a clinic, followed by a park. What is the opportunity cost?','The clinic|It was the highest-ranked alternative forgone.','The park|It was ranked below the clinic.','Both projects|Opportunity cost refers to the next best alternative.'],
-    ['1.4','Production possibility curves','A move along the frontier reallocates resources. More or better resources can shift it outwards. A point inside is attainable with resources underused.','A country puts idle machines back into use with unchanged productive capacity. How might its production point move?','From inside towards the PPC|Existing resources are now used more fully.','Outside the PPC|An outside point remains beyond current capacity.','The entire PPC shifts outward|The country is using existing capacity.'],
-    ['2.1','Resource allocation','Prices influence how scarce inputs are allocated through decisions about what to produce, how to produce it and who buys it.','A higher selling price makes growing beans more profitable than growing peas. What might growers do?','Allocate more land to beans|The price change gives firms an incentive to redirect inputs.','Automatically buy more beans|The example describes growers deciding what to produce.','Reduce bean output because price rose|A higher selling price can encourage producers to expand output.'],
-    ['2.2','Demand','An own-price change moves buyers along demand. Income, tastes and prices of related goods can shift demand.','What happens to demand for bus travel if the price of a substitute rail journey rises?','It shifts right|Some rail users switch to bus travel at each bus fare.','It shifts left|The substitute has become relatively more expensive.','There is a movement along bus demand|The bus fare itself did not change.'],
-    ['2.3','Supply','Input costs, productivity, taxes and subsidies can shift supply. An own-price change moves sellers along supply.','Electricity becomes cheaper for bakeries. How does this affect the supply of bread?','It shifts right|Lower production costs make greater supply profitable at each price.','It shifts left|Lower costs encourage rather than discourage supply.','There is only a movement along supply|A change in the selling price would cause that movement.'],
-    ['2.4','Equilibrium','Equilibrium is where quantity demanded equals quantity supplied. A shortage creates upward pressure on price and a surplus creates downward pressure.','At $4 buyers want 90 units and sellers offer 120. What is the market imbalance?','A surplus of 30 units|120 supplied minus 90 demanded gives 30.','A shortage of 30 units|Supply exceeds demand.','A surplus of 210 units|Use the difference between the quantities.'],
-    ['2.5','Changes in price','Shift the curve affected by the event, then compare the new equilibrium price and quantity with the old ones.','A frost reduces orange harvests. Demand is unchanged. What happens at the new equilibrium?','Price rises and quantity falls|Supply shifts left along the unchanged demand curve.','Price and quantity both rise|Buyers purchase less at the higher price.','Price falls and quantity rises|These are the usual results of an increase in supply.'],
-    ['2.6','Price elasticity of demand','Divide percentage change in quantity demanded by percentage change in price. Compare the magnitude with 1, then consider the implications for expenditure and revenue.','Price rises 10% and quantity demanded falls 4%. What is the magnitude of PED?','0.4|Divide 4 by 10. Demand is price inelastic.','2.5|The numerator and denominator are reversed.','6|Elasticity uses a ratio of percentage changes.'],
-    ['2.7','Price elasticity of supply','Divide percentage change in quantity supplied by percentage change in price. Spare capacity and time to adjust can make supply more responsive.','Price rises 5% and quantity supplied rises 15%. What is PES?','3|15 divided by 5 equals 3, so supply is elastic.','0.33|This divides price change by quantity change.','10|This subtracts the percentage changes.'],
-    ['2.8','Market economies','Prices and profit incentives guide private decisions. Outcomes depend on market conditions and purchasing power.','Who is most likely to receive a scarce good in a market economy?','Buyers willing and able to pay the market price|Price rations scarce goods.','Everyone who needs the good equally|A market allocates by effective demand.','Buyers selected through a national production plan|Private decisions guide a market economy.'],
-    ['2.9','Market failure','External costs and benefits affect third parties. Information gaps, public goods and monopoly can also cause inefficient allocation.','A workshop’s fumes cause nearby households to pay for extra cleaning. How should that cost be classified?','External cost|Households outside the transaction bear part of the cost.','Private cost to the workshop|The cost in the question is paid by neighbours.','External benefit|The impact on neighbours is harmful.'],
-    ['2.10','Mixed economies','Compare a policy’s effect on incentives or access with its fiscal cost, enforcement needs and possible unintended effects.','What may happen when a rent ceiling is set below equilibrium?','A shortage of rentals|At that rent more tenants want homes than landlords offer.','A surplus of rentals|The rent is below equilibrium, so quantity demanded exceeds quantity supplied.','The demand curve must shift right|A lower rent changes quantity demanded along the curve.'],
-    ['3.1','Money and banking','Money facilitates exchange, records value, stores purchasing power and allows payments to be agreed for later. Central and commercial banks serve different roles.','Which function of money helps shoppers compare the prices of two laptops?','Unit of account|A common unit expresses both prices.','Store of value|This concerns keeping purchasing power for later.','Standard of deferred payment|This concerns settling obligations in the future.'],
-    ['3.2','Household choices','Spending, saving and borrowing can respond to disposable income, confidence, interest rates, age and cultural habits.','Why might households with variable incomes save more when they can?','To build a buffer for months with lower earnings|Precautionary saving helps smooth spending over time.','To raise the current price level|The decision is about future spending security.','Because saving always increases current consumption|Saving sets aside part of current income.'],
-    ['3.3','Workers','Wages depend on labour demand and supply. A legal minimum above equilibrium can create excess labour supply under competitive conditions.','If training for a specialised job takes several years, what is the immediate effect on labour supply after wages rise?','It may increase only a little|New entrants need time to qualify.','It must double|No evidence establishes a proportional change.','It must fall|Higher wages give an incentive to enter, even if entry is slow.'],
-    ['3.4','Firms','Firms can be classified by ownership, size and sector. A horizontal merger combines firms at the same stage in the same industry.','Two rival furniture retailers combine. What type of merger is this?','Horizontal|Both firms sell furniture at the same stage.','Vertical|Neither is described as the other’s supplier or distributor.','Conglomerate|The firms are in the same line of business.'],
-    ['3.5','Production and productivity','Production is total output. Productivity is output per unit of input. Investment and specialisation can change how much each input produces.','A factory increases output from 400 to 450 items while labour hours rise from 100 to 125. What happens to labour productivity?','It falls from 4 to 3.6 items per hour|Divide each output figure by its corresponding labour hours.','It rises by 50 items per hour|50 is the increase in total output.','It remains unchanged|Output and labour hours changed by different proportions.'],
-    ['3.6','Costs, revenue and objectives','Total cost equals fixed plus variable cost. Average total cost equals total cost divided by output. Profit equals total revenue minus total cost.','A firm sells 80 units for $5 each and incurs total costs of $340. What is its profit?','$60|80 × $5 gives $400 revenue. Subtract $340.','$400|That is total revenue.','$4.25|That is average total cost per unit.'],
-    ['3.7','Market structures','Compare competition and monopoly in terms of price, choice, quality and profit. Scale economies may affect the comparison.','Which change could increase a monopolist’s market power?','A higher barrier to entry|Potential rivals face greater difficulty entering.','More close substitutes|Buyers gain alternatives.','Many new competing suppliers|Competition makes it harder for one firm to control supply.'],
-    ['4.1','Macroeconomic aims','Governments may pursue growth, employment, price stability, a sustainable external position, redistribution and environmental sustainability. The aims can conflict.','Why could rapid growth based on coal-fired production conflict with another government aim?','Rising emissions can undermine environmental sustainability|The production method can impose environmental damage.','Growth automatically raises unemployment|Growing output often increases labour demand.','Growth necessarily lowers prices|Effects on prices depend on demand, costs and capacity.'],
-    ['4.2','Fiscal policy','Fiscal policy uses taxation and government spending. Compare revenue with spending to calculate a surplus or deficit.','A government collects $38bn and spends $44bn. What is its budget position?','$6bn deficit|Spending exceeds revenue by $6bn.','$6bn surplus|A surplus requires revenue to exceed spending.','$82bn deficit|The budget balance is the difference.'],
-    ['4.3','Monetary policy','Changes in interest rates, money supply or the exchange rate can influence spending, inflation and net exports.','How could raising interest rates reduce demand-pull inflation?','Borrowing becomes more expensive and spending may slow|Lower demand eases upward pressure on prices.','Household debt repayments necessarily fall|Variable-rate payments typically increase.','It immediately increases productive capacity|Its immediate channel here is spending.'],
-    ['4.4','Supply-side policy','Education, infrastructure and other measures can improve productivity or incentives, but their effects can take time.','A port upgrade reduces the time exporters wait to ship goods. How can it raise productive capacity?','Firms spend fewer resources on delays per shipment|The same resources can handle more output.','It guarantees higher import tariffs|No change in trade taxes is described.','It reduces worker skills|The measure improves infrastructure.'],
-    ['4.5','Growth and recession','Track changes in real GDP. Demand changes affect use of spare capacity, while changes in the quantity or quality of resources affect potential output.','Nominal GDP rises by 6% while the GDP price level rises by 8%. What happens to real output?','It falls|Nominal output rose more slowly than the relevant price index.','It rises by 6%|This is the growth rate before adjusting for prices.','It is unchanged|Nominal GDP and prices rose at different rates.'],
-    ['4.6','Unemployment','The unemployment rate is unemployed people as a share of the labour force. Distinguish cyclical, structural, seasonal and frictional causes.','Of 800 people in the labour force, 48 are unemployed. What is the unemployment rate?','6%|48 ÷ 800 × 100 equals 6.','48%|48 is a headcount.','94%|This is the employed share of the labour force.'],
-    ['4.7','Inflation','Inflation is a rise in the general price level. CPI changes measure consumer-price inflation. Cost-push and demand-pull inflation have different causes.','The CPI rises from 125 to 130. What is the inflation rate?','4%|Divide the 5-point change by 125 and multiply by 100.','5%|The difference is five index points.','30%|This measures the rise from a base of 100, not from 125.'],
-    ['5.1','Living standards','Compare real GDP per head with HDI, which includes health, education and income. Both measures can conceal inequality.','Why might real GDP per head rise while many residents see little improvement?','Most additional income goes to a small group|An average hides how income is distributed.','Real GDP per head is an individual income guarantee|It is an economy-wide average.','Higher average output means every income rises equally|The income distribution may change.'],
-    ['5.2','Poverty','Absolute poverty refers to inability to meet basic needs. Relative poverty compares resources with the standard in the society.','A household can afford essentials but has income far below the norm in its country. Which concept is most directly illustrated?','Relative poverty|The comparison is with the prevailing national standard.','Absolute poverty|The household is described as able to meet basic needs.','Structural unemployment|No employment status is given.'],
-    ['5.3','Population','Births, deaths and net migration determine population change. The age structure influences demand for services and the size of the workforce.','A region records 900 births, 700 deaths and net outward migration of 300 people. What is the total population change?','A fall of 100|Natural increase is 200, then 300 are lost through net migration.','A rise of 200|That excludes net migration.','A rise of 500|Net outward migration must be subtracted.'],
-    ['5.4','Development differences','Differences in resources, infrastructure, investment, productivity, health and education help explain development differences.','How can unreliable electricity hold back economic development?','It disrupts production and discourages investment|Interruptions reduce effective capacity and expected returns.','It raises labour productivity automatically|Power interruptions can leave labour and machines idle.','It guarantees more years of schooling|Unreliable power can also disrupt education.'],
-    ['6.1','Specialisation and free trade','Specialisation concentrates resources on fewer products. Trade allows exchange for other products, but reliance on a narrow export base adds risk.','What is a risk for a country that earns most of its export income from tea?','A global fall in tea prices can sharply reduce export revenue|Few other exports offset the decline.','It cannot import any other goods|Trade allows it to buy other goods.','Specialisation eliminates scale economies|Producing more of one good may allow scale economies.'],
-    ['6.2','Globalisation and trade restrictions','Lower transport and communication costs can increase cross-border activity. Tariffs, quotas and other restrictions change the costs or volume of trade.','A government limits imported bicycles to 40,000 per year. What has it introduced?','An import quota|The policy directly limits quantity.','A tariff|A tariff taxes imports.','An export subsidy|This would support sellers exporting goods.'],
-    ['6.3','Exchange rates','In a floating system currency demand and supply determine the exchange rate. Appreciation can lower import prices and make exports more expensive abroad, other things equal.','One domestic unit goes from buying $0.50 to $0.60 abroad. What happened to the domestic currency?','It appreciated|Each domestic unit now buys more foreign currency.','It depreciated|Depreciation would mean it buys less.','Its exchange rate was unchanged|The price of the currency changed.'],
-    ['6.4','Current account','The current account records trade in goods and services and flows of primary and secondary income. A deficit occurs when total debits exceed credits.','Goods balance is −$5bn, services +$4bn, primary income +$2bn and secondary income −$2bn. What is the current account balance?','−$1bn|Add the four signed balances.','+$1bn|The combined balance is negative.','−$5bn|This includes only trade in goods.']
-  ].map(([code, title, summary, prompt, ...options], index) => ({
-    code, title, summary, prompt,
-    options: options.map((_, position) => options[(position + index) % options.length].split('|')),
-    answer: (options.length - index % options.length) % options.length
-  }));
+    ['1.1','Scarcity','Limited productive resources force households, firms and governments to choose how to use them.'],
+    ['1.2','Factors of production','Land is natural resources, labour is human effort, capital is produced equipment and enterprise organises production and takes risks. Their rewards are rent, wages, interest and profit respectively.'],
+    ['1.3','Opportunity cost','Identify the most valuable alternative given up when making a choice.'],
+    ['1.4','Production possibility curves','A move along the frontier reallocates resources. More or better resources can shift it outwards. A point inside is attainable with resources underused.'],
+    ['2.1','Resource allocation','Prices influence how scarce inputs are allocated through decisions about what to produce, how to produce it and who buys it.'],
+    ['2.2','Demand','An own-price change moves buyers along demand. Income, tastes and prices of related goods can shift demand.'],
+    ['2.3','Supply','Input costs, productivity, taxes and subsidies can shift supply. An own-price change moves sellers along supply.'],
+    ['2.4','Equilibrium','Equilibrium is where quantity demanded equals quantity supplied. A shortage creates upward pressure on price and a surplus creates downward pressure.'],
+    ['2.5','Changes in price','Shift the curve affected by the event, then compare the new equilibrium price and quantity with the old ones.'],
+    ['2.6','Price elasticity of demand','Divide percentage change in quantity demanded by percentage change in price. Compare the magnitude with 1, then consider the implications for expenditure and revenue.'],
+    ['2.7','Price elasticity of supply','Divide percentage change in quantity supplied by percentage change in price. Spare capacity and time to adjust can make supply more responsive.'],
+    ['2.8','Market economies','Prices and profit incentives guide private decisions. Outcomes depend on market conditions and purchasing power.'],
+    ['2.9','Market failure','External costs and benefits affect third parties. Information gaps, public goods and monopoly can also cause inefficient allocation.'],
+    ['2.10','Mixed economies','Compare a policy’s effect on incentives or access with its fiscal cost, enforcement needs and possible unintended effects.'],
+    ['3.1','Money and banking','Money facilitates exchange, records value, stores purchasing power and allows payments to be agreed for later. Central and commercial banks serve different roles.'],
+    ['3.2','Household choices','Spending, saving and borrowing can respond to disposable income, confidence, interest rates, age and cultural habits.'],
+    ['3.3','Workers','Wages depend on labour demand and supply. A legal minimum above equilibrium can create excess labour supply under competitive conditions.'],
+    ['3.4','Firms','Firms can be classified by ownership, size and sector. A horizontal merger combines firms at the same stage in the same industry.'],
+    ['3.5','Production and productivity','Production is total output. Productivity is output per unit of input. Investment and specialisation can change how much each input produces.'],
+    ['3.6','Costs, revenue and objectives','Total cost equals fixed plus variable cost. Average total cost equals total cost divided by output. Profit equals total revenue minus total cost.'],
+    ['3.7','Market structures','Compare competition and monopoly in terms of price, choice, quality and profit. Scale economies may affect the comparison.'],
+    ['4.1','Macroeconomic aims','Governments may pursue growth, employment, price stability, a sustainable external position, redistribution and environmental sustainability. The aims can conflict.'],
+    ['4.2','Fiscal policy','Fiscal policy uses taxation and government spending. Compare revenue with spending to calculate a surplus or deficit.'],
+    ['4.3','Monetary policy','Changes in interest rates, money supply or the exchange rate can influence spending, inflation and net exports.'],
+    ['4.4','Supply-side policy','Education, infrastructure and other measures can improve productivity or incentives, but their effects can take time.'],
+    ['4.5','Growth and recession','Track changes in real GDP. Demand changes affect use of spare capacity, while changes in the quantity or quality of resources affect potential output.'],
+    ['4.6','Unemployment','The unemployment rate is unemployed people as a share of the labour force. Distinguish cyclical, structural, seasonal and frictional causes.'],
+    ['4.7','Inflation','Inflation is a rise in the general price level. CPI changes measure consumer-price inflation. Cost-push and demand-pull inflation have different causes.'],
+    ['5.1','Living standards','Compare real GDP per head with HDI, which includes health, education and income. Both measures can conceal inequality.'],
+    ['5.2','Poverty','Absolute poverty refers to inability to meet basic needs. Relative poverty compares resources with the standard in the society.'],
+    ['5.3','Population','Births, deaths and net migration determine population change. The age structure influences demand for services and the size of the workforce.'],
+    ['5.4','Development differences','Differences in resources, infrastructure, investment, productivity, health and education help explain development differences.'],
+    ['6.1','Specialisation and free trade','Specialisation concentrates resources on fewer products. Trade allows exchange for other products, but reliance on a narrow export base adds risk.'],
+    ['6.2','Globalisation and trade restrictions','Lower transport and communication costs can increase cross-border activity. Tariffs, quotas and other restrictions change the costs or volume of trade.'],
+    ['6.3','Exchange rates','In a floating system currency demand and supply determine the exchange rate. Appreciation can lower import prices and make exports more expensive abroad, other things equal.'],
+    ['6.4','Current account','The current account records trade in goods and services and flows of primary and secondary income. A deficit occurs when total debits exceed credits.'],
+  ].map(([code, title, summary]) => ({code, title, summary}));
 
   return { topics };
 })();
@@ -148,16 +144,18 @@ function renderRevisionTool(page, id) {
 function revisionHub() {
   const groups = [
     ['Review the syllabus', [
+      ['↺', 'Revise today', 'Review due cards and revisit recent mistakes.', '#revision-review'],
       ['▤', 'Topic notes and quizzes', 'Read a summary and answer a quiz question.', '#revision-topics']
     ]],
     ['Practise for the exam', [
       ['◩', 'Diagram practice', 'Label axes, shift curves and mark equilibrium.', '#revision-diagrams'],
       ['◷', 'Test builder and original mocks', 'Build a custom quiz or sit a timed 2027-style paper.', '#revision-test'],
+      ['▤', 'Paper 2 source drills', 'Use a short extract and a table to practise written answers.', '#revision-drills'],
       ['↗', 'Past papers and specimen materials', 'Find Cambridge’s specimen papers, mark schemes and past-paper directory.', '#revision-papers']
     ]],
     ['Improve your answers', [
       ['↺', 'Mock corrections', 'Review missed marks and redo answers from completed mocks.', '#revision-corrections'],
-      ['↺', 'Mistakes log', 'Retry questions you missed in topic checks and submitted tests.', '#revision-mistakes'],
+      ['↺', 'Mistakes log', 'Retry missed topic checks and written answers.', '#revision-mistakes'],
       ['✎', 'Written-answer review', 'Get a mark and feedback for each saved version.', '#revision-writing'],
       ['▤', 'Compare sample answers', 'See how written answers earn more marks, line by line.', '#revision-examples']
     ]]
@@ -180,13 +178,14 @@ function revisionTopics(code) {
         revisionLab.topics.filter(item => item.code.startsWith(index + 1 + '.')).map(item =>
           link(item.code + ' · ' + item.title, '#revision-topics/' + item.code, 'coverage-link')).join('') + '</section>').join('') + '</div>';
   }
+  const question = EconPaper1.topicCheck(code);
   const complete = revisionState('topics', {})[code] === true;
   return link('← All topics', '#revision-topics', 'text-link') +
     revisionHeading('Syllabus topic ' + topic.code, escapeHtml(topic.title), complete ? 'Application check completed' : 'Topic notes and quiz') +
     '<div class="revision-columns"><article class="panel revision-recap"><h2>Quick recap</h2><p>' + escapeHtml(topic.summary) + '</p><div class="row">' + revisionNotesLinks(code) + '</div></article>' +
-    '<form id="revision-topic-form" class="panel"><h2>' + escapeHtml(topic.prompt) + '</h2>' +
-    topic.options.map(([option], index) => '<label class="choice"><input required type="radio" name="answer" value="' + index + '"> ' +
-      escapeHtml(option) + '</label>').join('') +
+
+    '<form id="revision-topic-form" class="panel"><h2>' + escapeHtml(question.q) + '</h2>' +
+    EconPaper1View.stimulus(question) + EconPaper1View.radios(question, 'answer') +
     '<button class="primary">Check answer</button><div class="feedback" role="status" hidden></div><p id="revision-save-status" role="status"></p></form></div>';
 }
 
@@ -200,7 +199,7 @@ function recordRevisionMistake(id, text, href, missed) {
 function setupRevisionTopic(code) {
   const form = document.querySelector('#revision-topic-form');
   if (!form) return;
-  const topic = revisionLab.topics.find(item => item.code === code);
+  const topic = EconPaper1.topicCheck(code);
   form.addEventListener('change', () => {
     paintAnswerChoices(form);
     const feedback = form.querySelector('.feedback');
@@ -216,10 +215,9 @@ function setupRevisionTopic(code) {
     feedback.hidden = false;
     feedback.dataset.outcome = mcqOutcome(selected, topic.answer);
     paintAnswerChoices(form, selected, topic.answer);
-    feedback.innerHTML = outcomeBadge(feedback.dataset.outcome) + '<ul>' + topic.options.map(([option, why], index) =>
-      '<li><strong>' + escapeHtml(option) + (index === topic.answer ? ' ✓' : '') + '</strong> — ' + escapeHtml(why) + '</li>').join('') + '</ul>';
+    feedback.innerHTML = outcomeBadge(feedback.dataset.outcome) + ' ' + escapeHtml(topic.why);
     recordTopicCheck('topic-' + code, code, correct);
-    recordRevisionMistake('topic-' + code, topic.prompt, '#revision-topics/' + code, !correct);
+    recordRevisionMistake('topic-' + code, topic.q, '#revision-topics/' + code, !correct);
     if (selected !== '' && correct) {
       saveRevisionState('topics', {...revisionState('topics', {}), [code]: true});
       void window.FreshPoints.earn('Economics', 3, 'Topic application check passed', 'topic-check:' + code);
@@ -229,8 +227,8 @@ function setupRevisionTopic(code) {
 
 function revisionMistakes() {
   const entries = Object.values(revisionState('mistakes', {}));
-  return revisionHeading('Review', 'Mistakes log', 'This browser stores missed topic checks and multiple-choice test answers.') +
-    '<section class="panel revision-queue">' + (entries.length ? '<h2>' + entries.length + (entries.length === 1 ? ' question to retry' : ' questions to retry') + '</h2><ul>' + entries.map(item =>
+  return revisionHeading('Review', 'Mistakes log', 'Review missed questions and marks saved in this browser.') +
+    writtenRetryList() + '<section class="panel revision-queue"><h2>Topic checks and multiple choice</h2>' + (entries.length ? '<ul>' + entries.map(item =>
       '<li>' + link(item.text, item.href, 'text-link') + '</li>').join('') + '</ul>' : '<div class="revision-empty"><h2>No missed questions to review yet</h2>' + link('Try a topic check', '#revision-topics') + '</div>') + '</section>';
 }
 
@@ -260,7 +258,8 @@ function revisionWriting(id) {
     '<div class="writing-review-layout"><form class="panel" id="revision-writing-form">' + (selected.case ? '<p>' + escapeHtml(selected.case) + '</p>' : '') +
     '<label class="field">Your response<textarea name="response" maxlength="8000" required>' + escapeHtml(versions.at(-1)?.answer ?? versions.at(-1) ?? '') + '</textarea></label>' +
     '<button class="primary">Mark and save version</button><p id="revision-save-status" role="status"></p></form>' +
-    '<div id="revision-writing-guide">' + (versions.length ? revisionWritingGuide(selected, versions) : '<section class="panel revision-empty"><h2>Mark scheme</h2><p>Submit an answer to see your mark and feedback.</p></section>') + '</div></div>';
+    '<div><div id="revision-writing-guide">' + (versions.length ? revisionWritingGuide(selected, versions) : '') +
+    '</div>' + EconPractice.modelAnswerAction(id) + '</div></div>';
 }
 
 function revisionWritingGuide(question, versions) {
@@ -269,8 +268,7 @@ function revisionWritingGuide(question, versions) {
     const title = 'Version ' + (index + 1);
     return '<article class="writing-version"><h4>' + title + '</h4><details><summary>Submitted answer</summary><p class="mark-scheme">' +
       escapeHtml(answer) + '</p></details>' +
-      (version.grade ? '<div class="feedback">' + ecbizMarking.feedback(version.grade, question.marks, answer, question.scheme) +
-        ecbizMarking.modelAnswer(version.grade, question.marks) + '</div>' : '') + '</article>';
+      (version.grade ? '<div class="feedback">' + ecbizMarking.feedback(version.grade, question.marks, answer, question.scheme) + '</div>' : '') + '</article>';
   };
   const recent = versions.slice(-2).map((version,index)=>renderVersion(version,versions.length-Math.min(versions.length,2)+index)).join('');
   const earlier = versions.slice(0,-2).map((version,index)=>'<details><summary>Version '+(index+1)+'</summary>'+renderVersion(version,index)+'</details>').join('');
@@ -378,6 +376,7 @@ function revisionTest() {
     '<div class="row mock-actions">' + link('Mock history', '#revision-history') +
     link('Mock corrections', '#revision-corrections') + '</div>' +
     '<p id="revision-save-status" role="status"></p>' +
+    '<p>' + link('Try a short Paper 2 source drill', '#revision-drills', 'text-link') + '</p>' +
     '<div class="revision-test-columns"><section class="revision-mocks" aria-label="2027 mock papers">' +
     '<div class="mock-picker-grid">' +
     revisionMockPicker('p1', 'Paper 1', '40 marks · 60 minutes', 'Original · Random selection', completed) +
@@ -429,7 +428,7 @@ function markRevisionTest(state, status, retry, onlyKey) {
           const image = ecBizDiagramImage(state.drawings?.[key]) || state.images?.[key];
           const grade = await ecbizMarking.grade(id, state.answers[key]?.trim() || '', image, message => {
             if (status.isConnected) status.textContent = progress + ' ' + message;
-          });
+          }, state.photoAnswers?.[key] ? 'local' : undefined);
           const current = revisionState('test', null);
           if (current?.attemptId !== attemptId) return;
           current.grades = { ...current.grades, [key]: grade };
@@ -473,7 +472,7 @@ function revisionAttempt(state) {
   const pending = written.filter(({ key }) => isPending(key)).length;
   const earned = score + written.reduce((total, { key }) => total + (state.grades?.[key]?.score ?? 0), 0);
   const marker = typeof ecbizMarking === 'undefined' ? null : ecbizMarking;
-  const writtenFeedback = (key, max, scheme, model, diagram) => {
+  const writtenFeedback = (key, max, scheme, model, diagram, id = key) => {
     if (!review) return '';
     const grade = state.grades?.[key];
     const outcome = grade ? (grade.score === max ? 'correct' : grade.score === 0 ? 'incorrect' : 'partial') :
@@ -492,21 +491,18 @@ function revisionAttempt(state) {
       (error ? '<p>Marking paused. ' + escapeHtml(error) + ' Your answer is saved.</p>' : '') +
       markScheme + (diagram ? '' : answerComparisonLink(max)) +
       (retry ? '<button type="button" data-retry-mock-part="' + escapeHtml(key) + '">Retry marking this answer</button>' : '') +
-      (!isPending(key) && marker ? marker.modelAnswer(grade ?? {diagram, modelResponse:model}, max) : '') + '</div>';
+      EconPractice.modelAnswerAction(id, diagram) + '</div>';
   };
   const input = (id, value) => '<label class="field">Your answer<textarea maxlength="8000" name="' + escapeHtml(id) + '"' +
-    (review ? ' readonly' : '') + '>' + escapeHtml(value ?? '') + '</textarea></label>';
+    (review ? ' readonly' : '') + '>' + escapeHtml(value ?? '') + '</textarea></label>' +
+    (review ? '' : window.EconPhotoAnswer.markup());
   const multipleChoice = question => {
     const chosen = state.answers[question.id];
     const outcome = mcqOutcome(chosen, question.answer);
-    return question.options.map((option, i) => {
-      const value = String(i);
-      const result = review ? choiceOutcome(value, chosen, question.answer) : null;
-      return '<label class="choice"' + (result ? ' data-outcome="' + result[0] + '"' : '') +
-        '><input type="radio" name="' + escapeHtml(question.id) + '" value="' + i + '"' +
-        (chosen === value ? ' checked' : '') + (review ? ' disabled' : '') + '> ' + escapeHtml(option) +
-        (result ? outcomeBadge(...result) : '') + '</label>';
-    }).join('') + (review ? '<div class="feedback" data-outcome="' + outcome + '">' +
+    return EconPaper1View.radios(question, question.id, {
+      chosen, review, required:false,
+      resultFor:value => choiceOutcome(value, chosen, question.answer), badge:outcomeBadge
+    }) + (review ? '<div class="feedback" data-outcome="' + outcome + '">' +
       outcomeBadge(outcome) + '<p>' + escapeHtml(question.why) + '</p></div>' : '');
   };
   const body = mock2 ? (review ? selected : groups).map((group, position) => {
@@ -534,12 +530,12 @@ function revisionAttempt(state) {
             diagramEditor(key) + '<details><summary>Upload a photo instead</summary><label class="field">Upload a diagram<input type="file" accept="image/png,image/jpeg,image/webp" data-mock-diagram="' +
             key + '"></label><p id="revision-diagram-status-' + key + '" role="status">' +
             (state.images?.[key]?'Uploaded photo saved. Use the editor to replace it.':'')+'</p></details>') : '') +
-          input(key,state.answers[key]) + writtenFeedback(key,points,scheme,model,diagram) + '</section>';
+          input(key,state.answers[key]) + writtenFeedback(key,points,scheme,model,diagram,revisionPaper2Id(state.paper,group.index,index)) + '</section>';
       }).join('') + '</fieldset></div></div></section>';
   }).join('') : bank.map((question, index) =>
     '<section class="panel"><h2>' + (index + 1) + '. ' + escapeHtml(question.q) + ' [' + question.marks + ']</h2>' +
     (question.case ? '<p>' + escapeHtml(question.case) + '</p>' : '') +
-    (question.graph ? mockQuestionFigure(question.graph) : '') +
+    EconPaper1View.stimulus(question) +
     (question.options ? multipleChoice(question) :
       input(question.id, state.answers[question.id]) + writtenFeedback(question.id, question.marks, question.scheme)) +
     '</section>').join('');
@@ -567,7 +563,7 @@ function setupRevisionTest(_id, autoMark = true, loadQuestions) {
       return;
     }
     const ordered = [...pool];
-    if (!paper) {
+    if (!paper && mode !== 'p1') {
       for (let i = ordered.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [ordered[i], ordered[j]] = [ordered[j], ordered[i]];
@@ -629,21 +625,7 @@ function setupRevisionTest(_id, autoMark = true, loadQuestions) {
           start(mode, mode === 'p1' ? numberedPaper1.get(paper) : [], mode === 'p1' ? 40 : 0, revisionMockModes[mode], paper);
           return;
         }
-        const mcqs = catalog.slice(0, 6).flatMap((_, chapter) => {
-          const pool = questions.filter(q => q.options && q.c === chapter);
-          const byTopic = new Map();
-          for (const question of pool) {
-            if (!byTopic.has(question.topic)) byTopic.set(question.topic, []);
-            byTopic.get(question.topic).push(question);
-          }
-          const queues = [...byTopic.values()].map(queue => {
-            const offset = Math.floor(Math.random() * queue.length);
-            return queue.slice(offset).concat(queue.slice(0, offset));
-          });
-          const target = chapter < 4 ? 7 : 6;
-          return Array.from({length: target}, (_, i) => queues[i % queues.length][Math.floor(i / queues.length)]);
-        });
-        start(mode, mcqs, 40, revisionMockModes[mode]);
+        start(mode, EconPaper1.mixedPaper(), 40, revisionMockModes[mode]);
       });
     });
     return;
@@ -686,6 +668,21 @@ function setupRevisionTest(_id, autoMark = true, loadQuestions) {
     Object.assign(state,patch);
     return true;
   };
+  form.addEventListener('click', event => {
+    const button = event.target.closest('[data-photo-answer]');
+    if (!button) return;
+    const answer = button.closest('.photo-answer-action').previousElementSibling.querySelector('textarea');
+    window.EconPhotoAnswer.open(answer, { save: value => {
+      if (state.deadline && Date.now() >= state.deadline) {
+        finish();
+        return false;
+      }
+      return save({
+        answers: { ...state.answers, [answer.name]: value },
+        photoAnswers: { ...state.photoAnswers, [answer.name]: true }
+      });
+    } });
+  });
   setupMockCaseNotes(form,state,save);
   setupDiagramEditors(form,state.drawings,(key,drawing)=>{
     const images={...state.images};
@@ -746,6 +743,7 @@ function setupRevisionTest(_id, autoMark = true, loadQuestions) {
   function finish() {
     const submitted = {...state, finished: true, completedAt: Date.now()};
     if (!saveRevisionState('test', submitted)) return;
+    window.EconPhotoAnswer.closeIn(form);
     archiveMock(submitted);
     const mistakes = revisionState('mistakes', {});
     for (const id of state.ids) {
@@ -781,6 +779,10 @@ function setupRevisionTest(_id, autoMark = true, loadQuestions) {
       document.querySelector('#revision-save-status').textContent = 'Wait for the diagram to finish attaching.';
       return;
     }
+    if (window.EconPhotoAnswer.activeIn(form)) {
+      document.querySelector('#revision-save-status').textContent = 'Confirm or cancel the photo transcript before submitting.';
+      return;
+    }
     if (state.mode === 'p2' && state.selection.length !== 3) {
       document.querySelector('#revision-save-status').textContent = 'Choose three Section B questions before submitting.';
       return;
@@ -805,9 +807,7 @@ function revisionRetry(id) {
   return link('← Mistakes log', '#revision-mistakes', 'text-link') +
     revisionHeading('Retry', 'Try the question again', escapeHtml(question.q)) +
     '<form id="revision-retry-form" class="panel">' + (question.case ? '<p>' + escapeHtml(question.case) + '</p>' : '') +
-    (question.graph ? mockQuestionFigure(question.graph) : '') + question.options.map((option, index) =>
-      '<label class="choice"><input type="radio" name="answer" value="' + index + '" required> ' +
-      escapeHtml(option) + '</label>').join('') +
+    EconPaper1View.stimulus(question) + EconPaper1View.radios(question, 'answer') +
     '<button class="primary">Check answer</button><p class="feedback" role="status" hidden></p><p id="revision-save-status" role="status"></p></form>';
 }
 
@@ -1081,7 +1081,7 @@ const revisionRoutes = {
   revision: revisionHub, 'revision-topics': revisionTopics, 'revision-mistakes': revisionMistakes,
   'revision-papers': revisionPapers, 'revision-writing': revisionWriting,
   'revision-test': revisionTest, 'revision-retry': revisionRetry,
-  'revision-review': studyQueue, 'revision-diagrams': diagramPractice, 'revision-history': mockHistoryView,
+  'revision-review': code => code ? studyQueue(code) : dailyRevisionView(), 'revision-written-retry': writtenRetryView, 'revision-drills': sourceDrillView, 'revision-diagrams': diagramPractice, 'revision-history': mockHistoryView,
   'revision-corrections': correctionPage, 'revision-diagram-draw': freeDiagramPractice,
   'revision-examples': answerComparisons
 };
@@ -1089,6 +1089,6 @@ const revisionSetups = {
   'revision-checklist': setupRevisionChecklist,
   'revision-topics': setupRevisionTopic, 'revision-writing': setupRevisionWriting,
   'revision-test': setupRevisionTest, 'revision-retry': setupRevisionRetry,
-  'revision-review': setupStudyQueue, 'revision-diagrams': setupDiagramPractice,
+  'revision-review': code => code ? setupStudyQueue(code) : setupDailyRevision(), 'revision-written-retry': setupWrittenRetry, 'revision-drills': setupSourceDrill, 'revision-diagrams': setupDiagramPractice,
   'revision-corrections': setupCorrectionPage, 'revision-diagram-draw': setupFreeDiagramPractice
 };

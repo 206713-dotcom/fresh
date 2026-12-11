@@ -26,7 +26,7 @@
     return new Promise((ok, no) => {
       (waiting[id] = waiting[id] || []).push(ok);
       if (document.querySelector(`script[data-vl="${id}"]`)) return;
-      const s = document.createElement('script'); s.src = `js/vl/${id}.js?v=${window.VL_V || 31}`; s.dataset.vl = id; s.onerror = () => { s.remove(); no(new Error('missing')); }; document.head.appendChild(s);
+      const s = document.createElement('script'); s.src = `js/vl/${id}.js?v=${window.VL_V || 32}`; s.dataset.vl = id; s.onerror = () => { s.remove(); no(new Error('missing')); }; document.head.appendChild(s);
     });
   }
   const words = s => String(s).split(/\s+/).filter(Boolean).length;
@@ -46,7 +46,10 @@
         // worked examples are taught like a lesson: you try first, then we solve it together
         else if (x.k === 'calc' && !x.demo) {
           scenes.push(Object.assign({}, x, { ch: ci, tryit: 1, n: `Example. ${x.q} Try it yourself first: pause the video now, then we will solve it together.`, min: 6.8 }));
-          scenes.push(Object.assign({ ch: ci }, x));
+          // taught slowly: plan the route, then one line per scene with why it works and where the idea comes from; the quick walkthrough becomes a recap
+          const slow = window.VLSteps && window.VL_SLOW !== false ? window.VLSteps.expand(x, ci) : [];
+          slow.forEach(z => scenes.push(z));
+          scenes.push(Object.assign({ ch: ci, recap: slow.length ? 1 : 0 }, x));
         }
         // extended (exam-style, multi-part) questions: the whole question, a long pause, then a mark scheme with reasons for each part
         else if (x.k === 'xq') {
@@ -118,10 +121,44 @@
         card(g, 60, 104, 840, 250, COL.blue, 1, 'rgba(78,163,255,.07)'); text(g, s.h || 'Worked example', 90, 124, { px: 18, col: COL.gold, wt: 500 });
         text(g, s.q, 90, 160, { px: 28, max: 780, lh: 38 }); ring(g, u, s.d, COL.blue); return;
       }
-      head(g, s.h || 'Worked example', u, COL.green);
+      head(g, (s.recap ? 'Recap · ' : '') + (s.h || 'Worked example'), u, COL.green);
       card(g, 60, 112, 840, 74, COL.line, sg(u, 0, 0.1)); text(g, s.q, 84, 124, { px: 20, a: sg(u, 0.02, 0.12), max: 800, lh: 25 });
       const r = reveal(s.steps.length, u, 0.78); let y = 206;
       s.steps.forEach((p, i) => { const last = i === s.steps.length - 1; y = text(g, (last ? '⇒  ' : `${i + 1}.  `) + p, 84, y, { px: s.px || 23, a: r(i), col: last ? COL.gold : COL.ink, max: 800, lh: (s.px || 23) * 1.3, wt: last ? 500 : 400 }) + 9; });
+    },
+    plan(g, s, u) {
+      text(g, 'PLAN THE ROUTE · BEFORE ANY NUMBERS', 80, 62, { px: 16, wt: 600, col: COL.gold, a: sg(u, 0, 0.08) });
+      card(g, 60, 92, 840, 92, COL.line, sg(u, 0, 0.1)); text(g, s.q, 84, 106, { px: 19, a: sg(u, 0.02, 0.12), max: 800, lh: 24 });
+      const N = s.names.length;
+      if (!N) { text(g, `${s.N} steps. What am I given? What am I asked to find?`, W / 2, 300, { px: 30, al: 'center', a: sg(u, 0.15, 0.3), max: 800 }); return; }
+      const r = reveal(N, u, 0.7), bw = Math.min(250, 800 / N - 24), gap = (840 - N * bw) / Math.max(1, N - 1), y = 250, h = 130;
+      s.names.forEach((nm, i) => { const a = r(i), x = 60 + i * (bw + (N > 1 ? gap : 0)) + (N === 1 ? (840 - bw) / 2 : 0); if (a <= 0) return;
+        card(g, x, y + (1 - a) * 12, bw, h, COL.blue, a, 'rgba(78,163,255,.10)');
+        text(g, `Idea ${i + 1}`, x + 14, y + 12, { px: 14, wt: 600, col: COL.gold, a });
+        text(g, nm, x + 14, y + 36, { px: bw < 180 ? 17 : 20, a, max: bw - 26, lh: bw < 180 ? 21 : 25, wt: 500 });
+        if (i < N - 1 && gap > 18) { g.save(); g.globalAlpha = a; g.strokeStyle = COL.gold; g.lineWidth = 3; g.beginPath(); g.moveTo(x + bw + 6, y + h / 2); g.lineTo(x + bw + gap - 8, y + h / 2); g.stroke();
+          g.beginPath(); g.moveTo(x + bw + gap - 8, y + h / 2); g.lineTo(x + bw + gap - 18, y + h / 2 - 7); g.lineTo(x + bw + gap - 18, y + h / 2 + 7); g.closePath(); g.fillStyle = COL.gold; g.fill(); g.restore(); } });
+      text(g, 'Each idea is one you have met before. Every step leans on the one before it.', W / 2, 420, { px: 19, al: 'center', col: COL.dim, a: sg(u, 0.6, 0.8), max: 820 });
+    },
+    step(g, s, u) {
+      text(g, `${(s.h || 'WORKED EXAMPLE').toUpperCase()} · STEP ${s.i + 1} OF ${s.N}`, 80, 44, { px: 15, wt: 600, col: COL.green });
+      g.save(); g.fillStyle = 'rgba(255,255,255,.10)'; g.fillRect(80, 68, 800, 6); g.fillStyle = COL.green; g.fillRect(80, 68, 800 * (s.i + sg(u, 0, 0.3)) / s.N, 6); g.restore();
+      // earlier lines, small and dim; the current line large and highlighted
+      let y = 90; const prev = s.steps.slice(Math.max(0, s.i - 3), s.i);
+      if (s.i > 3) { text(g, '…', 84, y, { px: 16, col: COL.dim }); y += 20; }
+      prev.forEach((p, j) => { y = text(g, `${s.i - prev.length + j + 1}.  ${p}`, 84, y, { px: 17, col: COL.dim, a: 0.85, max: 800, lh: 21 }) + 4; });
+      const a = sg(u, 0.02, 0.14), cy = Math.max(y + 8, 150);
+      g.save(); g.font = '500 30px Jost, sans-serif'; const lines = wrap(g, s.steps[s.i], 760).length; g.restore();
+      const ch = Math.min(170, 34 + lines * 39);
+      card(g, 60, cy, 840, ch, COL.gold, a, 'rgba(255,216,74,.08)');
+      text(g, `${s.i + 1}.`, 84, cy + 18, { px: 30, wt: 600, col: COL.gold, a });
+      text(g, s.steps[s.i], 130, cy + 18, { px: lines > 3 ? 24 : 30, wt: 500, a, max: 750, lh: lines > 3 ? 30 : 39 });
+      const wy = cy + ch + 16;
+      if (s.tag) text(g, `WHY · ${s.tag.toUpperCase()}`, 84, wy, { px: 14, wt: 600, col: COL.blue, a: sg(u, 0.12, 0.24) });
+      else text(g, 'HOW', 84, wy, { px: 14, wt: 600, col: COL.blue, a: sg(u, 0.12, 0.24) });
+      const yy = text(g, s.why, 84, wy + 22, { px: 18, col: COL.ink, a: sg(u, 0.14, 0.28), max: 800, lh: 24 });
+      if (s.link && yy < H - 30) { g.save(); g.globalAlpha = sg(u, 0.55, 0.7); g.fillStyle = 'rgba(79,208,138,.14)'; g.beginPath(); g.roundRect ? g.roundRect(70, yy + 6, 820, Math.min(56, H - yy - 12), 10) : g.rect(70, yy + 6, 820, 50); g.fill(); g.restore();
+        text(g, '↺ ' + s.link, 84, yy + 14, { px: 16, col: COL.green, a: sg(u, 0.55, 0.7), max: 790, lh: 20 }); }
     },
     tbl(g, s, u) {
       head(g, s.h, u); const R = s.rows, nc = R[0].length, x0 = 60, w = 840, c0 = s.c0 || (nc > 2 ? 0.24 : 0.4), cw = i => i === 0 ? w * c0 : w * (1 - c0) / (nc - 1), rh = Math.min(64, 340 / R.length), r = reveal(R.length, u, 0.7);
@@ -225,7 +262,7 @@
       const r = await fetch(`audio/vl/${id}.json`, { cache: 'no-cache' }); if (!r.ok) return v;
       const j = await r.json(), h = sig(v); if (j.sig !== h || !Array.isArray(j.d) || j.d.length !== v.scenes.length) return v;
       let at = 0; v.scenes.forEach((s, i) => { s.d = j.d[i] / 1000; s.t0 = at; at += s.d; }); v.chapters.forEach(c => { c.t0 = v.scenes[c.at].t0; }); v.dur = at;
-      v.audio = `audio/vl/${id}.mp3?h=${h}`;
+      v.audio = `https://junyi-chai.github.io/fresh-media/subjects/chemistry/audio/vl/${id}.mp3?h=${h}`;   /* MP3 narration lives in the fresh-media repo (keeps Fresh under the GitHub Pages 1 GB limit) */
     } catch (e) { }
     return v;
   }
@@ -234,12 +271,39 @@
   let stopActive = null;
   function player(root, v, id) {
     const S = v.scenes, KEY = 'qvl.pos.' + id;
-    root.innerHTML = `<div class="vl-player film"><div class="film-stage"><canvas width="${W}" height="${H}" role="img" aria-label="Video lesson: ${esc(v.title)}"></canvas><button type="button" class="film-big" aria-label="Play the video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><div class="vl-flash" aria-hidden="true"><svg viewBox="0 0 24 24"></svg></div></div>
+    root.innerHTML = `<div class="vl-player film"><div class="film-stage"><canvas width="${W}" height="${H}" role="img" aria-label="Video lesson: ${esc(v.title)}"></canvas><button type="button" class="film-big" aria-label="Play the video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><div class="vl-flash" aria-hidden="true"><svg viewBox="0 0 24 24"></svg></div></div><div class="vl-cap" aria-hidden="true"><span></span></div>
       <div class="vl-bar"><div class="vl-track"><i class="vl-fill"></i>${v.chapters.map(c => `<b style="left:${c.t0 / v.dur * 100}%"></b>`).join('')}</div><input type="range" min="0" max="${v.dur}" step="0.1" value="0" aria-label="Position in the video"></div>
-      <div class="film-ctl"><button type="button" class="film-pp" aria-label="Play">▶</button><button type="button" class="chip vl-sk" data-sk="-1" aria-label="Previous scene">⏮</button><button type="button" class="chip vl-sk" data-sk="1" aria-label="Next scene">⏭</button><span class="film-time">0:00 / ${mmss(v.dur)}</span><span class="vl-sp"></span><button type="button" class="chip film-rate">1×</button><button type="button" class="chip vl-voice" aria-pressed="true" hidden>Voice: on</button><button type="button" class="chip vl-fs" aria-label="Full screen">⛶</button></div></div>`;
+      <div class="film-ctl"><button type="button" class="film-pp" aria-label="Play">▶</button><button type="button" class="chip vl-sk" data-sk="-1" aria-label="Previous scene">⏮</button><button type="button" class="chip vl-sk" data-sk="1" aria-label="Next scene">⏭</button><span class="film-time">0:00 / ${mmss(v.dur)}</span><span class="vl-sp"></span><button type="button" class="chip film-rate">1×</button><button type="button" class="chip vl-cc" aria-pressed="true" title="Captions">CC</button><button type="button" class="chip vl-voice" aria-pressed="true" hidden>Voice: on</button><button type="button" class="chip vl-fs" aria-label="Full screen">⛶</button></div></div>`;
     const c = root.querySelector('canvas'), g = c.getContext('2d'), big = root.querySelector('.film-big'), pp = root.querySelector('.film-pp'), bar = root.querySelector('input[type=range]'), fill = root.querySelector('.vl-fill'), time = root.querySelector('.film-time'), rateB = root.querySelector('.film-rate'), voiceB = root.querySelector('.vl-voice');
     let T = Math.min(store.get(KEY, 0), v.dur - 1), playing = false, last = 0, raf = 0, dead = false, rate = 1, voice = null, speaking = false, spoken = -1, token = 0, spokeAt = 0, narr = store.get('qvl.voice', true), saveAt = 0;
     const flashEl = root.querySelector('.vl-flash');
+    // captions: one short phrase at a time, timed across the spoken part of each scene
+    const capEl = root.querySelector('.vl-cap'), capTx = capEl.firstChild, ccB = root.querySelector('.vl-cc');
+    let cc = store.get('qvl.cc', true), capNow = null;
+    const capOf = sc => {
+      if (sc._cap) return sc._cap;
+      const raw = String(sc.n || '').replace(/\s+/g, ' ').trim(), out = [];
+      (raw.match(/[^.!?]+[.!?]*/g) || []).forEach(sen => {
+        sen = sen.trim(); if (!sen) return;
+        const w = sen.split(' ');
+        if (w.length <= 13) { out.push(sen); return; }
+        let cur = [];
+        w.forEach((x, j) => { cur.push(x); const left = w.length - j - 1; if ((cur.length >= 8 && /[,;:]$/.test(x) && left > 3) || cur.length >= 12 && left > 3) { out.push(cur.join(' ')); cur = []; } });
+        if (cur.length) out.push(cur.join(' '));
+      });
+      const words = raw ? raw.split(' ').length : 0, speak = Math.max(0.5, /^(q|calc|xq)$/.test(sc.k) ? Math.min(sc.d - 0.15, words / 3.15 + 0.2) : Math.min(sc.d - 0.3, words / 2.9 + 0.3));
+      const tot = out.reduce((a, x) => a + x.length + 12, 0) || 1; let acc = 0.08;
+      sc._cap = out.map(x => { const st = acc; acc += (x.length + 12) / tot * (speak - 0.08); return [st, acc, x]; });
+      sc._capEnd = speak + 1.2; return sc._cap;
+    };
+    const caption = (sc, t) => {
+      let txt = '';
+      if (cc) { const L = capOf(sc); if (t <= sc._capEnd) { for (const q of L) { if (t >= q[0]) txt = q[2]; else break; } } }
+      if (txt !== capNow) { capNow = txt; capTx.textContent = txt; capEl.classList.toggle('on', !!txt); }
+    };
+    const setCC = () => { ccB.setAttribute('aria-pressed', cc); ccB.classList.toggle('off', !cc); capEl.hidden = !cc; };
+    setCC();
+    ccB.addEventListener('click', () => { cc = !cc; store.set('qvl.cc', cc); setCC(); capNow = null; draw(); });
     // a quick play / pause icon in the middle of the picture, like any video player
     const flash = on => { if (!flashEl) return; flashEl.firstChild.innerHTML = on ? '<path d="M8 5v14l11-7z" fill="currentColor"/>' : '<path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/>'; flashEl.classList.remove('on'); void flashEl.offsetWidth; flashEl.classList.add('on'); };
     let au = null, kickAt = 0;
@@ -261,6 +325,7 @@
       g.save(); try { (DRAW[s.k] || DRAW.pts)(g, s, u, t, T, v); } catch (e) { } g.restore();
       const fade = Math.min(1, t / 0.3, (s.d - t) / 0.25 + 0.001); if (fade < 1) { g.fillStyle = `rgba(9,30,58,${(1 - cl(fade)) * 0.8})`; g.fillRect(0, 0, W, H); }
       text(g, `${v.chapters[s.ch].t}`, 22, H - 34, { px: 14, col: 'rgba(234,242,255,.5)', wt: 500 });
+      caption(s, t);
       if (s.ch !== lastCh) { lastCh = s.ch; onChap(); }
       bar.value = T; fill.style.width = (T / v.dur * 100) + '%'; time.textContent = `${mmss(T)} / ${mmss(v.dur)}`;
     }
@@ -327,5 +392,5 @@
   }
   window.addEventListener('hashchange', () => { if (current && !/^#video\//.test(location.hash)) { current.stop(); current = null; } });
   const banner = T => READY.includes(T.hash) ? `<a class="panel vl-banner" href="#video/${T.hash}"><span class="vl-play">▶</span><span><b>Watch the full video lesson</b><small>The whole topic from the basics up, with chapters</small></span></a>` : '';
-  window.VL = { add, load, page, banner, has: id => READY.includes(id), ready: READY, _prepare: prepare, _cues: cueList, _sig: sig };
+  window.VL = { add, load, page, banner, has: id => READY.includes(id), ready: READY, _prepare: prepare, _cues: cueList, _sig: sig, _say: speakText };
 })();

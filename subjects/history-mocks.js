@@ -1,10 +1,12 @@
 import { core, depths, prescribed } from './history-content.js';
 import { studyTopics } from './history-study.js?v=2027';
+import { extraDepthPractice } from './history-extra-depth-practice.js';
+import { sources2028 } from './history-2028-sources.js';
 import { documentSets } from './history-mock-sources.js?v=2027';
 
 const coreOrder = {
-  A: [['revolutions', 'german-unification', 'civil-war', 'empires'], ['italy', 'german-unification', 'empires', 'ww1-origins']],
-  B: [['versailles', 'league', 'cold-war', 'eastern-europe'], ['league', 'outbreak-1939', 'containment', 'eastern-europe']]
+  A: [['revolutions', 'german-unification', 'civil-war', 'empires'], ['italy', 'german-unification', 'empires', 'ww1-origins'], ['civil-war', 'italy', 'ww1-origins', 'revolutions']],
+  B: [['versailles', 'league', 'cold-war', 'eastern-europe'], ['league', 'outbreak-1939', 'containment', 'eastern-europe'], ['outbreak-1939', 'containment', 'cold-war', 'versailles']]
 };
 
 const depthPapers = {
@@ -51,7 +53,7 @@ function structuredGroup(topic, index) {
   ) };
 }
 
-export const paperOneMocks = [0, 1].map((version) => ({
+export const paperOneMocks = [0, 1, 2].map((version) => ({
   id: 'paper1-' + (version + 1),
   paper: '1',
   label: 'Paper 1 · Mock ' + (version + 1),
@@ -62,12 +64,12 @@ export const paperOneMocks = [0, 1].map((version) => ({
       id: 'core-' + option,
       title: 'Section A · Core option ' + option,
       groups: coreOrder[option][version].map((id, index) =>
-        structuredGroup(topics.find(([topic]) => topic === id), version * 2 + index % 2))
+        structuredGroup(topics.find(([topic]) => topic === id), version === 2 ? (index + 1) % 4 : version * 2 + index % 2))
     })),
     ...Object.values(depths).map((topic) => ({
       id: topic[0],
       title: 'Section B · ' + topic[1],
-      groups: [structuredGroup(topic, version * 2), structuredGroup(topic, version * 2 + 1)]
+      groups: [structuredGroup(topic, version === 2 ? 1 : version * 2), structuredGroup(topic, version === 2 ? 2 : version * 2 + 1)]
     }))
   ].map((section, index, sections) => ({
     ...section,
@@ -77,24 +79,25 @@ export const paperOneMocks = [0, 1].map((version) => ({
   }))
 }));
 
-export const paperTwoMocks = Object.entries(prescribed[2027]).map(([series, choices], index) => ({
-  id: 'paper2-' + (index + 1),
+export const paperTwoMocks = Object.entries(prescribed).flatMap(([year, seriesList]) => Object.entries(seriesList).map(([series, choices], index) => ({
+  id: 'paper2-' + (year === '2027' ? index + 1 : year + '-' + (index + 1)),
   paper: '2',
-  label: 'Paper 2 · ' + series + ' 2027',
+  label: 'Paper 2 · ' + series + ' ' + year,
+  year,
   series,
   minutes: 105,
   marks: 40,
   sections: Object.entries(choices).map(([option, topic], position) => {
-    const { parts, ...pack } = documentSets[topic];
+    const { parts, ...pack } = (documentSets[topic] || sources2028[topic]);
     return {
       id: 'core-' + option,
       title: 'Core option ' + option,
-      groups: [{ ...pack, number: position + 1, parts: letters(parts) }]
+      groups: [{ ...pack, topic, number: position + 1, parts: letters(parts) }]
     };
   })
-}));
+})));
 
-export const paperFourMocks = [0, 1].map((version) => ({
+export const paperFourMocks = [0, 1, 2].map((version) => ({
   id: 'paper4-' + (version + 1),
   paper: '4',
   label: 'Paper 4 · Mock ' + (version + 1),
@@ -103,7 +106,7 @@ export const paperFourMocks = [0, 1].map((version) => ({
   sections: Object.values(depths).map(([id, title], index) => ({
     id,
     title,
-    groups: depthPapers[id].slice(version * 2, version * 2 + 2).map(([account, discuss, accountGuide, discussGuide], offset) => ({
+    groups: (version === 2 ? extraDepthPractice[id] : depthPapers[id].slice(version * 2, version * 2 + 2)).map(([account, discuss, accountGuide, discussGuide], offset) => ({
       number: index * 2 + offset + 1,
       title,
       parts: letters([

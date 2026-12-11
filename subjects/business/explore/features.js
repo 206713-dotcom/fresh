@@ -32,9 +32,9 @@
           },
           {
             name: 'Revision notes',
-            desc: 'Key points for every topic, read inside its lesson.',
+            desc: 'Key points for every topic, read inside its lesson. Opens lesson 1.1 — its Key points are part-way down the page.',
             icon: '🗒️',
-            hrefs: { workspace: '?open=lessons', learn: '#business' },
+            hrefs: { workspace: '?open=lessons', learn: '#l1-1' },
             sites: ['workspace', 'learn']
           },
           {
@@ -197,13 +197,6 @@
             desc: 'Five site themes, unlocked with GIS Points.',
             icon: '🎨',
             hrefs: { workspace: '?open=themes', learn: '#tool/themes' },
-            sites: ['workspace', 'learn']
-          },
-          {
-            name: 'Avatar studio',
-            desc: 'Dress your scholar with unlocked cosmetics.',
-            icon: '🎭',
-            hrefs: { workspace: '?open=avatar', learn: '#tool/avatar' },
             sites: ['workspace', 'learn']
           },
           {

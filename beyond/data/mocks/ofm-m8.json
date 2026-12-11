@@ -1,0 +1,306 @@
+{
+ "id": "m8",
+ "title": "Mock paper 8",
+ "q": [
+  {
+   "l": "ofm-1-1",
+   "q": "Waves on deep water are driven by gravity and, at short wavelengths, by surface tension $\\gamma$ (unit $\\text{N m}^{-1}$). For water of density $\\rho$, which of these could be the correct expression for the wave speed $v$ at wavelength $\\lambda$?",
+   "o": [
+    "$v^2=\\dfrac{g\\lambda}{2\\pi}+\\dfrac{2\\pi\\gamma\\lambda}{\\rho}$",
+    "$v^2=\\dfrac{g\\lambda}{2\\pi}-\\dfrac{2\\pi\\gamma}{\\rho\\lambda}$",
+    "$v^2=\\dfrac{g}{2\\pi\\lambda}+\\dfrac{2\\pi\\gamma}{\\rho\\lambda}$",
+    "$v^2=\\dfrac{g\\lambda}{2\\pi}+\\dfrac{2\\pi\\gamma}{\\rho\\lambda}$"
+   ],
+   "a": 3,
+   "y": "$[\\gamma]=\\text{N m}^{-1}=\\text{M T}^{-2}$, so $[\\gamma/\\rho\\lambda]=\\text{M T}^{-2}/(\\text{M L}^{-3}\\cdot\\text{L})=\\text{L}^2\\text{T}^{-2}$, a speed squared, as is $g\\lambda$. The first option fails ($\\gamma\\lambda/\\rho$ is $\\text{L}^4\\text{T}^{-2}$) and the third fails ($g/\\lambda$ is $\\text{T}^{-2}$). The second passes the dimension check but fails a limiting case: for short ripples its second term dominates and gives $v^2<0$, whereas surface tension is an extra restoring force and must speed the waves up. Only the last survives."
+  },
+  {
+   "l": "ofm-2-2",
+   "q": "A drone flies horizontally in a straight line at a constant $15.0\\ \\text{m s}^{-1}$, $25.0\\ \\text{m}$ above level ground. At the instant it is directly above a gun, the gun fires a shell at $40.0\\ \\text{m s}^{-1}$ in the vertical plane of the drone's path, aimed so that the shell hits the drone. Ignoring air resistance, how long after firing does the shell hit?",
+   "o": [
+    "$0.625\\ \\text{s}$",
+    "$0.674\\ \\text{s}$",
+    "$0.682\\ \\text{s}$",
+    "$0.748\\ \\text{s}$"
+   ],
+   "a": 3,
+   "y": "To hit a target that starts directly overhead, the shell must keep level with it horizontally: $40.0\\cos\\theta=15.0$, so $\\cos\\theta=0.375$ ($\\theta=68.0^\\circ$) and the vertical launch speed is $40.0\\sin\\theta=37.08\\ \\text{m s}^{-1}$. In the drone's frame the shell simply rises vertically: $25.0=37.08t-4.905t^2$, whose smaller root is $t=0.748\\ \\text{s}$. Ignoring gravity gives $25.0/37.08=0.674\\ \\text{s}$; firing straight up at $40.0\\ \\text{m s}^{-1}$ (using the drone's-frame picture in the ground frame) gives $0.682\\ \\text{s}$; $0.625\\ \\text{s}$ is $25.0/40.0$."
+  },
+  {
+   "l": "ofm-3-2",
+   "q": "An astronaut of mass $60\\ \\text{kg}$ floats at rest beside her space station, holding a $5.0\\ \\text{kg}$ tool. She throws the tool so that it moves away at $4.0\\ \\text{m s}^{-1}$ relative to her. The push lasts $0.40\\ \\text{s}$, and on a force–time graph the force between her hand and the tool is a symmetric triangle, rising steadily from zero to a peak and falling steadily back to zero. What is the peak force?",
+   "o": [
+    "$46.2\\ \\text{N}$",
+    "$50.0\\ \\text{N}$",
+    "$92.3\\ \\text{N}$",
+    "$100\\ \\text{N}$"
+   ],
+   "a": 2,
+   "y": "Momentum is conserved in the station's frame: $60V=5.0(4.0-V)$, so she recoils at $V=20/65=0.308\\ \\text{m s}^{-1}$ and the tool moves at $3.69\\ \\text{m s}^{-1}$. The impulse on the tool, $5.0\\times3.69=18.5\\ \\text{N s}$, is the area of the triangle, $\\tfrac12F_{\\max}(0.40)$, so $F_{\\max}=92.3\\ \\text{N}$. Taking $4.0\\ \\text{m s}^{-1}$ as the tool's speed relative to the station gives $100\\ \\text{N}$; writing the impulse as $F_{\\max}\\Delta t$ instead of the triangle's area halves each answer ($46.2\\ \\text{N}$, $50.0\\ \\text{N}$)."
+  },
+  {
+   "l": "ofm-4-1",
+   "q": "A bead of mass $0.20\\ \\text{kg}$ slides on a smooth circular hoop of radius $0.50\\ \\text{m}$ fixed in a vertical plane. A light spring of stiffness $k$ and natural length zero joins the bead to the highest point of the hoop. For what value of $k$ is the bead in equilibrium at every point of the hoop?",
+   "o": [
+    "$0.981\\ \\text{N m}^{-1}$",
+    "$1.96\\ \\text{N m}^{-1}$",
+    "$3.92\\ \\text{N m}^{-1}$",
+    "$7.85\\ \\text{N m}^{-1}$"
+   ],
+   "a": 2,
+   "y": "Measure $\\theta$ from the bottom of the hoop. The spring's length is the chord $2R\\cos(\\theta/2)$, so its energy is $\\tfrac12k\\cdot4R^2\\cos^2(\\theta/2)=kR^2(1+\\cos\\theta)$, and the gravitational energy is $-mgR\\cos\\theta$. The total, $U=(kR^2-mgR)\\cos\\theta+\\text{const}$, is the same everywhere (neutral equilibrium) only if $k=mg/R=3.92\\ \\text{N m}^{-1}$. For smaller $k$ the bottom is the stable position; for larger $k$ the bottom becomes unstable and the top stable. Losing or gaining a factor of 2 in the spring's energy (for example writing it as $\\tfrac12kR^2(1+\\cos\\theta)$) gives $7.85$ or $1.96\\ \\text{N m}^{-1}$."
+  },
+  {
+   "l": "ofm-5-1",
+   "q": "A car starts from rest on a flat circular track of radius $50\\ \\text{m}$ and speeds up with a constant tangential acceleration of $2.0\\ \\text{m s}^{-2}$. The coefficient of static friction between the tyres and the road is $0.60$. How far along the track does the car travel before it starts to skid?",
+   "o": [
+    "$69.2\\ \\text{m}$",
+    "$73.6\\ \\text{m}$",
+    "$138\\ \\text{m}$",
+    "$147\\ \\text{m}$"
+   ],
+   "a": 0,
+   "y": "Friction must supply both the tangential acceleration $a_t=2.0\\ \\text{m s}^{-2}$ and the centripetal acceleration $v^2/r$, which are at right angles. Skidding starts when $\\sqrt{a_t^2+(v^2/r)^2}=\\mu g=5.886\\ \\text{m s}^{-2}$, so $v^2/r=\\sqrt{5.886^2-2.0^2}=5.536\\ \\text{m s}^{-2}$ and $v^2=276.8\\ \\text{m}^2\\,\\text{s}^{-2}$. The distance is $s=v^2/2a_t=69.2\\ \\text{m}$. Ignoring the tangential part ($v^2=\\mu gr$) gives $73.6\\ \\text{m}$; using $s=v^2/a_t$ doubles each answer ($138\\ \\text{m}$, $147\\ \\text{m}$)."
+  },
+  {
+   "l": "ofm-6-2",
+   "q": "A geostationary satellite stays above a point on the equator. Take the Earth as a sphere of radius $6.37\\times10^{6}\\ \\text{m}$ and mass $5.97\\times10^{24}\\ \\text{kg}$ that turns once in $23.93\\ \\text{h}$ relative to the stars. What is the highest latitude from which the satellite can be seen, just on the horizon?",
+   "o": [
+    "$8.69^\\circ$",
+    "$79.7^\\circ$",
+    "$81.3^\\circ$",
+    "$82.5^\\circ$"
+   ],
+   "a": 2,
+   "y": "Kepler's third law with $T=8.615\\times10^{4}\\ \\text{s}$ gives $r=(GMT^2/4\\pi^2)^{1/3}=4.21\\times10^{7}\\ \\text{m}$ from the Earth's centre. An observer at latitude $\\lambda$ on the satellite's meridian sees it on the horizon when the line of sight is a tangent to the Earth, so $\\cos\\lambda=R/r=0.151$ and $\\lambda=81.3^\\circ$. Using the satellite's height above the ground, $r-R$, in place of $r$ gives $79.7^\\circ$; adding $R$ to $r$ as if $r$ were the height gives $82.5^\\circ$; $\\sin\\lambda=R/r$ gives $8.69^\\circ$."
+  },
+  {
+   "l": "ofm-7-2",
+   "q": "A uniform solid cylinder of mass $0.50\\ \\text{kg}$ has a light string wound round it. The free end of the string is fixed to a ceiling and the cylinder is released from rest, so that it falls and spins as the string unwinds vertically. When it has fallen $1.20\\ \\text{m}$, at what rate is its rotational kinetic energy increasing?",
+   "o": [
+    "$6.48\\ \\text{W}$",
+    "$7.93\\ \\text{W}$",
+    "$9.72\\ \\text{W}$",
+    "$19.4\\ \\text{W}$"
+   ],
+   "a": 0,
+   "y": "The string does no work (its point of contact is momentarily at rest), so gravity's power $Mgv$ all goes into kinetic energy. With $v=\\omega R$ and $I=\\tfrac12MR^2$, the rotational part is always $\\tfrac13$ of the total, and so is its rate of increase. Energy conservation, $Mgh=\\tfrac34Mv^2$, gives $v=\\sqrt{4gh/3}=3.96\\ \\text{m s}^{-1}$, so the rate is $\\tfrac13Mgv=\\tfrac13(0.50)(9.81)(3.96)=6.48\\ \\text{W}$. Using the free-fall speed $\\sqrt{2gh}$ gives $7.93\\ \\text{W}$; splitting the power equally gives $9.72\\ \\text{W}$; $19.4\\ \\text{W}$ is gravity's whole power."
+  },
+  {
+   "l": "ofm-8-1",
+   "q": "A uniform wire is bent into a closed D shape: a semicircular arc of radius $R$ together with the diameter joining its ends. The frame is hung freely from one end of its straight side. What angle does the straight side make with the vertical?",
+   "o": [
+    "$21.3^\\circ$",
+    "$23.0^\\circ$",
+    "$32.5^\\circ$",
+    "$68.7^\\circ$"
+   ],
+   "a": 0,
+   "y": "The arc (length $\\pi R$) has its centre of mass $2R/\\pi$ from the diameter; the straight side (length $2R$) has its centre of mass on the diameter. Together, $\\bar y=\\dfrac{\\pi R\\cdot2R/\\pi}{\\pi R+2R}=\\dfrac{2R}{\\pi+2}=0.389R$ from the midpoint of the diameter, along the symmetry axis. Hung from an end of the diameter, the centre of mass lies vertically below that end, so the straight side makes $\\tan^{-1}(0.389R/R)=21.3^\\circ$ with the vertical. Using the semicircular lamina's $4R/3\\pi$ gives $23.0^\\circ$; the arc alone gives $32.5^\\circ$; $68.7^\\circ$ is the angle to the horizontal."
+  },
+  {
+   "l": "ofm-9-1",
+   "q": "A light rigid bar $1.20\\ \\text{m}$ long hangs horizontally from two vertical wires attached at its ends: a steel wire $1.50\\ \\text{m}$ long and $0.80\\ \\text{mm}$ in diameter ($E=2.0\\times10^{11}\\ \\text{Pa}$), and a brass wire $1.00\\ \\text{m}$ long and $1.00\\ \\text{mm}$ in diameter ($E=1.0\\times10^{11}\\ \\text{Pa}$). Both wires are just taut, with the bar horizontal, before any load is added. How far from the steel wire must a load be hung so that the bar stays horizontal?",
+   "o": [
+    "$0.526\\ \\text{m}$",
+    "$0.553\\ \\text{m}$",
+    "$0.647\\ \\text{m}$",
+    "$0.841\\ \\text{m}$"
+   ],
+   "a": 2,
+   "y": "The bar stays horizontal only if both wires stretch equally, so each tension is proportional to its stiffness $EA/L$: $k_s\\propto2.0(0.80)^2/1.50=0.853$ and $k_b\\propto1.0(1.00)^2/1.00=1.00$, giving $T_s/T_b=0.853$. Moments about the load: $T_sx=T_b(1.20-x)$, so $x=\\dfrac{1.20}{1+0.853}=0.647\\ \\text{m}$ from the steel wire. Ignoring the different lengths gives $0.526\\ \\text{m}$, ignoring the Young moduli gives $0.841\\ \\text{m}$, and measuring from the wrong end gives $0.553\\ \\text{m}$."
+  },
+  {
+   "l": "ofm-10-1",
+   "q": "Two glass bulbs, of volumes $2V$ and $V$, are joined by a narrow tube and contain air at $300\\ \\text{K}$ and $1.00\\times10^{5}\\ \\text{Pa}$. The larger bulb is then cooled to $250\\ \\text{K}$ and the smaller one heated to $400\\ \\text{K}$, and both are held at these temperatures. Ignoring the volume of the tube and any expansion of the glass, what is the new pressure?",
+   "o": [
+    "$0.952\\times10^{5}\\ \\text{Pa}$",
+    "$1.000\\times10^{5}\\ \\text{Pa}$",
+    "$1.083\\times10^{5}\\ \\text{Pa}$",
+    "$1.111\\times10^{5}\\ \\text{Pa}$"
+   ],
+   "a": 0,
+   "y": "The amount of gas is fixed and the pressure is the same in both bulbs: $\\dfrac{p(2V)}{R(250)}+\\dfrac{pV}{R(400)}=\\dfrac{p_0(3V)}{R(300)}$, so $p=\\dfrac{3/300}{2/250+1/400}\\,p_0=0.952\\times10^{5}\\ \\text{Pa}$. Gas flows into the cold bulb, which holds most of the volume, so the pressure falls. A volume-weighted mean temperature ($300\\ \\text{K}$) gives no change, the simple mean ($325\\ \\text{K}$) gives $1.083\\times10^{5}\\ \\text{Pa}$, and heating the larger bulb instead gives $1.111\\times10^{5}\\ \\text{Pa}$."
+  },
+  {
+   "l": "ofm-11-2",
+   "q": "One mole of a diatomic ideal gas ($\\gamma=1.40$) at temperature $T_0$ expands isothermally from $V_0$ to $2V_0$, is then compressed adiabatically back to $V_0$, and is finally returned to its initial state at constant volume. What is the net work done by the gas in one cycle?",
+   "o": [
+    "$-0.799RT_0$",
+    "$-0.106RT_0$",
+    "$+0.106RT_0$",
+    "$+0.693RT_0$"
+   ],
+   "a": 1,
+   "y": "The adiabat is steeper than the isotherm, so compressing adiabatically from $2V_0$ to $V_0$ ends hotter than the start, at $T_0\\cdot2^{0.40}=1.320T_0$: the cycle runs anticlockwise on the $p$–$V$ diagram and the net work by the gas is negative. Work by the gas: isothermal $+RT_0\\ln2=+0.693RT_0$; adiabatic $-\\Delta U=-\\tfrac52R(0.320T_0)=-0.799RT_0$; constant volume $0$. Net $-0.106RT_0$. $+0.106RT_0$ has the wrong sign (it assumes a clockwise engine cycle), and the other two options are single stages."
+  },
+  {
+   "l": "ofm-12-1",
+   "q": "Ice $4.0\\ \\text{cm}$ thick on a pond is covered by a $2.0\\ \\text{cm}$ layer of snow whose thickness does not change. The air above the snow stays at $-10\\ ^\\circ\\text{C}$ and the water under the ice at $0\\ ^\\circ\\text{C}$. For ice $k=2.2\\ \\text{W m}^{-1}\\text{K}^{-1}$, $\\rho=920\\ \\text{kg m}^{-3}$ and $L=3.34\\times10^{5}\\ \\text{J kg}^{-1}$; for snow $k=0.20\\ \\text{W m}^{-1}\\text{K}^{-1}$. Treating the temperature profile as steady at each moment, how long does the ice take to thicken from $4.0\\ \\text{cm}$ to $8.0\\ \\text{cm}$?",
+   "o": [
+    "$9.31\\ \\text{h}$",
+    "$18.6\\ \\text{h}$",
+    "$34.1\\ \\text{h}$",
+    "$43.5\\ \\text{h}$"
+   ],
+   "a": 3,
+   "y": "Snow and ice conduct in series, so the heat flow per unit area is $\\Delta T/(x/k_i+s/k_s)$, and it carries away the latent heat of the new ice, $\\rho L\\,dx/dt$. So $\\rho L(x/k_i+s/k_s)\\,dx=\\Delta T\\,dt$, and $t=\\dfrac{\\rho L}{\\Delta T}\\left[\\dfrac{x_2^2-x_1^2}{2k_i}+\\dfrac{s(x_2-x_1)}{k_s}\\right]=\\dfrac{3.07\\times10^{8}}{10}(1.09\\times10^{-3}+4.00\\times10^{-3})=1.56\\times10^{5}\\ \\text{s}=43.5\\ \\text{h}$. Without the snow it would take $9.31\\ \\text{h}$ ($18.6\\ \\text{h}$ if the $\\tfrac12$ from the integration is lost); the snow term alone is $34.1\\ \\text{h}$: the thin snow insulates far more than the ice does."
+  },
+  {
+   "l": "ofm-13-2",
+   "q": "A point charge of $+2.0\\ \\text{nC}$ sits inside an uncharged thick conducting spherical shell, of inner radius $10\\ \\text{cm}$ and outer radius $20\\ \\text{cm}$, at $4.0\\ \\text{cm}$ from its centre. The shell is briefly connected to earth and the connection is then removed. The point charge is then taken out through a tiny hole without touching the shell. What is the potential of the shell now?",
+   "o": [
+    "$-89.9\\ \\text{V}$",
+    "$0\\ \\text{V}$",
+    "$+89.9\\ \\text{V}$",
+    "$+180\\ \\text{V}$"
+   ],
+   "a": 0,
+   "y": "While the charge is inside, the inner surface carries $-2.0\\ \\text{nC}$, wherever the charge sits. Earthing brings the shell to zero potential, so the outer surface charge becomes zero and the shell's total charge is $-2.0\\ \\text{nC}$; removing the earth leaves it isolated with that charge. Once the point charge has gone, the $-2.0\\ \\text{nC}$ spreads uniformly over the outer surface: $V=kQ/b=(8.99\\times10^{9})(-2.0\\times10^{-9})/0.20=-89.9\\ \\text{V}$. $0\\ \\text{V}$ forgets that the shell is no longer earthed; $+89.9\\ \\text{V}$ loses the sign of the induced charge, and $+180\\ \\text{V}$ also uses the inner radius."
+  },
+  {
+   "l": "ofm-14-1",
+   "q": "A $2.0\\ \\mu\\text{F}$ capacitor charged to $12\\ \\text{V}$ and a $3.0\\ \\mu\\text{F}$ capacitor charged to $6.0\\ \\text{V}$ are connected through a $100\\ \\Omega$ resistor, with the positive plate of each joined to the negative plate of the other. How much energy has been dissipated by the time the current stops?",
+   "o": [
+    "$3.60\\ \\mu\\text{J}$",
+    "$21.6\\ \\mu\\text{J}$",
+    "$176\\ \\mu\\text{J}$",
+    "$194\\ \\mu\\text{J}$"
+   ],
+   "a": 3,
+   "y": "With opposite plates joined the charges partly cancel: $Q=2.0(12)-3.0(6.0)=6.0\\ \\mu\\text{C}$ is shared by $5.0\\ \\mu\\text{F}$, so the final p.d. is $1.2\\ \\text{V}$ and the energy left is $\\tfrac12(5.0)(1.2)^2=3.6\\ \\mu\\text{J}$. The initial energy is $\\tfrac12(2.0)(12)^2+\\tfrac12(3.0)(6.0)^2=198\\ \\mu\\text{J}$, so $194\\ \\mu\\text{J}$ is dissipated, whatever the resistance. Joining like plates instead gives $8.4\\ \\text{V}$, with $176\\ \\mu\\text{J}$ left and only $21.6\\ \\mu\\text{J}$ lost; $3.60\\ \\mu\\text{J}$ is the energy left here, not the energy lost."
+  },
+  {
+   "l": "ofm-15-1",
+   "q": "The current in a wire rises uniformly from zero to $3.0\\ \\text{A}$ in the first $4.0\\ \\text{s}$; after that it decays exponentially, halving every $1.5\\ \\text{s}$. What total charge passes a point in the wire during the first $10.0\\ \\text{s}$?",
+   "o": [
+    "$10.4\\ \\text{C}$",
+    "$12.1\\ \\text{C}$",
+    "$12.5\\ \\text{C}$",
+    "$18.1\\ \\text{C}$"
+   ],
+   "a": 1,
+   "y": "Charge is the area under the $I$–$t$ graph. The ramp gives $\\tfrac12(3.0)(4.0)=6.0\\ \\text{C}$. The decay has time constant $\\tau=1.5/\\ln2=2.16\\ \\text{s}$, and the remaining $6.0\\ \\text{s}$ are four half-lives, so the tail gives $\\int I\\,dt=3.0\\tau(1-2^{-4})=6.09\\ \\text{C}$. Total $12.1\\ \\text{C}$. Using the half-life as the time constant, $3.0(1.5)(1-e^{-6.0/1.5})$, gives $10.4\\ \\text{C}$; letting the tail run on for ever gives $12.5\\ \\text{C}$; treating the ramp as a rectangle gives $18.1\\ \\text{C}$."
+  },
+  {
+   "l": "ofm-16-2",
+   "q": "An infinite ladder network is built from resistors. The top line is an endless chain of $10\\ \\Omega$ resistors and the bottom line is a plain wire; after each $10\\ \\Omega$ resistor, a $20\\ \\Omega$ rung joins the top line to the bottom wire. An ideal $12\\ \\text{V}$ supply is connected between the start of the top line and the bottom wire, so the first $10\\ \\Omega$ resistor comes before the first rung. What is the p.d. across the fourth rung?",
+   "o": [
+    "$0.375\\ \\text{V}$",
+    "$0.750\\ \\text{V}$",
+    "$1.50\\ \\text{V}$",
+    "$3.00\\ \\text{V}$"
+   ],
+   "a": 1,
+   "y": "Let $X$ be the resistance seen from the first rung onwards. The network beyond the first $10\\ \\Omega$ resistor repeats itself, so $X=20\\parallel(10+X)$, giving $X^2+10X-200=0$ and $X=10\\ \\Omega$ (the whole ladder is $20\\ \\Omega$). Each $10\\ \\Omega$ section and the $10\\ \\Omega$ beyond it make an equal divider, so the p.d. halves at every rung: $6.0$, $3.0$, $1.5$ and $0.75\\ \\text{V}$. Off-by-one counting gives $1.50\\ \\text{V}$ or $0.375\\ \\text{V}$; $3.00\\ \\text{V}$ is the second rung."
+  },
+  {
+   "l": "ofm-17-1",
+   "q": "A rectangular semiconductor slab carries a current of $50\\ \\text{mA}$ in the $+x$ direction. A magnetic field of $0.40\\ \\text{T}$ points in the $+z$ direction, perpendicular to the slab's largest face. The slab is $5.0\\ \\text{mm}$ wide (along $y$) and $0.20\\ \\text{mm}$ thick (along $z$). The face at larger $y$ is found to be $5.0\\ \\text{mV}$ positive relative to the face at smaller $y$. What is the sign of the charge carriers, and their number density?",
+   "o": [
+    "negative; $5.00\\times10^{21}\\ \\text{m}^{-3}$",
+    "positive; $5.00\\times10^{21}\\ \\text{m}^{-3}$",
+    "positive; $1.25\\times10^{23}\\ \\text{m}^{-3}$",
+    "negative; $1.25\\times10^{23}\\ \\text{m}^{-3}$"
+   ],
+   "a": 3,
+   "y": "Positive carriers moving along $+x$ feel $q\\mathbf v\\times\\mathbf B$ along $\\hat x\\times\\hat z=-\\hat y$; negative carriers moving along $-x$ are pushed the same way. Either way the carriers gather on the face at smaller $y$, which here is the negative face, so the carriers are negative (electrons). $V_H=\\dfrac{BI}{nqt}$, with $t$ the thickness along $\\mathbf B$: $n=\\dfrac{(0.40)(0.050)}{(1.60\\times10^{-19})(0.20\\times10^{-3})(5.0\\times10^{-3})}=1.25\\times10^{23}\\ \\text{m}^{-3}$. Using the $5.0\\ \\text{mm}$ width in place of the thickness gives $5.00\\times10^{21}\\ \\text{m}^{-3}$."
+  },
+  {
+   "l": "ofm-18-1",
+   "q": "A long straight wire carries $30\\ \\text{A}$. A square loop of side $0.20\\ \\text{m}$ and resistance $0.50\\ \\Omega$ lies in the same plane, with two sides parallel to the wire and the nearer of them $0.10\\ \\text{m}$ from it. The current in the wire is switched off and falls uniformly to zero in $0.010\\ \\text{s}$. What total charge flows round the loop?",
+   "o": [
+    "$1.60\\ \\mu\\text{C}$",
+    "$1.66\\ \\mu\\text{C}$",
+    "$2.40\\ \\mu\\text{C}$",
+    "$2.64\\ \\mu\\text{C}$"
+   ],
+   "a": 3,
+   "y": "The wire's field $B=\\mu_0I/2\\pi r$ varies across the loop, so add up strips of width $dr$: $\\Phi=\\int_{0.10}^{0.30}\\dfrac{\\mu_0I}{2\\pi r}(0.20)\\,dr=\\dfrac{\\mu_0Ia}{2\\pi}\\ln3=1.32\\times10^{-6}\\ \\text{Wb}$. The charge is $\\Delta\\Phi/R=2.64\\ \\mu\\text{C}$, however quickly the current falls. Using the field at the loop's centre ($0.20\\ \\text{m}$) gives $2.40\\ \\mu\\text{C}$ and at its far side $1.60\\ \\mu\\text{C}$; $\\ln2$ in place of $\\ln3$ gives $1.66\\ \\mu\\text{C}$."
+  },
+  {
+   "l": "ofm-19-1",
+   "q": "An inductor and a capacitor are in series with an ac supply of fixed rms voltage and variable frequency; the resistance of the circuit is negligible. At $200\\ \\text{Hz}$ the reactances of the inductor and the capacitor are $40\\ \\Omega$ and $90\\ \\Omega$. At what other frequency is the rms current the same as at $200\\ \\text{Hz}$?",
+   "o": [
+    "$300\\ \\text{Hz}$",
+    "$400\\ \\text{Hz}$",
+    "$450\\ \\text{Hz}$",
+    "$1010\\ \\text{Hz}$"
+   ],
+   "a": 2,
+   "y": "$X_L\\propto f$ and $X_C\\propto1/f$. At $200\\ \\text{Hz}$ the net reactance is $90-40=50\\ \\Omega$, capacitive. The current is the same where $X_L-X_C=+50\\ \\Omega$: with $f=200x$, $40x-90/x=50$, so $4x^2-5x-9=0$, $x=2.25$ and $f=450\\ \\text{Hz}$. (Equivalently $f_1f_2=f_0^2$, with $f_0=200\\sqrt{90/40}=300\\ \\text{Hz}$.) $300\\ \\text{Hz}$ is the resonant frequency; $400\\ \\text{Hz}$ assumes the two frequencies lie equally either side of $f_0$; $1010\\ \\text{Hz}$ scales $200\\ \\text{Hz}$ by $(90/40)^2$."
+  },
+  {
+   "l": "ofm-20-2",
+   "q": "A car of mass $1200\\ \\text{kg}$ sinks $3.0\\ \\text{cm}$ further on its springs when four passengers of total mass $300\\ \\text{kg}$ get in. With the passengers on board, it is driven along a road with small bumps every $12\\ \\text{m}$. Treating the loaded car as a lightly damped mass on a spring, at what speed does it bounce most violently?",
+   "o": [
+    "$0.236\\ \\text{m s}^{-1}$",
+    "$15.4\\ \\text{m s}^{-1}$",
+    "$17.3\\ \\text{m s}^{-1}$",
+    "$34.5\\ \\text{m s}^{-1}$"
+   ],
+   "a": 1,
+   "y": "The extra sag gives the stiffness: $k=(300)(9.81)/0.030=9.81\\times10^{4}\\ \\text{N m}^{-1}$. The bumps drive the car at frequency $v/d$, and the response is largest at resonance, when this equals the natural frequency of the whole loaded car: $f_0=\\dfrac1{2\\pi}\\sqrt{\\dfrac{k}{1500}}=1.29\\ \\text{Hz}$, so $v=f_0d=(1.29)(12)=15.4\\ \\text{m s}^{-1}$. Using the car's mass alone gives $17.3\\ \\text{m s}^{-1}$ and the passengers' mass alone $34.5\\ \\text{m s}^{-1}$; inverting the period formula ($T=2\\pi\\sqrt{k/m}$) gives $0.236\\ \\text{m s}^{-1}$."
+  },
+  {
+   "l": "ofm-22-1",
+   "q": "Walking straight away from a small source of sound in open air, a listener moves $30\\ \\text{m}$ further away and finds that the intensity level has fallen by $9.0\\ \\text{dB}$. How far from the source was the listener at first?",
+   "o": [
+    "$15.0\\ \\text{m}$",
+    "$16.5\\ \\text{m}$",
+    "$34.3\\ \\text{m}$",
+    "$46.5\\ \\text{m}$"
+   ],
+   "a": 1,
+   "y": "For a point source $I\\propto1/r^2$, so the fall in level is $\\Delta\\beta=10\\log_{10}(I_1/I_2)=20\\log_{10}(r_2/r_1)$, giving $r_2/r_1=10^{0.45}=2.82$. With $r_2=r_1+30$: $r_1=30/1.82=16.5\\ \\text{m}$. Reading $9\\ \\text{dB}$ as an intensity ratio of $9$ gives $r_2/r_1=3$ and $15.0\\ \\text{m}$; $46.5\\ \\text{m}$ is the final distance, not the first; $10\\log_{10}(r_2/r_1)=9.0$ gives a final distance of $34.3\\ \\text{m}$."
+  },
+  {
+   "l": "ofm-23-1",
+   "q": "A glass prism with a refracting angle of $60.0^\\circ$ gives a minimum deviation of $40.0^\\circ$ in air for light of a certain wavelength. What is its minimum deviation for the same light when the prism is immersed in water of refractive index $1.33$?",
+   "o": [
+    "$10.3^\\circ$",
+    "$11.4^\\circ$",
+    "$30.1^\\circ$",
+    "$35.2^\\circ$"
+   ],
+   "a": 0,
+   "y": "In air $n=\\dfrac{\\sin\\tfrac12(A+D)}{\\sin\\tfrac12A}=\\dfrac{\\sin50^\\circ}{\\sin30^\\circ}=1.532$. In water the relative index is $1.532/1.33=1.152$, so $\\sin\\tfrac12(A+D')=1.152\\sin30^\\circ=0.576$, $\\tfrac12(A+D')=35.2^\\circ$ and $D'=10.3^\\circ$. The thin-prism rule $D\\propto(n-1)$ gives $11.4^\\circ$, but it does not hold for a $60^\\circ$ prism; dividing $40.0^\\circ$ by $1.33$ gives $30.1^\\circ$; $35.2^\\circ$ is the angle of incidence, not the deviation."
+  },
+  {
+   "l": "ofm-24-2",
+   "q": "Light of wavelength $600\\ \\text{nm}$ from a distant source passes through a single slit of width $a$ onto a screen $2.0\\ \\text{m}$ away. Estimate the width of the bright patch on the screen as the slit width plus the width of the central diffraction maximum. For what slit width is the patch narrowest?",
+   "o": [
+    "$1.10\\ \\text{mm}$",
+    "$1.55\\ \\text{mm}$",
+    "$1.71\\ \\text{mm}$",
+    "$2.19\\ \\text{mm}$"
+   ],
+   "a": 1,
+   "y": "The central maximum runs between the first minima at $\\sin\\theta=\\pm\\lambda/a$, so on the screen its width is $2\\lambda D/a$. The patch width $w=a+2\\lambda D/a$ is least where $dw/da=1-2\\lambda D/a^2=0$: $a=\\sqrt{2\\lambda D}=\\sqrt{2(600\\times10^{-9})(2.0)}=1.55\\ \\text{mm}$. Wider slits make a wider geometric patch, narrower ones spread more. Using the half-width $\\lambda D/a$ gives $1.10\\ \\text{mm}$; the circular-aperture factor $1.22$ gives $1.71\\ \\text{mm}$; putting the first minimum at $2\\lambda/a$ gives $2.19\\ \\text{mm}$."
+  },
+  {
+   "l": "ofm-25-3",
+   "q": "An X-ray tube is operated at $40\\ \\text{kV}$. Its X-rays fall on a crystal whose atomic planes are $0.28\\ \\text{nm}$ apart. What is the smallest glancing angle at which any of the X-rays from the tube can be Bragg-reflected by these planes?",
+   "o": [
+    "$0.628^\\circ$",
+    "$1.59^\\circ$",
+    "$3.18^\\circ$",
+    "$6.37^\\circ$"
+   ],
+   "a": 2,
+   "y": "The shortest wavelength in the beam is the cut-off, $\\lambda_{\\min}=\\dfrac{hc}{eV}=\\dfrac{(6.63\\times10^{-34})(3.00\\times10^{8})}{(1.60\\times10^{-19})(4.0\\times10^{4})}=3.11\\times10^{-11}\\ \\text{m}$. Bragg's law $2d\\sin\\theta=n\\lambda$ gives the smallest angle for the shortest wavelength in first order: $\\sin\\theta=\\dfrac{3.11\\times10^{-11}}{5.6\\times10^{-10}}$, so $\\theta=3.18^\\circ$. $6.37^\\circ$ uses $d$ in place of $2d$ (or quotes the deflection $2\\theta$); $1.59^\\circ$ uses $4d$; $0.628^\\circ$ uses the de Broglie wavelength of the $40\\ \\text{keV}$ electrons instead of the photons."
+  },
+  {
+   "l": "ofm-26-2",
+   "q": "The Sun radiates $3.85\\times10^{26}\\ \\text{W}$, produced by the net reaction $4\\,{}^{1}\\text{H}\\rightarrow{}^{4}\\text{He}$ (the positrons made annihilate; ignore the energy carried by neutrinos). Atomic masses: $^{1}\\text{H}$ $1.007825\\ \\text{u}$, $^{4}\\text{He}$ $4.002603\\ \\text{u}$. At what rate does the Sun use up hydrogen?",
+   "o": [
+    "$4.28\\times10^{9}\\ \\text{kg s}^{-1}$",
+    "$1.50\\times10^{11}\\ \\text{kg s}^{-1}$",
+    "$6.01\\times10^{11}\\ \\text{kg s}^{-1}$",
+    "$2.40\\times10^{12}\\ \\text{kg s}^{-1}$"
+   ],
+   "a": 2,
+   "y": "Each reaction loses $4(1.007825)-4.002603=0.028697\\ \\text{u}$, a fraction $0.028697/4.03130=0.712\\%$ of the hydrogen used (atomic masses already count the electrons, which the annihilating positrons account for). Mass turns into radiated energy at $P/c^2=3.85\\times10^{26}/(3.00\\times10^{8})^2=4.28\\times10^{9}\\ \\text{kg s}^{-1}$, so hydrogen is used at $4.28\\times10^{9}/0.00712=6.01\\times10^{11}\\ \\text{kg s}^{-1}$. $4.28\\times10^{9}\\ \\text{kg s}^{-1}$ is the mass converted, not the hydrogen used; dividing or multiplying by the $4$ protons per reaction gives the other two."
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "video_id": "VID_U3_01",
+  "scenes": {
+    "1": {
+      "spec": {
+        "loop": {
+          "nodes": [
+            { "l": "Customer need", "i": "people", "c": "accent" },
+            { "l": "Product made", "i": "factory", "c": "warn" },
+            { "l": "Satisfaction", "i": "check", "c": "good" },
+            { "l": "Loyalty", "i": "star", "c": "accent2" },
+            { "l": "Relationships", "i": "people", "c": "accent" }
+          ]
+        }
+      },
+      "layout": "split"
+    },
+    "2": {
+      "spec": {
+        "donut": {
+          "share": 0.2,
+          "sub": "market share",
+          "a": "£1.6m from 400,000 packs",
+          "b": "£8m from 2 million packs"
+        }
+      },
+      "layout": "split"
+    },
+    "3": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Criterion",
+            { "h": "Mass market", "c": "accent" },
+            { "h": "Niche market", "c": "accent2" }
+          ],
+          "rows": [
+            {
+              "l": "Audience",
+              "cells": [
+                "Largest part of the market",
+                "Small, specialised segment"
+              ]
+            },
+            {
+              "l": "Products",
+              "cells": [
+                "Standardised bars",
+                "Low-sugar bars for older athletes"
+              ]
+            },
+            {
+              "l": "Outcome",
+              "cells": [
+                { "t": "High volume, economies of scale", "c": "good" },
+                { "t": "Less competition, limited volume", "c": "warn" }
+              ]
+            }
+          ],
+          "note": "Mass: thousands of bars. Niche: hundreds at a higher price"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "reveal": {
+          "items": [
+            { "l": "Age", "s": "students from retirees", "c": "accent" },
+            { "l": "Income", "s": "budget from premium buyers", "c": "warn" },
+            { "l": "Location", "s": "city from rural shoppers", "c": "good" },
+            { "l": "Gender and lifestyle", "s": "flavour and format choices", "c": "accent2" },
+            { "l": "Market segmentation", "s": "know the segments, then make a product for each", "c": "accent" }
+          ],
+          "note": "Targeting improves, but research and production costs rise"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "flow": {
+          "steps": [
+            { "l": "Incomes dip", "s": "shoppers trade down", "c": "warn" },
+            { "l": "Trends spread", "s": "shoppers trade up", "c": "accent" },
+            { "l": "Rivals copy", "s": "prices fall", "c": "bad" },
+            { "l": "The firm reacts", "s": "differentiate, improve quality or cut price", "c": "good" }
+          ],
+          "note": "A rival's cheaper bar: Verdant Crunch refreshed its packaging"
+        }
+      },
+      "layout": "split"
+    },
+    "6": {
+      "spec": {
+        "stat": {
+          "items": [
+            { "v": "2,000,000", "l": "Packs sold in the market", "s": "all brands together", "c": "muted" },
+            { "v": "400,000", "l": "Packs Verdant Crunch sells", "s": "gym goers and busy students", "c": "accent" },
+            { "v": "£1.6m", "l": "Revenue", "s": "at £4 a pack", "c": "accent2" },
+            { "v": "£200,000", "l": "Extra revenue", "s": "from 50,000 more buyers", "c": "good" }
+          ],
+          "note": "But the niche campaign costs £100,000"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

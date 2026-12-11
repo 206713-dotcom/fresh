@@ -345,6 +345,45 @@
             "Look for a gap in the market / a need that no existing product meets / features to improve"
           ],
           "model": "The designer would examine several existing products, using and testing them to see how well they meet the needs of their users. This would identify faults or weaknesses, for example a handle that is hard to grip or a container that is hard to clean. Comparing the products shows a gap in the market, a need that no existing product meets, which becomes the opportunity for a new design."
+        },
+        {
+          "id": "des-process-brief-x1",
+          "q": "State three pieces of information that should be included in a design brief.",
+          "marks": 3,
+          "cmd": "state",
+          "scheme": [
+            "Who the product is for (the user or client)",
+            "What the product must do / the problem to be solved",
+            "Where or how it will be used (the context or situation)",
+            "Any major limits such as budget or deadline"
+          ],
+          "model": "A design brief should say who the product is for, what problem it must solve or what it must do, and where it will be used, along with any major limits such as cost or a deadline."
+        },
+        {
+          "id": "des-process-brief-x2",
+          "q": "Explain why a designer goes back to earlier stages of the design process (iteration) rather than following it in a straight line.",
+          "marks": 4,
+          "cmd": "explain",
+          "scheme": [
+            "Testing or modelling shows faults or problems",
+            "Earlier decisions (e.g. specification, ideas) may need changing",
+            "Feedback from the user/client suggests improvements",
+            "Each loop improves the design so the final product better meets the need"
+          ],
+          "model": "Testing models or prototypes often shows faults that were not obvious on paper, so the designer returns to the ideas or specification to fix them. Feedback from the client or user can also show that a need was misunderstood. Each loop refines the design, so the final product meets the need much more closely than a single straight-through attempt."
+        },
+        {
+          "id": "des-process-brief-x3",
+          "q": "A designer has identified a need for a storage product for a small student bedroom. Give two questions the designer should ask the user before writing the design brief, and say why each is useful.",
+          "marks": 4,
+          "cmd": "explain",
+          "scheme": [
+            "Question about what items need storing (e.g. books, clothes, devices)",
+            "Useful because it decides the size and type of compartments",
+            "Question about the space available (e.g. floor, wall or under the bed)",
+            "Useful because it sets the maximum sizes / fixing method"
+          ],
+          "model": "What items do you need to store? This tells the designer which compartments and sizes are needed. Where in the room could it go, and how much space is there? This sets the maximum dimensions and whether it stands on the floor or fixes to a wall."
         }
       ],
       "cards": [
@@ -864,6 +903,45 @@
             "Each method checks / confirms the other, so the evidence is stronger / differences are revealed"
           ],
           "model": "A questionnaire shows what users say and gives their opinions, but people do not always remember or report accurately. Observation shows what users actually do, such as where they struggle with a task. Using both, each method checks and confirms the other, so the evidence is stronger and any differences between what users say and do are revealed."
+        },
+        {
+          "id": "des-research-x1",
+          "q": "Explain the difference between primary and secondary research, giving one example of each for a designer developing a children's toy.",
+          "marks": 4,
+          "cmd": "explain",
+          "scheme": [
+            "Primary research is collected first-hand by the designer",
+            "Example: interviewing parents / observing children playing / a questionnaire",
+            "Secondary research uses information others have already gathered",
+            "Example: books, websites, safety standards, existing data"
+          ],
+          "model": "Primary research is information the designer gathers themselves, such as watching children play with existing toys or interviewing parents. Secondary research uses information already collected by others, such as toy safety standards, books or websites about child development."
+        },
+        {
+          "id": "des-research-x2",
+          "q": "Describe how a designer could carry out a product analysis of an existing kitchen utensil.",
+          "marks": 4,
+          "cmd": "describe",
+          "scheme": [
+            "Examine/handle the product and its function",
+            "Identify the materials used and why",
+            "Identify how it was manufactured / joined",
+            "Assess ergonomics, aesthetics, cost or safety and record strengths and weaknesses"
+          ],
+          "model": "The designer would use the utensil to see how well it performs its function, then identify the materials and suggest why they were chosen. They would look for signs of how it was made, such as moulding lines or joints, and judge its ergonomics, appearance, safety and cost, recording strengths and weaknesses to inform their own design."
+        },
+        {
+          "id": "des-research-x3",
+          "q": "Give two advantages and one disadvantage of using a questionnaire as a research method.",
+          "marks": 3,
+          "cmd": "state",
+          "scheme": [
+            "Can collect views from many people quickly",
+            "Results are easy to compare / turn into charts",
+            "Can be done anonymously so answers may be more honest",
+            "Disadvantage: answers may be limited, rushed or not truthful / poor questions give poor data"
+          ],
+          "model": "A questionnaire can collect the views of many people quickly, and the answers are easy to compare and present as charts. However, people may answer carelessly or untruthfully, and badly worded questions give poor information."
         }
       ],
       "cards": [
@@ -1323,6 +1401,43 @@
             "Add a reason / justification linked to the user, e.g. because young children could be cut / injured"
           ],
           "model": "The point should be made specific by saying which hazard it deals with, for example that there must be no sharp edges or corners. It should include a measurable figure or test, such as corners rounded to at least 3 mm radius, or that it meets the toy safety standard, so it can be checked. It also needs a reason linked to the user: because young children could be cut or injured."
+        },
+        {
+          "id": "des-spec-x1",
+          "q": "Explain why each point of a specification should be measurable, using an example.",
+          "marks": 3,
+          "cmd": "explain",
+          "scheme": [
+            "So the final product can be tested/checked against it",
+            "Vague points cannot be proved (e.g. 'it must be small')",
+            "Example of a measurable point, e.g. 'must be no wider than 300 mm' or 'must hold 2 kg'"
+          ],
+          "model": "A specification is used to test the final product, so each point must be something that can be checked. 'It must be small' cannot be proved, but 'it must be no wider than 300 mm' can be measured, so the designer can show clearly whether the product meets it."
+        },
+        {
+          "id": "des-spec-x2",
+          "q": "List four headings that could be used to organise a product specification, giving a specification point for one of them.",
+          "marks": 4,
+          "cmd": "state",
+          "scheme": [
+            "Function / performance",
+            "Aesthetics",
+            "Materials / manufacture",
+            "Size / ergonomics, cost, safety, environment or user (any one more)",
+            "A correct measurable point under one heading"
+          ],
+          "model": "Function, aesthetics, size and ergonomics, and materials and manufacture. For example, under size: 'the lamp base must be no larger than 150 mm by 150 mm so it fits on a bedside table.'"
+        },
+        {
+          "id": "des-spec-x3",
+          "q": "State the difference between a constraint and a specification point.",
+          "marks": 2,
+          "cmd": "state",
+          "scheme": [
+            "A constraint is a limit the designer cannot change (e.g. budget, time, available equipment)",
+            "A specification point is a requirement the product must meet, written by the designer from research"
+          ],
+          "model": "A constraint is a fixed limit on the project, such as the budget, deadline or the machines available. A specification point is a requirement the finished product must meet, written by the designer from their research."
         }
       ],
       "cards": [
@@ -1781,6 +1896,43 @@
             "Each user can set a correct posture / seat height for comfort, reducing back strain over long periods"
           ],
           "model": "Office workers vary greatly in body size, so one fixed size cannot fit everyone. By making the seat height and backrest adjustable, the chair can cover the 5th to 95th percentile range, which is about 90 percent of users. Each user can then set a correct posture and seat height for comfort, with feet flat on the floor, reducing back strain over long periods of sitting."
+        },
+        {
+          "id": "des-anthro-x1",
+          "q": "Explain the difference between anthropometrics and ergonomics.",
+          "marks": 2,
+          "cmd": "explain",
+          "scheme": [
+            "Anthropometrics is the study/data of human body measurements",
+            "Ergonomics is designing products to fit people so they are comfortable, safe and efficient to use (it uses anthropometric data)"
+          ],
+          "model": "Anthropometrics is the collection of body measurement data, such as hand length or seat height. Ergonomics is the study of how people interact with products, using that data so products are comfortable, safe and efficient to use."
+        },
+        {
+          "id": "des-anthro-x2",
+          "q": "A designer is choosing the height of a door handle. Explain why they would design for the 5th to the 95th percentile range.",
+          "marks": 3,
+          "cmd": "explain",
+          "scheme": [
+            "Covers the middle 90% of users",
+            "Designing for extremes (smallest/largest) is impractical or costly",
+            "Most people can then reach and use it comfortably"
+          ],
+          "model": "The 5th to 95th percentile range covers the middle 90% of the population, so most people can reach and use the handle comfortably. Designing for the very smallest and largest people is often impractical or too costly, and they can usually still manage."
+        },
+        {
+          "id": "des-anthro-x3",
+          "q": "Give three ergonomic features you would include in the handle of a hand tool and explain one of them.",
+          "marks": 4,
+          "cmd": "explain",
+          "scheme": [
+            "Handle diameter/length suited to hand size",
+            "Soft-grip or textured surface",
+            "Shaped finger grips / contoured shape",
+            "Balanced weight / no sharp edges",
+            "Explanation, e.g. soft grip reduces slipping and fatigue"
+          ],
+          "model": "A handle diameter that suits the user's hand, a soft rubber grip, and contoured finger grips. The soft grip increases friction so the tool is less likely to slip, and it absorbs pressure so the hand gets less tired during long use."
         }
       ],
       "cards": [
@@ -2256,6 +2408,43 @@
             "Helps users with poor eyesight / warning colours such as red show danger"
           ],
           "model": "A ribbed rubber texture on the handle improves grip, so the product is less likely to slip from a wet hand and is safer to hold, while also looking more interesting. Colour contrast between the buttons and the case makes the controls easy to see and find. This helps users with poor eyesight, and warning colours such as red can show danger, for example on a hot or sharp part."
+        },
+        {
+          "id": "des-aesthetics-x1",
+          "q": "Name four aesthetic qualities a designer considers and give an example of how one affects a product.",
+          "marks": 4,
+          "cmd": "state",
+          "scheme": [
+            "Form/shape",
+            "Colour",
+            "Texture",
+            "Proportion / pattern / balance (any)",
+            "Example, e.g. bright colours make a children's product look fun and visible"
+          ],
+          "model": "Form, colour, texture and proportion. For example, bright primary colours make a child's toy look fun and attract attention, while soft matt textures make a product feel more expensive."
+        },
+        {
+          "id": "des-aesthetics-x2",
+          "q": "Explain why a product that works well may still not sell, using the idea of trends and fashion.",
+          "marks": 3,
+          "cmd": "explain",
+          "scheme": [
+            "Consumers also buy on appearance/style",
+            "Styles go out of fashion so a product can look dated",
+            "Competitors' products may follow current trends and seem more desirable"
+          ],
+          "model": "People buy products for how they look as well as how they work. If a product's style goes out of fashion it looks dated, and buyers choose competitors' products that follow current trends, even if they function no better."
+        },
+        {
+          "id": "des-aesthetics-x3",
+          "q": "Describe the difference between form and function in product design.",
+          "marks": 2,
+          "cmd": "describe",
+          "scheme": [
+            "Shape, appearance and style (how it looks)",
+            "The job it does / how well it works or performs"
+          ],
+          "model": "Form is the shape, appearance and style of a product, while function is the job it does and how well it performs it."
         }
       ],
       "cards": [
@@ -2727,6 +2916,43 @@
             "Keep the area tidy / walkways clear / use extraction for dust and fumes"
           ],
           "model": "Before starting, the designer should carry out a risk assessment to identify the hazards of each process, and then wear the right PPE such as goggles and an apron, and tie back long hair. While working they should use machine guards, clamp the work and follow safe working procedures. They should also keep the area tidy with walkways clear and use extraction for dust and fumes, so other people are not put at risk."
+        },
+        {
+          "id": "des-safety-inclusive-x1",
+          "q": "Explain what is meant by inclusive design, and give two features that would make a kettle more inclusive.",
+          "marks": 4,
+          "cmd": "explain",
+          "scheme": [
+            "Designing products that can be used by as many people as possible, including elderly and disabled users",
+            "Large easy-grip handle",
+            "Light weight / low water level marking easy to read",
+            "Large switch or tactile/audible feedback, or a tilting cradle (any two)"
+          ],
+          "model": "Inclusive design means designing products that as many people as possible can use, including elderly and disabled people, without needing special adaptation. A kettle could have a large, easy-grip handle and a large switch with a clear click and light so that people with weak hands or poor eyesight can use it."
+        },
+        {
+          "id": "des-safety-inclusive-x2",
+          "q": "Give three ways a designer can make a product for young children safe.",
+          "marks": 3,
+          "cmd": "state",
+          "scheme": [
+            "No small parts that could be swallowed",
+            "Rounded edges and corners",
+            "Non-toxic paints/finishes",
+            "No trapping points or strong enough not to break (any three)"
+          ],
+          "model": "Avoid small parts that could be swallowed, round off all edges and corners, and use non-toxic paints and finishes."
+        },
+        {
+          "id": "des-safety-inclusive-x3",
+          "q": "Explain why products carry safety standard marks such as the CE mark.",
+          "marks": 2,
+          "cmd": "explain",
+          "scheme": [
+            "Shows the product has been tested and meets safety standards",
+            "Gives buyers confidence / may be required by law before it can be sold"
+          ],
+          "model": "A safety mark shows that the product has been tested and meets the required safety standards, which reassures buyers and is often legally required before it can be sold."
         }
       ],
       "cards": [
@@ -3203,6 +3429,43 @@
             "Reduces waste sent to landfill / pollution / carbon dioxide emissions"
           ],
           "model": "Recycling conserves finite raw materials, because metal ores and the oil used to make plastics will eventually run out. Reprocessing old material uses less energy than extracting and refining new material, especially for aluminium. It also reduces the waste sent to landfill and the pollution and carbon dioxide emissions caused by mining, refining and burning rubbish."
+        },
+        {
+          "id": "des-sustain-x1",
+          "q": "Explain the difference between recycling and reusing, with an example of each.",
+          "marks": 4,
+          "cmd": "explain",
+          "scheme": [
+            "Recycling breaks a product's material down so it can be made into new material",
+            "Example, e.g. melting PET bottles into fibres",
+            "Reusing uses the product again for the same or another purpose without processing",
+            "Example, e.g. glass jar used as a storage container"
+          ],
+          "model": "Recycling breaks down the material of a used product so it can be made into something new, such as melting PET bottles to make fleece fibres. Reusing means using the product again, as it is, for the same or a different job, such as using an empty glass jar to store screws."
+        },
+        {
+          "id": "des-sustain-x2",
+          "q": "Describe how a designer could reduce the environmental impact of a product at the design stage.",
+          "marks": 4,
+          "cmd": "describe",
+          "scheme": [
+            "Use less material / lighter design",
+            "Choose recycled, recyclable or sustainable materials (e.g. FSC timber)",
+            "Design for disassembly so parts can be separated and repaired",
+            "Reduce energy in manufacture/use, or reduce packaging (any four)"
+          ],
+          "model": "The designer can use less material by making the design lighter, choose recycled or FSC-certified materials, design the product so it can be taken apart for repair and recycling, and reduce the energy and packaging needed to make, transport and use it."
+        },
+        {
+          "id": "des-sustain-x3",
+          "q": "State what is meant by planned obsolescence and give one argument against it.",
+          "marks": 2,
+          "cmd": "state",
+          "scheme": [
+            "Designing a product to have a limited life / become outdated so it must be replaced",
+            "Against: creates waste / uses more resources / costs the consumer more"
+          ],
+          "model": "Planned obsolescence is designing a product to wear out or become out of date after a set time so that it must be replaced. It creates more waste and uses up more resources."
         }
       ],
       "cards": [
@@ -3701,6 +3964,42 @@
             "New technologies such as 3D printing / laser cutting / smart materials make new designs possible"
           ],
           "model": "A design can only use materials that are available at a sensible cost, ideally locally. Materials shipped from far away cost more and have a higher environmental impact because of transport. If there are supply problems or price rises, the designer may be forced to make a change of material. New technologies such as 3D printing, laser cutting and smart materials make new designs possible that were once too difficult or expensive to make."
+        },
+        {
+          "id": "des-society-x1",
+          "q": "Explain how a product designed for sale in another country may need to be changed for cultural reasons.",
+          "marks": 3,
+          "cmd": "explain",
+          "scheme": [
+            "Colours/symbols have different meanings in different cultures",
+            "Language on labels and instructions must change",
+            "Religious or social customs may affect use or appearance",
+            "Different body sizes or plugs/standards (any three)"
+          ],
+          "model": "Colours and symbols can carry different meanings in different cultures, so the appearance may need to change. Labels and instructions must be translated, and customs or laws in that country may affect how the product looks or is used."
+        },
+        {
+          "id": "des-society-x2",
+          "q": "Describe the difference between market pull and technology push.",
+          "marks": 2,
+          "cmd": "describe",
+          "scheme": [
+            "Market pull: a product is developed because consumers demand it",
+            "Technology push: a new technology/material allows a new product to be developed before demand exists"
+          ],
+          "model": "Market pull is when products are developed because customers want or need them. Technology push is when a new technology or material makes a new product possible, and it is then marketed to people."
+        },
+        {
+          "id": "des-society-x3",
+          "q": "Explain why protecting a design with a patent or registered design is important to a company.",
+          "marks": 3,
+          "cmd": "explain",
+          "scheme": [
+            "Stops others copying the invention/design",
+            "Gives the company the right to make and sell it for a set period",
+            "Lets the company earn back development costs / license it for money"
+          ],
+          "model": "A patent or registered design legally stops others from copying the product for a set period, so the company can make and sell it alone, earn back its development costs and even license it to others for a fee."
         }
       ],
       "cards": [
@@ -4217,6 +4516,44 @@
             "To check proportion, strength or that it can be made / feasibility"
           ],
           "model": "First, the designer can consider which materials could be used for each part and choose a material whose properties suit the function, for example a rigid, tough timber for a shelf, so the product works and lasts. Second, they can make a quick card model or a joint sample and test it, to check the proportion, the strength and that the idea can actually be made, which shows its feasibility before time is spent developing it."
+        },
+        {
+          "id": "des-ideas-x1",
+          "q": "Explain why annotation is important on design sketches.",
+          "marks": 3,
+          "cmd": "explain",
+          "scheme": [
+            "Explains details that the sketch cannot show (materials, sizes, construction)",
+            "Shows how the idea meets the specification",
+            "Communicates the designer's thinking to others/examiner"
+          ],
+          "model": "Annotation explains what a sketch cannot show, such as materials, sizes and how parts are joined. It also shows how the idea meets the specification, so other people, including the examiner, can follow the designer's thinking."
+        },
+        {
+          "id": "des-ideas-x2",
+          "q": "Describe two methods a designer could use to generate a wide range of initial ideas.",
+          "marks": 4,
+          "cmd": "describe",
+          "scheme": [
+            "Mind map / brainstorming: write the problem in the centre",
+            "Branch out with many ideas without judging them",
+            "Mood board / SCAMPER / analysing existing products (second method)",
+            "Collect images, colours, textures or features that inspire new shapes and styles"
+          ],
+          "model": "A mind map starts with the problem in the centre and branches out with every idea, however unusual, without judging them. A mood board collects images, colours and textures that suit the user and the theme, which inspires shapes and styles for new ideas."
+        },
+        {
+          "id": "des-ideas-x3",
+          "q": "Explain how a designer should evaluate initial ideas before choosing one to develop.",
+          "marks": 3,
+          "cmd": "explain",
+          "scheme": [
+            "Compare each idea against the specification",
+            "Consider manufacture, cost and materials",
+            "Get feedback from the client/user",
+            "Use a ranking chart / list advantages and disadvantages"
+          ],
+          "model": "Each idea should be compared against the specification points, considering how easy and cheap it would be to make. The designer can list advantages and disadvantages or use a ranking chart, and ask the client for feedback before choosing the strongest idea."
         }
       ],
       "cards": [
@@ -4731,6 +5068,45 @@
             "Finish and fixings, such as varnish and wall plugs, all justified against the specification"
           ],
           "model": "The student should specify the final form and the dimensions of every part, such as a 600 x 90 x 20 mm back board. They should name specific materials, for example pine for the board because it is cheap and easy to work, and beech dowels for the pegs because they are hard-wearing. They should state how parts are joined, such as glued dowel joints, and the finish and fixings, such as clear varnish and screws with wall plugs, each justified against the specification."
+        },
+        {
+          "id": "des-develop-x1",
+          "q": "Give three reasons why designers make models during development.",
+          "marks": 3,
+          "cmd": "state",
+          "scheme": [
+            "To test proportions, size and appearance in 3D",
+            "To test function/mechanisms and find problems",
+            "To get feedback from the client/user",
+            "To save cost compared with making the final product (any three)"
+          ],
+          "model": "Models let designers check size, proportion and appearance in 3D, test whether moving parts work and find problems, and show the client so they can give feedback, all far more cheaply than making the real product."
+        },
+        {
+          "id": "des-develop-x2",
+          "q": "Name two materials suitable for quick modelling and give a reason for each.",
+          "marks": 4,
+          "cmd": "state",
+          "scheme": [
+            "Card / corrugated card",
+            "Easy to cut and join quickly, cheap",
+            "Styrofoam / blue foam / balsa / MDF / clay",
+            "Reason: easy to shape by hand, light, cheap"
+          ],
+          "model": "Card, because it is cheap and can be cut and joined quickly with scissors and glue; and Styrofoam, because it can be shaped easily with hand tools and sanded to a smooth form."
+        },
+        {
+          "id": "des-develop-x3",
+          "q": "Explain how CAD can be used to develop a design.",
+          "marks": 3,
+          "cmd": "explain",
+          "scheme": [
+            "Ideas can be modelled in 3D and modified quickly",
+            "Virtual testing (e.g. stress, fit) before making",
+            "Rendering shows clients realistic views",
+            "Can be sent straight to CAM / 3D printed for prototypes"
+          ],
+          "model": "CAD lets the designer model the idea in 3D and change it quickly. Parts can be tested virtually for fit and strength, realistic renders can be shown to the client, and the file can go straight to a 3D printer or laser cutter to make a prototype."
         }
       ],
       "cards": [
@@ -5306,6 +5682,43 @@
             "Environmental: water-based low-impact finish / recycle or reuse waste"
           ],
           "model": "The plan should identify hazards at each stage, such as dust when sanding, and plan controls like dust extraction, eye protection and machine guards. FSC-certified timber should be used so it comes from a responsibly managed forest. Parts should be laid out to reduce waste, with offcuts kept for small parts, and a water-based finish chosen to reduce harmful fumes."
+        },
+        {
+          "id": "des-planning-x1",
+          "q": "State four pieces of information that should be shown on a working drawing for a small wooden box.",
+          "marks": 4,
+          "cmd": "state",
+          "scheme": [
+            "Overall dimensions (length, width, height)",
+            "Material thickness / material",
+            "Construction details, e.g. joint type",
+            "Scale, title block, projection symbol or parts list (any)"
+          ],
+          "model": "The overall length, width and height, the material and its thickness, how the joints are made, and a title block with the scale and projection symbol."
+        },
+        {
+          "id": "des-planning-x2",
+          "q": "Describe what a cutting list is and why it is useful.",
+          "marks": 3,
+          "cmd": "describe",
+          "scheme": [
+            "A list of every part with its name and quantity",
+            "Sizes (length × width × thickness) and material",
+            "Useful for ordering/preparing material efficiently and avoiding waste"
+          ],
+          "model": "A cutting list names every part, with the number needed, its length, width and thickness and its material. It lets the maker order and prepare exactly the right material, which saves time and reduces waste."
+        },
+        {
+          "id": "des-planning-x3",
+          "q": "Explain why a flow chart with quality control checks is useful when planning manufacture.",
+          "marks": 3,
+          "cmd": "explain",
+          "scheme": [
+            "Shows the order of making stages clearly",
+            "Quality control checks are built in at key points (e.g. check size before cutting)",
+            "Errors are caught early, reducing waste and time"
+          ],
+          "model": "A flow chart shows the order of the stages clearly so nothing is missed. Quality control checks, such as measuring a part before it is joined, are placed at key points, so mistakes are found early and less material and time are wasted."
         }
       ],
       "cards": [
@@ -5808,6 +6221,42 @@
             "Consider the end of life: reuse, recycling or biodegrading"
           ],
           "model": "First check where the timber came from and whether it is sustainably sourced, for example FSC certified. Then consider the energy used and the waste produced in manufacture, and the transport needed, including how far the bench travelled to the user. Next judge how long it lasts and whether it can be repaired or maintained, for example re-oiled or given a new slat. Finally consider the end of life: whether the bench can be reused, recycled or left to biodegrade."
+        },
+        {
+          "id": "des-evaluate-x1",
+          "q": "Describe three ways of testing a finished product against its specification.",
+          "marks": 3,
+          "cmd": "describe",
+          "scheme": [
+            "Measure dimensions against the specification sizes",
+            "User trial / ask the client to use it and give feedback",
+            "Practical tests, e.g. loading it to check strength or checking it stands stable (any three)"
+          ],
+          "model": "Measure its dimensions to check them against the stated sizes, carry out a user trial in which the client uses it and gives feedback, and do practical tests such as adding the stated load to check it does not break or tip."
+        },
+        {
+          "id": "des-evaluate-x2",
+          "q": "Explain why it is important to get a third-party opinion when evaluating a product.",
+          "marks": 2,
+          "cmd": "explain",
+          "scheme": [
+            "The designer may be biased towards their own work",
+            "A user/expert gives an honest view and may spot problems the designer missed"
+          ],
+          "model": "The designer may be biased in favour of their own product, so an independent user or expert gives a more honest view and may notice problems the designer missed."
+        },
+        {
+          "id": "des-evaluate-x3",
+          "q": "Suggest two modifications that could improve a product and explain how you would decide which to make.",
+          "marks": 4,
+          "cmd": "explain",
+          "scheme": [
+            "A specific modification, e.g. add rubber feet to stop sliding",
+            "A second specific modification, e.g. round the corners for safety",
+            "Choose by checking which change best fixes a weakness found in testing against the specification",
+            "Consider cost, time and the user's feedback"
+          ],
+          "model": "For example, adding rubber feet to stop sliding and rounding the corners for safety. I would decide by checking which change best solves a weakness found in testing against the specification, and weigh up the cost and time involved and what the user said."
         }
       ],
       "cards": [
@@ -6299,6 +6748,42 @@
             "Add the back vertical edges to set the depth; vertical lines stay vertical"
           ],
           "model": "Draw a horizon line across the page to show eye level, then mark two vanishing points on the horizon, one on each side. Draw the nearest vertical corner edge of the box first. Draw lines from the top and bottom of that edge to both vanishing points. Then add the back vertical edges where you want the depth to end, keeping vertical lines vertical, and firm up the outline."
+        },
+        {
+          "id": "des-sketching-x1",
+          "q": "Describe how crating is used to sketch an object in 3D.",
+          "marks": 3,
+          "cmd": "describe",
+          "scheme": [
+            "Draw a light box (crate) in perspective/isometric that the object fits inside",
+            "Mark the object's main shapes and features on the faces of the box",
+            "Remove/rub out construction lines and darken the outline"
+          ],
+          "model": "First a light box, the crate, is drawn in isometric or perspective with the overall sizes of the object. The object's shapes and features are then drawn onto and inside the faces of the box, and finally the construction lines are rubbed out and the outline is darkened."
+        },
+        {
+          "id": "des-sketching-x2",
+          "q": "Explain how rendering can make a sketch look like a real material such as wood or metal.",
+          "marks": 4,
+          "cmd": "explain",
+          "scheme": [
+            "Use of tone/shading to show light and shadow, giving 3D form",
+            "Wood: grain lines drawn with colour pencil in the direction of the grain, brown tones",
+            "Metal: strong contrast, white highlights and streaks/reflections, grey/blue tones",
+            "Thick and thin lines to show edges"
+          ],
+          "model": "Tone and shading show where the light falls, making the shape look solid. For wood, brown tones are used with grain lines drawn along the direction of the grain; for metal, strong contrast is used with bright white highlights and streaked reflections in greys, and thick and thin lines pick out the edges."
+        },
+        {
+          "id": "des-sketching-x3",
+          "q": "State the difference between isometric and oblique projection.",
+          "marks": 2,
+          "cmd": "state",
+          "scheme": [
+            "Isometric: vertical lines vertical, receding lines at 30° to the horizontal both ways",
+            "Oblique: front face drawn true shape, receding lines at 45° (usually half length)"
+          ],
+          "model": "In isometric, vertical edges stay vertical and the other edges go back at 30° on both sides. In oblique, the front face is drawn as its true shape and the depth lines go back at 45°, usually at half their real length."
         }
       ],
       "cards": [
@@ -6804,6 +7289,42 @@
             "Each feature is dimensioned only once"
           ],
           "model": "All dimensions are given in millimetres, so the unit is not written after every number. Dimension lines are thin, with arrowheads touching the projection lines, and the projection lines start a small gap away from the object. The numbers sit above the dimension line and read from the bottom or the right of the sheet. Each feature is dimensioned only once."
+        },
+        {
+          "id": "des-ortho-x1",
+          "q": "Name the three views normally shown in an orthographic drawing and state which projection is used for 0445 drawings.",
+          "marks": 4,
+          "cmd": "state",
+          "scheme": [
+            "Front view / front elevation",
+            "End view / side elevation",
+            "Plan view",
+            "Third angle projection (with the projection symbol)"
+          ],
+          "model": "The front view, the end (side) view and the plan. Third angle projection is used, shown by the third angle symbol."
+        },
+        {
+          "id": "des-ortho-x2",
+          "q": "Explain why a sectional view may be added to an orthographic drawing.",
+          "marks": 2,
+          "cmd": "explain",
+          "scheme": [
+            "Shows hidden internal details/construction clearly",
+            "Avoids many confusing hidden detail lines"
+          ],
+          "model": "A sectional view shows the inside of a product as if it were cut through, so internal details and joints are clear without lots of confusing hidden-detail lines."
+        },
+        {
+          "id": "des-ortho-x3",
+          "q": "Describe three conventions used when dimensioning an orthographic drawing.",
+          "marks": 3,
+          "cmd": "describe",
+          "scheme": [
+            "Dimensions in millimetres, unit not repeated on each dimension",
+            "Thin dimension lines with arrowheads, extension lines with a small gap from the object",
+            "Numbers placed above the line, read from the bottom or right / no dimension repeated (any three)"
+          ],
+          "model": "All sizes are in millimetres without writing mm each time, thin dimension lines with arrowheads sit between extension lines that start just clear of the object, and the numbers are written above the line so they read from the bottom or right-hand side."
         }
       ],
       "cards": [
@@ -7283,6 +7804,41 @@
             "Render it / apply a material and colour"
           ],
           "model": "First draw a 2D sketch on a plane, a circle of the right diameter for the profile of the pot. Extrude the circle to the height of the pot, or alternatively revolve a half-section profile around a central axis. Then shell or cut out the inside to make it hollow with a base, and finally render it by applying a material and colour so the client can see how it will look."
+        },
+        {
+          "id": "des-exploded-cad-x1",
+          "q": "Explain why an exploded drawing is useful when showing how a product is assembled.",
+          "marks": 3,
+          "cmd": "explain",
+          "scheme": [
+            "Shows each part separately but in the correct position/order",
+            "Shows how parts fit together and which fixings are used",
+            "Easy for non-experts/assemblers to understand, e.g. flat-pack instructions"
+          ],
+          "model": "An exploded drawing pulls the parts apart along their assembly lines while keeping them in the right positions, so you can see the order they go together, how the parts fit together and which fixings are used. It is easy to follow, which is why flat-pack instructions use it."
+        },
+        {
+          "id": "des-exploded-cad-x2",
+          "q": "Give two advantages and one disadvantage of using CAD rather than drawing by hand.",
+          "marks": 3,
+          "cmd": "state",
+          "scheme": [
+            "Easy to edit/copy and very accurate",
+            "Can create 3D views/renders, send to CAM, share electronically",
+            "Disadvantage: expensive software/hardware, needs training, or files can be lost/corrupted"
+          ],
+          "model": "CAD is very accurate and easy to change, and it can produce realistic 3D renders and send files straight to CAM. However the software and computers are expensive and people need training to use them."
+        },
+        {
+          "id": "des-exploded-cad-x3",
+          "q": "Describe what a development (net) is and give one product that is made from one.",
+          "marks": 2,
+          "cmd": "describe",
+          "scheme": [
+            "A flat shape that folds up to make a 3D object",
+            "Example: a cardboard box, packaging, sheet metal tray"
+          ],
+          "model": "A development, or net, is a flat shape that can be cut out and folded to make a 3D object, such as a cardboard packaging box."
         }
       ],
       "cards": [
@@ -7895,6 +8451,41 @@
             "The range of tools, equipment and processes used / CAM"
           ],
           "model": "The candidate should take annotated photographs of each stage of making, so the moderator can see the skills used. Any changes or developments made during making should be explained with a justification. Evidence of quality checks, such as measuring parts against the drawing, shows quality assurance. They should also record safe working practices, such as the PPE and guards used, and the range of tools, equipment and processes, including any CAM."
+        },
+        {
+          "id": "des-project-x1",
+          "q": "Describe how you should plan your time in the Paper 1 design question.",
+          "marks": 3,
+          "cmd": "describe",
+          "scheme": [
+            "Read all questions and choose the one you can answer best",
+            "Spend time in proportion to marks (around 1.4 min per mark)",
+            "Leave the most time for the ideas and final solution parts, and check at the end"
+          ],
+          "model": "Read all three questions first and choose the one you can draw ideas for. Spend time in proportion to the marks, roughly a minute and a half per mark, giving the most time to the three ideas and the final solution, and leave a few minutes to check every part is answered."
+        },
+        {
+          "id": "des-project-x2",
+          "q": "Explain why 'it must be safe' would score no marks as a specification point in Paper 1.",
+          "marks": 2,
+          "cmd": "explain",
+          "scheme": [
+            "Too general/vague; could apply to any product",
+            "Needs a specific, relevant reason linked to this product, e.g. 'no sharp edges because it is used by young children'"
+          ],
+          "model": "It is too general because it applies to any product and says nothing specific. A marked point would be specific to this product, such as 'must have no sharp edges because young children will use it'."
+        },
+        {
+          "id": "des-project-x3",
+          "q": "When evaluating three ideas in an exam, explain what a good justification for your chosen idea must include.",
+          "marks": 3,
+          "cmd": "explain",
+          "scheme": [
+            "Name the specific feature(s) of the chosen idea",
+            "Link the feature to a requirement/the user",
+            "Compare with the other ideas (why better than them)"
+          ],
+          "model": "It should name the specific feature that makes the idea best, link it to a requirement of the user or the brief, and say why this makes it better than the other two ideas, rather than just saying it is the best or meets the specification."
         }
       ],
       "cards": [

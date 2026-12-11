@@ -5,6 +5,6 @@
   if (!('serviceWorker' in navigator)) return;
   try {
     /* From learn/index.html, one level up is subjects/business/: the worker and its full scope. */
-    navigator.serviceWorker.register('../sw.js?v=biz-SW2', { scope: '../' }).catch(function () { });
+    navigator.serviceWorker.register('../sw.js?v=biz-SW13', { scope: '../' }).catch(function () { });
   } catch (e) { }
 })();

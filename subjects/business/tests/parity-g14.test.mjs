@@ -9,7 +9,7 @@
  *     - a GIS points badge (data-biz-gis-points / data-ec-coins);
  *     - a section revision pack (chapter summary + section diagrams +
  *       consolidation docs controls);
- *     - the old utility counts (24 lessons, Paper 2 sets 1-100, 12,000 MCQs);
+ *     - the utility counts (24 lessons, 6,000 Paper 1 cases, 3,000 Paper 2 cases, 12,000 MCQs);
  *   the new-only "Carry on where you stopped" block MUST survive mounting.
  *
  * The real module runs in a node:vm realm against a stub DOM; no browser needed.
@@ -199,12 +199,13 @@ test('G14: points badge and section revision pack are mounted', { skip }, () => 
     'the section pack must render the diagrams/consolidation <select> controls');
 });
 
-test('G14: utility counts (24 lessons, sets 1-100, 12,000 MCQs) are mounted', { skip }, () => {
+test('G14: utility counts (24 lessons, 6,000/3,000 cases, 12,000 MCQs) are mounted', { skip }, () => {
   const h = harness();
   mountBanners(h);
   const text = bodyText(h);
   assert.match(text, /\b24\b/, 'the 24 lessons count must be shown');
-  assert.match(text, /1\s*[-–]\s*100|sets?\s*1\s*[-–]\s*100/i, 'the Paper 2 sets 1-100 count must be shown');
+  assert.match(text, /6,?000\s+Paper 1 cases/, 'the 6,000 Paper 1 case count must be shown');
+  assert.match(text, /3,?000\s+Paper 2 case studies/, 'the 3,000 Paper 2 case count must be shown');
   assert.match(text, /12,?000/, 'the 12,000 MCQ count must be shown');
 });
 

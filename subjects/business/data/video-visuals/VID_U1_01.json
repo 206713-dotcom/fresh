@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "video_id": "VID_U1_01",
+  "scenes": {
+    "1": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Custom deck",
+              "v": 480,
+              "c": "accent",
+              "hl": true,
+              "sub": "chosen use of the resin"
+            },
+            {
+              "l": "Tail-pads",
+              "v": 180,
+              "c": "warn",
+              "sub": "forgone option"
+            }
+          ],
+          "prefix": "\u00a3",
+          "note": "Opportunity cost = \u00a3180: the option given up, not money spent"
+        }
+      },
+      "layout": "split"
+    },
+    "2": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Factor",
+            "What it is",
+            "At Cobalt Cove Boards"
+          ],
+          "rows": [
+            {
+              "l": "Land",
+              "cells": [
+                {
+                  "t": "Natural resources",
+                  "c": "good"
+                },
+                "Coastal site and sand"
+              ]
+            },
+            {
+              "l": "Labour",
+              "cells": [
+                {
+                  "t": "Human effort",
+                  "c": "accent"
+                },
+                "Shapers and painters"
+              ]
+            },
+            {
+              "l": "Capital",
+              "cells": [
+                {
+                  "t": "Man-made resources",
+                  "c": "warn"
+                },
+                "Tools, curing oven, finance"
+              ]
+            },
+            {
+              "l": "Enterprise",
+              "cells": [
+                {
+                  "t": "Skill and risk-taking",
+                  "c": "accent2"
+                },
+                "The entrepreneur who organises"
+              ]
+            }
+          ],
+          "note": "All four combine to make one deck"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Shape each deck",
+              "s": "one worker",
+              "tag": "task 1",
+              "c": "accent"
+            },
+            {
+              "l": "Apply the resin",
+              "s": "second worker",
+              "tag": "task 2",
+              "c": "warn"
+            },
+            {
+              "l": "Sand the finish",
+              "s": "third worker",
+              "tag": "task 3",
+              "c": "good"
+            },
+            {
+              "l": "Pack the order",
+              "s": "fourth worker",
+              "tag": "task 4",
+              "c": "accent2"
+            }
+          ],
+          "note": "Output rises from 4 to 10 decks a week, but repetition can reduce motivation and create dependence between workers"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "\u00a3480",
+              "l": "Selling price",
+              "s": "per custom deck",
+              "c": "accent"
+            },
+            {
+              "v": "\u00a3170",
+              "l": "Bought-in materials",
+              "s": "fibreglass, resin, tail-pad kit",
+              "c": "bad"
+            },
+            {
+              "v": "\u00a3310",
+              "l": "Added value",
+              "s": "\u00a3480 minus \u00a3170",
+              "c": "good"
+            }
+          ],
+          "note": "Wages are not deducted"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Stronger brand image",
+              "s": "lets the workshop charge more",
+              "c": "accent"
+            },
+            {
+              "l": "Better quality and graphics",
+              "s": "hand-painted resin justifies a higher price",
+              "c": "accent2"
+            },
+            {
+              "l": "Better service and packaging",
+              "s": "smarter packaging adds perceived value",
+              "c": "warn"
+            },
+            {
+              "l": "Negotiate a lower material cost",
+              "s": "a cheaper bought-in price widens the gap",
+              "c": "good"
+            }
+          ],
+          "note": "A \u00a350 price rise lifts added value from \u00a3310 to \u00a3360"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

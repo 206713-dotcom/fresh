@@ -1,0 +1,241 @@
+{
+  "schema": 1,
+  "video_id": "VID_U4_0401",
+  "scenes": {
+    "1": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Cost feature",
+            {
+              "h": "Fixed",
+              "c": "accent"
+            },
+            {
+              "h": "Variable",
+              "c": "warn"
+            }
+          ],
+          "rows": [
+            {
+              "l": "Responds to output",
+              "cells": [
+                "Does not change",
+                "Changes with output"
+              ]
+            },
+            {
+              "l": "At Copperleaf",
+              "cells": [
+                {
+                  "t": "£1,500 a month",
+                  "c": "accent",
+                  "hl": true
+                },
+                {
+                  "t": "£3.00 a candle",
+                  "c": "warn",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Examples",
+              "cells": [
+                "Rent, insurance, equipment hire",
+                "Wax, wicks, jars, labels"
+              ]
+            }
+          ],
+          "note": "Naming each cost correctly is the first step to using cost data well"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Total variable cost = cost per unit x number of units",
+              "s": "£3.00 x 1,000 candles",
+              "c": "accent"
+            },
+            {
+              "l": "That gives £3,000",
+              "s": "the variable cost for the month",
+              "c": "warn"
+            },
+            {
+              "l": "Variable cost per unit = total variable cost / units",
+              "s": "£3,000 / 1,000 candles = £3.00 a candle",
+              "c": "good"
+            }
+          ],
+          "note": "Flip the formula and the same two figures return £3.00 a candle"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "series": {
+          "series": [
+            {
+              "l": "Fixed cost",
+              "c": "muted",
+              "values": [
+                1500,
+                1500,
+                1500,
+                1500,
+                1500
+              ]
+            },
+            {
+              "l": "Variable cost",
+              "c": "warn",
+              "values": [
+                0,
+                750,
+                1500,
+                2250,
+                3000
+              ]
+            },
+            {
+              "l": "Total cost",
+              "c": "accent",
+              "values": [
+                1500,
+                2250,
+                3000,
+                3750,
+                4500
+              ]
+            }
+          ],
+          "xlabels": [
+            "0",
+            "250",
+            "500",
+            "750",
+            "1,000"
+          ],
+          "ymax": 6000,
+          "ymin": 0,
+          "yprefix": "£",
+          "yl": "Cost of the month",
+          "xl": "Candles poured",
+          "marks": [
+            {
+              "s": 1,
+              "i": 4,
+              "l": "Variable £3,000",
+              "c": "warn",
+              "dy": -26
+            },
+            {
+              "s": 2,
+              "i": 4,
+              "l": "Total £4,500",
+              "c": "accent",
+              "dy": -26
+            }
+          ],
+          "note": "The gap between the total cost and fixed cost lines is the variable cost"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Stack the two costs",
+              "s": "£1,500 fixed + £3,000 variable",
+              "tag": "add",
+              "c": "accent"
+            },
+            {
+              "l": "Total cost £4,500",
+              "s": "the cost of 1,000 candles",
+              "tag": "total",
+              "c": "warn"
+            },
+            {
+              "l": "Average cost £4.50",
+              "s": "£4,500 / 1,000 candles",
+              "tag": "divide",
+              "c": "good"
+            }
+          ],
+          "note": "Mia's price must beat £4.50 a candle"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Drummond",
+              "v": 3,
+              "c": "good",
+              "hl": true,
+              "sub": "£2,400 for 800 kg"
+            },
+            {
+              "l": "Harbor",
+              "v": 3.2,
+              "c": "warn",
+              "sub": "£2,880 for 900 kg"
+            }
+          ],
+          "prefix": "£",
+          "decimals": 2,
+          "max": 3.5,
+          "labelW": 260,
+          "note": "Drummond costs £0.20 a kilogram less on every candle Mia pours"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "£4.20",
+              "l": "Travel tin price",
+              "s": "what the customer pays",
+              "c": "accent"
+            },
+            {
+              "v": "£4.50",
+              "l": "Average cost a tin",
+              "s": "fixed plus variable",
+              "c": "warn"
+            },
+            {
+              "v": "£0.30",
+              "l": "Lost on every tin",
+              "s": "price below cost",
+              "c": "bad"
+            },
+            {
+              "v": "£180",
+              "l": "Lost in a month",
+              "s": "600 tins at £0.30",
+              "c": "bad"
+            }
+          ],
+          "note": "Raise the price, trim the variable cost, or stop the tin"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

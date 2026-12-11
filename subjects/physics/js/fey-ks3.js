@@ -12,7 +12,7 @@ WL.fy('ks3-climate', [
   'Sunlight comes through the air mostly as visible light and warms the ground. The warm ground glows in **infrared**, and molecules such as carbon dioxide and water vapour absorb that infrared and send part of it back down: a blanket that lets light in but slows the heat getting out.',
   'Over the years the Earth must radiate away as much energy as it absorbs, or it would keep warming. If the air hides part of the ground’s glow, the ground has to get warmer until enough escapes. More absorbing gas means the radiation that escapes comes from higher, colder air, so the surface warms further to keep the balance.',
   'With no greenhouse gases the balance would be σT⁴ = (1 − 0.3) × 1361/4 W/m², giving T ≈ 255 K, about −18 °C. The measured average is about 288 K, so the blanket is worth about 33 °C.',
-  'Clouds, ice and oceans change how much sunlight is reflected and where the heat goes. The simple balance gives the average for the whole planet, not the weather or any one region’s climate.'
+  'The simple balance gives one average temperature for the whole planet. It says nothing about weather, which is chaotic and cannot be forecast in detail more than a week or two ahead, or about any one place: the oceans and winds carry heat from the tropics towards the poles, one reason Britain is far milder than Labrador at the same latitude.'
 ]);
 WL.fy('ks3-colour', [
   'A glass prism fans white light into a rainbow, and a red shirt looks black under blue light. Colour seems to live in the light as much as in the shirt.',
@@ -47,7 +47,7 @@ WL.fy('ks3-forces', [
   'Gravity pulls each piece of matter in proportion to its mass, so heavy and light things gain speed at the same rate. Air is a crowd of molecules a falling object has to shove aside: the faster it falls and the more surface it has for its weight, the harder the air pushes back.',
   'A heavier object feels a bigger pull, but it also needs a bigger push to speed up, by exactly the same factor. So every object accelerates at the same rate, about 9.8 m/s² near the ground. **Air resistance** does not grow with weight, so it matters far more for a feather than for a hammer.',
   'A 75 kg skydiver with about 0.7 m² facing the air stops speeding up when the drag ½ρCAv² equals the weight: v ≈ √(2mg/(ρCA)) = √(2 × 75 × 9.8/(1.2 × 0.7 × 0.7)) ≈ 50 m/s, about 180 km/h.',
-  'Weight and mass are different: weight changes on the Moon and mass does not. And on the scale of planets, "gravity pulls down" becomes "gravity pulls towards the centre".'
+  'On the scale of planets, “gravity pulls down” becomes “gravity pulls towards the centre”, so down in Australia points almost the opposite way to down in Britain. Gravity is also by far the weakest force we know: a small magnet can hold up a paper clip against the pull of the whole Earth.'
 ]);
 WL.fy('ks3-heat', [
   'On a cold morning a metal railing feels much colder than a wooden bench, though both are at the same temperature.',
@@ -75,14 +75,14 @@ WL.fy('ks3-moments', [
   'The turning effect of a force, its **moment**, depends on how hard you push and how far from the pivot: double either and you double the turning. A see-saw balances when the clockwise and anticlockwise moments are equal.',
   'Let the see-saw tip a tiny amount. The adult’s end moves a short distance and the child’s end a long one, in proportion to their distances from the pivot. If it is balanced, no energy is gained or lost in that tiny tip, so force × distance moved must match on each side. That makes force × distance from the pivot match: the principle of moments.',
   'A 30 kg child sitting 2 m from the pivot balances a 75 kg adult sitting 30 × 2 / 75 = 0.8 m from it.',
-  'A real plank bends, and the pivot pushes up with the combined weight. The moments rule tells you about balance, not whether the plank is strong enough.'
+  'Why does a long lever let a small force lift a big one? Tip the beam a little and the small force at the far end moves a long way, while the big load moves only a short way: the work put in equals the work got out. A lever trades force for distance; it never gives you energy for free.'
 ]);
 WL.fy('ks3-parallel', [
   'Switch on more appliances at home and each still gets the same mains voltage, but the current from the supply goes up. In an old string of fairy lights, one dead bulb blacks out the whole string.',
   'In **parallel**, each branch connects straight across the supply, so each gets the full voltage and draws its own current; the supply current is the sum of them. In **series**, all the charge passes through every bulb, so one break stops the current everywhere.',
   'Voltage is the energy per coulomb between two points. Points joined by bare wire are, in effect, the same point, so every branch connected between the same two points has the same voltage across it. Charge is not made or lost at a junction, so the current in equals the current out.',
   'Two 6 Ω bulbs on a 6 V battery: in parallel each draws 1 A and the battery supplies 2 A, 12 W in all. In series the 12 Ω loop draws 0.5 A and the total is 3 W, a quarter as much.',
-  'Real batteries have internal resistance, so each branch you add pulls the battery’s voltage down a little; and a filament’s resistance rises as it heats up.'
+  'The circuits in a house are parallel, so every appliance gets the full mains voltage and can be switched on or off by itself. The price is that each one you add draws more current through the shared wires, and too much current would make them dangerously hot. That is why sockets are protected by fuses and circuit breakers.'
 ]);
 WL.fy('ks3-particles', [
   'A smell spreads across a room, a drop of ink spreads through still water, and a balloon left in the sun swells. All three are explained if everything is made of tiny moving particles.',
@@ -124,14 +124,14 @@ WL.fy('ks3-speed', [
   'It is the slope of the distance–time graph at that point. Zoom in on any smooth curve and it looks straight; the slope of that tiny straight piece is the speed at that moment.',
   'Over a short interval the average speed is distance ÷ time. As the interval shrinks, these averages settle down to a definite value, and that limit is the instantaneous speed: exactly the idea Newton invented calculus to handle.',
   'Usain Bolt’s 9.58 s for 100 m averages 10.4 m/s, but his fastest 10 m took about 0.81 s, about 12.3 m/s.',
-  'Speed has no direction; velocity does. A car going round a roundabout at a steady 30 km/h has a constant speed but a changing velocity.'
+  'Speed always depends on who is measuring it. Sitting in class you are still to your teacher, yet the Earth carries you both round the Sun at about 30 km every second. Only one speed is the same for everyone, however they are moving: the speed of light.'
 ]);
 WL.fy('ks3-tides-eclipses', [
   'Most coasts get two high tides a day, not one, even though the Moon passes overhead only once a day. The second bulge is on the side of the Earth facing away from the Moon.',
   'The Moon pulls the near side of the Earth more strongly than the centre, and the centre more strongly than the far side. Compared with the centre, the near ocean is pulled towards the Moon and the far ocean is left behind: two bulges, with the Earth turning beneath them.',
   'Tides come from the difference in the Moon’s pull across the Earth, not the pull itself. That difference falls off as 1/distance³, which is why the Sun, though far heavier, raises tides only about half as strong as the Moon’s.',
   'The Moon’s stretching pull at the Earth’s surface is 2GMR/d³ ≈ 1.1 × 10⁻⁶ m/s², about a ten-millionth of g. That is enough to lift the open ocean by about half a metre.',
-  'Real tides are shaped by coastlines and by whole ocean basins sloshing back and forth: some places get only one tide a day, and the Bay of Fundy in Canada gets 15 m.'
+  'Tides are slowly braking the Earth. The friction of the sloshing seas makes the day about 2 milliseconds longer every century, and the Moon, tugged forward by the tidal bulge, drifts nearly 4 cm further away each year, measured by bouncing lasers off mirrors the Apollo astronauts left on the Moon.'
 ]);
 WL.fy('ks3-waves', [
   'A cork on a pond bobs up and down as ripples pass, but it does not travel with them. Something moves outwards, but it is not the water.',

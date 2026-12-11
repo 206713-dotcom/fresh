@@ -298,7 +298,8 @@ ul.howto{margin:0;padding-left:18px;font-size:13px;display:flex;flex-direction:c
 .back:hover{border-color:var(--muted)}
 .back svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<link rel="stylesheet" href="../../../fresh-subject-header.css?v=1">
+<link rel="stylesheet" href="../../../fresh-subject-header.css?v=2">
+<link rel="stylesheet" href="3d/lab3d.css?v=4">
 </head><body>
 
 
@@ -349,12 +350,23 @@ ul.howto{margin:0;padding-left:18px;font-size:13px;display:flex;flex-direction:c
 <script src="core.js?v=1"></script>
 <script src="equipment.js?v=1"></script>
 <script src="chemicals.js?v=1"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 <script src="exp-eq.js?v=1"></script>
-<script src="ext.js?v=3"></script>
-<script src="exp.js?v=3"></script>
-<script src="cond.js?v=2"></script>
-<script src="fx.js?v=2"></script>
+<script src="ext.js?v=8"></script>
+<script src="exp.js?v=5"></script>
+<script src="exp-detail.js?v=1"></script>
+<script src="eqinfo.js?v=1"></script>
+<script src="toolkit.js?v=2"></script>
+<script src="cond.js?v=5"></script>
+<script src="real.js?v=3"></script>
+<script src="fx.js?v=3"></script>
+<script src="insp.js?v=1"></script>
 <script src="touch.js?v=1"></script>
 <script src="boot.js?v=1"></script>
+<script>/* the 3D lab (and three.js) loads only when it was chosen: ?view=3d; the flat bench gets a small button to it */
+(function () {
+  if (new URLSearchParams(location.search).get('view') === '3d') { var s = document.createElement('script'); s.type = 'module'; s.src = '3d/lab3d.js?v=4'; document.body.appendChild(s); return; }
+  var b = document.createElement('button'); b.className = 'tb'; b.id = 'bView3d'; b.type = 'button'; b.textContent = '3D lab'; b.title = 'Open the 3D lab';
+  b.onclick = function () { location.search = '?view=3d'; }; document.querySelector('.tools').prepend(b);
+})();</script>
 </body></html>

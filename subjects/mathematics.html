@@ -1,102 +1,60 @@
 <!doctype html>
 <html lang="en">
 <head>
-<link rel="stylesheet" href="../gis-points.css?v=5">
-<script src="../gis-points.js?v=8"></script>
+<link rel="stylesheet" href="../gis-points.css?v=6">
+<script src="../gis-points.js?v=9"></script>
+<script src="../fresh-class.js?v=1" data-subject="mathematics" defer></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Choose IGCSE revision or competition maths practice.">
+  <meta name="description" content="Mathematics on Fresh: Elements for IGCSE to A Level Further Maths, or Vertex Maths for competitions.">
   <title>Mathematics | Fresh</title>
   <link rel="icon" href="../fresh.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="study-tracks.css">
-<link rel="stylesheet" href="../fresh-subject-header.css?v=1">
+<link rel="stylesheet" href="../fresh-subject-header.css?v=2">
+<style>
+/* Mathematics on Fresh: Elements (black, blue) and Vertex Maths (deep green). */
+body.pick { margin: 0; background: #000; }
+.pick main { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 57px); min-height: calc(100svh - 57px); }
+.pick h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.side { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: clamp(28px, 6vw, 88px); text-decoration: none; color: #f2f4f7; transition: filter .2s; }
+.side:hover { filter: brightness(1.12); }
+.side:focus-visible { outline: 3px solid #8cc4ff; outline-offset: -6px; }
+.el { background: #000; }
+.vx { background: #0b1a12; border-left: 1px solid rgba(255,255,255,.08); }
+.side .nm { margin: 0; white-space: nowrap; font: 700 clamp(40px, 5vw, 76px)/1 -apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Segoe UI', Roboto, sans-serif; letter-spacing: -.045em; }
+.el .nm { background: linear-gradient(180deg, #fff 25%, #a9cdff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .04em; }
+.vx .nm { color: #eaf6ee; }
+.side .for { margin: 0; max-width: 24em; color: rgba(242,244,247,.72); font: 500 clamp(16px, 1.5vw, 20px)/1.45 -apple-system, BlinkMacSystemFont, Inter, 'Segoe UI', Roboto, sans-serif; }
+.side .go { margin-top: 10px; display: inline-flex; align-items: center; gap: .35em; width: fit-content; min-height: 48px; padding: 12px 24px; border-radius: 980px; font: 600 17px/1 -apple-system, BlinkMacSystemFont, Inter, 'Segoe UI', Roboto, sans-serif; }
+.el .go { background: #006bd6; color: #fff; text-decoration: none; margin: 0; }
+.vx .go { background: #7ee0a1; color: #0b1a12; }
+@media (max-width: 760px) {
+  .pick main { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+  .vx { border-left: 0; border-top: 1px solid rgba(255,255,255,.08); }
+  .side { padding: 32px 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .side { transition: none; } }
+</style>
 </head>
-<body class="track-page">
+<body class="pick">
   <a class="skip" href="#main">Skip to content</a>
   <nav class="fresh-subject-bar" aria-label="Fresh navigation">
   <a class="fresh-subject-logo" href="../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../fresh-bright.svg" width="36" height="36" alt=""></a>
   <span class="fresh-subject-title">Mathematics</span>
   <a class="fresh-subject-action" href="../#subjects">All subjects</a>
 </nav>
-  <main id="main" class="wrap">
-    <a class="back" href="../#subjects">← All subjects</a>
-    <section class="track-intro">
-  <div>
-    <p class="eyebrow">Maths &amp; technology</p>
-    <h1>Mathematics</h1>
-    <p>Choose an IGCSE revision course or practise for maths competitions.</p>
-  </div>
-  <span class="symbol" aria-hidden="true">∑</span>
-</section>
-    <section class="track-section" aria-labelledby="track-choices">
-  <h2 id="track-choices">Choose your maths track</h2>
-  <ul class="grid track-grid">
-    <li class="card track-option technology">
-      <a href="igcse-maths.html">
-        <span class="card-top"><span class="symbol" aria-hidden="true">√</span><span class="code">0580</span></span>
-        <h3>IGCSE Maths</h3>
-        <p>Use MathQuest for a narrated video on every topic, worked examples, typed-answer practice and an adaptive level test.</p>
-        <span class="card-link">Explore IGCSE Maths <span aria-hidden="true">→</span></span>
-      </a>
-    </li>
-    <li class="card track-option competition">
-      <a href="competition-maths.html">
-        <span class="card-top"><span class="symbol" aria-hidden="true">π</span><span class="code">AMC · AIME · UKMT</span></span>
-        <h3>Competition Maths</h3>
-        <p>Work through contest problems and proof techniques with Vertex Maths.</p>
-        <span class="card-link">Explore Competition Maths <span aria-hidden="true">→</span></span>
-      </a>
-    </li>
-    <li class="card track-option technology">
-      <a href="mathematics/index.html#enter">
-        <span class="card-top"><span class="symbol" aria-hidden="true">∫</span><span class="code">IGCSE · AS · A Level</span></span>
-        <h3>Fresh Mathematics</h3>
-        <p>132 lectures from IGCSE to A Level, endless practice questions, maths games and Olympiad training.</p>
-        <span class="card-link">Explore Fresh Mathematics <span aria-hidden="true">→</span></span>
-      </a>
-    </li>
-  </ul>
-</section>
-<div class="study-layout">
-  <nav class="contents" aria-label="On this page">
-    <p class="eyebrow">ON THIS PAGE</p><ol><li><a href="#topic-1">Linear equations</a></li><li><a href="#topic-2">Right-angled trigonometry</a></li><li><a href="#topic-3">Probability</a></li></ol>
-    <a href="https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-upper-secondary/cambridge-igcse/subjects/">Find your syllabus ↗</a>
-  </nav>
-  <section class="study" aria-labelledby="revision">
-    <h2 id="revision">Quick IGCSE revision</h2>
-    <p>Try each question before revealing the answer. Check your exam-year syllabus for the full topic list.</p>
-    <article class="topic" id="topic-1">
-  <p class="eyebrow">TOPIC 01</p>
-  <h3>Linear equations</h3>
-  <p>Use inverse operations on both sides to isolate the unknown. Substitute your answer back into the original equation to check it.</p>
-  <div class="practice"><strong>Quick practice</strong><p>Solve 3x + 7 = 22.</p>
-    <details><summary>Reveal answer</summary><p>Subtract 7 to get 3x = 15. Divide by 3 to get x = 5.</p></details>
-  </div>
-</article>
-<article class="topic" id="topic-2">
-  <p class="eyebrow">TOPIC 02</p>
-  <h3>Right-angled trigonometry</h3>
-  <p>Relative to the chosen angle, sine is opposite ÷ hypotenuse, cosine is adjacent ÷ hypotenuse and tangent is opposite ÷ adjacent.</p>
-  <div class="practice"><strong>Quick practice</strong><p>The side opposite θ is 6 cm and the adjacent side is 8 cm. Find θ to one decimal place.</p>
-    <details><summary>Reveal answer</summary><p>tan θ = 6 ÷ 8 = 0.75, so θ = tan⁻¹(0.75) ≈ 36.9°.</p></details>
-  </div>
-</article>
-<article class="topic" id="topic-3">
-  <p class="eyebrow">TOPIC 03</p>
-  <h3>Probability</h3>
-  <p>For equally likely outcomes, divide the number of favourable outcomes by the total number of outcomes.</p>
-  <div class="practice"><strong>Quick practice</strong><p>A bag holds 4 red and 6 blue counters. Find the probability of drawing a red counter at random.</p>
-    <details><summary>Reveal answer</summary><p>P(red) = 4 ÷ 10 = 2/5.</p></details>
-  </div>
-</article>
-    <a class="button next" href="english-language.html">Next subject · First Language English <span aria-hidden="true">→</span></a>
-  </section>
-</div>
+  <main id="main">
+    <h1>Mathematics: choose Elements or Vertex Maths</h1>
+    <section class="side el" aria-labelledby="elements-name">
+      <h2 class="nm" id="elements-name">Elements</h2>
+      <p class="for">IGCSE Core and Extended, Additional Maths, A Level and Further Maths: lectures, notes, past-paper style questions and practice that never runs out.</p>
+      <a class="go" href="elements/">Open Elements <span aria-hidden="true">→</span></a>
+    </section>
+    <a class="side vx" href="vertex-maths/">
+      <p class="nm">Vertex Maths</p>
+      <p class="for">Competition maths for AMC, UKMT, AIME and the olympiads: video lessons, contest problems and proofs.</p>
+      <span class="go">Open Vertex Maths <span aria-hidden="true">→</span></span>
+    </a>
   </main>
-  <footer class="wrap footer">
-    <span>Fresh · Independent revision</span>
-    <a href="../privacy.html">Privacy notice</a>
-  </footer>
 </body>
 </html>

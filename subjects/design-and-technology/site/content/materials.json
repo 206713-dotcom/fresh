@@ -389,6 +389,42 @@
             "Both can be recycled (metals and thermoplastics)"
           ],
           "model": "Metals are generally denser and heavier than polymers, which are lightweight. Metals conduct heat and electricity well, whereas polymers are insulators, which is why plugs are made of polymer. Ferrous metals rust and corrode unless they are protected, but polymers resist corrosion. Metals are generally stronger and stiffer, while polymers can be moulded into complex shapes. Both metals and thermoplastics can be recycled."
+        },
+        {
+          "id": "mat-properties-x1",
+          "q": "Explain the difference between hardness and toughness, giving a material that is good at each.",
+          "marks": 4,
+          "cmd": "explain",
+          "scheme": [
+            "Hardness: resistance to scratching, wear and denting",
+            "Example: high carbon steel / tool steel",
+            "Toughness: ability to absorb sudden impacts without breaking",
+            "Example: polycarbonate / mild steel / HDPE"
+          ],
+          "model": "Hardness is the ability to resist scratching, wear and denting; high carbon steel is very hard. Toughness is the ability to absorb sudden impacts without breaking; polycarbonate is very tough, which is why it is used for riot shields, and mild steel is also tough."
+        },
+        {
+          "id": "mat-properties-x2",
+          "q": "Define the following properties: (a) malleability, (b) ductility, (c) elasticity.",
+          "marks": 3,
+          "cmd": "state",
+          "scheme": [
+            "(a) Can be pressed/hammered into shape without cracking",
+            "(b) Can be stretched/drawn into wire",
+            "(c) Returns to original shape after the force is removed"
+          ],
+          "model": "(a) Malleability is the ability to be hammered or pressed into shape without cracking. (b) Ductility is the ability to be stretched out into a wire. (c) Elasticity is the ability to return to the original shape once the force is removed."
+        },
+        {
+          "id": "mat-properties-x3",
+          "q": "Explain why copper is used for electrical wiring, referring to two properties.",
+          "marks": 2,
+          "cmd": "explain",
+          "scheme": [
+            "Excellent electrical conductor",
+            "Ductile so can be drawn into wire (and malleable/does not corrode easily)"
+          ],
+          "model": "Copper is an excellent conductor of electricity, and it is very ductile, so it can easily be drawn out into thin wire."
         }
       ],
       "cards": [
@@ -903,6 +939,43 @@
             "Count the blows to break; repeat and average; most blows is toughest"
           ],
           "model": "Cut three samples of identical size with the grain running the same direction in each. Clamp each sample in a vice in the same way so the same length overhangs the jaws. Strike the end with a pendulum or hammer swung through the same arc from the same height each time. Count the blows needed to break each sample, repeat and average the results; the timber needing the most blows is the toughest."
+        },
+        {
+          "id": "mat-testing-x1",
+          "q": "Describe a simple test to compare the stiffness of three different timbers.",
+          "marks": 4,
+          "cmd": "describe",
+          "scheme": [
+            "Use samples of identical size/cross-section",
+            "Clamp one end to the bench with the same overhang",
+            "Hang the same load/mass on the free end",
+            "Measure the deflection; the smallest deflection is the stiffest (fair test)"
+          ],
+          "model": "Cut samples of each timber to exactly the same size and clamp each to the bench with the same length overhanging. Hang the same mass from the free end of each and measure how far it bends; the timber that bends least is the stiffest."
+        },
+        {
+          "id": "mat-testing-x2",
+          "q": "Explain what is meant by a fair test when testing materials.",
+          "marks": 2,
+          "cmd": "explain",
+          "scheme": [
+            "Only one variable (the material) is changed",
+            "All other conditions (size, load, method) are kept the same so results can be compared"
+          ],
+          "model": "In a fair test only the material is changed, while the size of the samples, the load and the method stay the same, so the results can be compared reliably."
+        },
+        {
+          "id": "mat-testing-x3",
+          "q": "Give three factors, other than properties, that affect the choice of a material for a product.",
+          "marks": 3,
+          "cmd": "state",
+          "scheme": [
+            "Cost",
+            "Availability / stock forms",
+            "Ease of manufacture / processes available",
+            "Aesthetics / environmental impact (any three)"
+          ],
+          "model": "Cost, availability in suitable stock sizes, and how easily it can be worked with the processes available."
         }
       ],
       "cards": [
@@ -1426,6 +1499,43 @@
             "Trees absorb carbon dioxide; waste timber is biodegradable"
           ],
           "model": "Timber is renewable if forests are managed and replanted, and FSC certification shows the timber comes from a sustainably managed forest. Growing trees absorb carbon dioxide, and waste timber is biodegradable. However, felling slow-growing tropical hardwoods causes deforestation and loss of habitat for wildlife, and transporting timber long distances and kiln drying it use energy, which adds carbon emissions."
+        },
+        {
+          "id": "mat-timber-x1",
+          "q": "Explain why timber is seasoned before use.",
+          "marks": 3,
+          "cmd": "explain",
+          "scheme": [
+            "Reduces the moisture content (to about 10–20%)",
+            "Makes it more stable so it does not warp/shrink/split later",
+            "Makes it stronger, lighter and less prone to rot/fungal attack"
+          ],
+          "model": "Seasoning reduces the moisture in freshly cut timber to about 10–20%. This makes it more stable so it will not shrink, warp or split once made into a product, and it becomes stronger and less likely to rot."
+        },
+        {
+          "id": "mat-timber-x2",
+          "q": "Compare air seasoning and kiln seasoning.",
+          "marks": 4,
+          "cmd": "explain",
+          "scheme": [
+            "Air seasoning: stacked with gaps (stickers) under cover, natural airflow",
+            "Slow (about a year per 25 mm thickness) but cheap",
+            "Kiln seasoning: in a heated chamber with controlled steam/heat",
+            "Fast (days/weeks), lower moisture content possible, but more expensive"
+          ],
+          "model": "Air seasoning stacks the boards with spacers under a roof so air can circulate; it is cheap but slow, about a year for every 25 mm of thickness. Kiln seasoning uses a heated chamber where steam and hot air are controlled; it is much faster and can reach a lower moisture content, but costs more."
+        },
+        {
+          "id": "mat-timber-x3",
+          "q": "Describe the difference between through-and-through (plain) sawing and quarter sawing.",
+          "marks": 3,
+          "cmd": "describe",
+          "scheme": [
+            "Plain sawing: the log is cut into parallel slices",
+            "Quick, little waste, but boards more likely to cup/warp",
+            "Quarter sawing: log cut into quarters then boards cut radially; more stable, attractive figure but more waste/cost"
+          ],
+          "model": "Plain sawing cuts the log straight through in parallel slices, which is quick and wastes little, but many boards cup as they dry. Quarter sawing first quarters the log and cuts boards radially, giving more stable boards with an attractive figure, but it wastes more and costs more."
         }
       ],
       "cards": [
@@ -1992,6 +2102,41 @@
             "Demand for attractive grain for quality products keeps prices high"
           ],
           "model": "Hardwood trees grow slowly and take many decades to reach felling size, so supply is limited compared with fast-growing softwood plantations. Many hardwoods are imported from tropical forests, so transport adds cost. The logs are also less straight than conifers, so more is wasted in conversion, and demand for their attractive grain in quality products keeps prices high."
+        },
+        {
+          "id": "mat-hardwoods-x1",
+          "q": "Name a suitable hardwood for each product and give a reason: (a) a garden bench, (b) a child's toy.",
+          "marks": 4,
+          "cmd": "explain",
+          "scheme": [
+            "(a) Teak / iroko / oak",
+            "Reason: natural oils/durable outdoors, resists rot",
+            "(b) Beech",
+            "Reason: close grain, hard-wearing, does not splinter, takes a smooth finish"
+          ],
+          "model": "(a) Teak, because its natural oils make it durable outdoors and resistant to rot. (b) Beech, because it is hard, close-grained and does not splinter, so it can be finished smooth and safe."
+        },
+        {
+          "id": "mat-hardwoods-x2",
+          "q": "State two differences between hardwoods and softwoods.",
+          "marks": 2,
+          "cmd": "state",
+          "scheme": [
+            "Hardwoods come from deciduous/broad-leaved trees; softwoods from coniferous trees",
+            "Hardwoods grow more slowly so are usually more expensive (and generally harder/denser)"
+          ],
+          "model": "Hardwoods come from broad-leaved, mostly deciduous trees, while softwoods come from conifers. Hardwoods grow more slowly, so they are usually denser and more expensive."
+        },
+        {
+          "id": "mat-hardwoods-x3",
+          "q": "Explain why mahogany is less used today than in the past.",
+          "marks": 2,
+          "cmd": "explain",
+          "scheme": [
+            "Slow-growing tropical tree; over-harvested / rainforest destruction",
+            "Expensive and environmental concerns (protected species/FSC)"
+          ],
+          "model": "Mahogany is a slow-growing tropical hardwood that was over-harvested from rainforests, so it is now expensive and its use raises environmental concerns."
         }
       ],
       "cards": [
@@ -2457,6 +2602,41 @@
             "Re-coat regularly as maintenance"
           ],
           "model": "First treat the pine with a preservative, ideally pressure treated, to stop rot, fungus and insects. Seal the knots with knotting so resin does not bleed through, then apply an exterior paint or stain to keep water out, taking care to seal the end grain. Re-coat it regularly as maintenance."
+        },
+        {
+          "id": "mat-softwoods-x1",
+          "q": "Name two softwoods and give a typical use for each.",
+          "marks": 4,
+          "cmd": "state",
+          "scheme": [
+            "Scots pine (redwood)",
+            "Use: construction, joinery, furniture",
+            "Western red cedar / spruce / larch",
+            "Use: cladding, sheds, fences / musical instruments"
+          ],
+          "model": "Scots pine, used for building construction and cheap furniture; and Western red cedar, used for outdoor cladding and sheds."
+        },
+        {
+          "id": "mat-softwoods-x2",
+          "q": "Explain why softwoods are considered a more sustainable choice than many hardwoods.",
+          "marks": 2,
+          "cmd": "explain",
+          "scheme": [
+            "Grow quickly so can be replanted and harvested sooner",
+            "Often from managed forests (FSC)"
+          ],
+          "model": "Softwoods grow much faster, so forests can be replanted and harvested within a few decades, and they usually come from managed, certified forests."
+        },
+        {
+          "id": "mat-softwoods-x3",
+          "q": "Give one advantage and one disadvantage of using pine for a bookcase.",
+          "marks": 2,
+          "cmd": "state",
+          "scheme": [
+            "Advantage: cheap, easy to work, readily available, attractive light colour",
+            "Disadvantage: knots, relatively soft so dents easily, may warp"
+          ],
+          "model": "Pine is cheap and easy to work, but it is fairly soft so it dents easily and may contain knots."
         }
       ],
       "cards": [
@@ -2987,6 +3167,44 @@
             "Depth greatly increases stiffness so it resists bending"
           ],
           "model": "Glue a 40 × 18 mm hardwood strip on its edge along the front of the shelf. This increases the depth of the section, acting like a beam, and stiffness depends strongly on depth, so the shelf resists bending far better than the flat board alone."
+        },
+        {
+          "id": "mat-boards-x1",
+          "q": "Explain why manufactured boards are often used instead of solid timber for furniture.",
+          "marks": 4,
+          "cmd": "explain",
+          "scheme": [
+            "Available in large, wide sheets",
+            "More stable – do not warp or shrink",
+            "Cheaper / use waste and low-grade timber",
+            "Consistent quality and can be veneered or laminated"
+          ],
+          "model": "Manufactured boards come in large flat sheets, wider than any board cut from a tree, and they are stable so they do not warp or shrink. They are cheaper because they use waste timber, and their consistent quality means they can easily be veneered or laminated."
+        },
+        {
+          "id": "mat-boards-x2",
+          "q": "Describe how plywood is made and why its structure makes it strong.",
+          "marks": 3,
+          "cmd": "describe",
+          "scheme": [
+            "Thin layers (plies/veneers) glued together",
+            "Grain of each layer at 90° to the next (odd number of layers)",
+            "Cross-grain structure makes it strong in all directions and stable"
+          ],
+          "model": "Plywood is made from thin veneers glued together with the grain of each layer at right angles to the next, using an odd number of layers. This cross-grain structure makes it strong in every direction and stops it splitting or warping."
+        },
+        {
+          "id": "mat-boards-x3",
+          "q": "Compare MDF and chipboard, giving one use for each.",
+          "marks": 4,
+          "cmd": "explain",
+          "scheme": [
+            "MDF: made from fine wood fibres and resin, smooth surface on both sides, easily machined/painted",
+            "Use: flat-pack furniture, painted panels, models",
+            "Chipboard: wood chips and resin, rougher, usually veneered/laminated",
+            "Use: kitchen worktops / flooring / cheap carcasses"
+          ],
+          "model": "MDF is made from fine wood fibres pressed with resin, so it is smooth on both faces and machines and paints well; it is used for painted furniture panels. Chipboard is made from larger chips and resin, so it is rougher and usually covered with melamine; it is used for kitchen carcasses and worktops."
         }
       ],
       "cards": [
@@ -3503,6 +3721,41 @@
             "Enough carbon is needed to harden by quenching, so only high carbon steel can be hardened and tempered; mild steel is case hardened"
           ],
           "model": "Mild steel contains about 0.15–0.35% carbon and high carbon steel about 0.7–1.4%. A steel needs enough carbon to become hard when it is heated and quenched, so high carbon steel can be hardened and tempered, but mild steel cannot and is case hardened instead."
+        },
+        {
+          "id": "mat-ferrous-x1",
+          "q": "State the difference between ferrous and non-ferrous metals and give an example of each.",
+          "marks": 3,
+          "cmd": "state",
+          "scheme": [
+            "Ferrous metals contain iron (and will rust, most are magnetic)",
+            "Example ferrous: mild steel / cast iron / high carbon steel",
+            "Non-ferrous contain no iron, e.g. aluminium, copper, brass"
+          ],
+          "model": "Ferrous metals contain iron, so most rust and are magnetic, such as mild steel. Non-ferrous metals contain no iron, such as aluminium."
+        },
+        {
+          "id": "mat-ferrous-x2",
+          "q": "Explain why high carbon steel is used for tools such as chisels and screwdrivers instead of mild steel.",
+          "marks": 3,
+          "cmd": "explain",
+          "scheme": [
+            "Higher carbon content (about 0.8–1.5%)",
+            "Can be hardened and tempered",
+            "Keeps a sharp edge / resists wear; mild steel cannot be hardened in this way"
+          ],
+          "model": "High carbon steel contains more carbon, about 0.8 to 1.5%, so it can be hardened and tempered to give a hard, tough edge that resists wear. Mild steel has too little carbon to be hardened in this way."
+        },
+        {
+          "id": "mat-ferrous-x3",
+          "q": "Give one property and one use of cast iron.",
+          "marks": 2,
+          "cmd": "state",
+          "scheme": [
+            "Property: hard/brittle/strong in compression/good for casting",
+            "Use: vice bodies, machine beds, manhole covers, brake discs"
+          ],
+          "model": "Cast iron is strong in compression but brittle; it is used for vice bodies and machine beds."
         }
       ],
       "cards": [
@@ -4049,6 +4302,42 @@
             "Aluminium can be recycled again and again without losing quality"
           ],
           "model": "Extracting aluminium from bauxite by electrolysis uses huge amounts of electricity and energy. Recycling uses far less energy, about 5%, so far fewer carbon emissions are produced. It also means less bauxite mining, so less damage to land and habitats, and aluminium can be recycled again and again without losing quality."
+        },
+        {
+          "id": "mat-nonferrous-x1",
+          "q": "Explain what an alloy is and give an example with its main metals.",
+          "marks": 3,
+          "cmd": "explain",
+          "scheme": [
+            "A mixture of a metal with other metals/elements",
+            "Made to improve properties (strength, corrosion resistance etc.)",
+            "Example: brass = copper + zinc (bronze = copper + tin; duralumin = aluminium + copper)"
+          ],
+          "model": "An alloy is a mixture of a metal with other elements, made to improve its properties such as strength or corrosion resistance. Brass is an alloy of copper and zinc."
+        },
+        {
+          "id": "mat-nonferrous-x2",
+          "q": "Name a suitable non-ferrous metal for each product and give a reason: (a) a drinks can, (b) a decorative door handle.",
+          "marks": 4,
+          "cmd": "explain",
+          "scheme": [
+            "(a) Aluminium",
+            "Reason: light, corrosion resistant, malleable, recyclable",
+            "(b) Brass",
+            "Reason: attractive gold colour, polishes well, corrosion resistant, casts well"
+          ],
+          "model": "(a) Aluminium, because it is lightweight, does not corrode and is easy to form and recycle. (b) Brass, because it has an attractive gold colour, polishes well and resists corrosion."
+        },
+        {
+          "id": "mat-nonferrous-x3",
+          "q": "Explain why stainless steel is used for kitchen sinks and cutlery.",
+          "marks": 2,
+          "cmd": "explain",
+          "scheme": [
+            "Contains chromium (and nickel) so resists corrosion/staining",
+            "Hygienic, hard-wearing and easy to clean"
+          ],
+          "model": "Stainless steel contains chromium, which makes it resist rust and staining, and it is hard-wearing and easy to keep clean and hygienic."
         }
       ],
       "cards": [
@@ -4640,6 +4929,42 @@
             "Problem example: copper or aluminium bowl cracks when beaten / stainless steel is hard to machine"
           ],
           "model": "Work hardening is when a metal becomes harder and more brittle as it is bent, hammered or rolled while cold, because its grain structure is distorted. It causes a problem when beating a copper or aluminium bowl, because the metal will crack unless it is annealed regularly."
+        },
+        {
+          "id": "mat-heat-x1",
+          "q": "Explain what work hardening is and how it can be removed.",
+          "marks": 3,
+          "cmd": "explain",
+          "scheme": [
+            "Metal becomes harder and more brittle when it is hammered, bent or worked cold",
+            "The grain structure is distorted / it may crack if worked further",
+            "Removed by annealing: heating and cooling to soften the metal"
+          ],
+          "model": "When metal is bent, hammered or stretched cold its grain structure is distorted, so it becomes harder and more brittle and may crack. Annealing, heating it and cooling it again, softens the metal so it can be worked further."
+        },
+        {
+          "id": "mat-heat-x2",
+          "q": "Describe how mild steel is case hardened.",
+          "marks": 4,
+          "cmd": "describe",
+          "scheme": [
+            "Heat to red hot",
+            "Dip/roll in carbon-rich powder (e.g. Casit), repeat so carbon is absorbed into the surface",
+            "Reheat to red hot",
+            "Quench in water: hard outer case, tough core"
+          ],
+          "model": "Heat the mild steel to red hot and dip it in a carbon-rich powder so carbon is absorbed into the surface, repeating a few times. Reheat it to red hot and quench it in cold water, giving a hard outer skin while the core stays tough."
+        },
+        {
+          "id": "mat-heat-x3",
+          "q": "State the purpose of tempering after hardening.",
+          "marks": 2,
+          "cmd": "state",
+          "scheme": [
+            "Hardened steel is very brittle",
+            "Tempering reduces brittleness and increases toughness (while keeping much of the hardness)"
+          ],
+          "model": "After hardening the steel is very brittle, so tempering reduces the brittleness and makes it tougher while keeping most of its hardness."
         }
       ],
       "cards": [
@@ -5170,6 +5495,43 @@
             "Disadvantage: brittle, scratches or cracks easily"
           ],
           "model": "Acrylic is very clear, transmitting about 92% of light, so products on the stand are easy to see, and it is rigid and can be laser cut and line bent into shape with a self-finished gloss surface. Its disadvantage is that it is brittle and scratches easily."
+        },
+        {
+          "id": "mat-thermo-x1",
+          "q": "Explain the difference between thermoplastics and thermosetting plastics in terms of their structure and reheating.",
+          "marks": 4,
+          "cmd": "explain",
+          "scheme": [
+            "Thermoplastics have long chains with few cross-links",
+            "They soften when heated and can be reshaped repeatedly / recycled",
+            "Thermosets have many cross-links between chains",
+            "Once set they cannot be softened/reshaped by heat (they char)"
+          ],
+          "model": "Thermoplastics are made of long polymer chains with few cross-links, so they soften when heated and can be reshaped many times and recycled. Thermosetting plastics form strong cross-links when they set, so they cannot be softened again and will char if heated."
+        },
+        {
+          "id": "mat-thermo-x2",
+          "q": "Name a suitable thermoplastic for each and give a reason: (a) a TV remote control case, (b) a carrier bag.",
+          "marks": 4,
+          "cmd": "explain",
+          "scheme": [
+            "(a) ABS / HIPS",
+            "Reason: tough, impact resistant, good surface finish, injection mouldable",
+            "(b) LDPE / low-density polythene / low-density polyethylene",
+            "Reason: flexible, tough, cheap, waterproof"
+          ],
+          "model": "(a) ABS, because it is tough, impact resistant and injection moulds with a good surface finish. (b) Low-density polythene, because it is flexible, tough, waterproof and cheap."
+        },
+        {
+          "id": "mat-thermo-x3",
+          "q": "Explain what plastic memory is and how it is used.",
+          "marks": 2,
+          "cmd": "explain",
+          "scheme": [
+            "A thermoplastic returns to its original shape when reheated",
+            "Used to correct mistakes in bending / shape-memory demonstrations"
+          ],
+          "model": "Plastic memory is the ability of a thermoplastic to return to its original flat shape when it is reheated, so a badly bent piece of acrylic can be reheated and bent again."
         }
       ],
       "cards": [
@@ -5646,6 +6008,41 @@
             "Only limited reuse: ground up and used as filler"
           ],
           "model": "Thermosetting polymers have strong cross-links between their chains, so they cannot be melted and remoulded into new products in the way thermoplastics are recycled. As a result most thermoset products end up in landfill, where they last for a very long time, or they are burned. At best they can be ground up and used as a filler in other materials, which is only a limited form of reuse."
+        },
+        {
+          "id": "mat-thermoset-x1",
+          "q": "Name a thermosetting plastic used for electrical fittings and explain why it is suitable.",
+          "marks": 3,
+          "cmd": "explain",
+          "scheme": [
+            "Urea formaldehyde",
+            "Good electrical insulator",
+            "Hard, rigid and does not soften with heat"
+          ],
+          "model": "Urea formaldehyde, because it is an excellent electrical insulator and is hard and rigid, and it will not soften if the fitting gets hot."
+        },
+        {
+          "id": "mat-thermoset-x2",
+          "q": "Give a use for each thermoset: (a) melamine formaldehyde, (b) epoxy resin, (c) polyester resin.",
+          "marks": 3,
+          "cmd": "state",
+          "scheme": [
+            "(a) Kitchen worktop laminates / tableware",
+            "(b) Adhesives (Araldite) / circuit boards",
+            "(c) GRP boat hulls / car body repairs / casting"
+          ],
+          "model": "(a) Melamine: laminate surfaces for kitchen worktops. (b) Epoxy resin: strong adhesives. (c) Polyester resin: the resin in GRP boat hulls."
+        },
+        {
+          "id": "mat-thermoset-x3",
+          "q": "Explain why thermosets are difficult to recycle.",
+          "marks": 2,
+          "cmd": "explain",
+          "scheme": [
+            "Cross-links mean they cannot be melted and remoulded",
+            "Can only be ground up as filler or burned"
+          ],
+          "model": "Their cross-linked structure means they cannot be melted down and moulded again, so they can only be ground up as filler or burned."
         }
       ],
       "cards": [
@@ -6124,6 +6521,41 @@
             "Hygienic / easy to wipe clean, with a printed decorative pattern or colour"
           ],
           "model": "Melamine formaldehyde laminate is hard and scratch resistant, so knives and pans used on the worktop do not mark it. It is heat resistant, because the MF thermoset will not soften, so a warm pan does not damage it. Its smooth surface is hygienic and easy to wipe clean, and the printed paper layer can give any decorative colour or pattern, such as a wood or stone effect."
+        },
+        {
+          "id": "mat-composites-x1",
+          "q": "Explain what a composite material is, using GRP as an example.",
+          "marks": 3,
+          "cmd": "explain",
+          "scheme": [
+            "Two or more materials combined to give better properties than either alone",
+            "GRP: glass fibres (reinforcement) in polyester resin (matrix)",
+            "Strong, light, tough and waterproof – used for boat hulls"
+          ],
+          "model": "A composite combines two or more materials to give better properties than either has alone. Glass-reinforced plastic is made of glass fibres embedded in polyester resin; the fibres give strength and the resin holds them, making a light, strong, waterproof material used for boat hulls."
+        },
+        {
+          "id": "mat-composites-x2",
+          "q": "Give two advantages and one disadvantage of carbon fibre for a bicycle frame.",
+          "marks": 3,
+          "cmd": "state",
+          "scheme": [
+            "Very high strength-to-weight ratio / very light",
+            "Stiff and can be moulded into aerodynamic shapes",
+            "Disadvantage: expensive / difficult to repair / hard to recycle"
+          ],
+          "model": "Carbon fibre is extremely strong for its weight, so the frame is very light, and it can be moulded into stiff aerodynamic shapes. However it is very expensive and difficult to repair or recycle."
+        },
+        {
+          "id": "mat-composites-x3",
+          "q": "Name a composite made from wood and explain why it is classed as a composite.",
+          "marks": 2,
+          "cmd": "explain",
+          "scheme": [
+            "Plywood / MDF / chipboard",
+            "Combination of wood (fibres/veneers) with an adhesive/resin"
+          ],
+          "model": "MDF is a composite because it combines wood fibres with a resin binder to make a new material with different properties from solid wood."
         }
       ],
       "cards": [
@@ -6642,6 +7074,43 @@
             "Explanation: the alloy returns to its remembered shape when heated or after being bent"
           ],
           "model": "Shape memory alloy is used for medical stents. The stent is squashed small to be inserted, then the warmth of the body makes it return to its remembered, open shape, holding the blood vessel open."
+        },
+        {
+          "id": "mat-smart-x1",
+          "q": "Explain what a smart material is and give two examples with a use for each.",
+          "marks": 5,
+          "cmd": "explain",
+          "scheme": [
+            "Changes a property in response to a change in its surroundings (heat, light, stress)",
+            "and changes back when the stimulus is removed",
+            "Example 1 named, e.g. thermochromic pigment",
+            "Use, e.g. kettle/baby spoon that changes colour when hot",
+            "Example 2 with use, e.g. shape memory alloy (nitinol) – glasses frames / polymorph – hand-mouldable grips"
+          ],
+          "model": "A smart material changes one of its properties in response to a change in its environment, such as heat, light or force, and changes back when that change is removed. Thermochromic pigment changes colour with temperature, so a baby's spoon can show when food is too hot. Shape memory alloy such as nitinol returns to its set shape when heated, so bent glasses frames spring back."
+        },
+        {
+          "id": "mat-smart-x2",
+          "q": "Describe how polymorph can be used during modelling.",
+          "marks": 3,
+          "cmd": "describe",
+          "scheme": [
+            "Polymorph granules are heated in hot water (about 62 °C)",
+            "They become soft and can be moulded by hand",
+            "They set hard when cooled and can be reheated and reshaped"
+          ],
+          "model": "Polymorph granules are placed in hot water at about 62 °C until they turn clear and soft. The plastic can then be moulded by hand into a shape such as a handle; it sets hard as it cools and can be reheated to reshape it."
+        },
+        {
+          "id": "mat-smart-x3",
+          "q": "State the difference between a smart material and a modern material.",
+          "marks": 2,
+          "cmd": "state",
+          "scheme": [
+            "A smart material reacts to a change in its surroundings and changes back",
+            "A modern material is newly developed with improved properties but does not react in this way (e.g. Kevlar, graphene)"
+          ],
+          "model": "A smart material reacts to a change in its surroundings and changes back, whereas a modern material is a newly developed material with improved properties, such as Kevlar, that does not react in this way."
         }
       ],
       "cards": [
@@ -7159,6 +7628,41 @@
             "Extruded acrylic is cheaper, even in thickness and bends easily on a strip heater"
           ],
           "model": "The sign should be cut from cast acrylic, because cast acrylic is harder and laser cuts and machines with clean, polished-looking edges. The stand should be made from extruded acrylic, because extruded sheet is cheaper, more even in thickness and bends easily along a line on a strip heater."
+        },
+        {
+          "id": "mat-forms-x1",
+          "q": "Name three stock forms in which metals are supplied.",
+          "marks": 3,
+          "cmd": "state",
+          "scheme": [
+            "Sheet / plate",
+            "Bar (round, square, flat/strip, hexagonal)",
+            "Tube / angle / channel / I-section / wire (any)"
+          ],
+          "model": "Sheet, round bar and tube."
+        },
+        {
+          "id": "mat-forms-x2",
+          "q": "Explain why designers should choose standard stock sizes wherever possible.",
+          "marks": 3,
+          "cmd": "explain",
+          "scheme": [
+            "Standard sizes are cheaper and readily available",
+            "Less cutting/waste and less processing time",
+            "Parts are easy to replace / compatible"
+          ],
+          "model": "Standard sizes are cheaper and easy to buy, they need less cutting and machining so less material and time are wasted, and replacement parts are easy to obtain."
+        },
+        {
+          "id": "mat-forms-x3",
+          "q": "State how the size of planed timber (PAR) differs from sawn timber.",
+          "marks": 2,
+          "cmd": "state",
+          "scheme": [
+            "PAR (planed all round) is smaller than the nominal/sawn size",
+            "Because about 3 mm is removed from each face during planing"
+          ],
+          "model": "Planed-all-round timber is smaller than its nominal sawn size because about 3 mm is planed off each face."
         }
       ],
       "cards": [
@@ -7724,6 +8228,42 @@
             "So less metal and energy per can; or label clearly for recycling"
           ],
           "model": "The designer could specify recycled aluminium, because remelting scrap uses far less energy than extracting new aluminium from its ore. The can walls could also be made thinner, so less metal, and therefore less energy, is used for every can while it remains strong enough to hold its contents."
+        },
+        {
+          "id": "mat-sustain-x1",
+          "q": "Explain what the FSC logo on timber products means.",
+          "marks": 2,
+          "cmd": "explain",
+          "scheme": [
+            "Timber comes from responsibly managed forests",
+            "Trees are replanted / biodiversity and workers' rights protected"
+          ],
+          "model": "The Forest Stewardship Council logo shows that the timber comes from responsibly managed forests where trees are replanted and wildlife and workers are protected."
+        },
+        {
+          "id": "mat-sustain-x2",
+          "q": "Explain why aluminium is a good material to recycle.",
+          "marks": 3,
+          "cmd": "explain",
+          "scheme": [
+            "Recycling uses about 5% of the energy needed to extract it from bauxite",
+            "Can be recycled repeatedly without losing quality",
+            "Reduces mining/environmental damage and landfill"
+          ],
+          "model": "Recycling aluminium needs only around 5% of the energy used to extract it from its ore, and it can be recycled again and again without losing quality, reducing mining and landfill."
+        },
+        {
+          "id": "mat-sustain-x3",
+          "q": "Describe two environmental problems caused by plastics in the environment.",
+          "marks": 4,
+          "cmd": "describe",
+          "scheme": [
+            "Most plastics are made from crude oil, a finite resource",
+            "Plastics do not biodegrade and stay in landfill for hundreds of years",
+            "Plastic waste pollutes oceans and harms wildlife / microplastics enter the food chain",
+            "Burning plastic waste releases toxic gases / fumes"
+          ],
+          "model": "Most plastics are made from crude oil, a finite resource whose extraction harms the environment. They do not biodegrade, so they stay in landfill for hundreds of years and pollute the oceans, where wildlife swallows them and microplastics enter the food chain. Burning plastic waste also releases toxic gases."
         }
       ],
       "cards": [

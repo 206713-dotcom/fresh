@@ -89,7 +89,7 @@ const cards = [...home.matchAll(/<li class="card (\w+)"[^>]*?(?:data-aliases="([
   .map(m => ({ group: m[1], aliases: (m[2] || '').split('|').filter(Boolean), url: m[3], code: m[4], name: decode(m[5]).trim(), desc: decode(m[6]).trim(), label: decode(m[7]).trim() }));
 if (cards.length < 13) throw new Error('index.html: expected 13 subject cards, found ' + cards.length);
 const GROUP = { technology: 'Maths & technology', science: 'Sciences', humanities: 'English & humanities', business: 'Business & economics' };
-const SUBJECT_ID = { 'SAT': 'sat', 'Mathematics': 'mathematics', 'First Language English': 'english-language', 'Literature in English': 'english-literature', 'Biology': 'biology', 'Chemistry': 'chemistry', 'Physics': 'physics', 'Computer Science': 'computer-science', 'Python': 'python', 'Design & Technology': 'design-and-technology', 'Geography': 'geography', 'History': 'history', 'Sociology': 'sociology', 'Economics': 'economics', 'Business': 'business' };
+const SUBJECT_ID = { 'SAT': 'sat', 'Mathematics': 'mathematics', 'First Language English': 'english-language', 'Literature in English': 'english-literature', 'Biology': 'biology', 'Chemistry': 'chemistry', 'Physics': 'physics', 'Coordinated Science': 'coordinated-science', 'GCSE PE': 'physical-education', 'Computer Science': 'computer-science', 'Python': 'python', 'Design & Technology': 'design-and-technology', 'Geography': 'geography', 'History': 'history', 'Sociology': 'sociology', 'Music': 'music', 'Economics': 'economics', 'Business': 'business' };
 // Extra facts per subject the homepage card does not carry: the site's own name, where its pages live (to know "this page"),
 // more names students use, and the levels or tiers it covers.
 const SITE = {
@@ -99,12 +99,15 @@ const SITE = {
   biology: { site: 'Fresh Biology', prefix: ['subjects/biology/', 'subjects/biology.html'], aka: ['bio', 'biology', 'fresh biology', '0610'], levels: 'Cambridge IGCSE Biology 0610, Core or Extended (choose with the Core / Extended switch).' },
   chemistry: { site: 'Quilio Chemistry', prefix: ['subjects/chemistry/', 'subjects/chemistry.html'], aka: ['chem', 'chemistry', 'quilio', '0620'], levels: 'KS3, IGCSE 0620, AS Level and A Level, chosen with the stage tabs.' },
   physics: { site: 'Twistor Physics', prefix: ['subjects/physics/', 'subjects/physics.html'], aka: ['physics', 'phys', 'twistor', '0625'], levels: 'KS3, GCSE/IGCSE and A Level physics.' },
+  'physical-education': { site: 'Fresh PE', prefix: ['subjects/physical-education/', 'subjects/physical-education.html'], aka: ['pe', 'gcse pe', 'aqa pe', 'physical education', 'sport', 'sports science', '8582'], levels: 'AQA GCSE Physical Education 8582: notes, key terms, quizzes, exam questions and mock papers.' },
+  'coordinated-science': { site: 'IGCSE Coordinated Science', prefix: ['subjects/coordinated-science/'], aka: ['coordinated science', 'co-ordinated sciences', 'co-ordinated science', 'double award', 'combined science', 'coordsci', '0654'], levels: 'Cambridge IGCSE Co-ordinated Sciences (Double Award) 0654, Core or Extended (choose with the Core / Extended switch).' },
   'computer-science': { site: 'IGCSE Computer Science', prefix: ['subjects/igcse-cs/', 'subjects/computer-science.html'], aka: ['computer science', 'cs', 'computing', 'igcse computer science', '0478', 'algorithms', 'pseudocode', 'binary', 'logic gates'], levels: 'Cambridge IGCSE Computer Science 0478: notes, worked examples, exam questions and interactive tools.' },
   python: { site: 'PyQuest', prefix: ['subjects/pyquest/', 'subjects/python.html'], aka: ['python', 'pyquest', 'coding', 'programming', 'code', 'code lab'], levels: 'Python lessons, challenges and a browser-based Code Lab.' },
   'design-and-technology': { site: 'Blueprint', prefix: ['subjects/design-and-technology/'], aka: ['dt', 'd&t', 'd and t', 'design and technology', 'design technology', 'design tech', 'blueprint', 'rm revise', 'resistant materials', 'product design', '0445'], levels: 'Cambridge IGCSE 0445: the 2027 exam (Resistant Materials) or 2028–30 (Materials), chosen with the exam-year switch in the top bar.' },
   geography: { site: 'Fresh Geography', prefix: ['subjects/geography.html'], aka: ['geography', 'geog', 'geo', '0460'] },
   history: { site: 'The Gallery', prefix: ['subjects/history.html'], aka: ['history', 'hist', 'the gallery', '0470'] },
   sociology: { site: 'Fresh Sociology', prefix: ['subjects/sociology/', 'subjects/sociology.html'], aka: ['sociology', 'soc', 'socio', 'fresh sociology', '0495', '9699'], levels: 'KS3, IGCSE 0495, AS and A Level (9699), chosen with the stage tabs.' },
+  music: { site: 'Score Room', prefix: ['subjects/music/'], aka: ['music', 'igcse music', 'score room', 'listening', 'notation', 'composing', '0410'], levels: 'Cambridge IGCSE Music 0410: notation and theory chapters, a listening lab, exam-style practice and a score writer.' },
   economics: { site: 'EcBiz Economics', prefix: ['subjects/economics/', 'subjects/economics.html', 'subjects/economics-games.html'], aka: ['economics', 'econ', 'econs', 'eco', 'ecbiz economics', '0455'] },
   sat: { site: 'Fresh SAT', prefix: ['subjects/sat/'], aka: ['sat', 'digital sat', 'college board', 'bluebook', 'sat prep', 'test prep'], levels: 'The Digital SAT: Reading and Writing, and Math.' },
   business: { site: 'EcBiz Business', prefix: ['subjects/business/', 'subjects/business.html'], aka: ['business', 'business studies', 'biz', 'bs', 'ecbiz business', 'ecbiz', '0450', '0264'] },
@@ -131,6 +134,7 @@ const ROUTER = {
   sociology: ['subjects/sociology/js/app.js', 'subjects/sociology/index.html', 'subjects/sociology/data/tree.json'],
   'design-and-technology': ['subjects/design-and-technology/site/app.js', 'subjects/design-and-technology/site/practise.js', 'subjects/design-and-technology/site/revise.js', 'subjects/design-and-technology/site/mock.js', 'subjects/design-and-technology/index.html'],
   physics: ['subjects/physics/js/app.js', 'subjects/physics/index.html'],
+  music: ['subjects/music/app.js', 'subjects/music/index.html'],
 };
 const routerText = {};
 for (const [k, files] of Object.entries(ROUTER)) routerText[k] = files.map(read).join('\n');
@@ -170,6 +174,7 @@ const ctree = json('subjects/chemistry/data/tree.json');
 feature('chemistry', 'lessons', 'Lectures', C + '#chemistry', `Lectures for ${ctree.stages.map(s => s.label).join(', ')}, each with notes, a live model, key terms and questions.`, 'Tap Lectures, choose your stage with the tabs at the top, then a topic and a lecture. Answer the questions at the end and press Mark as done for +10 GIS Points.');
 for (const st of ctree.stages) feature('chemistry', 'lessons', `${st.label} Chemistry`, C + '#' + st.hash, `${st.sub}: ${st.topics.length} topics.`, `Open the ${st.label} tab in Lectures.`, { stage: st.label });
 feature('chemistry', 'practice', 'Lecture questions', C + '#chemistry', 'Every lecture ends with multiple-choice questions, calculations and written questions, checked on your device.', 'Open a lecture and scroll to its questions. A correct multiple-choice answer earns +3 GIS Points, a calculation +5 and a written answer with at least one mark +10.');
+feature('chemistry', 'practice', 'Guided practice', C + '#guided', 'Endless exam questions from the level and topics you choose, aimed at your weakest lectures. Written answers are marked point by point by the local AI on your device.', 'Open Lectures, then Guided practice. Download the local AI once to unlock it. Choose your level and topics on the right.');
 feature('chemistry', 'search', 'Search', C + '#chemistry', 'Search every lecture, concept and definition.', 'Use the search box in the top bar, or press / on a keyboard.');
 feature('chemistry', 'periodic', 'Periodic Table', C + '#periodic-table', 'An interactive periodic table with the facts for each element.', 'Tap the Periodic Table button in the top bar, then any element.');
 feature('chemistry', 'models', 'Simulations', C + '#simulations', 'Every live chemistry model on one page.', 'Open Simulations from the top bar and change the sliders.');
@@ -245,6 +250,15 @@ feature('design-and-technology', 'films', 'Films', D + '#films', 'Short narrated
 feature('design-and-technology', 'lab', 'Workshop', D + '#lab', 'Hands-on tools: sketching, projection, materials, joints, mechanisms, electronics and more.', 'Tap Workshop and pick a tool.');
 feature('design-and-technology', 'progress', 'Me', D + '#me', 'Your progress, syllabus checklist, challenge, leaderboard, shop and profile.', 'Tap Me.');
 feature('design-and-technology', 'search', 'Search', D + '#search', 'Search lessons, terms, questions and notes.', 'Press the Search button in the menu, or Ctrl+K or / on a keyboard.');
+// Music (Score Room): the pages along its top bar
+const MU = 'subjects/music/index.html';
+feature('music', 'lessons', 'Chapters', MU + '#home', 'Revision chapters for theory, listening and set knowledge, starting with staff notation and clefs.', 'Open Chapters and pick a chapter. Each has notes you can hear and questions with explanations.');
+feature('music', 'models', 'Explore', MU + '#explore', 'Interactive rooms: an instrument gallery, period rooms, an ensemble studio and a sheet music library.', 'Open Explore from the top bar and choose a room.');
+feature('music', 'lab', 'Listening lab', MU + '#lab', 'Train your ear on pitch, rhythm and harmony with recorded sounds.', 'Open Listening lab and choose an exercise.');
+feature('music', 'practice', 'Practice', MU + '#practice', 'Exam-style questions with explained answers.', 'Open Practice from the top bar.');
+feature('music', 'progress', 'Question Bank', MU + '#review', 'Your marks and past answers, kept on this device.', 'Open Question Bank to review what you have answered.');
+feature('music', 'models', 'Compose', MU + '#compose', 'Write and play back your own score.', 'Open Compose and add notes to the staff.');
+feature('music', 'mock', 'Exam prep', MU + '#exam', 'Exam preparation for Cambridge IGCSE Music 0410: listening practice with mark schemes.', 'Open Exam prep from the top bar.');
 const dtLabs = [...read('subjects/design-and-technology/site/labs.js').matchAll(/^page\('([a-z0-9-]+)', '((?:[^'\\]|\\.)*)', '((?:[^'\\]|\\.)*)', '([^']*)'/gm)].map(m => ({ name: m[1], title: m[2].replace(/\\'/g, "'"), desc: m[3].replace(/\\'/g, "'"), group: m[4] }));
 if (dtLabs.length < 10) throw new Error('DT labs: expected the page() list in labs.js');
 const DT_KIND = { sketch: 'diagrams', projection: 'diagrams', design: 'lab', success: 'mock', exam: 'mock', cheats: 'sheets', quiz: 'practice', written: 'written', progress: 'progress', syllabus: 'checklist', challenge: 'olympiad', leaderboard: 'games', shop: 'shop', profile: 'settings', admin: 'teach', privacy: 'settings' };
@@ -268,6 +282,7 @@ feature('mathematics', 'lessons', 'MathQuest', 'subjects/mathquest/index.html', 
 feature('mathematics', 'olympiad', 'Vertex Maths', 'subjects/vertex-maths/index.html', 'Competition maths (AMC, AIME, UKMT, IMO) with narrated video lessons, typed-answer practice, an adaptive level test, contest problems and a Maths Lab.', 'Open Vertex Maths, take the level test or pick a topic.');
 feature('computer-science', 'lessons', 'PyQuest · IGCSE Computer Science', 'subjects/pyquest/index.html#igcse', 'The 0478 syllabus with topic notes, worked examples and exam practice, plus Python lessons and a Code Lab.', 'Open PyQuest. IGCSE topics are under IGCSE; Python lessons have three coding exercises each.');
 feature('computer-science', 'practice', 'Python lessons', 'subjects/python.html', 'Learn Python with PyQuest lessons and a browser-based coding lab.', 'Open Python and start the first lesson.');
+feature('computer-science', 'practice', 'Guided practice · IGCSE Computer Science', 'subjects/igcse-cs/index.html#/guided', 'Endless questions from the topics you choose, aimed at your weakest lessons. Written answers are marked by the local AI on your device.', 'Open IGCSE Computer Science, then Guided practice in the top bar. Download the local AI once to unlock it.');
 feature('english-language', 'lessons', 'English Studio', 'subjects/english-language.html', 'Original questions, a timed writing workspace and guided feedback for First Language English.', 'Open English Studio and pick a skill.');
 feature('english-language', 'practice', 'English practice', 'subjects/english-language.html#practice', 'Practice questions and a writing workspace.', 'Open the practice area, write a response and mark it reviewed for +10 GIS Points.');
 feature('english-language', 'lab', 'Reading Lab', 'subjects/english-reading-lab.html', 'Annotate an original passage and answer questions on it.', 'Open the Reading Lab.');

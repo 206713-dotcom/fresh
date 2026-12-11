@@ -1,0 +1,217 @@
+{
+  "schema": 1,
+  "video_id": "VID_U1_0101",
+  "scenes": {
+    "1": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Factors are limited",
+              "s": "only so much flour, staff time and one oven",
+              "tag": "limit",
+              "c": "warn"
+            },
+            {
+              "l": "Maya must choose",
+              "s": "she cannot bake everything",
+              "tag": "choice",
+              "c": "accent"
+            },
+            {
+              "l": "Next best alternative forgone",
+              "s": "that forgone option is the opportunity cost",
+              "tag": "cost",
+              "c": "bad"
+            }
+          ],
+          "note": "Opportunity cost is never the thing you chose, it is the value of what you gave up"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Sourdough batch",
+              "v": 240,
+              "c": "accent",
+              "hl": true,
+              "sub": "the option she chose"
+            },
+            {
+              "l": "Ciabatta batch",
+              "v": 150,
+              "c": "warn",
+              "sub": "next best alternative"
+            }
+          ],
+          "prefix": "£",
+          "ref": {
+            "v": 150,
+            "l": "Opportunity cost"
+          },
+          "note": "Opportunity cost is £150, the forgone ciabatta, not the £240 she earned"
+        }
+      }
+    },
+    "3": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Land: natural resources",
+              "s": "the wheat fields that grew Maya's flour",
+              "c": "good"
+            },
+            {
+              "l": "Labour: human effort",
+              "s": "Maya and her two bakers",
+              "c": "accent"
+            },
+            {
+              "l": "Capital: man-made resources",
+              "s": "the ovens, the mixers, the money that bought them",
+              "c": "warn"
+            },
+            {
+              "l": "Enterprise: risk taking",
+              "s": "organises the other three into one productive plan",
+              "c": "accent2"
+            }
+          ],
+          "note": "Business activity combines all four factors of production"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "£300",
+              "l": "Batch revenue",
+              "s": "100 loaves at £3.00",
+              "c": "accent"
+            },
+            {
+              "v": "£60",
+              "l": "Bought-in ingredients",
+              "s": "flour, yeast, packaging",
+              "c": "bad"
+            },
+            {
+              "v": "£240",
+              "l": "Added value",
+              "s": "£300 minus £60",
+              "c": "good"
+            }
+          ],
+          "note": "Wages are not deducted"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Batch figures",
+            {
+              "h": "Before",
+              "c": "muted"
+            },
+            {
+              "h": "After the brand and recipe",
+              "c": "good"
+            }
+          ],
+          "rows": [
+            {
+              "l": "Price per loaf",
+              "cells": [
+                "£3.00",
+                {
+                  "t": "£3.20",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Batch revenue",
+              "cells": [
+                "£300",
+                {
+                  "t": "£320",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Bought-in ingredients",
+              "cells": [
+                "£60",
+                "£60"
+              ]
+            },
+            {
+              "l": "Added value",
+              "cells": [
+                {
+                  "t": "£240",
+                  "c": "accent"
+                },
+                {
+                  "t": "£260",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "Nicer packaging and cheaper suppliers push the same gap even wider"
+        }
+      },
+      "layout": "full"
+    },
+    "8": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "Dawn",
+              "l": "Accepts an opportunity cost",
+              "s": "chooses her bake from limited options",
+              "c": "warn"
+            },
+            {
+              "when": "Morning",
+              "l": "Combines the four factors",
+              "s": "land, labour, capital, enterprise",
+              "c": "accent"
+            },
+            {
+              "when": "Afternoon",
+              "l": "Baked, branded, priced",
+              "s": "the loaves are ready",
+              "c": "accent2"
+            },
+            {
+              "when": "Evening",
+              "l": "Added value realised",
+              "s": "the takings show what she created",
+              "c": "good"
+            }
+          ],
+          "note": "That single day is business activity from start to finish"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

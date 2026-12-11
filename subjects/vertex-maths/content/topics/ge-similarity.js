@@ -411,7 +411,7 @@ export default {
       make(r) {
         const a = r.int(2, 9), b = r.int(2, 9), m = r.int(2, 6);
         const de = a * m, bc = (a + b) * m;
-        const [A, B, C] = r.pick(NAMES), [D, E] = r.pick([['D', 'E'], ['M', 'N'], ['S', 'T'], ['U', 'V']]);
+        const [A, B, C] = r.pick(NAMES), [D, E] = r.pick([['D', 'E'], ['M', 'N'], ['S', 'T'], ['U', 'V']].filter(p => !p.includes(C)));
         const kind = r.pick(['BC', 'DE', 'DB']);
         const [pA, pB, pC, pD, pE] = parallelTri(a / (a + b));
         const lab = {AD: `$${a}$`, DB: kind === 'DB' ? '$x$' : `$${b}$`, DE: kind === 'DE' ? '$x$' : `$${de}$`, BC: kind === 'BC' ? '$x$' : `$${bc}$`};
@@ -441,6 +441,7 @@ export default {
         let p = r.int(1, 5), q = r.int(2, 7);
         if (p === q) q++;
         const g = gcd(p, q); p /= g; q /= g;
+        if (p > q) [p, q] = [q, p];                     // p : q is smaller : larger
         const m = r.int(1, 6);
         const kind = r.pick(['area', 'volume', 'back']);
         if (kind === 'area') {

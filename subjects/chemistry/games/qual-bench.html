@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Qual Bench · Quilio Games | Fresh</title>
+<link rel="icon" href="../../../fresh.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Qual Bench: identify an unknown salt with the Cambridge IGCSE 0620 tests for ions. Only syllabus tests and observations. */
+:root{
+  --bg:#0b161b; --panel:#112128; --panel2:#162a32; --line:#22404a; --line2:#2d5360; --ink:#e3eeec; --dim:#8aa5a4;
+  --amber:#f4ad4b; --cyan:#74d8e4; --red:#ff6f61; --ok:#86e094;
+  --f-disp:"Chakra Petch","Segoe UI",sans-serif; --f-body:"IBM Plex Sans",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+[hidden]{display:none!important}
+body{font-family:var(--f-body);font-size:15.5px;line-height:1.5;
+  background-image:radial-gradient(ellipse 90% 60% at 50% -10%,rgba(116,216,228,.10),transparent 70%),
+    linear-gradient(rgba(34,64,74,.55) 1px,transparent 1px),linear-gradient(90deg,rgba(34,64,74,.55) 1px,transparent 1px);
+  background-size:100% 100%,34px 34px,34px 34px;background-attachment:fixed}
+.wrap{max-width:1020px;margin:0 auto;padding-block:16px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+.topnav{display:flex;gap:8px;flex-wrap:wrap;font-size:13.5px}
+.topnav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 14px}
+.topnav a:hover{border-color:var(--cyan)}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;padding-bottom:4px}
+h1{font-family:var(--f-disp);font-weight:700;font-size:34px;margin:0;letter-spacing:.04em;text-transform:uppercase;line-height:1}
+h1 small{display:block;font-family:var(--f-body);font-size:14px;font-weight:400;color:var(--dim);letter-spacing:0;text-transform:none;margin-top:8px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 14px;min-width:74px}
+.stat b{font-family:var(--f-mono);font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.stat.sc b{color:var(--amber)}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:840px){.grid{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}}
+.panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0;
+  box-shadow:0 10px 30px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.04)}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:600}
+.ph b{color:var(--cyan);font-weight:500;letter-spacing:.06em}
+.case{font-size:15px;color:var(--ink)}
+.case b{color:var(--amber);font-weight:600}
+.meter{height:9px;background:#0a1519;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--amber));border-radius:6px;transition:width .45s}
+
+/* bench: tube + burner + indicators */
+.bench{position:relative;display:grid;grid-template-columns:auto auto 1fr;gap:14px;align-items:end;padding:14px;border-radius:12px;
+  background:radial-gradient(ellipse 80% 70% at 35% 30%,rgba(116,216,228,.08),transparent 70%),#0a151a;border:1px solid var(--line)}
+.bench::after{content:"";position:absolute;left:10px;right:10px;bottom:12px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+.rackTube{position:relative;width:96px}
+.rackTube svg{display:block;width:96px;height:auto}
+.drop{position:absolute;left:50%;top:0;width:8px;height:12px;margin-left:-4px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;opacity:0;pointer-events:none}
+.drop.go{animation:drop .5s cubic-bezier(.5,0,1,1)}
+@keyframes drop{0%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(88px)}}
+.burner svg{display:block;width:78px;height:auto}
+.fl{transform-origin:40px 92px;animation:flick 1.6s ease-in-out infinite}
+@keyframes flick{0%,100%{transform:scale(1,1)}35%{transform:scale(.96,1.05)}70%{transform:scale(1.03,.97)}}
+.indic{display:flex;gap:14px;align-items:flex-end;justify-content:flex-end;flex-wrap:wrap}
+.ind{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;color:var(--dim);text-align:center;line-height:1.2}
+.ind svg{display:block;width:34px;height:70px}
+@media(max-width:560px){.bench{grid-template-columns:auto auto;justify-content:center;gap:18px 28px}.indic{grid-column:1/-1;justify-content:center;gap:24px}}
+.ind svg *{transition:fill .6s}
+.readout{background:#08121a;border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:10px;padding:12px 14px;font-size:15.5px;min-height:76px}
+.readout .t{color:var(--cyan);font-size:12px;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:4px;font-weight:600}
+.readout .idle{color:var(--dim)}
+.bub{animation:bub 1.4s ease-in infinite}
+@keyframes bub{0%{transform:translateY(0);opacity:.9}100%{transform:translateY(-70px);opacity:0}}
+
+/* reagent rack */
+.rack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:540px){.rack{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rg{grid-column:1/-1;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:600;margin-top:4px;display:flex;align-items:center;gap:10px}
+.rg::after{content:"";flex:1;height:1px;background:var(--line)}
+.rbtn{all:unset;box-sizing:border-box;cursor:pointer;position:relative;background:linear-gradient(180deg,#1a313a,#152830);border:1px solid var(--line);border-radius:10px;padding:10px 11px 10px 30px;
+  display:flex;flex-direction:column;gap:3px;min-height:62px;transition:border-color .15s,transform .15s;min-width:0}
+.rbtn::before{content:"";position:absolute;left:11px;top:13px;width:9px;height:24px;border-radius:2px 2px 5px 5px;background:var(--bc,#cfe8f0);opacity:.85;box-shadow:inset -2px 0 0 rgba(0,0,0,.18)}
+.rbtn:hover{border-color:var(--cyan);transform:translateY(-1px)}
+.rbtn:active{transform:translateY(0)}
+.rbtn:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.rbtn .r{font-family:var(--f-mono);font-size:13.5px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.rbtn .d{font-size:12.5px;color:var(--dim);line-height:1.3}
+.rbtn.used{border-color:#2f6a4e}
+.rbtn.used .r::after{content:" ✓";color:var(--ok)}
+.rbtn[disabled]{opacity:.35;cursor:not-allowed;transform:none}
+sub{font-size:.72em} sup{font-size:.68em}
+.free{all:unset;cursor:pointer;font-size:14px;color:var(--cyan);border:1px dashed var(--line2);border-radius:10px;padding:9px;text-align:center}
+.free:hover{background:rgba(116,216,228,.06)}
+.free:focus-visible{outline:2px solid var(--amber)}
+
+/* notebook */
+.tbl{overflow:auto;max-height:290px;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);background:#14272f;position:sticky;top:0;font-weight:600}
+td:nth-child(2){font-family:var(--f-mono);font-size:13.5px;color:var(--cyan)}
+td.num{font-family:var(--f-mono);color:var(--dim);width:28px}
+tbody tr:last-child td{border-bottom:0}
+.empty{color:var(--dim);font-style:italic}
+
+/* deduction */
+.mxl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:600}
+.mxrow{display:flex;flex-wrap:wrap;gap:7px}
+.chip{all:unset;cursor:pointer;font-family:var(--f-mono);font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#14272f;min-width:40px;text-align:center;transition:all .15s}
+.chip:hover{border-color:var(--line2)}
+.chip:focus-visible{outline:2px solid var(--amber)}
+.chip.no{color:var(--dim);text-decoration:line-through;opacity:.45}
+.chip.yes{border-color:var(--amber);color:var(--amber);background:rgba(244,173,75,.12)}
+.hint{font-size:14px;color:var(--dim);margin:0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{all:unset;cursor:pointer;font-family:var(--f-disp);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:15px;padding:10px 18px;border-radius:10px;
+  background:linear-gradient(180deg,#ffc06a,var(--amber));color:#1a1205;box-shadow:0 6px 18px rgba(244,173,75,.25);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)} .btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2);box-shadow:none}
+.btn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.msg{font-size:14px;color:var(--red)}
+.res{border:1px solid #2f6a4e;border-radius:12px;padding:14px;background:rgba(134,224,148,.06);display:flex;flex-direction:column;gap:8px}
+.res h3{font-family:var(--f-disp);font-size:24px;margin:0;letter-spacing:.04em;color:var(--ok)}
+.res .fx{font-family:var(--f-mono);font-size:17px;color:var(--amber)}
+.res ul{margin:0;padding-left:20px;font-size:14.5px}
+
+/* flame drill */
+.drill{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.drill .burner svg{width:96px}
+@media(prefers-reduced-motion:reduce){.drop.go,.bub,.fl{animation:none}}
+</style>
+</head><body>
+<div class="wrap">
+  <nav class="topnav" aria-label="Back"><a href="./">← All games</a><a href="../index.html#chemistry">Quilio Chemistry</a></nav>
+  <header>
+    <h1>Qual Bench<small>Identify the unknown salt with the IGCSE tests for ions.</small></h1>
+    <div class="stats">
+      <div class="stat"><b id="sCase">#001</b><span>Case</span></div>
+      <div class="stat"><b id="sTests">0</b><span>Tests</span></div>
+      <div class="stat sc"><b id="sScore">0</b><span>Score</span></div>
+      <div class="stat"><b id="sRank">Lab Rat</b><span>Rank</span></div>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="ph"><span>Unknown salt</span><b id="sampleTxt">12 tests left</b></div>
+      <div class="case">It contains <b>one cation</b> and <b>one anion</b> from the list below. Each test uses some of the sample.</div>
+      <div class="meter"><i id="sampleBar" style="width:100%"></i></div>
+
+      <div class="bench">
+        <div class="rackTube" aria-label="test tube">
+          <i class="drop" id="drop"></i>
+          <svg viewBox="0 0 90 230">
+            <defs>
+              <clipPath id="tclip"><path d="M26 22 V184 a19 19 0 0 0 38 0 V22 Z"/></clipPath>
+              <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".22" stop-color="#fff" stop-opacity=".05"/><stop offset=".75" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".16"/></linearGradient>
+              <linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".0"/><stop offset=".7" stop-color="#000" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>
+              <linearGradient id="cloudG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>
+              <pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".9" fill="#000" opacity=".18"/><circle cx="4.5" cy="4" r=".7" fill="#fff" opacity=".22"/></pattern>
+              <mask id="cloudM"><rect x="0" y="0" width="90" height="230" fill="url(#cloudG)"/></mask>
+            </defs>
+            <ellipse cx="45" cy="214" rx="26" ry="4" fill="#000" opacity=".35"/>
+            <g clip-path="url(#tclip)">
+              <rect x="20" y="0" width="50" height="230" fill="#0d1d23"/>
+              <rect id="liq" x="20" y="96" width="50" height="134" fill="#dfe9ee" opacity=".45" style="transition:fill .6s,opacity .6s"/>
+              <rect id="cloud" x="20" y="96" width="50" height="134" fill="#fff" mask="url(#cloudM)" opacity="0" style="transition:opacity .9s"/>
+              <rect id="topLayer" x="20" y="96" width="50" height="8" fill="transparent" style="transition:fill .9s"/>
+              <g id="pptG" style="transition:transform .9s ease-out;transform:translateY(40px)">
+                <path id="ppt" d="M20 172 Q45 164 70 172 V230 H20Z" fill="transparent" style="transition:fill .5s"/>
+                <path id="pptGrain" d="M20 172 Q45 164 70 172 V230 H20Z" fill="url(#grain)" opacity="0"/>
+              </g>
+              <ellipse id="menis" cx="45" cy="96" rx="19" ry="2.6" fill="#fff" opacity=".35"/>
+              <rect x="20" y="0" width="50" height="230" fill="url(#shade)"/>
+              <g id="bubbles" opacity="0">
+                <circle class="bub" cx="35" cy="196" r="2.6" fill="none" stroke="#eef9ff" stroke-width="1.1"/>
+                <circle class="bub" cx="50" cy="190" r="2" fill="none" stroke="#eef9ff" stroke-width="1.1" style="animation-delay:.35s"/>
+                <circle class="bub" cx="43" cy="198" r="3" fill="none" stroke="#eef9ff" stroke-width="1.1" style="animation-delay:.7s"/>
+                <circle class="bub" cx="56" cy="194" r="1.8" fill="none" stroke="#eef9ff" stroke-width="1.1" style="animation-delay:1.05s"/>
+                <circle class="bub" cx="30" cy="192" r="1.6" fill="none" stroke="#eef9ff" stroke-width="1.1" style="animation-delay:.2s"/>
+              </g>
+            </g>
+            <path d="M26 22 V184 a19 19 0 0 0 38 0 V22" fill="url(#glass)"/>
+            <path d="M26 22 V184 a19 19 0 0 0 38 0 V22" fill="none" stroke="#b6d8de" stroke-width="2.2" stroke-opacity=".85"/>
+            <path d="M31 30 V178" stroke="#fff" stroke-opacity=".38" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="45" cy="22" rx="21" ry="4" fill="none" stroke="#cfe6ea" stroke-width="2.4"/>
+          </svg>
+        </div>
+        <div class="burner" aria-label="Bunsen burner">
+          <svg viewBox="0 0 80 190" id="burner">
+            <defs>
+              <linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#5d6b70"/><stop offset=".35" stop-color="#b9c6ca"/><stop offset=".6" stop-color="#7d8b90"/><stop offset="1" stop-color="#3f4a4e"/></linearGradient>
+              <radialGradient id="outerG" cx="50%" cy="85%" r="75%"><stop id="o0" offset="0" stop-color="#9ec3ff" stop-opacity=".9"/><stop id="o1" offset="1" stop-color="#4a6fd1" stop-opacity="0"/></radialGradient>
+              <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop id="g0" offset="0" stop-color="#9ec3ff" stop-opacity=".35"/><stop offset="1" stop-color="#9ec3ff" stop-opacity="0"/></radialGradient>
+            </defs>
+            <ellipse id="halo" cx="40" cy="60" rx="38" ry="46" fill="url(#glow)" opacity=".4" style="transition:opacity .4s"/>
+            <g class="fl">
+              <path id="outer" d="M40 6 C50 28 60 44 58 66 C56 84 48 94 40 94 C32 94 24 84 22 66 C20 44 30 28 40 6Z" fill="url(#outerG)" opacity=".55" style="transition:opacity .4s"/>
+              <path d="M40 48 C45 60 48 70 47 80 C46 88 43 93 40 93 C37 93 34 88 33 80 C32 70 35 60 40 48Z" fill="#5f8cff" opacity=".75"/>
+            </g>
+            <g id="wire" opacity="0" style="transition:opacity .3s">
+              <path d="M78 40 L48 66" stroke="#c9b48a" stroke-width="2"/>
+              <circle cx="46" cy="68" r="4" fill="none" stroke="#e8d3a2" stroke-width="2"/>
+            </g>
+            <rect x="32" y="94" width="16" height="72" rx="2" fill="url(#metal)"/>
+            <rect x="30" y="92" width="20" height="5" rx="1.5" fill="url(#metal)"/>
+            <rect x="34" y="140" width="12" height="7" rx="1" fill="#2a3438"/>
+            <path d="M14 166 H66 L72 180 H8Z" fill="url(#metal)"/>
+            <rect x="8" y="179" width="64" height="5" rx="1.5" fill="#3f4a4e"/>
+            <path d="M48 160 h18" stroke="#b44a3a" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="indic">
+          <div class="ind"><svg viewBox="0 0 34 70" aria-hidden="true"><rect x="10" y="4" width="14" height="52" rx="1.5" fill="#efe9dc"/><rect id="litmus" x="10" y="26" width="14" height="30" rx="1.5" fill="#d9534f"/><path d="M10 26 h14" stroke="#000" stroke-opacity=".15"/></svg>damp red<br>litmus</div>
+          <div class="ind"><svg viewBox="0 0 34 70" aria-hidden="true"><defs><clipPath id="lc"><path d="M9 6 V56 a8 8 0 0 0 16 0 V6Z"/></clipPath></defs><g clip-path="url(#lc)"><rect id="lime" x="5" y="28" width="24" height="44" fill="#d6e8ee" opacity=".45"/></g><path d="M9 6 V56 a8 8 0 0 0 16 0 V6" fill="none" stroke="#b6d8de" stroke-width="1.6"/><path d="M12 10 V54" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/></svg>limewater</div>
+          <div class="ind"><svg viewBox="0 0 34 70" aria-hidden="true"><defs><clipPath id="mc"><path d="M9 6 V56 a8 8 0 0 0 16 0 V6Z"/></clipPath></defs><g clip-path="url(#mc)"><rect id="mno4" x="5" y="28" width="24" height="44" fill="#8b2d9c" opacity=".9"/></g><path d="M9 6 V56 a8 8 0 0 0 16 0 V6" fill="none" stroke="#b6d8de" stroke-width="1.6"/><path d="M12 10 V54" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/></svg>KMnO₄</div>
+        </div>
+      </div>
+      <div class="readout" id="readout"><span class="t">Result</span><span class="idle">Pick a test from the rack.</span></div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><span>Tests</span></div>
+      <div class="rack" id="rack"></div>
+      <button class="free" id="lookBtn" type="button">Look at the sample (free)</button>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><span>Notebook</span><b id="nbCount">0 results</b></div>
+      <div class="tbl"><table><thead><tr><th>#</th><th>Test</th><th>Observation</th></tr></thead><tbody id="nb"><tr><td colspan="3" class="empty">Nothing yet.</td></tr></tbody></table></div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><span>Your answer</span><b>tap: ✗ → ✓ → clear</b></div>
+      <span class="mxl">Cation</span><div class="mxrow" id="mxC"></div>
+      <span class="mxl">Anion</span><div class="mxrow" id="mxA"></div>
+      <p class="hint">Tick one cation and one anion. Fewer tests, more points. A wrong guess costs 300.</p>
+      <div class="actions"><button class="btn" id="submit" type="button">Identify</button><button class="btn ghost" id="skip" type="button">New salt</button><span class="msg" id="msg"></span></div>
+      <div id="result"></div>
+    </div>
+
+    <div class="panel" style="grid-column:1/-1">
+      <div class="ph"><span>Flame test drill</span><b id="fdStat">streak 0 · best 0</b></div>
+      <div class="drill">
+        <div class="burner"><svg viewBox="0 0 80 190" aria-label="flame">
+          <defs><radialGradient id="dG" cx="50%" cy="85%" r="75%"><stop id="d0" offset="0" stop-color="#9ec3ff" stop-opacity=".95"/><stop id="d1" offset="1" stop-color="#4a6fd1" stop-opacity="0"/></radialGradient>
+            <radialGradient id="dglow" cx="50%" cy="50%" r="50%"><stop id="dg0" offset="0" stop-color="#9ec3ff" stop-opacity=".4"/><stop offset="1" stop-color="#9ec3ff" stop-opacity="0"/></radialGradient></defs>
+          <ellipse cx="40" cy="60" rx="38" ry="46" fill="url(#dglow)"/>
+          <g class="fl"><path d="M40 6 C50 28 60 44 58 66 C56 84 48 94 40 94 C32 94 24 84 22 66 C20 44 30 28 40 6Z" fill="url(#dG)"/>
+            <path d="M40 48 C45 60 48 70 47 80 C46 88 43 93 40 93 C37 93 34 88 33 80 C32 70 35 60 40 48Z" fill="#5f8cff" opacity=".75"/></g>
+          <rect x="32" y="94" width="16" height="72" rx="2" fill="url(#metal)"/><rect x="30" y="92" width="20" height="5" rx="1.5" fill="url(#metal)"/>
+          <path d="M14 166 H66 L72 180 H8Z" fill="url(#metal)"/><rect x="8" y="179" width="64" height="5" rx="1.5" fill="#3f4a4e"/></svg></div>
+        <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+          <p class="hint">Which ion gives this flame colour?</p>
+          <div class="mxrow" id="fdBtns"></div>
+          <div class="msg" id="fdMsg" style="color:var(--dim);min-height:1.5em"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ---------- ions (Cambridge IGCSE 0620 tests for ions) ----------
+const CAT={NH4:{s:'NH4',q:1,n:'ammonium'},Ca:{s:'Ca',q:2,n:'calcium'},Cr:{s:'Cr',q:3,n:'chromium(III)'},Cu:{s:'Cu',q:2,n:'copper(II)'},
+ Fe2:{s:'Fe',q:2,n:'iron(II)'},Fe3:{s:'Fe',q:3,n:'iron(III)'},Zn:{s:'Zn',q:2,n:'zinc'},Al:{s:'Al',q:3,n:'aluminium'},
+ Li:{s:'Li',q:1,n:'lithium'},Na:{s:'Na',q:1,n:'sodium'},K:{s:'K',q:1,n:'potassium'},Ba:{s:'Ba',q:2,n:'barium'}};
+const AN={CO3:{s:'CO3',q:2,n:'carbonate'},Cl:{s:'Cl',q:1,n:'chloride'},Br:{s:'Br',q:1,n:'bromide'},I:{s:'I',q:1,n:'iodide'},
+ NO3:{s:'NO3',q:1,n:'nitrate'},SO4:{s:'SO4',q:2,n:'sulfate'},SO3:{s:'SO3',q:2,n:'sulfite'}};
+const POLY=new Set(['NH4','CO3','NO3','SO4','SO3']);
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const sub=s=>s.replace(/(\d+)/g,'<sub>$1</sub>');
+const ionH=(s,q,neg)=>`${sub(s)}<sup>${q>1?q:''}${neg?'−':'+'}</sup>`;
+const catH=k=>ionH(CAT[k].s,CAT[k].q,false), anH=k=>ionH(AN[k].s,AN[k].q,true);
+function formula(c,a){const C=CAT[c],A=AN[a],g=gcd(C.q,A.q),nc=A.q/g,na=C.q/g;
+  const p=(s,n)=>n===1?sub(s):POLY.has(s)?`(${sub(s)})<sub>${n}</sub>`:sub(s)+`<sub>${n}</sub>`;return p(C.s,nc)+p(A.s,na);}
+const nameOf=(c,a)=>`${CAT[c].n} ${AN[a].n}`;
+const INSOL=new Set(['Ca|CO3','Ba|CO3','Cu|CO3','Zn|CO3','Fe2|CO3','Ca|SO3','Ba|SO3','Zn|SO3','Fe2|SO3','Ba|SO4']);
+const CKEYS=Object.keys(CAT),AKEYS=Object.keys(AN);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+const SOLCOL={Cu:['blue','#3f8fe0'],Fe2:['pale green','#b4dc96'],Fe3:['yellow-brown','#d39436'],Cr:['green','#3c8c55']};
+const C={white:'#f3f2ec',lblue:'#8fc6f3',green:'#5b8a3e',gg:'#6f8a6a',rbrown:'#a2401d',crgreen:'#3f7a48',cream:'#efe1ae',yellow:'#f2d034',dblue:'#2240c0'};
+const FLAME={Li:['red','#ff2a4a'],Na:['yellow','#ffc400'],K:['lilac','#c58dff'],Ca:['orange-red','#ff5a1f'],Ba:['light green','#a8ea6c'],Cu:['blue-green','#2fd6a8']};
+const P='precipitate';
+
+// ---------- tests: each gives the IGCSE observation and what the bench shows ----------
+const TESTS=[
+ {id:'naoh',g:'Cation',r:'NaOH(aq)',d:'a few drops',bc:'#e8f3f6',run:c=>{
+   const m={Al:['White',C.white],Ca:['White',C.white],Zn:['White',C.white],Cr:['Green',C.crgreen],Cu:['Light blue',C.lblue],Fe2:['Green',C.green],Fe3:['Red-brown',C.rbrown]}[c];
+   return m?{obs:`${m[0]} ${P}.`,tube:{ppt:m[1]}}:{obs:`No ${P}.`}; }},
+ {id:'naohx',g:'Cation',r:'NaOH(aq)',d:'in excess',bc:'#e8f3f6',run:c=>{
+   if(c==='Al'||c==='Zn') return {obs:`White ${P}, dissolves in excess to give a colourless solution.`,tube:{}};
+   if(c==='Cr') return {obs:`Green ${P}, dissolves in excess.`,tube:{liq:'#3f9a5a'}};
+   const m={Ca:['White',C.white],Cu:['Light blue',C.lblue],Fe2:['Green',C.green],Fe3:['Red-brown',C.rbrown]}[c];
+   return m?{obs:`${m[0]} ${P}, insoluble in excess.`,tube:{ppt:m[1]}}:{obs:`No ${P}.`}; }},
+ {id:'nh3',g:'Cation',r:'NH3(aq)',d:'a few drops',bc:'#e3f0ff',run:c=>{
+   const m={Al:['White',C.white],Zn:['White',C.white],Cr:['Grey-green',C.gg],Cu:['Light blue',C.lblue],Fe2:['Green',C.green],Fe3:['Red-brown',C.rbrown]}[c];
+   if(m) return {obs:`${m[0]} ${P}.`,tube:{ppt:m[1]}};
+   if(c==='Ca') return {obs:`No ${P}, or a very slight white ${P}.`,tube:{ppt:C.white,small:1}};
+   return {obs:`No ${P}.`}; }},
+ {id:'nh3x',g:'Cation',r:'NH3(aq)',d:'in excess',bc:'#e3f0ff',run:c=>{
+   if(c==='Cu') return {obs:`Light blue ${P}, dissolves in excess to give a dark blue solution.`,tube:{liq:C.dblue}};
+   if(c==='Zn') return {obs:`White ${P}, dissolves in excess to give a colourless solution.`,tube:{}};
+   const m={Al:['White',C.white],Cr:['Grey-green',C.gg],Fe2:['Green',C.green],Fe3:['Red-brown',C.rbrown]}[c];
+   if(m) return {obs:`${m[0]} ${P}, insoluble in excess.`,tube:{ppt:m[1]}};
+   if(c==='Ca') return {obs:`No ${P}, or a very slight white ${P}.`,tube:{ppt:C.white,small:1}};
+   return {obs:`No ${P}.`}; }},
+ {id:'flame',g:'Cation',r:'Flame test',d:'sample on a wire loop',bc:'#ffb36b',run:c=>{
+   const f=FLAME[c]; return f?{obs:`${f[0][0].toUpperCase()+f[0].slice(1)} flame.`,flame:f}:{obs:'No flame colour.',flame:null}; }},
+ {id:'nh4',g:'Cation',r:'NaOH(aq), warm',d:'test the gas with litmus',bc:'#e8f3f6',run:c=>{
+   if(c==='NH4') return {obs:'Gas turns damp red litmus blue (ammonia).',tube:{bub:1},ind:{litmus:'blue'}};
+   return {obs:'No ammonia. Litmus stays red.',ind:{litmus:'red'}}; }},
+ {id:'agno3',g:'Anion',r:'HNO3 + AgNO3(aq)',d:'acidify, add silver nitrate',bc:'#f1f1f1',run:(c,a)=>{
+   const m={Cl:['White',C.white],Br:['Cream',C.cream],I:['Yellow',C.yellow]}[a];
+   if(m) return {obs:`${m[0]} ${P}.`,tube:{ppt:m[1]}};
+   if(a==='CO3') return {obs:`Fizzing when acid added. No ${P}.`,tube:{bub:1}};
+   return {obs:`No ${P}.`}; }},
+ {id:'ba',g:'Anion',r:'HNO3 + Ba(NO3)2(aq)',d:'acidify, add barium nitrate',bc:'#f1f1f1',run:(c,a)=>{
+   if(a==='SO4') return {obs:`White ${P}.`,tube:{ppt:C.white}};
+   if(a==='CO3') return {obs:`Fizzing when acid added. No ${P}.`,tube:{bub:1}};
+   return {obs:`No ${P}.`}; }},
+ {id:'acid',g:'Anion',r:'Dilute HCl',d:'test the gas with limewater',bc:'#f6f0d8',run:(c,a)=>{
+   if(a==='CO3') return {obs:'Effervescence. Gas turns limewater milky (carbon dioxide).',tube:{bub:1},ind:{lime:'milky'}};
+   if(a==='SO3') return {obs:'Effervescence.',tube:{bub:1}};
+   return {obs:'No effervescence.',ind:{lime:'clear'}}; }},
+ {id:'al',g:'Anion',r:'NaOH + Al foil, warm',d:'test the gas with litmus',bc:'#d9dee0',run:(c,a)=>{
+   if(a==='NO3'||c==='NH4') return {obs:'Gas turns damp red litmus blue (ammonia).',tube:{bub:1},ind:{litmus:'blue'}};
+   return {obs:'No ammonia. Litmus stays red.',ind:{litmus:'red'}}; }},
+ {id:'kmno4',g:'Anion',r:'Acidified KMnO4(aq)',d:'add a small volume',bc:'#9b3bb0',run:(c,a)=>{
+   if(a==='SO3'||a==='I'||c==='Fe2') return {obs:'Purple to colourless.',ind:{mno4:'clear'}};
+   return {obs:'Stays purple.',ind:{mno4:'purple'}}; }},
+];
+const RLABEL=r=>r.replace(/([A-Za-z\)])(\d+)/g,'$1<sub>$2</sub>');
+
+// ---------- state ----------
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MAXT=12;
+let S={caseNo:0,score:0,cat:null,an:null,left:MAXT,tests:0,log:[],wrong:0,done:false,mxC:{},mxA:{},solved:0};
+try{const b=JSON.parse(localStorage.getItem('qualbench')||'null');if(b){S.score=b.score||0;S.caseNo=b.caseNo||0;S.solved=b.solved||0;}}catch(e){}
+const save=()=>{try{localStorage.setItem('qualbench',JSON.stringify({score:S.score,caseNo:S.caseNo,solved:S.solved}));}catch(e){}};
+const RANKS=[[0,'Lab Rat'],[1500,'Technician'],[4000,'Analyst'],[8000,'Senior Analyst'],[14000,'Chief Chemist']];
+const rank=()=>RANKS.filter(r=>S.score>=r[0]).pop()[1];
+
+function stats(){
+  $('sCase').textContent='#'+String(S.caseNo).padStart(3,'0');$('sTests').textContent=S.tests;$('sScore').textContent=S.score;$('sRank').textContent=rank();
+  $('sampleTxt').textContent=S.left+(S.left===1?' test left':' tests left');$('sampleBar').style.width=(S.left/MAXT*100)+'%';
+}
+function buildRack(){
+  const rack=$('rack');rack.innerHTML='';let g='';
+  TESTS.forEach(t=>{
+    if(t.g!==g){g=t.g;const h=document.createElement('div');h.className='rg';h.textContent=g==='Cation'?'Cation tests':'Anion tests';rack.appendChild(h);}
+    const b=document.createElement('button');b.type='button';b.className='rbtn';b.id='t_'+t.id;b.style.setProperty('--bc',t.bc);
+    b.innerHTML=`<span class="r">${RLABEL(t.r)}</span><span class="d">${t.d}</span>`;
+    b.addEventListener('click',()=>runTest(t));rack.appendChild(b);
+  });
+}
+function buildMatrix(){
+  const mk=(box,obj,map)=>{box.innerHTML='';for(const k in obj){const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.k=k;
+    b.innerHTML=obj===CAT?catH(k):anH(k);b.title=obj[k].n;
+    b.addEventListener('click',()=>{const v=map[k]||'';map[k]=v===''?'no':v==='no'?'yes':'';paintMx();});box.appendChild(b);}};
+  mk($('mxC'),CAT,S.mxC);mk($('mxA'),AN,S.mxA);paintMx();
+}
+function paintMx(){
+  document.querySelectorAll('#mxC .chip').forEach(b=>{b.className='chip '+(S.mxC[b.dataset.k]||'');});
+  document.querySelectorAll('#mxA .chip').forEach(b=>{b.className='chip '+(S.mxA[b.dataset.k]||'');});
+}
+// bench drawing
+function setTube({liq,ppt,small,top,bub}={}){
+  const base=SOLCOL[S.cat]?SOLCOL[S.cat][1]:'#dfe9ee';
+  $('liq').setAttribute('fill',liq||base);$('liq').setAttribute('opacity',liq||SOLCOL[S.cat]?'.82':'.42');
+  $('cloud').setAttribute('fill',ppt||'#fff');$('cloud').setAttribute('opacity',ppt?(small?'.15':'.55'):'0');
+  $('ppt').setAttribute('fill',ppt||'transparent');$('pptGrain').setAttribute('opacity',ppt?'1':'0');
+  $('pptG').style.transform=`translateY(${ppt?(small?34:0):60}px)`;
+  $('topLayer').setAttribute('fill',top||'transparent');
+  $('bubbles').setAttribute('opacity',bub?'1':'0');
+}
+function setInd(ind={}){
+  if(ind.litmus)$('litmus').setAttribute('fill',ind.litmus==='blue'?'#3b6fd8':'#d9534f');
+  if(ind.lime){$('lime').setAttribute('fill',ind.lime==='milky'?'#f4f4f2':'#d6e8ee');$('lime').setAttribute('opacity',ind.lime==='milky'?'.95':'.45');}
+  if(ind.mno4){$('mno4').setAttribute('fill',ind.mno4==='clear'?'#e6eef0':'#8b2d9c');$('mno4').setAttribute('opacity',ind.mno4==='clear'?'.35':'.9');}
+}
+function resetInd(){setInd({litmus:'red',lime:'clear',mno4:'purple'});}
+function setFlame(f,on){
+  const col=f?f[1]:'#9ec3ff';$('o0').setAttribute('stop-color',col);$('o1').setAttribute('stop-color',f?col:'#4a6fd1');$('g0').setAttribute('stop-color',col);
+  $('outer').setAttribute('opacity',f?'1':'.55');$('halo').setAttribute('opacity',f?'1':'.4');$('wire').setAttribute('opacity',on?'1':'0');
+}
+function readout(title,obs){$('readout').innerHTML=`<span class="t">${title}</span><span>${obs}</span>`;}
+function logRow(test,obs){
+  S.log.push([test,obs]);const nb=$('nb');if(S.log.length===1)nb.innerHTML='';
+  const tr=document.createElement('tr');tr.innerHTML=`<td class="num">${S.log.length}</td><td>${test}</td><td>${obs}</td>`;nb.appendChild(tr);
+  $('nbCount').textContent=S.log.length+(S.log.length===1?' result':' results');
+  nb.closest('.tbl').scrollTop=1e6;
+}
+
+// ---------- actions ----------
+function runTest(t){
+  if(S.done)return; if(S.left<1){$('msg').textContent='No sample left. Make your answer.';return;}
+  S.left--;S.tests++;$(`t_${t.id}`).classList.add('used');
+  const r=t.run(S.cat,S.an);
+  resetInd();setTube({});setFlame(null,false);
+  const flame=t.id==='flame';
+  if(!flame&&!reduce){const d=$('drop');d.style.background=t.bc;d.classList.remove('go');void d.offsetWidth;d.classList.add('go');}
+  setTimeout(()=>{setTube(r.tube||{});setInd(r.ind||{});if(flame)setFlame(r.flame,true);},flame||reduce?0:470);
+  const label=RLABEL(t.r)+(t.d==='in excess'?' (excess)':'');
+  readout(label,r.obs);logRow(label,r.obs);stats();
+  if(S.left<1) TESTS.forEach(x=>$('t_'+x.id).disabled=true);
+}
+function look(){
+  const sc=SOLCOL[S.cat],insol=INSOL.has(S.cat+'|'+S.an);
+  const obs=(insol?'Insoluble in water, so it was dissolved in dilute nitric acid.':'Dissolves in water.')+` The solution is ${sc?sc[0]:'colourless'}.`;
+  readout('Look at the sample',obs);if(!S.log.some(l=>l[0]==='Look'))logRow('Look',obs);
+}
+const KEY={NH4:'warm with NaOH(aq): ammonia turns damp red litmus blue.',Ca:'white precipitate with NaOH(aq), insoluble in excess; orange-red flame.',
+ Cr:'green precipitate with NaOH(aq), soluble in excess.',Cu:'light blue precipitate; dark blue solution in excess NH₃(aq); blue-green flame.',
+ Fe2:'green precipitate with NaOH(aq) and NH₃(aq).',Fe3:'red-brown precipitate with NaOH(aq) and NH₃(aq).',
+ Zn:'white precipitate, soluble in excess of both NaOH(aq) and NH₃(aq).',Al:'white precipitate, soluble in excess NaOH(aq) but not in excess NH₃(aq).',
+ Li:'red flame.',Na:'yellow flame.',K:'lilac flame.',Ba:'light green flame.',
+ CO3:'acid gives effervescence; CO₂ turns limewater milky.',Cl:'white precipitate with acidified AgNO₃(aq).',Br:'cream precipitate with acidified AgNO₃(aq).',I:'yellow precipitate with acidified AgNO₃(aq).',
+ NO3:'NaOH(aq) and Al foil, warm: ammonia (when NH₄⁺ is absent).',SO4:'white precipitate with acidified Ba(NO₃)₂(aq).',SO3:'acidified KMnO₄(aq) turns from purple to colourless.'};
+function submit(){
+  if(S.done)return;
+  const c=Object.keys(S.mxC).filter(k=>S.mxC[k]==='yes'),a=Object.keys(S.mxA).filter(k=>S.mxA[k]==='yes');
+  if(c.length!==1||a.length!==1){$('msg').textContent='Tick exactly one cation and one anion.';return;}
+  $('msg').textContent='';
+  if(!(c[0]===S.cat&&a[0]===S.an)){S.wrong++;S.score=Math.max(0,S.score-300);stats();save();
+    const which=[c[0]!==S.cat?'cation':null,a[0]!==S.an?'anion':null].filter(Boolean).join(' and ');
+    $('msg').textContent=`✗ The ${which} is wrong (−300). Keep testing.`;return;}
+  S.done=true;S.solved++;
+  const pts=Math.max(150,1200-80*S.tests-300*S.wrong);S.score+=pts;stats();save();
+  $('result').innerHTML=`<div class="res"><h3>Correct  +${pts}</h3>
+    <div class="fx">${formula(S.cat,S.an)} · ${nameOf(S.cat,S.an)}</div>
+    <ul><li><b>${catH(S.cat)}</b>: ${KEY[S.cat]}</li><li><b>${anH(S.an)}</b>: ${KEY[S.an]}</li></ul>
+    <div class="actions"><button class="btn" type="button" id="next">Next salt</button></div></div>`;
+  $('next').addEventListener('click',newCase);
+  TESTS.forEach(x=>$('t_'+x.id).disabled=true);
+}
+function newCase(){
+  S.caseNo++;Object.assign(S,{cat:pick(CKEYS),an:pick(AKEYS),left:MAXT,tests:0,log:[],wrong:0,done:false});
+  for(const k in S.mxC)delete S.mxC[k];for(const k in S.mxA)delete S.mxA[k];
+  $('nb').innerHTML='<tr><td colspan="3" class="empty">Nothing yet.</td></tr>';$('nbCount').textContent='0 results';
+  $('result').innerHTML='';$('msg').textContent='';
+  readout('Result','<span class="idle">New salt. Pick a test from the rack.</span>');
+  buildRack();buildMatrix();resetInd();setTube({});setFlame(null,false);stats();save();
+}
+// ---------- flame drill ----------
+const FD={cur:null,streak:0,best:0,locked:false};
+try{FD.best=+localStorage.getItem('qualbench_flame')||0;}catch(e){}
+const FD_OPTS=['Li','Na','K','Ca','Ba','Cu'];
+function fdRound(){
+  let n;do{n=pick(FD_OPTS);}while(n===FD.cur);FD.cur=n;FD.locked=false;
+  const col=FLAME[n][1];$('d0').setAttribute('stop-color',col);$('d1').setAttribute('stop-color',col);$('dg0').setAttribute('stop-color',col);
+  [...$('fdBtns').children].forEach(b=>{b.className='chip';});$('fdMsg').textContent='';
+}
+function fdPick(k,btn){
+  if(FD.locked)return;FD.locked=true;
+  const ok=k===FD.cur;
+  if(ok){FD.streak++;FD.best=Math.max(FD.best,FD.streak);try{localStorage.setItem('qualbench_flame',FD.best);}catch(e){}}else FD.streak=0;
+  btn.classList.add(ok?'yes':'no');
+  if(!ok)[...$('fdBtns').children].find(b=>b.dataset.k===FD.cur).classList.add('yes');
+  $('fdMsg').textContent=(ok?'✓ ':'✗ ')+`${CAT[FD.cur].n}: ${FLAME[FD.cur][0]} flame`;$('fdMsg').style.color=ok?'var(--ok)':'var(--red)';
+  $('fdStat').textContent=`streak ${FD.streak} · best ${FD.best}`;
+  setTimeout(fdRound,ok?700:1500);
+}
+FD_OPTS.forEach(k=>{const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.k=k;
+  b.innerHTML=catH(k);b.addEventListener('click',()=>fdPick(k,b));$('fdBtns').appendChild(b);});
+$('fdStat').textContent=`streak 0 · best ${FD.best}`;
+fdRound();
+
+$('lookBtn').addEventListener('click',look);
+$('submit').addEventListener('click',submit);
+$('skip').addEventListener('click',()=>{if(!S.done&&S.tests>0)S.score=Math.max(0,S.score-200);newCase();});
+newCase();
+</script>
+<script src="../../../fresh-back.js" defer></script>
+</body></html>

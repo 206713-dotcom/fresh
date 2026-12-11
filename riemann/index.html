@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07130f">
+<meta name="description" content="The Riemann Hypothesis from scratch: counting primes, the zeta function, complex numbers, the zeros, the explicit formula, the classical proofs and the proof announced in November 2026. A narrated-caption film and interactive figures. Recommended for teachers and Years 12–13.">
+<title>The Riemann Hypothesis · Fresh Beyond</title>
+<link rel="icon" href="../fresh.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../gis-points.css?v=8">
+<script src="../gis-points.js?v=13"></script>
+<link rel="stylesheet" href="../beyond/fonts.css?v=b3">
+<link rel="stylesheet" href="../beyond/katex-core.css?v=b3">
+<link rel="stylesheet" href="rh.css?v=8">
+<script>
+/* The entrance film plays on the first visit of a browser session (or with #enter), as Chemistry's. */
+(function () { var h = location.hash.slice(1), seen = false, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try { seen = !!sessionStorage.getItem('rh.intro'); } catch (e) {}
+  if (!still && (h === 'enter' || (!h && !seen))) document.documentElement.classList.add('intro'); })();
+</script>
+<script defer src="../beyond/js/katex.min.js?v=b3"></script>
+<script defer src="js/rh-math.js?v=1"></script>
+<script defer src="js/rh-cinema.js?v=1"></script>
+<script defer src="js/rh-film.js?v=4"></script>
+<script defer src="js/rh-intro.js?v=4"></script>
+<script defer src="js/rh-figs.js?v=3"></script>
+<script defer src="js/rh-enter.js?v=2"></script>
+<script defer src="js/rh-reveal.js?v=1"></script>
+</head>
+<body>
+<div id="rh-enter"><canvas></canvas><p class="cap"><b></b><span></span></p><button type="button" class="skip-in" tabindex="-1">Skip</button></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="home" href="../" aria-label="Back to the Fresh homepage" title="Back to Fresh"><span class="arr" aria-hidden="true">←</span><img src="../fresh-bright.svg" width="28" height="28" alt=""><span>Fresh</span></a>
+  <a class="brand" href="#top">The Riemann Hypothesis</a>
+  <nav aria-label="Chapters">
+    <a href="#story">Story</a>
+    <a href="#film">Film</a>
+    <a href="#primes">Primes</a>
+    <a href="#zeta">Zeta</a>
+    <a href="#complex">Complex</a>
+    <a href="#zeros">Zeros</a>
+    <a href="#music">Primes &amp; zeros</a>
+    <a href="#proofs">Proofs</a>
+    <a href="#roads">Roads</a>
+    <a href="#check">Check</a>
+  </nav>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-in">
+    <div>
+      <p class="rec"><i aria-hidden="true">★</i><span>Recommended for <b>teachers</b> and <b>Years 12–13</b></span></p>
+      <p class="kicker">Fresh Beyond · From scratch to the frontier</p>
+      <h1>The Riemann <em>Hypothesis</em></h1>
+      <p class="lede">One sentence, written in 1859, about where a single function equals zero. It decides how evenly the prime numbers are spread, it carries a million-dollar prize, and for 167 years nobody could prove it. In November 2026 a proof was announced and checked by computer. This page starts from counting primes and goes, step by step, to that proof.</p>
+      <p class="claim">Every non-trivial zero of the Riemann zeta function has real part ½.<small>The statement. By the end of chapter 6 every word of it will make sense.</small></p>
+      <ul class="facts" aria-label="This page in numbers">
+        <li><b>13</b><span>film chapters</span></li>
+        <li><b>10</b><span>chapters to read</span></li>
+        <li><b>9</b><span>proofs, in full or sketched</span></li>
+        <li><b>6</b><span>figures to play with</span></li>
+      </ul>
+      <a class="go" href="#story">Watch the films <span aria-hidden="true">↓</span></a><a class="go ghost" href="#primes">Start reading</a>
+      <p class="again-row"><button type="button" class="again" data-enter-again>↺ Watch the opening</button></p>
+    </div>
+    <canvas class="hero-art" aria-label="The path traced by zeta of one half plus i t for t from 0 to 42, looping through the origin at each zero" role="img"></canvas>
+  </div>
+</section>
+
+<section class="film-sec intro-sec" id="story" aria-labelledby="story-title">
+  <div class="film film-intro" tabindex="-1">
+    <div class="film-head"><h2 id="story-title">Before the maths: Riemann’s story</h2><p>The history behind the hypothesis, and the man who wrote it. Narrated, with its own music and captions under the picture.</p></div>
+    <div class="film-stage">
+      <canvas aria-hidden="true"></canvas>
+      <p class="film-chap" aria-hidden="true"></p>
+      <button class="film-big" type="button"><span class="ring" aria-hidden="true">▶</span><b>Play: Riemann, the man and the question</b><small></small></button>
+      <div class="film-next" hidden><a class="go" href="#film">Next: the mathematics <span aria-hidden="true">↓</span></a><button class="go ghost" type="button" data-again>Watch again</button></div>
+    </div>
+    <p class="film-cap" aria-live="polite"></p>
+    <div class="film-bar">
+      <button type="button" data-play aria-label="Play">▶</button>
+      <span class="film-time">0:00 / 6:00</span>
+      <div class="film-track" role="slider" tabindex="0" aria-label="Position in the story film" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0"><span class="film-fill"></span><span class="film-knob"></span></div>
+      <button type="button" data-sound aria-pressed="true" aria-label="Sound on" hidden>🔊</button>
+      <button type="button" data-music aria-pressed="true" aria-label="Music on" title="Music">♪</button>
+      <button type="button" data-cc aria-pressed="true" aria-label="Captions">CC</button>
+      <button type="button" data-full aria-label="Full screen">⤢</button>
+    </div>
+    <ol class="film-chapters" aria-label="Story film scenes"></ol>
+    <p class="film-credit">Portraits: Bernhard Riemann, photograph, 1863; Carl Friedrich Gauss, painting by Christian Albrecht Jensen, 1840 (both public domain).</p>
+  </div>
+</section>
+
+<section class="film-sec" id="film" aria-labelledby="film-title">
+  <div class="film" tabindex="-1">
+    <div class="film-head"><h2 id="film-title">The film</h2><p>Every picture is computed live in your browser from the real mathematics. Narrated, with music and captions under the picture.</p></div>
+    <div class="film-stage">
+      <canvas aria-hidden="true"></canvas>
+      <p class="film-chap" aria-hidden="true"></p>
+      <div class="film-eq" aria-hidden="true"></div>
+      <button class="film-big" type="button"><span class="ring" aria-hidden="true">▶</span><b>Play: Primes, zeta and the zeros</b><small></small></button>
+    </div>
+    <p class="film-cap" aria-live="polite"></p>
+    <div class="film-bar">
+      <button type="button" data-play aria-label="Play">▶</button>
+      <span class="film-time">0:00 / 9:44</span>
+      <div class="film-track" role="slider" tabindex="0" aria-label="Position in the film" aria-valuemin="0" aria-valuemax="600" aria-valuenow="0"><span class="film-fill"></span><span class="film-knob"></span></div>
+      <button type="button" data-sound aria-pressed="true" aria-label="Sound on" hidden>🔊</button>
+      <button type="button" data-music aria-pressed="true" aria-label="Music on" title="Music">♪</button>
+      <button type="button" data-cc aria-pressed="true" aria-label="Captions">CC</button>
+      <button type="button" data-full aria-label="Full screen">⤢</button>
+    </div>
+    <ol class="film-chapters" aria-label="Film chapters"></ol>
+  </div>
+</section>
+
+<!-- 1 -->
+<section class="ch" id="primes" aria-labelledby="h-primes">
+  <p class="ch-num" data-n="01">Chapter 1</p>
+  <h2 id="h-primes">The question: how are the primes spread out?</h2>
+  <p>A <strong>prime</strong> is a whole number greater than 1 whose only positive factors are 1 and itself: 2, 3, 5, 7, 11, 13, … Every whole number greater than 1 can be written as a product of primes in exactly one way (the Fundamental Theorem of Arithmetic), so the primes are the atoms of arithmetic. Yet they appear with no obvious pattern: 89 and 97 are neighbours with seven non-primes between them, while 101 and 103 are only two apart.</p>
+  <div class="box proof"><span class="tag">Proof 1 · Euclid, about 300 BC</span>
+    <p><strong>There are infinitely many primes.</strong> Suppose there were only finitely many, <span class="m">p_1, p_2, \dots, p_k</span>. Let <span class="m">N = p_1 p_2 \cdots p_k + 1</span>. Dividing <span class="m">N</span> by any <span class="m">p_i</span> leaves remainder 1, so no <span class="m">p_i</span> divides <span class="m">N</span>. But <span class="m">N > 1</span> has at least one prime factor, which is then a prime not on the list. Contradiction. <span class="qed">∎</span></p>
+  </div>
+  <p>Euclid tells us the primes never stop. He tells us nothing about <em>how often</em> they occur. To ask that precisely, count them:</p>
+  <div class="md">\pi(x) = \text{the number of primes } p \le x.</div>
+  <p>So <span class="m">\pi(10) = 4</span> (2, 3, 5, 7) and <span class="m">\pi(100) = 25</span>. (This <span class="m">\pi</span> has nothing to do with 3.14159…; it is just the traditional name.)</p>
+  <div class="tw"><table class="t">
+    <thead><tr><th>x</th><th>π(x)</th><th>x / ln x</th><th>Li(x)</th><th>Li(x) − π(x)</th></tr></thead>
+    <tbody>
+      <tr><td>1,000</td><td class="hi">168</td><td>144.8</td><td class="g">176.6</td><td>8.6</td></tr>
+      <tr><td>10,000</td><td class="hi">1,229</td><td>1,085.7</td><td class="g">1,245.1</td><td>16.1</td></tr>
+      <tr><td>100,000</td><td class="hi">9,592</td><td>8,685.9</td><td class="g">9,628.8</td><td>36.8</td></tr>
+      <tr><td>1,000,000</td><td class="hi">78,498</td><td>72,382.4</td><td class="g">78,626.5</td><td>128.5</td></tr>
+      <tr><td>10⁹</td><td class="hi">50,847,534</td><td>48,254,942</td><td class="g">50,849,234</td><td>1,700</td></tr>
+      <tr><td>10¹²</td><td class="hi">37,607,912,018</td><td>36,191,206,825</td><td class="g">37,607,950,280</td><td>38,262</td></tr>
+    </tbody>
+  </table></div>
+  <p>Around 1792, aged about 15, Carl Friedrich Gauss looked at tables like this and noticed that near a large number <span class="m">x</span>, roughly one number in every <span class="m">\ln x</span> is prime. If the "probability" of being prime near <span class="m">t</span> is <span class="m">1/\ln t</span>, the expected count up to <span class="m">x</span> is the area under that curve, the <strong>logarithmic integral</strong></p>
+  <div class="md">\operatorname{Li}(x) = \int_2^x \frac{dt}{\ln t}.</div>
+  <p>Look at the last column. The guess <span class="m">\operatorname{Li}(x)</span> is astonishingly good: at <span class="m">10^{12}</span> it is wrong by about 38,000 out of 37.6 billion, an error of 0.0001%. And the error stays below about <span class="m">\sqrt{x}</span> (here <span class="m">\sqrt{10^{12}} = 10^6</span>). The Riemann Hypothesis is, in one form, the statement that this is always so.</p>
+  <div class="box thm"><span class="tag">Theorem · Prime Number Theorem (1896)</span>
+    <p><span class="m">\displaystyle \pi(x) \sim \frac{x}{\ln x}</span>, meaning the ratio of the two sides tends to 1 as <span class="m">x \to \infty</span>. Equivalently <span class="m">\pi(x) \sim \operatorname{Li}(x)</span>. Proved independently by Jacques Hadamard and Charles de la Vallée Poussin, using Riemann's ideas. We prove the key step in chapter 8.</p>
+  </div>
+  <div class="fig wide" id="fig-pi">
+    <h4>Figure 1 · The prime staircase</h4>
+    <p class="sub">π(x) in green, x / ln x in coral, Li(x) in gold. Slide to zoom out from 100 to a million: the jagged staircase turns into a smooth curve.</p>
+    <canvas aria-label="Graph of the prime counting function with its two approximations" role="img"></canvas>
+    <div class="ctrl"><label><span>x up to</span><input type="range" name="e" min="2" max="6" step="0.01" value="2"><output for="e">100</output></label></div>
+    <p class="read"></p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="ch" id="zeta" aria-labelledby="h-zeta">
+  <p class="ch-num" data-n="02">Chapter 2</p>
+  <h2 id="h-zeta">A function made from every whole number</h2>
+  <p>The route to the primes goes, surprisingly, through infinite sums over <em>all</em> whole numbers. Start with the harmonic series.</p>
+  <div class="box proof"><span class="tag">Proof 2 · Oresme, about 1350</span>
+    <p><strong>The harmonic series <span class="m">1 + \tfrac12 + \tfrac13 + \tfrac14 + \cdots</span> diverges.</strong> Group the terms in blocks that end at powers of 2:</p>
+    <div class="md">1 + \tfrac12 + \left(\tfrac13 + \tfrac14\right) + \left(\tfrac15 + \cdots + \tfrac18\right) + \left(\tfrac19 + \cdots + \tfrac1{16}\right) + \cdots</div>
+    <p>Each bracket has <span class="m">2^{k-1}</span> terms, each at least <span class="m">1/2^k</span>, so each bracket is at least <span class="m">\tfrac12</span>. Adding infinitely many halves gives infinity. <span class="qed">∎</span></p>
+  </div>
+  <p>It diverges very slowly: the sum of the first <span class="m">n</span> terms is about <span class="m">\ln n + 0.5772\ldots</span> (that constant is Euler's <span class="m">\gamma</span>). Raise the denominators to a power <span class="m">s</span> and the sum settles down as soon as <span class="m">s > 1</span>:</p>
+  <div class="md">\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s} = 1 + \frac{1}{2^s} + \frac{1}{3^s} + \frac{1}{4^s} + \cdots \qquad (s > 1).</div>
+  <p>This is the <strong>Riemann zeta function</strong>. Convergence for <span class="m">s > 1</span> follows from comparing the sum with an integral: <span class="m">\sum_{n \ge 2} n^{-s} \le \int_1^\infty x^{-s}\,dx = \frac{1}{s-1}</span>. The same comparison shows <span class="m">\zeta(s) \to \infty</span> as <span class="m">s \to 1^+</span>; in fact <span class="m">\zeta(s) \approx \frac{1}{s-1} + \gamma</span> near <span class="m">s = 1</span>.</p>
+  <p>In 1734 Leonhard Euler solved the Basel problem, which had defeated the best mathematicians of Europe for 90 years:</p>
+  <div class="md">\zeta(2) = 1 + \frac14 + \frac19 + \frac1{16} + \cdots = \frac{\pi^2}{6}, \qquad \zeta(4) = \frac{\pi^4}{90}.</div>
+  <p>His idea was to treat <span class="m">\frac{\sin x}{x}</span> as an "infinite polynomial" with roots <span class="m">\pm\pi, \pm 2\pi, \dots</span>, so <span class="m">\frac{\sin x}{x} = \left(1 - \frac{x^2}{\pi^2}\right)\left(1 - \frac{x^2}{4\pi^2}\right)\cdots</span>, and compare the <span class="m">x^2</span> coefficient with the Maclaurin series <span class="m">1 - \frac{x^2}{6} + \cdots</span>. Making that rigorous took another century, but the answer was right.</p>
+</section>
+
+<!-- 3 -->
+<section class="ch" id="euler" aria-labelledby="h-euler">
+  <p class="ch-num" data-n="03">Chapter 3</p>
+  <h2 id="h-euler">Euler's golden key: zeta is made of primes</h2>
+  <p>Euler's greatest discovery about <span class="m">\zeta</span> links it directly to the primes. This is the identity the film shows with falling bars (chapter 4 of the film).</p>
+  <div class="box thm"><span class="tag">Theorem · Euler product (1737)</span>
+    <p>For every <span class="m">s > 1</span>,</p>
+    <div class="md">\zeta(s) = \sum_{n=1}^\infty \frac{1}{n^s} = \prod_{p\ \text{prime}} \frac{1}{1 - p^{-s}} = \frac{1}{1-2^{-s}} \cdot \frac{1}{1-3^{-s}} \cdot \frac{1}{1-5^{-s}} \cdots</div>
+  </div>
+  <div class="box proof"><span class="tag">Proof 3 · the sieve</span>
+    <ol class="steps">
+      <li>Multiply <span class="m">\zeta(s)</span> by <span class="m">2^{-s}</span>: <span class="m">2^{-s}\zeta(s) = \frac1{2^s} + \frac1{4^s} + \frac1{6^s} + \cdots</span>, exactly the even terms. Subtract: <span class="m">(1 - 2^{-s})\zeta(s) = 1 + \frac1{3^s} + \frac1{5^s} + \frac1{7^s} + \cdots</span>, the terms with <span class="m">n</span> odd.</li>
+      <li>Multiply that by <span class="m">(1 - 3^{-s})</span>. This removes the terms whose <span class="m">n</span> is a multiple of 3 (and odd): <span class="m">(1-2^{-s})(1-3^{-s})\zeta(s) = 1 + \frac1{5^s} + \frac1{7^s} + \frac1{11^s} + \cdots</span></li>
+      <li>After using every prime up to <span class="m">P</span>, what is left is 1 plus terms <span class="m">n^{-s}</span> with every prime factor of <span class="m">n</span> bigger than <span class="m">P</span>. All such <span class="m">n</span> are bigger than <span class="m">P</span>, so <div class="md">\left| \prod_{p \le P} (1 - p^{-s})\,\zeta(s) - 1 \right| \le \sum_{n > P} \frac{1}{n^s} \to 0 \quad (P \to \infty),</div> because it is the tail of a convergent series. So <span class="m">\zeta(s)\prod_p (1 - p^{-s}) = 1</span>. <span class="qed">∎</span></li>
+    </ol>
+  </div>
+  <p>Every fact about <span class="m">\zeta</span> is now secretly a fact about primes. Two quick consequences:</p>
+  <div class="box proof"><span class="tag">Proof 4 · Euler's proof of infinitely many primes</span>
+    <p>If there were finitely many primes, the product <span class="m">\prod_p \frac{1}{1-p^{-s}}</span> would be a finite product, and as <span class="m">s \to 1^+</span> it would tend to the finite number <span class="m">\prod_p \frac{1}{1-p^{-1}}</span>. But the left side, <span class="m">\zeta(s)</span>, tends to infinity because the harmonic series diverges. Contradiction. <span class="qed">∎</span></p>
+    <p>Pushed a little further, the same idea shows that even <span class="m">\frac12 + \frac13 + \frac15 + \frac17 + \frac1{11} + \cdots</span>, the sum of reciprocals of the primes, diverges: the primes are much more common than the squares, whose reciprocals add up to <span class="m">\pi^2/6</span>.</p>
+  </div>
+  <div class="box proof"><span class="tag">Proof 5 · no zeros to the right of 1</span>
+    <p>For real <span class="m">\sigma > 1</span> and any <span class="m">t</span>, write <span class="m">s = \sigma + it</span> (complex <span class="m">s</span> comes in the next chapter; the product still holds there). Each factor obeys <span class="m">|1 - p^{-s}| \le 1 + p^{-\sigma}</span>, so</p>
+    <div class="md">|\zeta(s)| = \prod_p \frac{1}{|1 - p^{-s}|} \ge \prod_p \frac{1}{1 + p^{-\sigma}} = \prod_p \frac{1 - p^{-\sigma}}{1 - p^{-2\sigma}} = \frac{\zeta(2\sigma)}{\zeta(\sigma)} > 0.</div>
+    <p>So <span class="m">\zeta(s) \ne 0</span> whenever <span class="m">\operatorname{Re}s > 1</span>. <span class="qed">∎</span></p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="ch" id="complex" aria-labelledby="h-complex">
+  <p class="ch-num" data-n="04">Chapter 4</p>
+  <h2 id="h-complex">Riemann's leap: into the complex plane</h2>
+  <p>In November 1859 Bernhard Riemann sent the Berlin Academy an eight-page paper, <em>On the Number of Primes Less Than a Given Magnitude</em>. Its first move was to let <span class="m">s</span> be a <strong>complex number</strong>, <span class="m">s = \sigma + it</span>. (Writing <span class="m">\sigma</span> for the real part and <span class="m">t</span> for the imaginary part is Riemann's own habit, and everyone still follows it.)</p>
+  <p>What does <span class="m">n^{-s}</span> mean when <span class="m">s</span> is complex? Use <span class="m">n = e^{\ln n}</span> and Euler's formula <span class="m">e^{i\theta} = \cos\theta + i\sin\theta</span>:</p>
+  <div class="md">n^{-s} = e^{-s \ln n} = e^{-\sigma \ln n}\, e^{-it\ln n} = n^{-\sigma}\left(\cos(t\ln n) - i\sin(t \ln n)\right).</div>
+  <p>So each term is an arrow of length <span class="m">n^{-\sigma}</span>, turned through an angle of <span class="m">-t\ln n</span>. Since the lengths are <span class="m">n^{-\sigma}</span>, the sum converges absolutely whenever <span class="m">\sigma > 1</span>, exactly as before; the turning only helps. When <span class="m">\sigma \le 1</span> the arrows shrink too slowly, and the chain never settles.</p>
+  <div class="fig wide" id="fig-arrows">
+    <h4>Figure 2 · Arrows chained tip to tail</h4>
+    <p class="sub">The green path is 1 + 2⁻ˢ + 3⁻ˢ + … one arrow at a time. The gold ring is the true value of ζ(s). For σ &gt; 1 the path ends on the ring. Try σ = 1 (it circles the ring for ever) and σ = 0.5 (it spirals away, yet the ring is still there).</p>
+    <canvas aria-label="Partial sums of the zeta series drawn as a chain of arrows" role="img"></canvas>
+    <div class="ctrl">
+      <label><span>σ (real)</span><input type="range" name="sg" min="0.3" max="2.5" step="0.01" value="1.3"><output for="sg">1.30</output></label>
+      <label><span>t (imag.)</span><input type="range" name="tt" min="0" max="30" step="0.1" value="12"><output for="tt">12.0</output></label>
+      <label><span>terms</span><input type="range" name="n" min="1" max="600" step="1" value="200"><output for="n">200</output></label>
+    </div>
+    <p class="read"></p>
+  </div>
+  <p>Why go complex at all? Because the tools of complex analysis (contour integrals, residues, analytic continuation) are astonishingly powerful, and because the information about primes turns out to be stored in places the original sum cannot reach.</p>
+</section>
+
+<!-- 5 -->
+<section class="ch" id="continuation" aria-labelledby="h-cont">
+  <p class="ch-num" data-n="05">Chapter 5</p>
+  <h2 id="h-cont">Continuing past the wall</h2>
+  <p>The sum defines <span class="m">\zeta(s)</span> only for <span class="m">\operatorname{Re} s > 1</span>. But there is a way to extend it. Consider the <strong>alternating</strong> zeta function</p>
+  <div class="md">\eta(s) = 1 - \frac{1}{2^s} + \frac{1}{3^s} - \frac{1}{4^s} + \cdots</div>
+  <p>Because the signs alternate, this converges for every <span class="m">\operatorname{Re}s > 0</span>, not just <span class="m">\operatorname{Re}s > 1</span> (for real <span class="m">s</span> this is the alternating series test; for complex <span class="m">s</span> it is a short argument with partial summation).</p>
+  <div class="box proof"><span class="tag">Proof 6 · η and ζ are the same function in disguise</span>
+    <p>For <span class="m">\operatorname{Re}s > 1</span>, both series converge absolutely, so we may rearrange. The even terms of <span class="m">\zeta</span> add up to <span class="m">\sum (2n)^{-s} = 2^{-s}\zeta(s)</span>. The series <span class="m">\eta</span> is <span class="m">\zeta</span> with the even terms subtracted instead of added, so it is <span class="m">\zeta</span> minus twice the even terms:</p>
+    <div class="md">\eta(s) = \zeta(s) - 2 \cdot 2^{-s}\zeta(s) = \left(1 - 2^{1-s}\right)\zeta(s).</div>
+    <p><span class="qed">∎</span></p>
+  </div>
+  <p>So for <span class="m">\operatorname{Re} s > 1</span>, <span class="m">\zeta(s) = \dfrac{\eta(s)}{1 - 2^{1-s}}</span>. But the right-hand side makes sense for every <span class="m">\operatorname{Re}s > 0</span> except where <span class="m">1 - 2^{1-s} = 0</span>. We <em>define</em> <span class="m">\zeta(s)</span> there by this formula. At <span class="m">s = 1</span> it blows up: <span class="m">s = 1</span> is a <strong>pole</strong>. (At the other points <span class="m">s = 1 + 2\pi i k/\ln 2</span> where the denominator vanishes, <span class="m">\eta</span> vanishes too, and <span class="m">\zeta</span> is perfectly finite.) This is exactly how the film draws its zeta landscape.</p>
+  <div class="box note"><span class="tag">Why there is only one way to continue</span>
+    <p>A complex function that has a derivative everywhere in a region (an <strong>analytic</strong> function) is extraordinarily rigid. The <em>identity theorem</em> says: if two analytic functions on a connected region agree on any small disc, or even on a sequence of points with a limit point, they agree everywhere. So any two "extensions" of <span class="m">\zeta</span> that are analytic must be the same. The continuation is not a choice; it is forced.</p>
+  </div>
+  <p>Riemann went further and continued <span class="m">\zeta</span> to the whole complex plane (except <span class="m">s = 1</span>). He found that it obeys a beautiful symmetry, the <strong>functional equation</strong>:</p>
+  <div class="md">\zeta(s) = 2^s \pi^{s-1} \sin\!\left(\frac{\pi s}{2}\right) \Gamma(1-s)\, \zeta(1-s).</div>
+  <p>Here <span class="m">\Gamma</span> is the Gamma function, which extends the factorial (<span class="m">\Gamma(n) = (n-1)!</span>). The equation is cleaner in symmetric form. Define the <strong>completed zeta function</strong></p>
+  <div class="md">\xi(s) = \tfrac12\, s(s-1)\, \pi^{-s/2}\, \Gamma\!\left(\tfrac{s}{2}\right) \zeta(s). \qquad \text{Then} \qquad \xi(s) = \xi(1-s).</div>
+  <p>So whatever <span class="m">\zeta</span> does at <span class="m">s</span>, it does (suitably transformed) at <span class="m">1-s</span>: the picture is symmetric about the vertical line <span class="m">\operatorname{Re}s = \tfrac12</span>. Since we know everything about <span class="m">\operatorname{Re} s > 1</span>, the functional equation tells us everything about <span class="m">\operatorname{Re}s \lt 0</span> too. Only the strip <span class="m">0 \le \operatorname{Re} s \le 1</span> stays mysterious.</p>
+  <div class="box note"><span class="tag">The trivial zeros</span>
+    <p>For <span class="m">\operatorname{Re}s \lt 0</span>, the right side of the functional equation is a product of things that are never zero (<span class="m">\zeta(1-s)</span> has <span class="m">\operatorname{Re}(1-s) > 1</span>, so it is non-zero by Proof 5) except the factor <span class="m">\sin(\pi s/2)</span>, which vanishes at <span class="m">s = -2, -4, -6, \dots</span> These are the <strong>trivial zeros</strong>. They are well understood and play no part in the hypothesis.</p>
+  </div>
+  <div class="box warn"><span class="tag">The −1/12 myth</span>
+    <p>You may have seen the claim <span class="m">1 + 2 + 3 + 4 + \cdots = -\tfrac{1}{12}</span>. It is false as a statement about sums: that series diverges. What is true is <span class="m">\zeta(-1) = -\tfrac1{12}</span>, where <span class="m">\zeta(-1)</span> means the value of the continued function at <span class="m">s = -1</span>, a place the series never reached. Likewise <span class="m">\zeta(0) = -\tfrac12</span>, not "<span class="m">1 + 1 + 1 + \cdots</span>".</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="ch" id="zeros" aria-labelledby="h-zeros">
+  <p class="ch-num" data-n="06">Chapter 6</p>
+  <h2 id="h-zeros">The zeros, and the hypothesis</h2>
+  <p>We now know where <span class="m">\zeta</span> has <em>no</em> zeros: none with <span class="m">\operatorname{Re}s > 1</span> (Proof 5), and by the functional equation none with <span class="m">\operatorname{Re}s \lt 0</span> except the trivial ones. Every other zero, a <strong>non-trivial zero</strong>, lies in the <strong>critical strip</strong> <span class="m">0 \le \operatorname{Re}s \le 1</span>. They are traditionally written <span class="m">\rho = \beta + i\gamma</span>.</p>
+  <p>Two symmetries pair them up:</p>
+  <ul>
+    <li><strong>Across the real axis.</strong> The series has real coefficients, so <span class="m">\zeta(\bar s) = \overline{\zeta(s)}</span>. If <span class="m">\rho</span> is a zero, so is <span class="m">\bar\rho</span>.</li>
+    <li><strong>Across the line <span class="m">\operatorname{Re}s = \tfrac12</span>.</strong> By the functional equation, if <span class="m">\rho</span> is a non-trivial zero, so is <span class="m">1 - \rho</span>, and therefore <span class="m">1-\bar\rho</span>.</li>
+  </ul>
+  <p>A zero on the line <span class="m">\operatorname{Re}s = \tfrac12</span> is its own mirror image under the second symmetry: <span class="m">1 - \bar\rho = \rho</span>. A zero off the line would come in a set of four. Riemann computed the first few zeros by hand (we know this from his unpublished notes, decoded by Carl Ludwig Siegel in 1932), found them on the line, and wrote that it is "very probable" that all of them are.</p>
+  <div class="box thm"><span class="tag">The Riemann Hypothesis</span>
+    <p>If <span class="m">\zeta(\rho) = 0</span> and <span class="m">0 \lt \operatorname{Re}\rho \lt 1</span>, then <span class="m">\operatorname{Re}\rho = \tfrac12</span>.</p>
+    <p>Equivalently: every zero of <span class="m">\xi(s)</span> lies on the <strong>critical line</strong> <span class="m">s = \tfrac12 + it</span>.</p>
+    <p><strong>Status:</strong> open from 1859 until 20 November 2026, when Levent Alpöge announced a proof, found working with the AI Claude and checked by the Lean proof assistant. See <a href="#proof-2026">chapter 8</a>.</p>
+  </div>
+  <h3>Seeing the zeros: Hardy's Z function</h3>
+  <p>On the critical line, <span class="m">\zeta(\tfrac12 + it)</span> is complex, which makes its zeros hard to spot on a graph. A trick fixes this. There is a real function <span class="m">\theta(t)</span> (the Riemann–Siegel theta function, <span class="m">\theta(t) \approx \frac{t}{2}\ln\frac{t}{2\pi} - \frac t2 - \frac\pi8</span>) such that</p>
+  <div class="md">Z(t) = e^{i\theta(t)}\, \zeta\!\left(\tfrac12 + it\right)</div>
+  <p>is <strong>real</strong> for every real <span class="m">t</span>, with <span class="m">|Z(t)| = |\zeta(\tfrac12 + it)|</span>. Now a zero on the line is simply a place where the real graph of <span class="m">Z</span> crosses the axis, and by the Intermediate Value Theorem every sign change proves a zero exists. This is how computers verify zeros: count the sign changes of <span class="m">Z</span>, and compare with the total number of zeros in the strip up to height <span class="m">T</span>, which is known from the <strong>Riemann–von Mangoldt formula</strong></p>
+  <div class="md">N(T) = \frac{T}{2\pi}\ln\frac{T}{2\pi e} + \frac78 + (\text{a small error}).</div>
+  <p>If the two counts agree, every zero up to height <span class="m">T</span> is on the line (the careful version is Turing's method, 1953). The first zeros are at heights</p>
+  <div class="tw"><table class="t">
+    <thead><tr><th>n</th><th>γₙ (zero at ½ + iγₙ)</th><th>n</th><th>γₙ</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td class="hi">14.134725…</td><td>6</td><td class="hi">37.586178…</td></tr>
+      <tr><td>2</td><td class="hi">21.022040…</td><td>7</td><td class="hi">40.918719…</td></tr>
+      <tr><td>3</td><td class="hi">25.010858…</td><td>8</td><td class="hi">43.327073…</td></tr>
+      <tr><td>4</td><td class="hi">30.424876…</td><td>9</td><td class="hi">48.005151…</td></tr>
+      <tr><td>5</td><td class="hi">32.935062…</td><td>10</td><td class="hi">49.773832…</td></tr>
+    </tbody>
+  </table></div>
+  <div class="fig wide" id="fig-z">
+    <h4>Figure 3 · Hunting zeros with Z(t)</h4>
+    <p class="sub">Each gold dot is a zero on the critical line, found by this page from the sign changes of Z(t). Slide the window up to height 1,450 and compare the count with Riemann–von Mangoldt.</p>
+    <canvas aria-label="Graph of Hardy's Z function with its zeros marked" role="img"></canvas>
+    <div class="ctrl"><label><span>t from</span><input type="range" name="a" min="0" max="1400" step="1" value="0"><output for="a">0 – 40</output></label></div>
+    <p class="read"></p>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="ch" id="music" aria-labelledby="h-music">
+  <p class="ch-num" data-n="07">Chapter 7</p>
+  <h2 id="h-music">Why the zeros control the primes</h2>
+  <p>Here is the heart of the matter: the zeros of <span class="m">\zeta</span> are not just a curiosity, they <em>are</em> the irregularities of the primes. The cleanest way to see it uses a weighted prime count. Let <span class="m">\Lambda(n) = \ln p</span> if <span class="m">n = p^k</span> is a prime power and <span class="m">0</span> otherwise (the von Mangoldt function), and</p>
+  <div class="md">\psi(x) = \sum_{n \le x} \Lambda(n) = \sum_{p^k \le x} \ln p.</div>
+  <p>So <span class="m">\psi</span> is a staircase that jumps by <span class="m">\ln p</span> at each prime power. Knowing <span class="m">\psi</span> is as good as knowing <span class="m">\pi</span>, and the Prime Number Theorem is equivalent to <span class="m">\psi(x) \sim x</span>.</p>
+  <div class="box proof"><span class="tag">Proof 7 · where Λ comes from</span>
+    <p>Take logs of the Euler product and use <span class="m">-\ln(1-u) = u + \frac{u^2}{2} + \frac{u^3}{3} + \cdots</span>: <span class="m">\ln\zeta(s) = \sum_p \sum_{k\ge1} \frac{p^{-ks}}{k}</span>. Differentiate with respect to <span class="m">s</span>, using <span class="m">\frac{d}{ds}p^{-ks} = -k\ln p \cdot p^{-ks}</span>:</p>
+    <div class="md">-\frac{\zeta'(s)}{\zeta(s)} = \sum_p \sum_{k \ge 1} \frac{\ln p}{p^{ks}} = \sum_{n=1}^\infty \frac{\Lambda(n)}{n^s}.</div>
+    <p><span class="qed">∎</span></p>
+  </div>
+  <p>The function <span class="m">-\zeta'/\zeta</span> has a simple pole wherever <span class="m">\zeta</span> has a pole or a zero. Riemann's idea, completed by von Mangoldt in 1895, is to recover <span class="m">\psi(x)</span> from <span class="m">-\zeta'/\zeta</span> by a contour integral (Perron's formula), and then move the contour to the left, picking up a residue at every pole on the way: <span class="m">x</span> from the pole of <span class="m">\zeta</span> at <span class="m">s=1</span>, and <span class="m">-x^\rho/\rho</span> from each zero <span class="m">\rho</span>. The result is exact:</p>
+  <div class="box thm"><span class="tag">Theorem · the explicit formula (von Mangoldt, 1895)</span>
+    <div class="md">\psi(x) = x - \sum_{\rho} \frac{x^\rho}{\rho} - \ln 2\pi - \frac12\ln\!\left(1 - x^{-2}\right)</div>
+    <p>for <span class="m">x > 1</span> not a prime power, where the sum is over the non-trivial zeros, taken in order of <span class="m">|\operatorname{Im}\rho|</span>. (The last term is the trivial zeros' contribution.)</p>
+  </div>
+  <p>Pair each zero <span class="m">\rho = \beta + i\gamma</span> with its conjugate. Their two terms add up to a real wave,</p>
+  <div class="md">\frac{x^\rho}{\rho} + \frac{x^{\bar\rho}}{\bar\rho} = \frac{2x^{\beta}}{|\rho|}\cos\left(\gamma\ln x - \arg\rho\right),</div>
+  <p>which oscillates with "frequency" <span class="m">\gamma</span> (in <span class="m">\ln x</span>) and has size <span class="m">x^\beta</span>. The primes are a sum of waves, one for each zero. That is why the film calls the zeros the notes of the music of the primes.</p>
+  <div class="fig wide" id="fig-explicit">
+    <h4>Figure 4 · Building the primes from the zeros</h4>
+    <p class="sub">White: the true staircase ψ(x). Green: the explicit formula with only the first K zeros. Watch steps appear at 2, 3, 4, 5, 7, 8, 9, 11, … as K grows.</p>
+    <canvas aria-label="The explicit formula approximating the staircase psi of x" role="img"></canvas>
+    <div class="ctrl">
+      <label><span>zeros K</span><input type="range" name="k" min="0" max="1000" step="1" value="10"><output for="k">10</output></label>
+      <label><span>x up to</span><input type="range" name="x" min="20" max="120" step="1" value="50"><output for="x">50</output></label>
+    </div>
+    <p class="read"></p>
+  </div>
+  <h3>So why ½?</h3>
+  <p>Each wave has size about <span class="m">x^\beta</span>. If every <span class="m">\beta = \tfrac12</span>, the error in <span class="m">\psi(x) \approx x</span> is at most about <span class="m">\sqrt{x}</span> (times logarithms). If some zero had <span class="m">\beta = 0.8</span>, the primes would wobble as far as <span class="m">x^{0.8}</span>. Because zeros come in pairs <span class="m">\beta</span> and <span class="m">1-\beta</span>, the largest <span class="m">\beta</span> is at least <span class="m">\tfrac12</span>, so <span class="m">\sqrt x</span> is the best one could ever hope for. RH says that best case is the truth.</p>
+  <div class="box thm"><span class="tag">Theorem · von Koch (1901), Schoenfeld (1976)</span>
+    <p>RH is true if and only if <span class="m">\pi(x) = \operatorname{Li}(x) + O(\sqrt{x}\ln x)</span>. More precisely, RH implies <span class="m">|\pi(x) - \operatorname{li}(x)| \lt \frac{1}{8\pi}\sqrt{x}\,\ln x</span> for all <span class="m">x \ge 2657</span>, where <span class="m">\operatorname{li}(x) = \operatorname{Li}(x) + 1.045\ldots</span></p>
+  </div>
+  <div class="box warn"><span class="tag">Evidence can mislead</span>
+    <p>In every table ever printed, <span class="m">\pi(x) \lt \operatorname{li}(x)</span>. Yet in 1914 Littlewood proved that <span class="m">\pi(x) - \operatorname{li}(x)</span> changes sign infinitely often. The first crossing is believed to be near <span class="m">1.4 \times 10^{316}</span>, far beyond any computer. Likewise the Mertens conjecture, checked to huge heights, was disproved in 1985. This is why mathematicians want a proof of RH, not just ten trillion confirmed zeros.</p>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="ch" id="proofs" aria-labelledby="h-proofs">
+  <p class="ch-num" data-n="08">Chapter 8</p>
+  <h2 id="h-proofs">Proving it</h2>
+  <p>For 167 years nobody could prove the Riemann Hypothesis. But a great deal around it was proved, and those proofs show both the power of the classical methods and exactly where they run out. Here they are, in the order they push into the critical strip, followed by the proof announced in 2026.</p>
+
+  <h3>Step 1 · Nothing to the right of the strip</h3>
+  <p>Proof 5 showed <span class="m">\zeta(s) \ne 0</span> for <span class="m">\operatorname{Re}s > 1</span>, straight from the Euler product. The next step is the edge itself.</p>
+
+  <h3>Step 2 · Nothing on the edge</h3>
+  <div class="box thm"><span class="tag">Theorem · Hadamard, de la Vallée Poussin (1896)</span>
+    <p><span class="m">\zeta(1 + it) \ne 0</span> for every real <span class="m">t</span>.</p>
+  </div>
+  <div class="box proof"><span class="tag">Proof 8 · Mertens' 3–4–1 trick</span>
+    <ol class="steps">
+      <li>For <span class="m">\sigma > 1</span>, Proof 7 gives <span class="m">\ln\zeta(s) = \sum_{n \ge 2} \frac{c_n}{n^s}</span> with all <span class="m">c_n \ge 0</span> (<span class="m">c_n = 1/k</span> when <span class="m">n = p^k</span>, else 0). Taking real parts, <div class="md">\ln|\zeta(\sigma + it)| = \sum_n \frac{c_n}{n^\sigma}\cos(t \ln n).</div></li>
+      <li>The simple identity <span class="m">3 + 4\cos\theta + \cos 2\theta = 2(1 + \cos\theta)^2 \ge 0</span> (expand using <span class="m">\cos 2\theta = 2\cos^2\theta - 1</span>) gives, term by term with <span class="m">\theta = t\ln n</span>, <div class="md">3\ln|\zeta(\sigma)| + 4\ln|\zeta(\sigma+it)| + \ln|\zeta(\sigma+2it)| \ge 0,</div> that is, <span class="m">|\zeta(\sigma)|^3\, |\zeta(\sigma+it)|^4\, |\zeta(\sigma+2it)| \ge 1</span> for every <span class="m">\sigma > 1</span>.</li>
+      <li>Now suppose <span class="m">\zeta(1 + it) = 0</span> for some <span class="m">t \ne 0</span>, and let <span class="m">\sigma \to 1^+</span>. Near the pole, <span class="m">\zeta(\sigma) \approx \frac{1}{\sigma - 1}</span>. Near a zero, <span class="m">|\zeta(\sigma+it)| \le C(\sigma-1)</span>. And <span class="m">\zeta(\sigma + 2it)</span> stays bounded, since <span class="m">1 + 2it</span> is not the pole.</li>
+      <li>So the product is at most about <span class="m">\frac{1}{(\sigma-1)^3}\cdot C^4(\sigma-1)^4 \cdot B = C^4 B\,(\sigma - 1) \to 0</span>, contradicting "<span class="m">\ge 1</span>". Hence <span class="m">\zeta(1+it) \ne 0</span>. <span class="qed">∎</span></li>
+    </ol>
+    <p>The power 4 on the zero beats the power 3 on the pole: that is the whole trick. It only works because the line is <span class="m">\sigma = 1</span>, right next to the pole.</p>
+  </div>
+
+  <h3>Step 3 · The Prime Number Theorem</h3>
+  <p>Step 2 is all that is needed. The shortest modern route is D. J. Newman's (1980), beautifully written up by Don Zagier in <em>Newman's short proof of the Prime Number Theorem</em> (1997):</p>
+  <div class="box proof"><span class="tag">Proof 9 · outline (each step is a page or less)</span>
+    <ol class="steps">
+      <li>Let <span class="m">\vartheta(x) = \sum_{p \le x}\ln p</span>. A simple estimate with the binomial coefficient <span class="m">\binom{2n}{n}</span> shows <span class="m">\vartheta(x) \le Cx</span>.</li>
+      <li>Let <span class="m">\Phi(s) = \sum_p \frac{\ln p}{p^s}</span>. Then <span class="m">\Phi(s) - \frac{1}{s-1}</span> extends to an analytic function on <span class="m">\operatorname{Re}s \ge 1</span>. This is where Step 2 is used: <span class="m">\Phi</span> differs from <span class="m">-\zeta'/\zeta</span> by something harmless, and <span class="m">-\zeta'/\zeta</span> has no poles on <span class="m">\operatorname{Re} s = 1</span> except at <span class="m">s = 1</span> because <span class="m">\zeta</span> has no zeros there.</li>
+      <li>Newman's analytic theorem (a contour-integral argument): if <span class="m">f</span> is bounded and its Laplace transform extends analytically to <span class="m">\operatorname{Re} z \ge 0</span>, then <span class="m">\int_0^\infty f(t)\,dt</span> converges. Applied to <span class="m">f(t) = \vartheta(e^t)e^{-t} - 1</span>, this gives that <span class="m">\int_1^\infty \frac{\vartheta(x) - x}{x^2}\,dx</span> converges.</li>
+      <li>If <span class="m">\vartheta(x) \ge \lambda x</span> for some <span class="m">\lambda > 1</span> and arbitrarily large <span class="m">x</span>, then since <span class="m">\vartheta</span> is increasing the integral over <span class="m">[x, \lambda x]</span> would be at least a fixed positive amount, infinitely often: impossible. Same for <span class="m">\lambda \lt 1</span>. So <span class="m">\vartheta(x) \sim x</span>.</li>
+      <li>Finally <span class="m">\vartheta(x) \le \pi(x)\ln x</span>, and for any <span class="m">\varepsilon > 0</span>, <span class="m">\vartheta(x) \ge (1-\varepsilon)\ln x\,\bigl(\pi(x) - x^{1-\varepsilon}\bigr)</span>, which squeezes <span class="m">\pi(x) \sim x/\ln x</span>. <span class="qed">∎</span></li>
+    </ol>
+  </div>
+  <p>De la Vallée Poussin pushed further: there are no zeros in a thin region <span class="m">\sigma > 1 - \frac{c}{\ln |t|}</span> (for large <span class="m">|t|</span>), which gives the error term <span class="m">\pi(x) = \operatorname{Li}(x) + O\!\left(x e^{-c\sqrt{\ln x}}\right)</span>. Notice the problem: this region gets <em>thinner</em> as <span class="m">t</span> grows. With these methods nobody could prove there are no zeros with <span class="m">\sigma > 0.999</span>, let alone <span class="m">\sigma > \tfrac12</span>.</p>
+
+  <h3>Step 4 · Zeros on the line: infinitely many, then a positive share</h3>
+  <div class="box thm"><span class="tag">Theorem · Hardy (1914)</span>
+    <p>Infinitely many zeros lie on the critical line.</p>
+  </div>
+  <p><strong>The idea.</strong> <span class="m">Z(t)</span> is real, so if it had only finitely many zeros it would keep one sign for all large <span class="m">t</span>, and then <span class="m">\left|\int_T^{2T} Z(t)\,dt\right| = \int_T^{2T} |Z(t)|\,dt</span>. But the oscillating factor <span class="m">e^{i\theta(t)}</span> makes the left side small, about <span class="m">T^{7/8}</span> at most, while the right side is at least <span class="m">\left|\int_T^{2T}\zeta(\tfrac12+it)\,dt\right|</span>, which is about <span class="m">T</span> (the leading term 1 in the series survives the integration). For large <span class="m">T</span>, <span class="m">T^{7/8} \lt T</span>: contradiction.</p>
+  <p>Later work showed a positive <em>proportion</em> of zeros lie on the line:</p>
+  <div class="tw"><table class="t">
+    <thead><tr><th>Year</th><th>Who</th><th>Share of zeros proved on the line</th></tr></thead>
+    <tbody>
+      <tr><td>1942</td><td>Atle Selberg</td><td class="hi">a positive proportion</td></tr>
+      <tr><td>1974</td><td>Norman Levinson</td><td class="hi">more than one third</td></tr>
+      <tr><td>1989</td><td>Brian Conrey</td><td class="hi">more than two fifths</td></tr>
+      <tr><td>2020</td><td>Pratt, Robles, Zaharescu, Zeindler</td><td class="hi">more than five twelfths (41.7%)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Step 5 · What computers and recent theory say</h3>
+  <ul>
+    <li><strong>Computation.</strong> Xavier Gourdon (2004) checked that the first <span class="m">10^{13}</span> zeros are on the line; David Platt and Tim Trudgian (2021) rigorously verified RH for every zero up to height <span class="m">3 \times 10^{12}</span>.</li>
+    <li><strong>The de Bruijn–Newman constant <span class="m">\Lambda</span>.</strong> Deform <span class="m">\xi</span> by a parameter; RH is equivalent to <span class="m">\Lambda \le 0</span>. Rodgers and Tao (2018) proved <span class="m">\Lambda \ge 0</span>, and the Polymath project showed <span class="m">\Lambda \le 0.22</span>. So RH, if true, is only <em>just</em> true.</li>
+    <li><strong>Zero density.</strong> Even where zeros off the line might exist, there cannot be many of them. In 2024 Larry Guth and James Maynard improved Ingham's 1940 bound on how many there can be, the first real progress on that question in 80 years.</li>
+  </ul>
+
+  <h3>The missing step</h3>
+  <p>To prove RH you must rule out a zero <span class="m">\beta + i\gamma</span> with <span class="m">\tfrac12 \lt \beta \lt 1</span>, for every height <span class="m">\gamma</span>. The 3–4–1 trick works only beside the pole. The integral methods behind Hardy and Conrey find zeros <em>on</em> the line, but cannot show that <em>all</em> of them are there. Something genuinely new was needed.</p>
+
+  <h3 id="proof-2026">Step 6 · November 2026: a proof</h3>
+  <div class="box thm"><span class="tag">Announced 20 November 2026 · Levent Alpöge, working with Claude</span>
+    <p>Every non-trivial zero of <span class="m">\zeta(s)</span> has real part <span class="m">\tfrac12</span>. The same work proves the Generalized Riemann Hypothesis for Dirichlet <span class="m">L</span>-functions (every modulus, every character).</p>
+  </div>
+  <p>The proof came in an unusual form. Alpöge, a number theorist, found it working with the AI model Claude, and released it not as a paper but as a <strong>Lean</strong> formalisation: about 17 million lines of code that a computer checks step by step, with a four-page note describing it. Lean is a <em>proof assistant</em>: it accepts a proof only if every single step follows from the axioms and from results already checked in its library, Mathlib.</p>
+  <ul>
+    <li><strong>Checked by machine.</strong> Many people compiled the code independently with no errors, and separate tools confirmed that the theorem proved is exactly the Riemann Hypothesis as Mathlib states it. On 21 November the Lean FRO and the Mathlib community issued a statement certifying that both the statement and the proof are correct.</li>
+    <li><strong>The idea.</strong> Alpöge describes the argument as a descendant of Sergei Stepanov's method, the elementary way of proving the Riemann Hypothesis for curves over finite fields from chapter 9. Commentators have noted that it is more algebraic than the analytic attacks of chapters 7 and 8.</li>
+    <li><strong>Not yet understood by people.</strong> The proof is not yet a readable paper and has not been refereed. Alpöge has said he wants to understand the argument, simplify it and write it up, and mathematicians have started writing human-readable outlines. James Maynard told <em>Nature</em> he suspects the proof will turn out to be correct.</li>
+  </ul>
+  <div class="box note"><span class="tag">What does "proved" mean here?</span>
+    <p>A Lean check means a computer has verified every logical step, which is far stronger than a referee's reading. But mathematicians want more than a guarantee: they want to <em>understand why</em> it is true, so the ideas can be used elsewhere. That is the work now under way. (As of this page's last update we have found no decision yet from the Clay Mathematics Institute about its prize.)</p>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="ch" id="proved-world" aria-labelledby="h-world">
+  <p class="ch-num" data-n="09">Chapter 9</p>
+  <h2 id="h-world">A world where it is proved</h2>
+  <p>There is a parallel universe of arithmetic where the Riemann Hypothesis has been proved: arithmetic with <strong>polynomials over a finite field</strong>. Studying it shows what a proof might look like.</p>
+  <h3>The warm-up: RH for polynomials, in one line</h3>
+  <p>Work modulo a prime <span class="m">q</span>. Monic polynomials play the role of positive whole numbers, irreducible ones play the role of primes, and the "size" of a polynomial <span class="m">f</span> of degree <span class="m">d</span> is <span class="m">|f| = q^d</span>. There are exactly <span class="m">q^d</span> monic polynomials of degree <span class="m">d</span>, so the zeta function is a geometric series:</p>
+  <div class="md">\zeta_{\mathbb{F}_q[T]}(s) = \sum_{f\ \text{monic}} \frac{1}{|f|^s} = \sum_{d=0}^\infty \frac{q^d}{q^{ds}} = \frac{1}{1 - q^{1-s}}.</div>
+  <p>It has an Euler product over irreducible polynomials (by unique factorisation, exactly as in Proof 3) and no zeros at all. The Riemann Hypothesis holds trivially.</p>
+  <h3>Curves: where it gets real</h3>
+  <p>Take the curve <span class="m">E: y^2 = x^3 + x + 1</span> and count its solutions modulo a prime <span class="m">p</span>. Writing the count (including one "point at infinity") as <span class="m">p + 1 - a_p</span>, the zeta function of <span class="m">E</span> turns out to be</p>
+  <div class="md">Z_E(T) = \frac{1 - a_p T + pT^2}{(1-T)(1-pT)}, \qquad T = p^{-s}.</div>
+  <p>Here the Riemann Hypothesis says the zeros have <span class="m">\operatorname{Re}s = \tfrac12</span>, that is, both roots of <span class="m">1 - a_pT + pT^2</span> have size exactly <span class="m">1/\sqrt p</span>. The two roots multiply to <span class="m">1/p</span>, so this happens exactly when they are complex conjugates: when the discriminant is negative, <span class="m">a_p^2 \lt 4p</span>, i.e. <span class="m">|a_p| \le 2\sqrt p</span>.</p>
+  <div class="box thm"><span class="tag">Theorem · Hasse (1933): RH for elliptic curves</span>
+    <p>For every prime <span class="m">p</span> of good reduction, <span class="m">|a_p| \le 2\sqrt{p}</span>.</p>
+  </div>
+  <div class="fig wide" id="fig-hasse">
+    <h4>Figure 5 · The Riemann Hypothesis, true for this curve</h4>
+    <p class="sub">Each gold dot is aₚ / 2√p for y² = x³ + x + 1 modulo a prime p, counted by this page. Hasse proved they can never leave the band. (They spread out in a semicircle shape: the Sato–Tate law, proved in 2011.)</p>
+    <canvas aria-label="Scatter plot of a p over two root p, all between minus one and one" role="img"></canvas>
+    <div class="ctrl"><label><span>Try a prime p</span><input type="number" name="p" min="3" max="199999" value="101" inputmode="numeric"></label></div>
+    <p class="read"></p>
+  </div>
+  <p>André Weil proved the analogue for every curve over a finite field (1948), and Pierre Deligne proved it for every variety over a finite field (1974), a result that earned him the Fields Medal. Sergei Stepanov (1969) found an elementary route for curves, using cleverly chosen auxiliary polynomials, and it is this method that Alpöge says his 2026 proof grew from. Their proofs use <strong>geometry</strong>: the Frobenius map <span class="m">x \mapsto x^p</span> acts on the curve, the zeros are its eigenvalues, and positivity of intersection numbers forces them onto the "critical line". For ordinary whole numbers there is no known Frobenius and no known geometry to intersect in. Finding one (people speak of the "field with one element") is one of the great dreams of modern mathematics.</p>
+</section>
+
+<!-- 10 -->
+<section class="ch" id="roads" aria-labelledby="h-roads">
+  <p class="ch-num" data-n="10">Chapter 10</p>
+  <h2 id="h-roads">Roads to a proof, and other faces of RH</h2>
+  <h3>Hilbert–Pólya: zeros as energy levels</h3>
+  <p>Around 1912–1914, Hilbert and Pólya each suggested: perhaps the numbers <span class="m">\gamma</span> (with zeros at <span class="m">\tfrac12 + i\gamma</span>) are the eigenvalues of some <strong>self-adjoint operator</strong>. Self-adjoint operators (the "observables" of quantum mechanics) always have real eigenvalues, so all <span class="m">\gamma</span> would be real, which is exactly RH.</p>
+  <p>The idea gained real weight in 1972. Hugh Montgomery found a formula for how pairs of zeros are spaced, and at tea in Princeton Freeman Dyson recognised it: it is the formula for eigenvalues of large random Hermitian matrices (the Gaussian Unitary Ensemble, GUE), used to model energy levels of heavy nuclei. Andrew Odlyzko's computations of zeros near the <span class="m">10^{20}</span>th confirmed the match to stunning accuracy. Chapter 12 of the film shows it with the first thousand zeros. No one has found the operator.</p>
+  <h3>Statements equivalent to RH</h3>
+  <p>RH can be restated in many ways that never mention complex numbers. Prove any one and you have proved RH.</p>
+  <ul>
+    <li><strong>Primes:</strong> <span class="m">|\pi(x) - \operatorname{li}(x)| \lt \frac{1}{8\pi}\sqrt{x}\ln x</span> for all <span class="m">x \ge 2657</span> (chapter 7).</li>
+    <li><strong>The Möbius function:</strong> let <span class="m">\mu(n) = (-1)^k</span> if <span class="m">n</span> is a product of <span class="m">k</span> distinct primes and <span class="m">0</span> otherwise, and <span class="m">M(x) = \sum_{n\le x}\mu(n)</span>. RH is equivalent to <span class="m">M(x) = O(x^{1/2 + \varepsilon})</span> for every <span class="m">\varepsilon > 0</span>: the Möbius function behaves like a fair coin.</li>
+    <li><strong>Divisors (Robin, 1984):</strong> with <span class="m">\sigma(n)</span> the sum of the divisors of <span class="m">n</span>, RH is equivalent to <span class="m">\sigma(n) \lt e^{\gamma}\, n\ln\ln n</span> for every <span class="m">n > 5040</span>. Lagarias (2002) gave a version using only harmonic numbers: <span class="m">\sigma(n) \le H_n + e^{H_n}\ln H_n</span> for all <span class="m">n</span>.</li>
+  </ul>
+  <div class="fig wide" id="fig-robin">
+    <h4>Figure 6 · Robin's inequality</h4>
+    <p class="sub">σ(n) / (n ln ln n) for n up to 100,000 (log scale). RH is equivalent to: after 5040, no number ever reaches the gold line again. The numbers that come closest are the highly composite ones.</p>
+    <canvas aria-label="Robin's ratio for every n up to one hundred thousand, against the line e to the gamma" role="img"></canvas>
+    <p class="read"></p>
+  </div>
+  <div class="box teach"><span class="tag">For teachers</span>
+    <p>This page is built to be used in class with Year 12 and 13, especially Further Maths groups. Some ways in:</p>
+    <ul>
+      <li><strong>Series and proof by contradiction</strong> (Year 12): Proofs 1, 2 and 4. Students can test Oresme's grouping on a spreadsheet and meet the idea that the harmonic series diverges while <span class="m">\sum 1/n^2</span> converges.</li>
+      <li><strong>Complex numbers and Euler's formula</strong> (Further Maths): chapter 4 and Figure 2. Ask: why is the length of <span class="m">n^{-s}</span> independent of <span class="m">t</span>? What happens to the arrows when <span class="m">t</span> doubles?</li>
+      <li><strong>Trigonometric identities</strong>: Proof 8 rests on <span class="m">3 + 4\cos\theta + \cos2\theta = 2(1+\cos\theta)^2</span>, a nice A Level exercise with a famous payoff.</li>
+      <li><strong>What counts as a proof?</strong> The 2026 proof was checked by a computer before any person could read it (chapter 8). Is a machine-checked proof that no one yet understands a proof? A lively debate for a Year 13 class.</li>
+      <li><strong>Mathematical evidence</strong>: the "Evidence can mislead" box (Littlewood, Mertens) is a good discussion on why ten trillion examples are not a proof.</li>
+    </ul>
+    <p>The film's chapters can be shown one at a time (use the chapter buttons under it); every chapter has captions, and each starts with its own equation in the corner.</p>
+  </div>
+</section>
+
+<!-- check -->
+<section class="ch" id="check" aria-labelledby="h-check">
+  <p class="ch-num">Check yourself</p>
+  <h2 id="h-check">Eight questions</h2>
+  <p>Pick an answer to see why it is right or wrong. <span class="score"></span></p>
+  <ol class="quiz"></ol>
+</section>
+
+<section class="ch" id="reading" aria-labelledby="h-read">
+  <p class="ch-num">Further reading</p>
+  <h2 id="h-read">Where to go next</h2>
+  <ul class="books">
+    <li><b>Barry Mazur and William Stein, <em>Prime Numbers and the Riemann Hypothesis</em> (2016)</b><small>Short, visual, aimed at readers with A Level maths. The best next step.</small></li>
+    <li><b>John Derbyshire, <em>Prime Obsession</em> (2003)</b><small>Alternates history chapters with maths chapters; very readable.</small></li>
+    <li><b>Marcus du Sautoy, <em>The Music of the Primes</em> (2003)</b><small>The story of the people, from Riemann to random matrices.</small></li>
+    <li><b>H. M. Edwards, <em>Riemann's Zeta Function</em> (1974)</b><small>Goes through Riemann's paper line by line, with a translation. University level.</small></li>
+    <li><b>Don Zagier, <em>Newman's short proof of the Prime Number Theorem</em> (American Mathematical Monthly, 1997)</b><small>Four pages; readable after a first course in complex analysis.</small></li>
+    <li><b>Nature news, <em>Mathematicians astounded by AI and human-written proofs of iconic Riemann hypothesis</em> (2026)</b><small>The announcement and first reactions: <a href="https://www.nature.com/articles/d41586-026-03812-7" rel="noopener">nature.com</a></small></li>
+    <li><b>Michael Rubinstein (Waterloo), <em>The Alpöge–Claude proof of the Riemann hypothesis explained for the Riemann zeta function</em></b><small>A human-readable outline of the 2026 proof, for university readers: <a href="https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/" rel="noopener">math.uwaterloo.ca</a></small></li>
+    <li><b>Enrico Bombieri, <em>The Riemann Hypothesis</em> (Clay Mathematics Institute)</b><small>The official problem description: <a href="https://www.claymath.org/millennium/riemann-hypothesis/" rel="noopener">claymath.org</a></small></li>
+  </ul>
+</section>
+</main>
+
+<footer class="foot">
+  <p>Fresh Beyond · The Riemann Hypothesis. Every number on this page is computed in your browser; nothing is sent anywhere.</p>
+  <p><a href="../">Fresh home</a><a href="../beyond/">Fresh Beyond</a><a href="#top">Back to top</a></p>
+</footer>
+</body>
+</html>

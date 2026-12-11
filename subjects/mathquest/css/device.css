@@ -1,0 +1,42 @@
+/* Phones and iPads: loaded after app.css. Additive only: tap targets, 16 px inputs, reading sizes and a few
+   layouts that use the width of an iPad. The look, colours and content are unchanged. */
+
+/* touch screens: 44 px targets, and inputs at 16 px so iOS Safari never zooms in when one is focused */
+@media (pointer: coarse) {
+  .search-input, .input, input.input, select.select, .select select, textarea, .q-input { font-size: max(16px, 1em); }
+  .search-input { height: 44px; }
+  .tb-logo { min-width: 44px; min-height: 44px; place-items: center; }
+  .btn-icon { min-width: 44px; min-height: 44px; }
+  .hero-pause { width: 44px; height: 44px; }
+  .section-link, .link-btn, .chip-outline, a.chip, button.chip { min-height: 44px; }
+  .seg-btn { min-width: 44px; justify-content: center; }
+  .card li > a, .side-list a, .mini-path a { min-height: 44px; }
+  .crumbs a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; }
+  .tl-title a, .fs-sec h3 a, .card h3 > a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; }
+  .crate-odds summary { min-height: 44px; }
+}
+
+/* tables that are wider than their card scroll inside it */
+.crate-odds { max-width: 100%; overflow-x: auto; }
+
+/* iPad portrait (760-959 px, no sidebar yet): the home hero uses the width, text beside the video */
+@media (min-width: 760px) and (max-width: 959.98px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+  .hero-figure { max-width: none; }
+  .hero h1 { font-size: 2.6rem; }
+  .hero-ctas .btn { flex: 1 1 auto; }
+}
+
+/* phones: nothing that carries meaning below 14 px */
+@media (max-width: 600px) {
+  .small, .muted.small, .tcard-sum, .fs-fact dt, .pb-foot, .footer p, .uc-row .small { font-size: 0.875rem; }
+  .chip-sm, .tnum.chip-sm, .tcard-len, .tcard-st, .tcard-len .tnum { font-size: 0.8125rem; }
+  .odds td, .odds th { font-size: 0.8125rem; }
+  .side-h { font-size: 0.875rem; }
+}
+
+/* landscape phones: keep the video and its controls on the short screen */
+@media (max-height: 500px) and (orientation: landscape) {
+  .mqv-player:not(:fullscreen) .mqv-frame { max-width: calc((100svh - 96px) * 16 / 9); }
+  .dlg { max-height: calc(100svh - 16px); }
+}

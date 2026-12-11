@@ -86,21 +86,24 @@ const EconTools = (() => {
 
   const revisionFiles = [
     'study-improvements.js?v=native-tools-1',
-    'study-tools.js?v=mock-review-1',
+    'study-tools.js?v=paper1-rebuild-1',
+    'written-retries.js?v=1',
+    'daily-revision.js?v=paper1-rebuild-1',
+    'source-drills.js?v=1',
     'mock-workspace.js?v=full-extracts-1',
-    'mock-corrections.js?v=verified-model-answer-1',
-    'revision-lab.js?v=mock-review-1',
-    'progress.js?v=study-improvements'
+    'mock-corrections.js?v=prepared-answers-1',
+    'revision-lab.js?v=paper1-rebuild-1',
+    'progress.js?v=paper1-rebuild-1'
   ];
   const gameFiles = ['games-campaign.js?v=1', 'games-missions.js?v=1', 'games.js?v=native-tools-1', 'games-guis.js?v=native-tools-1'];
   const needsMocks = new Set(['revision-test', 'revision-retry', 'revision-corrections']);
-  const needsQuestions = new Set(['progress', 'progress-weak-topics', 'revision-review', 'revision-history', 'revision-writing', 'sources']);
-  const usesMarker = new Set(['revision-test', 'revision-retry', 'revision-writing', 'revision-corrections']);
+  const needsQuestions = new Set(['progress', 'progress-weak-topics', 'revision-review', 'revision-history', 'revision-writing', 'revision-mistakes', 'revision-written-retry', 'sources']);
+  const usesMarker = new Set(['revision-test', 'revision-retry', 'revision-writing', 'revision-corrections', 'revision-written-retry']);
   let session;
 
   async function loadMockBanks() {
     await Promise.all([
-      load('mock-paper-1.js?v=mock-load-1'), load('mock-paper-2-choices.js?v=1'),
+      load('mock-paper-1.js?v=paper1-rebuild-1'), load('mock-paper-2-choices.js?v=1'),
       load('mock-source-extensions.js?v=1')
     ]);
     await load('mock-paper-2.js?v=paper-source-1');
@@ -115,19 +118,22 @@ const EconTools = (() => {
     }
     for (const file of revisionFiles) await load(file);
     const lastTest = revisionState('test', null);
-    const needsMockBanks = needsMocks.has(page) ||
+    const reviewingMistakes = ['revision-review', 'revision-mistakes', 'revision-written-retry'].includes(page);
+    const archivedPaper2 = reviewingMistakes && revisionState('mock-history', []).some(item => item.mode === 'p2' && item.corrections?.length);
+    const needsMockBanks = needsMocks.has(page) || archivedPaper2 ||
       (needsQuestions.has(page) && lastTest?.finished && ['p1', 'p2'].includes(lastTest.mode));
     const needsPracticeBank = page === 'revision-test'
       ? lastTest && lastTest.mode !== 'p2'
       : needsMockBanks || needsQuestions.has(page);
     await Promise.all([
       needsMockBanks ? loadMockBanks() : null,
+      needsMockBanks || page === 'revision-topics' ? window.ECON.loadPaper1() : null,
       needsPracticeBank ? loadQuestions() : null
     ]);
-    if (usesMarker.has(page) && page !== 'revision-test') await loadEconomicsMarker();
+    if (usesMarker.has(page) && page !== 'revision-test' && page !== 'revision-written-retry') await loadEconomicsMarker();
     if (['progress', 'progress-weak-topics', 'revision-checklist'].includes(page)) {
       await load('progress-export.js?v=1', 'module');
-      if (page !== 'revision-checklist') await load('progress-backup.js?v=native-tools-1', 'module');
+      if (page !== 'revision-checklist') await load('progress-backup.js?v=practice-bookmarks-1', 'module');
     }
     if (!host.isConnected) return;
     session = { host, page, id, loadQuestions };
@@ -165,7 +171,7 @@ const EconTools = (() => {
   }
 
   function loadEconomicsMarker() {
-    return load('local-marker.js?v=mock-feedback-1');
+    return load('local-marker.js?v=prepared-answers-1');
   }
 
   return { mount, renderMounted, loadEconomicsMarker, usesMarker };
@@ -179,3 +185,4 @@ function render(autoMark) {
 function loadEconomicsMarker() {
   return EconTools.loadEconomicsMarker();
 }
+

@@ -18,7 +18,7 @@ function loadWalletApi() {
   };
   window.top = window;
   const document = {
-    currentScript: {src: "https://gisfresh.me/gis-points.js?v=10"},
+    currentScript: {src: "http://127.0.0.1:8765/gis-points.js?v=10"},
     documentElement: {dataset: {gisPointsMode: "wallet-only"}},
     readyState: "loading",
     addEventListener() {},
@@ -28,7 +28,7 @@ function loadWalletApi() {
     window,
     localStorage,
     navigator: {},
-    location: {hostname: "gisfresh.me"},
+    location: {hostname: "127.0.0.1", pathname: "/five-in-a-row-points.html"},
     Event: class Event { constructor(type) { this.type = type; } },
     queueMicrotask,
     URL,

@@ -51,7 +51,7 @@
         {
           "type": "animated_counter",
           "id": "launch",
-          "label": "Launch budget $50,000",
+          "label": "Launch budget £50,000",
           "color": "#F2C14E"
         }
       ],
@@ -222,8 +222,8 @@
       "camera_motion": "zoom_into_ring_segment",
       "title": "Market Share Ring Builds",
       "labels": [
-        "Total market: $8m revenue",
-        "Verdant Crunch: $1.6m",
+        "Total market: £8m revenue",
+        "Verdant Crunch: £1.6m",
         "Share shows strength, not profit"
       ],
       "elements": [
@@ -236,13 +236,13 @@
         {
           "type": "animated_counter",
           "id": "total",
-          "label": "Total market $8,000,000",
+          "label": "Total market £8,000,000",
           "color": "#4A5A6A"
         },
         {
           "type": "animated_counter",
           "id": "brand",
-          "label": "Brand revenue $1,600,000",
+          "label": "Brand revenue £1,600,000",
           "color": "#2E8B6B"
         },
         {
@@ -274,7 +274,7 @@
         "highlight_intersection": "twenty percent segment"
       },
       "narration": {
-        "text": "Market share is the percentage of total market sales or revenue held by one brand. Here the health snack market sells two million packs a year at four dollars each, giving eight million dollars of sales. Verdant Crunch sells four hundred thousand packs, worth one point six million dollars. One point six divided by eight, times one hundred, gives twenty percent. The ring fills to show that share. Share shows competitive strength, not profit. More rivals now enter, so the firm must differentiate or cut its price.",
+        "text": "Market share is the percentage of total market sales or revenue held by one brand. Here the health snack market sells two million packs a year at four pounds each, giving eight million pounds of sales. Verdant Crunch sells four hundred thousand packs, worth one point six million pounds. One point six divided by eight, times one hundred, gives twenty percent. The ring fills to show that share. Share shows competitive strength, not profit. More rivals now enter, so the firm must differentiate or cut its price.",
         "words": 87,
         "wpm": 145.0,
         "captions": [
@@ -286,12 +286,12 @@
           {
             "in": 69.207,
             "out": 77.897,
-            "text": "Here the health snack market sells two million packs a year at four dollars each, giving eight million dollars of sales."
+            "text": "Here the health snack market sells two million packs a year at four pounds each, giving eight million pounds of sales."
           },
           {
             "in": 77.897,
             "out": 83.276,
-            "text": "Verdant Crunch sells four hundred thousand packs, worth one point six million dollars."
+            "text": "Verdant Crunch sells four hundred thousand packs, worth one point six million pounds."
           },
           {
             "in": 83.276,
@@ -633,7 +633,7 @@
       "labels": [
         "2,000,000 packs in market",
         "400,000 packs sold",
-        "$4 per pack, $1.6m revenue"
+        "£4 per pack, £1.6m revenue"
       ],
       "elements": [
         {
@@ -651,13 +651,13 @@
         {
           "type": "bar_chart",
           "id": "revenue",
-          "label": "Revenue $1.6m",
+          "label": "Revenue £1.6m",
           "color": "#F2C14E"
         },
         {
           "type": "icon_money",
           "id": "campaign",
-          "label": "Campaign cost $100,000",
+          "label": "Campaign cost £100,000",
           "color": "#D64550"
         }
       ],
@@ -668,7 +668,7 @@
         },
         {
           "at_sec": 11,
-          "directive": "Revenue bar grows to $1.6m"
+          "directive": "Revenue bar grows to £1.6m"
         },
         {
           "at_sec": 22,
@@ -679,11 +679,11 @@
         "flow_nodes": [
           "2,000,000 market packs",
           "400,000 brand packs",
-          "$1.6m revenue"
+          "£1.6m revenue"
         ]
       },
       "narration": {
-        "text": "Follow the numbers. Two million packs are sold in the whole market. Verdant Crunch aims at gym goers and busy students, and reaches four hundred thousand buyers. At four dollars a pack, revenue is one point six million dollars, which is twenty percent of the eight million dollar market. The funnel focuses from two million shoppers to four hundred thousand buyers. If a niche campaign adds fifty thousand buyers, revenue grows by two hundred thousand dollars. The bar rises, but the campaign costs one hundred thousand dollars.",
+        "text": "Follow the numbers. Two million packs are sold in the whole market. Verdant Crunch aims at gym goers and busy students, and reaches four hundred thousand buyers. At four pounds a pack, revenue is one point six million pounds, which is twenty percent of the eight million pound market. The funnel focuses from two million shoppers to four hundred thousand buyers. If a niche campaign adds fifty thousand buyers, revenue grows by two hundred thousand pounds. The bar rises, but the campaign costs one hundred thousand pounds.",
         "words": 87,
         "wpm": 145.0,
         "captions": [
@@ -705,7 +705,7 @@
           {
             "in": 209.172,
             "out": 218.276,
-            "text": "At four dollars a pack, revenue is one point six million dollars, which is twenty percent of the eight million dollar market."
+            "text": "At four pounds a pack, revenue is one point six million pounds, which is twenty percent of the eight million pound market."
           },
           {
             "in": 218.276,
@@ -715,12 +715,12 @@
           {
             "in": 223.241,
             "out": 229.448,
-            "text": "If a niche campaign adds fifty thousand buyers, revenue grows by two hundred thousand dollars."
+            "text": "If a niche campaign adds fifty thousand buyers, revenue grows by two hundred thousand pounds."
           },
           {
             "in": 229.448,
             "out": 234,
-            "text": "The bar rises, but the campaign costs one hundred thousand dollars."
+            "text": "The bar rises, but the campaign costs one hundred thousand pounds."
           }
         ]
       }
@@ -819,7 +819,7 @@
     }
   ],
   "recap_quiz": {
-    "question": "Verdant Crunch sells 400,000 packs at $4 in a 2,000,000-pack market. Total market revenue is $8m. What is its market share?",
+    "question": "Verdant Crunch sells 400,000 packs at £4 in a 2,000,000-pack market. Total market revenue is £8m. What is its market share?",
     "options": [
       "10 percent",
       "20 percent",

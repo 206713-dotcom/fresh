@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "video_id": "VID_U5_0201",
+  "scenes": {
+    "1": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Cash movement",
+            { "h": "Cash inflow", "c": "good" },
+            { "h": "Cash outflow", "c": "bad" }
+          ],
+          "rows": [
+            {
+              "l": "Customers",
+              "cells": [
+                { "t": "Receipts arrive", "c": "good", "hl": true },
+                { "t": "—", "c": "muted" }
+              ]
+            },
+            {
+              "l": "Suppliers",
+              "cells": [
+                { "t": "—", "c": "muted" },
+                { "t": "Payments out", "c": "bad" }
+              ]
+            },
+            {
+              "l": "Wages, rent, energy, loan repayments",
+              "cells": [
+                { "t": "—", "c": "muted" },
+                { "t": "Paid when due", "c": "bad" }
+              ]
+            }
+          ],
+          "note": "Net cash flow = total inflows minus total outflows for one month, and it can be negative"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Profit counts sales made",
+              "s": "whether or not the money has arrived",
+              "c": "accent"
+            },
+            {
+              "l": "Cash counts only money received",
+              "s": "what has actually reached the account",
+              "c": "good"
+            },
+            {
+              "l": "Shops pay after 60 days",
+              "s": "loaves collected today, invoice later",
+              "c": "warn"
+            },
+            {
+              "l": "Profit healthy, balance shrinking",
+              "s": "cash is what settles the bills",
+              "c": "bad"
+            }
+          ],
+          "note": "Owners watch cash flow as closely as profit"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "£9,500",
+              "l": "April inflows",
+              "s": "total cash received",
+              "c": "good"
+            },
+            {
+              "v": "£8,000",
+              "l": "April outflows",
+              "s": "total cash paid out",
+              "c": "bad"
+            },
+            {
+              "v": "£1,500",
+              "l": "Net cash flow",
+              "s": "£9,500 minus £8,000",
+              "c": "accent2"
+            },
+            {
+              "v": "£3,500",
+              "l": "Closing balance",
+              "s": "£2,000 opening plus £1,500",
+              "c": "accent"
+            }
+          ],
+          "note": "Two simple formulas hold the whole forecast together"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "May inflows",
+              "s": "£8,200 received",
+              "tag": "in",
+              "c": "good"
+            },
+            {
+              "l": "May outflows",
+              "s": "£10,600, including the £1,800 oven",
+              "tag": "out",
+              "c": "bad"
+            },
+            {
+              "l": "Net cash flow",
+              "s": "£8,200 - £10,600 = -£2,400",
+              "tag": "net",
+              "c": "warn"
+            },
+            {
+              "l": "May closing balance",
+              "s": "£3,500 - £2,400 = £1,100",
+              "tag": "closing",
+              "c": "accent"
+            }
+          ],
+          "note": "May closes at £1,100: the balance falls by £2,400 but stays positive"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "June opening balance",
+              "v": 1100,
+              "c": "muted",
+              "sub": "the cushion going in"
+            },
+            {
+              "l": "June inflows",
+              "v": 7400,
+              "c": "good",
+              "sub": "money received"
+            },
+            {
+              "l": "June outflows",
+              "v": 9900,
+              "c": "bad",
+              "hl": true,
+              "sub": "money paid out"
+            }
+          ],
+          "prefix": "£",
+          "decimals": 0,
+          "note": "Net cash flow -£2,500, so June closes at -£1,400: the bakery needs an overdraft"
+        }
+      },
+      "layout": "full"
+    },
+    "8": {
+      "spec": {
+        "series": {
+          "series": [
+            {
+              "l": "Original plan",
+              "c": "bad",
+              "values": [
+                1100,
+                -1400
+              ]
+            },
+            {
+              "l": "Oven moved to July",
+              "c": "good",
+              "values": [
+                2900,
+                400
+              ]
+            }
+          ],
+          "xlabels": [
+            "May",
+            "June"
+          ],
+          "ymin": -3000,
+          "ymax": 3000,
+          "ydecimals": 0,
+          "yl": "Closing balance (£)",
+          "xl": "Months",
+          "values": false,
+          "marks": [
+            {
+              "s": 0,
+              "i": 1,
+              "l": "-£1,400 overdrawn",
+              "c": "bad",
+              "dy": 30
+            },
+            {
+              "s": 1,
+              "i": 1,
+              "l": "£400 positive",
+              "c": "good",
+              "dy": 30
+            }
+          ],
+          "note": "Moving the oven to July lifts May to £2,900 and keeps June positive"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="en">
 <head>
-<link rel="stylesheet" href="../gis-points.css?v=5">
-<script src="../gis-points.js?v=8"></script>
+<link rel="stylesheet" href="../gis-points.css?v=6">
+<script src="../gis-points.js?v=9"></script>
+<script src="../fresh-class.js?v=1" data-subject="computer-science" defer></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Learn Python with PyQuest lessons and a browser-based coding lab.">
@@ -10,9 +11,23 @@
   <link rel="icon" href="../fresh.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="study-tracks.css">
-<link rel="stylesheet" href="../fresh-subject-header.css?v=1">
+<link rel="stylesheet" href="../fresh-subject-header.css?v=2">
+<style>
+/* phone and iPad touch sizes for this page (additive; look comes from style.css) */
+@media (pointer: coarse) {
+  .back, .fresh-subject-bar .fresh-subject-action, .track-secondary { display: inline-flex; align-items: center; min-height: 44px; }
+  .back { margin-block: 1rem .5rem; }
+  summary { display: flex; align-items: center; min-height: 44px; }
+  .contents li a, .contents > a, .footer a { display: inline-block; padding-block: .7rem; }
+}
+@media (max-width: 560px), (max-height: 500px) and (pointer: coarse) {
+  .eyebrow { font-size: .78rem; }
+  .card-link, .track-option .code, .contents > a, .footer a, .fresh-subject-bar .fresh-subject-action { font-size: .9rem; }
+}
+</style>
+<link rel="stylesheet" href="cs-theme.css?v=1">
 </head>
-<body class="track-page">
+<body class="track-page cs-theme">
   <a class="skip" href="#main">Skip to content</a>
   <nav class="fresh-subject-bar" aria-label="Fresh navigation">
   <a class="fresh-subject-logo" href="../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../fresh-bright.svg" width="36" height="36" alt=""></a>
@@ -50,6 +65,14 @@
         <h3>Code Lab</h3>
         <p>Write and run your Python code in this browser.</p>
         <span class="card-link">Open Code Lab <span aria-hidden="true">→</span></span>
+      </a>
+    </li>
+    <li class="card track-option technology">
+      <a href="pyquest/index.html#pseudo">
+        <span class="card-top"><span class="symbol" aria-hidden="true">←</span><span class="code">0478 · 9618</span></span>
+        <h3>Pseudocode</h3>
+        <p>Run Cambridge pseudocode, see a trace table and the same program in Python.</p>
+        <span class="card-link">Open Pseudocode <span aria-hidden="true">→</span></span>
       </a>
     </li>
   </ul>

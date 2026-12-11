@@ -1,0 +1,253 @@
+{
+  "schema": 1,
+  "video_id": "VID_U4_0601",
+  "scenes": {
+    "1": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Close to bulky raw materials",
+              "s": "suppliers of bulky steel tubing nearby",
+              "c": "accent"
+            },
+            {
+              "l": "Labour",
+              "s": "cost, skills and supply of local labour",
+              "c": "warn"
+            },
+            {
+              "l": "Reliable energy supply",
+              "s": "power the plant can depend on",
+              "c": "good"
+            },
+            {
+              "l": "Strong transport links",
+              "s": "road and rail links",
+              "c": "accent2"
+            },
+            {
+              "l": "Government support",
+              "s": "grants and other help",
+              "c": "muted"
+            }
+          ],
+          "note": "Each factor changes running costs, so firms compare sites"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "High footfall",
+              "s": "customers on the pavement",
+              "tag": "customers",
+              "c": "accent"
+            },
+            {
+              "l": "Dense population, good incomes",
+              "s": "incomes that cover a £4 coffee",
+              "tag": "spending",
+              "c": "accent2"
+            },
+            {
+              "l": "Easy access, long hours",
+              "s": "parking widens the customer base",
+              "tag": "reach",
+              "c": "warn"
+            },
+            {
+              "l": "Higher rent is affordable",
+              "s": "the extra customers cover it",
+              "tag": "rent",
+              "c": "good"
+            }
+          ],
+          "note": "A busy unit with higher rent can beat a cheap quiet one"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Criterion",
+            {
+              "h": "Factory",
+              "c": "accent"
+            },
+            {
+              "h": "Service",
+              "c": "accent2"
+            }
+          ],
+          "rows": [
+            {
+              "l": "The key question",
+              "cells": [
+                {
+                  "t": "Where are inputs cheapest and most reliable?",
+                  "c": "accent"
+                },
+                {
+                  "t": "Where are the customers?",
+                  "c": "accent2"
+                }
+              ]
+            },
+            {
+              "l": "Main factors",
+              "cells": [
+                "Materials, labour, energy, transport",
+                "Footfall, access, opening hours"
+              ]
+            },
+            {
+              "l": "A site away from town",
+              "cells": [
+                {
+                  "t": "A longer commute is acceptable",
+                  "c": "good"
+                },
+                {
+                  "t": "No passers-by, no trade",
+                  "c": "bad"
+                }
+              ]
+            }
+          ],
+          "note": "Kestrel can accept a longer commute; Cedar and Steam cannot"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Site A, by the port",
+              "v": 400000,
+              "c": "accent",
+              "sub": "rent £140,000 + labour £260,000"
+            },
+            {
+              "l": "Site B",
+              "v": 340000,
+              "c": "good",
+              "hl": true,
+              "sub": "rent, labour and £60,000 freight"
+            }
+          ],
+          "prefix": "£",
+          "decimals": 0,
+          "max": 420000,
+          "labelW": 330,
+          "note": "Site B saves £60,000 a year, even after £60,000 of extra freight"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Country",
+            {
+              "h": "Offers",
+              "c": "accent"
+            },
+            {
+              "h": "Catch",
+              "c": "bad"
+            }
+          ],
+          "rows": [
+            {
+              "l": "Country 1",
+              "cells": [
+                {
+                  "t": "Low wages",
+                  "c": "good",
+                  "hl": true
+                },
+                {
+                  "t": "Weak roads",
+                  "c": "bad"
+                }
+              ]
+            },
+            {
+              "l": "Country 2",
+              "cells": [
+                {
+                  "t": "Training grants, fast rail freight, reliable power",
+                  "c": "good",
+                  "hl": true
+                },
+                {
+                  "t": "None stated",
+                  "c": "muted"
+                }
+              ]
+            },
+            {
+              "l": "Country 3",
+              "cells": [
+                {
+                  "t": "Huge home market",
+                  "c": "good",
+                  "hl": true
+                },
+                {
+                  "t": "Strict laws",
+                  "c": "bad"
+                }
+              ]
+            }
+          ],
+          "note": "Labour costs, taxes, incentives, infrastructure and market size pull in different directions"
+        }
+      },
+      "layout": "full"
+    },
+    "8": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "£24,000",
+              "l": "Unit 1 rent a year",
+              "s": "beside the station",
+              "c": "accent"
+            },
+            {
+              "v": "£15,000",
+              "l": "Unit 2 rent a year",
+              "s": "a quiet street",
+              "c": "muted"
+            },
+            {
+              "v": "£9,000",
+              "l": "Extra rent at Unit 1",
+              "s": "the gap between the two",
+              "c": "warn"
+            },
+            {
+              "v": "8,000",
+              "l": "Passers by a day",
+              "s": "past Unit 1",
+              "c": "good"
+            }
+          ],
+          "note": "The extra £9,000 buys thousands of potential customers every day"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

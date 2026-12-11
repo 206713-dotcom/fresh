@@ -27,7 +27,8 @@ const piTex = (p, q = 1) => {
 /** The same as a plain expression: '12pi', '5pi/2'. */
 const piPlain = (p, q = 1) => {
   const [a, b] = simplifyQ(p, q);
-  return b === 1 ? `${a}pi` : `${a}pi/${b}`;
+  const A = a === 1 ? '' : a === -1 ? '-' : a;
+  return b === 1 ? `${A}pi` : `${A}pi/${b}`;
 };
 function simplifyQ(p, q) { const g = gcd(p, q) || 1; return q / g < 0 ? [-p / g, -q / g] : [p / g, q / g]; }
 
@@ -629,9 +630,9 @@ export default {
         const th = r.pick([60, 90, 120]);
         const R = r.pick([2, 3, 4, 6, 8, 10, 12]);
         const k = R * R;
-        const tri = th === 90 ? tex.frac(k, 2) : `${tex.frac(k, 4)}\\sqrt{3}`;
+        const tri = th === 90 ? tex.frac(k, 2) : `${k === 4 ? '' : tex.frac(k, 4)}\\sqrt{3}`;
         const q4 = plain.frac(k, 4);
-        const triPlain = th === 90 ? plain.frac(k, 2) : q4.includes('/') ? `(${q4})sqrt(3)` : `${q4}sqrt(3)`;
+        const triPlain = th === 90 ? plain.frac(k, 2) : q4.includes('/') ? `(${q4})sqrt(3)` : `${k === 4 ? '' : q4}sqrt(3)`;
         const sec = [th * k, 360];
         const major = th === 60 && r.chance(0.4);
         if (major) return {calc: false,

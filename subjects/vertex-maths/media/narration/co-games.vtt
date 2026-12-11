@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.013
+A pile has twelve stones. Two players take turns to remove one, two or three stones, and whoever takes the last stone wins. Should you go first?
+
+2
+00:00:09.413 --> 00:00:17.443
+Call a position losing if the player about to move loses with best play. Nought stones is losing: your opponent just took the last one.
+
+3
+00:00:17.843 --> 00:00:21.298
+With one, two or three stones you take them all, so those are winning.
+
+4
+00:00:21.698 --> 00:00:28.795
+From four, every move leaves one, two or three, which wins for your opponent. So four is losing. And the pattern repeats.
+
+5
+00:00:29.195 --> 00:00:37.860
+The losing positions are the multiples of four. Twelve is losing, so let your opponent start. Whenever they take t, you take four minus t.
+
+6
+00:00:38.260 --> 00:00:46.872
+Two rules decide everything. A position is losing if every move goes to a winning position. It is winning if some move goes to a losing one.
+
+7
+00:00:47.272 --> 00:00:51.777
+So the strategy is simple to say: always hand your opponent a losing position.
+
+8
+00:00:52.177 --> 00:00:57.876
+If you may take from one up to k stones, the losing positions are the multiples of k plus one.
+
+9
+00:00:58.276 --> 00:01:04.628
+Your turn. There are 2025 stones, and you may take one to six. How many should you take first?
+
+10
+00:01:12.028 --> 00:01:21.318
+2025 is seven times 289, plus two. Take two, leaving a multiple of seven, then always make the round total seven.
+
+11
+00:01:21.718 --> 00:01:27.913
+Now you may take one, three or four stones. There is no obvious formula, so fill in a table from nought.
+
+12
+00:01:28.313 --> 00:01:38.403
+Nought is L. One is W. Two is L, because the only move leaves one. Three and four reach nought, five and six reach two, so they are W. Seven is L.
+
+13
+00:01:38.803 --> 00:01:45.991
+The pattern repeats every seven. The losing positions are those leaving remainder nought or two when divided by seven.
+
+14
+00:01:46.391 --> 00:01:48.981
+Your turn. With thirty stones, should you go first?
+
+15
+00:01:55.381 --> 00:01:59.391
+Thirty leaves remainder two, so it is losing. Let your opponent go first.
+
+16
+00:01:59.791 --> 00:02:06.892
+In Nim there are several heaps. A move takes any number of counters from one heap, and whoever takes the last counter wins.
+
+17
+00:02:07.292 --> 00:02:15.597
+Write the heaps in binary, and add each column without carrying. A column gives one when it has an odd number of ones. This is the nim-sum.
+
+18
+00:02:15.997 --> 00:02:24.053
+Bouton’s theorem: a position is losing exactly when the nim-sum is nought. So three, five, six is losing for the player to move.
+
+19
+00:02:24.453 --> 00:02:33.736
+Why? From nim-sum nought, any move changes one heap, and so one column becomes odd. From a nonzero nim-sum, you can always fix it back to nought.
+
+20
+00:02:34.136 --> 00:02:40.547
+Heaps of five, seven and nine. The nim-sum is eleven, which is not nought, so the first player wins. But how?
+
+21
+00:02:40.947 --> 00:02:49.596
+Find a heap that has a one in the leading column of eleven, the eights. Only nine does. Replace nine by nine nim-plus eleven, which is two.
+
+22
+00:02:49.996 --> 00:02:54.955
+Your turn. Heaps of two, five and twelve. How many counters should the first player take?
+
+23
+00:03:03.355 --> 00:03:09.337
+The nim-sum is eleven again. Twelve nim-plus eleven is seven, so take five from the heap of twelve.
+
+24
+00:03:09.737 --> 00:03:17.945
+Two players take turns placing identical coins on a round table, with no overlaps. Whoever cannot place a coin loses. Who wins?
+
+25
+00:03:18.345 --> 00:03:21.408
+The first player puts her first coin exactly in the centre.
+
+26
+00:03:21.808 --> 00:03:28.433
+Then she copies every move, reflected through the centre. Wherever her opponent puts a coin, she puts one opposite.
+
+27
+00:03:28.833 --> 00:03:37.121
+After her move the table is symmetric, so the opposite spot is always free. She always has a reply, and her opponent runs out first.
+
+28
+00:03:37.521 --> 00:03:43.790
+Mirroring also explains Nim with two equal heaps. The second player copies each move in the other heap.
+
+29
+00:03:44.190 --> 00:03:54.210
+Chomp. A bar of chocolate has a poisoned square at the bottom left. A move eats a square and everything above it and to its right. Whoever eats the poison loses.
+
+30
+00:03:54.610 --> 00:04:02.663
+Claim: the first player wins. Suppose instead the second player has a winning strategy. Let the first player eat just the top right square.
+
+31
+00:04:03.063 --> 00:04:11.949
+The second player answers with some winning move. But that move also eats the top right square, so the first player could have played it herself, at the very start.
+
+32
+00:04:12.349 --> 00:04:20.127
+Then she would be the one following the winning strategy. Both cannot win, so the first player wins. We proved it without finding the move!
+
+33
+00:04:20.527 --> 00:04:25.073
+Three traps. With moves of one to k, the period is k plus one, not k.
+
+34
+00:04:25.473 --> 00:04:30.688
+A position is losing only if every move fails. Finding one bad move proves nothing.
+
+35
+00:04:31.088 --> 00:04:37.602
+And the nim-sum is not the ordinary sum. One, one and two has an even total, but it is a winning position.
+
+36
+00:04:38.002 --> 00:04:46.775
+Recap. Work backwards from the end, marking positions losing or winning, and look for a pattern. Then always hand your opponent a losing position.
+
+37
+00:04:47.175 --> 00:04:52.040
+In Nim, use the nim-sum. And look for symmetry to copy, or a strategy to steal.

@@ -5574,8 +5574,8 @@
           "on_screen_title": "Calculating Market Share",
           "on_screen_labels": [
             "Market share = sales / total market x 100",
-            "Ridgeline sales revenue: $2.4m",
-            "Total market sales revenue: $20m",
+            "Ridgeline sales revenue: £2.4m",
+            "Total market sales revenue: £20m",
             "Market share = 12%"
           ],
           "animation_directives": {
@@ -5590,13 +5590,13 @@
               {
                 "type": "revenue_tile",
                 "id": "business_sales",
-                "label": "Ridgeline sales $2.4m",
+                "label": "Ridgeline sales £2.4m",
                 "color": "#1F6FEB"
               },
               {
                 "type": "revenue_tile",
                 "id": "market_sales",
-                "label": "Market sales $20m",
+                "label": "Market sales £20m",
                 "color": "#16A085"
               },
               {
@@ -5626,7 +5626,7 @@
               }
             ]
           },
-          "voiceover_script": "Now measure Ridgeline's grip on this market. Market share is business sales revenue divided by total market sales revenue, multiplied by one hundred. Ridgeline's sales revenue is two point four million dollars. The whole smartwatch market sells twenty million dollars. Two point four divided by twenty is zero point one two, and zero point one two times one hundred is twelve per cent.",
+          "voiceover_script": "Now measure Ridgeline's grip on this market. Market share is business sales revenue divided by total market sales revenue, multiplied by one hundred. Ridgeline's sales revenue is two point four million pounds. The whole smartwatch market sells twenty million pounds. Two point four divided by twenty is zero point one two, and zero point one two times one hundred is twelve per cent.",
           "word_count": 63,
           "syllabus_concepts_tagged": [
             "market share",
@@ -5641,9 +5641,9 @@
           "visual_type": "interactive_graph_build",
           "on_screen_title": "Sales Up, Market Share Down",
           "on_screen_labels": [
-            "Year 1: $2.4m of $20m",
+            "Year 1: £2.4m of £20m",
             "Year 1 share: 12%",
-            "Year 2: $2.5m of $25m",
+            "Year 2: £2.5m of £25m",
             "Year 2 share: 10%"
           ],
           "animation_directives": {
@@ -5693,7 +5693,7 @@
               }
             ]
           },
-          "voiceover_script": "Here is the trap. Last year Ridgeline sold two point four million dollars in a twenty million dollar market, a twelve per cent share. This year its sales rose to two point five million, so the boss celebrates. But the market grew to twenty five million. Two point five divided by twenty five is one tenth, so the share falls to ten per cent. Sales up, share down.",
+          "voiceover_script": "Here is the trap. Last year Ridgeline sold two point four million pounds in a twenty million pound market, a twelve per cent share. This year its sales rose to two point five million, so the boss celebrates. But the market grew to twenty five million. Two point five divided by twenty five is one tenth, so the share falls to ten per cent. Sales up, share down.",
           "word_count": 68,
           "syllabus_concepts_tagged": [
             "market share",
@@ -5785,8 +5785,8 @@
           "on_screen_labels": [
             "Health watch launched",
             "Online store opened",
-            "Year 3 sales: $3.6m",
-            "Market $30m, share 12%"
+            "Year 3 sales: £3.6m",
+            "Market £30m, share 12%"
           ],
           "animation_directives": {
             "layout": "rising_share_curve_with_launch_notes_and_counter",
@@ -5831,7 +5831,7 @@
               },
               {
                 "at_sec": 221,
-                "directive": "Show three point six million of a thirty million dollar market"
+                "directive": "Show three point six million of a thirty million pound market"
               },
               {
                 "at_sec": 227,
@@ -5839,7 +5839,7 @@
               }
             ]
           },
-          "voiceover_script": "The response takes hold. Ridgeline launches a health focused watch, opens an online store and tells buyers exactly what the new features do. In year three, sales revenue reaches three point six million dollars in a thirty million dollar market. Three point six divided by thirty is zero point one two, so market share climbs back to twelve per cent.",
+          "voiceover_script": "The response takes hold. Ridgeline launches a health focused watch, opens an online store and tells buyers exactly what the new features do. In year three, sales revenue reaches three point six million pounds in a thirty million pound market. Three point six divided by thirty is zero point one two, so market share climbs back to twelve per cent.",
           "word_count": 60,
           "syllabus_concepts_tagged": [
             "responding to market change",
@@ -5854,8 +5854,8 @@
           "visual_type": "recap_quiz",
           "on_screen_title": "Recap: Find Year Four Market Share",
           "on_screen_labels": [
-            "Year 4 sales: $3.2m",
-            "Total market: $40m",
+            "Year 4 sales: £3.2m",
+            "Total market: £40m",
             "Divide, then multiply by 100",
             "Which share is correct?"
           ],
@@ -5865,7 +5865,7 @@
               {
                 "type": "quiz_card",
                 "id": "question",
-                "label": "Sales $3.2m, market $40m",
+                "label": "Sales £3.2m, market £40m",
                 "color": "#0B1F3A"
               },
               {
@@ -5910,7 +5910,7 @@
               }
             ]
           },
-          "voiceover_script": "Time to test you. Rivals keep arriving, and by year four the smartwatch market sells forty million dollars while Ridgeline's sales revenue is three point two million dollars. Divide business sales by total market sales, then multiply by one hundred. So which figure is the market share: twelve point five per cent, thirty two per cent, eight per cent, or zero point zero eight per cent?",
+          "voiceover_script": "Time to test you. Rivals keep arriving, and by year four the smartwatch market sells forty million pounds while Ridgeline's sales revenue is three point two million pounds. Divide business sales by total market sales, then multiply by one hundred. So which figure is the market share: twelve point five per cent, thirty two per cent, eight per cent, or zero point zero eight per cent?",
           "word_count": 66,
           "syllabus_concepts_tagged": [
             "market share",
@@ -5921,7 +5921,7 @@
         }
       ],
       "end_of_video_recap_quiz": {
-        "question": "In year four the smartwatch market sells $40m and Ridgeline Wearables has sales revenue of $3.2m. What is Ridgeline's market share?",
+        "question": "In year four the smartwatch market sells £40m and Ridgeline Wearables has sales revenue of £3.2m. What is Ridgeline's market share?",
         "options": [
           "8%",
           "12.5%",
@@ -5929,7 +5929,7 @@
           "0.08%"
         ],
         "correct_index": 0,
-        "visual_explanation": "The formula banner shows sales divided by total market sales times 100. A $3.2m tile slides over a $40m tile, the division reveals 0.08, and a counter climbs to 8% in green. The 12.5% option flashes red because it flips the two figures, 32% and 0.08% flash red as decimal and percentage slips."
+        "visual_explanation": "The formula banner shows sales divided by total market sales times 100. A £3.2m tile slides over a £40m tile, the division reveals 0.08, and a counter climbs to 8% in green. The 12.5% option flashes red because it flips the two figures, 32% and 0.08% flash red as decimal and percentage slips."
       },
       "audits": {
         "syllabus": "APPROVED_BY_SYL_AUD",
@@ -13338,11 +13338,11 @@
           "visual_type": "formula_substitution",
           "on_screen_title": "Advantage to the Business: Lower Costs",
           "on_screen_labels": [
-            "Cost per bike at home: $90",
-            "Cost per bike in Malaysia: $60",
-            "Selling price: $150",
-            "Profit per bike: $60 to $90",
-            "20,000 bikes: $600,000 extra"
+            "Cost per bike at home: £90",
+            "Cost per bike in Malaysia: £60",
+            "Selling price: £150",
+            "Profit per bike: £60 to £90",
+            "20,000 bikes: £600,000 extra"
           ],
           "animation_directives": {
             "layout": "formula_panel_left_with_animated_cost_bars_right",
@@ -13350,29 +13350,29 @@
               {
                 "type": "price_bar",
                 "id": "price",
-                "label": "Selling price $150",
+                "label": "Selling price £150",
                 "color": "#1F6FEB",
                 "from": 0,
                 "to": 150,
-                "prefix": "$"
+                "prefix": "£"
               },
               {
                 "type": "cost_bar",
                 "id": "home_cost",
-                "label": "Home cost $90",
+                "label": "Home cost £90",
                 "color": "#C0392B",
                 "from": 0,
                 "to": 90,
-                "prefix": "$"
+                "prefix": "£"
               },
               {
                 "type": "cost_bar",
                 "id": "host_cost",
-                "label": "Malaysia cost $60",
+                "label": "Malaysia cost £60",
                 "color": "#16A085",
                 "from": 0,
                 "to": 60,
-                "prefix": "$"
+                "prefix": "£"
               },
               {
                 "type": "animated_counter",
@@ -13381,7 +13381,7 @@
                 "color": "#2E8B57",
                 "from": 60,
                 "to": 90,
-                "prefix": "$"
+                "prefix": "£"
               },
               {
                 "type": "formula_panel",
@@ -13394,23 +13394,23 @@
             "visual_beats": [
               {
                 "at_sec": 76,
-                "directive": "Grow the $150 selling price bar across the top"
+                "directive": "Grow the £150 selling price bar across the top"
               },
               {
                 "at_sec": 84,
-                "directive": "Drop the $90 home cost bar under it and show $150 minus $90 equals $60"
+                "directive": "Drop the £90 home cost bar under it and show £150 minus £90 equals £60"
               },
               {
                 "at_sec": 92,
-                "directive": "Slide in the $60 Malaysia cost bar and show $150 minus $60 equals $90"
+                "directive": "Slide in the £60 Malaysia cost bar and show £150 minus £60 equals £90"
               },
               {
                 "at_sec": 98,
-                "directive": "Flash the $30 gap and multiply it by 20,000 bikes for $600,000"
+                "directive": "Flash the £30 gap and multiply it by 20,000 bikes for £600,000"
               }
             ]
           },
-          "voiceover_script": "One big reason to become an MNC is lower costs. At home one e-bike costs ninety dollars to make. In Malaysia, labour and materials cost sixty dollars, with the selling price still one hundred fifty dollars. Home profit is one hundred fifty minus ninety, so sixty dollars. Profit in Malaysia is ninety dollars. That is thirty more on every bike, and on twenty thousand bikes, six hundred thousand dollars extra.",
+          "voiceover_script": "One big reason to become an MNC is lower costs. At home one e-bike costs ninety pounds to make. In Malaysia, labour and materials cost sixty pounds, with the selling price still one hundred fifty pounds. Home profit is one hundred fifty minus ninety, so sixty pounds. Profit in Malaysia is ninety pounds. That is thirty more on every bike, and on twenty thousand bikes, six hundred thousand pounds extra.",
           "word_count": 70,
           "syllabus_concepts_tagged": [
             "advantages of becoming an MNC",

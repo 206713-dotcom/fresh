@@ -24,12 +24,18 @@ function formatTime(milliseconds) {
 
 export function renderMockExams(exams, state, { element, action, link, reveal, save, topicSelector, writing, markingPanel }) {
   const wrapper = element('div', '', 'history-mock-player');
-  const recommended = state.course.year === '2027' && exams.find((exam) => exam.series === state.course.series)?.id;
+  const recommended = exams.find((exam) => exam.year === state.course.year && exam.series === state.course.series)?.id;
   const { field, select } = topicSelector(exams.map(({ id, label }) => [id, label]), 'Choose a mock',
-    state.mockExam || recommended);
+    recommended || state.mockExam);
   const output = element('div');
   wrapper.append(field, output);
   let tick;
+  const archives = state.mockArchive ??= {};
+  wrapper.addEventListener('history-mock-link', event => {
+    if (!exams.some(exam => exam.id === event.detail)) return;
+    select.value = event.detail;
+    render();
+  });
 
   function render() {
     clearInterval(tick);
@@ -38,11 +44,30 @@ export function renderMockExams(exams, state, { element, action, link, reveal, s
     const summary = element('p', exam.minutes + ' minutes · ' + exam.marks + ' marks');
     const instruction = element('p', instructions[exam.paper]);
     output.replaceChildren(summary, instruction);
+    if (exam.year && exam.year !== state.course.year) {
+      output.append(element('p', 'Extra practice for ' + exam.year + '. Check your course settings for your prescribed topic.'));
+    }
+    const archive = archives[exam.id] ?? [];
+    if (archive.length) {
+      const history = element('details');
+      history.append(element('summary', 'Previous attempts (' + archive.length + ')'));
+      for (const attempt of archive) {
+        const entry = element('details');
+        entry.append(element('summary', new Date(attempt.saved).toLocaleDateString() + ' · ' + attempt.finished +
+          (attempt.score ? ' · ' + attempt.score : '')));
+        for (const [key, value] of Object.entries(attempt.drafts)) {
+          entry.append(element('h5', 'Question ' + key.slice(('mock-' + exam.id + '-').length)), element('p', value));
+        }
+        history.append(entry);
+      }
+      output.append(history);
+    }
     if (!run) {
       const actions = element('div', '', 'history-section-links');
       actions.append(
-        action('Start timed mock', () => start(exam, true)),
-        action('Start untimed mock', () => start(exam, false))
+        action('Start timed mock', () => start(exam, 1)),
+        action('Start with 25% extra time', () => start(exam, 1.25)),
+        action('Start untimed mock', () => start(exam, 0))
       );
       output.append(actions);
       return;
@@ -56,13 +81,34 @@ export function renderMockExams(exams, state, { element, action, link, reveal, s
     status.setAttribute('role', 'status');
     const timer = element('time');
     timer.setAttribute('aria-label', 'Time remaining');
-    const finish = action('Finish mock and see guidance', () => complete('Mock finished.'));
+    const finish = action('Finish mock and see guidance', () => {
+      const selected = groups.filter(group => run.selected.includes(group.number));
+      const missing = selected.flatMap(group => group.answers).filter(answer => !answer.querySelector('textarea').value.trim()).length;
+      const required = exam.paper === '1' ? 3 : 1;
+      const message = 'Selected ' + selected.length + ' of ' + required + ' required questions. ' +
+        missing + ' selected parts are blank. Finish this mock?';
+      if (window.confirm(message)) complete('Mock finished.');
+    });
     if (!run.finished && run.deadline) header.append(timer);
     if (!run.finished) header.append(finish);
+    if (run.finished) header.append(action('Archive attempt and start another', () => {
+      const prefix = 'mock-' + exam.id + '-';
+      const drafts = Object.fromEntries(Object.entries(state.drafts).filter(([key]) => key.startsWith(prefix)));
+      (archives[exam.id] ??= []).unshift({ saved: Date.now(), finished: run.finished, drafts, score: run.score });
+      for (const key of Object.keys(drafts)) delete state.drafts[key];
+      delete state.mockRuns[exam.id];
+      save();
+      render();
+      output.querySelector('button')?.focus();
+    }));
     const batch = element('div', '', 'history-mock-batch');
     const batchStatus = element('p');
     batchStatus.setAttribute('role', 'status');
     const markSelected = action('Mark selected answers on this device', assessSelected);
+    if (!navigator.gpu) {
+      markSelected.disabled = true;
+      batchStatus.textContent = 'Use the marking guidance on this browser. On-device marking requires WebGPU.';
+    }
     batch.append(markSelected, batchStatus);
     output.append(header, status, batch);
     const groups = [];
@@ -85,17 +131,22 @@ export function renderMockExams(exams, state, { element, action, link, reveal, s
         card.append(title, label);
         if (group.context) card.append(element('p', group.context));
         if (group.background) card.append(element('p', group.background));
+        const workspace = element('div', '', group.sources ? 'history-source-workspace' : '');
         if (group.sources) {
           const sourceList = element('details', '', 'history-mock-sources');
           sourceList.append(element('summary', 'Read sources A–' + 'ABCDE'[group.sources.length - 1]));
           for (const [index, [provenance, excerpt, url]] of group.sources.entries()) {
             const figure = element('figure');
-            figure.append(element('figcaption', 'Source ' + 'ABCDE'[index] + ' · ' + provenance),
-              element('blockquote', excerpt), link('Read original document', url));
+            figure.append(element('figcaption', 'Source ' + 'ABCDE'[index] + ' · Adapted · ' + provenance),
+              element('blockquote', excerpt), link('View source reference', url));
             sourceList.append(figure);
           }
-          sourceList.append(element('p', 'Source passages are adapted for this mock.'));
-          card.append(sourceList);
+          sourceList.append(element('p', 'Source passages are adapted for this mock.'), action('Print source pack', () => {
+            card.dataset.printSources = '';
+            try { window.print(); }
+            finally { delete card.dataset.printSources; }
+          }));
+          workspace.append(sourceList);
         }
         const parts = element('ol', '', 'history-mock-parts');
         parts.type = 'a';
@@ -112,12 +163,18 @@ export function renderMockExams(exams, state, { element, action, link, reveal, s
           const task = makeHistoryTask(exam.paper, part, { background: group.background, sources });
           const assessment = markingPanel(answer, task);
           item.append(element('p', prompt + ' [' + marks + ']'), answer, assessment.panel, scheme);
+          if (run.finished && group.topic) {
+            scheme.append(link('Review with the source annotation desk',
+              '../study-workspaces/?subject=history&pack=' + encodeURIComponent(group.topic) +
+              '&part=' + 'abcde'.indexOf(letter) + '#paper2'));
+          }
           parts.append(item);
           answers.push(answer);
           schemes.push(scheme);
           assessments.push({ ...assessment, marks });
         }
-        card.append(parts);
+        workspace.append(parts);
+        card.append(workspace);
         const slot = slotFor(exam.paper, section);
         const limit = slotLimit(exam.paper, section);
         groups.push({ number: group.number, slot, limit, checkbox, answers, schemes, assessments });
@@ -149,7 +206,10 @@ export function renderMockExams(exams, state, { element, action, link, reveal, s
         }
         const earned = scores.reduce((sum, mark) => sum + mark, 0);
         const maximum = selected.reduce((sum, part) => sum + part.marks, 0);
-        batchStatus.textContent = 'Practice estimate for selected questions · ' + earned + '/' + maximum;
+        run.score = earned + '/' + maximum;
+        save();
+        batchStatus.replaceChildren(document.createTextNode('Practice estimate for selected questions · ' + run.score + ' '),
+          link('Practice historical skills', '#history-skills'), document.createTextNode(' · '), link('Open review', '#history-review'));
       } finally {
         markSelected.disabled = false;
       }
@@ -167,6 +227,8 @@ export function renderMockExams(exams, state, { element, action, link, reveal, s
         for (const answer of item.answers) {
           answer.hidden = !selected;
           answer.querySelector('textarea').readOnly = Boolean(run.finished);
+          answer.querySelector('[data-history-photo]').disabled = Boolean(run.finished);
+          if (run.finished || !selected) window.HandwrittenAnswerPhoto?.closeIn(answer);
         }
         for (const scheme of item.schemes) scheme.hidden = !run.finished;
         for (const { panel } of item.assessments) panel.hidden = !run.finished || !selected;
@@ -181,10 +243,10 @@ export function renderMockExams(exams, state, { element, action, link, reveal, s
       run.finished = message;
       save();
       const returnFocus = header.contains(document.activeElement) && !wrapper.closest('[hidden]');
-      header.hidden = true;
-      update();
-      status.tabIndex = -1;
-      if (returnFocus) status.focus();
+      render();
+      const result = output.querySelector('[role=status]');
+      result.tabIndex = -1;
+      if (returnFocus) result.focus();
     }
 
     function updateTimer() {
@@ -207,8 +269,8 @@ export function renderMockExams(exams, state, { element, action, link, reveal, s
     }
   }
 
-  function start(exam, timed) {
-    state.mockRuns[exam.id] = { selected: [], deadline: timed ? Date.now() + exam.minutes * 60000 : null };
+  function start(exam, timeMultiplier) {
+    state.mockRuns[exam.id] = { selected: [], deadline: timeMultiplier ? Date.now() + exam.minutes * timeMultiplier * 60000 : null };
     save();
     render();
     output.querySelector('button').focus();

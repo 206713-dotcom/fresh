@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Electrolysis Courtroom · Quilio Games | Fresh</title>
+<link rel="icon" href="../../../fresh.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Electrolysis Courtroom: Cambridge IGCSE 0620 electrolysis. Each case is an electrolyte; the student sends the ions to
+   their electrodes, rules on the product at each one, and picks the half-equations. Bright marble-and-gold courtroom. */
+:root{--ink:#1b2452;--dim:#666c8c;--line:#ecdcb6;--gold:#c9932f;--gold2:#f2c14e;--red:#c8324a;--ok:#178a4c;--neg:#1f7ae0;--pos:#e8553d;--navy:#22308a;
+  --fd:"Cinzel",Georgia,serif;--fb:"IBM Plex Sans",system-ui,sans-serif;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;color:var(--ink)}
+[hidden]{display:none!important}
+body{font:16px/1.5 var(--fb);min-height:100vh;background:radial-gradient(ellipse 70% 40% at 50% -6%,#fff 0%,transparent 70%),
+  repeating-linear-gradient(90deg,rgba(201,147,47,.07) 0 3px,transparent 3px 130px),linear-gradient(180deg,#fff8e8,#f7e6c2);background-attachment:fixed}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));z-index:5}
+.wrap{max-width:1120px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:14px}
+.topnav{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:500}
+.topnav a{color:var(--ink);text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;box-shadow:0 4px 10px rgba(140,100,30,.12)}
+.topnav a:hover{border-color:var(--gold)}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+h1{font:700 clamp(28px,4.8vw,44px)/1.05 var(--fd);margin:0;letter-spacing:.02em;color:var(--navy);text-shadow:0 2px 0 #fff,0 4px 0 rgba(201,147,47,.45)}
+h1 small{display:block;font:500 15.5px/1.4 var(--fb);color:var(--dim);letter-spacing:0;margin-top:10px;text-shadow:none}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{display:flex;flex-direction:column;align-items:center;gap:1px;background:#fff;border-radius:16px;padding:8px 16px;min-width:84px;box-shadow:0 5px 0 #ecd9a8,0 12px 22px rgba(140,100,30,.16)}
+.stat b{font:700 20px/1.2 var(--fd);font-variant-numeric:tabular-nums;color:var(--navy)} .stat span{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+#sScore{color:#b06a00}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:920px){.grid{grid-template-columns:minmax(0,1fr) 320px}}
+.panel{background:#fffdf8;border:1px solid var(--line);border-top:5px solid var(--gold2);border-radius:22px;padding:16px;min-width:0;box-shadow:0 18px 44px rgba(140,100,30,.18)}
+.ph{font:600 12px/1 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}
+.file{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.file h2{margin:0;font:700 clamp(19px,2.6vw,25px)/1.2 var(--fd);flex:1 1 240px;color:var(--navy)}
+.tag{font:600 12.5px/1 var(--fb);letter-spacing:.06em;text-transform:uppercase;padding:7px 12px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+.tag.st{border-color:var(--navy);background:var(--navy);color:#fff}
+
+/* the cell */
+.cell{border-radius:18px;border:4px solid #fff;box-shadow:0 8px 22px rgba(140,100,30,.25);overflow:hidden;background:#e6f4ff}
+.cell svg{display:block;width:100%;height:auto}
+.wire{stroke-dasharray:6 9;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-15}}
+.ion{transition:transform .8s cubic-bezier(.3,.8,.3,1),opacity .6s}
+.ion .in{animation:bob 3s ease-in-out infinite}
+.ion:nth-child(2n) .in{animation-delay:-1.4s}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.ion .body{fill:url(#ionN);stroke:#fff;stroke-width:2.5}
+.ion text{font:700 15px var(--fb);fill:#1b2452;text-anchor:middle;dominant-baseline:central}
+.ion.c .body{fill:url(#ionC)} .ion.a .body{fill:url(#ionA)}
+.bub circle{animation:rise 1.5s ease-in infinite}
+.bub circle:nth-child(2){animation-delay:.3s}.bub circle:nth-child(3){animation-delay:.6s}.bub circle:nth-child(4){animation-delay:.9s}.bub circle:nth-child(5){animation-delay:1.2s}
+@keyframes rise{from{transform:translateY(0);opacity:1}to{transform:translateY(-105px);opacity:0}}
+.fade{transition:opacity .9s,transform .9s} .fx0{opacity:0}
+.shim path{animation:shim 2.2s ease-in-out infinite} .shim path:nth-child(2){animation-delay:-.7s} .shim path:nth-child(3){animation-delay:-1.4s}
+@keyframes shim{0%{transform:translateY(8px);opacity:0}40%{opacity:.8}100%{transform:translateY(-16px);opacity:0}}
+.led{animation:led 1.2s ease-in-out infinite} @keyframes led{50%{opacity:.35}}
+#anodeBar{transition:transform 1.2s;transform-box:fill-box;transform-origin:center}
+
+/* the bench (question) */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 14px;padding:0}
+.steps li{list-style:none;font:600 12.5px/1.2 var(--fb);letter-spacing:.04em;text-transform:uppercase;text-align:center;padding:9px 4px;border-radius:999px;color:#9a8a66;background:#f6edd8}
+.steps li.on{color:#fff;background:linear-gradient(180deg,#3a4bb8,var(--navy));box-shadow:0 4px 0 #141d5e,0 0 0 3px var(--gold2)}
+.steps li.done{color:var(--ok);background:#e2f7ea}
+.q{font:500 clamp(18px,2.5vw,22px)/1.4 var(--fb);margin:0 2px 12px;min-height:1.5em}
+.q b{color:var(--red);font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:15px 14px;border-radius:18px;font:600 17px/1.3 var(--fb);color:#fff;
+  background:linear-gradient(180deg,#4558c9,var(--navy));box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 7px 0 #141d5e,0 14px 22px rgba(30,40,120,.25);transition:transform .12s,box-shadow .12s}
+.opt:hover{transform:translateY(-2px)} .opt:active{transform:translateY(5px);box-shadow:0 2px 0 #141d5e}
+.opt:focus-visible{outline:4px solid var(--gold2);outline-offset:3px}
+.opt.neg{background:linear-gradient(180deg,#52a8ff,var(--neg));box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 7px 0 #14509a,0 14px 22px rgba(30,100,200,.25)}
+.opt.pos{background:linear-gradient(180deg,#ff8f66,var(--pos));box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 7px 0 #a8351f,0 14px 22px rgba(200,70,40,.25)}
+.opt.eqn{font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.opt[disabled]{cursor:default;transform:none}
+.opt.wrong{background:#e7e3da;color:#9a9484;text-decoration:line-through;box-shadow:none}
+.opt.right{background:linear-gradient(180deg,#3fd68f,#12a866);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 7px 0 #0a7446}
+.note{margin:16px 2px 0;min-height:1.5em;font-size:15.5px;color:var(--dim)}
+.note.obj{color:var(--red);font-weight:500} .note.obj b{font-family:var(--fd);letter-spacing:.06em}
+.note.sus{color:var(--ok);font-weight:500}
+
+/* verdict */
+.verdict{margin-top:6px;border-radius:20px;border:2px solid var(--gold2);background:linear-gradient(180deg,#fffbe8,#ffeeb5);padding:18px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;box-shadow:0 10px 24px rgba(200,150,30,.22)}
+.verdict svg{width:92px;height:92px}
+.gavel{transform-origin:70% 70%;animation:bang .7s cubic-bezier(.4,0,.2,1)}
+@keyframes bang{0%{transform:rotate(-55deg)}55%{transform:rotate(8deg)}75%{transform:rotate(-6deg)}100%{transform:none}}
+.verdict h3{margin:0 0 8px}
+.stamp{display:inline-block;font:700 20px/1 var(--fd);letter-spacing:.08em;text-transform:uppercase;color:var(--red);border:3px solid var(--red);border-radius:10px;padding:7px 12px;transform:rotate(-5deg);animation:stamp .45s .5s both}
+@keyframes stamp{0%{opacity:0;transform:rotate(-5deg) scale(2.6)}70%{opacity:1;transform:rotate(-5deg) scale(.94)}100%{transform:rotate(-5deg) scale(1)}}
+.verdict p{margin:0 0 12px}
+.stars{color:#f0a800;font-size:28px;letter-spacing:.12em;text-shadow:0 2px 0 #fff}
+.btn{all:unset;cursor:pointer;font:700 15px/1 var(--fd);letter-spacing:.08em;text-transform:uppercase;padding:14px 24px;border-radius:14px;color:#3a2500;
+  background:linear-gradient(180deg,#ffe38a,var(--gold2));box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 6px 0 #b98312,0 12px 22px rgba(200,150,30,.3);transition:transform .12s,box-shadow .12s;display:inline-block}
+.btn:hover{transform:translateY(-2px)} .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #b98312}
+.btn:focus-visible{outline:4px solid var(--navy);outline-offset:3px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+
+/* side: the law and the record */
+.law{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:8px}
+.law li{border-radius:14px;background:#fff7e2;border-left:5px solid var(--gold2);padding:10px 12px;font-size:15px}
+.law b{display:block;font:700 13px/1.2 var(--fd);letter-spacing:.08em;color:var(--navy);margin-bottom:3px}
+.rec{display:flex;flex-direction:column;gap:8px}
+.rec div{border-radius:14px;padding:10px 12px;font-size:15px;min-height:64px}
+.rec span{display:block;font:700 12px/1.2 var(--fb);letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+.rec .rc{background:#eaf4ff;border-left:5px solid var(--neg)} .rec .ra{background:#fff0ea;border-left:5px solid var(--pos)}
+.rec .rc span{color:var(--neg)} .rec .ra span{color:var(--pos)}
+.rec em{font-style:normal;color:var(--dim)} .rec code{display:block;font:700 15px/1.4 var(--fb);color:var(--navy);margin-top:4px}
+
+.over{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:18px;background:rgba(255,240,205,.72);backdrop-filter:blur(8px);overflow:auto}
+.card{width:min(560px,100%);background:#fff;border-top:6px solid var(--gold2);border-radius:28px;padding:26px;box-shadow:0 30px 80px rgba(140,100,30,.4),0 0 0 6px rgba(255,255,255,.6);display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.card h2{margin:0;font:700 30px/1.1 var(--fd);color:var(--navy)} .card p{margin:0;color:var(--dim)}
+.card ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.big{font:700 56px/1 var(--fd);color:#d68a00;text-shadow:0 3px 0 #ffe7ad}
+@media(prefers-reduced-motion:reduce){.wire,.ion .in,.bub circle,.gavel,.shake,.stamp,.shim path,.led{animation:none}.ion,.fade{transition:none}}
+</style></head><body>
+<div class="wrap">
+  <nav class="topnav" aria-label="Back"><a href="./">← All games</a><a href="../index.html#chemistry">Quilio Chemistry</a></nav>
+  <header>
+    <h1>Electrolysis Courtroom<small>You are the judge. Decide which ions are discharged at each electrode.</small></h1>
+    <div class="stats">
+      <div class="stat"><b id="sCase">1/6</b><span>Case</span></div>
+      <div class="stat"><b id="sScore">0</b><span>Score</span></div>
+      <div class="stat"><b id="sRank">Clerk</b><span>Rank</span></div>
+    </div>
+  </header>
+  <div class="grid">
+    <section class="panel" id="stage">
+      <div class="file"><h2 id="cName"></h2><span class="tag st" id="cState"></span><span class="tag" id="cEl"></span></div>
+      <div class="cell">
+        <svg id="cellSvg" viewBox="-20 0 560 345" role="img" aria-label="Electrolysis cell">
+          <defs>
+            <clipPath id="bk"><path d="M92 112 V286 a18 18 0 0 0 18 18 H410 a18 18 0 0 0 18 -18 V112Z"/></clipPath>
+            <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe9ff"/><stop offset="1" stop-color="#f6fbff"/></linearGradient>
+            <radialGradient id="lightG" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+            <linearGradient id="col" x1="0" x2="1"><stop offset="0" stop-color="#dfe7f2"/><stop offset=".35" stop-color="#fff"/><stop offset=".7" stop-color="#eef2f8"/><stop offset="1" stop-color="#cbd5e4"/></linearGradient>
+            <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9743a"/><stop offset="1" stop-color="#7a431b"/></linearGradient>
+            <linearGradient id="goldG" x1="0" x2="1"><stop offset="0" stop-color="#c9932f"/><stop offset=".5" stop-color="#ffe08a"/><stop offset="1" stop-color="#c9932f"/></linearGradient>
+            <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".1" stop-color="#fff" stop-opacity=".12"/><stop offset=".88" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient>
+            <linearGradient id="liqS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#002a66" stop-opacity=".2"/></linearGradient>
+            <linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#3b3f47"/><stop offset=".38" stop-color="#9aa0aa"/><stop offset="1" stop-color="#2a2d33"/></linearGradient>
+            <linearGradient id="cu" x1="0" x2="1"><stop offset="0" stop-color="#a04a1e"/><stop offset=".38" stop-color="#ffb680"/><stop offset="1" stop-color="#8a3c16"/></linearGradient>
+            <linearGradient id="bat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c8d3e3"/></linearGradient>
+            <radialGradient id="heat" cx="50%" cy="100%" r="80%"><stop offset="0" stop-color="#ff7a1a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb03c" stop-opacity="0"/></radialGradient>
+            <radialGradient id="ionN" cx="35%" cy="28%" r="75%"><stop offset="0" stop-color="#fffdf0"/><stop offset=".55" stop-color="#ffe08a"/><stop offset="1" stop-color="#f0a92a"/></radialGradient>
+            <radialGradient id="ionC" cx="35%" cy="28%" r="75%"><stop offset="0" stop-color="#f4fbff"/><stop offset=".55" stop-color="#8ccbff"/><stop offset="1" stop-color="#2f8ff0"/></radialGradient>
+            <radialGradient id="ionA" cx="35%" cy="28%" r="75%"><stop offset="0" stop-color="#fff6f1"/><stop offset=".55" stop-color="#ffb199"/><stop offset="1" stop-color="#f0673f"/></radialGradient>
+          </defs>
+          <!-- courtroom wall, columns, bench -->
+          <rect x="-20" width="560" height="345" fill="url(#wall)"/>
+          <g id="wins"><path d="M-8 304 V90 a34 34 0 0 1 68 0 V304Z" fill="#9fdcff" stroke="#fff" stroke-width="5"/><path d="M26 58 V304 M-8 150 H60 M-8 226 H60" stroke="#fff" stroke-width="3"/>
+            <path d="M460 304 V90 a34 34 0 0 1 68 0 V304Z" fill="#9fdcff" stroke="#fff" stroke-width="5"/><path d="M494 58 V304 M460 150 H528 M460 226 H528" stroke="#fff" stroke-width="3"/>
+            <circle cx="508" cy="112" r="11" fill="#ffe066"/><ellipse cx="14" cy="120" rx="16" ry="6" fill="#fff"/><ellipse cx="476" cy="190" rx="14" ry="5" fill="#fff"/></g>
+          <ellipse cx="260" cy="150" rx="210" ry="160" fill="url(#lightG)"/>
+          <g><rect x="74" y="0" width="14" height="304" fill="url(#col)"/><rect x="432" y="0" width="14" height="304" fill="url(#col)"/>
+            <rect x="70" y="288" width="22" height="16" rx="2" fill="#e9eef6"/><rect x="428" y="288" width="22" height="16" rx="2" fill="#e9eef6"/></g>
+          <ellipse id="heatG" class="fade fx0" cx="260" cy="306" rx="200" ry="70" fill="url(#heat)"/>
+          <rect x="-20" y="304" width="560" height="41" fill="url(#wood)"/><rect x="-20" y="304" width="560" height="5" fill="url(#goldG)"/>
+          <!-- supply and wires -->
+          <path d="M214 34 H150 V72" fill="none" stroke="#1f7ae0" stroke-width="6" stroke-linejoin="round"/><path class="wire" d="M214 34 H150 V72" fill="none" stroke="#fff" stroke-width="2.4"/>
+          <path d="M370 72 V34 H306" fill="none" stroke="#e8553d" stroke-width="6" stroke-linejoin="round"/><path class="wire" d="M370 72 V34 H306" fill="none" stroke="#fff" stroke-width="2.4"/>
+          <rect x="208" y="10" width="104" height="48" rx="12" fill="url(#bat)" stroke="#8fa0b8" stroke-width="2"/>
+          <rect x="214" y="14" width="92" height="12" rx="6" fill="#fff" opacity=".7"/>
+          <circle cx="228" cy="36" r="11" fill="#1f7ae0"/><text x="228" y="42" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">−</text>
+          <circle cx="292" cy="36" r="11" fill="#e8553d"/><text x="292" y="42" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">+</text>
+          <text x="260" y="34" font-size="9.5" font-weight="700" fill="#1b2452" text-anchor="middle" letter-spacing="1">D.C.</text>
+          <circle class="led" cx="260" cy="45" r="3.4" fill="#22d36b" stroke="#fff"/>
+          <!-- beaker and liquid -->
+          <path d="M92 112 V286 a18 18 0 0 0 18 18 H410 a18 18 0 0 0 18 -18 V112Z" fill="#fff" opacity=".45"/>
+          <g clip-path="url(#bk)">
+            <rect id="liq" x="92" y="150" width="336" height="160" fill="#7fd0f0" opacity=".6" style="transition:fill .6s,opacity .6s"/>
+            <rect x="92" y="150" width="336" height="160" fill="url(#liqS)"/>
+            <rect x="92" y="150" width="336" height="4" fill="#fff" opacity=".7"/>
+            <ellipse id="pool" class="fade fx0" cx="150" cy="300" rx="54" ry="12" fill="#c9d0d6" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>
+          </g>
+          <g class="shim fade fx0" id="shim" fill="none" stroke="#ff8a2a" stroke-width="3" stroke-linecap="round"><path d="M200 140 q8 -8 0 -16 q-8 -8 0 -16"/><path d="M260 140 q8 -8 0 -16 q-8 -8 0 -16"/><path d="M320 140 q8 -8 0 -16 q-8 -8 0 -16"/></g>
+          <!-- electrodes -->
+          <rect id="cathBar" x="138" y="70" width="24" height="196" rx="4" fill="url(#gr)"/>
+          <rect id="coat" class="fade fx0" x="133" y="152" width="34" height="118" rx="8" fill="#c8693a" stroke="#fff" stroke-opacity=".5"/>
+          <rect id="anodeBar" x="358" y="70" width="24" height="196" rx="4" fill="url(#gr)"/>
+          <rect x="132" y="64" width="36" height="14" rx="4" fill="url(#goldG)"/><rect x="352" y="64" width="36" height="14" rx="4" fill="url(#goldG)"/>
+          <g class="bub fade fx0" id="bubC"><circle cx="130" cy="256" r="5"/><circle cx="170" cy="250" r="3.6"/><circle cx="128" cy="240" r="4"/><circle cx="172" cy="262" r="5.4"/><circle cx="132" cy="262" r="3"/></g>
+          <g class="bub fade fx0" id="bubA"><circle cx="350" cy="256" r="5"/><circle cx="390" cy="250" r="3.6"/><circle cx="348" cy="240" r="4"/><circle cx="392" cy="262" r="5.4"/><circle cx="352" cy="262" r="3"/></g>
+          <g id="ions"></g>
+          <path d="M92 112 V286 a18 18 0 0 0 18 18 H410 a18 18 0 0 0 18 -18 V112" fill="url(#gl)" stroke="#8fb0cc" stroke-width="3"/>
+          <path d="M101 122 V282" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+          <g stroke="#8fb0cc" stroke-width="2" stroke-linecap="round"><path d="M410 170 h12"/><path d="M414 200 h8"/><path d="M410 230 h12"/><path d="M414 260 h8"/></g>
+          <!-- plaques -->
+          <rect x="96" y="315" width="108" height="22" rx="11" fill="#fff"/><text x="150" y="331" font-size="12.5" font-weight="700" fill="#1f7ae0" text-anchor="middle" letter-spacing="1">CATHODE (−)</text>
+          <rect x="320" y="315" width="100" height="22" rx="11" fill="#fff"/><text x="370" y="331" font-size="12.5" font-weight="700" fill="#e8553d" text-anchor="middle" letter-spacing="1">ANODE (+)</text>
+        </svg>
+      </div>
+      <ol class="steps" id="steps"><li>1 Sort ions</li><li>2 Cathode</li><li>3 Anode</li><li>4 Equations</li></ol>
+      <p class="q" id="q" aria-live="polite"></p>
+      <div class="opts" id="opts"></div>
+      <p class="note" id="note"></p>
+      <div id="verdict"></div>
+    </section>
+    <aside class="panel">
+      <div class="ph"><span>The law</span></div>
+      <ul class="law">
+        <li><b>Opposites attract</b>Positive ions go to the cathode (−). Negative ions go to the anode (+).</li>
+        <li><b>Cathode</b>The metal forms only if it is less reactive than hydrogen (Cu, Ag). Otherwise hydrogen forms. Molten: always the metal.</li>
+        <li><b>Anode</b>A halide in a concentrated solution gives the halogen. Otherwise OH⁻ gives oxygen. Molten: the non-metal.</li>
+        <li><b>OIL RIG</b>Cathode: reduction, electrons gained. Anode: oxidation, electrons lost.</li>
+      </ul>
+      <div class="ph"><span>Court record</span></div>
+      <div class="rec"><div class="rc" id="recC"></div><div class="ra" id="recA"></div></div>
+    </aside>
+  </div>
+</div>
+<div class="over" id="over"><div class="card" id="card"></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+// ions: label and sign
+const ION={Pb:['Pb²⁺',1],Na:['Na⁺',1],H:['H⁺',1],Cu:['Cu²⁺',1],K:['K⁺',1],Al:['Al³⁺',1],Zn:['Zn²⁺',1],Ag:['Ag⁺',1],
+ Br:['Br⁻',-1],Cl:['Cl⁻',-1],OH:['OH⁻',-1],SO4:['SO₄²⁻',-1],O:['O²⁻',-1],NO3:['NO₃⁻',-1]};
+// what forms at the cathode: product, observation, half-equation, two wrong equations, how it is drawn
+const CATH={
+ H:{p:'Hydrogen',obs:'bubbles of colourless gas',eq:'2H⁺ + 2e⁻ → H₂',bad:['2H⁺ → H₂ + 2e⁻','H⁺ + 2e⁻ → H₂'],fx:'gas',col:'#eef8ff'},
+ Pb:{p:'Lead',obs:'molten lead collects under the cathode',eq:'Pb²⁺ + 2e⁻ → Pb',bad:['Pb²⁺ → Pb + 2e⁻','Pb²⁺ + e⁻ → Pb'],fx:'pool',col:'#aab3bd'},
+ Na:{p:'Sodium',obs:'molten sodium forms at the cathode',eq:'Na⁺ + e⁻ → Na',bad:['Na⁺ → Na + e⁻','Na⁺ + 2e⁻ → Na'],fx:'pool',col:'#dcd8cb'},
+ Al:{p:'Aluminium',obs:'molten aluminium collects at the bottom',eq:'Al³⁺ + 3e⁻ → Al',bad:['Al³⁺ → Al + 3e⁻','Al³⁺ + 2e⁻ → Al'],fx:'pool',col:'#cfd8df'},
+ Zn:{p:'Zinc',obs:'molten zinc collects under the cathode',eq:'Zn²⁺ + 2e⁻ → Zn',bad:['Zn²⁺ → Zn + 2e⁻','Zn²⁺ + e⁻ → Zn'],fx:'pool',col:'#b9c6cf'},
+ Cu:{p:'Copper',obs:'a pink-brown solid coats the cathode',eq:'Cu²⁺ + 2e⁻ → Cu',bad:['Cu²⁺ → Cu + 2e⁻','Cu²⁺ + e⁻ → Cu'],fx:'coat',col:'#c8693a'},
+ Ag:{p:'Silver',obs:'a silvery solid coats the cathode',eq:'Ag⁺ + e⁻ → Ag',bad:['Ag⁺ → Ag + e⁻','Ag⁺ + 2e⁻ → Ag'],fx:'coat',col:'#e3e8ec'}};
+const AN={
+ Cl:{p:'Chlorine',obs:'bubbles of pale yellow-green gas',eq:'2Cl⁻ → Cl₂ + 2e⁻',bad:['2Cl⁻ + 2e⁻ → Cl₂','Cl⁻ → Cl₂ + e⁻'],fx:'gas',col:'#d5ea8c'},
+ Br:{p:'Bromine',obs:'red-brown bromine forms',eq:'2Br⁻ → Br₂ + 2e⁻',bad:['2Br⁻ + 2e⁻ → Br₂','Br⁻ → Br₂ + e⁻'],fx:'gas',col:'#c25a2c'},
+ OH:{p:'Oxygen',obs:'bubbles of colourless gas',eq:'4OH⁻ → O₂ + 2H₂O + 4e⁻',bad:['4OH⁻ + 4e⁻ → O₂ + 2H₂O','2OH⁻ → O₂ + H₂ + 2e⁻'],fx:'gas',col:'#eef8ff'},
+ O:{p:'Oxygen',obs:'bubbles of colourless gas',eq:'2O²⁻ → O₂ + 4e⁻',bad:['2O²⁻ + 4e⁻ → O₂','O²⁻ → O₂ + 2e⁻'],fx:'gas',col:'#eef8ff'},
+ CuE:{p:'The copper anode dissolves',obs:'the anode gets smaller as copper ions go into solution',eq:'Cu → Cu²⁺ + 2e⁻',bad:['Cu²⁺ + 2e⁻ → Cu','4OH⁻ → O₂ + 2H₂O + 4e⁻'],fx:'thin'}};
+const AQ='#7fd0f0',MOLT='#ff8a2a';
+const CASES=[
+ {n:'Molten lead(II) bromide',st:'Molten',el:'Graphite',liq:MOLT,ions:['Pb','Br'],c:'Pb',a:'Br',co:['Lead','Hydrogen','Bromine'],ao:['Bromine','Oxygen','Lead'],
+  cw:'It is molten, so there is no water and no H⁺. Pb²⁺ is the only positive ion.',aw:'Br⁻ is the only negative ion present.'},
+ {n:'Concentrated aqueous sodium chloride',st:'Concentrated',el:'Graphite',liq:AQ,ions:['Na','H','Cl','OH'],c:'H',a:'Cl',co:['Hydrogen','Sodium','Chlorine'],ao:['Chlorine','Oxygen','Hydrogen'],
+  cw:'Sodium is more reactive than hydrogen, so H⁺ is discharged, not Na⁺.',aw:'The solution is concentrated and has a halide, so Cl⁻ is discharged, not OH⁻.',note:'Sodium hydroxide solution is left behind.'},
+ {n:'Dilute aqueous sodium chloride',st:'Dilute',el:'Graphite',liq:AQ,ions:['Na','H','Cl','OH'],c:'H',a:'OH',co:['Hydrogen','Sodium','Chlorine'],ao:['Oxygen','Chlorine','Hydrogen'],
+  cw:'Sodium is more reactive than hydrogen, so H⁺ is discharged, not Na⁺.',aw:'The solution is dilute, so OH⁻ is discharged and oxygen forms, not chlorine.'},
+ {n:'Dilute sulfuric acid',st:'Dilute',el:'Platinum',liq:AQ,ions:['H','SO4','OH'],c:'H',a:'OH',co:['Hydrogen','Sulfur','Oxygen'],ao:['Oxygen','Sulfur dioxide','Hydrogen'],
+  cw:'H⁺ is the only positive ion present.',aw:'Sulfate ions are not discharged. OH⁻ from the water gives oxygen.'},
+ {n:'Aqueous copper(II) sulfate',st:'Aqueous',el:'Graphite',liq:'#2f86ea',ions:['Cu','H','SO4','OH'],c:'Cu',a:'OH',co:['Copper','Hydrogen','Oxygen'],ao:['Oxygen','Sulfur dioxide','Copper'],
+  cw:'Copper is less reactive than hydrogen, so Cu²⁺ is discharged, not H⁺.',aw:'Sulfate ions are not discharged. OH⁻ from the water gives oxygen.',note:'The blue colour fades as Cu²⁺ ions leave the solution.'},
+ {n:'Aqueous copper(II) sulfate',st:'Aqueous',el:'Copper',liq:'#2f86ea',ions:['Cu','H','SO4','OH'],c:'Cu',a:'CuE',co:['Copper','Hydrogen','Oxygen'],ao:['The copper anode dissolves','Oxygen forms','Sulfur dioxide forms'],
+  cw:'Copper is less reactive than hydrogen, so Cu²⁺ is discharged, not H⁺.',aw:'Copper electrodes are not inert. Copper atoms in the anode lose electrons and go into solution.',note:'The blue colour stays the same: copper leaves the anode as fast as it coats the cathode.'},
+ {n:'Molten sodium chloride',st:'Molten',el:'Graphite',liq:MOLT,ions:['Na','Cl'],c:'Na',a:'Cl',co:['Sodium','Hydrogen','Chlorine'],ao:['Chlorine','Oxygen','Sodium'],
+  cw:'It is molten, so there is no water and no H⁺. Na⁺ is the only positive ion.',aw:'Cl⁻ is the only negative ion present.'},
+ {n:'Concentrated aqueous potassium bromide',st:'Concentrated',el:'Graphite',liq:AQ,ions:['K','H','Br','OH'],c:'H',a:'Br',co:['Hydrogen','Potassium','Bromine'],ao:['Bromine','Oxygen','Hydrogen'],
+  cw:'Potassium is more reactive than hydrogen, so H⁺ is discharged, not K⁺.',aw:'The solution is concentrated and has a halide, so Br⁻ is discharged, not OH⁻.'},
+ {n:'Molten aluminium oxide (in cryolite)',st:'Molten',el:'Graphite',liq:MOLT,ions:['Al','O'],c:'Al',a:'O',co:['Aluminium','Hydrogen','Oxygen'],ao:['Oxygen','Hydrogen','Aluminium'],
+  cw:'It is molten, so Al³⁺ is the only positive ion to discharge.',aw:'O²⁻ ions lose electrons to form oxygen.',note:'The carbon anodes burn away in the hot oxygen, so they are replaced regularly.'},
+ {n:'Concentrated hydrochloric acid',st:'Concentrated',el:'Graphite',liq:AQ,ions:['H','Cl','OH'],c:'H',a:'Cl',co:['Hydrogen','Chlorine','Oxygen'],ao:['Chlorine','Oxygen','Hydrogen'],
+  cw:'H⁺ is the only positive ion present.',aw:'The solution is concentrated and has a halide, so Cl⁻ is discharged, not OH⁻.'},
+ {n:'Molten zinc chloride',st:'Molten',el:'Graphite',liq:MOLT,ions:['Zn','Cl'],c:'Zn',a:'Cl',co:['Zinc','Hydrogen','Chlorine'],ao:['Chlorine','Oxygen','Zinc'],
+  cw:'It is molten, so there is no water and no H⁺. Zn²⁺ is the only positive ion.',aw:'Cl⁻ is the only negative ion present.'},
+ {n:'Aqueous silver nitrate',st:'Aqueous',el:'Graphite',liq:AQ,ions:['Ag','H','NO3','OH'],c:'Ag',a:'OH',co:['Silver','Hydrogen','Oxygen'],ao:['Oxygen','Nitrogen dioxide','Silver'],
+  cw:'Silver is less reactive than hydrogen, so Ag⁺ is discharged, not H⁺.',aw:'Nitrate ions are not discharged. OH⁻ from the water gives oxygen.'}];
+const RANKS=[[0,'Clerk'],[55,'Barrister'],[75,'Judge'],[90,'Chief Justice']];
+const SLOTS=[[240,186],[282,212],[238,246],[284,272]];
+let G={},best=0;try{best=+localStorage.getItem('court_best')||0}catch(e){}
+
+function stats(){$('sCase').textContent=Math.min(G.i+1,G.order.length)+'/'+G.order.length;$('sScore').textContent=G.score;
+  const pc=G.max?G.score/G.max*100:0;$('sRank').textContent=RANKS.filter(r=>pc>=r[0]).pop()[1];}
+function show(id,on){$(id).classList.toggle('fx0',!on);}
+function effect(side,d){
+  if(d.fx==='gas'){const g=$(side==='c'?'bubC':'bubA');g.querySelectorAll('circle').forEach(c=>{c.setAttribute('fill',d.col);c.setAttribute('fill',d.col==='#eef8ff'?'#fff':d.col);c.setAttribute('fill-opacity',d.col==='#eef8ff'?'.55':'.9');c.setAttribute('stroke','#fff');c.setAttribute('stroke-width','2');});show(g.id,true);}
+  if(d.fx==='coat'){$('coat').setAttribute('fill',d.col);show('coat',true);}
+  if(d.fx==='pool'){$('pool').setAttribute('fill',d.col);show('pool',true);}
+  if(d.fx==='thin')$('anodeBar').style.transform='scaleX(.5)';
+}
+function loadCase(){
+  const c=G.cur=CASES[G.order[G.i]];G.first=true;G.caseScore=0;G.caseMax=0;G.nC=0;G.nA=0;
+  $('cName').textContent=c.n;$('cState').textContent=c.st;$('cEl').textContent=c.el+' electrodes';
+  $('liq').setAttribute('fill',c.liq);$('liq').setAttribute('opacity',c.liq===AQ?'.6':c.liq===MOLT?'.95':'.82');
+  show('heatG',c.st==='Molten');show('shim',c.st==='Molten');['coat','pool','bubC','bubA'].forEach(i=>show(i,false));$('anodeBar').style.transform='';
+  const m=c.el==='Copper'?'url(#cu)':'url(#gr)';$('cathBar').setAttribute('fill',m);$('anodeBar').setAttribute('fill',m);
+  $('ions').innerHTML=c.ions.map((k,i)=>`<g class="ion" id="ion_${k}" style="transform:translate(${SLOTS[i][0]}px,${SLOTS[i][1]}px)"><g class="in"><circle class="body" r="20"/><ellipse cx="-6" cy="-10" rx="8" ry="4" fill="#fff" opacity=".85"/><text>${ION[k][0]}</text></g></g>`).join('');
+  $('recC').innerHTML='<span>Cathode (−)</span><em>No verdict yet.</em>';$('recA').innerHTML='<span>Anode (+)</span><em>No verdict yet.</em>';
+  $('verdict').innerHTML='';
+  const C=CATH[c.c],A=AN[c.a];
+  G.steps=[...shuffle(c.ions).map(k=>({ph:0,q:`Where does <b>${ION[k][0]}</b> go?`,
+      opts:[{t:'Cathode (−)',cls:'neg',ok:ION[k][1]>0},{t:'Anode (+)',cls:'pos',ok:ION[k][1]<0}],fixed:true,
+      why:ION[k][1]>0?`${ION[k][0]} is positive, so it is attracted to the negative cathode.`:`${ION[k][0]} is negative, so it is attracted to the positive anode.`,
+      win(){const g=$('ion_'+k),pos=ION[k][1]>0;g.classList.add(pos?'c':'a');g.style.transform=`translate(${pos?196:324}px,${178+(pos?G.nC++:G.nA++)*44}px)`;}})),
+   {ph:1,q:'What is produced at the <b>cathode</b>?',opts:c.co.map((t,i)=>({t,ok:!i})),why:c.cw,
+      win(){effect('c',C);$('recC').innerHTML=`<span>Cathode (−)</span><b>${C.p}</b>: ${C.obs}.`;const g=$('ion_'+c.c);if(g)g.style.opacity=.35;}},
+   {ph:2,q:'What happens at the <b>anode</b>?',opts:c.ao.map((t,i)=>({t,ok:!i})),why:c.aw,
+      win(){effect('a',A);$('recA').innerHTML=`<span>Anode (+)</span><b>${A.p}</b>: ${A.obs}.`;const g=$('ion_'+c.a);if(g)g.style.opacity=.35;}},
+   {ph:3,q:'Pick the half-equation at the <b>cathode</b>.',opts:[C.eq,...C.bad].map((t,i)=>({t,ok:!i,cls:'eqn'})),why:'Cathode = reduction. The ion gains electrons, so e⁻ is on the left and the charges must balance.',
+      win(){$('recC').innerHTML+=`<code>${C.eq}</code>`;}},
+   {ph:3,q:'Pick the half-equation at the <b>anode</b>.',opts:[A.eq,...A.bad].map((t,i)=>({t,ok:!i,cls:'eqn'})),why:'Anode = oxidation. Electrons are lost, so e⁻ is on the right and the charges must balance.',
+      win(){$('recA').innerHTML+=`<code>${A.eq}</code>`;}}];
+  G.s=0;stats();step();
+}
+function phases(ph){[...$('steps').children].forEach((li,i)=>{li.className=i<ph?'done':i===ph?'on':'';});}
+function step(){
+  const st=G.steps[G.s];if(!st)return verdict();
+  G.first=true;G.caseMax+=100;phases(st.ph);['q','opts','note'].forEach(i=>$(i).hidden=false);$('q').innerHTML=st.q;$('note').className='note';$('note').textContent='';
+  const o=$('opts');o.innerHTML='';
+  (st.fixed?st.opts:shuffle(st.opts)).forEach(op=>{const b=document.createElement('button');b.type='button';b.className='opt '+(op.cls||'');b.textContent=op.t;
+    b.onclick=()=>{
+      if(op.ok){[...o.children].forEach(x=>x.disabled=true);b.classList.add('right');if(G.first)G.caseScore+=100;st.win();
+        $('note').className='note sus';$('note').textContent=(G.first?'Sustained. ':'Correct. ')+st.why;G.s++;setTimeout(step,G.first?1100:1700);}
+      else{b.disabled=true;b.classList.add('wrong');G.first=false;$('note').className='note obj';$('note').innerHTML='<b>OBJECTION!</b> '+st.why;
+        const s=$('stage');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');}
+    };o.appendChild(b);});
+}
+function verdict(){
+  const c=G.cur;phases(4);G.score+=G.caseScore;G.max+=G.caseMax;stats();
+  const pc=G.caseScore/G.caseMax,stars=pc===1?3:pc>=.7?2:1,last=G.i===G.order.length-1;
+  ['q','opts','note'].forEach(i=>$(i).hidden=true);
+  $('verdict').innerHTML=`<div class="verdict"><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="6" y="64" width="50" height="10" rx="4" fill="#8a5a2c"/><rect x="6" y="64" width="50" height="3" rx="1.5" fill="#f2c14e"/><g class="gavel"><rect x="34" y="30" width="38" height="7" rx="3" transform="rotate(35 53 33)" fill="#b9743a"/><rect x="14" y="12" width="34" height="20" rx="5" transform="rotate(35 31 22)" fill="#22308a"/><rect x="14" y="12" width="6" height="20" rx="2" transform="rotate(35 31 22)" fill="#f2c14e"/><rect x="42" y="12" width="6" height="20" rx="2" transform="rotate(35 31 22)" fill="#f2c14e"/></g></svg>
+    <div><h3><span class="stamp">Case closed</span></h3><div class="stars" aria-label="${stars} of 3 stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
+    <p>${G.caseScore} / ${G.caseMax} points.${c.note?' '+c.note:''}</p><button class="btn" id="go" type="button">${last?'Final ruling':'Next case'}</button></div></div>`;
+  $('go').onclick=()=>{if(last)return finish();G.i++;loadCase();$('stage').scrollIntoView({behavior:'smooth',block:'start'});};
+  $('go').focus({preventScroll:true});
+}
+function finish(){
+  const pc=Math.round(G.score/G.max*100),rank=RANKS.filter(r=>pc>=r[0]).pop()[1],nb=G.score>best;if(nb){best=G.score;try{localStorage.setItem('court_best',best)}catch(e){}}
+  $('card').innerHTML=`<h2>Court adjourned</h2><div class="big">${G.score}</div><p>${pc}% of the points on the first try. Rank: <b style="color:var(--ink)">${rank}</b>. Best: ${best}${nb?' (new best!)':''}</p>
+   <button class="btn" id="again" type="button">New session</button>`;$('again').onclick=begin;$('over').hidden=false;
+}
+function begin(){G={order:shuffle(CASES.map((_,i)=>i)).slice(0,6),i:0,score:0,max:0};$('over').hidden=true;loadCase();}
+$('card').innerHTML=`<h2>Electrolysis Courtroom</h2><p>Six cases. In each one an electrolyte is on trial and you decide what happens at the electrodes.</p>
+ <ol><li><b>Sort the ions</b>: cathode (−) or anode (+)?</li><li><b>Cathode ruling</b>: what is produced?</li><li><b>Anode ruling</b>: what happens there?</li><li><b>Equations</b>: pick each half-equation.</li></ol>
+ <p>Full points only for a right answer on the first try. The law is on the right if you need it.</p><button class="btn" id="beginB" type="button">Open the court</button>`;
+const mq=matchMedia('(max-width:640px)'),vb=()=>$('cellSvg').setAttribute('viewBox',mq.matches?'70 0 380 345':'-20 0 560 345');vb();mq.addEventListener('change',vb);
+G={order:[0],i:0,score:0,max:0};loadCase();$('beginB').onclick=begin;
+</script>
+<script src="../../../fresh-back.js" defer></script>
+</body></html>

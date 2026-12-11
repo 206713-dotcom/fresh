@@ -90,9 +90,9 @@
           "on_screen_title": "Opportunity Cost: The Next Best Alternative",
           "on_screen_labels": [
             "One batch of resin, two possible uses",
-            "Deck: $480",
-            "Tail-pads: $180",
-            "Opportunity cost = $180, not money spent"
+            "Deck: £480",
+            "Tail-pads: £180",
+            "Opportunity cost = £180, not money spent"
           ],
           "animation_directives": {
             "layout": "central_choice_node_with_two_branch_paths",
@@ -106,13 +106,13 @@
               {
                 "type": "product_card",
                 "id": "deck",
-                "label": "Custom deck $480",
+                "label": "Custom deck £480",
                 "color": "#1F6FEB"
               },
               {
                 "type": "product_card",
                 "id": "pads",
-                "label": "Tail-pads $180",
+                "label": "Tail-pads £180",
                 "color": "#16A085"
               },
               {
@@ -138,7 +138,7 @@
               }
             ]
           },
-          "voiceover_script": "Opportunity cost is the value of the next best alternative given up when a choice is made. Cobalt Cove Boards has one batch of resin. It can paint a custom deck for four hundred eighty dollars, or make tail-pads for one hundred eighty dollars. Because the resin has one use, choosing the deck means giving up the tail-pads. Therefore its opportunity cost is one hundred eighty dollars.",
+          "voiceover_script": "Opportunity cost is the value of the next best alternative given up when a choice is made. Cobalt Cove Boards has one batch of resin. It can paint a custom deck for four hundred eighty pounds, or make tail-pads for one hundred eighty pounds. Because the resin has one use, choosing the deck means giving up the tail-pads. Therefore its opportunity cost is one hundred eighty pounds.",
           "word_count": 67,
           "syllabus_concepts_tagged": [
             "opportunity cost",
@@ -286,9 +286,9 @@
           "visual_type": "formula_substitution",
           "on_screen_title": "Worked Example: Added Value at Cobalt Cove Boards",
           "on_screen_labels": [
-            "Selling price: $480",
-            "Bought-in materials: $170",
-            "Added value = $310",
+            "Selling price: £480",
+            "Bought-in materials: £170",
+            "Added value = £310",
             "Wages are not deducted"
           ],
           "animation_directives": {
@@ -297,20 +297,20 @@
               {
                 "type": "price_bar",
                 "id": "price",
-                "label": "Selling price $480",
+                "label": "Selling price £480",
                 "color": "#1F6FEB",
                 "from": 0,
                 "to": 480,
-                "prefix": "$"
+                "prefix": "£"
               },
               {
                 "type": "cost_bar",
                 "id": "materials",
-                "label": "Bought-in materials $170",
+                "label": "Bought-in materials £170",
                 "color": "#C0392B",
                 "from": 0,
                 "to": 170,
-                "prefix": "$"
+                "prefix": "£"
               },
               {
                 "type": "animated_counter",
@@ -319,7 +319,7 @@
                 "color": "#2E8B57",
                 "from": 0,
                 "to": 310,
-                "prefix": "$"
+                "prefix": "£"
               },
               {
                 "type": "formula_panel",
@@ -344,7 +344,7 @@
               }
             ]
           },
-          "voiceover_script": "Added value is the difference between the selling price and the cost of bought-in materials and components. Watch the numbers appear at Cobalt Cove Boards. A custom deck sells for four hundred eighty dollars. The fibreglass, resin and tail-pad kit bought in from suppliers cost one hundred seventy dollars. Subtract bought-in materials only: four hundred eighty minus one hundred seventy equals three hundred ten dollars of added value. Wages are not deducted here.",
+          "voiceover_script": "Added value is the difference between the selling price and the cost of bought-in materials and components. Watch the numbers appear at Cobalt Cove Boards. A custom deck sells for four hundred eighty pounds. The fibreglass, resin and tail-pad kit bought in from suppliers cost one hundred seventy pounds. Subtract bought-in materials only: four hundred eighty minus one hundred seventy equals three hundred ten pounds of added value. Wages are not deducted here.",
           "word_count": 73,
           "syllabus_concepts_tagged": [
             "added value",
@@ -357,12 +357,12 @@
           "start_sec": 134,
           "end_sec": 160,
           "visual_type": "interactive_graph_build",
-          "on_screen_title": "Five Ways to Increase Added Value",
+          "on_screen_title": "Four Ways to Increase Added Value",
           "on_screen_labels": [
             "Stronger brand image",
             "Better quality and graphics",
             "Better service and packaging",
-            "Added value $310 to $360"
+            "Added value £310 to £360"
           ],
           "animation_directives": {
             "layout": "bar_chart_building_with_five_selectable_levers",
@@ -386,7 +386,7 @@
               {
                 "type": "animated_counter",
                 "id": "new_price",
-                "label": "Price rises by $50",
+                "label": "Price rises by £50",
                 "color": "#16A085"
               }
             ],
@@ -398,7 +398,7 @@
               },
               {
                 "at_sec": 142,
-                "directive": "Raise the price bar by fifty dollars"
+                "directive": "Raise the price bar by fifty pounds"
               },
               {
                 "at_sec": 150,
@@ -406,7 +406,7 @@
               }
             ]
           },
-          "voiceover_script": "The workshop can increase added value in several ways. A stronger brand image lets Cobalt Cove Boards charge more. Better quality and hand-painted resin graphics justify a higher price. Improved customer service and smarter packaging add perceived value. Negotiating a lower material cost widens the gap too. Here a fifty-dollar price rise lifts added value from three hundred ten to three hundred sixty dollars.",
+          "voiceover_script": "The workshop can increase added value in several ways. A stronger brand image lets Cobalt Cove Boards charge more. Better quality and hand-painted resin graphics justify a higher price. Improved customer service and smarter packaging add perceived value. Negotiating a lower material cost widens the gap too. Here a fifty-pound price rise lifts added value from three hundred ten to three hundred sixty pounds.",
           "word_count": 64,
           "syllabus_concepts_tagged": [
             "added value",
@@ -480,9 +480,9 @@
           "visual_type": "recap_quiz",
           "on_screen_title": "Recap: Calculate and Apply Added Value",
           "on_screen_labels": [
-            "Price: $520",
-            "Bought-in materials: $200",
-            "Added value: $320",
+            "Price: £520",
+            "Bought-in materials: £200",
+            "Added value: £320",
             "Name one way to raise it"
           ],
           "animation_directives": {
@@ -491,7 +491,7 @@
               {
                 "type": "quiz_card",
                 "id": "question",
-                "label": "Sells for $520, materials $200",
+                "label": "Sells for £520, materials £200",
                 "color": "#0B1F3A"
               },
               {
@@ -503,7 +503,7 @@
               {
                 "type": "animated_counter",
                 "id": "answer",
-                "label": "Added value $320",
+                "label": "Added value £320",
                 "color": "#2E8B57"
               }
             ],
@@ -523,7 +523,7 @@
               }
             ]
           },
-          "voiceover_script": "Let's check your understanding. Cobalt Cove Boards sells a deck for five hundred twenty dollars and buys in materials worth two hundred dollars. Added value is the selling price minus bought-in materials, so the answer is three hundred twenty dollars. It is not profit, because wages and rent are still paid from it. Which option shows the added value, and name one way to increase it? Choose carefully, then watch the bar animate.",
+          "voiceover_script": "Let's check your understanding. Cobalt Cove Boards sells a deck for five hundred twenty pounds and buys in materials worth two hundred pounds. Added value is the selling price minus bought-in materials, so the answer is three hundred twenty pounds. It is not profit, because wages and rent are still paid from it. Which option shows the added value, and name one way to increase it? Choose carefully, then watch the bar animate.",
           "word_count": 73,
           "syllabus_concepts_tagged": [
             "added value",
@@ -533,15 +533,15 @@
         }
       ],
       "end_of_video_recap_quiz": {
-        "question": "Cobalt Cove Boards sells a deck for $520 and buys in materials worth $200. What is its added value?",
+        "question": "Cobalt Cove Boards sells a deck for £520 and buys in materials worth £200. What is its added value?",
         "options": [
-          "$320",
-          "$520",
-          "$200",
-          "$720"
+          "£320",
+          "£520",
+          "£200",
+          "£720"
         ],
         "correct_index": 0,
-        "visual_explanation": "A $520 price bar animates in, a $170-high red segment is replaced by a $200 bought-in-materials segment, and the remaining $320 segment lights up green while a small label reminds viewers that wages are not deducted."
+        "visual_explanation": "A £520 price bar animates in, a £170-high red segment is replaced by a £200 bought-in-materials segment, and the remaining £320 segment lights up green while a small label reminds viewers that wages are not deducted."
       },
       "audits": {
         "syllabus": "APPROVED_BY_SYL_AUD",
@@ -811,9 +811,9 @@
           "visual_type": "animated_scenario_hook",
           "on_screen_title": "Worked Chain: One Kilogram of Cheese",
           "on_screen_labels": [
-            "Farm milk: $2.00",
-            "Dairy sells cheese: $3.20",
-            "Shop sells: $4.50",
+            "Farm milk: £2.00",
+            "Dairy sells cheese: £3.20",
+            "Shop sells: £4.50",
             "Value grows at each stage"
           ],
           "animation_directives": {
@@ -822,19 +822,19 @@
               {
                 "type": "value_step",
                 "id": "farm_step",
-                "label": "Primary $2.00",
+                "label": "Primary £2.00",
                 "color": "#2E8B57"
               },
               {
                 "type": "value_step",
                 "id": "dairy_step",
-                "label": "Secondary $3.20",
+                "label": "Secondary £3.20",
                 "color": "#1F6FEB"
               },
               {
                 "type": "value_step",
                 "id": "shop_step",
-                "label": "Tertiary $4.50",
+                "label": "Tertiary £4.50",
                 "color": "#E8A33D"
               },
               {
@@ -844,26 +844,26 @@
                 "color": "#16A085",
                 "from": 2,
                 "to": 4.5,
-                "prefix": "$"
+                "prefix": "£"
               }
             ],
             "camera_motion": "rising_tracking_shot_up_the_value_ladder",
             "visual_beats": [
               {
                 "at_sec": 104,
-                "directive": "Light the farm step at two dollars"
+                "directive": "Light the farm step at two pounds"
               },
               {
                 "at_sec": 113,
-                "directive": "Raise the dairy step to three dollars twenty"
+                "directive": "Raise the dairy step to three pounds twenty"
               },
               {
                 "at_sec": 123,
-                "directive": "Raise the shop step to four dollars fifty and show the gaps"
+                "directive": "Raise the shop step to four pounds fifty and show the gaps"
               }
             ]
           },
-          "voiceover_script": "Follow one kilogram of cheese through the chain. Bramblefield Farms supplies raw milk worth two dollars. Meadowline Dairy pays that, processes the milk and sells the cheese to Harbourmart Grocers for three dollars twenty. The dairy has added one dollar twenty. Because the grocer then sells to a shopper for four dollars fifty, it adds one dollar thirty more. Therefore the same product passes through primary, secondary and tertiary stages, and value grows at each step.",
+          "voiceover_script": "Follow one kilogram of cheese through the chain. Bramblefield Farms supplies raw milk worth two pounds. Meadowline Dairy pays that, processes the milk and sells the cheese to Harbourmart Grocers for three pounds twenty. The dairy has added one pound twenty. Because the grocer then sells to a shopper for four pounds fifty, it adds one pound thirty more. Therefore the same product passes through primary, secondary and tertiary stages, and value grows at each step.",
           "word_count": 76,
           "syllabus_concepts_tagged": [
             "primary sector",
@@ -1276,9 +1276,9 @@
           "visual_type": "animated_scenario_hook",
           "on_screen_title": "Worked Size Comparison: Northbeam Couriers",
           "on_screen_labels": [
-            "Launch: 40 staff, $1.2m sales",
-            "Later: 120 staff, $3.8m sales",
-            "Capital employed: $0.4m to $1.1m",
+            "Launch: 40 staff, £1.2m sales",
+            "Later: 120 staff, £3.8m sales",
+            "Capital employed: £0.4m to £1.1m",
             "Value added rose too"
           ],
           "animation_directives": {
@@ -1302,7 +1302,7 @@
                   1.2,
                   3.8
                 ],
-                "prefix": "$",
+                "prefix": "£",
                 "suffix": "m"
               },
               {
@@ -1312,7 +1312,7 @@
                 "color": "#6C3483",
                 "from": 0.4,
                 "to": 1.1,
-                "prefix": "$",
+                "prefix": "£",
                 "suffix": "m"
               }
             ],
@@ -1324,7 +1324,7 @@
               },
               {
                 "at_sec": 86,
-                "directive": "Grow the revenue bar from 1.2 to 3.8 million dollars"
+                "directive": "Grow the revenue bar from 1.2 to 3.8 million pounds"
               },
               {
                 "at_sec": 94,
@@ -1332,7 +1332,7 @@
               }
             ]
           },
-          "voiceover_script": "Let's measure Northbeam Couriers. At launch it employed forty people and generated one point two million dollars of sales revenue. After expansion it employed one hundred twenty people and reached three point eight million dollars of sales. Capital employed rose from four hundred thousand to one point one million dollars. The employee counter shows growth; the revenue bar shows a bigger jump. Value added rose too.",
+          "voiceover_script": "Let's measure Northbeam Couriers. At launch it employed forty people and generated one point two million pounds of sales revenue. After expansion it employed one hundred twenty people and reached three point eight million pounds of sales. Capital employed rose from four hundred thousand to one point one million pounds. The employee counter shows growth; the revenue bar shows a bigger jump. Value added rose too.",
           "word_count": 66,
           "syllabus_concepts_tagged": [
             "number of employees",
@@ -2161,7 +2161,7 @@
             "Survival, profit, growth, market share",
             "Corporate social responsibility",
             "Objectives coordinate decisions",
-            "SMART: specific, measurable, achievable"
+            "SMART: specific, measurable, achievable, relevant, time-bound"
           ],
           "animation_directives": {
             "layout": "objective_ladder_with_five_glowing_rungs",
@@ -2423,12 +2423,12 @@
           "start_sec": 104,
           "end_sec": 134,
           "visual_type": "animated_scenario_hook",
-          "on_screen_title": "Worked Conflict: A Fifty-Cent Pay Rise",
+          "on_screen_title": "Worked Conflict: A Fifty-pence Pay Rise",
           "on_screen_labels": [
-            "40 staff x 40 hours x $0.50 = $800/week",
+            "40 staff x 40 hours x £0.50 = £800/week",
             "Staff: valued, better meal quality",
             "Patients: fewer complaints",
-            "Shareholders: profit falls $800"
+            "Shareholders: profit falls £800"
           ],
           "animation_directives": {
             "layout": "central_decision_node_with_four_competing_pressure_lines",
@@ -2460,18 +2460,18 @@
               {
                 "type": "animated_counter",
                 "id": "cost",
-                "label": "Weekly cost $800",
+                "label": "Weekly cost £800",
                 "color": "#E8A33D",
                 "from": 0,
                 "to": 800,
-                "prefix": "$"
+                "prefix": "£"
               }
             ],
             "camera_motion": "zoom_into_the_decision_node_as_pressure_lines_pull",
             "visual_beats": [
               {
                 "at_sec": 104,
-                "directive": "Show the forty by forty by fifty cents multiplication"
+                "directive": "Show the forty by forty by fifty pence multiplication"
               },
               {
                 "at_sec": 113,
@@ -2479,11 +2479,11 @@
               },
               {
                 "at_sec": 123,
-                "directive": "Tilt the decision node as profit falls by eight hundred dollars"
+                "directive": "Tilt the decision node as profit falls by eight hundred pounds"
               }
             ]
           },
-          "voiceover_script": "Here is a conflict map. Wardwell Hospital Catering employs forty kitchen staff. Giving each worker fifty cents more per hour for forty hours costs eight hundred dollars a week. Because staff feel valued, therefore meal quality improves and patients complain less. So the hospital renews the contract. However, profit falls by the same eight hundred dollars, so shareholders want a smaller pay rise. Watch the pressure lines pull in opposite directions around the decision.",
+          "voiceover_script": "Here is a conflict map. Wardwell Hospital Catering employs forty kitchen staff. Giving each worker fifty pence more per hour for forty hours costs eight hundred pounds a week. Because staff feel valued, therefore meal quality improves and patients complain less. So the hospital renews the contract. However, profit falls by the same eight hundred pounds, so shareholders want a smaller pay rise. Watch the pressure lines pull in opposite directions around the decision.",
           "word_count": 74,
           "syllabus_concepts_tagged": [
             "stakeholder conflict",
@@ -2831,8 +2831,8 @@
           "on_screen_labels": [
             "Time the seam",
             "Set standard: 20 tops an hour",
-            "Piece rate: $0.40 per top",
-            "160 tops = $64 a day"
+            "Piece rate: £0.40 per top",
+            "160 tops = £64 a day"
           ],
           "animation_directives": {
             "layout": "full_width_animated_diagram_with_side_caption",
@@ -2866,15 +2866,15 @@
               },
               {
                 "at_sec": 62,
-                "directive": "Standard output and forty cent piece rate appear"
+                "directive": "Standard output and forty pence piece rate appear"
               },
               {
                 "at_sec": 74,
-                "directive": "Pay counter rises from sixty-four dollars toward eighty"
+                "directive": "Pay counter rises from sixty-four pounds toward eighty"
               }
             ]
           },
-          "voiceover_script": "Taylor linked pay to output through piece rates. A piece rate is an amount paid for each unit of output produced. A stopwatch times one seam; the standard is twenty tops an hour at forty cents each. At one hundred and sixty tops the operator earns sixty-four dollars. Work faster, earn more. Critics say quality can suffer.",
+          "voiceover_script": "Taylor linked pay to output through piece rates. A piece rate is an amount paid for each unit of output produced. A stopwatch times one seam; the standard is twenty tops an hour at forty pence each. At one hundred and sixty tops the operator earns sixty-four pounds. Work faster, earn more. Critics say quality can suffer.",
           "word_count": 57,
           "syllabus_concepts_tagged": [
             "Taylor",
@@ -3064,7 +3064,7 @@
             "Output: 160 to 215 tops",
             "Absence: 12 to 7 percent",
             "Waste: 8 to 4 percent",
-            "Bonus: $30 above 200 tops"
+            "Bonus: £30 above 200 tops"
           ],
           "animation_directives": {
             "layout": "full_width_animated_diagram_with_side_caption",
@@ -3108,7 +3108,7 @@
               }
             ]
           },
-          "voiceover_script": "Watch the eight-week trial. Output climbs from one hundred and sixty to two hundred and fifteen tops a day. Absence drops from twelve percent to seven percent. Waste falls from eight percent to four percent. Operators who exceed two hundred tops receive a thirty dollar bonus. At forty cents a top, two hundred and fifteen tops earn eighty-six dollars, plus the bonus. Counters move together.",
+          "voiceover_script": "Watch the eight-week trial. Output climbs from one hundred and sixty to two hundred and fifteen tops a day. Absence drops from twelve percent to seven percent. Waste falls from eight percent to four percent. Operators who exceed two hundred tops receive a thirty pound bonus. At forty pence a top, two hundred and fifteen tops earn eighty-six pounds, plus the bonus. Counters move together.",
           "word_count": 65,
           "syllabus_concepts_tagged": [
             "worked scenario",
@@ -3227,7 +3227,7 @@
               }
             ]
           },
-          "voiceover_script": "Let us recap the chain. Motivation is the reason employees want to work hard. Maslow shows layered needs, Taylor links pay to output, and Herzberg separates hygiene from motivators. Kestrel Ridge Sportswear combined a forty cent piece rate, a thirty dollar bonus, rotation and praise. Output rose by fifty-five tops, absence fell by five percentage points, waste halved. For your answer, match the method to the job, quote one number from the data, and state one limitation. That turns description into evaluation.",
+          "voiceover_script": "Let us recap the chain. Motivation is the reason employees want to work hard. Maslow shows layered needs, Taylor links pay to output, and Herzberg separates hygiene from motivators. Kestrel Ridge Sportswear combined a forty pence piece rate, a thirty pound bonus, rotation and praise. Output rose by fifty-five tops, absence fell by five percentage points, waste halved. For your answer, match the method to the job, quote one number from the data, and state one limitation. That turns description into evaluation.",
           "word_count": 82,
           "syllabus_concepts_tagged": [
             "Maslow",
@@ -3455,7 +3455,7 @@
           "on_screen_title": "Functions, Delegation and Responsibility",
           "on_screen_labels": [
             "Plan, organise, coordinate, command, control",
-            "Delegation: authority to five hundred dollars",
+            "Delegation: authority to five hundred pounds",
             "Responsibility stays with the manager"
           ],
           "animation_directives": {
@@ -3497,7 +3497,7 @@
               }
             ]
           },
-          "voiceover_script": "Managers plan, organise, coordinate, command and control. Delegation means giving a subordinate the authority to perform particular tasks. The depot manager hands the shift leader authority to approve overtime up to five hundred dollars. Authority moves down the arrow; responsibility stays with the manager. Delegation develops staff and speeds decisions, but it can cause inconsistency if two shift leaders set different limits. Clear guidelines reduce that risk.",
+          "voiceover_script": "Managers plan, organise, coordinate, command and control. Delegation means giving a subordinate the authority to perform particular tasks. The depot manager hands the shift leader authority to approve overtime up to five hundred pounds. Authority moves down the arrow; responsibility stays with the manager. Delegation develops staff and speeds decisions, but it can cause inconsistency if two shift leaders set different limits. Clear guidelines reduce that risk.",
           "word_count": 67,
           "syllabus_concepts_tagged": [
             "functions of management",
@@ -3636,7 +3636,7 @@
           "on_screen_title": "Union Voices at the Depot",
           "on_screen_labels": [
             "Trade union: employees joined together",
-            "Collective pay: $12.00 to $12.60",
+            "Collective pay: £12.00 to £12.60",
             "Monthly representation meeting"
           ],
           "animation_directives": {
@@ -3679,7 +3679,7 @@
               }
             ]
           },
-          "voiceover_script": "A trade union is a group of employees who have joined together to ensure their interests and working conditions are protected. Representatives meet the manager monthly. Collective bargaining lifts the hourly rate from twelve dollars to twelve dollars and sixty cents. Members gain a voice, better pay and support in disputes. The depot gains clearer communication, though wage costs rise and industrial action can stop deliveries. Both sides must prepare evidence.",
+          "voiceover_script": "A trade union is a group of employees who have joined together to ensure their interests and working conditions are protected. Representatives meet the manager monthly. Collective bargaining lifts the hourly rate from twelve pounds to twelve pounds and sixty pence. Members gain a voice, better pay and support in disputes. The depot gains clearer communication, though wage costs rise and industrial action can stop deliveries. Both sides must prepare evidence.",
           "word_count": 71,
           "syllabus_concepts_tagged": [
             "trade union",
@@ -3808,7 +3808,7 @@
               }
             ]
           },
-          "voiceover_script": "The Ironbridge story in numbers. Because five layers slowed every approval, therefore delayering removed two layers, so a route change now takes one day instead of six. Headcount fell from forty to thirty-two through redundancy. Supervisors now coach eight loaders each. Daily consignments rose from one hundred and twenty to one hundred and thirty-four. Union bargaining set the rate at twelve dollars and sixty cents. Weigh the saving against the wider workload. One decision creates both a benefit and a cost.",
+          "voiceover_script": "The Ironbridge story in numbers. Because five layers slowed every approval, therefore delayering removed two layers, so a route change now takes one day instead of six. Headcount fell from forty to thirty-two through redundancy. Supervisors now coach eight loaders each. Daily consignments rose from one hundred and twenty to one hundred and thirty-four. Union bargaining set the rate at twelve pounds and sixty pence. Weigh the saving against the wider workload. One decision creates both a benefit and a cost.",
           "word_count": 81,
           "syllabus_concepts_tagged": [
             "causal chain",
@@ -3975,8 +3975,8 @@
           "visual_type": "split_screen_comparison",
           "on_screen_title": "Internal Versus External Hiring",
           "on_screen_labels": [
-            "Internal: 12 days, $600 training",
-            "External: 35 days, $2,400 training",
+            "Internal: 12 days, £600 training",
+            "External: 35 days, £2,400 training",
             "External widens the talent pool"
           ],
           "animation_directives": {
@@ -4017,7 +4017,7 @@
               }
             ]
           },
-          "voiceover_script": "Internal recruitment fills a vacancy with an existing employee; external recruitment brings someone new. Priya manages a cafe and knows the schedule. Priya can start in twelve days and costs six hundred dollars to train. Mark may bring fresh ideas, but takes thirty-five days and two thousand four hundred dollars. Internal is quicker and cheaper; external widens the talent pool.",
+          "voiceover_script": "Internal recruitment fills a vacancy with an existing employee; external recruitment brings someone new. Priya manages a cafe and knows the schedule. Priya can start in twelve days and costs six hundred pounds to train. Mark may bring fresh ideas, but takes thirty-five days and two thousand four hundred pounds. Internal is quicker and cheaper; external widens the talent pool.",
           "word_count": 60,
           "syllabus_concepts_tagged": [
             "internal recruitment",
@@ -4092,7 +4092,7 @@
           "on_screen_title": "Contracts and Legal Controls",
           "on_screen_labels": [
             "Contract: duties, hours, holiday, sick pay",
-            "Minimum wage: $11.50 per hour",
+            "Minimum wage: £11.50 per hour",
             "Equal opportunities and unfair dismissal"
           ],
           "animation_directives": {
@@ -4133,7 +4133,7 @@
               }
             ]
           },
-          "voiceover_script": "An employment contract is a legal agreement between employer and employee listing rights and responsibilities. It states duties, working hours, holiday entitlement and sick pay. Legal controls cover unfair dismissal, discrimination and safety, and set an eleven dollar fifty minimum wage. Equal opportunities rules require fair treatment. These rules raise employer costs but improve fairness and retention.",
+          "voiceover_script": "An employment contract is a legal agreement between employer and employee listing rights and responsibilities. It states duties, working hours, holiday entitlement and sick pay. Legal controls cover unfair dismissal, discrimination and safety, and set an eleven pound fifty minimum wage. Equal opportunities rules require fair treatment. These rules raise employer costs but improve fairness and retention.",
           "word_count": 57,
           "syllabus_concepts_tagged": [
             "employment contract",
@@ -4149,9 +4149,9 @@
           "visual_type": "timeline_animation",
           "on_screen_title": "Three Training Lanes",
           "on_screen_labels": [
-            "Induction: $200 introduction",
-            "On-the-job: $600 shadowing",
-            "Off-the-job: $2,400 specialist course"
+            "Induction: £200 introduction",
+            "On-the-job: £600 shadowing",
+            "Off-the-job: £2,400 specialist course"
           ],
           "animation_directives": {
             "layout": "full_width_animated_diagram_with_side_caption",
@@ -4194,11 +4194,11 @@
               },
               {
                 "at_sec": 150,
-                "directive": "College lane opens with a two thousand four hundred dollar price tag"
+                "directive": "College lane opens with a two thousand four hundred pound price tag"
               }
             ]
           },
-          "voiceover_script": "Three training lanes appear. Induction training introduces the business, its customs and colleagues. On-the-job training happens by watching and practising with an experienced worker at the workplace. Off-the-job training takes staff away to specialist trainers. Juniper budgets two hundred dollars for induction, six hundred for shadowing, and two thousand four hundred for a college course. On-the-job is cheap and immediate; off-the-job is broader but expensive.",
+          "voiceover_script": "Three training lanes appear. Induction training introduces the business, its customs and colleagues. On-the-job training happens by watching and practising with an experienced worker at the workplace. Off-the-job training takes staff away to specialist trainers. Juniper budgets two hundred pounds for induction, six hundred for shadowing, and two thousand four hundred for a college course. On-the-job is cheap and immediate; off-the-job is broader but expensive.",
           "word_count": 65,
           "syllabus_concepts_tagged": [
             "induction training",
@@ -4213,8 +4213,8 @@
           "visual_type": "animated_scenario_hook",
           "on_screen_title": "Priya's First Week at Juniper",
           "on_screen_labels": [
-            "Pay: $14.00 per hour",
-            "Training: $600 not $2,400",
+            "Pay: £14.00 per hour",
+            "Training: £600 not £2,400",
             "Start: 12 days not 35"
           ],
           "animation_directives": {
@@ -4245,7 +4245,7 @@
             "visual_beats": [
               {
                 "at_sec": 150,
-                "directive": "Priya receives the offer at fourteen dollars an hour"
+                "directive": "Priya receives the offer at fourteen pounds an hour"
               },
               {
                 "at_sec": 164,
@@ -4257,7 +4257,7 @@
               }
             ]
           },
-          "voiceover_script": "Juniper offers the role to Priya at fourteen dollars an hour. Because she already knows the twelve cafes, therefore induction is short, so training costs six hundred dollars instead of two thousand four hundred. The vacancy is filled in twelve days, not thirty-five. Week one covers food safety and the till. Mark would have brought new ideas, but the saving is eighteen hundred dollars and the role opens twenty-three days sooner.",
+          "voiceover_script": "Juniper offers the role to Priya at fourteen pounds an hour. Because she already knows the twelve cafes, therefore induction is short, so training costs six hundred pounds instead of two thousand four hundred. The vacancy is filled in twelve days, not thirty-five. Week one covers food safety and the till. Mark would have brought new ideas, but the saving is eighteen hundred pounds and the role opens twenty-three days sooner.",
           "word_count": 71,
           "syllabus_concepts_tagged": [
             "causal chain",
@@ -4338,7 +4338,7 @@
           "on_screen_labels": [
             "Stage, evidence, trade-off",
             "48 applications to one offer",
-            "Save $1,800 and 23 days"
+            "Save £1,800 and 23 days"
           ],
           "animation_directives": {
             "layout": "full_width_animated_diagram_with_side_caption",
@@ -4374,7 +4374,7 @@
               },
               {
                 "at_sec": 229,
-                "directive": "Highlight the saving of eighteen hundred dollars"
+                "directive": "Highlight the saving of eighteen hundred pounds"
               },
               {
                 "at_sec": 240,
@@ -4382,7 +4382,7 @@
               }
             ]
           },
-          "voiceover_script": "Review the whole chain. Job analysis leads to a job description and person specification, then advertising, forms, shortlisting, interviews and an offer. Selection uses CVs, references, tests and assessment centres. Contracts and legal controls protect both sides. Induction, on-the-job and off-the-job training develop skills. Juniper chose Priya, saved eighteen hundred dollars and filled the post twenty-three days early. In your answer, name the stage, apply the case detail, and evaluate the trade-off. That is how a recommendation earns marks.",
+          "voiceover_script": "Review the whole chain. Job analysis leads to a job description and person specification, then advertising, forms, shortlisting, interviews and an offer. Selection uses CVs, references, tests and assessment centres. Contracts and legal controls protect both sides. Induction, on-the-job and off-the-job training develop skills. Juniper chose Priya, saved eighteen hundred pounds and filled the post twenty-three days early. In your answer, name the stage, apply the case detail, and evaluate the trade-off. That is how a recommendation earns marks.",
           "word_count": 79,
           "syllabus_concepts_tagged": [
             "recruitment process",
@@ -4616,9 +4616,9 @@
           "on_screen_title": "Compare the Channels",
           "on_screen_labels": [
             "Meeting: instant feedback",
-            "Email: $0.02, written record",
-            "Text: $0.05, brief",
-            "Letter: $0.85, formal"
+            "Email: £0.02, written record",
+            "Text: £0.05, brief",
+            "Letter: £0.85, formal"
           ],
           "animation_directives": {
             "layout": "full_width_animated_diagram_with_side_caption",
@@ -4664,7 +4664,7 @@
               }
             ]
           },
-          "voiceover_script": "Compare the channels. Meetings give instant feedback but cost travel time. Email costs two cents and leaves a record, but invites overload. A text costs five cents and is quick, but too short for detail. A letter costs eighty-five cents and suits formal external notice, but is slow. Social media reaches many cheaply, but messages spread widely. Each method trades speed, cost, reach and record.",
+          "voiceover_script": "Compare the channels. Meetings give instant feedback but cost travel time. Email costs two pence and leaves a record, but invites overload. A text costs five pence and is quick, but too short for detail. A letter costs eighty-five pence and suits formal external notice, but is slow. Social media reaches many cheaply, but messages spread widely. Each method trades speed, cost, reach and record.",
           "word_count": 65,
           "syllabus_concepts_tagged": [
             "methods of communication",
@@ -5042,7 +5042,7 @@
               {
                 "type": "animated_counter",
                 "id": "launch",
-                "label": "Launch budget $50,000",
+                "label": "Launch budget £50,000",
                 "color": "#F2C14E"
               }
             ],
@@ -5152,8 +5152,8 @@
           "visual_type": "interactive_graph_build",
           "on_screen_title": "Market Share Ring Builds",
           "on_screen_labels": [
-            "Total market: $8m revenue",
-            "Verdant Crunch: $1.6m",
+            "Total market: £8m revenue",
+            "Verdant Crunch: £1.6m",
             "Share shows strength, not profit"
           ],
           "animation_directives": {
@@ -5168,13 +5168,13 @@
               {
                 "type": "animated_counter",
                 "id": "total",
-                "label": "Total market $8,000,000",
+                "label": "Total market £8,000,000",
                 "color": "#4A5A6A"
               },
               {
                 "type": "animated_counter",
                 "id": "brand",
-                "label": "Brand revenue $1,600,000",
+                "label": "Brand revenue £1,600,000",
                 "color": "#2E8B6B"
               },
               {
@@ -5205,7 +5205,7 @@
             ],
             "highlight_intersection": "twenty percent segment"
           },
-          "voiceover_script": "Market share is the percentage of total market sales or revenue held by one brand. Here the health snack market sells two million packs a year at four dollars each, giving eight million dollars of sales. Verdant Crunch sells four hundred thousand packs, worth one point six million dollars. One point six divided by eight, times one hundred, gives twenty percent. The ring fills to show that share. Share shows competitive strength, not profit. More rivals now enter, so the firm must differentiate or cut its price.",
+          "voiceover_script": "Market share is the percentage of total market sales or revenue held by one brand. Here the health snack market sells two million packs a year at four pounds each, giving eight million pounds of sales. Verdant Crunch sells four hundred thousand packs, worth one point six million pounds. One point six divided by eight, times one hundred, gives twenty percent. The ring fills to show that share. Share shows competitive strength, not profit. More rivals now enter, so the firm must differentiate or cut its price.",
           "word_count": 87,
           "syllabus_concepts_tagged": [
             "market share",
@@ -5436,7 +5436,7 @@
           "on_screen_labels": [
             "2,000,000 packs in market",
             "400,000 packs sold",
-            "$4 per pack, $1.6m revenue"
+            "£4 per pack, £1.6m revenue"
           ],
           "animation_directives": {
             "layout": "funnel_left_growing_bar_right",
@@ -5456,13 +5456,13 @@
               {
                 "type": "bar_chart",
                 "id": "revenue",
-                "label": "Revenue $1.6m",
+                "label": "Revenue £1.6m",
                 "color": "#F2C14E"
               },
               {
                 "type": "icon_money",
                 "id": "campaign",
-                "label": "Campaign cost $100,000",
+                "label": "Campaign cost £100,000",
                 "color": "#D64550"
               }
             ],
@@ -5474,7 +5474,7 @@
               },
               {
                 "at_sec": 11,
-                "directive": "Revenue bar grows to $1.6m"
+                "directive": "Revenue bar grows to £1.6m"
               },
               {
                 "at_sec": 22,
@@ -5484,7 +5484,7 @@
             "flow_nodes": [
               "2,000,000 market packs",
               "400,000 brand packs",
-              "$1.6m revenue"
+              "£1.6m revenue"
             ],
             "worked_example": {
               "market_packs": 2000000,
@@ -5495,7 +5495,7 @@
               "share_percent": 20
             }
           },
-          "voiceover_script": "Follow the numbers. Two million packs are sold in the whole market. Verdant Crunch aims at gym goers and busy students, and reaches four hundred thousand buyers. At four dollars a pack, revenue is one point six million dollars, which is twenty percent of the eight million dollar market. The funnel focuses from two million shoppers to four hundred thousand buyers. If a niche campaign adds fifty thousand buyers, revenue grows by two hundred thousand dollars. The bar rises, but the campaign costs one hundred thousand dollars.",
+          "voiceover_script": "Follow the numbers. Two million packs are sold in the whole market. Verdant Crunch aims at gym goers and busy students, and reaches four hundred thousand buyers. At four pounds a pack, revenue is one point six million pounds, which is twenty percent of the eight million pound market. The funnel focuses from two million shoppers to four hundred thousand buyers. If a niche campaign adds fifty thousand buyers, revenue grows by two hundred thousand pounds. The bar rises, but the campaign costs one hundred thousand pounds.",
           "word_count": 87,
           "syllabus_concepts_tagged": [
             "market share",
@@ -5572,7 +5572,7 @@
         }
       ],
       "end_of_video_recap_quiz": {
-        "question": "Verdant Crunch sells 400,000 packs at $4 in a 2,000,000-pack market. Total market revenue is $8m. What is its market share?",
+        "question": "Verdant Crunch sells 400,000 packs at £4 in a 2,000,000-pack market. Total market revenue is £8m. What is its market share?",
         "options": [
           "10 percent",
           "20 percent",
@@ -6046,13 +6046,13 @@
               {
                 "type": "icon_price",
                 "id": "survey",
-                "label": "Survey $1,200",
+                "label": "Survey £1,200",
                 "color": "#123B5E"
               },
               {
                 "type": "icon_price",
                 "id": "report",
-                "label": "Desk report $200",
+                "label": "Desk report £200",
                 "color": "#4A5A6A"
               }
             ],
@@ -6083,7 +6083,7 @@
               "report_cost": 200
             }
           },
-          "voiceover_script": "Here is the full survey. The target population is eight thousand office workers. A random sample of four hundred replies. Two hundred and forty say they would order lunch, which is sixty percent. Ninety six prefer dinner, and sixty four are unsure. A quota check keeps the age mix even. The same question with loaded wording lifts support to seventy eight percent, a clear warning sign. A desk report costs two hundred dollars but is two years old; the survey costs one thousand two hundred and is current. Recommendation: trust the neutral survey.",
+          "voiceover_script": "Here is the full survey. The target population is eight thousand office workers. A random sample of four hundred replies. Two hundred and forty say they would order lunch, which is sixty percent. Ninety six prefer dinner, and sixty four are unsure. A quota check keeps the age mix even. The same question with loaded wording lifts support to seventy eight percent, a clear warning sign. A desk report costs two hundred pounds but is two years old; the survey costs one thousand two hundred and is current. Recommendation: trust the neutral survey.",
           "word_count": 93,
           "syllabus_concepts_tagged": [
             "analysing market research data",
@@ -6209,7 +6209,7 @@
           "on_screen_labels": [
             "Product, Price, Place, Promotion",
             "Marketing mix: all marketing activities",
-            "20,000 units at $120"
+            "20,000 units at £120"
           ],
           "animation_directives": {
             "layout": "product_center_with_orbiting_four_tiles",
@@ -6267,7 +6267,7 @@
               "Promotion"
             ]
           },
-          "voiceover_script": "Meet Auralis Audio, a premium headphone maker launching the Nimbus One. Four tiles orbit it: Product, Price, Place and Promotion. Marketing mix means all the activities which go into marketing a product or service, often summarised as the four Ps. The plan is twenty thousand units at a one hundred and twenty dollar price, sold online and in shops. Every tile must support the others. Follow the life cycle, pricing, distribution and two kinds of promotion in one journey.",
+          "voiceover_script": "Meet Auralis Audio, a premium headphone maker launching the Nimbus One. Four tiles orbit it: Product, Price, Place and Promotion. Marketing mix means all the activities which go into marketing a product or service, often summarised as the four Ps. The plan is twenty thousand units at a one hundred and twenty pound price, sold online and in shops. Every tile must support the others. Follow the life cycle, pricing, distribution and two kinds of promotion in one journey.",
           "word_count": 79,
           "syllabus_concepts_tagged": [
             "marketing mix",
@@ -7105,8 +7105,8 @@
           "visual_type": "animated_scenario_hook",
           "on_screen_title": "Overseas Entry By The Numbers",
           "on_screen_labels": [
-            "Home revenue $2m",
-            "New country adds $600k",
+            "Home revenue £2m",
+            "New country adds £600k",
             "Dependence falls to about 77 percent"
           ],
           "animation_directives": {
@@ -7160,7 +7160,7 @@
               "home_share_after": 77
             }
           },
-          "voiceover_script": "Entering overseas markets can increase sales and spread risk. Clearleaf Cleaning earns two million dollars at home; a new country adds six hundred thousand, lifting revenue thirty percent and cutting dependence on one market to about seventy seven percent. The map lights up. But cultural differences, lack of knowledge and legal requirements raise difficulty. Customers abroad may prefer bottles, not sachets. Local rules may demand different labels. The gains are real, and so are the costs of learning a new market.",
+          "voiceover_script": "Entering overseas markets can increase sales and spread risk. Clearleaf Cleaning earns two million pounds at home; a new country adds six hundred thousand, lifting revenue thirty percent and cutting dependence on one market to about seventy seven percent. The map lights up. But cultural differences, lack of knowledge and legal requirements raise difficulty. Customers abroad may prefer bottles, not sachets. Local rules may demand different labels. The gains are real, and so are the costs of learning a new market.",
           "word_count": 81,
           "syllabus_concepts_tagged": [
             "entering new markets",
@@ -7192,7 +7192,7 @@
               {
                 "type": "icon_coin",
                 "id": "tariff",
-                "label": "Two dollar tariff",
+                "label": "Two pound tariff",
                 "color": "#D64550"
               },
               {
@@ -7212,7 +7212,7 @@
             "visual_beats": [
               {
                 "at_sec": 0,
-                "directive": "Tariff coin drops onto the ten dollar cart"
+                "directive": "Tariff coin drops onto the ten pound cart"
               },
               {
                 "at_sec": 11,
@@ -7234,7 +7234,7 @@
               "landed_cost": 12
             }
           },
-          "voiceover_script": "Cross border trade can face restrictions. A tariff is a tax on imports: a ten dollar refill gains a two dollar charge, so the landed cost becomes twelve dollars. A quota is a limit on the physical quantity of a product that can be imported, shown by a gate counter that stops at a fixed number. Rules and standards can demand extra tests. These controls protect local producers but raise prices and reduce choice. A firm must price the extra cost into its plan before it enters.",
+          "voiceover_script": "Cross border trade can face restrictions. A tariff is a tax on imports: a ten pound refill gains a two pound charge, so the landed cost becomes twelve pounds. A quota is a limit on the physical quantity of a product that can be imported, shown by a gate counter that stops at a fixed number. Rules and standards can demand extra tests. These controls protect local producers but raise prices and reduce choice. A firm must price the extra cost into its plan before it enters.",
           "word_count": 87,
           "syllabus_concepts_tagged": [
             "tariff",
@@ -7319,7 +7319,7 @@
           "visual_type": "split_screen_comparison",
           "on_screen_title": "Regulation Costs And Trust",
           "on_screen_labels": [
-            "Cost: $30,000 and six weeks",
+            "Cost: £30,000 and six weeks",
             "Benefit: returns fall from 5 to 2 percent",
             "Rules build trust and deter rivals"
           ],
@@ -7373,7 +7373,7 @@
               "returns_after": 2
             }
           },
-          "voiceover_script": "Regulation has two edges. Compliance costs Clearleaf Cleaning thirty thousand dollars and six weeks of checks, which slows a campaign. Yet clear rules build trust, cut returns from five percent to two percent, and protect reputable firms from unfair rivals. The scales balance a cost coin against a trust shield. Because rules stop rivals making false claims, therefore honest brands look stronger, so customers buy with confidence. A short term expense becomes long term protection.",
+          "voiceover_script": "Regulation has two edges. Compliance costs Clearleaf Cleaning thirty thousand pounds and six weeks of checks, which slows a campaign. Yet clear rules build trust, cut returns from five percent to two percent, and protect reputable firms from unfair rivals. The scales balance a cost coin against a trust shield. Because rules stop rivals making false claims, therefore honest brands look stronger, so customers buy with confidence. A short term expense becomes long term protection.",
           "word_count": 75,
           "syllabus_concepts_tagged": [
             "effects of legal controls",
@@ -8161,9 +8161,9 @@
           "visual_type": "animated_scenario_hook",
           "on_screen_title": "Stonehaven's Break-Even Question",
           "on_screen_labels": [
-            "Rent: $2,000 a month",
-            "Flour and energy: $2 per loaf",
-            "Price: $6 per loaf"
+            "Rent: £2,000 a month",
+            "Flour and energy: £2 per loaf",
+            "Price: £6 per loaf"
           ],
           "animation_directives": {
             "layout": "full_frame_animation",
@@ -8185,7 +8185,7 @@
                 "target": "fixed_cost",
                 "from": 0,
                 "to": 2000,
-                "prefix": "$"
+                "prefix": "£"
               },
               {
                 "type": "chart_ghost",
@@ -8201,7 +8201,7 @@
               },
               {
                 "at_sec": 8,
-                "directive": "Coins stack up to 2,000 dollars for rent"
+                "directive": "Coins stack up to 2,000 pounds for rent"
               },
               {
                 "at_sec": 16,
@@ -8213,7 +8213,7 @@
               }
             ]
           },
-          "voiceover_script": "At Stonehaven Bakehouse, ovens cost 2,000 dollars a month whether they bake one loaf or one thousand. Each loaf uses two dollars of flour and energy. The manager asks: how many loaves must we sell before the bakery stops losing money? Watch coins fill a fixed-cost stack, a variable-cost pipe grow with every loaf, and a break-even line appear.",
+          "voiceover_script": "At Stonehaven Bakehouse, ovens cost 2,000 pounds a month whether they bake one loaf or one thousand. Each loaf uses two pounds of flour and energy. The manager asks: how many loaves must we sell before the bakery stops losing money? Watch coins fill a fixed-cost stack, a variable-cost pipe grow with every loaf, and a break-even line appear.",
           "word_count": 59,
           "syllabus_concepts_tagged": [
             "fixed costs",
@@ -8228,9 +8228,9 @@
           "visual_type": "animated_scenario_hook",
           "on_screen_title": "Fixed, Variable and Total Cost Pipes",
           "on_screen_labels": [
-            "Fixed cost stays $2,000",
-            "Variable cost: $2 each",
-            "At 1,000 loaves, total cost: $4,000"
+            "Fixed cost stays £2,000",
+            "Variable cost: £2 each",
+            "At 1,000 loaves, total cost: £4,000"
           ],
           "animation_directives": {
             "layout": "full_frame_animation",
@@ -8255,7 +8255,7 @@
                 "target": "total_cost",
                 "from": 2000,
                 "to": 4000,
-                "prefix": "$"
+                "prefix": "£"
               },
               {
                 "type": "loaf_icons",
@@ -8268,23 +8268,23 @@
             "visual_beats": [
               {
                 "at_sec": 24,
-                "directive": "Fixed pipe holds a constant 2,000 dollar level"
+                "directive": "Fixed pipe holds a constant 2,000 pound level"
               },
               {
                 "at_sec": 33,
-                "directive": "Loaves drop into the variable pipe and it rises by 2 dollars each"
+                "directive": "Loaves drop into the variable pipe and it rises by 2 pounds each"
               },
               {
                 "at_sec": 42,
-                "directive": "At 1,000 loaves the variable pipe reads 2,000 dollars"
+                "directive": "At 1,000 loaves the variable pipe reads 2,000 pounds"
               },
               {
                 "at_sec": 51,
-                "directive": "Both pipes merge and the total counter lands on 4,000 dollars"
+                "directive": "Both pipes merge and the total counter lands on 4,000 pounds"
               }
             ]
           },
-          "voiceover_script": "Fixed costs do not vary in the short run with output: rent stays 2,000 dollars. Variable costs rise directly with output: two dollars for every loaf. At 1,000 loaves, variable cost is 1,000 times 2, which equals 2,000 dollars. Total cost is fixed plus variable, so 2,000 plus 2,000 gives 4,000 dollars. Watch the blue pipe hold steady, the orange pipe climb, and the total counter reach 4,000.",
+          "voiceover_script": "Fixed costs do not vary in the short run with output: rent stays 2,000 pounds. Variable costs rise directly with output: two pounds for every loaf. At 1,000 loaves, variable cost is 1,000 times 2, which equals 2,000 pounds. Total cost is fixed plus variable, so 2,000 plus 2,000 gives 4,000 pounds. Watch the blue pipe hold steady, the orange pipe climb, and the total counter reach 4,000.",
           "word_count": 68,
           "syllabus_concepts_tagged": [
             "fixed costs",
@@ -8350,7 +8350,7 @@
               },
               {
                 "at_sec": 61,
-                "directive": "Three descending points pulse as average cost falls to 4 dollars and 50 cents"
+                "directive": "Three descending points pulse as average cost falls to 4 pounds and 50 pence"
               },
               {
                 "at_sec": 70,
@@ -8358,11 +8358,11 @@
               },
               {
                 "at_sec": 79,
-                "directive": "The fourth point pulses at 5 dollars and 50 cents as communication problems appear"
+                "directive": "The fourth point pulses at 5 pounds and 50 pence as communication problems appear"
               }
             ]
           },
-          "voiceover_script": "Long-run average cost often falls, then rises. For a larger bakery, 400 loaves cost 3,200 dollars, so average is 8 dollars. At 800 loaves, total cost is 4,000 dollars, giving 5 dollars average. At 1,200 loaves it is 5,400 dollars, so 4 dollars and 50 cents. But at 1,600 loaves, total cost reaches 8,800 dollars, pushing average back to 5 dollars and 50 cents. Watch the U-curve dip and climb.",
+          "voiceover_script": "Long-run average cost often falls, then rises. For a larger bakery, 400 loaves cost 3,200 pounds, so average is 8 pounds. At 800 loaves, total cost is 4,000 pounds, giving 5 pounds average. At 1,200 loaves it is 5,400 pounds, so 4 pounds and 50 pence. But at 1,600 loaves, total cost reaches 8,800 pounds, pushing average back to 5 pounds and 50 pence. Watch the U-curve dip and climb.",
           "word_count": 70,
           "syllabus_concepts_tagged": [
             "economies of scale",
@@ -8377,9 +8377,9 @@
           "visual_type": "formula_substitution",
           "on_screen_title": "Break-Even Output = Fixed Cost / Contribution",
           "on_screen_labels": [
-            "Price $6 minus variable cost $2",
-            "Contribution: $4 per loaf",
-            "$2,000 / $4 = 500 loaves",
+            "Price £6 minus variable cost £2",
+            "Contribution: £4 per loaf",
+            "£2,000 / £4 = 500 loaves",
             "Break-even: total revenue equals total cost"
           ],
           "animation_directives": {
@@ -8396,7 +8396,7 @@
                 "id": "contribution",
                 "from": 0,
                 "to": 4,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Contribution per loaf"
               },
               {
@@ -8424,7 +8424,7 @@
               },
               {
                 "at_sec": 98,
-                "directive": "The contribution tile flips to 4 dollars per loaf"
+                "directive": "The contribution tile flips to 4 pounds per loaf"
               },
               {
                 "at_sec": 107,
@@ -8439,7 +8439,7 @@
               "500 loaves"
             ]
           },
-          "voiceover_script": "Break-even output is fixed costs divided by price minus variable cost per unit. At Stonehaven, price is 6 dollars and variable cost is 2 dollars, so contribution is 4 dollars per loaf. Divide fixed costs of 2,000 by 4 and the answer is 500 loaves. Watch the formula appear, the numbers drop into place, and a glowing marker stop at 500 on the output axis. At that point profit is zero.",
+          "voiceover_script": "Break-even output is fixed costs divided by price minus variable cost per unit. At Stonehaven, price is 6 pounds and variable cost is 2 pounds, so contribution is 4 pounds per loaf. Divide fixed costs of 2,000 by 4 and the answer is 500 loaves. Watch the formula appear, the numbers drop into place, and a glowing marker stop at 500 on the output axis. At that point profit is zero.",
           "word_count": 71,
           "syllabus_concepts_tagged": [
             "break-even output",
@@ -8454,9 +8454,9 @@
           "visual_type": "interactive_graph_build",
           "on_screen_title": "Building the Full Break-Even Chart",
           "on_screen_labels": [
-            "Axes: 0 to 1,000 loaves, 0 to $6,000",
-            "Total cost rises from $2,000",
-            "Intersection: 500 loaves, $3,000"
+            "Axes: 0 to 1,000 loaves, 0 to £6,000",
+            "Total cost rises from £2,000",
+            "Intersection: 500 loaves, £3,000"
           ],
           "animation_directives": {
             "layout": "full_frame_animation",
@@ -8464,7 +8464,7 @@
               {
                 "type": "chart_axes",
                 "id": "axes",
-                "label": "Output and dollars"
+                "label": "Output and pounds"
               },
               {
                 "type": "chart_line",
@@ -8523,7 +8523,7 @@
               },
               {
                 "at_sec": 120,
-                "directive": "The blue fixed-cost line draws flat at 2,000 dollars"
+                "directive": "The blue fixed-cost line draws flat at 2,000 pounds"
               },
               {
                 "at_sec": 132,
@@ -8531,7 +8531,7 @@
               },
               {
                 "at_sec": 143,
-                "directive": "The crossing pulses red with a label of 500 loaves and 3,000 dollars"
+                "directive": "The crossing pulses red with a label of 500 loaves and 3,000 pounds"
               }
             ],
             "axes": {
@@ -8593,10 +8593,10 @@
               "x": 500,
               "y": 3000,
               "color": "#C0392B",
-              "label": "Break-even: 500 loaves, $3,000"
+              "label": "Break-even: 500 loaves, £3,000"
             }
           },
-          "voiceover_script": "Now build the full break-even chart. The horizontal axis shows output from zero to 1,000 loaves; the vertical axis shows dollars from zero to 6,000. A blue fixed-cost line sits flat at 2,000. An orange total-cost line starts at 2,000 and climbs by 2 dollars per loaf, reaching 4,000 at 1,000 loaves. A green revenue line starts at zero and climbs by 6 dollars per loaf, reaching 6,000. They cross exactly at 500 loaves and 3,000 dollars. Watch each line draw itself, then the crossing point pulse red.",
+          "voiceover_script": "Now build the full break-even chart. The horizontal axis shows output from zero to 1,000 loaves; the vertical axis shows pounds from zero to 6,000. A blue fixed-cost line sits flat at 2,000. An orange total-cost line starts at 2,000 and climbs by 2 pounds per loaf, reaching 4,000 at 1,000 loaves. A green revenue line starts at zero and climbs by 6 pounds per loaf, reaching 6,000. They cross exactly at 500 loaves and 3,000 pounds. Watch each line draw itself, then the crossing point pulse red.",
           "word_count": 88,
           "syllabus_concepts_tagged": [
             "break-even chart",
@@ -8612,9 +8612,9 @@
           "visual_type": "interactive_graph_build",
           "on_screen_title": "Reading Profit at 1,000 Loaves",
           "on_screen_labels": [
-            "Total cost at 1,000: $4,000",
-            "Revenue at 1,000: $6,000",
-            "Profit: $2,000"
+            "Total cost at 1,000: £4,000",
+            "Revenue at 1,000: £6,000",
+            "Profit: £2,000"
           ],
           "animation_directives": {
             "layout": "full_frame_animation",
@@ -8629,14 +8629,14 @@
                 "type": "cost_tile",
                 "id": "tc",
                 "value": 4000,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Total cost"
               },
               {
                 "type": "revenue_tile",
                 "id": "tr",
                 "value": 6000,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Total revenue"
               },
               {
@@ -8663,11 +8663,11 @@
               },
               {
                 "at_sec": 171,
-                "directive": "A 2,000 dollar profit tile pops out of the band"
+                "directive": "A 2,000 pound profit tile pops out of the band"
               }
             ]
           },
-          "voiceover_script": "Read the chart at 1,000 loaves. Total cost is 2,000 fixed plus 2,000 variable, giving 4,000 dollars. Total revenue is 1,000 times 6, giving 6,000 dollars. Revenue exceeds cost by 2,000 dollars, so the bakery makes a 2,000 dollar profit. Above 500 loaves it earns a profit; below 500 it makes a loss. Watch a vertical guide rise at 1,000, and a green profit bar grow between the two lines.",
+          "voiceover_script": "Read the chart at 1,000 loaves. Total cost is 2,000 fixed plus 2,000 variable, giving 4,000 pounds. Total revenue is 1,000 times 6, giving 6,000 pounds. Revenue exceeds cost by 2,000 pounds, so the bakery makes a 2,000 pound profit. Above 500 loaves it earns a profit; below 500 it makes a loss. Watch a vertical guide rise at 1,000, and a green profit bar grow between the two lines.",
           "word_count": 70,
           "syllabus_concepts_tagged": [
             "total revenue",
@@ -8713,7 +8713,7 @@
                 "type": "result_tile",
                 "id": "profit_700",
                 "value": 800,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Profit at 700"
               }
             ],
@@ -8733,11 +8733,11 @@
               },
               {
                 "at_sec": 199,
-                "directive": "An 800 dollar profit tile settles above the band"
+                "directive": "An 800 pound profit tile settles above the band"
               }
             ]
           },
-          "voiceover_script": "Margin of safety is actual output minus break-even output. Stonehaven expects to sell 700 loaves, so 700 minus 500 equals 200 loaves of safety. Sales could fall by 200 loaves before a loss appears. At 700 loaves, revenue is 4,200 dollars and total cost is 3,400 dollars, leaving 800 dollars profit. Watch the 700 marker move left toward 500, with a 200-loaf safety band shrinking between them.",
+          "voiceover_script": "Margin of safety is actual output minus break-even output. Stonehaven expects to sell 700 loaves, so 700 minus 500 equals 200 loaves of safety. Sales could fall by 200 loaves before a loss appears. At 700 loaves, revenue is 4,200 pounds and total cost is 3,400 pounds, leaving 800 pounds profit. Watch the 700 marker move left toward 500, with a 200-loaf safety band shrinking between them.",
           "word_count": 67,
           "syllabus_concepts_tagged": [
             "margin of safety",
@@ -8817,9 +8817,9 @@
           "visual_type": "recap_quiz",
           "on_screen_title": "Apply It: Higher Fixed Costs",
           "on_screen_labels": [
-            "Fixed costs rise to $2,400",
-            "Price $6, variable cost $2",
-            "Contribution stays $4"
+            "Fixed costs rise to £2,400",
+            "Price £6, variable cost £2",
+            "Contribution stays £4"
           ],
           "animation_directives": {
             "layout": "full_frame_animation",
@@ -8827,7 +8827,7 @@
               {
                 "type": "cost_pipe",
                 "id": "new_fixed",
-                "label": "Fixed cost jumps to $2,400",
+                "label": "Fixed cost jumps to £2,400",
                 "color": "#2E5FA3"
               },
               {
@@ -8852,11 +8852,11 @@
             "visual_beats": [
               {
                 "at_sec": 228,
-                "directive": "The fixed line jumps from 2,000 to 2,400 dollars"
+                "directive": "The fixed line jumps from 2,000 to 2,400 pounds"
               },
               {
                 "at_sec": 234,
-                "directive": "Contribution stays at 4 dollars per loaf"
+                "directive": "Contribution stays at 4 pounds per loaf"
               },
               {
                 "at_sec": 241,
@@ -8868,7 +8868,7 @@
               }
             ]
           },
-          "voiceover_script": "If fixed costs rise to 2,400 dollars and price stays 6 dollars with variable cost 2 dollars, what is the new break-even output? Contribution remains 4 dollars, so divide 2,400 by 4. The answer is 600 loaves. Watch the fixed-cost line jump up and the crossing slide from 500 to 600.",
+          "voiceover_script": "If fixed costs rise to 2,400 pounds and price stays 6 pounds with variable cost 2 pounds, what is the new break-even output? Contribution remains 4 pounds, so divide 2,400 by 4. The answer is 600 loaves. Watch the fixed-cost line jump up and the crossing slide from 500 to 600.",
           "word_count": 51,
           "syllabus_concepts_tagged": [
             "break-even output",
@@ -8877,7 +8877,7 @@
         }
       ],
       "end_of_video_recap_quiz": {
-        "question": "Fixed costs rise to $2,400 while price stays $6 and variable cost stays $2. What is the new break-even output?",
+        "question": "Fixed costs rise to £2,400 while price stays £6 and variable cost stays £2. What is the new break-even output?",
         "options": [
           "500 loaves",
           "600 loaves",
@@ -8885,7 +8885,7 @@
           "1,200 loaves"
         ],
         "correct_index": 1,
-        "visual_explanation": "The blue fixed-cost line jumps from 2,000 to 2,400 dollars; the revenue and total-cost lines now cross at a pulsing marker labelled 600 loaves, with the old 500 marker fading."
+        "visual_explanation": "The blue fixed-cost line jumps from 2,000 to 2,400 pounds; the revenue and total-cost lines now cross at a pulsing marker labelled 600 loaves, with the old 500 marker fading."
       },
       "audits": {
         "syllabus": "APPROVED_BY_SYL_AUD",
@@ -8967,7 +8967,7 @@
               }
             ]
           },
-          "voiceover_script": "At Northgate Medical Devices, a final inspection gate holds back faulty syringe assemblies. Workers check 2,000 units each week, and about 5 percent fail. Each failure costs 12 dollars to rework. The manager wonders whether checking at the end is enough. Watch red defective units drop out at the gate while good units move to packing, and a cost meter tick upward.",
+          "voiceover_script": "At Northgate Medical Devices, a final inspection gate holds back faulty syringe assemblies. Workers check 2,000 units each week, and about 5 percent fail. Each failure costs 12 pounds to rework. The manager wonders whether checking at the end is enough. Watch red defective units drop out at the gate while good units move to packing, and a cost meter tick upward.",
           "word_count": 62,
           "syllabus_concepts_tagged": [
             "quality control",
@@ -9181,7 +9181,7 @@
           "on_screen_labels": [
             "Output: 2,000 units a week",
             "Defect rate: 5 percent",
-            "Rework cost: $12 each"
+            "Rework cost: £12 each"
           ],
           "animation_directives": {
             "layout": "full_frame_animation",
@@ -9210,7 +9210,7 @@
                 "type": "cost_tile",
                 "id": "cost",
                 "value": 1200,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Weekly rework cost"
               }
             ],
@@ -9230,19 +9230,19 @@
               },
               {
                 "at_sec": 135,
-                "directive": "A 1,200 dollar cost tile flips up beside the bin"
+                "directive": "A 1,200 pound cost tile flips up beside the bin"
               }
             ],
             "substitution": [
               "2,000 x 0.05",
               "=",
               "100 units",
-              "x $12",
+              "x £12",
               "=",
-              "$1,200"
+              "£1,200"
             ]
           },
-          "voiceover_script": "Let's calculate the cost of failure before improvement. Northgate makes 2,000 assemblies a week and 5 percent are defective. Multiply 2,000 by 5 percent, which is 2,000 times 0.05, giving 100 defective units. Each one costs 12 dollars to rework. Multiply 100 by 12 and the weekly rework bill is 1,200 dollars. Watch the output counter split, 100 red units slide into a rework bin, and a 1,200 dollar cost tile appear.",
+          "voiceover_script": "Let's calculate the cost of failure before improvement. Northgate makes 2,000 assemblies a week and 5 percent are defective. Multiply 2,000 by 5 percent, which is 2,000 times 0.05, giving 100 defective units. Each one costs 12 pounds to rework. Multiply 100 by 12 and the weekly rework bill is 1,200 pounds. Watch the output counter split, 100 red units slide into a rework bin, and a 1,200 pound cost tile appear.",
           "word_count": 72,
           "syllabus_concepts_tagged": [
             "cost of failure",
@@ -9259,7 +9259,7 @@
           "on_screen_labels": [
             "Defect rate falls to 2 percent",
             "40 defective units a week",
-            "Saving: $720 per week"
+            "Saving: £720 per week"
           ],
           "animation_directives": {
             "layout": "full_frame_animation",
@@ -9275,7 +9275,7 @@
                 "type": "cost_tile",
                 "id": "new_cost",
                 "value": 480,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Weekly rework cost"
               },
               {
@@ -9283,14 +9283,14 @@
                 "id": "saving",
                 "from": 0,
                 "to": 720,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Weekly saving"
               },
               {
                 "type": "annual_tile",
                 "id": "annual",
                 "value": 36000,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Saving over 50 weeks"
               }
             ],
@@ -9302,15 +9302,15 @@
               },
               {
                 "at_sec": 146,
-                "directive": "The rework cost tile flips from 1,200 to 480 dollars"
+                "directive": "The rework cost tile flips from 1,200 to 480 pounds"
               },
               {
                 "at_sec": 157,
-                "directive": "A saving counter climbs to 720 dollars a week"
+                "directive": "A saving counter climbs to 720 pounds a week"
               },
               {
                 "at_sec": 167,
-                "directive": "Fifty week icons march past and the total reaches 36,000 dollars"
+                "directive": "Fifty week icons march past and the total reaches 36,000 pounds"
               }
             ],
             "substitution": [
@@ -9318,10 +9318,10 @@
               "=",
               "720 x 50",
               "=",
-              "$36,000"
+              "£36,000"
             ]
           },
-          "voiceover_script": "After quality assurance and kaizen at Northgate, the defect rate falls to just 2 percent. Now 2,000 times 0.02 gives 40 defective units. At 12 dollars each, rework costs 480 dollars a week. That is 1,200 minus 480, a saving of 720 dollars every week. Across 50 working weeks, 720 times 50 equals 36,000 dollars saved. Watch the red bin shrink from 100 to 40 units while the saving counter climbs to 36,000.",
+          "voiceover_script": "After quality assurance and kaizen at Northgate, the defect rate falls to just 2 percent. Now 2,000 times 0.02 gives 40 defective units. At 12 pounds each, rework costs 480 pounds a week. That is 1,200 minus 480, a saving of 720 pounds every week. Across 50 working weeks, 720 times 50 equals 36,000 pounds saved. Watch the red bin shrink from 100 to 40 units while the saving counter climbs to 36,000.",
           "word_count": 73,
           "syllabus_concepts_tagged": [
             "Quality Assurance",
@@ -9637,7 +9637,7 @@
           "on_screen_labels": [
             "Labour, transport, materials, utilities",
             "Government incentives count too",
-            "Site A: $300,000 labour, $80,000 transport"
+            "Site A: £300,000 labour, £80,000 transport"
           ],
           "animation_directives": {
             "layout": "full_frame_animation",
@@ -9699,7 +9699,7 @@
               }
             ]
           },
-          "voiceover_script": "Quantitative factors can be measured in money. Labour costs, transport to market, raw material delivery, utilities and government incentives all have price tags. At the port site, labour is 300,000 dollars, transport 80,000, materials 40,000 and utilities 60,000, with a 30,000 dollar incentive. Watch each cost label drop into a column and a total counter begin adding them up before any decision is made.",
+          "voiceover_script": "Quantitative factors can be measured in money. Labour costs, transport to market, raw material delivery, utilities and government incentives all have price tags. At the port site, labour is 300,000 pounds, transport 80,000, materials 40,000 and utilities 60,000, with a 30,000 pound incentive. Watch each cost label drop into a column and a total counter begin adding them up before any decision is made.",
           "word_count": 64,
           "syllabus_concepts_tagged": [
             "quantitative factors",
@@ -9782,7 +9782,7 @@
           "on_screen_labels": [
             "300,000 + 80,000 = 380,000",
             "+ 40,000 + 60,000 = 480,000",
-            "480,000 - 30,000 = $450,000"
+            "480,000 - 30,000 = £450,000"
           ],
           "animation_directives": {
             "layout": "full_frame_animation",
@@ -9797,7 +9797,7 @@
                 "id": "running_a",
                 "from": 0,
                 "to": 480000,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Before incentive"
               },
               {
@@ -9811,7 +9811,7 @@
                 "type": "result_tile",
                 "id": "total_a",
                 "value": 450000,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Site A annual cost"
               }
             ],
@@ -9819,7 +9819,7 @@
             "visual_beats": [
               {
                 "at_sec": 80,
-                "directive": "Labour and transport tiles stack to 380,000 dollars"
+                "directive": "Labour and transport tiles stack to 380,000 pounds"
               },
               {
                 "at_sec": 90,
@@ -9831,7 +9831,7 @@
               },
               {
                 "at_sec": 111,
-                "directive": "The total settles on 450,000 dollars a year"
+                "directive": "The total settles on 450,000 pounds a year"
               }
             ],
             "substitution": [
@@ -9839,10 +9839,10 @@
               "-",
               "30,000",
               "=",
-              "$450,000"
+              "£450,000"
             ]
           },
-          "voiceover_script": "Let's total the port site, called Site A, using annual costs. Labour 300,000 dollars plus transport 80,000 gives 380,000. Add raw material delivery of 40,000 to reach 420,000. Add utilities of 60,000 to reach 480,000. Now subtract the government incentive of 30,000, leaving 450,000 dollars a year. Watch five cost tiles stack in the column, with the green incentive tile flipping the total down to 450,000. That is the number to beat.",
+          "voiceover_script": "Let's total the port site, called Site A, using annual costs. Labour 300,000 pounds plus transport 80,000 gives 380,000. Add raw material delivery of 40,000 to reach 420,000. Add utilities of 60,000 to reach 480,000. Now subtract the government incentive of 30,000, leaving 450,000 pounds a year. Watch five cost tiles stack in the column, with the green incentive tile flipping the total down to 450,000. That is the number to beat.",
           "word_count": 72,
           "syllabus_concepts_tagged": [
             "quantitative factors",
@@ -9857,9 +9857,9 @@
           "visual_type": "formula_substitution",
           "on_screen_title": "Total Annual Cost at Site B",
           "on_screen_labels": [
-            "Labour $360,000, transport $20,000",
-            "Materials $70,000, utilities $50,000",
-            "Site A is $50,000 cheaper today"
+            "Labour £360,000, transport £20,000",
+            "Materials £70,000, utilities £50,000",
+            "Site A is £50,000 cheaper today"
           ],
           "animation_directives": {
             "layout": "full_frame_animation",
@@ -9874,7 +9874,7 @@
                 "id": "running_b",
                 "from": 0,
                 "to": 500000,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Site B annual cost"
               },
               {
@@ -9887,7 +9887,7 @@
                 "type": "saving_badge",
                 "id": "badge",
                 "value": 50000,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Site A saving"
               }
             ],
@@ -9907,18 +9907,18 @@
               },
               {
                 "at_sec": 139,
-                "directive": "A 50,000 dollar saving badge appears on Site A"
+                "directive": "A 50,000 pound saving badge appears on Site A"
               }
             ],
             "substitution": [
               "360,000 + 20,000 + 70,000 + 50,000",
               "=",
-              "$500,000",
+              "£500,000",
               "difference =",
-              "$50,000"
+              "£50,000"
             ]
           },
-          "voiceover_script": "Now let us total the city site, called Site B, carefully. Labour 360,000, transport 20,000, materials 70,000 and utilities 50,000, with no incentive. Add them: 360,000 plus 20,000 is 380,000; plus 70,000 is 450,000; plus 50,000 gives 500,000 dollars. Site A is 50,000 dollars cheaper. Watch the second column rise to 500,000, with a 50,000 dollar saving badge on Site A based on today's demand.",
+          "voiceover_script": "Now let us total the city site, called Site B, carefully. Labour 360,000, transport 20,000, materials 70,000 and utilities 50,000, with no incentive. Add them: 360,000 plus 20,000 is 380,000; plus 70,000 is 450,000; plus 50,000 gives 500,000 pounds. Site A is 50,000 pounds cheaper. Watch the second column rise to 500,000, with a 50,000 pound saving badge on Site A based on today's demand.",
           "word_count": 65,
           "syllabus_concepts_tagged": [
             "cost comparison",
@@ -9933,9 +9933,9 @@
           "visual_type": "formula_substitution",
           "on_screen_title": "When Demand Shifts, Costs Shift",
           "on_screen_labels": [
-            "Site A transport rises to $140,000",
-            "Increase of $60,000",
-            "Site A now costs $510,000"
+            "Site A transport rises to £140,000",
+            "Increase of £60,000",
+            "Site A now costs £510,000"
           ],
           "animation_directives": {
             "layout": "full_frame_animation",
@@ -9943,7 +9943,7 @@
               {
                 "type": "cost_label",
                 "id": "new_transport",
-                "label": "Transport now $140,000",
+                "label": "Transport now £140,000",
                 "value": 140000,
                 "color": "#D9822B"
               },
@@ -9952,21 +9952,21 @@
                 "id": "recalc_a",
                 "from": 450000,
                 "to": 510000,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Site A recalculated"
               },
               {
                 "type": "result_tile",
                 "id": "new_winner",
                 "value": 500000,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Site B unchanged"
               },
               {
                 "type": "gap_marker",
                 "id": "gap",
                 "value": 10000,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Site B cheaper by",
                 "color": "#1B8A5A"
               }
@@ -9975,11 +9975,11 @@
             "visual_beats": [
               {
                 "at_sec": 140,
-                "directive": "The transport tile grows from 80,000 to 140,000 dollars"
+                "directive": "The transport tile grows from 80,000 to 140,000 pounds"
               },
               {
                 "at_sec": 150,
-                "directive": "The increase badge reads 60,000 dollars"
+                "directive": "The increase badge reads 60,000 pounds"
               },
               {
                 "at_sec": 161,
@@ -9995,10 +9995,10 @@
               "-",
               "30,000",
               "=",
-              "$510,000"
+              "£510,000"
             ]
           },
-          "voiceover_script": "Now demand shifts toward the capital city. Serving that market from the port becomes costlier: Site A's transport rises from 80,000 to 140,000 dollars, an increase of 60,000. Recalculate Site A: 300,000 plus 140,000 plus 40,000 plus 60,000 minus 30,000 equals 510,000 dollars. Site B stays at 500,000, so it is now 10,000 dollars cheaper. Watch the transport tile grow and the totals swap places as customers move closer to the city.",
+          "voiceover_script": "Now demand shifts toward the capital city. Serving that market from the port becomes costlier: Site A's transport rises from 80,000 to 140,000 pounds, an increase of 60,000. Recalculate Site A: 300,000 plus 140,000 plus 40,000 plus 60,000 minus 30,000 equals 510,000 pounds. Site B stays at 500,000, so it is now 10,000 pounds cheaper. Watch the transport tile grow and the totals swap places as customers move closer to the city.",
           "word_count": 72,
           "syllabus_concepts_tagged": [
             "quantitative factors",
@@ -10077,7 +10077,7 @@
           "visual_type": "evaluation_split",
           "on_screen_title": "Numbers Guide, But Do Not Settle",
           "on_screen_labels": [
-            "City site saves $10,000 a year",
+            "City site saves £10,000 a year",
             "Port may offer cheaper land and skills",
             "Quality of life and environment matter"
           ],
@@ -10100,7 +10100,7 @@
                 "type": "saving_badge",
                 "id": "saving",
                 "value": 10000,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Annual saving"
               },
               {
@@ -10114,7 +10114,7 @@
             "visual_beats": [
               {
                 "at_sec": 200,
-                "directive": "A green bar shows the 10,000 dollar annual saving"
+                "directive": "A green bar shows the 10,000 pound annual saving"
               },
               {
                 "at_sec": 209,
@@ -10130,7 +10130,7 @@
               }
             ]
           },
-          "voiceover_script": "Should Frostvale choose purely on cost? After the demand shift, the city site saves 10,000 dollars a year. Yet the port may offer skilled workers and cheaper land, while the city brings higher wages and tighter rules. Watch a split screen: a green saving badge on one side, amber quality of life and environment icons on the other. So cost guides the choice, but it does not settle it alone.",
+          "voiceover_script": "Should Frostvale choose purely on cost? After the demand shift, the city site saves 10,000 pounds a year. Yet the port may offer skilled workers and cheaper land, while the city brings higher wages and tighter rules. Watch a split screen: a green saving badge on one side, amber quality of life and environment icons on the other. So cost guides the choice, but it does not settle it alone.",
           "word_count": 70,
           "syllabus_concepts_tagged": [
             "quantitative factors",
@@ -10145,9 +10145,9 @@
           "visual_type": "recap_quiz",
           "on_screen_title": "Apply It: A Bigger Transport Shock",
           "on_screen_labels": [
-            "Transport now $160,000 at Site A",
-            "Site A total becomes $530,000",
-            "Gap over Site B is $30,000"
+            "Transport now £160,000 at Site A",
+            "Site A total becomes £530,000",
+            "Gap over Site B is £30,000"
           ],
           "animation_directives": {
             "layout": "full_frame_animation",
@@ -10163,14 +10163,14 @@
                 "id": "final_total",
                 "from": 510000,
                 "to": 530000,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Site A total"
               },
               {
                 "type": "gap_marker",
                 "id": "final_gap",
                 "value": 30000,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Gap over Site B",
                 "color": "#C0392B"
               },
@@ -10178,7 +10178,7 @@
                 "type": "result_tile",
                 "id": "answer",
                 "value": 30000,
-                "prefix": "$",
+                "prefix": "£",
                 "label": "Difference"
               }
             ],
@@ -10186,7 +10186,7 @@
             "visual_beats": [
               {
                 "at_sec": 228,
-                "directive": "The transport pipe stretches by another 20,000 dollars"
+                "directive": "The transport pipe stretches by another 20,000 pounds"
               },
               {
                 "at_sec": 234,
@@ -10194,15 +10194,15 @@
               },
               {
                 "at_sec": 241,
-                "directive": "A red gap bar grows above the 500,000 dollar column"
+                "directive": "A red gap bar grows above the 500,000 pound column"
               },
               {
                 "at_sec": 247,
-                "directive": "A 30,000 dollar answer tile glows"
+                "directive": "A 30,000 pound answer tile glows"
               }
             ]
           },
-          "voiceover_script": "Apply the idea. If Site A's transport rose to 160,000 dollars instead of 140,000, by how much would its total exceed Site B's? Add 20,000 to 510,000 for 530,000. That is 30,000 above 500,000. Watch the transport tile stretch and the cost gap widen on screen.",
+          "voiceover_script": "Apply the idea. If Site A's transport rose to 160,000 pounds instead of 140,000, by how much would its total exceed Site B's? Add 20,000 to 510,000 for 530,000. That is 30,000 above 500,000. Watch the transport tile stretch and the cost gap widen on screen.",
           "word_count": 46,
           "syllabus_concepts_tagged": [
             "cost comparison",
@@ -10211,15 +10211,15 @@
         }
       ],
       "end_of_video_recap_quiz": {
-        "question": "With transport at $160,000, Site A's total cost rises to $530,000. How much more is that than Site B's $500,000?",
+        "question": "With transport at £160,000, Site A's total cost rises to £530,000. How much more is that than Site B's £500,000?",
         "options": [
-          "$10,000",
-          "$20,000",
-          "$30,000",
-          "$50,000"
+          "£10,000",
+          "£20,000",
+          "£30,000",
+          "£50,000"
         ],
         "correct_index": 2,
-        "visual_explanation": "Two cost columns animate side by side; the port column climbs from 510,000 to 530,000 dollars while a red gap bar stretches to 30,000 above the city column."
+        "visual_explanation": "Two cost columns animate side by side; the port column climbs from 510,000 to 530,000 pounds while a red gap bar stretches to 30,000 above the city column."
       },
       "audits": {
         "syllabus": "APPROVED_BY_SYL_AUD",
@@ -10377,11 +10377,11 @@
           "start_sec": 58,
           "end_sec": 88,
           "visual_type": "animated_scenario_hook",
-          "on_screen_title": "A $62,000 Funding Need",
+          "on_screen_title": "A £62,000 Funding Need",
           "on_screen_labels": [
-            "Moulding machine: $50,000",
-            "Stock: $12,000",
-            "Total need: $62,000"
+            "Moulding machine: £50,000",
+            "Stock: £12,000",
+            "Total need: £62,000"
           ],
           "animation_directives": {
             "layout": "split_screen_machine_tile_left_stock_tile_right",
@@ -10389,19 +10389,19 @@
               {
                 "type": "icon_machine",
                 "id": "mould",
-                "label": "Five-year moulding machine $50,000",
+                "label": "Five-year moulding machine £50,000",
                 "color": "#2D6A9F"
               },
               {
                 "type": "icon_stock",
                 "id": "stock",
-                "label": "Three-month timber and fabric $12,000",
+                "label": "Three-month timber and fabric £12,000",
                 "color": "#1E7A46"
               },
               {
                 "type": "animated_counter",
                 "id": "need",
-                "label": "Total need $62,000 counting up",
+                "label": "Total need £62,000 counting up",
                 "color": "#E0A229"
               },
               {
@@ -10431,7 +10431,7 @@
               }
             ]
           },
-          "voiceover_script": "Here is Northwater's concrete plan. A new moulding machine costs fifty thousand dollars and will last five years. Extra timber and fabric stock costs twelve thousand dollars and sells within three months. The total need is sixty-two thousand dollars. Because one machine is long-term and the stock is short-term, a single source cannot sensibly fund both. So the finance fountain must divide into two separate streams of different lengths.",
+          "voiceover_script": "Here is Northwater's concrete plan. A new moulding machine costs fifty thousand pounds and will last five years. Extra timber and fabric stock costs twelve thousand pounds and sells within three months. The total need is sixty-two thousand pounds. Because one machine is long-term and the stock is short-term, a single source cannot sensibly fund both. So the finance fountain must divide into two separate streams of different lengths.",
           "word_count": 69,
           "syllabus_concepts_tagged": [
             "long-term finance",
@@ -10446,10 +10446,10 @@
           "visual_type": "funnel_animation",
           "on_screen_title": "Internal Source Tiles",
           "on_screen_labels": [
-            "Owner's savings: $10,000",
-            "Retained profit: $12,000",
-            "Sale of trailer: $3,000",
-            "Internal total: $25,000"
+            "Owner's savings: £10,000",
+            "Retained profit: £12,000",
+            "Sale of trailer: £3,000",
+            "Internal total: £25,000"
           ],
           "animation_directives": {
             "layout": "funnel_three_tiles_into_internal_reservoir",
@@ -10457,25 +10457,25 @@
               {
                 "type": "source_tile",
                 "id": "savings",
-                "label": "Owner's savings $10,000",
+                "label": "Owner's savings £10,000",
                 "color": "#2D6A9F"
               },
               {
                 "type": "source_tile",
                 "id": "retained",
-                "label": "Retained profit $12,000",
+                "label": "Retained profit £12,000",
                 "color": "#1E7A46"
               },
               {
                 "type": "source_tile",
                 "id": "asset_sale",
-                "label": "Sale of old trailer $3,000",
+                "label": "Sale of old trailer £3,000",
                 "color": "#8A4F1A"
               },
               {
                 "type": "animated_counter",
                 "id": "internal",
-                "label": "Internal total $25,000",
+                "label": "Internal total £25,000",
                 "color": "#E0A229"
               }
             ],
@@ -10499,7 +10499,7 @@
               }
             ]
           },
-          "voiceover_script": "Internal finance comes from within the business or its owners. Three tiles drop into the fountain: ten thousand dollars of the owner's savings, twelve thousand dollars of retained profit, and three thousand dollars from selling an old trailer. That gives twenty-five thousand dollars. Internal finance avoids interest payments and keeps control with the owner. The limit is size: savings are finite, and spending retained profit leaves less cash for emergencies.",
+          "voiceover_script": "Internal finance comes from within the business or its owners. Three tiles drop into the fountain: ten thousand pounds of the owner's savings, twelve thousand pounds of retained profit, and three thousand pounds from selling an old trailer. That gives twenty-five thousand pounds. Internal finance avoids interest payments and keeps control with the owner. The limit is size: savings are finite, and spending retained profit leaves less cash for emergencies.",
           "word_count": 70,
           "syllabus_concepts_tagged": [
             "internal finance",
@@ -10514,9 +10514,9 @@
           "visual_type": "flow_diagram",
           "on_screen_title": "External Source Tiles",
           "on_screen_labels": [
-            "Five-year loan: $25,000",
-            "Three-month overdraft: $12,000",
-            "External total: $37,000"
+            "Five-year loan: £25,000",
+            "Three-month overdraft: £12,000",
+            "External total: £37,000"
           ],
           "animation_directives": {
             "layout": "flow_diagram_external_tiles_into_business",
@@ -10524,13 +10524,13 @@
               {
                 "type": "source_tile",
                 "id": "loan",
-                "label": "Bank loan $25,000 five years",
+                "label": "Bank loan £25,000 five years",
                 "color": "#2D6A9F"
               },
               {
                 "type": "source_tile",
                 "id": "overdraft",
-                "label": "Overdraft $12,000 three months",
+                "label": "Overdraft £12,000 three months",
                 "color": "#1E7A46"
               },
               {
@@ -10566,7 +10566,7 @@
               }
             ]
           },
-          "voiceover_script": "External finance comes from sources outside the business. A five-year bank loan supplies twenty-five thousand dollars for the machine. A twelve-thousand-dollar overdraft covers stock for three months. A share issue, a government grant or trade credit are other external tiles. External sources raise large sums quickly, but loans charge interest and must be repaid whether profit rises or falls. An overdraft suits a temporary gap, never a ten-year factory expansion.",
+          "voiceover_script": "External finance comes from sources outside the business. A five-year bank loan supplies twenty-five thousand pounds for the machine. A twelve-thousand-pound overdraft covers stock for three months. A share issue, a government grant or trade credit are other external tiles. External sources raise large sums quickly, but loans charge interest and must be repaid whether profit rises or falls. An overdraft suits a temporary gap, never a ten-year factory expansion.",
           "word_count": 70,
           "syllabus_concepts_tagged": [
             "external finance",
@@ -10670,7 +10670,7 @@
               {
                 "type": "animated_counter",
                 "id": "total",
-                "label": "Internal $25,000 plus external $37,000",
+                "label": "Internal £25,000 plus external £37,000",
                 "color": "#E0A229"
               },
               {
@@ -10700,7 +10700,7 @@
               }
             ]
           },
-          "voiceover_script": "Put the sources on a timeline. In months one to three, the overdraft finances stock and is repaid as kayaks sell. Across years one to five, the bank loan pays for the moulding machine as it earns revenue. Because the stock cycle is short and the machine is long-lived, therefore each source is matched to its purpose, so the business lowers its refinancing risk. The internal twenty-five thousand dollars reduces borrowing, and retained profit stays as a cushion.",
+          "voiceover_script": "Put the sources on a timeline. In months one to three, the overdraft finances stock and is repaid as kayaks sell. Across years one to five, the bank loan pays for the moulding machine as it earns revenue. Because the stock cycle is short and the machine is long-lived, therefore each source is matched to its purpose, so the business lowers its refinancing risk. The internal twenty-five thousand pounds reduces borrowing, and retained profit stays as a cushion.",
           "word_count": 78,
           "syllabus_concepts_tagged": [
             "short-term finance",
@@ -10776,7 +10776,7 @@
         }
       ],
       "end_of_video_recap_quiz": {
-        "question": "Northwater needs $12,000 for timber and fabric that will sell within three months. Which source is most suitable?",
+        "question": "Northwater needs £12,000 for timber and fabric that will sell within three months. Which source is most suitable?",
         "options": [
           "A five-year bank loan secured on the workshop",
           "A three-month bank overdraft",
@@ -10784,7 +10784,7 @@
           "Selling the moulding machine"
         ],
         "correct_index": 1,
-        "visual_explanation": "A three-month calendar is placed beside a $12,000 stock crate; the overdraft tile slides in and shrinks as sales coins come back, while the five-year loan tile is crossed out."
+        "visual_explanation": "A three-month calendar is placed beside a £12,000 stock crate; the overdraft tile slides in and shrinks as sales coins come back, while the five-year loan tile is crossed out."
       },
       "audits": {
         "syllabus": "APPROVED_BY_SYL_AUD",
@@ -10944,9 +10944,9 @@
           "visual_type": "interactive_graph_build",
           "on_screen_title": "Months One and Two",
           "on_screen_labels": [
-            "M1: in $30,000, out $22,000",
-            "M1 closing: $16,000",
-            "M2 closing: $11,000"
+            "M1: in £30,000, out £22,000",
+            "M1 closing: £16,000",
+            "M2 closing: £11,000"
           ],
           "animation_directives": {
             "layout": "animated_table_plus_balance_bar",
@@ -10996,7 +10996,7 @@
               }
             ]
           },
-          "voiceover_script": "Build the forecast with Lantern Lane. Month one opens with eight thousand dollars. Inflows are thirty thousand; outflows are twenty-two thousand, so net cash flow is plus eight thousand and closing balance is sixteen thousand. Month two receives twenty-six thousand and pays thirty-one thousand, giving net cash flow of minus five thousand. Sixteen thousand plus negative five thousand leaves eleven thousand. Blue coins flow in, orange coins flow out, and the balance bar rises then dips.",
+          "voiceover_script": "Build the forecast with Lantern Lane. Month one opens with eight thousand pounds. Inflows are thirty thousand; outflows are twenty-two thousand, so net cash flow is plus eight thousand and closing balance is sixteen thousand. Month two receives twenty-six thousand and pays thirty-one thousand, giving net cash flow of minus five thousand. Sixteen thousand plus negative five thousand leaves eleven thousand. Blue coins flow in, orange coins flow out, and the balance bar rises then dips.",
           "word_count": 76,
           "syllabus_concepts_tagged": [
             "net cash flow",
@@ -11011,9 +11011,9 @@
           "visual_type": "interactive_graph_build",
           "on_screen_title": "A Negative Closing Balance",
           "on_screen_labels": [
-            "M3 closing: $1,000",
-            "M4 closing: -$4,000",
-            "Cumulative net flow: -$12,000"
+            "M3 closing: £1,000",
+            "M4 closing: -£4,000",
+            "Cumulative net flow: -£12,000"
           ],
           "animation_directives": {
             "layout": "animated_table_balance_bar_crosses_zero",
@@ -11063,7 +11063,7 @@
               }
             ]
           },
-          "voiceover_script": "Month three opens at eleven thousand. Inflows fall to twenty-four thousand, outflows climb to thirty-four thousand, so net cash flow is minus ten thousand and closing balance is one thousand. Month four opens at one thousand, receives twenty-eight thousand, pays thirty-three thousand, and ends four thousand dollars in the red. Add the four net flows: plus eight, minus five, minus ten, minus five equals minus twelve thousand. Eight thousand opening cash minus twelve thousand gives negative four thousand.",
+          "voiceover_script": "Month three opens at eleven thousand. Inflows fall to twenty-four thousand, outflows climb to thirty-four thousand, so net cash flow is minus ten thousand and closing balance is one thousand. Month four opens at one thousand, receives twenty-eight thousand, pays thirty-three thousand, and ends four thousand pounds in the red. Add the four net flows: plus eight, minus five, minus ten, minus five equals minus twelve thousand. Eight thousand opening cash minus twelve thousand gives negative four thousand.",
           "word_count": 78,
           "syllabus_concepts_tagged": [
             "net cash flow",
@@ -11177,7 +11177,7 @@
               {
                 "type": "formula_card",
                 "id": "wc",
-                "label": "Working capital $20,000 minus $15,000",
+                "label": "Working capital £20,000 minus £15,000",
                 "color": "#B23A2B"
               }
             ],
@@ -11201,7 +11201,7 @@
               }
             ]
           },
-          "voiceover_script": "The working capital cycle shows the same trap. Cash buys inventory; inventory moves into production and service delivery; sales create receivables; then customers finally pay and cash returns. Working capital is current assets minus current liabilities, the finance needed for day-to-day expenses. Lantern Lane holds twenty thousand dollars of current assets and fifteen thousand of current liabilities, so working capital is five thousand dollars. Too little working capital risks insolvency; too much sits idle.",
+          "voiceover_script": "The working capital cycle shows the same trap. Cash buys inventory; inventory moves into production and service delivery; sales create receivables; then customers finally pay and cash returns. Working capital is current assets minus current liabilities, the finance needed for day-to-day expenses. Lantern Lane holds twenty thousand pounds of current assets and fifteen thousand of current liabilities, so working capital is five thousand pounds. Too little working capital risks insolvency; too much sits idle.",
           "word_count": 74,
           "syllabus_concepts_tagged": [
             "working capital",
@@ -11217,7 +11217,7 @@
           "visual_type": "evaluation_split",
           "on_screen_title": "Fixing the Shortfall",
           "on_screen_labels": [
-            "$5,000 overdraft leaves $1,000 headroom",
+            "£5,000 overdraft leaves £1,000 headroom",
             "Trade-offs: interest and goodwill"
           ],
           "animation_directives": {
@@ -11226,7 +11226,7 @@
               {
                 "type": "source_tile",
                 "id": "od",
-                "label": "Five-thousand-dollar overdraft facility",
+                "label": "Five-thousand-pound overdraft facility",
                 "color": "#2D6A9F"
               },
               {
@@ -11244,7 +11244,7 @@
               {
                 "type": "animated_counter",
                 "id": "head",
-                "label": "One thousand dollars of headroom",
+                "label": "One thousand pounds of headroom",
                 "color": "#E0A229"
               }
             ],
@@ -11268,7 +11268,7 @@
               }
             ]
           },
-          "voiceover_script": "A negative closing balance signals a shortfall, so Lantern Lane needs a five-thousand-dollar overdraft. That facility covers the four-thousand-dollar gap and leaves one thousand dollars of headroom. Delaying supplier payments or asking customers to pay sooner also helps. An overdraft is flexible and quick, but interest charges grow if the gap lasts. Late payments strain supplier relationships and can stop deliveries. Asking customers to pay faster improves cash, yet may cost goodwill.",
+          "voiceover_script": "A negative closing balance signals a shortfall, so Lantern Lane needs a five-thousand-pound overdraft. That facility covers the four-thousand-pound gap and leaves one thousand pounds of headroom. Delaying supplier payments or asking customers to pay sooner also helps. An overdraft is flexible and quick, but interest charges grow if the gap lasts. Late payments strain supplier relationships and can stop deliveries. Asking customers to pay faster improves cash, yet may cost goodwill.",
           "word_count": 72,
           "syllabus_concepts_tagged": [
             "bank overdraft",
@@ -11344,7 +11344,7 @@
         }
       ],
       "end_of_video_recap_quiz": {
-        "question": "Lantern Lane expects a closing balance of -$4,000 next month. Which response protects cash without damaging future trade most?",
+        "question": "Lantern Lane expects a closing balance of -£4,000 next month. Which response protects cash without damaging future trade most?",
         "options": [
           "Buy a new delivery van now",
           "Obtain a short-term overdraft and chase receivables",
@@ -11443,9 +11443,9 @@
           "visual_type": "formula_substitution",
           "on_screen_title": "Revenue Less Cost of Sales",
           "on_screen_labels": [
-            "Revenue $120,000",
-            "Cost of sales $45,000",
-            "Gross profit $75,000"
+            "Revenue £120,000",
+            "Cost of sales £45,000",
+            "Gross profit £75,000"
           ],
           "animation_directives": {
             "layout": "vertical_statement_two_rows_subtracting",
@@ -11453,19 +11453,19 @@
               {
                 "type": "formula_card",
                 "id": "rev",
-                "label": "Revenue $120,000",
+                "label": "Revenue £120,000",
                 "color": "#2D6A9F"
               },
               {
                 "type": "formula_card",
                 "id": "cos",
-                "label": "Cost of sales $45,000",
+                "label": "Cost of sales £45,000",
                 "color": "#B23A2B"
               },
               {
                 "type": "animated_counter",
                 "id": "gp",
-                "label": "Gross profit $75,000",
+                "label": "Gross profit £75,000",
                 "color": "#1E7A46"
               },
               {
@@ -11495,7 +11495,7 @@
               }
             ]
           },
-          "voiceover_script": "Start at the top with revenue. Revenue is the income from selling goods or services during a period. Picketline billed one hundred twenty thousand dollars for fencing jobs last year. Cost of sales is the cost of the posts, rails, concrete and gates actually used on those jobs: forty-five thousand dollars. Subtract cost of sales from revenue. One hundred twenty thousand minus forty-five thousand gives gross profit of seventy-five thousand dollars.",
+          "voiceover_script": "Start at the top with revenue. Revenue is the income from selling goods or services during a period. Picketline billed one hundred twenty thousand pounds for fencing jobs last year. Cost of sales is the cost of the posts, rails, concrete and gates actually used on those jobs: forty-five thousand pounds. Subtract cost of sales from revenue. One hundred twenty thousand minus forty-five thousand gives gross profit of seventy-five thousand pounds.",
           "word_count": 71,
           "syllabus_concepts_tagged": [
             "revenue",
@@ -11510,9 +11510,9 @@
           "visual_type": "formula_substitution",
           "on_screen_title": "Expenses Reduce Profit",
           "on_screen_labels": [
-            "Gross profit $75,000",
-            "Expenses $38,000",
-            "Profit $37,000"
+            "Gross profit £75,000",
+            "Expenses £38,000",
+            "Profit £37,000"
           ],
           "animation_directives": {
             "layout": "vertical_statement_expense_rows_stacking",
@@ -11520,13 +11520,13 @@
               {
                 "type": "formula_card",
                 "id": "gp2",
-                "label": "Gross profit $75,000",
+                "label": "Gross profit £75,000",
                 "color": "#1E7A46"
               },
               {
                 "type": "formula_card",
                 "id": "exp",
-                "label": "Expenses $38,000",
+                "label": "Expenses £38,000",
                 "color": "#B23A2B"
               },
               {
@@ -11538,7 +11538,7 @@
               {
                 "type": "animated_counter",
                 "id": "profit",
-                "label": "Profit $37,000",
+                "label": "Profit £37,000",
                 "color": "#2D6A9F"
               }
             ],
@@ -11562,7 +11562,7 @@
               }
             ]
           },
-          "voiceover_script": "Gross profit is made when revenue is greater than cost of sales. It shows the margin earned before overheads. Now subtract expenses, the fixed costs and overheads of the period. Picketline spent thirty-eight thousand dollars on fitter wages, van fuel, insurance and yard rent. Seventy-five thousand minus thirty-eight thousand leaves profit of thirty-seven thousand dollars. Profit is total income less total costs, and it rewards the owner for risk-taking.",
+          "voiceover_script": "Gross profit is made when revenue is greater than cost of sales. It shows the margin earned before overheads. Now subtract expenses, the fixed costs and overheads of the period. Picketline spent thirty-eight thousand pounds on fitter wages, van fuel, insurance and yard rent. Seventy-five thousand minus thirty-eight thousand leaves profit of thirty-seven thousand pounds. Profit is total income less total costs, and it rewards the owner for risk-taking.",
           "word_count": 69,
           "syllabus_concepts_tagged": [
             "gross profit",
@@ -11577,9 +11577,9 @@
           "visual_type": "animated_scenario_hook",
           "on_screen_title": "From Profit to Retained Profit",
           "on_screen_labels": [
-            "Profit $37,000",
-            "Tax $7,000 and dividends $10,000",
-            "Retained profit $20,000"
+            "Profit £37,000",
+            "Tax £7,000 and dividends £10,000",
+            "Retained profit £20,000"
           ],
           "animation_directives": {
             "layout": "vertical_statement_two_deduction_gates",
@@ -11587,25 +11587,25 @@
               {
                 "type": "formula_card",
                 "id": "profit2",
-                "label": "Profit $37,000",
+                "label": "Profit £37,000",
                 "color": "#2D6A9F"
               },
               {
                 "type": "gate",
                 "id": "tax",
-                "label": "Tax gate $7,000",
+                "label": "Tax gate £7,000",
                 "color": "#B23A2B"
               },
               {
                 "type": "gate",
                 "id": "div",
-                "label": "Dividend gate $10,000",
+                "label": "Dividend gate £10,000",
                 "color": "#5B3FA8"
               },
               {
                 "type": "animated_counter",
                 "id": "ret",
-                "label": "Retained profit $20,000",
+                "label": "Retained profit £20,000",
                 "color": "#1E7A46"
               }
             ],
@@ -11629,7 +11629,7 @@
               }
             ]
           },
-          "voiceover_script": "Profit is not the same as cash in the owner's pocket. First deduct tax of seven thousand dollars. Thirty-seven thousand minus seven thousand leaves thirty thousand dollars. Then pay dividends of ten thousand dollars to the shareholders. Thirty thousand minus ten thousand leaves retained profit of twenty thousand dollars. Retained profit is the earnings kept in the business for growth, perhaps a second van or a wider stock of fencing materials.",
+          "voiceover_script": "Profit is not the same as cash in the owner's pocket. First deduct tax of seven thousand pounds. Thirty-seven thousand minus seven thousand leaves thirty thousand pounds. Then pay dividends of ten thousand pounds to the shareholders. Thirty thousand minus ten thousand leaves retained profit of twenty thousand pounds. Retained profit is the earnings kept in the business for growth, perhaps a second van or a wider stock of fencing materials.",
           "word_count": 71,
           "syllabus_concepts_tagged": [
             "profit",
@@ -11710,9 +11710,9 @@
           "visual_type": "split_screen_comparison",
           "on_screen_title": "Revenue Is Not Profit",
           "on_screen_labels": [
-            "Revenue $120,000",
-            "Profit $37,000",
-            "Costs take $83,000"
+            "Revenue £120,000",
+            "Profit £37,000",
+            "Costs take £83,000"
           ],
           "animation_directives": {
             "layout": "split_screen_long_revenue_bar_short_profit_bar",
@@ -11762,7 +11762,7 @@
               }
             ]
           },
-          "voiceover_script": "Do not confuse revenue with profit. Revenue is the total sales income: one hundred twenty thousand dollars. Profit is what remains after costs: thirty-seven thousand dollars. On screen, the revenue bar stretches across the frame while the profit bar is only a fraction as long. A firm can grow revenue and still see profit shrink if costs rise faster. Always show the calculation in two steps: revenue minus cost of sales, then minus expenses.",
+          "voiceover_script": "Do not confuse revenue with profit. Revenue is the total sales income: one hundred twenty thousand pounds. Profit is what remains after costs: thirty-seven thousand pounds. On screen, the revenue bar stretches across the frame while the profit bar is only a fraction as long. A firm can grow revenue and still see profit shrink if costs rise faster. Always show the calculation in two steps: revenue minus cost of sales, then minus expenses.",
           "word_count": 74,
           "syllabus_concepts_tagged": [
             "revenue",
@@ -11905,15 +11905,15 @@
         }
       ],
       "end_of_video_recap_quiz": {
-        "question": "Picketline's revenue rose from $120,000 to $132,000 while cost of sales rose from $45,000 to $56,250. What happened to gross profit?",
+        "question": "Picketline's revenue rose from £120,000 to £132,000 while cost of sales rose from £45,000 to £56,250. What happened to gross profit?",
         "options": [
-          "It stayed at $75,000",
-          "It rose from $75,000 to $75,750, but the gross margin fell",
-          "It fell to $70,000",
-          "It doubled to $150,000"
+          "It stayed at £75,000",
+          "It rose from £75,000 to £75,750, but the gross margin fell",
+          "It fell to £70,000",
+          "It doubled to £150,000"
         ],
         "correct_index": 1,
-        "visual_explanation": "Both revenue bars grow; the red cost segment expands faster in percentage terms, the green gross-profit segment grows only from $75,000 to $75,750, and a margin dial turns down from 62.50% to 57.39%."
+        "visual_explanation": "Both revenue bars grow; the red cost segment expands faster in percentage terms, the green gross-profit segment grows only from £75,000 to £75,750, and a margin dial turns down from 62.50% to 57.39%."
       },
       "audits": {
         "syllabus": "APPROVED_BY_SYL_AUD",
@@ -12005,9 +12005,9 @@
           "visual_type": "interactive_graph_build",
           "on_screen_title": "Loading Total Assets",
           "on_screen_labels": [
-            "Non-current assets $180,000",
-            "Current assets $50,000",
-            "Total assets $230,000"
+            "Non-current assets £180,000",
+            "Current assets £50,000",
+            "Total assets £230,000"
           ],
           "animation_directives": {
             "layout": "balance_scale_left_pan_asset_stacking",
@@ -12021,25 +12021,25 @@
               {
                 "type": "icon_stock",
                 "id": "inv",
-                "label": "Inventory $24,000",
+                "label": "Inventory £24,000",
                 "color": "#1E7A46"
               },
               {
                 "type": "icon_receipt",
                 "id": "rec",
-                "label": "Trade receivables $16,000",
+                "label": "Trade receivables £16,000",
                 "color": "#E0A229"
               },
               {
                 "type": "icon_coin",
                 "id": "cash",
-                "label": "Cash $10,000",
+                "label": "Cash £10,000",
                 "color": "#5B3FA8"
               },
               {
                 "type": "animated_counter",
                 "id": "ta",
-                "label": "Total assets $230,000",
+                "label": "Total assets £230,000",
                 "color": "#8A4F1A"
               }
             ],
@@ -12063,7 +12063,7 @@
               }
             ]
           },
-          "voiceover_script": "Load the left pan. Non-current assets are property, machinery and other assets not turned into cash within one year: grooming tables, dryers and the shop leasehold, worth one hundred eighty thousand dollars. Current assets become cash within one year: twenty-four thousand of inventory, sixteen thousand of trade receivables and ten thousand of cash. That is fifty thousand dollars of current assets. Total assets are one hundred eighty thousand plus fifty thousand, or two hundred thirty thousand dollars.",
+          "voiceover_script": "Load the left pan. Non-current assets are property, machinery and other assets not turned into cash within one year: grooming tables, dryers and the shop leasehold, worth one hundred eighty thousand pounds. Current assets become cash within one year: twenty-four thousand of inventory, sixteen thousand of trade receivables and ten thousand of cash. That is fifty thousand pounds of current assets. Total assets are one hundred eighty thousand plus fifty thousand, or two hundred thirty thousand pounds.",
           "word_count": 77,
           "syllabus_concepts_tagged": [
             "non-current assets",
@@ -12078,10 +12078,10 @@
           "visual_type": "interactive_graph_build",
           "on_screen_title": "Loading Liabilities",
           "on_screen_labels": [
-            "Current liabilities $40,000",
-            "Non-current liabilities $70,000",
-            "Total liabilities $110,000",
-            "Assets $230,000 exceed liabilities $110,000",
+            "Current liabilities £40,000",
+            "Non-current liabilities £70,000",
+            "Total liabilities £110,000",
+            "Assets £230,000 exceed liabilities £110,000",
             "Equity still to be added"
           ],
           "animation_directives": {
@@ -12090,31 +12090,31 @@
               {
                 "type": "icon_invoice",
                 "id": "pay",
-                "label": "Trade payables $30,000",
+                "label": "Trade payables £30,000",
                 "color": "#B23A2B"
               },
               {
                 "type": "icon_bank",
                 "id": "od",
-                "label": "Overdraft $10,000",
+                "label": "Overdraft £10,000",
                 "color": "#E0A229"
               },
               {
                 "type": "icon_loan",
                 "id": "loan",
-                "label": "Bank loan $70,000",
+                "label": "Bank loan £70,000",
                 "color": "#5B3FA8"
               },
               {
                 "type": "animated_counter",
                 "id": "tl",
-                "label": "Total liabilities $110,000",
+                "label": "Total liabilities £110,000",
                 "color": "#8A4F1A"
               },
               {
                 "type": "gap_bracket",
                 "id": "gap",
-                "label": "Gap of $120,000: equity still to be added",
+                "label": "Gap of £120,000: equity still to be added",
                 "color": "#B23A2B"
               }
             ],
@@ -12134,11 +12134,11 @@
               },
               {
                 "at_sec": 92,
-                "directive": "Right pan holds $110,000 against $230,000 on the left; equity of $120,000 is still missing"
+                "directive": "Right pan holds £110,000 against £230,000 on the left; equity of £120,000 is still missing"
               }
             ]
           },
-          "voiceover_script": "Fill the right pan. Current liabilities are short-term debts due within one year: thirty thousand dollars owed to suppliers and a ten-thousand-dollar overdraft, totalling forty thousand. Non-current liabilities are long-term debts repaid over more than one year: a seventy-thousand-dollar bank loan for equipment. Total liabilities are forty thousand plus seventy thousand, or one hundred ten thousand dollars. The right pan is still far lighter than the left, so the owners' equity is needed to balance the scale.",
+          "voiceover_script": "Fill the right pan. Current liabilities are short-term debts due within one year: thirty thousand pounds owed to suppliers and a ten-thousand-pound overdraft, totalling forty thousand. Non-current liabilities are long-term debts repaid over more than one year: a seventy-thousand-pound bank loan for equipment. Total liabilities are forty thousand plus seventy thousand, or one hundred ten thousand pounds. The right pan is still far lighter than the left, so the owners' equity is needed to balance the scale.",
           "word_count": 77,
           "syllabus_concepts_tagged": [
             "current liabilities",
@@ -12153,9 +12153,9 @@
           "visual_type": "formula_substitution",
           "on_screen_title": "Equity Balances the Scale",
           "on_screen_labels": [
-            "Equity $120,000",
-            "Liabilities plus equity $230,000",
-            "Total assets $230,000"
+            "Equity £120,000",
+            "Liabilities plus equity £230,000",
+            "Total assets £230,000"
           ],
           "animation_directives": {
             "layout": "balance_scale_equity_tile_levels_beam",
@@ -12163,7 +12163,7 @@
               {
                 "type": "source_tile",
                 "id": "eq",
-                "label": "Equity $120,000",
+                "label": "Equity £120,000",
                 "color": "#1E7A46"
               },
               {
@@ -12205,7 +12205,7 @@
               }
             ]
           },
-          "voiceover_script": "Equity completes the right pan. The owners invested one hundred twenty thousand dollars. Add current liabilities of forty thousand, non-current liabilities of seventy thousand, and equity of one hundred twenty thousand. Forty plus seventy plus one hundred twenty equals two hundred thirty thousand dollars. The scale levels perfectly: total assets of two hundred thirty thousand equal total liabilities plus equity. If the two sides did not agree, a figure would be missing.",
+          "voiceover_script": "Equity completes the right pan. The owners invested one hundred twenty thousand pounds. Add current liabilities of forty thousand, non-current liabilities of seventy thousand, and equity of one hundred twenty thousand. Forty plus seventy plus one hundred twenty equals two hundred thirty thousand pounds. The scale levels perfectly: total assets of two hundred thirty thousand equal total liabilities plus equity. If the two sides did not agree, a figure would be missing.",
           "word_count": 72,
           "syllabus_concepts_tagged": [
             "equity",
@@ -12220,8 +12220,8 @@
           "visual_type": "formula_substitution",
           "on_screen_title": "Working Capital and Capital Employed",
           "on_screen_labels": [
-            "Working capital $10,000",
-            "Capital employed $190,000",
+            "Working capital £10,000",
+            "Capital employed £190,000",
             "Method: total assets minus current liabilities"
           ],
           "animation_directives": {
@@ -12272,7 +12272,7 @@
               }
             ]
           },
-          "voiceover_script": "Two derived figures matter. Working capital is current assets minus current liabilities: fifty thousand minus forty thousand equals ten thousand dollars. Capital employed, defined here as total assets minus current liabilities, is two hundred thirty thousand minus forty thousand, or one hundred ninety thousand dollars. Check it the other way: non-current assets of one hundred eighty thousand plus working capital of ten thousand also gives one hundred ninety thousand.",
+          "voiceover_script": "Two derived figures matter. Working capital is current assets minus current liabilities: fifty thousand minus forty thousand equals ten thousand pounds. Capital employed, defined here as total assets minus current liabilities, is two hundred thirty thousand minus forty thousand, or one hundred ninety thousand pounds. Check it the other way: non-current assets of one hundred eighty thousand plus working capital of ten thousand also gives one hundred ninety thousand.",
           "word_count": 69,
           "syllabus_concepts_tagged": [
             "working capital",
@@ -12289,7 +12289,7 @@
           "on_screen_labels": [
             "Current Ratio 1.25:1",
             "Acid-Test Ratio 0.65:1",
-            "Inventory 48% of current assets ($24,000 of $50,000)"
+            "Inventory 48% of current assets (£24,000 of £50,000)"
           ],
           "animation_directives": {
             "layout": "split_screen_two_ratio_cards_inventory_bucket",
@@ -12420,9 +12420,9 @@
           "visual_type": "recap_quiz",
           "on_screen_title": "Rebalance Before You Leave",
           "on_screen_labels": [
-            "Assets $230,000",
-            "Liabilities plus equity $230,000",
-            "Working capital $10,000"
+            "Assets £230,000",
+            "Liabilities plus equity £230,000",
+            "Working capital £10,000"
           ],
           "animation_directives": {
             "layout": "animated_balance_scale_final_recap",
@@ -12483,11 +12483,11 @@
         }
       ],
       "end_of_video_recap_quiz": {
-        "question": "Paw & Polish has $50,000 current assets including $24,000 inventory, and $40,000 current liabilities. Which liquidity conclusion is correct?",
+        "question": "Paw & Polish has £50,000 current assets including £24,000 inventory, and £40,000 current liabilities. Which liquidity conclusion is correct?",
         "options": [
           "Current Ratio 1.25:1 and Acid-Test Ratio 0.65:1, so it relies on selling inventory",
           "Current Ratio 0.65:1 and Acid-Test Ratio 1.25:1",
-          "Working capital is negative $10,000",
+          "Working capital is negative £10,000",
           "Liquidity is strong because inventory is cash"
         ],
         "correct_index": 0,
@@ -12521,10 +12521,10 @@
           "visual_type": "split_screen_comparison",
           "on_screen_title": "One Dataset, Five Ratios",
           "on_screen_labels": [
-            "Revenue $200,000 and cost of sales $120,000",
-            "Expenses $50,000",
-            "Current assets $90,000",
-            "Capital employed $240,000"
+            "Revenue £200,000 and cost of sales £120,000",
+            "Expenses £50,000",
+            "Current assets £90,000",
+            "Capital employed £240,000"
           ],
           "animation_directives": {
             "layout": "split_screen_left_income_right_financial_position",
@@ -12544,7 +12544,7 @@
               {
                 "type": "formula_card",
                 "id": "ce",
-                "label": "Capital employed $240,000",
+                "label": "Capital employed £240,000",
                 "color": "#E0A229"
               },
               {
@@ -12574,7 +12574,7 @@
               }
             ]
           },
-          "voiceover_script": "Meet Inkwell Notebook Press, which publishes pocket notebooks. One dataset drives five ratios. From its Income Statement: revenue two hundred thousand dollars, cost of sales one hundred twenty thousand, gross profit eighty thousand, expenses fifty thousand, profit thirty thousand. From its statement of financial position: current assets ninety thousand, inventory eighteen thousand, current liabilities sixty thousand, and capital employed two hundred forty thousand. Liquidity tests short-term survival; profitability tests earning power.",
+          "voiceover_script": "Meet Inkwell Notebook Press, which publishes pocket notebooks. One dataset drives five ratios. From its Income Statement: revenue two hundred thousand pounds, cost of sales one hundred twenty thousand, gross profit eighty thousand, expenses fifty thousand, profit thirty thousand. From its statement of financial position: current assets ninety thousand, inventory eighteen thousand, current liabilities sixty thousand, and capital employed two hundred forty thousand. Liquidity tests short-term survival; profitability tests earning power.",
           "word_count": 71,
           "syllabus_concepts_tagged": [
             "ratio analysis",
@@ -12590,8 +12590,8 @@
           "visual_type": "formula_substitution",
           "on_screen_title": "Current Ratio",
           "on_screen_labels": [
-            "Current assets $90,000",
-            "Current liabilities $60,000",
+            "Current assets £90,000",
+            "Current liabilities £60,000",
             "Result 1.50 : 1"
           ],
           "animation_directives": {
@@ -12618,7 +12618,7 @@
               {
                 "type": "icon_coin",
                 "id": "cover",
-                "label": "One dollar fifty per dollar owed",
+                "label": "One pound fifty per pound owed",
                 "color": "#5B3FA8"
               }
             ],
@@ -12642,7 +12642,7 @@
               }
             ]
           },
-          "voiceover_script": "First ratio: the Current Ratio measures liquidity. Formula: current assets divided by current liabilities. Substitute ninety thousand dollars over sixty thousand dollars. Ninety divided by sixty equals one point five. The Current Ratio is one point five zero to one. Inkwell holds one dollar fifty of current assets for every dollar of short-term debt. That looks comfortable, but current assets include inventory that may not sell quickly.",
+          "voiceover_script": "First ratio: the Current Ratio measures liquidity. Formula: current assets divided by current liabilities. Substitute ninety thousand pounds over sixty thousand pounds. Ninety divided by sixty equals one point five. The Current Ratio is one point five zero to one. Inkwell holds one pound fifty of current assets for every pound of short-term debt. That looks comfortable, but current assets include inventory that may not sell quickly.",
           "word_count": 67,
           "syllabus_concepts_tagged": [
             "Current Ratio",
@@ -12674,7 +12674,7 @@
               {
                 "type": "icon_stock",
                 "id": "stock",
-                "label": "Inventory $18,000 lifts away",
+                "label": "Inventory £18,000 lifts away",
                 "color": "#B23A2B"
               },
               {
@@ -12710,7 +12710,7 @@
               }
             ]
           },
-          "voiceover_script": "Second ratio: the Acid-Test Ratio is current assets minus inventories, divided by current liabilities. Substitute ninety thousand minus eighteen thousand, giving seventy-two thousand, over sixty thousand. Seventy-two divided by sixty equals one point two; the Acid-Test Ratio is one point two zero to one. This strips out stock, so it is a harsher liquidity test. Inkwell still covers each dollar of short-term debt with one dollar twenty of liquid assets.",
+          "voiceover_script": "Second ratio: the Acid-Test Ratio is current assets minus inventories, divided by current liabilities. Substitute ninety thousand minus eighteen thousand, giving seventy-two thousand, over sixty thousand. Seventy-two divided by sixty equals one point two; the Acid-Test Ratio is one point two zero to one. This strips out stock, so it is a harsher liquidity test. Inkwell still covers each pound of short-term debt with one pound twenty of liquid assets.",
           "word_count": 70,
           "syllabus_concepts_tagged": [
             "Acid-Test Ratio",
@@ -12725,8 +12725,8 @@
           "visual_type": "formula_substitution",
           "on_screen_title": "Gross Profit Margin",
           "on_screen_labels": [
-            "Gross profit $80,000",
-            "Revenue $200,000",
+            "Gross profit £80,000",
+            "Revenue £200,000",
             "Result 40.00%"
           ],
           "animation_directives": {
@@ -12777,7 +12777,7 @@
               }
             ]
           },
-          "voiceover_script": "Third ratio: Gross Profit Margin measures profitability. Formula: gross profit divided by revenue, times one hundred. Substitute eighty thousand over two hundred thousand, times one hundred. Eighty divided by two hundred is zero point four; the Gross Profit Margin is forty point zero zero percent. That means forty cents of every sales dollar remains after direct costs, before overheads. Compare it with the profit margin to see what overheads take.",
+          "voiceover_script": "Third ratio: Gross Profit Margin measures profitability. Formula: gross profit divided by revenue, times one hundred. Substitute eighty thousand over two hundred thousand, times one hundred. Eighty divided by two hundred is zero point four; the Gross Profit Margin is forty point zero zero percent. That means forty pence of every sales pound remains after direct costs, before overheads. Compare it with the profit margin to see what overheads take.",
           "word_count": 70,
           "syllabus_concepts_tagged": [
             "Gross Profit Margin",
@@ -12793,8 +12793,8 @@
           "visual_type": "formula_substitution",
           "on_screen_title": "Profit Margin",
           "on_screen_labels": [
-            "Profit $30,000",
-            "Revenue $200,000",
+            "Profit £30,000",
+            "Revenue £200,000",
             "Result 15.00%"
           ],
           "animation_directives": {
@@ -12860,8 +12860,8 @@
           "visual_type": "formula_substitution",
           "on_screen_title": "ROCE",
           "on_screen_labels": [
-            "Profit $30,000",
-            "Capital employed $240,000",
+            "Profit £30,000",
+            "Capital employed £240,000",
             "Result 12.50%"
           ],
           "animation_directives": {
@@ -12912,7 +12912,7 @@
               }
             ]
           },
-          "voiceover_script": "Fifth ratio: ROCE, return on capital employed. Formula: profit divided by capital employed, times one hundred. Capital employed is two hundred forty thousand dollars. Substitute thirty thousand over two hundred forty thousand, times one hundred. Thirty divided by two hundred forty is one eighth; ROCE is twelve point five zero percent. Every hundred dollars invested in the press earns twelve dollars fifty of profit each year.",
+          "voiceover_script": "Fifth ratio: ROCE, return on capital employed. Formula: profit divided by capital employed, times one hundred. Capital employed is two hundred forty thousand pounds. Substitute thirty thousand over two hundred forty thousand, times one hundred. Thirty divided by two hundred forty is one eighth; ROCE is twelve point five zero percent. Every hundred pounds invested in the press earns twelve pounds fifty of profit each year.",
           "word_count": 66,
           "syllabus_concepts_tagged": [
             "ROCE",
@@ -13123,7 +13123,7 @@
       "end_of_video_recap_quiz": {
         "question": "Inkwell's Profit Margin is 15.00% and its Acid-Test Ratio is 1.20:1. Which conclusion is best supported?",
         "options": [
-          "It earns profit on sales and has $1.20 of liquid assets per $1 of short-term debt",
+          "It earns profit on sales and has £1.20 of liquid assets per £1 of short-term debt",
           "It holds no inventory at all",
           "Its ROCE is 15.00%",
           "It cannot cover current liabilities"
@@ -13293,7 +13293,7 @@
           "start_sec": 48,
           "end_sec": 76,
           "visual_type": "interactive_graph_build",
-          "on_screen_title": "Inflation and Workforce Tiles",
+          "on_screen_title": "Inflation, Employment and Margin",
           "on_screen_labels": [
             "Inflation: average prices rise",
             "Index 100 to 105",
@@ -13350,7 +13350,7 @@
               }
             ]
           },
-          "voiceover_script": "Inflation means the average price level of goods and services rises over time. An index tile climbs from one hundred to one hundred five, so a hundred dollars buys less. Employment supports demand, but tight labour pushes wages up. Unemployment means willing workers cannot find jobs, weakening demand for bikes. Higher material costs squeeze margin unless Brambledon raises prices, which may cost sales in a competitive market.",
+          "voiceover_script": "Inflation means the average price level of goods and services rises over time. An index tile climbs from one hundred to one hundred five, so a hundred pounds buys less. Employment supports demand, but tight labour pushes wages up. Unemployment means willing workers cannot find jobs, weakening demand for bikes. Higher material costs squeeze margin unless Brambledon raises prices, which may cost sales in a competitive market.",
           "word_count": 67,
           "syllabus_concepts_tagged": [
             "inflation",
@@ -13369,7 +13369,7 @@
             "GDP: total annual output",
             "Real GDP rises in growth",
             "Recession: two negative quarters",
-            "Brambledon delays new line"
+            "Brambledon delays new frame line"
           ],
           "animation_directives": {
             "layout": "gauge_dial_with_quarter_bars",
@@ -13499,7 +13499,7 @@
           "visual_type": "flow_diagram",
           "on_screen_title": "Monetary Policy: The Rate Lever",
           "on_screen_labels": [
-            "Interest rate 3 percent to 7 percent",
+            "Interest rate 3% to 7%",
             "Borrowing costs rise",
             "Consumer spending falls",
             "Workshop plans postponed"
@@ -13888,9 +13888,9 @@
           "on_screen_title": "Private Cost Versus Social Cost",
           "on_screen_labels": [
             "External cost: third party harm",
-            "Treatment: $150,000",
-            "Harm to town: $400,000",
-            "Social cost: $550,000"
+            "Treatment: £150,000",
+            "Harm to town: £400,000",
+            "Social cost: £550,000"
           ],
           "animation_directives": {
             "layout": "split_screen_private_stack_plus_external_stack",
@@ -13940,7 +13940,7 @@
               }
             ]
           },
-          "voiceover_script": "External costs are costs imposed on a third party, independent of the original transaction. The plant pays one hundred fifty thousand dollars to treat waste water. Untreated discharge would impose four hundred thousand dollars of cleanup and health costs on the town. Social cost is private cost plus external cost: five hundred fifty thousand dollars. The price of cocoa does not include that damage, so the market overproduces it.",
+          "voiceover_script": "External costs are costs imposed on a third party, independent of the original transaction. The plant pays one hundred fifty thousand pounds to treat waste water. Untreated discharge would impose four hundred thousand pounds of cleanup and health costs on the town. Social cost is private cost plus external cost: five hundred fifty thousand pounds. The price of cocoa does not include that damage, so the market overproduces it.",
           "word_count": 69,
           "syllabus_concepts_tagged": [
             "External Costs",
@@ -13956,9 +13956,9 @@
           "on_screen_title": "Private Benefit Versus Social Benefit",
           "on_screen_labels": [
             "External benefit: third party gain",
-            "Productivity: $120,000",
-            "Community skills: $200,000",
-            "Social benefit: $320,000"
+            "Productivity: £120,000",
+            "Community skills: £200,000",
+            "Social benefit: £320,000"
           ],
           "animation_directives": {
             "layout": "split_screen_private_benefit_plus_external_benefit",
@@ -14004,7 +14004,7 @@
               }
             ]
           },
-          "voiceover_script": "External benefits are gains imposed on a third party, independent of the transaction. A training scheme gives Cocoa Grove one hundred twenty thousand dollars of extra productivity. It also gives the community two hundred thousand dollars of skills. Social benefit is private plus external, three hundred twenty thousand dollars. The firm gains too, because trained workers make fewer mistakes.",
+          "voiceover_script": "External benefits are gains imposed on a third party, independent of the transaction. A training scheme gives Cocoa Grove one hundred twenty thousand pounds of extra productivity. It also gives the community two hundred thousand pounds of skills. Social benefit is private plus external, three hundred twenty thousand pounds. The firm gains too, because trained workers make fewer mistakes.",
           "word_count": 59,
           "syllabus_concepts_tagged": [
             "External Benefits",
@@ -14087,10 +14087,10 @@
           "visual_type": "animated_scenario_hook",
           "on_screen_title": "Ethical Conflicts With Real Numbers",
           "on_screen_labels": [
-            "Wages $8 to $10 an hour",
-            "Extra wage bill $480,000 over 50 weeks",
-            "Cocoa $1,800 to $2,100 a tonne",
-            "Extra material cost $600,000"
+            "Wages £8 to £10 an hour",
+            "Extra wage bill £480,000 over 50 weeks",
+            "Cocoa £1,800 to £2,100 a tonne",
+            "Extra material cost £600,000"
           ],
           "animation_directives": {
             "layout": "two_cost_meters_side_by_side_with_worker_tiles",
@@ -14101,7 +14101,7 @@
                 "label": "Hourly wage counter",
                 "from_": 8,
                 "to": 10,
-                "prefix": "$",
+                "prefix": "£",
                 "color": "#C00000"
               },
               {
@@ -14116,7 +14116,7 @@
                 "label": "Cocoa price counter",
                 "from_": 1800,
                 "to": 2100,
-                "prefix": "$",
+                "prefix": "£",
                 "color": "#BF8F00"
               },
               {
@@ -14146,7 +14146,7 @@
               }
             ]
           },
-          "voiceover_script": "Ethical issues create conflicts. Wages here are eight dollars an hour; a fair wage is ten. For one hundred twenty workers on forty hour weeks across fifty working weeks, that adds four hundred eighty thousand dollars a year. Certified cocoa costs two thousand one hundred dollars a tonne instead of one thousand eight hundred, adding six hundred thousand dollars on two thousand tonnes. Cheaper inputs lift short term margin, but they may hide child labour and damage the co operative's reputation.",
+          "voiceover_script": "Ethical issues create conflicts. Wages here are eight pounds an hour; a fair wage is ten. For one hundred twenty workers on forty hour weeks across fifty working weeks, that adds four hundred eighty thousand pounds a year. Certified cocoa costs two thousand one hundred pounds a tonne instead of one thousand eight hundred, adding six hundred thousand pounds on two thousand tonnes. Cheaper inputs lift short term margin, but they may hide child labour and damage the co operative's reputation.",
           "word_count": 81,
           "syllabus_concepts_tagged": [
             "Ethical Issue",
@@ -14164,8 +14164,8 @@
           "on_screen_labels": [
             "Pressure group: collective action",
             "12,000 subscribers",
-            "8 percent of $5m sales lost",
-            "Loss of $400,000"
+            "8 percent of £5m sales lost",
+            "Loss of £400,000"
           ],
           "animation_directives": {
             "layout": "concentric_waves_hitting_firm_shield",
@@ -14221,7 +14221,7 @@
               }
             ]
           },
-          "voiceover_script": "A pressure group is people acting together to force businesses or governments to adopt policies. Campaign waves roll over Cocoa Grove on screen. Twelve thousand subscribers share a boycott call. If eight percent of five million dollars of sales is lost, that is four hundred thousand dollars. Firms can engage, publish transparent reports or change suppliers. Ignoring legitimate concerns can escalate reputational damage and invite legal action.",
+          "voiceover_script": "A pressure group is people acting together to force businesses or governments to adopt policies. Campaign waves roll over Cocoa Grove on screen. Twelve thousand subscribers share a boycott call. If eight percent of five million pounds of sales is lost, that is four hundred thousand pounds. Firms can engage, publish transparent reports or change suppliers. Ignoring legitimate concerns can escalate reputational damage and invite legal action.",
           "word_count": 67,
           "syllabus_concepts_tagged": [
             "Pressure Groups",
@@ -14382,8 +14382,8 @@
           "on_screen_title": "Apply It: Cheap Beans or Certified Beans",
           "on_screen_labels": [
             "Cheap supplier pollutes",
-            "Certified beans cost $300 more",
-            "Boycott risk $400,000",
+            "Certified beans cost £300 more",
+            "Boycott risk £400,000",
             "Pick a path, see effects"
           ],
           "animation_directives": {
@@ -14434,7 +14434,7 @@
               }
             ]
           },
-          "voiceover_script": "Apply the idea. Cocoa Grove can buy cheap beans from a supplier that pollutes, or certified beans that cost three hundred dollars more per tonne. Which choice protects profit and which protects the brand? On screen, two paths split into cost and reputation tiles. Pick one, then see the downstream effects. A boycott could erase four hundred thousand dollars of sales, while the premium line keeps loyal buyers.",
+          "voiceover_script": "Apply the idea. Cocoa Grove can buy cheap beans from a supplier that pollutes, or certified beans that cost three hundred pounds more per tonne. Which choice protects profit and which protects the brand? On screen, two paths split into cost and reputation tiles. Pick one, then see the downstream effects. A boycott could erase four hundred thousand pounds of sales, while the premium line keeps loyal buyers.",
           "word_count": 68,
           "syllabus_concepts_tagged": [
             "supplier choice",
@@ -14445,7 +14445,7 @@
         }
       ],
       "end_of_video_recap_quiz": {
-        "question": "Cocoa Grove can save $600,000 by using a polluting supplier. A boycott may erase $400,000 of sales. What is the best justification for staying certified?",
+        "question": "Cocoa Grove can save £600,000 by using a polluting supplier. A boycott may erase £400,000 of sales. What is the best justification for staying certified?",
         "options": [
           "Reputation and licence protection can outweigh the short term saving",
           "Certified cocoa always lowers the immediate material bill",
@@ -14453,7 +14453,7 @@
           "External costs are always paid by the supplier alone"
         ],
         "correct_index": 0,
-        "visual_explanation": "Two supplier paths split. The cheap path shows a green $600,000 saving tile then a red $400,000 boycott wave, while the certified path keeps the premium lane and clean river tile lit. The balance icon tips toward the certified path."
+        "visual_explanation": "Two supplier paths split. The cheap path shows a green £600,000 saving tile then a red £400,000 boycott wave, while the certified path keeps the premium lane and clean river tile lit. The balance icon tips toward the certified path."
       },
       "audits": {
         "syllabus": "APPROVED_BY_SYL_AUD",
@@ -14617,8 +14617,8 @@
           "on_screen_labels": [
             "Vantara Devices parent",
             "Vantara Assembly Works",
-            "$2m capital flows down",
-            "$600,000 profit returns"
+            "£2m capital flows down",
+            "£600,000 profit returns"
           ],
           "animation_directives": {
             "layout": "org_chart_with_bidirectional_capital_flow",
@@ -14674,7 +14674,7 @@
               }
             ]
           },
-          "voiceover_script": "Now watch Vantara Devices, a multinational with operations in more than one country. Its parent sends two million dollars of capital to Vantara Assembly Works. The subsidiary creates one hundred fifty jobs and earns five million dollars of exports. Six hundred thousand dollars of profit flows back to the parent. Host countries gain investment, jobs and choice, but face competition and profit repatriation and pressure on local firms.",
+          "voiceover_script": "Now watch Vantara Devices, a multinational with operations in more than one country. Its parent sends two million pounds of capital to Vantara Assembly Works. The subsidiary creates one hundred fifty jobs and earns five million pounds of exports. Six hundred thousand pounds of profit flows back to the parent. Host countries gain investment, jobs and choice, but face competition and profit repatriation and pressure on local firms.",
           "word_count": 68,
           "syllabus_concepts_tagged": [
             "Multinational Companies (MNCs)",
@@ -14689,9 +14689,9 @@
           "visual_type": "formula_substitution",
           "on_screen_title": "Worked Conversion: Dollars and Pounds",
           "on_screen_labels": [
-            "$1 buys 0.75 pounds",
-            "$400 order costs 300 pounds",
-            "300 pound order costs $400",
+            "$1 = £0.75",
+            "$400 order costs £300",
+            "£300 order costs $400",
             "Cards flip both ways"
           ],
           "animation_directives": {
@@ -14706,7 +14706,7 @@
               {
                 "type": "currency_card",
                 "id": "usd",
-                "label": "400 dollar card",
+                "label": "400 pound card",
                 "color": "#548235"
               },
               {
@@ -14730,7 +14730,7 @@
               },
               {
                 "at_sec": 85,
-                "directive": "400 dollar card enters"
+                "directive": "400 pound card enters"
               },
               {
                 "at_sec": 94,
@@ -14760,7 +14760,7 @@
           "on_screen_labels": [
             "Dollar depreciates to 0.60 pounds",
             "Pound appreciates",
-            "Export now costs $500",
+            "Export now costs £500",
             "Import now costs 240 pounds"
           ],
           "animation_directives": {
@@ -14864,7 +14864,7 @@
             "visual_beats": [
               {
                 "at_sec": 132,
-                "directive": "400 dollar component reaches gate"
+                "directive": "400 pound component reaches gate"
               },
               {
                 "at_sec": 141,
@@ -14872,7 +14872,7 @@
               },
               {
                 "at_sec": 150,
-                "directive": "Funnel adds 40 dollars"
+                "directive": "Funnel adds 40 pounds"
               },
               {
                 "at_sec": 160,
@@ -14880,7 +14880,7 @@
               }
             ]
           },
-          "voiceover_script": "A tariff is a tax put on imported goods entering the country. Here a border gate adds a ten percent tariff to a four hundred dollar component. That is forty dollars, so the landed cost becomes four hundred forty dollars. At one dollar to seventy five pence, Northstar pays three hundred thirty pounds instead of three hundred. The gate closes on cheap inputs and opens for local rivals.",
+          "voiceover_script": "A tariff is a tax put on imported goods entering the country. Here a border gate adds a ten percent tariff to a four hundred pound component. That is forty pounds, so the landed cost becomes four hundred forty pounds. At one pound to seventy five pence, Northstar pays three hundred thirty pounds instead of three hundred. The gate closes on cheap inputs and opens for local rivals.",
           "word_count": 68,
           "syllabus_concepts_tagged": [
             "Import Tariff",
@@ -15035,9 +15035,9 @@
           "visual_type": "recap_quiz",
           "on_screen_title": "Apply It: Recalculate the Bill",
           "on_screen_labels": [
-            "$1 buys 0.75 pounds",
-            "Then $1 buys 0.60 pounds",
-            "$400 bill in pounds?",
+            "£1 buys 0.75 pounds",
+            "Then £1 buys 0.60 pounds",
+            "£400 bill in pounds?",
             "Exports dearer or cheaper?"
           ],
           "animation_directives": {
@@ -15101,10 +15101,10 @@
       "end_of_video_recap_quiz": {
         "question": "At $1 = 0.75 pounds a British importing firm owes $400. If the dollar depreciates to $1 = 0.60 pounds, what happens to the bill in pounds and to British exports sold to America?",
         "options": [
-          "The bill falls to 240 pounds and exports become dearer in dollars",
-          "The bill rises to 500 pounds and exports become cheaper in dollars",
+          "The bill falls to 240 pounds and exports become dearer in pounds",
+          "The bill rises to 500 pounds and exports become cheaper in pounds",
           "The bill stays at 400 pounds because rates do not affect trade",
-          "The bill falls to 240 pounds and exports become cheaper in dollars"
+          "The bill falls to 240 pounds and exports become cheaper in pounds"
         ],
         "correct_index": 0,
         "visual_explanation": "The rate card flips from 0.75 to 0.60, the 400 dollar bill tile shrinks from 300 to 240 pounds, and the export arrow rises from 400 to 500 dollars while the import arrow falls."

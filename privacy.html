@@ -8,9 +8,9 @@
   <meta name="theme-color" content="#132c27">
   <title>Privacy notice | Fresh</title>
   <link rel="icon" href="fresh.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="gis-points.css?v=5">
+  <link rel="stylesheet" href="gis-points.css?v=6">
   <link rel="stylesheet" href="privacy.css?v=4">
-  <script defer src="gis-points.js?v=8"></script>
+  <script defer src="gis-points.js?v=9"></script>
   <script defer src="privacy.js?v=2"></script>
 </head>
 <body class="privacy-body">
@@ -33,8 +33,8 @@
       <div class="privacy-intro-copy">
         <p class="eyebrow"><span aria-hidden="true"></span>Privacy &amp; your data</p>
         <h1>Privacy <em>notice</em></h1>
-        <p class="privacy-lead">Fresh has no accounts, no analytics and no cookies. Your progress stays in the browser you use, and the optional AI marking runs on your own device.</p>
-        <small>Last updated <time datetime="2026-12-01">1 December 2026</time></small>
+        <p class="privacy-lead">Fresh has no accounts and no cookies, and it only counts page visits anonymously. Your progress stays in the browser you use, and the optional AI marking runs on your own device.</p>
+        <small>Last updated <time datetime="2026-12-02">2 December 2026</time></small>
       </div>
       <aside class="privacy-summary" aria-labelledby="summary-title">
         <h2 id="summary-title">The short version</h2>
@@ -42,7 +42,7 @@
           <li><a href="#about"><b>No account</b><span>You don’t sign in or give your name to use Fresh.</span></a></li>
           <li><a href="#progress"><b>Saved on your device</b><span>Progress, drafts and settings stay in your browser. The Fresh team can’t see them.</span></a></li>
           <li><a href="#ai"><b>AI runs on your device</b><span>Model files download once. Your answers are marked in your browser and not sent anywhere.</span></a></li>
-          <li><a href="#services"><b>No tracking</b><span>No analytics, no ads and no cookies. GitHub Pages hosts the site.</span></a></li>
+          <li><a href="#services"><b>No tracking</b><span>Anonymous visit counts only. No ads and no cookies. GitHub Pages hosts the site.</span></a></li>
           <li><a href="#questions"><b>Contact by Google Form</b><span>Add an email only if you want a reply.</span></a></li>
           <li><a href="#controls"><b>You’re in control</b><span>Clear the site’s data in your browser to delete everything.</span></a></li>
         </ul>
@@ -89,7 +89,8 @@
             <li><strong>Your writing</strong>Drafts of written answers in Business, Economics, English, Literature, History, Computer Science and Design &amp; Technology. Also your notes in Biology and Physics, your own Biology flashcards, and Quilio homework answers. Design &amp; Technology sketches and photos are kept in IndexedDB.</li>
             <li><strong>Settings</strong>Things like light or dark theme, captions, voice on or off, text size, music and the layout you picked.</li>
             <li><strong>GIS Points</strong>One shared balance across every subject: your total, totals by subject, the last 20 activities and which rewards you’ve already claimed. These are in-site revision rewards only.</li>
-            <li><strong>Freshly, the site helper</strong>Your last 40 chat messages, whether Freshly’s AI is on, and a copy of Freshly’s help index so it works offline. “Start a new chat” clears the saved messages.</li>
+            <li><strong>Freshly, the site helper</strong>Your last 40 chat messages (on Quilio Chemistry pages this includes the chemistry questions you ask Freshly, which is now Quilio’s Chemistry Tutor), whether Freshly’s AI is on, and a copy of Freshly’s help index so it works offline. “Start a new chat” clears the saved messages.</li>
+            <li><strong>Design &amp; Technology share links</strong>Blueprint can make a link to move your progress to another device, a friend card link, or a class link. These links carry your progress or the name you chose, so anyone you send one to can see it. Nothing is sent until you share a link yourself.</li>
             <li><strong>Intro animations</strong>Beyond, Quilio Chemistry, Biology, Mathematics, Physics and Design &amp; Technology play their intro once per visit. A small “already seen” note is kept in session storage, which your browser clears when you close the tab.</li>
             <li><strong>Downloaded AI models</strong>If you download an AI marker or Freshly’s AI, the model files are kept in Cache Storage (or the AI library’s own browser storage) so you only download them once. See <a href="#ai">AI on your device</a>.</li>
             <li><strong>Files for offline use</strong>MathQuest, Vertex Maths and Business Studies use a service worker to keep copies of their own pages and files, so they load faster and work offline.</li>
@@ -106,6 +107,7 @@
             <li><strong>Chemistry AI marking.</strong> When the Site AI is downloaded, Quilio Chemistry checks written answers on your device and says so before each practice. Your answers are not sent anywhere; without the download, answers are marked instantly by keywords.</li>
             <li><strong>Economics marker.</strong> About 530 MB. The model comes from Fresh’s own GitHub repository (raw.githubusercontent.com) and the software from jsDelivr. It is saved in Cache Storage. A second, smaller model that checks meaning (about 96 MB) comes from Hugging Face. The Practice panel has a “Download local AI” button and a button to remove it. On the revision pages, pressing Mark can start the download if the model isn’t saved yet. Marking a drawn or photographed diagram uses a separate vision model through the WebLLM library, which needs WebGPU.</li>
             <li><strong>Business Studies marker.</strong> About 640 MB. The model comes from Hugging Face and the software from jsDelivr. It is saved in Cache Storage. On a laptop or desktop that can run it, the practice pages start this download in the background, unless Data Saver is on or you chose the Instant Examiner. On a phone or tablet, it loads by itself only if it is already saved. Instant marking works without it.</li>
+            <li><strong>English Language and Literature photo import.</strong> If you choose to read a photo, your browser downloads the photo reader and its models from Fresh. The optional handwriting retry downloads a second reader from Fresh. Both read the photo on your device. Optional OCR corrections use the Literature marking model on that same device. Fresh saves the text only if you add it to your response.</li>
             <li><strong>Other subjects.</strong> The Literature Study Desk (about 1.1 GB) downloads a model from Hugging Face when you first press its AI button. English Language, History and Computer Science use the WebLLM library, which downloads its standard models when you first ask for marking.</li>
           </ul>
           <p>When your browser downloads these files, the hosts (Hugging Face, jsDelivr and GitHub) see an ordinary file request, including your IP address. These requests don’t contain your answer.</p>
@@ -149,17 +151,18 @@
             <li>Answers are saved only in the student’s browser.</li>
             <li>Students hand in a screenshot of their report through the school’s usual channel, such as Google Classroom.</li>
             <li>Quilio has no server or database. A teacher’s list of homework is kept in the teacher’s own browser.</li>
+            <li>During homework the Chemistry Tutor, which is now part of Freshly, follows the teacher’s choice: it is off, or it gives hints only. It is always off during the Level Test.</li>
           </ul>
         </section>
 
         <section aria-labelledby="services">
           <h2 id="services">Hosting and outside services</h2>
-          <p><strong>Fresh has no analytics, no advertising and no tracking scripts, and it doesn’t set cookies.</strong> When your browser asks another service for a file, that service can see connection information such as your IP address and browser type. Each service manages its own logs.</p>
+          <p><strong>Fresh has no advertising and no tracking scripts, and it doesn’t set cookies.</strong> To see which pages are used, Fresh counts page visits with <a href="https://www.goatcounter.com/">GoatCounter</a>. It records the page address, the site you came from, your browser, screen size and approximate country. It does not use cookies, does not store your IP address and cannot identify you. When your browser asks another service for a file, that service can see connection information such as your IP address and browser type. Each service manages its own logs.</p>
           <ul class="privacy-list privacy-services">
             <li><strong>Hosting.</strong> GitHub Pages delivers every page and file of Fresh, including the recorded narration. GitHub may log visitors’ IP addresses and request details. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages data collection</a></li>
             <li><strong>Fonts and sounds.</strong> Business Studies, the Literature Study Desk and Since 1958 load fonts from Google Fonts. The optional background sounds in the Business Studies study space play from Google. <a href="https://policies.google.com/privacy">Google privacy policy</a></li>
             <li><strong>AI files.</strong> Only when you use an AI feature, model files and software come from Hugging Face, jsDelivr and GitHub. <a href="https://huggingface.co/privacy">Hugging Face privacy policy</a> · <a href="https://www.jsdelivr.com/terms/privacy-policy">jsDelivr privacy policy</a> · <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a></li>
-            <li><strong>Pictures and links.</strong> The History page shows one picture from Wikimedia Commons. An older Design &amp; Technology page may fetch a 3D library from cdnjs if its own copy doesn’t load. Links to past papers, videos and other sites only connect when you open them, and then that site’s privacy policy applies.</li>
+            <li><strong>Pictures and links.</strong> The History page shows one picture from Wikimedia Commons. Links to past papers, videos and other sites only connect when you open them, and then that site’s privacy policy applies.</li>
             <li><strong>Google Forms.</strong> Contact and feedback forms open on Google Forms. See <a href="#questions">Contact us</a>.</li>
           </ul>
           <p>These services may handle connection data outside Malaysia. Their privacy policies explain where and for how long.</p>
@@ -189,7 +192,7 @@
 
         <section aria-labelledby="questions">
           <h2 id="questions">Contact us</h2>
-          <p>The Fresh team can only be contacted through Google Forms: one for each subject and one general form. You can find them all on the <a href="contacts.html#subjects">contact page</a>.</p>
+          <p>The Fresh team can only be contacted through Google Forms: 17 in all, one for each subject and one general form. You can find them all on the <a href="contacts.html#subjects">contact page</a>.</p>
           <ul class="privacy-list privacy-checks">
             <li>Each form asks for the topic, which page, and your message.</li>
             <li>Adding your email is optional. Only add it if you want a reply.</li>
@@ -213,7 +216,7 @@
 
         <section aria-labelledby="changes">
           <h2 id="changes">Changes to this notice</h2>
-          <p>When Fresh changes what it stores or which services it uses, we update this page and the “Last updated” date at the top. This version was last updated on <time datetime="2026-12-01">1 December 2026</time>.</p>
+          <p>When Fresh changes what it stores or which services it uses, we update this page and the “Last updated” date at the top. This version was last updated on <time datetime="2026-12-02">2 December 2026</time>.</p>
         </section>
       </div>
     </section>
@@ -236,7 +239,7 @@
           <tr role="row"><th scope="row" role="rowheader">Business AI notice</th><td role="cell">Counts of pasted versus typed characters and the typing rate are held in a <code>WeakMap</code> in page memory for the current visit only. The note is display-only and never affects the score.</td></tr>
           <tr role="row"><th scope="row" role="rowheader">PyQuest and Firebase</th><td role="cell">The Firebase modules (auth, cloud progress, leaderboard, help desk, social) are inactive. <code>firebase-config.js</code> is empty, the local edition is forced on, and the page CSP is <code>connect-src 'self'</code>. The optional remote AI hint endpoints are disabled in the same way.</td></tr>
           <tr role="row"><th scope="row" role="rowheader">Quilio homework</th><td role="cell">Homework is encoded in the link. Students give no name and hand in a screenshot through the school’s own LMS. The optional Google Apps Script results hand-in is not configured (<code>QUILIO_SYNC</code> is empty), so Quilio makes no network requests for homework.</td></tr>
-          <tr role="row"><th scope="row" role="rowheader">Third parties</th><td role="cell">GitHub Pages (hosting). Google Fonts (Business Studies, Literature Study Desk, Since 1958). Google-hosted ambient sounds (an optional Business feature). Wikimedia Commons (one History image). Hugging Face, jsDelivr and GitHub (AI files on use). cdnjs (fallback on one older Design &amp; Technology page). Google Forms (contact). No analytics, advertising or tracking scripts.</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Third parties</th><td role="cell">GitHub Pages (hosting). Google Fonts (Business Studies, Literature Study Desk, Since 1958). Google-hosted ambient sounds (an optional Business feature). Wikimedia Commons (one History image). Hugging Face, jsDelivr and GitHub (AI files on use). Google Forms (contact). GoatCounter (anonymous page-visit counts, no cookies). No advertising or tracking scripts.</td></tr>
           <tr role="row"><th scope="row" role="rowheader">Cookies</th><td role="cell">Fresh sets no cookies. An older Business Studies build only reads and deletes legacy <code>ecbiz_*</code> cookies, moving them into <code>localStorage</code>.</td></tr>
           <tr role="row"><th scope="row" role="rowheader">Speech</th><td role="cell">Recorded narration is served from the site. Other narration uses <code>speechSynthesis</code>. Where a page prefers an online or “Natural” voice, the browser vendor may process the lesson text. Student answers are not spoken to a remote service.</td></tr>
           <tr role="row"><th scope="row" role="rowheader">Contact</th><td role="cell">Contact is by Google Forms only: one per subject plus a general form. The fields are topic, page, message and an optional email for replies. Responses go to the Fresh team’s Google account and are used only to fix mistakes and reply.</td></tr>

@@ -1,0 +1,83 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: timgm6mb
+Source: https://github.com/musescore/musescore-old/commit/90c33ef9d87b3f5ff92efd3b07d89eb455fb1fef
+
+Files: TimGM6mb.sf2
+Copyright: 2004 Tim Brechbill <https://www.timbrechbill.com>
+  2010 David Bolton <davidkbolton@gmail.com>
+License: GPL-2
+ This package is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License version 2.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ You should have received a copy of the GNU General Public License
+ along with this program. If not, see <https://www.gnu.org/licenses/>
+ .
+ On Debian systems, the complete text of the GNU General
+ Public License version 2 can be found in "/usr/share/common-licenses/GPL-2".
+Comment:
+ Thomas • Dec 6, 2009 - 16:51
+ Tim came back to me with some more information about the soundfont: "I created
+ some of the samples myself and all others are either public domain or fall
+ under the terms of the GNU General Public License." For me this is enough to
+ add his soundfont to the repository.
+ <https://musescore.org/en/node/1463#comment-9168>
+
+Files: debian/*
+Copyright: 2015 Toby Smithe <tsmithe@ubuntu.com>
+  2015 Tiago Bortoletto Vaz <tiago@debian.org>
+  2015-2020 Fabian Greffrath <fabian@debian.org>
+License: GPL-3+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ You should have received a copy of the GNU General Public License
+ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ .
+ On Debian systems, the full text of the GNU General Public
+ License version 2 can be found in the file
+ `/usr/share/common-licenses/GPL-3'.
+
+Score Room recorded examples and playback samples
+University of Iowa Electronic Music Studios, Musical Instrument Samples, Lawrence Fritts
+https://theremin.music.uiowa.edu/MIS.html
+Recorded piano and percussion samples support the theory tools, and recorded notes support gallery examples and some ensemble parts.
+Changes include trimming, sequencing, normalising, transposing note samples for playback, and MP3 encoding.
+
+Bach, Italian Concerto BWV 971, first movement — Martha Goldstein, harpsichord.
+https://commons.wikimedia.org/wiki/File:Johann_Sebastian_Bach_-_Italian_Concerto_-_F_Major_-_1st_movement.ogg
+Mozart, Eine kleine Nachtmusik, first movement — Advent Chamber Orchestra.
+https://commons.wikimedia.org/wiki/File:Mozart_-_Eine_kleine_Nachtmusik_-_1._Allegro.ogg
+Each 48-second excerpt was trimmed, faded, normalised and encoded as MP3, under CC BY-SA 2.0.
+https://creativecommons.org/licenses/by-sa/2.0/
+
+Smetana, Vltava — Musopen Symphony Orchestra.
+52-second excerpt, trimmed, faded, normalised and encoded as MP3 under CC0.
+https://commons.wikimedia.org/wiki/File:Smetana,_M%C3%A1_vlast_-_Vltava_-_The_Moldau.ogg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Bandoneón — Poniol60. Oud — Houssem Bettaibi.
+https://commons.wikimedia.org/wiki/File:Bandone%C3%B3n.ogg
+https://commons.wikimedia.org/wiki/File:OUD.ogg
+Audio normalised, faded and encoded as MP3 under CC BY-SA 3.0. Oud excerpt trimmed.
+https://creativecommons.org/licenses/by-sa/3.0/
+
+Imdad Khan, Rāga Sohini (1904) — historical public-domain recording. Trimmed, faded, normalised, encoded.
+https://commons.wikimedia.org/wiki/File:Sohini_Qawwali.ogg
+https://creativecommons.org/publicdomain/mark/1.0/
+
+Èrquán Yìngyuè, composed by Abing, performed by Zhang Peijian, recording credited to David290.
+42-second excerpt, trimmed, faded, normalised and encoded as MP3 under CC BY-SA 4.0.
+https://commons.wikimedia.org/wiki/File:%E4%BA%8C%E6%B3%89%E6%98%A0%E6%9C%88.ogg
+https://creativecommons.org/licenses/by-sa/4.0/

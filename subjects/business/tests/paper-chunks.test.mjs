@@ -191,23 +191,48 @@ function makePracticeHarness(saved) {
 
 const flush = async () => { for (let i = 0; i < 8; i++) await new Promise(r => setImmediate(r)); };
 
-test('study site loads a Paper 1 chunk only, then prefetches the next near its end', async () => {
+test('study site loads every Paper 1 chunk that holds the section, then prefetches the next near its end', async () => {
   const p1 = readJSON('data/paper1-index.json');
-  const local = p1.unit_positions['1'].findIndex(g => g >= p1.sections[0].end - 10);
+  const unit = p1.unit_positions['1'];
+  const local = unit.findIndex(g => g >= p1.sections[0].end - 10);
   const h = makePracticeHarness({ 'biz.pr': JSON.stringify({ unit: '1', at: { 'p1-1': local } }) });
   const resp = await h.api.lazyBank(1);
   assert.equal(resp.ok, true, `fetched: ${h.fetched.join(', ')}`);
   const bank = await resp.json();
   await flush();
   const chunkFetches = h.fetched.filter(u => /paper1-section-\d+\.json/.test(u));
-  assert.equal(chunkFetches.length, 1, 'exactly one Paper 1 chunk is fetched initially');
+  /* Section 1's 1,000 cases are spread over ~20 of the 60 chunks: loading only
+     chunk 1 is what made the page say "Case 1 of 17". */
+  const needed = new Set(unit.map(g => Math.ceil(g / p1.chunkSize)));
+  assert.equal(chunkFetches.length, needed.size,
+    `every chunk holding a Section 1 case is fetched (${needed.size} of ${p1.sections.length})`);
+  assert.ok(chunkFetches.length > 1 && chunkFetches.length < p1.sections.length,
+    'more than one chunk, but never the whole bank');
   assert.equal(bank.total, 6000);
-  assert.equal(bank.length, 100, 'the lazy bank holds only the current chunk');
-  assert.equal(bank.filter(() => true).length, 100, 'array-like filter still works');
+  /* The count comes from the data, not from a literal: 1,000 cases in Section 1. */
+  assert.equal(bank.caseCount('1'), unit.length);
+  assert.equal(bank.length, needed.size * p1.chunkSize,
+    'the lazy bank holds the loaded chunks (and nothing else)');
+  const inUnit = bank.filter(s => String(s.unit).startsWith('Unit 1:'));
+  assert.equal(inUnit.length, unit.length, 'every Section 1 case is loaded and filtered');
   await flush();
   assert.ok(h.fetched.some(u => /paper1-section-2\.json/.test(u)),
     'within 10 cases of the chunk end, the next chunk is prefetched');
   assert.ok(!h.fetched.some(u => /paper1\.json/.test(u)), 'the monolithic bank is never fetched');
+});
+
+test('study site maps a section index to the right global case', async () => {
+  const p1 = readJSON('data/paper1-index.json');
+  const h = makePracticeHarness({ 'biz.pr': JSON.stringify({ unit: '1', at: {} }) });
+  const resp = await h.api.lazyBank(1);
+  const bank = await resp.json();
+  assert.equal(bank.globalCase('1', 0), p1.unit_positions['1'][0]);
+  assert.equal(bank.globalCase('1', 999), p1.unit_positions['1'][999]);
+  const first = await bank.caseAt('1', 0);
+  const last = await bank.caseAt('1', 999);
+  assert.ok(first && first.scenario_id, 'the first case of the section loads');
+  assert.ok(last && last.scenario_id, 'the last case of the section loads, not a clamped 17th');
+  assert.notEqual(first.scenario_id, last.scenario_id);
 });
 
 test('study site loads a Paper 2 chunk only, then prefetches the next near its end', async () => {

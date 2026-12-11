@@ -1,10 +1,14 @@
+import { renderQuestionPrompt } from './question-parts.mjs';
 import { groupedQuestions, setupClearWriting, setupNewQuestion } from './question-controls.mjs?v=question-bank';
-import { countWords, papers, rubricVersion, tasks } from './practice.mjs?v=section-bank';
-import { setupLearningTools, updateMetrics } from './learning.mjs?v=studio-light';
+import { countWords, papers, rubricVersion, tasks } from './practice.mjs?v=q1-bank';
+import { setupLearningTools, setupNotebook, setupReadingLab, updateMetrics } from './learning.mjs?v=notebook-followup';
 import { read, write as writeStorage } from './storage.mjs';
-import { setupWorkshop } from './workshop.mjs?v=question-bank';
-import { setupTechniqueQuiz } from './technique-quiz.mjs?v=technique1';
+import { setupWorkshop } from './workshop.mjs?v=notebook-followup';
+import { setupTechniqueQuiz } from './technique-quiz.mjs?v=single-mcq';
+import { wireSectionQuiz } from './section-quiz.mjs?v=integrated';
 import { readAttempt, timeRemaining } from './exam.mjs';
+import { mountSelfMark } from './self-mark.mjs';
+import { mountPaperMocks } from './paper-mocks.mjs?v=paper-catalogue';
 
 const get = id => document.getElementById(id);
 const select = get('task');
@@ -19,19 +23,17 @@ let remaining;
 let deadline;
 let interval;
 let attempt;
+let notebook;
+
+const photoPanel = get('desk-photo-import');
+const photoButton = get('desk-photo');
+photoPanel.innerHTML = AnswerPhotoImport.markup('desk-ocr');
+const resetPhoto = AnswerPhotoImport.wire(photoPanel, photoButton, editor, () => attempt ?? task);
+photoButton.hidden = false;
+window.addEventListener('hashchange', resetPhoto);
 
 function write(key, value, messageTarget = storage) {
   writeStorage(key, value, messageTarget);
-}
-
-const legacyToolPages = {
-  '#reading-lab': 'english-reading-lab.html',
-  '#notebook': 'english-mistake-notebook.html',
-};
-
-function redirectLegacyTool() {
-  const page = legacyToolPages[location.hash];
-  if (page && !examActive()) location.replace(page + location.search);
 }
 
 groupedQuestions(select, tasks, exercise => [
@@ -39,6 +41,8 @@ groupedQuestions(select, tasks, exercise => [
   exercise.id,
   exercise.group ? exercise.title : exercise.number + ' · ' + exercise.title,
 ]);
+
+const showSelfMark = mountSelfMark(get('self-mark-checks'), editor, read, write);
 
 function updateWords() {
   const count = countWords(editor.value);
@@ -108,7 +112,10 @@ function showDeskPane(pane) {
 }
 
 for (const button of deskButtons) {
-  button.addEventListener('click', () => showDeskPane(button.dataset.deskPane));
+  button.addEventListener('click', () => {
+    if (button.dataset.deskPane === 'write') focusDeskEditor();
+    else showDeskPane('source');
+  });
 }
 showDeskPane('source');
 deskSwitch.hidden = false;
@@ -118,18 +125,40 @@ function focusDeskEditor() {
   editor.focus();
 }
 
+const practiceEvidence = get('practice-evidence');
+const practiceEvidenceHost = get('practice-evidence-host');
+let evidenceGeneration = 0;
+async function refreshPracticeEvidence() {
+  const revision = ++evidenceGeneration;
+  practiceEvidenceHost.replaceChildren();
+  const available = Boolean(task?.source) && !examActive();
+  practiceEvidence.hidden = !available;
+  if (!available || !practiceEvidence.open) return;
+  try {
+    const { evidenceDesk } = await import('../../study-workspaces/evidence.mjs?v=numbered-lines');
+    if (revision !== evidenceGeneration) return;
+    evidenceDesk({
+      subject: 'language', id: 'editor-' + task.id, mode: 'sentence',
+      sources: [{ id: 'A', title: task.title + ' · original practice passage', text: task.source }],
+      mount: practiceEvidenceHost, existingDraft: editor
+    });
+  } catch {
+    if (revision === evidenceGeneration) practiceEvidenceHost.textContent = 'Annotations could not load. You can still use the source and write your answer.';
+  }
+}
+practiceEvidence.addEventListener('toggle', refreshPracticeEvidence);
+
 function showTask() {
   task = tasks.find(item => item.id === select.value) ?? tasks[0];
-  const notebookQuery = new URLSearchParams({ task:task.id });
-  for (const link of document.querySelectorAll('[data-studio-notebook]')) link.search = notebookQuery;
   get('task-title').textContent = task.title;
   get('task-meta').textContent = (task.paper === 'p1' ? 'Paper 1' : 'Paper 2') + ' · Question ' + task.number + ' · ' + task.marks + ' practice marks';
-  get('prompt').textContent = task.prompt;
+  renderQuestionPrompt(get('prompt'), task.prompt);
   get('task-objectives').textContent = 'Assessment objectives · ' + task.objectives.join(', ');
   get('rubric-version').textContent = rubricVersion;
   get('specimen-scheme').href = papers.find(paper => paper.id === task.paper).markScheme;
   get('source-panel').hidden = !task.source;
   get('source').textContent = task.source ?? '';
+  refreshPracticeEvidence();
   editor.value = attempt?.answer ?? read('draft:' + task.id) ?? '';
   storage.textContent = editor.value ? 'Draft restored' : '';
   get('example').textContent = task.example;
@@ -318,6 +347,7 @@ function requestAI(mode) {
         appendText(item,'strong',name+' · '+mark+'/'+max);
         appendText(item,'p',comment);
         if (evidence) appendText(item,'blockquote',evidence);
+        notebook.addFeedbackAction(item, task, { name, evidence, comment, nextStep });
         destination.append(item);
       }
       appendText(destination,'p','Next step · '+nextStep);
@@ -343,11 +373,13 @@ function showAttempt() {
   stopTimer();
   const active = examActive();
   document.documentElement.toggleAttribute('data-exam-active', active);
-  showStudioView();
   select.disabled = Boolean(attempt);
   get('desk-new-question').disabled = select.disabled;
   editor.readOnly = Boolean(attempt && !active);
+  get('response-label').textContent = editor.readOnly ? 'Submitted response · read only' : 'Your response';
+  resetPhoto();
   get('desk-clear').disabled = editor.readOnly;
+  showSelfMark(task, attempt);
   editor.spellcheck = !attempt;
   editor.setAttribute('autocorrect', attempt ? 'off' : 'on');
   get('exam-start').hidden = Boolean(attempt);
@@ -360,7 +392,7 @@ function showAttempt() {
     ? 'Timed attempt in progress. Submit it to unlock examples and feedback.'
     : attempt
       ? 'Attempt submitted. Review your response or return to your saved practice draft.'
-      : 'Exam-style attempts start with a blank answer and a running timer. Your practice draft is kept.';
+      : 'Timed question attempts start with a blank answer. Your practice draft is kept.';
   if (active) {
     deadline = attempt.endsAt;
     interval = setInterval(updateClock, 250);
@@ -382,6 +414,7 @@ function submitAttempt() {
 }
 
 get('exam-start').addEventListener('click', () => {
+  if (document.documentElement.hasAttribute('data-paper-active')) return;
   write('last-practice', task.id, null);
   attempt = { task:task.id, answer:'', endsAt:Date.now() + task.timing * 60_000, submittedAt:null };
   get('analysis').open = false;
@@ -423,35 +456,36 @@ function showAttemptList() {
   }
 }
 
-attempt = readAttempt(read('active-attempt'), tasks);
-redirectLegacyTool();
-const initialTask = attempt?.task ?? new URLSearchParams(location.search).get('task');
+const savedAttempt = readAttempt(read('active-attempt'), tasks);
+if (savedAttempt?.submittedAt === null) {
+  if (timeRemaining(savedAttempt.endsAt)) attempt = savedAttempt;
+  else write('submitted:' + savedAttempt.task, JSON.stringify({...savedAttempt, submittedAt:savedAttempt.endsAt}), null);
+}
+if (savedAttempt && !attempt) write('active-attempt', 'null', null);
+const query = new URLSearchParams(location.search);
+const initialTask = attempt?.task ?? query.get('task') ?? (location.hash === '#notebook' ? read('last-practice') : null);
 if (tasks.some(item => item.id === initialTask)) select.value = initialTask;
 showTask();
 setupLearningTools({ read, write });
 setupWorkshop(read, write);
 setupTechniqueQuiz({read,write});
+wireSectionQuiz(get('mcq-bank'),'language',query.get('section'),'mcq-');
+setupReadingLab(read, write);
+notebook = setupNotebook(read, write, () => task.id);
+mountPaperMocks(get('paper-mock-app'), read, write, examActive);
 
-function showStudioView() {
-  const main = get('main');
-  const panels = Array.from(main.querySelectorAll(':scope > section'));
-  const target = get(location.hash.slice(1));
-  const requested = panels.find(panel => panel.contains(target));
-  const active = examActive() ? get('practice') : requested ?? get('reading-room');
-
-  for (const panel of panels) panel.hidden = panel !== active;
-  for (const link of document.querySelectorAll('.studio-header-nav a')) {
-    if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'page');
-    else link.removeAttribute('aria-current');
-  }
-  return active.contains(target) ? target : null;
-}
-
-window.addEventListener('hashchange', () => {
-  redirectLegacyTool();
-  const target = showStudioView();
-  if (target && !target.matches('main > section')) target.scrollIntoView();
-  else window.scrollTo(0, 0);
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href]');
+  if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey ||
+      event.ctrlKey || event.shiftKey || event.altKey) return;
+  const url = new URL(link.href);
+  if (url.origin !== location.origin || url.pathname !== location.pathname || url.hash !== '#practice') return;
+  const requested = url.searchParams.get('task');
+  if (!tasks.some(item => item.id === requested)) return;
+  event.preventDefault();
+  if (attempt) return;
+  select.value = requested;
+  select.dispatchEvent(new Event('change'));
+  history.replaceState(null, '', url.pathname + url.search + location.hash);
+  if (location.hash !== url.hash) location.hash = url.hash;
 });
-const initialTarget = showStudioView();
-if (initialTarget && !initialTarget.matches('main > section')) initialTarget.scrollIntoView();

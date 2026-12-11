@@ -1,9 +1,10 @@
-import { drills, scenarios, writtenQuestions } from './questions.mjs';
+import { banks, writtenBank, writtenMarks } from './bank.mjs';
 import { pythonModels } from './python-models.mjs';
-import { tables, flowcharts, sql, books } from './skills.mjs';
-import { markHistory as markAnswer } from '../../history-marker.js';
+import { books } from './skills.mjs';
+import { wireCodeEditor } from './editor.mjs';
+import { markAnswer } from './marking.mjs';
 
-const get = (id) => document.getElementById(id);
+
 
 function node(tag, text = '') {
   const element = document.createElement(tag);
@@ -36,7 +37,7 @@ function details(label, content) {
   return element;
 }
 
-function editor(label, key) {
+function editor(label, key, language) {
   const wrapper = node('label', label);
   const input = node('textarea');
   input.spellcheck = false;
@@ -55,51 +56,109 @@ function editor(label, key) {
     }
   });
   wrapper.append(input, status);
-  return { wrapper, input };
+  if (!language) return { wrapper, input };
+  const shell = node('div');
+  shell.className = 'cs-editor';
+  shell.append(wireCodeEditor(input, language), wrapper);
+  return { wrapper: shell, input };
 }
 
-function renderDrills() {
-  const output = get('drills');
-  const { wrapper, select } = selectControl('Skill', drills.map(([title], index) => [index, title]));
+function mountBank(output, bank, render, extraControl) {
+  const previous = button('Previous');
+  const next = button('Next');
+  const random = button('Random question');
+  const form = node('form');
+  form.className = 'cs-controls';
+  const label = node('label', 'Question number');
+  const number = node('input');
+  number.type = 'number';
+  number.min = 1;
+  number.max = bank.length;
+  number.required = true;
+  label.append(number);
+  const go = node('button', 'Go');
+  go.type = 'submit';
+  go.className = 'cs-action';
+  form.append(label, go);
+  const { wrapper, select } = selectControl('Question list', [
+    ...bank.originals.map((item, index) => [index, item.title ?? item[0]]),
+    ['generated', 'Generated practice questions'],
+  ]);
+  const status = node('p');
+  status.setAttribute('role', 'status');
+  const buttons = node('div');
+  buttons.className = 'cs-controls';
+  buttons.append(previous, next, random);
   const body = node('div');
-  function render() {
-    const [title, prompt, code, expected, solution] = drills[Number(select.value)];
-    body.replaceChildren(node('h3', title), node('p', prompt));
-    if (!code) {
-      const draft = editor('Your pseudocode', 'fresh:0478:drill-loop');
-      draft.input.className = 'cs-code';
-      body.append(draft.wrapper, details('Show worked solution', node('pre', solution)));
-      return;
-    }
-    const label = node('label', 'Output');
-    const input = node('input');
-    input.type = 'text';
-    label.append(input);
-    const check = button('Check output');
-    const status = node('p');
-    status.setAttribute('role', 'status');
-    function checkOutput() {
-      const value = input.value.trim().replace(/^["']|["']$/g, '');
-      status.textContent = !value ? 'Enter your predicted output first.'
-        : value.toLowerCase() === expected.toLowerCase() ? 'Correct. ' + solution
-        : 'Try again. Trace each line or open the explanation.';
-    }
-    check.addEventListener('click', checkOutput);
-    input.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter') checkOutput();
-    });
-    body.append(node('pre', code), label, check, status, details('Show explanation', node('p', solution)));
+  const controls = node('div');
+  controls.className = 'cs-question-tools';
+  controls.append(wrapper, form);
+  if (extraControl) controls.append(extraControl.wrapper);
+  status.className = 'cs-question-position';
+  output.append(controls, buttons, status, body);
+  let index = 0;
+  function show(value) {
+    index = Math.min(bank.length - 1, Math.max(0, value));
+    select.value = index < bank.originals.length ? index : 'generated';
+    number.value = index + 1;
+    status.textContent = 'Question ' + (index + 1).toLocaleString() + ' of ' + bank.length.toLocaleString();
+    previous.disabled = index === 0;
+    next.disabled = index === bank.length - 1;
+    body.replaceChildren(...render(bank.get(index), index));
   }
-  select.addEventListener('change', render);
-  output.append(wrapper, body);
-  render();
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    show(number.valueAsNumber - 1);
+  });
+  select.addEventListener('change', () => show(select.value === 'generated' ? bank.originals.length : Number(select.value)));
+  previous.addEventListener('click', () => show(index - 1));
+  next.addEventListener('click', () => show(index + 1));
+  random.addEventListener('click', () => {
+    const draw = Math.floor(Math.random() * (bank.length - 1));
+    show(draw >= index ? draw + 1 : draw);
+  });
+  extraControl?.select.addEventListener('change', () => show(index));
+  show(0);
+}
+
+function renderDrill([title, prompt, code, expected, solution], index) {
+  const body = node('div');
+  body.append(node('h3', title), node('p', prompt));
+  if (!code) {
+    const draft = editor('Your pseudocode', index === 5 ? 'fresh:0478:drill-loop' : 'fresh:0478:drill:' + index, 'Pseudocode');
+    body.append(draft.wrapper, details('Show worked solution', node('pre', solution)));
+    return [body];
+  }
+  const label = node('label', 'Output');
+  const input = node('input');
+  input.type = 'text';
+  input.className = 'cs-output';
+  input.autocomplete = 'off';
+  input.autocapitalize = 'off';
+  input.spellcheck = false;
+  if (/^-?\d+$/.test(expected)) input.inputMode = 'numeric';
+  label.append(input);
+  const check = button('Check output');
+  const status = node('p');
+  status.setAttribute('role', 'status');
+  function checkOutput() {
+    const value = input.value.trim().replace(/^["']|["']$/g, '');
+    status.textContent = !value ? 'Enter your predicted output first.'
+      : value.toLowerCase() === expected.toLowerCase() ? 'Correct. ' + solution
+      : 'Try again. Trace each line or open the explanation.';
+  }
+  check.addEventListener('click', checkOutput);
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') checkOutput();
+  });
+  body.append(node('pre', code), label, check, status, details('Show explanation', node('p', solution)));
+  return [body];
 }
 
 function questionView(task, coding, language) {
   const view = node('article');
-  const draft = editor(coding ? 'Your solution' : 'Your answer', 'fresh:0478:' + task.id + (language === 'Python' ? ':python' : ''));
-  if (coding) draft.input.className = 'cs-code';
-  const model = language === 'Python' ? pythonModels[task.id] : task.model;
+  const draft = editor(coding ? 'Your solution' : 'Your answer', 'fresh:0478:' + task.id + (language === 'Python' ? ':python' : ''), coding ? language : undefined);
+  const model = language === 'Python' ? (task.python ?? pythonModels[task.id]) : task.model;
   const mark = button('AI mark my answer');
   const status = node('p');
   status.setAttribute('role', 'status');
@@ -147,25 +206,6 @@ function questionView(task, coding, language) {
   return view;
 }
 
-function mountQuestions(id, label, bank, coding) {
-  const { wrapper, select } = selectControl(label, bank.map((task, index) =>
-    [index, task.title]));
-  const body = node('div');
-  const language = coding ? selectControl('Answer language', [['Pseudocode', 'Pseudocode'], ['Python', 'Python']]) : null;
-  function render() {
-    body.replaceChildren(questionView(bank[Number(select.value)], coding, language?.select.value));
-  }
-  if (language) {
-    language.select.addEventListener('change', render);
-  }
-  select.addEventListener('change', render);
-  const output = get(id);
-  output.append(wrapper);
-  if (language) output.append(language.wrapper);
-  output.append(body);
-  render();
-}
-
 function dataTable(headers, rows, cellContent = (value) => String(value)) {
   const table = node('table');
   const head = node('thead');
@@ -193,17 +233,6 @@ function dataTable(headers, rows, cellContent = (value) => String(value)) {
   return scroll;
 }
 
-function skillsDrill(id, bank, title, render) {
-  const { wrapper, select } = selectControl(title, bank.map((item, index) => [index, item.title ?? item[0]]));
-  const body = node('div');
-  get(id + '-exercises').append(wrapper, body);
-  function update() {
-    body.replaceChildren(...render(bank[Number(select.value)], Number(select.value)));
-  }
-  select.addEventListener('change', update);
-  update();
-}
-
 function checkAnswers(entries) {
   const check = button('Check answers');
   const status = node('p');
@@ -222,26 +251,24 @@ function checkAnswers(entries) {
   return [check, status];
 }
 
-for (const [id, bank] of Object.entries(tables)) {
-  skillsDrill(id, bank, 'Exercise', ([, prompt, code, headers, rows, explanation]) => {
-    const entries = [];
-    const table = dataTable(headers, rows, (value, row, column) => {
-      const heading = headers[column];
-      const trace = id === 'trace-tables';
-      if (trace ? heading === 'I' : !['X', 'Q'].includes(heading)) return String(value);
-      const input = node('input');
-      input.inputMode = 'numeric';
-      input.setAttribute('aria-label', heading + ', row ' + (row + 1));
-      entries.push([input, value]);
-      return input;
-    });
-    const worked = node('div');
-    worked.append(dataTable(headers, rows), node('p', explanation));
-    return [node('p', prompt), node('pre', code), table, ...checkAnswers(entries), details('Show completed table', worked)];
+function renderTable(id, [, prompt, code, headers, rows, explanation]) {
+  const entries = [];
+  const table = dataTable(headers, rows, (value, row, column) => {
+    const heading = headers[column];
+    const trace = id === 'trace-tables';
+    if (trace ? heading === 'I' : !['X', 'Y', 'Q'].includes(heading)) return String(value);
+    const input = node('input');
+    input.inputMode = 'numeric';
+    input.setAttribute('aria-label', heading + ', row ' + (row + 1));
+    entries.push([input, value]);
+    return input;
   });
+  const worked = node('div');
+  worked.append(dataTable(headers, rows), node('p', explanation));
+  return [node('p', prompt), node('pre', code), table, ...checkAnswers(entries), details('Show completed table', worked)];
 }
 
-skillsDrill('flowcharts', flowcharts, 'Exercise', ({ prompt, steps, explanation }) => {
+function renderFlowchart({ prompt, steps, explanation }) {
   const chart = node('ol');
   chart.className = 'cs-flowchart';
   const entries = [];
@@ -263,40 +290,70 @@ skillsDrill('flowcharts', flowcharts, 'Exercise', ({ prompt, steps, explanation 
   const solution = node('div');
   solution.append(worked, node('p', explanation));
   return [node('p', prompt), chart, ...checkAnswers(entries), details('Show worked flowchart', solution)];
-});
+}
 
-skillsDrill('sql', sql, 'Exercise', ([, prompt, query, headers, rows], index) => {
-  const draft = editor('Your SQL query', 'fresh:0478:sql:' + index);
-  draft.input.className = 'cs-code';
+function renderSql([, prompt, query, headers, rows, source = books], index) {
+  const draft = editor('Your SQL query', 'fresh:0478:sql:' + index, 'SQL');
   const worked = node('div');
   worked.append(node('pre', query), node('h3', 'Expected output'), dataTable(headers, rows));
-  return [node('p', prompt), node('h3', 'Books table'), dataTable(['Title', 'Category', 'Price'], books),
+  return [node('p', prompt), node('h3', 'Books table'), dataTable(['Title', 'Category', 'Price'], source),
     draft.wrapper, details('Show model query and expected output', worked)];
-});
+}
 
-const tabs = [...document.querySelectorAll('.cs-tabs a')];
-function showSection() {
-  const active = tabs.find((tab) => tab.hash === location.hash) ?? tabs[0];
-  for (const tab of tabs) {
-    const selected = tab === active;
-    get(tab.hash.slice(1)).hidden = !selected;
-    if (selected) tab.setAttribute('aria-current', 'page');
-    else tab.removeAttribute('aria-current');
+const preferenceKey = 'fresh:0478:practice-settings';
+const examYears = ['2026', '2027', '2028'];
+let preferences = { year: '2027', languages: {} };
+try {
+  const saved = JSON.parse(localStorage.getItem(preferenceKey));
+  if (examYears.includes(saved?.year)) preferences.year = saved.year;
+  if (saved?.languages && typeof saved.languages === 'object') preferences.languages = saved.languages;
+} catch {
+  // The desk still works when settings storage is unavailable.
+}
+
+function savePreferences() {
+  try { localStorage.setItem(preferenceKey, JSON.stringify(preferences)); } catch { /* Storage is optional. */ }
+}
+
+export function mountPractice(output, section) {
+  const year = output.closest('.cs-practice').querySelector('#cs-exam-year');
+  year.value = preferences.year;
+  year.addEventListener('change', () => {
+    preferences.year = year.value;
+    savePreferences();
+  });
+
+  if (section === 'written') {
+    const marks = selectControl('Marks per question', writtenMarks.map(mark => [mark, mark + ' marks']));
+    const body = node('div');
+    output.replaceChildren(marks.wrapper, body);
+    function showMarks() {
+      body.replaceChildren();
+      mountBank(body, writtenBank(Number(marks.select.value)), task => [questionView(task, false)]);
+    }
+    marks.select.addEventListener('change', showMarks);
+    showMarks();
+  } else if (section === 'scenario') {
+    const language = selectControl('Answer language', [['Pseudocode', 'Pseudocode'], ['Python', 'Python']]);
+    const preferredLanguage = () => preferences.languages[year.value] === 'Python' ? 'Python' : 'Pseudocode';
+    language.select.value = preferredLanguage();
+    language.select.addEventListener('change', () => {
+      preferences.languages[year.value] = language.select.value;
+      savePreferences();
+    });
+    year.addEventListener('change', () => {
+      language.select.value = preferredLanguage();
+      language.select.dispatchEvent(new Event('change'));
+    });
+    mountBank(output, banks.scenario, task => [questionView(task, true, language.select.value)], language);
+  } else {
+    const render = {
+      pseudocode: renderDrill,
+      'trace-tables': task => renderTable(section, task),
+      'truth-tables': task => renderTable(section, task),
+      flowcharts: renderFlowchart,
+      sql: renderSql,
+    };
+    mountBank(output, banks[section], render[section]);
   }
 }
-window.addEventListener('hashchange', showSection);
-renderDrills();
-mountQuestions('scenarios', 'Scenario', scenarios, true);
-const writtenOutput = get('written-questions');
-const marks = [...new Set(writtenQuestions.map((task) => task.marks))].sort((a, b) => a - b);
-const markFilter = selectControl('Marks per question', marks.map((mark) => [mark, mark + ' marks']));
-const writtenTask = node('div');
-writtenOutput.append(markFilter.wrapper, writtenTask);
-function renderWritten() {
-  writtenTask.replaceChildren();
-  mountQuestions('current-written-task', 'Question', writtenQuestions.filter((task) => task.marks === Number(markFilter.select.value)), false);
-}
-writtenTask.id = 'current-written-task';
-markFilter.select.addEventListener('change', renderWritten);
-renderWritten();
-showSection();

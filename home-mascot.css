@@ -1,0 +1,43 @@
+/* Fresh homepage: the Fresh mascot on the logo cube (home-mascot.js).
+   Each pose is a pre-drawn picture and only one shows at a time; only transforms and opacity ever change. */
+.fresh-home .fresh-mascot-layer { position: absolute; left: 0; top: 0; z-index: 15; width: 100%; height: 0; overflow-x: clip; pointer-events: none; }
+.fresh-home .fresh-mascot { position: absolute; left: 0; top: 0; overflow: clip; pointer-events: none; will-change: transform; transform-origin: 50% 60%; }
+.fresh-home .fresh-mascot[hidden] { display: none; }
+.fresh-home .fm-in { position: absolute; inset: 0; transform-origin: 50% 90%; }
+.fresh-home .fm-in img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; user-select: none; -webkit-user-select: none; }
+.fresh-home .fresh-mascot[data-f="sit"] .fm-sit, .fresh-home .fresh-mascot[data-f="t0"] .fm-t0 { opacity: 1; }
+
+/* Sitting: it bobs with the cube */
+.fresh-home .fresh-mascot.is-resting .fm-in { animation: roll-bob 5.5s ease-in-out infinite; }
+/* The bump as it lands back on the cube */
+.fresh-home .fresh-mascot.is-jolt .fm-in { animation: fm-land .45s cubic-bezier(.3, .7, .4, 1); }
+@keyframes fm-land { 0% { translate: 0 -6px; } 40% { translate: 0 2px; scale: 1.07 .92; } 100% { translate: 0 0; scale: 1 1; } }
+
+/* Off screen (home-mascot.js): nothing animates, and an avatar drawn live (many 3D layers) is not drawn */
+.fresh-home .fresh-mascot.is-away *, .fresh-home .fresh-mascot.is-away *::before, .fresh-home .fresh-mascot.is-away *::after { animation-play-state: paused !important; }
+.fresh-home .fresh-mascot.is-away .fm-in { content-visibility: hidden; }
+
+/* ---------- an avatar drawn live ----------
+   Once a student has dressed it in the Shop, the mascot is their avatar (fresh-shop.js), drawn once and posed here
+   just as scripts/render-mascot.py poses the pictures. Between poses it moves its arms and legs smoothly. */
+.fresh-home .fm-av { position: absolute; left: 0; top: 0; }
+.fresh-home .fm-av .fa-shadow { display: none; }
+.fresh-home .fm-av .fa-stage { transform: rotateX(-16deg); transition: translate .2s ease-out; }
+.fresh-home .fm-av .fa-rig { transform: rotateY(-28deg); }
+.fresh-home .fm-av :is(.fa-arm-l, .fa-arm-r) { transition: rotate .2s ease-out, scale .2s ease-out, translate .2s ease-out; }
+.fresh-home .fm-av :is(.fa-leg, .fa-shoe) { transition: transform .2s ease-out; }
+/* sitting: legs out in front, hands on the edge (each leg and shoe is placed from its hip, 5.4 units down) */
+.fresh-home .fresh-mascot[data-f="sit"] .fm-av .fa-stage { translate: 0 calc(var(--u) * 2); }
+.fresh-home .fresh-mascot[data-f="sit"] .fm-av .fa-leg { transform: translate3d(0, calc(var(--u) * .2), calc(var(--u) * 2.4)) rotateX(-90deg); }
+.fresh-home .fresh-mascot[data-f="sit"] .fm-av .fa-shoe { transform: translate3d(0, calc(var(--u) * -.3), calc(var(--u) * 4.4)) rotateX(-90deg); }
+.fresh-home .fresh-mascot[data-f="sit"] .fm-av :is(.fa-arm-l, .fa-arm-r) { rotate: x -38deg; }
+/* in the air: arms up, out to the sides, clear of the head */
+.fresh-home .fresh-mascot[data-f="t0"] .fm-av .fa-arm-l { --x: -6.2 !important; rotate: z 150deg; }
+.fresh-home .fresh-mascot[data-f="t0"] .fm-av .fa-arm-r { --x: 6.2 !important; rotate: z -150deg; }
+
+/* no mascot on phones */
+@media (max-width: 760px) { .fresh-home .fresh-mascot-layer { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fresh-home .fresh-mascot *, .fresh-home .fresh-mascot::after { animation: none !important; transition: none !important; }
+}

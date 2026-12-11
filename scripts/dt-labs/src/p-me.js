@@ -100,7 +100,20 @@ page('leaderboard', 'Leaderboard', 'You, your friends and the class board your t
 }));
 
 /* ---------------- SHOP ---------------- */
-const SHOPTYPES = [['avatar', 'Avatars'], ['frame', 'Frames'], ['title', 'Titles'], ['theme', 'Themes']];
+const SHOPTYPES = [['avatar', 'Avatars'], ['frame', 'Frames'], ['title', 'Titles'], ['theme', 'Themes'], ['holiday', 'Holidays']];
+/* free holiday looks (window.DTHol, set up in the page head): they switch on by themselves and wear the bought theme's colours */
+const HOL_ADJ = { gold: 'Golden', sunset: 'Sunset', violet: 'Violet', carbon: 'Carbon', ocean: 'Ocean', forest: 'Forest', rose: 'Rose', obsidian: 'Obsidian', galaxy: 'Galaxy', mint: 'Mint', crimson: 'Crimson', arctic: 'Arctic', molten: 'Molten', diamond: 'Diamond' };
+const holName = (h, th) => (HOL_ADJ[th] ? HOL_ADJ[th] + ' ' : '') + h.name;
+const holDate = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+function holidayGrid() {
+  const DH = window.DTHol; if (!DH) return '<p class="dl-muted">Holiday looks are not available on this page.</p>';
+  const now = Date.now(), th = Game.theme(), cur = DH.current(now), off = DH.pref() === 'off';
+  const cards = DH.list.map(h => { const on = cur && cur.id === h.id, live = DH.live(h, now), nx = DH.next(h, now);
+    return `<div class="dl-shopc dl-holc ${on ? 'dl-eq' : ''}"><div class="dl-pv"><span class="dl-holsw" data-hol="${h.id}"></span></div><b>${esc(holName(h, th))}</b><span class="dl-small dl-muted">${esc(h.when)}</span>
+     <span class="dl-small"><b>Free</b> · ${on ? 'on now' : live && off ? 'switched off' : nx ? 'next on ' + holDate(nx) : 'every year'}</span><button type="button" class="dl-btn dl-ghost dl-sm" data-holtry="${h.id}">Preview</button></div>`; }).join('');
+  return `<div class="dl-card dl-holbar"><div><b>Holiday looks are free</b><p class="dl-small dl-muted">Each one comes on by itself during its holiday and wears the colours of the theme you have on${HOL_ADJ[th] ? ` (${esc(HOL_ADJ[th])} now, so you get ${esc(cur ? holName(cur, th) : 'a ' + HOL_ADJ[th].toLowerCase() + ' version of each one')})` : ''}. Buy a theme and every holiday comes in that colour too.</p></div>
+    <div class="dl-row">${[['auto', 'On automatically'], ['off', 'Off']].map(([v, t]) => `<button type="button" class="dl-btn dl-sm ${(off ? 'off' : 'auto') === v ? '' : 'dl-ghost'}" data-holpref="${v}" aria-pressed="${(off ? 'off' : 'auto') === v}">${t}</button>`).join('')}</div></div>${cards}`;
+}
 page('shop', 'Shop', 'Spend the GIS Points you earn across Fresh on avatars, frames, titles and themes. Style only, never an exam advantage.', 'Me', (ctx, arg) => meReady(ctx, () => {
   const R = ctx.root; let k = SHOPTYPES.some(t => t[0] === arg) ? arg : 'avatar';
   R.innerHTML = `${H.head('Me', 'Cosmetic shop', 'Spend the GIS Points you earn across Fresh. Cosmetics show on your profile and the leaderboard: they never give exam advantages, just style.')}
@@ -112,6 +125,7 @@ page('shop', 'Shop', 'Spend the GIS Points you earn across Fresh on avatars, fra
   const draw = () => {
     const u = Auth.S.user; R.querySelector('[data-bal]').textContent = fmt(u.coins);
     q('me').innerHTML = `<div class="dl-row">${Game.avatar(u.equipped, u.name, 52)}<div><b>${esc(u.name)}</b><br>${Game.title(u.equipped) || '<span class="dl-small dl-muted">No title equipped</span>'}</div></div>`;
+    if (k === 'holiday') { q('grid').innerHTML = holidayGrid(); return; }
     const items = Auth.S.shop.filter(i => i.type === k).sort((a, b) => a.price - b.price); const eq = u.equipped[k];
     q('grid').innerHTML = `<div class="dl-shopc ${!eq ? 'dl-eq' : ''}"><div class="dl-pv"><span class="dl-small dl-muted">Default</span></div><b>Default</b><span class="dl-small dl-muted">Free</span><button type="button" class="dl-btn dl-ghost dl-sm" data-eq="" ${!eq ? 'disabled' : ''}>${!eq ? 'Equipped' : 'Use default'}</button></div>` +
       items.map(it => { const own = u.owned.includes(it.id), on = eq === it.id; return `<div class="dl-shopc ${on ? 'dl-eq' : ''}"><div class="dl-pv">${prev(it)}</div><b>${esc(it.name)}</b><span class="dl-small dl-muted">${esc(it.desc || '')}</span>${own ? `<button type="button" class="dl-btn ${on ? 'dl-ghost' : ''} dl-sm" data-eq="${esc(it.id)}" ${on ? 'disabled' : ''}>${on ? 'Equipped' : 'Equip'}</button>` : `<button type="button" class="dl-btn dl-warm dl-sm ${u.coins < it.price ? 'dl-cant' : ''}" data-buy="${esc(it.id)}" aria-label="Buy ${esc(it.name)} for ${fmt(it.price)} GIS Points">${fmt(it.price)} pts</button>`}</div>`; }).join('');
@@ -119,6 +133,8 @@ page('shop', 'Shop', 'Spend the GIS Points you earn across Fresh on avatars, fra
   wireChoice(q('tabs'), v => { k = v; draw(); });
   q('grid').onclick = async e => {
     const b = e.target.closest('button'); if (!b || b.disabled) return;
+    if (b.dataset.holpref) { const h = window.DTHol.setPref(b.dataset.holpref); toast(b.dataset.holpref === 'off' ? 'Holiday looks switched off' : h ? `${holName(h, Game.theme())} is on` : 'Holiday looks will come on by themselves'); draw(); return; }
+    if (b.dataset.holtry) { document.documentElement.setAttribute('data-dl-holiday', b.dataset.holtry); toast('Previewing for 6 seconds'); clearTimeout(window.__holTry); window.__holTry = setTimeout(() => { window.DTHol.apply(); }, 6000); return; }
     try {
       if (b.dataset.buy) { const it = Game.item(b.dataset.buy); if (Auth.S.user.coins < it.price) { toast(`You need ${fmt(it.price - Auth.S.user.coins)} more GIS Points`); return; } b.disabled = true; const j = await Api.call('buy', { id: it.id }); Auth.apply(j); const j2 = await Api.call('equip', { slot: it.type, id: it.id }); Auth.apply(j2); toast(`Unlocked ${it.name}`); }
       else if (b.dataset.eq !== undefined) { const j = await Api.call('equip', { slot: k, id: b.dataset.eq }); Auth.apply(j); }
@@ -134,17 +150,18 @@ page('profile', 'My Space', 'Your profile, goals, display name, and the sync lin
   R.innerHTML = `${H.head('Me', 'My Space', 'Your profile, goals, and the link that carries your progress to your other devices.')}
   <div class="dl-grid dl-g2"><div class="dl-card dl-pcard">${Game.avatar(u.equipped, u.name, 96)}<h2>${esc(u.name)}</h2>${Game.title(u.equipped)}<p class="dl-small dl-muted">Revising since ${new Date(u.joined).toLocaleDateString([], { month: 'long', year: 'numeric' })}</p><div class="dl-row dl-centerrow"><a class="dl-btn dl-sm" href="${href('shop')}">Shop</a><button type="button" class="dl-btn dl-ghost dl-sm" data-ps="view">Preview my card</button></div></div>
    <div class="dl-card">${statTiles([[`<span data-bal>${fmt(u.coins)}</span>`, 'GIS Points', 'dl-stat-warm'], [fmt(u.xp), 'total XP'], [fmt(u.weekXp), 'XP this week'], [u.streak, 'day streak'], [s.quizzes || 0, 'quizzes'], [s.perfect || 0, 'perfect scores'], [s.sylHigh || 0, 'syllabus ticks'], [s.wqHigh || 0, 'written marks'], [u.chal && u.chal.main ? u.chal.main.score + '/' + u.chal.main.total : '–', 'challenge']])}</div></div>
-  <div class="dl-card dl-sync"><div class="dl-synctop"><div><p class="dl-kicker">Your sync link</p><h3>Carry your progress to your phone, laptop or a school computer</h3><p class="dl-small dl-muted">Everything is saved in this browser only. Your link holds a copy of it, so open it on another device and your ticks, scores and cosmetics come with you.${stale ? ' <b class="dl-stale" data-ps="stale">You have revised since your last link, so make a new one before you switch.</b>' : ''}</p></div><div class="dl-qr" data-ps="qr"></div></div>
-   <div class="dl-row"><button type="button" class="dl-btn dl-warm dl-sm" data-ps="make">Make my link</button><button type="button" class="dl-btn dl-ghost dl-sm" data-ps="copy" disabled>Copy link</button><button type="button" class="dl-btn dl-ghost dl-sm" data-ps="mail" disabled>Email it to myself</button><button type="button" class="dl-btn dl-ghost dl-sm" data-ps="code" disabled>Copy as text code</button></div>
-   <details class="dl-details"><summary>Got a link or code from your other device?</summary><div class="dl-row"><label class="dl-grow"><span class="dl-vh">Sync link or code</span><input type="text" data-ps="in" placeholder="Paste your sync link or code"></label><button type="button" class="dl-btn dl-sm" data-ps="load">Load</button></div></details>
-   <p class="dl-small dl-muted">Keep it private. Anyone with your link can copy your progress, though they cannot change yours. The data sits after the # in the link, which browsers never send to a website, so it never leaves the devices you open it on.</p></div>
+  <div class="dl-card dl-sync"><div class="dl-synctop"><div><p class="dl-kicker">Your master link</p><h3>One link carries all your Blueprint progress to your phone, laptop or a school computer</h3><p class="dl-small dl-muted">Everything is saved in this browser only. Your master link holds a copy of all of it: lessons read, every question and written answer, flashcards, mock papers, your Today’s 10 streak, workshop ticks, shop items and themes. Open it on another device and it all comes with you.${stale ? ' <b class="dl-stale" data-ps="stale">You have revised since your last link, so make a new one before you switch.</b>' : ''}</p></div><div class="dl-qr" data-ps="qr"></div></div>
+   <div class="dl-row"><label class="dl-pinl"><span>Lock it with a PIN (recommended)</span><input type="password" inputmode="numeric" autocomplete="off" maxlength="12" data-ps="pin" placeholder="4 or more digits"></label></div>
+   <div class="dl-row"><button type="button" class="dl-btn dl-warm dl-sm" data-ps="make">Make my master link</button><button type="button" class="dl-btn dl-ghost dl-sm" data-ps="copy" disabled>Copy link</button><button type="button" class="dl-btn dl-ghost dl-sm" data-ps="mail" disabled>Email it to myself</button><button type="button" class="dl-btn dl-ghost dl-sm" data-ps="code" disabled>Copy as text code</button></div>
+   <details class="dl-details"><summary>Got a master link or code from your other device?</summary><div class="dl-row"><label class="dl-grow"><span class="dl-vh">Sync link or code</span><input type="text" data-ps="in" placeholder="Paste your sync link or code"></label><button type="button" class="dl-btn dl-sm" data-ps="load">Load</button></div></details>
+   <p class="dl-small dl-muted">With a PIN the link is encrypted: nobody can read it without the PIN, so do not send the PIN with the link. Without a PIN, anyone with the link can copy your progress, though they cannot change yours. The data sits after the # in the link, which browsers never send to a website, so it never leaves the devices you open it on.</p></div>
   <div class="dl-grid dl-g2">${H.card('Goals', Game.goalsHTML())}${H.card('From your teacher', (Game.annHTML(6) || '<p class="dl-muted dl-small">Nothing yet. When your teacher sends a class update link, open it (or paste it above) and the news shows up here.</p>') + (Auth.S.packInfo ? `<p class="dl-small dl-muted">Last class update: ${esc(Auth.S.packInfo.by)}, ${new Date(Auth.S.packInfo.t).toLocaleDateString()}</p>` : ''))}</div>
   <div class="dl-grid dl-g2">${H.card('Display name', `<div class="dl-row"><label class="dl-grow"><span class="dl-vh">Display name</span><input type="text" data-ps="name" maxlength="20" value="${esc(u.name)}"></label><button type="button" class="dl-btn dl-sm" data-ps="nameGo">Save</button></div><p class="dl-small dl-muted">Shown on your card and on friends' boards. Use a nickname, not your full name.</p>`)}
    ${H.card('This device', `<p class="dl-small dl-muted">Clearing your browser data deletes your progress, so keep a recent sync link somewhere safe (emailing it to yourself is easiest).</p><div class="dl-row dl-between"><a class="dl-btn dl-ghost dl-sm" href="${href('privacy')}">Privacy and delete my data</a><a class="dl-small" href="${href('admin')}">Teacher tools</a></div>`)}</div>`;
   const q = x => R.querySelector(`[data-ps="${x}"]`); let cur = null;
-  q('make').onclick = async () => { q('make').disabled = true; try { cur = await Sync.make(); ['copy', 'mail', 'code'].forEach(id => q(id).disabled = false); q('qr').innerHTML = qrSVG(cur.link, 'Scan with your phone camera') || '<p class="dl-small dl-muted">Too much progress to fit in a QR code. Copy or email the link instead.</p>'; copyText(cur.link); const st = q('stale'); if (st) st.remove(); } catch (e) { toast('Could not make the link: ' + e.message); } q('make').disabled = false; };
+  q('make').onclick = async () => { q('make').disabled = true; try { const pin = q('pin').value.trim(); if (pin && pin.length < 4) { toast('Use at least 4 digits for the PIN'); q('make').disabled = false; return; } cur = await Sync.make(pin || null); toast(cur.locked ? 'Link made and locked with your PIN. Copied.' : 'Link made without a PIN. Copied.'); ['copy', 'mail', 'code'].forEach(id => q(id).disabled = false); q('qr').innerHTML = qrSVG(cur.link, 'Scan with your phone camera') || '<p class="dl-small dl-muted">Too much progress to fit in a QR code. Copy or email the link instead.</p>'; copyText(cur.link); const st = q('stale'); if (st) st.remove(); } catch (e) { toast('Could not make the link: ' + e.message); } q('make').disabled = false; };
   q('copy').onclick = () => cur && copyText(cur.link); q('code').onclick = () => cur && copyText('sync:' + cur.code);
-  q('mail').onclick = () => { if (!cur) return; location.href = 'mailto:?subject=' + encodeURIComponent('My Blueprint D&T sync link') + '&body=' + encodeURIComponent('Open this on any device to load my Design & Technology progress:\n\n' + cur.link); };
+  q('mail').onclick = () => { if (!cur) return; location.href = 'mailto:?subject=' + encodeURIComponent('My Blueprint master link') + '&body=' + encodeURIComponent('Open this on any device to load my Design & Technology progress:\n\n' + cur.link); };
   q('load').onclick = () => { const v = q('in').value.trim(); if (!v) { toast('Paste the link or code first'); return; } Links.open(v); };
   q('view').onclick = () => Game.profile(u.uid);
   q('nameGo').onclick = async () => { try { Auth.apply(await Api.call('setName', { name: q('name').value })); toast('Name updated'); refreshAll('profile', 'progress'); } catch (e) { toast(e.message); } };
@@ -167,7 +184,7 @@ const Draft = {
     if (pk && pk.data) d = JSON.parse(JSON.stringify(pk.data)); else d = {};
     const bool = v => v === true || v === 'true';
     d.announcements = d.announcements || []; d.goals = d.goals || []; d.questions = d.questions || []; d.board = (Array.isArray(d.board) ? d.board : []).map(cleanCard).filter(x => x && x.uid); d.hall = d.hall || []; d.resets = d.resets || []; d.gifts = d.gifts || []; d.admins = d.admins || lget(LKEY.trust, []);
-    d.shop = d.shop || (db.shop || []).map(r => ({ id: r.id, name: r.name, type: r.type, value: r.value, price: +r.price, active: bool(r.active), desc: r.desc }));
+    d.shop = d.shop || (db.shop || []).filter(r => !OWNER_ITEMS.some(o => o.id === r.id)).map(r => ({ id: r.id, name: r.name, type: r.type, value: r.value, price: +r.price, active: bool(r.active), desc: r.desc }));
     if (!d.settings) { d.settings = {}; (db.settings || []).forEach(r => { if (!/^(hall|maintenance|maintenanceMsg|signupOpen|bannedWords)$/.test(r.key)) d.settings[r.key] = r.value; }); }
     return d;
   },
@@ -180,7 +197,7 @@ page('admin', 'Teacher tools', 'Write announcements, set goals, add questions, r
   const G = id => R.querySelector(`[data-ad="${id}"]`);
   if (!K || !K.trusted) {
     R.innerHTML = head + (K ? H.card('Your admin key is waiting for approval', `<p>Send this code to the site owner. They add it under <b>Admins</b> and publish an update. After that, your updates are accepted too.</p><textarea readonly class="dl-code" rows="3" data-ad="pub">${esc(K.name)} | ${esc(K.key)}</textarea><div class="dl-row"><button type="button" class="dl-btn dl-sm" data-ad="pkC">Copy</button><button type="button" class="dl-btn dl-ghost dl-sm" data-ad="pkF">Remove this key from this device</button></div>`)
-      : `<div class="dl-grid dl-g2">${H.card('Set up admin on this device', '<p class="dl-small dl-muted">This makes a private signing key that stays in this browser. Updates you publish are signed with it, so students can tell they really came from you.</p><div class="dl-row"><label class="dl-grow"><span class="dl-vh">Your name</span><input type="text" data-ad="akN" placeholder="Your name, e.g. Mr Tan or 306643" maxlength="40"></label><button type="button" class="dl-btn dl-sm" data-ad="akGo">Create my admin key</button></div>')}${H.card('Already an admin on another device?', '<p class="dl-small dl-muted">Paste the key backup you saved.</p><div class="dl-row"><label class="dl-grow"><span class="dl-vh">Key backup</span><input type="text" data-ad="akR" placeholder="RMKEY.…"></label><button type="button" class="dl-btn dl-ghost dl-sm" data-ad="akRgo">Restore</button></div>')}</div>`);
+      : `<div class="dl-grid dl-g2">${H.card('Set up admin on this device', '<p class="dl-small dl-muted">This makes a private signing key that stays in this browser. Updates you publish are signed with it, so students can tell they really came from you.</p><div class="dl-row"><label class="dl-grow"><span class="dl-vh">Your name</span><input type="text" data-ad="akN" placeholder="Your name, e.g. Ms Rivera or 000000" maxlength="40"></label><button type="button" class="dl-btn dl-sm" data-ad="akGo">Create my admin key</button></div>')}${H.card('Already an admin on another device?', '<p class="dl-small dl-muted">Paste the key backup you saved.</p><div class="dl-row"><label class="dl-grow"><span class="dl-vh">Key backup</span><input type="text" data-ad="akR" placeholder="RMKEY.…"></label><button type="button" class="dl-btn dl-ghost dl-sm" data-ad="akRgo">Restore</button></div>')}</div>`);
     if (G('akGo')) G('akGo').onclick = async () => { const n = G('akN').value.trim(); if (n.length < 2) { toast('Type your name first'); return; } try { await Admin.create(n); Game.notify(); refreshAll('admin'); } catch (e) { toast('This browser cannot make keys: ' + e.message); } };
     if (G('akRgo')) G('akRgo').onclick = async () => { try { await Admin.restore(G('akR').value); Game.notify(); refreshAll('admin'); toast('Admin key restored'); } catch (e) { toast(e.message); } };
     if (G('pkC')) G('pkC').onclick = () => copyText(G('pub').value); if (G('pkF')) G('pkF').onclick = () => askConfirm('Remove the admin key from this device?', 'Remove', () => { Admin.forget(); refreshAll('admin'); });
@@ -246,7 +263,7 @@ page('admin', 'Teacher tools', 'Write announcements, set goals, add questions, r
       box.querySelectorAll('[data-d]').forEach(b => b.onclick = () => askConfirm('Delete this question?', 'Delete', () => act(() => del('questions', b.dataset.d), 'Deleted')));
     },
     Shop() {
-      const e = edit || { type: 'avatar', active: true, price: 100 }, vals = { frame: ['bronze', 'silver', 'emerald', 'gold', 'neon', 'rainbow'], theme: ['sunset', 'violet', 'carbon', 'gold'] };
+      const e = edit || { type: 'avatar', active: true, price: 100 }, vals = { frame: ['bronze', 'silver', 'emerald', 'gold', 'neon', 'rainbow', 'walnut', 'copper', 'ice', 'carbonfibre', 'lava', 'holo', 'mythic', 'blackhole', 'plywood', 'steel', 'circuit', 'aurora', 'diamond', 'supernova'], theme: ['sunset', 'violet', 'carbon', 'gold', 'ocean', 'forest', 'rose', 'obsidian', 'galaxy', 'mint', 'crimson', 'arctic', 'molten', 'diamond'] };
       box.innerHTML = H.card((e.id ? 'Edit' : 'New') + ' item', `<div class="dl-grid dl-g2">${fld('Name', inp('sN', e.name, 'e.g. Welding Mask'))}${fld('Type', `<select data-ad="sT">${SHOPTYPES.map(([k, l]) => `<option value="${k}" ${e.type === k ? 'selected' : ''}>${l}</option>`).join('')}</select>`)}<div class="dl-field"><span data-ad="sVl">Value</span><div data-ad="sVbox"></div></div>${fld('Price (points)', inp('sP', e.price, '', 'number'))}${fld('Description', inp('sD', e.desc, 'Short line on the card'))}</div><div class="dl-row">${chk('sA', e.active !== false, 'On sale')}<button type="button" class="dl-btn dl-sm" data-ad="sGo">${e.id ? 'Save' : 'Add item'}</button>${e.id ? '<button type="button" class="dl-btn dl-ghost dl-sm" data-ad="sX">Cancel</button>' : ''}</div>`) +
         H.card('Sale', `<div class="dl-row"><select data-ad="saP" aria-label="Price change"><option value="0.9">10% off everything</option><option value="0.75">25% off</option><option value="0.5" selected>Half price</option><option value="2">Double (undo half price)</option></select><button type="button" class="dl-btn dl-ghost dl-sm" data-ad="saGo">Apply</button></div>`) +
         H.table(['Item', 'Type', 'Value', 'Price', 'On sale', ''], D.shop.map(s => [esc(s.name), s.type, esc(s.value), s.price, s.active !== false ? 'yes' : 'no', `<button type="button" class="dl-btn dl-ghost dl-sm" data-e="${s.id}">Edit</button> <button type="button" class="dl-btn dl-ghost dl-sm" data-d="${s.id}">Delete</button>`]), 'Shop items');
@@ -315,15 +332,16 @@ page('admin', 'Teacher tools', 'Write announcements, set goals, add questions, r
 /* ---------------- PRIVACY ---------------- */
 page('privacy', 'Privacy & your data', 'What is saved in this browser, what is never collected, the links you share, and how to delete your data.', 'Me', ctx => {
   const R = ctx.root;
-  R.innerHTML = `${H.head('Me · About', 'Privacy notice', `Short version: everything you do here is saved in your own browser and nowhere else. No accounts, no cookies, no tracking, no adverts. Last updated ${PRIV_UPDATED}.`)}
+  R.innerHTML = `${H.head('Me · About', 'Privacy notice', `Short version: everything you do here is saved in your own browser and nowhere else. No accounts, no cookies, no adverts. Page visits are only counted anonymously. Last updated ${PRIV_UPDATED}.`)}
   <div class="dl-grid dl-g2">
-   ${H.card('What is saved, and where', `<p>Only in this browser, on this device, using its built-in storage (localStorage). The site has no server or database, and nothing you do is sent to the website, to the school, or to anyone else.</p>${H.ul(['<b>Your progress</b>: syllabus ticks, lessons done, quiz and challenge scores, written-question marks, sketches.', '<b>Your game stats</b>: XP, streak, cosmetics, and the display name you pick.', '<b>Friends you add</b>: their card (display name, avatar, scores).', '<b>Class updates</b> you open: your teacher\'s announcements, goals, questions and class board.'])}<p class="dl-small dl-muted">Tip: use a nickname as your display name. You are never asked for your real name, email, student number or password.</p>`)}
-   ${H.card('What is not collected', `${H.ul(['No sign-in, email address, student number or password.', 'No cookies, analytics, tracking pixels or adverts.', 'No location, camera, microphone or contacts.', 'No outside services: the fonts and the 3D library are part of the site, so your browser does not contact Google or any other company while you revise.'])}<p class="dl-small dl-muted">The only outside links are to Cambridge (syllabus and past papers) and past-paper archives, and those open only when you click them.</p>`)}
-   ${H.card('Links you share', `${H.ul(['<b>Sync link</b>: holds a copy of your progress so you can open it on your other devices. The data sits after the # in the link, and browsers never send that part to a website. Keep it private: anyone with it can copy your progress, though they cannot change yours.', '<b>Card link</b>: holds only your display name, avatar and scores. Share it with people you want on your leaderboard.', '<b>Class board</b>: your teacher only sees your card if you send it to them yourself.'])}<p class="dl-small dl-muted">A link you have already sent is a copy. Deleting data here cannot recall it, so ask the person to remove you (friends can tap your name, then "Remove from my leaderboard").</p>`)}
+   ${H.card('What is saved, and where', `<p>Only in this browser, on this device, using its built-in storage (localStorage). The site has no server or database, and your progress is never sent to the website, to the school, or to anyone else.</p>${H.ul(['<b>Your progress</b>: syllabus ticks, lessons done, quiz and challenge scores, written-question marks, sketches.', '<b>Your game stats</b>: XP, streak, cosmetics, and the display name you pick.', '<b>Friends you add</b>: their card (display name, avatar, scores).', '<b>Class updates</b> you open: your teacher\'s announcements, goals, questions and class board.'])}<p class="dl-small dl-muted">Tip: use a nickname as your display name. You are never asked for your real name, email, student number or password.</p>`)}
+   ${H.card('What is not collected', `${H.ul(['No sign-in, email address, student number or password.', 'No cookies, tracking pixels or adverts.', 'Page visits are counted with GoatCounter, as on every Fresh page: the page address, the site you came from, your browser, screen size and approximate country. It sets no cookies, does not store your IP address and cannot identify you.', 'No location, camera, microphone or contacts.', 'The fonts and the 3D library are part of the site, so your browser does not contact Google while you revise.'])}<p class="dl-small dl-muted">The only outside links are to Cambridge (syllabus and past papers) and past-paper archives, and those open only when you click them.</p>`)}
+   ${H.card('Links you share', `${H.ul(['<b>Master link</b>: holds a copy of all your Blueprint progress (lessons, questions, written answers, flashcards, papers, workshop ticks, cosmetics) so you can open it on your other devices. The data sits after the # in the link, and browsers never send that part to a website. Lock it with a PIN and the link is encrypted, so nobody can read it without the PIN; without a PIN, anyone with the link can copy your progress, though they cannot change yours.', '<b>Card link</b>: holds only your display name, avatar and scores. Share it with people you want on your leaderboard.', '<b>Class board</b>: your teacher only sees your card if you send it to them yourself.'])}<p class="dl-small dl-muted">A link you have already sent is a copy. Deleting data here cannot recall it, so ask the person to remove you (friends can tap your name, then "Remove from my leaderboard").</p>`)}
    ${H.card('Teachers and admins', '<p>Class updates are written on the admin\'s own device, signed with their admin key, and shared as a link. The site checks the signature so nobody can fake one. The admin key and drafts never leave the admin\'s device unless they copy the backup themselves.</p><p class="dl-small dl-muted">Questions about this notice: ask your D&amp;T teacher. RM Revise, where these tools began, was made by a student.</p>')}
+   ${H.card('How the site is kept safe', `${H.ul(['<b>Links are treated as untrusted.</b> Anything that arrives in a master link, card link or class update is cleaned before it is used: no hidden code, nothing oversized. Class updates must also carry a valid admin signature.', '<b>No outside code.</b> A content security policy lets the pages run only the site\'s own files, over https.', '<b>No framing.</b> Blueprint will not show inside another website\'s frame, which stops click-tricking.', '<b>Copies are flagged.</b> If this page is ever served from an address that is not gisfresh.me, a red warning appears. The real site never asks for a password, your email or your real name.', '<b>The owner panel</b> is opened with a passphrase that is stored only as a slow salted hash, locks after wrong tries and locks itself when idle.'])}<p class="dl-small dl-muted">Stay safe: check the address bar says <b>gisfresh.me</b>, never send your PIN together with your master link, and only open master links you made yourself. Limits worth knowing: everything is stored in your own browser, so anyone who can use your unlocked device can see or change your progress there, and the site cannot scan files or protect your device from viruses.</p>`)}
   </div>
-  <section class="dl-card dl-delbox" id="dl-del" data-sec="del"><h2 tabindex="-1">Delete my data</h2><p class="dl-muted">Choose what to remove from this browser. This cannot be undone. If you want to keep your progress, make a sync link in My Space first and save it somewhere.</p><div data-pv="list"></div>
-   <div class="dl-row"><button type="button" class="dl-btn dl-bad" data-pv="go">Delete selected</button><button type="button" class="dl-btn dl-ghost" data-pv="all">Select everything</button><a class="dl-btn dl-ghost" href="${href('profile')}">Make a sync link first</a></div>
+  <section class="dl-card dl-delbox" id="dl-del" data-sec="del"><h2 tabindex="-1">Delete my data</h2><p class="dl-muted">Choose what to remove from this browser. This cannot be undone. If you want to keep your progress, make a master link in My Space first and save it somewhere.</p><div data-pv="list"></div>
+   <div class="dl-row"><button type="button" class="dl-btn dl-bad" data-pv="go">Delete selected</button><button type="button" class="dl-btn dl-ghost" data-pv="all">Select everything</button><a class="dl-btn dl-ghost" href="${href('profile')}">Make a master link first</a></div>
    <p class="dl-small dl-muted">After deleting, a fresh, empty profile starts straight away. Your shared GIS Points wallet belongs to all of Fresh and is not touched here. You can also delete everything with your browser's own setting: clear "site data" for this website. Using the site on another device? Delete it there too.</p></section>`;
   const box = R.querySelector('[data-pv="list"]');
   const draw = () => { box.innerHTML = Privacy.groups().map(g => `<label class="dl-delrow ${g.keys.length ? '' : 'dl-empty'}"><input type="checkbox" value="${g.id}" ${g.keys.length ? '' : 'disabled'} ${g.id === 'progress' && g.keys.length ? 'checked' : ''}><span><b>${g.t}</b><small>${g.d}</small></span><em>${g.keys.length ? Privacy.size(g.keys) : 'nothing saved'}</em></label>`).join(''); };
@@ -331,3 +349,85 @@ page('privacy', 'Privacy & your data', 'What is saved in this browser, what is n
   R.querySelector('[data-pv="all"]').onclick = () => box.querySelectorAll('input:not(:disabled)').forEach(i => i.checked = true);
   R.querySelector('[data-pv="go"]').onclick = () => { const ids = [...box.querySelectorAll('input:checked')].map(i => i.value); if (!ids.length) { toast('Tick what you want to delete'); return; } const names = Privacy.groups().filter(g => ids.includes(g.id)).map(g => g.t.toLowerCase()).join(', '); askConfirm(`Delete ${names} from this browser? This cannot be undone.`, 'Delete', () => Privacy.wipe(ids)); };
 });
+
+/* ---------------- OWNER PANEL (opened from the search box with the owner's passphrase) ----------------
+   Only a slow salted hash of the passphrase is here (PBKDF2-SHA-256, 310 000 rounds), never the passphrase.
+   Five wrong tries lock the check for 5 minutes, doubling each time (up to a day). The panel locks itself after
+   10 minutes without a click, and keeps a short log of what was done. All of this is in this browser: the site has no server. */
+const OWNER = { salt: '52472df2432ac0a341c990786384a265', hash: '35ec978e18f176f328b2f892b58694e8c66fc8b7ae99a8ccb564d23fde5ae9e1', len: 26, rounds: 310000 };
+const OWNER_TRY = 'dt.owner.try', OWNER_LOG = 'dt.owner.log';
+const ownerRead = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
+const ownerWrite = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+const ownerNote = what => { const l = ownerRead(OWNER_LOG, []); l.unshift({ t: Date.now(), what: String(what).slice(0, 80) }); ownerWrite(OWNER_LOG, l.slice(0, 20)); };
+async function ownerCheck(text) {
+  text = String(text || '').toLowerCase().replace(/[\u2010-\u2015\u2212]/g, '-').replace(/\s+/g, '');
+  if (!text || text.length !== OWNER.len || !(window.crypto && crypto.subtle)) return false;
+  const tr = ownerRead(OWNER_TRY, {}), now = Date.now();
+  if (tr.until > now) { toast(`Too many wrong tries. Try again in ${Math.ceil((tr.until - now) / 60000)} min.`); return false; }
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(text), 'PBKDF2', false, ['deriveBits']);
+  const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode(OWNER.salt), iterations: OWNER.rounds }, key, 256));
+  const hex = [...bits].map(x => x.toString(16).padStart(2, '0')).join('');
+  let diff = hex.length ^ OWNER.hash.length; for (let i = 0; i < hex.length; i++) diff |= hex.charCodeAt(i) ^ OWNER.hash.charCodeAt(i % OWNER.hash.length);   // same time whatever matches
+  if (diff === 0) { ownerWrite(OWNER_TRY, {}); ownerNote('Unlocked'); return true; }
+  const n = (tr.n || 0) + 1, locks = tr.locks || 0;
+  if (n >= 5) { const mins = Math.min(1440, 5 * 2 ** locks); ownerWrite(OWNER_TRY, { n: 0, locks: locks + 1, until: now + mins * 60000 }); ownerNote(`Locked for ${mins} min after 5 wrong tries`); }
+  else ownerWrite(OWNER_TRY, { n, locks, until: 0 });
+  return false;
+}
+const OWNER_ITEMS = [
+  { id: 'fr_admin', name: 'Admin frame', type: 'frame', value: 'admin', price: 0, active: 'false', desc: 'Only for the site owner.' },
+  { id: 't_admin', name: 'Blueprint Admin', type: 'title', value: 'Blueprint Admin', price: 0, active: 'false', desc: 'Only for the site owner.' }
+];
+async function ownerPanel() {
+  await Auth.boot(); if (!Auth.S.user) await Auth.reload();
+  const SH = ['id', 'name', 'type', 'value', 'price', 'active', 'desc'];
+  const core = () => localCore();
+  const me = () => (core().raw().users || [])[0];
+  const parse = (v, d) => { try { return typeof v === 'string' ? JSON.parse(v || 'null') || d : v || d; } catch (e) { return d; } };
+  const ensureItems = () => { const rows = core().db.rows('shop'); OWNER_ITEMS.forEach(it => { if (!rows.some(r => r.id === it.id)) core().db.insert('shop', SH, it); }); };
+  const setUser = patch => { const u = me(); if (u) core().db.update('users', 'uid', u.uid, patch); };
+  const b = openModal(`<div class="dl-own-head"><span class="dl-own-shield" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.6 7 9 4.1-1.4 7-4.7 7-9V6z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg></span><div><p class="dl-kicker">Owner</p><h2>Admin panel</h2></div>
+    <div class="dl-own-lock"><span class="dl-own-st"><i></i>Unlocked · locks in <b data-left>10:00</b></span><button type="button" class="dl-btn dl-ghost dl-sm" data-lock>Lock now</button></div></div><div data-own></div>`, 'Admin panel');
+  const box = b.querySelector('[data-own]'), IDLE = 10 * 60000; let last = Date.now();
+  const lock = why => { clearInterval(tick); if (b.isConnected) closeModal(); ownerNote(why); toast(why); };
+  const tick = setInterval(() => { if (!b.isConnected) { clearInterval(tick); return; } const left = IDLE - (Date.now() - last); if (left <= 0) { lock('Admin panel locked'); return; } const el = b.querySelector('[data-left]'); if (el) el.textContent = `${Math.floor(left / 60000)}:${String(Math.floor(left / 1000) % 60).padStart(2, '0')}`; }, 1000);
+  b.addEventListener('pointerdown', () => { last = Date.now(); }); b.addEventListener('keydown', () => { last = Date.now(); });
+  b.querySelector('[data-lock]').onclick = () => lock('Admin panel locked');
+  const draw = () => {
+    const bal = FP() ? FP().balance() : (Auth.S.user ? Auth.S.user.coins : 0);
+    const rows = core().db.rows('shop'), u0 = me(), owned = u0 ? parse(u0.owned, []).length : 0, log = ownerRead(OWNER_LOG, []);
+    box.innerHTML = `<div class="dl-own-stats"><div><span>GIS Points</span><b>${fmt(bal)}</b></div><div><span>Items owned</span><b>${owned} / ${rows.length}</b></div><div><span>Protection</span><b>On</b></div></div>
+      <div class="dl-own-grid"><div class="dl-card dl-own"><span class="dl-kicker">GIS Points</span><b class="dl-points">${fmt(bal)}</b>
+      <div class="dl-row">${[1000, 10000, 100000].map(n => `<button type="button" class="dl-btn dl-sm" data-add="${n}">+${fmt(n)}</button>`).join('')}</div>
+      <div class="dl-row"><label class="dl-grow"><span class="dl-vh">Amount</span><input type="number" min="1" step="1" data-amt placeholder="Any amount"></label><button type="button" class="dl-btn dl-sm" data-addc>Add</button></div></div>
+      <div class="dl-card dl-own"><span class="dl-kicker">Shop</span><p class="dl-small dl-muted">Own every avatar, frame, title and theme, then equip what you like in the shop.</p><div class="dl-row"><button type="button" class="dl-btn dl-sm" data-all>Unlock everything</button></div></div>
+      <div class="dl-card dl-own"><span class="dl-kicker">Admin look</span><div class="dl-row">${Game.avatar({ frame: 'fr_admin' }, Auth.S.user ? Auth.S.user.name : 'A', 56)}<p class="dl-small dl-muted dl-grow">The Admin frame and the "Blueprint Admin" title. Nobody else can get them.</p></div>
+      <div class="dl-row"><button type="button" class="dl-btn dl-sm" data-wear>Wear the Admin frame and title</button><button type="button" class="dl-btn dl-ghost dl-sm" data-off>Take them off</button></div></div>
+      <div class="dl-card dl-own"><span class="dl-kicker">Security</span><ul class="dl-own-sec"><li>Passphrase kept only as a slow salted hash</li><li>5 wrong tries lock it for 5 minutes, then longer</li><li>This panel locks after 10 minutes idle</li><li>Nothing leaves this browser</li></ul></div></div>
+      <div class="dl-card dl-own"><div class="dl-row dl-between"><span class="dl-kicker">Activity on this device</span><button type="button" class="dl-btn dl-ghost dl-sm" data-clearlog>Clear</button></div>
+      <ol class="dl-own-log">${log.length ? log.slice(0, 8).map(x => `<li><time>${new Date(x.t).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</time><span>${esc(x.what)}</span></li>`).join('') : '<li><span>Nothing yet.</span></li>'}</ol></div>`;
+  };
+  const done = async msg => { ownerNote(msg); await Auth.reload(); Game.refresh(); refreshAll(); draw(); toast(msg); };
+  ensureItems(); await Auth.reload(); draw();
+  box.onclick = async e => {
+    const t = e.target.closest('button'); if (!t) return;
+    try {
+      if (t.dataset.clearlog !== undefined) { ownerWrite(OWNER_LOG, []); draw(); return; }
+      if (t.dataset.add || t.dataset.addc !== undefined) {
+        const n = t.dataset.add ? +t.dataset.add : Math.floor(+box.querySelector('[data-amt]').value);
+        if (!Number.isSafeInteger(n) || n < 1) { toast('Type a whole number'); return; }
+        if (FP()) { const ok = await FP().transaction(SUBJECT, w => w.adjust(n, 'Owner top-up')); if (ok === false) { toast('That would be too many points'); return; } }
+        await done(`+${fmt(n)} GIS Points`);
+      } else if (t.dataset.all !== undefined) {
+        ensureItems(); setUser({ owned: JSON.stringify([...new Set(core().db.rows('shop').map(r => r.id))]) }); await done('Everything unlocked');
+      } else if (t.dataset.wear !== undefined) {
+        ensureItems(); const u = me(), own = new Set(parse(u.owned, [])), eq = parse(u.equipped, {});
+        OWNER_ITEMS.forEach(it => own.add(it.id)); eq.frame = 'fr_admin'; eq.title = 't_admin';
+        setUser({ owned: JSON.stringify([...own]), equipped: JSON.stringify(eq) }); await done('Admin frame and title on');
+      } else if (t.dataset.off !== undefined) {
+        const u = me(), eq = parse(u.equipped, {}); if (eq.frame === 'fr_admin') delete eq.frame; if (eq.title === 't_admin') delete eq.title;
+        setUser({ equipped: JSON.stringify(eq) }); await done('Admin look off');
+      }
+    } catch (err) { toast(err.message || 'That did not work'); }
+  };
+}

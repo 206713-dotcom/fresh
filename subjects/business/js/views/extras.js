@@ -142,10 +142,8 @@
          "https://www.cambridgeinternational.org/Images/718525-2027-specimen-paper-2-mark-scheme.pdf"],
         ["Official 0264 Specimen Paper 2 case insert",
          "https://www.cambridgeinternational.org/Images/718535-2027-specimen-paper-2-insert.pdf"],
-        ["Cambridge IGCSE Business Studies 0264 Syllabus (2027–2029), served locally",
-         "./assets/aistudio/718123-2027-2029-syllabus_74cc6921.pdf"],
-        ["CAIE IGCSE Business Studies revision guide, served locally",
-         "./assets/aistudio/CAIE_-_IGCSE_-_Business_Studies__1__c3cb68cc.pdf"]
+        ["Cambridge IGCSE Business Studies 0264 Syllabus (2027–2029)",
+         "https://www.cambridgeinternational.org/Images/718123-2027-2029-syllabus.pdf"]
       ];
 
       var out = ['<div class="ec-page">'];

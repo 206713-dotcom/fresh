@@ -6,6 +6,45 @@ const FP = () => window.FreshPoints || null;
 /* a stand-in wallet if gis-points.js is not on the page: progress still saves, points just are not counted */
 const NO_WALLET = { balance: () => 0, adjust: a => a > 0, write: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
 let CORE = null;
+/* more to buy: tools, frames, titles, themes, and a few legendary pieces for the very top of the board */
+const EXTRA_SHOP = [
+  ['av_ruler', 'Set Square', 'avatar', '📐', 50, 'Exactly 90 degrees.'], ['av_hammer', 'Hammer', 'avatar', '🔨', 70, 'Hit the target.'], ['av_brick', 'Brick', 'avatar', '🧱', 70, 'Strong in compression.'],
+  ['av_magnet', 'Magnet', 'avatar', '🧲', 90, 'Ferrous only.'], ['av_bulb', 'Bright Idea', 'avatar', '💡', 110, 'Design brief solved.'], ['av_chain', 'Chain', 'avatar', '⛓️', 130, 'Strong in tension.'],
+  ['av_atom', 'Atom', 'avatar', '⚛️', 180, 'Smart materials.'], ['av_ufo', 'Prototype', 'avatar', '🛸', 260, 'Rapid prototyped.'], ['av_dragon', 'Dragon', 'avatar', '🐉', 420, 'Breathes brazing flame.'],
+  ['av_trophy', 'Trophy', 'avatar', '🏆', 600, 'Top of the year.'],
+  ['fr_walnut', 'Walnut frame', 'frame', 'walnut', 160, 'Polished hardwood.'], ['fr_copper', 'Copper frame', 'frame', 'copper', 220, 'Annealed and bright.'],
+  ['fr_ice', 'Ice frame', 'frame', 'ice', 320, 'Cool under pressure.'], ['fr_carbonfibre', 'Carbon fibre frame', 'frame', 'carbonfibre', 450, 'Woven composite.'],
+  ['fr_lava', 'Lava frame', 'frame', 'lava', 700, 'Fresh from the furnace.'], ['fr_holo', 'Holographic frame', 'frame', 'holo', 1200, 'Shifts with the light.'],
+  ['ti_grain', 'Grain Whisperer', 'title', 'Grain Whisperer', 120, ''], ['ti_tol', 'Tolerance Tamer', 'title', 'Tolerance Tamer', 160, ''], ['ti_heat', 'Heat Treat Hero', 'title', 'Heat Treat Hero', 180, ''],
+  ['ti_mock', 'Mock Slayer', 'title', 'Mock Slayer', 250, ''], ['ti_dove', 'Dovetail Duke', 'title', 'Dovetail Duke', 300, ''], ['ti_arch', 'Blueprint Architect', 'title', 'Blueprint Architect', 450, ''],
+  ['th_ocean', 'Ocean theme', 'theme', 'ocean', 350, 'Deep sea teal.'], ['th_forest', 'Forest theme', 'theme', 'forest', 350, 'FSC-certified green.'], ['th_rose', 'Rose theme', 'theme', 'rose', 350, 'Soft pink and plum.'],
+  ['fr_mythic', 'Mythic Forge frame', 'frame', 'mythic', 25000, 'Legendary. Forged from every metal in the workshop.'],
+  ['ti_legend', 'Legend of the Workshop', 'title', 'Legend of the Workshop', 15000, 'Legendary. For students who have done it all.'],
+  ['th_obsidian', 'Obsidian theme', 'theme', 'obsidian', 50000, 'Legendary. Black volcanic glass with molten gold.'],
+  ['av_satellite', 'Satellite', 'avatar', '🛰️', 8000, 'Legendary. Designed for orbit.'], ['av_volcano', 'Volcano', 'avatar', '🌋', 12000, 'Legendary. Molten metal, straight from the earth.'],
+  ['av_planet', 'Ringed Planet', 'avatar', '🪐', 20000, 'Legendary. A whole world of your own.'],
+  ['ti_grandmaster', 'Grandmaster Engineer', 'title', 'Grandmaster Engineer', 60000, 'Legendary. The rarest title on the board.'],
+  ['fr_blackhole', 'Event Horizon frame', 'frame', 'blackhole', 100000, 'Legendary. Nothing escapes it.'],
+  ['th_galaxy', 'Galaxy theme', 'theme', 'galaxy', 150000, 'Legendary. Deep space violet with starlight.'],
+  ['av_pencil', 'Pencil', 'avatar', '✏️', 30, 'Every design starts here.'], ['av_screwdriver', 'Screwdriver', 'avatar', '🪛', 45, 'Righty tighty.'],
+  ['av_axe', 'Axe', 'avatar', '🪓', 85, 'Splits along the grain.'], ['av_compass', 'Compass', 'avatar', '🧭', 100, 'Always finds north.'],
+  ['av_microscope', 'Microscope', 'avatar', '🔬', 140, 'Grain structure up close.'], ['av_plane', 'Jet', 'avatar', '✈️', 230, 'Aluminium alloy airframe.'],
+  ['av_bolt2', 'Lightning', 'avatar', '⚡', 300, 'Fully charged.'], ['av_comet', 'Comet', 'avatar', '☄️', 2500, 'Legendary. Burns bright.'],
+  ['av_unicorn', 'Unicorn', 'avatar', '🦄', 5000, 'Legendary. One of a kind.'], ['av_moon', 'Full Moon', 'avatar', '🌕', 40000, 'Legendary. Shines all night.'],
+  ['av_sun', 'Sun', 'avatar', '☀️', 75000, 'Legendary. The centre of it all.'], ['av_galaxy', 'Galaxy', 'avatar', '🌌', 150000, 'Legendary. A hundred billion stars.'],
+  ['av_infinity', 'Infinity', 'avatar', '♾️', 500000, 'Legendary. No limits.'],
+  ['fr_plywood', 'Plywood frame', 'frame', 'plywood', 90, 'Cross-grain layers.'], ['fr_steel', 'Brushed steel frame', 'frame', 'steel', 120, 'Satin finish.'],
+  ['fr_circuit', 'Circuit board frame', 'frame', 'circuit', 900, 'Copper tracks on green.'], ['fr_aurora', 'Aurora frame', 'frame', 'aurora', 3500, 'Legendary. Northern lights.'],
+  ['fr_diamond', 'Diamond frame', 'frame', 'diamond', 250000, 'Legendary. Cut and polished.'], ['fr_supernova', 'Supernova frame', 'frame', 'supernova', 1000000, 'Legendary. The rarest thing in the shop.'],
+  ['ti_sketch', 'Sketch Artist', 'title', 'Sketch Artist', 60, ''], ['ti_weld', 'Weld Wizard', 'title', 'Weld Wizard', 220, ''], ['ti_cnc', 'CNC Commander', 'title', 'CNC Commander', 350, ''],
+  ['ti_ergo', 'Ergonomics Expert', 'title', 'Ergonomics Expert', 500, ''], ['ti_proto', 'Prototype Pioneer', 'title', 'Prototype Pioneer', 900, ''],
+  ['ti_ace', 'Exam Ace', 'title', 'Exam Ace', 5000, 'Legendary.'], ['ti_titan', 'Titan of Tolerances', 'title', 'Titan of Tolerances', 30000, 'Legendary.'],
+  ['ti_mythic', 'Mythic Maker', 'title', 'Mythic Maker', 120000, 'Legendary.'], ['ti_goat', 'G.O.A.T. of D&T', 'title', 'G.O.A.T. of D&T', 500000, 'Legendary.'],
+  ['ti_final', 'The Final Blueprint', 'title', 'The Final Blueprint', 1000000, 'Legendary. The most expensive title there is.'],
+  ['th_mint', 'Mint theme', 'theme', 'mint', 400, 'Fresh and cool.'], ['th_crimson', 'Crimson theme', 'theme', 'crimson', 800, 'Deep red and charcoal.'],
+  ['th_arctic', 'Arctic theme', 'theme', 'arctic', 25000, 'Legendary. Glacier blue and ice white.'], ['th_molten', 'Molten theme', 'theme', 'molten', 300000, 'Legendary. Fresh from the crucible.'],
+  ['th_diamond', 'Diamond theme', 'theme', 'diamond', 1000000, 'Legendary. The most expensive theme there is.']
+];
 function localCore(points) {
   if (CORE && !points) return CORE; let S = lget(LKEY.db, {}) || {};
   const save = () => { if (points) { points.write(LKEY.db, S); return; } try { localStorage.setItem(LKEY.db, JSON.stringify(S)); } catch (e) { } };
@@ -19,6 +58,8 @@ function localCore(points) {
   const uuid = () => { try { return crypto.randomUUID(); } catch (e) { return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => (Math.random() * 16 | 0).toString(16)); } };
   const env = { db, local: true, demo: false, points, balance: () => points ? points.balance() : (FP() ? FP().balance() : 0), now: () => Date.now(), uuid, hash, sendMail() { }, cfg: { SITE_NAME: 'RM Revise', SITE_URL: '', DOMAIN: 'device', OWNER_EMAILS: [], SESSION_DAYS: 30, TZ_HOURS: 8 } };
   const handle = RMCore(env); handle({ action: '_init' });
+  /* items added after the original shop: put into every device's shop once, without touching what students own */
+  if (!points) { const have = new Set(db.rows('shop').map(r => r.id)); EXTRA_SHOP.forEach(([id, name, type, value, price, desc]) => { if (!have.has(id)) db.insert('shop', ['id', 'name', 'type', 'value', 'price', 'active', 'desc'], { id, name, type, value, price, active: 'true', desc }); }); }
   const core = { handle, db, raw: () => S, replace(n) { S = n || {}; save(); CORE = null; } };
   if (!points) CORE = core;
   return core;
@@ -44,12 +85,49 @@ const Pack = {
     if (typeof CompressionStream !== 'undefined') { try { const out = await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer(); return 'z' + B64.enc(new Uint8Array(out)); } catch (e) { } }
     return 'j' + B64.enc(raw);
   },
+  // a link locked with a PIN: the packed data is encrypted (AES-GCM, key from the PIN by PBKDF2), so the link alone shows nothing
+  async key(pin, salt) { const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(String(pin)), 'PBKDF2', false, ['deriveKey']); return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 200000 }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); },
+  async lock(code, pin) {
+    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await this.key(pin, salt), new TextEncoder().encode(code)));
+    const all = new Uint8Array(28 + ct.length); all.set(salt); all.set(iv, 16); all.set(ct, 28); return 'e' + B64.enc(all);
+  },
+  async unlock(t, pin) { const b = B64.dec(t.slice(1)); const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(16, 28) }, await this.key(pin, b.slice(0, 16)), b.slice(28)); return new TextDecoder().decode(pt); },
+  askPin() {
+    return new Promise(res => {
+      const b = openModal(`<p class="dl-kicker">Master link</p><h2>This link is locked</h2><p class="dl-small dl-muted">Type the PIN you chose when you made it.</p><form class="dl-row" data-pinf><label class="dl-grow"><span class="dl-vh">PIN</span><input type="password" inputmode="numeric" autocomplete="off" data-pin autofocus></label><button class="dl-btn dl-sm" type="submit">Unlock</button></form>`, 'Locked link');
+      let done = false; const fin = v => { if (done) return; done = true; res(v); };
+      b.querySelector('[data-pinf]').onsubmit = e => { e.preventDefault(); const v = b.querySelector('[data-pin]').value; fin(v); closeModal(); };
+      const iv = setInterval(() => { if (!b.isConnected) { clearInterval(iv); fin(null); } }, 300);
+    });
+  },
   async dec(t) {
     t = String(t || '').trim(); const m = t.match(/#(?:sync|card|class)=([A-Za-z0-9_-]+)/); if (m) t = m[1]; else t = t.replace(/^(sync|card|class)[:=]/, '');
+    if (t[0] === 'e') { const pin = await this.askPin(); if (pin == null || pin === '') throw new Error('cancelled'); try { t = await this.unlock(t, pin); } catch (e) { throw new Error('wrong PIN'); } }
     const kind = t[0], bytes = B64.dec(t.slice(1)); let txt;
-    if (kind === 'z') { const out = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer(); txt = new TextDecoder().decode(out); }
+    if (bytes.length > 400000) throw new Error('too big');
+    if (kind === 'z') {   // unpacked a piece at a time and stopped at 3 MB, so a link made to swell up cannot freeze the page
+      const rd = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(), parts = []; let n = 0;
+      for (;;) { const { done, value } = await rd.read(); if (done) break; n += value.length; if (n > 3e6) { try { rd.cancel(); } catch (e) { } throw new Error('too big'); } parts.push(value); }
+      txt = await new Blob(parts).text();
+    }
     else if (kind === 'j') txt = new TextDecoder().decode(bytes); else throw new Error('That link or code is not complete');
-    return JSON.parse(txt);
+    const raw = JSON.parse(txt), out = this.clean(raw, 0);
+    // a class update is signed: its signed text must stay exactly as written or the signature check would fail (it is checked, then cleaned when read)
+    const keep = (r, o) => { if (r && o && typeof r.p === 'string' && typeof r.s === 'string') { o.p = r.p.slice(0, 400000); o.s = r.s.slice(0, 400); } };
+    keep(raw, out); if (raw && out) keep(raw.pack, out.pack);
+    return out;
+  },
+  // everything that arrives in a link is treated as untrusted: no markup characters in any text, no keys that reach an object's prototype,
+  // nothing nested too deep or too long. A link someone else made can then only ever carry plain progress data.
+  clean(v, depth) {
+    if (depth > 12) return null;
+    if (typeof v === 'string') return v.slice(0, 20000).replace(/[<>]/g, c => c === '<' ? '\u2039' : '\u203a').replace(/javascript:/gi, '');
+    if (typeof v === 'number') return Number.isFinite(v) ? v : 0;
+    if (v === null || typeof v === 'boolean') return v;
+    if (Array.isArray(v)) return v.slice(0, 5000).map(x => this.clean(x, depth + 1));
+    if (typeof v === 'object') { const o = {}; Object.keys(v).slice(0, 5000).forEach(k => { if (k === '__proto__' || k === 'constructor' || k === 'prototype') return; o[String(k).slice(0, 200).replace(/[<>"'`]/g, '')] = this.clean(v[k], depth + 1); }); return o; }
+    return null;
   },
   kindOf(t) { const m = String(t || '').match(/#(sync|card|class)=/) || String(t || '').match(/^(sync|card|class)[:=]/); return m ? m[1] : ''; }
 };
@@ -83,7 +161,7 @@ if (FP()) window.addEventListener(FP().changeEvent, () => { if (!Auth.S.user) re
 const Links = {
   async open(code) {
     const kind = Pack.kindOf(code); let d;
-    try { d = await Pack.dec(code); } catch (e) { toast('That link or code is not complete. Copy the whole thing.'); return; }
+    try { d = await Pack.dec(code); } catch (e) { toast(e.message === 'wrong PIN' ? 'Wrong PIN. Open the link again to retry.' : e.message === 'cancelled' ? 'Link not opened' : 'That link or code is not complete. Copy the whole thing.'); return; }
     const k = d.k || kind; if (k === 'sync') return Sync.ask(d); if (k === 'card') return Friends.add(d); if (k === 'class') return Classroom.receive(d);
     toast('That is not an RM Revise or Blueprint link');
   }
@@ -91,18 +169,45 @@ const Links = {
 
 /* ---------- personal sync link ---------- */
 const Sync = {
-  async make() {
+  // Blueprint's own progress (lessons read, questions, written answers, flashcards, papers, mocks, Today's 10), packed small
+  SITE_KEYS: ['read', 'mcq', 'written', 'cards', 'papers', 'mocks', 'daily', 'edition', 'mockdate'],
+  site() {
+    const o = {}; this.SITE_KEYS.forEach(k => { const v = lget('dt.' + k, null); if (v != null) o[k] = v; });
+    if (o.mcq) { const m = {}; Object.keys(o.mcq).forEach(id => { const r = o.mcq[id]; m[id] = [r.n | 0, r.ok | 0, r.lastOk ? 1 : 0, Math.round((r.last || 0) / 60000)]; }); o.mcq = m; }
+    if (o.written) { const w = {}; Object.keys(o.written).forEach(id => { w[id] = (o.written[id] || []).slice(-2).map(a => { const c = Object.assign({}, a); if (typeof c.text === 'string' && c.text.length > 600) c.text = c.text.slice(0, 600); return c; }); }); o.written = w; }
+    if (Array.isArray(o.papers)) o.papers = o.papers.slice(-10); if (Array.isArray(o.mocks)) o.mocks = o.mocks.slice(-10);
+    return o;
+  },
+  siteCount(site) { const s = site || {}; return { read: Object.keys(s.read || {}).length, mcq: Object.keys(s.mcq || {}).length, written: Object.keys(s.written || {}).length }; },
+  loadSite(site, merge) {
+    if (!site || typeof site !== 'object') return false;
+    const get = k => lget('dt.' + k, null), put = (k, v) => { try { localStorage.setItem('dt.' + k, JSON.stringify(v)); } catch (e) { } };
+    const mcq = {}; Object.keys(site.mcq || {}).forEach(id => { const a = site.mcq[id]; if (Array.isArray(a)) mcq[id] = { n: a[0] | 0, ok: a[1] | 0, lastOk: !!a[2], last: (a[3] || 0) * 60000 }; });
+    const byT = (a, b) => { const seen = new Set(), out = []; [].concat(a || [], b || []).forEach(x => { const key = JSON.stringify([x && x.t, x && x.id, x && x.score]); if (!seen.has(key)) { seen.add(key); out.push(x); } }); return out.sort((x, y) => ((x && x.t) || 0) - ((y && y.t) || 0)); };
+    if (!merge) { this.SITE_KEYS.forEach(k => localStorage.removeItem('dt.' + k)); Object.keys(site).forEach(k => { if (this.SITE_KEYS.includes(k)) put(k, k === 'mcq' ? mcq : site[k]); }); return true; }
+    if (site.read) { const R = get('read') || {}; Object.keys(site.read).forEach(id => { if (!R[id]) R[id] = site.read[id]; }); put('read', R); }
+    if (site.mcq) { const M = get('mcq') || {}; Object.keys(mcq).forEach(id => { if (!M[id] || (mcq[id].last || 0) > (M[id].last || 0)) M[id] = mcq[id]; }); put('mcq', M); }
+    if (site.written) { const W = get('written') || {}; Object.keys(site.written).forEach(id => { W[id] = byT(W[id], site.written[id]).slice(-8); }); put('written', W); }
+    if (site.cards) put('cards', this.mergeVal(get('cards'), site.cards));
+    if (site.papers) put('papers', byT(get('papers'), site.papers).slice(-50)); if (site.mocks) put('mocks', byT(get('mocks'), site.mocks).slice(-60));
+    if (site.daily) { const d = get('daily') || {}; put('daily', { days: [...new Set([].concat(d.days || [], site.daily.days || []))].sort().slice(-120) }); }
+    ['edition', 'mockdate'].forEach(k => { if (site[k] != null && get(k) == null) put(k, site[k]); });
+    return true;
+  },
+  async make(pin) {
     const u = localCore().raw().users || []; const pk = lget(LKEY.pack, null); const user = u[0] ? Object.assign({}, u[0]) : null; if (user) delete user.coins;
-    const d = { k: 'sync', v: 1, t: Date.now(), user, prog: this.progress(), friends: lget(LKEY.friends, []), applied: lget(LKEY.applied, []), pack: pk && pk.raw || null };
+    const d = { k: 'sync', v: 1, t: Date.now(), user, prog: this.progress(), site: this.site(), friends: lget(LKEY.friends, []), applied: lget(LKEY.applied, []), pack: pk && pk.raw || null };
     let code = await Pack.enc(d); if (code.length > 6000 && d.pack) { d.pack = null; code = await Pack.enc(d); }
-    lset(LKEY.lastSync, Date.now()); return { code, link: SITE() + '#sync=' + code };
+    if (pin) code = await Pack.lock(code, pin);
+    lset(LKEY.lastSync, Date.now()); return { code, link: SITE() + '#sync=' + code, locked: !!pin };
   },
   progress() { const p = Auth.snapshot(); if (p.sketch && JSON.stringify(p.sketch).length > 6000) delete p.sketch; return p; },
   summary(user, prog) { const s = user ? JSON.parse(user.stats || '{}') : {}; return { name: user ? user.name : '–', xp: user ? +user.xp : 0, syl: Object.values((prog || {}).syl || {}).filter(Boolean).length, quizzes: +s.quizzes || 0 }; },
   ask(d) {
     const here = this.summary((localCore().raw().users || [])[0], Auth.snapshot()), there = this.summary(d.user, d.prog);
-    const b = openModal(`<p class="dl-kicker">Sync link</p><h2>Load progress from another device?</h2><p class="dl-small dl-muted">Saved ${new Date(d.t).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}.</p>
-     ${H.table(['', 'From the link', 'On this device'], [['Name', esc(there.name), esc(here.name)], ['XP', fmt(there.xp), fmt(here.xp)], ['Syllabus ticks', there.syl, here.syl], ['Quizzes', there.quizzes, here.quizzes]], 'Compare progress')}
+    const sc = this.siteCount(d.site), hc = this.siteCount(this.site());
+    const b = openModal(`<p class="dl-kicker">Master link</p><h2>Load progress from another device?</h2><p class="dl-small dl-muted">Saved ${new Date(d.t).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}.</p>
+     ${H.table(['', 'From the link', 'On this device'], [['Name', esc(there.name), esc(here.name)], ['XP', fmt(there.xp), fmt(here.xp)], ['Lessons read', sc.read, hc.read], ['Questions answered', sc.mcq, hc.mcq], ['Written answers', sc.written, hc.written], ['Syllabus ticks', there.syl, here.syl], ['Quizzes', there.quizzes, here.quizzes]], 'Compare progress')}
      <div class="dl-row"><button type="button" class="dl-btn" data-m autofocus>Combine both</button><button type="button" class="dl-btn dl-ghost" data-r>Replace this device</button><button type="button" class="dl-btn dl-ghost" data-x>Cancel</button></div>
      <p class="dl-small dl-muted"><b>Combine</b> keeps every tick, the higher scores and all cosmetics. Your shared GIS Points stay as they are.</p>`, 'Load progress');
     b.querySelector('[data-x]').onclick = closeModal;
@@ -128,7 +233,9 @@ const Sync = {
     localCore().replace(S); const fr = merge ? lget(LKEY.friends, []) : []; (d.friends || []).forEach(f => { const i = fr.findIndex(x => x.uid === f.uid); if (i < 0) fr.push(f); else if (f.t > fr[i].t) fr[i] = f; }); lset(LKEY.friends, fr);
     lset(LKEY.applied, [...new Set((merge ? lget(LKEY.applied, []) : []).concat(d.applied || []))]);
     if (d.pack) { const cur = lget(LKEY.pack, null); if (!cur || cur.t < (d.pack.t || 0)) await Classroom.receive(d.pack, true); }
+    const site = this.loadSite(d.site, merge);
     await Auth.reload(); toast(merge ? 'Progress combined on this device' : 'Progress loaded on this device'); refreshAll();
+    if (site) setTimeout(() => location.reload(), 900);   // the lesson pages read their progress when they open
   },
   stale() { return (lget(LKEY.changed, 0) || 0) > (lget(LKEY.lastSync, 0) || 0); }
 };
@@ -184,7 +291,7 @@ const Classroom = {
       if (!window.crypto || !crypto.subtle) throw new Error('This browser cannot check class updates');
       const role = Admin.roleOf(raw.key); if (!role) throw new Error('This class update was not made by an admin of this site, so it was ignored');
       if (!(await Admin.verify(raw.p, raw.s, raw.key))) throw new Error('This class update has been changed since it was made, so it was ignored');
-      const body = JSON.parse(raw.p), cur = lget(LKEY.pack, null); if (cur && cur.t >= body.t) { if (!quiet) toast('You already have this class update (or a newer one)'); return; }
+      const body = Pack.clean(JSON.parse(raw.p), 0), cur = lget(LKEY.pack, null); if (cur && cur.t >= body.t) { if (!quiet) toast('You already have this class update (or a newer one)'); return; }
       const msgs = this.apply(body, role) || []; lset(LKEY.pack, { id: body.id, t: body.t, by: body.by, data: body.data, raw }); await Auth.reload();
       if (!quiet) toast(`Class update from ${body.by} loaded`); msgs.forEach((m, i) => setTimeout(() => toast(m), 1500 * (i + 1))); if (!quiet) refreshAll();
       Game.popups();
@@ -213,7 +320,7 @@ const Classroom = {
 /* ---------- coins, avatars, goals, announcements ---------- */
 const Game = {
   _pend: {},
-  item(id) { return (Auth.S.shop || []).find(x => x.id === id) || null; },
+  item(id) { return (Auth.S.shop || []).find(x => x.id === id) || OWNER_ITEMS.find(x => x.id === id) || null; },
   val(eq, slot) { const it = this.item((eq || {})[slot]); return it ? it.value : ''; },
   avatar(eq, name, size) { const av = this.val(eq, 'avatar'), fr = this.val(eq, 'frame'); return `<span class="dl-ava dl-fr-${esc(fr || 'none')}" style="--s:${size || 36}px" aria-hidden="true"><span class="${av ? 'dl-emo' : ''}">${av ? esc(av) : esc(String(name || '?').trim()[0] || '?').toUpperCase()}</span></span>`; },
   title(eq) { const t = this.val(eq, 'title'); return t ? `<span class="dl-ttl">${esc(t)}</span>` : ''; },
@@ -265,12 +372,12 @@ const Game = {
 };
 
 /* ---------- privacy: what is saved, and deleting it ---------- */
-const PRIV_UPDATED = '25 November 2026';
+const PRIV_UPDATED = '9 December 2026';
 const Privacy = {
   groups() {
-    let all = []; try { all = Object.keys(localStorage).filter(k => /^rm/.test(k)); } catch (e) { } const has = re => all.filter(k => re.test(k));
+    let all = []; try { all = Object.keys(localStorage).filter(k => /^(rm|dt\.)/.test(k)); } catch (e) { } const has = re => all.filter(k => re.test(k));
     return [
-      { id: 'progress', t: 'Progress and profile', d: 'Ticks, quiz scores, lessons done, XP, cosmetics, your display name, sketches and settings.', keys: has(/^(rmrev_|rmlocal_db|rm_changed|rm_lastsync|rm_applied|rmpop|rmdemo|rmauth)/) },
+      { id: 'progress', t: 'Progress and profile', d: 'Lessons read, question and written-answer results, flashcards, papers, ticks, XP, cosmetics, your display name, sketches and settings.', keys: has(/^(rmrev_|rmlocal_db|rm_changed|rm_lastsync|rm_applied|rmpop|rmdemo|rmauth|dt\.)/) },
       { id: 'friends', t: 'Friends you added', d: 'The cards (names and scores) of friends you added to your leaderboard.', keys: has(/^rm_friends$/) },
       { id: 'class', t: 'Class updates', d: 'Announcements, goals, questions and the class board from your teacher.', keys: has(/^(rm_pack|rm_trust)$/) },
       { id: 'admin', t: 'Admin key and drafts', d: 'Only on a teacher\'s or admin\'s device: the signing key, unpublished drafts and publish history.', keys: has(/^(rm_adminkey|rm_draft|rm_pubhist)$/) },

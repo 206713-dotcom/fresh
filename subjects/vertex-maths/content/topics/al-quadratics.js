@@ -365,7 +365,7 @@ export default {
           prompt: askX ? `For which real $x$ does $${expr}$ take its ${word} value?` : `What is the ${word} value of $${expr}$ for real $x$?`,
           answer: {type: 'number', value: askX ? h : k},
           hint: a === 1 ? 'Complete the square: halve the coefficient of $x$.' : `Take out the factor $${a}$ from the $x$ terms first, then complete the square.`,
-          solution: [`$${expr} = ${a === 1 ? '' : a === -1 ? '-' : a}(${fac(h)})^2 ${k < 0 ? '-' : '+'} ${Math.abs(k)}$.`,
+          solution: [`$${expr} = ${a === 1 ? '' : a === -1 ? '-' : a}(${fac(h)})^2${k === 0 ? '' : ` ${k < 0 ? '-' : '+'} ${Math.abs(k)}`}$.`,
             `The square is never negative, so ${a > 0 ? 'the expression is at least' : 'the expression is at most'} $${k}$, with equality when $x = ${h}$.`,
             askX ? `So the ${word} value occurs at $x = ${h}$.` : `So the ${word} value is $${k}$.`]
         };
@@ -443,7 +443,7 @@ export default {
         let newS, newP, desc, steps;
         if (kind === 'scale') {
           newS = k * s; newP = k * k * p; desc = `$${k === -1 ? '-' : k}\\alpha$ and $${k === -1 ? '-' : k}\\beta$`;
-          steps = [`New sum: $${k === -1 ? '-' : k}(\\alpha + \\beta) = ${newS}$. New product: $${k * k}\\alpha\\beta = ${newP}$.`];
+          steps = [`New sum: $${k === -1 ? '-' : k}(\\alpha + \\beta) = ${newS}$. New product: $${k * k === 1 ? '' : k * k}\\alpha\\beta = ${newP}$.`];
         } else if (kind === 'shift') {
           newS = s + 2 * k; newP = p + k * s + k * k; desc = `$\\alpha ${k < 0 ? '-' : '+'} ${Math.abs(k)}$ and $\\beta ${k < 0 ? '-' : '+'} ${Math.abs(k)}$`;
           steps = [`New sum: $(\\alpha + \\beta) ${k < 0 ? '-' : '+'} ${2 * Math.abs(k)} = ${newS}$.`, `New product: $\\alpha\\beta ${k < 0 ? '-' : '+'} ${Math.abs(k) === 1 ? '' : Math.abs(k)}(\\alpha + \\beta) + ${k * k} = ${newP}$.`];

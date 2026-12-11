@@ -4,7 +4,7 @@
   'use strict';
   const TAU = Math.PI * 2, M = {}, kills = new Set(); let uid = 0;
   const reduce = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const C = { d: '#2f6b4f', s: '#e8875a', ink: '#132c27', ink2: '#3d5a4c', ink3: '#6f877a', gold: '#c99a1e', lav: '#8a6ee6', red: '#d64545', blue: '#4f86c6', line: 'rgba(19,44,39,.14)' };
+  const C = { d: '#2f7a55', s: '#b8672f', ink: '#142a23', ink2: '#3f5a50', ink3: '#62786e', gold: '#a8822c', lav: '#6a5a9a', red: '#c2483c', blue: '#3c7298', line: 'rgba(20,42,35,.12)' };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), f1 = x => (Math.round(x * 10) / 10).toFixed(1), f0 = x => Math.round(x);
   function cv(canvas, h) { const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.max(280, canvas.clientWidth || canvas.parentElement.clientWidth || 600); canvas.style.height = h + 'px'; canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); const g = canvas.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return { g, w, h }; }
@@ -29,14 +29,20 @@
   // a plot area in 0..1 units with the axes drawn the IGCSE way
   function plot(g, w, h, xl, yl, pad = { l: 46, r: 24, t: 20, b: 36 }) {
     const X = u => pad.l + u * (w - pad.l - pad.r), Y = v => h - pad.b - v * (h - pad.t - pad.b);
-    g.clearRect(0, 0, w, h); g.strokeStyle = C.ink2; g.lineWidth = 1.6; g.beginPath(); g.moveTo(X(0), Y(1.02)); g.lineTo(X(0), Y(0)); g.lineTo(X(1.02), Y(0)); g.stroke();
-    txt(g, yl, X(0) - 6, Y(1.04), C.ink2, 12, 'left'); txt(g, xl, X(1.02), Y(0) + 22, C.ink2, 12, 'right');
+    g.clearRect(0, 0, w, h);
+    g.save(); g.strokeStyle = 'rgba(47,122,85,.08)'; g.lineWidth = 1; g.beginPath();
+    for (let i = 1; i < 5; i++) { g.moveTo(X(i / 5), Y(0)); g.lineTo(X(i / 5), Y(1)); g.moveTo(X(0), Y(i / 5)); g.lineTo(X(1), Y(i / 5)); }
+    g.stroke(); g.strokeStyle = C.ink2; g.fillStyle = C.ink2; g.lineWidth = 1.6; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.beginPath(); g.moveTo(X(0), Y(1.03)); g.lineTo(X(0), Y(0)); g.lineTo(X(1.03), Y(0)); g.stroke();
+    g.beginPath(); g.moveTo(X(0), Y(1.03) - 7); g.lineTo(X(0) - 4, Y(1.03) + 1); g.lineTo(X(0) + 4, Y(1.03) + 1); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(X(1.03) + 7, Y(0)); g.lineTo(X(1.03) - 1, Y(0) - 4); g.lineTo(X(1.03) - 1, Y(0) + 4); g.closePath(); g.fill(); g.restore();
+    txt(g, yl, X(0) + 10, Y(1.04), C.ink2, 12, 'left', 600); txt(g, xl, X(1.03), Y(0) + 22, C.ink2, 12, 'right', 600);
     return { X, Y };
   }
   function txt(g, s, x, y, col = C.ink, px = 13, al = 'left', w = 500) { g.fillStyle = col; g.font = `${w} ${px}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y); }
-  function ln(g, P, x1, y1, x2, y2, col, w = 3, dash) { g.save(); g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; if (dash) g.setLineDash(dash); g.beginPath(); g.moveTo(P.X(x1), P.Y(y1)); g.lineTo(P.X(x2), P.Y(y2)); g.stroke(); g.restore(); }
+  function ln(g, P, x1, y1, x2, y2, col, w = 3, dash) { g.save(); g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; if (dash) g.setLineDash(dash); g.beginPath(); g.moveTo(P.X(x1), P.Y(y1)); g.lineTo(P.X(x2), P.Y(y2)); g.stroke(); g.restore(); }
   function guide(g, P, x, y, lx, ly) { ln(g, P, 0, y, x, y, C.ink3, 1.2, [3, 4]); ln(g, P, x, y, x, 0, C.ink3, 1.2, [3, 4]); if (ly) txt(g, ly, P.X(0) - 6, P.Y(y), C.ink2, 12, 'right', 600); if (lx) txt(g, lx, P.X(x), P.Y(0) + 13, C.ink2, 12, 'center', 600); }
-  function dot(g, P, x, y, col = C.gold, r = 5) { g.fillStyle = col; g.beginPath(); g.arc(P.X(x), P.Y(y), r, 0, TAU); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke(); }
+  function dot(g, P, x, y, col = C.gold, r = 5) { const px = P.X(x), py = P.Y(y); g.save(); g.globalAlpha = 0.16; g.fillStyle = col; g.beginPath(); g.arc(px, py, r * 2.3, 0, TAU); g.fill(); g.restore(); g.fillStyle = '#fff'; g.beginPath(); g.arc(px, py, r + 2, 0, TAU); g.fill(); g.fillStyle = col; g.beginPath(); g.arc(px, py, r, 0, TAU); g.fill(); }
   function area(g, P, pts, col, a = 0.22) { g.save(); g.globalAlpha = a; g.fillStyle = col; g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(P.X(x), P.Y(y)) : g.moveTo(P.X(x), P.Y(y))); g.closePath(); g.fill(); g.restore(); }
   const ease = (o, k, target, dt) => { o[k] += (target - o[k]) * cl(dt * 7); return o[k]; };
   // demand P = a - bQ, supply P = c + dQ (all in 0..1 units)

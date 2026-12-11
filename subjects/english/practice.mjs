@@ -1,18 +1,45 @@
+import { comprehensionBank, comprehensionTask } from './comprehension.mjs';
 import { languageEssays } from './large-practice.mjs';
 import { extraDeskTasks } from './expanded-bank.mjs';
-const harbour = `At six on Saturday, the harbour gates were already open. Volunteers had moved the repair workshop indoors after overnight rain. The new hall was harder to find, so Mina chalked arrows on the pavement. By noon, thirty bicycles had been repaired. She counted the untouched bicycles twice before deciding to keep the doors open another hour.`;
+const harbour = `At six on Saturday, the harbour gates were already open. Volunteers had moved the repair workshop indoors after overnight rain. The new hall was harder to find, so Mina chalked arrows on the pavement. By noon, thirty bicycles had been repaired. She counted the untouched bicycles twice before deciding to keep the doors open another hour.
 
-const library = `The old station library extended its opening hours last winter. Students now have somewhere warm to work after school, and weekend shifts suit readers who work late. A small donation paid for improved lighting, which made the quiet room usable after dark. The library lends tablets as well as books, and its volunteers help people complete online forms. Residents with weak internet connections can reserve a desk. The station location means that people can visit without paying for a second bus journey. Book deliveries reach readers with limited mobility. Rather than charging for every activity, the library offers free workshops and lends tools for simple repairs. Its shelves used to crowd the entrance. They have been rearranged, making it easier to move between sections. The manager calls the service “a second front door into the town”. She welcomes higher attendance but worries that the council may assume the volunteers can maintain the service alone.`;
+The harbour was usually quiet at that time on a Saturday. This morning chains clicked and wheels turned just inside the hall doors. The volunteers sorted jobs by the tools they needed rather than by the order in which they arrived. A puncture could be dealt with outside if the rain held off, but a bicycle with loose brakes had to stay where there was a stand and enough light to work.
+
+Mina sent a helper back to the gate. Someone who followed the old notice would reach a locked shed and might go home without ever seeing the chalk marks. The arrows helped people who were already on the right pavement, while the helper could catch people arriving from the other direction. That distinction became obvious only when a man came in carrying a wheel under each arm. He had walked past the hall twice.
+
+As the queue shortened, Mina asked what the remaining owners needed by Monday. One had no other way to get to work. Another was happy to leave a bicycle for next week if the team could keep it somewhere dry. The volunteers stopped promising an identical wait to everyone and started giving accurate times. When the last tool was put away, Mina left a notice at the gate explaining where the workshop would meet if it rained again.`;
+
+const library = `The old station library extended its opening hours last winter. Students now have somewhere warm to work after school, and weekend shifts suit readers who work late. A small donation paid for improved lighting, which made the quiet room usable after dark. The library lends tablets as well as books, and its volunteers help people complete online forms. Residents with weak internet connections can reserve a desk. The station location means that people can visit without paying for a second bus journey. Book deliveries reach readers with limited mobility. Rather than charging for every activity, the library offers free workshops and lends tools for simple repairs. Its shelves used to crowd the entrance. They have been rearranged, making it easier to move between sections. The manager calls the service “a second front door into the town”. She welcomes higher attendance but worries that the council may assume the volunteers can maintain the service alone.
+
+At the end of a wet afternoon, the station building fills gradually. A student sits near a socket. A man who used to make his council appointments in person asks for help reading a form on a screen. From the desk the two visits look similar: both people stay for twenty minutes and both borrow something before leaving. They have used the same room for quite different reasons.
+
+There are still limits. The service does not have enough volunteers to deliver books every day, and the small room is busy when several people have booked desks at the same time. On those evenings the manager reminds visitors why the extended hours were introduced: to give people more ways to come, rather than to move the old queue to a later hour.
+
+The library keeps a count of visits but also asks what made each visit possible. The manager wants those replies kept alongside the total when the council reviews the project. She is pleased that the station is becoming part of people’s routines. Her concern is that a fuller room may be read as a promise that the present team can do more with the same resources.`;
 
 const storm = `At the crossing, the river shouldered through the arch, carrying branches like broken oars. The flood gauge was a thin red stitch on the far wall. I could see the village lights trembling in the water, and for a moment it looked as if the village itself were about to come undone. The barrier gave a dry click. I put down my bag and listened.
 
-The bridge keeper, Alma, came from the hut with a lantern. She closed the footpath and called the council. The main road was still open, but waiting there meant missing the last bus. A shopkeeper offered to let passengers wait inside. By midnight the river was falling. Alma suggested putting a painted depth marker on the near wall and arranging a volunteer rota before winter.`;
+The bridge keeper, Alma, came from the hut with a lantern. She closed the footpath and called the council. The main road was still open, but waiting there meant missing the last bus. A shopkeeper offered to let passengers wait inside. By midnight the river was falling. Alma suggested putting a painted depth marker on the near wall and arranging a volunteer rota before winter.
+
+I had been sure the closure would be the hardest decision. Once the footpath was closed, though, there was still the problem of what people should do with the next half hour. A notice on the barrier faced the crossing. Anyone coming down from the village saw only the blank back of it. Alma went up to meet the next group instead of waiting for them to reach the water. She left the lantern with me and asked me to keep it pointed at the barrier.
+
+Inside the shop a passenger drew the route to the main road on the back of a receipt. The line wandered across the paper where the pavement narrowed and then stopped at the bus stop. Looking at it, I understood why saying that another road was open had not really answered anyone’s question. The people waiting needed to know when they could leave and whether they would have to stand outside.
+
+By the time we returned to the crossing, the branches had caught against one another below the arch. The river had not stopped moving, but the lights no longer seemed to be breaking apart. Alma picked up the lantern, turned it towards the near wall, and showed me where she would put the new mark. It was somewhere a person could read it without having to step onto the path at all.`;
 
 const market = `Text A · A stallholder
 The market closes just as most office workers finish. A trial last summer brought in a younger crowd and gave local musicians a place to play. Extra lighting would cost money, but stallholders could share the bill if the trial ran on Fridays only.
 
+We already pay towards the daytime collection and would contribute to a published end-of-evening check. Some traders can stay only if they know when the last delivery and collection will happen. That is why I would rather agree one evening and publish clear times than allow every stall to decide separately. The visitors we want are those who cannot get here in the day, not simply people who already come on Saturdays.
+
+There should be a record of what the later opening achieves. A busy square and a useful market are not exactly the same. Ask stallholders whether trading covers the extra costs and ask first-time shoppers why the earlier hours did not suit them. If late opening brings people into the market who would otherwise be unable to come, that is a good reason to continue the trial.
+
 Text B · A resident
-The summer trial left litter outside our building and made it hard for my father to sleep. The council counted visitors but never asked neighbours what had changed. I would support a shorter trial if stalls faced away from homes and council staff monitored noise and collected rubbish before midnight.`;
+The summer trial left litter outside our building and made it hard for my father to sleep. The council counted visitors but never asked neighbours what had changed. I would support a shorter trial if stalls faced away from homes and council staff monitored noise and collected rubbish before midnight.
+
+The street made a different impression at six the next morning from the one in the council photographs. The pictures showed lights and people enjoying themselves; by morning paper cups had caught along the railings and delivery vans were trying to use the same space as the cleaners. We were told to send comments through an online form, but several of the older residents did not know that it existed.
+
+I understand why traders want customers who work until late. A shorter trial seems fair if the council also publishes the closing times and asks someone to deal with complaints while the stalls are still open. Test the arrangements first on the part of the square farthest from the flats. A successful evening should mean that traders can earn enough to stay and that people living beside them can still use their homes as usual.`;
 
 export const papers = [
   { id: 'p1', title: 'Reading', markScheme: 'https://www.cambridgeinternational.org/Images/718838-2027-specimen-paper-1-mark-scheme.pdf' },
@@ -20,10 +47,14 @@ export const papers = [
 ];
 
 const exercises = [
-  { id: 'comprehension', paper: 'p1', number: '1', title: 'Comprehension', marks: 4, timing: 5, source: harbour,
-    prompt: 'Why was the workshop moved? Give two details about the response to the change. What does Mina’s decision at noon suggest about her attitude?',
-    example: 'It had rained overnight (1). The volunteers put the workshop inside the hall (1), and Mina marked the route with arrows (1). Mina is determined to help the remaining cyclists (1).',
-    criteria: [['Reading', 4, 'Award one mark per distinct valid point: rain; indoor location; arrows to guide visitors; a supported inference that Mina wanted to help those still waiting. Accept equivalent wording.']] },
+  comprehensionTask('comprehension', 'Comprehension', harbour, [
+    ['Why was the repair workshop moved indoors?', 1, 'It had rained overnight.'],
+    ['Explain in your own words why the chalk arrows alone were insufficient and how Mina responded.', 4, 'People following the old notice could reach the locked shed and never see the arrows. Mina sent a helper to the gate to redirect people arriving from the other direction.'],
+    ['Give two details about what had happened by noon.', 2, 'Thirty bicycles had been repaired. Mina counted the untouched bicycles twice. Accept her decision to extend the session as an alternative.'],
+    ['Give two reasons why work on loose brakes had to stay inside the hall.', 2, 'The volunteers needed a bicycle stand and enough light.'],
+    ['Explain how the organisers adapted the workshop to different needs. Give three examples and explain why each was useful.', 6, 'The helper redirected people who could miss the arrows; Mina found out which owners needed bicycles by Monday, so urgent jobs could be identified; the team gave accurate times or stored a non-urgent bicycle somewhere dry, so owners could plan. Accept other supported examples.'],
+    ['(i) Explain what the man with two wheels had done before reaching the hall [2]. (ii) What does his arrival help Mina and the reader understand about the directions? Explain using the text [3].', 5, 'He had walked past the hall twice while carrying the wheels. His experience makes it clear that signs only help people who see them. A person can get close to the right building and still miss the entrance, making direct help worthwhile.'],
+  ]),
   { id: 'summary', paper: 'p1', number: '2(a)', title: 'Selective summary', marks: 15, timing: 18, target: [0,120], source: library,
     prompt: 'Summarise the ways the station library makes its services easier to access. Write in continuous prose, in your own words as far as possible, using no more than 120 words.',
     example: 'Later opening gives students a place to study and lets people who finish work late visit. Better lighting makes the study room usable at night. Visitors can borrow tablets, reserve desks when home internet is poor and get help with digital paperwork. The station location avoids an extra bus fare, and deliveries serve people who struggle to travel. Workshops are free, tools can be borrowed, and visitors can now move between shelves more easily.',
@@ -104,7 +135,7 @@ const compositionBands = [
   '21–24: precise vocabulary, purposeful sentence variety, consistent register and high accuracy. 17–20: mostly precise and accurate with range. 13–16: some precision and variety with generally secure control. 9–12: straightforward expression with uneven control. 5–8: limited range and frequent errors. 1–4: substantial imprecision or errors impede meaning. 0: no creditable content.',
 ];
 
-export const rubricVersion = 'Fresh 0500 practice · 2027 specimen v2 adaptation';
+export const rubricVersion = 'Fresh 0500 practice · 2027 specimen v3 adaptation';
 const objectiveMap = {
   comprehension: ['R1','R2','R5'],
   summary: ['R1','R2','R5','W1','W2','W3'],
@@ -118,7 +149,7 @@ const objectiveMap = {
 };
 const compositionObjectives = ['W1','W2','W3','W4','W5'];
 
-export const tasks = [...exercises, ...extraDeskTasks, ...languageEssays()].map(task => {
+export const tasks = [...exercises, ...comprehensionBank(), ...extraDeskTasks, ...languageEssays()].map(task => {
   const bands = task.marks === 40 ? compositionBands : bandGuides[task.id]
     ?? (task.id.startsWith('section-0500-directed-') ? bandGuides.directed : []);
   return {
