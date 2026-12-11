@@ -1,26 +1,185 @@
-# EcBiz Paper 1 authoring guidelines
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../../gis-points.css?v=6">
+<script src="../../gis-points.js?v=9"></script>
+<script src="../../fresh-class.js?v=1" data-subject="economics" defer></script>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob: https://gc.zgo.at; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://gisfresh.goatcounter.com; font-src 'self' data:; connect-src 'self' https: blob: data:; media-src 'self' blob: https://junyi-chai.github.io; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- fresh-preload: the security policy above stops the browser fetching ahead, so the scripts are listed here and load together. Made by scripts/preload-links.mjs: run it again after changing a script tag or an import. -->
+<link rel="preload" as="script" href="../science-loading.js?v=1">
+<link rel="preload" as="script" href="site/shims.js?v=econ-13">
+<link rel="preload" as="script" href="catalog.js?v=mint-1">
+<link rel="preload" as="script" href="lesson-points.js">
+<link rel="preload" as="script" href="flashcard-decks.js">
+<link rel="preload" as="script" href="explanations.js">
+<link rel="preload" as="script" href="note-visuals.js?v=study-layout-1">
+<link rel="preload" as="script" href="syllabus-notes.js">
+<link rel="preload" as="script" href="syllabus-visuals.js">
+<link rel="preload" as="script" href="site/market.js?v=mint-13">
+<link rel="preload" as="script" href="site/photo-answer.js?v=photo-review">
+<link rel="preload" as="script" href="site/practice.js?v=prepared-answers-1">
+<link rel="preload" as="script" href="../fresh-cards.js?v=3">
+<link rel="preload" as="script" href="site/routes.js?v=native-tools-1">
+<link rel="preload" as="script" href="paper1-render.js?v=1">
+<link rel="preload" as="script" href="site/tools.js?v=paper1-rebuild-1">
+<link rel="preload" as="script" href="site/lesson-video-cases.js?v=1">
+<link rel="preload" as="script" href="site/lesson-video-diagrams.js?v=1">
+<link rel="preload" as="script" href="site/lesson-video-motion.js?v=cue-visuals-1">
+<link rel="preload" as="script" href="site/lesson-video.js?v=time-controls-2">
+<link rel="preload" as="script" href="site/lesson-models.js?v=1">
+<link rel="preload" as="script" href="site/lesson-model-player.js?v=mint-1">
+<link rel="preload" as="script" href="site/lesson-checks.js?v=1">
+<link rel="preload" as="script" href="site/models.js?v=mint-2">
+<link rel="preload" as="script" href="site/app.js?v=text-visual-1">
+<!-- /fresh-preload -->
+<link rel="icon" href="../../fresh.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="EcBiz Economics: Cambridge IGCSE Economics 0455 notes, diagrams, worked examples, key terms, flashcards and questions, with exam practice and local AI marking.">
+<title>EcBiz Economics</title>
+<link rel="stylesheet" href="site/fonts.css?v=econ-13">
+<link rel="stylesheet" href="site/app.css?v=econ-13">
+<link rel="stylesheet" href="site/base.css?v=econ-13">
+<link rel="stylesheet" href="site/econ.css?v=responsive-1">
+<link rel="stylesheet" href="site/daily-revision.css?v=1">
+<link rel="stylesheet" href="revision-tools.css?v=study-layout-1">
+<link rel="stylesheet" href="study-tools.css?v=study-layout-1">
+<link rel="stylesheet" href="answer-review.css?v=feedback-layout-1">
+<link rel="stylesheet" href="games-guis.css?v=native-tools-1">
+<link rel="stylesheet" href="site/tools.css?v=paper-source-1">
+<link rel="stylesheet" href="paper1.css?v=1">
+<link rel="stylesheet" href="../../photo-ocr/photo-ocr.css">
+<link rel="stylesheet" href="site/photo-answer.css?v=photo-review">
+<link rel="stylesheet" href="site/lesson-models.css?v=mint-1">
+<link rel="stylesheet" href="site/lesson-video.css?v=time-controls-1">
+<link rel="stylesheet" href="../ecbiz-intro.css?v=1">
+<script>
+/* The entrance film plays when you open Economics from Fresh (#enter), or on the first visit of a session with no address. */
+(function () { var h = location.hash.slice(1), seen = false, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try { seen = !!sessionStorage.getItem('economics.intro'); } catch (e) {}
+  if (/[?&]introT=/.test(location.search) || (!still && (h === 'enter' || (!h && !seen)))) document.documentElement.classList.add('eb-intro'); })();
+</script>
+<script defer src="../ecbiz-intro.js?v=1" data-subject="economics"></script>
+<link rel="stylesheet" href="../science-loading.css?v=1">
+<link rel="stylesheet" href="site/theme.css?v=mint-7">
+</head>
+<body>
+<div id="ebIntro" aria-hidden="true"><div id="ebIntroSky"></div><canvas id="ebIntroGL"></canvas><p id="ebIntroCap"><b></b><span></span></p><button type="button" id="ebIntroSkip" tabindex="-1">Skip</button></div>
 
-## Papers reviewed
+<header class="bar course-bar" id="bar" hidden>
+  <div class="course-brand">
+    <a href="../../" aria-label="Fresh homepage"><img src="../../fresh-bright.svg" width="32" height="32" alt=""></a>
+    <a href="#start">EcBiz Economics</a>
+  </div>
+  <nav class="course-links" aria-label="Economics">
+    <a class="tool course-wide-link" href="#start">Home</a>
+    <a class="tool" href="#economics">Lessons</a>
+    <a class="tool tool-practice" href="#practice">Practice</a>
+    <a class="tool" href="#flashcards">Flashcards</a>
+    <a class="tool course-wide-link" href="#tool/revision-test">Mocks</a>
+    <a class="tool course-wide-link" href="#tool/revision-checklist">Checklist</a>
+    <details class="course-more" id="course-more">
+      <summary class="tool">More</summary>
+      <div class="course-menu">
+        <a class="course-compact-link" href="#tool/revision-test">Mocks</a>
+        <a class="course-compact-link" href="#tool/revision-checklist">Checklist</a>
+        <a href="#models">Diagrams</a>
+        <a href="#films">Worked examples</a>
+        <a href="#terms">Key terms</a>
+        <a href="#quiz">Quick quiz</a>
+        <a href="#record">My progress</a>
+        <a href="#tool/games">Games</a>
+        <a href="#tools">All tools</a>
+      </div>
+    </details>
+  </nav>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    <input id="q" type="search" placeholder="Search lessons or terms" autocomplete="off" aria-label="Search lessons or terms">
+    <div class="results" id="results" hidden></div>
+  </div>
+</header>
+<div class="science-loading" id="science-loading" data-subject="Economics">
+  <div>
+    <span class="science-spinner" aria-hidden="true"></span>
+    <h1>Opening Economics</h1>
+    <p role="status">Loading lessons and study tools…</p>
+    <div class="science-loading-actions" hidden>
+      <button type="button">Try again</button>
+      <a href="../../">Back to Fresh</a>
+    </div>
+  </div>
+</div>
+<noscript><style>#science-loading { display: none; }</style><p>Enable JavaScript to use Economics. </p></noscript>
+<script src="../science-loading.js?v=1"></script>
+<canvas id="air" aria-hidden="true"></canvas>
 
-| Paper | Examples of question construction |
-| --- | --- |
-| [May/June 2023, 0455/12](https://cdn.qualifiedquest.com/papers/igcse-o-level/economics-0455/2023/0455_s23_qp_12.pdf) | Q2 asks what causes a PPC change. Q5 requires a market demand schedule. Q7 combines a supply diagram and its implications for firms. Q23 requires comparing changes across two time series. |
-| [May/June 2024, 0455/12](https://cdn.qualifiedquest.com/papers/igcse-o-level/economics-0455/2024/0455_s24_qp_12.pdf) | Q3 uses a PPC. Q6 uses paired demand and supply effects. Q10 compares two labour markets and a minimum wage. Q19 reads the incidence of a tax from a diagram. Q30 compares components of the current account in a table. |
-| [May/June 2025, 0455/12](https://cdn.qualifiedquest.com/papers/igcse-o-level/economics-0455/2025/0455_s25_qp_12.pdf) | Q3 tests movement between PPC points. Q5 brings a market schedule into a calculation. Q6 uses four diagrams as answers. Q8 compares paired supply conditions using a yes/no column. Q18 classifies a tax from a graph. |
-| [Official 2027 specimen, 0455/01](https://www.cambridgeinternational.org/Images/718808-2027-specimen-paper-1.pdf) | Q4–5 use demand and supply shifts, Q10 uses a price-control diagram, Q14 reads a labour-market equilibrium, Q18 uses a paired answer table, Q19 presents four ATC diagrams and Q40 compares graphical trade data. |
+<section class="start" id="start" aria-label="Economics home">
+ <div class="hero">
+  <canvas id="market" role="img" aria-label="A live supply and demand diagram with buyers and sellers trading at the equilibrium price. It changes to show one idea at a time."></canvas>
+  <div class="start-main">
+    <div class="start-copy">
+      <p class="eyebrow">Cambridge IGCSE Economics · 0455</p>
+      <h1>EcBiz <em>Economics</em></h1>
+      <p class="lede">Clear notes, live diagrams and exam practice for every part of the syllabus.</p>
+      <div class="start-cta">
+        <a class="btn" href="#tool/revision-review">Revise today <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="#economics">Browse lessons</a>
+        <a class="btn ghost" href="#practice">Start practice</a>
+      </div>
+      <nav class="start-picks" aria-label="Jump in">
+        <a href="#economics"><b>Lessons</b><small>Six chapters, step by step</small></a>
+        <a href="#models"><b>Diagrams</b><small>Move the curves yourself</small></a>
+        <a href="#flashcards"><b>Flashcards</b><small>Key terms in minutes</small></a>
+        <a href="#tool/revision-test"><b>Mocks</b><small>Timed, exam style</small></a>
+      </nav>
+    </div>
+  </div>
+  <div class="start-foot">
+    <details class="live-note">
+      <summary>About the model</summary>
+      <div>
+        <p id="mkSay"></p>
+        <p>The model uses illustrative data.</p>
+      </div>
+    </details>
+    <div class="orb-ctl">
+      <p class="orb-name" id="mkName" aria-live="polite"></p>
+      <div class="orb-chips" id="mkChips" role="group" aria-label="Choose an idea to show"></div>
+      <p class="orb-key" id="mkKey"></p>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#start" data-jump="homeMore">Study previews <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+ </div>
+ <div class="home-more" id="homeMore"></div>
+</section>
 
-The three historical papers contain 90 items in total. They establish the question style. Use the [0455 syllabus for 2027–2029](https://www.cambridgeinternational.org/Images/718148-2027-2029-syllabus.pdf) and the 40-question specimen for topic scope, assessment objectives and timing. The [syllabus update](https://www.cambridgeinternational.org/Images/736034-2027-2029-syllabus-update.pdf) records corrections to Specimen Paper 2.
+<main id="view" tabindex="-1" hidden></main>
 
-## Writing questions
-
-1. **Ask one direct, answerable question.** Start with a short situation or the data when the task needs it, then ask for the price, cause, consequence, definition, classification or calculation. Remove generic scenario openings and repetitive “best illustrates” wording. Use “most likely” where economic outcomes depend on a stated assumption.
-2. **Vary the task inside each topic.** Mix recognition, classification, causal prediction, calculation and reading a figure. PPC coverage should include available resources, trade-offs, efficient and inefficient points, movement along the frontier and inward, outward or one-sided shifts. Market coverage should include reading a schedule, locating equilibrium, distinguishing shifts from movements and interpreting price controls.
-3. **Make the stimulus necessary.** Use labelled, scaled axes, clear curve and point labels, explicit units and a consistent coordinate scale across answer diagrams. Use tables both for numerical evidence and for A–D answer rows. For paired answers, a candidate should need to evaluate both columns. The four combinations of two possible outcomes make good distractors when each column is independently meaningful.
-4. **Make the other three options plausible.** A wrong answer should reflect a real misconception such as reversing causality, moving along the wrong curve, treating an index-point change as a percentage, using the wrong denominator or confusing gross and net values. Check that all four options answer the same question, use parallel phrasing and can be read independently. Review unusually long or short options and avoid letting the key stand out through precision, units or wording.
-5. **Solve from the stem and stimulus before looking at the key.** Recalculate each numerical option, check the sign, units, rounding and time period, and test the three alternatives. Confirm that labels and values shown on the page agree with the explanation. State what stays constant if two plausible effects could otherwise apply.
-6. **Map each item to a 2027 syllabus outcome.** Use the official subtopic codes and preserve the AO1/AO2 mix. Apply the syllabus’s diagram limits, including the exclusions for market-failure welfare diagrams and monopoly theory. Use current content such as environmental sustainability, national minimum wage diagrams and ATC diagrams where the outcome calls for it.
-7. **Assemble papers with the 2027 timing and breadth.** Use 40 one-mark questions across all six chapters in 60 minutes. Mix diagram, data-table, answer-table and text questions. Avoid repeating a question family in close succession. Shuffle keyed positions independently of the stem, with ten answers per letter on each numbered form. Test the longest-option strategy across the bank using random tie-breaking.
-8. **Give every published item a stable ID.** A new question or a changed answer order requires a new ID if a learner may have saved an answer. Keep earlier versions available to resolve archived attempts and corrections.
-
-The EcBiz bank uses original question families with seeded context, data and diagram variants. The sources above inform the structure and scope of the questions.
+<script src="site/shims.js?v=econ-13"></script>
+<script src="catalog.js?v=mint-1"></script>
+<script src="lesson-points.js"></script>
+<script src="flashcard-decks.js"></script>
+<script src="explanations.js"></script>
+<script src="note-visuals.js?v=study-layout-1"></script>
+<script src="syllabus-notes.js"></script>
+<script src="syllabus-visuals.js"></script>
+<script src="site/market.js?v=mint-13"></script>
+<script src="site/photo-answer.js?v=photo-review"></script>
+<script src="site/practice.js?v=prepared-answers-1"></script>
+<script src="../fresh-cards.js?v=3"></script>
+<script src="site/routes.js?v=native-tools-1"></script>
+<script src="paper1-render.js?v=1"></script>
+<script src="site/tools.js?v=paper1-rebuild-1"></script>
+<script src="site/lesson-video-cases.js?v=1"></script>
+<script src="site/lesson-video-diagrams.js?v=1"></script>
+<script src="site/lesson-video-motion.js?v=cue-visuals-1"></script>
+<script src="site/lesson-video.js?v=time-controls-2"></script>
+<script src="site/lesson-models.js?v=1"></script>
+<script src="site/lesson-model-player.js?v=mint-1"></script>
+<script src="site/lesson-checks.js?v=1"></script>
+<script src="site/models.js?v=mint-2"></script>
+<script src="site/app.js?v=text-visual-1"></script>
+</body>
+</html>
 

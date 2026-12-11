@@ -1119,7 +1119,7 @@ family('1.1.2',(i,next)=>{
   });
 
 
-  function collect(chapter, limit) {
+  function collect(chapter, limit = Infinity) {
     const subset = families.filter(entry => Number(entry.outcome[0]) === chapter + 1);
     const queues = subset.map(() => []);
     const unique = new Set();
@@ -1136,7 +1136,7 @@ family('1.1.2',(i,next)=>{
     const grouped = [], order = shuffle(queues, random(chapter + 803));
     for (let i = 0; grouped.length < limit; i++) {
       const row = shuffle(order.map(queue => queue[i]).filter(Boolean), random(chapter * 443 + 5397 + i * 4559));
-      if (!row.length) throw new Error('Insufficient Paper 1 questions for Chapter ' + (chapter + 1));
+      if (!row.length) break;
       grouped.push(...row);
     }
     return grouped.slice(0, limit);
@@ -1157,9 +1157,7 @@ family('1.1.2',(i,next)=>{
   const count = 50;
   const dataQuestions = [2, 4, 4, 4, 4, 2];
   const hasStimulus = q => Boolean(q.data || q.graph || q.optionGraphs);
-  let cached;
-  function build() {
-    if (cached) return cached;
+  function firstEdition() {
     const pools = perMock.map((n, c) => collect(c, 650 + n * count));
     const practice = pools.flatMap((pool, c) => {
       const next = random(14276 + c * 731);
@@ -1181,7 +1179,115 @@ family('1.1.2',(i,next)=>{
       })
         .map((item, k) => format(item, '0455-2027-P1-FORM-' + (i+1) + '-' + (k+1), keys[k], next));
     });
-    cached = { practice, mocks, byId: new Map([...practice, ...mocks.flat()].map(item => [item.id, item])) };
+    return {practice,mocks};
+  }
+  const hasDiagram = q => Boolean(q.graph || q.optionGraphs);
+  const isText = q => !(hasStimulus(q) || q.rows);
+  const textKey = q => JSON.stringify([q.q, [...q.options].sort()]);
+
+  function spreadMockFormats(papers) {
+    const diagramCounts = papers.map(paper => paper.filter(hasDiagram).length);
+    const total = diagramCounts.reduce((sum, n) => sum + n, 0);
+    const each = Math.floor(total / papers.length);
+    const extra = total % papers.length;
+    const ranked = papers.map((_, i) => i).sort((a, b) => diagramCounts[b] - diagramCounts[a]);
+    const targets = papers.map(() => each);
+    for (const i of ranked.slice(0, extra)) targets[i]++;
+
+    // Trade equal-key questions in the same chapter so both forms keep their
+    // chapter mix, key distribution, and original question IDs.
+    for (const [i, paper] of papers.entries()) {
+      while (diagramCounts[i] < targets[i]) {
+        let moved = false;
+        for (const j of ranked) {
+          if (diagramCounts[j] <= targets[j]) continue;
+          const source = papers[j];
+          const slot = paper.findIndex(item => !isText(item) && !hasDiagram(item) &&
+            source.some(other => hasDiagram(other) && other.c === item.c && other.answer === item.answer));
+          if (slot === -1) continue;
+          const item = paper[slot];
+          const donor = source.findIndex(other => hasDiagram(other) && other.c === item.c && other.answer === item.answer);
+          [paper[slot], source[donor]] = [source[donor], item];
+          diagramCounts[i]++;
+          diagramCounts[j]--;
+          moved = true;
+          break;
+        }
+        if (!moved) throw new Error('Could not even out Paper 1 diagrams across mocks');
+      }
+    }
+    return papers.map((paper, i) => {
+      const next = random(1703 + i * 673);
+      const diagrams = paper.filter(hasDiagram);
+      const tables = paper.filter(q => !hasDiagram(q) && !isText(q));
+      const prose = paper.filter(isText);
+      const extras = new Set(shuffle([0, 1, 2, 3], next).slice(0, diagrams.length - 4));
+      const masks = ['TVVTVTTVTV', 'TTVTVVTVTV', 'TVTVTTVVTV', 'TVTVTVVTTV'];
+      return [0, 1, 2, 3].flatMap(block => {
+        const mask = masks[Math.floor(next() * masks.length)];
+        const order = next() < 0.5 ? [...mask] : [...mask].reverse();
+        const diagramPositions = extras.has(block) ? [1, 3] : [1 + Math.floor(next() * 3)];
+        let visualIndex = 0;
+        return order.map(kind => kind === 'T' ? prose.shift() :
+          diagramPositions.includes(visualIndex++) ? diagrams.shift() : tables.shift());
+      });
+    });
+  }
+
+  // Keep the first-edition questions addressable so saved answers and timed attempts
+  // retain the exact stem, options and key that the learner originally saw.
+  let cached;
+  function build() {
+    if (cached) return cached;
+    const original = firstEdition();
+    const originals = [...original.practice, ...original.mocks.flat()];
+    const used = new Set(originals.filter(isText).map(textKey));
+    const spares = chapters.map((_, chapter) => collect(chapter).filter(isText));
+    function takeText(item, next) {
+      const candidates = spares[item.c];
+      const available = q => !used.has(textKey(q));
+      const raw = candidates.find(q => q.outcome === item.outcome && available(q)) ?? candidates.find(available);
+      if (!raw) return null;
+      used.add(textKey(raw));
+      return format(raw, item.id + '-TEXT', item.answer, next);
+    }
+    function rebalance(items, target, seed, keepCoverage = false) {
+      const next = random(seed);
+      const result = items.slice();
+      let remaining = target - items.filter(isText).length;
+      const diagrams = items.filter(hasDiagram).length;
+      let diagramReplacements = Math.round(diagrams * remaining / (items.length - target));
+      diagramReplacements = Math.min(Math.max(0, diagrams - 1), Math.max(0, diagramReplacements));
+      const topics = new Map();
+      for (const {outcome} of items) topics.set(outcome, (topics.get(outcome) ?? 0) + 1);
+      const order = shuffle(items.map((_, i) => i), next);
+      for (const index of [...order.filter(i => hasDiagram(items[i])), ...order.filter(i => !hasDiagram(items[i]))]) {
+        if (remaining <= 0) break;
+        const item = items[index];
+        const diagram = hasDiagram(item);
+        if (isText(item) || (diagram && diagramReplacements <= 0) || (keepCoverage && topics.get(item.outcome) <= 1)) continue;
+        const replacement = takeText(item, next);
+        if (!replacement) continue;
+        result[index] = replacement;
+        topics.set(item.outcome, topics.get(item.outcome) - 1);
+        topics.set(replacement.outcome, (topics.get(replacement.outcome) ?? 0) + 1);
+        remaining--;
+        if (diagram) diagramReplacements--;
+      }
+      if (remaining !== 0) throw new Error('Could not balance the Paper 1 text and visual questions');
+      return result;
+    }
+
+    const practice = chapters.flatMap((_, chapter) => {
+      const items = rebalance(original.practice.filter(q => q.c === chapter), 250, 1321 + chapter * 997, true);
+      const text = items.filter(isText), visual = items.filter(q => !isText(q));
+      return text.flatMap((item, i) => [item, visual[i]]);
+    });
+    const mocks = spreadMockFormats(original.mocks.map((paper, i) => rebalance(paper, 20, 2417 + i * 997)));
+    const active = [...practice, ...mocks.flat()];
+    const byId = new Map([...originals, ...active].map(item => [item.id, item]));
+    const currentPracticeIds = new Set(practice.map(item => item.id));
+    cached = { practice, mocks, byId, currentPracticeIds };
     return cached;
   }
   function mixedPaper() {
@@ -1192,8 +1298,8 @@ family('1.1.2',(i,next)=>{
     return source.map(template => {
       const candidates = practice.filter(q=>q.c===template.c && q.answer===template.answer && !used.has(q.id));
       const pool = candidates.filter(q=>shape(q)===shape(template) && !familiesUsed.has(q.variantKey));
-      const sameFormat = candidates.filter(q=>shape(q)===shape(template));
-      const preferred = pool.length ? pool : sameFormat.length ? sameFormat : candidates;
+      const sameFormat = candidates.filter(q=>isText(q)===isText(template) && hasDiagram(q)===hasDiagram(template));
+      const preferred = pool.length ? pool : sameFormat;
       const picked = preferred[Math.floor(Math.random()*preferred.length)];
       used.add(picked.id);
       familiesUsed.add(picked.variantKey);
@@ -1203,6 +1309,10 @@ family('1.1.2',(i,next)=>{
   function topicCheck(topic) {
     return build().practice.find(q => q.topic===topic && !q.optionGraphs && q.why);
   }
-  return { build, count, mixedPaper, topicCheck };
+  function archivedPractice(id) {
+    const {byId, currentPracticeIds} = build();
+    return currentPracticeIds.has(id) ? undefined : byId.get(id);
+  }
+  return { build, count, mixedPaper, topicCheck, isText, archivedPractice };
 })();
 
