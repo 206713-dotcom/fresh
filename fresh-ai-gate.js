@@ -10,7 +10,7 @@
      listens for focus and clicks while something is locked, and watches for new answer boxes.
    Use (one gate per model; a page may make the same gate twice, it is shared by id):
      const gate = FreshAIGate.create({
-       id, name, subject, sizeMB, note,            // what the pop-up says
+       id, name, subject, sizeMB, note,            // what the pop-up says (also intro, waiting, without: other wording)
        check: () => Promise<bool>,                  // is the model saved on this device? (never downloads)
        download: report => Promise,                 // download (and check) it; report({ loaded, total, label })
        cancel: () => void,                          // optional: stop the download
@@ -188,7 +188,7 @@ button:focus-visible{outline:3px solid #8fb39f;outline-offset:2px}
         go.textContent = 'Answer without the AI'; later.textContent = 'Close';
       } else if (busy) {
         t.textContent = S.phase === 'loading' ? 'Starting the AI marker…' : 'Downloading the AI marker…';
-        d.innerHTML = `<p class="muted">${S.phase === 'loading' ? 'Almost done. This takes a few seconds the first time.' : 'You can keep this open. Answering opens as soon as it finishes.'}</p>`;
+        d.innerHTML = `<p class="muted">${S.phase === 'loading' ? 'Almost done. This takes a few seconds the first time.' : esc(o.waiting || 'You can keep this open. Answering opens as soon as it finishes.')}</p>`;
         meter.textContent = S.label ? S.label : S.total ? `${amount(S.loaded, S.total)} · ${pct}%` : 'Working…';
         go.hidden = true; later.textContent = 'Hide';
       } else if (S.phase === 'error') {
@@ -201,7 +201,7 @@ button:focus-visible{outline:3px solid #8fb39f;outline-offset:2px}
         go.hidden = true; later.textContent = 'Close';
       } else {
         t.textContent = `Download the AI marker${o.subject ? ' for ' + o.subject : ''}`;   // textContent: no markup
-        d.innerHTML = `<p>Written answers here are marked by an AI that runs on your device. Download it once to start answering.</p>${facts}`;
+        d.innerHTML = `<p>${esc(o.intro || 'Written answers here are marked by an AI that runs on your device. Download it once to start answering.')}</p>${facts}`;
         go.textContent = `Download (${o.sizeMB ? sizeOf(o.sizeMB) : 'once'})`; later.textContent = 'Not now';
       }
     }

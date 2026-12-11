@@ -94,8 +94,9 @@
       const settings = document.querySelector('#view:not([hidden]) .marking-settings, #start:not([hidden]) .marking-settings');
       if (settings) settings.open = true;
       (settings ?? document.querySelector('[data-ai]'))?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      throw new Error(mode === 'local' ? 'Load the local AI from the Practice panel to recheck your mark.' :
-        'This question needs the local AI. Load it from the Practice panel to mark this answer.');
+      if (gate) gate.open();
+      throw new Error(mode === 'local' ? 'Download the AI marker to recheck your mark.' :
+        'This question needs the AI marker. Download it to mark this answer.');
     }
     return enqueue(async () => {
       if (m.writtenAnswerLimit(question, answer) === 0) return m.evaluate(question, answer, report ?? (() => {}));
@@ -195,7 +196,7 @@
   }
   function cardHtml(q, i) {
     const prev = saved()[q.id];
-    return `<div class="wq panel" data-wq="${esc(q.id)}"${prev?.fromPhoto ? ' data-from-photo' : ''}><div class="wq-top"><span class="tag">${esc(q.type || q.marks + '-mark')}</span><span class="code-chip">${esc(q.topic)} ${esc(q.topicName || '')}</span>${prev && prev.score != null ? `<span class="wq-last">Last mark: ${prev.score} / ${q.marks}</span>` : ''}</div>
+    return `<div class="wq panel" data-wq="${esc(q.id)}"${prev?.fromPhoto ? ' data-from-photo' : ''}${needsAI(q) ? ' data-wq-ai' : ''}><div class="wq-top"><span class="tag">${esc(q.type || q.marks + '-mark')}</span><span class="code-chip">${esc(q.topic)} ${esc(q.topicName || '')}</span>${prev && prev.score != null ? `<span class="wq-last">Last mark: ${prev.score} / ${q.marks}</span>` : ''}</div>
       ${q.case ? `<div class="wq-case">${para(q.case)}</div>` : ''}<p class="wq-q">${i != null ? `<b>${i}.</b> ` : ''}${esc(q.q)}</p>${sourceHtml(q)}
       <textarea rows="${q.marks >= 6 ? 8 : 4}" placeholder="Write your answer here…" aria-label="Your answer">${esc(prev ? prev.answer : '')}</textarea>
       ${window.EconPhotoAnswer?.markup() || ''}
@@ -277,7 +278,37 @@
       }
     });
   }
-  check();
+  const first = check();
+
+  /* ---------- the shared download pop-up (fresh-ai-gate.js) ----------
+     Written answers that only the AI can mark (not Instant Examiner tiers, source items or calculations) stay locked
+     until the marker is saved; touching one opens the pop-up, which runs the download above with its progress. */
+  const needsAI = q => !q.sourceItems && !q.calculation && !instantMarkTier(q.marks);
+  let gate = null;
+  if (window.FreshAIGate) {
+    gate = window.FreshAIGate.create({
+      id: 'economics-marker', subject: 'Economics', sizeMB: 530,
+      note: 'It is Economics’ own marker, trained on Cambridge 0455 mark schemes, and it also runs on devices without a graphics chip.',
+      without: 'Mark it with the mark scheme, or use Instant Examiner (Mark without AI) for 1-, 2-, 4- and 6-mark answers.',
+      lock: '[data-wq-ai] textarea, [data-wq-ai] [data-wq-mark], [data-wq-local]',
+      ready: first,
+      blocked: () => state === 'unsupported' ? note : '',
+      check: async () => { await first; return state === 'downloaded' || state === 'ready'; },
+      download: report => new Promise((yes, no) => {
+        const watch = s => {
+          if (s === 'loading' && progress) report(progress.phase === 'download' ? { loaded: progress.loaded, total: progress.total } : { phase: 'loading', loaded: 1, total: 1, label: note || 'Checking that the model runs…' });
+          else if (s === 'ready' || s === 'downloaded') { subs.delete(watch); yes(); }
+          else if (s === 'error' || s === 'partial' || s === 'missing') { subs.delete(watch); no(Object.assign(new Error(note || 'The download stopped. Check your connection and try again.'), lastError && lastError.kind === 'cancelled' ? { name: 'AbortError' } : {})); }
+        };
+        subs.add(watch);
+        download();
+      }),
+      cancel,
+    });
+    // downloaded from the panel instead: the pop-up's lock opens too
+    subs.add(s => { if ((s === 'ready' || s === 'downloaded') && !gate.ready()) gate.markReady(); });
+  }
+
   window.EconPractice = { panelHtml, mountPanel, cardHtml, sourceHtml, mark, resultHtml, wire, download, saved, saveAttempt, withMarker, checkPhotoTranscript, modelAnswerAction, usesInstantExaminer, unavailableInstant, state: () => state };
 })();
 

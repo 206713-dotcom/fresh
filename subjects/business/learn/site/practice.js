@@ -306,6 +306,38 @@
     const meter = card.querySelector('[data-ai-meter]'); meter.hidden = !bytes;
     if (bytes) meter.textContent = MB(st.loadedBytes) + ' of ' + MB(st.totalBytes) + ' MB · ' + pct + '%';
   }
+  /* The download itself goes through Fresh's shared pop-up (fresh-ai-gate.js): size, one time, progress, Try again.
+     Answers do not wait for it: Instant marking works without the local AI. */
+  let gate = null;
+  const savedOnDevice = () => { const A = ai(), st = A && A.state(), dev = A && typeof A.device === 'function' ? A.device() : null; return !!(A && (A.isReady() || (dev && dev.cached) || ((st && st.cachedBytes) || 0) >= 639e6)); };
+  function bizGate() {
+    if (gate || !window.FreshAIGate) return gate;
+    gate = window.FreshAIGate.create({
+      id: 'business-marker', subject: 'Business', sizeMB: 639,
+      note: 'It is Business’ own marker, trained on Cambridge 0264 answers.',
+      intro: 'Your answers are already marked instantly with the Cambridge rules. The local AI adds deeper feedback on knowledge, application, analysis and evaluation.',
+      waiting: 'You can keep this open, or hide it and keep answering: Instant marking works meanwhile.',
+      check: () => load().then(savedOnDevice, () => false),
+      blocked: () => { const A = ai(), st = A && A.state(); return st && st.errorKind === 'unsupported' ? String(st.error || 'The local AI isn’t available on this device.') : ''; },
+      download: report => load().then(() => new Promise((yes, no) => {
+        const A = ai(); let started = false;
+        const watch = () => {
+          const st = A.state() || {};
+          if (A.isReady()) { subs.delete(watch); yes(); return; }
+          if (A.isLoading()) {
+            started = true;
+            if (/download/.test(st.phase || '') && st.totalBytes) report({ loaded: st.loadedBytes, total: st.totalBytes });
+            else report({ phase: 'loading', loaded: +st.percent || 0, total: 100, label: String(st.status || '').replace(/^Local AI:\s*/, '') || 'Loading the local AI…' });
+          } else if (started) { subs.delete(watch); no(Object.assign(new Error(st.error || 'The download stopped. Check your connection and try again.'), st.errorKind === 'cancelled' ? { name: 'AbortError' } : {})); }
+        };
+        subs.add(watch);
+        try { localStorage.setItem('biz.ai_consent', 'granted'); } catch (e) { }
+        A.load(); watch();
+      })),
+      cancel: () => { const A = ai(); if (A && A.cancel) A.cancel(); },
+    });
+    return gate;
+  }
   function mountPanel(root) {
     paint(root); const f = () => paint(root); subs.add(f);
     load().then(() => {
@@ -321,6 +353,8 @@
       if (e.target.closest('[data-ai-download]')) {
         const A = ai();
         if (!A) return;
+        // not on this device yet: the shared pop-up explains the download and shows its progress
+        if (!savedOnDevice() && bizGate()) { bizGate().open(); return; }
         const consent = localStorage.getItem('biz.ai_consent');
         if (consent !== 'granted') {
           if (!confirm('Download the local AI model (about 639 MB, one time) to mark answers on your device? Wi-Fi is recommended. The model is saved on your device and nothing is uploaded.')) return;
