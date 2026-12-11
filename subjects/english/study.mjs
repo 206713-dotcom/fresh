@@ -13,6 +13,8 @@ import { mountPaperMocks } from './paper-mocks.mjs?v=paper-catalogue';
 const get = id => document.getElementById(id);
 const select = get('task');
 const editor = get('response');
+// AI feedback needs the on-device marker: until it is downloaded, the answer box opens the download pop-up (not in a timed attempt)
+const aiGate = window.FreshAIGate?.essay('English Language', 'html:not([data-exam-active]) #response, #mark, #generate-example');
 const feedback = get('feedback');
 const status = get('mark-status');
 const storage = get('storage');
@@ -312,7 +314,7 @@ function requestAI(mode) {
     notice.textContent = message + ' The worked example is still available.';
   };
   try {
-    worker ??= new Worker(new URL('./marker-worker.mjs?v=section-bank', import.meta.url), { type: 'module' });
+    worker ??= new Worker(new URL('./marker-worker.mjs?v=qwen3-6', import.meta.url), { type: 'module' });
     worker.onerror = () => fail('The model could not load.');
     worker.onmessage = ({ data }) => {
       if (data.progress) {
@@ -379,6 +381,7 @@ function showAttempt() {
   get('response-label').textContent = editor.readOnly ? 'Submitted response · read only' : 'Your response';
   resetPhoto();
   get('desk-clear').disabled = editor.readOnly;
+  aiGate?.relock();
   showSelfMark(task, attempt);
   editor.spellcheck = !attempt;
   editor.setAttribute('autocorrect', attempt ? 'off' : 'on');

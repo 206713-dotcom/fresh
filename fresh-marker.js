@@ -30,7 +30,7 @@
     if (!gateObj) {
       gateObj = G.webllm({
         id: 'fresh-marker', base: BASE, sizeMB: SIZE_MB, noPhones: true,
-        subject: o.subject, note: o.note || 'Chemistry, Computer Science and Coordinated Science share this one download.',
+        subject: o.subject, note: o.note || 'Chemistry, Computer Science, Coordinated Science, English Language and History share this one download.',
         fallback: 'by key words from the mark scheme', lock: o.lock || ''
       });
       gateObj.on(g => {

@@ -105,6 +105,7 @@ export function renderMockExams(exams, state, { element, action, link, reveal, s
     const batchStatus = element('p');
     batchStatus.setAttribute('role', 'status');
     const markSelected = action('Mark selected answers on this device', assessSelected);
+    markSelected.dataset.aiMark = '';
     if (!navigator.gpu) {
       markSelected.disabled = true;
       batchStatus.textContent = 'Use the marking guidance on this browser. On-device marking requires WebGPU.';

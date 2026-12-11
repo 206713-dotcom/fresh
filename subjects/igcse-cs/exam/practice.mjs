@@ -2,7 +2,10 @@ import { banks, writtenBank, writtenMarks } from './bank.mjs';
 import { pythonModels } from './python-models.mjs';
 import { books } from './skills.mjs';
 import { wireCodeEditor } from './editor.mjs';
-import { markAnswer } from './marking.mjs';
+import { markAnswer } from './marking.mjs?v=qwen3-3';
+
+// marked by the on-device AI: answer boxes stay locked until it is downloaded (fresh-ai-gate.js)
+window.FreshAIGate?.essay('Computer Science', 'textarea[data-ai-answer], [data-ai-mark]');
 
 
 
@@ -160,6 +163,8 @@ function questionView(task, coding, language) {
   const draft = editor(coding ? 'Your solution' : 'Your answer', 'fresh:0478:' + task.id + (language === 'Python' ? ':python' : ''), coding ? language : undefined);
   const model = language === 'Python' ? (task.python ?? pythonModels[task.id]) : task.model;
   const mark = button('AI mark my answer');
+  draft.input.dataset.aiAnswer = '';
+  mark.dataset.aiMark = '';
   const status = node('p');
   status.setAttribute('role', 'status');
   const results = node('div');

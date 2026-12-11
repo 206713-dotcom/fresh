@@ -90,7 +90,7 @@ button:focus-visible{outline:3px solid #8fb39f;outline-offset:2px}
       return out;
     }
     function lockOne(el) {
-      if (el.hasAttribute('data-ai-locked')) return;
+      if (el.hasAttribute('data-ai-locked')) { if (el.matches('textarea, input')) el.readOnly = true; return; }   // the page may have opened it again
       el.setAttribute('data-ai-locked', o.id);
       if (el.matches('textarea, input')) {
         el.dataset.aiWasReadonly = el.readOnly ? '1' : '';
@@ -115,6 +115,7 @@ button:focus-visible{outline:3px solid #8fb39f;outline-offset:2px}
         return;
       }
       addPageStyle();
+      doc.querySelectorAll('[data-ai-locked="' + o.id + '"]').forEach(el => { if (!el.matches(sel)) unlockOne(el); });   // no longer one to lock
       targets().forEach(lockOne);
       if (!observer && typeof MutationObserver === 'function' && doc.body) {
         observer = new MutationObserver(list => {
@@ -183,7 +184,7 @@ button:focus-visible{outline:3px solid #8fb39f;outline-offset:2px}
         go.textContent = 'Start answering'; later.hidden = true;
       } else if (S.phase === 'blocked') {
         t.textContent = 'This device cannot run the AI marker';
-        d.innerHTML = `<p class="err">${esc(S.why)}</p><p class="muted">You can still answer. Your answers will be checked without the AI${o.fallback ? ' (' + esc(o.fallback) + ')' : ''}, so compare them with the mark scheme too.</p>`;
+        d.innerHTML = `<p class="err">${esc(S.why)}</p><p class="muted">You can still answer. ${o.without ? esc(o.without) : 'Your answers will be checked without the AI' + (o.fallback ? ' (' + esc(o.fallback) + ')' : '') + ', so compare them with the mark scheme too.'}</p>`;
         go.textContent = 'Answer without the AI'; later.textContent = 'Close';
       } else if (busy) {
         t.textContent = S.phase === 'loading' ? 'Starting the AI marker…' : 'Downloading the AI marker…';
@@ -273,7 +274,8 @@ button:focus-visible{outline:3px solid #8fb39f;outline-offset:2px}
       // the site found the model ready by itself (e.g. it downloaded it another way)
       markReady() { if (!ready()) set({ phase: 'ready' }); },
       recheck: look,
-      lockAlso(more) { sel = sel ? sel + ', ' + more : more; relock(); }
+      lockAlso(more) { sel = sel ? sel + ', ' + more : more; relock(); },
+      relock,   // after the page changes what the lock selector matches (e.g. an exam starts)
     };
     gates.set(o.id, g);
     if (doc) {
@@ -348,5 +350,13 @@ button:focus-visible{outline:3px solid #8fb39f;outline-offset:2px}
     }));
   }
 
-  root.FreshAIGate = { create, get: id => gates.get(id) || null, webllm, webllmCached, webllmModel, webllmBlocked, webgpu, isPhone };
+  /* the long-answer marker of English Language, History and the Computer Science exam desk. It is the same model as
+     the point marker (fresh-marker.js), so it is the same gate and one download serves every subject.
+     FreshAIGate.essay('History', 'textarea[data-x], [data-x-mark]') */
+  const ESSAY = { base: 'Qwen3-4B', sizeMB: 2263 };
+  const essay = (subject, lock) => webllm({ id: 'fresh-marker', base: ESSAY.base, sizeMB: ESSAY.sizeMB, subject, lock, noPhones: true,
+    note: 'Chemistry, Computer Science, Coordinated Science, English Language and History share this one download.',
+    without: 'Mark it yourself with the mark scheme and the self-marking guide on the page.' });
+
+  root.FreshAIGate = { create, get: id => gates.get(id) || null, webllm, essay, ESSAY, webllmCached, webllmModel, webllmBlocked, webgpu, isPhone };
 })(typeof window !== 'undefined' ? window : globalThis);
