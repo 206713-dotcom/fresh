@@ -30,8 +30,8 @@
     if (!gateObj) {
       gateObj = G.webllm({
         id: 'fresh-marker', base: BASE, sizeMB: SIZE_MB, noPhones: true,
-        subject: o.subject, note: o.note || 'Chemistry, Computer Science, Coordinated Science, English Language and History share this one download.',
-        fallback: 'by key words from the mark scheme', lock: o.lock || ''
+        subject: o.subject, note: o.note || 'Chemistry, Computer Science, Coordinated Science, English Language, English Literature and History share this one download.',
+        fallback: o.fallback || 'by key words from the mark scheme', without: o.without, lock: o.lock || ''
       });
       gateObj.on(g => {
         const map = { checking: 'checking', missing: 'missing', downloading: 'downloading', loading: 'downloading', ready: engine ? 'ready' : 'saved', error: 'error', blocked: 'blocked' };
@@ -40,16 +40,18 @@
     } else if (o.lock) gateObj.lockAlso(o.lock);
     return gateObj;
   }
-  const mount = o => gate(o);
+  // o.ctx: the longest prompt and reply this page needs, in tokens (more memory on the graphics chip)
+  let ctx = 4096;
+  const mount = o => { if (o && o.ctx > ctx && !engine) ctx = o.ctx; return gate(o); };
 
   /* ---------- the engine: one worker, loaded once ---------- */
   let worker = null, engine = false, loadP = null, nextId = 0;
   const pending = new Map();
   function spawn() {
     if (worker) return worker;
-    worker = new Worker(HERE + 'fresh-marker-worker.mjs?v=3', { type: 'module' });
+    worker = new Worker(HERE + 'fresh-marker-worker.mjs?v=4', { type: 'module' });
     worker.onmessage = ({ data }) => {
-      if (data.id != null && pending.has(data.id)) { const p = pending.get(data.id); pending.delete(data.id); data.error ? p.no(new Error(data.error)) : p.yes(data.pYes); return; }
+      if (data.id != null && pending.has(data.id)) { const p = pending.get(data.id); pending.delete(data.id); data.error ? p.no(new Error(data.error)) : p.yes('text' in data ? data.text : data.pYes); return; }
       if (loadP && loadP.watch) loadP.watch(data);
     };
     worker.onerror = () => { const e = new Error('The AI marker stopped. Reload the page to try again.'); pending.forEach(p => p.no(e)); pending.clear(); if (loadP && loadP.fail) loadP.fail(e); worker = null; engine = false; };
@@ -65,7 +67,7 @@
       it.watch = d => { if (d.ready) { engine = true; set({ phase: 'ready', saved: true }); yes(); } else if (d.error) no(new Error(d.error)); };
       if (!g.ready()) return no(new Error('The AI marker is not downloaded on this device.'));
       set({ phase: 'loading' });
-      G.webllmModel(BASE).then(m => spawn().postMessage({ type: 'load', model: m }));
+      G.webllmModel(BASE).then(m => spawn().postMessage({ type: 'load', model: m, ctx }));
     }).catch(e => { set({ phase: S.saved ? 'saved' : 'error', error: e.message }); throw e; }).finally(() => { loadP = null; });
     loadP = it;
     return it.p;
@@ -81,6 +83,12 @@
     const lp = x => Math.log(Math.max(1e-9, x));
     return { text: p >= 0.5 ? 'yes' : 'no', top: [{ yes: lp(p), no: lp(1 - p) }] };
   }
+  // a free reply to a conversation (messages: [{ role, content }]); resolves the text
+  async function chat(messages, o) {
+    await load();
+    const id = ++nextId;
+    return new Promise((yes, no) => { pending.set(id, { yes, no }); spawn().postMessage({ type: 'chat', id, messages, max_tokens: o && o.max_tokens }); });
+  }
   // how a mark-scheme point is put to the model, and how its reply is read (the markers' "reader")
   const reader = {
     yesAt: 0.5, split: false,
@@ -93,5 +101,5 @@
   const cancel = () => { };
   const device = () => ({ blocked: S.phase === 'blocked' ? (gate().state().why || 'This device cannot run the AI marker.') : '' });
 
-  root.FreshMarker = { mount, gate, state, on, check, download, cancel, load, ensure: () => download().then(load), ready, complete, device, reader, model };
+  root.FreshMarker = { mount, gate, state, on, check, download, cancel, load, ensure: () => download().then(load), ready, complete, chat, device, reader, model };
 })(typeof window !== 'undefined' ? window : globalThis);
