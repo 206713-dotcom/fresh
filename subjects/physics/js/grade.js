@@ -539,7 +539,9 @@
     const t = norm(text).toLowerCase();
     return variants(term).every((alt) => {
       const ws = words(alt).filter((w) => !STOP.has(w) && w.length > 2), toks = [], CLAUSE_END = new Set();
-      for (const m of t.matchAll(/[a-z][a-z']*|[.;:?!]/g)) { if (/^[.;:?!]$/.test(m[0]) || /^(?:but|while|whereas|so|because|although|however|therefore|whereby)$/.test(m[0])) CLAUSE_END.add(toks.length); if (/[a-z]/.test(m[0])) toks.push(m[0]); }
+      /* a connector right after the negator ("not because the forces balance", "not so much") is what the not denies,
+         so it does not start a new clause there */
+      for (const m of t.matchAll(/[a-z][a-z']*|[.;:?!]/g)) { if (/^[.;:?!]$/.test(m[0]) || (/^(?:but|while|whereas|so|because|although|however|therefore|whereby)$/.test(m[0]) && !NEGW.test(toks[toks.length - 1] || ''))) CLAUSE_END.add(toks.length); if (/[a-z]/.test(m[0])) toks.push(m[0]); }
       /* the idea is denied when one of its words is denied wherever it appears ("the driving force never equals the friction") */
       return ws.some((w) => {
         if (/[가-힣]/.test(w)) { const at = []; let i = -1; while ((i = t.indexOf(w, i + 1)) >= 0) at.push(i + w.length); return at.length > 0 && at.every((e) => negK(t, e) || /^\s?(?:이|가|은|는|도)?\s?없/.test(t.slice(e))); }
@@ -688,7 +690,23 @@ ${String(ans).slice(0, 2500)}
        of Fresh, downloaded only when the student presses Download): it checks each key idea the key words missed, one at
        a time, and can only add. A denied idea (not, never, no) stays out. Nothing leaves the device. */
     const QM = window.QuilioMarker, QA = window.QuilioAI;
-    if (!WL.ai && kind(p) === 'written' && L.missing.length && QM && QA && QM.availability && QM.availability().use) {
+    const qmOn = !WL.ai && kind(p) === 'written' && QM && QA && QM.availability && QM.availability().use;
+    /* the AI can also take a "correct" away: asked whether the answer says what the model answer says, a confident no
+       (at most 0.2) turns key words alone into partial. Only a confident no: with the real model, right answers in
+       terse words score below the 0.8 yes line about as often as reversed ones, so a plain "not yes" would cost marks */
+    const NO_AT = 0.2, wrongClaim = 'The key words are there, but the statement they make is not right.';
+    const doubt = async (r) => {
+      if (r.verdict !== 'correct' || L.said.length || !QM.promptFor || !QM.pYes) return r;
+      try {
+        const claim = String(p.a || '').replace(/\s+/g, ' ').slice(0, 300);
+        const out = await Promise.race([QA.complete(QM.promptFor(p.q || '', ans, claim), { max_tokens: 3, stop: ['"', '}', '\n'], logprobs: 10 }), new Promise((ok) => setTimeout(() => ok(null), 20000))]);
+        const py = out && typeof out === 'object' ? QM.pYes(out.top) : null;
+        if (py != null && py <= NO_AT) return Object.assign({}, r, { verdict: 'partial', via: 'local AI on your device', note: wrongClaim + ' (The local AI on your device read it as saying something different from the model answer: compare the two.)' });
+      } catch (e) { /* the key-word result stands */ }
+      return r;
+    };
+    if (qmOn && !L.missing.length) return withDg(await doubt(Object.assign({}, L, { via: 'keywords', note: kwNote() })));
+    if (qmOn && L.missing.length) {
       try {
         /* four ideas at a time: the shared marker asks about every point of a short scheme, but only about the words the
            answer mentions in a longer one, and an idea said in other words ("grips" for friction) is what it is for */
@@ -702,7 +720,7 @@ ${String(ans).slice(0, 2500)}
         if (r && r.via === 'ai') {
           const L2 = got.length ? local(p, ans, got) : L;
           const kw2 = (why) => (L2.said.length ? L2.said.join(' ') + ' ' : '') + why;
-          return withDg(Object.assign({}, L2, { via: 'local AI on your device', note: kw2(got.length ? `Key words, then the local AI on your device found ${got.length === 1 ? 'one more idea' : got.length + ' more ideas'}.` : 'Key words, then the local AI on your device checked the ideas they missed.') }));
+          return withDg(await doubt(Object.assign({}, L2, { via: 'local AI on your device', note: kw2(got.length ? `Key words, then the local AI on your device found ${got.length === 1 ? 'one more idea' : got.length + ' more ideas'}.` : 'Key words, then the local AI on your device checked the ideas they missed.') })));
         }
         if (r.reason && r.via === 'keywords') return withDg(Object.assign({}, L, { via: 'keywords', note: kwNote(r.reason) }));
       } catch (e) { /* the key-word result stands */ }
@@ -718,7 +736,7 @@ ${String(ans).slice(0, 2500)}
         verdict = 'correct'; note = 'All the key ideas are there, so this counts as correct.'; missing = [];
         if (feedback) feedback = 'To make it airtight: ' + feedback;
       }
-      if (v.verdict === 'incorrect' && keysCount) note = 'The key words are there, but the statement they make is not right.';
+      if (v.verdict === 'incorrect' && keysCount) note = wrongClaim;
       return cap(withDg({ verdict, feedback, found: (v.found || []).slice(0, 4), missing, via: WL.ai.label(r.p), note, score: v.score }));
     } catch (e) {
       if (e && e.name === 'AbortError') throw e;
