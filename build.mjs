@@ -18,6 +18,7 @@ for (const f of [
   "privacy.css", "privacy.js", "search.js", "home.js", "fresh.svg",
   "CNAME", ".nojekyll", "metadata.json", "gis-points.css", "gis-points.js", "fresh-back.js",
   "fresh-bright.svg", "fresh-subject-header.css", "about.css", "about.js",
+  "five-in-a-row-points.html", "five-in-a-row-points.mjs",
 ]) {
   const src = path.join(root, f);
   if (existsSync(src)) cpSync(src, path.join(dist, f));
