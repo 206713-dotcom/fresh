@@ -28,7 +28,7 @@ for (const f of Object.keys(deepIds)) {
   if (only && name !== only) continue;
   const p = D + 'js/prove/' + f;
   const ids = deepIds[f].filter((id) => (EL.deep.data[id].f || []).length);
-  if (!fs.existsSync(p)) { if (ids.length) console.log(name + ': no simulations yet (js/prove/' + f + ')'); continue; }
+  if (!fs.existsSync(p)) { if (ids.length) fail(name, 'no js/prove/' + f); continue; }
   files++;
   const before = new Set(Object.keys(EL.prove.data));
   vm.runInThisContext(fs.readFileSync(p, 'utf8'), { filename: 'prove/' + f });
