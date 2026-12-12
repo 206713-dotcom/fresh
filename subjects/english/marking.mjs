@@ -5,7 +5,7 @@ const words = text => comparable(text).match(/[\p{L}\p{N}']+/gu) ?? [];
 
 // the student's own words behind an excerpt: the excerpt itself, or the sentence of the answer that holds most of its
 // words (a model sometimes drops a word or changes a quotation mark); '' if the answer does not contain it
-function excerptIn(answer, excerpt) {
+export function excerptIn(answer, excerpt) {
   if (!excerpt.trim()) return '';
   if (comparable(answer).includes(comparable(excerpt))) return excerpt;
   const wanted = words(excerpt);

@@ -1,5 +1,5 @@
 import { MLCEngine } from 'https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.86/+esm';
-import { validateFeedback, withoutInstructions } from './marking.mjs?v=qwen3-3';
+import { excerptIn, validateFeedback, withoutInstructions } from './marking.mjs?v=qwen3-4';
 import { pointCheck } from '../../fresh-point-check.mjs?v=10';
 
 // the model: FreshAIGate.ESSAY in fresh-ai-gate.js downloads the same one before a student can answer
@@ -173,6 +173,10 @@ self.onmessage = async ({ data: { task, answer, mode, retried } }) => {
         // a mark above a criterion's cap counts as the cap
         parsed.criteria?.forEach((entry, index) => {
           if (Number.isInteger(entry?.mark)) entry.mark = Math.max(0, Math.min(criteria[index][1], entry.mark));
+        });
+        // where a written mark scheme decides the mark (withPoints, below), a badly copied excerpt must not stop the marking
+        if (subject === 'computer-science' && task.points) parsed.criteria?.forEach(entry => {
+          if (entry?.mark > 0 && !excerptIn(answer, String(entry.evidence ?? ''))) Object.assign(entry, { mark: 0, evidence: '' });
         });
         let result = validateFeedback(parsed, task, answer);
         // a Computer Science written answer is also checked point by point against the reference answer (one mark per point):
