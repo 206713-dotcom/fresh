@@ -7,7 +7,7 @@
   const HAND = { 'ig-quadratic': 18, 'ma-diff1': 17, 'fm-complex1': 17 };
   const LECTURES = (EL.lectureIds = EL.topics.map((t) => t.id));
   const LEN = new Proxy(HAND, { get: (o, k) => o[k] || 17 });
-  const V = (EL.V = '30');
+  const V = (EL.V = '32');
 
   /* written exercises for the lessons a generator cannot mark (proofs and constructions) */
   EL.written = {
@@ -101,8 +101,13 @@
       if (closed || !ready) return; closed = true;
       try { sessionStorage.setItem('el-in', '1'); } catch (e) {}
       if (sound && EL.journey && EL.journey.music) { try { EL.journey.music(); } catch (e) {} }
-      g.classList.add('out');
-      const done = () => { document.body.classList.remove('gated'); removeEventListener('resize', relayout); document.removeEventListener('el-theme', onTheme); endFilm(); route(); setTimeout(() => g.remove(), 900); };
+      /* the words go first; the film turns through a fourth dimension, and the page comes forward out of it */
+      g.classList.add('leaving');
+      const done = () => {
+        document.body.classList.remove('gated'); document.body.classList.add('arrive'); g.classList.add('out');
+        removeEventListener('resize', relayout); document.removeEventListener('el-theme', onTheme); route();
+        setTimeout(() => { endFilm(); g.remove(); }, 750); setTimeout(() => document.body.classList.remove('arrive'), 1300);
+      };
       if (st && st.outro) st.outro(done); else done();
     };
     enter.onclick = close;
@@ -121,7 +126,7 @@
   const unitName = (t) => EL.chapters[t.b].find((c) => c[0] === t.ch)[1];
   /* the lesson to do next in a course: the first one not yet mastered after the last one opened */
   const nextIn = (b) => { const list = EL.ofBook(b).filter((t) => EL.my.takes(t)).concat(EL.ofBook(b).filter((t) => !EL.my.takes(t))), last = EL.P.last && EL.byId[EL.P.last]; if (last && last.b === b && EL.state(last.id) !== 'qed') return last; return list.find((t) => EL.state(t.id) !== 'qed') || list[0]; };
-  const steps = (id) => ({ watch: (EL.P.w[id] || 0) > 300, learn: !!EL.P.r[id], practise: EL.state(id) === 'qed' });
+  const steps = (id) => ({ watch: (EL.P.w[id] || 0) > 300, explore: EL.xr.has('x', id), learn: !!EL.P.r[id], practise: EL.state(id) === 'qed', revise: EL.xr.has('v', id) });
   /* line drawings for the courses */
   const ART = {
     ig: `<svg viewBox="0 0 300 200" aria-hidden="true"><circle cx="120" cy="120" r="60"/><circle cx="180" cy="120" r="60"/><path class="a" d="M120 120H180L150 68Z"/><circle class="d" cx="120" cy="120" r="3.5"/><circle class="d" cx="180" cy="120" r="3.5"/><circle class="d" cx="150" cy="68" r="3.5"/></svg>`,
@@ -296,8 +301,8 @@
     watchIn($$('.unit', view), (es) => es.forEach((e) => { if (e.isIntersecting) tocB.forEach((bt) => bt.classList.toggle('on', 'u-' + bt.dataset.ch === e.target.id)); }), { rootMargin: '-30% 0px -60% 0px' });
   }
 
-  /* ---------- a lesson: Watch → Learn → Practise ---------- */
-  function topicPage(view, id, tab) {
+  /* ---------- a lesson: Watch → Explore → Learn → Practise → Revise ---------- */
+  function topicPage(view, id, tab, sub) {
     const t = EL.byId[id]; if (!t) return home(view);
     EL.P.last = id; EL.save();
     const B = book(t.b), list = EL.ofBook(t.b), i = list.indexOf(t), prev = list[i - 1], next = list[i + 1];
@@ -306,7 +311,7 @@
     if (tab === 'read') tab = 'learn';
     tab = tab || (hasLec ? 'watch' : 'learn');
     const sp = steps(id);
-    const STEPS = [['watch', 'Watch', hasLec ? LEN[id] + '-minute lecture' : 'Lecture coming soon'], ['learn', 'Learn', 'Key ideas and examples'], ['practise', 'Practise', gen ? 'Endless questions' : wr ? 'Written questions' : 'Coming soon']];
+    const STEPS = [['watch', 'Watch', hasLec ? LEN[id] + '-minute lecture' : 'Lecture coming soon'], ['explore', 'Explore', 'Turn it and change it'], ['learn', 'Learn', 'Key ideas and examples'], ['practise', 'Practise', gen ? 'Endless questions' : wr ? 'Written questions' : 'Coming soon'], ['revise', 'Revise', 'Study methods and games']];
     view.innerHTML = `
       <header class="lp" id="lp">
         <canvas class="lp-art" data-art="${EL.art ? EL.art.forLesson(id) : ''}" aria-hidden="true"></canvas>
@@ -315,7 +320,7 @@
         <h1 class="lp-t">${esc(t.title)}${EL.state(id) === 'qed' ? ' <span class="qed-mark" title="Mastered">∎</span>' : ''}</h1>
         <p class="lp-sum">${EL.mtext(t.s)}</p>
         ${!EL.studied(id) && EL.back.fresh().length >= 3 ? `<p class="lp-much">You have started ${EL.back.fresh().length} new lessons today. New lessons stick better spread over a few days, so this one may be better left for tomorrow. <a href="#back">Review what you know instead</a>, or carry on if you like.</p>` : ''}
-        <ol class="steps" role="tablist" aria-label="Steps in this lesson">${STEPS.map(([k, l, s], n) => `<li><a role="tab" href="#t/${id}/${k}" aria-selected="${k === tab}" class="step${k === tab ? ' on' : ''}${sp[k] ? ' done' : ''}${k === 'watch' && !hasLec ? ' off' : ''}"><span class="step-i">${sp[k] ? '✓' : n + 1}</span><span class="step-b"><b>${l}</b><small>${s}</small></span></a></li>`).join('')}</ol>
+        <ol class="steps" role="tablist" aria-label="Steps in this lesson">${STEPS.map(([k, l, s], n) => `<li><a role="tab" href="#t/${id}/${k}" data-k="${k}" aria-selected="${k === tab}" class="step${k === tab ? ' on' : ''}${sp[k] ? ' done' : ''}${k === 'watch' && !hasLec ? ' off' : ''}"><span class="step-i">${sp[k] ? '✓' : n + 1}</span><span class="step-b"><b>${l}</b><small>${s}</small></span></a></li>`).join('')}</ol>
       </header>
       <div class="lb tab-${tab}">
         <div class="lb-in">
@@ -334,7 +339,12 @@
     const pane = $('#pane'), tog = $('.side-tog', view);
     tog.onclick = () => { const o = $('#side').classList.toggle('open'); tog.setAttribute('aria-expanded', o); };
     const nextStep = (label, href) => `<p class="nextstep"><a class="pill" href="${href}">${label}</a></p>`;
-    if (tab === 'watch') watch(pane, t, hasLec, nextStep('Next: Learn the key ideas', `#t/${id}/learn`));
+    /* on a phone the steps scroll sideways: start with the open one in view */
+    const sol = $('.steps', view), son = $('.step.on', sol); if (son && sol.scrollWidth > sol.clientWidth) sol.scrollLeft = Math.max(0, son.offsetLeft - sol.offsetLeft - 24);
+    const used = (k) => () => { if (EL.xr.mark(k, id)) refreshSteps(id); };
+    if (tab === 'watch') watch(pane, t, hasLec, nextStep('Next: Explore it yourself', `#t/${id}/explore`));
+    else if (tab === 'explore') cleanup.push(EL.explore.pane(pane, t, nextStep('Next: Learn the key ideas', `#t/${id}/learn`), used('x')));
+    else if (tab === 'revise') cleanup.push(EL.revise.pane(pane, t, sub, next ? `<p class="nextstep"><a class="pill" href="#t/${next.id}">Next lesson: ${esc(next.title)}</a></p>` : '', used('v')));
     else if (tab === 'practise') practise(pane, t, next);
     else learn(pane, t, nextStep('Next: Practise', `#t/${id}/practise`));
   }
@@ -475,7 +485,7 @@
   }
   function refreshSteps(id) {
     const sp = steps(id);
-    $$('.steps .step').forEach((a, n) => { const k = ['watch', 'learn', 'practise'][n]; a.classList.toggle('done', !!sp[k]); const i = $('.step-i', a); if (i) i.textContent = sp[k] ? '✓' : n + 1; });
+    $$('.steps .step').forEach((a, n) => { const k = a.dataset.k; a.classList.toggle('done', !!sp[k]); const i = $('.step-i', a); if (i) i.textContent = sp[k] ? '✓' : n + 1; });
     $$('.side a.on .sd').forEach((d) => { const [c, l] = STATUS[EL.state(id)]; d.className = 'sd ' + c; d.title = l; });
   }
 
@@ -622,7 +632,7 @@
     if (!(h[0] === 'test' && h[1] === 'run')) EL.tools.allow(true);
     let sec = '';
     if (h[0] === 'book' && book(h[1])) bookPage(view, h[1]);
-    else if (h[0] === 't' && EL.byId[h[1]]) topicPage(view, h[1], h[2]);
+    else if (h[0] === 't' && EL.byId[h[1]]) topicPage(view, h[1], h[2], h[3]);
     else if (h[0] === 'papers' || h[0] === 'frequency') { sec = 'papers'; frequencyPage(view, h[1]); }
     else if (PAGE_T[h[0]] && EL.pages[h[0]]) { sec = h[0]; EL.pages[h[0]](view, h[1], h[2], h[3]); }
     else if (welcome()) { location.replace('#back'); return; }

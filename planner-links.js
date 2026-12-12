@@ -27,7 +27,7 @@
 
   /* ---------- Mathematics and Additional Mathematics: both are courses on the Elements site ---------- */
   const EL = 'subjects/elements/?from=planner#t/';
-  const el = (id, name) => Object.assign(pg(name || '', `${EL}${id}/learn`, `${EL}${id}/practise`), { id, video: `${EL}${id}/watch` });
+  const el = (id, name) => Object.assign(pg(name || '', `${EL}${id}/learn`, `${EL}${id}/practise`), { id, video: `${EL}${id}/watch`, cards: `${EL}${id}/revise/cards` });
   const elements = (topics) => ({
     topics, need: 5, unit: 'questions',   // Elements questions have several parts each
     count: (pages) => { const p = obj(obj(J('el-learn')).p); return sum(pages.map((x) => (Array.isArray(p[x.id]) ? p[x.id][1] : 0))); },

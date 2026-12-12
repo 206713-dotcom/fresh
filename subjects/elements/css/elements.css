@@ -44,6 +44,11 @@ a { color: var(--blue); }
 /* ---------- the start screen: the 3D flight plays on the stage behind it (el-journey.js) ---------- */
 .gate { position: fixed; inset: 0; z-index: 1000; color: var(--txt); overflow: hidden; transition: opacity .9s ease; background: radial-gradient(90% 120% at 0% 50%, rgba(0,0,0,.72) 0%, rgba(0,0,0,.35) 42%, rgba(0,0,0,0) 70%); }
 .gate.out { opacity: 0; pointer-events: none; }
+/* Enter: the words leave first, the film turns through a fourth dimension (el-journey.js), and the page comes forward out of it */
+.gate.leaving .gate-hero, .gate.leaving .gate-top, .gate.leaving .gate-what { opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+body.arrive .gn, body.arrive #view { animation: arrive4 1.05s cubic-bezier(.16,1,.3,1) both; }
+body.arrive #view { transform-origin: 50% 30vh; }
+@keyframes arrive4 { from { opacity: 0; transform: perspective(1400px) rotateX(11deg) rotateY(-17deg) translate3d(0, 34px, -240px); } 55% { opacity: 1; } to { opacity: 1; transform: none; } }
 body.gated { overflow: hidden; }
 body.gated .gn, body.gated .fresh-subject-bar, body.gated #view { visibility: hidden; }
 body.gated.nostage .gate { background: radial-gradient(120% 80% at 70% 40%, #0b2150 0%, #02070f 60%, #000 100%); }
@@ -246,7 +251,7 @@ body.gated.nostage .gate { background: radial-gradient(120% 80% at 70% 40%, #0b2
 .lp-t { margin: 0; max-width: 14em; font: 700 clamp(36px, 5.2vw, 70px)/1.04 var(--sfd); letter-spacing: -.045em; }
 .qed-mark { color: var(--cyan); font-size: .55em; vertical-align: .35em; }
 .lp-sum { margin: .6em 0 0; max-width: 36em; color: var(--gray); font: 500 clamp(16px, 1.5vw, 20px)/1.45 var(--sf); }
-.steps { list-style: none; padding: 0; margin: 30px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 780px; }
+.steps { list-style: none; padding: 0; margin: 30px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; max-width: 1120px; }
 .step { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 16px; border-radius: 18px; background: var(--tile2); color: var(--txt); text-decoration: none; transition: background-color .25s ease, transform .3s cubic-bezier(.2,.8,.2,1); }
 .step:active { transform: scale(.98); }
 .step:hover { background: #2c2c2e; }
@@ -261,7 +266,7 @@ body.gated.nostage .gate { background: radial-gradient(120% 80% at 70% 40%, #0b2
 .step.off:not(.on) { opacity: .55; }
 
 .lb { background: var(--light); color: var(--ink); }
-.lb.tab-watch { background: #000; color: var(--txt); }
+.lb.tab-watch, .lb.tab-explore { background: #000; color: var(--txt); }
 .lb-in { width: var(--w); margin: 0 auto; display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: clamp(24px, 3.5vw, 48px); align-items: start; padding: 44px 0 88px; }
 .main { min-width: 0; }
 .side { position: sticky; top: 68px; max-height: calc(100vh - 88px); overflow-y: auto; scrollbar-width: thin; }
@@ -275,9 +280,9 @@ body.gated.nostage .gate { background: radial-gradient(120% 80% at 70% 40%, #0b2
 .side-n { color: var(--gray2); font-size: 13px; font-weight: 400; font-variant-numeric: tabular-nums; }
 .side-all { display: inline-flex; align-items: center; gap: .15em; min-height: 40px; margin-top: 4px; padding: 0 10px; color: var(--link-l); font-size: 14px; text-decoration: none; }
 .side-all:hover { text-decoration: underline; }
-.tab-watch .side ol a:hover, .tab-watch .side ol a.on { background: var(--tile2); box-shadow: none; }
-.tab-watch .side-c, .tab-watch .side-n { color: var(--gray); }
-.tab-watch .side-all { color: var(--blue); }
+:is(.tab-watch, .tab-explore) .side ol a:hover, :is(.tab-watch, .tab-explore) .side ol a.on { background: var(--tile2); box-shadow: none; }
+:is(.tab-watch, .tab-explore) :is(.side-c, .side-n) { color: var(--gray); }
+:is(.tab-watch, .tab-explore) .side-all { color: var(--blue); }
 
 .sec-t { margin: 0 0 16px; font: 700 clamp(26px, 2.8vw, 36px)/1.1 var(--sfd); letter-spacing: -.035em; }
 * + .sec-t { margin-top: 48px; }
@@ -432,7 +437,7 @@ body.gated.nostage .gate { background: radial-gradient(120% 80% at 70% 40%, #0b2
   .toc button { grid-template-columns: auto auto auto; background: #fff; white-space: nowrap; }
   .side { position: static; max-height: none; overflow: visible; }
   .side-tog { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 10px 16px; border: 0; border-radius: 14px; background: #fff; color: var(--ink); font: 400 15px/1.3 var(--sf); text-align: left; cursor: pointer; }
-  .tab-watch .side-tog { background: var(--tile2); color: var(--txt); }
+  :is(.tab-watch, .tab-explore) .side-tog { background: var(--tile2); color: var(--txt); }
   .side-ar { font-size: 20px; color: var(--gray2); transition: transform .2s; }
   .side.open .side-ar { transform: rotate(90deg); }
   .side-p { display: none; padding-top: 8px; }
@@ -462,7 +467,9 @@ body.gated.nostage .gate { background: radial-gradient(120% 80% at 70% 40%, #0b2
   .lr { grid-template-columns: 34px 14px minmax(0, 1fr) 12px; gap: 10px; padding: 12px 14px; }
   .lr-tags { grid-column: 3; grid-row: 2; }
   .lr-s { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-  .steps { gap: 6px; }
+  .steps { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-right: -24px; padding-right: 24px; scroll-snap-type: x proximity; }
+  .steps::-webkit-scrollbar { display: none; }
+  .steps li { flex: 0 0 auto; min-width: 96px; scroll-snap-align: start; }
   .step { flex-direction: column; align-items: flex-start; gap: 6px; min-height: 0; padding: 10px 12px; border-radius: 14px; }
   .step-i { width: 26px; height: 26px; font-size: 13px; }
   .step-b small { display: none; }
@@ -486,6 +493,7 @@ body.gated.nostage .gate { background: radial-gradient(120% 80% at 70% 40%, #0b2
   #view.in, .gate-cap.in, #gate-enter, .prac.won .stamp, .ex-s li { animation: none; }
   .prac.won .stamp { opacity: 1; transform: rotate(-8deg); }
   .gate, .gate-ui, .lx-t, .cc, .step, .pill, .btn.primary, .gate-ic, .lx-chs button { transition: none; }
+  body.arrive .gn, body.arrive #view { animation: none; }
   .pill:hover, .btn.primary:hover, .pill:active, .btn.primary:active, .step:active, .lx-chs button:active, .gate-ic:active { transform: none; }
   .gate-cap.in { opacity: 1; }
 }
