@@ -110,10 +110,20 @@ layout(location=0) in vec2 a_k;
 layout(location=1) in vec4 a_pa; layout(location=2) in vec4 a_pb; layout(location=3) in vec4 a_x;
 uniform mat4 u_m, u_vp; uniform vec2 u_res; uniform float u_w, u_focus, u_ap, u_fade, u_k, u_fogA, u_fogB, u_cyc;
 uniform vec3 u_pal[4];
+uniform vec4 u_q4; uniform vec3 u_c4; uniform float u_d4;
 out vec4 v_col; out vec3 v_d;
 const float PI = 3.14159265;
 `;
   const VMAIN = `
+/* on Enter the world turns through a fourth dimension: each point, taken as (x, y, z, 0) about the object's centre, is
+   turned in the x–w plane and then the y–w plane, and seen in perspective from w = u_d4 */
+vec3 turn4(vec3 p) {
+  if (u_q4.y == 0.0 && u_q4.w == 0.0) return p;
+  vec3 r = p - u_c4;
+  float x = r.x * u_q4.x, w = r.x * u_q4.y;
+  float y = r.y * u_q4.z - w * u_q4.w; w = r.y * u_q4.w + w * u_q4.z;
+  return u_c4 + vec3(x, y, r.z) * (u_d4 / max(u_d4 - w, 0.2 * u_d4));
+}
 vec3 pal(float c, float l) {
   float s = u_cyc > 0.5 ? fract(c) * 4.0 : clamp(c, 0.0, 1.0) * 2.999;
   int k = int(floor(s)); float f = s - float(k); f = f * f * (3.0 - 2.0 * f);
@@ -122,7 +132,7 @@ vec3 pal(float c, float l) {
 void main() {
   vec3 pa, pb; float ca, cb, aa, ab;
   fig(a_pa, a_x, pa, ca, aa); fig(a_pb, a_x, pb, cb, ab);
-  vec4 A = u_vp * (u_m * vec4(pa, 1.0)), B = u_vp * (u_m * vec4(pb, 1.0));
+  vec4 A = u_vp * vec4(turn4((u_m * vec4(pa, 1.0)).xyz), 1.0), B = u_vp * vec4(turn4((u_m * vec4(pb, 1.0)).xyz), 1.0);
   if (A.w < 0.6 || B.w < 0.6) { gl_Position = vec4(0.0, 0.0, 2.0, 1.0); v_col = vec4(0.0); v_d = vec3(0.0, 1.0, 1.0); return; }
   vec2 sa = A.xy / A.w * u_res * 0.5, sb = B.xy / B.w * u_res * 0.5, dir = sb - sa;
   float len = length(dir); dir = len > 1e-3 ? dir / len : vec2(1.0, 0.0);
@@ -251,7 +261,7 @@ void main() {
     function frame() {
       /* on tall screens the camera stands further back, so each object still fits across */
       const tg = targetAt(t), c0 = camAt(t), back = W < H ? clamp((1.05 * H) / W, 1, 2.3) : 1, cb = add(tg.p, scl(sub(c0, tg.p), back));
-      const eye = outK ? mix(cb, tg.p, 0.5 * smooth(outK)) : cb;
+      const eye = outK ? mix(cb, tg.p, 0.55 * smooth(outK)) : cb, ek = outK ? smooth(outK) : 0, qa = 1.2 * ek, qb = 0.8 * ek;
       ptr.sx += (ptr.x - ptr.sx) * 0.04; ptr.sy += (ptr.y - ptr.sy) * 0.04;
       const F = norm(sub(tg.p, eye)), Rv = norm(cross(F, [0, 1, 0]));
       /* a slight bank into the curves of the path */
@@ -277,6 +287,7 @@ void main() {
         const M = mul(T4(CEN[i]), f.model(t));
         P.m4('u_m', M); P.m4('u_vp', VP); P.f2('u_res', W, H); P.f('u_w', wpx); P.f('u_focus', focus); P.f('u_ap', 9 * dpr);
         P.f('u_fade', fade * f.alpha); P.f('u_k', f.k); P.f('u_fogA', 40); P.f('u_fogB', 120); P.f('u_cyc', f.cyc);
+        P.f4('u_q4', Math.cos(qa), Math.sin(qa), Math.cos(qb), Math.sin(qb)); gl.uniform3fv(P.u('u_c4'), CEN[i]); P.f('u_d4', 16);
         gl.uniform3fv(P.u('u_pal'), f.palF);
         gl.bindVertexArray(f.vao); gl.drawElementsInstanced(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0, f.n);
       });
@@ -292,7 +303,7 @@ void main() {
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016; last = now;
       if (dt > 0.034) slow += dt; else slow = Math.max(0, slow - dt * 0.5);
       if (slow > 1.5 && dpr > 0.6) { slow = 0; dpr = Math.max(0.6, dpr * 0.8); resize(); }
-      t += dt; if (outK) outK = Math.min(1, outK + dt / 0.65);
+      t += dt; if (outK) outK = Math.min(1, outK + dt / 1.2);
       frame();
       raf = requestAnimationFrame(tick);
     }
@@ -300,7 +311,8 @@ void main() {
       supported: true,
       play() { if (REDUCED || raf || !alive) return; last = 0; raf = requestAnimationFrame(tick); },
       stop() { if (raf) cancelAnimationFrame(raf); raf = 0; },
-      outro(done) { if (REDUCED) { if (done) done(); return; } outK = 0.001; setTimeout(() => { if (done) done(); }, 650); },
+      /* Enter: the view turns through a fourth dimension (1.2 s); the page starts to come forward part way through */
+      outro(done) { if (REDUCED) { if (done) done(); return; } outK = 0.001; setTimeout(() => { if (done) done(); }, 620); },
       resize() { resize(); if (REDUCED || !raf) frame(); },
       shift(x) { shift = x; if (REDUCED || !raf) frame(); },
       /* stop for good and let go of the listeners */

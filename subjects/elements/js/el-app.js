@@ -3,12 +3,11 @@
    Watch → Learn → Practise. Routes: #home, #book/<course>, #papers[/<course>] (also #frequency), #t/<lesson>[/watch|learn|practise]. */
 (function () {
   const EL = window.EL, $ = EL.$, $$ = EL.$$, esc = EL.esc;
-  /* every lesson has a lecture: three drawn by hand, the rest built from the lesson by el-lectkit.js and played as thirty-minute Vertex Maths videos with questions in between (js/vx/) */
+  /* every lesson has a lecture: three drawn by hand, the rest built from the lesson by el-lectkit.js (about 17 minutes each) */
   const HAND = { 'ig-quadratic': 18, 'ma-diff1': 17, 'fm-complex1': 17 };
   const LECTURES = (EL.lectureIds = EL.topics.map((t) => t.id));
-  const LEN = new Proxy(HAND, { get: (o, k) => o[k] || 10 });
-  const VX_MEDIA = 'https://junyi-chai.github.io/fresh-media/subjects/elements/audio/vx/';
-  const V = (EL.V = '30');
+  const LEN = new Proxy(HAND, { get: (o, k) => o[k] || 17 });
+  const V = (EL.V = '32');
 
   /* written exercises for the lessons a generator cannot mark (proofs and constructions) */
   EL.written = {
@@ -102,8 +101,13 @@
       if (closed || !ready) return; closed = true;
       try { sessionStorage.setItem('el-in', '1'); } catch (e) {}
       if (sound && EL.journey && EL.journey.music) { try { EL.journey.music(); } catch (e) {} }
-      g.classList.add('out');
-      const done = () => { document.body.classList.remove('gated'); removeEventListener('resize', relayout); document.removeEventListener('el-theme', onTheme); endFilm(); route(); setTimeout(() => g.remove(), 900); };
+      /* the words go first; the film turns through a fourth dimension, and the page comes forward out of it */
+      g.classList.add('leaving');
+      const done = () => {
+        document.body.classList.remove('gated'); document.body.classList.add('arrive'); g.classList.add('out');
+        removeEventListener('resize', relayout); document.removeEventListener('el-theme', onTheme); route();
+        setTimeout(() => { endFilm(); g.remove(); }, 750); setTimeout(() => document.body.classList.remove('arrive'), 1300);
+      };
       if (st && st.outro) st.outro(done); else done();
     };
     enter.onclick = close;
@@ -122,7 +126,7 @@
   const unitName = (t) => EL.chapters[t.b].find((c) => c[0] === t.ch)[1];
   /* the lesson to do next in a course: the first one not yet mastered after the last one opened */
   const nextIn = (b) => { const list = EL.ofBook(b).filter((t) => EL.my.takes(t)).concat(EL.ofBook(b).filter((t) => !EL.my.takes(t))), last = EL.P.last && EL.byId[EL.P.last]; if (last && last.b === b && EL.state(last.id) !== 'qed') return last; return list.find((t) => EL.state(t.id) !== 'qed') || list[0]; };
-  const steps = (id) => ({ watch: (EL.P.w[id] || 0) > 300, learn: !!EL.P.r[id], practise: EL.state(id) === 'qed' });
+  const steps = (id) => ({ watch: (EL.P.w[id] || 0) > 300, explore: EL.xr.has('x', id), learn: !!EL.P.r[id], practise: EL.state(id) === 'qed', revise: EL.xr.has('v', id) });
   /* line drawings for the courses */
   const ART = {
     ig: `<svg viewBox="0 0 300 200" aria-hidden="true"><circle cx="120" cy="120" r="60"/><circle cx="180" cy="120" r="60"/><path class="a" d="M120 120H180L150 68Z"/><circle class="d" cx="120" cy="120" r="3.5"/><circle class="d" cx="180" cy="120" r="3.5"/><circle class="d" cx="150" cy="68" r="3.5"/></svg>`,
@@ -183,7 +187,6 @@
           <p class="hm-sub">Choose your course. Every lesson has a lecture, notes with worked examples, and practice that never runs out.</p>
           ${chosen && EL.backLeft() ? (() => { const n = EL.backLeft(); return `<a class="resume wb-go" href="#back"><span class="resume-b"><span class="resume-k">Welcome back</span><span class="resume-t">${n} question${n === 1 ? '' : 's'} on lessons you studied before. Answer from memory first.</span></span>${chev}</a>`; })() : ''}
           ${chosen ? todayHtml() : `<div class="choose"><p class="choose-t">Start by choosing your courses.</p><p class="choose-s">IGCSE, Add Maths, A Level, Further, or any mix. It is saved in this browser, and you can change it any time.</p><a class="pill" href="#courses">Choose my courses</a></div>`}
-          ${chosen ? levelHome() : ''}
           ${last ? `<a class="resume" href="#t/${last.id}"><span class="resume-b"><span class="resume-k">Continue where you left off</span><span class="resume-t">${esc(book(last.b).short)}, lesson ${EL.num(last.id)}: ${esc(last.title)}</span></span>${chev}</a>` : ''}
           <div class="courses${shown.length < 3 ? ' few' : ''}">${shown.map((b) => { const c = counts(b.id), n = nextIn(b.id); return `
             <a class="cc" href="#book/${b.id}">
@@ -199,7 +202,7 @@
       <section class="hm-how" aria-labelledby="how-h">
         <h2 class="ax-h2 ax-c" id="how-h">How a lesson works.</h2>
         <ol class="flow">
-          <li><b>Watch</b><span>One question to think about first, then a thirty-minute video lesson that stops for you to answer questions as you go.</span></li>
+          <li><b>Watch</b><span>One question to think about first, then a seventeen-minute lecture drawn on the board, which stops so you can try each question first.</span></li>
           <li><b>Learn</b><span>Think first again, then the key ideas, every formula taken apart, worked examples, one exam question solved in full, and the usual trap.</span></li>
           <li><b>Practise</b><span>Fresh questions every time, checked as you type them, each with a full worked solution.</span></li>
           <li><b>Master</b><span>Eight answers at 80% or better, and the lesson is marked ∎. Your progress stays in this browser.</span></li>
@@ -298,8 +301,8 @@
     watchIn($$('.unit', view), (es) => es.forEach((e) => { if (e.isIntersecting) tocB.forEach((bt) => bt.classList.toggle('on', 'u-' + bt.dataset.ch === e.target.id)); }), { rootMargin: '-30% 0px -60% 0px' });
   }
 
-  /* ---------- a lesson: Watch → Learn → Practise ---------- */
-  function topicPage(view, id, tab) {
+  /* ---------- a lesson: Watch → Explore → Learn → Practise → Revise ---------- */
+  function topicPage(view, id, tab, sub) {
     const t = EL.byId[id]; if (!t) return home(view);
     EL.P.last = id; EL.save();
     const B = book(t.b), list = EL.ofBook(t.b), i = list.indexOf(t), prev = list[i - 1], next = list[i + 1];
@@ -308,7 +311,7 @@
     if (tab === 'read') tab = 'learn';
     tab = tab || (hasLec ? 'watch' : 'learn');
     const sp = steps(id);
-    const STEPS = [['watch', 'Watch', hasLec ? LEN[id] + '-minute lecture' : 'Lecture coming soon'], ['learn', 'Learn', 'Key ideas and examples'], ['practise', 'Practise', gen ? 'Endless questions' : wr ? 'Written questions' : 'Coming soon']];
+    const STEPS = [['watch', 'Watch', hasLec ? LEN[id] + '-minute lecture' : 'Lecture coming soon'], ['explore', 'Explore', 'Turn it and change it'], ['learn', 'Learn', 'Key ideas and examples'], ['practise', 'Practise', gen ? 'Endless questions' : wr ? 'Written questions' : 'Coming soon'], ['revise', 'Revise', 'Study methods and games']];
     view.innerHTML = `
       <header class="lp" id="lp">
         <canvas class="lp-art" data-art="${EL.art ? EL.art.forLesson(id) : ''}" aria-hidden="true"></canvas>
@@ -317,7 +320,7 @@
         <h1 class="lp-t">${esc(t.title)}${EL.state(id) === 'qed' ? ' <span class="qed-mark" title="Mastered">∎</span>' : ''}</h1>
         <p class="lp-sum">${EL.mtext(t.s)}</p>
         ${!EL.studied(id) && EL.back.fresh().length >= 3 ? `<p class="lp-much">You have started ${EL.back.fresh().length} new lessons today. New lessons stick better spread over a few days, so this one may be better left for tomorrow. <a href="#back">Review what you know instead</a>, or carry on if you like.</p>` : ''}
-        <ol class="steps" role="tablist" aria-label="Steps in this lesson">${STEPS.map(([k, l, s], n) => `<li><a role="tab" href="#t/${id}/${k}" aria-selected="${k === tab}" class="step${k === tab ? ' on' : ''}${sp[k] ? ' done' : ''}${k === 'watch' && !hasLec ? ' off' : ''}"><span class="step-i">${sp[k] ? '✓' : n + 1}</span><span class="step-b"><b>${l}</b><small>${s}</small></span></a></li>`).join('')}</ol>
+        <ol class="steps" role="tablist" aria-label="Steps in this lesson">${STEPS.map(([k, l, s], n) => `<li><a role="tab" href="#t/${id}/${k}" data-k="${k}" aria-selected="${k === tab}" class="step${k === tab ? ' on' : ''}${sp[k] ? ' done' : ''}${k === 'watch' && !hasLec ? ' off' : ''}"><span class="step-i">${sp[k] ? '✓' : n + 1}</span><span class="step-b"><b>${l}</b><small>${s}</small></span></a></li>`).join('')}</ol>
       </header>
       <div class="lb tab-${tab}">
         <div class="lb-in">
@@ -336,7 +339,12 @@
     const pane = $('#pane'), tog = $('.side-tog', view);
     tog.onclick = () => { const o = $('#side').classList.toggle('open'); tog.setAttribute('aria-expanded', o); };
     const nextStep = (label, href) => `<p class="nextstep"><a class="pill" href="${href}">${label}</a></p>`;
-    if (tab === 'watch') watch(pane, t, hasLec, nextStep('Next: Learn the key ideas', `#t/${id}/learn`));
+    /* on a phone the steps scroll sideways: start with the open one in view */
+    const sol = $('.steps', view), son = $('.step.on', sol); if (son && sol.scrollWidth > sol.clientWidth) sol.scrollLeft = Math.max(0, son.offsetLeft - sol.offsetLeft - 24);
+    const used = (k) => () => { if (EL.xr.mark(k, id)) refreshSteps(id); };
+    if (tab === 'watch') watch(pane, t, hasLec, nextStep('Next: Explore it yourself', `#t/${id}/explore`));
+    else if (tab === 'explore') cleanup.push(EL.explore.pane(pane, t, nextStep('Next: Learn the key ideas', `#t/${id}/learn`), used('x')));
+    else if (tab === 'revise') cleanup.push(EL.revise.pane(pane, t, sub, next ? `<p class="nextstep"><a class="pill" href="#t/${next.id}">Next lesson: ${esc(next.title)}</a></p>` : '', used('v')));
     else if (tab === 'practise') practise(pane, t, next);
     else learn(pane, t, nextStep('Next: Practise', `#t/${id}/practise`));
   }
@@ -347,129 +355,20 @@
         <ol class="keys">${t.k.map((k) => `<li>${EL.mtext(k)}</li>`).join('')}</ol></div>${after}`;
       return;
     }
-    pane.innerHTML = `<div class="tf-slot" id="tf-w"></div><div class="lec-host" id="lec-host"><p class="loading">Setting up the board…</p></div><div class="vx-ask" id="vx-ask" hidden></div><p class="lec-note">The narration uses your browser’s own voice. Turn it off with Voice and follow the captions instead. Space pauses; the arrow keys skip five seconds.</p>${after}`;
+    pane.innerHTML = `<div class="tf-slot" id="tf-w"></div><div class="lec-host" id="lec-host"><p class="loading">Setting up the board…</p></div><p class="lec-note">The narration uses your browser’s own voice. Turn it off with Voice and follow the captions instead. Space pauses; the arrow keys skip five seconds.</p>${after}`;
     const host = $('#lec-host'), note = $('.lec-note', pane), slot = $('#tf-w');
-    /* a lecture built by the kit plays as a Vertex Maths video (js/vx/): about thirty minutes, with recorded narration
-       from the media repo; the three drawn by hand keep the board player, with its recorded narration looked up first,
-       so a tap on Play can start its sound (phones allow sound only from a tap) */
-    let vx = null;
-    const loaded = EL.loadLecture(t.id).then((s) => {
-      if (s && s.composed) return Promise.all([import(`./vx/video/player.js?v=${V}`), import(`./vx/build.js?v=${V}`), import(`./vx/read.js?v=${V}`), EL.deep.load(t.id).catch(() => null)]).then(([P, B, Rd]) => { vx = { P, Rd, r: B.buildVideo(EL, t.id) }; return s; });
-      return s && EL.lec.rec ? EL.lec.rec(s).then(() => s) : s;
-    });
+    const loaded = EL.loadLecture(t.id);
     let tf = null, mounted = false;
     /* the lecture is built once the student has thought first; a click on "Start the lecture" starts it playing */
     const mount = (play) => {
       if (mounted || !host.isConnected) return; mounted = true;
-      if (vx && vx.r) { mountVx(play); return; }
       lecture = EL.lec.mount(host, t.id, { onPlay: () => { EL.act.lecture(true); EL.rev.add(t.id); }, onPause: () => EL.act.lecture(false), onEnd: () => tf && tf.open() });
-      if (lecture && EL.lec.all[t.id]._rec) note.textContent = 'The narration is recorded. Choose another voice, the speed or Off (captions only) under Sound. Space pauses; the arrow keys skip five seconds.';
-      if (play) lecture.play();
-    };
-    /* Watch the video, or read the same lesson page by page with no sound; the choice is kept in this browser */
-    function mountVx(play) {
-      let go0 = null; try { go0 = JSON.parse(sessionStorage.getItem('el-vx-go')); } catch (e) {}
-      let mode = 'watch'; try { if (localStorage.getItem('el-vx-mode') === 'read' && !(go0 && go0.id === t.id)) mode = 'read'; } catch (e) {}
-      const bar = document.createElement('div'); bar.className = 'vx-mode';
-      bar.innerHTML = '<div class="vx-mode-s" role="group" aria-label="How to take this lesson"><button type="button" data-m="watch">Watch the video</button><button type="button" data-m="read">Read it instead</button></div><p class="vx-mode-p">Can’t listen right now? Read it instead: the same lesson, page by page, with no sound.</p>';
-      host.before(bar);
-      const set = (m, p) => {
-        mode = m; try { localStorage.setItem('el-vx-mode', m); } catch (e) {}
-        bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
-        if (lecture) { lecture.destroy(); lecture = null; }
-        const box = $('#vx-ask'); if (box) { box.hidden = true; box.innerHTML = ''; }
-        if (m === 'read') mountRead(); else mountPlayer(p);
-      };
-      bar.querySelectorAll('button').forEach((b) => { b.onclick = () => { if (b.dataset.m !== mode) set(b.dataset.m, false); }; });
-      set(mode, play);
-    }
-    function mountRead() {
-      const rp = (EL.P.rp = EL.P.rp || {});
-      host.innerHTML = '';
-      const r = vx.Rd.mountReader(host, {
-        video: vx.r.video, page: rp[t.id] || 0,
-        picture: (cv, pic, sec) => EL.lec.ideaDraw(cv, pic.id, pic.i, sec),
-        tex: (x) => EL.mtext(x),
-        onPage: (i, n) => { rp[t.id] = i; EL.P.w[t.id] = Math.max(EL.P.w[t.id] || 0, Math.round(300 * i / Math.max(1, n - 1))); EL.rev.add(t.id); EL.save(); },
-        /* a question opens its checked card on the page; after a formula, its simulation */
-        onAsk: (box, a) => {
-          if (a.mc) { const m = EL.mc.make(a.mc.t, a.mc.s); if (m) EL.mc.card(box, m); return null; }
-          if (a.prove) {
-            const F = ((EL.deep.data[a.prove.id] || {}).f || [])[a.prove.k]; let pv = null, gone = false;
-            EL.prove.load(a.prove.id).then((L) => { if (!gone && F && L && L[a.prove.k] && box.isConnected) pv = EL.prove.panel(box, F, L[a.prove.k]); });
-            return { stop: () => { gone = true; if (pv) pv.stop(); } };
-          }
-          EL.qcard(box, { k: 'gen', t: a.t, s: a.s }, { num: 'Your turn', link: false, more: false, uid: 'vxr', onDone: (sc, it2) => EL.record(it2, sc) });
-          return null;
-        },
-        onDone: () => { rp[t.id] = 0; EL.P.w[t.id] = Math.max(EL.P.w[t.id] || 0, 301); EL.save(); EL.rev.add(t.id); refreshSteps(t.id); if (tf) tf.open(); }
-      });
-      lecture = { destroy: r.destroy, play() {}, pause() {} };
-      note.textContent = 'Read at your own pace: Next and Back turn the pages, and the menu jumps to a part. Every question is checked as in the video.';
-    }
-    function mountPlayer(play) {
-      let set = {}; try { set = JSON.parse(localStorage.getItem('el-vx') || '{}'); } catch (e) {}
-      const vt = (EL.P.vt = EL.P.vt || {});
-      let actT = 0, saved = 0;
-      host.innerHTML = '';
-      lecture = vx.P.mountPlayer(host, {
-        topicId: t.id, title: t.title, video: vx.r.video, narrationBase: 'audio/vx/', audioBase: VX_MEDIA, initialT: vt[t.id] || 0, settings: set,
-        /* the lecture's own pictures, drawn in as the idea is explained */
-        picture: (cv, pic, sec) => EL.lec.ideaDraw(cv, pic.id, pic.i, sec),
-        onProgress: (sec) => {
-          EL.act.lecture(true); clearTimeout(actT); actT = setTimeout(() => EL.act.lecture(false), 3000);
-          vt[t.id] = Math.round(sec); EL.P.w[t.id] = Math.max(EL.P.w[t.id] || 0, Math.round(sec));
-          if (Date.now() - saved > 15000) { saved = Date.now(); EL.rev.add(t.id); EL.save(); }
-        },
-        onComplete: () => { vt[t.id] = 0; EL.P.w[t.id] = Math.max(EL.P.w[t.id] || 0, 301); EL.save(); EL.rev.add(t.id); refreshSteps(t.id); if (tf) tf.open(); },
-        onSettings: (n) => { set = { ...set, ...n }; try { localStorage.setItem('el-vx', JSON.stringify(set)); } catch (e) {} },
-        /* a "Your turn" question: the video stops and the checked question card opens under it */
-        onAsk: (a) => {
-          const box = $('#vx-ask'); if (!box) return;
-          if (a.prove) { proveAsk(box, a.prove); return; }
-          if (a.mc) { mcAsk(box, a.mc); return; }
-          box.hidden = false;
-          box.innerHTML = '<div class="vx-ask-q"></div><p class="vx-ask-go"><button type="button" class="pill">Continue the video</button></p>';
-          EL.qcard($('.vx-ask-q', box), { k: 'gen', t: a.t, s: a.s }, { num: 'Your turn', link: false, more: false, uid: 'vx', onDone: (sc, it2) => EL.record(it2, sc) });
-          $('.vx-ask-go button', box).onclick = () => { lecture.play(); host.scrollIntoView({ block: 'nearest', behavior: EL.reduced() ? 'auto' : 'smooth' }); };
-          box.scrollIntoView({ block: 'nearest', behavior: EL.reduced() ? 'auto' : 'smooth' });
-        },
-        onAskEnd: () => { if (pv) { pv.stop(); pv = null; } const box = $('#vx-ask'); if (box) { box.hidden = true; box.innerHTML = ''; } }
-      });
-      /* a quick check (js/el-mc.js): four answers to tap under the video, then on with the video */
-      function mcAsk(box, q) {
-        const m = EL.mc.make(q.t, q.s);
-        if (!m) { if (!lecture.state().playing) lecture.play(); return; }
-        box.hidden = false;
-        box.innerHTML = '<div class="vx-ask-q"></div><p class="vx-ask-go"><button type="button" class="pill">Continue the video</button></p>';
-        EL.mc.card($('.vx-ask-q', box), m, { onPick: () => $('.vx-ask-go button', box).focus({ preventScroll: true }) });
-        $('.vx-ask-go button', box).onclick = () => { lecture.play(); host.scrollIntoView({ block: 'nearest', behavior: EL.reduced() ? 'auto' : 'smooth' }); };
-        box.scrollIntoView({ block: 'nearest', behavior: EL.reduced() ? 'auto' : 'smooth' });
-      }
-      /* after a formula taken apart: its simulation (js/el-prove.js) under the video; without one the video goes on */
-      let pv = null;
-      function proveAsk(box, pr) {
-        const F = ((EL.deep.data[pr.id] || {}).f || [])[pr.k];
-        EL.prove.load(pr.id).then((L) => {
-          const sp = L && L[pr.k], p = lecture;
-          if (!sp || !F) { if (p && !p.state().playing) p.play(); return; }
-          box.hidden = false;
-          box.innerHTML = '<div class="vx-ask-q"></div><p class="vx-ask-go"><button type="button" class="pill">Continue the video</button></p>';
-          pv = EL.prove.panel($('.vx-ask-q', box), F, sp);
-          $('.vx-ask-go button', box).onclick = () => { lecture.play(); host.scrollIntoView({ block: 'nearest', behavior: EL.reduced() ? 'auto' : 'smooth' }); };
-          box.scrollIntoView({ block: 'nearest', behavior: EL.reduced() ? 'auto' : 'smooth' });
-        });
-      }
-      note.textContent = 'Space pauses; the arrow keys skip five seconds. Captions, speed and the transcript are in the player.';
       /* sent from Welcome back after a question missed twice: start at the worked examples, with the way back */
       let go = null; try { go = JSON.parse(sessionStorage.getItem('el-vx-go')); sessionStorage.removeItem('el-vx-go'); } catch (e) {}
-      if (go && go.id === t.id) {
-        const p = lecture;
-        p.settled().then(() => { const c = p.timeline && p.timeline.chapters.find((x) => x.title === go.ch); if (c && lecture === p) p.seek(c.t); });
-        note.innerHTML = 'The video starts at the worked examples. When you have watched one or two, <a href="#back">go back to your Welcome back questions</a> and try another.';
-      }
+      const c = go && go.id === t.id && lecture && (lecture.chapters || []).find((x) => x.title === go.ch);
+      if (c) { lecture.seek(c.g0 + 0.01); note.innerHTML = 'The lecture starts at the worked examples. When you have watched one or two, <a href="#back">go back to your Welcome back questions</a> and try another.'; }
       if (play) lecture.play();
-    }
+    };
     const fail = () => { if (host.isConnected) host.innerHTML = '<p class="loading">The lecture could not be loaded. Check your connection and reload the page.</p>'; };
     EL.deep.load(t.id).then((d) => {
       if (!host.isConnected) return;
@@ -478,8 +377,7 @@
         host.hidden = note.hidden = true;
         tf = EL.deep.think(slot, t.id, 'w', q, { go: 'Start the lecture', check: 'Check your answer', onGo: () => {
           host.hidden = note.hidden = false;
-          const s = EL.lec.all[t.id];
-          if (s && (vx || s._rec !== undefined)) mount(true); else loaded.then(() => mount(false), fail);
+          if (EL.lec.all[t.id]) mount(true); else loaded.then(() => mount(false), fail);
         } });
       } else {
         if (q) tf = EL.deep.think(slot, t.id, 'w', q, {});
@@ -521,18 +419,6 @@
       </div>`;
     if (dz && dz.tl) EL.deep.think($('#tf-l', pane), t.id, 'l', dz.tl, { go: 'Show the notes', onGo: () => { $('#notes', pane).hidden = false; } });
     EL.deep.wire(pane);
-    /* Prove it: under each formula taken apart, its simulation, built when opened */
-    if (dz && dz.f && dz.f.length && EL.prove) EL.prove.load(t.id).then((L) => {
-      if (!L || !pane.isConnected) return;
-      $$('.fx', pane).forEach((card, k) => {
-        if (!L[k] || !dz.f[k]) return;
-        const d = document.createElement('details'); d.className = 'fx-pv';
-        d.innerHTML = '<summary class="pill quiet">Prove it with a simulation</summary><div class="fx-pvb"></div>';
-        let built = null;
-        d.ontoggle = () => { if (d.open && !built) built = EL.prove.panel($('.fx-pvb', d), dz.f[k], L[k]); };
-        card.append(d);
-      });
-    });
     $$('.ex', pane).forEach((card) => {
       const go = $('.ex-go', card); if (!go) return;
       go.onclick = () => {
@@ -599,7 +485,7 @@
   }
   function refreshSteps(id) {
     const sp = steps(id);
-    $$('.steps .step').forEach((a, n) => { const k = ['watch', 'learn', 'practise'][n]; a.classList.toggle('done', !!sp[k]); const i = $('.step-i', a); if (i) i.textContent = sp[k] ? '✓' : n + 1; });
+    $$('.steps .step').forEach((a, n) => { const k = a.dataset.k; a.classList.toggle('done', !!sp[k]); const i = $('.step-i', a); if (i) i.textContent = sp[k] ? '✓' : n + 1; });
     $$('.side a.on .sd').forEach((d) => { const [c, l] = STATUS[EL.state(id)]; d.className = 'sd ' + c; d.title = l; });
   }
 
@@ -734,14 +620,6 @@
       });
   }
 
-  /* the Level test, offered plainly on the home page: take it, resume it, or see the last grade and take it again */
-  function levelHome() {
-    const run = EL.get('el-level-run', null), all = EL.get('el-level', []), r = all[0], bk = (b) => (b && EL.books.some((x) => x.id === b) ? book(b).short : '');
-    const [k, t, go, href] = run && run.resp ? ['Level test paused', `Question ${run.resp.length + 1} of 20${run.b ? ' in ' + esc(bk(run.b)) : ''}. Your answers so far are kept.`, 'Resume', '#test/level/run']
-      : r ? [`Your level: ${esc(r.grade)}`, `${esc(bk(r.b))}, likely between ${esc(r.lo)} and ${esc(r.hi)}. Take it again to see how far you have come.`, 'Take it again', '#test/level']
-      : ['Find your level', 'Twenty questions that adapt to you. You get a rough grade, your strongest and weakest units, and where to start.', 'Take the level test', '#test/level'];
-    return `<a class="lv-home" href="${href}"><span class="lv-ic" aria-hidden="true">20</span><span class="lv-b"><span class="lv-k">${k}</span><span class="lv-t">${t}</span></span><span class="pill">${go}</span></a>`;
-  }
   const PAGE_T = { back: 'Welcome back', study: 'Study', test: 'Tests', plan: 'Plan', activity: 'Activity', courses: 'Your courses', papers: 'Past papers' };
   /* the first time a visit reaches the home page, questions waiting on earlier lessons open first (Welcome back) */
   function welcome() {
@@ -754,7 +632,7 @@
     if (!(h[0] === 'test' && h[1] === 'run')) EL.tools.allow(true);
     let sec = '';
     if (h[0] === 'book' && book(h[1])) bookPage(view, h[1]);
-    else if (h[0] === 't' && EL.byId[h[1]]) topicPage(view, h[1], h[2]);
+    else if (h[0] === 't' && EL.byId[h[1]]) topicPage(view, h[1], h[2], h[3]);
     else if (h[0] === 'papers' || h[0] === 'frequency') { sec = 'papers'; frequencyPage(view, h[1]); }
     else if (PAGE_T[h[0]] && EL.pages[h[0]]) { sec = h[0]; EL.pages[h[0]](view, h[1], h[2], h[3]); }
     else if (welcome()) { location.replace('#back'); return; }
