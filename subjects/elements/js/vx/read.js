@@ -15,7 +15,7 @@ const WATCHING = /under the video|press continue|press play|pause the (lecture|v
 export function mountReader(host, opts) {
   const video = opts.video, T = compileVideo(video, null);
   const beatOf = tb => ((video.scenes[tb.scene] || {}).beats || [])[tb.idx] || {};
-  const askOf = b => { const q = (b.do || []).find(x => x && x.ask); return q ? q.ask : b.prove ? {prove: b.prove} : null; };
+  const askOf = b => { const q = (b.do || []).find(x => x && x.ask); return q ? q.ask : b.prove ? {prove: b.prove} : b.mc ? {mc: b.mc} : null; };
   /* the pages: a scene, split where the board is cleared */
   const pages = [];
   T.scenes.forEach((S, k) => {

@@ -665,7 +665,7 @@
   function quickScene(q, k, n, pause) {
     const say = [`Quick fire ${k + 1}. ${LEC.speakText(q.q)}`, pause, `Answer: ${LEC.speak(q.a) || 'as shown'}.`, 0.6], { lines, rows } = qLines(q.q);
     return {
-      vx: { kind: 'quick', q: q.q, a: q.a },
+      vx: { kind: 'quick', q: q.q, a: q.a, seed: q.seed },
       say, tex: [T(0, `<p class="lx-qn">Quick fire ${k + 1} of ${n}</p>${EL.mtext(q.q)}`, 7, 13, { html: true, cls: 'lx-q', still: true }), T(2, q.a, 50, Math.min(80, 13 + lines * 5.2 + rows * 6.4 + 22), { cls: 'gold box big', still: true })],
       draw: (g, S) => ring(g, S, 1, pause, C.cyan, '')
     };

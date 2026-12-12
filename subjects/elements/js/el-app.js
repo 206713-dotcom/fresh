@@ -8,7 +8,7 @@
   const LECTURES = (EL.lectureIds = EL.topics.map((t) => t.id));
   const LEN = new Proxy(HAND, { get: (o, k) => o[k] || 10 });
   const VX_MEDIA = 'https://junyi-chai.github.io/fresh-media/subjects/elements/audio/vx/';
-  const V = (EL.V = '26');
+  const V = (EL.V = '27');
 
   /* written exercises for the lessons a generator cannot mark (proofs and constructions) */
   EL.written = {
@@ -391,6 +391,7 @@
         onPage: (i, n) => { rp[t.id] = i; EL.P.w[t.id] = Math.max(EL.P.w[t.id] || 0, Math.round(300 * i / Math.max(1, n - 1))); EL.rev.add(t.id); EL.save(); },
         /* a question opens its checked card on the page; after a formula, its simulation */
         onAsk: (box, a) => {
+          if (a.mc) { const m = EL.mc.make(a.mc.t, a.mc.s); if (m) EL.mc.card(box, m); return null; }
           if (a.prove) {
             const F = ((EL.deep.data[a.prove.id] || {}).f || [])[a.prove.k]; let pv = null, gone = false;
             EL.prove.load(a.prove.id).then((L) => { if (!gone && F && L && L[a.prove.k] && box.isConnected) pv = EL.prove.panel(box, F, L[a.prove.k]); });
@@ -424,6 +425,7 @@
         onAsk: (a) => {
           const box = $('#vx-ask'); if (!box) return;
           if (a.prove) { proveAsk(box, a.prove); return; }
+          if (a.mc) { mcAsk(box, a.mc); return; }
           box.hidden = false;
           box.innerHTML = '<div class="vx-ask-q"></div><p class="vx-ask-go"><button type="button" class="pill">Continue the video</button></p>';
           EL.qcard($('.vx-ask-q', box), { k: 'gen', t: a.t, s: a.s }, { num: 'Your turn', link: false, more: false, uid: 'vx', onDone: (sc, it2) => EL.record(it2, sc) });
@@ -432,6 +434,16 @@
         },
         onAskEnd: () => { if (pv) { pv.stop(); pv = null; } const box = $('#vx-ask'); if (box) { box.hidden = true; box.innerHTML = ''; } }
       });
+      /* a quick check (js/el-mc.js): four answers to tap under the video, then on with the video */
+      function mcAsk(box, q) {
+        const m = EL.mc.make(q.t, q.s);
+        if (!m) { if (!lecture.state().playing) lecture.play(); return; }
+        box.hidden = false;
+        box.innerHTML = '<div class="vx-ask-q"></div><p class="vx-ask-go"><button type="button" class="pill">Continue the video</button></p>';
+        EL.mc.card($('.vx-ask-q', box), m, { onPick: () => $('.vx-ask-go button', box).focus({ preventScroll: true }) });
+        $('.vx-ask-go button', box).onclick = () => { lecture.play(); host.scrollIntoView({ block: 'nearest', behavior: EL.reduced() ? 'auto' : 'smooth' }); };
+        box.scrollIntoView({ block: 'nearest', behavior: EL.reduced() ? 'auto' : 'smooth' });
+      }
       /* after a formula taken apart: its simulation (js/el-prove.js) under the video; without one the video goes on */
       let pv = null;
       function proveAsk(box, pr) {

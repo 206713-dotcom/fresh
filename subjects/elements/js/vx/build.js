@@ -11,7 +11,7 @@
 import {compile} from './expr.js';
 
 export const TARGET = 1800;      // seconds, estimated as the player estimates without audio
-const TRY_EX = 15, TRY_QUICK = 8, TRY_SOLVED = 20, PER_PAGE = 5;
+const TRY_EX = 15, TRY_QUICK = 8, TRY_SOLVED = 20, PER_PAGE = 5, MC_GAP = 65, MC_NEAR = 20, MC_EVERY = 100;
 /* a quiet pause after every sentence, and a longer one after a key point (an idea, a formula's part, an answer) */
 const PAUSE = 0.35, KEY = 1.2;
 /* a formula's marked parts \pa{…} to \pd{…} (js/deep) in the video's chalk colours, in the same order as the notes */
@@ -58,7 +58,7 @@ export function buildVideo(EL, id) {
   const scenes = [], src = [];
   const scene = (chapter, layout, figure, beats, picture) => {
     if (!beats.length) return;
-    scenes.push({chapter, layout, ...(figure ? {figure} : {}), ...(picture ? {picture} : {}), beats: beats.map(b => ({say: b.say, do: b.do, pause: b.pause ?? PAUSE, ...(b.prove ? {prove: b.prove} : {}), ...(b.t ? {t: b.t} : {})}))});
+    scenes.push({chapter, layout, ...(figure ? {figure} : {}), ...(picture ? {picture} : {}), beats: beats.map(b => ({say: b.say, do: b.do, pause: b.pause ?? PAUSE, ...(b.prove ? {prove: b.prove} : {}), ...(b.mc ? {mc: b.mc} : {}), ...(b.t ? {t: b.t} : {})}))});
     beats.forEach(b => src.push(b.g));
   };
   /* the lecture's own picture for an idea (or the opening, i = -1) where it is not a graph the video can draw */
@@ -129,8 +129,11 @@ export function buildVideo(EL, id) {
       return {say: l.say, g: l.g, do: d};
     });
   };
+  /* a quick-fire question is answered by a tap where it can be (js/el-mc.js): the video stops after it is read */
+  const tap = seed => (EL.mc && seed != null && EL.mc.make(id, seed) ? {t: id, s: seed} : null);
   const quick = (s, n) => s.lines.map((l, i) => ({say: l.say, g: l.g,
-    do: i === 0 ? [{title: `Quick fire ${n}`}, {text: s.vx.q}, {try: 'Your turn', seconds: TRY_QUICK}] : i === 1 ? [{answer: `$${s.vx.a}$`}] : [], ...(i === 1 ? {pause: 0.8} : {})}));
+    do: i === 0 ? [{title: `Quick fire ${n}`}, {text: s.vx.q}, {try: 'Your turn', seconds: TRY_QUICK}] : i === 1 ? [{answer: `$${s.vx.a}$`}] : [], ...(i === 1 ? {pause: 0.8} : {}),
+    ...(i === 0 && tap(s.vx.seed) ? {mc: tap(s.vx.seed)} : {})}));
 
   /* a question for the student: read out, then the video stops for the answer card, then the working */
   const asking = (q, n) => {
@@ -190,6 +193,24 @@ export function buildVideo(EL, id) {
   for (const s of qs) { extra.push({chapter: 'Quick fire', beats: quick(s, nq + 1)}); nq++; }
   extra.forEach(x => scene(x.chapter, 'board', null, x.beats));
   tail.forEach(x => scene(...x));
+  /* quick checks (js/el-mc.js): where the video has gone on for a while with nothing to answer, it stops at the end
+     of a scene for a question with four answers to tap. A beat's own field, so the narration does not change. */
+  if (EL.mc) {
+    const used = new Set();
+    let since = 0, sinceMc = 0, s = 0;
+    const next = () => { while (s < 400) { const seed = 7919 * ++s + 5, m = EL.mc.make(id, seed); if (m && !used.has(m.q)) { used.add(m.q); return seed; } } return null; };
+    /* each beat's length, and how long after it the next stop comes (not just before a question already there) */
+    const flat = scenes.flatMap((sc, k) => sc.beats.map((b, i) => ({b, k, i, last: i === sc.beats.length - 1, d: est(b.say) + (b.pause ?? PAUSE) + (b.do || []).reduce((n, a) => n + (a.try ? a.seconds : 0), 0), stop: !!(b.prove || b.mc || (b.do || []).some(a => a.ask))})));
+    const ahead = new Array(flat.length).fill(Infinity);
+    for (let j = flat.length - 2, run = Infinity; j >= 0; j--) { const n = flat[j + 1]; run = n.stop ? n.d : run + n.d; ahead[j] = run; }
+    flat.forEach((x, j) => {
+      since += x.d; sinceMc += x.d; if (x.b.mc) sinceMc = 0;
+      if (x.stop) { since = 0; return; }
+      if (x.last && since >= MC_NEAR && ahead[j] >= MC_NEAR && since + ahead[j] >= MC_GAP && (sinceMc >= MC_EVERY || since >= MC_GAP) && x.k < scenes.length - 1 && scenes[x.k].chapter !== 'Overview') {
+        const seed = next(); if (seed != null) { x.b.mc = {t: id, s: seed}; since = 0; sinceMc = 0; }
+      }
+    });
+  }
   /* the opening ends with what the video holds */
   const n = c => (c === 1 ? '' : 's');
   const outline = [`${t.k.length} key idea${n(t.k.length)}`, nFormulas && `${nFormulas} formula${n(nFormulas)} taken apart, part by part`, nEx && `${nEx} worked example${n(nEx)}, each with a pause to try it`, nAsk && `${nAsk} question${n(nAsk)} for you to answer, checked as you go`, solved.length && 'an exam question solved in full, with the reason for every step', nq && `${nq} quick-fire question${n(nq)}`, t.x && 'the usual trap', 'a summary'].filter(Boolean);
