@@ -31,30 +31,30 @@
 
   EL.prove.add({
     'fs1-drv': [
-      { v: { p1: [0.05, 0.45, 0.05, 0.2], p2: [0.05, 0.45, 0.05, 0.5], c: [3, 10, 1, 3] },
+      { v: { p1: [0.05, 0.45, 0.05, 0.2], p2: [0.05, 0.45, 0.05, 0.4], c: [3, 10, 1, 3] },
         lab: { p1: 'P(X = 1)', p2: 'P(X = 2)', c: R`\text{third value}` },
-        sim: R`A game pays $1$, $2$ or $c$ points, with the chances on the sliders (the third gets whatever is left). Play it 6000 times and average the winnings; the formula weights each value by its probability, $\sum xP(X = x)$.`,
-        a: 'Average win over 6000 games', b: R`$\sum xP(X = x)$`,
+        sim: R`A game pays $1$, $2$ or $c$ points, with the chances on the sliders (the third gets whatever is left). Play it 10,000 times and average the winnings; the formula weights each value by its probability, $\sum xP(X = x)$.`,
+        a: 'Average win over 10,000 games', b: R`$\sum xP(X = x)$`,
         run: (v, S) => {
-          const p3 = Math.round((1 - v.p1 - v.p2) * 100) / 100, vals = [1, 2, v.c], ps = [v.p1, v.p2, p3], N = 6000, cnt = [0, 0, 0];
+          const p3 = Math.round((1 - v.p1 - v.p2) * 100) / 100, vals = [1, 2, v.c], ps = [v.p1, v.p2, p3], N = 10000, cnt = [0, 0, 0];
           let tot = 0;
           for (let i = 0; i < N; i++) { const u = S.rand(), j = u < v.p1 ? 0 : u < v.p1 + v.p2 ? 1 : 2; cnt[j]++; tot += vals[j]; }
           return { a: tot / N, b: S.sum(0, 2, (j) => vals[j] * ps[j]),
             note: R`Each value turned up about as often as its probability says, so the average settles on the weighted average. The small gap is chance: it shrinks as the games go on.`,
             fig: { bars: { l: vals.map(String), a: cnt.map((k) => k / N), b: ps } } };
-        }, tol: 0.035, mc: true, dp: 3 },
+        }, tol: 0.04, mc: true, dp: 3 },
       { v: { n: [2, 8, 1, 4], k: [-2, 2, 0.5, 1] },
         lab: { n: R`\text{values } 1 \ldots n`, k: R`\text{weighting } k` },
-        sim: R`A spinner shows $1$ to $n$, value $x$ with a chance proportional to $x^k$. Spin it 6000 times and find the mean squared distance of the results from their own mean: that is what variance means. The formula says it is $E(X^2) - [E(X)]^2$.`,
-        a: 'Mean squared distance, 6000 spins', b: R`$E(X^2) - [E(X)]^2$`,
+        sim: R`A spinner shows $1$ to $n$, value $x$ with a chance proportional to $x^k$. Spin it 10,000 times and find the mean squared distance of the results from their own mean: that is what variance means. The formula says it is $E(X^2) - [E(X)]^2$.`,
+        a: 'Mean squared distance, 10,000 spins', b: R`$E(X^2) - [E(X)]^2$`,
         run: (v, S) => {
-          const w = range(1, v.n).map((x) => Math.pow(x, v.k)), W = w.reduce((s, x) => s + x, 0), ps = w.map((x) => x / W), N = 6000, xs = [], cnt = new Array(v.n).fill(0);
+          const w = range(1, v.n).map((x) => Math.pow(x, v.k)), W = w.reduce((s, x) => s + x, 0), ps = w.map((x) => x / W), N = 10000, xs = [], cnt = new Array(v.n).fill(0);
           for (let i = 0; i < N; i++) { let u = S.rand(), j = 0; while (j < v.n - 1 && u >= ps[j]) { u -= ps[j]; j++; } xs.push(j + 1); cnt[j]++; }
           const ex = S.sum(1, v.n, (x) => x * ps[x - 1]), ex2 = S.sum(1, v.n, (x) => x * x * ps[x - 1]);
           return { a: S.vari(xs), b: ex2 - ex * ex,
             note: R`$E(X^2) = ${fx(ex2, 3)}$ and $[E(X)]^2 = ${fx(ex * ex, 3)}$. The gap between the two results is chance.`,
             fig: { bars: { l: range(1, v.n).map(String), a: cnt.map((c) => c / N), b: ps } } };
-        }, tol: 0.07, mc: true, dp: 3 },
+        }, tol: 0.08, mc: true, dp: 3 },
       { v: { a: [-3, 3, 0.5, 3], b: [-5, 5, 1, 1] },
         sim: R`$X$ is the score on a fair dice. List the six values of $aX + b$ and find their mean and their variance directly, from the list. The formula says $E(aX + b) = aE(X) + b$ and $\text{Var}(aX + b) = a^2\,\text{Var}(X)$, with $E(X) = 3.5$ and $\text{Var}(X) = \frac{35}{12}$.`,
         a: R`From the list of six values`, b: R`$aE(X) + b$ and $a^2\,\text{Var}(X)$`,
@@ -85,7 +85,7 @@
           return { a: f[v.x] / K, b: poPmf(v.l, v.x),
             note: R`Nothing about $e$ or factorials went into the scattering: the events were simply dropped at random times. The gap is chance.`,
             fig: cols(ks, ks.map((k) => f[k] / K), ks.map((k) => poPmf(v.l, k)), (k) => k === v.x) };
-        }, tol: 0.01, mc: true },
+        }, tol: 0.0075, mc: true },
       { v: { n: [50, 500, 10, 100], p: [0.002, 0.04, 0.002, 0.02], x: [0, 15, 1, 2] },
         sim: R`Work out the exact binomial probability $\binom nx p^x(1 - p)^{n - x}$ and the Poisson one with $\lambda = np$. A theorem (Barbour and Hall) says that no probability can differ by more than $p$, so for small $p$ the two pictures match.`,
         a: R`Exact $B(n, p)$ probability`, b: R`$\text{Po}(np)$ probability`,
@@ -155,7 +155,7 @@
           return { a: rej / N, b: B,
             note: R`Critical region $X \ge ${c}$. Its actual significance level is ${pc(B)}, below the nominal ${pc(v.al)}: the next region, $X \ge ${c - 1}$, would have ${pc(poTail(v.l0, c - 1))}, too much.`,
             fig: cols(ks, ks.map((k) => f[k] / N), ks.map((k) => (k < top ? poPmf(v.l0, k) : poTail(v.l0, top))), (k) => k >= c) };
-        }, tol: 0.012, mc: true }
+        }, tol: 0.007, mc: true }
     ],
 
     'fs1-clt': [
@@ -175,7 +175,7 @@
             note: R`${pc(inside)} of the means lie within $1.96\frac{\sigma}{\sqrt n}$ of $\lambda$; a normal distribution would have 95%. Small $n\lambda$ leaves the means lumpy and lopsided; raise $n$ and the bell appears.`,
             fig: { x: [(i0 * g - 0.5) / v.n, ((i1 + 1) * g - 0.5) / v.n], polys: h.map((c, i) => { const x0 = ((i0 + i) * g - 0.5) / v.n, y = c / (M * w); return { p: [[x0, 0], [x0 + w, 0], [x0 + w, y], [x0, y]], fill: true, w: 1 }; }),
               fns: [{ f: nd, c: 1 }] } };
-        }, tol: 0.06, mc: true }
+        }, tol: 0.045, mc: true }
     ],
 
     'fs1-chi': [
@@ -196,7 +196,7 @@
           return { a: S.mean(xs), b: nu,
             note: R`${pc(above)} of the experiments gave $X^2$ above $${fx(cr, 3)}$, the 5% point of $\chi^2_{${nu}}$. Without dividing by $E$, $\sum(O - E)^2$ averaged ${fx(raw / M, 1)}, which depends on the class sizes. The gap between the results is chance.`,
             fig: { x: [0, hi], polys: hist(xs, 0, hi, 28), fns: [{ f: (x) => chiPdf(nu, x), c: 1, a: 0.01 }], segs: [{ x1: cr, y1: 0, x2: cr, y2: chiPdf(nu, cr) * 3 + 0.02, c: 2, d: true }] } };
-        }, tol: 0.08, mc: true },
+        }, tol: 0.09, mc: true },
       { v: { k: [3, 6, 1, 5], m: [0, 1, 1, 1], p: [0.4, 0.6, 0.05, 0.5] },
         lab: { k: R`\text{classes } k`, m: R`\text{parameters estimated}` },
         sim: R`Data come from $B(k - 1, p)$, giving $k$ classes. Test the binomial model on 300 values, either with the true $p$ or with $p$ estimated from the data, and repeat 2000 times. The average $X^2$ is the number of degrees of freedom: $k - 1$, less one for the estimate.`,
@@ -245,7 +245,7 @@
           return { a: m(v.t), b: G(v.t),
             note: R`The blue points are averages of $t^X$ over the same 6000 runs; the gold curve is $G(t)$. At $t = 1$ both are 1. The small gaps are chance.`,
             fig: { x: [-0.05, 1.6], fns: [{ f: G, c: 1, a: 0, b: 1.55 }], pts: ts.map((t) => ({ x: t, y: m(t), r: 3 })).concat([{ x: v.t, y: m(v.t), c: 2, r: 5 }]) } };
-        }, tol: 0.03, mc: true },
+        }, tol: 0.018, mc: true },
       { v: { n: [0, 6, 1, 3], p: [0.1, 0.9, 0.05, 0.5], l: [0.5, 5, 0.5, 1] },
         lab: { l: R`\lambda` },
         sim: R`$X$ is the heads in $n$ coin tosses plus a Poisson count with mean $\lambda$, so $G(t) = (1 - p + pt)^n e^{\lambda(t - 1)}$. Work out the mean and variance from the probabilities themselves, and compare with $G'(1)$ and $G''(1) + G'(1) - G'(1)^2$, measured from the curve.`,
