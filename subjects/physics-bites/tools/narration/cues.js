@@ -7,7 +7,7 @@ const ROOT = path.resolve(__dirname, '../..');
 const OUT = path.join(__dirname, 'cues.json');
 (async () => {
   global.window = global;
-  require(path.join(ROOT, 'data/index.js'));
+  require(path.join(ROOT, 'data/index.js')); require(path.join(ROOT, 'data/olympiad-index.js'));
   const all = [].concat(window.PB_INDEX.gcse, window.PB_INDEX.alevel, window.PB_INDEX.olympiad || []).map((t) => t.id);
   const want = process.argv.slice(2).length ? process.argv.slice(2) : all;
   const cues = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : {};
