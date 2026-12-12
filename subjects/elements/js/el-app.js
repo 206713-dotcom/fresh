@@ -7,7 +7,7 @@
   const HAND = { 'ig-quadratic': 18, 'ma-diff1': 17, 'fm-complex1': 17 };
   const LECTURES = (EL.lectureIds = EL.topics.map((t) => t.id));
   const LEN = new Proxy(HAND, { get: (o, k) => o[k] || 17 });
-  const V = (EL.V = '27');
+  const V = (EL.V = '28');
 
   /* written exercises for the lessons a generator cannot mark (proofs and constructions) */
   EL.written = {
@@ -182,6 +182,7 @@
           <p class="hm-sub">Choose your course. Every lesson has a lecture, notes with worked examples, and practice that never runs out.</p>
           ${chosen && EL.backLeft() ? (() => { const n = EL.backLeft(); return `<a class="resume wb-go" href="#back"><span class="resume-b"><span class="resume-k">Welcome back</span><span class="resume-t">${n} question${n === 1 ? '' : 's'} on lessons you studied before. Answer from memory first.</span></span>${chev}</a>`; })() : ''}
           ${chosen ? todayHtml() : `<div class="choose"><p class="choose-t">Start by choosing your courses.</p><p class="choose-s">IGCSE, Add Maths, A Level, Further, or any mix. It is saved in this browser, and you can change it any time.</p><a class="pill" href="#courses">Choose my courses</a></div>`}
+          ${chosen ? levelHome() : ''}
           ${last ? `<a class="resume" href="#t/${last.id}"><span class="resume-b"><span class="resume-k">Continue where you left off</span><span class="resume-t">${esc(book(last.b).short)}, lesson ${EL.num(last.id)}: ${esc(last.title)}</span></span>${chev}</a>` : ''}
           <div class="courses${shown.length < 3 ? ' few' : ''}">${shown.map((b) => { const c = counts(b.id), n = nextIn(b.id); return `
             <a class="cc" href="#book/${b.id}">
@@ -409,6 +410,18 @@
       </div>`;
     if (dz && dz.tl) EL.deep.think($('#tf-l', pane), t.id, 'l', dz.tl, { go: 'Show the notes', onGo: () => { $('#notes', pane).hidden = false; } });
     EL.deep.wire(pane);
+    /* Prove it: under each formula taken apart, its simulation, built when opened */
+    if (dz && dz.f && dz.f.length && EL.prove) EL.prove.load(t.id).then((L) => {
+      if (!L || !pane.isConnected) return;
+      $$('.fx', pane).forEach((card, k) => {
+        if (!L[k] || !dz.f[k]) return;
+        const d = document.createElement('details'); d.className = 'fx-pv';
+        d.innerHTML = '<summary class="pill quiet">Prove it with a simulation</summary><div class="fx-pvb"></div>';
+        let built = null;
+        d.ontoggle = () => { if (d.open && !built) built = EL.prove.panel($('.fx-pvb', d), dz.f[k], L[k]); };
+        card.append(d);
+      });
+    });
     $$('.ex', pane).forEach((card) => {
       const go = $('.ex-go', card); if (!go) return;
       go.onclick = () => {
@@ -610,6 +623,14 @@
       });
   }
 
+  /* the Level test, offered plainly on the home page: take it, resume it, or see the last grade and take it again */
+  function levelHome() {
+    const run = EL.get('el-level-run', null), all = EL.get('el-level', []), r = all[0], bk = (b) => (b && EL.books.some((x) => x.id === b) ? book(b).short : '');
+    const [k, t, go, href] = run && run.resp ? ['Level test paused', `Question ${run.resp.length + 1} of 20${run.b ? ' in ' + esc(bk(run.b)) : ''}. Your answers so far are kept.`, 'Resume', '#test/level/run']
+      : r ? [`Your level: ${esc(r.grade)}`, `${esc(bk(r.b))}, likely between ${esc(r.lo)} and ${esc(r.hi)}. Take it again to see how far you have come.`, 'Take it again', '#test/level']
+      : ['Find your level', 'Twenty questions that adapt to you. You get a rough grade, your strongest and weakest units, and where to start.', 'Take the level test', '#test/level'];
+    return `<a class="lv-home" href="${href}"><span class="lv-ic" aria-hidden="true">20</span><span class="lv-b"><span class="lv-k">${k}</span><span class="lv-t">${t}</span></span><span class="pill">${go}</span></a>`;
+  }
   const PAGE_T = { back: 'Welcome back', study: 'Study', test: 'Tests', plan: 'Plan', activity: 'Activity', courses: 'Your courses', papers: 'Past papers' };
   /* the first time a visit reaches the home page, questions waiting on earlier lessons open first (Welcome back) */
   function welcome() {
