@@ -73,6 +73,7 @@ ideas, and any formula worth seeing as a graph). Every demonstration must be cor
 - `read: [{ label: 'Period T', f: '2*PI/w', unit: 's', d: 2 }]`: numbers worked out from the params, in the readout.
 - `legend: 'tr'` (or 'tl', 'bl', 'br'): the corner for the legend, clear of the curves. Labels near the right edge turn to the left.
 - The `trace` dot sweeps the whole x range every 6 s: to name a value, put a `dots` point there instead.
+- Marks, dots and read values are worked out with x = 0 (they may use t and the params). A slider's letter may be any name, E included.
 
 ## Check
 
