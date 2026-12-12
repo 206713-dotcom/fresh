@@ -254,7 +254,7 @@
           const A = 3, B = 2 * v.p, C = v.q, D = B * B - 4 * A * C, F = [];
           if (D > 0) [(-B - Math.sqrt(D)) / (2 * A), (-B + Math.sqrt(D)) / (2 * A)].forEach((x) => { const d2 = 6 * x + 2 * v.p; F.push([x, d2 > 0 ? 'min' : 'max']); });
           return { a: show(out), b: show(F),
-            note: D > 0 ? R`$\frac{d^2y}{dx^2}$ is ${(6 * F[0][0] + 2 * v.p).toFixed(3)} at the first and ${(6 * F[1][0] + 2 * v.p).toFixed(3)} at the second.` : R`$\frac{dy}{dx} = 0$ has ${D === 0 ? 'one repeated root, a point of inflection' : 'no roots'}, so there are no turning points.`,
+            note: D > 0 ? R`$\frac{d^2y}{dx^2}$ is $${(6 * F[0][0] + 2 * v.p).toFixed(3)}$ at the first and $${(6 * F[1][0] + 2 * v.p).toFixed(3)}$ at the second.` : R`$\frac{dy}{dx} = 0$ has ${D === 0 ? 'one repeated root, a point of inflection' : 'no roots'}, so there are no turning points.`,
             fig: { x: [-5, 5], y: [-30, 30], fns: [{ f }], pts: out.map((e) => ({ x: e[0], y: f(e[0]), c: e[1] === 'max' ? 2 : 3, l: e[1] })) } };
         } }
     ],
