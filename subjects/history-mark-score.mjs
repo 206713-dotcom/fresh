@@ -7,19 +7,51 @@ function comparable(text) {
   return text.normalize('NFKC').toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
 }
 
-function checkedEvidence(items, answer) {
+// the student's own words for a quote: exact, or the sentence it was copied from when a word or a figure slipped
+function ownWords(quote, answer) {
+  const key = comparable(quote);
+  if (key.length < 2) return '';
+  if (comparable(answer).includes(key)) return quote.trim();
+  const words = (text) => comparable(text).match(/[\p{L}\p{N}]+/gu) ?? [];
+  const want = words(quote);
+  if (want.length < 5) return '';
+  let best = '';
+  let share = 0;
+  for (const sentence of answer.split(/(?<=[.!?])\s+/)) {
+    const have = new Set(words(sentence));
+    const now = want.filter((word) => have.has(word)).length / want.length;
+    if (now > share) { share = now; best = sentence.trim(); }
+  }
+  return share >= 0.8 ? best : '';
+}
+
+// an explanation says how or why, so it has a linking word; a bare statement is an identified reason
+const LINK = /\b(because|so|since|as|therefore|thus|hence|which|meant|means|meaning|led|leads|leading|made|making|forced|caused|causing|result|resulted|allowed|leaving|left|until|when|after|this)\b/i;
+const DEVELOPED = ['p1-explain', 'p1-evaluate', 'p4-discuss'];
+const explains = (quote) => quote.split(/\s+/).length >= 8 && LINK.test(quote);
+
+const refusedBy = (item) => item?.check === 'wrong fact' || item?.check === 'other question';
+// the same words can come back under two kinds: the strongest is kept
+const STRENGTH = ['background', 'fact', 'reason', 'context', 'explanation'];
+
+function checkedEvidence(items, answer, type) {
   if (!Array.isArray(items)) return [];
-  const text = comparable(answer);
-  const used = [];
   const evidence = [];
+  // the marker's doubt about one point is often wrong, so it counts only when it turns down every point it found
+  const refused = items.length > 0 && items.every(refusedBy);
   for (const item of items.slice(0, 16)) {
     if (!item || typeof item !== 'object') continue;
-    const { kind, quote, comment } = item;
-    if (!evidenceKinds.includes(kind) || typeof quote !== 'string' || typeof comment !== 'string' || !comment.trim()) continue;
+    const { kind, comment } = item;
+    if (refused) continue;
+    if (!evidenceKinds.includes(kind) || typeof item.quote !== 'string' || typeof comment !== 'string' || !comment.trim()) continue;
+    const quote = ownWords(item.quote, answer);
     const key = comparable(quote);
-    if (key.length < 2 || !text.includes(key) || used.some((other) => other === key)) continue;
-    used.push(key);
-    evidence.push({ kind, quote: quote.trim(), comment: comment.trim() });
+    if (!key) continue;
+    const bare = DEVELOPED.includes(type) && (kind === 'explanation' || kind === 'counter') && !explains(quote);
+    const entry = { kind: bare ? 'reason' : kind, quote, comment: comment.trim() };
+    const same = evidence.findIndex((other) => comparable(other.quote) === key);
+    if (same < 0) evidence.push(entry);
+    else if (STRENGTH.indexOf(entry.kind) > STRENGTH.indexOf(evidence[same].kind) && STRENGTH.includes(evidence[same].kind)) evidence[same] = entry;
   }
   return evidence;
 }
@@ -106,8 +138,9 @@ export function markHistoryEvidence(task, raw, answer) {
   if (!raw || typeof raw !== 'object' || typeof raw.nextStep !== 'string' || !raw.nextStep.trim()) {
     throw new Error('The model returned incomplete marking feedback. Try again.');
   }
-  const evidence = checkedEvidence(raw.evidence, answer);
-  if (!evidence.length && Number.isInteger(raw.band) && raw.band > 0) {
+  const evidence = checkedEvidence(raw.evidence, answer, task.type);
+  const refused = Array.isArray(raw.evidence) && raw.evidence.length > 0 && raw.evidence.every(refusedBy);
+  if (!evidence.length && !refused && Number.isInteger(raw.band) && raw.band > 0) {
     throw new Error('The model could not match its evidence to your answer. Try marking it again.');
   }
   const placement = rubricPlacement(task, raw, evidence);

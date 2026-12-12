@@ -2,7 +2,7 @@ import { banks, writtenBank, writtenMarks } from './bank.mjs';
 import { pythonModels } from './python-models.mjs';
 import { books } from './skills.mjs';
 import { wireCodeEditor } from './editor.mjs';
-import { markAnswer } from './marking.mjs?v=qwen3-9';
+import { markAnswer } from './marking.mjs?v=qwen3-10';
 import { markPoints } from './mark-points.mjs?v=6';
 
 // marked by the on-device AI: answer boxes stay locked until it is downloaded (fresh-ai-gate.js)
