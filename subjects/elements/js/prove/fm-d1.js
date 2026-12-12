@@ -197,7 +197,7 @@
           const ok = bf.every((r, i) => r.every((x, j) => x === d[i][j]));
           const tab = R`\begin{array}{c|${'c'.repeat(n)}} & ${[...Array(n)].map((_, j) => LET(j)).join(' & ')} \\ \hline ` + d.map((r, i) => LET(i) + ' & ' + r.map((x, j) => (i !== j && x < W[i][j] ? R`\textcolor{#f0c650}{${x}}` : String(x))).join(' & ')).join(R` \\ `) + R`\end{array}`;
           return { a: sa, b: sb, ok,
-            note: R`Floyd's final table: $${tab}$ Every one of the ${n * (n - 1)} distances matches the listing. Gold entries are shorter than the direct road (or there is none): the route goes through another vertex.`,
+            note: R`Every one of the ${n * (n - 1)} distances matches the listing. Gold entries in Floyd's final table are shorter than the direct road (or there is none): the route goes through another vertex. $${tab}$`,
             fig: Object.assign({}, RING, net(ring(n), E)) };
         } }
     ],
