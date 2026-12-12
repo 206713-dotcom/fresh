@@ -60,7 +60,8 @@ const ROOT = path.resolve(__dirname, '../..');
             const sp = d.spec, C = PB.plotCompile(sp), vals = (sp.params || []).map((q) => { const c = stop.ctl.list().find((c) => c.kind === 'slider' && c.name === String(q.label || q.n).toLowerCase().replace(/\s+/g, ' ').trim()); return c ? c.value : q.v; });
             (sp.curves || []).forEach((cv, ci) => {
               const f = C.make(cv.f); let ok = 0, on = 0;
-              for (let i = 0; i <= 60; i++) { const x = sp.x[0] + (sp.x[1] - sp.x[0]) * i / 60, y = f([x, 1.3].concat(vals)); if (isFinite(y)) { ok++; if (y >= sp.y[0] && y <= sp.y[1]) on++; } }
+              const r0 = cv.x ? cv.x[0] : sp.x[0], r1 = cv.x ? cv.x[1] : sp.x[1];
+              for (let i = 0; i <= 60; i++) { const x = r0 + (r1 - r0) * i / 60, y = f([x, 1.3].concat(vals)); if (isFinite(y)) { ok++; if (y >= sp.y[0] && y <= sp.y[1]) on++; } }
               if (ok < 30) say(`${where}: curve ${ci + 1} (${cv.f}) is not a number over most of the graph`);
               else if (on < 12) say(`${where}: curve ${ci + 1} (${cv.f}) is mostly off the graph (y ${sp.y[0]}–${sp.y[1]})`);
             });

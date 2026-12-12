@@ -3,7 +3,8 @@
    spec = {
      x: [x0, x1], y: [y0, y1], xl: 'x-axis name (unit)', yl: 'y-axis name (unit)',
      params: [{ n: 'A', label: 'Amplitude A', min, max, step, v, unit }],   sliders (at most 3), named in the formulas by n
-     curves: [{ f: 'A*cos(w*x)', c: 'blue', label: 'x = A cos ωt', dash: false }],   at most 4; f may use x, t, the params and Math (sin, exp, PI…)
+     curves: [{ f: 'A*cos(w*x)', c: 'blue', label: 'x = A cos ωt', dash: false, x: [a, b] }],   at most 4; f may use x, t, the params and Math (sin, exp, PI…);
+                 x (optional) draws the curve, and its shaded area, only from a to b
      trace: 0,     a dot runs along curve 0, with its x and y read out (named xn, yn with units xu, yu: 's', 'm', 'v', 'm/s')
      ghost: true,  every curve also stays drawn faintly at the starting values, so a change can be compared with the start
      area: 0,      shade under curve 0
@@ -74,8 +75,9 @@
           // shaded area under a curve
           if (spec.area != null && curves[spec.area]) {
             const c = curves[spec.area]; ctx.fillStyle = 'rgba(127,180,255,0.16)'; ctx.beginPath(); ctx.moveTo(X(x0), Y(0));
-            for (let i = 0; i <= N; i++) { const x = x0 + i * step, y = c.fn(vals(x)); ctx.lineTo(X(x), Y(isFinite(y) ? y : 0)); }
-            ctx.lineTo(X(x1), Y(0)); ctx.closePath(); ctx.fill();
+            const a0 = c.x ? Math.max(x0, c.x[0]) : x0, a1 = c.x ? Math.min(x1, c.x[1]) : x1; ctx.lineTo(X(a0), Y(0));
+            for (let i = 0; i <= N; i++) { const x = a0 + i * (a1 - a0) / N, y = c.fn(vals(x)); ctx.lineTo(X(x), Y(isFinite(y) ? y : 0)); }
+            ctx.lineTo(X(a1), Y(0)); ctx.closePath(); ctx.fill();
           }
           // marks
           mk.forEach((m) => {
@@ -95,8 +97,9 @@
           curves.forEach((c) => {
             ctx.strokeStyle = C[c.c] || c.c || C.blue; ctx.lineWidth = 2.6; ctx.lineJoin = 'round'; ctx.setLineDash(c.dash ? [7, 5] : []);
             ctx.beginPath(); let pen = false;
+            const c0 = c.x ? Math.max(x0, c.x[0]) : x0, c1 = c.x ? Math.min(x1, c.x[1]) : x1;
             for (let i = 0; i <= N; i++) {
-              const x = x0 + i * step, y = c.fn(vals(x));
+              const x = c0 + i * (c1 - c0) / N, y = c.fn(vals(x));
               if (!isFinite(y) || Math.abs(y) > 1e6 * (Math.abs(y1 - y0) + 1)) { pen = false; continue; }
               const py = Math.max(-2000, Math.min(2000, Y(y)));
               if (pen) ctx.lineTo(X(x), py); else ctx.moveTo(X(x), py); pen = true;

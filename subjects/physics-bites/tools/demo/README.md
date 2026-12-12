@@ -65,7 +65,7 @@ ideas, and any formula worth seeing as a graph). Every demonstration must be cor
 - `params`: up to 3 sliders; `n` is the letter used in the formulas, `label` is what `set` names.
 - `curves`: up to 4. `f` is a JavaScript expression in `x`, `t` (seconds since the graph appeared, for waves that move),
   the params and Math (sin, cos, exp, log, sqrt, abs, pow, PI, atan…). Colours: blue, orange, green, red, purple, yellow, teal.
-  `dash: true` for a dashed line; `label` goes in the legend.
+  `dash: true` for a dashed line; `label` goes in the legend; `x: [a, b]` draws the curve (and its shaded area) only from a to b.
 - `trace: i`: a dot runs along curve i, with dashed lines to the axes, and its values are read out (named `xn`, `yn`, units `xu`, `yu`).
 - `ghost: true`: once a slider moves, the curves at the starting values stay drawn faintly, to compare.
 - `area: i`: shade under curve i. `time: true`: keep `t` running (a travelling wave: `A*sin(k*x - w*t)`).
