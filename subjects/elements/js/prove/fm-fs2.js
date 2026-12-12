@@ -42,7 +42,7 @@
     return h.map((v, i) => { const y = v / (xs.length * w); return { p: [[lo + i * w, 0], [lo + (i + 1) * w, 0], [lo + (i + 1) * w, y], [lo + i * w, y]], c, fill: true, w: 1 }; });
   };
   /* intervals as upright segments: green when they catch the true mean, pink when they miss */
-  const ivFig = (iv, mu) => ({ x: [0, iv.length + 1], segs: iv.map(([lo, hi], i) => ({ x1: i + 1, y1: lo, x2: i + 1, y2: hi, c: lo <= mu && mu <= hi ? 3 : 2, w: 2 })).concat([{ x1: 0, y1: mu, x2: iv.length + 1, y2: mu, c: 1 }]) });
+  const ivFig = (iv, mu) => ({ x: [0, iv.length + 1], y: (() => { const lo = Math.min(...iv.map((r) => r[0])), hi = Math.max(...iv.map((r) => r[1])), m = (hi - lo) * 0.1; return [lo - m, hi + m]; })(), segs: iv.map(([lo, hi], i) => ({ x1: i + 1, y1: lo, x2: i + 1, y2: hi, c: lo <= mu && mu <= hi ? 3 : 2, w: 2 })).concat([{ x1: 0, y1: mu, x2: iv.length + 1, y2: mu, c: 1 }]) });
   const fx = (x, d = 4) => String(+(+x).toFixed(d));
   const pc = (x) => (100 * x).toFixed(1) + '%';
   const nd = (m, s) => (x) => Math.exp(-0.5 * Math.pow((x - m) / s, 2)) / (s * Math.sqrt(2 * Math.PI));
@@ -57,9 +57,9 @@
           const { xs, ys } = data(S, v.n, v.beta, v.s), q = summ(xs, ys), F = search(xs, ys), b = q.Sxy / q.Sxx, a = q.my - b * q.mx;
           return { a: R`$b = ${fx(F.b)}$, $a = ${fx(F.a)}$`, b: R`$b = ${fx(b)}$, $a = ${fx(a)}$`,
             ok: Math.abs(F.b - b) < 1e-5 * Math.max(1, Math.abs(b)) && Math.abs(F.a - a) < 1e-4 * Math.max(1, Math.abs(a)),
-            note: R`No other line has a smaller sum of squared vertical gaps: the search tried thousands and ended where the formulae point. Run again for new data.`,
+            note: R`No other line has a smaller sum of squared vertical gaps: the search tried thousands and ended where the formulae point.`,
             fig: { x: [-0.5, 10.5], pts: xs.map((x, i) => ({ x, y: ys[i], r: 3 })), fns: [{ f: (x) => a + b * x, c: 1 }] } };
-        }, mc: true },
+        } },
       { v: { beta: [-2, 2, 0.1, 0.8], s: [0.2, 3, 0.1, 1.5], n: [4, 20, 1, 8] },
         lab: { beta: R`\text{true gradient}`, s: R`\text{scatter}` },
         sim: R`From the point $(\bar x, \bar y)$ draw a rectangle to every data point and add up their signed areas, $\sum(x - \bar x)(y - \bar y)$: green ones count as positive, pink as negative. The formula gets the same total from the sums alone: $\sum xy - \frac{\sum x\sum y}{n}$.`,
@@ -72,7 +72,7 @@
             fig: { x: [-0.5, 10.5], polys: xs.map((x, i) => ({ p: [[q.mx, q.my], [x, q.my], [x, ys[i]], [q.mx, ys[i]]], c: (x - q.mx) * (ys[i] - q.my) >= 0 ? 3 : 2, fill: true, w: 1 })),
               segs: [{ x1: q.mx, y1: Math.min(...ys) - 1, x2: q.mx, y2: Math.max(...ys) + 1, c: 5, d: true }, { x1: -0.5, y1: q.my, x2: 10.5, y2: q.my, c: 5, d: true }],
               pts: xs.map((x, i) => ({ x, y: ys[i], r: 3, c: 4 })).concat([{ x: q.mx, y: q.my, c: 1 }]) } };
-        }, tol: 1e-9, mc: true },
+        }, tol: 1e-9 },
       { v: { beta: [-2, 2, 0.1, 0.8], s: [0.2, 3, 0.1, 1], n: [5, 30, 1, 12] },
         lab: { beta: R`\text{true gradient}`, s: R`\text{scatter}` },
         sim: R`Search over all lines for the smallest possible sum of squared residuals $\sum(y - a - bx)^2$ (the pink gaps). The formula says that minimum is $S_{yy} - \frac{S_{xy}^2}{S_{xx}}$: the variation in $y$ less the part the line explains.`,
@@ -82,7 +82,7 @@
           return { a: F.rss, b: q.Syy - q.Sxy * q.Sxy / q.Sxx,
             note: R`$S_{yy} = ${fx(q.Syy, 3)}$ of variation in $y$; the line explains $${fx(q.Sxy * q.Sxy / q.Sxx, 3)}$ of it. More scatter, bigger RSS.`,
             fig: { x: [-0.5, 10.5], segs: xs.map((x, i) => ({ x1: x, y1: ys[i], x2: x, y2: F.a + F.b * x, c: 2 })), pts: xs.map((x, i) => ({ x, y: ys[i], r: 3 })), fns: [{ f: (x) => F.a + F.b * x, c: 1 }] } };
-        }, tol: 1e-6, mc: true }
+        }, tol: 1e-6 }
     ],
 
     'fs2-corr': [
@@ -97,7 +97,7 @@
           return { a: F.b, b: q.Sxy / Math.sqrt(q.Sxx * q.Syy),
             note: R`The data were made with a true correlation of $${v.rho}$; this sample's $r$ differs from it by chance, more so for small $n$. Once the units are gone the gradient can never pass $\pm 1$.`,
             fig: { x: [-3.2, 3.2], y: [-3.2, 3.2], eq: true, pts: zx.map((x, i) => ({ x, y: zy[i], r: 3 })), fns: [{ f: (x) => x, c: 5, d: true }, { f: (x) => -x, c: 5, d: true }, { f: (x) => F.b * x, c: 1 }] } };
-        }, tol: 1e-5, mc: true },
+        }, tol: 1e-5 },
       { v: { n: [4, 30, 1, 10], k: [0.25, 3, 0.25, 1.5], s: [0, 2, 0.1, 0.5] },
         lab: { k: R`\text{curvature}`, s: R`\text{scatter}` },
         sim: R`Make $n$ points on a rising curve $y = e^{kx}$, with some scatter. Rank the $x$ values and the $y$ values, and work out the PMCC of the ranks from its definition. The formula $1 - \frac{6\sum d^2}{n(n^2 - 1)}$ only needs the rank differences $d$ (the pink gaps).`,
@@ -112,7 +112,7 @@
           return { a: sxy / Math.sqrt(sxx * syy), b: 1 - 6 * d2 / (v.n * (v.n * v.n - 1)),
             note: R`$\sum d^2 = ${d2}$. With no scatter every point keeps its place in both orders, so $r_s = 1$ even though the curve is not a straight line.`,
             fig: { x: [0, v.n + 1], y: [0, v.n + 1], eq: true, fns: [{ f: (x) => x, c: 5, d: true }], segs: rx.map((x, i) => ({ x1: x, y1: x, x2: x, y2: ry[i], c: 2 })), pts: rx.map((x, i) => ({ x, y: ry[i], r: 3 })) } };
-        }, tol: 1e-9, mc: true }
+        }, tol: 1e-9 }
     ],
 
     'fs2-cont': [
