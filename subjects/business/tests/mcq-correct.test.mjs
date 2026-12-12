@@ -3,8 +3,10 @@
  * bumps ecbiz_mcq_completed alongside ecbiz_mcq_correct (one flag drives both,
  * so a correct practice round counts too) and keeps the accuracy pair. The
  * progress card's big number is the total answered; the grey line is exactly
- * "X correct, Y% accuracy". Visitors with no stored value see 0 correct with
- * no invented percentage. */
+ * "X correct, Y% accuracy", with BOTH the count and the percentage taken from
+ * the same two fields — correct over completed, rounded. The accuracy pair
+ * feeds nothing on the card. Visitors with nothing answered see 0 correct
+ * with no percentage at all. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -38,31 +40,35 @@ const readStat = host => {
 };
 const readLine = host => readStat(host).textContent;
 
-test('a stored lifetime count with no accuracy pair shows no percentage', () => {
+test('the percentage comes from the same two fields as the count', () => {
   const { host } = renderProgress({ ecbiz_mcq_completed: '12', ecbiz_mcq_correct: '9' });
   const stat = readStat(host);
   assert.equal(stat.querySelector('b').textContent, '12', 'the big number is the total answered');
-  const line = readLine(host);
-  assert.match(line, /MCQs answered · 9 correct/);
-  assert.doesNotMatch(line, /%/, 'lifetime counters alone can no longer produce a percentage');
+  assert.match(readLine(host), /MCQs answered · 9 correct, 75% accuracy/,
+    '9 over 12, rounded — no separate pair needed');
 });
 
-test('a stored accuracy pair supplies the percentage', () => {
+test('the accuracy pair does not drive the card', () => {
+  /* The v2 flag is pre-set, so the migration (which would reconcile the two
+     correct counters to the higher value) does not run: the divergence stays
+     and the card must still divide the counter it displays. */
   const { host } = renderProgress({
     ecbiz_mcq_completed: '12', ecbiz_mcq_correct: '9',
-    ecbiz_mcq_acc_answered: '12', ecbiz_mcq_acc_correct: '9',
+    ecbiz_mcq_acc_answered: '12', ecbiz_mcq_acc_correct: '12',
+    ecbiz_mcq_migrated_v2: 'true',
   });
-  assert.match(readLine(host), /MCQs answered · 9 correct, 75% accuracy/);
+  assert.match(readLine(host), /MCQs answered · 9 correct, 75% accuracy/,
+    'the card must not mix the pair in: 9/12 = 75%, never the pair 12/12');
 });
 
-test('an old visitor with no mcq_correct key sees 0 correct and no fake percentage', () => {
+test('an old visitor with no mcq_correct key sees 0 correct and a real 0%', () => {
   const { host } = renderProgress({ ecbiz_mcq_completed: '12' });
   const line = readLine(host);
-  assert.match(line, /MCQs answered · 0 correct/);
-  assert.doesNotMatch(line, /%/, 'no percentage when no value was ever stored');
+  assert.match(line, /MCQs answered · 0 correct, 0% accuracy/,
+    '0 over 12 answered is a real 0%, not an invented one');
 });
 
-test('a stored zero in the accuracy pair is a real value and earns a real 0%', () => {
+test('a zero correct count earns a real 0% over the answered total', () => {
   const { host } = renderProgress({
     ecbiz_mcq_completed: '12', ecbiz_mcq_correct: '0',
     ecbiz_mcq_acc_answered: '12', ecbiz_mcq_acc_correct: '0',

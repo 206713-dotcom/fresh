@@ -199,7 +199,7 @@
   const AO_META = [{ key: 'ao1', name: 'Knowledge', desc: 'Vocabulary and definitions' }, { key: 'ao2', name: 'Application', desc: 'Case study integration' }, { key: 'ao3', name: 'Analysis', desc: 'Causal chains of reasoning' }, { key: 'ao4', name: 'Evaluation', desc: 'Justified recommendations' }];
   const RECORD_FIELDS = ['studentAnswer', 'answer', 'questionTitle', 'question', 'prompt', 'result', 'totalScore', 'aoBreakdown', 'maxMarks', 'marks', 'wordCount', 'timeSpentSeconds'];
   /* keys that hold question banks or settings, not answers (the old dashboard counted some of them by mistake) */
-  const NOT_ANSWERS = /^ecbiz_(mcq_review|mcq_wrong|mcq_completed|mcq_correct|mcq_acc_answered|mcq_acc_correct|mcq_by_source|mcq_migrated_v1|boss_wrong_questions|question_flags|flagged_question_ids|quickquiz_state|challenge_history|finance_exam_draft|recall_ratings|claimed_achievements|avatar_customization|bookmarked_questions|boss_filters|mocks_results)$/;
+  const NOT_ANSWERS = /^ecbiz_(mcq_review|mcq_wrong|mcq_completed|mcq_correct|mcq_acc_answered|mcq_acc_correct|mcq_by_source|mcq_migrated_v1|mcq_migrated_v2|boss_wrong_questions|question_flags|flagged_question_ids|quickquiz_state|challenge_history|finance_exam_draft|recall_ratings|claimed_achievements|avatar_customization|bookmarked_questions|boss_filters|mocks_results)$/;
   const looksLikeRecord = v => isObj(v) && RECORD_FIELDS.some(f => has(v, f));
   const parseV = raw => { try { return JSON.parse(raw); } catch (e) { return raw; } };
   function normalise(raw, sourceKey) {
@@ -512,16 +512,13 @@
     S.set('mcq_acc_answered', num(S.get('mcq_acc_answered', 0)) + 1);
     if (ok) S.set('mcq_acc_correct', num(S.get('mcq_acc_correct', 0)) + 1);
   };
-  const mcqAccuracy = () => {
-    const answered = num(S.get('mcq_acc_answered', 0)), correct = num(S.get('mcq_acc_correct', 0));
-    /* No attempts in the pair means nothing to divide: show no percentage at
-       all, not 0%. The plain counts still show. */
-    if (!(answered > 0)) return '';
-    return `${Math.round(correct / answered * 100)}% accuracy`;
-  };
   const mcqAnsweredLine = () => {
-    const correct = num(S.get('mcq_correct', 0)), acc = mcqAccuracy();
-    return `${correct} correct${acc ? ', ' + acc : ''}`;
+    const done = num(S.get('mcq_completed', 0)), correct = num(S.get('mcq_correct', 0));
+    /* One count, one percentage, both from the same two fields: correct over
+       completed, rounded. Nothing answered yet means nothing to divide — show
+       the plain count, not a fake 0%. The accuracy pair feeds nothing here. */
+    if (!(done > 0)) return `${correct} correct`;
+    return `${correct} correct, ${Math.round(correct / done * 100)}% accuracy`;
   };
 
   /* ONE recorder for every multiple-choice answer on the site (drill, challenge,
@@ -548,12 +545,16 @@
     }
   };
 
-  /* One-time catch-up: visitors whose early answers were only counted in the study
-     site's biz.stats keep that history. Runs once, guarded by ecbiz_mcq_migrated_v1,
-     and only ever raises the ledger to the old count, never double counts. */
+  /* One-time catch-ups, each guarded by its own flag and run once. v1 raised
+     the ledger to the study site's old biz.stats counts for visitors whose
+     early answers were only counted there. v2 reconciles the two correct
+     counters, which the old split ledgers had let drift a few apart; the card
+     must show one number, so both take the higher value and stay equal (the
+     recorder moves them together from then on). Neither pass ever double
+     counts: each only raises a counter to a value, and each runs once. */
   (function migrateMcqLedger() {
     try {
-      if (S.get('mcq_migrated_v1', false)) return;
+      if (S.get('mcq_migrated_v2', false)) return;
       const st = N.get('biz.stats', { c: 0, cr: 0 }) || {};
       const c = Math.max(0, Math.floor(num(st.c))), cr = Math.max(0, Math.floor(num(st.cr)));
       if (c > 0) {
@@ -562,7 +563,10 @@
         if (num(S.get('mcq_correct', 0)) < cr) S.set('mcq_correct', cr);
         if (num(S.get('mcq_acc_correct', 0)) < cr) S.set('mcq_acc_correct', cr);
       }
-      S.set('mcq_migrated_v1', true);
+      const cMax = Math.max(num(S.get('mcq_correct', 0)), num(S.get('mcq_acc_correct', 0)));
+      if (num(S.get('mcq_correct', 0)) < cMax) S.set('mcq_correct', cMax);
+      if (num(S.get('mcq_acc_correct', 0)) < cMax) S.set('mcq_acc_correct', cMax);
+      S.set('mcq_migrated_v2', true);
     } catch (e) { }
   })();
   const reviewMap = () => S.obj('mcq_review');

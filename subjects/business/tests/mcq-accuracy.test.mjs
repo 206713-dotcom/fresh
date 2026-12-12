@@ -1,10 +1,11 @@
 /* MCQ accuracy pair (ecbiz_mcq_acc_answered / ecbiz_mcq_acc_correct).
- * The percentage on My progress comes from this pair, written through the one
- * BizMcq recorder in tools.js, once per countable answer — never from the
- * lifetime counters, which are far older and would show nonsense like
- * 1/101 = 1%. Practice rounds count on both sides of the pair and, since the
- * recorder drives both counters with one flag, a correct practice answer also
- * moves the lifetime mcq_correct counter. */
+ * The pair is written through the one BizMcq recorder in tools.js, once per
+ * countable answer. The progress CARD no longer reads it: both the count and
+ * the percentage there come from the same two fields, ecbiz_mcq_completed and
+ * ecbiz_mcq_correct (1/101 = 1% is the honest figure). The pair keeps moving
+ * with every answer — the recorder drives it and the lifetime counter with
+ * one flag, and the v2 migration reconciles the two correct counters to the
+ * higher value, so they stay equal. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -45,7 +46,7 @@ const readLine = host => {
   return stat.textContent;
 };
 
-test('seeded old history: a correct drill answer shows 100% (1/1), never 1%', async () => {
+test('seeded old history: count and percentage share one ledger (1/101 = 1%, never the pair)', async () => {
   const h = newSandbox({ ecbiz_mcq_completed: '100' });
   stubFetch(h);
   h.run(TOOLS);
@@ -66,9 +67,10 @@ test('seeded old history: a correct drill answer shows 100% (1/1), never 1%', as
   const host2 = addHost(h);
   h.window.BizTools.render('progress', host2, '');
   const line = readLine(host2);
-  assert.match(line, /MCQs answered · 1 correct, 100% accuracy/);
-  assert.doesNotMatch(line, /\(1%\)/, 'must not show the old 1/101 = 1% figure');
-  assert.doesNotMatch(line, /\b1% accuracy/, 'must not show 1% accuracy');
+  assert.match(line, /MCQs answered · 1 correct, 1% accuracy/,
+    'the card divides the same counter it shows: 1 over 101, rounded');
+  assert.doesNotMatch(line, /\b100% accuracy/,
+    'the pair (1/1 = 100%) must not leak into the card');
 });
 
 test('a correct Practice round moves the accuracy pair and the lifetime counters', async () => {
@@ -134,9 +136,10 @@ test('the accuracy pair is written only through the one recorder, once per answe
   assert.match(recorder, /if \(ok\) S\.set\('mcq_acc_correct'/, 'correct increments only when ok');
 
   /* no other code path writes either key in tools.js beyond the recorder, the
-     legacy fallback helper it supersedes, and the one-time migration that only
-     raises the pair to the old biz.stats counts (2 + 2 + 2 writes) */
-  assert.equal(toolsSrc.split("S.set('mcq_acc_").length - 1, 6,
+     legacy fallback helper it supersedes, the one-time migration that only
+     raises the pair to the old biz.stats counts, and the same migration's
+     reconcile-to-the-higher-value pass (2 + 2 + 2 + 1 writes) */
+  assert.equal(toolsSrc.split("S.set('mcq_acc_").length - 1, 7,
     'the pair is written only inside the recorder, the old bumpAccuracy helper and the migration');
 
   /* drill answer() — the drill page's next() is not the first in the file, so
@@ -179,7 +182,7 @@ test('the accuracy pair is written only through the one recorder, once per answe
   assert.equal(bossSrc.split("storeSet('mcq_acc_").length - 1, 2, 'canvas pair written only in the helper');
 });
 
-test('old visitors keep their lifetime count and no pair is created', () => {
+test('old visitors keep their lifetime count and the card never creates the pair', () => {
   const h = newSandbox({ ecbiz_mcq_completed: '100', ecbiz_mcq_correct: '9' });
   h.run(TOOLS);
 
@@ -187,8 +190,10 @@ test('old visitors keep their lifetime count and no pair is created', () => {
   h.window.BizTools.render('progress', host, '');
   const line = readLine(host);
 
-  assert.match(line, /MCQs answered · 9 correct/);
-  assert.doesNotMatch(line, /%/, 'no percentage without an accuracy pair');
-  assert.equal(h.localStorage.getItem('ecbiz_mcq_acc_answered'), null, 'rendering must not create the pair');
-  assert.equal(h.localStorage.getItem('ecbiz_mcq_acc_correct'), null);
+  assert.match(line, /MCQs answered · 9 correct, 9% accuracy/,
+    'the percentage comes from the same lifetime pair: 9 over 100');
+  assert.equal(h.localStorage.getItem('ecbiz_mcq_acc_answered'), null,
+    'nothing here creates the answered side of the pair');
+  assert.equal(h.localStorage.getItem('ecbiz_mcq_acc_correct'), '9',
+    'the one-time v2 reconcile copies the lifetime correct count into the pair; the card itself still reads the lifetime pair');
 });

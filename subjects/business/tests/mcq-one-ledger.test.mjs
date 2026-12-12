@@ -3,8 +3,10 @@
  * must land in the SAME counters — ecbiz_mcq_completed, ecbiz_mcq_correct and
  * the accuracy pair — through the single BizMcq recorder, with
  * ecbiz_mcq_by_source saying which surface each answer came from. The one-time
- * migration lifts old biz.stats history into the same ledger exactly once, so
- * a returning visitor's progress card shows their history instead of 0. */
+ * migration lifts old biz.stats history into the same ledger exactly once and
+ * reconciles the two correct counters (the old split ledgers let them drift a
+ * few apart) to the higher value, so a returning visitor's progress card shows
+ * one correct count whose percentage divides the same total it displays. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -58,6 +60,8 @@ test('a drill answer and a lesson-quiz answer land in the same ledger', async ()
   assert.equal(h.localStorage.getItem('ecbiz_mcq_correct'), '1', 'the wrong lesson answer does not move correct');
   assert.equal(h.localStorage.getItem('ecbiz_mcq_acc_answered'), '2');
   assert.equal(h.localStorage.getItem('ecbiz_mcq_acc_correct'), '1');
+  assert.equal(h.localStorage.getItem('ecbiz_mcq_correct'), h.localStorage.getItem('ecbiz_mcq_acc_correct'),
+    'the two correct counters stay equal after every answer');
 
   const bySource = JSON.parse(h.localStorage.getItem('ecbiz_mcq_by_source'));
   assert.deepEqual(bySource.drill, { answered: 1, correct: 1 }, 'the drill answer is counted for drill');
@@ -66,6 +70,15 @@ test('a drill answer and a lesson-quiz answer land in the same ledger', async ()
   const wrong = JSON.parse(h.localStorage.getItem('ecbiz_mcq_wrong'));
   assert.equal(wrong['U1_TEST_9'].source, 'lesson',
     'the wrong lesson answer is rewritten in the wrong bank with its source');
+
+  /* The card divides the same total it displays: 1 correct over 2 answered. */
+  const hostP = h.document.body.appendChild(h.document.createElement('div'));
+  h.window.BizTools.render('progress', hostP, '');
+  const stat = hostP.querySelectorAll('.bt-stat').find(n => /Multiple choice/.test(n.textContent));
+  assert.ok(stat, 'Multiple choice stat exists');
+  assert.equal(stat.querySelector('b').textContent, '2', 'the big number is the total answered');
+  assert.match(stat.textContent, /MCQs answered · 1 correct, 50% accuracy/,
+    'the displayed percentage is correct over completed, rounded');
 });
 
 test('the one-time migration lifts biz.stats history into the ledger once', () => {
@@ -76,7 +89,7 @@ test('the one-time migration lifts biz.stats history into the ledger once', () =
   assert.equal(h.localStorage.getItem('ecbiz_mcq_correct'), '2', 'correct is seeded from biz.stats.cr');
   assert.equal(h.localStorage.getItem('ecbiz_mcq_acc_answered'), '5');
   assert.equal(h.localStorage.getItem('ecbiz_mcq_acc_correct'), '2');
-  assert.ok(h.localStorage.getItem('ecbiz_mcq_migrated_v1'), 'the migration is marked as done');
+  assert.ok(h.localStorage.getItem('ecbiz_mcq_migrated_v2'), 'the migration is marked as done');
 
   /* The progress card shows the migrated history, not 0. */
   const host = h.document.body.appendChild(h.document.createElement('div'));
@@ -90,6 +103,62 @@ test('the one-time migration lifts biz.stats history into the ledger once', () =
   h.run(TOOLS);
   assert.equal(h.localStorage.getItem('ecbiz_mcq_completed'), '5', 'the migration never double counts');
   assert.equal(h.localStorage.getItem('ecbiz_mcq_correct'), '2', 'the migration never double counts');
+});
+
+test('the v2 migration reconciles the two correct counters once', () => {
+  /* The live shape: the old split ledgers wrote the two correct counts on
+     different surfaces, so they sat a few apart (218 vs 221 under 236
+     answered), with the v1 flag already set from the first migration. */
+  const h = newSandbox({
+    ecbiz_mcq_completed: '236', ecbiz_mcq_correct: '218',
+    ecbiz_mcq_acc_answered: '236', ecbiz_mcq_acc_correct: '221',
+    ecbiz_mcq_migrated_v1: 'true',
+  });
+  h.run(TOOLS);
+
+  assert.equal(h.localStorage.getItem('ecbiz_mcq_correct'), '221', 'the lower correct counter is raised to the higher');
+  assert.equal(h.localStorage.getItem('ecbiz_mcq_acc_correct'), '221', 'the higher one is kept');
+  assert.equal(h.localStorage.getItem('ecbiz_mcq_completed'), '236', 'the answered total is untouched');
+  assert.equal(h.localStorage.getItem('ecbiz_mcq_acc_answered'), '236', 'the answered pair is untouched');
+  assert.ok(h.localStorage.getItem('ecbiz_mcq_migrated_v2'), 'the v2 flag is set');
+
+  /* The card: 221 over 236 rounds to 94. */
+  const host = h.document.body.appendChild(h.document.createElement('div'));
+  h.window.BizTools.render('progress', host, '');
+  const stat = host.querySelectorAll('.bt-stat').find(n => /Multiple choice/.test(n.textContent));
+  assert.ok(stat, 'Multiple choice stat exists');
+  assert.match(stat.textContent, /MCQs answered · 221 correct, 94% accuracy/,
+    '221/236 = 93.6, which rounds to 94 — one count, one percentage');
+
+  /* One more answer: both correct counters move together and stay equal, and
+     the percentage recomputes over the new total. */
+  h.window.BizMcq.record({ correct: true, source: 'drill', qid: 'U1_TEST_1' });
+  assert.equal(h.localStorage.getItem('ecbiz_mcq_correct'), '222');
+  assert.equal(h.localStorage.getItem('ecbiz_mcq_acc_correct'), '222');
+  assert.equal(h.localStorage.getItem('ecbiz_mcq_completed'), '237');
+
+  /* Reloading twice: the guard holds, nothing drifts or doubles. */
+  h.run(TOOLS);
+  h.run(TOOLS);
+  assert.equal(h.localStorage.getItem('ecbiz_mcq_correct'), '222', 'stable across reloads');
+  assert.equal(h.localStorage.getItem('ecbiz_mcq_acc_correct'), '222', 'stable across reloads');
+  assert.equal(h.localStorage.getItem('ecbiz_mcq_completed'), '237', 'stable across reloads');
+});
+
+test('the v2 migration reconciles in the other direction too', () => {
+  const h = newSandbox({
+    ecbiz_mcq_completed: '20', ecbiz_mcq_correct: '10',
+    ecbiz_mcq_acc_answered: '20', ecbiz_mcq_acc_correct: '8',
+    ecbiz_mcq_migrated_v1: 'true',
+  });
+  h.run(TOOLS);
+
+  assert.equal(h.localStorage.getItem('ecbiz_mcq_correct'), '10', 'the higher lifetime counter is kept');
+  assert.equal(h.localStorage.getItem('ecbiz_mcq_acc_correct'), '10', 'the lower pair counter is raised to it');
+  const host = h.document.body.appendChild(h.document.createElement('div'));
+  h.window.BizTools.render('progress', host, '');
+  const stat = host.querySelectorAll('.bt-stat').find(n => /Multiple choice/.test(n.textContent));
+  assert.match(stat.textContent, /MCQs answered · 10 correct, 50% accuracy/, '10/20 = 50%');
 });
 
 test('every study-site surface reports into the same ledger', () => {
