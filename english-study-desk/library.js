@@ -53,7 +53,7 @@ function textsView(id) {
     const book = textLibrary[id];
     const topic = timedTopics[id];
     return examYearPicker()+`<p class="set-text-byline">${book.author} · ${book.type} · ${textEligibility(book)}</p>`+
-      setTextCoverageView(id)+setTextGuideView(id)+
+      setTextGuideView(id)+setTextCoverageView(id)+
       '<p><a href="../study-workspaces/?subject=literature#evidence">Collect evidence for an essay</a> · <a href="../study-workspaces/?subject=literature#relationships">Follow a theme or relationship</a></p>'+
       panel("Key moments",book.moments.map(([title,analysis])=>"<h3>"+title+"</h3><p>"+analysis+"</p>").join(""))+
       panel("Practice questions",list(topic.questions.slice(0,topic.taskCount).map((q,index)=>link("#timed/"+id+"/"+index,q.prompt))));
@@ -97,6 +97,7 @@ function setTextCoverageView(id) {
     <select id="coverage-unit">${guide.entries.map((entry,index) =>
       `<option value="${index}">${setTextLabel(guide,entry)} · ${entry[1]}</option>`).join("")}</select>
     <div id="coverage-content"></div>
+    ${id === "hullabaloo" ? '<p>'+link("#timed/bank-hullabaloo","Open all 400 Hullabaloo chapter questions")+" · "+link("#quotes","Practise quotations")+'</p>' : ""}
     <h3>Whole-text essays</h3>${list(essayLinks)}
     <p>${link("#mcq/"+id,"Take the whole-text recall quiz")}</p>`);
 }
@@ -112,8 +113,12 @@ function wireSetTextCoverage(id) {
       ? "How does Shakespeare make the change in relationships or expectations in " + label + " striking on stage?"
       : "How does Desai make the central event of Chapter " + unit + " change your view of a character or of the town?";
     const key = id + "/" + unit;
+    const studyRoute = id === "hullabaloo" ? hullabalooStudyRoutes.find(([first,last]) => Number(unit) >= first && Number(unit) <= last) : null;
+    const chapterNotes = studyRoute
+      ? '<h4>'+studyRoute[2]+'</h4><p>'+studyRoute[3]+'</p><p>'+link("#timed/bank-hullabaloo/"+((Number(unit)-1)*hullabalooAngles.length),"Practise this chapter")+'</p>'
+      : '<h4>From reading to performance</h4><p>Locate the speakers on stage and track who knows what at the start and the end of the scene. Read one exchange twice, changing the pause or movement. Explain which delivery the wording supports and what the audience learns from it.</p>';
     host.innerHTML = `<h3>${title}</h3>
-      <details><summary>Read the notes</summary><p>${summary}</p></details>
+      <details><summary>Read the notes and study method</summary><p>${summary}</p>${chapterNotes}<h4>Evidence to examine</h4><p>${analysis}</p></details>
       <details><summary>Try a recall question</summary><p>What changes in this ${guide.unit.toLowerCase()}, and what causes it?</p>
         <details><summary>Check against the summary</summary><p>${summary}</p></details></details>
       <details><summary>Practise extract analysis</summary><p>Open this ${guide.unit.toLowerCase()} in your copy of the text.</p>

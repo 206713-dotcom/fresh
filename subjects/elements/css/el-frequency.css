@@ -142,6 +142,8 @@
   font-size: 14px;
 }
 .frequency-question a { width: fit-content; font-weight: 650; }
+.frequency-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.frequency-question a.frequency-ms { font-weight: 500; font-size: 13px; white-space: nowrap; }
 
 @media (max-width: 760px) {
   .frequency-filters { grid-template-columns: 1fr 1fr; }
@@ -170,3 +172,9 @@
   .frequency-topic::details-content,
   .frequency-topic-summary::after { transition-duration: 0.01ms; }
 }
+
+/* Past papers page: the course it shows, and the way to a paper written in the same style */
+.pp-row { gap: 14px 24px; }
+.pp-tabs { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+.pp-sit { color: var(--blue-l, #2997ff); font: 500 17px var(--sf); text-decoration: none; }
+.pp-sit:hover { text-decoration: underline; }

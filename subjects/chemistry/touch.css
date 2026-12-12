@@ -9,6 +9,7 @@
   .sheet nav.crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
   #lectBody .sec-chips button.chip { min-height: 44px; }
   #bar button.icon-btn { min-width: 44px; min-height: 44px; }
+  .stage-pick { display: none; }   /* iPad and phone: no KS3 / IGCSE / AS / A Level cards on the home screen */
 }
 
 /* Small screens and tablets: the home screen's buttons and cards are smaller and in proportion.

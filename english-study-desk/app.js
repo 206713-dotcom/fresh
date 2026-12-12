@@ -13,7 +13,7 @@ const icon = name => '<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[name]+
 const $ = selector => document.querySelector(selector);
 document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = icon(el.dataset.icon));
 
-const titles = {home:"Home",syllabus:"Exam guide",skills:"Skills",texts:"Set texts",lessons:"Lessons & study guides",practice:"Practice exercises",quotes:"Quote and line practice",mcq:"Multiple-choice practice",anthology:"Songs of Ourselves",timed:"Writing practice",writing:"Writing help & samples",reference:"Essay reference",strategies:"Exam strategies",resources:"Resources & downloads",about:"About & contact",progress:"My progress"};
+const titles = {home:"Home",syllabus:"Exam guide",skills:"Skills",texts:"Set texts",lessons:"Lessons & study guides",practice:"Practice exercises",quotes:"Quote and line practice",mcq:"Multiple-choice practice",anthology:"Songs of Ourselves",poem:"Line by line",timed:"Writing practice",writing:"Writing help & samples",reference:"Essay reference",strategies:"Exam strategies",resources:"Resources & downloads",about:"About & contact",progress:"My progress",videos:"Video lessons",video:"Video lesson"};
 const key = "english-study-desk-v1";
 let saved = {lessons:[],scores:{},large:false,activity:{},examYear:2027};
 try { saved = {...saved,...JSON.parse(localStorage.getItem(key))}; } catch {}
@@ -43,7 +43,7 @@ function applyTheme() {
   document.documentElement.dataset.theme = dark ? "dark" : "light";
   $("#theme").textContent = dark ? "Light" : "Dark";
   $("#theme").setAttribute("aria-label",dark ? "Switch to light theme" : "Switch to dark theme");
-  $('meta[name="theme-color"]').content = dark ? "#101a29" : "#f6f8fa";
+  $('meta[name="theme-color"]').content = dark ? "#0c1f15" : "#e4f5e7";
 }
 applyTheme();
 $("#theme").onclick = () => {
@@ -86,12 +86,85 @@ function syllabus() {
 function lessonView(id) {
   const [category,lessonId,title,explanation,example,prompt,answer] = lesson(id);
   const complete = saved.lessons.includes(lessonId);
-  return panel("Learn the skill",'<p>'+explanation+'</p><div class="steps" aria-label="Study sequence"><span>Read the task</span><span>Pick a detail</span><span>Explain your choice</span></div><h3>Worked example</h3><div class="example">'+example+'</div><h3>Try it</h3><p>'+prompt+'</p><details><summary>Reveal a sample response</summary><p>'+answer+'</p></details><p id="lesson-status" aria-live="polite">'+(complete?"Completed":"")+'</p><div class="actions"><button id="complete" class="primary" type="button" '+(complete?"disabled":"")+'>Mark complete</button><a class="secondary" href="#practice/'+category+'">Practise '+cat(category).title.toLowerCase()+'</a></div>');
+  const steps = lessonTeaching[lessonId];
+  const teaching = steps ? '<h3>How to apply it</h3><ol>' + steps.map(step=>'<li><p>'+step+'</p></li>').join("") + '</ol>' : '';
+  return panel("Learn the skill",'<p>'+explanation+'</p>'+teaching+'<h3>Worked example</h3><div class="example lesson-worked">'+example+'</div><h3>Try it</h3><p>'+prompt+'</p><details><summary>Reveal a sample response</summary><p>'+answer+'</p></details><p id="lesson-status" aria-live="polite">'+(complete?"Completed":"")+'</p><div class="actions"><button id="complete" class="primary" type="button" '+(complete?"disabled":"")+'>Mark complete</button><a class="secondary" href="#practice/'+category+'">Practise '+cat(category).title.toLowerCase()+'</a></div>')+lessonExtrasHtml(lessonId);
+}
+
+// Long pages get a row of jump links to their sections.
+function addPageJumps() {
+  const page = $("#page");
+  const heads = [...page.querySelectorAll(":scope > .panel > h2, :scope > section > h2, :scope > .panel > header > h2")].filter(h=>h.textContent.trim());
+  if (heads.length < 4) return;
+  const links = heads.map((h,i)=>{
+    h.id ||= "part-"+i+"-"+h.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,40);
+    return '<a href="#'+location.hash.slice(1)+'" data-jump="'+h.id+'">'+h.textContent.trim()+'</a>';
+  }).join("");
+  page.querySelector(".page-title").insertAdjacentHTML("afterend",'<nav class="page-jumps" aria-label="On this page"><span>On this page</span>'+links+'</nav>');
+  page.querySelector(".page-jumps").addEventListener("click",event=>{
+    const jump = event.target.closest("[data-jump]");
+    if (!jump) return;
+    event.preventDefault();
+    const target = document.getElementById(jump.dataset.jump);
+    target.setAttribute("tabindex","-1");
+    target.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
+    target.focus({preventScroll:true});
+  });
+}
+
+// Richer teaching for a lesson (lesson-extras.js): key terms, a weak and a strong answer, common mistakes, a check and set poems.
+function lessonExtrasHtml(id) {
+  const x = typeof lessonExtras === "object" ? lessonExtras[id] : null;
+  if (!x) return "";
+  const m = x.model;
+  return (x.terms?.length ? panel("Key terms",'<dl class="lesson-terms">'+x.terms.map(([term,meaning])=>'<div><dt>'+term+'</dt><dd>'+meaning+'</dd></div>').join("")+'</dl>') : "")+
+    (m ? panel("Weak answer, strong answer",'<figure class="lesson-extract"><blockquote>'+m.extract.split("\n").join("<br>")+'</blockquote><figcaption>'+m.source+'</figcaption></figure><p class="lesson-question"><b>Question:</b> '+m.question+'</p>'+
+      '<div class="lesson-compare"><div class="lesson-weak"><h3>Weak</h3><p>'+m.weak+'</p></div><div class="lesson-strong"><h3>Strong</h3><p>'+m.strong+'</p></div></div><h3>Why the strong one scores higher</h3>'+list(m.why)) : "")+
+    (x.mistakes?.length ? '<section class="panel lesson-mistakes"><h2>Watch out: common mistakes</h2>'+list(x.mistakes)+'</section>' : "")+
+    (x.check?.length ? '<section class="panel lesson-check" aria-live="polite"><h2>Check your understanding</h2><div class="lesson-check-body"></div></section>' : "")+
+    (x.poems?.length ? panel("Use it on a set poem",'<ul class="lesson-poems">'+x.poems.map(p=>'<li>'+link("#poem/"+p.key,p.label)+'</li>').join("")+'</ul>') : "");
+}
+
+function wireLessonCheck(id) {
+  const items = typeof lessonExtras === "object" ? lessonExtras[id]?.check : null;
+  const host = document.querySelector(".lesson-check-body");
+  if (!items || !host) return;
+  let at = 0, right = 0;
+  const show = () => {
+    if (at >= items.length) {
+      host.innerHTML = '<p class="lesson-check-score">'+right+' / '+items.length+'</p><p>'+(right===items.length?"All correct.":"Reread the steps and key terms for the ones you missed.")+'</p><button type="button" class="secondary" data-check="again">Try again</button>';
+      return;
+    }
+    const item = items[at];
+    host.innerHTML = '<p class="lesson-check-meta">Question '+(at+1)+' of '+items.length+'</p><fieldset><legend>'+item.q+'</legend>'+item.options.map((o,i)=>'<button type="button" class="lesson-check-option" data-option="'+i+'">'+o+'</button>').join("")+'</fieldset><p class="lesson-check-why" hidden></p>';
+  };
+  host.onclick = event => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    if (button.dataset.check === "again") { at = 0; right = 0; return show(); }
+    if (button.dataset.check === "next") { at++; return show(); }
+    const item = items[at];
+    const pick = Number(button.dataset.option);
+    if (pick === item.answer) right++;
+    host.querySelectorAll(".lesson-check-option").forEach((option,i)=>{
+      option.disabled = true;
+      if (i === item.answer) option.dataset.result = "correct";
+      else if (i === pick) option.dataset.result = "incorrect";
+    });
+    const why = host.querySelector(".lesson-check-why");
+    why.hidden = false;
+    why.innerHTML = '<b>'+(pick===item.answer?"Correct.":"Not quite.")+'</b> '+item.why;
+    why.insertAdjacentHTML("afterend",'<button type="button" class="primary" data-check="next">'+(at+1<items.length?"Next question":"See your score")+'</button>');
+  };
+  show();
 }
 
 function lessonList(category) {
   if (!category) return categoryCards("lessons");
-  return lessons.filter(l=>l[0]===category).map(l=>panel(l[2],'<p>'+l[3]+'</p><a class="secondary" href="#lesson/'+l[1]+'">'+(saved.lessons.includes(l[1])?"Review lesson":"Open lesson")+'</a>')).join("");
+  return '<ol class="lesson-rows">'+lessons.filter(l=>l[0]===category).map((l,i)=>{
+    const done = saved.lessons.includes(l[1]);
+    return '<li><a href="#lesson/'+l[1]+'"'+(done?' data-done':'')+'><b aria-hidden="true">'+(i+1)+'</b><span><strong>'+l[2]+'</strong><small>'+l[3]+'</small></span><i>'+(done?"Done · review":"Start")+' <span aria-hidden="true">→</span></i></a></li>';
+  }).join("")+'</ol>';
 }
 function practice(category) {
   if (!category) return panel("Quote and line practice",'<p>Write a short analysis of a single quote or line and mark it out of three.</p><a class="primary" href="#quotes">Practise a quote</a>')+panel("Writing practice",'<p>Practise a poetry or set-text response with a timer and word counter.</p><div class="actions"><a class="primary" href="#timed/poetry">Poetry skills</a><a class="secondary" href="#timed/texts">Set-text skills</a><a class="secondary" href="#timed/unseen">Unseen prose</a><a class="secondary" href="#anthology">Songs of Ourselves</a><a class="secondary" href="#mcq">Multiple-choice practice</a></div>')+categoryCards("practice")+panel("Exam-style practice",'<p>Start with a topic quiz, then apply the skill to an original timed prompt or a Cambridge paper from your exam series.</p>'+list([download("timed-practice.txt","Timed practice prompts by topic"),link("#resources","Official past papers and mark schemes")]));
@@ -99,7 +172,7 @@ function practice(category) {
 }
 
 function quizForm(questions) {
-  return '<form id="quiz" class="panel">'+questions.map(([question,answers],i)=>'<fieldset><legend>'+(i+1)+'. '+question+'</legend>'+answers.map((a,j)=>'<label class="choice"><input type="radio" name="q'+i+'" value="'+j+'" '+(j===0?"required":"")+'> '+a+'</label>').join("")+'<p class="feedback" id="feedback-'+i+'"></p></fieldset>').join("")+'<div class="actions"><button class="primary" type="submit">Check answers</button><button class="secondary" type="reset">Try again</button></div><p id="quiz-result" role="status"></p></form>';
+  return '<form id="quiz" class="panel">'+questions.map(([question,answers],i)=>'<fieldset'+(i ? ' hidden' : '')+'><legend>'+(i+1)+'. '+question+'</legend>'+answers.map((a,j)=>'<label class="choice"><input type="radio" name="q'+i+'" value="'+j+'"> '+a+'</label>').join("")+'<p class="feedback" id="feedback-'+i+'"></p></fieldset>').join("")+'<div class="actions"><button class="primary" type="submit" disabled>Check answers</button><button class="secondary" type="reset">Try again</button></div><p id="quiz-result" role="status"></p></form>';
 }
 
 function progress() {
@@ -117,7 +190,17 @@ function progress() {
   const recallScores = Object.entries(recallTopics).filter(([id])=>saved.scores["recall/"+id]!==undefined);
   const recallPanel = recallScores.length ? panel("Text and poetry recall scores",list(recallScores.map(([id,topic])=>
     link("#mcq/"+id,topic.title)+" · "+saved.scores["recall/"+id]+" / "+topic.questions.length))) : "";
-  return practicePanel+revisionPanel+recallPanel+panel("Lesson progress",'<p>'+count+' of '+lessons.length+' lessons completed.</p><progress aria-label="Completed lessons" max="'+lessons.length+'" value="'+count+'"></progress>'+ (count?list(saved.lessons.map(id=>lesson(id)).filter(Boolean).map(l=>link("#lesson/"+l[1],l[2]))):'<p><a href="#lessons">Choose a lesson to get started</a>.</p>'))+
+  const poems = Object.entries(anthologySets).filter(([,set])=>set.years.includes(saved.examYear)).flatMap(([id,set])=>set.poems.map(([author,title],i)=>({key:id+"/"+i,author,title})));
+  const mine = typeof poemProgress === "function" ? poemProgress() : {};
+  const studied = poems.filter(p=>mine[p.key]);
+  const poemPanel = panel("Poems line by line",'<p>'+studied.length+' of '+poems.length+' poems in your anthology studied.</p><progress aria-label="Poems studied" max="'+poems.length+'" value="'+studied.length+'"></progress>'+
+    (studied.length?list(studied.map(p=>link("#poem/"+p.key,p.title)+" · "+(mine[p.key].out?"best quiz "+mine[p.key].best+" / "+mine[p.key].out:"quiz not tried yet"))):'<p><a href="#anthology">Open the anthology to start</a>.</p>'));
+  const quizzed = studied.filter(p=>mine[p.key].out);
+  const average = quizzed.length ? Math.round(100*quizzed.reduce((sum,p)=>sum+mine[p.key].best/mine[p.key].out,0)/quizzed.length) : null;
+  const stat = (value,label,href) => '<a class="review-stat" href="'+href+'"><b>'+value+'</b><span>'+label+'</span></a>';
+  const stats = '<div class="review-stats">'+stat(count+"/"+lessons.length,"lessons done","#lessons")+stat(studied.length+"/"+poems.length,"poems studied","#anthology")+
+    stat(quizzed.length,"poem quizzes taken","#anthology")+stat(average===null?"–":average+"%","average best poem quiz","#anthology")+'</div>';
+  return stats+practicePanel+revisionPanel+recallPanel+poemPanel+panel("Lesson progress",'<p>'+count+' of '+lessons.length+' lessons completed.</p><progress aria-label="Completed lessons" max="'+lessons.length+'" value="'+count+'"></progress>'+ (count?list(saved.lessons.map(id=>lesson(id)).filter(Boolean).map(l=>link("#lesson/"+l[1],l[2]))):'<p><a href="#lessons">Choose a lesson to get started</a>.</p>'))+
     panel("Best quiz scores",list(categories.map(c=>link("#practice/"+c.id,c.title)+" · "+(saved.scores[c.id]===undefined?"Awaiting first attempt":saved.scores[c.id]+" / "+quizzes[c.id].length)))+'<p>'+(storageFailed?"Browser storage is unavailable. Progress will last for this session.":"Progress and study activity are stored in this browser.")+'</p><p>Lessons opened: '+(saved.activity.lessonViews||0)+' · Quizzes submitted: '+(saved.activity.quizSubmissions||0)+'</p>');
 }
 
@@ -191,25 +274,45 @@ function render() {
   const currentLesson = route === "lesson" ? lesson(sub) : null;
   const category = ["practice","lessons"].includes(route) ? cat(sub) : null;
   const guide = route === "texts" && Object.hasOwn(setTextGuides, sub) ? setTextGuides[sub] : null;
-  const title = currentLesson?.[2] || category?.title || guide?.title || titles[route];
+  const poemEntry = route === "poem" ? poemEntryFor(sub, detail) : null;
+  const videoTitle = route === "video" && typeof LitVideo === "object" ? LitVideo.titleFor(sub, Number(detail)) : null;
+  if (route === "video" && !videoTitle) { location.replace("#videos"); return; }
+  const title = currentLesson?.[2] || category?.title || guide?.title || poemEntry?.poem[1] || videoTitle || titles[route];
   document.title = route==="home" ? "Literature Desk · IGCSE Literature in English (0475) | Fresh" : title+" | Literature Desk";
   document.querySelectorAll(".nav nav a").forEach(a=>{
-    if (a.hash==="#"+(route==="lesson"?"lessons":["timed","quotes"].includes(route)?"practice":route)) a.setAttribute("aria-current","page");
+    if (a.hash==="#"+(route==="lesson"?"lessons":route==="video"?"videos":["timed","quotes"].includes(route)?"practice":route)) a.setAttribute("aria-current","page");
     else a.removeAttribute("aria-current");
   });
+  // On narrow screens, slide the section strip so the current tab is in view.
+  setTimeout(()=>{
+    const strip = document.querySelector("nav.gallery-links");
+    const on = strip?.querySelector(route === "poem" ? 'a[href="#anthology"]' : route === "video" ? 'a[href="#videos"]' : 'a[aria-current="page"]');
+    if (strip && on && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = on.offsetLeft - strip.offsetLeft - (strip.clientWidth - on.offsetWidth) / 2;
+  }, 80);
+  document.body.dataset.litRoute = route; // lets CSS mark Anthology as the current tab on poem pages
   $("#home").hidden = route !== "home";
   $("#page").hidden = route === "home";
   $("#home-progress").textContent = saved.lessons.length ? saved.lessons.length+" of "+lessons.length+" lessons completed." : "Your lesson and quiz progress will appear here.";
+  const lastPoem = typeof poemProgress === "function" ? Object.entries(poemProgress()).filter(([,mine])=>mine.seen).sort((a,b)=>b[1].seen-a[1].seen)[0] : null;
+  const lastEntry = lastPoem && anthologySets[lastPoem[0].split("/")[0]]?.poems[lastPoem[0].split("/")[1]];
+  const resume = $("#lit-resume");
+  if (resume) {
+    resume.hidden = !lastEntry;
+    if (lastEntry) { resume.href = "#poem/"+lastPoem[0]; resume.querySelector("b").textContent = lastEntry[1]+" · "+lastEntry[0]; }
+  }
   $("#home-exam-year").innerHTML = examYearPicker();
   $("#home-exam-year .exam-year").onchange = updateExamYear;
   updateResume();
   if (route === "home") return;
   const trail = currentLesson
     ? " / "+link("#lessons","Lessons")+" / "+link("#lessons/"+currentLesson[0],cat(currentLesson[0]).title)
-    : category || guide ? " / "+link("#"+route,titles[route]) : "";
+    : category || guide ? " / "+link("#"+route,titles[route])
+    : route === "poem" ? " / "+link("#anthology",titles.anthology)
+    : route === "video" ? " / "+link("#videos",titles.videos)+" / "+link("#texts/"+sub,setTextGuides[sub].title) : "";
   if (currentLesson) count("lessonViews");
-  $("#page").innerHTML = '<div class="crumb" aria-label="Breadcrumb">'+link("#home","Home")+trail+' / '+title+'</div><h1 class="page-title" tabindex="-1">'+title+'</h1>'+(guide ? '' : '<p class="intro">'+(descriptions[route] || '')+'</p>')+
-    (currentLesson ? lessonView(sub) : views[route](["skills","texts","mcq"].includes(route) ? sub : category?.id));
+  $("#page").innerHTML = '<div class="crumb" aria-label="Breadcrumb">'+link("#home","Home")+trail+' / '+title+'</div><h1 class="page-title" tabindex="-1">'+title+'</h1>'+(guide || ["poem","video","videos"].includes(route) ? '' : '<p class="intro">'+(descriptions[route] || '')+'</p>')+
+    (currentLesson ? lessonView(sub) : route === "poem" ? poemLinesView(sub, detail) : route === "videos" ? LitVideo.hub() : route === "video" ? LitVideo.lessonView(sub, Number(detail)) : views[route](["skills","texts","mcq"].includes(route) ? sub : category?.id));
+  if (currentLesson) wireLessonCheck(sub);
   if (currentLesson) $("#complete").onclick = () => {
     saved.lessons.push(sub);
     persist();
@@ -222,6 +325,9 @@ function render() {
   if (route==="quotes") wireQuotePractice();
   if (route==="timed") wireTimed(detail === undefined ? sub : sub+"/"+detail);
   if (route==="anthology") wireAnthology();
+  if (route==="poem") wirePoemLines(sub, detail);
+  if (route==="video") LitVideo.wireLesson(sub, Number(detail));
+  if ((route==="texts" && sub) || route==="reference") addPageJumps();
   if (route==="reference") wireWritingReference();
   if (guide) {
     wireSetTextPlayer(sub);
@@ -230,8 +336,11 @@ function render() {
   if (route==="syllabus" || route==="anthology" || route==="texts") $("#page .exam-year").onchange = updateExamYear;
   if (route==="progress") $("#next-improvement").textContent = saved.improvement || "Save an improvement after reviewing a response.";
 }
-function wireQuiz(category,questions = quizzes[category]) {
+async function wireQuiz(category,questions = quizzes[category]) {
   const form = $("#quiz");
+  const {mountQuizPages} = await import("../subjects/english/quiz-pages.mjs");
+  if (!form.isConnected) return;
+  mountQuizPages(form, [...form.querySelectorAll("fieldset")]);
   form.onsubmit = event => {
     event.preventDefault();
     const answers = new FormData(form);
@@ -259,9 +368,9 @@ function wireQuiz(category,questions = quizzes[category]) {
 const search = $("#search");
 const dialog = $("#search-dialog");
 const index = [
-  ...Object.entries(titles).map(([id,title])=>[id,title,descriptions[id]||""]),
+  ...Object.entries(titles).filter(([id])=>id!=="poem").map(([id,title])=>[id,title,descriptions[id]||""]),
   ...Object.keys(textLibrary).map(id=>["texts/"+id,timedTopics[id].title,textLibrary[id].author+" plot characters themes chapters scenes analysis video"]),
-  ...Object.entries(anthologySets).flatMap(([id,set])=>set.poems.map(([author,title],i)=>["timed/"+id+"/"+i,title,author+" Songs of Ourselves "+set.title])),
+  ...Object.entries(anthologySets).flatMap(([id,set])=>set.poems.map(([author,title],i)=>["poem/"+id+"/"+i,title+" · line by line",author+" Songs of Ourselves "+set.title+" poem notes analysis"])),
   ["mcq/bank","Literature question bank","Multiple-choice poetry prose drama unseen"],
   ...Object.entries(recallTopics).map(([id,topic])=>["mcq/"+id,topic.title+" quiz","MCQ recall multiple choice"]),
   ["timed/poetry","Poetry skills writing practice","Unseen poetry imagery sound structure timer word counter"],

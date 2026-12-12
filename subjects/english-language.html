@@ -38,11 +38,12 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
 <link rel="stylesheet" href="../gis-points.css?v=6">
 <script src="../gis-points.js?v=9" defer></script>
 <script src="../fresh-class.js?v=1" data-subject="english-language" defer></script>
-<link rel="stylesheet" href="english/study.css?v=rotation-controls">
+<link rel="stylesheet" href="english/study.css?v=question-parts">
 <script src="english/studio-navigation.js?v=paper-mocks" defer></script>
 <link rel="stylesheet" href="../photo-ocr/photo-ocr.css?v=1">
 <script src="../photo-ocr/answer-import.js?v=1" defer></script>
-<script type="module" src="english/study.mjs?v=evidence-annotations"></script>
+<script src="../fresh-ai-gate.js?v=6" defer></script>
+<script type="module" src="english/study.mjs?v=ai-gate-2"></script>
 <link rel="stylesheet" href="../fresh-subject-header.css?v=text-return">
 <link rel="stylesheet" href="english/devices.css?v=devices1">
 <link rel="stylesheet" href="english/theme.css?v=en1">
@@ -56,8 +57,8 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
 <link rel="stylesheet" href="history-landing.css">
 <link rel="stylesheet" href="course-editions/gallery.css?v=selected-contrast">
 <script src="course-editions/gallery.js?v=1" defer></script>
-<link rel="stylesheet" href="../study-workspaces/reading-ink.css">
-<script type="module" src="../study-workspaces/reading-ink.mjs"></script>
+<link rel="stylesheet" href="../study-workspaces/reading-ink.css?v=answer-focus">
+<script type="module" src="../study-workspaces/reading-ink.mjs?v=keyboard-answer"></script>
 </head>
 <body data-edition="language" data-edition-entrance class="language-studio history-gallery">
 <nav class="fresh-subject-bar" aria-label="Fresh navigation">
@@ -275,8 +276,8 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
       <a href="#revision-library">All topics</a><a href="#workshop">Skills</a><a href="#practice">Exam practice</a><a href="#paper-mocks">Mock exams</a><a href="#quizzes">MCQs</a><a href="#notebook">Review</a><a href="#syllabus-checklist">Checklist</a><a href="#course-guide">Exam guide</a><a href="#history-settings">Course settings</a><a href="../index.html#subjects">All subjects</a><a href="../privacy.html">Privacy notice</a>
     </footer>
   </div>
-
 </section>
+  </section>
 <section class="section history-section" id="course-guide" aria-labelledby="course">
     <div class="tool-heading"><p class="eyebrow">Course guide</p><h2 id="course">Know your papers</h2></div>
     <div class="papers">
@@ -292,7 +293,7 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
       <p>Read the source and draft your response. Your work is saved in this browser.</p>
     </div>
     <a href="../study-workspaces/?subject=language#desk" class="button">Explore the writing workshop</a>
-<div class="desk-task actions"><label for="task">Practice task</label><select id="task"></select><button id="desk-new-question" type="button">New question</button></div>
+<div class="desk-task actions"><label for="task">Practice task</label><select id="task"></select><button id="desk-new-question" type="button">New question</button><a href="?task=comprehension-clock-museum-1#practice" data-exam-help>Open the Question 1 bank</a></div>
     <div class="desk-bar"><div class="desk-time"><span>Time remaining</span><span id="timer" role="timer"></span></div><span id="words"></span></div>
     <p id="completion" role="status"></p>
     <details class="reading-settings" data-exam-help><summary>Reading and writing display</summary>
@@ -308,15 +309,15 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
     <noscript><p>Enable JavaScript to use the practice workspace.</p></noscript>
     <div class="desk-switch" role="group" aria-label="Practice Desk view" hidden>
       <button type="button" data-desk-pane="source" aria-pressed="true" aria-controls="desk-source">Source</button>
-      <button type="button" data-desk-pane="write" aria-pressed="false" aria-controls="desk-write">Write</button>
+      <button type="button" data-desk-pane="write" aria-pressed="false" aria-controls="desk-write">Write answer</button>
     </div>
     <div class="workspace desk-workspace">
       <article class="panel desk-source" id="desk-source">
-        <p class="eyebrow" id="task-meta"></p><h3 id="task-title"></h3><p id="prompt"></p><p class="note" id="task-objectives" data-exam-help></p>
+        <p class="eyebrow" id="task-meta"></p><h3 id="task-title"></h3><div id="prompt"></div><p class="note" id="task-objectives" data-exam-help></p>
         <div id="source-panel"><h4>Source text</h4><div id="source" class="source"></div></div>
       </article>
       <article class="panel desk-write" id="desk-write">
-        <label for="response">Your response</label>
+        <label id="response-label" for="response">Your response</label>
         <textarea id="response" rows="11" maxlength="9000" aria-describedby="words storage"></textarea>
         <div id="storage" role="status"></div>
         <div class="actions"><button id="desk-photo" type="button" aria-controls="desk-photo-import" hidden>Import answer photo</button><button id="desk-clear" type="button">Clear writing</button><button id="timer-toggle" type="button">Start timer</button><button id="timer-reset" type="button">Reset timer</button><button id="download" type="button">Download draft</button></div>
@@ -363,7 +364,7 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
     </div>
   </section>
   <section class="section history-section" id="quizzes" aria-labelledby="quiz-hub-title">
-    <div class="tool-heading"><h2 id="quiz-hub-title">Quizzes</h2><p>Choose a technique set or practise one question at a time in the MCQ bank.</p></div>
+    <div class="tool-heading"><h2 id="quiz-hub-title">Quizzes</h2><p>Practise one question at a time in a technique set or in the MCQ bank.</p></div>
     <nav class="quiz-paths" aria-label="Quiz pathways">
       <a class="panel" href="#technique-quiz"><strong>Technique quizzes</strong><span>Explore six topics, with feedback in short sets.</span></a>
       <a class="panel" href="#mcq-bank"><strong>MCQ bank</strong><span>Work through original passages one question at a time.</span></a>

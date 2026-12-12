@@ -21,7 +21,7 @@
     addmaths: { off: [10, 13, 16] },
     english: { groups: [[0, 'Paper 1: reading'], [4, 'Paper 2: writing']] },
     literature: { groups: [[0, 'Poetry'], [2, 'Prose'], [4, 'Drama'], [6, 'Skills']], off: [4, 5, 7], papersOff: [1] },
-    biology: { groups: [[21, PRACTICAL]], off: ['15.2', '15.3', '15.4', 16, 17], subs: {
+    biology: { groups: [[21, PRACTICAL]], off: ['3.2', '15.2', '15.3', '15.4', 16, 17], subs: {
       0: ['Characteristics of living organisms', 'Classification and binomial names', 'Dichotomous keys', 'Features of the kingdoms, vertebrates and arthropods', 'Viruses'],
       1: ['Animal, plant and bacterial cells', 'Specialised cells', 'Tissues, organs and organ systems', 'Size of specimens and magnification'],
       2: ['Diffusion', 'Osmosis', 'Active transport'],
@@ -89,7 +89,7 @@
       22: ['The Sun as a star', 'The life cycle of stars', 'The Universe, redshift and the Big Bang'],
       23: ['Measuring length, time, mass and volume', 'Springs, pendulums and moments', 'Cooling and specific heat capacity', 'Light: reflection, refraction and lenses', 'Circuits: current, voltage and resistance', 'Planning, tables, graphs and evaluation'] } },
     cs: { groups: [[0, 'Paper 1: computer systems'], [8, 'Paper 2: algorithms, programming and logic']] },
-    dt: { groups: [[0, 'Product design'], [10, 'Resistant materials'], [24, PRACTICAL]] },
+    dt: { groups: [[0, 'Product design'], [10, 'Resistant materials'], [24, PRACTICAL], [25, 'Resistant materials: properties']] },
     geography: { groups: [[0, 'Population and settlement'], [7, 'The natural environment'], [12, 'Economic development'], [19, 'Skills and fieldwork'], [22, 'Global issues']], off: [10, 11, 13, 14, 15, 16, 17, 18], subs: {
       0: ['Population growth, over-population and under-population', 'Birth rate, death rate and natural change', 'Population policies'],
       1: ['Types and causes of migration', 'Impacts of migration'],
@@ -109,19 +109,19 @@
       12: ['Living standards', 'Poverty', 'Population', 'Differences in development between countries'],
       13: ['Specialisation and free trade', 'Globalisation and trade restrictions'],
       14: ['Foreign exchange rates', 'Current account of the balance of payments'] } },
-    business: { groups: [[0, '1 Understanding business activity'], [3, '2 People in business'], [7, '3 Marketing'], [10, '4 Operations management'], [13, '5 Financial information and decisions'], [17, '6 External influences on business activity']], off: [17, 18, 19] },
-    sociology: { groups: [[0, 'Paper 1'], [3, 'Paper 2']] },
-    pe: { groups: [[10, PRACTICAL]], subs: {
-      0: ['Skeletal system: bones and classification of joints'],
-      1: ['Muscular system: muscle classifications', 'Antagonistic muscle pairs', 'Muscle fibre types', 'Levers', 'Principles of force', 'Applications of force'],
-      2: ['Respiratory system', 'Circulatory system', 'Short term effects of exercise', 'Long term effects of exercise'],
-      3: ['Energy systems and recovery', 'Diet'],
-      4: ['What is physical fitness? Health, fitness and exercise', 'Health related components of fitness', 'Skill related components of fitness', 'Assessment and evaluation of fitness', 'Somatotypes'],
-      5: ['Warm up and cool down', 'Principles of training (SPORT and FITT)', 'Continuous training', 'Fartlek training', 'Weight and resistance training', 'Circuit training', 'HIIT', 'Plyometric training', 'Altitude training', 'SMARTER goal setting'],
-      6: ['Skill acquisition', 'Skilled performance', 'Skill classification continuum', 'Simple information processing', 'The stages of learning', 'Feedback', 'Guidance'],
-      7: ['Motivation and arousal', 'Anxiety and relaxation techniques', 'Personality types'],
-      8: ['Risk assessment', 'Injuries'],
-      9: ['Media and sponsorship', 'Global events', 'Leisure, recreation and the growth of leisure activities', 'The sports development pyramid', 'Access and participation in sport', 'Professional and amateur performers', 'The use of technology in sport', 'Drugs', 'Blood doping'] } },
+    business: { groups: [[0, '1 Understanding business activity'], [3, '2 People in business'], [7, '3 Marketing'], [10, '4 Operations management'], [13, '5 Financial information and decisions'], [17, '6 External influences on business activity']], off: [17, 18, 19], subs: {
+      5: ['Recruitment: the stages, internal and external', 'Selection, interviews and employment contracts', 'Legal controls over employment', 'Induction, on-the-job and off-the-job training'] } },   // the HR lesson on the Business site (2.1)
+    sociology: { groups: [[0, 'Paper 1'], [3, 'Paper 2'], [6, 'Extension']], off: [6] },   // Media is not examined at IGCSE (the Fresh site says so)
+    pe: { groups: [[0, 'Paper 1'], [7, 'Paper 2'], [11, 'Both papers'], [12, PRACTICAL]], subs: {   // AQA 8582, the topics of the Fresh PE site
+      0: ['The skeletal system', 'Joints and movement'],
+      2: ['The cardiovascular system', 'The respiratory system'],
+      3: ['Aerobic and anaerobic exercise', 'Short- and long-term effects of exercise'],
+      4: ['Lever systems', 'Planes and axes of movement'],
+      5: ['Health, fitness and the components of fitness', 'Fitness testing'],
+      6: ['Principles and methods of training', 'Optimising training, injury, warm up and cool down'],
+      7: ['Skill classification', 'Goal setting and SMART targets', 'Information processing, guidance and feedback'],
+      9: ['Engagement patterns of social groups', 'Commercialisation of sport', 'Ethical and socio-cultural issues'],
+      10: ['Physical, emotional and social health', 'Diet, nutrition and hydration'] } },
     music: { groups: [[0, 'Listening'], [7, PRACTICAL]] },
     coordsci: { groups: [[0, 'Biology'], [19, 'Chemistry'], [31, 'Physics'], [37, PRACTICAL]], subs: {   // the topics and parts of the Fresh Co-ordinated Sciences site
       1: ['Cell structure', 'Size of specimens'],

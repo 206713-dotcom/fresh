@@ -253,6 +253,36 @@ html.lx-on:root body .fig-head .live-dot { color: #7fd8a8; }
 .orb-embed { position: relative; height: 380px; border-radius: 12px; overflow: hidden; background: linear-gradient(180deg, #7cc1f7, #dff1ff); } .orb-embed canvas { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: none; border-radius: 0; cursor: grab; }
 .svgbox { background: #fff; border: 1px solid var(--line-2); border-radius: 12px; overflow-x: auto; padding: 8px; } .svgbox svg { display: block; margin: 0 auto; max-width: none; }
 
+/* ---------- live model 10: the six-month cash-flow forecast ----------
+   A table and a line under the same controls as the other models. The controls go across the top here, because
+   seven columns of money need the whole width; the table scrolls on a phone rather than shrinking the numbers. */
+.cf-ctl { grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 14px 18px; }
+.cf-set { display: grid; gap: 9px; align-content: start; min-width: 0; }
+.cf-grp { margin: 0 0 1px; font: 500 11px/1.3 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.cf-field { display: grid; gap: 4px; min-width: 0; }
+.cf-flab { font-size: 13.5px; color: var(--ink-2); }
+.cf-field .seg { display: flex; flex-wrap: wrap; }
+.cf-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.cf-table { border-collapse: collapse; width: 100%; min-width: 460px; font: 400 13.5px/1.35 var(--display); font-variant-numeric: tabular-nums; }
+.cf-table th, .cf-table td { padding: 8px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line-2); }
+.cf-table thead th { font: 500 10.5px/1.3 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); border-bottom: 1px solid var(--line); }
+.cf-table thead th:first-child, .cf-table tbody th { text-align: left; }
+.cf-table tbody th { font-weight: 500; color: var(--ink-2); white-space: normal; min-width: 104px; }
+.cf-in td { color: var(--good); }
+.cf-net td, .cf-net th { font-weight: 500; color: var(--ink); background: color-mix(in srgb, var(--ink) 3.5%, transparent); }
+.cf-net td.is-neg { color: var(--bad); }
+.cf-open th, .cf-open td { color: var(--ink-3); border-bottom: 1px solid var(--line); }
+.cf-close th, .cf-close td { font-weight: 500; color: var(--ink); background: color-mix(in srgb, var(--good) 8%, transparent); border-bottom: 0; }
+.cf-close td.is-neg { color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, transparent); }
+.cf-flag { display: none; width: 11px; height: 11px; margin-right: 4px; vertical-align: -1px; color: var(--bad); }
+.cf-flag svg { display: block; width: 11px; height: 11px; }
+.cf-close td.is-neg .cf-flag { display: inline-block; }
+.cf-say { margin: 0; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line); border-left: 3px solid var(--good); background: color-mix(in srgb, var(--good) 7%, transparent); font: 400 15px/1.5 var(--display); color: var(--ink); }
+.cf-say.is-bad { border-left-color: var(--bad); background: color-mix(in srgb, var(--bad) 8%, transparent); }
+.cf-try { padding-top: 2px; }
+html.dark:root body .cf-scroll { background: var(--card); border-color: var(--line); }
+html.lx-on:root body .cf-scroll { background: #fcfefb; border-color: var(--lx-hair); }
+
 /* periodic table */
 .pt { display: grid; gap: 14px; --cell: 50px; }
 .pt-filters { display: flex; gap: 6px; flex-wrap: wrap; }

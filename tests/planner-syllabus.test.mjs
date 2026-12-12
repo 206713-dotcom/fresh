@@ -30,7 +30,9 @@ test('every subject is well formed, and the syllabus matches the topic lists', (
 });
 
 test('the GIS Year 11 mock list', () => {
-  for (const sid of ['maths', 'english', 'pe', 'cs', 'history', 'sociology', 'dt', 'music', 'french', 'coordsci']) assert.deepEqual(Y.off(sid), [], `${sid}: everything`);
+  for (const sid of ['maths', 'english', 'pe', 'cs', 'history', 'dt', 'music', 'french', 'coordsci']) assert.deepEqual(Y.off(sid), [], `${sid}: everything`);
+  // Sociology: Media is an extension topic, not examined at IGCSE
+  assert.deepEqual(Y.off('sociology'), ['sociology:6']);
   // Co-ordinated Sciences follows its Fresh site: B1 to B19, C1 to C12, P1 to P6, then the practical work
   assert.equal(BY.coordsci.topics.length, 38); assert.ok(BY.coordsci.topics[19].startsWith('C1 ') && BY.coordsci.topics[31].startsWith('P1 ') && BY.coordsci.url);
   assert.deepEqual(names('addmaths'), ['Permutations and combinations', 'Vectors', 'Kinematics']);
@@ -53,5 +55,5 @@ test('the GIS Year 11 mock list', () => {
 test('the parts a student left out of a topic', () => {
   assert.deepEqual(Y.left({ 'chemistry:7.2': 4, 'chemistry:7.3': 4, 'chemistry:7': 1, 'chemistry:8.0': 4 }, 'chemistry:7'), ['The Haber process', 'The Contact process']);
   assert.deepEqual(Y.left(undefined, 'chemistry:7'), []); assert.deepEqual(Y.left({}, 'maths:3'), []);
-  assert.equal(Y.subs('pe', 5).length, 10); assert.deepEqual(Y.subs('nope', 0), []);
+  assert.equal(Y.subs('pe', 7).length, 3); assert.deepEqual(Y.subs('nope', 0), []);
 });

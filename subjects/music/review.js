@@ -61,24 +61,30 @@ function setupReview(){
  filter.onchange=draw;sort.onchange=draw;search.oninput=draw;draw();
 }
 const alternateQuestions={
-staff:`Which clef places middle C on the centre line?|Alto clef|Treble clef|Bass clef|The alto clef centres its C clef on the third line.
-What is the interval from C to F?|Perfect fourth|Major third|Perfect fifth|C, D, E, F spans four letter names and five semitones.
-In bass clef, which note does the line between the two dots mark?|F|C|G|The dots identify F on the fourth line from the bottom.`,
+melody:`Which scale has the pattern T T S T T T S?|Major|Natural minor|Chromatic|The major scale has semitones between notes 3–4 and 7–8.
+What is a short, catchy phrase that makes a pop song memorable?|Hook|Countermelody|Fanfare|A hook is the catchy idea, usually in the chorus.
+Which interval is half a semitone, found in maqām?|Quarter-tone|Tone|Augmented second|A quarter-tone lies between the keys of a piano.`,
 rhythm:`How many quavers fit into a dotted minim?|Six|Four|Eight|A minim contains four quavers, and the dot adds two more.
 How many main beats are normally felt in 9/8?|Three|Nine|Two|9/8 normally groups nine quavers into three dotted-crotchet beats.
-What is the term for a short upbeat before the first full bar?|Anacrusis|Hemiola|Ostinato|An anacrusis leads into the first complete bar.`,
-keys:`What is the relative minor of D major?|B minor|D minor|G minor|D major and B minor share two sharps.
-Which note is raised in E harmonic minor compared with E natural minor?|D becomes D♯|G becomes G♯|C becomes C♯|D is scale degree seven, and raising it creates a leading note.
-A B♭ clarinet reads written G. What concert pitch sounds?|F|A|G|A B♭ clarinet sounds a major second below its written pitch.`,
+In Hindustani music, what is the first and strongest beat of the tāla called?|Sam|Khālī|Gat|Improvised passages aim to land on sam.`,
 harmony:`In C major, which chords make a perfect cadence?|G major then C major|C major then G major|G major then A minor|A perfect cadence moves from V to I.
 A phrase in G major ends on D major. Which cadence can this be?|Imperfect|Perfect|Interrupted|D is the dominant of G, and an imperfect cadence ends on the dominant.
-Which pitch is the seventh in G7?|F|F♯|E|G–B–D–F contains a minor seventh above G.`,
-sound:`A string player plucks instead of bowing. What marking requests this?|Pizzicato|Arco|Legato|Pizzicato tells a player to pluck the string.
-One melody is accompanied by chords. Which texture best describes it?|Homophonic|Monophonic|Heterophonic|The parts work together as melody plus accompaniment.
-Players ornament versions of the same tune at once. What texture results?|Heterophony|Monophony|Canon|Heterophony combines simultaneous variants of a melody.`,
-form:`A short phrase returns one step higher with the same contour. Which device is this?|Sequence|Pedal|Ostinato|A sequence repeats an idea at a different pitch level.
-Which plan is ternary form?|ABA|AB|ABACA|Ternary form has a contrasting middle section and a return.
+What is the relative minor of D major?|B minor|D minor|G minor|D major and B minor share two sharps.`,
+texture:`One melody is accompanied by chords. Which texture best describes it?|Homophonic|Monophonic|Heterophonic|The parts work together as melody plus accompaniment.
+Two groups take turns, answering each other. What is this texture?|Antiphonal|Unison|Polyphonic|Antiphonal music alternates between groups.
 What is a continually repeated rhythmic or melodic pattern called?|Ostinato|Cadence|Exposition|An ostinato persists through a passage.`,
+expression:`What does a crescendo ask for?|Gradually louder|Gradually quieter|Suddenly loud|Crescendo means growing louder.
+Which marking asks for short, detached notes?|Staccato|Legato|Slur|Staccato is shown by a dot over or under the note.
+A trill alternates the written note with which note?|The note above|The note below|The octave above|A trill is a rapid alternation with the upper neighbour.`,
+sound:`A string player plucks instead of bowing. What marking requests this?|Pizzicato|Arco|Legato|Pizzicato tells a player to pluck the string.
+Which instrument of the orquesta típica is a square button accordion?|Bandoneón|Qānūn|Erhu|The bandoneón gives tango its sound.
+Which instrument is a two-string bowed fiddle in silk and bamboo music?|Erhu|Pipa|Dizi|The erhu is bowed. The pipa is plucked and the dizi is a flute.`,
+form:`Which plan is ternary form?|ABA|AB|ABACA|Ternary form has a contrasting middle section and a return.
+In EDM, what is the moment when the full beat and bass suddenly return?|Drop|Breakdown|Build up|The drop is the climax after the build up.
+Which Hindustani section is slow and free, with no tabla?|Ālāp|Gat|Jhālā|The ālāp explores the rāga before any pulse or tabla.`,
+staff:`Which clef places middle C on the centre line?|Alto clef|Treble clef|Bass clef|The alto clef centres its C clef on the third line.
+What is the interval from C to F?|Perfect fourth|Major third|Perfect fifth|C, D, E, F spans four letter names and five semitones.
+A B♭ clarinet reads written G. What concert pitch sounds?|F|A|G|A B♭ clarinet sounds a major second below its written pitch.`,
 baroque:`In a concerto grosso, what is the small group of soloists called?|Concertino|Ripieno|Ritornello|Concertino names the smaller solo group.
 What is the recurring section between contrasting episodes called?|Ritornello|Development|Coda|The ritornello is a recognizable returning section.
 What is the role of basso continuo?|Provide a bass line and harmonic support|Play only the main melody|Replace the soloist in every episode|The bass and chordal realization provide a harmonic foundation.`,

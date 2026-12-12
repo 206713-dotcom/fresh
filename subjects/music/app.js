@@ -226,7 +226,7 @@ function render(){
  simCleanup();
  const l=lessons.find(item=>item.id===id);
  const studioRoutes={
-  'explore':[explorationHome],review:[reviewPage,setupReview],eras:[periodPage,setupPeriods],mock:[mockPage,setupMock],instruments:[instrumentPage,setupInstruments],ensembles:[ensemblePage,setupEnsembles],
+  'explore':[explorationHome],review:[reviewPage,setupReview],eras:[periodPage,setupPeriods],mock:[mockPage,setupMock],listening:[listeningPage,setupListening],instruments:[instrumentPage,setupInstruments],ensembles:[ensemblePage,setupEnsembles],
   challenges:[challengePage,setupChallenges],examcoach:[examCoachPage,setupExamCoach],repertoire:[repertoirePage,setupRepertoire],
   ear:[earPage,setupEar],desk:[deskPage,setupDesk],timeline:[timelinePage,setupTimeline],world:[worldPage],glossary:[glossaryPage,setupGlossary],
   notation:[notationPage,setupNotation],quiz:[()=>quizPage(part),()=>setupQuiz(part)],forms:[formsPage,setupForms],composing:[composingPage],performing:[performingPage],technique:[techniquePage],sims:[simsPage],

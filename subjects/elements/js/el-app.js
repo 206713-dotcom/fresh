@@ -1,6 +1,6 @@
 /* Elements — the app. A course nav bar on every page; the home page (choose a course, then the lectures and a
    scroll-driven story); course pages (units in order, lessons in order); lesson pages that lead through
-   Watch → Learn → Practise. Routes: #home, #book/<course>, #frequency, #t/<lesson>[/watch|learn|practise]. */
+   Watch → Learn → Practise. Routes: #home, #book/<course>, #papers[/<course>] (also #frequency), #t/<lesson>[/watch|learn|practise]. */
 (function () {
   const EL = window.EL, $ = EL.$, $$ = EL.$$, esc = EL.esc;
   /* every lesson has a lecture: three drawn by hand, the rest built from the lesson by el-lectkit.js and played as thirty-minute Vertex Maths videos with questions in between (js/vx/) */
@@ -8,7 +8,7 @@
   const LECTURES = (EL.lectureIds = EL.topics.map((t) => t.id));
   const LEN = new Proxy(HAND, { get: (o, k) => o[k] || 10 });
   const VX_MEDIA = 'https://junyi-chai.github.io/fresh-media/subjects/elements/audio/vx/';
-  const V = (EL.V = '27');
+  const V = (EL.V = '29');
 
   /* written exercises for the lessons a generator cannot mark (proofs and constructions) */
   EL.written = {
@@ -71,7 +71,7 @@
     const g = $('#gate'); if (!g) return;
     let asked = false, seen = false;
     try { asked = sessionStorage.getItem('el-film') === '1'; sessionStorage.removeItem('el-film'); seen = sessionStorage.getItem('el-in') === '1'; } catch (e) {}
-    if (!asked && (seen || /[?&]from=planner\b/.test(location.search) || location.hash.split('/')[0] === '#frequency')) { g.remove(); return; }   // a topic link from the Fresh Planner opens the lesson itself
+    if (!asked && (seen || /[?&]from=planner\b/.test(location.search) || ['#frequency', '#papers'].includes(location.hash.split('/')[0]))) { g.remove(); return; }   // a topic link from the Fresh Planner opens the lesson itself
     g.hidden = false;
     document.body.classList.add('gated');
     const enter = $('#gate-enter'), msg = $('#gate-msg'), load = $('#gate-load'), snd = $('#gate-sound');
@@ -126,6 +126,7 @@
   /* line drawings for the courses */
   const ART = {
     ig: `<svg viewBox="0 0 300 200" aria-hidden="true"><circle cx="120" cy="120" r="60"/><circle cx="180" cy="120" r="60"/><path class="a" d="M120 120H180L150 68Z"/><circle class="d" cx="120" cy="120" r="3.5"/><circle class="d" cx="180" cy="120" r="3.5"/><circle class="d" cx="150" cy="68" r="3.5"/></svg>`,
+    ic: `<svg viewBox="0 0 300 200" aria-hidden="true"><path class="g" d="M60 160H240M60 160V30"/><path d="M90 150H210V60Z"/><path class="a" d="M90 150L210 60"/><path d="M196 150V136H210"/><circle class="d" cx="90" cy="150" r="3.5"/><circle class="d" cx="210" cy="150" r="3.5"/><circle class="d" cx="210" cy="60" r="3.5"/></svg>`,
     am: `<svg viewBox="0 0 300 200" aria-hidden="true"><path class="g" d="M30 150H270M150 190V20"/><path d="M30 50Q50 110 70 150M230 150Q250 110 270 50"/><path class="a" d="M70 150Q150 -10 230 150"/><circle class="d" cx="70" cy="150" r="4"/><circle class="d" cx="230" cy="150" r="4"/></svg>`,
     ma: `<svg viewBox="0 0 300 200" aria-hidden="true"><path d="M40 170C90 168 120 150 150 118S210 40 262 30"/><path class="a" d="M70 196L250 46"/><circle class="d" cx="160" cy="105" r="4"/><path class="g" d="M40 180H270M50 190V20"/></svg>`,
     fm: `<svg viewBox="0 0 300 200" aria-hidden="true"><path class="g" d="M40 110H260M150 190V20"/><circle cx="150" cy="110" r="70"/><path class="a" d="M150 110L211 75"/><path d="M150 110L115 49"/><path class="a" d="M190 95A40 40 0 0 1 172 78"/><circle class="d" cx="211" cy="75" r="4"/><circle class="d" cx="115" cy="49" r="4"/></svg>`
@@ -266,6 +267,7 @@
           <div class="cp-prog"><span class="cp-bar" aria-hidden="true"><i style="width:${((c.qed / c.n) * 100).toFixed(1)}%"></i></span><span>${c.qed} of ${c.n} lessons mastered</span></div>
           ${EL.my.chosen() && !EL.my.has(b) ? '<button type="button" class="pill glass" id="cp-add">Add to my courses</button>' : ''}
           ${b === 'ig' ? '<a class="pill glass" href="#frequency">Past paper frequency</a>' : ''}
+          ${b === 'ic' ? '<a class="pill glass" href="#frequency/core">Past paper frequency</a>' : ''}
           ${b === 'am' ? '<a class="pill glass" href="#frequency/am">Past-paper frequency</a>' : ''}
         </div>
       </header>
@@ -414,6 +416,8 @@
         topicId: t.id, title: t.title, video: vx.r.video, narrationBase: 'audio/vx/', audioBase: VX_MEDIA, initialT: vt[t.id] || 0, settings: set,
         /* the lecture's own pictures, drawn in as the idea is explained */
         picture: (cv, pic, sec) => EL.lec.ideaDraw(cv, pic.id, pic.i, sec),
+        /* IGCSE Core has no recorded narration yet: the device voice reads it, with no lookup for a recording */
+        ...(t.b === 'ic' ? { narration: false } : {}),
         onProgress: (sec) => {
           EL.act.lecture(true); clearTimeout(actT); actT = setTimeout(() => EL.act.lecture(false), 3000);
           vt[t.id] = Math.round(sec); EL.P.w[t.id] = Math.max(EL.P.w[t.id] || 0, Math.round(sec));
@@ -608,7 +612,7 @@
     const written = (list) => list.map((w, k) => `<div class="card wq"><p class="wq-n">Question ${k + 1}</p><div class="wq-q">${EL.mtext(w.q)}</div><details><summary>Show a model answer</summary><div class="wq-a">${EL.mtext(w.a)}</div></details></div>`).join('') + '<p class="wq-tip">Write your answer on paper first, then compare it with the model, line by line.</p>';
     const onward = nextLesson ? `<p class="nextstep"><a class="pill" href="#t/${nextLesson.id}">Next lesson: ${esc(nextLesson.title)}</a></p>` : '';
     const more = (d) => !!EL.xq.at(t.id, d, 0);
-    const tabs = [1, 2, 3].map((d) => [String(d), EL.LEVEL[d], more(d) ? 'Endless exam questions' : has(d) ? `${has(d)} exam question${has(d) === 1 ? '' : 's'}` : 'Being written']).concat(gen ? [['q', 'Quick practice', 'Endless drill']] : []);
+    const tabs = [1, 2, 3].concat(has(4) ? [4] : []).map((d) => [String(d), EL.LEVEL[d], d === 4 ? 'Beyond the syllabus' : more(d) ? 'Endless exam questions' : has(d) ? `${has(d)} exam question${has(d) === 1 ? '' : 's'}` : 'Being written']).concat(gen ? [['q', 'Quick practice', 'Endless drill']] : []);
     if (!gen && !EL.bank.count(t.id) && wr) { pane.innerHTML = `<h2 class="sec-t">Written practice</h2>${written(wr)}${onward}`; return; }
     let lv = EL.get('el-lv', '2'); if (!tabs.some((x) => x[0] === lv)) lv = tabs[0][0];
     pane.innerHTML = `
@@ -630,7 +634,7 @@
       const nx = async () => { const it = EL.xq.at(t.id, d); if (!it) return; await EL.itemReady(it); if (!box.isConnected) return; k++; EL.qcard(box, it, { num: `Question ${k}`, link: false, next: 'Another question', uid: 'e' + d, onNext: nx, onDone: (sc, it2) => { EL.record(it2, sc); refresh(); }, focus: k > n0 + 1 }); };
       nx();
     };
-    const INTRO = ['', 'Short questions on one idea at a time, worth a mark or two each.', 'Exam questions in several parts, like most of a real paper.', 'The longest questions on a paper: several steps, and sometimes an idea from another lesson.'];
+    const INTRO = ['', 'Short questions on one idea at a time, worth a mark or two each.', 'Exam questions in several parts, like most of a real paper.', 'The longest questions on a paper: several steps, and sometimes an idea from another lesson.', 'Beyond the syllabus in thinking, not in content: only what this lesson teaches, used in ways an exam never asks. Take your time, open the hint if you are stuck, and read the mark scheme even when you are right.'];
     const levelPane = (d) => {
       const list = EL.bank.of(t.id, d);
       if (list.length) {
@@ -654,15 +658,18 @@
   /* the endless drill: fresh questions every time, checked as you type, eight of the last answers shown as dots */
   function quick(host, t, refresh) {
     const gen = EL.gens[t.id];
-    let seed = (Date.now() % 1e9) | 0, q = null, s0 = 0, tries = 0;
+    let seed = (Date.now() % 1e9) | 0, q = null, s0 = 0, tries = 0, ctl = null;
+    /* A Level: worked on paper, then the student says whether they got it */
+    const self = EL.selfOnly(t.b), boxed = EL.boxed(t.b);
     EL.P.h = EL.P.h || {};
     host.innerHTML = `<div class="card prac">
       <div class="prac-top"><div class="dots" aria-hidden="true"></div><p class="prac-score">Quick practice: short questions that keep coming.</p><span class="qc-tools">${EL.tools.buttons()}</span></div>
       <div class="q-q" id="q-q"></div>
-      <form class="q-form" id="q-form" autocomplete="off"><label class="sr" for="q-in">Your answer</label><input id="q-in" class="q-in" inputmode="text" spellcheck="false" placeholder="Your answer"><button class="pill" type="submit">Check</button></form>
+      <form class="q-form" id="q-form" autocomplete="off"${self ? ' hidden' : ''}></form>
       <p class="q-how" id="q-how"></p><div class="q-fb" id="q-fb" aria-live="polite"></div>
       <div class="q-sol" id="q-sol" hidden></div>
       <p class="q-go"><button type="button" class="ax-link dark" id="q-show">Show the solution ${chev}</button><button type="button" class="pill" id="q-next" hidden>Next question</button></p>
+      <p class="q-go q-self" id="q-self" hidden><span>Did you get it?</span><button type="button" class="pill" data-ok="1">I got it</button><button type="button" class="ax-link dark" data-ok="0">Not yet</button></p>
       <span class="stamp" aria-hidden="true">∎</span>
     </div>`;
     const sheet = $('.prac', host);
@@ -670,46 +677,59 @@
     const record = (ok) => { EL.record({ k: 'gen', t: t.id, s: s0 }, { got: ok ? 1 : 0, of: 1 }); dots(); refresh(); };
     function fresh() {
       s0 = seed++; q = gen(EL.rng(s0)); tries = 0; sheet.classList.remove('won');
-      $('#q-q').innerHTML = EL.mtext(q.q); $('#q-how').textContent = q.how || '';
-      $('#q-in').value = ''; $('#q-in').disabled = false; $('#q-fb').innerHTML = ''; $('#q-sol').hidden = true; $('#q-next').hidden = true; $('#q-show').hidden = false;
-      $('#q-in').focus({ preventScroll: true });
+      const row = EL.ansRow(part(), { id: 'q-in', boxed });
+      $('#q-form').innerHTML = `<label class="sr" for="q-in">Your answer</label>${row.html}<button class="pill" type="submit">Check</button>`; ctl = row.mount($('#q-form'));
+      $('#q-q').innerHTML = EL.mtext(q.q); $('#q-how').textContent = self ? 'Work it out on paper, then check it against the worked solution.' : row.kind === 'boxes' ? EL.boxHow(part()) : q.how || '';
+      $('#q-fb').innerHTML = ''; $('#q-sol').hidden = true; $('#q-next').hidden = true; $('#q-self').hidden = true; $('#q-show').hidden = false;
+      if (!self) ctl.focus();
     }
     function solution() {
       $('#q-sol').innerHTML = `<p class="sol-h">Worked solution</p>${q.sol.map((s) => `<div class="sol-l">${EL.tex(s, true)}</div>`).join('')}<p class="sol-a">Answer: ${EL.tex(q.a)}</p>`;
       $('#q-sol').hidden = false; $('#q-show').hidden = true; $('#q-next').hidden = false; $('#q-next').focus({ preventScroll: true });
     }
-    const part = () => ({ n: q.nums, e: q.expr, vars: q.vars, tol: q.tol, sf: q.sf, dp: q.dp, ord: q.ordered, diffConst: q.diffConst, q: q.q });
+    const part = () => ({ n: q.nums, e: q.expr, vars: q.vars, tol: q.tol, sf: q.sf, dp: q.dp, ord: q.ordered, diffConst: q.diffConst, q: q.q, a: q.a, how: q.how });
     $('#q-form').onsubmit = (e) => {
-      e.preventDefault(); const v = $('#q-in').value.trim(); if (!v || $('#q-in').disabled) return;
-      const ok = EL.checkPart(part(), v), why = ok ? '' : EL.diagnose(part(), v); tries++;
+      e.preventDefault(); if (ctl.locked()) return; const v = ctl.value();
+      if (!v) { if (ctl.partial()) $('#q-fb').innerHTML = '<p class="fb try">Fill in every box first.</p>'; return; }
+      const ok = EL.checkPart(part(), v), why = ok ? '' : String(EL.diagnose(part(), v) || '').replace(boxed ? /,? separated by commas/g : /$^/, ''); tries++;
       if (ok || tries >= 2) {
-        record(ok && tries === 1); $('#q-in').disabled = true;
+        record(ok && tries === 1); ctl.lock();
         if (ok && tries === 1) { sheet.classList.remove('won'); void sheet.offsetWidth; sheet.classList.add('won'); }
         $('#q-fb').innerHTML = ok ? `<p class="fb ok">${tries === 1 ? 'Right.' : 'Right on the second try, scored as a miss.'}${EL.ansNote(part(), v)}</p>` : `<p class="fb no">Not this time.${why ? ' ' + why : ''} The answer is ${EL.tex(q.a)}.</p>`;
         solution();
       } else $('#q-fb').innerHTML = `<p class="fb try">Not quite. ${why || 'Check your working.'} Try once more.</p>`;
     };
-    $('#q-show').onclick = () => { if (!$('#q-in').disabled) { record(false); $('#q-in').disabled = true; } solution(); };
+    $('#q-show').onclick = () => {
+      if (self) { solution(); $('#q-next').hidden = true; $('#q-self').hidden = false; $('#q-self .pill').focus({ preventScroll: true }); return; }
+      if (!ctl.locked()) { record(false); ctl.lock(); } solution();
+    };
+    $('#q-self').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; record(b.dataset.ok === '1'); fresh(); };
     $('#q-next').onclick = fresh;
     dots(); fresh();
   }
 
   /* ---------- router ---------- */
+  /* Past papers: how often each concept comes up in the real papers and what it is worth, with the papers and mark
+     schemes themselves (el-frequency.mjs), for IGCSE Extended, IGCSE Core or Add Maths. */
   function frequencyPage(view, course) {
-    const addMaths = course === 'am';
+    /* the course shown: the one in the link, else the student's own (IGCSE Extended, then Core, then Add Maths) */
+    const mine = (id) => !EL.my.chosen() || EL.my.has(id);
+    const c = ['ig', 'core', 'am'].includes(course) ? course : mine('ig') ? 'ig' : EL.my.has('ic') ? 'core' : EL.my.has('am') ? 'am' : 'ig';
+    const addMaths = c === 'am', core = c === 'core';
+    const tab = (id, label) => `<a class="pill${id === c ? '' : ' glass'}" href="#papers/${id}"${id === c ? ' aria-current="page"' : ''}>${label}</a>`;
     view.innerHTML = `
       <header class="cp">
-        <p class="cp-k">Cambridge IGCSE ${addMaths ? 'Additional Mathematics · 0606' : 'Mathematics · 0580'}</p>
-        <h1 class="cp-t">Past-paper frequency.</h1>
-        <p class="cp-sub">Check how important a concept is in the actual exam and how many marks it has been worth in recent years’ papers.</p>
-        <div class="cp-row"><a class="pill glass" href="#book/${addMaths ? 'am' : 'ig'}">${addMaths ? 'Back to Add Maths' : 'Back to IGCSE Mathematics'}</a></div>
+        <p class="cp-k">Cambridge IGCSE ${addMaths ? 'Additional Mathematics · 0606' : core ? 'Mathematics · 0580 Core' : 'Mathematics · 0580 Extended'}</p>
+        <h1 class="cp-t">Past papers.</h1>
+        <p class="cp-sub">See which concepts come up most and how many marks they have been worth since 2018. Open any concept for its questions in the real papers, with the mark schemes.</p>
+        <div class="cp-row pp-row"><span class="pp-tabs" role="group" aria-label="Course">${tab('ig', 'IGCSE Extended')}${tab('core', 'IGCSE Core')}${tab('am', 'Add Maths')}</span><a class="pp-sit" href="#test">Sit a past-paper style paper</a></div>
       </header>
       <section class="frequency" aria-label="Skill frequency">
         <p class="frequency-status" role="status">Loading reviewed papers…</p>
       </section>`;
     const panel = $('.frequency', view);
-    import('./el-frequency.mjs?v=9')
-      .then(({ mountFrequency }) => mountFrequency(panel, course))
+    import('./el-frequency.mjs?v=11')
+      .then(({ mountFrequency }) => mountFrequency(panel, c))
       .catch(() => {
         const status = $('.frequency-status', panel);
         if (status) status.textContent = 'The reviewed papers could not load. Reload the page to try again.';
@@ -724,7 +744,7 @@
       : ['Find your level', 'Twenty questions that adapt to you. You get a rough grade, your strongest and weakest units, and where to start.', 'Take the level test', '#test/level'];
     return `<a class="lv-home" href="${href}"><span class="lv-ic" aria-hidden="true">20</span><span class="lv-b"><span class="lv-k">${k}</span><span class="lv-t">${t}</span></span><span class="pill">${go}</span></a>`;
   }
-  const PAGE_T = { back: 'Welcome back', study: 'Study', test: 'Tests', plan: 'Plan', activity: 'Activity', courses: 'Your courses', frequency: 'Past-paper frequency' };
+  const PAGE_T = { back: 'Welcome back', study: 'Study', test: 'Tests', plan: 'Plan', activity: 'Activity', courses: 'Your courses', papers: 'Past papers' };
   /* the first time a visit reaches the home page, questions waiting on earlier lessons open first (Welcome back) */
   function welcome() {
     let shown = true; try { shown = sessionStorage.getItem('el-wb') === '1'; sessionStorage.setItem('el-wb', '1'); } catch (e) {}
@@ -737,7 +757,7 @@
     let sec = '';
     if (h[0] === 'book' && book(h[1])) bookPage(view, h[1]);
     else if (h[0] === 't' && EL.byId[h[1]]) topicPage(view, h[1], h[2]);
-    else if (h[0] === 'frequency') { sec = 'frequency'; frequencyPage(view, h[1]); }
+    else if (h[0] === 'papers' || h[0] === 'frequency') { sec = 'papers'; frequencyPage(view, h[1]); }
     else if (PAGE_T[h[0]] && EL.pages[h[0]]) { sec = h[0]; EL.pages[h[0]](view, h[1], h[2], h[3]); }
     else if (welcome()) { location.replace('#back'); return; }
     else home(view);

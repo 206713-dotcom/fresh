@@ -22,7 +22,7 @@ function load() { try { return {...blank(), ...JSON.parse(localStorage.getItem(K
 function keep() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch { /* storage unavailable */ } }
 
 /* ---------------- the local AI: this section opens once it is downloaded ---------------- */
-const engine = () => window.QuilioAI || null;
+const engine = () => window.FreshMarker || window.QuilioAI || null;   // the AI marker (../../fresh-marker.js) when it is on the page
 const marker = () => window.LocalMarker || null;
 function watchAI() {
   const A = engine();
@@ -31,12 +31,12 @@ function watchAI() {
   if (d && d.blocked) { ai = {phase: 'blocked', why: String(d.blocked).replace(/Chemistry AI/g, 'local AI')}; return; }
   A.on(s => {
     const was = ai.phase;
-    ai = s.saved || s.phase === 'ready' ? {phase: 'ready'} : {phase: s.phase, loaded: s.loaded, total: s.total, error: s.error};
+    ai = s.saved || s.phase === 'ready' ? {phase: 'ready'} : s.phase === 'blocked' ? {phase: 'blocked', why: String(A.device().blocked || '')} : {phase: s.phase, loaded: s.loaded, total: s.total, error: s.error};
     if (!box?.isConnected) return;
-    if (ai.phase === 'ready' && was !== 'ready') draw();
+    if ((ai.phase === 'ready' || ai.phase === 'blocked') && was !== ai.phase) draw();
     else if (ai.phase !== 'ready') paintLock();
   });
-  A.check().then(saved => { ai = saved ? {phase: 'ready'} : {phase: 'missing'}; if (box?.isConnected) draw(); }, () => { ai = {phase: 'missing'}; if (box?.isConnected) draw(); });
+  A.check().then(saved => { ai = saved ? {phase: 'ready'} : A.state().phase === 'blocked' ? {phase: 'blocked', why: String(A.device().blocked || '')} : {phase: 'missing'}; if (box?.isConnected) draw(); }, () => { ai = {phase: 'missing'}; if (box?.isConnected) draw(); });
 }
 // start the model (about 400 MB) when the student starts a written answer, not when the page opens: loading it takes
 // seconds, much longer without a fast graphics chip, and the page and multiple choice do not need it
@@ -195,7 +195,7 @@ function codeAndTable(code) {
 }
 
 function lockPage() {
-  const A = engine(), size = A && window.FreshAIModel?.size ? Math.round(window.FreshAIModel.size / 1e6) : 400;
+  const A = engine(), size = Math.round((A?.model?.size || window.FreshAIModel?.size || 4e8) / 1e6);
   const body = ai.phase === 'none' ? '<p>The local AI could not load on this page. Reload to try again.</p>'
     : ai.phase === 'blocked' ? `<p>${esc(ai.why)}</p><p class="gp-muted">Topic practice, Tests and the Exam desk still work on this device.</p>`
       : `<p>Guided practice uses the local AI to mark your written answers on this device. Download it once (about ${size} MB) to open this section. It stays on this device, and Chemistry and Coordinated Science use the same download.</p>
@@ -281,7 +281,7 @@ function click(e) {
   const b = e.target.closest('button, input[type=checkbox]');
   if (!b || !box.contains(b)) return;
   const a = b.dataset.gp;
-  if (a === 'dl') { const A = engine(); if (A) { A.download().then(() => A.load()).catch(() => {}); ai = {...ai, phase: 'downloading', loaded: 0, total: window.FreshAIModel?.size || 0}; paintLock(); } return; }
+  if (a === 'dl') { const A = engine(); if (A?.gate) { A.gate().open(); return; } if (A) { A.download().then(() => A.load()).catch(() => {}); ai = {...ai, phase: 'downloading', loaded: 0, total: window.FreshAIModel?.size || 0}; paintLock(); } return; }
   if (a === 'cancel') { engine()?.cancel(); return; }
   if (a === 'side') { const set = box.querySelector('.gp-set'); if (set) set.open = true; box.querySelector('#gp-side')?.scrollIntoView({block: 'start'}); return; }
   if (b.dataset.gpOpt != null && cur && !cur.done) {
@@ -333,7 +333,7 @@ async function markWritten() {
   const subject = LM.subjectOf ? (markWritten.subject ||= LM.subjectOf(T)) : undefined;
   // the local AI decides every point (this section opens only once it is downloaded); key words only stand in if it fails
   mine.busy = true; mine.result = null; draw();
-  try { mine.result = await LM.mark(w, answer, {subject, complete: A ? A.complete : undefined, reader: 'cs', aiAll: true}); }
+  try { mine.result = await LM.mark(w, answer, {subject, complete: A ? A.complete : undefined, reader: 'cs', aiAll: true, prepare: A?.reader ? A.load : null}); }
   catch { mine.result = await LM.mark(w, answer, {subject, why: ''}); }
   mine.busy = false; mine.done = true;
   record(mine.item, mine.result.score);

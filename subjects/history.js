@@ -6,7 +6,9 @@ import { paperFourModels } from './history-paper-four-models.js';
 import { skillMarking } from './history-skills-marking.js';
 import { core, depths, prescribed } from './history-content.js';
 import { modelAnswers, questions } from './history-practice.js';
-import { markHistory } from './history-marker.js?v=history-rubrics';
+import { markHistory } from './history-marker.js?v=qwen3-2';
+
+window.FreshAIGate?.essay('History', 'textarea[data-ai-answer], [data-ai-mark]');
 import { levelsFor, makeHistoryTask } from './history-mark-rubric.mjs';
 import { recallQuestions, studyTopics } from './history-study.js?v=section-filters';
 import { paperFourMocks } from './history-mocks.js?v=source-desk';
@@ -626,11 +628,14 @@ function markingPanel(draft, task) {
   status.setAttribute('role', 'status');
   const results = element('div');
   const button = action('Mark answer on this device', assess);
+  // marked by the on-device AI: locked until it is downloaded (fresh-ai-gate.js)
+  input.dataset.aiAnswer = '';
+  button.dataset.aiMark = '';
   if (!navigator.gpu) {
     button.disabled = true;
     status.textContent = 'Use the self-marking guidance on this browser. On-device marking requires WebGPU.';
   } else {
-    panel.append(element('p', 'The first mark may download a local model. Use the rubric to check the practice estimate.'));
+    panel.append(element('p', 'Marked by an AI on this device. Use the rubric to check the practice estimate.'));
   }
 
   async function assess() {
@@ -1435,7 +1440,7 @@ function renderPractice(focus) {
   mocks.addEventListener('history-open', () => {
     if (loaded) return;
     loaded = Promise.all([
-      import('./history-mock-view.js?v=source-desk'),
+      import('./history-mock-view.js?v=ai-gate'),
       import('./history-mocks.js?v=source-desk')
     ]).then(([{ renderMockExams }, { paperOneMocks, paperTwoMocks }]) => {
       const exams = [...paperOneMocks, ...paperTwoMocks, ...(state.course.route === '3' ? [] : paperFourMocks)];

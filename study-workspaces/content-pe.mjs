@@ -1,10 +1,10 @@
 export const pe = {
-  code: 'Physical Education · 0413', title: 'Performance workshop', home: '../subjects/physical-education.html',
+  code: 'Physical Education · AQA 8582', title: 'Performance workshop', home: '../subjects/physical-education/index.html',
   intro: 'Analyse a movement, plan training or decide what a test result actually shows.',
-  resume: '../subjects/physical-education/studio.html#review', exam: '../subjects/physical-education/mock.html',
+  resume: '../subjects/physical-education/index.html#/review', exam: '../subjects/physical-education/index.html#/mock',
   resources: [
-    ['Theory and diagrams','../subjects/physical-education/learn.html'], ['Coursework planner','../subjects/physical-education/coursework.html'],
-    ['Performance Lab','../subjects/physical-education/studio.html']
+    ['Topics and notes','../subjects/physical-education/index.html#/p1'], ['Exam guide and NEA','../subjects/physical-education/index.html#/guide'],
+    ['Formulas and data','../subjects/physical-education/index.html#/formulas']
   ],
   groups: [
     { id:'movement', title:'Movement analysis', tool:'movement', intro:'Pause at each phase and compare the joint positions in the two schematic traces.' },
@@ -30,8 +30,13 @@ export const pe = {
         ['Arousal','A normally accurate archer rushes before competition. Consider a pre-shot routine and how the coach might tell whether it helps.'],
         ['Participation','Students miss training because they cannot get home. Compare moving the time with arranging transport. Which evidence will tell the club whether either change improved access?']
       ], prompt:'Choose one athlete or club. Explain what you would try first and name the evidence that could change your decision.' },
-    { id:'coursework', title:'Coursework comparison and trends', tool:'pe-coursework', intro:'Compare two plans against the selected year’s categories, then look at repeated measurements.' },
-    { id:'mock', title:'Paper 1 coverage and follow-ups', tool:'pe-mock', intro:'See which lessons and skills each mock tests. Move directly to practice for the skills you want to improve.' },
+    { id:'nea', title:'NEA: analyse and evaluate a performance', intro:'Plan the written part of the AQA non-exam assessment for one of your activities.',
+      notes:[
+        ['Strengths and weaknesses','Pick two strengths and two weaknesses from your own performance. Link each one to theory: a component of fitness, a skill, or a psychological factor.'],
+        ['Evidence','Back each point with evidence: a fitness test result, match statistics, or feedback from a coach or teammate.'],
+        ['Action plan','For one weakness, plan a training method with the principles of training (SPORT and FITT), a timescale and a way to measure improvement.']
+      ], prompt:'Name your activity, one weakness and the evidence for it. Then write the first step of your action plan.' },
+    { id:'mock', title:'AQA mock papers', tool:'pe-mock', intro:'A new 78-mark Paper 1 or Paper 2 mock each time, marked with the mark scheme.' },
     { id:'atlas', title:'Diagram atlas', tool:'atlas', intro:'Review a diagram, hide its labels, and check the answer from memory.' }
   ]
 };

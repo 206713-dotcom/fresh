@@ -1,7 +1,5 @@
 import { el, label, button, select, input, link, table, details, status } from './dom.mjs';
 import { get, write, key } from './storage.mjs';
-import { sets } from '../subjects/physical-education/mock-data.mjs';
-import { units } from '../subjects/physical-education/question-bank.mjs';
 
 const ns = 'http://www.w3.org/2000/svg';
 function svg(tag, attrs) {
@@ -196,27 +194,9 @@ function coursework({mount}) {
   mount.append(el('h3','Repeat measurements'),label('Activity measurements',pick),output);
 }
 function mocks({mount}) {
-  const picker=select(Object.entries(sets).map(([id,{label}])=>[id,label]));
-  const output=el('div');
-  function render() {
-    const set=sets[picker.value];
-    const list=el('ul');
-    const last=get('fresh:pe:paper1:'+picker.value,{});
-    const rows=set.questions.map((question,index)=>[String(index+1),units[question.unit].title,question.skill,String(question.points.length)]);
-    set.questions.forEach((question,index)=>{
-      const category=last?.feedback?.[index];
-      if (!category) return;
-      const row=el('li');
-      const href={calculation:'?subject=pe#data',concept:'../subjects/physical-education/learn.html#lesson-'+(question.unit+1)}[category]||
-        '../subjects/physical-education/written.html?lesson='+question.unit;
-      row.append(link('Question '+(index+1)+' · '+question.skill,href));
-      list.append(row);
-    });
-    output.replaceChildren(table([['Question','Lesson','Skill','Marks'],...rows]),
-      link('Open this practice set','../subjects/physical-education/mock.html?set='+picker.value,'sw-button'));
-    if (list.childElementCount) output.append(el('h4','Drills from your recent feedback'),list);
-  }
-  picker.addEventListener('change',render);render();mount.append(label('Practice set',picker),output);
+  const last=(get('fresh:pe:aqa:mocks',[])||[]).slice(-1)[0];
+  mount.append(el('p',last?'Your last mock: '+last.score+'/'+last.of+'.':'No mock taken yet.'),
+    link('Open the mock papers','../subjects/physical-education/index.html#/mock','sw-button'));
 }
 const diagrams={
   Joint:['Bone','Cartilage','Synovial fluid','Ligament'],

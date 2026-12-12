@@ -27,7 +27,14 @@
   function frame(root, title, note) { root.className = 'fig'; root.innerHTML = `<div class="fig-head"><h3>${title}</h3><span class="live-dot">Live</span></div><div class="fig-body"></div>${note ? `<p class="fig-note">${note}</p>` : ''}`; return root.querySelector('.fig-body'); }
   const id = p => `bm${++uid}-${p}`;
   const slider = (label, min, max, step, val, key) => { const i = id(key); return `<label for="${i}"><span>${label} <b data-out="${key}"></b></span><input id="${i}" data-k="${key}" type="range" min="${min}" max="${max}" step="${step}" value="${val}"></label>`; };
-  const seg = (items, on, key) => `<div class="seg" role="group" data-seg="${key}">${items.map(([v, t]) => `<button type="button" data-v="${v}" class="${String(v) === String(on) ? 'is-on' : ''}">${t}</button>`).join('')}</div>`;
+  /* Which button in a group is the selected one. It compares the button's own value with the model's state, so the
+     pill follows what the model is doing rather than where the button sits in the markup, and a group cannot read
+     inverted however its options are ordered. */
+  const segOn = (value, state) => String(value) === String(state);
+  const seg = (items, on, key) => `<div class="seg" role="group" data-seg="${key}">${items.map(([v, t]) => `<button type="button" data-v="${v}" class="${segOn(v, on) ? 'is-on' : ''}">${t}</button>`).join('')}</div>`;
+  /* A seg with a visible name of its own: the buttons are a group, so the name goes on the group rather than on
+     a <label>, which would only reach the first button. */
+  const pick = (label, items, on, key) => { const lid = id('l' + key); return `<div class="cf-field"><span class="cf-flab" id="${lid}">${label}</span><div class="seg" role="group" aria-labelledby="${lid}" data-seg="${key}">${items.map(([v, t]) => `<button type="button" data-v="${v}" class="${segOn(v, on) ? 'is-on' : ''}">${t}</button>`).join('')}</div></div>`; };
   function wire(body, state, ui, L) {
     body.addEventListener('input', e => { const k = e.target.dataset.k; if (!k) return; state[k] = +e.target.value; ui(); L.poke(); });
     body.addEventListener('click', e => { const b = e.target.closest('[data-seg] button'); if (!b) return; const s = b.parentElement; [...s.children].forEach(c => c.classList.toggle('is-on', c === b)); state[s.dataset.seg] = isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v; ui(); L.poke(); });
@@ -46,6 +53,8 @@
     return { X, Y };
   }
   function txt(g, s, x, y, col = C.ink, px = 13, al = 'left', w = 500) { g.fillStyle = col; g.font = `${w} ${px}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y); }
+  /* A value label that may sit over a line: the canvas colour behind the glyphs keeps it readable. */
+  function txtOn(g, s, x, y, col, px, al = 'center', w = 700) { g.save(); g.font = `${w} ${px}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.lineWidth = 3.4; g.lineJoin = 'round'; g.strokeStyle = C.surface; g.strokeText(s, x, y); g.fillStyle = col; g.fillText(s, x, y); g.restore(); }
   function ln(g, P, x1, y1, x2, y2, col, w = 3, dash) { g.save(); g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; if (dash) g.setLineDash(dash); g.beginPath(); g.moveTo(P.X(x1), P.Y(y1)); g.lineTo(P.X(x2), P.Y(y2)); g.stroke(); g.restore(); }
   function dot(g, P, x, y, col = C.gold, r = 5) { const px = P.X(x), py = P.Y(y); g.save(); g.globalAlpha = 0.16; g.fillStyle = col; g.beginPath(); g.arc(px, py, r * 2.3, 0, TAU); g.fill(); g.restore(); g.fillStyle = C.surface; g.beginPath(); g.arc(px, py, r + 2, 0, TAU); g.fill(); g.fillStyle = col; g.beginPath(); g.arc(px, py, r, 0, TAU); g.fill(); }
   function bar(g, x, y0, y1, w, col, a = 1, r = 6) { const top = Math.min(y0, y1), hh = Math.abs(y1 - y0); g.save(); g.globalAlpha = a; g.fillStyle = col; g.beginPath(); g.roundRect ? g.roundRect(x - w / 2, top, w, Math.max(1, hh), r) : g.rect(x - w / 2, top, w, hh); g.fill(); g.restore(); }
@@ -106,23 +115,69 @@
   };
 
   /* ---------- 4. cash-flow forecast ---------- */
+  const CF_LABELS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+  /* The rows behind the chart, in pounds, with no canvas: cash sales arrive at once, credit sales after the
+     collection period, materials after the supplier's period, and the machine in the month it is paid for. */
+  function cfRows(s) {
+    let bal = s.open;
+    return CF_LABELS.map((label, i) => {
+      const m = i + 1;
+      const cash = s.sales * (1 - s.credit / 100), credit = s.sales * s.credit / 100;
+      const inflow = cash + (m - s.coll >= 1 ? credit : 0);
+      const materials = m - s.supp >= 1 ? s.mat : 0;
+      const equipment = s.kit && s.eqM === m ? s.eq : 0;
+      const outflow = materials + s.run + equipment;
+      const open = bal; bal = open + inflow - outflow;
+      return { m: label, n: m, open, inflow, outflow, net: inflow - outflow, close: bal, materials, equipment };
+    });
+  }
+  /* The machine's two settings are read into its label and its pill, never the other way round: change the price,
+     the month or the on/off state and ui() rebuilds both from S. */
   M.cashFlow = function (root) {
-    const body = frame(root, 'Cash-flow forecast', 'Closing balance = opening balance + cash in − cash out, and each month’s closing balance is the next month’s opening balance. Giving customers credit delays the cash in.');
-    const S = { open: 2000, sales: 6000, credit: 50, costs: 5200, kit: 1 };
-    body.innerHTML = `<div class="fig-split"><canvas></canvas><div class="ctl">${slider('Opening balance', 0, 6000, 250, 2000, 'open')}${slider('Sales each month', 2000, 10000, 250, 6000, 'sales')}${slider('Sales paid a month later', 0, 100, 10, 50, 'credit')}${slider('Cash out each month', 2000, 9000, 100, 5200, 'costs')}${seg([[1, 'Buy a £4,000 machine in month 2'], [0, 'No machine']], 1, 'kit')}<div class="read"></div></div></div>`;
-    const c = body.querySelector('canvas'), { g, w, h } = cv(c, 340), read = body.querySelector('.read'), sh = [0, 0, 0, 0, 0, 0];
-    const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
-    const rows = () => { let bal = S.open; return MON.map((m, i) => { const cin = S.sales * (1 - S.credit / 100) + (i ? S.sales * S.credit / 100 : 0), cout = S.costs + (S.kit && i === 1 ? 4000 : 0), o = bal; bal = o + cin - cout; return { m, o, cin, cout, net: cin - cout, close: bal }; }); };
-    function ui() { out(body, 'open', money(S.open)); out(body, 'sales', money(S.sales)); out(body, 'credit', S.credit + '%'); out(body, 'costs', money(S.costs)); const R = rows(), low = R.reduce((a, r) => r.close < a.close ? r : a, R[0]);
-      read.innerHTML = `<span>Lowest closing balance</span><span class="big" style="color:${low.close < 0 ? C.red : 'inherit'}">${money(low.close)}</span><span>${low.close < 0 ? `In <b>${low.m}</b> the business would need an <b>overdraft</b> of ${money(-low.close)}. It could chase customers to pay sooner, delay paying suppliers or lease the machine instead.` : 'The balance stays positive all six months.'}</span><span><b>June closing balance:</b> ${money(R[5].close)}</span>`; }
-    const L = loop(c, dt => { const R = rows(); g.clearRect(0, 0, w, h); const pad = { l: 56, r: 14, t: 20, b: 34 }, lo = -10000, hi = 12000, Y = v => pad.t + (hi - v) / (hi - lo) * (h - pad.t - pad.b), cw = (w - pad.l - pad.r) / 6;
+    const body = frame(root, 'Cash-flow forecast', 'Closing balance = opening balance + cash in − cash out, and each month’s closing balance is the next month’s opening balance. Giving customers credit delays the cash in, and paying suppliers later holds it back a while longer.');
+    const S = { open: 2000, sales: 6000, credit: 50, coll: 1, mat: 3000, supp: 0, run: 2200, kit: 1, eq: 4000, eqM: 2 };
+    const machine = () => S.eq > 0 ? `Buy a ${money(S.eq)} machine in month ${S.eqM}` : `Buy the machine in month ${S.eqM}`;
+    body.innerHTML = `<div class="fig-split"><canvas></canvas><div class="ctl">
+        ${slider('Opening balance', 0, 6000, 250, S.open, 'open')}
+        ${slider('Sales each month', 2000, 10000, 250, S.sales, 'sales')}
+        ${slider('Sales paid on credit', 0, 100, 10, S.credit, 'credit')}
+        ${pick('Credit customers pay after', [[1, '1 month'], [2, '2 months'], [3, '3 months']], S.coll, 'coll')}
+        ${slider('Materials each month', 0, 9000, 250, S.mat, 'mat')}
+        ${pick('Materials paid for after', [[0, 'Straight away'], [1, '1 month'], [2, '2 months']], S.supp, 'supp')}
+        ${slider('Running costs each month', 0, 9000, 250, S.run, 'run')}
+        ${slider('Machine price', 0, 40000, 500, S.eq, 'eq')}
+        ${pick('Machine paid in', [[1, 'M1'], [2, 'M2'], [3, 'M3'], [4, 'M4'], [5, 'M5'], [6, 'M6']], S.eqM, 'eqM')}
+        ${seg([[1, machine()], [0, 'No machine']], S.kit, 'kit')}
+        <div class="read"></div></div></div>`;
+    const c = body.querySelector('canvas'), read = body.querySelector('.read');
+    /* Beside the chart the control rail is tall (ten controls), so the chart grows to fill its column instead of
+       leaving half the panel empty; stacked on a phone it keeps its own height. */
+    const rail = body.querySelector('.ctl');
+    const ch = (body.clientWidth || 0) > 700 ? Math.max(340, Math.min(620, rail.offsetHeight - 64)) : 340;
+    const { g, w, h } = cv(c, ch);
+    const sh = [0, 0, 0, 0, 0, 0];
+    const MON = CF_LABELS;
+    function ui() {
+      out(body, 'open', money(S.open)); out(body, 'sales', money(S.sales)); out(body, 'credit', S.credit + '%');
+      out(body, 'mat', money(S.mat)); out(body, 'run', money(S.run)); out(body, 'eq', money(S.eq));
+      /* One rule for every group, read from S on every render: the selected option is the one the model is using,
+         so the control cannot disagree with the table of figures, the bars or the sentence. */
+      body.querySelectorAll('[data-seg]').forEach(group => {
+        const val = S[group.dataset.seg];
+        [...group.querySelectorAll('button')].forEach(b => b.classList.toggle('is-on', segOn(b.dataset.v, val)));
+      });
+      const buy = body.querySelector('[data-seg="kit"] button[data-v="1"]'); if (buy) buy.textContent = machine();
+      const R = cfRows(S), low = R.reduce((a, r) => r.close < a.close ? r : a, R[0]);
+      read.innerHTML = `<span>Lowest closing balance</span><span class="big" style="color:${low.close < 0 ? C.red : 'inherit'}">${money(low.close)}</span><span>${low.close < 0 ? `In <b>${low.m}</b> the business would need an <b>overdraft</b> of ${money(-low.close)}. It could chase customers to pay sooner, delay paying suppliers or lease the machine instead.` : 'The balance stays positive all six months.'}</span><span><b>June closing balance:</b> ${money(R[5].close)}</span>`;
+    }
+    const L = loop(c, dt => { const R = cfRows(S); g.clearRect(0, 0, w, h); const pad = { l: 56, r: 14, t: 20, b: 34 }, lo = -10000, hi = 12000, Y = v => pad.t + (hi - v) / (hi - lo) * (h - pad.t - pad.b), cw = (w - pad.l - pad.r) / 6;
       [-10000, -5000, 0, 5000, 10000].forEach(v => { g.strokeStyle = v ? C.line : C.ink2; g.lineWidth = v ? 1 : 1.6; g.beginPath(); g.moveTo(pad.l, Y(v)); g.lineTo(w - pad.r, Y(v)); g.stroke(); txt(g, (v < 0 ? '−' : '') + '£' + Math.abs(v / 1000) + 'k', pad.l - 8, Y(v), C.ink3, 11, 'right'); });
       const small = w < 480;
       R.forEach((r, i) => { sh[i] += (r.close - sh[i]) * cl(dt * 7); const x = pad.l + cw * (i + 0.5), v = cl(sh[i], lo, hi); bar(g, x, Y(0), Y(v), cw * 0.5, v < 0 ? C.red : C.g, 0.9, 5); txt(g, r.m, x, h - 16, C.ink2, 12, 'center', 600);
         /* On a phone the six balances are wider than their column: stagger alternate labels. */
         const off = v < 0 ? (small ? (i % 2 ? 40 : 10) : 12) : 12;
         txt(g, money(Math.round(sh[i] / 10) * 10), x, v < 0 ? Y(v) + off : Y(v) - off, v < 0 ? C.red : C.ink, small ? 10.5 : 11.5, 'center', 700);
-        if (S.kit && i === 1) txt(g, 'machine', x, Y(hi) + 6, C.p, 11, 'center', 700); }); });
+        if (r.equipment > 0) txt(g, 'machine', x, cl(v < 0 ? Y(v) + off + 16 : Y(v) - off - 16, 10, h - 6), C.p, 11, 'center', 700); }); });
     wire(body, S, ui, L); ui();
   };
 
@@ -220,7 +275,144 @@
     wire(body, S, ui, L); ui();
   };
 
+  /* ---------- 10. six-month cash-flow forecast — RETIRED ---------- */
+  /* Retired: model 4, Cash-flow forecast, is now the single cash-flow entry and carries everything this one had
+     (cash and credit sales, the collection period, the supplier period, materials and running costs, the machine's
+     price and the month it is paid in). The code is kept, and kept working through Models.cashForecastRows, so the
+     table, the caption and the sentence can be revived without rewriting them. Nothing mounts it: it is in neither
+     MAP nor NAMES. */
+  /* Every row is per month. A credit sale made in month m is received in month m + coll, and a purchase made in
+     month m is paid in month m + supp. Nothing was sold or bought before month 1, so the first receipt lands in
+     month 1 + coll and the first supplier payment in month 1 + supp: the lag really does hold the cash back. */
+  const CF_MONTHS = 6;
+  function cashRows(s) {
+    const rows = []; let bal = s.open;
+    for (let m = 1; m <= CF_MONTHS; m++) {
+      const inflow = s.cash + (m - s.coll >= 1 ? s.credit : 0);
+      const outflow = (m - s.supp >= 1 ? s.mat : 0) + s.run + (s.eqM === m ? s.eq : 0);
+      const open = bal; bal = open + inflow - outflow;
+      rows.push({ m, inflow, outflow, net: inflow - outflow, open, close: bal });
+    }
+    return rows;
+  }
+  /* The same business as model 4, run month by month in a table and a line: cash sales arrive at once, credit
+     sales arrive after the collection period, suppliers are paid after their own period, and one piece of
+     equipment is paid for in a single month. A profitable business can still empty its bank account. */
+  M.cashForecast = function (root) {
+    const body = frame(root, 'Six-month cash-flow forecast', 'Closing balance = opening balance + cash in − cash out, and each month’s closing balance opens the next. A credit sale is not cash until the customer pays, so when the cash arrives matters as much as how much was sold. <span data-cf-late></span>');
+    const S = { cash: 8000, credit: 12000, coll: 2, supp: 1, mat: 9000, run: 6000, eq: 15000, eqM: 2, open: 10000 };
+    const MON = CF_MONTHS, forecast = cashRows;
+    const patch = p => Object.assign({}, S, p);
+    const months = a => a.length === 1 ? `month ${a[0]}` : `months ${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
+    const FLAG = '<i class="cf-flag" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1 11.6 10.9H.4z" fill="currentColor"/><path d="M6 4.4v2.9" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><circle cx="6" cy="9.1" r=".85" fill="#fff"/></svg></i>';
+    const cells = k => [1, 2, 3, 4, 5, 6].map(i => `<td data-cell="${k}${i}"></td>`).join('');
+    body.innerHTML = `<div class="ctl cf-ctl">
+        <div class="cf-set"><p class="cf-grp">Sales each month</p>
+          ${slider('Cash sales', 0, 20000, 500, S.cash, 'cash')}
+          ${slider('Credit sales', 0, 30000, 500, S.credit, 'credit')}</div>
+        <div class="cf-set"><p class="cf-grp">When the cash moves</p>
+          ${pick('Credit customers pay after', [[1, '1 month'], [2, '2 months'], [3, '3 months']], S.coll, 'coll')}
+          ${pick('Materials paid for after', [[0, '0 months'], [1, '1 month'], [2, '2 months']], S.supp, 'supp')}</div>
+        <div class="cf-set"><p class="cf-grp">Costs each month</p>
+          ${slider('Materials purchases', 0, 25000, 500, S.mat, 'mat')}
+          ${slider('Running costs', 0, 15000, 250, S.run, 'run')}</div>
+        <div class="cf-set"><p class="cf-grp">One-off purchase</p>
+          ${slider('Equipment', 0, 40000, 500, S.eq, 'eq')}
+          ${pick('Paid in', [[1, 'M1'], [2, 'M2'], [3, 'M3'], [4, 'M4'], [5, 'M5'], [6, 'M6']], S.eqM, 'eqM')}</div>
+        <div class="cf-set"><p class="cf-grp">Starting point</p>
+          ${slider('Opening balance', 0, 40000, 500, S.open, 'open')}</div>
+      </div>
+      <div class="cf-scroll" role="region" aria-label="Cash-flow forecast, months 1 to 6" tabindex="0">
+        <table class="cf-table">
+          <caption class="sr">Six-month cash-flow forecast, in pounds per month</caption>
+          <thead><tr><th scope="col">£ per month</th>${[1, 2, 3, 4, 5, 6].map(m => `<th scope="col">Month ${m}</th>`).join('')}</tr></thead>
+          <tbody>
+            <tr class="cf-in"><th scope="row">Inflows</th>${cells('in')}</tr>
+            <tr class="cf-out"><th scope="row">Outflows</th>${cells('out')}</tr>
+            <tr class="cf-net"><th scope="row">Net cash flow</th>${cells('net')}</tr>
+            <tr class="cf-open"><th scope="row">Opening balance</th>${cells('op')}</tr>
+            <tr class="cf-close"><th scope="row">Closing balance</th>${[1, 2, 3, 4, 5, 6].map(m => `<td data-neg="${m}">${FLAG}<span data-cell="cl${m}"></span></td>`).join('')}</tr>
+          </tbody>
+        </table>
+      </div>
+      <canvas></canvas>
+      <p class="cf-say" role="status" aria-live="polite"></p>`;
+    const c = body.querySelector('canvas'), { g, w, h } = cv(c, (c.parentElement.clientWidth || 600) > 520 ? 272 : 224), say = body.querySelector('.cf-say');
+    const put = (k, v) => { const el = body.querySelector(`[data-cell="${k}"]`); if (el) el.textContent = v; };
+    const sh = { v: forecast(S).map(r => r.close) };
+
+    /* One sentence, chosen from the numbers: take the equipment away, then shorten the collection period, and see
+       whether the first negative month would still have gone negative. Whichever removal fixes it is the cause. */
+    function verdict(rows) {
+      const at = rows.findIndex(r => r.close < 0);
+      if (at < 0) { const low = rows.reduce((a, r) => r.close < a.close ? r : a, rows[0]); return `Cash stays positive all six months; the tightest month is month ${low.m} at ${money(low.close)}.`; }
+      const n = at + 1, slow = S.coll > 1 && S.credit > 0 && n > 1;
+      const eqBlame = S.eq > 0 && forecast(patch({ eq: 0 }))[at].close >= 0;
+      const lagBlame = slow && forecast(patch({ coll: 1 }))[at].close >= 0;
+      let why;
+      if (eqBlame && lagBlame) why = `you paid for the equipment in month ${S.eqM} before your credit customers had paid you`;
+      else if (eqBlame) why = `the equipment purchase in month ${S.eqM} took more cash out than that month’s trading brought in`;
+      else if (lagBlame) why = `your credit customers take ${S.coll} months to pay, so the cash from those sales had not arrived by month ${n}`;
+      else if (slow && S.eq > 0) why = `the equipment purchase in month ${S.eqM} and the ${S.coll}-month wait for credit customers together`;
+      else if (slow) why = `your credit customers take ${S.coll} months to pay, so the cash from those sales had not arrived by month ${n}`;
+      else why = 'payments to suppliers and running costs came to more than the cash that came in';
+      return `Cash runs out in month ${n}: ${why}.`;
+    }
+    /* A receipt that lands after month 6 must never vanish silently: say how much it is and when it lands. */
+    function lateText() {
+      if (S.credit <= 0) return '';
+      const made = []; for (let m = 1; m <= MON; m++) if (m + S.coll > MON) made.push(m);
+      if (!made.length) return `All ${money(S.credit * MON)} of credit sales is collected inside the six months.`;
+      return `${money(S.credit * made.length)} of credit sales (made in ${months(made)}) lands in ${months(made.map(m => m + S.coll))}, after this forecast ends.`;
+    }
+    function ui() {
+      out(body, 'cash', money(S.cash)); out(body, 'credit', money(S.credit)); out(body, 'mat', money(S.mat));
+      out(body, 'run', money(S.run)); out(body, 'eq', money(S.eq)); out(body, 'open', money(S.open));
+      const rows = forecast(S);
+      rows.forEach((r, i) => { const m = i + 1, neg = r.close < 0;
+        put('in' + m, money(r.inflow)); put('out' + m, money(r.outflow)); put('net' + m, money(r.net)); put('op' + m, money(r.open)); put('cl' + m, money(r.close));
+        const netTd = body.querySelector(`[data-cell="net${m}"]`), closeTd = body.querySelector(`[data-neg="${m}"]`);
+        if (netTd) netTd.classList.toggle('is-neg', r.net < 0);
+        if (closeTd) closeTd.classList.toggle('is-neg', neg); });
+      say.textContent = verdict(rows); say.classList.toggle('is-bad', rows.some(r => r.close < 0));
+      const late = root.querySelector('[data-cf-late]'); if (late) late.textContent = lateText();
+      /* The number beside each slider is the value a screen reader should hear, not a bare 0–20000 position. */
+      body.querySelectorAll('input[type=range][data-k]').forEach(i => { const o = i.parentElement.querySelector('b'); if (o) i.setAttribute('aria-valuetext', o.textContent); });
+    }
+
+    const nice = raw => { const p = Math.pow(10, Math.floor(Math.log10(Math.max(1, raw)))), n = raw / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p; };
+    const kf = v => (v < 0 ? '−' : '') + '£' + (Math.abs(v) >= 1000 ? (Math.abs(v) / 1000) + 'k' : Math.abs(v));
+    const L = loop(c, dt => {
+      const rows = forecast(S), vals = rows.map(r => r.close);
+      vals.forEach((v, i) => { sh.v[i] += (v - sh.v[i]) * cl(dt * 7); });
+      const small = w < 480;
+      /* The scale covers the drawn values as well as the target ones, so nothing is ever clipped mid-move. */
+      const lo0 = Math.min(0, ...vals, ...sh.v), hi0 = Math.max(0, ...vals, ...sh.v);
+      const span = Math.max(2000, hi0 - lo0), stp = nice(span / 5), lo = Math.floor(lo0 / stp) * stp, hi = Math.ceil(hi0 / stp) * stp;
+      const pad = { l: small ? 44 : 54, r: small ? 12 : 20, t: 20, b: small ? 42 : 48 }, cw = (w - pad.l - pad.r) / MON;
+      const X = m => pad.l + (m - 0.5) * cw, Y = v => h - pad.b - (v - lo) / (hi - lo) * (h - pad.t - pad.b), P = { X, Y };
+      g.clearRect(0, 0, w, h);
+      for (let v = lo; v <= hi + 1e-6; v += stp) { if (Math.abs(v) > 1e-6) { g.save(); g.strokeStyle = C.line; g.lineWidth = 1; g.beginPath(); g.moveTo(pad.l, Y(v)); g.lineTo(w - pad.r, Y(v)); g.stroke(); g.restore(); } txt(g, kf(v), pad.l - 8, Y(v), C.ink3, small ? 10 : 11, 'right'); }
+      const zy = Y(0), below = zy < h - pad.b - 1;
+      const path = () => { g.beginPath(); rows.forEach((r, i) => { i ? g.lineTo(X(r.m), Y(sh.v[i])) : g.moveTo(X(r.m), Y(sh.v[i])); }); };
+      if (below) { g.save(); g.beginPath(); g.rect(pad.l, zy, w - pad.l - pad.r, h - pad.b - zy); g.clip();
+        g.beginPath(); g.moveTo(X(1), zy); rows.forEach((r, i) => g.lineTo(X(r.m), Y(sh.v[i]))); g.lineTo(X(MON), zy); g.closePath();
+        g.globalAlpha = 0.14; g.fillStyle = C.red; g.fill(); g.restore(); }
+      ln(g, P, 0.5, 0, MON + 0.5, 0, C.ink2, 1.6);
+      g.save(); g.lineJoin = 'round'; g.lineCap = 'round'; g.lineWidth = 3.2; g.strokeStyle = C.g; path(); g.stroke(); g.restore();
+      if (below) { g.save(); g.beginPath(); g.rect(pad.l, zy, w - pad.l - pad.r, h - pad.b - zy); g.clip(); g.lineJoin = 'round'; g.lineCap = 'round'; g.lineWidth = 3.2; g.strokeStyle = C.red; path(); g.stroke(); g.restore(); }
+      rows.forEach((r, i) => { const v = sh.v[i], neg = v < 0, x = X(r.m), y = Y(v);
+        dot(g, P, r.m, v, neg ? C.red : C.g, small ? 4 : 5);
+        txtOn(g, money(Math.round(v)), x, cl(neg ? y + 15 : y - 14, 10, h - 24), neg ? C.red : C.ink, small ? 10.5 : 11.5);
+        txt(g, small ? 'M' + r.m : 'Month ' + r.m, x, h - 9, C.ink2, small ? 10 : 11.5, 'center', 600); });
+    });
+    root.insertAdjacentHTML('beforeend', '<p class="fig-note cf-try"><b>Try this:</b> set the credit customers to pay after 3 months and the same dip gets deeper and is still there in month 6; or set the equipment purchase to 0 and the balance stays positive all six months.</p>');
+    wire(body, S, ui, L); ui();
+  };
+
   /* ---------- which models belong to which lessons ---------- */
+  /* cashForecast is retired (see model 10): it stays in the file but is in neither list, so the models page offers
+     one cash-flow model and the live total counts it once. */
   const MAP = { 'l1-1': ['addedValue'], 'l3-3': ['plc'], 'l4-3': ['breakEven', 'scale'], 'l5-2': ['cashFlow'], 'l5-3': ['income'], 'l5-4': ['ratios'], 'l6-1': ['cycle'], 'l6-2': ['exchange'] };
   const NAMES = { addedValue: 'Added value', breakEven: 'Break-even chart', scale: 'Economies and diseconomies of scale', cashFlow: 'Cash-flow forecast', income: 'Income statement', ratios: 'Ratio analysis', plc: 'The product life cycle', cycle: 'The business cycle', exchange: 'Exchange rates and trade' };
   window.Models = {
@@ -245,6 +437,11 @@
       ro.observe(el); kills.add(() => { clearTimeout(timer); ro.disconnect(); });
     },
     clear() { kills.forEach(k => { try { k(); } catch (e) { } }); kills.clear(); },
+    /* The two cash-flow models without the canvas, so a test can check their rows without a browser. */
+    cashFlowRows: cfRows,
+    cashForecastRows: cashRows,
+    /* The rule every group's selected pill is built from, exported so a test can pin it. */
+    segOn,
     _map: MAP,
   };
 })();

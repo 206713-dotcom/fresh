@@ -199,7 +199,7 @@
   const AO_META = [{ key: 'ao1', name: 'Knowledge', desc: 'Vocabulary and definitions' }, { key: 'ao2', name: 'Application', desc: 'Case study integration' }, { key: 'ao3', name: 'Analysis', desc: 'Causal chains of reasoning' }, { key: 'ao4', name: 'Evaluation', desc: 'Justified recommendations' }];
   const RECORD_FIELDS = ['studentAnswer', 'answer', 'questionTitle', 'question', 'prompt', 'result', 'totalScore', 'aoBreakdown', 'maxMarks', 'marks', 'wordCount', 'timeSpentSeconds'];
   /* keys that hold question banks or settings, not answers (the old dashboard counted some of them by mistake) */
-  const NOT_ANSWERS = /^ecbiz_(mcq_review|mcq_wrong|boss_wrong_questions|question_flags|flagged_question_ids|quickquiz_state|challenge_history|finance_exam_draft|recall_ratings|claimed_achievements|avatar_customization|bookmarked_questions|boss_filters|mocks_results)$/;
+  const NOT_ANSWERS = /^ecbiz_(mcq_review|mcq_wrong|mcq_completed|mcq_correct|mcq_acc_answered|mcq_acc_correct|mcq_by_source|mcq_migrated_v1|mcq_migrated_v2|boss_wrong_questions|question_flags|flagged_question_ids|quickquiz_state|challenge_history|finance_exam_draft|recall_ratings|claimed_achievements|avatar_customization|bookmarked_questions|boss_filters|mocks_results)$/;
   const looksLikeRecord = v => isObj(v) && RECORD_FIELDS.some(f => has(v, f));
   const parseV = raw => { try { return JSON.parse(raw); } catch (e) { return raw; } };
   function normalise(raw, sourceKey) {
@@ -229,7 +229,7 @@
         const tryRecord = (item, src) => { if (!looksLikeRecord(item)) return; const rec = normalise(item, src), d = 'r:' + (rec.id || (rec.questionId + '|' + rec.timestamp) || src); if (has(seen, d)) return; seen[d] = 1; records.push(rec); added++; };
         if (Array.isArray(value)) value.forEach(it => tryRecord(it, key)); else if (looksLikeRecord(value)) tryRecord(value, key); else if (isObj(value)) Object.keys(value).forEach(k => { if (looksLikeRecord(value[k])) tryRecord(value[k], k); });
         if (added > 0 && /submission|result|response/i.test(key) && submissionKeys.indexOf(key) < 0) submissionKeys.push(key);
-        if (added === 0 && /answer|draft/i.test(key)) { if (Array.isArray(value)) value.forEach(it => addDraft(it, key)); else if (isObj(value)) Object.keys(value).forEach(k => addDraft(value[k], k)); else addDraft(value, key); }
+        if (added === 0 && /answer|draft/i.test(key)) { if (Array.isArray(value)) value.forEach(it => addDraft(it, key)); else if (isObj(value)) Object.keys(value).forEach(k => addDraft(value[k], k)); else if (typeof value === 'string') addDraft(value, key); }
       }
     } catch (e) { }
     const W = N.get('biz.written', {}) || {};
@@ -243,12 +243,12 @@
     return { records, drafts, ratings, submissionKeys };
   }
   function siteNumbers() {
-    const done = N.get('biz.done', []) || [], stats = N.get('biz.stats', { c: 0, cr: 0 }) || {}, syl = N.get('biz.syl', []) || [];
+    const done = N.get('biz.done', []) || [], syl = N.get('biz.syl', []) || [];
     const lessons = window.BIZ && window.BIZ.LESSONS ? window.BIZ.LESSONS.length : 24;
     let cards = { mastered: 0, learning: 0, due: 0, total: 0 };
     try { const R = N.get('biz.cards', {}) || {}, ids = Object.keys(R); if (window.FreshCards && ids.length) { const s = window.FreshCards.summary('biz.cards', ids); cards = Object.assign({ total: ids.length }, s); } } catch (e) { }
     const mocks = S.arr('mocks_results');
-    return { done: Array.isArray(done) ? done.length : 0, lessons, mcq: num(stats.c), mcqRight: num(stats.cr), syl: Array.isArray(syl) ? syl.length : 0, cards, mocks, rated: Object.keys(S.obj('subpoint_ratings_v2')).length, focus: num(S.get('completed_focus_sessions', S.get('studySessions', 0))), mcqDone: num(S.get('mcq_completed', 0)), mcqCorrect: num(S.get('mcq_correct', 0)) };
+    return { done: Array.isArray(done) ? done.length : 0, lessons, mcq: num(S.get('mcq_completed', 0)), mcqRight: num(S.get('mcq_correct', 0)), syl: Array.isArray(syl) ? syl.length : 0, cards, mocks, rated: Object.keys(S.obj('subpoint_ratings_v2')).length, focus: num(S.get('completed_focus_sessions', S.get('studySessions', 0))) };
   }
   /* Unit strength (progress.js, performance build): per unit, checklist ratings (hard 0, moderate 50, easy 100), marked
      answers and Wrong Only quiz entries are averaged, weighted by how much evidence each unit has */
@@ -359,14 +359,14 @@
         <div class="bt-actions"><button type="button" class="btn small" data-bt="csv">Download progress CSV</button>${data.submissionKeys.length ? '<button type="button" class="chip bt-danger" data-bt="clear">Clear history</button>' : ''}<a class="chip" href="#tool/checklist">Syllabus checklist ${ARROW}</a><p class="bt-err" role="alert" hidden></p></div>
         <nav class="bt-anchors" aria-label="On this page"><a href="#" data-bt-to="pg-sum">Summary</a><a href="#" data-bt-to="pg-site">Study site</a><a href="#" data-bt-to="pg-skills">Skills breakdown</a><a href="#" data-bt-to="pg-hist">Saved answers</a></nav>
         <section class="bt-stats" id="pg-sum" aria-label="Progress summary">
-          ${stat('Questions practised', recs.length, 'Across the 2, 4, 6, 8 and 12-mark tiers', '<a href="#" data-bt-to="pg-hist">Review saved answers →</a>')}
+          ${stat('Written questions practised', recs.length, 'Written 2, 4, 6, 8 and 12-mark answers only — multiple choice counts on the MCQ card', '<a href="#" data-bt-to="pg-hist">Review saved answers →</a>')}
           ${stat('Average mark', avg + '%', `${earned} / ${max} marks earned`, '<a href="#" data-bt-to="pg-skills">See marks by skill →</a>')}
           ${stat('Projected grade', grade ? grade.grade : '—', grade ? grade.label : 'Complete one question to see it', '<a href="#practice">Continue exam practice →</a>')}
           ${stat('0264 glossary mastery', `${mastered} / ${totalTerms}`, `${Math.round(mastered / totalTerms * 100)}% of the syllabus vocabulary mastered`, '<a href="#terms">Open key terms →</a>')}
         </section>
         <section class="bt-sec" id="pg-site"><h2>In the study site</h2><div class="bt-stats bt-stats-6">
           ${stat('Lessons done', `${site.done} / ${site.lessons}`, 'Marked as done in the lessons', '<a href="#business">All lessons →</a>')}
-          ${stat('Multiple choice', `${site.mcqRight} / ${site.mcq}`, `answered correctly in lessons · ${mcqAnsweredLine()}`, '<a href="#tool/drill">MCQ drill →</a>')}
+          ${stat('Multiple choice', String(site.mcq), `MCQs answered · ${mcqAnsweredLine()}`, '<a href="#tool/drill">MCQ drill →</a>')}
           ${stat('Checklist', `${site.rated} / 254`, `syllabus points rated · ${site.syl} ticked as known in lessons`, '<a href="#tool/checklist">Rate points →</a>')}
           ${stat('Flashcards', `${site.cards.mastered}`, `mastered · ${site.cards.learning || 0} learning · ${site.cards.due || 0} due`, '<a href="#flashcards">Flashcards →</a>')}
           ${stat('Mock exams', site.mocks.length, site.mocks.length ? `best ${best}% · last ${dateLabel(site.mocks[0].date)}` : 'None taken yet', '<a href="#tool/mocks">Take a mock →</a>')}
@@ -495,39 +495,80 @@
   function readWrong() {
     const raw = S.get('mcq_wrong', {}), map = {};
     if (Array.isArray(raw)) { raw.forEach(id => { if (typeof id === 'string') map[id] = { id, correctDates: [], missedAt: Date.now() }; }); S.set('mcq_wrong', map); return map; }
-    if (isObj(raw)) Object.keys(raw).forEach(id => { const v = raw[id] || {}; map[id] = { id, correctDates: Array.isArray(v.correctDates) ? v.correctDates : [], missedAt: typeof v.missedAt === 'number' ? v.missedAt : Date.now() }; });
+    if (isObj(raw)) Object.keys(raw).forEach(id => { const v = raw[id] || {}; const e = { id, correctDates: Array.isArray(v.correctDates) ? v.correctDates : [], missedAt: typeof v.missedAt === 'number' ? v.missedAt : Date.now() }; if (v.source) e.source = v.source; if (isObj(v.sources)) e.sources = v.sources; map[id] = e; });
     return map;
   }
   const wrongIds = () => Object.keys(readWrong());
-  function recordIncorrect(id) { if (!id) return; const m = readWrong(); m[id] = { id, correctDates: [], missedAt: Date.now() }; S.set('mcq_wrong', m); }
+  function recordIncorrect(id, source) { if (!id) return; const m = readWrong(); const e = isObj(m[id]) ? m[id] : { id, correctDates: [] }; e.id = id; e.correctDates = []; e.missedAt = Date.now(); if (source) e.source = source; m[id] = e; S.set('mcq_wrong', m); }
   function recordCorrect(id) { const m = readWrong(), e = m[id]; if (!e) return { mastered: false, days: 0 }; const d = e.correctDates.slice(), t = localDay(); if (!d.includes(t)) d.push(t); if (d.length >= MASTERY_DAYS) { delete m[id]; S.set('mcq_wrong', m); return { mastered: true, days: d.length }; } e.correctDates = d; S.set('mcq_wrong', m); return { mastered: false, days: d.length }; }
   const bumpCompleted = () => S.set('mcq_completed', num(S.get('mcq_completed', 0)) + 1);
-  /* Correct-answer counterpart, stored the same way as ecbiz_mcq_completed.
-     Only real drill/challenge/boss answers bump it, never practice rounds, and
-     old visitors with no key simply read as zero. This is the LIFETIME count
-     shown in the answered line; it is never used for a percentage (it predates
-     the correct counter, so dividing by it lies for returning visitors). */
+  /* Correct-answer counterpart and accuracy pair. Since the one-ledger change
+     every surface writes these counters through BizMcq.record below — one call
+     per countable answer, one flag driving the lifetime correct count and the
+     accuracy pair, so they can never drift apart. These helpers stay only as
+     the fallback for a page still running an older cached tools.js. */
   const bumpCorrect = () => S.set('mcq_correct', num(S.get('mcq_correct', 0)) + 1);
-  /* Accuracy pair: the only source of the displayed percentage. Both keys are
-     written here, from one call per countable answer, so they can never drift
-     apart. Practice rounds count on both sides — a correct practice answer is a
-     real correct answer — and drill, challenge and boss battles follow the same
-     two-sided rule. Old visitors start at 0 / 0 and keep their lifetime counts. */
   const bumpAccuracy = ok => {
     S.set('mcq_acc_answered', num(S.get('mcq_acc_answered', 0)) + 1);
     if (ok) S.set('mcq_acc_correct', num(S.get('mcq_acc_correct', 0)) + 1);
   };
-  const mcqAccuracy = () => {
-    const answered = num(S.get('mcq_acc_answered', 0)), correct = num(S.get('mcq_acc_correct', 0));
-    /* No attempts in the pair means nothing to divide: show no percentage at
-       all, not 0%. The plain counts still show. */
-    if (!(answered > 0)) return '';
-    return `${Math.round(correct / answered * 100)}% accuracy (${correct}/${answered} since this update)`;
-  };
   const mcqAnsweredLine = () => {
-    const done = num(S.get('mcq_completed', 0)), correct = num(S.get('mcq_correct', 0)), acc = mcqAccuracy();
-    return `${done} answered in drills, challenges and boss battles, ${correct} correct${acc ? ' · ' + acc : ''}`;
+    const done = num(S.get('mcq_completed', 0)), correct = num(S.get('mcq_correct', 0));
+    /* One count, one percentage, both from the same two fields: correct over
+       completed, rounded. Nothing answered yet means nothing to divide — show
+       the plain count, not a fake 0%. The accuracy pair feeds nothing here. */
+    if (!(done > 0)) return `${correct} correct`;
+    return `${correct} correct, ${Math.round(correct / done * 100)}% accuracy`;
   };
+
+  /* ONE recorder for every multiple-choice answer on the site (drill, challenge,
+     boss, review, video recap, lesson quiz, quick quiz, home question, diagnostic).
+     The only place that writes the MCQ counters, so the progress card's big number
+     and grey line always move together. */
+  const BizMcq = {
+    record(rec) {
+      rec = rec || {};
+      const ok = !!rec.correct, src = String(rec.source || 'other').slice(0, 24), qid = rec.qid == null ? '' : String(rec.qid);
+      S.set('mcq_completed', num(S.get('mcq_completed', 0)) + 1);
+      if (ok) S.set('mcq_correct', num(S.get('mcq_correct', 0)) + 1);
+      S.set('mcq_acc_answered', num(S.get('mcq_acc_answered', 0)) + 1);
+      if (ok) S.set('mcq_acc_correct', num(S.get('mcq_acc_correct', 0)) + 1);
+      if (!ok && qid) {
+        const m = readWrong(), e = isObj(m[qid]) ? m[qid] : { id: qid, correctDates: [] };
+        e.id = qid; e.correctDates = []; e.missedAt = Date.now(); e.source = src;
+        const s = isObj(e.sources) ? e.sources : {}; s[src] = num(s[src]) + 1; e.sources = s;
+        m[qid] = e; S.set('mcq_wrong', m);
+      }
+      const by = S.obj('mcq_by_source'), b = isObj(by[src]) ? by[src] : { answered: 0, correct: 0 };
+      b.answered = num(b.answered) + 1; if (ok) b.correct = num(b.correct) + 1;
+      by[src] = b; S.set('mcq_by_source', by);
+    }
+  };
+
+  /* One-time catch-ups, each guarded by its own flag and run once. v1 raised
+     the ledger to the study site's old biz.stats counts for visitors whose
+     early answers were only counted there. v2 reconciles the two correct
+     counters, which the old split ledgers had let drift a few apart; the card
+     must show one number, so both take the higher value and stay equal (the
+     recorder moves them together from then on). Neither pass ever double
+     counts: each only raises a counter to a value, and each runs once. */
+  (function migrateMcqLedger() {
+    try {
+      if (S.get('mcq_migrated_v2', false)) return;
+      const st = N.get('biz.stats', { c: 0, cr: 0 }) || {};
+      const c = Math.max(0, Math.floor(num(st.c))), cr = Math.max(0, Math.floor(num(st.cr)));
+      if (c > 0) {
+        if (num(S.get('mcq_completed', 0)) < c) S.set('mcq_completed', c);
+        if (num(S.get('mcq_acc_answered', 0)) < c) S.set('mcq_acc_answered', c);
+        if (num(S.get('mcq_correct', 0)) < cr) S.set('mcq_correct', cr);
+        if (num(S.get('mcq_acc_correct', 0)) < cr) S.set('mcq_acc_correct', cr);
+      }
+      const cMax = Math.max(num(S.get('mcq_correct', 0)), num(S.get('mcq_acc_correct', 0)));
+      if (num(S.get('mcq_correct', 0)) < cMax) S.set('mcq_correct', cMax);
+      if (num(S.get('mcq_acc_correct', 0)) < cMax) S.set('mcq_acc_correct', cMax);
+      S.set('mcq_migrated_v2', true);
+    } catch (e) { }
+  })();
   const reviewMap = () => S.obj('mcq_review');
   function reviewMiss(q, difficulty) { const m = reviewMap(), old = m[q.id] || {}; m[q.id] = { id: q.id, question: q.question, options: LETTERS.map(k => q.options[k]).filter(x => x != null), correctIndex: LETTERS.indexOf(q.correctOption), chapter: q.chapter, unit: q.section, explanation: (q.explanation && q.explanation.correct_reason) || '', reason: '', difficulty, missedAt: Date.now(), missCount: num(old.missCount) + 1 }; S.set('mcq_review', m); }
   function bossMiss(q, difficulty) { const m = S.obj('boss_wrong_questions'), old = m[q.id] || {}; m[q.id] = { id: q.id, unit: q.section, chapter: q.chapter, difficulty, question: q.question, correctAnswer: q.correctAnswer || q.options[q.correctOption], missCount: num(old.missCount) + 1, lastMissedAt: Date.now() }; S.set('boss_wrong_questions', m); }
@@ -590,7 +631,7 @@
       else if (a === 'list') { st.view = 'list'; st.fb = null; draw(); }
       else if (a === 'all') start(entries().map(x => x.id));
       else if (a === 'one') start([id]);
-      else if (a === 'ans') { const m = reviewMap(), cur = m[st.ids[st.idx]] || st.active; if (!cur || st.fb) return; st.active = cur; st.sel = +b.dataset.i; mRecord(cur.id, st.sel === num(cur.correctIndex)); if (st.sel === num(cur.correctIndex)) { delete m[cur.id]; save(m); st.fb = { ok: true, msg: 'Correct. This question has been cleared from your review list.' }; } else { if (m[cur.id]) { m[cur.id].missCount = num(m[cur.id].missCount) + 1; m[cur.id].missedAt = Date.now(); save(m); } st.fb = { ok: false, msg: 'Not quite. It stays in your review list so you can try again another time.' }; } draw(); }
+      else if (a === 'ans') { const m = reviewMap(), cur = m[st.ids[st.idx]] || st.active; if (!cur || st.fb) return; st.active = cur; st.sel = +b.dataset.i; const okR = st.sel === num(cur.correctIndex); mRecord(cur.id, okR); if (window.BizMcq) window.BizMcq.record({ correct: okR, source: 'review', qid: cur.id }); if (okR) { delete m[cur.id]; save(m); st.fb = { ok: true, msg: 'Correct. This question has been cleared from your review list.' }; } else { if (m[cur.id]) { m[cur.id].missCount = num(m[cur.id].missCount) + 1; m[cur.id].missedAt = Date.now(); save(m); } st.fb = { ok: false, msg: 'Not quite. It stays in your review list so you can try again another time.' }; } draw(); }
       else if (a === 'next') next();
       else if (a === 'move') { moveToWrong(id); draw(); }
       else if (a === 'movep') { if (st.active) moveToWrong(st.active.id); next(); }
@@ -848,6 +889,11 @@
   PAGES.mocks = ({ body, alive, cleanup }) => {
     const cl = []; cleanup(() => cl.forEach(f => f()));
     let stage = 'select', exam = null, answers = {}, results = {}, deadline = 0, left = 0, timer = 0, cur = 0, out = false, saveT = 0, p1Unit = 'mixed';
+    /* The chooser has two tabs. "papers" is the picker as it always was; "formulas"
+       is the revision tab, built only when it is opened, so nothing from it runs
+       while a paper is on screen. The tab is remembered for this session. */
+    let mockTab = (() => { try { const v = sessionStorage.getItem('fresh:mock-tab'); return v === 'formulas' ? 'formulas' : 'papers'; } catch (e) { return 'papers'; } })();
+    let mfMounted = false;
     let layout = (() => { const v = S.get('exam_layout'); if (v === 'stacked' || v === 'columns') return v; const o = S.get('mock_layout'); if (o === 'stacked' || o === 'columns') { S.set('exam_layout', o); S.del('mock_layout'); return o; } return 'stacked'; })();
     const examMode = on => document.documentElement.classList.toggle('bt-exam-on', !!on);
     cl.push(() => { clearInterval(timer); examMode(false); clearTimeout(saveT); });
@@ -970,17 +1016,75 @@
           ${q.scheme.length ? `<details class="bt-rec"><summary><b>Mark scheme</b></summary>${q.scheme.map(s => `<p class="hm-note"><b>${esc(s.label)}</b></p><ul class="bt-ul">${s.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</details>` : ''}</article>`).join('')}</div>
         <div class="hm-row bt-center bt-gap"><button type="button" class="btn small" data-bt="retake">Retake with new questions</button><button type="button" class="chip" data-bt="choose">Choose another paper</button><a class="chip" href="#tool/progress">My progress ${ARROW}</a></div>`;
     }
+    /* Days to mock. The date lives in /mock-date.js — the same module the Fresh
+       planner band reads — so the two can never show different numbers. Nothing
+       here guesses a date: if the module is missing the chip says so. */
+    function countdownHtml() {
+      const M = window.FreshMockDate;
+      let text = 'Mock dates not set', live = false;
+      if (M && typeof M.label === 'function') {
+        try { text = M.label(); } catch (e) { /* keep the fallback wording */ }
+        live = text === 'Today' || text === 'Mocks have started';
+      }
+      return `<p class="mf-countdown${live ? ' is-live' : ''}" data-mf-countdown>${esc(text)}</p>`;
+    }
+    function tabsHtml() {
+      const tab = (id, label) => `<button type="button" class="chip mf-tab" role="tab" id="mf-tab-${id}" data-mf-tab="${id}" aria-controls="mf-panel-${id}" aria-selected="${mockTab === id}" tabindex="${mockTab === id ? 0 : -1}">${label}</button>`;
+      return `<div class="mf-tabs" role="tablist" aria-label="Mock exam sections" data-mf-tablist>${tab('papers', 'Choose a paper')}${tab('formulas', 'Study formulas<span class="mf-tab-n" data-mf-tab-n hidden></span>')}</div>`;
+    }
+    function applyTab(name, focus) {
+      if (name !== 'formulas') name = 'papers';
+      mockTab = name;
+      try { sessionStorage.setItem('fresh:mock-tab', name); } catch (e) { }
+      body.querySelectorAll('[data-mf-tab]').forEach(t => {
+        const on = t.dataset.mfTab === name;
+        t.setAttribute('aria-selected', String(on));
+        t.setAttribute('tabindex', on ? '0' : '-1');
+        t.classList.toggle('is-on', on);
+      });
+      body.querySelectorAll('[data-mf-panel]').forEach(p => { p.hidden = p.dataset.mfPanel !== name; });
+      if (focus) { const t = body.querySelector(`[data-mf-tab="${name}"]`); if (t) t.focus(); }
+      if (name === 'formulas') openFormulas();
+    }
+    /* Built on first open and then kept, so switching back is instant and a paper
+       that is running never carries any of it. */
+    function openFormulas() {
+      const host = body.querySelector('[data-mf-panel="formulas"]');
+      if (!host) return;
+      /* drawSelect() rebuilds the page (after a paper is discarded or exited), so
+         an empty host means the tab has to be built again, not skipped. */
+      if (mfMounted && host.firstElementChild) return;
+      if (!window.BizMockFormulas || typeof window.BizMockFormulas.mount !== 'function') {
+        host.innerHTML = '<div class="bt-empty panel"><p>The formulas did not load. Reload the page to try again.</p></div>';
+        return;
+      }
+      mfMounted = true;
+      const stop = window.BizMockFormulas.mount(host, {
+        onCount: n => {
+          const badge = body.querySelector('[data-mf-tab-n]');
+          if (!badge || !alive()) return;
+          badge.textContent = String(n);
+          badge.hidden = false;
+        }
+      });
+      if (typeof stop === 'function') cl.push(stop);
+    }
     function drawSelect() {
       stage = 'select'; const d = readDraft(), R = S.arr('mocks_results');
-      body.innerHTML = `<p class="bt-lede">Sit a timed Cambridge 0264 paper with real case material. The clock runs, the site steps out of the way, and when you finish every answer is marked on your device with the Cambridge rules for knowledge, application, analysis and evaluation.</p><div data-bt-ai></div>
+      body.innerHTML = countdownHtml() + tabsHtml() +
+        `<div id="mf-panel-papers" role="tabpanel" aria-labelledby="mf-tab-papers" data-mf-panel="papers"><p class="bt-lede">Sit a timed Cambridge 0264 paper with real case material. The clock runs, the site steps out of the way, and when you finish every answer is marked on your device with the Cambridge rules for knowledge, application, analysis and evaluation.</p><div data-bt-ai></div>
         ${d ? `<div class="bt-draft panel"><div><span class="kicker">Paper in progress</span><b>${esc(cfg(d.examId).title)}</b><small>${clock(num(d.deadline) ? Math.ceil((num(d.deadline) - Date.now()) / 1000) : num(d.timeLeft))} left · saved ${esc(dateLabel(d.savedAt))}</small></div><div class="hm-row"><button type="button" class="btn small" data-bt="resume">Resume the paper ${ARROW}</button><button type="button" class="chip bt-danger" data-bt="discard">Discard</button></div></div>` : ''}
         <div class="bt-row-between bt-gap"><h2 class="bt-h3">Choose a paper</h2><label class="bt-inline">Paper 1 topics <select class="bt-input" data-bt-unit-sel><option value="mixed">Mixed sections</option>${SECS.map(n => `<option value="${n}"${p1Unit === n ? ' selected' : ''}>Section ${n} · ${SHORT[n]}</option>`).join('')}</select></label></div>
         <div class="bt-exams">${EXAMS.map(c => `<button type="button" class="bt-exam-card panel" data-bt="start" data-id="${c.id}" data-p="${c.paper}"><span class="tag">${esc(c.label)}</span><b>${esc(c.title)}</b><span>${esc(c.desc)}</span><small>${esc(c.mix)}</small><span class="bt-exam-foot"><i>⏱ ${esc(c.dur)}</i><i>${c.total} marks</i><em>Start ${ARROW}</em></span></button>`).join('')}</div>
         <section class="panel bt-pad bt-gap"><h2 class="bt-h3">Your mock history</h2>${R.length ? `<div class="bt-hist">${R.slice(0, 12).map(r => { const p = num(r.percentage), g = gradeFor(p); return `<div class="bt-hist-row"><div><b>${esc(r.title || r.examId)}</b><small>${esc(dateLabel(r.date))} · ${clock(num(r.timeUsedSeconds))} used · ${num(r.questionsAnswered)}/${num(r.questionCount)} answered${r.marking ? ' · auto-marked' : ' · self-marked'}${r.ranOutOfTime ? ' · ran out of time' : ''}</small></div><span>${num(r.selfScore)} / ${num(r.totalMarks)}</span><i class="bt-grade" data-g="${g.grade}">${g.grade}</i></div>`; }).join('')}</div>` : '<p class="hm-note">No mocks yet. Your results will be kept here, and in My progress.</p>'}</section>
-        <p class="hm-note">Before you start: the paper fills the screen while the clock runs, and submits itself at zero. You can finish early at any time.</p>`;
+        <p class="hm-note">Before you start: the paper fills the screen while the clock runs, and submits itself at zero. You can finish early at any time.</p></div>
+        <div id="mf-panel-formulas" role="tabpanel" aria-labelledby="mf-tab-formulas" data-mf-panel="formulas" hidden></div>`;
+      applyTab(mockTab, false);
       aiPanel(body.querySelector('[data-bt-ai]'), cl); loadMarker().catch(() => { });
     }
     body.addEventListener('click', e => {
+      const tabBtn = e.target.closest('[data-mf-tab]');
+      if (tabBtn) { applyTab(tabBtn.dataset.mfTab, false); return; }
       const photoBtn = e.target.closest('[data-photo-answer]');
       if (photoBtn && typeof photoBtn.closest === 'function') {
         const part = photoBtn.closest('.bt-part');
@@ -1017,6 +1121,16 @@
     });
     body.addEventListener('input', e => { const t = e.target.closest('[data-bt-part]'); if (!t) return; answers[t.dataset.btPart] = t.value; const wc = body.querySelector(`[data-bt-wc="${CSS.escape(t.dataset.btPart)}"]`); if (wc) wc.textContent = words(t.value) + ' words'; const s = stats(), c = body.querySelector('[data-bt-count]'); if (c) { c.textContent = `${s.a} of ${s.t} parts answered · ${totalWords()} words`; c.previousElementSibling.firstChild.style.setProperty('--v', Math.round(s.a / Math.max(1, s.t) * 100) + '%'); } body.querySelectorAll('.bt-qnav button').forEach((n, i) => n.classList.toggle('is-done', answered(exam.questions[i]))); clearTimeout(saveT); saveT = setTimeout(saveDraft, 400); });
     body.addEventListener('change', e => { if (e.target.matches('[data-bt-unit-sel]')) p1Unit = e.target.value; });
+    /* The chooser tabs are a real tablist: Left/Right wrap, Home/End jump. */
+    body.addEventListener('keydown', e => {
+      const list = e.target.closest && e.target.closest('[data-mf-tablist]');
+      if (!list || ['ArrowLeft', 'ArrowRight', 'Home', 'End'].indexOf(e.key) < 0) return;
+      e.preventDefault();
+      const names = Array.prototype.map.call(list.querySelectorAll('[data-mf-tab]'), t => t.dataset.mfTab);
+      const at = names.indexOf(mockTab);
+      const next = e.key === 'Home' ? 0 : e.key === 'End' ? names.length - 1 : e.key === 'ArrowRight' ? (at + 1) % names.length : (at - 1 + names.length) % names.length;
+      applyTab(names[next], true);
+    });
     drawSelect();
   };
 
@@ -1085,11 +1199,21 @@
       if (practice) st.id = 'practice';
       let pool = mFilter(items); if (st.type === 'weekly') { const adv = pool.filter(q => q.questionType !== '2-Mark'); if (adv.length) pool = adv; }
       if (!pool.length) { st.q = null; draw(); return; }
-      const target = pool[Math.floor(rng() * pool.length)], others = pool.filter(q => q.id !== target.id && q.correctAnswer !== target.correctAnswer);
-      others.sort(() => rng() - .5); const dis = [], same = others.filter(o => o.chapter === target.chapter);
-      for (let i = 0; i < Math.min(2, same.length); i++) dis.push(same[i].correctAnswer);
-      for (let i = 0; i < others.length && dis.length < 3; i++) if (!dis.includes(others[i].correctAnswer)) dis.push(others[i].correctAnswer);
-      const all = [target.correctAnswer].concat(dis); all.sort(() => rng() - .5); st.q = { target, options: all, correct: target.correctAnswer }; draw();
+      /* The question's own four option texts, or null when the entry cannot
+       * supply four non-empty options and a matching correct option. */
+      const own = q => {
+        const src = (q && q.options) || {}, keys = Object.keys(src).filter(k => String(src[k] || '').trim());
+        if (keys.length !== 4 || !q || !keys.includes(q.correctOption)) return null;
+        return { texts: keys.map(k => src[k]), correct: src[q.correctOption] };
+      };
+      let target = null, ownOpts = null;
+      for (let n = 0; n < pool.length && n < 40; n++) {
+        const cand = pool[Math.floor(rng() * pool.length)], o = own(cand);
+        if (o) { target = cand; ownOpts = o; break; }
+      }
+      if (!target) { st.q = null; draw(); return; }
+      const all = ownOpts.texts.slice(); all.sort(() => rng() - .5);
+      st.q = { target, options: all, correct: ownOpts.correct }; draw();
     }
     function save(sel, ok, bonus) { if (st.type === 'practice') return; const h = hist(); h[st.id] = { challengeId: st.id, dateCompleted: new Date().toISOString(), isCorrect: !!ok, timeRemainingSeconds: st.secs, bonusCoinsEarned: bonus || 0, selectedOption: sel }; S.set('challenge_history', h); }
     function reveal() { st.revealed = true; st.running = true; st.secs = CH_SECS; st.submitted = false; st.sel = null; tone([600, .1]); draw(); clearInterval(timer); timer = setInterval(() => { if (!alive() || !st.running) { clearInterval(timer); return; } st.secs--; if (st.secs <= 0) { clearInterval(timer); st.running = false; st.submitted = true; st.sel = 'TIME_EXPIRED'; save('TIME_EXPIRED', false, 0); if (st.type === 'practice') { st.rounds++; st.streak = 0; } tone([300, .2]); draw(); return; } if (st.secs <= 10) tone([950, .05]); paintTimer(); }, 1000); }
@@ -1099,7 +1223,7 @@
       mRecord(st.q.target.id, ok);
       if (ok) { tone([1200, .15]); confetti(60); if (bonus) earn(bonus, st.type === 'daily' ? 'Daily challenge solved' : 'Weekly challenge solved', 'challenge:' + st.id); } else tone([250, .15]);
       if (st.type === 'practice') { st.rounds++; if (ok) { st.right++; st.streak++; } else st.streak = 0; }
-      bumpCompleted(); if (ok && st.type !== 'practice') bumpCorrect(); bumpAccuracy(ok); save(st.sel, ok, bonus); draw();
+      if (window.BizMcq) window.BizMcq.record({ correct: ok, source: 'challenge', qid: st.q.target.id }); else { bumpCompleted(); if (ok && st.type !== 'practice') bumpCorrect(); bumpAccuracy(ok); } save(st.sel, ok, bonus); draw();
     }
     const barTone = s => s > 30 ? '' : s > 10 ? ' is-amber' : ' is-red';
     function paintTimer() { const b = body.querySelector('[data-bt-tbar]'), t = body.querySelector('[data-bt-ttext]'); if (b) { b.style.width = Math.round(st.secs / CH_SECS * 100) + '%'; b.className = 'bt-tbar-i' + barTone(st.secs); } if (t) { t.textContent = clock(st.secs); t.className = 'bt-ttext' + barTone(st.secs); } }
@@ -1176,9 +1300,9 @@
       if (!bmMounted) { bmMounted = true; if (window.BizFlagBookmark) window.BizFlagBookmark.mount(main, { selector: '[data-qid]' }); }
     }
     function answer(k) {
-      if (st.answered || st.done || !st.qs[st.i] || !LETTERS.includes(k)) return; const q = st.qs[st.i], ok = k === q.correctOption; st.answered = true; st.sel = k; bumpCompleted(); if (ok) bumpCorrect(); bumpAccuracy(ok); mRecord(q.id, ok);
+      if (st.answered || st.done || !st.qs[st.i] || !LETTERS.includes(k)) return; const q = st.qs[st.i], ok = k === q.correctOption; st.answered = true; st.sel = k; if (window.BizMcq) window.BizMcq.record({ correct: ok, source: 'drill', qid: q.id }); else { bumpCompleted(); if (ok) bumpCorrect(); bumpAccuracy(ok); } mRecord(q.id, ok);
       if (ok) { st.score++; st.streak++; st.best = Math.max(st.best, st.streak); const p = recordCorrect(q.id); st.notice = p.mastered ? `Mastered! You answered it correctly on ${MASTERY_DAYS} different days, so it has left Wrong Only.` : p.days ? `Mastery progress ${p.days}/${MASTERY_DAYS} days. Get it right again on another day to clear it from Wrong Only.` : ''; earn(3, 'Correct MCQ answer', 'mcq:' + q.id); }
-      else { st.streak = 0; recordIncorrect(q.id); st.notice = `Get it right on ${MASTERY_DAYS} different days to remove it.`; }
+      else { st.streak = 0; recordIncorrect(q.id, 'drill'); st.notice = `Get it right on ${MASTERY_DAYS} different days to remove it.`; }
       st.hist.push({ item: q, selected: q.options[k] || '', isCorrect: ok }); saveDraft(); draw();
     }
     function next() { if (st.i < st.qs.length - 1) { st.i++; st.answered = false; st.sel = null; st.notice = ''; saveDraft(); } else { st.done = true; clearDraft(); if (st.qs.length && st.score / st.qs.length >= .7) { earn(10, 'MCQ drill passed', 'drill:' + todayUTC()); confetti(50); } } draw(); }
@@ -1259,11 +1383,11 @@
       if (ok) {
         g.streak++; g.best = Math.max(g.best, g.streak); g.right++; const mult = 1 + Math.min(g.streak, 10) * .2, dmg = Math.round(55 * mult); g.bossHp = Math.max(0, g.bossHp - dmg); g.tokens++; let life = false; if (g.tokens >= 3) { g.tokens = 0; g.lives++; life = true; }
         g.score += Math.round(300 * mult); const claim = 'boss-question:' + q.id, pts = claimed(claim) ? 0 : 3; if (pts) earn(pts, 'Boss Battle answer', claim);
-        bossHit(q.id); recordCorrect(q.id); mRecord(q.id, true); bumpCompleted(); bumpCorrect(); bumpAccuracy(true);
+        bossHit(q.id); recordCorrect(q.id); mRecord(q.id, true); if (window.BizMcq) window.BizMcq.record({ correct: true, source: 'boss', qid: q.id }); else { bumpCompleted(); bumpCorrect(); bumpAccuracy(true); }
         g.fb = { ok: true, text: `You dealt ${dmg} damage${g.streak >= 3 ? ' (critical streak!)' : ''}. ${pts ? '+' + pts + ' GIS Points. ' : ''}${life ? 'You earned an extra life. ' : ''}` };
         drawQ(); anim('.bt-b-boss .bt-boss-ico', 'is-hit'); anim('.bt-shot-you', 'is-fly'); float('-' + dmg, 'boss', g.streak >= 3 ? 'is-crit' : ''); if (g.streak >= 3) float('CRITICAL ×' + mult.toFixed(1), 'boss', 'is-label'); sfx(g.streak >= 3 ? 1320 : 880, .12);
       } else {
-        g.streak = 0; const dmg = 40; g.hp = Math.max(0, g.hp - dmg); reviewMiss(q, st.diff); bossMiss(q, st.diff); bumpCompleted(); bumpAccuracy(false); g.misses.push(q);
+        g.streak = 0; const dmg = 40; g.hp = Math.max(0, g.hp - dmg); reviewMiss(q, st.diff); bossMiss(q, st.diff); if (window.BizMcq) window.BizMcq.record({ correct: false, source: 'boss', qid: q.id }); else { bumpCompleted(); bumpAccuracy(false); } g.misses.push(q);
         g.fb = { ok: false, text: `${k ? 'Incorrect.' : 'Time ran out.'} Streak reset. The boss struck back: -${dmg} HP. The answer was ${q.correctOption}: ${q.options[q.correctOption]}.` };
         drawQ(); anim('.bt-shot-boss', 'is-fly'); setTimeout(() => { anim('.bt-b-you .bt-you-ico', 'is-hit'); anim('.bt-arena', 'is-shake'); float('-' + dmg, 'you'); }, 380); sfx(180, .25);
       }
@@ -1389,5 +1513,6 @@
     draw();
   };
 
+  window.BizMcq = BizMcq;
   window.BizTools = { list, render, nav: { crumbs, jump, navHtml }, tour: TOUR };
 })();

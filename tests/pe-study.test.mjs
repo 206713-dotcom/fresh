@@ -1,60 +1,66 @@
+// Fresh PE: AQA GCSE Physical Education (8582). The topic files in subjects/physical-education/data are checked
+// for shape: every quiz question has four different options and a reason, every exam question a mark scheme
+// with enough points, and every topic the app lists has its file.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readFileSync } from 'node:fs';
-import { buildMcqs, buildWritten, units } from '../subjects/physical-education/question-bank.mjs';
-import { paper, sets } from '../subjects/physical-education/mock-data.mjs';
+import { readFileSync, existsSync } from 'node:fs';
 
-test('PE question IDs, answers, marking points and lesson links are valid', () => {
-  const mcqs = buildMcqs();
-  const written = buildWritten();
-  const lesson = readFileSync(new URL('../subjects/physical-education/learn.html', import.meta.url), 'utf8');
-  for (const [bank, count] of [[mcqs, 3000], [written, 1000]]) {
-    assert.equal(bank.length, count);
-    assert.equal(new Set(bank.map(question => question.id)).size, bank.length);
-    for (const question of bank) {
-      assert.ok(question.prompt.trim());
-      assert.ok(units[question.unit]);
-      assert.ok(lesson.includes('id="lesson-' + (question.unit + 1) + '"'));
+const dir = new URL('../subjects/physical-education/', import.meta.url);
+const read = (p) => readFileSync(new URL(p, dir), 'utf8');
+const app = read('pe.js');
+const ids = [...app.matchAll(/^  \['([a-z]+)', '(?:\d\.\d+|D)', [012], /gm)].map((m) => m[1]);
+const index = JSON.parse(read('data/index.json'));
+
+test('the app lists the 23 AQA topics and each has its content', () => {
+  assert.equal(ids.length, 23);
+  assert.equal(new Set(ids).size, 23);
+  assert.deepEqual(Object.keys(index.topics).sort(), [...ids].sort());
+  for (const id of ids) assert.ok(existsSync(new URL(`data/topics/${id}.json`, dir)), id);
+});
+
+test('every topic has an AQA checklist, notes, key terms, 30 quiz questions and 18 exam questions in the right shape', () => {
+  for (const id of ids) {
+    const t = JSON.parse(read(`data/topics/${id}.json`));
+    assert.equal(t.id, id);
+    assert.ok(t.look.length > 60 && t.notes.length >= 5, id);
+    assert.ok(t.notes.every((n) => n.h && n.p), id);
+    assert.ok(t.spec.length >= 4 && t.spec.every((p) => p.length > 10), `${id}: AQA checklist`);
+    assert.ok(t.terms.length >= 8 && t.terms.every(([a, b]) => a && b), id);
+    assert.equal(t.mcq.length, 30, id);
+    assert.equal(new Set(t.mcq.map((q) => q.q)).size, 30, `${id}: no repeated quiz question`);
+    for (const q of t.mcq) {
+      assert.equal(new Set(q.o).size, 4, `${id}: ${q.q}`);
+      assert.ok([0, 1, 2, 3].includes(q.a) && q.why, `${id}: ${q.q}`);
     }
-  }
-  for (const { options, answer, explanation } of mcqs) {
-    assert.equal(new Set(options).size, 4);
-    assert.ok(options[answer] && explanation.trim());
-  }
-  for (const { marks, points, model } of written) {
-    assert.equal(points.length, marks);
-    assert.ok(points.every(point => point.trim()) && model.trim());
-  }
-});
-
-test('the original PE paper contains 100 marks and covers all 12 lessons', () => {
-  assert.equal(sets.full.minutes, 105);
-  assert.equal(paper.reduce((total, question) => total + question.points.length, 0), 100);
-  assert.equal(new Set(paper.map(question => question.unit)).size, 12);
-  assert.equal(new Set(paper.map(question => question.prompt)).size, paper.length);
-});
-
-test('all lesson pools retain both multiple-choice and written practice coverage', () => {
-  for (const [index] of units.entries()) {
-    assert.ok(buildMcqs(String(index)).length >= 30);
-    assert.ok(buildWritten(String(index)).length > 0);
+    assert.equal(t.exam.length, 18, id);
+    assert.equal(new Set(t.exam.map((q) => q.q)).size, 18, `${id}: no repeated exam question`);
+    assert.ok(t.exam.some((q) => q.ext), `${id}: an extended question`);
+    for (const q of t.exam) {
+      assert.ok(q.q && q.cmd && q.ans, `${id}: ${q.q}`);
+      if (q.ext) assert.ok([6, 9].includes(q.m) && q.ms.length >= 6, `${id}: ${q.q}`);
+      else assert.ok(q.m <= 5 && q.ms.length >= q.m, `${id}: ${q.q}`);
+    }
+    assert.ok(!/Cambridge|0413|IGCSE/.test(JSON.stringify(t)), `${id} is AQA content`);
+    const meta = index.topics[id];
+    assert.equal(meta.nMcq, 30); assert.equal(meta.nExam, 18); assert.equal(meta.nSpec, t.spec.length); assert.equal(meta.terms.length, t.terms.length);
+    assert.equal(new Set(t.terms.map(([a]) => a.toLowerCase())).size, t.terms.length, `${id}: no repeated key term`);
   }
 });
 
-test('Mock B has 100 marks, covers all lessons and uses different scenarios from Mock A', () => {
-  const { minutes, questions } = sets.transfer;
-  assert.equal(minutes, 105);
-  assert.equal(questions.reduce((total, question) => total + question.points.length, 0), 100);
-  assert.equal(new Set(questions.map(question => question.unit)).size, 12);
-  const prompts = new Set(paper.map(question => question.prompt));
-  assert.ok(questions.every(question => !prompts.has(question.prompt) && question.points.every(point => point.trim())));
+test('old 0413 page addresses still lead into the site', () => {
+  for (const page of ['learn.html', 'quiz.html', 'mock.html', 'written.html', 'studio.html', 'coursework.html']) assert.match(read(page), /location\.replace\('index\.html/);
+  assert.match(readFileSync(new URL('../subjects/physical-education.html', import.meta.url), 'utf8'), /physical-education\/index\.html/);
+  // the app sends every old lesson number to a topic it has
+  const old = Object.fromEntries([...app.match(/const OLD = \{([^}]+)\}/)[1].matchAll(/'([\d-]+)': '([a-z]+)'/g)].map((m) => [m[1], m[2]]));
+  assert.equal(Object.keys(old).length, 26);
+  for (const id of Object.values(old)) assert.ok(ids.includes(id), id);
 });
 
-test('the diagnostic covers four subject areas and data drills have valid answers', async () => {
-  const { diagnostic, drills } = await import('../subjects/physical-education/studio-data.mjs');
-  assert.equal(diagnostic.length, 8);
-  assert.equal(new Set(diagnostic.map(([unit]) => Math.floor(unit / 3))).size, 4);
-  assert.ok(diagnostic.every(([, , , options, correct, explanation]) =>
-    new Set(options).size === options.length && options[correct] && explanation));
-  assert.deepEqual(drills.map(drill => drill.answer), [39, 1.4, 60]);
+test('random question selection respects pool boundaries and skips the current question', async () => {
+  const { randomQuestionIndex } = await import('../subjects/physical-education/random-question.mjs');
+  assert.equal(randomQuestionIndex(1, 0), 0);
+  assert.equal(randomQuestionIndex(4, -1, () => 0.99), 3);
+  assert.equal(randomQuestionIndex(4, 0, () => 0), 1);
+  assert.equal(randomQuestionIndex(4, 2, () => 0.50), 1);
+  assert.equal(randomQuestionIndex(4, 2, () => 0.99), 3);
 });

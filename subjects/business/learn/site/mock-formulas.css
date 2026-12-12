@@ -1,0 +1,44 @@
+/* EcBiz Business — the Study formulas tab inside Mock exams (site/mock-formulas.js).
+   The cards, groups, search bar and formula maths are the bf-* system from
+   formulas.css, so this file only adds what the tab needs on top: the tab strip,
+   the days-to-mock chip, and the self-test mask. Every colour is a site token, so
+   all five themes and the phone layout come for free. */
+
+/* ---------- the tab strip ---------- */
+.mf-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+.mf-tab { display: inline-flex; align-items: center; gap: 8px; }
+.mf-tab-n { display: inline-grid; place-content: center; min-width: 21px; height: 21px; padding: 0 6px; border-radius: 99px; background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--ink); font: 600 11.5px var(--display); font-variant-numeric: tabular-nums; }
+.mf-tab[aria-selected="true"] .mf-tab-n { background: color-mix(in srgb, var(--accent) 34%, transparent); }
+
+/* the panels the tabs switch between: `hidden` must win over every display rule */
+[data-mf-panel][hidden] { display: none !important; }
+
+/* ---------- days to mock ---------- */
+.mf-countdown { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 6px 13px; border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--line)); border-radius: 99px; background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--ink); font: 600 13px var(--display); letter-spacing: .01em; }
+.mf-countdown::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.mf-countdown.is-live { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 24%, transparent); }
+.mf-countdown.is-live::before { background: currentColor; }
+
+/* ---------- the self-test mask ---------- */
+.mf-test-btn { white-space: nowrap; }
+.mf .mf-reveal { display: none; justify-self: start; padding: 6px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--card); color: var(--ink); font: 600 12.5px var(--display); cursor: pointer; }
+.mf.is-test .mf-reveal { display: inline-block; }
+.mf.is-test .bf-card:not([data-shown="true"]) .bf-math { filter: blur(7px); opacity: .45; user-select: none; pointer-events: none; }
+.mf.is-test .bf-card:not([data-shown="true"]) .mf-example { filter: blur(5px); opacity: .5; user-select: none; }
+.mf-reveal:hover { border-color: var(--accent); }
+
+/* ---------- the worked example under a formula ---------- */
+.mf-example { margin: 0; font: 400 13px/1.5 var(--body); color: var(--ink-2); }
+.mf-example b { display: block; margin-bottom: 1px; font: 600 11px var(--display); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
+
+/* ---------- the line under the list ---------- */
+.mf-note { margin: 0; font: 400 12.5px/1.55 var(--body); color: var(--ink-3); }
+
+/* ---------- phones ---------- */
+@media (max-width: 720px) {
+  .mf-tabs { gap: 6px; }
+  .mf-tab { font-size: 13px; }
+  .mf .bf-bar { gap: 8px; }
+  .mf-test-btn { flex: 1 1 auto; }
+  .mf .bf-count { flex: 0 0 auto; }
+}

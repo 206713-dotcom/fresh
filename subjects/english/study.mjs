@@ -1,17 +1,20 @@
+import { renderQuestionPrompt } from './question-parts.mjs';
 import { groupedQuestions, setupClearWriting, setupNewQuestion } from './question-controls.mjs?v=question-bank';
-import { countWords, papers, rubricVersion, tasks } from './practice.mjs?v=section-bank';
+import { countWords, papers, rubricVersion, tasks } from './practice.mjs?v=q1-bank';
 import { setupLearningTools, setupNotebook, setupReadingLab, updateMetrics } from './learning.mjs?v=notebook-followup';
 import { read, write as writeStorage } from './storage.mjs';
 import { setupWorkshop } from './workshop.mjs?v=notebook-followup';
-import { setupTechniqueQuiz } from './technique-quiz.mjs?v=expanded';
+import { setupTechniqueQuiz } from './technique-quiz.mjs?v=single-mcq';
 import { wireSectionQuiz } from './section-quiz.mjs?v=integrated';
 import { readAttempt, timeRemaining } from './exam.mjs';
 import { mountSelfMark } from './self-mark.mjs';
-import { mountPaperMocks } from './paper-mocks.mjs';
+import { mountPaperMocks } from './paper-mocks.mjs?v=paper-catalogue';
 
 const get = id => document.getElementById(id);
 const select = get('task');
 const editor = get('response');
+// AI feedback needs the on-device marker: until it is downloaded, the answer box opens the download pop-up (not in a timed attempt)
+const aiGate = window.FreshAIGate?.essay('English Language', 'html:not([data-exam-active]) #response, #mark, #generate-example');
 const feedback = get('feedback');
 const status = get('mark-status');
 const storage = get('storage');
@@ -111,7 +114,10 @@ function showDeskPane(pane) {
 }
 
 for (const button of deskButtons) {
-  button.addEventListener('click', () => showDeskPane(button.dataset.deskPane));
+  button.addEventListener('click', () => {
+    if (button.dataset.deskPane === 'write') focusDeskEditor();
+    else showDeskPane('source');
+  });
 }
 showDeskPane('source');
 deskSwitch.hidden = false;
@@ -131,7 +137,7 @@ async function refreshPracticeEvidence() {
   practiceEvidence.hidden = !available;
   if (!available || !practiceEvidence.open) return;
   try {
-    const { evidenceDesk } = await import('../../study-workspaces/evidence.mjs');
+    const { evidenceDesk } = await import('../../study-workspaces/evidence.mjs?v=numbered-lines');
     if (revision !== evidenceGeneration) return;
     evidenceDesk({
       subject: 'language', id: 'editor-' + task.id, mode: 'sentence',
@@ -148,7 +154,7 @@ function showTask() {
   task = tasks.find(item => item.id === select.value) ?? tasks[0];
   get('task-title').textContent = task.title;
   get('task-meta').textContent = (task.paper === 'p1' ? 'Paper 1' : 'Paper 2') + ' · Question ' + task.number + ' · ' + task.marks + ' practice marks';
-  get('prompt').textContent = task.prompt;
+  renderQuestionPrompt(get('prompt'), task.prompt);
   get('task-objectives').textContent = 'Assessment objectives · ' + task.objectives.join(', ');
   get('rubric-version').textContent = rubricVersion;
   get('specimen-scheme').href = papers.find(paper => paper.id === task.paper).markScheme;
@@ -308,7 +314,7 @@ function requestAI(mode) {
     notice.textContent = message + ' The worked example is still available.';
   };
   try {
-    worker ??= new Worker(new URL('./marker-worker.mjs?v=section-bank', import.meta.url), { type: 'module' });
+    worker ??= new Worker(new URL('./marker-worker.mjs?v=qwen3-13', import.meta.url), { type: 'module' });
     worker.onerror = () => fail('The model could not load.');
     worker.onmessage = ({ data }) => {
       if (data.progress) {
@@ -372,8 +378,10 @@ function showAttempt() {
   select.disabled = Boolean(attempt);
   get('desk-new-question').disabled = select.disabled;
   editor.readOnly = Boolean(attempt && !active);
+  get('response-label').textContent = editor.readOnly ? 'Submitted response · read only' : 'Your response';
   resetPhoto();
   get('desk-clear').disabled = editor.readOnly;
+  aiGate?.relock();
   showSelfMark(task, attempt);
   editor.spellcheck = !attempt;
   editor.setAttribute('autocorrect', attempt ? 'off' : 'on');
@@ -451,7 +459,12 @@ function showAttemptList() {
   }
 }
 
-attempt = readAttempt(read('active-attempt'), tasks);
+const savedAttempt = readAttempt(read('active-attempt'), tasks);
+if (savedAttempt?.submittedAt === null) {
+  if (timeRemaining(savedAttempt.endsAt)) attempt = savedAttempt;
+  else write('submitted:' + savedAttempt.task, JSON.stringify({...savedAttempt, submittedAt:savedAttempt.endsAt}), null);
+}
+if (savedAttempt && !attempt) write('active-attempt', 'null', null);
 const query = new URLSearchParams(location.search);
 const initialTask = attempt?.task ?? query.get('task') ?? (location.hash === '#notebook' ? read('last-practice') : null);
 if (tasks.some(item => item.id === initialTask)) select.value = initialTask;

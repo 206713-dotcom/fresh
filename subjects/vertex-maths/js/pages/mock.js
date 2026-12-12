@@ -6,6 +6,7 @@ import {h, icon, clear, plural, toast, celebrate, confirmDialog, fmtDate, relDay
 import {rich, texHtml} from '../tex.js';
 import {kindHint} from '../check.js';
 import {drawFigureStatic} from '../video/figure.js';
+import {answerField} from '../components/answer-pad.js';
 import {COURSES, UNITS, STRANDS, allTopics, topicMeta} from '../catalog.js';
 import {loadTopic} from '../topics.js';
 import {PROBLEMS} from '../../data/problems.js';
@@ -254,12 +255,19 @@ function run(view, ctx) {
         answerEl.append(b);
       });
     } else {
-      const inp = h('input', {class: 'input mk-input', id: 'mk-in', autocomplete: 'off', inputmode: paper.style === 'integer' ? 'numeric' : 'text',
-        maxlength: paper.style === 'integer' ? '3' : '60', placeholder: paper.style === 'integer' ? '000 to 999' : kindHint(it.answer), value: d.answers[d.at] ?? ''});
-      inp.addEventListener('input', () => { d.answers[d.at] = inp.value.trim() || null; save(); drawNav(); });
-      inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); show(d.at + 1 < n ? d.at + 1 : d.at); } });
-      answerEl = h('div', {class: 'mk-typed'}, h('label', {class: 'pq-label', for: 'mk-in'}, paper.style === 'integer' ? 'Your answer (an integer from 0 to 999)' : 'Your answer'), inp);
-      queueMicrotask(() => inp.focus({preventScroll: true}));
+      // the right boxes and maths keys for the answer (answer-pad.js); AIME-style papers keep one plain box
+      const integer = paper.style === 'integer';
+      let ready = false;
+      const pad = answerField(integer ? {type: 'number', value: 0} : it.answer, {id: 'mk-in', cls: 'mk-input', inputmode: integer ? 'numeric' : 'text',
+        maxlength: integer ? '3' : '60', placeholder: integer ? '000 to 999' : kindHint(it.answer), exact: it.answer?.type === 'number' && !!it.answer.exact,
+        onInput: () => { if (!ready) return; d.answers[d.at] = pad.value().trim() || null; save(); drawNav(); }});
+      if (integer) pad.el.querySelector('.ap-keys')?.remove();
+      if (d.answers[d.at] != null) pad.set(d.answers[d.at]);
+      ready = true;
+      pad.inputs.forEach(inp => inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); show(d.at + 1 < n ? d.at + 1 : d.at); } }));
+      answerEl = h('div', {class: 'mk-typed'}, h('label', {class: 'pq-label', for: 'mk-in'}, integer ? 'Your answer (an integer from 0 to 999)' : 'Your answer'), pad.el,
+        pad.inputs.length > 1 ? h('p', {class: 'ap-hint'}, kindHint(it.answer)) : null);
+      queueMicrotask(() => pad.focus());
     }
     const flag = h('button', {type: 'button', class: `btn btn-ghost btn-sm${d.flags[d.at] ? ' is-on' : ''}`, 'aria-pressed': String(!!d.flags[d.at])}, icon('alert', 16), d.flags[d.at] ? 'Flagged' : 'Flag for later');
     flag.addEventListener('click', () => { d.flags[d.at] = !d.flags[d.at]; save(); show(d.at); drawNav(); });

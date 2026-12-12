@@ -1547,6 +1547,1322 @@
       sol: [`\\text{EMV(launch)} = ${p}(${w1}) + ${rd(1 - p, 2)}(${l1}) = ${rd(emv, 2)}`, `\\text{EMV(sell)} = ${safe}`, `\\text{Choose ${emv >= safe ? 'launch' : 'sell'}: } ${rd(best, 2)}`] };
   };
 
+  /* ---------- IGCSE Core (Cambridge 0580 Core, C1–C9) ---------- */
+  /* IGCSE Core · Number (C1.1–C1.16) */
+  {
+    const gcdA = EL.gcd;
+    const bigA = (n) => (Math.abs(n) < 10000 ? String(n) : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\\,'));
+    const moneyA = (v) => { const c = Math.round(v * 100) / 100; return Number.isInteger(c) ? String(c) : c.toFixed(2); };
+    const cents = (v) => (Math.round(v * 100) / 100).toFixed(2);
+    const pad2 = (n) => String(n).padStart(2, '0');
+    const clock24 = (t) => { t = ((t % 1440) + 1440) % 1440; return `${pad2(Math.floor(t / 60))} ${pad2(t % 60)}`; };
+    const clock12 = (t) => { t = ((t % 1440) + 1440) % 1440; const h = Math.floor(t / 60), m = t % 60; return `${h % 12 === 0 ? 12 : h % 12}.${pad2(m)} ${h < 12 ? 'a.m.' : 'p.m.'}`; };
+    const hmA = (mins) => { const h = Math.floor(mins / 60), m = mins % 60; return [h ? `${h} \\text{ h}` : '', m || !h ? `${m} \\text{ min}` : ''].filter(Boolean).join(' \\ '); };
+    const hmHow = 'Type the hours and the minutes, separated by a comma (for example 3, 25).';
+    const clockHow = 'Type the hour and the minutes of the 24-hour time, separated by a comma (for example 15, 05).';
+    const listHow = 'Type the numbers separated by commas.';
+    const ratioHow = 'Type the numbers of the ratio in order, separated by commas (for example 2, 3, 4).';
+    const pctHow = 'Type the percentage as a number, without the % sign.';
+    const sfHow = 'Type the number in full or in standard form, for example 45000 or 4.5 x 10^4.';
+    const shuffleA = (r, a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const W1 = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
+    const W10 = ',,twenty,thirty,forty,fifty,sixty,seventy,eighty,ninety'.split(',');
+    const w99 = (n) => (n < 20 ? W1[n] : W10[Math.floor(n / 10)] + (n % 10 ? '-' + W1[n % 10] : ''));
+    const w999 = (n) => { const h = Math.floor(n / 100), t = n % 100; return [h ? W1[h] + ' hundred' : '', h && t ? 'and' : '', t ? w99(t) : ''].filter(Boolean).join(' '); };
+    const inWords = (n) => {
+      const g = [[1e9, 'billion'], [1e6, 'million'], [1e3, 'thousand']], out = []; let rest = n;
+      g.forEach(([v, name]) => { const k = Math.floor(rest / v); if (k) { out.push(w999(k) + ' ' + name); rest -= k * v; } });
+      if (rest) out.push(out.length && rest < 100 ? 'and ' + w99(rest) : w999(rest));
+      return out.join(' ');
+    };
+
+    /* ---------- C1.1–C1.2 types of number and sets ---------- */
+    const PRA = [2, 3, 5, 7];
+    G['ic-types'] = (r) => {
+      const k = r.int(0, 7);
+      if (k === 0) {
+        const g = r.pick([2, 3, 4, 5, 6, 8]), a0 = r.int(2, 7), b0 = r.int(2, 7);
+        if (gcdA(a0, b0) !== 1 || a0 === b0) return G['ic-types'](r);
+        const a = g * a0, b = g * b0, lcm = g * a0 * b0, hcf = r() < 0.5, big = Math.max(a, b), small = Math.min(a, b);
+        if (hcf) return { q: `Find the highest common factor (HCF) of $${a}$ and $${b}$.`, how: one, nums: [g], a: String(g),
+          sol: [`${a} = ${g} \\times ${a0},\\quad ${b} = ${g} \\times ${b0}`, `\\text{HCF} = ${g}`] };
+        const ms = []; for (let m = big; m <= lcm; m += big) ms.push(m);
+        return { q: `Find the lowest common multiple (LCM) of $${a}$ and $${b}$.`, how: one, nums: [lcm], a: String(lcm),
+          sol: [`\\text{Multiples of } ${big}: ${ms.join(', ')}`, `${lcm} \\div ${small} = ${lcm / small}, \\text{ so LCM} = ${lcm}`] };
+      }
+      if (k === 1) {
+        const e = [r.int(1, 3), r.int(0, 2), r.int(0, 1), r.int(0, 1)], N = e.reduce((s, x, i) => s * PRA[i] ** x, 1);
+        if (N < 24 || N > 420 || e.filter(Boolean).length < 2) return G['ic-types'](r);
+        const list = e.flatMap((x, i) => Array(x).fill(PRA[i])), pf = e.map((x, i) => (x ? (x === 1 ? `${PRA[i]}` : `${PRA[i]}^{${x}}`) : '')).filter(Boolean).join(' \\times ');
+        return { q: `Write $${N}$ as a product of its prime factors.`, how: 'Type the prime factors separated by commas, repeating any that repeat (for example 2, 2, 3).', nums: list, a: pf,
+          sol: [`${N} = ${list.join(' \\times ')}`, `= ${pf}`] };
+      }
+      if (k === 2) {
+        const kind = r.pick(['prime', 'square', 'cube']);
+        const pools = { prime: [[11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53], [1, 9, 15, 21, 27, 33, 39, 49, 51, 57, 63, 91]],
+          square: [[16, 25, 36, 49, 64, 81, 100, 121, 144, 169], [8, 12, 18, 20, 24, 32, 40, 50, 60, 90]],
+          cube: [[8, 27, 64, 125, 1000], [9, 16, 18, 24, 36, 48, 81, 100, 30, 50]] }[kind];
+        const yes = shuffleA(r, pools[0]).slice(0, r.int(1, 2)), no = shuffleA(r, pools[1]).slice(0, 6 - yes.length), list = shuffleA(r, yes.concat(no));
+        const name = { prime: 'prime numbers', square: 'square numbers', cube: 'cube numbers' }[kind];
+        const why = { prime: (v) => `${v} \\text{ has only the factors } 1 \\text{ and } ${v}`, square: (v) => `${v} = ${Math.round(Math.sqrt(v))}^2`, cube: (v) => `${v} = ${Math.round(Math.cbrt(v))}^3` }[kind];
+        return { q: `From the list $${list.join(',\\ ')}$, write down all the ${name}.`, how: listHow, nums: yes, a: yes.slice().sort((x, y) => x - y).join(',\\ '), d: 1,
+          sol: yes.map(why).concat(kind === 'prime' && list.includes(1) ? ['1 \\text{ is not prime: it has only one factor}'] : []) };
+      }
+      if (k === 3) {
+        const t = r.int(0, 2);
+        if (t === 0) { const n = r.int(2, 12); return { q: `Write down the reciprocal of $${n}$.`, how: one, nums: [1 / n], a: `\\tfrac{1}{${n}}`, sol: [`\\text{reciprocal of } ${n} = 1 \\div ${n} = \\tfrac{1}{${n}}`] }; }
+        if (t === 1) { const b = r.int(3, 9), a = r.int(2, b - 1); if (gcdA(a, b) !== 1) return G['ic-types'](r);
+          return { q: `Write down the reciprocal of $\\dfrac{${a}}{${b}}$.`, how: one, nums: [b / a], a: `\\tfrac{${b}}{${a}}`, sol: [`\\text{Turn the fraction upside down: } \\tfrac{${b}}{${a}}`] }; }
+        const [dv, rv] = r.pick([[0.5, 2], [0.25, 4], [0.2, 5], [0.125, 8], [0.4, 2.5], [0.1, 10]]);
+        return { q: `Find the reciprocal of $${dv}$.`, how: one, nums: [rv], a: String(rv), sol: [`1 \\div ${dv} = ${rv}`] };
+      }
+      if (k === 4) {
+        const both = r.int(2, 9), oA = r.int(3, 14), oB = r.int(3, 14), nei = r.int(1, 8), N = both + oA + oB + nei, nA = oA + both, nB = oB + both;
+        const [A, B, what] = r.pick([['play football', 'play tennis', 'students'], ['have a cat', 'have a dog', 'people'], ['study Art', 'study Music', 'students']]);
+        if (r() < 0.5) return { q: `There are ${N} ${what} in a group. ${nA} ${A}, ${nB} ${B} and ${nei} do neither. How many ${A.split(' ')[0] === 'have' ? 'have both' : 'do both'}?`, how: one, nums: [both], a: String(both),
+          sol: [`\\text{In at least one set: } ${N} - ${nei} = ${N - nei}`, `${nA} + ${nB} = ${nA + nB}`, `\\text{Both: } ${nA + nB} - ${N - nei} = ${both}`] };
+        return { q: `There are ${N} ${what} in a group. ${nA} ${A}, ${nB} ${B} and ${both} do both. How many do neither?`, how: one, nums: [nei], a: String(nei),
+          sol: [`\\text{Only the first: } ${nA} - ${both} = ${oA},\\quad \\text{only the second: } ${nB} - ${both} = ${oB}`, `${oA} + ${both} + ${oB} = ${N - nei}`, `\\text{Neither: } ${N} - ${N - nei} = ${nei}`] };
+      }
+      if (k === 5) {
+        const N = r.int(12, 20), m = r.int(2, 4), E = Array.from({ length: N }, (_, i) => i + 1);
+        const [bName, bTest] = r.pick([['an even number', (x) => x % 2 === 0], ['an odd number', (x) => x % 2 === 1], ['a prime number', (x) => x > 1 && [2, 3, 5, 7, 11, 13, 17, 19].includes(x)], ['a square number', (x) => [1, 4, 9, 16].includes(x)], ['a factor of 24', (x) => 24 % x === 0]]);
+        const A = E.filter((x) => x % m === 0), B = E.filter(bTest), I = A.filter((x) => B.includes(x)), U = E.filter((x) => A.includes(x) || B.includes(x));
+        const ask = r.int(0, 2), set = (s) => `\\{${s.join(', ')}\\}`;
+        const stem = `$\\mathscr E = \\{x : x \\text{ is an integer}, 1 \\le x \\le ${N}\\}$, $A = \\{x : x \\text{ is a multiple of } ${m}\\}$ and $B = \\{x : x \\text{ is ${bName}}\\}$.`;
+        if (ask === 0 && I.length) return { q: `${stem} List the elements of $A \\cap B$.`, how: listHow, nums: I, a: set(I), sol: [`A = ${set(A)}`, `B = ${set(B)}`, `A \\cap B = ${set(I)}`] };
+        if (ask === 1) return { q: `${stem} Find $n(A \\cup B)$.`, how: one, nums: [U.length], a: String(U.length), sol: [`A = ${set(A)}`, `B = ${set(B)}`, `A \\cup B = ${set(U)}, \\text{ so } n(A \\cup B) = ${U.length}`] };
+        return { q: `${stem} Find $n(A')$.`, how: one, nums: [N - A.length], a: String(N - A.length), sol: [`n(A) = ${A.length}`, `n(A') = ${N} - ${A.length} = ${N - A.length}`] };
+      }
+      if (k === 6) {
+        const a = r.pick([6, 8, 10, 12, 15]), b = r.pick([8, 9, 10, 12, 14, 15, 18, 20]); if (a === b || a % b === 0 || b % a === 0) return G['ic-types'](r);
+        const l = (a * b) / gcdA(a, b), ma = [], mb = []; for (let x = a; x <= l; x += a) ma.push(x); for (let x = b; x <= l; x += b) mb.push(x);
+        if (l > 120) return G['ic-types'](r);
+        return { q: `Bus A leaves a bus station every ${a} minutes and bus B every ${b} minutes. They both leave together at 8 a.m. After how many minutes do they next leave together?`, how: one, nums: [l], a: `${l} \\text{ minutes}`,
+          sol: [`\\text{A: } ${ma.join(', ')}`, `\\text{B: } ${mb.join(', ')}`, `\\text{LCM of } ${a} \\text{ and } ${b} = ${l}`] };
+      }
+      const N = r.pick([1e6, 1e9, 1e3]) * r.int(1, 9) + (r() < 0.5 ? r.int(0, 9) * 1e4 : 0) + (r() < 0.6 ? r.int(1, 99) : r.int(1, 999));
+      return { q: `Write <b>${inWords(N)}</b> in figures.`, how: 'Type the number in figures, with no spaces or commas.', nums: [N], a: bigA(N), d: 1,
+        sol: [`${bigA(N)}`] };
+    };
+
+    /* ---------- C1.3–C1.6 powers, roots, fractions, decimals, the four operations ---------- */
+    G['ic-fdp'] = (r) => {
+      const k = r.int(0, 6);
+      if (k === 0) {
+        const t = r.int(0, 3);
+        if (t === 0) { const n = r.int(4, 15); return { q: `Write down the value of $\\sqrt{${n * n}}$.`, how: one, nums: [n], a: String(n), sol: [`${n} \\times ${n} = ${n * n}, \\text{ so } \\sqrt{${n * n}} = ${n}`] }; }
+        if (t === 1) { const n = r.pick([2, 3, 4, 5, 10]); return { q: `Write down the value of $\\sqrt[3]{${n ** 3}}$.`, how: one, nums: [n], a: String(n), sol: [`${n} \\times ${n} \\times ${n} = ${n ** 3}, \\text{ so } \\sqrt[3]{${n ** 3}} = ${n}`] }; }
+        if (t === 2) { const a = r.int(2, 9), c = r.pick([2, 3, 4, 5]); return { q: `Work out $${a}^2 \\times \\sqrt[3]{${c ** 3}}$.`, how: one, nums: [a * a * c], a: String(a * a * c), sol: [`${a}^2 = ${a * a},\\quad \\sqrt[3]{${c ** 3}} = ${c}`, `${a * a} \\times ${c} = ${a * a * c}`] }; }
+        const [b, n] = r.pick([[2, 4], [2, 5], [2, 6], [3, 4], [10, 4], [2, 10], [3, 5]]);
+        return { q: `Work out $${b}^{${n}}$.`, how: one, nums: [b ** n], a: String(b ** n), sol: [`${Array(n).fill(b).join(' \\times ')} = ${b ** n}`] };
+      }
+      if (k === 1) {
+        const [p, q] = r.pick([[1, 4], [3, 4], [2, 5], [3, 5], [4, 5], [1, 8], [3, 8], [5, 8], [7, 8], [7, 20], [9, 20], [3, 25], [7, 10], [13, 20], [11, 25], [17, 50]]), v = p / q, pc = rd(v * 100, 4), t = r.int(0, 2);
+        if (t === 0) return { q: `Write $\\dfrac{${p}}{${q}}$ as a decimal.`, how: one, nums: [v], a: String(v), sol: [`${p} \\div ${q} = ${v}`] };
+        if (t === 1) return { q: `Write $\\dfrac{${p}}{${q}}$ as a percentage.`, how: pctHow, nums: [pc], a: `${pc}\\%`, sol: [`${p} \\div ${q} = ${v}`, `${v} \\times 100 = ${pc}\\%`] };
+        const dl = String(v).split('.')[1].length, den = 10 ** dl, top = rd(v * den, 0);
+        return { q: `Write $${v}$ as a fraction in its simplest form.`, how: 'Type a fraction such as 7/20.', nums: [v], a: `\\tfrac{${p}}{${q}}`, sol: [`${v} = \\dfrac{${top}}{${den}}`, `= \\dfrac{${p}}{${q}} \\text{ (dividing top and bottom by } ${top / p}\\text{)}`] };
+      }
+      if (k === 2) {
+        const b = r.pick([3, 4, 5, 6, 8]), d = r.pick([2, 3, 4, 5, 6, 9, 10]), a = r.int(1, b - 1), c = r.int(1, d - 1), op = r.pick(['+', '-', '\\times', '\\div']);
+        if (gcdA(a, b) !== 1 || gcdA(c, d) !== 1 || b === d) return G['ic-fdp'](r);
+        const L = (b * d) / gcdA(b, d);
+        if (op === '+' || op === '-') { const s = op === '+' ? 1 : -1, n = a * (L / b) + s * c * (L / d);
+          return { q: `Work out $\\dfrac{${a}}{${b}} ${op} \\dfrac{${c}}{${d}}$. Give your answer as a fraction in its simplest form.`, how: one, nums: [n / L], a: F(n, L),
+            sol: [`= \\dfrac{${a * (L / b)}}{${L}} ${op} \\dfrac{${c * (L / d)}}{${L}}`, `= \\dfrac{${n}}{${L}}`].concat(F(n, L) !== `\\tfrac{${n}}{${L}}` ? [`= ${F(n, L)}`] : []) };
+        }
+        if (op === '\\times') return { q: `Work out $\\dfrac{${a}}{${b}} \\times \\dfrac{${c}}{${d}}$. Give your answer in its simplest form.`, how: one, nums: [(a * c) / (b * d)], a: F(a * c, b * d),
+          sol: [`= \\dfrac{${a} \\times ${c}}{${b} \\times ${d}} = \\dfrac{${a * c}}{${b * d}}`, `= ${F(a * c, b * d)}`] };
+        return { q: `Work out $\\dfrac{${a}}{${b}} \\div \\dfrac{${c}}{${d}}$. Give your answer in its simplest form.`, how: one, nums: [(a * d) / (b * c)], a: F(a * d, b * c),
+          sol: [`= \\dfrac{${a}}{${b}} \\times \\dfrac{${d}}{${c}}`, `= \\dfrac{${a * d}}{${b * c}} = ${F(a * d, b * c)}`] };
+      }
+      if (k === 3) {
+        const w1 = r.int(1, 3), d1 = r.pick([2, 3, 4, 5]), n1 = r.int(1, d1 - 1), w2 = r.int(1, 2), d2 = r.pick([2, 3, 4, 5, 6]), n2 = r.int(1, d2 - 1), op = r.pick(['+', '\\times', '\\div']);
+        if (gcdA(n1, d1) !== 1 || gcdA(n2, d2) !== 1) return G['ic-fdp'](r);
+        const t1 = w1 * d1 + n1, t2 = w2 * d2 + n2;
+        const [N, D] = op === '+' ? [t1 * d2 + t2 * d1, d1 * d2] : op === '\\times' ? [t1 * t2, d1 * d2] : [t1 * d2, d1 * t2];
+        if (N <= D || (N / gcdA(N, D)) % (D / gcdA(N, D)) === 0) return G['ic-fdp'](r);
+        const g = gcdA(N, D), n = N / g, dd = D / g, w = Math.floor(n / dd), m = n - w * dd, mixed = m === 0 ? String(w) : `${w || ''}\\tfrac{${m}}{${dd}}`;
+        const mid = op === '+' ? `\\dfrac{${t1 * d2}}{${d1 * d2}} + \\dfrac{${t2 * d1}}{${d1 * d2}}` : op === '\\times' ? `\\dfrac{${t1} \\times ${t2}}{${d1} \\times ${d2}}` : `\\dfrac{${t1}}{${d1}} \\times \\dfrac{${d2}}{${t2}}`;
+        return { q: `Work out $${w1}\\tfrac{${n1}}{${d1}} ${op} ${w2}\\tfrac{${n2}}{${d2}}$. Give your answer as a mixed number in its simplest form.`, how: 'Type an improper fraction such as 17/6, or a mixed number as 2+5/6.', nums: [N / D], tol: 1e-7, a: mixed,
+          sol: [`= \\dfrac{${t1}}{${d1}} ${op} \\dfrac{${t2}}{${d2}}`, `= ${mid} = \\dfrac{${N}}{${D}}`, `= ${mixed}`] };
+      }
+      if (k === 4) {
+        const a = r.int(2, 9), b = r.int(2, 6), c = r.int(2, 6), t = r.int(0, 4);
+        if (t === 0) return { q: `Work out $${a} + ${b} \\times ${c}$.`, how: one, nums: [a + b * c], a: String(a + b * c), sol: [`${b} \\times ${c} = ${b * c} \\text{ first}`, `${a} + ${b * c} = ${a + b * c}`] };
+        if (t === 1) return { q: `Work out $(${a} + ${b}) \\times ${c}$.`, how: one, nums: [(a + b) * c], a: String((a + b) * c), sol: [`\\text{Brackets first: } ${a} + ${b} = ${a + b}`, `${a + b} \\times ${c} = ${(a + b) * c}`] };
+        if (t === 2) return { q: `Work out $${a * c} - ${b}^2 \\div ${b}$.`, how: one, nums: [a * c - b], a: String(a * c - b), sol: [`${b}^2 = ${b * b}, \\quad ${b * b} \\div ${b} = ${b}`, `${a * c} - ${b} = ${a * c - b}`] };
+        if (t === 3) return { q: `Work out $-${a} \\times ${b} + ${c * 5}$.`, how: one, nums: [-a * b + c * 5], a: String(-a * b + c * 5), sol: [`-${a} \\times ${b} = -${a * b}`, `-${a * b} + ${c * 5} = ${-a * b + c * 5}`] };
+        return { q: `Work out $(-${a}) \\times (-${b}) - ${c}$.`, how: one, nums: [a * b - c], a: String(a * b - c), sol: [`(-${a}) \\times (-${b}) = ${a * b} \\text{ (negative times negative is positive)}`, `${a * b} - ${c} = ${a * b - c}`] };
+      }
+      if (k === 5) {
+        const t0 = -r.int(2, 15), up = r.int(5, 20), place = r.pick(['At midnight', 'At 6 a.m.', 'At dawn']);
+        if (r() < 0.5) return { q: `${place} the temperature was $${t0}\\,^\\circ\\text{C}$. By midday it had risen by $${up}$ degrees. Find the temperature at midday.`, how: one, nums: [t0 + up], a: `${t0 + up}\\,^\\circ\\text{C}`, sol: [`${t0} + ${up} = ${t0 + up}`] };
+        const hi = r.int(1, 12);
+        return { q: `The temperature in a town was $${hi}\\,^\\circ\\text{C}$ in the afternoon and $${t0}\\,^\\circ\\text{C}$ at night. By how many degrees did the temperature fall?`, how: one, nums: [hi - t0], a: `${hi - t0} \\text{ degrees}`, sol: [`${hi} - (${t0}) = ${hi} + ${-t0} = ${hi - t0}`] };
+      }
+      const pool = [[0.25, '\\tfrac14'], [0.3, '30\\%'], [0.35, '\\tfrac{7}{20}'], [0.375, '\\tfrac38'], [0.4, '0.4'], [0.42, '42\\%'], [0.45, '0.45'], [0.48, '\\tfrac{12}{25}'], [0.5, '\\tfrac12'], [0.55, '55\\%'], [0.6, '\\tfrac35'], [0.625, '\\tfrac58'], [0.65, '0.65'], [0.7, '70\\%'], [0.72, '\\tfrac{18}{25}'], [0.75, '0.75'], [0.8, '\\tfrac45']];
+      const s = r.int(0, pool.length - 5), pick = shuffleA(r, pool.slice(s, s + 5)).slice(0, 4), sorted = pick.slice().sort((x, y) => x[0] - y[0]);
+      return { q: `Write these in order of size, starting with the smallest: $${pick.map((x) => x[1]).join(', \\quad ')}$.`, how: 'Type them as decimals, smallest first, separated by commas.', nums: sorted.map((x) => x[0]), ordered: true, a: sorted.map((x) => x[1]).join(' < '),
+        sol: [pick.filter((x) => x[1] !== String(x[0])).map((x) => `${x[1]} = ${x[0]}`).join(', \\quad '), sorted.map((x) => x[1]).join(' < ')] };
+    };
+
+    /* ---------- C1.7–C1.8 indices and standard form ---------- */
+    const sfTex = (v) => { const e = Math.floor(Math.log10(Math.abs(v)) + 1e-9), m = rd(v / 10 ** e, 6); return `${m} \\times 10^{${e}}`; };
+    G['ic-stdform'] = (r) => {
+      const k = r.int(0, 5);
+      if (k === 0) {
+        const m = r.int(11, 99) / 10, e = r.pick([3, 4, 5, 6, 7, -2, -3, -4, -5]), v = rd(m * 10 ** e, 12);
+        const full = e > 0 ? bigA(v) : String(v);
+        return { q: `Write $${full}$ in standard form.`, how: sfHow, nums: [v], tol: 1e-9, a: `${m} \\times 10^{${e}}`, d: 1,
+          sol: [`${m} \\text{ lies between 1 and 10}`, `\\text{the point moves ${Math.abs(e)} places, so } ${full} = ${m} \\times 10^{${e}}`] };
+      }
+      if (k === 1) {
+        const m = r.int(11, 99) / 10, e = r.pick([3, 4, 5, 6, -2, -3, -4]), v = rd(m * 10 ** e, 12), full = e > 0 ? bigA(v) : String(v);
+        return { q: `Write $${m} \\times 10^{${e}}$ as an ordinary number.`, how: 'Type the number in full, with no spaces or commas.', nums: [v], tol: 1e-9, a: full,
+          sol: [`\\text{Move the digits ${Math.abs(e)} places ${e > 0 ? 'to make it bigger' : 'to make it smaller'}}`, `= ${full}`] };
+      }
+      if (k === 2) {
+        const b = r.pick([2, 3, 5, 7, 10]), p = r.int(2, 9), q = r.int(2, 6), t = r.int(0, 2);
+        if (t === 0) return { q: `$${b}^{${p}} \\times ${b}^{${q}} = ${b}^{k}$. Find the value of $k$.`, how: one, nums: [p + q], a: `k = ${p + q}`, sol: [`\\text{Multiply: add the indices}`, `${p} + ${q} = ${p + q}`] };
+        if (t === 1) return { q: `$${b}^{${p + q}} \\div ${b}^{${q}} = ${b}^{k}$. Find the value of $k$.`, how: one, nums: [p], a: `k = ${p}`, sol: [`\\text{Divide: subtract the indices}`, `${p + q} - ${q} = ${p}`] };
+        return { q: `$(${b}^{${p}})^{${q}} = ${b}^{k}$. Find the value of $k$.`, how: one, nums: [p * q], a: `k = ${p * q}`, sol: [`\\text{A power of a power: multiply the indices}`, `${p} \\times ${q} = ${p * q}`] };
+      }
+      if (k === 3) {
+        const t = r.int(0, 3);
+        if (t === 0) { const b = r.int(2, 9), n = b <= 4 ? r.int(1, 3) : r.int(1, 2); return { q: `Find the value of $${b}^{-${n}}$.`, how: 'Type a fraction such as 1/49.', nums: [1 / b ** n], tol: 1e-9, a: `\\tfrac{1}{${b ** n}}`, sol: [`${b}^{-${n}} = \\dfrac{1}{${b}^{${n}}} = \\dfrac{1}{${b ** n}}`] }; }
+        if (t === 1) { const b = r.int(2, 99); return { q: `Write down the value of $${b}^0$.`, how: one, nums: [1], a: '1', sol: [`\\text{Any non-zero number to the power 0 is } 1`] }; }
+        if (t === 2) { const b = r.pick([2, 3, 5]), m = r.int(2, 5), n = r.int(m + 1, m + 3), v = b ** (n - m); return { q: `Find the value of $${b}^{-${m}} \\times ${b}^{${n}}$.`, how: one, nums: [v], a: String(v), sol: [`${b}^{-${m} + ${n}} = ${b}^{${n - m}}`, `= ${v}`] }; }
+        const n = r.int(2, 4); return { q: `Write $10^{-${n}}$ as a decimal.`, how: one, nums: [10 ** -n], tol: 1e-9, a: (10 ** -n).toFixed(n), sol: [`10^{-${n}} = \\dfrac{1}{${10 ** n}} = ${(10 ** -n).toFixed(n)}`] };
+      }
+      const A = r.int(12, 95) / 10, n = r.int(2, 8), B = r.int(12, 95) / 10, m = r.nz(-5, 5), mul = k === 4;
+      if (A * 10 % 10 === 0 || B * 10 % 10 === 0) return G['ic-stdform'](r);
+      const v = mul ? A * B * 10 ** (n + m) : (A / B) * 10 ** (n - m), mant = mul ? rd(A * B, 4) : rd(A / B, 6);
+      if (!mul && Math.abs(rd(A / B, 2) - A / B) > 1e-9) return G['ic-stdform'](r);
+      const ans = sfTex(v);
+      if (/10\^\{0\}/.test(ans)) return G['ic-stdform'](r);
+      return { q: `Use your calculator to work out $(${A} \\times 10^{${n}}) ${mul ? '\\times' : '\\div'} (${B} \\times 10^{${m}})$. Give your answer in standard form.`, how: 'Type standard form like 2.4 x 10^4.', nums: [v], sf: 3, a: ans,
+        sol: [`${A} ${mul ? '\\times' : '\\div'} ${B} = ${mant}`, `10^{${n}} ${mul ? '\\times' : '\\div'} 10^{${m}} = 10^{${mul ? n + m : n - m}}`, `${mant} \\times 10^{${mul ? n + m : n - m}} = ${ans}`] };
+    };
+
+    /* ---------- C1.9–C1.10 estimation and limits of accuracy ---------- */
+    G['ic-accuracy'] = (r) => {
+      const k = r.int(0, 5);
+      if (k === 0) {
+        const X = r.int(100000, 999999), dps = r.int(1, 3), x = X / 10000, cut = 10 ** (4 - dps);
+        if (X % cut === cut / 2 || X % 10 === 0) return G['ic-accuracy'](r);
+        const v = Math.round(X / cut) / 10 ** dps;
+        return { q: `Write $${x}$ correct to ${dps} decimal place${dps > 1 ? 's' : ''}.`, how: dp(dps), nums: [v], dp: dps, a: v.toFixed(dps),
+          sol: [`\\text{The next digit is } ${String(X)[2 + dps]}${+String(X)[2 + dps] >= 5 ? ' \\ge 5, \\text{ so round up}' : ' < 5, \\text{ so round down}'}`, `${v.toFixed(dps)}`] };
+      }
+      if (k === 1) {
+        const D = r.int(1000, 9999), e = r.pick([-6, -5, -4, -3, -2, 1, 2]), s = r.int(1, 3), x = rd(D * 10 ** e, 10), cut = 10 ** (4 - s);
+        if (D % cut === cut / 2 || D % cut === 0 || Math.round(D / cut) * cut === 10000) return G['ic-accuracy'](r);
+        const v = rd(Math.round(D / cut) * cut * 10 ** e, 10), shown = e >= 0 ? bigA(x) : x.toFixed(-e), vs = e >= 0 ? bigA(v) : v.toFixed(Math.max(0, s - 4 - e));
+        return { q: `Write $${shown}$ correct to ${s} significant figure${s > 1 ? 's' : ''}.`, how: `Type the number, correct to ${s} significant figure${s > 1 ? 's' : ''}.`, nums: [v], sf: s, a: vs,
+          sol: [`\\text{Count ${s} figure${s > 1 ? 's' : ''} from the first non-zero digit; the next digit is } ${String(D)[s]}`, `${vs}`] };
+      }
+      if (k === 2) {
+        const x = r.int(1001, 99999), u = r.pick([10, 100, 1000]); if (x % u === u / 2) return G['ic-accuracy'](r);
+        const v = Math.round(x / u) * u;
+        return { q: `Write $${bigA(x)}$ correct to the nearest ${bigA(u)}.`, how: one, nums: [v], a: bigA(v), d: 1, sol: [`${bigA(x)} \\text{ lies between } ${bigA(Math.floor(x / u) * u)} \\text{ and } ${bigA(Math.ceil(x / u) * u)}`, `\\text{nearer to } ${bigA(v)}`] };
+      }
+      if (k === 3) {
+        const b1 = r.pick([20, 30, 40, 50, 60, 70, 80, 90, 200, 300]), b2 = r.int(2, 9), b3 = r.pick([2, 3, 4, 5, 0.2, 0.5]);
+        const x1 = rd(b1 + (b1 / 10) * r.int(-4, 4) / 1 + r.int(1, 9) / 10, 1), x2 = rd(b2 + r.int(-40, 40) / 100, 2), x3 = b3 < 1 ? rd(b3 + r.int(-40, 40) / 1000, 3) : rd(b3 + r.int(-40, 40) / 100, 2);
+        const r1 = EL.sig(x1, 1), r2 = EL.sig(x2, 1), r3 = EL.sig(x3, 1), est = rd((r1 * r2) / r3, 6);
+        if (!Number.isInteger(est) || r1 !== b1 || r2 !== b2 || r3 !== b3) return G['ic-accuracy'](r);
+        return { q: `By rounding each number correct to 1 significant figure, estimate the value of $\\dfrac{${x1} \\times ${x2}}{${x3}}$.`, how: one, nums: [est], a: String(est),
+          sol: [`${x1} \\approx ${r1},\\quad ${x2} \\approx ${r2},\\quad ${x3} \\approx ${r3}`, `\\dfrac{${r1} \\times ${r2}}{${r3}} = \\dfrac{${rd(r1 * r2, 4)}}{${r3}}`, `= ${est}`] };
+      }
+      if (k === 4) {
+        const [u, un, unit] = r.pick([[1, 'the nearest centimetre', 'cm'], [10, 'the nearest 10 metres', 'm'], [0.1, '1 decimal place', 'kg'], [5, 'the nearest 5 grams', 'g'], [100, 'the nearest 100 kilometres', ''], [1, 'the nearest kilogram', 'kg']]);
+        const L = rd(u * r.int(3, 60), 2), lo = rd(L - u / 2, 3), hi = rd(L + u / 2, 3), what = unit === '' ? 'The length of a river is' : unit === 'cm' ? 'A length is' : unit === 'm' ? 'The height of a hill is' : unit === 'g' ? 'The mass of a letter is' : 'The mass of a bag is';
+        if (unit === '' && L < 1000) return G['ic-accuracy'](r);
+        return { q: `${what} $${unit === '' ? bigA(L) : u === 0.1 ? L.toFixed(1) : L}$${unit ? ' ' + unit : ' km'}, correct to ${un}. Write down the lower bound and the upper bound.`, how: 'Type the lower bound, then the upper bound, separated by a comma.', nums: [lo, hi], ordered: true, a: `${lo} \\le x < ${hi}`,
+          sol: [`\\text{Half of } ${u} \\text{ is } ${u / 2}`, `${L} - ${u / 2} = ${lo},\\quad ${L} + ${u / 2} = ${hi}`] };
+      }
+      const N = r.int(80, 400), c = r.pick([12, 15, 24, 30, 40, 45, 52]); if (N % c === 0) return G['ic-accuracy'](r);
+      if (r() < 0.5) return { q: `${N} people go on a school trip. Each bus holds ${c} people. How many buses are needed?`, how: one, nums: [Math.ceil(N / c)], a: String(Math.ceil(N / c)),
+        sol: [`${N} \\div ${c} = ${rd(N / c, 2)}${Math.abs(rd(N / c, 2) - N / c) > 1e-9 ? '\\ldots' : ''}`, `\\text{Everyone needs a seat, so round up: } ${Math.ceil(N / c)}`] };
+      return { q: `A farm has ${N} eggs. They are packed in boxes of ${c}. How many boxes can be completely filled?`, how: one, nums: [Math.floor(N / c)], a: String(Math.floor(N / c)),
+        sol: [`${N} \\div ${c} = ${rd(N / c, 2)}${Math.abs(rd(N / c, 2) - N / c) > 1e-9 ? '\\ldots' : ''}`, `\\text{Only full boxes count, so round down: } ${Math.floor(N / c)}`] };
+    };
+
+    /* ---------- C1.11–C1.12 ratio, proportion and rates ---------- */
+    G['ic-ratio'] = (r) => {
+      const k = r.int(0, 7);
+      if (k === 0) {
+        const three = r() < 0.5, p = [r.int(1, 6), r.int(1, 6), r.int(1, 6)].slice(0, three ? 3 : 2), g = r.pick([2, 3, 4, 5, 6, 10]);
+        if (p.reduce(gcdA) !== 1 || p.every((x) => x === p[0])) return G['ic-ratio'](r);
+        const big = p.map((x) => x * g);
+        return { q: `Write the ratio $${big.join(' : ')}$ in its simplest form.`, how: ratioHow, nums: p, ordered: true, a: p.join(' : '), sol: [`\\text{Divide every part by } ${g}`, `${p.join(' : ')}`] };
+      }
+      if (k === 1) {
+        const p = [r.int(1, 7), r.int(1, 7)].concat(r() < 0.4 ? [r.int(1, 5)] : []), u = r.pick([3, 4, 5, 6, 8, 12, 15, 20, 25]), tot = u * p.reduce((s, x) => s + x, 0);
+        if (p.reduce(gcdA) !== 1 || p.every((x) => x === p[0])) return G['ic-ratio'](r);
+        const sh = p.map((x) => x * u);
+        return { q: `Share &#36;${tot} in the ratio $${p.join(' : ')}$.`, how: 'Type the shares in order, separated by commas.', nums: sh, ordered: true, a: sh.map((x) => `\\$${x}`).join(',\\ '),
+          sol: [`${p.join(' + ')} = ${p.reduce((s, x) => s + x, 0)} \\text{ parts}`, `\\text{one part} = ${tot} \\div ${p.reduce((s, x) => s + x, 0)} = ${u}`, sh.map((x, i) => `${p[i]} \\times ${u} = ${x}`).join(',\\quad ')] };
+      }
+      if (k === 2) {
+        const n = r.pick([2, 4, 5, 6, 8]), per = r.pick([25, 30, 40, 50, 60, 75, 80]), m = r.pick([3, 6, 10, 12, 15]), food = r.pick(['flour', 'rice', 'sugar', 'butter']);
+        if (m === n) return G['ic-ratio'](r);
+        return { q: `A recipe for ${n} people uses ${n * per} g of ${food}. How much ${food} is needed for ${m} people?`, how: one, nums: [m * per], a: `${m * per} \\text{ g}`,
+          sol: [`\\text{For 1 person: } ${n * per} \\div ${n} = ${per} \\text{ g}`, `\\text{For ${m} people: } ${per} \\times ${m} = ${m * per} \\text{ g}`] };
+      }
+      if (k === 3) {
+        const S = r.pick([25000, 50000, 20000, 100000, 200000]), d = r.int(12, 90) / 10, cm = rd(d * S, 6), km = rd(cm / 100000, 6);
+        return { q: `The scale of a map is $1 : ${bigA(S)}$. Two towns are ${d} cm apart on the map. Find the real distance between them in kilometres.`, how: one, nums: [km], tol: 1e-6, a: `${km} \\text{ km}`,
+          sol: [`${d} \\times ${bigA(S)} = ${bigA(cm)} \\text{ cm}`, `${bigA(cm)} \\div 100 = ${bigA(rd(cm / 100, 4))} \\text{ m}`, `${bigA(rd(cm / 100, 4))} \\div 1000 = ${km} \\text{ km}`] };
+      }
+      if (k === 4) {
+        const v = r.pick([8, 12, 16, 20, 24, 36, 40, 48, 60, 72, 80]), h = r.int(0, 3), m = r.pick([15, 30, 45]), D = rd(v * (h + m / 60), 4);
+        if (!Number.isInteger(D)) return G['ic-ratio'](r);
+        const T = rd(h + m / 60, 4), who = v < 30 ? 'A cyclist' : 'A car';
+        return { q: `${who} travels ${D} km in ${h ? `${h} hour${h > 1 ? 's' : ''} ` : ''}${m} minutes. Find the average speed in km/h.`, how: one, nums: [v], a: `${v} \\text{ km/h}`,
+          sol: [`${h ? `${h} \\text{ h }` : ''}${m} \\text{ min} = ${T} \\text{ h}`, `${D} \\div ${T} = ${v} \\text{ km/h}`] };
+      }
+      if (k === 5) {
+        const pa = r.pick([1.2, 1.5, 1.8, 2.4, 3, 3.6]), ma = r.pick([200, 250, 300, 400, 500]), mb = r.pick([400, 500, 600, 750, 1000]);
+        if (mb <= ma || mb % 100 || ma % 50) return G['ic-ratio'](r);
+        const ua = pa / (ma / 100), ub = ua * r.pick([0.8, 0.9, 1.1, 1.25]), pb = rd(ub * (mb / 100), 2);
+        if (Math.abs(rd(pb / (mb / 100), 4) - ub) > 1e-9 || Math.abs(rd(ua, 2) - ua) > 1e-9 || Math.abs(rd(ub, 2) - ub) > 1e-9) return G['ic-ratio'](r);
+        const best = ua < ub ? ma : mb;
+        return { q: `A small pack of rice has mass ${ma} g and costs &#36;${cents(pa)}. A large pack has mass ${mb} g and costs &#36;${cents(pb)}. Which pack is better value? Type its mass in grams.`, how: one, nums: [best], a: `\\text{the ${best === ma ? 'small' : 'large'} pack (${best} g)}`,
+          sol: [`\\text{small: } ${cents(pa)} \\div ${ma / 100} = ${cents(ua)} \\text{ per 100 g}`, `\\text{large: } ${cents(pb)} \\div ${mb / 100} = ${cents(ub)} \\text{ per 100 g}`, `\\text{the ${best === ma ? 'small' : 'large'} pack costs less for each 100 g}`] };
+      }
+      if (k === 6) {
+        const t = r.int(0, 4);
+        if (t === 0) { const rate = r.pick([8.5, 9, 10.5, 12, 12.5, 14, 15.5]), h = r.int(6, 38); return { q: `A worker is paid &#36;${moneyA(rate)} per hour. Find the pay for ${h} hours.`, how: one, nums: [rd(rate * h, 2)], a: `\\$${moneyA(rate * h)}`, sol: [`${rate} \\times ${h} = ${moneyA(rate * h)}`] }; }
+        if (t === 1) { const e = r.pick([12, 14, 15, 16, 18, 20]), L = r.int(15, 50); return { q: `A car travels ${e * L} km and uses ${L} litres of fuel. Find the fuel consumption in kilometres per litre.`, how: one, nums: [e], a: `${e} \\text{ km/litre}`, sol: [`${e * L} \\div ${L} = ${e} \\text{ km per litre}`] }; }
+        if (t === 2) { const d = r.pick([2.5, 2.7, 7.8, 8.9, 11.3, 0.8]), V = r.int(10, 80); return { q: `A block has volume ${V} cm$^3$ and mass ${rd(d * V, 2)} g. Using $\\text{density} = \\dfrac{\\text{mass}}{\\text{volume}}$, find its density in g/cm$^3$.`, how: one, nums: [d], a: `${d} \\text{ g/cm}^3`, sol: [`\\text{density} = ${rd(d * V, 2)} \\div ${V} = ${d} \\text{ g/cm}^3`] }; }
+        if (t === 3) { const A = r.pick([0.5, 2, 4, 5, 8]), P = r.pick([20, 25, 40, 50, 120, 150]); return { q: `A force of ${rd(P * A, 2)} newtons acts on an area of ${A} m$^2$. Using $\\text{pressure} = \\dfrac{\\text{force}}{\\text{area}}$, find the pressure in newtons per m$^2$.`, how: one, nums: [P], a: `${P} \\text{ N/m}^2`, sol: [`\\text{pressure} = ${rd(P * A, 2)} \\div ${A} = ${P} \\text{ N/m}^2`] }; }
+        const pd = r.pick([40, 80, 120, 250, 350]), ar = r.pick([12, 25, 40, 60, 150]);
+        return { q: `An island has an area of ${ar} km$^2$ and a population of ${bigA(pd * ar)}. Using $\\text{population density} = \\dfrac{\\text{population}}{\\text{area}}$, find the population density in people per km$^2$.`, how: one, nums: [pd], a: `${pd} \\text{ people per km}^2`, sol: [`${bigA(pd * ar)} \\div ${ar} = ${pd}`] };
+      }
+      const L = r.pick([20, 25, 40, 60, 75, 120]), mins = r.pick([8, 12, 15, 20, 30]);
+      if (r() < 0.5) return { q: `Water flows into a tank at ${L} litres per minute. How many litres flow in ${mins} minutes?`, how: one, nums: [L * mins], a: `${L * mins} \\text{ litres}`, sol: [`${L} \\times ${mins} = ${L * mins} \\text{ litres}`] };
+      return { q: `A tank holds ${L * mins} litres. It is filled at ${L} litres per minute. How many minutes does it take to fill the empty tank?`, how: one, nums: [mins], a: `${mins} \\text{ minutes}`, sol: [`${L * mins} \\div ${L} = ${mins} \\text{ minutes}`] };
+    };
+
+    /* ---------- C1.13–C1.16 percentages, calculator, time and money ---------- */
+    G['ic-percent'] = (r) => {
+      const k = r.int(0, 10);
+      if (k === 0) {
+        const p = r.pick([5, 10, 15, 20, 25, 30, 35, 40, 60, 75, 120, 150]), Q = r.int(2, 40) * 20, v = rd((p * Q) / 100, 2);
+        return { q: `Find ${p}% of ${Q}${r() < 0.5 ? ' kg' : ''}.`, how: one, nums: [v], a: String(v), sol: [`${p}\\% = ${p / 100}`, `${p / 100} \\times ${Q} = ${v}`] };
+      }
+      if (k === 1) {
+        const b = r.pick([20, 25, 40, 50, 80, 200, 250]), p = r.pick([10, 15, 20, 30, 35, 40, 45, 60, 64, 72, 80, 125, 140]), a = rd((p * b) / 100, 4);
+        if (!Number.isInteger(a)) return G['ic-percent'](r);
+        const [what, of] = r.pick([[`A student scores ${a} out of ${b} in a test.`, 'What percentage is this?'], [`Express ${a} as a percentage of ${b}.`, '']]);
+        return { q: `${what} ${of}`.trim(), how: pctHow, nums: [p], a: `${p}\\%`, sol: [`\\dfrac{${a}}{${b}} \\times 100`, `= ${p}\\%`] };
+      }
+      if (k === 2) {
+        const P = r.int(4, 60) * 10, p = r.pick([5, 10, 12, 15, 20, 25, 30, 35, 40]), t = r.int(0, 2), up = t === 2;
+        const m = rd(1 + (up ? p : -p) / 100, 2), v = rd(P * m, 2);
+        const q = t === 0 ? `A jacket costs &#36;${P}. In a sale there is a discount of ${p}%. Find the sale price.` : t === 1 ? `Decrease ${P} by ${p}%.` : `A worker earns &#36;${P} a week. She gets a pay rise of ${p}%. Find her new weekly pay.`;
+        return { q, how: one, nums: [v], a: t === 1 ? String(v) : `\\$${moneyA(v)}`,
+          sol: [`${p}\\% \\text{ of } ${P} = ${rd((P * p) / 100, 2)}`, `${P} ${up ? '+' : '-'} ${rd((P * p) / 100, 2)} = ${moneyA(v)}`, `\\text{or } ${P} \\times ${m} = ${moneyA(v)}`] };
+      }
+      if (k === 3) {
+        const B = r.int(10, 80) * 5, p = r.pick([5, 10, 12, 15, 20, 25, 30, 40]), prof = r() < 0.65, S = rd(B * (1 + (prof ? p : -p) / 100), 2);
+        return { q: `A shop buys a ${r.pick(['bicycle', 'table', 'camera', 'guitar'])} for &#36;${B} and sells it for &#36;${moneyA(S)}. Find the percentage ${prof ? 'profit' : 'loss'}.`, how: pctHow, nums: [p], a: `${p}\\%`,
+          sol: [`\\text{${prof ? 'profit' : 'loss'}} = ${prof ? `${moneyA(S)} - ${B}` : `${B} - ${moneyA(S)}`} = ${moneyA(Math.abs(S - B))}`, `\\dfrac{${moneyA(Math.abs(S - B))}}{${B}} \\times 100`, `= ${p}\\%`] };
+      }
+      if (k === 4) {
+        const P = r.int(5, 60) * 100, R = r.pick([2, 2.5, 3, 3.5, 4, 5, 6]), T = r.int(2, 8), I = rd((P * R * T) / 100, 2), tot = r() < 0.5;
+        return { q: `&#36;${P} is invested at ${R}% per year simple interest. Find the ${tot ? 'total value of the investment' : 'total interest'} after ${T} years.`, how: one, nums: [tot ? P + I : I], a: `\\$${moneyA(tot ? P + I : I)}`,
+          sol: [`\\text{interest for 1 year} = ${R}\\% \\text{ of } ${P} = ${rd((P * R) / 100, 2)}`, `\\text{for ${T} years: } ${rd((P * R) / 100, 2)} \\times ${T} = ${moneyA(I)}`].concat(tot ? [`${P} + ${moneyA(I)} = ${moneyA(P + I)}`] : []) };
+      }
+      if (k === 5) {
+        const P = r.int(5, 50) * 100, R = r.pick([2, 3, 4, 5, 6, 1.5, 2.5]), n = r.int(2, 5), A = P * (1 + R / 100) ** n;
+        return { q: `&#36;${P} is invested at ${R}% per year compound interest. Find the value of the investment after ${n} years. Give your answer correct to the nearest cent.`, how: dp(2), nums: [rd(A, 2)], dp: 2, a: `\\$${cents(A)}`,
+          sol: [`\\text{multiplier} = 1 + ${R / 100} = ${rd(1 + R / 100, 4)}`, `${P} \\times ${rd(1 + R / 100, 4)}^{${n}}`, `= ${cents(A)}`] };
+      }
+      if (k === 6) {
+        const t = r.int(1, 23) * 60 + r.pick([5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55]), to24 = r() < 0.5, h = Math.floor(t / 60), m = t % 60;
+        if (to24) return { q: `Write ${clock12(t)} in the 24-hour clock.`, how: clockHow, nums: [h, m], ordered: true, a: `\\text{${clock24(t)}}`, d: 1, sol: [h >= 12 ? `\\text{p.m.: add 12 to the hour (except 12 p.m.)}` : `\\text{a.m.: keep the hour, with a 0 in front if needed}`, `\\text{${clock24(t)}}`] };
+        return { q: `A clock shows the 24-hour time ${clock24(t)}. Write this time using the 12-hour clock, with a.m. or p.m.`, how: 'Type the hour and the minutes separated by a comma (for example 3, 15); the answer below says a.m. or p.m.', nums: [h % 12 === 0 ? 12 : h % 12, m], ordered: true, a: `\\text{${clock12(t)}}`, d: 1,
+          sol: [h === 12 ? `\\text{the hour after midday, so p.m.}` : h > 12 ? `${h} - 12 = ${h - 12}, \\text{ p.m.}` : `\\text{before 12 00, so a.m.}`, `\\text{${clock12(t)}}`] };
+      }
+      if (k === 7) {
+        const s = r.int(5 * 60, 20 * 60) + r.pick([0, 5, 10, 15, 20, 25, 35, 40, 50]), dur = r.int(40, 320), e = s + dur, over = e >= 1440;
+        if (over) return G['ic-percent'](r);
+        const toHour = 60 - (s % 60);
+        return { q: `A ${r.pick(['train', 'bus', 'ferry'])} leaves at ${clock24(s)} and arrives at ${clock24(e)} the same day. How long does the journey take?`, how: hmHow, nums: [Math.floor(dur / 60), dur % 60], ordered: true, a: hmA(dur),
+          sol: s % 60 && dur > toHour ? [`\\text{${clock24(s)} to ${clock24(s + toHour)}} = ${toHour} \\text{ min}`, `\\text{${clock24(s + toHour)} to ${clock24(e)}} = ${hmA(e - s - toHour)}`, `\\text{total} = ${hmA(dur)}`] : [`\\text{${clock24(s)} to ${clock24(e)}} = ${hmA(dur)}`] };
+      }
+      if (k === 8) {
+        const diff = r.pick([2, 3, 5, 7, 8]), ahead = r() < 0.5, dep = r.int(6, 15) * 60 + r.pick([0, 15, 30, 45]), fl = r.int(2, 9) * 60 + r.pick([0, 15, 20, 30, 40, 45]), arr = dep + fl + (ahead ? diff : -diff) * 60;
+        if (arr >= 1440 || arr < 0) return G['ic-percent'](r);
+        return { q: `A plane leaves city A at ${clock24(dep)} local time. The flight takes ${Math.floor(fl / 60)} hours${fl % 60 ? ` ${fl % 60} minutes` : ''}. The local time in city B is ${diff} hours ${ahead ? 'ahead of' : 'behind'} city A. Find the local time in city B when the plane lands.`, how: clockHow, nums: [Math.floor(arr / 60), arr % 60], ordered: true, a: `\\text{${clock24(arr)}}`,
+          sol: [`\\text{In city A time it lands at ${clock24(dep + fl)}}`, `\\text{City B is ${diff} h ${ahead ? 'ahead, so add' : 'behind, so subtract'} ${diff} h}`, `\\text{${clock24(arr)}}`] };
+      }
+      if (k === 9) {
+        const [cur, rate] = r.pick([['euros (€)', 0.92], ['pounds (£)', 0.79], ['ringgit (RM)', 4.7], ['rupees', 83.5], ['yen', 150]]), D = r.int(4, 60) * 10, to = r() < 0.6;
+        if (to) return { q: `The exchange rate is &#36;1 = ${rate} ${cur}. Change &#36;${D} into ${cur.split(' ')[0]}.`, how: one, nums: [rd(D * rate, 2)], a: `${moneyA(D * rate)} \\text{ ${cur.split(' ')[0]}}`, sol: [`${D} \\times ${rate} = ${moneyA(D * rate)}`] };
+        const amt = rd(D * rate, 2);
+        return { q: `The exchange rate is &#36;1 = ${rate} ${cur}. Change ${moneyA(amt)} ${cur.split(' ')[0]} into dollars.`, how: one, nums: [D], a: `\\$${D}`, sol: [`${moneyA(amt)} \\div ${rate} = ${D}`] };
+      }
+      const t = r.int(0, 2);
+      if (t === 0) { const h = r.int(1, 5), q4 = r.pick([0.25, 0.5, 0.75, 0.1, 0.2, 0.4, 0.6, 0.8]), m = Math.round(q4 * 60); return { q: `A calculator shows a time of $${rd(h + q4, 2)}$ hours. Write this in hours and minutes.`, how: hmHow, nums: [h, m], ordered: true, a: hmA(h * 60 + m), sol: [`${q4} \\times 60 = ${m} \\text{ minutes}`, `${hmA(h * 60 + m)}`] }; }
+      if (t === 1) { const h = r.int(1, 6), m = r.pick([15, 30, 45, 6, 12, 18, 24, 36, 48]), v = rd(h + m / 60, 4); return { q: `Write ${h} hours ${m} minutes in hours, as a decimal, ready to enter on a calculator.`, how: one, nums: [v], a: `${v} \\text{ hours}`, sol: [`${m} \\div 60 = ${rd(m / 60, 4)}`, `${h} + ${rd(m / 60, 4)} = ${v}`] }; }
+      const n = r.int(3, 9), each = r.pick([1.2, 2.4, 3.6, 4.8, 0.6, 1.5, 2.5]), tot = rd(n * each, 2);
+      return { q: `${n} pens cost &#36;${cents(each)} each. A calculator shows the total cost as $${tot}$. Write the total cost as it should be written in dollars and cents.`, how: one, nums: [tot], a: `\\$${cents(tot)}`, d: 1, sol: [`${n} \\times ${cents(each)} = ${tot}`, `\\text{money has 2 decimal places: } \\$${cents(tot)}`] };
+    };
+  }
+  /* ---------- IGCSE Core · Algebra and graphs (C2.1–C2.11) ---------- */
+  {
+    const sgn = (v) => (v < 0 ? `- ${-v}` : `+ ${v}`);
+    const br = (v) => (v < 0 ? `(${v})` : String(v));
+    const T = (c, s, first) => EL.term(c, s, first);
+    const two = (A, a, B, b) => (T(A, a, true) + T(B, b, !A)) || '0';
+    const ints = (lo, hi, inLo, inHi) => { const o = []; for (let n = Math.ceil(lo); n <= Math.floor(hi); n++) { if ((n === lo && !inLo) || (n === hi && !inHi)) continue; o.push(n); } return o; };
+    const list = 'Type the numbers, separated by commas.';
+    /* a table of TeX cells (each cell is wrapped in TeX dollars here, so this source has no doubled TeX dollars when it is merged) */
+    const tbl = (rows) => `<table class="qt">${rows.map((rw) => `<tr>${rw.map((c, i) => (i ? `<td>$ ${c}$</td>` : `<th>$ ${c}$</th>`)).join('')}</tr>`).join('')}</table>`;
+    const pw = (s, n) => (n === 1 ? s : `${s}^{${n}}`);
+
+    G['ic-manip'] = (r) => {
+      const k = r.int(0, 5);
+      if (k === 0) {
+        const a = r.nz(-5, 6), b = r.nz(-6, 5), p = r.int(2, 6), q = r.nz(-5, 5), v = p * a + q * b;
+        return { q: `Find the value of $ ${p}a ${q < 0 ? '-' : '+'} ${Math.abs(q) === 1 ? '' : Math.abs(q)}b$ when $a = ${a}$ and $b = ${b}$.`, how: one, nums: [v], a: String(v),
+          sol: [`${p} \\times ${br(a)} ${q < 0 ? '-' : '+'} ${Math.abs(q) === 1 ? '' : Math.abs(q) + ' \\times '}${br(b)}`, `= ${p * a} ${sgn(q * b)} = ${v}`] };
+      }
+      if (k === 1) {
+        const x = r.nz(-5, 5), q = r.nz(-6, 6), c = r.int(-9, 9), v = x * x + q * x + c;
+        return { q: `Find the value of $ ${P([1, q, c])}$ when $x = ${x}$.`, how: one, nums: [v], a: String(v),
+          sol: [`(${x})^2 ${q < 0 ? '-' : '+'} ${Math.abs(q)} \\times ${br(x)}${c ? ' ' + sgn(c) : ''}`, `= ${x * x} ${sgn(q * x)}${c ? ' ' + sgn(c) : ''} = ${v}`] };
+      }
+      if (k === 2) {
+        const p = r.nz(-6, 9), q = r.nz(-8, 8), s = r.nz(-7, 7), t = r.nz(-8, 8); if (p + s === 0 || q + t === 0) return G['ic-manip'](r);
+        const A = p + s, B = q + t;
+        return { q: `Simplify $ ${two(p, 'a', q, 'b')}${T(s, 'a')}${T(t, 'b')}$.`, how: 'Type an expression in a and b, e.g. 3a - 2b.', expr: `${A}*a+(${B})*b`, vars: ['a', 'b'], a: two(A, 'a', B, 'b'),
+          sol: [`\\text{Collect the } a \\text{ terms and the } b \\text{ terms: } ${two(p, 'a', s, 'a')} = ${T(A, 'a', true)},\\ \\ ${two(q, 'b', t, 'b')} = ${T(B, 'b', true)}`, `= ${two(A, 'a', B, 'b')}`] };
+      }
+      if (k === 3) {
+        const p = r.int(2, 6), a = r.int(1, 4), b = r.nz(-7, 7), q = r.nz(-5, 5), c = r.int(1, 4), d = r.nz(-7, 7), X = p * a + q * c, C = p * b + q * d;
+        if (X === 0 || C === 0 || Math.abs(q) === 1) return G['ic-manip'](r);
+        return { q: `Expand and simplify $ ${p}(${P([a, b])}) ${q < 0 ? '-' : '+'} ${Math.abs(q)}(${P([c, d])})$.`, how: ex(), expr: `${X}*x+(${C})`, a: P([X, C]),
+          sol: [`${p}(${P([a, b])}) = ${P([p * a, p * b])}`, `${q}(${P([c, d])}) = ${P([q * c, q * d])}`, `${P([p * a, p * b])}${T(q * c, 'x')}${T(q * d, '')} = ${P([X, C])}`] };
+      }
+      if (k === 4) {
+        const a = r.pick([1, 1, 2, 3]), b = r.nz(-7, 7), c = r.pick([1, 1, 2]), d = r.nz(-7, 7), co = [a * c, a * d + b * c, b * d];
+        if (co[1] === 0) return G['ic-manip'](r);
+        return { q: `Expand and simplify $(${P([a, b])})(${P([c, d])})$.`, how: ex(), expr: `(${a}*x+(${b}))*(${c}*x+(${d}))`, a: P(co), d: 2,
+          sol: [`${T(a * c, 'x^2', true)}${T(a * d, 'x')}${T(b * c, 'x')}${T(b * d, '')}`, `= ${P(co)}`] };
+      }
+      const h = r.int(2, 8), p = r.int(1, 6), q = r.nz(-9, 9), f = r.int(0, 2);
+      if (EL.gcd(p, Math.abs(q)) !== 1) return G['ic-manip'](r);
+      if (f === 0) return { q: `Factorise $ ${P([h * p, h * q])}$.`, how: ex(), expr: `${h}*(${p}*x+(${q}))`, a: `${h}(${P([p, q])})`,
+        sol: [`\\text{The highest common factor of } ${h * p}x \\text{ and } ${h * Math.abs(q)} \\text{ is } ${h}`, `${h}(${P([p, q])})`] };
+      if (f === 1) return { q: `Factorise completely $ ${h * p}x^2 ${sgn(h * q)}x$.`, how: ex(), expr: `${h}*x*(${p}*x+(${q}))`, a: `${h}x(${P([p, q])})`,
+        sol: [`\\text{The highest common factor of } ${h * p}x^2 \\text{ and } ${h * Math.abs(q)}x \\text{ is } ${h}x`, `${h}x(${P([p, q])})`] };
+      return { q: `Factorise completely $ ${h * p}x^2 ${sgn(h * q)}xy$.`, how: 'Type an expression in x and y, e.g. 2x(x + 3y).', expr: `${h}*x*(${p}*x+(${q})*y)`, vars: ['x', 'y'], a: `${h}x(${two(p, 'x', q, 'y')})`,
+        sol: [`\\text{The highest common factor of } ${h * p}x^2 \\text{ and } ${h * Math.abs(q)}xy \\text{ is } ${h}x`, `${h}x(${two(p, 'x', q, 'y')})`] };
+    };
+
+    G['ic-indices'] = (r) => {
+      const k = r.int(0, 5);
+      if (k === 0) {
+        const b = r.pick([2, 3, 4, 5, 10]), n = r.int(b === 2 ? -5 : b === 10 ? -3 : -3, 0), v = b ** n;
+        if (n === 0) return { q: `Write down the value of $ ${b * r.int(1, 9)}^0$.`, how: one, nums: [1], a: '1', sol: [`\\text{Any number (except 0) to the power 0 is } 1`] };
+        return { q: `Find the value of $ ${b}^{${n}}$. Give your answer as a fraction.`, how: one, nums: [v], a: `\\tfrac{1}{${b ** -n}}`,
+          sol: n === -1 ? [`${b}^{-1} = \\dfrac{1}{${b}}`] : [`${b}^{${n}} = \\dfrac{1}{${b}^{${-n}}}`, `= \\dfrac{1}{${b ** -n}}`] };
+      }
+      if (k === 1) {
+        const p = r.int(2, 6), q = r.int(2, 7), m = r.int(2, 8), n = r.nz(-5, 6); if (m + n < 1) return G['ic-indices'](r);
+        return { q: `Simplify $ ${p}x^{${m}} \\times ${q}${pw('x', n)}$.`, how: ex(), expr: `${p * q}*x^(${m + n})`, a: `${p * q}${pw('x', m + n)}`,
+          sol: [`${p} \\times ${q} = ${p * q}`, `x^{${m}} \\times ${pw('x', n)} = x^{${m} ${n < 0 ? '-' : '+'} ${Math.abs(n)}} = ${pw('x', m + n)}`] };
+      }
+      if (k === 2) {
+        const q = r.int(2, 5), kk = r.int(2, 6), m = r.int(3, 9), n = r.nz(-3, 8); if (m - n < 1) return G['ic-indices'](r);
+        return { q: `Simplify $ ${q * kk}a^{${m}} \\div ${q}${pw('a', n)}$.`, how: ex('a'), expr: `${kk}*a^(${m - n})`, vars: ['a'], a: `${kk}${pw('a', m - n)}`,
+          sol: [`${q * kk} \\div ${q} = ${kk}`, `a^{${m}} \\div ${pw('a', n)} = a^{${m} - ${br(n)}} = ${pw('a', m - n)}`] };
+      }
+      if (k === 3) {
+        const p = r.int(2, 5), m = r.int(2, 5), n = p > 3 ? 2 : r.int(2, 3), y = r.int(0, 3);
+        if (!y) return { q: `Simplify $(${p}x^{${m}})^{${n}}$.`, how: ex(), expr: `${p ** n}*x^${m * n}`, a: `${p ** n}x^{${m * n}}`,
+          sol: [`${p}^{${n}} = ${p ** n}`, `(x^{${m}})^{${n}} = x^{${m} \\times ${n}} = x^{${m * n}}`] };
+        return { q: `Simplify $(${p}x^{${m}}${pw('y', y)})^{${n}}$.`, how: 'Type an expression in x and y, e.g. 8x^6y^3.', expr: `${p ** n}*x^${m * n}*y^${y * n}`, vars: ['x', 'y'], a: `${p ** n}x^{${m * n}}y^{${y * n}}`, d: 2,
+          sol: [`${p}^{${n}} = ${p ** n}`, `(x^{${m}})^{${n}} = x^{${m * n}}`, `(${pw('y', y)})^{${n}} = y^{${y * n}}`] };
+      }
+      if (k === 4) {
+        const p = r.int(2, 7), q = r.int(2, 6), m1 = r.int(3, 8), m2 = r.int(-6, -1), n1 = r.int(1, 5), n2 = r.int(1, 4); if (m1 + m2 < 1) return G['ic-indices'](r);
+        return { q: `Simplify $ ${p}x^{${m1}}${pw('y', n1)} \\times ${q}x^{${m2}}${pw('y', n2)}$.`, how: 'Type an expression in x and y, e.g. 30x^2y^5.', expr: `${p * q}*x^(${m1 + m2})*y^${n1 + n2}`, vars: ['x', 'y'], a: `${p * q}${pw('x', m1 + m2)}y^{${n1 + n2}}`,
+          sol: [`${p} \\times ${q} = ${p * q}`, `x^{${m1}} \\times x^{${m2}} = x^{${m1} - ${-m2}} = ${pw('x', m1 + m2)}`, `${pw('y', n1)} \\times ${pw('y', n2)} = y^{${n1 + n2}}`] };
+      }
+      const b = r.pick([2, 2, 3, 4, 5, 10]), x = r.int(b === 2 ? -4 : -2, b === 2 ? 7 : b === 10 ? 4 : 4), N = x < 0 ? `\\dfrac{1}{${b ** -x}}` : String(b ** x);
+      return { q: `Find the value of $x$ when $ ${b}^x = ${N}$.`, how: one, nums: [x], a: `x = ${x}`,
+        sol: [x === 0 ? `1 = ${b}^0` : x < 0 ? `\\dfrac{1}{${b ** -x}} = \\dfrac{1}{${pw(String(b), -x)}} = ${b}^{${x}}` : `${b ** x} = ${pw(String(b), x)}`, `x = ${x}`] };
+    };
+
+    G['ic-linear'] = (r) => {
+      const k = r.int(0, 4);
+      if (k === 0) {
+        const x0 = r.nz(-9, 12), a = r.int(2, 9), b = r.nz(-15, 15), c = a * x0 + b;
+        return { q: `Solve $ ${a}x ${sgn(b)} = ${c}$.`, how: one, nums: [x0], a: `x = ${x0}`, sol: [`${a}x = ${c} ${sgn(-b)} = ${c - b}`, `x = ${c - b} \\div ${a} = ${x0}`] };
+      }
+      if (k === 1) {
+        const x0 = r.int(-6, 10), a = r.int(2, 9), c = r.int(1, 8), b = r.nz(-12, 12); if (a === c) return G['ic-linear'](r);
+        const d = a * x0 + b - c * x0; if (d === 0) return G['ic-linear'](r);
+        return { q: `Solve $ ${a}x ${sgn(b)} = ${c === 1 ? '' : c}x ${sgn(d)}$.`, how: one, nums: [x0], a: `x = ${x0}`,
+          sol: [`${a}x - ${c === 1 ? '' : c}x = ${d} ${sgn(-b)}`, `${a - c}x = ${d - b}`, `x = ${x0}`] };
+      }
+      if (k === 2) {
+        const A = r.int(1, 20), B = r.int(2, 6), S = r.int(2, 5), Tt = r.nz(-8, 8), num = A - S * Tt, den = S + B, x0 = num / den;
+        if (Math.abs(Math.round(x0 * 100) - x0 * 100) > 1e-9) return G['ic-linear'](r);
+        return { q: `Solve $ ${A} - ${B}x = ${S}(x ${sgn(Tt)})$.`, how: one, nums: [x0], a: `x = ${rd(x0, 2)}`,
+          sol: [`${A} - ${B}x = ${S}x ${sgn(S * Tt)}`, `${A} ${sgn(-S * Tt)} = ${S}x + ${B}x \\Rightarrow ${num} = ${den}x`, `x = ${num} \\div ${den} = ${rd(x0, 2)}`] };
+      }
+      if (k === 3) {
+        const x = r.nz(-5, 8), y = r.nz(-5, 8), a1 = r.int(1, 5), a2 = r.int(1, 5), b1 = r.nz(-4, 4), b2 = r.pick([b1, -b1, r.nz(-4, 4)]);
+        if (a1 * b2 - a2 * b1 === 0) return G['ic-linear'](r);
+        const c1 = a1 * x + b1 * y, c2 = a2 * x + b2 * y, L = (Math.abs(b1) * Math.abs(b2)) / EL.gcd(Math.abs(b1), Math.abs(b2)), m1 = L / Math.abs(b1), m2 = L / Math.abs(b2), same = b1 * b2 > 0;
+        const X = same ? m1 * a1 - m2 * a2 : m1 * a1 + m2 * a2, C = same ? m1 * c1 - m2 * c2 : m1 * c1 + m2 * c2;
+        const e1 = `${two(a1, 'x', b1, 'y')} = ${c1}`, e2 = `${two(a2, 'x', b2, 'y')} = ${c2}`;
+        return { q: `Solve the simultaneous equations $ ${e1}$ and $ ${e2}$. Type $x$ then $y$.`, how: 'Type x, y separated by a comma.', nums: [x, y], ordered: true, a: `x = ${x},\\ y = ${y}`, d: 2,
+          sol: [m1 === 1 && m2 === 1 ? `\\text{The } y \\text{ terms are } ${T(b1, 'y', true)} \\text{ and } ${T(b2, 'y', true)}\\text{: ${same ? 'subtract' : 'add'} the equations}` : `\\text{Multiply the first equation by } ${m1} \\text{ and the second by } ${m2}\\text{, then ${same ? 'subtract' : 'add'}}`,
+            X === 1 ? `x = ${C}` : `${T(X, 'x', true)} = ${C} \\Rightarrow x = ${x}`, `${a1 === 1 ? '' : a1 + ' \\times '}${br(x)}${T(b1, 'y')} = ${c1} \\Rightarrow y = ${y}`] };
+      }
+      const f = r.int(0, 4);
+      if (f === 0) { const p = r.int(2, 9), q = r.nz(-12, 12);
+        return { q: `Make $x$ the subject of $y = ${p}x ${sgn(q)}$.`, how: 'Type an expression in y, e.g. (y - 3)/2.', expr: `(y-(${q}))/${p}`, vars: ['y'], a: `x = \\dfrac{y ${sgn(-q)}}{${p}}`,
+          sol: [`y ${sgn(-q)} = ${p}x`, `x = \\dfrac{y ${sgn(-q)}}{${p}}`] }; }
+      if (f === 1) return { q: `Make $t$ the subject of the formula $v = u + at$.`, how: 'Type an expression in v, u and a.', expr: '(v-u)/a', vars: ['v', 'u', 'a'], a: `t = \\dfrac{v - u}{a}`, sol: [`v - u = at`, `t = \\dfrac{v - u}{a}`] };
+      if (f === 2) return { q: `Make $w$ the subject of the formula $P = 2l + 2w$.`, how: 'Type an expression in P and l.', expr: '(p-2*l)/2', vars: ['p', 'l'], a: `w = \\dfrac{P - 2l}{2}`, sol: [`P - 2l = 2w`, `w = \\dfrac{P - 2l}{2}`] };
+      if (f === 3) return { q: `Make $h$ the subject of the formula $A = \\dfrac{bh}{2}$.`, how: 'Type an expression in A and b.', expr: '2*a/b', vars: ['a', 'b'], a: `h = \\dfrac{2A}{b}`, sol: [`2A = bh`, `h = \\dfrac{2A}{b}`] };
+      const p = r.int(2, 9), q = r.int(1, 15);
+      return { q: `Make $x$ the subject of $y = ${q} - ${p}x$.`, how: 'Type an expression in y, e.g. (3 - y)/2.', expr: `(${q}-y)/${p}`, vars: ['y'], a: `x = \\dfrac{${q} - y}{${p}}`, sol: [`${p}x = ${q} - y`, `x = \\dfrac{${q} - y}{${p}}`] };
+    };
+
+    G['ic-ineq'] = (r) => {
+      const k = r.int(0, 4);
+      if (k === 0) {
+        const lo = r.int(-6, 2), hi = lo + r.int(2, 6), iL = r() < 0.5, iH = r() < 0.5, ns = ints(lo, hi, iL, iH), v = r.pick(['x', 'n']);
+        return { q: `$ ${v}$ is an integer. List all the values of $ ${v}$ that satisfy $ ${lo} ${iL ? '\\le' : '<'} ${v} ${iH ? '\\le' : '<'} ${hi}$.`, how: list, nums: ns, a: ns.join(',\\ '),
+          sol: [`${lo} \\text{ is ${iL ? '' : 'not '}included and } ${hi} \\text{ is ${iH ? '' : 'not '}included}`, `${v} = ${ns.join(',\\ ')}`] };
+      }
+      if (k === 1) {
+        const c = r.int(-12, 12) / 2, gt = r() < 0.5, inc = Number.isInteger(c) && r() < 0.5, sym = gt ? (inc ? '\\ge' : '>') : inc ? '\\le' : '<';
+        const v = gt ? (inc ? c : Math.floor(c) + 1) : inc ? c : Math.ceil(c) - 1;
+        return { q: `Write down the ${gt ? 'smallest' : 'largest'} integer that satisfies $x ${sym} ${c}$.`, how: one, nums: [v], a: String(v),
+          sol: [`x ${sym} ${c} \\text{: } ${c} \\text{ ${inc ? 'is' : 'is not'} included}`, `\\text{The ${gt ? 'smallest' : 'largest'} integer is } ${v}`] };
+      }
+      if (k === 2) {
+        const a = r.int(-6, 2), b = a + r.int(2, 6), iA = r() < 0.5, iB = r() < 0.5, ns = ints(a, b, iA, iB);
+        return { q: `$x$ is an integer with $x ${iA ? '\\ge' : '>'} ${a}$ and $x ${iB ? '\\le' : '<'} ${b}$. List all the possible values of $x$.`, how: list, nums: ns, a: ns.join(',\\ '),
+          sol: [`\\text{Both together: } ${a} ${iA ? '\\le' : '<'} x ${iB ? '\\le' : '<'} ${b}`, `${a} \\text{ is ${iA ? '' : 'not '}included and } ${b} \\text{ is ${iB ? '' : 'not '}included}`, `x = ${ns.join(',\\ ')}`] };
+      }
+      if (k === 3) {
+        const lo = r.int(10, 14) * 10, hi = lo + r.int(2, 6) * 10, iH = r() < 0.5, n = hi - lo + (iH ? 1 : 0);
+        return { q: `A ride is only for people whose height, $h$ cm, satisfies $ ${lo} \\le h ${iH ? '\\le' : '<'} ${hi}$. Heights are measured to the nearest whole centimetre. How many different whole-number heights are allowed?`, how: one, nums: [n], a: String(n),
+          sol: [`\\text{From } ${lo} \\text{ to } ${iH ? hi : hi - 1} \\text{ inclusive}`, `${iH ? hi : hi - 1} - ${lo} + 1 = ${n}`] };
+      }
+      const a = r.int(-4, 0), b = a + r.int(2, 5), iA = r() < 0.5, iB = r() < 0.5, cands = [a - 0.5, a, a + 0.5, rd((a + b) / 2, 1), b - 0.1, b, b + 0.5].filter((v, i, s) => s.indexOf(v) === i);
+      const ok = cands.filter((v) => (iA ? v >= a : v > a) && (iB ? v <= b : v < b));
+      return { q: `Here are some numbers: $ ${cands.join(',\\ \\ ')}$. Which of them satisfy $ ${a} ${iA ? '\\le' : '<'} x ${iB ? '\\le' : '<'} ${b}$?`, how: list, nums: ok, a: ok.join(',\\ '), d: 1,
+        sol: [`${a} \\text{ is ${iA ? '' : 'not '}included and } ${b} \\text{ is ${iB ? '' : 'not '}included}`, ok.join(',\\ ')] };
+    };
+
+    G['ic-seq'] = (r) => {
+      const k = r.int(0, 5);
+      if (k === 0) {
+        const a = r.int(-10, 20), d = r.nz(-6, 9), s = [0, 1, 2, 3].map((i) => a + i * d);
+        return { q: `Write down the next two terms of the sequence $ ${s.join(',\\ ')},\\ \\ldots$ `, how: 'Type the two terms in order, separated by a comma.', nums: [a + 4 * d, a + 5 * d], ordered: true, a: `${a + 4 * d},\\ ${a + 5 * d}`,
+          sol: [`\\text{The terms go ${d > 0 ? 'up' : 'down'} by } ${Math.abs(d)} \\text{ each time}`, `${a + 3 * d} ${sgn(d)} = ${a + 4 * d},\\ \\ ${a + 4 * d} ${sgn(d)} = ${a + 5 * d}`] };
+      }
+      if (k === 1) {
+        const a = r.int(1, 8), d0 = r.int(1, 4), s = r.int(1, 2), t = [a]; for (let i = 0; i < 5; i++) t.push(t[i] + d0 + i * s);
+        return { q: `Write down the next two terms of the sequence $ ${t.slice(0, 5).join(',\\ ')},\\ \\ldots$ `, how: 'Type the two terms in order, separated by a comma.', nums: [t[5], t[5] + d0 + 5 * s], ordered: true, a: `${t[5]},\\ ${t[5] + d0 + 5 * s}`,
+          sol: [`\\text{The differences are } ${[0, 1, 2, 3].map((i) => d0 + i * s).join(',\\ ')} \\text{: they go up by } ${s}`, `${t[4]} + ${d0 + 4 * s} = ${t[5]},\\ \\ ${t[5]} + ${d0 + 5 * s} = ${t[5] + d0 + 5 * s}`] };
+      }
+      if (k === 2) {
+        const d = r.nz(-7, 9), c = r.int(-10, 12), s = [1, 2, 3, 4, 5].map((n) => d * n + c);
+        return { q: `Find an expression for the $n$th term of the sequence $ ${s.slice(0, 4).join(',\\ ')},\\ \\ldots$ `, how: ex('n'), expr: `${d}*n+(${c})`, vars: ['n'], a: P([d, c], 'n'),
+          sol: [`\\text{The common difference is } ${d} \\text{, so the } n\\text{th term starts } ${T(d, 'n', true)}`, `${s[0]} - ${br(d)} = ${c} \\Rightarrow ${P([d, c], 'n')}`] };
+      }
+      if (k === 3) {
+        const m = r.pick([1, 1, 1, 2, 3]), c = r.int(-5, 10), s = [1, 2, 3, 4, 5].map((n) => m * n * n + c);
+        if (m === 1 && c === 0) return G['ic-seq'](r);
+        return { q: `Find an expression for the $n$th term of the sequence $ ${s.slice(0, 4).join(',\\ ')},\\ \\ldots$ `, how: ex('n'), expr: `${m}*n^2+(${c})`, vars: ['n'], a: P([m, 0, c], 'n'),
+          sol: [`\\text{Compare with the square numbers } 1,\\ 4,\\ 9,\\ 16`, m === 1 ? `\\text{Each term is } ${Math.abs(c)} \\text{ ${c < 0 ? 'less' : 'more'} than } n^2` : `${m}n^2\\text{: } ${[1, 4, 9, 16].map((v) => m * v).join(',\\ ')}${c ? `\\text{, and each term is } ${Math.abs(c)} \\text{ ${c < 0 ? 'less' : 'more'}}` : ''}`, `n\\text{th term} = ${P([m, 0, c], 'n')}`] };
+      }
+      if (k === 4) {
+        const m = r.pick([1, 1, 2]), c = r.int(-5, 10), s = [1, 2, 3, 4].map((n) => m * n ** 3 + c);
+        if (m === 1 && c === 0) return G['ic-seq'](r);
+        return { q: `Find an expression for the $n$th term of the sequence $ ${s.join(',\\ ')},\\ \\ldots$ `, how: ex('n'), expr: `${m}*n^3+(${c})`, vars: ['n'], a: P([m, 0, 0, c], 'n'),
+          sol: [`\\text{Compare with the cube numbers } 1,\\ 8,\\ 27,\\ 64`, m === 1 ? `\\text{Each term is } ${Math.abs(c)} \\text{ ${c < 0 ? 'less' : 'more'} than } n^3` : `2n^3\\text{: } 2,\\ 16,\\ 54,\\ 128${c ? `\\text{, and each term is } ${Math.abs(c)} \\text{ ${c < 0 ? 'less' : 'more'}}` : ''}`, `n\\text{th term} = ${P([m, 0, 0, c], 'n')}`] };
+      }
+      const f = r.int(0, 2), N = r.int(10, 50);
+      if (f === 0) { const d = r.nz(-6, 9), c = r.int(-10, 10);
+        return { q: `The $n$th term of a sequence is $ ${P([d, c], 'n')}$. Find the ${N}th term.`, how: one, nums: [d * N + c], a: String(d * N + c), sol: [`${d} \\times ${N} ${sgn(c)}`.replace(' + 0', '').replace(' - 0', ''), `= ${d * N + c}`] }; }
+      if (f === 1) { const d = r.int(2, 9), c = r.int(-10, 10), n = r.int(12, 60), v = d * n + c;
+        return { q: `The $n$th term of a sequence is $ ${P([d, c], 'n')}$. Which term is equal to $ ${v}$?`, how: one, nums: [n], a: `\\text{the } ${n}\\text{th term}`, sol: [`${P([d, c], 'n')} = ${v}`, `${d}n = ${v - c} \\Rightarrow n = ${n}`] }; }
+      const c = r.int(-5, 9), n = r.int(5, 12);
+      return { q: `The $n$th term of a sequence is $ ${P([1, 0, c], 'n')}$. Find the ${n}th term.`, how: one, nums: [n * n + c], a: String(n * n + c), sol: [`${n}^2 ${c ? sgn(c) : ''}`, `= ${n * n + c}`] };
+    };
+
+    G['ic-practical'] = (r) => {
+      const k = r.int(0, 4);
+      if (k === 0) {
+        const T0 = r.pick([12, 15, 20, 24, 30, 36, 40, 45, 48, 90]), v = r.int(4, 18) * 5, D = (v * T0) / 60;
+        if (!Number.isInteger(D * 10)) return G['ic-practical'](r);
+        return { q: `A car travels $ ${D}$ km in $ ${T0}$ minutes. Find its average speed in km/h.`, how: one, nums: [v], a: `${v} \\text{ km/h}`,
+          sol: [`${T0} \\text{ minutes} = \\dfrac{${T0}}{60} \\text{ hours}`, `${D} \\div \\dfrac{${T0}}{60} = ${D} \\times \\dfrac{60}{${T0}} = ${v} \\text{ km/h}`] };
+      }
+      if (k === 1) {
+        const v = r.pick([8, 10, 12, 15, 16, 18, 20, 24]), T0 = r.pick([15, 20, 30, 40, 45, 50, 75, 90]), D = (v * T0) / 60;
+        if (!Number.isInteger(D * 10)) return G['ic-practical'](r);
+        return { q: `A cyclist rides $ ${D}$ km at an average speed of $ ${v}$ km/h. How many minutes does this take?`, how: one, nums: [T0], a: `${T0} \\text{ minutes}`,
+          sol: [`\\text{time} = \\dfrac{${D}}{${v}} \\text{ hours}`, `\\dfrac{${D}}{${v}} \\times 60 = ${T0} \\text{ minutes}`] };
+      }
+      if (k === 2) {
+        const [A, B, u1, u2] = r.pick([[50, 80, 'miles', 'kilometres'], [10, 8, 'dollars', 'euros'], [20, 9, 'pounds', 'kilograms'], [100, 360, 'dollars', 'ringgit'], [5, 40, 'gallons', 'pints']]), m = r.pick([2, 3, 4, 5, 6, 10]) / r.pick([1, 2, 5]), x = A * m, y = B * m;
+        if (!Number.isInteger(x * 10) || !Number.isInteger(y * 10)) return G['ic-practical'](r);
+        return { q: `A conversion graph is a straight line through $(0, 0)$ and $(${A}, ${B})$, with ${u1} across and ${u2} up. Use it to change $ ${x}$ ${u1} into ${u2}.`, how: one, nums: [y], a: `${rd(y, 2)} \\text{ ${u2}}`,
+          sol: [`${A} \\text{ ${u1}} = ${B} \\text{ ${u2}}`, `${x} = ${A} \\times ${rd(m, 3)} \\text{, so } ${B} \\times ${rd(m, 3)} = ${rd(y, 2)}`] };
+      }
+      if (k === 3) {
+        const V0 = r.int(0, 20) * 10, rate = r.int(2, 25), t = r.int(3, 12), V1 = V0 + rate * t;
+        return { q: `Water flows into a tank at a constant rate. The graph of volume against time is a straight line from $(0, ${V0})$ to $(${t}, ${V1})$, with time in minutes and volume in litres. Find the rate at which the water flows in, in litres per minute.`, how: one, nums: [rate], a: `${rate} \\text{ litres per minute}`,
+          sol: [`\\text{rate} = \\text{gradient} = \\dfrac{${V1} - ${V0}}{${t}}`, `= ${rate} \\text{ litres per minute}`] };
+      }
+      const v1 = r.pick([30, 40, 45, 48, 60, 72]), t1 = r.pick([20, 30, 40, 45]), s = r.pick([10, 15, 20, 30]), v2 = r.pick([36, 40, 48, 50, 60, 80]), t2 = r.pick([15, 30, 45]);
+      const d1 = (v1 * t1) / 60, d2 = (v2 * t2) / 60, tot = t1 + s + t2, av = ((d1 + d2) * 60) / tot;
+      if (!Number.isInteger(d1) || !Number.isInteger(d2) || Math.abs(av * 100 - Math.round(av * 100)) > 1e-9) return G['ic-practical'](r);
+      return { q: `A bus travels $ ${d1}$ km in $ ${t1}$ minutes, stops for $ ${s}$ minutes, then travels $ ${d2}$ km in $ ${t2}$ minutes. Find the average speed for the whole journey, including the stop, in km/h.`, how: one, nums: [av], a: `${rd(av, 2)} \\text{ km/h}`,
+        sol: [`\\text{total distance} = ${d1} + ${d2} = ${d1 + d2} \\text{ km}`, `\\text{total time} = ${t1} + ${s} + ${t2} = ${tot} \\text{ minutes} = ${F(tot, 60)} \\text{ h}`, `${d1 + d2} \\div ${F(tot, 60)} = ${rd(av, 2)} \\text{ km/h}`] };
+    };
+
+    G['ic-graphs'] = (r) => {
+      const k = r.int(0, 5);
+      if (k === 0) {
+        const s = r.pick([1, 1, -1]), b = r.int(-5, 5), c = r.int(-9, 9), x = r.int(-3, 3), y = s * x * x + b * x + c;
+        return { q: `Complete the table of values: find the value of $y = ${P([s, b, c])}$ when $x = ${x}$.`, how: one, nums: [y], a: String(y),
+          sol: [`y = ${s < 0 ? '-' : ''}(${x})^2${b ? ` ${b < 0 ? '-' : '+'} ${Math.abs(b) === 1 ? '' : Math.abs(b) + ' \\times '}${br(x)}` : ''}${c ? ' ' + sgn(c) : ''}`, `= ${y}`] };
+      }
+      if (k === 1) {
+        const a = r.pick([-12, -8, -6, -4, 2, 3, 4, 5, 6, 8, 10, 12]), x = r.pick([-4, -2, -1, -0.5, 0.5, 1, 2, 4, 5]), y = a / x;
+        return { q: `Find the value of $y = ${a < 0 ? '-' : ''}\\dfrac{${Math.abs(a)}}{x}$ when $x = ${x}$.`, how: one, nums: [y], a: String(rd(y, 4)), sol: [`y = \\dfrac{${a}}{${x}}`, `= ${rd(y, 4)}`] };
+      }
+      if (k === 2) {
+        const p = r.int(-3, 1), q = p + r.int(1, 4), b = -(p + q), c = p * q, xs = []; for (let x = p - 1; x <= q + 1; x++) xs.push(x);
+        return { q: `Here is a table of values for $y = ${P([1, b, c])}$. ${tbl([['x', ...xs], ['y', ...xs.map((x) => x * x + b * x + c)]])} Use the table to solve $ ${P([1, b, c])} = 0$.`, how: nums, nums: [p, q], a: `x = ${p} \\text{ or } x = ${q}`,
+          sol: [`\\text{The solutions are where } y = 0 \\text{, where the graph crosses the } x\\text{-axis}`, `x = ${p} \\text{ or } x = ${q}`] };
+      }
+      if (k === 3) {
+        const p = r.int(-6, 3), q = p + r.int(1, 8), h = (p + q) / 2;
+        return { q: `The graph of $y = ${P([1, -(p + q), p * q])}$ crosses the $x$-axis at $x = ${p}$ and $x = ${q}$. Find the equation of its line of symmetry. It is $x = k$: type $k$.`, how: one, nums: [h], a: `x = ${h}`,
+          sol: [`\\text{The line of symmetry is halfway between the roots}`, `x = \\dfrac{${p} + ${br(q)}}{2} = ${h}`] };
+      }
+      if (k === 4) {
+        const c = r.nz(-6, 4), s = r.int(1, 5), K = s * s + c;
+        return { q: `The curve $y = ${P([1, 0, c])}$ and the line $y = ${K}$ are drawn on the same grid. Find the $x$-coordinates of the points where they meet.`, how: nums, nums: [s, -s], a: `x = ${s} \\text{ or } x = -${s}`, d: 2,
+          sol: [`${P([1, 0, c])} = ${K}`, `x^2 = ${K} ${sgn(-c)} = ${s * s}`, `x = ${s} \\text{ or } x = -${s}`] };
+      }
+      const p = r.int(-3, 0), q = p + r.int(2, 4), m = p + q, c = -p * q, xs = []; for (let x = p - 1; x <= q + 1; x++) xs.push(x);
+      if (m === 0 && c === 0) return G['ic-graphs'](r);
+      return { q: `The table shows values of $y = x^2$ and of $y = ${P([m, c])}$. ${tbl([['x', ...xs], ['x^2', ...xs.map((x) => x * x)], [P([m, c]), ...xs.map((x) => m * x + c)]])} Find the $x$-coordinates of the points where the line meets the curve.`, how: nums, nums: [p, q], a: `x = ${p} \\text{ or } x = ${q}`, d: 2,
+        sol: [`\\text{The graphs meet where the two } y \\text{ values are equal}`, `\\text{At } x = ${p}\\text{: both are } ${p * p} \\text{; at } x = ${q}\\text{: both are } ${q * q}`, `x = ${p} \\text{ or } x = ${q}`] };
+    };
+  }
+  {
+    /* group C: coordinate geometry and geometry (C3.1–C3.6, C4.1–C4.7) */
+    const xyH = 'Type the x- and y-coordinates, separated by a comma.';
+    const eqH = 'Type the equation as y = …, e.g. y = 3x - 2.';
+    const brH = 'Type the bearing in degrees, e.g. 245.';
+    const neg = (v) => (v < 0 ? `(${v})` : String(v));
+    /* y = mx + c written out, with no "+ 0" and no "1x" */
+    const yx = (m, c) => { let s = m === 0 ? '' : m === 1 ? 'x' : m === -1 ? '-x' : F(m * 2, 2) + 'x'; if (c !== 0) s += s ? (c > 0 ? ' + ' : ' - ') + Math.abs(c) : String(c); return s || '0'; };
+    const b3 = (v) => String(v).padStart(3, '0');
+    const pm = (v) => (v < 0 ? `- ${Math.abs(v)}` : `+ ${v}`);
+
+    G['ic-lines'] = (r) => {
+      const t = r.int(0, 6);
+      if (t === 0) {
+        const x = r.int(-6, 6), y = r.int(-6, 6), dx = r.nz(-5, 5), dy = r.nz(-5, 5);
+        return { q: `$A$ is the point $(${x}, ${y})$. The point $B$ is ${Math.abs(dx)} units to the ${dx > 0 ? 'right' : 'left'} of $A$ and ${Math.abs(dy)} units ${dy > 0 ? 'above' : 'below'} $A$. Find the coordinates of $B$.`, how: xyH, nums: [x + dx, y + dy], ordered: true, a: `(${x + dx}, ${y + dy})`,
+          sol: [`x = ${x} ${pm(dx)} = ${x + dx}`, `y = ${y} ${pm(dy)} = ${y + dy}`] };
+      }
+      if (t === 1) {
+        const x1 = r.int(-6, 2), x2 = x1 + r.int(2, 7), y1 = r.int(-6, 2), y2 = y1 + r.int(2, 7), up = r() < 0.5;
+        const A = [x1, up ? y1 : y2], B = [x2, up ? y1 : y2], C = [x2, up ? y2 : y1], D = [x1, up ? y2 : y1];
+        return { q: `$ABCD$ is a rectangle with sides parallel to the axes. $A$ is $(${A})$, $B$ is $(${B})$ and $C$ is $(${C})$. Find the coordinates of $D$.`, how: xyH, nums: D, ordered: true, a: `(${D[0]}, ${D[1]})`,
+          sol: [`AD \\text{ is parallel to } BC \\text{, which is vertical, so } D \\text{ has the same } x \\text{ as } A: ${D[0]}`, `DC \\text{ is parallel to } AB \\text{, which is horizontal, so } D \\text{ has the same } y \\text{ as } C: ${D[1]}`, `D = (${D[0]}, ${D[1]})`] };
+      }
+      if (t === 2) {
+        const m = r.nz(-4, 5), c = r.int(-6, 6), x = r.int(-3, 4), y = m * x + c;
+        return { q: `Find the value of $y$ on the line $y = ${yx(m, c)}$ when $x = ${x}$.`, how: one, nums: [y], a: `y = ${y}`,
+          sol: [`y = ${m === 1 ? '' : m === -1 ? '-' : m + ' \\times '}${neg(x)} ${c ? pm(c) : ''} = ${y}`] };
+      }
+      if (t === 3) {
+        const m = r.nz(-3, 3), c = r.int(-4, 4), xs = [-1, 0, 1, 2, 3], ys = xs.map((x) => m * x + c);
+        return { q: `Complete the table of values for $y = ${yx(m, c)}$ for $x = -1, 0, 1, 2$ and $3$. Type the five values of $y$ in order.`, how: 'Type the five values in order, separated by commas.', nums: ys, ordered: true, a: ys.join(',\\ '),
+          sol: [`x = -1: \\ y = ${m * -1 + c}`, `x = 0: \\ y = ${c}, \\quad x = 1: \\ y = ${m + c}`, `x = 2: \\ y = ${2 * m + c}, \\quad x = 3: \\ y = ${3 * m + c}`] };
+      }
+      if (t === 4) {
+        const run = r.int(1, 4), rise = r.nz(-8, 8), x1 = r.int(-5, 2), y1 = r.int(-4, 4), x2 = x1 + run, y2 = y1 + rise;
+        return { q: `A straight line is drawn on a grid where each square is 1 unit. The line passes through the grid points $(${x1}, ${y1})$ and $(${x2}, ${y2})$. Count squares to find the gradient of the line.`, how: one, nums: [rise / run], a: F(rise, run),
+          sol: [`\\text{Across: from } x = ${x1} \\text{ to } x = ${x2} \\text{ is } ${run} \\text{ unit${run > 1 ? 's' : ''}}`, `\\text{${rise > 0 ? 'Up' : 'Down'}: from } y = ${y1} \\text{ to } y = ${y2} \\text{ is } ${Math.abs(rise)} \\text{ unit${Math.abs(rise) > 1 ? 's' : ''}${rise < 0 ? ', so the rise is } ' + rise : '}'}`, `\\text{gradient} = \\dfrac{\\text{rise}}{\\text{run}} = \\dfrac{${rise}}{${run}} = ${F(rise, run)}`] };
+      }
+      if (t === 5) {
+        const run = r.pick([2, 3, 4, 5]), m = r.nz(-4, 4), rise = m * run, up = rise > 0;
+        return { q: `A straight line on a grid goes ${up ? 'up' : 'down'} ${Math.abs(rise)} units for every ${run} unit${run > 1 ? 's' : ''} it goes to the right. Find the gradient of the line.`, how: one, nums: [m], a: String(m),
+          sol: [`\\text{gradient} = \\dfrac{\\text{rise}}{\\text{run}} = \\dfrac{${rise}}{${run}} = ${m}${up ? '' : ' \\text{ (the line goes down, so the gradient is negative)}'}`] };
+      }
+      const m = r.pick([-3, -2, 2, 3, 4, 5]), c = r.nz(-6, 6), k = r.nz(-4, 5), v = m * k + c;
+      return { q: `The point $(k, ${v})$ lies on the line $y = ${yx(m, c)}$. Find the value of $k$.`, how: one, nums: [k], a: `k = ${k}`,
+        sol: [`${v} = ${m}k ${pm(c)}`, `${m}k = ${v} ${pm(-c)} = ${v - c}`, `k = ${v - c} \\div ${neg(m)} = ${k}`] };
+    };
+
+    G['ic-lineq'] = (r) => {
+      const t = r.int(0, 5);
+      if (t === 0) {
+        const m = r.nz(-6, 6), c = r.nz(-9, 9), back = r() < 0.4;
+        const eq = back ? `y = ${c} ${m < 0 ? '-' : '+'} ${Math.abs(m) === 1 ? '' : Math.abs(m)}x` : `y = ${yx(m, c)}`;
+        return { q: `Write down the gradient and the $y$-intercept of the line $${eq}$. Type the gradient, then the $y$-intercept.`, how: 'Type the gradient and the y-intercept, separated by a comma.', nums: [m, c], ordered: true, a: `\\text{gradient } ${m}, \\ y\\text{-intercept } ${c}`,
+          sol: back ? [`${eq} \\text{ is the same line as } y = ${yx(m, c)}`, `m = ${m}, \\quad c = ${c}`] : [`y = mx + c: \\quad m = ${m}, \\quad c = ${c}`] };
+      }
+      if (t === 1) {
+        const a = r.int(-6, 6), b = r.int(-6, 6), d = b + r.nz(-6, 6), vert = r() < 0.5;
+        const P = vert ? [[a, b], [a, d]] : [[b, a], [d, a]];
+        return { q: `A straight line passes through the points $(${P[0]})$ and $(${P[1]})$. Its equation is $${vert ? 'x' : 'y'} = k$. Find the value of $k$.`, how: one, nums: [a], a: `${vert ? 'x' : 'y'} = ${a}`,
+          sol: [`\\text{Both points have } ${vert ? 'x' : 'y'} = ${a}\\text{, so the line is ${vert ? 'vertical' : 'horizontal'}: } ${vert ? 'x' : 'y'} = ${a}`] };
+      }
+      if (t === 2) {
+        const m = r.nz(-5, 5), c0 = r.int(-6, 6), p = r.int(-4, 4), q = r.int(-8, 8), c = q - m * p;
+        if (c === c0) return G['ic-lineq'](r);
+        return { q: `Find the equation of the line that is parallel to $y = ${yx(m, c0)}$ and passes through the point $(${p}, ${q})$.`, how: eqH, expr: `${m}*x+(${c})`, a: `y = ${yx(m, c)}`,
+          sol: [`\\text{Parallel lines have the same gradient: } m = ${m}`, `${q} = ${m} \\times ${neg(p)} + c \\;\\Rightarrow\\; c = ${q} ${pm(-m * p)} = ${c}`, `y = ${yx(m, c)}`] };
+      }
+      if (t === 3) {
+        const run = r.pick([1, 2, 3]), m = r.nz(-3, 3), c = r.int(-5, 5), p = run * r.int(1, 2), q = c + m * p;
+        return { q: `The graph of a straight line crosses the $y$-axis at $(0, ${c})$ and passes through the grid point $(${p}, ${q})$. Find the equation of the line.`, how: eqH, expr: `${m}*x+(${c})`, a: `y = ${yx(m, c)}`,
+          sol: [`c = ${c} \\text{ (where the line crosses the } y\\text{-axis)}`, `\\text{From } (0, ${c}) \\text{ to } (${p}, ${q}): \\text{ across } ${p}, \\text{ ${m > 0 ? 'up' : 'down'} } ${Math.abs(m * p)}, \\text{ so } m = \\dfrac{${m * p}}{${p}} = ${m}`, `y = ${yx(m, c)}`] };
+      }
+      if (t === 4) {
+        const m = r.nz(-5, 5), c0 = r.int(-6, 6), c = r.int(-8, 8);
+        if (c === c0) return G['ic-lineq'](r);
+        return { q: `A line is parallel to $y = ${yx(m, c0)}$ and crosses the $y$-axis at $(0, ${c})$. Write down its equation.`, how: eqH, expr: `${m}*x+(${c})`, a: `y = ${yx(m, c)}`,
+          sol: [`\\text{Same gradient, } ${m}\\text{; } y\\text{-intercept } ${c}`, `y = ${yx(m, c)}`] };
+      }
+      const m = r.nz(-5, 5), c = r.int(-6, 6), x = r.int(-3, 4), k = m * x + c;
+      return { q: `The point $(${x}, k)$ lies on the line $y = ${yx(m, c)}$. Find the value of $k$.`, how: one, nums: [k], a: `k = ${k}`,
+        sol: [`k = ${m === 1 ? '' : m === -1 ? '-' : m + ' \\times '}${neg(x)} ${c ? pm(c) : ''} = ${k}`] };
+    };
+
+    G['ic-construct'] = (r) => {
+      const t = r.int(0, 6);
+      if (t === 0) {
+        const b = r.int(1, 359), back = (b + 180) % 360;
+        if (b === 180) return G['ic-construct'](r);
+        return { q: `The bearing of $B$ from $A$ is $${b3(b)}^\\circ$. Find the bearing of $A$ from $B$.`, how: brH, nums: [back], a: `${b3(back)}^\\circ`,
+          sol: [`\\text{The bearing back differs by } 180^\\circ`, `${b} ${b < 180 ? '+' : '-'} 180 = ${b3(back)}^\\circ`] };
+      }
+      if (t === 1) {
+        const sc = r.pick([10000, 20000, 25000, 50000, 100000]), cm = r.int(4, 40) / 2, km = (cm * sc) / 100000;
+        return { q: `A map has a scale of $1 : ${th(sc)}$. Two villages are ${cm} cm apart on the map. Find the actual distance between them in kilometres.`, how: one, nums: [km], a: `${rd(km, 4)}\\ \\text{km}`,
+          sol: [`${cm} \\times ${th(sc)} = ${th(rd(cm * sc, 2))}\\ \\text{cm}`, `${th(rd(cm * sc, 2))} \\div ${th(100000)} = ${rd(km, 4)}\\ \\text{km}`] };
+      }
+      if (t === 2) {
+        const k = r.pick([2, 4, 5, 10, 20]), cm = r.int(5, 40) / 2, m = cm * k;
+        return { q: `In a scale drawing, 1 cm represents ${k} m. A wall is ${m} m long. How long is the wall on the drawing?`, how: one, nums: [cm], a: `${cm}\\ \\text{cm}`,
+          sol: [`${m} \\div ${k} = ${cm}\\ \\text{cm}`] };
+      }
+      if (t === 3) {
+        const S = [['cube', 6, 12, 8], ['cuboid', 6, 12, 8], ['triangular prism', 5, 9, 6], ['square-based pyramid', 5, 8, 5], ['triangular-based pyramid', 4, 6, 4], ['pentagonal prism', 7, 15, 10], ['hexagonal prism', 8, 18, 12]], [name, f, e, v] = r.pick(S), w = r.int(0, 2);
+        const word = ['faces', 'edges', 'vertices'][w], val = [f, e, v][w];
+        return { q: `How many ${word} does a ${name} have?`, how: one, nums: [val], a: String(val),
+          sol: [`\\text{A ${name} has ${f} faces, ${e} edges and ${v} vertices}`] };
+      }
+      if (t === 4) {
+        const D = [['north', 0], ['north-east', 45], ['east', 90], ['south-east', 135], ['south', 180], ['south-west', 225], ['west', 270], ['north-west', 315]], [w, b] = r.pick(D), back = r() < 0.5;
+        const v = back ? (b + 180) % 360 : b;
+        return { q: `The point $Q$ is due ${w} of the point $P$. Write down the bearing of $${back ? 'P' : 'Q'}$ from $${back ? 'Q' : 'P'}$.`, how: brH, nums: [v], a: `${b3(v)}^\\circ`,
+          sol: back ? [`\\text{The bearing of } Q \\text{ from } P \\text{ is } ${b3(b)}^\\circ`, `\\text{The bearing back differs by } 180^\\circ: \\ ${b3(v)}^\\circ`] : [`\\text{Due ${w}, measured clockwise from north: } ${b3(v)}^\\circ`] };
+      }
+      if (t === 5) {
+        const a = r.int(2, 9), b = r.int(2, 8), c = r.int(1, 6), S = 2 * (a * b + b * c + a * c);
+        return { q: `A cuboid measures ${a} cm by ${b} cm by ${c} cm. Its net is made of six rectangles. Find the total area of the net.`, how: one, nums: [S], a: `${S}\\ \\text{cm}^2`,
+          sol: [`\\text{Two rectangles } ${a} \\times ${b}: \\ 2 \\times ${a * b} = ${2 * a * b}`, `\\text{Two rectangles } ${b} \\times ${c}: \\ 2 \\times ${b * c} = ${2 * b * c}`, `\\text{Two rectangles } ${a} \\times ${c}: \\ 2 \\times ${a * c} = ${2 * a * c}`, `${2 * a * b} + ${2 * b * c} + ${2 * a * c} = ${S}\\ \\text{cm}^2`] };
+      }
+      const sc = r.pick([20000, 25000, 50000, 100000]), cm = r.int(3, 30) / 2, km = (cm * sc) / 100000;
+      return { q: `A map has a scale of $1 : ${th(sc)}$. The real distance between two towns is ${rd(km, 4)} km. How far apart are the towns on the map, in centimetres?`, how: one, nums: [cm], a: `${cm}\\ \\text{cm}`,
+        sol: [`${rd(km, 4)}\\ \\text{km} = ${th(rd(km * 100000, 2))}\\ \\text{cm}`, `${th(rd(km * 100000, 2))} \\div ${th(sc)} = ${cm}\\ \\text{cm}`, `\\text{Check: } ${cm} \\times ${th(sc)} = ${th(rd(km * 100000, 2))}\\ \\text{cm}`] };
+    };
+
+    G['ic-similar'] = (r) => {
+      const t = r.int(0, 5), K = [1.5, 2, 2.5, 3, 4];
+      if (t === 0) {
+        const k = r.pick(K.concat([0.5])), a = k === 0.5 ? r.int(3, 9) * 2 : r.int(2, 9) * 2, b = a * k;
+        return { q: `Two shapes are similar. A side of length ${a} cm on the first shape matches a side of length ${b} cm on the second. Find the scale factor from the first shape to the second.`, how: one, nums: [k], a: String(k),
+          sol: [`k = ${b} \\div ${a} = ${k}`] };
+      }
+      if (t === 1) {
+        const k = r.pick(K), w = r.int(2, 9), h = w + r.int(1, 6), H = h * k;
+        return { q: `Rectangle $A$ is ${w} cm wide and ${h} cm long. Rectangle $B$ is similar to $A$ and is ${H} cm long. How wide is rectangle $B$?`, how: one, nums: [w * k], a: `${w * k}\\ \\text{cm}`,
+          sol: [`k = ${H} \\div ${h} = ${k}`, `${w} \\times ${k} = ${w * k}\\ \\text{cm}`] };
+      }
+      if (t === 2) {
+        const k = r.pick(K), ab = r.int(2, 8), bc = r.int(3, 9), back = r() < 0.5;
+        return back ? { q: `Triangle $PQR$ is an enlargement of triangle $ABC$, with $A$ matching $P$, $B$ matching $Q$ and $C$ matching $R$. $AB = ${ab}$ cm, $PQ = ${ab * k}$ cm and $QR = ${bc * k}$ cm. Find $BC$.`, how: one, nums: [bc], a: `BC = ${bc}\\ \\text{cm}`,
+          sol: [`k = ${ab * k} \\div ${ab} = ${k}`, `BC = ${bc * k} \\div ${k} = ${bc}\\ \\text{cm}`] }
+          : { q: `Triangles $ABC$ and $PQR$ are similar, with $A$ matching $P$, $B$ matching $Q$ and $C$ matching $R$. $AB = ${ab}$ cm, $BC = ${bc}$ cm and $PQ = ${ab * k}$ cm. Find $QR$.`, how: one, nums: [bc * k], a: `QR = ${bc * k}\\ \\text{cm}`,
+            sol: [`k = ${ab * k} \\div ${ab} = ${k}`, `QR = ${bc} \\times ${k} = ${bc * k}\\ \\text{cm}`] };
+      }
+      if (t === 3) {
+        const ad = r.int(2, 8), db = r.int(1, 8), de = r.int(2, 9), bc = (de * (ad + db)) / ad;
+        if (!Number.isInteger(bc * 2)) return G['ic-similar'](r);
+        return { q: `In triangle $ABC$, $D$ is on $AB$ and $E$ is on $AC$, with $DE$ parallel to $BC$. $AD = ${ad}$ cm, $DB = ${db}$ cm and $DE = ${de}$ cm. Find $BC$.`, how: one, nums: [bc], a: `BC = ${bc}\\ \\text{cm}`,
+          sol: [`\\text{Triangle } ADE \\text{ is similar to triangle } ABC; \\ AB = ${ad} + ${db} = ${ad + db}`, `k = \\dfrac{AB}{AD} = \\dfrac{${ad + db}}{${ad}}`, `BC = ${de} \\times \\dfrac{${ad + db}}{${ad}} = ${bc}\\ \\text{cm}`] };
+      }
+      if (t === 4) {
+        const k = r.pick(K), ad = r.int(2, 6) * 2, de = r.int(2, 8), ab = ad * k, bc = de * k;
+        return { q: `In triangle $ABC$, $D$ is on $AB$ and $E$ is on $AC$, with $DE$ parallel to $BC$. $AD = ${ad}$ cm, $DE = ${de}$ cm and $BC = ${bc}$ cm. Find $DB$.`, how: one, nums: [ab - ad], a: `DB = ${ab - ad}\\ \\text{cm}`,
+          sol: [`k = BC \\div DE = ${bc} \\div ${de} = ${k}`, `AB = ${ad} \\times ${k} = ${ab}`, `DB = ${ab} - ${ad} = ${ab - ad}\\ \\text{cm}`] };
+      }
+      const k = r.pick([1.5, 2, 2.5, 3]), w = r.pick([6, 8, 10, 12]), h = w + r.pick([2, 4, 5, 6]);
+      return { q: `A photo ${w} cm wide and ${h} cm high is enlarged to a similar photo ${w * k} cm wide. Find the height of the enlarged photo.`, how: one, nums: [h * k], a: `${h * k}\\ \\text{cm}`,
+        sol: [`k = ${w * k} \\div ${w} = ${k}`, `${h} \\times ${k} = ${h * k}\\ \\text{cm}`] };
+    };
+
+    G['ic-angles'] = (r) => {
+      const t = r.int(0, 6);
+      if (t === 0) {
+        const kind = r.int(0, 2);
+        if (kind === 0) { const a = r.int(12, 168); return { q: `Two angles lie together on a straight line. One of them is $${a}^\\circ$. Find the other angle.`, how: one, nums: [180 - a], a: `${180 - a}^\\circ`, sol: [`\\text{Angles on a straight line add up to } 180^\\circ: \\ 180 - ${a} = ${180 - a}^\\circ`] }; }
+        if (kind === 1) { const a = r.int(40, 130), b = r.int(40, 130), c = r.int(30, 120), x = 360 - a - b - c; if (x < 15) return G['ic-angles'](r);
+          return { q: `Four angles meet at a point. Three of them are $${a}^\\circ$, $${b}^\\circ$ and $${c}^\\circ$. Find the fourth angle.`, how: one, nums: [x], a: `${x}^\\circ`, sol: [`\\text{Angles at a point add up to } 360^\\circ`, `360 - ${a} - ${b} - ${c} = ${x}^\\circ`] }; }
+        const a = r.int(20, 160);
+        return { q: `Two straight lines cross. One of the four angles formed is $${a}^\\circ$. Find the angle vertically opposite it, and the angle next to it.`, how: 'Type the two angles in that order, separated by a comma.', nums: [a, 180 - a], ordered: true, a: `${a}^\\circ, \\ ${180 - a}^\\circ`,
+          sol: [`\\text{Vertically opposite angles are equal: } ${a}^\\circ`, `\\text{Angles on a straight line: } 180 - ${a} = ${180 - a}^\\circ`] };
+      }
+      if (t === 1) {
+        if (r() < 0.5) { const a = r.int(25, 100), b = r.int(20, 150 - a), c = 180 - a - b;
+          return { q: `Two angles of a triangle are $${a}^\\circ$ and $${b}^\\circ$. Find the third angle.`, how: one, nums: [c], a: `${c}^\\circ`, sol: [`\\text{Angles in a triangle add up to } 180^\\circ: \\ 180 - ${a} - ${b} = ${c}^\\circ`] }; }
+        const top = r.int(10, 70) * 2, base = (180 - top) / 2;
+        return { q: `Triangle $ABC$ is isosceles with $AB = AC$. Angle $BAC = ${top}^\\circ$. Find angle $ABC$.`, how: one, nums: [base], a: `${base}^\\circ`,
+          sol: [`\\text{Angle } ABC = \\text{angle } ACB \\text{ (base angles of an isosceles triangle)}`, `(180 - ${top}) \\div 2 = ${base}^\\circ`] };
+      }
+      if (t === 2) {
+        const n = r.pick([3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20]), w = r.int(0, 2), e = 360 / n;
+        if (w === 0) return { q: `Find the size of one exterior angle of a regular polygon with ${n} sides.`, how: one, nums: [e], a: `${e}^\\circ`, sol: [`360 \\div ${n} = ${e}^\\circ`] };
+        if (w === 1) return { q: `Find the size of one interior angle of a regular polygon with ${n} sides.`, how: one, nums: [180 - e], a: `${180 - e}^\\circ`, sol: [`\\text{Exterior angle} = 360 \\div ${n} = ${e}^\\circ`, `\\text{Interior angle} = 180 - ${e} = ${180 - e}^\\circ`] };
+        return { q: `Each interior angle of a regular polygon is $${180 - e}^\\circ$. How many sides does the polygon have?`, how: one, nums: [n], a: String(n), sol: [`\\text{Exterior angle} = 180 - ${180 - e} = ${e}^\\circ`, `n = 360 \\div ${e} = ${n}`] };
+      }
+      if (t === 3) {
+        const n = r.int(4, 12), nm = { 4: 'quadrilateral', 5: 'pentagon', 6: 'hexagon', 8: 'octagon', 10: 'decagon' }[n];
+        return { q: `Find the sum of the interior angles of ${nm ? 'a ' + nm : `a polygon with ${n} sides`}.`, how: one, nums: [(n - 2) * 180], a: `${(n - 2) * 180}^\\circ`,
+          sol: [`(${n} - 2) \\times 180 = ${n - 2} \\times 180 = ${(n - 2) * 180}^\\circ`] };
+      }
+      if (t === 4) {
+        const x = r.int(15, 45), p = r.int(2, 3), a = r.int(-10, 20), b = 180 - (p + 1) * x - a, co = r() < 0.5;
+        if (co) {
+          if (b <= -30 || b >= 60 || p * x + a <= 20 || x + b <= 20) return G['ic-angles'](r);
+          return { q: `A straight line crosses two parallel lines. Two co-interior angles are $(${p}x ${pm(a)})^\\circ$ and $(x ${pm(b)})^\\circ$. Find the value of $x$.`, how: one, nums: [x], a: `x = ${x}`,
+            sol: [`\\text{Co-interior angles add up to } 180^\\circ: \\ ${p}x ${pm(a)} + x ${pm(b)} = 180`, `${p + 1}x ${pm(a + b)} = 180`, `x = ${180 - a - b} \\div ${p + 1} = ${x}`] };
+        }
+        const X = r.int(20, 50), c = r.int(5, 30), d = X - c, A = p * X - c, qx = p - 1 === 1 ? 'x' : `${p - 1}x`;
+        if (d < 2 || A <= 15 || A >= 165) return G['ic-angles'](r);
+        return { q: `A straight line crosses two parallel lines. Two alternate angles are $(${p}x - ${c})^\\circ$ and $(${qx} + ${d})^\\circ$. Find the value of $x$.`, how: one, nums: [X], a: `x = ${X}`,
+          sol: [`\\text{Alternate angles are equal: } ${p}x - ${c} = ${qx} + ${d}`, `x = ${d} + ${c} = ${X}`, `\\text{Check: both angles are } ${A}^\\circ`] };
+      }
+      if (t === 5) {
+        const S = [['a square', 4, 4], ['a rectangle', 2, 2], ['a rhombus', 2, 2], ['a parallelogram', 0, 2], ['a kite', 1, 1], ['an isosceles trapezium', 1, 1], ['an equilateral triangle', 3, 3], ['an isosceles triangle', 1, 1], ['a regular pentagon', 5, 5], ['a regular hexagon', 6, 6], ['a regular octagon', 8, 8]], [name, l, o] = r.pick(S), rot = r() < 0.5;
+        return { q: rot ? `Write down the order of rotational symmetry of ${name}.` : `How many lines of symmetry does ${name} have?`, how: one, nums: [rot ? o : l], a: String(rot ? o : l),
+          sol: [`\\text{${name.replace(/^an? /, (m) => m[0].toUpperCase() + m.slice(1))} has ${l} line${l === 1 ? '' : 's'} of symmetry and rotational symmetry of order ${o}}`] };
+      }
+      const k = r.pick([[1, 2, 3, 4], [2, 3, 4, 6], [1, 2, 2, 4], [3, 4, 5, 6], [2, 2, 3, 5], [1, 3, 4, 4]]), s = k.reduce((a, b) => a + b, 0), x = 360 / s;
+      if (!Number.isInteger(x)) return G['ic-angles'](r);
+      const big = Math.max(...k) * x, tx = (c) => (c === 1 ? 'x' : c + 'x');
+      return { q: `The angles of a quadrilateral are $${tx(k[0])}^\\circ$, $${tx(k[1])}^\\circ$, $${tx(k[2])}^\\circ$ and $${tx(k[3])}^\\circ$. Find the largest angle.`, how: one, nums: [big], a: `${big}^\\circ`,
+        sol: [`\\text{Angles in a quadrilateral add up to } 360^\\circ: \\ ${s}x = 360`, `x = ${x}`, `\\text{Largest} = ${Math.max(...k)} \\times ${x} = ${big}^\\circ`] };
+    };
+
+    G['ic-circles'] = (r) => {
+      const t = r.int(0, 6);
+      if (t === 0) {
+        const x = r.int(15, 75);
+        return { q: `$AB$ is a diameter of a circle and $C$ is a point on the circle. Angle $CAB = ${x}^\\circ$. Find angle $ABC$.`, how: one, nums: [90 - x], a: `${90 - x}^\\circ`,
+          sol: [`\\text{Angle } ACB = 90^\\circ \\text{ (angle in a semicircle)}`, `\\text{Angle } ABC = 180 - 90 - ${x} = ${90 - x}^\\circ \\text{ (angles in a triangle)}`] };
+      }
+      if (t === 1) {
+        const x = r.int(20, 70);
+        return { q: `$PT$ is a tangent to a circle with centre $O$, touching the circle at $T$. Angle $TOP = ${x}^\\circ$. Find angle $OPT$.`, how: one, nums: [90 - x], a: `${90 - x}^\\circ`,
+          sol: [`\\text{Angle } OTP = 90^\\circ \\text{ (tangent perpendicular to radius)}`, `\\text{Angle } OPT = 180 - 90 - ${x} = ${90 - x}^\\circ`] };
+      }
+      if (t === 2) {
+        const x = r.int(10, 80) * 2, b = (180 - x) / 2;
+        return { q: `$A$ and $B$ are points on a circle with centre $O$. Angle $AOB = ${x}^\\circ$. Find angle $OAB$.`, how: one, nums: [b], a: `${b}^\\circ`,
+          sol: [`OA = OB \\text{ (radii), so triangle } OAB \\text{ is isosceles}`, `\\text{Angle } OAB = (180 - ${x}) \\div 2 = ${b}^\\circ`] };
+      }
+      if (t === 3) {
+        const y = r.int(20, 75);
+        return { q: `$TA$ is a tangent to a circle with centre $O$, touching the circle at $A$. $AB$ is a chord, and angle $TAB = ${y}^\\circ$. Find angle $AOB$.`, how: one, nums: [2 * y], a: `${2 * y}^\\circ`,
+          sol: [`\\text{Angle } OAT = 90^\\circ \\text{ (tangent perpendicular to radius), so angle } OAB = 90 - ${y} = ${90 - y}^\\circ`, `\\text{Angle } OBA = ${90 - y}^\\circ \\text{ (}OA = OB\\text{, isosceles triangle)}`, `\\text{Angle } AOB = 180 - 2 \\times ${90 - y} = ${2 * y}^\\circ`] };
+      }
+      if (t === 4) {
+        const [a, b] = r.pick([[1, 2], [2, 3], [1, 5], [1, 4], [4, 5], [2, 7], [3, 7], [1, 8], [7, 8]]), x = 90 / (a + b), tx = (c) => (c === 1 ? 'x' : c + 'x');
+        return { q: `$AB$ is a diameter of a circle and $C$ is a point on the circle. Angle $CAB = ${tx(a)}^\\circ$ and angle $CBA = ${tx(b)}^\\circ$. Find the value of $x$.`, how: one, nums: [x], a: `x = ${x}`,
+          sol: [`\\text{Angle } ACB = 90^\\circ \\text{ (angle in a semicircle)}`, `${tx(a)} + ${tx(b)} = 180 - 90 = 90 \\;\\Rightarrow\\; ${a + b}x = 90`, `x = ${x}`] };
+      }
+      if (t === 5) {
+        const [u, v, w] = r.pick([[3, 4, 5], [5, 12, 13], [6, 8, 10], [8, 15, 17], [9, 12, 15], [7, 24, 25]]), ask = r() < 0.5;
+        return ask ? { q: `A circle with centre $O$ has radius ${u} cm. $PT$ is a tangent touching the circle at $T$, and $PT = ${v}$ cm. Find the length of $OP$.`, how: one, nums: [w], a: `OP = ${w}\\ \\text{cm}`,
+          sol: [`\\text{Angle } OTP = 90^\\circ \\text{ (tangent perpendicular to radius)}`, `OP^2 = ${u}^2 + ${v}^2 = ${u * u + v * v}`, `OP = \\sqrt{${w * w}} = ${w}\\ \\text{cm}`] }
+          : { q: `A circle with centre $O$ has radius ${u} cm. $PT$ is a tangent touching the circle at $T$, and $OP = ${w}$ cm. Find the length of $PT$.`, how: one, nums: [v], a: `PT = ${v}\\ \\text{cm}`,
+            sol: [`\\text{Angle } OTP = 90^\\circ \\text{ (tangent perpendicular to radius)}`, `PT^2 = ${w}^2 - ${u}^2 = ${v * v}`, `PT = \\sqrt{${v * v}} = ${v}\\ \\text{cm}`] };
+      }
+      const x = r.int(14, 34) * 5;
+      return { q: `$PA$ and $PB$ are tangents to a circle with centre $O$, touching it at $A$ and $B$. Angle $AOB = ${x}^\\circ$. Find angle $APB$.`, how: one, nums: [180 - x], a: `${180 - x}^\\circ`,
+        sol: [`\\text{Angles } OAP \\text{ and } OBP \\text{ are both } 90^\\circ \\text{ (tangent perpendicular to radius)}`, `\\text{Angles in the quadrilateral } OAPB \\text{ add up to } 360^\\circ`, `\\text{Angle } APB = 360 - 90 - 90 - ${x} = ${180 - x}^\\circ`] };
+    };
+  }
+  {
+    /* ---------- IGCSE Core, group D: mensuration, trigonometry, transformations ---------- */
+    const p3c = (v) => (Math.abs(v) >= 100 ? String(EL.sig(v, 3)) : Number(v).toPrecision(3));
+    const f1c = (v) => rd(v, 1).toFixed(1);
+    const thou = (n) => (Math.abs(n) < 10000 ? String(n) : String(n).replace(/^(\d+)/, (w) => w.replace(/\B(?=(\d{3})+(?!\d))/g, '\\,')));
+    const U = (u) => `\\ \\text{${u}}`, U2 = (u) => `\\ \\text{${u}}^2`, U3 = (u) => `\\ \\text{${u}}^3`;
+    const piHow = 'Type your answer in terms of pi, e.g. 25pi.';
+    const xyHow = 'Type x, y separated by a comma.';
+    const pt = (x, y) => `(${x}, ${y})`;
+    const brg = (v) => { const t = f1c(v); return (v < 10 ? '00' : v < 100 ? '0' : '') + t; };
+
+    G['ic-area'] = (r) => {
+      const k = r.int(0, 7);
+      if (k === 0) {
+        const [a, b, f] = r.pick([['km', 'm', 1000], ['m', 'cm', 100], ['cm', 'mm', 10], ['kg', 'g', 1000], ['l', 'ml', 1000], ['m', 'km', 1000], ['g', 'kg', 1000], ['mm', 'cm', 10], ['ml', 'l', 1000], ['cm', 'm', 100]]);
+        const up = ['km', 'kg', 'l'].includes(a) || (a === 'm' && b === 'cm') || (a === 'cm' && b === 'mm');
+        if (up) { const v = r.int(11, 99) / 10, w = rd(v * f, 6);
+          return { q: `Change \x24${v}$ ${a} into ${b}.`, how: one, nums: [w], a: `${thou(w)}${U(b)}`, sol: [`1${U(a)} = ${f}${U(b)}`, `${v} \\times ${f} = ${thou(w)}`] }; }
+        const w = r.int(11, 99) / 10, v = rd(w * f, 6);
+        return { q: `Change \x24${thou(v)}$ ${a} into ${b}.`, how: one, nums: [w], a: `${w}${U(b)}`, sol: [`1${U(b)} = ${f}${U(a)}`, `${thou(v)} \\div ${f} = ${w}`] };
+      }
+      if (k === 1) {
+        const [a, b, L] = r.pick([['m', 'cm', 100], ['cm', 'mm', 10], ['km', 'm', 1000]]), f = L * L, up = r() < 0.5;
+        if (up) { const v = r.int(11, 99) / 10, w = rd(v * f, 6);
+          return { q: `Change \x24${v}\\ \\text{${a}}^2$ into ${b}$^2$.`, how: one, nums: [w], a: `${thou(w)}${U2(b)}`, sol: [`1${U2(a)} = ${L} \\times ${L} = ${thou(f)}${U2(b)}`, `${v} \\times ${thou(f)} = ${thou(w)}`] }; }
+        const w = r.int(11, 99) / 10, v = rd(w * f, 6);
+        return { q: `Change \x24${thou(v)}\\ \\text{${b}}^2$ into ${a}$^2$.`, how: one, nums: [w], a: `${w}${U2(a)}`, sol: [`1${U2(a)} = ${L} \\times ${L} = ${thou(f)}${U2(b)}`, `${thou(v)} \\div ${thou(f)} = ${w}`] };
+      }
+      if (k === 2) {
+        const m = r.int(0, 3);
+        if (m === 0) { const v = r.int(12, 95) / 10, w = rd(v * 1000, 6);
+          return { q: `A water tank holds \x24${v}\\ \\text{m}^3$. How many litres is this?`, how: one, nums: [w], a: `${thou(w)}\\ \\text{litres}`, sol: [`1\\ \\text{m}^3 = 1000\\ \\text{litres}`, `${v} \\times 1000 = ${thou(w)}`] }; }
+        if (m === 1) { const v = r.int(12, 95) / 10, w = rd(v * 1000, 6);
+          return { q: `A bottle holds \x24${v}$ litres. How many cm$^3$ is this?`, how: one, nums: [w], a: `${thou(w)}${U3('cm')}`, sol: [`1\\ \\text{litre} = 1000${U3('cm')}`, `${v} \\times 1000 = ${thou(w)}`] }; }
+        if (m === 2) { const w = r.int(12, 95) / 10, v = rd(w * 1000, 6);
+          return { q: `A jug holds \x24${thou(v)}\\ \\text{cm}^3$ of juice. How many litres is this?`, how: one, nums: [w], a: `${w}\\ \\text{litres}`, sol: [`1000${U3('cm')} = 1\\ \\text{litre}`, `${thou(v)} \\div 1000 = ${w}`] }; }
+        const v = r.int(12, 95) / 10, w = rd(v * 1e6, 6);
+        return { q: `Change \x24${v}\\ \\text{m}^3$ into cm$^3$.`, how: one, nums: [w], a: `${thou(w)}${U3('cm')}`, sol: [`1\\ \\text{m}^3 = 100 \\times 100 \\times 100 = 1\\,000\\,000${U3('cm')}`, `${v} \\times 1\\,000\\,000 = ${thou(w)}`] };
+      }
+      if (k === 3) {
+        const s = r.int(0, 4), a = r.int(4, 15), b = r.int(3, 12), h = r.int(3, 10);
+        if (s === 0) return { q: `A rectangle is \x24${a}$ cm long and \x24${b}$ cm wide. Find its area.`, how: one, nums: [a * b], a: `${a * b}${U2('cm')}`, sol: [`A = ${a} \\times ${b} = ${a * b}`] };
+        if (s === 1) return { q: `A rectangle is \x24${a}$ cm long and \x24${b}$ cm wide. Find its perimeter.`, how: one, nums: [2 * (a + b)], a: `${2 * (a + b)}${U('cm')}`, sol: [`${a} + ${b} + ${a} + ${b} = ${2 * (a + b)}`] };
+        if (s === 2) return { q: `A triangle has base \x24${a}$ cm and perpendicular height \x24${h}$ cm. Find its area.`, how: one, nums: [(a * h) / 2], a: `${(a * h) / 2}${U2('cm')}`, sol: [`A = \\tfrac12 \\times ${a} \\times ${h}`, `= ${(a * h) / 2}`] };
+        if (s === 3) { const sl = h + r.int(1, 3);
+          return { q: `A parallelogram has base \x24${a}$ cm, sloping sides of \x24${sl}$ cm and perpendicular height \x24${h}$ cm. Find its area.`, how: one, nums: [a * h], a: `${a * h}${U2('cm')}`, sol: [`A = \\text{base} \\times \\text{perpendicular height}`, `= ${a} \\times ${h} = ${a * h}`] }; }
+        const c = a + r.int(2, 6);
+        return { q: `A trapezium has parallel sides of \x24${a}$ cm and \x24${c}$ cm. The perpendicular distance between them is \x24${h}$ cm. Find its area.`, how: one, nums: [((a + c) * h) / 2], a: `${((a + c) * h) / 2}${U2('cm')}`, sol: [`A = \\tfrac12(${a} + ${c}) \\times ${h}`, `= ${((a + c) * h) / 2}`] };
+      }
+      if (k === 4) {
+        if (r() < 0.5) { const l = r.int(5, 16), w = r.int(2, 12), A = l * w;
+          return { q: `A rectangle has area \x24${A}\\ \\text{cm}^2$ and length \x24${l}$ cm. Find its perimeter.`, how: one, nums: [2 * (l + w)], a: `${2 * (l + w)}${U('cm')}`, sol: [`\\text{width} = ${A} \\div ${l} = ${w}`, `\\text{perimeter} = 2 \\times (${l} + ${w})`, `= ${2 * (l + w)}`] }; }
+        const a = r.int(3, 12), c = a + r.int(2, 8), h = r.int(2, 12), A = ((a + c) * h) / 2;
+        return { q: `A trapezium has parallel sides of \x24${a}$ cm and \x24${c}$ cm and an area of \x24${A}\\ \\text{cm}^2$. Find the perpendicular distance between the parallel sides.`, how: one, nums: [h], a: `${h}${U('cm')}`, sol: [`\\tfrac12(${a} + ${c}) \\times h = ${A}`, `${(a + c) / 2}h = ${A}`, `h = ${A} \\div ${(a + c) / 2} = ${h}`] };
+      }
+      if (k === 5) {
+        const R = r.int(2, 15), dia = r() < 0.4, area = r() < 0.5, exact = r() < 0.35, giv = dia ? `diameter \x24${2 * R}$ cm` : `radius \x24${R}$ cm`;
+        const v = area ? Math.PI * R * R : 2 * Math.PI * R, kk = area ? R * R : 2 * R;
+        const pre = dia ? [`r = ${2 * R} \\div 2 = ${R}`] : [];
+        if (exact) return { q: `A circle has ${giv}. Find its ${area ? 'area' : 'circumference'}, giving your answer in terms of $\\pi$.`, how: piHow, nums: [v], a: `${kk}\\pi${area ? U2('cm') : U('cm')}`,
+          sol: pre.concat([area ? `A = \\pi \\times ${R}^2 = ${kk}\\pi` : `C = 2 \\times \\pi \\times ${R} = ${kk}\\pi`]) };
+        return { q: `A circle has ${giv}. Find its ${area ? 'area' : 'circumference'}, correct to 3 significant figures.`, how: sf3, nums: [v], sf: 3, a: `${p3c(v)}${area ? U2('cm') : U('cm')}`,
+          sol: pre.concat([area ? `A = \\pi \\times ${R}^2` : `C = 2 \\times \\pi \\times ${R}`, `= ${EL.sig(v, 5)}\\ldots = ${p3c(v)}`]) };
+      }
+      if (k === 6) {
+        const th = r.pick([30, 40, 45, 60, 72, 90, 120, 180]), R = r.int(3, 14), n = 360 / th, w = r.int(0, 2);
+        const arc = (2 * Math.PI * R) / n, A = (Math.PI * R * R) / n, fr0 = `\\dfrac{${th}}{360} = \\dfrac{1}{${n}}`;
+        if (w === 0) return { q: `A sector of a circle has radius \x24${R}$ cm and angle \x24${th}^\\circ$. Find its area, correct to 3 significant figures.`, how: sf3, nums: [A], sf: 3, a: `${p3c(A)}${U2('cm')}`, sol: [fr0, `\\tfrac{1}{${n}} \\times \\pi \\times ${R}^2 = ${p3c(A)}`] };
+        if (w === 1) return { q: `A sector of a circle has radius \x24${R}$ cm and angle \x24${th}^\\circ$. Find its arc length, correct to 3 significant figures.`, how: sf3, nums: [arc], sf: 3, a: `${p3c(arc)}${U('cm')}`, sol: [fr0, `\\tfrac{1}{${n}} \\times 2 \\times \\pi \\times ${R} = ${p3c(arc)}`] };
+        return { q: `A sector of a circle has radius \x24${R}$ cm and angle \x24${th}^\\circ$. Find its perimeter, correct to 3 significant figures.`, how: sf3, nums: [arc + 2 * R], sf: 3, a: `${p3c(arc + 2 * R)}${U('cm')}`,
+          sol: [fr0, `\\text{arc} = \\tfrac{1}{${n}} \\times 2 \\times \\pi \\times ${R} = ${EL.sig(arc, 5)}\\ldots`, `\\text{perimeter} = \\text{arc} + ${R} + ${R} = ${p3c(arc + 2 * R)}`] };
+      }
+      if (r() < 0.5) { const C = r.int(20, 120), rr = C / (2 * Math.PI);
+        return { q: `The circumference of a circle is \x24${C}$ cm. Find its radius, correct to 3 significant figures.`, how: sf3, nums: [rr], sf: 3, a: `${p3c(rr)}${U('cm')}`, sol: [`2\\pi r = ${C}`, `r = \\dfrac{${C}}{2\\pi}`, `= ${p3c(rr)}`] }; }
+      const A = r.int(20, 400), rr = Math.sqrt(A / Math.PI);
+      return { q: `The area of a circle is \x24${A}\\ \\text{cm}^2$. Find its radius, correct to 3 significant figures.`, how: sf3, nums: [rr], sf: 3, a: `${p3c(rr)}${U('cm')}`, sol: [`\\pi r^2 = ${A}`, `r^2 = \\dfrac{${A}}{\\pi} = ${EL.sig(A / Math.PI, 5)}\\ldots`, `r = ${p3c(rr)}`] };
+    };
+
+    G['ic-volume'] = (r) => {
+      const k = r.int(0, 7);
+      if (k === 0) { const l = r.int(2, 12), w = r.int(2, 10), h = r.int(2, 9);
+        return { q: `A cuboid measures \x24${l}$ cm by \x24${w}$ cm by \x24${h}$ cm. Find its volume.`, how: one, nums: [l * w * h], a: `${l * w * h}${U3('cm')}`, sol: [`V = ${l} \\times ${w} \\times ${h} = ${l * w * h}`] }; }
+      if (k === 1) { const l = r.int(2, 12), w = r.int(2, 10), h = r.int(2, 9), S = 2 * (l * w + l * h + w * h);
+        return { q: `A cuboid measures \x24${l}$ cm by \x24${w}$ cm by \x24${h}$ cm. Find its total surface area.`, how: one, nums: [S], a: `${S}${U2('cm')}`,
+          sol: [`\\text{faces: } ${l} \\times ${w} = ${l * w},\\ ${l} \\times ${h} = ${l * h},\\ ${w} \\times ${h} = ${w * h}`, `\\text{each face appears twice}`, `2 \\times (${l * w} + ${l * h} + ${w * h}) = ${S}`] }; }
+      if (k === 2) { const b = r.int(3, 12), h = r.int(2, 10), L = r.int(5, 20), A = (b * h) / 2;
+        return { q: `A prism has a triangular cross-section with base \x24${b}$ cm and perpendicular height \x24${h}$ cm. The prism is \x24${L}$ cm long. Find its volume.`, how: one, nums: [A * L], a: `${A * L}${U3('cm')}`, sol: [`\\text{cross-section} = \\tfrac12 \\times ${b} \\times ${h} = ${A}`, `V = ${A} \\times ${L} = ${A * L}`] }; }
+      if (k === 3) { const R = r.int(2, 10), h = r.int(3, 20), vol = r() < 0.6, exact = r() < 0.35, v = vol ? Math.PI * R * R * h : 2 * Math.PI * R * h, kk = vol ? R * R * h : 2 * R * h;
+        const what = vol ? 'volume' : 'curved surface area', u = vol ? U3('cm') : U2('cm'), f = vol ? `V = \\pi \\times ${R}^2 \\times ${h}` : `A = 2 \\times \\pi \\times ${R} \\times ${h}`;
+        if (exact) return { q: `A cylinder has radius \x24${R}$ cm and height \x24${h}$ cm. Find its ${what}, giving your answer in terms of $\\pi$.`, how: piHow, nums: [v], a: `${kk}\\pi${u}`, sol: [`${f} = ${kk}\\pi`] };
+        return { q: `A cylinder has radius \x24${R}$ cm and height \x24${h}$ cm. Find its ${what}, correct to 3 significant figures.`, how: sf3, nums: [v], sf: 3, a: `${p3c(v)}${u}`, sol: [f, `= ${EL.sig(v, 6)}\\ldots = ${p3c(v)}`] }; }
+      if (k === 4) { const R = r.int(2, 12), m = r.int(0, 2);
+        if (m === 0) { const v = (4 / 3) * Math.PI * R ** 3; return { q: `A sphere has radius \x24${R}$ cm. Find its volume, correct to 3 significant figures.`, how: sf3, nums: [v], sf: 3, a: `${p3c(v)}${U3('cm')}`, sol: [`V = \\tfrac43 \\times \\pi \\times ${R}^3`, `= ${EL.sig(v, 6)}\\ldots = ${p3c(v)}`] }; }
+        if (m === 1) { const v = 4 * Math.PI * R * R; return { q: `A sphere has radius \x24${R}$ cm. Find its surface area, correct to 3 significant figures.`, how: sf3, nums: [v], sf: 3, a: `${p3c(v)}${U2('cm')}`, sol: [`A = 4 \\times \\pi \\times ${R}^2`, `= ${EL.sig(v, 6)}\\ldots = ${p3c(v)}`] }; }
+        const v = (2 / 3) * Math.PI * R ** 3;
+        return { q: `A solid is half of a sphere of radius \x24${R}$ cm. Find its volume, correct to 3 significant figures.`, how: sf3, nums: [v], sf: 3, a: `${p3c(v)}${U3('cm')}`, sol: [`\\text{whole sphere: } \\tfrac43 \\times \\pi \\times ${R}^3 = ${EL.sig(2 * v, 5)}\\ldots`, `\\text{half of it: } ${EL.sig(2 * v, 5)}\\ldots \\div 2`, `= ${p3c(v)}`] };
+      }
+      if (k === 5) { const h = r.int(3, 15);
+        if (r() < 0.5) { const s = r.int(2, 12), h3 = 3 * r.int(1, 5), v = (s * s * h3) / 3;
+          return { q: `A pyramid has a square base of side \x24${s}$ cm and a vertical height of \x24${h3}$ cm. Find its volume.`, how: one, nums: [v], a: `${v}${U3('cm')}`, sol: [`\\text{base area} = ${s}^2 = ${s * s}`, `V = \\tfrac13 \\times ${s * s} \\times ${h3} = ${v}`] }; }
+        const R = r.int(2, 10), v = (Math.PI * R * R * h) / 3;
+        return { q: `A cone has base radius \x24${R}$ cm and vertical height \x24${h}$ cm. Find its volume, correct to 3 significant figures.`, how: sf3, nums: [v], sf: 3, a: `${p3c(v)}${U3('cm')}`, sol: [`V = \\tfrac13 \\times \\pi \\times ${R}^2 \\times ${h}`, `= ${EL.sig(v, 6)}\\ldots = ${p3c(v)}`] }; }
+      if (k === 6) {
+        if (r() < 0.5) { const w = r.pick([4, 6, 8, 10, 12]), l = r.int(w + 2, 20), rr = w / 2, A = l * w + (Math.PI * rr * rr) / 2;
+          return { q: `A shape is made from a rectangle \x24${l}$ cm by \x24${w}$ cm and a semicircle with diameter \x24${w}$ cm on one of the shorter sides. Find the area of the shape, correct to 3 significant figures.`, how: sf3, nums: [A], sf: 3, a: `${p3c(A)}${U2('cm')}`,
+            sol: [`\\text{rectangle} = ${l} \\times ${w} = ${l * w}`, `\\text{semicircle} = \\tfrac12 \\times \\pi \\times ${rr}^2 = ${EL.sig((Math.PI * rr * rr) / 2, 5)}\\ldots`, `\\text{total} = ${p3c(A)}`] }; }
+        const R = r.int(2, 8), H = r.int(4, 15), h = r.int(3, 10), V = Math.PI * R * R * H + (Math.PI * R * R * h) / 3;
+        return { q: `A solid is a cylinder of radius \x24${R}$ cm and height \x24${H}$ cm with a cone of radius \x24${R}$ cm and vertical height \x24${h}$ cm on top. Find the total volume, correct to 3 significant figures.`, how: sf3, nums: [V], sf: 3, a: `${p3c(V)}${U3('cm')}`,
+          sol: [`\\text{cylinder} = \\pi \\times ${R}^2 \\times ${H} = ${EL.sig(Math.PI * R * R * H, 5)}\\ldots`, `\\text{cone} = \\tfrac13 \\times \\pi \\times ${R}^2 \\times ${h} = ${EL.sig((Math.PI * R * R * h) / 3, 5)}\\ldots`, `\\text{total} = ${p3c(V)}`] };
+      }
+      const l = r.int(10, 60), w = r.int(10, 40), h = r.int(10, 50), V = l * w * h;
+      if (r() < 0.5) return { q: `A fish tank is a cuboid \x24${l}$ cm by \x24${w}$ cm by \x24${h}$ cm. How many litres of water does it hold when it is full?`, how: one, nums: [V / 1000], a: `${V / 1000}\\ \\text{litres}`, sol: [`V = ${l} \\times ${w} \\times ${h} = ${thou(V)}${U3('cm')}`, `${thou(V)} \\div 1000 = ${V / 1000}`] };
+      return { q: `A cuboid has volume \x24${thou(V)}\\ \\text{cm}^3$. Its base is \x24${l}$ cm by \x24${w}$ cm. Find its height.`, how: one, nums: [h], a: `${h}${U('cm')}`, sol: [`\\text{base area} = ${l} \\times ${w} = ${l * w}`, `h = ${thou(V)} \\div ${l * w} = ${h}`] };
+    };
+
+    const TRIP = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [6, 8, 10], [9, 12, 15], [20, 21, 29]];
+    G['ic-pyth'] = (r) => {
+      const k = r.int(0, 5);
+      if (k === 0) {
+        if (r() < 0.4) { const [a, b, c] = r.pick(TRIP);
+          return { q: `A right-angled triangle has shorter sides \x24${a}$ cm and \x24${b}$ cm. Find the length of the hypotenuse.`, how: one, nums: [c], a: `${c}${U('cm')}`, sol: [`c^2 = ${a}^2 + ${b}^2 = ${a * a} + ${b * b} = ${c * c}`, `c = \\sqrt{${c * c}} = ${c}`] }; }
+        const a = r.int(3, 15), b = r.int(3, 15), c = Math.hypot(a, b);
+        if (Number.isInteger(c)) return G['ic-pyth'](r);
+        return { q: `A right-angled triangle has shorter sides \x24${a}$ cm and \x24${b}$ cm. Find the length of the hypotenuse, correct to 3 significant figures.`, how: sf3, nums: [c], sf: 3, a: `${p3c(c)}${U('cm')}`, sol: [`c^2 = ${a}^2 + ${b}^2 = ${a * a + b * b}`, `c = \\sqrt{${a * a + b * b}} = ${p3c(c)}`] };
+      }
+      if (k === 1) {
+        const c = r.int(8, 20), b = r.int(3, c - 1), a = Math.sqrt(c * c - b * b);
+        if (Number.isInteger(a)) return { q: `The hypotenuse of a right-angled triangle is \x24${c}$ cm and one of the other sides is \x24${b}$ cm. Find the length of the third side.`, how: one, nums: [a], a: `${a}${U('cm')}`, sol: [`a^2 = ${c}^2 - ${b}^2 = ${c * c - b * b}`, `a = ${a}`] };
+        return { q: `The hypotenuse of a right-angled triangle is \x24${c}$ cm and one of the other sides is \x24${b}$ cm. Find the length of the third side, correct to 3 significant figures.`, how: sf3, nums: [a], sf: 3, a: `${p3c(a)}${U('cm')}`, sol: [`a^2 = ${c}^2 - ${b}^2 = ${c * c - b * b}`, `a = \\sqrt{${c * c - b * b}} = ${p3c(a)}`] };
+      }
+      if (k === 2) { const L = r.int(4, 10), d = r.int(8, (L - 1) * 5) / 10, hh = Math.sqrt(L * L - d * d);
+        return { q: `A ladder \x24${L}$ m long leans against a vertical wall. Its foot is on horizontal ground, \x24${d}$ m from the wall. How far up the wall does the ladder reach? Give your answer correct to 3 significant figures.`, how: sf3, nums: [hh], sf: 3, a: `${p3c(hh)}${U('m')}`, sol: [`h^2 = ${L}^2 - ${d}^2 = ${rd(L * L - d * d, 4)}`, `h = \\sqrt{${rd(L * L - d * d, 4)}} = ${p3c(hh)}`] }; }
+      if (k === 3) { const n = r.int(2, 15), e = r.int(2, 15), dir = r.pick([['north', 'east'], ['south', 'west'], ['north', 'west'], ['south', 'east']]), c = Math.hypot(n, e);
+        if (Number.isInteger(c)) return { q: `A walker goes \x24${n}$ km due ${dir[0]} and then \x24${e}$ km due ${dir[1]}. How far is the walker from the starting point?`, how: one, nums: [c], a: `${c}${U('km')}`, sol: [`d^2 = ${n}^2 + ${e}^2 = ${n * n + e * e}`, `d = ${c}`] };
+        return { q: `A walker goes \x24${n}$ km due ${dir[0]} and then \x24${e}$ km due ${dir[1]}. How far is the walker from the starting point? Give your answer correct to 3 significant figures.`, how: sf3, nums: [c], sf: 3, a: `${p3c(c)}${U('km')}`, sol: [`d^2 = ${n}^2 + ${e}^2 = ${n * n + e * e}`, `d = \\sqrt{${n * n + e * e}} = ${p3c(c)}`] }; }
+      if (k === 4) { const b = 2 * r.int(2, 8), s = r.int(b / 2 + 1, 15), h = Math.sqrt(s * s - (b / 2) ** 2), area = r() < 0.5, v = area ? (b * h) / 2 : h;
+        const st = [`\\text{The height meets the base at its midpoint: half the base is } ${b / 2}`, `h^2 = ${s}^2 - ${b / 2}^2 = ${s * s - (b * b) / 4}`, `h = \\sqrt{${s * s - (b * b) / 4}} = ${EL.sig(h, 5)}${Number.isInteger(h) ? '' : '\\ldots'}`];
+        return { q: `An isosceles triangle has two sides of \x24${s}$ cm and a base of \x24${b}$ cm. Find its ${area ? 'area' : 'perpendicular height'}, correct to 3 significant figures.`, how: sf3, nums: [v], sf: 3, a: `${p3c(v)}${area ? U2('cm') : U('cm')}`,
+          sol: area ? st.concat([`\\text{area} = \\tfrac12 \\times ${b} \\times ${EL.sig(h, 5)} = ${p3c(v)}`]) : st }; }
+      const a = r.int(3, 12), b = r.int(3, 12), c = Math.hypot(a, b), P0 = a + b + c;
+      return { q: `A right-angled triangle has shorter sides \x24${a}$ cm and \x24${b}$ cm. Find its perimeter, correct to 3 significant figures.`, how: sf3, nums: [P0], sf: 3, a: `${p3c(P0)}${U('cm')}`,
+        sol: [`c^2 = ${a}^2 + ${b}^2 = ${a * a + b * b}`, `c = ${EL.sig(c, 5)}${Number.isInteger(c) ? '' : '\\ldots'}`, `\\text{perimeter} = ${a} + ${b} + ${EL.sig(c, 5)} = ${p3c(P0)}`] };
+    };
+
+    G['ic-trig'] = (r) => {
+      const k = r.int(0, 5), th = r.int(15, 75), D = th * deg;
+      const stem = `Triangle $ABC$ has a right angle at $B$.`;
+      if (k === 0) { const h = r.int(5, 25), v = h * Math.sin(D);
+        return { q: `${stem} $AC = ${h}$ cm and angle $BAC = ${th}^\\circ$. Find $BC$, correct to 3 significant figures.`, how: sf3, nums: [v], sf: 3, a: `${p3c(v)}${U('cm')}`, sol: [`\\sin ${th}^\\circ = \\dfrac{BC}{${h}}`, `BC = ${h}\\sin ${th}^\\circ = ${p3c(v)}`] }; }
+      if (k === 1) { const h = r.int(5, 25), v = h * Math.cos(D);
+        return { q: `${stem} $AC = ${h}$ cm and angle $BAC = ${th}^\\circ$. Find $AB$, correct to 3 significant figures.`, how: sf3, nums: [v], sf: 3, a: `${p3c(v)}${U('cm')}`, sol: [`\\cos ${th}^\\circ = \\dfrac{AB}{${h}}`, `AB = ${h}\\cos ${th}^\\circ = ${p3c(v)}`] }; }
+      if (k === 2) { const a = r.int(4, 20), v = a * Math.tan(D);
+        return { q: `${stem} $AB = ${a}$ cm and angle $BAC = ${th}^\\circ$. Find $BC$, correct to 3 significant figures.`, how: sf3, nums: [v], sf: 3, a: `${p3c(v)}${U('cm')}`, sol: [`\\tan ${th}^\\circ = \\dfrac{BC}{${a}}`, `BC = ${a}\\tan ${th}^\\circ = ${p3c(v)}`] }; }
+      if (k === 3) { const o = r.int(3, 18);
+        if (r() < 0.5) { const v = o / Math.sin(D);
+          return { q: `${stem} $BC = ${o}$ cm and angle $BAC = ${th}^\\circ$. Find $AC$, correct to 3 significant figures.`, how: sf3, nums: [v], sf: 3, a: `${p3c(v)}${U('cm')}`, sol: [`\\sin ${th}^\\circ = \\dfrac{${o}}{AC}`, `AC \\times \\sin ${th}^\\circ = ${o}`, `AC = \\dfrac{${o}}{\\sin ${th}^\\circ} = ${p3c(v)}`] }; }
+        const v = o / Math.tan(D);
+        return { q: `${stem} $BC = ${o}$ cm and angle $BAC = ${th}^\\circ$. Find $AB$, correct to 3 significant figures.`, how: sf3, nums: [v], sf: 3, a: `${p3c(v)}${U('cm')}`, sol: [`\\tan ${th}^\\circ = \\dfrac{${o}}{AB}`, `AB \\times \\tan ${th}^\\circ = ${o}`, `AB = \\dfrac{${o}}{\\tan ${th}^\\circ} = ${p3c(v)}`] }; }
+      if (k === 4) { const m = r.int(0, 2), a = r.int(3, 15), c = r.int(a + 1, a + 12);
+        const [give, fn, num, den] = m === 0 ? [`$BC = ${a}$ cm and $AB = ${c}$ cm`, 'tan', a, c] : m === 1 ? [`$BC = ${a}$ cm and $AC = ${c}$ cm`, 'sin', a, c] : [`$AB = ${a}$ cm and $AC = ${c}$ cm`, 'cos', a, c];
+        const v = (fn === 'tan' ? Math.atan(num / den) : fn === 'sin' ? Math.asin(num / den) : Math.acos(num / den)) / deg;
+        return { q: `${stem} ${give}. Find angle $BAC$, correct to 1 decimal place.`, how: dp(1), nums: [v], dp: 1, a: `${f1c(v)}^\\circ`, sol: [`\\${fn} A = \\dfrac{${num}}{${den}}`, `A = \\${fn}^{-1}\\left(\\dfrac{${num}}{${den}}\\right) = ${f1c(v)}^\\circ`] }; }
+      const n = r.int(3, 20), e = r.int(3, 20), [d1, d2] = r.pick([['north', 'east'], ['south', 'east'], ['south', 'west'], ['north', 'west']]), a = Math.atan(e / n) / deg;
+      const b = d1 === 'north' ? (d2 === 'east' ? a : 360 - a) : d2 === 'east' ? 180 - a : 180 + a;
+      const last = d1 === 'north' ? (d2 === 'east' ? `\\text{bearing} = ${f1c(a)}^\\circ` : `\\text{bearing} = 360^\\circ - ${f1c(a)}^\\circ`) : d2 === 'east' ? `\\text{bearing} = 180^\\circ - ${f1c(a)}^\\circ` : `\\text{bearing} = 180^\\circ + ${f1c(a)}^\\circ`;
+      return { q: `A boat sails \x24${n}$ km due ${d1} from a harbour $H$, then \x24${e}$ km due ${d2} to a point $P$. Find the bearing of $P$ from $H$, correct to 1 decimal place.`, how: dp(1), nums: [b], dp: 1, a: `${brg(b)}^\\circ`,
+        sol: [`\\text{angle between the ${d1} line and } HP: \\tan\\theta = \\dfrac{${e}}{${n}}`, `\\theta = ${f1c(a)}^\\circ`, `${last} = ${brg(b)}^\\circ`] };
+    };
+
+    G['ic-transform'] = (r) => {
+      const k = r.int(0, 7), x = r.nz(-6, 6), y = r.nz(-6, 6);
+      const ans = (X, Y, sol) => ({ how: xyHow, ordered: true, nums: [X, Y], a: pt(F(Math.round(X * 2), 2), F(Math.round(Y * 2), 2)), sol });
+      if (k === 0) { if (r() < 0.5) { const a = r.int(-4, 4), X = 2 * a - x; if (X === x) return G['ic-transform'](r);
+          return Object.assign({ q: `The point \x24${pt(x, y)}$ is reflected in the line ${a === 0 ? '$x = 0$ (the $y$-axis)' : `$x = ${a}\x24`}. Find the coordinates of its image.` }, ans(X, y, [`\\text{It is } ${Math.abs(x - a)} \\text{ unit${Math.abs(x - a) === 1 ? '' : 's'} from the line, so the image is the same distance on the other side}`, `(${X}, ${y})`])); }
+        const b = r.int(-4, 4), Y = 2 * b - y; if (Y === y) return G['ic-transform'](r);
+        return Object.assign({ q: `The point \x24${pt(x, y)}$ is reflected in the line ${b === 0 ? '$y = 0$ (the $x$-axis)' : `$y = ${b}\x24`}. Find the coordinates of its image.` }, ans(x, Y, [`\\text{It is } ${Math.abs(y - b)} \\text{ unit${Math.abs(y - b) === 1 ? '' : 's'} from the line, so the image is the same distance on the other side}`, `(${x}, ${Y})`])); }
+      if (k === 1) { const m = r.int(0, 2), [X, Y, t, rule] = m === 0 ? [y, -x, '$90^\\circ$ clockwise', '(x, y) \\to (y, -x)'] : m === 1 ? [-y, x, '$90^\\circ$ anticlockwise', '(x, y) \\to (-y, x)'] : [-x, -y, 'through $180^\\circ\x24', '(x, y) \\to (-x, -y)'];
+        return Object.assign({ q: `The point \x24${pt(x, y)}$ is rotated ${t} about the origin. Find the coordinates of its image.` }, ans(X, Y, [rule, `(${x}, ${y}) \\to (${X}, ${Y})`])); }
+      if (k === 2) { const p = r.nz(-6, 6), q = r.nz(-6, 6);
+        return Object.assign({ q: `The point \x24${pt(x, y)}$ is translated by the vector $\\begin{pmatrix} ${p} \\\\ ${q} \\end{pmatrix}$. Find the coordinates of its image.` }, ans(x + p, y + q, [`(${x} + ${p < 0 ? `(${p})` : p},\\ ${y} + ${q < 0 ? `(${q})` : q}) = (${x + p}, ${y + q})`])); }
+      if (k === 3) { const s = r.pick([2, 3, 0.5]), X0 = s === 0.5 ? 2 * Math.round(x / 2) : x, Y0 = s === 0.5 ? 2 * Math.round(y / 2) : y;
+        return Object.assign({ q: `The point \x24${pt(X0, Y0)}$ is enlarged with scale factor \x24${F(s * 2, 2)}$ and centre $(0, 0)$. Find the coordinates of its image.` }, ans(s * X0, s * Y0, [`\\text{Multiply each coordinate by } ${F(s * 2, 2)}`, `(${s * X0}, ${s * Y0})`])); }
+      if (k === 4) { const p = r.int(-6, 6), q = r.int(-6, 6);
+        if (p === 0 && q === 0) return G['ic-transform'](r);
+        return { q: `A translation maps the point $A${pt(x, y)}$ onto $B${pt(x + p, y + q)}$. Find the column vector of the translation. Type the top number, then the bottom number.`, how: 'Type the top number, then the bottom number, separated by a comma.', ordered: true, nums: [p, q], a: `\\begin{pmatrix} ${p} \\\\ ${q} \\end{pmatrix}`,
+          sol: [`\\text{across: } ${x + p} - ${x < 0 ? `(${x})` : x} = ${p},\\quad \\text{up: } ${y + q} - ${y < 0 ? `(${y})` : y} = ${q}`] }; }
+      if (k === 5) { const [a, b] = r.pick([[2, 5], [4, 10], [3, 12], [6, 2], [8, 4], [5, 15], [4, 6], [9, 3], [6, 9], [10, 4]]);
+        return { q: `A shape is enlarged. A side of length \x24${a}$ cm on the shape becomes \x24${b}$ cm on the image. Find the scale factor of the enlargement.`, how: one, nums: [b / a], a: F(b, a), sol: [`\\text{scale factor} = \\dfrac{\\text{image length}}{\\text{object length}} = \\dfrac{${b}}{${a}} = ${F(b, a)}`] }; }
+      if (k === 6) { const s = r.pick([2, 3, 0.5]), cx = r.int(-3, 3), cy = r.int(-3, 3), dx = s === 0.5 ? 2 * r.int(-3, 3) : r.int(-3, 3), dy = s === 0.5 ? 2 * r.int(-3, 3) : r.int(-3, 3);
+        if (!dx && !dy) return G['ic-transform'](r);
+        const X = cx + s * dx, Y = cy + s * dy, S = F(s * 2, 2);
+        return Object.assign({ q: `The point \x24${pt(cx + dx, cy + dy)}$ is enlarged with scale factor \x24${S}$ and centre \x24${pt(cx, cy)}$. Find the coordinates of its image.` }, ans(X, Y,
+          [`\\text{from the centre to the point: } \\begin{pmatrix} ${dx} \\\\ ${dy} \\end{pmatrix}`, `${S} \\times \\begin{pmatrix} ${dx} \\\\ ${dy} \\end{pmatrix} = \\begin{pmatrix} ${s * dx} \\\\ ${s * dy} \\end{pmatrix}`, `(${cx} + ${s * dx < 0 ? `(${s * dx})` : s * dx},\\ ${cy} + ${s * dy < 0 ? `(${s * dy})` : s * dy}) = (${X}, ${Y})`])); }
+      /* a rotation about a vertex of a triangle */
+      const A = [r.int(-3, 3), r.int(-3, 3)], u = r.int(2, 4), v = r.int(2, 4), B = [A[0] + u, A[1]], C = [A[0], A[1] + v], m = r.int(0, 2);
+      const [dx, dy] = [C[0] - A[0], C[1] - A[1]], [rx, ry, t] = m === 0 ? [dy, -dx, '$90^\\circ$ clockwise'] : m === 1 ? [-dy, dx, '$90^\\circ$ anticlockwise'] : [-dx, -dy, 'through $180^\\circ\x24'];
+      const X = A[0] + rx, Y = A[1] + ry;
+      return Object.assign({ q: `Triangle $ABC$ has vertices $A${pt(...A)}$, $B${pt(...B)}$ and $C${pt(...C)}$. It is rotated ${t} about $A$. Find the coordinates of the image of $C$.` }, ans(X, Y,
+        [`\\text{from } A \\text{ to } C: \\begin{pmatrix} ${dx} \\\\ ${dy} \\end{pmatrix}`, `\\text{turned } ${m === 0 ? '90^\\circ \\text{ clockwise}' : m === 1 ? '90^\\circ \\text{ anticlockwise}' : '180^\\circ'}: \\begin{pmatrix} ${rx} \\\\ ${ry} \\end{pmatrix}`, `\\text{image of } C = (${X}, ${Y})`]));
+    };
+  }
+  {
+    /* ---------- IGCSE Core · Probability and Statistics (C8.1–C9.5): with replacement only, ungrouped data only ---------- */
+    const cT = (head, rows) => `<table class="qt"><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr>${rows.map((rw) => `<tr>${rw.map((c, i) => (i ? `<td>${c}</td>` : `<th>${c}</th>`)).join('')}</tr>`).join('')}</table>`;
+    const cSum = (a) => a.reduce((s, v) => s + v, 0);
+    /* a fraction, and its simplest form when that is different */
+    const cFr = (p, q) => { const s = F(p, q); return s === `\\tfrac{${p}}{${q}}` ? s : `\\tfrac{${p}}{${q}} = ${s}`; };
+    /* a number written exactly when it ends within 2 decimal places, otherwise to 1 decimal place */
+    const cEx = (v) => (Math.abs(v * 100 - Math.round(v * 100)) < 1e-9 ? String(rd(v, 2)) : rd(v, 1).toFixed(1));
+    const cOne1 = 'Type a number, correct to 1 decimal place.';
+    const cList = (a) => a.join(',\\ ');
+    /* an ordered stem-and-leaf diagram (stems are tens) with its key */
+    const cSL = (vals, key) => { const st = {}; vals.forEach((v) => (st[Math.floor(v / 10)] = st[Math.floor(v / 10)] || []).push(v % 10)); const lo = Math.floor(Math.min(...vals) / 10), hi = Math.floor(Math.max(...vals) / 10), rows = [];
+      for (let s = lo; s <= hi; s++) rows.push(`${s} & ${(st[s] || []).sort((a, b) => a - b).join('\\ ')}`);
+      return `$$\\begin{array}{r|l} ${rows.join(' \\\\ ')} \\end{array}$$ Key: $${key[0]} \\mid ${key[1]}$ means $${key[0] * 10 + key[1]}$.`; };
+    const cPrime = (n) => { if (n < 2) return false; for (let k = 2; k * k <= n; k++) if (n % k === 0) return false; return true; };
+
+    G['ic-prob'] = (r) => {
+      const m = r.int(0, 6);
+      if (m === 0) {
+        const n = [r.int(2, 9), r.int(2, 9), r.int(1, 8)], N = cSum(n), k = r.int(0, 2), c = ['red', 'blue', 'green'][k];
+        return { q: `A bag contains $${n[0]}$ red, $${n[1]}$ blue and $${n[2]}$ green counters only. A counter is taken at random. Find the probability that it is ${c}.`, how: one, nums: [n[k] / N], a: F(n[k], N),
+          sol: [`\\text{total} = ${n[0]} + ${n[1]} + ${n[2]} = ${N}`, `\\text{probability} = ${cFr(n[k], N)}`] };
+      }
+      if (m === 1) {
+        const k = r.int(3, 17) * 5 + r.pick([0, 0, 2, 3]), pc = r() < 0.35, c = r.pick(['blue', 'red', 'a six', 'late', 'rain']);
+        const what = c === 'late' ? ['a bus is late', 'the bus is not late'] : c === 'rain' ? ['it rains tomorrow', 'it does not rain tomorrow'] : c === 'a six' ? ['a biased dice lands on a six', 'it does not land on a six'] : [`a counter taken from a bag is ${c}`, `the counter is not ${c}`];
+        if (pc) return { q: `The probability that ${what[0]} is $${k}\\%$. Find the probability that ${what[1]}. Give your answer as a percentage.`, how: 'Type the percentage as a number, e.g. 35.', nums: [100 - k], a: `${100 - k}\\%`, sol: [`100\\% - ${k}\\% = ${100 - k}\\%`] };
+        return { q: `The probability that ${what[0]} is $${rd(k / 100, 2)}$. Find the probability that ${what[1]}.`, how: one, nums: [(100 - k) / 100], a: String(rd((100 - k) / 100, 2)), sol: [`1 - ${rd(k / 100, 2)} = ${rd((100 - k) / 100, 2)}`] };
+      }
+      if (m === 2) {
+        if (r() < 0.5) {
+          const N = r.pick([60, 120, 150, 240, 300, 600]), e = r.pick([[`a ${r.pick(['two', 'three', 'five'])}`, 1], ['an even number', 3], ['a number greater than 4', 2], ['a number less than 3', 2]]);
+          return { q: `A fair dice is rolled $${N}$ times. How many times would you expect it to land on ${e[0]}?`, how: one, nums: [(N * e[1]) / 6], a: String((N * e[1]) / 6), d: 1,
+            sol: [`\\text{probability} = \\tfrac{${e[1]}}{6}${e[1] > 1 ? ` = ${F(e[1], 6)}` : ''}`, `${N} \\times ${F(e[1], 6)} = ${(N * e[1]) / 6}`] };
+        }
+        const k = r.int(12, 19) * 5, N = r.pick([200, 300, 400, 500, 800, 1000]), [thing, does, doo] = r.pick([['seed', 'grows', 'grow'], ['light bulb', 'works', 'work'], ['plant', 'flowers', 'flower'], ['egg', 'hatches', 'hatch']]);
+        return { q: `The probability that a ${thing} ${does} is $${rd(k / 100, 2)}$. There are $${N}$ ${thing}s. Find the expected number that ${doo}.`, how: one, nums: [(k * N) / 100], a: String((k * N) / 100), d: 1,
+          sol: [`\\text{expected number} = ${N} \\times ${rd(k / 100, 2)} = ${(k * N) / 100}`] };
+      }
+      if (m === 3) {
+        const T = r.pick([40, 50, 80, 100, 200]), f = [r.int(T / 10, T / 4), r.int(T / 10, T / 4), r.int(T / 10, T / 4)]; f.push(T - cSum(f));
+        const cols = ['Red', 'Blue', 'Green', 'Yellow'], k = r.int(0, 3), tbl = cT(['Colour', ...cols], [['Frequency', ...f]]);
+        if (r() < 0.45) return { q: `A spinner is spun $${T}$ times. The results are shown in the table.${tbl}Find the relative frequency of ${cols[k].toLowerCase()}.`, how: one, nums: [f[k] / T], a: F(f[k], T), d: 1,
+          sol: [`\\text{relative frequency} = ${cFr(f[k], T)}`] };
+        const x = r.pick([2, 3, 4, 5, 10]), M = T * x;
+        return { q: `A spinner is spun $${T}$ times. The results are shown in the table.${tbl}The spinner is spun another $${M}$ times. Use the results to estimate how many times it will land on ${cols[k].toLowerCase()}.`, how: one, nums: [f[k] * x], a: String(f[k] * x), d: 2,
+          sol: [`\\text{relative frequency of ${cols[k].toLowerCase()}} = \\tfrac{${f[k]}}{${T}}`, `${M} \\times \\tfrac{${f[k]}}{${T}} = ${f[k] * x}`] };
+      }
+      if (m === 4) {
+        const kind = r.int(0, 2);
+        for (let t = 0; t < 60; t++) {
+          const u = r.int(1, 8) * 5, a1 = r.int(1, 8) * 5, a2 = kind === 0 ? r.int(1, 8) * 5 : 100 - a1 - (kind + 1) * u, a3 = kind === 0 ? 100 - a1 - a2 - u : 0;
+          if (a2 < 5 || (kind === 0 && a3 < 5)) continue;
+          const p = (v) => rd(v / 100, 2), x = p(u);
+          if (kind === 0) return { q: `A spinner can land on A, B, C or D.${cT(['Letter', 'A', 'B', 'C', 'D'], [['Probability', p(a1), p(a2), p(a3), '']])}Find the probability that it lands on D.`, how: one, nums: [u / 100], a: String(x), d: 1,
+            sol: [`\\text{The probabilities add up to } 1`, `1 - (${p(a1)} + ${p(a2)} + ${p(a3)}) = ${x}`] };
+          const k = kind + 1, s2 = kind === 1 ? ['x', 'x'] : ['x', '2x'];
+          return { q: `A spinner can land on A, B, C or D.${kind === 1 ? ' It is equally likely to land on C or D.' : ''}${cT(['Letter', 'A', 'B', 'C', 'D'], [['Probability', p(a1), p(a2), `$${s2[0]}$`, `$${s2[1]}$`]])}Find the value of $x$.`, how: one, nums: [u / 100], a: `x = ${x}`, d: 2,
+            sol: [`${p(a1)} + ${p(a2)} + ${s2[0]} + ${s2[1]} = 1`, `${k}x = 1 - ${p(a1 + a2)} = ${p(k * u)}`, `x = ${p(k * u)} \\div ${k} = ${x}`] };
+        }
+        return G['ic-prob'](r);
+      }
+      if (m === 5) {
+        const N = r.pick([10, 12, 15, 20, 25, 30]), ks = [['a prime number', cPrime], ['a multiple of 3', (n) => n % 3 === 0], ['a square number', (n) => Number.isInteger(Math.sqrt(n))], ['an odd number', (n) => n % 2 === 1], ['a multiple of 4', (n) => n % 4 === 0]];
+        const [w, f] = r.pick(ks), hit = []; for (let n = 1; n <= N; n++) if (f(n)) hit.push(n);
+        return { q: `$${N}$ cards are numbered from $1$ to $${N}$. One card is taken at random. Find the probability that the number on it is ${w}.`, how: one, nums: [hit.length / N], a: F(hit.length, N),
+          sol: [`${hit.join(',\\ ')}: \\ ${hit.length} \\text{ cards}`, `\\text{probability} = ${cFr(hit.length, N)}`] };
+      }
+      const N = r.pick([20, 24, 30, 36, 40, 48, 60]), dn = r.pick([3, 4, 5, 6, 8, 10, 12].filter((d) => N % d === 0)), nn = r.int(1, dn - 1);
+      if (EL.gcd(nn, dn) !== 1) return G['ic-prob'](r);
+      return { q: `A box contains $${N}$ pens. A pen is taken at random. The probability that it is black is $\\tfrac{${nn}}{${dn}}$. How many black pens are in the box?`, how: one, nums: [(N * nn) / dn], a: String((N * nn) / dn), d: 1,
+        sol: [`\\tfrac{${nn}}{${dn}} \\times ${N} = ${(N * nn) / dn}`] };
+    };
+
+    G['ic-combined'] = (r) => {
+      const m = r.int(0, 6);
+      if (m === 0 || m === 1) {
+        const A = r.pick([4, 6, 6]), B = r.pick([4, 5, 6]), out = []; for (let i = 1; i <= A; i++) for (let j = 1; j <= B; j++) out.push([i, j]);
+        const dev = A === 6 && B === 6 ? 'Two fair dice are rolled' : `A fair spinner numbered $1$ to $${A}$ and a fair spinner numbered $1$ to $${B}$ are both spun`;
+        let w, f;
+        if (m === 0) { const s = r.int(3, A + B - 1); w = `the total is $${s}$`; f = ([i, j]) => i + j === s; }
+        else { const k = r.int(0, 3), s = r.int(Math.max(4, A + B - 6), A + B - 2);
+          [w, f] = [[`the total is more than $${s}$`, ([i, j]) => i + j > s], ['both numbers are the same', ([i, j]) => i === j], ['both numbers are odd', ([i, j]) => i % 2 === 1 && j % 2 === 1], ['the product of the two numbers is even', ([i, j]) => (i * j) % 2 === 0]][k]; }
+        const hit = out.filter(f), list = hit.length <= 8 ? hit.map(([i, j]) => `(${i}, ${j})`).join(',\\ ') + `: \\ ${hit.length} \\text{ outcomes}` : `\\text{counting on the sample space diagram: } ${hit.length} \\text{ outcomes}`;
+        return { q: `${dev}. Find the probability that ${w}.`, how: one, nums: [hit.length / (A * B)], a: F(hit.length, A * B),
+          sol: [`${A} \\times ${B} = ${A * B} \\text{ equally likely outcomes}`, list, `\\text{probability} = ${cFr(hit.length, A * B)}`] };
+      }
+      if (m === 2) {
+        const [w, k] = r.pick([['a six', 1], ['an even number', 3], ['a number less than 3', 2], ['a square number', 2], ['a prime number', 3]]), h = r.pick(['a head', 'a tail']);
+        return { q: `A fair coin is thrown and a fair dice is rolled. Find the probability of getting ${h} and ${w}.`, how: one, nums: [k / 12], a: F(k, 12),
+          sol: [`\\tfrac12 \\times ${F(k, 6)}`, `= ${F(k, 12)}`] };
+      }
+      if (m === 3) {
+        const R0 = r.int(2, 8), B0 = r.int(2, 8), N = R0 + B0;
+        if (r() < 0.5) return { q: `A bag contains $${R0}$ red and $${B0}$ blue beads. A bead is taken at random and replaced. A second bead is then taken at random. Find the probability that both beads are red.`, how: one, nums: [(R0 * R0) / (N * N)], a: F(R0 * R0, N * N),
+          sol: [`\\tfrac{${R0}}{${N}} \\times \\tfrac{${R0}}{${N}}`, `= ${cFr(R0 * R0, N * N)}`] };
+        return { q: `A bag contains $${R0}$ red and $${B0}$ blue beads. A bead is taken at random and replaced. A second bead is then taken at random. Find the probability that the two beads are the same colour.`, how: one, nums: [(R0 * R0 + B0 * B0) / (N * N)], a: F(R0 * R0 + B0 * B0, N * N),
+          sol: [`\\text{both red: } \\tfrac{${R0}}{${N}} \\times \\tfrac{${R0}}{${N}} = \\tfrac{${R0 * R0}}{${N * N}}`, `\\text{both blue: } \\tfrac{${B0}}{${N}} \\times \\tfrac{${B0}}{${N}} = \\tfrac{${B0 * B0}}{${N * N}}`, `\\tfrac{${R0 * R0}}{${N * N}} + \\tfrac{${B0 * B0}}{${N * N}} = ${cFr(R0 * R0 + B0 * B0, N * N)}`] };
+      }
+      if (m === 4) {
+        const C = r.pick([
+          { k: [1, 4], stem: (p) => `The probability that a train is late on any day is $${p}$, independently of other days.`, w: ['the train is late on both of two days', 'the train is on time on both of two days', 'the train is late on exactly one of two days'], ev: ['late', 'on time'] },
+          { k: [2, 4], stem: (p) => `The probability that it rains on any day is $${p}$, independently of other days.`, w: ['it rains on both of two days', 'it is dry on both of two days', 'it rains on exactly one of two days'], ev: ['rain', 'dry'] },
+          { k: [6, 9], stem: (p) => `A footballer takes two penalties. The probability that the footballer scores a penalty is $${p}$, and the two penalties are independent.`, w: ['the footballer scores both penalties', 'the footballer scores neither penalty', 'the footballer scores exactly one of the penalties'], ev: ['scores', 'misses'] }]);
+        const p = r.int(C.k[0], C.k[1]) / 10, q = rd(1 - p, 1), t = r.int(0, 2), st = C.stem(p);
+        if (t === 0) return { q: `${st} Find the probability that ${C.w[0]}.`, how: one, nums: [p * p], a: String(rd(p * p, 2)), sol: [`${p} \\times ${p} = ${rd(p * p, 2)}`] };
+        if (t === 1) return { q: `${st} Find the probability that ${C.w[1]}.`, how: one, nums: [q * q], a: String(rd(q * q, 2)), sol: [`\\text{probability ${C.ev[1]}} = 1 - ${p} = ${q}`, `${q} \\times ${q} = ${rd(q * q, 2)}`] };
+        return { q: `${st} Find the probability that ${C.w[2]}.`, how: one, nums: [2 * p * q], a: String(rd(2 * p * q, 2)),
+          sol: [`\\text{${C.ev[0]} then ${C.ev[1]}: } ${p} \\times ${q} = ${rd(p * q, 2)}`, `\\text{${C.ev[1]} then ${C.ev[0]}: } ${q} \\times ${p} = ${rd(p * q, 2)}`, `${rd(p * q, 2)} + ${rd(p * q, 2)} = ${rd(2 * p * q, 2)}`] };
+      }
+      if (m === 5) {
+        const a = r.int(3, 15), b = r.int(2, 10), c = r.int(3, 15), n = r.int(2, 10), N = a + b + c + n, [S1, S2] = r.pick([['football', 'tennis'], ['a cat', 'a dog'], ['French', 'Spanish']]), k = r.int(0, 3);
+        const verb = S1 === 'football' ? 'play' : S1 === 'a cat' ? 'have' : 'study', v3 = { play: 'plays', have: 'has', study: 'studies' }[verb];
+        const w = [[`${v3} both`, b], [`${v3} ${S1} or ${S2} or both`, a + b + c], [`${v3} neither`, n], [`${v3} exactly one of them`, a + c]][k];
+        return { q: `A Venn diagram shows $${N}$ students. $${a}$ ${verb} ${S1} only, $${b}$ ${verb} both ${S1} and ${S2}, $${c}$ ${verb} ${S2} only and $${n}$ ${verb} neither. A student is chosen at random. Find the probability that the student ${w[0]}.`, how: one, nums: [w[1] / N], a: F(w[1], N),
+          sol: [`${a} + ${b} + ${c} + ${n} = ${N} \\text{ students}`, `\\text{probability} = ${cFr(w[1], N)}`] };
+      }
+      const N = r.pick([30, 32, 40]), both = r.int(3, 8), A = both + r.int(4, 12), B = both + r.int(4, 10), nei = N - (A + B - both); if (nei < 1) return G['ic-combined'](r);
+      return { q: `There are $${N}$ students in a class. $${A}$ have a pet dog, $${B}$ have a pet cat and $${both}$ have both. A student is chosen at random. Find the probability that the student has neither a dog nor a cat.`, how: one, nums: [nei / N], a: F(nei, N),
+        sol: [`\\text{dog only} = ${A} - ${both} = ${A - both},\\quad \\text{cat only} = ${B} - ${both} = ${B - both}`, `\\text{neither} = ${N} - ${A - both} - ${both} - ${B - both} = ${nei}`, `\\text{probability} = ${cFr(nei, N)}`] };
+    };
+
+    G['ic-averages'] = (r) => {
+      const m = r.int(0, 7);
+      if (m === 0) {
+        const n = r.pick([4, 5, 5, 8]), L = Array.from({ length: n }, () => r.int(2, 30)), S = cSum(L);
+        return { q: `Find the mean of these numbers: $${cList(L)}$.`, how: one, nums: [S / n], a: String(rd(S / n, 4)),
+          sol: [`\\text{total} = ${L.join(' + ')} = ${S}`, `\\text{mean} = \\dfrac{${S}}{${n}} = ${rd(S / n, 4)}`] };
+      }
+      if (m === 1) {
+        const n = r.int(6, 9), L = Array.from({ length: n }, () => r.int(1, 40)), O = [...L].sort((a, b) => a - b), med = n % 2 ? O[(n - 1) / 2] : (O[n / 2 - 1] + O[n / 2]) / 2;
+        return { q: `Find the median of these numbers: $${cList(L)}$.`, how: one, nums: [med], a: String(med),
+          sol: [`\\text{in order: } ${cList(O)}`, n % 2 ? `\\text{the middle (${(n + 1) / 2}\\text{th}) value} = ${med}` : `\\text{median} = \\dfrac{${O[n / 2 - 1]} + ${O[n / 2]}}{2} = ${med}`] };
+      }
+      if (m === 2) {
+        const n = r.int(7, 10), temp = r() < 0.5, L = Array.from({ length: n }, () => (temp ? r.int(-6, 15) : r.int(2, 60))), hi = Math.max(...L), lo = Math.min(...L);
+        return { q: temp ? `The midnight temperatures, in $^\\circ$C, on ${n} days were: $${cList(L)}$. Find the range.` : `Find the range of these numbers: $${cList(L)}$.`, how: one, nums: [hi - lo], a: String(hi - lo),
+          sol: [`\\text{largest} - \\text{smallest} = ${hi} - ${lo < 0 ? `(${lo})` : lo} = ${hi - lo}`] };
+      }
+      if (m === 3) {
+        const [thing, unit, x0] = r.pick([['goals scored in some football matches', 'Goals', 0], ['people in some cars', 'People', 1], ['pets owned by some students', 'Pets', 0], ['books read last month by some students', 'Books', 0]]);
+        const xs = [0, 1, 2, 3, 4].map((v) => v + x0), fs = xs.map(() => r.int(1, 12)), N = cSum(fs), S = cSum(xs.map((x, i) => x * fs[i]));
+        const exact = Math.abs((S / N) * 100 - Math.round((S / N) * 100)) < 1e-9;
+        return { q: `The table shows the numbers of ${thing}.${cT([unit, ...xs], [['Frequency', ...fs]])}Calculate the mean.${exact ? '' : ' Give your answer correct to 1 decimal place.'}`, how: exact ? one : cOne1, nums: [S / N], a: cEx(S / N),
+          sol: [`\\text{total} = ${xs.map((x, i) => `${x} \\times ${fs[i]}`).join(' + ')} = ${S}`, `\\text{number of values} = ${fs.join(' + ')} = ${N}`, `\\text{mean} = \\dfrac{${S}}{${N}} = ${cEx(S / N)}`] };
+      }
+      if (m === 4) {
+        const xs = [1, 2, 3, 4, 5, 6], fs = xs.map(() => r.int(1, 9)), N = cSum(fs), cf = []; fs.reduce((s, f, i) => (cf[i] = s + f), 0);
+        const at = (k) => xs[cf.findIndex((c) => c >= k)], med = N % 2 ? at((N + 1) / 2) : (at(N / 2) + at(N / 2 + 1)) / 2;
+        return { q: `The table shows the scores when a dice was rolled $${N}$ times.${cT(['Score', ...xs], [['Frequency', ...fs]])}Find the median score.`, how: one, nums: [med], a: String(med),
+          sol: [N % 2 ? `\\text{the median is the } \\tfrac{${N} + 1}{2} = ${(N + 1) / 2}\\text{th value}` : `\\text{the median is halfway between the } ${N / 2}\\text{th and } ${N / 2 + 1}\\text{th values}`, `\\text{running totals: } ${cf.join(',\\ ')}`, `\\text{median} = ${med}`] };
+      }
+      if (m === 5) {
+        const n = r.int(4, 6), M = r.int(5, 20), L = Array.from({ length: n - 1 }, () => r.int(Math.max(1, M - 8), M + 8)), miss = n * M - cSum(L);
+        if (miss < 1 || miss > 40) return G['ic-averages'](r);
+        return { q: `The mean of ${n} numbers is $${M}$. ${['', '', '', 'Three', 'Four', 'Five'][n - 1]} of the numbers are $${cList(L)}$. Find the other number.`, how: one, nums: [miss], a: String(miss),
+          sol: [`\\text{total of all ${n}} = ${n} \\times ${M} = ${n * M}`, `\\text{total of the other ${n - 1}} = ${cSum(L)}`, `${n * M} - ${cSum(L)} = ${miss}`] };
+      }
+      if (m === 6) {
+        const a = r.int(4, 15), b = r.int(4, 15), c = r.int(4, 15), d = r.int(4, 15), [R1, R2, C1, C2] = r.pick([['Boys', 'Girls', 'Walk', 'Bus'], ['Year 10', 'Year 11', 'Football', 'Tennis'], ['Adults', 'Children', 'Tea', 'Coffee']]), k = r.int(0, 3);
+        const cells = [[a, b, a + b], [c, d, c + d], [a + c, b + d, a + b + c + d]], [hr, hc] = [[0, 0], [0, 1], [1, 0], [1, 1]][k], ans = cells[hr][hc], rowT = cells[hr][2], other = cells[hr][1 - hc];
+        const show = cells.map((row, i) => row.map((v, j) => (i === hr && j === hc ? '?' : i === 1 - hr && j === hc ? '' : v)));
+        return { q: `The two-way table shows some information about a group of people.${cT(['', C1, C2, 'Total'], [[R1, ...show[0]], [R2, ...show[1]], ['Total', ...show[2]]])}Find the missing number marked ?.`, how: one, nums: [ans], a: String(ans),
+          sol: [`\\text{row total} - \\text{other number in the row} = ${rowT} - ${other} = ${ans}`] };
+      }
+      const xs = [0, 1, 2, 3, 4, 5], fs = xs.map(() => r.int(1, 14)), mx = Math.max(...fs);
+      if (fs.filter((f) => f === mx).length > 1) return G['ic-averages'](r);
+      const mode = xs[fs.indexOf(mx)];
+      return { q: `The table shows the numbers of brothers and sisters that some students have.${cT(['Number', ...xs], [['Frequency', ...fs]])}Write down the mode.`, how: one, nums: [mode], a: String(mode),
+        sol: [`\\text{the highest frequency is } ${mx}`, `\\text{mode} = ${mode}`] };
+    };
+
+    G['ic-charts'] = (r) => {
+      const m = r.int(0, 6);
+      if (m === 0 || m === 1) {
+        for (let t = 0; t < 50; t++) {
+          const N = r.pick([20, 24, 30, 36, 40, 45, 60, 72, 90, 120, 180]), f = r.int(1, Math.floor(N / 2)), ang = (f * 360) / N;
+          if (!Number.isInteger(ang)) continue;
+          const [what, grp] = r.pick([['travel to school by bus', 'students'], ['chose red as their favourite colour', 'people'], ['have a dog', 'families'], ['play football', 'students']]);
+          if (m === 0) return { q: `In a survey of $${N}$ ${grp}, $${f}$ ${what}. This is shown in a pie chart. Find the sector angle for the ${grp} who ${what}.`, how: 'Type the angle in degrees.', nums: [ang], a: `${ang}^\\circ`, d: 1,
+            sol: [`\\dfrac{${f}}{${N}} \\times 360^\\circ = ${ang}^\\circ`] };
+          return { q: `A pie chart shows the results of a survey of $${N}$ ${grp}. The sector for the ${grp} who ${what} has an angle of $${ang}^\\circ$. How many of the ${grp} ${what}?`, how: one, nums: [f], a: String(f), d: 1,
+            sol: [`\\dfrac{${ang}}{360} \\times ${N} = ${f}`] };
+        }
+        return G['ic-charts'](r);
+      }
+      if (m === 2) {
+        const A = r.pick([20, 24, 30, 36, 40, 45, 60, 72, 90]), k = r.int(2, 12), P0 = (A / EL.gcd(A, 360)) * k, tot = (P0 * 360) / A;
+        return { q: `In a pie chart, a sector of angle $${A}^\\circ$ represents $${P0}$ people. How many people does the whole pie chart represent?`, how: one, nums: [tot], a: String(tot),
+          sol: [`360 \\div ${A} = ${360 / A}`, `${P0} \\times ${360 / A} = ${tot}`] };
+      }
+      if (m === 3) {
+        const k = r.pick([2, 4, 6, 8, 10, 20]), w = r.int(1, 6), half = r() < 0.6, item = r.pick(['cars', 'books', 'ice creams', 'letters']), n = w * k + (half ? k / 2 : 0);
+        if (r() < 0.5) return { q: `In a pictogram, one whole symbol represents $${k}$ ${item}. One row has $${w}$ whole symbol${w > 1 ? 's' : ''}${half ? ' and a half symbol' : ''}. How many ${item} does the row represent?`, how: one, nums: [n], a: String(n), d: 1,
+          sol: [`${w} \\times ${k}${half ? ` + ${k / 2}` : ''} = ${n}`] };
+        return { q: `In a pictogram, one whole symbol represents $${k}$ ${item}. How many symbols are needed to show $${n}$ ${item}?`, how: one, nums: [n / k], a: String(n / k), d: 1,
+          sol: [`${n} \\div ${k} = ${n / k}`] };
+      }
+      if (m === 4) {
+        const n = r.pick([11, 13, 15]), lo = r.int(1, 4) * 10, vals = Array.from({ length: n }, () => r.int(lo, lo + 39)).sort((a, b) => a - b), key = [Math.floor(vals[1] / 10), vals[1] % 10];
+        if (r() < 0.5) return { q: `The stem-and-leaf diagram shows the marks of $${n}$ students. ${cSL(vals, key)} Find the median mark.`, how: one, nums: [vals[(n - 1) / 2]], a: String(vals[(n - 1) / 2]),
+          sol: [`\\tfrac{${n} + 1}{2} = ${(n + 1) / 2}, \\text{ so the median is the } ${(n + 1) / 2}\\text{th mark}`, `\\text{median} = ${vals[(n - 1) / 2]}`] };
+        return { q: `The stem-and-leaf diagram shows the marks of $${n}$ students. ${cSL(vals, key)} Find the range of the marks.`, how: one, nums: [vals[n - 1] - vals[0]], a: String(vals[n - 1] - vals[0]),
+          sol: [`${vals[n - 1]} - ${vals[0]} = ${vals[n - 1] - vals[0]}`] };
+      }
+      if (m === 5) {
+        const xs = [0, 1, 2, 3, 4, 5], fs = xs.map(() => r.int(1, 12)), c = r.int(1, 3), more = cSum(fs.slice(c + 1)), N = cSum(fs), tbl = cT(['Number of visits', ...xs], [['Frequency', ...fs]]);
+        if (r() < 0.5) return { q: `The frequency table shows the number of times some students went to the cinema last month.${tbl}How many students went more than ${c === 1 ? 'once' : c === 2 ? 'twice' : '3 times'}?`, how: one, nums: [more], a: String(more), d: 1,
+          sol: [`${fs.slice(c + 1).join(' + ')} = ${more}`] };
+        return { q: `The frequency table shows the number of times some students went to the cinema last month.${tbl}How many students are in the survey?`, how: one, nums: [N], a: String(N), d: 1,
+          sol: [`${fs.join(' + ')} = ${N}`] };
+      }
+      const a = r.int(5, 20), b = r.int(5, 20), c = r.int(5, 20), grp = r.pick(['Year 9', 'Year 10', 'Year 11']), k = r.int(0, 2);
+      return { q: `A composite bar chart shows how the students in ${grp} travel to school. The bar for ${grp} is split into three parts: walk from $0$ to $${a}$, bus from $${a}$ to $${a + b}$, and car from $${a + b}$ to $${a + b + c}$. How many of these students travel ${['on foot', 'by bus', 'by car'][k]}?`, how: one, nums: [[a, b, c][k]], a: String([a, b, c][k]), d: 1,
+        sol: [k === 0 ? `${a} - 0 = ${a}` : k === 1 ? `${a + b} - ${a} = ${b}` : `${a + b + c} - ${a + b} = ${c}`] };
+    };
+
+    G['ic-scatter'] = (r) => {
+      const m = r.pick([0, 0, 1, 2]);
+      if (m === 2) {
+        const n = r.int(7, 8), up = r() < 0.5, step = r.pick([2, 5]), xs = Array.from({ length: n }, (_, i) => 10 + i * step), ys = xs.map((x) => (up ? 20 + 2 * x : 150 - 2 * x) + r.int(-3, 3)), k = r.int(1, n - 2);
+        ys[k] += r.pick([-1, 1]) * r.int(30, 40);
+        return { q: `The table shows some values of $x$ and $y$.${cT(['$x$', ...xs], [['$y$', ...ys]])}On a scatter diagram, one point does not follow the trend of the others. Write down its value of $x$.`, how: one, nums: [xs[k]], a: String(xs[k]), d: 1,
+          sol: [`\\text{The other points show ${up ? 'positive' : 'negative'} correlation: } y \\text{ ${up ? 'increases' : 'decreases'} steadily as } x \\text{ increases}`, `(${xs[k]}, ${ys[k]}) \\text{ is far from this trend, so } x = ${xs[k]}`] };
+      }
+      const C = r.pick([
+        { who: 'Some students recorded the number of hours, $x$, they revised and their test mark, $y$.', g: [3, 4, 5, 6], c: [15, 40], X: [1, 9] },
+        { who: 'A café recorded the midday temperature, $x$ $^\\circ$C, and the number of ice creams sold, $y$, on some days.', g: [4, 5, 6, 8], c: [-40, -10], X: [16, 30] },
+        { who: 'The age, $x$ years, and the value, $y$ dollars, of some cars were recorded.', g: [-900, -800, -750, -600], c: [18, 24], X: [1, 9], big: 500 },
+        { who: 'Some students recorded the time, $x$ hours, they spent playing computer games and the number of hours they slept, $y$, one night.', g: [-0.5], c: [9, 10], X: [1, 5], half: true }]);
+      const g = r.pick(C.g), c0 = r.int(C.c[0], C.c[1]) * (C.big || 1), lin = `y = ${g}x ${c0 < 0 ? '-' : '+'} ${Math.abs(c0)}`;
+      const x = C.half ? r.int(C.X[0] * 2, C.X[1] * 2) / 2 : r.int(C.X[0], C.X[1]), y = rd(g * x + c0, 2);
+      if (m === 0) return { q: `${C.who} The equation of the line of best fit is $${lin}$. Use it to estimate $y$ when $x = ${x}$.`, how: one, nums: [y], a: String(y), d: 1,
+        sol: [`y = ${g} \\times ${x} ${c0 < 0 ? '-' : '+'} ${Math.abs(c0)} = ${y}`] };
+      return { q: `${C.who} The equation of the line of best fit is $${lin}$. Use it to estimate $x$ when $y = ${y}$.`, how: one, nums: [x], a: String(x), d: 2,
+        sol: [`${y} = ${g}x ${c0 < 0 ? '-' : '+'} ${Math.abs(c0)}`, `${g}x = ${y} ${c0 < 0 ? '+' : '-'} ${Math.abs(c0)} = ${rd(y - c0, 2)}`, `x = ${rd(y - c0, 2)} \\div ${g < 0 ? `(${g})` : g} = ${x}`] };
+    };
+  }
+
   /* write each generated formula the way a teacher would: a negative number in brackets before a power ((-3)^2, not -3^2),
      no '+ -3' or '- -3', no 0x terms, no 1x (x), no fraction over 1. Only what is shown changes; the checks use expr and nums. */
   const tidy = (t) => typeof t !== 'string' ? t : t

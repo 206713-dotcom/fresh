@@ -24,6 +24,7 @@ Fresh is a student-led organisation. These are the people who run it and the peo
 | Fresh team | Shared work | [Blueprint](https://gisfresh.me/subjects/design-and-technology/index.html#enter) · [Fresh Mathematics](https://gisfresh.me/subjects/mathematics.html) · [Fresh Sociology](https://gisfresh.me/subjects/sociology.html) · [Fresh SAT](https://gisfresh.me/subjects/sat/) · Freshly |
 | Luke Huang | UI Design | [Fresh](https://gisfresh.me/) |
 | Xiang YUAN | Function Design , Optimising , Study Tools, Developing | [Fresh](https://gisfresh.me/) · [Math question frequency organiser](https://gisfresh.me/subjects/elements/#frequency) |
+| Dylan LIAO | Optimising | [Fresh](https://gisfresh.me/) |
 
 Since 1958 was made by Team Concinendial: Semin Cheon (Managing Head), Ian Lee (Team Leader) and Junyi Chai (Advisor for mobile experience). The full list, site by site, is under [Who built what](#who-built-what).
 
@@ -236,7 +237,7 @@ Fresh brings together sites made by different students. The website keeps names 
 
 ## Contribute
 
-Fresh grows through student contributions. To report an issue, include the subject, page or question, and what you expected. For a content fix, link the source that supports it. If you used AI while preparing a change, describe the part it helped with and how you checked the result. This makes it easier for the next student to review and build on your work. [Fresh GitHub issues](https://github.com/206713-dotcom/fresh/issues)
+Fresh grows through student contributions. To report an issue, include the subject, page or question, and what you expected. For a content fix, link the source that supports it. If you used AI while preparing a change, describe the part it helped with and how you checked the result. This makes it easier for the next student to review and build on your work. If you change a subject's topics or lessons, the Planner has to match: [AGENTS.md](AGENTS.md) says how, and your AI assistant reads it by itself. [Fresh GitHub issues](https://github.com/206713-dotcom/fresh/issues)
 
 ### SAT (Digital SAT)
 

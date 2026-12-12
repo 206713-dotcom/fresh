@@ -55,27 +55,27 @@ test('every linked topic is a Planner topic, and every link is a page in Fresh',
     }
   }
   assert.ok(links > 300);
-  // the seventeen subjects with a Fresh site are linked (the rest are timetable only: url is '')
-  assert.equal(P.subjects.filter((s) => s.url).length, 17);
+  // the twenty subjects with a Fresh site are linked, Mandarin and the two Chinese courses on Xinyu (the rest are timetable only: url is '')
+  assert.equal(P.subjects.filter((s) => s.url).length, 20);
   assert.equal(P.subjects.filter((s) => !!s.url !== !!P.links[s.id]).map((s) => s.id).join(), '');
-  // topics without a page yet: some of Geography and English Language, and the practical work and coursework added at the end of a list
+  // topics without a page yet: some of Geography, and the practical work and coursework added at the end of a list
   const bare = Object.fromEntries(P.subjects.filter((s) => s.url).map((s) => [s.id, s.topics.map((_, i) => i).filter((i) => !P.links[s.id].topics[i])]).filter(([, v]) => v.length));
-  assert.equal(Object.keys(bare).sort().join(), 'biology,chemistry,dt,english,geography,music,pe,physics');
-  assert.equal(JSON.stringify([bare.biology, bare.chemistry, bare.physics, bare.dt, bare.pe, bare.music]), '[[21],[17],[23],[24],[10],[7,8]]');
+  assert.equal(Object.keys(bare).sort().join(), 'chemistry,geography,music,pe,physics');
+  assert.equal(JSON.stringify([bare.chemistry, bare.physics, bare.pe, bare.music]), '[[17],[23],[12],[7,8]]');
 });
 
 test('a session shows links for its topics', () => {
   const P = page([]);
   const one = P.go.html(session('a', 'pe', ['pe:0']));
-  assert.match(one, /href="subjects\/physical-education\/learn\.html#lesson-1"[^>]*data-go="a\|pe:0"[^>]*>Notes</);
-  assert.match(one, /href="subjects\/physical-education\/quiz\.html\?lesson=0"[^>]*>Questions</);
+  assert.match(one, /href="subjects\/physical-education\/index\.html#\/t\/skeleton"[^>]*data-go="a\|pe:0"[^>]*>Notes</);
+  assert.match(one, /href="subjects\/physical-education\/index\.html#\/t\/skeleton\/quiz"[^>]*>Questions</);
   assert.match(one, /target="_blank" rel="noopener"/);
   assert.match(one, /Ticks itself/);
   assert.match(P.go.html(session('a', 'business', ['business:1'])), />Notes and questions</);
   assert.match(P.go.html(session('a', 'dt', ['dt:10'])), />Timber<.*>Hardwoods<.*>Softwoods<.*>Manufactured boards</);
   assert.match(P.go.html(session('a', 'physics', ['physics:1'])), /data-goset="\[&quot;wl-pane&quot;,&quot;practice&quot;\]"/);
   // two topics: each is named
-  assert.match(P.go.html(session('a', 'pe', ['pe:0', 'pe:1'])), /<i>Skeleton, joints and movement<\/i>.*<i>Muscles and levers<\/i>/);
+  assert.match(P.go.html(session('a', 'pe', ['pe:0', 'pe:1'])), /<i>Skeletal system and joints<\/i>.*<i>Muscular system<\/i>/);
   // nothing to link: a past paper, a topic the student added
   assert.equal(P.go.html(session('a', 'pe', [], { k: 'paper' })), '');
   assert.equal(P.go.html(session('a', 'pe', ['pe:c1'])), '');
@@ -109,7 +109,7 @@ test('flashcards and videos are linked where the site has them', () => {
   assert.match(html('chemistry', 2), /chemistry\/index\.html\?from=planner#flashcards"/);
   // videos: every Mathematics topic, and the whole Chemistry topics
   assert.match(html('maths', 1), /#t\/ig-surds\/watch"[^>]*>Video</);
-  assert.match(html('chemistry', 0), /#video\/igcse-t1"[^>]*>Video</); assert.doesNotMatch(html('chemistry', 2), />Video</);
+  assert.match(html('chemistry', 0), /#video\/igcse-t1"[^>]*>Video</); assert.equal(count(html('chemistry', 2), />Video</g), 1);   // a lecture's topic video, once for the session
   // nothing more to link: Music, English, PE
   ['music', 'english', 'literature', 'pe'].forEach((sid) => assert.doesNotMatch(html(sid, 0), />Flashcards<|>Video</, sid));
 });

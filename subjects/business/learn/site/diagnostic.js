@@ -348,6 +348,7 @@
       var ok = optIdx === q.answer;
       st.answers[st.index] = optIdx;
       mRecord(q.id, ok);
+      if (window.BizMcq) window.BizMcq.record({ correct: ok, source: 'diagnostic', qid: q.id });
       N.get('biz.stats', { c: 0, cr: 0 }); // refresh
       var stats = N.get('biz.stats', { c: 0, cr: 0 });
       stats.c++; if (ok) stats.cr++; N.set('biz.stats', stats);

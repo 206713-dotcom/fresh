@@ -29,7 +29,9 @@ function clampInteger(value, low, high) {
 }
 
 export function rubricPlacement(task, raw, evidence) {
-  const count = (kind) => evidence.filter((item) => item.kind === kind).length;
+  // a question with no sources has no source evidence: a quoted example there is supporting context
+  const kindOf = (item) => item.kind === 'source' && !task.sources?.length ? 'context' : item.kind;
+  const count = (kind) => evidence.filter((item) => kindOf(item) === kind).length;
   const has = (kind) => count(kind) > 0;
   const developed = count('explanation');
   const other = count('counter');

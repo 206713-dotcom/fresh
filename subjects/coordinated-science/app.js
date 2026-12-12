@@ -404,7 +404,7 @@ const drafts = {};
 // (the one Chemistry uses) checks the points they missed, if the student has downloaded it.
 const marker = window.LocalMarker || {mount() {}, note: () => '',   // if that script did not load, the mark scheme is still there to read
   block: ({points, model}) => `<details class="lm-scheme"><summary>Mark scheme</summary><ul class="lm-pts is-plain">${points.map(p => `<li><span class="lm-pt">${p}</span></li>`).join('')}</ul>${model}</details>`};
-marker.mount({topics: TOPICS, saved: async (key, r) => {
+marker.mount({topics: TOPICS, name: 'Coordinated Science', saved: async (key, r) => {
   const first = store.written[key] == null;
   store.written[key] = r.score; save();
   if (first && await earn(10, 'IGCSE written answer marked', 'written/' + key)) toast(`Saved ${r.score}/${r.max} · +10 GIS Points`);

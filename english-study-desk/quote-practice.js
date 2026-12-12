@@ -89,50 +89,75 @@ const quoteGroups = [
         "Contrast the isolated note with the earlier rattle to explain why the new stillness stands out."]
     }
   ]},
-  {title:"Hullabaloo in the Guava Orchard", items:[
-    {
-      source:"Kiran Desai · Title",
-      line:"Hullabaloo in the Guava Orchard",
-      prompt:"How does the title anticipate what happens to Sampath’s refuge?",
-      model:"‘Hullabaloo’ suggests noisy commotion, which jars with the quiet setting suggested by ‘Guava Orchard’. The title anticipates the crowds that make Sampath’s private retreat public.",
-      points:["Select ‘Hullabaloo’ or contrast it with ‘Guava Orchard’.",
-        "Explain how the boisterous associations or sound of ‘Hullabaloo’ clash with the rural setting.",
-        "Connect the clash to the way Sampath’s retreat becomes a public spectacle."]
-    },
-    {
-      source:"Kiran Desai · Sampath’s move to the orchard",
-      context:"Choose one sentence from your copy describing Sampath’s first impressions of the orchard.",
-      prompt:"How does the sentence make the orchard feel like an escape?",
-      model:"Use your own quotation here. If your detail creates a sense of space, explain how that space contrasts with Sampath’s crowded home. The orchard can then feel like relief from a specific pressure in Shahkot.",
-      points:["Quote one exact word or short phrase from your selected sentence.",
-        "Explain a specific spatial or sensory impression the wording creates, such as openness, distance or relief, if supported by the sentence.",
-        "Link that impression to a pressure in Sampath’s life in Shahkot to explain why the place feels like a refuge."]
-    },
-    {
-      source:"Kiran Desai · Chapter 19",
-      context:"Choose one sentence from your copy that shows how Sampath experiences the argument about the monkeys.",
-      prompt:"How does the sentence make the argument feel intrusive to Sampath?",
-      model:"Use your own quotation here. If you choose a detail of noise, explain what makes the sound hard for Sampath to ignore. The chapter makes the orchard feel less like a refuge because he can no longer shut the argument out.",
-      points:["Quote an exact detail that expresses Sampath’s perception or reaction.",
-        "Explain how a specific verb, image or sound in the detail makes the argument seem overwhelming or invasive.",
-        "Connect this effect to the loss of privacy in the orchard, drawing on what it previously meant to Sampath."]
-    }
-  ]}
+  {title:"Hullabaloo in the Guava Orchard", items:hullabalooQuotations.map(([chapter,line,prompt,model]) => ({
+    chapter, source:"Kiran Desai · Chapter " + chapter, line, prompt, model,
+    points:["Choose a precise word or short phrase from the quotation.",
+      "Explain the effect of that choice in the chapter.",
+      "Connect the effect to your interpretation of the novel."],
+  }))}
 ];
 
-function drawQuote(previous, random = Math.random) {
-  const group = quoteGroups[Math.floor(random() * quoteGroups.length)];
-  const eligible = group.items.filter(item => item !== previous);
+const hullabalooQuoteStorage = "fresh-literature-hullabaloo-quotes";
+const hullabalooQuoteLimit = 10000;
+let personalHullabalooQuotes = [];
+try {
+  const stored = JSON.parse(localStorage.getItem(hullabalooQuoteStorage));
+  if (Array.isArray(stored)) personalHullabalooQuotes = stored.filter(item =>
+    typeof item?.line === "string" && item.line.length <= 180 &&
+    Number.isInteger(item.chapter) && item.chapter >= 1 && item.chapter <= 25).slice(0,hullabalooQuoteLimit);
+} catch {}
+
+function hullabalooQuoteKey(line) {
+  return line.normalize("NFC").toLowerCase().replace(/[“”‘’"']/gu, "").replace(/\s+/g, " ").trim();
+}
+
+function addHullabalooQuotes(text) {
+  const used = new Set([...quoteGroups.at(-1).items, ...personalHullabalooQuotes].map(item => hullabalooQuoteKey(item.line)));
+  let added = 0;
+  let skipped = 0;
+  for (const row of text.split(/\r?\n/)) {
+    if (!row.trim()) continue;
+    const match = row.match(/^\s*(\d{1,2})\s*\|\s*(.+?)\s*$/);
+    const chapter = Number(match?.[1]);
+    const line = match?.[2].replace(/^[“"]|[”"]$/g, "").trim();
+    if (!line || line.length > 180 || chapter < 1 || chapter > 25 || used.has(hullabalooQuoteKey(line)) ||
+        personalHullabalooQuotes.length >= hullabalooQuoteLimit) {
+      skipped++;
+      continue;
+    }
+    used.add(hullabalooQuoteKey(line));
+    personalHullabalooQuotes.push({chapter,line});
+    added++;
+  }
+  return {added,skipped};
+}
+
+function drawQuote(previous, hullabalooOnly = false, random = Math.random) {
+  const group = hullabalooOnly ? quoteGroups.at(-1) : quoteGroups[Math.floor(random() * quoteGroups.length)];
+  const bank = group === quoteGroups.at(-1) ? [...group.items,...personalHullabalooQuotes] : group.items;
+  const eligible = bank.filter(item => item !== previous);
   return {group, item:eligible[Math.floor(random() * eligible.length)]};
 }
 
 function quotePracticeView() {
-  return `<section class="panel">
-    <p>Each draw gives Songs of Ourselves, A Midsummer Night’s Dream, unseen poems and Hullabaloo in the Guava Orchard a 25% chance each.</p>
+  return `<section class="panel quote-practice">
+    <div class="actions">
+      <button type="button" class="secondary" id="next-quote">Draw a mixed quote</button>
+      <button type="button" class="primary" id="hullabaloo-quote">Draw a Hullabaloo quote</button>
+    </div>
+    <details>
+      <summary>Add quotations from your copy of Hullabaloo</summary>
+      <p>Save up to 10,000 short quotations on this device. Use one per line with the chapter number, a vertical bar, and the exact wording, for example <code>2 | carrying the world over his head</code>. Choose language that gives you something to analyse.</p>
+      <label>Chapter and quotation list <textarea id="hullabaloo-quote-list" rows="4" maxlength="2000000"></textarea></label>
+      <button type="button" class="secondary" id="save-hullabaloo-quotes">Add to my quote bank</button>
+      <p id="hullabaloo-quote-status" role="status"></p>
+    </details>
     <h2 id="quote-category" tabindex="-1"></h2>
     <p id="quote-source"></p>
     <p id="quote-context" hidden></p>
-    <blockquote class="example" id="quote-line" hidden></blockquote>
+    <blockquote class="example" id="quote-line" data-reading-glossary="quote-definitions" hidden></blockquote>
+    <details class="reading-glossary" id="quote-definitions" hidden><summary>Words in context</summary></details>
+    <p id="quote-reference" hidden><a href="https://www.litcharts.com/lit/hullabaloo-in-the-guava-orchard/quotes">Chapter quotation reference</a></p>
     <p><strong id="quote-prompt"></strong></p>
     <div class="editor">
       <label for="quote-evidence">1. Copy one word or short phrase</label>
@@ -154,7 +179,7 @@ function quotePracticeView() {
       </fieldset>
       <p id="quote-score" role="status">0/3</p>
     </details>
-    <div class="actions"><button type="button" class="secondary" id="next-quote">Draw another quote</button></div>
+
   </section>`;
 }
 
@@ -171,28 +196,32 @@ function wireQuotePractice() {
   const status = $("#quote-example-status");
   let current;
 
-  function showNext() {
+  function showNext(hullabalooOnly = false) {
     if (current) drafts.set(current, [evidence.value,effect.value,draft.value]);
-    const {group, item} = drawQuote(current);
+    const {group, item} = drawQuote(current, hullabalooOnly);
     current = item;
     heading.textContent = group.title;
-    $("#quote-source").textContent = item.source;
-    $("#quote-context").textContent = item.context || "";
-    $("#quote-context").hidden = !item.context;
+    $("#quote-source").textContent = item.source || "Your quotation · Chapter " + item.chapter;
+    const context = item.chapter ? hullabalooChapter(item.chapter)[4] : item.context;
+    $("#quote-context").textContent = context || "";
+    $("#quote-context").hidden = !context;
+    $("#quote-reference").hidden = !item.chapter || !item.source;
+    renderReadingGlossary($("#quote-definitions"), item.line);
     $("#quote-line").textContent = item.line || "";
     $("#quote-line").hidden = !item.line;
-    $("#quote-prompt").textContent = item.prompt;
+    $("#quote-prompt").textContent = item.prompt || "How does Desai’s wording shape your understanding of this moment?";
     [evidence.value,effect.value,draft.value] = drafts.get(item) || ["","",""];
     example.hidden = true;
     status.textContent = "";
-    $("#quote-model").textContent = item.model;
-    $("#quote-annotations").replaceChildren(...item.points.map((point,index) => {
+    $("#quote-model").textContent = item.model || "Check your reading against the scene. Pick one word, explain what it suggests, and connect that suggestion to an action or reaction in this chapter.";
+    const checks = item.points || ["Select an exact detail.", "Explain what the word suggests here.", "Connect it to an interpretation supported by the chapter."];
+    $("#quote-annotations").replaceChildren(...checks.map((point,index) => {
       const annotation = document.createElement("li");
       annotation.textContent = ["Evidence", "Choice and effect", "Interpretation"][index] + " · " + point;
       return annotation;
     }));
     marking.open = false;
-    points.replaceChildren(...item.points.map((point, index) => {
+    points.replaceChildren(...checks.map((point, index) => {
       const label = document.createElement("label");
       label.className = "choice";
       const checkbox = document.createElement("input");
@@ -220,6 +249,24 @@ function wireQuotePractice() {
   $("#next-quote").onclick = () => {
     showNext();
     heading.focus();
+  };
+  $("#hullabaloo-quote").onclick = () => {
+    showNext(true);
+    heading.focus();
+  };
+  const bankStatus = $("#hullabaloo-quote-status");
+  bankStatus.textContent = personalHullabalooQuotes.length + " personal quotations saved.";
+  $("#save-hullabaloo-quotes").onclick = () => {
+    const field = $("#hullabaloo-quote-list");
+    const {added,skipped} = addHullabalooQuotes(field.value);
+    let savedLocally = true;
+    if (added) {
+      try { localStorage.setItem(hullabalooQuoteStorage, JSON.stringify(personalHullabalooQuotes)); }
+      catch { savedLocally = false; }
+    }
+    if (added && !skipped) field.value = "";
+    bankStatus.textContent = added + " added, " + skipped + " skipped. " + personalHullabalooQuotes.length +
+      (savedLocally ? " personal quotations in your bank." : " personal quotations available for this session. Browser storage is full or unavailable.");
   };
   showNext();
 }

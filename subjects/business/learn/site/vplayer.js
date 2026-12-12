@@ -2474,6 +2474,7 @@
       var b = e.target.closest(".bv-opt");
       if (b && !quizEl.querySelector(".bv-opt[data-res]")) {
         var qz = video.end_of_video_recap_quiz, i = +b.dataset.i, ok = i === qz.correct_index;
+        if (window.BizMcq) window.BizMcq.record({ correct: ok, source: "video", qid: currentId + ":recap" });
         quizEl.querySelectorAll(".bv-opt").forEach(function (x) { var xi = +x.dataset.i; if (xi === qz.correct_index) x.dataset.res = "right"; else if (xi === i) x.dataset.res = "wrong"; x.disabled = true; });
         var ex = quizEl.querySelector(".bv-exp"); ex.hidden = false;
         ex.innerHTML = "<strong>" + (ok ? "Correct." : "Not quite: the answer is " + String.fromCharCode(65 + qz.correct_index) + ".") + "</strong> " + esc(qz.visual_explanation || "");

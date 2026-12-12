@@ -128,6 +128,31 @@
     'oly-proof': [0, 1, 2, 3, 4, 5, 6].map(i => `<rect x="${60 + i * 30}" y="${30 + i * 2}" width="10" height="64" rx="2" fill="${i < 3 ? '#e8bd62' : '#e4eeb2'}" opacity="${i < 3 ? .9 : .4}" transform="rotate(${i < 3 ? 28 - i * 4 : 0} ${70 + i * 30} 94)"/>`).join(''),
   };
   const art = id => `<span class="course-art" aria-hidden="true"><svg viewBox="0 0 320 118" preserveAspectRatio="xMidYMid slice" fill="none">${ART[id] || ART.calc1}</svg></span>`;
+  // the Riemann Hypothesis card: its page is ../riemann/, its looks and live board are ../riemann/beyond-card.css and .js
+  const RIEMANN = `<section class="rh-home" id="riemann" aria-labelledby="rh-home-title">
+  <div class="rh-home-card">
+    <div class="rh-home-copy">
+      <p class="rh-home-rec"><span aria-hidden="true">★</span><span>Recommended for <b>teachers</b> and <b>Years 12–13</b></span></p>
+      <p class="rh-home-kicker">Open for 167 years, proved in 2026</p>
+      <h2 id="rh-home-title">The Riemann Hypothesis</h2>
+      <p class="rh-home-lede">From scratch to the frontier: why the primes are spread the way they are, Euler's zeta function, the leap into complex numbers, the zeros, and the classical proofs up to the 2026 proof. A 10-minute film drawn live from the real maths, and figures to play with.</p>
+      <ol class="rh-home-path" aria-label="The route through it">
+        <li>Counting primes</li>
+        <li>Euler's zeta</li>
+        <li>Complex plane</li>
+        <li>The zeros</li>
+        <li>Primes from zeros</li>
+        <li>The 2026 proof</li>
+      </ol>
+      <a class="rh-home-go" href="../riemann/">Open the Riemann Hypothesis <span aria-hidden="true">→</span></a>
+    </div>
+    <figure class="rh-home-board" aria-hidden="true">
+      <figcaption class="rh-top"><span class="rh-dot"></span><span>Live: ζ(½ + it) <span class="rh-long">along the critical line</span></span><span class="rh-step" data-rh-step></span></figcaption>
+      <canvas class="rh-canvas" data-rh-canvas></canvas>
+      <p class="rh-read"><span data-rh-read>Climbing the critical line…</span><b data-rh-val></b></p>
+    </figure>
+  </div>
+</section>`;
   function vHub() {
     document.title = 'Fresh Beyond · University and Olympiad mathematics and physics';
     const tracks = IDX.tracks.map(T => {
@@ -150,12 +175,14 @@
         <p class="hero-cap" id="heroCap" aria-hidden="true"></p></section>
       ${resumeCard()}
       ${tracks}
+      ${RIEMANN}
       <section class="how" aria-labelledby="howH"><header class="track-head"><p class="kicker">Inside every lecture</p><h2 id="howH">How a lecture works</h2></header>
         <ol class="how-list">${[['First look', 'The whole idea in a few plain sentences, before any detail.'], ['Notes and proofs', 'Definitions, theorems and their proofs, with proofs folded away until you want them.'], ['Worked examples', 'Several, step by step, each step with its reason.'], ['Films and labs', 'Narrated films drawn live, and graphs you can drag, slide and explore.'], ['Questions, marked as you go', 'Type a formula, not just a number: your expression is checked for equivalence.'], ['Revise', 'Practice sets of ten, flashcards from the definitions and formulas, and a tracker.']].map((x, i) => `<li><b>${i + 1}</b><h3>${x[0]}</h3><p>${x[1]}</p></li>`).join('')}</ol></section>
       <section class="try panel" id="hubTry" hidden aria-labelledby="tryH"><header><p class="kicker">Try one</p><h2 id="tryH">Type the answer as a formula.</h2></header><div class="quiz" id="tryQ"></div></section>
       <section class="tools" aria-label="Study tools">${[['#films', 'film', 'Films', 'Narrated maths films, drawn live: graphs, limits, series and curves.'], ['#practice-sets', 'sets', 'Practice sets', 'Every topic in numbered sets of ten, marked as you go.'], ['#flashcards', 'cards', 'Flashcards', 'Definitions and formulas, with the ones you miss coming back sooner.'], ['#record', 'track', 'Tracker', 'What you have studied, how it went, and quick revision.']].map(t => `<a class="tool-card panel" href="${t[0]}">${ico(ICON[t[1]])}<b>${t[2]}</b><span>${t[3]}</span></a>`).join('')}</section>
       <footer class="foot"><a href="#about">About Fresh Beyond</a><a href="${FRESH_HOME}">Back to Fresh</a></footer></div>`;
     if (window.Hero) cleanups.push(Hero.mount($('#heroArt'), $('#heroCap')));
+    if (window.RHCard) cleanups.push(RHCard.mount($('#riemann')));
     hubTry();
   }
   async function hubTry() {

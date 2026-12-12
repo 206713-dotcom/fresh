@@ -930,3 +930,4 @@ html { scroll-padding-top: calc(var(--bar) + 72px); }
 .home-daily:hover { filter: brightness(1.12); }
 .home-daily.is-done { background: var(--paper); color: var(--ink); border: 1px solid var(--line-2); } .home-daily.is-done .hd-n { background: var(--blue-ll); color: var(--blue-d); }
 .home-mis { display: inline-block; margin: 0 0 10px; font-weight: 600; font-size: 14px; color: var(--warm-d, var(--blue-d)); }
+.home-ml { display: block; color: var(--blue-d); }

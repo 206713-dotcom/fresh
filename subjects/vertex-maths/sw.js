@@ -18,7 +18,7 @@
 //   - the parent site's shared files (gis-points.js …): network first with a timeout, then the cached copy.
 // Registered by js/app.js only on the real site (not on localhost/127.0.0.1, not with ?nosw).
 // Bump VERSION with every release; it must start with js/config.js VERSION (tests/precache.test.mjs checks).
-const VERSION = '2.3.0-3';
+const VERSION = '2.3.0-4';
 const SHELL = `vx-shell-${VERSION}`;
 const RUNTIME = `vx-runtime-${VERSION}`;
 const CONTENT = 'vx-content';
@@ -33,7 +33,7 @@ const PRECACHE = [
   'js/app.js', 'js/config.js', 'js/router.js', 'js/ui.js', 'js/topics.js', 'js/tex.js', 'js/catalog.js', 'js/store.js',
   'js/mastery.js', 'js/review.js', 'js/cat.js', 'js/check.js', 'js/expr.js', 'js/gen.js',
   'js/components/search.js', 'js/components/course.js', 'js/components/progress.js', 'js/components/practice.js',
-  'js/components/question.js', 'js/components/charts.js',
+  'js/components/question.js', 'js/components/answer-pad.js', 'js/components/charts.js',
   'js/intro.js', 'js/pages/home.js', 'js/pages/topics.js', 'js/pages/topic.js', 'js/pages/check.js', 'js/pages/test.js', 'js/pages/path.js',
   'js/pages/review.js', 'js/pages/formulas.js', 'js/pages/me.js', 'js/pages/gear.js', 'js/progress-export.js',
   'js/gear.js', 'js/avatar.js',

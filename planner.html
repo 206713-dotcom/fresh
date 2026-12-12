@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="points.css?v=5">
   <link rel="stylesheet" href="planner.css?v=1">
   <link rel="stylesheet" href="revision.css?v=4">
-  <link rel="stylesheet" href="planner-start.css?v=15">
+  <link rel="stylesheet" href="planner-start.css?v=16">
   <!-- first visit: cover the page straight away, so the setup does not flash in after it (planner-start.js) -->
   <script>try{var s=JSON.parse(localStorage.getItem('fresh:plan-start')||'null'),r=localStorage.getItem('fresh:revision')||'';if(!(s&&(s.done||s.skipped))&&!/"plan":\[\{/.test(r)){document.documentElement.classList.add('ps-first');setTimeout(function(){if(!window.FreshStart)document.documentElement.classList.remove('ps-first')},5000)}}catch(e){}</script>
   <script defer src="revision-data.js?v=4"></script>
@@ -21,7 +21,8 @@
   <script defer src="planner.js?v=5"></script>
   <script defer src="revision.js?v=7"></script>
   <script defer src="planner-remind.js?v=2"></script>
-  <script defer src="planner-start.js?v=15"></script>
+  <script defer src="mock-date.js?v=1"></script>
+  <script defer src="planner-start.js?v=18"></script>
 </head>
 <body class="planner">
   <a class="skip" href="#main">Skip to content</a>

@@ -31,14 +31,15 @@
 
   // Subject areas in display order. A card with a group not listed here still shows under "All"
   // and gets its own chip named after the group.
+  // A card's area is its data-area (falls back to data-group); data-group keeps setting the card colour.
   const AREAS = [
     ['', 'All'],
-    ['science', 'Sciences'],
-    ['technology', 'Maths & tech'],
     ['languages', 'Languages'],
-    ['humanities', 'Humanities'],
-    ['business', 'Business'],
-    ['test-prep', 'Test prep'],
+    ['sciences', 'Sciences + Math'],
+    ['technology', 'Technology'],
+    ['social', 'Social Sciences'],
+    ['others', 'Others'],
+    ['sat', 'SAT'],
   ];
 
   const fold = text => text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/&/g, 'and').replace(/\s+/g, ' ').trim();
@@ -51,7 +52,7 @@
     const group = element.dataset.group || (element.className.match(/\bcard\s+(\S+)/) || [])[1] || '';
     const tags = [...element.querySelectorAll('.card-tags > span')].map(text);
     return {
-      element, name, code, group, tags,
+      element, name, code, group, tags, area: element.dataset.area || group,
       href: link ? link.getAttribute('href') : '#subjects',
       symbol: text(element.querySelector('.symbol')),
       short: element.dataset.short || name,
@@ -100,10 +101,10 @@
   const chips = [];
   if (chipsBox) {
     const known = new Set(AREAS.map(([value]) => value));
-    const extraAreas = [...new Set(cards.map(card => card.group))].filter(value => value && !known.has(value))
+    const extraAreas = [...new Set(cards.map(card => card.area))].filter(value => value && !known.has(value))
       .map(value => [value, value.replace(/[-_]/g, ' ').replace(/^./, letter => letter.toUpperCase())]);
     for (const [value, label] of [...AREAS, ...extraAreas]) {
-      const amount = value ? cards.filter(card => card.group === value).length : total;
+      const amount = value ? cards.filter(card => card.area === value).length : total;
       if (!amount) continue;
       const chip = document.createElement('button');
       chip.type = 'button';
@@ -127,7 +128,7 @@
     const query = fold(search ? search.value : '');
     let visible = 0;
     for (const card of cards) {
-      const show = (!area || card.group === area) && score(card, query) > 0;
+      const show = (!area || card.area === area) && score(card, query) > 0;
       card.element.hidden = !show;
       if (show) visible++;
     }

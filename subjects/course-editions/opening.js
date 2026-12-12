@@ -307,7 +307,7 @@
     ctx.fillStyle = p.card;
     for (let lane = 1; lane <= 5; lane++) ctx.fillText(lane, 117, 45 + lane * 27);
     title(ctx, ['Physical Education'], 0, 1, 33, 33, p.card);
-    title(ctx, ['0413'], 0, 25, 15, 20, p.gold);
+    title(ctx, ['AQA 8582'], 0, 25, 15, 20, p.gold);
 
     const runnerX = -345 + time * 604;
     const stride = Math.sin(time * 41);

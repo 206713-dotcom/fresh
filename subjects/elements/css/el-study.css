@@ -591,6 +591,52 @@
 [data-theme="light"] .enough { background: #fff; color: #1d1d1f; box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.08); }
 @media (max-width: 600px) { .enough { flex-direction: column; align-items: stretch; } }
 .wb-later { margin: 14px 0 0; }
+/* ---------- answer boxes (js/el-answer.js): the IGCSE answer line, a box for each number ---------- */
+.qa { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; flex: 1 1 260px; min-width: 0; color: var(--ink); font: 400 20px/1.3 var(--sf); }
+.qa-t { white-space: pre-wrap; }
+.qa-g { display: inline-flex; align-items: center; gap: 6px; }
+.qa-t i { font: italic 400 1.08em/1 KaTeX_Math, 'Times New Roman', serif; }
+.qp-f .qa .q-in, .q-form .qa .q-in { flex: 0 0 auto; width: 5.2em; min-width: 4.4em; max-width: 100%; min-height: 46px; padding: 0 8px; font-size: 19px; text-align: center; field-sizing: content; }
+.qp-f .qa .qa-tx, .q-form .qa .qa-tx { flex: 1 1 200px; width: auto; text-align: left; padding: 0 14px; }
+.qa-fr { display: inline-flex; flex-direction: column; align-items: stretch; gap: 4px; }
+.qa-fr > i { display: block; height: 2px; border-radius: 1px; background: var(--ink); }
+.qp-f .qa-fr .q-in, .q-form .qa-fr .q-in { min-height: 38px; width: 4.4em; }
+.qa-sup { align-self: flex-start; margin-top: -6px; }
+.qp-f .qa .qa-e, .q-form .qa .qa-e { width: 3.2em; min-width: 2.6em; min-height: 34px; font-size: 16px; }
+.qa-vec { display: inline-flex; flex-direction: column; gap: 4px; padding: 3px 7px; border: 2px solid var(--ink); border-top-color: transparent; border-bottom-color: transparent; border-radius: 14px; }
+.qa-keys { display: flex; flex-wrap: wrap; gap: 6px; flex-basis: 100%; }
+.qa-keys.qa-fo { display: none; }
+.qa-f:focus-within .qa-keys.qa-fo, .q-form:focus-within .qa-keys.qa-fo { display: flex; }
+.qa-keys button { min-width: 44px; min-height: 38px; padding: 0 10px; border-radius: 10px; border: 1.5px solid var(--rule); background: #fff; color: var(--ink); font: 500 17px var(--sf); cursor: pointer; touch-action: manipulation; }
+.qa-keys button:hover { border-color: var(--blue-l); }
+.qa-done .qa-keys { display: none !important; }
+.qa-pv { flex-basis: 100%; min-height: 0; color: var(--gray2); font-size: 18px; }
+.qa-pv:empty { display: none; }
+.qa-pv > span { margin-right: 6px; font-size: 13px; }
+.qa-f { align-items: flex-start; }
+.qa-f > .pill { flex: 0 0 auto; }
+.qa .q-in:disabled { color: var(--ink); opacity: 1; background: #f5f5f7; }
+.qp.ok .qa .q-in { background: #f3fbf5; }
+@media (max-width: 600px) { .qp-f .qa .q-in, .q-form .qa .q-in { width: 4.2em; min-width: 3.6em; } .qp-f .qa-fr .q-in, .q-form .qa-fr .q-in { width: 3.8em; } }
+
+/* ---------- worked on paper (A Level) and a clearer mark scheme ---------- */
+.qc-paper { margin: 14px 0 0; color: var(--gray2); font-size: 14.5px; }
+.ms li::after { content: ''; display: table; clear: both; }
+.ms-m { float: right; display: inline-flex; gap: 4px; margin-left: 12px; }
+.ms-m .mk { margin-left: 0; }
+.ms-a { display: inline-block; padding: 6px 12px; border-radius: 10px; background: #eef4ff; }
+.ms-key { margin: 10px 0 0; color: var(--gray2); font-size: 13px; line-height: 1.8; }
+.ms-key .mk { margin: 0 2px 0 10px; }
+.ms-key .mk:first-child { margin-left: 0; }
+.q-self { flex-wrap: wrap; }
+.q-self > span { color: var(--gray2); }
+/* Challenge (d: 4): beyond the syllabus in thinking, not in content */
+.lv.lv4 { background: #ece8fb; color: #5b3fc4; }
+.lvt4 b { color: #5b3fc4; }
+.lvt4[aria-selected="true"] { box-shadow: inset 0 0 0 2px #5b3fc4; }
+.qc-hint { margin: 12px 0 0; }
+.qc-hint summary { cursor: pointer; color: var(--link-l); font: 600 14px var(--sf); }
+.qc-hint > div { margin-top: 6px; padding: 10px 14px; border-radius: 12px; background: #f5f5f7; color: var(--ink); font-size: 15.5px; line-height: 1.5; }
 
 /* Prove it (js/el-prove.js): a simulation for a formula, on the dark board like the lecture, on both screens */
 .pv { margin: 0; padding: clamp(18px, 2.4vw, 28px); border-radius: 22px; background: #111214; color: #e6eaef; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }

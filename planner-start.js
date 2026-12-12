@@ -11,7 +11,14 @@
   /* ---------- pure helpers (tested in tests/planner-start.test.mjs) ---------- */
   // minutes a day, Sunday first: the same three weeks as the Revision schedule's Light, Steady and Intense
   const PACES = { light: [120, 45, 45, 45, 45, 45, 120], steady: [180, 90, 90, 90, 90, 90, 180], intense: [300, 150, 150, 150, 150, 120, 300] };
-  const LEN = 45, BRK = 10, GIS_MOCKS = { from: '2027-01-11', to: '2027-01-22' };
+  // mock-date.js is the single place the GIS mock window is defined. In the browser it is a plain script
+  // (window.FreshMockDate); the tests load this file in Node, where require is the way in.
+  const MOCK_DATE = (function () {
+    if (typeof window !== 'undefined' && window.FreshMockDate) return window.FreshMockDate;
+    try { return require('./mock-date.js'); } catch (e) { /* loaded as a plain script and the module is missing */ }
+    return { span: { from: '2027-01-11', to: '2027-01-22' } };
+  })();
+  const LEN = 45, BRK = 10, GIS_MOCKS = MOCK_DATE.span;
   const pad = (n) => String(n).padStart(2, '0');
   const dayKey = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const parseDay = (k) => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
@@ -176,7 +183,11 @@
       el.innerHTML = `<div class="ps-cta"><div><b>You have no plan yet.</b><span>Answer five quick questions and Fresh builds your calendar: every topic and past paper, day by day.</span></div><button type="button" class="ps-btn" data-ps="setup">Build my plan</button></div>`;
       return;
     }
-    const end = R.setup.mock, left = isDay(end) ? between(t, end) : 0, own = isOwn();
+    // When the plan ends on the GIS mock start (the default), take the countdown from mock-date.js: the Business
+    // mock screen reads the same module, so the two cannot disagree. For the default end the sum is the same
+    // whole days to GIS_MOCKS.from; a student's own end date stays plan-relative.
+    const end = R.setup.mock, own = isOwn();
+    const left = isDay(end) ? (!own && end === GIS_MOCKS.from && MOCK_DATE.daysToMock ? MOCK_DATE.daysToMock() : between(t, end)) : 0;
     const mine = R.plan.filter((x) => x.d === t), done = R.plan.filter((x) => x.done).length, pct = Math.round(done / R.plan.length * 100);
     const next = R.plan.find((x) => !x.done && x.d > t), len = +R.setup.len || LEN;
     el.className = 'ps-band';
@@ -320,8 +331,8 @@
       initMocks(); W.seen4 = true;
       if (!subs.some((x) => x.id === W.sub)) W.sub = (subs.find((x) => !subState(x).ok) || subs[0]).id;
       const s = BY[W.sub];
-      body.innerHTML = `<div class="ps-q4" style="--hue:${s.hue}" data-msub="${s.id}"${coach ? ` data-tour="${coachStep}"` : ''}><h2 id="psTitle" tabindex="-1">${mocks ? `What is in your ${esc(s.name)} mock?` : `What do you want to revise in ${esc(s.name)}?`}</h2>
-        <div class="ps-coach-slot${coach ? ' is-on' : ''}" data-coachslot>${coach ? coachHtml(mocks) : hintHtml(mocks)}</div>
+      body.innerHTML = `<div class="ps-q4" style="--hue:${s.hue}" data-msub="${s.id}"><h2 id="psTitle" tabindex="-1">${mocks ? `What is in your ${esc(s.name)} mock?` : `What do you want to revise in ${esc(s.name)}?`}</h2>
+        <div class="ps-coach-slot" data-coachslot aria-live="polite">${coach ? '' : hintHtml(mocks)}</div>
         ${subs.length > 1 ? `<ol class="ps-mrail" aria-label="Your subjects">${subs.map((x) => `<li><button type="button" style="--hue:${x.hue}" data-msubj="${x.id}"${x.id === s.id ? ' aria-current="step"' : ''}${subState(x).ok ? ' class="is-ok"' : ''}><i aria-hidden="true"></i>${esc(x.name)}<span class="visually-hidden">${subState(x).ok ? ', done' : ''}</span></button></li>`).join('')}</ol>` : ''}
         <div class="ps-mbody" data-mbody="${s.id}"></div>
         <div class="ps-nav"><button type="button" class="ps-btn ps-btn-2" data-ps="back">Back</button>
@@ -377,45 +388,68 @@
   const RATES = [[1, 'Weak'], [2, 'OK'], [3, 'Strong']];
   // The tour of this page, shown until it is finished or skipped (remembered in this browser). It has three steps and
   // each waits for the student to do the thing on the real list: untick a topic, rate one, then go on.
-  const TIP = 'fresh:plan-tip4';
-  let coach = (() => { try { return localStorage.getItem(TIP) !== '1'; } catch { return false; } })(), coachStep = 1;
+  const TIP = 'fresh:plan-tip5';   // a new number shows the tour once more to students who finished an older one
+  /* The tour of the checklist page. A note points at one control at a time and says what it does; the student can use
+     the control there and then, which moves the tour on, or press Next. A control that is not on the page (one
+     subject only, nothing left to rate) is left out. */
+  const TOUR = {
+    tick: [(b) => { const li = $('.ps-mt:not(.is-out)', b); return li && $('.ps-mtick', li); }, (m) => `Untick a topic that is not ${m ? 'in your mock' : 'on your list'}`, 'Try it now. Your plan then spends its time on the topics that count.', 'Nothing to untick'],
+    rate: [(b) => { const li = [...b.querySelectorAll('.ps-mt:not(.is-out)')].find((x) => !+x.dataset.c); return li && $('.ps-mrate', li); }, () => 'Rate each topic you keep', 'Tap Weak, OK or Strong. Weak topics come first and get a second session.'],
+    parts: [(b) => { const li = $('.ps-mt:not(.is-out)', b); return li && $('.ps-mchip', li); }, () => 'Leave out part of a topic', 'Open its parts and untick the ones you do not need.'],
+    all: [(b) => $('.ps-mtools > .ps-seg', b), () => 'Tick or untick every topic', (b) => ($('[data-mall$="|g"]', b) ? 'GIS list goes back to the topics on the school’s mock list.' : 'Quicker when your test covers nearly everything, or only a few topics.')],
+    fill: [(b) => $('.ps-mrest:not([hidden]) .ps-seg', b), () => 'Rate the rest in one tap', 'Every topic you have not rated yet gets the rating you tap here.'],
+    pap: [(b) => $('.ps-mpap', b), () => 'Untick a paper you do not sit', 'Your plan then leaves out its practice papers.'],
+    subj: [(b) => $('.ps-mrail', b), () => 'Each subject has its own page', 'Tap a subject to jump to it. A tick marks the ones you have finished.'],
+    next: [(b) => $(':scope > .ps-nav [data-ps="next"]', b), () => 'Then go on', 'Once every ticked topic has a rating, this takes you to your next subject.'],
+  };
+  const ORDER = Object.keys(TOUR);
+  let coach = (() => { try { return localStorage.getItem(TIP) !== '1'; } catch { return false; } })(), coachKey = ORDER[0], coachN = 1;   // coachN: how many steps the student has seen
   const hintHtml = (mocks) => `<p class="ps-hint"><b>Untick anything ${mocks ? 'that is not in your mock' : 'you do not need to revise'}</b>, then rate what is left. Weak topics come first and get a second session. <button type="button" class="ps-how-link" data-coach="1">Show me how</button></p>`;
-  function coachHtml(mocks) {
-    const [pic, name, note, skip] = [
-      ['<span class="ps-demo ps-demo-1"><i></i><b>Not on the test</b></span>', `Untick a topic that is not ${mocks ? 'in your mock' : 'on your list'}`, 'Try it now on the list below. Your plan then spends its time on the topics that count.', 'Nothing to untick'],
-      [`<span class="ps-demo ps-demo-2">${RATES.map(([, l]) => `<i>${l}</i>`).join('')}</span>`, 'Now rate a topic', 'Tap Weak, OK or Strong beside it. Weak topics come first and get a second session.', 'Skip this step'],
-      ['<span class="ps-demo ps-demo-3"><i>Next subject</i></span>', 'Rate the rest, then go on', 'The button at the bottom takes you to your next subject. Each one has its own page.', ''],
-    ][coachStep - 1];
-    return `<section class="ps-coach" aria-label="How this page works" aria-live="polite"><span class="ps-coach-pic" aria-hidden="true">${pic}</span>
-      <p><small>${coachStep > 1 ? 'Nice. ' : ''}Step ${coachStep} of 3</small><b>${name}</b><span>${note}</span></p>
-      <span class="ps-coach-acts">${skip ? `<button type="button" class="ps-btn ps-btn-2" data-coach="next">${skip}</button><button type="button" class="ps-how-link" data-coach="0">Skip the tour</button>` : '<button type="button" class="ps-btn" data-coach="0">Got it</button>'}</span></section>`;
+  // put the note beside the control it points at: under it, or over it for the button in the bar at the bottom
+  function coachPlace() {
+    const tip = $('.ps-tour', stage), el = $('.is-tourat', stage); if (!tip || !el) return;
+    const host = tip.parentElement, h = host.getBoundingClientRect(), r = el.getBoundingClientRect(), w = tip.offsetWidth;
+    const x = r.left - h.left + Math.min(r.width / 2, 72), left = Math.max(0, Math.min(h.width - w, x - 40));   // the arrow meets the start of a wide control
+    tip.style.left = `${left}px`; tip.style.setProperty('--ax', `${Math.max(18, Math.min(w - 18, x - left))}px`);
+    if (tip.classList.contains('is-up')) tip.style.bottom = `${h.bottom - r.top + 14}px`; else tip.style.top = `${r.bottom - h.top + 14}px`;
   }
-  // the row the tour points at: the first topic still ticked (step 1), the first one still to rate (step 2)
-  function coachMark() {
-    const box = $('.ps-q4', stage); if (!box) return;
-    box.querySelectorAll('.is-coach').forEach((li) => li.classList.remove('is-coach'));
-    if (!coach || coachStep > 2) return;
-    const li = [...box.querySelectorAll('.ps-mt:not(.is-out)')].find((x) => coachStep === 1 || !+x.dataset.c);
-    if (li) li.classList.add('is-coach');
-  }
-  // show the tour at its step, or the hint once it is over, without drawing the page again
-  function coachDraw() {
+  // draw the tour at its step, or the hint once it is over, without drawing the page again
+  function coachDraw(show) {
     const box = $('.ps-q4', stage), slot = $('[data-coachslot]', stage); if (!box || !slot) return;
     const mocks = W.mode === 'mocks';
-    slot.classList.toggle('is-on', coach); slot.innerHTML = coach ? coachHtml(mocks) : hintHtml(mocks);
-    if (coach) box.dataset.tour = coachStep; else delete box.dataset.tour;
-    coachMark();
-    // bring the row the step means into view when it is under the card or off the screen
-    const li = $('.is-coach', box), r = li && li.getBoundingClientRect();
-    if (r && (r.top < 170 || r.bottom > innerHeight - 110)) li.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    box.querySelectorAll('.ps-tour').forEach((x) => x.remove());
+    box.querySelectorAll('.is-tourat').forEach((x) => x.classList.remove('is-tourat'));
+    if (!coach) { if (!$('.ps-hint', slot)) slot.innerHTML = hintHtml(mocks); return; }
+    let el = TOUR[coachKey][0](box);
+    while (!el && coachKey !== 'next') { coachKey = ORDER[ORDER.indexOf(coachKey) + 1]; el = TOUR[coachKey][0](box); }   // a control that is not here: the next one
+    if (!el) return;
+    const [, name, say, skip] = TOUR[coachKey], note = typeof say === 'function' ? say(box) : say, last = coachKey === 'next', up = !!el.closest('.ps-nav');
+    const said = `Step ${coachN} of ${coachN + ORDER.slice(ORDER.indexOf(coachKey) + 1).filter((k) => TOUR[k][0](box)).length}`;   // this one and the ones still to come
+    slot.innerHTML = `<p class="visually-hidden">${said}: ${esc(name(mocks))}. ${esc(note)}</p>`;   // read out; the note itself is drawn beside the control
+    const tip = document.createElement('section');
+    tip.className = `ps-tour${up ? ' is-up' : ''}`; tip.setAttribute('aria-label', 'How this page works');
+    tip.innerHTML = `<i class="ps-tour-arrow" aria-hidden="true"></i><small>${said}</small><b>${esc(name(mocks))}</b><span>${esc(note)}</span>
+      <p>${last ? '<button type="button" class="ps-btn" data-coach="0">Got it</button>' : `<button type="button" class="ps-btn" data-coach="next">${skip || 'Next'}</button><button type="button" class="ps-how-link" data-coach="0">Skip the tour</button>`}</p>`;
+    (up ? el.closest('.ps-nav') : box).append(tip); el.classList.add('is-tourat');
+    coachPlace();
+    // a new step: bring the control and its note into view when they are off the screen or under the bar at the bottom
+    if (show && !up) { const r = el.getBoundingClientRect(); if (r.top < 70 || r.bottom + tip.offsetHeight + 24 > innerHeight - 96) el.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); }
   }
-  function coachGo(n) {
+  // on to the next step, or (end) out of the tour for good
+  function coachGo(end) {
     if (!coach) return;
-    if (n > 3) { coach = false; coachStep = 1; try { localStorage.setItem(TIP, '1'); } catch { /* it comes back next visit */ } } else coachStep = n;
-    coachDraw();
+    if (end || coachKey === 'next') { coach = false; coachKey = ORDER[0]; coachN = 1; try { localStorage.setItem(TIP, '1'); } catch { /* it comes back next visit */ } } else { coachKey = ORDER[ORDER.indexOf(coachKey) + 1]; coachN++; }
+    coachDraw(true);
   }
-  // the student did what a step asks for: on to the next one
-  const coachDid = (n) => { if (coach && coachStep === n) coachGo(n + 1); };
+  // the student used the control a step points at: on to the next one
+  const coachDid = (k) => { if (coach && coachKey === k) coachGo(); };
+  // after anything on the page changed: the control may have moved, or gone (then the tour moves on)
+  let coachTick = 0;
+  function coachSync() {
+    cancelAnimationFrame(coachTick);
+    coachTick = requestAnimationFrame(() => { const el = $('.is-tourat', stage); if (!coach || !el) return; if (el.offsetParent === null || el.closest('[hidden]')) coachDraw(false); else coachPlace(); });
+  }
+  stage.addEventListener('click', coachSync); stage.addEventListener('change', coachSync); addEventListener('resize', coachSync);
   const tids = (s) => s.topics.map((_, i) => `${s.id}:${i}`);
   const partIds = (tid) => { const [sid, i] = tid.split(':'); return SYL.subs(sid, i).map((_, j) => `${tid}.${j}`); };
   const isIn = (id) => !W.skip.has(id);
@@ -497,7 +531,7 @@
     // the button says what is missing, then where it goes: the next subject still to do, or on to the free days
     if (b) { b.disabled = !st.ok; b.textContent = !st.n ? 'Tick a topic' : !st.pap ? 'Tick a paper' : st.un ? `Rate ${st.un} more` : nx ? `Next: ${nx.name}` : 'Continue'; }
   }
-  function fillBody(sid) { const b = $(`[data-mbody="${sid}"]`, stage); if (!b) return; b.innerHTML = mockBody(BY[sid]); tids(BY[sid]).forEach(syncRow); syncSub(sid); coachMark(); }
+  function fillBody(sid) { const b = $(`[data-mbody="${sid}"]`, stage); if (!b) return; b.innerHTML = mockBody(BY[sid]); tids(BY[sid]).forEach(syncRow); syncSub(sid); coachDraw(false); }
   // the sessions the plan needs now: one per topic in the mocks (big topics more, weak topics twice) and two per paper
   const needNow = () => SUBJ.filter((s) => W.plan.has(s.id)).reduce((a, s) => a + (W.pap[s.id] ? W.pap[s.id].size : s.papers.length) * 2 + s.topics.reduce((b, x, i) => (isIn(`${s.id}:${i}`) ? b + (+x.split(' | ')[1] || 1) * (W.conf[`${s.id}:${i}`] === 1 ? 2 : 1) : b), 0), 0);
   // the free-days step: show which days are on, the hours, and what that adds up to
@@ -656,19 +690,19 @@
     const wk = e.target.closest('[data-weeks]'); if (wk) { W.weeks = +wk.dataset.weeks; wk.parentElement.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === wk)); return; }
     const chip = e.target.closest('[data-chip]'); if (chip) { held = held === chip.dataset.chip ? '' : chip.dataset.chip; paintTiers(chip.dataset.chip); return; }
     const tier = e.target.closest('.ps-tier'); if (tier) { if (held) moveTo(held, +tier.dataset.tier); return; }
-    const mc = e.target.closest('[data-mconf]'); if (mc) { const [id, v] = mc.dataset.mconf.split('|'); W.conf[id] = +v; syncRow(id); syncSub(id.split(':')[0]); coachDid(2); return; }
+    const mc = e.target.closest('[data-mconf]'); if (mc) { const [id, v] = mc.dataset.mconf.split('|'); W.conf[id] = +v; syncRow(id); syncSub(id.split(':')[0]); coachDid('rate'); return; }
     const mp = e.target.closest('[data-mparts]');   // show or hide the parts of a topic
-    if (mp) { const ul = document.getElementById(mp.getAttribute('aria-controls')), on = mp.getAttribute('aria-expanded') !== 'true'; mp.setAttribute('aria-expanded', on); if (ul) ul.hidden = !on; return; }
+    if (mp) { const ul = document.getElementById(mp.getAttribute('aria-controls')), on = mp.getAttribute('aria-expanded') !== 'true'; mp.setAttribute('aria-expanded', on); if (ul) ul.hidden = !on; coachDid('parts'); return; }
     const ma = e.target.closest('[data-mall]');
     if (ma) { const [sid, v] = ma.dataset.mall.split('|'), s = BY[sid], no = (SYL.data[sid] || {}).papersOff || [];
       tids(s).forEach((id) => tickTopic(id, v !== '0'));
       if (v === 'g') { SYL.off(sid).forEach((id) => W.skip.add(id)); W.pap[sid] = new Set(s.papers.map((_, i) => i).filter((i) => !no.includes(i))); }
-      fillBody(sid); const again = $(`[data-mall="${ma.dataset.mall}"]`, stage); if (again) again.focus({ preventScroll: true }); return; }
+      fillBody(sid); coachDid('all'); const again = $(`[data-mall="${ma.dataset.mall}"]`, stage); if (again) again.focus({ preventScroll: true }); return; }
     const mf = e.target.closest('[data-mfill]');
-    if (mf) { const [sid, v] = mf.dataset.mfill.split('|'); tids(BY[sid]).filter((id) => isIn(id) && !W.conf[id]).forEach((id) => { W.conf[id] = +v; syncRow(id); }); syncSub(sid); coachDid(2); const n = $('.ps-q4 > .ps-nav [data-ps="next"]', stage); if (n && !n.disabled) n.focus({ preventScroll: true }); return; }
-    const ms = e.target.closest('[data-msubj]'); if (ms) { W.sub = ms.dataset.msubj; paint(); return; }   // jump to a subject's page
+    if (mf) { const [sid, v] = mf.dataset.mfill.split('|'); tids(BY[sid]).filter((id) => isIn(id) && !W.conf[id]).forEach((id) => { W.conf[id] = +v; syncRow(id); }); syncSub(sid); coachDid('fill'); const n = $('.ps-q4 > .ps-nav [data-ps="next"]', stage); if (n && !n.disabled) n.focus({ preventScroll: true }); return; }
+    const ms = e.target.closest('[data-msubj]'); if (ms) { W.sub = ms.dataset.msubj; paint(); coachDid('subj'); return; }   // jump to a subject's page
     const co = e.target.closest('[data-coach]');   // the tour of the checklist page: next step, skip it, or show it again
-    if (co) { const v = co.dataset.coach; if (v === '1') { coach = true; coachStep = 1; coachDraw(); } else coachGo(v === 'next' ? coachStep + 1 : 4); const f = $('[data-coachslot] button', stage); if (f) f.focus({ preventScroll: true }); return; }
+    if (co) { const v = co.dataset.coach; if (v === '1') { coach = true; coachKey = ORDER[0]; coachN = 1; coachDraw(true); } else coachGo(v !== 'next'); const f = $('.ps-tour button', stage) || $('[data-coachslot] button', stage); if (f) f.focus({ preventScroll: true }); return; }
     const fday = e.target.closest('[data-free]');   // from the keyboard (a tap or a drag is handled as it happens, below)
     if (fday) { if (eat) { eat = false; return; } const k = fday.dataset.free; if (e.shiftKey && lastFree) freeRange(lastFree, k, lastOn); else { lastOn = W.off.has(k); freeRange(k, k, lastOn); } lastFree = k; return; }
     const fwd = e.target.closest('[data-fwd]'); if (fwd) { const ds = [...W.days].filter((d) => parseDay(d).getDay() === +fwd.dataset.fwd), on = ds.some((d) => W.off.has(d)); ds.forEach((d) => { if (on) W.off.delete(d); else W.off.add(d); }); paintFree(); return; }
@@ -702,7 +736,7 @@
     else if (act === 'skip') close(true);
     else if (act === 'next') {
       if (!validStep()) return;
-      if (step === 4) coachDid(3);   // going on is the tour's last step
+      if (step === 4) coachDid('next');   // going on is the tour's last step
       if (step === 4) { const nx = subState(BY[W.sub]).ok ? subAfter(W.sub) : BY[W.sub]; if (nx) { W.sub = nx.id; paint(); return; } }   // the next subject's page
       if (step === 3) W.sub = '';
       if (step === LAST) runBuild(); else { step++; paint(); }
@@ -735,9 +769,9 @@
   // question 4: ticking a topic, a part of a topic or a paper
   stage.addEventListener('change', (e) => {
     const t = e.target, d = t.dataset || {};
-    if (d.mtop) { tickTopic(d.mtop, t.checked); syncRow(d.mtop); syncSub(d.mtop.split(':')[0]); if (!t.checked) coachDid(1); }
+    if (d.mtop) { tickTopic(d.mtop, t.checked); syncRow(d.mtop); syncSub(d.mtop.split(':')[0]); if (!t.checked) coachDid('tick'); }
     else if (d.mpart) { tickPart(d.mpart, t.checked); syncRow(d.mpart.slice(0, d.mpart.lastIndexOf('.'))); syncSub(d.mpart.split(':')[0]); }
-    else if (d.mpap) { const [sid, i] = d.mpap.split('|'); if (t.checked) W.pap[sid].add(+i); else W.pap[sid].delete(+i); syncSub(sid); }
+    else if (d.mpap) { const [sid, i] = d.mpap.split('|'); if (t.checked) W.pap[sid].add(+i); else W.pap[sid].delete(+i); syncSub(sid); coachDid('pap'); }
   });
   stage.addEventListener('keydown', (e) => {
     const chip = e.target.closest('[data-chip]');

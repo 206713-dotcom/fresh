@@ -89,13 +89,24 @@
       if (instant) return instant;
       throw new Error(unavailableInstant);
     }
+    if (await sharedChoice) {
+      if (!window.FreshScheme.usable()) {
+        if (gate) gate.open();
+        throw new Error(mode === 'local' ? 'Download the AI marker to recheck your mark.' : 'This question needs the AI marker. Download it to mark this answer.');
+      }
+      const limit = m.writtenAnswerLimit(question, answer);
+      if (limit === 0) return m.evaluate(question, answer, report ?? (() => {}));
+      const r = await enqueue(() => window.FreshScheme.economics(question, answer, report ?? (() => {})));
+      if (r) return limit === 1 && r.score > 1 ? { ...r, score: 1, credits: r.credits.slice(0, 1), feedback: 'The term can earn one mark. Add the rest of the required points or explain the economic link.' } : r;
+    }
     if (state === 'unsupported') throw new Error('Local AI is unavailable on this browser.');
     if (['missing', 'partial', 'error', 'checking'].includes(state)) {
       const settings = document.querySelector('#view:not([hidden]) .marking-settings, #start:not([hidden]) .marking-settings');
       if (settings) settings.open = true;
       (settings ?? document.querySelector('[data-ai]'))?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      throw new Error(mode === 'local' ? 'Load the local AI from the Practice panel to recheck your mark.' :
-        'This question needs the local AI. Load it from the Practice panel to mark this answer.');
+      if (gate) gate.open();
+      throw new Error(mode === 'local' ? 'Download the AI marker to recheck your mark.' :
+        'This question needs the AI marker. Download it to mark this answer.');
     }
     return enqueue(async () => {
       if (m.writtenAnswerLimit(question, answer) === 0) return m.evaluate(question, answer, report ?? (() => {}));
@@ -122,6 +133,7 @@
   }
   function paint(root) {
     const card = root && root.querySelector('[data-ai]'); if (!card) return;
+    if (shared) return paintShared(card);
     const warn = device && device.verdict === 'warn';
     const T = { checking: 'Checking this browser…', missing: 'Download local AI for written marking', partial: 'The download is part done', downloaded: 'Local AI downloaded', loading: progress && progress.phase === 'download' ? 'Downloading the local AI…' : 'Loading the local AI…', ready: 'Local AI ready', error: 'The download didn’t finish', unsupported: 'Local AI isn’t available on ' + ((device && device.label) || 'this device') }[state];
     card.querySelector('[data-ai-title]').textContent = T;
@@ -144,10 +156,21 @@
     meter.hidden = state !== 'loading' || !progress || !progress.total;
     if (!meter.hidden) meter.textContent = progress.phase === 'download' ? MB(progress.loaded) + ' of ' + MB(progress.total) + ' MB · ' + pct + '%' : progress.phase === 'read' ? 'Checking the saved model · part ' + progress.part + ' of ' + progress.parts : progress.phase === 'check' ? 'Checking that the model runs…' : 'Loading into memory…';
   }
+  // the shared AI marker (fresh-marker.js), on a device that can run it: one download for eight subjects
+  function paintShared(card) {
+    const g = window.FreshMarker.gate().state(), on = g.phase === 'ready', busy = g.phase === 'downloading';
+    card.dataset.state = on ? 'ready' : busy ? 'loading' : 'missing';
+    card.querySelector('[data-ai-title]').textContent = on ? 'The AI marker is ready' : busy ? 'Downloading the AI marker…' : 'Download the AI marker for written marking';
+    card.querySelector('[data-instant-examiner]').checked = instantSelected;
+    card.querySelector('[data-ai-note]').textContent = on ? READY : 'It marks each answer point by point against the Cambridge mark scheme, on this device. One download of about 2.3 GB, shared with Chemistry, Computer Science, Coordinated Science, English, History and Business.';
+    const btn = card.querySelector('[data-ai-download]'); btn.hidden = on; btn.textContent = busy ? 'Show progress' : 'Download (2.3 GB)';
+    card.querySelector('[data-ai-cancel]').hidden = true; card.querySelector('[data-ai-remove]').hidden = true; card.querySelector('[data-ai-size]').hidden = true;
+    card.querySelector('.ai-bar').hidden = true; card.querySelector('[data-ai-meter]').hidden = true;
+  }
   function mountPanel(root) {
     paint(root); const f = () => paint(root); subs.add(f);
     root.addEventListener('click', e => {
-      if (e.target.closest('[data-ai-download]')) download();
+      if (e.target.closest('[data-ai-download]')) { if (shared && gate) gate.open(); else download(); }
       else if (e.target.closest('[data-ai-cancel]')) cancel();
       else if (e.target.closest('[data-ai-remove]')) remove();
     });
@@ -195,7 +218,7 @@
   }
   function cardHtml(q, i) {
     const prev = saved()[q.id];
-    return `<div class="wq panel" data-wq="${esc(q.id)}"${prev?.fromPhoto ? ' data-from-photo' : ''}><div class="wq-top"><span class="tag">${esc(q.type || q.marks + '-mark')}</span><span class="code-chip">${esc(q.topic)} ${esc(q.topicName || '')}</span>${prev && prev.score != null ? `<span class="wq-last">Last mark: ${prev.score} / ${q.marks}</span>` : ''}</div>
+    return `<div class="wq panel" data-wq="${esc(q.id)}"${prev?.fromPhoto ? ' data-from-photo' : ''}${needsAI(q) ? ' data-wq-ai' : ''}><div class="wq-top"><span class="tag">${esc(q.type || q.marks + '-mark')}</span><span class="code-chip">${esc(q.topic)} ${esc(q.topicName || '')}</span>${prev && prev.score != null ? `<span class="wq-last">Last mark: ${prev.score} / ${q.marks}</span>` : ''}</div>
       ${q.case ? `<div class="wq-case">${para(q.case)}</div>` : ''}<p class="wq-q">${i != null ? `<b>${i}.</b> ` : ''}${esc(q.q)}</p>${sourceHtml(q)}
       <textarea rows="${q.marks >= 6 ? 8 : 4}" placeholder="Write your answer here…" aria-label="Your answer">${esc(prev ? prev.answer : '')}</textarea>
       ${window.EconPhotoAnswer?.markup() || ''}
@@ -277,7 +300,51 @@
       }
     });
   }
-  check();
+  const first = check();
+  let shared = false;
+  const sharedChoice = (window.FreshMarker && window.FreshScheme && window.FreshAIGate
+    ? window.FreshAIGate.webllmBlocked({ noPhones: true }).then(why => !why, () => false) : Promise.resolve(false)).then(use => (shared = use));
+
+  /* ---------- the shared download pop-up (fresh-ai-gate.js) ----------
+     Written answers that only the AI can mark (not Instant Examiner tiers, source items or calculations) stay locked
+     until the marker is saved; touching one opens the pop-up, which runs the download above with its progress. */
+  const needsAI = q => !q.sourceItems && !q.calculation && !instantMarkTier(q.marks);
+  const LOCK = '[data-wq-ai] textarea, [data-wq-ai] [data-wq-mark], [data-wq-local]';
+  let gate = null;
+  // a device that can run the shared AI marker (WebGPU, not a phone) uses it: it marks point by point against the mark
+  // scheme (fresh-scheme-marker.js) and agrees with the examiner far more often; others keep Economics' own marker
+  function sharedGate() {
+    gate = window.FreshMarker.mount({ subject: 'Economics', lock: LOCK,
+      note: 'Chemistry, Computer Science, Coordinated Science, Economics, Business, English Language, English Literature and History share this one download.',
+      without: 'Mark it with the mark scheme, or use Instant Examiner (Mark without AI) for 1-, 2-, 4- and 6-mark answers.' });
+    gate.on(() => emit());
+  }
+  function ownGate() {
+    if (!window.FreshAIGate) return;
+    gate = window.FreshAIGate.create({
+      id: 'economics-marker', subject: 'Economics', sizeMB: 530,
+      note: 'It is Economics’ own marker, trained on Cambridge 0455 mark schemes, and it also runs on devices without a graphics chip.',
+      without: 'Mark it with the mark scheme, or use Instant Examiner (Mark without AI) for 1-, 2-, 4- and 6-mark answers.',
+      lock: LOCK,
+      ready: first,
+      blocked: () => state === 'unsupported' ? note : '',
+      check: async () => { await first; return state === 'downloaded' || state === 'ready'; },
+      download: report => new Promise((yes, no) => {
+        const watch = s => {
+          if (s === 'loading' && progress) report(progress.phase === 'download' ? { loaded: progress.loaded, total: progress.total } : { phase: 'loading', loaded: 1, total: 1, label: note || 'Checking that the model runs…' });
+          else if (s === 'ready' || s === 'downloaded') { subs.delete(watch); yes(); }
+          else if (s === 'error' || s === 'partial' || s === 'missing') { subs.delete(watch); no(Object.assign(new Error(note || 'The download stopped. Check your connection and try again.'), lastError && lastError.kind === 'cancelled' ? { name: 'AbortError' } : {})); }
+        };
+        subs.add(watch);
+        download();
+      }),
+      cancel,
+    });
+    // downloaded from the panel instead: the pop-up's lock opens too
+    subs.add(s => { if ((s === 'ready' || s === 'downloaded') && !gate.ready()) gate.markReady(); });
+  }
+  sharedChoice.then(use => { if (use) sharedGate(); else ownGate(); emit(); });
+
   window.EconPractice = { panelHtml, mountPanel, cardHtml, sourceHtml, mark, resultHtml, wire, download, saved, saveAttempt, withMarker, checkPhotoTranscript, modelAnswerAction, usesInstantExaminer, unavailableInstant, state: () => state };
 })();
 

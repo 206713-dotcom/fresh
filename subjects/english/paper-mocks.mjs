@@ -1,5 +1,6 @@
+import { renderQuestionPrompt } from './question-parts.mjs';
 import { timeRemaining } from './exam.mjs';
-import { paperMocks } from './paper-mock-data.mjs';
+import { paperMocks } from './paper-mock-data.mjs?v=paper-catalogue';
 import { countWords, papers } from './practice.mjs?v=section-bank';
 
 const duration = 120 * 60 * 1000;
@@ -16,7 +17,7 @@ function readPaper(read, paper) {
 
 export function mountPaperMocks(host, read, write, questionExamActive) {
   host.innerHTML = `
-    <p>Fresh practice papers for the 2027–2029 format. Each paper has 80 marks and one two-hour timer.</p>
+    <p>${paperMocks.length} original practice papers for the 2027–2029 format. Each paper has 80 marks and one two-hour timer.</p>
     <div class="actions">
       <label>Choose a paper <select data-paper></select></label>
       <button type="button" data-start>Start paper</button>
@@ -31,12 +32,12 @@ export function mountPaperMocks(host, read, write, questionExamActive) {
       </div>
       <div class="workspace">
         <article class="panel">
-          <h3 data-question-title></h3><p data-question-prompt class="paper-text"></p>
+          <h3 data-question-title></h3><div data-question-prompt id="mock-question-prompt" class="paper-text"></div>
           <fieldset data-composition hidden><legend>Choose one composition title</legend></fieldset>
           <div data-paper-sources></div>
         </article>
         <article class="panel">
-          <label for="mock-paper-answer">Your response</label>
+          <label data-paper-answer-label for="mock-paper-answer">Your response</label>
           <textarea id="mock-paper-answer" rows="12" maxlength="9000"></textarea>
           <output data-paper-words for="mock-paper-answer"></output>
           <button type="button" data-paper-photo>Import answer photo</button>
@@ -71,7 +72,12 @@ export function mountPaperMocks(host, read, write, questionExamActive) {
   let attempt;
   let question = paper.questions[0];
   let interval;
-  paperSelect.append(...paperMocks.map(item => new Option(item.title, item.id)));
+  for (const definition of papers) {
+    const group = document.createElement('optgroup');
+    group.label = (definition.id === 'p1' ? 'Paper 1 · ' : 'Paper 2 · ') + definition.title;
+    group.append(...paperMocks.filter(item => item.kind === definition.id).map(item => new Option(item.title, item.id)));
+    paperSelect.append(group);
+  }
 
   function active() {
     return attempt?.submittedAt === null;
@@ -97,7 +103,7 @@ export function mountPaperMocks(host, read, write, questionExamActive) {
   function showQuestion() {
     question = paper.questions.find(item => item.id === questionSelect.value) || paper.questions[0];
     get('[data-question-title]').textContent = question.title + ' · ' + question.marks + ' marks';
-    get('[data-question-prompt]').textContent = question.prompt || 'Write one composition.';
+    renderQuestionPrompt(get('[data-question-prompt]'), question.prompt || 'Write one composition.');
     const options = get('[data-composition]');
     options.hidden = !question.options;
     options.replaceChildren(options.firstElementChild, ...(question.options || []).map((text,index) => {
@@ -122,7 +128,15 @@ export function mountPaperMocks(host, read, write, questionExamActive) {
       heading.textContent = 'Text ' + id;
       const passage = document.createElement('p');
       passage.className = 'source paper-text';
-      passage.textContent = paper.sources[id];
+      // Keep the source string stable for saved ink and retain paragraph references in the question.
+      for (const line of paper.sources[id].split(/(?<=\n)/)) {
+        const prefix = /^\d+\. /.exec(line)?.[0];
+        if (!prefix) { passage.append(line); continue; }
+        const number = document.createElement('span');
+        number.hidden = true;
+        number.textContent = prefix;
+        passage.append(number,line.slice(prefix.length));
+      }
       const section = document.createElement('details');
       section.open = true;
       section.append(heading, passage);
@@ -130,13 +144,14 @@ export function mountPaperMocks(host, read, write, questionExamActive) {
     }));
     editor.value = attempt.answers[question.id] || '';
     editor.readOnly = !active();
+    get('[data-paper-answer-label]').textContent = editor.readOnly ? 'Submitted response · read only' : 'Your response';
     editor.spellcheck = false;
     resetPhoto();
     photoButton.hidden = !active();
     review.hidden = active();
     review.open = false;
     get('[data-paper-guidance]').textContent = question.review;
-    get('[data-paper-specimen]').href = papers[paper.id === 'reading' ? 0 : 1].markScheme;
+    get('[data-paper-specimen]').href = papers.find(definition => definition.id === paper.kind).markScheme;
     mark.max = question.marks;
     mark.value = attempt.marks[question.id] ?? '';
     showWords();

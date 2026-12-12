@@ -1,7 +1,5 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
-import {mkdtempSync,cpSync,rmSync} from 'node:fs';
-import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawn,execFileSync} from 'node:child_process';
@@ -14,42 +12,53 @@ try{
  const origin='http://127.0.0.1:8765';
  for(let i=0;i<60;i++){try{if((await fetch(origin)).ok)break}catch{}await new Promise(r=>setTimeout(r,150))}
  browser=await chromium.launch({headless:true});
- const page=await browser.newPage({viewport:{width:1280,height:900}});
+ const page=await browser.newPage({viewport:{width:1280,height:900},reducedMotion:'reduce'});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(origin);
- await page.locator('a[href="subjects/biology.html"]').first().click();
- await page.locator('#biology-section').locator('.bio-root').waitFor();
- assert.ok(page.url().includes('/subjects/biology.html'));
- assert.equal(await page.locator('[data-gisp-count]').count(),1);
+ await page.getByRole('link').filter({has:page.getByRole('heading',{name:'Biology',exact:true})}).click();
+ await page.waitForURL(url=>url.pathname==='/subjects/biology/index.html');
+ await page.getByRole('navigation',{name:'Choose your route'}).getByRole('link',{name:/^Core/}).waitFor();
+
  await page.goto(origin+'/subjects/biology.html#/learn/lesson-t05-basics');
- await page.getByRole('button',{name:'Mark as read',exact:true}).click();
+ await page.waitForURL('**/subjects/biology/index.html#lesson-t05-basics');
+ await page.getByRole('heading',{level:1,name:'Enzymes, catalysts and metabolism',exact:true}).waitFor();
+ assert.equal(await page.locator('[data-gisp-count]').count(),1);
+ const markDone=page.getByRole('button',{name:'Mark as done',exact:true});
+ const undo=page.getByRole('button',{name:'Done ✓ (undo)',exact:true});
+ await markDone.click();
  await page.waitForFunction(()=>window.FreshPoints.balance()===10);
- await page.getByRole('button',{name:'Marked read ✓',exact:true}).click();
- await page.waitForTimeout(150);
- assert.equal(await page.evaluate(()=>window.FreshPoints.balance()),10);
+ await undo.click();
+ await markDone.click();
+ await undo.waitFor();
+ // Read the balance in a transaction queued after the second award attempt.
+ assert.equal(await page.evaluate(()=>window.FreshPoints.transaction('Biology',wallet=>wallet.balance())),10);
+
  await page.goto(origin+'/subjects/english-language.html');
- await page.waitForFunction(()=>window.FreshPoints?.balance()===10);
+ await page.locator('[data-gisp-count]').waitFor({state:'attached'});
  assert.equal(await page.locator('[data-gisp-count]').textContent(),'10');
- await page.goto(origin+'/subjects/biology.html#topic-1');
- await page.locator('#biology-section h1').waitFor();
- // Check the unique page-level heading, not the identically named lesson card.
- await page.getByRole('heading',{level:1,name:'Cell transport',exact:true}).waitFor();
- assert.equal(await page.locator('#biology-section h1').textContent(),'Cell transport');
- await page.getByRole('heading',{level:3,name:'Cell transport',exact:true}).waitFor();
- await page.goto(origin+'/subjects/biology.html#/practicals/virtual?lab=osmosis');
- await page.locator('#ph-measure').click();
- const reading=await page.locator('#ph-reading').textContent();
- assert.match(reading,/Simulated reading: /);
- await page.locator('#ph-enter').fill(reading.split(': ')[1]);
- await page.locator('#ph-record').click();
- assert.match(await page.locator('#ph-records').textContent(),/Mean results/);
- await page.goto(origin+'/subjects/biology.html#/practicals/mocks');
- await page.getByRole('button',{name:'Start 60-minute mock'}).first().click();
- await page.locator('#timer').waitFor();
- assert.match(await page.locator('#timer').textContent(),/remaining/);
+
+ await page.goto(origin+'/subjects/biology.html#/topics/t03');
+ await page.waitForURL('**/subjects/biology/index.html#t03');
+ await page.getByRole('heading',{level:1,name:'Movement into and out of cells',exact:true}).waitFor();
+
+ const biology=origin+'/subjects/biology/index.html';
+ await page.goto(biology+'#practicals/osmosis');
+ await page.getByRole('button',{name:'Take a reading',exact:true}).click();
+ const reading=await page.locator('#labRead b').textContent();
+ assert.match(reading,/^-?\d+(?:\.\d+)?$/);
+ await page.getByLabel(/^Record it/).fill(reading);
+ await page.getByRole('button',{name:'Record',exact:true}).click();
+ await page.getByText('Your means',{exact:true}).waitFor();
+
+ await page.goto(biology+'#exams/6');
+ await page.getByRole('button',{name:'Start paper 1',exact:true}).click();
+ const timer=page.getByRole('timer',{name:'Time left'});
+ await timer.waitFor();
+ assert.match(await timer.textContent(),/^(60:00|59:[0-5]\d) left$/);
+
  await page.setViewportSize({width:390,height:844});
- await page.goto(origin+'/subjects/biology.html#/topics');
- await page.locator('#biology-section h1').waitFor();
+ await page.goto(biology+'#biology');
+ await page.getByRole('heading',{level:1,name:'One syllabus, one straight path.'}).waitFor();
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),true);
  assert.deepEqual(errors,[]);
  console.log('Browser smoke passed: real Fresh homepage, Biology route, same wallet across subjects, duplicate claim, legacy deep link, lab data, timed mock and mobile overflow.');
