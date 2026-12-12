@@ -58,7 +58,7 @@ export function buildVideo(EL, id) {
   const scenes = [], src = [];
   const scene = (chapter, layout, figure, beats, picture) => {
     if (!beats.length) return;
-    scenes.push({chapter, layout, ...(figure ? {figure} : {}), ...(picture ? {picture} : {}), beats: beats.map(b => ({say: b.say, do: b.do, pause: b.pause ?? PAUSE}))});
+    scenes.push({chapter, layout, ...(figure ? {figure} : {}), ...(picture ? {picture} : {}), beats: beats.map(b => ({say: b.say, do: b.do, pause: b.pause ?? PAUSE, ...(b.prove ? {prove: b.prove} : {}), ...(b.t ? {t: b.t} : {})}))});
     beats.forEach(b => src.push(b.g));
   };
   /* the lecture's own picture for an idea (or the opening, i = -1) where it is not a graph the video can draw */
@@ -78,29 +78,32 @@ export function buildVideo(EL, id) {
   });
   /* every formula taken apart (js/deep): each coloured part named, where it comes from, when to use it */
   const DP = (EL.deep && EL.deep.data && EL.deep.data[id]) || null, say = x => EL.lec.speakText(unpaint(x));
-  ((DP && DP.f) || []).slice(0, 3).forEach(F => {
+  ((DP && DP.f) || []).slice(0, 3).forEach((F, fk) => {
     const parts = (F.p || []).slice(0, 4), b = [];
-    b.push({say: `Now a formula taken apart: ${lower(say(F.n))}.`, g: null, do: [{title: String(F.n)}, {math: paint(F.f), id: 'f'}]});
-    parts.forEach(([p, m], k) => b.push({say: `${EL.lec.speak(unpaint(p)) || 'This part'} is ${lower(say(m)).replace(/[.\s]+$/, '')}.`, g: null, pause: KEY,
+    b.push({say: `Now a formula taken apart: ${lower(say(F.n))}.`, t: `Now a formula taken apart: ${lower(String(F.n))}.`, g: null, do: [{title: String(F.n)}, {math: paint(F.f), id: 'f'}]});
+    parts.forEach(([p, m], k) => b.push({say: `${EL.lec.speak(unpaint(p)) || 'This part'} is ${lower(say(m)).replace(/[.\s]+$/, '')}.`, t: `$${p}$ is ${String(m).replace(/[.\s]+$/, '')}.`, g: null, pause: KEY,
       do: [{text: `$\\${PCOL[k]}{${p}}$ is ${paint(m).replace(/[.\s]+$/, '')}.`, id: 'p' + k}, {highlight: 'f'}]}));
     if (Array.isArray(F.d) && F.d.length) {
-      F.d.slice(0, 5).forEach(([st, why], k) => b.push({say: `${k ? '' : 'Where it comes from. '}${say(why)}`, g: null,
+      F.d.slice(0, 5).forEach(([st, why], k) => b.push({say: `${k ? '' : 'Where it comes from. '}${say(why)}`, t: `${k ? '' : 'Where it comes from. '}${why}`, g: null,
         do: [...(k === 0 ? [{clear: 'board'}, {math: paint(F.f), id: 'f2'}, {text: 'Where it comes from', tone: 'accent'}] : []), {math: paint(st), id: 'd' + k, note: paint(why)}, {highlight: 'd' + k}]}));
     } else if (F.d) {
-      sentencesOf(F.d).slice(0, 4).forEach((x, k) => b.push({say: `${k ? '' : 'Where it comes from. '}${say(x)}`, g: null,
+      sentencesOf(F.d).slice(0, 4).forEach((x, k) => b.push({say: `${k ? '' : 'Where it comes from. '}${say(x)}`, t: `${k ? '' : 'Where it comes from. '}${x}`, g: null,
         do: k === 0 ? [{clear: 'board'}, {math: paint(F.f), id: 'f2'}, {text: 'Where it comes from', tone: 'accent'}, {text: paint(F.d), id: 'dt'}] : []}));
     }
-    if (F.u) b.push({say: `Use it for ${lower(say(F.u))}`.replace(/([^.!?])$/, '$1.'), g: null, pause: KEY, do: [{text: `Use it for ${lower(paint(F.u))}`, tone: 'muted', id: 'u'}]});
+    if (F.u) b.push({say: `Use it for ${lower(say(F.u))}`.replace(/([^.!?])$/, '$1.'), t: `Use it for ${lower(String(F.u))}`.replace(/([^.!?])$/, '$1.'), g: null, pause: KEY, do: [{text: `Use it for ${lower(paint(F.u))}`, tone: 'muted', id: 'u'}]});
+    /* the video stops after the formula and its simulation (js/el-prove.js) opens under it; a beat's own field, so
+       the narration's timings and hash do not change */
+    b[b.length - 1].prove = {id, k: fk};
     scene('Formulas taken apart', 'board', null, b);
   });
   const nFormulas = Math.min(3, ((DP && DP.f) || []).length);
   /* an exam question solved in full, with the reason for every step written beside it and read out */
   const SV = DP && DP.s ? [].concat(DP.s)[0] : null, solved = [];
   if (SV && SV.q && Array.isArray(SV.st) && SV.st.length) {
-    const b = [{say: `An exam question, solved in full, with the reason for every step. ${say(SV.q)}`, g: null, do: [{title: 'Solved in full'}, {text: String(SV.q), id: 'q'}]},
+    const b = [{say: `An exam question, solved in full, with the reason for every step. ${say(SV.q)}`, t: `An exam question, solved in full, with the reason for every step. ${SV.q}`, g: null, do: [{title: 'Solved in full'}, {text: String(SV.q), id: 'q'}]},
       {say: 'Try it before you watch. Pause the lecture if you need longer.', g: null, do: [{try: 'Try it first: work it out on paper.', seconds: TRY_SOLVED}]},
       {say: 'Here is the working.', g: null, do: [{clear: 'all'}, {text: String(SV.q), id: 'q2'}]}];
-    SV.st.forEach(([st, why], k) => b.push({say: `${LEAD[k % LEAD.length]}${lower(say(why))}`.replace(/([^.!?])$/, '$1.'), g: null, pause: 0.8,
+    SV.st.forEach(([st, why], k) => b.push({say: `${LEAD[k % LEAD.length]}${lower(say(why))}`.replace(/([^.!?])$/, '$1.'), t: `${LEAD[k % LEAD.length]}${lower(String(why))}`.replace(/([^.!?])$/, '$1.'), g: null, pause: 0.8,
       do: [...(k > 0 && k % 4 === 0 ? [{clear: 'board'}] : []), {math: String(st), id: 's' + k, note: String(why)}, {highlight: 's' + k}]}));
     if (SV.a) b.push({say: EL.lec.kit.ansSay(SV.a), g: null, pause: KEY, do: [{math: String(SV.a), id: 'ans'}, {box: 'ans'}]});
     solved.push({chapter: 'Solved in full', beats: b});
@@ -192,5 +195,28 @@ export function buildVideo(EL, id) {
   const outline = [`${t.k.length} key idea${n(t.k.length)}`, nFormulas && `${nFormulas} formula${n(nFormulas)} taken apart, part by part`, nEx && `${nEx} worked example${n(nEx)}, each with a pause to try it`, nAsk && `${nAsk} question${n(nAsk)} for you to answer, checked as you go`, solved.length && 'an exam question solved in full, with the reason for every step', nq && `${nq} quick-fire question${n(nq)}`, t.x && 'the usual trap', 'a summary'].filter(Boolean);
   const open = scenes[0] && scenes[0].chapter === 'Overview' ? scenes[0].beats : null;
   if (open && open.length > 1) open[open.length - 1].do.push({text: 'In this video', tone: 'accent'}, {list: outline});
+  /* the written form of each sentence, with its maths, for reading it instead (js/vx/read.js): the lecture's own texts,
+     matched to their spoken form. Not part of the narration's hash. */
+  const shown = new Map(), seen = new Set(), norm = x => String(x).replace(/\s+/g, ' ').trim().toLowerCase();
+  const split = x => String(x).trim().replace(/([.?!])\s+(?=[A-Z0-9"‘“])/g, '$1\u0001').split('\u0001').filter(Boolean);
+  const maths = new Map(), isTex = x => /[=\\^_{}0-9]/.test(x) && !/\b(the|and|of|is|are|to|in|for|with)\b/i.test(x.replace(/\\text\{[^}]*\}/g, ''));
+  const learn = D => {
+    if (!/\$/.test(D)) { if (isTex(D)) try { const k = norm(EL.lec.speak(D)); if (k && !maths.has(k)) maths.set(k, D); } catch (e) { /* not maths */ } return; }
+    [D, ...split(D)].forEach(c => { try { const k = norm(EL.lec.speakText(c)); if (k && !shown.has(k)) shown.set(k, c); } catch (e) { /* not text */ } });
+  };
+  const walk = o => {
+    if (typeof o === 'string') return learn(o);
+    if (!o || typeof o !== 'object' || seen.has(o)) return;
+    seen.add(o); (Array.isArray(o) ? o : Object.values(o)).forEach(walk);
+  };
+  old.forEach(x => walk(x.vx)); walk([t.k, t.s, t.x]); walk(EL.lec.specs && EL.lec.specs[id]);
+  scenes.forEach(sc => sc.beats.forEach(b => {
+    if (b.t) return;
+    const m = /^((?:Example|Exam question|Quick fire|Your turn|Question)\s*\d*\.\s*)?([\s\S]*)$/.exec(b.say || ''), d = shown.get(norm(m[2]));
+    if (d) { b.t = (m[1] || '') + d; return; }
+    /* a line of working ("Then, that equals …") or an answer, read out from its maths */
+    const w = /^((?:First|Then|Next|So|Now|Finally), (?:that )?|So the answer is |Answer: )([\s\S]*?)\.?$/.exec(b.say || ''), x = w && maths.get(norm(w[2]));
+    if (x) b.t = /^(So the answer is|Answer:)/.test(w[1]) ? `${w[1]}$${x}$.` : `${w[1].replace(/,? (that )?$/, '')} $${x}$`;
+  }));
   return {video: {scenes}, src};
 }

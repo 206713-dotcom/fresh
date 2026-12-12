@@ -574,3 +574,41 @@
 [data-theme="light"] .enough { background: #fff; color: #1d1d1f; box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.08); }
 @media (max-width: 600px) { .enough { flex-direction: column; align-items: stretch; } }
 .wb-later { margin: 14px 0 0; }
+
+/* Prove it (js/el-prove.js): a simulation for a formula, on the dark board like the lecture, on both screens */
+.pv { margin: 0; padding: clamp(18px, 2.4vw, 28px); border-radius: 22px; background: #111214; color: #e6eaef; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.pv-k { margin: 0 0 2px; color: #70c6f4; font: 600 13px/1.3 var(--sf); letter-spacing: .02em; text-transform: uppercase; }
+.pv-n { margin: 0; font: 600 clamp(19px, 1.9vw, 23px)/1.25 var(--sfd); letter-spacing: -.015em; }
+.pv-f { font-size: clamp(17px, 2vw, 22px); overflow-x: auto; overflow-y: hidden; }
+.pv-f .katex-display { margin: .5em 0; }
+.pv .fxa { color: #70c6f4; } .pv .fxb { color: #f0c650; } .pv .fxc { color: #e3688c; } .pv .fxd { color: #5ccf8f; }
+.pv-s { margin: 0 0 14px; max-width: 62em; color: rgba(230,234,239,.8); font: 400 16px/1.55 var(--sf); }
+.pv-body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(220px, 1fr); gap: 18px; align-items: start; }
+.pv-pic { border-radius: 14px; background: #000; overflow: hidden; }
+.pv-cv { display: block; width: 100%; height: clamp(200px, 28vw, 300px); }
+.pv-side { display: grid; gap: 10px; }
+.pv-sl { display: grid; gap: 4px; font-size: 15px; }
+.pv-sn b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.pv-sl input { width: 100%; accent-color: #5e8ef0; min-height: 28px; }
+.pv-r { padding: 10px 14px; border-radius: 14px; background: #1b1c1f; }
+.pv-rk { margin: 0; color: rgba(230,234,239,.62); font: 500 13.5px/1.35 var(--sf); }
+.pv-rv { margin: 2px 0 0; font: 600 21px/1.25 var(--sfd); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.pv-ok { margin: 0; font: 600 15px/1.4 var(--sf); }
+.pv-ok.yes { color: #5ccf8f; } .pv-ok.no { color: #f0c650; }
+.pv-note { margin: 12px 0 0; color: rgba(230,234,239,.72); font: 400 15px/1.5 var(--sf); }
+.pv-note[hidden] { display: none; }
+.pv-go { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; }
+.pv .pill.quiet { background: #2a2b2f; color: #e6eaef; }
+.pv-t { margin: 14px 0 0; overflow-x: auto; }
+.pv-t[hidden] { display: none; }
+.pv-tk { margin: 0 0 8px; font: 400 15px/1.5 var(--sf); }
+.pv-tt { border-collapse: collapse; font: 400 14px/1.4 var(--sf); font-variant-numeric: tabular-nums; }
+.pv-tt :is(th, td) { padding: 5px 12px 5px 0; text-align: left; white-space: nowrap; border-bottom: 1px solid rgba(255,255,255,.08); }
+.pv-tt th { color: rgba(230,234,239,.62); font-weight: 500; }
+.pv-foot { margin: 14px 0 0; color: rgba(230,234,239,.5); font: 400 13.5px/1.45 var(--sf); }
+@media (max-width: 720px) { .pv-body { grid-template-columns: minmax(0, 1fr); } }
+/* on a formula card in the notes */
+.fx-pv { margin-top: 18px; }
+.fx-pv > summary { display: inline-flex; list-style: none; cursor: pointer; }
+.fx-pv > summary::-webkit-details-marker { display: none; }
+.fx-pv[open] > summary { margin-bottom: 14px; }

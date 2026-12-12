@@ -705,3 +705,30 @@
 .vx-ask-go { display: flex; justify-content: flex-end; margin: 12px 0 0; }
 /* Elements: the lecture's own picture beside a key idea, drawn on a canvas */
 .mqv-picture canvas { display: block; width: 100%; height: 100%; }
+
+/* Watch the video, or read it (js/vx/read.js): the same lesson page by page, with no sound */
+.vx-mode { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 14px; }
+.vx-mode-s { display: inline-flex; padding: 3px; border-radius: 980px; background: #1d1d1f; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.vx-mode-s button { min-height: 36px; padding: 6px 16px; border: 0; border-radius: 980px; background: none; color: #a1a1a6; font: 500 15px/1.2 var(--sf); cursor: pointer; }
+.vx-mode-s button[aria-pressed="true"] { background: #3a3a3c; color: #f5f5f7; }
+.vx-mode-p { margin: 0; color: var(--gray); font: 400 14.5px/1.4 var(--sf); }
+:root[data-theme="light"] .vx-mode-s { background: #e8e8ed; box-shadow: none; }
+:root[data-theme="light"] .vx-mode-s button { color: #6e6e73; }
+:root[data-theme="light"] .vx-mode-s button[aria-pressed="true"] { background: #fff; color: #1d1d1f; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.vx-read { display: grid; gap: 14px; }
+.vx-read-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
+.vx-read-ch select { max-width: min(80vw, 420px); min-height: 38px; padding: 6px 12px; border-radius: 12px; border: 0; background: #1d1d1f; color: #f5f5f7; font: 500 15px var(--sf); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+.vx-read-n { color: var(--gray); font: 500 14.5px var(--sf); font-variant-numeric: tabular-nums; }
+.vx-read-stage { border-radius: 22px; overflow: hidden; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1); }
+.vx-read-txt { max-width: 46em; font: 400 clamp(17px, 1.5vw, 19px)/1.6 var(--sf); }
+.vx-read-txt p { margin: 0 0 .55em; overflow-x: auto; overflow-y: hidden; }
+.vx-read, .vx-read > * { min-width: 0; }
+.vx-read-ask:empty, .vx-read-more[hidden] { display: none; }
+.vx-read-more { margin: 0; }
+.vx-read-nav { display: flex; justify-content: space-between; gap: 12px; padding-top: 6px; }
+.vx-read-nav .pill.quiet { background: #2a2b2f; color: #f5f5f7; }
+.vx-read-nav button:disabled { opacity: .4; cursor: default; }
+.vx-read .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+:root[data-theme="light"] .vx-read-ch select { background: #f5f5f7; color: #1d1d1f; box-shadow: inset 0 0 0 1px rgba(0,0,0,.1); }
+:root[data-theme="light"] .vx-read-nav .pill.quiet, :root[data-theme="light"] .vx-read-more .pill.quiet { background: #e8e8ed; color: #1d1d1f; }
+@media (max-width: 760px) { .vx-read-stage { border-radius: 14px; } }

@@ -7,7 +7,7 @@
 //
 // mountPlayer(host, {topicId, title, video, narrationBase, initialT, settings, onProgress, onComplete, onSettings, onAsk, onAskEnd})
 //   → {play(), pause(), seek(t), destroy(), el, state(), settled(), timeline, stage}
-// Elements: a beat with an `{ask}` action stops the video at the end of its sentence (always, whatever pauseAtTry says)
+// Elements: a beat with an `{ask}` action (or a `prove` field: a formula's simulation, as {prove}) stops the video at the end of its sentence (always, whatever pauseAtTry says)
 // and calls onAsk(ask); the next play, or a seek, calls onAskEnd(ask).
 import {compileVideo, createStage, narrationHash} from './engine.js';
 import {escapeHtml} from '../tex.js';
@@ -166,7 +166,8 @@ export function mountPlayer(host, opts = {}) {
   let askList = null;
   const asks = () => askList || (askList = !timeline ? [] : timeline.beats.map(b => {
     const a = ((video.scenes[b.scene] || {}).beats || [])[b.idx], q = a && (a.do || []).find(x => x && x.ask);
-    return q ? {at: Math.max(b.s, Math.min(b.s + b.speech, b.s + b.d) - 0.08), ask: q.ask} : null;   // still inside the asking beat
+    const ask = q ? q.ask : a && a.prove ? {prove: a.prove} : null;   // a question, or a formula's simulation
+    return ask ? {at: Math.max(b.s, Math.min(b.s + b.speech, b.s + b.d) - 0.08), ask} : null;   // still inside the asking beat
   }).filter(Boolean));
   function endAsk() {
     const a = st.asking; if (!a) return;
@@ -255,7 +256,7 @@ export function mountPlayer(host, opts = {}) {
     bigPlay.hidden = st.started || st.playing || !st.ready;
     replay.hidden = !st.ended || st.playing;
     tryChip.hidden = !(st.tryStop || st.asking) || st.playing;
-    tryChip.textContent = st.asking ? 'Your turn: answer under the video, then press continue' : 'Your turn — try it, then press play';
+    tryChip.textContent = st.asking ? (st.asking.ask.prove ? 'Prove it: try the simulation under the video, then press continue' : 'Your turn: answer under the video, then press continue') : 'Your turn — try it, then press play';
   }
 
   // ---- progress ----
