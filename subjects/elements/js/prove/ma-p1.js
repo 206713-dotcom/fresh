@@ -54,7 +54,7 @@
               pts: [{ x: v.m, y: f(v.m), c: 0, l: 'm' }, { x: v.n, y: f(v.n), c: 3, l: 'n' }, { x: v.m + v.n, y: rhs, c: 1, l: 'm + n' }] } };
         }, tol: 1e-9 },
       { v: { a: [5, 20, 1, 7], b: [1, 4, 1, 3] },
-        sim: R`Work out $\frac{1}{\sqrt a + \sqrt b}$ as it stands, then the rationalised form $\frac{\sqrt a - \sqrt b}{a - b}$. The squares show why: the L-shape $a - b$ is a $(\sqrt a + \sqrt b)$ by $(\sqrt a - \sqrt b)$ strip cut and turned.`,
+        sim: R`Work out $\frac{1}{\sqrt a + \sqrt b}$ as it stands, then the rationalised form $\frac{\sqrt a - \sqrt b}{a - b}$. The squares show why: the blue L-shape left when the small square is cut out has area $a - b$, and cut and turned it is a $(\sqrt a + \sqrt b)$ by $(\sqrt a - \sqrt b)$ strip.`,
         a: R`$\frac{1}{\sqrt a + \sqrt b}$ as it stands`, b: R`$\frac{\sqrt a - \sqrt b}{a - b}$`,
         run: (v) => {
           const ra = Math.sqrt(v.a), rb = Math.sqrt(v.b);
@@ -285,7 +285,7 @@
           for (let i = 0; i <= 200; i++) for (let j = 0; j <= 200; j++) { const L = -5 + i * 0.05, M = -5 + j * 0.05; if (Math.abs(L * A[0] + M * B[0] - V[0]) + Math.abs(L * A[1] + M * B[1] - V[1]) < 1e-6) hits.push(R`\lambda' = ${fx(L)},\ \mu' = ${fx(M)}`); }
           const P = [v.l * A[0], v.l * A[1]];
           return { a: hits.length ? '$' + hits.join(R`;\ `) + '$' : 'none', b: R`$\lambda' = ${fx(v.l)},\ \mu' = ${fx(v.m)}$`,
-            fig: { eq: true, x: [-11, 11], y: [-7, 7], arrows: [{ x1: 0, y1: 0, x2: A[0], y2: A[1], c: 0, w: 3 }, { x1: 0, y1: 0, x2: B[0], y2: B[1], c: 2, w: 3 }, { x1: 0, y1: 0, x2: P[0], y2: P[1], c: 0, d: true }, { x1: P[0], y1: P[1], x2: V[0], y2: V[1], c: 2, d: true }, { x1: 0, y1: 0, x2: V[0], y2: V[1], c: 1 }],
+            fig: { eq: true, x: [-Math.max(3, Math.hypot(...V), Math.abs(v.l) * 1.5) - 0.5, Math.max(3, Math.hypot(...V), Math.abs(v.l) * 1.5) + 0.5], y: [-Math.max(3, Math.hypot(...V)) - 0.5, Math.max(3, Math.hypot(...V)) + 0.5], arrows: [{ x1: 0, y1: 0, x2: A[0], y2: A[1], c: 0, w: 3 }, { x1: 0, y1: 0, x2: B[0], y2: B[1], c: 2, w: 3 }, { x1: 0, y1: 0, x2: P[0], y2: P[1], c: 0, d: true }, { x1: P[0], y1: P[1], x2: V[0], y2: V[1], c: 2, d: true }, { x1: 0, y1: 0, x2: V[0], y2: V[1], c: 1 }],
               text: [{ x: A[0] / 2, y: -0.5, s: 'a', c: 0 }, { x: B[0] / 2 - 0.4, y: B[1] / 2, s: 'b', c: 2 }] } };
         } }
     ],

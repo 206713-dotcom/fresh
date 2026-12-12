@@ -79,12 +79,12 @@
         }, tol: 1e-9 },
       { v: { k: [0.25, 7.75, 0.5, 2.25], c: [-5, 3, 1, -3] },
         sim: R`For $f(x) = x^2 - 2x + c$, scan both graphs, $y = |f(x)|$ and $y = f(|x|)$, and count where each crosses the line $y = k$. The theory: $|f(x)| = k$ means $f(x) = \pm k$, and $f(|x|) = k$ takes each positive root of $f(x) = k$ with its mirror image.`,
-        a: 'Solutions counted on the graphs', b: 'From the two quadratics',
+        a: R`Counted: $|f(x)| = k$ and $f(|x|) = k$`, b: 'From the two quadratics',
         run: (v, S) => {
           const f = (x) => x * x - 2 * x + v.c, n1 = roots(S, (x) => Math.abs(f(x)) - v.k, -10, 10).length, n2 = roots(S, (x) => f(Math.abs(x)) - v.k, -10, 10).length;
           const rts = (m) => { const d = 4 - 4 * m; return d > 0 ? [1 - Math.sqrt(d) / 2, 1 + Math.sqrt(d) / 2] : []; };
           const m1 = rts(v.c - v.k).length + rts(v.c + v.k).length, m2 = 2 * rts(v.c - v.k).filter((x) => x > 0).length;
-          return { a: R`$|f(x)| = k$: ${n1}; $f(|x|) = k$: ${n2}`, b: R`$|f(x)| = k$: ${m1}; $f(|x|) = k$: ${m2}`,
+          return { a: `${n1} and ${n2}`, b: `${m1} and ${m2}`,
             note: 'Blue is $y = |f(x)|$, gold is $y = f(|x|)$.',
             fig: { x: [-5, 5], y: [-6, 10], fns: [{ f: (x) => Math.abs(f(x)) }, { f: (x) => f(Math.abs(x)), c: 1, d: true }, { f: () => v.k, c: 4 }] } };
         } }
@@ -157,7 +157,7 @@
             note: R`An approximation, not an equation: $\sin\theta - \theta$ = ${sci(s - t)}, $\tan\theta - \theta$ = ${sci(tn - t)}, $\cos\theta - \left(1 - \frac{\theta^2}{2}\right)$ = ${sci(c - 1 + t * t / 2)}, each within its bound.`,
             fig: { eq: true, x: [1 - 1.5 * Math.abs(t) - 0.03, 1 + 0.5 * Math.abs(t) + 0.03], y: [-1.2 * Math.abs(t) - 0.03, 1.2 * Math.abs(t) + 0.03], axes: false, polys: [{ p: [[0, 0], [1, 0], [1, tn]], c: 1, open: true }, { p: Array.from({ length: 41 }, (_, i) => [Math.cos(t * i / 40), Math.sin(t * i / 40)]), c: 0, open: true, w: 3 }],
               circles: [{ x: 0, y: 0, r: 1, c: 5 }], segs: [{ x1: 0, y1: 0, x2: c, y2: s, c: 4 }, { x1: c, y1: 0, x2: c, y2: s, c: 2, w: 3 }],
-              text: [{ x: 1 + 0.2 * Math.abs(t) + 0.01, y: tn / 2, s: 'tan', c: 1 }, { x: c - 0.2 * Math.abs(t) - 0.01, y: s / 2, s: 'sin', c: 2 }, { x: Math.cos(t / 2) + 0.12 * Math.abs(t) + 0.01, y: Math.sin(t / 2), s: 'θ', c: 0 }] } };
+              text: [{ x: 1 + 0.2 * Math.abs(t) + 0.01, y: tn / 2, s: 'tan', c: 1 }, { x: c - 0.2 * Math.abs(t) - 0.01, y: s / 2, s: 'sin', c: 2 }, { x: (1 - 0.9 * Math.abs(t)) * Math.cos(t / 2), y: (1 - 0.9 * Math.abs(t)) * Math.sin(t / 2) - 0.004, s: 'θ', c: 4 }] } };
         }, dp: 6 },
       { v: { r: [1, 10, 0.5, 5], t: [0.1, 6.2, 0.1, 1.2] },
         lab: { t: R`\theta` },
@@ -290,7 +290,7 @@
           for (; n < 100; n++) { const nx = x - f(x) / df(x); if (n < 6) segs.push({ x1: x, y1: 0, x2: x, y2: f(x), c: 5, d: true }, { x1: x, y1: f(x), x2: nx, y2: 0, c: 1 }); if (Math.abs(nx - x) < 1e-15) { x = nx; break; } x = nx; }
           const r = S.root(f, -10, 10);
           return { a: r, b: x, note: `Newton–Raphson settled after ${n + 1} steps.`,
-            fig: { x: [-3.5, 3.5], y: [-15, 15], fns: [{ f }], segs, pts: [{ x: r, y: 0 }] } };
+            fig: { x: [-3.5, 3.5], y: [-Math.min(40, Math.max(6, Math.abs(f(v.x)) * 1.3)), Math.min(40, Math.max(6, Math.abs(f(v.x)) * 1.3))], fns: [{ f }], segs, pts: [{ x: r, y: 0 }] } };
         }, tol: 1e-10 },
       { v: { k: [1, 10, 0.5, 2], x: [0, 5, 0.1, 1] },
         lab: { x: R`x_0` },
