@@ -94,7 +94,7 @@ test('flashcards and videos are linked where the site has them', () => {
   const P = page([]), html = (sid, i) => P.go.html(session('a', sid, [`${sid}:${i}`])), count = (s, re) => (s.match(re) || []).length;
   // opened at the topic
   assert.match(html('physics', 1), /href="subjects\/physics\/index\.html\?from=planner#cards-gcse-suvat"[^>]*>Flashcards</);
-  assert.match(html('history', 0), /href="subjects\/history\.html#history-flashcards\/versailles"[^>]*>Flashcards</);
+  assert.match(html('history', 0), /href="subjects\/history\.html\?from=planner#history-flashcards\/versailles"[^>]*>Flashcards</);
   assert.match(html('coordsci', 0), /#\/topic\/B1\/cards"[^>]*>Flashcards</);
   assert.match(html('economics', 1), /#l2873\/cards"[^>]*>Flashcards</);
   assert.match(html('biology', 0), /#flashcards"[^>]*data-goset="\[&quot;bio\.fcstart&quot;,&quot;\\&quot;t01\\&quot;&quot;\]"[^>]*>Flashcards</);
@@ -103,6 +103,9 @@ test('flashcards and videos are linked where the site has them', () => {
   assert.equal(count(html('cs', 1), />Flashcards</g), 1);
   // each Physics page has its own
   assert.equal(count(html('physics', 3), />Flashcards</g), 2);
+  assert.doesNotMatch(html('physics', 14), />Flashcards</);   // Magnetism has no cards
+  // the prose quotations topic starts with the prose text; the opening films are skipped (?from=planner)
+  assert.match(html('literature', 3), /\?from=planner#quotes\/hullabaloo"/); assert.match(html('english', 1), /\?from=planner&(amp;)?task=summary#practice"/);
   // a site with one deck for everything
   assert.match(html('business', 0), /href="subjects\/business\/learn\/index\.html#flashcards"[^>]*>Flashcards</); assert.equal(count(html('business', 0), />Flashcards</g), 1);
   assert.match(html('sociology', 0), /sociology\/index\.html#flashcards"/);
