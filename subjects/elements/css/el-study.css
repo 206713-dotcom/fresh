@@ -365,25 +365,8 @@
 .rb-n, .hb-n { font: 600 15px var(--sf); font-variant-numeric: tabular-nums; text-align: right; }
 .res-i + .res-i { margin-top: 14px; }
 /* level test */
-/* the Level test: the first thing on Tests, with its own mark and the last grade */
-.lvx-card { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; box-shadow: inset 0 0 0 2px #2997ff; }
-.lvx-card > div:not(.lvx-go) { flex: 1 1 320px; } .lvx-card p { margin: 0; color: var(--gray2); }
-.lvx-card .card-h { margin: 2px 0 6px; font-size: clamp(22px, 2.4vw, 28px); }
-.lvx-card .lvx-k { color: #0066cc; font: 600 14px/1.3 var(--sf); }
-.lvx-card .lvx-k b { font-weight: 700; }
-.lvx-go { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-.lv-ic { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(180deg, #3a8eff, #1f71e8); color: #fff; font: 700 21px/1 var(--sfd); letter-spacing: -.02em; }
-/* on the home page */
-.lv-home { display: flex; align-items: center; gap: 16px; width: min(640px, 100%); margin: 24px auto 0; padding: 14px 16px 14px 14px; border-radius: 20px; background: #161617; box-shadow: inset 0 0 0 1px rgba(41,151,255,.55); color: var(--txt); text-decoration: none; text-align: left; transition: background-color .25s ease; }
-.lv-home:hover { background: #1d1d1f; }
-.lv-home .lv-ic { width: 48px; height: 48px; font-size: 18px; }
-.lv-b { flex: 1; display: grid; gap: 2px; min-width: 0; }
-.lv-k { font: 600 17px/1.3 var(--sfd); }
-.lv-t { color: var(--gray); font: 400 14.5px/1.4 var(--sf); }
-.lv-home .pill { flex: none; }
-[data-theme="light"] .lv-home { background: #fff; color: #1d1d1f; box-shadow: inset 0 0 0 1px rgba(0,113,227,.45); }
-[data-theme="light"] .lv-home:hover { background: #f5f5f7; }
-@media (max-width: 560px) { .lv-home { flex-wrap: wrap; } .lv-home .pill { width: 100%; } }
+.lvx-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
+.lvx-card > div { flex: 1 1 320px; } .lvx-card p { margin: 0; color: var(--gray2); }
 .lvx-list { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
 .lvx-prog { flex: 1 1 auto; max-width: 260px; height: 6px; border-radius: 3px; background: #e3e3e8; overflow: hidden; }
 .lvx-prog i { display: block; height: 100%; width: 0; background: var(--blue-l); border-radius: 3px; transition: width .3s ease; }
@@ -637,41 +620,3 @@
 .qc-hint { margin: 12px 0 0; }
 .qc-hint summary { cursor: pointer; color: var(--link-l); font: 600 14px var(--sf); }
 .qc-hint > div { margin-top: 6px; padding: 10px 14px; border-radius: 12px; background: #f5f5f7; color: var(--ink); font-size: 15.5px; line-height: 1.5; }
-
-/* Prove it (js/el-prove.js): a simulation for a formula, on the dark board like the lecture, on both screens */
-.pv { margin: 0; padding: clamp(18px, 2.4vw, 28px); border-radius: 22px; background: #111214; color: #e6eaef; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
-.pv-k { margin: 0 0 2px; color: #70c6f4; font: 600 13px/1.3 var(--sf); letter-spacing: .02em; text-transform: uppercase; }
-.pv-n { margin: 0; font: 600 clamp(19px, 1.9vw, 23px)/1.25 var(--sfd); letter-spacing: -.015em; }
-.pv-f { font-size: clamp(17px, 2vw, 22px); overflow-x: auto; overflow-y: hidden; }
-.pv-f .katex-display { margin: .5em 0; }
-.pv .fxa { color: #70c6f4; } .pv .fxb { color: #f0c650; } .pv .fxc { color: #e3688c; } .pv .fxd { color: #5ccf8f; }
-.pv-s { margin: 0 0 14px; max-width: 62em; color: rgba(230,234,239,.8); font: 400 16px/1.55 var(--sf); }
-.pv-body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(220px, 1fr); gap: 18px; align-items: start; }
-.pv-pic { border-radius: 14px; background: #000; overflow: hidden; }
-.pv-cv { display: block; width: 100%; height: clamp(200px, 28vw, 300px); }
-.pv-side { display: grid; gap: 10px; }
-.pv-sl { display: grid; gap: 4px; font-size: 15px; }
-.pv-sn b { font-weight: 600; font-variant-numeric: tabular-nums; }
-.pv-sl input { width: 100%; accent-color: #5e8ef0; min-height: 28px; }
-.pv-r { padding: 10px 14px; border-radius: 14px; background: #1b1c1f; }
-.pv-rk { margin: 0; color: rgba(230,234,239,.62); font: 500 13.5px/1.35 var(--sf); }
-.pv-rv { margin: 2px 0 0; font: 600 21px/1.25 var(--sfd); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.pv-ok { margin: 0; font: 600 15px/1.4 var(--sf); }
-.pv-ok.yes { color: #5ccf8f; } .pv-ok.no { color: #f0c650; }
-.pv-note { margin: 12px 0 0; color: rgba(230,234,239,.72); font: 400 15px/1.5 var(--sf); }
-.pv-note[hidden] { display: none; }
-.pv-go { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; }
-.pv .pill.quiet { background: #2a2b2f; color: #e6eaef; }
-.pv-t { margin: 14px 0 0; overflow-x: auto; }
-.pv-t[hidden] { display: none; }
-.pv-tk { margin: 0 0 8px; font: 400 15px/1.5 var(--sf); }
-.pv-tt { border-collapse: collapse; font: 400 14px/1.4 var(--sf); font-variant-numeric: tabular-nums; }
-.pv-tt :is(th, td) { padding: 5px 12px 5px 0; text-align: left; white-space: nowrap; border-bottom: 1px solid rgba(255,255,255,.08); }
-.pv-tt th { color: rgba(230,234,239,.62); font-weight: 500; }
-.pv-foot { margin: 14px 0 0; color: rgba(230,234,239,.5); font: 400 13.5px/1.45 var(--sf); }
-@media (max-width: 720px) { .pv-body { grid-template-columns: minmax(0, 1fr); } }
-/* on a formula card in the notes */
-.fx-pv { margin-top: 18px; }
-.fx-pv > summary { display: inline-flex; list-style: none; cursor: pointer; }
-.fx-pv > summary::-webkit-details-marker { display: none; }
-.fx-pv[open] > summary { margin-bottom: 14px; }

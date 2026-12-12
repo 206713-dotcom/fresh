@@ -160,7 +160,7 @@
 
   /* ---------- Welcome back: a question from each lesson that is waiting (EL.back in el-store.js) ----------
      One question per lesson, from memory. Right at the first go spaces the lesson out; wrong brings it back tomorrow
-     and asks for it once more (2 to 5 times in all). A question missed twice suggests the part of the lesson's video
+     and asks for it once more (2 to 5 times in all). A question missed twice suggests the part of the lesson's lecture
      with its worked examples, and another question of the same kind to try. Today's set is kept in el-back-run. */
   const seedOf = () => Math.floor(Math.random() * 1e9);
   EL.backRun = () => {
@@ -194,12 +194,12 @@
         onNext: () => { r.k++; save(); next(); scrollTo(0, 0); },
         /* right at the first go spaces the lesson out; anything else brings it back tomorrow */
         onDone: (sc, it) => { EL.record(it, sc); if (x.res == null) { x.res = sc.got === sc.of ? 'right' : 'wrong'; EL.back.mark(x.id, x.res === 'right'); save(); } },
-        /* wrong twice (or the answer shown): the worked examples in the video, then another question like it */
+        /* wrong twice (or the answer shown): the worked examples in the lecture, then another question like it */
         onMiss: () => {
           if (x.res == null) { x.res = 'wrong'; EL.back.mark(x.id, false); save(); }
           const video = (EL.lectureIds || []).includes(x.id);
           help.hidden = false;
-          help.innerHTML = `<h2 class="card-h">Not yet, and that is fine.</h2><p>${video ? 'Watch the worked examples in this lesson’s video, then try another question like this one.' : 'Read the worked examples in this lesson’s notes, then try another question like this one.'}</p>
+          help.innerHTML = `<h2 class="card-h">Not yet, and that is fine.</h2><p>${video ? 'Watch the worked examples in this lesson’s lecture, then try another question like this one.' : 'Read the worked examples in this lesson’s notes, then try another question like this one.'}</p>
             <p class="wb-acts">${video ? `<a class="pill" href="#t/${x.id}/watch" id="wb-watch">Watch the worked examples</a>` : `<a class="pill" href="#t/${x.id}/learn" id="wb-watch">Read the worked examples</a>`}<button type="button" class="pill glass" id="wb-again">Try another question</button></p>`;
           $('#wb-watch').onclick = () => { try { sessionStorage.setItem('el-vx-go', JSON.stringify({ id: x.id, ch: 'Worked examples' })); } catch (e) {} x.s = seedOf(); x.again++; save(); };
           $('#wb-again').onclick = () => { x.s = seedOf(); x.again++; save(); next(); };
@@ -228,10 +228,7 @@
     const live = getRun(), hist = EL.tests.all();
     view.innerHTML = head('Tests', 'Test yourself.', 'Choose the topics, the number of questions and how hard, and whether to race the clock. Typed answers are marked for you; written parts you mark against the mark scheme.') + body(`
       ${live ? `<div class="card tr-live"><p><b>A test is in progress.</b> ${esc(live.title)}</p><p><a class="pill" href="#test/run">Go back to it</a> <button type="button" class="ax-link dark" id="tb-drop">Abandon it</button></p></div>` : ''}
-      ${(() => { const r = lvAll()[0], run = EL.get('el-level-run', null); return `<section class="card lvx-card" aria-labelledby="lvx-h">
-        <span class="lv-ic" aria-hidden="true">20</span>
-        <div><p class="lvx-k">${r ? `Your last level: <b>${esc(r.grade)}</b> in ${esc(book(r.b).short)}` : 'Start here'}</p><h2 class="card-h" id="lvx-h">Level test: find your level in 20 questions</h2><p>The questions get harder or easier as you answer. At the end you get a rough grade, your strongest and weakest units, and the lessons to start with.</p></div>
-        <div class="lvx-go"><a class="pill big" href="${run ? '#test/level/run' : '#test/level'}">${run ? 'Resume the level test' : r ? 'Take it again' : 'Take the level test'}</a>${r ? '<a class="ax-link" href="#test/level/r/0">See your last result</a>' : ''}</div></section>`; })()}
+      <section class="card lvx-card" aria-labelledby="lvx-h"><div><h2 class="card-h" id="lvx-h">Level test</h2><p>Twenty questions that get harder or easier as you answer. At the end you get a rough grade, your strongest and weakest units, and where to start.</p></div><a class="pill" href="#test/level">${EL.get('el-level-run', null) ? 'Resume the level test' : 'Take the level test'}</a></section>
       ${paperList(cs)}
       <form class="card tbf" id="tbf" novalidate>
         <h2 class="card-h">Make a test</h2>
