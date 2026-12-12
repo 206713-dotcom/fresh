@@ -17,12 +17,13 @@
       { say: 'One newton is the resultant force that gives each kilogram an acceleration of 1 metre per second squared. Here 20 newtons on 4 kilograms is 5 for each kilogram.', note: '1 N gives 1 kg an acceleration of 1 m/s²' }
     ] },
   { after: 3, sim: 'forces', title: 'Drag grows until the forces balance', steps: [
-      { do: [{ choose: 'on' }, { set: { 'Push force': 10, 'Mass': 2 }, secs: 0 }, { press: 'Reset' }], say: 'Now air resistance is on. The same 2 kilogram trolley is pushed with 10 newtons.', note: 'Push 10 N, m = 2 kg, with air resistance' },
-      { wait: 1, say: 'Watch the red drag arrow. At first the trolley is slow and the drag is tiny, so almost all of the push is resultant force, and it speeds up quickly.', note: 'Slow → little drag → big resultant' },
-      { say: 'As it speeds up, the drag grows, so the purple resultant arrow shrinks and the speed graph bends over.', note: 'Faster → more drag → smaller resultant' },
-      { say: 'Once the drag reaches 10 newtons, equal to the push, the resultant is zero. The trolley keeps moving at a steady terminal speed, 4.5 metres per second, on the red dashed line.', note: 'Drag = push → resultant 0 → terminal speed 4.5 m/s' },
-      { say: 'Predict: with a bigger push of 20 newtons, will the terminal speed be higher or lower?', note: 'Predict: push 20 N?' },
-      { do: [{ press: 'Reset' }, { set: { 'Push force': 20 }, secs: 0 }], wait: 3, say: 'Higher. The drag now has to grow to 20 newtons before it balances the push, so the trolley must go faster first: 6.3 metres per second.', note: 'Push 20 N → terminal speed 6.3 m/s' },
-      { say: 'A falling skydiver is the same story, with her weight in place of the push: she speeds up until the drag on her equals her weight.', note: 'Skydiver: drag grows until it equals her weight' }
+      { do: [{ choose: 'on' }, { set: { 'Mass': 5 }, secs: 0 }], say: 'Now air resistance is on. The trolley has a mass of 5 kilograms, and the push is still 10 newtons.', note: 'Push 10 N · m = 5 kg · with air resistance' },
+      { say: 'Predict: with a steady push, will it keep speeding up for ever?', note: 'Predict: speed up for ever?' },
+      { do: [{ press: 'Reset' }], wait: 4, say: 'Watch the red drag arrow and the speed graph.', note: 'Watch the drag arrow and the graph' },
+      { say: 'At first the trolley was slow and the drag tiny, so nearly all the push was resultant force, and it sped up quickly. As it sped up, the drag grew, the purple resultant arrow shrank, and the graph bent over.', note: 'Faster → more drag → smaller resultant → less acceleration' },
+      { say: 'Once the drag reached 10 newtons, equal to the push, the resultant was zero. Now it moves at a steady terminal speed, 4.5 metres per second, on the red dashed line.', note: 'Drag = push → resultant 0 → terminal speed 4.5 m/s' },
+      { say: 'Predict: with twice the push, 20 newtons, will the terminal speed be higher or lower?', note: 'Predict: push 20 N?' },
+      { do: [{ press: 'Reset' }, { set: { 'Push force': 20 }, secs: 0 }], wait: 4, say: 'Higher: 6.3 metres per second. The drag now has to grow to 20 newtons before it balances the push, so the trolley must go faster first.', note: 'Push 20 N → terminal speed 6.3 m/s' },
+      { say: 'A falling skydiver is the same story, with her weight in place of the push: she speeds up until the drag on her equals her weight, then falls at a steady terminal velocity.', note: 'Skydiver: drag grows until it equals her weight' }
     ] }
 ];
