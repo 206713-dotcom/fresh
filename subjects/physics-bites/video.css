@@ -149,6 +149,32 @@
 .vc-send:disabled { opacity: .35; cursor: default; }
 .vc-send svg { width: 20px; height: 20px; }
 
+/* a demonstration: the simulation (or a moving graph) works on its own while the narrator says what to watch and why */
+.vp-layer.m-plain { padding: calc(var(--u) * 2.4) calc(var(--u) * 2.6); }
+.vs-demo { display: grid; grid-template-columns: minmax(0, 1fr) 30%; gap: calc(var(--u) * 2.4); align-items: center; height: 100%; }
+.vd-sim { min-width: 0; animation: vs-rise .6s ease both; }
+.vs-demo .sim { gap: calc(var(--u) * .7); }
+.vs-demo .sim-stage { border-radius: calc(var(--u) * 1.4); box-shadow: 0 0 0 1px rgba(164, 172, 255, .25); }
+.vs-demo .sim-read { min-height: 0; padding: 0; font-family: var(--body); font-size: calc(var(--u) * 1.45); color: #c9cdf2; }
+.vs-demo .sim-read b { color: #ffd36b; }
+.vs-demo .sim-ctrls { gap: calc(var(--u) * .3) calc(var(--u) * 1.8); padding: 0; }
+.vs-demo .sim-slider { flex: 1 1 40%; gap: calc(var(--u) * .8); font-size: calc(var(--u) * 1.3); }
+.vs-demo .sim-sl-name { color: #a9aed6; }
+.vs-demo .sim-sl-val { min-width: 0; color: #fff; }
+.vs-demo .sim-slider input { height: calc(var(--u) * 2); accent-color: #c49bff; }
+.vs-demo .sim-seg { background: rgba(255, 255, 255, .08); padding: 2px; }
+.vs-demo .sim-seg button { font-size: calc(var(--u) * 1.25); padding: calc(var(--u) * .3) calc(var(--u) * 1); color: #a9aed6; }
+.vs-demo .sim-seg button.on { background: #c49bff; color: #150c30; box-shadow: none; }
+.vs-demo .sim-btn { min-height: 0; font-size: calc(var(--u) * 1.25); padding: calc(var(--u) * .35) calc(var(--u) * 1.3); background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .22); color: #eef0ff; }
+.vs-demo .sim-btn.primary { background: #c49bff; border-color: #c49bff; color: #150c30; }
+.vd-side .kick { display: flex; align-items: center; gap: calc(var(--u) * .8); margin-bottom: calc(var(--u) * .8); }
+.vd-side .eye { width: calc(var(--u) * 1.1); height: calc(var(--u) * 1.1); border-radius: 50%; background: #ff8f8a; animation: vd-rec 1.6s ease-in-out infinite; }
+@keyframes vd-rec { 50% { opacity: .35; } }
+.vd-side h3 { font-weight: 400; font-size: calc(var(--u) * 2.3); line-height: 1.15; margin-bottom: calc(var(--u) * 1.4); }
+.vd-side ol { margin: 0; padding-left: calc(var(--u) * 2.2); display: grid; gap: calc(var(--u) * .8); font-family: var(--body); font-size: calc(var(--u) * 1.5); line-height: 1.4; }
+.vd-side li.in { color: #9fa4cf; }
+.vd-side li.now { color: #fff; }
+.vd-side li::marker { color: #c49bff; font-weight: 600; }
 @media (max-width: 960px) {
   .vp { grid-template-columns: 1fr; }
   .vp-chat { position: static; height: auto; max-height: none; }
@@ -176,5 +202,8 @@
   .vp-bar { flex-wrap: wrap; }
   .vp-track { order: -1; flex: 1 0 100%; margin: 12px 8px 10px; }
   .vp-cap { font-size: 15.5px; }
+  .vs-demo { grid-template-columns: 1fr; align-content: center; }
+  .vd-side, .vs-demo .sim-ctrls { display: none; }
+  .vs-demo .sim-read { font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
-@media (prefers-reduced-motion: reduce) { .vs .b, .vs-leg li, .vs .b b { transition: none; } .vs-eq .big.in, .vs-leg li.now .sym, .vs-ex .bulb, .vs-ex .flow::before { animation: none; } .vs-chap h2, .vs-box { animation: none; } .vs .go::after, .vs-q .ic { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .vs .b, .vs-leg li, .vs .b b { transition: none; } .vs-eq .big.in, .vs-leg li.now .sym, .vs-ex .bulb, .vs-ex .flow::before { animation: none; } .vs-chap h2, .vs-box { animation: none; } .vs .go::after, .vs-q .ic { animation: none; } .vd-sim, .vd-side .eye { animation: none; } }

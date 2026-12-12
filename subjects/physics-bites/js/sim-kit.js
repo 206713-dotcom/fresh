@@ -16,11 +16,14 @@
 
   function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 
-  PB.mountSim = function (id, host) {
+  /* opts (optional): { spec } for simulations built from a description (plot), { video: true } inside a video lesson */
+  PB.mountSim = function (id, host, opts) {
+    opts = opts || {};
     const def = defs[id];
     if (!def) { host.textContent = 'This simulation is missing.'; return () => {}; }
     host.innerHTML = '';
-    const box = el('div', 'sim');
+    const box = el('div', 'sim' + (opts.video ? ' in-video' : ''));
+    const reg = []; // the controls, so a video can move them (stop.ctl)
     const stage = el('div', 'sim-stage');
     const cv = el('canvas');
     stage.appendChild(cv);
@@ -47,6 +50,7 @@
         const show = () => { out.textContent = fmt ? fmt(+inp.value) : inp.value; };
         inp.addEventListener('input', () => { show(); needDraw = true; onInput && onInput(+inp.value); });
         row.append(name, inp, out); ctrls.appendChild(row); show();
+        reg.push({ kind: 'slider', name: label, inp });
         return { get value() { return +inp.value; }, set(v) { inp.value = v; show(); needDraw = true; } };
       },
       /* A choice between a few options, shown as a segmented button. Returns { get value, set(v) } */
@@ -60,13 +64,14 @@
         });
         function set(v) { cur = v; btns.forEach(([k, b]) => b.classList.toggle('on', k === v)); needDraw = true; }
         set(value); ctrls.appendChild(row);
+        reg.push({ kind: 'choice', btns });
         return { get value() { return cur; }, set };
       },
       /* A button. Returns the element (change its textContent if you like) */
       button(label, onClick, primary) {
         const b = el('button', 'sim-btn' + (primary ? ' primary' : ''), label); b.type = 'button';
         b.addEventListener('click', () => { needDraw = true; onClick(); });
-        ctrls.appendChild(b); return b;
+        ctrls.appendChild(b); reg.push({ kind: 'button', b }); return b;
       },
       /* The line of numbers under the picture. Pass HTML. */
       readout(html) { if (read.innerHTML !== html) read.innerHTML = html; },
@@ -118,7 +123,7 @@
       const s = cv.width / W; ctx.setTransform(s, 0, 0, s, 0, 0);
       needDraw = true;
     }
-    api = def.build(kit) || {};
+    api = def.build(kit, opts.spec) || {};
     size();
     const ro = new ResizeObserver(size); ro.observe(stage);
     const io = new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) kick(); });
@@ -138,6 +143,25 @@
     // controls ask for a redraw; poll cheaply for that while idle
     box.addEventListener('input', kick); box.addEventListener('click', kick); box.addEventListener('pointermove', kick); box.addEventListener('pointerdown', kick);
     kick();
-    return function stop() { alive = false; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener('visibilitychange', vis); };
+    const stop = function () { alive = false; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener('visibilitychange', vis); };
+    /* What a video uses to work the simulation while the narrator explains: controls are named by the start of their label
+       (sliders), an option's value or label (choices) or the start of a button's current text. Each returns false if not found. */
+    const norm = (x) => String(x).replace(/<[^>]+>/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+    const fire = (inp, v) => { inp.value = v; inp.dispatchEvent(new Event('input', { bubbles: true })); };
+    stop.ctl = {
+      set(name, v, secs) {
+        const c = reg.find((c) => c.kind === 'slider' && norm(c.name).startsWith(norm(name))); if (!c) return false;
+        const a = +c.inp.value, b = Math.max(+c.inp.min, Math.min(+c.inp.max, +v)), t0 = performance.now();
+        if (!secs || a === b) { fire(c.inp, b); return true; }
+        const f = (now) => { if (!alive) return; const u = Math.min(1, (now - t0) / (secs * 1000)), e = u < 0.5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u); fire(c.inp, a + (b - a) * e); if (u < 1) requestAnimationFrame(f); };
+        requestAnimationFrame(f); return true;
+      },
+      choose(v) { for (const c of reg) if (c.kind === 'choice') { const o = c.btns.find(([k, b]) => k === v || norm(b.textContent) === norm(v)); if (o) { o[1].click(); return true; } } return false; },
+      press(label) { const c = reg.find((c) => c.kind === 'button' && norm(c.b.textContent).startsWith(norm(label))); if (!c) return false; c.b.click(); return true; },
+      list: () => reg.map((c) => c.kind === 'slider' ? { kind: 'slider', name: norm(c.name), min: +c.inp.min, max: +c.inp.max, step: +c.inp.step, value: +c.inp.value }
+        : c.kind === 'choice' ? { kind: 'choice', options: c.btns.map(([k, b]) => [k, norm(b.textContent)]) } : { kind: 'button', text: norm(c.b.textContent) }),
+      read: () => read.textContent
+    };
+    return stop;
   };
 })();

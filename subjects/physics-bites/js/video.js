@@ -95,6 +95,7 @@
     const last = i === s.beats.length - 1;
     if (s.k === 'keys' || (s.k === 'legend' && i > 0)) return last ? 1.6 : 1.2;
     if (s.k === 'mistake' && !last) return 1.0;
+    if (s.k === 'demo') return last ? 1.4 : 1.0; // time to watch what just changed
     return last ? (PAUSE_END[s.k] != null ? PAUSE_END[s.k] : 1.0) : 0.65;
   }
 
@@ -117,6 +118,7 @@
     const chap = (title, art) => { ch++; chArt = art || (ch % 2 ? art1 : art0); chapters.push({ title, at: S.length }); };
     const add = (s) => { s.ch = ch; s.art = s.art || chArt; S.push(s); };
     const EX = ((window.PB_EX || {})[t.id] || {}).sec || [];
+    const DEMO = (window.PB_DEMO || {})[t.id] || [];
 
     /* what has been taught so far: every question asked is about words the video has already explained */
     const secTxt = (L.sec || []).map((sec, i) => [sec.h].concat(sec.p || [], sec.eq || '', sec.box || '', sec.warn || '', (EX[i] || {}).ex || [], ((EX[i] || {}).leg || []).map((g) => g.m)).join(' '));
@@ -159,6 +161,10 @@
       }
       return null;
     }
+    const demoScene = (d) => {
+      add({ k: 'demo', demo: d, beats: d.steps.map((st) => ({ html: st.note, say: st.say, do: st.do || [], wait: st.wait || 0 })) });
+      teach(...d.steps.map((st) => st.say));
+    };
     const ask = (q, lead) => { if (!q) return; add({ k: 'q', q, beats: [{ say: lead || 'Your turn. Answer in the chat.' }] }); };
     const est = () => S.reduce((a, s) => a + sceneSecs(s, 1), 0);
 
@@ -192,6 +198,8 @@
       if (sec.box) add({ k: 'box', tone: 'tip', beats: sentences(sec.box).map(balance).map((h) => ({ html: h, say: sayOf(h) })) });
       if (sec.warn) add({ k: 'box', tone: 'warn', beats: sentences(sec.warn).map(balance).map((h) => ({ html: h, say: sayOf(h) })) });
       if (i === 1 && t.sim && PB.sims[t.sim]) add({ k: 'sim', sim: t.sim, beats: [{ say: 'Now try it yourself. Play with the simulation under the video, then press continue.' }] });
+      // the idea shown working: a simulation or a moving graph, driven while the narrator explains what to watch and why
+      DEMO.filter((d) => Math.min(d.after, (L.sec || []).length - 1) === i).forEach(demoScene);
       teach(secTxt[i]);
       ask(pick({ j: i + 1, maxD: 1 }) || pick({ j: i + 1, maxD: 2 }), ['Quick check. Answer in the chat.', 'Your turn: try this one.', 'Let us check that has sunk in.', 'Pause and think. Answer in the chat.'][i % 4]);
     });
@@ -265,7 +273,7 @@
 
     plan.beats = [{ say: 'Here is the plan for this lesson.' }].concat([{ say: chapters.slice(1).map((c) => plainOf(c.title)).join('. ') + '.' }]);
     plan.list = chapters.slice(1).map((c) => c.title);
-    S.forEach((sc) => sc.beats.forEach((b, i) => { b.p = pauseFor(sc, i); }));
+    S.forEach((sc) => sc.beats.forEach((b, i) => { b.p = pauseFor(sc, i) + (b.wait || 0); }));
     rnd = Math.random;
     return { S, chapters };
   }
@@ -302,12 +310,13 @@
       case 'mistake': return `<div class="vs vs-mis"><p class="kick">Common mistake</p><p class="wrong">${s.a}</p>${B(1, s.b, 'fix', 'p')}</div>`;
       case 'keys': return `<div class="vs vs-keys"><p class="kick">Key points</p><ol start="${(s.from || 0) + 1}">${s.keys.map((h, i) => B(i + (s.lead || 0), h, '', 'li')).join('')}</ol></div>`;
       case 'q': return `<div class="vs vs-q"><span class="ic">?</span><p class="kick">${s.q.type === 'part' || s.q.type === 'written' ? 'Exam question' : 'Your turn'}</p>${s.q.stem ? `<p class="stem">${s.q.stem}</p>` : ''}<p class="qq">${s.q.html}</p><p class="go">Answer in the chat</p></div>`;
+      case 'demo': return `<div class="vs vs-demo"><div class="vd-sim"></div><div class="vd-side"><p class="kick"><span class="eye" aria-hidden="true"></span>Watch</p><h3>${s.demo.title}</h3><ol>${s.beats.map((b, i) => B(i, b.html, '', 'li')).join('')}</ol></div></div>`;
       case 'sim': return `<div class="vs vs-chap"><span>Try it yourself</span><h2>${esc(PB.sims[s.sim].title)}</h2><p class="sub">The simulation is under the video. Press continue when you are ready.</p></div>`;
       case 'end': return `<div class="vs vs-end"><p class="kick">Lesson complete</p><h2>Well done.</h2><p class="sub" id="vpEndScore"></p></div>`;
     }
     return '';
   }
-  const MODE = { title: 'full', plan: 'full', text: 'side', eq: 'side', legend: 'bg', explain: 'side', box: 'bg', derive: 'bg', try: 'bg', worked: 'bg', mistake: 'bg', keys: 'bg', q: 'bg', sim: 'full', end: 'full' };
+  const MODE = { title: 'full', plan: 'full', demo: 'plain', text: 'side', eq: 'side', legend: 'bg', explain: 'side', box: 'bg', derive: 'bg', try: 'bg', worked: 'bg', mistake: 'bg', keys: 'bg', q: 'bg', sim: 'full', end: 'full' };
 
   /* ---------- the player ---------- */
   const ICON = {
@@ -322,6 +331,14 @@
     send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
   };
 
+  // the steps of a demonstration: { set: { 'slider label': value }, secs }, { choose: 'option' }, { press: 'button text' }
+  function act(ctl, list, anim) {
+    (list || []).forEach((a) => {
+      if (a.set) Object.keys(a.set).forEach((n) => ctl.set(n, a.set[n], anim ? (a.secs != null ? a.secs : 1.2) : 0));
+      if (a.choose != null) ctl.choose(a.choose);
+      if (a.press) ctl.press(a.press);
+    });
+  }
   function mount(host, t, deps) {
     const saved = store.get('pb-vid', {}), mine = saved[t.id] || null;
     REC = null;
@@ -367,7 +384,7 @@
     const stage = $('.vp-stage'), cv = $('.vp-cv'), lay = $('.vp-layer'), cap = $('.vp-cap'), big = $('.vp-big'), fill = $('.vp-fill'), timeEl = $('.vp-time'), track = $('.vp-track');
     const log = $('.vc-log'), form = $('.vc-form'), ta = form.querySelector('textarea'), send = form.querySelector('.vc-send'), scoreEl = $('.vc-score'), under = $('.vp-under');
     const ctx = cv.getContext('2d');
-    let si = 0, bi = 0, playing = false, waiting = false, alive = true, timer = 0, dog = 0, beatT0 = 0, beatLen = 1, raf = 0, simStop = null, capOn = store.get('pb-cc', true), token = 0;
+    let si = 0, bi = 0, playing = false, waiting = false, alive = true, timer = 0, dog = 0, beatT0 = 0, beatLen = 1, raf = 0, simStop = null, demoStop = null, demoDid = -1, capOn = store.get('pb-cc', true), token = 0;
     let right = 0, asked = 0;
     if (mine && mine.si > 2 && mine.si < S.length - 1) { si = mine.si; }
     if (mine) { right = mine.right || 0; asked = mine.asked || 0; }
@@ -389,7 +406,7 @@
       const s = S[si]; let mode = s.mode || MODE[s.k] || 'bg'; if (mode === 'side' && W < 560) mode = 'bg';
       if (mode === 'side') { ctx.save(); ctx.translate(W * 0.56, H * 0.1); PB.art.paint(s.art, ctx, W * 0.41, H * 0.74, tArt); ctx.restore(); }
       else if (mode === 'full') { ctx.save(); ctx.globalAlpha = W < 560 ? 0.08 : 0.3; ctx.translate(W * 0.58, H * 0.14); PB.art.paint(s.art, ctx, W * 0.38, H * 0.72, tArt); ctx.restore(); }
-      else { ctx.save(); ctx.globalAlpha = 0.1; ctx.translate(W * 0.55, H * 0.15); PB.art.paint(s.art, ctx, W * 0.42, H * 0.7, tArt); ctx.restore(); }
+      else if (mode !== 'plain') { ctx.save(); ctx.globalAlpha = 0.1; ctx.translate(W * 0.55, H * 0.15); PB.art.paint(s.art, ctx, W * 0.42, H * 0.7, tArt); ctx.restore(); }
       // the timeline
       const into = playing && !waiting ? Math.min(1, (performance.now() - beatT0) / 1000 / beatLen) : 0;
       const at = starts[si] + S[si].beats.slice(0, bi).reduce((a, b) => a + beatSecs(b), 0) + (S[si].beats[bi] ? beatSecs(S[si].beats[bi]) * into : 0);
@@ -408,6 +425,11 @@
       lay.className = 'vp-layer m-' + (s.mode || MODE[s.k] || 'bg');
       if (s.k === 'end') { const el = lay.querySelector('#vpEndScore'); if (el) el.textContent = asked ? `You got ${right} of ${asked} questions right.` : 'Questions you answer are counted here.'; }
       if (simStop && s.k !== 'sim') { simStop(); simStop = null; under.innerHTML = ''; }
+      if (demoStop) { demoStop(); demoStop = null; }
+      if (s.k === 'demo' && PB.sims[s.demo.sim]) {
+        const el = lay.querySelector('.vd-sim'); el.addEventListener('click', (e) => e.stopPropagation()); // the video's own presses must not pause it
+        demoStop = PB.mountSim(s.demo.sim, el, { spec: s.demo.spec, video: true }); demoDid = -1;
+      }
       if (s.k === 'sim' && !simStop) {
         under.innerHTML = `<div class="sim-card card"><h2>${esc(PB.sims[s.sim].title)}</h2><p class="sim-try">Try this: ${esc(PB.sims[s.sim].try)}</p><div class="vp-simhost"></div></div>`;
         simStop = PB.mountSim(s.sim, under.querySelector('.vp-simhost'));
@@ -422,9 +444,11 @@
       clearTimeout(timer); clearTimeout(dog);
       const s = S[si], b = s.beats[bi]; if (!b) return endScene();
       reveal(bi);
+      // a demonstration: do what each sentence describes (anything skipped over is done at once)
+      if (s.k === 'demo' && demoStop) { for (let j = demoDid + 1; j <= bi; j++) act(demoStop.ctl, s.beats[j].do, j === bi); demoDid = Math.max(demoDid, bi); }
       const my = ++token;
       beatLen = beatSecs(b); beatT0 = performance.now();
-      const shown = b.html ? plainOf(b.html) : b.say;
+      const shown = b.html && s.k !== 'demo' ? plainOf(b.html) : b.say;
       capChunks = chunks(shown); capBoundary = -1; cap.textContent = capChunks[0] || '';
       const next = () => { if (my !== token || !playing) return; clearTimeout(dog); timer = setTimeout(() => { if (my !== token || !playing) return; bi++; if (bi < s.beats.length) runBeat(); else endScene(); }, ((b.p != null ? b.p : 0.3) * 1000) / (VO.rate || 1)); };
       const clip = REC && VO.on && REC.m[sayKey(b.say || '')];
@@ -587,7 +611,7 @@
     if (si > 0) { const m = bot(`<p>Welcome back. You stopped at ${fmtT(starts[si])}.</p>`); const b = document.createElement('button'); b.type = 'button'; b.className = 'vc-skip'; b.textContent = 'Start from the beginning instead'; b.addEventListener('click', () => { b.remove(); jump(0); }); m.appendChild(b); }
     else bot(`<p>Hi! I will ask you <b>${nQ} questions</b> as the video goes. The video waits for your answer.</p><p>Press play to start.</p>`);
 
-    return function stop() { alive = false; pause(); if (aud) { aud.removeAttribute('src'); aud.load(); } token++; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener('visibilitychange', onVis); if (simStop) simStop(); };
+    return function stop() { alive = false; pause(); if (aud) { aud.removeAttribute('src'); aud.load(); } token++; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener('visibilitychange', onVis); if (simStop) simStop(); if (demoStop) demoStop(); };
   }
 
   // how long a topic's video is, before it is built (for lists): about 30 minutes
