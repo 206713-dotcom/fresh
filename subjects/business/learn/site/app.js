@@ -235,7 +235,7 @@
     host.addEventListener('click', e => {
       const lab = e.target.closest('[data-lab]'); if (lab) { labAt = +lab.dataset.lab; Models.clear(); labMount(); return; }
       const hm = e.target.closest('[data-hm]'); if (hm) { if (hm.dataset.hm === 'q') hmQuestion(); else if (hm.dataset.hm === 'w') hmWritten(); else if (hm.dataset.hm === 's') { sheetAt++; sheetMount(); } else hmTerm(); return; }
-      const o = e.target.closest('[data-hmo]'); if (o && hmQ) { const q = hmQ, pick = +o.dataset.hmo; markOpts($('#hmQ'), q, pick); }
+      const o = e.target.closest('[data-hmo]'); if (o && hmQ) { const q = hmQ, pick = +o.dataset.hmo; markOpts($('#hmQ'), q, pick, 'home'); }
     });
     $('#hmPractice').insertAdjacentHTML('beforebegin', BizPractice.panelHtml()); BizPractice.mountPanel($('.hm-practice')); hmWritten();
     /* Boot stays light: the MCQ bank and both video catalogues are only fetched
@@ -279,10 +279,10 @@
     show();
   }
   const mcqHtml = qs => qs.map(q => `<div class="q" data-qid="${esc(q.id)}"><div class="q-top"><p>${esc(q.q)}</p><i>1 mark</i></div><div class="opts">${q.options.map((o, k) => `<button type="button" data-o="${k}"><i class="optk">${q.keys[k]}</i>${esc(o)}</button>`).join('')}</div><div class="fb" hidden></div></div>`).join('');
-  function markOpts(qEl, q, pick) {
+  function markOpts(qEl, q, pick, source) {
     /* Shared by the home question ([data-hmo]), the quick quiz ([data-o]) and
-       the lesson quiz ([data-o]) — one mastery record per answer. */
-    const ok = pick === q.answer; mRecord(q.id, ok); stats.c++; if (ok) stats.cr++; store.set('biz.stats', stats);
+       the lesson quiz ([data-o]) — one mastery record and one ledger entry per answer. */
+    const ok = pick === q.answer; mRecord(q.id, ok); if (window.BizMcq) window.BizMcq.record({ correct: ok, source: source || 'quiz', qid: q.id }); stats.c++; if (ok) stats.cr++; store.set('biz.stats', stats);
     $$('.opts button', qEl).forEach((b, k) => { b.disabled = true; if (k === q.answer) b.classList.add('is-right'); else if (k === pick) b.classList.add('is-wrong'); });
     const fb = $('.fb', qEl); fb.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'no');
     fb.innerHTML = `<b>${ok ? 'Correct.' : 'Not quite.'}</b> ${!ok && q.wrong[q.keys[pick]] ? esc(q.wrong[q.keys[pick]]) + ' ' : ''}${esc(q.why)}`;
@@ -644,7 +644,7 @@
     const make = () => { $('#qzBox').innerHTML = '<p class="def-wait">Choosing questions…</p>'; loadSection(SECS[s].n).then(all => { Q = seeded(mFilter(all), Date.now() % 100000).slice(0, 10); right = n = 0; $('#qzScore').textContent = ''; $('#qzBox').innerHTML = mcqHtml(Q) + mNote(); }).catch(() => { $('#qzBox').innerHTML = '<p class="def-wait">The questions did not load.</p>' + mNote(); }); };
     $('#qzCh').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; s = +b.dataset.v; store.set('biz.qz', s); $$('#qzCh button').forEach(x => x.classList.toggle('is-on', x === b)); make(); });
     $('#qzNew').addEventListener('click', make);
-    $('#qzBox').addEventListener('click', e => { const o = e.target.closest('[data-o]'), qEl = e.target.closest('.q'); if (!o || !qEl || o.disabled) return; const q = Q.find(x => x.id === qEl.dataset.qid); n++; if (markOpts(qEl, q, +o.dataset.o)) right++; $('#qzScore').innerHTML = `<b>${right}</b> / ${n}${n === Q.length ? ` · ${Math.round(right / n * 100)}%` : ''}`; });
+    $('#qzBox').addEventListener('click', e => { const o = e.target.closest('[data-o]'), qEl = e.target.closest('.q'); if (!o || !qEl || o.disabled) return; const q = Q.find(x => x.id === qEl.dataset.qid); n++; if (markOpts(qEl, q, +o.dataset.o, 'quiz')) right++; $('#qzScore').innerHTML = `<b>${right}</b> / ${n}${n === Q.length ? ` · ${Math.round(right / n * 100)}%` : ''}`; });
     make();
   }
   function vRecord() {
@@ -675,7 +675,7 @@
     const jump = e.target.closest('[data-jump]'); if (jump) { e.preventDefault(); const t = document.getElementById(jump.dataset.jump); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     const pru = e.target.closest('[data-prunit]'); if (pru) { const P = store.get('biz.pr', {}); P.unit = pru.dataset.prunit; P.q = ''; store.set('biz.pr', P); }
     if (e.target.closest('[data-more]')) { moreQs(); return; }
-    const o = e.target.closest('#lessonQuiz [data-o]'); if (o && CUR && !o.disabled) { const qEl = o.closest('.q'), q = CUR.qs.find(x => x.id === qEl.dataset.qid); if (q) markOpts(qEl, q, +o.dataset.o); return; }
+    const o = e.target.closest('#lessonQuiz [data-o]'); if (o && CUR && !o.disabled) { const qEl = o.closest('.q'), q = CUR.qs.find(x => x.id === qEl.dataset.qid); if (q) markOpts(qEl, q, +o.dataset.o, 'lesson'); return; }
     const pr = e.target.closest('[data-pro]'); if (pr && CUR && !pr.disabled) { const p = CUR.L.raw.practice, box = pr.closest('.practice'), pick = +pr.dataset.pro, ok = pick === p.correctIndex; $$('[data-pro]', box).forEach((b, k) => { b.disabled = true; if (k === p.correctIndex) b.classList.add('is-right'); else if (k === pick) b.classList.add('is-wrong'); }); const fb = $('.fb', box); fb.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.innerHTML = `<b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(p.explanation)}`; $('.pr-model', box).hidden = false; if (ok) points(3, 'Correct practice answer', 'biz-practice:' + CUR.L.id); return; }
     const act = e.target.closest('[data-act="done"]'); if (act && CUR) { const id = CUR.L.id; if (done.has(id)) done.delete(id); else done.add(id); store.set('biz.done', [...done]); const on = done.has(id); if (on) points(10, 'Lesson completed', 'biz-lesson:' + id); act.textContent = on ? 'Done ✓ (undo)' : 'Mark as done'; act.classList.toggle('ghost', on); act.previousElementSibling.textContent = on ? 'You have finished this lesson.' : 'Read it, tried the questions, understood it?'; $$('.rail.side a').forEach(a => { if (a.getAttribute('href') === '#' + id) a.classList.toggle('is-done', on); }); }
   });

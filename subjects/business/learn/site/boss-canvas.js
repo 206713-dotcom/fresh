@@ -682,20 +682,26 @@
       for (id in raw) {
         if (!has(raw, id)) continue;
         var v = raw[id] || {};
-        map[id] = {
+        var e = {
           id: id,
           correctDates: Array.isArray(v.correctDates) ? v.correctDates : [],
           missedAt: typeof v.missedAt === 'number' ? v.missedAt : now()
         };
+        if (v.source) e.source = v.source;
+        if (v.sources && typeof v.sources === 'object') e.sources = v.sources;
+        map[id] = e;
       }
     }
     return map;
   }
   function writeWrong(map) { writeMap(WRONG_KEY, map); }
   function resetWrongProgress(id) {
-    var map = readWrong();
-    if (!map[id]) return;
-    map[id] = { id: id, correctDates: [], missedAt: now() };
+    var map = readWrong(), old = map[id];
+    if (!old) return;
+    var e = { id: id, correctDates: [], missedAt: now() };
+    if (old.source) e.source = old.source;
+    if (old.sources) e.sources = old.sources;
+    map[id] = e;
     writeWrong(map);
   }
   function recordWrongCorrect(id) {
@@ -2932,9 +2938,7 @@
     /* When the player picked a wrong option, explain that option specifically. */
     var wrongReason = (!correct && idx >= 0 && q.reasons && q.reasons[idx]) ? q.reasons[idx] : '';
 
-    bumpCompleted();
     if (correct) {
-      bumpCorrect();
       recordBossHit(q.id);
       recordWrongCorrect(q.id);
     } else {
@@ -2947,7 +2951,8 @@
         correctReason: q.reason, difficulty: q.difficulty
       });
     }
-    bumpAccuracy(correct);
+    if (window.BizMcq) window.BizMcq.record({ correct: correct, source: 'boss', qid: q.id });
+    else { bumpCompleted(); if (correct) bumpCorrect(); bumpAccuracy(correct); }
     g.selected = idx;
 
     if (g.state === 'revive') {

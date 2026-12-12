@@ -69,12 +69,14 @@
     ["economics", "Economics", "economics.html#practice", "Answer a practice question"],
     ["business-studies", "Business Studies", "business.html?open=checklist", "Rate a checklist item", "Business"],
     ["sat", "SAT", "sat/", "Answer an SAT practice question", "Digital SAT"],
+    ["five-in-a-row", "Five in a Row", "https://junyi-chai.github.io/fresh-extracurricular/five-in-a-row/puzzles/", "Solve a Five in a Row puzzle"],
     ["beyond", "Beyond", "../beyond/", "Answer a question or finish a lecture in Beyond", "Fresh Beyond"],
   ];
   const subjectIds = new Map();
   for (const [id, name, url, activity, ...aliases] of subjects) {
     for (const alias of [id, name, ...aliases]) subjectIds.set(alias, id);
   }
+  const walletOnly = document.documentElement?.dataset?.gisPointsMode === "wallet-only";
 
   function recordSubject(totals, subject, amount) {
     const id = subjectIds.get(subject);
@@ -243,6 +245,19 @@
     if (event.key === key || event.key === null) window.dispatchEvent(new Event(changeEvent));
   });
 
+  function mountWalletOnly() {
+    const link = document.querySelector("[data-gisp-wallet-link]");
+    const balance = document.querySelector("[data-gisp-wallet-balance]");
+    if (!link || !balance) return;
+    link.href = new URL("points.html", home).href;
+    const render = () => {
+      balance.textContent = format.format(readWallet().balance);
+      link.hidden = false;
+    };
+    window.addEventListener(changeEvent, render);
+    render();
+  }
+
   function mount() {
     let button = document.querySelector("[data-gis-points-trigger]");
     if (!button) {
@@ -320,7 +335,10 @@
       const subject = document.createElement("th");
       subject.scope = "row";
       const link = document.createElement("a");
-      link.href = new URL("subjects/" + url, home);
+      const target = id === "five-in-a-row" && ["localhost", "127.0.0.1"].includes(location.hostname)
+        ? "/five-in-a-row/puzzles/"
+        : id === "five-in-a-row" ? url : "subjects/" + url;
+      link.href = new URL(target, home).href;
       link.textContent = name;
       link.addEventListener("click", () => dialog.close());
       const hint = document.createElement("small");
@@ -411,13 +429,14 @@
   }
 
   /* Freshly, the site helper, lives in freshly/ beside this file. It is not added inside frames. */
-  if (window.top === window && !document.getElementById("freshly-boot")) {
+  if (!walletOnly && window.top === window && !document.getElementById("freshly-boot")) {
     const helper = document.createElement("script");
     helper.id = "freshly-boot";
     helper.src = new URL("freshly/freshly.js?v=12", home).href;
     (document.head || document.documentElement).append(helper);
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, {once: true});
-  else mount();
+  const initialize = walletOnly ? mountWalletOnly : mount;
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initialize, {once: true});
+  else initialize();
 })();

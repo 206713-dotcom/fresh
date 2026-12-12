@@ -19,6 +19,7 @@ Keep chemistry and biology terms in English.
 - MP3s never go in this repo. They live in github.com/Junyi-chai/fresh-media at the same path they would have here, and code loads them from https://junyi-chai.github.io/fresh-media/<path>. Timing and caption files (JSON, VTT) stay here.
 - Performance matters. Pages must not lag; prefer lighter effects over heavier ones.
 - Keep added features tidy and simple enough for anyone. No clutter.
+- The Planner follows the subjects. When you change a subject's topics, lessons, page addresses or saved progress, update the Planner in the same change, without being asked. How, and the check to run before pushing: @AGENTS.md
 
 ## Sections
 
