@@ -56,14 +56,18 @@
 .vs-leg .big { display: inline-block; font-size: calc(var(--u) * 2.8); line-height: 1.5; color: #fff; padding: calc(var(--u) * 1) calc(var(--u) * 2.2); border-radius: calc(var(--u) * 1.2); background: rgba(255, 255, 255, .06); margin-bottom: calc(var(--u) * 2); }
 .vs-leg .big .q2 { display: inline-block; width: calc(var(--u) * 2.4); }
 .vs-leg ul { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(var(--u) * .7); max-width: 92%; }
-.vs-leg li { display: grid; grid-template-columns: calc(var(--u) * 6) 1fr auto; align-items: center; gap: calc(var(--u) * 1.6); padding: calc(var(--u) * .55) calc(var(--u) * 1.2); border-radius: calc(var(--u) * 1); font-family: var(--body); font-size: calc(var(--u) * 2.15); line-height: 1.35; color: #a9aed6; transform: translateX(calc(var(--u) * -2)); transition: opacity .45s ease, transform .45s ease, background .3s, color .3s; }
+.vs-leg li { display: grid; grid-template-columns: minmax(calc(var(--u) * 6), max-content) 1fr auto; align-items: center; gap: calc(var(--u) * 1.6); padding: calc(var(--u) * .55) calc(var(--u) * 1.2); border-radius: calc(var(--u) * 1); font-family: var(--body); font-size: calc(var(--u) * 2.15); line-height: 1.35; color: #a9aed6; transform: translateX(calc(var(--u) * -2)); transition: opacity .45s ease, transform .45s ease, background .3s, color .3s; }
 .vs-leg li.in { transform: none; }
 .vs-leg li.now { background: rgba(195, 173, 255, .13); color: #fff; }
-.vs-leg .sym { text-align: center; padding: calc(var(--u) * .35) calc(var(--u) * .8); border-radius: calc(var(--u) * .8); background: var(--c, #c3adff); color: #150c30; font-weight: 600; font-size: calc(var(--u) * 2.3); }
+.vs-leg .sym { white-space: nowrap; text-align: center; padding: calc(var(--u) * .35) calc(var(--u) * .8); border-radius: calc(var(--u) * .8); background: var(--c, #c3adff); color: #150c30; font-weight: 600; font-size: calc(var(--u) * 2.3); }
 .vs-leg li.now .sym { animation: vs-pop .5s ease; }
 @keyframes vs-pop { 40% { transform: scale(1.14); } }
 .vs-leg li:nth-child(7n+2) { --c: #7fb4ff; } .vs-leg li:nth-child(7n+3) { --c: #86e3b6; } .vs-leg li:nth-child(7n+4) { --c: #ffb86b; }
 .vs-leg li:nth-child(7n+5) { --c: #ff8f8a; } .vs-leg li:nth-child(7n+6) { --c: #5fd6c8; } .vs-leg li:nth-child(7n) { --c: #ffd36b; }
+.vs-leg.many .big { font-size: calc(var(--u) * 2.3); margin-bottom: calc(var(--u) * 1.2); padding: calc(var(--u) * .6) calc(var(--u) * 1.6); }
+.vs-leg.many ul { gap: calc(var(--u) * .3); }
+.vs-leg.many li { font-size: calc(var(--u) * 1.95); padding: calc(var(--u) * .35) calc(var(--u) * 1.1); }
+.vs-leg.many .sym { font-size: calc(var(--u) * 2); }
 .vs-leg .unit { font-size: calc(var(--u) * 1.75); color: #86e3b6; border: 1px solid rgba(134, 227, 182, .4); border-radius: 999px; padding: calc(var(--u) * .2) calc(var(--u) * 1.2); white-space: nowrap; }
 /* in other words: a plainer explanation, sentence by sentence */
 .vs-ex .kick { color: #86e3b6; display: flex; align-items: center; gap: calc(var(--u) * 1); }
@@ -159,11 +163,11 @@
   .vs-text .flow { font-size: max(12.5px, calc(var(--u) * 3.6)) !important; }
   .vs-text .flow, .vs-box p, .vs-der .say, .vs-work ol, .vs-keys ol, .vs-try .wq, .vs-q .qq { font-size: max(11.5px, calc(var(--u) * 2.9)); }
   .vs-title h2 { font-size: calc(var(--u) * 7.4); } .vs-title .sub { display: none; }
-  .vs-ex .flow p:not(.now) { display: none; }
+  .vs-ex .flow p:not(.now), .vs-box p .b:not(.now) { display: none; }
   .vs-ex .flow p { font-size: max(12.5px, calc(var(--u) * 3.4)); }
   .vs-leg .big { display: none; }
   .vs-leg ul { max-width: none; gap: calc(var(--u) * .4); }
-  .vs-leg li { font-size: max(11.5px, calc(var(--u) * 2.7)); grid-template-columns: calc(var(--u) * 7.5) 1fr auto; padding: calc(var(--u) * .4) calc(var(--u) * 1); }
+  .vs-leg li { font-size: max(11.5px, calc(var(--u) * 2.7)); grid-template-columns: minmax(calc(var(--u) * 7.5), max-content) 1fr auto; padding: calc(var(--u) * .4) calc(var(--u) * 1); }
   .vs-leg .sym { font-size: max(11.5px, calc(var(--u) * 2.8)); }
   .vs-leg .unit { font-size: max(10px, calc(var(--u) * 2.2)); }
   .vs .kick { font-size: max(10px, calc(var(--u) * 2)); }

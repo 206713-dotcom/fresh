@@ -72,7 +72,7 @@
 
   /* ---------- building the video ---------- */
   // the picture beside a section follows what it is about (first match wins; otherwise the topic's own)
-  const ART_WORDS = [['hooke|spring constant|extension|elastic', 'spring'], ['pendulum|simple harmonic|oscillat|amplitude', 'shm'], ['spring', 'spring'], ['lens|focal|magnif', 'lens'],
+  const ART_WORDS = [['renewable|fossil fuel|power station|energy resource', 'resources'], ['hooke|spring constant|extension|elastic', 'spring'], ['pendulum|simple harmonic|oscillat|amplitude', 'shm'], ['spring', 'spring'], ['lens|focal|magnif', 'lens'],
     ['refract|snell|critical angle|total internal|optical fibre', 'refract'], ['interfer|double.slit|diffraction|grating|coherent|path difference', 'interf'], ['doppler|redshift|siren', 'doppler'],
     ['photon|photoelectric|work function|threshold frequency', 'photon'], ['energy level|spectrum|spectral|emission line|absorption line', 'levels'],
     ['nucle|decay|half.life|radioactiv|isotope|alpha|beta|gamma ray|fission|fusion', 'decay'], ['quark|lepton|hadron|baryon|meson', 'quarks'],
@@ -84,6 +84,8 @@
     ['circular|centripetal|around a circle|radian', 'circle'], ['projectile|thrown|launched|trajectory', 'projectile'], ['wave|wavelength|frequency|sound|ultrasound|string|resonan', 'wave'],
     ['vector|component|resolv|relative velocity|frame', 'vectors'], ['stress|strain|young modulus|material|wire', 'material'], ['energy|work done|power|efficien|kinetic|potential energy', 'energy'],
     ['velocity|accelerat|speed|motion|displacement|suvat|graph', 'motion'], ['force|newton|momentum|collision|impulse|friction|weight|mass', 'forces']].map(([w, a]) => [new RegExp('\\b(' + w + ')', 'i'), a]);
+  // a very long sentence (a list run together with semicolons) is shown and read in parts
+  const longSplit = (h) => { if (plainOf(h).length < 240 || !/;\s/.test(h)) return [h]; const out = []; let cur = ''; h.split(/(?<=;)\s+/).forEach((x) => { if (cur && plainOf(cur + ' ' + x).length > 200) { out.push(cur); cur = x; } else cur = cur ? cur + ' ' + x : x; }); if (cur) out.push(cur); return out.map(balance); };
   function artFor(text, dflt) { const p = String(text).replace(/<[^>]+>/g, ' '); for (const [re, a] of ART_WORDS) if (re.test(p) && PB.art.names.includes(a)) return a; return dflt; }
   // a symbol as the voice should read it ("a" alone would be read as the word "a")
   const symSay = (html) => { const v = sayOf(html).trim(); return ({ a: 'ay', A: 'capital ay' })[v] || v; };
@@ -135,9 +137,12 @@
       const xs = EX[i] || {};
       chap(sec.h, null, artFor([sec.h].concat(sec.p || [], xs.ex || []).join(' '), i % 2 ? art1 : art0));
       (sec.p || []).forEach((p) => {
-        const ss = sentences(p);
-        for (let j = 0; j < ss.length; j += 4) {
-          const part = ss.slice(j, j + 4).map(balance);
+        const ss = [].concat(...sentences(p).map(longSplit));
+        // up to four sentences on a screen, and no more than fits beside the picture
+        const parts = [[]]; let len = 0;
+        ss.forEach((h) => { const n = plainOf(h).length; const cur = parts[parts.length - 1]; if (cur.length && (cur.length === 4 || len + n > 430)) { parts.push([]); len = 0; } parts[parts.length - 1].push(h); len += n; });
+        for (const pt of parts) {
+          const part = pt.map(balance);
           add({ k: 'text', head: sec.h, beats: part.map((h) => ({ html: h, say: sayOf(h) })) });
         }
       });
@@ -147,8 +152,8 @@
         beats: [{ say: 'Here is what each letter stands for.' }].concat(xs.leg.map((g) => ({ html: `${g.s} is ${g.m}${g.u ? ', in ' + g.u : ''}.`, say: symSay(g.s) + ' is ' + sayOf(g.m) + (g.us ? ', measured in ' + g.us : '') + '.' }))) });
       // the same idea again, in plainer and more specific words
       if ((xs.ex || []).length) add({ k: 'explain', head: sec.h, mode: xs.ex.reduce((a, h) => a + plainOf(h).length, 0) > 300 ? 'bg' : 'side', beats: [{ say: 'In other words.' }].concat(xs.ex.map((h) => ({ html: h, say: sayOf(h) }))) });
-      if (sec.box) add({ k: 'box', tone: 'tip', html: sec.box, beats: sentences(sec.box).map((h) => ({ say: sayOf(h) })) });
-      if (sec.warn) add({ k: 'box', tone: 'warn', html: sec.warn, beats: sentences(sec.warn).map((h) => ({ say: sayOf(h) })) });
+      if (sec.box) add({ k: 'box', tone: 'tip', beats: sentences(sec.box).map(balance).map((h) => ({ html: h, say: sayOf(h) })) });
+      if (sec.warn) add({ k: 'box', tone: 'warn', beats: sentences(sec.warn).map(balance).map((h) => ({ html: h, say: sayOf(h) })) });
       if (i === 1 && t.sim && PB.sims[t.sim]) add({ k: 'sim', sim: t.sim, beats: [{ say: 'Now try it yourself. Play with the simulation under the video, then press continue.' }] });
       ask(nextQ(Math.min(3, 1 + Math.floor(i / 2))), ['Quick check. Answer in the chat.', 'Your turn: try this one.', 'Let us check that has sunk in.', 'Pause and think. Answer in the chat.'][i % 4]);
     });
@@ -246,9 +251,9 @@
       case 'chap': return `<div class="vs vs-chap"><span>Part ${s.n}</span><h2>${s.title}</h2></div>`;
       case 'text': return `<div class="vs vs-text"><p class="kick">${s.head}</p><p class="flow">${s.beats.map((b, i) => B(i, b.html, '', 'span')).join(' ')}</p></div>`;
       case 'eq': return `<div class="vs vs-eq"><p class="kick">${s.head}</p>${B(1, s.eq, 'big m')}</div>`;
-      case 'legend': return `<div class="vs vs-leg"><p class="kick">${s.head} · what the letters mean</p><div class="m big">${s.eq}</div><ul>${s.leg.map((g, i) => `<li class="b" data-b="${i + 1}"><span class="sym m">${g.s}</span><span class="mean">${g.m}</span>${g.u ? `<span class="unit">${g.u}</span>` : ''}</li>`).join('')}</ul></div>`;
+      case 'legend': return `<div class="vs vs-leg${s.leg.length > 5 ? ' many' : ''}"><p class="kick">${s.head} · what the letters mean</p><div class="m big">${s.eq}</div><ul>${s.leg.map((g, i) => `<li class="b" data-b="${i + 1}"><span class="sym m">${g.s}</span><span class="mean">${g.m}</span>${g.u ? `<span class="unit">${g.u}</span>` : ''}</li>`).join('')}</ul></div>`;
       case 'explain': return `<div class="vs vs-ex"><p class="kick"><span class="bulb" aria-hidden="true"></span>In other words</p><div class="flow">${s.beats.slice(1).map((b, i) => B(i + 1, b.html, '', 'p')).join('')}</div></div>`;
-      case 'box': return `<div class="vs vs-box ${s.tone}"><span class="ic">${s.tone === 'warn' ? '!' : '★'}</span><p>${s.html}</p></div>`;
+      case 'box': return `<div class="vs vs-box ${s.tone}"><span class="ic">${s.tone === 'warn' ? '!' : '★'}</span><p>${s.beats.map((b, i) => B(i, b.html, 'in', 'span')).join(' ')}</p></div>`;
       case 'derive': return `<div class="vs vs-der"><p class="kick">Derivation · step ${s.i + 1} of ${s.n}</p>${B(0, s.d.say, 'say', 'p')}${s.d.eq ? B(1, s.d.eq, 'big m') : ''}${s.d.why ? B(s.d.eq ? 2 : 1, s.d.why, 'why', 'p') : ''}</div>`;
       case 'try': return `<div class="vs vs-try"><p class="kick">Try it first</p><p class="wq">${s.q.html}</p><p class="go">Work it out, then answer in the chat</p></div>`;
       case 'worked': { const o = s.w.cont ? 0 : 1; return `<div class="vs vs-work"><p class="kick">Worked example${s.w.cont ? ', continued' : ''}</p>${s.w.cont ? '' : `<p class="wq">${s.w.q}</p>`}<ol start="${(s.w.from || 0) + 1}">${s.w.steps.map((h, i) => B(i + o, h, '', 'li')).join('')}</ol>${s.w.ans ? B(s.w.steps.length + o, 'Answer: ' + s.w.ans, 'wa', 'p') : ''}</div>`; }
