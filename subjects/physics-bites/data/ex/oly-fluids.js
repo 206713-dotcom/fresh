@@ -19,7 +19,7 @@
   ] },
   { ex: [
     'Spin a bucket of radius 15 cm at 2 turns per second, so ω is 12.6 rad/s. The edge then stands 18 cm above the centre: the middle drops 9 cm below the original level and the rim rises 9 cm above it.',
-    'A liquid mirror with a focal length of 3.0 m needs ω² = <i>g</i>/2<i>f</i>, about 1.28 rad/s, only 12 turns a minute. A paraboloid <i>z</i> = <i>r</i>²/4<i>f</i> focuses parallel light perfectly, and the spin makes exactly that shape.',
+    'A liquid mirror with a focal length of 3.0 m needs ω = √(<i>g</i>/2<i>f</i>), about 1.28 rad/s, only 12 turns a minute. A paraboloid <i>z</i> = <i>r</i>²/4<i>f</i> focuses parallel light perfectly, and the spin makes exactly that shape.',
     'The equal drop and rise come from fixed volume: the paraboloid below the old level holds exactly the water pushed up near the rim.'
   ], leg: [
     { s: '<i>z</i>', m: 'the height of the surface above its lowest point', u: 'm', us: 'metres' },
@@ -67,7 +67,7 @@
   ] },
   { ex: [
     'A steel ball of radius 1.0 mm, density 7800 kg/m³, falls through glycerol of density 1260 kg/m³ and viscosity 1.41 Pa s. Stokes gives a terminal speed of about 1.0 cm/s, and the Reynolds number is then about 0.02, so the law is trustworthy.',
-    'Try the same formula on a raindrop of radius 1.0 mm in air and it predicts about 120 m/s. The Reynolds number would be in the thousands, so Stokes’ law fails completely; real drops of that size fall at about 6.5 m/s.',
+    'Try the same formula on a raindrop of radius 1.0 mm in air and it predicts about 120 m/s. The Reynolds number would be about 16 000, so Stokes’ law fails completely; real drops of that size fall at about 6.5 m/s.',
     'So always find the terminal speed, then check the Reynolds number with it, before you believe the answer.'
   ], leg: [
     { s: '<i>v</i><sub>t</sub>', m: 'the terminal velocity', u: 'm/s', us: 'metres per second' },

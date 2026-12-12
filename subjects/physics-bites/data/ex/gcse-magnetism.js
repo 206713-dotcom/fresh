@@ -38,7 +38,7 @@
     'The coil coasts past that upright position, and that is exactly where the commutator swaps the current, so the forces keep turning it the same way.'
   ] },
   { ex: [
-    'Play a 440 Hz note and the current changes direction back and forth 440 times a second, so the cone moves out and back 440 times a second and sends out a sound wave of that frequency.',
+    'Play a 440 Hz note and the current swings back and forth 440 times a second, so the cone moves out and back 440 times a second and sends out a sound wave of that frequency.',
     'A louder sound means a bigger current, a bigger force and a bigger movement of the cone. The magnet stays still; it is the coil and cone that move.',
     'If you hold a small motor so it cannot turn, the current rises and it gets hot, because a coil that is not spinning makes no back-e.m.f. to hold the current down.'
   ] }

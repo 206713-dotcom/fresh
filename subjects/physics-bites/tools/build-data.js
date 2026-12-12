@@ -184,6 +184,10 @@ for (const stage of ['gcse', 'alevel']) for (const id of ORDER[stage]) {
 
 const head = '/* Physics Bites: made by tools/build-data.js from Twistor (subjects/physics/js). Do not edit by hand. */\n';
 fs.mkdirSync(OUT, { recursive: true });
+// slips in the source text, put right here (Twistor itself is left as it is)
+const FIXES = [[/mains electricity in the UK reverses 50 times a second \(50 Hz\)/g, 'mains electricity in the UK goes through 50 cycles a second (50 Hz), so it reverses direction 100 times a second'],
+  [/mains electricity in the UK reverses 50 times a second, a frequency of 50 Hz/g, 'mains electricity in the UK goes through 50 cycles a second, a frequency of 50 Hz, so it reverses direction 100 times a second']];
+{ const write = fs.writeFileSync; fs.writeFileSync = (f, d, ...r) => write(f, typeof d === 'string' ? FIXES.reduce((a, [x, y]) => a.replace(x, y), d) : d, ...r); }
 fs.writeFileSync(path.join(OUT, 'index.js'), head + 'window.PB_INDEX = ' + JSON.stringify(index) + ';\n');
 for (const st of ['gcse', 'alevel']) fs.writeFileSync(path.join(OUT, st + '.js'), head + `(window.PB_DATA = window.PB_DATA || {})['${st}'] = ` + JSON.stringify(content[st]) + ';\n');
 // questions are drawn one at a time, so none may lean on the one before it
