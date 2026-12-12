@@ -182,6 +182,7 @@
           <p class="hm-sub">Choose your course. Every lesson has a lecture, notes with worked examples, and practice that never runs out.</p>
           ${chosen && EL.backLeft() ? (() => { const n = EL.backLeft(); return `<a class="resume wb-go" href="#back"><span class="resume-b"><span class="resume-k">Welcome back</span><span class="resume-t">${n} question${n === 1 ? '' : 's'} on lessons you studied before. Answer from memory first.</span></span>${chev}</a>`; })() : ''}
           ${chosen ? todayHtml() : `<div class="choose"><p class="choose-t">Start by choosing your courses.</p><p class="choose-s">IGCSE, Add Maths, A Level, Further, or any mix. It is saved in this browser, and you can change it any time.</p><a class="pill" href="#courses">Choose my courses</a></div>`}
+          ${chosen ? levelHome() : ''}
           ${last ? `<a class="resume" href="#t/${last.id}"><span class="resume-b"><span class="resume-k">Continue where you left off</span><span class="resume-t">${esc(book(last.b).short)}, lesson ${EL.num(last.id)}: ${esc(last.title)}</span></span>${chev}</a>` : ''}
           <div class="courses${shown.length < 3 ? ' few' : ''}">${shown.map((b) => { const c = counts(b.id), n = nextIn(b.id); return `
             <a class="cc" href="#book/${b.id}">
@@ -703,6 +704,14 @@
       });
   }
 
+  /* the Level test, offered plainly on the home page: take it, resume it, or see the last grade and take it again */
+  function levelHome() {
+    const run = EL.get('el-level-run', null), all = EL.get('el-level', []), r = all[0], bk = (b) => (b && EL.books.some((x) => x.id === b) ? book(b).short : '');
+    const [k, t, go, href] = run && run.resp ? ['Level test paused', `Question ${run.resp.length + 1} of 20${run.b ? ' in ' + esc(bk(run.b)) : ''}. Your answers so far are kept.`, 'Resume', '#test/level/run']
+      : r ? [`Your level: ${esc(r.grade)}`, `${esc(bk(r.b))}, likely between ${esc(r.lo)} and ${esc(r.hi)}. Take it again to see how far you have come.`, 'Take it again', '#test/level']
+      : ['Find your level', 'Twenty questions that adapt to you. You get a rough grade, your strongest and weakest units, and where to start.', 'Take the level test', '#test/level'];
+    return `<a class="lv-home" href="${href}"><span class="lv-ic" aria-hidden="true">20</span><span class="lv-b"><span class="lv-k">${k}</span><span class="lv-t">${t}</span></span><span class="pill">${go}</span></a>`;
+  }
   const PAGE_T = { back: 'Welcome back', study: 'Study', test: 'Tests', plan: 'Plan', activity: 'Activity', courses: 'Your courses', frequency: 'Past-paper frequency' };
   /* the first time a visit reaches the home page, questions waiting on earlier lessons open first (Welcome back) */
   function welcome() {
