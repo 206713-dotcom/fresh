@@ -86,7 +86,7 @@
             let a = Math.atan2(e1[0] * e2[1] - e1[1] * e2[0], e1[0] * e2[0] + e1[1] * e2[1]); if (a < 0) a += 2 * Math.PI; sum += a / D;
           });
           return { a: sum, b: (v.n - 2) * 180, fig: { eq: true, x: [-4.5, 4.5], y: [-4.5, 4.5], axes: false, polys: [{ p: P, fill: true }], pts: P.map((p) => ({ x: p[0], y: p[1], c: 1, r: 3 })) } };
-        }, mc: true, dp: 2 },
+        }, dp: 2 },
       { v: { n: [3, 12, 1, 5], s: [0, 1, 0.1, 0] },
         lab: { s: R`\text{how irregular}` },
         sim: R`Walk once round a polygon whose corners lie on an oval, measuring the turn at every corner, and add up the $n$ turns. With "how irregular" at $0$ it is regular and every turn is the same $e$. The rule says the turns make one full turn: $n \times e = 360^\circ$.`,
@@ -102,7 +102,7 @@
           return { a: sum, b: 360, note: v.s ? R`The turns range from $${Math.min(...turns).toFixed(1)}^\circ$ to $${Math.max(...turns).toFixed(1)}^\circ$, but they still add to $360^\circ$.` : R`Every turn measures $${turns[0].toFixed(2)}^\circ$, and $360 \div ${v.n} = ${(360 / v.n).toFixed(2)}$.`,
             fig: { eq: true, x: [-5, 5], y: [-4.5, 4.5], axes: false, polys: [{ p: P, fill: true }],
               segs: P.map((p, i) => { const pr = P[(i + v.n - 1) % v.n]; return { x1: p[0], y1: p[1], x2: p[0] + (p[0] - pr[0]) * 0.4, y2: p[1] + (p[1] - pr[1]) * 0.4, c: 1, d: true }; }) } };
-        }, mc: true, dp: 2 }
+        }, dp: 2 }
     ],
     'ig-circles': [
       { v: { w: [20, 180, 2, 100], f: [0.05, 0.95, 0.01, 0.4] },

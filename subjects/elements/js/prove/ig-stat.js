@@ -32,7 +32,7 @@
           pts.forEach((p) => { seen[p.x] = (seen[p.x] || 0) + 1; p.y = seen[p.x] * 0.6; });
           return { a: r, b: Q3 - Q1, note: R`The range went from $${x[n - 1] - x[0]}$ to $${y[n - 1] - y[0]}$, but the middle half did not move: $Q_1 = ${Q1}$, $Q_3 = ${Q3}$.`,
             fig: { x: [Math.min(-45, y[0] - 5), Math.max(125, y[n - 1] + 5)], y: [-1, 6], pts, segs: [{ x1: Q1, y1: 0, x2: Q3, y2: 0, c: 1, w: 4 }] } };
-        }, mc: true }
+        } }
     ],
     'ig-charts': [
       { v: { f1: [1, 30, 1, 12], f2: [1, 30, 1, 7], f3: [1, 30, 1, 15], f4: [1, 30, 1, 6] },
@@ -45,10 +45,11 @@
           ang.sort((p, q) => p - q);
           const k = Math.round(ang.length * v.f1 / T), meas = (ang[k - 1] + ang[Math.min(k, ang.length - 1)]) / 2, f = v.f1 / T * 360;
           let c0 = 0; const polys = F.map((fq, i) => { const a0 = c0, a1 = c0 + fq / T * 360; c0 = a1; const p = [[0, 0]]; for (let s = 0; s <= 30; s++) { const t = (a0 + (a1 - a0) * s / 30) * Math.PI / 180; p.push([Math.sin(t), Math.cos(t)]); } return { p, c: i, fill: true }; });
-          const mt = meas * Math.PI / 180;
+          const mt = meas * Math.PI / 180, dots = [];
+          for (let i = 0; i < 40; i++) for (let j = 0; j < 40; j++) { const x = -1 + (i + 0.5) / 20, y = -1 + (j + 0.5) / 20; if (x * x + y * y <= 1) { let a = Math.atan2(x, y) * 180 / Math.PI; if (a < 0) a += 360; dots.push([x, y, a < meas ? 4 : 5]); } }
           return { a: meas, b: f, ok: Math.abs(meas - f) <= 0.5,
             note: R`The dots give the angle to within about $0.5^\circ$ (here $${(meas - f).toFixed(2)}^\circ$ out). The gold slice works the same way: $${(v.f2 / T * 360).toFixed(1)}^\circ$.`,
-            fig: { eq: true, axes: false, x: [-1.2, 1.2], y: [-1.2, 1.2], polys, segs: [{ x1: 0, y1: 0, x2: 1.15 * Math.sin(mt), y2: 1.15 * Math.cos(mt), c: 4, d: true }] } };
+            fig: { eq: true, axes: false, x: [-1.2, 1.2], y: [-1.2, 1.2], polys, dots, segs: [{ x1: 0, y1: 0, x2: 1.15 * Math.sin(mt), y2: 1.15 * Math.cos(mt), c: 4, d: true }] } };
         }, dp: 2 },
       { v: { m: [-3, 3, 0.25, 1.5], c: [-5, 5, 0.5, 2], s: [0.2, 3, 0.2, 1.2], x: [-4, 14, 0.5, 6] },
         lab: { m: R`\text{trend } m`, c: R`\text{trend } c`, s: R`\text{scatter}`, x: R`x \text{ to estimate at}` },
@@ -64,7 +65,7 @@
           return { a: m1 * v.x + c1, b: m2 * v.x + c2,
             note: R`The best line is $y = ${m2.toFixed(2)}x ${c2 < 0 ? '-' : '+'} ${Math.abs(c2).toFixed(2)}$. ${out ? 'This $x$ is outside the data (extrapolation), so the estimate may be unreliable.' : 'This $x$ is inside the data, so the estimate is sensible.'}`,
             fig: { x: [-5, 15], pts: P.map((p) => ({ x: p[0], y: p[1], r: 3, c: 5 })).concat([{ x: v.x, y: m2 * v.x + c2, c: out ? 2 : 1, r: 5 }]), fns: [{ f: (x) => m1 * x + c1 }], segs: [{ x1: v.x, y1: 0, x2: v.x, y2: m2 * v.x + c2, c: out ? 2 : 1, d: true }] } };
-        }, mc: true, tol: 1e-6, dp: 3 }
+        }, tol: 1e-6, dp: 3 }
     ],
     'ig-cumfreq': [
       { v: { n: [100, 2000, 100, 400], s: [8, 18, 1, 12] },
@@ -96,7 +97,7 @@
           polys.push({ p: [[v.L, 0], [v.L + v.w, 0], [v.L + v.w, fd], [v.L, fd]], c: 0, w: 2.5 });
           return { a: sub.reduce((s, c) => s + c, 0) / v.w, b: fd, note: R`$${freq}$ marks lie in the class. The bar's area, $${fd.toFixed(2)} \times ${v.w}$, is the frequency.`,
             fig: { x: [v.L - 2, v.L + v.w + 2], y: [0, Math.max(...sub, fd) * 1.15 + 1], polys } };
-        }, mc: true, dp: 3 }
+        }, dp: 3 }
     ]
   });
 })();
