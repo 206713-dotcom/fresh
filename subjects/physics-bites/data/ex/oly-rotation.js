@@ -1,7 +1,7 @@
 (window.PB_EX = window.PB_EX || {})['oly-rotation'] = { sec: [
   { ex: [
     'A 1.0 m rod of mass 0.60 kg has a moment of inertia of 0.050 kg m² about its middle but 0.20 kg m² about one end. That factor of four is why a bat swung from the very end of the handle feels so much heavier than the same bat twirled from its middle.',
-    'Pick the right formula for the shape, not the name of the object. A basketball or a tennis ball is a thin shell, so it has two thirds <i>MR</i>², not the two fifths of a solid ball; using the wrong one is a favourite olympiad trap.',
+    'Pick the right formula for the shape, not the name of the object. A basketball is close to a thin shell, so it has nearly two thirds <i>MR</i>², not the two fifths of a solid ball; using the wrong one is a favourite olympiad trap.',
     'A bicycle wheel is close to a hoop, because nearly all its mass is in the rim and tyre, while a solid cylinder such as a roller is half that for the same mass and radius.'
   ], leg: [
     { s: '<i>M</i>', m: 'the mass of the body', u: 'kg', us: 'kilograms' },

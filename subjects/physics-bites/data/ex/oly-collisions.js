@@ -39,7 +39,7 @@
   { ex: [
     'Use the circle on a 2.0 kg puck hitting a 1.0 kg puck at rest, elastically, at speed <i>u</i>. The centre of mass moves at two thirds of <i>u</i>, and in the CM frame the heavy puck moves at one third of <i>u</i>.',
     'So its possible final velocities lie on a circle of radius <i>u</i>/3 whose centre is 2<i>u</i>/3 from the origin. The steepest line from the origin that still touches the circle has a sine of one half, so the heavy puck can be deflected by at most 30°, however the pucks meet.',
-    'That is a general rule: a heavy body hitting a light one at rest can only be turned a little, which is why alpha particles barely notice the electrons they knock out of atoms.'
+    'That is a general rule: a heavy body hitting a light one at rest can only be turned a little, which is why an alpha particle ploughing through matter is hardly deflected by the electrons it knocks out of atoms.'
   ] },
   { ex: [
     'Take a rocket of 50 000 kg with exhaust at 3000 m/s burning 200 kg/s. Its thrust is 600 kN, more than its weight of 490 kN, so it lifts off; with more than 61 000 kg on board it would just sit on the pad.',
