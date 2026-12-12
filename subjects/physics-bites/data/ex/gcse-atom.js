@@ -30,7 +30,7 @@
   ] },
   { ex: [
     'Check the fusion equation: the nucleon numbers give 2 + 3 = 4 + 1, and the proton numbers give 1 + 1 = 2 + 0, so it balances.',
-    'The core of the Sun is about 15 million °C. Even so, the Sun turns about 4 million tonnes of mass into energy every second.',
+    'The core of the Sun, at about 15 million °C, is hot enough for hydrogen to fuse, and the Sun turns about 4 million tonnes of mass into energy every second.',
     'Do not mix the two up: fission splits a heavy nucleus, fusion joins light ones.'
   ], leg: [
     { s: '<sup>2</sup><sub>1</sub>H', m: 'a deuterium nucleus, hydrogen with one neutron', u: '', us: '' },
