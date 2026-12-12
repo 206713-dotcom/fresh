@@ -597,6 +597,22 @@
     try { drawViz(v, g, S, box, 1, i); } catch (e) { return false; }
     return true;
   };
+  /* the same picture drawn t seconds into a video scene (js/vx: the video's pictures): it draws itself in over the
+     first few seconds, as on the board; i is the key idea, or -1 for the lesson's opening picture */
+  LEC.ideaDraw = function (canvas, id, i, t) {
+    const Lz = (LEC.specs || {})[id]; if (!Lz) return false;
+    const v = i >= 0 ? (Lz.iv && Lz.iv[i]) || Lz.viz : Lz.viz; if (!v) return false;
+    const box = { x: 60, y: 120, w: 780, h: 660 }, r = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = Math.max(1, Math.round(r.width * dpr)), H = Math.max(1, Math.round(r.height * dpr));
+    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+    const ctx = canvas.getContext('2d'), g = LEC.board(ctx), k = Math.min(W / (box.w + 40), H / (box.h + 40));
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
+    ctx.setTransform(k, 0, 0, k, (W - box.w * k) / 2 - box.x * k, (H - box.h * k) / 2 - box.y * k);
+    const at = (b, d = 1, delay = 0) => (b > 0 ? 1 : EL.ease((t - delay) / d));
+    const S = { t, w: t, b: 0, B: [0], T: 999, D: [999], at, since: () => t };
+    try { drawViz(v, g, S, box, at(0, 3.2), Math.max(0, i)); } catch (e) { return false; }
+    return true;
+  };
   const STEP = ['First', 'Then', 'Next', 'So', 'Now', 'Then', 'Next', 'So'];
   function stepSay(tex, j, n) {
     const w = LEC.speak(tex); if (!w) return '';

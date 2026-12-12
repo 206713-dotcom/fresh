@@ -69,6 +69,9 @@ export function estimateSpeech(say) {
 }
 
 /** Total pause-and-try seconds in a beat. */
+/** Elements: a quiet pause after the beat's sentence (seconds), so a key point can sink in. */
+export function pauseAfter(beat) { return isNum(beat?.pause) ? Math.max(0, beat.pause) : 0; }
+
 export function trySeconds(beat) {
   return (beat?.do || []).reduce((n, a) => n + (actionType(a) === 'try' ? (isNum(a.seconds) ? a.seconds : TRY_DEFAULT) : 0), 0);
 }
@@ -93,7 +96,7 @@ export function compileVideo(spec, timing = null) {
       speech = isNum(tb[i].speech) ? tb[i].speech : Math.min(d, estimateSpeech(b.say));
     } else {
       speech = estimateSpeech(b.say);
-      d = Math.max(speech, minBeatDuration(b)) + trySeconds(b);
+      d = Math.max(speech, minBeatDuration(b)) + trySeconds(b) + pauseAfter(b);
       s = end;
     }
     end = s + d;
@@ -143,7 +146,7 @@ const stripAnswer = s => String(s ?? '').replace(/^\s*(?:\*\*)?answer(?:\*\*)?\s
 export function planVideo(spec, timeline) {
   return (spec?.scenes || []).map((sc, k) => {
     const S = timeline.scenes[k];
-    const plan = {k, layout: S.layout, chapter: S.chapter, s: S.s, e: S.e, figure: sc.figure || null,
+    const plan = {k, layout: S.layout, chapter: S.chapter, s: S.s, e: S.e, figure: sc.figure || null, picture: sc.picture || null,
       titles: [], lines: [], pages: [{t0: S.s, t1: Infinity}], items: [], marks: [], tries: []};
     const hasFigure = !!(plan.figure && plan.layout !== 'board');
     let page = 0;
@@ -302,6 +305,14 @@ class SceneView {
       root.append(wrap);
       const glowing = new Set(plan.marks.filter(m => m.type === 'highlight' && m.target.item != null).map(m => m.target.item));
       this.items = plan.items.map((it, i) => ({...it, marks: plan.marks.filter(m => m.target.item === i), view: this.fig.add(it.item, {glow: glowing.has(i)})}));
+    }
+    // Elements: a picture the host page draws on a canvas (the lecture's own picture), where there is no figure
+    this.pic = null;
+    if (plan.picture && !this.fig && plan.layout !== 'board' && stage.picture) {
+      const wrap = div('mqv-figure mqv-picture'), cv = document.createElement('canvas');
+      wrap.append(cv);
+      root.append(wrap);
+      this.pic = {cv, last: -1};
     }
     // Try cards
     this.tries = plan.tries.map(tr => this.buildTry(tr));
@@ -468,6 +479,10 @@ class SceneView {
   /** Render the scene at absolute time t. */
   render(t) {
     const R = this.reduce, plan = this.plan;
+    if (this.pic) {
+      const lt = R ? 99 : Math.max(0, t - plan.s);
+      if (Math.abs(lt - this.pic.last) > 1e-3) { this.pic.last = lt; try { this.stage.picture(this.pic.cv, plan.picture, lt); } catch (e) { /* a picture that fails stays blank */ } }
+    }
     const prog = (x, d) => R ? (x >= 0 ? 1 : 0) : clamp01(x / d);
     setCss(this.kicker, vis(easeOut(prog(t - plan.s, 0.5))));
     this.titles.forEach((ti, i) => {
@@ -562,6 +577,8 @@ class SceneView {
   }
 
   destroy() { this.root.remove(); }
+  /** a resize: the picture is drawn again at its new size */
+  repaint() { if (this.pic) this.pic.last = -1; }
 }
 
 // Highlight intensity (0..1) of a mark at time t: fades in, pulses softly, fades out at the beat end.
@@ -596,7 +613,7 @@ const raf = () => new Promise(r => requestAnimationFrame(() => r()));
  * Mount a stage for a compiled timeline into `container`. Returns
  * {el, render(t), sceneAt(t), destroy(), settled() → Promise (fonts loaded, layout measured), timeline}.
  */
-export function createStage(container, spec, timeline, {reduceMotion = false} = {}) {
+export function createStage(container, spec, timeline, {reduceMotion = false, picture = null} = {}) {
   const plans = planVideo(spec, timeline);
   const el = div('mqv-stage');
   el.setAttribute('aria-hidden', 'true');
@@ -608,7 +625,7 @@ export function createStage(container, spec, timeline, {reduceMotion = false} = 
   el.append(canvas);
   container.append(el);
 
-  const stage = {el, reduce: !!reduceMotion};
+  const stage = {el, reduce: !!reduceMotion, picture};
   const live = new Map();
   const scenes = timeline.scenes;
   let lastT = 0, measuredW = 0, destroyed = false, pending = 0;
@@ -627,7 +644,7 @@ export function createStage(container, spec, timeline, {reduceMotion = false} = 
   }
   function remeasure() {
     measuredW = el.getBoundingClientRect().width;
-    for (const v of live.values()) v.measure();
+    for (const v of live.values()) { v.measure(); v.repaint(); }
     render(lastT);
     watchFonts();
   }

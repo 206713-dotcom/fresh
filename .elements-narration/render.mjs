@@ -4,8 +4,8 @@
 //   { v: 1, voice, speed, sig, b: [[start, length] for each spoken beat, 0 for a silent one] } (seconds in the MP3).
 // The MP3 goes to the fresh-media repo, the JSON to subjects/elements/audio/lec/ in Fresh.
 // Usage: node render.mjs <out dir> <worker k> <workers n>   (needs ./setup.sh first; skips lectures already done)
-// With EL_EXTRA=1 it records instead the video sentences no lecture has (xcues.json, from `node vx.mjs --cues`) as
-// <id>.x.mp3 and <id>.x.json.
+// With EL_EXTRA=x (or 1) it records instead the video sentences listed in xcues.json as <id>.x.mp3 and <id>.x.json;
+// with EL_EXTRA=y, those in ycues.json (from `node vx.mjs --cues`) as <id>.y.mp3 and <id>.y.json.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -24,8 +24,8 @@ const [model, tokenizer] = await Promise.all([
   AutoTokenizer.from_pretrained(id)
 ]);
 const tts = new KokoroTTS(model, tokenizer);
-const X = process.env.EL_EXTRA ? '.x' : '';
-const cues = JSON.parse(readFileSync(fileURLToPath(new URL(X ? 'xcues.json' : 'cues.json', HERE)), 'utf8'));
+const E = process.env.EL_EXTRA === 'y' ? 'y' : process.env.EL_EXTRA ? 'x' : '', X = E ? '.' + E : '';
+const cues = JSON.parse(readFileSync(fileURLToPath(new URL(E ? E + 'cues.json' : 'cues.json', HERE)), 'utf8'));
 mkdirSync(out, { recursive: true });
 
 /* what the voice reads: the caption, with stray spaces before hyphens closed ("x -coordinate") */
@@ -43,7 +43,7 @@ function chunks(text) {
   return res.filter((c) => /[A-Za-z0-9]/.test(c));
 }
 
-const ids = Object.keys(cues).sort().filter((_, i) => i % n === k);
+const ids = Object.keys(cues).sort().filter((x, i) => (process.env.EL_ONLY ? process.env.EL_ONLY.split(',').includes(x) : i % n === k));   /* EL_ONLY=id,id: just those */
 for (const lid of ids) {
   if (existsSync(`${out}/${lid}${X}.json`) && JSON.parse(readFileSync(`${out}/${lid}${X}.json`, 'utf8')).sig === cues[lid].sig) continue;
   const t0 = Date.now(), { sig, beats } = cues[lid], clips = [], b = [];

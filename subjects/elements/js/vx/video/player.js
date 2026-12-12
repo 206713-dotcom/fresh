@@ -746,7 +746,7 @@ export function mountPlayer(host, opts = {}) {
       showNotice(NOTICE_MISSING);
     }
     const reduce = !!(settings.reduceMotion || prefersReduce);
-    stage = createStage(frame, video, timeline, {reduceMotion: reduce});
+    stage = createStage(frame, video, timeline, {reduceMotion: reduce, picture: opts.picture || null});
     scrub.setAttribute('aria-valuemax', String(Math.round(total())));
     ticks.innerHTML = timeline.chapters.slice(1).map(ch => `<span style="left:${(ch.t / (total() || 1) * 100).toFixed(3)}%"></span>`).join('');
     buildTranscript();

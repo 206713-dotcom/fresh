@@ -8,7 +8,7 @@
   const LECTURES = (EL.lectureIds = EL.topics.map((t) => t.id));
   const LEN = new Proxy(HAND, { get: (o, k) => o[k] || 10 });
   const VX_MEDIA = 'https://junyi-chai.github.io/fresh-media/subjects/elements/audio/vx/';
-  const V = (EL.V = '24');
+  const V = (EL.V = '25');
 
   /* written exercises for the lessons a generator cannot mark (proofs and constructions) */
   EL.written = {
@@ -351,7 +351,7 @@
        so a tap on Play can start its sound (phones allow sound only from a tap) */
     let vx = null;
     const loaded = EL.loadLecture(t.id).then((s) => {
-      if (s && s.composed) return Promise.all([import(`./vx/video/player.js?v=${V}`), import(`./vx/build.js?v=${V}`)]).then(([P, B]) => { vx = { P, r: B.buildVideo(EL, t.id) }; return s; });
+      if (s && s.composed) return Promise.all([import(`./vx/video/player.js?v=${V}`), import(`./vx/build.js?v=${V}`), EL.deep.load(t.id).catch(() => null)]).then(([P, B]) => { vx = { P, r: B.buildVideo(EL, t.id) }; return s; });
       return s && EL.lec.rec ? EL.lec.rec(s).then(() => s) : s;
     });
     let tf = null, mounted = false;
@@ -370,6 +370,8 @@
       host.innerHTML = '';
       lecture = vx.P.mountPlayer(host, {
         topicId: t.id, title: t.title, video: vx.r.video, narrationBase: 'audio/vx/', audioBase: VX_MEDIA, initialT: vt[t.id] || 0, settings: set,
+        /* the lecture's own pictures, drawn in as the idea is explained */
+        picture: (cv, pic, sec) => EL.lec.ideaDraw(cv, pic.id, pic.i, sec),
         onProgress: (sec) => {
           EL.act.lecture(true); clearTimeout(actT); actT = setTimeout(() => EL.act.lecture(false), 3000);
           vt[t.id] = Math.round(sec); EL.P.w[t.id] = Math.max(EL.P.w[t.id] || 0, Math.round(sec));

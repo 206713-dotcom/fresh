@@ -11,11 +11,20 @@
 import {compile} from './expr.js';
 
 export const TARGET = 1800;      // seconds, estimated as the player estimates without audio
-const TRY_EX = 15, TRY_QUICK = 8, PER_PAGE = 5;
+const TRY_EX = 15, TRY_QUICK = 8, TRY_SOLVED = 20, PER_PAGE = 5;
+/* a quiet pause after every sentence, and a longer one after a key point (an idea, a formula's part, an answer) */
+const PAUSE = 0.35, KEY = 1.2;
+/* a formula's marked parts \pa{…} to \pd{…} (js/deep) in the video's chalk colours, in the same order as the notes */
+const PCOL = ['cblue', 'cyellow', 'cpink', 'cgreen'];
+const paint = f => String(f).replace(/\\p([abcd])(?![a-zA-Z])/g, (m, c) => '\\' + PCOL['abcd'.indexOf(c)]);
+const unpaint = f => String(f).replace(/\\p[abcd](?![a-zA-Z])/g, '');
+const lower = x => String(x).replace(/^[A-Z](?![A-Z])/, c => c.toLowerCase());
+const sentencesOf = x => String(x).trim().split(/(?<=[.!?])\s+(?=[A-Z(])/).filter(Boolean);
 export const ASK_SAY = 'Type your answer in the box under the video and check it. Then press continue to see the working.';
 const COLS = ['blue', 'yellow', 'pink', 'green', 'orange'];
 const words = s => String(s).trim().split(/\s+/).filter(Boolean).length;
 const est = s => words(s) / 2.6 + 0.4;
+const LEAD = ['First, ', 'Then ', 'Next, ', 'Now ', 'Then ', 'Next, ', 'Now ', 'Then '];
 
 /* an Elements function string as an expression the Vertex figure can draw, or null */
 function fnExpr(f) {
@@ -47,25 +56,57 @@ export function buildVideo(EL, id) {
   }));
   const of = kind => old.filter(s => s.vx && s.vx.kind === kind && s.lines.length);
   const scenes = [], src = [];
-  const scene = (chapter, layout, figure, beats) => {
+  const scene = (chapter, layout, figure, beats, picture) => {
     if (!beats.length) return;
-    scenes.push({chapter, layout, ...(figure ? {figure} : {}), beats: beats.map(b => ({say: b.say, do: b.do}))});
+    scenes.push({chapter, layout, ...(figure ? {figure} : {}), ...(picture ? {picture} : {}), beats: beats.map(b => ({say: b.say, do: b.do, pause: b.pause ?? PAUSE}))});
     beats.forEach(b => src.push(b.g));
   };
+  /* the lecture's own picture for an idea (or the opening, i = -1) where it is not a graph the video can draw */
+  const pictureOf = (viz, i) => (viz && !figureOf(viz) ? {id, i} : null);
   const beatsOf = (s, first, rest) => s.lines.map((l, i) => ({say: l.say, g: l.g, do: i === 0 ? first : (rest && rest(l, i)) || []}));
 
   /* the opening */
   of('hook').slice(0, 1).forEach(s => {
-    const f = figureOf(s.vx.viz);
-    scene('Overview', f ? 'split' : 'board', f && f.figure, beatsOf(s, [{title: t.title}, ...(t.ref ? [{text: String(t.ref), tone: 'muted'}] : []), ...(f ? [{draw: f.items}] : [])]));
+    const f = figureOf(s.vx.viz), pic = pictureOf(s.vx.viz, -1);
+    scene('Overview', f || pic ? 'split' : 'board', f && f.figure, beatsOf(s, [{title: t.title}, ...(t.ref ? [{text: String(t.ref), tone: 'muted'}] : []), ...(f ? [{draw: f.items}] : [])]), pic);
   });
-  /* every key idea */
+  /* every key idea, with its picture drawn as it is explained, and the idea boxed once it has been said */
   of('idea').forEach(s => {
-    const f = figureOf(s.vx.viz);
-    scene('Key ideas', f ? 'split' : 'board', f && f.figure, beatsOf(s, [{title: `Key idea ${s.vx.i + 1}`}, {text: s.vx.k}, ...(f ? [{draw: f.items}] : [])]));
+    const f = figureOf(s.vx.viz), pic = pictureOf(s.vx.viz, s.vx.i), b = beatsOf(s, [{title: `Key idea ${s.vx.i + 1}`}, {text: s.vx.k, id: 'k'}, ...(f ? [{draw: f.items}] : [])]);
+    const last = b[b.length - 1]; last.do = [...last.do, {box: 'k'}]; last.pause = KEY;
+    scene('Key ideas', f || pic ? 'split' : 'board', f && f.figure, b, pic);
   });
+  /* every formula taken apart (js/deep): each coloured part named, where it comes from, when to use it */
+  const DP = (EL.deep && EL.deep.data && EL.deep.data[id]) || null, say = x => EL.lec.speakText(unpaint(x));
+  ((DP && DP.f) || []).slice(0, 3).forEach(F => {
+    const parts = (F.p || []).slice(0, 4), b = [];
+    b.push({say: `Now a formula taken apart: ${lower(say(F.n))}.`, g: null, do: [{title: String(F.n)}, {math: paint(F.f), id: 'f'}]});
+    parts.forEach(([p, m], k) => b.push({say: `${EL.lec.speak(unpaint(p)) || 'This part'} is ${lower(say(m)).replace(/[.\s]+$/, '')}.`, g: null, pause: KEY,
+      do: [{text: `$\\${PCOL[k]}{${p}}$ is ${paint(m).replace(/[.\s]+$/, '')}.`, id: 'p' + k}, {highlight: 'f'}]}));
+    if (Array.isArray(F.d) && F.d.length) {
+      F.d.slice(0, 5).forEach(([st, why], k) => b.push({say: `${k ? '' : 'Where it comes from. '}${say(why)}`, g: null,
+        do: [...(k === 0 ? [{clear: 'board'}, {math: paint(F.f), id: 'f2'}, {text: 'Where it comes from', tone: 'accent'}] : []), {math: paint(st), id: 'd' + k, note: paint(why)}, {highlight: 'd' + k}]}));
+    } else if (F.d) {
+      sentencesOf(F.d).slice(0, 4).forEach((x, k) => b.push({say: `${k ? '' : 'Where it comes from. '}${say(x)}`, g: null,
+        do: k === 0 ? [{clear: 'board'}, {math: paint(F.f), id: 'f2'}, {text: 'Where it comes from', tone: 'accent'}, {text: paint(F.d), id: 'dt'}] : []}));
+    }
+    if (F.u) b.push({say: `Use it for ${lower(say(F.u))}`.replace(/([^.!?])$/, '$1.'), g: null, pause: KEY, do: [{text: `Use it for ${lower(paint(F.u))}`, tone: 'muted', id: 'u'}]});
+    scene('Formulas taken apart', 'board', null, b);
+  });
+  const nFormulas = Math.min(3, ((DP && DP.f) || []).length);
+  /* an exam question solved in full, with the reason for every step written beside it and read out */
+  const SV = DP && DP.s ? [].concat(DP.s)[0] : null, solved = [];
+  if (SV && SV.q && Array.isArray(SV.st) && SV.st.length) {
+    const b = [{say: `An exam question, solved in full, with the reason for every step. ${say(SV.q)}`, g: null, do: [{title: 'Solved in full'}, {text: String(SV.q), id: 'q'}]},
+      {say: 'Try it before you watch. Pause the lecture if you need longer.', g: null, do: [{try: 'Try it first: work it out on paper.', seconds: TRY_SOLVED}]},
+      {say: 'Here is the working.', g: null, do: [{clear: 'all'}, {text: String(SV.q), id: 'q2'}]}];
+    SV.st.forEach(([st, why], k) => b.push({say: `${LEAD[k % LEAD.length]}${lower(say(why))}`.replace(/([^.!?])$/, '$1.'), g: null, pause: 0.8,
+      do: [...(k > 0 && k % 4 === 0 ? [{clear: 'board'}] : []), {math: String(st), id: 's' + k, note: String(why)}, {highlight: 's' + k}]}));
+    if (SV.a) b.push({say: EL.lec.kit.ansSay(SV.a), g: null, pause: KEY, do: [{math: String(SV.a), id: 'ans'}, {box: 'ans'}]});
+    solved.push({chapter: 'Solved in full', beats: b});
+  }
   const tail = [];
-  of('trap').forEach(s => tail.push(['Summary', 'board', null, beatsOf(s, [{title: 'The usual trap'}, {text: s.vx.x, tone: 'accent'}])]));
+  of('trap').forEach(s => { const b = beatsOf(s, [{title: 'The usual trap'}, {text: s.vx.x, tone: 'accent', id: 'x'}]); b[b.length - 1].do.push({box: 'x'}); b[b.length - 1].pause = KEY; tail.push(['Summary', 'board', null, b]); });
   of('sum').forEach(s => tail.push(['Summary', 'board', null, beatsOf(s, [{title: 'Summary'}, {list: s.vx.k}])]));
 
   /* a worked example: the question, a pause to try it, then the working line by line and the answer boxed */
@@ -77,16 +118,16 @@ export function buildVideo(EL, id) {
       if (i === 0) d.push({title: `Example ${n}`}, {text: q, id: 'q'});
       else if (/^Try it before you watch/.test(l.say)) { d.push({try: 'Try it first: work it out on paper.', seconds: TRY_EX}); tried = true; }
       else if (/^Here is the working/.test(l.say)) { if (tried) d.push({clear: 'all'}, {text: q, id: 'q2'}); }
-      else if (/^So the answer is|^And that is the answer/.test(l.say)) { if (a) d.push({math: String(a), id: 'ans'}, {box: 'ans'}); }
+      else if (/^So the answer is|^And that is the answer/.test(l.say)) { if (a) d.push({math: String(a), id: 'ans'}, {box: 'ans'}); return {say: l.say, g: l.g, do: d, pause: KEY}; }
       else if (step < steps.length) {
         if (step > 0 && step % PER_PAGE === 0) d.push({clear: 'board'});
-        d.push({math: String(steps[step]), id: 's' + step}); step++;
+        d.push({math: String(steps[step]), id: 's' + step}, {highlight: 's' + step}); step++;
       }
       return {say: l.say, g: l.g, do: d};
     });
   };
   const quick = (s, n) => s.lines.map((l, i) => ({say: l.say, g: l.g,
-    do: i === 0 ? [{title: `Quick fire ${n}`}, {text: s.vx.q}, {try: 'Your turn', seconds: TRY_QUICK}] : i === 1 ? [{answer: `$${s.vx.a}$`}] : []}));
+    do: i === 0 ? [{title: `Quick fire ${n}`}, {text: s.vx.q}, {try: 'Your turn', seconds: TRY_QUICK}] : i === 1 ? [{answer: `$${s.vx.a}$`}] : [], ...(i === 1 ? {pause: 0.8} : {})}));
 
   /* a question for the student: read out, then the video stops for the answer card, then the working */
   const asking = (q, n) => {
@@ -99,8 +140,8 @@ export function buildVideo(EL, id) {
     if (i === 0) d.push({title: `Your turn ${n}`}, {text: s.vx.q, id: 'q'});
     else if (i === 1) d.push({text: 'Answer in the box under the video.', tone: 'muted'}, {ask: {t: id, s: q.seed}});
     else if (i === 2) d.push({clear: 'all'}, {text: s.vx.q, id: 'q2'});
-    else if (i === s.lines.length - 1) { if (s.vx.a) d.push({math: String(s.vx.a), id: 'ans'}, {box: 'ans'}); }
-    else { const k = i - 3; if (k > 0 && k % PER_PAGE === 0) d.push({clear: 'board'}); if (k < s.vx.steps.length) d.push({math: String(s.vx.steps[k]), id: 's' + k}); }
+    else if (i === s.lines.length - 1) { if (s.vx.a) d.push({math: String(s.vx.a), id: 'ans'}, {box: 'ans'}); return {say: l.say, g: l.g, do: d, pause: KEY}; }
+    else { const k = i - 3; if (k > 0 && k % PER_PAGE === 0) d.push({clear: 'board'}); if (k < s.vx.steps.length) d.push({math: String(s.vx.steps[k]), id: 's' + k}, {highlight: 's' + k}); }
     return {say: l.say, g: l.g, do: d};
   });
   /* a worked example from a question the lecture did not use, in the kit's words */
@@ -111,10 +152,10 @@ export function buildVideo(EL, id) {
 
   /* fill to about thirty minutes: the lecture's examples, each followed by a question for the student (the lecture's
      exam questions first, then its unused ones), then more of both from the unused questions; then quick fire */
-  const len = list => list.reduce((n, sc) => n + sc.beats.reduce((m, b) => m + est(b.say) + (b.do || []).reduce((k, a) => k + (a.try ? a.seconds : 0), 0), 0), 0);
+  const len = list => list.reduce((n, sc) => n + sc.beats.reduce((m, b) => m + est(b.say) + (b.pause ?? PAUSE) + (b.do || []).reduce((k, a) => k + (a.try ? a.seconds : 0), 0), 0), 0);
   const tailLen = len(tail.map(([, , , beats]) => ({beats})));
   const qs = of('quick'), quickLen = len(qs.map((s, k) => ({beats: quick(s, k + 1)})));
-  const room = () => TARGET + 30 - len(scenes) - len(extra) - tailLen - quickLen;
+  const room = () => TARGET + 30 - len(scenes) - len(extra) - tailLen - quickLen - len(solved);
   const exs = of('ex'), extra = [], lecQ = new Set(old.filter(s => s.vx && s.vx.q).map(s => s.vx.q));
   const asks = old.filter(s => s.vx && s.vx.kind === 'examq' && s.vx.seed != null).map(s => old.find(o => o.vx && o.vx.kind === 'sol' && o.vx.q === s.vx.q))
     .filter(Boolean).map(s => ({q: s.vx.q, sol: s.vx.steps, a: s.vx.a, seed: old.find(o => o.vx && o.vx.kind === 'examq' && o.vx.q === s.vx.q).vx.seed}));
@@ -141,13 +182,14 @@ export function buildVideo(EL, id) {
     }
     if (!addAsk()) break;
   }
+  extra.push(...solved);
   let nq = 0;
   for (const s of qs) { extra.push({chapter: 'Quick fire', beats: quick(s, nq + 1)}); nq++; }
   extra.forEach(x => scene(x.chapter, 'board', null, x.beats));
   tail.forEach(x => scene(...x));
   /* the opening ends with what the video holds */
   const n = c => (c === 1 ? '' : 's');
-  const outline = [`${t.k.length} key idea${n(t.k.length)}`, nEx && `${nEx} worked example${n(nEx)}, each with a pause to try it`, nAsk && `${nAsk} question${n(nAsk)} for you to answer, checked as you go`, nq && `${nq} quick-fire question${n(nq)}`, t.x && 'the usual trap', 'a summary'].filter(Boolean);
+  const outline = [`${t.k.length} key idea${n(t.k.length)}`, nFormulas && `${nFormulas} formula${n(nFormulas)} taken apart, part by part`, nEx && `${nEx} worked example${n(nEx)}, each with a pause to try it`, nAsk && `${nAsk} question${n(nAsk)} for you to answer, checked as you go`, solved.length && 'an exam question solved in full, with the reason for every step', nq && `${nq} quick-fire question${n(nq)}`, t.x && 'the usual trap', 'a summary'].filter(Boolean);
   const open = scenes[0] && scenes[0].chapter === 'Overview' ? scenes[0].beats : null;
   if (open && open.length > 1) open[open.length - 1].do.push({text: 'In this video', tone: 'accent'}, {list: outline});
   return {video: {scenes}, src};

@@ -22,9 +22,13 @@ Each lesson plays as a Vertex Maths video of about thirty minutes (`js/vx/build.
 Its narration is cut from the recordings above, plus the sentences the video adds (its extra examples and "Your turn"
 questions):
 
-4. `node .elements-narration/vx.mjs <out> <vx out> --cues` writes `xcues.json`: each lecture's sentences that its
-   lecture does not have.
-5. `EL_EXTRA=1 node .elements-narration/render.mjs <out> <k> <n>` records them as `<id>.x.mp3` and `<id>.x.json`.
+4. `node .elements-narration/vx.mjs <out> <vx out> --cues` writes `ycues.json`: each video's sentences that neither
+   its lecture nor the earlier extras (`xcues.json`, kept as recorded; do not rewrite it) have.
+5. `EL_EXTRA=y node .elements-narration/render.mjs <out> <k> <n>` records them as `<id>.y.mp3` and `<id>.y.json`
+   (`EL_EXTRA=x` the older set as `<id>.x.mp3`; `EL_ONLY=id,id` records only those lessons).
 6. `node .elements-narration/vx.mjs <out> <vx out>` writes each video's MP3 to `<vx out>` (for the media repo at
-   `subjects/elements/audio/vx/<id>.mp3`) and its timings to `subjects/elements/audio/vx/<id>.json` in Fresh. A video
-   whose recordings are missing or out of date is skipped, and plays with captions until they are made.
+   `subjects/elements/audio/vx/<id>.mp3`) and its timings to `subjects/elements/audio/vx/<id>.json` in Fresh. Each
+   sentence is taken from the lecture, then the x set, then the y set. The voice is cleaned and made louder (a high-pass,
+   a gentle compressor and a limiter, about -16 LUFS), and the pause after each beat (`pause` in build.js, longer after
+   key points) is kept as silence. A video whose recordings are missing or out of date is skipped, and plays with
+   captions until they are made.
