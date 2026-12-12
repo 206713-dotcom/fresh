@@ -21,7 +21,7 @@
     steps: [
       { say: 'A coil of 200 turns, 10 centimetres long. The blue line is the field inside it with nothing in the middle.', note: '200 turns on a 10 cm tube, air core' },
       { say: 'The blue line hardly leaves the axis: at 1 amp the field is only 2.5 millitesla. More current gives more field, but on this scale it stays tiny.', note: 'Air core at 1 A: 2.51 mT' },
-      { say: 'Now slide in a soft iron rod. The orange curve shoots up: at 1 amp, 1 tesla, about 400 times stronger. The coil\'s field magnetises the iron, and the iron\'s own field adds to it.', note: 'Iron core at 1 A: 1.00 T, about 400 times stronger' },
+      { say: 'The orange curve is the same coil with a soft iron rod slid inside. It shoots up: at 1 amp, 1 tesla, about 400 times stronger. The coil\'s field magnetises the iron, and the iron\'s own field adds to it.', note: 'Iron core at 1 A: 1.00 T, about 400 times stronger' },
       { say: 'What will twice as many turns do? Predict.', note: 'Predict: 400 turns' },
       { do: [{ set: { 'Turns': 400 } }], wait: 1, say: 'Both rise. The air core field doubles to 5 millitesla at 1 amp, because each turn adds its own field, and the iron core curve climbs faster too, to 1.6 tesla.', note: '400 turns at 1 A: air 5.03 mT, iron 1.60 T' },
       { say: 'But the orange curve levels off near 2 tesla. Once the iron is fully magnetised, extra current helps only as much as it would with no iron at all.', note: 'The iron saturates near 2 T' },

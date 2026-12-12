@@ -25,11 +25,11 @@
       { say: 'And the mass cancels: a heavy ball and a light ball reach the same speed, because m is on both sides of m g h equals a half m v squared.', note: 'mgh = ½mv² → v = √(2gh): no m' }
     ] },
   { after: 5, sim: 'ramp', title: 'Friction: where does the energy go?', steps: [
-      { do: [{ choose: 'on' }, { press: 'Release' }], wait: 3, say: 'Now switch friction on and release the ball from 3 metres again.', note: 'Friction on · h = 3 m · total 29.4 J' },
-      { say: 'This time a purple bar appears: thermal energy. Each time the ball rolls, friction heats the ball and the track a little.', note: 'Purple bar: the thermal store grows' },
-      { say: 'Each swing reaches a lower height than the last, because less energy is left in the potential and kinetic stores.', note: 'Lower swings: less Ep + Ek left' },
-      { say: 'Look at the dashed line across the bars: the total is still 29.4 joules. Energy is not destroyed; it moves into the thermal store, where it is spread out and useless.', note: 'Total still 29.4 J: conserved' },
-      { say: 'Watch the speed at the bottom in the readout. Each pass it is lower than the 7.7 metres per second we had without friction, because some of the energy is already thermal.', note: 'Speed at the bottom < 7.7 m/s, and falling' },
-      { wait: 2, say: 'When the ball finally settles at the bottom, all 29.4 joules will be in the thermal store of the ball, the track and the air.', note: 'In the end: all 29.4 J thermal' }
+      { do: [{ choose: 'on' }], say: 'Now switch friction on. The ball starts again at 3 metres, with 29.4 joules of potential energy.', note: 'Friction on · h = 3 m · total 29.4 J' },
+      { say: 'Predict: will it climb back up to 3 metres on the other side this time?', note: 'Predict: back to 3 m?' },
+      { do: [{ press: 'Release' }], wait: 5, say: 'Watch. Each swing reaches lower than the last, and a purple bar appears: thermal energy.', note: 'Lower and lower swings · purple thermal bar grows' },
+      { say: 'On every roll, friction heated the ball and the track a little, so less and less energy was left in the potential and kinetic stores.', note: 'Friction moves energy into the thermal store' },
+      { say: 'Look at the dashed line across the bars: the total is still 29.4 joules. Energy is never destroyed; it has moved into the thermal store, where it is spread out and of no more use.', note: 'Total still 29.4 J: energy is conserved' },
+      { say: 'The ball has settled at the bottom, and all 29.4 joules are now thermal energy. If moving the ball was the aim, the useful output is zero: all of it was wasted.', note: 'In the end: all 29.4 J thermal, none useful' }
     ] }
 ];

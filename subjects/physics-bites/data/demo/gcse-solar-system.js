@@ -9,7 +9,7 @@
     { do: [{ set: { 'Orbit radius': 0.4 } }], wait: 2, say: 'Move in to 0.4 AU, about where Mercury is, and the planet races round at 47.1 kilometres per second. Its year is just a quarter of an Earth year.', note: '0.4 AU: 47.1 km/s, 0.25 years' }
   ] },
   { after: 3, sim: 'plot', title: 'A comet\'s speed along its stretched orbit', spec: {
-      x: [0, 40], y: [0, 60], xl: 'distance from the Sun (AU)', yl: 'speed (km/s)',
+      x: [0, 40], y: [0, 80], xl: 'distance from the Sun (AU)', yl: 'speed (km/s)',
       curves: [{ f: '29.78*sqrt(2/x - 1/17.8)', c: 'orange', label: 'Halley\'s comet' }, { f: '29.78/sqrt(x)', c: 'blue', dash: true, label: 'a circular orbit at that distance' }],
       dots: [{ x: '0.59', y: '29.78*sqrt(2/0.59 - 1/17.8)', label: 'closest' }, { x: '35', y: '29.78*sqrt(2/35 - 1/17.8)', label: 'furthest' }],
       trace: 0, xn: 'r', xu: 'AU', yn: 'v', yu: 'km/s' },

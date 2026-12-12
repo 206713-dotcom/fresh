@@ -22,14 +22,14 @@
       { do: [{ set: { 'Current': 3 } }], wait: 1, say: 'Double the current and the turning effect doubles at every angle, but it still reverses after 90 degrees. The commutator, next, is the fix.', note: 'I doubled → turning effect doubled, but it still reverses' }
     ] },
   { after: 2, sim: 'plot', title: 'What the commutator does', spec: {
-      x: [0, 360], y: [-0.03, 0.06], xl: 'angle the coil has turned from flat (degrees)', yl: 'turning effect (N m)',
+      x: [0, 360], y: [-0.03, 0.09], xl: 'angle the coil has turned from flat (degrees)', yl: 'turning effect (N m)',
       params: [{ n: 'c', label: 'Coils', min: 1, max: 3, step: 1, v: 1, unit: '' }],
       curves: [{ f: '0.024*cos(x*PI/180)', c: 'purple', dash: true, label: 'no commutator' },
                { f: '0.024*(c < 1.5 ? abs(cos(x*PI/180)) : c < 2.5 ? abs(cos(x*PI/180)) + abs(sin(x*PI/180)) : abs(cos(x*PI/180)) + abs(cos(x*PI/180 + PI/3)) + abs(cos(x*PI/180 + 2*PI/3)))', c: 'blue', label: 'with a split-ring commutator' }],
-      marks: [{ x: '90', label: 'swap', c: 'yellow' }, { x: '270', label: 'swap', c: 'yellow' }] },
+      marks: [{ x: '90', c: 'yellow' }, { x: '270', c: 'yellow' }] },
     steps: [
       { say: 'The dashed line is the coil from before, with no commutator: it pushes forwards for half a turn and backwards for the next half.', note: 'No commutator: forwards, then backwards' },
-      { say: 'The blue line is the same coil with a split-ring commutator. Each time the coil passes upright, at 90 and 270 degrees, the commutator swaps its connections, so the current in each side reverses.', note: 'The commutator swaps the current at 90° and 270°' },
+      { say: 'The blue line is the same coil with a split-ring commutator. Each time the coil passes upright, at the yellow lines, 90 and 270 degrees, the commutator swaps its connections, so the current in each side reverses.', note: 'The commutator swaps the current at 90° and 270°' },
       { say: 'Reversing the current reverses the forces, so the backward half of the curve is flipped up. The turning effect is always forwards, and the coil keeps going round the same way.', note: 'Backward halves flipped → it always turns one way' },
       { say: 'It still drops to zero at the upright position. Nothing pushes there, so the coil\'s own momentum has to carry it through.', note: 'Still zero when upright: momentum carries it past' },
       { say: 'Predict what a second coil, set at right angles to the first, will do to the blue line.', note: 'Predict: add a second coil at 90°' },

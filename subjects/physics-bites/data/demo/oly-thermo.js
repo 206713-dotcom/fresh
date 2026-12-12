@@ -37,16 +37,16 @@
       { do: [{ set: { 'Hot temperature': 840, 'Cold temperature': 250 } }], say: 'The cold side counts too. Back at 840 kelvin, if the cold side were 50 kelvin colder, the limit would rise from 64 to 70 percent. That is why power stations are built beside cold rivers and seas.', note: 'T_c = 250 K: Carnot 70%, max power 45%' }
     ] },
   { after: 6, sim: 'plot', title: 'Mixing warm and cold water makes entropy', spec: {
-      x: [280, 380], y: [-500, 550], xl: 'starting temperature of the warm water T₁ (K)', yl: 'entropy change (J/K)',
+      x: [280, 380], y: [-500, 600], xl: 'starting temperature of the warm water T₁ (K)', yl: 'entropy change (J/K)',
       params: [{ n: 'T', label: 'Warm water T₁', min: 300, max: 380, step: 5, v: 360, unit: 'K' }],
       curves: [
         { f: '4200*log((x+300)/2/x)', c: 'orange', label: '1 kg starting at T₁' },
         { f: '4200*log((x+300)/600)', c: 'green', label: '1 kg starting at 300 K' },
-        { f: '4200*log(pow((x+300)/2,2)/(300*x))', c: 'blue', label: 'total' }],
-      dots: [{ x: 'T', y: '4200*log((T+300)/2/T)', c: 'orange' }, { x: 'T', y: '4200*log((T+300)/600)', c: 'green' }, { x: 'T', y: '4200*log(pow((T+300)/2,2)/(300*T))', label: 'total', c: 'blue' }],
+        { f: '42000*log(pow((x+300)/2,2)/(300*x))', c: 'blue', label: 'total, drawn 10 times taller' }],
+      dots: [{ x: 'T', y: '4200*log((T+300)/2/T)', c: 'orange' }, { x: 'T', y: '4200*log((T+300)/600)', c: 'green' }, { x: 'T', y: '42000*log(pow((T+300)/2,2)/(300*T))', label: 'total × 10', c: 'blue' }],
       read: [{ label: 'Final', f: '(T+300)/2', unit: 'K', d: 0 }, { label: 'ΔS warm', f: '4200*log((T+300)/2/T)', unit: 'J/K', d: 0 }, { label: 'ΔS cold', f: '4200*log((T+300)/600)', unit: 'J/K', d: 0 }, { label: 'Total', f: '4200*log(pow((T+300)/2,2)/(300*T))', unit: 'J/K', d: 1 }] },
     steps: [
-      { say: 'Mix 1 kilogram of water at 360 kelvin with 1 kilogram at 300 kelvin, and they end at 330. Orange is the entropy change of the warm water, green of the cold water, and blue the total, against the warm water’s starting temperature.', note: '1 kg at 360 K + 1 kg at 300 K → 330 K' },
+      { say: 'Mix 1 kilogram of water at 360 kelvin with 1 kilogram at 300 kelvin, and they end at 330. Orange is the entropy change of the warm water, green of the cold water, and blue the total, drawn ten times taller, against the warm water’s starting temperature.', note: '1 kg at 360 K + 1 kg at 300 K → 330 K' },
       { say: 'Exactly 126 kilojoules of heat flows from warm to cold. Predict: do the two entropy changes cancel?', note: 'Q = 4200 × 30 = 126 kJ. Predict: does ΔS cancel?' },
       { say: 'No. The warm water loses 365 joules per kelvin, but the cold water gains 400. Entropy is heat divided by the temperature at which it moves, so the same heat counts for more where it is colder.', note: 'ΔS warm −365, ΔS cold +400 J/K: same Q, smaller T' },
       { say: 'So the total rises by 34.9 joules per kelvin. The blue curve is above zero for every starting temperature, touching zero only when both start at 300 kelvin. Heat never flows from cold to hot on its own.', note: 'Total +34.9 J/K, and ≥ 0 for every T₁' },

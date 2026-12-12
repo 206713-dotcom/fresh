@@ -1,6 +1,6 @@
 (window.PB_DEMO = window.PB_DEMO || {})['oly-rotation'] = [
   { after: 4, sim: 'plot', title: 'The rolling race: shape beats mass', spec: {
-      x: [0, 5], y: [0, 6], xl: 'time (s)', yl: 'distance down the slope (m)',
+      x: [0, 4], y: [0, 6], xl: 'time (s)', yl: 'distance down the slope (m)',
       params: [{ n: 'th', label: 'Slope angle θ', min: 5, max: 40, step: 1, v: 15, unit: '°' }],
       curves: [
         { f: 'min(5, 0.5*9.8*sin(th*PI/180)*x*x)', c: 'red', label: 'block sliding, no friction (k = 0)' },
@@ -10,10 +10,10 @@
       time: true,
       marks: [{ y: '5', label: 'finish, 5 m', c: 'teal' }],
       dots: [
-        { x: 't%6', y: 'min(5, 0.5*9.8*sin(th*PI/180)*pow(t%6,2))', c: 'red' },
-        { x: 't%6', y: 'min(5, 0.5*9.8*sin(th*PI/180)/1.4*pow(t%6,2))', c: 'blue' },
-        { x: 't%6', y: 'min(5, 0.5*9.8*sin(th*PI/180)/1.5*pow(t%6,2))', c: 'green' },
-        { x: 't%6', y: 'min(5, 0.5*9.8*sin(th*PI/180)/2*pow(t%6,2))', c: 'orange' }],
+        { x: 't%5', y: 'min(5, 0.5*9.8*sin(th*PI/180)*pow(t%5,2))', c: 'red' },
+        { x: 't%5', y: 'min(5, 0.5*9.8*sin(th*PI/180)/1.4*pow(t%5,2))', c: 'blue' },
+        { x: 't%5', y: 'min(5, 0.5*9.8*sin(th*PI/180)/1.5*pow(t%5,2))', c: 'green' },
+        { x: 't%5', y: 'min(5, 0.5*9.8*sin(th*PI/180)/2*pow(t%5,2))', c: 'orange' }],
       read: [{ label: 'Finish times: block', f: 'sqrt(10/(9.8*sin(th*PI/180)))', unit: 's', d: 2 }, { label: 'sphere', f: 'sqrt(14/(9.8*sin(th*PI/180)))', unit: 's', d: 2 }, { label: 'disc', f: 'sqrt(15/(9.8*sin(th*PI/180)))', unit: 's', d: 2 }, { label: 'hoop', f: 'sqrt(20/(9.8*sin(th*PI/180)))', unit: 's', d: 2 }] },
     steps: [
       { say: 'Four objects start together down a 5 metre slope at 15 degrees: a block sliding without friction, and a solid sphere, a disc and a hoop that roll without slipping. The dots run the race on a graph of distance against time.', note: '5 m slope at 15°: block, sphere, disc, hoop' },

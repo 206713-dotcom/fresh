@@ -28,7 +28,7 @@
       { do: [{ set: { 'Primary turns': 1000 } }], wait: 1, say: 'The line is twice as steep, and 100 turns now give 23 volts. It is the ratio of the turns that matters, not the numbers on their own.', note: 'Np = 1000: 100 turns → 23 V. The ratio is what counts' }
     ] },
   { after: 3, sim: 'plot', title: 'Why the grid uses high voltage', spec: {
-      x: [0, 440], y: [0, 10], xl: 'voltage the power is sent at (kV)', yl: 'power wasted heating the cables (MW)',
+      x: [0, 500], y: [0, 10], xl: 'voltage the power is sent at (kV)', yl: 'power wasted heating the cables (MW)',
       curves: [{ f: '2*pow(50000/x,2)/1e6', c: 'red', label: '50 MW sent through 2 Ω of cable' }],
       dots: [{ x: '25', y: '8', label: '25 kV: 2000 A' }, { x: '400', y: '2*pow(125,2)/1e6', label: '400 kV: 125 A' }],
       trace: 0, xn: 'V', xu: 'kV', yn: 'loss', yu: 'MW' },

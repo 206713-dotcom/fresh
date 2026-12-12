@@ -21,7 +21,7 @@
       { say: 'One kilowatt hour is 1000 joules every second for 3600 seconds: 3.6 million joules. Joules are far too small for a bill, which is why it uses kilowatt hours.', note: '1 kWh = 1000 W × 3600 s = 3.6 million J' }
     ] },
   { after: 3, sim: 'plot', title: 'Why the heat in a cable goes as I²', spec: {
-      x: [0, 100], y: [0, 60], xl: 'current in the cable (A)', yl: 'power wasted as heat (kW)',
+      x: [0, 110], y: [0, 60], xl: 'current in the cable (A)', yl: 'power wasted as heat (kW)',
       params: [{ n: 'R', label: 'Cable resistance', min: 1, max: 5, step: 0.5, v: 5, unit: 'Ω' }],
       curves: [{ f: 'R*x*x/1000', c: 'red', label: 'P = I²R' }], trace: 0, ghost: true, xn: 'I', xu: 'A', yn: 'P', yu: 'kW',
       dots: [{ x: '10', y: 'R*100/1000', label: '10 A' }, { x: '50', y: 'R*2500/1000', label: '50 A' }, { x: '100', y: 'R*10', label: '100 A' }] },

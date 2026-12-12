@@ -13,12 +13,12 @@
   { after: 3, sim: 'plot', title: 'Alpha, beta and gamma between charged plates', spec: {
       x: [0, 10], y: [-6, 6], xl: 'distance into the plates (cm)', yl: 'sideways movement (cm)',
       params: [{ n: 'V', label: 'Voltage across the plates', min: 0, max: 10, step: 1, v: 5, unit: 'kV' }],
-      curves: [{ f: '0*x', c: 'green', label: 'gamma (no charge)' }, { f: '-0.005*V*x*x', c: 'red', label: 'alpha (+)' }, { f: '0.1*V*x*x', c: 'blue', label: 'beta (−)' }],
-      marks: [{ y: '5', label: '+ plate', c: 'red' }, { y: '-5', label: '− plate', c: 'blue' }] },
+      curves: [{ f: '0*x', c: 'green', label: 'gamma (no charge)' }, { f: '0.005*V*x*x', c: 'red', label: 'alpha (+)' }, { f: '-0.1*V*x*x', c: 'blue', label: 'beta (−)' }],
+      marks: [{ y: '5', label: '− plate', c: 'blue' }, { y: '-5', label: '+ plate', c: 'red' }] },
     steps: [
-      { say: 'Alpha, beta and gamma enter the gap between two charged plates from the left. The top plate is positive and the bottom one negative.', note: 'Top plate +, bottom plate −' },
+      { say: 'Alpha, beta and gamma enter the gap between two charged plates from the left. The top plate is negative and the bottom one positive.', note: 'Top plate −, bottom plate +' },
       { say: 'Gamma, in green, goes straight through. It has no charge, so the field cannot push it.', note: 'Gamma: no charge → straight on' },
-      { say: 'Alpha, which is positive, curves gently down towards the negative plate. Beta, which is negative, curves the opposite way, up towards the positive plate, and far more sharply: it hits the plate within about 3 centimetres.', note: 'Alpha → − plate, gently · beta → + plate, sharply' },
+      { say: 'Alpha, which is positive, curves gently up towards the negative plate. Beta, which is negative, curves the opposite way, down towards the positive plate, and far more sharply: it hits the plate within about 3 centimetres.', note: 'Alpha → − plate, gently · beta → + plate, sharply' },
       { say: 'Why is beta bent so much more, when its charge is only half as big? Its mass is about 7000 times smaller, so the push changes its direction far more easily.', note: 'Beta: half the charge, but about 1/7000 of the mass' },
       { say: 'What will happen to all three paths if I turn the voltage off? Predict.', note: 'Predict: voltage off' },
       { do: [{ set: { 'Voltage across the plates': 0 } }], wait: 1, say: 'All three go straight. No field, no force, so the charged particles carry straight on, just like gamma.', note: 'No field → no deflection' },

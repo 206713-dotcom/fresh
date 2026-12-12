@@ -8,7 +8,7 @@
     { do: [{ set: { 'Orbit radius': 0.4 } }], wait: 2, say: 'Closer in, at 0.4, about Mercury’s distance, the planet races along at 47.1 kilometres per second, and its year is just 0.25 of ours, about three months.', note: 'r = 0.4 AU: v = 47.1 km/s, T = 0.25 year' }
   ] },
   { after: 2, sim: 'plot', title: 'The drag paradox: lose energy, go faster', spec: {
-      x: [6.4, 10], y: [-70, 40], xl: 'orbit radius r (thousand km from the Earth’s centre)', yl: 'energy per kilogram (MJ/kg)',
+      x: [6.4, 8], y: [-70, 100], xl: 'orbit radius r (thousand km from the Earth’s centre)', yl: 'energy per kilogram (MJ/kg)',
       params: [{ n: 'r', label: 'Orbit radius r', min: 6.6, max: 10, step: 0.01, v: 6.79, unit: 'thousand km' }],
       curves: [
         { f: '199.3/x', c: 'green', label: 'kinetic energy GM/2r' },
@@ -26,7 +26,7 @@
       { say: 'So a force pointing backwards ends up making the satellite faster, because it is not the only force. The same rule says that to catch up with a craft ahead of you in orbit, you first slow down.', note: 'Drag backwards, yet v rises. To catch up in orbit, brake' }
     ] },
   { after: 3, sim: 'plot', title: 'Reading orbits from the effective potential', spec: {
-      x: [0, 6], y: [-1.6, 1], xl: 'distance from the star r (radius of the circle for L = 1)', yl: 'energy (in units of GMm per that radius)',
+      x: [0, 6], y: [-1.6, 2], xl: 'distance from the star r (radius of the circle for L = 1)', yl: 'energy (in units of GMm per that radius)',
       params: [{ n: 'L', label: 'Angular momentum L', min: 0.5, max: 1.5, step: 0.05, v: 1 },
                { n: 'En', label: 'Total energy E', min: -0.5, max: 0.3, step: 0.05, v: -0.3 }],
       curves: [

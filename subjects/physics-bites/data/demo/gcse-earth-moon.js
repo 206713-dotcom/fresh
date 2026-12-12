@@ -3,7 +3,7 @@
       x: [0, 365], y: [0, 24], xl: 'day of the year (from 1 January)', yl: 'hours of daylight',
       params: [{ n: 'L', label: 'Latitude', min: 0, max: 60, step: 0.5, v: 51.5, unit: '° north' }],
       curves: [{ f: '2*acos(-tan(L*PI/180)*tan(23.4*PI/180*sin(2*PI*(x-80)/365)))*180/PI/15', c: 'orange', label: 'hours of daylight' }],
-      marks: [{ x: '172', label: '21 June', c: 'yellow' }, { x: '355', label: '21 Dec', c: 'teal' }],
+      marks: [{ x: '172', label: 'June', c: 'yellow' }, { x: '355', label: 'Dec', c: 'teal' }],
       trace: 0, ghost: true, xn: 'day', xu: '', yn: 'daylight', yu: 'h',
       read: [{ label: 'Midday Sun in June', f: '90 - abs(L - 23.4)', unit: '° up', d: 0 }, { label: 'in December', f: '90 - abs(L + 23.4)', unit: '° up', d: 0 }] },
     steps: [
@@ -27,9 +27,10 @@
       { say: 'The Earth\'s shadow plays no part in any of this. The phase is simply how much of the sunlit half is turned towards us.', note: 'Phases are not the Earth\'s shadow' }
     ] },
   { after: 4, sim: 'plot', title: 'Why the phases take 29.5 days, not 27.3', spec: {
-      x: [0, 35], y: [0, 500], xl: 'days', yl: 'angle turned (degrees)',
+      x: [0, 35], y: [0, 600], xl: 'days', yl: 'angle turned (degrees)',
       curves: [{ f: '360*x/27.3', c: 'blue', label: 'Moon round the Earth (against the stars)' }, { f: '360 + 360*x/365.25', c: 'orange', label: 'where it must reach to line up with the Sun again' }],
-      marks: [{ x: '27.3', label: '27.3', c: 'blue' }, { x: '29.5', label: '29.5', c: 'orange' }] },
+      marks: [{ x: '27.3', label: '27.3', c: 'blue' }, { x: '29.5', label: '29.5', c: 'orange' }],
+      trace: 0, xn: 'day', xu: '', yn: 'Moon has turned', yu: '°' },
     steps: [
       { say: 'The blue line is the angle the Moon has gone round the Earth, measured against the stars. It reaches 360 degrees, one full orbit, after 27.3 days.', note: 'One orbit against the stars: 27.3 days' },
       { say: 'But the phases depend on where the Sun is. Because the Earth is moving round the Sun, the Sun\'s direction slowly moves too. The orange line is where the Moon must reach to line up with the Sun again: 360 degrees, plus that extra.', note: 'To repeat a phase: 360° plus the Sun\'s drift' },

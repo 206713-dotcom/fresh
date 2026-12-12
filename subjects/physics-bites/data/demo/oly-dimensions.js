@@ -28,7 +28,7 @@
       { say: 'Now read the Reynolds number at the bend: 51, every time. The ratio of the two drags is exactly Re divided by 51, so size, speed and liquid only matter through that one group. That is Buckingham at work.', note: 'Re at the bend = 51 always: F_inertial / F_viscous = Re/51' }
     ] },
   { after: 4, sim: 'plot', title: 'Why giants break: the square–cube law', spec: {
-      x: [0, 6], y: [0, 40], xl: 'scale factor k (every length × k)', yl: 'compared with the original (× )',
+      x: [0, 6], y: [0, 30], xl: 'scale factor k (every length × k)', yl: 'compared with the original (× )',
       params: [{ n: 'k', label: 'Scale factor k', min: 1, max: 6, step: 0.5, v: 1 }],
       curves: [
         { f: 'x*x', c: 'orange', label: 'bone strength ∝ area: k²' },
@@ -36,7 +36,7 @@
         { f: 'x', c: 'blue', label: 'stress in the bone: k³/k² = k' },
         { f: '1', c: 'green', dash: true, label: 'jump height: k³/k³ = 1' }],
       marks: [{ y: '5', label: 'bone breaks (safety factor 5)', c: 'yellow' }],
-      dots: [{ x: 'k', y: 'k*k*k', c: 'red' }, { x: 'k', y: 'k*k', c: 'orange' }, { x: 'k', y: 'k', label: 'stress', c: 'blue' }],
+      dots: [{ x: 'k', y: 'k*k*k', c: 'red' }, { x: 'k', y: 'k*k', c: 'orange' }, { x: 'k', y: 'k', c: 'blue' }],
       read: [{ label: 'Weight ×', f: 'k*k*k', d: 1 }, { label: 'Strength ×', f: 'k*k', d: 1 }, { label: 'Stress ×', f: 'k', d: 1 }] },
     steps: [
       { say: 'Every line here compares a scaled up animal with the original, at scale factor 1. Every length is multiplied by k, including the thickness of the bones.', note: 'Scale every length by k (k = 1 is the original)' },

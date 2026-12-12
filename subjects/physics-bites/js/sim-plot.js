@@ -11,6 +11,7 @@
      marks: [{ x: 'expr' } | { y: 'expr' }, label],   dashed lines at a value
      dots: [{ x: 'expr', y: 'expr', label, c }],      labelled points
      read: [{ label: 'Period T', f: '2*PI/w', unit: 's', d: 2 }]   more numbers in the readout
+     legend: 'tl' | 'tr' | 'bl' | 'br'   the corner for the legend (top left by default)
    } */
 (function () {
   const PB = window.PB;
@@ -45,6 +46,9 @@
       const [x0, x1] = spec.x, [y0, y1] = spec.y;
       const L = 66, R = 18, T = 26, B = 46, w = 600 - L - R;
       const v0 = P.map((p) => (p.v != null ? p.v : p.min));
+      // a label beside a point, turned to the left if it would run off the graph
+      const label = (txt, x, y, col) => { ctx.font = `600 ${12 * k.textScale}px system-ui, sans-serif`; const tw = ctx.measureText(txt).width;
+        if (x + 5 + tw > L + w - 4) k.text(txt, x - 5, y, col, 12, 'right', 600); else k.text(txt, x + 5, y, col, 12, 'left', 600); };
       let t = 0;
       return {
         frame(dt) {
@@ -79,7 +83,7 @@
             ctx.save(); ctx.setLineDash([6, 5]); ctx.strokeStyle = C[m.c] || C.yellow; ctx.lineWidth = 1.5; ctx.beginPath();
             if (m.axis === 'x') { ctx.moveTo(X(v), T); ctx.lineTo(X(v), T + h); } else { ctx.moveTo(L, Y(v)); ctx.lineTo(L + w, Y(v)); }
             ctx.stroke(); ctx.restore();
-            if (m.label) { if (m.axis === 'x') k.text(m.label, X(v) + 5, T + h - 12, C[m.c] || C.yellow, 12, 'left', 600); else k.text(m.label, L + w - 6, Y(v) - 10, C[m.c] || C.yellow, 12, 'right', 600); }
+            if (m.label) { if (m.axis === 'x') label(m.label, X(v), T + h - 12, C[m.c] || C.yellow); else k.text(m.label, L + w - 6, Y(v) - 10, C[m.c] || C.yellow, 12, 'right', 600); }
           });
           // the curves at the starting values, faint, to compare with
           if (spec.ghost && sl.some((s2, i) => s2.value !== v0[i])) curves.forEach((c) => {
@@ -103,7 +107,7 @@
           // labelled points
           dots.forEach((d) => {
             const x = d.fx(vals(0)), y = d.fy(vals(0)); if (!isFinite(x) || !isFinite(y) || x < x0 || x > x1 || y < y0 || y > y1) return;
-            k.circle(X(x), Y(y), 5, C[d.c] || C.yellow); if (d.label) k.text(d.label, X(x) + 9, Y(y) - 10, C[d.c] || C.yellow, 12, 'left', 600);
+            k.circle(X(x), Y(y), 5, C[d.c] || C.yellow); if (d.label) label(d.label, X(x) + 4, Y(y) - 10, C[d.c] || C.yellow);
           });
           // the moving dot
           let tx = null, ty = null;
@@ -116,9 +120,13 @@
             }
           }
           // legend
-          let ly = T + 16;
-          curves.forEach((c) => { if (!c.label) return; const col = C[c.c] || c.c || C.blue; ctx.font = `600 ${13 * k.textScale}px system-ui, sans-serif`; const tw = ctx.measureText(c.label).width;
-            k.rect(L + 8, ly - 11, tw + 34, 22, 'rgba(16,19,47,0.82)'); k.line(L + 14, ly, L + 30, ly, col, 3); k.text(c.label, L + 36, ly, col, 13, 'left', 600); ly += 26; });
+          const lab = curves.filter((c) => c.label), pos = spec.legend || 'tl';
+          ctx.font = `600 ${13 * k.textScale}px system-ui, sans-serif`;
+          const lw = lab.reduce((m, c) => Math.max(m, ctx.measureText(c.label).width), 0) + 34;
+          let ly = pos[0] === 'b' ? T + h - 16 - 26 * (lab.length - 1) : T + 16;
+          const lx = pos[1] === 'r' ? L + w - 8 - lw : L + 8;
+          lab.forEach((c) => { const col = C[c.c] || c.c || C.blue;
+            k.rect(lx, ly - 11, lw, 22, 'rgba(16,19,47,0.82)'); k.line(lx + 6, ly, lx + 22, ly, col, 3); k.text(c.label, lx + 28, ly, col, 13, 'left', 600); ly += 26; });
           // readout
           const bits = sl.map((s, i) => `${P[i].label || P[i].n} <b>${fx(s.value, decs(P[i].step || 1))}${P[i].unit ? ' ' + P[i].unit : ''}</b>`);
           reads.forEach((r) => { const v = r.fn(vals(0)); bits.push(`${r.label} <b>${fx(v, r.d != null ? r.d : autoD(v))}${r.unit ? ' ' + r.unit : ''}</b>`); });

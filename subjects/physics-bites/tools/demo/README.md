@@ -71,6 +71,8 @@ ideas, and any formula worth seeing as a graph). Every demonstration must be cor
 - `area: i`: shade under curve i. `time: true`: keep `t` running (a travelling wave: `A*sin(k*x - w*t)`).
 - `marks: [{ x: 'expr', label: '…', c: 'yellow' }]` or `{ y: 'expr' }`: dashed lines at a value; `dots: [{ x: 'expr', y: 'expr', label }]`.
 - `read: [{ label: 'Period T', f: '2*PI/w', unit: 's', d: 2 }]`: numbers worked out from the params, in the readout.
+- `legend: 'tr'` (or 'tl', 'bl', 'br'): the corner for the legend, clear of the curves. Labels near the right edge turn to the left.
+- The `trace` dot sweeps the whole x range every 6 s: to name a value, put a `dots` point there instead.
 
 ## Check
 
