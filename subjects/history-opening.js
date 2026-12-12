@@ -17,7 +17,8 @@ toggle.addEventListener('change', () => {
   }
 });
 
-if (toggle.checked && !reducedMotion.matches &&
+// a topic link from the Fresh Planner (?from=planner) opens the topic itself
+if (toggle.checked && !reducedMotion.matches && !/[?&]from=planner\b/.test(location.search) &&
     typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
   playOpening();
 }

@@ -21,6 +21,7 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
   }
   document.documentElement.dataset.theme = theme;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.HTMLDialogElement?.prototype.showModal) return;
+  if (/[?&]from=planner\b/.test(location.search)) return;   // a topic link from the Fresh Planner opens the topic itself
   try {
     if (localStorage.getItem('fresh.language.opening-disabled') === '1') return;
   } catch {
@@ -42,7 +43,7 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
 <script src="english/studio-navigation.js?v=paper-mocks" defer></script>
 <link rel="stylesheet" href="../photo-ocr/photo-ocr.css?v=1">
 <script src="../photo-ocr/answer-import.js?v=1" defer></script>
-<script src="../fresh-ai-gate.js?v=6" defer></script>
+<script src="../fresh-ai-gate.js?v=7" defer></script>
 <script type="module" src="english/study.mjs?v=ai-gate-3"></script>
 <link rel="stylesheet" href="../fresh-subject-header.css?v=text-return">
 <link rel="stylesheet" href="english/devices.css?v=devices1">

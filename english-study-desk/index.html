@@ -23,6 +23,7 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
   }
   document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.HTMLDialogElement?.prototype.showModal) return;
+  if (/[?&]from=planner\b/.test(location.search)) return;   // a topic link from the Fresh Planner opens the topic itself
   try {
     if (localStorage.getItem('fresh.literature.opening-disabled') === '1') return;
   } catch {
@@ -47,7 +48,7 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
 <link rel="stylesheet" href="../photo-ocr/photo-ocr.css">
 <script src="../photo-ocr/answer-import.js?v=1" defer></script>
 <script src="paragraph-revision.js?v=1" defer></script>
-<script src="timed.js?v=line-by-line" defer></script>
+<script src="timed.js?v=planner-1" defer></script>
 <script src="set-text-guides.js?v=2" defer></script>
 <script src="hullabaloo-practice.js" defer></script>
 <script src="lesson-teaching.js" defer></script>
@@ -62,14 +63,14 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
 <script src="set-text-path-midsummer.js?v=2" defer></script>
 <script src="lit-video.js?v=6" defer></script>
 <script src="library.js?v=path1" defer></script>
-<script src="../fresh-ai-gate.js?v=6" defer></script>
-<script src="../fresh-marker.js?v=19" defer></script>
+<script src="../fresh-ai-gate.js?v=7" defer></script>
+<script src="../fresh-marker.js?v=20" defer></script>
 <script src="marking.js?v=ai-gate-2" defer></script>
 <script src="mcq-bank.js?v=techniques" defer></script>
 <script src="poem-themes.js?v=1" defer></script>
 <script src="revision.js?v=themes1" defer></script>
 <script src="poem-lines.js?v=7" defer></script>
-<script src="quote-practice.js?v=path1" defer></script>
+<script src="quote-practice.js?v=planner-1" defer></script>
 <script src="app.js?v=path1" defer></script>
 <link rel="stylesheet" href="study-navigation.css?v=varied-practice">
 <link rel="stylesheet" href="../fresh-subject-header.css?v=text-return">

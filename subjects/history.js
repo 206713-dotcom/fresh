@@ -59,6 +59,7 @@ function courseTopics() {
 function link(text, href, className) {
   const anchor = element('a', text, className);
   anchor.href = href;
+  if (/^https?:/.test(href)) { anchor.target = '_blank'; anchor.rel = 'noopener'; }   // another website: the answer being written stays open
   return anchor;
 }
 

@@ -157,7 +157,7 @@ function quotePracticeView() {
     <p id="quote-context" hidden></p>
     <blockquote class="example" id="quote-line" data-reading-glossary="quote-definitions" hidden></blockquote>
     <details class="reading-glossary" id="quote-definitions" hidden><summary>Words in context</summary></details>
-    <p id="quote-reference" hidden><a href="https://www.litcharts.com/lit/hullabaloo-in-the-guava-orchard/quotes">Chapter quotation reference</a></p>
+    <p id="quote-reference" hidden><a href="https://www.litcharts.com/lit/hullabaloo-in-the-guava-orchard/quotes" target="_blank" rel="noopener">Chapter quotation reference on LitCharts (another website, opens in a new tab)</a></p>
     <p><strong id="quote-prompt"></strong></p>
     <div class="editor">
       <label for="quote-evidence">1. Copy one word or short phrase</label>
@@ -268,5 +268,5 @@ function wireQuotePractice() {
     bankStatus.textContent = added + " added, " + skipped + " skipped. " + personalHullabalooQuotes.length +
       (savedLocally ? " personal quotations in your bank." : " personal quotations available for this session. Browser storage is full or unavailable.");
   };
-  showNext();
+  showNext(location.hash === "#quotes/hullabaloo");   // the Fresh Planner's Hullabaloo topic starts with a Hullabaloo quote
 }

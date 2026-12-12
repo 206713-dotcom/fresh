@@ -141,7 +141,7 @@ function aiMark(card, q, answer) {
 // the mark scheme under an answer, as ticks: hits are the points ticked, r the AI's result (none: the student marks it)
 function schemeHtml(q, hits, r) {
   const title = r && r.via === 'ai' ? 'Marked by the AI marker' : r && r.via === 'rules' ? 'No marks yet' : 'Mark it against the mark scheme';
-  const say = r && r.via === 'ai' ? 'The points you made are ticked. If one is wrong, change the tick and save.' : r && r.via === 'rules' ? esc(r.reason) : (r && r.reason ? 'The AI marker could not finish, so check this one yourself. ' : '') + 'Tick each point your answer makes. Points that look covered are ticked for you; check them.';
+  const say = r && r.via === 'ai' ? (hits.some(Boolean) ? 'The points you made are ticked. If one is wrong, change the tick and save.' : 'None of these points were found in your answer. If you did make one, tick it and save.') : r && r.via === 'rules' ? esc(r.reason) : (r && r.reason ? 'The AI marker could not finish, so check this one yourself. ' : '') + 'Tick each point your answer makes. Points that look covered are ticked for you; check them.';
   return `<div class="wr"><div class="wr-sec"><h5>${title}</h5><p class="hm-note" style="margin:0 0 8px">${say}</p><ul class="rub">${(q.rubric || []).map((p, i) => `<li><label><input type="checkbox" data-rp="${i}"${hits[i] ? ' checked' : ''}><span>${esc(p)}</span></label></li>`).join('')}</ul></div><div class="wq-row"><button type="button" class="btn small" data-bsave>Save my mark</button><span class="rub-score"></span></div>${q.explanation ? `<details class="wr-model"><summary>Why</summary><p>${esc(q.explanation)}</p></details>` : ''}</div>`;
 }
 // draw the mark scheme under a card's answer, ticked by key words, for the student to mark

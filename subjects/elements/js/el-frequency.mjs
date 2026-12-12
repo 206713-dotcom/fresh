@@ -46,6 +46,7 @@ function element(tag, text, className) {
 function link(text, href) {
   const node = element('a', text);
   node.href = href;
+  node.target = '_blank'; node.rel = 'noopener';   // the papers are on other websites: Elements stays open behind them
   return node;
 }
 
@@ -207,8 +208,8 @@ export async function mountFrequency(panel, course) {
       <summary>Which papers are included and how marks are counted</summary>
       <p>Rankings and topic practice use the papers marked Topic indexed below. Papers awaiting topic review are available in the archive.</p>
       <p>Each question part uses its printed mark value. For a part tagged with several concepts, we divide the marks evenly between them for the ranking. A concept’s share uses the full marks available in the selected papers. Questions on removed topics stay outside the rankings.</p>
-      ${addMaths ? '<p>The index covers a sample of papers across all eight years. Paper 1 became non-calculator in 2025. The rankings exclude standalone questions on retired topics such as matrices and indices and surds. <a href="https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf">Cambridge 0606 syllabus</a></p>' : ''}
-      <p>Expand a concept to see its question parts. Each reference opens the source at the relevant page when available.</p>
+      ${addMaths ? '<p>The index covers a sample of papers across all eight years. Paper 1 became non-calculator in 2025. The rankings exclude standalone questions on retired topics such as matrices and indices and surds. <a href="https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf" target="_blank" rel="noopener">Cambridge 0606 syllabus</a></p>' : ''}
+      <p>Expand a concept to see its question parts. Each reference opens the source on another website, in a new tab, at the relevant page when available.</p>
       ${canPreview ? '<p>Choose Show practice PDF under a concept to view the matching question parts in one PDF. The pack follows the selected years and paper.</p>' : ''}
       <p>May/June 2020 papers were published for practice. The exams were cancelled, so these papers are outside the rankings.</p>
       <ul></ul>

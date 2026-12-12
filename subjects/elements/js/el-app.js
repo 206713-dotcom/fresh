@@ -721,14 +721,14 @@
       <header class="cp">
         <p class="cp-k">Cambridge IGCSE ${addMaths ? 'Additional Mathematics · 0606' : core ? 'Mathematics · 0580 Core' : 'Mathematics · 0580 Extended'}</p>
         <h1 class="cp-t">Past papers.</h1>
-        <p class="cp-sub">See which concepts come up most and how many marks they have been worth since 2018. Open any concept for its questions in the real papers, with the mark schemes.</p>
+        <p class="cp-sub">See which concepts come up most and how many marks they have been worth since 2018. Open any concept for its questions in the real papers, with the mark schemes. They open on past-paper websites, in a new tab.</p>
         <div class="cp-row pp-row"><span class="pp-tabs" role="group" aria-label="Course">${tab('ig', 'IGCSE Extended')}${tab('core', 'IGCSE Core')}${tab('am', 'Add Maths')}</span><a class="pp-sit" href="#test">Sit a past-paper style paper</a></div>
       </header>
       <section class="frequency" aria-label="Skill frequency">
         <p class="frequency-status" role="status">Loading reviewed papers…</p>
       </section>`;
     const panel = $('.frequency', view);
-    import('./el-frequency.mjs?v=11')
+    import('./el-frequency.mjs?v=12')
       .then(({ mountFrequency }) => mountFrequency(panel, c))
       .catch(() => {
         const status = $('.frequency-status', panel);

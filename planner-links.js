@@ -47,19 +47,19 @@
   });
 
   /* ---------- English Language: a task on the Practice Desk, marked as reviewed or handed in ---------- */
-  const EN = 'subjects/english-language.html', enKey = 'fresh-english-0500:';
-  const en = (task, notes) => Object.assign(pg('', notes ? EN + notes : '', `${EN}?task=${task}#practice`), { task });
+  const EN = 'subjects/english-language.html?from=planner', enKey = 'fresh-english-0500:';
+  const en = (task, notes) => Object.assign(pg('', notes ? EN + notes : '', `${EN}&task=${task}#practice`), { task });
   const english = {
-    topics: { 0: [en('comprehension', '#topic-1')], 1: [en('summary', '#topic-3')], 2: [en('language', '#topic-2')], 3: [en('extended')], 4: [en('directed', '?skill=directed#workshop')], 5: [en('evaluation', '?skill=evaluate-survey#workshop')], 6: [en('descriptive', '?skill=descriptive#workshop')], 7: [en('narrative', '?skill=narrative-choice#workshop')], 8: [Object.assign(pg('', `${EN}#notebook`, null), { task: '' })] },
+    topics: { 0: [en('comprehension', '#topic-1')], 1: [en('summary', '#topic-3')], 2: [en('language', '#topic-2')], 3: [en('extended')], 4: [en('directed', '&skill=directed#workshop')], 5: [en('evaluation', '&skill=evaluate-survey#workshop')], 6: [en('descriptive', '&skill=descriptive#workshop')], 7: [en('narrative', '&skill=narrative-choice#workshop')], 8: [Object.assign(pg('', `${EN}#notebook`, null), { task: '' })] },
     need: 1, unit: 'task reviewed', whole: true, quiet: [8],   // the notebook saves no task
     count: (pages) => pages.filter((x) => { try { return localStorage.getItem(`${enKey}review:${x.task}`) === '1' || num(obj(J(`${enKey}submitted:${x.task}`)).submittedAt) > 0; } catch { return false; } }).length,
   };
 
   /* ---------- English Literature: the English Study Desk, a short quiz per skill or set text ---------- */
-  const LIT = 'english-study-desk/index.html#';
+  const LIT = 'english-study-desk/index.html?from=planner#';
   const lit = (notes, quiz) => pg('', LIT + notes, quiz ? LIT + quiz : '');
   const literature = {
-    topics: { 0: [lit('anthology', 'mcq/volume-1')], 1: [lit('lesson/poetry-sound', 'mcq/poetry')], 2: [lit('texts/hullabaloo', 'mcq/hullabaloo')], 3: [lit('texts/hullabaloo', 'quotes')], 4: [lit('texts/midsummer', 'mcq/midsummer')], 5: [lit('lesson/stagecraft', 'practice/drama')], 6: [lit('lesson/writer-effect', 'practice/reading')], 7: [lit('skills/unseen', 'practice/unseen')], 8: [lit('lesson/literary-essay', 'practice/writing')] },
+    topics: { 0: [lit('anthology', 'mcq/volume-1')], 1: [lit('lesson/poetry-sound', 'mcq/poetry')], 2: [lit('texts/hullabaloo', 'mcq/hullabaloo')], 3: [lit('texts/hullabaloo', 'quotes/hullabaloo')], 4: [lit('texts/midsummer', 'mcq/midsummer')], 5: [lit('lesson/stagecraft', 'practice/drama')], 6: [lit('lesson/writer-effect', 'practice/reading')], 7: [lit('skills/unseen', 'practice/unseen')], 8: [lit('lesson/literary-essay', 'practice/writing')] },
     need: 1, unit: 'quiz checked', quiet: [3],   // topic 3's quotation practice saves nothing
     count: () => num(obj(obj(J('english-study-desk-v1')).activity).quizSubmissions),
   };
@@ -104,7 +104,7 @@
       0: [ph('measurement')], 1: [ph('suvat')], 2: [ph('mass-weight')], 3: [ph('forces', 'Forces and Hooke’s law'), ph('moments', 'Moments')], 4: [ph('newton')],
       5: [ph('energy', 'Energy'), ph('work-power', 'Work and power'), ph('resources', 'Energy resources')], 6: [ph('pressure')], 7: [ph('particles')],
       8: [ph('expansion', 'Thermal expansion'), ph('shc', 'Specific heat capacity')], 9: [ph('heat-transfer')], 10: [ph('waves')], 11: [ph('reflection-refraction', 'Reflection and refraction'), ph('lenses', 'Lenses')],
-      12: [ph('em-spectrum')], 13: [ph('sound')], 14: [Object.assign(ph('magnets'), { few: 3 })],
+      12: [ph('em-spectrum')], 13: [ph('sound')], 14: [Object.assign(ph('magnets'), { few: 3, cards: '' })],
       15: [ph('static', 'Charge and fields'), ph('current-pd', 'Current and p.d.'), ph('circuits', 'Resistance'), ph('power-cost', 'Energy, power and cost')], 16: [ph('series-parallel')], 17: [ph('safety')],
       18: [ph('induction', 'Induction'), ph('electromagnets', 'Magnetic effect of a current'), ph('magnetism', 'Force on a conductor'), ph('motor', 'The d.c. motor'), ph('transformer', 'The transformer')],
       19: [ph('atom')], 20: [ph('radiation', 'Detecting radiation'), ph('radioactivity', 'Decay and half-life')], 21: [ph('earth-moon', 'The Earth and Moon'), ph('solar-system', 'The Solar System')], 22: [ph('stars', 'Stars'), ph('orbits', 'The Universe')],
@@ -168,7 +168,7 @@
   };
 
   /* ---------- History: notes and a quiz for each key question ---------- */
-  const HI = 'subjects/history.html#';
+  const HI = 'subjects/history.html?from=planner#';
   const hi = (notes, quiz) => Object.assign(pg('', HI + notes, quiz ? `${HI}history-quiz/${quiz}` : ''), { q: quiz || '', cards: quiz ? `${HI}history-flashcards/${quiz}` : '' });
   const history = {
     topics: Object.assign(each(['versailles', 'league', 'outbreak-1939', 'cold-war', 'containment', 'eastern-europe'], (id) => [hi(`history-topic-${id}`, id)]), {

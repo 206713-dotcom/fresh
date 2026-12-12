@@ -123,7 +123,7 @@ function timedView() {
       <p id="timed-skill" class="timed-skill"></p>
       <div id="timed-passage" data-reading-glossary="passage-definitions" class="example model" hidden></div>
       <details class="reading-glossary" id="passage-definitions" hidden><summary>Words in context</summary></details>
-      <p id="hullabaloo-links" hidden><a href="#timed/bank-hullabaloo">Browse 400 chapter questions</a> · <a href="https://www.litcharts.com/lit/hullabaloo-in-the-guava-orchard/quotes">Chapter quotation reference</a></p>
+      <p id="hullabaloo-links" hidden><a href="#timed/bank-hullabaloo">Browse 400 chapter questions</a> · <a href="https://www.litcharts.com/lit/hullabaloo-in-the-guava-orchard/quotes" target="_blank" rel="noopener">Chapter quotation reference on LitCharts (another website, opens in a new tab)</a></p>
       <label id="hullabaloo-chapter-choice" hidden>Jump to chapter <select id="hullabaloo-chapter"></select></label>
       <details id="hullabaloo-extract" hidden>
         <summary>Use a passage from your copy</summary>
