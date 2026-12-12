@@ -29,13 +29,17 @@
   const Voice = {
     list() { return window.speechSynthesis ? speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)) : []; },
     has() { return this.list().length > 0; },
-    // one voice for each speaker: a woman's and a man's where the device has both, British first; otherwise the pitch tells them apart
+    // one voice for each speaker: a woman's and a man's where the device has both; otherwise a small change of pitch tells them apart.
+    // The clearest voices come first: natural-sounding ones, then British, then the other main accents, then voices kept on the device.
+    // Joke and robot voices (Apple's Fred, Zarvox, Bells and the like) and eSpeak are left out unless the device has nothing else.
     cast(voices) {
-      const vs = this.list().sort((a, b) => (/en-GB/i.test(b.lang) - /en-GB/i.test(a.lang)) || (b.localService - a.localService));
-      const F = /female|samantha|karen|moira|tessa|fiona|victoria|susan|zira|hazel|libby|sonia|serena|kate|martha|maisie|allison|ava|catherine|stephanie/i, M = /\bmale|daniel|alex|fred|tom\b|oliver|george|david|ryan|arthur|thomas|james|mark|gordon|aaron|rishi/i;
+      const BAD = /\b(fred|albert|bad news|good news|bahh|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|whisper|wobble|zarvox|junior|ralph|kathy|princess|deranged|hysterical|pipe organ|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b|espeak|compact/i;
+      const rank = v => (/natural|neural|premium|enhanced|siri/i.test(v.name) ? 8 : 0) + (/en[-_]GB/i.test(v.lang) ? 4 : /en[-_](US|AU|IE|NZ|CA)/i.test(v.lang) ? 2 : 0) + (v.localService ? 1 : 0);
+      const all = this.list(), good = all.filter(v => !BAD.test(v.name)), vs = (good.length ? good : all).sort((a, b) => rank(b) - rank(a));
+      const F = /female|samantha|karen|moira|tessa|fiona|victoria|susan|zira|hazel|libby|sonia|serena|kate|martha|maisie|allison|ava|catherine|stephanie|jenny|aria|emma|michelle/i, M = /\bmale|daniel|alex|tom\b|oliver|george|david|ryan|arthur|thomas|james|mark|gordon|aaron|rishi|guy|brian|andrew|christopher|eric|william/i;
       const fem = vs.filter(v => F.test(v.name)), mal = vs.filter(v => !F.test(v.name) && M.test(v.name)), used = { f: 0, m: 0 }, out = {};
       Object.entries(voices).forEach(([k, d]) => { const g = d.v === 'm' ? 'm' : 'f', pool = g === 'm' ? mal : fem, i = used[g]++;
-        out[k] = { voice: pool[i % (pool.length || 1)] || vs[0] || null, pitch: (pool.length ? 1 : g === 'm' ? 0.8 : 1.2) + (pool.length > i ? 0 : (i % 2 ? -0.12 : 0.12) * (i ? 1 : 0)) }; });
+        out[k] = { voice: pool[i % (pool.length || 1)] || vs[0] || null, pitch: (pool.length ? 1 : g === 'm' ? 0.9 : 1.1) + (pool.length > i ? 0 : (i % 2 ? -0.08 : 0.08) * (i ? 1 : 0)) }; });
       return out;
     },
     timer: 0, live: false,
@@ -51,14 +55,16 @@
       const next = () => {
         clearTimeout(self.timer); if (!self.live) return;
         if (k >= q.length) { self.live = false; if (o.end) o.end(); return; }
-        const it = q[k++], c = cast[it.s] || {}, u = new SpeechSynthesisUtterance(it.t.trim());
+        const prev = k ? q[k - 1] : null, it = q[k++], c = cast[it.s] || {}, u = new SpeechSynthesisUtterance(it.t.trim().replace(/\b[A-Z](?:-[A-Z])+\b/g, m => m.split('-').join(', ')));   // a spelt-out name is said a letter at a time
         if (c.voice) { u.voice = c.voice; u.lang = c.voice.lang; } else u.lang = 'en-GB';
-        u.pitch = c.pitch || 1; u.rate = o.rate || 0.95;
+        u.pitch = c.pitch || 1; u.rate = o.rate || 0.88; u.volume = 1;
         let gone = false; const go = () => { if (gone) return; gone = true; next(); };
         u.onend = go; u.onerror = e => { if (e && (e.error === 'interrupted' || e.error === 'canceled')) return; go(); };
-        self.timer = setTimeout(go, it.t.length * 110 + 6000);   // a device that never says "finished" must not stall the test
+        self.timer = setTimeout(go, it.t.length * 120 + 6000);   // a device that never says "finished" must not stall the test
         if (o.line) o.line(it.i, k / q.length);
-        speechSynthesis.speak(u);
+        // a short breath when the speaker changes, so turns do not run into each other
+        if (prev && prev.s !== it.s) { clearTimeout(self.timer); self.timer = setTimeout(() => { if (!self.live) return; self.timer = setTimeout(go, it.t.length * 120 + 6000); speechSynthesis.speak(u); }, 450); }
+        else speechSynthesis.speak(u);
       };
       next();
     },
