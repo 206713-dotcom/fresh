@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../../gis-points.css?v=6">
+<script src="../../gis-points.js?v=9"></script>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://gisfresh.goatcounter.com; font-src 'self' data:; connect-src 'self' https://gisfresh.goatcounter.com; media-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../../fresh.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="IELTS Academic on Fresh: Listening, Reading, Writing and Speaking explained question type by question type, with the vocabulary and grammar for band 7, and a Test Room with full practice tests.">
+<title>IELTS | Fresh</title>
+<link rel="stylesheet" href="../chemistry/fonts.css?v=quilio-2711">
+<link rel="stylesheet" href="app.css?v=1">
+<link rel="stylesheet" href="ielts.css?v=1">
+<link rel="stylesheet" href="../science-loading.css?v=1">
+<link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
+</head>
+<body>
+
+<nav class="fresh-subject-bar fresh-subject-course" aria-label="Fresh navigation">
+  <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
+  <a class="fresh-subject-title" href="#start">IELTS</a>
+</nav>
+<div class="science-loading" id="science-loading" data-subject="IELTS">
+  <div>
+    <span class="science-spinner" aria-hidden="true"></span>
+    <h1>Opening IELTS</h1>
+    <p role="status">Loading lessons and study tools…</p>
+    <div class="science-loading-actions" hidden>
+      <button type="button">Try again</button>
+      <a href="../../">Back to Fresh</a>
+    </div>
+  </div>
+</div>
+<noscript><style>#science-loading { display: none; }</style><p>Enable JavaScript to use IELTS. <a href="../../">Back to Fresh</a></p></noscript>
+<script src="../science-loading.js?v=1"></script>
+
+<section class="start" id="start" aria-label="IELTS home">
+<nav class="fresh-subject-bar" aria-label="Fresh navigation">
+  <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
+  <a class="fresh-subject-title" href="#start">IELTS</a>
+</nav>
+ <div class="hero">
+  <div class="start-top">
+    <span class="grow" style="flex:1"></span>
+    <a class="tool on-sky" href="../ielts-test/index.html">Test Room</a>
+    <a class="tool on-sky" href="#glossary">Glossary</a>
+    <a class="tool on-sky sky-more" href="#flashcards">Flashcards</a>
+  </div>
+  <div class="start-main">
+    <div class="start-copy">
+      <p class="eyebrow">IELTS Academic · Listening, Reading, Writing, Speaking</p>
+      <h1>Know the test. <span class="hl">Raise your band.</span></h1>
+      <p class="lede">Every question type explained with a method, the writing and speaking the examiner rewards, and full practice tests that tell you what to study next.</p>
+      <nav class="stage-pick" id="stagePick" aria-label="Choose where to start"></nav>
+      <div class="start-cta">
+        <a class="btn" href="#ielts">Start learning <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="../ielts-test/index.html">Take a practice test</a>
+      </div>
+    </div>
+    <div class="band-card panel" id="bandCard" aria-label="Band calculator">
+      <p class="kicker">Band calculator</p>
+      <p class="band-big"><b id="bandOverall">6.5</b><span>overall band</span></p>
+      <div class="band-rows" id="bandRows"></div>
+      <p class="band-note" id="bandNote"></p>
+    </div>
+  </div>
+  <div class="start-foot">
+    <details class="live-note">
+      <summary>How the overall band is worked out</summary>
+      <div>
+        <p>Each of the four skills gets a band from 0 to 9, in half bands. The overall band is their average, rounded to the nearest half band: an average ending in .25 goes up to .5, and one ending in .75 goes up to the next whole band.</p>
+        <p>Listening and Reading are marked out of 40. The number of right answers for each band shown here is approximate: the real conversion changes a little from one test to the next.</p>
+      </div>
+    </details>
+  </div>
+  <a class="scroll-cue" href="#start" data-jump="homeMore">What to study next, and where to start <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+ </div>
+ <div class="home-more" id="homeMore"></div>
+</section>
+
+<header class="bar" id="bar" hidden>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  <span class="grow"></span>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    <input id="q" type="search" placeholder="Search lessons and terms" autocomplete="off" aria-label="Search lessons and terms">
+    <div class="results" id="results" hidden></div>
+  </div>
+  <a class="tool" href="../ielts-test/index.html" title="Test Room: full practice tests" aria-label="Test Room"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 3h5"/></svg><span>Test Room</span></a>
+  <a class="tool" href="#glossary" data-tool="glossary" title="Glossary" aria-label="Glossary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/></svg><span>Glossary</span></a>
+  <a class="tool" href="#flashcards" data-tool="flashcards" title="Flashcards" aria-label="Flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6.5" width="13" height="13" rx="2"/><path d="M7.5 4.5h11a2 2 0 0 1 2 2v11"/></svg><span>Flashcards</span></a>
+</header>
+
+<main id="view" tabindex="-1" hidden></main>
+
+<script defer src="js/parse.js?v=1"></script>
+<script defer src="js/kw.js?v=1"></script>
+<script defer src="js/shared.js?v=1"></script>
+<script defer src="js/app.js?v=1"></script>
+</body>
+</html>
