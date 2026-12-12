@@ -65,7 +65,8 @@
   const stageFig = (P, A, N, vl, best, T) => {
     const on = new Set(); for (let q = 0; q + 1 < best.length; q++) on.add(best[q] + ',' + best[q + 1]);
     A.forEach((a) => { const g = on.has(a.i + ',' + a.j); a.c = g ? 1 : 5; a.lw = g ? 2.6 : 1.3; a.lab = a.w; a.tc = g ? 1 : 4; });
-    const F = arcs(P, A, { vl, t: 0.32, sh: 0.1 });
+    const F = arcs(P, A, { t: 0.3, sh: 0.1 });
+    P.forEach((p, i) => { if (vl[i] !== '') F.text.push({ x: p[0] + 0.06, y: p[1] + 0.2, s: vl[i], c: 3, al: 'left' }); });
     return Object.assign({ x: [-0.3, T + 1.45], y: [-1.5, 1.5], axes: false }, F);
   };
   /* recurrence closed forms for u_{n+2} = p u_{n+1} + q u_n */
@@ -79,7 +80,7 @@
   EL.prove.add({
     'd2-transport': [
       { v: { m: [2, 3, 1, 3], n: [2, 4, 1, 3], seed: [1, 40, 1, 1] },
-        lab: { m: R`\text{sources}`, n: R`\text{destinations}` },
+        lab: { seed: R`\text{example}`, m: R`\text{sources}`, n: R`\text{destinations}` },
         sim: R`A random transportation problem, started by the north-west corner method. Solve $R_i + K_j = C_{ij}$ in the used cells, with $R_1 = 0$. The shadow costs then price the whole plan: adding up cost × units cell by cell gives the same total as $\sum R_i \times \text{supply}_i + \sum K_j \times \text{demand}_j$.`,
         a: 'Total cost, cell by cell', b: R`$\sum R_i s_i + \sum K_j d_j$`,
         run: (v, S) => {
@@ -93,7 +94,7 @@
             fig: tableFig(T, null) };
         } },
       { v: { m: [2, 3, 1, 3], n: [2, 4, 1, 3], seed: [1, 40, 1, 1], k: [1, 6, 1, 1] },
-        lab: { m: R`\text{sources}`, n: R`\text{destinations}`, k: R`\text{empty cell}` },
+        lab: { seed: R`\text{example}`, m: R`\text{sources}`, n: R`\text{destinations}`, k: R`\text{empty cell}` },
         sim: R`A random transportation problem, started by the north-west corner method. Move one unit into an empty cell round its stepping-stone cycle (+ and − in turn through used cells) and work out how much the total cost changes. The improvement index says $I_{ij} = C_{ij} - R_i - K_j$.`,
         a: 'Change in total cost, moving 1 unit', b: R`$C_{ij} - R_i - K_j$`,
         run: (v, S) => {
@@ -117,7 +118,7 @@
 
     'd2-alloc': [
       { v: { n: [2, 5, 1, 4], seed: [1, 40, 1, 1] },
-        lab: { n: R`n \text{ workers}` },
+        lab: { seed: R`\text{example}`, n: R`n \text{ workers}` },
         sim: R`A random $n \times n$ cost table. Try every allocation of workers to tasks and find the cheapest. Then reduce the table: take the least entry $r_i$ from each row, then the least $k_j$ from each column. Every allocation drops by the same $\sum r_i + \sum k_j$, so the best allocation on the reduced table is still the best.`,
         a: 'Cheapest allocation, every one tried', b: R`Best on reduced $+ \sum r_i + \sum k_j$`,
         run: (v, S) => {
@@ -133,7 +134,7 @@
             fig: twoTables(C, D, best, null, 'cost', 'reduced') };
         } },
       { v: { n: [3, 5, 1, 4], seed: [1, 40, 1, 1] },
-        lab: { n: R`n \text{ workers}` },
+        lab: { seed: R`\text{example}`, n: R`n \text{ workers}` },
         sim: R`A reduced cost table whose zeros can be covered by fewer than $n$ lines (found by trying every set of lines). Take the least uncovered entry $m$ from the uncovered entries and add it where lines cross. Try every allocation before and after: each changes by the same amount, so the best allocation is unchanged.`,
         a: 'Cheapest allocation before adjusting', b: 'Cheapest after, corrected',
         run: (v, S) => {
@@ -165,7 +166,7 @@
 
     'd2-flows1': [
       { v: { k: [2, 4, 1, 3], seed: [1, 40, 1, 1], cut: [0, 15, 1, 1] },
-        lab: { k: R`\text{inner nodes}`, cut: R`\text{cut}` },
+        lab: { seed: R`\text{example}`, k: R`\text{inner nodes}`, cut: R`\text{cut}` },
         sim: R`A random network. Choose a cut: the inner nodes on the source side are blue, those on the sink side pink. Its capacity adds only the forward arcs (gold); arcs crossing back (dashed) add nothing. Find the maximum flow by augmenting paths: it can never be more than the cut.`,
         a: 'Maximum flow (augmenting paths)', b: 'Capacity of this cut',
         run: (v, S) => {
@@ -179,7 +180,7 @@
             fig: Object.assign({ x: [-0.5, 4.6], y: [-1.5, 1.5], eq: true, axes: false }, arcs(P, A, { vc: P.map((_, i) => (src(i) ? 0 : 2)), vl: P.map((_, i) => nm(i)) })) };
         } },
       { v: { k: [2, 4, 1, 4], seed: [1, 40, 1, 1] },
-        lab: { k: R`\text{inner nodes}` },
+        lab: { seed: R`\text{example}`, k: R`\text{inner nodes}` },
         sim: R`A random network. Try every cut, every way of putting the inner nodes on the source or sink side, and find the smallest capacity. Then find the largest flow by augmenting paths. The theorem says they are equal.`,
         a: 'Smallest cut, every cut tried', b: 'Maximum flow (augmenting paths)',
         run: (v, S) => {
@@ -196,7 +197,7 @@
 
     'd2-flows2': [
       { v: { k: [2, 3, 1, 3], seed: [1, 40, 1, 1], cut: [0, 7, 1, 1] },
-        lab: { k: R`\text{inner nodes}`, cut: R`\text{cut}` },
+        lab: { seed: R`\text{example}`, k: R`\text{inner nodes}`, cut: R`\text{cut}` },
         sim: R`Arcs with lower and upper capacities, shown as $l$–$u$. Find the largest feasible flow by trying every whole-number flow that fits. A cut's capacity is $\sum u$ over forward arcs minus $\sum l$ over arcs crossing back (dashed), because those must carry at least $l$ back. No feasible flow can beat it.`,
         a: 'Largest flow, every flow tried', b: R`$\sum u_{\text{forward}} - \sum l_{\text{back}}$`,
         run: (v, S) => {
@@ -221,8 +222,8 @@
             note: R`Arcs show a largest flow, then (lower–upper). This cut: ${cap}. The smallest cut is ${mc}, equal to the largest flow.`,
             fig: Object.assign({ x: [-0.5, 4.6], y: [-1.5, 1.5], eq: true, axes: false }, arcs(P, A, { vc: P.map((_, i) => (src(i) ? 0 : 2)), vl: P.map((_, i) => nm(i)) })) };
         } },
-      { v: { c: [1, 15, 1, 6], seed: [1, 40, 1, 1] },
-        lab: { c: R`c \text{ (vertex } V)` },
+      { v: { c: [1, 15, 1, 6], seed: [1, 40, 1, 12] },
+        lab: { seed: R`\text{example}`, c: R`c \text{ (vertex } V)` },
         sim: R`Vertex $V$ can pass at most $c$ units. Find the largest flow by trying every whole-number flow, keeping only those with at most $c$ through $V$. Then split $V$ into $V_1 \to V_2$ with an arc of capacity $c$ (gold) and find the maximum flow of the new network by augmenting paths.`,
         a: 'Largest flow, every flow tried', b: R`Maximum flow with $V$ split`,
         run: (v, S) => {
@@ -247,7 +248,7 @@
 
     'd2-dp': [
       { v: { T: [2, 5, 1, 3], s: [2, 3, 1, 3], seed: [1, 40, 1, 1], mode: [1, 2, 1, 1] },
-        lab: { T: R`\text{stages}`, s: R`\text{states}`, mode: R`1 \text{ shortest}, 2 \text{ longest}` },
+        lab: { seed: R`\text{example}`, T: R`\text{stages}`, s: R`\text{states}`, mode: R`1 \text{ shortest}, 2 \text{ longest}` },
         sim: R`A random stage network. List every route from the start to the end and keep the shortest (or longest). Then work backwards with Bellman's principle: $V(s) = \min(w + V(\text{next}))$ over the arcs out of $s$ (max for longest), starting from $V = 0$ at the end. Each node shows its $V$.`,
         a: 'Best of every route listed', b: R`$V(\text{start})$, working back`,
         run: (v, S) => {
@@ -262,7 +263,7 @@
             fig: stageFig(P, A, N, V.map(String), bp, v.T) };
         } },
       { v: { T: [2, 5, 1, 3], s: [2, 3, 1, 3], seed: [1, 40, 1, 1], mode: [1, 2, 1, 1] },
-        lab: { T: R`\text{stages}`, s: R`\text{states}`, mode: R`1 \text{ minimax}, 2 \text{ maximin}` },
+        lab: { seed: R`\text{example}`, T: R`\text{stages}`, s: R`\text{states}`, mode: R`1 \text{ minimax}, 2 \text{ maximin}` },
         sim: R`A random stage network. A route is judged by its worst arc: its largest (minimax) or smallest (maximin) weight. List every route and keep the best. Then work backwards: $V(s) = \min \max(w, V(\text{next}))$ over the arcs out of $s$ (swap min and max for maximin).`,
         a: 'Best of every route listed', b: R`$V(\text{start})$, working back`,
         run: (v, S) => {
@@ -280,8 +281,8 @@
     ],
 
     'd2-games': [
-      { v: { m: [2, 4, 1, 3], n: [2, 4, 1, 3], seed: [1, 40, 1, 1] },
-        lab: { m: R`\text{rows}`, n: R`\text{columns}` },
+      { v: { m: [2, 4, 1, 3], n: [2, 4, 1, 3], seed: [1, 40, 1, 6] },
+        lab: { seed: R`\text{example}`, m: R`\text{rows}`, n: R`\text{columns}` },
         sim: R`A random pay-off matrix for the row player. Search every cell for a saddle point: the smallest in its row and the largest in its column. Then compare the play-safe values: the row maximin (gold) and the column minimax (pink). A stable solution exists exactly when they are equal.`,
         a: 'Saddle point, every cell checked', b: 'Play-safe values compared',
         run: (v, S) => {
@@ -299,8 +300,8 @@
             note: R`Maximin ${mi(lo)} $\le$ minimax ${mi(hi)}, as always.` + (sad.length ? ' Green: the saddle point.' : ' With no saddle point, the players should mix their strategies.'),
             fig: { x: [-1.5, n + 0.8], y: [-m - 0.6, 0.9], axes: false, text, circles, segs: [{ x1: n - 0.4, y1: 0.45, x2: n - 0.4, y2: -m + 0.45, c: 5, w: 1 }, { x1: -0.5, y1: -m + 0.5, x2: n - 0.5, y2: -m + 0.5, c: 5, w: 1 }] } };
         } },
-      { v: { p: [0, 1, 0.05, 0.4], j: [1, 4, 1, 1], n: [2, 4, 1, 3], seed: [1, 40, 1, 1] },
-        lab: { j: R`\text{column played}`, n: R`\text{columns}` },
+      { v: { p: [0, 1, 0.05, 0.4], j: [1, 4, 1, 1], n: [2, 4, 1, 3], seed: [1, 40, 1, 11] },
+        lab: { seed: R`\text{example}`, j: R`\text{column played}`, n: R`\text{columns}` },
         sim: R`A random $2 \times n$ game. The row player plays row 1 with probability $p$; the column player sticks to one column. Play 40 000 rounds and average the gain. The formula is $E = pa_1 + (1 - p)a_2$, a straight line in $p$ for each column; the best $p$ is the highest point of the lowest line.`,
         a: 'Average gain over 40 000 rounds', b: R`$pa_1 + (1 - p)a_2$`,
         run: (v, S) => {
@@ -353,7 +354,7 @@
 
     'd2-decision': [
       { v: { k: [2, 4, 1, 3], seed: [1, 40, 1, 1], sure: [0, 40, 1, 10] },
-        lab: { k: R`\text{outcomes}`, sure: R`\text{sure pay-off}` },
+        lab: { seed: R`\text{example}`, k: R`\text{outcomes}`, sure: R`\text{sure pay-off}` },
         sim: R`Choose between a risky venture (a chance node with random probabilities and pay-offs, in £1000s) and a sure pay-off. Play the venture 100 000 times and average what it pays. The EMV, $\sum p \times \text{pay-off}$, predicts that long-run average; take the better branch.`,
         a: 'Best long-run average (100 000 plays)', b: 'Best EMV',
         run: (v, S) => {
@@ -362,14 +363,15 @@
           const avg = s / N, se = Math.sqrt(Math.max(0, s2 / N - avg * avg) / N), emv = p.reduce((t, q, i) => t + q * x[i], 0);
           const a = Math.max(avg, v.sure), b = Math.max(emv, v.sure), risky = emv > v.sure;
           const segs = [{ x1: 0.3, y1: 0, x2: 1.8, y2: 0.8, c: risky ? 1 : 5, w: risky ? 2.6 : 1.4 }, { x1: 0.3, y1: 0, x2: 4, y2: -1.5, c: risky ? 5 : 1, w: risky ? 1.4 : 2.6 }], text = [];
-          p.forEach((q, i) => { const y = 1.9 - i * (2 / Math.max(1, v.k - 1)) * 0.9; segs.push({ x1: 2, y1: 0.8, x2: 4, y2: y, c: 5, w: 1.3 }); text.push({ x: 2.9, y: (0.8 + y) / 2 + 0.12, s: 'p = ' + q, c: 4 }, { x: 4.15, y: y - 0.05, s: '£' + x[i] + 'k', al: 'left', c: 3 }); });
-          text.push({ x: 1.95, y: 1.1, s: 'EMV ' + nf(emv, 2), c: 1 }, { x: 4.15, y: -1.55, s: '£' + v.sure + 'k sure', al: 'left', c: 3 });
+          const gbp = (y) => (y < 0 ? '−£' : '£') + Math.abs(y) + 'k';
+          p.forEach((q, i) => { const y = 2 - i * (2 / Math.max(1, v.k - 1)) * 0.75; segs.push({ x1: 2, y1: 0.8, x2: 4, y2: y, c: 5, w: 1.3 }); text.push({ x: 3.55, y: 0.8 + (y - 0.8) * 0.78 + 0.1, s: 'p = ' + q, c: 4 }, { x: 4.15, y: y - 0.05, s: gbp(x[i]), al: 'left', c: 3 }); });
+          text.push({ x: 1.95, y: 0.35, s: 'EMV ' + nf(emv, 2), c: 1 }, { x: 4.15, y: -1.55, s: gbp(v.sure) + ' sure', al: 'left', c: 3 });
           return { a, b, ok: Math.abs(a - b) <= 4.5 * se + 1e-9,
             note: R`EMV $= ${p.map((q, i) => q + R` \times ${x[i]}`).join(' + ')} = ${nf(emv, 3)}$` + (risky ? ', better than the sure pay-off: take the risk.' : ', no better than the sure pay-off: take the sure thing.'),
             fig: { x: [-0.2, 5.3], y: [-2, 2.2], axes: false, segs, text, polys: [{ p: [[-0.1, -0.3], [0.5, -0.3], [0.5, 0.3], [-0.1, 0.3]], c: 0, fill: true }], circles: [{ x: 2, y: 0.8, r: 0.22, c: 2, fill: true }] } };
         }, mc: true },
-      { v: { r: [0.2, 1, 0.1, 0.5], k: [2, 4, 1, 3], seed: [1, 40, 1, 1] },
-        lab: { r: R`r \text{ in } u = x^r`, k: R`\text{outcomes}` },
+      { v: { r: [0.2, 1, 0.1, 0.5], k: [2, 4, 1, 3], seed: [1, 40, 1, 7] },
+        lab: { seed: R`\text{example}`, r: R`r \text{ in } u = x^r`, k: R`\text{outcomes}` },
         sim: R`A gamble with random pay-offs from 0 to 100 and a utility function $u(x) = x^r$ (a cautious person has $r < 1$). Play it 100 000 times and average the utility of what it pays. The formula: expected utility $= \sum p \times u(\text{pay-off})$.`,
         a: 'Average utility over 100 000 plays', b: R`$\sum p \times u(\text{pay-off})$`,
         run: (v, S) => {

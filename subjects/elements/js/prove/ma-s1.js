@@ -68,10 +68,10 @@
     'ma-repr': [
       { v: { k: [1, 3, 0.1, 1.5], s: [1, 20, 1, 5] },
         lab: { s: R`\sigma` },
-        sim: R`Draw 4000 values from a normal distribution with mean 50, find $Q_1$ and $Q_3$ from the data, and flag every value beyond $Q_1 - k \times \text{IQR}$ or $Q_3 + k \times \text{IQR}$. For normal data the quartiles sit $0.674\sigma$ from the mean, so the fences are $(0.674 + 1.349k)\sigma$ out, and the tables say what share lies beyond.`,
+        sim: R`Draw 20 000 values from a normal distribution with mean 50, find $Q_1$ and $Q_3$ from the data, and flag every value beyond $Q_1 - k \times \text{IQR}$ or $Q_3 + k \times \text{IQR}$. For normal data the quartiles sit $0.674\sigma$ from the mean, so the fences are $(0.674 + 1.349k)\sigma$ out, and the tables say what share lies beyond.`,
         a: '% of the data flagged', b: '% beyond the fences, from tables', mc: true, dp: 3,
         run: (v, S) => {
-          const n = 4000, xs = Array.from({ length: n }, () => 50 + v.s * S.normal()).sort((p, q) => p - q);
+          const n = 20000, xs = Array.from({ length: n }, () => 50 + v.s * S.normal()).sort((p, q) => p - q);
           const q = (f) => { const h = (n - 1) * f, i = Math.floor(h); return xs[i] + (h - i) * (xs[i + 1] - xs[i]); };
           const Q1 = q(0.25), Q3 = q(0.75), I = Q3 - Q1, lo = Q1 - v.k * I, hi = Q3 + v.k * I;
           const out = xs.filter((x) => x < lo || x > hi), a = 100 * out.length / n;
@@ -82,7 +82,7 @@
           xs.forEach((x) => { const i = Math.floor((x - 50 + 4 * v.s) / w); if (i >= 0 && i < bins) h[i]++; });
           const top = Math.max(...h);
           return { a, b, ok: Math.abs(a - b) <= 100 * 4.5 * se + 0.03,
-            note: R`${out.length} of 4000 values flagged; the formula's fences predict ${(p * n).toFixed(1)}. The gap is chance, in the data and in its quartiles.`,
+            note: R`${out.length} of 20 000 values flagged; the formula's fences predict ${(p * n).toFixed(1)}. The gap is chance, in the data and in its quartiles.`,
             fig: { x: [50 - 4.6 * v.s, 50 + 4.6 * v.s], y: [-top * 0.08, top * 1.15], axes: false, polys: rects(h, 50 - 4 * v.s, w, 0),
               segs: [{ x1: lo, y1: 0, x2: lo, y2: top, c: 2, w: 2.5 }, { x1: hi, y1: 0, x2: hi, y2: top, c: 2, w: 2.5 }, { x1: Q1, y1: 0, x2: Q1, y2: top * 0.6, c: 1 }, { x1: Q3, y1: 0, x2: Q3, y2: top * 0.6, c: 1 }],
               dots: out.map((x) => [x, -top * 0.04, 2]) } };

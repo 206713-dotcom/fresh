@@ -23,7 +23,7 @@
   const csqrt = (x) => (x >= 0 ? [Math.sqrt(x), 0] : [0, Math.sqrt(-x)]);
   const cadd = (a, b) => [a[0] + b[0], a[1] + b[1]], csub = (a, b) => [a[0] - b[0], a[1] - b[1]];
   const pmat = (M, f) => R`$\begin{pmatrix} ${f(M[0][0])} & ${f(M[0][1])} \\ ${f(M[1][0])} & ${f(M[1][1])} \end{pmatrix}$`;
-  const cz = (x, y) => { x = +x.toFixed(4) || 0; y = +y.toFixed(4) || 0; return y === 0 ? String(x) : x === 0 ? (y === 1 ? '' : y === -1 ? '−' : String(y)) + 'i' : x + (y < 0 ? ' − ' : ' + ') + (Math.abs(y) === 1 ? '' : Math.abs(y)) + 'i'; };
+  const cz = (x, y) => { x = +x.toFixed(4) || 0; y = +y.toFixed(4) || 0; return (y === 0 ? String(x) : x === 0 ? (y === 1 ? '' : y === -1 ? '-' : String(y)) + 'i' : x + (y < 0 ? ' - ' : ' + ') + (Math.abs(y) === 1 ? '' : Math.abs(y)) + 'i').replace(/-/g, '−'); };
   const tidy = (x) => (Math.abs(x - Math.round(x)) < 1e-6 * Math.max(1, Math.abs(x)) ? String(Math.round(x)) : nf(x, 3));
   const curves = [null,
     { y: (x) => x * x, d: (x) => 2 * x, t: R`y = x^2` },
@@ -92,7 +92,7 @@
           E.forEach((x, i) => E.forEach((y, j) => { const r = op(x, y); text.push({ x: j + 1, y: -(i + 1) - 0.2, s: String(r), c: !inS.has(r) ? 2 : r === e ? 3 : 4 }); }));
           segs.push({ x1: 0.5, y1: 0.5, x2: 0.5, y2: -m - 0.5, c: 5, w: 1 }, { x1: -0.5, y1: -0.5, x2: m + 0.5, y2: -0.5, c: 5, w: 1 });
           return { a: say([clo, ass, idn, inv]), b: say(pred.map(Boolean)),
-            note: why + ' In the table, green marks the identity and pink a result outside the set.',
+            note: why + ' In the table, green marks each product equal to the identity, pink a result outside the set.',
             fig: { x: [-0.6, m + 0.6], y: [-m - 0.6, 0.6], axes: false, text, segs } };
         } },
       { v: { g: [1, 4, 1, 1], n: [2, 12, 1, 6] },
@@ -114,7 +114,7 @@
           for (let d = 1; d <= N; d++) if (N % d === 0) divs.push(d);
           const missing = divs.filter((d) => !orders.includes(d));
           return { a: orders.join(', '), b: divs.join(', '), ok: orders.every((o) => N % o === 0),
-            note: R`$${name}$ has order ${N} and ${subs.size} subgroups.` + (missing.length ? R` No subgroup has order ${missing.join(' or ')}, although it divides ${N}: the converse of Lagrange's theorem is false.` : R` Every divisor of ${N} is the order of a subgroup here.`) + (v.g > 2 ? R` (The slider $n$ is not used for this group.)` : ''),
+            note: R`$${name}$ has order ${N} and ${subs.size} subgroups.` + (missing.length ? R` No subgroup has order ${missing.join(' or ')}, although it divides ${N}: the converse of Lagrange's theorem is false.` : R` Every divisor of ${N} is the order of a subgroup here.`) + ' Bars: how many subgroups have each order.' + (v.g > 2 ? R` (The slider $n$ is not used for this group.)` : ''),
             fig: { bars: { l: divs, a: divs.map((d) => [...subs.values()].filter((s) => s === d).length) } } };
         } }
     ],
@@ -140,9 +140,9 @@
           const z = found[12], lo = Math.min(cx - r, a[0], b[0]) - 0.6, hi = Math.max(cx + r, a[0], b[0]) + 0.6, ylo = Math.min(cy - r, b[1]) - 0.6, yhi = Math.max(cy + r, b[1]) + 0.6;
           return { a: fr, b: r, ok: Math.abs(fr - r) < eps && Math.hypot(fx - cx, fy - cy) < eps && on,
             note: `Centre of the traced circle: ${cz(fx, fy)}; predicted ${cz(cx, cy)}. All 90 points lie on the fitted circle.`,
-            fig: { x: [lo, hi], y: [ylo, yhi], eq: true, circles: [{ x: cx, y: cy, r, c: 1 }], dots: found.map((p) => [p[0], p[1], 0]),
-              segs: [{ x1: z[0], y1: z[1], x2: a[0], y2: a[1], c: 2, d: true }, { x1: z[0], y1: z[1], x2: b[0], y2: b[1], c: 3, d: true }],
-              pts: [{ x: a[0], y: a[1], c: 2, l: 'a' }, { x: b[0], y: b[1], c: 3, l: 'b' }] } };
+            fig: { x: [lo, hi], y: [ylo, yhi], eq: true, circles: [{ x: cx, y: cy, r, c: 1 }], dots: found.map((p) => [p[0], p[1], 4]),
+              segs: [{ x1: z[0], y1: z[1], x2: a[0], y2: a[1], c: 0, d: true }, { x1: z[0], y1: z[1], x2: b[0], y2: b[1], c: 2, d: true }],
+              pts: [{ x: a[0], y: a[1], c: 0, l: 'a' }, { x: b[0], y: b[1], c: 2, l: 'b' }, { x: z[0], y: z[1], c: 4, r: 3.5, l: 'z' }] } };
         } },
       { v: { c: [0.25, 3, 0.25, 0.5], th: [0, 345, 15, 0] },
         lab: { th: R`\theta^\circ` },
@@ -159,7 +159,7 @@
             note: R`All 200 images lie on the circle with centre ${cz(cx, cy)}. The point $w = 0$ is never reached: it would need $z$ at infinity.`,
             fig: { x: [-4.5, 4.5], y: [-2.6, 2.6], eq: true, segs: [{ x1: c * e[0] - 20 * e[1], y1: c * e[1] + 20 * e[0], x2: c * e[0] + 20 * e[1], y2: c * e[1] - 20 * e[0], c: 0 }],
               circles: [{ x: cx, y: cy, r, c: 1 }, { x: 0, y: 0, r: 0.06, c: 2 }], dots: ws.map((w) => [w[0], w[1], 1]).concat(zs.filter((z) => Math.abs(z[0]) < 5 && Math.abs(z[1]) < 3).map((z) => [z[0], z[1], 0])),
-              text: [{ x: c * e[0] + 0.35 * e[0], y: c * e[1] + 0.35 * e[1], s: 'z', c: 0 }, { x: cx + (r + 0.3) * e[0], y: cy - (r + 0.3) * e[1], s: 'w', c: 1 }] } };
+              pts: [{ x: zs[130][0], y: zs[130][1], c: 2, l: 'z' }, { x: ws[130][0], y: ws[130][1], c: 2, l: 'w = 1/z' }] } };
         } }
     ],
 
@@ -263,11 +263,11 @@
           }
           const big = Math.max(1, ...Mn.flat().map(Math.abs)), ok = Mn.every((r, i) => r.every((x, j) => Math.abs(x - F[i][j]) <= 1e-8 * big));
           const pts = [], segs = []; let w = [1, 0.3];
-          for (let k = 0; k <= n; k++) { const L = Math.hypot(w[0], w[1]); pts.push({ x: w[0] / L, y: w[1] / L, c: k === n ? 1 : 0, r: k === n ? 5 : 3.5, l: String(k) }); w = [M[0][0] * w[0] + M[0][1] * w[1], M[1][0] * w[0] + M[1][1] * w[1]]; }
+          for (let k = 0; k <= n; k++) { const L = Math.hypot(w[0], w[1]); pts.push({ x: w[0] / L, y: w[1] / L, c: k === n ? 1 : 0, r: k === n ? 5 : 3.5, l: k === 0 ? '0' : k === n ? String(n) : '' }); w = [M[0][0] * w[0] + M[0][1] * w[1], M[1][0] * w[0] + M[1][1] * w[1]]; }
           if (D >= 0) [l1, l2].forEach((l) => { const x = 1, y = l[0] - a, L = Math.hypot(x, y); segs.push({ x1: -1.6 * x / L, y1: -1.6 * y / L, x2: 1.6 * x / L, y2: 1.6 * y / L, c: 1, d: true, w: 1.5 }); });
           const circle = []; for (let i = 0; i <= 72; i++) circle.push([Math.cos(2 * Math.PI * i / 72), Math.sin(2 * Math.PI * i / 72)]);
           return { a: pmat(Mn, tidy), b: pmat(F, tidy), ok,
-            note: note + R` The dots show the direction of $M^k\binom{1}{0.3}$ for $k = 0, \ldots, n$.`,
+            note: note + R` The dots show the direction of $M^k\binom{1}{0.3}$ for $k = 0, \ldots, n$: they swing towards the eigenvector whose eigenvalue is largest in size.`,
             fig: { x: [-1.7, 1.7], y: [-1.3, 1.3], eq: true, polys: [{ p: circle, c: 5, w: 1 }], segs, pts } };
         } }
     ],

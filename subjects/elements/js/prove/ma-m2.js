@@ -57,7 +57,7 @@
           const RBf = (MP - Wt * (xa - v.P)) / (xb - xa), RAf = Wt - RBf, sc = 1 / 40;
           return { a: RB, b: RBf, ok: Math.abs(RB - RBf) < 1e-6 * Math.max(1, RBf) && Math.abs(RA - RAf) < 1e-6 * Math.max(1, RAf),
             note: R`$R_A = ${RAf.toFixed(2)}$ N and $R_B = ${RBf.toFixed(2)}$ N, whichever point you take moments about. The springs gave ${RA.toFixed(2)} N and ${RB.toFixed(2)} N.`,
-            fig: { x: [-0.5, 6.5], y: [-3, 3.2], eq: true, axes: false,
+            fig: { x: [-0.5, 6.5], y: [-2.2, 2.6], eq: true, axes: false,
               polys: [{ p: [[0, 0], [6, 0], [6, 0.15], [0, 0.15]], c: 4, fill: true }, { p: [[xa, 0], [xa - 0.2, -0.35], [xa + 0.2, -0.35]], c: 5 }, { p: [[xb, 0], [xb - 0.2, -0.35], [xb + 0.2, -0.35]], c: 5 }],
               arrows: [{ x1: 3, y1: 0.15, x2: 3, y2: 0.15 - 50 * sc, c: 4 }, { x1: v.xw, y1: 0.15, x2: v.xw, y2: 0.15 - v.W * sc, c: 2 }, { x1: xa, y1: 0, x2: xa, y2: RAf * sc, c: 1 }, { x1: xb - 0.12, y1: 0, x2: xb - 0.12, y2: RBf * sc, c: 1 }],
               pts: [{ x: v.P, y: 0.075, c: 3, r: 5, l: 'P' }], text: [{ x: xa, y: -0.7, s: 'A', c: 5 }, { x: xb, y: -0.7, s: 'B', c: 5 }] } };
@@ -76,7 +76,7 @@
         }, tol: 1e-3 },
       { v: { m: [1, 10, 0.5, 3], al: [5, 80, 1, 30] },
         lab: { al: R`\alpha^\circ` },
-        sim: R`A block of $m$ kg sits on a smooth slope, held by a spring parallel to the slope. The slope itself is a stiff spring. Let it settle, then read the spring's pull and the slope's push. Compare them with $mg\sin\alpha$ and $mg\cos\alpha$.`,
+        sim: R`A block of $m$ kg sits on a smooth slope, held by a spring parallel to the slope. The slope itself is a stiff spring. Let it settle, then read the spring's pull and the slope's push. Compare them with $mg\sin\alpha$ and $mg\cos\alpha$: the dashed parts of the weight, which they balance.`,
         a: 'Pull in the spring, measured', b: R`$mg\sin\alpha$`,
         run: (v) => {
           const a = v.al * rad, t = [Math.cos(a), Math.sin(a)], n = [-Math.sin(a), Math.cos(a)], k = 1e6 * v.m, ks = 1e4 * v.m, c = 1.4 * Math.sqrt(ks * v.m), cn = 1.4 * Math.sqrt(k * v.m), dt = 5e-5;
@@ -88,13 +88,14 @@
             const f = [N * n[0] + T * d[0] / L - c * u[0], N * n[1] + T * d[1] / L - c * u[1] - v.m * g];
             u = [u[0] + f[0] / v.m * dt, u[1] + f[1] / v.m * dt]; p = [p[0] + u[0] * dt, p[1] + u[1] * dt];
           }
-          const W = v.m * g, Ws = W * Math.sin(a), Wc = W * Math.cos(a), b = [2.5 * t[0], 2.5 * t[1]], c0 = [b[0] + 0.32 * n[0], b[1] + 0.32 * n[1]], L = 1.6;
+          const W = v.m * g, Ws = W * Math.sin(a), Wc = W * Math.cos(a), b = [2.5 * t[0], 2.5 * t[1]], c0 = [b[0] + 0.32 * n[0], b[1] + 0.32 * n[1]], L = 1.4;
           return { a: T, b: Ws, ok: Math.abs(T - Ws) <= 1e-3 * Math.max(1, Ws) && Math.abs(N - Wc) <= 1e-3 * Math.max(1, Wc),
             note: R`The slope pushes back with ${N.toFixed(3)} N; $mg\cos\alpha = ${Wc.toFixed(3)}$ N. (The slope gives a little, so the last digits can differ.)`,
             fig: { x: [-0.5, 5.5], y: [-0.5, 5.5], eq: true, axes: false,
               polys: [{ p: [[0, 0], [5 * t[0], 0], [5 * t[0], 5 * t[1]]], c: 5 }, { p: box(c0[0], c0[1], 0.64, a), c: 0, fill: true }],
-              arrows: [{ x1: c0[0], y1: c0[1], x2: c0[0], y2: c0[1] - L, c: 4 }, { x1: c0[0], y1: c0[1], x2: c0[0] - L * Math.sin(a) * t[0], y2: c0[1] - L * Math.sin(a) * t[1], c: 2, d: true }, { x1: c0[0], y1: c0[1], x2: c0[0] - L * Math.cos(a) * n[0], y2: c0[1] - L * Math.cos(a) * n[1], c: 3, d: true }],
-              text: [{ x: c0[0] + 0.25, y: c0[1] - L - 0.2, s: 'mg', c: 4 }, { x: 4.6, y: 0.25, s: 'α', c: 5 }] } };
+              arrows: [{ x1: c0[0], y1: c0[1], x2: c0[0], y2: c0[1] - L, c: 4 }, { x1: c0[0], y1: c0[1], x2: c0[0] - L * Math.sin(a) * t[0], y2: c0[1] - L * Math.sin(a) * t[1], c: 2, d: true }, { x1: c0[0], y1: c0[1], x2: c0[0] - L * Math.cos(a) * n[0], y2: c0[1] - L * Math.cos(a) * n[1], c: 3, d: true },
+                { x1: c0[0], y1: c0[1], x2: c0[0] + L * T / W * t[0], y2: c0[1] + L * T / W * t[1], c: 1, w: 3 }, { x1: c0[0], y1: c0[1], x2: c0[0] + L * N / W * n[0], y2: c0[1] + L * N / W * n[1], c: 0, w: 3 }],
+              text: [{ x: c0[0] + 0.25, y: c0[1] - L - 0.2, s: 'mg', c: 4 }, { x: 1.1, y: 0.2, s: 'α', c: 5 }] } };
         } }
     ],
     'ma-projectiles': [

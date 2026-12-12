@@ -78,7 +78,7 @@
   /* every route through the activity network from event s to the finish */
   const routes = (n, A, s, f) => { const go = (u, L, used) => { if (u === n - 1) { f(L, used); return; } A.forEach((a, k) => { if (a.i === u) { used.push(k); go(a.j, L + a.d, used); used.pop(); } }); }; go(s, 0, []); };
   const actFig = (n, A, lab, crit) => {
-    const Y = (i) => (i === 0 || i === n - 1 ? 0 : ((i % 3) - 1) * 0.9), arrows = [], text = [], pts = [];
+    const Y = (i) => (i === n - 1 ? 0 : [0, 0.95, -0.95][i % 3]), arrows = [], text = [], pts = [];
     A.forEach((a, k) => {
       const x1 = a.i, y1 = Y(a.i), x2 = a.j, y2 = Y(a.j), L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L;
       arrows.push({ x1: x1 + 0.14 * ux, y1: y1 + 0.14 * uy, x2: x2 - 0.14 * ux, y2: y2 - 0.14 * uy, c: crit && crit[k] ? 1 : 5, w: crit && crit[k] ? 2.4 : 1.4 });
@@ -91,8 +91,8 @@
   EL.prove.add({
     'd1-algo': [
       { v: { n: [3, 9, 1, 7], B: [6, 20, 1, 10], seed: [1, 40, 1, 1] },
-        lab: { n: R`\text{items}`, B: R`\text{bin size}` },
-        sim: R`Make $n$ random items and find the fewest bins they fit in by trying every way of packing them. The lower bound $\left\lceil \frac{\text{total}}{\text{bin size}} \right\rceil$ can never be beaten, but it is not always reached. Change the seed for a new set of items.`,
+        lab: { seed: R`\text{example}`, n: R`\text{items}`, B: R`\text{bin size}` },
+        sim: R`Make $n$ random items and find the fewest bins they fit in by trying every way of packing them. The lower bound $\left\lceil \frac{\text{total}}{\text{bin size}} \right\rceil$ can never be beaten, but it is not always reached. Move the example slider for a new set of items.`,
         a: 'Fewest bins, every packing tried', b: R`Lower bound $\lceil \text{total} \div \text{bin} \rceil$`,
         run: (v, S) => {
           const G = inst(S, v.n, v.B, v.seed), B = v.B, it = [...Array(v.n)].map(() => G.int(1, Math.ceil(0.75 * B))).sort((x, y) => y - x);
@@ -137,7 +137,7 @@
 
     'd1-graphs': [
       { v: { n: [2, 9, 1, 6], p: [0.1, 1, 0.1, 0.5], seed: [1, 40, 1, 1] },
-        lab: { p: R`\text{chance of an edge}` },
+        lab: { seed: R`\text{example}`, p: R`\text{chance of an edge}` },
         sim: R`Draw a random graph (sometimes with loops). Go round the vertices counting the edge ends at each one, and add up the degrees. Then count the edges and double: the handshaking lemma says $\sum \deg(v) = 2e$.`,
         a: 'Degrees added up', b: R`$2e$`,
         run: (v, S) => {
@@ -166,7 +166,7 @@
 
     'd1-algos': [
       { v: { n: [4, 8, 1, 6], p: [0, 0.8, 0.1, 0.4], seed: [1, 40, 1, 1] },
-        lab: { p: R`\text{extra roads}` },
+        lab: { seed: R`\text{example}`, p: R`\text{extra roads}` },
         sim: R`A random network. Find the shortest route from A to the last vertex by listing every route that does not revisit a vertex. Then run Dijkstra's algorithm, updating each temporary label by $L_{\text{new}} = \min(L_{\text{old}}, P + w)$.`,
         a: 'Shortest of every route listed', b: "Dijkstra's final label",
         run: (v, S) => {
@@ -184,7 +184,7 @@
             fig: Object.assign({}, RING, net(ring(n), E, { vc: L.map((_, i) => (i === 0 ? 3 : i === n - 1 ? 2 : 0)), vl: L.map((x, i) => LET(i) + ' ' + x) })) };
         } },
       { v: { n: [3, 6, 1, 5], p: [0, 1, 0.1, 0.4], seed: [1, 40, 1, 1] },
-        lab: { p: R`\text{extra roads}` },
+        lab: { seed: R`\text{example}`, p: R`\text{extra roads}` },
         sim: R`A random network. For every pair of vertices, list every route between them and keep the shortest. Then run Floyd's algorithm, $d_{ij} \leftarrow \min(d_{ij}, d_{ik} + d_{kj})$ for each $k$ in turn, and compare the two tables of distances.`,
         a: 'Sum of all shortest distances, listed', b: "Sum of Floyd's final table",
         run: (v, S) => {
@@ -195,17 +195,16 @@
           for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (i !== j) { let b = Infinity; paths(W, i, j, (L) => { if (L < b) b = L; }); bf[i][j] = b; }
           let sa = 0, sb = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { sa += bf[i][j]; sb += d[i][j]; }
           const ok = bf.every((r, i) => r.every((x, j) => x === d[i][j]));
-          const F = net(ring(n, 1, -1.6), E), text = F.text.slice(), x0 = 0.35, dx = 0.55, y0 = 1.05, dy = 0.42;
-          for (let i = 0; i < n; i++) { text.push({ x: x0 + dx * (i + 1), y: y0, s: LET(i), c: 1 }, { x: x0, y: y0 - dy * (i + 1), s: LET(i), c: 1 }); for (let j = 0; j < n; j++) text.push({ x: x0 + dx * (j + 1), y: y0 - dy * (i + 1), s: String(d[i][j]), c: i !== j && d[i][j] < W[i][j] ? 1 : 4 }); }
+          const tab = R`\begin{array}{c|${'c'.repeat(n)}} & ${[...Array(n)].map((_, j) => LET(j)).join(' & ')} \\ \hline ` + d.map((r, i) => LET(i) + ' & ' + r.map((x, j) => (i !== j && x < W[i][j] ? R`\textcolor{#f0c650}{${x}}` : String(x))).join(' & ')).join(R` \\ `) + R`\end{array}`;
           return { a: sa, b: sb, ok,
-            note: R`Every one of the ${n * (n - 1)} distances matches. Gold entries in Floyd's table are shorter than the direct road (or there is none): the route goes through another vertex.`,
-            fig: { x: [-2.8, x0 + dx * (n + 1)], y: [-1.6, 1.35], eq: true, axes: false, segs: F.segs, pts: F.pts, text } };
+            note: R`Floyd's final table: $${tab}$ Every one of the ${n * (n - 1)} distances matches the listing. Gold entries are shorter than the direct road (or there is none): the route goes through another vertex.`,
+            fig: Object.assign({}, RING, net(ring(n), E)) };
         } }
     ],
 
     'd1-route': [
-      { v: { n: [4, 7, 1, 5], p: [0, 0.6, 0.1, 0.3], seed: [1, 40, 1, 1] },
-        lab: { p: R`\text{extra roads}` },
+      { v: { n: [4, 7, 1, 5], p: [0, 0.6, 0.1, 0.4], seed: [1, 40, 1, 6] },
+        lab: { seed: R`\text{example}`, p: R`\text{extra roads}` },
         sim: R`A random network of roads. By brute force, try every set of roads to travel twice and keep the cheapest that makes every vertex even, so that a closed route can use every road. The method: pair up the odd vertices in the cheapest way, using shortest paths, and add that to the total weight $W$.`,
         a: 'Every set of repeated roads tried', b: R`$W + $ best pairing`,
         run: (v, S) => {
@@ -253,7 +252,7 @@
 
     'd1-tsp': [
       { v: { n: [4, 8, 1, 6], X: [1, 8, 1, 1], seed: [1, 40, 1, 1] },
-        lab: { X: R`\text{deleted vertex}` },
+        lab: { seed: R`\text{example}`, X: R`\text{deleted vertex}` },
         sim: R`Random towns with rounded distances. Find the shortest tour by trying every tour. Then the lower bound: delete vertex $X$, find a minimum spanning tree of the rest (blue, weight $M$), and add the two shortest arcs from $X$ (pink). It can never be more than the best tour.`,
         a: 'Shortest tour, every tour tried', b: R`Lower bound $M + a_1 + a_2$`,
         run: (v, S) => {
@@ -267,6 +266,7 @@
             fig: { x: [-0.8, 11], y: [-0.8, 10.8], eq: true, axes: false, segs, pts: P.map((p, i) => ({ x: p[0], y: p[1], c: i === X ? 2 : 0, l: LET(i) })) } };
         } },
       { v: { n: [4, 8, 1, 6], seed: [1, 40, 1, 1] },
+        lab: { seed: R`\text{example}` },
         sim: R`Random towns with rounded distances. Find the shortest tour by trying every tour. The largest lower bound (deleting each vertex in turn) and the shortest nearest-neighbour tour (from each start) must trap it: $L \le \text{optimal} \le U$.`,
         a: 'Shortest tour, every tour tried', b: R`Bounds $L$ and $U$`,
         run: (v, S) => {
@@ -339,7 +339,7 @@
             fig: { x: [-0.5, 9.5], y: [-0.5, 5.5], eq: true, polys: [{ p: V, fill: true, c: 0 }], segs: [lineSeg(C[0], 2.2, 3), lineSeg(C[1]), lineSeg(C[2])], pts: [{ x: opt[k][0], y: opt[k][1], c: 1, l: 's = ' + nf(s, 3) }] } };
         } },
       { v: { m: [2, 5, 1, 3], seed: [1, 40, 1, 1] },
-        lab: { m: R`\text{rows}` },
+        lab: { seed: R`\text{example}`, m: R`\text{rows}` },
         sim: R`A random pivot column: each row has a value and an entry. As the entering variable $t$ increases, each row's basic variable falls as $\text{value} - \text{entry} \times t$. Home in on how far $t$ can go before one of them would turn negative, and compare with the smallest ratio $\theta = \frac{\text{value}}{\text{entry}}$ over positive entries.`,
         a: R`Furthest $t$ can go, found by search`, b: R`Smallest $\theta$`,
         run: (v, S) => {
@@ -351,13 +351,13 @@
           return { a: lo, b,
             note: R`$\theta$: ` + rows.map((r, i) => (r.e > 0 ? R`$${r.val} \div ${r.e} = ${nf(th[i], 3)}$` : R`row ${i + 1} ignored (entry ${String(r.e).replace('-', '−')})`)).join(', ') + R`. Pivot on row ${piv + 1}.`,
             fig: { x: [0, Math.max(1, 1.6 * b)], fns: rows.map((r, i) => ({ f: (t) => r.val - r.e * t, c: i === piv ? 1 : [0, 2, 3, 4, 5][i % 5], w: i === piv ? 2.6 : 1.6 })),
-              segs: [{ x1: b, y1: -30, x2: b, y2: 30, c: 5, d: true }], pts: [{ x: b, y: 0, c: 1, l: 'θ' }], text: rows.map((r, i) => ({ x: 0.03 * Math.max(1, 1.6 * b), y: r.val + 0.8, s: 'row ' + (i + 1), al: 'left', c: i === piv ? 1 : 4 })) } };
+              segs: [{ x1: b, y1: -2, x2: b, y2: Math.max(...rows.map((r) => r.val)) + 2, c: 5, d: true }], pts: [{ x: b, y: 0, c: 1, l: 'θ' }], text: rows.map((r, i) => { const t = 1.45 * Math.max(1, 1.6 * b) / 1.6; return { x: t, y: r.val - r.e * t + 0.8, s: 'row ' + (i + 1), al: 'right', c: i === piv ? 1 : 4 }; }) } };
         } }
     ],
 
     'd1-cpa': [
       { v: { n: [4, 8, 1, 6], p: [0.1, 0.7, 0.1, 0.3], seed: [1, 40, 1, 1] },
-        lab: { n: R`\text{events}`, p: R`\text{extra activities}` },
+        lab: { seed: R`\text{example}`, n: R`\text{events}`, p: R`\text{extra activities}` },
         sim: R`A random activity network. For each event, list every route to it from the start and take the longest. Then do the forward pass: $e_j = \max(e_i + d)$ over the activities into $j$, working left to right.`,
         a: 'Longest route to each event', b: 'Forward pass',
         run: (v, S) => {
@@ -369,7 +369,7 @@
             fig: actFig(n, A, e.map(String)) };
         } },
       { v: { n: [4, 8, 1, 6], p: [0.1, 0.7, 0.1, 0.3], seed: [1, 40, 1, 1] },
-        lab: { n: R`\text{events}`, p: R`\text{extra activities}` },
+        lab: { seed: R`\text{example}`, n: R`\text{events}`, p: R`\text{extra activities}` },
         sim: R`A random activity network. The latest an event can happen is the project length minus the longest route from it to the finish: list every route to find that. Then do the backward pass: $l_i = \min(l_j - d)$ over the activities out of $i$, working right to left.`,
         a: 'Length minus longest route onwards', b: 'Backward pass',
         run: (v, S) => {
@@ -381,7 +381,7 @@
             fig: actFig(n, A, e.map((x, i) => x + ' | ' + l[i]), A.map((a) => e[a.i] === l[a.i] && e[a.j] === l[a.j] && l[a.j] - e[a.i] === a.d)) };
         } },
       { v: { n: [4, 8, 1, 6], p: [0.1, 0.7, 0.1, 0.3], seed: [1, 40, 1, 1] },
-        lab: { n: R`\text{events}`, p: R`\text{extra activities}` },
+        lab: { seed: R`\text{example}`, n: R`\text{events}`, p: R`\text{extra activities}` },
         sim: R`A random activity network. Delay each activity by 1, 2, 3, … and find, from every route through the network, the largest delay that does not make the project late. The formula: float $= l_j - e_i - d$, from the two passes.`,
         a: 'Largest harmless delay of each', b: R`$l_j - e_i - d$`,
         run: (v, S) => {

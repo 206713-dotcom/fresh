@@ -39,7 +39,7 @@
           const o = wall(v.m, v.u, 0, v.e), vout = -o.vx, I = v.m * vout - v.m * (-v.u);
           const poly = [[0, 0]].concat(o.Fs, [[o.t, 0]]);
           return { a: o.A, b: I, note: R`It came in at ${v.u} m/s and left at ${vout.toFixed(3)} m/s, after ${(1000 * o.t).toFixed(1)} ms against the wall.`,
-            fig: { x: [-0.005, o.t * 1.15], polys: [{ p: poly, c: 1, fill: true }], text: [{ x: o.t * 0.5, y: -0.06 * Math.max(...o.Fs.map((p) => p[1])), s: 'time (s)', c: 5 }] } };
+            fig: { x: [-0.005, o.t * 1.15], polys: [{ p: poly, c: 1, fill: true }] } };
         }, tol: 2e-3 },
       { v: { m1: [0.5, 5, 0.5, 2], m2: [0.5, 5, 0.5, 3], u1: [1, 10, 0.5, 5], u2: [-6, 0.5, 0.5, -2] },
         lab: { m1: R`m_1`, m2: R`m_2`, u1: R`u_1`, u2: R`u_2` },
@@ -160,8 +160,7 @@
           return { a: ang, b: f, ok: Math.abs(ang - f) < 1e-6 * Math.max(1, f) && along < 1e-9 * v.u && perp < 1e-6 * v.u,
             note: R`Along the wall: ${(v.u * Math.cos(t)).toFixed(3)} m/s before, ${o.vy.toFixed(3)} after. Into it: ${(v.u * Math.sin(t)).toFixed(3)} m/s before, ${(-o.vx).toFixed(3)} after, with $e = ${e.toFixed(4)}$ from the test throw.`,
             fig: { x: [-3, 1], y: [-1.6, 2.6], eq: true, axes: false, segs: [{ x1: 0, y1: -1.6, x2: 0, y2: 2.6, c: 4, w: 4 }, { x1: 0, y1: 0, x2: -2.5, y2: 0, c: 5, d: true }],
-              arrows: [{ x1: -s * v.u * Math.sin(t) * 1.4, y1: -s * v.u * Math.cos(t) * 1.4, x2: 0, y2: 0, c: 5, w: 3 }, arrow(0, 0, s * 1.4 * o.vx, s * 1.4 * o.vy, 1)],
-              text: [{ x: -2.4, y: 2.3, s: 'smooth wall on the right', c: 5 }] } };
+              arrows: [{ x1: -s * v.u * Math.sin(t) * 1.4, y1: -s * v.u * Math.cos(t) * 1.4, x2: 0, y2: 0, c: 5, w: 3 }, arrow(0, 0, s * 1.4 * o.vx, s * 1.4 * o.vy, 1)] } };
         } },
       { v: { mB: [0.5, 4, 0.5, 1], sp: [0, 0.9, 0.05, 0.5], e: [0.1, 1, 0.05, 0.8], u: [1, 6, 0.5, 4] },
         lab: { mB: R`m_B`, sp: R`\sin\phi`, e: 'e', u: 'u' },
