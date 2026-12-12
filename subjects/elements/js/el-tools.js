@@ -275,29 +275,56 @@
       c.fillStyle = '#8e8e93'; c.font = '11px -apple-system, BlinkMacSystemFont, InterVariable, system-ui, sans-serif';
       const lab = (v, s) => { const t = Number(v.toPrecision(6)); return Math.abs(t) < s * 1e-6 ? '0' : String(t).replace('-', '−'); };
       c.textAlign = 'center'; c.textBaseline = 'top';
-      for (let x = Math.ceil(x0 / sx) * sx; x <= x1; x += sx) { if (Math.abs(x) < sx * 1e-6) continue; const X = this.X(x); const ty = ax > H - 18 ? ax - 16 : ax + 4; c.fillText(lab(x, sx), X, ty); }
+      for (let x = Math.ceil(x0 / sx) * sx; x <= x1; x += sx) { if (Math.abs(x) < sx * 1e-6) continue; const X = this.X(x); if (X < 14 || X > W - 14) continue; const ty = ax > H - 18 ? ax - 16 : ax + 4; c.fillText(lab(x, sx), X, ty); }
       c.textAlign = 'right'; c.textBaseline = 'middle';
-      for (let y = Math.ceil(y0 / sy) * sy; y <= y1; y += sy) { if (Math.abs(y) < sy * 1e-6) continue; const Y = this.Y(y); const tx = ay < 30 ? ay + 30 : ay - 5; c.fillText(lab(y, sy), tx, Y); }
+      for (let y = Math.ceil(y0 / sy) * sy; y <= y1; y += sy) { if (Math.abs(y) < sy * 1e-6) continue; const Y = this.Y(y); if (Y < 8 || Y > H - 8) continue; const tx = ay < 30 ? ay + 30 : ay - 5; c.fillText(lab(y, sy), tx, Y); }
       /* curves, with the pen lifted at gaps and across asymptotes */
       this.fs.forEach((g) => {
         if (!g) return;
         c.strokeStyle = g.col; c.lineWidth = 2.4; c.lineJoin = 'round'; c.beginPath();
         if (g.vx != null) { const X = this.X(g.vx); c.moveTo(X, 0); c.lineTo(X, H); c.stroke(); return; }
-        let pen = false, lastY = 0;
-        const n = Math.ceil(W);
-        for (let i = 0; i <= n; i++) {
-          const x = x0 + ((x1 - x0) * i) / n, y = g.f(x);
-          if (!isFinite(y)) { pen = false; continue; }
-          const Y = this.Y(y);
-          if (Y < -4 * H || Y > 5 * H) { pen = false; continue; }
-          if (pen && Math.abs(Y - lastY) > H * 1.2) pen = false;
-          if (pen) c.lineTo(i, Y); else c.moveTo(i, Y);
-          pen = true; lastY = Y;
-        }
+        this.curve(c, g.f);
         c.stroke();
       });
       this.marks.forEach((m) => { const X = this.X(m.x), Y = this.Y(m.y); if (X < -5 || X > W + 5 || Y < -5 || Y > H + 5) return; c.fillStyle = '#0c0d10'; c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 1.6; c.beginPath(); c.arc(X, Y, 3.6, 0, 7); c.fill(); c.stroke(); });
       if (this.hot) { const { x, y, col } = this.hot; c.fillStyle = col; c.beginPath(); c.arc(this.X(x), this.Y(y), 5.5, 0, 7); c.fill(); }
+    },
+    /* one curve, sampled twice a pixel and refined where it bends sharply or jumps: a piece is split in half until it
+       is nearly straight on screen, so a steep curve stays smooth, a branch runs right off the top or bottom at an
+       asymptote (tan x, 1/x) instead of stopping short, a jump (floor x) is never joined by a false vertical line,
+       and a curve starts exactly where it is first defined (√x, ln x) */
+    curve(c, f) {
+      const { x0, x1 } = this.v, W = this.W, H = this.H, span = x1 - x0, tiny = span * 1e-10;
+      const X = (x) => ((x - x0) / span) * W, Yc = (y) => EL.clamp(this.Y(y), -2 * H, 3 * H);
+      let pen = false, budget = 60000;
+      const put = (x, y) => { if (pen) c.lineTo(X(x), Yc(y)); else { c.moveTo(X(x), Yc(y)); pen = true; } };
+      const line = (a, ya, b, yb) => { if (!pen) put(a, ya); put(b, yb); };
+      const off = (Y) => (Y < -H * 0.05 ? -1 : Y > H * 1.05 ? 1 : 0);
+      /* the edge of where f is defined, between a (defined) and b (not) */
+      const edge = (a, ya, b) => { for (let k = 0; k < 40; k++) { const m = (a + b) / 2, ym = f(m); if (isFinite(ym)) { a = m; ya = ym; } else b = m; } return [a, ya]; };
+      const seg = (a, ya, b, yb, depth) => {
+        const Ya = this.Y(ya), Yb = this.Y(yb), oa = off(Ya), ob = off(Yb);
+        if (oa && oa === ob) { pen = false; return; }   // wholly above or below the screen
+        if (Math.abs(Yb - Ya) < 1.5 || depth > 48 || budget-- <= 0) {
+          if (b - a < tiny * 4 && Math.abs(Yb - Ya) > 1.5) { pen = false; return; }   // still a jump at the finest scale: lift the pen
+          line(a, ya, b, yb); return;
+        }
+        const m = (a + b) / 2, ym = f(m);
+        if (!isFinite(ym)) { const [e, ye] = edge(a, ya, m); seg(a, ya, e, ye, depth + 1); pen = false; const [e2, ye2] = edge(b, yb, m); seg(e2, ye2, b, yb, depth + 1); return; }
+        const Ym = this.Y(ym);
+        /* nearly straight and short: draw it */
+        if (Math.abs(Ym - (Ya + Yb) / 2) < 0.35 && Math.abs(Yb - Ya) < H * 0.25 && (b - a) * W / span < 3) { line(a, ya, m, ym); put(b, yb); return; }
+        seg(a, ya, m, ym, depth + 1); seg(m, ym, b, yb, depth + 1);
+      };
+      const n = Math.ceil(W * 2);
+      let px = x0, py = f(x0);
+      for (let i = 1; i <= n; i++) {
+        const x = x0 + (span * i) / n, y = f(x);
+        if (isFinite(py) && isFinite(y)) seg(px, py, x, y, 0);
+        else if (isFinite(py)) { const [e, ye] = edge(px, py, x); seg(px, py, e, ye, 0); pen = false; }
+        else if (isFinite(y)) { const [e, ye] = edge(x, y, px); pen = false; seg(e, ye, x, y, 0); }
+        px = x; py = y;
+      }
     },
     /* roots, turning points, y-intercepts and crossings in view */
     findMarks() {
@@ -323,8 +350,10 @@
       });
       for (let i = 0; i < fs.length; i++) for (let j = i + 1; j < fs.length; j++) { const a = fs[i], b = fs[j]; scan((x) => a.f(x) - b.f(x), 'crossing', a.f); }
       /* a root that is also a turning point (a touch) is kept once */
-      const seen = [];
-      this.marks = out.filter((m) => !m.drop && isFinite(m.y)).filter((m) => { const key = seen.find((s) => Math.abs(s.x - m.x) < (x1 - x0) / 300 && Math.abs(s.y - m.y) < (this.v.y1 - this.v.y0) / 300); if (key) return false; seen.push(m); return true; }).slice(0, 60);
+      const seen = [], ok = out.filter((m) => !m.drop && isFinite(m.y)), px = (x1 - x0) / Math.max(1, this.W || 300);
+      /* where the curve wiggles faster than the eye can follow (sin 1/x near 0), its marks would pile up: leave them out */
+      const crowded = (m) => ok.some((o) => o !== m && o.kind === m.kind && Math.abs(o.x - m.x) < 9 * px);
+      this.marks = ok.filter((m) => !crowded(m)).filter((m) => { const key = seen.find((s) => Math.abs(s.x - m.x) < (x1 - x0) / 300 && Math.abs(s.y - m.y) < (this.v.y1 - this.v.y0) / 300); if (key) return false; seen.push(m); return true; }).slice(0, 60);
     },
     hover(px, py, tap) {
       const near = this.marks.map((m) => [Math.hypot(this.X(m.x) - px, this.Y(m.y) - py), m]).sort((a, b) => a[0] - b[0])[0];
