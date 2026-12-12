@@ -39,6 +39,10 @@
     return { scenes, chapters, total: G0 };
   }
   LEC.length = (id) => (LEC.all[id] ? LEC.all[id].plan.total : 0);
+  /* every beat's sentence in playing order ('' for a silent beat), and a check on them: a recording made from other
+     sentences (sig differs) is not used. The same code makes the recordings (.elements-narration/). */
+  LEC.beats = (spec) => [].concat(...spec.plan.scenes.map((s) => s.txt));
+  LEC.sig = (beats) => { let h = 0x811c9dc5; const t = beats.join('\n'); for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(16).padStart(8, '0') + '-' + beats.length; };
 
   /* ---------- the board: drawing helpers in a 1600 × 900 space ---------- */
   /* chalk on a black board: blue, gold, cyan and pink stay apart for colour-blind students too (OKLab ΔE ≥ 15 for

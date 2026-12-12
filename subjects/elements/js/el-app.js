@@ -3,11 +3,12 @@
    Watch → Learn → Practise. Routes: #home, #book/<course>, #papers[/<course>] (also #frequency), #t/<lesson>[/watch|learn|practise]. */
 (function () {
   const EL = window.EL, $ = EL.$, $$ = EL.$$, esc = EL.esc;
-  /* every lesson has a lecture: three drawn by hand, the rest built from the lesson by el-lectkit.js (about 17 minutes each) */
+  /* every lesson has a lecture: three drawn by hand, the rest built from the lesson by el-lectkit.js and played as thirty-minute Vertex Maths videos with questions in between (js/vx/) */
   const HAND = { 'ig-quadratic': 18, 'ma-diff1': 17, 'fm-complex1': 17 };
   const LECTURES = (EL.lectureIds = EL.topics.map((t) => t.id));
-  const LEN = new Proxy(HAND, { get: (o, k) => o[k] || 17 });
-  const V = (EL.V = '28');
+  const LEN = new Proxy(HAND, { get: (o, k) => o[k] || 10 });
+  const VX_MEDIA = 'https://junyi-chai.github.io/fresh-media/subjects/elements/audio/vx/';
+  const V = (EL.V = '29');
 
   /* written exercises for the lessons a generator cannot mark (proofs and constructions) */
   EL.written = {
@@ -198,7 +199,7 @@
       <section class="hm-how" aria-labelledby="how-h">
         <h2 class="ax-h2 ax-c" id="how-h">How a lesson works.</h2>
         <ol class="flow">
-          <li><b>Watch</b><span>One question to think about first, then a seventeen-minute lecture drawn on the board, which stops so you can try each question first.</span></li>
+          <li><b>Watch</b><span>One question to think about first, then a thirty-minute video lesson that stops for you to answer questions as you go.</span></li>
           <li><b>Learn</b><span>Think first again, then the key ideas, every formula taken apart, worked examples, one exam question solved in full, and the usual trap.</span></li>
           <li><b>Practise</b><span>Fresh questions every time, checked as you type them, each with a full worked solution.</span></li>
           <li><b>Master</b><span>Eight answers at 80% or better, and the lesson is marked ∎. Your progress stays in this browser.</span></li>
@@ -346,20 +347,131 @@
         <ol class="keys">${t.k.map((k) => `<li>${EL.mtext(k)}</li>`).join('')}</ol></div>${after}`;
       return;
     }
-    pane.innerHTML = `<div class="tf-slot" id="tf-w"></div><div class="lec-host" id="lec-host"><p class="loading">Setting up the board…</p></div><p class="lec-note">The narration uses your browser’s own voice. Turn it off with Voice and follow the captions instead. Space pauses; the arrow keys skip five seconds.</p>${after}`;
+    pane.innerHTML = `<div class="tf-slot" id="tf-w"></div><div class="lec-host" id="lec-host"><p class="loading">Setting up the board…</p></div><div class="vx-ask" id="vx-ask" hidden></div><p class="lec-note">The narration uses your browser’s own voice. Turn it off with Voice and follow the captions instead. Space pauses; the arrow keys skip five seconds.</p>${after}`;
     const host = $('#lec-host'), note = $('.lec-note', pane), slot = $('#tf-w');
-    const loaded = EL.loadLecture(t.id);
+    /* a lecture built by the kit plays as a Vertex Maths video (js/vx/): about thirty minutes, with recorded narration
+       from the media repo; the three drawn by hand keep the board player, with its recorded narration looked up first,
+       so a tap on Play can start its sound (phones allow sound only from a tap) */
+    let vx = null;
+    const loaded = EL.loadLecture(t.id).then((s) => {
+      if (s && s.composed) return Promise.all([import(`./vx/video/player.js?v=${V}`), import(`./vx/build.js?v=${V}`), import(`./vx/read.js?v=${V}`), EL.deep.load(t.id).catch(() => null)]).then(([P, B, Rd]) => { vx = { P, Rd, r: B.buildVideo(EL, t.id) }; return s; });
+      return s && EL.lec.rec ? EL.lec.rec(s).then(() => s) : s;
+    });
     let tf = null, mounted = false;
     /* the lecture is built once the student has thought first; a click on "Start the lecture" starts it playing */
     const mount = (play) => {
       if (mounted || !host.isConnected) return; mounted = true;
+      if (vx && vx.r) { mountVx(play); return; }
       lecture = EL.lec.mount(host, t.id, { onPlay: () => { EL.act.lecture(true); EL.rev.add(t.id); }, onPause: () => EL.act.lecture(false), onEnd: () => tf && tf.open() });
-      /* sent from Welcome back after a question missed twice: start at the worked examples, with the way back */
-      let go = null; try { go = JSON.parse(sessionStorage.getItem('el-vx-go')); sessionStorage.removeItem('el-vx-go'); } catch (e) {}
-      const c = go && go.id === t.id && lecture && (lecture.chapters || []).find((x) => x.title === go.ch);
-      if (c) { lecture.seek(c.g0 + 0.01); note.innerHTML = 'The lecture starts at the worked examples. When you have watched one or two, <a href="#back">go back to your Welcome back questions</a> and try another.'; }
+      if (lecture && EL.lec.all[t.id]._rec) note.textContent = 'The narration is recorded. Choose another voice, the speed or Off (captions only) under Sound. Space pauses; the arrow keys skip five seconds.';
       if (play) lecture.play();
     };
+    /* Watch the video, or read the same lesson page by page with no sound; the choice is kept in this browser */
+    function mountVx(play) {
+      let go0 = null; try { go0 = JSON.parse(sessionStorage.getItem('el-vx-go')); } catch (e) {}
+      let mode = 'watch'; try { if (localStorage.getItem('el-vx-mode') === 'read' && !(go0 && go0.id === t.id)) mode = 'read'; } catch (e) {}
+      const bar = document.createElement('div'); bar.className = 'vx-mode';
+      bar.innerHTML = '<div class="vx-mode-s" role="group" aria-label="How to take this lesson"><button type="button" data-m="watch">Watch the video</button><button type="button" data-m="read">Read it instead</button></div><p class="vx-mode-p">Can’t listen right now? Read it instead: the same lesson, page by page, with no sound.</p>';
+      host.before(bar);
+      const set = (m, p) => {
+        mode = m; try { localStorage.setItem('el-vx-mode', m); } catch (e) {}
+        bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
+        if (lecture) { lecture.destroy(); lecture = null; }
+        const box = $('#vx-ask'); if (box) { box.hidden = true; box.innerHTML = ''; }
+        if (m === 'read') mountRead(); else mountPlayer(p);
+      };
+      bar.querySelectorAll('button').forEach((b) => { b.onclick = () => { if (b.dataset.m !== mode) set(b.dataset.m, false); }; });
+      set(mode, play);
+    }
+    function mountRead() {
+      const rp = (EL.P.rp = EL.P.rp || {});
+      host.innerHTML = '';
+      const r = vx.Rd.mountReader(host, {
+        video: vx.r.video, page: rp[t.id] || 0,
+        picture: (cv, pic, sec) => EL.lec.ideaDraw(cv, pic.id, pic.i, sec),
+        tex: (x) => EL.mtext(x),
+        onPage: (i, n) => { rp[t.id] = i; EL.P.w[t.id] = Math.max(EL.P.w[t.id] || 0, Math.round(300 * i / Math.max(1, n - 1))); EL.rev.add(t.id); EL.save(); },
+        /* a question opens its checked card on the page; after a formula, its simulation */
+        onAsk: (box, a) => {
+          if (a.mc) { const m = EL.mc.make(a.mc.t, a.mc.s); if (m) EL.mc.card(box, m); return null; }
+          if (a.prove) {
+            const F = ((EL.deep.data[a.prove.id] || {}).f || [])[a.prove.k]; let pv = null, gone = false;
+            EL.prove.load(a.prove.id).then((L) => { if (!gone && F && L && L[a.prove.k] && box.isConnected) pv = EL.prove.panel(box, F, L[a.prove.k]); });
+            return { stop: () => { gone = true; if (pv) pv.stop(); } };
+          }
+          EL.qcard(box, { k: 'gen', t: a.t, s: a.s }, { num: 'Your turn', link: false, more: false, uid: 'vxr', onDone: (sc, it2) => EL.record(it2, sc) });
+          return null;
+        },
+        onDone: () => { rp[t.id] = 0; EL.P.w[t.id] = Math.max(EL.P.w[t.id] || 0, 301); EL.save(); EL.rev.add(t.id); refreshSteps(t.id); if (tf) tf.open(); }
+      });
+      lecture = { destroy: r.destroy, play() {}, pause() {} };
+      note.textContent = 'Read at your own pace: Next and Back turn the pages, and the menu jumps to a part. Every question is checked as in the video.';
+    }
+    function mountPlayer(play) {
+      let set = {}; try { set = JSON.parse(localStorage.getItem('el-vx') || '{}'); } catch (e) {}
+      const vt = (EL.P.vt = EL.P.vt || {});
+      let actT = 0, saved = 0;
+      host.innerHTML = '';
+      lecture = vx.P.mountPlayer(host, {
+        topicId: t.id, title: t.title, video: vx.r.video, narrationBase: 'audio/vx/', audioBase: VX_MEDIA, initialT: vt[t.id] || 0, settings: set,
+        /* the lecture's own pictures, drawn in as the idea is explained */
+        picture: (cv, pic, sec) => EL.lec.ideaDraw(cv, pic.id, pic.i, sec),
+        /* IGCSE Core has no recorded narration yet: the device voice reads it, with no lookup for a recording */
+        ...(t.b === 'ic' ? { narration: false } : {}),
+        onProgress: (sec) => {
+          EL.act.lecture(true); clearTimeout(actT); actT = setTimeout(() => EL.act.lecture(false), 3000);
+          vt[t.id] = Math.round(sec); EL.P.w[t.id] = Math.max(EL.P.w[t.id] || 0, Math.round(sec));
+          if (Date.now() - saved > 15000) { saved = Date.now(); EL.rev.add(t.id); EL.save(); }
+        },
+        onComplete: () => { vt[t.id] = 0; EL.P.w[t.id] = Math.max(EL.P.w[t.id] || 0, 301); EL.save(); EL.rev.add(t.id); refreshSteps(t.id); if (tf) tf.open(); },
+        onSettings: (n) => { set = { ...set, ...n }; try { localStorage.setItem('el-vx', JSON.stringify(set)); } catch (e) {} },
+        /* a "Your turn" question: the video stops and the checked question card opens under it */
+        onAsk: (a) => {
+          const box = $('#vx-ask'); if (!box) return;
+          if (a.prove) { proveAsk(box, a.prove); return; }
+          if (a.mc) { mcAsk(box, a.mc); return; }
+          box.hidden = false;
+          box.innerHTML = '<div class="vx-ask-q"></div><p class="vx-ask-go"><button type="button" class="pill">Continue the video</button></p>';
+          EL.qcard($('.vx-ask-q', box), { k: 'gen', t: a.t, s: a.s }, { num: 'Your turn', link: false, more: false, uid: 'vx', onDone: (sc, it2) => EL.record(it2, sc) });
+          $('.vx-ask-go button', box).onclick = () => { lecture.play(); host.scrollIntoView({ block: 'nearest', behavior: EL.reduced() ? 'auto' : 'smooth' }); };
+          box.scrollIntoView({ block: 'nearest', behavior: EL.reduced() ? 'auto' : 'smooth' });
+        },
+        onAskEnd: () => { if (pv) { pv.stop(); pv = null; } const box = $('#vx-ask'); if (box) { box.hidden = true; box.innerHTML = ''; } }
+      });
+      /* a quick check (js/el-mc.js): four answers to tap under the video, then on with the video */
+      function mcAsk(box, q) {
+        const m = EL.mc.make(q.t, q.s);
+        if (!m) { if (!lecture.state().playing) lecture.play(); return; }
+        box.hidden = false;
+        box.innerHTML = '<div class="vx-ask-q"></div><p class="vx-ask-go"><button type="button" class="pill">Continue the video</button></p>';
+        EL.mc.card($('.vx-ask-q', box), m, { onPick: () => $('.vx-ask-go button', box).focus({ preventScroll: true }) });
+        $('.vx-ask-go button', box).onclick = () => { lecture.play(); host.scrollIntoView({ block: 'nearest', behavior: EL.reduced() ? 'auto' : 'smooth' }); };
+        box.scrollIntoView({ block: 'nearest', behavior: EL.reduced() ? 'auto' : 'smooth' });
+      }
+      /* after a formula taken apart: its simulation (js/el-prove.js) under the video; without one the video goes on */
+      let pv = null;
+      function proveAsk(box, pr) {
+        const F = ((EL.deep.data[pr.id] || {}).f || [])[pr.k];
+        EL.prove.load(pr.id).then((L) => {
+          const sp = L && L[pr.k], p = lecture;
+          if (!sp || !F) { if (p && !p.state().playing) p.play(); return; }
+          box.hidden = false;
+          box.innerHTML = '<div class="vx-ask-q"></div><p class="vx-ask-go"><button type="button" class="pill">Continue the video</button></p>';
+          pv = EL.prove.panel($('.vx-ask-q', box), F, sp);
+          $('.vx-ask-go button', box).onclick = () => { lecture.play(); host.scrollIntoView({ block: 'nearest', behavior: EL.reduced() ? 'auto' : 'smooth' }); };
+          box.scrollIntoView({ block: 'nearest', behavior: EL.reduced() ? 'auto' : 'smooth' });
+        });
+      }
+      note.textContent = 'Space pauses; the arrow keys skip five seconds. Captions, speed and the transcript are in the player.';
+      /* sent from Welcome back after a question missed twice: start at the worked examples, with the way back */
+      let go = null; try { go = JSON.parse(sessionStorage.getItem('el-vx-go')); sessionStorage.removeItem('el-vx-go'); } catch (e) {}
+      if (go && go.id === t.id) {
+        const p = lecture;
+        p.settled().then(() => { const c = p.timeline && p.timeline.chapters.find((x) => x.title === go.ch); if (c && lecture === p) p.seek(c.t); });
+        note.innerHTML = 'The video starts at the worked examples. When you have watched one or two, <a href="#back">go back to your Welcome back questions</a> and try another.';
+      }
+      if (play) lecture.play();
+    }
     const fail = () => { if (host.isConnected) host.innerHTML = '<p class="loading">The lecture could not be loaded. Check your connection and reload the page.</p>'; };
     EL.deep.load(t.id).then((d) => {
       if (!host.isConnected) return;
@@ -368,7 +480,8 @@
         host.hidden = note.hidden = true;
         tf = EL.deep.think(slot, t.id, 'w', q, { go: 'Start the lecture', check: 'Check your answer', onGo: () => {
           host.hidden = note.hidden = false;
-          if (EL.lec.all[t.id]) mount(true); else loaded.then(() => mount(false), fail);
+          const s = EL.lec.all[t.id];
+          if (s && (vx || s._rec !== undefined)) mount(true); else loaded.then(() => mount(false), fail);
         } });
       } else {
         if (q) tf = EL.deep.think(slot, t.id, 'w', q, {});
