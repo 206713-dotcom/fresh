@@ -16,7 +16,7 @@
   const doc = typeof document !== 'undefined' ? document : null;
   const AI = () => root.FreshMarker || root.QuilioAI || null;   // ../fresh-marker.js (the AI marker), else ../chemistry/js/ai-engine.js
   const QM = () => root.QuilioMarker || null;   // ../chemistry/js/ai-marker.js
-  const TIMEOUT = 25000, TIMEOUT_ALL = 120000;
+  const TIMEOUT = 25000, TIMEOUT_ALL = 300000;
   const YES_AT = 0.8;   // Quilio's measured line between a point that is really made and a look-alike
   const FRAC = 0.6;     // how much of a point's key words an answer needs
 
@@ -416,13 +416,18 @@
     o = o || {}; const t0 = Date.now(), base = instant(w, answer, o), max = w.marks, zero = ZERO.has(base.flag);
     const points = w.markScheme.map((p, i) => ({ text: p, hit: base.hits[i], by: zero ? 'rules' : 'keywords', asked: false }));
     const done = (via, reason) => ({ score: Math.min(max, count(points.map(p => p.hit))), max, via, reason: reason || '', flag: base.flag, points, ms: Date.now() - t0, aiReady: typeof o.complete === 'function' });
-    if (zero) return done('rules', base.reason);
-    if (o.aiAll && typeof o.complete === 'function' && readerOf(o)) {
+    const asks = o.aiAll && typeof o.complete === 'function' && readerOf(o);
+    // a short answer can look off the topic ("The muscle contracts"): if it uses even one of the question's words, the AI reads it
+    const near = asks && base.flag === 'offtopic' && content(answer).some(x => vocab(w).has(x));
+    if (zero && !near) return done('rules', base.reason);
+    if (asks) {
       try {
         const out = await askPoints(w, answer, w.markScheme.map((p, i) => ({ i, point: p })), o, Infinity);
         out.forEach((v, i) => { points[i].asked = true; points[i].by = 'ai'; points[i].hit = v; });
+        if (near) base.flag = null;
         return done('ai', '');
       } catch (e) {
+        if (near) return done('rules', base.reason);
         points.forEach((p, i) => { p.hit = base.hits[i]; p.by = 'keywords'; p.asked = false; });
         return done('keywords', failReason(e));
       }

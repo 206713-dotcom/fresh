@@ -49,7 +49,7 @@
   const pending = new Map();
   function spawn() {
     if (worker) return worker;
-    worker = new Worker(HERE + 'fresh-marker-worker.mjs?v=9', { type: 'module' });
+    worker = new Worker(HERE + 'fresh-marker-worker.mjs?v=18', { type: 'module' });
     worker.onmessage = ({ data }) => {
       if (data.id != null && pending.has(data.id)) {
         const p = pending.get(data.id); pending.delete(data.id);
@@ -97,9 +97,9 @@
     return { text: p >= 0.5 ? 'yes' : 'no', top: [{ yes: lp(p), no: lp(1 - p) }] };
   }
   // a free reply to a conversation (messages: [{ role, content }]); resolves the text. o.think lets the model reason
-  // first (Qwen3's thinking; slower, and the reasoning is dropped from the text)
+  // first (Qwen3's thinking; slower, and the reasoning is dropped from the text); o.json, a JSON schema, keeps the reply to that shape (not with o.think)
   async function chat(messages, o) {
-    return send({ type: 'chat', messages, max_tokens: o && o.max_tokens, think: !!(o && o.think) });
+    return send({ type: 'chat', messages, max_tokens: o && o.max_tokens, think: !!(o && o.think), json: o && o.json });
   }
   // how a mark-scheme point is put to the model, and how its reply is read (the markers' "reader")
   const reader = {
