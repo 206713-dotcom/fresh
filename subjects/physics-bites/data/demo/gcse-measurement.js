@@ -24,7 +24,7 @@
                { f: 'max(F1, x)', c: 'green', dash: true, label: 'the larger force alone' }],
       dots: [{ x: '8', y: 'sqrt(F1*F1 + 64)', label: 'F₂ = 8 N' }],
       read: [{ label: 'At F₂ = 8 N: resultant', f: 'sqrt(F1*F1 + 64)', unit: 'N', d: 1 }, { label: 'angle north of east', f: 'atan(8/F1)*180/PI', unit: '°', d: 0 }],
-      trace: 0, xn: 'F₂', xu: 'N', yn: 'R', yu: 'N' },
+      xn: 'F₂', xu: 'N', yn: 'R', yu: 'N' },
     steps: [
       { say: 'One force is fixed at 6 newtons pointing east. Along the bottom, a second force pointing north grows from zero to 10 newtons. The blue curve is the size of their resultant.', note: 'F₁ = 6 N east · F₂ north grows along the bottom' },
       { say: 'Predict: with 6 newtons east and 8 newtons north, is the resultant 14 newtons, 2 newtons, or something in between?', note: 'Predict: 6 N east + 8 N north = ?' },

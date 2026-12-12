@@ -3,7 +3,7 @@
       x: [0, 100], y: [0, 1100], xl: 'surface temperature (°C)', yl: 'infrared emitted (W/m²)',
       params: [{ n: 'c', label: 'Temperature of the cube', min: 20, max: 100, step: 5, v: 80, unit: '°C' }],
       curves: [{ f: '0.95*5.67e-8*pow(x+273, 4)', c: 'blue', label: 'matt black surface' }, { f: '0.05*5.67e-8*pow(x+273, 4)', c: 'orange', label: 'shiny silver surface' }],
-      marks: [{ x: 'c', label: 'the cube', c: 'yellow' }],
+      marks: [{ x: 'c', c: 'yellow' }],
       dots: [{ x: 'c', y: '0.95*5.67e-8*pow(c+273, 4)' }, { x: 'c', y: '0.05*5.67e-8*pow(c+273, 4)' }],
       read: [{ label: 'Matt black face', f: '0.95*5.67e-8*pow(c+273, 4)', unit: 'W/m²', d: 0 }, { label: 'shiny face', f: '0.05*5.67e-8*pow(c+273, 4)', unit: 'W/m²', d: 0 }] },
     steps: [

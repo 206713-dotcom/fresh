@@ -28,7 +28,7 @@
       curves: [{ f: 'v*x/2', c: 'blue', label: 'distance to the reflector = vt ÷ 2' }, { f: 'v*x', c: 'red', dash: true, label: 'forgetting to halve' }],
       dots: [{ x: '0.5', y: 'v*0.5/2', label: 'echo after 0.5 s' }],
       read: [{ label: 'Echo after 0.5 s: sound travels', f: 'v*0.5', unit: 'm', d: 0 }, { label: 'distance to the reflector', f: 'v*0.5/2', unit: 'm', d: 0 }],
-      trace: 0, ghost: true, xn: 't', xu: 's', yn: 'distance', yu: 'm' },
+      ghost: true },
     steps: [
       { say: 'You clap in front of a cliff and time the echo. The blue line gives the distance to the cliff for each echo time, with sound travelling at 340 metres per second.', note: 'Speed of sound in air: 340 m/s' },
       { say: 'Suppose the echo comes back after 0.5 seconds. In that time the sound travels 340 times 0.5, which is 170 metres.', note: 'Sound travels 340 × 0.5 = 170 m' },

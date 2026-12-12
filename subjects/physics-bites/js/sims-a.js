@@ -472,6 +472,7 @@
         k.rect(cx - w / 2, RY - 42, w, 32, col);
         k.text(name + ' ' + fx(m, 1) + ' kg', cx, RY - 26, C.onFill, 12, 'center', 600);
         k.circle(cx - w / 2 + 12, RY - 6, 6, C.soft); k.circle(cx + w / 2 - 12, RY - 6, 6, C.soft);
+        if (v === null) return; // stuck to the other cart: its arrow shows them both
         if (Math.abs(v) > 0.01) {
           k.arrow(cx, RY - 54, cx + v * 12, RY - 54, col, 2.5);
           k.text(fx(v, 1) + ' m/s', cx, RY - 70, col, 12, 'center', 600);
@@ -504,7 +505,7 @@
           const pA = ma.value * va + mb.value * vb, kA = 0.5 * ma.value * va * va + 0.5 * mb.value * vb * vb;
           k.clear();
           k.line(0, RY, 600, RY, C.soft, 3);
-          cart(xa, wid(ma.value), stuck ? 0 : va, ma.value, C.blue, 'A');
+          cart(xa, wid(ma.value), stuck ? null : va, ma.value, C.blue, 'A');
           cart(xb, wid(mb.value), vb, mb.value, C.green, 'B');
           if (stuck && Math.abs(va) > 0.01) { const cx = 20 + (xa + xb) / 2 * S; k.arrow(cx, RY - 92, cx + va * 12, RY - 92, C.ink, 2.5); k.text('together ' + fx(va, 1) + ' m/s', cx, RY - 106, C.ink, 12, 'center', 600); }
           let msg = '';
