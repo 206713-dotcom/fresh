@@ -71,13 +71,39 @@
   const hasVoice = () => VO.ok && VO.on && (VO.voice || speechSynthesis.getVoices().length > 0);
 
   /* ---------- building the video ---------- */
+  // the picture beside a section follows what it is about (first match wins; otherwise the topic's own)
+  const ART_WORDS = [['hooke|spring constant|extension|elastic', 'spring'], ['pendulum|simple harmonic|oscillat|amplitude', 'shm'], ['spring', 'spring'], ['lens|focal|magnif', 'lens'],
+    ['refract|snell|critical angle|total internal|optical fibre', 'refract'], ['interfer|double.slit|diffraction|grating|coherent|path difference', 'interf'], ['doppler|redshift|siren', 'doppler'],
+    ['photon|photoelectric|work function|threshold frequency', 'photon'], ['energy level|spectrum|spectral|emission line|absorption line', 'levels'],
+    ['nucle|decay|half.life|radioactiv|isotope|alpha|beta|gamma ray|fission|fusion', 'decay'], ['quark|lepton|hadron|baryon|meson', 'quarks'],
+    ['capacitor|capacitance|dielectric', 'capacitor'], ['coil|induc|faraday|lenz|generator|transformer|flux', 'coil'], ['magnet|solenoid|field line|tesla|lorentz', 'magnet'],
+    ['electric field|charge|coulomb|potential|gauss|electron', 'efield'], ['circuit|resist|current|voltage|ohm|battery|e\\.m\\.f|emf|kirchhoff', 'circuit'],
+    ['orbit|planet|satellite|kepler|gravitational field|moon', 'orbit'], ['galax|universe|hubble|big bang|cosmolog', 'cosmos'], ['star|luminosity|stefan|wien|black.body|black body', 'star'],
+    ['gas|molecule|pressure of a gas|boyle|kinetic theory|ideal gas|mean free', 'gas'], ['temperature|thermal|heat|conduct|convect|radiat|insulat|specific heat|latent', 'heat'],
+    ['pressure|fluid|liquid|buoyan|upthrust|density|bernoulli|float', 'pressure'], ['moment|torque|pivot|lever|equilibrium|centre of mass|rotat|rolling|angular', 'moments'],
+    ['circular|centripetal|around a circle|radian', 'circle'], ['projectile|thrown|launched|trajectory', 'projectile'], ['wave|wavelength|frequency|sound|ultrasound|string|resonan', 'wave'],
+    ['vector|component|resolv|relative velocity|frame', 'vectors'], ['stress|strain|young modulus|material|wire', 'material'], ['energy|work done|power|efficien|kinetic|potential energy', 'energy'],
+    ['velocity|accelerat|speed|motion|displacement|suvat|graph', 'motion'], ['force|newton|momentum|collision|impulse|friction|weight|mass', 'forces']].map(([w, a]) => [new RegExp('\\b(' + w + ')', 'i'), a]);
+  function artFor(text, dflt) { const p = String(text).replace(/<[^>]+>/g, ' '); for (const [re, a] of ART_WORDS) if (re.test(p) && PB.art.names.includes(a)) return a; return dflt; }
+  // a symbol as the voice should read it ("a" alone would be read as the word "a")
+  const symSay = (html) => { const v = sayOf(html).trim(); return ({ a: 'ay', A: 'capital ay' })[v] || v; };
+  // the pause after each sentence (s): short between sentences, longer after a key point, a formula or a summary line
+  const PAUSE_END = { title: 1.0, plan: 1.0, chap: 0.9, text: 1.0, eq: 1.4, legend: 1.5, explain: 1.4, box: 1.6, derive: 1.3, worked: 1.4, mistake: 1.6, keys: 1.6, q: 0.3, try: 0.3, sim: 0.3, end: 0 };
+  function pauseFor(s, i) {
+    const last = i === s.beats.length - 1;
+    if (s.k === 'keys' || (s.k === 'legend' && i > 0)) return last ? 1.6 : 1.2;
+    if (s.k === 'mistake' && !last) return 1.0;
+    return last ? (PAUSE_END[s.k] != null ? PAUSE_END[s.k] : 1.0) : 0.65;
+  }
+
   function compose(t, L, D, X, saved) {
     rnd = seeded(t.id + '#v1');
     const S = [], chapters = [];
     const art0 = PB.art.forTopic(t.id), art1 = PB.art.alt(art0);
-    let ch = -1;
-    const chap = (title, say) => { ch++; chapters.push({ title, at: S.length }); S.push({ k: 'chap', ch, n: ch + 1, title, art: ch % 2 ? art1 : art0, beats: [{ say: say || `Part ${ch + 1}. ${plainOf(title)}.` }] }); };
-    const add = (s) => { s.ch = ch; s.art = s.art || (ch % 2 ? art1 : art0); S.push(s); };
+    let ch = -1, chArt = art0;
+    const chap = (title, say, art) => { ch++; chArt = art || (ch % 2 ? art1 : art0); chapters.push({ title, at: S.length }); S.push({ k: 'chap', ch, n: ch + 1, title, art: chArt, beats: [{ say: say || `Part ${ch + 1}. ${plainOf(title)}.` }] }); };
+    const add = (s) => { s.ch = ch; s.art = s.art || chArt; S.push(s); };
+    const EX = ((window.PB_EX || {})[t.id] || {}).sec || [];
 
     /* question pools */
     const mcs = shuffle([].concat(
@@ -106,7 +132,8 @@
 
     /* 2. the notes, section by section */
     (L.sec || []).forEach((sec, i) => {
-      chap(sec.h);
+      const xs = EX[i] || {};
+      chap(sec.h, null, artFor([sec.h].concat(sec.p || [], xs.ex || []).join(' '), i % 2 ? art1 : art0));
       (sec.p || []).forEach((p) => {
         const ss = sentences(p);
         for (let j = 0; j < ss.length; j += 4) {
@@ -115,6 +142,11 @@
         }
       });
       if (sec.eq) add({ k: 'eq', head: sec.h, eq: sec.eq, beats: [{ say: 'In symbols:' }, { say: sayOf(sec.eq) }] });
+      // what each letter in the formula stands for, one at a time
+      if (sec.eq && (xs.leg || []).length) add({ k: 'legend', head: sec.h, eq: sec.eq, leg: xs.leg,
+        beats: [{ say: 'Here is what each letter stands for.' }].concat(xs.leg.map((g) => ({ html: `${g.s} is ${g.m}${g.u ? ', in ' + g.u : ''}.`, say: symSay(g.s) + ' is ' + sayOf(g.m) + (g.us ? ', measured in ' + g.us : '') + '.' }))) });
+      // the same idea again, in plainer and more specific words
+      if ((xs.ex || []).length) add({ k: 'explain', head: sec.h, mode: xs.ex.reduce((a, h) => a + plainOf(h).length, 0) > 300 ? 'bg' : 'side', beats: [{ say: 'In other words.' }].concat(xs.ex.map((h) => ({ html: h, say: sayOf(h) }))) });
       if (sec.box) add({ k: 'box', tone: 'tip', html: sec.box, beats: sentences(sec.box).map((h) => ({ say: sayOf(h) })) });
       if (sec.warn) add({ k: 'box', tone: 'warn', html: sec.warn, beats: sentences(sec.warn).map((h) => ({ say: sayOf(h) })) });
       if (i === 1 && t.sim && PB.sims[t.sim]) add({ k: 'sim', sim: t.sim, beats: [{ say: 'Now try it yourself. Play with the simulation under the video, then press continue.' }] });
@@ -174,8 +206,8 @@
     }
 
     /* 8. quick fire and summary */
-    chap('Quick fire', 'Quick fire round. Five fast questions.');
-    for (let i = 0; i < 5; i++) ask(i % 2 ? (mcs.shift() || nextQ(2)) : nextQ(1 + (i % 3)), ['Question one.', 'Question two.', 'Question three.', 'Question four.', 'Last one.'][i]);
+    chap('Quick fire', 'Quick fire round. Three fast questions.');
+    for (let i = 0; i < 3; i++) ask(i % 2 ? (mcs.shift() || nextQ(2)) : nextQ(1 + (i % 3)), ['Question one.', 'Question two.', 'Last one.'][i]);
     chap('Summary', 'To sum up.');
     const keys = (L.keys || []).length ? L.keys : (D.ideas || []).map((x) => x.h);
     // long summaries go over two screens (the same sentences, so recordings still match)
@@ -185,6 +217,7 @@
 
     plan.beats = [{ say: 'Here is the plan for this lesson.' }].concat([{ say: chapters.slice(1).map((c) => plainOf(c.title)).join('. ') + '.' }]);
     plan.list = chapters.slice(1).map((c) => c.title);
+    S.forEach((sc) => sc.beats.forEach((b, i) => { b.p = pauseFor(sc, i); }));
     rnd = Math.random;
     return { S, chapters };
   }
@@ -195,7 +228,7 @@
   function beatSecs(b, rate) {
     rate = rate || VO.rate || 1;
     const c = REC && rate === (VO.rate || 1) && REC.m[sayKey(b.say || '')];
-    return c ? 0.3 + c[1] / rate : 0.5 + words(b.say || '') / 2.55 / rate;
+    return (c ? c[1] / rate : 0.25 + words(b.say || '') / 2.55 / rate) + (b.p != null ? b.p : 0.3) / rate;
   }
   function sceneSecs(s, rate) {
     const talk = s.beats.reduce((a, b) => a + beatSecs(b, rate), 0) + 0.6;
@@ -213,6 +246,8 @@
       case 'chap': return `<div class="vs vs-chap"><span>Part ${s.n}</span><h2>${s.title}</h2></div>`;
       case 'text': return `<div class="vs vs-text"><p class="kick">${s.head}</p><p class="flow">${s.beats.map((b, i) => B(i, b.html, '', 'span')).join(' ')}</p></div>`;
       case 'eq': return `<div class="vs vs-eq"><p class="kick">${s.head}</p>${B(1, s.eq, 'big m')}</div>`;
+      case 'legend': return `<div class="vs vs-leg"><p class="kick">${s.head} · what the letters mean</p><div class="m big">${s.eq}</div><ul>${s.leg.map((g, i) => `<li class="b" data-b="${i + 1}"><span class="sym m">${g.s}</span><span class="mean">${g.m}</span>${g.u ? `<span class="unit">${g.u}</span>` : ''}</li>`).join('')}</ul></div>`;
+      case 'explain': return `<div class="vs vs-ex"><p class="kick"><span class="bulb" aria-hidden="true"></span>In other words</p><div class="flow">${s.beats.slice(1).map((b, i) => B(i + 1, b.html, '', 'p')).join('')}</div></div>`;
       case 'box': return `<div class="vs vs-box ${s.tone}"><span class="ic">${s.tone === 'warn' ? '!' : '★'}</span><p>${s.html}</p></div>`;
       case 'derive': return `<div class="vs vs-der"><p class="kick">Derivation · step ${s.i + 1} of ${s.n}</p>${B(0, s.d.say, 'say', 'p')}${s.d.eq ? B(1, s.d.eq, 'big m') : ''}${s.d.why ? B(s.d.eq ? 2 : 1, s.d.why, 'why', 'p') : ''}</div>`;
       case 'try': return `<div class="vs vs-try"><p class="kick">Try it first</p><p class="wq">${s.q.html}</p><p class="go">Work it out, then answer in the chat</p></div>`;
@@ -225,7 +260,7 @@
     }
     return '';
   }
-  const MODE = { title: 'full', chap: 'full', plan: 'full', text: 'side', eq: 'side', box: 'bg', derive: 'bg', try: 'bg', worked: 'bg', mistake: 'bg', keys: 'bg', q: 'bg', sim: 'full', end: 'full' };
+  const MODE = { title: 'full', chap: 'full', plan: 'full', text: 'side', eq: 'side', legend: 'bg', explain: 'side', box: 'bg', derive: 'bg', try: 'bg', worked: 'bg', mistake: 'bg', keys: 'bg', q: 'bg', sim: 'full', end: 'full' };
 
   /* ---------- the player ---------- */
   const ICON = {
@@ -304,7 +339,7 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#1d1145'); g.addColorStop(1, '#120a2e'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
       DOTS.forEach(([x, y, s, p]) => { ctx.fillStyle = `rgba(127,180,255,${0.08 + 0.1 * s})`; ctx.beginPath(); ctx.arc(((x + tArt * 0.004 * s) % 1) * W, (y + 0.02 * Math.sin(tArt * 0.3 + p)) * H, 1 + 2 * s, 0, 6.283); ctx.fill(); });
-      const s = S[si]; let mode = MODE[s.k] || 'bg'; if (mode === 'side' && W < 560) mode = 'bg';
+      const s = S[si]; let mode = s.mode || MODE[s.k] || 'bg'; if (mode === 'side' && W < 560) mode = 'bg';
       if (mode === 'side') { ctx.save(); ctx.translate(W * 0.56, H * 0.1); PB.art.paint(s.art, ctx, W * 0.41, H * 0.74, tArt); ctx.restore(); }
       else if (mode === 'full') { ctx.save(); ctx.globalAlpha = W < 560 ? 0.08 : 0.3; ctx.translate(W * 0.58, H * 0.14); PB.art.paint(s.art, ctx, W * 0.38, H * 0.72, tArt); ctx.restore(); }
       else { ctx.save(); ctx.globalAlpha = 0.1; ctx.translate(W * 0.55, H * 0.15); PB.art.paint(s.art, ctx, W * 0.42, H * 0.7, tArt); ctx.restore(); }
@@ -323,7 +358,7 @@
     function showScene() {
       const s = S[si];
       lay.innerHTML = layer(s, t);
-      lay.className = 'vp-layer m-' + (MODE[s.k] || 'bg');
+      lay.className = 'vp-layer m-' + (s.mode || MODE[s.k] || 'bg');
       if (s.k === 'end') { const el = lay.querySelector('#vpEndScore'); if (el) el.textContent = asked ? `You got ${right} of ${asked} questions right.` : 'Questions you answer are counted here.'; }
       if (simStop && s.k !== 'sim') { simStop(); simStop = null; under.innerHTML = ''; }
       if (s.k === 'sim' && !simStop) {
@@ -344,7 +379,7 @@
       beatLen = beatSecs(b); beatT0 = performance.now();
       const shown = b.html ? plainOf(b.html) : b.say;
       capChunks = chunks(shown); capBoundary = -1; cap.textContent = capChunks[0] || '';
-      const next = () => { if (my !== token || !playing) return; clearTimeout(dog); timer = setTimeout(() => { if (my !== token || !playing) return; bi++; if (bi < s.beats.length) runBeat(); else endScene(); }, 260); };
+      const next = () => { if (my !== token || !playing) return; clearTimeout(dog); timer = setTimeout(() => { if (my !== token || !playing) return; bi++; if (bi < s.beats.length) runBeat(); else endScene(); }, ((b.p != null ? b.p : 0.3) * 1000) / (VO.rate || 1)); };
       const clip = REC && VO.on && REC.m[sayKey(b.say || '')];
       if (REC && VO.on) {
         if (!clip) { timer = setTimeout(next, beatLen * 1000); return; }

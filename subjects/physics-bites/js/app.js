@@ -209,7 +209,7 @@
     app.innerHTML = `<div class="wrap"><p class="crumbs"><a href="#home">Physics</a> › <a href="#${t.course}">${C.name}</a> › <a href="#t/${t.id}">${esc(t.t)}</a> › Video</p>
       <div class="page-h" style="padding-bottom:8px"><h1 style="font-size:clamp(28px,4vw,42px)">${esc(t.t)}</h1></div><div id="vhost"><p class="small">Loading the lesson…</p></div></div>`;
     let stopV = null, gone = false;
-    Promise.all([needVideo(), needLesson(t.id), need(t.stage), needBank(t.stage), needGen(t.stage), script('audio/' + t.id + '.js').catch(() => null)]).then(([, L, D, B]) => {
+    Promise.all([needVideo(), needLesson(t.id), need(t.stage), needBank(t.stage), needGen(t.stage), script('audio/' + t.id + '.js').catch(() => null), script('data/ex/' + t.id + '.js').catch(() => null)]).then(([, L, D, B]) => {
       if (gone) return;
       stopV = PB.video.mount(document.getElementById('vhost'), t, { L, D: D[t.id], X: B[t.id] || [] });
     }).catch((e) => { if (!gone) app.innerHTML = loadErr('v/' + t.id); console.error(e); });

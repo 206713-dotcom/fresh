@@ -12,7 +12,9 @@ const HERE = new URL('.', import.meta.url), WORK = process.env.EL_NARR || '/home
 const { KokoroTTS } = await import(`${WORK}/deps/node_modules/kokoro-js/dist/kokoro.js`);
 const { AutoTokenizer, env, StyleTextToSpeech2Model } = await import(`${WORK}/deps/node_modules/@huggingface/transformers/dist/transformers.node.mjs`);
 
-const VOICE = 'af_heart', SPEED = 1.1, GAP = 0.3, BREATH = 0.12, RATE = 24000;
+// SPEED 1.0 (not faster) and a loud, full-band file (24 kHz, 32 kbps, about −14 LUFS) so it is clear on phone speakers
+const VOICE = 'af_heart', SPEED = 1.0, GAP = 0.3, BREATH = 0.16, RATE = 24000;
+const FILTER = 'highpass=f=70,equalizer=f=3200:t=q:w=1.2:g=3,acompressor=threshold=-22dB:ratio=3:attack=5:release=90:makeup=2,loudnorm=I=-14:TP=-1:LRA=7';
 const [out, k = 0, n = 1] = [process.argv[2] || 'out', +process.argv[3] || 0, +process.argv[4] || 1];
 env.allowRemoteModels = false;
 env.localModelPath = `${WORK}/models/`;
@@ -22,7 +24,7 @@ const [model, tokenizer] = await Promise.all([
   AutoTokenizer.from_pretrained(id)
 ]);
 const tts = new KokoroTTS(model, tokenizer);
-const cues = JSON.parse(readFileSync(fileURLToPath(new URL('cues.json', HERE)), 'utf8'));
+const cues = JSON.parse(readFileSync(process.env.PB_CUES || fileURLToPath(new URL('cues.json', HERE)), 'utf8'));
 mkdirSync(out, { recursive: true });
 
 const speakable = (t) => t.replace(/\s+/g, ' ').replace(/\s+([,.;:!?])/g, '$1').trim();
@@ -62,10 +64,10 @@ for (const tid of ids) {
   for (const c of clips) { track.set(c, o); o += c.length + g.length; }
   const pcm = Buffer.from(track.buffer, track.byteOffset, track.byteLength);
   execFileSync('ffmpeg', ['-nostdin', '-loglevel', 'error', '-y', '-f', 'f32le', '-ar', String(RATE), '-ac', '1', '-i', 'pipe:0',
-    '-map_metadata', '-1', '-af', 'loudnorm=I=-18:TP=-2:LRA=7', '-ac', '1', '-ar', '16000', '-c:a', 'libmp3lame', '-b:a', '24k', `${out}/${tid}.tmp.mp3`], { input: pcm, maxBuffer: 1 << 30 });
+    '-map_metadata', '-1', '-af', FILTER, '-ac', '1', '-ar', String(RATE), '-c:a', 'libmp3lame', '-b:a', '32k', `${out}/${tid}.tmp.mp3`], { input: pcm, maxBuffer: 1 << 30 });
   renameSync(`${out}/${tid}.tmp.mp3`, `${out}/${tid}.mp3`);
   const h = createHash('sha1').update(readFileSync(`${out}/${tid}.mp3`)).digest('hex').slice(0, 10);
-  writeFileSync(`${out}/${tid}.js`, `/* Physics Bites narration for ${tid}: Kokoro ${VOICE}. Made by tools/narration/render.mjs. */\n(window.PB_AUD = window.PB_AUD || {})[${JSON.stringify(tid)}] = ${JSON.stringify({ v: 1, voice: VOICE, h, m })};\n`);
+  writeFileSync(`${out}/${tid}.js`, `/* Physics Bites narration for ${tid}: Kokoro ${VOICE}. Made by tools/narration/render.mjs. */\n(window.PB_AUD = window.PB_AUD || {})[${JSON.stringify(tid)}] = ${JSON.stringify({ v: 2, voice: VOICE, h, m })};\n`);
   console.log(`${tid}: ${(at / 60).toFixed(1)} min of speech in ${((Date.now() - t0) / 60000).toFixed(1)} min`);
 }
 console.log(`worker ${k} done`);
