@@ -237,7 +237,7 @@ Fresh brings together sites made by different students. The website keeps names 
 
 ## Contribute
 
-Fresh grows through student contributions. To report an issue, include the subject, page or question, and what you expected. For a content fix, link the source that supports it. If you used AI while preparing a change, describe the part it helped with and how you checked the result. This makes it easier for the next student to review and build on your work. [Fresh GitHub issues](https://github.com/206713-dotcom/fresh/issues)
+Fresh grows through student contributions. To report an issue, include the subject, page or question, and what you expected. For a content fix, link the source that supports it. If you used AI while preparing a change, describe the part it helped with and how you checked the result. This makes it easier for the next student to review and build on your work. If you change a subject's topics or lessons, the Planner has to match: [AGENTS.md](AGENTS.md) says how, and your AI assistant reads it by itself. [Fresh GitHub issues](https://github.com/206713-dotcom/fresh/issues)
 
 ### SAT (Digital SAT)
 
