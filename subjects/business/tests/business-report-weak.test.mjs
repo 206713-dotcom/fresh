@@ -113,7 +113,7 @@ test('weak list: the existing unit buckets are untouched', () => {
   assert.match(toolsJs, /Needs work: Unit \$\{lo\.unit\}/, 'the unit-strength summary line is unchanged');
   assert.match(toolsJs, /<div class="bt-units">/, 'the unit list markup is unchanged');
   assert.match(toolsJs, /function unitStrength\(siteRecs\)/, 'the bucket collector is unchanged');
-  assert.match(toolsJs, /stat\('Questions practised', recs\.length,/, 'the summary cards are unchanged');
+  assert.match(toolsJs, /stat\('Written questions practised', recs\.length,/, 'the summary cards are unchanged');
 });
 
 test('weak list: exactly one implementation, on the live tools.js page', () => {
