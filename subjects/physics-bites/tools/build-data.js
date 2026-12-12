@@ -157,7 +157,8 @@ for (const stage of ['gcse', 'alevel']) for (const id of ORDER[stage]) {
   lessons[id] = {
     big: richTex(n.big),
     sec: (n.sec || []).map((s) => {
-      const o = { h: richTex(s.h), p: (s.p || []).map(richTex) };
+      // a section's list (rules, steps) and any text after it are part of its notes too
+      const o = { h: richTex(s.h), p: [].concat(s.p || [], s.list && s.list.length ? [s.list.join(' ')] : [], s.after || []).map(richTex) };
       if (s.eq) o.eq = texSafe(s.eq);
       if (s.box) o.box = richTex(s.box);
       if (s.warn) o.warn = richTex(s.warn);
