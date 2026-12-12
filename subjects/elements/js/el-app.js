@@ -8,7 +8,7 @@
   const LECTURES = (EL.lectureIds = EL.topics.map((t) => t.id));
   const LEN = new Proxy(HAND, { get: (o, k) => o[k] || 10 });
   const VX_MEDIA = 'https://junyi-chai.github.io/fresh-media/subjects/elements/audio/vx/';
-  const V = (EL.V = '29');
+  const V = (EL.V = '30');
 
   /* written exercises for the lessons a generator cannot mark (proofs and constructions) */
   EL.written = {
@@ -416,8 +416,6 @@
         topicId: t.id, title: t.title, video: vx.r.video, narrationBase: 'audio/vx/', audioBase: VX_MEDIA, initialT: vt[t.id] || 0, settings: set,
         /* the lecture's own pictures, drawn in as the idea is explained */
         picture: (cv, pic, sec) => EL.lec.ideaDraw(cv, pic.id, pic.i, sec),
-        /* IGCSE Core has no recorded narration yet: the device voice reads it, with no lookup for a recording */
-        ...(t.b === 'ic' ? { narration: false } : {}),
         onProgress: (sec) => {
           EL.act.lecture(true); clearTimeout(actT); actT = setTimeout(() => EL.act.lecture(false), 3000);
           vt[t.id] = Math.round(sec); EL.P.w[t.id] = Math.max(EL.P.w[t.id] || 0, Math.round(sec));
