@@ -52,7 +52,9 @@
   /* small step-by-step solver that keeps the path */
   const rk4 = (f, t0, y0, t1, n) => { const h = (t1 - t0) / n, out = [y0]; let y = y0, t = t0; const ad = (u, k, s) => u.map((x, i) => x + k[i] * s); for (let i = 0; i < n; i++) { const k1 = f(t, y), k2 = f(t + h / 2, ad(y, k1, h / 2)), k3 = f(t + h / 2, ad(y, k2, h / 2)), k4 = f(t + h, ad(y, k3, h)); y = y.map((x, j) => x + h / 6 * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j])); t += h; out.push(y); } return out; };
   /* three dimensions drawn on the flat board */
-  const pr = (u) => [u[1] - 0.5 * u[0], u[2] - 0.35 * u[0]];
+  const pr = (u) => [0.82 * u[1] - 0.57 * u[0], 0.94 * u[2] - 0.28 * u[0] - 0.2 * u[1]];
+  /* a picture's range fitted to everything drawn in it */
+  const fit = (fig, m = 0.4) => { const P = []; (fig.segs || []).concat(fig.arrows || []).forEach((s) => P.push([s.x1, s.y1], [s.x2, s.y2])); (fig.polys || []).forEach((q) => P.push(...q.p)); (fig.pts || []).forEach((p) => P.push([p.x, p.y])); const xs = P.map((p) => p[0]), ys = P.map((p) => p[1]); fig.x = [Math.min(...xs) - m, Math.max(...xs) + m]; fig.y = [Math.min(...ys) - m, Math.max(...ys) + m]; return fig; };
   const ax3 = (L = 3.5) => [[L, 0, 0, 'x'], [0, L, 0, 'y'], [0, 0, L, 'z']].map(([x, y, z, s]) => { const p = pr([x, y, z]), q = pr([-x * 0.4, -y * 0.4, -z * 0.4]); return { seg: { x1: q[0], y1: q[1], x2: p[0], y2: p[1], c: 5, w: 1 }, text: { x: p[0] * 1.08, y: p[1] * 1.08 + 0.15, s, c: 5 } }; });
   const ar3 = (u, c, o = [0, 0, 0]) => { const a = pr(o), b = pr(u.map((x, i) => x + o[i])); return { x1: a[0], y1: a[1], x2: b[0], y2: b[1], c }; };
   const sub3 = (u, v) => u.map((x, i) => x - v[i]), add3 = (u, v) => u.map((x, i) => x + v[i]), sc3 = (u, k) => u.map((x) => x * k);
@@ -288,8 +290,8 @@
         run: (v, S) => {
           const A = [v.p, 1, 2], B = [v.q, v.r, v.s], th = chordAngle(A, B), ax = ax3();
           return { a: S.len(A) * S.len(B) * Math.cos(th), b: S.dot(A, B), note: R`$\theta = ${nf(th * 180 / Math.PI, 2)}^\circ$${Math.abs(S.dot(A, B)) < 1e-12 ? ': the vectors are perpendicular' : ''}.`,
-            fig: { axes: false, x: [-4, 4], y: [-3, 3.5], eq: true, segs: ax.map((o) => o.seg), text: ax.map((o) => o.text), arrows: [ar3(A, 0), ar3(B, 1)],
-              pts: [{ x: pr(A)[0], y: pr(A)[1], c: 0, l: 'a', r: 2 }, { x: pr(B)[0], y: pr(B)[1], c: 1, l: 'b', r: 2 }] } };
+            fig: fit({ axes: false, eq: true, segs: ax.map((o) => o.seg), text: ax.map((o) => o.text), arrows: [ar3(A, 0), ar3(B, 1)],
+              pts: [{ x: pr(A)[0], y: pr(A)[1], c: 0, l: 'a', r: 2 }, { x: pr(B)[0], y: pr(B)[1], c: 1, l: 'b', r: 2 }] }) };
         }, tol: 1e-9 },
       { v: { n1: [-3, 3, 0.5, 1], n2: [-3, 3, 0.5, 2], n3: [0.5, 3, 0.5, 2], a1: [-2, 2, 0.5, 1] },
         lab: { a1: 'a_1' },
@@ -302,24 +304,24 @@
           const worst = Math.max(...dots.map((x) => Math.abs(x - d))), ax = ax3();
           return { a: dots[0], b: d, ok: worst < 1e-9 * Math.max(1, Math.abs(d)),
             note: R`At all four corners $\mathbf r \cdot \mathbf n = ${nf(d)}$; in Cartesian form the plane is $${nf(v.n1)}x ${v.n2 < 0 ? '-' : '+'} ${nf(Math.abs(v.n2))}y + ${nf(v.n3)}z = ${nf(d)}$.`,
-            fig: { axes: false, eq: true, x: [-5, 5], segs: ax.map((o) => o.seg), text: ax.map((o) => o.text), polys: [{ p: P.map(pr), c: 0, fill: true }], arrows: [ar3(n, 1, A)], pts: [{ x: pr(A)[0], y: pr(A)[1], c: 2, l: 'A' }].concat(P.map((p) => ({ x: pr(p)[0], y: pr(p)[1], c: 3, r: 3 }))) } };
+            fig: fit({ axes: false, eq: true, segs: ax.map((o) => o.seg), text: ax.map((o) => o.text), polys: [{ p: P.map(pr), c: 0, fill: true }], arrows: [ar3(n, 1, A)], pts: [{ x: pr(A)[0], y: pr(A)[1], c: 2, l: 'A' }].concat(P.map((p) => ({ x: pr(p)[0], y: pr(p)[1], c: 3, r: 3 }))) }) };
         } },
       { v: { b1: [-3, 3, 0.5, 2], b2: [-3, 3, 0.5, 1], b3: [0.5, 3, 0.5, 1] },
         lab: { b1: 'b_1', b2: 'b_2', b3: 'b_3' },
-        sim: R`The angle between a line and a plane is the smallest angle the line makes with any direction in the plane. Try every direction in the plane with normal $\mathbf n = (1, -2, 2)$, keep the smallest angle with $\mathbf b$, and compare its sine with $\frac{|\mathbf b \cdot \mathbf n|}{|\mathbf b|\,|\mathbf n|}$.`,
+        sim: R`The angle between a line and a plane is the smallest angle the line makes with any direction in the plane. Try every direction in the plane with normal $\mathbf n = (1, 2, 2)$, keep the smallest angle with $\mathbf b$, and compare its sine with $\frac{|\mathbf b \cdot \mathbf n|}{|\mathbf b|\,|\mathbf n|}$.`,
         a: R`$\sin\theta$, smallest angle found`, b: R`$\frac{|\mathbf b \cdot \mathbf n|}{|\mathbf b|\,|\mathbf n|}$`,
         run: (v, S) => {
-          const n = [1, -2, 2], B = [v.b1, v.b2, v.b3], u = unit(S.cross(n, [0, 0, 1])), w = unit(S.cross(n, u));
+          const n = [1, 2, 2], B = [v.b1, v.b2, v.b3], u = unit(S.cross(n, [0, 0, 1])), w = unit(S.cross(n, u));
           const dir = (ph) => add3(sc3(u, Math.cos(ph)), sc3(w, Math.sin(ph))), ang = (ph) => { const t = chordAngle(B, dir(ph)); return Math.min(t, Math.PI - t); };
           let best = 0, bv = Infinity; const N = 720;
           for (let i = 0; i < N; i++) { const t = ang(i * Math.PI / N); if (t < bv) { bv = t; best = i * Math.PI / N; } }
           let lo = best - Math.PI / N, hi = best + Math.PI / N; const g = (Math.sqrt(5) - 1) / 2;
           for (let i = 0; i < 90; i++) { const m1 = hi - g * (hi - lo), m2 = lo + g * (hi - lo); if (ang(m1) < ang(m2)) hi = m2; else lo = m1; }
           const ph = (lo + hi) / 2, th = ang(ph), d = dir(ph), Bd = S.dot(B, d) >= 0 ? sc3(d, S.len(B) * Math.cos(th)) : sc3(d, -S.len(B) * Math.cos(th)), ax = ax3();
-          const patch = [[1, 1], [1, -1], [-1, -1], [-1, 1]].map(([s, t]) => pr(add3(sc3(u, 3 * s), sc3(w, 3 * t))));
+          const patch = [[1, 1], [1, -1], [-1, -1], [-1, 1]].map(([s, t]) => pr(add3(sc3(u, 2.2 * s), sc3(w, 2.2 * t))));
           return { a: Math.sin(th), b: Math.abs(S.dot(B, n)) / (S.len(B) * S.len(n)),
             note: R`Smallest angle found: $\theta = ${nf(th * 180 / Math.PI, 3)}^\circ$. The gold dashed arrow is the direction in the plane that gives it: the shadow of $\mathbf b$.`,
-            fig: { axes: false, eq: true, x: [-4.5, 4.5], segs: ax.map((o) => o.seg).concat([{ ...ar3(Bd, 1), d: true }]), text: ax.map((o) => o.text), polys: [{ p: patch, c: 0, fill: true }], arrows: [ar3(B, 2), ar3(unit(n), 3)] } };
+            fig: fit({ axes: false, eq: true, segs: ax.map((o) => o.seg).concat([{ ...ar3(Bd, 1), d: true }]), text: ax.map((o) => o.text), polys: [{ p: patch, c: 0, fill: true }], arrows: [ar3(B, 2), ar3(unit(n), 3)] }) };
         }, tol: 1e-6 }
     ]
   });
