@@ -309,7 +309,7 @@ export function createTools(ctx) {
       if (blank) return `<article class="q bt-rq is-no" id="rq-${i}"><div class="q-top"><p><b>${i + 1}.</b> ${esc(q.stem)}</p><i>0 / ${Number(q.max) || 0}</i></div><p class="hm-note bt-qmeta">${tLabel(TOPIC[q.topicId])}</p><div class="fb no"><b>Not answered.</b> The mark scheme looks for:</div><ul class="bt-points">${(q.rubric || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="hm-note">${revise(q)}</p></article>`;
       return `<div class="bt-wr" id="rq-${i}" data-wr="${esc(q.id)}">${ctx.qHtml(q, i + 1)}<p class="bt-wstate" data-wstate aria-live="polite"></p><p class="hm-note">${revise(q)}</p></div>`;
     };
-    const root = paint('exams', [['#exams', 'Exam centre'], ['', 'Results']], `${head(`Results · ${fmtDate(a.submitted)}${a.paper ? ` · Paper ${a.paper}` : ''}`, esc(attemptName(a)), 'Multiple choice and calculations are marked. Mark each written answer against the mark scheme: tick what you wrote, then save. Your score updates as you go, and anything short of full marks goes into your mistakes notebook.')}
+    const root = paint('exams', [['#exams', 'Exam centre'], ['', 'Results']], `${head(`Results · ${fmtDate(a.submitted)}${a.paper ? ` · Paper ${a.paper}` : ''}`, esc(attemptName(a)), 'Multiple choice and calculations are marked. The AI marker marks your written answers if it is on this device; if not, tick what you wrote against the mark scheme, then save. Your score updates as you go, and anything short of full marks goes into your mistakes notebook.')}
       <div class="rec-grid" id="btSum"></div>
       <section class="block"><h2>Score by topic</h2><div id="btTopics"></div></section>
       <section class="block"><h2>Your answers</h2><nav class="bt-qnav" aria-label="Jump to a question">${a.items.map((q, i) => `<button type="button" data-goq="${i}" aria-label="Question ${i + 1}">${i + 1}</button>`).join('')}</nav><div class="bt-review bt-plain" id="btReview">${a.items.map(item).join('')}</div></section>
@@ -332,16 +332,16 @@ export function createTools(ctx) {
       const S = L(), x = S.attempts.find(y => y.id === a.id); if (!x) return;
       x.marks = x.marks || {}; x.ticks = x.ticks || {}; x.marks[q.id] = n; x.ticks[q.id] = ticks; const ta = $('textarea', card); if (ta) x.responses[q.id] = ta.value.trim();
       logMistakes(S, x, q.id); save(S); a.marks[q.id] = n; a.ticks[q.id] = ticks;
-      $('[data-wstate]', wrap).textContent = `Saved: ${n} / ${q.max}.`; paintSum();
+      $('[data-wstate]', wrap).textContent = `Saved: ${n} / ${q.max}.`; if (rv.isConnected) paintSum();   // the AI may finish after the student has left
     });
     // open each written answer's mark scheme, ticking what was saved before
     $$('[data-wr]', rv).forEach(w => {
-      const q = find(w.dataset.wr), ta = $('textarea', w), btn = $('[data-bmark]', w); if (!q || !ta || !btn) return;
-      ta.value = a.responses[q.id] || ''; btn.click();
+      const q = find(w.dataset.wr), card = $('[data-bq]', w), ta = $('textarea', w); if (!q || !card || !ta) return;
+      ta.value = a.responses[q.id] || ''; ctx.selfMark(card, q);
       const saved = a.marks[q.id], tk = a.ticks[q.id];
       if (Array.isArray(tk)) { $$('[data-rp]', w).forEach(c => { c.checked = tk.includes(+c.dataset.rp); }); const c0 = $('[data-rp]', w); if (c0) c0.dispatchEvent(new Event('change', { bubbles: true })); }
       if (saved != null) { const b = $('[data-bsave]', w); if (b) { b.textContent = 'Saved ✓'; b.disabled = true; } $('[data-wstate]', w).textContent = `Saved: ${saved} / ${q.max}. Change the ticks to re-mark it.`; }
-      else $('[data-wstate]', w).textContent = 'Not marked yet.';
+      else { $('[data-wstate]', w).textContent = 'Not marked yet.'; if (ctx.markerOn()) ctx.autoMark(card, q, true); }   // the AI marks them in turn, if it is on this device
     });
     root.addEventListener('click', e => {
       const g = e.target.closest('[data-goq]'); if (g) { const el = $('#rq-' + g.dataset.goq, root); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
@@ -852,7 +852,7 @@ export function createTools(ctx) {
   function prBank(skill) {
     setTitle('Paper 6 question bank'); const f = { sk: SKILL_NAMES[skill] ? skill : '', t: '', d: '', q: '', n: 15 };
     const tops = topics.filter(t => PQ.some(q => q.topicId === t.id)), skills = Object.keys(SKILL_NAMES).filter(k => PQ.some(q => q.skill === k));
-    const root = paint('practicals', [['#practicals', 'Practicals'], ['', 'Paper 6 question bank']], `${head('Papers 5 and 6', 'Paper 6 question bank', `${PQ.length} structured practical questions on planning, data, graphs, calculations, drawing and evaluation. Write your answer, then mark it against the mark scheme.`)}
+    const root = paint('practicals', [['#practicals', 'Practicals'], ['', 'Paper 6 question bank']], `${head('Papers 5 and 6', 'Paper 6 question bank', `${PQ.length} structured practical questions on planning, data, graphs, calculations, drawing and evaluation. Write your answer and have it marked against the mark scheme.`)}
       <div class="filterbar"><input type="search" id="pbQ" placeholder="Search the questions" aria-label="Search the questions" autocomplete="off"><select id="pbS" class="pr-select" aria-label="Skill"><option value="">Every skill</option>${skills.map(k => `<option value="${k}"${f.sk === k ? ' selected' : ''}>${SKILL_NAMES[k]}</option>`).join('')}</select><select id="pbT" class="pr-select" aria-label="Topic"><option value="">All topics</option>${tops.map(t => `<option value="${t.id}">${t.n} · ${esc(t.name)}</option>`).join('')}</select><select id="pbD" class="pr-select" aria-label="Difficulty"><option value="">Any difficulty</option><option value="foundation">Foundation</option><option value="standard">Standard</option><option value="challenge">Challenge</option></select><span class="hm-note" id="pbN" aria-live="polite"></span></div>
       <div class="quiz" id="pbList"></div><div class="hm-row"><button type="button" class="btn small ghost" id="pbMore" hidden>Show more</button><a class="chip" href="${R('exams', 6)}">Timed Paper 6 mocks ${ARROW}</a></div>`);
     const list = $('#pbList', root), match = () => PQ.filter(q => (!f.sk || q.skill === f.sk) && (!f.t || q.topicId === f.t) && (!f.d || q.difficulty === f.d) && (!f.q || q.stem.toLowerCase().includes(f.q)));

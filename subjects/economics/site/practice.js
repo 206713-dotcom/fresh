@@ -315,7 +315,7 @@
   // scheme (fresh-scheme-marker.js) and agrees with the examiner far more often; others keep Economics' own marker
   function sharedGate() {
     gate = window.FreshMarker.mount({ subject: 'Economics', lock: LOCK,
-      note: 'Chemistry, Computer Science, Coordinated Science, Economics, Business, English Language, English Literature and History share this one download.',
+      note: 'Biology, Chemistry, Computer Science, Coordinated Science, Economics, Business, English Language, English Literature and History share this one download.',
       without: 'Mark it with the mark scheme, or use Instant Examiner (Mark without AI) for 1-, 2-, 4- and 6-mark answers.' });
     gate.on(() => emit());
   }

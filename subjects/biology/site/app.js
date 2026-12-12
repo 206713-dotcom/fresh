@@ -121,12 +121,51 @@ const STOP = new Set('the and that with from into have this their there which wh
 const words = s => String(s).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(w => w.length > 3 && !STOP.has(w));
 // a rubric point is suggested as met when most of its key words appear in the answer; the student confirms each tick
 function suggests(answer, point) { const a = new Set(words(answer).map(w => w.slice(0, 6))), p = words(point).map(w => w.slice(0, 6)); return p.length > 0 && p.filter(w => a.has(w)).length / p.length >= 0.5; }
+/* Written answers are marked by the AI marker Chemistry uses (../../fresh-marker.js: on the student's own device, one
+   download for every subject). The boxes stay locked until it is there (../../fresh-ai-gate.js). On a device that cannot
+   run it, key words suggest the ticks and the student marks it, as before. The fair-play rules and the checking of
+   each mark-scheme point are the shared ones (../local-marker.js). */
+const MK = () => (window.FreshMarker && window.LocalMarker ? window.FreshMarker : null);
+let gateOn = false, subjectWords = null, marking = Promise.resolve();
+function markerGate() { const M = MK(); if (!M || gateOn) return; gateOn = true; M.mount({ subject: 'Biology', lock: '.wq textarea, [data-bmark]' }); }
+const markerOn = () => !!(MK() && gateOn && MK().gate().ready());
+const asWritten = q => ({ q: q.stem.replace(/\s*\[\d+\]\s*$/, ''), marks: q.max, markScheme: q.rubric || [], model: q.explanation || '' });
+const bioWords = () => subjectWords || (subjectWords = window.LocalMarker.subjectOf([{ written: questions.filter(q => q.rubric).map(asWritten) }]));
+// start the model while the student writes their first answer, so marking does not wait for it
+document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches('.wq textarea') && markerOn()) MK().load().catch(() => { }); });
+// one answer at a time: { score, via: 'ai' | 'rules' | 'keywords', reason, points: [{ hit }] }
+function aiMark(card, q, answer) {
+  const job = marking.then(() => { if (!card.isConnected) throw new Error('left'); return window.LocalMarker.mark(asWritten(q), answer, { subject: bioWords(), complete: MK().complete, aiAll: true, prepare: MK().load }); });
+  marking = job.catch(() => { }); return job;
+}
+// the mark scheme under an answer, as ticks: hits are the points ticked, r the AI's result (none: the student marks it)
+function schemeHtml(q, hits, r) {
+  const title = r && r.via === 'ai' ? 'Marked by the AI marker' : r && r.via === 'rules' ? 'No marks yet' : 'Mark it against the mark scheme';
+  const say = r && r.via === 'ai' ? 'The points you made are ticked. If one is wrong, change the tick and save.' : r && r.via === 'rules' ? esc(r.reason) : (r && r.reason ? 'The AI marker could not finish, so check this one yourself. ' : '') + 'Tick each point your answer makes. Points that look covered are ticked for you; check them.';
+  return `<div class="wr"><div class="wr-sec"><h5>${title}</h5><p class="hm-note" style="margin:0 0 8px">${say}</p><ul class="rub">${(q.rubric || []).map((p, i) => `<li><label><input type="checkbox" data-rp="${i}"${hits[i] ? ' checked' : ''}><span>${esc(p)}</span></label></li>`).join('')}</ul></div><div class="wq-row"><button type="button" class="btn small" data-bsave>Save my mark</button><span class="rub-score"></span></div>${q.explanation ? `<details class="wr-model"><summary>Why</summary><p>${esc(q.explanation)}</p></details>` : ''}</div>`;
+}
+// draw the mark scheme under a card's answer, ticked by key words, for the student to mark
+function selfMark(card, q, r) { const answer = $('textarea', card).value.trim(); $('.wq-result', card).innerHTML = schemeHtml(q, (q.rubric || []).map(p => suggests(answer, p)), r); tally(card, q); }
+// mark a card's answer with the AI and save the mark; if the AI cannot, the student marks it. An answer that breaks a
+// fair-play rule (off the topic, the question copied) is sent back to be written again; in a mock it scores 0.
+async function autoMark(card, q, mock) {
+  const ta = $('textarea', card), st = $('.wq-status', card), btn = $('[data-bmark]', card), answer = ta.value.trim();
+  if (card.dataset.busy || !answer) return;
+  card.dataset.busy = '1'; btn.disabled = true; ta.readOnly = true; $('.wq-result', card).innerHTML = ''; st.innerHTML = '<i class="wq-spin" aria-hidden="true"></i>The AI marker is checking your answer against each mark-scheme point…';
+  let r = null; try { r = await aiMark(card, q, answer); } catch (e) { r = { via: 'keywords', reason: 'failed' }; }
+  delete card.dataset.busy; btn.disabled = false; ta.readOnly = false; st.textContent = '';
+  if (r.via === 'keywords') { if (card.isConnected) selfMark(card, q, r); return; }
+  if (r.via === 'rules' && !mock) { st.textContent = r.reason; return; }
+  $('.wq-result', card).innerHTML = schemeHtml(q, r.points.map(p => p.hit), r); tally(card, q);
+  $('[data-bsave]', card).click();   // saved at once; a changed tick can be saved again
+}
 function qHtml(q, n) {
   const prev = PR()[q.id], T = TOPIC[q.topicId];
   const head = `<div class="q-top"><p${n != null ? ' class="has-n"' : ''}>${n != null ? `<b>${n}.</b> ` : ''}${esc(q.stem)}</p><i>${plural(q.max, 'mark')}</i></div><p class="hm-note" style="margin:-4px 0 8px">${T ? `Topic ${T.n} · ${esc(T.name || T.title)}` : ''}${q.tier === 'supplement' ? ' · Extended' : ''}${prev && prev.score != null ? ` · Last time: ${prev.score}/${q.max}` : ''}</p>`;
   if (q.type === 'mcq') return `<div class="q bq" data-bq="${esc(q.id)}">${head}<div class="opts">${q.options.map(o => `<button type="button" data-bo="${esc(o.id)}">${esc(o.text)}</button>`).join('')}</div><div class="fb" hidden></div></div>`;
   if (q.type === 'numeric') return `<div class="q bq" data-bq="${esc(q.id)}">${head}<div class="wq-row"><input type="number" step="any" class="pr-select" aria-label="Your answer" data-bn><button type="button" class="btn small" data-bcheck>Check</button></div><div class="fb" hidden></div></div>`;
-  return `<div class="q bq wq panel" data-bq="${esc(q.id)}">${head}<textarea rows="${q.max >= 4 ? 6 : 4}" placeholder="Write your answer here…" aria-label="Your answer">${esc(prev ? prev.answer || '' : '')}</textarea><div class="wq-row"><button type="button" class="btn small" data-bmark>Check my answer</button><span class="wq-status" aria-live="polite"></span></div><div class="wq-result"></div></div>`;
+  markerGate();
+  return `<div class="q bq wq panel" data-bq="${esc(q.id)}">${head}<textarea rows="${q.max >= 4 ? 6 : 4}" placeholder="Write your answer here…" aria-label="Your answer">${esc(prev ? prev.answer || '' : '')}</textarea><div class="wq-row"><button type="button" class="btn small" data-bmark>Mark my answer</button><span class="wq-status" aria-live="polite"></span></div><div class="wq-result"></div></div>`;
 }
 function record(q, score, answer) {
   const all = PR(); all[q.id] = { score, max: q.max, answer: answer || '', at: Date.now() }; store.set('bio.practice', all);
@@ -141,9 +180,9 @@ function wirePractice(root, find) {
     if (e.target.closest('[data-bcheck]')) { const v = Number($('[data-bn]', card).value), ok = Number.isFinite(v) && Math.abs(v - q.correct) <= (q.tolerance || 0); fb.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.innerHTML = `<b>${ok ? 'Correct.' : 'Not quite.'}</b> The answer is ${esc(q.correct)}. ${esc(q.explanation || '')}`; record(q, ok ? q.max : 0, String(v)); return; }
     if (e.target.closest('[data-bmark]')) {
       const ta = $('textarea', card), answer = ta.value.trim(), st = $('.wq-status', card); if (!answer) { st.textContent = 'Write an answer first.'; ta.focus(); return; }
-      const rub = q.rubric || []; st.textContent = '';
-      $('.wq-result', card).innerHTML = `<div class="wr"><div class="wr-sec"><h5>Mark it against the mark scheme</h5><p class="hm-note" style="margin:0 0 8px">Tick each point your answer makes. Points that look covered are ticked for you; check them.</p><ul class="rub">${rub.map((p, i) => `<li><label><input type="checkbox" data-rp="${i}"${suggests(answer, p) ? ' checked' : ''}><span>${esc(p)}</span></label></li>`).join('')}</ul></div><div class="wq-row"><button type="button" class="btn small" data-bsave>Save my mark</button><span class="rub-score"></span></div>${q.explanation ? `<details class="wr-model"><summary>Why</summary><p>${esc(q.explanation)}</p></details>` : ''}</div>`;
-      tally(card, q); return;
+      st.textContent = '';
+      if (markerOn()) autoMark(card, q); else selfMark(card, q);
+      return;
     }
     if (e.target.closest('[data-bsave]')) { const sc = tally(card, q); record(q, sc, $('textarea', card).value.trim()); const b = $('[data-bsave]', card); b.textContent = 'Saved ✓'; b.disabled = true; }
   });
@@ -374,7 +413,7 @@ function vLesson(l) {
 function vPractice() {
   document.title = 'Exam practice · Fresh Biology';
   const P = Object.assign({ topic: '', type: '' }, store.get('bio.pr', {}));
-  view.innerHTML = `<div class="page">${crumbs([['#biology', 'Biology'], ['', 'Exam practice']])}<header class="page-head"><p class="kicker">Cambridge IGCSE Biology 0610</p><h1>Exam practice</h1><p>Every practice question, in one place. Multiple choice marks itself; written answers are checked against the mark scheme point by point. Anything you get wrong goes into your <a href="#mistakes">mistakes notebook</a>.</p></header>
+  view.innerHTML = `<div class="page">${crumbs([['#biology', 'Biology'], ['', 'Exam practice']])}<header class="page-head"><p class="kicker">Cambridge IGCSE Biology 0610</p><h1>Exam practice</h1><p>Every practice question, in one place. Multiple choice marks itself; written answers are marked point by point against the mark scheme by an AI on your own device. Anything you get wrong goes into your <a href="#mistakes">mistakes notebook</a>.</p></header>
     <div class="quiz-top pr-top"><select class="pr-select" id="prTopic" aria-label="Topic"><option value="">All topics</option>${topics.map(t => `<option value="${t.id}"${t.id === P.topic ? ' selected' : ''}>${t.n} · ${esc(t.name)}</option>`).join('')}</select><span class="seg" id="prType">${[['', 'All'], ['mcq', 'Multiple choice'], ['written', 'Written']].map(([v, n]) => `<button type="button" data-v="${v}" class="${v === P.type ? 'is-on' : ''}">${n}</button>`).join('')}</span><span class="quiz-score" id="prCount"></span>${tierSwitch()}</div>
     <div class="quiz" id="prList"></div><div class="hm-row pr-more-row"><button type="button" class="btn ghost small" id="prMore" hidden>Show more questions</button></div><div class="hm-row"><a class="chip" href="#exams">Mini mock papers ${ARROW}</a><a class="chip" href="#practicals">Practical skills ${ARROW}</a></div></div>`;
   const draw = () => { store.set('bio.pr', P); const list = questions.filter(q => eligible(q) && (!P.topic || q.topicId === P.topic) && (!P.type || (P.type === 'written' ? q.type !== 'mcq' : q.type === 'mcq'))), done = PR();
@@ -635,12 +674,12 @@ function stagePick() {
 }
 // the three lots of start-up data and the tools module are fetched together, not one lot after another
 const bootExtra = Promise.all(topics.map(t => fetch(`site/extra/${t.id}.json?v=2`).then(r => r.ok ? r.json() : null).then(d => { if (d && d.topic === t.id) EXTRA[t.id] = d; }).catch(() => { })));
-const bootTools = import('./tools.js?v=5'); bootTools.catch(() => { });
+const bootTools = import('./tools.js?v=6'); bootTools.catch(() => { });
 await Promise.all([bootExtra, fetch('site/extra/syllabus.json?v=2').then(r => r.ok ? r.json() : null).then(d => { if (d) { SYLLABUS = d.objectives || []; SUBTOPICS = d.subtopics || null; } }).catch(() => { }),
   fetch('site/films2/index.json?v=1').then(r => r.ok ? r.json() : { topics: [] }).then(ix => Promise.all((ix.topics || []).map(id => fetch(`site/films2/${id}.json?v=1`).then(r => r.ok ? r.json() : null).then(d => { if (d && d.topic === id) FILMS2[id] = d; }).catch(() => { })))).catch(() => { }),
   ...topics.map(t => fetch(`site/extra2/${t.id}.json?v=1`).then(r => r.ok ? r.json() : null).then(d => { if (d && d.topic === t.id) EXTRA2[t.id] = d; }).catch(() => { }))]);
 mergeExtra();
-try { const m = await bootTools; TOOLS = m.createTools({ view, $, $$, esc, crumbs, plural, ARROW, TICK, topics, lessons, questions, glossary, papers, TOPIC, BY, num, hueOf, eligible, extended, loadState, saveState, qHtml, wirePractice, record, points, syllabus: SYLLABUS, subtopics: SUBTOPICS, cardList, coverage, BioLab }); } catch (e) { console.warn('tools not loaded', e); }
+try { const m = await bootTools; TOOLS = m.createTools({ view, $, $$, esc, crumbs, plural, ARROW, TICK, topics, lessons, questions, glossary, papers, TOPIC, BY, num, hueOf, eligible, extended, loadState, saveState, qHtml, wirePractice, selfMark, autoMark, markerOn, record, points, syllabus: SYLLABUS, subtopics: SUBTOPICS, cardList, coverage, BioLab }); } catch (e) { console.warn('tools not loaded', e); }
 stagePick();
 $('#tabs').innerHTML = `<button type="button" data-tier="core" style="--hue:var(--ch0)" title="Core: Papers 1 and 3">Core</button><button type="button" data-tier="extended" style="--hue:var(--ch2)" title="Extended: Papers 2 and 4, with the Supplement">Extended</button>`;
 document.addEventListener('click', e => { const t = e.target.closest('#tabs [data-tier]'); if (t) { setTier(t.dataset.tier); return; } const s = e.target.closest('#stagePick [data-tier]'); if (!s) return; S = loadState(); S.prefs.tier = s.dataset.tier; saveState(S); if (location.hash === '#biology') { e.preventDefault(); route(); } });

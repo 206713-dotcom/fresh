@@ -19,7 +19,7 @@ export const PAGES = {
   'subjects/economics/index.html': [],
   'subjects/sociology/index.html': [],
   // modules a page always imports while it starts, although the import is written as import()
-  'subjects/biology/index.html': ['site/tools.js?v=5'],
+  'subjects/biology/index.html': ['site/tools.js?v=6'],
 };
 const OPEN = '<!-- fresh-preload: the security policy above stops the browser fetching ahead, so the scripts are listed here and load together. Made by scripts/preload-links.mjs: run it again after changing a script tag or an import. -->';
 const CLOSE = '<!-- /fresh-preload -->';

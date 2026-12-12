@@ -216,6 +216,9 @@
 .wq-scheme h5, .wr-sec h5 { font: 600 11.5px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--hue); margin: 0 0 6px; }
 .mark-scheme { white-space: pre-wrap; font: 400 14.5px/1.55 var(--body); color: var(--ink-2); }
 .wr { display: grid; gap: 10px; padding: 14px; border-radius: 14px; background: linear-gradient(135deg, #fff, #f3f8e4); border: 1px solid var(--line); animation: wrIn .35s ease; }
+.wq-spin { display: inline-block; width: 11px; height: 11px; margin: 0 7px -1px 0; border: 2px solid var(--hue); border-right-color: transparent; border-radius: 50%; animation: wqTurn .8s linear infinite; }
+@keyframes wqTurn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .wq-spin { animation: none; } }
 @keyframes wrIn { from { opacity: 0; transform: translateY(6px); } }
 .wr-score { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; align-items: center; }
 .wr-score p { font: 400 15px/1.5 var(--body); color: var(--ink-2); margin: 0; }
