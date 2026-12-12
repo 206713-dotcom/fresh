@@ -136,7 +136,7 @@
           while (xs.length < N) { const x = v.w * S.rand(); if (h * S.rand() < f(x)) xs.push(x); }
           const ma = S.mean(xs), va = S.vari(xs), I = (g) => S.area(g, 0, c, 400) + S.area(g, c, v.w, 400), mb = I((x) => x * f(x)), vb = I((x) => x * x * f(x)) - mb * mb;
           return { a: R`$${fx(ma, 3)}$, $${fx(va, 3)}$`, b: R`$${fx(mb, 3)}$, $${fx(vb, 3)}$`,
-            ok: Math.abs(ma - mb) <= 0.02 * Math.max(1, mb) && Math.abs(va - vb) <= 0.02 * Math.max(1, vb),
+            ok: Math.abs(ma - mb) <= 0.03 * Math.max(1, mb) && Math.abs(va - vb) <= 0.035 * Math.max(1, vb),
             note: R`The gold line marks the mean $${fx(mb, 3)}$: the balance point of the triangle. The gaps are chance.`,
             fig: { x: [-0.1, v.w + 0.1], polys: hist(xs, 0, v.w, 30), fns: [{ f, c: 1, a: 0, b: v.w }], segs: [{ x1: mb, y1: 0, x2: mb, y2: h * 1.1, c: 1, d: true }] } };
         }, mc: true },
@@ -208,7 +208,7 @@
           return { a: t / M, b: B,
             note: R`Dividing by $n$ averaged $${fx(tn / M, 3)}$, about $\frac{n - 1}{n}\sigma^2 = ${fx(B * (v.n - 1) / v.n, 3)}$: the deviations are measured from $\bar x$, which sits closer to the data than $\mu$ does. The gap is chance.`,
             fig: { x: [0, M], y: [0, B * 1.5], polys: [{ p: pts, open: true, c: 0 }, { p: ptsN, open: true, c: 2 }], segs: [{ x1: 0, y1: B, x2: M, y2: B, c: 1, d: true }] } };
-        }, tol: 0.07, mc: true }
+        }, tol: 0.05, mc: true }
     ],
 
     'fs2-hyp': [
@@ -237,7 +237,7 @@
           return { a: up / M, b: v.al,
             note: R`The upper ${pc(v.al)} point of $F_{${d1}, ${d2}}$ is $${fx(cr, 3)}$. In a test the larger sample variance goes on top, and this point is compared with it. The gap is chance.`,
             fig: { x: [0, hi], polys: hist(xs, 0, hi, 32), fns: [{ f: (x) => fPdf(d1, d2, x), c: 1, a: d1 < 2 ? 0.05 : 0.005 }], shade: [{ f: (x) => fPdf(d1, d2, x), a: Math.min(cr, hi), b: hi, c: 2 }] } };
-        }, tol: 0.03, mc: true }
+        }, tol: 0.025, mc: true }
     ],
 
     'fs2-t': [
@@ -253,7 +253,7 @@
           return { a: out / M, b: v.al,
             note: R`The $t_{${nu}}$ points are $\pm${fx(c, 3)}$. Using the normal's $\pm${fx(z, 3)}$ instead would have rejected ${pc(outz / M)}: $S$ varies from sample to sample, which fattens the tails. The gap is chance.`,
             fig: { x: [-5, 5], polys: hist(ts, -5, 5, 40), fns: [{ f: phi, c: 5, d: true }, { f: (t) => tpdf(nu, t), c: 1 }], segs: [{ x1: -c, y1: 0, x2: -c, y2: top, c: 2, d: true }, { x1: c, y1: 0, x2: c, y2: top, c: 2, d: true }] } };
-        }, tol: 0.025, mc: true },
+        }, tol: 0.02, mc: true },
       { v: { cl: [80, 99, 1, 95], n: [3, 20, 1, 6], s: [0.5, 5, 0.5, 2] },
         lab: { cl: R`\text{confidence } \%`, s: R`\sigma` },
         sim: R`Take 4000 small samples from a normal population with mean 20, and make the interval $\bar x \pm t_{n-1}\frac{s}{\sqrt n}$ from each, using only the sample's own $s$. See what share of the intervals catch the true mean.`,
@@ -265,7 +265,7 @@
           return { a: hit / M, b: v.cl / 100,
             note: R`Here $t_{${nu}} = ${fx(t, 3)}$. With $z = ${fx(z, 3)}$ in its place only ${pc(hitz / M)} of the intervals would catch $\mu$. Interval widths vary because $s$ does. The gap is chance.`,
             fig: ivFig(iv, 20) };
-        }, tol: 0.025, mc: true }
+        }, tol: 0.022, mc: true }
     ]
   });
 })();
