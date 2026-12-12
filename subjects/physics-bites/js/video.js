@@ -90,7 +90,7 @@
   // a symbol as the voice should read it ("a" alone would be read as the word "a")
   const symSay = (html) => { const v = sayOf(html).trim(); return ({ a: 'ay', A: 'capital ay' })[v] || v; };
   // the pause after each sentence (s): short between sentences, longer after a key point, a formula or a summary line
-  const PAUSE_END = { title: 1.0, plan: 1.0, chap: 0.9, text: 1.0, eq: 1.4, legend: 1.5, explain: 1.4, box: 1.6, derive: 1.3, worked: 1.4, mistake: 1.6, keys: 1.6, q: 0.3, try: 0.3, sim: 0.3, end: 0 };
+  const PAUSE_END = { title: 1.0, plan: 1.0, text: 1.0, eq: 1.4, legend: 1.5, explain: 1.4, box: 1.6, derive: 1.3, worked: 1.4, mistake: 1.6, keys: 1.6, q: 0.3, try: 0.3, sim: 0.3, end: 0 };
   function pauseFor(s, i) {
     const last = i === s.beats.length - 1;
     if (s.k === 'keys' || (s.k === 'legend' && i > 0)) return last ? 1.6 : 1.2;
@@ -98,44 +98,81 @@
     return last ? (PAUSE_END[s.k] != null ? PAUSE_END[s.k] : 1.0) : 0.65;
   }
 
+  /* what a question is about, as stemmed words: a question is only asked once the video has explained its words */
+  const STOP = new Set(('the a an and or of to in on at by for from with into onto as is are was were be been being it its this that these those there their they them then than so such ' +
+    'what which who whom whose when where why how much many more most less least each every any some all both either neither not no nor do does did done has have had can could will would ' +
+    'shall should may might must use used using find calculate work out answer give state show explain describe suggest value values your you one two three four five first second third ' +
+    'same other another also only just very about after before over under between up down off again once here own per way like make made get gets got take takes given shown below above ' +
+    'figure diagram assume ignore correct best following statement true false describes does happen happens').split(' '));
+  const stem = (w) => { w = w.replace(/ies$/, 'y').replace(/([^s])s$/, '$1'); if (w.length > 4) w = w.replace(/(ing|ed|es|e)$/, ''); return w.slice(0, 6); };
+  const toks = (h) => [...new Set((plainOf(h).toLowerCase().match(/[a-z]+/g) || []).filter((w) => w.length > 2 && !STOP.has(w)).map(stem))];
+  const seedOf = (str) => Math.floor(seeded(str)() * 2147483647);
+
   function compose(t, L, D, X, saved) {
-    rnd = seeded(t.id + '#v1');
+    rnd = seeded(t.id + '#v2');
     const S = [], chapters = [];
     const art0 = PB.art.forTopic(t.id), art1 = PB.art.alt(art0);
     let ch = -1, chArt = art0;
-    const chap = (title, say, art) => { ch++; chArt = art || (ch % 2 ? art1 : art0); chapters.push({ title, at: S.length }); S.push({ k: 'chap', ch, n: ch + 1, title, art: chArt, beats: [{ say: say || `Part ${ch + 1}. ${plainOf(title)}.` }] }); };
+    // a chapter is a mark on the timeline (no title card: the screens carry their own headings)
+    const chap = (title, art) => { ch++; chArt = art || (ch % 2 ? art1 : art0); chapters.push({ title, at: S.length }); };
     const add = (s) => { s.ch = ch; s.art = s.art || chArt; S.push(s); };
     const EX = ((window.PB_EX || {})[t.id] || {}).sec || [];
 
-    /* question pools */
-    const mcs = shuffle([].concat(
-      (D.qs || []).map((q) => ({ type: 'mc', html: esc(q.q), opts: q.o.map(esc), k: q.a, why: esc(q.e), whyOpt: (q.w || []).map(esc) })),
-      X.filter((x) => x.t === 'mc').map((x) => ({ type: 'mc', html: x.q, opts: x.o, k: x.k, why: x.w }))
-    ));
-    const gen = (d) => {
-      const g = PB.makeQ(t.id, d, Math.floor(rnd() * 2147483647)); if (!g) return null;
-      return g.kind === 'mc' ? { type: 'mc', html: esc(g.q), opts: g.o.map(esc), k: g.k, why: esc(g.w || ''), gid: g.id }
-        : { type: 'num', html: esc(g.q), n: g.n, u: g.u || '', steps: (g.steps || []).map(esc), why: esc(g.w || ''), gid: g.id };
-    };
-    const seenGen = new Set();
-    const genNew = (d, kind) => { for (let i = 0; i < 12; i++) { const q = gen(d); if (q && !seenGen.has(q.html) && (!kind || q.type === kind)) { seenGen.add(q.html); return q; } } return gen(d); };
-    let qi = 0;
-    const nextQ = (d) => { qi++; const g = qi % 2 ? genNew(d || 1 + (qi % 3)) : null; return g || mcs.shift() || genNew(d) || null; };
+    /* what has been taught so far: every question asked is about words the video has already explained */
+    const secTxt = (L.sec || []).map((sec, i) => [sec.h].concat(sec.p || [], sec.eq || '', sec.box || '', sec.warn || '', (EX[i] || {}).ex || [], ((EX[i] || {}).leg || []).map((g) => g.m)).join(' '));
+    const bags = [[t.t, L.big || esc(t.d)].join(' ')].concat(secTxt).map((x) => new Set(toks(x))); // bags[0] the introduction, bags[i + 1] section i
+    const df = {}; bags.forEach((b) => b.forEach((w) => { df[w] = (df[w] || 0) + 1; }));
+    const wt = (w) => (df[w] ? Math.log(1 + bags.length / df[w]) : 1.2);
+    const taught = new Set(bags[0]);
+    const teach = (...h) => h.forEach((x) => toks(x).forEach((w) => taught.add(w)));
+    const cover = (q) => { let a = 0, b = 0; for (const w of q.w) { const x = wt(w); b += x; if (taught.has(w)) a += x; } return b ? a / b : 0; };
+    const fit = (q, j) => { let a = 0; for (const w of q.w) if (bags[j].has(w)) a += wt(w); return a; };
+
+    /* question pools: the lesson's own questions and the generators' templates */
+    const MCS = [].concat(
+      (D.qs || []).map((q) => ({ type: 'mc', d: 1, html: esc(q.q), opts: q.o.map(esc), k: q.a, why: esc(q.e), whyOpt: (q.w || []).map(esc) })),
+      X.filter((x) => x.t === 'mc').map((x) => ({ type: 'mc', d: x.d || 2, html: x.q, opts: x.o, k: x.k, why: x.w })));
+    MCS.forEach((q) => { q.w = toks(q.html + ' ' + q.opts[q.k]); });
+    const conv = (g, j) => !g ? null : g.kind === 'mc'
+      ? { type: 'mc', d: LV[j], j, html: esc(g.q), opts: g.o.map(esc), k: g.k, why: esc(g.w || ''), gid: g.id }
+      : { type: 'num', d: LV[j], j, html: esc(g.q), n: g.n, u: g.u || '', steps: (g.steps || []).map(esc), why: esc(g.w || ''), gid: g.id };
+    const LV = (PB.genLevels && PB.genLevels(t.id)) || [];
+    const TM = LV.map((d, j) => { const g = conv(PB.buildQ(t.id, j, seedOf(t.id + '#probe' + j)), j); return g && Object.assign(g, { w: toks(g.html) }); }).filter(Boolean);
+    const asked = new Set(), uses = {}, seen = [];
+    let gs = 0;
+    // the best question for now: about what has been taught, no harder than maxD, and (with j) about section j
+    function pick({ j, maxD = 1, kind, need = 0.62 }) {
+      const ok = [];
+      for (const q of MCS.concat(TM)) {
+        if (q.d > maxD || (kind && q.type !== kind) || (!q.gid && asked.has(q.html))) continue;
+        if (q.home == null) { q.home = 0; let best = 0; bags.forEach((_, k) => { const f = fit(q, k); if (f > best) { best = f; q.home = k; } }); }
+        if (j != null && q.home !== j) continue; // a check after a section is about that section
+        const c = cover(q), f = j != null ? fit(q, j) : 1;
+        // and not much like a question already asked
+        const like = seen.reduce((m, a) => Math.max(m, q.w.filter((w) => a.has(w)).length / (q.w.length || 1)), 0);
+        if (c >= need && f > 0) ok.push({ q, s: Math.min(f, 6) + 3 * c - (q.d - 1) - 3 * like - (q.gid ? 0.8 * (uses[q.j] || 0) : 0) + rnd() * 0.4 });
+      }
+      ok.sort((a, b) => b.s - a.s);
+      for (const { q } of ok) {
+        if (!q.gid) { asked.add(q.html); seen.push(new Set(q.w)); return q; }
+        for (let n = 0; n < 6; n++) { const g = conv(PB.buildQ(t.id, q.j, seedOf(t.id + '#g' + (gs++))), q.j); if (g && !asked.has(g.html)) { asked.add(g.html); seen.push(new Set(q.w)); uses[q.j] = (uses[q.j] || 0) + 1; return g; } }
+      }
+      return null;
+    }
     const ask = (q, lead) => { if (!q) return; add({ k: 'q', q, beats: [{ say: lead || 'Your turn. Answer in the chat.' }] }); };
     const est = () => S.reduce((a, s) => a + sceneSecs(s, 1), 0);
 
     /* 1. introduction */
-    chap('Introduction', `${plainOf(t.t)}.`);
+    chap('Introduction', art0);
     const big = sentences(L.big || esc(t.d));
-    S[S.length - 1].k = 'title'; S[S.length - 1].sub = L.big || esc(t.d);
-    S[S.length - 1].beats = [{ say: `Welcome. This lesson is all about ${plainOf(t.t)}.` }].concat(big.map((h) => ({ say: sayOf(h) })));
+    add({ k: 'title', sub: L.big || esc(t.d), beats: [{ say: `Welcome. This lesson is all about ${plainOf(t.t)}.` }].concat(big.map((h) => ({ say: sayOf(h) }))) });
     const plan = { k: 'plan', ch, art: art0, beats: [] }; S.push(plan);
-    ask(mcs.shift() || nextQ(1), 'Before we start, a warm-up question. Have a go, even if you are not sure.');
+    ask(pick({ j: 1, maxD: 1, kind: 'mc', need: 0 }), 'Before we start, a warm-up question. Have a go, even if you are not sure.');
 
-    /* 2. the notes, section by section */
+    /* 2. the notes, section by section, each followed by an easy question on that section */
     (L.sec || []).forEach((sec, i) => {
       const xs = EX[i] || {};
-      chap(sec.h, null, artFor([sec.h].concat(sec.p || [], xs.ex || []).join(' '), i % 2 ? art1 : art0));
+      chap(sec.h, artFor([sec.h].concat(sec.p || [], xs.ex || []).join(' '), i % 2 ? art1 : art0));
       (sec.p || []).forEach((p) => {
         const ss = [].concat(...sentences(p).map(longSplit));
         // up to four sentences on a screen, and no more than fits beside the picture
@@ -155,7 +192,8 @@
       if (sec.box) add({ k: 'box', tone: 'tip', beats: sentences(sec.box).map(balance).map((h) => ({ html: h, say: sayOf(h) })) });
       if (sec.warn) add({ k: 'box', tone: 'warn', beats: sentences(sec.warn).map(balance).map((h) => ({ html: h, say: sayOf(h) })) });
       if (i === 1 && t.sim && PB.sims[t.sim]) add({ k: 'sim', sim: t.sim, beats: [{ say: 'Now try it yourself. Play with the simulation under the video, then press continue.' }] });
-      ask(nextQ(Math.min(3, 1 + Math.floor(i / 2))), ['Quick check. Answer in the chat.', 'Your turn: try this one.', 'Let us check that has sunk in.', 'Pause and think. Answer in the chat.'][i % 4]);
+      teach(secTxt[i]);
+      ask(pick({ j: i + 1, maxD: 1 }) || pick({ j: i + 1, maxD: 2 }), ['Quick check. Answer in the chat.', 'Your turn: try this one.', 'Let us check that has sunk in.', 'Pause and think. Answer in the chat.'][i % 4]);
     });
     if (t.sim && PB.sims[t.sim] && (L.sec || []).length < 2) add({ k: 'sim', sim: t.sim, beats: [{ say: 'Now try it yourself. Play with the simulation under the video, then press continue.' }] });
 
@@ -163,7 +201,8 @@
     if ((L.derive || []).length) {
       chap('Where the equation comes from');
       L.derive.forEach((d, i) => add({ k: 'derive', i, n: L.derive.length, d, beats: [{ say: `Step ${i + 1}. ` + sayOf(d.say) }].concat(d.eq ? [{ say: sayOf(d.eq) }] : []).concat(d.why ? [{ say: sayOf(d.why) }] : []) }));
-      ask(nextQ(2), 'Now use it. Answer in the chat.');
+      teach(...L.derive.map((d) => [d.say, d.eq || '', d.why || ''].join(' ')));
+      ask(pick({ maxD: 2 }), 'Now use it. Answer in the chat.');
     }
 
     /* 4. worked examples: try first, then watch */
@@ -180,44 +219,48 @@
         add({ k: 'worked', w: Object.assign({}, w, { steps: st, ans: last ? w.ans : '', cont: pi > 0, from }), beats: (pi ? [] : [{ say: 'Here is how to do it.' }]).concat(st.map((h) => ({ say: sayOf(h) }))).concat(last && w.ans ? [{ say: 'So the answer is ' + sayOf(w.ans) }] : []) });
         from += st.length;
       });
+      teach(w.q, ...w.steps);
     };
+    // the lesson's own examples (in order: one may build on the one before), then generated ones on what has been taught
     worked.slice(0, 4).forEach(workedScene);
-    const genWorked = (d) => { const g = genNew(d, 'num'); if (!g || g.type !== 'num') return null; return { q: g.html, steps: g.steps, ans: esc(PB.sf(g.n, 3) + (g.u ? ' ' + g.u : '')), n: g.n, u: g.u }; };
-    for (let d = 1; d <= 2; d++) { const w = genWorked(d + 1); if (w) workedScene(w); }
+    const genWorked = (d) => { const g = pick({ maxD: d, kind: 'num', need: 0.65 }); if (!g) return null; return { q: g.html, steps: g.steps, ans: esc(PB.sf(g.n, 3) + (g.u ? ' ' + g.u : '')), n: g.n, u: g.u }; };
+    for (let d = 1; d <= 2; d++) { const w = genWorked(d); if (w) workedScene(w); }
 
     /* 5. common mistakes */
     if ((L.mistakes || []).length) {
       chap('Common mistakes');
       L.mistakes.forEach(([a, b]) => add({ k: 'mistake', a, b, beats: [{ say: 'A common mistake: ' + sayOf(a) }, { say: 'Instead: ' + sayOf(b) }] }));
-      ask(nextQ(2), 'Do not fall into the trap. Answer in the chat.');
+      teach(...L.mistakes.map(([a, b]) => a + ' ' + b));
+      ask(pick({ maxD: 2 }), 'Do not fall into the trap. Answer in the chat.');
     }
 
-    /* 6. exam-style questions, part by part */
-    const sqs = shuffle(X.filter((x) => x.t === 'sq'));
-    const pickSq = [sqs.find((x) => x.p.some((p) => !p.n)), ...sqs].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).slice(0, 2);
+    /* 6. exam-style questions, part by part: the two that best fit what was taught, not the hardest */
+    const sqs = shuffle(X.filter((x) => x.t === 'sq')).map((x) => ({ x, c: cover({ w: toks([x.q].concat(x.p.map((p) => p.q)).join(' ')) }) }))
+      .filter((o) => o.c >= 0.6).sort((a, b) => ((a.x.d || 2) > 2) - ((b.x.d || 2) > 2) || b.c - a.c).map((o) => o.x);
+    const pickSq = [sqs.slice(0, 3).find((x) => x.p.some((p) => !p.n)), ...sqs].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).slice(0, 2);
     if (pickSq.length) {
       chap('Exam practice');
       pickSq.forEach((x, j) => x.p.forEach((p, i) => add({ k: 'q', q: Object.assign({ type: p.n ? 'part' : 'written', stem: x.q, html: p.q, m: p.m, ms: p.ms, a: p.a, w: p.w }, p.n ? { ns: p.n, u: p.u, ord: p.ord } : {}),
         beats: [{ say: i === 0 ? `Exam question ${j + 1}. ` + sayOf(x.q) + ' ' + sayOf(p.q) : sayOf(p.q) }] })));
     }
 
-    /* 7. more practice, until the lesson is about 30 minutes */
+    /* 7. more practice on what was taught, until the lesson is about 30 minutes */
     let extra = 0;
     if (est() < 25 * 60) chap('More practice');
     while (est() < 25 * 60 && extra < 14) {
       extra++;
-      if (extra % 2) { const w = genWorked(1 + (extra % 3)); if (w) workedScene(w); else ask(nextQ(2)); }
-      else ask(nextQ(1 + (extra % 3)), 'Your turn again.');
+      if (extra % 2) { const w = genWorked(2); if (w) workedScene(w); else ask(pick({ maxD: 2 })); }
+      else ask(pick({ maxD: 2 }), 'Your turn again.');
     }
 
     /* 8. quick fire and summary */
-    chap('Quick fire', 'Quick fire round. Three fast questions.');
-    for (let i = 0; i < 3; i++) ask(i % 2 ? (mcs.shift() || nextQ(2)) : nextQ(1 + (i % 3)), ['Question one.', 'Question two.', 'Last one.'][i]);
-    chap('Summary', 'To sum up.');
+    chap('Quick fire');
+    ['Quick fire round. Three fast questions. Question one.', 'Question two.', 'Last one.'].forEach((lead, i) => ask(pick({ maxD: 1, kind: i === 1 ? 'mc' : null }) || pick({ maxD: 2 }), lead));
+    chap('Summary');
     const keys = (L.keys || []).length ? L.keys : (D.ideas || []).map((x) => x.h);
     // long summaries go over two screens (the same sentences, so recordings still match)
     const kc = keys.reduce((a, h) => a + plainOf(h).length + 40, 0), half = kc > 640 ? Math.ceil(keys.length / 2) : keys.length;
-    [keys.slice(0, half), keys.slice(half)].forEach((ks, pi) => { if (ks.length) add({ k: 'keys', keys: ks, from: pi ? half : 0, beats: ks.map((h) => ({ say: sayOf(h) })) }); });
+    [keys.slice(0, half), keys.slice(half)].forEach((ks, pi) => { if (ks.length) add({ k: 'keys', keys: ks, lead: pi ? 0 : 1, from: pi ? half : 0, beats: (pi ? [] : [{ say: 'To sum up.' }]).concat(ks.map((h) => ({ say: sayOf(h) }))) }); });
     add({ k: 'end', beats: [{ say: 'That is the end of the lesson. Well done for sticking with it.' }] });
 
     plan.beats = [{ say: 'Here is the plan for this lesson.' }].concat([{ say: chapters.slice(1).map((c) => plainOf(c.title)).join('. ') + '.' }]);
@@ -248,7 +291,6 @@
     switch (s.k) {
       case 'title': return `<div class="vs vs-title"><p class="kick">${esc(((PB.app && PB.app.COURSES[t.course]) || { name: 'IGCSE' }).name)} Physics · Topic ${t.n}</p><h2>${esc(t.t)}</h2><p class="sub b" data-b="1">${s.sub}</p></div>`;
       case 'plan': return `<div class="vs vs-plan"><p class="kick">In this lesson</p><ol>${s.list.map((c, i) => `<li class="b" data-b="1" style="transition-delay:${i * 0.12}s">${c}</li>`).join('')}</ol></div>`;
-      case 'chap': return `<div class="vs vs-chap"><span>Part ${s.n}</span><h2>${s.title}</h2></div>`;
       case 'text': return `<div class="vs vs-text"><p class="kick">${s.head}</p><p class="flow">${s.beats.map((b, i) => B(i, b.html, '', 'span')).join(' ')}</p></div>`;
       case 'eq': return `<div class="vs vs-eq"><p class="kick">${s.head}</p>${B(1, s.eq, 'big m')}</div>`;
       case 'legend': return `<div class="vs vs-leg${s.leg.length > 5 ? ' many' : ''}"><p class="kick">${s.head} · what the letters mean</p><div class="m big">${s.eq}</div><ul>${s.leg.map((g, i) => `<li class="b" data-b="${i + 1}"><span class="sym m">${g.s}</span><span class="mean">${g.m}</span>${g.u ? `<span class="unit">${g.u}</span>` : ''}</li>`).join('')}</ul></div>`;
@@ -258,14 +300,14 @@
       case 'try': return `<div class="vs vs-try"><p class="kick">Try it first</p><p class="wq">${s.q.html}</p><p class="go">Work it out, then answer in the chat</p></div>`;
       case 'worked': { const o = s.w.cont ? 0 : 1; return `<div class="vs vs-work"><p class="kick">Worked example${s.w.cont ? ', continued' : ''}</p>${s.w.cont ? '' : `<p class="wq">${s.w.q}</p>`}<ol start="${(s.w.from || 0) + 1}">${s.w.steps.map((h, i) => B(i + o, h, '', 'li')).join('')}</ol>${s.w.ans ? B(s.w.steps.length + o, 'Answer: ' + s.w.ans, 'wa', 'p') : ''}</div>`; }
       case 'mistake': return `<div class="vs vs-mis"><p class="kick">Common mistake</p><p class="wrong">${s.a}</p>${B(1, s.b, 'fix', 'p')}</div>`;
-      case 'keys': return `<div class="vs vs-keys"><p class="kick">Key points</p><ol start="${(s.from || 0) + 1}">${s.keys.map((h, i) => B(i, h, '', 'li')).join('')}</ol></div>`;
+      case 'keys': return `<div class="vs vs-keys"><p class="kick">Key points</p><ol start="${(s.from || 0) + 1}">${s.keys.map((h, i) => B(i + (s.lead || 0), h, '', 'li')).join('')}</ol></div>`;
       case 'q': return `<div class="vs vs-q"><span class="ic">?</span><p class="kick">${s.q.type === 'part' || s.q.type === 'written' ? 'Exam question' : 'Your turn'}</p>${s.q.stem ? `<p class="stem">${s.q.stem}</p>` : ''}<p class="qq">${s.q.html}</p><p class="go">Answer in the chat</p></div>`;
       case 'sim': return `<div class="vs vs-chap"><span>Try it yourself</span><h2>${esc(PB.sims[s.sim].title)}</h2><p class="sub">The simulation is under the video. Press continue when you are ready.</p></div>`;
       case 'end': return `<div class="vs vs-end"><p class="kick">Lesson complete</p><h2>Well done.</h2><p class="sub" id="vpEndScore"></p></div>`;
     }
     return '';
   }
-  const MODE = { title: 'full', chap: 'full', plan: 'full', text: 'side', eq: 'side', legend: 'bg', explain: 'side', box: 'bg', derive: 'bg', try: 'bg', worked: 'bg', mistake: 'bg', keys: 'bg', q: 'bg', sim: 'full', end: 'full' };
+  const MODE = { title: 'full', plan: 'full', text: 'side', eq: 'side', legend: 'bg', explain: 'side', box: 'bg', derive: 'bg', try: 'bg', worked: 'bg', mistake: 'bg', keys: 'bg', q: 'bg', sim: 'full', end: 'full' };
 
   /* ---------- the player ---------- */
   const ICON = {

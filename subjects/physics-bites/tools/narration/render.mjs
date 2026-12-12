@@ -2,7 +2,8 @@
 // For each topic in cues.json: one MP3 of its sentences, one after another with a short gap (the player makes the
 // pauses), and audio/<id>.js giving each sentence's [start, length] in seconds, keyed by PB.video.sayKey.
 // The MP3 goes to the fresh-media repo at subjects/physics-bites/audio/<id>.mp3, the .js to subjects/physics-bites/audio/.
-// Usage: node render.mjs <out dir> <worker k> <workers n>   (needs .elements-narration/setup.sh first; skips topics done)
+// Usage: node render.mjs <out dir> <worker k> <workers n>   (needs .elements-narration/setup.sh first; skips topics done;
+// recorded pieces are kept in <out dir>/clips, or PB_CLIPS, and reused, so only new sentences are recorded again)
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
@@ -26,6 +27,7 @@ const [model, tokenizer] = await Promise.all([
 const tts = new KokoroTTS(model, tokenizer);
 const cues = JSON.parse(readFileSync(process.env.PB_CUES || fileURLToPath(new URL('cues.json', HERE)), 'utf8'));
 mkdirSync(out, { recursive: true });
+const CLIPS = process.env.PB_CLIPS || `${out}/clips`; mkdirSync(CLIPS, { recursive: true });
 
 const speakable = (t) => t.replace(/\s+/g, ' ').replace(/\s+([,.;:!?])/g, '$1').trim();
 /* sentences packed into pieces short enough for the model */
@@ -49,8 +51,12 @@ for (const tid of ids) {
   for (const [key, text] of cues[tid]) {
     const parts = [];
     for (const c of chunks(speakable(text))) {
+      // each piece is kept (16-bit, before the filter) so a changed lesson only records its new sentences
+      const ck = `${CLIPS}/${createHash('sha1').update(`${VOICE}|${SPEED}|${c}`).digest('hex')}.pcm`;
+      if (existsSync(ck)) { const i16 = new Int16Array(new Uint8Array(readFileSync(ck)).buffer); parts.push(Float32Array.from(i16, (x) => x / 32767)); continue; }
       const { audio } = await tts.generate(c, { voice: VOICE, speed: SPEED });
       if (!audio?.length || audio.some((x) => !Number.isFinite(x))) throw Error(`Bad audio in ${tid}: ${c}`);
+      writeFileSync(ck + '.tmp' + k, Buffer.from(Int16Array.from(audio, (x) => Math.round(Math.max(-1, Math.min(1, x)) * 32767)).buffer)); renameSync(ck + '.tmp' + k, ck);
       parts.push(audio);
     }
     if (!parts.length) continue;

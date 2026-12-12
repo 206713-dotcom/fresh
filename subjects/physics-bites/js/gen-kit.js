@@ -44,6 +44,7 @@
   PB.R = helper; PB.sf = sf; PB.fnum = f;
 
   PB.genTopics = () => Object.keys(T);
+  PB.genLevels = (id) => (T[id] || []).map(t => t.d); // the level of each template, by index (for PB.buildQ)
   PB.makeQ = function (id, d, seed) {
     const list = T[id]; if (!list || !list.length) return null;
     if (seed == null) seed = Math.floor(Math.random() * 2147483647);
