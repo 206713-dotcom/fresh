@@ -314,7 +314,7 @@ function requestAI(mode) {
     notice.textContent = message + ' The worked example is still available.';
   };
   try {
-    worker ??= new Worker(new URL('./marker-worker.mjs?v=qwen3-14', import.meta.url), { type: 'module' });
+    worker ??= new Worker(new URL('./marker-worker.mjs?v=qwen3-16', import.meta.url), { type: 'module', name: 'English Language' });
     worker.onerror = () => fail('The model could not load.');
     worker.onmessage = ({ data }) => {
       if (data.progress) {

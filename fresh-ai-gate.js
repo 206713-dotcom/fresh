@@ -3,7 +3,8 @@
    - Answering is locked until the model is on this device: the answer boxes (and the site's mark buttons) are
      read-only, and touching one opens a pop-up that explains the download (its size, that it happens once and stays
      on the device), downloads it with a progress bar, and offers Try again if it fails.
-   - A model that is already saved is found quietly on page load: no pop-up, answering just opens.
+   - Each subject has its own AI marker: its own 2.3 GB download, kept in its own caches (fresh-webllm-scope.mjs).
+   - Where it is already on, it is found quietly on page load: no pop-up, answering just opens.
    - A device that cannot run the model (too old, no WebGPU where the model needs it, private window) is told why,
      and may answer anyway with the site's own non-AI marking.
    - It lives in a shadow root (like fresh-back.js), so no site's styles change it. No timers, no polling: it only
@@ -95,7 +96,7 @@ button:focus-visible{outline:3px solid #8fb39f;outline-offset:2px}
       if (el.matches('textarea, input')) {
         el.dataset.aiWasReadonly = el.readOnly ? '1' : '';
         el.readOnly = true;
-        if (el.placeholder != null) { el.dataset.aiPlaceholder = el.placeholder; el.placeholder = 'Download the AI marker to answer (tap here)'; }
+        if (el.placeholder != null) { el.dataset.aiPlaceholder = el.placeholder; el.placeholder = 'Get the AI marker to answer (tap here)'; }
       } else el.setAttribute('aria-disabled', 'true');
     }
     function unlockOne(el) {
@@ -180,7 +181,7 @@ button:focus-visible{outline:3px solid #8fb39f;outline-offset:2px}
       bar.firstElementChild.style.width = S.total ? pct + '%' : '';
       if (S.phase === 'ready') {
         t.textContent = 'The AI marker is ready';
-        d.innerHTML = `<p class="ok">Downloaded and saved on this device. You can answer now.</p>`;
+        d.innerHTML = `<p class="ok">${o.subject ? 'It is on for ' + esc(o.subject) + ' and saved' : 'Downloaded and saved'} on this device. You can answer now.</p>`;
         go.textContent = 'Start answering'; later.hidden = true;
       } else if (S.phase === 'blocked') {
         t.textContent = 'This device cannot run the AI marker';
@@ -199,6 +200,11 @@ button:focus-visible{outline:3px solid #8fb39f;outline-offset:2px}
         t.textContent = 'Checking this device…';
         d.innerHTML = '<p class="muted">Looking for a saved copy of the AI marker.</p>';
         go.hidden = true; later.textContent = 'Close';
+      } else if (o.here && o.here()) {   // it was downloaded before: nothing left to download
+        t.textContent = `Turn on the AI marker for ${o.subject}`;
+        d.innerHTML = `<p>${esc(o.intro || 'Written answers here are marked by an AI that runs on your device.')}</p><ul class="facts"><li>Its file is already on this device, so there is nothing more to download.</li>
+          <li>Your answers are marked on this device. Nothing you write is sent anywhere.</li><li>It becomes ${esc(o.subject)}’s own. Other subjects have their own download.</li></ul>`;
+        go.textContent = 'Turn on'; later.textContent = 'Not now';
       } else {
         t.textContent = `Download the AI marker${o.subject ? ' for ' + o.subject : ''}`;   // textContent: no markup
         d.innerHTML = `<p>${esc(o.intro || 'Written answers here are marked by an AI that runs on your device. Download it once to start answering.')}</p>${facts}`;
@@ -266,6 +272,7 @@ button:focus-visible{outline:3px solid #8fb39f;outline-offset:2px}
     const g = {
       id: o.id,
       ready, state,
+      onDevice: () => !!(o.here && o.here()),   // its file is here, though the student may not have turned it on for this subject
       allowed: open_,
       on(fn) { subs.add(fn); return () => subs.delete(fn); },
       open,
@@ -286,15 +293,15 @@ button:focus-visible{outline:3px solid #8fb39f;outline-offset:2px}
   }
 
   /* ---------- WebLLM models (WebGPU): used by the marker (fresh-marker.js), History, English and the CS exam desk ----------
-     WebLLM keeps a model in three caches: its weights and their list ("webllm/model"), its settings ("webllm/config")
+     WebLLM keeps a model in three caches, named after the subject ("webllm/model:Biology"): its weights and their list ("webllm/model"), its settings ("webllm/config")
      and its runtime ("webllm/wasm"). It counts as saved only when every weight file on the list is there. */
   const HERE = (() => { try { return new URL('./', doc.currentScript.src).href; } catch (e) { return '/'; } })();
   const WEBLLM_VERSION = 'v0_2_86';
-  async function webllmCached(model) {
+  async function webllmCached(model, subject) {
     try {
       if (typeof caches === 'undefined') return false;
       const base = 'https://huggingface.co/mlc-ai/' + model + '/resolve/main/';
-      const [m, c, w] = await Promise.all(['webllm/model', 'webllm/config', 'webllm/wasm'].map(n => caches.open(n)));
+      const [m, c, w] = await Promise.all(['webllm/model', 'webllm/config', 'webllm/wasm'].map(n => caches.open(subject ? n + ':' + subject : n)));
       if (!(await c.match(base + 'mlc-chat-config.json'))) return false;
       const lib = model.replace(/-MLC$/, '') + '_cs1k-webgpu.wasm';
       if (!(await w.keys()).some(r => r.url.includes('/' + WEBLLM_VERSION + '/') && r.url.endsWith('/' + lib))) return false;
@@ -322,9 +329,9 @@ button:focus-visible{outline:3px solid #8fb39f;outline-offset:2px}
   // the model id for this device: base + '-q4f16_1-MLC' or '-q4f32_1-MLC'
   const webllmModel = async base => base + ((await webgpu()) && (await webgpu()).f16 ? '-q4f16_1-MLC' : '-q4f32_1-MLC');
   // download a WebLLM model in a worker (fresh-webllm-preload.mjs), with progress
-  function webllmDownload(model, report) {
+  function webllmDownload(model, report, subject) {
     return new Promise((yes, no) => {
-      const w = new Worker(HERE + 'fresh-webllm-preload.mjs?v=1', { type: 'module' });
+      const w = new Worker(HERE + 'fresh-webllm-preload.mjs?v=2', { type: 'module', name: subject || '' });
       w.onmessage = ({ data }) => {
         if (data.done) { w.terminate(); yes(); }
         else if (data.error) { w.terminate(); no(new Error(data.error)); }
@@ -339,23 +346,24 @@ button:focus-visible{outline:3px solid #8fb39f;outline-offset:2px}
   /* a gate for a WebLLM model: FreshAIGate.webllm({ id, base: 'Qwen3-4B', subject, sizeMB, lock, note, fallback, noPhones })
      (blocked() is asked before anything else, so a device without WebGPU is told so at once) */
   function webllm(o) {
-    let model = null, why = null;
+    let model = null, why = null, shared = false;
     const ready = (async () => { model = await webllmModel(o.base); why = await webllmBlocked(o); })();
-    return create(Object.assign({}, o, {
-      check: async () => { await ready; return webllmCached(model); },
+    return Object.assign(create(Object.assign({}, o, {
+      check: async () => { await ready; const own = await webllmCached(model, o.subject); shared = !own && !!o.subject && await webllmCached(model); return own; },
+      here: () => shared,   // the one copy the subjects shared before: the first subject to ask takes it over
       blocked: () => why || '',
       ready,
-      download: async report => { await ready; return webllmDownload(model, report); },
+      download: async report => { await ready; await webllmDownload(model, report, o.subject); shared = false; },
       cancel: () => { if (webllmDownload.stop) webllmDownload.stop(); }
-    }));
+    })), { subject: o.subject });
   }
 
   /* the long-answer marker of English Language, History and the Computer Science exam desk. It is the same model as
-     the point marker (fresh-marker.js), so it is the same gate and one download serves every subject.
+     the point marker (fresh-marker.js), so a page that has both uses one gate.
      FreshAIGate.essay('History', 'textarea[data-x], [data-x-mark]') */
   const ESSAY = { base: 'Qwen3-4B', sizeMB: 2263 };
   const essay = (subject, lock) => webllm({ id: 'fresh-marker', base: ESSAY.base, sizeMB: ESSAY.sizeMB, subject, lock, noPhones: true,
-    note: 'Biology, Chemistry, Computer Science, Coordinated Science, Economics, Business, English Language, English Literature and History share this one download.',
+    note: 'It is ' + subject + '’s own AI marker. Each subject has its own download.',
     without: 'Mark it yourself with the mark scheme and the self-marking guide on the page.' });
 
   root.FreshAIGate = { create, get: id => gates.get(id) || null, webllm, essay, ESSAY, webllmCached, webllmModel, webllmBlocked, webgpu, isPhone };

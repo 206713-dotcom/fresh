@@ -1,3 +1,4 @@
+import '../fresh-webllm-scope.mjs';   // this subject's own copy of the model (the worker's name is the subject)
 import { MLCEngine } from 'https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.86/+esm';
 import { levelsFor, rubrics } from './history-mark-rubric.mjs';
 import { referenceExamples } from './history-mark-weights.mjs';

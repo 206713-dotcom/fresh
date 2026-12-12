@@ -567,12 +567,13 @@
       meter.hidden = false; meter.textContent = `${Math.round(st.loaded / 1e6)} of ${Math.round(st.total / 1e6)} MB · ${pct}%`;
       cancel.hidden = st.phase !== 'downloading';
     } else {
-      t.textContent = d.blocked ? 'Marked by key words on your device.' : 'Download the AI marker to answer written questions.';
+      const here = !!(A.gate && A.gate().onDevice && A.gate().onDevice());
+      t.textContent = d.blocked ? 'Marked by key words on your device.' : (here ? 'Turn on' : 'Download') + ' the AI marker to answer written questions.';
       if (d.blocked) { s.textContent = localAI(d.blocked); return; }
       s.textContent = (st.phase === 'error' && st.error ? 'The download stopped: ' + localAI(st.error) + ' ' : '') +
-        `It marks your answers on this device (${sizeText()}, once, stays on this device). Chemistry uses the same download.` +
+        (here ? 'It marks your answers on this device. Its file is already here, so there is nothing more to download.' : `It marks your answers on this device (${sizeText()}, once, stays on this device).`) +
         (d.phone || d.mobile ? ' Best on Wi-Fi.' : '') + (d.saveData ? ' Data Saver is on: nothing downloads unless you press Download.' : '');
-      dl.hidden = st.phase === 'checking' || st.phase === 'unknown'; dl.textContent = st.phase === 'error' ? 'Try again' : 'Download';
+      dl.hidden = st.phase === 'checking' || st.phase === 'unknown'; dl.textContent = st.phase === 'error' ? 'Try again' : here ? 'Turn on' : 'Download';
     }
   }
   function note() {

@@ -8,7 +8,7 @@ import {revisePage, mountRevise, dueCount} from './revise.js?v=3';
 import {SCENES, mountScene, unmountScene} from './scenes.js';
 import {SIMS, mountSim} from './sims.js?v=cs-4';
 import {diagramFor} from './diagrams.js?v=4';
-import {guidedPage, mountGuided} from './guided.js?v=6';
+import {guidedPage, mountGuided} from './guided.js?v=7';
 import {figuresAt, hasFigures} from './figures.js?v=2';
 import {testsPage, mountTests} from './tests.js?v=2';
 
@@ -538,7 +538,7 @@ function render(focus = false) {
   if (route.page === 'exam') {
     const work = document.getElementById('cs-practice-work');
     const section = route.section;
-    import('./exam/practice.mjs?v=ai-gate-4').then(({mountPractice}) => {
+    import('./exam/practice.mjs?v=ai-gate-5').then(({mountPractice}) => {
       if (!work.isConnected) return;
       work.replaceChildren();
       mountPractice(work, section);

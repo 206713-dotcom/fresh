@@ -198,7 +198,7 @@ function lockPage() {
   const A = engine(), size = Math.round((A?.model?.size || window.FreshAIModel?.size || 4e8) / 1e6);
   const body = ai.phase === 'none' ? '<p>The local AI could not load on this page. Reload to try again.</p>'
     : ai.phase === 'blocked' ? `<p>${esc(ai.why)}</p><p class="gp-muted">Topic practice, Tests and the Exam desk still work on this device.</p>`
-      : `<p>Guided practice uses the local AI to mark your written answers on this device. Download it once (about ${size} MB) to open this section. It stays on this device, and Chemistry and Coordinated Science use the same download.</p>
+      : `<p>Guided practice uses the local AI to mark your written answers on this device. Download it once (about ${size} MB) to open this section. It stays on this device.</p>
         <div class="gp-dl"><button type="button" class="btn" data-gp="dl">Download the local AI</button><button type="button" class="btn btn-quiet btn-small" data-gp="cancel" hidden>Cancel</button></div>
         <div class="gp-bar" hidden><i></i></div><p class="gp-meter gp-muted" aria-live="polite"></p>
         <p class="gp-muted">Best on Wi-Fi. Nothing you write leaves your device.</p>`;

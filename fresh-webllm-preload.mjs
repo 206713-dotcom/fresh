@@ -1,9 +1,9 @@
 // Fresh: downloads (and checks) a WebLLM model for the AI marker gate (fresh-ai-gate.js), then frees the graphics chip.
 // It runs in its own worker so the page stays smooth. The weights go into WebLLM's own cache (fresh-webllm-weights.mjs),
-// which the subject's marking worker then reads, so nothing is downloaded twice.
+// in the subject's own copy (the worker's name is the subject: fresh-webllm-scope.mjs), which its marking worker reads.
 // Messages: in { model } · out { loaded, total } or { phase: 'loading', ratio } while working, then { done } or { error }.
 import { MLCEngine } from 'https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.86/+esm';
-import { downloadWeights, reloadRetry, friendly } from './fresh-webllm-weights.mjs';
+import { downloadWeights, reloadRetry, friendly } from './fresh-webllm-weights.mjs?v=2';
 
 self.onmessage = async ({ data: { model } }) => {
   let engine;

@@ -23,14 +23,17 @@
   const state = () => Object.assign({}, S);
   const on = fn => { subs.add(fn); return () => subs.delete(fn); };
 
+  // the page's subject (data-subject on this script's tag): known from the start, so whichever part of the page asks for
+  // the marker first gets the subject's own copy
+  const SUBJECT = (() => { try { return root.document.currentScript.dataset.subject || ''; } catch (e) { return ''; } })();
   let gateObj = null;
   // the pop-up and the lock; the page says what to lock (its answer boxes and mark buttons)
   function gate(o) {
-    o = o || {};
+    o = Object.assign({}, o, { subject: SUBJECT || (o && o.subject) || '' });
     if (!gateObj) {
       gateObj = G.webllm({
         id: 'fresh-marker', base: BASE, sizeMB: SIZE_MB, noPhones: true,
-        subject: o.subject, note: o.note || 'Biology, Chemistry, Computer Science, Coordinated Science, Economics, Business, English Language, English Literature and History share this one download.', intro: o.intro, waiting: o.waiting,
+        subject: o.subject, note: o.note || (o.subject ? 'It is ' + o.subject + '’s own AI marker. Each subject has its own download.' : ''), intro: o.intro, waiting: o.waiting,
         fallback: o.fallback || 'by key words from the mark scheme', without: o.without, lock: o.lock || ''
       });
       gateObj.on(g => {
@@ -49,7 +52,7 @@
   const pending = new Map();
   function spawn() {
     if (worker) return worker;
-    worker = new Worker(HERE + 'fresh-marker-worker.mjs?v=18', { type: 'module' });
+    worker = new Worker(HERE + 'fresh-marker-worker.mjs?v=26', { type: 'module', name: gate().subject || '' });
     worker.onmessage = ({ data }) => {
       if (data.id != null && pending.has(data.id)) {
         const p = pending.get(data.id); pending.delete(data.id);

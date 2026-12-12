@@ -380,10 +380,11 @@
       t.textContent = 'Quick keyword marking.'; s.textContent = d.blocked + hw;
     } else {
       const extra = (d.phone || d.mobile ? ' Best on Wi-Fi.' : '') + (d.saveData ? ' Data Saver is on: nothing downloads unless you press Download.' : '');
-      if (kind === 'olympiad') { t.textContent = 'Numerical parts are checked as you type.'; s.textContent = `Written parts: compare with the model answer, or download the AI marker (${MB}, once, stays on this device) to have them marked.` + extra; }
-      else { t.textContent = 'Download the AI marker to answer written questions.'; s.textContent = `It marks your answers on this device (${MB}, once, stays on this device).` + extra + hw; }
+      const here = !!(A && A.gate && A.gate().onDevice && A.gate().onDevice());   // it was downloaded before
+      if (kind === 'olympiad') { t.textContent = 'Numerical parts are checked as you type.'; s.textContent = `Written parts: compare with the model answer, or ${here ? 'turn on the AI marker (its file is already on this device)' : `download the AI marker (${MB}, once, stays on this device)`} to have them marked.` + extra; }
+      else { t.textContent = (here ? 'Turn on' : 'Download') + ' the AI marker to answer written questions.'; s.textContent = (here ? 'It marks your answers on this device. Its file is already here, so there is nothing more to download.' : `It marks your answers on this device (${MB}, once, stays on this device).`) + extra + hw; }
       if (st.phase === 'error' && st.error) s.textContent = 'The download stopped: ' + st.error + ' ' + s.textContent;
-      dl.hidden = !A || st.phase === 'checking' || st.phase === 'unknown'; dl.textContent = st.phase === 'error' ? 'Try again' : 'Download';
+      dl.hidden = !A || st.phase === 'checking' || st.phase === 'unknown'; dl.textContent = st.phase === 'error' ? 'Try again' : here ? 'Turn on' : 'Download';
     }
   }
   function paintAll() { notes.forEach(el => { if (!el.isConnected) notes.delete(el); else paintNote(el); }); }

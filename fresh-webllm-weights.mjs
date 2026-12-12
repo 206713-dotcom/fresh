@@ -1,9 +1,10 @@
 // Fresh: fetch a WebLLM model's weight files into WebLLM's own cache, reliably.
 // WebLLM's own downloader fetches several weight files at once, and Hugging Face's CDN often drops one of them, which
 // fails the whole load. Here the weight files ("params_shard_*.bin", nearly all of the download) are fetched one at a
-// time, each tried several times, checked for length, and saved in "webllm/model" under the address WebLLM looks for.
+// time, each tried several times, checked for length, and saved in the subject's own "webllm/model" under the address WebLLM looks for.
 // A file already saved is never fetched again, so a stopped download carries on where it stopped.
 // Used by fresh-webllm-preload.mjs and fresh-marker-worker.mjs (both workers).
+import { takeShared } from './fresh-webllm-scope.mjs';
 import { prebuiltAppConfig } from 'https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.86/+esm';
 
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -25,6 +26,7 @@ export async function downloadWeights(model, report) {
   const rec = prebuiltAppConfig.model_list.find(m => m.model_id === model);
   if (!rec) return;
   const base = new URL(rec.model.replace(/\/?$/, '/') + 'resolve/main/').href;
+  await takeShared(base, model.replace(/-MLC$/, '') + '_cs1k-webgpu.wasm');
   const cache = await caches.open('webllm/model');
   const listUrl = base + 'tensor-cache.json';
   let list = await cache.match(listUrl);

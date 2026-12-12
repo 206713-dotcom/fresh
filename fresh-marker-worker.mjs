@@ -9,8 +9,8 @@
 //               an error has lost: true when the graphics device was lost; the next load loads the model again
 // load may give ctx, the longest prompt plus answer in tokens (4096 if not given; Literature asks for 8192)
 import { MLCEngine } from 'https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.86/+esm';
-import { downloadWeights, reloadRetry, friendly } from './fresh-webllm-weights.mjs';
-import { pointCheck } from './fresh-point-check.mjs?v=10';
+import { downloadWeights, reloadRetry, friendly } from './fresh-webllm-weights.mjs?v=2';
+import { pointCheck } from './fresh-point-check.mjs?v=17';
 
 
 let engine = null, loading = null, queue = Promise.resolve();

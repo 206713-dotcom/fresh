@@ -119,8 +119,8 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && pop) close
 const PR = () => store.get('bio.practice', {});
 /* Two ways to mark a written answer, and the box is always open to write in:
    - Mark it myself: the mark scheme opens under the answer, and the student compares the two and ticks their points.
-   - Mark with AI: the AI marker Chemistry uses (../../fresh-marker.js: on the student's own device, one download for
-     every subject) ticks them. Only this button asks for the download (../../fresh-ai-gate.js), and it is not shown on a
+   - Mark with AI: the AI marker Chemistry uses (../../fresh-marker.js: on the student's own device) ticks
+     them. Only this button asks for the download (../../fresh-ai-gate.js), and it is not shown on a
      device that cannot run it. The fair-play rules and the checking of each point are the shared ones (../local-marker.js). */
 const MK = () => (window.FreshMarker && window.LocalMarker ? window.FreshMarker : null);
 let gateOn = false, subjectWords = null, marking = Promise.resolve();

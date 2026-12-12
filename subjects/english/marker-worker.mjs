@@ -1,6 +1,7 @@
+import '../../fresh-webllm-scope.mjs';   // this subject's own copy of the model (the worker's name is the subject)
 import { MLCEngine } from 'https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.86/+esm';
 import { excerptIn, validateFeedback, withoutInstructions } from './marking.mjs?v=qwen3-4';
-import { pointCheck } from '../../fresh-point-check.mjs?v=10';
+import { pointCheck } from '../../fresh-point-check.mjs?v=17';
 
 // the model: FreshAIGate.ESSAY in fresh-ai-gate.js downloads the same one before a student can answer
 const BASE = 'Qwen3-4B';

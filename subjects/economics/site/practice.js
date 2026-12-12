@@ -156,14 +156,14 @@
     meter.hidden = state !== 'loading' || !progress || !progress.total;
     if (!meter.hidden) meter.textContent = progress.phase === 'download' ? MB(progress.loaded) + ' of ' + MB(progress.total) + ' MB · ' + pct + '%' : progress.phase === 'read' ? 'Checking the saved model · part ' + progress.part + ' of ' + progress.parts : progress.phase === 'check' ? 'Checking that the model runs…' : 'Loading into memory…';
   }
-  // the shared AI marker (fresh-marker.js), on a device that can run it: one download for eight subjects
+  // the shared AI marker (fresh-marker.js), on a device that can run it
   function paintShared(card) {
-    const g = window.FreshMarker.gate().state(), on = g.phase === 'ready', busy = g.phase === 'downloading';
+    const g = window.FreshMarker.gate().state(), on = g.phase === 'ready', busy = g.phase === 'downloading', here = window.FreshMarker.gate().onDevice();
     card.dataset.state = on ? 'ready' : busy ? 'loading' : 'missing';
-    card.querySelector('[data-ai-title]').textContent = on ? 'The AI marker is ready' : busy ? 'Downloading the AI marker…' : 'Download the AI marker for written marking';
+    card.querySelector('[data-ai-title]').textContent = on ? 'The AI marker is ready' : busy ? 'Downloading the AI marker…' : here ? 'Turn on the AI marker for written marking' : 'Download the AI marker for written marking';
     card.querySelector('[data-instant-examiner]').checked = instantSelected;
-    card.querySelector('[data-ai-note]').textContent = on ? READY : 'It marks each answer point by point against the Cambridge mark scheme, on this device. One download of about 2.3 GB, shared with Chemistry, Computer Science, Coordinated Science, English, History and Business.';
-    const btn = card.querySelector('[data-ai-download]'); btn.hidden = on; btn.textContent = busy ? 'Show progress' : 'Download (2.3 GB)';
+    card.querySelector('[data-ai-note]').textContent = on ? READY : 'It marks each answer point by point against the Cambridge mark scheme, on this device. ' + (here ? 'Its file is already on this device, so there is nothing more to download.' : 'One download of about 2.3 GB, for Economics only.');
+    const btn = card.querySelector('[data-ai-download]'); btn.hidden = on; btn.textContent = busy ? 'Show progress' : here ? 'Turn on' : 'Download (2.3 GB)';
     card.querySelector('[data-ai-cancel]').hidden = true; card.querySelector('[data-ai-remove]').hidden = true; card.querySelector('[data-ai-size]').hidden = true;
     card.querySelector('.ai-bar').hidden = true; card.querySelector('[data-ai-meter]').hidden = true;
   }
@@ -315,7 +315,6 @@
   // scheme (fresh-scheme-marker.js) and agrees with the examiner far more often; others keep Economics' own marker
   function sharedGate() {
     gate = window.FreshMarker.mount({ subject: 'Economics', lock: LOCK,
-      note: 'Biology, Chemistry, Computer Science, Coordinated Science, Economics, Business, English Language, English Literature and History share this one download.',
       without: 'Mark it with the mark scheme, or use Instant Examiner (Mark without AI) for 1-, 2-, 4- and 6-mark answers.' });
     gate.on(() => emit());
   }

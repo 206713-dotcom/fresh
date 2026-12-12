@@ -264,12 +264,12 @@
   const MB = b => Math.round((b || 0) / 1e6);
   const INTRO = 'Answers are marked on your device with the Cambridge 0264 rules: knowledge, application, analysis and evaluation. Nothing is sent anywhere.';
   function paintShared(card) {
-    const g = window.FreshMarker.gate().state(), on = window.FreshScheme.usable(), busy = g.phase === 'downloading', A = ai();
+    const g = window.FreshMarker.gate().state(), on = window.FreshScheme.usable(), busy = g.phase === 'downloading', here = window.FreshMarker.gate().onDevice(), A = ai();
     card.dataset.state = on ? 'ready' : busy ? 'loading' : 'missing';
-    card.querySelector('[data-ai-title]').textContent = on ? 'The AI marker is ready' : busy ? 'Downloading the AI marker…' : 'Instant marking is ready. Download the AI marker for marking against the mark scheme.';
+    card.querySelector('[data-ai-title]').textContent = on ? 'The AI marker is ready' : busy ? 'Downloading the AI marker…' : 'Instant marking is ready. ' + (here ? 'Turn on' : 'Download') + ' the AI marker for marking against the mark scheme.';
     card.querySelector('[data-ai-note]').textContent = on ? 'It reads each answer against the mark scheme for knowledge, application, analysis and evaluation, on this device. Choose Instant for quicker marks.'
-      : 'One download of about 2.3 GB, shared with Chemistry, Computer Science, Coordinated Science, Economics, English and History. Instant marking works meanwhile.';
-    const dl = card.querySelector('[data-ai-download]'); dl.hidden = on; dl.textContent = busy ? 'Show progress' : 'Download the AI marker (2.3 GB)';
+      : (here ? 'Its file is already on this device, so there is nothing more to download.' : 'One download of about 2.3 GB, for Business only.') + ' Instant marking works meanwhile.';
+    const dl = card.querySelector('[data-ai-download]'); dl.hidden = on; dl.textContent = busy ? 'Show progress' : here ? 'Turn on the AI marker' : 'Download the AI marker (2.3 GB)';
     const mode = card.querySelector('[data-ai-mode]'); mode.hidden = !on || !A; if (on && A) [...mode.children].forEach(b => b.classList.toggle('is-on', b.dataset.v === (A.getMode() === 'instant' ? 'instant' : 'local')));
     ['[data-ai-cancel]', '[data-ai-remove]', '[data-ai-size]', '.ai-bar', '[data-ai-meter]'].forEach(s => { const el = card.querySelector(s); if (el) el.hidden = true; });
   }
