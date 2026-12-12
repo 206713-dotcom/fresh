@@ -1416,10 +1416,11 @@ html:has(body.fresh-home) { scroll-padding-top: 64px; background: #0e211b; }
 
 /* =========================================================
    8. Joins between sections
-   The paper sections (directory and Beyond) read as one sheet laid between the dark hero
+   The paper sections (directory, Beyond and Extracurricular) read as one sheet laid between the dark hero
    and the dark space band: rounded corners where they meet, and no hard lines.
    ========================================================= */
-.fresh-home .beyond {
+/* the rounded edge is on Extracurricular, the last paper section */
+.fresh-home .xc-home {
   position: relative;
   z-index: 2;
   border-radius: 0 0 var(--sheet) var(--sheet);

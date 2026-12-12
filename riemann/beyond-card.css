@@ -87,7 +87,8 @@
 @media (max-width: 640px) {
   .hub .rh-home-card { padding: 1.25rem 1.05rem 1.4rem; border-radius: 1.3rem; }
   .hub .rh-home-board { height: 270px; }
-  .hub .rh-home-rec { font-size: .78rem; }
+  .hub .rh-home-rec { flex-wrap: nowrap; font-size: .75rem; letter-spacing: 0; }
+  .hub .rh-home-rec > span:first-child { flex: none; }
   .hub .rh-home-path li { font-size: .8125rem; }
   .hub .rh-home-go { width: 100%; justify-content: center; }
   .hub .rh-long { display: none; }
