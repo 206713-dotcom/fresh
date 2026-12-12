@@ -30,7 +30,7 @@
       params: [{ n: 'r', label: 'Loop radius', min: 5, max: 20, step: 5, v: 10, unit: 'm' },
                { n: 'v', label: 'Speed', min: 0, max: 25, step: 1, v: 15, unit: 'm/s' }],
       curves: [{ f: '1 + x*x/(9.81*r)', c: 'orange', label: 'at the bottom: 1 + v²/gr' }, { f: 'x*x/(9.81*r) - 1', c: 'blue', label: 'at the top: v²/gr − 1' }],
-      marks: [{ y: '0', label: 'weightless', c: 'green' }, { x: 'sqrt(9.81*r)', label: 'slowest at the top', c: 'red' }, { x: 'v' }],
+      marks: [{ y: '0', label: 'weightless', c: 'green' }, { x: 'sqrt(9.81*r)', label: 'least speed at the top', c: 'red' }, { x: 'v' }],
       dots: [{ x: 'v', y: '1 + v*v/(9.81*r)', c: 'orange' }, { x: 'v', y: 'v*v/(9.81*r) - 1', c: 'blue' }],
       read: [{ label: 'Bottom', f: '1 + v*v/(9.81*r)', unit: '× weight', d: 2 }, { label: 'Top', f: 'v*v/(9.81*r) - 1', unit: '× weight', d: 2 }, { label: 'Minimum speed at the top √(gr)', f: 'sqrt(9.81*r)', unit: 'm/s', d: 1 }] },
     steps: [
