@@ -1,0 +1,265 @@
+/* Fresh IELTS Test Room: marking. No page code here, so it also runs in node (test/score.js).
+   - Listening and Reading: every answer against the key, as an examiner's clerk would: the right word, spelt right,
+     inside the word limit. Then the raw score becomes a band (../ielts/js/shared.js).
+   - Writing and Speaking: a band for each criterion.
+       1. measure(): things that can be counted (length, paragraphs, an overview, linking words, range of words and
+          sentences, slips) give a quick estimate and concrete suggestions. This always runs.
+       2. The AI marker on the student's device (../../fresh-marker.js), when it is downloaded, reads the answer against
+          the band descriptors and gives its own bands and comments (aiPrompt / aiRead). The two are blended, and the
+          counted limits still apply (an answer far under length cannot score high).
+     Both are estimates, and the page says so.
+   - study(): from what went wrong, the lessons to study next.
+   window.IELTSScore = { questions, markSection, measure, aiPrompt, aiRead, blend, taskBand, writingBand, study, … } */
+(function (root) {
+  'use strict';
+  const SH = root.IELTSShared || (typeof require !== 'undefined' ? require('../../ielts/js/shared.js') : null);
+  const LET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const half = x => Math.floor(x * 2 + 0.5) / 2, halfDown = x => Math.floor(x * 2 + 1e-9) / 2;
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+
+  /* ================= the questions of a section, numbered 1 to 40 ================= */
+  // skill: 'L' or 'R'. Returns [{ n, part, g (the group), i (item index, or the slot of a "choose TWO"), key, type }]
+  function questions(test, skill) {
+    const parts = skill === 'L' ? test.listening.parts : test.reading.passages, out = [];
+    parts.forEach((P, pi) => P.groups.forEach(g => {
+      const type = skill + ':' + (g.type === 'mcq' || g.type === 'multi' ? g.type : (g.variant || g.type));
+      if (g.type === 'multi') g.a.forEach((a, k) => out.push({ n: out.length + 1, part: pi, g, i: k, type }));
+      else g.items.forEach((it, i) => out.push({ n: out.length + 1, part: pi, g, i, it, type }));
+    }));
+    return out;
+  }
+
+  /* ================= one written answer against the key ================= */
+  const tidy = s => String(s == null ? '' : s).toLowerCase().replace(/[’‘]/g, "'").replace(/[“”"]/g, '').replace(/\s*-\s*/g, ' ').replace(/[.,;!?]+$/g, '').replace(/\s+/g, ' ').trim();
+  // 14th March = 14 March, £45.00 = £45 = 45, 1,200 = 1200, per cent = %
+  const loose = s => tidy(s).replace(/(\d)(st|nd|rd|th)\b/g, '$1').replace(/(\d),(\d{3})\b/g, '$1$2').replace(/[£$€]\s*/g, '').replace(/\.00\b/g, '').replace(/\s*(per cent|percent)\b/g, '%').replace(/\bpounds?\b|\bdollars?\b|\beuros?\b/g, '').replace(/\s+/g, ' ').trim();
+  const isNum = w => /^[£$€]?\d[\d,.:/%]*(st|nd|rd|th|am|pm)?$/i.test(w);
+  function lev(a, b) { const m = a.length, n = b.length; if (Math.abs(m - n) > 2) return 3; let prev = Array.from({ length: n + 1 }, (_, j) => j);
+    for (let i = 1; i <= m; i++) { const cur = [i]; for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = cur; } return prev[n]; }
+  // { ok, why }: why is '' | 'blank' | 'limit' | 'spelling' | 'wrong'
+  function checkText(given, accepted, limit) {
+    const g = tidy(given); if (!g) return { ok: false, why: 'blank' };
+    const want = accepted.map(loose), got = loose(g);
+    if (want.includes(got)) {
+      const ws = g.split(' '), words = ws.filter(w => !isNum(w)).length, nums = ws.length - words;
+      if (limit && (words > limit.words || nums > 1 || (nums && !limit.number && !accepted.some(a => /\d/.test(a))))) return { ok: false, why: 'limit' };
+      return { ok: true, why: '' };
+    }
+    // the right answer with extra words around it is over the limit, not right
+    if (want.some(w => (' ' + got + ' ').includes(' ' + w + ' '))) return { ok: false, why: 'limit' };
+    if (want.some(w => w.length > 3 && !/^\d/.test(w) && lev(w, got) <= (w.length > 7 ? 2 : 1))) return { ok: false, why: 'spelling' };
+    return { ok: false, why: 'wrong' };
+  }
+
+  /* ================= a whole Listening or Reading section ================= */
+  // answers: { [question number]: text | option index | option key | [two indexes] for the first slot of a "choose TWO" }
+  function markSection(test, skill, answers) {
+    const Q = questions(test, skill), rows = [], types = {};
+    answers = answers || {};
+    Q.forEach(q => {
+      const g = q.g, a = answers[q.n]; let ok = false, why = 'wrong', given = '', right = '';
+      if (g.type === 'completion') { const r = checkText(a, q.it.a, g.limit); ok = r.ok; why = r.why; given = a == null ? '' : String(a); right = q.it.a[0]; }
+      else if (g.type === 'mcq') { right = LET[q.it.a]; given = a == null || a === '' ? '' : LET[+a]; ok = given === right; why = given ? 'wrong' : 'blank'; }
+      else if (g.type === 'multi') { const first = Q.find(x => x.g === g).n, picks = (answers[first] || []).map(Number).sort((x, y) => x - y), want = g.a.slice().sort((x, y) => x - y);
+        // one mark for each right letter, in any order
+        const hits = picks.filter(p => want.includes(p)); ok = q.i < hits.length; right = want.map(x => LET[x]).join(', '); given = picks.map(x => LET[x]).join(', '); why = picks.length ? 'wrong' : 'blank'; }
+      else { right = String(q.it.a); given = a == null ? '' : String(a); ok = given === right; why = given ? 'wrong' : 'blank'; }
+      if (ok) why = '';
+      rows.push({ n: q.n, part: q.part, type: q.type, ok, why, given, right, note: (q.it && q.it.why) || g.why || '' });
+      const t = types[q.type] || (types[q.type] = { right: 0, total: 0 }); t.total++; if (ok) t.right++;
+    });
+    const raw = rows.filter(r => r.ok).length;
+    return { skill, raw, total: rows.length, band: SH.band(skill, raw), rows, types,
+      blank: rows.filter(r => r.why === 'blank').length, spelling: rows.filter(r => r.why === 'spelling').length, limit: rows.filter(r => r.why === 'limit').length };
+  }
+
+  /* ================= Writing and Speaking: what can be counted ================= */
+  const WORDS = s => String(s || '').toLowerCase().match(/[a-z]+(?:['’][a-z]+)?/g) || [];
+  const SENTS = s => String(s || '').split(/(?<=[.!?])\s+|\n+/).map(x => x.trim()).filter(x => x.split(/\s+/).length > 2);
+  const PARAS = s => String(s || '').split(/\n\s*\n|\n/).map(x => x.trim()).filter(x => x.split(/\s+/).length > 7);
+  const LINK = ['however', 'moreover', 'furthermore', 'in addition', 'therefore', 'consequently', 'as a result', 'for example', 'for instance', 'on the other hand', 'in contrast', 'by contrast', 'whereas', 'while', 'although', 'even though', 'despite', 'in spite of', 'nevertheless', 'nonetheless', 'similarly', 'likewise', 'firstly', 'secondly', 'finally', 'in conclusion', 'to conclude', 'to sum up', 'overall', 'in summary', 'because', 'since', 'so that', 'thus', 'hence', 'instead', 'meanwhile', 'subsequently', 'in other words', 'that is why', 'as well as', 'not only', 'such as', 'in particular', 'as for', 'with regard to', 'turning to', 'in fact', 'indeed', 'on the whole', 'by comparison', 'compared with', 'compared to', 'after that', 'then', 'also', 'but', 'so'];
+  const COMPLEX = /\b(which|who|whose|whom|where|when|while|whereas|although|though|because|since|unless|if|whether|despite|having|until|once|so that|in order to|rather than|as long as|provided that|that)\b/g;
+  const OVERVIEW = /\b(overall|in general|it is clear that|it is evident that|generally speaking|the most (?:striking|noticeable|significant)|in summary|to summarise|to summarize|as an overall trend|on the whole)\b/i;
+  const POSITION = /\b(i (?:strongly |firmly |completely |partly |partially |largely |totally )?(?:believe|think|agree|disagree|feel|would argue|am convinced)|in my (?:opinion|view)|from my (?:point of view|perspective)|my (?:view|opinion|position) is|it seems to me)\b/i;
+  const CONCLUDE = /\b(in conclusion|to conclude|to sum up|in summary|all in all|on balance|overall,)\b/i;
+  const EXAMPLE = /\b(for example|for instance|such as|to illustrate|a good example|namely)\b/i;
+  const COMPARE = /\b(than|whereas|while|compared (?:with|to)|in contrast|by contrast|twice|double|half|the highest|the lowest|the largest|the smallest|the most|the least|more than|less than|fewer than|similar|respectively|as (?:much|many|high|low) as)\b/gi;
+  const TREND = /\b(rose|risen|rise|increased?|grew|grown|growth|climbed|fell|fallen|fall|decreased?|declined?|dropped|drop|remained|stayed|stable|steady|steadily|fluctuated?|peaked|peak|plateau|levelled off|doubled|halved|overtook|sharply|gradually|slightly|dramatically|significantly|rapidly)\b/gi;
+  const COMMON = new Set('the of and to a in is it that for on with as are this be by was have has not but they you at or from an more their can will there which one all were would other people some what when about them these many than so if no do out up who its also into very much most only such should could may our we i he she his her my your then any had been because how each both over between after before where while does did being those too own same just like us me him'.split(' '));
+  const count = (s, re) => (String(s).match(re) || []).length;
+
+  // task: 'w1' | 'w2' | 's' (the whole speaking transcript). o: { prompt, min (words asked for), answers (speaking: [{ part, text }]) }
+  function measure(text, task, o) {
+    o = o || {}; text = String(text || '');
+    const w = WORDS(text), n = w.length, sents = SENTS(text), paras = PARAS(text), low = ' ' + text.toLowerCase().replace(/\s+/g, ' ') + ' ';
+    const links = LINK.filter(l => low.includes(' ' + l + ' ') || low.includes(' ' + l + ',')), uniq = new Set(w);
+    const content = w.filter(x => !COMMON.has(x)), long = new Set(content.filter(x => x.length >= 8));
+    const win = w.slice(0, 200), ttr = win.length ? new Set(win).size / win.length : 0;   // range of words in the first 200
+    const avgSent = sents.length ? n / sents.length : 0, complexPer = sents.length ? count(low, COMPLEX) / sents.length : 0;
+    // slips that can be seen without understanding the text
+    const slips = count(text, /(^|[.!?]\s+)[a-z]/g) + count(text, /\bi\b(?!['’.])/g) + count(text, /\b(\w+)\s+\1\b/gi) + count(text, /\s,|\s\./g) + count(low, /\b(alot|dont|cant|wont|didnt|doesnt|isnt|its a |childrens|peoples are|informations|advices|researches|knowledges|equipments|he have|she have|it have|people is|people was|they was|there is many|more better|more easier|much people|less people|didn't went|must to|can to)\b/g);
+    const freq = {}; content.forEach(x => { freq[x] = (freq[x] || 0) + 1; });
+    // in Task 1 the names in the chart and the question have to be repeated, so they are not counted
+    const given = task === 'w1' ? new Set(WORDS((o.prompt || '') + ' ' + (o.labels || []).join(' '))) : new Set();
+    const repeated = Object.entries(freq).filter(([k, v]) => v >= Math.max(5, n / 45) && k.length > 3 && !given.has(k)).sort((a, b) => b[1] - a[1]).map(x => x[0]).slice(0, 3);
+    const overLink = LINK.filter(l => count(low, new RegExp('\\b' + l + '\\b', 'g')) >= 4 && l.length > 3).slice(0, 2);
+    const copied = o.prompt ? (() => { const p = new Set(WORDS(o.prompt).filter(x => !COMMON.has(x))); return content.length ? content.filter(x => p.has(x)).length / content.length : 0; })() : 0;
+    const M = { task, words: n, sentences: sents.length, paragraphs: paras.length, links, linkCount: links.length, ttr, long: long.size, longShare: n ? long.size / n : 0, avgSent, complexPer, slips, slipRate: n ? slips / n * 100 : 0, repeated, overLink, copied,
+      overview: OVERVIEW.test(text), position: POSITION.test(text), conclusion: CONCLUDE.test(text), example: EXAMPLE.test(text), figures: count(text, /\d+(?:[.,]\d+)?\s*%?/g), compares: count(text, COMPARE), trends: count(text, TREND) };
+    const min = o.min || (task === 'w1' ? 150 : task === 'w2' ? 250 : 0);
+    M.min = min; M.short = min ? n < min : false;
+
+    /* the estimate: start at a middle band and move for what the answer shows. Deliberately cautious. */
+    const range = clamp(5 + (ttr - 0.52) * 12 + (M.longShare - 0.05) * 22 - repeated.length * 0.3, 3.5, 8);
+    const plainAt = task === 'w1' ? 0.4 : 0.7;   // a report on data needs fewer joining words than an argument
+    const gram = clamp(5.2 + (task === 'w1' ? 0.4 : 0) + (complexPer - plainAt) * 1.4 + (avgSent > 13 && avgSent < 30 ? 0.5 : -0.3) - M.slipRate * 0.9, 3.5, 8);
+    let task1, coh;
+    if (task === 'w1') {
+      task1 = 5 + (M.overview ? 1 : -0.5) + (M.figures >= 6 ? 0.6 : M.figures >= 3 ? 0.2 : -0.8) + (M.compares >= 4 ? 0.6 : M.compares >= 2 ? 0.3 : -0.3) + (M.trends >= 4 ? 0.3 : 0);
+      coh = 5 + (paras.length >= 3 ? 0.8 : paras.length === 2 ? 0.3 : -0.5) + (links.length >= 6 ? 0.9 : links.length >= 4 ? 0.5 : links.length >= 2 ? 0 : -0.6) - overLink.length * 0.3;
+    } else if (task === 'w2') {
+      task1 = 5 + (M.position ? 0.7 : -0.5) + (M.conclusion ? 0.5 : -0.4) + (M.example ? 0.4 : -0.2) + (paras.length >= 4 ? 0.5 : 0) + (n >= 280 ? 0.3 : 0);
+      coh = 5 + (paras.length >= 4 ? 1 : paras.length === 3 ? 0.4 : -0.8) + (links.length >= 8 ? 0.9 : links.length >= 5 ? 0.5 : links.length >= 3 ? 0 : -0.6) - overLink.length * 0.3;
+    } else {
+      // speaking: how much is said, and how it is joined
+      const per = (o.answers || []).filter(a => a.part !== 2).map(a => WORDS(a.text).length), p2 = (o.answers || []).filter(a => a.part === 2).reduce((s, a) => s + WORDS(a.text).length, 0);
+      const avg = per.length ? per.reduce((a, b) => a + b, 0) / per.length : 0, silent = per.filter(x => x < 4).length;
+      M.avgAnswer = avg; M.part2Words = p2; M.unanswered = silent;
+      task1 = null;
+      coh = 4.5 + (avg >= 45 ? 1.6 : avg >= 30 ? 1.1 : avg >= 18 ? 0.5 : avg >= 10 ? 0 : -1) + (p2 >= 220 ? 1 : p2 >= 150 ? 0.6 : p2 >= 90 ? 0.1 : -0.7) + (links.length >= 8 ? 0.6 : links.length >= 4 ? 0.3 : -0.3) - (per.length ? silent / per.length * 3 : 0);
+    }
+    const est = { cc: clamp(coh, 3, 8), lr: range, gra: gram }; if (task1 != null) est.ta = clamp(task1, 3, 8);
+    // limits that hold whatever else is true
+    const cap = {};
+    if (!n) Object.keys(est).forEach(k => { est[k] = 0; cap[k] = 0; });
+    else if (task !== 's') {
+      const r = n / min;
+      if (r < 0.2) Object.keys(est).forEach(k => { cap[k] = 2; }); else if (r < 0.4) Object.keys(est).forEach(k => { cap[k] = 3.5; });
+      else if (r < 0.6) { cap.ta = 4; cap.cc = 5; cap.lr = 5; cap.gra = 5; } else if (r < 0.8) cap.ta = 5; else if (r < 1) cap.ta = 6;
+      if (copied > 0.75 && n < min * 1.3) Object.keys(est).forEach(k => { cap[k] = Math.min(cap[k] == null ? 9 : cap[k], 3); });
+      if (task === 'w1' && !M.overview) cap.ta = Math.min(cap.ta == null ? 9 : cap.ta, 5.5);   // no overview: the descriptors hold Task Achievement at band 5
+      if (task === 'w2' && paras.length < 2) cap.cc = Math.min(cap.cc == null ? 9 : cap.cc, 5);
+    } else if (n < 60) Object.keys(est).forEach(k => { cap[k] = 3.5; });
+    Object.keys(cap).forEach(k => { if (est[k] != null) est[k] = Math.min(est[k], cap[k]); });
+    Object.keys(est).forEach(k => { est[k] = half(est[k]); });
+    M.est = est; M.cap = cap; M.tips = tips(M);
+    return M;
+  }
+
+  // suggestions from what was counted: each is { c (criterion), t (text), key (what to study) }
+  function tips(M) {
+    const T = [], t = M.task, add = (c, text, key) => T.push({ c, t: text, key });
+    if (!M.words) { add('ta', 'Nothing was written for this task, so it cannot be given a band.', t === 'w1' ? 'W1:TA' : t === 'w2' ? 'W2:TR' : 'S:P1'); return T; }
+    if (t !== 's') {
+      if (M.short) add('ta', `You wrote ${M.words} words. ${t === 'w1' ? 'Task 1' : 'Task 2'} asks for at least ${M.min}, and a short answer loses marks for ${t === 'w1' ? 'Task Achievement' : 'Task Response'}.`, t === 'w1' ? 'W1:TA' : 'W2:dev');
+      if (M.copied > 0.6) add('ta', 'Much of your answer repeats the words of the question. Copied wording is not counted: put the question into your own words.', t === 'w1' ? 'W1:TA' : 'W2:frame');
+      if (t === 'w1') {
+        if (!M.overview) add('ta', 'There is no clear overview. Add one or two sentences, beginning “Overall,”, that give the main trend or the biggest difference without figures. Without it Task Achievement stays at about band 5.', 'W1:TA');
+        if (M.figures < 4) add('ta', 'Support each main feature with figures from the chart. You gave very few.', 'W1:data');
+        if (M.compares < 2) add('ta', 'The task says “make comparisons where relevant”. Compare the categories (higher than, twice as many, whereas), do not only list them.', 'W1:data');
+        if (M.position) add('ta', 'Task 1 is a report: describe what the data shows and leave out your own opinion.', 'W1:TA');
+      } else {
+        if (!M.position) add('ta', 'Your own position is not stated clearly. Say what you think in the introduction and keep to it.', 'W2:TR');
+        if (!M.conclusion) add('ta', 'End with a short conclusion that answers the question directly (“In conclusion, …”).', 'W2:frame');
+        if (!M.example) add('ta', 'Support each main idea with an example or a specific reason (“For example, …”).', 'W2:dev');
+      }
+      const wantP = t === 'w1' ? 3 : 4;
+      if (M.paragraphs < wantP) add('cc', `You have ${M.paragraphs || 'no clear'} paragraph${M.paragraphs === 1 ? '' : 's'}. Use ${t === 'w1' ? 'three or four (introduction, overview, details)' : 'four or five (introduction, two or three body paragraphs, conclusion)'}, with a blank line between them.`, t === 'w1' ? 'W:CC' : 'W2:dev');
+    } else {
+      if (M.unanswered) add('cc', `${M.unanswered} question${M.unanswered === 1 ? ' was' : 's were'} left almost unanswered. In the test, always say something: a short answer with one reason is worth far more than silence.`, 'S:FC');
+      if (M.avgAnswer < 18) add('cc', `Your Part 1 and Part 3 answers average ${Math.round(M.avgAnswer)} word${Math.round(M.avgAnswer) === 1 ? '' : 's'}. Extend them: answer, give a reason, add an example.`, M.avgAnswer < 10 ? 'S:P1' : 'S:P3');
+      if (M.part2Words < 150) add('cc', `Your Part 2 talk was ${M.part2Words} words, about ${Math.max(1, Math.round(M.part2Words / 130 * 6) / 6 * 60 | 0)} seconds of speech. Aim to keep going for the full two minutes (about 230 to 260 words) by covering every point on the card.`, 'S:P2');
+    }
+    if (M.linkCount < (t === 'w2' ? 4 : 3)) add('cc', 'Few linking words or phrases were found. Show how ideas connect: however, as a result, for example, whereas.', t === 's' ? 'S:FC' : 'W:CC');
+    if (M.overLink.length) add('cc', `“${M.overLink.join('” and “')}” ${M.overLink.length > 1 ? 'are' : 'is'} used again and again. Vary your linking words, and let some sentences follow on without one.`, t === 's' ? 'S:FC' : 'W:CC');
+    if (M.repeated.length) add('lr', `You repeat “${M.repeated.join('”, “')}” many times. Use a synonym, a pronoun or a different word form.`, t === 's' ? 'S:LR' : 'W:LR');
+    if (M.ttr < 0.5 || M.longShare < 0.04) add('lr', 'The range of vocabulary is narrow. Use more precise, less common words and natural collocations for the topic.', t === 's' ? 'S:LR' : 'W:LR');
+    if (M.complexPer < (t === 'w1' ? 0.3 : 0.6)) add('gra', 'Most sentences are simple. Join ideas with which, although, because, if and while to show a range of structures.', t === 's' ? 'S:GRA' : 'W:range');
+    if (t !== 's' && M.avgSent > 32) add('gra', `Your sentences average ${Math.round(M.avgSent)} words. Very long sentences are hard to control: split some.`, 'W:GRA');
+    if (t !== 's' && M.slipRate > 0.8) add('gra', 'There are slips an examiner would count: missing capital letters, a lower-case “i”, repeated words, or common errors such as uncountable nouns in the plural. Leave two minutes to check.', 'W:GRA');
+    return T;
+  }
+
+  /* ================= Writing and Speaking: the AI marker's part ================= */
+  const CRIT = {
+    w1: [['ta', 'Task Achievement'], ['cc', 'Coherence and Cohesion'], ['lr', 'Lexical Resource'], ['gra', 'Grammatical Range and Accuracy']],
+    w2: [['ta', 'Task Response'], ['cc', 'Coherence and Cohesion'], ['lr', 'Lexical Resource'], ['gra', 'Grammatical Range and Accuracy']],
+    s: [['cc', 'Fluency and Coherence'], ['lr', 'Lexical Resource'], ['gra', 'Grammatical Range and Accuracy']]
+  };
+  const DESC = {
+    ta1: 'Task Achievement: 9 fully satisfies the task; 8 covers all requirements, highlights key features well; 7 clear overview of main trends, key features highlighted but could be more fully extended; 6 has an overview, key features covered but some detail irrelevant or inaccurate; 5 recounts detail mechanically with no clear overview, or figures not supported; 4 attempts the task but misses key features; 3 fails to address the task.',
+    ta2: 'Task Response: 9 fully addresses all parts with fully developed ideas; 8 sufficiently addresses all parts, well-developed response; 7 addresses all parts, clear position throughout, main ideas extended and supported but may over-generalise; 6 addresses all parts though some more fully, relevant position, some ideas underdeveloped; 5 addresses the task only partly, position unclear, limited development; 4 minimal or tangential response; 3 does not adequately address the task.',
+    cc: 'Coherence and Cohesion: 9 cohesion attracts no attention, skilful paragraphing; 8 sequences information logically, paragraphs well; 7 logically organised, clear progression, range of cohesive devices with some over- or under-use; 6 arranged coherently, cohesive devices sometimes faulty or mechanical; 5 some organisation but no overall progression, repetitive or inadequate linking; 4 not arranged coherently; 3 no logical organisation.',
+    fc: 'Fluency and Coherence: 9 speaks at length with fully appropriate cohesion; 8 fluent, develops topics coherently; 7 speaks at length without noticeable effort, range of connectives; 6 willing to speak at length, sometimes loses coherence, connectives not always appropriate; 5 usually keeps going but relies on repetition, over-uses certain connectives; 4 short answers, frequent breakdowns; 3 long pauses, very limited linking.',
+    lr: 'Lexical Resource: 9 wide range, natural and sophisticated; 8 wide range used fluently, skilful less common items, rare errors; 7 sufficient range for flexibility, some less common items and awareness of collocation, occasional errors; 6 adequate range, some errors in word choice or spelling that do not impede; 5 limited range, noticeable errors that may cause difficulty; 4 basic vocabulary, repetitive or inappropriate; 3 very limited.',
+    gra: 'Grammatical Range and Accuracy: 9 wide range, error-free apart from slips; 8 wide range, majority of sentences error-free; 7 variety of complex structures, frequent error-free sentences, some errors persist; 6 mix of simple and complex forms, some errors that rarely reduce communication; 5 limited range, complex sentences attempted but less accurate, frequent errors; 4 very limited range, errors predominate; 3 errors distort meaning.'
+  };
+  const schema = task => ({ type: 'object', properties: Object.assign({}, ...CRIT[task].map(c => ({ [c[0]]: { type: 'integer', minimum: 1, maximum: 9 } })), {
+    strengths: { type: 'array', items: { type: 'string' }, minItems: 1, maxItems: 2 }, improve: { type: 'array', items: { type: 'string' }, minItems: 2, maxItems: 3 } }),
+    required: CRIT[task].map(c => c[0]).concat(['strengths', 'improve']) });
+  const cut = (s, n) => { const w = String(s || '').trim().split(/\s+/); return w.length > n ? w.slice(0, n).join(' ') + ' …' : w.join(' '); };
+  // the messages for FreshMarker.chat, and the JSON shape of the reply
+  function aiPrompt(task, o) {
+    const keys = CRIT[task].map(c => c[0]);
+    const desc = (task === 'w1' ? [DESC.ta1, DESC.cc] : task === 'w2' ? [DESC.ta2, DESC.cc] : [DESC.fc]).concat([DESC.lr, DESC.gra]).join('\n');
+    const sys = `You are a strict, experienced IELTS examiner. You mark ${task === 's' ? 'a typed transcript of a candidate\'s Speaking test' : task === 'w1' ? 'an Academic Writing Task 1 answer' : 'a Writing Task 2 essay'} using the public band descriptors. Most candidates score between 5 and 7; give 8 or 9 only for near-native work, and 4 or below for very weak or very short work. Judge only the candidate's text. Be specific: quote a few of the candidate's own words in each comment.\n\nBand descriptors (summary):\n${desc}\n\nReply with JSON only: ${keys.map(k => `"${k}"`).join(', ')} (whole bands 1 to 9), "strengths" (1 or 2 short sentences on what is done well), "improve" (2 or 3 short, concrete suggestions; each names what to change and gives a corrected or better example).`;
+    let user;
+    if (task === 's') user = `Candidate's answers (typed or transcribed, so ignore spelling and punctuation; pronunciation cannot be judged):\n\n${(o.answers || []).map(a => `Part ${a.part}. Examiner: ${cut(a.q, 40)}\nCandidate: ${cut(a.text, a.part === 2 ? 260 : 70) || '(no answer)'}`).join('\n\n')}`;
+    else user = `Task:\n${o.prompt}\n${task === 'w1' && o.features ? `\nWhat the chart shows (the main features a good answer reports):\n- ${o.features.join('\n- ')}\n` : ''}\nCandidate's answer (${WORDS(o.text).length} words; the task asks for at least ${task === 'w1' ? 150 : 250}):\n\n${cut(o.text, 520)}`;
+    return { messages: [{ role: 'system', content: sys }, { role: 'user', content: user }], json: schema(task), max_tokens: 420 };
+  }
+  // the reply as { bands: { ta, cc, lr, gra }, strengths: [], improve: [] }, or null when it cannot be read
+  function aiRead(task, text) {
+    let j = null; const s = String(text || ''), a = s.indexOf('{'), b = s.lastIndexOf('}');
+    try { j = JSON.parse(a >= 0 && b > a ? s.slice(a, b + 1) : s); } catch (e) { return null; }
+    if (!j || typeof j !== 'object') return null;
+    const bands = {};
+    for (const [k] of CRIT[task]) { const v = Number(j[k]); if (!Number.isFinite(v) || v < 0 || v > 9) return null; bands[k] = v; }
+    const list = x => (Array.isArray(x) ? x : typeof x === 'string' ? [x] : []).map(v => String(v).trim()).filter(v => v.length > 8).slice(0, 3);
+    return { bands, strengths: list(j.strengths).slice(0, 2), improve: list(j.improve) };
+  }
+  // the AI's bands and the counted estimate together: the AI leads, cannot stray far from what was counted, and the limits hold
+  function blend(M, ai) {
+    const out = {};
+    Object.keys(M.est).forEach(k => {
+      let v = M.est[k];
+      if (ai && ai.bands && ai.bands[k] != null && M.words) v = clamp(0.6 * ai.bands[k] + 0.4 * M.est[k], M.est[k] - 1.5, M.est[k] + 1.5);
+      if (M.cap[k] != null) v = Math.min(v, M.cap[k]);
+      out[k] = half(clamp(v, 0, 9));
+    });
+    return out;
+  }
+  const mean = o => { const v = Object.values(o); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0; };
+  const taskBand = bands => halfDown(mean(bands));                       // four criteria, equal weight, rounded down to a half band
+  const writingBand = (b1, b2) => half((b1 + 2 * b2) / 3);              // Task 2 counts twice as much as Task 1
+
+  /* ================= what to study next ================= */
+  // R: { L, R (markSection results), W: { t1: { bands, M }, t2 }, S: { bands, M } }: any may be missing. Returns [{ id, why }]
+  function study(R) {
+    const out = [], seen = new Set();
+    const push = (key, why, weight) => { const s = SH.lessonFor(key); if (!s) return; out.push({ id: s[0], why, weight }); };
+    const NAME = { L: 'Listening', R: 'Reading' };
+    ['L', 'R'].forEach(sk => {
+      const r = R[sk]; if (!r) return;
+      Object.entries(r.types).forEach(([type, t]) => { const lost = t.total - t.right; if (lost >= 1 && t.right / t.total < 0.75) { const s = SH.lessonFor(type); push(type, `${NAME[sk]}: ${t.right} of ${t.total} right on ${s ? s[1] : 'this question type'}.`, lost + (1 - t.right / t.total)); } });
+      if (r.spelling >= 2 || r.limit >= 2) push(sk === 'L' ? 'L:spelling' : 'R:sentence', sk === 'L' ? `Listening: ${r.spelling + r.limit} answers were the right idea but misspelt or over the word limit.` : `Reading: ${r.spelling + r.limit} answers were miscopied from the passage or over the word limit.`, r.spelling + r.limit + 0.5);
+      if (sk === 'R' && r.blank >= 4) push('R:time', `Reading: ${r.blank} questions were left blank. Work on sharing your time between the passages.`, r.blank * 0.8);
+      if (sk === 'L' && r.blank >= 4) push('L:predict', `Listening: ${r.blank} questions were left blank. Use the reading time to predict what each gap needs.`, r.blank * 0.6);
+    });
+    const crit = (pre, task, x, label) => {
+      if (!x) return; const b = x.bands, avg = mean(b);
+      (x.M.tips || []).forEach(t => { const s = SH.lessonFor(t.key); if (s) out.push({ id: s[0], why: `${label}: ${t.t}`, weight: 2.5 + (9 - (b[t.c] == null ? avg : b[t.c])) * 0.4 }); });
+      // the lowest criterion, even when nothing countable was wrong
+      const low = Object.entries(b).sort((p, q) => p[1] - q[1])[0];
+      if (low && low[1] < 7) { const key = low[0] === 'ta' ? (task === 'w1' ? 'W1:TA' : 'W2:TR') : low[0] === 'cc' ? (task === 's' ? 'S:FC' : 'W:CC') : low[0] === 'lr' ? (task === 's' ? 'S:LR' : 'W:LR') : (task === 's' ? 'S:GRA' : 'W:GRA');
+        const nm = CRIT[task].find(c => c[0] === low[0])[1]; push(key, `${label}: ${nm} was your lowest criterion (band ${low[1]}).`, 2 + (7 - low[1])); }
+    };
+    if (R.W) { crit('W', 'w1', R.W.t1, 'Writing Task 1'); crit('W', 'w2', R.W.t2, 'Writing Task 2'); }
+    if (R.S) crit('S', 's', R.S, 'Speaking');
+    return out.sort((a, b) => b.weight - a.weight).filter(x => !seen.has(x.id) && seen.add(x.id)).slice(0, 6).map(x => ({ id: x.id, why: x.why }));
+  }
+
+  const api = { questions, checkText, markSection, measure, tips, CRIT, aiPrompt, aiRead, blend, taskBand, writingBand, study, WORDS, LET, half };
+  root.IELTSScore = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
