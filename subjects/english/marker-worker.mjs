@@ -1,6 +1,6 @@
 import { MLCEngine } from 'https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.86/+esm';
-import { validateFeedback, withoutInstructions } from './marking.mjs?v=qwen3-3';
-import { pointCheck } from '../../fresh-point-check.mjs?v=3';
+import { excerptIn, validateFeedback, withoutInstructions } from './marking.mjs?v=qwen3-4';
+import { pointCheck } from '../../fresh-point-check.mjs?v=10';
 
 // the model: FreshAIGate.ESSAY in fresh-ai-gate.js downloads the same one before a student can answer
 const BASE = 'Qwen3-4B';
@@ -75,7 +75,7 @@ function pinned(answer, alternative, pairs) {
   }
   return said[name] || !rival.value;
 }
-async function withPoints(result, criteria, example, answer, given) {
+async function withPoints(result, criteria, example, answer, given, question) {
   const pairs = given ? rivals(given.flat(2)) : [];
   const points = String(example).split(/(?<=[.!?])\s+/).map(text => text.trim()).filter(text => text.length > 8);
   let next = 0;
@@ -87,9 +87,8 @@ async function withPoints(result, criteria, example, answer, given) {
     const earned = [];
     for (const point of mine) {
       if (earned.length >= cap) break;
-      for (const alternative of [].concat(point)) {
-        if (pinned(answer, alternative, pairs) && (await pointCheck(engine, answer, alternative)) >= 0.5) { earned.push(alternative); break; }
-      }
+      const ways = [].concat(point).filter(alternative => pinned(answer, alternative, pairs));
+      if (ways.length && (await pointCheck(engine, answer, ways, question)) >= 0.5) earned.push(ways[0]);
     }
     // a written mark scheme decides the mark; the reference answer's sentences can only add to the overall reading
     const mark = Math.min(cap, given ? earned.length : Math.max(entry.mark, earned.length));
@@ -102,7 +101,10 @@ async function withPoints(result, criteria, example, answer, given) {
 // Qwen3 may open with an empty <think></think> before its answer
 const withoutThinking = (text = '') => text.replace(/^\s*<think>[\s\S]*?<\/think>\s*/, '');
 let ready = false;
-self.onmessage = async ({ data: { task, answer, mode } }) => {
+// the graphics device can be lost (a driver reset, or the GPU busy with something else): the engine is dead then, so it
+// is loaded again from the saved weights and the answer is marked once more
+const LOST = /instance|disposed|device.*lost|lost.*device|gpudevice|mapasync/i;
+self.onmessage = async ({ data: { task, answer, mode, retried } }) => {
   const progress = message => self.postMessage({ progress: message });
   try {
     if (!ready) {
@@ -172,10 +174,14 @@ self.onmessage = async ({ data: { task, answer, mode } }) => {
         parsed.criteria?.forEach((entry, index) => {
           if (Number.isInteger(entry?.mark)) entry.mark = Math.max(0, Math.min(criteria[index][1], entry.mark));
         });
+        // where a written mark scheme decides the mark (withPoints, below), a badly copied excerpt must not stop the marking
+        if (subject === 'computer-science' && task.points) parsed.criteria?.forEach(entry => {
+          if (entry?.mark > 0 && !excerptIn(answer, String(entry.evidence ?? ''))) Object.assign(entry, { mark: 0, evidence: '' });
+        });
         let result = validateFeedback(parsed, task, answer);
         // a Computer Science written answer is also checked point by point against the reference answer (one mark per point):
         // the overall reading tends to miss a single correct point said briefly
-        if (subject === 'computer-science' && example && !/algorithm/i.test(target || '')) result = await withPoints(result, criteria, example, answer, task.points);
+        if (subject === 'computer-science' && example && !/algorithm/i.test(target || '')) result = await withPoints(result, criteria, example, answer, task.points, prompt);
         self.postMessage({ result });
         return;
       } catch (error) {
@@ -183,6 +189,11 @@ self.onmessage = async ({ data: { task, answer, mode } }) => {
       }
     }
   } catch (error) {
+    if (LOST.test(String(error && error.message)) && !retried) {
+      try { engine && engine.unload && engine.unload(); } catch (e) { }
+      ready = false;
+      return self.onmessage({ data: { task, answer, mode, retried: true } });
+    }
     const message = /quota/i.test(error.message)
       ? 'The browser has too little storage for the model download.'
       : error.message;

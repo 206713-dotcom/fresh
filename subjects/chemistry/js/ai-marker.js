@@ -19,7 +19,7 @@
   const GCx = () => root.GC || null;
   // the AI marker (../../fresh-marker.js, Qwen3 4B) when the page has it; Quilio's own small engine otherwise
   const AI = () => root.FreshMarker || root.QuilioAI || null;
-  const TIMEOUT = 25000, TIMEOUT_DECIDE = 120000;
+  const TIMEOUT = 25000, TIMEOUT_DECIDE = 300000;
   const MB = 'about 2.3 GB';
 
   /* ================= text ================= */

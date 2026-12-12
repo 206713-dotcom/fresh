@@ -1,10 +1,11 @@
-// Fresh homepage: the Riemann card's little board. It traces zeta(1/2 + it) as t climbs, and rings the origin
+// Fresh Beyond home: the Riemann card's little board. It traces zeta(1/2 + it) as t climbs, and rings the origin
 // at every zero. It runs only while the card is on screen and the tab is open; reduced motion (and Fresh's
-// low graphics mode) gets the finished picture, drawn once.
-(() => {
-  const cv = document.querySelector('[data-rh-canvas]');
-  if (!cv || !window.RH) return;
-  const stepEl = document.querySelector('[data-rh-step]'), readEl = document.querySelector('[data-rh-read]'), valEl = document.querySelector('[data-rh-val]');
+// low graphics mode) gets the finished picture, drawn once. Beyond draws its home again on every visit to it, so
+// RHCard.mount(card) returns the function that stops it.
+window.RHCard = { mount(card) {
+  const cv = card && card.querySelector('[data-rh-canvas]');
+  if (!cv || !window.RH) return () => { };
+  const stepEl = card.querySelector('[data-rh-step]'), readEl = card.querySelector('[data-rh-read]'), valEl = card.querySelector('[data-rh-val]');
   const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const T = 50, DT = 0.04, pts = [];
   for (let t = 0; t <= T + 1e-9; t += DT) pts.push(RH.zeta(0.5, t));
@@ -56,11 +57,15 @@
     if (on) raf = requestAnimationFrame(frame); else cancelAnimationFrame(raf);
   }
   start = performance.now();
-  if ('ResizeObserver' in window) new ResizeObserver(size).observe(cv); else addEventListener('resize', size);
+  const ro = 'ResizeObserver' in window ? new ResizeObserver(size) : null;
+  if (ro) ro.observe(cv); else addEventListener('resize', size);
   size();
+  let io = null, seen = false;
+  const wake = () => run(seen && !document.hidden);
   if (!still && 'IntersectionObserver' in window) {
-    const card = cv.closest('.rh-home') || cv;
-    new IntersectionObserver((es) => { for (const e of es) run(e.isIntersecting && !document.hidden); }).observe(card);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) run(false); else { const r = card.getBoundingClientRect(); run(r.bottom > 0 && r.top < innerHeight); } });
+    io = new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; wake(); });
+    io.observe(card);
+    document.addEventListener('visibilitychange', wake);
   }
-})();
+  return () => { run(false); if (ro) ro.disconnect(); else removeEventListener('resize', size); if (io) io.disconnect(); document.removeEventListener('visibilitychange', wake); };
+} };

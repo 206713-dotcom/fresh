@@ -4,7 +4,7 @@ let pending = Promise.resolve();
 export function markAnswer(task, answer, progress) {
   if (!navigator.gpu) return Promise.reject(new Error('On-device marking requires WebGPU. You can still use the practice rubric.'));
   const result = pending.then(() => new Promise((resolve, reject) => {
-    worker ??= new Worker(new URL('../../english/marker-worker.mjs?v=qwen3-13', import.meta.url), {type:'module'});
+    worker ??= new Worker(new URL('../../english/marker-worker.mjs?v=qwen3-14', import.meta.url), {type:'module'});
     function finish(error, result, reset = false) {
       clearTimeout(timeout);
       worker.onmessage = worker.onerror = worker.onmessageerror = null;

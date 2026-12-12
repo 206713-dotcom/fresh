@@ -49,9 +49,14 @@
   const pending = new Map();
   function spawn() {
     if (worker) return worker;
-    worker = new Worker(HERE + 'fresh-marker-worker.mjs?v=8', { type: 'module' });
+    worker = new Worker(HERE + 'fresh-marker-worker.mjs?v=18', { type: 'module' });
     worker.onmessage = ({ data }) => {
-      if (data.id != null && pending.has(data.id)) { const p = pending.get(data.id); pending.delete(data.id); data.error ? p.no(new Error(data.error)) : p.yes('text' in data ? data.text : data.pYes); return; }
+      if (data.id != null && pending.has(data.id)) {
+        const p = pending.get(data.id); pending.delete(data.id);
+        if (data.lost) { engine = false; set({ phase: 'saved' }); }
+        data.error ? p.no(Object.assign(new Error(data.error), { lost: !!data.lost })) : p.yes('text' in data ? data.text : data.pYes);
+        return;
+      }
       if (loadP && loadP.watch) loadP.watch(data);
     };
     worker.onerror = () => { const e = new Error('The AI marker stopped. Reload the page to try again.'); pending.forEach(p => p.no(e)); pending.clear(); if (loadP && loadP.fail) loadP.fail(e); worker = null; engine = false; };
@@ -73,22 +78,28 @@
     return it.p;
   }
   const ready = () => engine;
+  // one request to the worker; if the graphics device was lost on the way, load the model again (it is saved) and ask once more
+  async function send(msg) {
+    for (let tries = 0; ; tries++) {
+      await load();
+      const id = ++nextId;
+      try { return await new Promise((yes, no) => { pending.set(id, { yes, no }); spawn().postMessage(Object.assign({ id }, msg)); }); }
+      catch (e) { if (!e.lost || tries) throw e; }
+    }
+  }
   // one point: req is the reader's prompt ({ question, answer, claim }); resolves { top: [{ yes, no }], text } like QuilioAI.complete
   async function complete(req, o) {
     await load();
     if (o && o.signal && o.signal.aborted) throw Object.assign(new Error('aborted'), { name: 'AbortError' });
-    const id = ++nextId;
-    const p = await new Promise((yes, no) => { pending.set(id, { yes, no }); spawn().postMessage(Object.assign({ type: 'check', id }, req)); });
+    const p = await send(Object.assign({ type: 'check' }, req));
     if (p == null) return { text: '', top: null };
     const lp = x => Math.log(Math.max(1e-9, x));
     return { text: p >= 0.5 ? 'yes' : 'no', top: [{ yes: lp(p), no: lp(1 - p) }] };
   }
   // a free reply to a conversation (messages: [{ role, content }]); resolves the text. o.think lets the model reason
-  // first (Qwen3's thinking; slower, and the reasoning is dropped from the text)
+  // first (Qwen3's thinking; slower, and the reasoning is dropped from the text); o.json, a JSON schema, keeps the reply to that shape (not with o.think)
   async function chat(messages, o) {
-    await load();
-    const id = ++nextId;
-    return new Promise((yes, no) => { pending.set(id, { yes, no }); spawn().postMessage({ type: 'chat', id, messages, max_tokens: o && o.max_tokens, think: !!(o && o.think) }); });
+    return send({ type: 'chat', messages, max_tokens: o && o.max_tokens, think: !!(o && o.think), json: o && o.json });
   }
   // how a mark-scheme point is put to the model, and how its reply is read (the markers' "reader")
   const reader = {
