@@ -183,7 +183,7 @@ module.exports = {
         h: 'The uncertainty principle as an estimating tool',
         p: [
           'Δx Δp ≥ ħ/2 is not about clumsy measurement. It is a property of waves: a wave confined to a small region must contain a wide spread of wavelengths. For estimates, set the momentum to about ħ/r for a particle confined within r.',
-          'For hydrogen, write E(r) = ħ²/2m<sub>e</sub>r² − ke²/r and find the minimum. The answer is r = ħ²/(m<sub>e</sub>ke²) = 0.0531 nm and E = −13.5 eV, almost exactly Bohr’s values. The atom is as small as it can be before squeezing the electron costs more kinetic energy than it gains in potential energy. This is why atoms do not collapse.'
+          'For hydrogen, write E(r) = ħ²/2m<sub>e</sub>r² − ke²/r and find the minimum. The answer is r = ħ²/(m<sub>e</sub>ke²) = 0.0529 nm and E = −13.6 eV, almost exactly Bohr’s values. The atom is as small as it can be before squeezing the electron costs more kinetic energy than it gains in potential energy. This is why atoms do not collapse.'
         ],
         box: '<b>Estimates are about orders of magnitude.</b> Whether you use ħ, ħ/2 or h changes the answer by a factor of a few. Say which you used, and do not quote more than one or two significant figures.'
       },
@@ -228,10 +228,10 @@ module.exports = {
         steps: [
           'Confine the electron within a distance r of the proton. Its momentum is then at least about ħ/r, so its kinetic energy is about ħ²/2m<sub>e</sub>r². The total energy is E(r) = ħ²/2m<sub>e</sub>r² − ke²/r.',
           'Find the minimum: dE/dr = −ħ²/m<sub>e</sub>r³ + ke²/r² = 0, so r = ħ²/(m<sub>e</sub>ke²).',
-          'With ħ = 1.055 × 10⁻³⁴ J s: r = (1.055 × 10⁻³⁴)² ÷ (9.11 × 10⁻³¹ × 8.99 × 10⁹ × (1.60 × 10⁻¹⁹)²) = 5.31 × 10⁻¹¹ m.',
-          'At this r, the kinetic energy is half the size of the potential energy, so E = −ke²/2r = −2.17 × 10⁻¹⁸ J, which is −13.5 eV.'
+          'With ħ = 1.055 × 10⁻³⁴ J s: r = (1.055 × 10⁻³⁴)² ÷ (9.11 × 10⁻³¹ × 8.99 × 10⁹ × (1.602 × 10⁻¹⁹)²) = 5.30 × 10⁻¹¹ m.',
+          'At this r, the kinetic energy is half the size of the potential energy, so E = −ke²/2r = −2.18 × 10⁻¹⁸ J, which is −13.6 eV.'
         ],
-        ans: 'r ≈ 5.3 × 10⁻¹¹ m and E ≈ −13.5 eV, matching the Bohr values'
+        ans: 'r ≈ 5.3 × 10⁻¹¹ m and E ≈ −13.6 eV, matching the Bohr values'
       },
       {
         q: 'A neutron is confined in a nucleus of width 1.0 × 10⁻¹⁴ m. Model it as a particle in a box and find its lowest energy. Then show that an electron could not be held in such a nucleus.',

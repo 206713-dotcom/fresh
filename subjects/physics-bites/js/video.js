@@ -332,12 +332,14 @@
   };
 
   // the steps of a demonstration: { set: { 'slider label': value }, secs }, { choose: 'option' }, { press: 'button text' }
+  // (choices and presses wait for any slider moved in the same step to arrive, as a slider move can reset a run)
   function act(ctl, list, anim) {
+    let after = 0;
     (list || []).forEach((a) => {
-      if (a.set) Object.keys(a.set).forEach((n) => ctl.set(n, a.set[n], anim ? (a.secs != null ? a.secs : 1.2) : 0));
-      if (a.choose != null) ctl.choose(a.choose);
-      if (a.press) ctl.press(a.press);
+      if (a.set) Object.keys(a.set).forEach((n) => { const secs = anim ? (a.secs != null ? a.secs : 1.2) : 0; ctl.set(n, a.set[n], secs); after = Math.max(after, secs); });
     });
+    const rest = () => (list || []).forEach((a) => { if (a.choose != null) ctl.choose(a.choose); if (a.press) ctl.press(a.press); });
+    if (after) setTimeout(rest, after * 1000 + 60); else rest();
   }
   function mount(host, t, deps) {
     const saved = store.get('pb-vid', {}), mine = saved[t.id] || null;

@@ -15,7 +15,7 @@
 (function () {
   const PB = window.PB;
   if (!PB || !PB.sim) return;
-  const MATH = 'const {sin,cos,tan,asin,acos,atan,atan2,sinh,cosh,tanh,exp,log,log10,sqrt,cbrt,abs,pow,min,max,floor,ceil,round,sign,hypot,PI,E}=Math;';
+  const MATHN = 'sin,cos,tan,asin,acos,atan,atan2,sinh,cosh,tanh,exp,log,log10,sqrt,cbrt,abs,pow,min,max,floor,ceil,round,sign,hypot,PI,E'.split(',');
   function fx(v, d) { if (!isFinite(v)) return '—'; let s = (+v).toFixed(d); if (/^-0(\.0*)?$/.test(s)) s = s.slice(1); return s.replace('-', '−'); }
   function nice(range, n) { if (!(range > 0)) return 1; const raw = range / n, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p; }
   const decs = (step) => Math.max(0, -Math.floor(Math.log10(step) + 1e-9));
@@ -23,7 +23,9 @@
 
   PB.plotCompile = function (spec) {
     const names = ['x', 't'].concat((spec.params || []).map((p) => p.n));
-    const make = (f) => { const fn = new Function(...names, MATH + 'return (' + f + ');'); return (vals) => { try { return +fn(...vals); } catch (e) { return NaN; } }; };
+    // Math's names, except any a slider uses (a slider called E is the slider, not Math.E)
+    const math = 'const {' + MATHN.filter((m) => !names.includes(m)).join(',') + '}=Math;';
+    const make = (f) => { const fn = new Function(...names, math + 'return (' + f + ');'); return (vals) => { try { return +fn(...vals); } catch (e) { return NaN; } }; };
     return { names, make };
   };
 
@@ -77,7 +79,7 @@
             ctx.save(); ctx.setLineDash([6, 5]); ctx.strokeStyle = C[m.c] || C.yellow; ctx.lineWidth = 1.5; ctx.beginPath();
             if (m.axis === 'x') { ctx.moveTo(X(v), T); ctx.lineTo(X(v), T + h); } else { ctx.moveTo(L, Y(v)); ctx.lineTo(L + w, Y(v)); }
             ctx.stroke(); ctx.restore();
-            if (m.label) { if (m.axis === 'x') k.text(m.label, X(v) + 5, T + 12, C[m.c] || C.yellow, 12, 'left', 600); else k.text(m.label, L + w - 6, Y(v) - 10, C[m.c] || C.yellow, 12, 'right', 600); }
+            if (m.label) { if (m.axis === 'x') k.text(m.label, X(v) + 5, T + h - 12, C[m.c] || C.yellow, 12, 'left', 600); else k.text(m.label, L + w - 6, Y(v) - 10, C[m.c] || C.yellow, 12, 'right', 600); }
           });
           // the curves at the starting values, faint, to compare with
           if (spec.ghost && sl.some((s2, i) => s2.value !== v0[i])) curves.forEach((c) => {

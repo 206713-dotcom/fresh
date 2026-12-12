@@ -27,6 +27,7 @@ One file per lesson: `data/demo/<lesson id>.js`, loaded by the video page.
   - `{ choose: 'value' }`: pick an option of a segmented choice (its value, or its label).
   - `{ press: 'Go' }`: press the button whose current text starts with this. Buttons change their text (Go becomes Reset
     while running in `motion`): read the simulation's code to know what a button says at that moment.
+  - In one step, `choose` and `press` wait until the sliders set in that step have arrived (a slider move can reset a run).
   - `wait`: extra seconds (0 to 8) after the sentence, to watch something move.
 - `say` is read aloud by the narrator, so write it as spoken words: no symbols at all (no / ² × = √ → or Greek letters:
   "metres per second squared", "lambda"), no e.g. Numbers as digits are fine (16, 0.5).
