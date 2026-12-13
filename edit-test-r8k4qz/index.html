@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Edit and approve test site</title>
+<meta name="claude:search" content="A small test website whose text anyone can suggest changes to, with an admin view that shows each suggestion as a highlighted before-and-after and approves or rejects it. Filled with sample text for a school geography club. Works like a wiki with moderation, or a content approval queue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#ecebe6);--mut:light-dark(#55554f,#a9a8a1);--pl:light-dark(#d8d8d4,#2a2a28);--y:#ffe600;--yi:#111;--add:light-dark(#fff0a0,#5a5100);--del:light-dark(#c9c9c4,#3b3b38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(24px,3vw,30px)}h3{font-size:18px;margin-bottom:.3em}
+p{margin:0 0 .8em;max-width:66ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--ink)}
+header .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;padding-block:10px}
+.brand{font-weight:700;font-size:17px}.brand small{font-weight:400;color:var(--mut);margin-left:8px;font-size:14px}
+.seg{display:flex;border:1.5px solid var(--ink)}
+.seg button{border:0;min-width:96px}.seg button+button{border-left:1.5px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:disabled{opacity:.45;cursor:not-allowed}
+.status{font-size:14px;color:var(--mut);padding-block:8px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;background:transparent;color:var(--ink);border:1.5px solid var(--ink);cursor:pointer}
+button.pri{background:var(--ink);color:var(--bg)}
+button.ok{background:var(--y);color:var(--yi);border-color:var(--yi)}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px;box-shadow:0 0 0 5px var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.chip{display:inline-block;background:var(--y);color:var(--yi);font-size:13px;font-weight:500;padding:3px 9px}
+.chip.grey{background:var(--pl);color:var(--ink)}
+.count{display:inline-block;margin-left:6px;background:var(--y);color:var(--yi);font-size:13px;padding:0 7px;line-height:20px}
+#secs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 40px;padding-block:8px 40px}
+.sec{padding:26px 0;border-bottom:1.5px solid var(--pl)}
+.sec.hero{grid-column:1/-1;background:var(--pl);box-shadow:0 0 0 100vmax var(--pl);clip-path:inset(0 -100vmax);border:0;margin-bottom:12px;padding:40px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.hero p{font-size:18px}
+.hero svg{width:100%;height:auto;color:var(--ink)}
+.hero svg text{paint-order:stroke;stroke:var(--pl);stroke-width:5px;stroke-linejoin:round}
+@media(max-width:760px){.sec.hero{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:260px}}
+form{display:grid;gap:12px;grid-column:1/-1}
+label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);padding:10px 12px;width:100%}
+textarea{resize:vertical;line-height:1.5}
+.msg{font-size:14px;margin:0}
+.panel{padding-block:28px;border-bottom:1.5px solid var(--ink)}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.card{border:1.5px solid var(--ink);padding:18px;background:var(--bg)}
+.meta{font-size:14px;color:var(--mut);margin-bottom:10px}
+.diff{white-space:pre-wrap;overflow-wrap:anywhere;border-left:4px solid var(--pl);padding:4px 0 4px 12px;margin:8px 0}
+ins{background:var(--add);text-decoration:none;box-shadow:inset 0 -2px var(--ink)}
+del{background:var(--del);color:var(--mut)}
+.note{font-style:italic}
+.warn{font-size:14px;border:1.5px dashed var(--ink);padding:6px 10px;margin:8px 0}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--pl)}
+.empty{color:var(--mut)}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;font-size:15px;max-width:calc(100% - 32px);opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+#fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:6;min-height:52px;padding:0 22px;font-weight:500;background:var(--y);color:var(--yi);border-color:var(--yi);box-shadow:0 2px 0 var(--yi)}
+#fab.cancel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#pick{position:fixed;left:0;right:0;top:0;z-index:7;background:var(--y);color:var(--yi);text-align:center;font-weight:500;padding:14px 16px}
+body.picking .sec[data-sec]{cursor:pointer;outline:2px dashed var(--ink);outline-offset:4px}
+body.picking .sec[data-sec]:hover,body.picking .sec[data-sec]:focus-visible{background:var(--add)}
+body.picking .sec.hero[data-sec]:hover,body.picking .sec.hero[data-sec]:focus-visible{background:var(--add);box-shadow:0 0 0 100vmax var(--add)}
+footer{padding-block:24px 100px;font-size:14px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">Riverside Geography Club<small>Test site</small></div>
+    <div class="seg" role="group" aria-label="View as">
+      <button id="v-user" aria-pressed="true">Visitor</button>
+      <button id="v-admin" aria-pressed="false">Admin<span id="pc"></span></button>
+    </div>
+  </div>
+</header>
+<div class="wrap"><div class="status" id="status" aria-live="polite">Connecting…</div></div>
+<main class="wrap">
+  <section class="panel" id="review" hidden></section>
+  <div id="secs"></div>
+  <section class="panel" id="mine" hidden></section>
+</main>
+<footer class="wrap">Sample text for testing. Tap Suggest an edit, then the part you want to change. Nothing on the page changes until an admin approves it.</footer>
+<div id="toast" role="status"></div>
+<div id="pick" hidden>Tap the part of the page you want to change</div>
+<button id="fab">Suggest an edit</button>
+
+<script>
+{
+const $ = (q) => document.querySelector(q);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const paras = (b) => String(b || '').split(/\n\s*\n/).filter((p) => p.trim()).map((p) => '<p>' + esc(p.trim()).replace(/\n/g, '<br>') + '</p>').join('');
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const when = (t) => (t ? new Date(t).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '');
+
+const SAMPLE = [
+  { id: 'welcome', order: 1, title: 'Riverside Geography Club', body: 'We meet after school to get outside and look at how places work: rivers, weather, towns and the people in them.\n\nNew members are welcome any time. You don’t need to be taking Geography.' },
+  { id: 'meet', order: 2, title: 'When we meet', body: 'Tuesdays, 3:30 to 4:30 pm, in Room H12.\n\nOn trip weeks we meet at the front gate instead.' },
+  { id: 'trip', order: 3, title: 'Next trip: river study', body: 'We’ll measure the river’s width, depth and speed at three sites and see how they change downstream.\n\nBring a waterproof, sensible shoes and a water bottle. Wellies are lent out on the day.' },
+  { id: 'weather', order: 4, title: 'Weather station', body: 'The club looks after the school’s weather station. Each week two members read the rain gauge, thermometer and anemometer and add the readings to the log.' },
+  { id: 'contact', order: 5, title: 'Get in touch', body: 'Ask in Room H12 at lunchtime, or leave a note in the club tray in the Humanities office.' },
+];
+
+const S = { sections: [], edits: [] };
+let db = null, user = null, me = 'local', canAdmin = false, canWrite = true, shared = false, ready = false;
+let view = 'user', editing = null, picking = false;
+const names = {};
+try { view = localStorage.getItem('ea-view') === 'admin' ? 'admin' : 'user'; } catch (e) {}
+
+const MAP = `<svg viewBox="0 0 400 300" role="img" aria-label="Sketch map of the club's river study area">
+<g fill="none" stroke="currentColor" stroke-width="1.2">
+<ellipse cx="262" cy="112" rx="132" ry="88" transform="rotate(-12 262 112)"/>
+<ellipse cx="266" cy="108" rx="104" ry="68" transform="rotate(-14 266 108)"/>
+<ellipse cx="270" cy="104" rx="76" ry="50" transform="rotate(-16 270 104)"/>
+<ellipse cx="274" cy="100" rx="48" ry="31" transform="rotate(-18 274 100)"/>
+<ellipse cx="277" cy="97" rx="20" ry="13" transform="rotate(-20 277 97)"/>
+<path d="M-4 246c60-26 104 22 168-6s92-62 140-44 70 22 100 12" stroke-width="5"/>
+<path d="M120 300c10-30 26-48 44-60" stroke-width="2.4"/>
+</g>
+<circle cx="277" cy="97" r="6" fill="#ffe600" stroke="currentColor" stroke-width="1.5"/>
+<g font-family="Hanken Grotesk,system-ui,sans-serif" font-size="13" fill="currentColor">
+<text x="290" y="92">Summit 312 m</text>
+<text x="22" y="226">River</text>
+<text x="132" y="292">Stream</text>
+<rect x="62" y="270" width="12" height="12" fill="currentColor"/><text x="80" y="281">Gate</text>
+<circle cx="70" cy="248" r="4" fill="currentColor"/><circle cx="196" cy="226" r="4" fill="currentColor"/><circle cx="330" cy="198" r="4" fill="currentColor"/>
+<text x="200" y="218">Site 2</text><text x="334" y="190">Site 3</text><text x="36" y="262">Site 1</text>
+</g></svg>`;
+
+function diff(a, b) {
+  const tok = (s) => String(s || '').match(/\s+|[^\s]+/g) || [];
+  const A = tok(a), B = tok(b), n = A.length, m = B.length;
+  if (n * m > 400000) return '<del>' + esc(a) + '</del><ins>' + esc(b) + '</ins>';
+  const L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  let i = 0, j = 0, o = '';
+  while (i < n && j < m) {
+    if (A[i] === B[j]) { o += esc(A[i]); i++; j++; }
+    else if (L[i + 1][j] >= L[i][j + 1]) o += '<del>' + esc(A[i++]) + '</del>';
+    else o += '<ins>' + esc(B[j++]) + '</ins>';
+  }
+  while (i < n) o += '<del>' + esc(A[i++]) + '</del>';
+  while (j < m) o += '<ins>' + esc(B[j++]) + '</ins>';
+  return o.replace(/<\/del><del>/g, '').replace(/<\/ins><ins>/g, '');
+}
+
+const who = (id) => (id === me ? 'You' : names[id] || 'Someone');
+const secOf = (id) => S.sections.find((s) => s.id === id);
+const pending = () => S.edits.filter((e) => e.status === 'pending');
+
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 3000); }
+
+function saveLocal() { try { localStorage.setItem('ea-test', JSON.stringify(S)); } catch (e) {} }
+async function put(col, id, obj) {
+  const clean = { ...obj }; delete clean.id;
+  if (db) { await db.doc(col + '/' + id).set(clean); return; }
+  const arr = S[col], k = arr.findIndex((x) => x.id === id), v = { ...clean, id };
+  if (k < 0) arr.push(v); else arr[k] = v;
+  if (col === 'sections') arr.sort((x, y) => x.order - y.order); else arr.sort((x, y) => y.at - x.at);
+  saveLocal(); render();
+}
+
+function secHTML(s, hero) {
+  const n = pending().filter((e) => e.section === s.id).length;
+  const text = `<div>${hero ? '<h1>' : '<h2>'}${esc(s.title)}${hero ? '</h1>' : '</h2>'}${paras(s.body)}${n ? `<div class="row"><span class="chip">${n} waiting for review</span></div>` : ''}</div>`;
+  return hero ? text + MAP : text;
+}
+function formHTML(s, kind) {
+  const label = { suggest: 'Send for review', edit: 'Save now', new: 'Add section' }[kind];
+  return `<form data-id="${esc(s.id)}" data-kind="${kind}">
+    <h3>${kind === 'suggest' ? 'Suggest an edit' : kind === 'new' ? 'New section' : 'Edit section'}</h3>
+    <label>Heading<input name="title" value="${esc(s.title)}" maxlength="120" required></label>
+    <label>Text (leave a blank line between paragraphs)<textarea name="body" rows="8" maxlength="4000" required>${esc(s.body)}</textarea></label>
+    ${kind === 'suggest' ? '<label>Why this change? (optional)<input name="note" maxlength="300"></label>' : ''}
+    <div class="row"><button class="pri">${label}</button><button type="button" data-act="cancel">Cancel</button></div>
+    <p class="msg" aria-live="polite"></p></form>`;
+}
+
+function renderSite() {
+  const wrap = $('#secs');
+  const list = [...S.sections];
+  if (editing && editing.kind === 'new') list.push({ id: editing.id, title: '', body: '', order: 1e9 });
+  const keep = new Set();
+  list.forEach((s, i) => {
+    let el = [...wrap.children].find((c) => c.dataset.sec === s.id);
+    if (!el) { el = document.createElement('section'); el.dataset.sec = s.id; }
+    const isEd = editing && editing.id === s.id;
+    el.className = i === 0 && !(editing && editing.kind === 'new' && isEd) ? 'sec hero' : 'sec';
+    const sig = isEd ? 'ed' : JSON.stringify([s.title, s.body, view, canWrite, pending().filter((e) => e.section === s.id).length, i === 0]);
+    if (el.dataset.sig !== sig) { el.innerHTML = isEd ? formHTML(s, editing.kind) : secHTML(s, i === 0); el.dataset.sig = sig; }
+    if (wrap.children[i] !== el) wrap.insertBefore(el, wrap.children[i] || null);
+    keep.add(el);
+  });
+  [...wrap.children].forEach((c) => { if (!keep.has(c) && c.id !== 'addrow') c.remove(); });
+  let add = $('#addrow');
+  if (view === 'admin' && !(editing && editing.kind === 'new')) {
+    if (!add) { add = document.createElement('div'); add.id = 'addrow'; add.className = 'sec'; add.innerHTML = '<button data-act="new">Add a section</button>'; }
+    wrap.appendChild(add);
+  } else if (add) add.remove();
+  if (ready && !S.sections.length && view !== 'admin' && !wrap.querySelector('.empty')) {
+    const p = document.createElement('p'); p.className = 'empty sec'; p.textContent = 'Nothing here yet.'; wrap.appendChild(p);
+  } else if (S.sections.length || view === 'admin') wrap.querySelector('.empty')?.remove();
+}
+
+function editCard(e) {
+  const s = secOf(e.section);
+  const curT = s ? s.title : e.baseTitle, curB = s ? s.body : e.base;
+  const stale = s && (s.body !== e.base || s.title !== e.baseTitle);
+  return `<div class="card">
+    <h3>${esc(curT || 'Removed section')}</h3>
+    <div class="meta">Suggested by ${esc(who(e.by))} · ${esc(when(e.at))}</div>
+    ${e.note ? `<p class="note">“${esc(e.note)}”</p>` : ''}
+    ${stale ? '<div class="warn">This section has changed since this was suggested. Approving replaces it with the version below.</div>' : ''}
+    ${e.title !== curT ? `<div class="diff"><b>Heading:</b> ${diff(curT, e.title)}</div>` : ''}
+    <div class="diff">${diff(curB, e.body)}</div>
+    <div class="row"><button class="ok" data-act="approve" data-id="${esc(e.id)}">Approve</button><button data-act="reject" data-id="${esc(e.id)}">Reject</button></div>
+  </div>`;
+}
+const label = { approved: 'Approved', rejected: 'Rejected', direct: 'Edited by admin', pending: 'Waiting' };
+
+function renderReview() {
+  const el = $('#review');
+  el.hidden = view !== 'admin';
+  if (el.hidden) return;
+  const p = pending();
+  const done = S.edits.filter((e) => e.status !== 'pending').slice(0, 12);
+  el.innerHTML = `<h2>Waiting for review${p.length ? ` <span class="count">${p.length}</span>` : ''}</h2>
+    ${p.length ? `<div class="cards">${p.map(editCard).join('')}</div>` : '<p class="empty">Nothing to review. Suggestions from visitors show up here.</p>'}
+    ${done.length ? `<h3 style="margin-top:28px">Recent decisions</h3><ul class="list">${done.map((e) => `<li><span class="chip ${e.status === 'approved' || e.status === 'direct' ? '' : 'grey'}">${label[e.status] || esc(e.status)}</span><b>${esc(e.title)}</b><span class="meta" style="margin:0">${esc(who(e.by))} · ${esc(when(e.decided || e.at))}</span></li>`).join('')}</ul>` : ''}`;
+}
+
+function renderMine() {
+  const el = $('#mine');
+  const mine = S.edits.filter((e) => e.by === me && e.status !== 'direct');
+  el.hidden = view !== 'user' || !mine.length;
+  if (el.hidden) return;
+  el.innerHTML = `<h2>Your suggestions</h2><ul class="list">${mine.map((e) => `<li><span class="chip ${e.status === 'pending' ? '' : 'grey'}">${label[e.status] || esc(e.status)}</span><b>${esc(e.title)}</b><span class="meta" style="margin:0">${esc(when(e.at))}</span></li>`).join('')}</ul>`;
+}
+
+function render() {
+  if (view === 'admin' && !canAdmin) view = 'user';
+  $('#v-user').setAttribute('aria-pressed', view === 'user');
+  $('#v-admin').setAttribute('aria-pressed', view === 'admin');
+  $('#v-admin').disabled = !canAdmin;
+  $('#v-admin').title = canAdmin ? '' : 'Only the page owner or an editor can use Admin';
+  const n = pending().length;
+  $('#pc').innerHTML = canAdmin && n ? `<span class="count">${n}</span>` : '';
+  renderReview(); renderSite(); renderMine();
+  const fab = $('#fab');
+  fab.hidden = !!editing;
+  fab.textContent = picking ? 'Cancel' : view === 'admin' ? 'Edit text' : 'Suggest an edit';
+  fab.className = picking ? 'cancel' : '';
+  fab.disabled = view === 'user' && !canWrite && !picking;
+  $('#pick').hidden = !picking;
+  document.body.classList.toggle('picking', picking);
+  document.querySelectorAll('#secs [data-sec]').forEach((el) => { if (picking && !el.querySelector('form')) { el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-label', 'Change this part: ' + (el.querySelector('h1,h2')?.textContent || '')); } else { el.removeAttribute('tabindex'); el.removeAttribute('role'); el.removeAttribute('aria-label'); } });
+}
+function choose(el) {
+  const id = el.dataset.sec; picking = false;
+  editing = { id, kind: view === 'admin' ? 'edit' : 'suggest' }; render();
+  const sec = document.querySelector(`[data-sec="${CSS.escape(id)}"]`);
+  sec?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  sec?.querySelector('textarea')?.focus({ preventScroll: true });
+}
+
+function setStatus() {
+  let t;
+  if (!ready) t = 'Connecting…';
+  else if (shared) t = (canAdmin ? 'You can review and approve. ' : '') + (canWrite ? 'Suggestions are shared with everyone who opens this page.' : 'You can read this page, but suggesting needs the owner to share it with you as a contributor.');
+  else t = 'Saved in this browser only: shared saving isn’t available here, so Admin is open to you for testing.';
+  $('#status').textContent = t;
+}
+
+async function resolveNames() {
+  if (!user || !user.profiles) return;
+  const ids = [...new Set(S.edits.flatMap((e) => [e.by, e.decider]).filter((x) => x && x !== me && !(x in names)))];
+  if (!ids.length) return;
+  try { const ps = await user.profiles(ids); for (const id of ids) names[id] = (ps && ps[id] && ps[id].name) || ''; render(); } catch (e) {}
+}
+
+function startLocal() {
+  db = null; shared = false; canAdmin = true; canWrite = true; me = 'local';
+  let saved = null; try { saved = JSON.parse(localStorage.getItem('ea-test')); } catch (e) {}
+  S.sections = saved && saved.sections ? saved.sections : SAMPLE.map((s) => ({ ...s }));
+  S.edits = saved && saved.edits ? saved.edits : [];
+  ready = true; setStatus(); render();
+}
+
+async function start() {
+  const c = window.claude;
+  if (!c || !c.use) { startLocal(); return; }
+  let d = null, u = null;
+  try { [d, u] = await Promise.all([c.use('db'), c.use('user')]); } catch (e) {}
+  if (!d) { startLocal(); return; }
+  db = d; user = u; shared = true;
+  try { me = u ? await u.id() : 'anon'; } catch (e) { me = 'anon'; }
+  try { canAdmin = u ? !!((await u.isOwner()) || (await u.canEdit())) : false; } catch (e) { canAdmin = false; }
+  try { const w = u ? await u.can('data.write') : null; canWrite = w !== false; } catch (e) {}
+  let got = 0;
+  const timer = setTimeout(() => { if (got !== 3) $('#status').textContent = 'Couldn’t load the shared text. Reload the page to try again.'; }, 10000);
+  const fail = () => { clearTimeout(timer); $('#status').textContent = 'Couldn’t load the shared text. Reload the page to try again.'; };
+  const arrived = (bit) => { got |= bit; if (got === 3) { clearTimeout(timer); ready = true; setStatus(); } render(); };
+  db.collection('sections').orderBy('order').onSnapshot((sn) => { S.sections = sn.docs.map((x) => ({ id: x.id, ...x.data() })); arrived(1); }, fail);
+  db.collection('edits').orderBy('at', 'desc').onSnapshot((sn) => { S.edits = sn.docs.map((x) => ({ id: x.id, ...x.data() })); arrived(2); resolveNames(); }, fail);
+}
+
+function setView(v) { view = v; editing = null; picking = false; try { localStorage.setItem('ea-view', v); } catch (e) {} render(); window.scrollTo(0, 0); }
+$('#v-user').addEventListener('click', () => setView('user'));
+$('#v-admin').addEventListener('click', () => canAdmin && setView('admin'));
+
+$('#fab').addEventListener('click', () => { picking = !picking; render(); });
+document.addEventListener('keydown', (ev) => {
+  if (ev.key === 'Escape' && picking) { picking = false; render(); $('#fab').focus(); }
+  if ((ev.key === 'Enter' || ev.key === ' ') && picking && ev.target.matches && ev.target.matches('[data-sec]')) { ev.preventDefault(); choose(ev.target); }
+});
+document.addEventListener('click', async (ev) => {
+  if (picking) { const sec = ev.target.closest('#secs [data-sec]'); if (sec) { ev.preventDefault(); choose(sec); return; } }
+  const b = ev.target.closest('button[data-act]'); if (!b) return;
+  const act = b.dataset.act, id = b.dataset.id;
+  if (act === 'suggest' || act === 'edit') { editing = { id, kind: act }; render(); document.querySelector(`[data-sec="${CSS.escape(id)}"] textarea`)?.focus(); return; }
+  if (act === 'new') { picking = false; editing = { id: newId(), kind: 'new' }; render(); document.querySelector(`[data-sec="${CSS.escape(editing.id)}"] input`)?.focus(); return; }
+  if (act === 'cancel') { editing = null; render(); return; }
+  const e = S.edits.find((x) => x.id === id); if (!e) return;
+  b.disabled = true;
+  try {
+    if (act === 'approve') {
+      const s = secOf(e.section);
+      const order = s ? s.order : Math.max(0, ...S.sections.map((x) => x.order || 0)) + 1;
+      await put('sections', e.section, { title: e.title, body: e.body, order, updated: Date.now() });
+      await put('edits', e.id, { ...e, status: 'approved', decided: Date.now(), decider: me });
+      toast('Approved. The page now shows the new text.');
+    } else if (act === 'reject') {
+      await put('edits', e.id, { ...e, status: 'rejected', decided: Date.now(), decider: me });
+      toast('Rejected. The page is unchanged.');
+    }
+  } catch (err) { b.disabled = false; toast('That didn’t save. You may not have permission.'); }
+});
+
+document.addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const f = ev.target, id = f.dataset.id, kind = f.dataset.kind, msg = f.querySelector('.msg');
+  const el = (n) => f.elements.namedItem(n);
+  const title = el('title').value.trim(), body = el('body').value.replace(/\s+$/, '');
+  const s = secOf(id) || { title: '', body: '' };
+  if (!title || !body.trim()) { msg.textContent = 'Fill in the heading and the text.'; return; }
+  if (title === s.title && body === s.body) { msg.textContent = 'Nothing has changed yet.'; return; }
+  const btn = f.querySelector('button.pri'); btn.disabled = true; msg.textContent = 'Saving…';
+  try {
+    const now = Date.now();
+    if (kind === 'suggest') {
+      await put('edits', newId(), { section: id, title, body, note: el('note').value.trim(), base: s.body, baseTitle: s.title, by: me, at: now, status: 'pending' });
+      editing = null; render(); toast('Sent. An admin will review it.');
+    } else {
+      const order = kind === 'new' ? Math.max(0, ...S.sections.map((x) => x.order || 0)) + 1 : s.order;
+      await put('sections', id, { title, body, order, updated: now });
+      await put('edits', newId(), { section: id, title, body, note: '', base: s.body, baseTitle: s.title, by: me, at: now, status: 'direct', decided: now, decider: me });
+      editing = null; render(); toast('Saved.');
+    }
+  } catch (err) { btn.disabled = false; msg.textContent = 'That didn’t save. You may not have permission to make changes here.'; }
+});
+
+render();
+start();
+}
+</script>
+</body>
+</html>
