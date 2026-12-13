@@ -23,7 +23,8 @@
 <link rel="stylesheet" href="home.css?v=23">
 <link rel="stylesheet" href="home-opening.css?v=15">
 <link rel="stylesheet" href="home-mascot.css?v=9">
-<link rel="stylesheet" href="home-me.css?v=1">
+<link rel="stylesheet" href="home-me.css?v=3">
+<link rel="preload" href="assets/home/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/home/fonts/bodoni-moda-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/home/fonts/bodoni-moda-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fresh-avatar.css?v=5" data-fresh-avatar-css>
@@ -36,7 +37,8 @@
 <script defer src="home-festive.js?v=2"></script>
 <script defer src="home-mascot.js?v=12"></script>
 <script defer src="home-opening.js?v=16"></script>
-<script defer src="home-me.js?v=1"></script>
+<script defer src="home-me.js?v=2"></script>
+<script defer src="home-flow.js?v=1"></script>
 </head>
 <body class="fresh-home">
 <a class="skip" href="#main">Skip to content</a>
@@ -61,6 +63,9 @@
   <div class="opening-inner">
     <div class="opening-copy">
       <h1 id="hero-title"><span class="h-line"><span>A fresh take</span></span> <span class="h-line"><span>on <em>revision.</em></span></span></h1>
+      <span class="stk stk-a" aria-hidden="true">Made by GIS students</span>
+      <span class="stk stk-b stk-lime" aria-hidden="true"><span data-count="total">20</span> subjects</span>
+      <span class="stk stk-c stk-peach" aria-hidden="true">No sign-up</span>
     </div>
     <div class="roll-stage" data-roll-stage aria-hidden="true">
       <span class="roll-shadow"></span>
@@ -94,6 +99,9 @@
   </div>
   </div>
 </section>
+<div class="ribbon" aria-hidden="true" data-ribbon>
+  <svg class="ribbon-svg"><path class="ribbon-band" data-ribbon-path/><text class="ribbon-text"><textPath data-ribbon-text>MADE BY STUDENTS • FOR GIS • NOTHING TO SIGN UP FOR • REVISION THAT MAKES SENSE •</textPath></text></svg>
+</div>
 <section class="directory" id="subjects" aria-labelledby="directory-title">
   <div class="wrap">
   <div class="me" id="mine" data-me hidden></div>
@@ -294,6 +302,33 @@
 </li></ul>
   </div>
 </section>
+<section class="fx-about" aria-labelledby="fx-about-title">
+  <div class="wrap">
+    <h2 class="fx-label" id="fx-about-title">A bit about Fresh</h2>
+    <p class="fx-say" data-fill>Fresh is revision made by GIS students, for GIS students. Every subject gets its own site, with lessons, practice and tools that mark you as you go. No accounts to make, and your progress never leaves your device.
+      <span class="stk stk-d" data-at="5" aria-hidden="true">Students, not a company</span>
+      <span class="stk stk-e stk-lime" data-at="16" aria-hidden="true">Every subject</span>
+      <span class="stk stk-f stk-peach" data-at="30" aria-hidden="true">Private by default</span>
+    </p>
+  </div>
+</section>
+<section class="fx-how" aria-labelledby="fx-how-title">
+  <div class="wrap">
+    <p class="fx-label">How it works</p>
+    <h2 class="fx-big" id="fx-how-title">Five things<br>Fresh does</h2>
+    <div class="how-map" data-how>
+      <svg class="how-line how-line-wide" viewBox="0 0 1200 640" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M20 70 C 260 30, 380 120, 560 90 S 900 20, 1080 110 C 1220 180, 1120 300, 940 300 C 700 300, 520 260, 330 330 C 120 410, 130 560, 360 560 C 560 560, 700 470, 860 520 S 1120 610, 1180 600"/></svg>
+      <svg class="how-line how-line-narrow" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14 0 C 40 80, -10 150, 14 230 S 40 380, 14 460 S -10 610, 14 690 S 40 840, 14 1000"/></svg>
+      <ol class="how-list">
+        <li class="how-i how-1"><a href="#subjects"><b>Learn</b><span>Lessons, lectures and videos for every topic</span></a></li>
+        <li class="how-i how-2"><a href="#subjects"><b>Practise</b><span>Exam-style questions, marked as you go</span></a></li>
+        <li class="how-i how-3"><a href="planner.html"><b>Plan</b><span>A timetable to your mocks that ticks itself off</span></a></li>
+        <li class="how-i how-4"><a href="points.html"><b>Earn</b><span>GIS Points for revising, spent in the Shop</span></a></li>
+        <li class="how-i how-5"><a href="#mine" data-me-open><b>Make it yours</b><span>Pick your subjects and they come first</span></a></li>
+      </ol>
+    </div>
+  </div>
+</section>
 <section class="beyond" id="beyond" aria-labelledby="beyond-title">
   <div class="wrap">
     <div class="beyond-card">
@@ -333,6 +368,23 @@
         <a class="xc-home-go" href="https://junyi-chai.github.io/fresh-extracurricular/">Open Extracurricular <span aria-hidden="true">→</span></a>
       </div>
       <div class="xc-home-board" aria-hidden="true"><span class="xc-home-knight">♞</span></div>
+    </div>
+  </div>
+</section>
+<section class="fx-faq" id="faq" aria-labelledby="fx-faq-title">
+  <div class="wrap fx-faq-grid">
+    <div class="fx-faq-side">
+      <p class="fx-label">Questions</p>
+      <h2 class="fx-big" id="fx-faq-title">Things you<br>might ask</h2>
+      <img class="fx-faq-logo" src="fresh.svg" width="88" height="88" alt="">
+    </div>
+    <div class="fx-faq-list">
+      <details open><summary>Is Fresh free?</summary><p>Yes. Every subject site on Fresh is free to use, with nothing to sign up for.</p></details>
+      <details><summary>Where is my progress saved?</summary><p>In this browser on this device. Nothing is sent to us. Some subjects have <b>Keep your progress</b>, which saves a backup file you can open on another device.</p></details>
+      <details><summary>Who makes Fresh?</summary><p>Students at Garden International School. <a href="contacts.html#contact">Meet the team</a>.</p></details>
+      <details><summary>Is it an official Cambridge site?</summary><p>No. Fresh is independent and made by students, so check anything important against your teacher and the syllabus.</p></details>
+      <details><summary>I spotted a mistake. What do I do?</summary><p>Tell us through the <a href="contacts.html#subjects">subject contact forms</a>. Many questions also have a Report button.</p></details>
+      <details><summary>Can I change my subjects?</summary><p>Any time. <a href="#mine" data-me-open>Change your subjects</a> or take the tour again.</p></details>
     </div>
   </div>
 </section>
@@ -412,6 +464,7 @@
       </address>
     </div>
   </div>
+  <div class="footer-mark" aria-hidden="true">Fresh</div>
   <div class="wrap footer-base">
     <span>Fresh · Independent IGCSE revision</span>
     <a href="#main">Back to top</a>
