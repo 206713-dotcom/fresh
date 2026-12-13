@@ -1,5 +1,5 @@
 /* Physics Bites: the pages, laid out like Quilio Chemistry. Hash routes:
-   #home · #igcse · #alevel · #olympiad · #t/<topic> · #v/<topic> (video lesson) · #videos · #level · #exam · #sims · #sim/<id>
+   #home · #igcse · #alevel · #olympiad · #t/<topic> (the video and the notes) · #v/<topic> (the same page) · #videos · #level · #exam · #sims · #sim/<id>
    Saved in the browser only: pb-done (topics finished), pb-level (last level test), pb-last (last topic), pb-vid (videos),
    pb-exam (Exam prep choices). */
 (function () {
@@ -29,7 +29,7 @@
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
   /* ---------- loading: content comes in when it is first needed ---------- */
-  const V = '9', scripts = {};
+  const V = '10', scripts = {};
   function script(src) {
     return (scripts[src] = scripts[src] || new Promise((ok, no) => {
       const s = document.createElement('script'); s.src = src + (src.includes('?') ? '' : '?v=' + V);
@@ -77,8 +77,7 @@
     else if (page === 'exam') stop = PB.exam ? PB.exam(a) : null;
     else if (page === 'practice') stop = PB.practice ? PB.practice(a) : null;
     else if (COURSES[page]) course(page);
-    else if (page === 't' && t) topic(t);
-    else if (page === 'v' && t) stop = videoPage(t);
+    else if ((page === 't' || page === 'v') && t) stop = topic(t);
     else if (page === 'videos') videos();
     else if (page === 'sims') sims();
     else if (page === 'sim' && PB.sims[a]) simPage(a);
@@ -162,7 +161,7 @@
     </div>`;
   }
 
-  /* ---------- topic: the video first, then the key ideas ---------- */
+  /* ---------- topic: the video on the page, then the key ideas ---------- */
   function topic(t) {
     const C = COURSES[t.course], vids = store.get('pb-vid', {}), v = vids[t.id];
     store.set('pb-last', t.id);
@@ -171,9 +170,8 @@
     app.innerHTML = `<div class="wrap">
       <p class="crumbs"><a href="#home">Physics</a> › <a href="#${t.course}">${C.name}</a> › Topic ${t.n}</p>
       <div class="page-h"><p class="kicker" style="color:${HUES[t.s]}">${STRANDS[t.stage][t.s] || ''}</p><h1>${esc(t.t)}</h1><p class="read">${esc(t.d)}</p></div>
+      <section class="tp-video" aria-label="Video lesson"><p class="small tp-vnote">${v && v.si > 2 ? 'Carry on where you left off. ' : ''}About ${C.mins} minutes, narrated with captions. It stops for questions: answer in the chat and the video waits for you.</p><div id="vhost"><div class="vp-wait card"><p class="small">Loading the lesson…</p></div></div></section>
       <div class="tp"><div>
-        <a class="vcard card" href="#v/${t.id}"><div class="thumb"><canvas aria-hidden="true"></canvas><span class="play">${IC.play}</span></div>
-          <div class="body"><span class="kicker">Video lesson</span><b>${v && v.si > 2 ? 'Carry on watching' : 'Watch the lesson'}</b><span class="read">About ${C.mins} minutes. It stops for questions: answer in the chat, and the video waits for you.</span><span class="small">Narrated, with captions.</span></div></a>
         <h2 class="sect">Key ideas</h2><div class="ideas" id="ideas"><p class="small">Loading…</p></div>
         <h2 class="sect">Quick check</h2><div id="check"></div>
       </div>
@@ -184,12 +182,20 @@
         ${(() => { const list = IDX[t.stage], nx = list[t.n]; return nx ? `<div class="card"><h3>Next topic</h3><a href="#t/${nx.id}">${esc(nx.t)} →</a></div>` : ''; })()}
       </aside></div></div>`;
     const cb = document.getElementById('clipBtn'); if (cb) cb.addEventListener('click', () => { const vv = app.querySelector('.clip video'); vv.play().catch(() => {}); cb.hidden = true; vv.controls = true; });
-    // a still frame of the video's picture on the card
-    script('js/art.js').then(() => {
-      const cv = app.querySelector('.vcard canvas'); if (!cv) return; const r = cv.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1);
-      cv.width = r.width * k; cv.height = r.height * k; const x = cv.getContext('2d'); x.scale(k, k); x.fillStyle = '#000'; x.fillRect(0, 0, r.width, r.height);
-      x.globalAlpha = 0.85; x.translate(r.width * 0.05, r.height * 0.08); PB.art.paint(PB.art.forTopic(t.id), x, r.width * 0.9, r.height * 0.84, 1.3);
-    }).catch(() => {});
+    // the video lesson, on the page
+    let stopV = null, gone = false;
+    Promise.all([needVideo(), needLesson(t.id), need(t.stage), needBank(t.stage), needGen(t.stage), script('audio/' + t.id + '.js').catch(() => null), script('data/ex/' + t.id + '.js').catch(() => null), script('data/demo/' + t.id + '.js').catch(() => null)]).then(([, L, D, B]) => {
+      const host = document.getElementById('vhost');
+      if (gone || !host) return;
+      stopV = PB.video.mount(host, t, { L, D: D[t.id], X: B[t.id] || [] });
+      // the first press of play brings the whole player into view, if its controls are below the screen
+      host.addEventListener('click', function fit(e) {
+        if (!e.target.closest('.vp-stage, .vp-big, .vp-b')) return;
+        host.removeEventListener('click', fit);
+        const bar = host.querySelector('.vp-bar'), top = document.querySelector('.top');
+        if (bar && bar.getBoundingClientRect().bottom > innerHeight) window.scrollTo({ top: scrollY + host.getBoundingClientRect().top - (top ? top.getBoundingClientRect().bottom : 0) - 12, behavior: 'smooth' });
+      });
+    }).catch((e) => { const host = document.getElementById('vhost'); if (!gone && host) host.innerHTML = '<div class="vp-wait card"><p>Could not load the video. Check your connection and <a href="#t/' + t.id + '" onclick="location.reload();return false">try again</a>.</p></div>'; console.error(e); });
     need(t.stage).then((data) => {
       if (!document.getElementById('ideas')) return;
       const c = data[t.id];
@@ -205,6 +211,7 @@
       }));
       quickCheck(t, c.qs, document.getElementById('check'));
     }).catch(() => { const el = document.getElementById('ideas'); if (el) el.innerHTML = '<p>Could not load the key ideas. Check your connection.</p>'; });
+    return () => { gone = true; if (stopV) stopV(); };
   }
   // the two quick questions: tap an answer, see why
   function quickCheck(t, qs, host) {
@@ -220,21 +227,6 @@
         if (n === qs.length) { const d = done(); d[t.id] = Object.assign(d[t.id] || {}, { s: score, n: qs.length, at: Date.now() }); store.set('pb-done', d); }
       }));
     });
-  }
-
-  /* ---------- the video page ---------- */
-  function videoPage(t) {
-    const C = COURSES[t.course];
-    store.set('pb-last', t.id);
-    document.title = 'Video: ' + t.t + ' · Physics Bites';
-    app.innerHTML = `<div class="wrap"><p class="crumbs"><a href="#home">Physics</a> › <a href="#${t.course}">${C.name}</a> › <a href="#t/${t.id}">${esc(t.t)}</a> › Video</p>
-      <div class="page-h" style="padding-bottom:8px"><h1 style="font-size:clamp(28px,4vw,42px)">${esc(t.t)}</h1></div><div id="vhost"><p class="small">Loading the lesson…</p></div></div>`;
-    let stopV = null, gone = false;
-    Promise.all([needVideo(), needLesson(t.id), need(t.stage), needBank(t.stage), needGen(t.stage), script('audio/' + t.id + '.js').catch(() => null), script('data/ex/' + t.id + '.js').catch(() => null), script('data/demo/' + t.id + '.js').catch(() => null)]).then(([, L, D, B]) => {
-      if (gone) return;
-      stopV = PB.video.mount(document.getElementById('vhost'), t, { L, D: D[t.id], X: B[t.id] || [] });
-    }).catch((e) => { if (!gone) app.innerHTML = loadErr('v/' + t.id); console.error(e); });
-    return () => { gone = true; if (stopV) stopV(); };
   }
 
   /* ---------- all the videos ---------- */
