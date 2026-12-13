@@ -14,7 +14,7 @@
   const SYL = window.FreshSyllabus || { left: () => [] };   // the parts of each topic (planner-syllabus.js)
   const SL = window.FreshSlots || { isSlot: () => false, inOrder: (xs) => xs };   // the day's time slots (planner-slots.js)
   const KEY = 'fresh:revision', MOCKS = '2027-01-11';
-  const app = document.getElementById('rvApp'); if (!app || !SUBJ.length) return;
+  if (!SUBJ.length) return;
 
   /* ---------- dates and times ---------- */
   const pad = (n) => String(n).padStart(2, '0');
@@ -170,6 +170,19 @@
     const left = Q.reduce((a, q) => a + q.total - q.used, 0);
     R.plan = keep.concat(plan).sort((a, b) => a.d.localeCompare(b.d) || (kept(b) - kept(a)));
     return { sessions: plan.length, days: new Set(plan.map((x) => x.d)).size, left, slots: T };
+  }
+
+  /* ---------- off the Planner page (the Fresh homepage builds a plan from the student's strengths) ---------- */
+  // The same saved state and the same build as the Planner's own "Build" and "Rebuild": nothing here is a copy.
+  const app = document.getElementById('rvApp');
+  if (!app) {
+    window.FreshRevision = {
+      load() { try { R = clean(JSON.parse(localStorage.getItem(KEY))); } catch { R = fresh(); } return R; },
+      set(o) { R = clean(o); return R; },
+      build() { const r = build(); save(); return r; },
+      label, topicName,
+    };
+    return;
   }
 
   /* ---------- a session ---------- */

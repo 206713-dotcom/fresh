@@ -76,6 +76,7 @@
 
     mine.replaceChildren();
     mine.hidden = false;
+    document.dispatchEvent(new CustomEvent('fresh-me', { detail: { picked: picked.map(s => s.id), me } }));
     if (!picked.length) {
       mine.append(h('div', { class: 'me-setup' },
         h('div', { class: 'me-setup-copy' },
@@ -97,7 +98,7 @@
           h('a', { class: 'me-btn me-btn-quiet', href: 'planner.html' }, 'Plan revision'),
           h('button', { type: 'button', class: 'me-btn me-btn-quiet', onclick: () => open(1) }, 'Edit'))),
       h('ul', { class: 'me-list' }, picked.map(s =>
-        h('li', { class: 'me-tile', 'data-group': s.group },
+        h('li', { class: 'me-tile', 'data-group': s.group, 'data-id': s.id },
           h('a', { href: s.href },
             h('span', { class: 'me-sym', 'aria-hidden': 'true' }, s.symbol),
             h('span', { class: 'me-name' }, h('b', {}, s.name), h('small', {}, s.code)),
