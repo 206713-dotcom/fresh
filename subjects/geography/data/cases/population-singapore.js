@@ -69,5 +69,5 @@ GEO.cases['population-singapore'] = {
     { t: 'Disincentives to fertility: the Singapore program', org: 'PubMed (US National Library of Medicine)', url: 'https://www.ncbi.nlm.nih.gov/pubmed/12276881', date: '' },
     { t: 'Singapore population hits 6.21 million as non-resident numbers climb', org: 'New Straits Times', url: 'https://www.nst.com.my/amp/world/region/2026/09/1541144/singapore-population-hits-621-million-non-resident-numbers-climb', date: '2026-09' }
   ],
-  checked: ''
+  checked: 'Checked 2026-12-13: 8 claims checked; 16 weeks maternity, 4 weeks paternity and 10 weeks shared leave, 0.97 in 2023 and 2024, survey reasons, Baby Bonus cash gift and CDA matching and the early-2040s warning confirmed; nothing needed changing'
 };

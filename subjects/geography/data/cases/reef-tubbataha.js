@@ -22,14 +22,14 @@ GEO.cases['reef-tubbataha'] = {
     { h: 'Threats to the coral reef', items: [
       { t: 'Rising sea temperatures cause bleaching. In 2024 bleached hard coral cover ranged from 0.04% to 43% at different sites (5–7 m deep), and IUCN’s 2025 assessment rates the threats to the site as a high concern.', s: [1] },
       { t: 'Illegal fishing by people from mainland Palawan and the Visayas still happens, mostly on the park’s outer edges, where surveillance is difficult. IUCN says illegal fishing by foreign vessels is potentially more serious.', s: [1] },
-      { t: 'In April 2013 the Chinese fishing vessel Min Long Yu ran aground on the reef carrying pangolin meat. Twelve Chinese fishermen were convicted in 2014.', s: [7, 8] },
+      { t: 'On 8 April 2013 the Chinese fishing vessel Min Long Yu ran aground on the reef carrying the carcasses of pangolins. Twelve Chinese fishermen were convicted in August 2014.', s: [7, 8] },
       { t: 'In January 2013 the US Navy minesweeper USS Guardian ran aground, damaging about 2,345 m² of reef. In 2015 the United States paid the Philippines PhP 87 million (about US$1.97 million).', s: [5, 10, 13] },
       { t: 'Floating rubbish and debris from ships in the Sulu Sea wash into the park.', s: [1] }
     ] },
     { h: 'The strategies and techniques used to protect and manage the coral reef; including sustainable', items: [
       { t: '<b>A no-take marine park (sustainable).</b> The Tubbataha Reefs Natural Park Act (Republic Act 10067, April 2010) protects all 97,030 hectares, gave the park a permanent management board and steeper penalties. Because the reef is left to recover, its larvae restock fisheries across the Sulu Sea.', s: [0, 3, 4] },
       { t: '<b>Rangers and patrols.</b> Park rangers patrol the reef, partly paid for by visitor fees. The site is remote, so surveillance of its outer edges is difficult and illegal fishing there continues.', s: [1, 6] },
-      { t: '<b>User fees (sustainable).</b> Divers pay a conservation fee (PhP 3,000 in the Ramsar case study). The money pays for law enforcement, education and ranger training, so tourism funds the reef’s protection.', s: [6] },
+      { t: '<b>User fees (sustainable).</b> Divers pay a conservation fee (PhP 3,000, with half off for repeat visits, in the Ramsar case study; the current rate may differ). The money pays for law enforcement, education and ranger training, so tourism funds the reef’s protection.', s: [6] },
       { t: '<b>Sharing benefits.</b> A share of the conservation fees (10%, according to the Ramsar case study) goes to livelihood projects in the municipality of Cagayancillo, so local people gain from protection.', s: [6, 11] },
       { t: '<b>Fines for damage.</b> The law sets fines for each square metre of reef damaged. This is why the US paid for the USS Guardian grounding and why the Min Long Yu crew were prosecuted.', s: [5, 8, 10] },
       { t: '<b>Banning single-use plastics.</b> In 2019 the park’s management board banned single-use plastics such as bottles, straws and polystyrene cups, the first such ban in a nationally protected marine area in the Philippines.', s: [12] },
@@ -72,5 +72,5 @@ GEO.cases['reef-tubbataha'] = {
     { t: 'Oceana lauds single-use plastic ban in Tubbataha Natural Park', org: 'Philippine Daily Inquirer', url: 'https://newsinfo.inquirer.net/1842167/for-posting-edited-oceana-lauds-single-use-plastic-ban-in-tubbataha-reefs-natural-park', date: '2023-10' },
     { t: 'Statement on US government compensation for Tubbataha Reef', org: 'Department of Foreign Affairs, Republic of the Philippines', url: 'https://dfa.gov.ph/index.php/newsroom/dfa-releases/5418-statement-on-us-government-compensation-for-tubbataha-reef', date: '2015' }
   ],
-  checked: 'Checked 2026-12-13: 34 claims checked; USS Guardian damage corrected to about 2,345 m² and payment to PhP 87 million (DFA source added), Cagayancillo share corrected from 7% to 10% (Ramsar), hawksbill corrected to critically endangered, IUCN threat wording and plastic-ban source title corrected.'
+  checked: 'Checked 2026-12-13: 34 claims checked; USS Guardian damage corrected to about 2,345 m² and payment to PhP 87 million (DFA source added), Cagayancillo share corrected from 7% to 10% (Ramsar), hawksbill corrected to critically endangered, IUCN threat wording and plastic-ban source title corrected.; leftovers checked 2026-12-13'
 };

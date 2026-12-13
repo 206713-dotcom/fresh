@@ -2,11 +2,11 @@
 GEO.cases['coast-bangladesh'] = {
   facts: [
     { k: 'Where', v: 'The low, flat coast of the Ganges–Brahmaputra–Meghna delta on the Bay of Bengal, Bangladesh (an MIC); the Sundarbans mangrove forest lies in the south-west', s: [0, 10] },
-    { k: 'Cyclone Sidr', v: 'Struck the south-west coast on 15 November 2007; winds near its centre were about 240 km/h (Category 4)', s: [0, 2] },
+    { k: 'Cyclone Sidr', v: 'Struck the south-west coast on 15 November 2007; winds near its centre peaked at about 240 km/h (Category 4), according to the Joint Typhoon Warning Center', s: [0, 2, 22] },
     { k: 'Deaths in Sidr', v: 'About 3,400: official counts ranged from 3,347 (government situation report, 14 December 2007) to 3,447 (damage assessment); at the time some feared 10,000 or more', s: [20, 1, 21] },
     { k: 'Cost of Sidr', v: 'About US$1.7 billion of damage and losses (joint government and partners’ assessment); half of it to housing', s: [1] },
     { k: 'Households hit by Sidr', v: '2.3 million households affected, about 1 million of them seriously', s: [1] },
-    { k: 'Earlier cyclones', v: 'Estimates of 300,000 or more deaths in 1970 and about 140,000 in 1991', s: [3, 0] },
+    { k: 'Earlier cyclones', v: 'Estimates of 300,000 or more deaths in 1970 (some put it at 500,000 or more) and about 140,000 in 1991', s: [3, 0, 22] },
     { k: 'Volunteers', v: 'More than 76,000 trained Cyclone Preparedness Programme volunteers (2020s)', s: [4] },
     { k: 'Embankments', v: 'About 6,000 km of embankments around 139 polders protect the coast', s: [17] },
     { k: 'Island erosion', v: 'Bhola island has had a net loss of about 230 km² of land, while Bhola district as a whole gained about 180 km² (CEGIS researcher, using satellite images of 1973 and 2008)', s: [16] }
@@ -17,7 +17,7 @@ GEO.cases['coast-bangladesh'] = {
       { t: '<b>Physical cause: storm surges.</b> Tropical cyclones from the Bay of Bengal push sea water over the low coast. In Cyclone Sidr (2007) and Cyclone Amphan (2020) surges broke through embankments that protect farmland and villages, and the water then scours the land behind them.', s: [0, 13, 19] },
       { t: '<b>Kutubdia island.</b> On Kutubdia, off Cox’s Bazar, erosion by tides, cyclones and storm surges has shrunk the island to a small part of its former size. Scientists point out that fast erosion here is partly natural and began before modern warming, but islanders believe the sea is rising.', s: [14, 15] },
       { t: '<b>Loss of mangroves.</b> Mangroves slow the flow of water with their roots, trunks and leaves, so where they are lost the coast is more exposed. Cyclones damage the mangroves too, so a forest weakened by one storm protects less against the next.', s: [8, 11] },
-      { t: '<b>Social impacts.</b> People who lose their land to the sea move inland. Thousands of families from Kutubdia have settled in Kutubdia Para, a crowded district of Cox’s Bazar, where UNHCR reported up to 30,000–40,000 people.', s: [14] },
+      { t: '<b>Social impacts.</b> People who lose their land to the sea move inland. Thousands of families from Kutubdia have settled in Kutubdia Para, a crowded district of Cox’s Bazar, which a former fisherman told UNHCR in 2015 had grown from a few hundred families to as many as 30,000 or even 40,000.', s: [14] },
       { t: '<b>Economic impacts.</b> Sidr caused about US$1.7 billion of damage and losses: housing took 50%, productive sectors such as farming and fishing 30%, and public infrastructure 14%. About 1 million households were seriously affected.', s: [1] },
       { t: '<b>Environmental impacts.</b> Sea water that floods farmland through broken embankments leaves the soil salty and can drown crops. A UN team found that about 40% of the Sundarbans mangrove forest was seriously damaged by Sidr, weakening the coast’s natural defence.', s: [6, 11] }
     ] },
@@ -28,7 +28,7 @@ GEO.cases['coast-bangladesh'] = {
       { t: '<b>Embankments and polders (hard engineering).</b> About 6,000 km of earth embankments enclose 139 polders. The World Bank’s Coastal Embankment Improvement Project (US$400 million, from 2013) is rebuilding them higher and stronger, with sluice gates. By December 2021 it had upgraded 249 km and protected 41,661 hectares.', s: [17, 6, 7] },
       { t: '<b>Evaluation of embankments.</b> They protect farmland and homes from normal tides, but they are expensive and need constant repair: about a dozen were breached in Amphan. The first phase was cut from 17 polders to 10 because of a shortage of money, so most of the 139 are still waiting.', s: [13, 19, 6] },
       { t: '<b>Mangrove green belts (sustainable).</b> The Forest Department and partners plant mangroves on new land along the coast; one UNDP-supported project planted 9,650 hectares. This is sustainable because mangroves are cheap, grow back, store carbon, trap sediment and support fishing.', s: [9, 8] },
-      { t: '<b>Evaluation of mangroves.</b> Modelling of Sidr’s surge shows mangroves reduce the speed and height of the water, with wider, denser belts protecting more. The World Bank says a 500 m wide belt can cut water speed by up to 90% but lowers surge height only a little, so mangroves work best together with embankments.', s: [10, 8] }
+      { t: '<b>Evaluation of mangroves.</b> Modelling of Sidr’s surge shows mangroves reduce the speed and height of the water, with wider, denser belts protecting more. World Bank researchers say a 500 m wide belt can cut water speed by up to 90% but lowers surge height only a little, so mangroves work best together with embankments.', s: [10, 8] }
     ] }
   ],
   recall: [
@@ -74,7 +74,8 @@ GEO.cases['coast-bangladesh'] = {
     { t: 'Bangladesh working to improve disaster preparedness', org: 'The New Humanitarian', url: 'https://www.thenewhumanitarian.org/report/80808/bangladesh-working-to-improve-disaster-preparedness', date: '2008' },
     { t: 'Cyclone kills 14 in India, Bangladesh, leaving trail of destruction', org: 'The Irrawaddy (Reuters)', url: 'https://www.irrawaddy.com/news/asia/cyclone-kills-14-india-bangladesh-leaving-trail-destruction.html', date: '2020-05' },
     { t: 'Bangladesh: Disaster Management Information Centre situation report, 14 Dec 2007', org: 'ReliefWeb (UN OCHA), from the Government of Bangladesh', url: 'https://reliefweb.int/report/bangladesh/bangladesh-disaster-management-information-centre-situation-report-14-dec-2007', date: '2007-12' },
-    { t: 'Bangladesh: 10,000 feared dead', org: 'Al Jazeera', url: 'https://www.aljazeera.com/news/2007/11/19/bangladesh-10000-feared-dead', date: '2007-11' }
+    { t: 'Bangladesh: 10,000 feared dead', org: 'Al Jazeera', url: 'https://www.aljazeera.com/news/2007/11/19/bangladesh-10000-feared-dead', date: '2007-11' },
+    { t: 'Tropical Cylone Sidr', org: 'NASA Earth Observatory', url: 'https://www.earthobservatory.nasa.gov/images/8220/tropical-cylone-sidr', date: '2007-11' }
   ],
-  checked: ''
+  checked: 'Checked 2026-12-13: 7 claims checked; 240 km/h re-cited to NASA (JTWC peak), 1970 toll given as 300,000 or more with higher estimates, Kutubdia Para figure attributed to a resident quoted by UNHCR in 2015, 500 m / 90% attributed to World Bank researchers; Sundarbans 40% and 9,650 ha confirmed.'
 };

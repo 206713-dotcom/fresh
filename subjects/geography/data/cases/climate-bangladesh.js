@@ -3,7 +3,7 @@ GEO.cases['climate-bangladesh'] = {
   facts: [
     { k: 'Where', v: 'A low-lying country on the delta of the Ganges, Brahmaputra and Meghna rivers, South Asia', s: [9, 4] },
     { k: 'Farming at risk', v: 'Up to a third of agricultural GDP could be lost by 2050 (World Bank estimate, 2022)', s: [0, 1] },
-    { k: 'Climate migrants', v: 'About 13.3 million people could become internal climate migrants by 2050 (World Bank, 2022)', s: [0] },
+    { k: 'Climate migrants', v: 'About 13.3 million people could become internal climate migrants by 2050 (World Bank, 2022)', s: [0, 23] },
     { k: 'Salty land', v: 'About 1.16 million hectares (1,155,980 ha) of coastal land affected by salinity, about 39% more than the 833,450 ha of 1973; could reach about 1.31 million hectares by 2050 (Soil Resource Development Institute study, survey 2021–2022)', s: [2, 3] },
     { k: 'Sylhet floods', v: 'About 7.2 million people affected by flash floods in the north-east, June 2022', s: [6, 7] },
     { k: 'Delta Plan 2100', v: 'Approved in September 2018; needs about 2.5% of GDP every year', s: [9] },
@@ -18,20 +18,20 @@ GEO.cases['climate-bangladesh'] = {
       { t: '<b>Lower rice yields.</b> A World Bank study (2015) projected that soil salinity would rise across the coast by 2050 and that rice yields would fall by about 15.6% in nine coastal sub-districts where salinity passes the level rice can stand.', s: [4] },
       { t: '<b>Fresh water.</b> In the dry season the rivers of the south-west turn salty. A World Bank study projects that, in the worst case, the share of the 19 coastal districts’ area served by fresh river water falls from 41% to 17% by 2050; even in the best case, districts such as Khulna may lose regular access to fresh river water.', s: [5, 21] },
       { t: '<b>Extreme floods.</b> In June 2022 torrential rain upstream caused the most severe flooding in living memory in north-eastern Bangladesh; about 7.2 million people were affected.', s: [6, 7, 8] },
-      { t: '<b>People forced to move.</b> The World Bank estimated in 2022 that about 13.3 million people could become internal climate migrants by 2050, with the impacts falling harder on women.', s: [0] }
+      { t: '<b>People forced to move.</b> The World Bank estimated in 2022 that about 13.3 million people could become internal climate migrants by 2050, with the impacts falling harder on women.', s: [0, 23] }
     ] },
     { h: 'The responses to climate change', items: [
       { t: '<b>A national strategy.</b> The Bangladesh Climate Change Strategy and Action Plan (BCCSAP, 2009) set out the country’s plan, and the Climate Change Trust Fund, set up under a 2010 Act, pays for climate projects from the government’s own budget.', s: [18, 19] },
       { t: '<b>The Delta Plan 2100.</b> Approved by the government in September 2018, it is a long-term plan for water, floods, droughts and land in the delta. It needs about 2.5% of GDP a year. Its first investment plan had 80 projects (65 physical, 15 institutional and knowledge) to 2030.', s: [9, 10] },
       { t: '<b>The National Adaptation Plan.</b> Launched for 2023–2050, it has 113 measures costing about US$230 billion, to be paid from both domestic and international sources.', s: [11, 12] },
       { t: '<b>Emissions pledge.</b> Bangladesh’s updated Nationally Determined Contribution (2021) under the Paris Agreement pledges a cut of 6.73% below business as usual by 2030 on its own, and a further 15.12% if it gets international support.', s: [13, 14] },
-      { t: '<b>Asking for money.</b> The World Bank estimated in 2022 that Bangladesh needs at least US$12.5 billion, about 3% of GDP, in the medium term for climate action.', s: [1] }
+      { t: '<b>Finding the money.</b> The World Bank estimated in 2022 that Bangladesh could raise up to US$12.5 billion of extra money for climate action in the medium term, through budget prioritisation, carbon taxation, external financing and private investment.', s: [1] }
     ] },
     { h: 'The strategies and techniques being used to manage climate change; including sustainable', items: [
       { t: '<b>Salt-tolerant rice (sustainable).</b> The Bangladesh Rice Research Institute has bred salt-tolerant varieties, such as BRRI dhan67 (released in 2014), that grow on salty coastal land. It is sustainable because farmers can keep farming their own land and feeding their families without having to move.', s: [22, 16, 17] },
-      { t: '<b>Floating gardens (sustainable).</b> In waterlogged and flood-prone areas farmers grow vegetables such as bitter gourd, spinach and okra on floating beds made of plant material that rise and fall with the water. It is sustainable because it is cheap, uses local plants and keeps food growing during floods.', s: [17] },
+      { t: '<b>Floating gardens (sustainable).</b> In waterlogged and flood-prone areas farmers grow vegetables such as bitter gourd, spinach and okra on floating beds made of plant material that rise and fall with the water. It is sustainable because it is cheap, uses local plants and keeps food growing during floods.', s: [17, 24] },
       { t: '<b>Evaluation of farming techniques.</b> These cheap, local methods help poor farmers right away, but they work only up to a point: they do not make salty drinking water fresh, and the World Bank still expects large farm losses by 2050.', s: [0, 17] },
-      { t: '<b>Solar home systems (mitigation, sustainable).</b> The government company IDCOL, backed by World Bank finance, has helped rural families off the grid buy small solar panels; by 2021 they gave clean electricity to about 20 million people. Evaluation: very successful in reach, but some customers fell behind on their loans and some solar companies could not repay IDCOL.', s: [15, 20] },
+      { t: '<b>Solar home systems (mitigation, sustainable).</b> The government company IDCOL, backed by World Bank finance, has helped rural families off the grid buy small solar panels; by 2021 they gave clean electricity to about 20 million people. Evaluation: very successful in reach, but some customers fell behind on their loans and some partner organisations could not repay IDCOL, as many customers stopped paying once grid electricity arrived.', s: [15, 20] },
       { t: '<b>Big plans and their cost.</b> The Delta Plan and the National Adaptation Plan look decades ahead, which suits a slow-moving problem like sea-level rise. But they need about 2.5% of GDP a year and US$230 billion, far more than Bangladesh can find alone.', s: [9, 11, 12] },
       { t: '<b>Evaluation of the Climate Change Trust Fund.</b> Paying from its own budget shows commitment, but Transparency International Bangladesh estimated in 2025 that about 54% (about US$248 million) of the US$458.5 million of approved allocations between 2010 and 2024 was lost to corruption and irregularities, and that 84.6% of 585 completed projects were never checked for their impact. So money did not always reach the people most at risk.', s: [18, 19] },
       { t: '<b>Evaluation of mitigation.</b> Most of the emissions pledge (15.12% of the 21.85% total) depends on international support, so Bangladesh’s main focus is adapting to the changes rather than cutting emissions.', s: [13, 14] }
@@ -39,7 +39,7 @@ GEO.cases['climate-bangladesh'] = {
   ],
   recall: [
     { q: 'What share of agricultural GDP could Bangladesh lose by 2050?', a: 'Up to a third (World Bank, 2022).', s: [0] },
-    { q: 'How many internal climate migrants could there be by 2050?', a: 'About 13.3 million.', s: [0] },
+    { q: 'How many internal climate migrants could there be by 2050?', a: 'About 13.3 million.', s: [0, 23] },
     { q: 'How much coastal land is affected by salinity?', a: 'About 1.16 million hectares (about 39% more than in 1973).', s: [2] },
     { q: 'How many people were affected by the June 2022 floods in the north-east?', a: 'About 7.2 million.', s: [7] },
     { q: 'When was the Delta Plan 2100 approved, and what share of GDP does it need?', a: 'September 2018; about 2.5% of GDP a year.', s: [9] },
@@ -79,9 +79,11 @@ GEO.cases['climate-bangladesh'] = {
     { t: 'Floating farms, salt-resistant rice: Bangladeshis adapt to survive', org: 'Phys.org (AFP)', url: 'https://phys.org/news/2021-10-farms-salt-resistant-rice-bangladeshis-survive.pdf', date: '2021-10' },
     { t: 'Irregularities and corruption cause over 50% loss in government-funded climate projects: TIB', org: 'Transparency International Bangladesh', url: 'https://ti-bangladesh.org/en/articles/press-release/7346', date: '2025-11' },
     { t: '54pc of climate change trust fund lost to corruption', org: 'The Financial Express (Bangladesh)', url: 'https://today.thefinancialexpress.com.bd/print/54pc-of-climate-change-trust-fund-lost-to-corruption-1762281722', date: '2025-11' },
-    { t: 'Solar home systems in Bangladesh (book chapter)', org: 'Springer', url: 'https://link.springer.com/chapter/10.1007/978-3-658-38215-5_3' },
+    { t: 'Why home solar scheme did not light up', org: 'The Business Standard (Bangladesh)', url: 'https://www.tbsnews.net/bangladesh/energy/why-home-solar-scheme-did-not-light-666510' },
     { t: 'How salt is hurting Bangladesh’s coastal communities', org: 'World Economic Forum (Thomson Reuters Foundation)', url: 'https://www.weforum.org/stories/nature-and-biodiversity/how-salt-is-hurting-bangladeshs-coastal-communities/', date: '2015-10' },
-    { t: 'Advancing salinity-tolerant rice in Bangladesh: the case of BRRI dhan67', org: 'Bangladesh Rice Journal (BanglaJOL)', url: 'https://www.banglajol.info/index.php/BRJ/article/view/90747', date: '2026' }
+    { t: 'Advancing salinity-tolerant rice in Bangladesh: the case of BRRI dhan67', org: 'Bangladesh Rice Journal (BanglaJOL)', url: 'https://www.banglajol.info/index.php/BRJ/article/view/90747', date: '2026' },
+    { t: 'Over 1.3cr Bangladeshis might become internal climate migrants by 2050: WB', org: 'The Business Standard (Bangladesh)', url: 'https://www.tbsnews.net/node/523050', date: '2022-10' },
+    { t: 'Floating Garden Agricultural Practices, Bangladesh', org: 'FAO (Globally Important Agricultural Heritage Systems)', url: 'https://www.fao.org/giahs/giahs-around-the-world/bangladesh-floating-garden-agricultural-practices/en' }
   ],
-  checked: ''
+  checked: 'Checked 2026-12-13: 16 claims checked; US$12.5bn corrected (money Bangladesh could raise, not a minimum need), solar repayment point re-sourced (Springer chapter replaced), added sources for 13.3m migrants and floating gardens'
 };

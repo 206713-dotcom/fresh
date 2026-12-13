@@ -2,7 +2,7 @@
 GEO.cases['development-ethiopia'] = {
   facts: [
     { k: 'Population', v: 'About 132 million (2024), the second largest in Africa', s: [0] },
-    { k: 'Location', v: 'Landlocked, in the Horn of Africa; borders six mostly fragile countries', s: [0] },
+    { k: 'Location', v: 'Landlocked, in the Horn of Africa; borders six countries: Eritrea, Djibouti, Somalia, Kenya, South Sudan and Sudan', s: [0, 17] },
     { k: 'HDI', v: '0.497 in 2023, 180th of 193 (low human development)', s: [3] },
     { k: 'Poverty falling', v: '30% in 2011 to 24% in 2016 (national poverty line, World Bank)', s: [2] },
     { k: 'Poverty rising', v: '33% in 2016 to 39% in 2021 (US$3 a day, World Bank); projected 43% in 2025', s: [14] },
@@ -13,7 +13,7 @@ GEO.cases['development-ethiopia'] = {
   ],
   parts: [
     { h: 'The reasons for its current level of development', items: [
-      { t: 'Location: Ethiopia is landlocked, so its trade must cross other countries to reach the sea, and it borders six mostly fragile countries (World Bank).', s: [0] },
+      { t: 'Location: Ethiopia is landlocked, so its trade must cross other countries to reach the sea, and it borders six countries: Eritrea, Djibouti, Somalia, Kenya, South Sudan and Sudan.', s: [0, 17] },
       { t: 'Population: about 132 million people (2024), the second largest in Africa, so services and jobs must grow fast just to keep up.', s: [0] },
       { t: 'Food insecurity: many rural households are vulnerable to food shortages and other shocks, which is why the Productive Safety Net Programme was set up in 2005 to replace an emergency-based public works scheme.', s: [4] },
       { t: 'Conflict: the war in northern Ethiopia, and the US suspension of Ethiopia’s trade preferences (AGOA) in 2022 that followed, hit its new factories and exports.', s: [9, 10] },
@@ -50,7 +50,7 @@ GEO.cases['development-ethiopia'] = {
       ['Level 1 (1–3 marks)', 'Simple statements about why the country is poor or what was done, with little or no detail about the place and no evaluation.'],
       ['0 marks', 'No creditable content.']
     ],
-    model: 'Ethiopia is an LIC with an HDI of 0.497 in 2023, 180th of 193 countries. It is landlocked, so its trade must cross other countries, and it borders six mostly fragile states. Its population of about 132 million is the second largest in Africa, so jobs and services must grow quickly. Many rural households are vulnerable to food shortages, and the war in northern Ethiopia damaged the economy. Ethiopia was one of the fastest-growing economies from 2004, and poverty at the national line fell from 30% in 2011 to 24% in 2016. The Productive Safety Net Programme, from 2005, gives poor households regular transfers, mostly in return for work on public works, reaching 7.7 million people in 2011; this is more sustainable than emergency aid because it builds resilience to crises. Industrial parks such as Hawassa employed about 35,000 people at their peak, and the Grand Ethiopian Renaissance Dam, opened in September 2025, can add up to 5,150 MW of renewable electricity, some for export. However, the strategies have been fragile. When the USA suspended Ethiopia’s trade preferences in 2022, close to 11,500 industrial-park jobs, many held by young women, were lost. The World Bank says poverty at US$3 a day rose from 33% in 2016 to 39% in 2021. In 2024 Ethiopia needed a US$3.4 billion IMF loan and floated the birr, which fell about 30% against the dollar. So the strategies cut poverty for a time, but conflict and shocks have reversed some gains, especially for the rural poor.'
+    model: 'Ethiopia is an LIC with an HDI of 0.497 in 2023, 180th of 193 countries. It is landlocked, so its trade must cross other countries, and it borders six countries. Its population of about 132 million is the second largest in Africa, so jobs and services must grow quickly. Many rural households are vulnerable to food shortages, and the war in northern Ethiopia damaged the economy. Ethiopia was one of the fastest-growing economies from 2004, and poverty at the national line fell from 30% in 2011 to 24% in 2016. The Productive Safety Net Programme, from 2005, gives poor households regular transfers, mostly in return for work on public works, reaching 7.7 million people in 2011; this is more sustainable than emergency aid because it builds resilience to crises. Industrial parks such as Hawassa employed about 35,000 people at their peak, and the Grand Ethiopian Renaissance Dam, opened in September 2025, can add up to 5,150 MW of renewable electricity, some for export. However, the strategies have been fragile. When the USA suspended Ethiopia’s trade preferences in 2022, close to 11,500 industrial-park jobs, many held by young women, were lost. The World Bank says poverty at US$3 a day rose from 33% in 2016 to 39% in 2021. In 2024 Ethiopia needed a US$3.4 billion IMF loan and floated the birr, which fell about 30% against the dollar. So the strategies cut poverty for a time, but conflict and shocks have reversed some gains, especially for the rural poor.'
   },
   sources: [
     { t: 'The World Bank in Ethiopia: overview', org: 'World Bank', url: 'https://www.worldbank.org/en/country/ethiopia/overview', date: '2026' },
@@ -69,7 +69,8 @@ GEO.cases['development-ethiopia'] = {
     { t: 'Ethiopia inaugurates 5,150 MW GERD and aims for regional power export leadership', org: 'Powerline', url: 'https://powerline.net.in/2025/09/18/ethiopia-inaugurates-5150-mw-gerd-and-aims-for-regional-power-export-leadership/', date: '2025-09' },
     { t: 'World Bank says Ethiopia’s poverty rate expected to climb to 43% in 2025, reversing years of progress', org: 'AllAfrica', url: 'https://allafrica.com/stories/202510130317.html', date: '2025-10' },
     { t: 'Ethiopia loses 11,500 jobs, 18 foreign companies following AGOA suspension', org: 'The Reporter (Ethiopia)', url: 'https://www.thereporterethiopia.com/43838/', date: '' },
-    { t: 'Job losses wreck livelihoods in Ethiopia’s garment industry', org: 'IndustriALL Global Union', url: 'https://www.industriall-union.org/job-losses-wreck-livelihoods-in-ethiopias-garment-industry', date: '' }
+    { t: 'Job losses wreck livelihoods in Ethiopia’s garment industry', org: 'IndustriALL Global Union', url: 'https://www.industriall-union.org/job-losses-wreck-livelihoods-in-ethiopias-garment-industry', date: '' },
+    { t: 'Which Countries Border Ethiopia?', org: 'WorldAtlas', url: 'https://www.worldatlas.com/articles/what-countries-border-ethiopia.html' }
   ],
-  checked: ''
+  checked: 'Checked 2026-12-13: 7 claims checked; "mostly fragile" neighbours removed (not found), the six neighbours named; 132 million (2024), PSNP 2005, 7.7 million in 318 districts (2011), IMF loan and 30% birr fall confirmed'
 };

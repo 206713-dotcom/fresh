@@ -15,7 +15,7 @@ GEO.cases['urban-kuala-lumpur'] = {
     { h: 'Causes of urban growth', items: [
       { t: '<b>Urbanisation across Malaysia.</b> The 2020 census found 75.1% of Malaysians lived in urban areas, up from 28.4% in 1970, so the share almost tripled in 50 years.', s: [0, 1] },
       { t: '<b>Internal migration.</b> The Department of Statistics (DOSM) says most migrants who move to the cities come to study in higher education or to find work in industry and services (the secondary and tertiary sectors).', s: [2] },
-      { t: '<b>Pull factor: wealth and jobs.</b> In 2023 Kuala Lumpur’s GDP per head was RM131,038, more than twice the national figure of RM54,612. Its economy, worth RM249.3 billion in 2023, is driven mainly by services.', s: [4, 5, 6] },
+      { t: '<b>Pull factor: wealth and jobs.</b> In 2023 Kuala Lumpur’s GDP per head was RM131,038, more than twice the national figure of RM54,612. Its economy is driven mainly by services.', s: [4, 5, 6] },
       { t: '<b>Growth spreading outwards.</b> The city has grown into the surrounding state of Selangor. In 2020 Petaling district, next to Kuala Lumpur, was the only district in Malaysia with more than 2 million people.', s: [3] }
     ] },
     { h: 'Challenges and opportunities brought about by urban growth', items: [
@@ -24,7 +24,7 @@ GEO.cases['urban-kuala-lumpur'] = {
       { t: '<b>Challenge: pressure on public housing.</b> In 2026 City Hall took action against 602 public housing and People’s Housing Programme (PPR) units for breaking tenancy rules, and 323 were vacated.', s: [10] },
       { t: '<b>Challenge: traffic and car use.</b> Only about a quarter of trips are made by public transport: The Sun reported a share of 25.9%, against a 13th Malaysia Plan target of 40% by 2030.', s: [16] },
       { t: '<b>Challenge: flash floods.</b> Heavy rain falls on concrete and roads, so more water runs off quickly into drains that are too small in some places. In 2026 the city said rainfall was more and more often going beyond what older drains were designed for.', s: [20] },
-      { t: '<b>Opportunity: jobs and high incomes.</b> Kuala Lumpur has the highest GDP per head in Malaysia (RM131,038 in 2023), and its services economy grew by 3.7% in 2023, giving jobs to people who move there.', s: [4, 5] },
+      { t: '<b>Opportunity: jobs and high incomes.</b> Kuala Lumpur has the highest GDP per head in Malaysia (RM131,038 in 2023), and its economy, mostly services, grew by 3.7% in 2023, faster than Malaysia’s 3.6%, giving jobs to people who move there.', s: [4, 25] },
       { t: '<b>Opportunity: education.</b> Many people move to the city for higher education, which builds a skilled workforce for the economy.', s: [2] }
     ] },
     { h: 'The strategies and techniques used to manage urban growth; including sustainable', items: [
@@ -83,7 +83,8 @@ GEO.cases['urban-kuala-lumpur'] = {
     { t: 'KL’s carbon neutral blueprint launched', org: 'The Star', url: 'https://www.thestar.com.my/metro/metro-news/2021/12/10/kls-carbon-neutral-blueprint-launched', date: '2021-12' },
     { t: 'Kuala Lumpur Climate Action Plan 2050', org: 'Kuala Lumpur City Hall (DBKL)', url: 'https://www.dbkl.gov.my/en/penerbitan-dan-laporan/kuala-lumpur-climate-action-plan-2050', date: '2021' },
     { t: 'Blocked drainage behind Sentul flash floods, says KL mayor', org: 'The Star', url: 'https://www.thestar.com.my/metro/metro-news/2026/11/29/blocked-drainage-behind-sentul-flash-floods-says-kl-mayor', date: '2026-11' },
-    { t: 'KL aims to reduce flood hotspots to 10 by year-end', org: 'New Straits Times', url: 'https://www.nst.com.my/amp/news/nation/2026/11/1581371/kl-aims-reduce-flood-hotspots-10-year-end', date: '2026-11' }
+    { t: 'KL aims to reduce flood hotspots to 10 by year-end', org: 'New Straits Times', url: 'https://www.nst.com.my/amp/news/nation/2026/11/1581371/kl-aims-reduce-flood-hotspots-10-year-end', date: '2026-11' },
+    { t: 'All states resilient with some exceeding GDP growth of 3.6% last year: DOSM', org: 'Business Today Malaysia', url: 'https://www.businesstoday.com.my/2024/07/02/all-states-resilient-with-some-exceeding-gdp-growth-of-3-6-last-year-dosm/', date: '2024-07' }
   ],
-  checked: ''
+  checked: 'Checked 2026-12-13: 7 claims checked; unsupported GDP total (RM249.3 billion) removed, 3.7% growth corrected from the services sector to the whole economy (new Business Today source); SMART Tunnel 9.7 km, Climate Action Plan (December 2021), 602 PPR units and Khazanah finding confirmed.'
 };

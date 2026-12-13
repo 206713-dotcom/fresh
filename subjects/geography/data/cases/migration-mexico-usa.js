@@ -14,7 +14,7 @@ GEO.cases['migration-mexico-usa'] = {
   parts: [
     { h: 'Push and pull factors of a named international migration (named to include the country of origin and destination country)', items: [
       { t: '<b>Push (Mexico):</b> rising cartel violence. In 2023 Reuters reported that violence was driving record numbers of Mexican families to the US border, for example from towns in Chiapas caught in a turf war between two of Mexico’s most powerful cartels.', s: [4] },
-      { t: '<b>Push:</b> in parts of Michoacán, such as Aguililla, organised crime has made life so unsafe that whole families have left; in 2025 the Catholic Church was writing letters to support residents’ future asylum claims in the USA.', s: [14] },
+      { t: '<b>Push:</b> in parts of Michoacán, such as Aguililla, organised crime has made life so unsafe that whole families have left, and the Catholic Church (the Diocese of Apatzingán) and local government wrote letters for residents to show US immigration authorities when claiming asylum.', s: [14] },
       { t: '<b>Pull (USA):</b> work. US farms rely on Mexican labour: the number of H-2A temporary farm-work visas more than quadrupled from about 74,000 in 2013 to about 310,000 in 2023, and in 2024 Mexicans received 90.6% of them.', s: [8, 9] },
       { t: '<b>Pull:</b> family and friends already there. Mexicans are the largest immigrant group in the USA (22% of all immigrants in 2024), most of them in California and Texas, so new migrants have networks to help them.', s: [0] },
       { t: '<b>Pull:</b> a short land journey. The two countries share a long border, so many migrants cross it by land, although it is dangerous.', s: [5] },
@@ -76,8 +76,8 @@ GEO.cases['migration-mexico-usa'] = {
     { t: 'Segob: más de 203 mil repatriados con ‘México te Abraza’', org: 'Vanguardia (Mexican Interior Ministry figures)', url: 'https://vanguardia.com.mx/noticias/mexico/segob-mas-de-203-mil-repatriados-con-mexico-te-abraza-GL20093005', date: '2026' },
     { t: 'México da apoyos de 2,000 pesos, chips de internet y afilia a IMSS a repatriados', org: 'Expansión Política', url: 'https://politica.expansion.mx/mexico/2025/05/09/mexico-da-apoyos-de-2-000-pesos-chips-de-internet-y-afilia-a-imss-a-repatriados', date: '2025-05' },
     { t: 'Trump is bringing back his ‘Remain in Mexico’ policy', org: 'NPR', url: 'https://www.npr.org/2025/01/20/g-s1-43814/trump-is-bringing-back-his-remain-in-mexico-policy', date: '2025-01' },
-    { t: 'Exodus from Aguililla', org: 'Mexico News Daily', url: 'https://mexiconewsdaily.com/news/exodus-from-aguililla/', date: '2025' },
+    { t: 'Exodus from Aguililla', org: 'Mexico News Daily', url: 'https://mexiconewsdaily.com/news/exodus-from-aguililla/', date: '' },
     { t: 'Sep 25 Border Brief', org: 'House Committee on Homeland Security', url: 'https://homeland.house.gov/wp-content/uploads/2025/11/Sep-25-Border-Brief.pdf', date: '2025-11' }
   ],
-  checked: 'Checked 2026-12-13: 24 claims checked; removed the unsourced 11.7 million peak, 4.3 million unauthorized Mexicans, 92% Mexican and 97% male H-2A shares and India remittance ranking; apprehensions given as about 237,500 (237,538–237,565); Segob repatriation total reworded to more than 203,000; added the House Homeland Security border brief.'
+  checked: 'Checked 2026-12-13: 24 claims checked; removed the unsourced 11.7 million peak, 4.3 million unauthorized Mexicans, 92% Mexican and 97% male H-2A shares and India remittance ranking; apprehensions given as about 237,500 (237,538–237,565); Segob repatriation total reworded to more than 203,000; added the House Homeland Security border brief.; leftovers checked 2026-12-13 (Reuters Chiapas and MPI claims confirmed; Aguililla letters kept without the unconfirmed 2025 date)'
 };

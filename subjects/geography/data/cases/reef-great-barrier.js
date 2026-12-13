@@ -7,7 +7,7 @@ GEO.cases['reef-great-barrier'] = {
     { k: 'Wildlife', v: 'About 1,625 species of fish; six of the world’s seven species of marine turtle', s: [2] },
     { k: 'World Heritage', v: 'Listed by UNESCO in 1981', s: [3] },
     { k: 'Value to Australia', v: 'A$6.4 billion and over 64,000 jobs a year (2015–16, Deloitte estimate)', s: [4] },
-    { k: 'Visitors', v: 'About 2 million a year (Reef Authority: more than 1.9 million)', s: [5] },
+    { k: 'Visitors', v: 'Millions a year (Reef Authority)', s: [0, 5] },
     { k: 'No-take green zones', v: 'Over 33% of the Marine Park since 2004 (under 5% before)', s: [6, 7] },
     { k: 'Coral cover, 2024 to 2025', v: 'Northern reef 39.8% to 30.0%; southern reef 38.9% to 26.9% (AIMS)', s: [8] }
   ],
@@ -16,7 +16,7 @@ GEO.cases['reef-great-barrier'] = {
       { t: 'It is the world’s largest coral reef system: about 2,300 km long, with about 3,000 reefs in a Marine Park of 344,400 km².', s: [0, 1] },
       { t: 'It is very rich in wildlife: about 1,625 species of fish, and six of the world’s seven species of marine turtle.', s: [2] },
       { t: 'It brings money and work to an HIC economy. Deloitte Access Economics estimated it added A$6.4 billion and over 64,000 jobs to Australia in 2015–16.', s: [4] },
-      { t: 'About 2 million tourists visit each year for diving, snorkelling and boat trips, which supports coastal towns in Queensland.', s: [5] },
+      { t: 'Millions of tourists visit each year for diving, snorkelling and boat trips, which supports coastal towns in Queensland.', s: [5] },
       { t: 'Deloitte valued the reef as an asset at A$56 billion, counting its iconic and social value as well as its use for tourism, fishing and recreation.', s: [4] },
       { t: 'It was made a World Heritage Site in 1981, so it is valued as heritage for the whole world, not only Australia.', s: [3] }
     ] },
@@ -31,7 +31,7 @@ GEO.cases['reef-great-barrier'] = {
     ] },
     { h: 'The strategies and techniques used to protect and manage the coral reef; including sustainable', items: [
       { t: '<b>Zoning (sustainable).</b> Since 1 July 2004, over 33% of the Marine Park has been no-take green zones, where fishing is banned; before, it was under 5%. Other zones still allow fishing and tourism, so the reef is used without being used up. AIMS says its monitoring has shown the benefits of no-take zones for protecting the Marine Park.', s: [6, 7] },
-      { t: '<b>Crown-of-thorns starfish control.</b> Divers inject the starfish with vinegar or bile salts. In 2024–25 the programme culled 73,881 starfish across 232 reefs. It protects coral on chosen high-value reefs, but it is slow, costly and cannot cover the whole reef.', s: [11] },
+      { t: '<b>Crown-of-thorns starfish control.</b> Divers inject the starfish with vinegar or bile salts. In 2024–25 the programme culled 73,881 starfish across 232 reefs (Reef Authority dashboard; one news report gave 234 reefs). It protects coral on chosen high-value reefs, but it is slow, costly and cannot cover the whole reef.', s: [11] },
       { t: '<b>Cutting farm run-off.</b> Under the Reef 2050 Water Quality Improvement Plan, farmers changed how they use fertiliser and manage land. The final report card on the 2025 targets (2023–2025, released August 2026) found that four of the five targets were missed: only about 54% of the nitrogen cut and 71% of the sediment cut aimed for had been made.', s: [10, 12] },
       { t: '<b>The Reef 2050 Plan.</b> Since 2015, the Australian and Queensland governments have managed the reef under one long-term plan. In 2022 the Australian Government committed A$1.2 billion to protect the reef up to 2030.', s: [13, 14] },
       { t: '<b>Users pay (sustainable).</b> Tourists on commercial trips pay an Environmental Management Charge for each day or part day in the Marine Park, collected by tour operators. The Reef Authority says all of it goes directly to managing the Marine Park.', s: [15] },
@@ -80,5 +80,5 @@ GEO.cases['reef-great-barrier'] = {
     { t: 'World Heritage Committee decision on the Great Barrier Reef', org: 'Great Barrier Reef Marine Park Authority', url: 'https://www.gbrmpa.gov.au/news/world-heritage-committee-decision-great-barrier-reef', date: '2026-07' },
     { t: 'Great Barrier Reef condition summary 2025–26', org: 'Australian Institute of Marine Science', url: 'https://aims.gov.au/monitoring-great-barrier-reef/gbr-condition-summary-2025-26', date: '2026-08' }
   ],
-  checked: 'Checked 2026-12-13: 38 claims checked; unsupported claim that the EMC funds about 20% of the Reef Authority removed, July 2026 UNESCO decision reworded to what sources say, 2025 water quality result reworded (four of five targets missed), AIMS 2025–26 survey added, report card source title corrected.'
+  checked: 'Checked 2026-12-13: 38 claims checked; unsupported claim that the EMC funds about 20% of the Reef Authority removed, July 2026 UNESCO decision reworded to what sources say, 2025 water quality result reworded (four of five targets missed), AIMS 2025–26 survey added, report card source title corrected; leftovers checked 2026-12-13'
 };
