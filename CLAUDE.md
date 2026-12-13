@@ -92,6 +92,12 @@ Keep chemistry and biology terms in English.
 - Report a mistake sits on practice questions, exam-style questions and lectures (the Physics contact form); Activity has Keep your progress (`wl-` and `tw-` keys).
 - A study runs in the browser (`WL.ab` in js/v6.js, key `wl-ab`): each browser is put at random in group A (Think first before lectures) or B (only after them), compared on the concept checks answered after lectures. Activity shows the group and an anonymous code (`TW1-<group>-<topics>-<right>-<asked>`) a student can send a teacher; group B can leave the study. Nothing is collected by the site.
 
+### Geography (subjects/geography)
+- Cambridge IGCSE Geography 0460 for 2027–2029 (asked for by Linze, December 2026): notes for every point of the ten topics, and three case studies to choose from for each of the syllabus's sixteen detailed specific examples (48), saved as the student's choice in `geo-mine`. The school will say which examples it teaches; those can become the defaults.
+- Content is data: data/index.js (topics, examples, case list), data/topics/t<n>.js, data/cases/<id>.js. The format is at the top of tools/check.js; run `node subjects/geography/tools/check.js --final` before pushing.
+- Accuracy comes first (the owner's words: "extremely accurate"): every case-study fact cites a source from a search, checked a second time by a separate pass (`checked`). Leave out what cannot be sourced.
+- subjects/geography.html forwards to the site. The Planner links sessions to sections (`#t/<n>/<ref>`) and ticks from the quick questions (`geo-q`).
+
 ### Biology
 - Follows the school's GIS Biology Google Site curriculum, by Year 9/10/11 and Term 1/2/3, to Cambridge IGCSE mark-scheme standard.
 
