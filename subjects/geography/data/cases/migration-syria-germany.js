@@ -78,7 +78,7 @@ GEO.cases['migration-syria-germany'] = {
     { t: 'Job-BSK: Tailored Language Acquisition in the Workplace', org: 'Federal Office for Migration and Refugees (BAMF), Germany', url: 'https://www.bamf.de/EN/Themen/Integration/ZugewanderteTeilnehmende/JobBSK/job-bsk-node.html', date: '2024' },
     { t: 'EU-Turkey statement, 18 March 2016', org: 'European Council', url: 'https://www.consilium.europa.eu/en/press/press-releases/2016/03/18/eu-turkey-statement/', date: '2016-03' },
     { t: 'First Report on the progress made in the implementation of the EU-Turkey Statement, COM(2016) 231', org: 'European Commission', url: 'https://old.parliament.bg/pub/ECD/223503COM_2016_231_EN_ACTE_f.pdf', date: '2016-04' },
-    { t: 'Deutschland: Verwaltungs- und Infrastrukturkrise', org: 'Federal Agency for Civic Education (bpb), Germany', url: 'https://www.bpb.de/themen/migration-integration/kurzdossiers/217376/deutschland-verwaltungs-und-infrastrukturkrise/', date: '2015' }
+    { t: 'Deutschland: Verwaltungs- und Infrastrukturkrise', org: 'Federal Agency for Civic Education (bpb), Germany', url: 'https://www.bpb.de/themen/migration-integration/kurzdossiers/217376/deutschland-verwaltungs-und-infrastrukturkrise/', date: '' }
   ],
   checked: ''
 };
