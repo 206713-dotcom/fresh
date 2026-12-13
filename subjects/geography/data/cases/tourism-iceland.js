@@ -1,27 +1,24 @@
 // Case study: tourism in Iceland (9.3.5), 2010 to today.
 GEO.cases['tourism-iceland'] = {
   facts: [
-    { k: 'Foreign visitors', v: 'Just under 2.3 million overnight visitors in 2024; about 2.25–2.27 million in 2025 (sources differ)', s: [0, 4, 20] },
+    { k: 'Foreign visitors', v: 'About 2.3 million overnight visitors in 2024; about 2.25–2.27 million in 2025 (sources differ)', s: [0, 4, 13, 20] },
     { k: 'Before the boom', v: 'About 488,000–495,000 foreign visitors in 2010 (sources differ), the year Eyjafjallajökull erupted', s: [2, 21] },
-    { k: 'Fast growth', v: 'Visitors rose about 40% to 1.8 million in 2016 (IMF)', s: [1] },
     { k: 'Hub airport', v: 'Keflavík Airport handled about 8.3 million passengers in 2024, about 2.58 million of them changing planes', s: [6, 22] },
     { k: 'Share of GDP', v: 'About 8–9%: 8.7% in 2024 (OECD); Statistics Iceland’s latest release gives 8.2% for 2024 and 8.8% for 2025 (preliminary)', s: [4, 3] },
     { k: 'Jobs', v: 'Tourism directly gave 15.8% of all jobs in 2024 (OECD average 6.3%)', s: [4] },
     { k: 'Exports', v: 'Tourism was 45.6% of service exports in 2024', s: [4] },
-    { k: 'Spending', v: 'Foreign tourists spent about ISK 621 billion (about US$4.9 billion) in 2024, up 9% on 2023', s: [13] }
+    { k: 'Spending', v: 'Revenue from foreign tourists was about ISK 621 billion (about US$4.9 billion) in 2024: 621.4 billion, against 603.5 billion in 2023 (Statistics Iceland)', s: [13, 24] }
   ],
   parts: [
     { h: 'Reasons for the growth of tourism', items: [
       { t: 'Foreign visitor numbers grew from about 488,000 in 2010 to about 566,000 in 2011, about 77,000 more (American Marketing Association).', s: [21, 2] },
       { t: 'The 2010 Eyjafjallajökull eruption put Iceland in the world news. The tourism industry used the attention for the <b>Inspired by Iceland</b> campaign, which the government said was partly responsible for the rise in tourists and revenue.', s: [2, 5] },
-      { t: 'Growth was very fast: the IMF reported that foreign visitors rose about 40% to 1.8 million in 2016, which it called a tourism “eruption”.', s: [1] },
       { t: 'Physical attractions: volcanoes, glaciers, waterfalls, geysers and the aurora. The Tourist Board’s 2025 survey of departing visitors found that nature still draws visitors as before.', s: [14] },
-      { t: 'Accessibility: Keflavík Airport is a transatlantic hub. In 2024 about 2.58 million passengers changed planes there, which makes a short stopover in Iceland easy to add.', s: [6, 22] },
-      { t: 'Social media and films raised Iceland’s profile; filming of Game of Thrones in Iceland added to interest in the country.', s: [12] }
+      { t: 'Accessibility: Keflavík Airport is a transatlantic hub. In 2024 about 2.58 million passengers changed planes there, which makes a short stopover in Iceland easy to add.', s: [6, 22] }
     ] },
     { h: 'The benefits and problems caused by tourism', items: [
       { t: '<b>Economic benefit:</b> the OECD puts tourism at 8.7% of GDP in 2024 (Statistics Iceland’s latest estimate is 8.2%) and at 45.6% of service exports, so it brings in a large share of the country’s foreign earnings.', s: [4, 3] },
-      { t: '<b>Jobs:</b> tourism directly gave 15.8% of all jobs in 2024, far above the OECD average of 6.3%. Foreign tourists spent about ISK 621 billion that year.', s: [4, 13] },
+      { t: '<b>Jobs:</b> tourism directly gave 15.8% of all jobs in 2024, far above the OECD average of 6.3%. Revenue from foreign tourists was about ISK 621 billion that year.', s: [4, 13, 24] },
       { t: '<b>Environmental problem:</b> trampling damaged vegetation at Fjaðrárgljúfur canyon, whose visitors were reported (by The Telegraph) to have risen from about 150,000 in 2017 to 282,000 in 2018 after it featured in Justin Bieber’s 2015 music video. The Environment Agency closed it to the public in March 2019.', s: [7, 8, 23] },
       { t: '<b>Crowding:</b> the OECD says the government’s concern is uneven distribution: some sites are overcrowded while others could take more visitors.', s: [4] },
       { t: '<b>Social problem, housing:</b> many flats in Reykjavík were let to tourists. In November 2023 about 3,400 apartments were approved for short-term letting, double the pre-pandemic record, adding to rising house prices.', s: [9, 10] },
@@ -31,13 +28,13 @@ GEO.cases['tourism-iceland'] = {
       { t: '<b>Tourism Policy and Action Plan until 2030</b>, the government’s main plan: it aims to make Iceland a leading sustainable destination and to spread visitors more evenly around the country.', s: [4] },
       { t: '<b>Tourist Site Protection Fund</b> (set up in 2011): grants pay for long-lasting paths, viewing platforms, toilets and parking so that busy sites are protected and visitors are spread out. For 2026 it gave grants to 18 projects, the largest for footpaths on Eldfell in the Westman Islands. It is sustainable because it protects fragile ground while still letting people visit.', s: [15, 16] },
       { t: '<b>Closing damaged sites:</b> the Environment Agency closed Fjaðrárgljúfur in March 2019 to let the trampled ground recover. It protects the canyon, but it only moves visitors elsewhere.', s: [7, 8, 23] },
-      { t: '<b>Visitor taxes:</b> the accommodation tax was brought back in 2024, and from 2025 cruise passengers pay a daily infrastructure fee. The money is meant to help pay for the costs tourists create, and a fee at publicly owned nature sites is planned.', s: [4, 11, 17, 18] },
-      { t: 'Evaluation of the cruise fee: the cruise industry reported that the new taxes were pushing cruise ships away from Iceland, a loss of income for port towns even if it eases crowding.', s: [19] },
+      { t: '<b>Visitor taxes:</b> Skift reported that Iceland brought back tourism taxes for 2024, including the accommodation tax, and from 1 January 2025 cruise passengers pay an infrastructure fee of ISK 2,500 for each 24 hours. The money is meant to help pay for the costs tourists create, and a fee at publicly owned nature sites is planned.', s: [4, 11, 17, 18, 25] },
+      { t: 'Evaluation of the cruise fee: the cruise industry reported that the new fee led to cancelled port calls in 2025 and was pushing cruise ships away from Iceland, a loss of income for port towns even if it eases crowding.', s: [19, 25] },
       { t: '<b>Limits on short-term lets:</b> homeowners may let their home to tourists for at most 90 days and ISK 2 million a year, and businesses may no longer let flats classed as homes on sites such as Airbnb. This protects housing for local people, though it reduces cheap beds for visitors.', s: [9, 10] }
     ] }
   ],
   recall: [
-    { q: 'About how many foreign overnight visitors came to Iceland in 2024?', a: 'Just under 2.3 million.', s: [0] },
+    { q: 'About how many foreign overnight visitors came to Iceland in 2024?', a: 'About 2.3 million.', s: [0] },
     { q: 'About how many foreign visitors came in 2010?', a: 'About 488,000–495,000 (sources differ), under half a million.', s: [2, 21] },
     { q: 'What share of Iceland’s GDP was tourism in 2024?', a: '8.7% (OECD); Statistics Iceland’s latest estimate is 8.2%.', s: [4, 3] },
     { q: 'What share of all jobs did tourism directly provide in 2024?', a: '15.8%.', s: [4] },
@@ -55,7 +52,7 @@ GEO.cases['tourism-iceland'] = {
       ['Level 1 (1–3 marks)', 'Simple statements such as “tourism creates jobs” or “tourists damage the environment”. Little or no place-specific detail.'],
       ['0 marks', 'No creditable content.']
     ],
-    model: 'Iceland received just under 2.3 million foreign overnight visitors in 2024, up from under 500,000 in 2010. The benefits are mainly economic. The OECD puts tourism at 8.7% of GDP and 45.6% of service exports in 2024, and it directly gave 15.8% of all jobs, far above the OECD average of 6.3%. Foreign tourists spent about ISK 621 billion that year, helping people in rural areas as well as Reykjavík. There are problems too. At Fjaðrárgljúfur canyon, visitors rose from about 150,000 to 282,000 between 2017 and 2018, and trampling damaged the vegetation, so it was closed in 2019. Some sites are overcrowded while others get few visitors. In Reykjavík, about 3,400 flats were approved for short-term letting in 2023, adding to rising house prices for local people. To manage tourism sustainably, the Tourist Site Protection Fund, set up in 2011, pays for paths, platforms and toilets; in 2026 it funded 18 projects. This is sustainable because it protects fragile land while still letting people visit, but building cannot keep up everywhere. Closing Fjaðrárgljúfur let the plants recover, but it simply pushed visitors to other sites. The accommodation tax returned in 2024 and cruise passengers have paid a daily fee since 2025, so tourists help pay for the damage, but the cruise industry says the fees are driving ships away, which hurts port towns. Limits on Airbnb lets protect homes for residents. Overall the strategies protect the most fragile places, but spreading visitors evenly and keeping benefits for local people remain hard.'
+    model: 'Iceland received about 2.3 million foreign overnight visitors in 2024, up from under 500,000 in 2010. The benefits are mainly economic. The OECD puts tourism at 8.7% of GDP and 45.6% of service exports in 2024, and it directly gave 15.8% of all jobs, far above the OECD average of 6.3%. Revenue from foreign tourists was about ISK 621 billion that year, helping people in rural areas as well as Reykjavík. There are problems too. At Fjaðrárgljúfur canyon, visitors rose from about 150,000 to 282,000 between 2017 and 2018, and trampling damaged the vegetation, so it was closed in 2019. Some sites are overcrowded while others get few visitors. In Reykjavík, about 3,400 flats were approved for short-term letting in 2023, adding to rising house prices for local people. To manage tourism sustainably, the Tourist Site Protection Fund, set up in 2011, pays for paths, platforms and toilets; in 2026 it funded 18 projects. This is sustainable because it protects fragile land while still letting people visit, but building cannot keep up everywhere. Closing Fjaðrárgljúfur let the plants recover, but it simply pushed visitors to other sites. The accommodation tax returned in 2024 and cruise passengers have paid a daily fee since 2025, so tourists help pay for the damage, but the cruise industry says the fees are driving ships away, which hurts port towns. Limits on Airbnb lets protect homes for residents. Overall the strategies protect the most fragile places, but spreading visitors evenly and keeping benefits for local people remain hard.'
   },
   sources: [
     { t: 'Numbers of foreign visitors', org: 'Icelandic Tourist Board (Ferðamálastofa)', url: 'https://www.ferdamalastofa.is/en/recearch-and-statistics/numbers-of-foreign-visitors', date: '2025' },
@@ -81,7 +78,9 @@ GEO.cases['tourism-iceland'] = {
     { t: 'Forecast for 2026', org: 'Keflavík Airport (Isavia)', url: 'https://www.kefairport.com/news/forecast-for-2026', date: '' },
     { t: 'How Iceland rode a social wave to tourism success', org: 'American Marketing Association', url: 'https://www.ama.org/marketing-news/how-iceland-rode-a-social-wave-to-tourism-success/', date: '' },
     { t: 'Keflavik Airport welcomes 8.3 million passengers in 2024, sees transit growth', org: 'Aviation24.be', url: 'https://www.aviation24.be/airports/keflavik-airport-kef/keflavik-airport-welcomes-8-3-million-passengers-in-2024-sees-transit-growth/amp/', date: '2025' },
-    { t: 'Justin Bieber blamed for tourism boom at Iceland canyon, now closed to visitors', org: 'Fox News', url: 'https://foxnews.com/travel/justin-bieber-blamed-for-tourism-boom-at-iceland-canyon.amp', date: '2019' }
+    { t: 'Justin Bieber blamed for tourism boom at Iceland canyon, now closed to visitors', org: 'Fox News', url: 'https://foxnews.com/travel/justin-bieber-blamed-for-tourism-boom-at-iceland-canyon.amp', date: '2019' },
+    { t: 'Tourism short-term indicators in March 2025 (news release, 20 March 2025)', org: 'Statistics Iceland', url: 'https://old.statice.is/publications/news-archive/tourism/tourism-short-term-indicators-in-march-2025/', date: '2025-03' },
+    { t: 'New $18 Infrastructure Fee leads to cruise cancellations in Iceland', org: 'CruiseMapper', url: 'https://www.cruisemapper.com/news/14364-infrastructure-fee-leads-cruise-cancellations-iceland', date: '2025' }
   ],
-  checked: ''
+  checked: 'Checked 2026-12-13: 6 leftover claims checked; 2024 visitors given as about 2.3 million and ISK 621 billion as Statistics Iceland’s revenue figure (the 9% rise dropped: 603.5 to 621.4 billion is about 3%); cruise fee (ISK 2,500 per 24 hours from 1 January 2025) and its cancellations confirmed; accommodation tax attributed to Skift; IMF 40% to 1.8 million and Game of Thrones removed as not searched.'
 };
