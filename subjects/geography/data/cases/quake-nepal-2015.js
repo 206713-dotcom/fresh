@@ -87,5 +87,5 @@ GEO.cases['quake-nepal-2015'] = {
     { t: 'Schools saved and lessons learned in the Nepal earthquake', org: 'PreventionWeb (UNDRR)', url: 'https://www.preventionweb.net/news/schools-saved-and-lessons-learned-nepal-earthquake', date: '' },
     { t: 'Nepal Country Results Brief', org: 'World Bank', url: 'https://www.worldbank.org/en/country/nepal/brief/nepal-country-results-brief', date: '' }
   ],
-  checked: ''
+  checked: 'Checked 2026-12-13: 34 claims checked; deaths corrected to over 8,790 (PDNA) / 8,896 (IFRC) and injuries to about 22,300; $22.4m dated to 8 May; classrooms, poverty and China pledge figures corrected; unsupported NSET claim removed; 3 sources added, 1 replaced.'
 };

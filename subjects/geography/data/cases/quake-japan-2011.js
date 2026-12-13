@@ -4,8 +4,8 @@ GEO.cases['quake-japan-2011'] = {
     { k: 'Date', v: '11 March 2011, 14:46 local time (05:46 UTC)', s: [0] },
     { k: 'Magnitude', v: '9.0 at first; the USGS raised it to 9.1 in 2016', s: [0] },
     { k: 'Plate boundary', v: 'Pacific plate subducting under the North American (Okhotsk) plate at the Japan Trench', s: [0, 1] },
-    { k: 'Deaths', v: '15,901 confirmed dead (National Police Agency, March 2026)', s: [26] },
-    { k: 'Missing', v: '2,519 still missing in March 2026', s: [3, 26] },
+    { k: 'Deaths', v: '15,901 confirmed dead (National Police Agency, March 2026)', s: [25] },
+    { k: 'Missing', v: '2,519 still missing in March 2026', s: [3, 25] },
     { k: 'Tsunami', v: 'flooded about 561 km² of coast; highest run-up about 40 m', s: [11, 12] },
     { k: 'Houses', v: 'about 122,000 completely destroyed (Fire and Disaster Management Agency, March 2023)', s: [4] },
     { k: 'Evacuees', v: 'about 470,000 just after the disaster; about 42,000 still by January 2021', s: [4, 6] },
@@ -16,7 +16,7 @@ GEO.cases['quake-japan-2011'] = {
       { t: '<b>Cause:</b> off north-east Japan the Pacific plate moves west at about 8 cm a year and sinks under the plate that northern Japan sits on (part of the North American plate, sometimes called the Okhotsk plate) at the Japan Trench. The USGS says the earthquake was caused by shallow thrust faulting on this subduction zone boundary.', s: [0, 1] },
       { t: 'The earthquake struck at 14:46 on 11 March 2011 off the Tōhoku coast. Its magnitude was first given as 9.0; the USGS later revised it to 9.1.', s: [0, 7] },
       { t: '<b>Tsunami:</b> the seabed movement caused a tsunami that flooded about 561 km² of the Pacific coast. The highest measured run-up was about 40 m. Most deaths were from the tsunami, not the shaking: over 90% of confirmed dead in Iwate, Miyagi and Fukushima drowned.', s: [8, 11, 12] },
-      { t: '<b>Social:</b> 15,901 people were confirmed dead and 2,519 were still missing in March 2026. About 65% of victims of known age were aged 60 or over; older people were less able to escape the tsunami in time.', s: [3, 8, 26] },
+      { t: '<b>Social:</b> 15,901 people were confirmed dead and 2,519 were still missing in March 2026. About 65% of victims of known age were aged 60 or over; older people were less able to escape the tsunami in time.', s: [3, 8, 25] },
       { t: '<b>Homes:</b> about 122,000 houses were completely destroyed. About 470,000 people had to leave their homes just after the disaster, and about 42,000 were still evacuees ten years later.', s: [4, 6] },
       { t: '<b>Nuclear accident:</b> a tsunami of about 14–15 m went over the 5.7 m sea wall at the Fukushima Daiichi nuclear power station and cut power and cooling. The cores of three reactors melted, and people within 20 km were evacuated.', s: [13, 14] },
       { t: '<b>Economic:</b> the Cabinet Office estimated direct damage at about 16.9 trillion yen (about $154 billion), with 10.4 trillion yen of damage to buildings. This does not include the cost of the nuclear accident.', s: [5] }
@@ -40,7 +40,7 @@ GEO.cases['quake-japan-2011'] = {
   recall: [
     { q: 'What was the magnitude of the Tōhoku earthquake (USGS, now)?', a: '9.1 (first given as 9.0)', s: [0] },
     { q: 'Which plate subducts at the Japan Trench?', a: 'The Pacific plate', s: [0] },
-    { q: 'How many people were confirmed dead?', a: '15,901 (National Police Agency, March 2026)', s: [26] },
+    { q: 'How many people were confirmed dead?', a: '15,901 (National Police Agency, March 2026)', s: [25] },
     { q: 'What share of confirmed dead in Iwate, Miyagi and Fukushima drowned?', a: 'Over 90%', s: [8] },
     { q: 'How many people were evacuated just after the disaster?', a: 'About 470,000', s: [4, 6] },
     { q: 'What was the direct damage estimated by the Cabinet Office in June 2011?', a: 'About 16.9 trillion yen (about $154 billion)', s: [5] },
@@ -86,5 +86,5 @@ GEO.cases['quake-japan-2011'] = {
     { t: 'Journal of Japan Society of Civil Engineers, Ser. B2 (Coastal Engineering), Vol. 68 No. 2: paper by Yoneyama, Mori and Miwa on the Kamaishi offshore breakwater in the 2011 tsunami', org: 'Japan Society of Civil Engineers (J-STAGE)', url: 'https://www.jstage.jst.go.jp/article/kaigan/68/2/68_I_156/_article', date: '2012' },
     { t: 'Fukushima and Tohoku reflect on recovery 15 years after nuclear plant disaster', org: 'Euronews', url: 'https://www.euronews.com/2026/03/11/fukushima-and-tohoku-reflect-on-recovery-15-years-after-nuclear-plant-disaster', date: '2026-03' }
   ],
-  checked: ''
+  checked: 'Checked 2026-12-13: 32 claims checked; deaths updated to 15,901 (NPA, March 2026); Shinkansen test-train derailment noted; Kamaishi survival rate and breakwater wording corrected; unverified Kamaishi toll removed; ICCE source replaced with Euronews.'
 };

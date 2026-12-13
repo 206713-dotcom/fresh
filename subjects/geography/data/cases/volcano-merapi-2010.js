@@ -81,5 +81,5 @@ GEO.cases['volcano-merapi-2010'] = {
     { t: 'Merapi eruptions dispel myths', org: 'The Jakarta Post', url: 'https://www.thejakartapost.com/news/2010/11/16/merapi-eruptions-dispel-myths', date: '2010-11' },
     { t: 'ASIA/INDONESIA – Thousands of displaced people six months after the eruption of the volcano Merapi', org: 'Agenzia Fides', url: 'https://fides.org/en/news/28832-ASIA_INDONESIA_Thousands_of_displaced_people_six_months_after_the_eruption_of_the_volcano_Merapi', date: '2011-04' }
   ],
-  checked: ''
+  checked: 'Checked 2026-12-13: 33 claims checked; death toll range corrected to 341–nearly 400 (unsupported 322 removed); evacuees to nearly 350,000; 20 km zone dated 4 November; unsupported flight, 40,000, 2,500-family and 136,585 figures removed; displaced report attributed to JRS; 3 sources added.'
 };
