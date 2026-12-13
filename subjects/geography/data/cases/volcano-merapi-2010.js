@@ -1,0 +1,83 @@
+// Case study: the eruption of Mount Merapi, Java, Indonesia, October–November 2010 (4.4.4 A volcanic eruption)
+GEO.cases['volcano-merapi-2010'] = {
+  facts: [
+    { k: 'Dates', v: 'first explosive eruption 26 October 2010; largest eruption on the night of 4–5 November 2010', s: [0, 3] },
+    { k: 'Size', v: 'VEI 4; ash column up to about 17 km high; the largest eruption of Merapi since 1872', s: [0, 2, 3] },
+    { k: 'Plate setting', v: 'convergent (destructive) boundary: the Australian plate sinks beneath the Sunda (Eurasian) plate at about 6 cm a year', s: [12] },
+    { k: 'Pyroclastic flows', v: 'reached about 15–16 km from the summit, down the Gendol valley', s: [0, 3] },
+    { k: 'Deaths', v: 'reports range from 322 to 386 (322 in an April 2011 UN update, 341 in USGS reports, 386 in a January 2011 IRIN report); the official toll rose through November 2010', s: [1, 4, 5] },
+    { k: 'People evacuated', v: 'about 350,000–400,000 at the peak (USGS)', s: [1, 2] },
+    { k: 'Cost', v: 'Rp 4.23 trillion (about $467 million) of damage and losses for 26 October–5 November (BNPB and Bappenas); later estimates of Rp 5–7.1 trillion', s: [6, 7, 8] },
+    { k: 'Lives saved', v: 'an estimated 10,000–20,000 by timely warnings and evacuations (USGS)', s: [1, 2] }
+  ],
+  parts: [
+    { h: 'The causes and impacts of an eruption of a named volcano', items: [
+      { t: '<b>Cause:</b> Merapi lies on Java, above a destructive plate boundary where the Australian plate sinks beneath the Sunda plate (part of the Eurasian plate) at about 6 cm a year. The sinking plate melts, and the magma rises to feed Indonesia’s volcanoes.', s: [12] },
+      { t: '<b>The eruption:</b> Merapi’s first explosive eruption came on 26 October 2010 and the largest on the night of 4–5 November. Scientists rated it VEI 4, with an ash column up to about 17 km high. It was the volcano’s largest and most explosive eruption since 1872.', s: [0, 2, 3] },
+      { t: '<b>Pyroclastic flows</b> were the main killer. On 26 October a flow destroyed the village of Kinahrejo, killing over 40 people, including Mbah Maridjan, the spiritual guardian of the volcano, who had refused to leave. On 5 November flows ran about 15–16 km down the Gendol valley.', s: [0, 3, 9] },
+      { t: '<b>Social:</b> reports of the death toll range from 322 to 386, depending on the source and date (341 in USGS reports; 386 in a January 2011 IRIN report). About 350,000–400,000 people were evacuated at the peak, and more than 2,000 homes were destroyed.', s: [1, 4, 5] },
+      { t: '<b>Economic:</b> Indonesia’s disaster agency (BNPB) and planning ministry (Bappenas) put damage and losses for 26 October–5 November at Rp 4.23 trillion (about $467 million), with housing the worst-hit sector and Sleman, Magelang, Boyolali and Klaten the worst-hit districts. BNPB later estimated Rp 7.1 trillion, counting disrupted business.', s: [7, 8] },
+      { t: '<b>Transport:</b> ash closed airports and led to hundreds of international flights to and from Indonesia being cancelled.', s: [1] },
+      { t: '<b>Long term – lahars:</b> heavy rain turned the ash and rock left on the slopes into lahars (volcanic mudflows) for months afterwards. In January 2011 lahars flooded villages in Magelang district and displaced hundreds of people, and the sabo dams built to catch them were already full of volcanic material.', s: [4, 11] }
+    ] },
+    { h: 'The responses to the volcanic eruption', items: [
+      { t: '<b>Warning:</b> Indonesia’s volcano agency (CVGHM) raised the alert to its highest level shortly before the first eruption on 26 October, and about 40,000 people living within 10 km of the summit were told to leave.', s: [0] },
+      { t: '<b>Widening the zone:</b> as the eruption grew, the exclusion zone was widened to 15 km on 3 November and to 20 km on 5 November, hours before the largest flows. The USGS estimates these timely warnings saved 10,000–20,000 lives.', s: [0, 1, 2] },
+      { t: '<b>Evacuation:</b> about 350,000–400,000 people moved to shelters outside the danger zone. By April 2011 a UN update still counted 136,585 people displaced.', s: [1, 2, 5] },
+      { t: '<b>Assessment:</b> BNPB, Bappenas, the World Bank and UNDP measured the damage and losses together in November–December 2010, so that the government could plan rebuilding.', s: [6, 7] },
+      { t: '<b>Rebuilding:</b> the government used the community-based REKOMPAK model from the rebuilding after the 2006 Java earthquake. The Java Reconstruction Fund put its remaining $3.5 million into REKOMPAK for the Merapi recovery.', s: [10] },
+      { t: '<b>Evaluation:</b> the warnings and evacuation saved many thousands of lives, but some who refused to leave, such as Mbah Maridjan, were killed. Six months on, the UN reported that many families were still unable to rebuild their homes.', s: [1, 5, 9] }
+    ] },
+    { h: 'The strategies and techniques used to manage the impacts of volcanic eruptions', items: [
+      { t: '<b>Monitoring and prediction:</b> CVGHM monitored the volcano, helped by the USGS Volcano Disaster Assistance Program, and satellite radar tracked how fast the lava dome was growing. This let scientists forecast the size of each phase, not just that an eruption was coming.', s: [0, 2, 3] },
+      { t: '<b>Alert levels and exclusion zones:</b> a clear alert system and zones measured from the summit (10, 15, then 20 km) told people exactly when and how far to move. This was the most successful strategy in 2010.', s: [0, 1] },
+      { t: '<b>Hazard zoning (sustainable):</b> Merapi’s slopes are mapped into three hazard zones (KRB I–III), and no one may live in the most dangerous, KRB III. This is sustainable because it removes homes from the path of future pyroclastic flows for good, instead of rebuilding them to be destroyed again.', s: [13] },
+      { t: '<b>Resettlement to safer ground (sustainable):</b> families from destroyed villages were moved to permanent settlements (huntap); in Cangkringan alone, 15 sites with 1,596 houses were built. Communities planned and built them through REKOMPAK, which makes them more likely to be kept up and used. By 2013 about 2,500 families had moved to relocation sites.', s: [10, 14, 15] },
+      { t: '<b>Evaluation of resettlement:</b> it keeps people out of the deadliest zone, but farmers who lost crops and livestock struggled to find new work, and many still own land higher up the slopes. In 2012 hundreds of families in three villages on the southern slopes asked not to be forced to move, and a UGM survey found about 91% of displaced people wanted to live near the slopes again.', s: [15, 16, 17] },
+      { t: '<b>Sabo dams:</b> concrete dams across river valleys trap lahar material. In 2010–11 many were filled by the huge volume of ash and rock, so lahars overtopped them; the dams must be dug out after every large eruption.', s: [11] },
+      { t: '<b>Overall:</b> monitoring, warnings and evacuation worked best, saving an estimated 10,000–20,000 lives, yet over 300 people still died, including some who refused to leave. Long-term strategies (zoning, resettlement, sabo dams) have been harder, because they clash with how people on the slopes earn a living.', s: [1, 9, 15, 16] }
+    ] }
+  ],
+  recall: [
+    { q: 'Which plate sinks beneath Java?', a: 'The Australian (Indo-Australian) plate, beneath the Sunda (Eurasian) plate', s: [12] },
+    { q: 'When was the largest eruption of 2010?', a: 'The night of 4–5 November 2010', s: [0, 3] },
+    { q: 'What was the eruption’s VEI?', a: 'VEI 4', s: [3] },
+    { q: 'How many people died?', a: 'Reports range from 322 to 386 (USGS: 341)', s: [1, 4, 5] },
+    { q: 'How many people were evacuated?', a: 'About 350,000–400,000', s: [1, 2] },
+    { q: 'How far was the exclusion zone widened on 5 November?', a: '20 km from the summit', s: [0] },
+    { q: 'How many lives does the USGS estimate the warnings saved?', a: '10,000–20,000', s: [1, 2] },
+    { q: 'What did BNPB and Bappenas put the damage and losses at?', a: 'Rp 4.23 trillion (about $467 million)', s: [7] }
+  ],
+  exam: {
+    q: 'For a named example of a volcanic eruption, describe its causes and impacts and evaluate the strategies used to manage its impacts. [7]',
+    m: 7,
+    levels: [
+      ['Level 3 (6–7 marks)', 'Clear cause linked to the plate boundary, detailed social, economic and environmental impacts with place-specific figures, and an evaluation of the strategies that says what worked, what did not and for whom. The example is named and located.'],
+      ['Level 2 (4–5 marks)', 'Developed points about the cause, impacts or strategies with some place detail, but limited evaluation.'],
+      ['Level 1 (1–3 marks)', 'Simple statements (lava came out, people were evacuated) that could be about any volcano.'],
+      ['0 marks', 'No creditable content.']
+    ],
+    model: 'Mount Merapi, on Java in Indonesia, erupted from 26 October to November 2010. Java lies on a destructive plate boundary where the Australian plate sinks beneath the Sunda plate at about 6 cm a year; the sinking plate melts and the magma rises. The largest eruption, on 4–5 November, was VEI 4 with an ash column about 17 km high, Merapi’s biggest since 1872. Pyroclastic flows ran 15–16 km down the Gendol valley. On 26 October a flow destroyed the village of Kinahrejo, killing over 40 people. Reports of the total death toll range from 322 to 386, about 350,000–400,000 people were evacuated and over 2,000 homes were destroyed. Damage and losses were put at Rp 4.23 trillion (about $467 million), mostly to housing, and ash cancelled hundreds of flights. For months afterwards, lahars flooded villages in Magelang. The most successful strategy was monitoring and warning: the alert was raised to the highest level the day before the first eruption, and the exclusion zone was widened from 10 km to 20 km on 5 November, hours before the largest flows. The USGS estimates this saved 10,000–20,000 lives, so it worked well. However, some people who refused to leave were killed. Sabo dams were less successful, as they filled with ash and rock and lahars overtopped them. In the long term, banning homes in the highest hazard zone and resettling families in permanent settlements is sustainable, but farmers who moved struggled to find new work, and many wanted to stay near their land.'
+  },
+  sources: [
+    { t: 'Volcano Watch: Thousands saved by accurate eruption forecasts at Mount Merapi, Indonesia', org: 'USGS', url: 'https://www.usgs.gov/center-news/volcano-watch-thousands-saved-accurate-eruption-forecasts-mount-merapi-indonesia', date: '2011' },
+    { t: 'Merapi, Indonesia (VDAP response)', org: 'USGS Volcano Disaster Assistance Program', url: 'https://volcanoes.usgs.gov/vdap/merapi.html', date: '2011' },
+    { t: 'The 2010 explosive eruption of Java’s Merapi volcano—A ‘100-year’ event (Surono and others, J. Volcanol. Geotherm. Res.)', org: 'USGS Publications Warehouse', url: 'https://pubs.usgs.gov/publication/70193579', date: '2012' },
+    { t: 'Merapi 2010 eruption—Chronology and extrusion rates monitored with satellite radar and used in eruption forecasting', org: 'USGS Publications Warehouse', url: 'https://pubs.usgs.gov/publication/70193590', date: '2013' },
+    { t: 'Indonesia: Volcanic flooding displaces hundreds (IRIN)', org: 'ReliefWeb (UN OCHA)', url: 'https://reliefweb.int/report/indonesia/indonesia-volcanic-flooding-displaces-hundreds', date: '2011-01' },
+    { t: 'Indonesia: Six months on, volcano victims still unable to rebuild their homes', org: 'ReliefWeb (UN OCHA)', url: 'https://reliefweb.int/report/indonesia/indonesia-six-months-volcano-victims-still-unable-rebuild-their-homes', date: '2011-04' },
+    { t: 'Measuring Merapi’s losses', org: 'World Bank', url: 'https://www.worldbank.org/en/news/feature/2010/11/24/measuring-merapis-losses', date: '2010-11' },
+    { t: 'Losses from Mt Merapi eruption US$466.7 million', org: 'VIVA News', url: 'https://www.viva.co.id/amp/arsip/199625-losses-from-mt-merapi-eruption-us-466-7-mn', date: '2010-11' },
+    { t: 'Mt Merapi eruptions cause Rp7.1 trillion in losses', org: 'Antara News', url: 'https://en.antaranews.com/news/67264/mt-merapi-eruptions-cause-rp71-tln-in-losses', date: '2010' },
+    { t: 'Merapi claims more lives, and its guardian', org: 'The Jakarta Post', url: 'https://www.thejakartapost.com/news/2010/10/28/merapi-claims-more-lives-and-its-guardian', date: '2010-10' },
+    { t: 'First step towards post-Merapi reconstruction', org: 'World Bank', url: 'https://www.worldbank.org/en/news/feature/2010/12/29/first-step-towards-post-merapi-reconstruction', date: '2010-12' },
+    { t: 'Sabo dam filled by volcanic materials, rivers in Magelang vulnerable to cold lava', org: 'Universitas Gadjah Mada', url: 'https://ugm.ac.id/en/news/6030-sabo-dam-filled-by-volcanic-materials-rivers-in-magelang-vulnerable-to-cold-lava/', date: '2011' },
+    { t: 'Volcano Watch: Indonesia pays heavy price for proximity to plate boundary', org: 'USGS Hawaiian Volcano Observatory', url: 'https://usgs.gov/observatories/hvo/news/volcano-watch-indonesia-pays-heavy-price-proximity-plate-boundary', date: '2018' },
+    { t: 'Merapi disaster-prone zones (KRB I–III) (journal article, Indonesian)', org: 'Konstruksia, Universitas Muhammadiyah Jakarta', url: 'https://jurnal.umj.ac.id/index.php/konstruksia/article/download/22362/10633', date: '2024' },
+    { t: 'Long-term satisfaction with post-disaster permanent housing: Merapi resettlement sites (huntap)', org: 'UNSW (via CORE)', url: 'https://core.ac.uk/download/201748927.pdf', date: '2018' },
+    { t: 'Indonesian volcano survivors relocated, better prepared', org: 'The New Humanitarian (IRIN)', url: 'https://www.thenewhumanitarian.org/feature/2013/03/08/indonesian-volcano-survivors-relocated-better-prepared', date: '2013-03' },
+    { t: 'Residents refuse to relocate from slopes of Merapi', org: 'The Jakarta Post', url: 'https://www.thejakartapost.com/news/2012/12/08/residents-refuse-relocate-slopes-merapi', date: '2012-12' },
+    { t: '91 percent of Merapi’s IDPs choosing not to be relocated', org: 'Universitas Gadjah Mada', url: 'https://ugm.ac.id/en/news/6430-91-percent-of-merapi-s-idps-choosing-not-to-be-relocated/', date: '2011' }
+  ],
+  checked: ''
+};
