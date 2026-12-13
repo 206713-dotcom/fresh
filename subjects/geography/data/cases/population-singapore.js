@@ -69,5 +69,5 @@ GEO.cases['population-singapore'] = {
     { t: 'Disincentives to fertility: the Singapore program', org: 'PubMed (US National Library of Medicine)', url: 'https://www.ncbi.nlm.nih.gov/pubmed/12276881', date: '' },
     { t: 'Singapore population hits 6.21 million as non-resident numbers climb', org: 'New Straits Times', url: 'https://www.nst.com.my/amp/world/region/2026/09/1541144/singapore-population-hits-621-million-non-resident-numbers-climb', date: '2026-09' }
   ],
-  checked: 'Checked 2026-12-13: 30 claims checked; removed the unattributed “far short of replacement” quote and the unsourced median age 44.1, added the later 27,393 birth count, gave both sources for the 1960s birth-rate fall, dated the 13.7% to 2016, added sources for 2025 births and non-resident growth.'
+  checked: ''
 };
