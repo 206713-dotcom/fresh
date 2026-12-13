@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="home.css?v=23">
 <link rel="stylesheet" href="home-opening.css?v=15">
 <link rel="stylesheet" href="home-mascot.css?v=9">
+<link rel="stylesheet" href="home-me.css?v=1">
 <link rel="preload" href="assets/home/fonts/bodoni-moda-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/home/fonts/bodoni-moda-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fresh-avatar.css?v=5" data-fresh-avatar-css>
@@ -35,6 +36,7 @@
 <script defer src="home-festive.js?v=2"></script>
 <script defer src="home-mascot.js?v=12"></script>
 <script defer src="home-opening.js?v=16"></script>
+<script defer src="home-me.js?v=1"></script>
 </head>
 <body class="fresh-home">
 <a class="skip" href="#main">Skip to content</a>
@@ -94,9 +96,10 @@
 </section>
 <section class="directory" id="subjects" aria-labelledby="directory-title">
   <div class="wrap">
+  <div class="me" id="mine" data-me hidden></div>
   <div class="section-top">
     <div>
-      <h2 id="directory-title">What are you studying?</h2>
+      <h2 id="directory-title">All subjects</h2>
       <p class="section-lede">Each subject opens its own study site with lessons, practice and tools. Your progress stays on this device.</p>
     </div>
     <span class="count" id="count" aria-live="polite">19 subjects</span>
@@ -384,6 +387,7 @@
       <ul>
         <li><a href="contacts.html">About us &amp; contacts</a></li>
         <li><a href="planner.html">Planner / Exams</a></li>
+        <li><a href="#mine" data-me-open>Your subjects &amp; tour</a></li>
         <li><a href="points.html">GIS Points</a></li>
         <li><a href="privacy.html">Privacy notice</a></li>
       </ul>
