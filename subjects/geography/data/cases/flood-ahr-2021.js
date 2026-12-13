@@ -3,7 +3,7 @@ GEO.cases['flood-ahr-2021'] = {
   facts: [
     { k: 'River', v: 'The Ahr, a tributary of the Rhine in the Eifel hills, Rhineland-Palatinate, western Germany (an HIC)', s: [0] },
     { k: 'When', v: '14–15 July 2021; the river peaked at Altenahr between midnight and 1 a.m. on 15 July', s: [0] },
-    { k: 'Rainfall', v: 'More than 150 mm in 72 hours from the low-pressure system “Bernd”, falling on saturated soils', s: [0] },
+    { k: 'Rainfall', v: 'About 115 mm in 72 hours averaged over the Ahr catchment (12–15 July), and more than 150 mm in places, from the low-pressure system “Bernd”, falling on saturated soils', s: [0, 22] },
     { k: 'Peak flow', v: 'Reconstructed at about 750–1,100 m³/s at Altenahr; estimates vary because the gauge was destroyed, so it could not be measured', s: [0] },
     { k: 'Deaths', v: '134 in the Ahr valley, of 190 flood deaths in Germany', s: [0] },
     { k: 'Bridges', v: '62 of the 112 bridges along the flooded 40 km of the Ahr were destroyed', s: [2] },
@@ -13,7 +13,7 @@ GEO.cases['flood-ahr-2021'] = {
   ],
   parts: [
     { h: 'The causes and impacts of a flood for a named river', items: [
-      { t: '<b>Physical cause: extreme rain.</b> The low-pressure system Bernd dropped more than 150 mm of rain in 72 hours onto soils that were already saturated, so most of it became surface runoff.', s: [0] },
+      { t: '<b>Physical cause: extreme rain.</b> The low-pressure system Bernd stalled over the Eifel and dropped about 115 mm of rain in 72 hours on average over the Ahr catchment, and more than 150 mm in places, onto soils that were already saturated, so most of it became surface runoff.', s: [0, 22] },
       { t: '<b>Physical cause: the shape of the valley.</b> The Ahr flows through a steep, narrow valley with narrow floodplains, so the runoff reached the river fast and the water could not spread out. Upstream at Müsch the river began rising between 8 and 10 a.m. on 14 July and peaked that evening.', s: [0] },
       { t: '<b>Human cause: bridges and debris.</b> Floating debris, much of it wood, jammed at bridges, especially those with gaps of 10 m or less between piers, and acted like dams. Studies found this clogging raised the water level behind the bridges.', s: [14] },
       { t: '<b>Human cause: underestimated risk.</b> A flood of similar size had happened in 1804, but the official hazard map in July 2021 greatly underestimated the area that could be flooded, so many homes stood in places thought to be safe.', s: [0] },
@@ -34,7 +34,7 @@ GEO.cases['flood-ahr-2021'] = {
   ],
   recall: [
     { q: 'How many people died in the Ahr valley in July 2021?', a: '134 (of 190 flood deaths in Germany).', s: [0] },
-    { q: 'How much rain fell in 72 hours?', a: 'More than 150 mm.', s: [0] },
+    { q: 'How much rain fell on average over the Ahr catchment in 72 hours?', a: 'About 115 mm (more than 150 mm in places).', s: [0, 22] },
     { q: 'What was the name of the low-pressure system?', a: 'Bernd.', s: [0, 3] },
     { q: 'How many of the 112 bridges on the flooded stretch of the Ahr were destroyed?', a: '62.', s: [2] },
     { q: 'How large is Germany’s rebuilding fund?', a: 'Up to €30 billion.', s: [5] },
@@ -51,7 +51,7 @@ GEO.cases['flood-ahr-2021'] = {
       ['Level 1 (1–3 marks)', 'Simple statements about causes, impacts or strategies that could apply to any flood; no named place or detail.'],
       ['0 marks', 'No creditable content.']
     ],
-    model: 'In July 2021 the River Ahr in western Germany flooded. A low-pressure system, Bernd, dropped more than 150 mm of rain in 72 hours onto saturated soils, so most of it ran off. The Ahr’s valley is steep and narrow, so the water rose fast and could not spread out. Debris jammed against bridges and acted as dams, raising the water further. Climate change made such rain up to 19% heavier. The impacts were severe for an HIC. 134 people died in the valley, including 12 residents of a care home in Sinzig. 62 of the 112 bridges on the flooded stretch were destroyed and most of the valley railway was wrecked. Damage in Germany was about €33 billion, but insured losses were only about €7–8 billion. Management before the flood failed. A flood warning was issued that afternoon, but the evacuation order for people within 50 m of the river came only at 23:09 on 14 July, and 29% of people surveyed got no warning. Afterwards Germany introduced Cell Broadcast alerts to every phone from February 2023, which should reach more people next time. New flood zone maps ban new building in the most dangerous areas and require new buildings to stand on stilts in others. This is sustainable because it keeps people out of harm’s way cheaply. However, only 34 homes were barred from rebuilding, so many people remain at risk. Large retention basins are hard to build in such a steep valley. A €30 billion fund pays for rebuilding, but it mostly restores what was there before.'
+    model: 'In July 2021 the River Ahr in western Germany flooded. A low-pressure system, Bernd, dropped about 115 mm of rain in 72 hours on average over the Ahr catchment, and more than 150 mm in places, onto saturated soils, so most of it ran off. The Ahr’s valley is steep and narrow, so the water rose fast and could not spread out. Debris jammed against bridges and acted as dams, raising the water further. Climate change made such rain up to 19% heavier. The impacts were severe for an HIC. 134 people died in the valley, including 12 residents of a care home in Sinzig. 62 of the 112 bridges on the flooded stretch were destroyed and most of the valley railway was wrecked. Damage in Germany was about €33 billion, but insured losses were only about €7–8 billion. Management before the flood failed. A flood warning was issued that afternoon, but the evacuation order for people within 50 m of the river came only at 23:09 on 14 July, and 29% of people surveyed got no warning. Afterwards Germany introduced Cell Broadcast alerts to every phone from February 2023, which should reach more people next time. New flood zone maps ban new building in the most dangerous areas and require new buildings to stand on stilts in others. This is sustainable because it keeps people out of harm’s way cheaply. However, only 34 homes were barred from rebuilding, so many people remain at risk. Large retention basins are hard to build in such a steep valley. A €30 billion fund pays for rebuilding, but it mostly restores what was there before.'
   },
   sources: [
     { t: 'Natural Hazards and Earth System Sciences, volume 25, page 581 (2025): study of the July 2021 Ahr flood (Rhein and Kreibich)', org: 'European Geosciences Union (Copernicus Publications)', url: 'https://nhess.copernicus.org/articles/25/581/2025/', date: '2025' },
@@ -75,7 +75,8 @@ GEO.cases['flood-ahr-2021'] = {
     { t: 'Flood resilience: Research on sustainable reconstruction', org: 'University of Stuttgart', url: 'https://www.uni-stuttgart.de/en/university/news/all/Flood-resilience-Research-on-sustainable-reconstruction/', date: '2024-06' },
     { t: 'German Floods Cost a Record $40 Billion, Munich Re Estimates', org: 'Bloomberg', url: 'https://www.bloomberg.com/news/articles/2022-01-10/german-floods-cost-a-record-40-billion-munich-re-estimates', date: '2022-01' },
     { t: '2021 the costliest year of natural catastrophes in Germany, says the GDV', org: 'Reinsurance News', url: 'https://www.reinsurancene.ws/2021-the-costliest-year-of-natural-catastrophes-in-germany-says-the-gdv/', date: '2022' },
-    { t: 'Nach der Flut an der Ahr 2021', org: 'Bundeszentrale für politische Bildung (German Federal Agency for Civic Education)', url: 'https://www.bpb.de/kurz-knapp/hintergrund-aktuell/522893/nach-der-flut-an-der-ahr-2021/' }
+    { t: 'Nach der Flut an der Ahr 2021', org: 'Bundeszentrale für politische Bildung (German Federal Agency for Civic Education)', url: 'https://www.bpb.de/kurz-knapp/hintergrund-aktuell/522893/nach-der-flut-an-der-ahr-2021/' },
+    { t: 'More than heavy rain turning into fast-flowing water – a landscape perspective on the 2021 Eifel floods (Dietze and others, Natural Hazards and Earth System Sciences 22, 1845)', org: 'European Geosciences Union (Copernicus Publications)', url: 'https://nhess.copernicus.org/articles/22/1845/2022/nhess-22-1845-2022.html', date: '2022' }
   ],
-  checked: 'Checked 2026-12-13: 30 claims checked; insured losses corrected (GDV, not Munich Re: €7 billion first, later €8.2 billion); state-of-emergency question corrected from Altenahr to the Ahrweiler district; zoning rules no longer pinned to Walporzheim; real titles given for three NHESS papers; sources added for Munich Re, GDV and the 34 barred homes; leftovers checked 2026-12-13'
+  checked: 'Checked 2026-12-13: 30 claims checked; insured losses corrected (GDV, not Munich Re: €7 billion first, later €8.2 billion); state-of-emergency question corrected from Altenahr to the Ahrweiler district; zoning rules no longer pinned to Walporzheim; real titles given for the NHESS papers (two in full, the 2025 study described); sources added for Munich Re, GDV and the 34 barred homes; leftovers checked 2026-12-13; final leftovers checked 2026-12-13 (rainfall now about 115 mm in 72 hours averaged over the Ahr catchment, more than 150 mm in places, with Dietze and others added)'
 };

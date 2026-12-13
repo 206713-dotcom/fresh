@@ -19,20 +19,20 @@ GEO.cases['volcano-fuego-2018'] = {
       { t: '<b>Economic:</b> the UN’s CEPAL and the government put the total cost at Q1,636 million (about $219.5 million): 56.6% damage, 28.6% losses and 14.7% extra costs. The productive sector, mainly farming and tourism, was 63.2% of the total.', s: [10, 11] },
     ] },
     { h: 'The responses to the volcanic eruption', items: [
-      { t: '<b>Warning:</b> the volcano observatory, INSIVUMEH, issued bulletins on 3 June. Its first, at 6 a.m., warned of pyroclastic flows descending from Fuego, some eight hours before the disaster agency CONRED seriously stepped up evacuation efforts.', s: [23, 12] },
+      { t: '<b>Warning:</b> the volcano observatory, INSIVUMEH, issued bulletins on 3 June. Its first, at 6 a.m., warned of pyroclastic flows descending from Fuego, some eight hours before the disaster agency CONRED seriously stepped up evacuation efforts.', s: [22, 12] },
       { t: '<b>Blame:</b> CONRED admitted the warning reached people too late but said the bulletins were not specific enough; INSIVUMEH replied that deciding on evacuations was CONRED’s job. CONRED did not issue mandatory evacuation orders.', s: [12, 13] },
       { t: '<b>Emergency:</b> 12,407 people were evacuated to shelters in the first days. Rescuers searched for survivors and bodies until the search was ended in mid-June, with 110 confirmed dead and 197 missing at that point.', s: [4, 5] },
-      { t: '<b>Rehousing:</b> the government built La Dignidad, a settlement of 1,000 homes in Escuintla, at a cost of about Q172.8 million. Some homes were handed over in May 2019 without electricity.', s: [17, 18] },
-      { t: '<b>Evaluation of rehousing:</b> by 2023 about 200 of the 1,000 families had left La Dignidad because of heat, insecurity and an irregular water supply, and some sold their homes. Some families had refused the offer of housing on safety grounds.', s: [17, 19] },
-      { t: '<b>Evaluation:</b> the response was slow where it mattered most. The poorest families lived closest to the volcano and had few choices, and the delay between warning and evacuation cost lives in San Miguel Los Lotes.', s: [12, 14, 20] }
+      { t: '<b>Rehousing:</b> the government built La Dignidad, a settlement of 1,000 homes in Escuintla, at a cost of about Q172.8 million. Some homes were handed over in May 2019 without electricity.', s: [16, 17] },
+      { t: '<b>Evaluation of rehousing:</b> by 2023 about 200 of the 1,000 families had left La Dignidad because of heat, insecurity and an irregular water supply, and some sold their homes. Some families had refused the offer of housing on safety grounds.', s: [16, 18] },
+      { t: '<b>Evaluation:</b> the response was slow where it mattered most. The poorest families lived closest to the volcano and had few choices, and the delay between warning and evacuation cost lives in San Miguel Los Lotes.', s: [12, 14, 19] }
     ] },
     { h: 'The strategies and techniques used to manage the impacts of volcanic eruptions', items: [
-      { t: '<b>Monitoring:</b> INSIVUMEH watches Fuego and issues bulletins on its activity. In 2018 its warnings came hours before the main eruption; critics said the failure was in turning bulletins into evacuations.', s: [23, 13] },
+      { t: '<b>Monitoring:</b> INSIVUMEH watches Fuego and issues bulletins on its activity. In 2018 its warnings came hours before the main eruption; critics said the failure was in turning bulletins into evacuations.', s: [22, 13] },
       { t: '<b>Evacuation planning:</b> a study of Fuego found that time spent deciding and spreading warnings delays evacuation until well after an eruption starts, and that evacuation must sometimes be called despite great uncertainty, so people are out of danger before pyroclastic flows arrive.', s: [15] },
-      { t: '<b>Preventive evacuation (sustainable):</b> in May 2023 CONRED moved over 1,000 people out of villages near Fuego as a precaution when its activity increased. This is sustainable because it costs little, can be repeated every eruption, and lets people keep their homes and land between eruptions.', s: [21, 22] },
-      { t: '<b>Who decides:</b> research found that Guatemala’s policy places most of the responsibility for evacuating on local people. Poor families who depend on farm work near the volcano may stay, so warnings alone do not protect everyone.', s: [14, 20] },
-      { t: '<b>Land-use control:</b> the most dangerous ground, including San Miguel Los Lotes, was declared uninhabitable, and survivors were moved to La Dignidad. This keeps people out of the flow paths, but the new settlement lacked reliable water and services, and some families left.', s: [5, 6, 17] },
-      { t: '<b>Overall:</b> Guatemala had the science to warn people in 2018, but slow decisions and poverty near the volcano meant many died. Later preventive evacuations suggest lessons have been learned, but they work only if people trust the warnings and can afford to leave.', s: [12, 15, 20, 22] }
+      { t: '<b>Preventive evacuation (sustainable):</b> in May 2023 CONRED moved over 1,000 people out of villages near Fuego as a precaution when its activity increased. This is sustainable because it costs little, can be repeated every eruption, and lets people keep their homes and land between eruptions.', s: [20, 21] },
+      { t: '<b>Who decides:</b> research found that Guatemala’s policy places most of the responsibility for evacuating on local people. Poor families who depend on farm work near the volcano may stay, so warnings alone do not protect everyone.', s: [14, 19] },
+      { t: '<b>Land-use control:</b> the most dangerous ground, including San Miguel Los Lotes, was declared uninhabitable, and survivors were moved to La Dignidad. This keeps people out of the flow paths, but the new settlement lacked reliable water and services, and some families left.', s: [5, 6, 16] },
+      { t: '<b>Overall:</b> Guatemala had the science to warn people in 2018, but slow decisions and poverty near the volcano meant many died. Later preventive evacuations suggest lessons have been learned, but they work only if people trust the warnings and can afford to leave.', s: [12, 15, 19, 21] }
     ] }
   ],
   recall: [
@@ -42,8 +42,8 @@ GEO.cases['volcano-fuego-2018'] = {
     { q: 'What was CONRED’s official toll in October 2018?', a: '190 dead and 238 missing', s: [8] },
     { q: 'How many people were affected?', a: 'About 1.7 million (CONRED)', s: [4] },
     { q: 'What was the total cost, according to CEPAL?', a: 'Q1,636 million (about $219.5 million)', s: [10, 11] },
-    { q: 'About how long before CONRED seriously stepped up evacuations did INSIVUMEH’s first bulletin warn of pyroclastic flows?', a: 'About eight hours (the first bulletin came at 6 a.m. on 3 June)', s: [23] },
-    { q: 'What was the new settlement for survivors called, and how many homes did it have?', a: 'La Dignidad, 1,000 homes', s: [17] }
+    { q: 'About how long before CONRED seriously stepped up evacuations did INSIVUMEH’s first bulletin warn of pyroclastic flows?', a: 'About eight hours (the first bulletin came at 6 a.m. on 3 June)', s: [22] },
+    { q: 'What was the new settlement for survivors called, and how many homes did it have?', a: 'La Dignidad, 1,000 homes', s: [16] }
   ],
   exam: {
     q: 'For a named example of a volcanic eruption, describe its impacts and evaluate the responses to it. [7]',
@@ -73,7 +73,6 @@ GEO.cases['volcano-fuego-2018'] = {
     { t: 'Guatemala volcano eruption warnings came too late, officials admit', org: 'Newsweek', url: 'https://newsweek.com/guatemala-volcano-eruption-warnings-came-too-late-officials-admit-966315', date: '2018-06' },
     { t: 'Study of evacuation policy at Volcán de Fuego (published version)', org: 'University of East Anglia', url: 'https://ueaeprints.uea.ac.uk/77445/1/Published_Version.pdf', date: '2020' },
     { t: 'Eruption and evacuation timescales at Fuego volcano (Journal of Applied Volcanology)', org: 'Springer', url: 'https://link.springer.com/10.1186/s13617-023-00139-0', date: '2023' },
-    { t: 'Search for dead continues a year after Guatemala volcano eruption', org: 'Al Jazeera', url: 'https://www.aljazeera.com/news/2019/06/search-dead-continues-year-guatemala-volcano-eruption-190603151800753.html', date: '2019-06' },
     { t: 'La Dignidad: survivors of the Fuego eruption', org: 'Prensa Libre', url: 'https://www.prensalibre.com/?p=15475989', date: '2023' },
     { t: 'Volcán de Fuego: Jimmy Morales entrega casas a afectados, sin servicio de luz', org: 'Emisoras Unidas', url: 'https://emisorasunidas.com/2019/05/15/volcan-fuego-jimmy-morales-entrega-casas-afectados/', date: '2019-05' },
     { t: 'Indigenous refugees in Guatemala caught between COVID-19 and volcano', org: 'The New Humanitarian', url: 'https://www.thenewhumanitarian.org/news-feature/2021/04/22/indigenous-refugees-guatemala-caught-between-covid-19-and-volcano', date: '2021-04' },
@@ -82,5 +81,5 @@ GEO.cases['volcano-fuego-2018'] = {
     { t: 'Guatemala’s Fuego volcano erupts, spewing ash into the air and forcing over 1,000 to evacuate', org: 'CBS News (AP)', url: 'https://cbsnews.com/amp/minnesota/news/guatemala-volcano-eruption-forces-people-evacuate', date: '2023-05' },
     { t: 'Guatemala volcano alert too late to save lives, officials admit', org: 'The Hans India', url: 'https://thehansindia.com/posts/index/International/2018-06-08/Guatemala-volcano-alert-too-late-to-save-lives-officials-admit/387574', date: '2018-06-08' }
   ],
-  checked: 'Checked 2026-12-13: 7 leftover claims checked; Wikipedia source and the Congress member’s account replaced by the 6 a.m. bulletin eight hours before evacuations were stepped up (The Hans India); February 2019 shelter figure removed (not found); 186 houses, 110 dead/197 missing, May 2019 handover without electricity, no mandatory evacuation and the 2023 date of the Prensa Libre report confirmed.'
+  checked: 'Checked 2026-12-13: 7 leftover claims checked; Wikipedia source and the Congress member’s account replaced by the 6 a.m. bulletin eight hours before evacuations were stepped up (The Hans India); February 2019 shelter figure removed (not found); 186 houses, 110 dead/197 missing, May 2019 handover without electricity, no mandatory evacuation and the 2023 date of the Prensa Libre report confirmed; final leftovers checked 2026-12-13 (uncited Al Jazeera source dropped; no Wikipedia source left; height, over 60 eruptions since 1524 and the 6 a.m. bulletin confirmed by Volcano World and The Hans India).'
 };
