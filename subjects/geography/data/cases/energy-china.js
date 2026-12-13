@@ -1,0 +1,76 @@
+// Case study: China's energy (10.6.4), 2000 to today: coal giant and renewables leader.
+GEO.cases['energy-china'] = {
+  facts: [
+    { k: 'Coal in electricity', v: '58% of electricity (5,864 TWh) in 2024, against a world average of 34% (Ember)', s: [0] },
+    { k: 'Wind and solar', v: 'A record 18% of electricity (1,826 TWh) in 2024, up from 9% in 2020', s: [0, 1] },
+    { k: 'Hydropower', v: 'About 13% of electricity in 2024', s: [0] },
+    { k: 'Coal in total energy', v: 'About 62% of all energy used in 2023 (US EIA); other estimates are lower', s: [2] },
+    { k: 'Solar capacity', v: 'About 887 GW at the end of 2024, after a record 277 GW added that year', s: [5] },
+    { k: 'Wind capacity', v: 'About 521 GW at the end of 2024 (80 GW added in 2024)', s: [5] },
+    { k: 'New coal plants', v: 'Construction began on 94.5 GW of coal power in 2024, the most in 10 years', s: [7] },
+    { k: 'Three Gorges Dam', v: '22.5 GW; about 1.3 million people were moved to build it', s: [3] },
+    { k: 'Climate targets', v: 'CO<sub>2</sub> to peak before 2030 and carbon neutrality before 2060; emissions 7–10% below the peak by 2035', s: [8] }
+  ],
+  parts: [
+    { h: 'The energy mix', items: [
+      { t: 'China, an MIC, is the world’s largest energy user, and coal is still its main fuel: the US EIA says coal gave about 62% of all energy used in 2023. Estimates using other methods are lower, but all show coal as by far the largest source.', s: [2] },
+      { t: 'In electricity, coal gave 58% (5,864 TWh) in 2024, well above the world average of 34% (Ember).', s: [0] },
+      { t: 'Wind and solar together gave a record 18% of electricity (1,826 TWh) in 2024, double their 9% share in 2020; wind and solar output rose by 25% in 2024 alone.', s: [0, 1] },
+      { t: 'Hydropower gave about 13% of electricity in 2024, led by huge dams on the Yangtze such as the Three Gorges Dam (22.5 GW). The rest, about 11%, came from other sources such as nuclear, gas and bioenergy.', s: [0, 3] },
+      { t: 'The mix is changing fast: solar capacity reached about 887 GW by the end of 2024 and wind about 521 GW. In 2025 China added another 311 GW of solar and 119 GW of wind.', s: [5, 12] }
+    ] },
+    { h: 'The impacts of the different types of energy being used', items: [
+      { t: '<b>Coal and air pollution:</b> burning coal fills cities with smog. A study found average PM2.5 pollution fell from 67.4 µg/m³ in 2013 to 45.5 µg/m³ in 2017 under the air pollution action plan, and deaths linked to PM2.5 fell from about 1.2 million to about 1.0 million a year.', s: [4] },
+      { t: '<b>Coal and climate:</b> because so much electricity comes from coal, China is the world’s largest emitter of CO<sub>2</sub>, and in 2024 it still began building 94.5 GW of new coal plants, 93% of the world’s new coal-power construction.', s: [7, 9] },
+      { t: '<b>Hydropower:</b> the Three Gorges Dam gives clean electricity, but about 1.3 million people were moved to build it. Officials reported a 70% rise in landslides and other geological hazards after the reservoir was filled, and another 100,000 people were to be moved (2012).', s: [3] },
+      { t: '<b>Wind and solar:</b> they cut pollution and the need for imported fuel, but many are built in the thinly populated north-west, far from the cities that need the power.', s: [5, 10] },
+      { t: '<b>Wasted power (curtailment):</b> when the grid cannot take it, wind and solar power is thrown away. In 2016 about 20% of wind power was curtailed nationally and 43% in Gansu. The problem returned as building sped up: the NEA said 5.7% of solar and 6.6% of wind output was curtailed in the first half of 2025.', s: [11, 13] }
+    ] },
+    { h: 'The strategies and techniques used to manage energy supplies; including sustainable', items: [
+      { t: '<b>Massive renewable building:</b> in 2020 Xi Jinping set a target of 1,200 GW of wind and solar by 2030. China passed it in mid-2024 (1,206 GW by the end of July), about six years early. This is sustainable because wind and sun do not run out and give almost no CO<sub>2</sub>.', s: [5, 6] },
+      { t: '<b>Climate targets:</b> CO<sub>2</sub> emissions are to peak before 2030 and China is to be carbon neutral before 2060. Its 2035 pledge is to cut net emissions 7–10% below the peak and raise non-fossil fuels to over 30% of energy use. Evaluation: the Climate Action Tracker calls this conservative and says it is not in line with 1.5°C.', s: [8, 9] },
+      { t: '<b>Air Pollution Action Plan (2013):</b> it cut coal burning in the most polluted regions, with targets to cut PM2.5 by 25% around Beijing–Tianjin–Hebei. PM2.5 fell by 32% nationally by 2017, a clear success for people’s health.', s: [4] },
+      { t: '<b>Large hydropower:</b> dams such as the Three Gorges give steady low-carbon power, but they move people and damage river environments, so they are less sustainable than they first seem.', s: [3] },
+      { t: '<b>Ultra-high voltage (UHV) lines:</b> State Grid has built very long power lines to carry electricity from the west and north to cities in the east and south. This lets more renewable power be used, but not enough lines have been built to keep up with new wind and solar.', s: [10, 11] },
+      { t: '<b>Keeping coal for energy security:</b> new coal plants are still approved to guard against blackouts. This keeps the lights on, but analysts say it undercuts the clean energy push and risks locking in emissions.', s: [7] }
+    ] }
+  ],
+  recall: [
+    { q: 'What share of China’s electricity came from coal in 2024?', a: '58% (Ember).', s: [0] },
+    { q: 'What share of China’s electricity came from wind and solar in 2024?', a: '18%, a record.', s: [0] },
+    { q: 'How much solar capacity did China add in 2024?', a: 'About 277 GW (to about 887 GW).', s: [5] },
+    { q: 'How much new coal-power capacity began construction in China in 2024?', a: '94.5 GW, the most in 10 years.', s: [7] },
+    { q: 'What is the capacity of the Three Gorges Dam, and how many people were moved?', a: '22.5 GW; about 1.3 million people.', s: [3] },
+    { q: 'By when does China aim to be carbon neutral?', a: 'Before 2060 (CO<sub>2</sub> to peak before 2030).', s: [8] },
+    { q: 'By how much did average PM2.5 fall in China between 2013 and 2017?', a: 'About 32% (67.4 to 45.5 µg/m³).', s: [4] },
+    { q: 'What wind and solar target did China reach about six years early, in 2024?', a: '1,200 GW (set for 2030).', s: [5, 6] }
+  ],
+  exam: {
+    q: 'For a named country you have studied, describe the impacts of the different types of energy it uses and evaluate the strategies used to manage its energy supplies. [7]',
+    m: 7,
+    levels: [
+      ['Level 3 (6–7 marks)', 'Comprehensive description of the impacts of several energy types, with place-specific detail (named schemes, dates, figures), and a clear evaluation of the strategies, including how sustainable they are.'],
+      ['Level 2 (4–5 marks)', 'Developed points on impacts and strategies, with some reference to the named country. Evaluation is limited or one-sided.'],
+      ['Level 1 (1–3 marks)', 'Simple statements such as “coal causes air pollution” or “they built solar panels”. Little or no place-specific detail.'],
+      ['0 marks', 'No creditable content.']
+    ],
+    model: 'China, an MIC, still depends on coal, which gave 58% of its electricity in 2024, compared with a world average of 34%. Burning coal causes smog and makes China the world’s largest CO<sub>2</sub> emitter. Hydropower gave about 13%: the Three Gorges Dam (22.5 GW) gives clean power, but about 1.3 million people were moved and landslides increased around the reservoir. Wind and solar gave a record 18%, double the 2020 share, but many farms are in the north-west far from cities, so power is wasted; in early 2025 the NEA said 5.7% of solar output was curtailed. To manage supplies, China has built renewables on a huge scale. It passed its target of 1,200 GW of wind and solar in 2024, six years early, adding 277 GW of solar that year. This is sustainable because it cuts emissions and fuel imports, and it is working well. The 2013 air pollution action plan cut coal use near cities, and PM2.5 fell by 32% by 2017, cutting pollution deaths from about 1.2 million to 1.0 million a year, which shows strong benefits for people. Ultra-high voltage lines carry western power to eastern cities, but too few have been built, so curtailment continues. However, China also began building 94.5 GW of new coal plants in 2024 for energy security. This keeps the lights on but locks in emissions, and analysts call its pledge to cut emissions 7–10% below the peak by 2035 conservative. Overall, China leads the world in clean energy, but coal still dominates, so its strategies are only partly sustainable.'
+  },
+  sources: [
+    { t: 'Global Electricity Review 2025: major countries and regions', org: 'Ember', url: 'https://ember-energy.org/latest-insights/global-electricity-review-2025/major-countries-and-regions/', date: '2025-04' },
+    { t: 'China Energy Transition Review 2025', org: 'Ember', url: 'https://ember-energy.org/latest-insights/china-energy-transition-review-2025/', date: '2025' },
+    { t: 'Country analysis: China', org: 'US Energy Information Administration', url: 'https://www.eia.gov/international/analysis/country/CHN', date: '2025' },
+    { t: 'Thousands being moved from China’s Three Gorges — again', org: 'Eco-Business (Reuters)', url: 'https://www.eco-business.com/news/thousands-being-moved-from-chinas-three-gorges-again/', date: '2012' },
+    { t: 'Health benefits of the Air Pollution Prevention and Control Action Plan in China, 2013–2017', org: 'Science China Earth Sciences (Springer)', url: 'https://link.springer.com/doi/10.1007/s11430-018-9348-2', date: '2019' },
+    { t: 'China installed a record-breaking amount of solar and wind in 2024', org: 'Electrek (citing National Energy Administration data)', url: 'https://electrek.co/2025/01/21/china-solar-wind-2024/', date: '2025-01' },
+    { t: 'China plans to tighten climate commitments in the run-up to COP29', org: 'S&P Global Commodity Insights', url: 'https://www.spglobal.com/energy/en/news-research/latest-news/energy-transition/082924-china-plans-to-tighten-climate-commitments-in-the-run-up-to-cop29', date: '2024-08' },
+    { t: 'China’s construction of new coal-power plants ‘reached 10-year high’ in 2024', org: 'Carbon Brief', url: 'https://www.carbonbrief.org/chinas-construction-of-new-coal-power-plants-reached-10-year-high-in-2024/', date: '2025-02' },
+    { t: 'China: 2035 NDC', org: 'Climate Action Tracker', url: 'https://climateactiontracker.org/countries/china/2035-ndc/', date: '2025' },
+    { t: 'Q&A: What does China’s new Paris Agreement pledge mean for climate action?', org: 'Carbon Brief', url: 'https://www.carbonbrief.org/qa-what-does-chinas-new-paris-agreement-pledge-mean-for-climate-action/', date: '2025-09' },
+    { t: 'From West to East: the charged challenge of delivering electricity', org: 'US-China Business Council', url: 'https://www.uschina.org/articles/from-west-to-east-the-charged-challenge-of-delivering-electricity/', date: '2025' },
+    { t: 'China’s renewables surge strains its power grid', org: 'The Japan Times', url: 'https://japantimes.co.jp/environment/2025/08/05/energy/china-renewables-power-grid', date: '2025-08' },
+    { t: 'China installed 1.2 TW of solar, 650 GW of wind capacity as of February 2026', org: 'Mercom India', url: 'https://www.mercomindia.com/china-installed-1-2-tw-of-solar-650-gw-of-wind-capacity-as-of-february-2026', date: '2026-03' },
+    { t: 'Green power curtailment in China', org: 'Physics World', url: 'https://physicsworld.com/a/green-power-curtailment-in-china/', date: '2019' }
+  ],
+  checked: ''
+};
