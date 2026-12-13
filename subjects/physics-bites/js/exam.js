@@ -1,5 +1,6 @@
 /* Physics Bites: the Level test and Exam prep. Both draw at random from every question there is: the quick questions,
-   the exam-style bank (data/bank-*.js, about 840 questions with mark schemes) and the generators (js/gen-*.js), which write
+   the exam-style bank (data/bank-*.js, about 840 questions with mark schemes), Twistor's practice questions (data/pq-*.js,
+   about 790, each with its worked solution or mark scheme) and the generators (js/gen-*.js), which write
    new numbers every time, so no two tests are the same.
    #level        15 questions that adapt to the student (a logistic model on ability; nothing marked until the end)
    #exam         choose course, topics, difficulty, kind and how many; #exam/<topic> starts with one topic chosen
@@ -15,6 +16,13 @@
   const fromCq = (q, topic) => ({ kind: 'mc', html: X().esc(q.q), opts: q.o.map(X().esc), k: q.a, why: X().esc(q.e), whyOpt: (q.w || []).map(X().esc), topic, d: 1, key: 'cq:' + q.q.slice(0, 40) });
   const fromBank = (x, topic) => x.t === 'mc' ? { kind: 'mc', html: x.q, opts: x.o, k: x.k, why: x.w, topic, d: x.d || 2, key: 'x:' + x.q.slice(0, 50) }
     : { kind: 'sq', html: x.q, parts: x.p.map((p) => ({ html: p.q, m: p.m, ns: p.n, u: p.u, ord: p.ord, ms: p.ms, a: p.a, w: p.w })), topic, d: x.d || 2, key: 'x:' + x.q.slice(0, 50) };
+  // Twistor's practice questions: one number, several numbers (in order, each with its unit), or written
+  const fromPq = (x, topic) => {
+    const key = 'p:' + x.q.slice(0, 50);
+    if (x.t === 'n') return { kind: 'num', html: x.q, n: x.n, u: x.u, steps: x.s, why: '', topic, d: x.d, key };
+    if (x.t === 'm') return { kind: 'sq', html: x.q, parts: [{ html: 'Give each answer in order, with its unit.', m: x.n.length, ns: x.n, u: x.u, ord: 1, ms: x.s, a: x.a }], topic, d: x.d, key };
+    return { kind: 'sq', html: x.q, parts: [{ html: '', m: x.ms.length, ms: x.ms, a: x.a, w: (x.s || []).join(' ') }], topic, d: x.d, key };
+  };
   function fromGen(topic, d) {
     const g = PB.makeQ && PB.makeQ(topic, d); if (!g) return null;
     const e = X().esc;
@@ -67,14 +75,14 @@
     }
     // structured: every part answered in turn
     const written = q.parts.some((p) => !p.ns);
-    body.innerHTML = (written && reveal ? '<div class="ai-host"></div>' : '') + q.parts.map((p, i) => `<div class="part" data-p="${i}"><p class="q-part"><b>(${'abcdefgh'[i]})</b> ${p.html} <span class="mk">[${p.m}]</span></p>
-      <form class="ansrow">${p.ns ? `<input type="text" autocomplete="off" placeholder="${p.u ? 'Your answer, with the unit (' + esc(p.u) + ')' : 'Your answer'}" aria-label="Your answer to part ${'abcdefgh'[i]}">` : '<textarea placeholder="Write your answer in full sentences…" aria-label="Your answer to part ' + 'abcdefgh'[i] + '"></textarea>'}<button class="btn primary" type="submit">Check</button><button class="btn" type="button" data-idk>Show me</button></form><div class="why-host"></div></div>`).join('');
+    body.innerHTML = (written && reveal ? '<div class="ai-host"></div>' : '') + q.parts.map((p, i) => `<div class="part" data-p="${i}"><p class="q-part">${q.parts.length > 1 ? `<b>(${'abcdefgh'[i]})</b> ` : ''}${p.html} <span class="mk">[${p.m}]</span></p>
+      <form class="ansrow">${p.ns ? `<input type="text" autocomplete="off" placeholder="${Array.isArray(p.u) ? 'Your answers, in order, each with its unit' : p.u ? 'Your answer, with the unit (' + esc(p.u) + ')' : 'Your answer'}" aria-label="Your answer to part ${'abcdefgh'[i]}">` : '<textarea placeholder="Write your answer in full sentences…" aria-label="Your answer to part ' + 'abcdefgh'[i] + '"></textarea>'}<button class="btn primary" type="submit">Check</button><button class="btn" type="button" data-idk>Show me</button></form><div class="why-host"></div></div>`).join('');
     if (written && reveal && PB.ai) PB.ai.wire(body.querySelector('.ai-host'));
     let got = 0, left = q.parts.length; const max = marksOf(q);
     const partDone = (g) => { got += g; left--; if (left === 0) finish(got, max, {}); };
     body.querySelectorAll('.part').forEach((el) => {
       const p = q.parts[+el.dataset.p], f = el.querySelector('form'), inp = f.querySelector('input,textarea'), wh = el.querySelector('.why-host'); let tries = 0, closed = false;
-      const ms = (hits) => `<ul class="ms">${p.ms.map((x, i) => `<li class="${hits ? (hits[i] ? 'hit' : 'miss') : ''}">${x}</li>`).join('')}</ul>`;
+      const ms = (hits) => `<ul class="ms">${p.ms.map((x, i) => `<li class="${hits ? (hits[i] ? 'hit' : 'miss') : ''}">${String(x).split('|')[0]}</li>`).join('')}</ul>`;
       const close = (g, html, cls) => { if (closed) return; closed = true; f.querySelectorAll('input,textarea,button').forEach((x) => { x.disabled = true; }); wh.innerHTML = `<div class="fb ${cls}">${html}</div>`; partDone(g); };
       f.querySelector('[data-idk]').addEventListener('click', () => close(0, `<b>Mark scheme</b>${ms()}${p.a ? `<p>Answer: ${p.a}</p>` : ''}`, ''));
       f.addEventListener('submit', (e) => {
@@ -98,25 +106,27 @@
       });
     });
   }
-  PB.qui = { render, fromGen, fromBank, fromCq, marksOf };
+  PB.qui = { render, fromGen, fromBank, fromCq, fromPq, marksOf };
 
   /* ---------- the sources for a set of topics ---------- */
   function loadFor(stages) {
     const A = X();
-    return Promise.all(stages.map((s) => Promise.all([A.need(s), A.needBank(s), A.needGen(s)]))).then(() => Promise.all([A.script('js/grade.js'), A.script('js/pb-ai.js')]));
+    return Promise.all(stages.map((s) => Promise.all([A.need(s), A.needBank(s), A.needGen(s), A.needPq(s)]))).then(() => Promise.all([A.script('js/grade.js'), A.script('js/pb-ai.js')]));
   }
   function drawOne(topic, o, used) {
     const A = X(), t = A.TOPIC[topic]; if (!t) return null;
     const D = (window.PB_DATA[t.stage] || {})[topic] || { qs: [] }, B = (window.PB_BANK[t.stage] || {})[topic] || [];
+    const P = ((window.PB_PQ || {})[t.stage] || {})[topic] || [];
     const okD = (d) => !o.d || d === o.d;
+    const pq = (num) => { const s = P.filter((x) => okD(x.d) && (num ? x.t !== 'w' : true)); return s.length ? fromPq(pick(s), topic) : null; };
     for (let tries = 0; tries < 14; tries++) {
       const r = Math.random(); let q = null;
       const kind = o.kind || 'all';
       if (kind === 'mc') q = r < 0.35 ? fromGen(topic, o.d) : r < 0.75 ? (() => { const m = B.filter((x) => x.t === 'mc' && okD(x.d)); return m.length ? fromBank(pick(m), topic) : null; })() : (D.qs.length && !o.d ? fromCq(pick(D.qs), topic) : null);
-      else if (kind === 'calc') q = r < 0.75 ? fromGen(topic, o.d) : (() => { const s = B.filter((x) => x.t === 'sq' && okD(x.d) && x.p.every((p) => p.n)); return s.length ? fromBank(pick(s), topic) : null; })();
+      else if (kind === 'calc') q = r < 0.45 ? fromGen(topic, o.d) : r < 0.8 ? pq(true) : (() => { const s = B.filter((x) => x.t === 'sq' && okD(x.d) && x.p.every((p) => p.n)); return s.length ? fromBank(pick(s), topic) : null; })();
       else if (kind === 'exam') { const s = B.filter((x) => x.t === 'sq' && okD(x.d)); q = s.length ? fromBank(pick(s), topic) : null; }
-      else q = r < 0.45 ? fromGen(topic, o.d) : r < 0.7 ? (() => { const s = B.filter((x) => x.t === 'sq' && okD(x.d)); return s.length ? fromBank(pick(s), topic) : null; })()
-        : r < 0.9 ? (() => { const m = B.filter((x) => x.t === 'mc' && okD(x.d)); return m.length ? fromBank(pick(m), topic) : null; })() : (D.qs.length ? fromCq(pick(D.qs), topic) : null);
+      else q = r < 0.3 ? fromGen(topic, o.d) : r < 0.55 ? pq(false) : r < 0.75 ? (() => { const s = B.filter((x) => x.t === 'sq' && okD(x.d)); return s.length ? fromBank(pick(s), topic) : null; })()
+        : r < 0.92 ? (() => { const m = B.filter((x) => x.t === 'mc' && okD(x.d)); return m.length ? fromBank(pick(m), topic) : null; })() : (D.qs.length ? fromCq(pick(D.qs), topic) : null);
       if (q && kind === 'mc' && q.kind !== 'mc') q = null;
       if (q && kind === 'calc' && q.kind === 'mc') q = null;
       if (q && !used.has(q.key)) { used.add(q.key); return q; }
@@ -137,7 +147,7 @@
       list.forEach((t) => { let g = groups.find((x) => x.s === t.s); if (!g) groups.push((g = { s: t.s, items: [] })); g.items.push(t); });
       const seg = (name, opts, val) => `<span><span class="lab">${name}</span><span class="seg" data-k="${name}">${opts.map(([v, l]) => `<button type="button" data-v="${v}" class="${String(v) === String(val) ? 'on' : ''}">${l}</button>`).join('')}</span></span>`;
       app.innerHTML = `<div class="wrap"><p class="crumbs"><a href="#home">Physics</a> › Exam prep</p>
-        <div class="page-h"><p class="kicker">Practise · as many questions as you like</p><h1>Exam prep</h1><p class="read">Pick your topics and go. Questions come from a bank of exam-style questions with mark schemes and from generators that write new numbers every time, so you never run out. Written answers are marked against the mark scheme.</p></div>
+        <div class="page-h"><p class="kicker">Practise · as many questions as you like</p><h1>Exam prep</h1><p class="read">Pick your topics and go. Questions come from a bank of exam-style questions with mark schemes, from Twistor’s practice questions with their worked solutions, and from generators that write new numbers every time, so you never run out. Written answers are marked against the mark scheme.</p></div>
         <div class="row"><span class="tabs">${Object.keys(COURSES).map((k) => `<a href="javascript:void 0" data-course="${k}" class="${k === st.course ? 'on' : ''}" style="--hue:${COURSES[k].hue}">${COURSES[k].name}</a>`).join('')}</span></div>
         <div class="opts-bar card">${seg('Level', [[0, 'Mixed'], [1, 'Easy'], [2, 'Medium'], [3, 'Hard']], st.d)}${seg('Kind', [['all', 'Everything'], ['calc', 'Calculations'], ['mc', 'Multiple choice'], ['exam', 'Exam-style']], st.kind)}${seg('How many', [[10, '10'], [20, '20'], [40, '40'], [0, 'Endless']], st.n)}</div>
         ${groups.map((g) => `<section style="--hue:${HUES[g.s]}"><div class="pick-h"><h2>${STRANDS[C.stage][g.s]}</h2><button class="btn" type="button" data-all="${g.s}">Select all</button></div>
@@ -298,5 +308,103 @@
       show();
     }
     return () => { alive = false; };
+  };
+
+  /* ================= Practice =================
+     #practice              pick a course, then a topic (with how many questions each has and how many you have done)
+     #practice/<topic>      every question of that topic in turn: Twistor's practice questions, the exam-style bank and the
+                            quick questions, easiest first, each with its worked solution or mark scheme. Filter by level
+                            and kind; results are kept in this browser (pb-pq: question key -> [marks, out of]). */
+  function topicQs(t) {
+    const D = (window.PB_DATA[t.stage] || {})[t.id] || { qs: [] }, B = (window.PB_BANK[t.stage] || {})[t.id] || [], P = ((window.PB_PQ || {})[t.stage] || {})[t.id] || [];
+    const all = [].concat(
+      P.map((x) => fromPq(x, t.id)),
+      (D.qs || []).map((x) => fromCq(x, t.id)),
+      B.map((x) => fromBank(x, t.id))
+    ).filter(Boolean);
+    const seen = new Set();
+    return all.filter((q) => (seen.has(q.key) ? false : seen.add(q.key))).map((q, i) => Object.assign(q, { i })).sort((a, b) => (a.d - b.d) || (a.i - b.i));
+  }
+  const kindOf = (q) => (q.kind === 'mc' ? 'mc' : q.kind === 'num' || (q.kind === 'sq' && q.parts.every((p) => p.ns)) ? 'calc' : 'written');
+  PB.practice = function (arg) {
+    const A = X(), { esc, store, TOPIC, COURSES, STRANDS, HUES, IDX, app } = A;
+    const mine = () => store.get('pb-pq', {});
+    const t = TOPIC[arg];
+    if (!t) return list();
+    return topic(t);
+
+    function list() {
+      document.title = 'Practice · Physics Bites';
+      const st = store.get('pb-pq-course', 'igcse'), C = COURSES[COURSES[st] ? st : 'igcse'];
+      const course = COURSES[st] ? st : 'igcse';
+      app.innerHTML = A.loading();
+      let alive = true;
+      loadFor([C.stage]).then(() => { if (alive) paint(); }).catch(() => { if (alive) app.innerHTML = A.loadErr('practice'); });
+      function paint() {
+        const M = mine(), groups = [];
+        IDX[C.stage].forEach((x) => { const tt = TOPIC[x.id]; let g = groups.find((y) => y.s === x.s); if (!g) groups.push((g = { s: x.s, items: [] })); g.items.push(tt); });
+        let total = 0;
+        const card = (tt) => {
+          const qs = topicQs(tt), done = qs.filter((q) => M[q.key]).length, right = qs.filter((q) => M[q.key] && M[q.key][0] === M[q.key][1]).length; total += qs.length;
+          return `<li><a class="card" href="#practice/${tt.id}"><span class="n">Topic ${tt.n}</span><span class="t">${esc(tt.t)}</span><span class="m"><span>${qs.length} questions</span>${done ? `<span>${done} done · ${right} right</span>` : ''}</span>${qs.length ? `<span class="meter"><i style="width:${(100 * done) / qs.length}%"></i></span>` : ''}</a></li>`;
+        };
+        const body = groups.map((g) => `<section class="group" style="--hue:${HUES[g.s] || 'var(--accent)'}"><h2>${STRANDS[C.stage][g.s] || g.s}</h2><ul class="tgrid">${g.items.map(card).join('')}</ul></section>`).join('');
+        app.innerHTML = `<div class="wrap"><p class="crumbs"><a href="#home">Physics</a> › Practice</p>
+          <div class="page-h"><p class="kicker">Practice · topic by topic</p><h1>Practice</h1><p class="read">Every question for a topic, one at a time, easiest first: the practice questions from Twistor, the exam-style questions and the quick questions, each with its worked solution or mark scheme. ${total} questions in ${C.name}.</p></div>
+          <div class="row" style="margin-bottom:18px"><span class="tabs">${Object.keys(COURSES).map((k) => `<a href="javascript:void 0" data-course="${k}" class="${k === course ? 'on' : ''}" style="--hue:${COURSES[k].hue}">${COURSES[k].name}</a>`).join('')}</span></div>
+          ${body}<div style="height:50px"></div></div>`;
+        app.querySelectorAll('[data-course]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); store.set('pb-pq-course', a.dataset.course); A.render(); }));
+      }
+      return () => { alive = false; };
+    }
+
+    function topic(t) {
+      document.title = t.t + ' · Practice · Physics Bites';
+      store.set('pb-pq-course', t.course);
+      app.innerHTML = A.loading();
+      let alive = true;
+      loadFor([t.stage]).then(() => { if (alive) go(); }).catch(() => { if (alive) app.innerHTML = A.loadErr('practice/' + t.id); });
+      function go() {
+        const ALL = topicQs(t), f = store.get('pb-pq-f', { d: 0, k: 'all' });
+        let L = [], i = 0;
+        const apply = () => { L = ALL.filter((q) => (!f.d || q.d === f.d) && (f.k === 'all' || kindOf(q) === f.k)); if (!L.length) { f.d = 0; f.k = 'all'; L = ALL.slice(); } };
+        apply();
+        { const M = mine(), first = L.findIndex((q) => !M[q.key]); i = first < 0 ? 0 : first; }
+        const seg = (name, key, opts) => `<span><span class="lab">${name}</span><span class="seg" data-f="${key}">${opts.map(([v, l]) => `<button type="button" data-v="${v}" class="${String(v) === String(f[key]) ? 'on' : ''}">${l}</button>`).join('')}</span></span>`;
+        app.innerHTML = `<div class="wrap"><p class="crumbs"><a href="#home">Physics</a> › <a href="#practice">Practice</a> › ${esc(COURSES[t.course].name)}</p>
+          <div class="page-h"><p class="kicker">Practice · Topic ${t.n}</p><h1>${esc(t.t)}</h1></div>
+          <div class="opts-bar card">${seg('Level', 'd', [[0, 'All'], [1, 'Easy'], [2, 'Medium'], [3, 'Hard']])}${seg('Kind', 'k', [['all', 'All'], ['calc', 'Calculations'], ['written', 'Written'], ['mc', 'Multiple choice']])}</div>
+          <div class="pq-nav"><button class="btn" type="button" data-go="-1" aria-label="Previous question">←</button><span class="pq-dots" id="dots"></span><button class="btn" type="button" data-go="1" aria-label="Next question">→</button></div>
+          <div id="qh"></div><div class="next-row" id="nx"></div>
+          <div class="row" style="margin:6px 0 60px"><a class="btn" href="#t/${t.id}">The topic’s notes</a><a class="btn" href="#v/${t.id}">Watch the lesson</a></div></div>`;
+        const dots = () => {
+          const M = mine();
+          document.getElementById('dots').innerHTML = `<span class="pq-at">Question <b>${i + 1}</b> of ${L.length}</span><span class="pq-row">${L.map((q, j) => { const r = M[q.key]; return `<button type="button" data-j="${j}" class="pq-d${j === i ? ' on' : ''}${r ? (r[0] === r[1] ? ' ok' : r[0] ? ' part' : ' no') : ''}" aria-label="Question ${j + 1}"></button>`; }).join('')}</span>`;
+        };
+        function show() {
+          dots();
+          const q = L[i], M = mine(), prev = M[q.key], nx = document.getElementById('nx');
+          nx.innerHTML = '';
+          render(document.getElementById('qh'), q, {
+            head: prev ? `<span class="small">Done before: ${prev[0]} / ${prev[1]}</span>` : '',
+            onDone(g, m) {
+              const S = mine(); S[q.key] = [g, m]; store.set('pb-pq', S); dots();
+              nx.innerHTML = i < L.length - 1 ? '<button class="btn primary big" type="button">Next question →</button>' : `<a class="btn primary big" href="#practice">All done: back to the topics</a>`;
+              const b = nx.querySelector('button'); if (b) { b.addEventListener('click', () => { i++; show(); window.scrollTo(0, 0); }); setTimeout(() => { if (q.kind !== 'sq') b.focus({ preventScroll: true }); }, 50); }
+            }
+          });
+        }
+        app.querySelector('.pq-nav').addEventListener('click', (e) => {
+          const b = e.target.closest('[data-go],[data-j]'); if (!b) return;
+          i = b.dataset.j != null ? +b.dataset.j : Math.min(L.length - 1, Math.max(0, i + +b.dataset.go)); show();
+        });
+        app.querySelectorAll('[data-f]').forEach((s) => s.addEventListener('click', (e) => {
+          const b = e.target.closest('button'); if (!b) return; const k = s.dataset.f; f[k] = isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v;
+          s.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); store.set('pb-pq-f', f); apply(); i = 0; show();
+        }));
+        show();
+      }
+      return () => { alive = false; };
+    }
   };
 })();

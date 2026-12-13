@@ -131,13 +131,14 @@
     return { ok: false, close: false, value: v, note: slip };
   }
   /* several numbers: each expected value is looked for among the numbers written (in order when ordered) */
+  // unit: one unit for every value, or a list with one unit per value
   function nums(text, ns, unit, ordered) {
     const all = numbers(text); let got = 0, from = 0;
     const used = new Set();
-    ns.forEach((n) => {
+    ns.forEach((n, j) => {
       for (let i = ordered ? from : 0; i < all.length; i++) {
         if (used.has(i)) continue;
-        const r = num(all[i].raw + (all[i].unit ? ' ' + all[i].unit : ''), n, unit);
+        const r = num(all[i].raw + (all[i].unit ? ' ' + all[i].unit : ''), n, Array.isArray(unit) ? unit[j] : unit);
         if (r.ok) { got++; used.add(i); from = i + 1; return; }
       }
     });
@@ -150,14 +151,22 @@
   const stem = (w) => w.length > 4 ? w.replace(/(ies|es|s|ing|ed|ly)$/, '').replace(/e$/, '') : w;
   const content = (s) => words(s).filter((w) => w.length > 2 && !STOP.has(w)).map(stem);
   const NEG = /\b(not|no|never|doesn'?t|isn'?t|aren'?t|won'?t|cannot|can'?t|without)\b/;
+  // a point may give alternatives ("velocity is zero|v = 0"): any one will do. Numbers in a point must be in the answer.
   function points(text, pts) {
-    const ans = new Set(content(text));
-    return pts.map((p) => {
-      const ks = [...new Set(content(String(p).replace(/^\s*[BMACP]\d\s*/, '')))];
-      if (!ks.length) return false;
+    const ans = new Set(content(text)), got = numbers(text);
+    const flat = (x) => String(x).toLowerCase().replace(/[⁰¹²³⁴-⁹⁻]+/g, (m) => '^' + m.split('').map((c) => SUP[c]).join('')).replace(/\s+/g, ' ').trim();
+    const said = flat(text);
+    const one = (alt) => {
+      const src = alt.replace(/^\s*[BMACP]\d\s*/, ''), want = numbers(src), f = flat(src).replace(/[.,;:]$/, '');
+      // a formula, a symbol or a short word written just as in the mark scheme
+      if (f.length >= 4 ? said.includes(f) : f && new RegExp('(^|[^a-z0-9])' + f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^a-z0-9])').test(said)) return true;
+      const numOk = want.every((n) => got.some((a) => matches(a.v, a.sf, n.v) || a.v === n.v));
+      const ks = [...new Set(content(want.length ? src.replace(/-?\d+(?:\.\d+)?/g, ' ') : src))].filter((k) => !/^\d+$/.test(k));
+      if (!ks.length) return want.length > 0 && numOk;
       const hit = ks.filter((k) => ans.has(k)).length / ks.length;
-      return hit >= 0.6 && ks.length >= 2 ? true : hit >= 0.75;
-    });
+      return numOk && (hit >= 0.6 && ks.length >= 2 ? true : hit >= 0.75);
+    };
+    return pts.map((p) => String(p).split('|').some((alt) => alt.trim() && one(alt)));
   }
   // answers that should score 0 whatever the key words say
   function fairPlay(text, question) {

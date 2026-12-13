@@ -42,7 +42,7 @@
   const clip = (s, n) => (s.length > n ? s.slice(0, n) + '…' : s);
   const turn = (answer, claim) => '<|im_start|>user\nStudent\'s answer: """' + answer + '"""\nClaim: ' + claim + '\nDoes the student\'s answer say this claim?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n' + PREFILL;
   const HEAD = '<|im_start|>system\n' + SYS + '<|im_end|>\n' + SHOTS.map((x) => turn(x[0], x[1]) + x[2] + '"}<|im_end|>\n').join('');
-  const claimOf = (p) => tidy(p).replace(/^\s*[BMACP]\d\s*/, '').replace(/\s*\(?(owtte|or equivalent)\)?\.?$/i, '');
+  const claimOf = (p) => tidy(String(p).split('|')[0]).replace(/^\s*[BMACP]\d\s*/, '').replace(/\s*\(?(owtte|or equivalent)\)?\.?$/i, '');
   const readYes = (r) => { const t = String(r && typeof r === 'object' ? r.text : r || '').trim().toLowerCase(); return t.startsWith('y') ? true : t.startsWith('n') ? false : null; };
 
   async function mark(question, answer, pts) {

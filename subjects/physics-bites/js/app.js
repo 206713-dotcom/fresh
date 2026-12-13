@@ -29,7 +29,7 @@
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
   /* ---------- loading: content comes in when it is first needed ---------- */
-  const V = '7', scripts = {};
+  const V = '8', scripts = {};
   function script(src) {
     return (scripts[src] = scripts[src] || new Promise((ok, no) => {
       const s = document.createElement('script'); s.src = src + (src.includes('?') ? '' : '?v=' + V);
@@ -39,10 +39,12 @@
   const need = (stage) => script('data/' + stage + '.js').then(() => window.PB_DATA[stage]);
   const needBank = (stage) => script('data/bank-' + stage + '.js').then(() => window.PB_BANK[stage]);
   const needKs3 = () => script('data/ks3q.js').then(() => window.PB_KS3);
+  // Twistor's practice questions (data/pq-*.js, tools/build-practice.js): IGCSE and A Level only
+  const needPq = (stage) => (stage === 'gcse' || stage === 'alevel' ? script('data/pq-' + stage + '.js').catch(() => null) : Promise.resolve(null));
   const needGen = (stage) => script('js/gen-kit.js').then(() => script('js/gen-' + stage + '.js')).catch(() => null);
   const needLesson = (id) => script('data/l/' + id + '.js').then(() => window.PB_L[id]);
   const needVideo = () => Promise.all([script('js/art.js'), script('js/grade.js'), script('js/pb-ai.js'), script('js/video.js')]);
-  PB.app = { esc, store, shuffle, need, needBank, needKs3, needGen, needLesson, script, TOPIC, COURSES, STRANDS, HUES, IDX, app, done };
+  PB.app = { esc, store, shuffle, need, needBank, needPq, needKs3, needGen, needLesson, script, TOPIC, COURSES, STRANDS, HUES, IDX, app, done };
 
   /* ---------- black or white screen: the page head sets it before drawing (pb-theme); the button flips it ---------- */
   PB.theme = {
@@ -69,10 +71,11 @@
     const t = TOPIC[a];
     document.querySelectorAll('[data-nav]').forEach((n) => {
       const k = n.dataset.nav;
-      n.classList.toggle('on', k === page || ((page === 't' || page === 'v') && t && t.course === k) || (page === 'sim' && k === 'sims'));
+      n.classList.toggle('on', k === page || ((page === 't' || page === 'v') && t && t.course === k) || (page === 'sim' && k === 'sims') || (page === 'practice' && k === 'practice'));
     });
     if (page === 'level') stop = PB.level ? PB.level(a) : null;
     else if (page === 'exam') stop = PB.exam ? PB.exam(a) : null;
+    else if (page === 'practice') stop = PB.practice ? PB.practice(a) : null;
     else if (COURSES[page]) course(page);
     else if (page === 't' && t) topic(t);
     else if (page === 'v' && t) stop = videoPage(t);
@@ -92,6 +95,7 @@
 
   /* ---------- icons ---------- */
   const IC = {
+    pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
     play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',
     video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>',
     level: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V14M10 20V9M16 20V4M22 20H2"/></svg>',
@@ -125,6 +129,7 @@
       ${lastV ? `<a class="cont card" href="#v/${last.id}"><div><span class="small">Pick up the video where you left off</span><b>${esc(last.t)}</b></div><span class="btn primary">Resume ▶</span></a>` : ''}
       <div class="do">
         <a class="card" href="#videos"><span class="ic">${IC.video}</span><b>Video lessons</b><span>About 35 minutes each (40 for A Level, 55 for Olympiad), with questions in the chat as you watch.</span></a>
+        <a class="card" href="#practice"><span class="ic">${IC.pen}</span><b>Practice</b><span>Every question for a topic, one at a time, with worked solutions.</span></a>
         <a class="card" href="#exam"><span class="ic">${IC.exam}</span><b>Exam prep</b><span>Pick your topics and do as many exam-style questions as you like.</span></a>
         <a class="card" href="#level"><span class="ic">${IC.level}</span><b>Level test</b><span>15 random questions that adapt to you. Find where to start.</span></a>
         <a class="card" href="#sims"><span class="ic">${IC.sim}</span><b>Simulations</b><span>${Object.keys(PB.sims).length} to play with: circuits, waves, orbits and more.</span></a>
@@ -173,7 +178,7 @@
         <h2 class="sect">Quick check</h2><div id="check"></div>
       </div>
       <aside class="tp-side">
-        <div class="card"><h3>Practise</h3><p class="read" style="font-size:15.5px">Exam-style questions on this topic, as many as you like.</p><a class="btn primary wide" href="#exam/${t.id}">Exam prep: this topic</a></div>
+        <div class="card"><h3>Practise</h3><p class="read" style="font-size:15.5px">Every question on this topic, one at a time, with worked solutions. Or a mixed set of exam-style questions.</p><a class="btn primary wide" href="#practice/${t.id}">Practice this topic</a><a class="btn wide" href="#exam/${t.id}">Exam prep: this topic</a></div>
         ${S ? `<div class="card"><h3>Simulation</h3><p class="read" style="font-size:15.5px">${esc(S.title)}</p><a class="btn wide" href="#sim/${t.sim}">Open the simulation</a></div>` : ''}
         ${t.v ? `<div class="card clip"><h3>In 20 seconds</h3><video src="../physics/svideos/${t.id}.mp4" muted playsinline loop preload="none" aria-label="${esc(t.t)}: ${t.v}-second clip, no sound"></video><button class="btn wide" type="button" id="clipBtn">Play the clip</button></div>` : ''}
         ${(() => { const list = IDX[t.stage], nx = list[t.n]; return nx ? `<div class="card"><h3>Next topic</h3><a href="#t/${nx.id}">${esc(nx.t)} →</a></div>` : ''; })()}

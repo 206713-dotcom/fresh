@@ -110,7 +110,7 @@ html[data-theme="light"] .model { box-shadow: 0 20px 50px rgba(0, 0, 0, .18); }
 .model .chips button { border: 1px solid rgba(255, 255, 255, .14); padding: 5px 11px; border-radius: 999px; background: rgba(20, 20, 22, .82); font-size: 13px; color: #c7c7cc; }
 .model .chips button:hover { background: rgba(255, 255, 255, .12); color: #fff; }
 .model .chips button.on { background: #f5f5f7; border-color: #f5f5f7; color: #000; }
-.do { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 14px 0 30px; }
+.do { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 14px 0 30px; }
 .do a { padding: 22px; min-height: 160px; display: flex; flex-direction: column; }
 .do .ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--tint); color: var(--ink); margin-bottom: 14px; }
 .do .ic svg { width: 22px; height: 22px; }
@@ -119,6 +119,7 @@ html[data-theme="light"] .model { box-shadow: 0 20px 50px rgba(0, 0, 0, .18); }
 .cont { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; margin: 0 0 14px; }
 .cont b { display: block; font-weight: 600; font-size: 18px; }
 .foot { text-align: center; color: var(--ink-3); font-size: 13.5px; padding: 30px 0 90px; }
+@media (max-width: 1100px) { .do { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 900px) { .hero { grid-template-columns: 1fr; min-height: 0; } .model { min-height: 0; order: -1; } .model canvas { position: relative; display: block; height: 300px; } .model .cap { position: static; text-align: left; padding: 0 14px 14px; } .model .cap span { margin-left: 0; } .model .chips { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -14px; padding-right: 14px; } .model .chips::-webkit-scrollbar { display: none; } .model .cap b { font-size: 18px; } .model .cap span { font-size: 12.5px; } .do { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .do { grid-template-columns: 1fr; } .do a { min-height: 0; } .levels { gap: 8px; } .levels a { padding: 12px 11px; } .levels b { font-size: 16px; } .levels span { font-size: 12.5px; } .model { border-radius: 20px; } .model .cap span { display: none; } }
 
@@ -277,6 +278,17 @@ details.rev .mark.ok { color: var(--good); } details.rev .mark.no { color: var(-
 .go-bar { position: sticky; bottom: 0; z-index: 20; padding: 12px 0 16px; background: linear-gradient(transparent, var(--bg) 40%); }
 .go-bar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 @media (min-width: 761px) { .go-bar .wrap { padding-left: 190px; padding-right: 170px; } }
+
+/* ---------- Practice: a row of dots, one per question (green right, amber part marks, red wrong) ---------- */
+.tgrid .meter { margin-top: 10px; height: 4px; max-width: none; }
+.pq-nav { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; }
+.pq-nav > .btn { flex: none; width: 44px; padding: 0; }
+.pq-dots { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.pq-at { font-size: 14px; color: var(--ink-3); }
+.pq-row { display: flex; flex-wrap: wrap; gap: 4px; }
+.pq-d { width: 14px; height: 14px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--tint); }
+.pq-d.on { outline: 2px solid var(--ink); outline-offset: 1px; }
+.pq-d.ok { background: var(--good); border-color: var(--good); } .pq-d.part { background: #e0a400; border-color: #e0a400; } .pq-d.no { background: var(--bad); border-color: var(--bad); }
 
 /* ---------- AI marking notice ---------- */
 .ai-note { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; margin: 0 0 14px; font-size: 15px; }
