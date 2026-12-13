@@ -21,11 +21,11 @@ GEO.cases['energy-malaysia'] = {
     ] },
     { h: 'The impacts of the different types of energy being used', items: [
       { t: '<b>Coal:</b> it is the largest single source of electricity and gives more CO<sub>2</sub> per unit of power than any other fuel, which is why the NETR allows no new coal plants and the government plans to retire them all by 2044.', s: [0, 3, 5] },
-      { t: '<b>Oil and gas (economic):</b> producing and exporting oil and LNG earns Malaysia money and gives it a secure fuel supply. But the US trade department notes that gas reserves are being used up quickly while demand at home keeps rising.', s: [1, 17] },
+      { t: '<b>Oil and gas (economic):</b> producing and exporting oil and LNG earns Malaysia money and gives it a secure fuel supply. But the US trade department notes that gas reserves are being used up quickly while demand at home keeps rising.', s: [1, 16] },
       { t: '<b>Gas (environmental):</b> gas gives less CO<sub>2</sub> than coal, but the World Economic Forum warns that replacing coal mainly with gas could lock Malaysia into fossil fuels for decades.', s: [6] },
       { t: '<b>Hydropower (social):</b> Bakun Dam (completed 2011) flooded a large valley, and thousands of indigenous people were moved to the Sungai Asap resettlement scheme, which has been widely criticised as a human rights failure.', s: [10, 11] },
       { t: '<b>Hydropower (protest):</b> the planned Baram Dam would have flooded about 412 km² and displaced up to 20,000 indigenous people. After years of blockades, Sarawak cancelled it in 2016 and returned the land.', s: [9] },
-      { t: '<b>Solar:</b> it gives clean power with no fuel cost. Ember found solar power in Peninsular Malaysia cost 53% less than fossil fuel power in 2023, but solar needs a more flexible grid and storage because it only works in daylight.', s: [0, 18] }
+      { t: '<b>Solar:</b> it gives clean power with no fuel cost. Ember found solar power in Peninsular Malaysia cost 53% less than fossil fuel power in 2023, but solar needs a more flexible grid and storage because it only works in daylight.', s: [0, 17] }
     ] },
     { h: 'The strategies and techniques used to manage energy supplies; including sustainable', items: [
       { t: '<b>National Energy Transition Roadmap (NETR, 2023):</b> it aims for renewables to be 70% of installed capacity by 2050, with no new coal plants. In 2025 the government said Malaysia was on track for 40% by 2035.', s: [3, 4] },

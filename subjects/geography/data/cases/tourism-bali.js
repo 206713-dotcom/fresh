@@ -10,30 +10,30 @@ GEO.cases['tourism-bali'] = {
     { k: 'Tourist levy', v: 'Rp150,000 per foreign visitor from 14 February 2024; about 34% of visitors paid it in 2025, raising Rp369 billion', s: [10, 11] },
     { k: 'Water', v: 'About 65% of the island’s water is used by tourism, the environmental group IDEP estimated (2019)', s: [13] },
     { k: 'Subak', v: 'Bali’s traditional rice-field irrigation system, a UNESCO World Heritage site since 2012', s: [14] },
-    { k: 'Floods of September 2025', v: 'At least 14 people died; later reports gave 18', s: [28, 29] }
+    { k: 'Floods of September 2025', v: 'At least 14 people died; reports of the final toll vary', s: [27, 28] }
   ],
   parts: [
     { h: 'Reasons for the growth of tourism', items: [
       { t: '<b>Record numbers.</b> About 6.3 million foreign tourists visited in 2024, up 19.5% on 2023 and above the 6.2 million of 2019, the last year before the pandemic.', s: [0, 1, 2] },
       { t: '<b>Easy to reach by air.</b> Ngurah Rai international airport handled 17.98 million passengers from January to September 2024, 14% more than a year before, and 10.5 million of them were international.', s: [4] },
       { t: '<b>Close to big markets.</b> Australia sends the most foreign visitors, followed by India and China.', s: [1, 2, 3] },
-      { t: '<b>Culture and landscape.</b> Bali’s Hindu culture, traditional villages such as Penglipuran and the rice terraces of the subak system, a UNESCO World Heritage site since 2012, attract visitors.', s: [14, 25, 26] },
+      { t: '<b>Culture and landscape.</b> Bali’s culture, traditional villages such as Penglipuran and the rice terraces of the subak system, a UNESCO World Heritage site since 2012, attract visitors.', s: [14, 25, 26] },
       { t: '<b>A world stage.</b> Bali hosted the G20 summit in November 2022, which put the island in the news as its tourism recovered after the pandemic.', s: [5, 6] }
     ] },
     { h: 'The benefits and problems caused by tourism', items: [
       { t: '<b>Benefit: income and jobs (economic).</b> Tourism is Bali’s main industry: estimates of its share of the economy range from just over half to about 60%.', s: [5, 8] },
       { t: '<b>Problem: depending on one industry (economic).</b> When foreign visitors almost stopped in 2020, Bali’s economy shrank by 9.31%, one of the worst falls in Indonesia, and more than 92,000 people working in tourism lost their jobs.', s: [7, 8, 9, 5, 6] },
       { t: '<b>Problem: water (environmental).</b> The group IDEP estimated in 2019 that 65% of the island’s water was used by tourism, and groundwater is being used up. Shortages now affect the subak rice fields, and some fields have been turned into tourist developments.', s: [13, 14, 15] },
-      { t: '<b>Problem: building on farmland and floods (environmental and social).</b> In September 2025 floods hit Denpasar and much of Bali, and at least 14 people died. Environmental damage and the conversion of farmland worsened the floods, and many Balinese blamed tourism development.', s: [16, 28, 29, 18] },
+      { t: '<b>Problem: building on farmland and floods (environmental and social).</b> In September 2025 floods hit Denpasar and much of Bali, and at least 14 people died. Environmental damage and the conversion of farmland worsened the floods, and many Balinese blamed tourism development.', s: [16, 27, 28, 18] },
       { t: '<b>Problem: waste (environmental).</b> In 2025 the governor said nearly all of Bali’s landfill sites were full, mostly with single-use plastic, especially water bottles.', s: [20] },
       { t: '<b>Problem: badly behaved visitors (social).</b> Deportations of foreigners rose from 188 in 2022 to 340 in 2023, often for overstaying visas or working illegally, and 378 had been deported by September 2024.', s: [23, 24] },
       { t: '<b>Benefit: keeping traditions alive (social).</b> Penglipuran, a traditional village, was named one of UN Tourism’s Best Tourism Villages in 2023, a scheme for villages that use tourism to empower local people and preserve their heritage.', s: [25, 26] }
     ] },
     { h: 'The strategies and techniques used to sustainably manage tourism in the named country or area', items: [
-      { t: '<b>A tourist levy.</b> Since 14 February 2024 foreign visitors must pay Rp150,000 once per trip, and the money is meant to protect Bali’s culture and environment. But only about 34% of visitors paid in 2025 (2.4 million people, Rp369 billion), so police began checking visitors at top attractions.', s: [10, 11, 12] },
+      { t: '<b>A tourist levy.</b> Since 14 February 2024 foreign visitors must pay Rp150,000 once per trip, and the money is meant to protect Bali’s culture and environment. But in 2024 only about 40% had paid at first, so police began checking visitors at top attractions, and in 2025 only about 34% paid (2.4 million people, raising Rp369 billion).', s: [10, 11, 12] },
       { t: '<b>Sustainable: banning small plastic bottles.</b> A 2025 circular from the governor bans producing drinking water in single-use plastic bottles under one litre and limits other single-use plastics in hotels, restaurants and shops. It is sustainable because it cuts waste at the source instead of filling landfill, but businesses have struggled to adapt.', s: [20, 21, 22] },
       { t: '<b>Sustainable: no new hotels on farmland.</b> After the 2025 floods, the governor promised a moratorium on turning productive land, such as rice fields, into hotels and villas. He said it may slow new hotel building in the short term but protects Bali’s environment in the long run. The environmental group Walhi said it had asked for this for over a decade.', s: [17, 19] },
-      { t: '<b>Sustainable: community-based tourism.</b> In villages such as Penglipuran, local people run tourism around their traditions. It is sustainable because local people earn from visitors while keeping their culture and village, and it spreads visitors beyond the crowded south.', s: [25, 26] },
+      { t: '<b>Sustainable: community-based tourism.</b> In villages such as Penglipuran, tourism is built around the village’s own traditions; UN Tourism named it a Best Tourism Village in 2023, a scheme that rewards villages that empower local people and preserve their heritage. It is sustainable because local people can earn from visitors while keeping their culture and village.', s: [25, 26] },
       { t: '<b>Protecting the subak.</b> UNESCO listed the subak landscape in 2012 to protect it, but water shortages and land sales still threaten the rice fields.', s: [14, 15] },
       { t: '<b>Controlling visitor behaviour.</b> Immigration officers have deported more foreigners who overstay visas or work illegally, with 378 deported by September 2024.', s: [24, 23] },
       { t: '<b>Evaluation.</b> The levy raised money but most visitors did not pay, and the plastic ban and moratorium came only after landfill was full and floods had killed people. Tourism brings jobs and income for many Balinese, but farmers and residents short of water have borne much of the cost.', s: [11, 20, 19, 13] }
@@ -88,7 +88,6 @@ GEO.cases['tourism-bali'] = {
     { t: 'Masuk kuartal III tahun 2024, 378 WNA dideportasi dari Bali', org: 'Directorate General of Immigration, Indonesia', url: 'https://imigrasi.go.id/siaran_pers/2024/09/12/masuk-kuartal-iii-tahun-2024-378-wna-dideportasi-dari-bali', date: '2024-09' },
     { t: 'Penglipuran village wins UNWTO 2023 awards', org: 'Love Bali (Bali Provincial Government)', url: 'https://lovebali.baliprov.go.id/article/detail/1700194585565/penglipuran-village-wins-unwto-2023-awards', date: '2023-11' },
     { t: 'Penglipuran, Bali Province, Indonesia (Best Tourism Villages)', org: 'UN Tourism', url: 'https://tourism-villages.unwto.org/en/villages/penglipuran/', date: '2023' },
-    { t: 'Bali takes massive economic hit from worst flooding in years', org: 'The Jakarta Post', url: 'https://www.thejakartapost.com/business/2025/09/14/bali-takes-massive-economic-hit-from-worst-flooding-in-years', date: '2025-09' },
     { t: 'A paradise lost', org: 'The Jakarta Post', url: 'https://www.thejakartapost.com/opinion/2025/09/20/a-paradise-lost', date: '2025-09' },
     { t: 'Lingkungan rusak dan alih fungsi lahan perparah dampak banjir Bali', org: 'Mongabay Indonesia', url: 'https://mongabay.co.id/2025/09/16/lingkungan-rusak-dan-alih-fungsi-lahan-perparah-dampak-banjir-bali/', date: '2025-09' }
   ],
