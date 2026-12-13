@@ -396,15 +396,13 @@
     let W = 0, H = 0, dpr = 1;
     function size() { const r = stage.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); stage.style.setProperty('--u', (W / 100) + 'px'); }
     const ro = new ResizeObserver(() => { size(); }); ro.observe(stage); size();
-    const DOTS = []; for (let i = 0; i < 46; i++) DOTS.push([Math.random(), Math.random(), 0.2 + Math.random() * 0.8, Math.random() * 6.28]);
     let tArt = 0, lastNow = 0, visible = true;
     const io = new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) kick(); }); io.observe(stage);
     function draw(now) {
       raf = 0; if (!alive) return;
       const dt = lastNow ? Math.min(0.05, (now - lastNow) / 1000) : 0; lastNow = now; tArt += dt;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#1d1145'); g.addColorStop(1, '#120a2e'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-      DOTS.forEach(([x, y, s, p]) => { ctx.fillStyle = `rgba(127,180,255,${0.08 + 0.1 * s})`; ctx.beginPath(); ctx.arc(((x + tArt * 0.004 * s) % 1) * W, (y + 0.02 * Math.sin(tArt * 0.3 + p)) * H, 1 + 2 * s, 0, 6.283); ctx.fill(); });
+      ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
       const s = S[si]; let mode = s.mode || MODE[s.k] || 'bg'; if (mode === 'side' && W < 560) mode = 'bg';
       if (mode === 'side') { ctx.save(); ctx.translate(W * 0.56, H * 0.1); PB.art.paint(s.art, ctx, W * 0.41, H * 0.74, tArt); ctx.restore(); }
       else if (mode === 'full') { ctx.save(); ctx.globalAlpha = W < 560 ? 0.08 : 0.3; ctx.translate(W * 0.58, H * 0.14); PB.art.paint(s.art, ctx, W * 0.38, H * 0.72, tArt); ctx.restore(); }

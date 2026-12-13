@@ -4,8 +4,8 @@
 (function () {
   const PB = (window.PB = window.PB || {});
   const TAU = Math.PI * 2;
-  const K = { ink: '#eef0ff', soft: '#a3a8d2', dim: 'rgba(164,172,255,.35)', faint: 'rgba(164,172,255,.14)', blue: '#7fb4ff', orange: '#ffb86b', green: '#86e3b6', red: '#ff8f8a', purple: '#c49bff', yellow: '#ffd36b', teal: '#5fd6c8', panel: '#171b47' };
-  const FONT = '"Jost", system-ui, sans-serif';
+  const K = { ink: '#f5f5f7', soft: '#a1a1a6', dim: 'rgba(255,255,255,.32)', faint: 'rgba(255,255,255,.12)', blue: '#7fb4ff', orange: '#ffb86b', green: '#86e3b6', red: '#ff8f8a', purple: '#c49bff', yellow: '#ffd36b', teal: '#5fd6c8', panel: '#161617' };
+  const FONT = '-apple-system, BlinkMacSystemFont, "SF Pro Text", InterVariable, system-ui, sans-serif';
   let c = null;
   const L = (x1, y1, x2, y2, col, w, dash) => { c.strokeStyle = col; c.lineWidth = w || 2; if (dash) c.setLineDash(dash); c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); if (dash) c.setLineDash([]); };
   const O = (x, y, r, fill, stroke, w) => { c.beginPath(); c.arc(x, y, Math.max(0.1, r), 0, TAU); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = w || 2; c.stroke(); } };
@@ -30,7 +30,7 @@
     L(20, road + 22, w - 20, road + 22, K.dim, 2);
     for (let i = 0; i <= Math.floor(tt); i++) { const si = 0.5 * a * i * i * (w / 600); if (si <= w - 120) O(x0 + 30 + si, road + 34, 4, K.yellow); }
     const cx = x0 + s;
-    R(cx, road - 8, 64, 24, K.blue, null, 0, 8); R(cx + 12, road - 22, 34, 16, K.blue, null, 0, 6); O(cx + 14, road + 17, 7, '#0c0e26', K.ink, 2); O(cx + 50, road + 17, 7, '#0c0e26', K.ink, 2);
+    R(cx, road - 8, 64, 24, K.blue, null, 0, 8); R(cx + 12, road - 22, 34, 16, K.blue, null, 0, 6); O(cx + 14, road + 17, 7, '#000', K.ink, 2); O(cx + 50, road + 17, 7, '#000', K.ink, 2);
     A(cx + 70, road + 4, cx + 70 + 16 + tt * 8, road + 4, K.orange, 3);
     const gx = w * 0.55, gy = 24, gw = w * 0.4, gh = h * 0.38; axes(gx, gy, gw, gh, 't', 'v');
     P([[gx, gy + gh], [gx + gw * Math.min(1, k * 1.05), gy + gh - gh * 0.9 * Math.min(1, k * 1.05)]], K.yellow, 3);
@@ -62,7 +62,7 @@
     const top = 24, x = w * 0.3, ext = 70 + 40 * Math.sin(t * 2.4), n = 14, end = top + 60 + ext;
     L(x - 60, top, x + 60, top, K.soft, 4);
     const pts = [[x, top]]; for (let i = 1; i < n; i++) pts.push([x + (i % 2 ? 18 : -18), top + 10 + ((end - top - 20) * i) / n]); pts.push([x, end]); P(pts, K.ink, 2.5);
-    R(x - 30, end, 60, 50, K.blue, null, 0, 8); T('m', x, end + 25, '#0c0e26', 18);
+    R(x - 30, end, 60, 50, K.blue, null, 0, 8); T('m', x, end + 25, '#000', 18);
     const gx = w * 0.58, gy = 40, gw = w * 0.34, gh = h * 0.55; axes(gx, gy, gw, gh, 'extension', 'F');
     P([[gx, gy + gh], [gx + gw * 0.75, gy + gh * 0.12]], K.yellow, 3); P([[gx + gw * 0.75, gy + gh * 0.12], [gx + gw * 0.95, gy + gh * 0.02]], K.red, 3);
     const e = (ext - 30) / 80; O(gx + gw * 0.75 * e, gy + gh - gh * 0.88 * e, 6, K.orange);
@@ -72,8 +72,8 @@
   D.moments = (w, h, t) => {
     const px = w / 2, py = h * 0.62, ang = 0.18 * Math.cos(t * 1.3) * Math.exp(-cyc(t, 8) * 2.5), L1 = w * 0.32;
     c.save(); c.translate(px, py); c.rotate(ang); R(-L1 - 20, -8, 2 * L1 + 40, 12, K.soft, null, 0, 4);
-    R(-L1 - 10, -60, 52, 52, K.blue, null, 0, 6); T('2 kg', -L1 + 16, -34, '#0c0e26', 15);
-    R(L1 * 0.5 - 28, -84, 56, 76, K.orange, null, 0, 6); T('4 kg', L1 * 0.5, -46, '#0c0e26', 15);
+    R(-L1 - 10, -60, 52, 52, K.blue, null, 0, 6); T('2 kg', -L1 + 16, -34, '#000', 15);
+    R(L1 * 0.5 - 28, -84, 56, 76, K.orange, null, 0, 6); T('4 kg', L1 * 0.5, -46, '#000', 15);
     c.restore();
     c.fillStyle = K.dim; c.beginPath(); c.moveTo(px, py + 4); c.lineTo(px - 26, py + 52); c.lineTo(px + 26, py + 52); c.closePath(); c.fill();
     T('clockwise moment = anticlockwise moment', w / 2, 30, K.yellow, 16); T('2 × d = 4 × d/2', w / 2, 56, K.soft, 15);
@@ -195,10 +195,10 @@
   D.circuit = (w, h, t) => {
     const x0 = w * 0.16, y0 = h * 0.18, x1 = w * 0.84, y1 = h * 0.82, per = 2 * (x1 - x0 + y1 - y0);
     R(x0, y0, x1 - x0, y1 - y0, null, K.soft, 3, 4);
-    R(x0 - 14, (y0 + y1) / 2 - 30, 28, 60, '#10132f'); L(x0 - 16, (y0 + y1) / 2 - 8, x0 + 16, (y0 + y1) / 2 - 8, K.ink, 3); L(x0 - 8, (y0 + y1) / 2 + 8, x0 + 8, (y0 + y1) / 2 + 8, K.ink, 6);
+    R(x0 - 14, (y0 + y1) / 2 - 30, 28, 60, '#000'); L(x0 - 16, (y0 + y1) / 2 - 8, x0 + 16, (y0 + y1) / 2 - 8, K.ink, 3); L(x0 - 8, (y0 + y1) / 2 + 8, x0 + 8, (y0 + y1) / 2 + 8, K.ink, 6);
     T('cell', x0 - 34, (y0 + y1) / 2, K.soft, 13, 'right');
-    const lx = (x0 + x1) / 2; O(lx, y0, 22, '#10132f', K.ink, 2.5); O(lx, y0, 13, `rgba(255,211,107,${0.55 + 0.3 * Math.sin(t * 6)})`); L(lx - 15, y0 - 15, lx + 15, y0 + 15, K.ink, 2); L(lx - 15, y0 + 15, lx + 15, y0 - 15, K.ink, 2);
-    R(x1 - 26, (y0 + y1) / 2 - 22, 52, 44, '#10132f', K.blue, 2.5, 22); T('A', x1, (y0 + y1) / 2, K.blue, 18);
+    const lx = (x0 + x1) / 2; O(lx, y0, 22, '#000', K.ink, 2.5); O(lx, y0, 13, `rgba(255,211,107,${0.55 + 0.3 * Math.sin(t * 6)})`); L(lx - 15, y0 - 15, lx + 15, y0 + 15, K.ink, 2); L(lx - 15, y0 + 15, lx + 15, y0 - 15, K.ink, 2);
+    R(x1 - 26, (y0 + y1) / 2 - 22, 52, 44, '#000', K.blue, 2.5, 22); T('A', x1, (y0 + y1) / 2, K.blue, 18);
     for (let i = 0; i < 26; i++) {
       let d = ((i / 26) * per + t * 60) % per; let x, y;
       if (d < x1 - x0) { x = x0 + d; y = y1; } else if ((d -= x1 - x0) < y1 - y0) { x = x1; y = y1 - d; } else if ((d -= y1 - y0) < x1 - x0) { x = x1 - d; y = y0; } else { d -= x1 - x0; x = x0; y = y0 + d; }
@@ -217,13 +217,13 @@
       O(cx + a * Math.cos(s) * (1 + k * 0.25), cy - b * Math.sin(s) - mh / 2 + 4, 3.5, K.teal); O(cx + a * Math.cos(s) * (1 + k * 0.25), cy + b * Math.sin(s) + mh / 2 - 4, 3.5, K.teal);
     }
     R(cx - mw / 2, cy - mh / 2, mw / 2, mh, K.red); R(cx, cy - mh / 2, mw / 2, mh, K.blue);
-    T('N', cx + mw / 4, cy, '#0c0e26', 20); T('S', cx - mw / 4, cy, '#0c0e26', 20);
+    T('N', cx + mw / 4, cy, '#000', 20); T('S', cx - mw / 4, cy, '#000', 20);
     T('field lines run from N to S', cx, 22, K.soft, 14);
   };
   /* generator / motor: a coil turning in a field, and the a.c. it makes */
   D.coil = (w, h, t) => {
     const cx = w * 0.3, cy = h * 0.5, th = t * 2.2, cw = 70 * Math.abs(Math.cos(th)) + 4;
-    R(cx - 150, cy - 60, 40, 120, K.red); R(cx + 110, cy - 60, 40, 120, K.blue); T('N', cx - 130, cy, '#0c0e26', 18); T('S', cx + 130, cy, '#0c0e26', 18);
+    R(cx - 150, cy - 60, 40, 120, K.red); R(cx + 110, cy - 60, 40, 120, K.blue); T('N', cx - 130, cy, '#000', 18); T('S', cx + 130, cy, '#000', 18);
     for (let y = -40; y <= 40; y += 20) A(cx - 104, cy + y, cx + 104, cy + y, K.faint, 1.5);
     R(cx - cw, cy - 70, 2 * cw, 140, null, K.orange, 4, 4);
     const gx = w * 0.62, gy = h * 0.22, gw = w * 0.32, gh = h * 0.56; axes(gx, gy, gw, gh * 1, 'time', 'e.m.f.');
@@ -310,7 +310,7 @@
     const x0 = w * 0.25, x1 = w * 0.75;
     R(x0 - 12, 30, 12, h - 60, K.red); R(x1, 30, 12, h - 60, K.blue); T('+', x0 - 6, 18, K.red, 18); T('−', x1 + 6, 18, K.blue, 18);
     for (let y = 50; y < h - 40; y += 34) A(x0 + 6, y, x1 - 8, y, K.faint, 2);
-    const k = cyc(t, 3), px = x0 + 20 + (x1 - x0 - 50) * k * k; O(px, h / 2, 9, K.yellow); T('+', px, h / 2, '#0c0e26', 13);
+    const k = cyc(t, 3), px = x0 + 20 + (x1 - x0 - 50) * k * k; O(px, h / 2, 9, K.yellow); T('+', px, h / 2, '#000', 13);
     T('E = V / d, the same everywhere between the plates', w / 2, h - 12, K.soft, 14);
   };
   /* capacitor: charging and discharging through a resistor */
@@ -349,7 +349,7 @@
     const k = cyc(t, 4), cx = w * 0.35, cy = h / 2;
     O(cx, cy, 60, null, K.soft, 2);
     const q = k < 0.5 ? ['u', 'd', 'd'] : ['u', 'u', 'd'], cols = { u: K.red, d: K.blue };
-    q.forEach((f, i) => { const a = (i * TAU) / 3 + t * 0.6, x = cx + 30 * Math.cos(a), y = cy + 30 * Math.sin(a); O(x, y, 16, cols[f]); T(f, x, y, '#0c0e26', 16); });
+    q.forEach((f, i) => { const a = (i * TAU) / 3 + t * 0.6, x = cx + 30 * Math.cos(a), y = cy + 30 * Math.sin(a); O(x, y, 16, cols[f]); T(f, x, y, '#000', 16); });
     T(k < 0.5 ? 'neutron (udd)' : 'proton (uud)', cx, cy + 86, K.ink, 15);
     if (k > 0.5) { const s = (k - 0.5) * 2; O(cx + 70 + s * 200, cy - s * 60, 7, K.yellow); T('e⁻', cx + 70 + s * 200, cy - s * 60 - 18, K.yellow, 14); O(cx + 70 + s * 180, cy + s * 50, 4, K.soft); T('ν̄', cx + 70 + s * 180, cy + s * 50 + 16, K.soft, 14); }
   };

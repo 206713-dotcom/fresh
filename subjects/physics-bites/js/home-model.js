@@ -10,8 +10,8 @@
   const TAU = Math.PI * 2, R = Math.random;
   const small = () => innerWidth < 700;
 
-  /* colours: 0 = deep violet, 0.5 = rose, 1 = amber; with 10 steps of opacity */
-  const STOPS = [[72, 38, 168], [196, 84, 168], [242, 156, 48]];
+  /* colours on the black screen: 0 = cool grey, 0.5 = white, 1 = amber; with 10 steps of opacity */
+  const STOPS = [[108, 128, 168], [236, 237, 242], [255, 174, 66]];
   const LUT = [];
   for (let c = 0; c <= 20; c++) {
     const u = c / 20, k = u < 0.5 ? 0 : 1, f = u < 0.5 ? u * 2 : (u - 0.5) * 2, a = STOPS[k], b = STOPS[k + 1];

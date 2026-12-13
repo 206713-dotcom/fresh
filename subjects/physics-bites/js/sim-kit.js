@@ -7,11 +7,11 @@
   const defs = (PB.sims = PB.sims || {});
   PB.sim = (id, def) => { defs[id] = def; };
 
-  /* Colours, one meaning each across every simulation: Twistor's night (the deep indigo of its pages, light for meaning).
+  /* Colours, one meaning each across every simulation: a black screen with white and grey lines, colour only for meaning.
      paper: graph boxes and panels drawn on the picture; onFill: text written on a coloured shape. */
   const C = PB.C = {
-    bg: '#10132f', paper: '#171b47', ink: '#eef0ff', soft: '#a3a8d2', line: 'rgba(164, 172, 255, 0.32)', grid: 'rgba(164, 172, 255, 0.11)',
-    blue: '#7fb4ff', orange: '#ffb86b', green: '#86e3b6', red: '#ff8f8a', purple: '#c49bff', yellow: '#ffd36b', teal: '#5fd6c8', onFill: '#0c0e26'
+    bg: '#000000', paper: '#161617', ink: '#f5f5f7', soft: '#a1a1a6', line: 'rgba(255, 255, 255, 0.3)', grid: 'rgba(255, 255, 255, 0.09)',
+    blue: '#7fb4ff', orange: '#ffb86b', green: '#86e3b6', red: '#ff8f8a', purple: '#c49bff', yellow: '#ffd36b', teal: '#5fd6c8', onFill: '#000000'
   };
 
   function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }

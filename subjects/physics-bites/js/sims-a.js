@@ -6,7 +6,7 @@
   const g = 9.8, PI = Math.PI;
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   /* Solid objects on the night picture (roads, beams, supports, pistons): a lighter indigo, never a white block */
-  const SOLID = '#232866', SOLID2 = '#343a85';
+  const SOLID = '#2c2c2e', SOLID2 = '#3a3a3c';
 
   /* Number with d decimals, a real minus sign and no "-0.0" */
   function fx(v, d) {

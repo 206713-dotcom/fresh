@@ -89,7 +89,7 @@
           });
           // the curves at the starting values, faint, to compare with
           if (spec.ghost && sl.some((s2, i) => s2.value !== v0[i])) curves.forEach((c) => {
-            ctx.strokeStyle = 'rgba(163,168,210,0.55)'; ctx.lineWidth = 1.8; ctx.setLineDash([5, 5]); ctx.beginPath(); let pen = false;
+            ctx.strokeStyle = 'rgba(161,161,166,0.55)'; ctx.lineWidth = 1.8; ctx.setLineDash([5, 5]); ctx.beginPath(); let pen = false;
             for (let i = 0; i <= N; i++) { const x = x0 + i * step, y = c.fn([x, t].concat(v0)); if (!isFinite(y)) { pen = false; continue; } const py = Math.max(-2000, Math.min(2000, Y(y))); if (pen) ctx.lineTo(X(x), py); else ctx.moveTo(X(x), py); pen = true; }
             ctx.stroke(); ctx.setLineDash([]);
           });
@@ -129,7 +129,7 @@
           let ly = pos[0] === 'b' ? T + h - 16 - 26 * (lab.length - 1) : T + 16;
           const lx = pos[1] === 'r' ? L + w - 8 - lw : L + 8;
           lab.forEach((c) => { const col = C[c.c] || c.c || C.blue;
-            k.rect(lx, ly - 11, lw, 22, 'rgba(16,19,47,0.82)'); k.line(lx + 6, ly, lx + 22, ly, col, 3); k.text(c.label, lx + 28, ly, col, 13, 'left', 600); ly += 26; });
+            k.rect(lx, ly - 11, lw, 22, 'rgba(0,0,0,0.82)'); k.line(lx + 6, ly, lx + 22, ly, col, 3); k.text(c.label, lx + 28, ly, col, 13, 'left', 600); ly += 26; });
           // readout
           const bits = sl.map((s, i) => `${P[i].label || P[i].n} <b>${fx(s.value, decs(P[i].step || 1))}${P[i].unit ? ' ' + P[i].unit : ''}</b>`);
           reads.forEach((r) => { const v = r.fn(vals(0)); bits.push(`${r.label} <b>${fx(v, r.d != null ? r.d : autoD(v))}${r.unit ? ' ' + r.unit : ''}</b>`); });

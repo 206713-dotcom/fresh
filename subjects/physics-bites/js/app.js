@@ -16,7 +16,7 @@
     alevel: { M: 'Mechanics & materials', W: 'Waves', E: 'Electricity & fields', Q: 'Particles, quantum & nuclear', S: 'Circular motion, gravity & space', T: 'Thermal physics' },
     olympiad: { M: 'Mechanics', T: 'Thermal physics', E: 'Electricity & magnetism', W: 'Waves & optics', Q: 'Relativity & modern physics' }
   };
-  const HUES = { M: '#1673dc', T: '#d4651c', W: '#0c9a8a', E: '#5b55df', Q: '#b0388c', S: '#3b6aa8' };
+  const HUES = { M: '#1673dc', T: '#d4651c', W: '#0c9a8a', E: '#e0b400', Q: '#b0388c', S: '#3b6aa8' };
   const TOPIC = {};
   for (const key in COURSES) (IDX[COURSES[key].stage] = IDX[COURSES[key].stage] || []).forEach((t, i) => { TOPIC[t.id] = Object.assign({ course: key, stage: COURSES[key].stage, n: i + 1 }, t); });
 
@@ -29,7 +29,7 @@
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
   /* ---------- loading: content comes in when it is first needed ---------- */
-  const V = '6', scripts = {};
+  const V = '7', scripts = {};
   function script(src) {
     return (scripts[src] = scripts[src] || new Promise((ok, no) => {
       const s = document.createElement('script'); s.src = src + (src.includes('?') ? '' : '?v=' + V);
@@ -43,6 +43,22 @@
   const needLesson = (id) => script('data/l/' + id + '.js').then(() => window.PB_L[id]);
   const needVideo = () => Promise.all([script('js/art.js'), script('js/grade.js'), script('js/pb-ai.js'), script('js/video.js')]);
   PB.app = { esc, store, shuffle, need, needBank, needKs3, needGen, needLesson, script, TOPIC, COURSES, STRANDS, HUES, IDX, app, done };
+
+  /* ---------- black or white screen: the page head sets it before drawing (pb-theme); the button flips it ---------- */
+  PB.theme = {
+    get: () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'),
+    set(t) {
+      const root = document.documentElement, meta = document.querySelector('meta[name="theme-color"]');
+      if (t === 'light') root.dataset.theme = 'light'; else delete root.dataset.theme;
+      try { localStorage.setItem('pb-theme', t === 'light' ? 'light' : 'dark'); } catch (e) { /* private mode */ }
+      if (meta) meta.content = t === 'light' ? '#ffffff' : '#000000';
+      const b = document.getElementById('pb-theme');
+      if (b) { const l = t === 'light'; b.setAttribute('aria-pressed', String(l)); b.title = b.ariaLabel = l ? 'Black screen' : 'White screen'; b.setAttribute('aria-label', b.title); }
+      document.dispatchEvent(new CustomEvent('pb-theme', { detail: PB.theme.get() }));
+    },
+    toggle() { PB.theme.set(PB.theme.get() === 'light' ? 'dark' : 'light'); }
+  };
+  { const b = document.getElementById('pb-theme'); if (b) { b.addEventListener('click', PB.theme.toggle); if (PB.theme.get() === 'light') { b.setAttribute('aria-pressed', 'true'); b.title = 'Black screen'; b.setAttribute('aria-label', 'Black screen'); } } }
 
   /* ---------- router ---------- */
   let stop = null;
@@ -108,7 +124,7 @@
       </section>
       ${lastV ? `<a class="cont card" href="#v/${last.id}"><div><span class="small">Pick up the video where you left off</span><b>${esc(last.t)}</b></div><span class="btn primary">Resume ▶</span></a>` : ''}
       <div class="do">
-        <a class="card" href="#videos"><span class="ic">${IC.video}</span><b>Video lessons</b><span>About 35 minutes each (50 for Olympiad), with questions in the chat as you watch.</span></a>
+        <a class="card" href="#videos"><span class="ic">${IC.video}</span><b>Video lessons</b><span>About 35 minutes each (40 for A Level, 55 for Olympiad), with questions in the chat as you watch.</span></a>
         <a class="card" href="#exam"><span class="ic">${IC.exam}</span><b>Exam prep</b><span>Pick your topics and do as many exam-style questions as you like.</span></a>
         <a class="card" href="#level"><span class="ic">${IC.level}</span><b>Level test</b><span>15 random questions that adapt to you. Find where to start.</span></a>
         <a class="card" href="#sims"><span class="ic">${IC.sim}</span><b>Simulations</b><span>${Object.keys(PB.sims).length} to play with: circuits, waves, orbits and more.</span></a>
@@ -166,7 +182,7 @@
     // a still frame of the video's picture on the card
     script('js/art.js').then(() => {
       const cv = app.querySelector('.vcard canvas'); if (!cv) return; const r = cv.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1);
-      cv.width = r.width * k; cv.height = r.height * k; const x = cv.getContext('2d'); x.scale(k, k); x.fillStyle = '#1a1040'; x.fillRect(0, 0, r.width, r.height);
+      cv.width = r.width * k; cv.height = r.height * k; const x = cv.getContext('2d'); x.scale(k, k); x.fillStyle = '#000'; x.fillRect(0, 0, r.width, r.height);
       x.globalAlpha = 0.85; x.translate(r.width * 0.05, r.height * 0.08); PB.art.paint(PB.art.forTopic(t.id), x, r.width * 0.9, r.height * 0.84, 1.3);
     }).catch(() => {});
     need(t.stage).then((data) => {
@@ -222,7 +238,7 @@
     const vids = store.get('pb-vid', {});
     app.innerHTML = `<div class="wrap"><p class="crumbs"><a href="#home">Physics</a> › Video lessons</p>
       <div class="page-h"><p class="kicker">Watch · one long video for every topic</p><h1>Video lessons</h1>
-      <p class="read">About 35 minutes each (50 for Olympiad), from the basics to exam standard: the ideas, where the equations come from, worked examples to try first, common mistakes and exam questions. The video stops for questions and waits for your answer in the chat.</p></div>
+      <p class="read">About 35 minutes each (40 for A Level, 55 for Olympiad), from the basics to exam standard: the ideas, where the equations come from, worked examples to try first, common mistakes and exam questions. The video stops for questions and waits for your answer in the chat.</p></div>
       ${Object.keys(COURSES).map((key) => `<section class="group" style="--hue:${COURSES[key].hue}"><h2>${COURSES[key].name}</h2><ul class="tgrid">${IDX[COURSES[key].stage].map((t, i) => {
         const v = vids[t.id];
         return `<li><a class="card" href="#v/${t.id}"><span class="n">${i + 1}</span><span class="t">${esc(t.t)}</span><span class="m"><span>${v && v.si > 2 ? (v.si >= v.of - 1 ? '✓ watched' : '▶ carry on') : '▶ about ' + COURSES[key].mins + ' min'}</span>${v && v.asked ? `<span>${v.right}/${v.asked} right</span>` : ''}</span></a></li>`;

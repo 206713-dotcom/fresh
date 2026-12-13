@@ -9,7 +9,7 @@
   const minus = (s) => String(s).replace('-', '−');
   /* Night picture: magnet poles are deep tints (solid, so what is behind stays hidden) with bright outlines and letters;
      PANEL is a lighter indigo for solid objects such as the lamp and the metal plate */
-  const NPOLE = '#3b293f', SPOLE = '#243054', PANEL = '#2b3175';
+  const NPOLE = '#3b293f', SPOLE = '#24324a', PANEL = '#2c2c2e';
   /* n significant figures, keeping trailing zeros (0.200, 30.0) */
   function sf(x, n) {
     if (!isFinite(x)) return '∞';
@@ -125,7 +125,7 @@
       const ang = k.slider('Angle of incidence', 0, 89, 1, 35, (v) => v + '°');
       const mat = k.choice([['water', 'Water'], ['glass', 'Glass'], ['diamond', 'Diamond']], 'glass');
       const dir = k.choice([['in', 'Air → material'], ['out', 'Material → air']], 'in');
-      const OX = 300, OY = 168, L = 160, TINT = '#1d2648';
+      const OX = 300, OY = 168, L = 160, TINT = '#1c1c1e';
       function ray(x1, y1, x2, y2, w, alpha) {
         k.ctx.globalAlpha = alpha;
         k.line(x1, y1, x2, y2, C.blue, w);
@@ -654,7 +654,7 @@
             poly(k, pts, col, 2);
           }
           // plate
-          k.rect(250, PY, 290, 18, '#3a4086', C.soft, 1.5);
+          k.rect(250, PY, 290, 18, '#3a3a3c', C.soft, 1.5);
           k.text(`${name} plate · work function φ = ${phi} eV`, 395, 302, C.ink, 13, 'center', 600);
           for (const e of elec) k.circle(e.x, e.y, 4, C.blue);
           k.circle(498, 24, 4, C.blue); k.text('electron', 508, 24, C.soft, 12);
