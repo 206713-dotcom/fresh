@@ -79,5 +79,5 @@ GEO.cases['flood-ahr-2021'] = {
     { t: '2021 the costliest year of natural catastrophes in Germany, says the GDV', org: 'Reinsurance News', url: 'https://www.reinsurancene.ws/2021-the-costliest-year-of-natural-catastrophes-in-germany-says-the-gdv/', date: '2022' },
     { t: 'Nach der Flut an der Ahr 2021', org: 'Bundeszentrale für politische Bildung (German Federal Agency for Civic Education)', url: 'https://www.bpb.de/kurz-knapp/hintergrund-aktuell/522893/nach-der-flut-an-der-ahr-2021/' }
   ],
-  checked: ''
+  checked: 'Checked 2026-12-13: 30 claims checked; insured losses corrected (GDV, not Munich Re: €7 billion first, later €8.2 billion); state-of-emergency question corrected from Altenahr to the Ahrweiler district; zoning rules no longer pinned to Walporzheim; real titles given for three NHESS papers; sources added for Munich Re, GDV and the 34 barred homes.'
 };

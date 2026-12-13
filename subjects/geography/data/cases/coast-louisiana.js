@@ -82,5 +82,5 @@ GEO.cases['coast-louisiana'] = {
     { t: '2023 draft coastal master plan available for review', org: 'Coastal Protection and Restoration Authority of Louisiana', url: 'https://coastal.la.gov/news/2023-draft-coastal-master-plan-available-for-review/', date: '2023-01' },
     { t: 'Land area change in coastal Louisiana from 1932 to 2010, Scientific Investigations Map 3164', org: 'US Geological Survey', url: 'https://pubs.usgs.gov/publication/sim3164', date: '2011' }
   ],
-  checked: ''
+  checked: 'Checked 2026-12-13: 40 claims checked; land loss set to USGS 4,833 km² (25% is the 1932–2010 figure), Katrina toll sourced to NHC 2023 revision (1,392), 80% flooded re-sourced from an odd archive host to History.com, unsupported US$15–24bn no-action damage figure removed, structural projects corrected to about US$14bn, Ida, Caminada, Mid-Barataria cost (about US$3bn) and Isle de Jean Charles wording tightened.'
 };

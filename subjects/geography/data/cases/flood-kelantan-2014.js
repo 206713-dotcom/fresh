@@ -74,5 +74,5 @@ GEO.cases['flood-kelantan-2014'] = {
     { t: 'PLSB Sungai Kelantan Fasa Satu, babitkan kos keseluruhan RM699 juta', org: 'Berita RTM (Radio Televisyen Malaysia)', url: 'https://berita.rtm.gov.my/nasional/senarai-berita-nasional/senarai-artikel/plsb-kota-bharu-babitkan-kos-keseluruhan-rm699-juta/' },
     { t: 'Phase 1 Sungai Kelantan PLSB nears completion, 94 per cent', org: 'New Straits Times', url: 'https://master.nst.com.my/amp/news/nation/2024/08/1086156/phase-1-sungai-kelantan-plsb-nears-completion-94-cent', date: '2024-08' }
   ],
-  checked: ''
+  checked: 'Checked 2026-12-13: 26 claims checked; deaths 13–14 in Kelantan (21 nationally) and displaced 158,000–202,000 given as ranges; damage estimates marked as Malaysia-wide; Phase 1 updated (begun 2018, RM699 million, due October 2023, 94% in August 2024) with new sources; Phase 2/3 costs and 40 km floodwall confirmed (Bernama, June 2024).'
 };

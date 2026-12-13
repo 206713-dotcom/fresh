@@ -72,5 +72,5 @@ GEO.cases['reef-tubbataha'] = {
     { t: 'Oceana lauds single-use plastic ban in Tubbataha Natural Park', org: 'Philippine Daily Inquirer', url: 'https://newsinfo.inquirer.net/1842167/for-posting-edited-oceana-lauds-single-use-plastic-ban-in-tubbataha-reefs-natural-park', date: '2023-10' },
     { t: 'Statement on US government compensation for Tubbataha Reef', org: 'Department of Foreign Affairs, Republic of the Philippines', url: 'https://dfa.gov.ph/index.php/newsroom/dfa-releases/5418-statement-on-us-government-compensation-for-tubbataha-reef', date: '2015' }
   ],
-  checked: ''
+  checked: 'Checked 2026-12-13: 34 claims checked; USS Guardian damage corrected to about 2,345 m² and payment to PhP 87 million (DFA source added), Cagayancillo share corrected from 7% to 10% (Ramsar), hawksbill corrected to critically endangered, IUCN threat wording and plastic-ban source title corrected.'
 };

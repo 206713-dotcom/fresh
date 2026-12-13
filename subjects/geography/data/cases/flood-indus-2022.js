@@ -86,5 +86,5 @@ GEO.cases['flood-indus-2022'] = {
     { t: 'Pakistan breaches lake to help save city from flooding as death toll climbs to 1,300', org: 'Reuters, on Yahoo News', url: 'https://sg.news.yahoo.com/pakistan-breaches-lake-help-save-204933901.html', date: '2022-09' },
     { t: 'Daily flood situation report, 20 August 2022', org: 'Federal Flood Commission, Government of Pakistan', url: 'https://ffc.gov.pk/wp-content/uploads/2022/08/DFSR-20-08-2022.pdf', date: '2022-08' }
   ],
-  checked: ''
+  checked: 'Checked 2026-12-13: 34 claims checked; death toll confirmed as the NDMA count (unconfirmed 18 November date dropped); Sindh share given as two-thirds to 70%; PMD August rainfall (+243%, Sindh +726%) added; Tarbela full on 20 (not 21) August; Living Indus cost US$11–17 billion; housing updated to just over 1 million homes complete (November 2026); human-cause claim attributed to a named Dawn opinion writer; unverified claim that reservoirs were not emptied removed with its source.'
 };

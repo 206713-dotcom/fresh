@@ -80,5 +80,5 @@ GEO.cases['reef-great-barrier'] = {
     { t: 'World Heritage Committee decision on the Great Barrier Reef', org: 'Great Barrier Reef Marine Park Authority', url: 'https://www.gbrmpa.gov.au/news/world-heritage-committee-decision-great-barrier-reef', date: '2026-07' },
     { t: 'Great Barrier Reef condition summary 2025–26', org: 'Australian Institute of Marine Science', url: 'https://aims.gov.au/monitoring-great-barrier-reef/gbr-condition-summary-2025-26', date: '2026-08' }
   ],
-  checked: ''
+  checked: 'Checked 2026-12-13: 38 claims checked; unsupported claim that the EMC funds about 20% of the Reef Authority removed, July 2026 UNESCO decision reworded to what sources say, 2025 water quality result reworded (four of five targets missed), AIMS 2025–26 survey added, report card source title corrected.'
 };

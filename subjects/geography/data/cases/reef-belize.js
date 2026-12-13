@@ -81,5 +81,5 @@ GEO.cases['reef-belize'] = {
     { t: 'GoB passes legislation prohibiting possession and use of gillnets in Belize', org: 'Oceana Belize', url: 'https://belize.oceana.org/press-releases/gob-passes-legislation-prohibiting-possession-and-use-gillnets-belize/', date: '2020-11' },
     { t: 'Belize Blue Bonds 2023 Impact Report', org: 'The Nature Conservancy', url: 'https://voice.nature.org/content/dam/tnc/nature/en/documents/Belize-Blue-Bonds-2023-Impact-Report.pdf', date: '' }
   ],
-  checked: ''
+  checked: 'Checked 2026-12-13: 40 claims checked; unsupported 18% to 15% coral cover figure replaced by the 2024 report card rating (poor, 2.5/5), unsupported 25% protected by 2024 replaced by 20.5% by May 2022, debt cut given as 10–12% of GDP, replenishment zones dated (4.5% to 11.6% in 2019), Managed Access dated June 2016, 82,879 outplants and their 2024 losses, Hol Chan fee detail, IUCN tourism claim removed.'
 };
