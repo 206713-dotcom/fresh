@@ -41,7 +41,7 @@ const SITES = {
   addmaths: { src: ['subjects/elements'], on: () => find(text(EL), /'(am-[\w-]+)'/g), linked: () => linked('addmaths', /^t\/([\w-]+)/g) },
   biology: { src: ['subjects/biology'], on: () => find(text('subjects/biology/src/content.js'), /"id":"(t\d\d)","n"/g), linked: () => linked('biology', /^(t\d\d)$/g) },
   chemistry: { src: ['subjects/chemistry'], on: () => lectures('subjects/chemistry/data/tree.json', 'igcse'), linked: () => uniq(pages('chemistry').flatMap((p) => p.lecs.map((id) => `ci-${id}`))) },
-  physics: { src: ['subjects/physics'], on: () => find(text('subjects/physics/js/tw-cambridge.js'), /\['(gcse-[\w-]+)', '\d/g), linked: () => uniq(pages('physics').map((p) => p.id)) },
+  physics: { src: ['subjects/physics-bites/js'], on: () => find(text('subjects/physics-bites/data/index.js'), /"id":"(gcse-[\w-]+)"/g), linked: () => uniq(pages('physics').map((p) => p.id)) },
   cs: { src: [CS], on: () => uniq(['content-p1.js', 'content-p2.js'].flatMap((f) => find(text(`${CS}/${f}`), /["']?\bid["']?: ?["'](\d+\.\d+[a-z]?)["']/g))),
     // a link to the whole topic ("practice/all") covers all its sections
     linked: (on) => { const all = linked('cs', /^\/topic\/(\d+)\/practice\/all$/g); return uniq([...linked('cs', /\/(\d+\.\d+[a-z]?)$/g), ...on.filter((id) => all.includes(id.split('.')[0]))]); } },

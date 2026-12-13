@@ -314,7 +314,7 @@
      #practice              pick a course, then a topic (with how many questions each has and how many you have done)
      #practice/<topic>      every question of that topic in turn: Twistor's practice questions, the exam-style bank and the
                             quick questions, easiest first, each with its worked solution or mark scheme. Filter by level
-                            and kind; results are kept in this browser (pb-pq: question key -> [marks, out of]). */
+                            and kind; results are kept in this browser (pb-pq: question key -> [marks, out of]; pb-pq-t: topic -> questions tried, which the Fresh Planner reads). */
   function topicQs(t) {
     const D = (window.PB_DATA[t.stage] || {})[t.id] || { qs: [] }, B = (window.PB_BANK[t.stage] || {})[t.id] || [], P = ((window.PB_PQ || {})[t.stage] || {})[t.id] || [];
     const all = [].concat(
@@ -388,7 +388,7 @@
           render(document.getElementById('qh'), q, {
             head: prev ? `<span class="small">Done before: ${prev[0]} / ${prev[1]}</span>` : '',
             onDone(g, m) {
-              const S = mine(); S[q.key] = [g, m]; store.set('pb-pq', S); dots();
+              const S = mine(); if (!S[q.key]) { const T = store.get('pb-pq-t', {}); T[t.id] = (T[t.id] || 0) + 1; store.set('pb-pq-t', T); } S[q.key] = [g, m]; store.set('pb-pq', S); dots();
               nx.innerHTML = i < L.length - 1 ? '<button class="btn primary big" type="button">Next question →</button>' : `<a class="btn primary big" href="#practice">All done: back to the topics</a>`;
               const b = nx.querySelector('button'); if (b) { b.addEventListener('click', () => { i++; show(); window.scrollTo(0, 0); }); setTimeout(() => { if (q.kind !== 'sq') b.focus({ preventScroll: true }); }, 50); }
             }

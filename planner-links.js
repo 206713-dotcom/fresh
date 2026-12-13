@@ -96,22 +96,22 @@
     },
   };
 
-  /* ---------- Physics (Twistor): one page per topic; the site remembers which pane to open ---------- */
-  const PH = 'subjects/physics/index.html?from=planner#t-gcse-';
-  const ph = (id, name) => Object.assign(pg(name || '', PH + id, PH + id), { id: `gcse-${id}`, nset: ['wl-pane', 'notes'], qset: ['wl-pane', 'practice'], cards: `subjects/physics/index.html?from=planner#cards-gcse-${id}` });
+  /* ---------- Physics (Physics Bites): one page per topic, its video and key ideas; Practice holds its questions ---------- */
+  const PB = 'subjects/physics-bites/index.html?from=planner#';
+  const ph = (id, name) => Object.assign(pg(name || '', `${PB}t/gcse-${id}`, `${PB}practice/gcse-${id}`), { id: `gcse-${id}` });
   const physics = {
     topics: {
       0: [ph('measurement')], 1: [ph('suvat')], 2: [ph('mass-weight')], 3: [ph('forces', 'Forces and Hooke’s law'), ph('moments', 'Moments')], 4: [ph('newton')],
       5: [ph('energy', 'Energy'), ph('work-power', 'Work and power'), ph('resources', 'Energy resources')], 6: [ph('pressure')], 7: [ph('particles')],
       8: [ph('expansion', 'Thermal expansion'), ph('shc', 'Specific heat capacity')], 9: [ph('heat-transfer')], 10: [ph('waves')], 11: [ph('reflection-refraction', 'Reflection and refraction'), ph('lenses', 'Lenses')],
-      12: [ph('em-spectrum')], 13: [ph('sound')], 14: [Object.assign(ph('magnets'), { few: 3, cards: '' })],
+      12: [ph('em-spectrum')], 13: [ph('sound')], 14: [ph('electromagnets', 'Magnetic fields and electromagnets')],
       15: [ph('static', 'Charge and fields'), ph('current-pd', 'Current and p.d.'), ph('circuits', 'Resistance'), ph('power-cost', 'Energy, power and cost')], 16: [ph('series-parallel')], 17: [ph('safety')],
-      18: [ph('induction', 'Induction'), ph('electromagnets', 'Magnetic effect of a current'), ph('magnetism', 'Force on a conductor'), ph('motor', 'The d.c. motor'), ph('transformer', 'The transformer')],
+      18: [ph('induction', 'Induction'), ph('magnetism', 'The motor effect'), ph('motor', 'The d.c. motor'), ph('transformer', 'The transformer')],
       19: [ph('atom')], 20: [ph('radiation', 'Detecting radiation'), ph('radioactivity', 'Decay and half-life')], 21: [ph('earth-moon', 'The Earth and Moon'), ph('solar-system', 'The Solar System')], 22: [ph('stars', 'Stars'), ph('orbits', 'The Universe')],
     },
-    need: (pages) => pages[0].few || 6, unit: 'questions',
-    // the site keeps one result per question, so this counts questions tried for the first time
-    count: (pages) => { const p = obj(obj(J('wl-learn')).p); return sum(pages.map((x) => Object.keys(obj(p[x.id])).length)); },
+    need: 6, unit: 'questions',
+    // Practice keeps, per topic, how many of its questions were tried for the first time (pb-pq-t)
+    count: (pages) => { const t = obj(J('pb-pq-t')); return sum(pages.map((x) => t[x.id])); },
   };
 
   /* ---------- Computer Science: a lesson and a practice round per syllabus section ---------- */
