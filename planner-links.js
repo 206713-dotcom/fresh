@@ -161,10 +161,14 @@
   };
 
   /* ---------- Geography: three topics have a page so far ---------- */
+  /* ---------- Geography: the section of the new syllabus (0460, 2027–2029) on the Geography site; ticks from its quick questions (geo-q) ---------- */
+  const GE = 'subjects/geography/index.html?from=planner#t/';
+  const ge = (...refs) => refs.map((r) => Object.assign(pg(refs.length > 1 ? `Section ${r}` : '', `${GE}${r.split('.')[0]}/${r}`), { ref: r }));
   const geography = {
-    topics: { 0: [Object.assign(pg('', 'subjects/geography.html#topic-1'), { n: 1 })], 8: [Object.assign(pg('', 'subjects/geography.html#topic-2'), { n: 2 })], 19: [Object.assign(pg('', 'subjects/geography.html#topic-3'), { n: 3 })] },
-    need: 2, unit: 'practices marked', whole: true,
-    count: (pages) => { const c = claims(); return sum(pages.map((x) => (c.some((s) => s.startsWith('Geography/') && s.endsWith(`/subjects/geography.html#topic-${x.n}`)) ? 1 : 0) + (c.includes(`Geography/recap:topic-${x.n}`) ? 1 : 0))); },
+    topics: { 0: ge('6.1'), 1: ge('6.3'), 2: ge('6.2'), 5: ge('7.2'), 6: ge('7.1', '7.3'), 7: ge('4.1', '4.2', '4.3', '4.4'), 8: ge('1.1', '1.2', '1.3'), 9: ge('2.1', '2.2', '2.3'),
+      11: ge('3.1', '3.2', '3.3', '3.4'), 12: ge('8.1', '8.2', '8.3'), 13: ge('10.1', '10.2', '10.3'), 14: ge('9.1', '9.2'), 15: ge('9.3'), 16: ge('10.4', '10.5', '10.6'), 22: ge('5.1', '5.2', '5.3') },
+    need: 3, unit: 'questions',
+    count: (pages) => { const q = obj(J('geo-q')); return sum(pages.map((x) => (Array.isArray(q[x.ref]) ? q[x.ref].length : 0))); },
   };
 
   /* ---------- History: notes and a quiz for each key question ---------- */
