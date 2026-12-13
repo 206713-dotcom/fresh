@@ -3,7 +3,7 @@ GEO.cases['urban-lagos'] = {
   facts: [
     { k: 'Place', v: 'Lagos, a coastal megacity in Nigeria, West Africa, and the country’s main port and business centre', s: [15, 0] },
     { k: 'Population', v: 'The Lagos State government puts it at 20–23 million; estimates differ widely between sources', s: [0] },
-    { k: 'New arrivals', v: 'About 600,000 new residents a year (2025 housing market report)', s: [1] },
+    { k: 'Growing shortage', v: 'The housing deficit grew about 15%, from about 2.95 million homes in 2016 to 3.4 million in 2025 (State of Lagos Housing Market Report)', s: [23] },
     { k: 'Housing shortage', v: 'About 3.3 million homes (World Bank) to 3.4 million (2025 report); over 70% of residents rent', s: [1, 2] },
     { k: 'Informal housing', v: '50–75% of the population live in informal housing; over 140 slums identified (World Bank)', s: [2] },
     { k: 'Forced evictions', v: 'More than 30,000 people evicted from Otodo-Gbame waterfront, November 2016 – April 2017 (Amnesty International)', s: [3] },
@@ -13,7 +13,7 @@ GEO.cases['urban-lagos'] = {
   ],
   parts: [
     { h: 'Causes of urban growth', items: [
-      { t: '<b>Rural–urban migration:</b> the Lagos State government names rapid urbanisation as the main driver of demand for housing and infrastructure; a 2025 report estimated about 600,000 new residents arrive each year.', s: [0, 1] },
+      { t: '<b>Rural–urban migration:</b> the Lagos State government names rapid urbanisation as the main driver of demand for housing and infrastructure; as people keep arriving, the housing deficit grew from about 2.95 million homes in 2016 to 3.4 million in 2025.', s: [0, 23] },
       { t: '<b>Pull – jobs and business:</b> Lagos is the centre of Nigeria’s private sector. Most migrants come from within Nigeria, looking for better jobs and a better standard of living.', s: [15, 16] },
       { t: '<b>Pull – the ports:</b> Nigeria’s main working ports are in Lagos, so firms locate there. In 2024 about 92% of Nigeria’s exports passed through Apapa Port.', s: [15] },
       { t: '<b>Pull – a large economy:</b> estimates of Lagos’s share of Nigeria’s GDP range from about 18% to over 25%, depending on the source and year, far more than its share of the population.', s: [15, 17] },
@@ -35,12 +35,12 @@ GEO.cases['urban-lagos'] = {
       { t: '<b>Eko Atlantic:</b> a new city on land reclaimed from the sea, planned for 250,000 residents and protected by a sea wall. It adds land, but critics call it a new island for the rich, and say its wall could make things worse for neighbouring areas that it does not protect.', s: [10, 11, 22] },
       { t: '<b>Climate planning (sustainable):</b> Lagos has a Climate Action Plan for 2020–2025 aiming for net zero by 2050, and a Climate Adaptation and Resilience Plan (2024) to reduce flood risk. Green infrastructure such as protecting wetlands is sustainable because it absorbs floodwater naturally; how well it is carried out remains to be seen.', s: [12, 13, 14] },
       { t: '<b>Waste:</b> the state government plans to close major landfills and improve collection to make the city cleaner and reduce flooding, but refuse has still been overwhelming major roads.', s: [18, 19] },
-      { t: '<b>Evaluation:</b> transport projects have helped commuters and are the most sustainable strategies, but they reach only part of the city. Housing has not kept up: the shortage grew from 2.95 million to 3.4 million homes in a decade, and the poorest have gained least, often losing their homes to evictions.', s: [1, 3, 6, 9] }
+      { t: '<b>Evaluation:</b> transport projects have helped commuters and are the most sustainable strategies, but they reach only part of the city. Housing has not kept up: the shortage grew from about 2.95 million (2016) to 3.4 million homes (2025), and the poorest have gained least, often losing their homes to evictions.', s: [23, 3, 6, 9] }
     ] }
   ],
   recall: [
     { q: 'What population does the Lagos State government give for Lagos?', a: '20–23 million.', s: [0] },
-    { q: 'About how many new residents arrive in Lagos each year, according to a 2025 report?', a: 'About 600,000.', s: [1] },
+    { q: 'How did Lagos’s housing deficit change from 2016 to 2025?', a: 'It grew about 15%, from about 2.95 million to 3.4 million homes.', s: [23] },
     { q: 'How large is Lagos’s housing shortage?', a: 'About 3.3–3.4 million homes.', s: [1, 2] },
     { q: 'What share of Lagos’s population live in informal housing, according to the World Bank?', a: '50–75% (over 140 slums).', s: [2] },
     { q: 'When did Africa’s first Bus Rapid Transit open in Lagos?', a: '17 March 2008.', s: [8] },
@@ -57,7 +57,7 @@ GEO.cases['urban-lagos'] = {
       ['Level 1 (1–3 marks)', 'Simple statements, such as “there are slums” or “they built a railway”, with little or no place detail.'],
       ['0 marks', 'No creditable content.']
     ],
-    model: 'Lagos in Nigeria is growing fast: the state government puts its population at 20–23 million, and about 600,000 new residents arrive each year, mostly rural–urban migrants looking for work.<p>Growth has brought serious challenges. The housing shortage is about 3.4 million homes, and the World Bank estimates that 50–75% of people live in informal housing in over 140 slums. Many of these settlements are on flood-prone land, and over 1.4 million people face direct flood risk. Refuse blocks drains and roads, and the World Bank says services do not meet the needs of the growing population.</p><p>The most sustainable strategy has been public transport. Africa’s first Bus Rapid Transit opened in 2008 and carried 9.7 million passengers in its first 100 days; with other reforms it cut travel times by up to a third and reduces car use and pollution. The electric Blue Line rail opened in 2023 and carried 3.5 million passengers in 2025, though at about 15,000 a day it reaches only part of the city. Other strategies have been less successful for the poor. Slum clearance at Otodo-Gbame forcibly evicted more than 30,000 people in 2016–17, moving the problem rather than solving it. Eko Atlantic adds land for 250,000 residents, but critics call it an island for the rich and say its sea wall may make things worse for neighbouring areas.</p><p>Overall, transport has improved, but housing and services have not kept up with growth, and the poorest have benefited least.</p>'
+    model: 'Lagos in Nigeria is growing fast: the state government puts its population at 20–23 million, and it keeps growing as rural–urban migrants arrive looking for work.<p>Growth has brought serious challenges. The housing shortage is about 3.4 million homes, and the World Bank estimates that 50–75% of people live in informal housing in over 140 slums. Many of these settlements are on flood-prone land, and over 1.4 million people face direct flood risk. Refuse blocks drains and roads, and the World Bank says services do not meet the needs of the growing population.</p><p>The most sustainable strategy has been public transport. Africa’s first Bus Rapid Transit opened in 2008 and carried 9.7 million passengers in its first 100 days; with other reforms it cut travel times by up to a third and reduces car use and pollution. The electric Blue Line rail opened in 2023 and carried 3.5 million passengers in 2025, though at about 15,000 a day it reaches only part of the city. Other strategies have been less successful for the poor. Slum clearance at Otodo-Gbame forcibly evicted more than 30,000 people in 2016–17, moving the problem rather than solving it. Eko Atlantic adds land for 250,000 residents, but critics call it an island for the rich and say its sea wall may make things worse for neighbouring areas.</p><p>Overall, transport has improved, but housing and services have not kept up with growth, and the poorest have benefited least.</p>'
   },
   sources: [
     { t: 'Lagos government highlights soaring urbanisation and urgent housing needs', org: 'Africa Housing News (Lagos State Ministry of Housing)', url: 'https://www.africahousingnews.com/lagos-government-highlights-soaring-urbanisation-and-urgent-housing-needs', date: '' },
@@ -82,7 +82,8 @@ GEO.cases['urban-lagos'] = {
     { t: 'State of waste: Lagos on the brink as refuse overwhelms major highways, threatening public health', org: 'The Sun (Nigeria)', url: 'https://thesun.ng/state-of-waste-lagos-on-the-brink-as-refuse-overwhelms-major-highways-threatening-public-health/', date: '' },
     { t: 'Lagos’ Bus Rapid Transit System: Decongesting and Depolluting Mega-Cities', org: 'World Bank Blogs', url: 'https://blogs.worldbank.org/en/transport/lagos-bus-rapid-transit-system-decongesting-and-depolluting-mega-cities-0', date: '' },
     { t: 'Lagos to increase trips to 76 daily on electrified Blue Line', org: 'Nairametrics', url: 'https://nairametrics.com/2023/12/02/lagos-to-increase-trips-to-76-daily-on-electrified-blue-line/', date: '2023-12' },
-    { t: 'New islands for the rich', org: 'D+C Development and Cooperation', url: 'https://www.dandc.eu/en/article/though-sea-level-set-rise-lagos-growing-out-atlantic-ocean', date: '' }
+    { t: 'New islands for the rich', org: 'D+C Development and Cooperation', url: 'https://www.dandc.eu/en/article/though-sea-level-set-rise-lagos-growing-out-atlantic-ocean', date: '' },
+    { t: 'Lagos Housing Deficit Increases 15%, Real Estate Prices Rise 12%, Says New Report', org: 'ThisDay (Nigeria)', url: 'https://www.thisdaylive.com/2025/07/09/lagos-housing-deficit-increases-15-real-estate-prices-rise-12-says-new-report', date: '2025-07' }
   ],
   checked: ''
 };

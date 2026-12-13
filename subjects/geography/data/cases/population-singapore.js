@@ -4,19 +4,19 @@ GEO.cases['population-singapore'] = {
     { k: 'Total population', v: '6.21 million in June 2026 (3.68 million citizens, 0.55 million permanent residents, 1.98 million non-residents)', s: [3] },
     { k: 'Fertility', v: 'Resident total fertility rate 0.87 in 2025 (preliminary), a record low', s: [1, 2] },
     { k: 'Fertility a year earlier', v: '0.97 in 2024, the same as in 2023', s: [0] },
-    { k: 'Births', v: '27,259 resident live-births in 2025, 10.6% fewer than in 2024', s: [1] },
+    { k: 'Births', v: '27,259 resident live-births in 2025 (preliminary), 10.6% fewer than in 2024; later registration data gave 27,393, the first year below 30,000 births in total since independence', s: [1, 14] },
     { k: 'Ageing', v: '21.4% of citizens aged 65 or over in 2026, so Singapore is a “super-aged” society', s: [3] },
     { k: 'Policy', v: 'Anti-natalist “Stop at Two” in the 1970s; pro-natalist “Have Three or More if you can afford it” from 1987', s: [5] },
     { k: 'Newest incentive', v: 'SG Child Support Package (announced August 2026): up to $62,000 for every Singapore Citizen child, paid from April 2027', s: [8, 9] }
   ],
   parts: [
     { h: 'Reasons for population growth or decline', items: [
-      { t: 'In the 1960s births were high. Family planning helped the birth rate fall from 29.5 to 22.1 per 1,000 between 1966 and 1971.', s: [4] },
+      { t: 'In the 1960s births were high. Family planning helped the birth rate fall to 22.1 per 1,000 by the early 1970s, from 29.5 in 1966 (the National Library’s figures; another study gives 28.6 in 1966 to 22.1 in 1970).', s: [4, 15] },
       { t: 'The anti-natalist “Stop at Two” campaign of the 1970s worked so well that by the mid-1980s fertility was below the level needed to replace the population.', s: [5] },
       { t: 'Today fertility is among the lowest in the world: the resident total fertility rate fell from 0.97 in 2024 to 0.87 in 2025.', s: [0, 1] },
       { t: 'In government surveys, married couples most often name the financial cost of children, the stress of raising them and the difficulty of balancing work and family as reasons for not having more.', s: [11] },
       { t: 'People are marrying and having children later, and families are smaller.', s: [0] },
-      { t: 'Singapore’s total population still grows because of immigration: it rose 1.6% to 6.21 million in 2026, mainly because the non-resident population grew 3.7% to 1.98 million.', s: [3] },
+      { t: 'Singapore’s total population still grows because of immigration: it rose 1.6% to 6.21 million in 2026, mainly because the non-resident population grew 3.7% to 1.98 million.', s: [3, 16] },
       { t: 'The government has warned that the number of citizens could start to fall by the early 2040s.', s: [2] }
     ] },
     { h: 'The impacts of a population policy (pro or anti-natalist)', items: [
@@ -25,8 +25,8 @@ GEO.cases['population-singapore'] = {
       { t: 'Parental leave has grown: mothers get 16 weeks of paid maternity leave, fathers 4 weeks of paid paternity leave, and from 1 April 2026 parents share another 10 weeks.', s: [10] },
       { t: 'The Large Families Scheme (Budget 2025) gives about $16,000 more for a third or later child born from 18 February 2025, including a $5,000 MediSave grant for the mother.', s: [6, 7] },
       { t: 'At the 2026 National Day Rally the government announced the SG Child Support Package: up to $62,000 for every Singapore Citizen child, replacing the Baby Bonus and Large Families Scheme, with payouts from April 2027.', s: [8, 9] },
-      { t: '<b>Evaluation:</b> the incentives have not raised fertility. The rate fell to a record 0.87 in 2025, and the Deputy Prime Minister said it is “still likely to fall far short of replacement”. The government is now looking beyond cash bonuses.', s: [2, 13] },
-      { t: 'The low birth rate means a fast-ageing society: 21.4% of citizens were 65 or over in 2026, up from 13.7% ten years earlier, and the median citizen age reached 44.1.', s: [3] },
+      { t: '<b>Evaluation:</b> the incentives have not raised fertility. The rate fell to a record 0.87 in 2025, far below the 2.1 needed to replace the population, and the government has warned the number of citizens could start to fall by the early 2040s. It is now looking beyond cash bonuses.', s: [2, 13] },
+      { t: 'The low birth rate means a fast-ageing society: 21.4% of citizens were 65 or over in 2026, up from 13.7% in 2016.', s: [3] },
       { t: 'To keep its workforce, Singapore relies on people from abroad: non-residents made up 1.98 million of the 6.21 million people in 2026.', s: [3] }
     ] }
   ],
@@ -48,7 +48,7 @@ GEO.cases['population-singapore'] = {
       ['Level 1 (1–3 marks)', 'Simple statements, such as “the government gives money for babies”, with little or no place detail.'],
       ['0 marks', 'No creditable content.']
     ],
-    model: 'Singapore is an example. In the 1960s births were high, so in the 1970s the government ran the anti-natalist “Stop at Two” campaign. It worked too well: by the mid-1980s fertility was below replacement level, so in 1987 the policy was reversed to the pro-natalist “Have Three or More if you can afford it”.<p>Since then the government has added many incentives. The Baby Bonus gives a cash gift and matches parents’ savings in a Child Development Account. Mothers get 16 weeks of paid leave, fathers 4 weeks, and from April 2026 parents share another 10 weeks. The Large Families Scheme adds about $16,000 for a third child, and from April 2027 the SG Child Support Package will give up to $62,000 for every citizen child.</p><p>However, the impact on births has been small. The resident fertility rate fell from 0.97 in 2024 to a record 0.87 in 2025, and there were only 27,259 resident births. Couples say children cost too much, are stressful to raise and are hard to fit around work, and people are marrying later. The cash helps families who already want children, but does not change these deeper causes.</p><p>As a result the population is ageing fast: 21.4% of citizens were 65 or over in 2026. Total population still grew to 6.21 million, but mainly through 1.98 million non-residents. So the pro-natalist policy has failed to raise fertility, and Singapore depends on immigration to keep its workforce.</p>'
+    model: 'Singapore is an example. In the 1960s births were high, so in the 1970s the government ran the anti-natalist “Stop at Two” campaign. It worked too well: by the mid-1980s fertility was below replacement level, so in 1987 the policy was reversed to the pro-natalist “Have Three or More if you can afford it”.<p>Since then the government has added many incentives. The Baby Bonus gives a cash gift and matches parents’ savings in a Child Development Account. Mothers get 16 weeks of paid leave, fathers 4 weeks, and from April 2026 parents share another 10 weeks. The Large Families Scheme adds about $16,000 for a third child, and from April 2027 the SG Child Support Package will give up to $62,000 for every citizen child.</p><p>However, the impact on births has been small. The resident fertility rate fell from 0.97 in 2024 to a record 0.87 in 2025, and there were only about 27,300 resident births. Couples say children cost too much, are stressful to raise and are hard to fit around work, and people are marrying later. The cash helps families who already want children, but does not change these deeper causes.</p><p>As a result the population is ageing fast: 21.4% of citizens were 65 or over in 2026. Total population still grew to 6.21 million, but mainly through 1.98 million non-residents. So the pro-natalist policy has failed to raise fertility, and Singapore depends on immigration to keep its workforce.</p>'
   },
   sources: [
     { t: 'Population in Brief 2025', org: 'Strategy Group, Prime Minister’s Office, Singapore', url: 'https://www.strategygroup.gov.sg/files/population_in_brief_2025.pdf', date: '2025-09' },
@@ -64,7 +64,10 @@ GEO.cases['population-singapore'] = {
     { t: '10 Weeks of Shared Parental Leave from 1 April 2026', org: 'Ministry of Social and Family Development, Singapore', url: 'https://www.msf.gov.sg/media-room/article/10-weeks-of-shared-parental-leave-from-1-april-2026', date: '2026' },
     { t: 'Speech by Minister Indranee Rajah on Population at the Committee of Supply Debate 2026', org: 'Strategy Group, Prime Minister’s Office, Singapore', url: 'https://www.population.gov.sg/speech-by-minister-indranee-rajah-on-population-at-the-committee-of-supply-debate-2026/', date: '2026-03' },
     { t: 'Baby Bonus Scheme', org: 'LifeSG, Government of Singapore', url: 'https://www.life.gov.sg/family-parenting/benefits-support/baby-bonus-scheme', date: '2026' },
-    { t: 'Singapore looks beyond baby bonuses as fertility hits record low', org: 'South China Morning Post', url: 'https://www.scmp.com/news/asia/southeast-asia/article/3356465/singapore-looks-beyond-baby-bonuses-fertility-hits-record-low', date: '2026' }
+    { t: 'Singapore looks beyond baby bonuses as fertility hits record low', org: 'South China Morning Post', url: 'https://www.scmp.com/news/asia/southeast-asia/article/3356465/singapore-looks-beyond-baby-bonuses-fertility-hits-record-low', date: '2026' },
+    { t: 'Babies born in 2025 fall below 30,000 for the first time since Singapore’s independence', org: 'The Star (The Straits Times)', url: 'https://www.thestar.com.my/aseanplus/aseanplus-news/2026/07/27/babies-born-in-2025-fall-below-30000-for-the-first-time-since-singapores-independence', date: '2026-07' },
+    { t: 'Disincentives to fertility: the Singapore program', org: 'PubMed (US National Library of Medicine)', url: 'https://www.ncbi.nlm.nih.gov/pubmed/12276881', date: '' },
+    { t: 'Singapore population hits 6.21 million as non-resident numbers climb', org: 'New Straits Times', url: 'https://www.nst.com.my/amp/world/region/2026/09/1541144/singapore-population-hits-621-million-non-resident-numbers-climb', date: '2026-09' }
   ],
-  checked: ''
+  checked: 'Checked 2026-12-13: 30 claims checked; removed the unattributed “far short of replacement” quote and the unsourced median age 44.1, added the later 27,393 birth count, gave both sources for the 1960s birth-rate fall, dated the 13.7% to 2016, added sources for 2025 births and non-resident growth.'
 };
