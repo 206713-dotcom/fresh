@@ -8,7 +8,7 @@
 - Only a white theme: rejected, Linze asked for black and white.
 
 **Design.**
-- Black pages, white text; sun/moon button in the top bar for a white screen, saved in the browser (`pb-theme`), set in the page head before drawing.
+- White by default (Linze's ask after the first version); sun/moon button in the top bar for a black screen, saved in the browser (`pb-theme`), set in the page head before drawing.
 - No purple. Accent is white (black on the white screen). Course dots stay (IGCSE blue, A Level pink, Olympiad amber); green and red stay for right and wrong.
 - Video screen, simulations, intro film and home model: true black with white and grey lines; colour only where it means something. They stay dark on both screens, like Elements' board.
 - Type: Inter (bundled from Elements) or SF Pro on Apple; bigger headings, more space; soft buttons (gentle gradient, small lift on hover).

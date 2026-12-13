@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex">
 <title>Physics Bites | Fresh</title>
 <meta name="description" content="IGCSE, A Level and Olympiad physics: long video lessons that stop for questions, a random level test, exam prep with mark schemes, and simulations.">
-<meta name="theme-color" content="#000000">
-<script>try { if (localStorage.getItem('pb-theme') === 'light') { document.documentElement.dataset.theme = 'light'; document.querySelector('meta[name="theme-color"]').content = '#ffffff'; } } catch (e) {}</script>
+<meta name="theme-color" content="#ffffff">
+<script>/* white screen unless the student chose black (pb-theme) */ (function () { var t = null; try { t = localStorage.getItem('pb-theme'); } catch (e) {} if (t !== 'dark') document.documentElement.dataset.theme = 'light'; else document.querySelector('meta[name="theme-color"]').content = '#000000'; })();</script>
 <link rel="icon" href="../../fresh.svg">
 <script>
 /* The entrance film plays on the first visit of a session with no address, or when opened with #enter (not for reduced motion). */

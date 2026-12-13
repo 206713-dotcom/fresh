@@ -1,5 +1,5 @@
-/* Physics Bites: black and white, like Fresh's Elements (an Apple product page): black by default, a sun/moon button for a
-   white screen (PB.theme in js/app.js, saved as pb-theme, set in the page head before drawing). Colour only where it means
+/* Physics Bites: black and white, like Fresh's Elements (an Apple product page): white by default, a sun/moon button for a
+   black screen (PB.theme in js/app.js, saved as pb-theme, set in the page head before drawing). Colour only where it means
    something: a course's dot, right and wrong, and the pictures. Videos, simulations and the home model stay on a black
    screen in both. SF Pro on Apple devices, Inter (bundled with Elements) elsewhere; formulas in Source Serif. */
 @font-face { font-family: 'InterVariable'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(../elements/fonts/inter-latin-wght-normal.woff2) format('woff2'); }
