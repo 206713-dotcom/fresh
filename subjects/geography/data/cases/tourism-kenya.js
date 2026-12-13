@@ -1,0 +1,87 @@
+// Case study: tourism in a country (9.3.5): Kenya, East Africa, 2000 to today.
+GEO.cases['tourism-kenya'] = {
+  facts: [
+    { k: 'International arrivals', v: 'A record of about 2.39 million in 2024, up from about 2.09 million in 2023', s: [0, 1] },
+    { k: 'Earnings', v: 'KSh 452.2 billion from international tourists in 2024, up from KSh 377.5 billion in 2023', s: [0, 1] },
+    { k: 'Top markets (2024)', v: 'USA 306,501 visitors (12.8%), then Uganda (225,559) and Tanzania (203,290)', s: [1] },
+    { k: 'Whole economy', v: 'Travel and tourism added about KSh 1.2 trillion and supported 1.7 million jobs in 2024 (WTTC)', s: [14] },
+    { k: 'COVID-19', v: 'Arrivals fell from about 2.05 million in 2019 to 567,848 in 2020', s: [12, 11] },
+    { k: 'Visa policy', v: 'Visas replaced by an online Electronic Travel Authorisation from 1 January 2024', s: [3] },
+    { k: 'Maasai Mara fees', v: 'US$100 a day (January–June) and US$200 a day (July–December) for non-resident adults from July 2024', s: [18] },
+    { k: 'Mara conservancies', v: '24 community conservancies covering about 180,000 hectares (Conservation International)', s: [6] }
+  ],
+  parts: [
+    { h: 'Reasons for the growth of tourism', items: [
+      { t: 'Wildlife: the Maasai Mara’s wildebeest migration, which crosses the Mara River from the Serengeti, is one of the world’s great wildlife spectacles, and the July–December migration season is Kenya’s peak.', s: [9, 18] },
+      { t: 'Easier entry: from 1 January 2024 Kenya replaced visas with an online Electronic Travel Authorisation for visitors of every nationality, for stays of up to 90 days.', s: [3] },
+      { t: 'Visitor arrivals reached a 10-year high after the visa change, and the Kenya National Bureau of Statistics (Economic Survey 2025) also linked growth to better connectivity, with airlines adding flights to Nairobi and Mombasa.', s: [4, 2] },
+      { t: 'Regional tourists: after the USA, Kenya’s biggest markets in 2024 were its East African neighbours Uganda and Tanzania, and with domestic tourists Kenya counted about 7.57 million visitors in 2024.', s: [1, 19] },
+      { t: 'Government support: tourism is a national priority, and the Tourism Ministry aims for 5 million international arrivals by 2027.', s: [0, 1] },
+      { t: 'Recovery: arrivals fell to 567,848 in 2020 during COVID-19 but rose to a record of about 2.39 million in 2024.', s: [11, 0] }
+    ] },
+    { h: 'The benefits and problems caused by tourism', items: [
+      { t: '<b>Economic benefit:</b> international tourists brought KSh 452.2 billion in 2024, a rise of about 20% on 2023, bringing in foreign currency.', s: [0, 1] },
+      { t: '<b>Jobs:</b> the WTTC estimates travel and tourism supported 1.7 million jobs in 2024; in 2023 it was about one job in every 13 in Kenya.', s: [14, 13] },
+      { t: '<b>Local income:</b> Maasai landowners who lease land to Mara conservancies were paid about US$235 a month each, around US$4 million a year across the Mara conservancies (2018), and many use it for school fees.', s: [5, 20] },
+      { t: '<b>Problem, overcrowding:</b> large numbers of safari vehicles gather at Mara River crossings during the migration, disturbing the animals and spoiling the experience.', s: [9] },
+      { t: '<b>Problem, building in fragile areas:</b> a Maasai activist went to court in 2025 against Marriott, the developer Lazizi Mara and Narok County, claiming a Ritz-Carlton safari camp threatens a key wildlife crossing. Marriott says a Kenyan company owns and runs the camp, which is solar-powered.', s: [8] },
+      { t: '<b>Problem, an unreliable income:</b> after terrorist attacks such as Westgate (2013) and travel warnings, visitor numbers in 2015 were down by a quarter, with British arrivals down 35%. COVID-19 cut earnings from KSh 163.6 billion in 2019 to KSh 91.7 billion in 2020.', s: [15, 16, 10] }
+    ] },
+    { h: 'The strategies and techniques used to sustainably manage tourism in the named country or area', items: [
+      { t: '<b>Community conservancies (sustainable):</b> around the Maasai Mara, Maasai families lease their land to conservancies that host a few low-impact camps. This is sustainable because wildlife keeps its space and local people earn from it, so they have a reason to protect it.', s: [5, 6] },
+      { t: '<b>Evaluation:</b> conservancies depend on tourist money. When COVID-19 stopped tourism, Conservation International’s fund lent more than US$2 million to four conservancies (70,000 hectares) so families kept receiving lease payments.', s: [7] },
+      { t: '<b>Higher fees in peak season:</b> from July 2024 Narok County charged non-resident adults US$200 a day in the Mara from July to December and US$100 from January to June, a low-volume, high-value approach that also raises money for conservation.', s: [18] },
+      { t: '<b>Evaluation:</b> critics and operators say the higher fees send some visitors to Tanzania’s Serengeti instead, so the fees may cut income without solving crowding at the river crossings.', s: [17, 9] },
+      { t: '<b>Less plastic waste:</b> after banning plastic bags in 2017, Kenya banned single-use plastics such as bottles, cups and straws in national parks, beaches, forests and other protected areas from 5 June 2020 (UNEP).', s: [21] },
+      { t: '<b>Eco-certification:</b> Ecotourism Kenya’s Eco-rating scheme awards Bronze, Silver and Gold ratings to hotels, lodges and camps for environmental management, use of resources and links with local communities.', s: [22] },
+      { t: '<b>Evaluation (for whom):</b> conservancies and fees bring money to landowners and to the Mara, but the benefits depend on visitors coming, and lodges keep spreading: the court case over a luxury camp shows that local people do not always agree with new building.', s: [5, 8, 7] }
+    ] }
+  ],
+  recall: [
+    { q: 'How many international tourists did Kenya receive in 2024?', a: 'A record of about 2.39 million', s: [0, 1] },
+    { q: 'How much did Kenya earn from international tourists in 2024?', a: 'KSh 452.2 billion', s: [0] },
+    { q: 'Which was Kenya’s largest source market in 2024?', a: 'The USA, with 306,501 visitors (12.8%)', s: [1] },
+    { q: 'What replaced visas for visitors to Kenya on 1 January 2024?', a: 'An online Electronic Travel Authorisation (ETA)', s: [3] },
+    { q: 'How many international arrivals did Kenya have in 2020?', a: '567,848, down from about 2.05 million in 2019', s: [11, 12] },
+    { q: 'What does a non-resident adult pay per day to enter the Maasai Mara from July to December?', a: 'US$200 (US$100 from January to June)', s: [18] },
+    { q: 'How many jobs did travel and tourism support in Kenya in 2024, according to the WTTC?', a: 'About 1.7 million', s: [14] },
+    { q: 'From what date were single-use plastics banned in Kenya’s protected areas?', a: '5 June 2020 (World Environment Day)', s: [21] }
+  ],
+  exam: {
+    q: 'For a named country or area where tourism has grown, explain the reasons for the growth of tourism and evaluate the strategies used to manage tourism sustainably. [7]',
+    m: 7,
+    levels: [
+      ['Level 3 (6–7 marks)', 'Developed explanation of several reasons for growth and several strategies, with place-specific detail (dates, figures, places) and a clear evaluation of how sustainable each strategy is, what worked and for whom.'],
+      ['Level 2 (4–5 marks)', 'Some developed points about reasons and strategies, with some detail about the named country or area; evaluation is brief or one-sided.'],
+      ['Level 1 (1–3 marks)', 'Simple statements such as “it has wildlife” or “they protect the parks”, with little or no detail about the place and no evaluation.'],
+      ['0 marks', 'No creditable content.']
+    ],
+    model: 'Kenya’s tourism has grown to a record of about 2.39 million international arrivals in 2024, earning KSh 452.2 billion. Its main attraction is wildlife, especially the wildebeest migration across the Mara River in the Maasai Mara, which peaks from July to December. Entry has been made easier: from 1 January 2024 visas were replaced by an online Electronic Travel Authorisation, and arrivals reached a 10-year high. More flights to Nairobi and Mombasa have also helped, and many visitors now come from neighbours such as Uganda and Tanzania. Tourism has recovered strongly from 2020, when arrivals fell to 567,848 because of COVID-19. To manage tourism sustainably, Maasai families lease their land to community conservancies, 24 of which cover about 180,000 hectares around the Mara. This is sustainable because landowners earn lease payments, about US$235 a month each in 2018, so they gain from protecting wildlife rather than farming or fencing the land. However, conservancies depend on tourists, and during COVID-19 they needed over US$2 million in loans to keep paying families. Narok County charges US$200 a day in the migration season to make the Mara low-volume and high-value, but critics say this sends visitors to the Serengeti while crowding at river crossings continues. Kenya also banned single-use plastics in protected areas in June 2020. Overall, the strategies bring income to local people and help protect wildlife, but they work only while tourists keep coming.'
+  },
+  sources: [
+    { t: 'Kenya welcomes record 2.4 million tourists, earnings jump to Ksh.452B', org: 'Citizen Digital', url: 'https://citizen.digital/business/kenya-welcomes-record-24-million-tourists-earnings-jump-to-ksh452b-n357904', date: '2025-02' },
+    { t: 'Miano: Kenya received 2.4m international tourists in 2024', org: 'The Star (Kenya)', url: 'https://www.the-star.co.ke/news/2025-02-19-miano-kenya-received-24m-international-tourists-in-2024', date: '2025-02' },
+    { t: 'Kenya records 12.8% rise in international visitors in 2024', org: 'The Star (Kenya), from the KNBS Economic Survey 2025', url: 'https://www.the-star.co.ke/news/2025-05-08-kenya-records-128-rise-in-international-visitors-in-2024', date: '2025-05' },
+    { t: 'Kenya goes visa free, implements new electronic entry system for travelers instead', org: 'AFAR', url: 'https://www.afar.com/magazine/kenya-replaces-tourist-visa-with-new-eta-entry-system', date: '2024-01' },
+    { t: 'Visitor arrivals in Kenya hit a 10-year high on free visa deal', org: 'Business Daily Africa', url: 'https://www.businessdailyafrica.com/bd/economy/visitor-arrivals-in-kenya-hit-a-10-year-high-on-free-visa-deal-4707872', date: '2024' },
+    { t: 'Local conservancies create new hope for wildlife in Kenya’s Maasai Mara (commentary)', org: 'Mongabay', url: 'https://news.mongabay.com/2018/03/local-conservancies-create-new-hope-for-wildlife-in-kenyas-maasai-mara-commentary/', date: '2018-03' },
+    { t: 'In Kenya, global crisis sparked a new way to do conservation', org: 'Conservation International', url: 'https://www.conservation.org/news/in-kenya-global-crisis-sparked-a-new-way-to-do-conservation', date: '2023' },
+    { t: 'When pandemic hit Maasai Mara, new fund stepped in to stabilize conservancies, protect wildlife', org: 'Conservation International', url: 'https://www.conservation.org/press/when-pandemic-hit-maasai-mara-new-fund-stepped-in-to-stabilize-conservancies-protect-wildlife', date: '2023-07' },
+    { t: 'Ritz-Carlton safari lodge threatens critical wildlife corridor', org: 'NBC News', url: 'https://www.nbcnews.com/world/africa/ritz-carlton-safari-lodge-threatens-critical-wildlife-corridor-rcna245406', date: '2025' },
+    { t: 'The Great Migration in East Africa is one of the world’s greatest spectacles. But will tourism ruin it?', org: 'AFAR', url: 'https://www.afar.com/magazine/are-safari-tourists-ruining-east-africas-great-migration', date: '2023' },
+    { t: 'Survey: Tourism shed Sh71bn under weight of Covid-19 curbs', org: 'Nation (Kenya), from the KNBS Economic Survey 2021', url: 'https://nation.africa/kenya/business/survey-tourism-shed-sh71bn-under-weight-of-covid-19-curbs-3545010', date: '2021' },
+    { t: 'Kenya leads region in tourism arrivals despite Covid', org: 'The Star (Kenya)', url: 'https://www.the-star.co.ke/business/kenya/2021-04-30-kenya-leads-region-in-tourism-arrivals-despite-covid', date: '2021-04' },
+    { t: 'Executive summary: COVID-19 and travel and tourism in Kenya', org: 'Ministry of Tourism and Wildlife, Kenya', url: 'https://tourism.go.ke/wp-content/uploads/2020/07/Executive-Summary-COVID-19-and-Travel-and-Tourism-Final-4.pdf', date: '2020-07' },
+    { t: 'Travel & Tourism in Kenya injected KES 1TN to the national economy last year', org: 'World Travel & Tourism Council (WTTC)', url: 'https://wttc.org/news/travel-and-tourism-in-kenya-injected-kes-1tn-to-the-national-economy-last-year', date: '2024-07' },
+    { t: 'Kenya’s Travel & Tourism sector set to inject a record KSh1.2TN in 2025 (WTTC)', org: 'Hospitality Net', url: 'https://www.hospitalitynet.org/news/4127603.html', date: '2025' },
+    { t: 'How Kenya’s tourism industry has felt the impact of terrorist attacks', org: 'The Conversation', url: 'https://theconversation.com/how-kenyas-tourism-industry-has-felt-the-impact-of-terrorist-attacks-110151', date: '2019-01' },
+    { t: 'Visitor numbers for 2015 down by a quarter as Brits stay away', org: 'The EastAfrican', url: 'https://www.theeastafrican.co.ke/tea/business/visitor-numbers-for-2015-down-by-a-quarter-as-brits-stay-away-1337040', date: '2016' },
+    { t: 'Higher Maasai Mara game park fees send tourists to Serengeti as season starts', org: 'Business Daily Africa', url: 'https://www.businessdailyafrica.com/bd/lifestyle/travel/higher-maasai-mara-game-park-fees-send-tourists-to-serengeti-6327470', date: '' },
+    { t: 'Foreign tourists begin paying Ksh26,500 to access Maasai Mara', org: 'Kenyans.co.ke', url: 'https://www.kenyans.co.ke/news/103075-foreign-tourists-begin-paying-ksh26500-access-maasai-mara', date: '2024-07' },
+    { t: 'Kenya welcomes 7.5 million visitors in 2024', org: 'AllAfrica', url: 'https://allafrica.com/stories/202502200030.html', date: '2025-02' },
+    { t: 'Wildlife corridors in Kenya’s Maasai Mara', org: 'The Nature Conservancy', url: 'https://nature.org/en-us/about-us/where-we-work/africa/stories-in-africa/wildlife-corridors-kenya-maasai-mara', date: '' },
+    { t: 'Kenya bans single-use plastics in protected areas', org: 'UN Environment Programme (UNEP)', url: 'https://unep.org/news-and-stories/story/kenya-bans-single-use-plastics-protected-areas', date: '2020-06' },
+    { t: 'Elewana Collection strives to have the best Eco-Rating in Kenya', org: 'Elewana Collection', url: 'https://www.elewanacollection.com/news-information/newsletters/april-2018/elewana-collection-strives-to-have-the-best-eco-rating-in-kenya', date: '2018-04' }
+  ],
+  checked: ''
+};
