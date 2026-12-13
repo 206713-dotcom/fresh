@@ -1,7 +1,7 @@
 // Case study: tourism in a country (9.3.5): Kenya, East Africa, 2000 to today.
 GEO.cases['tourism-kenya'] = {
   facts: [
-    { k: 'International arrivals', v: 'A record of about 2.39 million in 2024, up 14.7% from 2,089,259 in 2023 (KNBS Economic Survey)', s: [4, 1] },
+    { k: 'International arrivals', v: 'A record of about 2.39 million (2,394,376) in 2024, up 14.7% from 2,086,769 in 2023 (KNBS Economic Survey)', s: [4, 2] },
     { k: 'Earnings', v: 'KSh 452.2 billion from international tourists in 2024, up 19.8% from KSh 377.5 billion in 2023 (Tourism Ministry)', s: [0, 1] },
     { k: 'Top markets (2024)', v: 'USA 306,501 visitors (12.8%), then Uganda (225,559) and Tanzania (203,290)', s: [1] },
     { k: 'Whole economy', v: 'Travel and tourism added about KSh 1.2 trillion and supported 1.7 million jobs in 2024 (WTTC)', s: [14] },
@@ -24,7 +24,7 @@ GEO.cases['tourism-kenya'] = {
       { t: '<b>Local income:</b> a 2018 commentary in Mongabay said landowners in one Mara conservancy were each paid a lease of about US$235 a month, and that across all the Mara conservancies landowners received around US$4 million a year. The Nature Conservancy says many parents use the payments for school fees.', s: [5, 20] },
       { t: '<b>Problem, overcrowding:</b> large numbers of safari vehicles gather at Mara River crossings during the migration, disturbing the animals and spoiling the experience.', s: [9] },
       { t: '<b>Problem, building in fragile areas:</b> in August 2025 a Maasai activist went to court against Marriott, the developer Lazizi Mara and Narok County, claiming a new 20-suite Ritz-Carlton safari camp blocks a wildebeest migration route. Lazizi Mara said due process was followed and that Ritz-Carlton is its brand partner, not the owner. In 2026 the Environment and Land Court in Narok struck out the petition.', s: [8, 25, 22] },
-      { t: '<b>Problem, an unreliable income:</b> after terrorist attacks such as Westgate (2013) and travel warnings from the UK, the US and others, visitor numbers in January–May 2015 were down by about a quarter on 2014 (284,313 against 381,278), as British tourists stayed away. COVID-19 cut earnings from KSh 163.6 billion in 2019 to KSh 91.7 billion in 2020 (KNBS).', s: [15, 16, 26, 10] }
+      { t: '<b>Problem, an unreliable income:</b> after terrorist attacks and travel warnings from the UK, the US and others, visitor numbers in January–May 2015 were down by about a quarter on 2014 (284,313 against 381,278), as British tourists stayed away. COVID-19 cut earnings from KSh 163.6 billion in 2019 to KSh 91.7 billion in 2020 (KNBS).', s: [15, 16, 26, 10] }
     ] },
     { h: 'The strategies and techniques used to sustainably manage tourism in the named country or area', items: [
       { t: '<b>Community conservancies (sustainable):</b> around the Maasai Mara, Maasai families lease their land to conservancies that host a few low-impact camps. This is sustainable because wildlife keeps its space and local people earn from it, so they have a reason to protect it.', s: [5, 6] },
@@ -59,7 +59,7 @@ GEO.cases['tourism-kenya'] = {
   sources: [
     { t: 'Kenya welcomes record 2.4 million tourists, earnings jump to Ksh.452B', org: 'Citizen Digital', url: 'https://citizen.digital/business/kenya-welcomes-record-24-million-tourists-earnings-jump-to-ksh452b-n357904', date: '2025-02' },
     { t: 'Miano: Kenya received 2.4m international tourists in 2024', org: 'The Star (Kenya)', url: 'https://www.the-star.co.ke/news/2025-02-19-miano-kenya-received-24m-international-tourists-in-2024', date: '2025-02' },
-    { t: 'Kenya records 12.8% rise in international visitors in 2024', org: 'The Star (Kenya), from the KNBS Economic Survey 2025', url: 'https://www.the-star.co.ke/news/2025-05-08-kenya-records-128-rise-in-international-visitors-in-2024', date: '2025-05' },
+    { t: 'Kenya records 14.7pc rise in international tourist arrivals in 2024 - Report', org: 'The Eastleigh Voice, from the KNBS Economic Survey 2025', url: 'https://eastleighvoice.co.ke/tourism/146576/kenya-records-14-7pc-rise-in-international-tourist-arrivals-in-2024---report', date: '2025-05' },
     { t: 'Kenya goes visa free, implements new electronic entry system for travelers instead', org: 'AFAR', url: 'https://www.afar.com/magazine/kenya-replaces-tourist-visa-with-new-eta-entry-system', date: '2024-01' },
     { t: 'Tourist numbers climb 14.7 per cent to hit 2.39m in 2024', org: 'The Standard (Kenya), from the KNBS Economic Survey 2025', url: 'https://www.standardmedia.co.ke/sports/business/article/2001519367/tourist-numbers-climb-147-per-cent-to-hit-239m-in-2024', date: '2025-05' },
     { t: 'Local conservancies create new hope for wildlife in Kenya’s Maasai Mara (commentary)', org: 'Mongabay', url: 'https://news.mongabay.com/2018/03/local-conservancies-create-new-hope-for-wildlife-in-kenyas-maasai-mara-commentary/', date: '2018-03' },
@@ -85,5 +85,5 @@ GEO.cases['tourism-kenya'] = {
     { t: 'Kenya: Lazizi Mara Limited Responds to Court Petition On Ritz-Carlton Masai Mara Safari Camp', org: 'AllAfrica', url: 'https://allafrica.com/stories/202511270139.html', date: '2025-11' },
     { t: 'Kenya tourist numbers down by a quarter so far in 2015', org: 'The Standard (Kenya)', url: 'https://www.standardmedia.co.ke/business/business-news/article/2000165469/kenya-tourist-numbers-down-by-a-quarter-so-far-in-2015', date: '2015' }
   ],
-  checked: ''
+  checked: 'Checked 2026-12-13: 3 claims checked; 2023 arrivals corrected to 2,086,769 (KNBS, 2,394,376 in 2024); The Star’s “12.8% rise” article replaced, since its own figures give 14.7%; Business Daily title confirmed; Westgate (2013) removed as not confirmed by a search.'
 };

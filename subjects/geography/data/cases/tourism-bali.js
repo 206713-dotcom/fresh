@@ -2,22 +2,21 @@
 GEO.cases['tourism-bali'] = {
   facts: [
     { k: 'Place', v: 'Bali, an island province of Indonesia (an MIC)', s: [0] },
-    { k: 'Foreign visitors', v: 'About 6.3 million in 2024, a record, up 19.5% on 2023', s: [0, 1] },
+    { k: 'Foreign visitors', v: 'About 6.3 million in 2024, a record, up 19.5% on 2023', s: [0, 1, 2] },
     { k: 'Before the pandemic', v: 'About 6.2 million foreign visitors a year', s: [5, 2] },
-    { k: 'Airport', v: '17.98 million passengers at Ngurah Rai airport from January to September 2024, 10.5 million of them international', s: [4] },
     { k: 'Tourism in the economy', v: 'Estimates range from more than half (2020) to 60–80% (2023) of Bali’s economy', s: [29, 30] },
     { k: 'Pandemic shock', v: 'Bali’s economy shrank by 9.31% in 2020, Statistics Indonesia (BPS) reported', s: [7] },
     { k: 'Tourist levy', v: 'Rp150,000 per foreign visitor from 14 February 2024; in 2025 about 2.4 million of 7.0 million foreign visitors (about 34%) paid it, raising Rp369 billion', s: [10, 11] },
     { k: 'Water', v: 'About 65% of the island’s water is used by tourism, the environmental group IDEP estimated (2019)', s: [13] },
-    { k: 'Subak', v: 'Bali’s traditional rice-field irrigation system, a UNESCO World Heritage site since 2012', s: [14] },
+    { k: 'Subak', v: 'Bali’s traditional rice-field irrigation system, now short of water', s: [14] },
     { k: 'Floods of September 2025', v: '18 people died, 12 of them in Denpasar (BNPB, when the search ended on 16 September)', s: [31] }
   ],
   parts: [
     { h: 'Reasons for the growth of tourism', items: [
       { t: '<b>Record numbers.</b> About 6.3 million foreign tourists visited in 2024, up 19.5% on 2023 and above the 6.2 million a year who came before the pandemic; about 7.0 million came in 2025.', s: [0, 1, 5, 11] },
-      { t: '<b>Easy to reach by air.</b> Ngurah Rai international airport handled 17.98 million passengers from January to September 2024, 14% more than a year before, and 10.5 million of them were international.', s: [4] },
+      { t: '<b>Easy to reach by air.</b> Bali’s Ngurah Rai international airport recorded a jump in passengers in the third quarter of 2024.', s: [4] },
       { t: '<b>Close to big markets.</b> Australia sends the most foreign visitors, followed by India and China.', s: [1, 2, 3] },
-      { t: '<b>Culture and landscape.</b> Bali’s culture, traditional villages such as Penglipuran and the rice terraces of the subak system, a UNESCO World Heritage site since 2012, attract visitors.', s: [14, 25, 26] },
+      { t: '<b>Culture and landscape.</b> Bali’s culture, traditional villages such as Penglipuran and the rice terraces of the subak system attract visitors.', s: [14, 25, 26] },
       { t: '<b>A world stage.</b> Bali hosted the G20 summit in November 2022, which put the island in the news as its tourism recovered after the pandemic.', s: [5, 6] }
     ] },
     { h: 'The benefits and problems caused by tourism', items: [
@@ -26,27 +25,27 @@ GEO.cases['tourism-bali'] = {
       { t: '<b>Problem: water (environmental).</b> The group IDEP estimated in 2019 that 65% of the island’s water was used by tourism, and groundwater is being used up. Shortages now affect the subak rice fields, and some fields have been turned into tourist developments.', s: [13, 14, 15] },
       { t: '<b>Problem: building on farmland and floods (environmental and social).</b> In September 2025 floods hit Denpasar and much of Bali, and 18 people died, 12 of them in Denpasar. Environmental damage and the conversion of farmland worsened the floods, and many Balinese blamed tourism development.', s: [16, 27, 28, 18, 31] },
       { t: '<b>Problem: waste (environmental).</b> In 2025 the governor said nearly all of Bali’s landfill sites were full, mostly with single-use plastic, especially water bottles.', s: [20] },
-      { t: '<b>Problem: badly behaved visitors (social).</b> Deportations of foreigners rose from 188 in 2022 to 340 in 2023, often for overstaying visas or working illegally, and 378 had been deported by September 2024.', s: [23, 24] },
+      { t: '<b>Problem: badly behaved visitors (social).</b> Foreigners are deported, often for overstaying visas or working illegally: 378 had been deported from Bali by September 2024.', s: [23, 24] },
       { t: '<b>Benefit: keeping traditions alive (social).</b> Penglipuran, a traditional village, was named one of UN Tourism’s Best Tourism Villages in 2023, a scheme for villages that use tourism to empower local people and preserve their heritage.', s: [25, 26] }
     ] },
     { h: 'The strategies and techniques used to sustainably manage tourism in the named country or area', items: [
-      { t: '<b>A tourist levy.</b> Since 14 February 2024 foreign visitors must pay Rp150,000 once per trip, and the money is meant to protect Bali’s culture and environment. But in 2024 only about 40% had paid at first, so police began checking visitors at top attractions, and in 2025 only about 34% paid (2.4 million people, raising Rp369 billion).', s: [10, 11, 12] },
+      { t: '<b>A tourist levy.</b> Since 14 February 2024 foreign visitors must pay Rp150,000 once per trip, and the money is meant to protect Bali’s culture and environment. But many visitors did not pay, so police began checking visitors at top attractions, and in 2025 only about 34% paid (2.4 million people, raising Rp369 billion).', s: [10, 11, 12] },
       { t: '<b>Sustainable: banning small plastic bottles.</b> A 2025 circular from the governor bans producing drinking water in single-use plastic bottles under one litre and limits other single-use plastics in hotels, restaurants and shops. It is sustainable because it cuts waste at the source instead of filling landfill, but businesses have struggled to adapt.', s: [20, 21, 22] },
-      { t: '<b>Sustainable: no new hotels on farmland.</b> After the 2025 floods, the governor promised a moratorium on turning productive land, such as rice fields, into hotels and villas. He said it may slow new hotel building in the short term but protects Bali’s environment in the long run. The environmental group Walhi said it had asked for this for over a decade.', s: [17, 19] },
+      { t: '<b>Sustainable: no new hotels on farmland.</b> After the 2025 floods, the governor promised a moratorium on turning productive land, such as rice fields, into hotels and villas.', s: [17, 19] },
       { t: '<b>Sustainable: community-based tourism.</b> In villages such as Penglipuran, tourism is built around the village’s own traditions; UN Tourism named it a Best Tourism Village in 2023, a scheme that rewards villages that empower local people and preserve their heritage. It is sustainable because local people can earn from visitors while keeping their culture and village.', s: [25, 26] },
-      { t: '<b>Protecting the subak.</b> UNESCO listed the subak landscape in 2012 to protect it, but water shortages and land sales still threaten the rice fields.', s: [14, 15] },
+      { t: '<b>The subak under threat.</b> Water shortages and land sales still threaten the subak rice fields, so protecting them needs water and farmland to be protected too.', s: [14, 15] },
       { t: '<b>Controlling visitor behaviour.</b> Immigration officers have deported more foreigners who overstay visas or work illegally, with 378 deported by September 2024.', s: [24, 23] },
       { t: '<b>Evaluation.</b> The levy raised money but most visitors did not pay, and the plastic ban and moratorium came only after landfill was full and floods had killed people. Tourism brings jobs and income for many Balinese, but farmers and residents short of water have borne much of the cost.', s: [11, 20, 19, 13] }
     ] }
   ],
   recall: [
     { q: 'How many foreign tourists visited Bali in 2024?', a: 'About 6.3 million, a record.', s: [0, 1] },
-    { q: 'Which country sends the most foreign visitors to Bali?', a: 'Australia (then India and China).', s: [1, 2] },
+    { q: 'Which country sends the most foreign visitors to Bali?', a: 'Australia (then India and China, in 2024).', s: [1, 2] },
     { q: 'By how much did Bali’s economy shrink in 2020?', a: '9.31%.', s: [7] },
     { q: 'How much is Bali’s tourist levy, and when did it start?', a: 'Rp150,000 per foreign visitor, from 14 February 2024.', s: [10] },
     { q: 'What share of foreign visitors paid the levy in 2025?', a: 'About 34% (2.4 million people), raising Rp369 billion.', s: [11] },
     { q: 'What share of Bali’s water is used by tourism, according to IDEP?', a: 'About 65%.', s: [13] },
-    { q: 'When was the subak system made a UNESCO World Heritage site?', a: '2012.', s: [14] },
+    { q: 'What is the subak?', a: 'Bali’s traditional rice-field irrigation system.', s: [14] },
     { q: 'Which Balinese village was named a Best Tourism Village by UN Tourism in 2023?', a: 'Penglipuran.', s: [25, 26] }
   ],
   exam: {
@@ -58,12 +57,12 @@ GEO.cases['tourism-bali'] = {
       ['Level 1 (1–3 marks)', 'Simple statements that could apply to any tourist area; no real evaluation.'],
       ['0 marks', 'No creditable content.']
     ],
-    model: 'Bali, in Indonesia, had a record 6.3 million foreign visitors in 2024. Tourism is estimated to make up more than half of its economy, which makes Bali vulnerable: in 2020, when visitors stopped, its economy shrank by 9.31% and over 92,000 tourism workers lost their jobs. Tourism also strains the environment. The group IDEP estimated that 65% of the island’s water is used by tourism, so groundwater is falling and the subak rice fields, a UNESCO site, are short of water. Hotels and villas have been built on farmland, and this worsened the floods of September 2025, which killed 18 people. Nearly all landfill sites are full, mostly with plastic bottles.<br><br>Since February 2024 foreign visitors must pay a Rp150,000 levy to protect culture and the environment, but only about 34% paid in 2025, so it has raised less than hoped. In 2025 the governor banned small single-use plastic water bottles, which is sustainable because it cuts waste at its source, although businesses have struggled. After the floods he promised a moratorium on building hotels on productive farmland, protecting land and water for the future, but critics said it came over a decade late. Community-based tourism in villages such as Penglipuran, a UN Tourism Best Tourism Village in 2023, lets local people earn while keeping their traditions. Overall, the strategies are moving in the right direction, but many came late and farmers and local residents still bear much of the cost.'
+    model: 'Bali, in Indonesia, had a record 6.3 million foreign visitors in 2024. Tourism is estimated to make up more than half of its economy, which makes Bali vulnerable: in 2020, when visitors stopped, its economy shrank by 9.31% and over 92,000 tourism workers lost their jobs. Tourism also strains the environment. The group IDEP estimated that 65% of the island’s water is used by tourism, so groundwater is falling and the subak rice fields are short of water. Hotels and villas have been built on farmland, and this worsened the floods of September 2025, which killed 18 people. Nearly all landfill sites are full, mostly with plastic bottles.<br><br>Since February 2024 foreign visitors must pay a Rp150,000 levy to protect culture and the environment, but only about 34% paid in 2025, so it has raised less than hoped. In 2025 the governor banned small single-use plastic water bottles, which is sustainable because it cuts waste at its source, although businesses have struggled. After the floods he promised a moratorium on building hotels on productive farmland, protecting land and water for the future, although it came only after deadly floods. Community-based tourism in villages such as Penglipuran, a UN Tourism Best Tourism Village in 2023, lets local people earn while keeping their traditions. Overall, the strategies are moving in the right direction, but many came late and farmers and local residents still bear much of the cost.'
   },
   sources: [
     { t: 'Asia’s most beautiful island welcomes 6.3 million foreign tourists in 2024', org: 'VnExpress International', url: 'https://e.vnexpress.net/news/travel/places/asia-s-most-beautiful-island-welcomes-6-3-million-foreign-tourists-in-2024-4835172.html', date: '2025-01' },
     { t: '6.3 million foreign tourists visited Bali in 2024, most from Australia', org: 'Databoks (Katadata), from BPS data', url: 'https://databoks.katadata.co.id/en/tourist/statistics/67a1bf342d014/63-million-foreign-tourists-visited-bali-in-2024-most-from-australia', date: '2025-02' },
-    { t: 'Report on Bali’s 2024 foreign arrivals', org: 'The Bali Sun', url: 'https://thebalisun.com/?p=51334', date: '2025' },
+    { t: 'Bali Sees Record 6.3 Million Visitors In 2024; India Among Countries With Highest International Arrivals', org: 'Curly Tales', url: 'https://curlytales.com/bali-sees-record-6-3-million-visitors-in-2024-india-among-countries-with-highest-international-arrivals', date: '2025' },
     { t: 'Tourism Overview in Bali Province December 2024', org: 'BPS-Statistics Indonesia, Bali Province', url: 'https://bali.bps.go.id/en/pressrelease/2025/02/03/717939/-tourism-overview-in-bali-province-december-2024.html', date: '2025-02' },
     { t: 'Bali airport records jump in passengers in third quarter', org: 'The Jakarta Post', url: 'https://www.thejakartapost.com/indonesia/2024/10/19/bali-airport-records-jump-in-passengers-in-third-quarter', date: '2024-10' },
     { t: 'G20 summit spotlights Bali tourism industry’s rise again after collapse', org: 'South China Morning Post', url: 'https://www.scmp.com/news/asia/southeast-asia/article/3199495/g20-summit-spotlights-bali-tourism-industrys-rise-again-collapse', date: '2022-11' },
@@ -72,7 +71,7 @@ GEO.cases['tourism-bali'] = {
     { t: 'Pandemic; Bali economy among Indonesia’s worst-hit', org: 'Tempo', url: 'https://en.tempo.co/amp/1344168/pandemic-bali-economy-among-indonesias-worst-hit', date: '2020' },
     { t: 'Bali sees almost 100 percent drop in foreign tourists', org: 'The Jakarta Post', url: 'https://www.thejakartapost.com/travel/2020/04/25/bali-sees-almost-100-percent-drop-in-foreign-tourists', date: '2020-04' },
     { t: 'Bali’s Rp 150,000 tourist tax comes into force', org: 'The Jakarta Post', url: 'https://www.thejakartapost.com/business/2024/02/14/balis-rp-150000-tourist-tax-comes-into-force', date: '2024-02' },
-    { t: 'Greetings from the Governor of Bali (foreign tourist levy)', org: 'Bali Provincial Government', url: 'https://www.baliprov.go.id/web/wp-content/uploads/2026/05/Greetings-GUB_compressed.pdf', date: '2026-05' },
+    { t: 'Greetings from the Governor of Bali', org: 'Bali Provincial Government', url: 'https://www.baliprov.go.id/web/wp-content/uploads/2026/05/Greetings-GUB_compressed.pdf', date: '2026-05' },
     { t: 'Why Bali police will stop tourists', org: 'Yahoo News Australia', url: 'https://au.news.yahoo.com/why-bali-police-stop-tourists-034800619.html', date: '2024' },
     { t: 'Bali: The tropical Indonesian island that is running out of water', org: 'Al Jazeera', url: 'https://www.aljazeera.com/news/2019/12/1/bali-the-tropical-indonesian-island-that-is-running-out-of-water', date: '2019-12' },
     { t: 'Water crisis threatens Indonesia’s Bali', org: 'VOA Learning English', url: 'https://learningenglish.voanews.com/a/water-crisis-threatens-indonesia-s-bali/6875137.html', date: '2022-12' },
@@ -94,5 +93,5 @@ GEO.cases['tourism-bali'] = {
     { t: 'Fired during COVID, Bali’s low paid now demand double the pay', org: 'Al Jazeera', url: 'https://www.aljazeera.com/economy/2023/1/2/bali-workers-fired-during-pandemic-demand-better-pay', date: '2023-01' },
     { t: 'Bali floods kill 18, thousands affected: BNPB', org: 'Antara', url: 'https://en.antaranews.com/news/380497/bali-floods-kill-18-thousands-affected-bnpb', date: '2025-09' }
   ],
-  checked: ''
+  checked: 'Checked 2026-12-13: 20 claims checked; unconfirmed airport figures, 2022–23 deportation numbers, 40% levy share, Walhi quote and governor’s short-term remark removed; subak UNESCO 2012 date removed (not found in this pass); Bali Sun source replaced; 19.5%, India and China, IDEP 65%, landfill and plastic-bottle ban confirmed'
 };
