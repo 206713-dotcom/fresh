@@ -4,8 +4,8 @@ GEO.cases['food-niger'] = {
     { k: 'Acutely food insecure', v: 'About 1.86 million people (7% of those analysed), October–December 2025', s: [0] },
     { k: 'Lean season 2025', v: 'About 2.22 million people projected in Cadre Harmonisé Phase 3 or worse, June–August 2025', s: [0] },
     { k: '2010 crisis', v: 'A food and nutrition crisis threatened more than 7 million people', s: [1] },
-    { k: 'Stunting', v: '47% of children under 5 (national nutrition survey, 2022)', s: [6] },
-    { k: 'Fertility', v: 'About 6.6 children per woman, the highest in the world (2024 estimate)', s: [7] },
+    { k: 'Stunting', v: '47% of children under 5 (national nutrition survey, 2022)', s: [6, 20] },
+    { k: 'Fertility', v: 'About 6.6 children per woman (6.64, CIA World Factbook 2024 estimate), the highest in its world ranking', s: [7] },
     { k: 'Displacement', v: 'Over 1 million forcibly displaced people for the first time in 2025', s: [8] },
     { k: 'Re-greening', v: 'Farmer-managed natural regeneration on about 5 million ha of farmland; about 200 million trees', s: [3, 4] },
     { k: 'Irrigation', v: 'Only about 3% of irrigable land was irrigated (2018)', s: [11] }
@@ -23,12 +23,12 @@ GEO.cases['food-niger'] = {
       { t: 'A poor 2021 rainy season left a 2021 harvest of about 3.4 million tonnes of cereals, a deficit of nearly 700,000 tonnes (FEWS NET, June 2022).', s: [14] },
       { t: 'Rapid population growth: with about 6.6 children per woman (2024 estimate), the highest fertility in the world, the number of mouths to feed grows faster than harvests.', s: [7] },
       { t: 'Conflict and displacement: in 2025 the number of forcibly displaced people passed 1 million for the first time; displaced families cannot farm and depend on aid.', s: [8] },
-      { t: 'Political shocks: after the July 2023 coup, ECOWAS sanctions closed borders; WFP said rice prices rose by 21% and sorghum by 14% after the sanctions were announced.', s: [9, 10] },
+      { t: 'Political shocks: after the July 2023 coup, ECOWAS sanctions closed borders; by late August 2023 WFP said rice prices had risen by 21% and sorghum by 14% since the sanctions were announced.', s: [21, 10] },
       { t: 'Poverty: high food prices limit poor households’ access to basic food (FEWS NET, 2023), and hunger peaks every lean season (June–August) before the harvest.', s: [19, 0] }
     ] },
     { h: 'Problems caused by food insecurity', items: [
-      { t: 'Malnutrition: a 2022 national survey found 47% of children under 5 stunted and 12.2% acutely malnourished, above the 10% alert threshold.', s: [6] },
-      { t: 'Little progress: UNICEF rates Niger’s progress on stunting as very weak, so a large share of each generation is harmed in growth and learning.', s: [6] },
+      { t: 'Malnutrition: a 2022 national survey found 47% of children under 5 stunted (too short for their age), and UNICEF data give 11% wasted (too thin for their height) in 2022.', s: [6, 20] },
+      { t: 'Little progress: UNICEF rates Niger’s progress on stunting as very weak, so a large share of each generation is harmed in growth and learning.', s: [20] },
       { t: 'Lost assets: in the 2010 crisis farmers and herders said it was as serious as the crises of 1973 and 1984, with lasting damage to household assets and savings.', s: [17] },
       { t: 'Dependence on aid: in 2010 WFP gave emergency food to more than 5 million people, and FAO gave animal feed and seed.', s: [1] },
       { t: 'In 2023 food and aid piled up at the closed borders as sanctions hit, so supplies could not reach people who needed them.', s: [18] }
@@ -44,11 +44,11 @@ GEO.cases['food-niger'] = {
   ],
   recall: [
     { q: 'How many people did the 2010 food crisis threaten?', a: 'More than 7 million.', s: [1] },
-    { q: 'What percentage of children under 5 were stunted in 2022?', a: '47%.', s: [6] },
+    { q: 'What percentage of children under 5 were stunted in 2022?', a: '47%.', s: [6, 20] },
     { q: 'About how many hectares are under farmer-managed natural regeneration?', a: 'About 5 million hectares (about 200 million trees).', s: [3, 4] },
     { q: 'How many people were projected to be in Phase 3 or worse in the 2025 lean season?', a: 'About 2.22 million.', s: [0] },
     { q: 'What does 3N stand for?', a: 'Nigeriens Nourish Nigeriens (Les Nigériens Nourrissent les Nigériens).', s: [12] },
-    { q: 'By how much did rice prices rise after the 2023 sanctions?', a: 'About 21% (sorghum 14%), WFP said.', s: [10] },
+    { q: 'By how much did rice prices rise in the first weeks after the 2023 sanctions?', a: 'About 21% (sorghum 14%), WFP said in August 2023.', s: [21] },
     { q: 'What share of irrigable land was irrigated in 2018?', a: 'About 3%.', s: [11] }
   ],
   exam: {
@@ -63,7 +63,7 @@ GEO.cases['food-niger'] = {
     model: 'Niger is a landlocked country in the Sahel where most land is desert and farming is mainly rain-fed, so harvests depend on one short rainy season. Drought is the main natural cause: in 2010 a prolonged drought threatened more than 7 million people, and the poor 2021 rains left a cereal deficit of nearly 700,000 tonnes. Population growth adds pressure, as Niger has the world’s highest fertility, about 6.6 children per woman. Conflict in Tillabéri and Diffa stops farming, and by 2025 over 1 million people were forcibly displaced. After the 2023 coup, ECOWAS closed borders and rice prices rose by 21%. As a result, 47% of children under 5 were stunted in 2022. One strategy is farmer-managed natural regeneration, where farmers protect trees that regrow from old roots. It now covers about 5 million hectares in Maradi and Zinder, and is linked to over 500,000 extra tonnes of cereal a year. It is sustainable because it is cheap, run by farmers and improves the soil, and it worked far better than 1970s tree planting, where under 20% of trees survived. WFP also builds half-moons and zai pits to catch rainwater, rehabilitating over 233,000 hectares by 2023, but this depends on donor money. The government’s 3N Initiative aims to irrigate more land, yet only about 3% of irrigable land was irrigated in 2018. Overall, re-greening has helped farmers in the south, but conflict and sanctions mean about 2.2 million people still faced crisis in the 2025 lean season.'
   },
   sources: [
-    { t: 'GIEWS Country Brief: Niger', org: 'FAO Global Information and Early Warning System', url: 'https://fao.org/giews/countrybrief/country.jsp?code=NER', date: '2026' },
+    { t: 'GIEWS Country Brief: Niger', org: 'FAO Global Information and Early Warning System', url: 'https://fao.org/giews/countrybrief/country.jsp?code=NER', date: '2026-01' },
     { t: 'Millions in Niger need help to avoid another food crisis, warn UN agencies', org: 'UN News', url: 'https://news.un.org/en/story/2011/01/364582', date: '2011-01' },
     { t: 'UN agency stepping up operations to feed millions of hungry people in Niger', org: 'UN News', url: 'https://news.un.org/en/story/2010/07/345262', date: '2010-07' },
     { t: 'Landscape Restoration and Re-greening', org: 'US Geological Survey', url: 'https://www.usgs.gov/centers/eros/science/landscape-restoration-and-re-greening', date: '2020' },
@@ -82,7 +82,9 @@ GEO.cases['food-niger'] = {
     { t: 'UNHCR Niger Annual Results Report 2024', org: 'UNHCR', url: 'https://www.unhcr.org/ie/sites/en-ie/files/2025-06/Niger%20ARR%202024_7.pdf', date: '2025-06' },
     { t: 'FAO/WFP crop and food security assessment mission to Niger (GIEWS special report)', org: 'Food and Agriculture Organization of the UN', url: 'https://www.fao.org/4/al974e/al974e00.htm', date: '2010' },
     { t: 'Food and aid pile up at Niger border as sanctions bite', org: 'The Canberra Times (Reuters)', url: 'https://www.canberratimes.com.au/story/8322276/food-and-aid-pile-up-at-niger-border-as-sanctions-bite/', date: '2023-08' },
-    { t: 'Niger Key Message Update: high food prices limit poor households’ access to basic food, September 2023', org: 'FEWS NET (via ReliefWeb)', url: 'https://reliefweb.int/report/niger/niger-key-message-update-high-food-prices-limit-poor-households-access-basic-food-september-2023', date: '2023-09' }
+    { t: 'Niger Key Message Update: high food prices limit poor households’ access to basic food, September 2023', org: 'FEWS NET (via ReliefWeb)', url: 'https://reliefweb.int/report/niger/niger-key-message-update-high-food-prices-limit-poor-households-access-basic-food-september-2023', date: '2023-09' },
+    { t: 'Sustainable Development Goals for Niger', org: 'UNICEF Data', url: 'https://data.unicef.org/sdgs/country/ner/', date: '' },
+    { t: 'ECOWAS sanctions paralyse Niger’s Malanville border', org: 'BusinessLIVE', url: 'https://www.businesslive.co.za/bd/world/africa/2023-08-24-ecowas-sanctions-paralyse-nigers-malanville-border/', date: '2023-08' }
   ],
   checked: ''
 };

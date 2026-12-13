@@ -3,28 +3,28 @@ GEO.cases['tourism-bali'] = {
   facts: [
     { k: 'Place', v: 'Bali, an island province of Indonesia (an MIC)', s: [0] },
     { k: 'Foreign visitors', v: 'About 6.3 million in 2024, a record, up 19.5% on 2023', s: [0, 1] },
-    { k: 'Before the pandemic', v: 'About 6.2 million foreign visitors in 2019', s: [2] },
+    { k: 'Before the pandemic', v: 'About 6.2 million foreign visitors a year', s: [5, 2] },
     { k: 'Airport', v: '17.98 million passengers at Ngurah Rai airport from January to September 2024, 10.5 million of them international', s: [4] },
-    { k: 'Tourism in the economy', v: 'Estimates range from just over half to about 60% of Bali’s economy', s: [5, 8] },
+    { k: 'Tourism in the economy', v: 'Estimates range from more than half (2020) to 60–80% (2023) of Bali’s economy', s: [29, 30] },
     { k: 'Pandemic shock', v: 'Bali’s economy shrank by 9.31% in 2020, Statistics Indonesia (BPS) reported', s: [7] },
-    { k: 'Tourist levy', v: 'Rp150,000 per foreign visitor from 14 February 2024; about 34% of visitors paid it in 2025, raising Rp369 billion', s: [10, 11] },
+    { k: 'Tourist levy', v: 'Rp150,000 per foreign visitor from 14 February 2024; in 2025 about 2.4 million of 7.0 million foreign visitors (about 34%) paid it, raising Rp369 billion', s: [10, 11] },
     { k: 'Water', v: 'About 65% of the island’s water is used by tourism, the environmental group IDEP estimated (2019)', s: [13] },
     { k: 'Subak', v: 'Bali’s traditional rice-field irrigation system, a UNESCO World Heritage site since 2012', s: [14] },
-    { k: 'Floods of September 2025', v: 'At least 14 people died; reports of the final toll vary', s: [27, 28] }
+    { k: 'Floods of September 2025', v: '18 people died, 12 of them in Denpasar (BNPB, when the search ended on 16 September)', s: [31] }
   ],
   parts: [
     { h: 'Reasons for the growth of tourism', items: [
-      { t: '<b>Record numbers.</b> About 6.3 million foreign tourists visited in 2024, up 19.5% on 2023 and above the 6.2 million of 2019, the last year before the pandemic.', s: [0, 1, 2] },
+      { t: '<b>Record numbers.</b> About 6.3 million foreign tourists visited in 2024, up 19.5% on 2023 and above the 6.2 million a year who came before the pandemic; about 7.0 million came in 2025.', s: [0, 1, 5, 11] },
       { t: '<b>Easy to reach by air.</b> Ngurah Rai international airport handled 17.98 million passengers from January to September 2024, 14% more than a year before, and 10.5 million of them were international.', s: [4] },
       { t: '<b>Close to big markets.</b> Australia sends the most foreign visitors, followed by India and China.', s: [1, 2, 3] },
       { t: '<b>Culture and landscape.</b> Bali’s culture, traditional villages such as Penglipuran and the rice terraces of the subak system, a UNESCO World Heritage site since 2012, attract visitors.', s: [14, 25, 26] },
       { t: '<b>A world stage.</b> Bali hosted the G20 summit in November 2022, which put the island in the news as its tourism recovered after the pandemic.', s: [5, 6] }
     ] },
     { h: 'The benefits and problems caused by tourism', items: [
-      { t: '<b>Benefit: income and jobs (economic).</b> Tourism is Bali’s main industry: estimates of its share of the economy range from just over half to about 60%.', s: [5, 8] },
+      { t: '<b>Benefit: income and jobs (economic).</b> Tourism is Bali’s main industry: estimates of its share of the economy range from more than half to 60–80%.', s: [29, 30] },
       { t: '<b>Problem: depending on one industry (economic).</b> When foreign visitors almost stopped in 2020, Bali’s economy shrank by 9.31%, one of the worst falls in Indonesia, and more than 92,000 people working in tourism lost their jobs.', s: [7, 8, 9, 5, 6] },
       { t: '<b>Problem: water (environmental).</b> The group IDEP estimated in 2019 that 65% of the island’s water was used by tourism, and groundwater is being used up. Shortages now affect the subak rice fields, and some fields have been turned into tourist developments.', s: [13, 14, 15] },
-      { t: '<b>Problem: building on farmland and floods (environmental and social).</b> In September 2025 floods hit Denpasar and much of Bali, and at least 14 people died. Environmental damage and the conversion of farmland worsened the floods, and many Balinese blamed tourism development.', s: [16, 27, 28, 18] },
+      { t: '<b>Problem: building on farmland and floods (environmental and social).</b> In September 2025 floods hit Denpasar and much of Bali, and 18 people died, 12 of them in Denpasar. Environmental damage and the conversion of farmland worsened the floods, and many Balinese blamed tourism development.', s: [16, 27, 28, 18, 31] },
       { t: '<b>Problem: waste (environmental).</b> In 2025 the governor said nearly all of Bali’s landfill sites were full, mostly with single-use plastic, especially water bottles.', s: [20] },
       { t: '<b>Problem: badly behaved visitors (social).</b> Deportations of foreigners rose from 188 in 2022 to 340 in 2023, often for overstaying visas or working illegally, and 378 had been deported by September 2024.', s: [23, 24] },
       { t: '<b>Benefit: keeping traditions alive (social).</b> Penglipuran, a traditional village, was named one of UN Tourism’s Best Tourism Villages in 2023, a scheme for villages that use tourism to empower local people and preserve their heritage.', s: [25, 26] }
@@ -58,7 +58,7 @@ GEO.cases['tourism-bali'] = {
       ['Level 1 (1–3 marks)', 'Simple statements that could apply to any tourist area; no real evaluation.'],
       ['0 marks', 'No creditable content.']
     ],
-    model: 'Bali, in Indonesia, had a record 6.3 million foreign visitors in 2024. Tourism is estimated to make up over half of its economy, which makes Bali vulnerable: in 2020, when visitors stopped, its economy shrank by 9.31% and over 92,000 tourism workers lost their jobs. Tourism also strains the environment. The group IDEP estimated that 65% of the island’s water is used by tourism, so groundwater is falling and the subak rice fields, a UNESCO site, are short of water. Hotels and villas have been built on farmland, and this worsened the floods of September 2025, which killed at least 14 people. Nearly all landfill sites are full, mostly with plastic bottles.<br><br>Since February 2024 foreign visitors must pay a Rp150,000 levy to protect culture and the environment, but only about 34% paid in 2025, so it has raised less than hoped. In 2025 the governor banned small single-use plastic water bottles, which is sustainable because it cuts waste at its source, although businesses have struggled. After the floods he promised a moratorium on building hotels on productive farmland, protecting land and water for the future, but critics said it came over a decade late. Community-based tourism in villages such as Penglipuran, a UN Tourism Best Tourism Village in 2023, lets local people earn while keeping their traditions. Overall, the strategies are moving in the right direction, but many came late and farmers and local residents still bear much of the cost.'
+    model: 'Bali, in Indonesia, had a record 6.3 million foreign visitors in 2024. Tourism is estimated to make up more than half of its economy, which makes Bali vulnerable: in 2020, when visitors stopped, its economy shrank by 9.31% and over 92,000 tourism workers lost their jobs. Tourism also strains the environment. The group IDEP estimated that 65% of the island’s water is used by tourism, so groundwater is falling and the subak rice fields, a UNESCO site, are short of water. Hotels and villas have been built on farmland, and this worsened the floods of September 2025, which killed 18 people. Nearly all landfill sites are full, mostly with plastic bottles.<br><br>Since February 2024 foreign visitors must pay a Rp150,000 levy to protect culture and the environment, but only about 34% paid in 2025, so it has raised less than hoped. In 2025 the governor banned small single-use plastic water bottles, which is sustainable because it cuts waste at its source, although businesses have struggled. After the floods he promised a moratorium on building hotels on productive farmland, protecting land and water for the future, but critics said it came over a decade late. Community-based tourism in villages such as Penglipuran, a UN Tourism Best Tourism Village in 2023, lets local people earn while keeping their traditions. Overall, the strategies are moving in the right direction, but many came late and farmers and local residents still bear much of the cost.'
   },
   sources: [
     { t: 'Asia’s most beautiful island welcomes 6.3 million foreign tourists in 2024', org: 'VnExpress International', url: 'https://e.vnexpress.net/news/travel/places/asia-s-most-beautiful-island-welcomes-6-3-million-foreign-tourists-in-2024-4835172.html', date: '2025-01' },
@@ -89,7 +89,10 @@ GEO.cases['tourism-bali'] = {
     { t: 'Penglipuran village wins UNWTO 2023 awards', org: 'Love Bali (Bali Provincial Government)', url: 'https://lovebali.baliprov.go.id/article/detail/1700194585565/penglipuran-village-wins-unwto-2023-awards', date: '2023-11' },
     { t: 'Penglipuran, Bali Province, Indonesia (Best Tourism Villages)', org: 'UN Tourism', url: 'https://tourism-villages.unwto.org/en/villages/penglipuran/', date: '2023' },
     { t: 'A paradise lost', org: 'The Jakarta Post', url: 'https://www.thejakartapost.com/opinion/2025/09/20/a-paradise-lost', date: '2025-09' },
-    { t: 'Lingkungan rusak dan alih fungsi lahan perparah dampak banjir Bali', org: 'Mongabay Indonesia', url: 'https://mongabay.co.id/2025/09/16/lingkungan-rusak-dan-alih-fungsi-lahan-perparah-dampak-banjir-bali/', date: '2025-09' }
+    { t: 'Lingkungan rusak dan alih fungsi lahan perparah dampak banjir Bali', org: 'Mongabay Indonesia', url: 'https://mongabay.co.id/2025/09/16/lingkungan-rusak-dan-alih-fungsi-lahan-perparah-dampak-banjir-bali/', date: '2025-09' },
+    { t: 'Pandemic pops Bali’s tourism bubble', org: 'Sun Sentinel (via PressReader)', url: 'https://www.pressreader.com/usa/sun-sentinel-broward-edition/20200729/281964610049181', date: '2020-07' },
+    { t: 'Fired during COVID, Bali’s low paid now demand double the pay', org: 'Al Jazeera', url: 'https://www.aljazeera.com/economy/2023/1/2/bali-workers-fired-during-pandemic-demand-better-pay', date: '2023-01' },
+    { t: 'Bali floods kill 18, thousands affected: BNPB', org: 'Antara', url: 'https://en.antaranews.com/news/380497/bali-floods-kill-18-thousands-affected-bnpb', date: '2025-09' }
   ],
   checked: ''
 };

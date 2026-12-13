@@ -33,7 +33,7 @@ GEO.cases['tnc-nigeria-shell'] = {
   ],
   recall: [
     { q: 'What share of the SPDC joint venture did the Nigerian state firm NNPC own?', a: '55% (SPDC 30%, TotalEnergies 10%, Agip 5%)', s: [9] },
-    { q: 'When did Shell complete the sale of SPDC, and to whom?', a: '13 March 2025, to Renaissance (four Nigerian firms and Petrolin)', s: [9] },
+    { q: 'When did Shell complete the sale of SPDC, and to whom?', a: '13 March 2025, to Renaissance (SPDC is now Renaissance Africa Energy Company)', s: [9] },
     { q: 'How much did Shell pay the Nigerian government in 2024?', a: 'About US$5.34 billion, more than any other country', s: [12, 13] },
     { q: 'What did UNEP find in Nisisioken Ogale’s drinking water in 2011?', a: 'Benzene over 900 times the WHO guideline', s: [0] },
     { q: 'How long did UNEP say restoring Ogoniland could take?', a: '25 to 30 years, with a fund of US$1 billion for the first five years', s: [0, 2] },
