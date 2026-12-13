@@ -5,6 +5,8 @@
 // Each one works only while it can be seen; reduced motion and low graphics mode get the finished picture.
 (() => {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('is-lite');
+  let raf = 0, last = 0, ready = false;
+  function kick() { if (ready && !raf) raf = requestAnimationFrame(frame); }
   const seen = new Map();   // element -> visible
   const io = 'IntersectionObserver' in window
     ? new IntersectionObserver(entries => entries.forEach(e => { seen.set(e.target, e.isIntersecting); kick(); }), { rootMargin: '80px 0px' })
@@ -88,9 +90,8 @@
     return;
   }
   howPaths.forEach(p => { p.style.strokeDasharray = '1 1'; p.style.strokeDashoffset = 1; });
+  ready = true;
 
-  let raf = 0, last = 0;
-  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
   addEventListener('scroll', kick, { passive: true });
 
   function frame(now) {
