@@ -56,7 +56,7 @@ GEO.cases['population-singapore'] = {
     { t: 'Singapore’s fertility rate sinks to new low of 0.87, citizen population could shrink by early 2040s', org: 'The Star (The Straits Times)', url: 'https://www.thestar.com.my/aseanplus/aseanplus-news/2026/02/27/singapores-fertility-rate-sinks-to-new-low-of-087-citizen-population-could-shrink-by-early-2040s', date: '2026-02' },
     { t: 'Singapore now “super-aged” society as population hits 6.21 million', org: 'Malay Mail', url: 'https://www.malaymail.com/news/singapore/2026/09/25/singapore-now-super-aged-society-as-population-hits-621-million/236465', date: '2026-09' },
     { t: 'The Early Days of Family Planning in Singapore', org: 'BiblioAsia, National Library Board Singapore', url: 'https://biblioasia.nlb.gov.sg/vol-18/issue-3/oct-dec-2022/family-planning-singapore/', date: '2022-10' },
-    { t: 'From “Stop at two!” to “Have three if you can afford it!”: Singapore’s Population Policy', org: 'Internationales Asienforum, Heidelberg University', url: 'https://hasp.ub.uni-heidelberg.de/journals/iaf/article/view/1771', date: '' },
+    { t: 'From “Stop at two!” to “Have three if you can afford it!”: Singapore’s Population Policy', org: 'Norbert Wagner, Internationales Asienforum vol. 21 (Heidelberg University)', url: 'https://hasp.ub.uni-heidelberg.de/journals/iaf/article/view/1771', date: '1990' },
     { t: 'Large Families Scheme', org: 'Ministry of Social and Family Development, Singapore', url: 'https://www.msf.gov.sg/what-we-do/support-families-and-parents/article/programmes/large-families-scheme', date: '2026' },
     { t: 'Strengthening Support for Large Families', org: 'Strategy Group, Prime Minister’s Office, Singapore', url: 'https://www.population.gov.sg/strengthening-support-for-large-families/', date: '2025-02' },
     { t: 'NDR 2026: Strengthening Our Families', org: 'Government of Singapore (gov.sg)', url: 'https://www.gov.sg/ndr2026/families/', date: '2026-08' },
@@ -69,5 +69,5 @@ GEO.cases['population-singapore'] = {
     { t: 'Disincentives to fertility: the Singapore program', org: 'PubMed (US National Library of Medicine)', url: 'https://www.ncbi.nlm.nih.gov/pubmed/12276881', date: '' },
     { t: 'Singapore population hits 6.21 million as non-resident numbers climb', org: 'New Straits Times', url: 'https://www.nst.com.my/amp/world/region/2026/09/1541144/singapore-population-hits-621-million-non-resident-numbers-climb', date: '2026-09' }
   ],
-  checked: 'Checked 2026-12-13: 8 claims checked; 16 weeks maternity, 4 weeks paternity and 10 weeks shared leave, 0.97 in 2023 and 2024, survey reasons, Baby Bonus cash gift and CDA matching and the early-2040s warning confirmed; nothing needed changing'
+  checked: 'Checked 2026-12-13: 8 claims checked; 16 weeks maternity, 4 weeks paternity and 10 weeks shared leave, 0.97 in 2023 and 2024, survey reasons, Baby Bonus cash gift and CDA matching and the early-2040s warning confirmed; nothing needed changing; final leftovers checked 2026-12-13 (the Internationales Asienforum paper’s title confirmed, author and 1990 date added)'
 };

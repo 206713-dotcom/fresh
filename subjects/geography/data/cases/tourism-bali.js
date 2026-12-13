@@ -8,7 +8,7 @@ GEO.cases['tourism-bali'] = {
     { k: 'Pandemic shock', v: 'Bali’s economy shrank by 9.31% in 2020, Statistics Indonesia (BPS) reported', s: [7] },
     { k: 'Tourist levy', v: 'Rp150,000 per foreign visitor from 14 February 2024; in 2025 about 2.4 million of 7.0 million foreign visitors (about 34%) paid it, raising Rp369 billion', s: [10, 11] },
     { k: 'Water', v: 'About 65% of the island’s water is used by tourism, the environmental group IDEP estimated (2019)', s: [13] },
-    { k: 'Subak', v: 'Bali’s traditional rice-field irrigation system, now short of water', s: [14] },
+    { k: 'Subak', v: 'Bali’s traditional rice-field irrigation system, a UNESCO World Heritage cultural landscape since 2012, now short of water', s: [14, 32] },
     { k: 'Floods of September 2025', v: '18 people died, 12 of them in Denpasar (BNPB, when the search ended on 16 September)', s: [31] }
   ],
   parts: [
@@ -45,7 +45,7 @@ GEO.cases['tourism-bali'] = {
     { q: 'How much is Bali’s tourist levy, and when did it start?', a: 'Rp150,000 per foreign visitor, from 14 February 2024.', s: [10] },
     { q: 'What share of foreign visitors paid the levy in 2025?', a: 'About 34% (2.4 million people), raising Rp369 billion.', s: [11] },
     { q: 'What share of Bali’s water is used by tourism, according to IDEP?', a: 'About 65%.', s: [13] },
-    { q: 'What is the subak?', a: 'Bali’s traditional rice-field irrigation system.', s: [14] },
+    { q: 'What is the subak?', a: 'Bali’s traditional rice-field irrigation system, on UNESCO’s World Heritage List since 2012.', s: [14, 32] },
     { q: 'Which Balinese village was named a Best Tourism Village by UN Tourism in 2023?', a: 'Penglipuran.', s: [25, 26] }
   ],
   exam: {
@@ -91,7 +91,8 @@ GEO.cases['tourism-bali'] = {
     { t: 'Lingkungan rusak dan alih fungsi lahan perparah dampak banjir Bali', org: 'Mongabay Indonesia', url: 'https://mongabay.co.id/2025/09/16/lingkungan-rusak-dan-alih-fungsi-lahan-perparah-dampak-banjir-bali/', date: '2025-09' },
     { t: 'Pandemic pops Bali’s tourism bubble', org: 'Sun Sentinel (via PressReader)', url: 'https://www.pressreader.com/usa/sun-sentinel-broward-edition/20200729/281964610049181', date: '2020-07' },
     { t: 'Fired during COVID, Bali’s low paid now demand double the pay', org: 'Al Jazeera', url: 'https://www.aljazeera.com/economy/2023/1/2/bali-workers-fired-during-pandemic-demand-better-pay', date: '2023-01' },
-    { t: 'Bali floods kill 18, thousands affected: BNPB', org: 'Antara', url: 'https://en.antaranews.com/news/380497/bali-floods-kill-18-thousands-affected-bnpb', date: '2025-09' }
+    { t: 'Bali floods kill 18, thousands affected: BNPB', org: 'Antara', url: 'https://en.antaranews.com/news/380497/bali-floods-kill-18-thousands-affected-bnpb', date: '2025-09' },
+    { t: 'Cultural Landscape of Bali Province: the Subak System as a Manifestation of the Tri Hita Karana Philosophy', org: 'UNESCO World Heritage Centre', url: 'https://whc.unesco.org/en/list/1194', date: '' }
   ],
-  checked: 'Checked 2026-12-13: 20 claims checked; unconfirmed airport figures, 2022–23 deportation numbers, 40% levy share, Walhi quote and governor’s short-term remark removed; subak UNESCO 2012 date removed (not found in this pass); Bali Sun source replaced; 19.5%, India and China, IDEP 65%, landfill and plastic-bottle ban confirmed'
+  checked: 'Checked 2026-12-13: 20 claims checked; unconfirmed airport figures, 2022–23 deportation numbers, 40% levy share, Walhi quote and governor’s short-term remark removed; subak UNESCO 2012 date removed in that pass; Bali Sun source replaced; 19.5%, India and China, IDEP 65%, landfill and plastic-bottle ban confirmed; final leftovers checked 2026-12-13 (subak’s 2012 UNESCO World Heritage listing confirmed on UNESCO’s own page and restored)'
 };
