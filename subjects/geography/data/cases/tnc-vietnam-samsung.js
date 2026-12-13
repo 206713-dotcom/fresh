@@ -23,7 +23,7 @@ GEO.cases['tnc-vietnam-samsung'] = {
       { t: 'Investment: Samsung had invested US$23.2 billion in Vietnam by the end of 2024, making it the country’s largest foreign investor.', s: [0, 1] },
       { t: 'Jobs: about 90,000 Vietnamese worked for Samsung in 2024, many in the phone factories of Bắc Ninh and Thái Nguyên.', s: [16, 0] },
       { t: 'Exports: Samsung’s Vietnamese factories had made 2 billion phones by June 2025, and their phone exports reached US$500 billion in total between April 2009 and June 2026.', s: [0, 2, 3] },
-      { t: 'Size: The Investor reported that Samsung’s revenue in Vietnam was equal to about 13% of Vietnam’s GDP in 2024, so the economy depends heavily on one company.', s: [16] },
+      { t: 'Size: The Investor reported that Samsung’s revenue in Vietnam was equal to about 13% (13.12%) of Vietnam’s GDP in 2024, so the economy depends heavily on one company.', s: [16] },
       { t: 'Multiplier effect: Samsung Vietnam’s general director said its Vietnamese tier-1 suppliers grew from 25 in 2014 to 306 at the end of 2023 (other reports put the 2014 figure at only four, so counts differ).', s: [5, 17] },
       { t: 'Skills: Samsung opened a US$220 million research and development centre in Hanoi in December 2022, for mobile phone and software research, so some higher-skilled work now happens in Vietnam.', s: [4, 5] },
       { t: '<b>Evaluation (for whom):</b> Vietnam gained jobs, exports and investment, but for years it gave up tax (rates as low as 5% for firms such as Samsung), and activists reported hard working conditions, which Samsung and the labour ministry disputed.', s: [13, 6, 8] },
@@ -73,5 +73,5 @@ GEO.cases['tnc-vietnam-samsung'] = {
     { t: 'Samsung Vietnam marks 30 years of innovation, collaboration and sustainability', org: 'Samsung Newsroom', url: 'https://news.samsung.com/global/samsung-vietnam-marks-30-years-of-innovation-collaboration-and-sustainability', date: '2025' },
     { t: 'Samsung reaches US$500 billion export milestone from Viet Nam: CEO Roh Tae-moon', org: 'Government of Viet Nam (baochinhphu.vn)', url: 'https://en.baochinhphu.vn/samsung-reaches-us500-billion-export-milestone-from-viet-nam-ceo-roh-tae-moon-111260828091808933.htm', date: '2026-08' }
   ],
-  checked: 'Checked 2026-12-13: 28 claims checked; 2 billion phones dated to June 2025 (marked August 2025); FDI export share changed from 72% (2024, unsourced) to over 70% (2018–2024); 5% tax rate attributed to VinaCapital, not Reuters; fund named (Decree 182); 2014 supplier baseline marked as disputed; labour ministry finding added; R&D staff number removed; unverified Reuters/AOL, Vietnam Briefing and Swiss report sources replaced.'
+  checked: 'Checked 2026-12-13: 28 claims checked; 2 billion phones dated to June 2025 (marked August 2025); FDI export share changed from 72% (2024, unsourced) to over 70% (2018–2024); 5% tax rate attributed to VinaCapital, not Reuters; fund named (Decree 182); 2014 supplier baseline marked as disputed; labour ministry finding added; R&D staff number removed; unverified Reuters/AOL, Vietnam Briefing and Swiss report sources replaced; leftovers checked 2026-12-13'
 };

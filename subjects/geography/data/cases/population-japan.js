@@ -24,8 +24,8 @@ GEO.cases['population-japan'] = {
       { t: 'In April 2023 Japan set up the Children and Families Agency to lead policy on children and the falling birth rate.', s: [3] },
       { t: 'The Children’s Future Strategy (December 2023) plans to raise spending on children by about ¥3.6 trillion a year by 2026.', s: [2] },
       { t: 'From October 2024 the child allowance was paid until the end of high school with no income limit, and families get ¥30,000 a month for a third or later child.', s: [4, 5] },
-      { t: '<b>Evaluation:</b> births have kept falling. There were 671,236 births in 2025 and fertility was 1.14, although the fall slowed to 2.2% that year.', s: [0] },
-      { t: 'To cope with fewer workers, a 2021 law asks employers to make efforts to offer work up to age 70. By 2024 only 31.9% of employers had such measures.', s: [9, 10] },
+      { t: '<b>Evaluation:</b> births have kept falling. There were 671,236 births in 2025 and fertility was 1.14, although the fall in births slowed to 2.2% (14,937 fewer than in 2024).', s: [0] },
+      { t: 'To cope with fewer workers, a law in force from April 2021 asks employers to make efforts to offer work up to age 70. By 2024 only 31.9% of employers had such measures (up from 25.6% in 2021).', s: [9, 10] },
       { t: 'Japan now relies more on workers from abroad: there were a record 2.57 million in October 2025, up 11.7% in a year, most of all from Vietnam.', s: [6, 12] },
       { t: 'Homes are left empty as more older people live alone and die: Japan had a record 9.0 million vacant homes in 2023, 13.8% of all homes.', s: [7, 13] }
     ] }
@@ -67,5 +67,5 @@ GEO.cases['population-japan'] = {
     { t: 'Japan’s foreign worker population hits record 2.57 million', org: 'Japan Today', url: 'https://japantoday.com/category/national/japan%27s-foreign-worker-population-hits-record-2.57-million', date: '2026-01' },
     { t: 'Vacant homes in Japan hit record 9 mln', org: 'Xinhua', url: 'https://english.news.cn/20240501/829f26e972b64eae85f7524f17cbc6aa/c.html', date: '2024-05' }
   ],
-  checked: ''
+  checked: 'Checked 2026-12-13: 8 claims checked; all confirmed (1.57 shock 1989, Angel Plan 1994, 1.26 in 2005, Children and Families Agency April 2023, age-70 effort duty from April 2021 with 31.9% of employers in 2024, 2.2% fall in births in 2025); detail added to the last two.'
 };
