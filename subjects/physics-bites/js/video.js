@@ -379,7 +379,7 @@
       <aside class="vp-chat" aria-label="Questions chat">
         <div class="vc-head"><b>Questions</b><span class="vc-score">${nQ} questions in this video</span></div>
         <div class="vc-log" aria-live="polite"></div>
-        <form class="vc-form"><textarea rows="1" placeholder="Questions appear here as the video goes" disabled aria-label="Your answer"></textarea><button class="vc-send" type="submit" disabled aria-label="Send">${ICON.send}</button></form>
+        <form class="vc-form"><textarea rows="1" placeholder="Questions appear here" disabled aria-label="Your answer"></textarea><button class="vc-send" type="submit" disabled aria-label="Send">${ICON.send}</button></form>
       </aside>
     </div>`;
     const $ = (s) => host.querySelector(s);
@@ -498,7 +498,7 @@
     const me = (text) => { const m = document.createElement('div'); m.className = 'vc-msg me'; m.textContent = text; log.appendChild(m); log.scrollTop = log.scrollHeight; };
     let cur = null;
     function composer(on, ph, multi) {
-      ta.disabled = !on; send.disabled = !on; ta.placeholder = ph || 'Questions appear here as the video goes'; ta.rows = multi ? 4 : 1; ta.value = ''; form.classList.toggle('multi', !!multi);
+      ta.disabled = !on; send.disabled = !on; ta.placeholder = ph || 'Questions appear here'; ta.rows = multi ? 4 : 1; ta.value = ''; form.classList.toggle('multi', !!multi);
       if (on) setTimeout(() => ta.focus({ preventScroll: true }), 50);
     }
     function score() { scoreEl.textContent = asked ? `${right} of ${asked} right` : `${nQ} questions in this video`; }

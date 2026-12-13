@@ -145,6 +145,8 @@
 .vc-form { display: flex; gap: 8px; align-items: flex-end; padding: 10px; border-top: 1px solid var(--line-2); background: var(--card); }
 .vc-form textarea { flex: 1; resize: none; min-height: 44px; max-height: 160px; padding: 11px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--field); color: var(--ink); font: 400 16px/1.4 var(--body); }
 .vc-form textarea:disabled { background: transparent; }
+.vc-form textarea::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (min-width: 1440px) { .vp { grid-template-columns: minmax(0, calc((100vh - 330px) * 16 / 9)) 420px; justify-content: space-between; gap: 24px; } .vp-main > .vp-stage { width: 100%; } }
 .vc-form textarea:focus { outline: 2px solid var(--link); outline-offset: 0; border-color: transparent; }
 .vc-send { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--ink); color: var(--bg); display: grid; place-items: center; }
 .vc-send:disabled { opacity: .35; cursor: default; }
