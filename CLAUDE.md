@@ -128,3 +128,4 @@ Keep chemistry and biology terms in English.
 ### Since 1958: Beyond
 - The Fresh copy of the team's Since 1958 project. No mention of "NASA Space Apps Challenge" or "Abandoned but not Forgotten".
 - Credit Semin Cheon and Ian Lee as its makers.
+- No longer a section on the Fresh homepage (taken off at Linze's request, December 2026). The header tab that was Science hub now opens it ("Since 1958"), and it is in Explore more with its awards: Global Nominee and Best Global Connection, Kuala Lumpur. The Science hub stays in Explore more and the footer.
