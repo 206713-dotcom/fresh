@@ -1,6 +1,6 @@
 // Fresh homepage at Christmas (mid-November to Twelfth Night, the same dates as the Shop's Christmas collection):
 // a string of lights hangs under the header, the mascot wears a Santa hat, snow falls over the hero and the footer,
-// and the page below gets its Christmas touches (home-me.css, under .is-festive: a note with the mock date, a Santa
+// and the page below gets its Christmas touches (home-me.css, under .is-festive: a Santa
 // hat on All subjects, baubles on Five things, a red sticker, a Christmas question, snow on the FRESH letters);
 // (home-mascot.js reads the "is-festive" class) and the Shop button says the Christmas collection is in.
 // Outside those dates this file does nothing. The lights are drawn once and only their opacity changes
@@ -48,22 +48,4 @@
   };
   snow(opening, innerWidth < 700 ? 14 : 26);
   snow(document.querySelector('.fresh-home .site-footer'), innerWidth < 700 ? 10 : 18);
-
-  // The holiday note names the first mock day from mock-date.js, the one place the dates are kept
-  const note = document.querySelector('[data-xmas-mocks]');
-  if (note) {
-    const put = () => {
-      const M = window.FreshMockDate;
-      if (!M || !M.span || !M.span.from || M.status() !== 'future') return;
-      const [y, m, d] = M.span.from.split('-').map(Number);
-      note.textContent = `Mocks start ${new Date(y, m - 1, d).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}.`;
-    };
-    if (window.FreshMockDate) put();
-    else {
-      const el = document.createElement('script');
-      el.src = 'mock-date.js?v=1';
-      el.onload = put;
-      document.head.append(el);
-    }
-  }
 })();
