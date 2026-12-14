@@ -307,6 +307,85 @@
     return String(text || "").split(/[.!?;]\s+|\n+/).map(function (s) { return s.trim(); }).filter(function (s) { return s.length >= 4; });
   }
 
+  /* ================================================================ */
+  /* Verbatim evidence                                                 */
+  /* ================================================================ */
+  /* A mark is only worth what can be copied out of the answer. These helpers
+   * return the student's own characters: a quote is always a slice of the
+   * answer, never a case-stem spelling, never a tidy-up, never a guess. */
+
+  /* Whitespace-collapsed copy of `text`, plus the index of each collapsed
+   * character in the original, so a match can be mapped back to a real slice. */
+  function collapseIndex(text) {
+    var s = String(text == null ? "" : text);
+    var norm = "", map = [], inSpace = false;
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      if (/\s/.test(ch)) {
+        if (!inSpace && norm.length) { norm += " "; map.push(i); inSpace = true; }
+      } else {
+        norm += ch; map.push(i); inSpace = false;
+      }
+    }
+    return { text: s, norm: norm, map: map };
+  }
+
+  /* The exact characters of `answer` that match `candidate`, or "" when the
+   * student did not write them. Whitespace may differ; every other character
+   * must match, including spelling mistakes and missing currency symbols. */
+  function exactSpan(answer, candidate) {
+    var a = collapseIndex(answer), c = collapseIndex(candidate);
+    if (!c.norm) return "";
+    var at = a.norm.indexOf(c.norm);
+    if (at === -1) return "";
+    var start = a.map[at];
+    var end = a.map[at + c.norm.length - 1] + 1;
+    return a.text.slice(start, end);
+  }
+
+  /* The student's own sentence that satisfies `test`, or "". */
+  function sentenceMatching(text, test) {
+    var sents = splitSentences(String(text || ""));
+    for (var i = 0; i < sents.length; i++) { if (test(sents[i])) return sents[i]; }
+    return "";
+  }
+
+  /* A figure's identity, ignoring the currency symbol and thousands commas:
+   * "£9,000", "9,000" and "9000" are one fact and must never count twice. */
+  function factSignature(value) {
+    var s = String(value == null ? "" : value).toLowerCase();
+    var m = s.match(/(\d[\d,]*(?:\.\d+)?)\s*(million|billion|bn|m|k)\b/);
+    if (m) return "n:" + m[1].replace(/,/g, "") + ":" + m[2].charAt(0);
+    m = s.match(/(\d[\d,]*(?:\.\d+)?)\s*%/);
+    if (m) return "p:" + m[1].replace(/,/g, "");
+    m = s.match(/(\d[\d,]*(?:\.\d+)?)/);
+    if (m) return "n:" + m[1].replace(/,/g, "");
+    return "";
+  }
+
+  /* Strip the regex's own leading/trailing context from a match (" 9000" -> "9000"). */
+  function trimFact(matched) {
+    return String(matched == null ? "" : matched)
+      .replace(/^[^0-9A-Za-z£$€%]+/, "")
+      .replace(/[^0-9A-Za-z£$€%]+$/, "");
+  }
+
+  /* A single common noun is not a fact about this business: "the salons" is
+   * not evidence that the student applied the Wexcombe case. A fact has a
+   * figure, or is a phrase, or is a name. */
+  function isSpecificCaseFact(word) {
+    var t = String(word == null ? "" : word).trim();
+    if (!t) return false;
+    if (/[\d£$€%]/.test(t)) return true;
+    if (/[-\s]/.test(t)) return true;
+    return false;
+  }
+
+  /* One row per mark, each with the words that earned it. */
+  function markRow(ao, mark, quote, why) {
+    return { ao: ao, mark: mark, quote: String(quote == null ? "" : quote), why: String(why == null ? "" : why) };
+  }
+
   function jaccard(a, b) {
     function tokens(s) {
       var out = [];
@@ -1222,8 +1301,10 @@
     }
     /* A general syllabus term ("bank loan", "retained profit", "non-current")
      * is knowledge, not a fact about THIS business: writing it is not
-     * Application. Kept only when the case offers nothing more specific. */
-    var specific = out.filter(function (w) { return !isGenericAppWord(w); });
+     * Application. A bare common noun from the case ("salon", "leavers") is
+     * not a fact either — anyone can write "the salons". Kept only when the
+     * case offers nothing more specific. */
+    var specific = out.filter(function (w) { return !isGenericAppWord(w) && isSpecificCaseFact(w); });
     return specific.length ? specific : out;
   }
   var GENERIC_APP_WORDS = lowerArr(["non-current", "long-term", "short-term", "full-time", "part-time", "on-the-job",
@@ -1279,19 +1360,31 @@
   function detectCaseContext(text, active) {
     var words = active || [];
     if (!words.length) return { passed: true, found: [] };
-    var found = [];
+    var src = String(text == null ? "" : text);
+    var found = [], seen = {};
+    /* Record what the STUDENT wrote, not the case-stem spelling: if the
+     * answer says "9000" the evidence is "9000", never "£9,000". A figure
+     * already recorded is the same point and is not recorded again. */
+    function record(matched) {
+      var quote = exactSpan(src, trimFact(matched)) || trimFact(matched);
+      if (!quote) return;
+      var sig = factSignature(quote) || normalizeText(quote).trim();
+      if (!sig || seen[sig]) return;
+      seen[sig] = true;
+      found.push(quote);
+    }
     for (var i = 0; i < words.length; i++) {
       var re = keywordRegex(words[i]);
-      if (re && re.test(text)) { found.push(words[i]); continue; }
+      var hit = re ? src.match(re) : null;
+      if (hit) { record(hit[0]); continue; }
       var nums = String(words[i]).match(/[$£€]\s*\d[\d,]*(?:\.\d+)?(?:k|m|million)?|\d+(?:\.\d+)?%|\b\d[\d,]*(?:\.\d+)?\s*(?:million|billion)\b/gi) || [];
-      var hit = false;
       for (var n = 0; n < nums.length; n++) {
         var nre = keywordRegex(nums[n]);
-        if (nre && nre.test(text)) { hit = true; break; }
+        var nhit = nre ? src.match(nre) : null;
+        if (nhit) { record(nhit[0]); break; }
       }
-      if (hit) found.push(words[i]);
     }
-    return { passed: found.length > 0, found: uniq(found) };
+    return { passed: found.length > 0, found: found };
   }
 
   /* ================================================================ */
@@ -1505,9 +1598,17 @@
     var finalWords = wc(finalP);
     var lower = finalP.toLowerCase();
 
-    var clearDecision = /\b(?:overall|i recommend|recommend(?:ation)?|advantages outweigh|benefits outweigh|outweighs?|should choose|should use|should select|should adopt|should invest|should focus|must choose|i choose|we choose|in conclusion|to conclude|on balance|is best|are best|best option|better option|better choice|is better|the better|preferable|most suitable|more suitable|worthwhile|worth it|in my opinion|i would (?:choose|recommend|go with|pick)|should (?:go with|take|pick)|should|must)\b/i.test(finalP) ||
+    var DECISION_PATTERN = /\b(?:overall|i recommend|recommend(?:ation)?|advantages outweigh|benefits outweigh|outweighs?|should choose|should use|should select|should adopt|should invest|should focus|must choose|i choose|we choose|in conclusion|to conclude|on balance|is best|are best|best option|better option|better choice|is better|the better|preferable|most suitable|more suitable|worthwhile|worth it|in my opinion|i would (?:choose|recommend|go with|pick)|should (?:go with|take|pick)|should|must)\b/i;
+    var clearDecision = DECISION_PATTERN.test(finalP) ||
       /* a headed Conclusion / Recommendation paragraph states the decision ("Conclusion: Invest while ...") */
       (/^(?:conclusion|recommendation|in conclusion|overall|decision)\s*[:,.-]/i.test(finalP) && finalWords >= 6);
+    /* The sentence that makes the decision, for the mark ledger. */
+    var decisionSentence = "";
+    var finalSents = splitSentences(finalP);
+    for (var dsi = 0; dsi < finalSents.length; dsi++) {
+      if (DECISION_PATTERN.test(finalSents[dsi])) { decisionSentence = finalSents[dsi]; break; }
+    }
+    if (!decisionSentence) decisionSentence = finalP;
     var contrastFinal = /\b(?:however|on the other hand|whereas|although|meanwhile|despite|nevertheless|nonetheless|even though|in contrast|conversely|alternatively|while)\b/i.test(finalP);
     var contrastEssay = /\b(?:however|on the other hand|whereas|although|meanwhile|despite|nevertheless|even though|in contrast|conversely|alternatively|while)\b/i.test(opts.answer);
     var drawback = /\b(?:cost\w*|expensive|fee\w*|risk\w*|drawback\w*|disadvantage\w*|limitation\w*|short[\s-]+term|interest|debt|overdraft|training|burden|loss|strain|capital|delay\w*|time[\s-]+consuming|lacks?|dilut\w*|loss of control)\b/i.test(finalP);
@@ -1537,29 +1638,88 @@
     var ao3Gate = opts.ao3Score;
     if (!ao3Gate && finalWords >= 15 && hasClearBusinessConsequenceChain(finalP).passed) ao3Gate = 1;
     if (ao3Gate === 0 || (marks === 12 && opts.ao2Score === 0)) {
-      return { score: 0, max: max, feedback: "AO4 score: 0/" + max + " (Level 1 Gate: AO3 analysis and case application required before earning evaluation marks)." };
+      return { score: 0, max: max, quote: "", feedback: "AO4 score: 0/" + max + " (Level 1 Gate: AO3 analysis and case application required before earning evaluation marks)." };
     }
 
     var mitigation = MITIGATION_RE.test(finalP);
 
+    /* ---- Evaluation is reasoning, not keywords ---------------------- */
+    /* Which points already made in the answer does the conclusion take up
+     * again? Reusing the question's own word ("apprenticeships") is not taking
+     * up a point; reusing a point's own idea is. */
+    var priorPoints = Array.isArray(opts.priorPoints) ? opts.priorPoints : [];
+    var questionTerms = {};
+    var qWords = normalizeText(opts.questionText || "").split(/\s+/);
+    for (var qw = 0; qw < qWords.length; qw++) { if (qWords[qw].length >= 3) questionTerms[stemWord(qWords[qw])] = true; }
+    function ideaWords(s) {
+      var out = {};
+      var list = normalizeText(s).split(/\s+/);
+      for (var i = 0; i < list.length; i++) {
+        var w = list[i];
+        if (w.length < 4) continue;
+        var st = stemWord(w);
+        if (GENERIC_FILLER[w] || GENERIC_FILLER[st]) continue;
+        if (RELEVANCE_STOP[st]) continue;
+        if (questionTerms[st]) continue;
+        out[st] = true;
+      }
+      return out;
+    }
+    var finalIdeas = ideaWords(finalP);
+    var referenced = [];
+    for (var pp = 0; pp < priorPoints.length; pp++) {
+      var pIdeas = ideaWords(priorPoints[pp]);
+      var shared = 0;
+      for (var key in pIdeas) { if (finalIdeas[key]) shared++; }
+      if (shared >= 2) referenced.push(pp);
+    }
+
+    /* An outweighing judgement says which point wins and why. "Overall" and
+     * "Although" are not reasoning and never earn a mark on their own. */
+    var outweighing = /\b(?:outweigh\w*|more important than|matters more|more significant|greater than|bigger than|the main reason|the strongest reason|more valuable|worth more than|counts for more)\b/i.test(finalP);
+    var justification = /\b(?:because|since|as a result|which means|this means|therefore|so that|given that)\b/i.test(finalP);
+    /* New information: a figure the answer has not used before. A conclusion
+     * may weigh what has been said; it may not introduce a new fact. */
+    var bodyText = String(opts.answer || "").replace(finalP, " ");
+    var newFigures = String(finalP).match(/[£$€]?\s*\d[\d,]*(?:\.\d+)?%?/g) || [];
+    var introducesNewInfo = false;
+    for (var nf = 0; nf < newFigures.length; nf++) {
+      var num = newFigures[nf].replace(/[^\d.,%]/g, "");
+      if (num && String(bodyText).indexOf(num) === -1) { introducesNewInfo = true; break; }
+    }
+
     if (marks === 8) {
-      /* 2/2: a clear decision, justified in this case's context, that either
-       * compares against the rejected option or states the condition it
-       * depends on ("provided shareholders can raise the $600,000"). */
-      if (clearDecision && hasCase && ((becauseCase && (explainsAlt || mitigation || weighsBoth)) || (mitigation && (explainsAlt || finalWords >= 15)))) {
-        return { score: 2, max: 2, feedback: "Full evaluation marks (2/2): clear choice with justified comparison in case context inside the Conclusion." };
+      /* Mark 1 needs a judgement: a decision the answer actually makes. */
+      if (!clearDecision || finalWords < 6) {
+        return {
+          score: 0, max: 2, quote: "",
+          feedback: "AO4 score: 0/2: the Conclusion does not state a decision, so there is no judgement to credit."
+        };
       }
-      if (clearDecision && (contrastEssay || weighsBoth) && becauseCase) {
-        return { score: 1, max: 2, feedback: "Partial evaluation (1/2): clear decision and reasoning in context. For 2/2, compare WHY your choice is better than the rejected option using case context in the Conclusion." };
+      /* Mark 2 needs the conclusion to weigh at least two points already made
+       * and explain why one outweighs the other. A conclusion that introduces
+       * new information, or only restates the decision, earns mark 1 only. */
+      if (referenced.length >= 2 && outweighing && justification && !introducesNewInfo) {
+        return {
+          score: 2, max: 2, quote: decisionSentence,
+          weighQuote: sentenceMatching(finalP, function (sn) { return /\b(?:outweigh\w*|more important than|matters more|more significant|greater than|bigger than|the main reason|the strongest reason|more valuable|worth more than|counts for more)\b/i.test(sn); }) || finalP,
+          feedback: "Full evaluation (2/2): the Conclusion weighs " + referenced.length + " points already made and explains which one outweighs the other."
+        };
       }
-      if (clearDecision && (contrastFinal || becauseCase || (finalWords >= 6 && hasCase))) {
-        return { score: 1, max: 2, feedback: "Partial evaluation (1/2): decision stated in Conclusion, but lacks justified case-context comparison against the rejected option." };
-      }
-      return { score: 0, max: 2, feedback: "AO4 score: 0/2: missing evaluative decision and contextual comparison inside the Conclusion paragraph." };
+      var missing = [];
+      if (referenced.length < 2) missing.push("weigh at least two points you already made");
+      if (!outweighing) missing.push("say which point outweighs the other");
+      if (!justification) missing.push("explain why, using 'because'");
+      if (introducesNewInfo) missing.push("remove the new information the body never used");
+      return {
+        score: 1, max: 2, quote: decisionSentence,
+        feedback: "Partial evaluation (1/2): a decision is stated, but " + missing.join("; ") + "."
+      };
     }
 
     var raw = 0, fb = "AO4 score: 0/3: missing evaluative judgment or two-sided contrast in the final paragraph.";
-    if (clearDecision && hasCase && finalWords >= 16 && weighsBoth && (explainsAlt || becauseCase) && mitigation) {
+    if (clearDecision && hasCase && finalWords >= 16 && weighsBoth && (explainsAlt || becauseCase) && mitigation &&
+      referenced.length >= 2 && !introducesNewInfo) {
       raw = 3;
       fb = "Full evaluation (3/3): final paragraph chooses an option, weighs trade-offs and rejected alternatives with case figures, and addresses how to mitigate the main drawback.";
     } else if (clearDecision && finalWords >= 12 && (weighsBoth || explainsAlt || (contrastFinal && hasCase) || becauseCase)) {
@@ -1573,7 +1733,7 @@
     if (ao3Gate <= 1 && raw > 1) {
       fb = "AO4 capped at 1/3 (Level 2 Gate): develop multi-step AO3 analysis across options (AO3 >= 2) to unlock 2-3/3.";
     }
-    return { score: score, max: 3, feedback: fb };
+    return { score: score, max: 3, quote: score > 0 ? finalP : "", feedback: fb };
   }
 
   /* ================================================================ */
@@ -1782,6 +1942,10 @@
       };
       if (extra && extra.levelDescription) obj.levelDescription = extra.levelDescription;
       if (extra && extra.requirementToLevel3) obj.requirementToLevel3 = extra.requirementToLevel3;
+      /* The mark-by-mark record: each mark with the words that earned it, and
+       * one line for each mark withheld. */
+      obj.marksAwarded = (extra && extra.marksAwarded) || [];
+      obj.marksWithheld = (extra && extra.marksWithheld) || [];
       /* New optional field: per-answer point audit (no existing field changes). */
       obj.pointAudit = pointAudit.slice();
       /* Validation is ALWAYS the last step before the result leaves autoMark. */
@@ -2007,8 +2171,36 @@
         if (!an) { empty.noBusiness = true; if (k && caps[2] > 0) relevance = relevance || "Cause-and-effect chain lacks a business consequence on the question topic."; }
         empty.reason = chain.reason;
       }
+      /* The words that earned each mark, copied out of the answer. A mark with
+       * no copyable words is a mark with no evidence, and is withheld later. */
+      var answerText = opts.answerText != null ? String(opts.answerText) : trimmed;
+      var kQuote = "";
+      if (k) {
+        kQuote = sentenceMatching(trimmed, function (sn) {
+          return countSyllabusTerms(sn.toLowerCase()) >= 1 || looksLikeKnowledgePoint(sn);
+        }) || splitSentences(trimmed)[0] || "";
+        kQuote = exactSpan(answerText, kQuote);
+      }
+      var appQuote = "";
+      if (app) {
+        var appSource = supportText ? trimmed + ". " + supportText : trimmed;
+        appQuote = sentenceMatching(appSource, function (sn) {
+          for (var qw = 0; qw < found.length; qw++) { if (exactSpan(sn, found[qw])) return true; }
+          return false;
+        }) || "";
+        appQuote = exactSpan(answerText, appQuote);
+      }
+      var anQuote = "";
+      if (an) {
+        anQuote = sentenceMatching(trimmed, function (sn) {
+          return hasStrictCausalLink(sn.toLowerCase()) && consequenceHits(sn.toLowerCase()).length > 0;
+        }) || splitSentences(trimmed)[0] || "";
+        anQuote = exactSpan(answerText, anQuote);
+      }
+
       return {
         k: k, app: app, an: an, duplicate: false, echo: false, hadEcho: !!empty.hadEcho, found: found,
+        kQuote: kQuote, appQuote: appQuote, anQuote: anQuote,
         noBusiness: !an && caps[2] > 0, reason: empty.reason,
         point: {
           paragraph: opts.index + 1, topicTerms: hits, schemeMatched: pk ? pk.matchedPoints : [],
@@ -2021,40 +2213,59 @@
     var minApp = marks === 8 || p2 ? 8 : 6;
     var minAn = marks === 8 || p2 ? 12 : 10;
     var prior = [];
+    /* The marks actually awarded, each with the words that earned it. */
+    var markRows = [];
     for (var s = 0; s < segments.length; s++) {
       var segIsConclusion = segments.length >= 2 && s === segments.length - 1 &&
         (CONCLUSION_HEAD.test(segments[s].trim()) || CONCLUSION_DECISION_RE.test(segments[s]));
       var r = evaluateSegment(segments[s], prior.slice(), {
         index: s, minK: 3, minApp: minApp, minAn: minAn, echo: copyProfile.detail,
-        caseStem: caseStem, topic: topic, isConclusion: segIsConclusion
+        caseStem: caseStem, topic: topic, isConclusion: segIsConclusion, answerText: text
       });
       if (!r.duplicate && !r.echo && segments[s].trim()) prior.push(segments[s]);
       var detailed = r.an && (p2Causal.validatedChains >= 1 || wc(segments[s]) >= 12) && consequenceHits(segments[s].toLowerCase()).length > 0 &&
         !analysisIsRestatementOnly(segments[s]);
       var paraEcho = !!(r.echo || (r.hadEcho && !r.k && !r.app && !r.an));
+      var paraRole = (segIsConclusion && caps[3] > 0) || (s === segments.length - 1 && CONCLUSION_HEAD.test(segments[s].trim())) ? "conclusion" : "body_point";
+      /* A conclusion weighs points; it is not itself another body point. Its
+       * knowledge, application and analysis must not be counted a second
+       * time, or a two-paragraph answer with a summary reads as three
+       * developed paragraphs and takes the top mark. */
+      var isConclusionPara = paraRole === "conclusion";
+      var ck = isConclusionPara ? 0 : r.k;
+      var capp = isConclusionPara ? 0 : r.app;
+      var can = isConclusionPara ? 0 : r.an;
       audits.push({
         paragraph_number: s + 1,
-        role: (segIsConclusion && caps[3] > 0) || (s === segments.length - 1 && CONCLUSION_HEAD.test(segments[s].trim())) ? "conclusion" : "body_point",
-        isolated_quote: segments[s], k_score: r.k, app_score: r.app, an_score: r.an, eval_score: 0,
-        subtotal: r.k + r.app + r.an,
+        role: paraRole,
+        isolated_quote: segments[s], k_score: ck, app_score: capp, an_score: can, eval_score: 0,
+        subtotal: ck + capp + can,
         is_duplicate: r.duplicate, is_echo: paraEcho, app_words_found: r.found,
         critique: paraEcho ? "Case-study restatement: 0 marks — credit only the student's own analysis." :
           r.duplicate ? "Repeated point / near-duplicate: 0 marks under the anti-repetition rule." :
+          isConclusionPara ? "Conclusion: weighs the points above; judged for evaluation (AO4)." :
           r.conclusionOnly ? "Conclusion: weighs the points above; judged for evaluation (AO4)." :
-          (r.k ? "Credited " + [r.k ? "K" : "", r.app ? "App" : "", r.an ? "An" : ""].filter(Boolean).join(" + ") : "No valid Cambridge 0264 knowledge point in this paragraph.")
+          (ck ? "Credited " + [ck ? "K" : "", capp ? "App" : "", can ? "An" : ""].filter(Boolean).join(" + ") : "No valid Cambridge 0264 knowledge point in this paragraph.")
       });
       if (r.point) {
         r.point.is_duplicate = r.duplicate; r.point.is_echo = paraEcho;
         if (paraEcho) r.point.why = "copied from the case study";
-        pointAudit.push(r.point);
+        if (isConclusionPara) { r.point.credited = false; r.point.why = "conclusion — judged for evaluation, not counted as a body point"; }
+        /* One point, one mark: the same paragraph and the same words are one
+         * entry in the audit, however many times they are examined. */
+        var alreadyAudited = false;
+        for (var pa = 0; pa < pointAudit.length; pa++) {
+          if (pointAudit[pa].paragraph === r.point.paragraph && pointAudit[pa].evidence === r.point.evidence) { alreadyAudited = true; break; }
+        }
+        if (!alreadyAudited) pointAudit.push(r.point);
       }
       if (!r.duplicate) {
-        if (r.k) validKCount++;
-        if (r.app) appCount++;
-        if (r.an) anCount++;
-        if (r.k && r.app && r.an) completeCount++;
-        if (r.k && r.app && r.an && detailed) detailedCount++;
-        ao1 += r.k; ao2 += r.app; ao3 += r.an;
+        if (ck) { validKCount++; markRows.push(markRow("AO1", 1, r.kQuote, "syllabus point made in paragraph " + (s + 1))); }
+        if (capp) { appCount++; markRows.push(markRow("AO2", 1, r.appQuote, "case fact applied to your own point in paragraph " + (s + 1))); }
+        if (can) { anCount++; markRows.push(markRow("AO3", 1, r.anQuote, "cause and effect on a business outcome in paragraph " + (s + 1))); }
+        if (ck && capp && can) completeCount++;
+        if (ck && capp && can && detailed) detailedCount++;
+        ao1 += ck; ao2 += capp; ao3 += can;
       }
     }
 
@@ -2083,9 +2294,18 @@
       if (caps[3] === 0) ao4 = 0;
       else {
         var finalP = conclusionSeg || extractFinalParagraph(text);
+        /* The points already made, so the conclusion can be judged on whether
+         * it actually weighs them rather than on the words it happens to use. */
+        var bodyPoints = [];
+        for (var bp = 0; bp < audits.length; bp++) {
+          if (audits[bp].role === "conclusion") continue;
+          if (audits[bp].is_duplicate || audits[bp].is_echo) continue;
+          if (audits[bp].k_score || audits[bp].an_score) bodyPoints.push(audits[bp].isolated_quote);
+        }
         ao4Result = evaluateDeterministicAo4({
           answer: text, marks: marks === 12 ? 12 : 8, ao2Score: Math.min(caps[1], ao2), ao3Score: Math.min(caps[2], ao3),
-          effectiveAppWords: effective, caseContext: caseStem, finalParagraphOverride: finalP
+          effectiveAppWords: effective, caseContext: caseStem, finalParagraphOverride: finalP,
+          priorPoints: bodyPoints, questionText: qtext
         });
         ao4 = Math.min(caps[3], ao4Result.score);
         /* A judgement with no application anywhere is not "in context". */
@@ -2204,21 +2424,20 @@
         levelDesc = "Limited / Generic Identification — generic syllabus statements with weak application and analysis.";
         requirement = "Apply specific case figures/facts and develop 'because -> therefore -> impact' chains inside 2+ paragraphs for Level 3 (7–8).";
       }
-      /* Allocate AO scores to sum to the Level mark, respecting AO caps. */
-      ao1 = Math.min(caps[0], validKCount, total);
-      ao2 = Math.min(caps[1], appCount, Math.max(0, total - ao1));
-      ao3 = Math.min(caps[2], anCount ? Math.max(0, total - ao1 - ao2) : 0);
-      var rem = total - (ao1 + ao2 + ao3);
+      /* Allocate AO scores to sum to the Level mark, respecting AO caps.
+       * The Conclusion's evaluation marks are earned first — they are the
+       * judgement the question asks for — and the body points take the rest
+       * of the Level mark. The breakdown always adds up to the mark. */
+      if (ao4 > 0 && caps[3] > 0) ao4 = Math.min(caps[3], ao4, total);
+      var bodyBudget = Math.max(0, total - ao4);
+      ao1 = Math.min(caps[0], validKCount, bodyBudget);
+      ao2 = Math.min(caps[1], appCount, Math.max(0, bodyBudget - ao1));
+      ao3 = Math.min(caps[2], anCount ? Math.max(0, bodyBudget - ao1 - ao2) : 0);
+      var rem = bodyBudget - (ao1 + ao2 + ao3);
       if (rem > 0 && ao3 < caps[2] && anCount) { var add3 = Math.min(rem, caps[2] - ao3); ao3 += add3; rem -= add3; }
       if (rem > 0 && ao2 < caps[1] && appCount) { var add2 = Math.min(rem, caps[1] - ao2); ao2 += add2; rem -= add2; }
       if (rem > 0 && ao1 < caps[0]) { var add1 = Math.min(rem, caps[0] - ao1); ao1 += add1; rem -= add1; }
-      if (rem > 0) total = ao1 + ao2 + ao3;
-      /* AO4 belongs to the Conclusion (max 2) and must not inflate the Level total above 8. */
-      if (ao4 > 0 && caps[3] > 0) {
-        var concNeed = Math.min(2, Math.max(0, 8 - total));
-        if (concNeed > 0) { ao4 = Math.min(ao4, concNeed); total += ao4; }
-        else ao4 = 0;
-      }
+      total = ao1 + ao2 + ao3 + ao4;
     } else {
       /* 2m / 4m / 6m: sum of isolated marks, capped at the question's mark value.
        * A band whose lower bound equals its upper bound is a single mark value:
@@ -2344,6 +2563,98 @@
       ruleNotes[ruleNotes.length - 1] += " Total capped at " + copyCaps.total + "/" + marks + ".";
     }
 
+    /* ----- Evidence pass: a mark is only awarded if it can be quoted -----
+     * Every mark above is a count. Here each count is turned into the words
+     * that earned it, copied character for character out of the answer. A
+     * mark whose words cannot be copied is not awarded. Down-only. */
+    var aoKeys = ["AO1", "AO2", "AO3", "AO4"];
+    var aoScores = [ao1, ao2, ao3, ao4];
+    /* The evaluation marks belong to the Conclusion: one row each, in the
+     * words the conclusion actually used. */
+    if (ao4 >= 1) markRows.push(markRow("AO4", 1, (ao4Result && ao4Result.quote) || "", "the Conclusion states a judgement"));
+    if (ao4 >= 2) markRows.push(markRow("AO4", 2, (ao4Result && (ao4Result.weighQuote || ao4Result.quote)) || "", "the Conclusion weighs the points already made"));
+    var verifiedRows = [], withheldMap = {}, withheldOrder = [];
+    function withhold(key, markNo, line) {
+      var id = key + "-" + markNo;
+      if (!withheldMap[id]) withheldOrder.push(id);
+      withheldMap[id] = line;
+    }
+    for (var ak = 0; ak < aoKeys.length; ak++) {
+      var key = aoKeys[ak];
+      var want = aoScores[ak];
+      var rowsForAo = [];
+      for (var mr = 0; mr < markRows.length; mr++) {
+        if (markRows[mr].ao !== key) continue;
+        var span = exactSpan(text, markRows[mr].quote);
+        if (!span) continue;                       /* never invent the words */
+        rowsForAo.push(markRow(key, markRows[mr].mark, span, markRows[mr].why));
+      }
+      /* One point, one mark: the same words never pay twice. The two
+       * evaluation marks are separate judgements carried by one conclusion
+       * sentence, so they are not collapsed into each other. */
+      var kept = [];
+      for (var kr = 0; kr < rowsForAo.length; kr++) {
+        var dupRow = false;
+        if (key !== "AO4") {
+          for (var kq = 0; kq < kept.length; kq++) { if (kept[kq].quote === rowsForAo[kr].quote) { dupRow = true; break; } }
+        }
+        if (!dupRow) kept.push(rowsForAo[kr]);
+      }
+      if (kept.length < want) {
+        aoScores[ak] = kept.length;
+        for (var wf = kept.length + 1; wf <= want; wf++) {
+          withhold(key, wf, key + " mark " + wf + ": no words in your answer earn this mark, so it was not awarded.");
+        }
+      } else if (kept.length > want) {
+        /* The Level mark, not the count of paragraphs, decides how many are
+         * carried: the surplus words are not a further mark. */
+        kept = kept.slice(0, want);
+      }
+      for (var kk = 0; kk < kept.length; kk++) verifiedRows.push(kept[kk]);
+    }
+    ao1 = aoScores[0]; ao2 = aoScores[1]; ao3 = aoScores[2]; ao4 = aoScores[3];
+    var evidencedTotal = ao1 + ao2 + ao3 + ao4;
+    if (evidencedTotal < total) {
+      total = evidencedTotal;
+      level = levelLabelFor(total, marks, qtype);
+      ruleNotes.push("[Evidence Rule] The mark is limited to the points that can be quoted from the answer: " + total + "/" + marks + ".");
+    }
+
+    /* No full marks without every condition. If any assessment objective is
+     * short of its cap, the top mark is not available. When in doubt, one
+     * mark comes off. */
+    if (total === marks && marks >= 4) {
+      var unmet = [];
+      for (var mc = 0; mc < 4; mc++) {
+        if (caps[mc] > 0 && aoScores[mc] < caps[mc]) unmet.push(aoKeys[mc] + " " + aoScores[mc] + "/" + caps[mc]);
+      }
+      if (unmet.length) {
+        total = marks - 1;
+        level = levelLabelFor(total, marks, qtype);
+        ruleNotes.push("[Full-Marks Rule] " + unmet.join(", ") + " — not every condition is met and evidenced, so the top mark is withheld.");
+        withhold("Full marks", 1, "Full marks: " + unmet.join(", ") + " is not met, so one mark comes off.");
+      }
+    }
+
+    /* What was missing, one line per mark withheld — the specific reason
+     * replaces the generic one whenever there is one. */
+    if (marks <= 2) {
+      for (var w2 = ao1; w2 < caps[0]; w2++) withhold("AO1", w2 + 1, "AO1 mark " + (w2 + 1) + ": the definition does not contain a second accurate characteristic.");
+    } else {
+      if (ao1 < caps[0]) withhold("AO1", ao1 + 1, "AO1 mark " + (ao1 + 1) + ": no further distinct syllabus point in the answer.");
+      if (caps[1] > 0 && ao2 < caps[1]) withhold("AO2", ao2 + 1, "AO2 mark " + (ao2 + 1) + ": no further case fact applied to your own point.");
+      if (caps[2] > 0 && ao3 < caps[2]) withhold("AO3", ao3 + 1, "AO3 mark " + (ao3 + 1) + ": no further cause-and-effect chain reaching a business outcome.");
+      if (caps[3] > 0 && ao4 < caps[3]) {
+        var ao4Why = String((ao4Result && ao4Result.feedback) || "").replace(/^AO4 score: \d+\/\d+:\s*/i, "").replace(/^Partial evaluation \(\d+\/\d+\):\s*/i, "").trim();
+        /* When the evaluation itself earned the mark but the Level mark has no
+         * room for it, say so rather than pretending it was missing. */
+        if (ao4Result && ao4Result.score > ao4) ao4Why = "the Conclusion earns it, but the Level mark only has room for " + ao4 + " evaluation mark" + (ao4 === 1 ? "" : "s") + " here.";
+        withhold("AO4", ao4 + 1, "AO4 mark " + (ao4 + 1) + ": " + (ao4Why || "the Conclusion does not weigh two points already made."));
+      }
+    }
+    var withheldRows = [];
+    for (var wo = 0; wo < withheldOrder.length; wo++) withheldRows.push(withheldMap[withheldOrder[wo]]);
+
     /* ----- Strengths / improvements / notes (ported from evaluator.ts) ----- */
     var strengths = [];
     var improvements = [];
@@ -2376,6 +2687,9 @@
       }
     }
     var whyLine = "";
+    /* One point, one line: the same credited point is not listed twice. */
+    creditedWhy = uniq(creditedWhy);
+    deniedWhy = uniq(deniedWhy);
     if (creditedWhy.length) whyLine += "Credited: " + creditedWhy.slice(0, 3).join("; ") + ". ";
     if (deniedWhy.length) whyLine += "Not credited: " + deniedWhy.slice(0, 3).join("; ") + ". ";
 
@@ -2422,6 +2736,8 @@
     return result(total, [ao1, ao2, ao3, ao4], strengths, improvements, examinerNotes, snippet, level, {
       rules: rules,
       audits: audits,
+      marksAwarded: verifiedRows,
+      marksWithheld: withheldRows,
       levelDescription: levelDesc,
       requirementToLevel3: requirement,
       ao1fb: caps[0] === 0 ? "Not assessed for this mark tier (pure knowledge only)." : (ao1 === 0 ? "0/" + caps[0] + ": insufficient syllabus knowledge matching the mark scheme." : ao1 < caps[0] ? "Partial knowledge (" + ao1 + "/" + caps[0] + "): " + (singleRepeat ? "repeated point counted once; add a distinct point." : "cover all required mark scheme points.") : "Full 0264 mark scheme knowledge demonstrated."),
@@ -3451,6 +3767,11 @@
   /* Exact Cambridge 0264 prompts/rubrics from src/lib/engine/webllm.ts. */
   var CAMBRIDGE_0264_SYSTEM_PROMPT = [
     "Mark a Cambridge IGCSE Business (0264) response using the supplied rubric.",
+    "EVIDENCE, NOT INFERENCE: every mark you give must be supported by an exact quote copied character for character from the student's answer. If you cannot copy the exact words that earn the mark, do not give it. Never credit a point that is only implied.",
+    "NEVER INVENT: do not add currency symbols, numbers, names or words the student did not write. Quotes must match the answer exactly, including its spelling mistakes.",
+    "ONE POINT, ONE MARK: each distinct point is credited once. If the same figure or argument appears more than once, it counts once.",
+    "EVALUATION IS REASONING, NOT KEYWORDS: the first evaluation mark needs a judgement. The second needs the conclusion to weigh at least two points already made and explain why one outweighs the other. A conclusion that introduces new information, or only restates the decision, earns the first mark only. Never award an evaluation mark because the answer contains 'Overall', 'However', 'Although' or 'In conclusion'.",
+    "NO FULL MARKS WITHOUT EVERY CONDITION: award the top mark only when every assessment objective condition is met and evidenced by a quote. When in doubt, drop one mark.",
     "Assess each isolated_quote in a COMPLETE VACUUM. Credit valid relevant concepts, including short paraphrases.",
     "Application requires a new specific case fact in that paragraph. The company name alone earns no application credit.",
     "Analysis requires a clear cause and effect on a business outcome. Give no credit for repeated ideas or facts.",
@@ -4160,9 +4481,12 @@
           var paragraphs = [];
           for (var pi = 0; pi < audit.paragraphs.length; pi++) {
             var p = audit.paragraphs[pi];
+            /* The model is asked to copy the paragraph; if it paraphrased
+             * instead, show the student's own words, never the model's. */
+            var modelQuote = String(p.isolated_quote || "").trim();
             paragraphs.push({
               paragraph_number: p.paragraph_number, role: p.role,
-              isolated_quote: p.isolated_quote,
+              isolated_quote: exactSpan(answer, modelQuote) || String(segments[p.paragraph_number - 1] || modelQuote).trim(),
               k_score: p.k_score, app_score: p.app_score, an_score: p.an_score, eval_score: p.eval_score,
               subtotal: p.subtotal, max_subtotal: p.max_subtotal,
               level_recommendation: p.level_recommendation, critique: p.critique
@@ -4210,6 +4534,28 @@
         '<td style="padding:6px;border-bottom:1px solid var(--ec-line)">' + esc(a.feedback) + '</td></tr>';
     }
     h += '</tbody></table>';
+
+    /* Mark by mark: every mark with the words that earned it, copied from the
+     * answer, and one line for every mark that was not awarded. */
+    var awarded = r.marksAwarded || [];
+    if (awarded.length) {
+      h += '<div style="margin:14px 0"><strong>Mark by mark — the words that earned each mark</strong>' +
+        '<p class="ec-meta" style="text-transform:none;letter-spacing:0;margin:4px 0 8px">Each quote is copied exactly from your answer. A mark with no quote is not awarded.</p>' +
+        '<ol style="margin:0;padding-left:20px">';
+      for (var ma = 0; ma < awarded.length; ma++) {
+        var row = awarded[ma];
+        h += '<li style="margin:0 0 10px"><strong>' + esc(row.ao) + ' +' + esc(row.mark) + '</strong>' +
+          '<div style="border-left:3px solid var(--ec-line);padding:4px 0 4px 10px;margin:4px 0">&ldquo;' + esc(row.quote) + '&rdquo;</div>' +
+          '<span class="ec-meta" style="text-transform:none;letter-spacing:0">' + esc(row.why) + '</span></li>';
+      }
+      h += '</ol></div>';
+    }
+    var withheld = r.marksWithheld || [];
+    if (withheld.length) {
+      h += '<div style="margin:14px 0"><strong>Marks withheld — what was missing</strong><ul style="margin:6px 0 0;padding-left:20px">';
+      for (var mw = 0; mw < withheld.length; mw++) h += '<li style="margin:0 0 6px">' + esc(withheld[mw]) + '</li>';
+      h += '</ul></div>';
+    }
 
     function list(title, arr) {
       if (!arr || !arr.length) return "";
