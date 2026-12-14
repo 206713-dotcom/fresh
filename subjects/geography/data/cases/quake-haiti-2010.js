@@ -5,34 +5,34 @@ GEO.cases['quake-haiti-2010'] = {
     { k: 'Magnitude', v: '7.0 (USGS)', s: [0] },
     { k: 'Epicentre and depth', v: '10 km south-east of Léogâne, about 13 km deep (shallow)', s: [0] },
     { k: 'Plate boundary', v: 'Caribbean and North American plates sliding past each other (strike-slip), in the Enriquillo–Plantain Garden fault zone', s: [0, 1] },
-    { k: 'Deaths', v: 'estimates range from 46,000–85,000 (a draft report for USAID, 2011) to 316,000 (Haitian government, January 2011); the PDNA used over 220,000', s: [2, 3, 4, 5] },
-    { k: 'Injured', v: 'over 300,000', s: [5] },
-    { k: 'Homes', v: 'about 105,000 destroyed and over 208,000 damaged; about 1.3 million people made homeless', s: [5] },
-    { k: 'Cost', v: 'US$7.8 billion of damage and losses, about 120% of Haiti’s 2009 GDP (PDNA)', s: [5, 6] },
-    { k: 'In camps', v: 'about 1.5 million at the peak in 2010; about 33,000 still in camps in January 2020', s: [11, 13] }
+    { k: 'Deaths', v: 'estimates range from 46,000–85,000 (a draft report for USAID, 2011, which USAID said had inconsistencies) to 316,000 (Haitian government, January 2011); the government’s PDNA (March 2010) said over 200,000', s: [2, 3, 4, 19] },
+    { k: 'Injured', v: 'over 300,000 (GFDRR summary of the PDNA)', s: [5] },
+    { k: 'Homes', v: 'about 105,000 destroyed and over 208,000 damaged; about 1.3 million people made homeless', s: [5, 19] },
+    { k: 'Cost', v: 'US$7.8 billion of damage (US$4.3 billion) and losses (US$3.5 billion), about 120% of Haiti’s 2009 GDP (PDNA)', s: [5, 19] },
+    { k: 'In camps', v: 'about 1.5 million at the peak in 2010; about 32,800 still in 22 sites in January 2020 (IOM)', s: [11, 13] }
   ],
   parts: [
     { h: 'The causes and impacts of an earthquake on a named country/area', items: [
       { t: '<b>Cause:</b> Haiti lies on the boundary where the Caribbean plate and the North American plate slide past each other. The USGS says the earthquake was caused by shallow strike-slip faulting on this boundary, at a depth of about 13 km, 10 km south-east of Léogâne and close to the capital, Port-au-Prince.', s: [0] },
       { t: '<b>Which fault:</b> scientists first linked it to the Enriquillo–Plantain Garden fault zone. A later study found that it broke a fault nobody had mapped, now called the Léogâne fault, so the main Enriquillo fault is still a threat to Port-au-Prince.', s: [1] },
-      { t: '<b>Deaths:</b> no one knows the exact toll. The Haitian government raised its figure to 316,000 in January 2011, the PDNA used over 220,000, and a draft report for USAID put it at 46,000–85,000. Over 300,000 people were injured.', s: [3, 4, 5] },
-      { t: '<b>Why so deadly:</b> many buildings were concrete with too little steel reinforcement, and the building code was outdated and hardly enforced. Even the National Palace collapsed. Many buildings stood on soft soil or steep slopes, and the area was densely populated.', s: [15, 16] },
-      { t: '<b>Homes:</b> about 105,000 homes were destroyed and over 208,000 damaged. About 1.3 million people were made homeless, and the number living in camps peaked at about 1.5 million.', s: [5, 11] },
-      { t: '<b>Economic:</b> damage and losses were US$7.8 billion, about 120% of Haiti’s GDP in 2009, in one of the poorest countries in the world (an LIC).', s: [5, 6] },
-      { t: '<b>Cholera (long term):</b> in October 2010 cholera broke out, linked by investigations to sewage from a base of UN peacekeepers from Nepal. By late 2016 it had made nearly 800,000 people ill and killed over 9,000.', s: [18, 10] }
+      { t: '<b>Deaths:</b> no one knows the exact toll. The Haitian government raised its figure to 316,000 in January 2011, the government’s PDNA in March 2010 said over 200,000, and a draft report for USAID put it at 46,000–85,000 (USAID itself said the draft had inconsistencies). Over 300,000 people were injured.', s: [3, 4, 5, 19] },
+      { t: '<b>Why so deadly:</b> Haiti had no national building code (an engineer told NPR), and steel-reinforced concrete was mainly built by people with money, so many ordinary buildings were weak. Poverty made people far more vulnerable than in Chile, where a much stronger earthquake (magnitude 8.8) on 27 February 2010 killed 562.', s: [15, 16] },
+      { t: '<b>Homes:</b> about 105,000 homes were destroyed and over 208,000 damaged. About 1.3 million people were made homeless, and the number living in camps peaked at about 1.5 million.', s: [5, 19, 11] },
+      { t: '<b>Economic:</b> damage and losses were US$7.8 billion, about 120% of Haiti’s GDP in 2009, in one of the poorest countries in the world (an LIC).', s: [5, 19] },
+      { t: '<b>Cholera (long term):</b> in October 2010 cholera broke out, linked by investigations to sewage from a base of UN peacekeepers from Nepal. By late 2016 it had made nearly 800,000 people ill and killed about 9,000 (reports range from nearly 9,000 to over 9,300).', s: [18, 9, 10] }
     ] },
     { h: 'The responses to the earthquake', items: [
-      { t: '<b>Primary:</b> US forces took over and ran Port-au-Prince airport so that aid flights could land. US search and rescue teams, working with teams from other countries, pulled 136 survivors alive from the rubble.', s: [17] },
-      { t: '<b>Shelter:</b> people who had lost their homes lived in tent camps. The camp population peaked at about 1.5 million in 2010; nearly 62,600 people were still in 36 camps in 2016, and about 33,000 in January 2020.', s: [11, 12, 13] },
+      { t: '<b>Primary:</b> US Air Force special operations teams restored flights at Port-au-Prince airport within 48 hours so that aid flights could land. US search and rescue teams, working with teams from other countries, pulled 136 survivors alive from the rubble.', s: [17] },
+      { t: '<b>Shelter:</b> people who had lost their homes lived in tent camps. The camp population peaked at about 1.5 million in 2010, and about 32,800 people were still in 22 sites in January 2020 (IOM).', s: [11, 13] },
       { t: '<b>Secondary:</b> at a UN donors’ conference in New York on 31 March 2010, 59 donors pledged almost US$9.9 billion. The Interim Haiti Recovery Commission, co-chaired by Bill Clinton and Prime Minister Jean-Max Bellerive, was set up to direct the money.', s: [7] },
-      { t: '<b>Slow aid:</b> by January 2011 donors had paid only US$1.28 billion of the US$2.01 billion pledged for 2010 (63.6%), according to the UN special envoy’s office.', s: [8] },
+      { t: '<b>Slow aid:</b> by January 2011, a year after the earthquake, donors had paid out only US$1.28 billion of their reconstruction pledges (not counting debt relief), according to the UN special envoy’s office.', s: [8] },
       { t: '<b>Cholera response:</b> in December 2016 the UN Secretary-General, Ban Ki-moon, said the UN was “profoundly sorry” for its role and admitted that it “simply did not do enough” about the outbreak.', s: [9] },
       { t: '<b>Evaluation:</b> the emergency response saved some lives, but rebuilding was slow, much of the money promised arrived late, and tens of thousands of people were still in camps ten years later. The cholera outbreak, linked to UN peacekeepers, killed thousands more.', s: [8, 13, 10] }
     ] },
     { h: 'The strategies and techniques used to manage the impacts of earthquakes', items: [
       { t: '<b>Building safer:</b> reinforced concrete needs enough steel to resist shaking from all directions. In Haiti steel is expensive, so it was often left out, and such buildings crumbled.', s: [15] },
-      { t: '<b>Training builders:</b> after the earthquake the engineering firm Miyamoto trained about 700 engineers and 7,000 masons and checked nearly 400,000 buildings for safety. The firm says simple changes can cut the chance of a one- or two-storey building collapsing from over 50% to under 25%.', s: [14] },
-      { t: '<b>Building guidelines:</b> the Ministry of Public Works (MTPTC) set guidelines for safer building. In a 2020 survey in Port-au-Prince, 80% of mason teams built a concrete column that met them, but only about a third knew the guidelines and fewer than 40% had formal training.', s: [14] },
+      { t: '<b>Training builders:</b> the engineering firm Miyamoto says that in the months after the earthquake it trained 700 engineers and 7,000 masons and checked nearly 400,000 buildings for safety. The firm says simple changes can cut the chance of a one- or two-storey building collapsing from over 50% to under 25%.', s: [14] },
+      { t: '<b>Building guidelines:</b> the Ministry of Public Works (MTPTC) set guidelines for safer building. In Miyamoto’s 2020 test of 45 randomly chosen mason teams in Port-au-Prince, 97% chose materials that met them and 80% spaced the column ties to standard, but only about a third knew the guidelines and fewer than 40% had formal training.', s: [14] },
       { t: '<b>Needs assessment:</b> the government’s Post Disaster Needs Assessment (PDNA) put the cost of recovery and reconstruction at about US$11.5 billion over three years, giving donors a plan to fund.', s: [5] },
       { t: '<b>Emergency logistics:</b> opening the airport quickly let rescue teams and aid fly in, and teams from many countries pulled trapped people out alive. Quick access for rescue teams matters most in the first few days.', s: [17] },
       { t: '<b>Evaluation:</b> safer building is the strategy that would save most lives, but in an LIC most homes are built by their owners and builders without training, so change is slow. The main Enriquillo–Plantain Garden fault has not yet released its stress, so Port-au-Prince is still at risk.', s: [14, 1] }
@@ -41,11 +41,11 @@ GEO.cases['quake-haiti-2010'] = {
   recall: [
     { q: 'What was the magnitude of the Haiti earthquake?', a: '7.0 (USGS)', s: [0] },
     { q: 'Which two plates meet at Haiti?', a: 'The Caribbean plate and the North American plate (sliding past each other)', s: [0] },
-    { q: 'Give the range of death-toll estimates and who made them.', a: '46,000–85,000 (draft USAID report) to 316,000 (Haitian government); over 220,000 in the PDNA', s: [3, 4, 5] },
-    { q: 'What was the cost of damage and losses as a share of GDP?', a: 'US$7.8 billion, about 120% of Haiti’s 2009 GDP', s: [5, 6] },
+    { q: 'Give the range of death-toll estimates and who made them.', a: '46,000–85,000 (draft report for USAID) to 316,000 (Haitian government); over 200,000 in the PDNA (March 2010)', s: [3, 4, 19] },
+    { q: 'What was the cost of damage and losses as a share of GDP?', a: 'US$7.8 billion, about 120% of Haiti’s 2009 GDP', s: [5, 19] },
     { q: 'At its peak, how many people lived in camps?', a: 'About 1.5 million', s: [11] },
     { q: 'How much did donors pledge in March 2010?', a: 'Almost US$9.9 billion (59 donors, UN conference in New York)', s: [7] },
-    { q: 'What disease broke out in October 2010?', a: 'Cholera, linked to a base of UN peacekeepers; over 9,000 deaths by late 2016', s: [18, 10] },
+    { q: 'What disease broke out in October 2010?', a: 'Cholera, linked to a base of UN peacekeepers; about 9,000 deaths by late 2016', s: [18, 9, 10] },
     { q: 'How many masons did Miyamoto train after the earthquake?', a: 'About 7,000 (and 700 engineers)', s: [14] }
   ],
   exam: {
@@ -57,7 +57,7 @@ GEO.cases['quake-haiti-2010'] = {
       ['Level 1 (1–3 marks)', 'Simple statements (buildings fell, people died, aid was sent) that could be about any earthquake.'],
       ['0 marks', 'No creditable content.']
     ],
-    model: 'On 12 January 2010 a magnitude 7.0 earthquake struck Haiti, 10 km south-east of Léogâne and close to the capital, Port-au-Prince. It happened where the Caribbean and North American plates slide past each other, at a shallow depth of about 13 km. The death toll is uncertain: the Haitian government said 316,000, the PDNA used over 220,000, and a draft report for USAID suggested 46,000–85,000. Over 300,000 people were injured. So many died because buildings were concrete with too little steel and the building code was hardly enforced; even the National Palace collapsed. About 105,000 homes were destroyed and the camp population peaked at about 1.5 million. Damage and losses were US$7.8 billion, about 120% of GDP, a huge blow for an LIC. In response, US forces ran the airport and rescue teams pulled 136 people alive from the rubble, which saved lives in the first days. In March 2010 donors pledged almost US$9.9 billion. However, the response was less successful in the long term. Only 63.6% of the aid pledged for 2010 had been paid by January 2011, and about 33,000 people were still in camps ten years later. Worse, cholera linked to UN peacekeepers broke out in October 2010 and killed over 9,000 people, so the poorest, living in camps without clean water, suffered most. Overall, the emergency phase helped, but slow rebuilding left Haitians vulnerable for years.'
+    model: 'On 12 January 2010 a magnitude 7.0 earthquake struck Haiti, 10 km south-east of Léogâne and close to the capital, Port-au-Prince. It happened where the Caribbean and North American plates slide past each other, at a shallow depth of about 13 km. The death toll is uncertain: the Haitian government said 316,000, the government’s PDNA said over 200,000, and a draft report for USAID suggested 46,000–85,000. Over 300,000 people were injured. So many died because Haiti had no national building code and many concrete buildings had too little steel, in one of the poorest countries in the world. About 105,000 homes were destroyed and the camp population peaked at about 1.5 million. Damage and losses were US$7.8 billion, about 120% of GDP, a huge blow for an LIC. In response, US forces reopened the airport within 48 hours and rescue teams pulled 136 people alive from the rubble, which saved lives in the first days. In March 2010 donors pledged almost US$9.9 billion. However, the response was less successful in the long term. By January 2011 donors had paid out only US$1.28 billion of their reconstruction pledges, and about 32,800 people were still in camps ten years later. Worse, cholera linked to UN peacekeepers broke out in October 2010 and killed about 9,000 people, so the poorest, living in camps without clean water, suffered most. Overall, the emergency phase helped, but slow rebuilding left Haitians vulnerable for years.'
   },
   sources: [
     { t: 'M 7.0 - 10 km SE of Léogâne, Haiti', org: 'USGS', url: 'https://earthquake.usgs.gov/earthquakes/eventpage/usp000h60h', date: '2010-01' },
@@ -76,9 +76,10 @@ GEO.cases['quake-haiti-2010'] = {
     { t: 'Almost 35,000 Haitians still living in camps 10 years after earthquake', org: 'ReliefWeb', url: 'https://m.reliefweb.int/report/3473158?lang=fr', date: '2020-01' },
     { t: 'Has Haiti built back better? 11 years after the devastating earthquake', org: 'PreventionWeb (UNDRR)', url: 'https://www.preventionweb.net/news/has-haiti-built-back-better-11-years-after-devastating-earthquake', date: '2021-01' },
     { t: 'Haiti’s buildings weren’t fit to withstand quakes', org: 'NPR', url: 'https://www.npr.org/2010/01/14/122547242/haitis-buildings-werent-fit-to-withstand-quakes', date: '2010-01' },
-    { t: 'The 2010 Haitian earthquake aftermath (Haiti vs Chile case study)', org: 'Florida International University, Extreme Events Institute', url: 'https://eei.fiu.edu/case_study/haiti-vs-chile/', date: '' },
+    { t: 'The 2010 Haitian earthquake aftermath', org: 'Florida International University, Extreme Events Institute', url: 'https://eei.fiu.edu/case_study/haiti-vs-chile/', date: '' },
     { t: 'United States Government Haiti earthquake disaster response', org: 'The White House (archive)', url: 'https://obamawhitehouse.archives.gov/the-press-office/united-states-government-haiti-earthquake-disaster-response', date: '2010-01' },
-    { t: 'U.N. admits role in Haiti cholera outbreak that has killed thousands', org: 'NPR', url: 'https://www.npr.org/sections/thetwo-way/2016/08/18/490468640/u-n-admits-role-in-haiti-cholera-outbreak-that-has-killed-thousands', date: '2016-08' }
+    { t: 'U.N. admits role in Haiti cholera outbreak that has killed thousands', org: 'NPR', url: 'https://www.npr.org/sections/thetwo-way/2016/08/18/490468640/u-n-admits-role-in-haiti-cholera-outbreak-that-has-killed-thousands', date: '2016-08' },
+    { t: 'Haiti Earthquake PDNA: Assessment of damage, losses, general and sectoral needs', org: 'Government of the Republic of Haiti (World Bank)', url: 'https://documents1.worldbank.org/curated/en/355571468251125062/pdf/701020ESW0P1190R0Haiti0PDNA020100EN.pdf', date: '2010-03' }
   ],
   checked: ''
 };
