@@ -650,9 +650,11 @@ p { text-wrap: pretty; }
 }
 @media (max-width: 640px) {
   :root { --header-h: 58px; }
-  .site-nav .nav-science, .nav-long { display: none; }
+  .nav-long { display: none; }
   .site-nav .nav-beyond::before { display: none; }
-  .site-nav a { padding-inline: .6rem; font-size: .9rem; }
+  .site-nav a { padding-inline: .6rem; font-size: .9rem; flex: none; }
+  .site-nav { min-width: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }  /* phones: the links scroll sideways */
+  .site-nav::-webkit-scrollbar { display: none; }
   .brand { font-size: 1.3rem; }
   .site-header .brand img { width: 32px; height: 32px; }
 }
