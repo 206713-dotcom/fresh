@@ -11,7 +11,8 @@
 (() => {
   const P = window.FreshProgress;
   const body = document.querySelector('[data-db-body]');
-  const tilesEl = document.querySelector('[data-db-tiles]');
+  const todayEl = document.querySelector('[data-db-today]');
+  const R = window.FreshReview || { mistakes: () => [], cards: () => [], welcomeBack: () => 0 };
   if (!P || !body) return;
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -25,8 +26,11 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---------- what to show ----------
-  let range = 'week', anchor = today(), metric = 'time', openRow = '';
+  const TABS = [['do', 'Do next'], ['progress', 'Progress'], ['mistakes', 'Mistakes'], ['cards', 'Flashcards'], ['subjects', 'Subjects']];
+  let range = 'week', anchor = today(), metric = 'time', openRow = '', tab = 'do', mFilter = '', mAll = false;
   try { const s = JSON.parse(localStorage.getItem('fresh:dash')); if (['day', 'week', 'month'].includes(s.range)) range = s.range; if (['time', 'points', 'sessions'].includes(s.metric)) metric = s.metric; } catch {}
+  const fromHash = () => { const h = location.hash.slice(1); if (TABS.some(([k]) => k === h)) tab = h; };
+  fromHash();
   const remember = () => { try { localStorage.setItem('fresh:dash', JSON.stringify({ range, metric })); } catch {} };
 
   const mondayOf = k => addDays(k, -((parse(k).getDay() + 6) % 7));
@@ -109,7 +113,7 @@
     const all = days.flatMap(d => S[d] || []), done = all.filter(x => x.done).length;
     const act = days.filter(d => d <= today() && active(d)).length, gone = days.filter(d => d <= today()).length;
     const M = window.FreshMockDate, toMock = M && M.status && M.status() === 'future' ? M.daysToMock() : null;
-    tilesEl.innerHTML = `
+    $('[data-db-tiles]').innerHTML = `
       <div class="db-tile is-hero"><span class="db-tl">Study time</span><b>${fmtMin(t)}</b>${delta(t, tp, fmtMin, w)}</div>
       <div class="db-tile"><span class="db-tl">GIS Points earned</span><b>${fmtNum(p)}</b>${delta(p, pp, fmtNum, w)}</div>
       <div class="db-tile"><span class="db-tl">Planner sessions</span><b>${done}<small> / ${all.length}</small></b><span class="db-delta">${all.length ? `${Math.round(done / all.length * 100)}% done` : '<a href="planner.html">Make a plan</a>'}</span></div>
@@ -125,27 +129,111 @@
     }
     return null;
   }
-  function steps(list) {
-    const out = [];
-    if (!P.mine().length) out.push(['Pick your subjects', 'Fresh puts them first, tracks them here and can plan your revision.', 'index.html?setup', 'Set up']);
-    const todays = (S[today()] || []).filter(x => !x.done);
-    if (todays.length) {
-      const R = window.FreshRevision, names = todays.slice(0, 2).map(x => `${nameOf(planToHome[x.s] || 'other')}${R ? ': ' + R.label(x) : ''}`);
-      out.push([`${plural(todays.length, 'Planner session')} left today`, names.join(' · '), 'planner.html', 'Open Planner']);
-    }
-    let weakest = null;
-    list.forEach(id => { const s = strengthNow[id]; if (s) s.live.forEach(t => { if (t.score != null && (!weakest || t.score < weakest.t.score)) weakest = { id, t }; }); });
-    if (weakest && weakest.t.score < 72) out.push([`Weakest topic: ${weakest.t.name}`, `${nameOf(weakest.id)} · ${P.word(weakest.t.score)}`, weakest.t.link || P.byId[weakest.id].url, 'Practise it']);
+  // ---------- what is waiting: mistakes, cards, the Planner's day and the student's own to-dos ----------
+  let MIS = [], CARDS = [];
+  const subName = id => nameOf(id);
+  const ago = ms => { if (!ms) return ''; const d = Math.floor((Date.now() - ms) / 864e5); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : d < 30 ? `${d} days ago` : nice(P.dayKey(new Date(ms)), { day: 'numeric', month: 'short' }); };
+  const tasksRaw = () => { const o = P.read('fresh:planner'); return o && typeof o === 'object' ? o : { tasks: [], logs: [], timer: null }; };
+  const myTasks = () => (Array.isArray(tasksRaw().tasks) ? tasksRaw().tasks : []).filter(x => x && typeof x.text === 'string' && typeof x.date === 'string');
+  function sessionHref(x) {
+    const L = window.FRESH_PLANNER_LINKS || {}, tid = (x.t || [])[0];
+    if (tid) { const [sid, i] = String(tid).split(':'), pages = L[sid] && L[sid].topics && L[sid].topics[i]; if (pages && pages[0]) return pages[0].notes || pages[0].quiz; }
+    const home = planToHome[x.s]; return home && P.byId[home] ? P.byId[home].url : 'planner.html';
+  }
+  function todayStrip(list) {
+    const t = today(), mins = list.reduce((a, id) => a + timeOn(t, id), 0), pts = list.reduce((a, id) => a + pointsOn(t, id), 0);
+    const due = CARDS.reduce((a, c) => a + c.due, 0), M = window.FreshMockDate, toMock = M && M.status && M.status() === 'future' ? M.daysToMock() : null;
+    const left = (S[t] || []).filter(x => !x.done).length + myTasks().filter(x => !x.done && x.date <= t).length;
+    todayEl.innerHTML = `
+      <a class="db-chip" href="#do"><b>${left}</b><span>to do today</span></a>
+      <a class="db-chip" href="#progress"><b>${fmtMin(mins)}</b><span>studied today</span></a>
+      <a class="db-chip" href="#cards"><b>${fmtNum(due)}</b><span>flashcards due</span></a>
+      <a class="db-chip" href="#mistakes"><b>${fmtNum(MIS.length)}</b><span>mistakes to fix</span></a>
+      <a class="db-chip" href="#progress"><b>${plural(streak(), 'day')}</b><span>streak${pts ? ` · ${fmtNum(pts)} points today` : ''}</span></a>
+      ${toMock != null ? `<span class="db-chip is-mock"><b>${toMock === 0 ? 'Today' : plural(toMock, 'day')}</b><span>to mocks</span></span>` : ''}`;
+  }
+
+  // ---------- Do next: one list for today, ticked off here ----------
+  function doNext(list) {
+    const t = today(), Rv = window.FreshRevision;
+    const sess = (S[t] || []), open = sess.filter(x => !x.done);
+    const tasks = myTasks().filter(x => x.date <= t && (!x.done || x.date === t)).sort((a, b) => a.done - b.done || a.date.localeCompare(b.date));
+    const items = [];
+    open.forEach(x => items.push(`<li class="db-do"><label class="db-check"><input type="checkbox" data-sess="${esc(x.id)}"><span class="db-box" aria-hidden="true"></span></label>
+      <span class="db-do-dot" style="background:${hueOf(planToHome[x.s] || 'other')}"></span>
+      <span class="db-do-main"><b>${esc(subName(planToHome[x.s] || 'other'))}: ${esc(Rv ? Rv.label(x) : 'Planner session')}</b><small>Planner session${x.r ? '' : ''}</small></span>
+      <a class="db-btn-q" href="${esc(sessionHref(x))}">Start</a></li>`));
+    tasks.filter(x => !x.done).forEach(x => items.push(`<li class="db-do"><label class="db-check"><input type="checkbox" data-task="${esc(x.id)}"><span class="db-box" aria-hidden="true"></span></label>
+      <span class="db-do-dot is-own"></span><span class="db-do-main"><b>${esc(x.text)}</b><small>${x.date < t ? `To-do · from ${esc(nice(x.date))}` : 'Your to-do'}</small></span>
+      <button type="button" class="db-x" data-del-task="${esc(x.id)}" aria-label="Delete: ${esc(x.text)}">×</button></li>`));
+    const dueDecks = CARDS.filter(c => c.due > 0).sort((a, b) => b.due - a.due);
+    dueDecks.slice(0, dueDecks.length > 3 ? 2 : 3).forEach(c => items.push(`<li class="db-do is-link"><span class="db-do-ico" aria-hidden="true">⟲</span>
+      <span class="db-do-dot" style="background:${hueOf(c.sub)}"></span><span class="db-do-main"><b>Review ${plural(c.due, 'flashcard')} in ${esc(subName(c.sub))}</b><small>Due now${c.week ? ` · ${c.week} more this week` : ''}</small></span>
+      <a class="db-btn-q" href="${esc(c.href)}"${c.pre ? ` data-pre="${esc(JSON.stringify(c.pre))}"` : ''}>Review</a></li>`));
+    if (dueDecks.length > 3) { const rest = dueDecks.slice(2), n = rest.reduce((x, c) => x + c.due, 0); items.push(`<li class="db-do is-link"><span class="db-do-ico" aria-hidden="true">⟲</span><span class="db-do-dot is-many"></span><span class="db-do-main"><b>Review ${plural(n, 'flashcard')} in ${rest.length} more subjects</b><small>${esc(rest.map(c => subName(c.sub)).join(', '))}</small></span><a class="db-btn-q" href="#cards">See all</a></li>`); }
+    const bySub = {}; MIS.forEach(m => { (bySub[m.sub] = bySub[m.sub] || []).push(m); });
+    Object.entries(bySub).sort((a, b) => b[1].length - a[1].length).slice(0, 3).forEach(([sub, ms]) => items.push(`<li class="db-do is-link"><span class="db-do-ico" aria-hidden="true">✕</span>
+      <span class="db-do-dot" style="background:${hueOf(sub)}"></span><span class="db-do-main"><b>Redo ${plural(ms.length, 'wrong question')} in ${esc(subName(sub))}</b><small>${esc(ms.find(m => m.text) ? ms.find(m => m.text).text : ms.find(m => m.topic) ? ms.find(m => m.topic).topic : 'Get them right to clear them')}</small></span>
+      <a class="db-btn-q" href="${esc(ms[0].href)}">Redo</a></li>`));
+    const wb = R.welcomeBack(); if (wb) items.push(`<li class="db-do is-link"><span class="db-do-ico" aria-hidden="true">↺</span><span class="db-do-dot" style="background:${hueOf('mathematics')}"></span><span class="db-do-main"><b>${plural(wb, 'Welcome back question')} in Mathematics</b><small>Spaced questions on lessons you studied before</small></span><a class="db-btn-q" href="subjects/elements/#back">Answer</a></li>`);
+    let weakest = []; list.forEach(id => { const s = strengthNow[id]; if (s) s.live.forEach(tp => { if (tp.score != null && tp.score < 45) weakest.push({ id, tp }); }); });
+    weakest.sort((a, b) => a.tp.score - b.tp.score).slice(0, 2).forEach(({ id, tp }) => items.push(`<li class="db-do is-link"><span class="db-do-ico" aria-hidden="true">↑</span>
+      <span class="db-do-dot" style="background:${hueOf(id)}"></span><span class="db-do-main"><b>Practise ${esc(tp.name)}</b><small>${esc(subName(id))} · your weakest topic</small></span>
+      <a class="db-btn-q" href="${esc(tp.link || P.byId[id].url)}">Practise</a></li>`));
     const quiet = list.filter(id => P.mine().includes(id)).map(id => [id, lastActive(id)]).filter(([, n]) => n === null || n >= 5).sort((a, b) => (b[1] ?? 99) - (a[1] ?? 99))[0];
-    if (quiet) out.push([`${nameOf(quiet[0])} has been quiet`, quiet[1] === null ? 'Nothing recorded yet.' : `Last studied ${quiet[1]} days ago.`, P.byId[quiet[0]].url, `Open ${nameOf(quiet[0])}`]);
-    const thin = list.find(id => strengthNow[id] && !strengthNow[id].enough);
-    if (thin && out.length < 4) out.push([`Rate a few ${nameOf(thin)} topics`, `So Fresh knows your strengths and can build your plan.`, '#subjects-table', 'Rate topics', thin]);
-    if (!out.length) {
-      const w = sum(daysOf('week', today()), list, 'time'), lw = sum(daysOf('week', addDays(today(), -7)), list, 'time');
-      out.push(['Nice and steady', w > lw ? `${fmtMin(w - lw)} more study than last week so far.` : 'Keep a little revision going every day.', 'planner.html', 'Open Planner']);
-    }
-    return `<section class="db-card db-steps" aria-labelledby="db-steps-h"><h2 id="db-steps-h">Next steps</h2><ol>${out.slice(0, 4).map(([h, p, href, go, open]) =>
-      `<li><div><b>${esc(h)}</b><span>${esc(p)}</span></div><a class="db-btn" href="${esc(href)}"${open ? ` data-open-row="${esc(open)}"` : ''}>${esc(go)} →</a></li>`).join('')}</ol></section>`;
+    if (quiet) items.push(`<li class="db-do is-link"><span class="db-do-ico" aria-hidden="true">…</span><span class="db-do-dot" style="background:${hueOf(quiet[0])}"></span><span class="db-do-main"><b>Open ${esc(subName(quiet[0]))}</b><small>${quiet[1] === null ? 'Nothing recorded yet' : `Quiet for ${quiet[1]} days`}</small></span><a class="db-btn-q" href="${esc(P.byId[quiet[0]].url)}">Open</a></li>`);
+    if (!P.mine().length) items.unshift(`<li class="db-do is-link"><span class="db-do-ico" aria-hidden="true">★</span><span class="db-do-main"><b>Pick your subjects</b><small>Fresh puts them first, tracks them here and can plan your revision.</small></span><a class="db-btn-q" href="index.html?setup">Set up</a></li>`);
+    const doneToday = sess.filter(x => x.done).map(x => `${subName(planToHome[x.s] || 'other')}: ${Rv ? Rv.label(x) : 'session'}`).concat(tasks.filter(x => x.done).map(x => x.text));
+    const doneList = sess.filter(x => x.done).map(x => `<li><label class="db-check"><input type="checkbox" checked data-sess="${esc(x.id)}"><span class="db-box" aria-hidden="true"></span></label><span>${esc(subName(planToHome[x.s] || 'other'))}: ${esc(Rv ? Rv.label(x) : 'session')}</span></li>`)
+      .concat(tasks.filter(x => x.done).map(x => `<li><label class="db-check"><input type="checkbox" checked data-task="${esc(x.id)}"><span class="db-box" aria-hidden="true"></span></label><span>${esc(x.text)}</span></li>`));
+    const nextDays = Array.from({ length: 6 }, (_, i) => addDays(t, i + 1)).map(d => [d, (S[d] || []).filter(x => !x.done), myTasks().filter(x => x.date === d && !x.done)]).filter(([, a, b]) => a.length + b.length);
+    const studied = list.map(id => [id, timeOn(t, id)]).filter(([, m]) => m >= 1).sort((a, b) => b[1] - a[1]);
+    return `<div class="db-do-grid">
+      <section class="db-card db-donext" aria-labelledby="db-do-h">
+        <div class="db-card-top"><h2 id="db-do-h">Do next</h2><span class="db-note">${items.length ? `${items.length} thing${items.length === 1 ? '' : 's'}, most useful first` : ''}</span></div>
+        <form class="db-add" data-add-task><label class="sr" for="db-new">Add a to-do for today</label><input id="db-new" name="text" maxlength="200" autocomplete="off" placeholder="Add a to-do for today, e.g. Finish Biology homework"><button type="submit" class="db-btn">Add</button></form>
+        ${items.length ? `<ol class="db-do-list">${items.join('')}</ol>` : `<p class="db-empty db-all-clear"><b>All clear.</b> Nothing waiting: no sessions, cards or mistakes. Add a to-do above, or <a href="#progress">see your progress</a>.</p>`}
+        ${doneList.length ? `<details class="db-done"${doneToday.length && !items.length ? ' open' : ''}><summary>Done today (${doneList.length})</summary><ul>${doneList.join('')}</ul></details>` : ''}
+      </section>
+      <aside class="db-side">
+        <section class="db-card"><h2>Today so far</h2>${studied.length ? `<ul class="db-hbars is-mini">${studied.map(([id, m]) => `<li><span class="db-hb-name"><i style="background:${hueOf(id)}"></i>${esc(subName(id))}</span><span class="db-hb-track"><span style="width:${(m / studied[0][1] * 100).toFixed(1)}%;background:${hueOf(id)}"></span></span><b>${fmtMin(m)}</b></li>`).join('')}</ul>` : '<p class="db-note">No study recorded yet today. Open a subject and it counts by itself.</p>'}</section>
+        <section class="db-card"><div class="db-card-top"><h2>Coming up</h2><a class="db-link" href="planner.html">Planner →</a></div>${nextDays.length ? `<ul class="db-next">${nextDays.map(([d, a, b]) => `<li><b>${esc(nice(d, { weekday: 'short', day: 'numeric', month: 'short' }))}</b><span>${[a.length ? plural(a.length, 'session') : '', b.length ? plural(b.length, 'to-do') : ''].filter(Boolean).join(' · ')}</span><span class="db-next-dots">${a.slice(0, 6).map(x => `<i style="background:${hueOf(planToHome[x.s] || 'other')}" title="${esc(subName(planToHome[x.s] || 'other'))}"></i>`).join('')}</span></li>`).join('')}</ul>` : '<p class="db-note">Nothing planned for the next few days.</p>'}</section>
+      </aside>
+    </div>`;
+  }
+
+  // ---------- Mistakes ----------
+  function mistakesTab() {
+    const subs = [...new Set(MIS.map(m => m.sub))].sort((a, b) => MIS.filter(m => m.sub === b).length - MIS.filter(m => m.sub === a).length);
+    if (mFilter && !subs.includes(mFilter)) mFilter = '';
+    const shown = MIS.filter(m => !mFilter || m.sub === mFilter).sort((a, b) => (b.at || 0) - (a.at || 0));
+    const cap = mAll ? shown.length : 40;
+    if (!MIS.length) return `<section class="db-card"><h2>Mistakes</h2><p class="db-empty db-all-clear"><b>Nothing to fix.</b> Questions you get wrong on Fresh's subject sites show up here until you get them right.</p><p class="db-note">Kept by Mathematics, Physics, Chemistry, Biology, Computer Science, English, History, Design &amp; Technology, Music, Economics, Business, SAT, GCSE PE and Beyond.</p></section>`;
+    const groups = mFilter ? [mFilter] : subs;
+    return `<section class="db-card db-mis" aria-labelledby="db-mis-h">
+      <div class="db-card-top"><h2 id="db-mis-h">${fmtNum(MIS.length)} questions to get right</h2><span class="db-note">Answer one right on its site and it leaves this list.</span></div>
+      <div class="db-filter" role="group" aria-label="Subject"><button type="button" data-mf="" aria-pressed="${!mFilter}">All <span>${MIS.length}</span></button>${subs.map(id => `<button type="button" data-mf="${id}" aria-pressed="${mFilter === id}"><i style="background:${hueOf(id)}"></i>${esc(subName(id))} <span>${MIS.filter(m => m.sub === id).length}</span></button>`).join('')}</div>
+      ${groups.map(sub => { const ms = shown.filter(m => m.sub === sub), first = ms[0]; if (!first) return ''; const lim = mFilter ? cap : 5;
+        return `<div class="db-mis-group"><div class="db-mis-head"><span class="db-subj"><i style="background:${hueOf(sub)}"></i>${esc(subName(sub))}</span><span class="db-note">${plural(ms.length, 'question')}</span><a class="db-btn" href="${esc(first.href)}">Redo ${esc(subName(sub))} mistakes →</a></div>
+        <ul class="db-mis-list">${ms.slice(0, lim).map(m => `<li><span class="db-mis-q">${m.text ? esc(m.text) : `<span class="db-muted">A question${m.topic ? ` on <b>${esc(m.topic)}</b>` : ''}</span>`}</span><span class="db-mis-meta">${[m.text && m.topic ? m.topic : '', m.part ? 'partly right' : '', ago(m.at)].filter(Boolean).map(esc).join(' · ')}</span><a class="db-link" href="${esc(m.href)}">Try again →</a></li>`).join('')}</ul>
+        ${ms.length > lim ? `<button type="button" class="db-more" data-mf="${sub}">${mFilter ? '' : `Show all ${ms.length}`}</button>` : ''}</div>`; }).join('')}
+      ${mFilter && shown.length > cap ? `<button type="button" class="db-more" data-mall>Show all ${shown.length}</button>` : ''}
+    </section>`;
+  }
+
+  // ---------- Flashcards ----------
+  function cardsTab() {
+    const due = CARDS.reduce((a, c) => a + c.due, 0), week = CARDS.reduce((a, c) => a + c.week, 0), total = CARDS.reduce((a, c) => a + c.total, 0);
+    if (!CARDS.length) return `<section class="db-card"><h2>Flashcards</h2><p class="db-empty">No flashcards studied yet. Cards you study on a subject's site come back here when they are due.</p><p class="db-note">Spaced flashcards: Mathematics, Physics, Chemistry, Biology, Coordinated Science, Computer Science, Economics, Business, Design &amp; Technology, History and Chinese.</p></section>`;
+    return `<section class="db-card db-cards" aria-labelledby="db-cards-h">
+      <div class="db-card-top"><h2 id="db-cards-h">${due ? `${fmtNum(due)} cards due now` : 'All caught up'}</h2><span class="db-note">${fmtNum(week)} more due this week · ${fmtNum(total)} cards in all</span></div>
+      <ul class="db-decks">${CARDS.slice().sort((a, b) => b.due - a.due || b.week - a.week).map(c => `<li class="${c.due ? 'is-due' : ''}">
+        <span class="db-subj"><i style="background:${hueOf(c.sub)}"></i>${esc(subName(c.sub))}</span>
+        <b>${fmtNum(c.due)}<small> due</small></b>
+        <span class="db-meter" role="img" aria-label="${c.due} of ${c.total} due"><span style="width:${(c.due / c.total * 100).toFixed(1)}%;background:${hueOf(c.sub)}"></span></span>
+        <span class="db-note">${c.week ? `${c.week} more this week · ` : ''}${fmtNum(c.total)} cards</span>
+        <a class="${c.due ? 'db-btn' : 'db-btn-q'}" href="${esc(c.href)}"${c.pre ? ` data-pre="${esc(JSON.stringify(c.pre))}"` : ''}>${c.due ? 'Review now' : 'Open cards'} →</a></li>`).join('')}</ul>
+    </section>`;
   }
 
   // ---------- the chart: by day, stacked by subject ----------
@@ -278,14 +366,16 @@
         <td data-l="Time">${tm >= 1 ? fmtMin(tm) : '–'}</td>
         <td data-l="Points">${pt ? fmtNum(pt) : '–'}</td>
         <td data-l="Sessions">${ss.length ? `${done}/${ss.length}` : '–'}</td>
+        <td data-l="To fix">${(() => { const n = MIS.filter(m => m.sub === id).length, f = MIS.find(m => m.sub === id); return n ? `<a href="${esc(f.href)}">${n}</a>` : '–'; })()}</td>
+        <td data-l="Cards due">${(() => { const c = CARDS.find(x => x.sub === id); return c && c.due ? `<a href="${esc(c.href)}"${c.pre ? ` data-pre="${esc(JSON.stringify(c.pre))}"` : ''}>${c.due}</a>` : c ? '0' : '–'; })()}</td>
         <td data-l="Strength">${s && now != null ? `<span class="db-str"><span class="db-bar"><span style="width:${now}%"></span></span><b>${now}%</b>${ch ? `<em class="${ch > 0 ? 'is-up' : 'is-down'}">${ch > 0 ? '▲' : '▼'}${Math.abs(ch)}</em>` : ''}</span><small>${esc(P.word(now))}</small>` : s ? '<small>Not enough yet</small>' : '<small>Not tracked</small>'}</td>
         <td data-l="Work on">${weak ? `<a href="${esc(weak.link || sub.url)}">${esc(weak.name)}</a>` : '<small>–</small>'}</td>
         <td class="db-acts">${s ? `<button type="button" class="db-btn-q" data-open-row="${id}" aria-expanded="${openRow === id}">Topics</button>` : ''}<a class="db-btn-q" href="${esc(sub.url)}">Open</a></td>
-      </tr>${openRow === id && s ? `<tr class="db-topics-row"><td colspan="7">${topics(s)}</td></tr>` : ''}`;
+      </tr>${openRow === id && s ? `<tr class="db-topics-row"><td colspan="9">${topics(s)}</td></tr>` : ''}`;
     }).join('');
     return `<section class="db-card db-subjects" id="subjects-table" aria-labelledby="db-sub-h">
-      <div class="db-card-top"><h2 id="db-sub-h">Your subjects ${range === 'day' ? 'on this day' : 'this ' + range}</h2><a class="db-link" href="index.html#mine" data-me-edit>Change subjects →</a></div>
-      ${list.length ? `<div class="db-scroll"><table class="db-table"><thead><tr><th scope="col">Subject</th><th scope="col">Time</th><th scope="col">Points</th><th scope="col">Sessions</th><th scope="col">Strength</th><th scope="col">Work on</th><th scope="col"><span class="sr">Actions</span></th></tr></thead><tbody>${rows}</tbody></table></div>`
+      <div class="db-card-top"><h2 id="db-sub-h">Your subjects</h2><span class="db-note">Time, points and sessions: ${esc(periodName(range, anchor).toLowerCase())}</span><a class="db-link" href="index.html#mine" data-me-edit>Change subjects →</a></div>
+      ${list.length ? `<div class="db-scroll"><table class="db-table"><thead><tr><th scope="col">Subject</th><th scope="col">Time</th><th scope="col">Points</th><th scope="col">Sessions</th><th scope="col">To fix</th><th scope="col">Cards due</th><th scope="col">Strength</th><th scope="col">Work on</th><th scope="col"><span class="sr">Actions</span></th></tr></thead><tbody>${rows}</tbody></table></div>`
         : '<p class="db-note">No subjects yet. <a href="index.html?setup">Pick your subjects</a> and they show up here.</p>'}
     </section>`;
   }
@@ -340,24 +430,71 @@
   }
 
   // ---------- page ----------
+  function progressTab(list) {
+    return `<div class="db-controls">
+        <div class="db-range" role="tablist" aria-label="Show">${['day', 'week', 'month'].map(r => `<button type="button" role="tab" data-range="${r}" aria-selected="${range === r}">${r[0].toUpperCase() + r.slice(1)}</button>`).join('')}</div>
+        <div class="db-period"><button type="button" class="db-step" data-step="-1" aria-label="Earlier">‹</button><b data-db-period aria-live="polite">${esc(periodName(range, anchor))}</b><button type="button" class="db-step" data-step="1" aria-label="Later"${daysOf(range, anchor).includes(today()) || anchor > today() ? ' disabled' : ''}>›</button><button type="button" class="db-now" data-step="0">Today</button></div>
+      </div>
+      <div class="db-tiles" data-db-tiles></div>
+      ${chart(list)}<div class="db-two">${planner()}${consistency(list)}</div>${strengthCard()}`;
+  }
   function render() {
     readAll();
-    const list = ids().filter(id => id !== 'other' || true);
+    const list = ids();
     readStrength(list.filter(id => P.planId(id)));
-    document.querySelectorAll('[data-range]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.range === range)));
-    $('[data-db-period]').textContent = periodName(range, anchor);
-    $('[data-step="1"]').disabled = daysOf(range, anchor).includes(today()) || anchor > today();
+    MIS = R.mistakes(); CARDS = R.cards();
     const me = P.read('fresh-me'), h = new Date().getHours();
     $('[data-db-hello]').textContent = `${h < 5 ? 'Up late' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'}${me && me.year ? ` · Year ${me.year}` : ''}`;
-    tiles(list);
-    body.innerHTML = `${steps(list)}${chart(list)}<div class="db-two">${planner()}${consistency(list)}</div>${subjects(list)}${strengthCard()}`;
-    drawChart(list);
-    drawLines(list);
+    todayStrip(list);
+    const count = { mistakes: MIS.length, cards: CARDS.reduce((a, c) => a + c.due, 0) };
+    const nav = `<div class="db-tabs" role="tablist" aria-label="Dashboard">${TABS.map(([k, n]) => `<a role="tab" href="#${k}" data-tab="${k}" aria-selected="${tab === k}"${tab === k ? '' : ' tabindex="-1"'}>${n}${count[k] ? ` <span class="db-count">${fmtNum(count[k])}</span>` : ''}</a>`).join('')}</div>`;
+    const panel = tab === 'do' ? doNext(list) : tab === 'progress' ? progressTab(list) : tab === 'mistakes' ? mistakesTab() : tab === 'cards' ? cardsTab() : subjects(list);
+    body.innerHTML = `${nav}<div class="db-panel" role="tabpanel" aria-label="${esc(TABS.find(([k]) => k === tab)[1])}">${panel}</div>`;
+    if (tab === 'progress') { tiles(list); drawChart(list); drawLines(list); }
     current = list;
   }
   let current = [];
+  const go = k => { tab = k; if (location.hash !== '#' + k) history.replaceState(null, '', '#' + k); render(); };
+  addEventListener('hashchange', () => { const was = tab; fromHash(); if (tab !== was) render(); });
+
+  // the Planner's saved state and to-dos, changed in place (the Planner reads the same keys)
+  function setSession(id, done) {
+    const o = P.read('fresh:revision'); if (!o || !Array.isArray(o.plan)) return;
+    const x = o.plan.find(z => z && String(z.id) === id); if (!x) return;
+    x.done = done; P.write('fresh:revision', o); render();
+  }
+  function setTask(id, fn) {
+    const o = tasksRaw(); o.tasks = Array.isArray(o.tasks) ? o.tasks : [];
+    const i = o.tasks.findIndex(z => z && String(z.id) === id); if (i < 0) return;
+    if (fn) fn(o.tasks, i); P.write('fresh:planner', o); render();
+  }
+  document.addEventListener('change', e => {
+    const s = e.target.closest('[data-sess]'), t = e.target.closest('[data-task]');
+    if (s) setSession(s.dataset.sess, s.checked);
+    if (t) setTask(t.dataset.task, (a, i) => { a[i].done = t.checked; });
+  });
+  document.addEventListener('submit', e => {
+    const f = e.target.closest('[data-add-task]'); if (!f) return;
+    e.preventDefault();
+    const text = f.text.value.trim(); if (!text) return;
+    const o = tasksRaw(); o.tasks = Array.isArray(o.tasks) ? o.tasks : []; o.logs = Array.isArray(o.logs) ? o.logs : [];
+    o.tasks.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), date: today(), text: text.slice(0, 200), subject: '', done: false });
+    P.write('fresh:planner', o); render();
+    const inp = $('#db-new'); if (inp) inp.focus();
+  });
 
   document.addEventListener('click', e => {
+    const tb = e.target.closest('[data-tab]');
+    if (tb) { e.preventDefault(); go(tb.dataset.tab); $(`[data-tab="${tab}"]`).focus(); return; }
+    const pre = e.target.closest('[data-pre]');
+    if (pre) { try { const [k, v] = JSON.parse(pre.dataset.pre); localStorage.setItem(k, v); } catch {} return; }
+    const del = e.target.closest('[data-del-task]');
+    if (del) { setTask(del.dataset.delTask, (a, i) => a.splice(i, 1)); return; }
+    const mf = e.target.closest('[data-mf]');
+    if (mf) { mFilter = mf.dataset.mf; mAll = false; render(); return; }
+    if (e.target.closest('[data-mall]')) { mAll = true; render(); return; }
+    const inner = e.target.closest('a[href^="#"]');
+    if (inner && TABS.some(([k]) => '#' + k === inner.getAttribute('href'))) { e.preventDefault(); go(inner.getAttribute('href').slice(1)); scrollTo({ top: body.offsetTop - 70, behavior: calm ? 'auto' : 'smooth' }); return; }
     const r = e.target.closest('[data-range]');
     if (r) { range = r.dataset.range; anchor = today(); remember(); render(); return; }
     const st = e.target.closest('[data-step]');
@@ -367,6 +504,7 @@
     const o = e.target.closest('[data-open-row]');
     if (o) {
       e.preventDefault();
+      if (tab !== 'subjects') { tab = 'subjects'; history.replaceState(null, '', '#subjects'); }
       openRow = openRow === o.dataset.openRow && o.tagName === 'BUTTON' ? '' : o.dataset.openRow;
       render();
       const row = $(`.db-subjects [data-open-row="${openRow || o.dataset.openRow}"]`);
@@ -382,6 +520,15 @@
       if (again) { scrollBy(0, again.getBoundingClientRect().top - top); again.focus({ preventScroll: true }); }
     }
   });
+  // arrow keys move between the tabs
+  document.addEventListener('keydown', e => {
+    const t = e.target.closest && e.target.closest('[data-tab]');
+    if (!t || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+    e.preventDefault();
+    const i = TABS.findIndex(([k]) => k === tab), n = e.key === 'Home' ? 0 : e.key === 'End' ? TABS.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + TABS.length) % TABS.length;
+    go(TABS[n][0]); $(`[data-tab="${tab}"]`).focus();
+  });
+  document.addEventListener('fresh-review', () => { if (tab === 'mistakes' || tab === 'do') render(); });
   document.addEventListener('keydown', e => {
     if (!e.target.closest || !e.target.closest('.db-range')) return;
     if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;

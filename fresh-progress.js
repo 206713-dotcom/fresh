@@ -128,7 +128,7 @@
   // the Planner's sessions: { day: [{ s (Planner id), done, r (1 stuck, 2 nearly, 3 got it) }] }
   function sessions() {
     const R = read('fresh:revision') || {}, out = {};
-    (Array.isArray(R.plan) ? R.plan : []).forEach(x => { if (x && typeof x.d === 'string') (out[x.d] = out[x.d] || []).push({ s: x.s, done: !!x.done, r: +x.r || 0, k: x.k, t: x.t || [], p: x.p || '' }); });
+    (Array.isArray(R.plan) ? R.plan : []).forEach(x => { if (x && typeof x.d === 'string') (out[x.d] = out[x.d] || []).push({ id: x.id, s: x.s, done: !!x.done, r: +x.r || 0, k: x.k, t: x.t || [], p: x.p || '' }); });
     return out;
   }
   // the Planner's Timer (planner.js, fresh:planner): minutes by day and subject, its subject names turned into home ids

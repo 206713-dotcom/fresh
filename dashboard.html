@@ -10,9 +10,10 @@
   <link rel="stylesheet" href="gis-points.css?v=8">
   <script src="gis-points.js?v=14"></script>
   <link rel="stylesheet" href="points.css?v=5">
-  <link rel="stylesheet" href="dashboard.css?v=1">
-  <script defer src="fresh-progress.js?v=1"></script>
-  <script defer src="dashboard.js?v=1"></script>
+  <link rel="stylesheet" href="dashboard.css?v=2">
+  <script defer src="fresh-progress.js?v=2"></script>
+  <script defer src="fresh-review.js?v=1"></script>
+  <script defer src="dashboard.js?v=2"></script>
 </head>
 <body class="dash">
   <a class="skip" href="#main">Skip to content</a>
@@ -34,25 +35,12 @@
       <div class="db-head">
         <div>
           <p class="db-kicker" data-db-hello>Your dashboard</p>
-          <h1>How your revision is going</h1>
-          <p class="db-lead">Time, points, Planner sessions and strength in every subject. Kept in this browser only.</p>
+          <h1>Your dashboard</h1>
+          <p class="db-lead">What to do next, what to fix, and how it is going, in every subject. Kept in this browser only.</p>
         </div>
         <a class="db-home" href="./"><span aria-hidden="true">←</span> Fresh homepage</a>
       </div>
-      <div class="db-controls">
-        <div class="db-range" role="tablist" aria-label="Show">
-          <button type="button" role="tab" data-range="day" aria-selected="false">Day</button>
-          <button type="button" role="tab" data-range="week" aria-selected="true">Week</button>
-          <button type="button" role="tab" data-range="month" aria-selected="false">Month</button>
-        </div>
-        <div class="db-period">
-          <button type="button" class="db-step" data-step="-1" aria-label="Earlier">‹</button>
-          <b data-db-period aria-live="polite">This week</b>
-          <button type="button" class="db-step" data-step="1" aria-label="Later">›</button>
-          <button type="button" class="db-now" data-step="0">Today</button>
-        </div>
-      </div>
-      <div class="db-tiles" data-db-tiles></div>
+      <div class="db-today" data-db-today></div>
     </div></div>
 
     <div class="wrap db-body" data-db-body>
@@ -62,7 +50,7 @@
 
   <footer class="db-foot">
     <div class="wrap">
-      <p>How it counts: <b>study time</b> is the time you are active on a subject's pages on Fresh (counted from the day this dashboard arrived), or the Planner's Timer for that subject and day, whichever is longer, so nothing counts twice. <b>Points</b> are the GIS Points you earn in each subject. <b>Sessions</b> are your Planner sessions. <b>Strength</b> comes from your Weak, OK and Strong ratings, your Planner ratings and the practice you do on each site. Everything stays in this browser.</p>
+      <p>How it counts: <b>mistakes</b> and <b>flashcards</b> are read from each subject site's own records (sites that keep none are not listed). <b>Study time</b> is the time you are active on a subject's pages on Fresh (counted from the day this dashboard arrived), or the Planner's Timer for that subject and day, whichever is longer, so nothing counts twice. <b>Points</b> are the GIS Points you earn in each subject. <b>Sessions</b> are your Planner sessions. <b>Strength</b> comes from your Weak, OK and Strong ratings, your Planner ratings and the practice you do on each site. Everything stays in this browser.</p>
       <p><a href="./">Fresh homepage</a> · <a href="planner.html">Planner</a> · <a href="points.html">GIS Points</a> · <a href="privacy.html">Privacy notice</a></p>
     </div>
   </footer>
