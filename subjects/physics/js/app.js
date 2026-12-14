@@ -921,7 +921,7 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
       : `<h3>Physics that uses ${esc(st.short)} maths</h3><div class="mchips">${[...new Set(ids.flatMap((id) => usedIn[id] || []))].map((p) => `<a class="mchip" href="#t-${p}" style="--lane:${strandOf(p).colour}">${esc(nodes[p].title)} <small>${esc(stageOf(p).short)}</small></a>`).join('') || '<span class="muted">Used throughout.</span>'}</div>`;
     const meta = (q) => `${ring(q.all ? q.d / q.all : 0, st.hue, 40)}<span>${q.d} of ${q.all} topics understood · ${CU ? `${groups.length} syllabus topics` : `${groups.length} big topics`}</span>`;
     view.innerHTML = `
-      <nav class="stabs" aria-label="Stages">${tabs}</nav>
+      ${trId === 'physics' ? '' : `<nav class="stabs" aria-label="Stages">${tabs}</nav>`}
       <header class="sbanner sb-compact" style="--hue:${st.hue}">
         <div class="sb-art" id="sb-art"></div>
         <div class="sb-copy">
