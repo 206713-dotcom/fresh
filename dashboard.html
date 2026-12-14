@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Your study dashboard: time, GIS Points, Planner sessions and strength in every subject, by day, week and month. Saved in your browser, no account needed.">
+  <meta name="theme-color" content="#132c27">
+  <title>Dashboard | Fresh</title>
+  <link rel="icon" href="fresh.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="gis-points.css?v=8">
+  <script src="gis-points.js?v=14"></script>
+  <link rel="stylesheet" href="points.css?v=5">
+  <link rel="stylesheet" href="dashboard.css?v=1">
+  <script defer src="fresh-progress.js?v=1"></script>
+  <script defer src="dashboard.js?v=1"></script>
+</head>
+<body class="dash">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap topbar">
+      <a class="brand" href="./" aria-label="Fresh homepage"><img src="fresh.svg" width="36" height="36" alt=""><span>Fresh</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="dashboard.html" aria-current="page">Dashboard</a>
+        <a class="nav-beyond" href="beyond/">Beyond</a>
+        <a class="nav-planner" href="planner.html">Planner</a>
+        <a class="nav-points" href="points.html">GIS Points</a>
+        <a href="contacts.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="db-main">
+    <div class="db-band"><div class="wrap">
+      <div class="db-head">
+        <div>
+          <p class="db-kicker" data-db-hello>Your dashboard</p>
+          <h1>How your revision is going</h1>
+          <p class="db-lead">Time, points, Planner sessions and strength in every subject. Kept in this browser only.</p>
+        </div>
+        <a class="db-home" href="./"><span aria-hidden="true">←</span> Fresh homepage</a>
+      </div>
+      <div class="db-controls">
+        <div class="db-range" role="tablist" aria-label="Show">
+          <button type="button" role="tab" data-range="day" aria-selected="false">Day</button>
+          <button type="button" role="tab" data-range="week" aria-selected="true">Week</button>
+          <button type="button" role="tab" data-range="month" aria-selected="false">Month</button>
+        </div>
+        <div class="db-period">
+          <button type="button" class="db-step" data-step="-1" aria-label="Earlier">‹</button>
+          <b data-db-period aria-live="polite">This week</b>
+          <button type="button" class="db-step" data-step="1" aria-label="Later">›</button>
+          <button type="button" class="db-now" data-step="0">Today</button>
+        </div>
+      </div>
+      <div class="db-tiles" data-db-tiles></div>
+    </div></div>
+
+    <div class="wrap db-body" data-db-body>
+      <noscript><p class="db-card">The dashboard needs JavaScript to read your progress.</p></noscript>
+    </div>
+  </main>
+
+  <footer class="db-foot">
+    <div class="wrap">
+      <p>How it counts: <b>study time</b> is the time you are active on a subject's pages on Fresh (counted from the day this dashboard arrived), or the Planner's Timer for that subject and day, whichever is longer, so nothing counts twice. <b>Points</b> are the GIS Points you earn in each subject. <b>Sessions</b> are your Planner sessions. <b>Strength</b> comes from your Weak, OK and Strong ratings, your Planner ratings and the practice you do on each site. Everything stays in this browser.</p>
+      <p><a href="./">Fresh homepage</a> · <a href="planner.html">Planner</a> · <a href="points.html">GIS Points</a> · <a href="privacy.html">Privacy notice</a></p>
+    </div>
+  </footer>
+</body>
+</html>

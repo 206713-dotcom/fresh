@@ -95,7 +95,7 @@
           h('p', { class: 'me-kicker' }, `${greeting()}${meta ? ' · ' + meta : ''}`),
           h('h2', { class: 'me-title' }, 'Your subjects')),
         h('div', { class: 'me-actions' },
-          h('a', { class: 'me-btn me-btn-quiet', href: 'planner.html' }, 'Plan revision'),
+          h('a', { class: 'me-btn me-btn-quiet', href: 'dashboard.html' }, 'Your dashboard'),
           h('button', { type: 'button', class: 'me-btn me-btn-quiet', onclick: () => open(1) }, 'Edit'))),
       h('ul', { class: 'me-list' }, picked.map(s =>
         h('li', { class: 'me-tile', 'data-group': s.group, 'data-id': s.id },

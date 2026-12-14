@@ -10,83 +10,18 @@
 // A plan the student made themselves in the Planner is shown, never replaced. Without enough to go on, the card
 // says what is missing and links to the Planner to set it up there.
 // The Planner's files load only after the student has picked subjects, and only once the page is idle.
+// Subjects, strength and loading the Planner's files are in fresh-progress.js, shared with the Dashboard.
 (() => {
   const mine = document.querySelector('[data-me]');
   if (!mine) return;
 
-  // home subjects (home-me.js ids) to the Planner's subjects (revision-data.js ids)
-  const MAP = {
-    mathematics: 'maths', 'first-language-english': 'english', 'literature-in-english': 'literature',
-    biology: 'biology', chemistry: 'chemistry', physics: 'physics', 'coordinated-science': 'coordsci',
-    'gcse-pe': 'pe', 'computer-science': 'cs', 'design-and-technology': 'dt', geography: 'geography',
-    history: 'history', sociology: 'sociology', music: 'music', economics: 'economics', business: 'business',
-  };
-  const chineseCourse = () => {
-    try { const t = JSON.parse(localStorage.getItem('xy.track')); return { fl: 'chinese1', sl: 'chinese2', fo: 'mandarin' }[t && t.lang] || 'mandarin'; } catch { return 'mandarin'; }
-  };
-  const planId = id => (id === 'chinese' ? chineseCourse() : MAP[id] || null);
-
-  const RATE = 'fresh:strength', AUTO = 'fresh:auto-plan', RKEY = 'fresh:revision', SKEY = 'fresh:plan-start';
-  const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
-  const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  // subjects, strength and the Planner's files come from fresh-progress.js (shared with the Dashboard)
+  const P = window.FreshProgress;
+  if (!P) return;
+  const planId = P.planId, loadAll = P.load, setRating = P.setRating, subjectData = P.strengthOf;
+  const AUTO = 'fresh:auto-plan', RKEY = 'fresh:revision', SKEY = 'fresh:plan-start', RATE = 'fresh:strength';
+  const read = P.read, write = P.write;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-
-  // ---------- the Planner's files, loaded once when needed ----------
-  const FILES = ['revision-data.js?v=4', 'planner-syllabus.js?v=2', 'planner-links.js?v=5', 'mock-date.js?v=1', 'revision.js?v=8'];
-  let loading = null;
-  const loadAll = () => loading || (loading = FILES.reduce((p, src) => p.then(() => new Promise((ok, no) => {
-    const el = document.createElement('script');
-    el.src = src; el.onload = ok; el.onerror = no;
-    document.head.append(el);
-  })), Promise.resolve()));
-
-  // ---------- strength ----------
-  const ratings = () => { const o = read(RATE); return o && typeof o.r === 'object' ? o.r : {}; };
-  const setRating = (tid, v) => {
-    const o = read(RATE) || { v: 1, r: {} };
-    o.r = o.r || {};
-    if (v) o.r[tid] = [v, Date.now()]; else delete o.r[tid];
-    write(RATE, o);
-  };
-  const SCORE = { 1: 30, 2: 62, 3: 90 };
-
-  function subjectData(sid) {
-    const S = (window.FRESH_REVISION_SUBJECTS || []).find(s => s.id === sid);
-    if (!S) return null;
-    const R = read(RKEY) || {}, states = (R.topics && R.topics[sid]) || {};
-    const conf = (read(SKEY) || {}).conf || {};
-    const own = ratings();
-    const off = new Set(window.FreshSyllabus ? window.FreshSyllabus.off(sid).filter(t => !/\.\d+$/.test(t)) : []);
-    const L = (window.FRESH_PLANNER_LINKS || {})[sid];
-    // practice on the site, per topic (a site that only counts in total says nothing per topic)
-    const done = S.topics.map((_, i) => {
-      const pages = L && L.topics && L.topics[i];
-      if (!pages || !L.count) return null;
-      try {
-        const n = +L.count(pages, 0) || 0;
-        const need = typeof L.need === 'function' ? +L.need(pages) || 1 : +L.need || 1;
-        return { n, need, link: pages[0].quiz || pages[0].notes || '' };
-      } catch { return null; }
-    });
-    const perTopic = done.filter(Boolean).length > 1 && new Set(done.filter(Boolean).map(d => d.n)).size > 1;
-    const topics = S.topics.map((t, i) => {
-      const id = `${sid}:${i}`, name = t.split(' | ')[0];
-      const st = +states[id] || 0;
-      if (st === 4 || off.has(id)) return { id, name, out: true };
-      const r = own[id] ? own[id][0] : st === 1 ? 1 : st === 2 ? 2 : st === 3 ? 3 : [1, 2, 3].includes(+conf[id]) ? +conf[id] : 0;
-      const d = done[i], c = d && perTopic ? Math.min(1, d.n / d.need) : 0;
-      const known = !!r || c > 0;
-      const score = !known ? null : r ? Math.round(SCORE[r] * .75 + c * 100 * .25 + (c ? 0 : SCORE[r] * .25)) : Math.round(20 + 50 * c);
-      return { id, name, r: own[id] ? own[id][0] : 0, fromPlanner: !own[id] && !!r, score, practised: d && perTopic ? d.n : 0, link: d ? d.link : '' };
-    });
-    const live = topics.filter(t => !t.out), known = live.filter(t => t.score != null);
-    const need = Math.min(live.length, Math.max(4, Math.ceil(live.length * .25)));
-    return {
-      sid, name: S.name, hue: S.hue, url: S.url, topics, live, known: known.length, need,
-      score: known.length ? Math.round(known.reduce((a, t) => a + t.score, 0) / known.length) : null,
-      enough: known.length >= need,
-    };
-  }
 
   // ---------- the plan ----------
   const pad = n => String(n).padStart(2, '0');
@@ -218,9 +153,11 @@
         ${open ? topicList(subs.find(d => d.sid === open)) : ''}
       </div>`;
     mine.append(box);
+    // one reading a day for the Dashboard's strength line
+    P.logStrength(Object.fromEntries(subs.map(d => [(P.subjects.find(x => planId(x.id) === d.sid) || {}).id, d.score]).filter(([k]) => k)));
     // the subject tiles above get their strength too
     subs.forEach(d => {
-      const homeId = Object.keys(MAP).find(k => MAP[k] === d.sid) || (/chinese|mandarin/.test(d.sid) ? 'chinese' : '');
+      const homeId = (P.subjects.find(x => planId(x.id) === d.sid) || {}).id || '';
       const tile = mine.querySelector(`.me-tile[data-id="${homeId}"] .me-name small`);
       if (tile && d.score != null) tile.textContent = `${tile.dataset.code || (tile.dataset.code = tile.textContent)} · ${word(d.score).toLowerCase()}`;
     });

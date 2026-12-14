@@ -77,6 +77,11 @@
     for (const alias of [id, name, ...aliases]) subjectIds.set(alias, id);
   }
   const walletOnly = document.documentElement?.dataset?.gisPointsMode === "wallet-only";
+  // Points earned, by day and subject, for the Dashboard (dashboard.html). Kept with the study time below in
+  // fresh:activity:v1 under the homepage's subject ids.
+  const activityKey = "fresh:activity:v1";
+  const homeIds = {"english-language": "first-language-english", "english-literature": "literature-in-english", "business-studies": "business", "five-in-a-row": "extracurricular"};
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 
   function recordSubject(totals, subject, amount) {
     const id = subjectIds.get(subject);
@@ -137,6 +142,7 @@
       const claims = new Set(state.claims);
       const migrated = migrateSubjects(state);
       let changed = original === null || migrated;
+      let activity = null;
 
       const result = action({
         balance: () => state.balance,
@@ -151,6 +157,13 @@
           recordSubject(state.subjectTotals, subject, amount);
           if (claimKey) claims.add(claimKey);
           state.recent = [{subject, label, amount}, ...state.recent].slice(0, 20);
+          const id = subjectIds.get(subject);
+          if (amount > 0 && id) {
+            activity = activity || (() => { const a = saved(activityKey); return a && typeof a === "object" && !Array.isArray(a) ? a : {v: 1}; })();
+            const day = ((activity.p = activity.p && typeof activity.p === "object" ? activity.p : {})[today()] ??= {});
+            const sid = homeIds[id] || id;
+            day[sid] = points(day[sid]) + amount;
+          }
           changed = true;
           return true;
         },
@@ -163,6 +176,7 @@
         state.claims = [...claims];
         writes.set(key, JSON.stringify(state));
       }
+      if (activity) writes.set(activityKey, JSON.stringify(activity));
       const previous = [];
       try {
         for (const [storageKey, value] of writes) {
@@ -439,4 +453,69 @@
   const initialize = walletOnly ? mountWalletOnly : mount;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initialize, {once: true});
   else initialize();
+})();
+
+// Study time for the Dashboard (dashboard.html): on a subject's pages, the seconds a student is really there (the tab
+// showing, and a touch, key, scroll or click in the last 90 seconds, or a video, audio or the read-aloud voice playing)
+// are added up by day and subject in fresh:activity:v1 (the homepage's subject ids). Saved every 30 seconds and when the
+// page is left. In this browser only; nothing is sent. Not inside frames, and not on pages that are not a subject's.
+(() => {
+  "use strict";
+  if (window.top !== window || typeof setInterval !== "function" || typeof addEventListener !== "function") return;
+  const path = location.pathname.replace(/^\/fresh(?=\/)/, "");
+  const SUBJECTS = [
+    [/^\/subjects\/(elements|mathematics|igcse-maths|competition-maths|vertex-maths|mathquest)\b/, "mathematics"],
+    [/^\/subjects\/(english-language|english\/|english-reading-lab|english-mistake-notebook|english-competitions)/, "first-language-english"],
+    [/^\/(english-study-desk\/|subjects\/english-literature)/, "literature-in-english"],
+    [/^\/subjects\/mandarin\//, "chinese"],
+    [/^\/subjects\/ielts(-test)?\//, "ielts"],
+    [/^\/subjects\/biology\b/, "biology"],
+    [/^\/subjects\/chemistry\b/, "chemistry"],
+    [/^\/subjects\/(physics|physics-bites)\b/, "physics"],
+    [/^\/subjects\/coordinated-science\//, "coordinated-science"],
+    [/^\/subjects\/physical-education\b/, "gcse-pe"],
+    [/^\/subjects\/(igcse-cs|computer-science)\b/, "computer-science"],
+    [/^\/subjects\/(pyquest|python)\b/, "python"],
+    [/^\/subjects\/design-and-technology\//, "design-and-technology"],
+    [/^\/subjects\/geography\b/, "geography"],
+    [/^\/subjects\/history\b/, "history"],
+    [/^\/subjects\/sociology\b/, "sociology"],
+    [/^\/subjects\/music\//, "music"],
+    [/^\/subjects\/(economics|economics-games)\b/, "economics"],
+    [/^\/subjects\/business\b/, "business"],
+    [/^\/subjects\/sat\//, "sat"],
+    [/^\/beyond\//, "beyond"],
+  ];
+  const hit = SUBJECTS.find(([re]) => re.test(path));
+  if (!hit) return;
+  const sid = hit[1], KEY = "fresh:activity:v1", TICK = 15;
+  let last = Date.now(), pending = 0;
+  const poke = () => { last = Date.now(); };
+  ["pointerdown", "keydown", "scroll", "touchstart", "wheel", "input"].forEach(e => addEventListener(e, poke, {passive: true, capture: true}));
+  const playing = () => {
+    try { if (window.speechSynthesis && speechSynthesis.speaking) return true; } catch {}
+    for (const m of document.querySelectorAll("video, audio")) if (!m.paused && !m.ended) return true;
+    return false;
+  };
+  const day = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+  function save() {
+    if (!pending) return;
+    try {
+      let a = JSON.parse(localStorage.getItem(KEY));
+      if (!a || typeof a !== "object" || Array.isArray(a)) a = {v: 1};
+      a.since = a.since || day();
+      const t = a.t = a.t && typeof a.t === "object" ? a.t : {};
+      const d = t[day()] = t[day()] && typeof t[day()] === "object" ? t[day()] : {};
+      d[sid] = (Number(d[sid]) || 0) + pending;
+      localStorage.setItem(KEY, JSON.stringify(a));
+      pending = 0;
+    } catch { /* storage blocked: the time is not kept */ }
+  }
+  let n = 0;
+  setInterval(() => {
+    if (document.visibilityState === "visible" && (Date.now() - last < 90000 || playing())) pending += TICK;
+    if (++n % 2 === 0) save();
+  }, TICK * 1000);
+  addEventListener("pagehide", save);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") save(); });
 })();
