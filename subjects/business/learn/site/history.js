@@ -126,6 +126,7 @@
     const o = e && e.override;
     if (!o || !isNum(o.total)) return '';
     const max = num(e.marks, 0);
+    if (e.source === 'self') return `You marked this ${num(o.total, 0)}/${max}`;   // Mark it myself: there was no AI mark
     return `AI ${num(e.total, 0)}/${max} → you ${num(o.total, 0)}/${max}` + (o.reason ? ` (${o.reason})` : '');
   }
   function listHtml(title, arr) {

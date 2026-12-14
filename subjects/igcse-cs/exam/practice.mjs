@@ -5,8 +5,8 @@ import { wireCodeEditor } from './editor.mjs';
 import { markAnswer } from './marking.mjs?v=qwen3-10';
 import { markPoints } from './mark-points.mjs?v=6';
 
-// marked by the on-device AI: answer boxes stay locked until it is downloaded (fresh-ai-gate.js)
-window.FreshAIGate?.essay('Computer Science', 'textarea[data-ai-answer], [data-ai-mark]');
+// only AI marking waits for the download (fresh-ai-gate.js): writing and Mark it myself (../../self-mark.js) never do
+window.FreshAIGate?.essay('Computer Science', '[data-ai-mark]');
 
 
 
@@ -163,7 +163,12 @@ function questionView(task, coding, language) {
   const view = node('article');
   const draft = editor(coding ? 'Your solution' : 'Your answer', 'fresh:0478:' + task.id + (language === 'Python' ? ':python' : ''), coding ? language : undefined);
   const model = language === 'Python' ? (task.python ?? pythonModels[task.id]) : task.model;
-  const mark = button('AI mark my answer');
+  const mark = button('Mark with AI');
+  const self = button('Mark it myself');
+  self.hidden = !window.SelfMark;
+  const actions = node('div');
+  actions.className = 'cs-controls';
+  actions.append(self, mark);
   draft.input.dataset.aiAnswer = '';
   mark.dataset.aiMark = '';
   const status = node('p');
@@ -174,6 +179,19 @@ function questionView(task, coding, language) {
   draft.input.addEventListener('input', () => {
     results.replaceChildren();
     if (!mark.disabled) status.textContent = '';
+  });
+  // one part per criterion: its mark-scheme points to tick, or (code) the marks to choose
+  const pointText = point => [].concat(point).join(' / ').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+  self.addEventListener('click', () => {
+    if (!draft.input.value.trim()) { status.textContent = 'Write an answer first.'; draft.input.focus(); return; }
+    const id = 'desk:' + task.id, points = coding ? null : markPoints[task.id];
+    status.textContent = '';
+    window.SelfMark.start(id);
+    results.innerHTML = window.SelfMark.html(id, {
+      max: task.marks, button: 'cs-action',
+      groups: task.criteria.map(([title, max], i) => ({ title, max, points: (points?.[i] ?? []).map(pointText) })),
+      save: () => {},
+    });
   });
   mark.addEventListener('click', async () => {
     const answer = draft.input.value.trim();
@@ -206,7 +224,7 @@ function questionView(task, coding, language) {
     }
   });
   view.append(node('h3', task.title + ' · ' + task.marks + ' marks'), node('p', task.prompt),
-    draft.wrapper, mark, node('p', 'AI marking requires WebGPU and downloads a model on first use. Your draft is marked on your device.'),
+    draft.wrapper, actions, node('p', 'Mark it myself needs no download. AI marking requires WebGPU and downloads a model on first use. Your draft is marked on your device.'),
     status, results, details(coding ? 'Show ' + language + ' model answer' : 'Show model answer', node(coding ? 'pre' : 'p', model)),
     details('Show practice rubric', rubric));
   return view;

@@ -24,6 +24,8 @@ function keep() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {
 /* ---------------- the local AI: this section opens once it is downloaded ---------------- */
 const engine = () => window.FreshMarker || window.QuilioAI || null;   // the AI marker (../../fresh-marker.js) when it is on the page
 const marker = () => window.LocalMarker || null;
+// st.solo: the student chose to start without the AI and mark their own written answers (../self-mark.js)
+const opened = () => ai.phase === 'ready' || (st?.solo && !!window.SelfMark);
 function watchAI() {
   const A = engine();
   if (!A || !marker()) { ai = {phase: 'none'}; return; }
@@ -33,6 +35,7 @@ function watchAI() {
     const was = ai.phase;
     ai = s.saved || s.phase === 'ready' ? {phase: 'ready'} : s.phase === 'blocked' ? {phase: 'blocked', why: String(A.device().blocked || '')} : {phase: s.phase, loaded: s.loaded, total: s.total, error: s.error};
     if (!box?.isConnected) return;
+    if (opened() && st?.solo) { if (was === 'checking') draw(); else paintBadge(); return; }   // never redraw while they write
     if ((ai.phase === 'ready' || ai.phase === 'blocked') && was !== ai.phase) draw();
     else if (ai.phase !== 'ready') paintLock();
   });
@@ -159,7 +162,7 @@ export function mountGuided(root, TOPICS, hooks) {
 
 function draw() {
   if (!box?.isConnected) return;
-  if (ai.phase !== 'ready') { box.innerHTML = lockPage(); paintLock(); return; }
+  if (!opened()) { box.innerHTML = lockPage(); paintLock(); return; }
   if (!cur || !chosen().has(cur.item.t)) next();
   box.innerHTML = head() + `<div class="gp-grid"><div class="gp-main">${question()}</div><aside class="gp-side" id="gp-side" aria-label="Your topics and settings">${side()}</aside></div>`;
 }
@@ -177,7 +180,7 @@ function badge() {
       : ai.phase === 'downloading' ? ['busy', `<b>Downloading the local AI…</b> ${pct}%`]
         : ai.phase === 'verifying' ? ['busy', '<b>Checking the download…</b>']
           : ai.phase === 'none' || ai.phase === 'blocked' ? ['off', '<b>The local AI cannot run on this device.</b>']
-            : ['off', '<b>Local AI not downloaded.</b> Download it to start answering. <button type="button" class="btn btn-small" data-gp="dl">Download</button>'];
+            : ['off', `<b>Local AI not downloaded.</b> ${st?.solo ? 'You mark your own written answers.' : 'Download it, or mark your own answers.'} <button type="button" class="btn btn-small" data-gp="dl">Download</button>`];
   return `<p class="gp-ai ${cls}" role="status"><i aria-hidden="true"></i><span>${html}</span></p>`;
 }
 
@@ -194,21 +197,23 @@ function codeAndTable(code) {
     (rest ? H.codeBlock(rest, /^\s*SELECT\b/im.test(rest) ? 'sql' : 'code') : '');
 }
 
+const SOLO = quiet => window.SelfMark ? `<button type="button" class="btn${quiet ? ' btn-quiet' : ''}" data-gp="solo">Start and mark it myself</button>` : '';
 function lockPage() {
   const A = engine(), size = Math.round((A?.model?.size || window.FreshAIModel?.size || 4e8) / 1e6);
-  const body = ai.phase === 'none' ? '<p>The local AI could not load on this page. Reload to try again.</p>'
-    : ai.phase === 'blocked' ? `<p>${esc(ai.why)}</p><p class="gp-muted">Topic practice, Tests and the Exam desk still work on this device.</p>`
-      : `<p>Guided practice uses the local AI to mark your written answers on this device. Download it once (about ${size} MB) to open this section. It stays on this device, and Chemistry and Coordinated Science use the same download.</p>
-        <div class="gp-dl"><button type="button" class="btn" data-gp="dl">Download the local AI</button><button type="button" class="btn btn-quiet btn-small" data-gp="cancel" hidden>Cancel</button></div>
+  const body = ai.phase === 'none' ? '<p>The local AI could not load on this page. You can still mark your own answers with the mark scheme.</p><div class="gp-dl">' + SOLO() + '</div>'
+    : ai.phase === 'blocked' ? `<p>${esc(ai.why)} You can still mark your own answers with the mark scheme.</p><div class="gp-dl">${SOLO()}</div>`
+      : `<p>The local AI can mark your written answers on this device. Download it once (about ${size} MB), or start now and mark them yourself with the mark scheme.</p>
+        <div class="gp-dl"><button type="button" class="btn" data-gp="dl">Download the local AI</button>${SOLO(true)}<button type="button" class="btn btn-quiet btn-small" data-gp="cancel" hidden>Cancel</button></div>
         <div class="gp-bar" hidden><i></i></div><p class="gp-meter gp-muted" aria-live="polite"></p>
         <p class="gp-muted">Best on Wi-Fi. Nothing you write leaves your device.</p>`;
   const how = [['Pick your topics', 'Any mix of the 10 topics, Paper 1, Paper 2 or all of them. Multiple choice, written answers and code to trace.'],
     ['It finds your weak spots', 'Each answer updates a score for its lesson. The next question goes for the lesson you know least, and questions you got wrong come back a few turns later.'],
-    ['The AI marks what you write', 'Written answers are checked against every mark-scheme point by the AI on your device, so you see which points you made.']];
+    ['You see which points you made', 'Written answers are checked against every mark-scheme point, by you or by the AI on your device.']];
   return head() + `<section class="card gp-lock"><div class="gp-lock-main"><span class="gp-lock-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.3v2"/></svg></span>
-    <h2>${ai.phase === 'checking' ? 'Checking for the local AI…' : 'Download the local AI to start'}</h2>${ai.phase === 'checking' ? '' : body}</div>
+    <h2>${ai.phase === 'checking' ? 'Checking for the local AI…' : 'Choose how your answers are marked'}</h2>${ai.phase === 'checking' ? '' : body}</div>
     <ol class="gp-how">${how.map(([h, p]) => `<li><b>${h}</b><span>${p}</span></li>`).join('')}</ol></section>`;
 }
+function paintBadge() { const top = box?.isConnected && box.querySelector('.gp-ai'); if (top) top.outerHTML = badge(); }
 function paintLock() {
   if (!box?.isConnected || ai.phase === 'ready') return;
   const top = box.querySelector('.gp-ai'); if (top) top.outerHTML = badge();
@@ -256,7 +261,7 @@ function question() {
     const w = item.w;
     body = `<h2 tabindex="-1">${H.inline(w.q).replace(/\n/g, '<br>')}</h2>${H.codeBlock(w.code, 'given')}${H.table(w.table)}
       <textarea rows="${Math.min(14, 3 + w.marks)}" data-gp-ans placeholder="Write your answer as you would in the exam…" aria-label="Your answer" ${cur.done || cur.busy ? 'disabled' : ''}>${esc(cur.draft)}</textarea>
-      ${cur.done || cur.busy ? writtenResult(w) : `<div class="gp-act"><button type="button" class="btn" data-gp="mark">Mark my answer</button><span class="gp-muted gp-small">${cur.empty ? 'Write an answer first.' : 'Marked on your device by the local AI.'}</span></div>`}`;
+      ${cur.done || cur.busy ? writtenResult(w) : `<div class="gp-act">${window.SelfMark ? '<button type="button" class="btn" data-gp="self">Mark it myself</button>' : ''}${ai.phase === 'none' || ai.phase === 'blocked' ? '' : `<button type="button" class="btn${window.SelfMark ? ' btn-quiet' : ''}" data-gp="mark">Mark with AI</button>`}<span class="gp-muted gp-small">${cur.empty ? 'Write an answer first.' : ''}</span></div>${cur.self ? selfPanel(w) : ''}`}`;
   }
   const nextBtn = cur.done ? `<div class="gp-next"><button type="button" class="btn" data-gp="next">Next question</button><span class="gp-muted gp-small">or press Enter</span></div>`
     : item.kind === 'written' && !cur.busy ? '<div class="gp-next"><button type="button" class="gp-link" data-gp="skip">Skip this question</button></div>' : '';
@@ -264,12 +269,23 @@ function question() {
   return `${mini}<section class="card gp-q">${top}${body}${nextBtn}</section>`;
 }
 
+// Mark it myself: tick the points, save, and the question is done like any other
+function selfPanel(w) {
+  const mine = cur;
+  return `<div class="gp-self">${window.SelfMark.html('gp', {max: w.marks, points: w.markScheme.map(H.inline), button: 'btn btn-small', save: v => {
+    mine.result = {via: 'self', score: v.score, max: v.max, points: w.markScheme.map((text, i) => ({text, hit: v.hits[i], by: 'self'}))};
+    mine.done = true;
+    record(mine.item, v.score);
+    H.onWritten(`${mine.item.t}:${mine.item.i}`, mine.result);
+    if (cur === mine) { draw(); box.querySelector('[data-gp="next"]')?.focus({preventScroll: true}); }
+  }})}</div>`;
+}
 function writtenResult(w) {
   const r = cur.result;
   if (!r) return '<p class="gp-marking" role="status"><span class="gp-spin" aria-hidden="true"></span>The local AI is reading your answer, one mark-scheme point at a time…</p>';
   const who = p => p.by === 'ai' ? 'local AI' : p.by === 'rules' ? 'fair-play rule' : 'key words';
-  const by = r.via === 'ai' ? 'Marked by the local AI on your device: it checked every mark-scheme point.' : r.via === 'rules' ? 'Fair-play rule: ' + r.reason : 'Marked by key words on your device. ' + (r.reason || '');
-  const said = p => p.by === 'ai' ? (p.hit ? 'AI: found' : 'AI: not found') : p.hit ? who(p) : 'not found';
+  const by = r.via === 'self' ? 'Marked by you.' : r.via === 'ai' ? 'Marked by the local AI on your device: it checked every mark-scheme point.' : r.via === 'rules' ? 'Fair-play rule: ' + r.reason : 'Marked by key words on your device. ' + (r.reason || '');
+  const said = p => p.by === 'self' ? '' : p.by === 'ai' ? (p.hit ? 'AI: found' : 'AI: not found') : p.hit ? who(p) : 'not found';
   return `<div class="gp-fb ${r.score >= r.max ? 'ok' : r.score ? 'part' : 'no'}"><b>${r.score}/${r.max} marks.</b> ${esc(by)}</div>
     <ul class="gp-pts">${r.points.map(p => `<li class="${p.hit ? 'hit' : ''}"><i aria-hidden="true">${p.hit ? '✓' : '·'}</i><span>${H.inline(p.text)}</span><small>${said(p)}</small></li>`).join('')}</ul>
     ${w.model && !cur.busy ? `<details class="gp-model"><summary>Model answer</summary>${H.codeBlock(w.model, 'model answer')}</details>` : ''}`;
@@ -283,6 +299,7 @@ function click(e) {
   const a = b.dataset.gp;
   if (a === 'dl') { const A = engine(); if (A?.gate) { A.gate().open(); return; } if (A) { A.download().then(() => A.load()).catch(() => {}); ai = {...ai, phase: 'downloading', loaded: 0, total: window.FreshAIModel?.size || 0}; paintLock(); } return; }
   if (a === 'cancel') { engine()?.cancel(); return; }
+  if (a === 'solo') { st.solo = true; keep(); draw(); focusQ(); return; }
   if (a === 'side') { const set = box.querySelector('.gp-set'); if (set) set.open = true; box.querySelector('#gp-side')?.scrollIntoView({block: 'start'}); return; }
   if (b.dataset.gpOpt != null && cur && !cur.done) {
     cur.pick = Number(b.dataset.gpOpt); cur.done = true;
@@ -293,6 +310,11 @@ function click(e) {
     return;
   }
   if (a === 'check' && cur && !cur.done) return checkOutput();
+  if (a === 'self' && cur && !cur.done && !cur.busy) {
+    cur.draft = (box.querySelector('[data-gp-ans]')?.value || '').trim(); cur.empty = !cur.draft; cur.self = !cur.empty;
+    if (cur.self) window.SelfMark.start('gp');
+    draw(); box.querySelector(cur.self ? '.gp-self input, .gp-self .sm-pick button' : '[data-gp-ans]')?.focus({preventScroll: cur.self}); return;
+  }
   if (a === 'mark' && cur && !cur.done) return markWritten();
   if (a === 'next' || a === 'skip') { if (a === 'skip') { st.seen[cur.item.id] = st.turn; keep(); } next(); draw(); focusQ(); return; }
   if (b.dataset.gpMode) { st.mode = b.dataset.gpMode; keep(); draw(); return; }
@@ -329,7 +351,7 @@ async function markWritten() {
   const answer = (box.querySelector('[data-gp-ans]')?.value || '').trim();
   mine.draft = answer;
   if (!answer) { mine.empty = true; draw(); box.querySelector('[data-gp-ans]')?.focus(); return; }
-  mine.empty = false;
+  mine.empty = false; mine.self = false;
   const subject = LM.subjectOf ? (markWritten.subject ||= LM.subjectOf(T)) : undefined;
   // the local AI decides every point (this section opens only once it is downloaded); key words only stand in if it fails
   mine.busy = true; mine.result = null; draw();

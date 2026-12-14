@@ -29,6 +29,8 @@
   const blank = () => ({ stage: 'igcse', sel: {}, mode: 'mixed', p: {}, seen: {}, redo: [], turn: 0 });
   const st = Object.assign(blank(), store.get(KEY, {}) || {});
   const keep = () => store.set(KEY, st);
+  // st.solo: the student chose to start without the AI and mark their own written answers (../../self-mark.js)
+  const opened = () => ai.phase === 'ready' || !!(st.solo && window.SelfMark);
   let root = null, pool = [], poolStage = '', loading = null, cur = null, ai = { phase: 'checking' }, watching = false;
   const session = { n: 0, got: 0, max: 0 };
   const live = () => !!(root && root.isConnected);
@@ -50,6 +52,7 @@
     ai = asAI(A.state());
     A.on(s => {
       const was = ai.phase; ai = asAI(s); if (!live()) return;
+      if (st.solo && opened()) { if (was === 'checking') draw(); else paintBadge(); return; }   // never redraw while they write
       if (ai.phase === 'ready' && was !== 'ready') draw();
       else if (ai.phase !== 'ready') { if (was === 'ready' || !$('.gp-lock', root)) draw(); else paintLock(); }
     });
@@ -155,31 +158,33 @@
         : ai.phase === 'downloading' ? ['busy', `<b>Downloading the local AI…</b> ${pct}%`]
           : ai.phase === 'verifying' ? ['busy', '<b>Checking the download…</b>']
             : ai.phase === 'none' || ai.phase === 'blocked' ? ['off', '<b>The local AI cannot run on this device.</b>']
-              : ['off', '<b>Local AI not downloaded.</b> Download it to start answering. <button type="button" class="btn" data-gp="dl">Download</button>'];
+              : ['off', `<b>Local AI not downloaded.</b> ${st.solo ? 'You mark your own written answers.' : 'Download it, or mark your own answers.'} <button type="button" class="btn" data-gp="dl">Download</button>`];
     return `<p class="gp-ai ${cls}" role="status"><i aria-hidden="true"></i><span>${html}</span></p>`;
   }
   function draw() {
     if (!live()) return;
-    const S = stage(); root.style.setProperty('--hue', `var(--${S.id})`); root.classList.toggle('is-on', ai.phase === 'ready');
-    if (ai.phase !== 'ready') { root.innerHTML = head() + lockPage(); paintLock(); return; }
+    const S = stage(); root.style.setProperty('--hue', `var(--${S.id})`); root.classList.toggle('is-on', opened());
+    if (!opened()) { root.innerHTML = head() + lockPage(); paintLock(); return; }
     if (poolStage !== S.id) { root.innerHTML = head() + '<div class="gp-body"><div class="panel gp-wait"><p><span class="gp-spin" aria-hidden="true"></span>Loading the ' + esc(S.label) + ' questions…</p></div></div>'; loadStage(); return; }
     if (!cur || !chosen().has(cur.item.L.topic.hash) || cur.item.L.stage !== S) next();
     root.innerHTML = head() + `<div class="gp-body gp-grid"><div class="gp-main">${cur ? question() : '<div class="panel gp-wait"><p>There are no questions in these topics yet. Choose more topics.</p></div>'}</div><aside class="gp-side" id="gp-side" aria-label="Your scores and settings">${side()}</aside></div>`;
   }
 
+  const SOLO = quiet => window.SelfMark ? `<button type="button" class="${quiet ? 'chip' : 'btn'}" data-gp="solo">Start and mark it myself</button>` : '';
   function lockPage() {
     const A = engine(), size = Math.round(((A && A.model) || window.FreshAIModel || {}).size / 1e6 || 400);
     const checking = ai.phase === 'checking';
-    const body = ai.phase === 'none' ? '<p>The local AI could not load on this page. Reload to try again.</p>'
-      : ai.phase === 'blocked' ? `<p>${esc(ai.why)}</p><p class="gp-muted">The lectures, Practice sets and their questions still work on this device.</p>`
-        : `<p>Guided practice uses the local AI to mark your written answers, every mark-scheme point, on this device. Download it once (about ${size} MB) to open this section. It stays on this device, and the rest of Quilio uses the same download.</p>
-          <div class="gp-dl"><button type="button" class="btn" data-gp="dl">Download the local AI</button><button type="button" class="chip" data-gp="cancel" hidden>Cancel</button></div>
+    const body = ai.phase === 'none' ? '<p>The local AI could not load on this page. You can still mark your own answers with the mark scheme.</p><div class="gp-dl">' + SOLO() + '</div>'
+      : ai.phase === 'blocked' ? `<p>${esc(ai.why)} You can still mark your own answers with the mark scheme.</p><div class="gp-dl">${SOLO()}</div>`
+        : `<p>The local AI can mark your written answers, every mark-scheme point, on this device. Download it once (about ${size} MB), or start now and mark them yourself with the mark scheme.</p>
+          <div class="gp-dl"><button type="button" class="btn" data-gp="dl">Download the local AI</button>${SOLO(true)}<button type="button" class="chip" data-gp="cancel" hidden>Cancel</button></div>
           <div class="meter gp-bar" hidden><i></i></div><p class="gp-meter gp-muted" aria-live="polite"></p>
           <p class="gp-muted">Best on Wi-Fi. Nothing you write leaves your device.</p>`;
     return `<div class="gp-body"><section class="panel gp-lock"><span class="gp-lock-ico">${LOCK}</span>
-      <div><h2>${checking ? 'Checking for the local AI…' : ai.phase === 'none' || ai.phase === 'blocked' ? 'The local AI cannot run here' : 'Download the local AI to start'}</h2>${checking ? '' : body}</div>
+      <div><h2>${checking ? 'Checking for the local AI…' : ai.phase === 'none' || ai.phase === 'blocked' ? 'The local AI cannot run here' : 'Choose how your answers are marked'}</h2>${checking ? '' : body}</div>
       <ol class="gp-how"><li><b>Pick your level and topics</b><span>KS3, IGCSE, AS or A Level, any mix of topics.</span></li><li><b>Answer, one after another</b><span>Multiple choice, calculations and written questions, with no end.</span></li><li><b>It aims at your weak spots</b><span>Your weakest lectures come up most, and missed questions come back.</span></li></ol></section></div>`;
   }
+  function paintBadge() { const top = live() && $('.gp-ai', root); if (top) top.outerHTML = badge(); }
   function paintLock() {
     if (!live() || ai.phase === 'ready') return;
     const top = $('.gp-ai', root); if (top) top.outerHTML = badge();
@@ -225,12 +230,21 @@
         ${cur.done ? `<div class="fb ${cur.result.got ? 'ok' : 'no'}"><b>${cur.result.got ? 'Correct' : 'Not quite. The answer is'}: ${esc(q.a[0])}${q.u && !String(q.a[0]).includes(q.u) ? ' ' + esc(q.u) : ''}.</b>${steps}</div>` : ''}`;
     } else {
       body = `<textarea class="gp-ta" rows="${Math.min(12, 3 + item.marks)}" data-gp-ans placeholder="Write your answer as you would in the exam…" aria-label="Your answer"${cur.done || cur.busy ? ' disabled' : ''}>${esc(cur.draft)}</textarea>
-        ${cur.done || cur.busy ? written() : `<div class="gp-act"><button type="button" class="btn small" data-gp="mark">Mark my answer</button><span class="gp-muted gp-small">${cur.empty ? 'Write an answer first.' : 'The local AI on your device checks every mark-scheme point.'}</span></div>`}`;
+        ${cur.done || cur.busy ? written() : `<div class="gp-act">${window.SelfMark ? '<button type="button" class="btn small" data-gp="self">Mark it myself</button>' : ''}${ai.phase === 'none' || ai.phase === 'blocked' ? '' : `<button type="button" class="${window.SelfMark ? 'chip' : 'btn small'}" data-gp="mark">Mark with AI</button>`}<span class="gp-muted gp-small">${cur.empty ? 'Write an answer first.' : ''}</span></div>${cur.self ? selfPanel() : ''}`}`;
     }
     const nextBtn = cur.done ? `<div class="gp-next"><button type="button" class="btn small" data-gp="next">Next question</button><span class="gp-muted gp-small">or press Enter</span></div>`
       : item.k !== 'c' && !cur.busy ? '<div class="gp-next"><button type="button" class="gp-link" data-gp="skip">Skip this question</button></div>' : '';
     const mini = `<p class="gp-mini">${session.n ? `This session: ${plural(session.n, 'question')} · ${session.got}/${session.max} marks` : ''}<button type="button" class="gp-link" data-gp="side">Level, topics and scores</button></p>`;
     return `${mini}<section class="panel gp-q" aria-live="polite">${top}${body}${nextBtn}</section>`;
+  }
+  // Mark it myself: tick the points, save, and the question is done like any other
+  function selfPanel() {
+    const mine = cur, q = mine.item.q;
+    return `<div class="fb gp-self">${window.SelfMark.html('gp', { max: q.k, points: q.p.map(p => il(p[0])), save: v => {
+      mine.result = { via: 'self', score: v.score, max: v.max, points: q.p.map((p, i) => ({ text: p[0], hit: v.hits[i], by: 'self' })) };
+      mine.done = true; record(mine.item, v.score); if (v.score > 0) reward(mine.item, 10, 'Written practice marked');
+      if (cur === mine && live()) { draw(); focusNext(); }
+    } })}</div>`;
   }
   function written() {
     const r = cur.result, q = cur.item.q;
@@ -238,8 +252,8 @@
     // a blank, one-word, copied or off-topic answer scores 0 by the fair-play rules before the AI is asked: say so plainly
     if (r.via === 'rules') return `<div class="fb no"><b>0 out of ${r.max}. Not sent to the AI.</b> ${esc(r.reason)}
       <p class="gp-model"><b>Model answer.</b> ${il(q.a)}</p></div>`;
-    const who = p => p.by === 'ai' ? (p.hit ? 'local AI' : 'local AI: not found') : p.hit ? 'key words' : 'not found';
-    const by = r.via === 'ai' ? 'Marked by the local AI on your device: it checked every mark-scheme point.' : 'Marked by key words. ' + (r.reason || '');
+    const who = p => p.by === 'self' ? '' : p.by === 'ai' ? (p.hit ? 'local AI' : 'local AI: not found') : p.hit ? 'key words' : 'not found';
+    const by = r.via === 'self' ? 'Marked by you.' : r.via === 'ai' ? 'Marked by the local AI on your device: it checked every mark-scheme point.' : 'Marked by key words. ' + (r.reason || '');
     return `<div class="fb ${r.score >= r.max ? 'ok' : r.score ? '' : 'no'}"><b>${r.score} out of ${r.max}.</b>${q.p.length > q.k ? ` Any ${q.k} of these points score.` : ''}
       <ul class="pts gp-pts">${r.points.map(p => `<li class="${p.hit ? 'hit' : 'miss'}">${il(p.text)} <small>${who(p)}</small></li>`).join('')}</ul>
       <p class="gp-model"><b>Model answer.</b> ${il(q.a)}</p><p class="gp-by${r.via === 'ai' ? ' is-ai' : ''}">${esc(by)}</p></div>`;
@@ -255,6 +269,7 @@
     const a = b.dataset.gp, A = engine();
     if (a === 'dl') { if (A && A.gate) { A.gate().open(); return; } if (A) { A.download().then(() => A.load()).catch(() => { }); ai = Object.assign({}, ai, { phase: 'downloading', loaded: 0, total: (window.FreshAIModel || {}).size || 0 }); paintLock(); } return; }
     if (a === 'cancel') { if (A) A.cancel(); return; }
+    if (a === 'solo') { st.solo = true; keep(); draw(); focusQ(); return; }
     if (a === 'retry') { draw(); return; }
     if (a === 'side') { const set = $('.gp-set', root); if (set) set.open = true; const sd = $('#gp-side', root); if (sd) sd.scrollIntoView({ block: 'start' }); return; }
     if (b.dataset.gpOpt != null && cur && !cur.done) {
@@ -264,6 +279,11 @@
       draw(); focusNext(); return;
     }
     if (a === 'check' && cur && !cur.done) return checkNumber();
+    if (a === 'self' && cur && !cur.done && !cur.busy) {
+      const ta = $('textarea[data-gp-ans]', root); cur.draft = (ta ? ta.value : cur.draft).trim(); cur.empty = !cur.draft; cur.self = !cur.empty;
+      if (cur.self) window.SelfMark.start('gp');
+      draw(); const f = $(cur.self ? '.gp-self input, .gp-self .sm-pick button' : 'textarea[data-gp-ans]', root); if (f) f.focus({ preventScroll: cur.self }); return;
+    }
     if (a === 'mark' && cur && !cur.done && !cur.busy) return markWritten();
     if (a === 'next' || a === 'skip') { if (a === 'skip') { st.seen[cur.item.id] = st.turn; keep(); } goNext(); return; }
     if (b.dataset.gpMode && !b.disabled) { st.mode = b.dataset.gpMode; keep(); if (cur && !cur.done && !cur.busy) next(); draw(); return; }
@@ -297,7 +317,7 @@
     const QM = window.QuilioMarker, A = engine(), mine = cur, q = mine.item.q, ta = $('textarea[data-gp-ans]', root);
     const answer = (ta ? ta.value : mine.draft).trim(); mine.draft = answer;
     if (!answer) { mine.empty = true; draw(); const t = $('textarea[data-gp-ans]', root); if (t) t.focus(); return; }
-    mine.empty = false; mine.busy = true; mine.step = 'Starting the local AI…'; draw();
+    mine.empty = false; mine.self = false; mine.busy = true; mine.step = 'Starting the local AI…'; draw();
     const say = t => { mine.step = t; if (cur === mine && live()) { const el = $('[data-gp-step]', root); if (el) el.textContent = t; } };
     let ready = true;
     try { if (!A.ready()) await A.load(); } catch (e) { ready = false; }

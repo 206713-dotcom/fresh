@@ -372,16 +372,16 @@
         (st.phase === 'loading' ? ' Starting the AI…' : '');
     } else if (busy) {
       t.textContent = st.phase === 'verifying' ? 'Checking the AI marker download…' : 'Downloading the AI marker…';
-      s.textContent = 'Answering opens as soon as it is ready.';
+      s.textContent = kind === 'hw' ? 'Answering opens as soon as it is ready.' : 'You can write and mark your own answers meanwhile.';
       bar.hidden = false; const pct = st.total ? Math.min(100, Math.round(st.loaded / st.total * 100)) : 0; bar.firstChild.style.width = pct + '%';
       meter.hidden = false; meter.textContent = `${Math.round(st.loaded / 1e6)} of ${Math.round(st.total / 1e6)} MB · ${pct}%`;
       cancel.hidden = st.phase !== 'downloading';
     } else if (d.blocked) {
-      t.textContent = 'Quick keyword marking.'; s.textContent = d.blocked + hw;
+      t.textContent = kind === 'hw' ? 'Quick keyword marking.' : 'Mark your answers with the mark scheme, or by key words.'; s.textContent = d.blocked + hw;
     } else {
       const extra = (d.phone || d.mobile ? ' Best on Wi-Fi.' : '') + (d.saveData ? ' Data Saver is on: nothing downloads unless you press Download.' : '');
-      if (kind === 'olympiad') { t.textContent = 'Numerical parts are checked as you type.'; s.textContent = `Written parts: compare with the model answer, or download the AI marker (${MB}, once, stays on this device) to have them marked.` + extra; }
-      else { t.textContent = 'Download the AI marker to answer written questions.'; s.textContent = `It marks your answers on this device (${MB}, once, stays on this device).` + extra + hw; }
+      if (kind === 'olympiad') { t.textContent = 'Numerical parts are checked as you type.'; s.textContent = `Written parts: mark them yourself with the model answer, or download the AI marker (${MB}, once, stays on this device) to have them marked.` + extra; }
+      else { t.textContent = kind === 'hw' ? 'Download the AI marker to answer written questions.' : 'Mark your answers yourself, or download the AI marker.'; s.textContent = `${kind === 'hw' ? 'It' : 'Mark it myself needs no download. The AI'} marks your answers on this device (${MB}, once, stays on this device).` + extra + hw; }
       if (st.phase === 'error' && st.error) s.textContent = 'The download stopped: ' + st.error + ' ' + s.textContent;
       dl.hidden = !A || st.phase === 'checking' || st.phase === 'unknown'; dl.textContent = st.phase === 'error' ? 'Try again' : 'Download';
     }
@@ -400,9 +400,17 @@
     $$('.ol-part', op).forEach(li => {
       const q = p.p[+li.dataset.k]; if (!written(q) || $('.qm-ol', li)) return;
       const box = doc.createElement('div'); box.className = 'qm-ol';
-      box.innerHTML = `<textarea aria-label="Your answer to part ${+li.dataset.k + 1}" placeholder="Write your answer, then have it marked by the local AI."></textarea><div class="q-in"><button type="button" class="btn small" data-qm="olmark">Mark my answer</button></div>`;
+      box.innerHTML = `<textarea aria-label="Your answer to part ${+li.dataset.k + 1}" placeholder="Write your answer here…"></textarea><div class="q-in">${root.SelfMark ? '<button type="button" class="btn small" data-qm="olself">Mark it myself</button>' : ''}<button type="button" class="${root.SelfMark ? 'chip' : 'btn small'}" data-qm="olmark">Mark with AI</button></div>`;
       const tools = $('.ol-tools', li); li.insertBefore(box, tools || $('.fb', li));
     });
+  }
+  // Mark it myself (../../self-mark.js): the points of the model answer, as ticks
+  function selfOly(btn) {
+    const li = btn.closest('.ol-part'), p = problemNow(); if (!li || !p) return; const k = +li.dataset.k, q = p.p[k], fb = $('.fb', li), ta = $('textarea', li), G = GCx(), il = G && G.inline ? G.inline : esc;
+    fb.hidden = false; fb.className = 'fb';
+    if (!ta.value.trim()) { fb.innerHTML = 'Write your answer first.'; ta.focus(); return; }
+    const pts = pointsOf(q.w), id = 'ol:' + p.id + ':' + k; root.SelfMark.start(id);
+    fb.innerHTML = root.SelfMark.html(id, { max: pts.length, points: pts.map(il), model: il(q.w), save: () => { } });
   }
   async function markOly(btn) {
     const li = btn.closest('.ol-part'), p = problemNow(); if (!li || !p) return; const q = p.p[+li.dataset.k], fb = $('.fb', li), ta = $('textarea', li), txt = ta.value.trim();
@@ -432,17 +440,23 @@
     const op = $('.ol-problem');
     if (op) { const p = problemNow(); if (p && (p.p || []).some(written)) {
       const parts = $('.ol-parts', op); if (parts && !hidden() && !$('.qm-note', op)) parts.parentNode.insertBefore(note('olympiad'), parts);
-      const st = AI() ? AI().state() : {}; if (st.saved || st.phase === 'ready' || st.phase === 'loading') injectOly(op, p);
+      const st = AI() ? AI().state() : {}; if (root.SelfMark || st.saved || st.phase === 'ready' || st.phase === 'loading') injectOly(op, p);
     } }
   }
   // at most a few times a second, and never starved by a page that changes all the time (live simulations, clocks)
   let scanT = 0; const soon = () => { if (!scanT) scanT = setTimeout(() => { scanT = 0; scan(); }, 120); };
-  // the answer boxes and mark buttons that stay locked until the AI marker is on this device (lectures, practice sets,
-  // homework, revision cards, the olympiad's written parts, Guided practice)
-  const LOCK = '.q[data-k="q"] textarea, [data-act="mark"], [data-rv="mark"], .qm-ol textarea, [data-qm="olmark"], textarea[data-gp-ans], [data-gp="mark"]';
+  // the AI buttons wait for the AI marker to be on this device (lectures, practice sets, revision cards, the olympiad's
+  // written parts, Guided practice); writing an answer and Mark it myself never do. In homework the boxes wait too:
+  // the marks go to the teacher, so the student cannot give them.
+  const LOCK = '.hw-quiet .q[data-k="q"] textarea, [data-act="mark"], [data-rv="mark"], [data-qm="olmark"], [data-gp="mark"]';
   function start() {
     addCss();
-    if (root.FreshMarker && /\/chemistry\//.test(location.pathname)) root.FreshMarker.mount({ subject: 'Chemistry', lock: LOCK });   // CS and Coordinated Science lock their own boxes (../../local-marker.js)
+    // CS and Coordinated Science load this file too and lock their own buttons (../../local-marker.js), but the pop-up is
+    // set up here first, so its wording comes from here
+    const chem = /\/chemistry\//.test(location.pathname);
+    if (root.FreshMarker) root.FreshMarker.mount({ subject: chem ? 'Chemistry' : undefined, lock: chem ? LOCK : '',
+      intro: 'An AI that runs on your device can mark your written answers. You can also mark them yourself with the mark scheme, with no download.',
+      waiting: 'You can hide this and carry on. “Mark with AI” works as soon as it finishes.' });
     new MutationObserver(soon).observe(doc.body, { childList: true, subtree: true });
     soon();
     const A = AI(); if (A) { A.on(() => { paintAll(); soon(); }); A.check().catch(() => { }); }
@@ -452,6 +466,7 @@
       if (a === 'dl' && A) { if (A.gate) { A.gate().open(); return; } A.download().then(() => A.load()).catch(() => { }).then(paintAll); paintAll(); return; }
       if (a === 'cancel' && A) { A.cancel(); return; }
       if (a === 'olmark') markOly(b);
+      if (a === 'olself') selfOly(b);
     });
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
