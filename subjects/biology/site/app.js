@@ -132,13 +132,7 @@ const markerOn = () => !!(MK() && gateOn && MK().gate().ready());
 const asWritten = q => ({ q: q.stem.replace(/\s*\[\d+\]\s*$/, ''), marks: q.max, markScheme: q.rubric || [], model: q.explanation || '' });
 // no AI on this device yet: say so as the student starts their first written answer, not after they have written it.
 // Once a visit. "Not now" goes straight back to the answer box, which is never locked
-let offered = false;
-function offerAI(box) {
-  if (offered || !MK() || !gateOn) return;
-  const g = MK().gate(), go = () => { const ph = g.state().phase; if (offered || (ph !== 'missing' && ph !== 'error')) return; offered = true; g.ensure().catch(() => { if (box.isConnected) box.focus({ preventScroll: true }); }); };
-  if (g.state().phase !== 'checking') return go();
-  const off = g.on(s => { if (s.phase === 'checking') return; off(); if (document.activeElement === box) go(); });
-}
+const offerAI = box => { markerGate(); return MK() ? MK().gate().offer(box) : Promise.resolve(); };
 document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches('.wq textarea')) setTimeout(offerAI, 0, e.target); });   // after the browser has finished moving the focus
 // start the model while the student writes their first answer, so marking does not wait for it
 document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches('.wq textarea') && markerOn()) MK().load().catch(() => { }); });
@@ -690,12 +684,12 @@ function stagePick() {
 }
 // the three lots of start-up data and the tools module are fetched together, not one lot after another
 const bootExtra = Promise.all(topics.map(t => fetch(`site/extra/${t.id}.json?v=2`).then(r => r.ok ? r.json() : null).then(d => { if (d && d.topic === t.id) EXTRA[t.id] = d; }).catch(() => { })));
-const bootTools = import('./tools.js?v=6'); bootTools.catch(() => { });
+const bootTools = import('./tools.js?v=7'); bootTools.catch(() => { });
 await Promise.all([bootExtra, fetch('site/extra/syllabus.json?v=2').then(r => r.ok ? r.json() : null).then(d => { if (d) { SYLLABUS = d.objectives || []; SUBTOPICS = d.subtopics || null; } }).catch(() => { }),
   fetch('site/films2/index.json?v=1').then(r => r.ok ? r.json() : { topics: [] }).then(ix => Promise.all((ix.topics || []).map(id => fetch(`site/films2/${id}.json?v=1`).then(r => r.ok ? r.json() : null).then(d => { if (d && d.topic === id) FILMS2[id] = d; }).catch(() => { })))).catch(() => { }),
   ...topics.map(t => fetch(`site/extra2/${t.id}.json?v=1`).then(r => r.ok ? r.json() : null).then(d => { if (d && d.topic === t.id) EXTRA2[t.id] = d; }).catch(() => { }))]);
 mergeExtra();
-try { const m = await bootTools; TOOLS = m.createTools({ view, $, $$, esc, crumbs, plural, ARROW, TICK, topics, lessons, questions, glossary, papers, TOPIC, BY, num, hueOf, eligible, extended, loadState, saveState, qHtml, wirePractice, selfMark, autoMark, markerOn, record, points, syllabus: SYLLABUS, subtopics: SUBTOPICS, cardList, coverage, BioLab }); } catch (e) { console.warn('tools not loaded', e); }
+try { const m = await bootTools; TOOLS = m.createTools({ view, $, $$, esc, crumbs, plural, ARROW, TICK, topics, lessons, questions, glossary, papers, TOPIC, BY, num, hueOf, eligible, extended, loadState, saveState, qHtml, wirePractice, selfMark, autoMark, markerOn, offerAI, record, points, syllabus: SYLLABUS, subtopics: SUBTOPICS, cardList, coverage, BioLab }); } catch (e) { console.warn('tools not loaded', e); }
 stagePick();
 $('#tabs').innerHTML = `<button type="button" data-tier="core" style="--hue:var(--ch0)" title="Core: Papers 1 and 3">Core</button><button type="button" data-tier="extended" style="--hue:var(--ch2)" title="Extended: Papers 2 and 4, with the Supplement">Extended</button>`;
 document.addEventListener('click', e => { const t = e.target.closest('#tabs [data-tier]'); if (t) { setTier(t.dataset.tier); return; } const s = e.target.closest('#stagePick [data-tier]'); if (!s) return; S = loadState(); S.prefs.tier = s.dataset.tier; saveState(S); if (location.hash === '#biology') { e.preventDefault(); route(); } });

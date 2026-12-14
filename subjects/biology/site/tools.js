@@ -146,6 +146,8 @@ export function createTools(ctx) {
     while (total < target && moved) { moved = false; for (const k of order) { const list = by.get(k); while (list.length) { const q = list.shift(); if (total + q.max <= target) { out.push(q); total += q.max; moved = true; break; } } if (total >= target) break; } }
     return out.sort((a, b) => ((TOPIC[a.topicId] || {}).n || 0) - ((TOPIC[b.topicId] || {}).n || 0));
   }
+  // a mock with written answers: the AI is recommended before the paper opens, so the clock never runs behind the pop-up
+  const offerFirst = (items, go) => (ctx.offerAI && items.some(q => q.type !== 'mcq' && q.type !== 'numeric') ? ctx.offerAI().then(go) : go());
   function startAttempt(items, meta) {
     const S = L(), a = { id: uid(), mode: meta.mode || 'exam', paper: meta.paper || 0, title: meta.title, items: items.map(cloneQ), responses: {}, marks: {}, ticks: {}, flags: [], checked: {}, index: 0, started: Date.now(), minutes: meta.minutes || 0, ends: meta.minutes ? Date.now() + meta.minutes * 60000 : 0, submitted: 0 };
     S.attempts.push(a);
@@ -235,10 +237,10 @@ export function createTools(ctx) {
         const items = buildMock(poolFor(n, st.topic), st.size), marks = items.reduce((a, q) => a + q.max, 0);
         if (!items.length) { $('#btErr', root).textContent = 'There are no questions for that choice.'; return; }
         const t = TOPIC[st.topic];
-        if (!startAttempt(items, { paper: n, title: `Paper ${n} mini mock${t ? ` · Topic ${t.n}` : ''}`, minutes: st.timed ? Math.max(1, Math.round(p.min * marks / p.marks)) : 0 })) $('#btErr', root).textContent = 'Your browser would not save the mock. Free some space, or export your progress in Settings.';
+        offerFirst(items, () => { if (root.isConnected && !startAttempt(items, { paper: n, title: `Paper ${n} mini mock${t ? ` · Topic ${t.n}` : ''}`, minutes: st.timed ? Math.max(1, Math.round(p.min * marks / p.marks)) : 0 })) $('#btErr', root).textContent = 'Your browser would not save the mock. Free some space, or export your progress in Settings.'; });
         return;
       }
-      const p6 = e.target.closest('[data-p6]'); if (p6) { const pp = P6[+p6.dataset.p6]; if (pp && !startAttempt(pp.items, { paper: 6, mode: 'paper6', title: pp.title, minutes: st.timed ? 60 : 0 })) $('#btErr', root).textContent = 'Your browser would not save the mock.'; }
+      const p6 = e.target.closest('[data-p6]'); if (p6) { const pp = P6[+p6.dataset.p6]; if (pp) offerFirst(pp.items, () => { if (root.isConnected && !startAttempt(pp.items, { paper: 6, mode: 'paper6', title: pp.title, minutes: st.timed ? 60 : 0 })) $('#btErr', root).textContent = 'Your browser would not save the mock.'; }); }
     });
     $('#btTop', root).addEventListener('change', e => { st.topic = e.target.value; preview(); });
     $('#btTimed', root).addEventListener('change', e => { st.timed = e.target.checked; preview(); });

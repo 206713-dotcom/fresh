@@ -16,7 +16,9 @@
        cancel: () => void,                          // optional: stop the download
        blocked: () => string,                       // optional: why this device cannot run it ('' if it can)
        lock: 'textarea[data-x], [data-x-mark]',     // what to lock until it is ready
+       recommend: () => boolean,                    // optional: false keeps offer() quiet on this device
      });
+     gate.offer(box): recommends the download once a visit, as a written answer is started; the box is never locked.
      gate.ready() · gate.open() · gate.ensure() -> Promise (resolves when ready) · gate.on(fn) · gate.state() */
 (function (root) {
   'use strict';
@@ -35,7 +37,7 @@
 :host{all:initial}
 .bg{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:16px;background:rgba(25,46,40,.42);
   font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#192e28;animation:in .16s ease-out}
-.box{width:min(440px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fffefa;border:1px solid #d4d9cf;border-radius:16px;
+.box{box-sizing:border-box;width:min(486px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fffefa;border:1px solid #d4d9cf;border-radius:16px;
   box-shadow:0 18px 50px rgba(25,46,40,.22);padding:22px 22px 18px}
 .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#203e32;color:#fffefa;margin-bottom:12px}
 .ico svg{width:22px;height:22px}
@@ -74,7 +76,7 @@ button:focus-visible{outline:3px solid #8fb39f;outline-offset:2px}
 
   function create(o) {
     if (gates.has(o.id)) { const g = gates.get(o.id); if (o.lock) g.lockAlso(o.lock); return g; }
-    const S = { phase: 'checking', loaded: 0, total: (o.sizeMB || 0) * 1e6, label: '', error: '', why: '', skip: false };
+    const S = { phase: 'checking', loaded: 0, total: (o.sizeMB || 0) * 1e6, label: '', error: '', why: '', skip: false, offering: false };
     const subs = new Set(), waiters = [];
     let sel = o.lock || '', host = null, sr = null, lastFocus = null, observer = null, autoClose = null;
     const set = p => { Object.assign(S, p); subs.forEach(fn => { try { fn(state()); } catch (e) { } }); paint(); relock(); };
@@ -200,7 +202,7 @@ button:focus-visible{outline:3px solid #8fb39f;outline-offset:2px}
         d.innerHTML = '<p class="muted">Looking for a saved copy of the AI marker.</p>';
         go.hidden = true; later.textContent = 'Close';
       } else {
-        t.textContent = `Download the AI marker${o.subject ? ' for ' + o.subject : ''}`;   // textContent: no markup
+        t.textContent = (S.offering ? 'Recommended: download the AI marker' : 'Download the AI marker') + (o.subject ? ' for ' + o.subject : '');   // textContent: no markup
         d.innerHTML = `<p>${esc(o.intro || 'Written answers here are marked by an AI that runs on your device. Download it once to start answering.')}</p>${facts}`;
         go.textContent = `Download (${o.sizeMB ? sizeOf(o.sizeMB) : 'once'})`; later.textContent = 'Not now';
       }
@@ -217,6 +219,7 @@ button:focus-visible{outline:3px solid #8fb39f;outline-offset:2px}
     function close() {
       clearTimeout(autoClose);
       if (host && host.isConnected) host.remove();
+      S.offering = false;
       if (open_()) {
         // back to the answer box the student touched, now open
         const box = lastFocus && lastFocus.isConnected ? lastFocus : null;
@@ -263,8 +266,21 @@ button:focus-visible{outline:3px solid #8fb39f;outline-offset:2px}
       }, () => set({ phase: why ? 'blocked' : 'missing', why }));
     }
 
+    // once a visit; always resolves, whatever the student chooses, and puts them back in their answer box
+    let offered = false;
+    function offer(box) {
+      if (offered || open_()) return Promise.resolve();
+      if (S.phase === 'checking') return new Promise(done => {
+        const off = g.on(s => { if (s.phase === 'checking') return; off(); done(!box || doc.activeElement === box ? offer(box) : undefined); });
+      });
+      if ((S.phase !== 'missing' && S.phase !== 'error') || (o.recommend && !o.recommend())) return Promise.resolve();
+      offered = S.offering = true;
+      return g.ensure().catch(() => { }).then(() => { if (box && box.isConnected) box.focus({ preventScroll: true }); });
+    }
+
     const g = {
       id: o.id,
+      offer,
       ready, state,
       allowed: open_,
       on(fn) { subs.add(fn); return () => subs.delete(fn); },

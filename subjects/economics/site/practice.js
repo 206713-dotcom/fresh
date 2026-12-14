@@ -198,7 +198,7 @@
     const prev = saved()[q.id];
     return `<div class="wq panel" data-wq="${esc(q.id)}"${prev?.fromPhoto ? ' data-from-photo' : ''}${needsAI(q) ? ' data-wq-ai' : ''}><div class="wq-top"><span class="tag">${esc(q.type || q.marks + '-mark')}</span><span class="code-chip">${esc(q.topic)} ${esc(q.topicName || '')}</span>${prev && prev.score != null ? `<span class="wq-last">Last mark: ${prev.score} / ${q.marks}</span>` : ''}</div>
       ${q.case ? `<div class="wq-case">${para(q.case)}</div>` : ''}<p class="wq-q">${i != null ? `<b>${i}.</b> ` : ''}${esc(q.q)}</p>${sourceHtml(q)}
-      <textarea rows="${q.marks >= 6 ? 8 : 4}" placeholder="Write your answer here…" aria-label="Your answer">${esc(prev ? prev.answer : '')}</textarea>
+      <textarea${q.sourceItems || q.calculation ? '' : ' data-ai-offer'} rows="${q.marks >= 6 ? 8 : 4}" placeholder="Write your answer here…" aria-label="Your answer">${esc(prev ? prev.answer : '')}</textarea>
       ${window.EconPhotoAnswer?.markup() || ''}
       <div class="wq-row">${window.SelfMark ? '<button type="button" class="btn small" data-wq-self>Mark it myself</button>' : ''}<button type="button" class="${window.SelfMark ? 'chip' : 'btn small'}" data-wq-mark>${needsAI(q) ? 'Mark with AI' : 'Mark it for me'}</button>${instantMarkTier(q.marks) && !prev?.fromPhoto ? '<button type="button" class="chip" data-wq-instant>Mark without AI</button>' : ''}<button type="button" class="chip" data-wq-scheme>Mark scheme</button><span class="wq-status" aria-live="polite"></span></div>
       <div class="wq-scheme" hidden><h5>Mark scheme</h5><div class="mark-scheme">${esc(q.scheme)}</div>${q.note ? `<p class="hm-note">${esc(q.note)}</p>` : ''}</div><div class="wq-result"></div>${modelAnswerAction(q.id)}</div>`;
@@ -328,6 +328,7 @@
       without: 'Mark it yourself with the mark scheme, or use Instant Examiner (Mark without AI) for 1-, 2-, 4- and 6-mark answers.',
       lock: LOCK,
       ready: first,
+      recommend: () => !instantSelected && !(device && device.verdict === 'warn'),
       blocked: () => state === 'unsupported' ? note : '',
       check: async () => { await first; return state === 'downloaded' || state === 'ready'; },
       download: report => new Promise((yes, no) => {
@@ -344,8 +345,11 @@
     // downloaded from the panel instead: the pop-up's lock opens too
     subs.add(s => { if ((s === 'ready' || s === 'downloaded') && !gate.ready()) gate.markReady(); });
   }
+  // recommended once a visit, as a written answer is started (a mock asks before its clock starts)
+  const offerAI = box => gate ? gate.offer(box) : Promise.resolve();
+  document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches('[data-ai-offer]')) setTimeout(offerAI, 0, e.target); });
   ownGate(); emit();
 
-  window.EconPractice = { panelHtml, mountPanel, cardHtml, sourceHtml, mark, resultHtml, wire, download, saved, saveAttempt, withMarker, checkPhotoTranscript, modelAnswerAction, usesInstantExaminer, unavailableInstant, state: () => state };
+  window.EconPractice = { panelHtml, mountPanel, offerAI, cardHtml, sourceHtml, mark, resultHtml, wire, download, saved, saveAttempt, withMarker, checkPhotoTranscript, modelAnswerAction, usesInstantExaminer, unavailableInstant, state: () => state };
 })();
 

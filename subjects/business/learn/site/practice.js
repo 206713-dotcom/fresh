@@ -316,10 +316,13 @@
     gate = window.FreshAIGate.create({
       id: 'business-marker', subject: 'Business', sizeMB: 639,
       note: 'It is Business’ own marker, trained on Cambridge 0264 answers.',
-      intro: 'Your answers are already marked instantly with the Cambridge rules. The local AI adds deeper feedback on knowledge, application, analysis and evaluation.',
+      intro: 'The AI reads your written answers and gives feedback on knowledge, application, analysis and evaluation. Without it, you can still use Instant marking or Mark it myself.',
       waiting: 'You can keep this open, or hide it and keep answering: Instant marking works meanwhile.',
+      // what is saved here, and whether this device can run it, are only known after the marker's own device check
+      ready: load().then(EC => EC.ai.checkDevice && EC.ai.checkDevice()),
       check: () => load().then(savedOnDevice, () => false),
-      blocked: () => { const A = ai(), st = A && A.state(); return st && st.errorKind === 'unsupported' ? String(st.error || 'The local AI isn’t available on this device.') : ''; },
+      recommend: () => (ai().device() || {}).verdict !== 'warn',   // short of memory: the panel still offers it, with its warning
+      blocked: () => { const A = ai(), st = A && A.state(), dev = A && A.device && A.device(); return dev && dev.verdict === 'no' && !dev.cached ? dev.reasons.join(' ') : st && st.errorKind === 'unsupported' ? String(st.error || 'The local AI isn’t available on this device.') : ''; },
       download: report => load().then(() => new Promise((yes, no) => {
         const A = ai(); let started = false;
         const watch = () => {
@@ -339,6 +342,17 @@
     });
     return gate;
   }
+  /* Starting a written answer: the AI is recommended once a visit if it is not on this device. If it is, it starts
+     while the student writes, so a saved AI marks the answer without being loaded by hand. */
+  let woken = false;
+  function offerAI(box) {
+    const g = bizGate(); if (!g) return Promise.resolve();
+    return g.offer(box).then(() => {
+      const A = ai(); if (woken || !A || A.isReady() || A.isLoading() || !savedOnDevice() || instantPreferred()) return;
+      woken = true; A.load({ auto: true });
+    });
+  }
+  document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches('[data-wq] textarea, [data-bt-answer]')) setTimeout(offerAI, 0, e.target); });   // after the browser has finished moving the focus
   function mountPanel(root) {
     paint(root); const f = () => paint(root); subs.add(f);
     load().then(() => {
@@ -1044,7 +1058,7 @@
   }
 
   window.BizPractice = {
-    panelHtml, mountPanel, setHtml, questionHtml, caseHtml, wire, qid, load, loadPaper1: p1LazyBank, loadPaper2: p2LazyBank,
+    panelHtml, mountPanel, offerAI, setHtml, questionHtml, caseHtml, wire, qid, load, loadPaper1: p1LazyBank, loadPaper2: p2LazyBank,
     payload, resultHtml,
     /* how the answer arrived (paste / typing speed) -> the AI-tool notice; it never changes a mark */
     writingCheck, recordInput, newProvenance, aiStyleScore, aiNoteText: AI_NOTE,

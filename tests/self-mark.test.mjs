@@ -68,3 +68,10 @@ test('a subject with its own AI: its files are pinned to one version, the page l
   // the worker borrows the photo reader's copy of the runtime: deleting that folder would stop this AI
   for (const f of ['ort/ort.min.mjs', 'ort/ort-wasm-simd-threaded.mjs', 'ort/ort-wasm-simd-threaded.wasm', 'transformers/transformers.min.js']) assert.ok(read('business/ocr-test/assets/vendor/' + f).length > 1000, f);
 });
+
+test('starting a written answer recommends the AI once a visit, and never locks the answer box', () => {
+  const root = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
+  assert.match(root('fresh-ai-gate.js'), /if \(offered \|\| open_\(\)\) return Promise\.resolve\(\);/);
+  for (const p of ['business/learn/site/practice.js', 'economics/site/practice.js', 'biology/site/app.js']) assert.match(read(p), /setTimeout\(offerAI, 0, e\.target\)/, p);
+  for (const p of ['business/learn/site/tools.js', 'biology/site/tools.js', 'economics/revision-lab.js']) assert.match(read(p), /offerAI\(\)/, p + ': a mock asks before its clock starts');
+});

@@ -1109,7 +1109,7 @@
         return;
       }
       const b = e.target.closest('[data-bt]'); if (!b || b.disabled) return; const a = b.dataset.bt;
-      if (a === 'start') { const d = readDraft(); if (d && d.examId !== b.dataset.id && !confirm('Start a new paper? The paper you have in progress will be discarded.')) return; start(b.dataset.id, d && d.examId === b.dataset.id ? d : null); }
+      if (a === 'start') { const d = readDraft(); if (d && d.examId !== b.dataset.id && !confirm('Start a new paper? The paper you have in progress will be discarded.')) return; const go = () => start(b.dataset.id, d && d.examId === b.dataset.id ? d : null), P = BP(); if (P && P.offerAI) P.offerAI().then(() => { if (alive()) go(); }); else go(); }   // the AI is recommended before the clock starts
       else if (a === 'resume') { const d = readDraft(); if (d) start(d.examId, d); }
       else if (a === 'discard') { if (confirm('Discard the paper in progress?')) { S.del('finance_exam_draft'); drawSelect(); } }
       else if (a === 'go') { const i = +b.dataset.i; if (i >= 0 && i < exam.questions.length) { cur = i; saveDraft(); drawActive(); scrollTo(0, 0); } }
