@@ -128,7 +128,7 @@
         else if (method === 1) {
           const nr = f.clamp(Math.round(Math.sqrt(k / 3)), 1, 10), nc = f.clamp(Math.round(k / nr), 1, 30);
           for (let a = 0; a < nc; a++) for (let b = 0; b < nr; b++) { const c = Math.floor((a + off) * 30 / nc), r = Math.floor((b + 0.5) * 10 / nr); S.push(P[c * 10 + r]); }
-          extra = ` Points at a regular interval: every ${trim(30 / nc, 1)} columns and every ${trim(10 / nr, 1)} rows. Quick, and spread evenly across the beach.`;
+          extra = ` Points at a regular interval, in a grid of ${nc} columns by ${nr} rows: quick, and spread evenly across the beach.`;
         } else {
           const share = [50, 30, 20], cnt = share.map(s => Math.round(s / 100 * k)); cnt[0] += k - cnt.reduce((a, b) => a + b, 0);
           [0, 1, 2].forEach(z => { S = S.concat(pickRandom(P.filter(p => p.z === z), cnt[z], rnd)); });
@@ -399,7 +399,7 @@
       f.rect(0, 0, 640, 340, { fill: C.land, stroke: 'none' });
       [[30, cy, cx, cy], [cx, cy, 610, cy], [cx, 24, cx, cy], [cx, cy, cx, 316]].forEach(s => f.line(s[0], s[1], s[2], s[3], { stroke: '#fff', 'stroke-width': 12 }));
       [[30, cy, cx, cy], [cx, cy, 610, cy], [cx, 24, cx, cy], [cx, cy, cx, 316]].forEach(s => f.line(s[0], s[1], s[2], s[3], { stroke: C.grey, 'stroke-width': 1 }));
-      const FL = [[40, cy - 8 - 120 * K / 2, cx - 14, cy - 8 - 120 * K / 2, 120], [cx + 14, cy - 8 - 90 * K / 2, 600, cy - 8 - 90 * K / 2, 90], [cx + 8 + 60 * K / 2, 34, cx + 8 + 60 * K / 2, cy - 14, 60], [cx + 8 + 30 * K / 2, cy + 14, cx + 8 + 30 * K / 2, 306, 30]];
+      const FL = [[40, cy - 8 - 120 * K / 2, cx - 14, cy - 8 - 120 * K / 2, 120], [cx + 26, cy - 8 - 90 * K / 2, 600, cy - 8 - 90 * K / 2, 90], [cx + 8 + 60 * K / 2, 34, cx + 8 + 60 * K / 2, cy - 30, 60], [cx + 8 + 30 * K / 2, cy + 14, cx + 8 + 30 * K / 2, 306, 30]];
       FL.forEach(([a, b, c, d, n]) => f.line(a, b, c, d, { stroke: C.warm, 'stroke-width': n * K, 'stroke-linecap': 'butt', opacity: 0.85 }));
       f.rect(cx - 9, cy - 9, 18, 18, { fill: C.ink, stroke: '#fff', 'stroke-width': 1.5 });
       f.label(150, cy + 6, 'High Street', { at: [150, cy + 26], al: 'middle', dot: false, d: '120 pedestrians in 10 minutes: the widest line, nearest the peak land value point.' });
@@ -595,15 +595,15 @@
       const st = f.path('', { fill: C.rock, stroke: C.rock2, 'stroke-width': 1.6 }), cal = f.g();
       f.text(330, 220, 'Long axis', { cls: 'sm mute', al: 'start' });
       const lenT = f.text(330, 256, '', { cls: 'lg b', al: 'start' }), clsT = f.text(330, 298, '', { cls: 'sm b', al: 'start' });
-      let seed = 3, cls = 4, len = 60, done = false;
+      let seed = 3, cls = 4, len = 60;
       const ch = f.choice({ l: 'Class', o: ['1', '2', '3', '4', '5', '6'], v: 0, on: i => {
-        if (done) return; done = true; const g = i + 1, d = Math.abs(g - cls);
+        const g = i + 1, d = Math.abs(g - cls);
         f.say(clsT, `Class ${cls}: ${NM[cls - 1]}`); f.set(clsT, ink(d === 0 ? C.good : d === 1 ? C.sun : C.bad));
         f.out(d === 0 ? `Right: class ${cls}, <b>${NM[cls - 1]}</b>.` : `This stone is class ${cls}, <b>${NM[cls - 1]}</b>; you chose ${g}. ${d === 1 ? 'Close: judging by eye is <b>subjective</b>, so two people may differ by a class.' : 'Look at how sharp the corners are compared with the chart.'} One person judging every stone keeps the results consistent.`);
       } });
       const unpress = () => ch.el.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', 'false'));
       const next = () => {
-        seed++; const r = f.rand(seed * 31); cls = 1 + Math.floor(r() * 6); len = 20 + Math.round(r() * 90); done = false;
+        seed++; const r = f.rand(seed * 31); cls = 1 + Math.floor(r() * 6); len = 20 + Math.round(r() * 90);
         f.set(st, { d: stoneD(170, 250, 44, cls, seed * 7, 1.32) });
         const bb = st.getBBox(), a = bb.x, b = bb.x + bb.width;
         f.clear(cal);
@@ -619,19 +619,19 @@
 
   /* ---------------- f2-6 Beaches ---------------- */
   G.def('p4-beach-profile', {
-    t: 'Measuring a beach profile', k: 'sim', h: 300,
+    t: 'Measuring a beach profile', k: 'sim', h: 236,
     c: 'Step up the beach section by section, with two ranging poles, a tape measure and a clinometer. The distances and angles are the lesson\'s table, drawn to scale.',
     draw(f) {
-      const C = f.C, SEC = [[6.0, 4], [8.0, 9], [5.0, 15], [4.0, -3], [7.0, 6]], K = 17, X0 = 64, BY = 240;
+      const C = f.C, SEC = [[6.0, 4], [8.0, 9], [5.0, 15], [4.0, -3], [7.0, 6]], K = 17, X0 = 64, BY = 176;
       const P = [[X0, BY]];
       SEC.forEach(([d, a]) => { const p = P[P.length - 1], r = a * Math.PI / 180; P.push([p[0] + d * Math.cos(r) * K, p[1] - d * Math.sin(r) * K]); });
       const end = P[5];
-      f.rect(0, 0, 640, 300, { fill: C.sky, stroke: 'none' });
-      f.poly([[end[0] + 4, end[1]], [end[0] + 12, 96], [end[0] + 30, 70], [640, 66], [640, 300], [end[0], 300]], { fill: C.rock, stroke: C.rock2, 'stroke-width': 1.2 });
-      f.poly([[0, BY + 22]].concat(P).concat([[end[0] + 4, end[1]], [end[0] + 4, 300], [0, 300]]), { fill: C.sand, stroke: 'none' });
+      f.rect(0, 0, 640, 236, { fill: C.sky, stroke: 'none' });
+      f.poly([[end[0] + 4, end[1]], [end[0] + 12, 40], [end[0] + 30, 20], [640, 16], [640, 236], [end[0], 236]], { fill: C.rock, stroke: C.rock2, 'stroke-width': 1.2 });
+      f.poly([[0, BY + 22]].concat(P).concat([[end[0] + 4, end[1]], [end[0] + 4, 236], [0, 236]]), { fill: C.sand, stroke: 'none' });
       f.rect(0, BY, X0, 60, { fill: C.sea, stroke: 'none', opacity: 0.85 });
-      f.text(8, 266, 'Sea', { cls: 'sm', al: 'start' });
-      f.text(624, 56, 'Cliff', { cls: 'sm mute', al: 'end' });
+      f.text(8, BY + 30, 'Sea', { cls: 'sm', al: 'start' });
+      f.text(630, 74, 'Cliff', { cls: 'sm halo', al: 'end' });
       const g = f.g();
       const tx = (i, s, up) => { const a = P[i - 1], b = P[i], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy), nx = dy / l, ny = -dx / l, o = up ? 16 : -20; f.text(mx + nx * o, my + ny * o + 5, s, { cls: up ? 'sm b halo' : 'sm halo', al: 'middle' }, g); };
       const go = s => {
@@ -798,7 +798,7 @@
         { n: 'Velocity', yl: 'Velocity (m/s)', xl: 'Distance downstream (km)', cl: 'Site', xlab: ['0.5', '2', '4', '6', '8'], cats: ['Site 1', 'Site 2', 'Site 3', 'Site 4', 'Site 5'], x: [0.5, 2, 4, 6, 8], y: [0.12, 0.18, 0.25, 0.22, 0.38], max: 0.4, tk: 0.1, dp: 1 },
         { n: 'Transport', yl: 'Shoppers', xl: 'How 40 shoppers travelled', cl: 'How 40 shoppers travelled', cats: ['Car', 'Bus', 'Walk', 'Cycle'], y: [18, 10, 8, 4], max: 20, tk: 5 },
         { n: 'Pebbles', yl: 'Pebble size (mm)', xl: 'Distance downstream (km)', cl: 'Site', cats: ['1', '2', '3', '4', '5', '6', '7', '8'], x: [1, 2, 3, 4, 5, 6, 7, 8], y: [92, 84, 75, 70, 60, 55, 47, 40], max: 100, tk: 20 },
-        { n: 'Pedestrians', yl: 'Pedestrians in 10 minutes', xl: 'Time of day', cl: 'Time of day', cats: ['8.00', '10.00', '12.00', '14.00', '16.00', '18.00'], x: [8, 10, 12, 14, 16, 18], y: [40, 65, 110, 90, 75, 95], max: 120, tk: 30 }
+        { n: 'Pedestrians', yl: 'Pedestrians in 10 minutes', xl: 'Time of day', cl: 'Time of day', cats: ['8.00', '10.00', '12.00', '14.00', '16.00', '18.00'], x: [8, 10, 12, 14, 16, 18], lo: 7, hi: 19, y: [40, 65, 110, 90, 75, 95], max: 120, tk: 30 }
       ];
       const V = [
         [[2, 'Change along a distance: a <b>line graph</b> against distance downstream shows how velocity changes along the river.'], [2, 'A <b>bar graph</b> of the velocity at each site is a good choice too.'], [0, 'A pie chart shows parts of a whole. Velocities at five sites do not add up to anything, so the slices mean nothing.'], [1, 'Possible: it shows whether velocity is related to distance, but five points is a small sample for a relationship.']],
@@ -829,7 +829,7 @@
         } else {
           const Y = axes(d, numeric);
           let X;
-          if (numeric) { const lo = 0, hi = Math.max(...xs) * 1.08; X = v => X0 + 20 + (X1 - X0 - 30) * (v - lo) / (hi - lo); xs.forEach((v, i) => { f.line(X(v), Y0, X(v), Y0 + 4, {}, g); f.text(X(v), Y0 + 20, (d.xlab || d.cats)[i], { cls: 'sm mute', al: 'middle' }, g); }); }
+          if (numeric) { const lo = d.lo || 0, hi = d.hi || Math.max(...xs) * 1.08; X = v => X0 + 20 + (X1 - X0 - 30) * (v - lo) / (hi - lo); xs.forEach((v, i) => { f.line(X(v), Y0, X(v), Y0 + 4, {}, g); f.text(X(v), Y0 + 20, (d.xlab || d.cats)[i], { cls: 'sm mute', al: 'middle' }, g); }); }
           else { const step = (X1 - X0) / d.y.length; X = (v, i) => X0 + step * (i + 0.5); d.cats.forEach((c, i) => f.text(X(0, i), Y0 + 20, c, { cls: 'sm mute', al: 'middle' }, g)); }
           const P = d.y.map((v, i) => [numeric ? X(xs[i]) : X(0, i), Y(v)]);
           if (tech === 1) { const bw = (X1 - X0) / d.y.length * 0.56; P.forEach(p => f.rect(p[0] - bw / 2, p[1], bw, Y0 - p[1], { fill: C.teal, stroke: 'none', opacity: 0.85 }, g)); }

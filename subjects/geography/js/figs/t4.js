@@ -638,7 +638,7 @@
       function upd() {
         cx = EX + d * K; sT = Math.hypot(d, 10) / vS;
         city.setAttribute('transform', `translate(${cx.toFixed(1)} ${Y + 18})`);
-        f.set(cName, { x: cx, y: Y - 30 }); f.set(cDist, { x: cx, y: Y + 40 }); f.say(cDist, d + ' km');
+        f.set(cName, { x: cx, y: Y - 30 }); f.set(cDist, { x: Math.min(cx, f.W - 40), y: Y + 40 }); f.say(cDist, d + ' km');
         f.set(link, { x2: cx - 20 });
         const xa = TS(AL), xs = TS(sT), w = sT - AL;
         f.set(mA, { x1: xa, x2: xa }); f.set(mS, { x1: xs, x2: xs });
