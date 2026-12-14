@@ -10,6 +10,7 @@ The main reason was a fall in death rates, first in today’s HICs and then, aft
 The **rate** of growth peaked in the 1960s and has fallen since, as birth rates have dropped in most countries. The world still adds tens of millions of people each year because so many people are of child-bearing age (population momentum).
 Growth is uneven. Today it is fastest in sub-Saharan Africa and parts of South and West Asia, mainly LICs and lower MICs. Many HICs (Japan, Italy, South Korea) and some MICs and former communist countries in Eastern Europe have stopped growing or are declining. In 2023 the UN estimated that India had overtaken China as the most populous country.
 The UN projects that the world’s population will keep growing more slowly and level off at around 10 billion later this century. Projections are estimates and depend on how fast fertility falls.
+!fig t6-world-growth
 !def Population growth rate | The percentage change in a population over a year, from natural increase and net migration together.
 !def Population explosion | The very rapid rise in world population in the 20th century, caused mainly by falling death rates.
 !def Population momentum | The tendency of a population to keep growing for decades after fertility falls, because a large share of people are young and will have children.
@@ -17,8 +18,10 @@ The UN projects that the world’s population will keep growing more slowly and 
 ## Why a country’s population grows or declines
 A country’s population changes in two ways: by **natural change** (births minus deaths) and by **net migration** (immigrants minus emigrants).
 Population change = (births − deaths) + (immigrants − emigrants).
+!fig t6-natural-increase
 Birth rates and fertility are high where children are needed to work on farms or to care for parents in old age, where infant mortality is high (so parents have more children in case some die), where contraception is hard to get, where girls marry young and leave school early, and where religion or culture values large families.
 Birth rates and fertility fall as countries develop: more girls stay in education and women work outside the home, contraception becomes available, infant mortality falls, people move to cities where children cost more to raise, and pensions replace children as support in old age.
+!fig t6-fertility
 Death rates fall with better nutrition, clean water, sanitation, vaccination, healthcare and education about hygiene. Death rates can rise again in an ageing population, or through war, famine, epidemics (such as HIV/AIDS in southern Africa in the 1990s and 2000s) or natural disasters.
 A population grows when natural increase plus net migration is positive. It declines when deaths exceed births (natural decrease) and this is not made up by immigration, as in Japan, or when large numbers emigrate, as in several Eastern European countries.
 !def Birth rate | The number of live births per 1,000 people in a year.
@@ -48,6 +51,7 @@ The DTM shows how birth rate, death rate and total population change over time a
 **Stage 3 (late expanding):** the birth rate falls quickly; the death rate keeps falling but more slowly. The population still grows, but more slowly. Causes: contraception, women in education and work, lower infant mortality, urbanisation. Examples include India and Bangladesh.
 **Stage 4 (low fluctuating):** birth and death rates are both low; the population is large and stable, with slow or no growth. Examples include the USA and the UK.
 **Stage 5 (declining):** the birth rate falls below the death rate, so the population declines and ages. This stage was added later. Examples include Japan, Italy and Germany (without immigration).
+!fig t6-dtm
 Strengths: it is simple and easy to understand; it fits the history of many HICs well; it allows countries to be compared; it can help governments predict and plan for change (for example for schools or pensions); it was flexible enough to have stage 5 added.
 Limitations: it is based on European and North American experience, so may not fit LICs; it ignores migration; it gives no time scale (some countries passed through stages much faster, often helped by imported medicine); it does not allow for policies such as China’s one-child policy, or for events such as war, pandemics or HIV/AIDS that raise death rates; it assumes all countries will follow the same path and reach stage 4.
 !def Demographic transition model | A model showing how birth rate, death rate and total population change through five stages as a country develops.
@@ -64,6 +68,7 @@ M: Give two limitations of the demographic transition model. :: It is based on t
 A population structure is the make-up of a population by age and sex. It is shown by a **population pyramid**: a bar chart with age groups (usually five years) up the middle, males on the left and females on the right, as numbers or percentages.
 **Natural increase** shapes the pyramid. A high birth rate gives a wide base; a high death rate makes the sides slope in quickly and the top narrow. As birth rates fall, the base narrows; as life expectancy rises, the top widens. So pyramids change from a wide-based triangle (LICs, DTM stage 2) to a more even, column-like shape (HICs, DTM stage 4) and then to a narrower base than middle (stage 5).
 **Net migration** also shapes it. Most migrants are young adults, often men, so a country or city that receives many migrants has bulges in the working-age groups (the Gulf states have far more men than women aged 20 to 50). A country losing many migrants has gaps in those age groups, and often more older people and children left behind.
+!fig t6-pyramid-builder
 Other factors leave marks too: wars (missing men of fighting age), baby booms, famines and policies such as China’s one-child policy (a narrower base and more boys than girls).
 !def Population structure | The number or percentage of males and females in each age group of a population.
 !def Population pyramid | A bar graph showing the population structure of a place by age group and sex.
@@ -76,6 +81,7 @@ Impacts of a youthful population: the government must spend heavily on schools, 
 An **ageing population** has a large share of people aged 65 and over and a narrow base. Causes: low birth and fertility rates (contraception, women’s careers, the high cost of children) and high life expectancy (good healthcare, diet and living conditions). It is typical of HICs such as Japan, Italy and Germany, and increasingly of MICs such as China.
 Impacts of an ageing population: more spending on pensions, healthcare and care homes; fewer workers paying tax, so taxes may rise or the retirement age goes up; labour shortages, which may need immigrant workers; schools close in some areas. But older people may care for grandchildren, volunteer and spend savings (the “grey pound”), and new jobs appear in care and health services.
 The **dependency ratio** compares dependants with people of working age. Both youthful and ageing populations have a high dependency ratio, so a smaller working population must support more people.
+!fig t6-two-pyramids
 Evaluation: the impacts depend on the country’s wealth and planning. An HIC can fund pensions and care more easily than an MIC that has aged before it has become rich. A youthful population is a burden only if jobs and education do not keep up; with investment it can drive development. Measures such as raising the retirement age, encouraging immigration or pro-natalist policies can reduce the problems of ageing, but each has costs and some are unpopular.
 !def Youthful population | A population with a high percentage of people aged under 15.
 !def Ageing population | A population in which the percentage of people aged 65 and over is rising.
@@ -96,6 +102,7 @@ An **economic migrant** chooses to move to another country to find work or bette
 A **refugee** has been forced to leave their country because of a well-founded fear of persecution (for their race, religion, nationality, political opinion or membership of a social group), or because of war or violence, and cannot safely return. Refugees are protected by international law (the 1951 Refugee Convention) and must not be sent back to danger.
 An **asylum seeker** has left their country and applied for protection as a refugee in another country, but their claim has not yet been decided. If it is accepted they become a refugee; if not they may be returned.
 Migration can be **voluntary** (choosing to move, like most economic migrants) or **forced** (having to move, like refugees). People forced from their homes who stay inside their own country are internally displaced people, not international migrants.
+!fig t6-migrant-types
 !def International migration | Moving from one country to live in another, usually for at least a year.
 !def Economic migrant | A person who moves voluntarily to another country to find work or a better standard of living.
 !def Refugee | A person forced to flee their country because of persecution, war or violence, who cannot safely return.
@@ -110,6 +117,7 @@ Social: push factors include poor schools, healthcare and housing, and discrimin
 Political: push factors include war, persecution and lack of freedom; pull factors include peace, safety, democracy and laws that protect human rights.
 Environmental: push factors include drought, floods, natural hazards, crop failure and the effects of climate change; pull factors include a safer, more pleasant environment.
 Migration is also affected by **intervening obstacles** (distance, cost, borders, visas, language) and helped by links such as a shared language, former colonial ties and migrant networks.
+!fig t6-push-pull
 !def Push factor | Something that makes people want or need to leave the place where they live.
 !def Pull factor | Something that attracts people to move to a place.
 !def Intervening obstacle | Something that makes migration harder, such as distance, cost, borders or immigration laws.
@@ -119,6 +127,7 @@ Migration is also affected by **intervening obstacles** (distance, cost, borders
 **On the country of origin:** positive: **remittances** (money sent home) raise family incomes and pay for food, school and housing; less unemployment and pressure on services; migrants may return with new skills and savings. Negative: loss of young, often skilled workers (**brain drain**), such as doctors and nurses; an older population left behind; farms short of labour; families split apart.
 **On the destination country:** positive: fills labour shortages, often in jobs locals do not want (farming, construction, care work); migrants pay tax and spend money; young migrants offset an ageing population; cultural diversity. Negative: pressure on housing, schools and health services in some areas; wages may be held down in some low-paid jobs; tension and discrimination; some money leaves the country as remittances.
 Impacts are social, economic and environmental, at a range of scales, and differ for different groups: employers may gain while some low-paid local workers feel they lose.
+!fig t6-migration-impacts
 !def Remittances | Money sent home by migrants to their families in their country of origin.
 !def Brain drain | The loss of educated and skilled people from a country through emigration.
 !def Country of origin | The country a migrant leaves.

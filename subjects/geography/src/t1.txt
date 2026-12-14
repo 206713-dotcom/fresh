@@ -8,6 +8,7 @@ A **drainage basin** is the area of land drained by a river and its tributaries.
 A river begins at its **source** (often a spring, marsh or melting glacier in high land) and ends at its **mouth**, where it flows into the sea, a lake or a larger river. A **tributary** is a smaller stream that joins a larger river, and the point where they meet is a **confluence**.
 !fig t1-drainage-basin
 The **long profile** shows how the height of the river bed changes from source to mouth. It is usually **concave**: steep in the upper course, gentler in the middle course and almost flat in the lower course.
+!fig t1-long-profile
 The **channel** is the trough the river flows in, made of the **bed** and the **banks**. It is measured by its **width** (bank to bank at the water surface) and its **depth** (water surface to bed, usually averaged across the channel). Cross-sectional area = width × mean depth.
 The **wetted perimeter** is the length of bed and banks in contact with the water in a cross-section. The more water touches the channel, the more friction slows the river down.
 **Speed of flow (velocity)** is how fast the water moves, in metres per second (m/s). **Discharge** is the volume of water passing a point each second, in cubic metres per second (m³/s, or cumecs): discharge = cross-sectional area × velocity.
@@ -28,6 +29,7 @@ The Bradshaw model shows how the characteristics of a river are expected to chan
 **Increase downstream:** discharge, occupied channel width, channel depth, average velocity and load quantity (the amount of material carried).
 **Decrease downstream:** load particle size, channel bed roughness and slope gradient.
 Velocity increases even though the gradient falls. Downstream the channel is wider, deeper and smoother, so a smaller proportion of the water touches the bed and banks and less energy is lost to friction. Tributaries also add more water. Particles get smaller and rounder downstream because of attrition and abrasion.
+!fig t1-bradshaw
 **Strengths:** it is a simple summary of the general pattern, and gives clear hypotheses to test with fieldwork data. **Limitations:** it is a generalisation. Real rivers vary with local geology, tributaries, waterfalls, dams, channel straightening and the weather on the day, so measurements at single sites often do not fit it exactly.
 !def Bradshaw model | A model showing how river characteristics (such as discharge, width, depth, velocity, load and gradient) change from source to mouth.
 !def Load | The material (rock, sediment and dissolved minerals) carried by a river.
@@ -52,6 +54,7 @@ A drainage basin is an **open system** within the water cycle: water enters and 
 **Infiltration** is water soaking into the soil from the surface. **Percolation** is water moving down from the soil into the rock beneath. If the ground is saturated or impermeable, water runs across the surface as **overland flow** (surface runoff), the fastest way to reach the river.
 **Throughflow** is water moving sideways through the soil towards the river. **Groundwater flow** is the very slow movement of water through permeable rock. **Channel flow** is water flowing in the river itself.
 **Evaporation** is water changing from liquid to vapour from surfaces such as lakes, puddles and wet leaves. **Transpiration** is water lost as vapour from the pores (stomata) of plant leaves. Together they are **evapotranspiration**.
+!fig t1-basin-system
 !def Precipitation | Moisture that falls from the atmosphere: rain, snow, sleet or hail.
 !def Interception | Precipitation caught by vegetation before it reaches the ground.
 !def Infiltration | The movement of water from the surface into the soil.
@@ -66,6 +69,7 @@ A drainage basin is an **open system** within the water cycle: water enters and 
 
 ## Erosion, transportation and deposition in a river
 **Erosion** is the wearing away of the bed and banks. **Hydraulic action**: the sheer force of the water hits the banks and forces air and water into cracks, loosening rock. **Abrasion**: rocks carried by the river scrape and grind against the bed and banks. **Attrition**: rocks carried by the river knock into each other and break into smaller, rounder pieces. **Solution** (corrosion): slightly acidic river water dissolves soluble rocks such as limestone and chalk.
+!fig t1-erosion-processes
 In the upper course the river erodes mainly downwards (**vertical erosion**); in the middle and lower courses it erodes more sideways (**lateral erosion**).
 **Transportation** is how the river carries its load. **Traction**: large boulders roll along the bed. **Saltation**: smaller pebbles and sand bounce along the bed. **Suspension**: fine particles such as silt and clay are carried in the water, making it look muddy. **Solution**: dissolved minerals are carried in the water.
 !fig t1-river-transport
@@ -92,11 +96,15 @@ M: Explain why overland flow is more likely when the ground is saturated. :: Sat
 **Potholes** are round hollows in a rocky river bed. Pebbles are trapped in a small dip and swirled round by eddies in the current, drilling the hollow deeper and wider by abrasion.
 **Waterfalls** form where a band of hard (resistant) rock lies over soft (less resistant) rock. The soft rock is eroded faster, so a step forms. Water falls over it and erodes a deep **plunge pool** at the bottom by hydraulic action and abrasion. The soft rock behind is undercut, leaving an overhang of hard rock that collapses. The rocks fall into the plunge pool, and the waterfall retreats upstream.
 **Gorges** are steep-sided, narrow valleys. As a waterfall retreats upstream over time, it leaves a gorge in front of it.
+!fig t1-waterfall
 **Rapids** are fast, turbulent stretches of shallow water over a rocky bed. They form where bands of hard and soft rock alternate across the bed; the soft rock is eroded faster, leaving a series of small steps.
 **Meanders** are bends in the river in the middle and lower course. The fastest flow swings to the outside of the bend, where it erodes the bank by hydraulic action and abrasion to form a steep **river cliff**. On the inside of the bend the water is slower and shallower, so it deposits sediment to form a gently sloping **slip-off slope** (point bar). Over time the meander migrates sideways and downstream.
+!fig t1-meander-section
 **Oxbow lakes** form when erosion on the outside of two bends narrows the neck of a meander. During a flood the river cuts through the neck, taking the shortest route. Deposition seals off the old bend, leaving a horseshoe-shaped lake, which slowly dries out.
+!fig t1-oxbow-lake
 **Floodplains** are wide, flat areas of land either side of the river in the lower course. When the river floods, it spreads out, slows down and deposits silt (alluvium). Migrating meanders also widen the valley floor by lateral erosion.
 **Levées** are natural raised banks along the river. When the river floods, it loses energy as soon as it leaves the channel, so the coarsest, heaviest material is dropped first, next to the channel. Finer silt is carried further across the floodplain. Repeated floods build the banks up.
+!fig t1-levees
 **Deltas** form at the mouth where a river carries a large load into a sea or lake that has weak currents and small tides. The river slows down and deposits its load faster than it is removed, building new land. The river splits into smaller channels called **distributaries**. Deltas may be arcuate (fan-shaped), bird’s-foot or cuspate.
 !def Interlocking spurs | Ridges of higher land that the river winds around in its upper course, which fit together like a zip.
 !def Pothole | A circular hollow in a rocky river bed, drilled by pebbles swirled by eddies.
@@ -150,6 +158,7 @@ Impacts can be **short term** (deaths, rescue, loss of power) or **long term** (
 ## Managing river flooding: an evaluation
 **Hard engineering** uses built structures to control the river. **Dams and reservoirs** store water and release it slowly; they can also supply water and hydroelectric power, but they are very expensive, flood land and homes behind them, and trap sediment so the river downstream erodes more. **Levées and embankments** raise the banks so the channel holds more water; they protect the land behind them, but if they are overtopped or break, the flooding can be worse. **Channel straightening and dredging** deepen the channel and move water away quickly; this protects the place itself but can move the flood downstream and harms habitats. **Flood relief channels** divert water away from a town in times of flood; they work well but are costly to build.
 **Soft engineering** works with natural processes. **Afforestation** (planting trees) increases interception and infiltration and lengthens lag time; it is cheap and good for wildlife, but takes years to grow. **Floodplain zoning** keeps homes and important buildings off land most at risk, using it for parks and farmland; it is cheap and lowers losses, but is hard where land is scarce and does not help buildings already there. **Wetland and river restoration** lets the river meander and flood areas set aside to store water; it is cheap and good for wildlife, but farmland is lost.
+!fig t1-flood-management
 **Prediction and preparation:** **flood forecasts and warnings** (using rainfall data and river gauges) give people time to move belongings and leave; they save lives cheaply, but need communication systems and people must act on them. **Flood-proofing buildings** (raised floors, electrics placed high, flood doors) reduces damage, but costs householders money.
 **Sustainable** strategies meet people’s needs now without damaging the environment or the needs of future generations. Afforestation, wetland restoration, floodplain zoning and warnings are usually more sustainable than hard engineering: they cost less to maintain, work with the river’s natural processes, help wildlife and do not move the problem elsewhere. Most places use a mixture of hard and soft strategies.
 !def Hard engineering | Using artificial structures, such as dams and levées, to control rivers.
@@ -164,6 +173,7 @@ Impacts can be **short term** (deaths, rescue, loss of power) or **long term** (
 **Farming**: fertilisers (nitrates and phosphates), pesticides and animal waste wash off fields into rivers.
 **Mining** releases sediment and toxic metals, and can cause acid mine drainage.
 **Solid waste** such as plastics and household rubbish is dumped in or beside rivers where waste collection is poor. Runoff from roads carries oil and other chemicals. Some cultural and religious practices, such as leaving cremation remains or offerings in a river, add further waste.
+!fig t1-pollution-sources
 !def Pollution | Harmful substances added to the environment by people.
 !def Effluent | Liquid waste or sewage discharged into a river or the sea.
 !def Thermal pollution | Raising the temperature of river water by releasing warm water, for example from power stations.
@@ -172,6 +182,7 @@ Impacts can be **short term** (deaths, rescue, loss of power) or **long term** (
 **On people:** waterborne diseases such as cholera, typhoid and dysentery spread where people drink or wash in polluted water. Toxic metals build up in fish and in people who eat them, causing illness. Clean drinking water costs more to treat.
 **On the economy:** fishing catches fall; tourism and recreation decline; industries and farms that need clean water must pay to treat it; rubbish blocks drains, making floods worse.
 **On the environment:** fertilisers and sewage cause **eutrophication**: nutrients make algae grow rapidly (an algal bloom), blocking light; when the algae die, bacteria decompose them and use up the oxygen, so fish and other animals die. Toxic chemicals kill wildlife or build up through food chains (**bioaccumulation**). Biodiversity falls, and the river may smell and look unpleasant.
+!fig t1-eutrophication
 !def Eutrophication | Excess nutrients in water cause rapid algal growth; decomposition of the dead algae uses up oxygen, so fish and other animals die.
 !def Bioaccumulation | The build-up of a toxic substance, such as mercury, in living things, increasing up the food chain.
 !def Waterborne disease | A disease spread by drinking or using contaminated water, such as cholera.
