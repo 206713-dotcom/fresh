@@ -15,13 +15,13 @@ GEO.cases['tnc-thailand-toyota'] = {
       h: 'The impacts of globalisation',
       items: [
         { t: '<b>Investment:</b> the OECD says foreign direct investment (FDI) and joining global value chains have been key to Thailand’s development; the stock of inward FDI reached about 50% of GDP by 2017.', s: [5] },
-        { t: '<b>Japanese investment:</b> Japan has long been the largest source of FDI. Oxford Business Group reported a 30–40% share each year in the decade to 2013, and 44% in the first three quarters of 2013.', s: [6] },
+        { t: '<b>Japanese investment:</b> Japan has long been the largest source of FDI. Oxford Business Group reported a 30–40% share each year in the decade to 2012, and 44% in the first three quarters of 2013.', s: [6] },
         { t: '<b>“Detroit of Asia”:</b> car making grew from the 1960s, and exports averaged 53% of all vehicles made in Thailand between 2007 and 2023 (SMMT), so the industry earns foreign currency.', s: [8] },
         { t: '<b>Supplier cluster:</b> in 2022 the Thailand Automotive Institute counted 525 first-tier parts suppliers and 1,760 second- and lower-tier suppliers, about 70% of the lower-tier firms Thai-owned. This multiplier effect spreads jobs beyond the car plants.', s: [7] },
         { t: '<b>Risk from global supply chains:</b> in the 2011 floods, flooded parts makers stopped Toyota’s Thai plants for about six weeks, and Toyota announced vehicle production adjustments outside Thailand because of the floods.', s: [3, 19, 4] },
         { t: '<b>Competition and closures:</b> cheap imports, including Chinese electric vehicles that enter tariff-free under the China–ASEAN trade agreement, hit Thai factories. Factory closures rose about 40% between July 2023 and June 2024 (Department of Industrial Works) and more than 50,000 workers lost their jobs; Subaru planned to stop assembly in Thailand by the end of 2024 and Suzuki by the end of 2025.', s: [10, 18] },
         { t: '<b>Falling output:</b> the Federation of Thai Industries reported that car production fell about 20% in 2024, from 1.83 million to 1.47 million, a four-year low, owing to weaker home sales and exports.', s: [9] },
-        { t: '<b>Government response:</b> the Board of Investment promotes Thailand as an electric-vehicle hub, with a target for EVs to be 30% of car production by 2030.', s: [16] }
+        { t: '<b>Government response:</b> the Board of Investment promotes Thailand as an electric-vehicle hub, with a “30@30” target: zero-emission vehicles to be at least 30% of the country’s vehicle production by 2030.', s: [16] }
       ]
     },
     {
@@ -67,7 +67,7 @@ GEO.cases['tnc-thailand-toyota'] = {
     { t: 'OECD Investment Policy Reviews: Thailand 2020', org: 'OECD', url: 'https://www.oecd.org/en/publications/oecd-investment-policy-reviews-thailand-2020_c4eeee1c-en/full-report/component-6.html', date: '2021' },
     { t: 'Thailand 2014: Trade & Investment', org: 'Oxford Business Group', url: 'https://www.oxfordbusinessgroup.com/thailand-2014/trade-investment', date: '2014' },
     { t: 'Thai Automotive Industry Facts and Figures 2022', org: 'Thailand Automotive Institute', url: 'https://data.thaiauto.or.th/images/PDF/Navigator/Thai_Automotive_Industry-Facts_and_Figures_2022.pdf', date: '2022' },
-    { t: 'Thailand Automotive Market Report', org: 'SMMT', url: 'https://www.smmt.co.uk/wp-content/uploads/2025/05/SMMT-Thailand-Automotive-Market-Report.pdf', date: '2025-05' },
+    { t: 'Thailand Automotive Market Report', org: 'SMMT', url: 'https://www.smmt.co.uk/wp-content/uploads/2025/05/SMMT-Thailand-Automotive-Market-Report.pdf', date: '2025' },
     { t: 'Thailand’s car production in 2024 drops to four-year low', org: 'VnExpress International', url: 'https://e.vnexpress.net/news/business/economy/thailand-s-car-production-in-2024-drops-to-four-year-low-4846419.html', date: '2025-01' },
     { t: 'Thai economy faces upheaval due to factory closures', org: 'The Star (Bloomberg)', url: 'https://thestar.com.my/business/business-news/2024/07/16/thai-economy-faces-upheaval-due-to-factory-closures', date: '2024-07' },
     { t: 'Toyota college in Chachoengsao offers students new opportunities in automotive field', org: 'The Nation (Thailand)', url: 'https://www.nationthailand.com/thailand/general/40030810', date: '2023' },
@@ -75,7 +75,7 @@ GEO.cases['tnc-thailand-toyota'] = {
     { t: 'ยอดขายรถยนต์ในไทยปี 2567 รวม 572,675 คัน TOYOTA ขายได้ 220,356 คัน (Thai car sales in 2024: 572,675; Toyota sold 220,356)', org: 'car250.com', url: 'https://www.car250.com/sale-th-2567-1.html', date: '2025-01' },
     { t: 'Toyota forecasts 3% growth in Thailand’s 2024 auto sales, eyes 34.6% market share', org: 'The Nation (Thailand)', url: 'https://nationthailand.com/business/automobile/40035263', date: '2024-01' },
     { t: 'Thairath Online (auto news: Toyota exports, January–July 2026)', org: 'Thairath Online', url: 'https://en.thairath.co.th/news/auto/2956537', date: '2026-08' },
-    { t: 'Thailand Investment Review, May 2024', org: 'Thailand Board of Investment', url: 'https://www.boi.go.th/upload/ejournal/2024/Issue2/May/TIR_Newsletter_May2024.pdf', date: '2024-05' },
+    { t: 'BOI press release 119/2566 (electric vehicle measures)', org: 'Thailand Board of Investment', url: 'https://www.boi.go.th/upload/content/PR119_2566EN.pdf', date: '2023' },
     { t: 'Toyota expands in Vietnam while Thailand remains key production base', org: 'The Nation (Thailand)', url: 'https://www.nationthailand.com/business/automobile/40070517', date: '' },
     { t: 'On a quest for global domination, Chinese EV makers are upending Thailand’s auto industry', org: 'AP (via AOL)', url: 'https://www.aol.com/news/quest-global-domination-chinese-ev-160128389.html', date: '2024' },
     { t: 'Nov. 25, 2011 (news release on the floods in Thailand)', org: 'Toyota Motor Corporation', url: 'https://global.toyota/detail/174331', date: '2011-11' },
