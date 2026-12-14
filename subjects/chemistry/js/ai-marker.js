@@ -155,6 +155,8 @@
     const m = /^\W*(yes|no|true|false)\b/i.exec(s) || /\b(yes|no|true|false)\b/i.exec(s);
     return m ? /^(yes|true)$/i.test(m[1]) : null;
   }
+  // flags a subject's own AI (reader.whole) settles by reading the answer; a blank, copied or cheating one never reaches it
+  const readsIt = (R, flag, answer) => !!(R && R.whole) && !TRICK.test(answer) && (flag === 'short' || flag === 'offtopic' || flag === 'list');
   const later = (ms, fn) => setTimeout(fn, Math.max(0, ms));
   function deadlineError() { return Object.assign(new Error('The local AI took too long'), { name: 'TimeoutError' }); }
   // ask the AI about each point in order; stop when the question's marks are reached
@@ -169,7 +171,7 @@
     try {
       for (const it of list) {
         if (need != null && yes >= need) break;
-        const r = await Promise.race([Promise.resolve().then(() => complete(R.promptFor(question, answer, it.point), { max_tokens: 3, stop: ['"', '}', '\n'], logprobs: 10, signal: ac && ac.signal })), stop]);
+        const r = await Promise.race([Promise.resolve().then(() => complete(R.promptFor(R.whole ? plain(question) : question, answer, it.point, R.whole && o.all ? o.all.map(plain) : null, it.i), { max_tokens: 3, stop: ['"', '}', '\n'], logprobs: 10, signal: ac && ac.signal })), stop]);
         const py = r && typeof r === 'object' ? R.pYes(r.top) : null;   // the calibrated reading when the engine gives probabilities
         const v = py != null ? py >= (R.yesAt || YES_AT) : readVerdict(r && typeof r === 'object' && 'text' in r ? r.text : r);
         if (v !== null) readable++;
@@ -195,18 +197,21 @@
     o = o || {}; const t0 = Date.now(), base = instant(q, answer);
     const points = q.p.map((p, i) => ({ text: p[0], hit: base.hits[i], by: ZERO.has(base.flag) ? 'rules' : 'keywords', asked: false }));
     const done = (via, reason) => ({ score: Math.min(q.k, count(points.map(p => p.hit))), max: q.k, via, reason: reason || '', flag: base.flag, points, ms: Date.now() - t0, aiReady: typeof o.complete === 'function' });
-    if (ZERO.has(base.flag)) return done('rules', base.reason);
-    if (base.flag) return done('keywords', base.reason);
+    const reads = o.reader && typeof o.complete === 'function' && readsIt(o.reader, base.flag, answer);   // the subject's own AI reads short and odd answers too
+    if (ZERO.has(base.flag) && !reads) return done('rules', base.reason);
+    if (base.flag && !reads) return done('keywords', base.reason);
     /* The AI marker (o.reader): it decides every point, key-word ones too, so an answer that has the
        key words but says the wrong thing ("the particles get bigger, so the balloon expands") does not keep the mark.
        Measured with the real model on 28 points: 27 agreed with the examiner. Every point is asked, so each one shows
        what the AI decided. */
     if (o.reader && typeof o.complete === 'function') {
       try {
-        const r = await askPoints(q.q, answer, q.p.map((p, i) => ({ i, point: p[0] })), o.complete, o, null);
+        const r = await askPoints(q.q, answer, q.p.map((p, i) => ({ i, point: p[0] })), o.complete, Object.assign({ all: q.p.map(p => p[0]) }, o), null);
         r.out.forEach((v, i) => { points[i].asked = true; points[i].by = 'ai'; points[i].hit = v; });
+        if (reads) base.flag = null;
         return done('ai', '');
       } catch (e) {
+        if (ZERO.has(base.flag)) return done('rules', base.reason);
         points.forEach((p, i) => { p.hit = base.hits[i]; p.by = 'keywords'; p.asked = false; });
         return done('keywords', failReason(e));
       }
@@ -239,12 +244,12 @@
     const points = ps.map(p => ({ text: p, hit: false, by: 'rules', asked: false }));
     const out = (via, reason) => ({ got: count(points.map(p => p.hit)), n: ps.length, via, reason: reason || '', points });
     const flag = flagOf(q, answer);
-    if (ZERO.has(flag)) return out('rules', RULE[flag]);
+    if (ZERO.has(flag) && !(typeof o.complete === 'function' && readsIt(o.reader, flag, answer))) return out('rules', RULE[flag]);
     if (flag === 'trick') return out('rules', 'Your answer talks to the marker instead of answering, so it was not marked.');
     if (typeof o.complete !== 'function') return out('none', o.why || 'The Chemistry AI is not downloaded on this device.');
     const ans = new Set(content(answer)), list = ps.map((p, i) => ({ i, point: p })).filter(it => mentions(it.point, '', ans));
     try {
-      const r = await askPoints(question, answer, list, o.complete, o, null);
+      const whole = !!(o.reader && o.reader.whole), r = await askPoints(question, answer, whole ? ps.map((p, i) => ({ i, point: p })) : list, o.complete, Object.assign({ all: ps }, o), null);
       r.out.forEach((v, i) => { points[i].asked = true; points[i].by = 'ai'; points[i].hit = v; });
       points.forEach(p => { if (!p.asked) p.by = 'ai'; });
       return out('ai', '');
@@ -291,7 +296,9 @@
     el.dataset.pts = bits(base.hits);
     const ansStems = new Set(content(answer));
     const A0 = AI(), decide = !!(A0 && A0.reader);   // the AI marker decides every point
-    const ask = av.use && !base.flag && (decide || (base.score < q.k && q.p.some((p, i) => !base.hits[i] && (q.p.length <= 4 || mentions(p[0], p[1], ansStems)))));
+    const reads = decide && readsIt(A0.reader, base.flag, answer);
+    if (av.use && reads) { r0.via = 'keywords'; r0.reason = ''; }
+    const ask = av.use && (!base.flag || reads) && (decide || (base.score < q.k && q.p.some((p, i) => !base.hits[i] && (q.p.length <= 4 || mentions(p[0], p[1], ansStems)))));
     if (!ask) {
       if (av.use && !base.flag && base.score < q.k) r0.reason = 'None of the missing points is mentioned, so the AI had nothing to check.';
       if (!quiet && fb && !fb.hidden) paint(fb, q, r0, o, false);
@@ -445,15 +452,14 @@
   // at most a few times a second, and never starved by a page that changes all the time (live simulations, clocks)
   let scanT = 0; const soon = () => { if (!scanT) scanT = setTimeout(() => { scanT = 0; scan(); }, 120); };
   // the AI buttons wait for the AI marker to be on this device (lectures, practice sets, revision cards, the olympiad's
-  // written parts, Guided practice); writing an answer and Mark it myself never do. In homework the boxes wait too:
-  // the marks go to the teacher, so the student cannot give them.
-  const LOCK = '.hw-quiet .q[data-k="q"] textarea, [data-act="mark"], [data-rv="mark"], [data-qm="olmark"], [data-gp="mark"]';
+  // written parts, Guided practice); writing an answer, Mark it myself and homework never do.
+  const LOCK = '[data-act="mark"]:not(.hw-quiet *), [data-rv="mark"], [data-qm="olmark"], [data-gp="mark"]';
   function start() {
     addCss();
     // CS and Coordinated Science load this file too and lock their own buttons (../../local-marker.js), but the pop-up is
     // set up here first, so its wording comes from here
     const chem = /\/chemistry\//.test(location.pathname);
-    if (root.OwnMarker) root.OwnMarker.mount({ subject: chem ? 'Chemistry' : undefined, lock: chem ? LOCK : '',
+    if (root.OwnMarker) root.OwnMarker.mount({ subject: chem ? 'Chemistry' : undefined, lock: chem ? LOCK : '', offer: chem ? '.q[data-k="q"] textarea, .qm-ol textarea, textarea[data-gp-ans]' : '',
       intro: 'An AI that runs on your device can mark your written answers. You can also mark them yourself with the mark scheme, with no download.',
       waiting: 'You can hide this and carry on. “Mark with AI” works as soon as it finishes.' });
     new MutationObserver(soon).observe(doc.body, { childList: true, subtree: true });

@@ -388,7 +388,7 @@
       const parts = M.split ? sentences(answer) : [];
       for (const it of list) {
         if (yes >= need) break;
-        const ask = text => Promise.race([Promise.resolve().then(() => o.complete(M.promptFor(w.q, text, claimOf(it.point)), { max_tokens: 3, stop: ['"', '}', '\n'], logprobs: 10, signal: ac && ac.signal })), stop]);
+        const ask = text => Promise.race([Promise.resolve().then(() => o.complete(M.promptFor(w.q, text, claimOf(it.point), M.whole ? w.markScheme : null, it.i), { max_tokens: 3, stop: ['"', '}', '\n'], logprobs: 10, signal: ac && ac.signal })), stop]);
         const r = await ask(answer);
         let py = r && typeof r === 'object' ? M.pYes(r.top) : null;
         // not found in the whole answer: ask each sentence on its own, stop at the first that makes the point
@@ -418,7 +418,7 @@
     const done = (via, reason) => ({ score: Math.min(max, count(points.map(p => p.hit))), max, via, reason: reason || '', flag: base.flag, points, ms: Date.now() - t0, aiReady: typeof o.complete === 'function' });
     const asks = o.aiAll && typeof o.complete === 'function' && readerOf(o);
     // a short answer can look off the topic ("The muscle contracts"): if it uses even one of the question's words, the AI reads it
-    const near = asks && base.flag === 'offtopic' && content(answer).some(x => vocab(w).has(x));
+    const near = asks && (asks.whole ? !TRICK.test(answer) && (base.flag === 'short' || base.flag === 'offtopic') : base.flag === 'offtopic' && content(answer).some(x => vocab(w).has(x)));
     if (zero && !near) return done('rules', base.reason);
     if (asks) {
       try {
@@ -468,7 +468,7 @@
   /* The engine, when this page can use it: both Chemistry scripts are here, and the page's own Content-Security-Policy
      lets in the model's host and the engine's runtime (as Chemistry's page does). If not, marking is by key words. */
   const policy = (() => { const m = doc.querySelector('meta[http-equiv="Content-Security-Policy"]'), c = m ? m.content : null;
-    return c == null || (/connect-src[^;]*huggingface[.]co/.test(c) && /script-src[^;]*cdn[.]jsdelivr[.]net/.test(c)); })();
+    return c == null || (/connect-src[^;]*raw[.]githubusercontent[.]com/.test(c) && /script-src[^;]*wasm-unsafe-eval/.test(c)); })();
   const engine = () => policy && QM() ? AI() : null;
   // can the AI mark right now? { use, why }
   function availability() {
@@ -615,7 +615,7 @@
   function mount(o) {
     S.o = o || {}; S.subject = null;
     // only the AI buttons wait for the download (../fresh-ai-gate.js): writing an answer and marking it yourself never do
-    if (root.OwnMarker && policy) root.OwnMarker.mount({ subject: S.o.name, lock: '[data-lm="mark"], [data-gp="mark"]',
+    if (root.OwnMarker && policy) root.OwnMarker.mount({ subject: S.o.name, lock: '[data-lm="mark"], [data-gp="mark"]', offer: 'textarea[data-draft], textarea[data-gp-ans]',
       intro: 'An AI that runs on your device can mark your written answers. You can also mark them yourself with the mark scheme, with no download.',
       waiting: 'You can hide this and carry on. “Mark with AI” works as soon as it finishes.' });
     if (S.on) return; S.on = true;

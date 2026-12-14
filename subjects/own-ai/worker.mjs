@@ -1,7 +1,8 @@
 // A subject's own AI marker: the worker. It reads one mark-scheme point against a student's answer at a time and says
 // how sure it is that the answer makes that point. Each AI is trained on its own subject's mark schemes and runs on the
 // processor, so it needs no graphics chip.
-// First message: { type: 'who', id, files } (which subject, and where its AI is kept)
+// First message: { type: 'who', id, files, whole } (which subject, where its AI is kept, and whether it learned with the
+//   whole mark scheme in view)
 // Messages in: { type: 'have' }                          -> { have: true | false }
 //              { type: 'download' }                      -> { loaded, total } ... { saved: true }
 //              { type: 'load' }                          -> { ready: true }
@@ -9,7 +10,7 @@
 //              anything that fails                       -> { error } (with the id, when there is one)
 const VENDOR = new URL('../business/ocr-test/assets/vendor/', import.meta.url).href;
 const MAX = 384;
-let MODEL = '', CACHE = '';
+let MODEL = '', CACHE = '', WHOLE = false;
 let session = null, tok = null, ort = null, loading = null, queue = Promise.resolve();
 
 const list = async (cache, net) => { const u = MODEL + 'parts.json', hit = await cache.match(u); if (hit || !net) return hit ? hit.json() : null; const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw new Error('fetch failed (' + r.status + ')'); return r.json(); };
@@ -47,7 +48,8 @@ function load() {
 }
 // the wording the AI learned from; a point that leans on the one before it ("second", "this") is given that one too
 const LEANS = /\b(second|distinct|another|corresponding|different|also|this|it|they|same)\b/i;
-const say = (rubric, i) => "The student's answer makes this point: " + rubric[i] + (i && LEANS.test(rubric[i]) ? ` (The point before it: ${rubric[i - 1]})` : '');
+const others = (rubric, i) => { const s = rubric.filter((p, j) => j !== i).join('; '); return s ? ` (Judge only this point, not the others: ${Array.from(s).slice(0, 420).join('')})` : ''; };
+const say = (rubric, i) => WHOLE ? "The student's answer makes this point: " + rubric[i] + others(rubric, i) : "The student's answer makes this point: " + rubric[i] + (i && LEANS.test(rubric[i]) ? ` (The point before it: ${rubric[i - 1]})` : '');
 const ids = t => Array.from(tok.encode(t, { add_special_tokens: false }), Number);
 async function points({ stem, rubric, answer }) {
   const a = ids(`Question: ${stem.replace(/\s*\[\d+\]\s*$/, '')}\nStudent's answer: ${answer}`), out = [];
@@ -61,7 +63,7 @@ async function points({ stem, rubric, answer }) {
 }
 self.onmessage = ({ data: d }) => {
   const bad = e => self.postMessage({ id: d.id, error: String(e && e.message || e) });
-  if (d.type === 'who') { MODEL = d.files; CACHE = 'fresh-ai-' + d.id; return; }
+  if (d.type === 'who') { MODEL = d.files; CACHE = 'fresh-ai-' + d.id; WHOLE = !!d.whole; return; }
   if (d.type === 'have') have().then(v => self.postMessage({ have: v }), () => self.postMessage({ have: false }));
   else if (d.type === 'download') download().then(() => self.postMessage({ saved: true }), bad);
   else if (d.type === 'load') load().then(() => self.postMessage({ ready: true }), bad);
