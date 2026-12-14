@@ -3,9 +3,6 @@
 School revision hub that brings together all the revision sites made for Garden International School.
 Live at gisfresh.me, served by GitHub Pages from github.com/206713-dotcom/fresh.
 
-The owner (금비 / Semin Cheon) is a student. Explain in Korean, casual 반말, short and direct.
-Keep chemistry and biology terms in English.
-
 ## Ground rules
 
 - Other people and other Claude sessions edit this repo too. Only touch and push files your task needs. Never reformat or "tidy" files you were not asked to change.
