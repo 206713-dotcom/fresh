@@ -66,10 +66,10 @@
       f.text(486, 303, 'Lake', { cls: 'sm halo', al: 'middle' });
       f.text(288, 228, 'Church', { cls: 'sm halo', al: 'start' });
       const lines = f.g();
-      for (let e = E0; e <= E0 + nE; e++) { f.line(X(e), yt, X(e), yb, { stroke: C.cool, 'stroke-width': 1.2 }, lines); f.text(X(e), yb + 22, String(e), { cls: 'b', al: 'middle', fill: C.cool }); }
-      for (let n = N0; n <= N0 + nN; n++) { f.line(x0, Y(n), X(E0 + nE), Y(n), { stroke: C.cool, 'stroke-width': 1.2 }, lines); f.text(x0 - 10, Y(n) + 5, String(n), { cls: 'b', al: 'end', fill: C.cool }); }
-      f.text(x0 + nE * S + 14, yb + 22, 'Eastings', { cls: 'sm mute', al: 'start' });
-      f.text(x0 - 10, yt - 4, 'Northings', { cls: 'sm mute', al: 'middle' });
+      for (let e = E0; e <= E0 + nE; e++) { f.line(X(e), yt, X(e), yb, { stroke: C.cool, 'stroke-width': 1.2 }, lines); f.text(X(e), yb + 26, String(e), { cls: 'b', al: 'middle', fill: C.cool }); }
+      for (let n = N0; n <= N0 + nN; n++) { f.line(x0, Y(n), X(E0 + nE), Y(n), { stroke: C.cool, 'stroke-width': 1.2 }, lines); f.text(x0 - 16, Y(n) + 5, String(n), { cls: 'b', al: 'end', fill: C.cool }); }
+      f.text(x0 + nE * S + 16, yb + 26, 'Eastings', { cls: 'sm mute', al: 'start' });
+      f.text(36, (yt + yb) / 2, 'Northings', { cls: 'sm mute', al: 'middle', transform: `rotate(-90 36 ${(yt + yb) / 2})` });
       const sq = f.rect(0, 0, S, S, { fill: 'rgba(240,154,46,.16)', stroke: C.sun, 'stroke-width': 2 });
       const ticks = f.path('', { stroke: C.sun, 'stroke-width': 1.4 });
       const guide = f.path('', { stroke: C.warm, 'stroke-width': 1.2, 'stroke-dasharray': '4 3' });
@@ -174,7 +174,7 @@
       [['N', 0, -1], ['E', 1, 0], ['S', 0, 1], ['W', -1, 0]].forEach(([s, dx, dy]) => f.text(rx + dx * (rr - 24), ry + dy * (rr - 24) + 5, s, { cls: 'sm b', al: 'middle' }));
       const wedge = f.path('', { fill: 'rgba(200,85,61,.25)', stroke: C.warm, 'stroke-width': 1.4 });
       const ptT = f.text(rx, ry + rr + 34, '', { cls: 'lg b', al: 'middle', fill: C.warm });
-      const brT = f.text(rx, ry + rr + 62, '', { cls: 'b', al: 'middle' });
+      const brT = f.text(rx, ry + rr + 70, '', { cls: 'b', al: 'middle' });
       f.text(rx, ry - rr - 12, 'Compass point', { cls: 'sm mute', al: 'middle' });
       let b = 135;
       function paint() {
@@ -361,17 +361,17 @@
       const C = f.C, px0 = 30, py0 = 44, pw = 270, ph = 240, qx0 = 360, qx1 = 610, qb = 270, qt = 70, HM = 120;
       const sm = (a) => Math.sqrt(a * a + 0.002);
       const TY = [
-        { n: 'Hill', lv: [20, 40, 60, 80], h: (u, v) => 100 * Math.exp(-(((u - .5) / .3) ** 2 + ((v - .5) / .27) ** 2) * 1.6), line: [[.04, .5], [.96, .5]], lab: [[.5, .5], [.12, .92]],
+        { n: 'Hill', lv: [20, 40, 60, 80], h: (u, v) => 100 * Math.exp(-(((u - .5) / .3) ** 2 + ((v - .5) / .27) ** 2) * 1.6), line: [[.04, .5], [.96, .5]], lab: [[[.5, .5], [.08, .08]], [[.5, .5], [.92, .08]], [[.5, .5], [.92, .92]], [[.5, .5], [.08, .92]]],
           say: '<b>Closed rings</b> with heights rising inwards show a <b>hill</b>. The side view rises to a summit and falls again.' },
-        { n: 'Steep and gentle', lv: [20, 40, 60, 80], h: (u, v) => { const dx = u - .66, sx = dx < 0 ? .58 : .2, r = Math.hypot(dx / sx, (v - .5) / .42); return 100 * (1 - (Math.sqrt(r * r + .0064) - .08)); }, line: [[.04, .5], [.96, .5]], lab: [[.66, .5], [.1, .88]],
+        { n: 'Steep and gentle', lv: [20, 40, 60, 80], h: (u, v) => { const dx = u - .66, sx = dx < 0 ? .58 : .2, r = Math.hypot(dx / sx, (v - .5) / .42); return 100 * (1 - (Math.sqrt(r * r + .0064) - .08)); }, line: [[.04, .5], [.96, .5]], lab: [[[.66, .5], [.04, .14]], [[.66, .5], [.04, .86]]],
           say: 'Contours <b>close together</b> show a <b>steep slope</b> (the east side); contours <b>far apart</b> show a <b>gentle slope</b> (the west side).' },
-        { n: 'Valley', lv: [20, 40, 60, 80], h: (u, v) => 15 + 75 * (1 - v) + 90 * sm(u - .5), line: [[.06, .5], [.94, .5]], lab: [[.3, .98], [.3, .02]], stream: true,
+        { n: 'Valley', lv: [20, 40, 60, 80], h: (u, v) => 15 + 75 * (1 - v) + 90 * sm(u - .5), line: [[.06, .5], [.94, .5]], lab: [[[.28, .99], [.28, .01]], [[.72, .99], [.72, .01]]], stream: true,
           say: 'The contours make <b>V shapes pointing uphill</b>, towards the higher numbers, and a stream runs in the bottom: a <b>valley</b>. The side view dips.' },
-        { n: 'Spur', lv: [20, 40, 60, 80], h: (u, v) => 75 * (1 - v) - 90 * sm(u - .5) + 50, line: [[.06, .5], [.94, .5]], lab: [[.78, .98], [.78, .02]],
+        { n: 'Spur', lv: [20, 40, 60, 80], h: (u, v) => 75 * (1 - v) - 90 * sm(u - .5) + 50, line: [[.06, .5], [.94, .5]], lab: [[[.8, .99], [.8, .01]], [[.2, .99], [.2, .01]]],
           say: 'The contours make <b>V shapes pointing downhill</b>, towards the lower numbers: a <b>spur</b>, a ridge of high land sticking out. The side view rises in the middle.' },
-        { n: 'Convex', lv: [10, 30, 50, 70, 90], h: (u, v) => 100 * (1 - Math.pow(Math.max(0, v), 2.5)) + 3 * Math.sin(u * 9), line: [[.5, .97], [.5, .03]], lab: [[.16, .99], [.16, .01]],
+        { n: 'Convex', lv: [10, 30, 50, 70, 90], h: (u, v) => 100 * (1 - Math.pow(Math.max(0, v), 2.5)) + 3 * Math.sin(u * 9), line: [[.5, .97], [.5, .03]], lab: [[[.14, .995], [.14, .005]], [[.86, .995], [.86, .005]]],
           say: 'Contours <b>close at the bottom</b> and <b>far apart at the top</b>: a <b>convex</b> slope, steep low down and gentle near the top.' },
-        { n: 'Concave', lv: [10, 30, 50, 70, 90], h: (u, v) => 100 * Math.pow(Math.max(0, 1 - v), 2.5) + 3 * Math.sin(u * 9), line: [[.5, .97], [.5, .03]], lab: [[.16, .99], [.16, .01]],
+        { n: 'Concave', lv: [10, 30, 50, 70, 90], h: (u, v) => 100 * Math.pow(Math.max(0, 1 - v), 2.5) + 3 * Math.sin(u * 9), line: [[.5, .97], [.5, .03]], lab: [[[.14, .995], [.14, .005]], [[.86, .995], [.86, .005]]],
           say: 'Contours <b>far apart at the bottom</b> and <b>close at the top</b>: a <b>concave</b> slope, gentle low down and steep near the top.' }
       ];
       f.text(px0 + pw / 2, 26, 'Map from above', { cls: 'sm b', al: 'middle' });
@@ -390,13 +390,14 @@
         f.clear(cg); f.clear(lab); f.clear(xy); f.clear(guides); f.clear(dots);
         contours(fn, px0, py0, px0 + pw, py0 + ph, 4, t.lv).forEach(d => f.path(d, { stroke: C.clay, 'stroke-width': 1.5 }, cg));
         f.set(stream, { d: t.stream ? f.smooth([P(.5, .02), P(.505, .3), P(.495, .6), P(.5, .99)]) : '' });
-        const lab0 = t.lab[0], lab1 = t.lab[1];
-        let prev = null;
-        for (let k = 0; k <= 300; k++) {
-          const u = f.lerp(lab0[0], lab1[0], k / 300), v = f.lerp(lab0[1], lab1[1], k / 300), hh = t.h(u, v);
-          if (prev != null) t.lv.forEach(L => { if ((prev - L) * (hh - L) < 0) { const p = P(u, v); f.text(p[0], p[1] + 4, String(L), { cls: 'sm b halo', al: 'middle', fill: C.clay }, lab); } });
-          prev = hh;
-        }
+        t.lv.forEach((L, li) => {
+          const ray = t.lab[li % t.lab.length]; let prev = null;
+          for (let k = 0; k <= 300; k++) {
+            const u = f.lerp(ray[0][0], ray[1][0], k / 300), v = f.lerp(ray[0][1], ray[1][1], k / 300), hh = t.h(u, v);
+            if (prev != null && (prev - L) * (hh - L) < 0) { const p = P(u, v); f.text(p[0], p[1] + 4, String(L), { cls: 'sm b halo', al: 'middle', fill: C.clay }, lab); break; }
+            prev = hh;
+          }
+        });
         const a = P(...t.line[0]), b = P(...t.line[1]);
         f.line(a[0], a[1], b[0], b[1], { stroke: C.ink, 'stroke-width': 1.3, 'stroke-dasharray': '5 4' }, xy);
         const vert = Math.abs(a[0] - b[0]) < 1;
@@ -419,10 +420,10 @@
   });
 
   G.def('sk-cross-section', {
-    t: 'Draw a cross-section from contours', k: 'sim', h: 420,
+    t: 'Draw a cross-section from contours', k: 'sim', h: 424,
     c: 'Drag A and B to any two points. Each contour the line crosses becomes a dot at its height; the dots are joined by a smooth curve. Contours every 50 m. The land is a made-up model.',
     draw(f) {
-      const C = f.C, mx0 = 50, mx1 = 570, my0 = 18, my1 = 212, base = 404, PX_M = 0.1;
+      const C = f.C, mx0 = 50, mx1 = 570, my0 = 18, my1 = 212, base = 398, PX_M = 0.1;
       const rivX = y => 330 - 0.15 * (y - 20) + 8 * Math.sin(y / 30);
       const h = (x, y) => Math.max(0, 22 + (my1 - y) * 0.15 + 250 * Math.exp(-(((x - 180) / 105) ** 2 + ((y - 100) / 78) ** 2)) + 220 * Math.exp(-(((x - 460) / 90) ** 2 + ((y - 96) / 88) ** 2)) - 55 * Math.exp(-(((x - rivX(y)) / 34) ** 2)));
       const LV = [50, 100, 150, 200, 250];
@@ -430,7 +431,7 @@
       contours(h, mx0, my0, mx1, my1, 5, LV).forEach((d, i) => f.path(d, { stroke: C.clay, 'stroke-width': i === 4 ? 1.9 : 1.3 }));
       const riv = []; for (let y = my0; y <= my1; y += 6) riv.push([rivX(y), y]);
       f.path(f.smooth(riv), { stroke: C.water2, 'stroke-width': 2.6 });
-      LV.forEach(L => { for (let k = 0; k <= 200; k++) { const x = 180 - k * 0.62, y = 100 + k * 0.5; if (h(x, y) < L) { f.text(x, y + 4, String(L), { cls: 'sm b halo', al: 'middle', fill: C.clay }); break; } } });
+      LV.forEach((L, i) => { const ray = i % 2 ? [-1, -0.3] : [-0.78, 0.62]; for (let k = 0; k <= 200; k++) { const x = 180 + k * ray[0], y = 100 + k * ray[1]; if (x < mx0 + 8 || y < my0 + 8 || y > my1 - 6) break; if (h(x, y) < L) { f.text(x, y + 4, String(L), { cls: 'sm b halo', al: 'middle', fill: C.clay }); break; } } });
       f.text(mx1 - 6, my1 - 8, 'Contours every 50 m', { cls: 'sm mute halo', al: 'end' });
       const ln = f.line(0, 0, 0, 0, { stroke: C.ink, 'stroke-width': 1.6 });
       const mk = f.g();
@@ -695,16 +696,16 @@
         f.text(t[0] + 10, t[1] + 4, String(k), { cls: 'sm', al: 'start', fill: COL.b });
         f.text(c[0] - 10, c[1] + 4, String(k), { cls: 'sm', al: 'end', fill: COL.c });
       }
-      f.text(320, 392, 'Sand (%)', { cls: 'sm b', al: 'middle', fill: COL.a });
+      f.text(146, 386, 'Sand (%)', { cls: 'sm b', al: 'middle', fill: COL.a });
       f.text(442, 204, 'Silt (%)', { cls: 'sm b', al: 'start', fill: COL.b });
       f.text(198, 204, 'Clay (%)', { cls: 'sm b', al: 'end', fill: COL.c });
       const la = f.line(0, 0, 0, 0, { stroke: COL.a, 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }), lb = f.line(0, 0, 0, 0, { stroke: COL.b, 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }), lc = f.line(0, 0, 0, 0, { stroke: COL.c, 'stroke-width': 1.8, 'stroke-dasharray': '5 4' });
       const ea = f.circle(0, 0, 3.5, { fill: COL.a, stroke: 'none' }), eb = f.circle(0, 0, 3.5, { fill: COL.b, stroke: 'none' }), ec = f.circle(0, 0, 3.5, { fill: COL.c, stroke: 'none' });
       const hit = f.poly([VS, VT, VC], { fill: 'rgba(0,0,0,0)', stroke: 'none' });
       const P = f.circle(0, 0, 7, { fill: C.ink, stroke: '#fff', 'stroke-width': 2, 'pointer-events': 'none' });
-      const tA = f.text(520, 70, '', { cls: 'b', al: 'start', fill: COL.a }), tB = f.text(520, 98, '', { cls: 'b', al: 'start', fill: COL.b }), tC = f.text(520, 126, '', { cls: 'b', al: 'start', fill: COL.c });
-      f.line(520, 138, 620, 138, { stroke: C.line, 'stroke-width': 1 });
-      f.text(520, 158, 'Total 100%', { cls: 'sm b', al: 'start' });
+      const tA = f.text(520, 66, '', { cls: 'b', al: 'start', fill: COL.a }), tB = f.text(520, 98, '', { cls: 'b', al: 'start', fill: COL.b }), tC = f.text(520, 130, '', { cls: 'b', al: 'start', fill: COL.c });
+      f.line(520, 144, 620, 144, { stroke: C.line, 'stroke-width': 1 });
+      f.text(520, 166, 'Total 100%', { cls: 'sm b', al: 'start' });
       let a = 45, b = 35;
       function paint() {
         const c = 100 - a - b, p = XY(a, b, c), pa = XY(a, 100 - a, 0), pb = XY(0, b, 100 - b), pc = XY(100 - c, 0, c);
@@ -732,7 +733,7 @@
     t: 'Dispersion graph: averages and spread', k: 'sim', h: 370,
     c: 'The nine pebbles from the notes. Drag any dot up or down to change its length. Drag the 12 cm pebble to the top to see one extreme value pull the mean but hardly move the median. Quartiles use the (n + 1) ÷ 4 position.',
     draw(f) {
-      const C = f.C, ax = 110, yb = 340, U = 15, cx = 200, gap = 15;
+      const C = f.C, ax = 110, yb = 350, U = 15, cx = 200, gap = 15;
       const Y = v => yb - v * U;
       f.line(ax, Y(20) - 6, ax, yb, {});
       for (let v = 0; v <= 20; v += 2) { f.line(ax - 4, Y(v), ax, Y(v), {}); f.text(ax - 8, Y(v) + 4, String(v), { cls: 'sm', al: 'end' }); }
@@ -757,7 +758,7 @@
         const items = [[mean, 'Mean', C.cool, '6 4', 1.8], [med, 'Median', C.warm, null, 2.4], [lq, 'LQ', C.ink3, '2 3', 1.5], [uq, 'UQ', C.ink3, '2 3', 1.5]];
         items.forEach(it => f.line(150, Y(it[0]), 268, Y(it[0]), { stroke: it[2], 'stroke-width': it[4], 'stroke-dasharray': it[3] }, lines));
         const order = items.map(it => ({ y: Y(it[0]), it })).sort((a, b) => a.y - b.y);
-        for (let k = 1; k < order.length; k++) if (order[k].y - order[k - 1].y < 22) order[k].y = order[k - 1].y + 22;
+        for (let k = 1; k < order.length; k++) if (order[k].y - order[k - 1].y < 26) order[k].y = order[k - 1].y + 26;
         const over = order[order.length - 1].y - (yb + 4); if (over > 0) order.forEach(o => { o.y -= over; });
         order.forEach(o => { f.line(268, Y(o.it[0]), 282, o.y, { stroke: o.it[2], 'stroke-width': 1 }, tags); f.text(286, o.y + 4, o.it[1], { cls: 'sm b halo', al: 'start', fill: o.it[2] }, tags); });
         const showMode = top === 1 ? 'none' : modes.length > 2 ? 'several' : modes.join(' and ');

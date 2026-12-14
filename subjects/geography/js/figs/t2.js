@@ -198,7 +198,7 @@
       f.label(110, 170, 'Energy spread out', { at: [14, 304], al: 'start', d: 'the crests spread out round the bay, so each part of the coast gets less energy and deposition happens.' });
       f.out('Waves slow down in the shallow water off the <b>headland</b> and bend towards it, so their energy is <b>concentrated</b> there and it is eroded. In the deeper water of the <b>bays</b> waves keep their speed and spread out; with less energy they <b>deposit</b> sand as beaches.');
       const draw = c => { let d = ''; XS.forEach((x, j) => { d += (j ? 'L' : 'M') + x + ' ' + c.y[j].toFixed(1); }); c.el.setAttribute('d', d); };
-      f.loop((t, dt) => {
+      const step = (dt, paint) => {
         crests.forEach(c => {
           let done = 0;
           XS.forEach((x, j) => {
@@ -206,10 +206,11 @@
             if (dep > 3) c.y[j] -= 3.9 * Math.sqrt(dep) * dt; else { c.y[j] = yc(x) + 2; done++; }
           });
           if (done > XS.length * 0.92) { const low = Math.max(...crests.filter(o => o !== c).map(o => o.y[0])); c.y = XS.map(() => Math.max(372, low + 64)); }
-          f.set(c.el, { opacity: (1 - done / XS.length * 0.7).toFixed(2) });
-          draw(c);
+          if (paint) { f.set(c.el, { opacity: (1 - done / XS.length * 0.7).toFixed(2) }); draw(c); }
         });
-      });
+      };
+      for (let i = 0; i < 140; i++) step(0.05, false);
+      f.loop((t, dt) => step(dt, true));
     }
   });
 

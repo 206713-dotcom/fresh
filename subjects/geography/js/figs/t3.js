@@ -249,7 +249,8 @@
       f.rect(0, GY + 6, f.W, f.H - GY - 6, { fill: C.soil, stroke: 'none' });
       f.path(`M120 ${GY + 6} Q170 ${GY + 22} 230 ${GY + 16} T340 ${GY + 30}`, { stroke: C.water2, 'stroke-width': 4 });
       const cloud = f.g();
-      f.path('M-96 0 L96 0 Q122 -22 96 -46 Q118 -76 80 -98 Q100 -122 70 -142 Q112 -152 150 -162 L150 -176 Q70 -198 0 -194 Q-70 -198 -142 -176 L-142 -162 Q-104 -152 -70 -142 Q-100 -120 -80 -98 Q-116 -74 -94 -46 Q-122 -22 -96 0Z', { fill: '#fff', stroke: C.ink3, 'stroke-width': 1.4, 'vector-effect': 'non-scaling-stroke' }, cloud);
+      const anvil = f.path('M-74 -146 Q-110 -150 -142 -162 L-142 -176 Q-70 -198 0 -194 Q70 -198 150 -176 L150 -162 Q112 -150 74 -146Z', { fill: '#fff', stroke: C.ink3, 'stroke-width': 1.4, 'vector-effect': 'non-scaling-stroke' }, cloud);
+      f.path('M-96 0 L96 0 Q122 -22 96 -46 Q118 -76 80 -98 Q100 -122 70 -142 Q60 -172 0 -174 Q-60 -172 -70 -142 Q-100 -120 -80 -98 Q-116 -74 -94 -46 Q-122 -22 -96 0Z', { fill: '#fff', stroke: C.ink3, 'stroke-width': 1.4, 'vector-effect': 'non-scaling-stroke' }, cloud);
       const cloudShade = f.path('M-96 0 L96 0 Q104 -12 96 -20 L-94 -20 Q-106 -12 -96 0Z', { fill: C.grey, stroke: 'none', opacity: 0.5 }, cloud);
       const bolt = f.path(`M${CX + 30} ${CB + 6} l-16 34 h14 l-14 34`, { stroke: C.sun, 'stroke-width': 3, opacity: 0 });
       const ups = f.g(); [[CX - 60, 268], [CX - 10, 262], [CX + 40, 268]].forEach(([x, y]) => f.arrow(x, y, x + 6, y - 50, { stroke: C.warm, 'stroke-width': 2 }, ups));
@@ -272,7 +273,7 @@
         const a = Math.PI * (hr - 6) / 12; f.set(sun, { cx: (60 + (hr - 6) / 12 * 520).toFixed(1), cy: (GY - 40 - Math.sin(a) * 186).toFixed(1) });
         g = hr < 11 ? 0 : hr < 14 ? 0.12 + 0.88 * (hr - 11) / 3 : hr <= 16 ? 1 : Math.max(0.15, 1 - (hr - 16) / 2.2);
         rain = hr >= 14 && hr <= 16.5 ? 1 : 0; evap = hr >= 9 && hr < 14 ? 1 : 0;
-        cloud.setAttribute('transform', `translate(${CX} ${CB}) scale(${(0.35 + 0.65 * g).toFixed(3)} ${g.toFixed(3)})`); cloud.setAttribute('opacity', g < 0.1 ? 0 : 1);
+        cloud.setAttribute('transform', `translate(${CX} ${CB}) scale(${(0.35 + 0.65 * g).toFixed(3)} ${g.toFixed(3)})`); cloud.setAttribute('opacity', g < 0.1 ? 0 : 1); anvil.setAttribute('opacity', g > 0.75 && hr <= 16.5 ? 1 : 0);
         cloudShade.setAttribute('opacity', rain ? 0.6 : 0);
         bolt.setAttribute('opacity', rain && hr >= 14.5 && hr <= 15.5 ? 1 : 0);
         ups.setAttribute('opacity', hr >= 11 && hr < 14.5 ? 1 : 0);
