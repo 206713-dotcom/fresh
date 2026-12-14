@@ -463,7 +463,7 @@
   const ss = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { } } };
   const S = { o: {}, items: new Map(), results: new Map(), self: new Set(), busy: new Set(), subject: null, on: false, kicked: false };
   const subject = () => S.subject || (S.subject = subjectOf(S.o.topics));
-  const sizeText = () => { const A = AI(), n = A && A.model && A.model.size; return !n ? 'about 400 MB' : n >= 1e9 ? 'about ' + (n / 1e9).toFixed(1) + ' GB' : 'about ' + Math.round(n / 1e8) * 100 + ' MB'; };
+  const sizeText = () => { const A = AI(), n = A && A.model && A.model.size; return !n ? 'about 400 MB' : n >= 1e9 ? 'about ' + (n / 1e9).toFixed(1) + ' GB' : 'about ' + Math.round(n / 5e6) * 5 + ' MB'; };
 
   /* The engine, when this page can use it: both Chemistry scripts are here, and the page's own Content-Security-Policy
      lets in the model's host and the engine's runtime (as Chemistry's page does). If not, marking is by key words. */

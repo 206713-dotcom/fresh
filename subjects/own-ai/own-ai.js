@@ -7,7 +7,10 @@
 (function () {
   'use strict';
   const LIST = {
-    biology: { name: 'Biology', sizeMB: 265, files: 'https://raw.githubusercontent.com/Junyi-chai/fresh-ai/c5059c583d4588698cab933f30b6b96c27e71355/biology/' }
+    biology: { name: 'Biology', sizeMB: 265, files: 'https://raw.githubusercontent.com/Junyi-chai/fresh-ai/c5059c583d4588698cab933f30b6b96c27e71355/biology/' },
+    chemistry: { name: 'Chemistry', sizeMB: 265, slot: true, files: 'https://raw.githubusercontent.com/Junyi-chai/fresh-ai/41626d57b1b4a091f71d99177d1842b9c131a64f/chemistry/' },
+    'computer-science': { name: 'Computer Science', sizeMB: 265, slot: true, whole: true, files: 'https://raw.githubusercontent.com/Junyi-chai/fresh-ai/41626d57b1b4a091f71d99177d1842b9c131a64f/computer-science/' },
+    'coordinated-science': { name: 'Coordinated Science', sizeMB: 265, slot: true, files: 'https://raw.githubusercontent.com/Junyi-chai/fresh-ai/41626d57b1b4a091f71d99177d1842b9c131a64f/coordinated-science/' }
   };
   const tag = document.currentScript, key = tag.dataset.subject, ME = LIST[key];
   if (window.OwnAI || !window.FreshAIGate || !ME) return;

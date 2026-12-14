@@ -45,7 +45,7 @@ test('only the AI buttons wait for the download; the answer boxes stay open', ()
   assert.match(read('local-marker.js'), /lock: '\[data-lm="mark"\], \[data-gp="mark"\]'/);
   assert.match(read('economics/site/practice.js'), /const LOCK = '\[data-wq-ai\] \[data-wq-mark\], \[data-wq-local\]'/);
   // homework is never locked: without the AI it is marked by key words, so nobody is kept from handing it in
-  assert.match(read('chemistry/js/ai-marker.js'), /const LOCK = '\[data-act="mark"\]:not\(\.hw-quiet \*\), /);
+  assert.match(read('chemistry/js/ai-marker.js'), /const LOCK = '\[data-act="mark"\]:not\(\.hw-quiet \*\), \[data-rv="mark"\]:not\(\.hw-quiet \*\), /);
   assert.match(read('chemistry/js/classroom.js'), /#hwBody \[data-rv="self"\]'\)\.forEach\(b => b\.remove\(\)\)/);
 });
 
@@ -61,10 +61,16 @@ test('a save is heard even on cards that stop their own clicks', async () => {
 });
 
 test('a subject with its own AI: its files are pinned to one version, the page loads it, and its runtime is in the repo', () => {
-  const src = read('own-ai/own-ai.js'), list = [...src.matchAll(/^ {4}(\w+): \{ name: .*files: '([^']+)'/gm)];
-  assert.deepEqual(list.map(m => m[1]), ['biology']);
+  const src = read('own-ai/own-ai.js'), list = [...src.matchAll(/^ {4}'?([\w-]+)'?: \{ name: .*files: '([^']+)'/gm)];
+  const pages = { biology: 'biology', chemistry: 'chemistry', 'computer-science': 'igcse-cs', 'coordinated-science': 'coordinated-science' };
+  assert.deepEqual(list.map(m => m[1]), Object.keys(pages));
   for (const [, id, files] of list) assert.match(files, new RegExp(`^https://raw\\.githubusercontent\\.com/Junyi-chai/fresh-ai/[0-9a-f]{40}/${id}/$`));
-  assert.match(read('biology/index.html'), /own-ai\/own-ai\.js\?v=\d+" data-subject="biology"/);
+  for (const [id, dir] of Object.entries(pages)) {
+    const html = read(dir + '/index.html');
+    assert.match(html, new RegExp(`fresh-ai-gate\\.js\\?v=\\d+"[\\s\\S]*own-ai/own-ai\\.js\\?v=\\d+" data-subject="${id}"`), id);
+    assert.match(html, /connect-src[^;]*raw\.githubusercontent\.com/, id);
+    if (id !== 'biology') assert.ok(html.indexOf('own-ai.js') < html.indexOf('ai-marker.js'), id + ': the AI is there before the marking that asks for it');
+  }
   // the worker borrows the photo reader's copy of the runtime: deleting that folder would stop this AI
   for (const f of ['ort/ort.min.mjs', 'ort/ort-wasm-simd-threaded.mjs', 'ort/ort-wasm-simd-threaded.wasm', 'transformers/transformers.min.js']) assert.ok(read('business/ocr-test/assets/vendor/' + f).length > 1000, f);
 });

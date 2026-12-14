@@ -387,7 +387,7 @@
     } else {
       const extra = (d.phone || d.mobile ? ' Best on Wi-Fi.' : '') + (d.saveData ? ' Data Saver is on: nothing downloads unless you press Download.' : '');
       if (kind === 'olympiad') { t.textContent = 'Numerical parts are checked as you type.'; s.textContent = `Written parts: mark them yourself with the model answer, or download the AI marker (${MB}, once, stays on this device) to have them marked.` + extra; }
-      else { t.textContent = kind === 'hw' ? 'Download the AI marker to answer written questions.' : 'Mark your answers yourself, or download the AI marker.'; s.textContent = `${kind === 'hw' ? 'It' : 'Mark it myself needs no download. The AI'} marks your answers on this device (${MB}, once, stays on this device).` + extra + hw; }
+      else { t.textContent = kind === 'hw' ? 'Recommended: download the AI marker before you answer.' : 'Mark your answers yourself, or download the AI marker.'; s.textContent = `${kind === 'hw' ? 'You can answer without it. It' : 'Mark it myself needs no download. The AI'} marks your answers on this device (${MB}, once, stays on this device).` + extra + hw; }
       if (st.phase === 'error' && st.error) s.textContent = 'The download stopped: ' + st.error + ' ' + s.textContent;
       dl.hidden = !A || st.phase === 'checking' || st.phase === 'unknown'; dl.textContent = st.phase === 'error' ? 'Try again' : 'Download';
     }
@@ -453,7 +453,7 @@
   let scanT = 0; const soon = () => { if (!scanT) scanT = setTimeout(() => { scanT = 0; scan(); }, 120); };
   // the AI buttons wait for the AI marker to be on this device (lectures, practice sets, revision cards, the olympiad's
   // written parts, Guided practice); writing an answer, Mark it myself and homework never do.
-  const LOCK = '[data-act="mark"]:not(.hw-quiet *), [data-rv="mark"], [data-qm="olmark"], [data-gp="mark"]';
+  const LOCK = '[data-act="mark"]:not(.hw-quiet *), [data-rv="mark"]:not(.hw-quiet *), [data-qm="olmark"], [data-gp="mark"]';
   function start() {
     addCss();
     // CS and Coordinated Science load this file too and lock their own buttons (../../local-marker.js), but the pop-up is
