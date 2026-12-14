@@ -3,7 +3,8 @@
    S: first look; <<< notes >>>; F: key terms or formulas (pattern :: meaning); W: watch-outs; M: quick questions (question :: answer);
    C: multiple choice; N: numeric; Q: written (+ mark points :: key words, A: model answer).
    Inside the notes: ## and ### headings, "- " lists, | tables |, $$ … $$, "> example | comment", "!def term | meaning",
-   "!key/!warn/!exam/!note/!analogy text" boxes, "!case 1.3.8" (the case studies to choose from for that detailed specific example).
+   "!key/!warn/!exam/!note/!analogy text" boxes, "!case 1.3.8" (the case studies to choose from for that detailed specific example),
+   "!fig <id>" (a diagram or simulation from js/figs/, drawn by js/fig.js).
    Used by the page and by the build check, so both read the text the same way. */
 (function (root) {
   'use strict';
@@ -24,6 +25,7 @@
       if (/^\$\$.*\$\$\s*$/.test(L)) { B.push(['eq', L.trim().slice(2, -2).trim()]); i++; continue; }
       if (L.startsWith('!mol')) { const cap = L.slice(4).trim(), body = []; i++; while (i < lines.length && lines[i].trim() !== '!end') { body.push(lines[i].replace(/\s+$/, '')); i++; } i++; B.push(['mol', cap, body.join('\n')]); continue; }
       if (L.startsWith('> ')) { const p = L.slice(2).split(' |'); B.push(['ex', p[0].trim(), (p[1] || '').trim(), (p[2] || '').trim()]); i++; continue; }   // an example: sentence | comment
+      if (L.startsWith('!fig ')) { B.push(['fig', L.slice(5).trim()]); i++; continue; }
       if (L.startsWith('!case ')) { B.push(['case', L.slice(6).trim()]); i++; continue; }
       if (L.startsWith('!def ')) { const s = L.slice(5), k = s.indexOf('|'); B.push(['def', s.slice(0, k).trim(), s.slice(k + 1).trim()]); i++; continue; }
       const m = /^!(key|warn|exam|note|analogy)\s+(.*)$/.exec(L);

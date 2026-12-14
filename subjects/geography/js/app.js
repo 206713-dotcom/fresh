@@ -3,7 +3,8 @@
    Lessons are text in src/*.txt (format at the top of js/parse.js); data/tree.json is the lesson list (build.mjs).
    Case studies: data/index.js (the sixteen detailed specific examples and the choices for each), data/cases/<id>.js.
    Hash routes: #start, #geography (all papers), #paper1 …, #paper1-t3 (a topic), #s3-2 (a lesson), #cases, #mine, #c/<id>,
-   #glossary, #flashcards, #about. The v1 routes #home and #t/<n>[/<ref>] still lead to the same place.
+   #glossary, #flashcards, #about, #diagrams (every diagram and simulation), #fig/<id> (one of them on its own page).
+   Diagrams and simulations: "!fig <id>" in a lesson's notes; js/fig.js draws them from js/figs/<file>.js, loaded only when needed. The v1 routes #home and #t/<n>[/<ref>] still lead to the same place.
    Saved in this browser only: geo.done (finished lessons), geo.last (the last lesson), geo.cards (flashcards),
    geo.q {lesson: [questions answered]} (the Planner counts these), geo-mine {example: case study}, geo-r {case: [numbers shown]},
    geo-ans {case: the student's exam answer}, and geo-q, the v1 site's quick questions (still counted by the Planner). */
@@ -11,10 +12,10 @@
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const FRESH_HOME = '../../', V = '1', FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSc_8ioC7F7BED2YTUUcIjAxT7wgwqNl1rlnFD_5AycTYJHChg/viewform';
+  const FRESH_HOME = '../../', V = '2', FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSc_8ioC7F7BED2YTUUcIjAxT7wgwqNl1rlnFD_5AycTYJHChg/viewform';
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   const view = $('#view'), bar = $('#bar'), startEl = $('#start'), KW = window.GeoKw, GEO = window.GEO;
-  let IDX = null, ALL = [], BY = {}, STAGE = {}, TOPIC = {}, SEARCH = [], files = {}, CUR = null, cleanups = [];
+  let IDX = null, ALL = [], BY = {}, STAGE = {}, TOPIC = {}, SEARCH = [], FIGS = {}, FIGL = [], files = {}, CUR = null, cleanups = [];
   const done = new Set(store.get('geo.done', []));
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
   const hue = S => `--hue:var(--${S.id})`;
@@ -37,7 +38,13 @@
     return `<div class="tb-wrap"><table class="${rh ? 'rowhead' : ''}"><thead><tr>${head.map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map((c, i) => `<${rh && i === 0 ? 'th' : 'td'}>${inline(c)}</${rh && i === 0 ? 'th' : 'td'}>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   }
   const word = d => ({ term: d[1], mean: d[2] });
-  function blocks(B) {
+  const figFile = id => { const m = /^s(\d+)-/.exec(id); return m ? 't' + m[1] : id[0] === 'f' ? 'p4' : id[0] === 'k' ? 'sk' : ''; };
+  const figHolder = (id, lesson) => `<figure class="gfig" id="fig-${esc(id)}" data-fig="${esc(id)}" data-file="${figFile(lesson)}"><div class="gfig-wait">${FIGS[id] ? esc(FIGS[id].t) : 'Diagram'}</div></figure>`;
+  function figsUp(check) {   // draws the figures on the page once js/fig.js has loaded
+    if (!$('.gfig[data-fig]', view)) return;
+    script('js/fig.js').then(ok => { if (!ok || !check()) return; cleanups.push(window.GeoFig.mountAll(view)); });
+  }
+  function blocks(B, L) {
     let h = '', sec = 0;
     for (const b of B) {
       switch (b[0]) {
@@ -50,6 +57,7 @@
         case 'ex': h += `<div class="ex"><div><p class="ex-t">${inline(b[1])}</p>${b[2] ? `<p class="ex-n">${inline([b[2], b[3]].filter(Boolean).join(' | '))}</p>` : ''}</div></div>`; break;
         case 'def': h += `<div class="call def"><span class="lbl">Term</span><b class="term">${esc(b[1])}</b> ${inline(b[2])}</div>`; break;
         case 'case': { const d = dseOf(b[1]); if (d) h += dseBlock(d); break; }
+        case 'fig': h += L ? figHolder(b[1], L.id) : ''; break;
         case 'mol': break;
         default: h += `<div class="call ${b[0]}"><span class="lbl">${LBL[b[0]] || 'Note'}</span>${inline(b[1])}</div>`;
       }
@@ -220,7 +228,7 @@
         <div class="meter"><i style="--v:${pc(d, S.all.length)}%"></i></div>
         <div class="col-stat"><span>${plural(S.topics.length, 'topic')} · ${plural(S.all.length, 'lesson')}</span><span>${d} done</span></div>
         <ol>${S.topics.map(T => `<li><a href="#${T.hash}"><b>${T.n}</b><span>${esc(T.title)}</span><i>${T.lectures.length}</i></a></li>`).join('')}</ol></section>`; }).join('')}</div>
-      <div class="toolrow"><a class="toolcard panel" href="#cases"><b>Case studies</b><span>All ${Object.keys(GEO.meta).length} on a world map: ${GEO.dse[0].options.length} to choose from for each of the ${GEO.dse.length} examples.</span></a><a class="toolcard panel" href="#mine"><b>My case studies</b><span>The one you chose for each example, in one list.</span></a><a class="toolcard panel" href="#glossary"><b>Glossary</b><span>Every term from every lesson, in one searchable list.</span></a><a class="toolcard panel" href="#flashcards"><b>Flashcards</b><span>See the term, say what it means, flip. The ones you miss come back sooner.</span></a><a class="toolcard panel" href="#about"><b>About</b><span>What the site follows, and what it does not do.</span></a></div>
+      <div class="toolrow"><a class="toolcard panel" href="#cases"><b>Case studies</b><span>All ${Object.keys(GEO.meta).length} on a world map: ${GEO.dse[0].options.length} to choose from for each of the ${GEO.dse.length} examples.</span></a><a class="toolcard panel" href="#mine"><b>My case studies</b><span>The one you chose for each example, in one list.</span></a><a class="toolcard panel" href="#diagrams"><b>Diagrams and simulations</b><span>${FIGL.length} of them: labelled diagrams to test yourself on, and simulations to play with.</span></a><a class="toolcard panel" href="#glossary"><b>Glossary</b><span>Every term from every lesson, in one searchable list.</span></a><a class="toolcard panel" href="#flashcards"><b>Flashcards</b><span>See the term, say what it means, flip. The ones you miss come back sooner.</span></a><a class="toolcard panel" href="#about"><b>About</b><span>What the site follows, and what it does not do.</span></a></div>
     </div>`;
   }
 
@@ -241,7 +249,7 @@
     document.title = `${T.title} · Geography | Fresh`;
     view.innerHTML = `<div class="page" style="${hue(S)}">${crumbs([['#geography', 'Geography'], ['#' + S.hash, S.label], ['', 'Topic ' + T.n]])}
       <header class="page-head"><p class="kicker">${S.label} · Topic ${T.n}</p><h1>${esc(T.title)}</h1><p>${plural(T.lectures.length, 'lesson')} and ${T.lectures.reduce((a, l) => a + l.ns, 0)} ideas${exs.length ? `, and ${plural(exs.length, 'case study')} to choose` : ''}. Work through them in order.</p></header>
-      <div class="cards">${T.lectures.map(l => `<a class="lcard panel" href="#${l.id}"><div class="lcard-top"><b>${l.code}</b>${done.has(l.id) ? `<span class="tick is-done">${TICK}</span>` : ''}</div><h3>${esc(l.title)}</h3><p>${esc(l.blurb)}</p><ul data-secs="${l.id}">${(l.secs || []).map(x => `<li>${inline(x)}</li>`).join('')}</ul><div class="lcard-foot"><span>${l.mins} min read</span><span>${plural(l.nd, 'term')}</span><span>${plural(l.q, 'question')}</span></div></a>`).join('')}</div>
+      <div class="cards">${T.lectures.map(l => `<a class="lcard panel" href="#${l.id}"><div class="lcard-top"><b>${l.code}</b>${done.has(l.id) ? `<span class="tick is-done">${TICK}</span>` : ''}</div><h3>${esc(l.title)}</h3><p>${esc(l.blurb)}</p><ul data-secs="${l.id}">${(l.secs || []).map(x => `<li>${inline(x)}</li>`).join('')}</ul><div class="lcard-foot"><span>${l.mins} min read</span><span>${plural(l.nd, 'term')}</span><span>${plural(l.q, 'question')}</span>${l.fg && l.fg.length ? `<span>${plural(l.fg.length, 'diagram')}</span>` : ''}</div></a>`).join('')}</div>
       ${exs.length ? `<section class="block"><h2>Case studies in this topic</h2>${exs.map(dseBlock).join('')}</section>` : ''}
       <nav class="lect-nav" aria-label="Topics">${prev ? `<a href="#${prev.hash}"><small>Previous topic</small><b>${prev.n} · ${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.hash}"><small>Next topic</small><b>${next.n} · ${esc(next.title)}</b></a>` : '<span></span>'}</nav>
     </div>`;
@@ -260,7 +268,7 @@
     document.title = `${L.title} · Geography | Fresh`;
     const side = `<aside class="rail side" aria-label="Lessons in this topic"><div class="rail-box panel"><h4>${S.label} · Topic ${T.n}</h4>${T.lectures.map(l => `<a href="#${l.id}" class="${l === L ? 'is-on' : ''}${done.has(l.id) ? ' is-done' : ''}"><b>${l.code}</b><span>${esc(l.title)}</span></a>`).join('')}<h4 style="margin-top:10px">Go to</h4><a href="#${T.hash}" style="grid-template-columns:1fr">Topic ${T.n} overview</a><a href="#${S.hash}" style="grid-template-columns:1fr">All ${S.label} topics</a><a href="#cases" style="grid-template-columns:1fr">Case studies</a></div></aside>`;
     view.innerHTML = `<div class="lecture" style="${hue(S)}">${side}<article class="sheet">${crumbs([['#geography', 'Geography'], ['#' + S.hash, S.label], ['#' + T.hash, `${T.n} ${T.title}`], ['', L.code]])}
-      <header class="lect-head" style="margin-top:14px"><div class="lect-tags"><span class="tag">${S.label} ${L.code}</span><span>${L.mins} min read</span><span>${plural(L.ns, 'idea')}</span><span>${plural(L.nd, 'term')}</span><span>${plural(L.q, 'question')}</span></div><h1>${esc(L.title)}</h1><div class="first-look" id="firstLook"><span class="lbl">First look</span>Loading the lesson…</div></header><div id="lectBody"></div></article>
+      <header class="lect-head" style="margin-top:14px"><div class="lect-tags"><span class="tag">${S.label} ${L.code}</span><span>${L.mins} min read</span><span>${plural(L.ns, 'idea')}</span><span>${plural(L.nd, 'term')}</span><span>${plural(L.q, 'question')}</span>${L.fg && L.fg.length ? `<span>${plural(L.fg.length, 'diagram')}</span>` : ''}</div><h1>${esc(L.title)}</h1><div class="first-look" id="firstLook"><span class="lbl">First look</span>Loading the lesson…</div></header><div id="lectBody"></div></article>
       <aside class="rail toc" aria-label="In this lesson"><div class="rail-box panel" id="tocBox"><h4>In this lesson</h4></div></aside></div>`;
     let rec;
     try { rec = (await lectData(L))[L.id]; } catch (e) { rec = null; }
@@ -273,7 +281,7 @@
     const isDone = done.has(L.id);
     $('#lectBody').innerHTML = `
       <div class="sec-chips" role="group" aria-label="Jump to an idea">${L.secs.map((s, i) => `<button type="button" class="chip" data-sec="${i + 1}">${i + 1}. ${esc(plain(s))}</button>`).join('')}</div>
-      <div class="notes">${blocks(rec.b)}</div>
+      <div class="notes">${blocks(rec.b, L)}</div>
       ${rec.f.length ? `<section class="block"><h2>Formulas and layouts</h2><div class="formulas">${rec.f.map(f => `<div><span class="pat">${inline(f[0])}</span><span>${inline(f[1])}</span></div>`).join('')}</div></section>` : ''}
       ${rec.w.length ? `<section class="block"><h2>Watch out</h2><ul class="watch">${rec.w.map(w => `<li>${inline(w)}</li>`).join('')}</ul></section>` : ''}
       ${rec.m.length ? `<section class="block" id="quickBlock"><h2>Quick questions <button type="button" class="chip" data-act="test" aria-pressed="false">Test yourself</button></h2><p class="sub">Say the answer in your head first. In Test yourself, tap an answer to see it.</p><dl class="ms">${rec.m.map(m => `<div><dt>${inline(m[0])}</dt><dd>${inline(m[1])}</dd></div>`).join('')}</dl></section>` : ''}
@@ -281,11 +289,35 @@
       <div class="done-row"><p>${isDone ? 'You have finished this lesson.' : 'Read it, learnt the terms, tried the questions?'}</p><button type="button" class="btn small${isDone ? ' ghost' : ''}" data-act="done">${isDone ? 'Done ✓ (undo)' : 'Mark as done'}</button></div>
       <p class="report-row">${reportBtn(`Lesson ${S.label} ${L.code}: ${L.title}`)}</p>
       <nav class="lect-nav" aria-label="Lessons">${prev ? `<a href="#${prev.id}"><small>Previous</small><b>${prev.code} · ${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.id}"><small>Next</small><b>${next.code} · ${esc(next.title)}</b></a>` : `<a href="#${S.hash}"><small>End of ${S.label}</small><b>Back to all topics</b></a>`}</nav>`;
-    if (dse) { const el = document.getElementById('d-' + dse); if (el) el.scrollIntoView(); }
+    if (dse) { const el = document.getElementById(dse.startsWith('fig-') ? dse : 'd-' + dse); if (el) el.scrollIntoView(); }
+    figsUp(() => here(L.id) || !!dse);
     if (window.IntersectionObserver) {
       const links = $$('.rail.toc a'), io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { const n = e.target.dataset.secno; links.forEach(a => a.classList.toggle('is-on', a.dataset.sec === n)); } }); }, { rootMargin: '-80px 0px -70% 0px' });
       $$('.notes h2').forEach(h => io.observe(h)); cleanups.push(() => io.disconnect());
     }
+  }
+
+  /* ---------- diagrams and simulations ---------- */
+  function vFigs() {
+    document.title = 'Diagrams and simulations · Geography | Fresh';
+    const nS = FIGL.filter(x => x.k === 'sim').length;
+    const draw = only => { $('#figList', view).innerHTML = IDX.stages.map(S => { const ts = S.topics.map(T => { const fs = T.lectures.flatMap(L => (L.fg || []).map(x => FIGS[x[0]])).filter(x => !only || x.k === only); return fs.length ? `<section class="fg-topic"><h3><a href="#${T.hash}">${S.id === 'p1' || S.id === 'p2' ? T.n : S.label + ' ' + T.n} · ${esc(T.title)}</a></h3><div class="fg-grid">${fs.map(x => `<a class="fg-card panel" href="#fig/${x.id}"><span class="gfig-kind${x.k === 'sim' ? ' sim' : ''}">${x.k === 'sim' ? 'Simulation' : 'Diagram'}</span><b>${esc(x.t)}</b><small>${x.L.stage.label} ${x.L.code} · ${esc(x.L.title)}</small></a>`).join('')}</div></section>` : ''; }).join(''); return ts ? `<h2 class="gc-paper" style="${hue(S)}">${S.label}: ${esc(S.name)}</h2>${ts}` : ''; }).join(''); };
+    view.innerHTML = `<div class="page">${crumbs([['#geography', 'Geography'], ['', 'Diagrams']])}
+      <header class="page-head"><p class="kicker">Draw it, move it, test it</p><h1>${FIGL.length} diagrams and simulations.</h1><p>Every one sits in its lesson too. ${nS} are simulations: move the sliders and watch what changes. On a labelled diagram, press Hide labels to test yourself.</p></header>
+      <div class="fg-filter" role="group" aria-label="Show"><button type="button" class="chip" data-only="" aria-pressed="true">All ${FIGL.length}</button><button type="button" class="chip" data-only="sim" aria-pressed="false">Simulations ${nS}</button><button type="button" class="chip" data-only="dia" aria-pressed="false">Diagrams ${FIGL.length - nS}</button></div>
+      <div id="figList"></div></div>`;
+    draw('');
+    $('.fg-filter', view).addEventListener('click', e => { const b = e.target.closest('[data-only]'); if (!b) return; $$('.fg-filter .chip', view).forEach(c => c.setAttribute('aria-pressed', String(c === b))); draw(b.dataset.only); });
+  }
+  function vFig(id) {
+    const x = FIGS[id]; if (!x) return vFigs();
+    const L = x.L, S = L.stage, k = FIGL.indexOf(x), prev = FIGL[k - 1], next = FIGL[k + 1];
+    document.title = `${x.t} · Geography | Fresh`;
+    view.innerHTML = `<div class="page fig-page" style="${hue(S)}">${crumbs([['#geography', 'Geography'], ['#diagrams', 'Diagrams'], ['', `${S.label} ${L.code}`]])}
+      <header class="page-head"><p class="kicker">${x.k === 'sim' ? 'Simulation' : 'Diagram'} · ${S.label} ${L.code}</p><h1>${esc(x.t)}</h1><p>From the lesson <a href="#${L.id}">${L.code} ${esc(L.title)}</a>.</p></header>
+      <div class="sheet fig-sheet">${figHolder(id, L.id)}</div>
+      <nav class="lect-nav" aria-label="Diagrams">${prev ? `<a href="#fig/${prev.id}"><small>Previous</small><b>${esc(prev.t)}</b></a>` : '<span></span>'}${next ? `<a href="#fig/${next.id}"><small>Next</small><b>${esc(next.t)}</b></a>` : `<a href="#diagrams"><small>That was the last one</small><b>All diagrams</b></a>`}</nav></div>`;
+    figsUp(() => here('fig/' + id));
   }
 
   /* ---------- case studies ---------- */
@@ -469,10 +501,11 @@
     if (!h || h === 'start') return startShow();
     startHide(); let st = null;
     if (h === 'geography') vHome(); else if (h === 'about') vAbout(); else if (h === 'glossary') vGloss(); else if (h === 'flashcards') vCards();
+    else if (h === 'diagrams') vFigs(); else if (h.startsWith('fig/')) vFig(h.slice(4));
     else if (h === 'cases') { vCases(); st = 'cases'; } else if (h === 'mine') { vMine(); st = 'cases'; } else if (h.startsWith('c/')) { vCase(h.slice(2)); st = 'cases'; }
     else if (STAGE[h]) { vStage(STAGE[h]); st = h; } else if (TOPIC[h]) { vTopic(TOPIC[h]); st = TOPIC[h].stage.hash; } else if (BY[h]) { vLecture(BY[h], dse); st = BY[h].stage.hash; } else vHome();
     $$('#tabs a').forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + st));
-    $$('.bar .tool[data-tool]').forEach(a => a.classList.toggle('is-on', h === a.dataset.tool));
+    $$('.bar .tool[data-tool]').forEach(a => a.classList.toggle('is-on', h === a.dataset.tool || (a.dataset.tool === 'diagrams' && h.startsWith('fig/'))));
     if (!dse) window.scrollTo(0, 0);
   }
 
@@ -483,7 +516,7 @@
     const toks = qIn.value.toLowerCase().split(/\s+/).filter(Boolean); if (!toks.length) return closeSearch();
     const out = SEARCH.filter(x => toks.every(t => x.hay.includes(t))).sort((a, b) => a.k - b.k || a.hay.indexOf(toks[0]) - b.hay.indexOf(toks[0])).slice(0, 12);
     resEl.hidden = false;
-    resEl.innerHTML = out.length ? out.map((x, i) => x.c ? `<a href="#c/${x.c}" class="${i ? '' : 'is-on'}"><b>Case study</b><span>${esc(x.t)}<em>${esc(GEO.meta[x.c].place)}</em></span></a>` : `<a href="#${x.L.id}" class="${i ? '' : 'is-on'}" style="${hue(x.L.stage)}"><b>${x.L.stage.label} ${x.L.code}</b><span>${esc(plain(x.t))}${x.k ? `<em>${x.k === 2 ? 'term' : 'idea'} in ${esc(x.L.title)}</em>` : ''}</span></a>`).join('') : '<div class="none">Nothing matches. Try one word, such as “meander”, “migration” or “quadrat”.</div>';
+    resEl.innerHTML = out.length ? out.map((x, i) => x.fig ? `<a href="#fig/${x.fig}" class="${i ? '' : 'is-on'}" style="${hue(x.L.stage)}"><b>${FIGS[x.fig].k === 'sim' ? 'Simulation' : 'Diagram'}</b><span>${esc(x.t)}<em>in ${x.L.stage.label} ${x.L.code} ${esc(x.L.title)}</em></span></a>` : x.c ? `<a href="#c/${x.c}" class="${i ? '' : 'is-on'}"><b>Case study</b><span>${esc(x.t)}<em>${esc(GEO.meta[x.c].place)}</em></span></a>` : `<a href="#${x.L.id}" class="${i ? '' : 'is-on'}" style="${hue(x.L.stage)}"><b>${x.L.stage.label} ${x.L.code}</b><span>${esc(plain(x.t))}${x.k ? `<em>${x.k === 2 ? 'term' : 'idea'} in ${esc(x.L.title)}</em>` : ''}</span></a>`).join('') : '<div class="none">Nothing matches. Try one word, such as “meander”, “migration” or “quadrat”.</div>';
   }
   qIn.addEventListener('input', search); qIn.addEventListener('focus', search);
   qIn.addEventListener('keydown', e => { if (e.key === 'Escape') { qIn.value = ''; closeSearch(); qIn.blur(); } if (e.key === 'Enter') { const a = $('a', resEl); if (a) { location.hash = a.getAttribute('href'); qIn.value = ''; closeSearch(); qIn.blur(); } } });
@@ -493,9 +526,10 @@
 
   /* ---------- boot ---------- */
   async function boot() {
-    try { const r = await fetch('data/tree.json?v=1'); if (!r.ok) throw new Error(r.status); IDX = await r.json(); }
+    try { const r = await fetch('data/tree.json?v=2'); if (!r.ok) throw new Error(r.status); IDX = await r.json(); }
     catch (e) { startEl.hidden = true; view.hidden = false; view.innerHTML = '<div class="page"><div class="panel" style="padding:26px"><h1 style="font-size:28px;margin-bottom:8px">The lesson list did not load</h1><p>Check your connection, then reload the page.</p></div></div>'; window.dispatchEvent(new Event('fresh-science-error')); return; }
     IDX.stages.forEach(S => { STAGE[S.hash] = S; S.all = []; S.topics.forEach(T => { T.stage = S; T.hash = `${S.hash}-t${T.n}`; TOPIC[T.hash] = T; T.lectures.forEach(L => { L.stage = S; L.topic = T; BY[L.id] = L; S.all.push(L); ALL.push(L); SEARCH.push({ L, t: L.title, k: 0, hay: `${L.code} ${L.title} ${S.label}`.toLowerCase() }); }); }); });
+    ALL.forEach(L => (L.fg || []).forEach(([id, t, k]) => { const x = { id, t, k, L }; FIGS[id] = x; FIGL.push(x); SEARCH.push({ fig: id, L, t, k: 4, hay: `${t} ${k === 'sim' ? 'simulation' : 'diagram'} ${L.title}`.toLowerCase() }); }));
     Object.entries(GEO.meta).forEach(([id, m]) => SEARCH.push({ c: id, t: m.title, k: 3, hay: `${m.title} ${m.place} ${m.when} ${dseOf(m.dse).title}`.toLowerCase() }));
     paint(); window.addEventListener('hashchange', route); route();
     window.dispatchEvent(new Event('fresh-science-ready'));   // hides Fresh's loading screen

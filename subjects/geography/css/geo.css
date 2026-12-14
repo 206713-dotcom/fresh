@@ -1,5 +1,6 @@
 /* Fresh Geography: what the site adds to Quilio's layout (app.css): the exams card, lesson extras, glossary and flashcards,
-   the case studies (classes gc-) and the maps. No animation loops; the only motion is a scroll the student asks for. */
+   the case studies (classes gc-), the maps, and the diagrams and simulations (classes gfig-, drawn by js/fig.js; they move only while on screen,
+   and stay still for reduced motion until Play is pressed). */
 :root { --py: var(--body); --clay: #9a4f25; --moss: #4d6a35; --land: #e4dbc3; --land-e: #b9aa86; --water: #dfe9e6; }
 .start h1 .hl { color: #134850; }
 .start-cta { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -133,3 +134,62 @@
 }
 @media (pointer: coarse) { #bar .search input { font-size: 16px; } }
 @media (prefers-reduced-motion: reduce) { .gc-card { transition: none; } }
+
+/* ---------- diagrams and simulations (js/fig.js) ---------- */
+.gfig { margin: 22px 0; padding: 14px 16px 14px; border-radius: 16px; background: #fffdf7; border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(40, 50, 30, .05); }
+.gfig-wait { min-height: 220px; display: grid; place-items: center; font: 400 15px/1.4 var(--display); color: var(--ink-3); }
+.gfig-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-bottom: 8px; }
+.gfig-head b { font: 500 17px/1.3 var(--display); color: var(--ink); flex: 1 1 200px; }
+.gfig-kind { font: 600 11px/1 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--hue, var(--accent)); padding: 5px 8px; border-radius: 999px; background: var(--tint); white-space: nowrap; }
+.gfig.is-sim .gfig-kind, .gfig-kind.sim { background: #fff1de; color: #a85d00; }
+.gfig-tools { display: flex; gap: 6px; flex-wrap: wrap; }
+.gfig-tool, .gfig-btn { font: 500 13.5px/1 var(--display); padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink-2); }
+.gfig-tool:hover, .gfig-btn:hover { border-color: var(--accent); color: var(--accent); }
+.gfig-tool[aria-pressed="true"] { background: var(--tint); color: var(--accent); border-color: var(--accent); }
+.gfig-stage { border-radius: 12px; overflow: hidden; background: #fbf8ef; border: 1px solid var(--line-2); }
+.gfig-stage svg { display: block; width: 100%; height: auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.gfig svg .t { font-family: var(--display); font-size: calc(14.5px * var(--k, 1)); fill: var(--ink); stroke: none; }
+.gfig svg .t.sm { font-size: calc(12.5px * var(--k, 1)); }
+.gfig svg .t.lg { font-size: calc(17px * var(--k, 1)); font-weight: 500; }
+.gfig svg .t.b { font-weight: 600; } .gfig svg .t.mute { fill: var(--ink-3); } .gfig svg .t.w { fill: #fff; }
+.gfig svg .t.halo, .gfig svg .gl-t { paint-order: stroke; stroke: rgba(255, 253, 247, .9); stroke-width: 3.5px; stroke-linejoin: round; }
+.gfig svg .gl { cursor: pointer; outline: none; }
+.gfig svg .gl:hover .gl-t, .gfig svg .gl.is-on .gl-t, .gfig svg .gl:focus-visible .gl-t { fill: var(--accent); }
+.gfig svg .gl.is-on circle { fill: var(--sun); }
+.gfig.quiz svg .gl:not(.shown) .gl-t { fill: var(--sun); font-weight: 700; }
+.gfig svg .gdrag { cursor: grab; outline: none; } .gfig.dragging svg .gdrag { cursor: grabbing; }
+.gfig svg .gdrag:focus-visible { stroke: var(--sun); stroke-width: 3; }
+.gfig-ctl { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-top: 12px; }
+.gfig-ctl:empty { display: none; }
+.gfig-sl { display: grid; gap: 4px; flex: 1 1 200px; min-width: 0; font: 400 14px/1.3 var(--display); color: var(--ink-2); }
+.gfig-sl b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.gfig-sl input { width: 100%; accent-color: var(--accent); height: 26px; margin: 0; }
+.gfig-ch { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font: 400 14px/1.3 var(--display); color: var(--ink-2); }
+.gfig-ch > span { margin-right: 4px; }
+.gfig-ch button { font: 500 13.5px/1 var(--display); padding: 8px 11px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink-2); }
+.gfig-ch button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.gfig-steps { display: flex; align-items: center; gap: 10px; flex: 1 1 100%; font: 400 14px/1 var(--display); color: var(--ink-3); }
+.gfig-steps button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font: 400 22px/1 var(--display); color: var(--ink); }
+.gfig-steps button:disabled { opacity: .35; cursor: default; }
+.gfig-dots { display: flex; gap: 6px; } .gfig-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); cursor: pointer; } .gfig-dots i.on { background: var(--accent); }
+.gfig-sn { margin-left: auto; }
+.gfig-out { min-height: 1.5em; margin-top: 10px; font: 400 16px/1.5 var(--body); color: var(--ink); }
+.gfig-out:empty { display: none; }
+.gfig-out b { font-weight: 600; } .gfig-hint { color: var(--ink-3); font-style: italic; }
+.gfig-cap { margin-top: 8px; font: 400 14px/1.45 var(--display); color: var(--ink-3); }
+.gfig-miss { padding: 20px; color: var(--ink-3); }
+.fig-sheet { padding: 6px clamp(0px, 2vw, 18px); max-width: 860px; margin: 0 auto; }
+.fig-sheet .gfig { margin: 0; }
+.fg-filter { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 18px; }
+.fg-filter .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.fg-topic { margin: 0 0 22px; } .fg-topic h3 { font: 500 18px/1.3 var(--display); margin: 0 0 10px; }
+.fg-topic h3 a { color: var(--ink); }
+.fg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.fg-card { display: grid; gap: 6px; align-content: start; padding: 14px 16px; border-radius: 14px; color: var(--ink); }
+.fg-card:hover { color: var(--ink); box-shadow: 0 0 0 2px var(--accent) inset; }
+.fg-card .gfig-kind { justify-self: start; } .fg-card b { font: 500 16.5px/1.3 var(--display); } .fg-card small { font: 400 13px/1.35 var(--display); color: var(--ink-3); }
+@media (max-width: 620px) {
+  .gfig { margin: 18px -6px; padding: 10px 10px 12px; border-radius: 14px; }
+  .gfig-head b { font-size: 16px; }
+  .gfig-sl { flex-basis: 100%; }
+}
