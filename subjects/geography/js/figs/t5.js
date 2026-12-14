@@ -171,8 +171,8 @@
       f.text(70, 34, 'Space', { cls: 'sm mute', al: 'start' });
       f.text(14, AB - 10, 'Atmosphere', { cls: 'sm mute', al: 'start' });
       f.text(14, GY + 24, 'Earth’s surface', { cls: 'sm mute', al: 'start' });
-      f.line(330, 18, 360, 18, { stroke: C.sun, 'stroke-width': 2.4 }); f.text(366, 23, 'Short-wave (sunlight)', { cls: 'sm', al: 'start' });
-      f.path('M330 46 q4 -4 8 0 t8 0 t8 0 t6 0', { stroke: C.warm, 'stroke-width': 2.4 }); f.text(366, 51, 'Long-wave (heat)', { cls: 'sm', al: 'start' });
+      f.line(250, 328, 280, 328, { stroke: C.sun, 'stroke-width': 2.4 }); f.text(288, 333, 'Short-wave (sunlight)', { cls: 'sm', al: 'start' });
+      f.path('M250 358 q4 -4 8 0 t8 0 t8 0 t6 0', { stroke: C.warm, 'stroke-width': 2.4 }); f.text(288, 363, 'Long-wave (heat)', { cls: 'sm', al: 'start' });
       const R = f.rand(9), mol = [], mG = f.g();
       for (let i = 0; i < 24; i++) mol.push(f.circle(40 + R() * 480, AT + 10 + R() * (AB - AT - 20), 4, { fill: C.slate, stroke: '#fff', 'stroke-width': 1, opacity: 0 }, mG));
       const molT = f.label(0, 0, 'Greenhouse gases', { dot: false, d: 'gases such as water vapour, carbon dioxide, methane and nitrous oxide that absorb heat and send some of it back towards the surface.' });
@@ -198,7 +198,7 @@
               : 'The <b>enhanced greenhouse effect</b>: people add more greenhouse gases (burning fossil fuels, deforestation, farming), so more heat is trapped and the Earth <b>warms</b> above its natural level.');
       }
       upd();
-      const spawn = q => { q.s = 0; q.x = 60 + R() * 440; q.y = -10; q.dx = 0.25; };
+      const spawn = q => { q.s = 0; q.x = 70 + R() * 380; q.y = -10; q.dx = 0.25; };
       ph.forEach(spawn);
       f.loop((t, dt) => {
         ph.forEach(q => {
@@ -207,8 +207,12 @@
           if (q.s === 0) { q.y += v; q.x += v * q.dx; if (q.y >= GY) { q.s = 1; q.y = GY; q.turn = AT + R() * (AB - AT); } }
           else if (q.s === 1) { q.y -= v; if (q.turn && q.y <= q.turn) { if (R() < p) { q.s = 2; } q.turn = 0; } if (q.y < -10) { spawn(q); q.wait = R() * 0.6; } }
           else { q.y += v; if (q.y >= GY) { q.s = 1; q.turn = AT + R() * (AB - AT); } }
-          if (q.s === 0) f.set(q.el, { d: `M${(q.x - 3).toFixed(1)} ${(q.y - 12).toFixed(1)} L${q.x.toFixed(1)} ${q.y.toFixed(1)}`, stroke: C.sun });
-          else { const w = Math.sin(q.y / 4) * 3; f.set(q.el, { d: `M${(q.x + w).toFixed(1)} ${(q.y + (q.s === 1 ? 12 : -12)).toFixed(1)} Q${(q.x - w).toFixed(1)} ${(q.y + (q.s === 1 ? 6 : -6)).toFixed(1)} ${(q.x + w).toFixed(1)} ${q.y.toFixed(1)}`, stroke: C.warm }); }
+          if (q.s === 0) f.set(q.el, { d: `M${(q.x - 5).toFixed(1)} ${(q.y - 20).toFixed(1)} L${q.x.toFixed(1)} ${q.y.toFixed(1)}`, stroke: C.sun });
+          else {
+            const dir = q.s === 1 ? 1 : -1; let d = '';
+            for (let k = 0; k <= 8; k++) { const yy = q.y + dir * k * 3; d += (k ? 'L' : 'M') + (q.x + Math.sin((yy - t * 40 * dir) / 3.2) * 3.5).toFixed(1) + ' ' + yy.toFixed(1); }
+            f.set(q.el, { d, stroke: C.warm });
+          }
         });
       });
     }

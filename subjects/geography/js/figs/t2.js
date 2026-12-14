@@ -379,7 +379,7 @@
       f.path(zz, { stroke: C.clay, 'stroke-width': 1.5 });
       f.arrow(70, 184, 230, 184, { stroke: C.clay, 'stroke-width': 1.8 });
       f.text(150, 206, 'Longshore drift', { cls: 'sm b halo', al: 'middle', fill: C.clay });
-      f.arrow(60, 296, 130, 236, { stroke: C.deep, 'stroke-width': 2.4 }); f.text(24, 314, 'Prevailing wind', { cls: 'sm b halo', fill: C.deep });
+      f.arrow(70, 276, 140, 216, { stroke: C.deep, 'stroke-width': 2.4 }); f.text(24, 304, 'Prevailing wind', { cls: 'sm b halo', fill: C.deep });
       const g = f.g();
       const SP = [[292, 140], [322, 147], [352, 151], [384, 153], [414, 153], [440, 150], [462, 145], [476, 136], [480, 122], [473, 108]];
       function stage(s) {
@@ -395,7 +395,7 @@
         if (s >= 2) f.text(390, 184, 'Spit', { cls: 'b halo', al: 'middle' }, g);
         if (s >= 3) {
           f.text(494, 116, 'Hooked end', { cls: 'sm b halo', al: 'start' }, g);
-          f.arrow(600, 296, 540, 240, { stroke: C.deep, 'stroke-width': 2.4 }, g); f.text(630, 314, 'Wind changes', { cls: 'sm b halo', al: 'end', fill: C.deep }, g);
+          f.arrow(590, 276, 530, 220, { stroke: C.deep, 'stroke-width': 2.4 }, g); f.text(630, 304, 'Wind changes', { cls: 'sm b halo', al: 'end', fill: C.deep }, g);
         }
       }
       f.steps([

@@ -420,8 +420,8 @@
       lab(f, 450, P(450) - 2, 'Trapped soil', { at: [470, 166], d: 'soil carried by run-off is caught behind the stones and builds up there.' }, g1);
       /* zai pits */
       BAR[1].forEach(x => {
-        f.path(`M${x - 13} ${P(x - 13)} Q${x} ${P(x) + 18} ${x + 13} ${P(x + 13)}Z`, { fill: C.soil2, stroke: C.ink2, 'stroke-width': 0.8 }, g2);
-        plant(f, x, P(x) + 5, g2, { h: 24 });
+        f.path(`M${x - 17} ${P(x - 17)} Q${x} ${P(x) + 26} ${x + 17} ${P(x + 17)}Z`, { fill: C.soil2, stroke: C.ink2, 'stroke-width': 0.8 }, g2);
+        plant(f, x, P(x) + 8, g2, { h: 26 });
       });
       lab(f, 420, P(420) + 6, 'Zai pit', { at: [420, 146], d: 'a small pit dug around each plant that catches rain and holds nutrients.' }, g2);
       lab(f, 505, P(505) + 8, 'Manure', { at: [566, 176], d: 'manure or compost in the pit feeds the plant and improves the soil.' }, g2);
@@ -691,7 +691,7 @@
         f.set(s1, { display: st.one ? null : 'none' }); f.set(s3, { display: st.one ? 'none' : null });
         f.set(cross1, { display: st.cut ? null : 'none' }); f.set(cross3, { display: st.cut ? null : 'none' });
         const dep = d / st.U, risk = dep * (st.one ? 1 : 0.4);
-        const lv = lost > 0 ? ['Very low: shortages', C.bad] : risk < 0.1 ? ['High', C.good] : risk < 0.2 ? ['Medium', '#a85d00'] : ['Low', C.bad];
+        const lv = lost > 0 ? [st.one ? 'Very low: shortages' : 'Low: some shortage', C.bad] : risk < 0.1 ? ['High', C.good] : risk < 0.2 ? ['Medium', '#a85d00'] : ['Low', C.bad];
         f.say(sec, 'Energy security: ' + lv[0]); sec.setAttribute('style', 'fill:' + lv[1]);
         let o;
         if (diff > 0) o = `<b>Energy surplus</b> of ${diff}: the country produces more than it uses, so it can <b>export</b> energy. It does not depend on imports, so its <b>energy security</b> is high.` + (st.cut ? ' A cut by a supplier does not matter.' : '');

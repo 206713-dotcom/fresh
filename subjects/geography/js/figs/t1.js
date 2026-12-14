@@ -272,7 +272,7 @@
       const soilR = f.path(`M584 240L640 226L640 262L586 276Z`, { fill: C.soil, stroke: 'none' });
       f.path(pl(top.concat(chan)), { stroke: C.soil2, 'stroke-width': 1.4 });
       f.poly([[517, 246], [524, 268], [576, 268], [582, 246]], { fill: C.water, stroke: C.water2, 'stroke-width': 1.2 });
-      f.text(14, 166, 'Soil', { cls: 'sm mute', al: 'start' });
+      f.text(14, 166, 'Soil', { cls: 'sm mute halo', al: 'start' });
       f.text(626, 398, 'Rock', { cls: 'sm mute', al: 'end' });
       // land uses
       const tree = (x, p, s) => { const y = surf(x); f.line(x, y, x, y - 22 * s, { stroke: C.soil2, 'stroke-width': 2.4 }, p); f.circle(x, y - 34 * s, 18 * s, { fill: C.veg, stroke: C.veg2, 'stroke-width': 1.2 }, p); };
