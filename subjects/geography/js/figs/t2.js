@@ -499,12 +499,12 @@
           });
           note(330, 150, 'Gabions', 'end'); f.line(334, 154, 400, 200, { stroke: C.ink2, 'stroke-width': 1 }, g);
         } else if (mode === 3) {
-          f.path('M170 292 Q260 250 336 196 Q420 168 480 160 L640 158 L640 320 L170 320Z', { fill: C.sand, stroke: C.land2, 'stroke-width': 1.2 }, g);
+          f.path('M150 298 Q260 250 336 196 Q420 168 480 160 L640 158 L640 320 L150 320Z', { fill: C.sand, stroke: 'none' }, g); f.path('M150 298 Q260 250 336 196 Q420 168 480 160 L640 158', { stroke: C.land2, 'stroke-width': 1.2 }, g);
           f.path('M330 246 Q380 214 420 196 Q470 178 520 166', { stroke: C.ink2, 'stroke-width': 1.2, 'stroke-dasharray': '5 4' }, g);
           [540, 576, 612].forEach(x => house(f, x, 158, 1.1, g));
           f.path('M70 192 L150 192 L140 204 L80 204Z', { fill: C.slate, stroke: C.ink, 'stroke-width': 1 }, g); f.rect(118, 180, 14, 12, { fill: C.paper, stroke: C.ink, 'stroke-width': 1 }, g);
           f.path('M150 194 Q230 178 330 190', { stroke: C.ink2, 'stroke-width': 1.4, 'stroke-dasharray': '4 3' }, g);
-          note(110, 168, 'Ship adds sand'); note(470, 140, 'Wider, higher beach'); note(440, 220, 'Old beach', 'start', C.ink2);
+          note(110, 168, 'Ship adds sand'); note(430, 140, 'Wider, higher beach'); note(440, 220, 'Old beach', 'start', C.ink2);
         } else {
           f.path('M330 320 L330 208 Q400 204 470 205 L520 202 L520 320Z', { fill: C.mud, stroke: C.soil2, 'stroke-width': 1 }, g);
           f.path('M330 208 Q400 204 470 205 L520 202', { stroke: C.veg, 'stroke-width': 5 }, g);

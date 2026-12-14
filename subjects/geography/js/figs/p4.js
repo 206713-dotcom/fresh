@@ -87,17 +87,17 @@
 
   /* ---------------- f1-2 Sampling and safety ---------------- */
   G.def('p4-sampling', {
-    t: 'Sampling pebbles on a beach', k: 'sim', h: 370,
+    t: 'Sampling pebbles on a beach', k: 'sim', h: 390,
     c: 'Each dot is a pebble, drawn by its size, on a beach with three zones. Choose a method and a sample size, then compare the sample mean with the true mean of all 300 pebbles. Model data, not a real beach.',
     draw(f) {
-      const C = f.C, R = f.rand(11), P = [], X0 = 60, X1 = 600, AY = 300, X = v => X0 + (X1 - X0) * v / 120;
-      f.rect(0, 22, 24, 202, { fill: C.sea, stroke: 'none' });
-      f.rect(24, 22, 300, 202, { fill: '#e7d6a6', stroke: 'none' });
-      f.rect(324, 22, 176, 202, { fill: C.sand, stroke: 'none' });
-      f.rect(500, 22, 118, 202, { fill: '#ddd2ba', stroke: 'none' });
-      f.rect(618, 22, 22, 202, { fill: C.rock, stroke: 'none' });
-      [324, 500].forEach(x => f.line(x, 22, x, 224, { stroke: C.ink3, 'stroke-width': 1, 'stroke-dasharray': '4 4' }));
-      f.text(4, 18, 'Sea', { cls: 'sm mute', al: 'start' }); f.text(636, 18, 'Cliff', { cls: 'sm mute', al: 'end' });
+      const C = f.C, R = f.rand(11), P = [], X0 = 60, X1 = 600, AY = 322, X = v => X0 + (X1 - X0) * v / 120;
+      f.rect(0, 26, 24, 198, { fill: C.sea, stroke: 'none' });
+      f.rect(24, 26, 300, 198, { fill: '#e7d6a6', stroke: 'none' });
+      f.rect(324, 26, 176, 198, { fill: C.sand, stroke: 'none' });
+      f.rect(500, 26, 118, 198, { fill: '#ddd2ba', stroke: 'none' });
+      f.rect(618, 26, 22, 198, { fill: C.rock, stroke: 'none' });
+      [324, 500].forEach(x => f.line(x, 26, x, 224, { stroke: C.ink3, 'stroke-width': 1, 'stroke-dasharray': '4 4' }));
+      f.text(4, 21, 'Sea', { cls: 'sm mute', al: 'start' }); f.text(636, 21, 'Cliff', { cls: 'sm mute', al: 'end' });
       [['Lower beach 50%', 174], ['Middle 30%', 412], ['Upper 20%', 559]].forEach(([s, x]) => f.text(x, 245, s, { cls: 'sm', al: 'middle' }));
       const ZB = [26, 48, 80], ZS = [16, 20, 30], ZC = [7, 19, 26.5];
       for (let c = 0; c < 30; c++) for (let r = 0; r < 10; r++) {
@@ -110,10 +110,10 @@
       for (let v = 0; v <= 120; v += 20) { f.line(X(v), AY, X(v), AY + 5, {}); f.text(X(v), AY + 21, String(v), { cls: 'sm mute', al: 'middle' }); }
       f.text(X1, AY + 47, 'Pebble size (mm)', { cls: 'sm', al: 'end' });
       const dots = f.g();
-      const tl = f.line(X(trueMean), 268, X(trueMean), AY, { stroke: C.good, 'stroke-width': 2, 'stroke-dasharray': '4 3' });
-      const tt = f.text(f.clamp(X(trueMean), 100, 540), 262, `True mean ${Math.round(trueMean)} mm`, Object.assign({ cls: 'sm b halo', al: 'middle' }, ink(C.good)));
-      const sl = f.line(0, 290, 0, AY, { stroke: C.warm, 'stroke-width': 3 });
-      const stx = f.text(0, 285, '', Object.assign({ cls: 'sm b halo', al: 'middle' }, ink(C.warm)));
+      const tl = f.line(X(trueMean), 282, X(trueMean), AY, { stroke: C.good, 'stroke-width': 2, 'stroke-dasharray': '4 3' });
+      const tt = f.text(f.clamp(X(trueMean), 100, 540), 276, `True mean ${Math.round(trueMean)} mm`, Object.assign({ cls: 'sm b halo', al: 'middle' }, ink(C.good)));
+      const sl = f.line(0, 308, 0, AY, { stroke: C.warm, 'stroke-width': 3 });
+      const stx = f.text(0, 302, '', Object.assign({ cls: 'sm b halo', al: 'middle' }, ink(C.warm)));
       void tl; void tt;
       let method = 0, seed = 1, off = 0.5;
       const pickRandom = (list, k, rnd) => { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, k); };
@@ -405,7 +405,7 @@
       f.label(470, cy + 6, 'Station Road', { at: [470, cy + 26], al: 'middle', dot: false, d: '90 pedestrians in 10 minutes, so the line is three quarters as wide as High Street\'s.' });
       f.label(cx - 6, 90, 'Market Street', { at: [cx - 16, 90], al: 'end', dot: false, d: '60 pedestrians in 10 minutes: half the width of the High Street line.' });
       f.label(cx - 6, 250, 'Mill Lane', { at: [cx - 16, 250], al: 'end', dot: false, d: '30 pedestrians in 10 minutes: the thinnest line, the quietest street.' });
-      f.label(cx, cy, 'Town centre', { at: [cx + 26, cy + 52], al: 'start', d: 'the centre of the CBD, where the streets meet.' });
+      f.label(cx, cy, 'Town centre', { at: [cx - 40, cy - 36], al: 'end', d: 'the centre of the CBD, where the streets meet.' });
       f.rect(430, 236, 196, 92, { fill: C.paper, stroke: C.line, rx: 8 });
       f.text(444, 258, 'Pedestrians in 10 min', { cls: 'sm b', al: 'start' });
       f.line(446, 282, 506, 282, { stroke: C.warm, 'stroke-width': 100 * K, 'stroke-linecap': 'butt', opacity: 0.85 }); f.text(516, 287, '100', { cls: 'sm', al: 'start' });
@@ -589,7 +589,7 @@
         return s + 'Z';
       };
       const lines = ['Very\nangular', 'Angular', 'Sub-\nangular', 'Sub-\nrounded', 'Rounded', 'Well\nrounded'];
-      for (let c = 1; c <= 6; c++) { const x = 63 + (c - 1) * 103; f.path(stoneD(x, 64, 30, c, 40 + c, 1.15), { fill: C.rock, stroke: C.rock2, 'stroke-width': 1.4 }); f.text(x, 114, String(c), { cls: 'b', al: 'middle' }); f.text(x, 136, lines[c - 1], { cls: 'sm mute', al: 'middle' }); }
+      for (let c = 1; c <= 6; c++) { const x = 63 + (c - 1) * 103; f.path(stoneD(x, 56, 30, c, 40 + c, 1.15), { fill: C.rock, stroke: C.rock2, 'stroke-width': 1.4 }); f.text(x, 104, String(c), { cls: 'b', al: 'middle' }); f.text(x, 134, lines[c - 1], { cls: 'sm mute', al: 'middle' }); }
       f.line(20, 178, 620, 178, { stroke: C.line, 'stroke-width': 1 });
       const st = f.path('', { fill: C.rock, stroke: C.rock2, 'stroke-width': 1.6 }), cal = f.g();
       f.text(330, 230, 'Long axis', { cls: 'sm mute', al: 'start' });
@@ -654,7 +654,7 @@
   });
 
   G.def('p4-groyne-drift', {
-    t: 'Longshore drift and a groyne', k: 'sim', h: 384,
+    t: 'Longshore drift and a groyne', k: 'sim', h: 392,
     c: 'Change the direction the waves come from. Material builds up on the updrift side of the groyne, so measuring down from the top of the groyne on each side shows the direction of drift. The heights are the lesson\'s example.',
     draw(f) {
       const C = f.C, GX = 320, SH = 140;
@@ -672,7 +672,7 @@
       f.line(0, 222, 640, 222, { stroke: C.line, 'stroke-width': 1 });
       f.text(16, 244, 'Seen from the sea', { cls: 'sm mute', al: 'start' });
       const side = f.g();
-      f.text(40, 378, 'West', { cls: 'sm', al: 'start' }); f.text(600, 378, 'East', { cls: 'sm', al: 'end' });
+      f.text(40, 380, 'West', { cls: 'sm', al: 'start' }); f.text(600, 380, 'East', { cls: 'sm', al: 'end' });
       let dir = 1;
       const shore = x => x < GX ? SH + dir * 18 * Math.pow(x / GX, 2) : SH - dir * 18 * Math.pow((640 - x) / (640 - GX), 2);
       const upd = () => {
@@ -711,7 +711,7 @@
     t: 'Delimiting the CBD along a transect', k: 'sim', h: 372,
     c: 'Drag the dashed marker to where you think the edge of the CBD is, then check the other measures. The land use figures are the lesson\'s; the storeys and pedestrian counts are model data.',
     draw(f) {
-      const C = f.C, xs = [0, 1, 2, 3, 4, 5].map(i => 110 + i * 86), Y0 = 212, Y1 = 44;
+      const C = f.C, xs = [0, 1, 2, 3, 4, 5].map(i => 110 + i * 86), Y0 = 212, Y1 = 58;
       const M = [
         { n: 'CBD land use', t: 'Buildings in CBD use (%)', v: [100, 90, 75, 60, 25, 10], max: 100, ticks: [0, 25, 50, 75, 100], u: '%' },
         { n: 'Storeys', t: 'Mean storeys', v: [7, 6, 5, 4, 2, 2], max: 8, ticks: [0, 2, 4, 6, 8], u: ' storeys' },
@@ -734,7 +734,7 @@
       function upd() {
         const D = M[m], Y = v => Y0 - (Y0 - Y1) * v / D.max;
         f.clear(ax); D.ticks.forEach(v => { f.line(60, Y(v), 64, Y(v), {}, ax); f.text(56, Y(v) + 4, String(v), { cls: 'sm mute', al: 'end' }, ax); });
-        f.text(70, 26, D.t, { cls: 'sm b', al: 'start' }, ax);
+        f.text(70, 24, D.t, { cls: 'sm b', al: 'start' }, ax);
         if (m === 0) f.line(64, Y(50), 600, Y(50), { stroke: C.ink3, 'stroke-width': 1, 'stroke-dasharray': '3 3' }, ax);
         f.clear(bars); D.v.forEach((v, i) => { f.rect(xs[i] - 18, Y(v), 36, Y0 - Y(v), { fill: C.teal, stroke: 'none', opacity: 0.85 }, bars); f.text(xs[i], Y(v) - 6, String(v), { cls: 'sm', al: 'middle' }, bars); });
         place();
@@ -855,10 +855,10 @@
     draw(f) {
       const C = f.C, NM = ['Car', 'Bus', 'Walk', 'Cycle'], PAL = [C.teal, C.sun, C.veg, C.slate], v = [16, 6, 14, 4], ccx = 160, ccy = 160, r = 122;
       const pie = f.g(), bar = f.g();
-      f.text(470, 40, '%', { cls: 'sm mute', al: 'end' }); f.text(600, 40, 'Angle', { cls: 'sm mute', al: 'end' });
-      const rows = NM.map((n, i) => { const y = 74 + i * 36; f.rect(340, y - 13, 16, 16, { fill: PAL[i], stroke: 'none' }); return { a: f.text(364, y, '', { cls: 'sm', al: 'start' }), p: f.text(470, y, '', { cls: 'sm', al: 'end' }), d: f.text(600, y, '', { cls: 'sm b', al: 'end' }) }; });
+      f.text(505, 40, '%', { cls: 'sm mute', al: 'end' }); f.text(612, 40, 'Angle', { cls: 'sm mute', al: 'end' });
+      const rows = NM.map((n, i) => { const y = 74 + i * 36; f.rect(340, y - 13, 16, 16, { fill: PAL[i], stroke: 'none' }); return { a: f.text(364, y, '', { cls: 'sm', al: 'start' }), p: f.text(505, y, '', { cls: 'sm', al: 'end' }), d: f.text(612, y, '', { cls: 'sm b', al: 'end' }) }; });
       f.line(340, 214, 610, 214, { stroke: C.line, 'stroke-width': 1 });
-      const tot = { a: f.text(364, 238, '', { cls: 'sm b', al: 'start' }), p: f.text(470, 238, '100', { cls: 'sm b', al: 'end' }), d: f.text(600, 238, '360°', { cls: 'sm b', al: 'end' }) };
+      const tot = { a: f.text(364, 238, '', { cls: 'sm b', al: 'start' }), p: f.text(505, 238, '100', { cls: 'sm b', al: 'end' }), d: f.text(612, 238, '360°', { cls: 'sm b', al: 'end' }) };
       f.text(340, 278, 'Divided bar', { cls: 'sm mute', al: 'start' });
       let last = 2;
       const sl = NM.map((n, i) => f.slider({ l: n, min: 0, max: 30, step: 1, v: v[i], on: x => { v[i] = x; last = i; upd(); } }));
@@ -911,7 +911,7 @@
       const C = f.C, AY = 168, X = v => 50 + v * 4.5, v = [34, 48, 52, 52, 61, 70, 96];
       f.line(40, AY, 600, AY, {});
       for (let k = 0; k <= 120; k += 20) { f.line(X(k), AY, X(k), AY + 5, {}); f.text(X(k), AY + 22, String(k), { cls: 'sm mute', al: 'middle' }); }
-      f.text(600, 214, 'Long axis (mm)', { cls: 'sm', al: 'end' });
+      f.text(600, 225, 'Long axis (mm)', { cls: 'sm', al: 'end' });
       const rg = f.g(), meanL = f.line(0, AY + 6, 0, 236, { stroke: C.warm, 'stroke-width': 2.4 }), medL = f.line(0, AY + 6, 0, 272, { stroke: C.teal, 'stroke-width': 2.4, 'stroke-dasharray': '5 3' });
       const meanT = f.text(0, 254, '', Object.assign({ cls: 'sm b halo', al: 'middle' }, ink(C.warm))), medT = f.text(0, 292, '', Object.assign({ cls: 'sm b halo', al: 'middle' }, ink(C.teal)));
       const dots = v.map((x, i) => f.drag(f.circle(0, 0, 9, { fill: C.rock, stroke: C.rock2, 'stroke-width': 1.4 }), { label: 'Pebble ' + (i + 1), on: px => { v[i] = f.clamp(Math.round((px - 50) / 4.5), 0, 120); upd(); }, key: dx => { v[i] = f.clamp(v[i] + dx, 0, 120); upd(); } }));
@@ -969,14 +969,14 @@
     t: 'Reaching a conclusion', k: 'sim', h: 340,
     c: 'Drag the bars to change the results at five sites; the verdict and a model conclusion are rewritten with figures and any exceptions. It starts with the lesson\'s example.',
     draw(f) {
-      const C = f.C, v = [0.15, 0.22, 0.19, 0.31, 0.40], xs = [0, 1, 2, 3, 4].map(i => 140 + i * 100), Y0 = 296, Y = x => Y0 - x * 400;
-      f.text(20, 26, 'Hypothesis: velocity increases downstream', { cls: 'sm b', al: 'start' });
-      const verd = f.text(620, 26, '', { cls: 'lg b', al: 'end' });
+      const C = f.C, v = [0.15, 0.22, 0.19, 0.31, 0.40], xs = [0, 1, 2, 3, 4].map(i => 140 + i * 100), Y0 = 296, Y = x => Y0 - x * 380;
+      f.text(20, 30, 'Hypothesis: velocity increases downstream', { cls: 'sm b', al: 'start' });
+      const verd = f.text(620, 32, '', { cls: 'lg b', al: 'end' });
       for (let k = 0; k <= 0.6001; k += 0.2) { f.line(84, Y(k), 600, Y(k), { stroke: C.faint, 'stroke-width': 1 }); f.text(78, Y(k) + 4, trim(k, 1), { cls: 'sm mute', al: 'end' }); }
-      f.line(84, 52, 84, Y0, {}); f.line(84, Y0, 600, Y0, {});
+      f.line(84, 60, 84, Y0, {}); f.line(84, Y0, 600, Y0, {});
       f.text(30, 176, 'Velocity (m/s)', { cls: 'sm b', al: 'middle', transform: 'rotate(-90 30 176)' });
       xs.forEach((x, i) => f.text(x, Y0 + 22, 'Site ' + (i + 1), { cls: 'sm', al: 'middle' }));
-      const bars = v.map((x, i) => { const g = f.g(); const r = f.rect(0, 0, 50, 0, { fill: C.teal, stroke: 'none', opacity: 0.85 }, g); const h = f.rect(0, 0, 50, 10, { fill: C.ink2, stroke: 'none', rx: 3 }, g); const t = f.text(xs[i], 0, '', { cls: 'sm b', al: 'middle' }); f.drag(g, { label: 'Velocity at site ' + (i + 1), on: (px, py) => { v[i] = f.clamp(Math.round((Y0 - py) / 400 * 100) / 100, 0.05, 0.6); upd(); }, key: (dx, dy) => { v[i] = f.clamp(Math.round((v[i] - dy * 0.01) * 100) / 100, 0.05, 0.6); upd(); } }); return { r, h, t }; });
+      const bars = v.map((x, i) => { const g = f.g(); const r = f.rect(0, 0, 50, 0, { fill: C.teal, stroke: 'none', opacity: 0.85 }, g); const h = f.rect(0, 0, 50, 10, { fill: C.ink2, stroke: 'none', rx: 3 }, g); const t = f.text(xs[i], 0, '', { cls: 'sm b', al: 'middle' }); f.drag(g, { label: 'Velocity at site ' + (i + 1), on: (px, py) => { v[i] = f.clamp(Math.round((Y0 - py) / 380 * 100) / 100, 0.05, 0.6); upd(); }, key: (dx, dy) => { v[i] = f.clamp(Math.round((v[i] - dy * 0.01) * 100) / 100, 0.05, 0.6); upd(); } }); return { r, h, t }; });
       function upd() {
         v.forEach((x, i) => { f.set(bars[i].r, { x: xs[i] - 25, y: Y(x), height: Y0 - Y(x) }); f.set(bars[i].h, { x: xs[i] - 25, y: Y(x) - 4 }); f.set(bars[i].t, { y: Y(x) - 10 }); f.say(bars[i].t, x.toFixed(2)); });
         const falls = []; for (let i = 1; i < 5; i++) if (v[i] <= v[i - 1]) falls.push(i);
