@@ -92,5 +92,5 @@ GEO.cases['tourism-thailand'] = {
     { t: 'Thailand is closing its iconic bay from ‘The Beach’ indefinitely to repair destruction by tourists', org: 'World Economic Forum', url: 'https://weforum.org/agenda/2018/10/thailand-is-closing-its-iconic-bay-from-the-beach-after-a-temporary-pause-in-visitors-wasnt-enough-to-repair-destruction-by-tourists', date: '2018-10' },
     { t: 'Flying to Thailand? A $13 tourist entry fee could be coming in 2027', org: 'Khaosod English', url: 'https://www.khaosodenglish.com/featured/2026/11/11/flying-to-thailand-a-13-tourist-entry-fee-could-be-coming-in-2027/', date: '2026-11' }
   ],
-  checked: ''
+  checked: 'Checked 2026-12-14: 34 claims checked; Maya Bay coral loss corrected from up to 50% to more than 80% (The Guardian, via WEF), Phi Phi seawater intrusion made a warned risk, entry fee updated to the 450-baht proposal (mid-2027 at the earliest), unsourced Phuket link removed, two sources with unverified titles replaced.'
 };
