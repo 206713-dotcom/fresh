@@ -552,7 +552,7 @@
       f.rect(cx - half, WL, 2 * half, BED - WL, { fill: C.water, stroke: 'none' });
       const flood = f.path('', { fill: C.water, stroke: 'none', opacity: 0.4 }), fl = f.path('', { stroke: C.water2, 'stroke-width': 1.4, 'stroke-dasharray': '6 5' });
       const ground = f.g(), layers = f.g();
-      f.path(`M${cx - half} ${BANK}L${cx - half} ${BED}Q${cx} ${BED + 10} ${cx + half} ${BED}L${cx + half} ${BANK}L640 ${BANK}L640 340L0 340L0 ${BANK}Z`, { fill: C.land2, stroke: 'none' }, ground);
+      f.path(pl(XL.map(x => [x, base(x)])) + `L${cx - half} ${BED}Q${cx} ${BED + 10} ${cx + half} ${BED}` + pl(XR.slice().reverse().map(x => [x, base(x)])).replace('M', 'L') + 'L640 340L0 340Z', { fill: C.land2, stroke: 'none' }, ground);
       const edge = f.path('', { stroke: C.soil2, 'stroke-width': 1.4 });
       f.label(100, 290, 'Floodplain', { dot: false, d: 'the wide, flat land beside the river, built up from silt (alluvium) dropped in floods.' });
       const lev = f.label(cx - half - 4, BANK - 4, 'Levée', { at: [cx - half - 80, BANK - 44], al: 'end', d: 'a natural raised bank, built up beside the channel by coarse material dropped in floods.' });
