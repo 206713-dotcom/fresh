@@ -1,7 +1,7 @@
 // Case study: Rwanda, a low-income country rebuilding after 1994 (8.3.4, development in an MIC or LIC)
 GEO.cases['development-rwanda'] = {
   facts: [
-    { k: 'Income group', v: 'Low-income country (LIC); GDP per capita about US$1,000 in 2024 (World Bank)', s: [4] },
+    { k: 'Income group', v: 'Low-income country (LIC) in the World Bank’s 2026–27 classification; GDP per capita about US$1,000 in 2024 (World Bank)', s: [23, 4] },
     { k: 'HDI', v: '0.578 for 2023, ranked 159th (UNDP Human Development Report 2025)', s: [0, 1] },
     { k: 'Life expectancy', v: 'About 68 years in 2023', s: [0, 3] },
     { k: 'Poverty', v: 'About half: 52% lived on less than US$2.15 a day (2017 prices) and 78% on less than US$3.65 (Sida poverty analysis, 2024)', s: [21] },
@@ -56,6 +56,7 @@ GEO.cases['development-rwanda'] = {
     { t: 'Macro Poverty Outlook: Rwanda', org: 'World Bank', url: 'https://thedocs.worldbank.org/en/doc/abe5cf51a0ac4ec940e2d297f8937a5f-0140012025/original/Rwanda.pdf', date: '2025' },
     { t: 'Rwanda: country data (GDP per capita, current US$)', org: 'World Bank Open Data', url: 'https://data.worldbank.org/country/رواندا', date: '2025' },
     { t: 'Outreach Programme on the 1994 Genocide against the Tutsi in Rwanda: historical background', org: 'United Nations', url: 'https://static.un.org/en/preventgenocide/rwanda/historical-background.shtml', date: '' },
+    { t: 'World Bank Country and Lending Groups', org: 'World Bank (Data Help Desk)', url: 'https://datahelpdesk.worldbank.org/knowledgebase/articles/906519', date: '2026-07' },
     { t: 'Rwanda: Massacre of the Tutsi minority', org: 'United States Holocaust Memorial Museum', url: 'https://www.ushmm.org/en/genocide-prevention/countries/rwanda/massacre-of-the-tutsi-minority', date: '' },
     { t: 'Vision 2050 (abridged version)', org: 'Republic of Rwanda (Rwanda Development Board)', url: 'https://lmis.rdb.rw/media/resources/English-Vision_2050_Abridged_version_WEB_Final.pdf', date: '2020' },
     { t: 'What must change to unlock double-digit economic growth', org: 'The New Times (Rwanda)', url: 'https://www.newtimes.co.rw/article/32117/news/economy/what-must-change-to-unlock-double-digit-economic-growth', date: '' },
@@ -74,5 +75,5 @@ GEO.cases['development-rwanda'] = {
     { t: 'MDPA Rwanda 2023 (multidimensional poverty analysis, final, May 2024)', org: 'Sida (Swedish International Development Cooperation Agency)', url: 'https://cdn.sida.se/app/uploads/2024/08/12150441/MDPA-Rwanda-2023_final-May2024.pdf', date: '2024-05' },
     { t: 'Outreach Programme on the 1994 Genocide against the Tutsi in Rwanda: Secretary-General’s message, 2019 commemoration', org: 'United Nations', url: 'https://static.un.org/en/preventgenocide/rwanda/commemorations-2019-sg-message.shtml', date: '2019-04' }
   ],
-  checked: ''
+  checked: 'Checked 2026-12-14: 32 claims checked; unconfirmed 47.6% poverty replaced by 52% below US$2.15 (Sida, 2024), genocide toll changed from about one million to more than 800,000 (UN), unsupported landlocked/undersea-cable, mobile-coverage superlative, digital ID and RDB growth claims removed with their ITU and Africa Renewal sources, Umuganda Rwf106 billion re-sourced to KT Press, revenue-sharing 10% and ICT funding split added; GDP per capita, HDI, growth, Vision 2050 thresholds, maternal mortality, tourism and gorilla permit figures confirmed.'
 };
