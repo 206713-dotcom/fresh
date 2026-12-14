@@ -39,7 +39,7 @@
   const chosen = () => { const S = stage(), sel = st.sel[S.id]; return new Set(sel && sel.length ? sel : S.topics.map(T => T.hash)); };
 
   /* ---------------- the local AI: this section opens once it is downloaded ---------------- */
-  const engine = () => window.FreshMarker || window.QuilioAI || null;   // the AI marker (../../fresh-marker.js) when it is on the page
+  const engine = () => window.OwnMarker || null;   // the subject's own AI marker, when it has one
   const asAI = s => s.saved || s.phase === 'ready' || s.phase === 'loading' || s.phase === 'saved' ? { phase: 'ready' }
     : s.phase === 'blocked' ? { phase: 'blocked', why: String((engine() && engine().device().blocked) || '') }
     : { phase: s.phase === 'unknown' ? 'checking' : s.phase, loaded: s.loaded, total: s.total, error: s.error };
@@ -152,12 +152,13 @@
   }
   // whether the local AI is downloaded, at the top of the page: questions open only once it is
   function badge() {
+    if (ai.phase === 'none') return '';   // this subject has no AI: nothing to say about one
     const pct = ai.total ? Math.min(100, Math.round(ai.loaded / ai.total * 100)) : 0;
     const [cls, html] = ai.phase === 'ready' ? ['on', '<b>Local AI downloaded.</b> Written answers are marked on this device.']
       : ai.phase === 'checking' ? ['', 'Checking for the local AI…']
         : ai.phase === 'downloading' ? ['busy', `<b>Downloading the local AI…</b> ${pct}%`]
           : ai.phase === 'verifying' ? ['busy', '<b>Checking the download…</b>']
-            : ai.phase === 'none' || ai.phase === 'blocked' ? ['off', '<b>The local AI cannot run on this device.</b>']
+            : ai.phase === 'blocked' ? ['off', '<b>The local AI cannot run on this device.</b>']
               : ['off', `<b>Local AI not downloaded.</b> ${st.solo ? 'You mark your own written answers.' : 'Download it, or mark your own answers.'} <button type="button" class="btn" data-gp="dl">Download</button>`];
     return `<p class="gp-ai ${cls}" role="status"><i aria-hidden="true"></i><span>${html}</span></p>`;
   }
@@ -174,14 +175,14 @@
   function lockPage() {
     const A = engine(), size = Math.round(((A && A.model) || window.FreshAIModel || {}).size / 1e6 || 400);
     const checking = ai.phase === 'checking';
-    const body = ai.phase === 'none' ? '<p>The local AI could not load on this page. You can still mark your own answers with the mark scheme.</p><div class="gp-dl">' + SOLO() + '</div>'
+    const body = ai.phase === 'none' ? '<p>Write your answer, then open the mark scheme and tick the points you made.</p><div class="gp-dl">' + SOLO() + '</div>'
       : ai.phase === 'blocked' ? `<p>${esc(ai.why)} You can still mark your own answers with the mark scheme.</p><div class="gp-dl">${SOLO()}</div>`
         : `<p>The local AI can mark your written answers, every mark-scheme point, on this device. Download it once (about ${size} MB), or start now and mark them yourself with the mark scheme.</p>
           <div class="gp-dl"><button type="button" class="btn" data-gp="dl">Download the local AI</button>${SOLO(true)}<button type="button" class="chip" data-gp="cancel" hidden>Cancel</button></div>
           <div class="meter gp-bar" hidden><i></i></div><p class="gp-meter gp-muted" aria-live="polite"></p>
           <p class="gp-muted">Best on Wi-Fi. Nothing you write leaves your device.</p>`;
     return `<div class="gp-body"><section class="panel gp-lock"><span class="gp-lock-ico">${LOCK}</span>
-      <div><h2>${checking ? 'Checking for the local AI…' : ai.phase === 'none' || ai.phase === 'blocked' ? 'The local AI cannot run here' : 'Choose how your answers are marked'}</h2>${checking ? '' : body}</div>
+      <div><h2>${checking ? 'Checking for the local AI…' : ai.phase === 'none' ? 'Mark your own answers' : ai.phase === 'blocked' ? 'The local AI cannot run here' : 'Choose how your answers are marked'}</h2>${checking ? '' : body}</div>
       <ol class="gp-how"><li><b>Pick your level and topics</b><span>KS3, IGCSE, AS or A Level, any mix of topics.</span></li><li><b>Answer, one after another</b><span>Multiple choice, calculations and written questions, with no end.</span></li><li><b>It aims at your weak spots</b><span>Your weakest lectures come up most, and missed questions come back.</span></li></ol></section></div>`;
   }
   function paintBadge() { const top = live() && $('.gp-ai', root); if (top) top.outerHTML = badge(); }

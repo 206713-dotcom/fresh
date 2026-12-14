@@ -13,14 +13,10 @@ import { mountPaperMocks } from './paper-mocks.mjs?v=paper-catalogue';
 const get = id => document.getElementById(id);
 const select = get('task');
 const editor = get('response');
-// AI feedback needs the on-device marker: until it is downloaded, the answer box opens the download pop-up (not in a timed attempt)
-const aiGate = window.FreshAIGate?.essay('English Language', 'html:not([data-exam-active]) #response, #mark, #generate-example');
 const feedback = get('feedback');
 const status = get('mark-status');
 const storage = get('storage');
 let task;
-let worker;
-let timeout;
 let remaining;
 let deadline;
 let interval;
@@ -89,15 +85,8 @@ function resetTimer() {
   updateClock();
 }
 
-function cancelFeedback() {
-  clearTimeout(timeout);
-  worker?.terminate();
-  worker = undefined;
-  get('mark').disabled = false;
-  get('generate-example').disabled = false;
-  get('mark-cancel').hidden = true;
-  get('example-cancel').hidden = true;
-  get('example-status').textContent = '';
+function clearMarking() {
+  window.SelfMark?.start('english:' + task.id);
   feedback.replaceChildren();
   status.textContent = '';
 }
@@ -168,7 +157,6 @@ function showTask() {
   get('example-note').textContent = minWords && countWords(task.example) < minWords
     ? 'Worked excerpt for this question. Generate another answer for a full response.'
     : 'Worked example for this question.';
-  get('example-ai').replaceChildren();
   get('model-answer').open = false;
   get('show-example').setAttribute('aria-expanded','false');
   get('review').open = false;
@@ -177,7 +165,7 @@ function showTask() {
     text.textContent = name + ' · ' + max + ' marks. ' + guidance;
     return text;
   }));
-  cancelFeedback();
+  clearMarking();
   resetTimer();
   updateWords();
   updateCompletion();
@@ -229,10 +217,8 @@ editor.addEventListener('input', () => {
     write('draft:' + task.id, editor.value);
   }
   updateWords();
-  if (!get('mark').disabled) {
-    feedback.replaceChildren();
-    status.textContent = '';
-  }
+  feedback.replaceChildren();
+  status.textContent = '';
 });
 get('reviewed').addEventListener('click', () => {
   const reviewed = read('review:' + task.id) !== '1';
@@ -268,11 +254,6 @@ function appendText(parent, tag, text) {
   parent.append(item);
 }
 
-get('mark-cancel').addEventListener('click', () => {
-  cancelFeedback();
-  status.textContent = 'Marking cancelled. Your response is still available.';
-  get('mark').focus();
-});
 const modelDetails = get('model-answer');
 const showModel = get('show-example');
 showModel.addEventListener('click',()=>{
@@ -281,87 +262,25 @@ showModel.addEventListener('click',()=>{
   modelDetails.querySelector('summary').focus();
 });
 modelDetails.addEventListener('toggle',()=>showModel.setAttribute('aria-expanded',String(modelDetails.open)));
-get('example-cancel').addEventListener('click',()=>{
-  cancelFeedback();
-  get('example-status').textContent = 'Model answer request cancelled.';
-  get('generate-example').focus();
-});
 
-function requestAI(mode) {
-  if (examActive() || get('mark').disabled) return;
-  const generating = mode === 'example';
-  const notice = generating ? get('example-status') : status;
-  const answer = generating ? '' : editor.value.trim();
-  if (!generating && !answer) {
-    notice.textContent = 'Write a response before requesting feedback.';
+// Mark it myself (../self-mark.js): the task's own criteria, with a mark to choose for each
+get('mark').addEventListener('click', () => {
+  if (examActive()) return;
+  if (!editor.value.trim()) {
+    status.textContent = 'Write a response first.';
     focusDeskEditor();
     return;
   }
-  if (!navigator.gpu) {
-    notice.textContent = 'WebGPU is unavailable in this browser. Use the worked example or try a compatible device.';
-    return;
-  }
-  const markButton = get('mark');
-  const generateButton = get('generate-example');
-  const stop = get(generating ? 'example-cancel' : 'mark-cancel');
-  markButton.disabled = generateButton.disabled = true;
-  stop.hidden = false;
-  const destination = generating ? get('example-ai') : feedback;
-  destination.replaceChildren();
-  notice.textContent = 'Starting the on-device model…';
-  const fail = message => {
-    cancelFeedback();
-    notice.textContent = message + ' The worked example is still available.';
-  };
-  try {
-    worker ??= new Worker(new URL('./marker-worker.mjs?v=qwen3-14', import.meta.url), { type: 'module' });
-    worker.onerror = () => fail('The model could not load.');
-    worker.onmessage = ({ data }) => {
-      if (data.progress) {
-        notice.textContent = data.progress;
-        return;
-      }
-      clearTimeout(timeout);
-      if (data.error || (generating ? !data.modelAnswer : !data.result)) {
-        fail(data.error || 'The model returned no response.');
-        return;
-      }
-      markButton.disabled = generateButton.disabled = false;
-      stop.hidden = true;
-      if (generating) {
-        notice.textContent = 'Model answer ready.';
-        appendText(destination, 'h4', 'AI-generated model answer');
-        const text = document.createElement('p');
-        text.className = 'model-prose';
-        text.textContent = data.modelAnswer;
-        destination.append(text);
-        return;
-      }
-      if (editor.value.trim() !== answer) {
-        notice.textContent = 'The draft changed during marking. Request feedback on the revised draft.';
-        return;
-      }
-      const {total,criteria,nextStep} = data.result;
-      notice.textContent = '';
-      appendText(destination, 'h4', 'Estimated practice mark · ' + total + '/' + task.marks);
-      for (const {name,max,mark,evidence,comment} of criteria) {
-        const item = document.createElement('section');
-        appendText(item,'strong',name+' · '+mark+'/'+max);
-        appendText(item,'p',comment);
-        if (evidence) appendText(item,'blockquote',evidence);
-        notebook.addFeedbackAction(item, task, { name, evidence, comment, nextStep });
-        destination.append(item);
-      }
-      appendText(destination,'p','Next step · '+nextStep);
-    };
-    timeout = setTimeout(()=>fail('The model timed out.'),300000);
-    worker.postMessage({task,answer,mode});
-  } catch {
-    fail('The model could not start.');
-  }
-}
-get('mark').addEventListener('click',()=>requestAI('mark'));
-get('generate-example').addEventListener('click',()=>requestAI('example'));
+  status.textContent = '';
+  const id = 'english:' + task.id;
+  const escape = text => String(text).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  window.SelfMark.start(id);
+  feedback.innerHTML = window.SelfMark.html(id, {
+    max: task.marks, button: 'button',
+    groups: task.criteria.map(([title, max, guidance]) => ({ title, max, points: guidance ? [escape(guidance)] : [] })),
+    save: ({ score, max }) => { write('own-mark:' + task.id, score + '/' + max, null); }
+  });
+});
 
 function examActive() {
   return attempt?.submittedAt === null;
@@ -381,7 +300,6 @@ function showAttempt() {
   get('response-label').textContent = editor.readOnly ? 'Submitted response · read only' : 'Your response';
   resetPhoto();
   get('desk-clear').disabled = editor.readOnly;
-  aiGate?.relock();
   showSelfMark(task, attempt);
   editor.spellcheck = !attempt;
   editor.setAttribute('autocorrect', attempt ? 'off' : 'on');

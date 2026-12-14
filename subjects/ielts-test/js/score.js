@@ -4,7 +4,7 @@
    - Writing and Speaking: a band for each criterion.
        1. measure(): things that can be counted (length, paragraphs, an overview, linking words, range of words and
           sentences, slips) give a quick estimate and concrete suggestions. This always runs.
-       2. The AI marker on the student's device (../../fresh-marker.js), when it is downloaded, reads the answer against
+       2. The AI marker on the student's device (none at the moment), when it is downloaded, reads the answer against
           the band descriptors and gives its own bands and comments (aiPrompt / aiRead). The two are blended, and the
           counted limits still apply (an answer far under length cannot score high).
      Both are estimates, and the page says so.
@@ -198,7 +198,7 @@
     strengths: { type: 'array', items: { type: 'string' }, minItems: 1, maxItems: 2 }, improve: { type: 'array', items: { type: 'string' }, minItems: 2, maxItems: 3 } }),
     required: CRIT[task].map(c => c[0]).concat(['strengths', 'improve']) });
   const cut = (s, n) => { const w = String(s || '').trim().split(/\s+/); return w.length > n ? w.slice(0, n).join(' ') + ' …' : w.join(' '); };
-  // the messages for FreshMarker.chat, and the JSON shape of the reply
+  // the messages for an AI marker, and the JSON shape of the reply
   function aiPrompt(task, o) {
     const keys = CRIT[task].map(c => c[0]);
     const desc = (task === 'w1' ? [DESC.ta1, DESC.cc] : task === 'w2' ? [DESC.ta2, DESC.cc] : [DESC.fc]).concat([DESC.lr, DESC.gra]).join('\n');

@@ -230,16 +230,16 @@ test('if the AI fails, cannot be read or takes too long, the key-word result sta
 });
 
 /* ---------- the two pages ---------- */
-test('both sites load the shared marker and Chemistry’s engine, with no inline script', () => {
+test('both sites load the shared marker and Chemistry’s mark-scheme reader, with no AI download and no inline script', () => {
   const chem = /Content-Security-Policy" content="([^"]+)"/.exec(read('subjects/chemistry/index.html'))[1];
   const part = (csp, name) => (csp.split(';').map(s => s.trim()).find(s => s.startsWith(name + ' ')) || '').split(/\s+/).slice(1);
   for (const site of ['igcse-cs', 'coordinated-science']) {
     const html = read(`subjects/${site}/index.html`), csp = /Content-Security-Policy" content="([^"]+)"/.exec(html)[1];
-    const order = ['../chemistry/js/fresh-ai-model.js', '../chemistry/js/ai-engine.js', '../chemistry/js/ai-marker.js', '../local-marker.js', 'app.js'].map(s => html.indexOf(`src="${s}?`));
+    const order = ['../chemistry/js/ai-marker.js', '../local-marker.js', 'app.js'].map(s => html.indexOf(`src="${s}?`));
     assert.ok(order.every((x, i) => x > 0 && (!i || x > order[i - 1])), site + ': scripts in order');
     assert.match(html, /<link rel="stylesheet" href="\.\.\/local-marker\.css\?v=/);
-    // one copy of the model for every site: the same script addresses as Chemistry's page
-    for (const s of ['fresh-ai-model.js', 'ai-engine.js', 'ai-marker.js']) assert.equal(new RegExp(`chemistry/js/${s.replace('.', '\\.')}(\\?v=[^"]+)"`).exec(html)[1], new RegExp(`"js/${s.replace('.', '\\.')}(\\?v=[^"]+)"`).exec(read('subjects/chemistry/index.html'))[1], s);
+    // the same script address as Chemistry's page
+    for (const s of ['ai-marker.js']) assert.equal(new RegExp(`chemistry/js/${s.replace('.', '\\.')}(\\?v=[^"]+)"`).exec(html)[1], new RegExp(`"js/${s.replace('.', '\\.')}(\\?v=[^"]+)"`).exec(read('subjects/chemistry/index.html'))[1], s);
     // the policy lets in what Chemistry's lets in for the engine, and nothing more
     assert.doesNotMatch(part(csp, 'script-src').join(' '), /'unsafe-inline'|'unsafe-eval'/);
     for (const name of ['script-src', 'worker-src', 'connect-src']) for (const src of part(csp, name)) assert.ok(part(chem, name).includes(src), `${site} ${name} ${src} is in Chemistry’s policy`);

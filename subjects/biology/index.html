@@ -5,7 +5,7 @@
 <script src="../../gis-points.js?v=9"></script>
 <script src="../../fresh-class.js?v=1" data-subject="biology" defer></script>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://gc.zgo.at; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://gisfresh.goatcounter.com; font-src 'self' data:; connect-src 'self' https://gisfresh.goatcounter.com https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co; media-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://gc.zgo.at; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://gisfresh.goatcounter.com; font-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com https://gisfresh.goatcounter.com https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co; media-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <!-- fresh-preload: the security policy above stops the browser fetching ahead, so the scripts are listed here and load together. Made by scripts/preload-links.mjs: run it again after changing a script tag or an import. -->
 <link rel="preload" as="script" href="../science-loading.js?v=1">
 <link rel="preload" as="script" href="site/life.js?v=bio-14">
@@ -13,7 +13,7 @@
 <link rel="preload" as="script" href="site/lab.js?v=bio-14">
 <link rel="preload" as="script" href="site/bfilms.js?v=bio-14">
 <link rel="preload" as="script" href="../fresh-cards.js?v=3">
-<link rel="modulepreload" href="site/app.js?v=bio-17">
+<link rel="modulepreload" href="site/app.js?v=bio-20">
 <link rel="modulepreload" href="src/content.js">
 <link rel="modulepreload" href="src/curriculum/classification-adapter.js">
 <link rel="modulepreload" href="src/curriculum/batch01-classification.js">
@@ -184,10 +184,10 @@
 <script src="site/bfilms.js?v=bio-14"></script>
 <script src="../fresh-cards.js?v=3"></script>
 <script defer src="site/intro.js?v=3"></script>
-<!-- the AI marker for written answers, shared with the other subjects -->
-<script defer src="../../fresh-ai-gate.js?v=7"></script>
-<script defer src="../../fresh-marker.js?v=20"></script>
-<script defer src="../local-marker.js?v=5"></script>
-<script type="module" src="site/app.js?v=bio-17"></script>
+<!-- Biology's own AI marker for written answers -->
+<script defer src="../../fresh-ai-gate.js?v=8"></script>
+<script defer src="../own-ai/own-ai.js?v=1" data-subject="biology"></script>
+<script defer src="../local-marker.js?v=7"></script>
+<script type="module" src="site/app.js?v=bio-20"></script>
 </body>
 </html>

@@ -44,7 +44,6 @@ test('every subject with AI marking loads Mark it myself before its own marking 
 test('only the AI buttons wait for the download; the answer boxes stay open', () => {
   assert.match(read('local-marker.js'), /lock: '\[data-lm="mark"\], \[data-gp="mark"\]'/);
   assert.match(read('economics/site/practice.js'), /const LOCK = '\[data-wq-ai\] \[data-wq-mark\], \[data-wq-local\]'/);
-  assert.match(read('igcse-cs/exam/practice.mjs'), /essay\('Computer Science', '\[data-ai-mark\]'\)/);
   // homework is the exception: its marks go to the teacher
   assert.match(read('chemistry/js/ai-marker.js'), /const LOCK = '\.hw-quiet \.q\[data-k="q"\] textarea, \[data-act="mark"\]/);
   assert.match(read('chemistry/js/classroom.js'), /#hwBody \[data-rv="self"\]'\)\.forEach\(b => b\.remove\(\)\)/);

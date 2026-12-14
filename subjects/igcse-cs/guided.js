@@ -22,7 +22,7 @@ function load() { try { return {...blank(), ...JSON.parse(localStorage.getItem(K
 function keep() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch { /* storage unavailable */ } }
 
 /* ---------------- the local AI: this section opens once it is downloaded ---------------- */
-const engine = () => window.FreshMarker || window.QuilioAI || null;   // the AI marker (../../fresh-marker.js) when it is on the page
+const engine = () => window.OwnMarker || null;   // the subject's own AI marker, when it has one
 const marker = () => window.LocalMarker || null;
 // st.solo: the student chose to start without the AI and mark their own written answers (../self-mark.js)
 const opened = () => ai.phase === 'ready' || (st?.solo && !!window.SelfMark);
@@ -174,12 +174,13 @@ const head = () => `<header class="topic-head gp-head"><p class="crumbs"><a href
 
 // whether the local AI is downloaded, at the top of the page: questions open only once it is
 function badge() {
+  if (ai.phase === 'none') return '';   // this subject has no AI: nothing to say about one
   const pct = ai.total ? Math.min(100, Math.round(ai.loaded / ai.total * 100)) : 0;
   const [cls, html] = ai.phase === 'ready' ? ['on', '<b>Local AI downloaded.</b> Written answers are marked on this device.']
     : ai.phase === 'checking' ? ['', 'Checking for the local AI…']
       : ai.phase === 'downloading' ? ['busy', `<b>Downloading the local AI…</b> ${pct}%`]
         : ai.phase === 'verifying' ? ['busy', '<b>Checking the download…</b>']
-          : ai.phase === 'none' || ai.phase === 'blocked' ? ['off', '<b>The local AI cannot run on this device.</b>']
+          : ai.phase === 'blocked' ? ['off', '<b>The local AI cannot run on this device.</b>']
             : ['off', `<b>Local AI not downloaded.</b> ${st?.solo ? 'You mark your own written answers.' : 'Download it, or mark your own answers.'} <button type="button" class="btn btn-small" data-gp="dl">Download</button>`];
   return `<p class="gp-ai ${cls}" role="status"><i aria-hidden="true"></i><span>${html}</span></p>`;
 }
@@ -200,7 +201,7 @@ function codeAndTable(code) {
 const SOLO = quiet => window.SelfMark ? `<button type="button" class="btn${quiet ? ' btn-quiet' : ''}" data-gp="solo">Start and mark it myself</button>` : '';
 function lockPage() {
   const A = engine(), size = Math.round((A?.model?.size || window.FreshAIModel?.size || 4e8) / 1e6);
-  const body = ai.phase === 'none' ? '<p>The local AI could not load on this page. You can still mark your own answers with the mark scheme.</p><div class="gp-dl">' + SOLO() + '</div>'
+  const body = ai.phase === 'none' ? '<p>Write your answer, then open the mark scheme and tick the points you made.</p><div class="gp-dl">' + SOLO() + '</div>'
     : ai.phase === 'blocked' ? `<p>${esc(ai.why)} You can still mark your own answers with the mark scheme.</p><div class="gp-dl">${SOLO()}</div>`
       : `<p>The local AI can mark your written answers on this device. Download it once (about ${size} MB), or start now and mark them yourself with the mark scheme.</p>
         <div class="gp-dl"><button type="button" class="btn" data-gp="dl">Download the local AI</button>${SOLO(true)}<button type="button" class="btn btn-quiet btn-small" data-gp="cancel" hidden>Cancel</button></div>
@@ -208,9 +209,9 @@ function lockPage() {
         <p class="gp-muted">Best on Wi-Fi. Nothing you write leaves your device.</p>`;
   const how = [['Pick your topics', 'Any mix of the 10 topics, Paper 1, Paper 2 or all of them. Multiple choice, written answers and code to trace.'],
     ['It finds your weak spots', 'Each answer updates a score for its lesson. The next question goes for the lesson you know least, and questions you got wrong come back a few turns later.'],
-    ['You see which points you made', 'Written answers are checked against every mark-scheme point, by you or by the AI on your device.']];
+    ['You see which points you made', 'Written answers are checked against every mark-scheme point, one by one.']];
   return head() + `<section class="card gp-lock"><div class="gp-lock-main"><span class="gp-lock-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.3v2"/></svg></span>
-    <h2>${ai.phase === 'checking' ? 'Checking for the local AI…' : 'Choose how your answers are marked'}</h2>${ai.phase === 'checking' ? '' : body}</div>
+    <h2>${ai.phase === 'checking' ? 'Checking for the local AI…' : ai.phase === 'none' ? 'Mark your own answers' : 'Choose how your answers are marked'}</h2>${ai.phase === 'checking' ? '' : body}</div>
     <ol class="gp-how">${how.map(([h, p]) => `<li><b>${h}</b><span>${p}</span></li>`).join('')}</ol></section>`;
 }
 function paintBadge() { const top = box?.isConnected && box.querySelector('.gp-ai'); if (top) top.outerHTML = badge(); }

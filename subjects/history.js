@@ -6,9 +6,7 @@ import { paperFourModels } from './history-paper-four-models.js';
 import { skillMarking } from './history-skills-marking.js';
 import { core, depths, prescribed } from './history-content.js';
 import { modelAnswers, questions } from './history-practice.js';
-import { markHistory } from './history-marker.js?v=qwen3-3';
 
-window.FreshAIGate?.essay('History', 'textarea[data-ai-answer], [data-ai-mark]');
 import { levelsFor, makeHistoryTask } from './history-mark-rubric.mjs';
 import { recallQuestions, studyTopics } from './history-study.js?v=section-filters';
 import { paperFourMocks } from './history-mocks.js?v=source-desk';
@@ -622,66 +620,49 @@ function studiedButton(id) {
   return button;
 }
 
+// Mark it myself (self-mark.js): the question's marking guidance, with the mark to choose.
+// assess() gives a mock exam the saved mark: 0 for a blank answer, null until the student has marked it.
 function markingPanel(draft, task) {
   const input = draft.querySelector('textarea');
+  const id = draft.dataset.historyDraft;
   const panel = element('div', '', 'history-marking');
   const status = element('p');
   status.setAttribute('role', 'status');
   const results = element('div');
-  const button = action('Mark answer on this device', assess);
-  // marked by the on-device AI: locked until it is downloaded (fresh-ai-gate.js)
-  input.dataset.aiAnswer = '';
-  button.dataset.aiMark = '';
-  if (!navigator.gpu) {
-    button.disabled = true;
-    status.textContent = 'Use the self-marking guidance on this browser. On-device marking requires WebGPU.';
-  } else {
-    panel.append(element('p', 'Marked by an AI on this device. Use the rubric to check the practice estimate.'));
-  }
+  const mine = () => state.answerFeedback?.[id];
+  const button = action('Mark it myself', () => {
+    if (!input.value.trim()) {
+      status.textContent = 'Write an answer first.';
+      input.focus();
+      return;
+    }
+    status.textContent = '';
+    window.SelfMark.start('history:' + id);
+    const guidance = element('div', task.guidance);
+    results.innerHTML = window.SelfMark.html('history:' + id, {
+      max: task.marks, scheme: guidance.innerHTML, button: 'history-action',
+      save: ({ score, max }) => {
+        state.answerFeedback ??= {};
+        state.answerFeedback[id] = { score, maximum: max, next: 'Marked by you with the marking guidance.' };
+        save();
+      }
+    });
+  });
 
   async function assess() {
-    if (button.disabled) return null;
-    const answer = input.value.trim();
-    results.replaceChildren();
-    if (answer.length > 10000) {
-      status.textContent = 'Keep your answer under 10,000 characters for marking.';
-      return null;
-    }
-    if (!answer) {
-      status.textContent = 'Blank answer · 0/' + task.marks;
-      return 0;
-    }
-    button.disabled = true;
-    try {
-      const result = await markHistory(task, answer, (message) => { status.textContent = message; });
-      if (input.value.trim() !== answer) {
-        status.textContent = 'Your draft changed during marking. Mark the revised answer when it is ready.';
-        return null;
-      }
-      status.textContent = 'Practice estimate · ' + result.total + '/' + result.max;
-      state.answerFeedback ??= {};
-      state.answerFeedback[draft.dataset.historyDraft] = { score: result.total, maximum: result.max, next: result.nextStep };
-      save();
-      for (const item of result.evidence) {
-        results.append(element('blockquote', item.quote), element('p', item.comment));
-      }
-      results.append(element('p', 'Next step · ' + result.nextStep));
-      return result.total;
-    } catch (error) {
-      status.textContent = error.message;
-      return null;
-    } finally {
-      button.disabled = false;
-    }
+    if (!input.value.trim()) return 0;
+    if (mine()) return mine().score;
+    status.textContent = 'Mark this answer first.';
+    return null;
   }
 
   input.addEventListener('input', () => {
-    if (state.answerFeedback?.[draft.dataset.historyDraft]) {
-      delete state.answerFeedback[draft.dataset.historyDraft];
+    if (mine()) {
+      delete state.answerFeedback[id];
       save();
     }
     results.replaceChildren();
-    if (!button.disabled && navigator.gpu) status.textContent = '';
+    status.textContent = '';
   });
   panel.append(button, status, results);
   return { panel, assess };
@@ -1441,7 +1422,7 @@ function renderPractice(focus) {
   mocks.addEventListener('history-open', () => {
     if (loaded) return;
     loaded = Promise.all([
-      import('./history-mock-view.js?v=ai-gate'),
+      import('./history-mock-view.js?v=self-mark-1'),
       import('./history-mocks.js?v=source-desk')
     ]).then(([{ renderMockExams }, { paperOneMocks, paperTwoMocks }]) => {
       const exams = [...paperOneMocks, ...paperTwoMocks, ...(state.course.route === '3' ? [] : paperFourMocks)];

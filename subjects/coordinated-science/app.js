@@ -414,7 +414,7 @@ marker.mount({topics: TOPICS, name: 'Coordinated Science', saved: async (key, r)
 function written(t) {
   const list = wIdx(t);
   if (!list.length) return '<p class="empty">No written questions at your tier for this topic yet.</p>';
-  return `<p class="intro">Write your answer as you would in the exam. Then mark it yourself with the mark scheme, or let the AI marker on your device do it.</p>${marker.note()}
+  return `<p class="intro">Write your answer as you would in the exam. Then mark it yourself with the mark scheme, or get a quick mark by key words.</p>${marker.note()}
   ${list.map(i => {
     const w = t.written[i], key = `${t.id}:${i}`, score = store.written[key];
     return `<section class="card written" id="w-${i}">

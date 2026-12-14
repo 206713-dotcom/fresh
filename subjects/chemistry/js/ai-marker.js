@@ -17,10 +17,9 @@
   'use strict';
   const doc = typeof document !== 'undefined' ? document : null;
   const GCx = () => root.GC || null;
-  // the AI marker (../../fresh-marker.js, Qwen3 4B) when the page has it; Quilio's own small engine otherwise
-  const AI = () => root.FreshMarker || root.QuilioAI || null;
+  const AI = () => root.OwnMarker || null;   // the subject's own AI marker, when it has one
   const TIMEOUT = 25000, TIMEOUT_DECIDE = 300000;
-  const MB = 'about 2.3 GB';
+  const MB = 'about 270 MB';
 
   /* ================= text ================= */
   // the key-word rules, exactly as js/app.js has them (app.js's own copy is used when it is on the page)
@@ -198,7 +197,7 @@
     const done = (via, reason) => ({ score: Math.min(q.k, count(points.map(p => p.hit))), max: q.k, via, reason: reason || '', flag: base.flag, points, ms: Date.now() - t0, aiReady: typeof o.complete === 'function' });
     if (ZERO.has(base.flag)) return done('rules', base.reason);
     if (base.flag) return done('keywords', base.reason);
-    /* The AI marker (fresh-marker.js, o.reader): it decides every point, key-word ones too, so an answer that has the
+    /* The AI marker (o.reader): it decides every point, key-word ones too, so an answer that has the
        key words but says the wrong thing ("the particles get bigger, so the balloon expands") does not keep the mark.
        Measured with the real model on 28 points: 27 agreed with the examiner. Every point is asked, so each one shows
        what the AI decided. */
@@ -259,7 +258,7 @@
 
   // can the AI mark right now? { use, why }
   function availability() {
-    const A = AI(); if (!A) return { use: false, why: 'The local AI is not on this page.' };
+    const A = AI(); if (!A) return { use: false, why: '' };
     if (A.ready()) return { use: true };
     const st = A.state(), d = A.device();
     if (st.saved || st.phase === 'loading' || st.phase === 'saved') return { use: true };   // it loads within the time allowed
@@ -358,7 +357,7 @@
     return el;
   }
   function paintNote(el) {
-    const A = AI(), st = A ? A.state() : { phase: 'none' }, d = A ? A.device() : { blocked: 'The local AI is not on this page.' }, kind = el.dataset.kind;
+    const A = AI(), st = A ? A.state() : { phase: 'none' }, d = A ? A.device() : { blocked: root.SelfMark && el.dataset.kind !== 'hw' ? 'Mark it myself opens the mark scheme for you to tick. Quick marking looks for key words.' : 'Answers are checked for the key words in the mark scheme.' }, kind = el.dataset.kind;
     const t = $('.qm-t', el), s = $('.qm-s', el), bar = $('.qm-bar', el), meter = $('.qm-meter', el), dl = $('[data-qm="dl"]', el), cancel = $('[data-qm="cancel"]', el);
     const ready = A && (A.ready() || st.saved || st.phase === 'loading'), busy = st.phase === 'downloading' || st.phase === 'verifying';
     const hw = kind === 'hw' ? ' Your teacher sees the marks.' : '';
@@ -454,7 +453,7 @@
     // CS and Coordinated Science load this file too and lock their own buttons (../../local-marker.js), but the pop-up is
     // set up here first, so its wording comes from here
     const chem = /\/chemistry\//.test(location.pathname);
-    if (root.FreshMarker) root.FreshMarker.mount({ subject: chem ? 'Chemistry' : undefined, lock: chem ? LOCK : '',
+    if (root.OwnMarker) root.OwnMarker.mount({ subject: chem ? 'Chemistry' : undefined, lock: chem ? LOCK : '',
       intro: 'An AI that runs on your device can mark your written answers. You can also mark them yourself with the mark scheme, with no download.',
       waiting: 'You can hide this and carry on. “Mark with AI” works as soon as it finishes.' });
     new MutationObserver(soon).observe(doc.body, { childList: true, subtree: true });

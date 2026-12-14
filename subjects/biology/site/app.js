@@ -119,23 +119,38 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && pop) close
 const PR = () => store.get('bio.practice', {});
 /* Two ways to mark a written answer, and the box is always open to write in:
    - Mark it myself: the mark scheme opens under the answer, and the student compares the two and ticks their points.
-   - Mark with AI: the AI marker Chemistry uses (../../fresh-marker.js: on the student's own device, one download for
-     every subject) ticks them. Only this button asks for the download (../../fresh-ai-gate.js), and it is not shown on a
-     device that cannot run it. The fair-play rules and the checking of each point are the shared ones (../local-marker.js). */
-const MK = () => (window.FreshMarker && window.LocalMarker ? window.FreshMarker : null);
-let gateOn = false, subjectWords = null, marking = Promise.resolve();
+   - Mark with AI: Biology's own AI marker (../../own-ai/own-ai.js: on the student's own device, a download for Biology only)
+     ticks them. The download (../../fresh-ai-gate.js) is offered by this button, and once a visit when the
+     student starts a written answer without it. Neither is shown on a device that cannot run it. An empty answer or a copy of the question gets no marks (../local-marker.js). */
+const MK = () => (window.OwnAI && window.LocalMarker ? window.OwnAI : null);
+let gateOn = false, marking = Promise.resolve();
 function markerGate() { const M = MK(); if (!M || gateOn) return; gateOn = true;
   const g = M.mount({ subject: 'Biology', lock: '[data-bmark]', intro: 'An AI that runs on your device can mark your written answers. You can also mark them yourself with the mark scheme, with no download.', waiting: 'You can hide this and carry on. “Mark with AI” works as soon as it finishes.' });
   const show = s => document.documentElement.classList.toggle('bio-no-ai', s.phase === 'blocked'); g.on(show); show(g.state());
 }
 const markerOn = () => !!(MK() && gateOn && MK().gate().ready());
 const asWritten = q => ({ q: q.stem.replace(/\s*\[\d+\]\s*$/, ''), marks: q.max, markScheme: q.rubric || [], model: q.explanation || '' });
-const bioWords = () => subjectWords || (subjectWords = window.LocalMarker.subjectOf([{ written: questions.filter(q => q.rubric).map(asWritten) }]));
+// no AI on this device yet: say so as the student starts their first written answer, not after they have written it.
+// Once a visit. "Not now" goes straight back to the answer box, which is never locked
+let offered = false;
+function offerAI(box) {
+  if (offered || !MK() || !gateOn) return;
+  const g = MK().gate(), go = () => { const ph = g.state().phase; if (offered || (ph !== 'missing' && ph !== 'error')) return; offered = true; g.ensure().catch(() => { if (box.isConnected) box.focus({ preventScroll: true }); }); };
+  if (g.state().phase !== 'checking') return go();
+  const off = g.on(s => { if (s.phase === 'checking') return; off(); if (document.activeElement === box) go(); });
+}
+document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches('.wq textarea')) setTimeout(offerAI, 0, e.target); });   // after the browser has finished moving the focus
 // start the model while the student writes their first answer, so marking does not wait for it
 document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches('.wq textarea') && markerOn()) MK().load().catch(() => { }); });
 // one answer at a time: { score, via: 'ai' | 'rules' | 'keywords', reason, points: [{ hit }] }
 function aiMark(card, q, answer) {
-  const job = marking.then(() => { if (!card.isConnected) throw new Error('left'); return window.LocalMarker.mark(asWritten(q), answer, { subject: bioWords(), complete: MK().complete, aiAll: true, prepare: MK().load }); });
+  const job = marking.then(async () => {
+    if (!card.isConnected) throw new Error('left');
+    // only an empty answer or a copy of the question is turned away; the AI reads everything else, short and oddly worded answers too
+    const w = asWritten(q); if (['blank', 'copy'].includes(window.LocalMarker.flagOf(w, answer))) return window.LocalMarker.mark(w, answer, {});
+    const hits = await MK().points({ stem: q.stem, rubric: q.rubric || [], answer });
+    return { via: 'ai', score: Math.min(q.max, hits.filter(Boolean).length), reason: '', points: hits.map(hit => ({ hit })) };
+  });
   marking = job.catch(() => { }); return job;
 }
 // the mark scheme under an answer, as ticks: hits are the points ticked, r the AI's result (none: the student marks it)

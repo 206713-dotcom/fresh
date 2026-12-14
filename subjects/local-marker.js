@@ -14,7 +14,7 @@
 (function (root) {
   'use strict';
   const doc = typeof document !== 'undefined' ? document : null;
-  const AI = () => root.FreshMarker || root.QuilioAI || null;   // ../fresh-marker.js (the AI marker), else ../chemistry/js/ai-engine.js
+  const AI = () => root.OwnMarker || null;   // the subject's own AI marker, when it has one
   const QM = () => root.QuilioMarker || null;   // ../chemistry/js/ai-marker.js
   const TIMEOUT = 25000, TIMEOUT_ALL = 300000;
   const YES_AT = 0.8;   // Quilio's measured line between a point that is really made and a look-alike
@@ -365,7 +365,7 @@
   })();
   const READERS = { cs: CS };
   // the AI marker has its own question to the model, for every subject; Quilio's small engine uses the readers above
-  const readerOf = o => { if (root.FreshMarker && o && o.complete === root.FreshMarker.complete) return root.FreshMarker.reader; const r = o && o.reader; return typeof r === 'string' ? (QM() ? READERS[r] : null) : r || QM(); };
+  const readerOf = o => { if (root.OwnMarker && o && o.complete === root.OwnMarker.complete) return root.OwnMarker.reader; const r = o && o.reader; return typeof r === 'string' ? (QM() ? READERS[r] : null) : r || QM(); };
   const localAI = s => String(s || '').replace(/Chemistry AI/g, 'local AI');
   function deadlineError() { return Object.assign(new Error('The local AI took too long'), { name: 'TimeoutError' }); }
   const failReason = e => e && e.name === 'TimeoutError' ? 'The local AI took too long, so key words were used.'
@@ -615,7 +615,7 @@
   function mount(o) {
     S.o = o || {}; S.subject = null;
     // only the AI buttons wait for the download (../fresh-ai-gate.js): writing an answer and marking it yourself never do
-    if (root.FreshMarker && policy) root.FreshMarker.mount({ subject: S.o.name, lock: '[data-lm="mark"], [data-gp="mark"]',
+    if (root.OwnMarker && policy) root.OwnMarker.mount({ subject: S.o.name, lock: '[data-lm="mark"], [data-gp="mark"]',
       intro: 'An AI that runs on your device can mark your written answers. You can also mark them yourself with the mark scheme, with no download.',
       waiting: 'You can hide this and carry on. “Mark with AI” works as soon as it finishes.' });
     if (S.on) return; S.on = true;

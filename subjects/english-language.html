@@ -43,8 +43,8 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
 <script src="english/studio-navigation.js?v=paper-mocks" defer></script>
 <link rel="stylesheet" href="../photo-ocr/photo-ocr.css?v=1">
 <script src="../photo-ocr/answer-import.js?v=1" defer></script>
-<script src="../fresh-ai-gate.js?v=7" defer></script>
-<script type="module" src="english/study.mjs?v=ai-gate-3"></script>
+<script src="self-mark.js?v=1" defer></script>
+<script type="module" src="english/study.mjs?v=self-mark-1"></script>
 <link rel="stylesheet" href="../fresh-subject-header.css?v=text-return">
 <link rel="stylesheet" href="english/devices.css?v=devices1">
 <link rel="stylesheet" href="english/theme.css?v=en1">
@@ -323,8 +323,7 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
         <div id="storage" role="status"></div>
         <div class="actions"><button id="desk-photo" type="button" aria-controls="desk-photo-import" hidden>Import answer photo</button><button id="desk-clear" type="button">Clear writing</button><button id="timer-toggle" type="button">Start timer</button><button id="timer-reset" type="button">Reset timer</button><button id="download" type="button">Download draft</button></div>
         <div id="desk-photo-import"></div>
-        <div class="actions" data-exam-help><button id="show-example" type="button" aria-controls="model-answer" aria-expanded="false">Show model answer</button><button id="reviewed" type="button" aria-pressed="false">Mark as reviewed</button><button id="mark" type="button" class="button">Get AI feedback</button><button id="mark-cancel" type="button" hidden>Cancel AI feedback</button></div>
-        <p class="note" data-exam-help>AI feedback is an experimental practice estimate. It requires WebGPU and an initial model download. Your response is processed on your device.</p>
+        <div class="actions" data-exam-help><button id="show-example" type="button" aria-controls="model-answer" aria-expanded="false">Show model answer</button><button id="reviewed" type="button" aria-pressed="false">Mark as reviewed</button><button id="mark" type="button" class="button">Mark it myself</button></div>
         <p id="mark-status" role="status"></p><div id="feedback" aria-live="polite"></div>
       </article>
     </div>
@@ -336,9 +335,6 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
     <details id="model-answer" data-exam-help>
       <summary>Model answer</summary>
       <p id="example-note" class="note"></p><p id="example"></p>
-      <div class="actions"><button id="generate-example" type="button">Generate another model answer</button><button id="example-cancel" type="button" hidden>Cancel generation</button></div>
-      <p class="note">Generated examples use the on-device AI and require WebGPU and a model download.</p>
-      <p id="example-status" role="status"></p><div id="example-ai"></div>
     </details>
     <details id="review" data-exam-help><summary>Self-mark this response</summary>
       <div id="self-mark-checks"><p>Check the response against the task before estimating a mark.</p>
