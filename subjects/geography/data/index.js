@@ -1,7 +1,7 @@
 /* Fresh Geography: what the site holds. Cambridge IGCSE Geography 0460, for examination in 2027, 2028 and 2029.
-   topics: the syllabus's ten topics and their sections (notes in data/topics/t<n>.js).
+   topics: the syllabus's ten topics and their sections (the lessons for them are text in src/t<n>.txt and src/p<n>.txt).
    dse: the sixteen "detailed specific examples" the syllabus asks for, with what each must include (in the syllabus's words).
-   meta: the case studies a student can choose from, three for each example (content in data/cases/<id>.js).
+   meta: the case studies a student can choose from, three or four for each example (content in data/cases/<id>.js).
    lat, lon place the dot on the locator map; to marks the destination of a migration. */
 window.GEO = {
   topics: [
@@ -29,37 +29,37 @@ window.GEO = {
 
   dse: [
     { ref: '1.3.8', topic: 1, title: 'A river flood', need: ['The causes and impacts of a flood for a named river', 'The strategies and techniques used to manage the flooding of the river; including sustainable'],
-      options: ['flood-indus-2022', 'flood-ahr-2021', 'flood-kelantan-2014'] },
+      options: ['flood-indus-2022', 'flood-ahr-2021', 'flood-kelantan-2014', 'flood-somerset-2014'] },
     { ref: '1.3.9', topic: 1, title: 'A polluted river', need: ['The causes and impacts of pollution in a named river', 'The strategies and techniques used to manage pollution levels in the river; including sustainable'],
-      options: ['pollution-ganges', 'pollution-citarum', 'pollution-klang'] },
+      options: ['pollution-ganges', 'pollution-citarum', 'pollution-klang', 'pollution-rhine'] },
     { ref: '2.3.7', topic: 2, title: 'Coastal erosion and tropical storms', need: ['The causes and impacts of coastal erosion', 'The strategies and techniques used to protect the coast from tropical storms and manage erosion; including sustainable'],
-      options: ['coast-bangladesh', 'coast-philippines', 'coast-louisiana'] },
+      options: ['coast-bangladesh', 'coast-philippines', 'coast-louisiana', 'coast-odisha'] },
     { ref: '2.3.8', topic: 2, title: 'A coral reef', need: ['Why the coral reef is important', 'Threats to the coral reef', 'The strategies and techniques used to protect and manage the coral reef; including sustainable'],
-      options: ['reef-great-barrier', 'reef-tubbataha', 'reef-belize'] },
+      options: ['reef-great-barrier', 'reef-tubbataha', 'reef-belize', 'reef-raja-ampat'] },
     { ref: '3.4.4', topic: 3, title: 'A tropical rainforest', need: ['Threats to the tropical rainforest ecosystem', 'Impacts of the destruction and deforestation of the tropical rainforest ecosystem', 'The strategies and techniques used to manage the tropical rainforest ecosystem; including sustainable'],
-      options: ['rainforest-borneo', 'rainforest-amazon', 'rainforest-congo'] },
+      options: ['rainforest-borneo', 'rainforest-amazon', 'rainforest-congo', 'rainforest-costa-rica'] },
     { ref: '4.4.3', topic: 4, title: 'An earthquake', need: ['The causes and impacts of an earthquake on a named country/area', 'The responses to the earthquake', 'The strategies and techniques used to manage the impacts of earthquakes'],
-      options: ['quake-turkey-syria-2023', 'quake-nepal-2015', 'quake-japan-2011'] },
+      options: ['quake-turkey-syria-2023', 'quake-nepal-2015', 'quake-japan-2011', 'quake-haiti-2010'] },
     { ref: '4.4.4', topic: 4, title: 'A volcanic eruption', need: ['The causes and impacts of an eruption of a named volcano', 'The responses to the volcanic eruption', 'The strategies and techniques used to manage the impacts of volcanic eruptions'],
-      options: ['volcano-merapi-2010', 'volcano-eyjafjallajokull-2010', 'volcano-fuego-2018'] },
+      options: ['volcano-merapi-2010', 'volcano-eyjafjallajokull-2010', 'volcano-fuego-2018', 'volcano-pinatubo-1991'] },
     { ref: '5.3.3', topic: 5, title: 'Climate change in a country or region', need: ['The impacts of climate change', 'The responses to climate change', 'The strategies and techniques being used to manage climate change; including sustainable'],
-      options: ['climate-maldives', 'climate-netherlands', 'climate-bangladesh'] },
+      options: ['climate-maldives', 'climate-netherlands', 'climate-bangladesh', 'climate-australia'] },
     { ref: '6.2.3', topic: 6, title: 'A population policy', need: ['Reasons for population growth or decline', 'The impacts of a population policy (pro or anti-natalist)'],
-      options: ['population-china', 'population-singapore', 'population-japan'] },
+      options: ['population-china', 'population-singapore', 'population-japan', 'population-south-korea'] },
     { ref: '6.3.5', topic: 6, title: 'An international migration', need: ['Push and pull factors of a named international migration (named to include the country of origin and destination country)', 'The impacts of the migration (on the migrants, their country of origin and the destination country)', 'How the migration is managed; including sustainable'],
-      options: ['migration-syria-germany', 'migration-mexico-usa', 'migration-indonesia-malaysia'] },
+      options: ['migration-syria-germany', 'migration-mexico-usa', 'migration-indonesia-malaysia', 'migration-poland-uk'] },
     { ref: '7.3.2', topic: 7, title: 'An urban area', need: ['Causes of urban growth', 'Challenges and opportunities brought about by urban growth', 'The strategies and techniques used to manage urban growth; including sustainable'],
-      options: ['urban-lagos', 'urban-mumbai', 'urban-kuala-lumpur'] },
+      options: ['urban-lagos', 'urban-mumbai', 'urban-kuala-lumpur', 'urban-jakarta'] },
     { ref: '8.3.4', topic: 8, title: 'Development in an MIC or LIC', need: ['The reasons for its current level of development', 'The strategies and techniques used to try to raise its level of economic development, quality of life and standard of living'],
-      options: ['development-vietnam', 'development-malaysia', 'development-ethiopia'] },
+      options: ['development-vietnam', 'development-malaysia', 'development-ethiopia', 'development-rwanda'] },
     { ref: '9.2.6', topic: 9, title: 'Globalisation and a TNC', need: ['The impacts of globalisation', 'The impacts of a named TNC which is located in the country or area'],
-      options: ['tnc-malaysia-intel', 'tnc-vietnam-samsung', 'tnc-nigeria-shell'] },
+      options: ['tnc-malaysia-intel', 'tnc-vietnam-samsung', 'tnc-nigeria-shell', 'tnc-thailand-toyota'] },
     { ref: '9.3.5', topic: 9, title: 'Tourism in a country or area', need: ['Reasons for the growth of tourism', 'The benefits and problems caused by tourism', 'The strategies and techniques used to sustainably manage tourism in the named country or area'],
-      options: ['tourism-bali', 'tourism-kenya', 'tourism-iceland'] },
+      options: ['tourism-bali', 'tourism-kenya', 'tourism-iceland', 'tourism-thailand'] },
     { ref: '10.3.6', topic: 10, title: 'Food insecurity in a country or area', need: ['Factors affecting food supply', 'Causes of food insecurity', 'Problems caused by food insecurity', 'Strategies and techniques used to increase food supply'],
-      options: ['food-ethiopia', 'food-niger', 'food-yemen'] },
+      options: ['food-ethiopia', 'food-niger', 'food-yemen', 'food-south-sudan'] },
     { ref: '10.6.4', topic: 10, title: 'A country’s energy', need: ['The energy mix', 'The impacts of the different types of energy being used', 'The strategies and techniques used to manage energy supplies; including sustainable'],
-      options: ['energy-germany', 'energy-china', 'energy-malaysia'] },
+      options: ['energy-germany', 'energy-china', 'energy-malaysia', 'energy-france'] },
   ],
 
   meta: {
@@ -111,6 +111,22 @@ window.GEO = {
     'energy-germany': { dse: '10.6.4', title: 'Germany', place: 'Europe', when: '2000 to today', lat: 51.2, lon: 10.4 },
     'energy-china': { dse: '10.6.4', title: 'China', place: 'East Asia', when: '2000 to today', lat: 35.86, lon: 104.2 },
     'energy-malaysia': { dse: '10.6.4', title: 'Malaysia', place: 'Southeast Asia', when: '2000 to today', lat: 4.2, lon: 102.0 },
+    'flood-somerset-2014': { dse: '1.3.8', title: 'The Somerset Levels floods', place: 'England, UK', when: 'Winter 2013–14', lat: 51.08, lon: -2.9 },
+    'pollution-rhine': { dse: '1.3.9', title: 'The River Rhine', place: 'Switzerland to the Netherlands', when: '1986 to today', lat: 50.4, lon: 7.6 },
+    'coast-odisha': { dse: '2.3.7', title: 'The Odisha coast and its cyclones', place: 'Odisha, India', when: '1999 to today', lat: 19.8, lon: 85.8 },
+    'reef-raja-ampat': { dse: '2.3.8', title: 'The reefs of Raja Ampat', place: 'West Papua, Indonesia', when: 'Today', lat: -0.5, lon: 130.5 },
+    'rainforest-costa-rica': { dse: '3.4.4', title: 'The rainforests of Costa Rica', place: 'Costa Rica', when: '1980s to today', lat: 10.0, lon: -84.0 },
+    'quake-haiti-2010': { dse: '4.4.3', title: 'The Haiti earthquake', place: 'Haiti', when: '12 January 2010', lat: 18.46, lon: -72.53 },
+    'volcano-pinatubo-1991': { dse: '4.4.4', title: 'Mount Pinatubo', place: 'Luzon, Philippines', when: 'June 1991', lat: 15.14, lon: 120.35 },
+    'climate-australia': { dse: '5.3.3', title: 'Australia', place: 'Oceania', when: 'Today', lat: -25.3, lon: 133.8 },
+    'population-south-korea': { dse: '6.2.3', title: 'South Korea: the world’s lowest birth rate', place: 'South Korea', when: '1960s to today', lat: 36.5, lon: 127.9 },
+    'migration-poland-uk': { dse: '6.3.5', title: 'From Poland to the UK', place: 'Poland to the UK', when: '2004 to today', lat: 52.0, lon: 19.1, to: [52.5, -1.5] },
+    'urban-jakarta': { dse: '7.3.2', title: 'Jakarta', place: 'Indonesia', when: '2000 to today', lat: -6.2, lon: 106.85 },
+    'development-rwanda': { dse: '8.3.4', title: 'Rwanda', place: 'East Africa (LIC)', when: '2000 to today', lat: -1.94, lon: 29.87 },
+    'tnc-thailand-toyota': { dse: '9.2.6', title: 'Thailand and Toyota', place: 'Chachoengsao and Chonburi, Thailand', when: '1962 to today', lat: 13.4, lon: 101.1 },
+    'tourism-thailand': { dse: '9.3.5', title: 'Thailand', place: 'Southeast Asia', when: '2000 to today', lat: 7.7, lon: 98.77 },
+    'food-south-sudan': { dse: '10.3.6', title: 'South Sudan', place: 'East Africa', when: '2013 to today', lat: 7.3, lon: 30.0 },
+    'energy-france': { dse: '10.6.4', title: 'France', place: 'Europe', when: '1974 to today', lat: 46.6, lon: 2.2 },
   },
 
   notes: {},

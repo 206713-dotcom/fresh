@@ -1,16 +1,10 @@
 /* Fresh Geography: checks the content before it is pushed.
      node subjects/geography/tools/check.js           every file that exists (a missing one is listed, not an error)
-     node subjects/geography/tools/check.js --final   every topic and case study must exist and be fact-checked
+     node subjects/geography/tools/check.js --final   every case study must exist and be fact-checked
 
    THE FORMAT
 
-   data/topics/t<n>.js
-     GEO.notes[n] = { sections: [ { ref: '1.1',
-       points: [ { ref: '1.1.1', h: 'Heading', body: ['<p>…</p>' or plain sentences], terms: [['Term', 'What it means']] } ],
-       qs: [ { q: 'Question', a: 'Answer' } ] } ] };
-     One section for each section of the topic in data/index.js, in order. One point for each syllabus point of the
-     section (the refs in SYLLABUS below), except the detailed specific examples, which are the case studies.
-     Two to five quick questions per section.
+   The lesson notes and questions are text in src/ (format at the top of js/parse.js), checked by build.mjs and test/marks.js.
 
    data/cases/<id>.js
      GEO.cases['<id>'] = {
@@ -49,34 +43,6 @@ function text(where, s, need = true) {
   if (typeof s !== 'string' || (need && !s.trim())) return err(where, 'empty or not text');
   if (s.includes('${')) err(where, 'contains ${');
   for (const m of s.matchAll(TAG)) if (!OK.has(m[1].toLowerCase())) err(where, `tag <${m[1]}> is not allowed`);
-}
-
-// ---------- topics ----------
-for (const t of G.topics) {
-  const f = path.join(ROOT, `data/topics/t${t.n}.js`), W = `topics/t${t.n}.js`;
-  if (!fs.existsSync(f)) { missing.push(W); continue; }
-  try { load(f); } catch (e) { err(W, 'does not run: ' + e.message); continue; }
-  const N = G.notes[t.n];
-  if (!N || !Array.isArray(N.sections)) { err(W, `does not set GEO.notes[${t.n}].sections`); continue; }
-  topics++;
-  const want = t.sections.map((s) => s.ref), got = N.sections.map((s) => s.ref);
-  if (want.join() !== got.join()) err(W, `sections are ${got.join(', ')}; expected ${want.join(', ')}`);
-  N.sections.forEach((s) => {
-    const w = `${W} ${s.ref}`;
-    const needPts = SYLLABUS.filter((r) => r.startsWith(s.ref + '.') && !DSE.has(r));
-    const pts = (s.points || []).map((p) => p.ref);
-    const lost = needPts.filter((r) => !pts.includes(r)); if (lost.length) err(w, `no notes for ${lost.join(', ')}`);
-    const extra = pts.filter((r) => !needPts.includes(r)); if (extra.length) err(w, `points not in the syllabus section: ${extra.join(', ')}`);
-    (s.points || []).forEach((p) => {
-      text(`${w} ${p.ref} h`, p.h);
-      if (!Array.isArray(p.body) || !p.body.length) err(`${w} ${p.ref}`, 'body is empty');
-      else p.body.forEach((b, i) => text(`${w} ${p.ref} body[${i}]`, b));
-      (p.terms || []).forEach((x, i) => { if (!Array.isArray(x) || x.length !== 2) err(`${w} ${p.ref} terms[${i}]`, 'should be [term, meaning]'); else { text(`${w} ${p.ref} term`, x[0]); text(`${w} ${p.ref} meaning`, x[1]); } });
-    });
-    const qs = s.qs || [];
-    if (qs.length < 2 || qs.length > 5) err(w, `has ${qs.length} quick questions; 2 to 5 wanted`);
-    qs.forEach((q, i) => { text(`${w} q${i + 1}`, q.q); text(`${w} a${i + 1}`, q.a); });
-  });
 }
 
 // ---------- case studies ----------
@@ -122,7 +88,7 @@ for (const [id, m] of Object.entries(G.meta)) {
 }
 
 if (final) missing.forEach((m) => err(m, 'missing'));
-console.log(`Topics: ${topics}/${G.topics.length}. Case studies: ${cases}/${Object.keys(G.meta).length}, fact-checked ${checked}.`);
+console.log(`Case studies: ${cases}/${Object.keys(G.meta).length}, fact-checked ${checked}.`);
 if (missing.length && !final) console.log(`Not written yet: ${missing.join(', ')}`);
 if (errors.length) { console.log(`\n${errors.length} problem${errors.length > 1 ? 's' : ''}:\n` + errors.map((e) => '  ' + e).join('\n')); process.exit(1); }
 console.log('All good.');
