@@ -29,7 +29,8 @@
         const [x, y] = at(ang(i));
         const c = f.circle(x, y, 18, { fill: C.paper, stroke: C.ink3, 'stroke-width': 1.6 });
         const t = f.text(x, y + 5.5, String(i + 1), { cls: 'b', al: 'middle' });
-        f.text(x, y + 39, nm, { cls: 'sm', al: 'middle' });
+        const ox = Math.cos(ang(i)), oy = Math.sin(ang(i)), al = ox > 0.3 ? 'start' : ox < -0.3 ? 'end' : 'middle';
+        f.text(x + ox * 30, y + oy * 30 + (al === 'middle' ? (oy < 0 ? -2 : 14) : oy < 0 ? -4 : 6), nm, { cls: 'sm', al });
         return { c, t };
       });
       const loopT = f.text(214, 58, 'Starts again', { cls: 'sm mute', al: 'end' });
@@ -212,7 +213,7 @@
       f.label(224, 74, 'Introduction', { at: [190, 74], al: 'end', d: 'read out first: who you are, what the survey is for, that it takes two minutes and that answers are anonymous.' });
       f.label(240, 168, 'Closed question', { at: [190, 168], al: 'end', d: 'a fixed choice such as Yes or No: quick and easy to count, but with little detail.' });
       f.label(252, 260, 'Rating scale', { at: [190, 260], al: 'end', d: 'for example 1 (very poor) to 5 (very good): turns an opinion into a number, though people may pick the middle.' });
-      f.label(286, 374, 'Thank you', { at: [190, 374], al: 'end', d: 'end politely; people gave you their time.' });
+      f.label(286, 374, 'Polite ending', { at: [190, 374], al: 'end', d: 'finish with thank you: people gave you their time.' });
     }
   });
 
@@ -259,7 +260,7 @@
 
   /* ---------------- f2-2 Observation ---------------- */
   G.def('p4-field-sketch', {
-    t: 'Drawing a field sketch', k: 'sim', h: 370,
+    t: 'Drawing a field sketch', k: 'sim', h: 380,
     c: 'Step through the order for drawing a field sketch of a river valley. Notice how a label names a feature but an annotation describes or explains it.',
     draw(f) {
       const C = f.C, gs = [];
@@ -292,8 +293,8 @@
       f.text(44, 210, 'River cliff, 2 m high,\nundercut by erosion', { cls: 'sm halo', al: 'start' }, g4);
       f.line(274, 270, 344, 262, { stroke: C.ink2, 'stroke-width': 1 }, g4);
       f.text(348, 266, 'Slip-off slope:\nsand deposited', { cls: 'sm halo', al: 'start' }, g4);
-      f.text(320, 330, 'Meander at site 3', { cls: 'b', al: 'middle' }, g5);
-      f.text(320, 355, 'Facing north · 12 March · 10.00', { cls: 'sm', al: 'middle' }, g5);
+      f.text(320, 328, 'Meander at site 3', { cls: 'b', al: 'middle' }, g5);
+      f.text(320, 360, 'Facing north · 12 March · 10.00', { cls: 'sm', al: 'middle' }, g5);
       const show = [[g0], [g0, g1], [g0, g1, g2], [g0, g1, g2, g3, g3b], [g0, g1, g2, g4], [g0, g1, g2, g4, g5]];
       f.steps([
         ['Frame.', 'Draw a rectangle the same shape as the view.'],
@@ -320,7 +321,7 @@
       f.rect(309, 228, 22, 60, { fill: C.soil, stroke: C.ink2, 'stroke-width': 1 });
       [242, 256, 270].forEach(y => f.line(309, y, 331, y, { stroke: C.soil2, 'stroke-width': 1 }));
       f.poly([[40, 274], [309, 281], [331, 247], [470, 236], [600, 232], [600, 290], [40, 290]], { fill: C.sand, stroke: 'none' });
-      f.path('M40 274 L309 281 M331 247 L470 236 L600 232', { stroke: C.land2, 'stroke-width': 1.2 });
+      f.path('M40 274 L309 281 M331 247 L470 236 L600 232', { stroke: C.soil2, 'stroke-width': 1.6 });
       f.rect(358, 176, 6, 64, { fill: '#fff', stroke: C.ink2, 'stroke-width': 0.8 });
       for (let i = 0; i < 8; i += 2) f.rect(358, 176 + i * 8, 6, 8, { fill: C.ink, stroke: 'none' });
       f.rect(40, 20, 560, 270, { fill: 'none', stroke: C.ink3, 'stroke-width': 1.4 });
@@ -518,9 +519,9 @@
         f.clear(wA); f.arrow(xL + 2, 62, xR - 2, 62, { stroke: C.ink, 'stroke-width': 1.3 }, wA); f.arrow(xR - 2, 62, xL + 2, 62, { stroke: C.ink, 'stroke-width': 1.3 }, wA);
         f.say(wT, `Width ${trim(w, 1)} m`);
         d.forEach((v, i) => f.say(dT[i], v.toFixed(2)));
-        const sum = d.reduce((a, b) => a + b, 0), mean = sum / 5, area = w * mean, t = T.get(), vel = 10 / t, Q = area * vel;
-        f.say(mT, `Mean ${trim(mean, 3)}`);
-        f.out(`Mean depth = (${d.map(v => v.toFixed(2)).join(' + ')}) ÷ 5 = <b>${trim(mean, 3)} m</b>. Cross-sectional area = ${trim(w, 1)} × ${trim(mean, 3)} = <b>${trim(area, 2)} m²</b>. Velocity = 10 ÷ ${t} = <b>${trim(vel, 2)} m/s</b>. Discharge = ${trim(area, 2)} × ${trim(vel, 2)} = <b>${trim(Q, Q < 0.1 ? 3 : 2)} m³/s</b> (cumecs).`);
+        const sum = d.reduce((a, b) => a + b, 0), mean = sum / 5, area = w * mean, t = T.get(), vel = 10 / t, Q = area * vel, ms = Math.abs(mean * 100 - Math.round(mean * 100)) < 1e-6 ? mean.toFixed(2) : mean.toFixed(3);
+        f.say(mT, `Mean ${ms}`);
+        f.out(`Mean depth = (${d.map(v => v.toFixed(2)).join(' + ')}) ÷ 5 = <b>${ms} m</b>. Cross-sectional area = ${trim(w, 1)} × ${ms} = <b>${area.toFixed(2)} m²</b>. Velocity = 10 ÷ ${t} = <b>${vel.toFixed(2)} m/s</b>. Discharge = ${area.toFixed(2)} × ${vel.toFixed(2)} = <b>${Q.toFixed(Q < 0.1 ? 3 : 2)} m³/s</b> (cumecs).`);
       }
       upd();
     }
@@ -544,7 +545,7 @@
       f.text(XS, 24, 'Start', { cls: 'sm', al: 'middle' }); f.text(XE, 24, 'Finish', { cls: 'sm', al: 'middle' });
       f.arrow(24, 156, 86, 156, { stroke: C.deep, 'stroke-width': 1.6 }); f.text(24, 146, 'Flow', { cls: 'sm', al: 'start' });
       const fl = f.circle(-20, 0, 7, { fill: C.sun, stroke: C.ink2, 'stroke-width': 1.2 });
-      const swT = f.text(620, 252, '', { cls: 'sm b', al: 'end' });
+      const swT = f.text(620, 252, 'Stopwatch 0.0 s', { cls: 'sm b', al: 'end' });
       const runT = [0, 1, 2].map(i => f.text(30 + i * 200, 300, '', { cls: 'sm', al: 'start' }));
       let times = [], run = null, weedy = 0, rnd = f.rand(9);
       const drop = f.btn('Drop a float', () => {
@@ -592,8 +593,8 @@
       for (let c = 1; c <= 6; c++) { const x = 63 + (c - 1) * 103; f.path(stoneD(x, 56, 30, c, 40 + c, 1.15), { fill: C.rock, stroke: C.rock2, 'stroke-width': 1.4 }); f.text(x, 104, String(c), { cls: 'b', al: 'middle' }); f.text(x, 134, lines[c - 1], { cls: 'sm mute', al: 'middle' }); }
       f.line(20, 178, 620, 178, { stroke: C.line, 'stroke-width': 1 });
       const st = f.path('', { fill: C.rock, stroke: C.rock2, 'stroke-width': 1.6 }), cal = f.g();
-      f.text(330, 230, 'Long axis', { cls: 'sm mute', al: 'start' });
-      const lenT = f.text(330, 258, '', { cls: 'lg b', al: 'start' }), clsT = f.text(330, 296, '', { cls: 'sm b', al: 'start' });
+      f.text(330, 220, 'Long axis', { cls: 'sm mute', al: 'start' });
+      const lenT = f.text(330, 256, '', { cls: 'lg b', al: 'start' }), clsT = f.text(330, 298, '', { cls: 'sm b', al: 'start' });
       let seed = 3, cls = 4, len = 60, done = false;
       const ch = f.choice({ l: 'Class', o: ['1', '2', '3', '4', '5', '6'], v: 0, on: i => {
         if (done) return; done = true; const g = i + 1, d = Math.abs(g - cls);
@@ -713,9 +714,9 @@
     draw(f) {
       const C = f.C, xs = [0, 1, 2, 3, 4, 5].map(i => 110 + i * 86), Y0 = 212, Y1 = 58;
       const M = [
-        { n: 'CBD land use', t: 'Buildings in CBD use (%)', v: [100, 90, 75, 60, 25, 10], max: 100, ticks: [0, 25, 50, 75, 100], u: '%' },
-        { n: 'Storeys', t: 'Mean storeys', v: [7, 6, 5, 4, 2, 2], max: 8, ticks: [0, 2, 4, 6, 8], u: ' storeys' },
-        { n: 'Pedestrians', t: 'Pedestrians in 5 minutes', v: [210, 160, 120, 90, 30, 15], max: 240, ticks: [0, 60, 120, 180, 240], u: '' }
+        { n: 'CBD land use', w: 'share of buildings in CBD use', t: 'Buildings in CBD use (%)', v: [100, 90, 75, 60, 25, 10], max: 100, ticks: [0, 25, 50, 75, 100], u: '%' },
+        { n: 'Storeys', w: 'mean number of storeys', t: 'Mean storeys', v: [7, 6, 5, 4, 2, 2], max: 8, ticks: [0, 2, 4, 6, 8], u: ' storeys' },
+        { n: 'Pedestrians', w: 'pedestrian count', t: 'Pedestrians in 5 minutes', v: [210, 160, 120, 90, 30, 15], max: 240, ticks: [0, 60, 120, 180, 240], u: '' }
       ];
       const ax = f.g(), bars = f.g();
       f.line(64, Y1 - 6, 64, Y0, {}); f.line(64, Y0, 600, Y0, {});
@@ -740,8 +741,8 @@
         place();
         const a = D.v[b], c = D.v[b + 1], drops = D.v.slice(0, 5).map((v, i) => v - D.v[i + 1]), best = drops.indexOf(Math.max(...drops));
         f.out(b === best
-          ? `Yes: between <b>${b * 100} m and ${(b + 1) * 100} m</b> the ${D.n.toLowerCase()} falls most sharply, from ${a}${D.u} to ${c}${D.u}${m === 0 ? ', and drops below half' : ''}. ${m === 0 ? 'Check the other measures: they agree, which makes the boundary more convincing.' : 'Several measures agree on the same edge.'}`
-          : `Between ${b * 100} m and ${(b + 1) * 100} m the ${D.n.toLowerCase()} changes from ${a}${D.u} to ${c}${D.u}, a fall of ${a - c}. The edge goes where the change is <b>sharpest</b>: look for the biggest fall.`);
+          ? `Yes: between <b>${b * 100} m and ${(b + 1) * 100} m</b> the ${D.w} falls most sharply, from ${a}${D.u} to ${c}${D.u}${m === 0 ? ', and drops below half' : ''}. ${m === 0 ? 'Check the other measures: they agree, which makes the boundary more convincing.' : 'Several measures agree on the same edge.'}`
+          : `Between ${b * 100} m and ${(b + 1) * 100} m the ${D.w} changes from ${a}${D.u} to ${c}${D.u}, a fall of ${a - c}. The edge goes where the change is <b>sharpest</b>: look for the biggest fall.`);
       }
       f.choice({ l: 'Measure', o: M.map(x => x.n), v: 0, on: i => { m = i; upd(); } });
       upd();
@@ -909,10 +910,10 @@
     c: 'The lesson\'s seven pebbles on a dispersion line. Drag any pebble and watch the averages. Drag the 96 mm pebble further out: the mean moves, but the median does not.',
     draw(f) {
       const C = f.C, AY = 168, X = v => 50 + v * 4.5, v = [34, 48, 52, 52, 61, 70, 96];
-      f.line(40, AY, 600, AY, {});
-      for (let k = 0; k <= 120; k += 20) { f.line(X(k), AY, X(k), AY + 5, {}); f.text(X(k), AY + 22, String(k), { cls: 'sm mute', al: 'middle' }); }
-      f.text(600, 225, 'Long axis (mm)', { cls: 'sm', al: 'end' });
       const rg = f.g(), meanL = f.line(0, AY + 6, 0, 236, { stroke: C.warm, 'stroke-width': 2.4 }), medL = f.line(0, AY + 6, 0, 272, { stroke: C.teal, 'stroke-width': 2.4, 'stroke-dasharray': '5 3' });
+      f.line(40, AY, 600, AY, {});
+      for (let k = 0; k <= 120; k += 20) { f.line(X(k), AY, X(k), AY + 5, {}); f.text(X(k), AY + 22, String(k), { cls: 'sm mute halo', al: 'middle' }); }
+      f.text(600, 225, 'Long axis (mm)', { cls: 'sm halo', al: 'end' });
       const meanT = f.text(0, 254, '', Object.assign({ cls: 'sm b halo', al: 'middle' }, ink(C.warm))), medT = f.text(0, 292, '', Object.assign({ cls: 'sm b halo', al: 'middle' }, ink(C.teal)));
       const dots = v.map((x, i) => f.drag(f.circle(0, 0, 9, { fill: C.rock, stroke: C.rock2, 'stroke-width': 1.4 }), { label: 'Pebble ' + (i + 1), on: px => { v[i] = f.clamp(Math.round((px - 50) / 4.5), 0, 120); upd(); }, key: dx => { v[i] = f.clamp(v[i] + dx, 0, 120); upd(); } }));
       function upd() {
@@ -1009,7 +1010,7 @@
       f.text(600, 262, 'Velocity (m/s)', { cls: 'sm', al: 'end' });
       f.line(X(TRUE), 78, X(TRUE), AY, { stroke: C.good, 'stroke-width': 2, 'stroke-dasharray': '5 4' });
       f.text(X(TRUE), 68, 'True mean velocity', Object.assign({ cls: 'sm b halo', al: 'middle' }, ink(C.good)));
-      const relT = f.text(20, 28, '', { cls: 'sm b', al: 'start' }), accT = f.text(20, 52, '', { cls: 'sm b', al: 'start' });
+      const relT = f.text(20, 28, '', { cls: 'sm b', al: 'start' }), accT = f.text(20, 56, '', { cls: 'sm b', al: 'start' });
       const dots = f.g(), meanM = f.path('', { fill: C.warm, stroke: 'none' });
       let mi = 0, R = [], rnd = f.rand(21);
       const gauss = () => { let u = 0, w = 0; while (!u) u = rnd(); while (!w) w = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * w); };

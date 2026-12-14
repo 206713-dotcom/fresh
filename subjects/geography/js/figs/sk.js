@@ -285,7 +285,7 @@
       ], i => {
         const n = Math.min(i, 5);
         f.set(straight, { opacity: i === 0 || i === 6 ? 1 : 0.25 });
-        f.set(done, { d: n > 1 ? 'M' + P.slice(0, n).map(p => p[0] + ' ' + p[1].toFixed(1)).join('L') : '' });
+        f.set(done, { d: n > 1 ? 'M' + P.slice(0, i === 6 ? 6 : n).map(p => p[0] + ' ' + p[1].toFixed(1)).join('L') : '' });
         let md = ''; for (let v = 0; v <= n; v++) { const a = P[Math.max(0, v - 1)], b = P[Math.min(5, Math.max(1, v))]; md += perp(a, b, P[v], 8); }
         f.set(marks, { d: i > 0 ? md : '' });
         f.clear(strip);
@@ -308,7 +308,7 @@
     draw(f) {
       const C = f.C, S = 72, nx = 7, ny = 4, x0 = 68, y0 = 24;
       const SH = [
-        { n: 'forest', cx: 300, cy: 168, rx: 150, ry: 96, w: [[0.09, 3, 0.5], [0.06, 5, 1.7], [0.04, 7, 0.2]], fill: '#a9c784', st: C.veg2 },
+        { n: 'forest', cx: 318, cy: 168, rx: 170, ry: 112, w: [[0.09, 3, 0.5], [0.06, 5, 1.7], [0.04, 7, 0.2]], fill: '#a9c784', st: C.veg2 },
         { n: 'lake', cx: 330, cy: 160, rx: 120, ry: 74, w: [[0.12, 2, 1.2], [0.07, 3, 0.1], [0.05, 6, 2.2]], fill: C.water, st: C.water2 }
       ];
       f.rect(x0, y0, nx * S, ny * S, { fill: '#f3eedd', stroke: 'none' });
@@ -323,7 +323,7 @@
       const sh = f.choice({ l: 'Feature', o: ['Forest', 'Lake'], v: 0, on: i => { shp = i; upd(); } });
       const ru = f.choice({ l: 'Rule', o: ['Part squares as halves', 'Count if over half'], v: 0, on: i => { rule = i; upd(); } });
       void sh; void ru;
-      f.slider({ l: 'Move the feature', min: -60, max: 60, step: 4, v: 0, u: '', fmt: v => (v > 0 ? 'right ' : v < 0 ? 'left ' : 'centre ') + (v ? Math.abs(v) : ''), on: v => { dx = v; upd(); } });
+      f.slider({ l: 'Move the feature', min: -40, max: 40, step: 4, v: 0, u: '', fmt: v => (v > 0 ? 'right ' : v < 0 ? 'left ' : 'centre ') + (v ? Math.abs(v) : ''), on: v => { dx = v; upd(); } });
       function upd() {
         const s = SH[shp], P = blob(s.cx + dx, s.cy, s.rx, s.ry, s.w, 140);
         f.set(shapeEl, { d: f.smooth(P, true), fill: s.fill, stroke: s.st });
@@ -378,7 +378,7 @@
       f.text((qx0 + qx1) / 2, 26, 'Side view, X to Y', { cls: 'sm b', al: 'middle' });
       f.rect(px0, py0, pw, ph, { fill: '#f3eedd', stroke: C.line, 'stroke-width': 1 });
       const cg = f.g(), stream = f.path('', { stroke: C.water2, 'stroke-width': 2.4 }), lab = f.g(), xy = f.g();
-      f.arrow(px0 + 16, py0 + 34, px0 + 16, py0 + 10, { stroke: C.ink2, 'stroke-width': 1.4 }); f.text(px0 + 26, py0 + 30, 'N', { cls: 'sm b', al: 'start' });
+      f.arrow(px0 + pw - 10, 38, px0 + pw - 10, 12, { stroke: C.ink2, 'stroke-width': 1.4 }); f.text(px0 + pw - 2, 32, 'N', { cls: 'sm b', al: 'start' });
       f.line(qx0, qt - 8, qx0, qb, {}); f.line(qx0, qb, qx1, qb, {});
       [0, 40, 80, 120].forEach(m => f.text(qx0 - 8, qb - (qb - qt) * m / HM + 4, String(m), { cls: 'sm mute', al: 'end' }));
       f.text(qx0 + 6, qt - 14, 'Height (m)', { cls: 'sm mute', al: 'start' });
@@ -433,6 +433,7 @@
       f.path(f.smooth(riv), { stroke: C.water2, 'stroke-width': 2.6 });
       LV.forEach((L, i) => { const ray = i % 2 ? [-1, -0.3] : [-0.78, 0.62]; for (let k = 0; k <= 200; k++) { const x = 180 + k * ray[0], y = 100 + k * ray[1]; if (x < mx0 + 8 || y < my0 + 8 || y > my1 - 6) break; if (h(x, y) < L) { f.text(x, y + 4, String(L), { cls: 'sm b halo', al: 'middle', fill: C.clay }); break; } } });
       f.text(mx1 - 6, my1 - 8, 'Contours every 50 m', { cls: 'sm mute halo', al: 'end' });
+      f.rect(mx0 + 70, my1 - 14, 100, 5, { fill: C.ink, stroke: 'none' }); f.text(mx0 + 176, my1 - 7, '1 km', { cls: 'sm halo', al: 'start' });
       const ln = f.line(0, 0, 0, 0, { stroke: C.ink, 'stroke-width': 1.6 });
       const mk = f.g();
       const hA = f.g(), hB = f.g();
@@ -463,7 +464,7 @@
         }
         f.set(prof, { d: `M${sx0} ${base}L` + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + `L${sx1.toFixed(1)} ${base}Z` });
         cross.slice(0, 1).forEach(c => { f.line(c[0], c[1] - 2, c[0], c[1] - 16, { stroke: C.water2, 'stroke-width': 1.6 }, sec); f.text(c[0], c[1] - 22, 'River', { cls: 'sm b halo', al: 'middle', fill: C.water2 }, sec); });
-        f.out(`The line A to B is <b>${dp(Ln * 10 / 1000, 1)} km</b> long (100 units = 1 km) and crosses <b>${n} contours</b>. It rises to about <b>${Math.round(mx / 10) * 10} m</b>${cross.length ? ' and crosses the river' : ''}. ${ve === 5 ? 'The vertical scale is <b>stretched 5 times</b> (vertical exaggeration), so slopes look steeper than they are.' : 'At <b>true scale</b> the hills almost disappear: that is why the vertical scale is usually stretched.'}`);
+        f.out(`The line A to B is <b>${dp(Ln * 10 / 1000, 1)} km</b> long and crosses <b>${n} contours</b>. It rises to about <b>${Math.round(mx / 10) * 10} m</b>${cross.length ? ' and crosses the river' : ''}. ${ve === 5 ? 'The vertical scale is <b>stretched 5 times</b> (vertical exaggeration), so slopes look steeper than they are.' : 'At <b>true scale</b> the hills almost disappear: that is why the vertical scale is usually stretched.'}`);
       }
       const clampP = (x, y) => [f.clamp(Math.round(x), mx0 + 12, mx1 - 12), f.clamp(Math.round(y), my0 + 12, my1 - 12)];
       f.drag(hA, { label: 'Point A', on: (x, y) => { A = clampP(x, y); upd(); }, key: (a, b) => { A = clampP(A[0] + a * 4, A[1] + b * 4); upd(); } });
@@ -491,7 +492,7 @@
       const p1 = f.circle(0, 0, 5, { fill: C.ink, stroke: '#fff' }), p2 = f.circle(0, 0, 5, { fill: C.ink, stroke: '#fff' });
       const sA = f.slider({ l: 'Height of A', min: 0, max: 500, step: 5, v: 285, u: 'm', on: upd });
       const sB = f.slider({ l: 'Height of B', min: 0, max: 500, step: 5, v: 85, u: 'm', on: upd });
-      const sD = f.slider({ l: 'A to B on the map', min: 0.5, max: 8, step: 0.5, v: 2, u: 'cm', on: upd });
+      const sD = f.slider({ l: 'A to B on the map', min: 1, max: 8, step: 0.5, v: 2, u: 'cm', on: upd });
       function upd() {
         const hA = sA.get(), hB = sB.get(), cm = sD.get(), VI = Math.abs(hA - hB), HE = cm * 500;
         const s = Math.min(380 / HE, VI ? 190 / VI : 1e9), bw = HE * s, bh = VI * s;
@@ -501,7 +502,7 @@
         f.set(p1, { cx: x0, cy: yb }); f.set(p2, { cx: x0 + bw, cy: yb - bh });
         const ang = Math.atan2(VI, HE), r = 44;
         f.set(arc, { d: VI ? `M${x0 + r} ${yb}A${r} ${r} 0 0 0 ${(x0 + r * Math.cos(ang)).toFixed(1)} ${(yb - r * Math.sin(ang)).toFixed(1)}` : '' });
-        f.set(angT, { x: (x0 + (r + 8) * Math.cos(ang / 2)).toFixed(1), y: (yb - (r + 8) * Math.sin(ang / 2) + 4).toFixed(1) }); f.say(angT, VI ? `${Math.round(ang * 180 / Math.PI)}°` : '');
+        const aa = ang < 0.45 ? ang + 0.22 : ang / 2; f.set(angT, { x: (x0 + (r + 8) * Math.cos(aa)).toFixed(1), y: (yb - (r + 8) * Math.sin(aa) + 4).toFixed(1) }); f.say(angT, VI ? `${Math.round(ang * 180 / Math.PI)}°` : '');
         f.set(heT, { x: x0 + bw / 2, y: yb + 22 }); f.say(heT, `HE = ${grp(HE)} m`);
         f.set(viT, { x: x0 + bw + 10, y: yb - bh / 2 + 4 }); f.say(viT, VI ? `VI = ${VI} m` : '');
         f.set(loT, { x: x0 - 10, y: yb + 4 }); f.say(loT, `${loName} ${lo} m`);
@@ -578,13 +579,13 @@
           'Areas are shaded by one value, in <b>classes</b>: the darker, the higher. The pattern shows at a glance, but each area looks the <b>same all over</b>, values seem to <b>change suddenly at boundaries</b>, and classes hide differences.'],
         ['Isoline', 'Rainfall (mm)', () => { keyRow(78, y => f.line(kx, y, kx + 20, y, { stroke: C.cool, 'stroke-width': 1.8 }, key), 'Equal rainfall'); f.text(kx, 120, 'Lines join places\nof equal value.', { cls: 'sm mute', al: 'start' }, key); },
           'Each <b>isoline</b> joins places of <b>equal value</b>, here rainfall. It shows gradual change well. Isolines never cross, and between readings the line is an estimate made by <b>interpolating</b>.'],
-        ['Dot', 'Population', () => { keyRow(78, y => f.circle(kx + 10, y, 2.6, { fill: C.ink, stroke: 'none' }, key), '1 dot = 500 people'); },
+        ['Dot', 'Population', () => { keyRow(78, y => f.circle(kx + 10, y, 2.6, { fill: C.ink, stroke: 'none' }, key), '500 people'); f.text(kx, 120, 'Each dot stands\nfor 500 people.', { cls: 'sm mute', al: 'start' }, key); },
           'Each dot stands for a set number of people, so crowded dots mean a <b>high density</b>. Where dots crowd together they merge, which makes counting hard.'],
         ['Proportional', 'Pedestrians', () => { f.circle(kx + 32, 104, 3.2 * 10, { fill: 'rgba(200,85,61,.5)', stroke: C.warm }, key); f.text(kx + 72, 108, '100', { cls: 'sm', al: 'start' }, key); f.circle(kx + 32, 166, 3.2 * 5, { fill: 'rgba(200,85,61,.5)', stroke: C.warm }, key); f.text(kx + 72, 170, '25', { cls: 'sm', al: 'start' }, key); f.text(kx, 216, 'per 10 minutes', { cls: 'sm mute', al: 'start' }, key); },
           '<b>Proportional symbols</b>: each circle\'s area is in proportion to the count at that site, so they show amount and location together. Large circles can overlap.'],
         ['Flow line', 'Vehicles per day', () => { keyRow(80, y => f.line(kx, y, kx + 22, y, { stroke: 'rgba(27,94,102,.7)', 'stroke-width': 20, 'stroke-linecap': 'butt' }, key), '2000'); keyRow(120, y => f.line(kx, y, kx + 22, y, { stroke: 'rgba(27,94,102,.7)', 'stroke-width': 5, 'stroke-linecap': 'butt' }, key), '500'); },
           '<b>Flow lines</b> follow the routes, with <b>width in proportion</b> to the amount moving and arrows for direction. Wide lines overlap and hide each other near busy centres.'],
-        ['Desire line', 'Shoppers', () => { keyRow(78, y => f.line(kx, y, kx + 20, y, { stroke: C.slate, 'stroke-width': 1.4 }, key), 'One shopper'); keyRow(108, y => f.line(kx, y, kx + 20, y, { stroke: C.warm, 'stroke-width': 1.6, 'stroke-dasharray': '5 4' }, key), 'Sphere of'); f.text(kx + 30, 132, 'influence', { cls: 'sm', al: 'start' }, key); },
+        ['Desire line', 'Shoppers', () => { keyRow(78, y => f.line(kx, y, kx + 20, y, { stroke: C.slate, 'stroke-width': 1.4 }, key), 'One shopper'); keyRow(108, y => f.line(kx, y, kx + 20, y, { stroke: C.warm, 'stroke-width': 1.6, 'stroke-dasharray': '5 4' }, key), 'Sphere of'); f.text(kx + 30, 140, 'influence', { cls: 'sm', al: 'start' }, key); },
           '<b>Desire lines</b> join each journey\'s <b>origin</b> to its <b>destination</b> with a straight line, one per shopper, showing the <b>sphere of influence</b>. They do not show the real route, and many lines get cluttered.']
       ];
       function show(i) {
@@ -865,7 +866,7 @@
       f.line(0, 160, 640, 160, { stroke: C.ink, 'stroke-width': 1.6, 'stroke-dasharray': '7 5' }, grid);
       f.line(0, 238, 640, 238, { stroke: C.ink, 'stroke-width': 1.6, 'stroke-dasharray': '7 5' }, grid);
       f.line(213, 0, 213, 330, { stroke: C.ink, 'stroke-width': 1, 'stroke-dasharray': '3 5' }, grid); f.line(427, 0, 427, 330, { stroke: C.ink, 'stroke-width': 1, 'stroke-dasharray': '3 5' }, grid);
-      f.text(12, 30, 'Background', { cls: 'b halo', al: 'start' }, grid); f.text(12, 186, 'Middle ground', { cls: 'b halo', al: 'start' }, grid); f.text(12, 270, 'Foreground', { cls: 'b halo', al: 'start' }, grid);
+      f.text(12, 70, 'Background', { cls: 'b halo', al: 'start' }, grid); f.text(12, 186, 'Middle ground', { cls: 'b halo', al: 'start' }, grid); f.text(12, 270, 'Foreground', { cls: 'b halo', al: 'start' }, grid);
       f.text(320, 30, 'Centre', { cls: 'sm halo', al: 'middle' }, grid); f.text(533, 30, 'Right', { cls: 'sm halo', al: 'middle' }, grid); f.text(150, 30, 'Left', { cls: 'sm halo', al: 'middle' }, grid);
       const title = f.text(628, 24, 'Field sketch', { cls: 'sm b', al: 'end', display: 'none' });
       const L = [
@@ -902,8 +903,8 @@
       const roadD = (x, y) => segDist(x, y, [330, 150], [600, 58]);
       const cls = (x, y, yr) => {
         if (((x - 110) / 62) ** 2 + ((y - 70) / 36) ** 2 < 1) return 2;
-        if (x > 150 && Math.abs(y - (100 + 40 * Math.sin(x / 90))) < 4.5) return 2;
-        if (yr && x > 370 && roadD(x, y) < 3.5) return 3;
+        if (x > 160 && Math.abs(y - (75 + 0.25 * (x - 160) + 25 * Math.sin((x - 160) / 70))) < 5) return 2;
+        if (yr && x > 370 && roadD(x, y) < 5) return 3;
         if (town(x, y, yr)) return 3;
         const forest = x + 40 * Math.sin(y / 30) > 410 || (y < 40 && x > 250);
         if (yr && forest && x > 380 && roadD(x, y) < 34 + 8 * Math.sin(x / 17)) return 4;
@@ -926,7 +927,7 @@
         for (let y = 0; y < IH; y += s) for (let x = 0; x < IW; x += s) { const k = cls(x + s / 2, y + s / 2, yr); D[k] += `M${ix + x} ${iy + y}h${s}v${s}h${-s}z`; }
         paths.forEach((p, i) => f.set(p, { d: D[i], fill: PAL[fc][i] }));
         key.forEach((k, i) => f.set(k[0], { fill: PAL[fc][i] }));
-        const resS = ['Fine pixels show even the narrow river and the new road.', 'With bigger pixels the river and the road break up into blocks.', 'At this coarse <b>resolution</b> the river and the road disappear: they are narrower than one pixel.'][res];
+        const thin = yr ? 'the river and the new road' : 'the river', resS = [`Small pixels show even ${thin}.`, `With bigger pixels ${thin} break${yr ? '' : 's'} up into blocks.`, `At this coarse <b>resolution</b> ${thin} ${yr ? 'are' : 'is'} lost or shown as odd blocks: narrower than one pixel.`][res];
         f.out(`${yr ? `Year 2: forest cover has fallen from ${F0}% to <b>${F1}%</b> of the image, cleared along the new road in the east, and the built-up area has grown from ${B0}% to <b>${B1}%</b>, most of all to the north-west.` : `Year 1: forest covers about <b>${F0}%</b> of the image and the built-up area ${B0}%.`} ${fc ? 'In <b>false colour</b>, healthy vegetation shows <b>red</b> and water almost black; read the key before you interpret colours.' : ''} ${resS}${cloud.getAttribute('display') === 'inline' ? ' <b>Cloud</b> hides part of the ground.' : ''}`);
       }
       f.choice({ l: 'Date', o: ['Year 1', 'Year 2'], v: 0, on: i => { yr = i; upd(); } });
