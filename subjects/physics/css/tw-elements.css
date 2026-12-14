@@ -199,3 +199,8 @@ html[data-theme="light"] .tour-spot { box-shadow: 0 0 0 200vmax var(--tour-dim),
 html[data-theme="light"] #pane-revise { --fr-soft: rgba(21, 23, 58, 0.05); }
 :root { --fr-focus-top: 74px; --fr-pill: #eceefa; --fr-pill-ink: #15173a; }
 html[data-theme="light"] { --fr-pill: #15173a; --fr-pill-ink: #ffffff; }
+
+/* wide screens: the page uses more of the width (the column was 1260 px), and exam and practice questions run wider */
+.wrap { max-width: 1560px; }
+body[data-page="topic"] #pane-practice :is(.pcq-q, .exq-q) { max-width: 62em; }
+.practice { max-width: 1180px; }
