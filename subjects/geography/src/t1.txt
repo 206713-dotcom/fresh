@@ -6,6 +6,7 @@
 ## Describing a river and its drainage basin
 A **drainage basin** is the area of land drained by a river and its tributaries. Its edge is the **watershed**, a ridge of high land that separates one drainage basin from the next.
 A river begins at its **source** (often a spring, marsh or melting glacier in high land) and ends at its **mouth**, where it flows into the sea, a lake or a larger river. A **tributary** is a smaller stream that joins a larger river, and the point where they meet is a **confluence**.
+!fig t1-drainage-basin
 The **long profile** shows how the height of the river bed changes from source to mouth. It is usually **concave**: steep in the upper course, gentler in the middle course and almost flat in the lower course.
 The **channel** is the trough the river flows in, made of the **bed** and the **banks**. It is measured by its **width** (bank to bank at the water surface) and its **depth** (water surface to bed, usually averaged across the channel). Cross-sectional area = width × mean depth.
 The **wetted perimeter** is the length of bed and banks in contact with the water in a cross-section. The more water touches the channel, the more friction slows the river down.
@@ -67,6 +68,7 @@ A drainage basin is an **open system** within the water cycle: water enters and 
 **Erosion** is the wearing away of the bed and banks. **Hydraulic action**: the sheer force of the water hits the banks and forces air and water into cracks, loosening rock. **Abrasion**: rocks carried by the river scrape and grind against the bed and banks. **Attrition**: rocks carried by the river knock into each other and break into smaller, rounder pieces. **Solution** (corrosion): slightly acidic river water dissolves soluble rocks such as limestone and chalk.
 In the upper course the river erodes mainly downwards (**vertical erosion**); in the middle and lower courses it erodes more sideways (**lateral erosion**).
 **Transportation** is how the river carries its load. **Traction**: large boulders roll along the bed. **Saltation**: smaller pebbles and sand bounce along the bed. **Suspension**: fine particles such as silt and clay are carried in the water, making it look muddy. **Solution**: dissolved minerals are carried in the water.
+!fig t1-river-transport
 **Deposition** happens when the river loses energy and drops its load: when velocity falls, for example on the inside of a meander, where the river enters a lake or the sea, when discharge falls after a flood, or when the load is too great. The largest, heaviest material is dropped first.
 !def Hydraulic action | Erosion by the force of moving water, including air and water forced into cracks.
 !def Abrasion | Erosion when material carried by the river rubs and scrapes against the bed and banks.
@@ -129,6 +131,7 @@ A river floods when its discharge is greater than its channel can hold, so water
 **Natural causes:** prolonged rainfall that saturates the ground; very heavy, intense rain (for example in a tropical storm or monsoon) that falls faster than it can infiltrate; rapid snowmelt; impermeable rock or soil (such as clay), or frozen ground; steep slopes that send water quickly to the river; a drainage basin with many streams or a round shape, so water arrives at the same time; and high tides or storm surges blocking water from leaving at the mouth.
 **Human causes:** urbanisation, which covers the ground with impermeable concrete and tarmac and sends rain quickly to the river through drains; deforestation, which reduces interception and infiltration and increases soil erosion, so eroded soil fills channels and reduces their capacity; farming such as overgrazing and ploughing that compacts or exposes soil; straightening channels, which speeds water downstream to places that then flood; the failure of dams or levées; and climate change, which is making intense rainfall more frequent in many places.
 Many of these causes shorten the **lag time** (the time between peak rainfall and peak discharge) and raise the peak, so floods come quickly and are larger.
+!fig t1-storm-hydrograph
 !def Flood | When a river’s discharge exceeds the capacity of its channel and water spills onto land that is normally dry.
 !def Impermeable | Not allowing water to pass through.
 !def Lag time | The time between peak rainfall and peak discharge in a river.
