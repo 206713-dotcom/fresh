@@ -59,3 +59,13 @@ test('a save is heard even on cards that stop their own clicks', async () => {
   on.click.fn({ target: { closest: s => s === '[data-sm]' ? box : { dataset: { smSave: '' } } } });
   assert.deepEqual(saved, { score: 1, max: 2, hits: [false, true] });
 });
+
+test('a subject with its own AI: its files are pinned to one version, the page loads it, and its runtime is in the repo', () => {
+  const src = read('own-ai/own-ai.js'), list = [...src.matchAll(/^ {4}(\w+): \{ name: .*files: '([^']+)'/gm)];
+  assert.deepEqual(list.map(m => m[1]), ['biology', 'business']);
+  for (const [, id, files] of list) assert.match(files, new RegExp(`^https://raw\\.githubusercontent\\.com/Junyi-chai/fresh-ai/[0-9a-f]{40}/${id}/$`));
+  assert.match(read('biology/index.html'), /own-ai\/own-ai\.js\?v=\d+" data-subject="biology"/);
+  assert.match(read('business/learn/index.html'), /own-ai\/own-ai\.js\?v=\d+" data-subject="business"/);
+  // the worker borrows the photo reader's copy of the runtime: deleting that folder would stop both AIs
+  for (const f of ['ort/ort.min.mjs', 'ort/ort-wasm-simd-threaded.mjs', 'ort/ort-wasm-simd-threaded.wasm', 'transformers/transformers.min.js']) assert.ok(read('business/ocr-test/assets/vendor/' + f).length > 1000, f);
+});

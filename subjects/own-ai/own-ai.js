@@ -7,7 +7,8 @@
 (function () {
   'use strict';
   const LIST = {
-    biology: { name: 'Biology', sizeMB: 265, files: 'https://raw.githubusercontent.com/Junyi-chai/fresh-ai/c5059c583d4588698cab933f30b6b96c27e71355/biology/' }
+    biology: { name: 'Biology', sizeMB: 265, files: 'https://raw.githubusercontent.com/Junyi-chai/fresh-ai/c5059c583d4588698cab933f30b6b96c27e71355/biology/' },
+    business: { name: 'Business', marks: '2-, 4- and 6-mark Paper 1 answers', sizeMB: 265, files: 'https://raw.githubusercontent.com/Junyi-chai/fresh-ai/8b6429b45b3a75f53814d856f201709671178ec0/business/' }
   };
   const tag = document.currentScript, key = tag.dataset.subject, ME = LIST[key];
   if (window.OwnAI || !window.FreshAIGate || !ME) return;
@@ -24,7 +25,7 @@
   });
   let g = null, w = null, loadP = null, next = 0; const wait = new Map();
   const gate = o => g || (g = window.FreshAIGate.create(Object.assign({
-    id: key + '-ai', name: ME.name + ' AI', subject: ME.name, sizeMB: ME.sizeMB, note: 'This is ' + ME.name + '’s own AI. It marks ' + ME.name + ' answers only.',
+    id: key + '-ai', name: ME.name + ' AI', subject: ME.name, sizeMB: ME.sizeMB, note: 'This is ' + ME.name + '’s own AI. It marks ' + (ME.marks || ME.name + ' answers') + ' only.',
     check: () => job('have', 'have'), download: report => job('download', 'saved', report), cancel: () => { if (stop) stop(); },
     blocked: () => typeof caches === 'undefined' || typeof WebAssembly === 'undefined' ? 'This browser cannot save the AI marker. Use a current Chrome, Edge, Safari or Firefox, outside a private window.' : ''
   }, o)));

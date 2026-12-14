@@ -11,6 +11,8 @@
      o.scheme   html: shown above the marks to choose from, when there are no points or groups
      o.model    html: the model answer, folded away
      o.button   class names of the page's small button
+     o.on       ['0-1', …]: 'group-point' ticked already (an AI's marking), for the student to check
+     o.title, o.say   other words for the heading and the instruction
      o.save     ({ score, max, hits }) => {}   hits: the ticks, in the order of o.points
    SelfMark.start(id)     forget the ticks (a new go at the question)
    SelfMark.parts(o, v)   -> { score, hits }   the sum behind it, without a page */
@@ -44,7 +46,7 @@
     const say = o.best ? 'These are different ways to answer. Tick the points your answer makes in the one you used, then save.'
       : tick && pick ? 'Tick each point your answer makes, choose a mark for the other parts, then save.'
         : tick ? 'Tick each point your answer makes, then save.' : 'Read the mark scheme, choose the mark your answer deserves, then save.';
-    return `<h5 class="sm-t">Compare your answer with the mark scheme</h5><p class="sm-say">${say}${more ? ` The most you can get is ${plural(o.max, 'mark')}.` : ''}</p>` +
+    return `<h5 class="sm-t">${esc(o.title || 'Compare your answer with the mark scheme')}</h5><p class="sm-say">${o.say ? esc(o.say) : say}${more ? ` The most you can get is ${plural(o.max, 'mark')}.` : ''}</p>` +
       (o.scheme ? `<div class="sm-scheme">${o.scheme}</div>` : '') + gs.map((g, i) => groupHtml(o, v, g, i, gs.length > 1 && !o.best)).join('') +
       `<div class="sm-row"><button type="button" class="${esc(o.button || 'btn small')}" data-sm-save>Save my mark</button><span class="sm-score" role="status"></span></div>` +
       (o.model ? `<details class="sm-model"><summary>Model answer</summary><div>${o.model}</div></details>` : '');
@@ -52,7 +54,7 @@
   const scoreHtml = it => `<b>${parts(it.o, it.v).score} / ${it.o.max}</b> mark${it.o.max === 1 ? '' : 's'}`;
 
   function html(id, o) {
-    const was = items.get(id), it = { o, v: was ? was.v : { on: new Set(), pick: {} }, saved: was ? was.saved : false };
+    const was = items.get(id), it = { o, v: was ? was.v : { on: new Set(o.on || []), pick: {} }, saved: was ? was.saved : false };
     items.set(id, it); css();
     return `<div class="sm" data-sm="${esc(id)}">${inner(it).replace('role="status"></span>', `role="status">${scoreHtml(it)}</span>`).replace('>Save my mark<', it.saved ? '>Saved ✓<' : '>Save my mark<')}</div>`;
   }
