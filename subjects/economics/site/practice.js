@@ -89,16 +89,6 @@
       if (instant) return instant;
       throw new Error(unavailableInstant);
     }
-    if (await sharedChoice) {
-      if (!window.FreshScheme.usable()) {
-        if (gate) gate.open();
-        throw new Error(mode === 'local' ? 'Download the AI marker to recheck your mark.' : 'This question needs the AI marker. Download it to mark this answer.');
-      }
-      const limit = m.writtenAnswerLimit(question, answer);
-      if (limit === 0) return m.evaluate(question, answer, report ?? (() => {}));
-      const r = await enqueue(() => window.FreshScheme.economics(question, answer, report ?? (() => {})));
-      if (r) return limit === 1 && r.score > 1 ? { ...r, score: 1, credits: r.credits.slice(0, 1), feedback: 'The term can earn one mark. Add the rest of the required points or explain the economic link.' } : r;
-    }
     if (state === 'unsupported') throw new Error('Local AI is unavailable on this browser.');
     if (['missing', 'partial', 'error', 'checking'].includes(state)) {
       const settings = document.querySelector('#view:not([hidden]) .marking-settings, #start:not([hidden]) .marking-settings');
@@ -133,7 +123,6 @@
   }
   function paint(root) {
     const card = root && root.querySelector('[data-ai]'); if (!card) return;
-    if (shared) return paintShared(card);
     const warn = device && device.verdict === 'warn';
     const T = { checking: 'Checking this browser…', missing: 'Download local AI for written marking', partial: 'The download is part done', downloaded: 'Local AI downloaded', loading: progress && progress.phase === 'download' ? 'Downloading the local AI…' : 'Loading the local AI…', ready: 'Local AI ready', error: 'The download didn’t finish', unsupported: 'Local AI isn’t available on ' + ((device && device.label) || 'this device') }[state];
     card.querySelector('[data-ai-title]').textContent = T;
@@ -156,21 +145,10 @@
     meter.hidden = state !== 'loading' || !progress || !progress.total;
     if (!meter.hidden) meter.textContent = progress.phase === 'download' ? MB(progress.loaded) + ' of ' + MB(progress.total) + ' MB · ' + pct + '%' : progress.phase === 'read' ? 'Checking the saved model · part ' + progress.part + ' of ' + progress.parts : progress.phase === 'check' ? 'Checking that the model runs…' : 'Loading into memory…';
   }
-  // the shared AI marker (fresh-marker.js), on a device that can run it: one download for eight subjects
-  function paintShared(card) {
-    const g = window.FreshMarker.gate().state(), on = g.phase === 'ready', busy = g.phase === 'downloading';
-    card.dataset.state = on ? 'ready' : busy ? 'loading' : 'missing';
-    card.querySelector('[data-ai-title]').textContent = on ? 'The AI marker is ready' : busy ? 'Downloading the AI marker…' : 'Download the AI marker for written marking';
-    card.querySelector('[data-instant-examiner]').checked = instantSelected;
-    card.querySelector('[data-ai-note]').textContent = on ? READY : 'It marks each answer point by point against the Cambridge mark scheme, on this device. One download of about 2.3 GB, shared with Chemistry, Computer Science, Coordinated Science, English, History and Business.';
-    const btn = card.querySelector('[data-ai-download]'); btn.hidden = on; btn.textContent = busy ? 'Show progress' : 'Download (2.3 GB)';
-    card.querySelector('[data-ai-cancel]').hidden = true; card.querySelector('[data-ai-remove]').hidden = true; card.querySelector('[data-ai-size]').hidden = true;
-    card.querySelector('.ai-bar').hidden = true; card.querySelector('[data-ai-meter]').hidden = true;
-  }
   function mountPanel(root) {
     paint(root); const f = () => paint(root); subs.add(f);
     root.addEventListener('click', e => {
-      if (e.target.closest('[data-ai-download]')) { if (shared && gate) gate.open(); else download(); }
+      if (e.target.closest('[data-ai-download]')) download();
       else if (e.target.closest('[data-ai-cancel]')) cancel();
       else if (e.target.closest('[data-ai-remove]')) remove();
     });
@@ -220,10 +198,32 @@
     const prev = saved()[q.id];
     return `<div class="wq panel" data-wq="${esc(q.id)}"${prev?.fromPhoto ? ' data-from-photo' : ''}${needsAI(q) ? ' data-wq-ai' : ''}><div class="wq-top"><span class="tag">${esc(q.type || q.marks + '-mark')}</span><span class="code-chip">${esc(q.topic)} ${esc(q.topicName || '')}</span>${prev && prev.score != null ? `<span class="wq-last">Last mark: ${prev.score} / ${q.marks}</span>` : ''}</div>
       ${q.case ? `<div class="wq-case">${para(q.case)}</div>` : ''}<p class="wq-q">${i != null ? `<b>${i}.</b> ` : ''}${esc(q.q)}</p>${sourceHtml(q)}
-      <textarea rows="${q.marks >= 6 ? 8 : 4}" placeholder="Write your answer here…" aria-label="Your answer">${esc(prev ? prev.answer : '')}</textarea>
+      <textarea${q.sourceItems || q.calculation ? '' : ' data-ai-offer'} rows="${q.marks >= 6 ? 8 : 4}" placeholder="Write your answer here…" aria-label="Your answer">${esc(prev ? prev.answer : '')}</textarea>
       ${window.EconPhotoAnswer?.markup() || ''}
-      <div class="wq-row"><button type="button" class="btn small" data-wq-mark>Mark my answer</button>${instantMarkTier(q.marks) && !prev?.fromPhoto ? '<button type="button" class="chip" data-wq-instant>Mark without AI</button>' : ''}<button type="button" class="chip" data-wq-scheme>Mark scheme</button><span class="wq-status" aria-live="polite"></span></div>
+      <div class="wq-row">${window.SelfMark ? '<button type="button" class="btn small" data-wq-self>Mark it myself</button>' : ''}<button type="button" class="${window.SelfMark ? 'chip' : 'btn small'}" data-wq-mark>${needsAI(q) ? 'Mark with AI' : 'Mark it for me'}</button>${instantMarkTier(q.marks) && !prev?.fromPhoto ? '<button type="button" class="chip" data-wq-instant>Mark without AI</button>' : ''}<button type="button" class="chip" data-wq-scheme>Mark scheme</button><span class="wq-status" aria-live="polite"></span></div>
       <div class="wq-scheme" hidden><h5>Mark scheme</h5><div class="mark-scheme">${esc(q.scheme)}</div>${q.note ? `<p class="hm-note">${esc(q.note)}</p>` : ''}</div><div class="wq-result"></div>${modelAnswerAction(q.id)}</div>`;
+  }
+  /* Mark it myself (../../self-mark.js). A scheme written as "point (1); point (1)" becomes ticks, with each "OR" a route
+     of its own; any other scheme is shown as it is, and the student chooses the mark. */
+  function schemeRoutes(q) {
+    const routes = [[]]; let plain = false;
+    String(q.scheme || '').split('\n').map(line => line.trim()).filter(Boolean).forEach((line, i) => {
+      if (/^OR\b/.test(line)) { routes.push([]); return; }
+      if (!/^[•-]/.test(line)) { if (i) plain = true; return; }
+      const bits = line.replace(/^[•-]\s*/, '').split(/\(1\)\s*[;.,]?\s*/);
+      if (bits.pop().trim() || !bits.length) { plain = true; return; }
+      routes[routes.length - 1].push(...bits.map(bit => bit.trim()));
+    });
+    return !plain && routes.every(points => points.length >= q.marks) ? routes : null;
+  }
+  function selfMarkHtml(q, done) {
+    const routes = schemeRoutes(q), note = q.note ? `<p>${esc(q.note)}</p>` : '';
+    return window.SelfMark.html('econ:' + q.id, {
+      max: q.marks, save: done,
+      ...(!routes ? { scheme: esc(q.scheme) + note }
+        : routes.length === 1 ? { points: routes[0].map(esc) }
+          : { best: true, groups: routes.map((points, i) => ({ title: i ? 'Or' : 'One way', max: q.marks, points: points.map(esc) })) }),
+    });
   }
   function modelAnswerAction(id, diagram = false) {
     const title = diagram ? 'How to draw the diagram' : 'Show model answer';
@@ -273,6 +273,15 @@
     root.addEventListener('click', async e => {
       const card = e.target.closest('[data-wq]'); if (!card) return; const q = find(card.dataset.wq); if (!q) return;
       if (e.target.closest('[data-wq-scheme]')) { const s = card.querySelector('.wq-scheme'); s.hidden = !s.hidden; return; }
+      if (e.target.closest('[data-wq-self]')) {
+        const box = card.querySelector('textarea'), status = card.querySelector('.wq-status'), text = box.value.trim(), photo = card.dataset.fromPhoto !== undefined;
+        if (box.readOnly && !box.hasAttribute('data-ai-locked')) return;   // being marked already
+        if (!text) { status.textContent = 'Write an answer first.'; box.focus(); return; }
+        status.textContent = ''; saveAttempt(q.id, text, undefined, photo); window.SelfMark.start('econ:' + q.id);
+        card.querySelector('.wq-scheme').hidden = true;
+        card.querySelector('.wq-result').innerHTML = `<div class="wr">${selfMarkHtml(q, r => { saveAttempt(q.id, box.value.trim(), r.score, photo); if (onMarked) onMarked(q, { score: r.score, self: true }); })}</div>`;
+        return;
+      }
       const local = e.target.closest('[data-wq-local]');
       const instant = e.target.closest('[data-wq-instant]');
       if (!local && !instant && !e.target.closest('[data-wq-mark]')) return;
@@ -301,32 +310,25 @@
     });
   }
   const first = check();
-  let shared = false;
-  const sharedChoice = (window.FreshMarker && window.FreshScheme && window.FreshAIGate
-    ? window.FreshAIGate.webllmBlocked({ noPhones: true }).then(why => !why, () => false) : Promise.resolve(false)).then(use => (shared = use));
 
   /* ---------- the shared download pop-up (fresh-ai-gate.js) ----------
-     Written answers that only the AI can mark (not Instant Examiner tiers, source items or calculations) stay locked
-     until the marker is saved; touching one opens the pop-up, which runs the download above with its progress. */
+     "Mark with AI" (answers outside the Instant Examiner tiers, source items and calculations) waits until the marker is
+     saved; touching it opens the pop-up, which runs the download above with its progress. Writing and Mark it myself
+     never wait. */
   const needsAI = q => !q.sourceItems && !q.calculation && !instantMarkTier(q.marks);
-  const LOCK = '[data-wq-ai] textarea, [data-wq-ai] [data-wq-mark], [data-wq-local]';
+  const LOCK = '[data-wq-ai] [data-wq-mark], [data-wq-local]';
   let gate = null;
-  // a device that can run the shared AI marker (WebGPU, not a phone) uses it: it marks point by point against the mark
-  // scheme (fresh-scheme-marker.js) and agrees with the examiner far more often; others keep Economics' own marker
-  function sharedGate() {
-    gate = window.FreshMarker.mount({ subject: 'Economics', lock: LOCK,
-      note: 'Biology, Chemistry, Computer Science, Coordinated Science, Economics, Business, English Language, English Literature and History share this one download.',
-      without: 'Mark it with the mark scheme, or use Instant Examiner (Mark without AI) for 1-, 2-, 4- and 6-mark answers.' });
-    gate.on(() => emit());
-  }
   function ownGate() {
     if (!window.FreshAIGate) return;
     gate = window.FreshAIGate.create({
       id: 'economics-marker', subject: 'Economics', sizeMB: 530,
       note: 'It is Economics’ own marker, trained on Cambridge 0455 mark schemes, and it also runs on devices without a graphics chip.',
-      without: 'Mark it with the mark scheme, or use Instant Examiner (Mark without AI) for 1-, 2-, 4- and 6-mark answers.',
+      intro: 'An AI that runs on your device can mark your written answers. You can also mark them yourself with the mark scheme, with no download.',
+      waiting: 'You can hide this and carry on. “Mark with AI” works as soon as it finishes.',
+      without: 'Mark it yourself with the mark scheme, or use Instant Examiner (Mark without AI) for 1-, 2-, 4- and 6-mark answers.',
       lock: LOCK,
       ready: first,
+      recommend: () => !instantSelected && !(device && device.verdict === 'warn'),
       blocked: () => state === 'unsupported' ? note : '',
       check: async () => { await first; return state === 'downloaded' || state === 'ready'; },
       download: report => new Promise((yes, no) => {
@@ -343,8 +345,11 @@
     // downloaded from the panel instead: the pop-up's lock opens too
     subs.add(s => { if ((s === 'ready' || s === 'downloaded') && !gate.ready()) gate.markReady(); });
   }
-  sharedChoice.then(use => { if (use) sharedGate(); else ownGate(); emit(); });
+  // recommended once a visit, as a written answer is started (a mock asks before its clock starts)
+  const offerAI = box => gate ? gate.offer(box) : Promise.resolve();
+  document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches('[data-ai-offer]')) setTimeout(offerAI, 0, e.target); });
+  ownGate(); emit();
 
-  window.EconPractice = { panelHtml, mountPanel, cardHtml, sourceHtml, mark, resultHtml, wire, download, saved, saveAttempt, withMarker, checkPhotoTranscript, modelAnswerAction, usesInstantExaminer, unavailableInstant, state: () => state };
+  window.EconPractice = { panelHtml, mountPanel, offerAI, cardHtml, sourceHtml, mark, resultHtml, wire, download, saved, saveAttempt, withMarker, checkPhotoTranscript, modelAnswerAction, usesInstantExaminer, unavailableInstant, state: () => state };
 })();
 

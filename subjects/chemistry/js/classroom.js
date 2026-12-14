@@ -225,7 +225,7 @@
     // homework cards: neutral wording, and no way to look at the answer
     $$('#hwBody textarea').forEach(t => { t.placeholder = 'Write your answer, then press Save answer.'; });
     $$('#hwBody [data-rv="mark"], #hwBody [data-rv="check"]').forEach(b => { b.textContent = 'Save answer'; });
-    $$('#hwBody [data-rv="model"], #hwBody [data-rv="work"]').forEach(b => b.remove());
+    $$('#hwBody [data-rv="model"], #hwBody [data-rv="work"], #hwBody [data-rv="self"]').forEach(b => b.remove());   // homework never shows the marks
     $$('#hwBody [data-rv="dcheck"]').forEach(b => { b.textContent = 'Save answer'; });
     $$('#hwBody .hw-item.is-done .dg').forEach(d => d.closest('.q').classList.add('dg-locked')); $$('#hwBody .hw-item.is-done [data-rv="dreset"]').forEach(b => b.remove());
     $$('#hwBody .hw-item.is-done').forEach(box => { $$('button, input, textarea', box).forEach(x => { x.disabled = true; }); });

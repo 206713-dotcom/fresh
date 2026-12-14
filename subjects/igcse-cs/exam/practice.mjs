@@ -2,11 +2,8 @@ import { banks, writtenBank, writtenMarks } from './bank.mjs';
 import { pythonModels } from './python-models.mjs';
 import { books } from './skills.mjs';
 import { wireCodeEditor } from './editor.mjs';
-import { markAnswer } from './marking.mjs?v=qwen3-10';
 import { markPoints } from './mark-points.mjs?v=6';
 
-// marked by the on-device AI: answer boxes stay locked until it is downloaded (fresh-ai-gate.js)
-window.FreshAIGate?.essay('Computer Science', 'textarea[data-ai-answer], [data-ai-mark]');
 
 
 
@@ -163,9 +160,11 @@ function questionView(task, coding, language) {
   const view = node('article');
   const draft = editor(coding ? 'Your solution' : 'Your answer', 'fresh:0478:' + task.id + (language === 'Python' ? ':python' : ''), coding ? language : undefined);
   const model = language === 'Python' ? (task.python ?? pythonModels[task.id]) : task.model;
-  const mark = button('AI mark my answer');
-  draft.input.dataset.aiAnswer = '';
-  mark.dataset.aiMark = '';
+  const self = button('Mark it myself');
+  self.hidden = !window.SelfMark;
+  const actions = node('div');
+  actions.className = 'cs-controls';
+  actions.append(self);
   const status = node('p');
   status.setAttribute('role', 'status');
   const results = node('div');
@@ -173,40 +172,23 @@ function questionView(task, coding, language) {
   for (const [name, cap] of task.criteria) rubric.append(node('li', name + ' · ' + cap + ' marks'));
   draft.input.addEventListener('input', () => {
     results.replaceChildren();
-    if (!mark.disabled) status.textContent = '';
+    status.textContent = '';
   });
-  mark.addEventListener('click', async () => {
-    const answer = draft.input.value.trim();
-    if (!answer || answer.length > 10000) {
-      status.textContent = answer ? 'Keep your answer under 10,000 characters for marking.' : 'Write an answer first.';
-      return;
-    }
-    results.replaceChildren();
-    mark.disabled = true;
-    status.textContent = 'Starting the on-device marker…';
-    try {
-      const result = await markAnswer({
-        subject: 'computer-science', prompt: task.prompt, criteria: task.criteria,
-        example: model, points: coding ? undefined : markPoints[task.id], target: coding ? 'Paper 2 scenario algorithm written in ' + language + '.' : 'Extended written answer.'
-      }, answer, (message) => { status.textContent = message; });
-      if (draft.input.value.trim() !== answer) {
-        status.textContent = 'Your draft changed during marking. Submit it again for updated feedback.';
-        return;
-      }
-      status.textContent = 'AI practice estimate · ' + result.total + '/' + task.marks;
-      for (const item of result.criteria) {
-        results.append(node('p', item.name + ' · ' + item.mark + '/' + item.max + '. ' + item.comment));
-        if (item.evidence) results.append(node('blockquote', item.evidence));
-      }
-      results.append(node('p', 'Next step: ' + result.nextStep));
-    } catch (error) {
-      status.textContent = error.message;
-    } finally {
-      mark.disabled = false;
-    }
+  // one part per criterion: its mark-scheme points to tick, or (code) the marks to choose
+  const pointText = point => [].concat(point).join(' / ').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+  self.addEventListener('click', () => {
+    if (!draft.input.value.trim()) { status.textContent = 'Write an answer first.'; draft.input.focus(); return; }
+    const id = 'desk:' + task.id, points = coding ? null : markPoints[task.id];
+    status.textContent = '';
+    window.SelfMark.start(id);
+    results.innerHTML = window.SelfMark.html(id, {
+      max: task.marks, button: 'cs-action',
+      groups: task.criteria.map(([title, max], i) => ({ title, max, points: (points?.[i] ?? []).map(pointText) })),
+      save: () => {},
+    });
   });
   view.append(node('h3', task.title + ' · ' + task.marks + ' marks'), node('p', task.prompt),
-    draft.wrapper, mark, node('p', 'AI marking requires WebGPU and downloads a model on first use. Your draft is marked on your device.'),
+    draft.wrapper, actions, node('p', 'Write your answer, then tick the points it makes. Your draft stays on this device.'),
     status, results, details(coding ? 'Show ' + language + ' model answer' : 'Show model answer', node(coding ? 'pre' : 'p', model)),
     details('Show practice rubric', rubric));
   return view;

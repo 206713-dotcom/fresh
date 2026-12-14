@@ -12,6 +12,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700&family=Cinzel:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/devices.css?v=2">
+<style>
+/* the team's awards: on the opening screen and in the Developers card */
+.awards { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 16px 0 0; padding: 0; font-family: var(--ui); }
+.awards li { padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(217, 171, 69, 0.55); background: rgba(48, 39, 18, 0.55); color: var(--kapton); font-size: 12.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.awards li span { color: var(--ink-2); font-weight: 600; text-transform: none; letter-spacing: 0; }
+#devCard .awards { margin: 14px 0 0; }
+</style>
 <script type="importmap">
 { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
 </script>
@@ -84,6 +91,10 @@
   <ol class="dv-list">
     <li><b>Team Concinendial</b><span>Students at Garden International School</span></li>
   </ol>
+  <ul class="awards" aria-label="Awards">
+    <li>★ Global Nominee</li>
+    <li>★ Best Global Connection <span>Kuala Lumpur</span></li>
+  </ul>
 </div></div>
 <section id="alerts" aria-live="polite" aria-label="Mars notifications"></section>
 
@@ -133,6 +144,10 @@
 <div id="intro">
   <div class="intro-inner">
     <h2>Since 1958</h2>
+    <ul class="awards" aria-label="Awards">
+      <li>★ Global Nominee</li>
+      <li>★ Best Global Connection <span>Kuala Lumpur</span></li>
+    </ul>
     <p class="i-prob"><span class="sr">Most of the machines we sent into space never came home.</span><span class="i-type" aria-hidden="true"></span><i class="i-caret" aria-hidden="true"></i></p>
     <div class="i-stats">
       <div><b data-n="moon">0</b><span>sites on the Moon</span></div>

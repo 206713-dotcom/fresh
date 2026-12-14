@@ -16,7 +16,9 @@
        cancel: () => void,                          // optional: stop the download
        blocked: () => string,                       // optional: why this device cannot run it ('' if it can)
        lock: 'textarea[data-x], [data-x-mark]',     // what to lock until it is ready
+       recommend: () => boolean,                    // optional: false keeps offer() quiet on this device
      });
+     gate.offer(box): recommends the download once a visit, as a written answer is started; the box is never locked.
      gate.ready() · gate.open() · gate.ensure() -> Promise (resolves when ready) · gate.on(fn) · gate.state() */
 (function (root) {
   'use strict';
@@ -35,7 +37,7 @@
 :host{all:initial}
 .bg{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:16px;background:rgba(25,46,40,.42);
   font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#192e28;animation:in .16s ease-out}
-.box{width:min(440px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fffefa;border:1px solid #d4d9cf;border-radius:16px;
+.box{box-sizing:border-box;width:min(486px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fffefa;border:1px solid #d4d9cf;border-radius:16px;
   box-shadow:0 18px 50px rgba(25,46,40,.22);padding:22px 22px 18px}
 .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#203e32;color:#fffefa;margin-bottom:12px}
 .ico svg{width:22px;height:22px}
@@ -74,7 +76,7 @@ button:focus-visible{outline:3px solid #8fb39f;outline-offset:2px}
 
   function create(o) {
     if (gates.has(o.id)) { const g = gates.get(o.id); if (o.lock) g.lockAlso(o.lock); return g; }
-    const S = { phase: 'checking', loaded: 0, total: (o.sizeMB || 0) * 1e6, label: '', error: '', why: '', skip: false };
+    const S = { phase: 'checking', loaded: 0, total: (o.sizeMB || 0) * 1e6, label: '', error: '', why: '', skip: false, offering: false };
     const subs = new Set(), waiters = [];
     let sel = o.lock || '', host = null, sr = null, lastFocus = null, observer = null, autoClose = null;
     const set = p => { Object.assign(S, p); subs.forEach(fn => { try { fn(state()); } catch (e) { } }); paint(); relock(); };
@@ -200,7 +202,7 @@ button:focus-visible{outline:3px solid #8fb39f;outline-offset:2px}
         d.innerHTML = '<p class="muted">Looking for a saved copy of the AI marker.</p>';
         go.hidden = true; later.textContent = 'Close';
       } else {
-        t.textContent = `Download the AI marker${o.subject ? ' for ' + o.subject : ''}`;   // textContent: no markup
+        t.textContent = (S.offering ? 'Recommended: download the AI marker' : 'Download the AI marker') + (o.subject ? ' for ' + o.subject : '');   // textContent: no markup
         d.innerHTML = `<p>${esc(o.intro || 'Written answers here are marked by an AI that runs on your device. Download it once to start answering.')}</p>${facts}`;
         go.textContent = `Download (${o.sizeMB ? sizeOf(o.sizeMB) : 'once'})`; later.textContent = 'Not now';
       }
@@ -217,6 +219,7 @@ button:focus-visible{outline:3px solid #8fb39f;outline-offset:2px}
     function close() {
       clearTimeout(autoClose);
       if (host && host.isConnected) host.remove();
+      S.offering = false;
       if (open_()) {
         // back to the answer box the student touched, now open
         const box = lastFocus && lastFocus.isConnected ? lastFocus : null;
@@ -263,8 +266,21 @@ button:focus-visible{outline:3px solid #8fb39f;outline-offset:2px}
       }, () => set({ phase: why ? 'blocked' : 'missing', why }));
     }
 
+    // once a visit; always resolves, whatever the student chooses, and puts them back in their answer box
+    let offered = false;
+    function offer(box) {
+      if (offered || open_()) return Promise.resolve();
+      if (S.phase === 'checking') return new Promise(done => {
+        const off = g.on(s => { if (s.phase === 'checking') return; off(); done(!box || doc.activeElement === box ? offer(box) : undefined); });
+      });
+      if ((S.phase !== 'missing' && S.phase !== 'error') || (o.recommend && !o.recommend())) return Promise.resolve();
+      offered = S.offering = true;
+      return g.ensure().catch(() => { }).then(() => { if (box && box.isConnected) box.focus({ preventScroll: true }); });
+    }
+
     const g = {
       id: o.id,
+      offer,
       ready, state,
       allowed: open_,
       on(fn) { subs.add(fn); return () => subs.delete(fn); },
@@ -285,78 +301,5 @@ button:focus-visible{outline:3px solid #8fb39f;outline-offset:2px}
     return g;
   }
 
-  /* ---------- WebLLM models (WebGPU): used by the marker (fresh-marker.js), History, English and the CS exam desk ----------
-     WebLLM keeps a model in three caches: its weights and their list ("webllm/model"), its settings ("webllm/config")
-     and its runtime ("webllm/wasm"). It counts as saved only when every weight file on the list is there. */
-  const HERE = (() => { try { return new URL('./', doc.currentScript.src).href; } catch (e) { return '/'; } })();
-  const WEBLLM_VERSION = 'v0_2_86';
-  async function webllmCached(model) {
-    try {
-      if (typeof caches === 'undefined') return false;
-      const base = 'https://huggingface.co/mlc-ai/' + model + '/resolve/main/';
-      const [m, c, w] = await Promise.all(['webllm/model', 'webllm/config', 'webllm/wasm'].map(n => caches.open(n)));
-      if (!(await c.match(base + 'mlc-chat-config.json'))) return false;
-      const lib = model.replace(/-MLC$/, '') + '_cs1k-webgpu.wasm';
-      if (!(await w.keys()).some(r => r.url.includes('/' + WEBLLM_VERSION + '/') && r.url.endsWith('/' + lib))) return false;
-      const list = await m.match(base + 'tensor-cache.json'); if (!list) return false;
-      const { records } = await list.json(), have = new Set((await m.keys()).map(r => r.url));
-      return records.every(r => have.has(base + r.dataPath));
-    } catch (e) { return false; }
-  }
-  // which WebLLM build this device can run: the 16-bit one where the graphics chip supports it, else the 32-bit one
-  let adapterP = null;
-  function webgpu() {
-    if (!adapterP) adapterP = (async () => {
-      try { const a = navigator.gpu && await navigator.gpu.requestAdapter(); return a ? { f16: a.features.has('shader-f16') } : null; } catch (e) { return null; }
-    })();
-    return adapterP;
-  }
-  const isPhone = () => { try { return matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600; } catch (e) { return false; } };
-  // why this device cannot run a WebLLM model ('' if it can)
-  async function webllmBlocked(o) {
-    const g = await webgpu();
-    if (!g) return 'The AI marker needs WebGPU, which this browser does not have. Use a current Chrome or Edge on a laptop or desktop (or Safari 26 on a Mac or iPad).';
-    if (o && o.noPhones && isPhone()) return 'The AI marker is too big for a phone (about ' + sizeOf(o.sizeMB) + ', and it needs a lot of memory). Use a laptop, desktop or tablet to have answers marked by the AI.';
-    return '';
-  }
-  // the model id for this device: base + '-q4f16_1-MLC' or '-q4f32_1-MLC'
-  const webllmModel = async base => base + ((await webgpu()) && (await webgpu()).f16 ? '-q4f16_1-MLC' : '-q4f32_1-MLC');
-  // download a WebLLM model in a worker (fresh-webllm-preload.mjs), with progress
-  function webllmDownload(model, report) {
-    return new Promise((yes, no) => {
-      const w = new Worker(HERE + 'fresh-webllm-preload.mjs?v=1', { type: 'module' });
-      w.onmessage = ({ data }) => {
-        if (data.done) { w.terminate(); yes(); }
-        else if (data.error) { w.terminate(); no(new Error(data.error)); }
-        else if (data.phase === 'loading') report({ phase: 'loading', loaded: data.ratio, total: 1, label: 'Checking it runs on this device · ' + Math.round(data.ratio * 100) + '%' });
-        else if (data.total) report({ loaded: data.loaded, total: data.total });
-      };
-      w.onerror = () => { w.terminate(); no(new Error('The download could not start. Check the internet and try again.')); };
-      w.postMessage({ model });
-      webllmDownload.stop = () => { w.terminate(); no(Object.assign(new Error('Download cancelled.'), { name: 'AbortError' })); };
-    });
-  }
-  /* a gate for a WebLLM model: FreshAIGate.webllm({ id, base: 'Qwen3-4B', subject, sizeMB, lock, note, fallback, noPhones })
-     (blocked() is asked before anything else, so a device without WebGPU is told so at once) */
-  function webllm(o) {
-    let model = null, why = null;
-    const ready = (async () => { model = await webllmModel(o.base); why = await webllmBlocked(o); })();
-    return create(Object.assign({}, o, {
-      check: async () => { await ready; return webllmCached(model); },
-      blocked: () => why || '',
-      ready,
-      download: async report => { await ready; return webllmDownload(model, report); },
-      cancel: () => { if (webllmDownload.stop) webllmDownload.stop(); }
-    }));
-  }
-
-  /* the long-answer marker of English Language, History and the Computer Science exam desk. It is the same model as
-     the point marker (fresh-marker.js), so it is the same gate and one download serves every subject.
-     FreshAIGate.essay('History', 'textarea[data-x], [data-x-mark]') */
-  const ESSAY = { base: 'Qwen3-4B', sizeMB: 2263 };
-  const essay = (subject, lock) => webllm({ id: 'fresh-marker', base: ESSAY.base, sizeMB: ESSAY.sizeMB, subject, lock, noPhones: true,
-    note: 'Biology, Chemistry, Computer Science, Coordinated Science, Economics, Business, English Language, English Literature and History share this one download.',
-    without: 'Mark it yourself with the mark scheme and the self-marking guide on the page.' });
-
-  root.FreshAIGate = { create, get: id => gates.get(id) || null, webllm, essay, ESSAY, webllmCached, webllmModel, webllmBlocked, webgpu, isPhone };
+  root.FreshAIGate = { create, get: id => gates.get(id) || null };
 })(typeof window !== 'undefined' ? window : globalThis);

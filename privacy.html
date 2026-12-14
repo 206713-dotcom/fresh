@@ -9,7 +9,7 @@
   <title>Privacy notice | Fresh</title>
   <link rel="icon" href="fresh.svg" type="image/svg+xml">
   <link rel="stylesheet" href="gis-points.css?v=6">
-  <link rel="stylesheet" href="privacy.css?v=4">
+  <link rel="stylesheet" href="privacy.css?v=5">
   <script defer src="gis-points.js?v=9"></script>
   <script defer src="privacy.js?v=2"></script>
 </head>
@@ -21,7 +21,7 @@
       <nav class="site-nav" aria-label="Main navigation">
         <a href="./#subjects">Subjects</a>
         <a class="nav-beyond" href="beyond/">Beyond</a>
-        <a class="nav-science" href="subjects/science.html">Science hub</a>
+        <a class="nav-science" href="since-1958/" title="Since 1958: Beyond. Global Nominee and Best Global Connection, Kuala Lumpur">Since 1958</a>
         <a class="nav-points" href="points.html">GIS Points</a>
         <a href="contacts.html">About<span class="nav-long">&nbsp;us &amp; contacts</span></a>
       </nav>
@@ -102,13 +102,13 @@
           <h2 id="ai">AI on your device</h2>
           <p>Some subjects can mark your answers, or explain things, with a small AI model that runs inside your browser. The model files download from outside hosts the first time. After that, the marking happens on your device. Your answer, diagram or question goes only to that on-device model and is not sent to any server or online AI service.</p>
           <ul class="privacy-list privacy-services">
-            <li><strong>Site AI (optional, one download for Freshly and Quilio Chemistry).</strong> About 397 MB, downloaded only when you press a download button in Freshly or in Quilio Chemistry. The same model (Qwen3 0.6B, from Hugging Face, checked against a fixed fingerprint while it downloads) runs Freshly’s AI answers, the Chemistry tutor’s “Explain simply” and the Chemistry AI marker, so it is only downloaded once. The software that runs it (wllama) comes from jsDelivr. It is saved in Cache Storage, and “Remove” in Freshly’s AI panel deletes it.</li>
+            <li><strong>Site AI (optional, one download for Freshly and Quilio Chemistry).</strong> About 397 MB, downloaded only when you press a download button in Freshly or in Quilio Chemistry. The same model (Qwen3 0.6B, from Hugging Face, checked against a fixed fingerprint while it downloads) runs Freshly’s AI answers and the Chemistry tutor’s “Explain simply”, so it is only downloaded once. The software that runs it (wllama) comes from jsDelivr. It is saved in Cache Storage, and “Remove” in Freshly’s AI panel deletes it.</li>
             <li><strong>Freshly subject packs (optional).</strong> Small files (about 30 KB to 1.3 MB each) with a subject’s own notes and mark-scheme wording, so Freshly can answer from Fresh’s material. They come from this website only, are saved in Cache Storage, and can be removed in Freshly’s AI panel. Your questions are searched against them on your device.</li>
-            <li><strong>Chemistry AI marking.</strong> When the Site AI is downloaded, Quilio Chemistry checks written answers on your device and says so before each practice. Your answers are not sent anywhere; without the download, answers are marked instantly by keywords.</li>
+            <li><strong>Biology, Chemistry, Computer Science and Coordinated Science markers.</strong> Each subject has its own, about 265 MB, downloaded only when you press Download. The files come from Fresh’s own GitHub repository (raw.githubusercontent.com), are checked against a fixed fingerprint and are saved in Cache Storage. Your answers are marked on your device.</li>
             <li><strong>Economics marker.</strong> About 530 MB. The model comes from Fresh’s own GitHub repository (raw.githubusercontent.com) and the software from jsDelivr. It is saved in Cache Storage. A second, smaller model that checks meaning (about 96 MB) comes from Hugging Face. The Practice panel has a “Download local AI” button and a button to remove it. On the revision pages, pressing Mark can start the download if the model isn’t saved yet. Marking a drawn or photographed diagram uses a separate vision model through the WebLLM library, which needs WebGPU.</li>
             <li><strong>Business Studies marker.</strong> About 640 MB. The model comes from Hugging Face and the software from jsDelivr. It is saved in Cache Storage. On a laptop or desktop that can run it, the practice pages start this download in the background, unless Data Saver is on or you chose the Instant Examiner. On a phone or tablet, it loads by itself only if it is already saved. Instant marking works without it.</li>
             <li><strong>English Language and Literature photo import.</strong> If you choose to read a photo, your browser downloads the photo reader and its models from Fresh. The optional handwriting retry downloads a second reader from Fresh. Both read the photo on your device. Optional OCR corrections use the Literature marking model on that same device. Fresh saves the text only if you add it to your response.</li>
-            <li><strong>Other subjects.</strong> The Literature Study Desk (about 1.1 GB) downloads a model from Hugging Face when you first press its AI button. English Language, History and Computer Science use the WebLLM library, which downloads its standard models when you first ask for marking.</li>
+            <li><strong>Other subjects.</strong> The Literature Study Desk (about 1.1 GB) downloads a model from Hugging Face when you first press its AI button. English Language and History answers are marked by you with the mark scheme, with nothing to download.</li>
           </ul>
           <p>When your browser downloads these files, the hosts (Hugging Face, jsDelivr and GitHub) see an ordinary file request, including your IP address. These requests don’t contain your answer.</p>
           <p class="privacy-note">AI feedback is for practice. It can be wrong, so check the mark scheme before relying on a mark or model answer.</p>

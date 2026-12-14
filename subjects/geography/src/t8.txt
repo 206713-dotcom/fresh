@@ -1,0 +1,122 @@
+# Fresh Geography, Topic 8: Development. Notes for each section of the syllabus (one lesson each).
+# Practice for these lessons is in src/p8.txt.
+
+== s8-1
+<<<
+## Indicators of development
+**Development** means improving people’s lives: their wealth, health, education and freedom. It is measured with **indicators**, which are economic or social.
+**Economic indicators** measure wealth. Gross domestic product (GDP) is the total value of goods and services produced within a country in a year. Gross national product (GNP) and gross national income (GNI) also include income earned abroad by the country’s people and firms, minus income sent out by foreign firms. They are usually given **per capita** (divided by the population) and in US dollars, often adjusted for **purchasing power parity (PPP)**, which allows for what money buys in each country.
+**Social indicators** measure quality of life: **literacy rate** (percentage of adults who can read and write), **life expectancy** (average years a person born now can expect to live), **infant mortality rate** (babies dying before their first birthday per 1,000 live births), **calorie intake** (average calories eaten per person per day), **doctors per person** (or people per doctor), and access to clean water and sanitation.
+**Composite indicators** combine several measures. The **Human Development Index (HDI)**, published by the UN Development Programme, combines life expectancy at birth, education (mean and expected years of schooling) and GNI per capita (PPP). It runs from 0 to 1; the closer to 1, the more developed.
+!fig t8-hdi-calculator
+!def Development | Progress in a country’s economy, people’s quality of life and standard of living.
+!def Development indicator | A measure used to show how developed a country is, such as GNI per capita or life expectancy.
+!def GDP (gross domestic product) | The total value of goods and services produced within a country in a year.
+!def GNI (gross national income) | The total value of goods and services produced by a country’s people and firms in a year, including income from abroad; similar to GNP.
+!def Per capita | Per person: the total divided by the population.
+!def Literacy rate | The percentage of adults who can read and write.
+!def Human Development Index (HDI) | A UN measure from 0 to 1 that combines life expectancy, education and income per person.
+
+## Comparing countries with indicators: how useful are they?
+Indicators let us compare countries and sort them into groups such as LICs, MICs and HICs. As a country develops, GNI per capita, life expectancy, literacy and calorie intake usually rise, while infant mortality and people per doctor fall. Scatter graphs of two indicators often show this link (a correlation).
+!fig t8-indicators-scatter
+**Economic indicators** such as GNI per capita are widely available and easy to compare. But they are averages, so they hide inequality between rich and poor and between regions; they ignore the informal economy and subsistence farming; and they say nothing about health, education or freedom. A country rich from oil may have high GNI but poor services for many people.
+**Social indicators** show how people actually live, but each measures only one part of development, and data in LICs may be old or unreliable. Some are affected by other factors: infant mortality is a good sign of healthcare, sanitation and mothers’ education, while calorie intake can be high in HICs because of overeating.
+**Composite indicators** such as the HDI are more useful because they combine economic and social measures, so one weakness is balanced by others. But they are still national averages, they leave out things such as political freedom, gender equality and the environment, and the data take time to collect.
+Conclusion: no single indicator is enough. It is best to use several, including a composite one, and to remember that countries can fall into different groups depending on which measure is used.
+!def Composite indicator | An indicator that combines several measures into one figure, such as the HDI.
+!def Purchasing power parity (PPP) | An adjustment to income figures to allow for differences in what money can buy in each country.
+!def Correlation | A relationship between two sets of data; positive if both rise together, negative if one rises as the other falls.
+
+## Quality of life and standard of living
+**Standard of living** is about material wealth: income, the goods and services people can buy, the quality of their housing and their possessions. It can be measured fairly easily, for example by income per person.
+**Quality of life** is about wellbeing: how happy, healthy and safe people are and how satisfied they are with their lives. It includes non-material things, so it is harder to measure. A person can have a high standard of living but a low quality of life (stress, long hours, pollution, crime), or the reverse.
+!fig t8-living-quadrants
+Factors affecting them: income and employment; housing; access to clean water, sanitation, healthcare and education; diet; a clean and safe environment; crime and personal safety; political freedom and human rights; gender equality; access to leisure, family and community life.
+These vary between countries and also within a country, for example between urban and rural areas, between regions, and between rich and poor neighbourhoods of the same city.
+!def Standard of living | The level of material wealth and comfort people have: their income, possessions and housing.
+!def Quality of life | People’s overall wellbeing, including health, safety, environment, freedom and happiness as well as wealth.
+
+>>>
+M: Why is the HDI a better measure of development than GNI per capita? :: It combines income with life expectancy and education, so it shows people’s health and schooling as well as wealth; GNI per capita alone is an average that hides inequality and says nothing about quality of life.
+M: Explain why infant mortality rate is a useful indicator of development. :: It reflects healthcare, sanitation, clean water, nutrition and mothers’ education all at once, so it falls sharply as a country develops.
+M: What is the difference between standard of living and quality of life? :: Standard of living is material wealth (income, goods, housing); quality of life is overall wellbeing, including non-material things such as health, safety, environment and freedom.
+
+== s8-2
+<<<
+## Why countries develop unevenly
+The **development gap** is the difference in wealth and quality of life between the richest and poorest countries. It is caused by several factors working together.
+!fig t8-development-factors
+**Environmental (physical) factors:** being landlocked raises the cost of trade; frequent natural hazards (droughts, floods, tropical storms, earthquakes) destroy crops, homes and infrastructure and set development back; extreme climates and poor soils limit farming; tropical diseases such as malaria reduce the number of people able to work; lack of valuable resources, or depending on one resource whose price changes.
+**Economic factors:** many LICs depend on exporting primary products (raw materials and crops) whose prices are low and unstable, and import expensive manufactured goods; trade rules and tariffs can favour richer countries; debt repayments take money from health and education; little investment and poor infrastructure.
+!fig t8-primary-exports
+**Social factors:** low levels of education and literacy; poor healthcare and high disease rates; lack of clean water and sanitation; rapid population growth that outpaces services; gender inequality that keeps women out of education and work.
+**Historical and political factors:** colonialism took resources from colonies, set up economies based on raw-material exports and left borders that later caused conflict; war and civil unrest destroy infrastructure and drive away investment; corruption and weak government waste money and aid.
+These factors reinforce each other in a **cycle of poverty**: low income means little money for education and health, which keeps productivity and income low.
+!fig t8-cycle-of-poverty
+!def Development gap | The difference in wealth and quality of life between the richest and poorest countries.
+!def Primary products | Raw materials and crops that have not been processed, such as coffee, cocoa, copper or oil.
+!def Landlocked | Having no coastline, so trade must cross other countries.
+!def Colonialism | The control of one country or territory by another, more powerful country.
+!def Cycle of poverty | A chain of linked problems in which poverty causes conditions that keep people poor.
+
+## Where the LICs, MICs and HICs are
+The World Bank groups countries by **GNI per capita** into low-income, lower-middle-income, upper-middle-income and high-income countries. The thresholds are updated every year, and countries can move between groups.
+**HICs** are mainly in North America, Western and Northern Europe, Japan, South Korea, Australia and New Zealand, along with some oil-rich Gulf states (such as Saudi Arabia, Qatar and the United Arab Emirates) and city-states such as Singapore.
+**MICs** are the largest group. They include most of Latin America, North Africa, much of Asia (China, India, Indonesia, Malaysia, Vietnam) and parts of Eastern Europe. Some are emerging economies with fast-growing industry.
+**LICs** are mostly in sub-Saharan Africa (such as Niger, Chad, Mozambique and the Democratic Republic of the Congo), with a few in Asia (such as Afghanistan and Yemen). Many are landlocked, affected by conflict or dependent on farming.
+The old **Brandt line** (1980) divided a rich “North” from a poor “South”. It is now too simple: many countries in the South, such as Singapore and South Korea, have become HICs, and the world is better described as a range of countries at different levels of development.
+!def LIC (low-income country) | A country with a low GNI per capita, as classified by the World Bank.
+!def MIC (middle-income country) | A country with a GNI per capita between the low- and high-income thresholds; divided into lower-middle and upper-middle.
+!def HIC (high-income country) | A country with a high GNI per capita, as classified by the World Bank.
+!def Emerging economy | A country whose economy is growing and industrialising quickly, such as China, India or Brazil.
+!def Brandt line | A line drawn in 1980 to divide the richer “North” of the world from the poorer “South”.
+
+>>>
+M: Describe the global distribution of LICs. :: Most are in sub-Saharan Africa, especially in central and eastern Africa and the Sahel, with a few in Asia such as Afghanistan and Yemen; there are almost none in Europe or the Americas.
+M: Explain how dependence on exporting primary products can keep a country poor. :: Prices for raw materials and crops are low and change a lot, so income is small and unpredictable, while the country must import expensive manufactured goods; little value is added at home, so few skilled jobs are created.
+M: Give two environmental reasons for the development gap. :: Frequent natural hazards destroy crops and infrastructure; tropical diseases such as malaria reduce the workforce; being landlocked makes trade costly; poor soils or extreme climate limit farming.
+
+== s8-3
+<<<
+## What sustainable development means
+The best-known definition comes from the Brundtland Report (1987): sustainable development is “development that meets the needs of the present without compromising the ability of future generations to meet their own needs”.
+It has three linked parts, sometimes drawn as three pillars or overlapping circles: **social** (people’s health, education and fairness), **economic** (jobs and income that last) and **environmental** (using resources without using them up or polluting).
+In 2015 the members of the United Nations agreed 17 **Sustainable Development Goals** (SDGs) to be reached by 2030, including ending poverty and hunger, good health, quality education, gender equality, clean water, clean energy and climate action.
+!def Sustainable development | Development that meets the needs of the present without compromising the ability of future generations to meet their own needs.
+!def Sustainable Development Goals (SDGs) | Seventeen goals agreed by UN member states in 2015 to be met by 2030, such as ending poverty and hunger.
+
+## Strategies for sustainable development
+**Social strategies:** free primary education and girls’ education; basic healthcare and vaccination; clean water and sanitation; family planning; programmes for gender equality. These improve quality of life and productivity for the future.
+**Economic strategies:** **microfinance** (small loans to people, often women, to start a business); **Fairtrade**, which guarantees farmers a minimum price and an extra premium for community projects; diversifying the economy away from one crop or resource; developing tourism and manufacturing; investing in infrastructure.
+**Environmental strategies:** renewable energy (solar, wind, small-scale HEP); sustainable farming (agroforestry, terracing, drip irrigation); protecting forests and soils; conservation areas and ecotourism.
+**Appropriate (intermediate) technology** is technology suited to the needs, skills and money of local people, such as hand pumps for wells, solar cookers and clay water filters. It is cheap, uses local materials and can be repaired locally.
+Strategies may be **top-down** (large projects planned by governments or international organisations, such as dams) or **bottom-up** (small projects in which local communities decide and take part, often run by NGOs). Bottom-up projects are often more sustainable because they meet local needs and local people can maintain them.
+!fig t8-sustainable-check
+!def Microfinance | Small loans and financial services for poor people who cannot borrow from banks.
+!def Fairtrade | A system that guarantees producers in poorer countries a fair minimum price and a premium for community projects.
+!def Appropriate (intermediate) technology | Technology suited to the needs, skills and resources of the local people who use it.
+!def Top-down development | Development planned and run by governments or large organisations, often large projects.
+!def Bottom-up development | Development in which local communities decide on and run small projects, often with NGO help.
+!def NGO (non-governmental organisation) | An organisation such as a charity that is independent of government.
+
+## Reducing uneven development: trade, aid and debt relief
+**Trade.** Exporting goods earns money for development. **Free trade** (removing tariffs and quotas, often through trade blocs and the World Trade Organization) opens markets; **Fairtrade** gives producers a fairer price. Advantage: earns income and jobs without creating dependence, so it can be sustainable. Disadvantage: LICs that export cheap primary products gain little; trade rules and subsidies often favour HICs; Fairtrade reaches only a small share of producers. Processing products before export (adding value) brings more benefit.
+**International aid** is help given by one country or organisation to another: money, goods, expertise or loans. **Bilateral aid** goes from one government to another; **multilateral aid** comes through organisations such as the World Bank or the UN; **voluntary aid** comes from NGOs funded by the public. **Short-term (emergency) aid** after disasters saves lives; **long-term (development) aid** builds schools, clinics, wells and skills.
+!fig t8-aid-flows
+Advantages of aid: saves lives in emergencies; pays for health, education and infrastructure the country could not afford; small community projects can be very effective and sustainable. Disadvantages: **tied aid** must be spent on the donor’s goods or services; aid may be lost to corruption; large projects may not help the poorest or may harm the environment; countries may become dependent on aid; food aid can undercut local farmers.
+**Debt relief** means cancelling or reducing a country’s debts so it can spend more on development. The Heavily Indebted Poor Countries (HIPC) initiative (from 1996) and the Multilateral Debt Relief Initiative (2005) cancelled debts for many, mostly African, LICs. Advantage: money saved on repayments can go to schools and healthcare. Disadvantage: conditions attached (such as cutting public spending) can hurt the poor; money may be lost to corruption; countries can build up new debt.
+Overall: trade is the most sustainable in the long run, because it creates lasting income and jobs. Long-term, bottom-up aid and debt relief linked to spending on health and education help most when government is honest. Short-term aid is essential in a crisis but does not reduce uneven development on its own.
+!def Trade | The buying and selling of goods and services between countries.
+!def Free trade | Trade between countries without barriers such as tariffs or quotas.
+!def Tariff | A tax on imported goods.
+!def Trade bloc | A group of countries that agree to reduce trade barriers between them, such as ASEAN or the EU.
+!def International aid | Help in the form of money, goods, expertise or loans given by one country or organisation to another.
+!def Tied aid | Aid given on condition that the receiving country buys goods or services from the donor.
+!def Debt relief | Cancelling or reducing the debt a country owes.
+
+!case 8.3.4
+>>>
+M: Define sustainable development. :: Development that meets the needs of the present without compromising the ability of future generations to meet their own needs (Brundtland Report, 1987).
+M: Explain why appropriate technology is suited to sustainable development in LICs. :: It is cheap, uses local materials and skills, can be repaired by local people and meets their real needs, so it keeps working after outside help ends and usually does little harm to the environment.
+M: Evaluate international aid as a way of reducing uneven development. :: Emergency aid saves lives and long-term aid pays for schools, clinics and water; small bottom-up projects are often sustainable. But tied aid benefits the donor, aid can be lost to corruption, large projects may miss the poorest and countries can become dependent, so its success depends on how it is given and used.

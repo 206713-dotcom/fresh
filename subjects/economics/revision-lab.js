@@ -586,6 +586,7 @@ function setupRevisionTest(_id, autoMark = true, loadQuestions) {
           status.textContent = 'Loading questions…';
           await loadQuestions();
         }
+        if (form.dataset.revisionMock === 'p2' || new FormData(form).get('format') === 'written') await EconPractice.offerAI();
         if (!form.isConnected) return;
         if (revisionState('test', null)) {
           render();

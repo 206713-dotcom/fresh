@@ -239,7 +239,7 @@ test('the engine pins the model and checks it with SHA-256', async () => {
 test('no subject page CSP was loosened for Freshly', () => {
   // Freshly works inside each page's existing policy: script-src and connect-src 'self' are enough for instant mode
   // (Chemistry is left out: its own local tutor, js/local-tutor.js, widens its CSP for its own model download;
-  // Biology too: its written answers are marked by the shared AI marker, fresh-marker.js, which downloads its model)
+  // Biology too: its own AI marker, own-ai/own-ai.js, downloads its model)
   for (const p of ['subjects/sociology/index.html', 'subjects/design-and-technology/index.html']) {
     const csp = /Content-Security-Policy" content="([^"]+)"/.exec(read(p))[1];
     assert.doesNotMatch(csp, /huggingface|hf\.co/, p);

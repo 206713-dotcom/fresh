@@ -84,7 +84,7 @@ function markingView() {
 
 function selfMarkingView() {
   return `<details class="marking-panel" id="self-marking">
-    <summary>Self-mark your response</summary>
+    <summary>Mark it myself</summary>
     <p id="mark-rubric"></p>
     <p><a href="https://www.cambridgeinternational.org/Images/646848-june-2024-examiner-report.pdf">Cambridge examiner report with examples of common mistakes</a></p>
     <p id="self-task-focus"></p>
@@ -107,11 +107,6 @@ function selfMarkingView() {
 const modelRuntime = "https://cdn.jsdelivr.net/npm/@wllama/wllama@3.13.0/esm/";
 const markingModel = "https://huggingface.co/unsloth/Qwen3-1.7B-GGUF/resolve/d7f544eead698dbd1f15126ef60b45a1e1933222/Qwen3-1.7B-Q4_K_M.gguf";
 let localMarker;
-// Essays are marked by the shared Qwen3 4B marker (fresh-marker.js): answering is locked until it is downloaded.
-// A device that cannot run it (no WebGPU, or a phone) keeps the small Qwen3 1.7B model below, which runs without WebGPU.
-window.FreshMarker?.mount({subject:"English Literature",lock:"#timed-answer, #mark-response, #generate-model",ctx:8192,
-  without:"A smaller AI that needs no WebGPU marks your essay instead (about 1.1 GB, downloaded the first time you ask for feedback). Its marks are rougher, so check them against the mark scheme."});
-const sharedMarker = () => !!window.FreshMarker && window.FreshMarker.gate().state().phase !== "blocked";
 let markingBusy = false;
 
 async function loadMarker(report) {
@@ -342,18 +337,11 @@ function wireMarking(session,editor) {
     report("Preparing the local AI model…");
     try {
       const parts = generateModel ? modelAnswerPrompt(topic,question,essay) : examinerPrompt({topic,question,draft,bands,essay});
-      let output;
-      if (sharedMarker()) {
-        // the shared Qwen3 4B marker (downloaded through the pop-up before answering)
-        report(generateModel ? "Writing a model answer…" : "Reading your response…");
-        output = await window.FreshMarker.chat([{role:"system",content:parts[0]},{role:"user",content:parts[1]}],{max_tokens:generateModel ? 520 : 700});
-      } else {
-        const engine = await loadMarker(report);
-        if (!current()) return;
-        report(generateModel ? "Writing a model answer…" : "Reading your response…");
-        const response = await engine.createCompletion({prompt:chatml(parts),max_tokens:generateModel ? 520 : 600,temperature:0,penalty_repeat:1.05});
-        output = response.choices[0].text.trim();
-      }
+      const engine = await loadMarker(report);
+      if (!current()) return;
+      report(generateModel ? "Writing a model answer…" : "Reading your response…");
+      const response = await engine.createCompletion({prompt:chatml(parts),max_tokens:generateModel ? 520 : 600,temperature:0,penalty_repeat:1.05});
+      const output = response.choices[0].text.trim();
       if (!current()) return;
       if (generateModel) {
         const passage = timedTopics[topic].questions[question].passage;

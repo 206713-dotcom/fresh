@@ -46,7 +46,7 @@ const SITES = {
     // a link to the whole topic ("practice/all") covers all its sections
     linked: (on) => { const all = linked('cs', /^\/topic\/(\d+)\/practice\/all$/g); return uniq([...linked('cs', /\/(\d+\.\d+[a-z]?)$/g), ...on.filter((id) => all.includes(id.split('.')[0]))]); } },
   dt: { src: ['subjects/design-and-technology'], on: () => uniq(files('subjects/design-and-technology/site/content').flatMap((f) => find(text(f), /"id": ?"((?:des|mat|mak)-[a-z-]+)"/g))), linked: () => linked('dt', /^((?:des|mat|mak)-[a-z-]+)$/g) },
-  geography: { src: ['subjects/geography.html', 'gis-points.js'], on: () => find(text('subjects/geography.html'), /id="(topic-\d+)"/g), linked: () => linked('geography', /^(topic-\d+)$/g) },
+  geography: { src: ['subjects/geography/js'], on: () => find(text('subjects/geography/data/index.js'), /\{ ref: '(\d+\.\d+)', title/g), linked: () => linked('geography', /^s(\d+-\d+)$/g).map((x) => x.replace('-', '.')) },
   business: { src: ['subjects/business/learn'], on: () => Object.values(json('subjects/business/data/lessons.json')).flatMap((s) => s.lessons.map((l) => l.id)), linked: () => linked('business', /^l(\d-\d)$/g).map((x) => x.replace('-', '.')) },
   sociology: { src: ['subjects/sociology'], on: () => json('subjects/sociology/data/tree.json').stages.find((s) => s.id === 'igcse').topics.map((t) => `igcse-t${t.n}`), linked: () => linked('sociology', /^(igcse-t\d+)$/g) },
   pe: { src: ['subjects/physical-education'], on: () => Object.keys(json('subjects/physical-education/data/index.json').topics), linked: () => linked('pe', /^\/t\/([\w-]+)/g) },

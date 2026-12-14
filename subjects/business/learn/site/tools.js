@@ -95,6 +95,8 @@
     return `<div class="wr"><div class="wr-score"><div class="ring" style="--p:${pct}"><b>${esc(r.totalScore)}</b><span>/ ${max}</span></div><div><p class="kicker">${r.isAiEvaluated ? 'Marked by the local AI' : 'Marked by the instant examiner'}${r.level ? ' · ' + esc(r.level) : ''}</p><p>${esc(String(r.examinerNotes || r.feedback || '').replace(/^\[[^\]]*\]\s*/, ''))}</p></div></div>${localFailNote(r)}
       ${Object.keys(AO).some(k => ao[k] && ao[k].max) ? `<div class="wr-sec wr-ao"><h5>Assessment objectives</h5>${Object.keys(AO).filter(k => ao[k] && ao[k].max).map(k => `<div><span>${AO[k]}</span><span class="meter"><i style="--v:${Math.round(num(ao[k].score) / num(ao[k].max) * 100)}%"></i></span><b>${num(ao[k].score)}/${num(ao[k].max)}</b>${ao[k].feedback ? `<small>${esc(ao[k].feedback)}</small>` : ''}</div>`).join('')}</div>` : ''}
       ${list('What worked', r.strengths)}${list('How to reach full marks', r.improvements)}
+      ${Array.isArray(r.marksAwarded) && r.marksAwarded.length ? `<div class="wr-sec wr-marks"><h5>Mark by mark</h5><p style="margin:0 0 6px"><small>Each quote is copied exactly from your answer. A mark with no quote is not awarded.</small></p><ol>${r.marksAwarded.map(m => `<li><b>${esc(m.ao)} +${esc(m.mark)}</b><blockquote>${esc(m.quote)}</blockquote><small>${esc(m.why)}</small></li>`).join('')}</ol></div>` : ''}
+      ${Array.isArray(r.marksWithheld) && r.marksWithheld.length ? `<div class="wr-sec wr-held"><h5>Marks withheld</h5><ul>${r.marksWithheld.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
       ${(r.modelAnswerSnippet || model) ? `<details class="wr-model"><summary>Model answer</summary>${para(r.modelAnswerSnippet || model)}</details>` : ''}</div>`;
   }
   const mark = payload => loadMarker().then(EC => Promise.resolve(EC.autoMark(payload))).then(r => { if (!r) throw new Error('The answer could not be marked.'); return r; });
@@ -1109,7 +1111,7 @@
         return;
       }
       const b = e.target.closest('[data-bt]'); if (!b || b.disabled) return; const a = b.dataset.bt;
-      if (a === 'start') { const d = readDraft(); if (d && d.examId !== b.dataset.id && !confirm('Start a new paper? The paper you have in progress will be discarded.')) return; start(b.dataset.id, d && d.examId === b.dataset.id ? d : null); }
+      if (a === 'start') { const d = readDraft(); if (d && d.examId !== b.dataset.id && !confirm('Start a new paper? The paper you have in progress will be discarded.')) return; const go = () => start(b.dataset.id, d && d.examId === b.dataset.id ? d : null), P = BP(); if (P && P.offerAI) P.offerAI().then(() => { if (alive()) go(); }); else go(); }   // the AI is recommended before the clock starts
       else if (a === 'resume') { const d = readDraft(); if (d) start(d.examId, d); }
       else if (a === 'discard') { if (confirm('Discard the paper in progress?')) { S.del('finance_exam_draft'); drawSelect(); } }
       else if (a === 'go') { const i = +b.dataset.i; if (i >= 0 && i < exam.questions.length) { cur = i; saveDraft(); drawActive(); scrollTo(0, 0); } }

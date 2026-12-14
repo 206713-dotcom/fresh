@@ -197,11 +197,10 @@ export function renderMockExams(exams, state, { element, action, link, reveal, s
       try {
         for (const [index, assessment] of selected.entries()) {
           if (!batch.isConnected) return;
-          batchStatus.textContent = 'Marking part ' + (index + 1) + ' of ' + selected.length + '…';
+          batchStatus.textContent = 'Adding up part ' + (index + 1) + ' of ' + selected.length + '…';
           scores.push(await assessment.assess());
-          // Stop on a failed nonblank response so a WebGPU or download failure doesn't repeat.
           if (scores.at(-1) === null) {
-            batchStatus.textContent = 'Marking paused. See the message beside the unfinished part and try again.';
+            batchStatus.textContent = 'One part is not marked yet. Mark it, then add up your marks again.';
             return;
           }
         }
@@ -209,7 +208,7 @@ export function renderMockExams(exams, state, { element, action, link, reveal, s
         const maximum = selected.reduce((sum, part) => sum + part.marks, 0);
         run.score = earned + '/' + maximum;
         save();
-        batchStatus.replaceChildren(document.createTextNode('Practice estimate for selected questions · ' + run.score + ' '),
+        batchStatus.replaceChildren(document.createTextNode('Your marks for the selected questions · ' + run.score + ' '),
           link('Practice historical skills', '#history-skills'), document.createTextNode(' · '), link('Open review', '#history-review'));
       } finally {
         markSelected.disabled = false;

@@ -4,8 +4,7 @@
    #result/<id>     bands, what to study next (links into ../ielts), and every answer reviewed
    Listening is read aloud once by the device's own English voices (speechSynthesis); a device with no voice shows the script.
    Speaking answers are typed, or spoken through the browser's speech-to-text when the student chooses it.
-   Writing and Speaking are marked on the device: counted measures always, and the AI marker (../../fresh-marker.js) when it is
-   downloaded. Results are saved in this browser only ("ielts.results", shared with the lesson site). */
+   Writing and Speaking are marked on the device: by counted measures. Results are saved in this browser only ("ielts.results", shared with the lesson site). */
 (function () {
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
@@ -72,23 +71,9 @@
   };
   if (window.speechSynthesis) { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => { const b = $('#noVoice'); if (b && Voice.has()) b.hidden = true; }; }
 
-  /* ================= the AI marker (on the device, optional) ================= */
-  const FM = () => window.FreshMarker || null;
-  let aiMounted = false;
-  function aiMount() { if (aiMounted || !FM()) return; aiMounted = true; try { FM().mount({ subject: 'IELTS', ctx: 8192, fallback: 'by measures that can be counted (length, paragraphs, linking words, range)', without: 'Your Writing and Speaking still get a quick estimate and suggestions from measures that can be counted.' }); } catch (e) { } }
-  const aiBlocked = () => { try { return !FM() || FM().gate().state().phase === 'blocked'; } catch (e) { return true; } };
-  const aiSaved = () => { try { return !!FM() && FM().gate().ready(); } catch (e) { return false; } };
-  const withTimeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('The AI marker took too long.')), ms))]);
-  async function aiTask(task, o) {
-    const req = SC.aiPrompt(task, o);
-    const text = await withTimeout(FM().chat(req.messages, { json: req.json, max_tokens: req.max_tokens }), 240000);
-    return SC.aiRead(task, text);
-  }
-
   /* ================= home ================= */
   function vHome() {
     stopAll(); document.title = 'IELTS Test Room | Fresh'; whereEl.textContent = '';
-    aiMount();
     const res = SH.results(), run = RUN && testOf(RUN.test) ? RUN : null;
     view.innerHTML = `<div class="tr-page">
       <header class="tr-hero"><p class="kicker">IELTS Academic · practice tests</p><h1>Sit the test. See your band. Know what to study.</h1>
@@ -102,18 +87,11 @@
       <section class="tr-card"><h2>Your results</h2>${res.length ? `<ul class="tr-results">${res.map(r => `<li><a href="#result/${encodeURIComponent(r.id)}"><b>${esc(r.title)}</b><span>${new Date(r.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</span><span class="tr-bands">${['L', 'R', 'W', 'S'].filter(k => r.bands[k] != null).map(k => `${k} ${fmtBand(r.bands[k])}`).join(' · ')}</span>${r.overall != null ? `<i>Overall ${fmtBand(r.overall)}</i>` : ''}</a></li>`).join('')}</ul>` : '<p class="muted">No tests taken yet. Results stay in this browser only.</p>'}</section>
       <section class="tr-card tr-how"><h2>How it is marked</h2>
         <ul><li><b>Listening and Reading</b>: one mark for each right answer out of 40, spelt correctly and inside the word limit, then converted to a band with the usual table (approximate: the real table moves a little from test to test).</li>
-        <li><b>Writing and Speaking</b>: a band for each criterion. Measures that can be counted (length, paragraphs, an overview, linking words, range) always apply. With the AI marker downloaded, an AI on your own device also reads your answer against the band descriptors and writes comments. Nothing you write leaves this device.</li>
+        <li><b>Writing and Speaking</b>: a band for each criterion. Measures that can be counted (length, paragraphs, an overview, linking words, range) always apply. Nothing you write leaves this device.</li>
         <li><b>Speaking</b> is answered by typing, or by speaking if you choose the microphone. Pronunciation cannot be judged here, so the Speaking band rests on the other three criteria.</li>
         <li>These bands are <b>estimates</b> for practice, not an examiner's score. The tests are original, written for Fresh; Fresh is not connected with the organisations that run IELTS.</li></ul>
-        <div id="aiBox"></div></section>
+        </section>
       <p class="tr-foot"><a href="${LESSONS}#ielts">IELTS lessons</a> · <a href="../../">Fresh home</a></p></div>`;
-    aiBox();
-  }
-  function aiBox() {
-    const box = $('#aiBox'); if (!box) return;
-    if (aiBlocked()) { box.innerHTML = '<p class="muted">The AI marker cannot run on this device (it needs a laptop or desktop browser with WebGPU). Writing and Speaking get the quick estimate here.</p>'; return; }
-    const paint = () => { box.innerHTML = aiSaved() ? '<p class="ok-line">The AI marker is on this device. Writing and Speaking will be marked by it.</p>' : '<p>The AI marker is not on this device yet. It is a one-time download of about 2.3 GB, shared with the other Fresh subjects. Without it you still get the quick estimate.</p><button class="btn ghost small" data-act="ai-get">Download the AI marker</button>'; };
-    paint(); try { cleanup.push(FM().on(() => { if ($('#aiBox')) paint(); })); FM().check().then(paint, () => { }); } catch (e) { }
   }
 
   /* ================= starting, moving between sections ================= */
@@ -367,23 +345,6 @@
     RUN = null; store.del('ielts.run');
     location.hash = '#result/' + encodeURIComponent(r.id);
   }
-  // the AI's marking of Writing and Speaking for a saved result; redraws when done
-  let aiBusy = false;
-  async function aiMark(r, ask) {
-    if (aiBusy || aiBlocked() || !(r.secs.includes('W') || r.secs.includes('S'))) return;
-    const T = testOf(r.test), say = m => { const el = $('#aiState'); if (el) el.innerHTML = m; };
-    aiBusy = true;
-    try {
-      if (!aiSaved()) { if (!ask) return; say('Waiting for the AI marker to download…'); await FM().download(); }
-      say('<span class="spin"></span> Loading the AI marker…'); await FM().load();
-      const ai = r.ai || {}, jobs = [];
-      if (r.secs.includes('W')) { if (SC.WORDS(r.ans.W.t1).length >= 50) jobs.push(['t1', 'Writing Task 1', 'w1', { prompt: T.writing.task1.prompt, features: T.writing.task1.features, text: r.ans.W.t1 }]); if (SC.WORDS(r.ans.W.t2).length >= 50) jobs.push(['t2', 'Writing Task 2', 'w2', { prompt: T.writing.task2.prompt, text: r.ans.W.t2 }]); }
-      if (r.secs.includes('S')) { const answers = speakAnswers(T, r.ans.S); if (SC.WORDS(answers.map(a => a.text).join(' ')).length >= 60) jobs.push(['s', 'Speaking', 's', { answers }]); }
-      for (const [key, label, task, o] of jobs) { say(`<span class="spin"></span> The AI is marking ${label}… this can take a minute.`); const got = await aiTask(task, o); if (got) ai[key] = got; }
-      r.ai = ai; summarise(r); SH.saveResult(r);
-    } catch (e) { say('The AI marker could not finish (' + esc(e && e.message || 'unknown error') + '). The quick estimate is shown.'); aiBusy = false; return; }
-    aiBusy = false; if (location.hash.startsWith('#result/' + encodeURIComponent(r.id))) vResult(r.id, true);
-  }
 
   /* ================= the result ================= */
   let TREE = null;
@@ -391,7 +352,7 @@
   const CRITN = task => SC.CRIT[task];
   function critHtml(task, x) {
     return `<div class="crit">${CRITN(task).map(([k, name]) => `<div><b>${fmtBand(x.bands[k])}</b><span>${name}</span></div>`).join('')}${task === 's' ? '<div class="na"><b>–</b><span>Pronunciation (cannot be judged here)</span></div>' : ''}</div>
-      <p class="by">${x.ai ? 'Marked by the AI on your device, with the counted measures.' : 'Quick estimate from counted measures (no AI marking yet).'}</p>
+      <p class="by">${x.ai ? 'Marked by the AI on your device, with the counted measures.' : 'Quick estimate from counted measures.'}</p>
       ${x.ai && x.ai.strengths.length ? `<h4>What you did well</h4><ul class="fb good">${x.ai.strengths.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
       ${(x.ai && x.ai.improve.length) || x.M.tips.length ? `<h4>How to improve</h4><ul class="fb">${x.M.tips.map(t => `<li>${esc(t.t)}</li>`).join('')}${x.ai ? x.ai.improve.map(s => `<li class="ai">${esc(s)}</li>`).join('') : ''}</ul>` : ''}`;
   }
@@ -403,19 +364,17 @@
         ${sk === 'L' ? `<details class="scr"><summary>Read the script${Voice.has() ? ' or hear it again' : ''}</summary>${Voice.has() ? `<p class="tr-row"><button class="btn ghost small" data-replay="${pi}">▶ Play</button><button class="btn ghost small" data-act="quiet">Stop</button></p>` : ''}<div class="script">${P.script.map(l => `<p><b>${esc(P.voices[l.s].name)}:</b> ${esc(l.t)}</p>`).join('')}</div></details>` : ''}</details>`; }).join('');
   }
   async function vResult(id, keepScroll) {
-    stopAll(); aiMount();
+    stopAll();
     const r = SH.results().find(x => x.id === id), T = r && testOf(r.test);
     if (!r || !T) { view.innerHTML = '<div class="tr-page tr-narrow"><section class="tr-card"><h1>That result is not on this device</h1><p>Results are kept in the browser they were taken in.</p><p><a class="btn" href="#home">Back to the Test Room</a></p></section></div>'; return; }
     document.title = `Result · ${r.title} | Fresh`; whereEl.textContent = r.title + ' · Result';
     const C = summarise(r), by = await tree(), y = window.scrollY;
     const typeRows = res => Object.entries(res.types).map(([k, t]) => { const s = SH.lessonFor(k); return `<li><span>${esc(s ? s[1] : k)}</span><div class="meter"><i style="width:${Math.round(t.right / t.total * 100)}%"></i></div><b>${t.right} / ${t.total}</b></li>`; }).join('');
-    const canAI = !aiBlocked() && (C.W || C.S), hasAI = r.ai && Object.keys(r.ai).length;
     view.innerHTML = `<div class="tr-page">
       <header class="tr-hero res"><p class="kicker">${esc(r.title)} · ${new Date(r.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
         ${r.overall != null ? `<h1>Overall band <b>${fmtBand(r.overall)}</b></h1>` : `<h1>${NAME[r.secs[0]]} band <b>${fmtBand(r.bands[r.secs[0]])}</b></h1>`}
         <div class="bands">${['L', 'R', 'W', 'S'].filter(k => r.bands[k] != null).map(k => `<div><b>${fmtBand(r.bands[k])}</b><span>${NAME[k]}</span>${r.raw[k] != null ? `<small>${r.raw[k]} / 40</small>` : `<small>estimate</small>`}</div>`).join('')}</div>
         <p class="muted">An estimate for practice, not an examiner's score.${C.L && Object.keys(r.read || {}).length ? ' Some Listening scripts were read, not heard, so that band flatters you.' : ''}</p></header>
-      ${canAI ? `<section class="tr-card ai-state"><p id="aiState">${hasAI ? 'Marked by the AI on your device, together with the counted measures.' : aiSaved() ? 'The AI marker is on this device.' : 'Writing and Speaking show the quick estimate. The AI marker (a one-time download of about 2.3 GB) reads your answers against the band descriptors and writes comments.'}</p>${hasAI ? '' : `<button class="btn small" data-act="ai-mark">${aiSaved() ? 'Mark with the AI now' : 'Download the AI marker and mark'}</button>`}</section>` : ''}
       <section class="tr-card study"><h2>What to study next</h2>${r.study.length ? `<ol>${r.study.map(s => { const L = by[s.id]; return `<li><a href="${LESSONS}#${s.id}"><b>${L ? esc(L.stage + ' ' + L.code) : esc(s.id)}</b><span>${L ? esc(L.title) : 'Open the lesson'}</span><small>${esc(s.why)}</small></a></li>`; }).join('')}</ol><p class="muted">The same list is on the IELTS lessons home page.</p>` : '<p>Nothing stood out as weak. Try the other test, or look at the answers you lost below.</p>'}</section>
       ${['L', 'R'].filter(k => C[k]).map(k => `<section class="tr-card"><h2>${NAME[k]} <i class="score">${C[k].raw} / 40 · band ${fmtBand(C[k].band)}</i></h2><ul class="types">${typeRows(C[k])}</ul>${reviewHtml(T, k, C[k], r)}</section>`).join('')}
       ${C.W ? `<section class="tr-card"><h2>Writing <i class="score">band ${fmtBand(C.W.band)}</i></h2><p class="muted">Task 2 counts twice as much as Task 1.</p>
@@ -428,9 +387,8 @@
       <p class="tr-row end"><a class="btn" href="#home">Back to the Test Room</a><a class="btn ghost" href="${LESSONS}#ielts">Go to the lessons</a></p></div>`;
     if (keepScroll) window.scrollTo(0, y); else window.scrollTo(0, 0);
     const click = e => { const p = e.target.closest('[data-replay]'); if (p) { const P = T.listening.parts[+p.dataset.replay]; Voice.play(P.script, P.voices, {}); return; }
-      const a = e.target.closest('[data-act]'); if (!a) return; if (a.dataset.act === 'quiet') Voice.stop(); if (a.dataset.act === 'ai-mark') { a.disabled = true; aiMark(r, true); } };
+      const a = e.target.closest('[data-act]'); if (!a) return; if (a.dataset.act === 'quiet') Voice.stop(); };
     view.addEventListener('click', click); cleanup.push(() => view.removeEventListener('click', click));
-    if (canAI && !hasAI && aiSaved() && !keepScroll) aiMark(r, false);   // already on the device: mark straight away
   }
 
   /* ================= clicks that mean the same everywhere ================= */
@@ -445,7 +403,6 @@
     else if (act === 'end-section') { const sk = RUN.secs[RUN.at]; let msg = `Finish ${NAME[sk]}? You cannot come back to it.`;
       if (sk === 'L' || sk === 'R') { const Q = SC.questions(testOf(RUN.test), sk), blank = Q.filter(q => !answered(Q, RUN.ans[sk], q)).length; if (blank) msg = `${blank} question${blank === 1 ? ' is' : 's are'} not answered. ` + msg; }
       if (confirm(msg)) nextSection(); }
-    else if (act === 'ai-get') { try { FM().download().then(() => aiBox(), () => { }); } catch (err) { } }
   });
   window.addEventListener('beforeunload', () => { if (RUN) saveRun(); });
 

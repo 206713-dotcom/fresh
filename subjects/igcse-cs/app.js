@@ -8,7 +8,7 @@ import {revisePage, mountRevise, dueCount} from './revise.js?v=3';
 import {SCENES, mountScene, unmountScene} from './scenes.js';
 import {SIMS, mountSim} from './sims.js?v=cs-4';
 import {diagramFor} from './diagrams.js?v=4';
-import {guidedPage, mountGuided} from './guided.js?v=6';
+import {guidedPage, mountGuided} from './guided.js?v=8';
 import {figuresAt, hasFigures} from './figures.js?v=2';
 import {testsPage, mountTests} from './tests.js?v=2';
 
@@ -454,7 +454,7 @@ marker.mount({topics: TOPICS, name: 'Computer Science', reader: 'cs', aiAll: tru
   if (!document.activeElement?.matches('textarea')) render();   // not while the next answer is being typed
 }});
 function written(t) {
-  return `<p class="intro">Write your answer as you would in the exam, then press Mark my answer. You can open the mark scheme at any time.</p>${marker.note()}
+  return `<p class="intro">Write your answer as you would in the exam. Then mark it yourself with the mark scheme, or get a quick mark by key words.</p>${marker.note()}
   ${t.written.map((w, i) => {
     const key = `${t.id}:${i}`, score = store.written[key];
     return `<section class="card written" id="w-${i}">
@@ -538,7 +538,7 @@ function render(focus = false) {
   if (route.page === 'exam') {
     const work = document.getElementById('cs-practice-work');
     const section = route.section;
-    import('./exam/practice.mjs?v=ai-gate-4').then(({mountPractice}) => {
+    import('./exam/practice.mjs?v=self-mark-2').then(({mountPractice}) => {
       if (!work.isConnected) return;
       work.replaceChildren();
       mountPractice(work, section);

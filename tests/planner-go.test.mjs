@@ -80,7 +80,7 @@ test('a session shows links for its topics', () => {
   assert.equal(P.go.html(session('a', 'pe', [], { k: 'paper' })), '');
   assert.equal(P.go.html(session('a', 'pe', ['pe:c1'])), '');
   // a topic with no page yet, or a subject with no site yet: it says so, with no links
-  const own = P.go.html(session('a', 'geography', ['geography:1']));
+  const own = P.go.html(session('a', 'geography', ['geography:3']));
   assert.match(own, /In progress on Fresh\. Revise this one on your own for now\./); assert.doesNotMatch(own, /<a |Ticks itself/);
   assert.match(P.go.html(session('a', 'art', ['art:0'])), /class="pg-t pg-own"/);
   // a finished session keeps its links, without the counter or the hint
