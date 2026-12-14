@@ -74,9 +74,9 @@
       return;
     }
     // structured: every part answered in turn
-    const written = q.parts.some((p) => !p.ns);
+    const written = q.parts.some((p) => !p.ns), canSelf = reveal && !!window.SelfMark;   // the level test marks for the student
     body.innerHTML = (written && reveal ? '<div class="ai-host"></div>' : '') + q.parts.map((p, i) => `<div class="part" data-p="${i}"><p class="q-part">${q.parts.length > 1 ? `<b>(${'abcdefgh'[i]})</b> ` : ''}${p.html} <span class="mk">[${p.m}]</span></p>
-      <form class="ansrow">${p.ns ? `<input type="text" autocomplete="off" placeholder="${Array.isArray(p.u) ? 'Your answers, in order, each with its unit' : p.u ? 'Your answer, with the unit (' + esc(p.u) + ')' : 'Your answer'}" aria-label="Your answer to part ${'abcdefgh'[i]}">` : '<textarea placeholder="Write your answer in full sentences…" aria-label="Your answer to part ' + 'abcdefgh'[i] + '"></textarea>'}<button class="btn primary" type="submit">Check</button><button class="btn" type="button" data-idk>Show me</button></form><div class="why-host"></div></div>`).join('');
+      <form class="ansrow">${p.ns ? `<input type="text" autocomplete="off" placeholder="${Array.isArray(p.u) ? 'Your answers, in order, each with its unit' : p.u ? 'Your answer, with the unit (' + esc(p.u) + ')' : 'Your answer'}" aria-label="Your answer to part ${'abcdefgh'[i]}">` : '<textarea placeholder="Write your answer in full sentences…" aria-label="Your answer to part ' + 'abcdefgh'[i] + '"></textarea>' + (canSelf ? '<button class="btn primary" type="button" data-self>Mark it myself</button>' : '')}<button class="btn${p.ns || !canSelf ? ' primary' : ''}" type="submit">${p.ns || !canSelf ? 'Check' : 'Mark it for me'}</button><button class="btn" type="button" data-idk>Show me</button></form><div class="why-host"></div></div>`).join('');
     if (written && reveal && PB.ai) PB.ai.wire(body.querySelector('.ai-host'));
     let got = 0, left = q.parts.length; const max = marksOf(q);
     const partDone = (g) => { got += g; left--; if (left === 0) finish(got, max, {}); };
@@ -85,6 +85,15 @@
       const ms = (hits) => `<ul class="ms">${p.ms.map((x, i) => `<li class="${hits ? (hits[i] ? 'hit' : 'miss') : ''}">${String(x).split('|')[0]}</li>`).join('')}</ul>`;
       const close = (g, html, cls) => { if (closed) return; closed = true; f.querySelectorAll('input,textarea,button').forEach((x) => { x.disabled = true; }); wh.innerHTML = `<div class="fb ${cls}">${html}</div>`; partDone(g); };
       f.querySelector('[data-idk]').addEventListener('click', () => close(0, `<b>Mark scheme</b>${ms()}${p.a ? `<p>Answer: ${p.a}</p>` : ''}`, ''));
+      // Mark it myself (../self-mark.js): the student ticks the points, and saving finishes the part
+      const self = f.querySelector('[data-self]');
+      if (self) self.addEventListener('click', () => {
+        if (closed) return; if (!inp.value.trim()) { wh.innerHTML = '<div class="fb">Write your answer first.</div>'; inp.focus(); return; }
+        const id = 'pb:' + q.key + ':' + el.dataset.p; window.SelfMark.start(id);
+        wh.innerHTML = `<div class="fb">${window.SelfMark.html(id, { max: p.m, points: p.ms.map((x) => String(x).split('|')[0]), model: p.a || '', button: 'btn primary', save: (r) => {
+          close(r.score, `<b class="${r.score === p.m ? 'ok' : r.score ? '' : 'no'}">${r.score} / ${p.m} marks</b>${ms(r.hits)}<p class="by">Marked by you.</p>`, r.score === p.m ? 'ok' : r.score ? '' : 'no');
+        } })}</div>`;
+      });
       f.addEventListener('submit', (e) => {
         e.preventDefault(); const v = inp.value.trim(); if (!v || closed) return;
         if (p.ns) {

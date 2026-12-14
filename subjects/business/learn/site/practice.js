@@ -484,7 +484,7 @@
     return `<div class="wq panel" data-wq="${esc(id)}"><div class="wq-top"><span class="tag">Paper ${paper} · ${q.mark_value} marks</span>${timerHtml()}${prev && prev.score != null ? `<span class="wq-last">Last mark: ${prev.score} / ${q.mark_value}</span>` : ''}</div>
       <p class="wq-q"><b>${esc(label)}</b> ${esc(questionText(q)).replace(/\n/g, '<br>')} <span class="mk">[${q.mark_value}]</span></p>${mv('helpChip', questionText(q))}${window.BizExaminerPanel ? '<div data-ep-slot></div>' : ''}
       <textarea rows="${q.mark_value >= 8 ? 9 : q.mark_value >= 4 ? 6 : 3}" placeholder="Write your answer here…" aria-label="Your answer">${esc(text)}</textarea>${mv('liveHtml', text)}${window.BizPhotoAnswer?.markup() || ''}
-      <div class="wq-row"><button type="button" class="btn small" data-wq-mark>Mark my answer</button><button type="button" class="chip" data-wq-scheme>Mark scheme</button><button type="button" class="chip" data-bp-clear-draft${draft ? '' : ' hidden'}>Clear draft</button>${hint}<span class="wq-status" aria-live="polite"></span></div>
+      <div class="wq-row">${window.SelfMark ? '<button type="button" class="btn small" data-wq-self>Mark it myself</button>' : ''}<button type="button" class="${window.SelfMark ? 'chip' : 'btn small'}" data-wq-mark>Mark it for me</button><button type="button" class="chip" data-wq-scheme>Mark scheme</button><button type="button" class="chip" data-bp-clear-draft${draft ? '' : ' hidden'}>Clear draft</button>${hint}<span class="wq-status" aria-live="polite"></span></div>
       <div class="wq-scheme" hidden><h5>Mark scheme</h5>${Object.entries(q.mark_scheme || {}).map(([k, v]) => `<p class="hm-note" style="margin:6px 0 2px"><b>${esc(k.replace(/_/g, ' ').replace(/\bmax (\d+)/, '(max $1)'))}</b></p><div class="mark-scheme">${esc([].concat(v).join('\n'))}</div>`).join('')}<details class="wr-model" style="margin-top:8px"><summary>Model answer</summary>${para(q.model_answer)}</details></div><div class="wq-result"></div>${historyHtml(id)}</div>`;
   }
   function setHtml(sc, paper) {
@@ -617,6 +617,24 @@
       ${list('What worked', r.strengths)}${list('How to reach full marks', r.improvements)}
       ${model ? `<details class="wr-model"><summary>Model answer</summary>${para(model)}</details>` : ''}</div>`;
   }
+  /* Mark it myself (../../../self-mark.js): one part per assessment objective, with its points to tick or, where the
+     scheme only describes them, the marks to choose. A levels scheme is shown as it is, with one mark for the answer.
+     Cambridge past papers (pastpapers.js) hold no scheme here, so the student opens the official one. */
+  const PART = { knowledge: 'Knowledge', application: 'Application', analysis: 'Analysis', evaluation: 'Evaluation', application_analysis: 'Application and analysis' };
+  function selfMarkHtml(id, q, done, official) {
+    if (official) {
+      const pdf = /^https:\/\//.test(official.mark_scheme_pdf || '') ? official.mark_scheme_pdf : '';
+      return window.SelfMark.html('biz:' + id, { max: q.mark_value, save: done,
+        scheme: pdf ? `<p><a href="${esc(pdf)}" target="_blank" rel="noopener noreferrer">Open the official mark scheme (PDF) ↗</a></p>` : '<p>Use the official Cambridge mark scheme for this paper.</p>' });
+    }
+    const entries = Object.entries(q.mark_scheme || {}), parts = entries.map(([k, v]) => { const m = /^(.*)_max_(\d+)$/.exec(k); return m && Array.isArray(v) ? { title: PART[m[1]] || m[1].replace(/_/g, ' '), max: +m[2], points: v.map(esc) } : null; });
+    const split = parts.length && parts.every(Boolean) && parts.reduce((n, p) => n + p.max, 0) === q.mark_value;
+    const name = k => k.replace(/^level_(\d+)_(\d+)_to_(\d+)$/, 'Level $1 ($2 to $3 marks)').replace(/_/g, ' ');
+    return window.SelfMark.html('biz:' + id, {
+      max: q.mark_value, save: done, model: para(q.model_answer),
+      ...(split ? { groups: parts } : { scheme: entries.map(([k, v]) => `<p><b>${esc(name(k))}</b><br>${[].concat(v).map(esc).join('<br>')}</p>`).join('') }),
+    });
+  }
   function payload(sc, q, paper, answer) {
     const keys = q.qwen_marking_keys || {}, stem = paper === 2 ? p2Context(sc) : sc.scenario_stem;
     return { questionId: qid(sc, q), scenarioId: sc.scenario_id, part: q.part || q.number, unit: sc.unit, paper, markValue: q.mark_value, mark_value: q.mark_value, questionText: questionText(q), question_text: questionText(q), caseStem: stem, caseMainStem: stem, scenario_stem: stem, case_stem: stem, answer, markScheme: q.mark_scheme || {}, mark_scheme: q.mark_scheme || {}, validAppWords: keys.valid_app_words || [], qwen_marking_keys: keys, modelAnswer: q.model_answer || '', model_answer: q.model_answer || '', indicativeKnowledgePoints: (q.mark_scheme || {}).knowledge_max_2 || [] };
@@ -699,6 +717,24 @@
         if (A && typeof A.setMode === 'function') A.setMode('local');
         const again = card.querySelector('[data-wq-mark]');
         if (again) again.click();
+        return;
+      }
+      if (e.target.closest('[data-wq-self]')) {
+        const found = find(card.dataset.wq); if (!found) return; const [sc, sq, sp] = found, id = card.dataset.wq;
+        const box = card.querySelector('textarea'), status = card.querySelector('.wq-status'), text = box.value.trim();
+        if (card.querySelector('[data-wq-mark]').disabled) return;   // being marked already
+        if (!text) { status.textContent = 'Write an answer first.'; box.focus(); return; }
+        status.textContent = ''; saveDraftNow(id, box.value); window.SelfMark.start('biz:' + id); card.querySelector('.wq-scheme').hidden = true;
+        const clock = timerOf(card); if (clock) { clock.dataset.bpRunning = '0'; paintClock(clock); }
+        card.querySelector('.wq-result').innerHTML = `<div class="wr">${selfMarkHtml(id, sq, r => {
+          const answer = box.value.trim(), result = { totalScore: r.score, maxMarks: r.max, selfMarked: true };
+          const all = saved(); all[id] = { answer, score: r.score, at: Date.now(), day: dayKey() }; store.set('biz.written', all);
+          cancelDraft(id); const left = drafts(); delete left[id]; store.set(DRAFTS_KEY, left); paintDraftHint(card);
+          const H = window.BizHistory;
+          if (H && typeof H.add === 'function') H.add({ id, paper: sp, marks: r.max, answer, result, elapsed: elapsedOf(card), source: 'self', override: { total: r.score, reason: 'Marked with the mark scheme', at: Date.now() } });
+          paintHist(card, find);
+          if (onMarked) onMarked(id, result, { id, questionId: id, paper: sp, marks: r.max, answer, result, at: Date.now() });
+        }, sc && sc.verified)}</div>`;
         return;
       }
       if (!e.target.closest('[data-wq-mark]')) return;

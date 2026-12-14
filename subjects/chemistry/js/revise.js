@@ -59,6 +59,8 @@
     else if (k === 'q' && act && act.dataset.act === 'mark' && $('textarea', el).value.trim()) ok = hasOk;
     if (ok !== null) answer(c.L.id, k + el.dataset.i, ok);
   });
+  // a lecture question the student marked (Mark it myself, js/app.js) counts like any other
+  document.addEventListener('self-marked', e => { const el = e.target.closest('.quiz .q'), c = GC.cur(); if (el && !el.dataset.src && c) answer(c.L.id, 'q' + el.dataset.i, e.detail.ok); });
 
   /* ================= question cards (used by the window and by "More example questions") ================= */
   const REG = new Map(), PP = new Map();
@@ -69,7 +71,7 @@
     REG.set(it.src + '|' + it.k + '|' + it.i, it);
     const src = `<a class="q-src" href="#${L.id}" style="${hue(L)}">${tag ? `<b>${esc(tag)}</b>` : ''}${L.stage.label} ${L.code} · ${esc(L.title)}</a>`;
     const body = it.k === 'd' ? (window.QDiagram ? QDiagram.render(it) : '') : mc ? `<div class="opts">${q.o.map((o, k) => `<button type="button" data-o="${k}">${il(o)}</button>`).join('')}</div>`
-      : it.k === 'q' ? `<textarea aria-label="Your answer" placeholder="Write your answer, then have it marked."></textarea><div class="q-in"><button type="button" class="btn small" data-rv="mark">Mark my answer</button><button type="button" class="chip" data-rv="model">Show mark scheme</button></div>`
+      : it.k === 'q' ? `<textarea aria-label="Your answer" placeholder="Write your answer here…"></textarea><div class="q-in"><button type="button" class="btn small" data-rv="self">Mark it myself</button><button type="button" class="chip" data-rv="mark">Mark with AI</button><button type="button" class="chip" data-rv="model">Show mark scheme</button></div>`
         : `<div class="q-in"><input type="text" inputmode="decimal" autocomplete="off" aria-label="Your answer, as a number" placeholder="your answer${q.u ? ' in ' + esc(q.u) : ''}"><button type="button" class="btn small" data-rv="check">Check</button><button type="button" class="chip" data-rv="work">Show working</button></div>`;
     return `<div class="q xq" data-src="${it.src}" data-k="${it.k}" data-i="${it.i}">${src}<div class="q-top"><p>${il(q.q)}</p><i>${plural(marks, 'mark')}</i></div>${body}<div class="fb" hidden></div></div>`;
   }
@@ -123,6 +125,12 @@
       else { const v = $('input', el).value; if (isNaN(GC.num(v))) show('', 'Type a number first.'); else { ok = window.LevelTest.isRight(q, v); show(ok ? 'ok' : 'no', ok ? `<b>Correct.</b> ${il(q.w)}` : '<b>Not yet.</b> Try again, or press Show working.'); } }
     } else if (a && it.k === 'q') {
       const txt = $('textarea', el).value.trim(), model = `<p style="margin-top:8px"><b>Model answer.</b> ${il(q.a)}</p>`;
+      if (a === 'self' && window.SelfMark) {   // ../self-mark.js: the student ticks their own points
+        if (!txt) { show('', 'Write your answer first.'); $('textarea', el).focus(); return; }
+        const id = 'rv:' + el.dataset.src + ':' + it.i; window.SelfMark.start(id);
+        show('', window.SelfMark.html(id, { max: q.k, points: q.p.map(p => il(p[0])), model: il(q.a), save: v => { const full = v.score === q.k; if (v.score > 0) reward(it, 10, 'Written practice marked'); answer(it.src, 'q' + it.i, full); el.dataset.res = full ? '1' : '0'; el.dispatchEvent(new CustomEvent('rv-answer', { bubbles: true })); } }));
+        return;
+      }
       if (a === 'model' || !txt) { show('', `<b>Mark scheme${q.p.length > q.k ? `: any ${q.k} from` : ''}</b><ul class="pts">${q.p.map(p => `<li>${il(p[0])}</li>`).join('')}</ul>${model}`); seen = true; }
       else { const t = GC.norm(txt), QM = window.QuilioMarker, hits = QM ? QM.instant(q, txt).hits : q.p.map(p => GC.hit(t, p[1])), score = Math.min(q.k, hits.filter(Boolean).length); ok = score === q.k;
         show(ok ? 'ok' : score ? '' : 'no', `<b>${score} out of ${q.k}.</b>${q.p.length > q.k ? ` Any ${q.k} of these points score.` : ''}<ul class="pts">${q.p.map((p, k) => `<li class="${hits[k] ? 'hit' : 'miss'}">${il(p[0])}</li>`).join('')}</ul>${model}<p style="margin-top:6px;color:var(--ink-3);font-size:14px">Marked by looking for key words, so check your answer against the model as well.</p>`); if (score > 0) reward(it, 10, 'Written practice marked');

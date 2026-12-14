@@ -222,8 +222,30 @@
       ${q.case ? `<div class="wq-case">${para(q.case)}</div>` : ''}<p class="wq-q">${i != null ? `<b>${i}.</b> ` : ''}${esc(q.q)}</p>${sourceHtml(q)}
       <textarea rows="${q.marks >= 6 ? 8 : 4}" placeholder="Write your answer here…" aria-label="Your answer">${esc(prev ? prev.answer : '')}</textarea>
       ${window.EconPhotoAnswer?.markup() || ''}
-      <div class="wq-row"><button type="button" class="btn small" data-wq-mark>Mark my answer</button>${instantMarkTier(q.marks) && !prev?.fromPhoto ? '<button type="button" class="chip" data-wq-instant>Mark without AI</button>' : ''}<button type="button" class="chip" data-wq-scheme>Mark scheme</button><span class="wq-status" aria-live="polite"></span></div>
+      <div class="wq-row">${window.SelfMark ? '<button type="button" class="btn small" data-wq-self>Mark it myself</button>' : ''}<button type="button" class="${window.SelfMark ? 'chip' : 'btn small'}" data-wq-mark>${needsAI(q) ? 'Mark with AI' : 'Mark it for me'}</button>${instantMarkTier(q.marks) && !prev?.fromPhoto ? '<button type="button" class="chip" data-wq-instant>Mark without AI</button>' : ''}<button type="button" class="chip" data-wq-scheme>Mark scheme</button><span class="wq-status" aria-live="polite"></span></div>
       <div class="wq-scheme" hidden><h5>Mark scheme</h5><div class="mark-scheme">${esc(q.scheme)}</div>${q.note ? `<p class="hm-note">${esc(q.note)}</p>` : ''}</div><div class="wq-result"></div>${modelAnswerAction(q.id)}</div>`;
+  }
+  /* Mark it myself (../../self-mark.js). A scheme written as "point (1); point (1)" becomes ticks, with each "OR" a route
+     of its own; any other scheme is shown as it is, and the student chooses the mark. */
+  function schemeRoutes(q) {
+    const routes = [[]]; let plain = false;
+    String(q.scheme || '').split('\n').map(line => line.trim()).filter(Boolean).forEach((line, i) => {
+      if (/^OR\b/.test(line)) { routes.push([]); return; }
+      if (!/^[•-]/.test(line)) { if (i) plain = true; return; }
+      const bits = line.replace(/^[•-]\s*/, '').split(/\(1\)\s*[;.,]?\s*/);
+      if (bits.pop().trim() || !bits.length) { plain = true; return; }
+      routes[routes.length - 1].push(...bits.map(bit => bit.trim()));
+    });
+    return !plain && routes.every(points => points.length >= q.marks) ? routes : null;
+  }
+  function selfMarkHtml(q, done) {
+    const routes = schemeRoutes(q), note = q.note ? `<p>${esc(q.note)}</p>` : '';
+    return window.SelfMark.html('econ:' + q.id, {
+      max: q.marks, save: done,
+      ...(!routes ? { scheme: esc(q.scheme) + note }
+        : routes.length === 1 ? { points: routes[0].map(esc) }
+          : { best: true, groups: routes.map((points, i) => ({ title: i ? 'Or' : 'One way', max: q.marks, points: points.map(esc) })) }),
+    });
   }
   function modelAnswerAction(id, diagram = false) {
     const title = diagram ? 'How to draw the diagram' : 'Show model answer';
@@ -273,6 +295,15 @@
     root.addEventListener('click', async e => {
       const card = e.target.closest('[data-wq]'); if (!card) return; const q = find(card.dataset.wq); if (!q) return;
       if (e.target.closest('[data-wq-scheme]')) { const s = card.querySelector('.wq-scheme'); s.hidden = !s.hidden; return; }
+      if (e.target.closest('[data-wq-self]')) {
+        const box = card.querySelector('textarea'), status = card.querySelector('.wq-status'), text = box.value.trim(), photo = card.dataset.fromPhoto !== undefined;
+        if (box.readOnly && !box.hasAttribute('data-ai-locked')) return;   // being marked already
+        if (!text) { status.textContent = 'Write an answer first.'; box.focus(); return; }
+        status.textContent = ''; saveAttempt(q.id, text, undefined, photo); window.SelfMark.start('econ:' + q.id);
+        card.querySelector('.wq-scheme').hidden = true;
+        card.querySelector('.wq-result').innerHTML = `<div class="wr">${selfMarkHtml(q, r => { saveAttempt(q.id, box.value.trim(), r.score, photo); if (onMarked) onMarked(q, { score: r.score, self: true }); })}</div>`;
+        return;
+      }
       const local = e.target.closest('[data-wq-local]');
       const instant = e.target.closest('[data-wq-instant]');
       if (!local && !instant && !e.target.closest('[data-wq-mark]')) return;
@@ -306,17 +337,20 @@
     ? window.FreshAIGate.webllmBlocked({ noPhones: true }).then(why => !why, () => false) : Promise.resolve(false)).then(use => (shared = use));
 
   /* ---------- the shared download pop-up (fresh-ai-gate.js) ----------
-     Written answers that only the AI can mark (not Instant Examiner tiers, source items or calculations) stay locked
-     until the marker is saved; touching one opens the pop-up, which runs the download above with its progress. */
+     "Mark with AI" (answers outside the Instant Examiner tiers, source items and calculations) waits until the marker is
+     saved; touching it opens the pop-up, which runs the download above with its progress. Writing and Mark it myself
+     never wait. */
   const needsAI = q => !q.sourceItems && !q.calculation && !instantMarkTier(q.marks);
-  const LOCK = '[data-wq-ai] textarea, [data-wq-ai] [data-wq-mark], [data-wq-local]';
+  const LOCK = '[data-wq-ai] [data-wq-mark], [data-wq-local]';
   let gate = null;
   // a device that can run the shared AI marker (WebGPU, not a phone) uses it: it marks point by point against the mark
   // scheme (fresh-scheme-marker.js) and agrees with the examiner far more often; others keep Economics' own marker
   function sharedGate() {
     gate = window.FreshMarker.mount({ subject: 'Economics', lock: LOCK,
       note: 'Biology, Chemistry, Computer Science, Coordinated Science, Economics, Business, English Language, English Literature and History share this one download.',
-      without: 'Mark it with the mark scheme, or use Instant Examiner (Mark without AI) for 1-, 2-, 4- and 6-mark answers.' });
+      intro: 'An AI that runs on your device can mark your written answers. You can also mark them yourself with the mark scheme, with no download.',
+      waiting: 'You can hide this and carry on. “Mark with AI” works as soon as it finishes.',
+      without: 'Mark it yourself with the mark scheme, or use Instant Examiner (Mark without AI) for 1-, 2-, 4- and 6-mark answers.' });
     gate.on(() => emit());
   }
   function ownGate() {
@@ -324,7 +358,9 @@
     gate = window.FreshAIGate.create({
       id: 'economics-marker', subject: 'Economics', sizeMB: 530,
       note: 'It is Economics’ own marker, trained on Cambridge 0455 mark schemes, and it also runs on devices without a graphics chip.',
-      without: 'Mark it with the mark scheme, or use Instant Examiner (Mark without AI) for 1-, 2-, 4- and 6-mark answers.',
+      intro: 'An AI that runs on your device can mark your written answers. You can also mark them yourself with the mark scheme, with no download.',
+      waiting: 'You can hide this and carry on. “Mark with AI” works as soon as it finishes.',
+      without: 'Mark it yourself with the mark scheme, or use Instant Examiner (Mark without AI) for 1-, 2-, 4- and 6-mark answers.',
       lock: LOCK,
       ready: first,
       blocked: () => state === 'unsupported' ? note : '',

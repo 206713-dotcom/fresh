@@ -461,7 +461,7 @@
                                                 HTML for the mark-scheme points and the model answer */
   const $$ = (s, r) => [...(r || doc).querySelectorAll(s)];
   const ss = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { } } };
-  const S = { o: {}, items: new Map(), results: new Map(), busy: new Set(), subject: null, on: false, kicked: false };
+  const S = { o: {}, items: new Map(), results: new Map(), self: new Set(), busy: new Set(), subject: null, on: false, kicked: false };
   const subject = () => S.subject || (S.subject = subjectOf(S.o.topics));
   const sizeText = () => { const A = AI(), n = A && A.model && A.model.size; return !n ? 'about 400 MB' : n >= 1e9 ? 'about ' + (n / 1e9).toFixed(1) + ' GB' : 'about ' + Math.round(n / 1e8) * 100 + ' MB'; };
 
@@ -500,11 +500,27 @@
       (busy ? `<p class="lm-by lm-pending">${ICON}<span><i class="lm-spin" aria-hidden="true"></i>Checking the points the key words missed, with the local AI on your device…</span></p>` : byLine(r)) +
       (it.model ? `<div class="lm-model">${it.model}</div>` : '');
   }
+  // Mark it myself (self-mark.js): the mark scheme opens as ticks; no AI and no download. The mark is saved like any other.
+  const SM = () => root.SelfMark || null;
+  function selfHtml(it) {
+    return SM().html('lm:' + it.key, { max: it.w.marks, points: it.points, model: it.model, button: 'btn btn-small', save: async v => {
+      const r = { score: v.score, max: v.max, via: 'self', points: it.w.markScheme.map((text, i) => ({ text, hit: v.hits[i], by: 'self' })) };
+      if (typeof S.o.saved === 'function') { try { await S.o.saved(it.key, r); } catch (e) { } }
+    } });
+  }
+  function openSelf(k, box) {
+    const it = S.items.get(k), ta = boxOf(box); if (!it || S.busy.has(k)) return;
+    S.results.delete(k);
+    if (!ta || !ta.value.trim()) { S.self.delete(k); S.msg = k; repaint(k); if (ta) ta.focus(); return; }
+    S.msg = null; SM().start('lm:' + k); S.self.add(k); repaint(k);
+    const first = $$('.lm[data-lm-key]').find(b => b.dataset.lmKey === k), el = first && first.querySelector('.sm input, .sm-pick button'); if (el) el.focus({ preventScroll: true });
+  }
+  const aiName = () => { const A = engine(), d = A && A.device(); return !A || (d && d.blocked) ? 'Quick mark' : 'Mark with AI'; };
   function inner(it) {
-    const r = S.results.get(it.key), busy = S.busy.has(it.key), open = r && r.via !== 'rules', msg = S.msg === it.key;
-    return `<div class="lm-row"><button class="btn btn-small" type="button" data-lm="mark"${busy ? ' disabled' : ''}>${r ? 'Mark again' : 'Mark my answer'}</button>` +
+    const r = S.results.get(it.key), busy = S.busy.has(it.key), self = !!SM() && S.self.has(it.key), open = self || (r && r.via !== 'rules'), msg = S.msg === it.key;
+    return `<div class="lm-row">${SM() ? `<button class="btn btn-small" type="button" data-lm="self"${busy ? ' disabled' : ''}>Mark it myself</button>` : ''}<button class="btn btn-small${SM() ? ' btn-quiet' : ''}" type="button" data-lm="mark"${busy ? ' disabled' : ''}>${r ? 'Mark again' : aiName()}</button>` +
       (!r && it.saved != null ? `<span class="lm-last">Last mark: <b>${esc(it.saved)}/${esc(it.w.marks)}</b></span>` : '') + `</div>` +
-      `<div class="lm-out" role="status">${r ? resultHtml(it, r, busy) : busy ? `<p class="lm-by lm-pending">${ICON}<span><i class="lm-spin" aria-hidden="true"></i>The local AI is reading your answer, one mark-scheme point at a time…</span></p>` : msg ? `<p class="lm-by">${ICON}<span>${esc(RULE.blank)}</span></p>` : ''}</div>` +
+      `<div class="lm-out" role="status">${self ? selfHtml(it) : r ? resultHtml(it, r, busy) : busy ? `<p class="lm-by lm-pending">${ICON}<span><i class="lm-spin" aria-hidden="true"></i>The local AI is reading your answer, one mark-scheme point at a time…</span></p>` : msg ? `<p class="lm-by">${ICON}<span>${esc(RULE.blank)}</span></p>` : ''}</div>` +
       (open ? '' : `<details class="lm-scheme"><summary>Mark scheme</summary>${anyOf(it)}${schemeHtml(it, null)}${it.model ? `<div class="lm-model">${it.model}</div>` : ''}</details>`);
   }
   function block(it) { S.items.set(it.key, it); kick(); return `<div class="lm" data-lm-key="${esc(it.key)}">${inner(it)}</div>`; }
@@ -517,9 +533,11 @@
       const btn = mine && b.querySelector('[data-lm="mark"]'); if (btn && !btn.disabled) btn.focus({ preventScroll: true });
     });
   }
+  const boxOf = box => { const card = box.closest('section, article, .card') || box.parentNode; return card && card.querySelector('textarea'); };
   async function run(k, box) {
     const it = S.items.get(k); if (!it || S.busy.has(k)) return;
-    const card = box.closest('section, article, .card') || box.parentNode, ta = card && card.querySelector('textarea'), answer = ta ? ta.value : '';
+    const ta = boxOf(box), answer = ta ? ta.value : '';
+    S.self.delete(k);
     if (!answer.trim()) { S.results.delete(k); S.msg = k; repaint(k); if (ta) ta.focus(); return; }
     S.msg = null;
     const av = availability(), A = engine(), all = S.o.aiAll || !!(A && A.reader);
@@ -561,16 +579,16 @@
       s.textContent = (S.o.aiAll || A.reader ? 'The AI checks every mark-scheme point in your answer.' : 'Key words give marks at once, then the AI checks the points they missed.') + ' Nothing you write leaves this device.' + (st.phase === 'loading' ? ' Starting the AI…' : '');
     } else if (busy) {
       t.textContent = st.phase === 'verifying' ? 'Checking the download…' : 'Downloading the AI marker…';
-      s.textContent = 'Answering opens as soon as it is ready.';
+      s.textContent = 'You can write and mark your own answers meanwhile.';
       const pct = st.total ? Math.min(100, Math.round(st.loaded / st.total * 100)) : 0;
       bar.hidden = false; bar.firstChild.style.width = pct + '%';
       meter.hidden = false; meter.textContent = `${Math.round(st.loaded / 1e6)} of ${Math.round(st.total / 1e6)} MB · ${pct}%`;
       cancel.hidden = st.phase !== 'downloading';
     } else {
-      t.textContent = d.blocked ? 'Marked by key words on your device.' : 'Download the AI marker to answer written questions.';
+      t.textContent = d.blocked ? 'Mark your answers with the mark scheme, or by key words.' : 'Mark your answers yourself, or download the AI marker.';
       if (d.blocked) { s.textContent = localAI(d.blocked); return; }
       s.textContent = (st.phase === 'error' && st.error ? 'The download stopped: ' + localAI(st.error) + ' ' : '') +
-        `It marks your answers on this device (${sizeText()}, once, stays on this device). Chemistry uses the same download.` +
+        `Mark it myself needs no download. The AI marks your answers on this device (${sizeText()}, once, stays on this device).` +
         (d.phone || d.mobile ? ' Best on Wi-Fi.' : '') + (d.saveData ? ' Data Saver is on: nothing downloads unless you press Download.' : '');
       dl.hidden = st.phase === 'checking' || st.phase === 'unknown'; dl.textContent = st.phase === 'error' ? 'Try again' : 'Download';
     }
@@ -588,6 +606,7 @@
   }
   function onClick(e) {
     const b = e.target.closest && e.target.closest('[data-lm]'); if (!b) return; const a = b.dataset.lm, A = engine();
+    if (a === 'self') { const box = b.closest('.lm[data-lm-key]'); if (box) openSelf(box.dataset.lmKey, box); return; }
     if (a === 'mark') { const box = b.closest('.lm[data-lm-key]'); if (box) run(box.dataset.lmKey, box); return; }
     if (a === 'x') { ss.set('lm.note.x', '1'); $$('.lm-note').forEach(n => n.remove()); return; }
     if (a === 'dl' && A) { if (A.gate) { A.gate().open(); return; } A.download().then(() => A.load()).catch(() => { }).then(paintNotes); paintNotes(); return; }
@@ -595,11 +614,13 @@
   }
   function mount(o) {
     S.o = o || {}; S.subject = null;
-    // the answer boxes and mark buttons stay locked until the AI marker is on this device (../fresh-ai-gate.js)
-    if (root.FreshMarker && policy) root.FreshMarker.mount({ subject: S.o.name, lock: 'textarea[data-draft], [data-lm="mark"], textarea[data-gp-ans], [data-gp="mark"]' });
+    // only the AI buttons wait for the download (../fresh-ai-gate.js): writing an answer and marking it yourself never do
+    if (root.FreshMarker && policy) root.FreshMarker.mount({ subject: S.o.name, lock: '[data-lm="mark"], [data-gp="mark"]',
+      intro: 'An AI that runs on your device can mark your written answers. You can also mark them yourself with the mark scheme, with no download.',
+      waiting: 'You can hide this and carry on. “Mark with AI” works as soon as it finishes.' });
     if (S.on) return; S.on = true;
     doc.addEventListener('click', onClick);
-    const A = engine(); if (A) A.on(paintNotes);
+    const A = engine(); if (A) A.on(() => { paintNotes(); $$('.lm [data-lm="mark"]').forEach(b => { if (b.textContent !== 'Mark again') b.textContent = aiName(); }); });
   }
 
   root.LocalMarker = Object.assign({}, pure, { mount, note, block, availability });

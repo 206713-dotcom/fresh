@@ -311,7 +311,7 @@
     let h = '';
     (rec.base ? rec.c.slice(0, rec.base.c) : rec.c).forEach((q, i) => { h += `<div class="q" data-k="c" data-i="${i}"><div class="q-top"><p>${inline(q.q)}</p><i>1 mark</i></div><div class="opts">${q.o.map((o, k) => `<button type="button" data-o="${k}">${inline(o)}</button>`).join('')}</div><div class="fb" hidden></div></div>`; });
     (rec.base ? rec.n.slice(0, rec.base.n) : rec.n).forEach((q, i) => { h += `<div class="q" data-k="n" data-i="${i}"><div class="q-top"><p>${inline(q.q)}</p><i>${plural(q.k, 'mark')}</i></div><div class="q-in"><input id="qn-${i}" type="text" inputmode="decimal" autocomplete="off" aria-label="Your answer, as a number" placeholder="your answer"><button type="button" class="btn small" data-act="check">Check</button><button type="button" class="chip" data-act="work">Show working</button></div><div class="fb" hidden></div></div>`; });
-    (rec.base ? rec.q.slice(0, rec.base.q) : rec.q).forEach((q, i) => { h += `<div class="q" data-k="q" data-i="${i}"><div class="q-top"><p>${inline(q.q)}</p><i>${plural(q.k, 'mark')}</i></div><textarea id="qq-${i}" aria-label="Your answer" placeholder="Write your answer, then have it marked."></textarea><div class="q-in"><button type="button" class="btn small" data-act="mark">Mark my answer</button><button type="button" class="chip" data-act="model">Show mark scheme</button></div><div class="fb" hidden></div></div>`; });
+    (rec.base ? rec.q.slice(0, rec.base.q) : rec.q).forEach((q, i) => { h += `<div class="q" data-k="q" data-i="${i}"><div class="q-top"><p>${inline(q.q)}</p><i>${plural(q.k, 'mark')}</i></div><textarea id="qq-${i}" aria-label="Your answer" placeholder="Write your answer here…"></textarea><div class="q-in"><button type="button" class="btn small" data-act="self">Mark it myself</button><button type="button" class="chip" data-act="mark">Mark with AI</button><button type="button" class="chip" data-act="model">Show mark scheme</button></div><div class="fb" hidden></div></div>`; });
     return h;
   }
 
@@ -408,6 +408,12 @@
     }
     if (kind === 'q' && act) {
       const q = rec.q[i], txt = $('textarea', qEl).value.trim(), model = `<p style="margin-top:8px"><b>Model answer.</b> ${inline(q.a)}</p>`;
+      if (act.dataset.act === 'self' && window.SelfMark) {   // ../self-mark.js: the student ticks their own points
+        fb.hidden = false; fb.className = 'fb'; if (!txt) { fb.innerHTML = 'Write your answer first.'; $('textarea', qEl).focus(); return true; }
+        const id = 'ch:' + CUR.L.id + ':' + i; window.SelfMark.start(id);
+        fb.innerHTML = window.SelfMark.html(id, { max: q.k, points: q.p.map(p => inline(p[0])), model: inline(q.a), save: v => { const ok = v.score === q.k; if (v.score > 0) void reward(10, 'Written practice marked'); Snd.tick(ok); qEl.dispatchEvent(new CustomEvent('self-marked', { bubbles: true, detail: { ok } })); } });
+        return true;
+      }
       if (act.dataset.act === 'model' || !txt) { fb.hidden = false; fb.className = 'fb'; fb.innerHTML = `<b>Mark scheme${q.p.length > q.k ? `: any ${q.k} from` : ''}</b><ul class="pts">${q.p.map(p => `<li>${inline(p[0])}</li>`).join('')}</ul>${model}`; return true; }
       const t = norm(txt), QM = window.QuilioMarker, hits = QM ? QM.instant(q, txt).hits : q.p.map(p => hit(t, p[1])), score = Math.min(q.k, hits.filter(Boolean).length);   // js/ai-marker.js: key words after its fair-play rules
       if (score > 0) void reward(10, 'Written practice marked');

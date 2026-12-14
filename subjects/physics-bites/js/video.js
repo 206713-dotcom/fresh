@@ -498,6 +498,7 @@
     const me = (text) => { const m = document.createElement('div'); m.className = 'vc-msg me'; m.textContent = text; log.appendChild(m); log.scrollTop = log.scrollHeight; };
     let cur = null;
     function composer(on, ph, multi) {
+      if (!on) log.querySelectorAll('.vc-self').forEach((b) => b.remove());   // answered, so there is nothing left to mark
       ta.disabled = !on; send.disabled = !on; ta.placeholder = ph || 'Questions appear here'; ta.rows = multi ? 4 : 1; ta.value = ''; form.classList.toggle('multi', !!multi);
       if (on) setTimeout(() => ta.focus({ preventScroll: true }), 50);
     }
@@ -522,10 +523,21 @@
         const box = document.createElement('div'); box.className = 'vc-opts';
         q.opts.forEach((o, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'vc-opt'; b.innerHTML = `<b>${'ABCD'[i]}</b><span>${o}</span>`; b.addEventListener('click', () => answerMC(i, box)); box.appendChild(b); });
         m.appendChild(box); composer(true, 'Tap an option, or type A, B, C or D');
-      } else if (q.type === 'written') { composer(true, 'Type your answer in full sentences…', true); if (!log.querySelector('.vc-ai')) { const n = document.createElement('div'); n.className = 'vc-ai'; m.after(n); PB.ai.wire(n); } }
+      } else if (q.type === 'written') { composer(true, 'Type your answer in full sentences…', true); if (!log.querySelector('.vc-ai')) { const n = document.createElement('div'); n.className = 'vc-ai'; m.after(n); PB.ai.wire(n); }
+        if (window.SelfMark) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn vc-self'; b.textContent = 'Mark it myself'; b.addEventListener('click', () => markSelf(b)); m.appendChild(b); } }
       else if (q.type === 'try' && q.n == null) { contBtn(m); }
       else composer(true, q.u ? `Type your answer, with the unit (${q.u})` : 'Type your answer');
       if (q.type !== 'try' || q.n != null) { const sk = document.createElement('button'); sk.type = 'button'; sk.className = 'vc-skip'; sk.textContent = q.type === 'try' ? 'Skip: show me how' : 'I don’t know: show me'; sk.addEventListener('click', () => { sk.remove(); reveal1(true); }); m.appendChild(sk); }
+    }
+    // Mark it myself (../self-mark.js): the mark scheme opens in the chat, the student ticks the points
+    function markSelf(b) {
+      if (!cur || cur.q.type !== 'written') return; const q = cur.q, txt = ta.value.trim(), at = 'pbv:' + si;
+      if (!txt) { ta.placeholder = 'Write your answer here first…'; ta.focus(); return; }
+      b.remove(); me(txt); closeAsk2(); window.SelfMark.start(at);
+      const box = bot(window.SelfMark.html(at, { max: q.m, points: q.ms, button: 'btn primary', save: (r) => {
+        box.remove(); asked++; if (r.score === q.m) right++; score();
+        contBtn(bot(`<p><b class="${r.score === q.m ? 'ok' : r.score ? '' : 'no'}">${r.score} / ${q.m} marks</b></p><ul class="ms">${q.ms.map((x, i) => `<li class="${r.hits[i] ? 'hit' : 'miss'}">${x}</li>`).join('')}</ul><p class="vc-by">Marked by you.</p>`, r.score === q.m ? 'good' : ''));
+      } }));
     }
     function answerMC(i, box) {
       if (!cur || cur.q.type !== 'mc') return; const q = cur.q, ok = i === q.k;
