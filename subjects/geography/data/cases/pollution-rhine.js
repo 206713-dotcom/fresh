@@ -1,34 +1,34 @@
 // Case study: pollution of the River Rhine, from the 1986 Sandoz spill to today (1.3.9, a polluted river)
 GEO.cases['pollution-rhine'] = {
   facts: [
-    { k: 'River', v: 'The Rhine, about 1,233 km from the Swiss Alps to the North Sea through Switzerland, France, Germany and the Netherlands (all HICs); its basin is shared by nine states', s: [12, 13] },
-    { k: 'People', v: 'About 58–60 million people live in the Rhine basin (ICPR figures, which differ by date)', s: [13, 11] },
+    { k: 'River', v: 'The Rhine, about 1,233 km from the Swiss Alps to the North Sea through Switzerland, France, Germany and the Netherlands (all HICs); its basin is shared by nine states', s: [11, 12] },
+    { k: 'People', v: 'About 58–60 million people live in the Rhine basin (ICPR figures, which differ by date)', s: [12, 10] },
     { k: 'Sandoz fire', v: '1 November 1986, at a Sandoz chemical warehouse in Schweizerhalle near Basel, Switzerland', s: [0, 5] },
     { k: 'Chemicals', v: 'About 1,350 tonnes stored in the warehouse; around 20 tonnes of insecticides, fungicides and herbicides were washed into the river by firefighting water', s: [1, 2] },
     { k: 'Fish killed', v: 'Almost all eels from Schweizerhalle to the Loreley rock, about 400 km downstream', s: [0] },
     { k: 'Drinking water', v: 'Water works stopped taking water along about 900 km of the river, down to the Netherlands', s: [3] },
     { k: 'Rhine Action Programme', v: '1987–2000; aims included salmon back in the Rhine by 2000 and a 50–70% cut in dangerous substances between 1985 and 1995', s: [6] },
-    { k: 'Sewage treatment', v: 'Over 96% of people in the basin connected to wastewater treatment plants (ICPR)', s: [13] },
-    { k: 'Today’s target', v: 'Rhine 2040 (adopted 2020): cut micropollutant inputs by at least 30% by 2040, compared with 2016–2018', s: [14, 16] }
+    { k: 'Sewage treatment', v: 'Over 96% of people in the basin connected to wastewater treatment plants (ICPR)', s: [12] },
+    { k: 'Today’s target', v: 'Rhine 2040 (adopted 2020): cut micropollutant inputs by at least 30% by 2040, compared with 2016–2018', s: [13, 15] }
   ],
   parts: [
     { h: 'The causes and impacts of pollution in a named river', items: [
-      { t: '<b>Cause: industry and towns along the river.</b> The Rhine flows past big chemical works and cities. The International Commission for the Protection of the Rhine (ICPR) was set up in 1950 because the river was being used as an open sewer; water quality only began to improve slightly from the mid-1970s, when the first wastewater treatment plants opened.', s: [12, 20] },
+      { t: '<b>Cause: industry and towns along the river.</b> The Rhine flows past big chemical works and cities. The International Commission for the Protection of the Rhine (ICPR) was set up in 1950 because the river was being used as an open sewer; water quality only began to improve slightly from the mid-1970s, when the first wastewater treatment plants opened.', s: [11, 19] },
       { t: '<b>Cause: an accident, the Sandoz fire.</b> On 1 November 1986 a fire broke out in a Sandoz chemical warehouse at Schweizerhalle near Basel, which held about 1,350 tonnes of chemicals, including insecticides, herbicides and mercury compounds. Water used to fight the fire washed around 20 tonnes of farm chemicals into the Rhine.', s: [0, 1, 2] },
       { t: '<b>Impact on wildlife.</b> The river turned red. Almost all the eels were killed between Schweizerhalle and the Loreley rock, about 400 km downstream, and there were large kills of other fish, especially salmon and trout species, and of the small animals living on the river bed.', s: [0, 5] },
       { t: '<b>Impact on people.</b> Water works along about 900 km of the river, as far as the Netherlands, stopped taking in water; raw-water intake was stopped from 9 to 18 November. About 25,000 people in one Middle Rhine area had drinking water brought by tanker lorries.', s: [3, 4] },
       { t: '<b>Economic impact.</b> Sandoz (which later merged into Novartis) paid about 43 million Swiss francs in damages to people in Switzerland, France, Germany and the Netherlands.', s: [2] },
       { t: '<b>Long-term impact.</b> A scientific review 23 years later found that the river recovered, and judged the disaster’s effects, seen over the long term, to be positive.', s: [5] },
-      { t: '<b>Today’s cause: micropollutants.</b> Traces of medicines, pesticides and industrial chemicals pass through sewage works into the river. In 2025 the ICPR found that some were falling but four, such as the antibiotic sulfamethoxazole, were rising.', s: [14, 15] }
+      { t: '<b>Today’s cause: micropollutants.</b> Traces of medicines, pesticides and industrial chemicals pass through sewage works into the river. In 2025 the ICPR found that some were falling but four, such as the antibiotic sulfamethoxazole, were rising.', s: [13, 14] }
     ] },
     { h: 'The strategies and techniques used to manage pollution levels in the river; including sustainable', items: [
-      { t: '<b>International co-operation: the Rhine Action Programme (1987–2000).</b> After Sandoz, the Rhine countries agreed to cut inputs of dangerous substances by 50–70% between 1985 and 1995 and to bring salmon back by 2000. The ICPR says the programme largely achieved or passed its targets. This works because a river shared by nine states can only be cleaned if all of them act.', s: [6, 13] },
-      { t: '<b>Warning and Alarm Plan.</b> The ICPR set up a warning plan so that a spill is reported at once to every country downstream, and monitoring stations test the water constantly; the station at Basel has sampled round the clock since 1993 for about 380 parameters. The number of reported incidents has fallen considerably, and Germany’s environment agency says accidental pollution was down by over 99% by 1999 compared with the 1970s and 1980s.', s: [3, 21, 19] },
-      { t: '<b>Sewage treatment.</b> Over 96% of the basin’s people are now connected to wastewater treatment plants, and inputs of heavy metals, already cut sharply between 1987 and 2000, have been kept low.', s: [13, 20] },
+      { t: '<b>International co-operation: the Rhine Action Programme (1987–2000).</b> After Sandoz, the Rhine countries agreed to cut inputs of dangerous substances by 50–70% between 1985 and 1995 and to bring salmon back by 2000. The ICPR says the programme largely achieved or passed its targets. This works because a river shared by nine states can only be cleaned if all of them act.', s: [6, 12] },
+      { t: '<b>Warning and Alarm Plan.</b> The ICPR set up a warning plan so that a spill is reported at once to every country downstream, and monitoring stations test the water constantly; the station at Basel has sampled round the clock since 1993 for about 380 parameters. The number of reported incidents has fallen considerably, and Germany’s environment agency says accidental pollution was down by over 99% by 1999 compared with the 1970s and 1980s.', s: [3, 20, 18] },
+      { t: '<b>Sewage treatment.</b> Over 96% of the basin’s people are now connected to wastewater treatment plants, and inputs of heavy metals, already cut sharply between 1987 and 2000, have been kept low.', s: [12, 19] },
       { t: '<b>Salmon 2000 and fish passes.</b> Fish passes were built at weirs, such as the one at Iffezheim that opened in 2000, so salmon can swim upstream. In 2020 a record number of returning salmon was counted at Gambsheim. Evaluation: salmon are back, but an evaluation of the programme found that a self-sustaining population had not been achieved.', s: [8, 9, 7] },
-      { t: '<b>A fourth treatment stage (sustainable).</b> Since 2016 Switzerland has been upgrading about 100 of its 700 or so sewage works with an extra stage (ozone or activated carbon) that removes medicines and pesticides. It is paid for by a charge of 9 Swiss francs per connected resident a year until 2040, towards about 1.4 billion francs in all. It is sustainable because it cuts pollution at source for the long term, and the people who produce the wastewater pay.', s: [18, 17, 15] },
-      { t: '<b>Rhine 2040.</b> Adopted in 2020, it aims to cut micropollutant inputs by at least 30% by 2040 compared with 2016–2018. The 2025 interim report found significant falls for 8 of 21 indicator substances, but said industry and farming must also do more.', s: [14, 15, 16] },
-      { t: '<b>Overall evaluation.</b> The Rhine is far cleaner than in the 1970s and 1980s and accidents are rarer, which helps the 58–60 million people who depend on it. But new pollutants such as medicines are harder to remove, and upgrading sewage works is expensive.', s: [19, 15, 13] }
+      { t: '<b>A fourth treatment stage (sustainable).</b> Since 2016 Switzerland has been upgrading about 100 of its 700 or so sewage works with an extra stage (ozone or activated carbon) that removes medicines and pesticides. It is paid for by a charge of 9 Swiss francs per connected resident a year until 2040, towards about 1.4 billion francs in all. It is sustainable because it cuts pollution at source for the long term, and the people who produce the wastewater pay.', s: [17, 16, 14] },
+      { t: '<b>Rhine 2040.</b> Adopted in 2020, it aims to cut micropollutant inputs by at least 30% by 2040 compared with 2016–2018. The 2025 interim report found significant falls for 8 of 21 indicator substances, but said industry and farming must also do more.', s: [13, 14, 15] },
+      { t: '<b>Overall evaluation.</b> The Rhine is far cleaner than in the 1970s and 1980s and accidents are rarer, which helps the 58–60 million people who depend on it. But new pollutants such as medicines are harder to remove, and upgrading sewage works is expensive.', s: [18, 14, 12] }
     ] }
   ],
   recall: [
@@ -36,9 +36,9 @@ GEO.cases['pollution-rhine'] = {
     { q: 'How far downstream were almost all the eels killed?', a: 'About 400 km, to the Loreley rock.', s: [0] },
     { q: 'Along how much of the river did water works stop taking in water?', a: 'About 900 km, down to the Netherlands.', s: [3] },
     { q: 'When did the Rhine Action Programme run, and what did it aim to cut dangerous substances by?', a: '1987–2000; by 50–70% between 1985 and 1995.', s: [6] },
-    { q: 'When was the ICPR founded?', a: '1950.', s: [12] },
-    { q: 'What is the Rhine 2040 target for micropollutants?', a: 'A cut of at least 30% by 2040, compared with 2016–2018.', s: [14] },
-    { q: 'What fee pays for Switzerland’s upgraded sewage works?', a: '9 Swiss francs per connected resident a year, until 2040.', s: [18] }
+    { q: 'When was the ICPR founded?', a: '1950.', s: [11] },
+    { q: 'What is the Rhine 2040 target for micropollutants?', a: 'A cut of at least 30% by 2040, compared with 2016–2018.', s: [13] },
+    { q: 'What fee pays for Switzerland’s upgraded sewage works?', a: '9 Swiss francs per connected resident a year, until 2040.', s: [17] }
   ],
   exam: {
     q: 'For a named example of a polluted river, describe the causes and impacts of the pollution and evaluate the strategies used to manage pollution levels. [7]',

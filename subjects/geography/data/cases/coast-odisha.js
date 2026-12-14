@@ -8,7 +8,7 @@ GEO.cases['coast-odisha'] = {
     { k: 'Cyclone Fani', v: 'May 2019; over 1.2 million people evacuated in about 24 hours; at least 41 deaths in Odisha, with later counts higher', s: [6, 7] },
     { k: 'Shelters', v: 'About 284 cyclone shelters, over 1,000 km of evacuation roads and 140 km of strengthened embankments under a World Bank-supported project (2014)', s: [3] },
     { k: 'Warning sirens', v: '122 siren towers within 1.5 km of the coast in six districts, launched in October 2018', s: [15, 16] },
-    { k: 'Satabhaya', v: 'A group of villages in Kendrapara district largely lost to the sea; over 500 families moved to Bagapatia, about 12 km inland, by 2018', s: [9, 10] }
+    { k: 'Satabhaya', v: 'A group of villages in Kendrapara district largely lost to the sea; over 500 families moved to Bagapatia, about 12 km inland, by 2018', s: [9] }
   ],
   parts: [
     { h: 'The causes and impacts of coastal erosion', items: [
@@ -18,7 +18,7 @@ GEO.cases['coast-odisha'] = {
       { t: '<b>Human cause: mangrove clearance.</b> In Kendrapara district mangrove forest fell from about 31,000 hectares in 1944 to about half that by the late 1990s, mostly cleared for rice, and the average mangrove belt between villages and the sea shrank from 5.1 km to 1.2 km.', s: [14] },
       { t: '<b>Social impact: Satabhaya.</b> Most of the villages of Satabhaya in Kendrapara have been swallowed by the sea. By 2018 more than 500 families had been moved to Bagapatia, about 12 km inland, but its swampy soil is poor for farming and residents say they were given houses, not livelihoods.', s: [9, 10] },
       { t: '<b>Social impact: Podampeta.</b> Podampeta in Ganjam district lost about 200 houses to the sea and became a ghost village, as its people moved to a resettlement colony nearby.', s: [10, 12] },
-      { t: '<b>Economic impact.</b> Families who fished or farmed on the coast lost land and income when they moved inland, and protection is costly: the 2016 geotube wall at Pentha cost about 33–39 crore rupees.', s: [9, 10, 17] }
+      { t: '<b>Economic impact.</b> Families who fished or farmed on the coast lost land and income when they moved inland, and protection is costly: the 2016 geotube wall at Pentha cost about 33–39 crore rupees.', s: [9, 10, 17, 18] }
     ] },
     { h: 'The strategies and techniques used to protect the coast from tropical storms and manage erosion; including sustainable', items: [
       { t: '<b>Cyclone shelters and evacuation roads.</b> After 1999, Odisha built shelters and roads with World Bank help: by 2014 the programme supported 284 cyclone shelters, over 1,000 km of evacuation roads, 23 bridges and 140 km of strengthened embankments. The World Bank says Odisha spent about US$255 million on preparedness after 2001.', s: [3, 2] },

@@ -114,7 +114,7 @@ window.GEO = {
     'flood-somerset-2014': { dse: '1.3.8', title: 'The Somerset Levels floods', place: 'England, UK', when: 'Winter 2013–14', lat: 51.08, lon: -2.9 },
     'pollution-rhine': { dse: '1.3.9', title: 'The River Rhine', place: 'Switzerland to the Netherlands', when: '1986 to today', lat: 50.4, lon: 7.6 },
     'coast-odisha': { dse: '2.3.7', title: 'The Odisha coast and its cyclones', place: 'Odisha, India', when: '1999 to today', lat: 19.8, lon: 85.8 },
-    'reef-raja-ampat': { dse: '2.3.8', title: 'The reefs of Raja Ampat', place: 'West Papua, Indonesia', when: 'Today', lat: -0.5, lon: 130.5 },
+    'reef-raja-ampat': { dse: '2.3.8', title: 'The reefs of Raja Ampat', place: 'Southwest Papua, Indonesia', when: 'Today', lat: -0.5, lon: 130.5 },
     'rainforest-costa-rica': { dse: '3.4.4', title: 'The rainforests of Costa Rica', place: 'Costa Rica', when: '1980s to today', lat: 10.0, lon: -84.0 },
     'quake-haiti-2010': { dse: '4.4.3', title: 'The Haiti earthquake', place: 'Haiti', when: '12 January 2010', lat: 18.46, lon: -72.53 },
     'volcano-pinatubo-1991': { dse: '4.4.4', title: 'Mount Pinatubo', place: 'Luzon, Philippines', when: 'June 1991', lat: 15.14, lon: 120.35 },
