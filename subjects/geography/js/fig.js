@@ -109,6 +109,7 @@
       polyline: (pts, a, p) => shape('polyline', { points: pts.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ') }, a, p),
       text(x, y, s, a, p) {
         const t = mk('text', Object.assign({ x, y, cls: 't' }, a, a && a.cls ? { cls: 't ' + a.cls } : {}), p);
+        if (a && a.fill) t.style.fill = a.fill;   // the page's text colour would otherwise win over the attribute
         f.say(t, s); return t;
       },
       say(t, s) {   // change a text's words (keeps its lines)

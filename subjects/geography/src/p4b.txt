@@ -46,9 +46,11 @@ To draw the cross-section, put the distance across the channel on the horizontal
 - Repeat at least three times (for example near each bank and in the middle) and work out the mean time.
 - Velocity = distance ÷ mean time.
 > Times of 25 s, 22 s and 28 s give a mean of 75 ÷ 3 = 25 s. Velocity = 10 m ÷ 25 s = 0.40 m/s | always give the unit, m/s
+!fig p4-float-velocity
 **Flow meter.** A small propeller (impeller) on a rod is held under the water facing upstream, and the meter shows the velocity. It measures below the surface, at any point across the channel, and is not affected by wind, so it is more accurate. It is expensive, and weed can foul the propeller.
 **Discharge** = cross-sectional area × velocity.
 > Discharge = 0.77 m² × 0.40 m/s = 0.308 m³/s, about 0.31 m³/s | m³/s is also called cumecs
+!fig p4-river-measure
 !def velocity | the speed of flow of a river, in metres per second (m/s)
 !def discharge | the volume of water passing a point in a given time, in cubic metres per second (m³/s or cumecs)
 !def flow meter | an instrument with a small propeller, held under the water, that measures velocity directly
@@ -59,6 +61,7 @@ To draw the cross-section, put the distance across the channel on the horizontal
 - Judge its shape against **Powers' scale of roundness**: very angular (1), angular (2), sub-angular (3), sub-rounded (4), rounded (5), well rounded (6).
 - A **roundness index**, worked out from measurements of the stone, is more objective than judging by eye.
 Judging shape by eye is **subjective**: two people may put the same stone in different classes. Using the same person and the same chart for every stone keeps the results consistent.
+!fig p4-powers
 !def bedload | stones and sediment that a river rolls, slides or bounces along its bed
 !def long axis | the longest length of a stone, measured from end to end (also called the a-axis)
 !def Powers' scale of roundness | a chart of six stone shapes, from very angular to well rounded, used to classify a stone by eye
@@ -170,6 +173,7 @@ Hypotheses from the syllabus's examples:
 | 4 | 4.0 | −3 |
 | 5 | 7.0 | +6 |
 To draw the profile, choose a scale (for example 1 cm to 1 m). From the starting point, draw section 1 at 4° above the horizontal with a protractor and 6 cm long, then draw each next section from the end of the last one. Section 4 slopes down: a dip behind a ridge of shingle (a berm). The steepest part, section 3 at 15°, is often where the largest pebbles lie.
+!fig p4-beach-profile
 !def transect | a line along which measurements are taken at regular points, to show how something changes across an area
 !def break of slope | a point where the angle of the ground changes sharply
 !def ranging pole | a striped pole, usually 2 m tall, held upright to mark a point and to sight along
@@ -191,6 +195,7 @@ To draw the profile, choose a scale (for example 1 cm to 1 m). From the starting
 **Groyne method.** Measure from the top of a groyne down to the beach on each side with a metre rule or tape. Material piles up on the **updrift** side, so the beach is higher there. Repeat at several groynes along the beach.
 > West side: 0.4 m from the top of the groyne to the beach. East side: 1.3 m. Difference = 1.3 − 0.4 = 0.9 m | the beach is 0.9 m higher on the west side, so drift runs from west to east
 The prevailing wind direction can be recorded with a compass and a wind vane, and the angle of the swash can be observed and sketched.
+!fig p4-groyne-drift
 !def groyne | a low wall built down a beach, at right angles to the coast, to trap material moved by longshore drift
 !def updrift | the side of a groyne that material comes from; the beach builds up against it
 ## Safety, timing and recording
@@ -315,6 +320,7 @@ Method:
 | Site (distance from centre) | 0 m | 100 m | 200 m | 300 m | 400 m | 500 m |
 | Buildings in CBD use (%) | 100 | 90 | 75 | 60 | 25 | 10 |
 > The edge lies between 300 m and 400 m, where CBD use falls most sharply, from 60% to 25%, and drops below half | a boundary is placed where the change is sharpest, quoting the figures either side
+!fig p4-cbd-edge
 !note A fuller, older method (Murphy and Vance) also counts the upper floors of each block: a block is in the CBD if its floor space in central business use is greater than its ground floor area, and more than half of all its floor space is in central business use.
 !def delimit | to find and mark the boundary of an area such as the CBD
 !def land use survey | recording what each building or plot of land is used for, with a key of categories, usually on a base map
@@ -339,6 +345,7 @@ Secondary sources can be used alongside: a shop's delivery addresses, a school's
 | Distance travelled | 0 to 1 km | 1 to 2 km | 2 to 5 km | 5 to 10 km | over 10 km |
 | Number of shoppers (of 50) | 18 | 14 | 11 | 5 | 2 |
 > Shoppers within 2 km = 18 + 14 = 32. Percentage = 32 ÷ 50 × 100 = 64% | most customers live close by, so this service has a small sphere of influence
+!fig p4-sphere
 !def desire line | a straight line on a map joining where a person starts to where they go
 ## Reliability, fairness and safety
 - Counts and questionnaires at different sites must be done at the same time of day and on the same kind of day, or the comparison is not fair: a town centre at 1 pm is much busier than at 9 am.
@@ -444,6 +451,7 @@ Ask two questions: what kind of data is it, and what should the reader see?
 | plant cover along a transect | kite diagram |
 | values around a cycle (hours, months, compass points) | radial graph |
 | sizes of values at places on a map | proportional symbols |
+!fig p4-choose-graph
 !def independent variable | the variable that is set or chosen, such as distance downstream; it goes on the x-axis
 !def dependent variable | the variable that is measured and may depend on the other, such as velocity; it goes on the y-axis
 ## What makes a good graph
@@ -465,6 +473,7 @@ Many Paper 4 questions give a graph with most of the data already plotted and as
 > 35% of shoppers came by bus: 35 × 3.6 = 126° | measure from a line from the centre to 12 o'clock, clockwise, largest part first
 > 14 of 40 people walked: 14 ÷ 40 × 100 = 35%, then 35 × 3.6 = 126° | turn a count into a percentage first, then into degrees
 **Divided bar.** The whole bar is 100%. Mark each part's length by adding up the percentages as you go (cumulative), so the last part ends exactly at 100.
+!fig p4-pie-chart
 ## Scatter graphs and best-fit lines
 A scatter graph shows whether two sets of data are related: as one changes, does the other?
 - **Positive correlation**: as x increases, y increases (velocity and distance downstream).
@@ -576,6 +585,7 @@ A strong description has three parts:
 > Velocity increases downstream, from 0.12 m/s at site 1 to 0.38 m/s at site 5. Site 4 is an anomaly: velocity falls to 0.22 m/s, below site 3 (0.25 m/s). | trend, then figures with units, then the exception with its figure
 > The velocity goes up and down. | too vague: no trend, no figures, no units
 Useful words: increases steadily, rises sharply, levels off, peaks at, falls to a low of, fluctuates, more than doubles, is three times as high as.
+!fig p4-describe-trend
 ## Averages and spread
 | Measure | How to find it | Best used when |
 | Mean | add all the values, divide by how many there are | the values have no extreme outliers |
@@ -586,6 +596,7 @@ A sample of seven pebbles, long axis in mm: 34, 48, 52, 52, 61, 70, 96.
 > Mean = (34 + 48 + 52 + 52 + 61 + 70 + 96) ÷ 7 = 413 ÷ 7 = 59 mm | the 96 mm pebble pulls the mean above most of the values
 > Median = the 4th of 7 values in order = 52 mm. Mode = 52 mm. Range = 96 − 34 = 62 mm | with an even number of values, the median is halfway between the two middle ones
 Round sensibly, to the accuracy of the data, and keep the unit: 59 mm, not 59.0000 mm.
+!fig p4-averages
 !def mean | the total of the values divided by the number of values
 !def median | the middle value when the values are put in order
 !def mode | the value that occurs most often
@@ -605,6 +616,7 @@ When two sets of data are plotted on a scatter graph, describe the relationship:
 - any **anomalies**, named and with their values
 !warn A correlation does not prove that one thing causes the other. Pedestrian counts and shop numbers may both fall away from the centre because both depend on land values.
 **Why anomalies happen.** Some come from the method (a float caught in weed, a misread scale, a count at a different time). Others are real and local: a tributary joining, a bridge narrowing the channel, a new shopping centre outside the CBD. Say which is more likely, and why.
+!fig p4-scatter-fit
 ## Using geographical knowledge to interpret
 Paper 4 often asks you to "suggest reasons" for a pattern. Link the data to an idea from Papers 1 and 2:
 - velocity increases downstream: a deeper, smoother channel has less friction for each unit of water
@@ -683,6 +695,7 @@ Then support it with evidence: at least two figures from the results (the first 
 Hypothesis: "Velocity increases downstream." Results at sites 1 to 5: 0.15, 0.22, 0.19, 0.31 and 0.40 m/s.
 > The hypothesis is mostly true. Velocity rose from 0.15 m/s at site 1 to 0.40 m/s at site 5, but site 3 is an exception, falling from 0.22 to 0.19 m/s. | decision, two figures with units, the exception with its figures
 > My hypothesis was right because the results show it. | no figures, no exceptions: scores little
+!fig p4-conclusion
 !def conclusion | a judgement on whether the hypothesis is true, partly true or false, supported by evidence from the results
 !exam "Do you agree with the hypothesis? Support your decision with evidence." A typical 3-mark answer: 1 mark for a clear decision and 2 marks for data that backs it. A decision with no data scores 0 on many mark schemes.
 ## Reliability, accuracy and validity
@@ -694,6 +707,7 @@ Hypothesis: "Velocity increases downstream." Results at sites 1 to 5: 0.15, 0.22
 !def accuracy | how close a measurement is to the true value
 !def validity | how far the data and method actually test the hypothesis, so that the conclusion can be trusted
 !key A float used carefully can give reliable results (similar each time) that are not accurate (always faster than the true mean velocity). Reliability and accuracy are different.
+!fig p4-reliable-accurate
 ## Evaluating the method
 An evaluation names a limitation and says how it affected the results. The usual limitations:
 - **Sample size**: too few sites, stones or people to show a clear pattern.

@@ -27,6 +27,7 @@ Worked example: a church stands in square 3427. It is about six tenths of the wa
 - Step 5: put them together, eastings first: **346273**.
 > 346273 | 34 and 6 tenths across, then 27 and 3 tenths up
 If the point lies exactly on a grid line, the tenth is 0: a crossroads on easting 34, three tenths above northing 27, is 340273.
+!fig sk-grid-refs
 !key Imagine a ruler with ten small marks along each side of the square, or use the romer on a protractor. Estimate from the bottom left corner every time.
 !def six-figure grid reference | a reference that locates a point to the nearest tenth of a grid square (100 m on a map with 1 km squares)
 ## Latitude, longitude and co-ordinates
@@ -49,6 +50,7 @@ Compass directions on a map are given from **north at the top**. Between the fou
 | SE | 135° | NW | 315° |
 | SSE | 157.5° | NNW | 337.5° |
 The in-between points name the nearer cardinal point first: NNE is "north-north-east", nearer to north than to north-east.
+!fig sk-compass-16
 !warn "The school is south-east of the church" and "the church is south-east of the school" are opposites. Read which place you are going **from** and which you are going **to**.
 ## Bearings from grid north
 A bearing is more exact than a compass point.
@@ -57,6 +59,7 @@ A bearing is more exact than a compass point.
 - Step 3: measure the angle **clockwise** from north to the line.
 - Step 4: write it with **three figures**: 45° is written 045°.
 Worked example: a line from a farm to a mast makes an angle of 135° clockwise from north. The bearing of the mast from the farm is **135°**, which is south-east. The **back bearing** (from the mast to the farm) is 135° + 180° = **315°**, north-west.
+!fig sk-bearing
 !def bearing | the angle of a direction measured clockwise from north, written as three figures from 000° to 360°
 !def grid north | the direction of the eastings on a map; bearings in the exam are measured from it
 !note Grid north, true north (towards the North Pole) and magnetic north (where a compass points) differ slightly. In the exam, use grid north.
@@ -127,6 +130,7 @@ A scale written as a ratio, such as **1 : 50 000**, means that 1 unit on the map
 | 1 : 100 000 | 1 km | 1 cm | 1 cm × 1 cm |
 Maps also show scale as a **scale line** (a bar marked in kilometres) or as words ("1 cm to 0.5 km").
 To change a map distance to a real distance: real distance = map distance × scale number, then convert the units. On a 1 : 50 000 map, 4 cm × 50 000 = 200 000 cm = 2000 m = 2 km.
+!fig sk-scale
 !def scale | the relationship between a distance on a map and the same distance on the ground
 !def representative fraction | a scale written as a ratio, such as 1 : 50 000, where one unit on the map equals 50 000 of the same units on the ground
 !key 100 cm = 1 m and 1000 m = 1 km, so 100 000 cm = 1 km. Divide centimetres by 100 000 to get kilometres.
@@ -152,6 +156,7 @@ Roads, railways and rivers bend, so a ruler gives too short an answer.
 - Step 3: carry on to the end, marking each bend, then lay the strip along the **scale line** and read off the total.
 A piece of string laid along the route and then straightened along the scale line does the same job.
 Worked example (1 : 50 000): a road measures 9.8 cm along all its bends. 9.8 × 0.5 = **4.9 km**. The straight-line distance between its ends is only 7.0 cm, or 3.5 km.
+!fig sk-winding
 !warn A winding route is always **longer** than the straight-line distance between the same two points. If your answer is shorter, something has gone wrong.
 !def winding distance | the distance along a route that bends, such as a road or river, measured by following its curves
 ## Estimating area
@@ -161,6 +166,7 @@ Area is estimated by **counting grid squares**. On 1 : 50 000 and 1 : 25 000 map
 - Step 3: add them and give the unit: **km²**.
 Worked example: a forest completely fills 6 squares and partly fills 4 more, each about half. Area ≈ 6 + (4 × 0.5) = **8 km²**.
 For a rectangle the area is length × width: a lake 2 km long and 0.5 km wide covers about 1 km².
+!fig sk-area
 !def area | the amount of surface a feature covers, given in square units such as km² or m²
 !exam "Estimate" means use judgement to give a value with a unit. The mark scheme gives a range, so careful counting will fall inside it.
 ## Scale in fieldwork and on sketch maps
@@ -241,6 +247,7 @@ The **contour interval** is the difference in height between one contour and the
 | V or U shapes pointing **downhill** (towards lower numbers) | a **spur** |
 | Close at the bottom, far apart at the top | a **convex** slope |
 | Far apart at the bottom, close at the top | a **concave** slope |
+!fig sk-contour-patterns
 !key In a valley the V points upstream, towards the river's source. A stream in the bottom of the V is the easiest proof.
 !def spur | a ridge of higher land sticking out from a hill, often into a valley; its contours form a V pointing downhill
 ## Describing relief and drainage from a map
@@ -266,6 +273,7 @@ Worked example (1 : 50 000): point A is at 285 m and point B is at 85 m. They ar
 - HE = 2 cm × 500 m = **1000 m**
 - Gradient = 200 ÷ 1000 = 1/5, written **1 : 5**
 A gradient of 1 : 5 is steeper than 1 : 20: the smaller the second number, the steeper the slope.
+!fig sk-gradient
 !def gradient | the steepness of a slope, worked out as vertical interval divided by horizontal equivalent and written as 1 : n
 !def vertical interval | the difference in height between two points
 !def horizontal equivalent | the ground distance between two points, measured on the map
@@ -279,6 +287,7 @@ A **cross-section** is a side view of the land along a straight line between two
 - Step 4: lay the strip along the horizontal axis and plot each mark at its height.
 - Step 5: join the points with a **smooth curve** (land does not have sharp corners) and **label** the features, with a title.
 The vertical scale is usually stretched (**vertical exaggeration**) so that the relief can be seen. Slopes then look steeper than they really are.
+!fig sk-cross-section
 A **transect** is a line along which data is recorded at set intervals: a slope survey, a beach profile, a river cross-section, or a land use transect from the CBD outwards.
 !def cross-section | a side view of the land surface along a line drawn between two points on a map
 !def transect | a line across an area along which measurements or observations are made at regular intervals
@@ -359,6 +368,7 @@ The syllabus lists these types of map. You should be able to read each one and s
 | Sketch map | a simple hand-drawn map of selected features, labelled |
 | Thematic map | one topic (theme) shown over an area, such as land use or rainfall |
 | Topographical map | a detailed map of relief, rivers, settlements, communications and land use, with conventional symbols and a key |
+!fig sk-map-types
 !def thematic map | a map that shows one topic, such as rainfall or land use, over an area
 !def topographical map | a detailed map showing natural and human features, such as relief, rivers, roads and settlements, using symbols explained in a key
 ## Choropleth maps
@@ -501,6 +511,7 @@ These are the syllabus's command words and their meanings, exactly as Cambridge 
 | State | express in clear terms |
 | Suggest | apply knowledge and understanding to situations where there are a range of valid responses in order to make proposals / put forward considerations |
 Phrases such as "How far do you agree ...?" and "To what extent ...?" may also be seen. Treat them like assess or evaluate: weigh both sides and reach a judgement.
+!fig sk-command-ladder
 !def command word | the word at the start of a question that tells you what kind of answer is needed
 ## Doing what the word asks
 Most lost marks come from answering a different question from the one set.
@@ -535,6 +546,7 @@ Within a level, the syllabus's guidance on levels-based marking applies: work th
 !def place-specific detail | facts that belong only to the named example (names, figures, dates), so the answer could not be about anywhere else
 ## Writing a top-level answer
 A long list of simple points stays in Level 1 or low Level 2, however long it is. Quality moves an answer up a level, not quantity.
+!fig sk-levels
 - **Develop** each point: say what happens, then why, then what it leads to.
 - **Be specific**: for a case study, use names, figures and facts that belong only to your example.
 - **Answer the exact question**: if it asks for impacts on people, do not describe causes.

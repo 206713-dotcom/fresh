@@ -292,10 +292,10 @@
           tag(452, 76, 'New flats');
         }
         if (i === 3) {
-          f.rect(110, gy - 4, 420, 6, { fill: C.road, stroke: 'none' }, scene);
-          [[180, C.warm], [260, C.cool], [340, C.clay], [420, C.warm]].forEach(([x, c]) => f.path(`M${x} ${gy - 4}v-7h9l4 -5h8l4 5h4v7Z`, { fill: c, stroke: 'none' }, scene));
-          [540, 566, 592].forEach((x, k) => house(f, x, gy, 22, [C.sand, C.land, '#e8c9a8'][k], scene)); f.rect(560, gy - 64, 26, 34, { fill: C.rock, stroke: C.ink2 }, scene);
-          tag(580, gy - 80, 'New town'); tag(320, gy - 30, 'Commuter traffic');
+          f.rect(296, gy - 4, 236, 6, { fill: C.road, stroke: 'none' }, scene);
+          [[320, C.warm], [380, C.cool], [440, C.clay], [496, C.warm]].forEach(([x, c]) => f.path(`M${x} ${gy - 4}v-7h9l4 -5h8l4 5h4v7Z`, { fill: c, stroke: 'none' }, scene));
+          f.rect(560, gy - 64, 26, 64, { fill: C.rock, stroke: C.ink2 }, scene); [540, 566, 592].forEach((x, k) => house(f, x, gy, 22, [C.sand, C.land, '#e8c9a8'][k], scene));
+          tag(580, gy - 80, 'New town'); tag(420, gy - 30, 'Commuter traffic');
         }
         const hx = s[2], near = hx < 300;
         f.arrow(84, gy + 46, hx - 6, gy + 46, { stroke: near ? C.good : C.bad, 'stroke-width': 1.8 }, dist);

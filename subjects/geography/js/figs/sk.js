@@ -424,7 +424,7 @@
     draw(f) {
       const C = f.C, mx0 = 50, mx1 = 570, my0 = 18, my1 = 212, base = 404, PX_M = 0.1;
       const rivX = y => 330 - 0.15 * (y - 20) + 8 * Math.sin(y / 30);
-      const h = (x, y) => Math.max(0, 22 + (my1 - y) * 0.15 + 280 * Math.exp(-(((x - 180) / 105) ** 2 + ((y - 100) / 78) ** 2)) + 220 * Math.exp(-(((x - 460) / 90) ** 2 + ((y - 96) / 88) ** 2)) - 55 * Math.exp(-(((x - rivX(y)) / 34) ** 2)));
+      const h = (x, y) => Math.max(0, 22 + (my1 - y) * 0.15 + 250 * Math.exp(-(((x - 180) / 105) ** 2 + ((y - 100) / 78) ** 2)) + 220 * Math.exp(-(((x - 460) / 90) ** 2 + ((y - 96) / 88) ** 2)) - 55 * Math.exp(-(((x - rivX(y)) / 34) ** 2)));
       const LV = [50, 100, 150, 200, 250];
       f.rect(mx0, my0, mx1 - mx0, my1 - my0, { fill: '#f3eedd', stroke: C.line, 'stroke-width': 1 });
       contours(h, mx0, my0, mx1, my1, 5, LV).forEach((d, i) => f.path(d, { stroke: C.clay, 'stroke-width': i === 4 ? 1.9 : 1.3 }));
@@ -504,7 +504,7 @@
         f.set(heT, { x: x0 + bw / 2, y: yb + 22 }); f.say(heT, `HE = ${grp(HE)} m`);
         f.set(viT, { x: x0 + bw + 10, y: yb - bh / 2 + 4 }); f.say(viT, VI ? `VI = ${VI} m` : '');
         f.set(loT, { x: x0 - 10, y: yb + 4 }); f.say(loT, `${loName} ${lo} m`);
-        f.set(hiT, { x: x0 + bw, y: yb - bh - 12 }); f.say(hiT, VI ? `${hiName} ${hi} m` : '');
+        f.set(hiT, bh < 34 ? { x: x0 + bw - 8, y: yb - bh - 12, al: 'end' } : { x: x0 + bw, y: yb - bh - 12, al: 'middle' }); f.say(hiT, VI ? `${hiName} ${hi} m` : '');
         const n = VI ? HE / VI : 0, nS = n >= 10 ? String(Math.round(n)) : dp(n, 1);
         f.say(grT, VI ? `Gradient 1 : ${nS}` : 'Flat');
         f.out(VI ? `VI = ${hi} − ${lo} = <b>${VI} m</b>. HE = ${dp(cm, 1)} cm × 500 m = <b>${grp(HE)} m</b>. Gradient = ${VI} ÷ ${grp(HE)}, written <b>1 : ${nS}</b>: a rise of 1 m for every ${nS} m along the ground. The smaller the second number, the steeper the slope.`
@@ -538,7 +538,14 @@
       [1000, 1200, 1400, 1600].forEach(v => { for (let x = x0; x < x1; x += 1) if (rain(x, 314) < v) { f.text(x, 318, String(v), { cls: 'sm b halo', al: 'middle', fill: C.cool }, L[1]); break; } });
       // 2 dot
       const R = f.rand(11), nDots = [5, 30, 10, 3, 18, 2];
-      D.forEach((p, i) => { let c = 0, tries = 0; while (c < nDots[i] && tries++ < 2000) { const x = x0 + R() * (x1 - x0), y = y0 + R() * (y1 - y0); if (inPoly(x, y, p) && Math.hypot(x - TC[0], y - TC[1]) > (i === 1 || i === 4 ? 0 : 0)) { const near = i === 1 || i === 4 ? Math.hypot(x - TC[0], y - TC[1]) < 120 || R() < 0.3 : true; if (!near) continue; f.circle(x, y, 2.6, { fill: C.ink, stroke: 'none' }, L[2]); c++; } } });
+      D.forEach((p, i) => {
+        let c = 0, tries = 0;
+        while (c < nDots[i] && tries++ < 3000) {
+          const x = x0 + 6 + R() * (x1 - x0 - 12), y = y0 + 6 + R() * (y1 - y0 - 12);
+          if (!inPoly(x, y, p) || ((i === 1 || i === 4) && Math.hypot(x - TC[0], y - TC[1]) > 120 && R() > 0.3)) continue;
+          f.circle(x, y, 2.6, { fill: C.ink, stroke: 'none' }, L[2]); c++;
+        }
+      });
       // 3 proportional symbols
       [[TC[0] - 6, TC[1] - 40, 96], [300, 230, 58], [120, 120, 40], [370, 90, 25], [90, 290, 18], [390, 290, 12]].forEach(([x, y, v]) => {
         f.circle(x, y, 3.2 * Math.sqrt(v), { fill: 'rgba(200,85,61,.5)', stroke: C.warm, 'stroke-width': 1.4 }, L[3]);
@@ -610,8 +617,8 @@
       const total = rain.reduce((a, b) => a + b, 0);
       f.path(`M${X(5) - 16} ${yb + 26}v6H${X(8) + 16}v-6`, { stroke: C.ink2, 'stroke-width': 1.2 });
       f.path(`M${X(0) - 16} ${yb + 26}v6H${X(2) + 16}v-6`, { stroke: C.ink2, 'stroke-width': 1.2 });
-      f.label((X(5) + X(8)) / 2, yb + 34, 'Wet season', { dot: false, at: [(X(5) + X(8)) / 2, yb + 36], d: 'June to September, each month over 180 mm, peaking at 310 mm in July.' });
-      f.label((X(0) + X(2)) / 2, yb + 34, 'Dry season', { dot: false, at: [(X(0) + X(2)) / 2, yb + 36], d: 'January to March, each month 40 mm or less.' });
+      f.label((X(5) + X(8)) / 2, yb + 34, 'Wet season', { dot: false, d: 'June to September, each month over 180 mm, peaking at 310 mm in July.' });
+      f.label((X(0) + X(2)) / 2, yb + 34, 'Dry season', { dot: false, d: 'January to March, each month 40 mm or less.' });
       f.label(X(1), RY(rain[1]), 'Rainfall', { at: [X(1), 250], d: `monthly rainfall in mm, read on the left-hand axis. Added together, the 12 bars give the total annual rainfall: ${grp(total)} mm.` });
       f.label(X(10), TY(temp[10]), 'Temperature', { at: [X(10), 252], d: 'mean monthly temperature in °C, read on the right-hand axis.' });
       f.label(X(4), TY(30), 'Hottest month', { at: [X(4) + 44, 92], al: 'start', d: 'May, 30 °C. Annual temperature range = highest − lowest monthly mean = 30 − 18 = 12 °C.' });
@@ -737,9 +744,8 @@
         f.drag(g, { label: 'Pebble ' + (i + 1), on: (x, y) => { d.v = f.clamp(Math.round((yb - y) / U), 1, 20); upd(); }, key: (dx, dy) => { d.v = f.clamp(d.v - dy, 1, 20); upd(); } });
         return d;
       });
-      const px = 400, rowsY = [70, 104, 138, 172, 206, 240];
-      const NAMES2 = ['Mean', 'Median', 'Mode', 'Range', 'Lower quartile', 'Upper quartile'], vals = NAMES2.map((n, i) => { f.text(px, rowsY[i], n, { cls: 'sm', al: 'start', fill: [C.cool, C.warm, null, null, C.ink3, C.ink3][i] || C.ink2 }); return f.text(620, rowsY[i], '', { cls: 'b', al: 'end' }); });
-      const iqrT = f.text(px, 282, '', { cls: 'sm b', al: 'start' });
+      const px = 400, rowsY = [66, 100, 134, 168, 202, 236, 270];
+      const NAMES2 = ['Mean', 'Median', 'Mode', 'Range', 'Lower quartile', 'Upper quartile', 'IQR'], vals = NAMES2.map((n, i) => { f.text(px, rowsY[i], n, { cls: 'sm', al: 'start', fill: [C.cool, C.warm, C.ink2, C.ink2, C.ink3, C.ink3, C.ink2][i] }); return f.text(620, rowsY[i], '', { cls: 'b', al: 'end' }); });
       const q = (s, p) => { const i = Math.floor(p), fr = p - i; return i >= s.length ? s[s.length - 1] : s[i - 1] + fr * (s[i] - s[i - 1]); };
       function upd() {
         const s = dots.map(d => d.v).sort((a, b) => a - b), n = s.length, sum = s.reduce((a, b) => a + b, 0), mean = sum / n, med = s[(n - 1) / 2];
@@ -755,9 +761,8 @@
         const over = order[order.length - 1].y - (yb + 4); if (over > 0) order.forEach(o => { o.y -= over; });
         order.forEach(o => { f.line(268, Y(o.it[0]), 282, o.y, { stroke: o.it[2], 'stroke-width': 1 }, tags); f.text(286, o.y + 4, o.it[1], { cls: 'sm b halo', al: 'start', fill: o.it[2] }, tags); });
         const showMode = top === 1 ? 'none' : modes.length > 2 ? 'several' : modes.join(' and ');
-        [dp(mean, 1) + ' cm', dp(med, 1) + ' cm', showMode === 'none' || showMode === 'several' ? showMode : showMode + ' cm', (s[n - 1] - s[0]) + ' cm', dp(lq, 2) + ' cm', dp(uq, 2) + ' cm'].forEach((t, i) => f.say(vals[i], t));
-        f.say(iqrT, `Interquartile range ${dp(uq - lq, 2)} cm`);
-        f.out(`In order: ${s.join(', ')}. Mean = ${sum} ÷ ${n} = <b>${dp(mean, 1)} cm</b>. Median = the fifth value = <b>${med} cm</b>. Range = ${s[n - 1]} − ${s[0]} = <b>${s[n - 1] - s[0]} cm</b>.${Math.abs(mean - med) >= 1.5 ? ' An extreme value pulls the <b>mean</b> away, while the <b>median</b> hardly moves.' : ''}`);
+        [dp(mean, 1) + ' cm', dp(med, 1) + ' cm', showMode === 'none' || showMode === 'several' ? showMode : showMode + ' cm', (s[n - 1] - s[0]) + ' cm', dp(lq, 2) + ' cm', dp(uq, 2) + ' cm', dp(uq - lq, 2) + ' cm'].forEach((t, i) => f.say(vals[i], t));
+        f.out(`In order: ${s.join(', ')}. Mean = ${sum} ÷ ${n} = <b>${dp(mean, 1)} cm</b>. Median = the fifth value = <b>${med} cm</b>. Range = ${s[n - 1]} − ${s[0]} = <b>${s[n - 1] - s[0]} cm</b>. Interquartile range = ${dp(uq, 2)} − ${dp(lq, 2)} = <b>${dp(uq - lq, 2)} cm</b>.${Math.abs(mean - med) >= 1.5 ? ' An extreme value pulls the <b>mean</b> away, while the <b>median</b> hardly moves.' : ''}`);
       }
       upd();
     }
@@ -1056,14 +1061,15 @@
       const BAND = ['#e8e6df', '#f3dfc0', '#f3dfc0', '#f3dfc0', '#d7e7cf', '#d7e7cf', '#bfd9d6', '#bfd9d6'];
       for (let m = 0; m <= 7; m++) { f.rect(x0 + m * cw, sy, cw - 3, 30, { fill: BAND[m], stroke: 'none' }); f.text(x0 + m * cw + (cw - 3) / 2, sy + 21, String(m), { cls: 'b', al: 'middle' }); }
       f.text(x0 + 2 * cw + 31, sy - 10, 'Level 1', { cls: 'sm b', al: 'middle', fill: '#a85d00' });
-      f.text(x0 + 4.5 * cw + 31 - 32, sy - 10, 'Level 2', { cls: 'sm b', al: 'middle', fill: C.moss });
-      f.text(x0 + 6.5 * cw + 31 - 32, sy - 10, 'Level 3', { cls: 'sm b', al: 'middle', fill: C.teal });
+      f.text(x0 + 5 * cw - 1.5, sy - 10, 'Level 2', { cls: 'sm b', al: 'middle', fill: C.moss });
+      f.text(x0 + 7 * cw - 1.5, sy - 10, 'Level 3', { cls: 'sm b', al: 'middle', fill: C.teal });
       f.text(x0 + 31, sy - 10, 'Marks', { cls: 'sm mute', al: 'middle' });
       const mark = f.path('', { fill: C.ink, stroke: 'none' });
       const res = f.text(320, 150, '', { cls: 'lg b', al: 'middle' });
       f.text(20, 205, 'Simple', { cls: 'sm mute', al: 'start' }); f.text(20, 255, 'Developed', { cls: 'sm mute', al: 'start' });
       const blocks = f.g();
-      const chip1 = f.text(130, 308, '', { cls: 'sm b', al: 'start' }), chip2 = f.text(380, 308, '', { cls: 'sm b', al: 'start' });
+      f.text(130, 286, 'Developed = point, why, result', { cls: 'sm mute', al: 'start' });
+      const chip1 = f.text(20, 318, '', { cls: 'sm b', al: 'start' }), chip2 = f.text(380, 318, '', { cls: 'sm b', al: 'start' });
       const sS = f.slider({ l: 'Simple points', min: 0, max: 8, step: 1, v: 6, on: upd });
       const sD = f.slider({ l: 'Developed points', min: 0, max: 4, step: 1, v: 0, on: upd });
       const cP = f.choice({ l: 'Place-specific detail', o: ['No', 'Yes'], v: 0, on: upd });
@@ -1082,13 +1088,13 @@
         const mx = x0 + m * cw + (cw - 3) / 2; f.set(mark, { d: `M${mx} ${sy + 34}l-8 12h16z` });
         f.say(res, lv ? `Level ${lv}, about ${m} mark${m > 1 ? 's' : ''}` : '0 marks');
         f.clear(blocks);
-        for (let i = 0; i < s; i++) { f.rect(130 + i * 46, 190, 38, 22, { fill: '#e8e6df', stroke: C.ink3, 'stroke-width': 1 }, blocks); f.text(149 + i * 46, 206, 'point', { cls: 'sm', al: 'middle' }, blocks); }
+        for (let i = 0; i < s; i++) f.rect(130 + i * 46, 192, 38, 20, { fill: '#e8e6df', stroke: C.ink3, 'stroke-width': 1 }, blocks);
         for (let i = 0; i < d; i++) {
-          const bx = 130 + i * 118;
-          ['point', 'why', 'so'].forEach((w, k) => { f.rect(bx + k * 34, 240, 30, 22, { fill: k ? '#d7e7cf' : '#bfd9d6', stroke: C.ink3, 'stroke-width': 1 }, blocks); f.text(bx + k * 34 + 15, 256, w, { cls: 'sm', al: 'middle' }, blocks); });
+          const bx = 130 + i * 112;
+          [0, 1, 2].forEach(k => { f.rect(bx + k * 34, 242, 26, 20, { fill: k ? '#d7e7cf' : '#bfd9d6', stroke: C.ink3, 'stroke-width': 1 }, blocks); if (k) f.line(bx + k * 34 - 7, 252, bx + k * 34 - 1, 252, { stroke: C.ink3, 'stroke-width': 1.4 }, blocks); });
         }
-        f.say(chip1, p ? '✓ Place-specific detail' : '✗ No place-specific detail'); f.set(chip1, { fill: p ? C.good : C.ink3 });
-        f.say(chip2, j ? '✓ Judgement' : '✗ No judgement'); f.set(chip2, { fill: j ? C.good : C.ink3 });
+        f.say(chip1, 'Place-specific detail: ' + (p ? 'yes' : 'no')); f.set(chip1, { fill: p ? C.good : C.ink3 });
+        f.say(chip2, 'Judgement: ' + (j ? 'yes' : 'no')); f.set(chip2, { fill: j ? C.good : C.ink3 });
         f.out(r[1]);
       }
       upd();

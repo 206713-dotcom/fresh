@@ -16,6 +16,7 @@ Cambridge sets out seven stages for any investigation, in coursework or in Paper
 !def enquiry | an investigation that follows a set route from a question to a conclusion, using data as evidence
 !def objective | a specific step the enquiry must complete, such as deciding which data is relevant and how to collect it
 !key An enquiry is a loop: the evaluation at stage 7 often suggests a new hypothesis, which starts the route again.
+!fig p4-route-enquiry
 
 ## Aims, hypotheses and guiding questions
 An **aim** is the general purpose: "To investigate how the river changes downstream." It says what the enquiry is about, but it cannot be tested on its own.
@@ -40,6 +41,7 @@ A good hypothesis has four things.
 > Weak: do tourists like the National Park? | a question, and "like" is not defined
 > Better: most visitors to the National Park rate its footpaths as good or very good. | a statement that a rating scale in a questionnaire can test
 The syllabus gives this example of a hypothesis built on a concept: "The CBD has better waste collection compared with the suburbs." It compares two named areas, and waste collection can be observed and counted.
+!fig p4-hypothesis-check
 !def variable | a feature that changes and can be measured or counted, such as width, depth, pebble size or traffic flow
 !warn A hypothesis that cannot be wrong is useless. "Some people shop in the town centre" will always be accepted, so it tests nothing.
 
@@ -157,6 +159,7 @@ A survey of 50 shoppers is planned in a town whose population is 20% under 18, 5
 - 18 to 64: 50 ÷ 100 × 50 = **25 people**
 - 65 and over: 30 ÷ 100 × 50 = **15 people**
 Check: 10 + 25 + 15 = 50.
+!fig p4-sampling
 ### Worked example: systematic sampling along a transect
 A beach is 60 m from the low-water mark to the cliff. Readings every 10 m, with a site at each end, give sites at 0, 10, 20, 30, 40, 50 and 60 m: **seven sites**. Interval = 60 ÷ (7 − 1) = 10 m.
 
@@ -190,6 +193,7 @@ A **risk assessment** lists each **hazard** (anything that could cause harm), ho
 | Members of the public | an unfriendly response | work in pairs, carry identification, be polite, stay in public places |
 | Polluted water | infection through cuts | cover cuts, wear gloves, wash hands before eating |
 The syllabus says fieldwork is not meant to be done alone: if it cannot be avoided, the student must be accompanied by an adult. Always tell someone where you are going, carry a phone, and get permission before entering private land.
+!fig p4-risk-matrix
 !def risk assessment | a written plan that identifies hazards, judges how likely and serious the harm could be, and sets out how to reduce it
 
 ## How Paper 4 asks it
@@ -282,6 +286,7 @@ An **interview** is a longer conversation with one person or a few, usually some
 | Multiple choice | How did you travel here? Car / Bus / Walk / Cycle / Other | easy to tally and graph | must offer every likely answer, so add "Other" |
 | Rating scale | Rate the cleanliness of the beach from 1 (very poor) to 5 (very good) | turns an opinion into a number | people may pick the middle |
 | Open | Why did you choose to shop here today? | detailed and sometimes unexpected answers | slow to record and hard to group |
+!fig p4-questionnaire-sheet
 !def closed question | a question with a fixed set of answers to choose from, such as yes or no, or tick boxes
 !def open question | a question that lets the respondent answer in their own words
 !def rating scale | a set of numbered choices, such as 1 to 5, used to turn an opinion into a score
@@ -297,6 +302,7 @@ Every question should be:
 > Poor: How often do you come here? | vague: "often" means different things to different people
 > Better: How often do you visit this shopping centre? Every day / Once a week / Once a month / Less often | categories make the answers comparable
 **Number of questions.** About six to ten. People in the street will give two or three minutes, not ten. Every question must help to test a hypothesis; drop any that do not.
+!fig p4-question-judge
 !def leading question | a question worded so that it pushes the respondent towards one answer
 
 ## Carrying it out: location, sampling and the pilot
@@ -405,6 +411,7 @@ A **field sketch** is a simple line drawing of a view, made in the field. It is 
 4. Add **labels** and **annotations**.
 5. Add a title, the location (place name or grid reference), the direction you were facing, and the date and time.
 A **label** names a feature: "river cliff". An **annotation** adds a description or explanation: "river cliff 2 m high, undercut by erosion on the outside of the bend".
+!fig p4-field-sketch
 !def field sketch | a simple, labelled line drawing of a view made in the field, showing the features that matter for the enquiry
 !def label | a word or short phrase that names a feature
 !def annotation | a note that describes or explains a feature, such as its size, how it formed or what is happening there
@@ -416,6 +423,7 @@ A photograph records everything in view, quickly and exactly. To make it useful 
 - take the same view at each site, or at the same place at different times: **repeat photography** shows change, such as a beach before and after a storm;
 - **annotate** it afterwards, adding labels and explanations around the edge;
 - ask permission before photographing people, and avoid faces where possible.
+!fig p4-photo
 !def annotated photograph | a photograph with labels and notes added to describe and explain what it shows
 
 ## Sketch or photograph?
@@ -529,6 +537,7 @@ Instructions: count every pedestrian who crosses the line between the lamp post 
 | 8 to 10 | IIII IIII I | 11 |
 | Whole count | | 60 |
 Traffic sheets split the count into columns by vehicle type: cars, buses, lorries and vans, motorbikes, bicycles.
+!fig p4-ped-count
 !def tally counter | a hand-held clicker that adds one each time it is pressed, used to count people or vehicles
 !def recording sheet | a sheet designed before fieldwork so data is recorded the same way at every site, with the time, date, location and recorder's name
 
@@ -569,6 +578,7 @@ Three counts at one site gave 42, 51 and 48. Mean = (42 + 51 + 48) ÷ 3 = 141 ÷
 | Counts through the day at one site | line graph |
 **Limitations**: one day may not be typical; the weather; unusual events; people or vehicles missed at busy times; people passing more than once; groups not starting at exactly the same moment.
 **Improvements**: repeat on several days, including a weekday and the weekend; two counters at busy sites; more sites, closer together; longer counts.
+!fig p4-flow-line
 !def flow line map | a map where lines along routes show movement, with the width of each line proportional to the amount of flow
 !exam Paper 4 often shows a recording sheet and asks what is missing (time, date, location, recorder), why counts must be made at the same time, or asks you to complete a graph of the counts. Use the figures and their units: "pedestrians per 10 minutes".
 >>>
@@ -659,6 +669,7 @@ A **bi-polar survey** puts two opposite descriptions at the two ends of a scale 
 | buildings in poor repair | buildings in good repair | +2 |
 | Total | | +3 |
 Site A: (+2) + (-1) + (+3) + (-2) + (-1) + (+2) = **+3**, out of a possible +18. Some surveys use a scale of 1 to 5 instead; the method is the same.
+!fig p4-bipolar
 !def bi-polar survey | a survey that scores each criterion on a scale between two opposite descriptions, such as very noisy and very quiet
 !warn Keep the positive description on the same side for every criterion, or the scores cannot be added.
 ### Worked example: comparing sites
@@ -693,6 +704,7 @@ A land use survey records what each building or plot of land is used for. It is 
 **Method**: walk the street with a **base map** showing each building; record the code for the **ground floor** of every building on both sides of the street (upper floors can be recorded separately); afterwards colour the map using a key. Record the date, the streets covered and the recorder's name.
 ### Worked example
 Of 40 ground-floor units on a street, 18 are shops: 18 ÷ 40 × 100 = **45%** retail. If 4 are vacant: 4 ÷ 40 × 100 = **10%** vacant.
+!fig p4-land-use
 !def land use | what a building or area of land is used for, such as housing, shops, offices or open space
 !def land use survey | recording the use of each building or plot, using set categories and a key on a base map
 

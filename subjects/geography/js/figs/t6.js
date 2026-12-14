@@ -97,7 +97,7 @@
         ['Contraception', 0.72, '<b>Contraception</b> and family planning let couples choose how many children to have.'],
         ['Fewer baby deaths', 0.8, 'With lower <b>infant mortality</b>, parents no longer have extra children in case some die.'],
         ['City living', 0.86, 'In cities children cost more to raise and are not needed to work on farms.'],
-        ['Pensions', 0.9, '<b>Pensions</b> replace children as support in old age.']
+        ['Pensions', 0.82, '<b>Pensions</b> replace children as support in old age.']
       ];
       const on = F.map(() => false), rows = [];
       F.forEach((x, i) => {
@@ -128,7 +128,7 @@
         f.say(num, f.fx(v, 1));
         kids.forEach((k, i) => k.setAttribute('opacity', Math.max(0.12, Math.min(1, v - i)).toFixed(2)));
         const why = last >= 0 ? (on[last] ? F[last][2] + ' ' : '') : '';
-        f.out(`${why}Fertility rate: <b>${f.fx(v, 1)} children per woman</b> (model). ${v > 2.15 ? 'That is above replacement level, so the population will keep growing.' : 'That is about <b>replacement level</b>: each generation just replaces itself.'}${last < 0 && !on.some(Boolean) ? ' Tap a change to switch it on.' : ''}`);
+        f.out(`${why}Fertility rate: <b>${f.fx(v, 1)} children per woman</b> (model). ${v > 2.3 ? 'That is above replacement level, so the population will keep growing.' : v >= 1.95 ? 'That is about <b>replacement level</b>: each generation just replaces itself.' : 'That is below <b>replacement level</b>, so in the long run the population falls without immigration.'}${last < 0 && !on.some(Boolean) ? ' Tap a change to switch it on.' : ''}`);
       }
       upd(-1);
     }

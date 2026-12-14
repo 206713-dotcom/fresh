@@ -548,8 +548,8 @@
       f.rect(0, 0, f.W, f.H, { fill: C.sky, stroke: 'none' });
       f.rect(0, 300, f.W, 60, { fill: C.sea, stroke: 'none' });
       f.path('M0 300 Q40 294 80 300 T160 300 T240 300 T320 300 T400 300 T480 300 T560 300 T640 300', { stroke: C.water2, 'stroke-width': 1.4 });
-      const TOP = [[30, 254], [36, 232]]; for (let x = 46, k = 0; x <= 286; x += 16, k++) TOP.push([x, 232 - 160 * Math.pow((x - 30) / 260, 1.4) - (k % 2 ? 0 : 9)]); TOP.push([292, 64]);
-      const side = m => { const P = TOP.map(p => [m ? 640 - p[0] : p[0], p[1]]); const E = [[294, 90], [298, 180], [304, 268]].map(p => [m ? 640 - p[0] : p[0], p[1]]); return f.smooth(P.concat(E)) + `L${m ? 610 : 30} 266Z`; };
+      const TOP = [[30, 254], [36, 232]]; for (let x = 46, k = 0; x <= 286; x += 16, k++) TOP.push([x, 232 - 160 * Math.pow((x - 30) / 260, 1.4) - (k % 2 ? 0 : 9)]); TOP.push([284, 66]);
+      const side = m => { const P = TOP.map(p => [m ? 640 - p[0] : p[0], p[1]]); const E = [[296, 80], [298, 180], [304, 268]].map(p => [m ? 640 - p[0] : p[0], p[1]]); return f.smooth(P.concat(E)) + `L${m ? 610 : 30} 266Z`; };
       [0, 1].forEach(m => f.path(side(m), { fill: C.cloud, stroke: C.grey, 'stroke-width': 1.2 }));
       [[250, 272], [270, 272], [366, 272], [386, 272], [160, 262], [450, 262]].forEach(([x, y]) => f.path(`M${x} ${y}l-6 20M${x + 9} ${y}l-6 20`, { stroke: C.cool, 'stroke-width': 1.2 }));
       [[260, 250], [380, 250]].forEach(([x]) => f.arrow(x, 250, x, 96, { stroke: C.warm, 'stroke-width': 2 }));
@@ -663,10 +663,10 @@
       [600, 622].forEach(x => house(f, x, along(GR, x), 1));
       f.label(330, 226, 'Prop roots', { at: [214, 300], al: 'end', d: 'tangled roots slow waves and storm surges, protecting the coast from erosion and flooding.' });
       f.label(470, 199, 'Trapped mud', { at: [470, 300], al: 'middle', d: 'the roots trap sediment, building up the land and reducing erosion.' });
-      f.label(420, 196, 'Fish nursery', { at: [600, 248], al: 'end', d: 'young fish and shellfish shelter among the roots, supporting local fishing.' });
+      f.label(420, 196, 'Fish nursery', { at: [600, 262], al: 'end', d: 'young fish and shellfish shelter among the roots, supporting local fishing.' });
       f.label(372, 92, 'Carbon store', { at: [250, 40], al: 'end', d: 'mangroves store large amounts of carbon in their wood and the mud.' });
       f.label(512, 132, 'Wood and food', { at: [630, 40], al: 'end', d: 'they provide timber, fuelwood and food for local people.' });
-      f.label(610, 150, 'Coast protected', { at: [630, 112], al: 'end', d: 'smaller waves reach the land behind, so homes are safer from waves and storm surges.' });
+      f.label(610, 150, 'Coast protected', { at: [632, 210], al: 'end', d: 'smaller waves reach the land behind, so homes are safer from waves and storm surges.' });
     }
   });
 })(window.GeoFig);
