@@ -28,7 +28,7 @@ GEO.cases['volcano-pinatubo-1991'] = {
       { t: '<b>Evacuation:</b> the USGS says forecasting and evacuation saved more than 5,000 lives, and warnings, with the smaller eruptions before 15 June, saved nearly all the Aeta people living on the volcano.', s: [1, 9, 10] },
       { t: '<b>Clark Air Base:</b> more than 15,000 American service personnel and their families were evacuated from the US Clark Air Base, near the volcano, before the eruption of 15 June (USGS). Ash later heavily damaged Clark and the Subic Bay naval base.', s: [18, 0] },
       { t: '<b>Camps and homelessness:</b> hundreds of thousands of people became homeless. Disease spread in crowded evacuation camps and caused further deaths.', s: [7] },
-      { t: '<b>Long term:</b> some people were displaced for good; by 2014 others had returned and built new homes on top of the lahar deposits.', s: [10] },
+      { t: '<b>Long term:</b> some people were displaced for good; others later returned and built new homes on top of the lahar deposits.', s: [10] },
       { t: '<b>Evaluation:</b> the forecast and evacuation were a success for people near the volcano, but they did not protect people from roofs collapsing under wet ash or from lahars that went on for years, so poor lowland farming towns such as Bacolor suffered long after the eruption.', s: [1, 7, 14] }
     ] },
     { h: 'The strategies and techniques used to manage the impacts of volcanic eruptions', items: [
@@ -83,5 +83,5 @@ GEO.cases['volcano-pinatubo-1991'] = {
     { t: 'USGS Fact Sheet 115-97 (Mount Pinatubo)', org: 'USGS', url: 'https://pubs.usgs.gov/fs/1997/fs115-97', date: '1997' },
     { t: 'Can Pampanga’s last defense against lahar match severe rains?', org: 'Philippine Daily Inquirer', url: 'https://newsinfo.inquirer.net/610257/can-pampangas-last-defense-against-lahar-match-severe-rains', date: '2015' }
   ],
-  checked: ''
+  checked: 'Checked 2026-12-14: 26 claims checked; deaths 722 (NOAA) to 847 (USGS), lives saved more than 5,000 (20,000 unsupported), SO2 15 Mt and cooling about 0.6 °C (NASA), Clark evacuation more than 15,000 (USGS), megadike over 50 km (53 km in 2015; 56 km and the 2002 damage unsupported, so removed), and the megadike now described as built to protect San Fernando, not as having protected it.'
 };

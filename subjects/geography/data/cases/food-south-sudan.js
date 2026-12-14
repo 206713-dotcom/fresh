@@ -4,7 +4,7 @@ GEO.cases['food-south-sudan'] = {
     { k: 'People in crisis or worse', v: '7.8 million people (56% of the population) in IPC Phase 3 or above, April–July 2026', s: [0, 1] },
     { k: 'Catastrophe (IPC Phase 5)', v: 'About 73,000 people in April–July 2026; projected to rise to 111,000 in the 2027 lean season', s: [0, 2] },
     { k: 'Latest projection', v: '8.7 million people (58% of the population analysed) in crisis or worse in the 2027 lean season (IPC analysis, as reported by AP in December 2026)', s: [2] },
-    { k: 'Famine risk', v: 'Eight areas in five counties (Akobo, Uror, Nyirol, Luakpiny/Nasir and Ulang) at risk of famine, December 2026', s: [2, 3] },
+    { k: 'Famine risk', v: 'Eight areas in five counties (Akobo, Uror, Nyirol, Luakpiny/Nasir and Ulang) at risk of famine, December 2026', s: [2] },
     { k: 'Child malnutrition', v: 'About 2.2 million children under five acutely malnourished, nearly 700,000 of them at risk of severe malnutrition (April 2026 analysis)', s: [0, 1] },
     { k: 'Cereal deficit', v: 'About 350,000 tonnes in the 2025 marketing year, about 25% less than the 2020–2024 average deficit (FAO GIEWS)', s: [12] },
     { k: 'Dependence on farming', v: 'Up to 95% of people depend on farming, fishing or herding for food and income (FAO)', s: [17] },
@@ -25,8 +25,8 @@ GEO.cases['food-south-sudan'] = {
     {
       h: 'Causes of food insecurity',
       items: [
-        { t: '<b>Conflict:</b> insecurity in Jonglei and Upper Nile disrupted food deliveries, and FEWS NET reported a credible risk of famine in Akobo, Nyirol, Nasir and Ulang in 2026.', s: [4, 5] },
-        { t: '<b>Displacement from Sudan’s war:</b> WFP says over 1 million people have fled to South Sudan since Sudan’s war began, most arriving in Upper Nile, adding to demand for food.', s: [5] },
+        { t: '<b>Conflict:</b> insecurity in Jonglei and Upper Nile disrupted food deliveries, and FEWS NET reported a credible risk of famine in Akobo, Nyirol, Nasir and Ulang in 2026.', s: [4, 0] },
+        { t: '<b>Displacement from Sudan’s war:</b> WFP says over 1 million people have fled to South Sudan since Sudan’s war began, adding to demand for food.', s: [5] },
         { t: '<b>High prices:</b> FAO GIEWS reported that in March 2025 prices of maize, sorghum and imported wheat were at near-record to record levels, three to five times their values a year earlier, so poor families could not afford food.', s: [12] },
         { t: '<b>Prices stay high:</b> FAO reported Juba sorghum prices firm at record levels between March and June 2026, mainly because of economic problems and high fuel prices.', s: [6] },
         { t: '<b>Floods:</b> by 31 October 2025 Jonglei and Unity states had nearly 87% of the people affected by floods, and by 13 November nearly 375,600 people had been displaced.', s: [11, 3] },

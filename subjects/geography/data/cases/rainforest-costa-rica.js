@@ -1,7 +1,7 @@
 // Case study: the rainforests of Costa Rica, 1980s to today (3.4.4 A tropical rainforest)
 GEO.cases['rainforest-costa-rica'] = {
   facts: [
-    { k: 'Country', v: 'Costa Rica, Central America (MIC); land area about 5.1 million hectares', s: [5] },
+    { k: 'Country', v: 'Costa Rica, Central America (MIC)', s: [5] },
     { k: 'Forest cover, 1950', v: 'about 64% of the country (MINA-SINAC data)', s: [15] },
     { k: 'Lowest forest cover', v: 'about 21–25% in the late 1980s (estimates differ: FAO gives a low of about 21% and says studies disagree; MINA-SINAC data give 25% in 1987)', s: [2, 15] },
     { k: 'Forest cover today', v: 'more than half of the country: about 52% in the 2013–14 national forest inventory, over 53% (UNEP, 2019)', s: [3, 5, 15] },
@@ -9,7 +9,7 @@ GEO.cases['rainforest-costa-rica'] = {
     { k: 'Payments for environmental services (PSA)', v: 'began in 1997, run by FONAFIFO under the Forest Law 7575 of 1996', s: [0, 1] },
     { k: 'Land under PSA contracts', v: 'about 1.16 million (IDB) to over 1.3 million hectares (UNFCCC) in total, with about US$524–565 million paid (estimates differ)', s: [0, 1] },
     { k: 'Target', v: 'forest cover of 60% (National Decarbonization Plan, 2019; UNFCCC gives the date as 2030, UNEP as 2050)', s: [17, 19] },
-    { k: 'Biodiversity', v: 'an estimated 5–6% of the world’s known species', s: [12] }
+    { k: 'Biodiversity', v: 'an estimated 5–6% of the world’s known species (BIOFIN; another BIOFIN page gives 4–5% of estimated species)', s: [12] }
   ],
   parts: [
     { h: 'Threats to the tropical rainforest ecosystem', items: [
@@ -79,5 +79,5 @@ GEO.cases['rainforest-costa-rica'] = {
     { t: 'Reforestation through subsidization: bringing back Costa Rica’s forests one farm at a time', org: 'The Tico Times', url: 'https://ticotimes.net/2018/10/24/reforestation-through-subsidization-bringing-back-costa-ricas-forests-one-farm-at-a-time', date: '2018-10' },
     { t: 'Costa Rica: the living Eden designing a template for a cleaner, carbon-free world', org: 'UNEP', url: 'https://www.unep.org/news-and-stories/story/costa-rica-living-eden-designing-template-cleaner-carbon-free-world', date: '2019-09' }
   ],
-  checked: ''
+  checked: 'Checked 2026-12-14: 30 claims checked; corrected 1950 and lowest forest cover (64%; 21–25% in the late 1980s), replaced the unsourced 75.7% PSA fall with the State of the Nation figure (about 83% in 2021), gave the 60% target’s disputed date (2030 or 2050), removed the 1997–2004 US$200m/460,000 ha claim, the land area and US$5.5bn travel exports, fixed two source titles and re-pointed the fuel-tax claim.'
 };
