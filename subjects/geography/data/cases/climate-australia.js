@@ -14,11 +14,11 @@ GEO.cases['climate-australia'] = {
     { h: 'The impacts of climate change', items: [
       { t: '<b>Heat:</b> Australia, an HIC, has warmed by 1.51 °C since 1910, most of it since 1950, and eight of its nine warmest years on record have come since 2013 (CSIRO and the Bureau of Meteorology, 2024).', s: [0, 1] },
       { t: '<b>Fire weather:</b> the State of the Climate 2024 report found more dangerous fire weather, more marine heatwaves and rising sea levels around Australia.', s: [1] },
-      { t: '<b>Black Summer, 2019–20:</b> bushfires killed 33 people directly and destroyed about 3,000 homes. Estimates of the area burnt range from about 19 to 24 million hectares, mostly in New South Wales and Victoria.', s: [4, 7] },
+      { t: '<b>Black Summer, 2019–20:</b> bushfires killed 33 people directly and destroyed about 3,000 homes. Estimates of the area burnt range from about 19 to 24 million hectares.', s: [4, 7] },
       { t: '<b>Wildlife:</b> studies commissioned by WWF estimated that nearly 3 billion mammals, reptiles, birds and frogs were killed or displaced by the fires, including over 60,000 koalas.', s: [5, 6] },
       { t: '<b>Coral bleaching:</b> warmer seas caused mass bleaching on the Great Barrier Reef in 2016, 2017, 2020, 2022 and 2024. In 2024, 73% of the reefs surveyed from the air had widespread bleaching. The Australian Institute of Marine Science (AIMS) says mass bleaching is a modern event caused by ocean warming due to climate change.', s: [8, 9] },
       { t: '<b>Drought and water:</b> in the Millennium Drought of the 2000s, inflows to the River Murray were the lowest on record, flows into South Australia almost stopped, irrigators began 2008–09 with only 2% of their water allocation, and Adelaide had Level 3 water restrictions.', s: [19] },
-      { t: '<b>Rainfall changes:</b> fewer low-pressure systems are bringing rain to southern Australia, while short bursts of very heavy rain are becoming more intense, raising the risk of flash floods.', s: [0] }
+      { t: '<b>Rainfall changes:</b> fewer low-pressure systems are bringing rain to southern Australia, while short bursts of very heavy rain are becoming more intense, raising the risk of flash floods. In 2024 below-average rain lowered groundwater in western Victoria, South Australia and south-west Western Australia.', s: [0, 2] }
     ] },
     { h: 'The responses to climate change', items: [
       { t: '<b>Bushfire Royal Commission:</b> set up on 20 February 2020, it reported on 30 October 2020 with 80 recommendations, and warned that extreme weather is likely to become more frequent over the next 30 years.', s: [3] },
@@ -68,9 +68,9 @@ GEO.cases['climate-australia'] = {
     { t: 'Australian bushfires', org: 'WWF-Australia', url: 'https://wwf.org.au/what-we-do/australian-bushfires', date: '' },
     { t: '3 billion animals impacted by Australia’s bushfire crisis', org: 'WWF', url: 'https://www.worldwildlife.org/news/press-releases/3-billion-animals-impacted-by-australias-bushfire-crisis/', date: '2020-07' },
     { t: '3 billion animals impacted by fires, including 60,000 koalas: report', org: 'The University of Sydney', url: 'https://sydney.edu.au/news-opinion/news/2020/12/07/3-billion-animals-impacted-by-fires-including-60000-koalas-repor.html', date: '2020-12' },
-    { t: 'More than 60,000 koalas killed or harmed in Australia’s summer bushfires', org: 'CBC News', url: 'https://amp.cbc.ca/news/science/australia-summer-bushfires-koalas-1.5830996', date: '2020-12' },
+    { t: 'Australia’s summer bushfires and koalas (news report)', org: 'CBC News', url: 'https://amp.cbc.ca/news/science/australia-summer-bushfires-koalas-1.5830996', date: '2020-12' },
     { t: 'Coral bleaching events', org: 'Australian Institute of Marine Science (AIMS)', url: 'https://www.aims.gov.au/research-topics/environmental-issues/coral-bleaching/coral-bleaching-events', date: '' },
-    { t: 'Aerial bleaching surveys of the Great Barrier Reef 2024 (report)', org: 'AIMS', url: 'https://aims.gov.au/sites/default/files/2024-04/FINAL-Aerial Bleaching GBR2024Report_AIMS_Final_15Apr2024_0.pdf', date: '2024-04' },
+    { t: 'Aerial bleaching surveys of the Great Barrier Reef 2024 (report)', org: 'AIMS', url: 'https://aims.gov.au/sites/default/files/2024-04/FINAL-Aerial%20Bleaching%20GBR2024Report_AIMS_Final_15Apr2024_0.pdf', date: '2024-04' },
     { t: 'Australia reveals climate target to cut emissions 62 to 70 percent', org: 'The University of Sydney', url: 'https://www.sydney.edu.au/news-opinion/news/2025/09/19/australia-reveals-climate-target-to-cut-emissions-62-to-70-perce.html', date: '2025-09' },
     { t: '2035 Targets Advice: media release', org: 'Climate Change Authority', url: 'https://www.climatechangeauthority.gov.au/sites/default/files/documents/2025-09/2035%20Targets%20Advice%20-%20Media%20release.pdf', date: '2025-09' },
     { t: 'The future is written: the implications of Australia’s 2035 emissions target', org: 'Allens', url: 'https://www.allens.com.au/insights-news/insights/2025/10/the-future-is-written-the-implications-of-australias-2035-emissions-target/', date: '2025-10' },
@@ -82,8 +82,8 @@ GEO.cases['climate-australia'] = {
     { t: 'Managing extreme water shortage in Victoria: lessons from the Millennium Drought', org: 'Victorian Government (Water and Catchments)', url: 'https://www.water.vic.gov.au/__data/assets/pdf_file/0021/671205/managing-extreme-water-shortage-in-victoria-lessons-from-the-millennium-drought.pdf', date: '' },
     { t: 'Millennium drought', org: 'Government of South Australia, Department for Environment and Water', url: 'https://environment.sa.gov.au/topics/river-murray/dry-conditions/millennium-drought', date: '' },
     { t: 'Squaring the circle of Australia’s coal mining ambitions', org: 'Mining Technology', url: 'https://www.mining-technology.com/analysis/squaring-the-circle-of-australias-coal-mining-ambitions/', date: '' },
-    { t: 'The Albanese Government’s fossil fuel approvals', org: 'Climate Council', url: 'https://www.climatecouncil.org.au/resources/albanese-governments-fossil-fuel-approvals', date: '2025' },
-    { t: 'Australia approves coal mine extension until 2045', org: 'The Star (Reuters)', url: 'https://www.thestar.com.my/business/business-news/2026/12/04/australia-approves-coal-mine-extension-until-2045', date: '2026-12' }
+    { t: 'The Albanese Government’s fossil fuel approvals', org: 'Climate Council', url: 'https://www.climatecouncil.org.au/resources/albanese-governments-fossil-fuel-approvals', date: '' },
+    { t: 'Australia approves coal mine extension until 2045', org: 'The Star (Malaysia)', url: 'https://www.thestar.com.my/business/business-news/2026/12/04/australia-approves-coal-mine-extension-until-2045', date: '2026-12' }
   ],
   checked: ''
 };
