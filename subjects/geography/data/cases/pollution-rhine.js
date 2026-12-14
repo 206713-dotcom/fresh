@@ -38,7 +38,7 @@ GEO.cases['pollution-rhine'] = {
     { q: 'When did the Rhine Action Programme run, and what did it aim to cut dangerous substances by?', a: '1987–2000; by 50–70% between 1985 and 1995.', s: [6] },
     { q: 'When was the ICPR founded?', a: '1950.', s: [12] },
     { q: 'What is the Rhine 2040 target for micropollutants?', a: 'A cut of at least 30% by 2040, compared with 2016–2018.', s: [14] },
-    { q: 'What fee pays for Switzerland’s upgraded sewage works?', a: '9 Swiss francs per person a year, until 2040.', s: [18] }
+    { q: 'What fee pays for Switzerland’s upgraded sewage works?', a: '9 Swiss francs per connected resident a year, until 2040.', s: [18] }
   ],
   exam: {
     q: 'For a named example of a polluted river, describe the causes and impacts of the pollution and evaluate the strategies used to manage pollution levels. [7]',
