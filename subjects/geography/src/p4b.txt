@@ -280,3 +280,515 @@ Q: [3] Suggest three ways students could make the results of their beach pebble 
 + The same person judges roundness, or an index :: same person|index|one person
 A: Measure more transects spaced along the beach, measure a larger sample of 20 pebbles in each quadrat, and repeat the study on another day at the same state of the tide.
 
+== f2-7
+S: The **CBD** (central business district) is the commercial heart of a town. Fieldwork finds its **edge** by mapping **land use**, **building heights** and **pedestrian counts** along **transects** from the centre. A **sphere of influence** is the area a service draws its customers from: a **questionnaire** asking shoppers where they live is mapped with **desire lines**.
+<<<
+## What makes the CBD different
+The CBD is easy to recognise but hard to draw a line around. Compared with the rest of the town it has:
+- the highest land values, so buildings are tall and land is used intensively
+- shops selling **comparison goods** (clothes, electrical goods, jewellery), department stores, banks, offices and entertainment
+- few homes and little industry
+- the highest numbers of pedestrians, and often pedestrianised streets
+- good public transport, with routes meeting there
+Somewhere near its middle is the **peak land value point**. Moving away from it, land values, building heights, pedestrian numbers and the share of shops and offices all tend to fall.
+Hypotheses that can be tested:
+- The number of pedestrians decreases with distance from the peak land value point.
+- The proportion of buildings used for shops and offices decreases with distance from the centre.
+- Buildings are taller in the CBD than outside it.
+!def central business district (CBD) | the commercial centre of a town, with the most shops, offices and services and the highest land values
+!def peak land value point | the place in the CBD with the highest land values, usually also the busiest with pedestrians
+!def comparison goods | goods bought less often, which shoppers compare before buying, such as clothes or televisions (high-order goods)
+!def convenience goods | cheap goods bought often and close to home, such as bread or newspapers (low-order goods)
+## Delimiting the CBD
+To **delimit** the CBD means to find and mark its boundary. One measure on its own can mislead, so several are used together.
+| Measure | How it is collected | What marks the CBD |
+| Land use | record the use of each building's ground floor, using a key of categories | most buildings are shops, offices and services |
+| Building height | count the storeys of each building | taller buildings |
+| Pedestrian count | count people passing a point in a set time, such as 5 minutes | the highest counts |
+| Environmental quality | score each site with a survey sheet | often higher in the core, lower at the edge |
+Method:
+- Choose several **transects** along main roads, leading outwards from the peak land value point (for example one in each direction).
+- Record every building, or stop at fixed intervals such as every 50 m (systematic sampling).
+- Use a key of land use categories agreed beforehand, for example C comparison shops, V convenience shops, O offices and services, E entertainment, R residential, I industry, X vacant. Mark each use on a **base map**.
+- Count the storeys of each building and take pedestrian counts at sites every 100 m, all at the same time of day.
+- At each site, work out the percentage of buildings in CBD use (shops, offices and services).
+| Site (distance from centre) | 0 m | 100 m | 200 m | 300 m | 400 m | 500 m |
+| Buildings in CBD use (%) | 100 | 90 | 75 | 60 | 25 | 10 |
+> The edge lies between 300 m and 400 m, where CBD use falls most sharply, from 60% to 25%, and drops below half | a boundary is placed where the change is sharpest, quoting the figures either side
+!note A fuller, older method (Murphy and Vance) also counts the upper floors of each block: a block is in the CBD if its floor space in central business use is greater than its ground floor area, and more than half of all its floor space is in central business use.
+!def delimit | to find and mark the boundary of an area such as the CBD
+!def land use survey | recording what each building or plot of land is used for, with a key of categories, usually on a base map
+## Spheres of influence
+Every service has a **threshold** (the number of customers it needs to stay in business) and a **range** (how far people will travel to use it). A bakery or corner shop sells low-order, convenience goods: people buy them often and will not travel far, so its sphere of influence is small. A department store, hospital or university is a high-order service: people use it rarely and travel further, and it needs customers from a large area, so its sphere is large. Large settlements have more high-order services, so their spheres of influence are larger too.
+Hypotheses that can be tested:
+- High-order services have larger spheres of influence than low-order services.
+- The larger the settlement, the larger its sphere of influence.
+- Most customers of a local shop live within 1 km of it.
+!def sphere of influence | the area around a settlement or service from which people travel to use it
+!def threshold | the minimum number of customers a service needs to stay in business
+!def range of a good | the greatest distance people are willing to travel to buy a good or use a service
+## Finding and mapping a sphere of influence
+**Questionnaire.** The key questions are short and easy to answer:
+- Where do you live? (the town, village or district only, not the full address)
+- How often do you come here?
+- How did you travel here today?
+- What have you come here for?
+Stand at the service (with the manager's permission) and ask every 5th person who leaves, so the sample is systematic. Survey at different times of day and on a weekday and at the weekend, aiming for about 50 people.
+Secondary sources can be used alongside: a shop's delivery addresses, a school's catchment area, or where a local newspaper is sold.
+**Desire line map.** Mark the service on a base map. For each person, draw a straight line from where they live to the service. Then draw a boundary around the outer ends of most lines to show the sphere of influence. Leave out one or two far-off anomalies (a visitor on holiday, perhaps) and say that you did.
+| Distance travelled | 0 to 1 km | 1 to 2 km | 2 to 5 km | 5 to 10 km | over 10 km |
+| Number of shoppers (of 50) | 18 | 14 | 11 | 5 | 2 |
+> Shoppers within 2 km = 18 + 14 = 32. Percentage = 32 ÷ 50 × 100 = 64% | most customers live close by, so this service has a small sphere of influence
+!def desire line | a straight line on a map joining where a person starts to where they go
+## Reliability, fairness and safety
+- Counts and questionnaires at different sites must be done at the same time of day and on the same kind of day, or the comparison is not fair: a town centre at 1 pm is much busier than at 9 am.
+- Agree the land use key before the survey. Mixed or unclear uses (a café that is also a shop) should be decided the same way by everyone.
+- Only ground floors can usually be seen from the street, so upper floors used as offices or flats may be missed.
+- People may refuse to answer, and those who agree may not be typical, which brings bias into the sample.
+**Ethics and safety.** Say who you are and why you are asking; keep the questionnaire anonymous; accept a refusal politely; do not block shop doors. Stay on the pavement and cross at crossings; work in groups; do not enter private property; keep a teacher's phone number.
+## Presenting, evaluating and Paper 4 questions
+| Data | Suitable technique |
+| land use of each building | a land use map, shaded by category with a key |
+| % CBD use along a transect | a bar graph or a line graph against distance from the centre |
+| pedestrian counts across the town centre | an isoline map, or proportional circles on a map |
+| where customers live | a desire line map |
+| how customers travelled | a pie chart or divided bar graph |
+| Limitation | Improvement |
+| survey on only one day | repeat on other days, including the weekend |
+| only ground floors recorded | count storeys and ask about upper floors where possible |
+| small questionnaire sample | ask at least 50 people, at different times |
+| only one transect | use transects in every direction from the centre |
+!exam Paper 4 asks you to: describe how to carry out a land use survey or pedestrian count; complete a land use map or desire line map; suggest where the CBD edge lies, quoting figures; plan questions for a sphere of influence questionnaire; explain why sample times matter; and judge whether a hypothesis is true.
+>>>
+F: % CBD use = buildings in CBD use ÷ all buildings at the site × 100 :: more than about half (50%) suggests the site is in the CBD
+F: Where do you live? How often do you come here? How did you travel here? :: the core questions of a sphere of influence questionnaire
+F: percentage of a sample = number ÷ sample size × 100 :: 32 of 50 shoppers = 64%
+W: Counting pedestrians at different times at different sites: the counts can only be compared if they are taken at the same time of day.
+W: Asking for a full home address: ask for the town, village or district only. It is enough to map, and respects privacy.
+W: Asking only people who look friendly: that is biased. Ask every 5th person instead.
+W: Stretching the sphere's boundary to include one far-off anomaly: draw it around most lines and mention the anomaly.
+M: What is the peak land value point? :: the place in the CBD with the **highest land values** and usually the **most pedestrians**
+M: Name three measures used to delimit the CBD. :: **land use**, **building height** and **pedestrian counts**
+M: What is a sphere of influence? :: the **area** from which people **travel** to use a service or settlement
+M: Which map shows where a shop's customers come from? :: a **desire line** map
+M: Why does a hospital have a larger sphere of influence than a bakery? :: it is a **high-order** service with a **high threshold**, used **rarely**, so people travel **further**
+C: [1] Which feature is typical of a CBD? | Mostly detached houses | *The tallest buildings and highest land values | Large factories with open space | Many farms on the edge | High land values mean land is used intensively, so buildings are tall.
+C: [1] What does it mean to delimit the CBD? | To count its shops | To make it pedestrian only | *To find and mark its boundary | To measure its land values | Delimiting means drawing the line where the CBD ends.
+C: [1] In a land use survey of the CBD, what is usually recorded for each building? | The age of the owner | The colour of the front | The price of goods inside | *The use of the ground floor | Ground floor uses can be seen from the street and show whether the building is in CBD use.
+C: [1] Which result would most likely place a site outside the CBD? | 90% of buildings are shops and offices | *15% of buildings are shops and offices | The buildings have 8 storeys | The pedestrian count is the highest in the town | A low share of CBD uses suggests the site is beyond the edge.
+C: [1] Which of these is a high-order service? | A newsagent | A bakery | *A department store | A corner shop | People visit a department store rarely and travel further, so it needs a large sphere of influence.
+C: [1] What is the threshold of a service? | *The minimum number of customers it needs to stay in business | The furthest distance people travel to it | The number of staff it employs | The edge of the CBD | The range is the distance; the threshold is the number of customers.
+C: [1] Which question is most useful for finding a shop's sphere of influence? | What is your favourite colour? | How old are you? | Do you like this shop? | *Which town or village do you live in? | Where customers live shows how far the sphere of influence reaches.
+C: [1] Students want a fair sample of shoppers outside a supermarket. Which method is best? | *Ask every 5th person who leaves the store | Ask only their friends | Ask people who look friendly | Ask only people with full trolleys | A systematic rule stops the students choosing, so the sample is less biased.
+C: [1] 18 of 50 shoppers lived within 1 km of the shop. What percentage is this? | 18% | *36% | 32% | 68% | 18 ÷ 50 × 100 = 36%.
+C: [1] Why should pedestrian counts at every site be made at the same time of day? | So the counters can have lunch together | So the shops are open | So fewer people need to be counted | *So the counts can be compared fairly | Footfall changes through the day, so counts at different times would not be comparable.
+C: [1] A boundary is drawn around most desire lines but leaves out one line 80 km long. Why? | *It is an anomaly that would stretch the sphere misleadingly | Long lines are always mistakes | Lines over 10 km cannot be drawn | The map is too small | One visitor from far away does not show where most customers come from, so the line is left out and mentioned.
+C: [1] Which is a limitation of recording only ground floor land use? | It takes too long | *Offices or flats on upper floors are missed | It cannot be mapped | It needs a flow meter | Many CBD buildings have offices above shops, so recording only the ground floor can understate CBD use.
+Q: [4] Describe how students could use a land use survey to find the edge of the CBD.
++ Transects outwards from the centre :: transect|from the centre|outwards|along main road|peak land value
++ Every building or at fixed intervals :: every building|each building|every 50|every 100|interval|systematic
++ Ground floor use recorded with a key of categories :: ground floor|categor|key|classif
++ Uses marked on a base map :: base map|on a map|plot
++ The edge where CBD uses fall below half :: half|50%|50 %|fall below|drop below
+A: Walk along transects outwards from the peak land value point along the main roads. At every building, record the use of the ground floor using a key of categories such as comparison shops, offices and housing, and mark it on a base map. The edge of the CBD is where shops and offices fall below half of the buildings.
+Q: [3] Explain why a high-order service such as a department store has a larger sphere of influence than a low-order service such as a bakery.
++ A high threshold, so it needs many customers :: threshold|many customers|more customers|large population|lots of customers
++ People travel further to it :: further|farther|long distance|longer distance|range
++ Its goods are bought less often or compared :: less often|rarely|infrequent|expensive|compar|occasional
++ Bread is bought often, close to home :: daily|everyday|every day|close to home|near home|nearby|convenience
+A: A department store sells expensive comparison goods that people buy less often, so they are willing to travel further to it. It also has a high threshold, so it needs customers from a large area. Bread is bought every day, so people buy it close to home.
+Q: [3] Suggest three questions students could include in a questionnaire to find the sphere of influence of a supermarket.
++ Where do you live? :: where do you live|where have you come from|which village|which town|postcode|which area
++ How often do you shop here? :: how often|frequen
++ How did you travel here? :: how did you travel|transport|how did you get here|by car
++ How far or how long was your journey? :: how far|how long|distance|minutes
++ Why do you shop here? or What did you buy? :: why do you|what did you buy|what do you buy|purpose
+A: Where do you live (town or village)? How often do you shop here? How did you travel here today?
+Q: [3] Suggest how students could make sure their sample of shoppers is not biased.
++ Systematic choice, such as every 5th person :: every 5th|every fifth|every 10th|every tenth|systematic|random
++ Different times of day :: time of day|different times|morning|afternoon
++ Different days, including the weekend :: weekend|different days|weekday|saturday
++ Different entrances or places :: entrance|exit|car park|different places
++ A large sample :: =50|large sample|larger sample|bigger sample
+A: Ask every 5th person who leaves the store, rather than choosing people. Survey in the morning and the afternoon, on a weekday and at the weekend, so different kinds of shoppers are included.
+Q: [4] Describe how students could draw a desire line map from their questionnaire results, and use it to show the sphere of influence.
++ The service marked on a base map :: base map|mark the|locate
++ A straight line from home to the service :: straight line|line from|join|connect
++ One line for each person :: each person|each shopper|each answer|every person|every shopper|thick
++ A boundary around the outer ends of most lines :: boundary|enclos|outer limit|outer end
++ Far-off anomalies left out :: anomal|isolated|outlier|far off
+A: Mark the supermarket on a base map. For each shopper, draw a straight line from the place they live to the supermarket. Then draw a boundary around the outer ends of most lines, leaving out one or two isolated anomalies, to show the sphere of influence.
+Q: [3] Along one transect, the percentage of buildings in CBD use was: 0 m, 100%; 100 m, 90%; 200 m, 75%; 300 m, 60%; 400 m, 25%; 500 m, 10%. Suggest where the edge of the CBD lies. Support your answer with figures.
++ Between 300 m and 400 m from the centre :: between 300|300 and 400|300 m and 400|300 to 400|300 m to 400
++ CBD use falls from 60% to 25% :: 60 & 25
++ Falls below half :: half|50%|50 %|majority
++ The sharpest drop :: sharp|biggest|largest|steep|greatest
+A: The edge lies between 300 m and 400 m from the centre. CBD use falls most sharply there, from 60% to 25%, and drops below half of the buildings.
+
+== f3-1
+S: Choose a technique that suits the **kind of data**: a **line graph** for change over time or distance, a **bar graph** for categories, a **pie chart** or **divided bar** for parts of a whole, a **scatter graph** for a relationship, and a **map** when location matters. A good graph has a **title**, **labelled axes with units**, an **even scale** and a **key**. In the exam you often **complete** a graph that has been started, in the same style.
+<<<
+## Matching the technique to the data
+Ask two questions: what kind of data is it, and what should the reader see?
+| The data | Suitable technique |
+| change over time, or along a distance | line graph |
+| separate categories (types of transport, land uses) | bar graph, pictogram |
+| parts of a whole (percentages adding to 100) | pie chart, divided bar graph |
+| a relationship between two sets of numbers | scatter graph with a best-fit line |
+| directions (wind, where people travel from) | rose chart |
+| the spread of values at several sites | dispersion graph |
+| three parts that add up to 100% | triangular graph |
+| values for areas on a map | choropleth map |
+| values at points, with equal values joined | isoline map |
+| movement between places | flow line map, desire line map |
+| plant cover along a transect | kite diagram |
+| values around a cycle (hours, months, compass points) | radial graph |
+| sizes of values at places on a map | proportional symbols |
+!def independent variable | the variable that is set or chosen, such as distance downstream; it goes on the x-axis
+!def dependent variable | the variable that is measured and may depend on the other, such as velocity; it goes on the y-axis
+## What makes a good graph
+- A **title** that says what, where and when: "Velocity at five sites on a river, 12 March".
+- Both **axes labelled**, with **units**: "Velocity (m/s)".
+- An **even scale**: equal steps for equal amounts. Bar graphs start at zero.
+- A **key** when shading or colours are used.
+- The independent variable on the x-axis, the dependent variable on the y-axis.
+- Points plotted accurately, in pencil, with small crosses.
+- Line graphs join the points in order; scatter graphs do not join the points.
+!warn A bar graph with a y-axis that starts at 50 instead of 0 makes small differences look huge. Examiners call this a misleading scale.
+## Completing a graph in the exam
+Many Paper 4 questions give a graph with most of the data already plotted and ask you to add the rest. Marks are lost on small slips, so:
+- read the scale carefully: work out what one small square is worth before plotting
+- plot to within half a small square
+- use the same style as the rest: the same shading as the key, the same width of bar, the same symbol
+- for a divided bar, draw the parts in the same order as the bars already drawn
+**Pie chart.** Each 1% is 3.6° (because 360 ÷ 100 = 3.6).
+> 35% of shoppers came by bus: 35 × 3.6 = 126° | measure from a line from the centre to 12 o'clock, clockwise, largest part first
+> 14 of 40 people walked: 14 ÷ 40 × 100 = 35%, then 35 × 3.6 = 126° | turn a count into a percentage first, then into degrees
+**Divided bar.** The whole bar is 100%. Mark each part's length by adding up the percentages as you go (cumulative), so the last part ends exactly at 100.
+## Scatter graphs and best-fit lines
+A scatter graph shows whether two sets of data are related: as one changes, does the other?
+- **Positive correlation**: as x increases, y increases (velocity and distance downstream).
+- **Negative correlation**: as x increases, y decreases (pebble size and distance downstream).
+- **No correlation**: the points are scattered with no pattern.
+A **best-fit line** shows the trend:
+- a single straight line, drawn with a ruler
+- through the middle of the points, with about the same number on each side
+- it need not go through the origin or through any particular point
+- it is not a line joining the dots
+Points far from the line are **anomalies**; say which they are and suggest why.
+!def best-fit line | a straight line drawn through the middle of the points on a scatter graph to show the trend
+!def correlation | a relationship between two sets of data, which may be positive, negative or absent, and strong or weak
+## Maps and specialist diagrams
+**Choropleth map.** Areas are shaded by value, darker shades for higher values, in classes (for example 0 to 9, 10 to 19, 20 to 29). It shows the pattern quickly, but every part of an area gets the same shade, and the sharp changes at boundaries may not be real.
+**Isoline map.** Lines join points of equal value (like contours). Values between measured points are estimated (interpolation). Good for pedestrian counts or noise across a town.
+**Kite diagram.** Plant cover is shown as a band whose width at each point equals the percentage cover, drawn evenly either side of a centre line along the transect.
+**Rose chart.** A bar for each compass direction, its length showing how often (for example, days of wind from each direction).
+**Dispersion graph.** Each value is a dot in a column, so you see the spread, the range and the median at a glance.
+**Triangular graph.** Three percentages that add to 100 (such as sand, silt and clay, or primary, secondary and tertiary jobs) are plotted as one point. Read each axis in the direction its scale runs.
+!def choropleth map | a map with areas shaded by value, darker shades showing higher values
+!def isoline | a line on a map joining places with the same value
+!def kite diagram | a diagram showing how plant cover changes along a transect, with the width of each band equal to percentage cover
+!exam Paper 4 often asks: "Complete the graph using the data in the table", "Suggest another technique that could show these results", or "Give one advantage of a scatter graph for these results". For the last kind, link the technique to the data: "it shows whether pebble size is related to distance".
+>>>
+F: angle in a pie chart = percentage × 3.6 :: 35% × 3.6 = 126°
+F: percentage = part ÷ total × 100 :: 14 of 40 = 35%
+F: x-axis: independent variable; y-axis: dependent variable :: distance downstream across, velocity up
+W: Joining the points on a scatter graph: draw one best-fit line instead.
+W: Forcing the best-fit line through the origin or the first point: it goes through the middle of all the points.
+W: Using a new shading when completing a divided bar: copy the key exactly.
+W: Drawing a line graph for separate categories such as types of transport: use a bar graph.
+M: How many degrees is 1% of a pie chart? :: **3.6°**
+M: Which graph shows the relationship between two sets of numbers? :: a **scatter graph** with a **best-fit line**
+M: Which axis does the independent variable go on? :: the **x-axis** (horizontal)
+M: Which technique shows wind direction? :: a **rose chart**
+M: What does an isoline join? :: places with the **same value**
+M: Which technique shows three percentages that add to 100? :: a **triangular graph**
+C: [1] Which technique best shows how a town's population changed from 1950 to 2020? | Pie chart | *Line graph | Rose chart | Kite diagram | Change over time is continuous, so the points are joined in order.
+C: [1] In a pie chart, 25% of a sample is shown by an angle of | 25° | 45° | *90° | 100° | 25 × 3.6 = 90°.
+C: [1] Which of these should a best-fit line do? | Join every point in order | Always pass through the origin | Pass through the first and last points | *Have about the same number of points on each side | It shows the trend through the middle of the points.
+C: [1] Which technique is best for showing the percentage of sand, silt and clay in 15 soil samples? | *Triangular graph | Rose chart | Line graph | Pictogram | Three parts adding to 100% are plotted as one point on a triangular graph.
+C: [1] What does a kite diagram usually show? | Wind direction | Population by age | *How plant cover changes along a transect | The spread of pebble sizes | The width of each band is the percentage cover at that point.
+C: [1] On a choropleth map, how are higher values usually shown? | *With darker shading | With longer arrows | With larger circles | With thicker lines | Choropleth maps shade areas, darker for higher values.
+C: [1] Velocity was measured at sites at different distances downstream. Which goes on the x-axis? | Velocity | *Distance downstream | Discharge | Depth | Distance is the independent variable, chosen by the students, so it goes on the x-axis.
+C: [1] Pedestrian counts were made at 40 points across a town centre. Which map would show the pattern best? | Pie chart | Triangular graph | Rose chart | *Isoline map | Lines joining equal counts show where footfall is highest and how it falls away.
+C: [1] Why is a line graph unsuitable for the number of people using each of five types of transport? | It needs too many colours | *The categories are separate, so a line between them means nothing | It cannot show numbers | It must start at zero | Bar graphs suit separate categories; a line suggests values in between.
+C: [1] What is the main purpose of a dispersion graph? | To show change over time | To show directions | *To show the spread of values at each site | To show parts of a whole | Each value is a dot in a column, so the range and clustering are easy to see.
+C: [1] 9 of 30 shoppers came by car. What angle does this take in a pie chart? | 9° | 30° | 27° | *108° | 9 ÷ 30 × 100 = 30%, and 30 × 3.6 = 108°.
+C: [1] Which is a weakness of a choropleth map? | *It shows the same value across the whole of each area | It cannot show any pattern | It needs a scatter graph | It can only show directions | Real values vary within an area, but the map shades it all the same.
+Q: [4] Students recorded the percentage of buildings in each of five land uses at one site. Describe how to draw a pie chart of these data.
++ Convert each percentage to degrees by × 3.6 :: 3 6|degree
++ Start from a line from the centre to 12 o'clock :: 12 o clock|vertical line|radius|start line|line from the centre
++ Measure each sector with a protractor :: protractor|measure each|angle
++ Clockwise, largest first :: clockwise|largest|biggest
++ Shading, key and title :: key|label|title|shade
+A: Multiply each percentage by 3.6 to change it into degrees. Draw a circle and a line from the centre to 12 o'clock. Use a protractor to measure each sector clockwise, largest first. Shade each sector, add a key and give the chart a title.
+Q: [3] Give three features of a well drawn best-fit line on a scatter graph.
++ A single straight line, drawn with a ruler :: straight|single line|one line|ruler
++ About the same number of points on each side :: same number|either side|each side|above and below|both sides
++ Through the middle of the points, following the trend :: middle|centre|trend|general direction
++ Does not join the dots or have to pass through the origin :: not join|dot to dot|origin
+A: It is a single straight line drawn with a ruler. It follows the general trend through the middle of the points, with about the same number of points above and below it. It does not join the dots and need not go through the origin.
+Q: [4] Suggest a suitable technique to present each data set: (a) the number of days the wind blew from each of eight directions; (b) the percentage plant cover at points along a sand dune transect; (c) pedestrian counts at 40 points spread across a town centre; (d) the percentage of workers in the primary, secondary and tertiary sectors in 20 countries.
++ (a) Rose chart :: rose
++ (b) Kite diagram :: kite
++ (c) Isoline map (or proportional symbols) :: isoline|proportional
++ (d) Triangular graph :: triang
+A: (a) A rose chart. (b) A kite diagram. (c) An isoline map. (d) A triangular graph.
+Q: [3] Explain why a line graph is not suitable for showing the number of shoppers who used each of five types of transport, and suggest a better technique.
++ Types of transport are separate categories, not continuous :: categor|discrete|separate|not continuous|no order
++ A line suggests a trend or values in between :: in between|trend|values between|link
++ A bar graph or pie chart is better :: bar|pie|pictogram
+A: Types of transport are separate categories, not continuous data, so they have no order. A line joining them would suggest a trend, or values in between, that do not exist. A bar graph would be better, with one bar for each type of transport.
+Q: [3] State three things you should check when you complete a graph that has been started for you on an exam paper.
++ Use the same scale :: scale
++ Use the same shading or key :: shad|key|same style|colour
++ Plot accurately, to half a square, in pencil :: accura|half|pencil|precise|exact
++ Label anything added :: label|axis|axes
+A: Read the scale carefully so the values are plotted on the same scale. Use the same shading as the key. Plot each value accurately, to half a small square, in pencil.
+Q: [4] Students measured river velocity at six sites downstream. Describe how they should draw a scatter graph to show whether velocity increases with distance downstream.
++ Distance on the x-axis (independent variable) :: x axis|horizontal|independent
++ Velocity on the y-axis (dependent variable) :: y axis|vertical|dependent
++ Axes labelled with units :: unit|label
++ Even scale :: even|equal step|regular|scale
++ Crosses and a best-fit line :: cross|best fit|line of best
+A: Put distance downstream on the x-axis, as it is the independent variable, and velocity on the y-axis. Label both axes with their units (km and m/s) and use an even scale. Plot each site with a small cross and draw a best-fit line.
+
+== f3-2
+S: To **describe** results, give the **overall trend** first, then **figures from the resource with units**, then any **anomalies**. Averages (**mean, median, mode**) and the **range** sum up a data set, and **percentage change** compares two values. To **analyse**, link the pattern to the hypothesis and to geographical ideas, using the data as **evidence**.
+<<<
+## Describe first, then explain
+The command word decides what earns marks.
+| Command word | What to do | Example |
+| Describe | say what the data shows: the pattern, with figures | "Velocity increases from 0.12 m/s at site 1 to 0.38 m/s at site 5." |
+| Compare | give similarities and differences, using both data sets in each point | "Beach A's pebbles are larger than beach B's (62 mm compared with 38 mm)." |
+| Explain or Suggest reasons | say why, using geographical knowledge | "Velocity increases because the deeper channel has less friction." |
+!exam A "describe" question gives no marks for reasons. An "explain" question gives few marks for describing. Read the command word twice.
+A strong description has three parts:
+- **the overall trend** in words: increases, decreases, stays the same, rises then falls
+- **evidence**: at least two figures from the resource, with their units and where they come from (the first and last site, the highest and lowest)
+- **the exception**: any anomaly that does not fit the trend, with its figure
+!def trend | the general direction in which values change, such as an increase with distance
+!def anomaly | a result that does not fit the general pattern
+## Describing a trend: a worked example
+| Site | 1 | 2 | 3 | 4 | 5 |
+| Distance downstream (km) | 0.5 | 2.0 | 4.0 | 6.0 | 8.0 |
+| Velocity (m/s) | 0.12 | 0.18 | 0.25 | 0.22 | 0.38 |
+> Velocity increases downstream, from 0.12 m/s at site 1 to 0.38 m/s at site 5. Site 4 is an anomaly: velocity falls to 0.22 m/s, below site 3 (0.25 m/s). | trend, then figures with units, then the exception with its figure
+> The velocity goes up and down. | too vague: no trend, no figures, no units
+Useful words: increases steadily, rises sharply, levels off, peaks at, falls to a low of, fluctuates, more than doubles, is three times as high as.
+## Averages and spread
+| Measure | How to find it | Best used when |
+| Mean | add all the values, divide by how many there are | the values have no extreme outliers |
+| Median | put the values in order and take the middle one | there are outliers that would distort the mean |
+| Mode | the value that appears most often | data in categories, or many repeated values |
+| Range | highest value minus lowest value | showing how spread out the values are |
+A sample of seven pebbles, long axis in mm: 34, 48, 52, 52, 61, 70, 96.
+> Mean = (34 + 48 + 52 + 52 + 61 + 70 + 96) ÷ 7 = 413 ÷ 7 = 59 mm | the 96 mm pebble pulls the mean above most of the values
+> Median = the 4th of 7 values in order = 52 mm. Mode = 52 mm. Range = 96 − 34 = 62 mm | with an even number of values, the median is halfway between the two middle ones
+Round sensibly, to the accuracy of the data, and keep the unit: 59 mm, not 59.0000 mm.
+!def mean | the total of the values divided by the number of values
+!def median | the middle value when the values are put in order
+!def mode | the value that occurs most often
+!def range | the difference between the highest and lowest values
+## Percentages and percentage change
+**Percentage of a total** = part ÷ total × 100.
+**Percentage change** = (new value − old value) ÷ old value × 100.
+> A traffic count found 80 vehicles in 10 minutes in the morning and 140 in the evening. Change = 140 − 80 = 60. Percentage change = 60 ÷ 80 × 100 = 75% increase | divide by the old (first) value, not the new one
+> A decrease from 50 pedestrians to 35: (35 − 50) ÷ 50 × 100 = −30%, a 30% decrease | a negative answer means a decrease
+Fractions and ratios are useful too: "twice as many", "one in four shoppers", "a ratio of 3 : 1".
+!def percentage change | the size of a change as a percentage of the starting value
+## Relationships and anomalies
+When two sets of data are plotted on a scatter graph, describe the relationship:
+- the **direction**: positive (both increase together) or negative (one increases as the other decreases)
+- the **strength**: strong if the points lie close to the best-fit line, weak if widely scattered
+- a sentence linking them: "as distance downstream increases, pebble size decreases"
+- any **anomalies**, named and with their values
+!warn A correlation does not prove that one thing causes the other. Pedestrian counts and shop numbers may both fall away from the centre because both depend on land values.
+**Why anomalies happen.** Some come from the method (a float caught in weed, a misread scale, a count at a different time). Others are real and local: a tributary joining, a bridge narrowing the channel, a new shopping centre outside the CBD. Say which is more likely, and why.
+## Using geographical knowledge to interpret
+Paper 4 often asks you to "suggest reasons" for a pattern. Link the data to an idea from Papers 1 and 2:
+- velocity increases downstream: a deeper, smoother channel has less friction for each unit of water
+- pebbles are smaller and rounder downstream: attrition over a longer distance
+- pedestrian counts fall away from the centre: fewer shops and offices, as land values fall
+- larger pebbles at the back of the beach: storm waves throw them up and the weak backwash cannot return them
+Give the reason, then point to the data that supports it. If the data does not fit the theory, say so: that is analysis too.
+>>>
+F: mean = total ÷ number of values :: 413 ÷ 7 = 59 mm
+F: range = highest − lowest :: 96 − 34 = 62 mm
+F: percentage change = (new − old) ÷ old × 100 :: (140 − 80) ÷ 80 × 100 = 75%
+F: percentage of a total = part ÷ total × 100 :: 32 of 50 = 64%
+W: Describing with no figures, or figures with no units: quote values from the resource with their units.
+W: Explaining when asked to describe: "describe" wants the pattern, not the reasons.
+W: Working out percentage change by dividing by the new value: always divide by the old value.
+W: Ignoring the anomaly: name it and give its value.
+M: What three things make a strong description of results? :: the **trend**, **figures with units**, and any **anomaly**
+M: How is the median found? :: put the values **in order** and take the **middle** one
+M: When is the median better than the mean? :: when **outliers** or extreme values would **distort** the mean
+M: Formula for percentage change :: (**new − old**) ÷ **old** × 100
+M: What is a negative correlation? :: as one variable **increases**, the other **decreases**
+C: [1] What is the mean of 4, 6, 8 and 10? | 6 | *7 | 8 | 28 | The total is 28, and 28 ÷ 4 = 7.
+C: [1] What is the median of 12, 3, 9, 15 and 6? | *9 | 12 | 3 | 15 | In order: 3, 6, 9, 12, 15. The middle value is 9.
+C: [1] What is the range of 22, 35, 18, 41 and 30? | 41 | 18 | *23 | 35 | 41 − 18 = 23.
+C: [1] A count rises from 40 to 50 pedestrians. What is the percentage increase? | 10% | 20% | *25% | 80% | (50 − 40) ÷ 40 × 100 = 25%.
+C: [1] Which sentence best describes a trend in river results? | The river was interesting at every site | *Width increases downstream, from 1.2 m at site 1 to 4.8 m at site 5 | Some sites were wide and some were narrow | Width increases because tributaries join | It gives the trend with figures and units. The last option explains rather than describes.
+C: [1] A question says "Describe the results". Which answer earns no extra marks? | Quoting figures from the table | Naming an anomaly | Stating the overall trend | *Giving reasons for the pattern | Reasons answer "explain", not "describe".
+C: [1] A scatter graph shows pebble size falling as distance downstream increases, with the points close to the line. What is this? | Weak positive correlation | *Strong negative correlation | No correlation | Strong positive correlation | One variable falls as the other rises (negative), and the points lie close to the line (strong).
+C: [1] Which average is least affected by one very large value? | Mean | *Median | Total | Range | The median is the middle value, so one extreme value barely moves it.
+C: [1] Six sites had velocities of 0.2, 0.3, 0.4, 0.1, 0.5 and 0.6 m/s from upstream to downstream. Which site is the anomaly? | *The fourth site | The first site | The last site | There is no anomaly | Velocity rises at every site except the fourth, where it falls to 0.1 m/s.
+C: [1] Which is the most likely method error to explain one very low float velocity? | A tributary joined upstream | The channel was deeper there | *The float was caught in weed | The gradient was steeper | A caught float takes longer, so the speed comes out too low. The others are real changes in the river.
+C: [1] What is 15 out of 60 as a percentage? | 15% | 40% | 4% | *25% | 15 ÷ 60 × 100 = 25%.
+C: [1] Pedestrian counts and the number of shops both fall away from the town centre. What can be concluded? | Shops cause pedestrians | Pedestrians cause shops | *The two are related, but that alone does not prove one causes the other | The data is wrong | A correlation shows a relationship; both may depend on a third factor such as land values.
+Q: [3] Pedestrian counts at six sites were: 0 m from the centre, 120; 100 m, 95; 200 m, 70; 300 m, 82; 400 m, 30; 500 m, 12. Describe how the counts change with distance from the town centre.
++ An overall decrease with distance :: decreas|fall|declin|fewer|drop|lower
++ Figures from the data :: 120 & 12
++ The exception at 300 m :: anomal|except|rise|rose|increas|higher than
+A: Pedestrian counts decrease with distance from the town centre, from 120 people at 0 m to 12 people at 500 m. The exception is 300 m, where the count rises to 82, higher than at 200 m.
+Q: [3] The long axes of seven pebbles were 34, 48, 52, 52, 61, 70 and 96 mm. Calculate the mean, the median and the range. Show your working.
++ Mean = 59 mm :: =59
++ Median = 52 mm :: =52 & median
++ Range = 62 mm :: =62
+A: Mean = 413 ÷ 7 = 59 mm. Median = the middle (4th) value = 52 mm. Range = 96 − 34 = 62 mm.
+Q: [2] One pebble in a sample is far bigger than all the others. Explain why the median may describe the sample better than the mean.
++ The outlier pulls the mean up :: outlier|extreme|anomal|pull|drag|skew|distort
++ The median is the middle value, not affected :: not affected|unaffected|middle|not changed
+A: The very large pebble is an outlier that pulls the mean up, so the mean is higher than most of the pebbles. The median is the middle value, so it is not affected by one extreme value.
+Q: [4] At five sites, 1, 3, 5, 7 and 9 km downstream, the mean bedload size was 95, 80, 84, 52 and 41 mm. Describe the relationship between distance downstream and the size of bedload.
++ Negative: size decreases as distance increases :: negative|inverse|decreas|smaller|fall
++ Figures from the data :: 95 & 41
++ The exception at 5 km :: anomal|except|does not fit|=5 km
++ Strength or overall nature :: strong|fairly|overall|general|clear|moderate
+A: There is a fairly strong negative correlation: as distance downstream increases, the bedload gets smaller, from 95 mm at 1 km to 41 mm at 9 km. The site at 5 km is an exception, where the size rises to 84 mm.
+Q: [3] A count found 80 vehicles in 10 minutes in the morning and 140 in 10 minutes in the evening. Calculate the percentage increase. Show your working.
++ The increase is 60 :: =60
++ Divided by the original value, 80 :: 60 80|divided by 80|0 75
++ Answer 75% :: 75%|75 %|75 per
+A: Increase = 140 − 80 = 60 vehicles. Percentage increase = 60 ÷ 80 × 100 = 75%.
+Q: [4] On beach A the mean pebble length was 62 mm and 70% of pebbles were rounded. On beach B the mean was 38 mm and 35% were rounded. Compare the pebbles on the two beaches.
++ Beach A's pebbles are larger :: larger|bigger|greater|smaller
++ Figures for size :: 62 & 38
++ Beach A's pebbles are more rounded :: more rounded|less angular|rounder|more angular
++ A comparative figure, such as a difference or ratio :: 24|twice|double|two times
+A: Pebbles on beach A are larger than on beach B, with a mean of 62 mm compared with 38 mm, a difference of 24 mm. Pebbles on beach A are also more rounded: 70% are rounded compared with 35% on beach B, twice as many.
+
+== f3-3
+S: A **conclusion** says whether the hypothesis is **accepted, rejected or partly true**, and supports the decision with **figures from the results**. An **evaluation** judges how far the results can be trusted: their **reliability** and **accuracy**, the **limitations** of the method and **improvements** that would fix them. **Further work** suggests a new hypothesis or a wider study.
+<<<
+## Reaching a conclusion
+Go back to the hypothesis and make a clear decision.
+| Decision | When to use it |
+| True (accept) | the data fits the hypothesis at all or nearly all sites |
+| Partly true | the overall trend fits, but there are clear exceptions, or it fits one part only |
+| False (reject) | the data shows no such pattern, or the opposite |
+Then support it with evidence: at least two figures from the results (the first and last site, the highest and lowest), and the anomalies that do not fit.
+Hypothesis: "Velocity increases downstream." Results at sites 1 to 5: 0.15, 0.22, 0.19, 0.31 and 0.40 m/s.
+> The hypothesis is mostly true. Velocity rose from 0.15 m/s at site 1 to 0.40 m/s at site 5, but site 3 is an exception, falling from 0.22 to 0.19 m/s. | decision, two figures with units, the exception with its figures
+> My hypothesis was right because the results show it. | no figures, no exceptions: scores little
+!def conclusion | a judgement on whether the hypothesis is true, partly true or false, supported by evidence from the results
+!exam "Do you agree with the hypothesis? Support your decision with evidence." A typical 3-mark answer: 1 mark for a clear decision and 2 marks for data that backs it. A decision with no data scores 0 on many mark schemes.
+## Reliability, accuracy and validity
+| Word | Meaning | How to improve it |
+| Reliable | the method would give similar results if repeated | repeat readings, a larger sample, the same time of day, the same people |
+| Accurate | each reading is close to the true value | better equipment (a flow meter instead of a float), careful reading, calibrated instruments |
+| Valid | the method measures what the hypothesis is about | choose data that really tests the hypothesis; a fair, unbiased sample |
+!def reliability | how far a method would give the same or similar results if it were repeated
+!def accuracy | how close a measurement is to the true value
+!def validity | how far the data and method actually test the hypothesis, so that the conclusion can be trusted
+!key A float used carefully can give reliable results (similar each time) that are not accurate (always faster than the true mean velocity). Reliability and accuracy are different.
+## Evaluating the method
+An evaluation names a limitation and says how it affected the results. The usual limitations:
+- **Sample size**: too few sites, stones or people to show a clear pattern.
+- **Sampling bias**: people or stones chosen by the student, or a survey at one time that misses some groups.
+- **Timing**: one day, one season, one state of the tide, or weather that made the day unusual (a river after heavy rain).
+- **Equipment**: a float blown by the wind, a clinometer hard to read on a short slope, a cheap noise meter.
+- **Human error**: misreading scales, losing count, different people working in different ways.
+- **Subjectivity**: judgements such as Powers' roundness or an environmental quality score depend on the person.
+- **Refusals**: people who would not answer may differ from those who did.
+> The float was sometimes caught in weed near the bank, so some times were too long and those velocities too low. | names the limitation and its effect on the results
+!def bias | a fault in the sample or method that pushes results one way, so they do not represent the whole
+!def limitation | a weakness in the method or data that reduces how far the results can be trusted
+!def subjective | depending on a person's judgement, so two people may record the same thing differently
+## Suggesting improvements
+An improvement must be specific and must fix a named limitation. "Do it better" or "take more care" earns nothing.
+| Limitation | Specific improvement | Why it helps |
+| five sites only | use ten sites at equal spacing | a clearer trend; anomalies stand out |
+| float blown by the wind | use a flow meter below the surface | measures true speed, not the surface drift |
+| survey on one weekday morning | repeat on a weekday afternoon and at the weekend | includes all kinds of shoppers |
+| 20 people asked | ask at least 50 | one unusual answer matters less |
+| roundness judged by different students | one student judges all stones, or use a roundness index | consistent, less subjective |
+| no trial of the questionnaire | run a pilot survey first | unclear questions are found and reworded |
+## Further work
+Suggestions for further work extend the enquiry rather than repeat it:
+- test a **new hypothesis** with the same data or site, for example pebble roundness as well as size
+- **compare** with another river, beach or town
+- repeat in another **season** or after a storm or flood to see change over time
+- add **secondary data**: census figures, flood records, old maps or photographs, satellite images
+!def secondary data | data collected by someone else, such as a census, published maps or websites, used to add to the students' own primary data
+## How Paper 4 asks for conclusions and evaluation
+Common wording, and what earns the marks:
+- "Do the results support the hypothesis?" A decision, two figures with units, and any exception.
+- "How reliable is your conclusion?" Weigh it up: what makes it trustworthy (a large sample, repeated readings) and what does not (one day, few sites).
+- "Suggest how the investigation could be improved." Specific changes tied to limitations, each with a reason.
+- "Suggest a further hypothesis." A testable statement linked to the same topic.
+!exam Paper 4 tests conclusion and evaluation (AO3) in both questions, worth about 12 of the 60 marks. Short, specific, evidence-based points score best.
+>>>
+F: Decision + evidence + exception :: the three parts of a conclusion to a hypothesis
+F: Limitation + its effect + improvement :: the three parts of a good evaluation point
+F: Reliable = repeatable; accurate = close to the true value :: two different qualities of data
+W: Writing "the hypothesis is proved": a small study can only support or reject it.
+W: A decision with no figures: support every conclusion with data from the results.
+W: Vague improvements such as "be more careful" or "do it again": say exactly what to change and why.
+W: Treating reliable and accurate as the same: repeat readings make data reliable; better equipment makes it accurate.
+M: What three decisions can a conclusion reach? :: the hypothesis is **true**, **partly true** or **false**
+M: What does reliable mean? :: the method would give **similar results** if **repeated**
+M: What does accurate mean? :: readings are **close to the true value**
+M: Give one improvement for a float that is blown by the wind. :: use a **flow meter** held **below the surface**
+M: What is a pilot survey for? :: to **test** the questionnaire or method **first** and fix problems
+M: Give one kind of further work. :: a **new hypothesis**, a **comparison** with another place, another **season**, or **secondary data**
+C: [1] Results show velocity rising at four of five sites but falling at one. Which conclusion fits best? | The hypothesis is proved | *The hypothesis is mostly true | The hypothesis is false | No conclusion is possible | The overall trend fits with one exception, so it is mostly or partly true.
+C: [1] What does it mean if results are reliable? | They are exactly correct | They were collected quickly | *The method would give similar results if repeated | They prove the hypothesis | Reliability is about consistency when the method is repeated.
+C: [1] Which change would most improve the accuracy of velocity readings? | *Using a flow meter instead of a float | Timing the float only once | Measuring at fewer sites | Using a lighter float | A flow meter measures below the surface and is not blown by the wind.
+C: [1] Which is a specific improvement to a shoppers' questionnaire? | Be more careful next time | Do it again | Ask nicer questions | *Ask 50 people instead of 20, at different times of day | It names the change and fixes small sample size and timing.
+C: [1] Which is an example of secondary data? | A pedestrian count by the students | A float time measured on the day | *Census figures for the town | A field sketch drawn on site | Secondary data is collected by someone else.
+C: [1] Why is judging pebble roundness by eye a limitation? | It takes no time | *It is subjective, so different people may judge differently | It needs a flow meter | It measures size not shape | Judgements depend on the person, so results may not be consistent.
+C: [1] A survey of shoppers was done on a Monday morning only. What is the main problem? | The sample is too large | The questions were too short | *People who shop at other times are missed, so the sample is biased | Mondays have no shoppers | Working people, for example, are less likely to be shopping then.
+C: [1] Which is the best suggestion for further work after a river study? | Measure the same sites again in the same way | *Compare the results with a second river | Use a bigger tape measure | Write the conclusion again | Further work extends the enquiry, for example by comparison with another place.
+C: [1] A student says "My data proves velocity increases downstream". What is wrong? | Nothing | Velocity cannot be measured | *A small study can support a hypothesis but cannot prove it | The word data is spelt wrongly | With few sites on one day, the results support the idea; they do not prove it for all rivers.
+C: [1] What is a pilot survey? | The final survey | A survey of pilots | A survey done by a teacher only | *A small trial run to test the method before the real survey | It finds unclear questions or practical problems before the main data collection.
+C: [1] Which shows the difference between reliable and accurate? | *A float can give similar times each run but still measure faster than the true mean velocity | Reliable data is always accurate | Accurate data is always biased | They mean the same thing | Consistent results (reliable) can still be wrong in the same way each time (not accurate).
+Q: [4] Hypothesis: "Velocity increases downstream." Velocities at sites 1 to 5 were 0.15, 0.22, 0.19, 0.31 and 0.40 m/s. Do the results support the hypothesis? Use data in your answer.
++ A decision: mostly or partly true :: partly|mostly|largely|generally|on the whole|=true|accept|agree
++ Figures showing the overall rise :: 0 15 & 0 40
++ The exception at site 3 :: anomal|except|fell|lower|drop
++ The overall rise stated :: rose|rise|higher|faster
+A: The hypothesis is mostly true. Velocity rose from 0.15 m/s at site 1 to 0.40 m/s at site 5. However, site 3 is an exception, as velocity fell from 0.22 to 0.19 m/s.
+Q: [3] Explain what makes results reliable, and suggest two ways to make a pebble survey more reliable.
++ Similar results if the method were repeated :: same result|similar result|if repeated|is repeated|consistent
++ A larger sample :: more pebbles|larger sample|bigger sample|more sites|more quadrat
++ Repeat on another day, or the same person measuring :: same person|another day|different day
+A: Results are reliable if the survey would give similar results when it is repeated. Students could measure a larger sample of pebbles at each site, and repeat the survey on another day.
+Q: [4] A student measured river velocity with a float at five sites on one afternoon. Suggest limitations of this method and how each could be improved.
++ The float shows only surface speed or is blown by wind :: surface|wind|blown
++ Use a flow meter :: flow meter|impeller
++ The float can get caught :: caught|stuck|snag|weed
++ One afternoon may not be typical: repeat on other days :: another day|different day|other days|rain|season
++ Few sites: use more :: more sites|ten sites|10 sites|more readings
+A: The float measures only the surface speed and can be blown by the wind, so a flow meter held below the surface would be more accurate. The float can get caught in weed near the bank, so that run should be repeated. Readings from one afternoon may not be typical, so the survey should be repeated on another day and at more sites.
+Q: [3] Students tested the hypothesis "Pebble size increases towards the back of the beach" on one beach. Suggest three ways to extend their investigation.
++ Compare with another beach :: another beach|other beach|second beach|different beach|compare
++ Repeat in another season or after storms :: season|winter|summer|storm|time of year|month
++ Test a new hypothesis :: roundness|longshore|drift|shape|groyne|new hypothesis|another hypothesis
++ Add secondary data :: secondary|old map|photograph|records
+A: Compare the results with a second beach that faces a different direction. Repeat the study in winter, after storms, to see whether the pattern changes with the season. Test a new hypothesis about pebble roundness on the same transects.
+Q: [4] Students asked 20 shoppers on a Monday morning where they lived, to find a store's sphere of influence. Evaluate how reliable their conclusion is likely to be.
++ A judgement: not very reliable :: not very reliable|limited|unreliable|cannot be trusted|less reliable
++ The sample is small :: small|only 20|few people|larger sample
++ One time is not typical :: weekend|one day|other days|different times|not typical|afternoon|evening
++ Some groups are over- or under-represented (bias) :: bias|retired|elderly|working people|at work|represent
++ A specific improvement :: larger sample|at least 50|=50|different times
+A: The conclusion is not very reliable. A sample of 20 is small, and one Monday morning is not typical, because many working people are at work then and retired people may be over-represented, which is a bias. A larger sample of at least 50, taken at different times and at the weekend, would give a better picture.
+Q: [3] A student wrote this conclusion: "My hypothesis was right because the results show it." Explain how the student could improve it.
++ State a clear decision: accepted, rejected or partly true :: partly|accept|reject|=true|=false|decision
++ Quote figures from the data :: figure|data|value|quote|statistic
++ Mention anomalies or exceptions :: anomal|except|did not fit|does not fit
++ Give reasons using geographical knowledge :: reason|why|knowledge|theory|process
+A: The student should state clearly whether the hypothesis is accepted, rejected or partly true. They should support the decision with figures from the data, such as the values at the first and last sites, and point out any anomalies that do not fit. They should also give reasons for the pattern using geographical knowledge.
