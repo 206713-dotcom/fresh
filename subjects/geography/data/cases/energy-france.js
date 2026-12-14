@@ -1,24 +1,23 @@
 // Case study: a country's energy (10.6.4), France, 1974 to today.
 GEO.cases['energy-france'] = {
   facts: [
-    { k: 'Nuclear electricity', v: '373 TWh in 2025, about 68% of the 547.5 TWh generated (RTE)', s: [0, 4] },
+    { k: 'Nuclear electricity', v: '373 TWh in 2025, 68.1% of the electricity generated (RTE)', s: [0, 4] },
     { k: 'Low-carbon electricity', v: '95.2% of electricity generated in mainland France in 2025 (521.1 TWh), a record', s: [0, 4] },
-    { k: 'Wind and solar', v: 'Wind 49.6 TWh (43.9 onshore, 5.7 offshore) and solar 32.9 TWh in 2025; hydro fell from its high 2024 level but stayed within historical averages', s: [4, 1] },
+    { k: 'Wind and solar', v: 'Wind 49.6 TWh (9.1% of generation) and solar 32.9 TWh (about 6%) in 2025; after an exceptional 2024, hydro fell back to a level like that of the years before 2023', s: [4, 1] },
     { k: 'Exports', v: 'Record net electricity exports of 92.3 TWh in 2025 (about 17% of production)', s: [2, 0] },
-    { k: 'Primary energy', v: 'Nuclear was 73% of France’s primary energy production in 2024; renewables were 15.8% of primary energy consumption', s: [5] },
-    { k: 'Energy independence', v: '61% in 2024; almost all fossil fuels used are imported', s: [5, 6] },
+    { k: 'Energy independence', v: '61% in 2024, a record (SDES); almost all fossil fuels used are imported', s: [5, 6] },
     { k: 'Messmer plan', v: 'Announced on 6 March 1974 by Prime Minister Pierre Messmer after the 1973 oil crisis, to make most of France’s electricity nuclear', s: [7, 8] },
-    { k: 'New reactors', v: 'Six EPR2 reactors at Penly, Gravelines and Bugey, estimated at €72.8 billion (2020 euros); first due at Penly in 2038, the others every 12 to 18 months after', s: [11, 12] },
-    { k: '2022 crisis', v: 'Nuclear output fell to 279 TWh, the lowest since 1988, and France was a net importer of electricity (16.5 TWh) for the first time since 1980', s: [9] }
+    { k: 'New reactors', v: 'Six EPR2 reactors at Penly, Gravelines and Bugey, estimated at €72.8 billion (2020 euros); first due at Penly in 2038', s: [11, 12] },
+    { k: '2022 crisis', v: 'Nuclear output fell to 279 TWh, the lowest since 1988, and France was a net importer of electricity (16.5 TWh)', s: [9] }
   ],
   parts: [
     {
       h: 'The energy mix',
       items: [
-        { t: '<b>Electricity:</b> in 2025 nuclear power produced 373 TWh, about 68% of the 547.5 TWh generated. Low-carbon sources (nuclear and renewables) made a record 95.2% (521.1 TWh).', s: [0, 4] },
-        { t: '<b>Renewables in electricity:</b> in 2025 wind produced 49.6 TWh (about 9% of generation) and solar 32.9 TWh (about 6%), alongside hydro.', s: [4, 1] },
+        { t: '<b>Electricity:</b> in 2025 nuclear power produced 373 TWh, 68.1% of the electricity generated. Low-carbon sources (nuclear and renewables) made a record 95.2% (521.1 TWh).', s: [0, 4] },
+        { t: '<b>Renewables in electricity:</b> in 2025 wind produced 49.6 TWh (9.1% of generation) and solar 32.9 TWh (about 6%), alongside hydro.', s: [4, 1] },
         { t: '<b>Fossil fuels in electricity:</b> output from fossil-fuel power stations fell to its lowest level in 75 years in 2025.', s: [3] },
-        { t: '<b>All energy, not just electricity:</b> nuclear was 73% of France’s primary energy production in 2024, but renewables were only 15.8% of primary energy consumption, and almost all the fossil fuels France uses are imported.', s: [5, 6] },
+        { t: '<b>All energy, not just electricity:</b> France’s energy independence rate was 61% in 2024, a record, but almost all the fossil fuels it uses are imported.', s: [5, 6] },
         { t: '<b>How it came about:</b> the Messmer plan, announced on 6 March 1974, answered the 1973 oil crisis, when France depended heavily on imported oil, with a large, state-led programme of standard reactor designs.', s: [7, 8] }
       ]
     },
@@ -26,11 +25,11 @@ GEO.cases['energy-france'] = {
       h: 'The impacts of the different types of energy being used',
       items: [
         { t: '<b>Nuclear, positive:</b> it keeps France’s electricity low-carbon (95.2% in 2025) and gave a record net export of 92.3 TWh in 2025.', s: [0, 2] },
-        { t: '<b>Nuclear, risk of relying on one source:</b> in 2022 stress corrosion found in some reactors forced long shutdowns, and the fleet was available only 54% of the time. Output fell to 279 TWh, the lowest since 1988, and France became a net importer for the first time since 1980; the Banque de France said the crisis came at the worst possible time.', s: [9, 10] },
-        { t: '<b>Nuclear, waste:</b> high-level radioactive waste is planned to go to Cigéo, a deep geological store at Bure. Andra’s 2025 estimate put its cost at €26.1–37.5 billion (2012 prices), and the regulator gave its opinion on the application in November 2025.', s: [18, 19] },
-        { t: '<b>Nuclear, cost and delay:</b> the Flamanville 3 EPR was connected to the grid in December 2024, about 12 years late. The Cour des comptes put its full cost at €23.7 billion (2023 euros), against a first estimate of €3.3 billion; EDF gives a lower figure, €13.2 billion, counted differently.', s: [13, 14] },
+        { t: '<b>Nuclear, risk of relying on one source:</b> in 2022 stress corrosion found in some reactors forced long shutdowns, and the fleet was available only 54% of the time. Output fell to 279 TWh, the lowest since 1988, and France became a net importer of electricity (16.5 TWh); the Banque de France said the crisis came at the worst possible time.', s: [9, 10] },
+        { t: '<b>Nuclear, waste:</b> high-level radioactive waste is planned to go to Cigéo, a deep geological store at Bure. Andra, the waste agency, updated its cost estimate in 2025, and in November 2025 the regulator backed the licence application.', s: [18, 19] },
+        { t: '<b>Nuclear, cost and delay:</b> the Flamanville 3 EPR was connected to the grid in December 2024, about 12 years late. The Cour des comptes put its full cost at €23.7 billion (2023 euros), against a first estimate of €3.3 billion.', s: [13, 14] },
         { t: '<b>Fossil fuels:</b> France imports almost all the fossil fuels it uses, so their prices and supply depend on other countries.', s: [6, 5] },
-        { t: '<b>Renewables:</b> wind and solar together produced about 82.5 TWh in 2025, and solar grew more than any source except nuclear. Hydro output varies with rainfall: it fell in 2025 from the high level of 2024 but stayed within historical averages.', s: [4, 1] }
+        { t: '<b>Renewables:</b> wind and solar together produced about 82.5 TWh in 2025. Hydro output varies with rainfall: after an exceptional 2024 it fell back in 2025 to a level like that of the years before 2023.', s: [4, 1] }
       ]
     },
     {
@@ -63,7 +62,7 @@ GEO.cases['energy-france'] = {
       ['Level 1 (1–3 marks)', 'Simple statements such as “France uses nuclear power” or “they build wind farms”. Little or no place-specific detail.'],
       ['0 marks', 'No creditable content.']
     ],
-    model: 'France’s electricity is dominated by nuclear power, which produced 373 TWh, about 68% of generation, in 2025. With hydro, wind (49.6 TWh) and solar (32.9 TWh), 95.2% of electricity was low-carbon. However, for all energy the mix is different: renewables were only 15.8% of primary energy consumption in 2024, and France still imports almost all the fossil fuels it uses. This mix began with the Messmer plan of March 1974, a response to the 1973 oil crisis. The strategies have mixed success. Nuclear gives low-carbon power and record net exports of 92.3 TWh in 2025, but relying on it is risky: in 2022 corrosion problems cut nuclear output to 279 TWh, so France was a net importer of electricity for the first time since 1980. New nuclear is planned, with six EPR2 reactors at Penly, Gravelines and Bugey costing an estimated €72.8 billion, but the first is not due until 2038, and Flamanville 3 cost €23.7 billion and was 12 years late. The PPE3 plan of 2026 is more sustainable, with up to 48 GW of solar by 2030 and 15 GW of offshore wind by 2035, but its solar target is lower than in earlier drafts. Closing the Cordemais coal plant from March 2027 cuts emissions, and Anah grants such as MaPrimeRénov’ helped pay for about 91,900 major home renovations in 2024, up 28%. Overall, France has low-carbon electricity, but cutting imported oil and gas is the bigger challenge.'
+    model: 'France’s electricity is dominated by nuclear power, which produced 373 TWh, about 68% of generation, in 2025. With hydro, wind (49.6 TWh) and solar (32.9 TWh), 95.2% of electricity was low-carbon. However, for all energy the picture is different: France’s energy independence was 61% in 2024, because it still imports almost all the fossil fuels it uses. This mix began with the Messmer plan of March 1974, a response to the 1973 oil crisis. The strategies have mixed success. Nuclear gives low-carbon power and record net exports of 92.3 TWh in 2025, but relying on it is risky: in 2022 corrosion problems cut nuclear output to 279 TWh, so France was a net importer of electricity (16.5 TWh) that year. New nuclear is planned, with six EPR2 reactors at Penly, Gravelines and Bugey costing an estimated €72.8 billion, but the first is not due until 2038, and Flamanville 3 cost €23.7 billion and was 12 years late. The PPE3 plan of 2026 is more sustainable, with up to 48 GW of solar by 2030 and 15 GW of offshore wind by 2035, but its solar target is lower than in earlier drafts. Closing the Cordemais coal plant from March 2027 cuts emissions, and Anah grants such as MaPrimeRénov’ helped pay for about 91,900 major home renovations in 2024, up 28%. Overall, France has low-carbon electricity, but cutting imported oil and gas is the bigger challenge.'
   },
   sources: [
     { t: 'Bilan électrique 2025 : principaux résultats', org: 'RTE', url: 'https://assets.rte-france.com/prod/public/2026-02/Bilan-electrique-2025-principaux-resultats.pdf', date: '2026-02' },

@@ -3,7 +3,7 @@ GEO.cases['volcano-pinatubo-1991'] = {
   facts: [
     { k: 'Date', v: 'climactic eruption on 15 June 1991, after smaller explosions from 12 June', s: [0, 16] },
     { k: 'Size', v: 'the second-largest eruption of the 20th century, and by far the largest to affect a densely populated area (USGS)', s: [0] },
-    { k: 'Plate boundary', v: 'destructive (convergent): oceanic crust of the South China Sea (Eurasian plate) subducting eastwards along the Manila Trench under Luzon', s: [3, 4, 17] },
+    { k: 'Plate boundary', v: 'destructive (convergent): oceanic crust of the South China Sea subducting eastwards along the Manila Trench under Luzon (USGS)', s: [3, 4, 17] },
     { k: 'Deaths', v: 'estimates range from 722 (NOAA) to 847 (USGS), counting later deaths from lahars and disease in camps; over 350 died during the eruption itself (NOAA)', s: [7, 9] },
     { k: 'Lives saved', v: 'more than 5,000 lives and US$250 million of property saved by forecasting and evacuation (USGS)', s: [1, 9] },
     { k: 'Sulfur dioxide', v: 'about 15 million tonnes put into the stratosphere (NASA)', s: [5] },
@@ -83,5 +83,5 @@ GEO.cases['volcano-pinatubo-1991'] = {
     { t: 'USGS Fact Sheet 115-97 (Mount Pinatubo)', org: 'USGS', url: 'https://pubs.usgs.gov/fs/1997/fs115-97', date: '1997' },
     { t: 'Can Pampanga’s last defense against lahar match severe rains?', org: 'Philippine Daily Inquirer', url: 'https://newsinfo.inquirer.net/610257/can-pampangas-last-defense-against-lahar-match-severe-rains', date: '2015' }
   ],
-  checked: 'Checked 2026-12-14: 26 claims checked; deaths 722 (NOAA) to 847 (USGS), lives saved more than 5,000 (20,000 unsupported), SO2 15 Mt and cooling about 0.6 °C (NASA), Clark evacuation more than 15,000 (USGS), megadike over 50 km (53 km in 2015; 56 km and the 2002 damage unsupported, so removed), and the megadike now described as built to protect San Fernando, not as having protected it.'
+  checked: 'Checked 2026-12-14: 26 claims checked; deaths 722 (NOAA) to 847 (USGS), lives saved more than 5,000 (20,000 unsupported), SO2 15 Mt and cooling about 0.6 °C (NASA), Clark evacuation more than 15,000 (USGS), megadike over 50 km (53 km in 2015; 56 km and the 2002 damage unsupported, so removed), and the megadike now described as built to protect San Fernando, not as having protected it; doubts re-checked 2026-12-14: Manila Trench subduction confirmed by USGS, “Eurasian plate” label removed (sources differ).'
 };
