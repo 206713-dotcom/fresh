@@ -115,8 +115,9 @@
       let tps = topicsOf(sid).filter((tp) => ![3, SKIP].includes(stateOf(tp.id)));
       if (st.order === 'weak') tps = tps.slice().sort((a, b) => rank[stateOf(a.id)] - rank[stateOf(b.id)]);
       for (const tp of tps) {
-        const s = stateOf(tp.id), need = (s === 1 ? 2 : 1) * tp.n - (covered[tp.id] || 0);
-        for (let i = 0; i < need; i++) (i < tp.n ? learn : more).push({ k: i < tp.n ? 'topic' : 'more', t: [tp.id] });
+        // the rating alone decides a topic's sessions, so topics rated the same get the same time: stuck two, the rest one
+        const s = stateOf(tp.id), need = (s === 1 ? 2 : 1) - (covered[tp.id] || 0);
+        for (let i = 0; i < need; i++) (i < 1 ? learn : more).push({ k: i < 1 ? 'topic' : 'more', t: [tp.id] });
       }
       const papers = [];
       (st.subs[sid].papers || []).forEach((pi) => { const p = BY[sid].papers[pi]; for (let i = papersHad[sid + '|' + p] || 0; i < 2; i++) papers.push({ k: 'paper', p, t: [] }); });
@@ -139,8 +140,9 @@
       q.more = q.more.slice(0, Math.max(0, q.share - q.learn.length - q.papers.length));
       if (want(q) <= q.share) return;
       const keepP = Math.min(q.papers.length, Math.max(1, Math.floor(q.share / 4))); q.papers = q.papers.filter((p, i, a) => a.findIndex((x) => x.p === p.p) === i).slice(0, keepP);
-      const room = Math.max(1, q.share - q.papers.length - q.more.length), per = Math.ceil(q.learn.length / room), g = [];
-      for (let i = 0; i < q.learn.length; i += per) g.push({ k: 'topic', t: [...new Set(q.learn.slice(i, i + per).flatMap((x) => x.t))].slice(0, 6) });
+      // pair topics up evenly: the groups differ by at most one topic
+      const room = Math.min(q.learn.length, Math.max(1, q.share - q.papers.length - q.more.length)), g = [];
+      for (let k = 0, i = 0; k < room; k++) { const j = Math.round((k + 1) * q.learn.length / room); g.push({ k: 'topic', t: [...new Set(q.learn.slice(i, j).flatMap((x) => x.t))].slice(0, 6) }); i = j; }
       q.learn = g;
     });
     // time to spare: a review session for every few topics
@@ -294,7 +296,7 @@
     const s = readSetup(f), t = today(), start = s.from > t ? s.from : t, ks = Object.keys(s.subs);
     const last = ks.reduce((a, k) => (s.subs[k].exam > a ? s.subs[k].exam : a), s.mock); let slots = 0, days = 0;
     for (let d = start; d < last && days < 400; d = addDays(d, 1)) { const m = minutesOn(d, s); if (m) days++; slots += Math.floor((m + s.brk) / (s.len + s.brk)); }
-    const need = ks.reduce((a, k) => a + BY[k].topics.reduce((b, x) => b + (+x.split(' | ')[1] || 1), 0) + s.subs[k].papers.length * 2, 0);
+    const need = ks.reduce((a, k) => a + BY[k].topics.length + s.subs[k].papers.length * 2, 0);
     out.innerHTML = !ks.length ? 'Tick at least one subject above.' : s.mock <= start ? 'Your mocks must be after the day you start.' :
       `<b>${slots} sessions</b> on ${days} study days (${fmtMin(slots * s.len)}) for ${ks.length} subject${ks.length === 1 ? '' : 's'}, which need about <b>${need}</b>. ${slots >= need ? `That covers every topic${slots > need ? `, with ${slots - need} left for review` : ''}.` : `That is ${need - slots} short, so some topics will be paired up. More time, or rating topics you know as “got it”, will help.`}`;
   }

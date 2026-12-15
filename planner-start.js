@@ -44,8 +44,8 @@
   }
   // every day from one day to another, whichever is first
   const span = (a, b) => { const [x, y] = a <= b ? [a, b] : [b, a], out = []; for (let d = x; d <= y && out.length < 400; d = addDays(d, 1)) out.push(d); return out; };
-  // the sessions a full plan needs: one per topic (big topics more) and two per paper
-  const needFor = (ids, subjects) => ids.reduce((a, id) => { const s = subjects.find((x) => x.id === id); return s ? a + s.topics.reduce((b, x) => b + (+x.split(' | ')[1] || 1), 0) + s.papers.length * 2 : a; }, 0);
+  // the sessions a full plan needs: one per topic and two per paper
+  const needFor = (ids, subjects) => ids.reduce((a, id) => { const s = subjects.find((x) => x.id === id); return s ? a + s.topics.length + s.papers.length * 2 : a; }, 0);
   // the days a month view shows: whole weeks, Monday first
   function monthCells(ym) {
     const [y, m] = ym.split('-').map(Number), start = mondayOf(`${ym}-01`), last = dayKey(new Date(y, m, 0));
@@ -532,8 +532,8 @@
     if (b) { b.disabled = !st.ok; b.textContent = !st.n ? 'Tick a topic' : !st.pap ? 'Tick a paper' : st.un ? `Rate ${st.un} more` : nx ? `Next: ${nx.name}` : 'Continue'; }
   }
   function fillBody(sid) { const b = $(`[data-mbody="${sid}"]`, stage); if (!b) return; b.innerHTML = mockBody(BY[sid]); tids(BY[sid]).forEach(syncRow); syncSub(sid); coachDraw(false); }
-  // the sessions the plan needs now: one per topic in the mocks (big topics more, weak topics twice) and two per paper
-  const needNow = () => SUBJ.filter((s) => W.plan.has(s.id)).reduce((a, s) => a + (W.pap[s.id] ? W.pap[s.id].size : s.papers.length) * 2 + s.topics.reduce((b, x, i) => (isIn(`${s.id}:${i}`) ? b + (+x.split(' | ')[1] || 1) * (W.conf[`${s.id}:${i}`] === 1 ? 2 : 1) : b), 0), 0);
+  // the sessions the plan needs now: one per topic in the mocks (weak topics twice) and two per paper
+  const needNow = () => SUBJ.filter((s) => W.plan.has(s.id)).reduce((a, s) => a + (W.pap[s.id] ? W.pap[s.id].size : s.papers.length) * 2 + s.topics.reduce((b, x, i) => (isIn(`${s.id}:${i}`) ? b + (W.conf[`${s.id}:${i}`] === 1 ? 2 : 1) : b), 0), 0);
   // the free-days step: show which days are on, the hours, and what that adds up to
   const WDAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   function freeRange(a, b, on, base) { if (base) W.off = new Set(base); span(a, b).forEach((d) => { if (W.days.has(d)) { if (on) W.off.delete(d); else W.off.add(d); } }); paintFree(); }

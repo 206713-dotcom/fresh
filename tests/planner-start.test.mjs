@@ -14,8 +14,8 @@ test('sessions that fit and sessions a plan needs', () => {
   assert.deepEqual(S.slotsFor(S.PACES.steady, '2026-12-07', '2026-12-14'), { sessions: 11, days: 7 });
   assert.deepEqual(S.slotsFor(S.PACES.light, '2026-12-07', '2026-12-08'), { sessions: 1, days: 1 });
   assert.deepEqual(S.slotsFor(S.PACES.steady, '2026-12-07', '2026-12-07'), { sessions: 0, days: 0 });
-  assert.equal(S.needFor(['maths'], SUBJECTS), 4 + 4);   // a big topic counts twice, each paper twice
-  assert.equal(S.needFor(['maths', 'biology', 'nope'], SUBJECTS), 8 + 2 + 6);
+  assert.equal(S.needFor(['maths'], SUBJECTS), 3 + 4);   // one session per topic, whatever its size, and each paper twice
+  assert.equal(S.needFor(['maths', 'biology', 'nope'], SUBJECTS), 7 + 2 + 6);
 });
 
 test('a month view is whole weeks from Monday', () => {

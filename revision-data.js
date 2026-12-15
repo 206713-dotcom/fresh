@@ -1,6 +1,6 @@
 /* Fresh Planner: the subjects for the revision schedule maker (revision.js). One entry per IGCSE subject:
    its Cambridge code, its Fresh page, its exam papers and its syllabus topics in syllabus order.
-   A topic written "Name | 2" needs two sessions (a big topic); students can add their own topics too.
+   A topic written "Name | 2" is a big topic (shown as such); every topic gets the same sessions for the same rating. Students can add their own topics too.
    Topics are saved by their number: add new ones at the END of a list, never in the middle.
    The parts of each topic and the GIS mock list are in planner-syllabus.js. */
 window.FRESH_REVISION_SUBJECTS = [
