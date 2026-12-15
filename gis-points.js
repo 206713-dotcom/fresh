@@ -148,6 +148,11 @@
         balance: () => state.balance,
         adjust(amount, label, claim) {
           if (!Number.isSafeInteger(amount) || !amount) return false;
+          // points earned by studying in a subject are multiplied by the student's Summon mutations (studyBoost)
+          if (amount > 0 && subject !== "Fresh") {
+            const x = studyBoost();
+            if (x > 1) { amount = Math.round(amount * x); label = `${label} (×${+x.toFixed(2)})`; }
+          }
           const claimKey = claim ? subject + "/" + claim : null;
           if (claimKey && claims.has(claimKey)) return false;
           const next = state.balance + amount;
@@ -241,13 +246,22 @@
     hasClaim: (subject, claim) => readWallet().claims.includes(subject + "/" + claim),
     subjects: subjects.map(([id, name]) => ({id, name}))
   };
+  // Some Summon mutations multiply the points earned by studying (questions, lessons, games: every subject's points,
+  // not the Shop, boxes, codes or badges): 1, plus the boost of every mutated item the student owns.
+  const BOOSTS = {golden: .1, festive: .25, rainbow: .25, crystal: .5, bloodmoon: 1, eternal: 2};
+  function studyBoost() {
+    try {
+      const st = JSON.parse(localStorage.getItem("fresh:summon:v1"));
+      return 1 + Object.values(st && st.muts || {}).reduce((a, m) => a + (BOOSTS[m] || 0), 0);
+    } catch { return 1; }
+  }
+
   // Summon mutations (summon.js) earn on every Fresh page, but only while the page is on screen and online, and only in
   // one tab: the tab holding "fresh:summon:tab" (refreshed every 2 s, free once 6 s old). Earnings bank in
   // "fresh:summon:v1" and are collected by hand on summon.html; every mutation adds its rate, with no limit.
   const mutations = (() => {
     const KEY = "fresh:summon:v1", TAB = "fresh:summon:tab", me = Math.random().toString(36).slice(2);
     const rates = {shiny: .003, frozen: .006, golden: .01, neon: .015, toxic: .02, festive: .02, rainbow: .025, electric: .03, inferno: .04, crystal: .05, galaxy: .06, shadow: .07, bloodmoon: .09, glitch: .11, celestial: .15, void: .2, eternal: .25};
-    const day = () => new Date().toLocaleDateString("en-CA");
     const read = () => { try { const s = JSON.parse(localStorage.getItem(KEY)); return s && typeof s === "object" ? s : null; } catch { return null; } };
     const rate = st => Object.values(st && st.muts || {}).reduce((a, m) => a + (rates[m] || 0), 0);
     let last = Date.now(), where = "";
@@ -276,7 +290,7 @@
         if (document.hidden) letGo(); else { last = Date.now(); tick(); timer = setInterval(tick, 2000); }
       });
     }
-    return {rates, rate, where: () => where};
+    return {rates, rate, boosts: BOOSTS, boost: studyBoost, where: () => where};
   })();
   window.FreshPoints.mutations = mutations;
 
