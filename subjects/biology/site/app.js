@@ -178,15 +178,17 @@ function qHtml(q, n) {
 }
 function record(q, score, answer) {
   const all = PR(); all[q.id] = { score, max: q.max, answer: answer || '', at: Date.now() }; store.set('bio.practice', all);
-  S = loadState(); logMistakes(S, { items: [q], marks: { [q.id]: score }, flags: [] }); saveState(S);   // wrong answers go to the Mistakes notebook
+  // each answer is its own attempt with its own id, so a later right answer clears the mistake an earlier wrong one made
+  S = loadState(); logMistakes(S, { id: 'p-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), items: [q], marks: { [q.id]: score }, flags: [] }); saveState(S);   // wrong answers go to the Mistakes notebook
   if (score >= q.max) points(3, 'Correct practice answer', 'question:' + q.id);
 }
+const reviseLink = q => { const l = BY[q.lessonId]; return l && location.hash !== '#' + l.id ? ` <a class="fb-revise" href="#${esc(l.id)}">Revise ${esc(num(l))} ${esc(l.title)} ${ARROW}</a>` : ''; };
 function wirePractice(root, find) {
   root.addEventListener('click', e => {
     const card = e.target.closest('[data-bq]'); if (!card) return; const q = find(card.dataset.bq); if (!q) return; const fb = $('.fb', card);
     const o = e.target.closest('[data-bo]');
-    if (o && !o.disabled) { const ok = o.dataset.bo === q.correct; $$('[data-bo]', card).forEach(b => { b.disabled = true; if (b.dataset.bo === q.correct) b.classList.add('is-right'); else if (b === o) b.classList.add('is-wrong'); }); fb.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.innerHTML = `<b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(q.explanation || '')}`; record(q, ok ? q.max : 0); return; }
-    if (e.target.closest('[data-bcheck]')) { const v = Number($('[data-bn]', card).value), ok = Number.isFinite(v) && Math.abs(v - q.correct) <= (q.tolerance || 0); fb.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.innerHTML = `<b>${ok ? 'Correct.' : 'Not quite.'}</b> The answer is ${esc(q.correct)}. ${esc(q.explanation || '')}`; record(q, ok ? q.max : 0, String(v)); return; }
+    if (o && !o.disabled) { const ok = o.dataset.bo === q.correct; $$('[data-bo]', card).forEach(b => { b.disabled = true; if (b.dataset.bo === q.correct) b.classList.add('is-right'); else if (b === o) b.classList.add('is-wrong'); }); fb.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.innerHTML = `<b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(q.explanation || '')}${ok ? '' : reviseLink(q)}`; record(q, ok ? q.max : 0); return; }
+    if (e.target.closest('[data-bcheck]')) { const v = Number($('[data-bn]', card).value), ok = Number.isFinite(v) && Math.abs(v - q.correct) <= (q.tolerance || 0); fb.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.innerHTML = `<b>${ok ? 'Correct.' : 'Not quite.'}</b> The answer is ${esc(q.correct)}. ${esc(q.explanation || '')}${ok ? '' : reviseLink(q)}`; record(q, ok ? q.max : 0, String(v)); return; }
     const self = e.target.closest('[data-bself]');
     if (self || e.target.closest('[data-bmark]')) {
       const ta = $('textarea', card), answer = ta.value.trim(), st = $('.wq-status', card); if (!answer) { st.textContent = 'Write an answer first.'; ta.focus(); return; }
@@ -293,7 +295,13 @@ function quickFill() {
 function levelPrompt() {
   const d = document.createElement('div'); d.className = 'lvl-pop'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Find your level');
   d.innerHTML = `<div class="panel"><button type="button" class="kt-x" data-x aria-label="Close">×</button><p class="kicker">New here?</p><h2>Find your level in ${topics.length} questions.</h2><p>One question from each topic of the syllabus. It tells you which topics you know and which to start with.</p><div class="hm-row"><a class="btn" href="#level-test" data-x>Take the Level Test ${ARROW}</a><button type="button" class="btn ghost" data-x>Maybe later</button></div><p class="hm-note">You can find it any time on the home screen.</p></div>`;
-  document.body.append(d); d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-x]')) d.remove(); });
+  // a real dialog: Freshly's hello waits while it is open, Escape closes it, and it never follows the student to another page
+  d.setAttribute('aria-modal', 'true');
+  const back = document.activeElement, close = () => { if (!d.isConnected) return; d.remove(); removeEventListener('hashchange', close); document.removeEventListener('keydown', esc); if (back && back.focus && location.hash === '#biology') back.focus({ preventScroll: true }); };
+  const esc = e => { if (e.key === 'Escape') close(); };
+  document.body.append(d); d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-x]')) close(); });
+  addEventListener('hashchange', close); document.addEventListener('keydown', esc);
+  const first = d.querySelector('.btn'); if (first) first.focus({ preventScroll: true });
 }
 // a topic: its lessons as numbered cards, the way Chemistry shows a topic's lectures
 function vTopic(t) {
@@ -684,7 +692,7 @@ function stagePick() {
 }
 // the three lots of start-up data and the tools module are fetched together, not one lot after another
 const bootExtra = Promise.all(topics.map(t => fetch(`site/extra/${t.id}.json?v=2`).then(r => r.ok ? r.json() : null).then(d => { if (d && d.topic === t.id) EXTRA[t.id] = d; }).catch(() => { })));
-const bootTools = import('./tools.js?v=7'); bootTools.catch(() => { });
+const bootTools = import('./tools.js?v=8'); bootTools.catch(() => { });
 await Promise.all([bootExtra, fetch('site/extra/syllabus.json?v=2').then(r => r.ok ? r.json() : null).then(d => { if (d) { SYLLABUS = d.objectives || []; SUBTOPICS = d.subtopics || null; } }).catch(() => { }),
   fetch('site/films2/index.json?v=1').then(r => r.ok ? r.json() : { topics: [] }).then(ix => Promise.all((ix.topics || []).map(id => fetch(`site/films2/${id}.json?v=1`).then(r => r.ok ? r.json() : null).then(d => { if (d && d.topic === id) FILMS2[id] = d; }).catch(() => { })))).catch(() => { }),
   ...topics.map(t => fetch(`site/extra2/${t.id}.json?v=1`).then(r => r.ok ? r.json() : null).then(d => { if (d && d.topic === t.id) EXTRA2[t.id] = d; }).catch(() => { }))]);

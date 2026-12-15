@@ -1063,3 +1063,6 @@ html.rv-on.qpt-dock .rv { right: clamp(420px, 44vw, 760px); }
 @media (max-width: 860px) { .tut-box { grid-template-columns: 1fr; } .tut-side { display: none; } .tut-body { padding: 6px 18px 20px; } }
 .t-spot { outline: 4px solid var(--sun) !important; outline-offset: 6px; border-radius: 22px; animation: tSpot 1.2s ease-in-out 3; }
 @keyframes tSpot { 50% { outline-color: rgba(240, 154, 46, .25); } }
+
+/* a wrong answer points to the lesson that teaches it */
+.fb .fb-revise { display: inline-block; margin-top: 4px; font-family: var(--display); font-weight: 500; font-size: 14.5px; }

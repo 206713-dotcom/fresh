@@ -476,7 +476,7 @@ export function createTools(ctx) {
     const draw = () => {
       lsSet('bio.mis.filter', f); const all = entries(), rows = shown(all); sums(all);
       $('#misN', root).textContent = plural(rows.length, 'question');
-      $('#misTest', root).disabled = !rows.length;
+      $('#misTest', root).disabled = !rows.length; $('.bt-misact', root).hidden = !all.length;
       list.innerHTML = rows.length ? rows.map(itemHtml).join('') : `<div class="panel bt-empty"><h2>${all.length ? 'Nothing matches.' : 'No mistakes yet.'}</h2><p>${all.length ? 'Change the filters to see more.' : 'Questions you get wrong in lessons, <a href="#practice">practice</a> and <a href="#exams">mocks</a> collect here, ready to retry.'}</p></div>`;
     };
     const setM = (id, fn) => { const S = L(), m = S.mistakes[id]; if (!m) return null; fn(m); save(S); return m; };
