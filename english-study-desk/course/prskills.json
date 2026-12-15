@@ -17,6 +17,7 @@
               ["Omniscient third person", "The narrator knows every character’s thoughts and may comment", "Authority, irony, a wide view of a community"],
               ["Retrospective narrator", "An older narrator looking back", "Hindsight, regret, humour about a younger self"]
             ]},
+            {"fig": "scale", "title": "How close the narration stays", "ends": ["Inside one mind", "A view of everyone"], "points": [["First person", 5, "only what ‘I’ notices, believes or admits"], ["Retrospective narrator", 15, "an older narrator: hindsight and regret"], ["Close third person", 35, "mostly one character’s thoughts, some distance"], ["Omniscient third person", 92, "knows every mind; may comment"]]},
             {"key": "Always separate the narrator from the writer: ‘Desai’s narrator…’ or ‘the writer makes the narrator seem…’."}
           ]
         },
@@ -25,6 +26,7 @@
           "b": [
             "**Perspective** (or point of view) is the position from which events are seen. A description often tells you as much about the **observer** as the thing observed.",
             {"eg": "Invented example. ‘The new teacher smiled too patiently, as if she had already decided about us.’ The words ‘too patiently’ and ‘as if’ are judgements, not facts. They reveal the narrator’s suspicion and perhaps their insecurity, so the reader learns about the class as much as the teacher.", "label": "Invented example: a judging observer"},
+            {"fig": "annot", "title": "Whose judgement is it?", "q": "The new teacher smiled too patiently, as if she had already decided about us.", "ref": "Invented example (this lesson)", "notes": [["too patiently", "Judging adverb", "an opinion, not a fact"], ["as if", "Guess at her mind", "shows the narrator’s suspicion"], ["decided about us", "Observer revealed", "hints at the narrator’s own insecurity"]]},
             {"ul": [
               "Ask: is this fact, or someone’s opinion?",
               "Look for judging words: ‘too’, ‘seemed’, ‘as if’, ‘obviously’.",
@@ -45,6 +47,7 @@
           "b": [
             "An **unreliable narrator** is one whose account we have reason to doubt, through youth, bias, ignorance or self-deception. Even a reliable narrator may let the reader understand more than the characters do; this is **dramatic irony** in prose.",
             {"eg": "In Hullabaloo in the Guava Orchard, the town treats Sampath’s remarks as mysterious wisdom. Readers, however, know he learned private details by reading letters at the post office. Desai’s narration lets us see the gap between the crowd’s reverence and the truth, which makes the townspeople’s awe comic.", "label": "Worked example: the reader knows more"},
+            {"fig": "flow", "title": "How the reader’s knowledge makes the crowd comic", "steps": ["The town treats Sampath’s remarks as mysterious wisdom.", "The reader knows he read their letters at the post office.", "The gap between reverence and truth is dramatic irony.", "The townspeople’s awe becomes comic, not moving.", "Close to Sampath, we still share his longing for quiet."]},
             {"warn": "Do not take every description as true. In first-person writing especially, ask what the narrator might be missing or hiding."}
           ]
         },
@@ -158,7 +161,8 @@
               ["Crowded, public", "Being watched, performance, pressure", "Tension, embarrassment"],
               ["Threshold (door, gate, window)", "Choice between inside and outside", "A moment of decision"]
             ]},
-            {"eg": "In Hullabaloo in the Guava Orchard, the orchard first gives Sampath distance from Shahkot. As visitors, business and officials arrive, the town’s pressures follow him there. The same place changes from escape to stage, which shows that he cannot easily get away from the demands of others.", "label": "Worked example: a setting that changes"}
+            {"eg": "In Hullabaloo in the Guava Orchard, the orchard first gives Sampath distance from Shahkot. As visitors, business and officials arrive, the town’s pressures follow him there. The same place changes from escape to stage, which shows that he cannot easily get away from the demands of others.", "label": "Worked example: a setting that changes"},
+            {"fig": "flow", "title": "The orchard: from escape to stage", "steps": ["Sampath escapes to the orchard, away from Shahkot.", "It gives him quiet, space and the chance to be left alone.", "Visitors, business and officials arrive.", "The town’s pressures follow him: he is watched and talked about.", "He can leave the town, but not what others want from him."]}
           ]
         },
         {
@@ -166,6 +170,7 @@
           "b": [
             "Atmosphere comes from precise word choices: adjectives and verbs of light, sound, temperature and movement.",
             {"eg": "Invented example. ‘The corridor stretched ahead, its strip-lights buzzing and blinking, every door shut.’ The verb ‘stretched’ makes the corridor seem endless; ‘buzzing and blinking’ gives an uneasy, unreliable light; ‘every door shut’ suggests rejection. The atmosphere is tense and lonely before anything happens.", "label": "Invented example: building tension"},
+            {"fig": "annot", "title": "Building tension in one sentence", "q": "The corridor stretched ahead, its strip-lights buzzing and blinking, every door shut.", "ref": "Invented example (this lesson)", "notes": [["stretched", "Verb choice", "makes the corridor seem endless"], ["buzzing and blinking", "Sound and light", "give an uneasy, unreliable light"], ["every door shut", "Closing detail", "suggests rejection and loneliness"]]},
             {"ul": [
               "Light: dim, flickering, glaring, golden.",
               "Sound: silence, hum, distant noise, sudden crash.",
@@ -180,7 +185,8 @@
           "b": [
             "**Pathetic fallacy** gives human feelings to weather or nature, so it seems to reflect a character’s mood or the events. A **symbolic setting** stands for an idea, such as a locked room for confinement or a garden for freedom.",
             {"warn": "Not all weather is pathetic fallacy. Check whether it mirrors a character’s feelings, contrasts with them, or simply sets the scene."},
-            {"eg": "Invented example. ‘On the day of the funeral, the sun shone on everything, cheerful and careless.’ This is a contrast, not a reflection: the bright weather ignores the family’s grief, which makes their loss feel lonelier.", "label": "Invented example: weather that contrasts"}
+            {"eg": "Invented example. ‘On the day of the funeral, the sun shone on everything, cheerful and careless.’ This is a contrast, not a reflection: the bright weather ignores the family’s grief, which makes their loss feel lonelier.", "label": "Invented example: weather that contrasts"},
+            {"fig": "contrast", "title": "Weather that reflects, weather that contrasts", "left": ["Reflecting weather", ["Seems to share a character’s feelings", "This is pathetic fallacy", "The mood is echoed and made stronger"]], "right": ["Contrasting weather", ["The funeral sun is ‘cheerful and careless’", "It ignores the family’s grief", "Their loss feels lonelier"]]}
           ]
         },
         {
@@ -288,13 +294,15 @@
           "b": [
             "Do not hunt for techniques first. Start with the impression the passage gives you, then find the words that create it.",
             {"eg": "Invented example. ‘The crowd swallowed him.’ Impression: he disappears completely and suddenly. Word: ‘swallowed’ makes the crowd a huge creature consuming him, so he loses his individuality. A plainer verb, ‘surrounded’, would keep him visible; ‘swallowed’ makes his disappearance total and a little frightening.", "label": "Invented example: impression first"},
-            {"eg": "Blake’s ‘A little black thing among the snow,’ shows how one noun changes everything. ‘Child’ would give him dignity; ‘thing’ makes him an object, as though the world no longer sees him as a person. The reader is shocked into seeing what work has done to him.", "label": "Worked example: one noun"}
+            {"eg": "Blake’s ‘A little black thing among the snow,’ shows how one noun changes everything. ‘Child’ would give him dignity; ‘thing’ makes him an object, as though the world no longer sees him as a person. The reader is shocked into seeing what work has done to him.", "label": "Worked example: one noun"},
+            {"fig": "contrast", "title": "One noun changes everything", "left": ["If Blake had written ‘child’", ["The boy keeps his dignity", "A person the world can see"]], "right": ["Blake writes ‘thing’", ["An object, not a person", "The world no longer sees him", "The reader is shocked"]]}
           ]
         },
         {
           "h": "4. Patterns and layers",
           "b": [
             "Top answers look beyond single words to **patterns** (several words from one field) and **layers** (more than one meaning in a word).",
+            {"fig": "annot", "title": "A semantic field at work", "q": "The office was a hive: phones droned, printers buzzed, and the manager swarmed between desks.", "ref": "Invented example (this lesson)", "notes": [["hive", "Metaphor", "starts a field of bees"], ["phones droned, printers buzzed", "Semantic field", "workers seem busy but mindless, like insects"], ["swarmed", "Verb choice", "makes the manager seem threatening"]]},
             {"eg": "Invented example. ‘The office was a hive: phones droned, printers buzzed, and the manager swarmed between desks.’ ‘Hive’, ‘droned’, ‘buzzed’ and ‘swarmed’ form a field of bees. The pattern makes the workers seem like insects, busy but mindless, and makes the manager seem threatening.", "label": "Invented example: a semantic field"},
             {"ul": [
               "Look for words that could mean two things, and say both.",
@@ -315,7 +323,8 @@
               "Add a second meaning or link to a pattern.",
               "Return to the question."
             ]},
-            {"warn": "Ban these phrases: ‘this is effective’, ‘it makes the reader want to read on’, ‘it creates a vivid image’. Say exactly what the reader sees, feels or suspects."}
+            {"warn": "Ban these phrases: ‘this is effective’, ‘it makes the reader want to read on’, ‘it creates a vivid image’. Say exactly what the reader sees, feels or suspects."},
+            {"fig": "scale", "title": "From a vague comment to a precise effect", "ends": ["Vague", "Precise"], "points": [["‘This is effective’", 5, "says nothing about what the reader feels"], ["‘It creates a vivid image’", 15, "true of every image"], ["‘Swallowed’ makes the crowd a creature", 65, "names what the word suggests"], ["So he loses his individuality", 92, "the effect on meaning, in this moment"]]}
           ]
         }
       ],
@@ -405,6 +414,7 @@
           "b": [
             "**Telling** states a trait directly (‘she was nervous’). **Showing** lets the reader infer it from details. Showing usually gives you more to analyse.",
             {"eg": "Invented example. ‘Mara said she was ready to leave, yet she folded her ticket into a square no bigger than a fingernail.’ The writer never says Mara is hesitant. The small, fussy action contradicts her confident words, so the reader infers doubt beneath her decision. The gap between speech and action is the characterisation.", "label": "Invented example: action against speech"},
+            {"fig": "annot", "title": "The gap between words and action", "q": "Mara said she was ready to leave, yet she folded her ticket into a square no bigger than a fingernail.", "ref": "Invented example (this lesson)", "notes": [["said she was ready", "Speech", "confident words on the surface"], ["yet", "Turning word", "warns that the action will contradict them"], ["no bigger than a fingernail", "Small physical detail", "fussy folding shows hidden doubt"]]},
             {"tip": "When a character’s words and actions disagree, analyse the gap: it is often the most revealing moment in a passage."}
           ]
         },
@@ -418,6 +428,7 @@
               "Ask who acts as a foil, and what the contrast shows."
             ]},
             {"eg": "Invented example. Early in a story Mara folds her ticket small; at the end she smooths it flat on the table. The repeated object, handled differently, marks a change in resolve without a word of explanation.", "label": "Invented example: a gesture that develops"},
+            {"fig": "contrast", "title": "One object, two moments", "left": ["Early in the story", ["Mara folds her ticket small", "Her words say ready; her hands show doubt"]], "right": ["At the end", ["She smooths it flat on the table", "Resolve, shown without a word"]]},
             {"eg": "In Hullabaloo in the Guava Orchard, Desai contrasts Kulfi’s inventiveness, Pinky’s courtship and Sampath’s attachment to the monkeys. Each begins with an appetite or attachment and creates a new complication, so the family members light up one another’s different kinds of longing.", "label": "Worked example: characters side by side"}
           ]
         },
@@ -430,6 +441,7 @@
               "Does the character stand for a group, an attitude or a value?",
               "Is the character used for comedy, satire or warning?"
             ]},
+            {"fig": "scale", "title": "Sampath: do we laugh or care?", "ends": ["We laugh", "We feel for him"], "points": [["The crowd’s reverence", 15, "comic: his ‘wisdom’ comes from their letters"], ["Climbing into the guava tree", 50, "absurd, but deeply understandable"], ["Visitors and officials fill the orchard", 80, "we share his frustration"]]},
             {"warn": "Do not judge a character only by your own standards (‘he is a bad father’). Explain how the writer shapes our judgement, and whether it is meant to be simple or mixed."}
           ]
         },

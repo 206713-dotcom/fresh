@@ -14,6 +14,7 @@
               ["1.1 The court", "Theseus and Hippolyta count down four days to their wedding. Egeus demands that Hermia marry Demetrius. Theseus gives her until the new moon: obey, die, or live as a nun. Alone, Lysander and Hermia plan to flee to his widowed aunt’s house, seven leagues away. Helena decides to tell Demetrius.", "Law is set against love, and Helena’s choice sends all four lovers into the wood."],
               ["1.2 Quince’s house", "Peter Quince casts ‘Pyramus and Thisbe’ for the Duke’s wedding. Bottom wants to play Thisbe and the lion as well as Pyramus. The men agree to rehearse secretly in the palace wood by moonlight.", "A comic prose subplot begins, and the players take the same path as the lovers."]
             ]},
+            {"fig": "flow", "title": "How Act 1 sends everyone into the wood", "steps": ["Egeus demands that Hermia marry Demetrius, not Lysander.", "Theseus gives her until the new moon: obey, die, or live as a nun.", "Hermia and Lysander plan to meet in the wood and flee to his aunt’s house.", "Helena decides to tell Demetrius, hoping to win his attention.", "The mechanicals choose the same wood to rehearse in secret by moonlight."]},
             {"key": "Act 1 builds a problem in Athens and points every group of characters towards the wood, where the problem will be scrambled before it is solved."}
           ]
         },
@@ -21,7 +22,9 @@
           "h": "2. Law against love",
           "b": [
             "Egeus enters ‘Full of vexation’ and begs ‘the ancient privilege of Athens’: because Hermia is his, he may dispose of her. The **patriarchal** law gives a daughter no free choice of husband. Theseus backs the law, telling Hermia her father should be ‘as a god’ to her, and offers only death or a life ‘withering on the virgin thorn’.",
+            {"fig": "scale", "title": "Who holds power in Act 1 Scene 1", "ends": ["Least power", "Most power"], "points": [["Hermia", 8, "may only obey, die or become a nun"], ["Lysander", 30, "can escape the law only by fleeing"], ["Demetrius", 55, "has Egeus and the law on his side"], ["Egeus", 75, "claims ‘the ancient privilege of Athens’"], ["Theseus", 95, "the Duke: his judgement is the law"]]},
             "Hermia’s reply is bold for a daughter in front of a ruler: ‘I would my father looked but with my eyes.’ Theseus answers that her eyes must look with her father’s judgement. The quarrel is already about **eyes and seeing**, the idea the love-juice will later make literal.",
+            {"fig": "annot", "q": "I would my father looked but with my eyes", "ref": "Hermia, 1.1", "notes": [["I would", "Polite wish", "keeps her defiance respectful but firm"], ["looked", "Verb of seeing", "begins the play’s struggle over who decides what lovers see"], ["my eyes", "Possessive pronoun", "claims the right to her own judgement"]]},
             {"eg": "Hermia’s wish that her father ‘looked but with my eyes’ turns a legal dispute into a question of perception. Theseus reverses her words, insisting that her eyes obey Egeus’s judgement. Shakespeare plants the play’s central image of eyes here, so when Oberon later controls love by squeezing juice on sleeping eyes, the audience recognises the same struggle over who decides what a lover sees.", "label": "Linking a moment to the whole play"},
             {"warn": "The opening is not simply romantic. Theseus admits he wooed Hippolyta ‘with my sword’: the wedding that frames the play begins in conquest."}
           ]
@@ -31,12 +34,14 @@
           "b": [
             "Left alone, Lysander comforts Hermia with ‘The course of true love never did run smooth’. The line makes their crisis sound like the familiar fate of lovers in stories, and it also promises the audience a bumpy route ahead.",
             "Helena’s **soliloquy** closes the scene. She is thought ‘as fair’ as Hermia in Athens, yet Demetrius cannot see it, so she concludes that ‘Love looks not with the eyes but with the mind’: love is irrational and blind, like Cupid. Then she decides to betray her friend’s secret simply to win Demetrius’s attention.",
+            {"fig": "annot", "q": "Love looks not with the eyes but with the mind", "ref": "Helena, 1.1 (soliloquy)", "notes": [["Love looks", "Personification", "makes love an active but unreliable judge"], ["not with the eyes", "Negation", "denies that love depends on real beauty"], ["but with the mind", "Antithesis", "places love in imagination, ready for the love-juice"]]},
             {"ul": [
               "**Hermia**: brave, loyal to Lysander, willing to defy father and Duke.",
               "**Lysander**: romantic, practical, and the planner of the escape.",
               "**Demetrius**: once courted Helena and has abandoned her; he has Egeus on his side.",
               "**Helena**: loyal in love, low in self-worth, ready to act against her friend."
-            ]}
+            ]},
+            {"fig": "cast", "title": "Who loves whom at the start of the play", "centre": ["Hermia", "loves Lysander; ordered to marry Demetrius"], "people": [["Lysander", "loves Hermia and plans their escape", "loves her; loved back"], ["Demetrius", "once courted Helena; now wants Hermia", "wants her; not loved"], ["Helena", "loves Demetrius, who has abandoned her", "her friend; tells her secret"], ["Egeus", "backs Demetrius and calls on the law", "her father; commands her"]]}
           ]
         },
         {
@@ -153,7 +158,9 @@
           "h": "2. Oberon and Titania",
           "b": [
             "Oberon greets his queen with ‘Ill met by moonlight, proud Titania.’ The romantic setting is soured at once by hostility and wounded pride. They quarrel over a **changeling** boy: Titania keeps him because his mortal mother was her follower, ‘And for her sake do I rear up her boy’.",
+            {"fig": "annot", "q": "Ill met by moonlight, proud Titania.", "ref": "Oberon, 2.1", "notes": [["Ill met", "Hostile greeting", "sours the meeting from the first words"], ["moonlight", "Romantic setting", "its beauty makes the hostility more jarring"], ["proud", "Accusing adjective", "blames Titania’s pride before she speaks"]]},
             "Titania’s long speech shows the cost of their feud: floods, rotting crops, disease, and seasons that ‘change their wonted liveries’. She calls these disasters a ‘progeny of evils’, the offspring of their dispute. The rulers’ private quarrel damages the whole natural world.",
+            {"fig": "flow", "title": "How the fairy quarrel spreads", "steps": ["Titania keeps the Indian boy for the sake of his dead mother.", "Oberon wants the boy, and neither ruler will give way.", "Their feud disorders nature: floods, rotting crops and disease.", "The seasons ‘change their wonted liveries’: a ‘progeny of evils’.", "Oberon turns to the love-juice to get his way."]},
             {"key": "The fairy quarrel mirrors the human ones: like Egeus, Oberon wants control over who belongs to whom, and like Hermia, Titania refuses to give way."},
             {"warn": "Do not make Titania simply stubborn. Her refusal comes from loyalty to a dead friend, which gives her some of the audience’s sympathy."}
           ]
@@ -163,7 +170,9 @@
           "b": [
             "Oberon describes the flower love-in-idleness: its juice on sleeping eyelids makes the sleeper dote on the next live creature seen. Puck promises speed: ‘I’ll put a girdle round about the earth / In forty minutes.’ The flower becomes an instrument of power, first aimed at Titania.",
             "Oberon says ‘I am invisible’ and overhears Demetrius and Helena. Demetrius is cruel (‘I love thee not, therefore pursue me not’) and Helena is self-abasing: ‘I am your spaniel’. She also protests at women’s lack of power: ‘We cannot fight for love, as men may do’. Pitying her, Oberon orders the juice for the scornful youth in Athenian clothes.",
-            {"eg": "Helena’s ‘I am your spaniel’ turns love into a loyal dog’s devotion: however hard she is beaten, she will follow. The image is uncomfortable as well as comic, because it shows how completely rejection has worn away her self-respect. Her later protest that women ‘cannot fight for love, as men may do’ shows she knows the rules are unfair even as she obeys them.", "label": "Analysing an image"}
+            {"fig": "annot", "q": "We cannot fight for love, as men may do", "ref": "Helena, 2.1", "notes": [["We", "Plural pronoun", "widens her pain into a complaint for all women"], ["cannot", "Negative modal verb", "stresses what women are forbidden to do"], ["as men may do", "Comparison", "shows only men are allowed to pursue love"]]},
+            {"eg": "Helena’s ‘I am your spaniel’ turns love into a loyal dog’s devotion: however hard she is beaten, she will follow. The image is uncomfortable as well as comic, because it shows how completely rejection has worn away her self-respect. Her later protest that women ‘cannot fight for love, as men may do’ shows she knows the rules are unfair even as she obeys them.", "label": "Analysing an image"},
+            {"fig": "contrast", "title": "Oberon’s two uses of the love-juice", "left": ["On Titania", ["To punish her and win the boy", "Hopes she wakes ‘when some vile thing is near’", "Works as he planned"]], "right": ["On the Athenian youth", ["Out of pity for Helena", "Meant to make the scornful Demetrius love her", "Puck charms Lysander instead"]]}
           ]
         },
         {
@@ -171,7 +180,8 @@
           "b": [
             "In 2.2 Titania’s fairies sing a lullaby, then Oberon squeezes the flower on her eyes, wishing she will ‘wake when some vile thing is near’. The tender song beside his spiteful charm makes the sleeping queen look vulnerable.",
             "Hermia, out of modesty, asks Lysander to ‘Lie further off’, so they sleep apart. Puck sees Athenian garments and a man lying apart from a woman, so he anoints the wrong eyes. Helena wakes Lysander, who declares ‘Not Hermia, but Helena I love’ and claims ‘The will of man is by his reason swayed’. Helena thinks she is being mocked.",
-            "Hermia wakes from a nightmare in which a serpent ate her heart while Lysander sat smiling, and finds herself alone in the dark wood. The scene ends on fear rather than laughter."
+            "Hermia wakes from a nightmare in which a serpent ate her heart while Lysander sat smiling, and finds herself alone in the dark wood. The scene ends on fear rather than laughter.",
+            {"fig": "cast", "title": "Who loves whom at the end of Act 2", "centre": ["Helena", "suddenly loved by Lysander; thinks she is mocked"], "people": [["Lysander", "charmed by Puck’s mistake", "now pursues her"], ["Demetrius", "still scorns Helena and wants Hermia", "rejects her"], ["Hermia", "wakes from a nightmare, alone in the wood", "her friend; abandoned by Lysander"]]}
           ]
         },
         {
@@ -281,8 +291,10 @@
           "b": [
             "The mechanicals take theatre far too literally: a prologue must explain that Pyramus is not really killed, and a man must present Wall with plaster about him. Their fear that an audience will mistake play for reality is itself the joke.",
             "When Bottom returns with an ass’s head, Quince cries ‘Bless thee, Bottom, bless thee! Thou art translated!’ ‘Translated’ means transformed. Bottom thinks his friends are playing a trick: ‘This is to make an ass of me’. The audience can see that his words are literally true.",
+            {"fig": "annot", "q": "Bless thee, Bottom, bless thee! Thou art translated!", "ref": "Quince, 3.1", "notes": [["Bless thee, Bottom, bless thee!", "Repetition", "shows Quince’s shock and fear for his friend"], ["translated", "Unusual word choice", "means transformed: a grand word for an ass’s head"]]},
             "Titania wakes: ‘What angel wakes me from my flowery bed?’ She tells him ‘Thou art as wise as thou art beautiful.’ Bottom, calm and practical, answers in prose while she woos him in verse, and accidentally states one of the play’s ideas: ‘reason and love keep little company together nowadays’.",
-            {"key": "The contrast between the Fairy Queen’s adoring verse and Bottom’s matter-of-fact prose is what makes the scene funny."}
+            {"key": "The contrast between the Fairy Queen’s adoring verse and Bottom’s matter-of-fact prose is what makes the scene funny."},
+            {"fig": "contrast", "title": "Titania and Bottom in Act 3 Scene 1", "left": ["Titania", ["Woos him in verse", "Calls him an ‘angel’", "Praises him as wise and beautiful", "Sees him through the love-juice"]], "right": ["Bottom", ["Answers in plain prose", "Stays calm and practical", "Says reason and love ‘keep little company’", "Cannot see his own ass’s head"]]}
           ]
         },
         {
@@ -290,6 +302,7 @@
           "b": [
             "Puck reports ‘My mistress with a monster is in love.’ Oberon then sees Demetrius pursuing Hermia and tells Puck ‘Thou hast mistaken quite’. Trying to fix the error, he anoints Demetrius, who wakes crying ‘O Helen, goddess, nymph, perfect, divine!’ Now both men pursue Helena.",
             "Helena, scorned for so long, cannot believe it and suspects her friend: ‘Lo, she is one of this confederacy!’ Her speech recalls their childhood closeness, which makes the break painful. Hermia thinks Helena won Lysander by her height and calls her ‘thou painted maypole’; Helena warns ‘though she be but little, she is fierce.’",
+            {"fig": "cast", "title": "Who loves whom in Act 3 Scene 2", "centre": ["Helena", "pursued by both men; thinks it is a cruel joke"], "people": [["Lysander", "charmed by Puck’s mistake in Act 2", "woos her"], ["Demetrius", "charmed by Oberon to fix the error", "woos her"], ["Hermia", "rejected; blames Helena’s height", "oldest friend; now an enemy"]]},
             {"eg": "The insults about height turn the quarrel into physical comedy, and many productions stage it as a chase. Yet the same lines show a lifelong friendship collapsing in minutes. The audience laughs because it knows the cause is a flower, but the hurt the women inflict on each other is real while it lasts.", "label": "Comic and disturbing at once"}
           ]
         },
@@ -297,8 +310,10 @@
           "h": "4. Puck and the fairies",
           "b": [
             "Puck watches the lovers like an audience at a play and enjoys it: ‘Lord, what fools these mortals be!’ Yet his own mistake caused the confusion. Oberon orders him to ‘overcast the night’; Puck imitates each man’s voice in the fog to lead them apart until all four sleep.",
+            {"fig": "annot", "q": "Lord, what fools these mortals be!", "ref": "Puck, 3.2", "notes": [["Lord", "Exclamation", "sounds amused, like a delighted spectator"], ["fools", "Judgemental noun", "mocks the lovers, though his mistake caused this"], ["mortals", "Generalising noun", "sets fairies above all humans, us included"]]},
             "He squeezes the remedy on Lysander’s eyes and ends the scene with a rhyme: ‘Jack shall have Jill; / Nought shall go ill’. The neat, sing-song lines promise a happy ending, but Demetrius is left under the spell.",
-            {"warn": "Puck cures Lysander, not Demetrius. Demetrius’s love for Helena in the ending still rests on magic. Examiners reward students who notice this."}
+            {"warn": "Puck cures Lysander, not Demetrius. Demetrius’s love for Helena in the ending still rests on magic. Examiners reward students who notice this."},
+            {"fig": "flow", "title": "How Puck’s mistake is partly undone", "steps": ["Act 2: Puck charms Lysander instead of Demetrius.", "Act 3: Oberon sees the error and charms Demetrius too.", "Both men chase Helena; the friends quarrel; the men go to fight.", "Puck fogs the night and mimics voices until all four sleep.", "He cures Lysander only: Demetrius stays enchanted."]}
           ]
         },
         {
@@ -407,6 +422,7 @@
           "b": [
             "Titania’s fairies attend Bottom with great ceremony, while he asks for hay and to have his head scratched: ‘Methinks I have a great desire to a bottle of hay.’ Rank and appetite are set side by side for comedy.",
             "Oberon has got the changeling boy, so he begins to pity Titania’s dotage and releases her. She wakes saying ‘Methought I was enamoured of an ass.’ The rulers dance together, and their harmony brings order back to nature.",
+            {"fig": "flow", "title": "How the fairy rulers make peace", "steps": ["Titania dotes on Bottom, who asks for hay.", "Oberon now has the changeling boy.", "He pities her dotage and releases her; Puck removes the ass’s head.", "Titania wakes: ‘Methought I was enamoured of an ass.’", "The rulers dance together, and order returns to nature."]},
             {"warn": "Oberon releases Titania only after he has what he wanted. The reconciliation is happy, but it comes from his power, not from fairness. Strong answers notice this."}
           ]
         },
@@ -415,15 +431,19 @@
           "b": [
             "Horns and hunting bring the court into the wood. Theseus supposes the lovers ‘rose up early to observe / The rite of May’. Egeus demands ‘the law, the law, upon his head’ for Lysander, but Demetrius says his love for Hermia has ‘Melted as the snow’, and Helena is now ‘The object and the pleasure of mine eye’.",
             "With no rival claim, Theseus says ‘Egeus, I will overbear your will’ and declares that the couples will marry with him. The ruler who enforced the law in Act 1 now sets it aside.",
-            {"key": "The same law that threatened Hermia in Act 1 is simply overruled in Act 4, because magic has rearranged the lovers. The happy ending depends on Demetrius still being enchanted."}
+            {"fig": "annot", "q": "Egeus, I will overbear your will", "ref": "Theseus, 4.1", "notes": [["Egeus", "Direct address", "speaks to the father publicly, ending his claim"], ["overbear", "Forceful verb", "the Duke’s power now outweighs a father’s"], ["your will", "Wordplay on ‘will’", "the Duke’s will now beats the father’s"]]},
+            {"key": "The same law that threatened Hermia in Act 1 is simply overruled in Act 4, because magic has rearranged the lovers. The happy ending depends on Demetrius still being enchanted."},
+            {"fig": "scale", "title": "How much each lover’s choice in Act 4 depends on magic", "ends": ["Not at all", "Entirely"], "points": [["Hermia", 5, "has loved Lysander from the start"], ["Helena", 10, "has loved Demetrius throughout"], ["Lysander", 30, "charmed, then cured: back to Hermia"], ["Demetrius", 95, "still under the love-juice"]]}
           ]
         },
         {
           "h": "4. Dreams and waking",
           "b": [
             "Left alone, the lovers doubt their senses. Hermia says ‘Methinks I see these things with parted eye, / When everything seems double.’ Demetrius asks ‘Are you sure / That we are awake?’ The line between dream and waking life is blurred.",
+            {"fig": "annot", "q": "Methinks I see these things with parted eye, / When everything seems double.", "ref": "Hermia, 4.1", "notes": [["Methinks", "Hesitant opening", "she is no longer sure of her senses"], ["parted eye", "Image of split sight", "unfocused eyes, as after sleep or a spell"], ["seems double", "Imagery of doubling", "recalls the night’s doubled, swapped loves"]]},
             "Bottom wakes last, still waiting for his cue: ‘When my cue comes, call me, and I will answer.’ Then: ‘I have had a most rare vision.’ He muddles the senses (‘The eye of man hath not heard’) and plans a ballad called ‘Bottom’s Dream’ ‘because it hath no bottom’.",
-            {"eg": "Bottom’s jumbled senses are funny, but they also suggest that the experience is too large for his words. He knows something wonderful happened and cannot hold it. The comedy gives the dream a kind of dignity: the wood has changed him, even if he cannot say how.", "label": "Reading Bottom’s speech"}
+            {"eg": "Bottom’s jumbled senses are funny, but they also suggest that the experience is too large for his words. He knows something wonderful happened and cannot hold it. The comedy gives the dream a kind of dignity: the wood has changed him, even if he cannot say how.", "label": "Reading Bottom’s speech"},
+            {"fig": "contrast", "title": "Bottom on waking and back in Athens", "left": ["Waking in the wood (4.1)", ["Still waiting for his cue", "Muddles the senses: ‘The eye of man hath not heard’", "Plans a ballad, ‘Bottom’s Dream’", "Full of wonder he cannot explain"]], "right": ["Back in Athens (4.2)", ["Refuses to tell his story yet", "Gives brisk, practical orders", "‘our play is preferred’", "Turns at once to the performance"]]}
           ]
         },
         {
@@ -535,8 +555,10 @@
           "h": "2. Theseus, Hippolyta and imagination",
           "b": [
             "Theseus calls the lovers’ story ‘More strange than true’ and groups lovers, madmen and poets together: all have ‘seething brains’. Imagination, he says, gives ‘airy nothing / A local habitation and a name’.",
+            {"fig": "annot", "q": "The lunatic, the lover, and the poet / Are of imagination all compact.", "ref": "Theseus, 5.1", "notes": [["The lunatic, the lover, and the poet", "List of three", "groups lovers with madmen, dismissing their story"], ["imagination", "Abstract noun", "names the power he distrusts, which made the play"], ["all compact", "Archaic phrase", "means made wholly of fantasy, so not to be trusted"]]},
             "Hippolyta is not convinced: the story, told over by all four, ‘grows to something of great constancy’. The audience knows she is closer to the truth, because we saw the fairies.",
-            {"key": "Theseus, the voice of reason, is wrong about the night, which gently mocks reason itself. Hippolyta’s quieter view is the one the audience has seen confirmed."}
+            {"key": "Theseus, the voice of reason, is wrong about the night, which gently mocks reason itself. Hippolyta’s quieter view is the one the audience has seen confirmed."},
+            {"fig": "contrast", "title": "Two views of the lovers’ story", "left": ["Theseus", ["Calls it ‘More strange than true’", "Groups lovers with madmen and poets", "Trusts reason, and is wrong"]], "right": ["Hippolyta", ["Notes that all four accounts agree", "Sees ‘something of great constancy’", "Closer to what the audience saw"]]}
           ]
         },
         {
@@ -545,6 +567,7 @@
             "The mechanicals’ tragedy is played as comedy. Snout presents Wall, Starveling carries a lantern as Moonshine, and Snug tells the ladies he is only Snug the joiner, carrying out the plan from the rehearsal in Act 3. Bottom’s Pyramus dies with ‘Now die, die, die, die, die.’",
             "The courtiers interrupt. Hippolyta calls it ‘the silliest stuff that ever I heard’. Theseus answers that ‘The best in this kind are but shadows; and the worst are no worse, if imagination amend them.’",
             {"eg": "Pyramus and Thisbe is a tragic version of the lovers’ own story: forbidden love, a secret meeting at night, a misunderstanding, and death. By making it ridiculous, Shakespeare lets the audience laugh at the disaster the comedy has just avoided, and reminds us how close Hermia and Lysander came to it.", "label": "Play-within-a-play"},
+            {"fig": "flow", "title": "Pyramus and Thisbe: the tragedy the lovers escaped", "steps": ["Lovers kept apart, like Hermia and Lysander under Athenian law.", "A secret meeting at night, like the flight into the wood.", "A misunderstanding, like Puck’s mistake with the love-juice.", "Death for Pyramus and Thisbe; for Hermia and Lysander, marriage instead."]},
             {"warn": "The courtiers’ mockery can be played as cruel. The lovers who now laugh at clumsy lovers on stage were just as foolish a night earlier."}
           ]
         },
@@ -553,6 +576,7 @@
           "b": [
             "When the humans leave, the fairies return. Oberon blesses the couples: ‘So shall all the couples three / Ever true in loving be’. The fairy world, once the source of chaos, now guards the marriages.",
             "Puck speaks directly to the audience: ‘If we shadows have offended’. ‘Shadows’ means fairies, actors and dream images. If we disliked the play, we can think we ‘have but slumbered here’. He ends ‘Give me your hands, if we be friends’, asking for applause.",
+            {"fig": "annot", "q": "If we shadows have offended", "ref": "Puck, epilogue (5.1)", "notes": [["If", "Conditional opening", "politely allows that we may not have liked it"], ["we shadows", "Double meaning", "fairies, actors and dream images at once"], ["offended", "Apologetic verb", "humbly asks pardon, inviting the audience’s goodwill"]]},
             {"tip": "Link the epilogue to Theseus’s ‘shadows’ speech: both ask the audience’s imagination to finish the work the actors begin."}
           ]
         },

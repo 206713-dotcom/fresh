@@ -24,6 +24,7 @@
           "b": [
             "**Kulfi** is strange, private and imaginative. Her cravings in the drought, drawn across the walls, grow into her wild cooking in the orchard, which gives her a freedom nobody can supervise. She understands Sampath’s longing and takes his side, yet her devotion takes an unsettling turn when she imagines cooking a monkey.",
             "**Mr Chawla** values routine, respectability and advancement. He wants ‘cleanliness and order’ and dislikes ‘the sticky humanness of things’. His shift from disapproval to promotion of his son shows how quickly he adapts his principles to a business opportunity.",
+            {"fig": "scale", "title": "Mr Chawla’s journey", "ends": ["Wants him down", "Manages him for profit"], "points": [["Chapter 7", 5, "the family begs him to come down"], ["Chapter 8", 45, "sees that a holy son could make money"], ["Chapter 10", 75, "resells offerings; hides his profits"], ["Chapter 21", 95, "his roundup plan is approved"]]},
             {"table": [
               ["", "Kulfi", "Mr Chawla"],
               ["Wants", "To feed, create and be left alone", "Order, respectability, money"],
@@ -37,7 +38,9 @@
           "b": [
             "**Pinky** feels overlooked in the orchard and seeks excitement in Shahkot. She jabs a winking man with her hairpin, bites the Hungry Hop boy’s ear and plans to elope in his van. Her freedom is movement and romance, the opposite of Sampath’s stillness. At the end she scorns the boy for failing her.",
             "**Ammaji** is affectionate and funny. She reframes Sampath’s failure (‘He is just taking the longer route.’), helps the family adapt to orchard life, warns about the monkeys and is the first to link the marked guava with Sampath.",
-            {"tip": "Pinky is a useful comparison in any essay on freedom: she shows that escape means different things to different people."}
+            {"fig": "annot", "q": "He is just taking the longer route.", "ref": "Chapter 3", "notes": [["just", "Minimising word", "makes his failure sound small"], ["longer route", "Metaphor", "failure becomes a different road to success"]]},
+            {"tip": "Pinky is a useful comparison in any essay on freedom: she shows that escape means different things to different people."},
+            {"fig": "contrast", "title": "Pinky and Ammaji", "left": ["Pinky", ["Bold, quick-tempered, independent", "Seeks excitement in Shahkot", "Jabs, bites and plans to elope"]], "right": ["Ammaji", ["Affectionate, patient and funny", "Helps the family adapt to orchard life", "First to link the guava with Sampath"]]}
           ]
         },
         {
@@ -48,7 +51,8 @@
               "**The Hungry Hop boy:** an ice-cream seller, frightened of Pinky yet drawn to her. His indecision between Pinky and his family’s chosen bride turns the elopement into a traffic obstruction.",
               "**The officials:** the Chief Medical Officer worries about his ulcers, Verma wants to test his theories, the Brigadier cares about the army mess and chases a green pigeon, the Superintendent of Police does nothing, and the shy District Collector approves Mr Chawla’s plan.",
               "**The monkeys:** led by the Cinema Monkey, they are Sampath’s company and a public problem at once."
-            ]}
+            ]},
+            {"fig": "flow", "title": "The spy’s story", "steps": ["Chapter 10: he questions Sampath and notices the smell of cooking", "Chapter 11: he decides the secret lies in Kulfi’s pot", "Chapter 17: Sampath’s sayings stick in his head", "Chapter 25: he climbs above the pot, and a splash follows"]}
           ]
         },
         {
@@ -57,7 +61,8 @@
             "**Through actions more than explanation:** Mr Chawla’s noisy exercises, Pinky’s hairpin and Kulfi’s drawings tell us who they are.",
             "**Through shifting viewpoint:** the narration moves between Sampath, his family, the crowd and the officials, so we often see a character from several sides.",
             "**Through comic exaggeration with a serious core:** each character is funny, but their wants are real.",
-            {"eg": "Mr Chawla’s dislike of ‘the sticky humanness of things’ is a key to his character. ‘Sticky’ makes ordinary human mess sound like something that might cling to him and dirty his tidy life. It helps explain why he first wants his son down from the tree, and why he later prefers to manage Sampath as a business rather than understand him.", "label": "Close analysis"}
+            {"eg": "Mr Chawla’s dislike of ‘the sticky humanness of things’ is a key to his character. ‘Sticky’ makes ordinary human mess sound like something that might cling to him and dirty his tidy life. It helps explain why he first wants his son down from the tree, and why he later prefers to manage Sampath as a business rather than understand him.", "label": "Close analysis"},
+            {"fig": "annot", "q": "the sticky humanness of things", "ref": "Chapter 1", "notes": [["sticky", "Tactile adjective", "human mess might cling to him and dirty his life"], ["humanness", "Abstract noun", "it is ordinary human mess he finds unpleasant"]]}
           ]
         }
       ],
@@ -130,7 +135,9 @@
           "h": "Freedom and social expectation",
           "b": [
             {"fig": "contrast", "title": "What freedom means to Sampath and Pinky", "left": ["Sampath", ["Wants **space and quiet**", "Escapes upward, into the guava tree", "Freedom as stillness and solitude"]], "right": ["Pinky", ["Wants excitement and romance", "Goes out into Shahkot, plans to elope", "Freedom as movement"]]},
+            {"fig": "annot", "q": "If only it would reach out and claim him instead.", "ref": "Chapter 16", "notes": [["If only", "Wish form", "freedom is longed for, never quite held"], ["claim him", "Verb choice", "freedom as belonging, not owning or controlling"]]},
             "Compare the packed bedroom in Chapter 2 with Sampath’s first night in the tree in Chapter 6 and his renewed sense of confinement in Chapter 22. Desai changes what the same setting can mean.",
+            {"fig": "scale", "title": "How free Sampath feels, place by place", "ends": ["Trapped", "Free"], "points": [["Chapter 2: the bedroom", 5, "snores, heat and a useless fan"], ["Chapter 6: the tree", 95, "true peace for the first time"], ["Chapter 10: the business", 50, "must seem simple for paying visitors"], ["Chapter 19: the crowd", 15, "noise that makes him ill"], ["Chapter 22: the orchard", 30, "confining again; he looks to the mountains"]]},
             {"ul": [
               "The roof, the tree and the mountains each promise distance from other people.",
               "The orchard begins as an escape and fills with visitors, business and officials.",
@@ -148,6 +155,7 @@
               "Mr Chawla dreams of ‘unfathomable bank accounts’ and protects ‘the look of abstemiousness’.",
               "The spy, a sceptic, ends up affected by the sayings he wants to expose."
             ]},
+            {"fig": "cast", "title": "Who uses Sampath’s reputation", "centre": ["Sampath’s reputation", "made by the crowd, not by himself"], "people": [["The pilgrims", "see wisdom in his odd replies", "want wisdom"], ["The newspapers", "hail him as a holy man", "spread the story"], ["Mr Chawla", "resells offerings and hides his profits", "wants money"], ["The spy", "wants to expose a fraud", "wants proof"], ["The District Collector", "visits for a blessing, good for appearances", "wants a good image"]]},
             {"warn": "Desai satirises people who exploit belief and a crowd eager to believe, not faith itself. Say this precisely."}
           ]
         },
@@ -159,7 +167,8 @@
               "The drought shows a town that cannot command the weather and tries absurd remedies.",
               "The concrete hermitage would replace living branches with walls.",
               "The roundup, with its nets and soldiers, fails: the monkeys escape with the guava."
-            ]}
+            ]},
+            {"fig": "flow", "title": "Nature keeps escaping control", "steps": ["The drought: the town cannot command the weather", "Human liquor makes the monkeys dangerous", "The hermitage would replace living branches with walls", "The roundup’s nets and soldiers are stalled by farce", "The troop escapes with the guava"]}
           ]
         },
         {
@@ -183,7 +192,8 @@
               "The monkeys’ appetite for drink drives the plot.",
               "The guava bursts in Chapter 5, shelters Sampath from Chapter 6 and replaces him in Chapter 25."
             ]},
-            {"eg": "The guava changes meaning as the novel goes on. In Chapter 5 it bursts in Sampath’s hands just before he says he wants his freedom; at the end it lies where he slept, its marks compared to ‘an undiscovered constellation of young stars’. Desai turns an everyday fruit into a symbol of longing and then of a mystery too large to explain.", "label": "Tracing a symbol"}
+            {"eg": "The guava changes meaning as the novel goes on. In Chapter 5 it bursts in Sampath’s hands just before he says he wants his freedom; at the end it lies where he slept, its marks compared to ‘an undiscovered constellation of young stars’. Desai turns an everyday fruit into a symbol of longing and then of a mystery too large to explain.", "label": "Tracing a symbol"},
+            {"fig": "annot", "q": "an undiscovered constellation of young stars", "ref": "Chapter 25", "notes": [["constellation", "Metaphor", "an everyday fruit grows to the scale of the sky"], ["undiscovered", "Adjective", "a mystery too large to explain"]]}
           ]
         }
       ],
@@ -270,6 +280,7 @@
               "**Satire:** moving into the officials’ heads shows their petty motives.",
               "**Sympathy:** moving back to Sampath shows the human cost of their plans."
             ]},
+            {"fig": "flow", "title": "How the viewpoint shifts in Chapter 19", "steps": ["Into the officials’ heads: plans that suit each man’s job", "The satire: private ambition in an official title", "Back to the orchard: the argument reaches the tree", "Into Sampath’s body: noise he cannot shut out", "The sympathy: he feels used and grows ill"]},
             {"warn": "Check whose view a passage follows before judging a character: the narration may sit with Sampath, his family or the crowd."}
           ]
         },
@@ -284,7 +295,8 @@
               ["Bathos", "A grand moment undercut by something trivial", "A romantic rescue of Ammaji’s dentures"],
               ["Comic justice", "A character punished neatly by their own fault", "The spy falls into the pot he suspected"]
             ]},
-            {"key": "Desai’s comedy is gentle but pointed: we laugh at the characters, yet their wants are real and sometimes sad."}
+            {"key": "Desai’s comedy is gentle but pointed: we laugh at the characters, yet their wants are real and sometimes sad."},
+            {"fig": "scale", "title": "Comic and serious moments", "ends": ["Comic", "Serious"], "points": [["Chapter 7: the bride falls", 5, "physical comedy at the tree"], ["Chapter 24: the convoy", 10, "bedrolls, a pigeon and a van"], ["Chapter 5: the fountain", 30, "funny, but he loses his job"], ["Chapter 22: the troop grooms", 75, "unaware of the nets"], ["Chapter 19: the crowd", 90, "the noise makes Sampath ill"]]}
           ]
         },
         {
@@ -297,7 +309,9 @@
               "**Noise:** snoring and the fan in Ch 2; the crowd as ‘this gigantic force’ in Ch 19.",
               "**Concrete and branches:** the hermitage against the living tree."
             ]},
-            {"eg": "Desai’s mountain image, ‘waterfall cascaded down sylvan slopes’, is full of flowing sounds and green, wooded space. It comes in the middle of soldiers drilling and nets being prepared, so the language itself seems to offer Sampath a way out of the noise around him.", "label": "Imagery at work"}
+            {"fig": "annot", "q": "this gigantic force", "ref": "Chapter 19", "notes": [["gigantic", "Adjective of scale", "the crowd’s noise grows bigger than any one person"], ["force", "Noun choice", "sound becomes a pressure on his body"]]},
+            {"eg": "Desai’s mountain image, ‘waterfall cascaded down sylvan slopes’, is full of flowing sounds and green, wooded space. It comes in the middle of soldiers drilling and nets being prepared, so the language itself seems to offer Sampath a way out of the noise around him.", "label": "Imagery at work"},
+            {"fig": "annot", "q": "waterfall cascaded down sylvan slopes", "ref": "Chapter 22", "notes": [["waterfall cascaded", "Flowing imagery", "the language itself seems to offer a way out"], ["sylvan", "Adjective", "green, wooded space, far from drills and nets"]]}
           ]
         },
         {
@@ -309,7 +323,8 @@
               "**Escalation:** one bag of rum leads to raids, a split town, rival plans and a military operation.",
               "**Parallel plots:** Pinky’s courtship runs beside Sampath’s story, and both meet on roundup day.",
               "**Open ending:** escape, transformation or legend are all left possible."
-            ]}
+            ]},
+            {"fig": "contrast", "title": "The circular shape: first and last chapters", "left": ["Chapter 1", ["A drought breaks with rain", "A birth amid coincidences", "The town calls it a miracle and names him ‘good fortune’"]], "right": ["Chapter 25", ["The roundup ends in farce", "A vanishing no one sees", "A guava marked like his birthmark, for the town to explain"]]}
           ]
         }
       ],
@@ -384,7 +399,8 @@
               "Circle the key adjective(s): your whole answer must keep returning to them.",
               "Ask: what is happening just before and after this passage?",
               "Decide on a short thesis: ‘Desai makes this comic by… and revealing by…’"
-            ]}
+            ]},
+            {"fig": "flow", "title": "From question to answer", "steps": ["Circle the key adjective and ‘How does Desai’", "Ask what happens just before and after the passage", "Mark 6–8 details across the beginning, middle and end", "Write paragraphs: point, evidence, analysis, effect", "Add one or two brief links to the wider novel"]}
           ]
         },
         {
@@ -396,6 +412,7 @@
               "Look for **contrasts**: private and public, calm and noise, grand and petty.",
               "Look at the **ending** of the passage: why does it stop there?"
             ]},
+            {"fig": "annot", "q": "silence and space squeezed and warped", "ref": "Chapter 5", "notes": [["squeezed and warped", "Paired verbs", "analysed together: his privacy crushed out of shape"], ["silence and space", "Abstract nouns", "things you cannot touch are made physical"]]},
             {"tip": "Spread your evidence across the beginning, middle and end of the passage. Answers that stay in the first paragraph rarely reach the top levels."}
           ]
         },
@@ -411,6 +428,7 @@
               ["Effect", "What it makes the reader think or feel"],
               ["Link", "Briefly to the wider novel, where it helps"]
             ]},
+            {"fig": "annot", "q": "an undiscovered constellation of young stars", "ref": "Chapter 25", "notes": [["undiscovered", "Zoom in: adjective", "nobody has mapped it, so the mystery stays open"], ["constellation", "Zoom in: metaphor", "a small fruit given the scale of the sky"], ["young", "Zoom in: adjective", "suggests a beginning rather than an end"]], "title": "Analysing an image word by word"},
             {"eg": "Desai makes the convoy comic by letting the smallest things defeat it. The officials set out before dawn on a military operation, yet the Collector’s drive is blocked by bundles and bedrolls. The sequence of household clutter, then a pigeon, then an ice-cream van, builds farce, and each delay shrinks the officials’ authority a little more.", "label": "A paragraph on Chapter 24"}
           ]
         },
@@ -431,7 +449,8 @@
           "h": "Timing and the levels",
           "b": [
             "Allow about 45 minutes: 10 to read and plan, 30 to write, 5 to check. Aim for 4–6 developed paragraphs.",
-            {"key": "Top-level answers are sustained and perceptive: they keep answering the question, analyse closely how effects are made, and give a personal response backed by the passage."}
+            {"key": "Top-level answers are sustained and perceptive: they keep answering the question, analyse closely how effects are made, and give a personal response backed by the passage."},
+            {"fig": "contrast", "title": "Lower and top-level passage answers", "left": ["Lower levels", ["Retell what happens", "Stay in the first paragraph", "Drift into a whole-novel essay"]], "right": ["Top levels", ["Keep returning to the key adjective", "Evidence from beginning, middle and end", "Analyse closely how effects are made", "Keep links to a sentence or two"]]}
           ]
         }
       ],
@@ -518,7 +537,8 @@
               "Middle (Chapters 6–17): the tree, the ‘miracle’, the business, the monkeys and the rum.",
               "Late (Chapters 18–25): the split town, the rival plans, the convoy, the marked guava."
             ]},
-            {"key": "A good plan shows development: how a character, theme or setting changes from beginning to end."}
+            {"key": "A good plan shows development: how a character, theme or setting changes from beginning to end."},
+            {"fig": "flow", "title": "From question to plan", "steps": ["Turn the question into your own one-sentence answer: your thesis", "Choose 4–5 moments from the beginning, middle and end", "Note one short quotation or precise reference for each", "Note one method for each", "Order them to show development, not a list"]}
           ]
         },
         {
@@ -530,7 +550,9 @@
               "**Connectives of argument:** ‘however’, ‘by contrast’, ‘this develops when…’, ‘later Desai complicates this…’",
               "**Conclusion:** a clear final judgement, ideally with a fresh thought about the ending."
             ]},
-            {"eg": "To a great extent the orchard begins as a place of freedom: on his first night Sampath feels true peace in the guava tree. However, Desai quickly shows that freedom cannot be kept once others find a use for it. Mr Chawla’s business depends on ‘the look of abstemiousness’, so the refuge becomes a stage on which Sampath must appear simple for paying visitors.", "label": "Argument moving forward"}
+            {"fig": "contrast", "title": "A list or an argument?", "left": ["A list", ["Eight thin paragraphs", "Moments told one after another", "Methods named, not analysed"]], "right": ["An argument", ["Four or five developed paragraphs", "Connectives: ‘however’, ‘by contrast’", "Methods analysed, with their effects", "A clear final judgement"]]},
+            {"eg": "To a great extent the orchard begins as a place of freedom: on his first night Sampath feels true peace in the guava tree. However, Desai quickly shows that freedom cannot be kept once others find a use for it. Mr Chawla’s business depends on ‘the look of abstemiousness’, so the refuge becomes a stage on which Sampath must appear simple for paying visitors.", "label": "Argument moving forward"},
+            {"fig": "annot", "q": "the look of abstemiousness", "ref": "Chapter 10", "notes": [["look", "Noun choice", "appearance matters more than how anyone lives"], ["abstemiousness", "Formal noun", "the simple life that paying visitors expect to see"]]}
           ]
         },
         {

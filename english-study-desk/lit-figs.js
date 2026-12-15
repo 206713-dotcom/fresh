@@ -56,7 +56,7 @@ const LitFigs = (() => {
   function scale(b) {
     const [l, r] = b.ends || ["", ""], pts = (b.points || []).slice(0, 6);
     return `<figure class="lf lf-scale"><div class="lf-ends"><b>${inl(l)}</b><b>${inl(r)}</b></div>
-      <div class="lf-bar" aria-hidden="true">${pts.map(([, v], i) => { const x = Math.max(0, Math.min(100, +v || 0)), near = pts.slice(0, i).filter(([, u]) => Math.abs((+u || 0) - x) < 6).length; return `<i style="--x:${x}%;--y:${near * 28}px">${i + 1}</i>`; }).join("")}</div>
+      <div class="lf-bar" aria-hidden="true">${(() => { const at = []; return pts.map(([, v], i) => { const x = Math.max(0, Math.min(100, +v || 0)); let y = 0; while (at.some(([u, w]) => w === y && Math.abs(u - x) < 9)) y++; at.push([x, y]); return `<i style="--x:${x}%;--y:${y * 28}px">${i + 1}</i>`; }).join(""); })()}</div>
       <ol class="lf-pts">${pts.map(([lab, v, note], i) => `<li><span>${i + 1}</span><p><b>${inl(lab)}</b> ${inl(note || "")}</p></li>`).join("")}</ol>${cap(b.title)}</figure>`;
   }
 

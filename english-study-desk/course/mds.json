@@ -23,7 +23,9 @@
           "h": "2. The four lovers",
           "b": [
             "**Hermia** is brave and loyal. She defies her father and the Duke (‘I would my father looked but with my eyes’), and when abandoned she shows a fierce temper: ‘though she be but little, she is fierce.’",
+            {"fig": "annot", "q": "And though she be but little, she is fierce.", "ref": "Helena, of Hermia, 3.2", "notes": [["though", "Concessive conjunction", "admits Hermia’s size, then overturns it"], ["but little", "Diminishing phrase", "mocks Hermia’s height, a sore point"], ["fierce", "End-stressed adjective", "the punchline: small, yet dangerous"]]},
             "**Helena** is loyal in love but low in self-worth. She calls herself Demetrius’s ‘spaniel’ and betrays Hermia’s secret to win his attention. When both men love her, she cannot believe it and suspects a ‘confederacy’.",
+            {"fig": "contrast", "title": "Hermia and Helena", "left": ["Hermia", ["Defies her father and the Duke", "Loved by both men in Act 1", "Fierce temper when abandoned"]], "right": ["Helena", ["Calls herself Demetrius’s ‘spaniel’", "Betrays her friend’s secret for attention", "Cannot believe it when both men love her"]]},
             "**Lysander** and **Demetrius** are hard to tell apart, which is part of Shakespeare’s joke about lovers. Lysander plans the escape, then rejects Hermia cruelly under the spell. Demetrius scorns Helena (‘I love thee not, therefore pursue me not’) and ends the play still enchanted.",
             {"warn": "The men’s love changes at the touch of a flower. Strong answers ask how far any of the lovers’ declarations can be trusted."}
           ]
@@ -39,13 +41,16 @@
           "h": "4. Oberon, Titania and Puck",
           "b": [
             "**Oberon** is powerful and jealous. He humiliates Titania to get the boy, yet he also pities Helena. **Titania** is proud and loyal: she keeps the boy for his dead mother’s sake, and her speech on the disordered seasons shows the scale of fairy power.",
-            "**Puck**, also called Robin Goodfellow, is Oberon’s messenger and a mischievous spirit. His mistake drives the lovers’ quarrel, and he enjoys the chaos: ‘Lord, what fools these mortals be!’ In the epilogue he speaks for the actors, linking the fairy world to the theatre."
+            "**Puck**, also called Robin Goodfellow, is Oberon’s messenger and a mischievous spirit. His mistake drives the lovers’ quarrel, and he enjoys the chaos: ‘Lord, what fools these mortals be!’ In the epilogue he speaks for the actors, linking the fairy world to the theatre.",
+            {"fig": "scale", "title": "Who controls events in the wood", "ends": ["Controlled by others", "In control"], "points": [["The four lovers", 5, "charmed, chased and led apart"], ["Bottom", 20, "transformed, but never loses his calm"], ["Titania", 25, "charmed into loving Bottom"], ["Puck", 60, "carries out orders, and makes mistakes"], ["Oberon", 92, "holds the flower and gives the orders"]]}
           ]
         },
         {
           "h": "5. Bottom and the mechanicals",
           "b": [
             "**Bottom** the weaver is the play’s great comic character: confident, eager to play every part (‘Let me play the lion too’), and unshaken even when given an ass’s head and loved by a queen. He alone of the mortals meets the fairies face to face, and on waking he tries to describe his ‘most rare vision’.",
+            {"fig": "annot", "q": "Let me play the lion too.", "ref": "Bottom, 1.2", "notes": [["Let me", "Eager request", "he begs for parts like an excited child"], ["the lion", "Comic choice of role", "wants the loudest, fiercest part"], ["too", "Final word", "he already has Pyramus and still wants more"]]},
+            {"fig": "cast", "title": "Bottom crosses the play’s worlds", "centre": ["Bottom", "weaver; the only mortal to meet the fairies face to face"], "people": [["Quince and the mechanicals", "rehearse with him; despair when he is lost", "his company"], ["Puck", "gives him an ass’s head", "transforms him"], ["Titania", "dotes on him under the love-juice", "the Fairy Queen; woos him"], ["Theseus and the court", "watch and mock his Pyramus", "his audience in Act 5"]]},
             "**Quince** manages the company with flattery and patience. **Flute** must play Thisbe though he has ‘a beard coming’; **Snug** is ‘slow of study’. Together they show affection, loyalty and a touching seriousness about their art.",
             {"eg": "Bottom answers Titania’s adoring verse in plain prose and asks for hay. Shakespeare uses the mismatch to mock the blindness of love, but Bottom never loses his good humour or his dignity. That is why audiences warm to him: he is foolish, yet he is the one mortal who has seen the fairy world and kept his wonder.", "label": "A point about Bottom"}
           ]
@@ -135,7 +140,9 @@
           "b": [
             "Helena says ‘Love looks not with the eyes but with the mind’: love is irrational and imagined. Shakespeare then makes this literal. The love-juice is placed on sleeping eyes, and the sleeper loves whatever they see first.",
             "Love in the play is sudden, changeable and blind. Lysander abandons Hermia in a moment, and Titania dotes on an ass. Bottom sums it up without realising: ‘reason and love keep little company together nowadays’.",
-            {"key": "The play turns a metaphor about blind love into a stage device the audience can watch working."}
+            {"fig": "annot", "q": "reason and love keep little company together nowadays", "ref": "Bottom, 3.1", "notes": [["reason and love", "Paired abstract nouns", "sets thinking against feeling"], ["keep little company", "Personification", "makes them two friends who rarely meet"], ["nowadays", "Casual ending", "gives a deep idea a comic, everyday tone"]]},
+            {"key": "The play turns a metaphor about blind love into a stage device the audience can watch working."},
+            {"fig": "flow", "title": "How the play makes blind love literal", "steps": ["Helena: ‘Love looks not with the eyes but with the mind’.", "Oberon’s love-juice is put on sleeping eyes.", "The sleeper loves the first creature they see.", "Lysander leaves Hermia in a moment; Titania dotes on an ass.", "A saying about blind love becomes something the audience watches."]}
           ]
         },
         {
@@ -143,6 +150,7 @@
           "b": [
             "Egeus claims Hermia as his to ‘dispose of’; Theseus recalls wooing Hippolyta ‘with my sword’; Oberon drugs Titania to win the boy. In each case someone with power decides what another should want.",
             "The weddings at the end are happy, but the play leaves room to ask how freely some choices are made, especially Demetrius’s, which depends on magic.",
+            {"fig": "contrast", "title": "How happy are the weddings?", "left": ["What makes them happy", ["Three couples marry", "Theseus overrules Egeus", "The fairies bless the marriages"]], "right": ["What leaves questions", ["Demetrius still loves by magic", "Oberon got the boy by drugging Titania", "Theseus wooed Hippolyta ‘with my sword’"]]},
             {"warn": "Avoid judging Shakespeare by modern standards alone. Say the play ‘raises questions’ about power and choice, and support it with the text."}
           ]
         },
@@ -163,7 +171,8 @@
           "h": "4. Dreams and imagination",
           "b": [
             "Characters keep doubting what is real. The lovers wake with ‘parted eye’; Demetrius asks ‘Are you sure / That we are awake?’; Bottom has had ‘a most rare vision’. Theseus dismisses it all as imagination, but Hippolyta sees ‘something of great constancy’.",
-            "Puck’s epilogue offers the whole play as a dream: if we disliked it, we ‘have but slumbered here’. Each speaker gives a different account of what imagination does."
+            "Puck’s epilogue offers the whole play as a dream: if we disliked it, we ‘have but slumbered here’. Each speaker gives a different account of what imagination does.",
+            {"fig": "scale", "title": "Was the night real? What each speaker suggests", "ends": ["Only imagination", "It really happened"], "points": [["Theseus", 5, "‘More strange than true’"], ["Puck’s epilogue", 25, "lets us call it all a dream"], ["Demetrius", 50, "unsure: ‘Are you sure / That we are awake?’"], ["Bottom", 62, "a ‘most rare vision’ he cannot explain"], ["Hippolyta", 80, "sees ‘something of great constancy’"], ["The audience", 100, "saw the fairies with its own eyes"]]}
           ]
         },
         {
@@ -171,6 +180,7 @@
           "b": [
             "The mechanicals worry that their audience will mistake make-believe for reality, so they explain every illusion. Their play makes visible what all theatre asks: that the audience use its imagination.",
             "Theseus says ‘The best in this kind are but shadows’, and Puck calls the actors ‘shadows’ too. The play keeps reminding us that we are an audience, watching other audiences.",
+            {"fig": "annot", "q": "The best in this kind are but shadows", "ref": "Theseus, 5.1", "notes": [["The best", "Superlative", "even the finest acting has limits"], ["but shadows", "Metaphor", "actors are mere images that need our imagination"]]},
             {"eg": "When Snug steps out of his lion costume to reassure the ladies, Shakespeare laughs at the mechanicals’ fear of their own power. Yet the joke turns back on us: we have just accepted fairies, love potions and an ass’s head without question. The play shows how willingly an audience believes.", "label": "Theme of theatre"}
           ]
         }
@@ -248,6 +258,7 @@
               "**Conventions were accepted.** An actor in full view could be ‘invisible’ simply by saying so, as Oberon does.",
               "**Props mattered.** A flower, a lantern or an ass’s head carried the plot because the audience could see them."
             ]},
+            {"fig": "annot", "q": "I know a bank where the wild thyme blows", "ref": "Oberon, 2.1", "notes": [["I know", "Confident first person", "he guides us to a place we cannot see"], ["a bank", "Specific place", "fixes an exact spot on a bare stage"], ["wild thyme blows", "Natural imagery", "fills the daylight stage with scent and movement"]]},
             {"tip": "A short context point works best attached to a quotation: ‘In a daylight theatre, Oberon’s description creates the night for the audience.’"}
           ]
         },
@@ -262,13 +273,16 @@
               ["Disguise or transformation", "Bottom’s ass’s head."],
               ["Ends in marriage and celebration", "Three weddings, a play and a fairy blessing."]
             ]},
-            {"key": "Comedy here means a play that moves from trouble to a happy, ordered ending, not only one that makes us laugh."}
+            {"key": "Comedy here means a play that moves from trouble to a happy, ordered ending, not only one that makes us laugh."},
+            {"fig": "scale", "title": "How happy is the ending for each?", "ends": ["Troubling", "Happy"], "points": [["Titania", 40, "reconciled after being charmed and humiliated"], ["Helena and Demetrius", 55, "marry, but his love rests on magic"], ["Theseus and Hippolyta", 62, "wed, though he wooed her ‘with my sword’"], ["Hermia and Lysander", 85, "marry, with Egeus overruled"], ["The mechanicals", 90, "perform, and Theseus values their duty"]]}
           ]
         },
         {
           "h": "3. Fathers, daughters and marriage",
           "b": [
             "In Shakespeare’s England fathers had great authority over their daughters’ marriages. The play exaggerates this with an Athenian law of death, which sharpens the conflict and makes Hermia’s defiance striking.",
+            {"fig": "annot", "q": "the ancient privilege of Athens", "ref": "Egeus, 1.1", "notes": [["ancient", "Adjective of age", "makes his power sound old and unquestionable"], ["privilege", "Legal word", "treats his daughter as a right he owns"], ["Athens", "Place name", "puts the city’s law behind him"]]},
+            {"fig": "contrast", "title": "Shakespeare’s England and the play’s Athens", "left": ["Shakespeare’s England", ["Fathers had great authority over daughters’ marriages", "Fathers could not legally have daughters executed"]], "right": ["The play’s Athens", ["A law of death for a disobedient daughter", "Sharpens the conflict", "Makes Hermia’s defiance striking"]]},
             {"warn": "Do not claim Elizabethan fathers could legally have daughters executed. The death penalty belongs to the play’s Athens; use it to show how Shakespeare raises the stakes."}
           ]
         },
@@ -276,7 +290,8 @@
           "h": "4. Folklore and sources",
           "b": [
             "Puck, ‘that merry wanderer of the night’, is Robin Goodfellow, a mischievous spirit from English folklore who played tricks on people. The title points to Midsummer, a time linked with festivity and the supernatural, though Theseus speaks of the lovers observing ‘The rite of May’.",
-            "Pyramus and Thisbe comes from Ovid’s Metamorphoses, a Latin collection of transformation stories that educated Elizabethans knew well. Shakespeare turns its tragedy into the mechanicals’ comic play, and Bottom’s ‘translation’ is a transformation of his own."
+            "Pyramus and Thisbe comes from Ovid’s Metamorphoses, a Latin collection of transformation stories that educated Elizabethans knew well. Shakespeare turns its tragedy into the mechanicals’ comic play, and Bottom’s ‘translation’ is a transformation of his own.",
+            {"fig": "flow", "title": "From Ovid’s tragedy to the mechanicals’ comedy", "steps": ["Ovid’s Metamorphoses: a Latin collection of transformation stories.", "Its Pyramus and Thisbe is a tragedy that educated Elizabethans knew well.", "Shakespeare turns it into the mechanicals’ clumsy, comic play.", "Bottom’s ‘translation’ is a transformation of his own."]}
           ]
         },
         {
@@ -373,6 +388,8 @@
           "b": [
             "Entrances change a scene’s direction. Egeus’s entrance ‘Full of vexation’ breaks the wedding mood; Bottom’s re-entrance with an ass’s head scatters his friends; the hunting horns of Act 4 bring the court into the wood.",
             "In Act 2 Scene 1 Oberon says ‘I am invisible’ and stays in full view while Demetrius enters with Helena following him. The audience watches someone watching, and expects him to act.",
+            {"fig": "cast", "title": "Who is watching in Act 2 Scene 1", "centre": ["Oberon", "‘invisible’, yet in full view, watching"], "people": [["Demetrius", "walks ahead, refusing Helena", "unaware he is watched"], ["Helena", "follows him, begging", "unaware she is watched"], ["The audience", "shares Oberon’s secret position", "watches him watching"]]},
+            {"fig": "annot", "q": "I love thee not, therefore pursue me not.", "ref": "Demetrius, 2.1", "notes": [["I love thee not", "Blunt negative", "rejects Helena with no softening"], ["therefore", "Logical connective", "makes cruelty sound like reasoning"], ["pursue me not", "Imperative", "orders her away, while she keeps following"]]},
             {"key": "Always ask who is on stage and who knows what: silent watchers change how every line lands."}
           ]
         },
@@ -385,7 +402,8 @@
               "**Crowding**: in 3.2 both men press round Helena while Hermia is pushed aside.",
               "**Contrast**: the Fairy Queen and her attendants waiting on a man with an ass’s head."
             ]},
-            {"eg": "In Act 3 Scene 1 the audience sees Bottom’s ass’s head before he knows he has it. His friends’ terrified exits are a visual reaction the audience reads at once, so when Bottom says ‘This is to make an ass of me’ the joke works through the costume, not the words alone.", "label": "Reading a stage picture"}
+            {"eg": "In Act 3 Scene 1 the audience sees Bottom’s ass’s head before he knows he has it. His friends’ terrified exits are a visual reaction the audience reads at once, so when Bottom says ‘This is to make an ass of me’ the joke works through the costume, not the words alone.", "label": "Reading a stage picture"},
+            {"fig": "flow", "title": "Act 3 Scene 1 as a run of stage pictures", "steps": ["The mechanicals rehearse near the sleeping Titania.", "Bottom re-enters with an ass’s head; his friends flee in terror.", "Quince: ‘Thou art translated!’ The audience sees what Bottom cannot.", "Left alone, Bottom sings to steady himself.", "His song wakes Titania, who falls in love with him."]}
           ]
         },
         {
@@ -393,6 +411,7 @@
           "b": [
             "Props carry the plot: the flower shows exactly when magic is used; the ass’s head makes a transformation visible; the mechanicals’ lantern and Wall make their staging comic.",
             "Sound shapes mood: the fairies’ lullaby before Oberon’s spell; Bottom’s song that wakes Titania; the horns of the hunt at dawn.",
+            {"fig": "annot", "q": "What angel wakes me from my flowery bed?", "ref": "Titania, 3.1", "notes": [["What angel", "Religious image", "absurd: the ‘angel’ is wearing an ass’s head"], ["wakes me", "Sound cue", "Bottom’s singing, not beauty, breaks her sleep"], ["flowery bed", "Pastoral image", "her delicate world meets his clumsy one"]]},
             "Pauses and silences can be implied: Bottom’s hesitation as he tries to describe his ‘most rare vision’; the moment before he turns to business in 4.2, which lets the audience share the others’ expectation.",
             {"tip": "You may suggest how a line could be delivered, but explain why that staging fits your reading. There is rarely only one right way."}
           ]
@@ -489,19 +508,22 @@
           "h": "2. How Shakespeare gives the audience the secret",
           "b": [
             "The audience learns about the love-juice from Oberon in Act 2 Scene 1 and watches every use of it. Oberon’s ‘I am invisible’ lets us overhear with him. Puck’s report to Oberon tells us Titania loves ‘a monster’. Each time, we know more than the lovers.",
+            {"fig": "annot", "q": "My mistress with a monster is in love.", "ref": "Puck, 3.2", "notes": [["My mistress", "Title of rank", "stresses how low a queen has fallen"], ["monster", "Blunt noun", "Bottom in his ass’s head, as we saw"], ["is in love", "Inverted word order", "saves the punchline for the end"]]},
             {"ul": [
               "**2.2**: Puck charms Lysander; Lysander wakes and loves Helena while praising his own ‘reason’.",
               "**3.1**: Bottom cannot see his ass’s head: ‘This is to make an ass of me’.",
               "**3.2**: Helena thinks the men are mocking her; we know they are enchanted.",
               "**4.1**: Theseus explains the lovers’ presence as ‘The rite of May’; we know the truth.",
               "**5.1**: Theseus calls the story ‘More strange than true’; we saw it happen."
-            ]}
+            ]},
+            {"fig": "scale", "title": "Who knows about the love-juice and the night", "ends": ["Knows least", "Knows most"], "points": [["The four lovers", 5, "never learn what changed them"], ["Bottom", 10, "cannot even see his own ass’s head"], ["Theseus", 15, "calls the story ‘More strange than true’"], ["Puck", 75, "uses the juice, but on the wrong man"], ["Oberon", 90, "owns the flower and gives the orders"], ["The audience", 100, "sees every use of the juice"]]}
           ]
         },
         {
           "h": "3. Its effects",
           "b": [
             "**Comedy**: Lysander’s claim that ‘The will of man is by his reason swayed’ is absurd because we watched a flower change him.",
+            {"fig": "annot", "q": "The will of man is by his reason swayed", "ref": "Lysander, 2.2", "notes": [["The will of man", "Grand generalisation", "sounds like a universal truth"], ["reason", "Key word", "to us, his ‘reason’ is a flower’s juice"], ["swayed", "Verb of control", "he is swayed, but by magic"]]},
             "**Tension and pity**: the same scene leaves Hermia asleep, and we dread what she will find. She wakes from a nightmare to find him gone.",
             "**Questioning**: in Act 5 we know Theseus is wrong about the night, so the voice of reason is quietly mocked.",
             {"eg": "Lysander calls Hermia a ‘raven’ beside Helena’s ‘dove’, insisting that reason guides him. Because the audience saw Puck squeeze the juice onto his eyes, the word ‘reason’ means something different to us: it is a flower’s juice. The more logical he sounds, the funnier he becomes, yet his cruelty to the woman he eloped with makes the laughter uneasy.", "label": "Analysing dramatic irony"}
@@ -516,6 +538,7 @@
               "Pick the word or action that changes meaning because of the gap.",
               "Explain the effect: laughter, tension, pity, or a question about the play’s ideas."
             ]},
+            {"fig": "flow", "title": "The four steps applied: Lysander in Act 2 Scene 2", "steps": ["What we know: Puck put the juice on the wrong Athenian’s eyes.", "What he believes: reason has made him prefer Helena.", "The key word: ‘reason’, which to us means a flower’s juice.", "The effect: laughter, made uneasy by his cruelty to Hermia."]},
             {"warn": "Writing ‘this is dramatic irony’ and stopping earns little. The marks come from explaining the gap and its effect."}
           ]
         }
@@ -619,7 +642,8 @@
               "Work through the passage roughly in order, analysing words, verse, staging and irony.",
               "End by stepping back: why this moment matters to the whole play."
             ]},
-            {"tip": "Open with an overview that answers the question directly, not with background: ‘Shakespeare makes this moment comic by letting the audience see what Bottom cannot.’"}
+            {"tip": "Open with an overview that answers the question directly, not with background: ‘Shakespeare makes this moment comic by letting the audience see what Bottom cannot.’"},
+            {"fig": "annot", "q": "This is to make an ass of me", "ref": "Bottom, 3.1", "notes": [["This is", "Confident tone", "he is sure he understands, and is wrong"], ["make an ass of me", "Idiom made literal", "he means a trick; we see the ass’s head"]]}
           ]
         },
         {
@@ -632,7 +656,8 @@
               "Begin each paragraph with a point that answers the question.",
               "Conclude with a sharper version of your thesis."
             ]},
-            {"eg": "Question: ‘How does Shakespeare make the wood such a memorable setting?’ Thesis: ‘Shakespeare makes the wood memorable as a place of escape that becomes a place of confusion, where love, identity and even reality are changed before order returns.’", "label": "A thesis"}
+            {"eg": "Question: ‘How does Shakespeare make the wood such a memorable setting?’ Thesis: ‘Shakespeare makes the wood memorable as a place of escape that becomes a place of confusion, where love, identity and even reality are changed before order returns.’", "label": "A thesis"},
+            {"fig": "flow", "title": "Planning the wood essay: one moment from each act", "steps": ["Act 1: the wood promises escape from Athenian law.", "Act 2: the fairy quarrel and the love-juice make it magical.", "Act 3: confusion peaks: Bottom translated, the lovers’ quarrel.", "Act 4: dawn and the hunt bring order; the lovers doubt what was real.", "Act 5: Theseus dismisses the night; the audience knows better."]}
           ]
         },
         {
@@ -645,6 +670,7 @@
               "**Effect** on the audience.",
               "**Link** to the question or the wider play."
             ]},
+            {"fig": "annot", "q": "The course of true love never did run smooth", "ref": "Lysander, 1.1", "notes": [["course", "Journey metaphor", "love becomes a route full of obstacles"], ["true love", "Romantic phrase", "insists their love is real, not passing"], ["never did run smooth", "Absolute negative", "makes trouble every lover’s fate; foreshadows chaos"]]},
             {"warn": "Long quotations waste time. Quote a few words and analyse them closely."}
           ]
         },
@@ -652,6 +678,7 @@
           "h": "6. Writing about drama as drama",
           "b": [
             "Always write about the **audience**, not the reader. Mention what is seen: who is on stage, who is watching, the props and costumes. Notice verse and prose and what the switch between them shows. Use dramatic irony when the audience knows more than the characters.",
+            {"fig": "contrast", "title": "Writing about a play, not a novel", "left": ["Weak: as if a novel", ["‘The reader sees…’", "Retells what happens", "Ignores who is on stage"]], "right": ["Strong: as drama", ["‘The audience sees…’", "Notes verse, prose and the switch", "Uses props, costume and who is watching"]]},
             {"tip": "Learn twelve short quotations covering every act and every major character. That is enough for any essay on this play."}
           ]
         }
