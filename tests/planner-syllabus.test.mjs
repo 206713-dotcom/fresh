@@ -49,7 +49,7 @@ test('the GIS Year 11 mock list', () => {
   assert.deepEqual(Y.data.literature.papersOff, [1]); assert.equal(BY.literature.papers[1], 'Drama paper');
   assert.deepEqual(names('business'), ['Economic issues and government policy', 'Environmental and ethical issues', 'International business and exchange rates']);   // sections 1 to 5
   assert.deepEqual(names('economics'), ['Living standards, poverty and population', 'Exchange rates and the current account']);
-  assert.deepEqual(names('geography'), ['Weather', 'Climate and natural vegetation', 'Food production', 'Industry', 'Tourism', 'Energy', 'Water', 'Environmental risks of economic development']);
+  assert.deepEqual(names('geography'), ['Weather', 'Climate and natural vegetation', 'Food production', 'Industry', 'Tourism', 'Energy', 'Water', 'Environmental risks of economic development', 'Changing ecosystems', 'Changing economies', 'Resource provision: food and energy']);
 });
 
 test('the parts a student left out of a topic', () => {

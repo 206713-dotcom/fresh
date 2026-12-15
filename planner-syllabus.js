@@ -91,8 +91,8 @@
     cs: { groups: [[0, 'Paper 1: computer systems'], [8, 'Paper 2: algorithms, programming and logic']] },
     dt: { groups: [[0, 'Product design'], [10, 'Resistant materials'], [24, PRACTICAL], [25, 'Resistant materials: properties']] },
     // Geography: topics 0–22 are the old syllabus (gone in revision-data.js); their GIS list is kept for saved plans.
-    // The mock list for the 2027–2029 topics (23–34) is to come from the school.
-    geography: { groups: [[23, 'Paper 1: physical geography'], [28, 'Paper 2: human geography'], [33, 'Paper 4 and skills']], off: [10, 11, 13, 14, 15, 16, 17, 18], subs: {
+    // 2027–2029 topics: the January 2027 mocks leave out ecosystems, economies and resource provision (Linze, December 2026).
+    geography: { groups: [[23, 'Paper 1: physical geography'], [28, 'Paper 2: human geography'], [33, 'Paper 4 and skills']], off: [10, 11, 13, 14, 15, 16, 17, 18, 25, 31, 32], subs: {
       23: ['Rivers and drainage basins', 'River landforms', 'Flooding and pollution'],
       24: ['Coastal processes', 'Coastal landforms', 'Erosion, storms, reefs and mangroves'],
       25: ['The Antarctic ecosystem', 'Threats to the Antarctic', 'The tropical rainforest ecosystem', 'Threats to tropical rainforests'],
