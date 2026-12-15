@@ -240,7 +240,7 @@ const LitCourse = (() => {
     // the lesson film
     if (typeof LitFilm === "object") {
       const host = $("#lcFilm", root);
-      getJSON("course/films/" + l.topic + ".json?v=" + V).catch(() => null).then(f => {
+      (l.topic === "hbc" ? Promise.resolve(null) : getJSON("course/films/" + l.topic + ".json?v=" + V).catch(() => null)).then(f => {   // hbc has no scripted films yet: built from its notes
         if (!host.isConnected) return;
         const s = f?.films?.[l.id], stage = STAGE_OF[t.stage];
         cleanup.push(LitFilm.mount(host, s ? { id: "film-" + l.id, title: d.title || l.title, sub: d.poet || T[l.topic].name, kicker: `${stage.name} ${l.code}`, scenes: s.scenes } : filmOf(l, d)));
