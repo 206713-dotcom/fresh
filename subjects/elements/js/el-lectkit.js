@@ -46,7 +46,7 @@
     s = s.replace(/\\mathbf\s*\{?([a-zA-Z0-9])\}?/g, ' $1 ').replace(/\\mathbb\s*\{?([A-Z])\}?/g, (m, a) => ({ R: ' the real numbers ', Z: ' the integers ', N: ' the natural numbers ', Q: ' the rationals ', C: ' the complex numbers ' }[a] || ` ${a} `));
     for (let n = 0; n < 4; n++) {
       s = s.replace(/\\[dtc]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, (m, a, b) => ` ${simple(a) ? a : a + ' all'} over ${simple(b) ? b : 'the quantity ' + b} `);
-      s = s.replace(/\\[dtc]?frac\s*(\d)(\d)/g, ' $1 over $2 ');
+      s = s.replace(/\\[dtc]?frac\s*(\d)(\d)/g, ' $1 over $2 ').replace(/\\[dtc]?frac\s*(\\[a-zA-Z]+)\s*(?:\{([^{}]*)\}|(\w))/g, (m, a, b, c) => ` ${a} over ${pick(b, c)} `);
       s = s.replace(/\\sqrt\s*\[3\]\s*\{([^{}]*)\}/g, ' the cube root of $1 ').replace(/\\sqrt\s*\[([^\]]*)\]\s*\{([^{}]*)\}/g, ' the $1-th root of $2 ');
       s = s.replace(/\\sqrt\s*\{([^{}]*)\}/g, (m, a) => (simple(a) ? ` root ${a} ` : ` the square root of ${a}, `)).replace(/\\sqrt\s*(\w)/g, ' root $1 ');
       s = s.replace(/\\binom\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, ' $1 choose $2 ');
@@ -63,17 +63,17 @@
     s = s.replace(/\\lceil|\\rceil/g, ' ').replace(/\\pmod\s*\{([^{}]*)\}/g, ' modulo $1 ').replace(/\\bmod/g, ' mod ');
     const W = [['Rightarrow|implies|therefore', ', so '], ['Leftrightarrow|iff', ' if and only if '], ['leqslant|leq|le', ' is at most '], ['geqslant|geq|ge', ' is at least '], ['neq|ne', ' is not '], ['approx', ' is about '], ['equiv', ' is congruent to '], ['times|cdot', ' times '], ['div', ' divided by '], ['pm', ' plus or minus '], ['mp', ' minus or plus '], ['to|rightarrow', ' to '], ['mapsto', ' maps to '], ['infty', ' infinity '], ['notin', ' is not in '], ['in', ' in '], ['subseteq|subset', ' is a subset of '], ['cap', ' and '], ['cup', ' or '], ['mid', ' given '], ['sim', ' follows '], ['angle', ' angle '], ['triangle', ' triangle '], ['parallel', ' is parallel to '], ['perp', ' is perpendicular to '], ['circ', ' degrees '], ['ldots|dots|cdots|vdots', ' and so on '], ['emptyset|varnothing', ' the empty set '], ['%', ' percent '], ['prime', ' dash '], ['partial', ' partial '], ['nabla', ' del ']];
     W.forEach(([a, b]) => { s = s.replace(new RegExp(String.raw`\\(?:${a})(?![a-zA-Z])`, 'g'), b); });
-    const FNW = { sin: 'sine', cos: 'cos', tan: 'tan', sec: 'sec', csc: 'cosec', cosec: 'cosec', cot: 'cot', sinh: 'shine', cosh: 'cosh', tanh: 'than', arcsin: 'arc sine', arccos: 'arc cos', arctan: 'arc tan', arsinh: 'arc shine', arcosh: 'arc cosh', artanh: 'arc than', ln: 'log', log: 'log', exp: 'exp', arg: 'the argument of', det: 'the determinant of', gcd: 'the highest common factor of', max: 'the maximum of', min: 'the minimum of' };
+    const FNW = { lg: 'log', sin: 'sine', cos: 'cos', tan: 'tan', sec: 'sec', csc: 'cosec', cosec: 'cosec', cot: 'cot', sinh: 'shine', cosh: 'cosh', tanh: 'than', arcsin: 'arc sine', arccos: 'arc cos', arctan: 'arc tan', arsinh: 'arc shine', arcosh: 'arc cosh', artanh: 'arc than', ln: 'log', log: 'log', exp: 'exp', arg: 'the argument of', det: 'the determinant of', gcd: 'the highest common factor of', max: 'the maximum of', min: 'the minimum of' };
     s = s.replace(/\\([a-z]+)(?![a-zA-Z])/g, (m, a) => (FNW[a] ? ` ${FNW[a]} ` : m));
     s = s.replace(/\\(Sigma|Delta|Omega|Phi|Gamma|Lambda|Pi|Theta)(?![a-zA-Z])/g, (m, a) => ' ' + a.toLowerCase() + ' ');
     s = s.replace(/\\([a-z]+)(?![a-zA-Z])/g, (m, a) => (GREEK.includes(a) ? ' ' + a.replace(/^var/, '') + ' ' : ' '));
     s = s.replace(/\|([^|]{1,30})\|/g, ' the modulus of $1 ');
-    s = s.replace(/\b([PEGF])\s*\(/g, ' $1 of (').replace(/\b([fgh])\s*'\s*\(/g, ' $1 dash of (').replace(/\b([fgh])\s*\(/g, ' $1 of (').replace(/'/g, ' dash ');
+    s = s.replace(/\b([PEGF])\s*\(/g, ' $1 of (').replace(/\b([fgh])\s*'\s*\(/g, ' $1 dash of (').replace(/\b([fgh])\s*\(/g, ' $1 of (').replace(/\b([pq])\s*\((\s*[\w.]+\s*)\)/g, ' $1 of $2 ').replace(/'/g, ' dash ');
     /* a number, a lone letter or a bracket written against a bracket multiplies it: 4(2^x) is "4 times 2 to the power x" */
     s = s.replace(/(\d)\s*\(/g, '$1 times (').replace(/\)\s*\(/g, ') times (').replace(/(?<![A-Za-z\\])([a-zA-Z])\s*\(/g, '$1 times (');
     s = s.replace(/\\\\/g, ' ; ').replace(/&/g, ' , ').replace(/\\[{}]/g, ' ').replace(/\\[a-zA-Z]+/g, ' ');
     s = s.replace(/(\d)\s*!/g, '$1 factorial ').replace(/=/g, ' equals ').replace(/\+/g, ' plus ').replace(/[−–-]/g, ' minus ').replace(/×|\*/g, ' times ').replace(/÷/g, ' divided by ');
-    s = s.replace(/≤/g, ' is at most ').replace(/≥/g, ' is at least ').replace(/</g, ' is less than ').replace(/>/g, ' is more than ').replace(/±/g, ' plus or minus ').replace(/\//g, ' over ');
+    s = s.replace(/°/g, ' degrees ').replace(/≤/g, ' is at most ').replace(/≥/g, ' is at least ').replace(/</g, ' is less than ').replace(/>/g, ' is more than ').replace(/±/g, ' plus or minus ').replace(/\//g, ' over ');
     for (let n = 0; n < 3; n++) s = s.replace(/\(([^()]*\b(?:plus|minus)\b[^()]*)\)/g, (m, a) => (/^\s*minus\s+[\w.]+\s*$/.test(a) ? ` ${a} ` : ` , ${a} , `));
     s = s.replace(/[{}()[\]|]/g, ' ').replace(/\u0002(\d+)\u0003/g, (m, k) => keep[k]);
     return s.replace(/\s+([,.;:?])/g, '$1').replace(/,\s*,/g, ',').replace(/\s+/g, ' ').replace(/^[\s,;]+|[\s,;]+$/g, '');
