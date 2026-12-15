@@ -11,7 +11,7 @@
   "use strict";
   const shop = window.FreshShop, P = window.FreshPoints, icons = window.FreshShopIcons;
   if (!shop || !P || !P.mutations) return;
-  const M = P.mutations, KEY = "fresh:summon:v1", DAILY = M.daily, MAX_RATE = M.max, PITY = 10;
+  const M = P.mutations, KEY = "fresh:summon:v1", DAILY = M.daily, PITY = 10;
   const $ = s => document.querySelector(s), fmt = new Intl.NumberFormat(), short = new Intl.NumberFormat("en", {notation: "compact"});
   const price = n => n >= 10000 ? short.format(n) : fmt.format(n);
   const RANK = ["common", "rare", "epic", "legendary", "divine", "secret"];
@@ -255,7 +255,7 @@
   function drawBank() {
     const st = read(), r = rate(st), b = banked(st), got = st.day === today() ? st.got : 0, room = Math.max(0, DAILY - got);
     const where = M.where();
-    $("[data-summon-rate]").textContent = !r ? "No mutations yet" : where === "tab" ? "Earning in another tab. Only one tab earns." : where === "offline" ? "You're offline. Earning is paused." : `+${r.toFixed(3)} points a second on any Fresh page${r >= MAX_RATE ? " (the most there is)" : ""}`;
+    $("[data-summon-rate]").textContent = !r ? "No mutations yet" : where === "tab" ? "Earning in another tab. Only one tab earns." : where === "offline" ? "You're offline. Earning is paused." : `+${r.toFixed(3)} points a second on any Fresh page`;
     $("[data-summon-bank]").textContent = b.toFixed(2);
     $("[data-summon-day]").textContent = `${fmt.format(got)} / ${DAILY} collected today`;
     $("[data-summon-daybar]").style.width = Math.min(100, got / DAILY * 100) + "%";
