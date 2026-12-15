@@ -1222,16 +1222,22 @@
   /* ===================== Further · Pearson Edexcel 9FM0 ===================== */
   t('fm', 'cp1', 'fm-complex1', 'Complex numbers', 'Core Pure 1 · Ch 1', 'i', 'Imaginary and complex numbers, multiplying and dividing, complex conjugates, roots of quadratic equations, and solving cubic and quartic equations.', [
     R`$i^2 = -1$; $z = a + bi$ has real part $a$ and imaginary part $b$.`,
+    R`Add and subtract by collecting real and imaginary parts; multiply by expanding and replacing $i^2$ by $-1$: $(2 + 3i)(1 - i) = 5 + i$.`,
     R`Divide by multiplying top and bottom by the conjugate: $\dfrac{3 + i}{1 - 2i} = \dfrac{(3 + i)(1 + 2i)}{5} = \dfrac{1 + 7i}{5}$.`,
     R`$zz^* = a^2 + b^2$, a real number.`,
+    R`A quadratic with real coefficients and $b^2 - 4ac < 0$ has two complex roots: $z^2 - 4z + 13 = 0$ gives $z = 2 \pm 3i$.`,
     R`Non-real roots of a polynomial with real coefficients come in conjugate pairs.`,
-    R`From a root $2 + i$: $(x - 2 - i)(x - 2 + i) = x^2 - 4x + 5$ is a factor.`
+    R`From a root $2 + i$: $(x - 2 - i)(x - 2 + i) = x^2 - 4x + 5$ is a factor.`,
+    R`To solve a cubic or quartic, use the given root or factor, divide it out, and solve the quadratic left: $2z^3 + 5z^2 + 7z + 10 = (z + 2)(2z^2 + z + 5)$, so $z = -2$ or $z = \dfrac{-1 \pm i\sqrt{39}}{4}$.`
   ], R`$\sqrt{-4} = 2i$; the rule $\sqrt a\sqrt b = \sqrt{ab}$ fails when $a$ and $b$ are both negative.`);
   t('fm', 'cp1', 'fm-argand', 'Argand diagrams', 'Core Pure 1 · Ch 2', 'arg', 'Argand diagrams, modulus and argument, modulus–argument form, and loci and regions in the Argand diagram.', [
     R`$|z| = \sqrt{a^2 + b^2}$; $\arg z$ is the angle from the positive real axis, with $-\pi < \arg z \le \pi$.`,
+    R`On an Argand diagram, $z_1 + z_2$ is found like adding vectors (the diagonal of a parallelogram), and $|z_1 - z_2|$ is the distance between the points $z_1$ and $z_2$.`,
     R`$z = r(\cos\theta + i\sin\theta)$; multiplying multiplies the moduli and adds the arguments.`,
+    R`Dividing: $\left|\dfrac{z_1}{z_2}\right| = \dfrac{|z_1|}{|z_2|}$ and $\arg\dfrac{z_1}{z_2} = \arg z_1 - \arg z_2$; add or subtract $2\pi$ to bring the argument back into $(-\pi, \pi]$.`,
     R`$|z - z_1| = r$ is a circle centred at $z_1$; $|z - z_1| = |z - z_2|$ is the perpendicular bisector of $z_1z_2$.`,
-    R`$\arg(z - z_1) = \theta$ is a half-line from $z_1$, not including $z_1$.`
+    R`$\arg(z - z_1) = \theta$ is a half-line from $z_1$, not including $z_1$.`,
+    R`Regions: $|z - a| \le r$ is the disc inside the circle, $|z - a| \le |z - b|$ is the half-plane on $a$'s side of the bisector, and $\alpha < \arg(z - a) < \beta$ is the wedge between two half-lines from $a$.`
   ], R`Find the argument from a sketch: $-1 - i$ has argument $-\frac{3\pi}{4}$, not $\frac\pi4$.`);
   t('fm', 'cp1', 'fm-series', 'Series', 'Core Pure 1 · Ch 3', 'Σ', 'Sums of natural numbers, of squares and of cubes, and using them to sum other series.', [
     R`$\displaystyle\sum_{r=1}^n r = \tfrac12n(n + 1)$, $\;\sum_{r=1}^n r^2 = \tfrac16n(n + 1)(2n + 1)$, $\;\sum_{r=1}^n r^3 = \tfrac14n^2(n + 1)^2$.`,
@@ -1242,8 +1248,12 @@
   t('fm', 'cp1', 'fm-roots', 'Roots of polynomials', 'Core Pure 1 · Ch 4', 'αβγ', 'Roots of quadratic, cubic and quartic equations, expressions involving the roots, and equations with transformed roots.', [
     R`$ax^2 + bx + c = 0$: $\;\alpha + \beta = -\dfrac ba$, $\;\alpha\beta = \dfrac ca$.`,
     R`$ax^3 + bx^2 + cx + d = 0$: $\;\sum\alpha = -\frac ba$, $\;\sum\alpha\beta = \frac ca$, $\;\alpha\beta\gamma = -\frac da$.`,
+    R`$ax^4 + bx^3 + cx^2 + dx + e = 0$: $\;\sum\alpha = -\frac ba$, $\;\sum\alpha\beta = \frac ca$, $\;\sum\alpha\beta\gamma = -\frac da$, $\;\alpha\beta\gamma\delta = \frac ea$.`,
     R`$\alpha^2 + \beta^2 = (\alpha + \beta)^2 - 2\alpha\beta$.`,
-    R`For roots $2\alpha$, $2\beta$, …: substitute $x = \frac w2$ into the original equation.`
+    R`For a cubic: $\sum\alpha^2 = \left(\sum\alpha\right)^2 - 2\sum\alpha\beta$, $\;\sum\dfrac1\alpha = \dfrac{\sum\alpha\beta}{\alpha\beta\gamma}$, and $(k + \alpha)(k + \beta)(k + \gamma) = k^3 + k^2\sum\alpha + k\sum\alpha\beta + \alpha\beta\gamma$.`,
+    R`$\sum\alpha^3 = \left(\sum\alpha\right)^3 - 3\sum\alpha\sum\alpha\beta + 3\alpha\beta\gamma$; or write the equation for each root and add.`,
+    R`For roots $2\alpha$, $2\beta$, …: substitute $x = \frac w2$ into the original equation.`,
+    R`Any linear change works the same way: for roots $\alpha + 3$, $\beta + 3$, …, let $w = x + 3$, substitute $x = w - 3$, and expand.`
   ], R`The signs alternate: for a quartic, $\alpha\beta\gamma\delta = +\frac ea$.`);
   t('fm', 'cp1', 'fm-volumes', 'Volumes of revolution', 'Core Pure 1 · Ch 5', 'πy²', 'Volumes of revolution about the $x$-axis and the $y$-axis, and modelling with volumes of revolution.', [
     R`About the $x$-axis: $V = \pi\displaystyle\int_a^b y^2\,dx$.`,
@@ -1252,18 +1262,28 @@
     R`Model objects such as vases and bowls by rotating a curve.`
   ], R`Square $y$ before integrating: $\pi\int y^2\,dx$, not $\pi\left(\int y\,dx\right)^2$.`);
   t('fm', 'cp1', 'fm-matrices', 'Matrices', 'Core Pure 1 · Ch 6', '[ ]', 'Matrix addition and multiplication, determinants, inverting $2 \\times 2$ and $3 \\times 3$ matrices, and solving systems of equations.', [
+    R`Matrices of the same size add and subtract entry by entry, and $kA$ multiplies every entry by $k$. The product $AB$ exists only when $A$ has as many columns as $B$ has rows: the matrices are conformable.`,
     R`Multiply rows by columns; in general $AB \ne BA$.`,
+    R`The zero matrix $O$ has every entry 0. The identity matrix $I$ has 1s on the leading diagonal and 0s elsewhere, and $AI = IA = A$.`,
     R`$\det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc$, and the inverse is $\dfrac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$.`,
+    R`$\begin{vmatrix} a & b & c \\ d & e & f \\ g & h & i \end{vmatrix} = a\begin{vmatrix} e & f \\ h & i \end{vmatrix} - b\begin{vmatrix} d & f \\ g & i \end{vmatrix} + c\begin{vmatrix} d & e \\ g & h \end{vmatrix}$: expand along the top row with signs $+\,-\,+$.`,
     R`A singular matrix has determinant 0 and no inverse.`,
+    R`$3 \times 3$ inverse: find the minors, change signs in the pattern $\begin{pmatrix} + & - & + \\ - & + & - \\ + & - & + \end{pmatrix}$ to get the cofactors, transpose to get the adjugate, then $A^{-1} = \dfrac{1}{\det A}\operatorname{adj}A$.`,
     R`$(AB)^{-1} = B^{-1}A^{-1}$.`,
-    R`Three linear equations in three unknowns have a unique solution, none, or infinitely many: three planes meeting at a point, not at all, or in a line.`
+    R`Write three linear equations as $A\mathbf x = \mathbf b$. If $\det A \ne 0$, the unique solution is $\mathbf x = A^{-1}\mathbf b$.`,
+    R`Three linear equations in three unknowns have a unique solution, none, or infinitely many: three planes meeting at a point, not at all, or in a line.`,
+    R`If $\det A = 0$, eliminate a variable to test consistency: consistent equations give a sheaf (three planes through one line); inconsistent ones give a triangular prism, or parallel planes that never meet.`
   ], R`$(AB)^{-1}$ reverses the order: $B^{-1}A^{-1}$.`);
   t('fm', 'cp1', 'fm-lintrans', 'Linear transformations', 'Core Pure 1 · Ch 7', 'M', 'Linear transformations in two and three dimensions: reflections, rotations, enlargements and stretches, successive transformations, and invariant points and lines.', [
     R`The columns of the matrix are the images of $\mathbf i$ and $\mathbf j$ (and $\mathbf k$).`,
+    R`Reflections: in the $x$-axis $\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$, in the $y$-axis $\begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix}$, in $y = x$ $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, in $y = -x$ $\begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix}$.`,
     R`Anticlockwise rotation by $\theta$: $\begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}$.`,
+    R`Enlargement, centre $O$, scale factor $k$: $\begin{pmatrix} k & 0 \\ 0 & k \end{pmatrix}$. Stretch parallel to the $x$-axis, factor $a$: $\begin{pmatrix} a & 0 \\ 0 & 1 \end{pmatrix}$; parallel to the $y$-axis, factor $b$: $\begin{pmatrix} 1 & 0 \\ 0 & b \end{pmatrix}$.`,
     R`$\det M$ is the area scale factor; a negative determinant reverses orientation.`,
     R`$MN$ means apply $N$ first, then $M$.`,
-    R`Invariant points satisfy $M\mathbf x = \mathbf x$; an invariant line maps onto itself.`
+    R`In 3-D: a reflection in $x = 0$, $y = 0$ or $z = 0$ changes the sign of one coordinate; a rotation about a coordinate axis keeps that coordinate, e.g. about the $z$-axis $\begin{pmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{pmatrix}$. A $3 \times 3$ determinant is the volume scale factor.`,
+    R`Invariant points satisfy $M\mathbf x = \mathbf x$; an invariant line maps onto itself.`,
+    R`Invariant lines $y = mx + c$: map the point $(x, mx + c)$, require the image to satisfy $y' = mx' + c$ for every $x$, and compare coefficients to find $m$ and $c$.`
   ], R`In $MN$, the transformation $N$ happens first.`);
   t('fm', 'cp1', 'fm-proof', 'Proof by induction', 'Core Pure 1 · Ch 8', 'n+1', 'Proof by mathematical induction for sums of series, divisibility, and powers of matrices.', [
     R`Basis: show the statement is true for $n = 1$.`,
@@ -1274,34 +1294,53 @@
   ], R`The conclusion is part of the proof and earns marks; write it in full.`);
   t('fm', 'cp1', 'fm-vectors', 'Vectors', 'Core Pure 1 · Ch 9', 'r=a+λb', 'Equations of lines and planes, the scalar product, angles between lines and planes, intersections, and perpendicular distances.', [
     R`Line: $\mathbf r = \mathbf a + \lambda\mathbf b$. Plane: $\mathbf r \cdot \mathbf n = \mathbf a \cdot \mathbf n$.`,
+    R`A line through $(a_1, a_2, a_3)$ with direction $\begin{pmatrix} b_1 \\ b_2 \\ b_3 \end{pmatrix}$ has Cartesian form $\dfrac{x - a_1}{b_1} = \dfrac{y - a_2}{b_2} = \dfrac{z - a_3}{b_3}$.`,
+    R`A plane can also be written $\mathbf r = \mathbf a + \lambda\mathbf b + \mu\mathbf c$, or in Cartesian form $ax + by + cz = d$, where $\begin{pmatrix} a \\ b \\ c \end{pmatrix}$ is a normal.`,
     R`$\mathbf a \cdot \mathbf b = |\mathbf a||\mathbf b|\cos\theta$; perpendicular vectors have $\mathbf a \cdot \mathbf b = 0$.`,
+    R`The angle between two lines is the angle between their directions; between two planes, the angle between their normals. For the acute angle, $\cos\theta = \dfrac{|\mathbf n_1 \cdot \mathbf n_2|}{|\mathbf n_1||\mathbf n_2|}$.`,
     R`The angle between a line and a plane: $\sin\theta = \dfrac{|\mathbf b \cdot \mathbf n|}{|\mathbf b||\mathbf n|}$.`,
     R`Skew lines are neither parallel nor meeting.`,
-    R`Perpendicular distances: from a point to a plane, from a point to a line, and between two lines.`
+    R`To see whether two lines meet, set their position vectors equal and solve two components for $\lambda$ and $\mu$; if the third component does not agree, they do not meet.`,
+    R`Where a line meets a plane: substitute $\mathbf r = \mathbf a + \lambda\mathbf b$ into the plane's equation, solve for $\lambda$, and put it back into the line.`,
+    R`Perpendicular distances: from a point to a plane, from a point to a line, and between two lines.`,
+    R`From $(\alpha, \beta, \gamma)$ to the plane $n_1x + n_2y + n_3z + d = 0$, the distance is $\dfrac{|n_1\alpha + n_2\beta + n_3\gamma + d|}{\sqrt{n_1^2 + n_2^2 + n_3^2}}$.`,
+    R`Point to line: the nearest point $F$ on the line makes $\overrightarrow{PF} \cdot \mathbf b = 0$. Between two lines: choose $\lambda$ and $\mu$ so that the vector joining their general points is perpendicular to both directions.`
   ], R`The angle between a line and a plane uses $\sin$ with the normal (it is $90^\circ$ minus the angle to the normal).`);
 
   t('fm', 'cp2', 'fm-complex2', 'Complex numbers', 'Core Pure 2 · Ch 1', 'e^iθ', "Exponential form, multiplying and dividing, de Moivre's theorem, trigonometric identities, sums of series, and $n$th roots.", [
     R`$e^{i\theta} = \cos\theta + i\sin\theta$, so $z = re^{i\theta}$.`,
+    R`From Euler's formula, $\cos\theta = \frac12\left(e^{i\theta} + e^{-i\theta}\right)$ and $\sin\theta = \frac{1}{2i}\left(e^{i\theta} - e^{-i\theta}\right)$; and $r_1e^{i\theta_1} \times r_2e^{i\theta_2} = r_1r_2e^{i(\theta_1 + \theta_2)}$.`,
     R`de Moivre: $(\cos\theta + i\sin\theta)^n = \cos n\theta + i\sin n\theta$.`,
+    R`Multiple angles: expand $(\cos\theta + i\sin\theta)^n$ by the binomial theorem; the real part gives $\cos n\theta$, the imaginary part $\sin n\theta$, and dividing gives $\tan n\theta$ in terms of $\tan\theta$.`,
     R`With $|z| = 1$: $\;z^n + z^{-n} = 2\cos n\theta$ and $z^n - z^{-n} = 2i\sin n\theta$.`,
+    R`Powers to multiple angles: expand $\left(z + \frac1z\right)^n = (2\cos\theta)^n$ and pair the terms, e.g. $32\cos^5\theta = 2\cos 5\theta + 10\cos 3\theta + 20\cos\theta$.`,
+    R`Sums of series: $C + iS$ turns a sum of $\cos k\theta$ and $\sin k\theta$ terms into a geometric series in $e^{i\theta}$; sum it with $\dfrac{a(1 - r^n)}{1 - r}$, then take real and imaginary parts.`,
     R`The $n$th roots of unity $e^{2k\pi i/n}$ are the vertices of a regular $n$-gon, and they sum to 0.`,
-    R`For $z^n = w$, find one root, then add $\frac{2\pi}{n}$ to its argument each time.`
+    R`For $z^n = w$, find one root, then add $\frac{2\pi}{n}$ to its argument each time.`,
+    R`If one vertex of a regular $n$-gon centred at $O$ is $z_1$, the others are $z_1\omega^k$ with $\omega = e^{2\pi i/n}$: multiplying by $\omega$ rotates through $\frac{2\pi}{n}$ about $O$.`
   ], R`There are $n$ distinct $n$th roots; do not stop at the first.`);
   t('fm', 'cp2', 'fm-maclaurin', 'Series', 'Core Pure 2 · Ch 2', 'f⁽ⁿ⁾(0)', 'The method of differences, higher derivatives, Maclaurin series, and series expansions of compound functions.', [
     R`Method of differences: write the term as $f(r) - f(r + 1)$; nearly everything cancels in the sum.`,
+    R`Use partial fractions first, e.g. $\dfrac{2}{r(r + 2)} = \dfrac1r - \dfrac{1}{r + 2}$; terms then cancel two apart, so two survive at the start and two at the end.`,
     R`Maclaurin: $f(x) = f(0) + f'(0)x + \dfrac{f''(0)}{2!}x^2 + \cdots + \dfrac{f^{(r)}(0)}{r!}x^r + \cdots$.`,
+    R`The general term is $\dfrac{f^{(r)}(0)}{r!}x^r$: look for a pattern in the derivatives, e.g. for $e^{-x}$ it is $\dfrac{(-1)^rx^r}{r!}$.`,
     R`$e^x = 1 + x + \frac{x^2}{2!} + \cdots$, $\;\ln(1 + x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \cdots$, $\;\sin x = x - \frac{x^3}{3!} + \cdots$, $\;\cos x = 1 - \frac{x^2}{2!} + \cdots$.`,
+    R`$(1 + x)^n = 1 + nx + \dfrac{n(n - 1)}{2!}x^2 + \cdots$ is valid for $|x| < 1$; $e^x$, $\sin x$ and $\cos x$ are valid for all $x$, and $\ln(1 + x)$ for $-1 < x \le 1$.`,
     R`For compound functions, substitute into a known series or multiply series together.`
   ], R`$\ln(1 + x)$ is valid only for $-1 < x \le 1$.`);
   t('fm', 'cp2', 'fm-calc', 'Methods in calculus', 'Core Pure 2 · Ch 3', '∫₀^∞', 'Improper integrals, the mean value of a function, differentiating and integrating with inverse trigonometric functions, and partial fractions.', [
     R`Improper integral: replace the awkward limit by $t$, integrate, and let $t \to \infty$ (or towards the asymptote).`,
+    R`The integrand may be undefined at an end instead: $\displaystyle\int_0^4 \frac{1}{\sqrt x}\,dx = \lim_{t \to 0^+}\left[2\sqrt x\right]_t^4 = 4$.`,
     R`The mean value of $f$ on $[a, b]$ is $\dfrac{1}{b - a}\displaystyle\int_a^b f(x)\,dx$.`,
     R`$\dfrac{d}{dx}\arcsin x = \dfrac{1}{\sqrt{1 - x^2}}$ and $\dfrac{d}{dx}\arctan x = \dfrac{1}{1 + x^2}$.`,
+    R`$\dfrac{d}{dx}\arccos x = -\dfrac{1}{\sqrt{1 - x^2}}$, and with the chain rule $\dfrac{d}{dx}\arctan(x^2) = \dfrac{2x}{1 + x^4}$.`,
     R`$\displaystyle\int\frac{1}{a^2 + x^2}\,dx = \frac1a\arctan\frac xa + c$ and $\displaystyle\int\frac{1}{\sqrt{a^2 - x^2}}\,dx = \arcsin\frac xa + c$.`,
+    R`Other forms need a substitution: $x = a\sin\theta$ for $\sqrt{a^2 - x^2}$, and $x = a\tan\theta$ for $a^2 + x^2$; for $\dfrac{1}{a^2 + b^2x^2}$, take out $b^2$ first.`,
     R`Partial fractions with a quadratic factor can give arctan terms.`
   ], R`An improper integral may diverge; show the limit rather than substituting $\infty$.`);
   t('fm', 'cp2', 'fm-volumes2', 'Volumes of revolution', 'Core Pure 2 · Ch 4', 'π∫y²', 'Volumes of revolution with exponential, trigonometric and hyperbolic functions, parametric curves, and modelling.', [
     R`$V = \pi\displaystyle\int y^2\,dx$ with harder integrands: $\pi\int\sin^2x\,dx = \frac\pi2\int(1 - \cos 2x)\,dx$.`,
+    R`Exponential and hyperbolic integrands work the same way: $\pi\displaystyle\int (e^x)^2\,dx = \frac\pi2e^{2x} + c$, and $\cosh^2x = \frac12(1 + \cosh 2x)$.`,
     R`Parametric, about the $x$-axis: $V = \pi\displaystyle\int y^2\frac{dx}{dt}\,dt$, with limits in $t$.`,
     R`Parametric, about the $y$-axis: $V = \pi\displaystyle\int x^2\frac{dy}{dt}\,dt$.`,
     R`For regions between curves, subtract the inner volume from the outer one.`
@@ -1309,47 +1348,67 @@
   t('fm', 'cp2', 'fm-polar', 'Polar coordinates', 'Core Pure 2 · Ch 5', 'r(θ)', 'Polar coordinates and equations, sketching curves, the area enclosed by a polar curve, and tangents parallel and perpendicular to the initial line.', [
     R`$x = r\cos\theta$, $\;y = r\sin\theta$, $\;r^2 = x^2 + y^2$.`,
     R`Sketch $r = a(1 + \cos\theta)$, a cardioid, by tabulating $r$ at key values of $\theta$.`,
+    R`Standard curves: $r = a$ (circle), $\theta = \alpha$ (half-line), $r = 2a\cos\theta$ (circle through $O$), $r = k\theta$ (spiral), $r = p\sec(\alpha - \theta)$ (straight line), $r = a\cos 2\theta$ (two petals, as $r \ge 0$) and $r^2 = a^2\cos 2\theta$ (figure of eight).`,
+    R`Draw only where $r \ge 0$. For $r = a(p + q\cos\theta)$ with $p \ge q > 0$: $p = q$ gives a cardioid, $q < p < 2q$ a dimple, and $p \ge 2q$ an egg shape.`,
     R`Area $= \dfrac12\displaystyle\int_\alpha^\beta r^2\,d\theta$.`,
+    R`For the area between two curves, find where they meet (set the two $r$ equal), then add or subtract the areas swept out by each; use symmetry where you can.`,
     R`Tangent parallel to the initial line where $\dfrac{d}{d\theta}(r\sin\theta) = 0$; perpendicular where $\dfrac{d}{d\theta}(r\cos\theta) = 0$.`
   ], R`Square $r$ before integrating, and take care where $r$ would be negative.`);
   t('fm', 'cp2', 'fm-hyper', 'Hyperbolic functions', 'Core Pure 2 · Ch 6', 'cosh', 'Definitions, inverse hyperbolic functions, identities, solving equations, and differentiating and integrating hyperbolic functions.', [
     R`$\sinh x = \dfrac{e^x - e^{-x}}{2}$, $\;\cosh x = \dfrac{e^x + e^{-x}}{2}$, $\;\tanh x = \dfrac{\sinh x}{\cosh x}$.`,
+    R`All three are defined for every real $x$: $\sinh x$ takes every real value, $\cosh x \ge 1$ and $-1 < \tanh x < 1$. $\cosh$ is even; $\sinh$ and $\tanh$ are odd.`,
     R`$\cosh^2x - \sinh^2x \equiv 1$.`,
     R`$\operatorname{arsinh}x = \ln\left(x + \sqrt{x^2 + 1}\right)$ and $\operatorname{arcosh}x = \ln\left(x + \sqrt{x^2 - 1}\right)$ for $x \ge 1$.`,
+    R`$\operatorname{artanh}x = \frac12\ln\left(\dfrac{1 + x}{1 - x}\right)$ for $-1 < x < 1$. To derive a log form, write $x = \sinh y$ (or $\cosh y$, $\tanh y$), form a quadratic in $e^y$ and keep the positive root.`,
     R`$\dfrac{d}{dx}\sinh x = \cosh x$ and $\dfrac{d}{dx}\cosh x = \sinh x$.`,
-    R`$\displaystyle\int\frac{1}{\sqrt{x^2 + a^2}}\,dx = \operatorname{arsinh}\frac xa + c$.`
+    R`$\dfrac{d}{dx}\tanh x = \operatorname{sech}^2x$, and by the chain rule $\dfrac{d}{dx}\tanh 3x = 3\operatorname{sech}^2 3x$. Reversing: $\int\cosh x\,dx = \sinh x + c$ and $\int\sinh x\,dx = \cosh x + c$.`,
+    R`$\displaystyle\int\frac{1}{\sqrt{x^2 + a^2}}\,dx = \operatorname{arsinh}\frac xa + c$.`,
+    R`$\displaystyle\int\frac{1}{\sqrt{x^2 - a^2}}\,dx = \operatorname{arcosh}\frac xa + c$ for $x > a$. For related integrals, substitute $x = a\sinh u$ or $x = a\cosh u$ and use $\cosh^2u - \sinh^2u = 1$.`
   ], R`$\cosh^2x - \sinh^2x = 1$ has a minus sign where the trigonometric identity has a plus.`);
   t('fm', 'cp2', 'fm-de', 'Methods in differential equations', 'Core Pure 2 · Ch 7', 'y″', 'First-order equations with an integrating factor, and second-order homogeneous and non-homogeneous equations with constant coefficients.', [
     R`$\dfrac{dy}{dx} + P(x)y = Q(x)$: multiply by $e^{\int P\,dx}$, and the left side becomes $\dfrac{d}{dx}\left(ye^{\int P\,dx}\right)$.`,
+    R`The general solution has an arbitrary constant, so it is a family of solution curves; a boundary condition such as $y = 0$ when $x = 0$ picks out the particular solution, one curve of the family.`,
     R`For $ay'' + by' + cy = 0$, solve the auxiliary equation $am^2 + bm + c = 0$.`,
     R`Distinct real roots: $Ae^{m_1x} + Be^{m_2x}$. Repeated: $(A + Bx)e^{mx}$. Complex $p \pm qi$: $e^{px}(A\cos qx + B\sin qx)$.`,
     R`Non-homogeneous: general solution $=$ complementary function $+$ particular integral.`,
+    R`Trial particular integrals: for $ke^{px}$ try $\lambda e^{px}$; for $A + Bx$ try $a + bx$; for a quadratic try $a + bx + cx^2$; for $m\cos\omega x + n\sin\omega x$ try $\lambda\cos\omega x + \mu\sin\omega x$.`,
     R`Use the boundary conditions to find $A$ and $B$.`
   ], R`If the trial particular integral is already in the complementary function, multiply it by $x$.`);
   t('fm', 'cp2', 'fm-demodel', 'Modelling with differential equations', 'Core Pure 2 · Ch 8', 'ẍ', 'Modelling with first-order equations, simple harmonic motion, damped and forced oscillations, and coupled first-order systems.', [
+    R`First-order models: form the equation from the description (rate in minus rate out, or a resistance in kinematics), solve it, then interpret the solution and criticise the model.`,
     R`Simple harmonic motion: $\ddot x = -\omega^2x$, so $x = A\cos\omega t + B\sin\omega t$ with period $\dfrac{2\pi}{\omega}$.`,
+    R`In simple harmonic motion the particle oscillates about $x = 0$ with amplitude $\sqrt{A^2 + B^2}$; it moves fastest through the centre, is momentarily at rest at the ends, and the period does not depend on the amplitude.`,
     R`Damping, $\ddot x + k\dot x + \omega^2x = 0$: heavy if $k^2 > 4\omega^2$, critical if equal, light (decaying oscillations) if less.`,
     R`Forced oscillations: the particular integral gives the long-term motion.`,
-    R`Coupled systems $\dot x = ax + by$, $\dot y = cx + dy$: differentiate one equation and substitute to get a second-order equation.`
+    R`Coupled systems $\dot x = ax + by$, $\dot y = cx + dy$: differentiate one equation and substitute to get a second-order equation.`,
+    R`With forcing terms, $\dot x = ax + by + f(t)$ and $\dot y = cx + dy + g(t)$ (for example predator–prey models): solve for $x$, then find $y$ from the first equation, and use the starting values for the constants.`
   ], R`Decide the type of damping from the discriminant of the auxiliary equation.`);
 
   t('fm', 'fp1', 'fp1-vectors', 'Vectors', 'Further Pure 1 · Ch 1', '×', 'The vector product and its geometric meaning, the scalar triple product, and lines in the form $(\\mathbf r - \\mathbf a) \\times \\mathbf b = \\mathbf 0$.', [
     R`$\mathbf a \times \mathbf b = |\mathbf a||\mathbf b|\sin\theta\,\hat{\mathbf n}$ is perpendicular to both; $\mathbf b \times \mathbf a = -\mathbf a \times \mathbf b$.`,
     R`$\mathbf a \times \mathbf b = (a_2b_3 - a_3b_2,\ a_3b_1 - a_1b_3,\ a_1b_2 - a_2b_1)$.`,
     R`Area of a triangle $= \frac12|\mathbf a \times \mathbf b|$; of a parallelogram $= |\mathbf a \times \mathbf b|$.`,
-    R`Volume of a parallelepiped $= |\mathbf a \cdot (\mathbf b \times \mathbf c)|$; of a tetrahedron $= \frac16|\mathbf a \cdot (\mathbf b \times \mathbf c)|$.`
+    R`Volume of a parallelepiped $= |\mathbf a \cdot (\mathbf b \times \mathbf c)|$; of a tetrahedron $= \frac16|\mathbf a \cdot (\mathbf b \times \mathbf c)|$.`,
+    R`A line through $A$ in direction $\mathbf b$ can be written $(\mathbf r - \mathbf a) \times \mathbf b = \mathbf 0$: every $\mathbf r - \mathbf a$ on it is parallel to $\mathbf b$.`,
+    R`The direction ratios of a line are $l : m : n$, the components of its direction $\mathbf b$; its direction cosines are $\dfrac{l}{|\mathbf b|}$, $\dfrac{m}{|\mathbf b|}$, $\dfrac{n}{|\mathbf b|}$, the cosines of the angles it makes with the axes, and their squares add to 1.`,
+    R`$\mathbf b \times \mathbf c$ is a normal to the plane $\mathbf r = \mathbf a + \lambda\mathbf b + \mu\mathbf c$. Skew lines $\mathbf r = \mathbf a + \lambda\mathbf b$ and $\mathbf r = \mathbf c + \mu\mathbf d$ are $\dfrac{|(\mathbf c - \mathbf a) \cdot (\mathbf b \times \mathbf d)|}{|\mathbf b \times \mathbf d|}$ apart.`
   ], R`The vector product is not commutative: swapping the order changes the sign.`);
   t('fm', 'fp1', 'fp1-conics1', 'Conic sections 1', 'Further Pure 1 · Ch 2', 'y²=4ax', 'Parametric equations, the parabola, the rectangular hyperbola, and tangents and normals to them.', [
     R`Parabola $y^2 = 4ax$: parameters $(at^2, 2at)$, focus $(a, 0)$, directrix $x = -a$.`,
     R`Every point on a parabola is equally far from the focus and the directrix.`,
     R`Rectangular hyperbola $xy = c^2$: parameters $\left(ct, \frac ct\right)$.`,
-    R`Find tangents and normals by differentiating, implicitly or parametrically.`
+    R`Find tangents and normals by differentiating, implicitly or parametrically.`,
+    R`$y = mx + c$ is a tangent when substituting it gives a quadratic with a repeated root (discriminant 0): for $y^2 = 4ax$ this gives $c = \dfrac am$, and for $xy = c^2$ the line $y = mx + k$ touches when $k^2 = -4mc^2$.`,
+    R`At $(at^2, 2at)$ on $y^2 = 4ax$ the tangent is $ty = x + at^2$ and the normal is $y + tx = 2at + at^3$; at $\left(ct, \frac ct\right)$ on $xy = c^2$ the tangent is $x + t^2y = 2ct$.`
   ], R`The directrix of $y^2 = 4ax$ is $x = -a$, not $x = a$.`);
   t('fm', 'fp1', 'fp1-conics2', 'Conic sections 2', 'Further Pure 1 · Ch 3', 'e', 'Ellipses and hyperbolas, eccentricity, foci and directrices, and tangents and normals.', [
     R`Ellipse $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1$: parameters $(a\cos\theta, b\sin\theta)$; $b^2 = a^2(1 - e^2)$ with $e < 1$.`,
     R`Hyperbola $\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = 1$: parameters $(a\cosh t, b\sinh t)$; $b^2 = a^2(e^2 - 1)$ with $e > 1$.`,
+    R`The hyperbola can also be parametrised by $(a\sec\theta, b\tan\theta)$, which gives both branches; its asymptotes are $y = \pm\dfrac bax$.`,
     R`Foci at $(\pm ae, 0)$ and directrices $x = \pm\frac ae$.`,
-    R`Focus–directrix property: the distance to the focus is $e$ times the distance to the directrix.`
+    R`Focus–directrix property: the distance to the focus is $e$ times the distance to the directrix.`,
+    R`Tangents and normals: differentiate implicitly or with the parameter. $y = mx + c$ touches $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1$ when $c^2 = a^2m^2 + b^2$, and $\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = 1$ when $c^2 = a^2m^2 - b^2$.`,
+    R`Loci: write the moving point (a midpoint, or where two lines meet) in terms of the parameter, then eliminate the parameter to get a Cartesian equation.`
   ], R`The formulae for $b^2$ differ by a sign between the ellipse and the hyperbola.`);
   t('fm', 'fp1', 'fp1-ineq', 'Inequalities', 'Further Pure 1 · Ch 4', '≷', 'Algebraic and graphical methods for inequalities, including rational functions and the modulus.', [
     R`Never multiply by an expression whose sign you do not know; multiply by its square instead.`,
@@ -1359,8 +1418,10 @@
   ], R`A value that makes the denominator zero is never part of the solution.`);
   t('fm', 'fp1', 'fp1-tform', 'The t-formulae', 'Further Pure 1 · Ch 5', 't', 'The $t$-formulae with $t = \\tan\\frac\\theta2$, proving identities and solving equations with them, and modelling.', [
     R`$\sin\theta = \dfrac{2t}{1 + t^2}$, $\;\cos\theta = \dfrac{1 - t^2}{1 + t^2}$, $\;\tan\theta = \dfrac{2t}{1 - t^2}$, where $t = \tan\frac\theta2$.`,
+    R`Derivation: $\tan\theta = \dfrac{2t}{1 - t^2}$ by the double angle formula; a right-angled triangle with sides $2t$ and $1 - t^2$ has hypotenuse $1 + t^2$, which gives $\sin\theta$ and $\cos\theta$.`,
     R`Substituting turns $a\cos\theta + b\sin\theta = c$ into a quadratic in $t$.`,
     R`Check $\theta = \pi$ (and odd multiples) separately, where $t$ is undefined.`,
+    R`To prove an identity, write every term in $t$ and simplify, e.g. $\dfrac{1 - \cos\theta}{\sin\theta} = t = \tan\dfrac\theta2$.`,
     R`The same substitution helps with some integrals.`
   ], R`Solutions at $\theta = \pi$ are lost by the substitution; test them directly.`);
   t('fm', 'fp1', 'fp1-taylor', 'Taylor series', 'Further Pure 1 · Ch 6', 'f(a+x)', 'Taylor series about $x = a$, finding limits with series, and series solutions of differential equations.', [
@@ -1372,12 +1433,15 @@
   t('fm', 'fp1', 'fp1-calc', 'Methods in calculus', 'Further Pure 1 · Ch 7', "L'H", "Leibniz's theorem, L'Hôpital's rule, and the Weierstrass substitution.", [
     R`Leibniz: $\dfrac{d^n}{dx^n}(uv) = \displaystyle\sum_{r=0}^n\binom nr u^{(n-r)}v^{(r)}$.`,
     R`L'Hôpital: if $\frac{f(a)}{g(a)} = \frac00$, then $\lim\dfrac{f(x)}{g(x)} = \lim\dfrac{f'(x)}{g'(x)}$, when that limit exists.`,
-    R`Weierstrass substitution: $t = \tan\frac x2$ and $dx = \dfrac{2}{1 + t^2}\,dt$.`
+    R`Other indeterminate forms, such as $0 \times \infty$ or $1^\infty$: rearrange into a fraction, or take logarithms first; e.g. $\displaystyle\lim_{x \to \infty}\left(1 + \frac ax\right)^x = e^a$.`,
+    R`Weierstrass substitution: $t = \tan\frac x2$ and $dx = \dfrac{2}{1 + t^2}\,dt$.`,
+    R`With $t = \tan\frac x2$: $\sin x = \dfrac{2t}{1 + t^2}$ and $\cos x = \dfrac{1 - t^2}{1 + t^2}$. Change the limits too: $x = 0$ gives $t = 0$, and $x = \frac\pi2$ gives $t = 1$.`
   ], R`L'Hôpital needs an indeterminate form, $\frac00$ or $\frac\infty\infty$; check before applying it.`);
   t('fm', 'fp1', 'fp1-numeric', 'Numerical methods', 'Further Pure 1 · Ch 8', 'h', "Euler's method for first- and second-order differential equations, the midpoint method, and Simpson's rule.", [
     R`Euler: $y_{r+1} \approx y_r + h\left(\dfrac{dy}{dx}\right)_r$.`,
     R`Midpoint method: $y_{r+1} \approx y_{r-1} + 2h\left(\dfrac{dy}{dx}\right)_r$.`,
     R`Second order: $\left(\dfrac{d^2y}{dx^2}\right)_0 \approx \dfrac{y_1 - 2y_0 + y_{-1}}{h^2}$.`,
+    R`To start a second-order equation from $y_0$ and $\left(\dfrac{dy}{dx}\right)_0$, use $\left(\dfrac{dy}{dx}\right)_0 \approx \dfrac{y_1 - y_{-1}}{2h}$ to remove $y_{-1}$, find $y_1$, then step on with the second-derivative formula.`,
     R`Simpson's rule: $\displaystyle\int_a^b y\,dx \approx \frac h3\left[y_0 + 4(y_1 + y_3 + \cdots) + 2(y_2 + y_4 + \cdots) + y_n\right]$, with $n$ even.`
   ], R`Simpson's rule needs an even number of strips.`);
   t('fm', 'fp1', 'fp1-reducible', 'Reducible differential equations', 'Further Pure 1 · Ch 9', 'y=vx', 'Using a given substitution to reduce first- and second-order differential equations to standard forms.', [
@@ -1388,41 +1452,64 @@
   ], R`Differentiate the substitution with the product rule: $\frac{d}{dx}(vx) = v + x\frac{dv}{dx}$.`);
 
   t('fm', 'fp2', 'fp2-number', 'Number theory', 'Further Pure 2 · Ch 1', 'mod', "Divisibility, the Euclidean algorithm and Bézout's identity, modular arithmetic, Fermat's little theorem, divisibility tests, and counting.", [
+    R`Division theorem: for integers $a$ and $b > 0$ there are unique integers $q$ and $r$ with $a = qb + r$ and $0 \le r < b$.`,
     R`Euclidean algorithm: $\gcd(a, b) = \gcd(b, a \bmod b)$.`,
     R`Bézout: there are integers $x$, $y$ with $ax + by = \gcd(a, b)$.`,
     R`$a \equiv b \pmod n$ means $n \mid (a - b)$; congruences can be added and multiplied.`,
+    R`Properties: $a \equiv a$; if $a \equiv b$ then $b \equiv a$; if $a \equiv b$ and $b \equiv c$ then $a \equiv c \pmod n$. Congruences can be subtracted too, and if $a \equiv b \pmod n$ then $a^k \equiv b^k \pmod n$.`,
     R`Fermat: if $p$ is prime and $p \nmid a$, then $a^{p-1} \equiv 1 \pmod p$.`,
-    R`Counting: $n!$ arrangements, $\binom nr$ selections, with restrictions handled case by case.`
+    R`Divisibility tests: by 2, 5 or 10 from the last digit; by 4 from the last two digits; by 3 or 9 from the digit sum; by 6 from the tests for 2 and 3; by 11 from the alternating sum of the digits.`,
+    R`$ax \equiv b \pmod n$ has a solution exactly when $\gcd(a, n) \mid b$. When $\gcd(a, n) = 1$, Bézout gives the inverse of $a$ modulo $n$, and $x \equiv a^{-1}b$.`,
+    R`Counting principles: multiply the numbers of choices at each stage; add the counts of separate cases; or count everything and subtract what you do not want. A set of $n$ elements has $2^n$ subsets.`,
+    R`Counting: $n!$ arrangements, $\binom nr$ selections, with restrictions handled case by case.`,
+    R`$\,{}^nP_r = \dfrac{n!}{(n - r)!}$ counts ordered selections (positions matter); $\,{}^nC_r = \dfrac{n!}{r!(n - r)!}$ counts unordered ones (positions do not matter).`
   ], R`Divide a congruence by $k$ only when $\gcd(k, n) = 1$.`);
   t('fm', 'fp2', 'fp2-groups', 'Groups', 'Further Pure 2 · Ch 2', 'G', "The group axioms, Cayley tables, the order of an element, subgroups, Lagrange's theorem, and isomorphism.", [
     R`A group has closure, associativity, an identity, and an inverse for every element.`,
-    R`The order of $g$ is the least $n$ with $g^n = e$.`,
+    R`A binary operation combines two elements to give one. A Cayley table shows every product; in a group's table each element appears exactly once in every row and every column (a Latin square).`,
+    R`Examples of groups: symmetries of a shape under composition, non-singular matrices under multiplication, integers modulo $n$ under addition, $\{1, \ldots, p - 1\}$ under multiplication modulo a prime $p$, and permutations under composition.`,
+    R`The order of a group is its number of elements. The order of $g$ is the least $n$ with $g^n = e$.`,
+    R`A subgroup is a subset that is itself a group under the same operation: check closure, the identity and inverses.`,
     R`Lagrange: the order of a subgroup divides the order of the group.`,
     R`A cyclic group is generated by a single element.`,
-    R`Isomorphic groups have the same structure: a bijection that preserves the operation.`
+    R`Isomorphic groups have the same structure: a bijection that preserves the operation.`,
+    R`To show two groups are not isomorphic, find a property that differs, such as the number of elements of each order.`
   ], R`Check every axiom; matrices under multiplication may include singular ones with no inverse.`);
   t('fm', 'fp2', 'fp2-complex', 'Complex numbers', 'Further Pure 2 · Ch 3', 'w=f(z)', 'Loci and regions in the Argand diagram, and transformations of the complex plane.', [
     R`$\arg\left(\dfrac{z - a}{z - b}\right) = \theta$ is an arc of a circle through $a$ and $b$ (end points excluded).`,
     R`$|z - a| = k|z - b|$ with $k \ne 1$ is a circle.`,
+    R`Regions are given by inequalities: $\alpha \le \arg(z - z_1) \le \beta$ is the region between two half-lines from $z_1$, and $p \le \text{Re}(z) \le q$ is a vertical strip. Shade it, and say whether each edge is included.`,
     R`For $w = f(z)$, write $z$ in terms of $w$ and substitute into the locus of $z$.`,
-    R`$w = \frac1z$ maps circles and lines to circles and lines.`
+    R`Under $w = z^2$, $|w| = |z|^2$ and $\arg w = 2\arg z$: the circle $|z| = r$ maps to $|w| = r^2$. For a line, write $z = x + iy$ and find $u$ and $v$.`,
+    R`$w = \frac1z$ maps circles and lines to circles and lines.`,
+    R`For $w = \dfrac{az + b}{cz + d}$, make $z$ the subject, $z = \dfrac{b - dw}{cw - a}$, then substitute into the locus of $z$.`
   ], R`An argument locus is an arc, not the whole circle.`);
   t('fm', 'fp2', 'fp2-recur', 'Recurrence relations', 'Further Pure 2 · Ch 4', 'uₙ₊₂', 'Forming and solving first- and second-order linear recurrence relations, and proving closed forms by induction.', [
+    R`A first-order recurrence relation links $u_{n+1}$ to $u_n$; a second-order one links $u_{n+2}$ to $u_{n+1}$ and $u_n$. The general solution is the complementary function (the solution with $0$ on the right) plus a particular solution.`,
     R`$u_{n+1} = au_n + b$: the general solution is $Aa^n$ plus a particular solution.`,
     R`$u_{n+2} + pu_{n+1} + qu_n = 0$: auxiliary equation $m^2 + pm + q = 0$; roots $\alpha$, $\beta$ give $A\alpha^n + B\beta^n$, a repeated root $(A + Bn)\alpha^n$.`,
     R`Non-homogeneous: add a particular solution of the same form as the right-hand side.`,
-    R`Fibonacci: $F_n = \dfrac{\phi^n - \psi^n}{\sqrt 5}$.`
+    R`If the trial particular solution is already part of the complementary function, multiply it by $n$: for example, try $\lambda n2^n$ when $2^n$ is in the complementary function.`,
+    R`Fibonacci: $F_n = \dfrac{\phi^n - \psi^n}{\sqrt 5}$.`,
+    R`Recurrence relations model quantities that change in steps, such as a population each year: write the rule, solve it, then use the closed form to answer questions about the model.`,
+    R`Prove a closed form by induction: check the first term, assume it holds for $u_k$, then use the recurrence relation to show it holds for $u_{k+1}$.`
   ], R`If the trial particular solution solves the homogeneous equation, multiply it by $n$.`);
   t('fm', 'fp2', 'fp2-matrix', 'Matrix algebra', 'Further Pure 2 · Ch 5', 'λ', 'Eigenvalues and eigenvectors, reducing matrices to diagonal form, and the Cayley–Hamilton theorem.', [
     R`$M\mathbf v = \lambda\mathbf v$: solve $\det(M - \lambda I) = 0$ for $\lambda$, then find each $\mathbf v$.`,
+    R`$\det(M - \lambda I) = 0$ is the characteristic equation: a quadratic for a $2 \times 2$ matrix and a cubic for a $3 \times 3$ matrix.`,
+    R`A repeated eigenvalue may give only one independent eigenvector; a real matrix can have complex eigenvalues, in conjugate pairs, with complex eigenvectors.`,
+    R`A normalised eigenvector has length 1: divide it by its modulus.`,
     R`$M = PDP^{-1}$ with the eigenvectors as the columns of $P$, so $M^n = PD^nP^{-1}$.`,
     R`A symmetric matrix has orthogonal eigenvectors; normalise them and $P^{-1} = P^{\mathrm T}$.`,
     R`Cayley–Hamilton: a matrix satisfies its own characteristic equation; use it for $M^{-1}$ and for powers.`
   ], R`The order of eigenvalues in $D$ must match the order of eigenvectors in $P$.`);
   t('fm', 'fp2', 'fp2-integ', 'Integration techniques', 'Further Pure 2 · Ch 6', 'Iₙ', 'Reduction formulae, arc length, and the area of a surface of revolution.', [
     R`Reduction formulae: integrate by parts to relate $I_n$ to $I_{n-1}$ or $I_{n-2}$.`,
+    R`For $I_n = \displaystyle\int_0^{\pi/2}\sin^n x\,dx$: write $\sin^n x = \sin^{n-1}x\sin x$, integrate by parts and use $\cos^2 x = 1 - \sin^2 x$ to get $nI_n = (n - 1)I_{n-2}$.`,
     R`Arc length $s = \displaystyle\int\sqrt{1 + \left(\frac{dy}{dx}\right)^2}\,dx = \int\sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2}\,dt$.`,
+    R`In polar form, $s = \displaystyle\int_\alpha^\beta\sqrt{r^2 + \left(\frac{dr}{d\theta}\right)^2}\,d\theta$.`,
     R`Surface area about the $x$-axis: $S = 2\pi\displaystyle\int y\,ds$.`,
+    R`Parametric form: $S = 2\pi\displaystyle\int y\sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2}\,dt$; about the $y$-axis use $x$ in place of $y$. In polar form, $y = r\sin\theta$.`,
     R`Hyperbolic substitutions often tidy the square roots.`
   ], R`In the surface area formula, $ds$ carries the square root; it is not just $dx$.`);
 

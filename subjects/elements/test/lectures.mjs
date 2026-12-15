@@ -2,7 +2,7 @@
 //   node subjects/elements/test/lectures.mjs [id or prefix ...] [--say] [--patch <dir of key-point patches>]
 // For each lesson: the key points and the spoken ideas match one to one, the spoken words hold no TeX, every piece
 // of TeX in the key points and authored examples renders with KaTeX, and the video's estimated length.
-// --say prints what the narration says for each authored example (to read it the way a student hears it).
+// --say prints what the narration says for each authored example (its own spoken lines where it has them).
 // --patch applies {<id>: [key points]} JSON files before building (to try key points before writing them in).
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -60,7 +60,7 @@ for (const id of ids) {
   try { const r = buildVideo(EL, id); mins = r ? (compileVideo(r.video, null).total / 60).toFixed(1) : 'none'; } catch (e) { out.push('video does not build: ' + e.message); }
   problems += out.length;
   console.log(`${id}: ${t.k.length} key points, ${(spec.examples || []).length} authored examples, video ${mins} min${out.length ? '\n  ✗ ' + out.join('\n  ✗ ') : ''}`);
-  if (SAY) (spec.examples || []).forEach((e, i) => console.log(`  example ${i + 1} is read as: ${LEC.speakText(e.q)} | ${(e.steps || []).map((s) => LEC.speakText('$' + s + '$')).join(' | ')}`));
+  if (SAY) (spec.examples || []).forEach((e, i) => console.log(`  example ${i + 1} is read as: ${LEC.speakText(e.q)} | ${(e.steps || []).map((s, j) => (e.say && e.say[j]) || LEC.speakText('$' + s + '$')).join(' | ')}`));
 }
 console.log(problems ? `${problems} problems` : `all good: ${ids.length} lessons`);
 process.exitCode = problems ? 1 : 0;
