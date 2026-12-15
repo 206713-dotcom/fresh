@@ -3,7 +3,8 @@
 // Buying goes through window.FreshPoints.transaction (gis-points.js), so the price leaves the shared balance and the
 // item is saved in one step. Some items are never sold: badges unlock them (fresh-badges.js).
 // The avatar is CSS 3D boxes and flat pieces (fresh-avatar.css): no libraries, no canvas.
-// window.FreshShop: items, slots, rarities, read(), buy(id), equip(id), avatar(host, look, options), cheer(host).
+// window.FreshShop: items, slots, rarities, read(), buy(id), equip(id), grant(wallet, ids), avatar(host, look, options), cheer(host).
+// Items marked summon come only from Summon boxes (summon.js), and mutations from them give the avatar an aura.
 (() => {
   "use strict";
   if (window.FreshShop) return;
@@ -42,6 +43,15 @@
     I("colour-lava", "Lava", 2500, "legendary", {c: "#e0451f"}),
     I("colour-platinum", "Platinum", 20000, "legendary", {c: "#c9d3db"}),
     I("colour-void", "Void", 250000, "legendary", {c: "#1a1530"}),
+    // only from a Summon box (summon.js): never sold
+    I("colour-mintchip", "Mint chip", 0, "common", {c: "#9fe0c4", summon: true}),
+    I("colour-bubblegum", "Bubblegum", 0, "common", {c: "#f49ac1", summon: true}),
+    I("colour-glacier", "Glacier", 0, "rare", {c: "#8fd3f4", summon: true}),
+    I("colour-toxic", "Toxic", 0, "rare", {c: "#9be22d", summon: true}),
+    I("colour-sakura", "Sakura", 0, "epic", {c: "#ffb7d0", summon: true}),
+    I("colour-nebula", "Nebula", 0, "epic", {c: "#6d4bd8", summon: true}),
+    I("colour-magma", "Magma", 0, "legendary", {c: "#ff5a1f", summon: true}),
+    I("colour-prism", "Prism", 0, "legendary", {c: "#f7f2ff", summon: true}),
     I("colour-snowman", "Snowman", 80, "rare", {c: "#dfe9f1", xmas: true}),
     I("colour-gingerbread", "Gingerbread", 80, "rare", {c: "#b06a34", xmas: true}),
 
@@ -173,7 +183,7 @@
   ];
   const byId = new Map(ITEMS.map(item => [item.id, item]));
   const KINDS = SLOTS.map(([kind]) => kind);
-  const FREE = ITEMS.filter(item => !item.cost && !item.unlock).map(item => item.id);
+  const FREE = ITEMS.filter(item => !item.cost && !item.unlock && !item.summon).map(item => item.id);
   const START = Object.fromEntries(KINDS.map(kind => [kind, ITEMS.find(item => item.kind === kind && FREE.includes(item.id)).id]));
 
   function read() {
@@ -200,7 +210,7 @@
     const item = byId.get(id);
     if (!item) return {ok: false, reason: "unknown"};
     if (read().owned.includes(id)) return {ok: false, reason: "owned"};
-    if (item.unlock) return {ok: false, reason: "locked"};
+    if (item.unlock || item.summon) return {ok: false, reason: "locked"};
     if (!window.FreshPoints) return {ok: false, reason: "storage"};
     let result;
     try {
@@ -218,6 +228,22 @@
     }
     if (result.ok) changed();
     return result;
+  }
+
+  // Give items inside one GIS Points transaction (Summon box prizes). Returns the ids that were new.
+  function grant(wallet, ids) {
+    const state = read(), fresh = [];
+    for (const id of [].concat(ids)) if (byId.has(id) && !state.owned.includes(id)) { state.owned.push(id); fresh.push(id); }
+    if (fresh.length) wallet.write(KEY, JSON.parse(save(state)));
+    return fresh;
+  }
+
+  // Mutations from Summon boxes (summon.js keeps them): the best one on anything worn makes the avatar glow
+  const AURAS = ["shiny", "golden", "rainbow", "galaxy"];
+  function auraOf(worn) {
+    let m = {};
+    try { m = (JSON.parse(localStorage.getItem("fresh:summon:v1")) || {}).muts || {}; } catch {}
+    return Object.values(worn).reduce((best, id) => AURAS.indexOf(m[id]) > AURAS.indexOf(best) ? m[id] : best, "");
   }
 
   // Wear an owned item (or take it off by wearing the free one).
@@ -383,6 +409,8 @@
       host.dataset[kind] = kind === "frame" && !backdrop ? "frame-none" : worn[kind];
     }
     host.style.setProperty("--fa-c", colour.c);
+    const aura = options.aura !== undefined ? options.aura : auraOf(worn);
+    if (aura) host.dataset.aura = aura; else delete host.dataset.aura;
     host.setAttribute("role", "img");
     host.setAttribute("aria-label", options.label || describe(worn));
     const head = box("fa-head", 10, 9, 9, 0, -4.5, 0) +
@@ -465,7 +493,7 @@
     if (document.querySelector("link[data-fresh-avatar-css]")) return;
     const link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = new URL("fresh-avatar.css?v=5", home).href;
+    link.href = new URL("fresh-avatar.css?v=6", home).href;
     link.dataset.freshAvatarCss = "";
     document.head.append(link);
   }
@@ -478,7 +506,7 @@
 
   window.FreshShop = {
     key: KEY, changeEvent: EVENT, items: ITEMS, slots: SLOTS, kinds: KINDS, rarities: RARITIES, start: START,
-    item: id => byId.get(id), read, buy, equip, avatar, cheer, mountAll,
+    item: id => byId.get(id), read, buy, equip, grant, avatar, cheer, mountAll, auras: AURAS,
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountAll, {once: true});
   else mountAll();

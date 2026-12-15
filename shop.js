@@ -109,6 +109,9 @@
     }
   }
 
+  window.FreshShopIcons = {icon};   // the Summon page (summon.js) draws prizes with the same pictures
+  if (!grid) return;               // on the Summon page only the pictures are wanted
+
   // What gives a badge reward: "Gold · Lesson Learner" and how to get there
   function unlockInfo(item) {
     const [id, tier] = item.unlock.split(":");
@@ -158,7 +161,7 @@
     const theme = item.kind === "theme";
     const li = document.createElement("li");
     li.className = `shop-card r-${item.r}` + (worn ? " is-worn" : "") + (preview === item.id ? " is-trying" : "") +
-      (item.unlock && !owned ? " is-locked" : "") + (justGot === item.id ? " is-got" : "");
+      ((item.unlock || item.summon) && !owned ? " is-locked" : "") + (justGot === item.id ? " is-got" : "");
     const tryOn = document.createElement("button");
     tryOn.type = "button";
     tryOn.className = "shop-try";
@@ -168,12 +171,18 @@
     name.textContent = item.name;
     const price = document.createElement("small");
     const lock = item.unlock && unlockInfo(item);
-    price.textContent = owned ? (worn ? (theme ? "In use" : "Wearing") : "Owned") : lock ? lock.short : item.cost ? format.format(item.cost) + " points" : "Free";
+    price.textContent = owned ? (worn ? (theme ? "In use" : "Wearing") : "Owned") : lock ? lock.short : item.summon ? "Summon only" : item.cost ? format.format(item.cost) + " points" : "Free";
     if (lock && !owned) price.className = "shop-lock-name";
     tryOn.append(name, price);
     tryOn.addEventListener("click", () => tryItem(item.id));
     let action;
-    if (lock && !owned) {
+    if (item.summon && !owned) {
+      action = document.createElement("a");
+      action.className = "shop-act is-earn";
+      action.href = "summon.html";
+      action.textContent = "✦ From a Summon box";
+      action.setAttribute("aria-label", `${item.name}: only from a Summon box`);
+    } else if (lock && !owned) {
       action = document.createElement("a");
       action.className = "shop-act is-earn";
       action.href = "me.html#badge-" + lock.id;

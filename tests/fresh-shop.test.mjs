@@ -69,7 +69,7 @@ test('the catalogue: unique items, whole-number prices, a free default of every 
   }
   assert.deepEqual([...shop.kinds], ['colour', 'face', 'outfit', 'hat', 'extra', 'pet', 'frame', 'theme']);
   for (const kind of shop.kinds) {
-    assert.equal(shop.items.filter(i => i.kind === kind && i.cost === 0 && !i.unlock).length, 1, 'one free ' + kind);
+    assert.equal(shop.items.filter(i => i.kind === kind && i.cost === 0 && !i.unlock && !i.summon).length, 1, 'one free ' + kind);
     assert.ok(shop.items.filter(i => i.kind === kind && i.cost > 0).length >= 5, 'plenty of ' + kind + ' to buy');
   }
   for (const item of shop.items) assert.ok(item.r in shop.rarities, item.id + ' has a rarity');
@@ -77,6 +77,8 @@ test('the catalogue: unique items, whole-number prices, a free default of every 
   for (const kind of shop.kinds) if (kind !== 'theme') assert.ok(shop.items.some(i => i.kind === kind && i.xmas), 'Christmas ' + kind);
   assert.ok(shop.items.filter(i => i.kind === 'theme' && i.xmas).length >= 2, 'Christmas themes');
   assert.ok(shop.items.length >= 70, 'a big shop');
+  // Summon-box colours are never sold or given free
+  for (const item of shop.items.filter(i => i.summon)) assert.ok(item.kind === 'colour' && !item.unlock && item.c, item.id + ' is a box-only colour');
 });
 
 test('a new student owns and wears only the free defaults', () => {
@@ -110,6 +112,7 @@ test('buying fails without enough points, and never twice', async () => {
   assert.deepEqual({ ...(await shop.buy('extra-scarf')) }, { ok: false, reason: 'owned' });
   assert.equal(points.balance(), 20, 'paid once');
   assert.deepEqual({ ...(await shop.buy('hat-jetpack')) }, { ok: false, reason: 'unknown' });
+  assert.deepEqual({ ...(await shop.buy('colour-prism')) }, { ok: false, reason: 'locked' });   // box-only: never sold
 });
 
 test('only owned items can be worn, and the free one takes an item off', async () => {
