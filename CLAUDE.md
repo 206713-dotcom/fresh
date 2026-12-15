@@ -94,6 +94,10 @@ Live at gisfresh.me, served by GitHub Pages from github.com/206713-dotcom/fresh.
 - Accuracy comes first (the owner's words: "extremely accurate"): every case-study fact cites a source from a search, checked a second time by a separate pass (`checked`). Leave out what cannot be sourced. Lesson questions add no facts beyond the notes.
 - subjects/geography.html forwards to the site. The Planner links sessions to lessons (`#s<n>-<m>`) and ticks from the questions answered in them (`geo.q`, lesson -> questions) and the v1 quick questions (`geo-q`).
 
+### English Literature (Literature Desk, english-study-desk)
+- Laid out like Quilio (the owner's choice, December 2026): four stages (Poetry, Prose, Drama, Unseen & essays), eleven topics, 84 lessons at `#l/<id>` (course.js; `#course`, `#t/<topic>`, `#cards`). Each lesson has First look, a lesson film (lit-film.js: built from the notes, voiced by the device, no audio files), notes, Key quotations, Watch out, What earns the marks, an exam-style question out of 25 and Check yourself (which counts `quizSubmissions` for the Planner). Old `#lesson/<id>`, `#lessons` and `#skills` addresses lead there.
+- Content is course/<topic>.json and course/poems-<set>.json (format in course/FORMAT.md); poem lessons also read poem-notes/ and poem-quiz/. Quotations must be exact and already in the repo. Run `node english-study-desk/course/check.mjs` after changing them.
+
 ### Biology
 - Follows the school's GIS Biology Google Site curriculum, by Year 9/10/11 and Term 1/2/3, to Cambridge IGCSE mark-scheme standard.
 

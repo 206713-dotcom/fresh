@@ -275,6 +275,7 @@ function render() {
   stopSetTextPlayer();
   clearInterval(timerInterval);
   const [raw, sub, detail] = location.hash.slice(1).split("/");
+  if (typeof LitCourse === "object" && LitCourse.render(raw, sub, detail)) return;
   const route = raw === "lesson" && lesson(sub) ? "lesson" : Object.hasOwn(titles,raw) ? raw : "home";
   const currentLesson = route === "lesson" ? lesson(sub) : null;
   const category = ["practice","lessons"].includes(route) ? cat(sub) : null;
@@ -386,7 +387,7 @@ const index = [
   ["timed/poetry","Poetry skills writing practice","Unseen poetry imagery sound structure timer word counter"],
   ["timed/texts","Set-text writing practice","Hullabaloo in the Guava Orchard A Midsummer Night’s Dream"],
   ["syllabus/0475","0475 literature papers","paper 1 poetry prose paper 2 drama unseen coursework"],
-  ...lessons.map(([id,slug,title,desc])=>["lesson/"+slug,title,id+" "+desc]),
+  ...(typeof LitCourse === "object" ? [["course","Course: every topic and lesson","lessons poetry prose drama unseen essays"],["cards","Flashcards","cards recall spaced review"],...LitCourse.ALL.map(l=>["l/"+l.id,l.code+" "+l.title,(l.poet||"")+" "+LitCourse.T[l.topic].name+" lesson film notes exam question"])] : lessons.map(([id,slug,title,desc])=>["lesson/"+slug,title,id+" "+desc])),
   ...categories.map(c=>["practice/"+c.id,c.title+" quiz",c.desc]),
   ...glossary.map(([term,meaning])=>["resources",term+" · Glossary",meaning])
 ];
