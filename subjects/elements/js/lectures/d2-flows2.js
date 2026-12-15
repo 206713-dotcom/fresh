@@ -56,12 +56,14 @@ EL.lec.compose({
    "dir": true
   }
  ],
- "hook": "Real networks have complications: arcs that must carry a minimum flow, several sources and sinks, and junctions with limited capacity. Small modelling tricks turn each one back into the standard problem.",
+ "hook": "So today, we're going to deal with real networks, which are messier than the ones so far. Some pipes must always carry a minimum flow. Some networks have several reservoirs and several towns. And some junctions can only handle so much. And by the end, you'll be able to handle all three, using small modelling tricks that turn each one back into the standard problem you already know how to solve.",
  "ideas": [
-  "An arc with a lower capacity must carry at least that much flow, and at most its upper capacity.",
-  "When you find the capacity of a cut, forward arcs count their upper capacities, and an arc crossing backwards subtracts its lower capacity, because that flow must come back.",
-  "With several sources or sinks, add a supersource joined to every source, or a supersink joined from every sink, by arcs whose capacities match what each can supply or take.",
-  "If a vertex itself has a capacity, split it into two vertices joined by a single arc with that capacity."
+  "First, lower capacities. Some arcs must carry at least a certain flow, as well as at most their capacity. Have a look at the network: each arc is labelled with two numbers, like two to eight. That means its flow must be at least two and at most eight. Zero isn't allowed any more on that arc.",
+  "So how do you check that a flow is possible? It's feasible when every arc's flow is between its lower and upper capacities, and the flow in equals the flow out at every vertex except the source and the sink. Check both, arc by arc and vertex by vertex. A question might give you a flow and ask you to say why it's not feasible.",
+  "Now cuts change too. Arcs crossing from the source side to the sink side add their upper capacities, as before. But here's the surprising part. An arc crossing backwards, from the sink side to the source side, subtracts its lower capacity. Why? That arc must carry at least its lower value back across the cut, so that much flow has to cross forwards twice over.",
+  "And the big theorem still holds. The maximum flow equals the capacity of the minimum cut, as long as you work out the cut capacities in this new way. So to prove a flow is maximal, find a cut with the same capacity, remembering to subtract the lower capacities of backward arcs. It's the same theorem as before, just with a more careful way of counting.",
+  "What if there are several sources or sinks? Add a supersource, a new vertex joined to every source. Each new arc gets a capacity equal to what that source can supply. In the same way, add a supersink, joined from every sink, with capacities equal to what each sink can take. Now there's one source and one sink, and everything works as before.",
+  "And if a vertex itself has a limit, like a junction that can only handle twelve units? Here's the trick. Split the vertex into two vertices joined by a single arc, with capacity equal to the vertex's limit. Arcs that came into the vertex go into the first half, and arcs that went out leave from the second half. So all the flow through the vertex has to squeeze through that one arc."
  ],
  "examples": [
   {
@@ -87,6 +89,30 @@ EL.lec.compose({
     "\\text{joined to } S_1 \\text{ by an arc of capacity } 15 \\text{ and to } S_2 \\text{ by one of capacity } 20"
    ],
    "a": "\\text{a supersource}"
+  },
+  {
+   "q": "Vertex $B$ can handle at most $12$ units. Arcs $AB$ and $SB$ go into $B$, and arc $BT$ leaves it. How do you model this?",
+   "steps": [
+    "\\text{Split } B \\text{ into } B_1 \\text{ and } B_2 \\text{, joined by the arc } B_1B_2 \\text{ of capacity } 12",
+    "AB \\text{ and } SB \\text{ go into } B_1;\\quad BT \\text{ leaves from } B_2"
+   ],
+   "a": "B_1B_2 \\text{ with capacity } 12",
+   "say": [
+    "Split B into two vertices, B one and B two, joined by one arc with capacity twelve.",
+    "The arcs into B now go into B one, and the arc out of B now leaves from B two, so all the flow through B passes along that arc."
+   ]
+  },
+  {
+   "q": "Sinks $T_1$ and $T_2$ can take at most $10$ and $25$. How do you turn this into a single-sink problem?",
+   "steps": [
+    "\\text{Add a supersink } T",
+    "T_1T \\text{ with capacity } 10,\\quad T_2T \\text{ with capacity } 25"
+   ],
+   "a": "\\text{a supersink}",
+   "say": [
+    "Add a new supersink, T.",
+    "Join T one to it with an arc of capacity ten, and T two with an arc of capacity twenty five."
+   ]
   }
  ]
 });

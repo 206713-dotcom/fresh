@@ -63,12 +63,13 @@ EL.lec.compose({
    ]
   }
  ],
- "hook": "Linear programming finds the best way to use limited resources: the most profit, the least cost. With two variables you can see the answer on a graph, at a corner of the feasible region.",
+ "hook": "So today, we're going to find the best way to use limited resources. A firm has only so many hours of labour and so much material. How many of each product should it make for the biggest profit? And by the end, you'll be able to write a problem like that as a linear program, draw it, and find the best answer on a graph. Linear programming was developed in the 1940s, when George Dantzig worked on planning problems for the US Air Force, and it's still used everywhere, from airlines to farms.",
  "ideas": [
-  "First define the decision variables in words, such as x is the number of chairs made. Then write the objective function to maximise or minimise, and every constraint as an inequality.",
-  "Draw the line for each constraint and work out which side is allowed. The region where every constraint holds is the feasible region.",
-  "The optimum always lies at a vertex of the feasible region. Slide a line of constant objective across the region, or simply evaluate the objective at every vertex.",
-  "If the variables must be whole numbers, test the integer points close to the optimal vertex and inside the region, and choose the best."
+  "So where do you start? Define the decision variables in words, and be precise: x is the number of chairs made each day, not just chairs. Then write the objective function, the thing to maximise or minimise, like profit equals three x plus two y. Then write every constraint as an inequality. And don't forget the non-negativity constraints: x and y can't be negative.",
+  "Turning words into inequalities is where most marks are lost. At least means greater than or equal to. At most, or no more than, means less than or equal to. And here's the tricky one. At least twice as many chairs as tables means x is at least two y. A quick check: try x equals ten and y equals five. Ten chairs is twice five tables, so it should just work, and it does.",
+  "Now draw it. Draw the line for each constraint, then work out which side is allowed, by testing a point like the origin. The feasible region is where every constraint holds at once. Have a look at the graph: it's the shaded shape with straight edges. Always label it R, and read the question to see whether you shade the region you want or the parts you don't.",
+  "So where's the best point? Here's the key result: the optimum is always at a vertex of the feasible region. There are two methods. For the objective line method, draw a line of constant profit and slide it parallel across the region. For a maximum, the last point it touches wins. For a minimum, the first. For the vertex method, find every vertex, solving simultaneous equations where lines cross, and test the objective at each one.",
+  "But what if you can't make half a chair? If the variables must be whole numbers, the optimal vertex might not be allowed. So test the integer points close to the optimal vertex that lie inside the feasible region. Check each one against every constraint, then choose the best. And here's the surprising part: the best integer point isn't always the one nearest to the vertex."
  ],
  "examples": [
   {
@@ -95,6 +96,18 @@ EL.lec.compose({
     "\\text{such as } (3, 4),\\ (4, 4) \\text{ and } (3, 5) \\text{, and choose the best feasible one}"
    ],
    "a": "\\text{test nearby integer points}"
+  },
+  {
+   "q": "A firm makes $x$ chairs and $y$ tables. It must make at least twice as many chairs as tables, and at least $3$ tables. Write these as constraints.",
+   "steps": [
+    "\\text{at least twice as many chairs as tables: } x \\ge 2y",
+    "\\text{at least } 3 \\text{ tables: } y \\ge 3"
+   ],
+   "a": "x \\ge 2y,\\ y \\ge 3",
+   "say": [
+    "The number of chairs has to be at least two times the number of tables, so x is greater than or equal to two y.",
+    "At least three tables means y is greater than or equal to three."
+   ]
   }
  ]
 });

@@ -152,12 +152,12 @@ EL.lec.compose({
    }
   ]
  },
- "hook": "Four algorithms solve the classic network problems: connecting every vertex as cheaply as possible, and finding shortest routes. Each one is greedy, taking the best option at every step, yet each is guaranteed to give the best answer.",
+ "hook": "So today, we're going to solve the two classic network problems. First, how do you connect every town to a network as cheaply as possible? Second, what's the shortest route from one place to another? Every sat nav solves that second one millions of times a day. And by the end, you'll be able to use four algorithms to do it: Kruskal's, Prim's, Dijkstra's and Floyd's. Here's the surprising part. Each one is greedy, grabbing the best option at every step, and yet each one is guaranteed to give the best answer.",
  "ideas": [
-  "Kruskal’s algorithm builds a minimum spanning tree. List the arcs in order of weight and add the shortest one that does not make a cycle, until every vertex is connected.",
-  "Prim’s algorithm grows the tree from one vertex, always adding the shortest arc that reaches a new vertex. It works neatly on a distance matrix, one column at a time.",
-  "Dijkstra’s algorithm finds the shortest routes from one start vertex. Give each vertex a working value, and make the smallest one permanent at each step, updating its neighbours. Trace the route back from the end.",
-  "Floyd’s algorithm finds the shortest route between every pair of vertices, by allowing each vertex in turn as a stopping point and updating a distance table and a route table."
+  "Let's start with Kruskal's algorithm, which builds a minimum spanning tree: the cheapest set of arcs that connects every vertex. List the arcs in order of weight. Then add them one at a time, shortest first, but reject any arc that would make a cycle. Keep going until every vertex is connected. For n vertices, you'll always end with exactly n minus one arcs.",
+  "Prim's algorithm grows the tree from a single vertex instead. At each step, add the shortest arc that reaches a vertex not yet in the tree. It gives a minimum spanning tree too. And here's why examiners love it: it works neatly on a distance matrix. Delete the row of each vertex you add, and number its column. Then look down the numbered columns for the smallest entry that isn't deleted. Its row is the next vertex.",
+  "Dijkstra's algorithm finds the shortest route from one start vertex to every other one. Give the start a permanent label of zero. Then update the working values of its neighbours, and make the smallest working value permanent. Keep going. Have a look at the network: the labels spread out from A in order of distance. To find the actual route, trace back from the end, using arcs whose weight exactly equals the difference between the labels at its ends.",
+  "What if you want the shortest route between every pair of vertices? That's Floyd's algorithm. Start with a distance table and a route table. In the first iteration, ask for every pair: is it shorter to go via the first vertex? If it is, replace the distance, and write that vertex's letter in the route table for that pair. Then do the same via the second vertex, then the third, in order. When every vertex has had its turn, the tables give every shortest distance and route."
  ],
  "examples": [
   {
@@ -185,6 +185,34 @@ EL.lec.compose({
     "\\text{and picks the smallest entry in a new column, which is quick to do in a table}"
    ],
    "a": "\\text{it works row by row}"
+  },
+  {
+   "q": "The distances are $AB = 5$, $AC = 8$, $AD = 3$, $BC = 4$, $BD = 6$ and $CD = 7$. Use Prim's algorithm on the distance matrix, starting from $A$, to find a minimum spanning tree.",
+   "steps": [
+    "\\text{Start at } A \\text{: least entry in column } A \\text{ is } AD = 3",
+    "\\text{Columns } A, D \\text{: least undeleted entry } AB = 5",
+    "\\text{Columns } A, D, B \\text{: least undeleted entry } BC = 4",
+    "\\text{Arcs } AD,\\ AB,\\ BC \\text{, total weight } 12"
+   ],
+   "a": "12",
+   "say": [
+    "Start at A: delete row A and number column A. The smallest entry in that column is A D, three, so add D.",
+    "Now look down columns A and D, ignoring deleted rows. The smallest is A B, five, so add B.",
+    "Now columns A, D and B. The smallest undeleted entry is B C, four, so add C.",
+    "So the tree is A D, A B and B C, with total weight twelve."
+   ]
+  },
+  {
+   "q": "In a network, $AB = 4$, $AC = 9$ and $BC = 3$. In Floyd's algorithm, what happens to the entry for $AC$ in the iteration via $B$?",
+   "steps": [
+    "d(A, B) + d(B, C) = 4 + 3 = 7",
+    "7 < 9 \\text{, so replace } d(A, C) \\text{ by } 7 \\text{ and update the route table}"
+   ],
+   "a": "d(A, C) = 7",
+   "say": [
+    "Going via B gives four plus three, which is seven.",
+    "Seven is less than nine, so the distance from A to C becomes seven, and the route table records the change."
+   ]
   }
  ]
 });

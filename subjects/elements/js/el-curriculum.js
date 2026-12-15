@@ -1216,91 +1216,121 @@
     R`$E(X) = \sum xP(X = x)$ and $E(g(X)) = \sum g(x)P(X = x)$.`,
     R`$\operatorname{Var}(X) = E(X^2) - [E(X)]^2$.`,
     R`$E(aX + b) = aE(X) + b$ and $\operatorname{Var}(aX + b) = a^2\operatorname{Var}(X)$.`,
-    R`$B(n, p)$ has mean $np$ and variance $np(1 - p)$.`
+    R`$B(n, p)$ has mean $np$ and variance $np(1 - p)$.`,
+    R`To judge whether a model is suitable, compare its mean and variance (or its probabilities) with those of the data, and comment in context.`
   ], R`$\operatorname{Var}(aX + b) = a^2\operatorname{Var}(X)$: the $b$ disappears and $a$ is squared.`);
   t('fm', 'fs1', 'fs1-poisson', 'Poisson distributions', 'Further Statistics 1 · Ch 2', 'Po(λ)', 'The Poisson distribution, modelling with it, adding Poisson variables, and approximating the binomial.', [
     R`$X \sim \text{Po}(\lambda)$: $P(X = x) = \dfrac{e^{-\lambda}\lambda^x}{x!}$, with mean and variance both $\lambda$.`,
+    R`Use cumulative probabilities: $P(X \ge k) = 1 - P(X \le k - 1)$ and $P(a \le X \le b) = P(X \le b) - P(X \le a - 1)$.`,
     R`Events occur singly, independently and at a constant average rate.`,
+    R`Comment critically: for data from a Poisson model the mean and variance should be close; a much larger variance suggests the events are not independent or the rate is not constant.`,
     R`Rates scale: 3 per hour means $\text{Po}(6)$ for 2 hours.`,
     R`Independent $X \sim \text{Po}(\lambda)$ and $Y \sim \text{Po}(\mu)$ give $X + Y \sim \text{Po}(\lambda + \mu)$.`,
     R`$B(n, p) \approx \text{Po}(np)$ when $n$ is large and $p$ is small.`
   ], R`Scale $\lambda$ to the interval in the question before calculating.`);
   t('fm', 'fs1', 'fs1-geom', 'Geometric and negative binomial distributions', 'Further Statistics 1 · Ch 3', 'Geo(p)', 'The geometric and negative binomial distributions, and their means and variances.', [
+    R`Both models need independent trials, each with two outcomes and the same probability of success $p$; $X$ counts the trials up to and including the success.`,
     R`$X \sim \text{Geo}(p)$, the trial of the first success: $P(X = x) = (1 - p)^{x-1}p$, $\;E(X) = \frac1p$, $\;\operatorname{Var}(X) = \dfrac{1 - p}{p^2}$.`,
     R`$P(X > x) = (1 - p)^x$.`,
-    R`Negative binomial, the trial of the $r$th success: $P(X = x) = \binom{x - 1}{r - 1}p^r(1 - p)^{x-r}$, $\;E(X) = \frac rp$, $\;\operatorname{Var}(X) = \dfrac{r(1 - p)}{p^2}$.`
+    R`Negative binomial, the trial of the $r$th success: $P(X = x) = \binom{x - 1}{r - 1}p^r(1 - p)^{x-r}$, $\;E(X) = \frac rp$, $\;\operatorname{Var}(X) = \dfrac{r(1 - p)}{p^2}$.`,
+    R`The negative binomial is the sum of $r$ independent geometric waits, so its mean and variance are $r$ times the geometric ones; with $r = 1$ it is the geometric distribution.`
   ], R`The last trial must be a success, which is why the coefficient is $\binom{x - 1}{r - 1}$.`);
   t('fm', 'fs1', 'fs1-hyp', 'Hypothesis testing', 'Further Statistics 1 · Ch 4', 'H₀', 'Tests for the mean of a Poisson distribution and for the parameter of a geometric distribution, critical regions, and actual significance levels.', [
-    R`$H_0: \lambda = \lambda_0$ against $H_1: \lambda > \lambda_0$ (or $<$, $\ne$), with $X \sim \text{Po}(\lambda_0)$ under $H_0$.`,
+    R`$H_0: \lambda = \lambda_0$ against $H_1: \lambda > \lambda_0$ (or $<$, $\ne$), with $X \sim \text{Po}(\lambda_0)$ under $H_0$, scaled to the interval observed.`,
     R`The critical region is the most extreme values whose total probability is at most the significance level.`,
     R`The actual significance level is $P(X \text{ in the critical region})$ under $H_0$.`,
-    R`Geometric: a success after few trials suggests $p$ is larger.`
+    R`A two-tailed test ($H_1: \lambda \ne \lambda_0$) puts half of the significance level in each tail.`,
+    R`Geometric: $H_0: p = p_0$ with $X \sim \text{Geo}(p_0)$. A success after few trials suggests $p$ is larger (use $P(X \le x)$); a long wait suggests $p$ is smaller (use $P(X \ge x) = (1 - p_0)^{x-1}$).`,
+    R`Conclude in context: compare the probability (p-value) with the significance level, and say whether there is evidence for $H_1$; a test never proves $H_0$.`
   ], R`For a discrete distribution the actual significance level is usually below the nominal one.`);
   t('fm', 'fs1', 'fs1-clt', 'Central limit theorem', 'Further Statistics 1 · Ch 5', 'X̄', 'The central limit theorem, and using it to approximate the distribution of a sample mean.', [
     R`For a large sample from any distribution with mean $\mu$ and variance $\sigma^2$: $\bar X \approx N\left(\mu, \dfrac{\sigma^2}{n}\right)$.`,
+    R`First find $\mu$ and $\sigma^2$ of the population, which may be binomial, Poisson, geometric, uniform, or given in a table.`,
     R`For a Poisson mean: $\bar X \approx N\left(\lambda, \frac\lambda n\right)$.`,
+    R`The total of $n$ observations is also approximately normal: $\sum X \approx N(n\mu, n\sigma^2)$.`,
     R`The approximation improves as $n$ grows.`
   ], R`$\operatorname{Var}(\bar X) = \frac{\sigma^2}{n}$, so its standard deviation is $\frac{\sigma}{\sqrt n}$.`);
   t('fm', 'fs1', 'fs1-chi', 'Chi-squared tests', 'Further Statistics 1 · Ch 6', 'χ²', 'Goodness of fit, degrees of freedom, testing distributions, and contingency tables.', [
-    R`$X^2 = \displaystyle\sum\frac{(O - E)^2}{E}$, compared with a $\chi^2_\nu$ critical value.`,
+    R`$H_0$: the model fits the data (for a contingency table, the two factors are independent); $H_1$: it does not.`,
+    R`$X^2 = \displaystyle\sum\frac{(O - E)^2}{E}$, compared with a $\chi^2_\nu$ critical value; reject $H_0$ if $X^2$ is larger, or if the p-value is below the significance level.`,
+    R`Expected frequencies $=$ total $\times$ the model's probability, for a discrete uniform, binomial, Poisson or geometric model; an open last class such as $x \ge 4$ takes the remaining probability.`,
     R`Combine classes so that every expected frequency is at least 5.`,
-    R`Degrees of freedom $=$ number of classes $- 1 -$ number of parameters estimated.`,
+    R`Degrees of freedom $=$ number of classes $- 1 -$ number of parameters estimated from the data (such as $\lambda$ from the sample mean, or $p$).`,
     R`$r \times c$ contingency table: $E = \dfrac{\text{row total} \times \text{column total}}{\text{grand total}}$ and $\nu = (r - 1)(c - 1)$.`
   ], R`Combine classes before counting the degrees of freedom.`);
   t('fm', 'fs1', 'fs1-pgf', 'Probability generating functions', 'Further Statistics 1 · Ch 7', 'G(t)', 'Probability generating functions, those of the standard distributions, the mean and variance from them, and sums of independent variables.', [
     R`$G_X(t) = E(t^X) = \sum P(X = x)t^x$, and $G_X(1) = 1$.`,
-    R`$E(X) = G'(1)$ and $\operatorname{Var}(X) = G''(1) + G'(1) - [G'(1)]^2$.`,
-    R`$\text{Po}(\lambda)$: $e^{\lambda(t - 1)}$. $\;B(n, p)$: $(1 - p + pt)^n$. $\;\text{Geo}(p)$: $\dfrac{pt}{1 - (1 - p)t}$.`,
+    R`Derive a PGF from the definition by summing a series: for $\text{Po}(\lambda)$, $\displaystyle\sum \frac{e^{-\lambda}\lambda^x}{x!}t^x = e^{-\lambda}e^{\lambda t} = e^{\lambda(t - 1)}$.`,
+    R`$\text{Po}(\lambda)$: $e^{\lambda(t - 1)}$. $\;B(n, p)$: $(1 - p + pt)^n$. $\;\text{Geo}(p)$: $\dfrac{pt}{1 - (1 - p)t}$. $\;$Negative binomial: $\left(\dfrac{pt}{1 - (1 - p)t}\right)^r$.`,
+    R`$E(X) = G'(1)$ and $\operatorname{Var}(X) = G''(1) + G'(1) - [G'(1)]^2$; these prove the standard means and variances.`,
     R`For independent $X$ and $Y$: $G_{X+Y}(t) = G_X(t)G_Y(t)$.`
   ], R`The variance formula has $+G'(1)$; forgetting it is the usual slip.`);
   t('fm', 'fs1', 'fs1-quality', 'Quality of tests', 'Further Statistics 1 · Ch 8', 'β', 'Type I and Type II errors, the size of a test, and the power function.', [
-    R`Type I error: rejecting $H_0$ when it is true; its probability is the size of the test.`,
+    R`Type I error: rejecting $H_0$ when it is true; its probability is the size of the test (the significance level for a continuous test, the actual significance level for a discrete one).`,
     R`Type II error: accepting $H_0$ when it is false.`,
     R`Power $= 1 - P(\text{Type II error}) = P(\text{reject } H_0 \text{ when } H_1 \text{ is true})$.`,
-    R`Power depends on the true value of the parameter; the power function shows how.`
+    R`Power depends on the true value of the parameter; the power function shows how.`,
+    R`Compare tests of the same size by their power: the more powerful test is better. Power rises with the sample size and with the distance of the true value from $H_0$.`
   ], R`$P(\text{Type II error})$ uses the true, alternative, value of the parameter.`);
 
   t('fm', 'fs2', 'fs2-regress', 'Linear regression', 'Further Statistics 2 · Ch 1', 'ŷ', 'Least squares regression, residuals, and the residual sum of squares.', [
+    R`The least squares regression line of $y$ on $x$ makes the sum of the squares of the residuals as small as possible; use it to predict $y$ from $x$ within the range of the data.`,
     R`$y = a + bx$ with $b = \dfrac{S_{xy}}{S_{xx}}$ and $a = \bar y - b\bar x$.`,
-    R`$S_{xy} = \sum xy - \dfrac{\sum x\sum y}{n}$.`,
-    R`Residual $=$ observed $y$ $-$ predicted $y$; a residual plot shows whether a linear model is suitable.`,
+    R`$S_{xy} = \sum xy - \dfrac{\sum x\sum y}{n}$ and $S_{xx} = \sum x^2 - \dfrac{\left(\sum x\right)^2}{n}$.`,
+    R`Residual $=$ observed $y$ $-$ predicted $y$; residuals scattered randomly about $0$ support a linear model, while a pattern suggests a curve would fit better.`,
+    R`A point with a much larger residual than the others is a possible outlier: check it, and refit the model without it if it is an error.`,
     R`$\text{RSS} = S_{yy} - \dfrac{\left(S_{xy}\right)^2}{S_{xx}}$.`
   ], R`The regression line passes through $(\bar x, \bar y)$; use that to check your line.`);
   t('fm', 'fs2', 'fs2-corr', 'Correlation', 'Further Statistics 2 · Ch 2', 'rₛ', "The product moment correlation coefficient, Spearman's rank correlation coefficient, and hypothesis tests for zero correlation.", [
-    R`$r = \dfrac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}$.`,
+    R`$r = \dfrac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}$, between $-1$ and $1$; it measures how close the points are to a straight line.`,
+    R`Coding: $r$ is unchanged by linear coding such as $u = \dfrac{x - a}{b}$ with $b > 0$.`,
     R`Spearman: rank both variables, then $r_s = 1 - \dfrac{6\sum d^2}{n(n^2 - 1)}$.`,
+    R`Tied values share the mean of the ranks they would take; with ties, find $r_s$ as the PMCC of the ranks.`,
     R`Use the PMCC for bivariate normal data, and Spearman for ranks or a non-linear relationship that is monotonic.`,
-    R`Test with the critical value for the sample size and significance level.`
+    R`Test $H_0: \rho = 0$ (or $\rho_s = 0$) against $H_1: \rho > 0$, $\rho < 0$ or $\rho \ne 0$, with the critical value for $n$ and the level; the PMCC critical values need a bivariate normal population.`
   ], R`Tied ranks take the mean of the ranks they share.`);
   t('fm', 'fs2', 'fs2-cont', 'Continuous distributions', 'Further Statistics 2 · Ch 3', 'f(x)', 'Probability density functions, cumulative distribution functions, the mean, variance, median, mode and percentiles, and the continuous uniform distribution.', [
-    R`$\displaystyle\int f(x)\,dx = 1$ over the whole range, and $P(a < X < b) = \int_a^b f(x)\,dx$.`,
-    R`$F(x) = \displaystyle\int_{-\infty}^x f(t)\,dt$; the median $m$ has $F(m) = 0.5$.`,
+    R`$f(x) \ge 0$, $\displaystyle\int f(x)\,dx = 1$ over the whole range, and $P(a < X \le b) = \int_a^b f(x)\,dx$: probability is area, as in a histogram.`,
+    R`$F(x) = P(X \le x) = \displaystyle\int_{-\infty}^x f(t)\,dt$; write $F$ in full, with $0$ below the range and $1$ above it.`,
+    R`$f(x) = \dfrac{d}{dx}F(x)$: differentiate $F$, piece by piece, to get the density.`,
+    R`The median $m$ has $F(m) = 0.5$; the quartiles and percentiles solve $F(x) = 0.25$, $0.75$, or the percentage needed.`,
     R`$E(X) = \displaystyle\int xf(x)\,dx$ and $\operatorname{Var}(X) = \int x^2f(x)\,dx - \mu^2$.`,
+    R`$E(g(X)) = \displaystyle\int g(x)f(x)\,dx$; $\;E(aX + b) = aE(X) + b$ and $\operatorname{Var}(aX + b) = a^2\operatorname{Var}(X)$.`,
     R`The mode is where $f$ is greatest.`,
-    R`Uniform on $[a, b]$: mean $\frac{a + b}{2}$, variance $\frac{(b - a)^2}{12}$.`
+    R`Skewness: mean $<$ median $<$ mode is negative skew, mode $<$ median $<$ mean is positive skew, and all three equal means no skew; justify with the values or the shape of $f$.`,
+    R`Uniform on $[a, b]$: $f(x) = \dfrac{1}{b - a}$, $F(x) = \dfrac{x - a}{b - a}$, mean $\frac{a + b}{2}$, variance $\frac{(b - a)^2}{12}$, each found by integration.`
   ], R`For a continuous variable $P(X = a) = 0$, so $<$ and $\le$ give the same probability.`);
   t('fm', 'fs2', 'fs2-combo', 'Combinations of random variables', 'Further Statistics 2 · Ch 4', 'aX±bY', 'Sums and differences of independent normal variables, and linear combinations of them.', [
     R`$E(aX \pm bY) = aE(X) \pm bE(Y)$.`,
     R`For independent variables, $\operatorname{Var}(aX \pm bY) = a^2\operatorname{Var}(X) + b^2\operatorname{Var}(Y)$: the variances always add.`,
-    R`A linear combination of independent normal variables is normal.`,
-    R`$X_1 + X_2 + X_3$ (three separate observations) is not $3X$: their variances are $3\sigma^2$ and $9\sigma^2$.`
+    R`A linear combination of independent normal variables is normal: $aX \pm bY \sim N(a\mu_x \pm b\mu_y,\ a^2\sigma_x^2 + b^2\sigma_y^2)$.`,
+    R`$X_1 + X_2 + X_3$ (three separate observations) is not $3X$: their variances are $3\sigma^2$ and $9\sigma^2$.`,
+    R`To compare two quantities, rewrite the event: $P(X > Y) = P(X - Y > 0)$, then standardise.`
   ], R`Variances add even for a difference.`);
   t('fm', 'fs2', 'fs2-est', 'Estimation, confidence intervals and tests', 'Further Statistics 2 · Ch 5', 'CI', 'Estimators, bias and standard error, confidence intervals for a mean, and tests for the difference between two means, using a normal distribution.', [
-    R`An unbiased estimator has expectation equal to the parameter; $S^2 = \dfrac{1}{n - 1}\sum(x - \bar x)^2$ is unbiased for $\sigma^2$.`,
+    R`An estimator is a statistic used to estimate a parameter $\theta$; its bias is $E(\hat\theta) - \theta$, and it is unbiased if the bias is $0$.`,
+    R`$\bar X$ is unbiased for $\mu$, and $S^2 = \dfrac{1}{n - 1}\sum(x - \bar x)^2$ is unbiased for $\sigma^2$.`,
+    R`To compare estimators, prefer an unbiased one, and among those the one with the smaller variance.`,
     R`The standard error of $\bar X$ is $\dfrac{\sigma}{\sqrt n}$.`,
-    R`A 95% confidence interval for $\mu$: $\bar x \pm 1.96\dfrac{\sigma}{\sqrt n}$.`,
-    R`$\bar X - \bar Y \sim N\left(\mu_x - \mu_y, \dfrac{\sigma_x^2}{n_x} + \dfrac{\sigma_y^2}{n_y}\right)$.`
+    R`A confidence interval for $\mu$ with $\sigma$ known: $\bar x \pm z\dfrac{\sigma}{\sqrt n}$, with $z = 1.6449,\ 1.9600,\ 2.5758$ for $90\%,\ 95\%,\ 99\%$.`,
+    R`Interpretation: 95% of such intervals contain $\mu$. A two-tailed test at 5% rejects $H_0: \mu = \mu_0$ exactly when $\mu_0$ lies outside the 95% interval.`,
+    R`Two means, variances known: $Z = \dfrac{(\bar X - \bar Y) - (\mu_x - \mu_y)}{\sqrt{\frac{\sigma_x^2}{n_x} + \frac{\sigma_y^2}{n_y}}} \sim N(0, 1)$.`,
+    R`For large samples with unknown variances, the central limit theorem allows $s_x^2$ and $s_y^2$ in place of $\sigma_x^2$ and $\sigma_y^2$, and the populations need not be normal.`
   ], R`Once calculated, a 95% interval either contains $\mu$ or not; it is 95% of such intervals that do.`);
   t('fm', 'fs2', 'fs2-hyp', 'Further hypothesis tests', 'Further Statistics 2 · Ch 6', 'σ²', 'Confidence intervals and hypothesis tests for a variance, and tests for the ratio of two variances.', [
     R`For a normal population, $\dfrac{(n - 1)S^2}{\sigma^2} \sim \chi^2_{n-1}$.`,
+    R`To test $H_0: \sigma^2 = \sigma_0^2$, compare $\dfrac{(n - 1)s^2}{\sigma_0^2}$ with $\chi^2_{n-1}$ critical values; a two-tailed test puts half the level in each tail.`,
     R`A confidence interval for $\sigma^2$ is $\left(\dfrac{(n - 1)s^2}{\chi^2_{\text{upper}}}, \dfrac{(n - 1)s^2}{\chi^2_{\text{lower}}}\right)$.`,
-    R`Under $H_0: \sigma_1^2 = \sigma_2^2$, $\;\dfrac{S_1^2}{S_2^2} \sim F_{n_1 - 1, n_2 - 1}$; put the larger variance on top.`
+    R`Under $H_0: \sigma_1^2 = \sigma_2^2$, $\;\dfrac{S_1^2}{S_2^2} \sim F_{n_1 - 1, n_2 - 1}$, for independent samples from normal populations; put the larger variance on top.`,
+    R`With the larger variance on top, a one-tailed test uses the upper critical value at the full level, and a two-tailed test at half the level (for example the upper 5% point for a 10% test).`
   ], R`The interval for $\sigma^2$ is not symmetric about $s^2$.`);
   t('fm', 'fs2', 'fs2-t', 'Confidence intervals and tests using the t-distribution', 'Further Statistics 2 · Ch 7', 't', 'The $t$-distribution, intervals and tests for a mean with unknown variance, paired tests, and the difference between two means.', [
     R`With $\sigma$ unknown and a normal population: $T = \dfrac{\bar X - \mu}{S/\sqrt n} \sim t_{n-1}$.`,
     R`Confidence interval: $\bar x \pm t_{n-1}\dfrac{s}{\sqrt n}$.`,
-    R`Paired $t$-test: work with the differences and test $H_0: \mu_d = 0$.`,
-    R`Two samples with a common variance: $s_p^2 = \dfrac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2}$.`
+    R`To test $H_0: \mu = \mu_0$, compare $t = \dfrac{\bar x - \mu_0}{s/\sqrt n}$ with the $t_{n-1}$ critical value.`,
+    R`Paired $t$-test: work with the differences and test $H_0: \mu_d = 0$ using $t = \dfrac{\bar d}{s_d/\sqrt n}$ with $n - 1$ degrees of freedom, where $n$ is the number of pairs; the differences must be normal.`,
+    R`Two samples with a common variance: $s_p^2 = \dfrac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2}$.`,
+    R`Then $t = \dfrac{(\bar x - \bar y) - (\mu_x - \mu_y)}{s_p\sqrt{\frac{1}{n_x} + \frac{1}{n_y}}} \sim t_{n_x + n_y - 2}$, for normal populations with equal variances; the confidence interval for $\mu_x - \mu_y$ is $(\bar x - \bar y) \pm t\,s_p\sqrt{\frac{1}{n_x} + \frac{1}{n_y}}$.`
   ], R`With $\sigma$ estimated from a small sample, use $t$ with $n - 1$ degrees of freedom, not the normal.`);
 
   t('fm', 'fm1', 'fm1-momentum', 'Momentum and impulse', 'Further Mechanics 1 · Ch 1', 'mv', 'Momentum in one and two dimensions, impulse, the impulse–momentum principle, and conservation of momentum.', [
@@ -1367,104 +1397,136 @@
   ], R`In SHM, measure $x$ from the centre of oscillation, not from the fixed point.`);
 
   t('fm', 'd1', 'd1-algo', 'Algorithms', 'Decision Mathematics 1 · Ch 1', '⟳', 'Using and understanding algorithms, flow charts, bubble sort, quick sort, bin packing, and the order of an algorithm.', [
-    R`Bubble sort: compare neighbours and swap; each pass fixes the last unsorted item.`,
-    R`Quick sort: choose the middle item as the pivot, split into two lists, and repeat on each.`,
-    R`Bin packing: first-fit and first-fit decreasing; lower bound $= \left\lceil\dfrac{\text{total size}}{\text{bin size}}\right\rceil$.`,
-    R`Order: if the run time is proportional to $n^2$, doubling $n$ multiplies the time by 4.`
+    R`Follow an algorithm given as a flow chart or in words exactly, recording every variable in a trace table; in a flow chart a diamond is a decision (yes or no) box.`,
+    R`Bubble sort: compare neighbours and swap; each pass fixes the last unsorted item, and the sort stops after a pass with no swaps.`,
+    R`Quick sort: choose the middle item as the pivot (for $n$ items, the $\frac{n + 1}{2}$th, rounding up), split into the items before and after it, and repeat on each sublist.`,
+    R`Bin packing: first-fit, first-fit decreasing and full-bin packing; lower bound $= \left\lceil\dfrac{\text{total size}}{\text{bin size}}\right\rceil$.`,
+    R`Order: if the run time is proportional to $n^2$ (quadratic order), doubling $n$ multiplies the time by 4. Bubble sort is quadratic (at most $\frac12n(n - 1)$ comparisons); Dijkstra's algorithm is quadratic and Floyd's is cubic.`
   ], R`The lower bound for bin packing need not be achievable.`);
   t('fm', 'd1', 'd1-graphs', 'Graphs and networks', 'Decision Mathematics 1 · Ch 2', 'V,E', 'Modelling with graphs, the language of graphs, special graphs, matrices for graphs, and planarity.', [
-    R`A graph has vertices joined by edges; a network has weights on its edges.`,
+    R`A graph has vertices joined by edges; a network has weights on its edges, and a digraph has edges with directions.`,
     R`The degree of a vertex is the number of edges at it; the degrees add up to twice the number of edges.`,
-    R`Walks, paths, cycles and trees; connected, simple, complete ($K_n$ has $\frac12n(n - 1)$ edges) and bipartite graphs.`,
-    R`Adjacency matrices and distance matrices.`,
-    R`Planar graphs and the planarity algorithm.`
+    R`Walks, paths, cycles and trees; connected, simple, complete ($K_n$ has $\frac12n(n - 1)$ edges) and bipartite graphs ($K_{m,n}$).`,
+    R`Isomorphic graphs have the same structure: their vertices can be matched so that the edges match. They need the same numbers of vertices and edges and the same degrees.`,
+    R`Adjacency matrices and distance matrices: write the matrix for a network, and draw the network from its matrix.`,
+    R`A Hamiltonian cycle visits every vertex exactly once and returns to the start.`,
+    R`A planar graph can be drawn with no edges crossing. Planarity algorithm: draw a Hamiltonian cycle as a polygon, then label the other edges inside or outside so that edges that would cross are on opposite sides; if that is impossible, the graph is not planar.`
   ], R`The number of odd vertices is always even.`);
   t('fm', 'd1', 'd1-algos', 'Algorithms on graphs', 'Decision Mathematics 1 · Ch 3', 'MST', "Kruskal's and Prim's algorithms, Prim on a distance matrix, Dijkstra's algorithm, and Floyd's algorithm.", [
-    R`Kruskal: add the shortest remaining arc that does not make a cycle.`,
-    R`Prim: grow a tree from a vertex, adding the shortest arc to a new vertex; it runs on a distance matrix.`,
-    R`Dijkstra: shortest routes from one vertex, making labels permanent in order of distance.`,
-    R`Floyd: shortest routes between all pairs, updating distance and route tables.`
+    R`Kruskal: add the shortest remaining arc that does not make a cycle; a minimum spanning tree on $n$ vertices has $n - 1$ arcs.`,
+    R`Prim: grow a tree from a vertex, adding the shortest arc to a new vertex. On a distance matrix: delete the new vertex's row, number its column, and choose the least undeleted entry in the numbered columns.`,
+    R`Dijkstra: shortest routes from one vertex, making labels permanent in order of distance; trace the route back using arcs whose weight equals the difference of the final labels.`,
+    R`Floyd: shortest routes between all pairs. In iteration $k$, replace each distance $d(i, j)$ by $d(i, k) + d(k, j)$ if that is smaller, and put vertex $k$ in the route table at row $i$, column $j$; do the iterations in order.`
   ], R`Dijkstra finds routes from the start vertex only; trace the route back from the end.`);
   t('fm', 'd1', 'd1-route', 'Route inspection', 'Decision Mathematics 1 · Ch 4', 'Euler', 'Eulerian and semi-Eulerian graphs, and the route inspection algorithm.', [
     R`Eulerian (every vertex even): a closed route through every edge exactly once.`,
     R`Semi-Eulerian (exactly two odd vertices): start at one odd vertex and finish at the other.`,
-    R`Route inspection: pair the odd vertices so that the repeated shortest routes are as short as possible.`,
-    R`Route length $=$ total of all edges $+$ the repeated routes.`
+    R`Route inspection: pair the odd vertices so that the repeated shortest routes are as short as possible; with four odd vertices there are three pairings to list.`,
+    R`Route length $=$ total of all edges $+$ the repeated routes.`,
+    R`If the route may start and finish at different vertices, repeat only the shortest route between two of the odd vertices, and start and finish at the other two.`
   ], R`List every pairing of the odd vertices before choosing.`);
   t('fm', 'd1', 'd1-tsp', 'The travelling salesman problem', 'Decision Mathematics 1 · Ch 5', 'TSP', 'The classical and practical problems, upper bounds by nearest neighbour, lower bounds by deleting a vertex, and tour improvement.', [
-    R`Practical problem: visit every vertex at least once; use a table of least distances to make it classical.`,
-    R`Upper bound: the nearest neighbour algorithm; keep the shortest tour found.`,
+    R`Classical problem: visit every vertex exactly once and return. Practical problem: visit every vertex at least once and return.`,
+    R`The classical problem is for complete networks that satisfy the triangle inequality: the longest side of any triangle is no more than the sum of the other two.`,
+    R`To turn a practical problem into a classical one, replace each distance with the shortest distance between the vertices (a table of least distances).`,
+    R`Upper bound: twice the weight of a minimum spanning tree; improve it with short cuts that skip vertices already visited.`,
+    R`Upper bound: the nearest neighbour algorithm; try different start vertices and keep the shortest tour.`,
     R`Lower bound: delete a vertex, find the minimum spanning tree of the rest, and add the two shortest arcs to the deleted vertex.`,
-    R`The optimal tour lies between the best lower bound and the best upper bound.`
+    R`The optimal tour lies between the best lower bound and the best upper bound: keep the largest lower bound and the smallest upper bound.`
   ], R`Keep the largest lower bound and the smallest upper bound.`);
   t('fm', 'd1', 'd1-lp', 'Linear programming', 'Decision Mathematics 1 · Ch 6', 'max P', 'Formulating problems, graphical solutions, the objective line and vertex methods, and integer solutions.', [
     R`Define the decision variables, then write the objective function and the constraints.`,
+    R`Words to inequalities: "at least" gives $\ge$, "at most" gives $\le$, and "at least twice as many chairs as tables" gives $x \ge 2y$.`,
     R`Draw each constraint and identify the feasible region.`,
-    R`The optimum is at a vertex: slide the objective line, or test every vertex.`,
-    R`For integer solutions, test the integer points near the optimal vertex.`
+    R`The optimum is at a vertex: slide the objective line (last point of the region for a maximum, first for a minimum), or test every vertex, solving simultaneous equations to find them.`,
+    R`For integer solutions, test the integer points near the optimal vertex that lie in the feasible region.`
   ], R`Check which side of each line is feasible before shading.`);
   t('fm', 'd1', 'd1-simplex', 'The simplex algorithm', 'Decision Mathematics 1 · Ch 7', '▦', 'Slack variables, the simplex tableau, the simplex method, two-stage simplex, and the big-M method.', [
-    R`Slack variables turn $\le$ constraints into equations.`,
+    R`Slack variables turn $\le$ constraints into equations: $3x + 2y \le 20 \Rightarrow 3x + 2y + s_1 = 20$, with $s_1 \ge 0$.`,
     R`Pivot column: the most negative entry in the objective row. Pivot row: the smallest non-negative ratio $\theta$.`,
     R`Divide the pivot row by the pivot, then clear the rest of the pivot column with row operations.`,
-    R`Stop when the objective row has no negative entries.`,
-    R`$\ge$ constraints need surplus and artificial variables: two-stage simplex or the big-M method.`
+    R`Stop when the objective row has no negative entries; read the basic variables from the value column, and the non-basic variables are $0$.`,
+    R`To minimise $C$, maximise $P = -C$, and change the sign of the optimal value at the end.`,
+    R`A $\ge$ constraint needs a surplus variable and an artificial variable: $x + y \ge 5 \Rightarrow x + y - s_3 + t_1 = 5$.`,
+    R`Two-stage simplex: first maximise $I = -(t_1 + t_2 + \dots)$; when $I = 0$, delete the artificial columns and carry on with the real objective.`,
+    R`Big-M: subtract $Mt_1$ for each artificial variable in the objective ($P = 3x + 2y - Mt_1$, $M$ very large), and eliminate $t_1$ from the objective row using its constraint.`
   ], R`Ignore zero and negative entries of the pivot column when taking ratios.`);
   t('fm', 'd1', 'd1-cpa', 'Critical path analysis', 'Decision Mathematics 1 · Ch 8', 'float', 'Activity networks, dummies, early and late event times, critical activities, float, Gantt charts, and scheduling.', [
+    R`Activity on arc: each activity is an arc and each event a node. Draw the network from a precedence table of immediate predecessors, and write the table from a network.`,
+    R`A dummy (a dotted arc of zero duration) shows a dependence when activities share some but not all predecessors, and keeps every activity uniquely defined by its start and end events.`,
     R`Forward pass: early event time $=$ the largest (early time $+$ duration) over activities into the event.`,
     R`Backward pass: late event time $=$ the smallest (late time $-$ duration) over activities out of it.`,
-    R`Total float $=$ late finish $-$ early start $-$ duration; critical activities have zero float.`,
-    R`Lower bound on workers $= \left\lceil\dfrac{\text{total activity time}}{\text{project time}}\right\rceil$.`
+    R`Activity $(i, j)$ with duration $d$: earliest start $=$ early time of $i$, latest finish $=$ late time of $j$, earliest finish $=$ earliest start $+ d$, latest start $=$ latest finish $- d$.`,
+    R`Total float $=$ latest finish $-$ earliest start $-$ duration; critical activities have zero float and form the critical path(s).`,
+    R`Gantt (cascade) chart: each activity is a bar from its earliest start, followed by its float; critical activities run along the top.`,
+    R`A resource histogram shows the number of workers needed in each time unit; resource levelling uses float to move activities and smooth the peaks.`,
+    R`Lower bound on workers $= \left\lceil\dfrac{\text{total activity time}}{\text{critical path length}}\right\rceil$. To schedule, give each free worker the available activity with the smallest latest finish time.`
   ], R`Dummies carry dependencies only and have zero duration.`);
 
   t('fm', 'd2', 'd2-transport', 'Transportation problems', 'Decision Mathematics 2 · Ch 1', '⇄', 'The north-west corner method, shadow costs and improvement indices, the stepping-stone method, and linear programming formulation.', [
-    R`Balance supply and demand, adding a dummy if needed.`,
+    R`Balance supply and demand, adding a dummy with zero costs if needed.`,
     R`Initial solution by the north-west corner method; a non-degenerate solution uses $m + n - 1$ cells.`,
-    R`Shadow costs: $R_i + K_j = C_{ij}$ in the used cells; improvement index $I_{ij} = C_{ij} - R_i - K_j$.`,
-    R`A negative index means the cost can fall: bring that cell in round a stepping-stone cycle.`
+    R`If fewer than $m + n - 1$ cells are used, the solution is degenerate: put a zero in an empty cell so that the shadow costs can all be found.`,
+    R`Shadow costs: $R_i + K_j = C_{ij}$ in the used cells; improvement index $I_{ij} = C_{ij} - R_i - K_j$ in each empty cell.`,
+    R`The entering cell has the most negative improvement index; if no index is negative, the solution is optimal.`,
+    R`Stepping-stone: form a cycle of used cells through the entering cell, alternately $+$ and $-$; the exiting cell is the $-$ cell with the least value, and that value is moved round the cycle.`,
+    R`As a linear program: $x_{ij}$ units from source $i$ to destination $j$; minimise $\sum c_{ij}x_{ij}$ subject to $\sum_j x_{ij} \le$ supply of $i$, $\sum_i x_{ij} \ge$ demand of $j$, and $x_{ij} \ge 0$.`
   ], R`With fewer than $m + n - 1$ used cells, put a zero in an empty cell to remove degeneracy.`);
   t('fm', 'd2', 'd2-alloc', 'Allocation problems', 'Decision Mathematics 2 · Ch 2', '▤', 'The Hungarian algorithm, using a dummy, maximum profit allocation, incomplete data, and linear programming formulation.', [
-    R`Reduce each row by its least entry, then each column.`,
+    R`Reduce rows first: subtract each row's least entry from that row, then each column's least entry from that column.`,
     R`Cover the zeros with the fewest lines; if there are $n$ lines, an allocation is possible.`,
     R`Otherwise subtract the least uncovered value from the uncovered cells and add it to the cells covered twice.`,
-    R`To maximise, subtract every entry from the largest first; add a dummy row or column if unbalanced.`
+    R`If the table is not square, add a dummy row or column with all its entries equal (usually $0$).`,
+    R`To maximise, subtract every entry from the largest entry in the original table, then minimise.`,
+    R`Incomplete data: where a worker cannot do a task, put a very large number in that cell so it is never chosen.`,
+    R`As a linear program: $x_{ij} = 1$ if worker $i$ does task $j$ and $0$ otherwise; minimise $\sum c_{ij}x_{ij}$ subject to $\sum_j x_{ij} = 1$ for each worker and $\sum_i x_{ij} = 1$ for each task.`
   ], R`Read the allocation from the zeros; the reduced numbers are not the costs.`);
   t('fm', 'd2', 'd2-flows1', 'Flows in networks 1', 'Decision Mathematics 2 · Ch 3', 'cut', 'Flows and capacities, cuts, finding an initial flow, flow-augmenting routes, and the maximum flow–minimum cut theorem.', [
     R`The flow in an arc cannot exceed its capacity, and flow is conserved at every vertex except the source and the sink.`,
     R`The capacity of a cut adds the arcs from the source side to the sink side; arcs crossing back count zero.`,
-    R`Flow-augmenting routes increase the flow, using backward arcs to reduce flow where needed.`,
-    R`Maximum flow $=$ minimum cut.`
+    R`Find an initial flow by inspection; an arc whose flow equals its capacity is saturated.`,
+    R`Labelling procedure: on each arc, the forward arrow shows the spare capacity and the backward arrow shows the flow that could be removed.`,
+    R`A flow-augmenting route from source to sink uses forward spare capacity or backward flow; its extra flow is the least value along it, and the labels are then updated.`,
+    R`Maximum flow $=$ minimum cut: a flow is proved maximal by a cut whose capacity equals it.`
   ], R`Arcs crossing a cut from the sink side to the source side add nothing to its capacity.`);
   t('fm', 'd2', 'd2-flows2', 'Flows in networks 2', 'Decision Mathematics 2 · Ch 4', 'S,T', 'Lower capacities, multiple sources and sinks, and vertices with restricted capacity.', [
-    R`With lower capacities, an arc must carry at least its lower value.`,
-    R`In a cut, a backward arc subtracts its lower capacity.`,
-    R`Several sources or sinks: add a supersource or supersink, joined by arcs of suitable capacity.`,
+    R`With lower capacities, an arc must carry at least its lower value and at most its upper value.`,
+    R`A flow is feasible when every arc's flow lies between its lower and upper capacities and flow is conserved at every intermediate vertex.`,
+    R`In a cut, forward arcs add their upper capacities and backward arcs subtract their lower capacities.`,
+    R`The maximum flow equals the minimum cut, with cut capacities found this way.`,
+    R`Several sources or sinks: add a supersource or supersink, joined by arcs whose capacities are what each can supply or take.`,
     R`A vertex with a capacity: split it into two vertices joined by an arc of that capacity.`
   ], R`With lower capacities, a backward arc in a cut subtracts its lower capacity.`);
   t('fm', 'd2', 'd2-dp', 'Dynamic programming', 'Decision Mathematics 2 · Ch 5', '⇶', 'Shortest and longest path problems, minimax and maximin problems, and dynamic programming in table form.', [
     R`Bellman's principle: any part of an optimal route is itself optimal.`,
-    R`Work back from the end, stage by stage, recording the best value from each state.`,
+    R`Stage: how many steps remain to the end; state: where you are at that stage; action: the choice made from that state; value: the best total from that state to the end.`,
+    R`Work back from the end, stage by stage, recording the best value from each state and the action that gives it.`,
+    R`Shortest and longest routes add the arc values and take the minimum or the maximum.`,
     R`Minimax: minimise the largest arc used; maximin: maximise the smallest.`,
-    R`Lay the table out by stage, state, action and value.`
+    R`Lay the table out by stage, state, action, destination, value and optimal value, for a network or for a problem given as a table; read the solution forwards from the start.`
   ], R`Keep only the best value at each state, but record the action that gives it.`);
   t('fm', 'd2', 'd2-games', 'Game theory', 'Decision Mathematics 2 · Ch 6', 'v', 'Play-safe strategies, zero-sum games, dominance, optimal mixed strategies, and games as linear programs.', [
+    R`In a two-person zero-sum game, one player's gain is the other's loss; the pay-off matrix shows the row player's gains.`,
     R`Play safe: the row player maximises the row minimum; the column player minimises the column maximum.`,
-    R`A stable solution (saddle point) exists when the two are equal.`,
+    R`A stable solution (saddle point) exists if and only if the row maximin equals the column minimax; the value of the game is that entry.`,
     R`Dominance: remove a row or column that is always worse for its player.`,
-    R`For $2 \times n$ games, find the optimal mixed strategy and the value graphically.`,
-    R`Larger games: formulate as a linear program and use the simplex method.`
+    R`For $2 \times n$ games, find the optimal mixed strategy and the value graphically; for $n \times 2$ games, do the same for the column player.`,
+    R`Larger games: add a constant to make every entry positive; maximise $P = V$ subject to $V \le$ the expected gain against each column, $p_1 + p_2 + p_3 \le 1$ and $p_i \ge 0$; solve by the simplex method and subtract the constant from $V$.`
   ], R`For the column player, dominance is judged on their gains, the negatives of the entries.`);
   t('fm', 'd2', 'd2-recur', 'Recurrence relations', 'Decision Mathematics 2 · Ch 7', 'uₙ', 'Forming recurrence relations, and solving first- and second-order linear recurrence relations.', [
-    R`$u_{n+1} = au_n + b$ with $a \ne 1$: $\;u_n = Aa^n + \dfrac{b}{1 - a}$.`,
+    R`Form a recurrence relation from a situation: a population that grows by 5% and loses $100$ each year gives $u_{n+1} = 1.05u_n - 100$.`,
+    R`General solution $=$ complementary function (solving the homogeneous relation, from the auxiliary equation) $+$ particular solution (fitting the extra term).`,
+    R`$u_{n+1} = au_n + b$ with $a \ne 1$: $\;u_n = Aa^n + \dfrac{b}{1 - a}$; with $a = 1$, $u_n = u_0 + nb$.`,
     R`Second order: distinct roots of the auxiliary equation give $A\alpha^n + B\beta^n$; a repeated root gives $(A + Bn)\alpha^n$.`,
-    R`A particular solution takes the form of the right-hand side.`,
+    R`A particular solution takes the form of the right-hand side: $\lambda$ for a constant, $\lambda n + \mu$ for a linear term, $\lambda k^n$ for $k^n$; if that form is already in the complementary function, multiply it by $n$.`,
     R`Use the first terms to find the constants.`
   ], R`Check your formula against the first few terms.`);
   t('fm', 'd2', 'd2-decision', 'Decision analysis', 'Decision Mathematics 2 · Ch 8', 'EMV', 'Decision trees, expected monetary value, utility, and optimal decisions.', [
     R`Decision nodes (squares), chance nodes (circles), and payoffs at the ends.`,
     R`Work from right to left: expected values at chance nodes, the best option at decision nodes.`,
     R`$\text{EMV} = \sum(\text{probability} \times \text{payoff})$.`,
-    R`Utility captures attitudes to risk that the EMV alone misses.`
+    R`Utility: replace each payoff by its utility and choose the option with the greatest expected utility; this captures attitudes to risk that the EMV alone misses.`,
+    R`State the optimal strategy as the sequence of decisions, including what to do after each chance outcome, with its EMV or expected utility.`
   ], R`Record which branch you chose at each decision node, not just its value.`);
 
   EL.topics = T;

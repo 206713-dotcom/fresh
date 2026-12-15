@@ -22,12 +22,13 @@ EL.lec.compose({
    "yl": "coefficients of G(t) = ((1 + t)/2)⁴"
   }
  ],
- "hook": "A probability generating function packs a whole distribution into one function of t. Differentiating it gives the mean and the variance, and multiplying generating functions adds random variables.",
+ "hook": "So today, we're going to pack a whole probability distribution into a single function. We'll start with a simple list of probabilities. And by the end, you'll be able to find the mean and the variance by differentiating, and add random variables by multiplying. It sounds like a trick, and in a way it is. The variable t doesn't mean anything on its own. It's just a peg to hang the probabilities on, one power of t for each value.",
  "ideas": [
-  "The probability generating function G of t is the expectation of t to the X: the sum of each probability times t to the power of its value. Because the probabilities add to one, G of one is always one.",
-  "The mean is G dash of one. The variance is G double dash of one, plus G dash of one, minus G dash of one squared.",
-  "Learn the standard ones. Poisson lambda: e to the lambda, t minus one. Binomial: one minus p plus p t, to the n. Geometric: p t over one minus, one minus p, t.",
-  "For independent variables, the generating function of the sum is the product of their generating functions. That shows at once that adding Poissons gives a Poisson."
+  "So what is a probability generating function? It's the expectation of t to the power X. In practice, you take each probability and multiply it by t to the power of its value, then add them up. So the probability of X equals three sits in front of t cubed. And here's a quick check that always works. Put t equal to one, and every power of t becomes one, so you just add the probabilities. That's why G of one is always one.",
+  "Where do the standard ones come from? You derive them from the definition by summing a series. Have a look at the Poisson. Each term is e to the minus lambda, times lambda t to the power x, over x factorial. Take e to the minus lambda outside, and what's left is the series for e to the lambda t. So the answer is e to the power lambda times t minus one. Proofs like this can come up, so practise them.",
+  "Learn the standard ones. Poisson lambda: e to the power lambda times t minus one. Binomial: one minus p, plus p t, all to the power n. Geometric: p t, over one minus, one minus p times t. And here's the nice part. The negative binomial is just the geometric one raised to the power r, which makes sense, because it's r geometric waits added together.",
+  "So how do we get the mean? Differentiate and put t equal to one: the mean is G dash of one. The variance is G double dash of one, plus G dash of one, minus G dash of one squared. That plus G dash of one is the bit people forget. With these, you can prove the standard results, like the mean of a geometric being one over p.",
+  "And here's the real power. For independent variables, the generating function of the sum is the product of their generating functions. So adding variables just means multiplying functions. Try it with two Poissons: the exponents add, and you get a Poisson with lambda plus mu straight away. That's the proof we skipped earlier, done in one line."
  ],
  "examples": [
   {
@@ -54,6 +55,34 @@ EL.lec.compose({
     "X + Y \\sim \\text{Po}(5)"
    ],
    "a": "\\text{Po}(5)"
+  },
+  {
+   "q": "Show that $X \\sim \\text{Po}(\\lambda)$ has $G_X(t) = e^{\\lambda(t - 1)}$.",
+   "steps": [
+    "G_X(t) = \\sum_{x=0}^{\\infty} \\dfrac{e^{-\\lambda}\\lambda^x}{x!}t^x = e^{-\\lambda}\\sum_{x=0}^{\\infty} \\dfrac{(\\lambda t)^x}{x!}",
+    "= e^{-\\lambda}e^{\\lambda t}",
+    "= e^{\\lambda(t - 1)}"
+   ],
+   "a": "G_X(t) = e^{\\lambda(t - 1)}",
+   "say": [
+    "Write out the definition: each probability times t to the x. Take e to the minus lambda outside, leaving lambda t to the x over x factorial.",
+    "That sum is the series for e to the lambda t.",
+    "Combine the powers of e to get e to the power lambda times t minus one."
+   ]
+  },
+  {
+   "q": "Use $G_X(t) = \\dfrac{pt}{1 - (1 - p)t}$ to prove that $\\text{Geo}(p)$ has mean $\\frac{1}{p}$.",
+   "steps": [
+    "G'(t) = \\dfrac{p\\,(1 - (1 - p)t) + pt(1 - p)}{(1 - (1 - p)t)^2} = \\dfrac{p}{(1 - (1 - p)t)^2}",
+    "G'(1) = \\dfrac{p}{(1 - (1 - p))^2} = \\dfrac{p}{p^2}",
+    "E(X) = \\dfrac1p"
+   ],
+   "a": "E(X) = \\tfrac1p",
+   "say": [
+    "Differentiate with the quotient rule. The top simplifies to just p, over one minus, one minus p times t, all squared.",
+    "Put t equal to one. The bottom becomes p squared, so we get p over p squared.",
+    "So the mean is one over p, exactly as promised."
+   ]
   }
  ]
 });

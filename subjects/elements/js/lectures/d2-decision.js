@@ -68,12 +68,13 @@ EL.lec.compose({
    ]
   }
  ],
- "hook": "Decisions under uncertainty can be drawn as trees, with choices at decision points and chance at chance points. Working back through the tree finds the decision with the best expected value.",
+ "hook": "So today, we're going to make decisions when the future's uncertain. Should a company launch a new product, or sell the idea? Should you take an umbrella? And by the end, you'll be able to draw a decision tree, work out the expected monetary value of each choice, and use utility to take account of how much someone fears a loss. Here's the surprising part: the choice with the best average isn't always the sensible one.",
  "ideas": [
-  "A decision tree uses squares for decisions, circles for chance events, and payoffs at the ends of the branches. Read it from left to right as the order in which things happen.",
-  "Solve it from right to left. At each chance node, calculate the expected value; at each decision node, choose the branch with the best value and mark it.",
-  "The expected monetary value is the sum of each probability times its payoff: the average result over many repetitions.",
-  "The expected value alone ignores attitudes to risk. A utility function rescales the payoffs to reflect how much a decision maker fears losses, and can change the best decision."
+  "So how do you draw a decision? A decision tree uses a square for a decision, where you choose, and a circle for a chance node, where luck decides. The payoffs go at the ends of the branches. Have a look at the tree: from the square you can launch or sell, and if you launch, the circle splits into success and failure. Read it from left to right, in the order things happen.",
+  "Now here's the method. Solve the tree from right to left, the opposite way. At each chance node, work out the expected value of its branches. At each decision node, choose the branch with the best value, and mark the branches you reject with a double line. Keep going until you reach the start.",
+  "The expected monetary value, or EMV, is the sum of each probability times its payoff. It's the average result you'd get if you made the same decision many, many times. And losses count as negative payoffs, so don't forget the minus signs. The probabilities at each chance node must add up to one.",
+  "But here's the catch. A company might only get one go. A forty percent chance of losing everything might be too much, however good the average. That's where utility comes in. A utility function turns each payoff into a measure of how much it's really worth to the decision maker. Replace the payoffs with utilities, find the expected utility at each chance node, and choose the biggest. A cautious decision maker's utility grows more slowly for big gains, and that can change the best decision.",
+  "Finally, say what to do. The optimal strategy isn't just a number. It's the sequence of decisions, including what to do after each chance outcome. For example: launch the product, and if the trial goes badly, sell the idea. Give its expected value too. Questions often ask for exactly this, so write it out in words."
  ],
  "examples": [
   {
@@ -101,6 +102,20 @@ EL.lec.compose({
     "\\text{A utility function can model this attitude to risk}"
    ],
    "a": "\\text{its attitude to risk}"
+  },
+  {
+   "q": "The company's utility for a payoff $x$ is $\\sqrt{x + 50}$. Launching gives $200$ with probability $0.6$ and $-50$ with probability $0.4$; selling gives $80$ for certain. Which option has the greater expected utility?",
+   "steps": [
+    "E(u)\\text{ for launching} = 0.6\\sqrt{250} + 0.4\\sqrt{0} = 9.49",
+    "u \\text{ for selling} = \\sqrt{130} = 11.40",
+    "11.40 > 9.49 \\text{, so sell the idea}"
+   ],
+   "a": "\\text{sell}",
+   "say": [
+    "For launching, the expected utility is nought point six times the square root of two hundred and fifty, plus nought point four times zero, which is nine point four nine.",
+    "For selling, the utility is the square root of a hundred and thirty, which is eleven point four nought.",
+    "So with this utility, selling is better, even though launching has the higher expected monetary value. That's the cautious company's choice."
+   ]
   }
  ]
 });
