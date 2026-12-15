@@ -34,7 +34,7 @@
        "say": "Let's start with the voice. The person talking in a poem is called the speaker. And here's the thing. It isn't always the poet.",
        "add": [
         {
-         "t": "the speaker = the voice of the poem",
+         "t": "The speaker: the voice talking in the poem",
          "c": "yellow"
         }
        ]
@@ -43,7 +43,7 @@
        "say": "It's a bit like an actor. When someone plays a villain on stage, you don't assume they go home and plot. Poets do the same. Sometimes they write as a child, or an animal, or a character they don't agree with. That's called a persona.",
        "add": [
         {
-         "t": "persona = a voice that is not the poet",
+         "t": "Persona: a voice that is not the poet’s own",
          "c": "peach"
         }
        ]
@@ -52,10 +52,10 @@
        "say": "So here's a safe habit. Write the speaker. Even when it's obviously the poet's own life, the speaker never loses you a mark.",
        "add": [
         {
-         "x": "The poet says he is cold."
+         "x": "The poet sees the boy as a thing."
         },
         {
-         "ok": "The speaker sees the child as…"
+         "ok": "The speaker sees the boy as a ‘thing’."
         }
        ]
       }
@@ -91,9 +91,9 @@
        "add": [
         {
          "chain": [
-          "an observer",
-          "line four",
-          "the child speaks"
+          "Lines 1 to 3: an observer looks on",
+          "from line 4",
+          "the child speaks for himself"
          ]
         }
        ]
@@ -102,7 +102,7 @@
        "say": "So why does that matter? Well, Blake starts with someone looking on and feeling sorry for him. Then he hands the poem to the victim. So when the blame comes at the end, it doesn't come from a kind stranger. It comes straight from the child.",
        "add": [
         {
-         "t": "pity, then accusation",
+         "t": "First pity, then the child’s own accusation",
          "c": "green"
         }
        ]
@@ -119,15 +119,15 @@
        "say": "Next, the situation. That's just what's happening when the poem is spoken. Where are we, when, what's just happened, and who's being talked to.",
        "add": [
         {
-         "t": "where? when?",
+         "t": "Where are we, and when?",
          "c": "white"
         },
         {
-         "t": "what has just happened?",
+         "t": "What has just happened?",
          "c": "white"
         },
         {
-         "t": "who is being talked to?",
+         "t": "Who is being talked to?",
          "c": "white"
         }
        ]
@@ -136,7 +136,7 @@
        "say": "That last one has a name. The person the speaker talks to is the addressee. So look for you, thee, thou, names and questions.",
        "add": [
         {
-         "t": "addressee = the one spoken to",
+         "t": "Addressee: the person the speaker talks to",
          "c": "yellow"
         }
        ]
@@ -212,7 +212,7 @@
        "say": "So she isn't just sad. She's weary. So weary that she wants rest from life itself. So when you write it, swap the blunt word for a precise one, and prove it from the language.",
        "add": [
         {
-         "ok": "The tone is weary: “Enough!” sounds like the end of a long struggle."
+         "ok": "The tone is weary: ‘Enough!’ sounds like the end of a long struggle."
         }
        ]
       }
@@ -228,7 +228,7 @@
        "say": "So look for turning words. But. Yet. Still. Then. Or statements that suddenly become questions.",
        "add": [
         {
-         "t": "But · Yet · Still · Then",
+         "t": "Turning words: But, Yet, Still, Then",
          "c": "yellow"
         }
        ]
@@ -243,7 +243,7 @@
         {
          "mark": "died away",
          "how": "underline",
-         "note": "the noise fades"
+         "note": "the evening fades"
         }
        ]
       },
@@ -252,8 +252,8 @@
        "add": [
         {
          "chain": [
-          "exultant",
-          "quiet, thoughtful"
+          "Exultant, noisy and fast",
+          "then quiet and thoughtful"
          ]
         }
        ]
@@ -279,7 +279,7 @@
        "say": "Who's speaking, who are they talking to, and what's the tone? Pause the video if you want some more time.",
        "add": [
         {
-         "ask": "Who speaks? To whom? What tone?",
+         "ask": "Who is speaking, to whom, and in what tone?",
          "secs": 10
         }
        ]
@@ -307,7 +307,7 @@
        "say": "Then it turns wistful, because the garden walks out after you, as if even the garden misses them. If you said sad, don't worry, you were on the right track. Now just make it sharper.",
        "add": [
         {
-         "ok": "reproachful, then wistful"
+         "ok": "Reproachful at first, then wistful."
         }
        ]
       }
@@ -342,7 +342,7 @@
        "say": "First, the speaker isn't always the poet, so write the speaker, and ask why the poet chose that voice.",
        "add": [
         {
-         "t": "the speaker, not the poet",
+         "t": "Write ‘the speaker’, not ‘the poet’.",
          "c": "white"
         }
        ]
@@ -351,7 +351,7 @@
        "say": "Second, work out the situation. Where, when, and who's being talked to.",
        "add": [
         {
-         "t": "the situation and the addressee",
+         "t": "Work out the situation and who is addressed.",
          "c": "white"
         }
        ]
@@ -360,7 +360,7 @@
        "say": "Third, name the tone precisely. Weary, defiant, tender, bitter, mocking. Never just sad.",
        "add": [
         {
-         "t": "a precise tone word",
+         "t": "Name the tone precisely: never just sad.",
          "c": "yellow"
         }
        ]
@@ -369,7 +369,7 @@
        "say": "And fourth, find where the tone changes, and write it as a journey. At first, but by the end.",
        "add": [
         {
-         "t": "at first… but by the end…",
+         "t": "Trace the change: at first… but by the end…",
          "c": "green"
         }
        ]
@@ -434,8 +434,8 @@
        "add": [
         {
          "chain": [
-          "your room",
-          "a bomb site"
+          "Your room",
+          "is compared to a bomb site"
          ]
         }
        ]
@@ -444,7 +444,7 @@
        "say": "And the effect is in what carries across, from the second half to the first. It's a bit like pouring from one jug into another.",
        "add": [
         {
-         "t": "what carries over?",
+         "t": "What carries over from the second to the first?",
          "c": "yellow"
         }
        ]
@@ -453,15 +453,15 @@
        "say": "Now, a simile announces itself with like or as. A metaphor just says one thing is another. And personification gives human qualities to something that isn't human.",
        "add": [
         {
-         "t": "simile: like, as",
+         "t": "Simile: compares, with like or as",
          "c": "white"
         },
         {
-         "t": "metaphor: one thing is another",
+         "t": "Metaphor: says one thing is another",
          "c": "white"
         },
         {
-         "t": "personification: made human",
+         "t": "Personification: human qualities for a non-human thing",
          "c": "white"
         }
        ]
@@ -507,9 +507,9 @@
        "add": [
         {
          "chain": [
-          "horse",
+          "A horse",
           "power, speed, wildness",
-          "the boy"
+          "carried over to the boy"
          ]
         }
        ]
@@ -547,7 +547,7 @@
         {
          "mark": "too hot",
          "how": "underline",
-         "note": "unreliable"
+         "note": "nature is unreliable"
         }
        ]
       },
@@ -563,7 +563,7 @@
        "say": "Right, now for the big idea in this lesson. Strong answers don't just treat each image on its own. They spot patterns. A group of words from the same area of meaning is called a semantic field.",
        "add": [
         {
-         "t": "semantic field = a group of images",
+         "t": "Semantic field: words from one area of meaning",
          "c": "yellow"
         }
        ]
@@ -591,7 +591,7 @@
        "say": "Then later, the insects play all day in their Sunday dress. That's your best clothes.",
        "add": [
         {
-         "t": "velvet · Sunday dress",
+         "t": "‘velvet’ and ‘Sunday dress’: both luxury",
          "c": "peach"
         }
        ]
@@ -601,8 +601,8 @@
        "add": [
         {
          "chain": [
-          "luxury images",
-          "the insects seem grand"
+          "A pattern of luxury",
+          "tiny insects seem grand"
          ]
         }
        ]
@@ -616,7 +616,7 @@
        "say": "And the most common mistake here? People write, this creates a vivid image in the reader's mind.",
        "add": [
         {
-         "x": "This creates a vivid image in the reader's mind."
+         "x": "This creates a vivid image in the reader’s mind."
         }
        ]
       },
@@ -627,7 +627,7 @@
        "say": "So say what the reader sees or feels, and why it matters right here, in this poem.",
        "add": [
         {
-         "ok": "“Velvet” makes the insects’ world feel soft and rich, as if they live in luxury."
+         "ok": "‘Velvet’ makes the insects’ world feel soft and rich, as if they live in luxury."
         }
        ]
       },
@@ -652,7 +652,7 @@
        "say": "What does the zip suggest about the motorway, and how might the speaker feel about it? Pause the video if you want some more time.",
        "add": [
         {
-         "ask": "What carries over from “zip”?",
+         "ask": "What does ‘zip’ suggest about the motorway?",
          "secs": 10
         }
        ]
@@ -663,7 +663,7 @@
         {
          "mark": "zip",
          "how": "circle",
-         "note": "a fastening"
+         "note": "a neat, man-made fastening"
         }
        ]
       },
@@ -674,7 +674,7 @@
        "say": "So the speaker seems uneasy that something wild has been neatly done up. If you just said it's a metaphor, don't worry, you're right. But that's only the first step. The marks are in what carries over.",
        "add": [
         {
-         "ok": "neat, mechanical: a wild valley tidied away"
+         "ok": "A wild valley neatly zipped up: the speaker seems uneasy."
         }
        ]
       }
@@ -709,7 +709,7 @@
        "say": "Every comparison has two halves, and the effect is what carries over from the second to the first.",
        "add": [
         {
-         "t": "two halves: what carries over?",
+         "t": "Ask what carries over from the comparison.",
          "c": "white"
         }
        ]
@@ -718,7 +718,7 @@
        "say": "Name the device only if it helps. The connotations are where the marks are.",
        "add": [
         {
-         "t": "connotations, not labels",
+         "t": "Connotations earn the marks, not labels.",
          "c": "white"
         }
        ]
@@ -727,7 +727,7 @@
        "say": "Look for patterns, like Clare's luxury, and images that come back.",
        "add": [
         {
-         "t": "patterns build an argument",
+         "t": "Patterns of images build an argument.",
          "c": "yellow"
         }
        ]
@@ -736,7 +736,7 @@
        "say": "And offer a second reading. It may also suggest.",
        "add": [
         {
-         "t": "it may also suggest…",
+         "t": "Offer a second reading: ‘It may also suggest’.",
          "c": "green"
         }
        ]
@@ -803,15 +803,15 @@
        "say": "Hard sounds, like b, p, t, d, k, are called plosives. They hit. Repeated s sounds are sibilance. And long vowels slow a line right down.",
        "add": [
         {
-         "t": "plosives: b p t d k g",
+         "t": "Plosives: hard sounds like b, p, t, d, k",
          "c": "white"
         },
         {
-         "t": "sibilance: s, sh",
+         "t": "Sibilance: repeated s sounds",
          "c": "white"
         },
         {
-         "t": "long vowels: slow",
+         "t": "Long vowels slow a line down",
          "c": "white"
         }
        ]
@@ -820,7 +820,7 @@
        "say": "But here's the rule. Sound is never the point on its own. Always connect it to what's happening, how someone feels, or how things move.",
        "add": [
         {
-         "t": "sound → meaning, mood, movement",
+         "t": "Always link the sound to meaning, mood or movement",
          "c": "yellow"
         }
        ]
@@ -845,7 +845,7 @@
         {
          "mark": "hissed",
          "how": "circle",
-         "note": "blades on ice"
+         "note": "blades cutting ice"
         }
        ]
       },
@@ -855,7 +855,7 @@
         {
          "mark": "polished ice",
          "how": "underline",
-         "note": "the s runs on"
+         "note": "s sounds: gliding"
         }
        ]
       },
@@ -863,7 +863,7 @@
        "say": "But here's the surprising part. It isn't just the sounds. The poem's in blank verse, and the sentences keep running over the ends of the lines. So the whole thing races on, like the skaters, rarely stopping for breath.",
        "add": [
         {
-         "t": "run-on lines = speed",
+         "t": "Lines run on, so the poem races",
          "c": "green"
         }
        ]
@@ -888,7 +888,7 @@
         {
          "mark": "Tinkled",
          "how": "circle",
-         "note": "clipped t and k"
+         "note": "clipped t and k: brittle"
         }
        ]
       },
@@ -897,8 +897,8 @@
        "add": [
         {
          "chain": [
-          "loud and fast",
-          "soft and slow"
+          "The game: loud and fast",
+          "the evening: soft and slow"
          ]
         }
        ]
@@ -937,7 +937,7 @@
        "say": "That jingle makes the cruelty sound normal. It's like someone telling you something terrible in a sing-song voice. It's chilling. And that's exactly what Blake wants you to notice.",
        "add": [
         {
-         "t": "a cheerful sound + a dark subject",
+         "t": "A cheerful sound for a dark subject: chilling",
          "c": "peach"
         }
        ]
@@ -996,7 +996,7 @@
        "say": "So when you write it, name the letters, name the words, and give a precise effect.",
        "add": [
         {
-         "ok": "The clipped “t” and “k” in “Tinkled” make the ice sound brittle."
+         "ok": "The clipped ‘t’ and ‘k’ in ‘Tinkled’ make the ice sound brittle."
         }
        ]
       },
@@ -1021,7 +1021,7 @@
        "say": "Which sounds stand out, and what do they make the rain feel like? Pause the video if you want some more time.",
        "add": [
         {
-         "ask": "Which sounds? What effect?",
+         "ask": "Which sounds stand out? What do they make the rain feel like?",
          "secs": 10
         }
        ]
@@ -1032,7 +1032,7 @@
         {
          "mark": "beat, bit, battered",
          "how": "underline",
-         "note": "plosive b and t"
+         "note": "hard b and t: plosives"
         }
        ]
       },
@@ -1040,7 +1040,7 @@
        "say": "Each word lands like a blow. And three verbs in a row build the force of the storm. So the reader hears the rain as an attack, not a gentle shower. If you said alliteration and stopped, don't worry, that's exactly what the line tempts you to say. Now finish the job.",
        "add": [
         {
-         "ok": "each word lands like a blow: the rain attacks"
+         "ok": "Each word lands like a blow, so the rain attacks."
         }
        ]
       }
@@ -1054,9 +1054,9 @@
        "add": [
         {
          "chain": [
-          "the sound",
-          "how it feels",
-          "the meaning"
+          "The sound",
+          "how the line feels to say",
+          "what it has to do with the scene"
          ]
         }
        ]
@@ -1076,7 +1076,7 @@
        "say": "Read it aloud in your head, and notice where your mouth works hard or flows.",
        "add": [
         {
-         "t": "read it aloud in your head",
+         "t": "Read it aloud in your head.",
          "c": "white"
         }
        ]
@@ -1085,7 +1085,7 @@
        "say": "Name the sounds exactly. Which letters, in which words.",
        "add": [
         {
-         "t": "name the letters and the words",
+         "t": "Name the exact letters and words.",
          "c": "white"
         }
        ]
@@ -1094,7 +1094,7 @@
        "say": "Link the sound to meaning, and watch for clashes, like Blake's cheerful jingle about death.",
        "add": [
         {
-         "t": "sound + meaning, and clashes",
+         "t": "Link sound to meaning; notice clashes.",
          "c": "yellow"
         }
        ]
@@ -1103,7 +1103,7 @@
        "say": "And notice when the sound changes, like Wordsworth's noisy game fading into evening.",
        "add": [
         {
-         "t": "when the sound changes, say why",
+         "t": "When the sound changes, say why.",
          "c": "green"
         }
        ]
@@ -1167,11 +1167,11 @@
        "say": "Two words first. Form is the kind of poem it is. A sonnet, blank verse, free verse. Structure is how it's organised. Opening, development, turn, ending.",
        "add": [
         {
-         "t": "form: what kind of poem",
+         "t": "Form: what kind of poem it is",
          "c": "white"
         },
         {
-         "t": "structure: how it is shaped",
+         "t": "Structure: how it is organised",
          "c": "white"
         }
        ]
@@ -1180,7 +1180,7 @@
        "say": "Sonnet 18 is a Shakespearean sonnet. Fourteen lines. Three groups of four, called quatrains, and then a couplet, two rhyming lines at the end.",
        "add": [
         {
-         "t": "4 + 4 + 4 + 2",
+         "t": "Shakespearean sonnet: 4 + 4 + 4 + 2 lines",
          "c": "yellow"
         }
        ]
@@ -1208,7 +1208,7 @@
         {
          "mark": "lease",
          "how": "circle",
-         "note": "rented, with an end date"
+         "note": "rented, so it ends"
         }
        ]
       },
@@ -1216,7 +1216,7 @@
        "say": "Then the sun is sometimes too hot, sometimes dimmed. And the eighth line turns all that into a rule: every fair from fair sometime declines. Everything beautiful fades.",
        "add": [
         {
-         "t": "lines 1 to 8: beauty fades",
+         "t": "Lines 1 to 8: all beauty fades",
          "c": "peach"
         }
        ]
@@ -1244,7 +1244,7 @@
         {
          "mark": "But",
          "how": "circle",
-         "note": "the volta"
+         "note": "the volta, the turn"
         }
        ]
       },
@@ -1254,7 +1254,7 @@
         {
          "mark": "eternal summer",
          "how": "underline",
-         "note": "a paradox"
+         "note": "an impossible summer"
         }
        ]
       },
@@ -1273,9 +1273,9 @@
        "add": [
         {
          "chain": [
-          "time wins",
-          "the volta",
-          "poetry wins"
+          "Lines 1 to 8: time wins",
+          "line 9: the turn",
+          "the last six lines: poetry wins"
          ]
         }
        ]
@@ -1300,7 +1300,7 @@
        "say": "So when you write it, compare the two sides of the turn.",
        "add": [
         {
-         "ok": "At line 9, “But” turns loss into a confident promise."
+         "ok": "At line 9, ‘But’ turns loss into a confident promise."
         }
        ]
       }
@@ -1313,7 +1313,7 @@
        "say": "Structure isn't only sonnets. From The Prelude is one long, unbroken verse paragraph. No stanza breaks. Nowhere to rest.",
        "add": [
         {
-         "t": "no stanza breaks = no rest",
+         "t": "No stanza breaks: no rest, like the skating",
          "c": "white"
         }
        ]
@@ -1340,8 +1340,8 @@
         },
         {
          "chain": [
-          "Enough!",
-          "a question"
+          "It opens with ‘Enough!’",
+          "it ends with a question"
          ]
         }
        ]
@@ -1364,7 +1364,7 @@
        "say": "What does that last line do? Think about its length, and think about one little word. Pause the video if you want some more time.",
        "add": [
         {
-         "ask": "What does the last line do?",
+         "ask": "What does that short last line do?",
          "secs": 10
         }
        ]
@@ -1375,7 +1375,7 @@
         {
          "mark": "now",
          "how": "underline",
-         "note": "a full stop on the past"
+         "note": "the past is over"
         }
        ]
       },
@@ -1385,10 +1385,10 @@
         {
          "mark": "Their",
          "how": "circle",
-         "note": "not “our” any more"
+         "note": "no longer ‘our’"
         },
         {
-         "ok": "our → their: the speaker is shut out"
+         "ok": "‘our’ kitchen becomes ‘Their kitchen’: the speaker is shut out."
         }
        ]
       }
@@ -1423,7 +1423,7 @@
        "say": "Form is the kind of poem. Structure is its journey. Only mention either if you can say what it does.",
        "add": [
         {
-         "t": "form and structure: what do they do?",
+         "t": "Form and structure: say what they do.",
          "c": "white"
         }
        ]
@@ -1432,7 +1432,7 @@
        "say": "Find the turn. Look for But, Yet, So, a new voice or a new tense.",
        "add": [
         {
-         "t": "find the turn",
+         "t": "Find the turn: But, Yet, So, a new voice or tense.",
          "c": "yellow"
         }
        ]
@@ -1441,7 +1441,7 @@
        "say": "Compare both sides of it. What does the speaker believe before, and after?",
        "add": [
         {
-         "t": "before the turn, after the turn",
+         "t": "Compare what the speaker believes before and after.",
          "c": "white"
         }
        ]
@@ -1450,7 +1450,7 @@
        "say": "And always write about the ending.",
        "add": [
         {
-         "t": "the ending: confirm, reverse, complicate",
+         "t": "Does the ending confirm, reverse or complicate?",
          "c": "green"
         }
        ]
@@ -1525,7 +1525,7 @@
         {
          "mark": "How",
          "how": "circle",
-         "note": "methods"
+         "note": "asks about methods"
         }
        ]
       },
@@ -1535,7 +1535,7 @@
         {
          "mark": "vividly",
          "how": "underline",
-         "note": "the effect on the reader"
+         "note": "the effect on you"
         }
        ]
       },
@@ -1545,7 +1545,7 @@
         {
          "mark": "suffering of the child",
          "how": "box",
-         "note": "the focus"
+         "note": "the focus, every paragraph"
         }
        ]
       },
@@ -1572,15 +1572,15 @@
        "say": "Then split the poem into two to four movements, and pick one or two short quotations from each. Next to each one, a few words on the method and the effect.",
        "add": [
         {
-         "t": "movements",
+         "t": "Split the poem into 2 to 4 movements",
          "c": "white"
         },
         {
-         "t": "short quotations",
+         "t": "Pick short quotations from each",
          "c": "white"
         },
         {
-         "t": "method and effect",
+         "t": "Note the method and effect beside each",
          "c": "white"
         }
        ]
@@ -1589,7 +1589,7 @@
        "say": "And mark the turn and the ending. You have to write about both.",
        "add": [
         {
-         "t": "the turn and the ending",
+         "t": "Mark the turn and the ending",
          "c": "yellow"
         }
        ]
@@ -1612,7 +1612,7 @@
        "say": "Start with a point that answers the question. Blake first shows the child as something less than human. Then the evidence, embedded in your sentence. He's a little black thing among the snow.",
        "add": [
         {
-         "t": "point, then evidence",
+         "t": "Point that answers the question, then evidence",
          "c": "yellow"
         }
        ]
@@ -1641,7 +1641,7 @@
        "say": "Then develop it. It may also suggest his innocence has been blackened. And link back. So the reader is shocked into seeing what work has done to him.",
        "add": [
         {
-         "t": "develop, then link back",
+         "t": "Develop it, then link back to the question",
          "c": "green"
         }
        ]
@@ -1669,7 +1669,7 @@
        "say": "So when you write it, make every sentence explain how or why.",
        "add": [
         {
-         "ok": "The neat rhyme of “say” and “pray” makes the parents’ neglect sound routine."
+         "ok": "The neat rhyme of ‘say’ and ‘pray’ makes the parents’ neglect sound routine."
         }
        ]
       }
@@ -1729,7 +1729,7 @@
        "say": "Pause the video if you want some more time.",
        "add": [
         {
-         "ask": "Which is the best opening, and why?",
+         "ask": "Which is the best opening, A, B or C? Why?",
          "secs": 10
         }
        ]
@@ -1738,7 +1738,7 @@
        "say": "Alright. It's C. It states an argument, and it answers the question straight away.",
        "add": [
         {
-         "ok": "C: it is an argument"
+         "ok": "C: it states an argument and answers the question."
         }
        ]
       },
@@ -1754,7 +1754,7 @@
        "say": "And here's a tip. In Paper 1, you've got about forty-five minutes for each response, including the planning. So five minutes to plan, then write.",
        "add": [
         {
-         "t": "about 45 minutes each",
+         "t": "Paper 1: about 45 minutes per answer, planning included",
          "c": "yellow"
         }
        ]
@@ -1777,7 +1777,7 @@
        "say": "Read the question. How means methods, vividly means effect, and the focus goes in every topic sentence.",
        "add": [
         {
-         "t": "how · vividly · the focus",
+         "t": "‘How’: methods. ‘Vividly’: effect. The focus in every topic sentence.",
          "c": "white"
         }
        ]
@@ -1786,7 +1786,7 @@
        "say": "Plan for five minutes. An argument, the movements, short quotations.",
        "add": [
         {
-         "t": "plan: argument and movements",
+         "t": "Plan for 5 minutes: argument, movements, quotations.",
          "c": "white"
         }
        ]
@@ -1795,7 +1795,7 @@
        "say": "Write paragraphs that explain how and why. Point, evidence, analysis, then develop and link.",
        "add": [
         {
-         "t": "explain, never retell",
+         "t": "Explain how and why; never retell.",
          "c": "yellow"
         }
        ]
@@ -1804,7 +1804,7 @@
        "say": "And move through the whole poem, right to the ending.",
        "add": [
         {
-         "t": "the whole poem, including the ending",
+         "t": "Cover the whole poem, right to the ending.",
          "c": "green"
         }
        ]

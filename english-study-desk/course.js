@@ -3,7 +3,7 @@
    Lesson content: course/<topic>.json (lessons) and course/poems-<set>.json (poem overlays on poem-notes/ and poem-quiz/).
    Progress: localStorage "lit-course" {done:{id:at}, best:{id:score}, draft:{id:text}, seen:{id:at}}. */
 const LitCourse = (() => {
-  const V = 2;
+  const V = 3;
   const STAGES = [
     { id: "poetry", name: "Poetry", paper: "Paper 1", dot: "#1e8a4f", blurb: "Songs of Ourselves, poem by poem, and how to write about poetry.", topics: ["v1", "v2", "v3", "pskills"] },
     { id: "prose", name: "Prose", paper: "Paper 1", dot: "#2f7fc4", blurb: "Hullabaloo in the Guava Orchard chapter by chapter and part by part, then characters, themes and exam technique.", topics: ["hbc", "hb", "hbs", "prskills"] },

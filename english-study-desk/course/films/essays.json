@@ -17,24 +17,24 @@
             { "say": "Right, the commonest reason answers get stuck in the lower levels? Narrative. Explaining what happens. Have a look at this.", "add": [{ "x": "The speaker compares the person to a summer's day." }] },
             { "say": "The examiner has read the poem. Telling them what happens is a bit like explaining a film's plot to the person who directed it. What they don't know is what you think." },
             { "say": "So now look at this version.", "add": [{ "ok": "Shakespeare sets up a comparison only to show that summer is not good enough for the beloved." }] },
-            { "say": "That's a claim. It's about what the writer is doing, and why. And here's the rule I want you to remember. Every sentence should either make a claim, give evidence for it, or explain how the evidence proves it.", "add": [{ "t": "Claim, evidence, explain", "c": "green" }] }
+            { "say": "That's a claim. It's about what the writer is doing, and why. And here's the rule I want you to remember. Every sentence should either make a claim, give evidence for it, or explain how the evidence proves it.", "add": [{ "t": "Every sentence: a claim, evidence, or explanation", "c": "green" }] }
           ]
         },
         {
           "label": "Question to claim",
           "beats": [
-            { "say": "OK, so how do you get your claim? Start with the question. Underline the focus, what it's about, and the instruction, how it wants you to discuss it.", "add": [{ "t": "Explore the ways in which Shakespeare makes Sonnet 18 such a confident love poem.", "c": "white" }] },
-            { "say": "Here the focus is confident. And explore the ways means look at several methods, and more than one reading. If it said to what extent, you'd take a position and test it. Largely, but.", "add": [{ "t": "Focus: confident", "c": "yellow" }, { "t": "Explore the ways: several methods, more than one reading", "c": "yellow" }] },
-            { "say": "Then, before you plan anything, write a one-sentence answer. That's your thesis. The claim the whole essay will prove. Something like this.", "add": [{ "ok": "Shakespeare's confidence grows: he begins by weighing the beloved against summer and ends by claiming his verse can defeat time and death." }] }
+            { "say": "OK, so how do you get your claim? Start with the question. Underline the focus, what it's about, and the instruction, how it wants you to discuss it.", "add": [{ "t": "Question: Explore the ways in which Shakespeare makes Sonnet 18 such a confident love poem.", "c": "white" }] },
+            { "say": "Here the focus is confident. And explore the ways means look at several methods, and more than one reading. If it said to what extent, you'd take a position and test it. Largely, but.", "add": [{ "t": "The focus word: ‘confident’", "c": "yellow" }, { "t": "‘Explore the ways’: several methods, more than one reading", "c": "yellow" }] },
+            { "say": "Then, before you plan anything, write a one-sentence answer. That's your thesis. The claim the whole essay will prove. Something like this.", "add": [{ "ok": "Thesis: Shakespeare’s confidence grows, from weighing the beloved against summer to claiming his verse can defeat time and death." }] }
           ]
         },
         {
           "label": "Sonnet 18",
           "beats": [
             { "say": "Now let's prove it. Have a look at the opening line.", "add": [{ "q": "Shall I compare thee to a summer’s day?", "ref": "Sonnet 18" }] },
-            { "say": "It's a question. It sounds playful, like he's testing an idea. But he's already sure of the answer.", "add": [{ "mark": "compare", "how": "circle", "note": "testing a comparison" }] },
+            { "say": "It's a question. It sounds playful, like he's testing an idea. But he's already sure of the answer.", "add": [{ "mark": "compare", "how": "circle", "note": "testing an idea" }] },
             { "say": "Then he lists everything wrong with summer.", "add": [{ "q": "Rough winds do shake the darling buds of May,", "ref": "Sonnet 18" }] },
-            { "say": "Rough winds. Summer's beauty is fragile, it gets shaken about. And then, every fair from fair sometime declines. All beauty fades. So now you're expecting the beloved to fade too.", "add": [{ "mark": "Rough winds", "how": "underline", "note": "summer is fragile" }] }
+            { "say": "Rough winds. Summer's beauty is fragile, it gets shaken about. And then, every fair from fair sometime declines. All beauty fades. So now you're expecting the beloved to fade too.", "add": [{ "mark": "Rough winds", "how": "underline", "note": "summer’s beauty is fragile" }] }
           ]
         },
         {
@@ -42,26 +42,26 @@
           "beats": [
             { "say": "But here's the surprising part.", "add": [{ "q": "But thy eternal summer shall not fade", "ref": "Sonnet 18" }] },
             { "say": "One word, But, flips the whole poem. All that fading you were expecting? Cancelled.", "add": [{ "mark": "But", "how": "box" }] },
-            { "say": "And eternal lifts the beloved right out of the seasons the first eight lines described. They get a summer that can't end.", "add": [{ "mark": "eternal", "how": "underline", "note": "lifted out of the seasons" }] },
+            { "say": "And eternal lifts the beloved right out of the seasons the first eight lines described. They get a summer that can't end.", "add": [{ "mark": "eternal", "how": "underline", "note": "beyond the seasons" }] },
             { "say": "Then he goes even further.", "add": [{ "q": "Nor shall Death brag", "ref": "Sonnet 18" }] },
-            { "say": "Death is personified as a show-off, someone who'd love to boast about his victory. And he's not allowed to. It's like a rival who loses the match and can't even post about it. The speaker sounds almost triumphant.", "add": [{ "mark": "brag", "how": "circle", "note": "Death as a boaster" }] }
+            { "say": "Death is personified as a show-off, someone who'd love to boast about his victory. And he's not allowed to. It's like a rival who loses the match and can't even post about it. The speaker sounds almost triumphant.", "add": [{ "mark": "brag", "how": "circle", "note": "Death, a boaster, silenced" }] }
           ]
         },
         {
           "label": "Building a paragraph",
           "beats": [
-            { "say": "OK, so let's write that down as a paragraph. Point, a claim in your own words. Evidence, a short quotation inside your sentence. Analysis, zoom in on a word.", "add": [{ "t": "Point", "c": "white" }, { "t": "Evidence", "c": "white" }, { "t": "Analysis", "c": "white" }] },
-            { "say": "Then two more that people forget. Development, a second detail or another reading. And link, how this paragraph moves your argument on.", "add": [{ "t": "Development", "c": "yellow" }, { "t": "Link", "c": "yellow" }] },
-            { "say": "Now, the most common mistake? Repeating the same point in every paragraph with a new quotation. It's like a treadmill. Lots of effort, but you never get anywhere.", "add": [{ "x": "Summer fades but the beloved doesn't. Then again, with the next quotation." }] },
-            { "say": "So when you write it, give each paragraph a new step. Qualify it, the speaker sounds confident, yet. Or offer another reading, this could also suggest. And here's a check. Read the first and last sentence of a paragraph together. The last should say more than the first.", "add": [{ "ok": "Each paragraph takes a new step: qualify, offer another reading, trace a change." }] }
+            { "say": "OK, so let's write that down as a paragraph. Point, a claim in your own words. Evidence, a short quotation inside your sentence. Analysis, zoom in on a word.", "add": [{ "t": "Point: your claim, in your own words", "c": "white" }, { "t": "Evidence: a short quotation in your sentence", "c": "white" }, { "t": "Analysis: zoom in on one word", "c": "white" }] },
+            { "say": "Then two more that people forget. Development, a second detail or another reading. And link, how this paragraph moves your argument on.", "add": [{ "t": "Development: another detail or another reading", "c": "yellow" }, { "t": "Link: how this moves your argument on", "c": "yellow" }] },
+            { "say": "Now, the most common mistake? Repeating the same point in every paragraph with a new quotation. It's like a treadmill. Lots of effort, but you never get anywhere.", "add": [{ "x": "Paragraph 3: Again, this shows that summer fades but the beloved does not." }] },
+            { "say": "So when you write it, give each paragraph a new step. Qualify it, the speaker sounds confident, yet. Or offer another reading, this could also suggest. And here's a check. Read the first and last sentence of a paragraph together. The last should say more than the first.", "add": [{ "ok": "Each paragraph takes a new step: qualify, offer another reading, or trace a change." }] }
           ]
         },
         {
           "label": "Your turn",
           "beats": [
             { "say": "Okay, your turn. Here's the start of the final couplet. It's saying the beloved will live as long as this.", "add": [{ "q": "So long as men can breathe or eyes can see,", "ref": "Sonnet 18" }] },
-            { "say": "Is this ending moving, boastful, or both? Try one sentence of judgement, with a reason. Pause the video if you want some more time.", "add": [{ "ask": "Moving, boastful, or both? One sentence, with a reason.", "secs": 12 }] },
-            { "say": "Alright. Here's one way. The beloved lives as long as eyes can see, which means as long as people read this poem.", "add": [{ "mark": "eyes can see", "how": "underline", "note": "as long as the poem is read" }] },
+            { "say": "Is this ending moving, boastful, or both? Try one sentence of judgement, with a reason. Pause the video if you want some more time.", "add": [{ "ask": "Is this ending moving, boastful, or both? Give one reason.", "secs": 12 }] },
+            { "say": "Alright. Here's one way. The beloved lives as long as eyes can see, which means as long as people read this poem.", "add": [{ "mark": "eyes can see", "how": "underline", "note": "while people read it" }] },
             { "say": "So I find it moving, and a little boastful, because the poem ends up praising its own power to last. That's personal response. Not I liked it. Your judgement, backed by the words. And if you just wrote I liked it, don't worry, loads of people do. Just add because, and point at a word." }
           ]
         },
@@ -69,15 +69,15 @@
           "label": "Exam tip",
           "beats": [
             { "say": "And here's a tip. In the exam, don't open with general background. Open with your thesis. Straight in.", "add": [{ "x": "Shakespeare was a famous writer who wrote many sonnets." }] },
-            { "say": "And show your judgement all the way through, not stuck on at the end. Words like I find, strikingly, most striking is. They show you weighing the evidence, and that's what wins the mark for personal response.", "add": [{ "t": "I find, strikingly, most striking is", "c": "green" }] }
+            { "say": "And show your judgement all the way through, not stuck on at the end. Words like I find, strikingly, most striking is. They show you weighing the evidence, and that's what wins the mark for personal response.", "add": [{ "t": "Show your judgement: ‘I find’, ‘strikingly’, ‘most striking is’", "c": "green" }] }
           ]
         },
         {
           "label": "What you know now",
           "beats": [
-            { "say": "OK, let's put it all together. Argue, don't retell. The examiner knows the plot.", "add": [{ "t": "Argue, don't retell", "c": "white" }] },
-            { "say": "Turn the question into a one-sentence thesis before you plan.", "add": [{ "t": "One-sentence thesis first", "c": "white" }] },
-            { "say": "Each paragraph takes a new step. And judge as you go, with reasons.", "add": [{ "t": "A new step each paragraph", "c": "white" }, { "t": "Judge as you go", "c": "green" }] }
+            { "say": "OK, let's put it all together. Argue, don't retell. The examiner knows the plot.", "add": [{ "t": "Argue; don’t retell the plot.", "c": "white" }] },
+            { "say": "Turn the question into a one-sentence thesis before you plan.", "add": [{ "t": "Write a one-sentence thesis before you plan.", "c": "white" }] },
+            { "say": "Each paragraph takes a new step. And judge as you go, with reasons.", "add": [{ "t": "Each paragraph takes a new step.", "c": "white" }, { "t": "Judge as you go, and give reasons.", "c": "green" }] }
           ]
         },
         {
@@ -102,9 +102,9 @@
         {
           "label": "The shape",
           "beats": [
-            { "say": "Right, in about forty-five minutes you've got room for three parts. A short introduction, two or three sentences, that answers the question.", "add": [{ "t": "Introduction: 2 to 3 sentences", "c": "white" }] },
-            { "say": "Then three or four body paragraphs. Each one takes a step in the argument, with close reference and analysis.", "add": [{ "t": "Body: 3 or 4 paragraphs", "c": "yellow" }] },
-            { "say": "And a short conclusion. It's a bit like a sandwich. The bread holds it together, but nobody buys a sandwich for the bread. The body paragraphs earn most of the marks, so keep the ends short and sharp.", "add": [{ "t": "Conclusion: 2 to 3 sentences", "c": "white" }] }
+            { "say": "Right, in about forty-five minutes you've got room for three parts. A short introduction, two or three sentences, that answers the question.", "add": [{ "t": "Introduction: 2 or 3 sentences that answer the question", "c": "white" }] },
+            { "say": "Then three or four body paragraphs. Each one takes a step in the argument, with close reference and analysis.", "add": [{ "t": "Body: 3 or 4 paragraphs, each a step in the argument", "c": "yellow" }] },
+            { "say": "And a short conclusion. It's a bit like a sandwich. The bread holds it together, but nobody buys a sandwich for the bread. The body paragraphs earn most of the marks, so keep the ends short and sharp.", "add": [{ "t": "Conclusion: 2 or 3 short, sharp sentences", "c": "white" }] }
           ]
         },
         {
@@ -123,7 +123,7 @@
             { "say": "Then she answers it with a matching phrase.", "add": [{ "q": "A virgin state is crowned with much content;", "ref": "A Married State" }] },
             { "say": "The same word, state, sets the two lives side by side. But crowned gives the single woman a kind of royal dignity that the wife doesn't get.", "add": [{ "mark": "crowned", "how": "circle", "note": "royal dignity" }] },
             { "say": "And then a list of freedoms, starting here.", "add": [{ "q": "No blustering husbands to create your fears;", "ref": "A Married State" }] },
-            { "say": "Blustering. Loud, bullying. Marriage as a source of fear, not comfort. And the heroic couplets click each point shut, so the argument sounds settled.", "add": [{ "mark": "blustering", "how": "underline", "note": "loud, bullying" }] }
+            { "say": "Blustering. Loud, bullying. Marriage as a source of fear, not comfort. And the heroic couplets click each point shut, so the argument sounds settled.", "add": [{ "mark": "blustering", "how": "underline", "note": "loud and bullying" }] }
           ]
         },
         {
@@ -131,15 +131,15 @@
           "beats": [
             { "say": "Right, now for the big idea in this lesson. Give each paragraph a different job. Organise by ideas, not by technique.", "add": [{ "x": "Paragraph 1: imagery. Paragraph 2: rhyme. Paragraph 3: alliteration." }] },
             { "say": "That plan is a tour of the techniques, and it never adds up to an argument. So when you plan, use ideas, and bring the methods in as evidence.", "add": [{ "ok": "Paragraph 1: the miseries of marriage. Paragraph 2: the freedoms of the single life. Paragraph 3: the teasing advice." }] },
-            { "say": "Useful jobs are, set up a first impression, complicate it, trace a change, look at the form, and the effect of the ending. And link them with words that show the argument moving. However. By the end. More disturbingly.", "add": [{ "t": "however, by the end, in contrast", "c": "green" }] }
+            { "say": "Useful jobs are, set up a first impression, complicate it, trace a change, look at the form, and the effect of the ending. And link them with words that show the argument moving. However. By the end. More disturbingly.", "add": [{ "t": "Link words: however, by the end, more disturbingly", "c": "green" }] }
           ]
         },
         {
           "label": "Your turn",
           "beats": [
-            { "say": "Okay, your turn. There are two good orders. Through the text, from beginning to end, or by idea, pulling evidence from all over.", "add": [{ "t": "Through the text", "c": "white" }, { "t": "By idea", "c": "white" }] },
-            { "say": "Which would you choose for A Married State, and why? Pause the video if you want some more time.", "add": [{ "ask": "Through the text, or by idea? Why?", "secs": 10 }] },
-            { "say": "Alright. Through the text works really well here, because the poem is itself built as an argument in three movements. Marriage, then the single life, then the direct advice to Madam.", "add": [{ "chain": ["marriage", "the single life", "advice to Madam"] }] },
+            { "say": "Okay, your turn. There are two good orders. Through the text, from beginning to end, or by idea, pulling evidence from all over.", "add": [{ "t": "Order 1: through the text, start to finish", "c": "white" }, { "t": "Order 2: by idea, evidence from anywhere", "c": "white" }] },
+            { "say": "Which would you choose for A Married State, and why? Pause the video if you want some more time.", "add": [{ "ask": "Which order suits A Married State, and why?", "secs": 10 }] },
+            { "say": "Alright. Through the text works really well here, because the poem is itself built as an argument in three movements. Marriage, then the single life, then the direct advice to Madam.", "add": [{ "chain": ["Marriage", "then the single life", "then advice to Madam"] }] },
             { "say": "So following the poem follows the argument. By idea is better for whole-text essays, where evidence comes from across a novel or a play. Either way, each paragraph still has to make a point, not just cover the next few lines." }
           ]
         },
@@ -147,17 +147,17 @@
           "label": "Conclusions",
           "beats": [
             { "say": "Last part. A conclusion shouldn't just repeat the introduction. It says what your analysis has shown, more precisely. Have a look at the ending of the poem.", "add": [{ "q": "Suppress wild nature if she dare rebel.", "ref": "A Married State" }] },
-            { "say": "Suppress. That admits the single life takes effort. Natural desire has to be held down.", "add": [{ "mark": "Suppress", "how": "circle", "note": "it takes effort" }] },
+            { "say": "Suppress. That admits the single life takes effort. Natural desire has to be held down.", "add": [{ "mark": "Suppress", "how": "circle", "note": "staying single takes effort" }] },
             { "say": "So a sharp conclusion might say the poem ends up more playful than solemn, a joke shared with the reader. That adds something. And don't bring in a brand new point at the end. If it mattered, it needed a paragraph." },
-            { "say": "And here's a tip. In the exam, if it's a passage question, split the passage into three parts in your plan, and make sure you've got a point on the last part. Running out before the ending is one of the easiest ways to lose marks.", "add": [{ "t": "Passage: beginning, middle, end", "c": "green" }] }
+            { "say": "And here's a tip. In the exam, if it's a passage question, split the passage into three parts in your plan, and make sure you've got a point on the last part. Running out before the ending is one of the easiest ways to lose marks.", "add": [{ "t": "Passage question: plan three parts, and cover the last", "c": "green" }] }
           ]
         },
         {
           "label": "What you know now",
           "beats": [
-            { "say": "OK, let's put it all together. A short introduction that answers the question and previews the route.", "add": [{ "t": "Intro: answer and route", "c": "white" }] },
-            { "say": "Three or four body paragraphs, each with a different job, organised by ideas.", "add": [{ "t": "Paragraphs by ideas", "c": "white" }] },
-            { "say": "Choose your order, through the text or by idea. And a conclusion that says something sharper, not something new.", "add": [{ "t": "Through the text or by idea", "c": "white" }, { "t": "Conclusion: sharper, not new", "c": "green" }] }
+            { "say": "OK, let's put it all together. A short introduction that answers the question and previews the route.", "add": [{ "t": "Introduction: answer the question, preview the route", "c": "white" }] },
+            { "say": "Three or four body paragraphs, each with a different job, organised by ideas.", "add": [{ "t": "Body: each paragraph a new job, by idea", "c": "white" }] },
+            { "say": "Choose your order, through the text or by idea. And a conclusion that says something sharper, not something new.", "add": [{ "t": "Order: through the text, or by idea", "c": "white" }, { "t": "Conclusion: say something sharper, not new", "c": "green" }] }
           ]
         },
         {
@@ -183,16 +183,16 @@
           "label": "Short is strong",
           "beats": [
             { "say": "Right, here's the first rule. Usually one to six words is enough. Have a look at the opening of the poem. And yes, it really is printed with that capital O.", "add": [{ "q": "LOve in Phantastique Triumph sat,", "ref": "opening line" }] },
-            { "say": "You don't need the whole stanza. You need one word. Triumph. Love is a conqueror, sitting there enjoying his victory.", "add": [{ "mark": "Triumph", "how": "circle", "note": "a conqueror" }] },
-            { "say": "Now, the most common mistake? Copying out loads of lines, then making a general comment.", "add": [{ "x": "Copying a whole stanza, then: this shows love is cruel." }] },
-            { "say": "The words that matter get lost in the pile. So when you write it, choose the shortest quotation that holds the word you want to talk about.", "add": [{ "ok": "Behn's Love sits in Phantastique Triumph, like a conqueror enjoying his victory." }] }
+            { "say": "You don't need the whole stanza. You need one word. Triumph. Love is a conqueror, sitting there enjoying his victory.", "add": [{ "mark": "Triumph", "how": "circle", "note": "Love as a conqueror" }] },
+            { "say": "Now, the most common mistake? Copying out loads of lines, then making a general comment.", "add": [{ "x": "A whole stanza copied out, then: This shows love is cruel." }] },
+            { "say": "The words that matter get lost in the pile. So when you write it, choose the shortest quotation that holds the word you want to talk about.", "add": [{ "ok": "Behn’s Love sits in ‘Phantastique Triumph’, like a conqueror enjoying his victory." }] }
           ]
         },
         {
           "label": "Embedding",
           "beats": [
-            { "say": "OK, next. Embedding. An embedded quotation fits into the grammar of your own sentence, so your argument keeps moving. Here's one that isn't.", "add": [{ "x": "Love took fire from the beloved. From thy bright Eyes he took his fires. This shows the beloved is powerful." }] },
-            { "say": "See how it stops and starts? The quotation is just dropped in, all on its own. Now this.", "add": [{ "ok": "Love takes his fires from the beloved's bright Eyes, so the beloved's beauty becomes a weapon." }] },
+            { "say": "OK, next. Embedding. An embedded quotation fits into the grammar of your own sentence, so your argument keeps moving. Here's one that isn't.", "add": [{ "x": "Love took fire from the beloved. ‘From thy bright Eyes he took his fires.’ This shows the beloved is powerful." }] },
+            { "say": "See how it stops and starts? The quotation is just dropped in, all on its own. Now this.", "add": [{ "ok": "Love takes his fires from the beloved’s ‘bright Eyes’, so the beloved’s beauty becomes a weapon." }] },
             { "say": "It's a bit like a jigsaw piece. If it fits, it clicks in and you don't notice the join. And if a quotation won't fit your sentence, quote less of it. Keep the key words, and say the rest in your own words." }
           ]
         },
@@ -201,8 +201,8 @@
           "beats": [
             { "say": "Right, now for the big idea in this lesson. The marks for language come from what you say about particular words. So pick a word inside your quotation, and zoom in.", "add": [{ "q": "From me he took his sighs and tears,", "ref": "Song: Love Armed" }] },
             { "say": "Took. Here's the surprising part. That verb keeps coming back through the poem. Love takes and takes, so he becomes a thief who strips each lover.", "add": [{ "mark": "took", "how": "circle", "note": "Love as a thief" }] },
-            { "say": "And what does he take from the speaker? Sighs and tears. Weakness and grief. The speaker is handing Love the very things that will hurt them.", "add": [{ "mark": "sighs and tears", "how": "underline", "note": "weakness, grief" }] },
-            { "say": "So that's four steps. Quote the phrase. Name the word or method if it helps. Explain its effect. And link it to the question.", "add": [{ "chain": ["quote", "zoom on a word", "effect", "link to the question"] }] }
+            { "say": "And what does he take from the speaker? Sighs and tears. Weakness and grief. The speaker is handing Love the very things that will hurt them.", "add": [{ "mark": "sighs and tears", "how": "underline", "note": "weakness and grief" }] },
+            { "say": "So that's four steps. Quote the phrase. Name the word or method if it helps. Explain its effect. And link it to the question.", "add": [{ "chain": ["Quote a short phrase", "zoom in on one word", "explain its effect", "link it to the question"] }] }
           ]
         },
         {
@@ -210,7 +210,7 @@
           "beats": [
             { "say": "Okay, your turn. This is the turn of the poem.", "add": [{ "q": "Thus thou, and I, the God have arm'd,", "ref": "Song: Love Armed" }] },
             { "say": "Which words would you zoom in on, and what do they show about who's to blame? Pause the video if you want some more time.", "add": [{ "ask": "Which words would you zoom in on? Who is to blame?", "secs": 10 }] },
-            { "say": "Alright. I'd go for thou, and I. They sit side by side, so it sounds like the blame is shared equally. Both lovers armed the God.", "add": [{ "mark": "thou, and I", "how": "underline", "note": "shared blame" }] },
+            { "say": "Alright. I'd go for thou, and I. They sit side by side, so it sounds like the blame is shared equally. Both lovers armed the God.", "add": [{ "mark": "thou, and I", "how": "underline", "note": "blame shared equally" }] },
             { "say": "But the final lines reveal that only the speaker's heart is wounded. The beloved stays free. Shared blame, unequal suffering. That's the unfairness. And if you picked arm'd, that's a good word too. It turns love into a weapon. Just make sure you say what it does." }
           ]
         },
@@ -218,24 +218,24 @@
           "label": "Close reference",
           "beats": [
             { "say": "Now, you don't have to quote everything. Close reference means pointing precisely at a moment, in your own words. It counts as evidence when it's specific.", "add": [{ "x": "Later in the poem it gets sad." }] },
-            { "say": "That's too vague. Which bit? Sad how? So point exactly.", "add": [{ "ok": "In the final lines the speaker reveals that only their own heart is wounded, while the beloved's stays free." }] },
+            { "say": "That's too vague. Which bit? Sad how? So point exactly.", "add": [{ "ok": "In the final lines the speaker reveals that only their own heart is wounded, while the beloved’s stays free." }] },
             { "say": "And this really matters if you're not sure of the exact words. Copy quotations exactly, spelling and all. If you're not sure, don't guess. Use close reference instead. A precise reference in your own words beats a misquotation every time." }
           ]
         },
         {
           "label": "Exam tip",
           "beats": [
-            { "say": "And here's a tip. On a closed text paper, you won't have the book. So learn six to ten short quotations per text or poem, chosen because they fit lots of questions. And learn them exactly.", "add": [{ "t": "Closed text: learn 6 to 10 short quotations", "c": "white" }] },
-            { "say": "On an open text paper, you can find the words, so the bar is higher. Precise choices, detailed analysis, and no time wasted copying long extracts. Check with your school which papers you're taking.", "add": [{ "t": "Open text: choose precisely", "c": "white" }] },
-            { "say": "And when you learn a quotation, learn one thing to say about a single word in it. Then it's ready to use, like a phone that's already charged.", "add": [{ "t": "One word, one thing to say", "c": "green" }] }
+            { "say": "And here's a tip. On a closed text paper, you won't have the book. So learn six to ten short quotations per text or poem, chosen because they fit lots of questions. And learn them exactly.", "add": [{ "t": "Closed text: learn 6 to 10 short quotations exactly", "c": "white" }] },
+            { "say": "On an open text paper, you can find the words, so the bar is higher. Precise choices, detailed analysis, and no time wasted copying long extracts. Check with your school which papers you're taking.", "add": [{ "t": "Open text: the book is there, so choose precisely", "c": "white" }] },
+            { "say": "And when you learn a quotation, learn one thing to say about a single word in it. Then it's ready to use, like a phone that's already charged.", "add": [{ "t": "For each quotation, learn one thing about one word", "c": "green" }] }
           ]
         },
         {
           "label": "What you know now",
           "beats": [
-            { "say": "OK, let's put it all together. Short is strong. One to six words.", "add": [{ "t": "Short is strong", "c": "white" }] },
-            { "say": "Embed it, so it fits your sentence.", "add": [{ "t": "Embed it", "c": "white" }] },
-            { "say": "Zoom in on one word and explain its effect. And if you're unsure of the words, use close reference instead.", "add": [{ "t": "Zoom in on a word", "c": "white" }, { "t": "Unsure? Close reference", "c": "green" }] }
+            { "say": "OK, let's put it all together. Short is strong. One to six words.", "add": [{ "t": "Keep quotations short: one to six words.", "c": "white" }] },
+            { "say": "Embed it, so it fits your sentence.", "add": [{ "t": "Embed them in your own sentence.", "c": "white" }] },
+            { "say": "Zoom in on one word and explain its effect. And if you're unsure of the words, use close reference instead.", "add": [{ "t": "Zoom in on one word and explain its effect.", "c": "white" }, { "t": "Unsure of the words? Use close reference.", "c": "green" }] }
           ]
         },
         {
@@ -260,26 +260,26 @@
         {
           "label": "What context is for",
           "beats": [
-            { "say": "Right, here's the thing people don't expect. In this exam, context has no separate mark. The marks go to knowing the text, understanding it deeply, analysing the methods, and your personal response.", "add": [{ "t": "No separate mark for context", "c": "yellow" }] },
-            { "say": "So context only helps when it deepens your reading of the words on the page. It's a bit like salt. A pinch makes the food better. Nobody wants a plate of salt.", "add": [{ "x": "A paragraph on Blake's life before mentioning the poem." }] },
-            { "say": "So when you write it, use context in one sentence, attached to a quotation, to explain why the words matter.", "add": [{ "ok": "One sentence of context, attached to a quotation." }] }
+            { "say": "Right, here's the thing people don't expect. In this exam, context has no separate mark. The marks go to knowing the text, understanding it deeply, analysing the methods, and your personal response.", "add": [{ "t": "Context has no separate mark.", "c": "yellow" }] },
+            { "say": "So context only helps when it deepens your reading of the words on the page. It's a bit like salt. A pinch makes the food better. Nobody wants a plate of salt.", "add": [{ "x": "William Blake was a London poet, painter and engraver, born in 1757..." }] },
+            { "say": "So when you write it, use context in one sentence, attached to a quotation, to explain why the words matter.", "add": [{ "ok": "Use one sentence of context, attached to a quotation." }] }
           ]
         },
         {
           "label": "The Chimney-Sweeper",
           "beats": [
             { "say": "OK, have a look at the opening line.", "add": [{ "q": "A little black thing among the snow,", "ref": "opening line" }] },
-            { "say": "Thing. That word is shocking. It's a child, and he's called a thing.", "add": [{ "mark": "thing", "how": "circle", "note": "a child turned into an object" }] },
-            { "say": "And black among the snow. A tiny dark shape on all that white. He stands out, but nobody seems to notice him.", "add": [{ "mark": "black", "how": "underline", "note": "sooty, against the white" }] },
-            { "say": "Now here's where context earns its place. Small boys were sold or apprenticed to climb inside chimneys. An Act in seventeen eighty-eight set a minimum age of eight, but it was poorly enforced. So this little black thing is a real victim of his society.", "add": [{ "chain": ["thing", "suggests", "labour has made a child an object"] }] }
+            { "say": "Thing. That word is shocking. It's a child, and he's called a thing.", "add": [{ "mark": "thing", "how": "circle", "note": "a child made an object" }] },
+            { "say": "And black among the snow. A tiny dark shape on all that white. He stands out, but nobody seems to notice him.", "add": [{ "mark": "black", "how": "underline", "note": "soot on white snow" }] },
+            { "say": "Now here's where context earns its place. Small boys were sold or apprenticed to climb inside chimneys. An Act in seventeen eighty-eight set a minimum age of eight, but it was poorly enforced. So this little black thing is a real victim of his society.", "add": [{ "chain": ["Small boys were sold to climb chimneys", "so the ‘little black thing’", "is a real victim of his society"] }] }
           ]
         },
         {
           "label": "Weaving it in",
           "beats": [
             { "say": "So where does context go? Inside your analysis. Not in a separate paragraph. Have a look at this.", "add": [{ "q": "They clothed me in the clothes of death,", "ref": "The Chimney-Sweeper" }] },
-            { "say": "Clothed, and then clothes. The repetition makes it sound deliberate, as if his parents carefully dressed him for his own funeral.", "add": [{ "mark": "clothed", "how": "underline", "note": "deliberate" }] },
-            { "say": "The sweep's black work clothes become the clothes of death. A metaphor for a childhood that's been killed.", "add": [{ "mark": "clothes of death", "how": "circle", "note": "a stolen childhood" }] },
+            { "say": "Clothed, and then clothes. The repetition makes it sound deliberate, as if his parents carefully dressed him for his own funeral.", "add": [{ "mark": "clothed", "how": "underline", "note": "dressed on purpose" }] },
+            { "say": "The sweep's black work clothes become the clothes of death. A metaphor for a childhood that's been killed.", "add": [{ "mark": "clothes of death", "how": "circle", "note": "a childhood killed" }] },
             { "say": "And then just one sentence of context. Blake was writing when small boys were sold to climb chimneys, so the image points beyond one family to something his readers would have known. Words first, context second. Always that way round." }
           ]
         },
@@ -288,7 +288,7 @@
           "beats": [
             { "say": "Now, the most common mistake? Claiming to know exactly what the writer wanted. Like this.", "add": [{ "x": "Blake wanted everyone to stop going to church." }] },
             { "say": "We can't know that. It's like guessing what someone meant by a one-word text. You can't see inside their head. But you can say what the text seems to do, and back it up.", "add": [{ "ok": "Blake seems to attack religion that lets people feel good while ignoring suffering." }] },
-            { "say": "So when you write it, use verbs like presents, suggests, invites us to, exposes, challenges. And hedges like seems, perhaps, may.", "add": [{ "t": "presents, suggests, exposes, challenges", "c": "green" }, { "t": "seems, perhaps, may", "c": "green" }] }
+            { "say": "So when you write it, use verbs like presents, suggests, invites us to, exposes, challenges. And hedges like seems, perhaps, may.", "add": [{ "t": "Verbs: presents, suggests, exposes, challenges", "c": "green" }, { "t": "Hedges: seems, perhaps, may", "c": "green" }] }
           ]
         },
         {
@@ -303,18 +303,18 @@
         {
           "label": "Exam tip",
           "beats": [
-            { "say": "And here's a tip. In the exam, if you're not sure of a date or a fact, leave it out. A wrong fact costs more than a missing one.", "add": [{ "t": "Not sure? Leave it out", "c": "yellow" }] },
+            { "say": "And here's a tip. In the exam, if you're not sure of a date or a fact, leave it out. A wrong fact costs more than a missing one.", "add": [{ "t": "Not sure of a date or fact? Leave it out.", "c": "yellow" }] },
             { "say": "The best context is small and sharp. For Sonnet eighteen, it's enough to know that comparing a beloved to nature was a familiar convention. That one fact shows Shakespeare's rejection of summer is a deliberate twist." },
-            { "say": "And in the unseen, don't invent any context at all. Your evidence is the text alone. Read any introduction printed above it carefully, because it tells you what the examiners think you need.", "add": [{ "t": "Unseen: the text alone", "c": "white" }] },
+            { "say": "And in the unseen, don't invent any context at all. Your evidence is the text alone. Read any introduction printed above it carefully, because it tells you what the examiners think you need.", "add": [{ "t": "Unseen: no context, just the text", "c": "white" }] },
             { "say": "And one more thing that's a bit crazy. The calm voice is the angriest part. The simple, nursery-rhyme sound clashes with the cruelty, so we feel it more, because he doesn't shout." }
           ]
         },
         {
           "label": "What you know now",
           "beats": [
-            { "say": "OK, let's put it all together. Context has no mark of its own. It only helps when it explains the words.", "add": [{ "t": "Context serves the words", "c": "white" }] },
-            { "say": "One sentence, attached to a quotation, inside your analysis.", "add": [{ "t": "One sentence, inside analysis", "c": "white" }] },
-            { "say": "Write about what the text seems to do, not what the writer secretly wanted. And only use facts you're sure of.", "add": [{ "t": "Seems to, not wanted to", "c": "white" }, { "t": "Only facts you're sure of", "c": "green" }] }
+            { "say": "OK, let's put it all together. Context has no mark of its own. It only helps when it explains the words.", "add": [{ "t": "Context only helps when it explains the words.", "c": "white" }] },
+            { "say": "One sentence, attached to a quotation, inside your analysis.", "add": [{ "t": "One sentence of context, inside your analysis.", "c": "white" }] },
+            { "say": "Write about what the text seems to do, not what the writer secretly wanted. And only use facts you're sure of.", "add": [{ "t": "Say what the text seems to do, not what the writer wanted.", "c": "white" }, { "t": "Use only facts you’re sure of.", "c": "green" }] }
           ]
         },
         {
@@ -339,16 +339,16 @@
         {
           "label": "Know your route",
           "beats": [
-            { "say": "Right, first. Everyone takes Paper one, Poetry and Prose. That's an hour and a half, two answers, one on poetry and one on prose.", "add": [{ "t": "Paper 1: 1 hour 30, two answers", "c": "white" }] },
-            { "say": "What else you take depends on your exam year and your school. Up to twenty twenty-seven, the unseen is Paper four, an hour and a quarter for one answer. From twenty twenty-eight, it's part of Paper two, Drama and Unseen, two hours for two answers.", "add": [{ "t": "Unseen up to 2027: 1 hour 15", "c": "white" }, { "t": "From 2028: Drama and Unseen, 2 hours", "c": "white" }] },
-            { "say": "So please, check your exact papers and what you're allowed in the room with your teacher. Don't assume.", "add": [{ "t": "Check your route with your school", "c": "yellow" }] }
+            { "say": "Right, first. Everyone takes Paper one, Poetry and Prose. That's an hour and a half, two answers, one on poetry and one on prose.", "add": [{ "t": "Paper 1, Poetry and Prose: 1 hour 30, two answers", "c": "white" }] },
+            { "say": "What else you take depends on your exam year and your school. Up to twenty twenty-seven, the unseen is Paper four, an hour and a quarter for one answer. From twenty twenty-eight, it's part of Paper two, Drama and Unseen, two hours for two answers.", "add": [{ "t": "Up to 2027: Paper 4 Unseen, 1 hour 15, one answer", "c": "white" }, { "t": "From 2028: Paper 2 Drama and Unseen, 2 hours, two answers", "c": "white" }] },
+            { "say": "So please, check your exact papers and what you're allowed in the room with your teacher. Don't assume.", "add": [{ "t": "Check your papers with your teacher.", "c": "yellow" }] }
           ]
         },
         {
           "label": "Splitting the time",
           "beats": [
-            { "say": "OK, here's the big idea in this lesson. Every question is out of twenty-five. So every question gets equal time.", "add": [{ "t": "Every question: 25 marks", "c": "yellow" }] },
-            { "say": "On a ninety-minute paper, that's about forty-five minutes each. Five planning, thirty-five writing, five checking. For the unseen on its own, about twenty reading and planning, fifty writing, five checking.", "add": [{ "chain": ["5 plan", "35 write", "5 check"] }] },
+            { "say": "OK, here's the big idea in this lesson. Every question is out of twenty-five. So every question gets equal time.", "add": [{ "t": "Every question is worth 25 marks, so equal time.", "c": "yellow" }] },
+            { "say": "On a ninety-minute paper, that's about forty-five minutes each. Five planning, thirty-five writing, five checking. For the unseen on its own, about twenty reading and planning, fifty writing, five checking.", "add": [{ "chain": ["5 minutes planning", "35 minutes writing", "5 minutes checking"] }] },
             { "say": "Now, the most common mistake? Spending an hour on the first answer because it's going well.", "add": [{ "x": "An hour on answer one, half an hour on answer two." }] },
             { "say": "Here's the surprising part. A second answer started late loses far more marks than the first one gains. It's a bit like sharing a pizza. Taking an extra slice barely fills you up, but your friend goes hungry. So stop the first answer on time, even in the middle of a paragraph.", "add": [{ "ok": "Equal time for each 25-mark question. Stop on time." }] }
           ]
@@ -356,9 +356,9 @@
         {
           "label": "Choosing a question",
           "beats": [
-            { "say": "Right, choosing. Read every question on your texts once, and underline the focus words.", "add": [{ "t": "Underline the focus words", "c": "white" }] },
-            { "say": "Then for each one, ask yourself, can I name three points, with some evidence for each?", "add": [{ "t": "Three points, with evidence?", "c": "white" }] },
-            { "say": "Choose the one you can argue, not the poem you like best. Decide within about two minutes, and then don't change your mind. And if your quotation memory is weak for one text, a passage question on it might be safer, because the evidence is right there on the page.", "add": [{ "t": "Pick the one you can argue", "c": "green" }] }
+            { "say": "Right, choosing. Read every question on your texts once, and underline the focus words.", "add": [{ "t": "Read every question; underline the focus words.", "c": "white" }] },
+            { "say": "Then for each one, ask yourself, can I name three points, with some evidence for each?", "add": [{ "t": "Can you name three points, with evidence?", "c": "white" }] },
+            { "say": "Choose the one you can argue, not the poem you like best. Decide within about two minutes, and then don't change your mind. And if your quotation memory is weak for one text, a passage question on it might be safer, because the evidence is right there on the page.", "add": [{ "t": "Choose the one you can argue, in about 2 minutes.", "c": "green" }] }
           ]
         },
         {
@@ -368,14 +368,14 @@
             { "say": "Point one.", "add": [{ "q": "Placed on this isthmus of a middle state,", "ref": "An Essay on Man" }] },
             { "say": "An isthmus is a narrow strip of land between two bigger places. So man is stranded between the animals below and God above. That's the word you'll analyse, so circle it in your plan.", "add": [{ "mark": "isthmus", "how": "circle", "note": "a narrow strip of land" }] },
             { "say": "Point two.", "add": [{ "q": "He hangs between; in doubt to act, or rest;", "ref": "An Essay on Man" }] },
-            { "say": "Hangs. Suspended, unable to settle. And that semicolon splits the line in two, just like the man is split. Point three, chaos of thought and passion, all confused. And point four, always a note on the ending.", "add": [{ "mark": "hangs", "how": "underline", "note": "suspended" }] }
+            { "say": "Hangs. Suspended, unable to settle. And that semicolon splits the line in two, just like the man is split. Point three, chaos of thought and passion, all confused. And point four, always a note on the ending.", "add": [{ "mark": "hangs", "how": "underline", "note": "suspended, unable to settle" }] }
           ]
         },
         {
           "label": "Your turn",
           "beats": [
             { "say": "Okay, your turn. Here's the line for your last point.", "add": [{ "q": "Sole judge of truth, in endless error hurled:", "ref": "An Essay on Man" }] },
-            { "say": "What's strange about this line? Put it into your plan in five words or fewer. Pause the video if you want some more time.", "add": [{ "ask": "What's strange about this line? Five words or fewer.", "secs": 10 }] },
+            { "say": "What's strange about this line? Put it into your plan in five words or fewer. Pause the video if you want some more time.", "add": [{ "ask": "What is strange about this line? Say it in five words or fewer.", "secs": 10 }] },
             { "say": "Alright. It's a paradox. Man is the sole judge of truth, the only one who can judge it.", "add": [{ "mark": "Sole judge", "how": "underline", "note": "the only judge" }] },
             { "say": "And yet he's in endless error. Always wrong. So in your plan you'd write something like, only judge, always wrong. That's it. Five minutes, a thesis, four points, a word to analyse in each, and the ending covered.", "add": [{ "mark": "endless error", "how": "circle", "note": "always wrong" }] }
           ]
@@ -384,17 +384,17 @@
           "label": "Checking",
           "beats": [
             { "say": "Last five minutes. Checking. Does your first paragraph answer the question? If not, add a sentence.", "add": [{ "t": "Does the opening answer the question?", "c": "white" }] },
-            { "say": "Are your quotations accurate, and in quotation marks? Have you got the writer's name and the title right? Is there a sentence on the ending?", "add": [{ "t": "Quotations exact?", "c": "white" }, { "t": "Names and title right?", "c": "white" }, { "t": "Something on the ending?", "c": "white" }] },
+            { "say": "Are your quotations accurate, and in quotation marks? Have you got the writer's name and the title right? Is there a sentence on the ending?", "add": [{ "t": "Are the quotations exact, in quotation marks?", "c": "white" }, { "t": "Are the names and title right?", "c": "white" }, { "t": "Is there a sentence on the ending?", "c": "white" }] },
             { "say": "Fix any slip that changes your meaning. But don't rewrite whole paragraphs. There's no time, and you'll make a mess." },
-            { "say": "And here's a tip. In the exam, if you really do run out of time, write your remaining points as short notes. They show where your argument was going. Full paragraphs earn far more, but notes are better than a blank page.", "add": [{ "t": "Out of time? Short notes", "c": "green" }] }
+            { "say": "And here's a tip. In the exam, if you really do run out of time, write your remaining points as short notes. They show where your argument was going. Full paragraphs earn far more, but notes are better than a blank page.", "add": [{ "t": "Out of time? Write your last points as notes.", "c": "green" }] }
           ]
         },
         {
           "label": "What you know now",
           "beats": [
-            { "say": "OK, let's put it all together. Know your route, and check it with your school.", "add": [{ "t": "Know your route", "c": "white" }] },
-            { "say": "Equal time for every twenty-five marks, and stop on time.", "add": [{ "t": "Equal time, stop on time", "c": "white" }] },
-            { "say": "Choose the question you can argue, plan in five minutes, and save five minutes to check.", "add": [{ "t": "Choose, plan, write, check", "c": "white" }, { "t": "Always reach the ending", "c": "green" }] }
+            { "say": "OK, let's put it all together. Know your route, and check it with your school.", "add": [{ "t": "Know your papers; check with your school.", "c": "white" }] },
+            { "say": "Equal time for every twenty-five marks, and stop on time.", "add": [{ "t": "Equal time for each question; stop on time.", "c": "white" }] },
+            { "say": "Choose the question you can argue, plan in five minutes, and save five minutes to check.", "add": [{ "t": "Choose the question you can argue; plan in 5 minutes.", "c": "white" }, { "t": "Save the last 5 minutes to check.", "c": "green" }] }
           ]
         },
         {

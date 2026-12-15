@@ -594,7 +594,7 @@ const LitVideo = (() => {
     if (current) current.stop();
     // Hullabaloo's chapters play the teacher's lesson film (course/films/hbc.json, the poetry films' tone);
     // the illustrated story video stays one tap away as the Story version
-    const film = id === "hullabaloo" && typeof LitFilm === "object" ? await fetch("course/films/hbc.json?v=2").then(r => r.ok ? r.json() : null).then(d => d?.films?.["hbc-" + n], () => null) : null;
+    const film = id === "hullabaloo" && typeof LitFilm === "object" ? await fetch("course/films/hbc.json?v=3").then(r => r.ok ? r.json() : null).then(d => d?.films?.["hbc-" + n], () => null) : null;
     if (!box.isConnected) return;
     const side = document.querySelector("#page .vl-side");
     if (film) {

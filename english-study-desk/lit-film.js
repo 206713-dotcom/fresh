@@ -97,7 +97,12 @@ const LitFilm = (() => {
       // nothing free yet: try the space under the quotation, left to right, then lower down
       for (const dy of [.05, .12, .19]) for (let k = 0; k < 6; k++) cands.push([W * (.04 + k * .15), Math.max(y1, rb) + H * dy]);
       cands.push([x0, y0 - nh - H * .03], [x0, Math.max(y1, rb) + H * .03]);
-      const [nx, ny] = cands.map(([x, y]) => [Math.max(W * .03, Math.min(x, W * .97 - nw)), y]).find(([x, y]) => free(x, y)) || cands[0];
+      if (rr) for (let k = 1; k < 6; k++) cands.push([rr.right - b.left + W * (.03 + k * .12), rr.top - b.top - H * .005]);
+      for (let k = 0; k < 6; k++) cands.push([W * (.04 + k * .15), y0 - nh - H * .03]);
+      const fitIn = cands.map(([x, y]) => [Math.max(W * .03, Math.min(x, W * .97 - nw)), Math.max(H * .115, Math.min(y, H * .95 - nh))]);
+      // a free spot if there is one, otherwise the one that covers the least
+      const cover = ([x, y]) => taken.reduce((a, r) => a + Math.max(0, Math.min(x + nw, r.r) - Math.max(x, r.l)) * Math.max(0, Math.min(y + nh, r.bt) - Math.max(y, r.t)), 0);
+      const [nx, ny] = fitIn.find(([x, y]) => free(x, y)) || fitIn.reduce((a, c) => cover(c) < cover(a) ? c : a);
       n.style.left = (Math.min(nx, W * .97 - nw) / W * 100) + "%"; n.style.top = (Math.min(ny, H * .95 - nh) / H * 100) + "%";
       // a curved arrow from the label to the word
       const cx = Math.min(nx, W * .97 - nw), cy = Math.min(ny, H * .95 - nh);
