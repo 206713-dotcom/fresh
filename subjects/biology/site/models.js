@@ -122,7 +122,7 @@
       const A = axes(g, lay.gr, temp ? { min: 0, max: 70, ticks: [0, 10, 20, 30, 40, 50, 60, 70], label: 'Temperature / °C' } : { min: 1, max: 13, ticks: [1, 3, 5, 7, 9, 11, 13], label: 'pH' }, { min: 0, max: 105, ticks: [0, 20, 40, 60, 80, 100], label: 'Rate of reaction (arbitrary units)' });
       if (temp) { g.fillStyle = 'rgba(214,69,69,.07)'; g.fillRect(A.X(45), A.b.y, A.X(70) - A.X(45), A.b.h); txt(g, 'denaturing', A.X(62), A.Y(62), C.red, 11.5, 'center', 600); }
       const ox = temp ? 37 : S.opt; g.save(); g.strokeStyle = 'rgba(47,107,79,.5)'; g.setLineDash([2, 4]); g.beginPath(); g.moveTo(A.X(ox), A.Y(0)); g.lineTo(A.X(ox), A.Y(100)); g.stroke(); g.restore();
-      txt(g, temp ? 'optimum 37 °C' : 'optimum pH ' + S.opt, A.X(ox) + (S.opt > 6 || temp ? 5 : -5), A.Y(5), C.g, 11.5, S.opt > 6 || temp ? 'left' : 'right', 600);
+      txt(g, A.b.w < 360 ? 'optimum' : temp ? 'optimum 37 °C' : 'optimum pH ' + S.opt, A.X(ox) + (S.opt > 6 || temp ? 5 : -5), A.Y(5), C.g, 11.5, S.opt > 6 || temp ? 'left' : 'right', 600);
       fpath(g, A, f, temp ? 0 : 1, temp ? 70 : 13, C.g, 3.2, null, 140);
       const y = f(x); guide(g, A, x, y); pt(g, A.X(x), A.Y(y)); tag(V, A.X(x), A.Y(y), `${temp ? f0(x) + ' °C' : 'pH ' + f1(x)}: ${f0(y)}`, C.ink);
       // the enzyme and its substrate
@@ -219,7 +219,7 @@
       fpath(g, A, mc, 0, 1, C.blue, 3.2);
       g.strokeStyle = C.ink3; g.lineWidth = 1.4; circ(g, A.X(c0), A.Y(0), 5); g.stroke(); txt(g, `no change at ≈ ${c0.toFixed(2)}`, A.X(c0) + 8, A.Y(0) - 11, C.ink3, 11, 'left', 600);
       txt(g, 'water enters', A.b.x + 6, A.Y(15) + 2, C.blue, 11, 'left', 600); txt(g, 'water leaves', A.b.x + A.b.w - 4, A.Y(-15) + 2, C.red, 11, 'right', 600);
-      guide(g, A, c, m); pt(g, A.X(c), A.Y(m)); tag(V, A.X(c), A.Y(m), `${c.toFixed(2)} mol/dm³: ${m > 0 ? '+' : ''}${f1(m)}%`, C.ink, m > 0);
+      guide(g, A, c, m); pt(g, A.X(c), A.Y(m)); tag(V, A.X(c), A.Y(m), `${c.toFixed(2)} mol/dm³: ${m > 0 ? '+' : ''}${f1(m)}%`, C.ink);
       const P = lay.pic; panel(g, P); const side = P.w > P.h * 0.95, hw = side ? P.w / 2 : P.w, hh = side ? P.h : P.h / 2;
       // beaker with a potato cylinder; arrows show the net movement of water
       const bxc = P.x + hw / 2, byc = P.y + hh * 0.5, BW = Math.min(hw * 0.62, 120), BH = Math.min(hh * 0.66, 150);
@@ -318,7 +318,7 @@
     const PL = player(body, S, 't', 60, 14, ui);
     const L = loop(V, (dt, tt) => {
       PL.adv(dt); const { g, w, h } = V; g.clearRect(0, 0, w, h); const t = (sh.t += (S.t - sh.t) * cl(dt * (S.play ? 30 : 7))), lay = split(V);
-      const A = axes(g, lay.gr, { min: 0, max: 60, ticks: [0, 10, 20, 30, 40, 50, 60], label: 'Time / hours' }, { min: 0, max: 100, ticks: [0, 20, 40, 60, 80, 100], label: 'Number of yeast cells / million per cm³' });
+      const A = axes(g, lay.gr, { min: 0, max: 60, ticks: [0, 10, 20, 30, 40, 50, 60], label: 'Time / hours' }, { min: 0, max: 100, ticks: [0, 20, 40, 60, 80, 100], label: 'Yeast cells / million per cm³' });
       const bd = bounds(), names = A.b.w > 300 ? ['Lag', 'Log', 'Stationary', 'Death'] : ['Lag', 'Log', 'Stat.', 'Death'], xs = [0, ...bd, 60];
       bd.forEach(b => { g.save(); g.strokeStyle = C.line; g.setLineDash([3, 5]); g.beginPath(); g.moveTo(A.X(b), A.b.y); g.lineTo(A.X(b), A.b.y + A.b.h); g.stroke(); g.restore(); });
       names.forEach((n, i) => { const mid = (Math.max(0, xs[i]) + Math.min(60, xs[i + 1])) / 2; if (xs[i + 1] - xs[i] > 3) txt(g, n, A.X(mid), A.b.y + 8, phase(t)[0].startsWith(['Lag', 'Exp', 'Sta', 'Dea'][i]) ? C.ink : C.ink3, 11.5, 'center', 600); });
@@ -569,7 +569,7 @@
     const body = frame(root, 'Breathing in and out', 'Breathing in: the diaphragm contracts and flattens and the external intercostal muscles contract, moving the ribs up and out. The volume of the thorax increases, so the pressure inside falls below atmospheric pressure and air is pushed into the lungs. Breathing out is the reverse. Volumes are illustrative.');
     const S = { p: 0, view: 'chest', play: false, dir: 0 };
     body.innerHTML = `<div class="fig-split">${canvasEl('The chest or a bell-jar model with lungs, ribs and diaphragm, and gauges for lung volume and pressure')}<div class="ctl">${seg([['chest', 'The chest'], ['jar', 'Bell-jar model']], 'chest', 'view', 'View')}${slider('Diaphragm', 0, 100, 1, 0, 'p')}<div class="mdl-row">${RM ? '' : '<button type="button" class="btn small" data-play aria-pressed="false">Breathe automatically</button>'}</div><div class="read"></div></div></div>`;
-    const c = body.querySelector('canvas'), V = view(c, w => w >= 560 ? 360 : 380), read = body.querySelector('.read'), sh = { p: 0, v: 0 }; let prevP = 0, ph = 0;
+    const c = body.querySelector('canvas'), V = view(c, w => w >= 560 ? 360 : 440), read = body.querySelector('.read'), sh = { p: 0, v: 0 }; let prevP = 0, ph = 0;
     const playB = body.querySelector('[data-play]'), setPlay = on => { S.play = on; if (playB) { playB.textContent = on ? 'Stop' : 'Breathe automatically'; playB.setAttribute('aria-pressed', on); } };
     if (playB) playB.addEventListener('click', () => { if (!S.play) ph = Math.asin(cl(S.p / 50 - 1, -1, 1)) + Math.PI / 2; setPlay(!S.play); });
     body.querySelector('[data-k=p]').addEventListener('input', () => setPlay(false));
@@ -580,6 +580,10 @@
       setH(read, `<span>Lung volume</span><span class="big">${vol.toFixed(2)} dm³</span><span class="sub">Pressure in the lungs: ${dir > 0 ? 'lower than' : dir < 0 ? 'higher than' : 'the same as'} the air outside</span><span>${chain}</span>${jar ? '<span class="sub">Limits of the model: a real diaphragm contracts rather than being pulled; the jar has no ribs or intercostal muscles and cannot change shape.</span>' : ''}`);
     }
     function gauges(g, P, vol, dp) {
+      if (P.w < 460) { const x0 = P.x + 78, bw = P.w - 96, y1 = P.y + P.h - 50, y2 = P.y + P.h - 24, mx = x0 + bw / 2;
+        txt(g, 'volume', P.x + 10, y1 + 5, C.ink3, 11, 'left'); rr(g, x0, y1, bw, 10, 5); g.fillStyle = 'rgba(19,44,39,.07)'; g.fill(); rr(g, x0, y1, bw * (0.35 + vol * 0.6), 10, 5); g.fillStyle = C.p; g.fill();
+        txt(g, 'pressure', P.x + 10, y2 + 5, C.ink3, 11, 'left'); rr(g, x0, y2, bw, 10, 5); g.fillStyle = 'rgba(19,44,39,.07)'; g.fill(); const pw = cl(dp, -1, 1) * bw * 0.45; g.fillStyle = dp < 0 ? C.blue : C.red; g.fillRect(Math.min(mx, mx - pw), y2, Math.abs(pw), 10); g.strokeStyle = C.ink2; g.lineWidth = 1.4; g.beginPath(); g.moveTo(mx, y2 - 3); g.lineTo(mx, y2 + 13); g.stroke();
+        txt(g, 'lower', x0, y2 + 20, C.ink3, 10, 'left'); txt(g, '= air outside', mx, y2 + 20, C.ink3, 10, 'center'); txt(g, 'higher', x0 + bw, y2 + 20, C.ink3, 10, 'right'); return; }
       const gw = 14, gy = P.y + 30, gh = P.h - 76, vx = P.x + P.w - 104, px = P.x + P.w - 58, my = gy + gh / 2;
       txt(g, 'volume', vx + gw / 2, gy - 14, C.ink3, 11, 'center'); rr(g, vx, gy, gw, gh, 6); g.fillStyle = 'rgba(19,44,39,.07)'; g.fill(); const vh = gh * (0.35 + vol * 0.6); rr(g, vx, gy + gh - vh, gw, vh, 6); g.fillStyle = C.p; g.fill();
       txt(g, 'pressure', px + gw / 2, gy - 14, C.ink3, 11, 'center'); rr(g, px, gy, gw, gh, 6); g.fillStyle = 'rgba(19,44,39,.07)'; g.fill(); g.fillStyle = dp < 0 ? C.blue : C.red; const ph2 = cl(dp, -1, 1) * gh * 0.45; g.fillRect(px, Math.min(my, my - ph2), gw, Math.abs(ph2)); g.strokeStyle = C.ink2; g.lineWidth = 1.4; g.beginPath(); g.moveTo(px - 3, my); g.lineTo(px + gw + 3, my); g.stroke();
@@ -591,7 +595,7 @@
       if (S.play && !RM) { ph += dt * TAU / 5; const np = 50 - 50 * Math.cos(ph); S.dir = Math.sign(np - S.p) || S.dir; S.p = np; prevP = np; const inp = body.querySelector('[data-k=p]'); inp.value = np; ui('play'); }
       if (!RM && !S.play && S.dir && performance.now() - (S.at || 0) > 600) { S.dir = 0; ui(); }
       const p = (sh.p += (S.p - sh.p) * cl(dt * 8)) / 100, vel = RM ? S.dir * 0.6 : cl((S.p - (sh.last || S.p)) / Math.max(dt, 0.001) / 60, -1, 1); sh.last = S.p; sh.v += (vel - sh.v) * cl(dt * 6); const dp = RM ? -S.dir * 0.6 : -sh.v;
-      const P = { x: 8, y: 8, w: w - 16, h: h - 16 }; panel(g, P); const D = { x: P.x, y: P.y, w: P.w - 112, h: P.h }, cx = D.x + D.w / 2, s = Math.min(D.w / 300, D.h / 330);
+      const P = { x: 8, y: 8, w: w - 16, h: h - 16 }; panel(g, P); const D = P.w < 460 ? { x: P.x, y: P.y, w: P.w, h: P.h - 70 } : { x: P.x, y: P.y, w: P.w - 112, h: P.h }, cx = D.x + D.w / 2, s = Math.min(D.w / 300, D.h / 330);
       const air = Math.abs(dp) > 0.08 ? (dp < 0 ? 1 : -1) : 0, fs = cl(11 * s + 1, 10.5, 12.5);
       if (S.view === 'jar') {
         const top = D.y + 40 * s, bot = D.y + D.h - 70 * s, jw = 190 * s;
@@ -679,17 +683,16 @@
       const { g, w, h } = V; g.clearRect(0, 0, w, h); const wide = w >= 560, d = (sh.d += (dia(S.light) - sh.d) * cl(dt * 3)), l = S.light / 100;
       const E = wide ? { x: 8, y: 8, w: w * 0.5 - 12, h: h - 16 } : { x: 8, y: 8, w: w - 16, h: 220 }, G = wide ? { x: w * 0.5, y: 0, w: w * 0.5, h } : { x: 0, y: 236, w, h: h - 236 };
       const bg = Math.round(lerp(70, 238, l)); rr(g, E.x, E.y, E.w, E.h, 12); g.fillStyle = `rgb(${bg},${bg + 4},${bg - 4})`; g.fill();
-      const cx = E.x + E.w / 2, cy = E.y + E.h * 0.46, ew = Math.min(E.w * 0.44, 150), eh = ew * 0.55, Ri = eh * 0.9;
+      const cx = E.x + E.w / 2, cy = E.y + E.h * 0.44, ew = Math.min(E.w * 0.44, 150, (E.h - 60) / 1.15), eh = ew * 0.55, Ri = eh * 0.9;
       g.save(); g.beginPath(); g.moveTo(cx - ew, cy); g.quadraticCurveTo(cx, cy - eh * 1.55, cx + ew, cy); g.quadraticCurveTo(cx, cy + eh * 1.55, cx - ew, cy); g.closePath(); g.fillStyle = '#fbfaf6'; g.fill(); g.strokeStyle = '#7b5a48'; g.lineWidth = 2; g.stroke(); g.clip();
       g.fillStyle = '#c9a86a'; circ(g, cx, cy, Ri); g.fill(); const rp = Ri * d / 10.5, contr = S.light >= 50;
       g.strokeStyle = contr ? 'rgba(79,134,198,.45)' : C.blue; g.lineWidth = contr ? 1 : 2.4; for (let k = 0; k < 28; k++) { const a = k / 28 * TAU; g.beginPath(); g.moveTo(cx + Math.cos(a) * (rp + 5), cy + Math.sin(a) * (rp + 5)); g.lineTo(cx + Math.cos(a) * (Ri - 3), cy + Math.sin(a) * (Ri - 3)); g.stroke(); }
       g.strokeStyle = contr ? C.p : 'rgba(232,135,90,.5)'; g.lineWidth = contr ? 2.6 : 1.2; for (let k = 0; k < 3; k++) { circ(g, cx, cy, rp + 3 + k * 3.2); g.stroke(); }
       g.fillStyle = '#111'; circ(g, cx, cy, rp); g.fill(); g.fillStyle = 'rgba(255,255,255,.85)'; circ(g, cx - Ri * 0.32, cy - Ri * 0.32, Ri * 0.09); g.fill(); g.restore();
       const fc = l > 0.45 ? C.ink : '#f2f2ea', fs = 12; g.strokeStyle = fc; g.lineWidth = 1;
-      txt(g, 'pupil', cx, cy + eh * 1.05 + 6, fc, fs, 'center', 600);
-      const ly = E.y + E.h - 34; g.fillStyle = C.p; g.fillRect(E.x + 14, ly - 4, 14, 4); txt(g, `circular muscles: ${contr ? 'contract' : 'relax'}`, E.x + 34, ly - 2, fc, fs, 'left', contr ? 700 : 500);
+            const ly = E.y + E.h - 34; g.fillStyle = C.p; g.fillRect(E.x + 14, ly - 4, 14, 4); txt(g, `circular muscles: ${contr ? 'contract' : 'relax'}`, E.x + 34, ly - 2, fc, fs, 'left', contr ? 700 : 500);
       g.fillStyle = C.blue; g.fillRect(E.x + 14, ly + 14, 14, 4); txt(g, `radial muscles: ${contr ? 'relax' : 'contract'}`, E.x + 34, ly + 16, fc, fs, 'left', contr ? 500 : 700);
-      txt(g, contr ? 'constricted' : 'dilated', E.x + E.w - 12, E.y + 16, fc, fs, 'right', 600);
+      txt(g, contr ? 'pupil constricted' : 'pupil dilated', E.x + E.w - 12, E.y + 16, fc, fs, 'right', 600);
       const A = axes(g, G, { min: 0, max: 100, ticks: [0, 25, 50, 75, 100], label: 'Light intensity (arbitrary units)' }, { min: 0, max: 9, ticks: [0, 2, 4, 6, 8], label: 'Pupil diameter / mm' });
       fpath(g, A, dia, 0, 100, C.g, 3); guide(g, A, S.light, dia(S.light)); pt(g, A.X(S.light), A.Y(dia(S.light))); tag(V, A.X(S.light), A.Y(dia(S.light)), `${f1(dia(S.light))} mm`, C.ink);
     }, 0);
