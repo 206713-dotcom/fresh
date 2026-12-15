@@ -26,13 +26,17 @@ const LitFilm = (() => {
   }
 
   /* ---------- drawing the board ---------- */
-  const icon = name => { const d = typeof LitFilmIcons === "object" && LitFilmIcons[name]; return d ? `<svg viewBox="0 0 24 24" class="fb-icon" aria-hidden="true">${d}</svg><i class="fb-shadow"></i>` : ""; };
+  // objects are glossy balls with a white line drawing inside, like the charged spheres in the Fresh films
+  const ORBS = [["#ff8a7a", "#c0392b", "#5e1410"], ["#ffc06b", "#e07a10", "#6b3300"], ["#7cc0ff", "#2a6fd1", "#0d2a5e"], ["#9be59b", "#2f9e44", "#0f3d18"], ["#d2a8ff", "#7a3fd1", "#2e1258"], ["#ffe08a", "#d4a017", "#5c4300"], ["#7fe3d6", "#1d9b8a", "#0a3b35"]];
+  const orbOf = name => ORBS[[...String(name)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % ORBS.length];
+  const icon = name => { const d = typeof LitFilmIcons === "object" && LitFilmIcons[name]; if (!d) return ""; const [a, b2, c] = orbOf(name); return `<div class="fb-orb" style="--o1:${a};--o2:${b2};--o3:${c}"><svg viewBox="0 0 24 24" class="fb-icon" aria-hidden="true">${d}</svg></div><i class="fb-shadow"></i>`; };
   // handwriting appears a word at a time; --wd is the time between words
   const wds = (t, i0 = 0) => plain(t).split(/\s+/).map((w, i) => `<span class="fb-wd" style="--i:${i + i0}">${esc(w)}</span>`).join(" ");
   const pace = t => `style="--wd:${Math.min(.22, 1.9 / Math.max(1, plain(t).split(/\s+/).length)).toFixed(3)}s"`;
-  const quoteHtml = q => `<p class="fb-q" ${pace(q.q)}>${plain(q.q).split(/\s+/).map((w, i) => `<span class="fb-wd" data-w="${i}" style="--i:${i}">${esc(w)}</span>`).join(" ")}</p>${q.ref ? `<p class="fb-ref fb-write">${esc(q.ref)}</p>` : ""}`;
+  const quoteHtml = q => `<div class="fb-card"><p class="fb-q" ${pace(q.q)}>${plain(q.q).split(/\s+/).map((w, i) => `<span class="fb-wd" data-w="${i}" style="--i:${i}">${esc(w)}</span>`).join(" ")}</p></div>${q.ref ? `<p class="fb-ref fb-write">${esc(q.ref)}</p>` : ""}`;
+  let sub = "";
   function itemHtml(it) {
-    if (it.big) return `<div class="fb-big" ${pace(it.big)}>${wds(it.big)}</div>`;
+    if (it.big) return `<div class="fb-big" ${pace(it.big)}>${wds(it.big)}</div><svg class="fb-swoosh" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 80 4, 180 4, 296 10" pathLength="1"/></svg>${sub ? `<p class="fb-sub fb-write">${esc(sub)}</p>` : ""}`;
     if (it.icon) return `<div class="fb-art">${icon(it.icon)}</div>`;
     if (it.q) return `<div class="fb-quote">${quoteHtml(it)}</div>`;
     if (it.t) return `<p class="fb-t c-${it.c || "white"}" ${pace(it.t)}>${wds(it.t)}</p>`;
@@ -59,7 +63,8 @@ const LitFilm = (() => {
     const x0 = Math.min(...rs.map(r => r.left)) - b.left, x1 = Math.max(...rs.map(r => r.right)) - b.left, y0 = Math.min(...rs.map(r => r.top)) - b.top, y1 = Math.max(...rs.map(r => r.bottom)) - b.top;
     const W = b.width, H = b.height, pad = W * .008;
     const svg = board.querySelector(".fb-ink");
-    const col = it.how === "underline" ? "#c8f26a" : it.how === "box" ? "#f4a07a" : "#f2c14e";
+    const paper = !!q.closest(".fb-card");
+    const col = it.how === "underline" ? (paper ? "#2f9e44" : "#c8f26a") : it.how === "box" ? (paper ? "#d0503a" : "#f4a07a") : (paper ? "#e08a00" : "#f2c14e");
     let d;
     if (it.how === "underline") { const y = y1 + pad * .4; d = `M${x0 - pad} ${y + 1} C ${x0 + (x1 - x0) * .3} ${y + 3}, ${x0 + (x1 - x0) * .7} ${y - 2}, ${x1 + pad} ${y + 1}`; }
     else if (it.how === "box") d = `M${x0 - pad} ${y0 - pad * .5} L${x1 + pad} ${y0 - pad * .7} L${x1 + pad * 1.2} ${y1 + pad * .5} L${x0 - pad * 1.1} ${y1 + pad * .6} Z`;
@@ -73,7 +78,7 @@ const LitFilm = (() => {
       n.className = "fb-note" + (animate ? " fb-write fb-late" : ""); n.textContent = it.note;
       board.querySelector(".fb-notes").append(n);
       const nr = n.getBoundingClientRect(), nw = nr.width, nh = nr.height;
-      const block = q.closest(".fb-quote").getBoundingClientRect();
+      const block = (q.closest(".fb-card") || q).getBoundingClientRect();
       const ref = q.parentElement.querySelector(".fb-ref"), rb = ref ? ref.getBoundingClientRect().bottom - b.top : y1;
       const taken = [...board.querySelectorAll(".fb-item, .fb-label, .fb-note:not(:last-child)")].map(e => e.getBoundingClientRect()).map(r => ({ l: r.left - b.left, t: r.top - b.top, r: r.right - b.left, bt: r.bottom - b.top }));
       const free = (x, y) => x >= W * .03 && y >= H * .115 && x + nw <= W * .97 && y + nh <= H * .95 && !taken.some(r => x < r.r && x + nw > r.l && y < r.bt && y + nh > r.t);
@@ -101,6 +106,7 @@ const LitFilm = (() => {
 
   function mount(host, film) {
     if (!host || !film?.scenes?.length) return () => { };
+    sub = film.sub || "";
     const S = film.scenes.map(s => ({ label: s.label || "", beats: (s.beats || []).filter(b => b && b.say) })).filter(s => s.beats.length);
     const flat = []; S.forEach((s, si) => s.beats.forEach((b, bi) => flat.push({ si, bi, b })));
     const words = flat.reduce((n, x) => n + plain(x.b.say).split(" ").length, 0);
@@ -110,7 +116,7 @@ const LitFilm = (() => {
     host.innerHTML = `<div class="lf2">
       <div class="lf2-screen">
         <div class="fb" aria-hidden="true"><p class="fb-label"></p><div class="fb-c"></div><div class="fb-r"></div><div class="fb-e"></div><div class="fb-notes"></div><svg class="fb-ink"></svg></div>
-        <button type="button" class="lf2-poster" data-lf="start"><span class="fb-label">${esc(film.kicker || "")}</span><span class="lf2-ptitle">${esc(film.title)}</span><span class="lf2-pmeta">${Math.max(1, Math.round(est / 60))} min · lesson film</span><span class="lf2-big" aria-hidden="true"><i></i></span><span class="lf2-sr">Play the lesson film: ${esc(film.title)}</span></button>
+        <button type="button" class="lf2-poster" data-lf="start"><span class="fb-label">${esc(film.kicker || "")}</span><span class="lf2-ptext"><span class="lf2-ptitle">${esc(film.title)}</span>${film.sub ? `<span class="lf2-psub">${esc(film.sub)}</span>` : ""}</span>${(() => { const ic = S.flatMap(x => x.beats.flatMap(b => b.add || [])).find(x => x.icon); return ic ? `<span class="lf2-pobj fb-art">${icon(ic.icon)}</span>` : ""; })()}<span class="lf2-pmeta">${Math.max(1, Math.round(est / 60))} min · lesson film</span><span class="lf2-big" aria-hidden="true"><i></i></span><span class="lf2-sr">Play the lesson film: ${esc(film.title)}</span></button>
         <button type="button" class="lf2-tap" data-lf="play" aria-label="Pause" hidden></button>
       </div>
       <div class="lf2-bar" hidden>

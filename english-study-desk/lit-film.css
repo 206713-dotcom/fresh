@@ -100,3 +100,62 @@
   .lf2-big i { border-width: 3.6cqw 0 3.6cqw 6cqw; }
   .lf2-bar { gap: 4px; flex-wrap: nowrap; } .lf2-bar > button { min-width: 32px; padding: 0 7px; font-size: 12px; } .lf2-segs { min-width: 60px; }
 }
+/* ---------- the look: a lit floor, glossy objects, quotations on a page card ---------- */
+.fb::before { content: ""; position: absolute; left: -10%; right: -10%; bottom: 0; height: 42%; pointer-events: none;
+  background: radial-gradient(60% 70% at 50% 100%, rgba(70, 130, 125, .28), rgba(70, 130, 125, 0) 70%), linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .025)); }
+.fb::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 12cqw rgba(0, 0, 0, .55); }
+.fb > * { z-index: 1; }
+/* glossy ball */
+.fb-art { width: calc(15cqw * var(--fit, 1)); margin-left: calc(5cqw * var(--fit, 1)); }
+.fb-orb { position: relative; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, .95) 0, rgba(255, 255, 255, .35) 9%, rgba(255, 255, 255, 0) 24%),
+    radial-gradient(circle at 40% 35%, var(--o1) 0, var(--o2) 52%, var(--o3) 100%);
+  box-shadow: inset -1.2cqw -1.4cqw 2.4cqw rgba(0, 0, 0, .35), inset .4cqw .4cqw 1cqw rgba(255, 255, 255, .25), 0 0 0 .12cqw rgba(255, 255, 255, .08); }
+.fb-orb::after { content: ""; position: absolute; inset: 8% 10% auto auto; width: 22%; height: 12%; border-radius: 50%; background: rgba(255, 255, 255, .5); filter: blur(.25cqw); transform: rotate(35deg); display: none; }
+.fb-orb .fb-icon { width: 54% !important; height: auto; }
+.fb-orb .fb-icon > * { stroke: #fff; stroke-width: 1.7; filter: drop-shadow(0 .12cqw .12cqw rgba(0, 0, 0, .35)); }
+.fb-shadow { width: 80%; height: 2cqw; margin: 1.4cqw auto 0; background: radial-gradient(closest-side, rgba(0, 0, 0, .7), rgba(0, 0, 0, 0)); }
+.fb-item.is-new .fb-art { animation: fbPop .7s cubic-bezier(.2, 1.4, .4, 1) both; }
+.fb-item.is-new .fb-orb .fb-icon > * { animation-delay: .35s; }
+@keyframes fbPop { from { opacity: 0; transform: translateY(-4cqw) scale(.7); } }
+/* the title board */
+.fb-big { font-size: calc(8.5cqw * var(--fit, 1)); letter-spacing: -.01em; }
+.fb-swoosh { width: calc(34cqw * var(--fit, 1)); height: calc(2cqw * var(--fit, 1)); margin-top: -1cqw; overflow: visible; }
+.fb-swoosh path { fill: none; stroke: #f2c14e; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.fb-item.is-new .fb-swoosh path { stroke-dashoffset: 1; animation: fbDraw .8s ease-out .5s forwards; }
+.fb-sub { font: 400 calc(3cqw * var(--fit, 1)) "Mynerve", cursive; color: #f4a07a; margin-top: .6cqw !important; }
+.fb-item:has(.fb-big) { display: flex; flex-direction: column; }
+/* a quotation is a page from the book, set down on the board */
+.fb-card { align-self: flex-start; display: inline-block; max-width: 100%; box-sizing: border-box; padding: calc(1.6cqw * var(--fit, 1)) calc(2.2cqw * var(--fit, 1)); border-radius: .6cqw;
+  background: linear-gradient(160deg, #fbf6ea 0%, #f1e8d4 100%); transform: rotate(-1.1deg); transform-origin: left center;
+  box-shadow: 0 1.6cqw 3cqw -0.8cqw rgba(0, 0, 0, .75), 0 0 0 .5cqw #fffdf7, 0 0 0 .58cqw rgba(0, 0, 0, .12); }
+.fb-quote { display: flex; flex-direction: column; align-items: flex-start; gap: calc(1.2cqw * var(--fit, 1)); }
+#page .lf2 .fb .fb-q, #page .lf2 .fb .fb-q span { font-family: "Source Serif 4", Georgia, serif !important; }
+#page .lf2 .fb .fb-q { color: #1f1b14; text-shadow: none; font-style: italic; font-size: calc(3.7cqw * var(--fit, 1)); line-height: 1.45; }
+.fb-item.is-new .fb-card { animation: fbCard .55s cubic-bezier(.2, 1.2, .4, 1) both; }
+@keyframes fbCard { from { opacity: 0; transform: translateY(3cqw) rotate(-4deg) scale(.94); } }
+.fb-item.is-old .fb-card { transform: rotate(-2.5deg) scale(.9); }
+#page .lf2 .fb .fb-item.is-old .fb-q { font-size: calc(2.7cqw * var(--fit, 1)); }
+.fb-ref { margin-left: calc(1cqw * var(--fit, 1)); }
+/* the right-hand notes get a chalk rule, the chain arrows a little room */
+.fb-r .fb-item { padding-left: calc(1.4cqw * var(--fit, 1)); border-left: .18cqw solid rgba(255, 255, 255, .14); }
+.fb-wide .fb-r .fb-item { border-left: 0; padding-left: 0; }
+/* the poster: title, poet, an object, the play button */
+.lf2-poster .fb-label { background: rgba(242, 193, 78, .12); padding: .6cqw 1.4cqw; border-radius: 99px; font-size: 2.3cqw; top: 7%; }
+.lf2-ptitle { top: 30%; font-size: 7.4cqw; }
+.lf2-psub { position: absolute; left: 5.6%; top: 51%; font: 400 3.2cqw "Mynerve", cursive; color: #f4a07a; }
+.lf2-pobj { position: absolute; right: 9%; top: 22%; width: 22cqw !important; margin: 0 !important; }
+.lf2-big { right: auto; left: 5.6%; top: auto; bottom: 10%; translate: none; width: 8cqw; height: 8cqw; background: #f2c14e; border: 0; box-shadow: 0 1cqw 2.5cqw rgba(0, 0, 0, .5); }
+.lf2-big i { border-color: transparent transparent transparent #10241a; border-width: 1.6cqw 0 1.6cqw 2.6cqw; }
+.lf2-pmeta { left: 16%; bottom: 13.4%; font-size: 2.6cqw; }
+@media (max-width: 620px) {
+  .lf2-ptitle { font-size: 11cqw; top: 22%; } .lf2-psub { top: 47%; font-size: 5.4cqw; } .lf2-pobj { width: 30cqw !important; top: 56%; right: 7%; }
+  .lf2-big { width: 15cqw; height: 15cqw; bottom: 8%; } .lf2-big i { border-width: 3cqw 0 3cqw 4.8cqw; } .lf2-pmeta { left: 25%; bottom: 13%; font-size: 4.4cqw; }
+  .fb-art { width: calc(24cqw * var(--fit, 1)); } #page .lf2 .fb .fb-q { font-size: calc(5.6cqw * var(--fit, 1)); } #page .lf2 .fb .fb-item.is-old .fb-q { font-size: calc(4cqw * var(--fit, 1)); }
+  .fb-big { font-size: calc(12cqw * var(--fit, 1)); } .fb-sub { font-size: calc(5cqw * var(--fit, 1)); } .fb-swoosh { width: calc(50cqw * var(--fit, 1)); }
+}
+@media (prefers-reduced-motion: reduce) { .fb-art, .fb-card { animation: none !important; } }
+.lf2-ptext { position: absolute; left: 5.6%; top: 22%; width: 58%; display: flex; flex-direction: column; gap: 1.4cqw; }
+.lf2-ptext .lf2-ptitle, .lf2-ptext .lf2-psub { position: static; width: auto; }
+.lf2-ptext .lf2-ptitle { font-size: clamp(0px, 6.6cqw, 6.6cqw); line-height: 1.05; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 620px) { .lf2-ptext { top: 18%; width: 84%; } .lf2-ptext .lf2-ptitle { font-size: 10cqw; } .lf2-pobj { top: 58%; } }

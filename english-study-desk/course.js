@@ -237,7 +237,7 @@ const LitCourse = (() => {
       getJSON("course/films/" + l.topic + ".json?v=" + V).catch(() => null).then(f => {
         if (!host.isConnected) return;
         const s = f?.films?.[l.id], stage = STAGE_OF[t.stage];
-        cleanup.push(LitFilm.mount(host, s ? { id: "film-" + l.id, title: d.title || l.title, kicker: `${stage.name} ${l.code}`, scenes: s.scenes } : filmOf(l, d)));
+        cleanup.push(LitFilm.mount(host, s ? { id: "film-" + l.id, title: d.title || l.title, sub: d.poet || T[l.topic].name, kicker: `${stage.name} ${l.code}`, scenes: s.scenes } : filmOf(l, d)));
       });
     }
   }
@@ -257,7 +257,7 @@ const LitCourse = (() => {
     (d.quotes || []).slice(0, 2).forEach(([q, m, e]) => scenes.push({ label: "A quotation to learn", beats: [{ say: `Have a look at this. ${q}.`, add: [{ q }] }, { say: `${pl(m)}. ${first(e)}`, add: [{ t: pl(m), c: "peach" }] }] }));
     if (d.exam) scenes.push({ label: "Exam question", beats: [{ say: pl(d.exam.q) + " Pause the film and plan three points.", add: [{ ask: pl(d.exam.q), secs: 8 }] }] });
     scenes.push({ label: "", beats: [{ say: "That's the lesson in brief. Now read the notes, and check yourself with the questions below.", add: [{ end: true }] }] });
-    return { title: d.title || l.title, kicker: `${stage.name} ${l.code}`, scenes };
+    return { title: d.title || l.title, sub: d.poet || t.name, kicker: `${stage.name} ${l.code}`, scenes };
   }
 
   /* ---------- pages ---------- */
