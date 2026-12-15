@@ -89,18 +89,18 @@ test('answers and workings are computed from the data, not typed in', { skip }, 
   const before = api.compute(def, h.window.BizFormulas.FORMULAS);
   const gap = letter => Array.from(before.gaps).find(g => g.letter === letter);
   assert.equal(gap('C').expected, 100);
-  assert.equal(gap('C').answerDisplay, '100,000');
-  assert.match(gap('C').workingLines.join(' '), /71,000 \+ 29,000 = 100,000/);
+  assert.equal(gap('C').answerDisplay, '100');
+  assert.match(gap('C').workingLines.join(' '), /71 \+ 29 = 100/);
   assert.equal(gap('K').answerDisplay, '32.5%');
-  assert.match(gap('K').workingLines.join(' '), /83,000/);
+  assert.match(gap('K').workingLines.join(' '), /53 \+ 30 = 83/);
 
   /* Change one stored figure: Buildings 2025 rises by 8. */
   def.data.nonCurrentAssets[0].values[1] += 8;
   const after = api.compute(def, h.window.BizFormulas.FORMULAS);
   const gapAfter = letter => Array.from(after.gaps).find(g => g.letter === letter);
   assert.equal(gapAfter('C').expected, 108, 'total assets follows the changed figure');
-  assert.equal(gapAfter('C').answerDisplay, '108,000');
-  assert.match(gapAfter('C').workingLines.join(' '), /79,000 \+ 29,000 = 108,000/);
+  assert.equal(gapAfter('C').answerDisplay, '108');
+  assert.match(gapAfter('C').workingLines.join(' '), /79 \+ 29 = 108/);
   assert.equal(gapAfter('G').expected, 61, 'equity still balances');
   assert.equal(gapAfter('K').answerDisplay, '29.7%', 'ROCE follows the changed capital employed (27 / 91)');
   assert.equal(
@@ -129,7 +129,7 @@ test('ratio gaps use cards 12–17 by number, with their own formula text and un
     assert.equal(gap.formula, card.expr, 'formula text is the card’s own expr, not retyped');
     assert.equal(gap.sourceLabel, `${card.n} ${card.name}`, 'gap names the card it came from');
     if (card.unit === '£') {
-      assert.equal(gap.unitLabel, '$000', 'money cards use the statement’s $000 unit');
+      assert.equal(gap.unitLabel, '£000', 'money cards use the statement’s £000 unit');
       assert.equal(gap.kind, 'money');
     } else if (card.unit === '%') {
       assert.equal(gap.unitLabel, '%');
@@ -152,7 +152,7 @@ test('ratio gaps use cards 12–17 by number, with their own formula text and un
   /* Spot-check the computed ratio answers. */
   const byCard = n => gaps.find(g => g.card && g.card.n === n);
   assert.equal(byCard(12).expected, 12);
-  assert.equal(byCard(12).answerDisplay, '12,000');
+  assert.equal(byCard(12).answerDisplay, '12');
   assert.equal(byCard(13).answerDisplay, '16.4%');
   assert.equal(byCard(14).answerDisplay, '41.8%');
   assert.equal(byCard(15).answerDisplay, '32.5%');
@@ -174,9 +174,9 @@ test('checking accepts the card’s ratio forms and rejects wrong values', { ski
   assert.equal(api.checkValue(I, '16.4'), true);
   assert.equal(api.checkValue(I, '16.4%'), true);
   assert.equal(api.checkValue(I, '16.3'), false);
-  const C = gap('C'); // total assets 100 ($000)
+  const C = gap('C'); // total assets 100 (£000)
   assert.equal(api.checkValue(C, '100'), true);
-  assert.equal(api.checkValue(C, '100,000'), false, 'table answers are in $000');
+  assert.equal(api.checkValue(C, '100,000'), false, 'table answers are in £000');
 });
 
 /* ---------- 4. Mounted on the Formulas page, below card 17 ---------- */
@@ -261,19 +261,73 @@ test('Check marks every gap at once; Show working reveals the hidden yellow pane
   const itemC = host.querySelector('[data-fx-work-item="C"]');
   assert.ok(itemC, 'letter C has a working line');
   assert.match(itemC.querySelector('.fx-formula').textContent, /Total assets =/);
-  assert.match(itemC.querySelector('.fx-subst').textContent, /71,000 \+ 29,000 = 100,000/);
-  assert.match(itemC.querySelector('.fx-answer').textContent, /100,000/);
+  assert.match(itemC.querySelector('.fx-subst').textContent, /71 \+ 29 = 100/);
+  assert.match(itemC.querySelector('.fx-answer').textContent, /100/);
   assert.match(itemC.querySelector('.fx-src').textContent, /Statement total/);
 
   const itemI = host.querySelector('[data-fx-work-item="I"]');
   assert.match(itemI.querySelector('.fx-formula').textContent, /Profit margin = profit \/ revenue × 100/);
   assert.match(itemI.querySelector('.fx-src').textContent, /13 Profit margin/);
-  assert.match(itemI.querySelector('.fx-subst').textContent, /27,000 ÷ 165,000 × 100 = 16\.4%/);
+  assert.match(itemI.querySelector('.fx-subst').textContent, /27 ÷ 165 × 100 = 16\.4%/);
   assert.match(itemI.querySelector('.fx-answer').textContent, /16\.4%/);
 
   click(showBtn);
   assert.equal(work.hidden, true, 'the button toggles the panel back off');
   assert.equal(showBtn.textContent, 'Show working');
+});
+
+test('the whole exercise is in £000 with no dollar signs and no currency-mix note', { skip }, () => {
+  const { host } = mountExercise();
+  const root = host.querySelector('[data-fx]');
+  assert.equal(root.querySelector('.fx-head-unit').textContent, '£000', 'exercise header reads £000');
+  assert.equal(root.querySelector('.fx-lede').textContent.includes('£000'), true);
+  assert.equal(root.querySelector('.fx-work-note'), null, 'the currency-mix note is gone');
+  assert.equal(root.innerHTML.includes('$'), false, 'no dollar sign in the exercise markup');
+  assert.equal(root.textContent.includes('$'), false, 'no dollar sign in the visible text');
+  root.querySelectorAll('[data-fx-gap]').forEach(input => {
+    const aria = input.getAttribute('aria-label');
+    assert.equal(aria.includes('$'), false, 'aria label has no dollar sign');
+    if (aria.endsWith('in £000')) assert.equal(aria.includes('£000'), true, 'money aria labels say £000');
+    assert.equal(input.getAttribute('placeholder'), '?', 'placeholder has no currency');
+  });
+  assert.deepEqual(Array.from(root.querySelectorAll('.fx-suffix')).map(s => s.textContent),
+    ['£000', '£000', '£000', '£000', '£000', '£000', '£000', '£000', '%', '%', '%', 'ratio', 'ratio']);
+
+  /* Open the working panel: its header reads £000 and money lines are in £000 too. */
+  click(root.querySelector('[data-fx-show]'));
+  const work = root.querySelector('[data-fx-work]');
+  assert.equal(work.hidden, false);
+  assert.equal(work.querySelector('.fx-work-unit').textContent, '£000');
+  assert.equal(work.textContent.includes('$'), false, 'no dollar sign in the reveal text');
+  const itemC = root.querySelector('[data-fx-work-item="C"]');
+  assert.match(itemC.querySelector('.fx-subst').textContent, /71 \+ 29 = 100/);
+  assert.match(itemC.querySelector('.fx-answer').textContent, /Answer: 100/);
+  assert.equal(work.querySelectorAll('.fx-subst').length > 0, true);
+  work.querySelectorAll('.fx-subst, .fx-answer').forEach(el => {
+    assert.equal(/\d{1,3},\d{3}/.test(el.textContent), false, 'workings are not in units of £');
+  });
+});
+
+test('table headers, figures, ratio answers and both balances stay as they were', { skip }, () => {
+  const { host } = mountExercise();
+  const root = host.querySelector('[data-fx]');
+  assert.equal(root.querySelector('thead').textContent.includes('2024 (£000)'), true);
+  assert.equal(root.querySelector('thead').textContent.includes('2025 (£000)'), true);
+  assert.equal(root.querySelector('thead').textContent.includes('$'), false);
+
+  const m = sandboxWithExercise().window.BizFormulaExercise.compute(
+    sandboxWithExercise().window.BizFormulas.EXERCISE,
+    sandboxWithExercise().window.BizFormulas.FORMULAS);
+  assert.deepEqual(Array.from(m.totals.totalAssets), [88, 100]);
+  assert.deepEqual(Array.from(m.totals.totalLiabilities), [40, 47]);
+  assert.deepEqual(Array.from(m.totals.shareholdersEquity), [48, 53]);
+  assert.deepEqual(Array.from(m.ratioRows[0].cells).map(c => c.display), ['11', '12']);
+  assert.equal(m.ratioRows[0].cells[1].gap.letter, 'H');
+  assert.deepEqual(Array.from(m.ratioRows.slice(0, 6)).map(r => r.cells[0].display),
+    ['11', '15.0%', '40.0%', '28.4%', '1.79 : 1', '1.21 : 1']);
+  const gap = letter => Array.from(m.gaps).find(g => g.letter === letter);
+  assert.equal(gap('C').expected, 100);
+  assert.equal(gap('G').expected, 53);
 });
 
 test('the page stylesheet ships the exercise classes and the yellow panel', { skip }, () => {

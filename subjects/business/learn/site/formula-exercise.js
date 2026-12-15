@@ -127,12 +127,12 @@
     var years = Array.isArray(def.years) ? def.years.map(String) : [];
     if (!years.length) throw new Error('The statement needs at least one year.');
     var data = def.data || {};
-    var currency = def.currency || '$';
+    var currency = def.currency || '£';
     var scale = def.scale == null ? 1 : num(def.scale, 'scale');
     var unitLabel = def.unitLabel || (scale === 1000 ? currency + '000' : scale === 1 ? currency : currency + scale);
 
     function moneyRaw(v) { return formatFixed(v, moneyDp(v)); }
-    function moneyWorking(v) { return formatFixed(v * scale, moneyDp(v * scale)); }
+    function moneyWorking(v) { return formatFixed(v, moneyDp(v)); }
 
     /* Leaf rows, each with one figure per year. */
     var groupRows = {};
@@ -611,7 +611,7 @@
     return '<aside class="fx-work" id="' + uid + '-work" data-fx-work hidden aria-label="Worked answers">' +
       '<div class="fx-work-head">' +
       '<h3>Worked answers</h3>' +
-      '<p class="fx-work-note">Workings are in ' + esc(model.currency) + '; the table figures are in ' + esc(model.unitLabel) + '. Ratio lines use the numbered formula cards (which print money as £), and statement totals are built from the rows above them.</p>' +
+      '<span class="bf-unit fx-work-unit">' + esc(model.unitLabel) + '</span>' +
       '</div>' +
       '<ol class="fx-work-list">' + items + '</ol>' +
       '</aside>';

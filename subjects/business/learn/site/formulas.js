@@ -158,10 +158,10 @@
     heading: 'Test yourself',
     title: 'Harbour Supplies',
     subtitle: 'Statement of financial position as at 31 December',
-    note: 'Fill in each lettered cell, then press Check. Figures are in $000; the ratio lines use the formula cards numbered 12–17.',
-    currency: '$',
+    note: 'Fill in each lettered cell, then press Check. Figures are in £000; the ratio lines use the formula cards numbered 12–17.',
+    currency: '£',
     scale: 1000,
-    unitLabel: '$000',
+    unitLabel: '£000',
     years: ['2024', '2025'],
     data: {
       nonCurrentAssets: [
