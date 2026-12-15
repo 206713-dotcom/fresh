@@ -8,7 +8,7 @@
   const LECTURES = (EL.lectureIds = EL.topics.map((t) => t.id));
   const LEN = new Proxy(HAND, { get: (o, k) => o[k] || 10 });
   const VX_MEDIA = 'https://junyi-chai.github.io/fresh-media/subjects/elements/audio/vx/';
-  const V = (EL.V = '34');
+  const V = (EL.V = '35');
 
   /* written exercises for the lessons a generator cannot mark (proofs and constructions) */
   EL.written = {

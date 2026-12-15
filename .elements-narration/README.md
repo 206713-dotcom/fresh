@@ -1,6 +1,7 @@
 # Elements lecture narration
 
-Records the narration of every Elements lecture with Kokoro, voice `af_heart` (the voice of MathQuest 2.0's videos),
+Records the narration of every Elements video and lecture with Kokoro, voice `am_fenrir` at speed 1 (the owner's choice in
+December 2026, closest to the narrator of a video they sent; `af_heart` before),
 so the lectures have sound on every device, not only where the browser has a voice.
 
 1. `./setup.sh` installs kokoro-js, the model and the voice (needs Node, ffmpeg and huggingface.co).
@@ -18,17 +19,17 @@ changing a lecture's words, run steps 2 and 3 again for it (delete its old JSON 
 
 ## The videos (all lectures but the three drawn by hand)
 
-Each lesson plays as a Vertex Maths video of about thirty minutes (`js/vx/build.js`) instead of its board lecture.
-Its narration is cut from the recordings above, plus the sentences the video adds (its extra examples and "Your turn"
-questions):
+Each lesson plays as a Vertex Maths video of about thirty minutes (`js/vx/build.js`). Its narration is recorded once,
+sentence by sentence, then cut to the video's timings:
 
-4. `node .elements-narration/vx.mjs <out> <vx out> --cues` writes `ycues.json`: each video's sentences that neither
-   its lecture nor the earlier extras (`xcues.json`, kept as recorded; do not rewrite it) have.
-5. `EL_EXTRA=y node .elements-narration/render.mjs <out> <k> <n>` records them as `<id>.y.mp3` and `<id>.y.json`
-   (`EL_EXTRA=x` the older set as `<id>.x.mp3`; `EL_ONLY=id,id` records only those lessons).
+4. `node .elements-narration/vx.mjs <out> <vx out> --cues` writes `vcues.json`: every sentence each video says, once.
+5. `EL_EXTRA=v node .elements-narration/render.mjs <out> <k> <n>` records them as `<id>.v.flac` (lossless) and
+   `<id>.v.json`, one worker per core (`EL_ONLY=ig-,ma-diff2` for some lessons only; an entry ending in - is a prefix).
 6. `node .elements-narration/vx.mjs <out> <vx out>` writes each video's MP3 to `<vx out>` (for the media repo at
-   `subjects/elements/audio/vx/<id>.mp3`) and its timings to `subjects/elements/audio/vx/<id>.json` in Fresh. Each
-   sentence is taken from the lecture, then the x set, then the y set. The voice is cleaned and made louder (a high-pass,
-   a gentle compressor and a limiter, about -16 LUFS), and the pause after each beat (`pause` in build.js, longer after
-   key points) is kept as silence. A video whose recordings are missing or out of date is skipped, and plays with
-   captions until they are made.
+   `subjects/elements/audio/vx/<id>.mp3`) and its timings to `subjects/elements/audio/vx/<id>.json` in Fresh. The voice is
+   cleaned and made louder (a high-pass, a gentle compressor and a limiter, about -16 LUFS), and the pause after each beat
+   (`pause` in build.js, longer after key points) is kept as silence. A video whose recording is missing or out of date
+   is skipped, and plays with captions until it is made.
+
+The three lectures drawn by hand keep the board player and are recorded in lecture mode (steps 2 and 3, `EL_ONLY` with
+their ids), to `subjects/elements/audio/lec/`.
