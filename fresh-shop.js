@@ -18,7 +18,7 @@
     ["colour", "Colours"], ["face", "Faces"], ["outfit", "Outfits"], ["hat", "Hats"],
     ["extra", "Extras"], ["pet", "Pets"], ["frame", "Backdrops"], ["theme", "Themes"],
   ];
-  const RARITIES = {common: "Common", rare: "Rare", epic: "Epic", legendary: "Legendary"};
+  const RARITIES = {common: "Common", rare: "Rare", epic: "Epic", legendary: "Legendary", divine: "Divine"};
 
   // r: rarity. xmas: in the Christmas collection. unlock: "badge id:tier" for items a badge gives (never sold).
   const I = (id, name, cost, r, more) => ({id, kind: id.split("-")[0], name, cost, r, ...more});
@@ -52,6 +52,14 @@
     I("colour-nebula", "Nebula", 0, "epic", {c: "#6d4bd8", summon: true}),
     I("colour-magma", "Magma", 0, "legendary", {c: "#ff5a1f", summon: true}),
     I("colour-prism", "Prism", 0, "legendary", {c: "#f7f2ff", summon: true}),
+    I("colour-cottoncandy", "Cotton candy", 0, "common", {c: "#f7c6e0", summon: true}),
+    I("colour-moss", "Moss", 0, "common", {c: "#6b8f3a", summon: true}),
+    I("colour-lagoon", "Lagoon", 0, "rare", {c: "#20c4c8", summon: true}),
+    I("colour-ember", "Ember", 0, "rare", {c: "#ff7849", summon: true}),
+    I("colour-rosegold", "Rose gold", 0, "epic", {c: "#e8a598", summon: true}),
+    I("colour-twilight", "Twilight", 0, "epic", {c: "#4b3f8f", summon: true}),
+    I("colour-sunbeam", "Sunbeam", 0, "legendary", {c: "#ffd23f", summon: true}),
+    I("colour-celestial", "Celestial", 0, "divine", {c: "#bfe6ff", summon: true}),
     I("colour-snowman", "Snowman", 80, "rare", {c: "#dfe9f1", xmas: true}),
     I("colour-gingerbread", "Gingerbread", 80, "rare", {c: "#b06a34", xmas: true}),
 
@@ -180,6 +188,31 @@
     I("theme-frost", "Frosty Winter", 150, "rare", {xmas: true, sw: ["#1d3557", "#e6f1fa", "#9cc6e4"]}),
     I("theme-candy", "Candy Cane", 120, "rare", {xmas: true, sw: ["#7a1420", "#fff1f1", "#e34b4b"]}),
     I("theme-gold", "Golden Hour", 0, "legendary", {unlock: "badges:3", sw: ["#3a2a0a", "#fbe7b0", "#e0a21a"]}),
+
+    // more only from Summon boxes: recoloured hats and pets (base: the shape they share), backdrops and themes
+    I("hat-silvercrown", "Silver crown", 0, "epic", {summon: true, base: "hat-crown"}),
+    I("hat-obsidiancrown", "Obsidian crown", 0, "legendary", {summon: true, base: "hat-crown"}),
+    I("hat-whitetophat", "Ivory top hat", 0, "rare", {summon: true, base: "hat-tophat"}),
+    I("hat-voidhalo", "Void halo", 0, "divine", {summon: true, base: "hat-halo"}),
+    I("pet-blackcat", "Black cat", 0, "rare", {summon: true, base: "pet-cat"}),
+    I("pet-wolf", "Wolf", 0, "rare", {summon: true, base: "pet-dog"}),
+    I("pet-snowfox", "Snow fox", 0, "epic", {summon: true, base: "pet-fox"}),
+    I("pet-redpanda", "Red panda", 0, "epic", {summon: true, base: "pet-panda"}),
+    I("pet-icedragon", "Ice dragon", 0, "legendary", {summon: true, base: "pet-dragon"}),
+    I("pet-shadowdragon", "Shadow dragon", 0, "legendary", {summon: true, base: "pet-dragon"}),
+    I("pet-goldduck", "Golden duck", 0, "epic", {summon: true, base: "pet-duck"}),
+    I("pet-cosmicowl", "Cosmic owl", 0, "divine", {summon: true, base: "pet-owl"}),
+    I("frame-sakura", "Sakura grove", 0, "rare", {summon: true}),
+    I("frame-deepsea", "Deep sea", 0, "rare", {summon: true}),
+    I("frame-candyland", "Candyland", 0, "common", {summon: true}),
+    I("frame-sunsetbeach", "Sunset beach", 0, "epic", {summon: true}),
+    I("frame-rainbow", "Rainbow road", 0, "epic", {summon: true}),
+    I("frame-nebula", "Nebula", 0, "legendary", {summon: true}),
+    I("frame-thunder", "Thunderstorm", 0, "legendary", {summon: true}),
+    I("frame-heaven", "Heaven's gate", 0, "divine", {summon: true}),
+    I("theme-midnight", "Midnight", 0, "epic", {summon: true, sw: ["#0b1026", "#c9d4ff", "#7c8cff"]}),
+    I("theme-matcha", "Matcha", 0, "rare", {summon: true, sw: ["#1f2a14", "#e6f0c8", "#9cbf5a"]}),
+    I("theme-neon", "Neon", 0, "legendary", {summon: true, sw: ["#0a0614", "#f0e6ff", "#ff3df2"]}),
   ];
   const byId = new Map(ITEMS.map(item => [item.id, item]));
   const KINDS = SLOTS.map(([kind]) => kind);
@@ -239,7 +272,7 @@
   }
 
   // Mutations from Summon boxes (summon.js keeps them): the best one on anything worn makes the avatar glow
-  const AURAS = ["shiny", "golden", "rainbow", "galaxy"];
+  const AURAS = ["shiny", "frozen", "golden", "neon", "rainbow", "inferno", "galaxy", "celestial"];
   function auraOf(worn) {
     let m = {};
     try { m = (JSON.parse(localStorage.getItem("fresh:summon:v1")) || {}).muts || {}; } catch {}
@@ -275,6 +308,8 @@
 
   // Head pieces are placed relative to the neck (0, -0.5, 0).
   const HATS = {
+    ...Object.fromEntries(["hat-silvercrown:hat-crown", "hat-obsidiancrown:hat-crown", "hat-whitetophat:hat-tophat", "hat-voidhalo:hat-halo"]
+      .map(x => x.split(":")).map(([id, base]) => [id, () => HATS[base]()])),
     "hat-none": () => box("fa-stem", .6, 2, .6, 0, -9.9, 0) + box("fa-leaf", 3, .5, 1.6, 1.3, -10.9, 0, ";--rz:-22deg"),
     "hat-cap": () => box("fa-hat", 10.4, 2.6, 9.4, 0, -10.1, 0) + box("fa-hat fa-dark", 10.4, .6, 4.4, 0, -9.2, 6.4) + box("fa-hat fa-dark", 1.2, .6, 1.2, 0, -11.6, 0),
     "hat-beanie": () => box("fa-hat", 10.6, 4, 9.6, 0, -10.5, 0) + box("fa-hat fa-band", 10.8, 1.4, 9.8, 0, -9.1, 0) + box("fa-pom", 2.4, 2.4, 2.4, 0, -13.7, 0),
@@ -345,6 +380,8 @@
   // Pets stand on the ground beside the avatar; pieces are placed relative to their spot (8.8, 0, 0.6).
   const eyes = (y, z, gap, size = .55) => flat("fa-peyes", 0, y, z, "").replace('style="', `style="--g:${gap};--s:${size};`);
   const PETS = {
+    ...Object.fromEntries(["pet-blackcat:pet-cat", "pet-wolf:pet-dog", "pet-snowfox:pet-fox", "pet-redpanda:pet-panda", "pet-icedragon:pet-dragon",
+      "pet-shadowdragon:pet-dragon", "pet-goldduck:pet-duck", "pet-cosmicowl:pet-owl"].map(x => x.split(":")).map(([id, base]) => [id, () => PETS[base]()])),
     "pet-bunny": () => box("fa-p1", 2.8, 2.6, 3.2, 0, 7.6, 0) + box("fa-p1", 2.6, 2.4, 2.4, 0, 5.4, 1) +
       mirror(s => box("fa-p1 fa-ear", .7, 2.4, .5, s * .6, 3.1, 1)) + box("fa-p2", 1, 1, 1, 0, 7.4, -2) + eyes(5.3, 2.22, 1.3),
     "pet-cat": () => box("fa-p1", 3, 2.4, 4, 0, 7.7, 0) + box("fa-p1", 2.8, 2.4, 2.4, 0, 5.6, 1.8) +
@@ -493,7 +530,7 @@
     if (document.querySelector("link[data-fresh-avatar-css]")) return;
     const link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = new URL("fresh-avatar.css?v=6", home).href;
+    link.href = new URL("fresh-avatar.css?v=7", home).href;
     link.dataset.freshAvatarCss = "";
     document.head.append(link);
   }

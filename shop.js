@@ -23,7 +23,7 @@
   if (festive) TABS.unshift(XMAS); else TABS.push(XMAS);
   let tab = location.hash.slice(1);
   if (!TABS.some(([id]) => id === tab)) tab = TABS[0][0];
-  const RANK = {common: 0, rare: 1, epic: 2, legendary: 3};
+  const RANK = {common: 0, rare: 1, epic: 2, legendary: 3, divine: 4};
   const slotOrder = Object.fromEntries(shop.kinds.map((kind, i) => [kind, i]));
 
   let preview = null;      // the item being tried on
@@ -96,6 +96,16 @@
     "pet-ufo": '<path d="M14 26h12l5.500 11.500h-23Z" fill="#ffe98a" opacity=".55"/><path d="M12 18.500a8 8 0 0 1 16 0Z" fill="#9fe3f0"/><circle cx="20" cy="15" r="2.300" fill="#5cbf6e"/><ellipse cx="20" cy="21.500" rx="16" ry="5.500" fill="#8a9aa8"/><ellipse cx="20" cy="20.300" rx="16" ry="4.200" fill="#c9d3db"/><circle cx="9" cy="21.500" r="1.500" fill="#ffd84d"/><circle cx="20" cy="23.500" r="1.500" fill="#ff5a5f"/><circle cx="31" cy="21.500" r="1.500" fill="#5ad17a"/>',
   };
   const svg = inner => `<svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true">${inner}</svg>`;
+  // colours swapped for the recoloured hats and pets (summon: true in fresh-shop.js)
+  const SWAP = {
+    "pet-blackcat": {"#e89a3c": "#2b2d33", "#c4741c": "#17181c"}, "pet-wolf": {"#c8945c": "#9aa3ad", "#7a4f2a": "#5d6670"},
+    "pet-snowfox": {"#e8792f": "#eef3f8", "#d95f22": "#cfd9e4"}, "pet-redpanda": {"#1d2b26": "#6b2a14", "#f6f8fa": "#d9622b"},
+    "pet-icedragon": {"#5cbf6e": "#9fdcf5", "#3f9a5a": "#5fb3e0", "#f3c24b": "#ffffff"}, "pet-shadowdragon": {"#5cbf6e": "#3a3150", "#3f9a5a": "#17121f", "#f3c24b": "#b06bff"},
+    "pet-goldduck": {"#ffd84d": "#f2c230", "#f5c62e": "#c98a0c"}, "pet-cosmicowl": {"#a8743f": "#3a2b7a", "#8a5a2e": "#251a55", "#e8cfa4": "#ff9bf0"},
+    "hat-silvercrown": {"#e9b824": "#c9d3db"}, "hat-obsidiancrown": {"#e9b824": "#2a2633", "#d7262b": "#b06bff"},
+    "hat-whitetophat": {"#22282a": "#f4f1ea", "#c8282d": "#1c1f24"}, "hat-voidhalo": {"#e9b824": "#7a3cff", "#fff3c4": "#d9c4ff"},
+  };
+  const recolour = (inner, id) => Object.entries(SWAP[id] || {}).reduce((t, [a, b]) => t.split(a).join(b), inner);
   function icon(item) {
     const c = shop.item(shop.read().equipped.colour).c;
     switch (item.kind) {
@@ -105,7 +115,8 @@
       case "face": return `<span class="fa shop-mini" data-motion="none" data-face="${item.id}" style="--fa-c:${c}"><b class="shop-mini-head"><b class="fa-face"><i class="fa-eye"></i><i class="fa-eye fa-eye-r"></i><i class="fa-mouth"></i></b></b></span>`;
       case "outfit": return `<span class="fa shop-mini" data-motion="none" data-outfit="${item.id}" style="--fa-c:${c}"><b class="shop-mini-arm"></b><b class="shop-mini-arm is-r"></b><b class="shop-mini-body"><b class="fa-of"></b></b></span>`;
       case "frame": return `<span class="fa shop-mini shop-mini-frame" data-motion="none" data-frame="${item.id}"></span>`;
-      default: return svg(ICON[item.id] || "");
+      // a Summon-box recolour: the shape it shares, in its own colours
+      default: return svg(ICON[item.id] || recolour(ICON[item.base] || "", item.id));
     }
   }
 

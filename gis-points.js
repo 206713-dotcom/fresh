@@ -13,8 +13,8 @@
 // Shop themes (shop.html): a theme the student bought and wears recolours Fresh. Set here, in the page head, so the
 // first frame already has it. With the default theme nothing is added at all.
 (() => {
-  const css = new URL("fresh-themes.css?v=2", document.currentScript.src).href;
-  const themes = ["ocean", "sunset", "lavender", "sakura", "aurora", "xmas", "frost", "candy", "gold"];
+  const css = new URL("fresh-themes.css?v=3", document.currentScript.src).href;
+  const themes = ["ocean", "sunset", "lavender", "sakura", "aurora", "xmas", "frost", "candy", "gold", "midnight", "matcha", "neon"];
   // Quilio's header stays exactly as it is, and Blueprint has its own shop themes: the Fresh theme leaves both alone
   const own = /\/subjects\/(chemistry|design-and-technology)\//.test(location.pathname);
   // apply() shows the theme the student wears; apply("xmas") shows another one for a moment (trying it on in the Shop)
