@@ -145,6 +145,66 @@
     return '';
   }
 
+  /* ------------------------------------------------------------------ *
+   * The shipped "Test yourself" exercise (site/formula-exercise.js).
+   * One complete statement: the leaf figures below are the only stored
+   * numbers; every subtotal, total, balancing equity figure, ratio answer
+   * and worked line is computed from them. The gaps pick which computed
+   * cells become lettered inputs, and the ratio lines reference the
+   * formula cards above by number (12–17), never retyping them.
+   * ------------------------------------------------------------------ */
+  var EXERCISE = {
+    id: 'sfp-harbour-supplies',
+    heading: 'Test yourself',
+    title: 'Harbour Supplies',
+    subtitle: 'Statement of financial position as at 31 December',
+    note: 'Fill in each lettered cell, then press Check. Figures are in $000; the ratio lines use the formula cards numbered 12–17.',
+    currency: '$',
+    scale: 1000,
+    unitLabel: '$000',
+    years: ['2024', '2025'],
+    data: {
+      nonCurrentAssets: [
+        { label: 'Buildings', values: [48, 52] },
+        { label: 'Machinery', values: [15, 19] }
+      ],
+      currentAssets: [
+        { id: 'inventory', label: 'Inventory', values: [8, 10] },
+        { label: 'Trade receivables', values: [11, 12] },
+        { label: 'Cash', values: [6, 7] }
+      ],
+      currentLiabilities: [
+        { label: 'Overdraft', values: [5, 4] },
+        { label: 'Trade payables', values: [9, 13] }
+      ],
+      nonCurrentLiabilities: [
+        { label: 'Long-term bank loan', values: [26, 30] }
+      ],
+      profitOrLoss: [
+        { id: 'revenue', label: 'Revenue', values: [140, 165] },
+        { id: 'grossProfit', label: 'Gross profit', values: [56, 69] },
+        { id: 'profit', label: 'Profit for the year', values: [21, 27] }
+      ]
+    },
+    gaps: {
+      totalCurrentAssets: [0, 1],
+      totalAssets: [1],
+      totalLiabilities: [1],
+      netAssets: [1],
+      shareholdersEquity: [0, 1]
+    },
+    ratios: [12, 13, 14, 15, 16, 17],
+    ratioLabels: { roce: 'ROCE' },
+    ratioGaps: {
+      'working-capital': [1],
+      'profit-margin': [1],
+      'gross-profit-margin': [1],
+      'roce': [1],
+      'current-ratio': [1],
+      'acid-test-ratio': [1]
+    }
+  };
+
   /* Pure search: match on the formula name or its group title. */
   function search(query) {
     var q = String(query == null ? '' : query).trim().toLowerCase();
@@ -206,6 +266,7 @@
       '</div>' +
       '<div class="bf-groups" data-bf-groups>' + GROUPS.map(sectionHtml).join('') + '</div>' +
       '<p class="bf-empty" data-bf-empty hidden></p>' +
+      '<div data-bf-exercise></div>' +
       '</div>';
   }
 
@@ -262,10 +323,17 @@
 
     if (input) input.addEventListener('input', apply);
 
+    var exerciseHost = host.querySelector('[data-bf-exercise]');
+    var stopExercise = null;
+    if (exerciseHost && window.BizFormulaExercise && typeof window.BizFormulaExercise.mount === 'function') {
+      stopExercise = window.BizFormulaExercise.mount(exerciseHost, EXERCISE);
+    }
+
     return function cleanup() {
       if (input) input.removeEventListener('input', apply);
+      if (typeof stopExercise === 'function') stopExercise();
     };
   }
 
-  window.BizFormulas = { GROUPS: GROUPS, FORMULAS: FORMULAS, search: search, mount: mount };
+  window.BizFormulas = { GROUPS: GROUPS, FORMULAS: FORMULAS, EXERCISE: EXERCISE, search: search, mount: mount };
 })();
