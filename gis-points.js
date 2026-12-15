@@ -270,7 +270,7 @@
       } catch { where = ""; }
     }
     function letGo() { try { const l = JSON.parse(localStorage.getItem(TAB)); if (l && l.id === me) localStorage.removeItem(TAB); } catch {} }
-    if (window.top === window) {
+    if (window.top === window && typeof setInterval === "function") {
       let timer = setInterval(tick, 2000);
       addEventListener("pagehide", letGo);
       document.addEventListener("visibilitychange", () => {
