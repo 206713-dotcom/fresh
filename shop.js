@@ -23,7 +23,7 @@
   if (festive) TABS.unshift(XMAS); else TABS.push(XMAS);
   let tab = location.hash.slice(1);
   if (!TABS.some(([id]) => id === tab)) tab = TABS[0][0];
-  const RANK = {common: 0, rare: 1, epic: 2, legendary: 3, divine: 4};
+  const RANK = {common: 0, rare: 1, epic: 2, legendary: 3, divine: 4, secret: 5};
   const slotOrder = Object.fromEntries(shop.kinds.map((kind, i) => [kind, i]));
 
   let preview = null;      // the item being tried on
@@ -105,7 +105,21 @@
     "hat-silvercrown": {"#e9b824": "#c9d3db"}, "hat-obsidiancrown": {"#e9b824": "#2a2633", "#d7262b": "#b06bff"},
     "hat-whitetophat": {"#22282a": "#f4f1ea", "#c8282d": "#1c1f24"}, "hat-voidhalo": {"#e9b824": "#7a3cff", "#fff3c4": "#d9c4ff"},
   };
-  const recolour = (inner, id) => Object.entries(SWAP[id] || {}).reduce((t, [a, b]) => t.split(a).join(b), inner);
+  // for the rarer set: which colours in each base picture are p1, p2, p3 (pets) or main, band, dark (hats)
+  const ROLES = {
+    "pet-cat": ["#e89a3c", "#c4741c"], "pet-dog": ["#c8945c", "#7a4f2a"], "pet-fox": ["#e8792f", "#d95f22", "#fdf6ea"],
+    "pet-dragon": ["#5cbf6e", "#3f9a5a", "#f3c24b"], "pet-owl": ["#a8743f", "#8a5a2e", "#f39a2b"], "pet-duck": ["#ffd84d", "#f5c62e", "#f39a2b"],
+    "pet-frog": ["#5cbf6e", "#3e8e41"], "pet-turtle": ["#8fd08a", "#3f9a5a"], "pet-penguin": ["#1f2a36", "#c8282d", "#f39a2b"],
+    "pet-unicorn": ["#fbf3fb", "#f08fb0", "#f6cb55", "#f8c7d8:1"], "pet-phoenix": ["#f2672e", "#ff9a2e", "#ffd23f"],
+    "hat-crown": ["#e9b824", "#d7262b"], "hat-wizard": ["#4b3a9c", "#f3c24b", "#3b2d7a"], "hat-tophat": ["#22282a", "#c8282d"],
+    "hat-diamond": ["#5fd3d6", "#c4f4f5", "#2ea3a8"],
+  };
+  const swapOf = item => {
+    const pal = item.pal || item.hc;
+    if (!pal) return SWAP[item.id] || {};
+    return Object.fromEntries((ROLES[item.base] || []).map((c, i) => { const [hex, at] = c.split(":"); const k = at ? +at : i; return [hex, pal[k] || pal[0]]; }));
+  };
+  const recolour = (inner, id) => Object.entries(swapOf(shop.item(id))).reduce((t, [a, b]) => t.split(a).join(b), inner);
   function icon(item) {
     const c = shop.item(shop.read().equipped.colour).c;
     switch (item.kind) {
