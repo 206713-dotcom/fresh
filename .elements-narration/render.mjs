@@ -46,7 +46,9 @@ function chunks(text) {
   return res.filter((c) => /[A-Za-z0-9]/.test(c));
 }
 
-const ids = Object.keys(cues).sort().filter((x, i) => (process.env.EL_ONLY ? process.env.EL_ONLY.split(',').includes(x) : i % n === k));   /* EL_ONLY=id,id: just those */
+/* EL_ONLY=id,prefix-,...: just those lessons (an entry ending in - is a prefix), shared out between the workers */
+const only = (x) => !process.env.EL_ONLY || process.env.EL_ONLY.split(',').some((e) => x === e || (e.endsWith('-') && x.startsWith(e)));
+const ids = Object.keys(cues).sort().filter(only).filter((x, i) => i % n === k);
 for (const lid of ids) {
   if (existsSync(`${out}/${lid}${X}.json`) && JSON.parse(readFileSync(`${out}/${lid}${X}.json`, 'utf8')).sig === cues[lid].sig) continue;
   const t0 = Date.now(), { sig, beats } = cues[lid], clips = [], b = [];
