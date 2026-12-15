@@ -3,10 +3,10 @@
    Lesson content: course/<topic>.json (lessons) and course/poems-<set>.json (poem overlays on poem-notes/ and poem-quiz/).
    Progress: localStorage "lit-course" {done:{id:at}, best:{id:score}, draft:{id:text}, seen:{id:at}}. */
 const LitCourse = (() => {
-  const V = 1;
+  const V = 2;
   const STAGES = [
     { id: "poetry", name: "Poetry", paper: "Paper 1", dot: "#1e8a4f", blurb: "Songs of Ourselves, poem by poem, and how to write about poetry.", topics: ["v1", "v2", "v3", "pskills"] },
-    { id: "prose", name: "Prose", paper: "Paper 1", dot: "#2f7fc4", blurb: "Hullabaloo in the Guava Orchard part by part, then characters, themes and exam technique.", topics: ["hb", "hbs", "prskills"] },
+    { id: "prose", name: "Prose", paper: "Paper 1", dot: "#2f7fc4", blurb: "Hullabaloo in the Guava Orchard chapter by chapter and part by part, then characters, themes and exam technique.", topics: ["hbc", "hb", "hbs", "prskills"] },
     { id: "drama", name: "Drama", paper: "Drama paper", dot: "#c0612b", blurb: "A Midsummer Night's Dream act by act, then characters, themes and stagecraft.", topics: ["md", "mds"] },
     { id: "skills", name: "Unseen & essays", paper: "All papers", dot: "#8a4fb8", blurb: "Unseen poetry and prose, and how to plan and write a literature essay.", topics: ["unseen", "essays"] },
   ];
@@ -15,6 +15,8 @@ const LitCourse = (() => {
     v2: { name: "Songs of Ourselves · Volume 2, Part 3", set: "volume-2-part-3", file: "poems-v2" },
     v3: { name: "Songs of Ourselves · Volume 3", set: "volume-3", file: "poems-v3" },
     pskills: { name: "Writing about poetry", lessons: [["poetry-read", "Speaker, situation and tone"], ["poetry-imagery", "Imagery and figurative language"], ["poetry-sound", "Sound and rhythm"], ["poetry-structure", "Form, structure and turning points"], ["poetry-answer", "Answering the set poem question"]] },
+    // one lesson for each of the 25 chapters (course/hbc.json), with diagrams and stills from the chapter's film
+    hbc: { name: "Hullabaloo in the Guava Orchard: chapter by chapter", text: "hullabaloo", lessons: (typeof setTextGuides === "object" && setTextGuides.hullabaloo?.entries || []).map((e, i) => ["hbc-" + (i + 1), `Chapter ${i + 1} · ${e[1]}`]) },
     hb: { name: "Hullabaloo in the Guava Orchard: part by part", text: "hullabaloo", lessons: [["hb-1", "Life in Shahkot (Chapters 1–5)"], ["hb-2", "A holy man in a guava tree (Chapters 6–11)"], ["hb-3", "Monkeys, drink and disorder (Chapters 12–17)"], ["hb-4", "Shahkot takes sides (Chapters 18–21)"], ["hb-5", "The roundup and the vanishing (Chapters 22–25)"]] },
     hbs: { name: "Hullabaloo: the whole novel", text: "hullabaloo", lessons: [["hb-chars", "Characters"], ["hb-themes", "Themes"], ["hb-context", "Context and Desai's methods"], ["hb-passage", "Answering the passage-based question"], ["hb-essay", "Answering the essay question"]] },
     prskills: { name: "Reading prose closely", lessons: [["prose-perspective", "Narrative voice and perspective"], ["prose-setting", "Setting and atmosphere"], ["writer-effect", "How word choices create effects"], ["prose-character", "How writers build a character"]] },
@@ -87,6 +89,7 @@ const LitCourse = (() => {
     if (b.tip) return `<p class="lc-box lc-tip"><span>Exam tip</span>${inl(b.tip)}</p>`;
     if (b.eg) return `<div class="lc-box lc-eg"><span>${esc(b.label || "Worked example")}</span><p>${inl(b.eg)}</p></div>`;
     if (b.q) return `<blockquote class="lc-quote"><p>${esc(b.q)}</p>${b.ref ? `<cite>${esc(b.ref)}</cite>` : ""}</blockquote>`;
+    if (b.fig) return typeof LitFigs === "object" ? LitFigs.html(b) : "";
     return "";
   }
   function linksHtml(links) {
@@ -116,8 +119,10 @@ const LitCourse = (() => {
   function lessonHtml(l, d) {
     const t = T[l.topic], stage = STAGE_OF[t.stage], s = st();
     const names = [], body = [];
+    // a chapter lesson: stills from the chapter's illustrated film, after what happens, and its film
+    const scenesSec = () => { const n = l.k, sc = typeof LitFigs === "object" ? LitFigs.scenes(n) : ""; if (sc) sec("Scenes from the chapter", `<p>Stills from the chapter's illustrated film. <a href="#video/hullabaloo/${n}">Watch Chapter ${n}'s film →</a></p>${sc}`); };
     const sec = (name, html, extra = "") => { names.push(name); body.push(`<section class="lc-sec"${extra}><h2 data-secno="${names.length}"><span>${names.length}</span>${esc(name)}</h2>${html}</section>`); };
-    (d.sections || []).forEach(x => sec(x.h, x.lines ? `<div class="lc-reader"></div><p class="lc-more"><a href="#poem/${d.key}">Open the full poem page, with its quiz →</a></p>` : x.links ? linksHtml(x.links) : x.b.map(block).join("")));
+    (d.sections || []).forEach((x, i) => { if (l.topic === "hbc" && i === 2) scenesSec(); sec(x.h, x.lines ? `<div class="lc-reader"></div><p class="lc-more"><a href="#poem/${d.key}">Open the full poem page, with its quiz →</a></p>` : x.links ? linksHtml(x.links) : x.b.map(block).join("")); });
     const vids = videosHtml(l);
     if (vids) sec(t.text === "hullabaloo" ? "Chapter videos" : "Scene videos", `<p>Each chapter is told with illustrated scenes and narration, then the key points, a quotation and questions to pause on.</p>${vids}`);
     if (d.quotes?.length) sec("Key quotations", `<div class="lc-tablewrap"><table class="lc-table lc-qt"><thead><tr><th>Quotation</th><th>${t.set ? "Method" : "Where"}</th><th>${t.set ? "Effect" : "What it shows"}</th></tr></thead><tbody>${d.quotes.map(([a, b, c]) => `<tr><td class="lc-th"><q>${esc(a)}</q></td><td>${inl(b)}</td><td>${inl(c)}</td></tr>`).join("")}</tbody></table></div>`);
@@ -169,6 +174,7 @@ const LitCourse = (() => {
   /* ---------- wiring ---------- */
   function wireLesson(l, d, root) {
     const t = T[l.topic];
+    if (typeof LitFigs === "object") LitFigs.wire(root);
     put(s => { s.seen[l.id] = Date.now(); });
     // section jumps
     root.addEventListener("click", e => {
@@ -273,6 +279,7 @@ const LitCourse = (() => {
     return `<div class="lc-page">${crumbs([["#home", "Home"], ["", stage ? STAGE_OF[stage].name : "Course"]])}
       <header class="lc-head"><p class="lc-kicker">Cambridge IGCSE Literature in English 0475</p><h1 class="page-title" tabindex="-1">${stage ? esc(STAGE_OF[stage].name) : "The course"}</h1><p>${stage ? esc(STAGE_OF[stage].blurb) : `Every set poem, the novel and the play, and the skills for unseen texts and essays: ${total} lessons in ${ORDER.length} topics, each with a film, notes, an exam-style question and Check yourself.`} <b>${done} of ${total} lessons done.</b></p>
       <nav class="lc-stagepick" aria-label="Stages">${STAGES.map(s => `<a href="#course/${s.id}"${s.id === stage ? ' aria-current="page"' : ""}><i style="background:${s.dot}"></i><b>${esc(s.name)}</b><small>${s.topics.reduce((n, t) => n + T[t].lessons.length, 0)} lessons</small></a>`).join("")}</nav>
+      ${!stage || stage === "poetry" || stage === "prose" ? `<div class="lc-row lc-review">${!stage || stage === "poetry" ? '<a class="lc-btn" href="#poems">Review the set poems →</a>' : ""}${!stage || stage === "prose" ? '<a class="lc-btn' + (stage ? "" : " ghost") + '" href="#t/hbc">Hullabaloo chapter by chapter →</a>' : ""}</div>` : ""}
       <p class="lc-small">Exam year: <b>${examYear()}</b>. Change it in the <a href="#syllabus">Exam guide</a>; topics not set for your year are greyed.</p></header>
       ${stageList(stage)}</div>`;
   }
@@ -312,7 +319,7 @@ const LitCourse = (() => {
     if (raw === "lesson" && LESSONS[sub]) { location.replace("#l/" + sub); return true; }
     if (raw === "lessons" || raw === "skills" && !sub) { location.replace("#course" + (raw === "skills" ? "/skills" : "")); return true; }
     if (raw === "skills" && sub) { location.replace("#course/" + ({ poetry: "poetry", prose: "prose", drama: "drama", unseen: "skills" }[sub] || "")); return true; }
-    if (!["course", "t", "l", "cards"].includes(raw)) return false;
+    if (!["course", "t", "l", "cards", "poems"].includes(raw)) return false;
     if (raw === "t" && !T[sub] || raw === "l" && !LESSONS[sub]) { location.replace("#course"); return true; }
     if (raw === "course" && sub && !STAGE_OF[sub]) { location.replace("#course"); return true; }
     const page = $("#page");
@@ -322,6 +329,7 @@ const LitCourse = (() => {
     if (raw === "course") { document.title = (sub ? STAGE_OF[sub].name : "Course") + " | Literature Desk"; page.innerHTML = courseHtml(sub); return true; }
     if (raw === "t") { document.title = T[sub].name + " | Literature Desk"; page.innerHTML = topicHtml(sub); return true; }
     if (raw === "cards") { document.title = "Flashcards | Literature Desk"; cardsPage(page, sub); return true; }
+    if (raw === "poems") { if (typeof LitPoems === "object") LitPoems.page(page, sub); return true; }
     const l = LESSONS[sub];
     document.title = l.title + " | Literature Desk";
     page.innerHTML = `<div class="lc-lecture">${rail(l, T[l.topic])}<article class="lc-sheet"><p class="lc-small">Opening ${esc(l.code)} ${esc(l.title)}…</p></article></div>`;

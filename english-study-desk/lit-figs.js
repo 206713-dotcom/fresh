@@ -1,0 +1,78 @@
+/* Literature diagrams for course lessons (course.js): a lesson's notes can hold {"fig": kind, ...} blocks.
+   Kinds (format in course/FORMAT.md):
+     timeline  {fig, ch}                                   where a chapter sits in Hullabaloo's 25 chapters and five parts
+     cast      {fig, title, centre:[name, note], people:[[name, note, link to the centre]]}   who matters, around one person
+     flow      {fig, title, steps:[text, ...]}             one thing leading to the next
+     contrast  {fig, title, left:[heading, [points]], right:[heading, [points]]}   two sides set against each other
+   Built from HTML and CSS (text stays sharp and readable on phones); the cast's lines are drawn after layout, again on resize.
+   Scenes: LitFigs.scenes(n) are stills from the chapter's illustrated film (set-text-art.js), painted when they come near. */
+const LitFigs = (() => {
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  const cap = t => t ? `<figcaption>${inl(t)}</figcaption>` : "";
+
+  function timeline(b) {
+    const P = (typeof setTextPath === "object" && setTextPath.hullabaloo?.parts) || [];
+    const ch = +b.ch || 0, part = P.find(p => ch >= p[1] && ch <= p[2]);
+    const cells = P.map((p, i) => `<div class="lf-part${p === part ? " is-on" : ""}"><div class="lf-chs">${Array.from({ length: p[2] - p[1] + 1 }, (_, k) => { const n = p[1] + k; return `<span class="${n === ch ? "is-now" : n < ch ? "is-past" : ""}"${n === ch ? ' aria-current="true"' : ""}>${n}</span>`; }).join("")}</div><b>${i + 1}. ${esc(p[0])}</b></div>`).join("");
+    return `<figure class="lf lf-timeline" role="img" aria-label="Chapter ${ch} of 25${part ? ", in part " + (P.indexOf(part) + 1) + ": " + esc(part[0]) : ""}"><div class="lf-parts">${cells}</div>${cap(b.title || (part ? `Chapter ${ch} of 25 · ${part[0]}: ${part[3]}` : ""))}</figure>`;
+  }
+
+  function cast(b) {
+    const [cn, cnote] = b.centre || ["", ""], ppl = (b.people || []).slice(0, 8);
+    return `<figure class="lf lf-cast" data-lfcast><div class="lf-web" style="--n:${ppl.length}">
+      <div class="lf-who is-centre"><b>${esc(cn)}</b><span>${inl(cnote)}</span></div>
+      ${ppl.map(([n, note, link], i) => `<div class="lf-who" style="--i:${i}"><b>${esc(n)}</b><span>${inl(note)}</span>${link ? `<em>${inl(link)}</em>` : ""}</div>`).join("")}
+      <svg class="lf-lines" aria-hidden="true"></svg></div>${cap(b.title)}</figure>`;
+  }
+
+  function flow(b) {
+    const s = (b.steps || []).slice(0, 6);
+    return `<figure class="lf lf-flow"><ol>${s.map((x, i) => `<li><span>${i + 1}</span><p>${inl(x)}</p></li>`).join("")}</ol>${cap(b.title)}</figure>`;
+  }
+
+  function contrast(b) {
+    const side = ([h, pts], c) => `<div class="lf-side ${c}"><b>${inl(h)}</b><ul>${(pts || []).map(p => `<li>${inl(p)}</li>`).join("")}</ul></div>`;
+    return `<figure class="lf lf-contrast"><div class="lf-sides">${side(b.left || ["", []], "is-l")}<i aria-hidden="true">vs</i>${side(b.right || ["", []], "is-r")}</div>${cap(b.title)}</figure>`;
+  }
+
+  const KINDS = { timeline, cast, flow, contrast };
+  const html = b => (KINDS[b.fig] ? KINDS[b.fig](b) : "");
+
+  // the cast's spokes: from the centre card to each card, under the cards
+  function lines(fig) {
+    const web = fig.querySelector(".lf-web"), svg = fig.querySelector(".lf-lines"), c = fig.querySelector(".is-centre");
+    if (!web || !svg || !c) return;
+    const W = web.getBoundingClientRect(), mid = el => { const r = el.getBoundingClientRect(); return [r.left - W.left + r.width / 2, r.top - W.top + r.height / 2]; };
+    const [cx, cy] = mid(c);
+    svg.setAttribute("viewBox", `0 0 ${W.width} ${W.height}`);
+    svg.innerHTML = [...web.querySelectorAll(".lf-who:not(.is-centre)")].map(el => { const [x, y] = mid(el); return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/>`; }).join("");
+  }
+  let ro = null;
+  function wire(root) {
+    const casts = [...root.querySelectorAll("[data-lfcast]")];
+    if (casts.length) {
+      casts.forEach(lines);
+      if (window.ResizeObserver) { if (!ro) ro = new ResizeObserver(es => es.forEach(e => lines(e.target))); casts.forEach(f => ro.observe(f)); }
+    }
+    paintScenes(root);
+  }
+
+  /* ---------- scenes: stills from a chapter's illustrated film ---------- */
+  const shots = n => (typeof setTextStoryboards === "object" && setTextStoryboards.hullabaloo?.[String(n)]) || [];
+  function scenes(n) {
+    const S = shots(n); if (!S.length || typeof setTextArt !== "object") return "";
+    return `<div class="lf-scenes">${S.map((s, j) => `<figure class="lf lf-scene"><canvas width="640" height="320" data-lfscene="${n}|${j}" role="img" aria-label="${esc(s[2])}"></canvas><figcaption><b>${esc(s[2])}</b> ${esc(s[3])}</figcaption></figure>`).join("")}</div>`;
+  }
+  let plates = false;
+  function paintScenes(root) {
+    const cvs = [...root.querySelectorAll("[data-lfscene]")]; if (!cvs.length || typeof setTextArt !== "object") return;
+    const paint = cv => { const [n, j] = cv.dataset.lfscene.split("|"); try { setTextArt.paint(cv, false, 2, 0.6, n, +j, 0.7, 0); cv.dataset.painted = "1"; } catch { /* the drawing waits for its pictures */ } };
+    const io = window.IntersectionObserver ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { paint(e.target); io.unobserve(e.target); } }), { rootMargin: "300px" }) : null;
+    cvs.forEach(cv => (io ? io.observe(cv) : paint(cv)));
+    // the film's pictures arrive in packs: paint again (only what has been painted) as each one lands
+    if (!plates) { plates = true; setTextArt.preload(false, () => document.querySelectorAll('[data-lfscene][data-painted="1"]').forEach(paint)); }
+  }
+
+  return { html, wire, scenes, kinds: Object.keys(KINDS) };
+})();

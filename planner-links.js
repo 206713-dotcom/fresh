@@ -59,7 +59,7 @@
   const LIT = 'english-study-desk/index.html?from=planner#';
   const lit = (notes, quiz) => pg('', LIT + notes, quiz ? LIT + quiz : '');
   const literature = {
-    topics: { 0: [lit('course/poetry', 'mcq/volume-1')], 1: [lit('t/pskills', 'mcq/poetry')], 2: [lit('t/hb', 'mcq/hullabaloo')], 3: [lit('l/hb-passage', 'quotes/hullabaloo')], 4: [lit('t/mds', 'mcq/midsummer')], 5: [lit('l/stagecraft', 'practice/drama')], 6: [lit('l/context-intent', 'practice/reading')], 7: [lit('t/unseen', 'practice/unseen')], 8: [lit('t/essays', 'practice/writing')] },
+    topics: { 0: [lit('poems', 'mcq/volume-1')], 1: [lit('t/pskills', 'mcq/poetry')], 2: [lit('t/hbc', 'mcq/hullabaloo')], 3: [lit('l/hb-passage', 'quotes/hullabaloo')], 4: [lit('t/mds', 'mcq/midsummer')], 5: [lit('l/stagecraft', 'practice/drama')], 6: [lit('l/context-intent', 'practice/reading')], 7: [lit('t/unseen', 'practice/unseen')], 8: [lit('t/essays', 'practice/writing')] },
     need: 1, unit: 'quiz checked', quiet: [3],   // topic 3's quotation practice saves nothing
     count: () => num(obj(obj(J('english-study-desk-v1')).activity).quizSubmissions),
   };

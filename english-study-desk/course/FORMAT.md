@@ -49,7 +49,18 @@ illustrative ones); mistakes 3–5; marks 4–6; exam.plan 5–8; check 6–8; c
 - `{"eg": "A worked example: a short analysis paragraph.", "label": "optional label"}`
 - `{"q": "a quotation", "ref": "who / where"}`
 
+- Diagrams (drawn by `lit-figs.js`, fitted to phones):
+  - `{"fig": "timeline", "ch": 7}`: the novel's 25 chapters in their five parts, chapter 7 marked.
+  - `{"fig": "cast", "title": "…", "centre": ["Sampath", "note"], "people": [["Ammachi", "how they relate", "optional link"], …]}`: 2–8 people round one character.
+  - `{"fig": "flow", "title": "…", "steps": ["…", "…", "…"]}`: 3–6 steps of cause and effect.
+  - `{"fig": "contrast", "title": "…", "left": ["Heading", ["point", "point"]], "right": ["Heading", ["point", "point"]]}`: two sides, 2–5 points each.
+
 Only `**bold**` is allowed as markup. No HTML.
+
+`hbc.json` is *Hullabaloo in the Guava Orchard* chapter by chapter (lessons `hbc-1` to `hbc-25`, one per
+chapter, in the novel's order). Their pictures ("Scenes from the chapter") come from the chapter's film
+storyboard, so they need no files. Every quotation in `hbc.json` is checked word for word against the
+novel's sources in the repo.
 
 ## 2. Poem overlays: `poems-<set>.json` (set = v1, v2, v3)
 

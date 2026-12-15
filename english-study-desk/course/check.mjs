@@ -20,7 +20,24 @@ function block(f, w, b) {
   if (b.key || b.warn || b.tip) return markup(f, w, b.key || b.warn || b.tip);
   if (b.eg) return markup(f, w, b.eg);
   if (b.q) { if (!str(b.q)) err(f, `${w}: quotation empty`); return; }
+  if (b.fig) return fig(f, w, b);
   err(f, `${w}: unknown block ${k.join(',')}`);
+}
+// diagrams (lit-figs.js)
+function fig(f, w, b) {
+  const texts = [];
+  if (b.fig === 'timeline') { if (!Number.isInteger(b.ch) || b.ch < 1 || b.ch > 25) err(f, `${w}: timeline needs ch 1–25`); }
+  else if (b.fig === 'cast') {
+    if (!Array.isArray(b.centre) || b.centre.length !== 2 || !b.centre.every(str)) err(f, `${w}: cast needs centre [name, note]`);
+    if (!Array.isArray(b.people) || b.people.length < 2 || b.people.length > 8 || !b.people.every(p => Array.isArray(p) && (p.length === 2 || p.length === 3) && p.every(str))) err(f, `${w}: cast needs 2–8 people [name, note, link]`);
+    texts.push(...(b.centre || []), ...(b.people || []).flat());
+  } else if (b.fig === 'flow') { if (!Array.isArray(b.steps) || b.steps.length < 3 || b.steps.length > 6 || !b.steps.every(str)) err(f, `${w}: flow needs 3–6 steps`); texts.push(...(b.steps || [])); }
+  else if (b.fig === 'contrast') {
+    const side = x => Array.isArray(x) && x.length === 2 && str(x[0]) && Array.isArray(x[1]) && x[1].length >= 2 && x[1].length <= 5 && x[1].every(str);
+    if (!side(b.left) || !side(b.right)) err(f, `${w}: contrast needs left and right [heading, 2–5 points]`); texts.push(...[b.left, b.right].flat(2).filter(x => typeof x === 'string'));
+  } else return err(f, `${w}: unknown diagram ${b.fig}`);
+  if (b.title !== undefined && !str(b.title)) err(f, `${w}: diagram title empty`);
+  texts.concat(b.title || []).forEach(t => markup(f, w, t));
 }
 function pairs(f, w, arr, n, lo, hi) { range(f, w, arr, lo, hi); (arr || []).forEach((p, i) => { if (!Array.isArray(p) || p.length !== n || !p.every(str)) err(f, `${w}[${i}] needs ${n} texts`); else p.forEach(s => markup(f, w, s)); }); }
 function exam(f, e, kinds) {
@@ -38,6 +55,11 @@ function check(f, c) {
   if (c && c.length >= 6 && new Set(c.map(x => x.a)).size < 2) err(f, 'check: right answers all in the same position');
 }
 
+// quotations in the chapter lessons must be exact: each part (split at an ellipsis) is found in the repo's Hullabaloo sources
+const SOURCES = ['set-text-path-hullabaloo.js', 'set-text-guides.js', 'set-text-storyboards.js', 'lesson-extras.js', 'quote-practice.js', 'hullabaloo-practice.js', 'reading-notes.js', 'course/hb.json', 'course/hbs.json'];
+const norm = t => String(t).replace(/[‘’ʼ`]/g, "'").replace(/[“”]/g, '"').replace(/\\(.)/g, '$1').replace(/\s+/g, ' ').toLowerCase();
+const corpus = norm(SOURCES.map(n => existsSync(join(root, n)) ? readFileSync(join(root, n), 'utf8') : '').join('\n'));
+const exact = (f, w, q) => String(q).split(/\s*(?:…|\.\.\.)\s*/).map(x => norm(x).replace(/^[\s'"]+|[\s'",.;:!?]+$/g, '')).filter(x => x.split(' ').length >= 2).forEach(x => { if (!corpus.includes(x)) err(f, `${w}: quotation not found in the sources: "${x}"`); });
 const files = readdirSync(dir).filter(n => n.endsWith('.json')).sort();
 const ids = new Set();
 for (const name of files) {
@@ -64,6 +86,7 @@ for (const name of files) {
       range(f, 'sections', l.sections, 4, 7);
       (l.sections || []).forEach((s, i) => { if (!str(s.h)) err(f, `sections[${i}].h missing`); if (!Array.isArray(s.b) || !s.b.length) err(f, `sections[${i}].b empty`); (s.b || []).forEach(b => block(f, `sections[${i}]`, b)); });
       if (l.quotes) pairs(f, 'quotes', l.quotes, 3, 0, 8);
+      if (name === 'hbc.json') { (l.quotes || []).forEach((q, i) => exact(f, `quotes[${i}]`, q[0])); (l.sections || []).forEach((x, i) => (x.b || []).forEach(b => { if (b && b.q) exact(f, `sections[${i}] quotation`, b.q); })); }
       pairs(f, 'mistakes', l.mistakes, 2, 3, 5); pairs(f, 'marks', l.marks, 2, 4, 6);
       exam(f, l.exam, ['passage', 'essay', 'poem', 'unseen', 'skill']);
       check(f, l.check);
