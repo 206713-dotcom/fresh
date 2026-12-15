@@ -31,6 +31,11 @@
     const get = o.load || (() => { try { const v = JSON.parse(localStorage.getItem(o.storeKey) || '{}'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch (e) { return {}; } });
     const put = o.save || (v => { try { localStorage.setItem(o.storeKey, JSON.stringify(v)); } catch (e) { } });
     let R = get(), deck = o.startDeck || 'all', at = 0, revealed = false, filter = 'all', query = '', shown = 60;
+    // Business opts in to going back (undoing the grade written when moving on) and to choosing which side shows first
+    const withBack = !!o.back, dirKey = o.dirKey || '';
+    const history = [];
+    let dir = 'term';
+    if (dirKey) { try { if (localStorage.getItem(dirKey) === 'def') dir = 'def'; } catch (e) { } }
     const cards = o.cards, byId = new Map(cards.map(c => [c.id, c]));
     const inDeck = (c, d) => d === 'all' ? true : d === 'due' ? isDue(R[c.id]) : d === 'new' ? !R[c.id] : d === 'learning' ? status(R[c.id]) === 'learning' : c.deck === d;
     const deckCards = () => { const list = cards.filter(c => inDeck(c, deck)); return deck === 'due' ? list.sort((a, b) => R[a.id].due - R[b.id].due) : list; };
@@ -41,7 +46,7 @@
       <section class="fcx-progress panel" aria-label="Your flashcard progress"></section>
       <details class="fcx-how"><summary>How this works</summary><ol><li>Say the answer in your head first.</li><li>${TOUCH ? 'Tap the card' : 'Click the card (or press Space)'} to flip it.</li><li>Rate it: Again brings it straight back; Hard, Good and Easy push the next review further away.</li></ol></details>
       <section class="fcx-study panel" aria-label="Study cards">
-        <div class="fcx-row"><select class="pr-select" data-deck aria-label="Choose a deck">${deckOpts.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select><span class="fcx-count"></span></div>
+        <div class="fcx-row"><select class="pr-select" data-deck aria-label="Choose a deck">${deckOpts.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select>${dirKey ? `<label class="fcx-dirlbl"><span>Show</span><select class="pr-select" data-dir aria-label="Which side of the card is shown first"><option value="term">Term first</option><option value="def">Definition first</option></select></label>` : ''}<span class="fcx-count"></span></div>
         <div class="fcx-stage"></div>
       </section>
       <section class="fcx-gallery" aria-label="All cards">
@@ -50,6 +55,7 @@
       </section></div>`;
     const $ = s => host.querySelector(s);
     $('[data-deck]').value = deck;
+    if (dirKey) $('[data-dir]').value = dir;
 
     function progress() {
       const n = { new: 0, learning: 0, mastered: 0 }; let due = 0; cards.forEach(c => { n[status(R[c.id])]++; if (isDue(R[c.id])) due++; });
@@ -65,8 +71,9 @@
       $('.fcx-count').textContent = `${ds.length.toLocaleString('en-GB')} cards · ${due} due`;
       if (!ds.length) { $('.fcx-stage').innerHTML = `<div class="fcx-empty"><b>${deck === 'due' ? 'Nothing is due right now.' : 'No cards here.'}</b><p>${deck === 'due' ? 'Cards come back here when it is time to review them. Try new cards instead.' : 'Choose another deck.'}</p></div>`; return; }
       const c = ds[at % ds.length], r = R[c.id], st = status(r);
-      $('.fcx-stage').innerHTML = `<button type="button" class="fcx-big${revealed ? ' is-back' : ''}" data-flip aria-label="${revealed ? 'Answer' : 'Question'}: flip the card"><small>${revealed ? 'ANSWER' : 'QUESTION'} · ${(at % ds.length) + 1} / ${ds.length}</small><p>${esc(revealed ? c.back : c.front)}</p><span class="fcx-meta"><i class="dot ${st}"></i>${LABEL[st]} · ${esc(when(r))}${c.where ? ' · ' + esc(c.where) : ''}</span><small class="fcx-hint">${TOUCH ? 'Tap the card to flip it' : 'Click or press Space to flip'}</small></button>
-        <div class="fcx-rate">${revealed ? ['Again', 'Hard', 'Good', 'Easy'].map((x, i) => `<button type="button" class="fcx-r ${x.toLowerCase()}" data-rate="${x}" title="Key ${i + 1}">${x}</button>`).join('') : ''}<button type="button" class="chip" data-next>Next card</button>${c.link ? `<a class="chip" href="${esc(c.link)}">Open the lesson</a>` : ''}</div>`;
+      const front = dir === 'def' ? c.back : c.front, back = dir === 'def' ? c.front : c.back;
+      $('.fcx-stage').innerHTML = `<button type="button" class="fcx-big${revealed ? ' is-back' : ''}" data-flip aria-label="${revealed ? 'Answer' : 'Question'}: flip the card"><small>${revealed ? 'ANSWER' : 'QUESTION'} · ${(at % ds.length) + 1} / ${ds.length}</small><p>${esc(revealed ? back : front)}</p><span class="fcx-meta"><i class="dot ${st}"></i>${LABEL[st]} · ${esc(when(r))}${c.where ? ' · ' + esc(c.where) : ''}</span><small class="fcx-hint">${TOUCH ? 'Tap the card to flip it' : 'Click or press Space to flip'}</small></button>
+        <div class="fcx-rate">${withBack ? `<button type="button" class="fcx-r back" data-back${history.length ? '' : ' disabled'}>Back</button>` : ''}${revealed ? ['Again', 'Hard', 'Good', 'Easy'].map((x, i) => `<button type="button" class="fcx-r ${x.toLowerCase()}" data-rate="${x}" title="Key ${i + 1}">${x}</button>`).join('') : ''}<button type="button" class="chip" data-next>Next card</button>${c.link ? `<a class="chip" href="${esc(c.link)}">Open the lesson</a>` : ''}</div>`;
     }
     function gallery(reset) {
       if (reset) shown = 60;
@@ -75,26 +82,45 @@
       $('[data-more]').hidden = list.length <= shown;
     }
     function rate(c, rating) {
-      const before = status(R[c.id]); R = get(); R[c.id] = schedule(R[c.id], rating); put(R);
+      const before = status(R[c.id]); R = get();
+      const prev = R[c.id] && typeof R[c.id] === 'object' ? Object.assign({}, R[c.id]) : undefined;
+      R[c.id] = schedule(R[c.id], rating); put(R);
       if ((rating === 'Good' || rating === 'Easy') && o.onRecall) o.onRecall(c, before);
       progress(); gallery();
+      return prev;
+    }
+    // undo the grade written when the student moved on, then show that card again, unflipped
+    function goBack() {
+      if (!history.length) return;
+      const step = history.pop();
+      if (step.graded) {
+        R = get();
+        if (step.prev === undefined) delete R[step.cardId]; else R[step.cardId] = step.prev;
+        put(R); progress(); gallery();
+      }
+      at = step.at; revealed = false; stage();
     }
     host.addEventListener('click', e => {
-      const go = e.target.closest('[data-go]'); if (go) { deck = go.dataset.go; $('[data-deck]').value = deck; at = 0; revealed = false; progress(); stage(); $('.fcx-study').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      if (e.target.closest('[data-back]')) { if (withBack) goBack(); return; }
+      const go = e.target.closest('[data-go]'); if (go) { deck = go.dataset.go; $('[data-deck]').value = deck; at = 0; revealed = false; history.length = 0; progress(); stage(); $('.fcx-study').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
       if (e.target.closest('[data-flip]')) { revealed = !revealed; stage(); return; }
-      if (e.target.closest('[data-next]')) { at++; revealed = false; stage(); return; }
-      const r = e.target.closest('[data-rate]'); if (r) { const ds = deckCards(), c = ds[at % ds.length]; if (c) { rate(c, r.dataset.rate); if (inDeck(c, deck)) at++; } revealed = false; stage(); return; }  // a card that left the deck makes room for the next one
+      if (e.target.closest('[data-next]')) { if (withBack) { const ds = deckCards(), c = ds[at % ds.length]; if (c) history.push({ at, cardId: c.id, graded: false }); } at++; revealed = false; stage(); return; }
+      const r = e.target.closest('[data-rate]'); if (r) { const ds = deckCards(), c = ds[at % ds.length]; if (c) { const prev = rate(c, r.dataset.rate); if (withBack) history.push({ at, cardId: c.id, prev, graded: true }); if (inDeck(c, deck)) at++; } revealed = false; stage(); return; }  // a card that left the deck makes room for the next one
       const f = e.target.closest('[data-filter] button'); if (f) { filter = f.dataset.v; host.querySelectorAll('[data-filter] button').forEach(b => b.classList.toggle('is-on', b === f)); gallery(true); return; }
       if (e.target.closest('[data-more]')) { shown += 60; gallery(); return; }
       const t = e.target.closest('[data-tile]'); if (t) t.classList.toggle('is-flip');
     });
-    host.addEventListener('change', e => { if (e.target.matches('[data-deck]')) { deck = e.target.value; at = 0; revealed = false; progress(); stage(); } });
+    host.addEventListener('change', e => {
+      if (e.target.matches('[data-deck]')) { deck = e.target.value; at = 0; revealed = false; history.length = 0; progress(); stage(); return; }
+      if (dirKey && e.target.matches('[data-dir]')) { dir = e.target.value === 'def' ? 'def' : 'term'; try { localStorage.setItem(dirKey, dir); } catch (err) { } revealed = false; stage(); }
+    });
     let tm = 0; host.addEventListener('input', e => { if (e.target.matches('[data-q]')) { clearTimeout(tm); tm = setTimeout(() => { query = e.target.value.trim(); gallery(true); }, 200); } });
     const key = e => {
       if (!host.isConnected) { removeEventListener('keydown', key); return; }
       if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
       if (e.key === ' ' && (document.activeElement === document.body || document.activeElement.closest('.fcx-study'))) { e.preventDefault(); revealed = !revealed; stage(); }
       else if (revealed && ['1', '2', '3', '4'].includes(e.key)) { const b = host.querySelectorAll('[data-rate]')[+e.key - 1]; if (b) b.click(); }
+      else if (e.key === 'ArrowLeft' && withBack) { e.preventDefault(); goBack(); }
       else if (e.key === 'Enter' && document.activeElement.matches('[data-tile]')) document.activeElement.classList.toggle('is-flip');
     };
     addEventListener('keydown', key);

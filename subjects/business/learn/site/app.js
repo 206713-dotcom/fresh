@@ -633,7 +633,7 @@
   }
   function vCards() {
     document.title = 'Flashcards · EcBiz Business';
-    cleanups.push(FreshCards.mount(view, { storeKey: 'biz.cards', kicker: 'Cambridge IGCSE Business', crumbs: crumbs([['#business', 'Business'], ['', 'Flashcards']]), cards: cardList(),
+    cleanups.push(FreshCards.mount(view, { storeKey: 'biz.cards', kicker: 'Cambridge IGCSE Business', crumbs: crumbs([['#business', 'Business'], ['', 'Flashcards']]), cards: cardList(), back: true, dirKey: 'biz.cards.dir',
       decks: SECS.map(T => ({ key: 's' + T.n, label: T.title, short: 'Section ' + T.n, hue: `var(--ch${T.i})` })),
       onRecall: (c, before) => { if (before === 'new') points(1, 'Flashcard recalled', 'biz-card:' + c.id); } }));
   }
