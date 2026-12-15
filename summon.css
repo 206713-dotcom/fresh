@@ -180,3 +180,4 @@ body.sm-lock { overflow: hidden; }
 .sm-prize.m-void .sm-pic { background: radial-gradient(circle, #000 0 34%, #5b2dd8 44%, #140828 70%); }
 .sm-prize.m-eternal .sm-pic { background: conic-gradient(#ff5f6d, #ffc371, #f9f871, #6ee7b7, #60a5fa, #a78bfa, #ff5f6d); }
 .sm-prize.m-eternal .sm-front::after, .sm-prize.m-void .sm-front::after { background: conic-gradient(from 0deg, #ff5f6d, #ffc371, #f9f871, #6ee7b7, #60a5fa, #a78bfa, #ff5f6d); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; padding: 3px; }
+.sm-mult { margin: .5rem 0 0; font-size: .82rem; color: var(--on-dark-2, #c9d6cf); } .sm-mult b { color: #ffd36a; font-size: 1rem; }

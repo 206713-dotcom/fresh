@@ -4,14 +4,14 @@
 // - A duplicate gives back a quarter of its value. A mutation (shiny … celestial, MUTS) on a prize makes the
 //   avatar glow when it is worn and earns a little every second on any Fresh page that is on screen and online, in one
 //   tab at a time (the earning and the rates are in gis-points.js, FreshPoints.mutations), collected here by hand,
-//   at most DAILY a day, so studying stays the main way to earn.
+//   with no limit. Some mutations (M.boosts) also multiply the points earned by studying: gis-points.js applies it.
 // - Codes: typed codes give points, a free box or an item, once per browser. Only SHA-256 hashes of them are here (CODES).
 // Points only, never money. Everything is saved in this browser ("fresh:summon:v1"), in the same transaction as the points.
 (() => {
   "use strict";
   const shop = window.FreshShop, P = window.FreshPoints, icons = window.FreshShopIcons;
   if (!shop || !P || !P.mutations) return;
-  const M = P.mutations, KEY = "fresh:summon:v1", DAILY = M.daily, MAX_RATE = M.max, PITY = 10;
+  const M = P.mutations, KEY = "fresh:summon:v1", PITY = 10;
   const $ = s => document.querySelector(s), fmt = new Intl.NumberFormat(), short = new Intl.NumberFormat("en", {notation: "compact"});
   const price = n => n >= 10000 ? short.format(n) : fmt.format(n);
   const RANK = ["common", "rare", "epic", "legendary", "divine", "secret"];
@@ -63,7 +63,10 @@
   }
   const rate = M.rate;
   // the bank only grows in gis-points.js while a Fresh page is watched; it holds at most a day's worth
-  const banked = st => Math.min(DAILY, st.bank);
+  const banked = st => st.bank;
+  // what collecting is multiplied by: 1, plus x for every mutated item whose mutation has one
+  const mult = () => M.boost();
+  const times = x => "×" + +x.toFixed(2);
   const settle = st => { st.bank = banked(st); if (st.day !== today()) { st.day = today(); st.got = 0; } return st; };
 
   // a box with a set (the Santa box) gives only its own items; the others never give a set's items
@@ -123,8 +126,8 @@
   async function collect() {
     try {
       return await P.transaction("Fresh", wallet => {
-        const st = settle(read()), room = Math.max(0, DAILY - st.got), n = Math.min(room, Math.floor(st.bank));
-        if (n <= 0) return {ok: false, reason: room ? "empty" : "cap"};
+        const st = settle(read()), n = Math.floor(st.bank);
+        if (n <= 0) return {ok: false, reason: "empty"};
         if (!wallet.adjust(n, "Mutation earnings")) return {ok: false, reason: "storage"};
         st.bank -= n; st.got += n;
         wallet.write(KEY, st);
@@ -246,23 +249,22 @@
 
   function drawMine() {
     const st = read(), list = Object.entries(st.muts).filter(([id, m]) => shop.item(id) && MUTS[m]).sort((a, b) => ORDER.indexOf(b[1]) - ORDER.indexOf(a[1]));
-    $("[data-summon-mine]").innerHTML = list.length ? list.map(([id, m]) => { const item = shop.item(id); return `<li class="sm-mine m-${m}"><span class="sm-mine-pic">${pic(item)}</span><b>${item.name}</b><small><i class="sm-tag m-${m}">${MUTS[m].name}</i> +${MUTS[m].ps} points/s</small></li>`; }).join("")
+    $("[data-summon-mine]").innerHTML = list.length ? list.map(([id, m]) => { const item = shop.item(id); return `<li class="sm-mine m-${m}"><span class="sm-mine-pic">${pic(item)}</span><b>${item.name}</b><small><i class="sm-tag m-${m}">${MUTS[m].name}</i> +${MUTS[m].ps} points/s${M.boosts[m] ? ` · +${Math.round(M.boosts[m] * 100)}% study points` : ""}</small></li>`; }).join("")
       : '<li class="sm-empty">No mutations yet. Any prize can come out mutated, from shiny up to the ultra-rare eternal.</li>';
   }
 
   // the bank counts up every second (the earning itself is in gis-points.js)
   let tick = 0;
   function drawBank() {
-    const st = read(), r = rate(st), b = banked(st), got = st.day === today() ? st.got : 0, room = Math.max(0, DAILY - got);
+    const st = read(), r = rate(st), b = banked(st), got = st.day === today() ? st.got : 0, x = mult(st);
     const where = M.where();
-    $("[data-summon-rate]").textContent = !r ? "No mutations yet" : where === "tab" ? "Earning in another tab. Only one tab earns." : where === "offline" ? "You're offline. Earning is paused." : `+${r.toFixed(3)} points a second on any Fresh page${r >= MAX_RATE ? " (the most there is)" : ""}`;
+    $("[data-summon-rate]").textContent = !r ? "No mutations yet" : where === "tab" ? "Earning in another tab. Only one tab earns." : where === "offline" ? "You're offline. Earning is paused." : `+${r.toFixed(3)} points a second on any Fresh page`;
     $("[data-summon-bank]").textContent = b.toFixed(2);
-    $("[data-summon-day]").textContent = `${fmt.format(got)} / ${DAILY} collected today`;
-    $("[data-summon-daybar]").style.width = Math.min(100, got / DAILY * 100) + "%";
+    $("[data-summon-day]").textContent = `${fmt.format(got)} collected today`;
+    $("[data-summon-mult]").innerHTML = x > 1 ? `Study points multiplier <b>${times(x)}</b>: every question and activity gives ${times(x)} the points` : "Golden, Festive, Rainbow, Crystal, Blood moon and Eternal mutations multiply the points you earn by studying";
     const btn = $("[data-summon-collect]");
-    btn.disabled = Math.floor(b) < 1 || !room;
-    btn.textContent = !room ? "Back tomorrow" : `Collect ${fmt.format(Math.min(room, Math.floor(b)))}`;
-    $("[data-summon-full]").hidden = !(r && b >= DAILY - .01);
+    btn.disabled = Math.floor(b) < 1;
+    btn.textContent = `Collect ${fmt.format(Math.floor(b))}`;
   }
 
   function drawAvatar() { shop.avatar(stage, null, {motion: "spin"}); }
@@ -313,7 +315,7 @@
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !reveal.hidden) close(); });
   $("[data-summon-collect]").addEventListener("click", async () => {
     const r = await collect();
-    status.textContent = r.ok ? `Collected ${fmt.format(r.n)} points from your mutations.` : r.reason === "cap" ? `That's today's ${DAILY} collected. More tomorrow.` : r.reason === "empty" ? "Nothing to collect yet." : "Could not save this.";
+    status.textContent = r.ok ? `Collected ${fmt.format(r.n)} points from your mutations.` : r.reason === "empty" ? "Nothing to collect yet." : "Could not save this.";
     if (r.ok) shop.cheer(stage);
     drawAll();
   });
