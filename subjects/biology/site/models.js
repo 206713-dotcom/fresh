@@ -443,7 +443,7 @@
       for (let i = dots.length - 1; i >= 0; i--) { const d = dots[i]; d.p += dt * 0.9; if (d.lost) { d.lost += dt; if (d.lost > 1.2) dots.splice(i, 1); continue; } if (d.p >= 1) { if (d.lv + 1 >= n || Math.random() > e / 100) { d.lost = 0.001; } else { d.lv++; d.p = 0; } } }
       rows.forEach((r, i) => { g.fillStyle = COLS[i]; rr(g, cx - r.bw / 2, r.y - bh / 2, r.bw, bh, Math.min(6, r.bw / 2)); g.fill(); txt(g, narrow ? SHORT[i] : NAMES[i], nameW, r.y, C.ink2, narrow ? 11.5 : 12.5, 'right', 600); txt(g, (r.x < 10 ? f1(r.x) : fmt(r.x)) + ' kJ', w - valW, r.y, C.ink, narrow ? 11.5 : 12.5, 'left', 600); });
       dots.forEach(d => { const r = rows[d.lv]; if (!r) return; const x = cx + d.off * Math.min(r.bw, 60) * 0.8; if (d.lost) { const k = d.lost / 1.2, hx = x + d.side * (6 + k * 34), hy = r.y - bh / 2 - 2 - k * 22 + Math.sin(k * 12) * 3; g.fillStyle = `rgba(214,69,69,${0.85 * (1 - k)})`; circ(g, hx, hy, 2.6); g.fill(); return; } const y = lerp(r.y + bh / 2 - 4, r.y - rowH + bh / 2, d.p); g.fillStyle = 'rgba(201,154,30,.95)'; circ(g, x, y, 2.6); g.fill(); });
-      if (RM) rows.forEach((r, i) => { if (i < n - 1) { txt(g, '≈', cx + Math.max(r.bw / 2, 20) + 16, r.y - 6, C.red, 13, 'center', 700); } });
+      if (RM) rows.forEach((r, i) => { if (i < n - 1) for (let k = 0; k < 6; k++) { const sd = k % 2 ? 1 : -1, q = (k >> 1) / 3, x = cx + sd * (6 + q * 34), y = r.y - bh / 2 - 4 - q * 18; g.fillStyle = `rgba(214,69,69,${0.85 - q * 0.5})`; circ(g, x, y, 2.6); g.fill(); } });
       txt(g, '● energy passed on', bx0, h - 12, C.gold, 11.5, 'left', 600); txt(g, '● lost as heat', bx0 + (narrow ? 112 : 130), h - 12, C.red, 11.5, 'left', 600);
     }, 0);
     wire(body, S, () => { dots.length = 0; ui(); }, L); ui();
@@ -595,7 +595,7 @@
       if (S.play && !RM) { ph += dt * TAU / 5; const np = 50 - 50 * Math.cos(ph); S.dir = Math.sign(np - S.p) || S.dir; S.p = np; prevP = np; const inp = body.querySelector('[data-k=p]'); inp.value = np; ui('play'); }
       if (!RM && !S.play && S.dir && performance.now() - (S.at || 0) > 600) { S.dir = 0; ui(); }
       const p = (sh.p += (S.p - sh.p) * cl(dt * 8)) / 100, vel = RM ? S.dir * 0.6 : cl((S.p - (sh.last || S.p)) / Math.max(dt, 0.001) / 60, -1, 1); sh.last = S.p; sh.v += (vel - sh.v) * cl(dt * 6); const dp = RM ? -S.dir * 0.6 : -sh.v;
-      const P = { x: 8, y: 8, w: w - 16, h: h - 16 }; panel(g, P); const D = P.w < 460 ? { x: P.x, y: P.y, w: P.w, h: P.h - 70 } : { x: P.x, y: P.y, w: P.w - 112, h: P.h }, cx = D.x + D.w / 2, s = Math.min(D.w / 300, D.h / 330);
+      const P = { x: 8, y: 8, w: w - 16, h: h - 16 }; panel(g, P); const D = P.w < 460 ? { x: P.x, y: P.y, w: P.w, h: P.h - 70 } : { x: P.x, y: P.y, w: P.w - 112, h: P.h }, cx = D.x + D.w / 2, s = Math.min(D.w / 380, D.h / 330);
       const air = Math.abs(dp) > 0.08 ? (dp < 0 ? 1 : -1) : 0, fs = cl(11 * s + 1, 10.5, 12.5);
       if (S.view === 'jar') {
         const top = D.y + 40 * s, bot = D.y + D.h - 70 * s, jw = 190 * s;
@@ -734,7 +734,7 @@
       g.fillStyle = 'rgba(79,163,95,.12)'; g.fillRect(A.b.x, A.Y(7), A.b.w, A.Y(4) - A.Y(7)); txt(g, 'normal range', A.b.x + A.b.w - 4, A.Y(5.5), C.g, 11, 'right', 600);
       if (S.who === 't1') { g.save(); g.setLineDash([3, 4]); g.strokeStyle = C.red; g.beginPath(); g.moveTo(A.b.x, A.Y(10)); g.lineTo(A.b.x + A.b.w, A.Y(10)); g.stroke(); g.restore(); txt(g, 'glucose in urine above this', A.b.x + 6, A.Y(10) - 9, C.red, 11, 'left', 600); }
       const ev = (x, s2, col) => { g.save(); g.setLineDash([2, 3]); g.strokeStyle = col; g.beginPath(); g.moveTo(A.X(x), A.b.y); g.lineTo(A.X(x), A.b.y + A.b.h); g.stroke(); g.restore(); txt(g, s2, A.X(x) + 4, A.b.y + 8, col, 11, 'left', 600); };
-      ev(1, 'meal', '#b5612f'); if (S.ex) { g.fillStyle = 'rgba(232,135,90,.09)'; g.fillRect(A.X(4), A.b.y, A.X(5) - A.X(4), A.b.h); txt(g, 'exercise', A.X(4.5), A.b.y + 22, '#b5612f', 11, 'center', 600); } if (S.who === 'inj') { ev(50 / 60, '', C.blue); txt(g, 'injection', A.X(50 / 60) - 4, A.b.y + 24, C.blue, 11, 'right', 600); }
+      ev(1, 'meal', '#b5612f'); if (S.ex) { g.fillStyle = 'rgba(232,135,90,.09)'; g.fillRect(A.X(4), A.b.y, A.X(5) - A.X(4), A.b.h); txt(g, 'exercise', A.X(4.5), A.b.y + 22, '#b5612f', 11, 'center', 600); } if (S.who === 'inj') { ev(50 / 60, '', C.blue); txt(g, 'insulin injected', A.X(50 / 60) + 4, A.b.y + 24, C.blue, 11, 'left', 600); }
       spath(g, A, s.ts, s.Gs, 'rgba(19,44,39,.18)', 3); spath(g, A, s.ts, s.Gs, C.red, 3.2, null, t); const G = at(s.Gs, t); cursor(g, A, t); pt(g, A.X(t), A.Y(G)); tag(V, A.X(t), A.Y(G), `${f1(G)} mmol/dm³`, C.red);
       const B = axes(g, { x: 0, y: h - hb, w, h: hb }, { min: 0, max: 6, ticks: [0, 1, 2, 3, 4, 5, 6], label: 'Time / hours' }, { min: 0, max: 5, ticks: [0, 5], label: 'Hormones' }, { t: 10 });
       spath(g, B, s.ts, s.Is.map(v => Math.min(5, v)), C.blue, 2.4); spath(g, B, s.ts, s.Ns.map(v => Math.min(5, v)), C.p, 2.4); cursor(g, B, t);
@@ -755,7 +755,7 @@
       for (let i = 0; i <= 1200; i++) { const t = i * 0.1, E = S.meet; let a = 0;
         if (S.first === 'vac') a += resp(t, 4, 14, 1, 12); if (S.first === 'pas') a += 2.2 * Math.exp(-t / 10) * sm(t / 0.6);
         a += S.first === 'vac' ? resp(t - E, 1, 6, 6, 30) : resp(t - E, 4, 14, 1.4, 14);
-        if (t >= E && i > 0 && Math.abs(t - E) < 0.05) P = 1; if (P > 0) { P *= Math.exp((1.2 - 2.5 * a) * 0.1); if (P < 1) P = 0; P = Math.min(P, 1e6); } peak = Math.max(peak, P);
+        if (t >= E && i > 0 && Math.abs(t - E) < 0.05) P = 1; if (P > 0) { P *= Math.exp((1.4 - 2.5 * a) * 0.1); if (P < 1) P = 0; P = Math.min(P, 1e6); } peak = Math.max(peak, P);
         ts.push(t); As.push(a); Ps.push(P); }
       ser = { ts, As, Ps, peak }; return ser;
     }
