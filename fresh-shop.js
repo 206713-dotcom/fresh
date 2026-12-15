@@ -256,6 +256,30 @@
     I("frame-cloudkingdom", "Cloud kingdom", 0, "legendary", {summon: true}),
     I("frame-crystalcave", "Crystal cave", 0, "divine", {summon: true}),
     I("frame-eventhorizon", "Event horizon", 0, "secret", {summon: true}),
+    // the Santa box (summon.js, limited to the festive season): its own set, never in the other boxes
+    I("colour-snowdrift", "Snowdrift", 0, "common", {c: "#f4f8ff", summon: true, santa: true, xmas: true}),
+    I("colour-hollyberry", "Holly berry", 0, "rare", {c: "#c4122f", summon: true, santa: true, xmas: true}),
+    I("colour-evergreen", "Evergreen", 0, "rare", {c: "#1f6b3a", summon: true, santa: true, xmas: true}),
+    I("colour-cinnamon", "Cinnamon", 0, "epic", {c: "#b8733a", summon: true, santa: true, xmas: true}),
+    I("colour-frostbite", "Frostbite", 0, "epic", {c: "#9fe8ff", summon: true, santa: true, xmas: true}),
+    I("colour-northstar", "North star", 0, "legendary", {c: "#fff2a8", summon: true, santa: true, xmas: true}),
+    I("colour-mistletoe", "Mistletoe", 0, "divine", {c: "#3fae5a", summon: true, santa: true, xmas: true}),
+    I("pet-gingercat", "Gingerbread cat", 0, "common", {base: "pet-cat", pal: ["#c98a4b", "#8a5a2e"], summon: true, santa: true, xmas: true}),
+    I("pet-reindeer", "Reindeer", 0, "rare", {base: "pet-dog", pal: ["#8a5a3b", "#5b3a22", "#c8282d"], summon: true, santa: true, xmas: true}),
+    I("pet-elfduck", "Elf duck", 0, "rare", {base: "pet-duck", pal: ["#2f9e4f", "#1f6b3a", "#c8282d"], summon: true, santa: true, xmas: true}),
+    I("pet-santapenguin", "Santa penguin", 0, "epic", {base: "pet-penguin", pal: ["#c8282d", "#f6f4ee", "#f2c230"], summon: true, santa: true, xmas: true}),
+    I("pet-frostdragon", "Frost dragon", 0, "legendary", {base: "pet-dragon", pal: ["#eef7ff", "#9fd8ff", "#c8282d"], summon: true, santa: true, xmas: true}),
+    I("pet-yulephoenix", "Yule phoenix", 0, "divine", {base: "pet-phoenix", pal: ["#c8102e", "#1f8a4c", "#ffd23f"], summon: true, santa: true, xmas: true}),
+    I("pet-northpoleunicorn", "North Pole unicorn", 0, "secret", {base: "pet-unicorn", pal: ["#ffffff", "#c8282d", "#2f9e4f"], summon: true, santa: true, xmas: true}),
+    I("hat-elfwizard", "Elf hat", 0, "rare", {base: "hat-wizard", hc: ["#2f9e4f", "#c8282d"], summon: true, santa: true, xmas: true}),
+    I("hat-hollycrown", "Holly crown", 0, "epic", {base: "hat-crown", hc: ["#1f6b3a", "#c8282d"], summon: true, santa: true, xmas: true}),
+    I("hat-frostsanta", "Frost Santa hat", 0, "epic", {base: "hat-santa", hc: ["#7fd3ff", "#ffffff"], summon: true, santa: true, xmas: true}),
+    I("hat-goldsanta", "Golden Santa hat", 0, "legendary", {base: "hat-santa", hc: ["#f2c230", "#fff6d8"], summon: true, santa: true, xmas: true}),
+    I("hat-midnightsanta", "Midnight Santa hat", 0, "secret", {base: "hat-santa", hc: ["#0b1026", "#fff3c4"], summon: true, santa: true, xmas: true}),
+    I("frame-giftwrap", "Gift wrap", 0, "common", {summon: true, santa: true, xmas: true}),
+    I("frame-fireplace", "Fireplace", 0, "rare", {summon: true, santa: true, xmas: true}),
+    I("frame-snowglobe", "Snow globe", 0, "legendary", {summon: true, santa: true, xmas: true}),
+    I("frame-northpole", "North Pole", 0, "divine", {summon: true, santa: true, xmas: true}),
   ];
   const byId = new Map(ITEMS.map(item => [item.id, item]));
   const KINDS = SLOTS.map(([kind]) => kind);
@@ -315,7 +339,7 @@
   }
 
   // Mutations from Summon boxes (summon.js keeps them): the best one on anything worn makes the avatar glow
-  const AURAS = ["shiny", "frozen", "golden", "neon", "rainbow", "inferno", "galaxy", "celestial"];
+  const AURAS = ["shiny", "frozen", "golden", "neon", "toxic", "festive", "rainbow", "electric", "inferno", "crystal", "galaxy", "shadow", "bloodmoon", "glitch", "celestial", "void", "eternal"];
   function auraOf(worn) {
     let m = {};
     try { m = (JSON.parse(localStorage.getItem("fresh:summon:v1")) || {}).muts || {}; } catch {}
@@ -576,7 +600,7 @@
     if (document.querySelector("link[data-fresh-avatar-css]")) return;
     const link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = new URL("fresh-avatar.css?v=8", home).href;
+    link.href = new URL("fresh-avatar.css?v=9", home).href;
     link.dataset.freshAvatarCss = "";
     document.head.append(link);
   }

@@ -112,7 +112,7 @@
     "pet-frog": ["#5cbf6e", "#3e8e41"], "pet-turtle": ["#8fd08a", "#3f9a5a"], "pet-penguin": ["#1f2a36", "#c8282d", "#f39a2b"],
     "pet-unicorn": ["#fbf3fb", "#f08fb0", "#f6cb55", "#f8c7d8:1"], "pet-phoenix": ["#f2672e", "#ff9a2e", "#ffd23f"],
     "hat-crown": ["#e9b824", "#d7262b"], "hat-wizard": ["#4b3a9c", "#f3c24b", "#3b2d7a"], "hat-tophat": ["#22282a", "#c8282d"],
-    "hat-diamond": ["#5fd3d6", "#c4f4f5", "#2ea3a8"],
+    "hat-diamond": ["#5fd3d6", "#c4f4f5", "#2ea3a8"], "hat-santa": ["#c8282d", "#f6f4ee"],
   };
   const swapOf = item => {
     const pal = item.pal || item.hc;
