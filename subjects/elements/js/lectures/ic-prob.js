@@ -104,13 +104,13 @@ EL.lec.compose({
    }
   ]
  },
- "hook": "Probability measures how likely something is, on a scale from nought to one. This lecture finds the probability of a single event and of it not happening, then uses experiments and expected frequency to predict results.",
+ "hook": "So today, we're going to measure chance with numbers. And by the end, you'll be able to find the probability of an event, the probability that it doesn't happen, and how often to expect it. In 1654, two French mathematicians, Blaise Pascal and Pierre de Fermat, wrote letters to each other about a gambling puzzle: how do you split the prize fairly if a game stops halfway? Their answers started probability as a branch of maths. Now it's used everywhere, from weather forecasts to medicine.",
  "ideas": [
-  "Every probability lies between nought and one. Nought means impossible, one means certain, and one half means an even chance. You can write a probability as a fraction, a decimal or a percentage, so one quarter, nought point two five and twenty five percent are all the same.",
-  "When all the outcomes are equally likely, the probability is the number of outcomes you want divided by the total number of outcomes. A bag with three red and seven blue counters has ten counters, so the probability of red is three tenths.",
-  "An event either happens or it does not, so the two probabilities add up to one. If the probability that a counter is blue is nought point eight, the probability that it is not blue is one take away nought point eight, which is nought point two.",
-  "Sometimes you cannot work out a probability, for example with a spinner that may be unfair. Then you experiment. The relative frequency is the number of times the event happened divided by the number of trials. It is an estimate of the probability, and the more trials you do, the better the estimate.",
-  "The expected frequency is the number of trials times the probability. Roll a fair dice one hundred and twenty times and you expect about twenty sixes. Fair means every outcome is equally likely, biased means it is not, and chosen at random means every item has the same chance of being picked."
+  "So how do we measure chance? On a scale from zero to one. Have a look at the line. Zero means impossible, one means certain, and a half is an even chance. You can write a probability as a fraction, a decimal or a percentage, so a quarter is nought point two five, or twenty five percent. But never as a ratio, and never in words like one in four.",
+  "How do you find a probability? When the outcomes are equally likely, it's the number of outcomes you want over the total number of outcomes. Have a look at the bar. With three red and seven blue counters, the chance of red is three out of ten. Count the total carefully: it's everything in the bag, not just the other colour. So it's three tenths, not three sevenths.",
+  "What's the chance that something doesn't happen? It's one minus the chance that it does. If the probability of blue is nought point eight, the probability of not blue is nought point two. Have a look at the bar: the two parts always fill the whole. That's also why all the probabilities for one event add up to one. So if you know all but one of them, you can find the last.",
+  "So what's relative frequency? It's how often something actually happened, divided by the number of trials. If a spinner lands on four twenty two times in fifty spins, the relative frequency is twenty two fiftieths, nought point four four. It's an estimate of the probability. Have a look at the bars. More trials give a better estimate, because the luck evens out.",
+  "And expected frequency? It's the number of trials times the probability. A fair dice rolled one hundred and twenty times should land on six about twenty times. Here's the thing, though: about. The real result will usually be close, not exact. Fair means every outcome is equally likely, biased means some come up more often, and chosen at random means every item has the same chance of being picked."
  ],
  "examples": [
   {
@@ -119,7 +119,11 @@ EL.lec.compose({
     "\\text{total} = 4 + 5 + 3 = 12",
     "\\text{probability} = \\tfrac{3}{12} = \\tfrac14"
    ],
-   "a": "\\tfrac14"
+   "a": "\\tfrac14",
+   "say": [
+    "Add up all the counters: four plus five plus three is twelve.",
+    "Three of them are green, so the probability is three twelfths, which is one quarter."
+   ]
   },
   {
    "q": "The probability that a counter is blue is $0.8$. What is the probability that it is not blue?",
@@ -127,7 +131,11 @@ EL.lec.compose({
     "\\text{not blue} = 1 - 0.8",
     "= 0.2"
    ],
-   "a": "0.2"
+   "a": "0.2",
+   "say": [
+    "Not blue is one minus the probability of blue.",
+    "One minus nought point eight is nought point two."
+   ]
   },
   {
    "q": "Twenty cards are numbered from $1$ to $20$. One card is taken at random. Find the probability that its number is prime.",
@@ -135,7 +143,11 @@ EL.lec.compose({
     "2,\\ 3,\\ 5,\\ 7,\\ 11,\\ 13,\\ 17,\\ 19: \\ 8 \\text{ cards}",
     "\\text{probability} = \\tfrac{8}{20} = \\tfrac25"
    ],
-   "a": "\\tfrac25"
+   "a": "\\tfrac25",
+   "say": [
+    "List the primes up to twenty: two, three, five, seven, eleven, thirteen, seventeen and nineteen, so eight cards.",
+    "Eight out of twenty simplifies to two fifths."
+   ]
   },
   {
    "q": "A spinner can land on red, blue, green or yellow. The probability of red is $0.35$ and of blue is $0.25$. Green and yellow are equally likely. Find the probability of green.",
@@ -144,7 +156,12 @@ EL.lec.compose({
     "2x = 1 - 0.6 = 0.4",
     "x = 0.2"
    ],
-   "a": "0.2"
+   "a": "0.2",
+   "say": [
+    "All the probabilities add up to one, and green and yellow are both x.",
+    "So two x is one minus nought point six, which is nought point four.",
+    "That makes x nought point two."
+   ]
   },
   {
    "q": "A four-sided spinner landed on $4$ a total of $22$ times in $50$ spins. Estimate how many times it will land on $4$ in the next $300$ spins.",
@@ -152,7 +169,11 @@ EL.lec.compose({
     "\\text{relative frequency} = \\tfrac{22}{50} = 0.44",
     "300 \\times 0.44 = 132"
    ],
-   "a": "132"
+   "a": "132",
+   "say": [
+    "The relative frequency is twenty two over fifty, nought point four four.",
+    "Multiply by the number of spins: three hundred times nought point four four is one hundred and thirty two."
+   ]
   },
   {
    "q": "The probability that a seed grows is $0.85$. A gardener plants $400$ seeds. How many are expected to grow?",
@@ -160,7 +181,11 @@ EL.lec.compose({
     "\\text{expected frequency} = \\text{number of trials} \\times \\text{probability}",
     "400 \\times 0.85 = 340"
    ],
-   "a": "340"
+   "a": "340",
+   "say": [
+    "Expected frequency is the number of trials times the probability.",
+    "Four hundred times nought point eight five is three hundred and forty seeds."
+   ]
   }
  ]
 });

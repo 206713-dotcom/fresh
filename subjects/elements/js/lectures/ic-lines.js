@@ -186,13 +186,13 @@ EL.lec.compose({
    }
   ]
  },
- "hook": "Every point on a flat grid can be named with two numbers, and every straight line has a steepness you can count. This lesson is about reading and plotting coordinates, drawing straight-line graphs from a table of values, and finding the gradient of a line by counting squares.",
+ "hook": "So today, we're going to plot points, draw straight lines and measure how steep they are. And by the end, you'll be able to read coordinates in all four quadrants, draw a line from its equation and find its gradient from a grid. In 1637, the French mathematician René Descartes published the idea of fixing a point with two numbers. That one idea joined algebra and geometry together. It's why we still call them Cartesian coordinates.",
  "ideas": [
-  "A point is written as two numbers in a bracket. The first number tells you how far across to go, and the second how far up or down. Negative numbers go left or down. So the point minus three, two is three to the left of the origin and two up. Remember: along the corridor, then up the stairs.",
-  "To draw a straight-line graph, make a table of values. Choose some values of x, such as nought, one and two, and work out y for each one. For y equals two x minus one, they give minus one, one and three. Plot at least three points, so that a mistake shows up, then join them with a ruler.",
-  "The gradient tells you how steep a line is. Pick two points where the line crosses grid corners. Count how many units it goes up, and how many units it goes across. Then divide the rise by the run. Up six and across three gives a gradient of six divided by three, which is two.",
-  "Read the direction from left to right. A line going uphill has a positive gradient. A line going downhill has a negative gradient, so put a minus sign in front. A flat, horizontal line has a gradient of nought, and the steeper the line, the bigger the number.",
-  "Always check the scale on each axis before you count. If one square across is one unit but one square up is five units, then counting squares gives the wrong answer. Count the units shown by the numbers on the axes, not the squares."
+  "So how do you read a coordinate? Across first, then up or down. Have a look at the grid. The point minus three, two is three to the left of the origin and two up. A negative x means left, and a negative y means down. Remember it as along the corridor, then up the stairs.",
+  "How do you draw y equals two x minus one? Make a table of values. When x is zero, y is minus one; when x is one, y is one; and when x is two, y is three. Have a look at the points: they sit in a perfect straight line. Plot at least three points, so a mistake shows up straight away. Then join them with a ruler, right across the grid.",
+  "So what's the gradient? It's how steep the line is: the rise divided by the run. Pick two points where the line crosses grid corners exactly. Count the units up, then the units across. Up six and across three gives a gradient of six divided by three, which is two. So for every one unit across, the line goes up two.",
+  "Does the direction matter? Yes, completely. Have a look at the lines. A line going up from left to right has a positive gradient, and a line going down has a negative gradient. A horizontal line has a gradient of zero, because it doesn't rise at all. So always read the line from left to right, like a sentence.",
+  "And what if the axes have different scales? Here's where lots of marks go: count units, not squares. If one square up is five units and one square across is one unit, then four squares up is twenty units. Have a look at the scale on each axis before you count anything. Then the gradient is the units up divided by the units across."
  ],
  "examples": [
   {
@@ -201,7 +201,11 @@ EL.lec.compose({
     "\\text{Left is negative: } x = -4",
     "\\text{Down is negative: } y = -3"
    ],
-   "a": "(-4, -3)"
+   "a": "(-4, -3)",
+   "say": [
+    "Left of the origin is negative, so x is minus four.",
+    "Down is negative too, so y is minus three."
+   ]
   },
   {
    "q": "Complete the table of values for $y = 3x - 2$ for $x = -1, 0, 1, 2$.",
@@ -210,7 +214,12 @@ EL.lec.compose({
     "x = 0: \\ y = -2",
     "x = 1: \\ y = 1, \\quad x = 2: \\ y = 4"
    ],
-   "a": "-5,\\ -2,\\ 1,\\ 4"
+   "a": "-5,\\ -2,\\ 1,\\ 4",
+   "say": [
+    "When x is minus one, y is three times minus one, minus two, which is minus five.",
+    "When x is zero, y is minus two.",
+    "And when x is one and two, y is one and four."
+   ]
   },
   {
    "q": "A straight line passes through the grid points $(1, 1)$ and $(4, 7)$. Find its gradient.",
@@ -219,7 +228,12 @@ EL.lec.compose({
     "\\text{Up: } 7 - 1 = 6 \\text{ units}",
     "\\text{gradient} = \\dfrac{6}{3} = 2"
    ],
-   "a": "2"
+   "a": "2",
+   "say": [
+    "Across from one to four is three units.",
+    "Up from one to seven is six units.",
+    "So the gradient is six over three, which is two."
+   ]
   },
   {
    "q": "A straight line passes through the grid points $(-2, 4)$ and $(2, -2)$. Find its gradient.",
@@ -228,7 +242,12 @@ EL.lec.compose({
     "\\text{Down: 6 units, so the rise is } -6",
     "\\text{gradient} = \\dfrac{-6}{4} = -\\dfrac32"
    ],
-   "a": "-\\tfrac32"
+   "a": "-\\tfrac32",
+   "say": [
+    "From left to right, the line goes four units across.",
+    "It goes down six units, so the rise is minus six.",
+    "Minus six over four simplifies to minus three over two."
+   ]
   },
   {
    "q": "On a graph, one square across is 1 unit and one square up is 5 units. A line goes up 4 squares for every 2 squares across. Find its gradient.",
@@ -237,7 +256,12 @@ EL.lec.compose({
     "\\text{Run} = 2 \\text{ units}",
     "\\text{gradient} = \\dfrac{20}{2} = 10"
    ],
-   "a": "10"
+   "a": "10",
+   "say": [
+    "Four squares up is four times five, twenty units.",
+    "Two squares across is two units.",
+    "So the gradient is twenty over two, which is ten."
+   ]
   }
  ]
 });

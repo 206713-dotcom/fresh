@@ -74,13 +74,13 @@ EL.lec.compose({
    }
   ]
  },
- "hook": "Are taller people heavier? Do hotter days sell more ice cream? A scatter diagram shows whether two quantities are related, and a line of best fit lets you estimate one from the other.",
+ "hook": "So today, we're going to look for links between two sets of data using scatter diagrams. And by the end, you'll be able to plot one, describe the correlation and use a line of best fit to make an estimate. In the 1880s, the scientist Francis Galton plotted the heights of parents against the heights of their grown up children. Tall parents tended to have tall children. That idea of tended to is exactly what a scatter diagram shows.",
  "ideas": [
-  "A scatter diagram shows whether two quantities are related. Each pair of values, such as the hours one student revised and that student’s mark, is one point, marked with a small cross.",
-  "If the points go up from left to right, there is positive correlation: as one value increases, the other tends to increase. If they go down, there is negative correlation. If there is no pattern at all, there is zero correlation.",
-  "A line of best fit is one straight line, drawn with a ruler by eye, through the middle of the points. It should go across the whole set of data, with roughly as many points on each side. It does not have to pass through any of the points, and it should not be forced through the origin.",
-  "To estimate a value, go from the given value on one axis to the line, then across to the other axis. Estimates inside the range of the data are reliable. Far outside it, the trend may not continue, so the estimate is not reliable.",
-  "Correlation shows a pattern, but it does not prove that one thing causes the other. Ice cream sales and sunburn rise together because sunny weather drives both of them."
+  "So how do you draw a scatter diagram? Each pair of values becomes one point, with one value across and the other up. Have a look at the diagram. Mark each point with a small, neat cross, exactly at its coordinates. Don't join them up. It's the pattern of the whole cloud of points that matters.",
+  "What does correlation mean? Positive correlation means that as one value goes up, the other tends to go up too, like hours revising and test scores. Negative correlation means that as one goes up, the other tends to go down, like temperature and coats sold. And zero correlation means there's no pattern at all. Have a look at the points. The closer they hug a straight line, the stronger the correlation.",
+  "So how do you draw a line of best fit? By eye, with a ruler, as one straight line. It should run across the whole set of data, following the trend. Have a look at the line. Roughly as many points should sit on each side of it, all the way along. It doesn't have to go through any of the points, and it doesn't have to go through the origin.",
+  "How do you use the line to estimate? Go from the value you know on one axis to the line, then across or down to the other axis. Have a look at the graph. An estimate inside the range of your data is reliable. But here's the surprising part: outside the range, it can be nonsense, like a negative number of ice creams. So only trust estimates within the data.",
+  "And does correlation prove that one thing causes the other? No. Ice cream sales and sunburn are positively correlated, but ice cream doesn't cause sunburn; hot sunny weather causes both. Have a look at the points again. Correlation tells you there's a pattern, but it doesn't tell you why. In an exam, describe the correlation, then explain it carefully in context."
  ],
  "examples": [
   {
@@ -89,7 +89,11 @@ EL.lec.compose({
     "\\text{as the temperature goes up, fewer coats are sold}",
     "\\text{one increases while the other decreases}"
    ],
-   "a": "\\text{negative correlation}"
+   "a": "\\text{negative correlation}",
+   "say": [
+    "As the temperature goes up, fewer coats are sold.",
+    "One goes up while the other goes down, so that's negative correlation."
+   ]
   },
   {
    "q": "The line of best fit for some data, with $x$ from $5$ to $25$, is $y = 2x + 30$. Estimate $y$ when $x = 12$.",
@@ -97,7 +101,11 @@ EL.lec.compose({
     "y = 2 \\times 12 + 30",
     "= 54"
    ],
-   "a": "54"
+   "a": "54",
+   "say": [
+    "Twelve is inside the data, from five to twenty five, so put x equals twelve into the line: two times twelve plus thirty.",
+    "That gives fifty four."
+   ]
   },
   {
    "q": "The line of best fit for temperature, $x$ $^\\circ$C, and ice creams sold, $y$, is $y = 4x - 20$. Estimate the temperature on a day when $60$ ice creams are sold.",
@@ -106,7 +114,12 @@ EL.lec.compose({
     "4x = 80",
     "x = 20"
    ],
-   "a": "20\\ ^\\circ\\text{C}"
+   "a": "20\\ ^\\circ\\text{C}",
+   "say": [
+    "Put y equals sixty into the line: four x minus twenty equals sixty.",
+    "Add twenty to both sides: four x equals eighty.",
+    "Divide by four: twenty degrees."
+   ]
   },
   {
    "q": "Points on a scatter diagram are $(2, 77)$, $(3, 68)$, $(4, 66)$, $(5, 58)$, $(6, 30)$, $(7, 52)$ and $(8, 43)$. Which point does not follow the trend?",
@@ -114,7 +127,11 @@ EL.lec.compose({
     "\\text{the values of } y \\text{ fall by about 5 each time } x \\text{ goes up by 1}",
     "(6, 30) \\text{ is far below this trend}"
    ],
-   "a": "(6, 30)"
+   "a": "(6, 30)",
+   "say": [
+    "The y values fall by about five each time x goes up by one.",
+    "But six, thirty sits far below that trend, so that's the point that doesn't fit."
+   ]
   },
   {
    "q": "The same line, $y = 4x - 20$, was drawn for temperatures from $10$ to $30$ $^\\circ$C. Why should it not be used for $0$ $^\\circ$C?",
@@ -122,7 +139,11 @@ EL.lec.compose({
     "0 \\text{ is outside the range of the data}",
     "\\text{it would even give } 4 \\times 0 - 20 = -20 \\text{ ice creams}"
    ],
-   "a": "\\text{extrapolation is unreliable}"
+   "a": "\\text{extrapolation is unreliable}",
+   "say": [
+    "Nought degrees is outside the range of the data, which went from ten to thirty.",
+    "In fact, the line would give four times nought minus twenty: minus twenty ice creams, which is impossible."
+   ]
   }
  ]
 });

@@ -171,13 +171,13 @@ EL.lec.compose({
    }
   ]
  },
- "hook": "Every equation has a picture. With a table of values you can draw straight lines, U-shaped curves and the two branches of a reciprocal graph, and then solve equations just by reading where the graphs cross.",
+ "hook": "So today, we're going to draw graphs of lines, quadratics and reciprocals, and use them to solve equations. And by the end, you'll be able to plot a curve from a table of values, read off its roots, and sketch it with its line of symmetry. Throw a ball and watch its path. In 1638, Galileo showed that the path of a thrown object is a parabola: the same shape as a quadratic graph, upside down. So these curves aren't just on paper; they're flying past you all the time.",
  "ideas": [
-  "To make a table of values, put each x value into the equation. Square negative numbers carefully: when x is minus two, x squared is plus four. Plot the points, then join them with a smooth curve, or with a ruler if the graph is a straight line.",
-  "Learn the shapes. y equals a x plus b is a straight line. x squared plus a x plus b is a U shape. Minus x squared plus a x plus b is upside down, like a hill. And a over x has two separate branches, with no point where x is nought.",
-  "The roots of a quadratic equation, where the expression equals nought, are where its graph crosses the x axis. Read off the x coordinates there. A graph that crosses twice gives two roots.",
-  "To solve an equation using two graphs, find where they cross and read the x coordinates. For x squared equals x plus two, the curve and the line cross at x equals minus one and x equals two. To solve the quadratic equal to a number, draw the horizontal line y equals that number.",
-  "A quadratic graph is symmetrical. Its line of symmetry is halfway between the roots, so if the roots are minus one and three, it is the line x equals one. A sketch shows the right shape and marks where the graph crosses the axes."
+  "So how do you draw a graph from an equation? Make a table of values: choose some x values and work out y for each one. For y equals x squared minus two x minus three, when x is minus two, y is four plus four minus three, which is five. Watch that sign: minus two, all squared, is plus four. Have a look at the graph. Plot each point carefully, then join them with one smooth curve, not straight lines.",
+  "What shapes should you expect? The graph of y equals a x plus b is always a straight line. The graph of y equals x squared plus a x plus b is a U shape, and with minus x squared it's upside down, like a hill. Have a look at the graphs. The graph of y equals a over x is different again: it has two separate branches and no value at x equals zero, because you can't divide by zero. Knowing the shape first helps you spot a point you've plotted wrongly.",
+  "So what are the roots? They're the solutions of x squared plus a x plus b equals zero. On the graph, they're where the curve crosses the x axis, because that's where y is zero. The graph of y equals x squared minus two x minus three crosses at minus one and three, so the roots are x equals minus one and x equals three. If the curve doesn't reach the x axis at all, there are no roots.",
+  "How do you solve an equation using two graphs? Draw both, and read the x coordinates where they cross. Have a look where y equals x squared meets y equals x plus two. They cross at x equals minus one and at x equals two. That's because, at those points, x squared and x plus two are equal. So the crossing points solve x squared equals x plus two.",
+  "And sketching? A sketch shows the right shape and where the graph meets the axes, without a table of values. Here's the surprising part: a quadratic is perfectly symmetrical. Its line of symmetry is halfway between the roots, so for roots at minus one and three, it's x equals one. Have a look at the curve. Find the roots, find where it crosses the y axis by putting x equals zero, then draw the U through those points."
  ],
  "examples": [
   {
@@ -186,7 +186,11 @@ EL.lec.compose({
     "(-2)^2 - 2(-2) - 3",
     "= 4 + 4 - 3 = 5"
    ],
-   "a": "y = 5"
+   "a": "y = 5",
+   "say": [
+    "Put minus two in for x, in brackets: minus two, all squared, minus two times minus two, minus three.",
+    "That's four plus four minus three, which is five."
+   ]
   },
   {
    "q": "Find $y$ when $x = 0.5$ for $y = \\dfrac{6}{x}$.",
@@ -194,7 +198,11 @@ EL.lec.compose({
     "6 \\div 0.5",
     "= 12"
    ],
-   "a": "y = 12"
+   "a": "y = 12",
+   "say": [
+    "It's six divided by nought point five.",
+    "Dividing by a half doubles it, so y is twelve."
+   ]
   },
   {
    "q": "The graph of $y = x^2 - 2x - 3$ crosses the $x$-axis at $x = -1$ and $x = 3$. Write down the solutions of $x^2 - 2x - 3 = 0$ and the line of symmetry.",
@@ -202,7 +210,11 @@ EL.lec.compose({
     "\\text{Roots: } x = -1,\\ x = 3",
     "\\text{Symmetry: } x = \\dfrac{-1 + 3}{2} = 1"
    ],
-   "a": "x = -1,\\ 3;\\quad x = 1"
+   "a": "x = -1,\\ 3;\\quad x = 1",
+   "say": [
+    "The roots are where the graph crosses the x axis: minus one and three.",
+    "The line of symmetry is halfway between them: x equals one."
+   ]
   },
   {
    "q": "Find where the curve $y = x^2$ meets the line $y = x + 2$, using a table of values.",
@@ -211,7 +223,12 @@ EL.lec.compose({
     "x = 2: \\ x^2 = 4,\\ x + 2 = 4",
     "\\text{They meet at } (-1, 1) \\text{ and } (2, 4)"
    ],
-   "a": "x = -1 \\text{ or } x = 2"
+   "a": "x = -1 \\text{ or } x = 2",
+   "say": [
+    "At x equals minus one, both give one.",
+    "At x equals two, both give four.",
+    "So they meet at minus one, one, and at two, four."
+   ]
   },
   {
    "q": "Sketch $y = (x - 1)(x + 3)$, showing where it crosses the axes.",
@@ -220,7 +237,12 @@ EL.lec.compose({
     "x = 0: \\ y = (-1)(3) = -3",
     "\\text{A U shape through } (-3, 0),\\ (1, 0),\\ (0, -3)"
    ],
-   "a": "(-3, 0),\\ (1, 0),\\ (0, -3)"
+   "a": "(-3, 0),\\ (1, 0),\\ (0, -3)",
+   "say": [
+    "y is zero when x minus one is zero or x plus three is zero, so at one and at minus three.",
+    "When x is zero, y is minus one times three, which is minus three.",
+    "So sketch a U shape through those three points."
+   ]
   }
  ]
 });

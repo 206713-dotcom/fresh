@@ -111,13 +111,13 @@ EL.lec.compose({
    }
   ]
  },
- "hook": "Every wall you paint, every field you fence and every pizza you share is a question about length and area. This lesson starts with the metric units and how to change between them, then finds the perimeter and area of the four main flat shapes, and finishes with circles and the slices of a circle called sectors.",
+ "hook": "So today, we're going to convert between units and find the perimeter and area of the shapes you meet most often, circles included. And by the end, you'll be able to find the area of a trapezium, the circumference of a circle and the arc of a sector. Over two thousand years ago, Archimedes trapped pi between two numbers by drawing shapes with ninety six sides inside and outside a circle. He showed it's a bit more than three and ten seventy firsts, and a bit less than three and one seventh. Your calculator does that for you now, but the idea is the same.",
  "ideas": [
-  "Metric units go up in tens, hundreds and thousands. There are ten millimetres in a centimetre, a hundred centimetres in a metre and a thousand metres in a kilometre. A kilogram is a thousand grams, and a litre is a thousand millilitres. To change to a smaller unit, multiply, because you need more of them. To change to a larger unit, divide.",
-  "Area and volume units are different. A square metre is a hundred centimetres by a hundred centimetres, so it holds ten thousand square centimetres, not a hundred. A cubic centimetre holds exactly one millilitre, so a litre is a thousand cubic centimetres, and a cubic metre holds a thousand litres.",
-  "The area of a rectangle is length times width. A triangle is half of the base times the perpendicular height. A parallelogram is base times perpendicular height, never the sloping side. A trapezium is half the sum of the two parallel sides, times the distance between them. Only the triangle formula is given in the exam, so learn the other three. The perimeter is the total length all the way round the edge.",
-  "For a circle, the circumference is two times pi times the radius, which is the same as pi times the diameter. The area is pi times the radius squared. Always check whether you have been given the radius or the diameter. If a question asks for an answer in terms of pi, leave the pi in your answer, for example twenty five pi.",
-  "A sector is a slice of a circle, like a slice of pizza. Its angle tells you what fraction of the circle it is. A ninety degree sector is ninety out of three hundred and sixty, which is one quarter. So its arc is one quarter of the circumference, and its area is one quarter of the area of the circle. The perimeter of a sector is the arc plus the two straight radii."
+  "So which units do you need? For length, there are ten millimetres in a centimetre, a hundred centimetres in a metre and a thousand metres in a kilometre. For mass, a thousand grams make a kilogram, and for capacity, a thousand millilitres make a litre. Have a look at the table. To go to a smaller unit, multiply, because you'll need more of them. To go to a bigger unit, divide.",
+  "What about area and volume units? Here's the surprising part. A square metre is a hundred centimetres by a hundred centimetres, so it's ten thousand square centimetres, not a hundred. Have a look at the table. For volume, you cube the factor instead. And capacity links to volume neatly: one cubic centimetre is one millilitre, a litre is a thousand cubic centimetres, and a cubic metre holds a thousand litres.",
+  "So what are the area formulas? A rectangle is length times width, and a triangle is half the base times the height. A parallelogram is base times height, and a trapezium is half the sum of the parallel sides, times the height. Have a look at the triangle. The height must always be the perpendicular height, at right angles to the base, not the sloping side. Only the triangle formula is given in the exam, so learn the rest, and remember the perimeter is just the distance all the way round.",
+  "What about circles? The circumference is two pi r, or pi times the diameter, and the area is pi r squared. Have a look at the table. When a question says in terms of pi, leave pi in the answer, so a radius of six gives an area of thirty six pi. Otherwise, use the pi button and round at the end. These two formulas are on the formula list, so the skill is choosing the right one.",
+  "And sectors? A sector is a slice of the circle, so it's a fraction of the whole: the angle over three hundred and sixty. Have a look at the sector. A ninety degree sector is a quarter, so its arc is a quarter of the circumference, and its area is a quarter of the area. In the Core exam, the angle will divide exactly into three hundred and sixty. Here's the trap with a sector's perimeter: don't forget the two radii as well as the arc."
  ],
  "examples": [
   {
@@ -126,7 +126,11 @@ EL.lec.compose({
     "1\\ \\text{m}^2 = 100 \\times 100 = 10\\,000\\ \\text{cm}^2",
     "3.5 \\times 10\\,000 = 35\\,000\\ \\text{cm}^2"
    ],
-   "a": "35\\,000\\ \\text{cm}^2"
+   "a": "35\\,000\\ \\text{cm}^2",
+   "say": [
+    "One square metre is a hundred times a hundred, ten thousand square centimetres.",
+    "So three point five square metres is thirty five thousand square centimetres."
+   ]
   },
   {
    "q": "A water tank holds $2.4\\ \\text{m}^3$. How many litres is this?",
@@ -134,7 +138,11 @@ EL.lec.compose({
     "1\\ \\text{m}^3 = 1000\\ \\text{litres}",
     "2.4 \\times 1000 = 2400\\ \\text{litres}"
    ],
-   "a": "2400\\ \\text{litres}"
+   "a": "2400\\ \\text{litres}",
+   "say": [
+    "One cubic metre holds a thousand litres.",
+    "So two point four cubic metres is two thousand four hundred litres."
+   ]
   },
   {
    "q": "Find the area of a trapezium with parallel sides $7$ cm and $11$ cm that are $5$ cm apart.",
@@ -142,7 +150,11 @@ EL.lec.compose({
     "\\tfrac12(a + b)h",
     "= \\tfrac12(7 + 11) \\times 5 = 9 \\times 5 = 45\\ \\text{cm}^2"
    ],
-   "a": "45\\ \\text{cm}^2"
+   "a": "45\\ \\text{cm}^2",
+   "say": [
+    "Use half the sum of the parallel sides, times the height.",
+    "Half of seven plus eleven is nine, and nine times five is forty five square centimetres."
+   ]
   },
   {
    "q": "A circle has radius $6$ cm. Find its circumference and its area, in terms of $\\pi$.",
@@ -150,7 +162,11 @@ EL.lec.compose({
     "C = 2 \\times \\pi \\times 6 = 12\\pi\\ \\text{cm}",
     "A = \\pi \\times 6^2 = 36\\pi\\ \\text{cm}^2"
    ],
-   "a": "12\\pi\\ \\text{cm},\\ 36\\pi\\ \\text{cm}^2"
+   "a": "12\\pi\\ \\text{cm},\\ 36\\pi\\ \\text{cm}^2",
+   "say": [
+    "The circumference is two pi r: two times pi times six is twelve pi centimetres.",
+    "The area is pi r squared: pi times thirty six is thirty six pi square centimetres."
+   ]
   },
   {
    "q": "A sector has radius $8$ cm and angle $45^\\circ$. Find its area and its perimeter, correct to 3 significant figures.",
@@ -160,7 +176,13 @@ EL.lec.compose({
     "\\text{arc} = \\tfrac18 \\times 2 \\times \\pi \\times 8 = 2\\pi = 6.28\\ldots\\ \\text{cm}",
     "\\text{perimeter} = 6.28\\ldots + 8 + 8 = 22.3\\ \\text{cm}"
    ],
-   "a": "25.1\\ \\text{cm}^2,\\ 22.3\\ \\text{cm}"
+   "a": "25.1\\ \\text{cm}^2,\\ 22.3\\ \\text{cm}",
+   "say": [
+    "Forty five over three hundred and sixty is one eighth, so this sector is one eighth of the circle.",
+    "The area is one eighth of pi times eight squared, which is eight pi, about twenty five point one square centimetres.",
+    "The arc is one eighth of the circumference: two pi, about six point two eight centimetres.",
+    "For the perimeter, add the two radii: six point two eight plus sixteen is twenty two point three centimetres."
+   ]
   },
   {
    "q": "The circumference of a circle is $50$ cm. Find its radius, correct to 3 significant figures.",
@@ -169,7 +191,12 @@ EL.lec.compose({
     "r = \\dfrac{50}{2\\pi} = 7.957\\ldots",
     "r = 7.96\\ \\text{cm}"
    ],
-   "a": "7.96\\ \\text{cm}"
+   "a": "7.96\\ \\text{cm}",
+   "say": [
+    "The circumference is two pi r, so two pi r equals fifty.",
+    "Divide fifty by two pi: seven point nine five seven and so on.",
+    "To three significant figures, the radius is seven point nine six centimetres."
+   ]
   }
  ]
 });

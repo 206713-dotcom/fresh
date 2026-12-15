@@ -184,13 +184,13 @@ EL.lec.compose({
    }
   ]
  },
- "hook": "A list of numbers is hard to take in at a glance. This lecture organises data in tally and two-way tables, then sums it up with the mean, median, mode and range, and uses them to compare two sets of data.",
+ "hook": "So today, we're going to sort data into tables and sum it up with one number: an average. And by the end, you'll be able to find the mean, median, mode and range from a list or a frequency table, and choose the average that tells the truth. Picture a small company where six people earn about two thousand dollars a month, and the boss earns twenty thousand. The mean salary sounds great. But is it typical? That's the question this lesson answers.",
  "ideas": [
-  "Raw data are easier to use once they are organised. A tally table counts in groups of five: four lines with a fifth line across them. A two-way table sorts the data by two things at once, such as year group and how students travel, with a total for each row and each column.",
-  "The mean is the total of all the values divided by how many values there are. From a frequency table, multiply each value by its frequency, add these up, then divide by the total frequency, not by the number of columns.",
-  "The median is the middle value once the data are in order. For n values it is in position n plus one over two, so with eight values it is halfway between the fourth and fifth. The mode is the most common value, and the range is the largest value take away the smallest.",
-  "Each average has its own job. The mode suits the most popular choice, even when the data are not numbers. The median is not pulled about by one very large or very small value. The mean uses every value, so one extreme value can make it unrepresentative.",
-  "To compare two sets of data, compare an average and the range, and say what each means in the context: on average class B did better, and their marks were less spread out. Be careful with conclusions: a small sample, or one that is not representative, cannot tell you about everyone."
+  "So how do you organise raw data? A tally table counts it in groups of five, four lines and then one across, so it's quick to add up. Have a look at the table. A two way table sorts the data by two things at once, like year group and favourite sport. Each row and each column gets a total. And the grand total in the corner must match both ways, which is a handy check.",
+  "How do you find the mean? Add up all the values, then divide by how many there are. From a frequency table, multiply each value by its frequency first. Have a look at the bars: four matches with no goals, seven with one, and so on. Value times frequency adds up to thirty goals. Then divide by the total frequency, twenty matches, not by the number of columns, so the mean is one point five goals.",
+  "And the median and mode? The median is the middle value once the data are in order. For n values, it's the n plus one over two th value, so for eight values it's halfway between the fourth and fifth. Have a look at the line. The mode is the most common value, and the range is the largest minus the smallest. The range measures spread, so it isn't an average at all.",
+  "So which average should you use? The mode suits the most popular choice, like the most common shoe size. The median isn't pulled about by one extreme value. Have a look at the bars: one huge value drags the mean right up, but the median stays put. The mean uses every single value, so it's best when there are no extremes. That's why the median is the better typical salary at our company.",
+  "How do you compare two sets of data? Compare an average and compare the range, and say what each one means in context. For example, class A did better on average, because its median was higher, and its scores were more consistent, because its range was smaller. Have a look at the table. But be careful what you conclude. A small sample, or one that isn't representative, can't tell you about everyone."
  ],
  "examples": [
   {
@@ -200,7 +200,12 @@ EL.lec.compose({
     "\\text{median: the 3rd value} = 7, \\quad \\text{mode} = 7",
     "\\text{range} = 10 - 3 = 7"
    ],
-   "a": "7,\\ 7,\\ 7,\\ 7"
+   "a": "7,\\ 7,\\ 7,\\ 7",
+   "say": [
+    "Add the values to get thirty five, and divide by five: the mean is seven.",
+    "The middle value is the third one, seven, and seven also appears most, so the median and mode are both seven.",
+    "The range is ten minus three, which is seven."
+   ]
   },
   {
    "q": "Find the median of $9, 3, 6, 7, 4, 7, 5, 7$.",
@@ -208,7 +213,11 @@ EL.lec.compose({
     "\\text{in order: } 3,\\ 4,\\ 5,\\ 6,\\ 7,\\ 7,\\ 7,\\ 9",
     "\\text{halfway between the 4th and 5th: } \\dfrac{6 + 7}{2} = 6.5"
    ],
-   "a": "6.5"
+   "a": "6.5",
+   "say": [
+    "Put the values in order first: three, four, five, six, seven, seven, seven, nine.",
+    "There are eight values, so the median is halfway between the fourth and fifth: six point five."
+   ]
   },
   {
    "q": "In $20$ matches a team scored $0$ goals $4$ times, $1$ goal $7$ times, $2$ goals $5$ times, $3$ goals $3$ times and $4$ goals once. Calculate the mean.",
@@ -216,7 +225,11 @@ EL.lec.compose({
     "0 \\times 4 + 1 \\times 7 + 2 \\times 5 + 3 \\times 3 + 4 \\times 1 = 30",
     "\\text{mean} = \\dfrac{30}{20} = 1.5"
    ],
-   "a": "1.5"
+   "a": "1.5",
+   "say": [
+    "Multiply each number of goals by its frequency and add: thirty goals in total.",
+    "Divide by the twenty matches: the mean is one point five."
+   ]
   },
   {
    "q": "In the same $20$ matches, find the median number of goals.",
@@ -225,7 +238,12 @@ EL.lec.compose({
     "\\text{running totals: } 4,\\ 11,\\ 16,\\ 19,\\ 20",
     "\\text{the 10th and 11th values are both } 1"
    ],
-   "a": "1"
+   "a": "1",
+   "say": [
+    "With twenty values, the median is halfway between the tenth and eleventh.",
+    "Keep a running total of the frequencies: four, eleven, sixteen, nineteen, twenty.",
+    "The tenth and eleventh values both fall in the one goal group, so the median is one."
+   ]
   },
   {
    "q": "The mean of five numbers is $8$. Four of them are $5$, $9$, $6$ and $11$. Find the fifth number.",
@@ -234,7 +252,12 @@ EL.lec.compose({
     "5 + 9 + 6 + 11 = 31",
     "40 - 31 = 9"
    ],
-   "a": "9"
+   "a": "9",
+   "say": [
+    "If the mean of five numbers is eight, their total is five times eight, forty.",
+    "The four you know add up to thirty one.",
+    "So the fifth number is forty minus thirty one, which is nine."
+   ]
   },
   {
    "q": "The weekly wages, in hundreds of dollars, of $7$ people are $18, 19, 21, 21, 23, 25, 83$. Which average better shows a typical wage?",
@@ -242,7 +265,11 @@ EL.lec.compose({
     "\\text{mean} = \\dfrac{210}{7} = 30, \\quad \\text{median} = 21",
     "\\text{The mean is pulled up by the one wage of 83}"
    ],
-   "a": "\\text{the median}"
+   "a": "\\text{the median}",
+   "say": [
+    "The mean is thirty, but the median is twenty one.",
+    "The one wage of eighty three pulls the mean up, so the median shows a typical wage better."
+   ]
   }
  ]
 });

@@ -119,13 +119,13 @@ EL.lec.compose({
    }
   ]
  },
- "hook": "An index tells you how many times a number is multiplied by itself. A few simple rules let you multiply, divide and raise powers without writing everything out, and they work for letters just as well as for numbers.",
+ "hook": "So today, we're going to use the rules of indices with letters as well as numbers. And by the end, you'll be able to simplify expressions like twelve a to the five, divided by three a to the minus two, and solve equations like two to the x equals thirty two. There's an old story about a chessboard. Put one grain of rice on the first square, two on the next, then four, then eight, doubling every time. By the last square, you'd need two to the power sixty three grains, far more rice than the whole world grows in a year. Powers grow fast.",
  "ideas": [
-  "Going down the powers of two, each step halves: eight, four, two, one, a half, a quarter. So two to the power nought is one, and two to the power minus one is a half. A negative index means one over the positive power.",
-  "When you multiply powers of the same letter, add the indices. When you divide, subtract them. When you raise a power to another power, multiply the indices.",
-  "In a longer expression, deal with each part separately. Multiply or divide the numbers in the ordinary way, then use the index rules for each letter in turn.",
-  "A bracket raised to a power means the whole bracket is repeated. So five x cubed, all squared, is five x cubed times five x cubed, which is twenty five x to the six. The number is squared too.",
-  "To solve an equation such as two to the x equals thirty two, write the right-hand side as a power of two. Thirty two is two to the five, so x is five. For a fraction such as one ninth, the index is negative."
+  "What does a zero or a negative index mean? Have a look at the table. Each time the power goes down by one, you divide by two, so two to the power zero is one, and two to the power minus one is a half. That's why any number, except zero, to the power zero is one. And a negative index means a reciprocal: two to the power minus three is one over two cubed, which is one eighth. Not minus eight.",
+  "So what are the rules? When you multiply powers of the same letter, add the indices. When you divide, subtract them. And for a power of a power, multiply them. So x cubed times x to the four is x to the seven, and x to the seven divided by x squared is x to the five. It's the same three rules you met with numbers, just with letters.",
+  "What happens when there are numbers in front? Deal with the numbers and each letter separately. Have a look at the table. For six x to the seven y to the four, times five x to the minus five y, multiply six by five to get thirty. Then add the x powers, seven plus minus five is two, and the y powers, four plus one is five. And when you divide twelve a to the five by three a to the minus two, the numbers give four, and five minus minus two is seven.",
+  "What does a power outside a bracket do? It applies to everything inside, and that includes the number. So five x cubed, all squared, is five squared times x to the six. That's twenty five x to the six. Here's the classic mistake: writing five x to the six and forgetting to square the five. Or writing ten x to the six, which doubles instead of squaring.",
+  "And how do you solve an equation like two to the x equals thirty two? Write both sides as powers of the same number. Thirty two is two to the power five, so x is five. Have a look at the graph: the curve of two to the x reaches thirty two exactly at x equals five. Negative answers work too, so three to the x equals one ninth gives x equals minus two."
  ],
  "examples": [
   {
@@ -134,7 +134,11 @@ EL.lec.compose({
     "4^{-2} = \\dfrac{1}{4^2}",
     "= \\dfrac{1}{16}"
    ],
-   "a": "\\tfrac{1}{16}"
+   "a": "\\tfrac{1}{16}",
+   "say": [
+    "A negative index means a reciprocal: one over four squared.",
+    "Four squared is sixteen, so it's one sixteenth."
+   ]
   },
   {
    "q": "Simplify $3x^4 \\times 5x^2$.",
@@ -142,7 +146,11 @@ EL.lec.compose({
     "3 \\times 5 = 15",
     "x^4 \\times x^2 = x^{4 + 2} = x^6"
    ],
-   "a": "15x^6"
+   "a": "15x^6",
+   "say": [
+    "Multiply the numbers: three times five is fifteen.",
+    "Add the indices: four plus two gives x to the power six."
+   ]
   },
   {
    "q": "Simplify $12a^5 \\div 3a^{-2}$.",
@@ -150,7 +158,11 @@ EL.lec.compose({
     "12 \\div 3 = 4",
     "a^5 \\div a^{-2} = a^{5 - (-2)} = a^7"
    ],
-   "a": "4a^7"
+   "a": "4a^7",
+   "say": [
+    "Divide the numbers: twelve divided by three is four.",
+    "Subtract the indices: five minus minus two is seven."
+   ]
   },
   {
    "q": "Simplify $(2x^3y)^4$.",
@@ -158,7 +170,11 @@ EL.lec.compose({
     "2^4 = 16",
     "(x^3)^4 = x^{12},\\quad y^4"
    ],
-   "a": "16x^{12}y^4"
+   "a": "16x^{12}y^4",
+   "say": [
+    "The power applies to the two as well: two to the power four is sixteen.",
+    "Then multiply the indices: x to the twelve and y to the four."
+   ]
   },
   {
    "q": "Find $x$ when $3^x = \\dfrac{1}{9}$.",
@@ -166,7 +182,11 @@ EL.lec.compose({
     "9 = 3^2 \\text{, so } \\dfrac19 = 3^{-2}",
     "x = -2"
    ],
-   "a": "x = -2"
+   "a": "x = -2",
+   "say": [
+    "Nine is three squared, so one ninth is three to the power minus two.",
+    "The bases match, so x is minus two."
+   ]
   }
  ]
 });

@@ -157,13 +157,13 @@ EL.lec.compose({
    }
   ]
  },
- "hook": "Pythagoras links the three sides of a right-angled triangle, but it says nothing about the angles. Sine, cosine and tangent fill that gap. With one side and one angle, or with two sides, you can find everything else, and that is how surveyors, pilots and ship navigators measure the world.",
+ "hook": "So today, we're going to use sine, cosine and tangent to find sides and angles in right angled triangles. And by the end, you'll be able to choose the right ratio every time and solve problems with bearings. In the 1850s, surveyors in India measured angles from far away and used exactly these ratios to work out the height of a mountain they called Peak Fifteen. Today we call it Mount Everest. They got within about ten metres of the modern height, without ever climbing it.",
  "ideas": [
-  "Start by labelling the sides from the angle you are using. The hypotenuse is the longest side, opposite the right angle. The opposite side is across the triangle from your angle. The adjacent side is the one next to your angle that is not the hypotenuse.",
-  "The three ratios are remembered as SOH CAH TOA. Sine is opposite over hypotenuse, cosine is adjacent over hypotenuse, and tangent is opposite over adjacent. Pick the ratio that uses the side you know and the side you want.",
-  "To find a side, write the ratio as an equation, then rearrange it. If the unknown side is on the top, multiply: the opposite side is ten times sine thirty five. If the unknown side is on the bottom, divide instead: the hypotenuse is six divided by sine twenty eight.",
-  "To find an angle, work out the ratio of the two sides you know, then use the inverse function on your calculator, shift then sine, cos or tan. Give angles correct to one decimal place, and make sure your calculator is set to degrees.",
-  "A bearing is an angle measured clockwise from north, written with three figures, such as zero three zero or one two two. Draw a north line at each point, sketch the journey, and find the right-angled triangle. Then use Pythagoras for distances and trigonometry for angles, and finally turn the angle into a bearing."
+  "So how do you name the sides? It all depends on the angle you're using, theta. The hypotenuse is opposite the right angle, and it's the longest side. The opposite side is across from theta. And the adjacent side is next to theta, but it isn't the hypotenuse. Have a look at the triangle, and label all three before you do anything else.",
+  "What are the three ratios? Sine theta is the opposite over the hypotenuse, cos theta is the adjacent over the hypotenuse, and tan theta is the opposite over the adjacent. Have a look at the table. Remember them as SOH CAH TOA. To pick one, look at the two sides you know or want. Then choose the ratio that uses exactly those two.",
+  "How do you find a side? Write down the ratio, then rearrange. If the unknown's on top, multiply, so the opposite is ten times sine thirty five degrees. But here's the trap. If the unknown is on the bottom, you divide instead: the hypotenuse is six divided by sine thirty five degrees. Have a look at the triangle and ask yourself whether the answer should be longer or shorter than the side you know.",
+  "And how do you find an angle? Use the inverse function on your calculator, shift then tan, written tan to the minus one. If tan theta is five over twelve, then theta is tan to the minus one of five twelfths, which is twenty two point six degrees. Give angles in degrees, correct to one decimal place. And check your calculator is in degree mode before you start.",
+  "So how do bearings come in? A bearing is measured clockwise from north, with three figures. Have a look at the north line. Draw a north line at the starting point, sketch the journey, and find the right angled triangle. Then use Pythagoras for a distance and trigonometry for an angle. Finally, turn the angle into a bearing: you might need to add it to ninety or one hundred and eighty."
  ],
  "examples": [
   {
@@ -172,7 +172,11 @@ EL.lec.compose({
     "\\sin 35^\\circ = \\dfrac{BC}{10}",
     "BC = 10\\sin 35^\\circ = 5.74\\ \\text{cm}"
    ],
-   "a": "5.74\\ \\text{cm}"
+   "a": "5.74\\ \\text{cm}",
+   "say": [
+    "We know the hypotenuse and want the opposite, so use sine: sine thirty five equals B C over ten.",
+    "Multiply by ten: B C is ten sine thirty five, which is five point seven four centimetres."
+   ]
   },
   {
    "q": "Triangle $ABC$ has a right angle at $B$, $AB = 8$ cm and $BC = 5$ cm. Find angle $BAC$.",
@@ -180,7 +184,11 @@ EL.lec.compose({
     "\\tan A = \\dfrac{5}{8} = 0.625",
     "A = \\tan^{-1} 0.625 = 32.0^\\circ"
    ],
-   "a": "32.0^\\circ"
+   "a": "32.0^\\circ",
+   "say": [
+    "B C is opposite angle A, and A B is adjacent, so use tan: five over eight is nought point six two five.",
+    "Use inverse tan: angle A is thirty two point nought degrees."
+   ]
   },
   {
    "q": "Triangle $ABC$ has a right angle at $B$, $BC = 6$ cm and angle $BAC = 28^\\circ$. Find $AC$.",
@@ -189,7 +197,12 @@ EL.lec.compose({
     "AC = \\dfrac{6}{\\sin 28^\\circ}",
     "= 12.8\\ \\text{cm}"
    ],
-   "a": "12.8\\ \\text{cm}"
+   "a": "12.8\\ \\text{cm}",
+   "say": [
+    "B C is opposite and A C is the hypotenuse, so sine twenty eight equals six over A C.",
+    "The unknown is on the bottom, so divide: A C equals six over sine twenty eight.",
+    "That's twelve point eight centimetres."
+   ]
   },
   {
    "q": "A ladder $5$ m long reaches $4.2$ m up a vertical wall. Find the angle between the ladder and the ground.",
@@ -197,7 +210,11 @@ EL.lec.compose({
     "\\sin\\theta = \\dfrac{4.2}{5} = 0.84",
     "\\theta = \\sin^{-1} 0.84 = 57.1^\\circ"
    ],
-   "a": "57.1^\\circ"
+   "a": "57.1^\\circ",
+   "say": [
+    "The ladder is the hypotenuse and the height is opposite the angle, so sine theta is four point two over five, nought point eight four.",
+    "Inverse sine gives fifty seven point one degrees."
+   ]
   },
   {
    "q": "A boat sails $12$ km due north from a harbour, then $7$ km due east. Find its bearing from the harbour.",
@@ -206,7 +223,12 @@ EL.lec.compose({
     "\\theta = 30.3^\\circ",
     "\\text{bearing } 030.3^\\circ"
    ],
-   "a": "030.3^\\circ"
+   "a": "030.3^\\circ",
+   "say": [
+    "Measure the angle from north: tan theta is seven over twelve.",
+    "Inverse tan gives thirty point three degrees.",
+    "Bearings have three figures, so it's nought three nought point three degrees."
+   ]
   },
   {
    "q": "Town $B$ is $40$ km due east of town $A$, and town $C$ is $25$ km due south of $B$. Find the bearing of $C$ from $A$.",
@@ -215,7 +237,12 @@ EL.lec.compose({
     "\\text{east is } 090^\\circ, \\text{ and } C \\text{ is a further } 32.0^\\circ \\text{ clockwise}",
     "90 + 32.0 = 122.0^\\circ"
    ],
-   "a": "122.0^\\circ"
+   "a": "122.0^\\circ",
+   "say": [
+    "Tan of angle B A C is twenty five over forty, so the angle is thirty two point nought degrees.",
+    "East is nought nine nought, and C is a further thirty two degrees clockwise.",
+    "Ninety plus thirty two point nought gives a bearing of one two two point nought degrees."
+   ]
   }
  ]
 });

@@ -98,13 +98,13 @@ EL.lec.compose({
    }
   ]
  },
- "hook": "Scientists write the distance to the Sun and the width of a hair with the same short code: a number between one and ten, times a power of ten. To use that code you need the rules of indices first. In this lesson you will use positive, zero and negative indices, and write and calculate with numbers in standard form.",
+ "hook": "So today, we're going to use the rules of indices and standard form, the way scientists write huge and tiny numbers. And by the end, you'll be able to write any number in standard form and calculate with it, with or without a calculator. Here's why it matters. The Sun is about one hundred and fifty million kilometres away from us. In standard form, that's just one point five times ten to the power eight kilometres. One short line, and no zeros to miscount.",
  "ideas": [
-  "When you multiply powers of the same number, add the indices. When you divide, subtract them. When you raise a power to another power, multiply them. So two cubed, all squared, is two to the six, which is sixty four.",
-  "Any number to the power zero is one. A negative index means one over: seven to the minus two is one over seven squared, which is one forty ninth. The rules still work: two to the minus three times two to the four is two to the one, which is just two.",
-  "A number in standard form is a number from one up to, but not including, ten, multiplied by ten to a whole-number power. Forty five thousand is four point five times ten to the four. Nought point nought nought six three is six point three times ten to the minus three.",
-  "To write a standard form number in full, move the digits. A positive power makes the number bigger: three point two times ten to the five is three hundred and twenty thousand. A negative power makes it smaller: seven times ten to the minus three is nought point nought nought seven.",
-  "With a calculator, enter standard form with the times ten to the x key, never by typing times ten and a power by hand. Your answer may not be in standard form, so check it. Fifteen times ten to the seven must be rewritten as one point five times ten to the eight."
+  "So what are the rules of indices? When you multiply powers of the same number, add the indices. When you divide, subtract them. And when you raise a power to another power, multiply the indices. So two cubed, all squared, is two to the power six, which is sixty four. That feels pretty reasonable when you write it out: two cubed times two cubed is six twos multiplied together.",
+  "What happens with a zero index? Any number to the power zero is one, so five to the power zero is one, not zero. And here's the surprising part: a negative index doesn't make the number negative. It gives a reciprocal. Seven to the power minus two is one over seven squared, which is one forty ninth. Have a look at the graph: each step to the left halves the value, so two to the power minus one is a half. And two cubed divided by two to the power four is two to the power minus one too.",
+  "So what is standard form? It's a number from one up to, but not including, ten, multiplied by a power of ten. The power has to be a whole number. Have a look at the table. Forty five thousand is four point five times ten to the power four. And small numbers get negative powers: nought point nought nought six three is six point three times ten to the power minus three.",
+  "How do you get back to an ordinary number? Move the digits by the power. Have a look at the number line of powers of ten. A positive power makes the number bigger, so three point two times ten to the power five is three hundred and twenty thousand. A negative power makes it smaller, so seven times ten to the power minus three is nought point nought nought seven. Count the places carefully; that's where most slips happen.",
+  "And with a calculator? Use the times ten to the x key to enter each number. Then check your answer is really in standard form. Three times ten to the power four, times five times ten cubed, gives fifteen times ten to the power seven. But fifteen is bigger than ten, so it's not finished. Write it as one point five times ten to the power eight."
  ],
  "examples": [
   {
@@ -113,7 +113,11 @@ EL.lec.compose({
     "2^{-3} \\times 2^4 = 2^{-3+4}",
     "= 2^1 = 2"
    ],
-   "a": "2"
+   "a": "2",
+   "say": [
+    "Same base, so add the indices: minus three plus four.",
+    "That's two to the power one, which is just two."
+   ]
   },
   {
    "q": "Find the value of $7^{-2}$ and of $5^0$.",
@@ -121,7 +125,11 @@ EL.lec.compose({
     "7^{-2} = \\dfrac{1}{7^2} = \\dfrac{1}{49}",
     "5^0 = 1"
    ],
-   "a": "\\tfrac{1}{49},\\ 1"
+   "a": "\\tfrac{1}{49},\\ 1",
+   "say": [
+    "A negative index means a reciprocal: one over seven squared, which is one forty ninth.",
+    "And anything to the power zero is one."
+   ]
   },
   {
    "q": "Write $45\\,000$ and $0.0063$ in standard form.",
@@ -129,7 +137,11 @@ EL.lec.compose({
     "45\\,000 = 4.5 \\times 10\\,000 = 4.5 \\times 10^4",
     "0.0063 = 6.3 \\div 1000 = 6.3 \\times 10^{-3}"
    ],
-   "a": "4.5 \\times 10^4,\\ 6.3 \\times 10^{-3}"
+   "a": "4.5 \\times 10^4,\\ 6.3 \\times 10^{-3}",
+   "say": [
+    "Forty five thousand is four point five times ten thousand, and ten thousand is ten to the power four.",
+    "Nought point nought nought six three is six point three divided by a thousand, so the power is minus three."
+   ]
   },
   {
    "q": "Write $3.2 \\times 10^5$ as an ordinary number.",
@@ -137,7 +149,11 @@ EL.lec.compose({
     "10^5 = 100\\,000",
     "3.2 \\times 100\\,000 = 320\\,000"
    ],
-   "a": "320\\,000"
+   "a": "320\\,000",
+   "say": [
+    "Ten to the power five is a hundred thousand.",
+    "So three point two times a hundred thousand is three hundred and twenty thousand."
+   ]
   },
   {
    "q": "Use a calculator to work out $(3 \\times 10^4) \\times (5 \\times 10^3)$. Give your answer in standard form.",
@@ -146,7 +162,26 @@ EL.lec.compose({
     "10^4 \\times 10^3 = 10^7",
     "15 \\times 10^7 = 1.5 \\times 10^8"
    ],
-   "a": "1.5 \\times 10^8"
+   "a": "1.5 \\times 10^8",
+   "say": [
+    "Multiply the front numbers: three times five is fifteen.",
+    "Then add the powers of ten: four plus three is seven.",
+    "Fifteen is too big for standard form, so write it as one point five times ten to the power eight."
+   ]
+  },
+  {
+   "q": "Work out $(6 \\times 10^5) \\div (3 \\times 10^{-2})$. Give your answer in standard form.",
+   "steps": [
+    "6 \\div 3 = 2",
+    "10^5 \\div 10^{-2} = 10^{5 - (-2)} = 10^7",
+    "2 \\times 10^7"
+   ],
+   "a": "2 \\times 10^7",
+   "say": [
+    "Divide the front numbers: six divided by three is two.",
+    "Then subtract the powers: five take away minus two is seven.",
+    "Two is between one and ten, so two times ten to the power seven is already in standard form."
+   ]
   }
  ]
 });

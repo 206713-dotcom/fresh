@@ -299,13 +299,17 @@
     R`A prime has exactly two factors, 1 and itself. Squares are $1, 4, 9, 16, \dots$ and cubes are $1, 8, 27, 64, \dots$. As a product of prime factors, $72 = 2^3 \times 3^2$.`,
     R`The HCF is the biggest number that divides both; the LCM is the smallest number both divide into. For $12$ and $18$: HCF $= 6$, LCM $= 36$.`,
     R`A rational number can be written as a fraction of two integers, e.g. $0.75 = \frac34$; $\sqrt 2$ and $\pi$ are irrational. The reciprocal of $\frac23$ is $\frac32$, and of $5$ is $\frac15$.`,
-    R`Sets: $n(A)$ counts the elements, $A \cup B$ is in $A$ or $B$ or both, $A \cap B$ is in both, $A'$ is not in $A$, and $\mathscr E$ is everything. In a Venn diagram, fill the overlap first.`
+    R`Sets: $n(A)$ counts the elements, $A \cup B$ is in $A$ or $B$ or both, $A \cap B$ is in both, $A'$ is not in $A$, and $\mathscr E$ is everything. In a Venn diagram, fill the overlap first.`,
+    R`Sets can be listed, $B = \{a, b, c, \dots\}$, or described by a rule: $A = \{x : x \text{ is a natural number}\}$ is read "the set of all $x$ such that $x$ is a natural number", and $C = \{x : 2 \le x \le 5\}$ is every number from $2$ to $5$, ends included.`
   ], R`1 is not a prime number (it has only one factor), and $A \cup B$ counts the overlap once, not twice.`);
   t('ic', 'num', 'ic-fdp', 'Powers, roots, fractions and decimals', 'C1.3–C1.6', '¾', 'Squares, cubes and their roots, fractions, decimals and percentages, ordering with inequality symbols, and the four operations with negative numbers, fractions and mixed numbers.', [
     R`Know the squares from $1^2$ to $15^2$ and the cubes of 1, 2, 3, 4, 5 and 10: $\sqrt{169} = 13$, $\sqrt[3]{125} = 5$, so $5^2 \times \sqrt[3]{8} = 25 \times 2 = 50$.`,
+    R`Other powers and roots: $2^5 = 32$ and $\sqrt[4]{81} = 3$, because $3^4 = 81$. Use the calculator's power and root keys for harder ones: $1.2^3 = 1.728$.`,
     R`To convert, divide the top by the bottom, then multiply by 100 for a percentage: $\frac38 = 0.375 = 37.5\%$. Always give fractions in their simplest form.`,
+    R`A proper fraction is less than 1 ($\frac34$), an improper fraction has a top bigger than its bottom ($\frac74$), and a mixed number is a whole number and a fraction ($1\frac34 = \frac74$). Equivalent fractions come from multiplying or dividing top and bottom by the same number: $\frac{18}{24} = \frac34$.`,
     R`To order fractions, decimals and percentages, write them all as decimals first. Use $=$, $\ne$, $<$, $>$, $\le$ and $\ge$.`,
     R`Add or subtract fractions over a common denominator; multiply tops and bottoms; to divide, multiply by the reciprocal: $\frac23 \div \frac45 = \frac23 \times \frac54 = \frac56$.`,
+    R`To add or subtract mixed numbers, make them improper first: $2\frac13 + 1\frac34 = \frac{28}{12} + \frac{21}{12} = \frac{49}{12} = 4\frac1{12}$. To multiply decimals, multiply without the points, then give the answer as many decimal places as the question has: $0.3 \times 0.4 = 0.12$.`,
     R`Order of operations: brackets, then powers, then $\times$ and $\div$, then $+$ and $-$. With negatives: a temperature of $-4\,^\circ\text{C}$ that rises by $9$ degrees becomes $5\,^\circ\text{C}$.`
   ], R`Make mixed numbers improper before multiplying or dividing: $1\frac12 \times 1\frac12 = \frac32 \times \frac32 = \frac94 = 2\frac14$, not $1\frac14$.`);
   t('ic', 'num', 'ic-stdform', 'Indices and standard form', 'C1.7–C1.8', '10ⁿ', 'Positive, zero and negative integer indices, the rules of indices, and writing, converting and calculating with numbers in standard form.', [
@@ -331,9 +335,11 @@
   t('ic', 'num', 'ic-percent', 'Percentages, calculators, time and money', 'C1.13–C1.16', '%', 'Percentages of amounts, percentage change, profit and loss, discount and deposit, simple and compound interest, using a calculator, the 12- and 24-hour clock, timetables and time zones, and money and currency.', [
     R`$15\%$ of $240 = 0.15 \times 240 = 36$. To write $18$ as a percentage of $24$: $\frac{18}{24} \times 100 = 75\%$. Percentages can be over $100\%$.`,
     R`An increase of $r\%$ multiplies by $1 + \frac{r}{100}$, a decrease by $1 - \frac{r}{100}$. Percentage profit or loss $= \dfrac{\text{change}}{\text{original}} \times 100$.`,
+    R`A discount is taken off the price. With a deposit you pay part now and the rest in instalments, so the total cost $=$ deposit $+$ all the instalments. Earnings can include a percentage commission: $5\%$ of 8000 dollars of sales is 400 dollars.`,
     R`Simple interest each year is the same: $I = \dfrac{P \times R \times T}{100}$. Compound interest is added on each year: $P\left(1 + \frac{R}{100}\right)^n$.`,
     R`On a calculator, round only the final answer. Enter 2 h 30 min as $2.5$ h; a display of $4.8$ in money means 4.80 dollars, and $3.25$ hours is 3 h 15 min.`,
-    R`3.15 p.m. is 15 15 on the 24-hour clock. Find time differences by counting on to the next hour. To change currency, multiply by the rate: 50 dollars at 1 dollar $=$ 0.92 euros is 46 euros.`
+    R`3.15 p.m. is 15 15 on the 24-hour clock. Find time differences by counting on to the next hour. To change currency, multiply by the rate: 50 dollars at 1 dollar $=$ 0.92 euros is 46 euros.`,
+    R`Time: $60$ s $= 1$ min, $60$ min $= 1$ h, $24$ h $= 1$ day, $7$ days $= 1$ week, $365$ days $= 1$ year. With time zones, work out the time where you start, then add the hours if the other place is ahead, or subtract them if it is behind.`
   ], R`3.25 hours is 3 hours 15 minutes, not 3 hours 25 minutes.`);
   t('ic', 'alg', 'ic-manip', 'Algebraic manipulation', 'C2.1–C2.2', 'x²', 'Letters for numbers, substituting into expressions and formulas, collecting like terms, expanding brackets and factorising by taking out a common factor.', [
     R`A letter stands for a number. To substitute, put the number in place of the letter and follow the order of operations: when $a = 3$ and $b = -2$, $4a - 5b = 12 + 10 = 22$ and $b^2 = (-2)^2 = 4$.`,
@@ -399,8 +405,11 @@
   ], R`In $y = 5 - 2x$ the gradient is $-2$, not $5$: the gradient is the number multiplying $x$, sign included.`);
 
   t('ic', 'geo', 'ic-construct', 'Geometrical terms, constructions and scale drawings', 'C4.1–C4.3', '⌒', 'The words for angles, triangles, quadrilaterals, polygons, solids and circles, measuring and drawing, constructing a triangle from three sides, nets, scale drawings and three-figure bearings.', [
+    R`A point marks a position; a vertex is a corner where lines meet. Parallel lines never meet and stay the same distance apart; perpendicular lines meet at a right angle ($90^\circ$). Interior angles are inside a polygon; an exterior angle is between one side and the next side extended.`,
     R`Angles: acute (less than $90^\circ$), right ($90^\circ$), obtuse (between $90^\circ$ and $180^\circ$), reflex (between $180^\circ$ and $360^\circ$). Polygons: pentagon 5 sides, hexagon 6, octagon 8, decagon 10.`,
+    R`Triangles: equilateral (3 equal sides), isosceles (2 equal sides), scalene (no equal sides), right-angled. Quadrilaterals: square, rectangle, rhombus (4 equal sides), parallelogram (2 pairs of parallel sides), trapezium (1 pair of parallel sides), kite (2 pairs of equal adjacent sides). A regular polygon has all its sides and all its angles equal.`,
     R`Circle words: radius, diameter $= 2 \times$ radius, circumference, chord, tangent, arc, sector, segment. Solids have faces, edges and vertices; a net folds up to make the solid.`,
+    R`Measure lengths to the nearest millimetre with a ruler, and angles to the nearest degree with a protractor, counting up from the $0$ on one arm. Draw every straight edge with a ruler.`,
     R`To construct a triangle from three sides, draw one side with a ruler, then draw arcs from its two ends with compasses set to the other two lengths. Join the ends to where the arcs cross, and leave the arcs showing.`,
     R`A scale of $1 : 50\,000$ means 1 cm on the map is $50\,000$ cm $= 500$ m $= 0.5$ km in real life.`,
     R`Bearings are measured clockwise from north and written with three figures: $045^\circ$. The bearing back differs by $180^\circ$: if $B$ from $A$ is $025^\circ$, then $A$ from $B$ is $205^\circ$.`
@@ -412,11 +421,13 @@
     R`Match corresponding sides: the shortest with the shortest, or the sides opposite equal angles. When $DE$ is parallel to $BC$, triangle $ADE$ is similar to triangle $ABC$.`
   ], R`Find the scale factor by dividing, not by subtracting: from 4 cm to 10 cm is $\times 2.5$, not $+6$.`);
   t('ic', 'geo', 'ic-angles', 'Symmetry and angles', 'C4.5–C4.6', '∠', 'Line symmetry and rotational symmetry, angle facts with reasons, angles with parallel lines, and the angles of regular polygons.', [
+    R`Three-letter notation: angle $ABC$ is the angle at $B$, between the lines $BA$ and $BC$; the middle letter is the vertex. Give a reason, in the proper words, for every angle you find.`,
     R`Angles at a point add up to $360^\circ$ and on a straight line to $180^\circ$; vertically opposite angles are equal; a triangle's angles add up to $180^\circ$ and a quadrilateral's to $360^\circ$.`,
     R`With parallel lines: corresponding angles are equal, alternate angles are equal, and co-interior angles add up to $180^\circ$.`,
     R`The interior angles of an $n$-sided polygon add up to $(n - 2) \times 180^\circ$, and its exterior angles add up to $360^\circ$.`,
     R`In a regular polygon, exterior angle $= 360^\circ \div n$ and interior angle $= 180^\circ -$ exterior angle. A regular hexagon: $60^\circ$ and $120^\circ$.`,
-    R`Symmetry: a square has 4 lines of symmetry and rotational symmetry of order 4; a parallelogram has no lines of symmetry and order 2.`
+    R`Symmetry: a square has 4 lines of symmetry and rotational symmetry of order 4; a parallelogram has no lines of symmetry and order 2.`,
+    R`Symmetry of shapes: an isosceles triangle has 1 line of symmetry; an equilateral triangle 3 lines and order 3; a rectangle and a rhombus 2 lines and order 2; a kite 1 line and order 1; a regular polygon with $n$ sides has $n$ lines and order $n$.`
   ], R`Give reasons with the proper words: "alternate angles are equal", not "Z angles".`);
   t('ic', 'geo', 'ic-circles', 'Circle theorems', 'C4.7', '○', 'The angle in a semicircle and the angle between a tangent and a radius, used with angle facts to find unknown angles and give reasons.', [
     R`The angle in a semicircle is $90^\circ$: if $AB$ is a diameter and $C$ is on the circle, angle $ACB = 90^\circ$.`,
@@ -436,6 +447,7 @@
     R`Prism $V = \text{area of cross-section} \times \text{length}$; cylinder $V = \pi r^2h$ with curved surface area $2\pi rh$.`,
     R`Pyramid $V = \frac13 \times \text{base area} \times h$; cone $V = \frac13\pi r^2h$ with curved surface area $\pi rl$.`,
     R`Sphere $V = \frac43\pi r^3$ and surface area $4\pi r^2$; half a sphere has half the volume.`,
+    R`Compound shapes and parts of shapes: split into rectangles, triangles and parts of circles, then add or subtract their areas. For a perimeter, add only the outside edges: a semicircle's perimeter is half the circumference plus the diameter.`,
     R`Compound solids and parts of solids: split into simple pieces, then add or subtract their volumes or areas.`
   ], R`The curved surface of a cone uses the slant height $l$, not the vertical height $h$.`);
   t('ic', 'trig', 'ic-pyth', "Pythagoras' theorem", 'C6.1', 'a²+b²', "Using Pythagoras' theorem to find a missing side of a right-angled triangle, and to solve problems with ladders, diagonals and journeys.", [
