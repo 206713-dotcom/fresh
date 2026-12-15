@@ -2,16 +2,16 @@
 // - Seven boxes, each with its odds shown exactly. The tenth box in a row without an epic or better is at least epic.
 // - Prizes are Shop items up to a box's value, plus colours only boxes give (summon: true in fresh-shop.js).
 // - A duplicate gives back a quarter of its value. A mutation (shiny … celestial, MUTS) on a prize makes the
-//   avatar glow when it is worn and earns a little every second, but only while this page is open, on screen and online,
-//   in one tab at a time (a heartbeat in TAB), at most MAX_RATE a second in all and DAILY a day, collected by hand,
-//   so studying stays the main way to earn.
+//   avatar glow when it is worn and earns a little every second on any Fresh page that is on screen and online, in one
+//   tab at a time (the earning and the rates are in gis-points.js, FreshPoints.mutations), collected here by hand,
+//   at most DAILY a day, so studying stays the main way to earn.
 // - Codes: typed codes give points, a free box or an item, once per browser. Only SHA-256 hashes of them are here (CODES).
 // Points only, never money. Everything is saved in this browser ("fresh:summon:v1"), in the same transaction as the points.
 (() => {
   "use strict";
   const shop = window.FreshShop, P = window.FreshPoints, icons = window.FreshShopIcons;
-  if (!shop || !P) return;
-  const KEY = "fresh:summon:v1", TAB = "fresh:summon:tab", DAILY = 150, MAX_RATE = .1, PITY = 10;
+  if (!shop || !P || !P.mutations) return;
+  const M = P.mutations, KEY = "fresh:summon:v1", DAILY = M.daily, MAX_RATE = M.max, PITY = 10;
   const $ = s => document.querySelector(s), fmt = new Intl.NumberFormat(), short = new Intl.NumberFormat("en", {notation: "compact"});
   const price = n => n >= 10000 ? short.format(n) : fmt.format(n);
   const RANK = ["common", "rare", "epic", "legendary", "divine"];
@@ -26,14 +26,14 @@
   ];
   // mutation: chance weight, points per second, how it is shown
   const MUTS = {
-    shiny: {w: 45, ps: .001, name: "Shiny"},
-    frozen: {w: 20, ps: .002, name: "Frozen"},
-    golden: {w: 14, ps: .003, name: "Golden"},
-    neon: {w: 9, ps: .005, name: "Neon"},
-    rainbow: {w: 6, ps: .008, name: "Rainbow"},
-    inferno: {w: 3.5, ps: .012, name: "Inferno"},
-    galaxy: {w: 2, ps: .02, name: "Galaxy"},
-    celestial: {w: .5, ps: .05, name: "Celestial"},
+    shiny: {w: 45, ps: M.rates.shiny, name: "Shiny"},
+    frozen: {w: 20, ps: M.rates.frozen, name: "Frozen"},
+    golden: {w: 14, ps: M.rates.golden, name: "Golden"},
+    neon: {w: 9, ps: M.rates.neon, name: "Neon"},
+    rainbow: {w: 6, ps: M.rates.rainbow, name: "Rainbow"},
+    inferno: {w: 3.5, ps: M.rates.inferno, name: "Inferno"},
+    galaxy: {w: 2, ps: M.rates.galaxy, name: "Galaxy"},
+    celestial: {w: .5, ps: M.rates.celestial, name: "Celestial"},
   };
   const ORDER = shop.auras;   // shiny < frozen < golden < neon < rainbow < inferno < galaxy < celestial
   const VALUE = {common: 120, rare: 400, epic: 1500, legendary: 6000, divine: 20000};   // for box-only items, which have no price
@@ -47,8 +47,8 @@
     return {v: 1, muts: o.muts && typeof o.muts === "object" ? o.muts : {}, bank: +o.bank || 0, last: +o.last || Date.now(),
       day: o.day || "", got: +o.got || 0, pity: o.pity && typeof o.pity === "object" ? o.pity : {}, pulls: +o.pulls || 0, codes: Array.isArray(o.codes) ? o.codes : []};
   }
-  const rate = st => Math.min(MAX_RATE, Object.values(st.muts).reduce((a, m) => a + (MUTS[m] ? MUTS[m].ps : 0), 0));
-  // the bank only grows in earn() below, while the page is watched; it holds at most a day's worth
+  const rate = M.rate;
+  // the bank only grows in gis-points.js while a Fresh page is watched; it holds at most a day's worth
   const banked = st => Math.min(DAILY, st.bank);
   const settle = st => { st.bank = banked(st); if (st.day !== today()) { st.day = today(); st.got = 0; } return st; };
 
@@ -122,6 +122,18 @@
     "5fc96ec6b7bd99474bf83e806d23d4ef411935890718cd8b1524ddf1e6e8abf0": {pts: 500},
     "3b4a76e799ffed0b438850e4dbf5fc716603bf1d8aed40cf43bb6fc137df34b9": {pts: 300},
     "60a146615587a17c50b5c46e593361b2786d5377b768973375c082c4f097a8f7": {box: "scholar"},
+    "6736f8e78a3d7f3ef4f70b5ab46c4a237abd2a9f0628d0856b21dd302fc8f812": {pts: 150},
+    "762d5d5b3576de522bbbc06a1a10293870ac876678de4e64493c25cc9b79d690": {pts: 250},
+    "12b312fef39c7c0e44e1ab77957ad8d40ca19dbaa6fcb81ac014a58fe6a2f7b4": {pts: 400},
+    "c1a1238693b16d0fc105dc7ab3ac21072908c010996c2336c368a44264e95e72": {pts: 300},
+    "87a4d2f8ed68d5cca5d06400d2a997fefd6423369edd8d026c045ea3bdcebb07": {pts: 350},
+    "f6118a479c3f329686a9f203b96df74c05138076ebdba8cf1651aae3289c71d8": {pts: 200},
+    "78de279a1f6414ddcbbb59f57d008ed679d0d18c95d0c815cb4ec95622c0ba11": {pts: 600},
+    "0bf7b1eb97caf6364f5337f49a82997c63c2cc9f25b53796de9321584cd5a7ab": {pts: 750},
+    "94f94177290bb5f01bdc0844915e79c4e1b377ee049d068ab88c2262b4beda38": {box: "lucky"},
+    "b042cdfb22a880e50f928734d93ff0fbad90777a422c264487d800d5fa0d2160": {box: "sprout"},
+    "d47a11b304d59c3590a69ff4193fab40e6fe98ac68fe6f4e14bd4b1716f1a617": {box: "royal"},
+    "d8aa636ee5f5b305ac376fed2d9ac3cfa5283f2deb4a67182c53220a067814b2": {pts: 1000},
   };
   const norm = code => String(code || "").toUpperCase().replace(/[\s-]+/g, "");
   async function hash(code) {
@@ -189,33 +201,12 @@
       : '<li class="sm-empty">No mutations yet. Any prize can come out mutated, from shiny up to the very rare celestial.</li>';
   }
 
-  // the bank counts up every second, only here, on screen, online, and in one tab: the tab holding TAB (refreshed each
-  // second; free once it is 4 s old) earns, the others wait
-  const me = Math.random().toString(36).slice(2);
-  let tick = 0, lastTick = Date.now(), where = "";
-  function earn() {
-    const now = Date.now(), dt = Math.min(2, Math.max(0, now - lastTick) / 1000);
-    lastTick = now;
-    if (document.hidden) { where = "away"; return; }
-    if (!navigator.onLine) { where = "offline"; return; }
-    let lock = null;
-    try { lock = JSON.parse(localStorage.getItem(TAB)); } catch {}
-    if (lock && lock.id !== me && now - lock.t < 4000) { where = "tab"; return; }
-    try {
-      localStorage.setItem(TAB, JSON.stringify({id: me, t: now}));
-      const st = read(), r = rate(st);
-      where = "here";
-      const room = DAILY - (st.day === today() ? st.got : 0);
-      if (!r || st.bank >= room) return;
-      st.bank = Math.min(room, st.bank + r * dt);
-      localStorage.setItem(KEY, JSON.stringify(st));
-    } catch { where = ""; }
-  }
-  const letGo = () => { try { const l = JSON.parse(localStorage.getItem(TAB)); if (l && l.id === me) localStorage.removeItem(TAB); } catch {} };
-  addEventListener("pagehide", letGo);
+  // the bank counts up every second (the earning itself is in gis-points.js)
+  let tick = 0;
   function drawBank() {
     const st = read(), r = rate(st), b = banked(st), got = st.day === today() ? st.got : 0, room = Math.max(0, DAILY - got);
-    $("[data-summon-rate]").textContent = !r ? "No mutations yet" : where === "tab" ? "Earning in another tab. Only one tab earns." : where === "offline" ? "You're offline. Earning is paused." : `+${r.toFixed(3)} points a second while this page is open${r >= MAX_RATE ? " (the most there is)" : ""}`;
+    const where = M.where();
+    $("[data-summon-rate]").textContent = !r ? "No mutations yet" : where === "tab" ? "Earning in another tab. Only one tab earns." : where === "offline" ? "You're offline. Earning is paused." : `+${r.toFixed(3)} points a second on any Fresh page${r >= MAX_RATE ? " (the most there is)" : ""}`;
     $("[data-summon-bank]").textContent = b.toFixed(2);
     $("[data-summon-day]").textContent = `${fmt.format(got)} / ${DAILY} collected today`;
     $("[data-summon-daybar]").style.width = Math.min(100, got / DAILY * 100) + "%";
@@ -298,8 +289,8 @@
   window.addEventListener(P.changeEvent, () => { drawBoxes(); drawBank(); });
   window.addEventListener(shop.changeEvent, () => { drawMine(); drawAvatar(); });
   drawAll();
-  const step = () => { earn(); drawBank(); };
+  const step = drawBank;
   tick = setInterval(step, 1000);
-  document.addEventListener("visibilitychange", () => { clearInterval(tick); if (document.hidden) letGo(); else { lastTick = Date.now(); step(); tick = setInterval(step, 1000); } });
+  document.addEventListener("visibilitychange", () => { clearInterval(tick); if (!document.hidden) { step(); tick = setInterval(step, 1000); } });
   window.FreshSummon = {boxes: BOXES, muts: MUTS, read, rate, banked, pool, redeem};
 })();
