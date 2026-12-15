@@ -31,7 +31,14 @@
     const hold = (w) => { keep.push(w); return ` \u0002${keep.length - 1}\u0003 `; };
     s = s.replace(/(\d)\\,(?=\d)/g, '$1').replace(/\\\$\s*([\d.,]+)/g, ' $1 dollars ');
     s = s.replace(new RegExp(String.raw`\\text\{([a-zA-Z/ ]+)\}(?:\s*\^\s*` + ARG + ')?', 'g'), (m, u, e1, e2) => { const w = unitWord(u, pick(e1, e2)); return w ? hold(w) : m; });
-    s = s.replace(/\\begin\{[pbv]?matrix\}([\s\S]*?)\\end\{[pbv]?matrix\}/g, (m, a) => (/&/.test(a) ? ' the matrix ' + a.replace(/&/g, ' , ').replace(/\\\\/g, ' ; ') + ' , ' : ' the vector ' + a.replace(/\\\\/g, ' , ') + ' , '));
+    s = s.replace(/\\begin\{([pbv]?)matrix\}([\s\S]*?)\\end\{[pbv]?matrix\}/g, (m, k, a) => {
+      const rows = a.split(/\\\\/).map((r) => r.trim()).filter(Boolean);
+      if (!/&/.test(a)) return ' the vector ' + rows.join(' , ') + ' , ';
+      const rr = rows.map((r) => r.replace(/&/g, ' , '));
+      return (k === 'v' ? ' the determinant of the matrix with rows ' : ' the matrix with rows ') + rr.slice(0, -1).join(' ; ') + ' ; and ' + rr[rr.length - 1] + ' , ';
+    });
+    /* det on its own ("det = 5") is "the determinant"; before a matrix or a letter, "the determinant of" */
+    s = s.replace(/\\det\s*(?=[=<>]|\\(?:ne|neq|approx)\b|$)/g, ' the determinant ').replace(/\\det(?![a-zA-Z])/g, ' the determinant of ');
     s = s.replace(/\\operatorname\{Var\}/g, ' the variance of ').replace(/\\operatorname\{([^{}]*)\}/g, (m, a) => ` ${a} `);
     s = s.replace(/\\(?:text|textbf|textit|mathrm)\{([^{}]*)\}/g, (m, a) => hold(a));
     s = s.replace(/\\(?:left|right|big|Big|bigg|Bigg)\s*(\\[{}|]|[()[\]|.])/g, (m, a) => (a === '.' ? ' ' : a));
@@ -67,6 +74,7 @@
     s = s.replace(/\\\\/g, ' ; ').replace(/&/g, ' , ').replace(/\\[{}]/g, ' ').replace(/\\[a-zA-Z]+/g, ' ');
     s = s.replace(/(\d)\s*!/g, '$1 factorial ').replace(/=/g, ' equals ').replace(/\+/g, ' plus ').replace(/[−–-]/g, ' minus ').replace(/×|\*/g, ' times ').replace(/÷/g, ' divided by ');
     s = s.replace(/≤/g, ' is at most ').replace(/≥/g, ' is at least ').replace(/</g, ' is less than ').replace(/>/g, ' is more than ').replace(/±/g, ' plus or minus ').replace(/\//g, ' over ');
+    for (let n = 0; n < 3; n++) s = s.replace(/\(([^()]*\b(?:plus|minus)\b[^()]*)\)/g, (m, a) => (/^\s*minus\s+[\w.]+\s*$/.test(a) ? ` ${a} ` : ` , ${a} , `));
     s = s.replace(/[{}()[\]|]/g, ' ').replace(/\u0002(\d+)\u0003/g, (m, k) => keep[k]);
     return s.replace(/\s+([,.;:?])/g, '$1').replace(/,\s*,/g, ',').replace(/\s+/g, ' ').replace(/^[\s,;]+|[\s,;]+$/g, '');
   };
@@ -620,7 +628,7 @@
     const body = lead + w.replace(/^equals\s/, 'that equals ').replace(/^[A-Z](?![A-Z])/, (c) => c.toLowerCase());
     return /[.?!:]$/.test(body) ? body : body + '.';
   }
-  const ansSay = (a) => { const w = LEC.speak(a); return w ? `So the answer is ${w}.` : 'And that is the answer.'; };
+  const ansSay = (a) => { const w = LEC.speak(a); return w ? `So the answer is ${w}.` : "And that's our answer."; };
   const qLines = (html) => { const text = String(html).replace(/<table[\s\S]*?<\/table>/g, '').replace(/<[^>]+>/g, '').replace(/\$[^$]*\$/g, (m) => 'x'.repeat(Math.max(1, Math.round(m.length * 0.45)))); const rows = (String(html).match(/<tr/g) || []).length; return { lines: Math.max(1, Math.ceil(text.length / 70)), rows }; };
 
   /* a working line that is mostly words: the words as text and the maths between them typeset, so it can wrap */
@@ -639,11 +647,13 @@
     g.alpha(a, () => { g.circle(cx, cy, 66, 'rgba(245,245,247,.14)', 7, 1); g.circle(cx, cy, 66, col, 7, 1 - f); g.text(String(Math.ceil(pause * (1 - f))), cx, cy + 3, { ...SANS, size: 44, weight: 700, col }); if (label) g.text(label, cx, cy - 104, { ...SANS, size: 28, col, weight: 600 }); });
   };
 
+  /* the extra height of a question line holding a matrix (each row past the first) or a built-up fraction */
+  const tallOf = (h) => { let x = 0; String(h).replace(/\\begin\{[pbv]?matrix\}([\s\S]*?)\\end\{[pbv]?matrix\}/g, (m, a) => { x = Math.max(x, (a.split(/\\\\/).filter((r) => r.trim()).length - 1) * 4.6); return m; }); if (/\\dfrac|\\frac\s*\{[^{}]*\}\s*\{/.test(h)) x = Math.max(x, 2.6); return x; };
   /* one worked example (or exam question): question at the top, a timed pause, then the working line by line */
   function exampleScene(q, n, label, pause, exam) {
-    const { lines, rows } = qLines(q.q), qh = lines * 5.2 + rows * 6.4, top = 13, stepY = top + qh + 9, steps = q.sol || [], gap = steps.length > 5 ? 8.2 : 9.4, fit = Math.max(2, Math.floor((86 - stepY) / gap) + 1);
+    const { lines, rows } = qLines(q.q), qh = lines * 5.2 + rows * 6.4 + tallOf(q.q), top = 13, stepY = top + qh + 9, steps = q.sol || [], gap = steps.length > 5 ? 8.2 : 9.4, fit = Math.max(2, Math.floor((86 - stepY) / gap) + 1);
     const say = [exam ? `${label}.` : `${label}. ${LEC.speakText(q.q)}`];
-    if (!exam) { say.push(pause > 0 ? 'Try it before you watch. Pause the lecture if you need longer.' : 'Watch how it works.'); if (pause > 0) say.push(pause); say.push('Here is the working.'); }
+    if (!exam) { say.push(pause > 0 ? "Have a go at this one before you watch. Pause the video if you need a bit longer." : "Let's see how it works."); if (pause > 0) say.push(pause); say.push("Right, let's work through it."); }
     const s0 = say.length, tex = [T(0, `<p class="lx-qn">${label}</p>${EL.mtext(q.q)}`, 7, top, { html: true, cls: 'lx-q', still: true })];
     steps.forEach((st, j) => {
       say.push((q.say && q.say[j]) || stepSay(st, j, steps.length) || 'Look at the next line.');
@@ -691,7 +701,7 @@
     const build = (nEx, pause, nQ) => {
       const open = [
         { vx: { kind: 'hook', viz }, say: [...sentences(Lz.hook), 1], draw: (g, S) => { drawViz(viz, g, S, hero, S.at(0, 4, 1.2), 0); g.write(t.title, 800, 170, { size: t.title.length > 34 ? 62 : t.title.length > 24 ? 74 : 90, weight: 700, sans: true }, S.at(0, 1.6, 0.2)); g.text(t.ref, 800, 250, { ...SANS, size: 28, weight: 500, col: C.cyan, a: S.at(0, 1, 1) }); g.text(`${book} · Elements`, 800, 296, { ...SANS, size: 22, col: C.dim, a: S.at(0, 1, 1.5) }); } },
-        { say: [`This lecture has five parts. First the ${t.k.length} key ideas, one at a time. Then ${nEx} worked examples: try each one before you watch the working.`, `Then exam-style questions to do on your own, a quick-fire round, and a short summary with the usual trap.`, 0.5],
+        { say: [`Here's the plan. First, we'll go through the ${t.k.length} key ideas, one at a time. Then ${nEx} worked examples, and you'll have a go at each one before I show you the working.`, `After that, some exam-style questions for you to do on your own, a quick-fire round, and a short summary, with the trap that catches most people.`, 0.5],
           draw: (g, S) => { [['The key ideas', `${t.k.length}`], ['Worked examples', `${nEx}`], ['Exam practice', `${exQ.length || (!gen && EL.written && EL.written[Lz.id] ? EL.written[Lz.id].length : 0)}`], ['Quick fire', `${quick.length}`], ['Summary', '']].forEach(([a, z], k) => { const q = S.at(k < 2 ? 0 : 1, 0.8, k < 2 ? k * 0.5 : (k - 2) * 0.5), y = 200 + k * 120; g.alpha(q, () => { g.circle(480, y, 40, C.blue, 3); g.text(String(k + 1), 480, y + 2, { ...SANS, size: 34, weight: 700, col: C.blue }); g.text(a, 560, y, { ...SANS, size: 46, weight: 600, align: 'left' }); if (z) g.text(z, 1120, y, { ...SANS, size: 40, col: C.dim, align: 'right' }); }); }); } }
       ];
       const ideaScenes = t.k.map((k, i) => {
@@ -705,17 +715,17 @@
       const ex = exPool.slice(0, nEx).map((q, k) => exampleScene(q, `${k + 1} / ${nEx}`, `Example ${k + 1}`, pause, false));
       const left = exPool.slice(nEx).concat(rest), exQ = left.slice(0, 2), quick = left.slice(2, 2 + nQ);
       const exam = exQ.map((q, k) => [
-        { vx: { kind: 'examq', q: q.q, a: q.a, seed: q.seed }, say: [`Exam question ${k + 1}. ${LEC.speakText(q.q)}`, 'Work it out on paper. When you have an answer, press continue to see the mark-scheme working.', 0.5], tex: [T(0, `<p class="lx-qn">Exam question ${k + 1}</p>${EL.mtext(q.q)}`, 7, 13, { html: true, cls: 'lx-q', still: true })], ask: { q: q.q, a: `Answer: $${q.a}$` }, draw: (g) => g.text('Your turn', 1540, 62, { ...SANS, size: 22, col: C.gold, align: 'right' }) },
+        { vx: { kind: 'examq', q: q.q, a: q.a, seed: q.seed }, say: [`Exam question ${k + 1}. ${LEC.speakText(q.q)}`, "Grab some paper and work it out. When you've got an answer, press continue, and we'll see exactly where the marks go.", 0.5], tex: [T(0, `<p class="lx-qn">Exam question ${k + 1}</p>${EL.mtext(q.q)}`, 7, 13, { html: true, cls: 'lx-q', still: true })], ask: { q: q.q, a: `Answer: $${q.a}$` }, draw: (g) => g.text('Your turn', 1540, 62, { ...SANS, size: 22, col: C.gold, align: 'right' }) },
         exampleScene(q, 'Solution', `Exam question ${k + 1}: the working`, 0, true)
       ]).flat();
       /* a lesson without a generator uses its written questions, with the model answer read out afterwards */
       const wr = !exam.length && !gen && EL.written && EL.written[Lz.id] ? EL.written[Lz.id] : [];
       wr.forEach((w, k) => exam.push(
-        { say: [`Exam question ${k + 1}. ${LEC.speakText(w.q)}`, 'Write your answer on paper. When you are ready, press continue and compare it with a model answer.', 0.5], tex: [T(0, `<p class="lx-qn">Exam question ${k + 1}</p>${EL.mtext(w.q)}`, 7, 13, { html: true, cls: 'lx-q', still: true })], ask: { q: w.q, a: w.a }, draw: (g) => g.text('Your turn', 1540, 62, { ...SANS, size: 22, col: C.gold, align: 'right' }) },
-        { say: ['Here is a model answer.', ...sentences(LEC.speakText(w.a)), 1], tex: [T(0, `<p class="lx-qn">A model answer</p>${EL.mtext(w.a)}`, 7, 13, { html: true, cls: 'lx-q', still: true })], draw: () => {} }));
+        { say: [`Exam question ${k + 1}. ${LEC.speakText(w.q)}`, "Write your answer down. When you're ready, press continue, and compare it with a model answer.", 0.5], tex: [T(0, `<p class="lx-qn">Exam question ${k + 1}</p>${EL.mtext(w.q)}`, 7, 13, { html: true, cls: 'lx-q', still: true })], ask: { q: w.q, a: w.a }, draw: (g) => g.text('Your turn', 1540, 62, { ...SANS, size: 22, col: C.gold, align: 'right' }) },
+        { say: ["Here's a model answer.", ...sentences(LEC.speakText(w.a)), 1], tex: [T(0, `<p class="lx-qn">A model answer</p>${EL.mtext(w.a)}`, 7, 13, { html: true, cls: 'lx-q', still: true })], draw: () => {} }));
       const qf = quick.map((q, k) => quickScene(q, k, quick.length, 12));
-      const trap = t.x ? [{ vx: { kind: 'trap', x: t.x }, say: ['Before we finish, the mistake that costs the most marks.', ...sentences(Lz.trap || LEC.speakText(t.x)), 1], tex: [T(0, `<p class="lx-kn">The usual trap</p>${EL.mtext(t.x)}`, 50, 50, { html: true, cls: 'lx-note lx-trap', still: true })], draw: (g, S) => g.alpha(0.14, () => drawViz(viz, g, S, full, 1, 0)) }] : [];
-      const sum = { vx: { kind: 'sum', k: t.k }, say: ['Here is everything in one place.', ...sentences(LEC.speakText(t.s)), 'Now read the notes on the Learn tab, then practise until you get eight answers right at eighty percent or better. That is mastery.', 1],
+      const trap = t.x ? [{ vx: { kind: 'trap', x: t.x }, say: ["Now, before we finish, here's the mistake that costs people the most marks.", ...sentences(Lz.trap || LEC.speakText(t.x)), 1], tex: [T(0, `<p class="lx-kn">The usual trap</p>${EL.mtext(t.x)}`, 50, 50, { html: true, cls: 'lx-note lx-trap', still: true })], draw: (g, S) => g.alpha(0.14, () => drawViz(viz, g, S, full, 1, 0)) }] : [];
+      const sum = { vx: { kind: 'sum', k: t.k }, say: ["So let's put it all in one place.", ...sentences(LEC.speakText(t.s)), "Next, have a read of the notes in Learn, then practise until you get eight answers right at eighty percent or better. That's mastery. See you in the next one.", 1],
         tex: [T(0, `<ol class="lx-sumlist">${t.k.map((k) => `<li>${EL.mtext(k)}</li>`).join('')}</ol>`, 50, 53, { html: true, cls: 'lx-sum', still: true })],
         draw: (g, S) => { g.text('Summary', 800, 92, { ...SANS, size: 34, weight: 700, col: C.cyan, a: S.at(0) }); } };
       return { id: Lz.id, topic: Lz.id, title: t.title, more: left.slice(2 + quick.length).concat(spare), chapters: [['Overview', open], ['Key ideas', ideaScenes], ['Worked examples', ex], ['Exam practice', exam], ['Quick fire', qf], ['Summary', trap.concat([sum])]].filter((c) => c[1].length) };

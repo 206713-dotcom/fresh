@@ -20,7 +20,7 @@ const paint = f => String(f).replace(/\\p([abcd])(?![a-zA-Z])/g, (m, c) => '\\' 
 const unpaint = f => String(f).replace(/\\p[abcd](?![a-zA-Z])/g, '');
 const lower = x => String(x).replace(/^[A-Z](?![A-Z])/, c => c.toLowerCase());
 const sentencesOf = x => String(x).trim().split(/(?<=[.!?])\s+(?=[A-Z(])/).filter(Boolean);
-export const ASK_SAY = 'Type your answer in the box under the video and check it. Then press continue to see the working.';
+export const ASK_SAY = "Type your answer in the box under the video and check it. Then press continue, and we'll go through it together.";
 const COLS = ['blue', 'yellow', 'pink', 'green', 'orange'];
 const words = s => String(s).trim().split(/\s+/).filter(Boolean).length;
 const est = s => words(s) / 2.6 + 0.4;
@@ -80,7 +80,7 @@ export function buildVideo(EL, id) {
   const DP = (EL.deep && EL.deep.data && EL.deep.data[id]) || null, say = x => EL.lec.speakText(unpaint(x));
   ((DP && DP.f) || []).slice(0, 3).forEach((F, fk) => {
     const parts = (F.p || []).slice(0, 4), b = [];
-    b.push({say: `Now a formula taken apart: ${lower(say(F.n))}.`, t: `Now a formula taken apart: ${lower(String(F.n))}.`, g: null, do: [{title: String(F.n)}, {math: paint(F.f), id: 'f'}]});
+    b.push({say: `Now let's take a formula apart: ${lower(say(F.n))}.`, t: `Now a formula taken apart: ${lower(String(F.n))}.`, g: null, do: [{title: String(F.n)}, {math: paint(F.f), id: 'f'}]});
     parts.forEach(([p, m], k) => b.push({say: `${EL.lec.speak(unpaint(p)) || 'This part'} is ${lower(say(m)).replace(/[.\s]+$/, '')}.`, t: `$${p}$ is ${String(m).replace(/[.\s]+$/, '')}.`, g: null, pause: KEY,
       do: [{text: `$\\${PCOL[k]}{${p}}$ is ${paint(m).replace(/[.\s]+$/, '')}.`, id: 'p' + k}, {highlight: 'f'}]}));
     if (Array.isArray(F.d) && F.d.length) {
@@ -100,7 +100,7 @@ export function buildVideo(EL, id) {
   /* an exam question solved in full, with the reason for every step written beside it and read out */
   const SV = DP && DP.s ? [].concat(DP.s)[0] : null, solved = [];
   if (SV && SV.q && Array.isArray(SV.st) && SV.st.length) {
-    const b = [{say: `An exam question, solved in full, with the reason for every step. ${say(SV.q)}`, t: `An exam question, solved in full, with the reason for every step. ${SV.q}`, g: null, do: [{title: 'Solved in full'}, {text: String(SV.q), id: 'q'}]},
+    const b = [{say: `Now an exam question, solved in full, with the reason for every single step. ${say(SV.q)}`, t: `An exam question, solved in full, with the reason for every step. ${SV.q}`, g: null, do: [{title: 'Solved in full'}, {text: String(SV.q), id: 'q'}]},
       {say: 'Try it before you watch. Pause the lecture if you need longer.', g: null, do: [{try: 'Try it first: work it out on paper.', seconds: TRY_SOLVED}]},
       {say: 'Here is the working.', g: null, do: [{clear: 'all'}, {text: String(SV.q), id: 'q2'}]}];
     SV.st.forEach(([st, why], k) => b.push({say: `${LEAD[k % LEAD.length]}${lower(say(why))}`.replace(/([^.!?])$/, '$1.'), t: `${LEAD[k % LEAD.length]}${lower(String(why))}`.replace(/([^.!?])$/, '$1.'), g: null, pause: 0.8,
@@ -138,7 +138,7 @@ export function buildVideo(EL, id) {
   /* a question for the student: read out, then the video stops for the answer card, then the working */
   const asking = (q, n) => {
     const K = EL.lec.kit, steps = q.sol || [];
-    const lines = [`Your turn. ${EL.lec.speakText(q.q)}`, ASK_SAY, 'Here is the working.', ...steps.map((st, j) => (q.say && q.say[j]) || K.stepSay(st, j, steps.length) || 'Look at the next line.'), K.ansSay(q.a)];
+    const lines = [`Your turn. ${EL.lec.speakText(q.q)}`, ASK_SAY, "Right, here's the working.", ...steps.map((st, j) => (q.say && q.say[j]) || K.stepSay(st, j, steps.length) || 'Look at the next line.'), K.ansSay(q.a)];
     return {vx: {q: q.q, steps, a: q.a}, lines: lines.map(say => ({say, g: null}))};
   };
   const ask = (s, n, q) => s.lines.map((l, i) => {
