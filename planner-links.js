@@ -66,7 +66,7 @@
 
   /* ---------- Biology: the topic page, then exam practice on that topic ---------- */
   const BI = 'subjects/biology/index.html#';
-  const bi = (n) => { const t = `t${String(n).padStart(2, '0')}`; return Object.assign(pg('', BI + t, `${BI}practice`), { t, qset: ['bio.pr', JSON.stringify({ topic: t, type: '' })], cards: `${BI}flashcards`, cset: ['bio.fcstart', JSON.stringify(t)] }); };
+  const bi = (n) => { const t = `t${String(n).padStart(2, '0')}`; return Object.assign(pg('', BI + t, `${BI}practice`), { t, qset: ['bio.pr', JSON.stringify({ topic: t, type: 'sq' })], cards: `${BI}flashcards`, cset: ['bio.fcstart', JSON.stringify(t)] }); };
   const biology = {
     topics: Object.assign(each(Array.from({ length: 21 }, (_, i) => i + 1), (n) => [bi(n)]), { 21: [pg('', `${BI}practicals`, null), pg('Biology Lab', `${BI}lab`, null)] }),
     need: 10, unit: 'questions', quiet: [21],   // the practicals pages have no score to read
