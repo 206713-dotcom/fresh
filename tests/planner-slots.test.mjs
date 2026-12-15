@@ -48,3 +48,19 @@ test('a day in slot order, and more sessions than slots', () => {
   const many = plan(...Array.from({ length: 19 }, (_, i) => ['s' + i])), at = S.times(many, day, 420);
   assert.equal(new Set(Object.values(at)).size, 17); assert.equal(at.s18, 1380);
 });
+
+test('ratings set how much time topics get, and subjects rated the same get about the same', () => {
+  const items = (n, state = 0) => Array.from({ length: n }, (_, i) => ({ id: `s:${i}`, state }));
+  const at = (pri, n) => S.topicSessions(pri, items(n), n);
+  // a subject that needs work gets more than one that is getting there, and that more than one the student is confident in
+  for (const n of [9, 18, 39]) assert.ok(at(3, n) > at(2, n) && at(2, n) > at(1, n), `${n} topics`);
+  // a long topic list does not get several times the time of a short one rated the same
+  assert.ok(at(2, 39) / at(2, 9) < 2.5, 'long and short lists rated the same');
+  // topics rated the same in a subject get the same time; stuck more, nearly there less
+  const p = S.topicPlan(2, items(18), 18);
+  assert.equal(p.learn.length, 18); assert.ok(p.learn.every((t) => t.length === 1)); assert.equal(p.more.length, 0);
+  assert.ok(S.per(2, 1, 18) > S.per(2, 0, 18) && S.per(2, 0, 18) > S.per(2, 2, 18));
+  // a topic worth less than a session shares one, and one already covered needs nothing more
+  assert.deepEqual(S.topicPlan(1, items(4), 18).learn, [['s:0', 's:1'], ['s:2', 's:3']]);
+  assert.deepEqual(S.topicPlan(2, [{ id: 'a', state: 0, had: 1 }], 18), { learn: [], more: [] });
+});

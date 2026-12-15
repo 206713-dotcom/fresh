@@ -1,7 +1,8 @@
 /* Fresh Planner: the subjects for the revision schedule maker (revision.js). One entry per IGCSE subject:
    its Cambridge code, its Fresh page, its exam papers and its syllabus topics in syllabus order.
    A topic written "Name | 2" is a big topic (shown as such); every topic gets the same sessions for the same rating. Students can add their own topics too.
-   Topics are saved by their number: add new ones at the END of a list, never in the middle.
+   Topics are saved by their number: add new ones at the END of a list, never in the middle. When a new syllabus drops
+   topics, list their numbers in `gone`: they stay saved under their numbers but are no longer shown or planned.
    The parts of each topic and the GIS mock list are in planner-syllabus.js. */
 window.FRESH_REVISION_SUBJECTS = [
   { id: 'maths', name: 'Mathematics', code: '0580', hue: '#2f6fd1', url: 'subjects/igcse-maths.html', cam: 'mathematics-0580',
@@ -58,10 +59,16 @@ window.FRESH_REVISION_SUBJECTS = [
       'Finishes for wood, metal and plastic', 'CAD/CAM and CNC', 'Health and safety', 'Scales of production, commercial manufacture and quality control', 'Project (coursework): design folder and final product',
       'Material properties, testing and stock forms'] },
   { id: 'geography', name: 'Geography', code: '0460', hue: '#3e8e41', url: 'subjects/geography.html', cam: 'geography-0460',
-    papers: ['Paper 1 (geographical themes)', 'Paper 2 (geographical skills)', 'Paper 4 (alternative to coursework)'],
+    papers: ['Paper 1 (physical geography)', 'Paper 2 (human geography)', 'Paper 4 (geographical investigations)'],
     topics: ['Population dynamics', 'Migration', 'Population structure', 'Population density and distribution', 'Settlements and service provision', 'Urban settlements', 'Urbanisation',
       'Earthquakes and volcanoes', 'Rivers', 'Coasts', 'Weather', 'Climate and natural vegetation', 'Development', 'Food production', 'Industry', 'Tourism', 'Energy', 'Water',
-      'Environmental risks of economic development', 'Map skills: grid references, scale, relief and cross-sections', 'Graphs, photographs and data skills', 'Fieldwork: methods, results and conclusions', 'Climate change: causes, effects and responses'] },
+      'Environmental risks of economic development', 'Map skills: grid references, scale, relief and cross-sections', 'Graphs, photographs and data skills', 'Fieldwork: methods, results and conclusions', 'Climate change: causes, effects and responses',
+      // the 2027–2029 syllabus, as the Geography site teaches it: Paper 1 (1–5), Paper 2 (6–10), Paper 4 and skills
+      'Changing river environments', 'Changing coastal environments', 'Changing ecosystems', 'Tectonic hazards', 'Climate change',
+      'Changing populations', 'Changing towns and cities', 'Measuring and achieving development', 'Changing economies', 'Resource provision: food and energy',
+      'Geographical investigations (Paper 4)', 'Geographical skills: maps, graphs, images and GIS'],
+    // the old syllabus's topics (0–22): kept under their numbers so saved plans still read, but no longer shown or planned
+    gone: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22] },
   { id: 'history', name: 'History', code: '0470', hue: '#8a5a2e', url: 'subjects/history.html', cam: 'history-0470',
     papers: ['Paper 1 (core and depth study)', 'Paper 2 (source-based)', 'Paper 4 (alternative to coursework)'],
     topics: ['Were the peace treaties of 1919–23 fair?', 'To what extent was the League of Nations a success?', 'Why had international peace collapsed by 1939?', 'Who was to blame for the Cold War?',

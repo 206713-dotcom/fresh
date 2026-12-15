@@ -17,7 +17,7 @@ The Planner (planner.html) builds students' mock revision timetables. Each sessi
 
 Wording, styling, or more questions inside a lesson that already exists: the Planner needs nothing.
 
-- Topics are saved by their number. Add new ones at the END of a list in `revision-data.js`. Never reorder or delete one: students' saved timetables would point at the wrong topic.
+- Topics are saved by their number. Add new ones at the END of a list in `revision-data.js`. Never reorder or delete one: students' saved timetables would point at the wrong topic. When a new syllabus drops topics, add the new ones at the end and list the old numbers in the subject's `gone` (they stay saved but are no longer shown or planned).
 - What is and is not in the school's mocks (`off` and `papersOff` in `planner-syllabus.js`) comes from the school. Never guess it; ask the person you are working with.
 - When you edit a Planner file, raise its `?v=` number in `planner.html`.
 - Change only your subject's entries. Do not redesign the Planner.

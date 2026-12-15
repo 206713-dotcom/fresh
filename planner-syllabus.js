@@ -90,7 +90,21 @@
       23: ['Measuring length, time, mass and volume', 'Springs, pendulums and moments', 'Cooling and specific heat capacity', 'Light: reflection, refraction and lenses', 'Circuits: current, voltage and resistance', 'Planning, tables, graphs and evaluation'] } },
     cs: { groups: [[0, 'Paper 1: computer systems'], [8, 'Paper 2: algorithms, programming and logic']] },
     dt: { groups: [[0, 'Product design'], [10, 'Resistant materials'], [24, PRACTICAL], [25, 'Resistant materials: properties']] },
-    geography: { groups: [[0, 'Population and settlement'], [7, 'The natural environment'], [12, 'Economic development'], [19, 'Skills and fieldwork'], [22, 'Global issues']], off: [10, 11, 13, 14, 15, 16, 17, 18], subs: {
+    // Geography: topics 0–22 are the old syllabus (gone in revision-data.js); their GIS list is kept for saved plans.
+    // The mock list for the 2027–2029 topics (23–34) is to come from the school.
+    geography: { groups: [[23, 'Paper 1: physical geography'], [28, 'Paper 2: human geography'], [33, 'Paper 4 and skills']], off: [10, 11, 13, 14, 15, 16, 17, 18], subs: {
+      23: ['Rivers and drainage basins', 'River landforms', 'Flooding and pollution'],
+      24: ['Coastal processes', 'Coastal landforms', 'Erosion, storms, reefs and mangroves'],
+      25: ['The Antarctic ecosystem', 'Threats to the Antarctic', 'The tropical rainforest ecosystem', 'Threats to tropical rainforests'],
+      26: ['Where earthquakes and volcanoes happen', 'Processes and features', 'Impacts of tectonic hazards', 'Managing the impacts'],
+      27: ['Natural and human causes', 'Impacts', 'Responses'],
+      28: ['Population growth and decline', 'Population structures', 'International migration'],
+      29: ['Where people live', 'Opportunities and challenges of urbanisation', 'Managing urban growth'],
+      30: ['Measuring development', 'Uneven development', 'Achieving sustainable development'],
+      31: ['Changing employment structures', 'Globalisation and transnational corporations', 'Tourism'],
+      32: ['How food is produced', 'Global food supply and demand', 'The challenges of food supply', 'How energy is produced', 'Global energy supply and demand', 'The impacts of energy production'],
+      33: ['The route to enquiry', 'Collecting data', 'Presenting, analysing and concluding'],
+      34: ['Maps', 'Graphs and numbers', 'Images, texts and GIS', 'Command words'],
       0: ['Population growth, over-population and under-population', 'Birth rate, death rate and natural change', 'Population policies'],
       1: ['Types and causes of migration', 'Impacts of migration'],
       2: ['Population pyramids', 'Ageing and youthful populations'],

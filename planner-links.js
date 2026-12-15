@@ -162,13 +162,20 @@
 
   /* ---------- Geography: one lesson per section of the new syllabus (0460, 2027–2029), at #s<topic>-<section> on the Geography site;
      ticks from the questions answered in its lessons (geo.q) and the v1 site's quick questions (geo-q, by section) ---------- */
-  const GE = 'subjects/geography/index.html?from=planner#s';
-  const ge = (...refs) => refs.map((r) => Object.assign(pg(refs.length > 1 ? `Section ${r}` : '', `${GE}${r.replace('.', '-')}`), { ref: r }));
+  const GE = 'subjects/geography/index.html?from=planner#';
+  const ge = (...refs) => refs.map((r) => Object.assign(pg(refs.length > 1 ? `Section ${r}` : '', `${GE}s${r.replace('.', '-')}`), { ref: r, id: `s${r.replace('.', '-')}` }));
+  // Paper 4 (#f<n>-<m>) and Skills (#k<n>-<m>) lessons, by their own ids
+  const gx = (...ids) => ids.map((id) => Object.assign(pg(ids.length > 1 ? `Lesson ${id.slice(1).replace('-', '.')}` : '', GE + id), { id }));
+  const sec = (t, n) => ge(...Array.from({ length: n }, (_, i) => `${t}.${i + 1}`));
   const geography = {
+    // topics 0–22 are the old syllabus (gone in revision-data.js): kept linked for saved plans
     topics: { 0: ge('6.1'), 1: ge('6.3'), 2: ge('6.2'), 5: ge('7.2'), 6: ge('7.1', '7.3'), 7: ge('4.1', '4.2', '4.3', '4.4'), 8: ge('1.1', '1.2', '1.3'), 9: ge('2.1', '2.2', '2.3'),
-      11: ge('3.1', '3.2', '3.3', '3.4'), 12: ge('8.1', '8.2', '8.3'), 13: ge('10.1', '10.2', '10.3'), 14: ge('9.1', '9.2'), 15: ge('9.3'), 16: ge('10.4', '10.5', '10.6'), 22: ge('5.1', '5.2', '5.3') },
+      11: ge('3.1', '3.2', '3.3', '3.4'), 12: ge('8.1', '8.2', '8.3'), 13: ge('10.1', '10.2', '10.3'), 14: ge('9.1', '9.2'), 15: ge('9.3'), 16: ge('10.4', '10.5', '10.6'), 22: ge('5.1', '5.2', '5.3'),
+      // the 2027–2029 syllabus, topic by topic
+      23: sec(1, 3), 24: sec(2, 3), 25: sec(3, 4), 26: sec(4, 4), 27: sec(5, 3), 28: sec(6, 3), 29: sec(7, 3), 30: sec(8, 3), 31: sec(9, 3), 32: sec(10, 6),
+      33: gx('f1-1', 'f1-2', 'f2-1', 'f2-2', 'f2-3', 'f2-4', 'f2-5', 'f2-6', 'f2-7', 'f3-1', 'f3-2', 'f3-3'), 34: gx('k1-1', 'k1-2', 'k1-3', 'k1-4', 'k2-1', 'k2-2', 'k3-1', 'k3-2', 'k4-1') },
     need: 3, unit: 'questions',
-    count: (pages) => { const q = obj(J('geo.q')), v1 = obj(J('geo-q')), n = (x) => (Array.isArray(x) ? x.length : 0); return sum(pages.map((x) => n(q[`s${x.ref.replace('.', '-')}`]) + n(v1[x.ref]))); },
+    count: (pages) => { const q = obj(J('geo.q')), v1 = obj(J('geo-q')), n = (x) => (Array.isArray(x) ? x.length : 0); return sum(pages.map((x) => n(q[x.id]) + (x.ref ? n(v1[x.ref]) : 0))); },
   };
 
   /* ---------- History: notes and a quiz for each key question ---------- */

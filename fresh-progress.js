@@ -58,7 +58,7 @@
   const mine = () => { const m = read('fresh-me'); return m && Array.isArray(m.subjects) ? m.subjects.filter(id => BY[id]) : []; };
 
   // ---------- the Planner's files, loaded once when needed ----------
-  const FILES = ['revision-data.js?v=5', 'planner-syllabus.js?v=2', 'planner-links.js?v=11', 'mock-date.js?v=1', 'revision.js?v=9'];
+  const FILES = ['revision-data.js?v=6', 'planner-syllabus.js?v=3', 'planner-slots.js?v=2', 'planner-links.js?v=12', 'mock-date.js?v=1', 'revision.js?v=10'];
   let loading = null;
   const load = () => loading || (loading = FILES.reduce((p, src) => p.then(() => new Promise((ok, no) => {
     const el = document.createElement('script');
@@ -99,6 +99,7 @@
     });
     const perTopic = done.filter(Boolean).length > 1 && new Set(done.filter(Boolean).map(d => d.n)).size > 1;
     const topics = S.topics.map((t, i) => {
+      if ((S.gone || []).includes(i)) return null;   // a topic an old syllabus had
       const id = `${sid}:${i}`, name = t.split(' | ')[0];
       const st = +states[id] || 0;
       if (st === 4 || off.has(id)) return { id, name, out: true };
@@ -107,7 +108,7 @@
       const known = !!r || c > 0;
       const score = !known ? null : r ? Math.round(c ? SCORE[r] * .75 + c * 100 * .25 : SCORE[r]) : Math.round(20 + 50 * c);
       return { id, name, r: own[id] ? own[id][0] : 0, fromPlanner: !own[id] && !!r, score, practised: d && perTopic ? d.n : 0, link: d ? d.link : '' };
-    });
+    }).filter(Boolean);
     const live = topics.filter(t => !t.out), known = live.filter(t => t.score != null);
     const need = Math.min(live.length, Math.max(4, Math.ceil(live.length * .25)));
     return {
