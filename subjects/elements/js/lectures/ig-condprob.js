@@ -34,12 +34,12 @@ EL.lec.compose({
    }
   ]
  },
- "hook": "Sometimes you already know part of what happened. Conditional probability updates the chances using that information: given that something is true, how likely is something else?",
+ "hook": "So today, we're going to update probabilities when we learn something new. And by the end, you'll be able to find the probability of one thing given that another has happened, from a Venn diagram, a table or a tree diagram. Think about a medical test. Knowing that a test came back positive changes how likely it is that someone has the illness. That updated chance is a conditional probability, and it's often surprising.",
  "ideas": [
-  "Given that B has happened, the only outcomes that matter now are those in B. Restrict your attention to B, then ask what fraction of it is also A.",
-  "From a two-way table, the probability of A given B is the number in both A and B, divided by the total of B. Read the denominator from the row or column you were given.",
-  "On a tree diagram, the second set of branches already assumes the first event happened. Those branch probabilities are conditional probabilities.",
-  "For example, of thirty students, twelve play chess and five of those also play go. Given that a student plays chess, the probability they play go is five out of twelve, not five out of thirty."
+  "What does given that actually mean? It means you already know something has happened, so some outcomes are ruled out. Given that B has happened, the only outcomes that matter now are the ones in B. So restrict your attention to B, and ask what fraction of B is also A. Have a look at the Venn diagram on the board. Given chess, you only look inside the chess circle.",
+  "Two-way tables make this very clear. The probability of A given B is the number in both A and B, divided by the total of B. So the denominator comes from the row or the column you were given. If eight of the eighteen men own a cat, then given that someone is a man, the probability they own a cat is eight eighteenths. The rest of the table doesn't matter at all.",
+  "On a tree diagram, you've been using conditional probability all along. The second set of branches assumes the first event has already happened. So those branch probabilities are conditional probabilities. That's exactly why they change when you pick without replacement: they're the probabilities given what came first.",
+  "Let's put numbers on it. Of thirty students, twelve play chess, and five of those also play go. Given that a student plays chess, the probability they play go is five out of twelve. It's not five out of thirty, because we're only choosing from the chess players now. And here's the twist: the probability that a go player plays chess has a different denominator, the number who play go."
  ],
  "examples": [
   {

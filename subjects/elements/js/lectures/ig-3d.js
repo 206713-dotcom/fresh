@@ -16,12 +16,12 @@ EL.lec.compose({
    }
   ]
  },
- "hook": "Pythagoras and trigonometry work in three dimensions too. The trick is always the same: find a right-angled triangle hidden inside the solid, draw it flat, and solve it.",
+ "hook": "So today, we're going to take Pythagoras and trigonometry into three dimensions. And by the end, you'll be able to find lengths and angles inside cuboids and pyramids, including the angle between a line and a flat surface. Here's a practical question. Will a one metre umbrella fit inside a suitcase that's only eighty centimetres long? Not along the side. But it might fit across the diagonal, from a bottom corner to the opposite top corner, and finding that diagonal is exactly what we'll do.",
  "ideas": [
-  "The longest diagonal of a cuboid is the square root of a squared plus b squared plus c squared: Pythagoras used twice, first across the base and then up through the solid.",
-  "Look for a right-angled triangle that lies in one flat plane. Sketch it on its own, mark the lengths you know, and the problem becomes two dimensional.",
-  "The angle between a line and a plane is measured to the line’s shadow on the plane, its projection, not to an edge of the solid.",
-  "For a pyramid whose top is directly above the centre of a square base, use half the diagonal of the base. It joins a corner to the point under the apex."
+  "How long is the longest rod that fits inside a box? That's the diagonal of the cuboid, from one corner to the opposite corner. Use Pythagoras twice. First go across the base, to get the square root of a squared plus b squared. Then go up through the solid, using the height c. Put together, the diagonal is the square root of a squared plus b squared plus c squared.",
+  "Here's the method for every three dimensional problem. Look for a right-angled triangle that lies flat in one plane, inside the solid. Sketch it on its own, as a flat triangle. Mark the lengths you know, and the right angle. Now the problem is two dimensional, and you already know how to solve those.",
+  "What's the angle between a line and a plane? Imagine a light shining straight down onto the plane. The line casts a shadow on the plane, called its projection. The angle you want is between the line and its shadow, not between the line and an edge of the solid. So in a cuboid, the angle between the diagonal and the base sits in the triangle made by the diagonal, the base diagonal and a vertical edge.",
+  "Pyramids are a favourite. When the top is directly above the centre of a square base, the key length is half the diagonal of the base. It joins a corner to the point right underneath the apex. Have a look at the pyramid on the board. That half diagonal, the vertical height and a sloping edge make a right-angled triangle."
  ],
  "examples": [
   {

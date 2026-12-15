@@ -19,7 +19,25 @@ EL.lec.compose({
   }
  ],
  "iv": {
-  "1": [
+  "0": [
+   "bars",
+   {
+    "v": [
+     12,
+     8,
+     5,
+     5
+    ],
+    "l": [
+     "Bus",
+     "Car",
+     "Walk",
+     "Cycle"
+    ],
+    "show": true
+   }
+  ],
+  "2": [
    "table",
    {
     "h": [
@@ -47,7 +65,7 @@ EL.lec.compose({
     "side": true
    }
   ],
-  "2": [
+  "3": [
    "scatter",
    {
     "r": 0.85,
@@ -56,7 +74,7 @@ EL.lec.compose({
     "yl": "shoe size"
    }
   ],
-  "3": [
+  "4": [
    "scatter",
    {
     "r": -0.75,
@@ -65,12 +83,13 @@ EL.lec.compose({
    }
   ]
  },
- "hook": "A good chart shows the shape of data at a glance. This lecture builds pie charts and stem-and-leaf diagrams, then uses scatter graphs to see whether two quantities are related.",
+ "hook": "So today, we're going to draw and read the charts that show data at a glance. And by the end, you'll be able to build pie charts and stem-and-leaf diagrams, and use scatter graphs to spot whether two things are related. Here's a bit of history. In the eighteen fifties, the nurse Florence Nightingale used her own circular charts to show that more soldiers were dying of disease than of their wounds. Her charts helped persuade the British government to improve hygiene in its hospitals.",
  "ideas": [
-  "In a pie chart the whole circle, three hundred and sixty degrees, stands for the total. Each angle is that category’s fraction of the total, times three hundred and sixty.",
-  "A stem-and-leaf diagram keeps every value while showing the shape. The stem holds the tens, the leaves the units, in order, and the key tells the reader how to read it.",
-  "Positive correlation means both quantities increase together. Negative means one goes up as the other goes down. Correlation alone never proves that one causes the other.",
-  "A line of best fit goes through the middle of the points, with roughly as many above as below. Use it to estimate inside the range of the data, never far beyond it."
+  "Which chart should you use? A bar chart is the simplest: bars of equal width, with gaps between them, and the height showing the frequency. To compare two groups, a dual bar chart puts their bars side by side. A composite bar chart stacks the parts on top of each other in a single bar, so you can see the total too. And a pictogram uses symbols, so it always needs a key, like one figure for four people.",
+  "In a pie chart, the whole circle, three hundred and sixty degrees, stands for the total. So each angle is that category's fraction of the total, times three hundred and sixty. Have a look at the pie chart on the board, for thirty students. Twelve come by bus, which is twelve thirtieths of three sixty, a hundred and forty four degrees. Going backwards, the frequency is the angle over three sixty, times the total.",
+  "A stem-and-leaf diagram keeps every value while showing the shape of the data. The stem holds the tens, and the leaves hold the units, written in order. And here's the part people forget: it always needs a key, like three, line, one means thirty one. Because the data are already in order, the median and the quartiles are easy to count off.",
+  "Scatter diagrams show whether two quantities are related. Plot each pair as a small cross. Positive correlation means both tend to increase together, and negative correlation means one goes up as the other goes down. If there's no pattern at all, that's zero correlation. But here's the catch: correlation alone never proves that one thing causes the other.",
+  "A line of best fit is a single ruled line through the middle of the points, with roughly as many above it as below, all the way along. It doesn't have to pass through any of the points, or through the origin. Use it to estimate values inside the range of the data. Estimating far beyond the data is called extrapolation, and it's unreliable, because the pattern might not continue."
  ],
  "examples": [
   {
@@ -121,6 +140,18 @@ EL.lec.compose({
     "x = 150 \\text{ is far outside the data, and extrapolation is unreliable}"
    ],
    "a": "60"
+  },
+  {
+   "q": "In a pictogram, one symbol stands for $4$ people. A row shows $5\\frac12$ symbols. How many people does it stand for?",
+   "steps": [
+    "\\text{half a symbol} = 4 \\div 2 = 2 \\text{ people}",
+    "5 \\times 4 + 2 = 22"
+   ],
+   "a": "22",
+   "say": [
+    "One symbol is four people, so half a symbol is two people.",
+    "Five whole symbols are twenty people, plus two more, so twenty two."
+   ]
   }
  ]
 });

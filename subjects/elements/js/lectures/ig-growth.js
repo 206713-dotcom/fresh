@@ -22,12 +22,12 @@ EL.lec.compose({
    "yl": "A"
   }
  ],
- "hook": "Money in a savings account, a growing population and a cooling cup of tea all change by a percentage each step. Repeating the same multiplier again and again is exponential growth or decay.",
+ "hook": "So today, we're going to look at things that grow or shrink by the same percentage, again and again. And by the end, you'll be able to predict the value of a car after five years, or the size of a population after ten. There's an old story about a king who offered one grain of rice on the first square of a chessboard, two on the next, then four, doubling every square. It sounds tiny. But by the last square there'd be far more rice than the whole world grows in a year. That's exponential growth: repeated multiplying, not repeated adding.",
  "ideas": [
-  "After n years of growth at r percent, the amount is the starting value times the multiplier to the power n. For decay, the multiplier is less than one.",
-  "Read the percentage straight from the multiplier. Times one point nought three five is growth of three and a half percent each step. Times nought point eight five is a fall of fifteen percent.",
-  "To find when a value first passes a target, try whole numbers of years, one after another, and stop at the first one that goes past it. Show the value just before and just after.",
-  "The half-life of a decaying quantity is how long it takes to halve. After three half-lives, one eighth is left, because a half times a half times a half is an eighth."
+  "So how do we model growth of r percent a year? Each year, the amount is multiplied by the same number, one plus r over a hundred. After n years you've multiplied by it n times, so the amount is the starting value times the multiplier to the power n. For decay, the multiplier is less than one: one minus r over a hundred. Have a look at the two curves on the board. One climbs faster and faster, while the other falls more and more slowly and never quite reaches zero.",
+  "The multiplier tells you everything. Times one point nought three five is growth of three point five percent each step. Times nought point eight five is a fall of fifteen percent, because you keep eighty five percent each time. So when you see a formula like two thousand times nought point nine to the power t, you know straight away it's losing ten percent a year. And the number in front is the starting value, when t is zero.",
+  "When does the value first pass a target? Without logarithms, the method is to try whole numbers of years. Work out the value after each year, one after another, and stop at the first one that goes past the target. Show the value just before and just after, because that's your evidence. For example, five thousand growing at four percent a year passes six thousand after five years, not four.",
+  "What's a half-life? It's the time a decaying quantity takes to halve, and radioactive substances are the classic example. After one half-life, half is left. After two, a quarter, and after three, one eighth, because a half times a half times a half is an eighth. Notice that it never actually reaches zero. It just keeps on halving."
  ],
  "examples": [
   {

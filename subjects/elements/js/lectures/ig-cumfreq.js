@@ -48,12 +48,13 @@ EL.lec.compose({
    ]
   }
  ],
- "hook": "A cumulative frequency graph adds the data up as it goes along. Its S-shaped curve makes medians, quartiles and percentiles easy to read, even for large grouped data sets.",
+ "hook": "So today, we're going to draw cumulative frequency graphs, which add the data up as they go. And by the end, you'll be able to read the median, the quartiles and any percentile straight off a curve. Here's where you might have met percentiles before. When a baby is weighed, a doctor might say it's on the seventy fifth percentile. That means it's heavier than about three quarters of babies of the same age.",
  "ideas": [
-  "Add up the frequencies as you go to get cumulative frequencies. Plot each one at the upper end of its class, because by then all of that class has been counted, and join the points with a smooth curve.",
-  "For n values, read across from n over two for the median, n over four for the lower quartile and three n over four for the upper quartile, then down to the horizontal axis.",
-  "Percentiles work the same way: the ninetieth percentile is read across from nine tenths of n.",
-  "To find how many values are more than a number, read the cumulative frequency at that number, which counts the values below it, and subtract it from the total."
+  "What does cumulative mean? It means adding up as you go. Start with the frequency of the first class, then add the next frequency, and the next, keeping a running total. Each cumulative frequency counts all the values up to the top of that class. And the last one must equal the total number of values, which is a handy check.",
+  "Now plot each cumulative frequency at the upper boundary of its class. Why the upper boundary? Because only by the end of the class has all of it been counted. Mark each point with a small cross, and join them with a smooth curve, not straight lines. Have a look at the S shape on the board: it's steepest where the data are most crowded.",
+  "Here's what makes the graph so useful. For n values, read across from n over two for the median, then down to the horizontal axis. The lower quartile is at n over four, and the upper quartile at three n over four. With eighty values, that's the fortieth, the twentieth and the sixtieth. Then the interquartile range is the upper quartile minus the lower.",
+  "Percentiles work in exactly the same way. The ninetieth percentile is the value ninety percent of the way through the data, so read across from nine tenths of n. With sixty values, that's at fifty four. The tenth percentile would be at six. And the quartiles are just the twenty fifth and seventy fifth percentiles.",
+  "Now here's the trap. How many values are more than forty? The graph gives cumulative frequencies, which count the values below a number, not above it. So read the cumulative frequency at forty, and subtract it from the total. If fifty two values are below forty out of eighty, then twenty eight are above it."
  ],
  "examples": [
   {

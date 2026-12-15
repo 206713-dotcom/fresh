@@ -34,12 +34,12 @@ EL.lec.compose({
    }
   ]
  },
- "hook": "Similar shapes are enlargements of each other: the same shape, a different size. Lengths, areas and volumes all scale, but by different amounts, and that is where most mistakes happen.",
+ "hook": "So today, we're going to work with similar shapes: the same shape, but a different size. And by the end, you'll be able to find missing lengths, areas and volumes using just one scale factor. Here's a famous story. Around two and a half thousand years ago, the Greek thinker Thales is said to have measured the height of a pyramid in Egypt from its shadow. He compared it with the shadow of a stick, because the two triangles were similar.",
  "ideas": [
-  "In similar shapes, the angles are equal and every length is multiplied by the same scale factor k. Find k by dividing a length on the big shape by the matching length on the small one.",
-  "Area is length times length, so areas scale by k squared. Volume is length times length times length, so volumes scale by k cubed.",
-  "Work backwards when you are given areas or volumes. Take the square root of an area ratio, or the cube root of a volume ratio, to get the length factor.",
-  "Two triangles are similar when two pairs of angles are equal, because then the third pair must be equal too. Parallel lines often create these equal angles."
+  "What makes two shapes similar? They have exactly the same angles, and every length is multiplied by the same scale factor, k. Have a look at the two triangles on the board: same shape, different size. To find k, divide a length on the big shape by the matching length on the small one. Matching is the key word, so line up the sides opposite the equal angles.",
+  "Here's where most mistakes happen. If lengths are multiplied by k, areas aren't multiplied by k. Area is length times length, so areas are multiplied by k squared. And volume is length times length times length, so volumes are multiplied by k cubed. Double every length of a box, and it holds eight times as much.",
+  "Sometimes you're given areas or volumes, and you need a length. So work backwards. Take the square root of an area ratio, or the cube root of a volume ratio, to get the length scale factor. Two similar solids with volumes twenty seven and sixty four have a length factor of the cube root of sixty four over twenty seven, which is four thirds. Square that, and the area factor is sixteen ninths.",
+  "So how do you show that two triangles are similar? You need two pairs of equal angles, and then the third pair must be equal too, because each triangle's angles add up to one eighty. Parallel lines are a common source of equal angles, through corresponding or alternate angles. Give a reason for each pair. Then you can use the scale factor to find any missing side."
  ],
  "examples": [
   {

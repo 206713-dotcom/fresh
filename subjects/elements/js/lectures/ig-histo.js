@@ -40,12 +40,12 @@ EL.lec.compose({
    "xl": "t"
   }
  ],
- "hook": "When classes have different widths, an ordinary bar chart misleads. In a histogram it is the area of each bar, not its height, that shows the frequency.",
+ "hook": "So today, we're going to draw and read histograms, charts where the area of each bar tells you the frequency. And by the end, you'll be able to find frequencies from any histogram, even when the classes have different widths. Here's why it matters. Imagine grouping people's ages as nought to ten, ten to twenty, and then twenty to eighty. That last class is so wide that an ordinary bar chart would make it look enormous. A histogram fixes that by spreading each frequency across the width of its class.",
  "ideas": [
-  "The height of a histogram bar is the frequency density: the frequency divided by the class width. Wide classes get shorter bars for the same frequency.",
-  "Because height is frequency over width, the area of each bar, height times width, is the frequency itself.",
-  "To estimate how many values are in part of a class, take the same fraction of the bar’s area. Five units out of a class twenty wide is a quarter of its frequency.",
-  "The data are continuous, so the bars touch, with no gaps between them."
+  "Why can't we just use a bar chart? Because when the classes have different widths, a wide class collects more values just by being wide. So the height of a histogram bar isn't the frequency. It's the frequency density, the frequency divided by the class width. Have a look at the board: the wide classes get shorter bars for the same frequency. And label the vertical axis frequency density, never frequency.",
+  "Here's the surprising part. Because the height is frequency over width, the area of each bar, height times width, is the frequency itself. So in a histogram, it's the area that shows how many values there are, not the height. A tall, thin bar can hold fewer values than a short, wide one. Whenever you're stuck, think area.",
+  "What if you need just part of a class? Take the same fraction of the bar's area. If you want the values from thirty to thirty five, and the class runs from thirty to fifty, that's five units out of twenty, a quarter of the bar. So it's about a quarter of the class frequency. It's an estimate, because we're assuming the values are spread evenly across the class.",
+  "Finally, the bars in a histogram touch, with no gaps between them. That's because the data are continuous, so one class runs straight into the next. The horizontal axis is a proper number scale, not just labels. And every bar's width must match its class exactly."
  ],
  "examples": [
   {

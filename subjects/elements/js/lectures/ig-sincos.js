@@ -36,12 +36,13 @@ EL.lec.compose({
    ]
   }
  ],
- "hook": "Most triangles do not have a right angle, so SOH CAH TOA is not enough. The sine rule and the cosine rule solve any triangle, and one more formula gives its area.",
+ "hook": "So today, we're going to solve triangles that don't have a right angle. And by the end, you'll be able to find any missing side, any missing angle, and the area of any triangle from just three facts about it. Here's where this really mattered. Surveyors once measured one long baseline very carefully, then worked out every other distance from angles alone. Chains of triangles like that were used to map whole countries, with the sine rule used again and again.",
  "ideas": [
-  "The sine rule pairs each side with the angle opposite it: a over sine A equals b over sine B. Use it when you know a side and the angle opposite it, plus one more fact.",
-  "The cosine rule is Pythagoras with a correction: a squared equals b squared plus c squared, minus two b c cos A. Use it when you know two sides and the angle between them, or all three sides.",
-  "The area of any triangle is half a b sine C, where C is the angle between the two sides a and b.",
-  "When the sine rule gives an angle, there may be a second answer: one hundred and eighty minus it. Check whether that obtuse angle also fits in the triangle."
+  "So how do you solve a triangle without a right angle? Start with the sine rule. It pairs each side with the angle opposite it: a over sine A equals b over sine B equals c over sine C. Have a look at the triangle on the board, where each side is named after the opposite corner. Use the sine rule when you know a side and the angle opposite it, plus one more fact. To find an angle, flip it over, so sine A over a equals sine B over b.",
+  "But what if you know two sides and the angle between them? The sine rule can't start, because you don't have a matching pair. That's when you use the cosine rule: a squared equals b squared plus c squared, minus two b c cos A. Here's the nice part. If A is ninety degrees, cos A is zero, and it's just Pythagoras. To find an angle from three sides, rearrange it: cos A is b squared plus c squared minus a squared, all over two b c.",
+  "What happens with an obtuse angle? The cosine of an angle between ninety and one eighty is negative. So if the cosine rule gives a negative value for cos A, then A is obtuse, and the calculator finds it correctly. That's a real advantage over the sine rule. So when you know all three sides, find the largest angle first, the one opposite the longest side, using the cosine rule.",
+  "You can find the area of any triangle without knowing its height. Use a half a b sine C, where C is the angle between the two sides a and b. Why does it work? Because b sine C is exactly the height of the triangle above side a. So it's just half base times height in disguise. A triangle with sides six and ten and thirty degrees between them has an area of fifteen.",
+  "Now here's the surprising part. When the sine rule gives you an angle, there might be a second answer. Sine B equals sine of one eighty minus B, so both angles have the same sine. Check whether that obtuse angle also fits, so that the angles still add up to less than one eighty. If it does, there are two possible triangles, and that's called the ambiguous case."
  ],
  "examples": [
   {
@@ -68,6 +69,36 @@ EL.lec.compose({
     "= \\tfrac12 \\times 6 \\times 10 \\times \\sin 30^\\circ = 15 \\text{ cm}^2"
    ],
    "a": "15\\text{ cm}^2"
+  },
+  {
+   "q": "A triangle has sides $5$ cm, $7$ cm and $10$ cm. Find its largest angle.",
+   "steps": [
+    "\\text{largest angle is opposite } 10\\text{ cm}",
+    "\\cos C = \\dfrac{5^2 + 7^2 - 10^2}{2 \\times 5 \\times 7} = \\dfrac{-26}{70}",
+    "C = \\cos^{-1}(-0.3714\\ldots) = 111.80\\ldots^\\circ"
+   ],
+   "a": "111.8^\\circ",
+   "say": [
+    "The largest angle is opposite the longest side, ten centimetres.",
+    "Rearranged cosine rule: twenty five plus forty nine minus one hundred, over seventy, which is minus twenty six over seventy.",
+    "The cosine is negative, so the angle is obtuse: one hundred and eleven point eight degrees."
+   ]
+  },
+  {
+   "q": "In triangle $ABC$, $a = 7$ cm, $b = 9$ cm and $A = 40^\\circ$. Find the two possible values of angle $B$.",
+   "steps": [
+    "\\dfrac{\\sin B}{9} = \\dfrac{\\sin 40^\\circ}{7}",
+    "\\sin B = \\dfrac{9\\sin 40^\\circ}{7} = 0.8264\\ldots",
+    "B = 55.74\\ldots^\\circ \\text{ or } 180^\\circ - 55.74\\ldots^\\circ = 124.25\\ldots^\\circ",
+    "40^\\circ + 124.3^\\circ < 180^\\circ, \\text{ so both fit}"
+   ],
+   "a": "B = 55.7^\\circ \\text{ or } 124.3^\\circ",
+   "say": [
+    "Use the sine rule with the matching pair, side a and angle A.",
+    "So sine B is nine sine forty over seven, about nought point eight two six.",
+    "The calculator gives fifty five point seven degrees, and one eighty minus that gives one hundred and twenty four point three.",
+    "Forty plus one hundred and twenty four point three is still under one eighty, so both triangles are possible."
+   ]
   }
  ]
 });

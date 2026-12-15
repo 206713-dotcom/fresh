@@ -36,44 +36,64 @@
 
   /* ===================== IGCSE · Cambridge 0580 Extended ===================== */
   t('ig', 'num', 'ig-types', 'Types of number and sets', 'E1.1–E1.2', 'ℕ', 'Natural numbers, integers, primes, factors and multiples, HCF and LCM, rational and irrational numbers, and sets with Venn diagrams.', [
+    R`Natural numbers are $1, 2, 3, \dots$; integers are the whole numbers, positive, zero and negative. Square numbers are $1, 4, 9, 16, \dots$ and cube numbers $1, 8, 27, 64, \dots$; six billion is $6\,000\,000\,000$.`,
+    R`A factor divides a number exactly; a multiple is in its times table. A prime has exactly two factors, $1$ and itself, so $1$ is not prime and $2$ is the only even prime.`,
     R`Every whole number above 1 is a product of primes in exactly one way: $360 = 2^3 \times 3^2 \times 5$.`,
     R`HCF: the lowest power of each common prime. LCM: the highest power of every prime that appears. For $360$ and $84 = 2^2 \times 3 \times 7$: HCF $= 12$, LCM $= 2520$.`,
     R`Rational numbers can be written $\frac pq$ with integers $p$ and $q \ne 0$; recurring decimals are rational, while $\sqrt 2$ and $\pi$ are irrational.`,
+    R`The reciprocal of a number is $1$ divided by it: the reciprocal of $5$ is $\frac15$ and of $\frac23$ is $\frac32$. A number times its reciprocal is $1$, and $0$ has no reciprocal.`,
     R`Set notation: $n(A)$, $A \cup B$, $A \cap B$, $A'$, $\varnothing$, $\mathscr E$; $x \in A$ means $x$ is an element of $A$, and $A \subseteq B$ means every element of $A$ is in $B$.`,
-    R`In a Venn diagram, fill the intersection first, then the rest of each set, then the region outside.`
+    R`A set can be given by a rule: $\{x : x \text{ is an integer},\ 2 \le x < 7\} = \{2, 3, 4, 5, 6\}$, and $7 \notin$ this set. $A \not\subseteq B$ means some element of $A$ is not in $B$.`,
+    R`In a Venn diagram, fill the intersection first, then the rest of each set, then the region outside.`,
+    R`With three sets, fill the region in all three first, then the regions in exactly two sets, then exactly one, and last the region outside all three.`
   ], R`1 is not prime, and $\frac{22}{7}$ is only an approximation to $\pi$.`);
   t('ig', 'num', 'ig-fdp', 'Powers, roots, fractions and decimals', 'E1.3–E1.6', '¾', 'Squares, cubes and roots, converting between fractions, decimals and percentages, ordering, and the four operations.', [
     R`Squares $1, 4, 9, 16, \dots$ and cubes $1, 8, 27, 64, \dots$; $\sqrt{144} = 12$ and $\sqrt[3]{125} = 5$.`,
+    R`Other powers and roots: $2^5 = 32$, $\sqrt[4]{81} = 3$ because $3^4 = 81$, and $\sqrt[3]{-8} = -2$.`,
+    R`A proper fraction is less than $1$, an improper fraction has a numerator larger than its denominator, and a mixed number has a whole part: $2\frac34 = \frac{11}{4}$. Convert by dividing: $\frac38 = 0.375 = 37.5\%$.`,
     R`A recurring decimal as a fraction: if $x = 0.\dot 4\dot 5$ then $100x - x = 45$, so $x = \frac{45}{99} = \frac{5}{11}$.`,
+    R`When only part of the decimal recurs, line up the recurring parts: $x = 0.1\dot 7$ gives $100x - 10x = 17.\dot 7 - 1.\dot 7 = 16$, so $x = \frac{16}{90} = \frac{8}{45}$.`,
     R`To order fractions, decimals and percentages, write them all as decimals first; use $<$, $\le$, $>$ and $\ge$.`,
     R`Divide by a fraction by multiplying by its reciprocal: $\frac23 \div \frac45 = \frac23 \times \frac54 = \frac56$.`,
+    R`With negative numbers, subtracting a negative adds: $-3 - (-5) = 2$, and two negatives multiply to a positive: $-4 \times (-6) = 24$. A temperature of $-7^\circ\text{C}$ that rises by $12^\circ\text{C}$ reaches $5^\circ\text{C}$.`,
     R`Order of operations: brackets, then indices, then division and multiplication, then addition and subtraction.`
   ], R`Mixed numbers must be made improper before multiplying or dividing: $1\frac12 \times 1\frac12 = \frac94$, not $1\frac14$.`);
   t('ig', 'num', 'ig-stdform', 'Indices and standard form', 'E1.7–E1.8', '10ⁿ', 'The laws of indices with zero, negative and fractional powers, and writing and calculating with numbers in standard form.', [
     R`$a^m \times a^n = a^{m+n}$, $\;a^m \div a^n = a^{m-n}$, $\;(a^m)^n = a^{mn}$.`,
     R`$a^0 = 1$, $\;a^{-n} = \dfrac{1}{a^n}$, $\;a^{\frac1n} = \sqrt[n]{a}$, $\;a^{\frac mn} = \left(\sqrt[n]{a}\right)^m$; so $27^{\frac23} = 3^2 = 9$.`,
     R`Standard form is $A \times 10^n$ with $1 \le A < 10$ and $n$ an integer: $0.000\,72 = 7.2 \times 10^{-4}$.`,
+    R`To write a number in standard form as an ordinary number, move the decimal point $n$ places: $3.06 \times 10^5 = 306\,000$ and $4.6 \times 10^{-3} = 0.0046$.`,
     R`To multiply, multiply the $A$ parts and add the powers, then readjust: $(3 \times 10^4)(5 \times 10^3) = 15 \times 10^7 = 1.5 \times 10^8$.`,
+    R`To divide, divide the $A$ parts and subtract the powers, then readjust: $\dfrac{6 \times 10^3}{8 \times 10^{-2}} = 0.75 \times 10^5 = 7.5 \times 10^4$.`,
     R`To add or subtract, write both numbers with the same power of 10 first.`
   ], R`$2^{-3} = \frac18$, not $-8$; and $34 \times 10^5$ is not in standard form (it is $3.4 \times 10^6$).`);
   t('ig', 'num', 'ig-accuracy', 'Estimation and limits of accuracy', 'E1.9–E1.10', '≈', 'Rounding to decimal places and significant figures, estimating, and upper and lower bounds, including bounds of calculations.', [
+    R`Round to decimal places by counting digits after the point, and to significant figures by counting from the first non-zero digit: $3.4762 = 3.48$ (2 d.p.), $0.040\,72 = 0.0407$ (3 s.f.), and $5764 = 6000$ to the nearest thousand.`,
     R`Estimate by rounding to 1 significant figure: $\dfrac{48.7 \times 3.1}{0.52} \approx \dfrac{50 \times 3}{0.5} = 300$.`,
+    R`Give a final answer to a sensible accuracy: 3 s.f. unless the question says otherwise, money to the nearest cent, and round only at the end.`,
     R`A length of 7.3 cm to 1 d.p. lies in $7.25 \le l < 7.35$: half a unit of accuracy each way.`,
     R`The maximum of $a + b$ or $ab$ uses both upper bounds; the maximum of $a - b$ is the upper bound of $a$ minus the lower bound of $b$.`,
     R`The maximum of $\dfrac ab$ is the upper bound of $a$ over the lower bound of $b$.`
   ], R`The upper bound of 7.3 (to 1 d.p.) is 7.35, not 7.34 or 7.349.`);
   t('ig', 'num', 'ig-ratio', 'Ratio, proportion and rates', 'E1.11–E1.12', ':', 'Simplifying ratios, sharing in a ratio, direct proportion, and rates such as speed, density and pressure.', [
+    R`Simplify a ratio by dividing every part by their HCF: $20 : 30 : 40 = 2 : 3 : 4$. Use the same units first: $50\text{ cm} : 2\text{ m} = 50 : 200 = 1 : 4$.`,
     R`Share 60 in the ratio $2:3$: there are 5 parts, each 12, giving 24 and 36.`,
     R`Unitary method: if 5 pens cost 3.40, one costs 0.68 and 8 cost 5.44.`,
+    R`For the best value, compare the cost of the same amount: $500$ g for $2.40$ is $0.48$ per $100$ g, and $750$ g for $3.45$ is $0.46$ per $100$ g, so the larger pack is better value.`,
     R`$\text{speed} = \dfrac{\text{distance}}{\text{time}}$, $\;\text{density} = \dfrac{\text{mass}}{\text{volume}}$, $\;\text{pressure} = \dfrac{\text{force}}{\text{area}}$.`,
+    R`Other rates work the same way: pay per hour, flow rate in litres per minute, fuel consumption in km per litre, and population density $= \dfrac{\text{population}}{\text{area}}$.`,
     R`Convert units first: $72\ \text{km/h} = \dfrac{72\,000\ \text{m}}{3600\ \text{s}} = 20\ \text{m/s}$.`
   ], R`Average speed is total distance ÷ total time, not the mean of the speeds.`);
   t('ig', 'num', 'ig-percent', 'Percentages, calculators, time and money', 'E1.13–E1.16', '%', 'Percentage change, reverse percentages, simple and compound interest, using a calculator, time and money.', [
+    R`Find a percentage of an amount with a multiplier: $35\%$ of $80$ is $0.35 \times 80 = 28$. Write one quantity as a percentage of another by dividing: $18$ out of $72$ is $\frac{18}{72} \times 100\% = 25\%$.`,
     R`An increase of $r\%$ multiplies by $1 + \frac{r}{100}$; a decrease multiplies by $1 - \frac{r}{100}$.`,
     R`Percentage change $= \dfrac{\text{change}}{\text{original}} \times 100\%$.`,
+    R`Profit and loss are percentage changes on the cost price; a discount is a decrease; a deposit is a part paid first. Bought for $40$ and sold for $50$ is a $25\%$ profit.`,
     R`Reverse percentage: after a 20% rise the price is 96, so the original price was $96 \div 1.2 = 80$.`,
     R`Simple interest $I = \dfrac{PRT}{100}$; compound interest gives $P\left(1 + \frac{r}{100}\right)^n$.`,
-    R`Time: 2 h 45 min $= 2.75$ h. Currency: multiply by the exchange rate to convert.`
+    R`Use the calculator efficiently: keep full values until the end. Read the display in context: $4.8$ in money is $4.80$, and $3.25$ hours is $3$ hours $15$ minutes.`,
+    R`Time: 2 h 45 min $= 2.75$ h. Currency: multiply by the exchange rate to convert.`,
+    R`The 24-hour clock writes 3.15 p.m. as 15 15. For time zones, find the arrival time in one zone's time, then add or subtract the time difference for the local time.`
   ], R`A rise of 20% then a fall of 20% does not return to the start: $1.2 \times 0.8 = 0.96$.`);
   t('ig', 'num', 'ig-growth', 'Exponential growth and decay', 'E1.17', 'eˣ', 'Repeated percentage change, depreciation and growth, using a multiplier raised to a power.', [
     R`Growth by $r\%$ a year for $n$ years: $A = P\left(1 + \frac{r}{100}\right)^n$; decay: $A = P\left(1 - \frac{r}{100}\right)^n$.`,
@@ -84,27 +104,42 @@
   t('ig', 'num', 'ig-surds', 'Surds', 'E1.18', '√', 'Simplifying surds and rationalising the denominator.', [
     R`$\sqrt{ab} = \sqrt a\sqrt b$: $\sqrt{72} = \sqrt{36}\sqrt 2 = 6\sqrt 2$.`,
     R`Collect like surds: $3\sqrt 2 + 5\sqrt 2 = 8\sqrt 2$, but $\sqrt 2 + \sqrt 3$ does not simplify.`,
+    R`Expand brackets with surds like algebra, using $\sqrt a \times \sqrt a = a$: $(3 + \sqrt2)(1 - \sqrt2) = 3 - 3\sqrt2 + \sqrt2 - 2 = 1 - 2\sqrt2$.`,
     R`Rationalise: $\dfrac{6}{\sqrt 3} = \dfrac{6\sqrt 3}{3} = 2\sqrt 3$.`,
     R`With two terms, use the conjugate: $\dfrac{1}{3 + \sqrt 2} = \dfrac{3 - \sqrt 2}{9 - 2} = \dfrac{3 - \sqrt 2}{7}$.`
   ], R`$\sqrt{a + b} \ne \sqrt a + \sqrt b$: $\sqrt{9 + 16} = 5$, not 7.`);
 
   t('ig', 'alg', 'ig-manip', 'Algebraic manipulation', 'E2.1–E2.2', 'x²', 'Substituting, expanding brackets, factorising (including quadratics and the difference of two squares) and completing the square.', [
+    R`Letters stand for numbers. Substitute with brackets: if $a = -3$, $2a^2 = 2 \times (-3)^2 = 18$. Collect like terms: $2a^2 + 3ab - 1 + 5a^2 - 9ab + 4 = 7a^2 - 6ab + 3$.`,
     R`Expand: $(x + 3)(x - 5) = x^2 - 2x - 15$ and $(2x - 1)^2 = 4x^2 - 4x + 1$.`,
+    R`Expand three brackets two at a time: $(x - 2)(x + 3)(2x + 1) = (x^2 + x - 6)(2x + 1) = 2x^3 + 3x^2 - 11x - 6$.`,
+    R`Factorise fully by taking out the HCF of every term: $9x^2 + 15xy = 3x(3x + 5y)$.`,
+    R`With four terms, factorise in pairs, then take out the common bracket: $ax + bx + 2ay + 2by = x(a + b) + 2y(a + b) = (a + b)(x + 2y)$.`,
     R`Factorise $x^2 + bx + c$ with two numbers that multiply to $c$ and add to $b$: $x^2 + x - 12 = (x + 4)(x - 3)$.`,
     R`Difference of two squares: $a^2 - b^2 = (a - b)(a + b)$.`,
+    R`Perfect squares: $a^2 + 2ab + b^2 = (a + b)^2$, so $x^2 + 10x + 25 = (x + 5)^2$ and $4x^2 - 12x + 9 = (2x - 3)^2$.`,
     R`For $ax^2 + bx + c$, split the middle term: $6x^2 + 7x - 3$ has $6 \times (-3) = -18 = 9 \times (-2)$, giving $(3x - 1)(2x + 3)$.`,
-    R`Complete the square: $x^2 + 6x + 2 = (x + 3)^2 - 7$.`
+    R`For $ax^3 + bx^2 + cx$, take out $x$ first, then factorise the quadratic: $2x^3 + 5x^2 - 3x = x(2x - 1)(x + 3)$.`,
+    R`Complete the square: $x^2 + 6x + 2 = (x + 3)^2 - 7$.`,
+    R`When $x^2$ has a coefficient, take it out of the $x$ terms first: $2x^2 - 12x + 5 = 2(x^2 - 6x) + 5 = 2(x - 3)^2 - 13$.`
   ], R`$(x + 3)^2 \ne x^2 + 9$: the middle term $6x$ is easy to lose.`);
   t('ig', 'alg', 'ig-algfrac', 'Algebraic fractions and indices', 'E2.3–E2.4', '÷', 'Simplifying, adding, multiplying and dividing algebraic fractions, and the laws of indices with letters.', [
     R`Factorise first, then cancel common factors: $\dfrac{x^2 - 9}{x^2 + 3x} = \dfrac{(x - 3)(x + 3)}{x(x + 3)} = \dfrac{x - 3}{x}$.`,
+    R`With number denominators, use their LCM: $\dfrac x3 + \dfrac{x - 4}{2} = \dfrac{2x + 3(x - 4)}{6} = \dfrac{5x - 12}{6}$.`,
     R`Add over a common denominator: $\dfrac2x + \dfrac{3}{x + 1} = \dfrac{2(x + 1) + 3x}{x(x + 1)} = \dfrac{5x + 2}{x(x + 1)}$.`,
+    R`To multiply, multiply the tops and the bottoms, cancelling first where you can: $\dfrac{3a}{4} \times \dfrac{9a}{10} = \dfrac{27a^2}{40}$.`,
     R`Divide by multiplying by the reciprocal of the second fraction.`,
     R`Indices with letters: $(2x^3)^4 = 16x^{12}$ and $\left(\dfrac{27x^6}{8}\right)^{\frac13} = \dfrac{3x^2}{2}$.`,
-    R`Solve index equations by matching bases: $4^x = 32 \Rightarrow 2^{2x} = 2^5 \Rightarrow x = \frac52$.`
+    R`Negative and fractional indices follow the same laws: $6x^{-2} \div 2x^{\frac12} = 3x^{-\frac52}$ and $\left(\dfrac{x^6}{8}\right)^{-\frac13} = \dfrac{2}{x^2}$.`,
+    R`Solve index equations by matching bases: $4^x = 32 \Rightarrow 2^{2x} = 2^5 \Rightarrow x = \frac52$.`,
+    R`With the unknown on both sides, write both sides with one base and equate the indices: $5^{x + 1} = 25^x = 5^{2x}$, so $x + 1 = 2x$ and $x = 1$.`
   ], R`Cancel factors, never terms: $\dfrac{x + 3}{x}$ is not 3.`);
   t('ig', 'alg', 'ig-linear', 'Linear and simultaneous equations', 'E2.5', '=', 'Linear and fractional equations, changing the subject, and simultaneous equations, including one linear and one quadratic.', [
+    R`Form equations from words: two consecutive even numbers are $2n$ and $2n + 2$, with product $2n(2n + 2)$. A problem with two unknowns gives two equations to solve simultaneously.`,
     R`Do the same to both sides; with fractions, multiply every term by the common denominator first.`,
+    R`With $x$ in a denominator, multiply every term by each denominator: $\dfrac{x}{2x + 1} = 4 \Rightarrow x = 8x + 4 \Rightarrow x = -\frac47$.`,
     R`Change the subject: $v^2 = u^2 + 2as \Rightarrow s = \dfrac{v^2 - u^2}{2a}$. If the new subject appears twice, collect those terms and factorise.`,
+    R`If the subject is squared or under a root, isolate that part, then undo it: $T = 2\pi\sqrt{\dfrac lg} \Rightarrow l = \dfrac{gT^2}{4\pi^2}$.`,
     R`Simultaneous linear equations: match the coefficients of one letter, then add or subtract to eliminate it (or substitute).`,
     R`One linear and one quadratic: substitute the linear equation into the quadratic, solve, then find the partner values.`
   ], R`When you multiply an equation through, multiply every term, on both sides.`);
@@ -116,29 +151,41 @@
   ], R`$x^2 = 4x$ has two solutions; dividing both sides by $x$ loses $x = 0$.`);
   t('ig', 'alg', 'ig-ineq', 'Inequalities', 'E2.6', '<', 'Solving linear inequalities, showing them on a number line, and regions defined by inequalities on a graph.', [
     R`Solve like an equation, but reverse the sign when you multiply or divide by a negative: $-2x < 6 \Rightarrow x > -3$.`,
+    R`Solve a double inequality by doing the same to all three parts: $-3 \le 3x - 2 < 7 \Rightarrow -1 \le 3x < 9 \Rightarrow -\frac13 \le x < 3$.`,
     R`On a number line, a filled circle means the end point is included ($\le$, $\ge$); an open circle means it is not.`,
-    R`On a graph, draw each boundary (solid for $\le$, $\ge$, broken for $<$, $>$) and shade as the question asks.`,
+    R`On a graph, draw each boundary (solid for $\le$, $\ge$, broken for $<$, $>$) and shade the unwanted region, unless the question says otherwise.`,
+    R`To list the inequalities that define a region, find each boundary line's equation, then test a point inside to choose each sign: the triangle bounded by solid lines $y = 2x$, $x = 3$ and $y = 1$ contains $(2, 2)$, so it is $y \le 2x$, $x \le 3$, $y \ge 1$.`,
     R`The integers satisfying $-2 < x \le 3$ are $-1, 0, 1, 2, 3$.`
   ], R`Dividing by a negative reverses the inequality; forgetting this gives the opposite region.`);
   t('ig', 'alg', 'ig-seq', 'Sequences', 'E2.7', 'uₙ', 'Continuing patterns and finding the nth term of linear, quadratic, cubic and exponential sequences.', [
+    R`A term-to-term rule gives the next term from the one before (add $3$, double). A position-to-term rule gives any term directly: if $T_n = 3n + 2$, then $T_{10} = 32$.`,
     R`Linear: a constant difference $d$; the $n$th term is $dn + (u_1 - d)$. For $5, 8, 11, \dots$ it is $3n + 2$.`,
     R`Quadratic: a constant second difference $2a$; the $n$th term is $an^2 + bn + c$.`,
     R`Exponential: a constant ratio $r$; the $n$th term is $u_1 r^{n-1}$, so $3, 6, 12, \dots$ is $3 \times 2^{n-1}$.`,
-    R`Simple cubic sequences come from $n^3$: $2, 9, 28, 65, \dots$ is $n^3 + 1$.`
+    R`Simple cubic sequences come from $n^3$: $2, 9, 28, 65, \dots$ is $n^3 + 1$.`,
+    R`Compare with sequences you know: $2, 5, 10, 17, \dots$ is one more than the squares, so $T_n = n^2 + 1$, and $3, 5, 9, 17, \dots$ is $2^n + 1$.`
   ], R`In a quadratic sequence, the coefficient of $n^2$ is half the second difference.`);
   t('ig', 'alg', 'ig-prop', 'Proportion', 'E2.8', '∝', 'Direct and inverse proportion, written as equations with a constant of proportion.', [
     R`$y \propto x^2$ means $y = kx^2$; $\;y \propto \dfrac{1}{\sqrt x}$ means $y = \dfrac{k}{\sqrt x}$.`,
+    R`Cube and cube root work the same way: $y \propto x^3$ means $y = kx^3$, and $y$ inversely proportional to $\sqrt[3]{x}$ means $y = \dfrac{k}{\sqrt[3]{x}}$.`,
     R`Find $k$ from one pair of values, then use the equation.`,
     R`If $y \propto x^2$ and $x$ doubles, $y$ is multiplied by 4; if $y \propto \frac1x$ and $x$ doubles, $y$ halves.`
   ], R`"Inversely proportional to the square of $x$" is $y = \dfrac{k}{x^2}$.`);
   t('ig', 'alg', 'ig-practical', 'Graphs in practical situations', 'E2.9', 'v', 'Travel and conversion graphs, gradients as rates, and the area under a speed–time graph as distance.', [
     R`On a distance–time graph the gradient is the speed; a horizontal line means the object is stationary.`,
+    R`On a curved distance–time graph, the speed at an instant is the gradient of the tangent there: draw the tangent, then work out rise over run.`,
     R`On a speed–time graph the gradient is the acceleration and the area under the graph is the distance travelled.`,
+    R`A negative gradient on a speed–time graph is a deceleration: slowing from $20$ m/s to $0$ in $8$ s is a deceleration of $2.5\text{ m/s}^2$.`,
     R`Split the area into triangles, rectangles and trapezia: a trapezium has area $\frac12(a + b)h$.`,
-    R`Conversion graphs are straight lines through the origin when the quantities are in proportion.`
+    R`Conversion graphs are straight lines through the origin when the quantities are in proportion.`,
+    R`To draw a graph from data, choose scales that use most of the grid, label both axes with units, and plot each point as a small cross.`
   ], R`On a speed–time graph a horizontal line means constant speed, not standing still.`);
   t('ig', 'alg', 'ig-graphs', 'Graphs of functions', 'E2.10–E2.11', 'f', 'Drawing, recognising and sketching linear, quadratic, cubic, reciprocal and exponential graphs, and solving equations with them.', [
+    R`Make a table of values, plot each point as a small cross and join the points with a smooth curve: for $y = x^3 + x - 4$, $x = 2$ gives $y = 6$. Graphs of $ax^n$ (with $n = -2, -1, -\frac12, 0, \frac12, 1, 2, 3$) and $ab^x + c$ are drawn this way.`,
     R`Shapes: $y = x^2$ (a parabola), $y = x^3$ (a cubic), $y = \frac1x$ (two branches with asymptotes on the axes), $y = 2^x$ (through $(0, 1)$).`,
+    R`An asymptote is a line the graph approaches but never meets: $y = \dfrac ax + b$ has asymptotes $x = 0$ and $y = b$, and $y = ar^x + b$ has the horizontal asymptote $y = b$. Graphs of exponential growth and decay have this shape.`,
+    R`Completing the square gives a quadratic's turning point: $y = x^2 - 4x + 7 = (x - 2)^2 + 3$ has its minimum at $(2, 3)$ and line of symmetry $x = 2$.`,
+    R`Factorise to find where a cubic meets the $x$-axis: $y = x^3 - x^2 - 2x = x(x - 2)(x + 1)$ has roots $-1$, $0$ and $2$; with a positive $x^3$ term it rises from bottom left to top right.`,
     R`To solve $f(x) = g(x)$ graphically, read the $x$-coordinates where the graphs cross.`,
     R`To solve $x^2 - 3x - 1 = 0$ with the graph of $y = x^2 - 2x + 1$, draw $y = x + 2$ and read where it crosses the curve.`,
     R`Estimate the gradient of a curve at a point by drawing a tangent there.`,
@@ -146,12 +193,15 @@
   ], R`Join plotted points with a smooth curve, not straight segments.`);
   t('ig', 'alg', 'ig-diff', 'Differentiation', 'E2.12', "f'", 'The gradient function of $ax^n$, gradients of curves, and finding and classifying turning points.', [
     R`$\dfrac{d}{dx}\left(ax^n\right) = anx^{n-1}$: $\;y = 2x^3 - 5x + 4 \Rightarrow \dfrac{dy}{dx} = 6x^2 - 5$.`,
+    R`Expand brackets before differentiating: $y = (2x - 1)(x + 3) = 2x^2 + 5x - 3$, so $\dfrac{dy}{dx} = 4x + 5$.`,
     R`The gradient at a point: substitute its $x$-coordinate into $\dfrac{dy}{dx}$.`,
     R`Turning points: solve $\dfrac{dy}{dx} = 0$, then find $y$.`,
-    R`Classify them with the second derivative: $\dfrac{d^2y}{dx^2} > 0$ is a minimum, $< 0$ a maximum.`
+    R`Classify them with the second derivative: $\dfrac{d^2y}{dx^2} > 0$ is a minimum, $< 0$ a maximum.`,
+    R`Or check the gradient either side of the turning point: $+,\ 0,\ -$ is a maximum and $-,\ 0,\ +$ is a minimum.`
   ], R`A constant differentiates to 0, and $5x$ to 5.`);
   t('ig', 'alg', 'ig-func', 'Functions', 'E2.13', 'g∘f', 'Function notation, domain and range, inverse functions and composite functions.', [
     R`$f(x) = 2x + 3$ means $f(4) = 11$.`,
+    R`The domain is the set of inputs and the range is the set of outputs: $h(x) = 2x^2 + 3$ has range $h(x) \ge 3$. A mapping diagram joins each input to its output.`,
     R`$fg(x)$ means apply $g$ first, then $f$: if $g(x) = x^2$ then $fg(x) = 2x^2 + 3$.`,
     R`Inverse: write $y = f(x)$, swap $x$ and $y$, rearrange: $f^{-1}(x) = \dfrac{x - 3}{2}$.`,
     R`$f^{-1}f(x) = x$: the inverse undoes the function.`
@@ -161,16 +211,22 @@
     R`Gradient $m = \dfrac{y_2 - y_1}{x_2 - x_1}$: rise over run.`,
     R`Midpoint $= \left(\dfrac{x_1 + x_2}{2}, \dfrac{y_1 + y_2}{2}\right)$.`,
     R`Length $= \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$, by Pythagoras.`,
-    R`To draw $y = 2x - 1$, use a table of values, or plot the intercept and step out the gradient.`
+    R`To draw $y = 2x - 1$, use a table of values, or plot the intercept and step out the gradient.`,
+    R`To draw a line like $3x + 2y = 6$, find where it crosses the axes: $x = 0$ gives $(0, 3)$ and $y = 0$ gives $(2, 0)$. Join them with a ruler and extend the line.`
   ], R`Subtract the coordinates in the same order on the top and the bottom of the gradient.`);
   t('ig', 'coord', 'ig-lineq', 'Equations of lines, parallel and perpendicular', 'E3.5–E3.7', '∥', 'Finding the equation of a straight line, and parallel and perpendicular lines, including perpendicular bisectors.', [
     R`$y = mx + c$: gradient $m$, $y$-intercept $c$. Rearrange $3x + 2y = 6$ as $y = -\frac32x + 3$.`,
+    R`Vertical lines are $x = k$ and horizontal lines are $y = k$. Give equations fully simplified, such as $y = \frac23x - 4$ or $2x - 3y = 12$; from a drawn graph, read $c$ on the $y$-axis and count squares for $m$.`,
     R`Through $(x_1, y_1)$ with gradient $m$: $y - y_1 = m(x - x_1)$.`,
     R`Parallel lines have equal gradients; perpendicular gradients multiply to $-1$: $m_2 = -\dfrac{1}{m_1}$.`,
     R`The perpendicular bisector of $AB$ passes through the midpoint of $AB$ with the perpendicular gradient.`
   ], R`The gradient perpendicular to $\frac23$ is $-\frac32$, not $-\frac23$.`);
 
   t('ig', 'geo', 'ig-construct', 'Geometrical terms, constructions and scale drawings', 'E4.1–E4.3', '⌒', 'The vocabulary of angles, shapes and solids, constructing triangles with ruler and compasses, nets, scale drawings and bearings.', [
+    R`Angles: acute is less than $90^\circ$, right is $90^\circ$, obtuse is between $90^\circ$ and $180^\circ$, reflex is between $180^\circ$ and $360^\circ$. Congruent shapes are identical in shape and size; similar shapes have the same shape, with lengths multiplied by a scale factor.`,
+    R`Triangles are equilateral, isosceles, scalene or right-angled. The special quadrilaterals are the square, rectangle, rhombus, parallelogram, kite and trapezium (one pair of parallel sides). A regular polygon has equal sides and equal angles: pentagon $5$, hexagon $6$, octagon $8$, decagon $10$ sides.`,
+    R`Solids have faces, edges and vertices: a cuboid has $6$ faces, $12$ edges and $8$ vertices. A net is the flat shape that folds into the solid, and its area is the surface area.`,
+    R`Circle words: centre, radius, diameter, circumference, chord, tangent, minor and major arc, sector (between two radii) and segment (between a chord and an arc).`,
     R`Construct a triangle from its three sides with ruler and compasses, and leave the construction arcs showing.`,
     R`A scale of $1 : 50\,000$ means 1 cm on the map is $50\,000$ cm, which is 0.5 km.`,
     R`Bearings are measured clockwise from north and written with three figures: $045^\circ$.`,
@@ -184,29 +240,39 @@
   ], R`Do not use the length scale factor for areas or volumes.`);
   t('ig', 'geo', 'ig-angles', 'Symmetry and angles', 'E4.5–E4.6', '∠', 'Line and rotational symmetry, angle facts, angles with parallel lines, and angles in polygons.', [
     R`Angles on a straight line sum to $180^\circ$, around a point to $360^\circ$, in a triangle to $180^\circ$ and in a quadrilateral to $360^\circ$.`,
+    R`Vertically opposite angles are equal. Angle $ABC$ is the angle at $B$, between $BA$ and $BC$.`,
     R`With parallel lines: alternate angles are equal, corresponding angles are equal, co-interior angles sum to $180^\circ$.`,
     R`An $n$-sided polygon's interior angles sum to $(n - 2) \times 180^\circ$; its exterior angles sum to $360^\circ$.`,
     R`A regular polygon with exterior angle $24^\circ$ has $360 \div 24 = 15$ sides.`,
-    R`Symmetry: lines of symmetry and the order of rotational symmetry; planes of symmetry in solids.`
+    R`Symmetry: lines of symmetry and the order of rotational symmetry; planes of symmetry in solids.`,
+    R`Symmetry of 2D shapes: an isosceles triangle has $1$ line of symmetry; an equilateral triangle $3$ lines and order $3$; a rectangle and a rhombus $2$ lines and order $2$; a kite $1$ line; a regular $n$-sided polygon $n$ lines and order $n$.`,
+    R`Solids have planes of symmetry and axes of rotational symmetry: a cuboid with three different edge lengths has $3$ planes; a square-based pyramid has $4$ planes and an axis of order $4$; a cylinder or a cone has infinitely many planes through its axis.`
   ], R`Give reasons with the proper words: "alternate angles", not "Z angles".`);
   t('ig', 'geo', 'ig-circles', 'Circle theorems', 'E4.7–E4.8', '○', 'Angles in circles, cyclic quadrilaterals, the alternate segment theorem, and properties of tangents and chords.', [
     R`The angle at the centre is twice the angle at the circumference on the same arc; the angle in a semicircle is $90^\circ$.`,
     R`Angles in the same segment are equal; opposite angles of a cyclic quadrilateral sum to $180^\circ$.`,
     R`A tangent is perpendicular to the radius at the point of contact; two tangents from a point are equal in length.`,
     R`Alternate segment theorem: the angle between a tangent and a chord equals the angle in the alternate segment.`,
-    R`The perpendicular from the centre to a chord bisects the chord.`
+    R`The perpendicular from the centre to a chord bisects the chord.`,
+    R`Equal chords are equidistant from the centre, and the perpendicular bisector of any chord passes through the centre.`
   ], R`The angle at the centre must stand on the same arc as the angle at the circumference.`);
 
   t('ig', 'mens', 'ig-area', 'Units, area and circles', 'E5.1–E5.3', 'πr²', 'Converting units of measure, perimeters and areas of 2D shapes, and circumferences, arcs and sectors.', [
+    R`Length, mass and capacity: $1\text{ km} = 1000\text{ m}$, $1\text{ m} = 100\text{ cm}$, $1\text{ cm} = 10\text{ mm}$, $1\text{ kg} = 1000\text{ g}$ and $1\text{ litre} = 1000\text{ ml}$.`,
     R`$1\ \text{m}^2 = 10\,000\ \text{cm}^2$, $\;1\ \text{m}^3 = 1\,000\,000\ \text{cm}^3$, $\;1\ \text{litre} = 1000\ \text{cm}^3$.`,
     R`Triangle $\frac12bh$, parallelogram $bh$, trapezium $\frac12(a + b)h$.`,
     R`Circle: $C = 2\pi r$ and $A = \pi r^2$.`,
-    R`Arc length $= \dfrac{\theta}{360} \times 2\pi r$ and sector area $= \dfrac{\theta}{360} \times \pi r^2$.`
+    R`Arc length $= \dfrac{\theta}{360} \times 2\pi r$ and sector area $= \dfrac{\theta}{360} \times \pi r^2$.`,
+    R`A major sector uses the reflex angle $360^\circ - \theta$. The perimeter of a sector is the arc plus two radii. Exact answers stay in terms of $\pi$: a circle of radius $5$ has area $25\pi$.`,
+    R`For a compound shape, split it into rectangles, triangles and parts of circles, or subtract the hole. A segment is a sector minus a triangle: $\dfrac{\theta}{360} \times \pi r^2 - \frac12r^2\sin\theta$.`
   ], R`Area units convert by the square of the length factor: $1\ \text{cm}^2 = 100\ \text{mm}^2$, not 10.`);
   t('ig', 'mens', 'ig-volume', 'Surface area and volume', 'E5.4–E5.5', 'V', 'Surface area and volume of prisms, cylinders, pyramids, cones and spheres, and of compound shapes and frustums.', [
     R`Prism volume $=$ cross-section area $\times$ length; cylinder $V = \pi r^2h$.`,
+    R`Surface area is the total area of every face: a cuboid has $2(lw + lh + wh)$, and a closed cylinder has $2\pi rh + 2\pi r^2$, its curved surface plus two circles.`,
     R`Pyramid $V = \frac13 \times \text{base area} \times h$; cone $V = \frac13\pi r^2h$ with curved surface $\pi rl$.`,
     R`Sphere $V = \frac43\pi r^3$ and surface area $4\pi r^2$.`,
+    R`A hemisphere is half a sphere: volume $\frac23\pi r^3$ and curved surface $2\pi r^2$, so a solid hemisphere has total surface area $3\pi r^2$.`,
+    R`For a compound solid, add the volumes of its parts; for its surface area, count only the faces on the outside.`,
     R`Frustum: the large cone minus the small cone, using similar triangles for the missing height.`
   ], R`The cone's curved surface uses the slant height $l$, not the vertical height.`);
 
@@ -214,17 +280,23 @@
     R`$a^2 + b^2 = c^2$, where $c$ is the hypotenuse.`,
     R`$\sin\theta = \dfrac{\text{opp}}{\text{hyp}}$, $\;\cos\theta = \dfrac{\text{adj}}{\text{hyp}}$, $\;\tan\theta = \dfrac{\text{opp}}{\text{adj}}$.`,
     R`For an angle, use the inverse: $\theta = \tan^{-1}\frac{5}{12} = 22.6^\circ$.`,
-    R`Elevation is measured up from the horizontal, depression down from it.`
+    R`Elevation is measured up from the horizontal, depression down from it.`,
+    R`The shortest distance from a point to a line is the perpendicular distance, measured at right angles to the line.`,
+    R`For problems with bearings, draw a north line at each point and find a right-angled triangle: $8$ km east then $6$ km south ends $10$ km from the start, on a bearing of $126.9^\circ$.`
   ], R`Check your calculator is in degrees.`);
   t('ig', 'trig', 'ig-trigfun', 'Exact values and trigonometric functions', 'E6.3–E6.4', '∿', 'Exact values at $0^\circ$, $30^\circ$, $45^\circ$, $60^\circ$ and $90^\circ$, the graphs of sine, cosine and tangent, and solving equations from $0^\circ$ to $360^\circ$.', [
     R`$\sin 30^\circ = \frac12$, $\cos 30^\circ = \frac{\sqrt3}{2}$, $\tan 45^\circ = 1$, $\tan 60^\circ = \sqrt3$; the rest come from the two special triangles.`,
+    R`The rest of the table: $\sin 0^\circ = 0$, $\cos 0^\circ = 1$, $\sin 90^\circ = 1$, $\cos 90^\circ = 0$, $\sin 45^\circ = \cos 45^\circ = \frac{\sqrt2}{2}$, $\sin 60^\circ = \frac{\sqrt3}{2}$, $\cos 60^\circ = \frac12$, $\tan 0^\circ = 0$ and $\tan 30^\circ = \frac{\sqrt3}{3}$.`,
     R`$y = \sin x$ and $y = \cos x$ have period $360^\circ$ and range $-1$ to $1$; $y = \tan x$ has period $180^\circ$.`,
     R`$\sin x = \sin(180^\circ - x)$ and $\cos x = \cos(360^\circ - x)$.`,
-    R`$\sin x = 0.5$ for $0^\circ \le x \le 360^\circ$ gives $x = 30^\circ$ or $150^\circ$.`
+    R`$y = \tan x$ has asymptotes at $x = 90^\circ$ and $x = 270^\circ$, and repeats every $180^\circ$: the solutions of $\tan x = 1$ are $45^\circ$ and $225^\circ$.`,
+    R`$\sin x = 0.5$ for $0^\circ \le x \le 360^\circ$ gives $x = 30^\circ$ or $150^\circ$.`,
+    R`Rearrange first, then solve: $2\cos x + 1 = 0 \Rightarrow \cos x = -\frac12 \Rightarrow x = 120^\circ$ or $240^\circ$.`
   ], R`$\cos x = 0.3$ has two solutions between $0^\circ$ and $360^\circ$; the calculator gives only one.`);
   t('ig', 'trig', 'ig-sincos', 'Non-right-angled triangles', 'E6.5', '△', 'The sine rule, the cosine rule, the area $\\frac12ab\\sin C$, and the ambiguous case.', [
     R`Sine rule: $\dfrac{a}{\sin A} = \dfrac{b}{\sin B} = \dfrac{c}{\sin C}$, for a side and its opposite angle.`,
     R`Cosine rule: $a^2 = b^2 + c^2 - 2bc\cos A$; for an angle, $\cos A = \dfrac{b^2 + c^2 - a^2}{2bc}$.`,
+    R`The cosine rule handles obtuse angles directly: if $\cos A < 0$, then $A$ is obtuse. Find the largest angle, opposite the longest side, with the cosine rule.`,
     R`Area $= \frac12ab\sin C$, with $C$ the angle between sides $a$ and $b$.`,
     R`Ambiguous case: an angle from the sine rule may be $B$ or $180^\circ - B$.`
   ], R`With two sides and the angle between them, use the cosine rule; the sine rule cannot start.`);
@@ -239,12 +311,16 @@
     R`Reflection: give the mirror line, e.g. $y = -x$.`,
     R`Rotation: give the centre, the angle and the direction.`,
     R`Enlargement: give the centre and the scale factor; a negative factor puts the image on the other side of the centre.`,
-    R`Translation: give the column vector, e.g. $\begin{pmatrix} 3 \\ -2 \end{pmatrix}$.`
+    R`Translation: give the column vector, e.g. $\begin{pmatrix} 3 \\ -2 \end{pmatrix}$.`,
+    R`To find the centre of an enlargement, join each point to its image and extend the lines to where they meet; the scale factor is $\dfrac{\text{image length}}{\text{object length}}$. The centre of a rotation is the same distance from each point and its image.`,
+    R`For a combination, do the first transformation, then the second to the image. The result is often a single transformation: reflections in the $x$-axis and then the $y$-axis make a rotation of $180^\circ$ about the origin.`
   ], R`A full description of a rotation needs the centre, the angle and the direction.`);
   t('ig', 'vec', 'ig-vectors', 'Vectors and vector geometry', 'E7.2–E7.4', '→', 'Column vectors, adding and scaling vectors, magnitude, position vectors, and proofs with vectors.', [
     R`$\begin{pmatrix} a \\ b \end{pmatrix} + \begin{pmatrix} c \\ d \end{pmatrix} = \begin{pmatrix} a + c \\ b + d \end{pmatrix}$ and $k\begin{pmatrix} a \\ b \end{pmatrix} = \begin{pmatrix} ka \\ kb \end{pmatrix}$.`,
+    R`Subtract by subtracting the components: $\begin{pmatrix} 5 \\ 1 \end{pmatrix} - \begin{pmatrix} 2 \\ -3 \end{pmatrix} = \begin{pmatrix} 3 \\ 4 \end{pmatrix}$. The vector $-\mathbf a$ has the same length as $\mathbf a$ but the opposite direction.`,
     R`Magnitude: $\left|\begin{pmatrix} a \\ b \end{pmatrix}\right| = \sqrt{a^2 + b^2}$.`,
     R`$\overrightarrow{AB} = \mathbf b - \mathbf a$, using position vectors.`,
+    R`To write a vector in terms of $\mathbf a$ and $\mathbf b$, follow a route along known vectors. If $M$ divides $AB$ in the ratio $1 : 2$, then $\overrightarrow{AM} = \frac13\overrightarrow{AB}$.`,
     R`Parallel vectors are multiples of each other; $A$, $B$ and $C$ are collinear if $\overrightarrow{AB} = k\overrightarrow{BC}$.`
   ], R`$\overrightarrow{AB} = \mathbf b - \mathbf a$, not $\mathbf a - \mathbf b$.`);
 
@@ -252,11 +328,14 @@
     R`$0 \le P(A) \le 1$, and $P(\text{not } A) = 1 - P(A)$.`,
     R`Relative frequency $= \dfrac{\text{successes}}{\text{trials}}$; it estimates the probability, better with more trials.`,
     R`Expected frequency $= n \times P(A)$: in 300 rolls, a six is expected $300 \times \frac16 = 50$ times.`,
-    R`With equally likely outcomes, $P(A) = \dfrac{\text{favourable outcomes}}{\text{all outcomes}}$.`
+    R`With equally likely outcomes, $P(A) = \dfrac{\text{favourable outcomes}}{\text{all outcomes}}$.`,
+    R`Fair means every outcome is equally likely; biased means it is not; random means every item has the same chance of being chosen. A relative frequency far from the expected probability after many trials suggests bias.`
   ], R`Expected frequency is a long-run average, not a guarantee.`);
   t('ig', 'prob', 'ig-combined', 'Combined events', 'E8.3', '⋀', 'Sample spaces, Venn diagrams and tree diagrams for combined events, with and without replacement.', [
+    R`A sample space diagram lists every equally likely outcome: two dice give $36$ outcomes, and a total of $7$ happens in $6$ of them, so $P(7) = \frac{6}{36} = \frac16$.`,
     R`Independent events: $P(A \text{ and } B) = P(A) \times P(B)$.`,
     R`Mutually exclusive events: $P(A \text{ or } B) = P(A) + P(B)$.`,
+    R`From a Venn diagram, $P(A \cap B)$ uses the overlap and $P(A \cup B)$ uses everything in $A$ or $B$ or both, each divided by the total.`,
     R`On a tree diagram, multiply along the branches and add the branches that give the outcome.`,
     R`Without replacement the second probabilities change: from 5 red and 3 blue, $P(\text{two red}) = \frac58 \times \frac47 = \frac{5}{14}$.`
   ], R`"At least one" is usually quickest as $1 - P(\text{none})$.`);
@@ -269,18 +348,23 @@
 
   t('ig', 'stat', 'ig-averages', 'Data, averages and spread', 'E9.1–E9.3', 'x̄', 'Types of data, tally and two-way tables, the mean, median, mode, range, quartiles and interquartile range, including grouped data.', [
     R`Data are discrete (counted) or continuous (measured).`,
+    R`Tally tables and frequency tables organise data; a two-way table sorts it two ways at once, with a total for every row and column.`,
     R`Mean $= \dfrac{\sum fx}{\sum f}$; for grouped data use the class midpoints, which gives an estimate.`,
     R`The median is the middle value in order; the modal class is the one with the highest frequency.`,
+    R`The range is the largest value minus the smallest. Use the mode for non-numerical data, the median when there are extreme values, and the mean when every value should count.`,
     R`Interquartile range $= Q_3 - Q_1$: a spread that ignores extreme values.`,
-    R`Compare two distributions with an average and a measure of spread, in context.`
+    R`Compare two distributions with an average and a measure of spread, in context.`,
+    R`Be careful with conclusions: a small or biased sample may not represent everyone, and averages from grouped data are only estimates.`
   ], R`The mean of grouped data is only an estimate, because the midpoints stand in for the values.`);
   t('ig', 'stat', 'ig-charts', 'Charts, diagrams and scatter graphs', 'E9.4–E9.5', '⫶', 'Bar charts, pie charts, pictograms, stem-and-leaf diagrams, and scatter diagrams with correlation and lines of best fit.', [
+    R`Bar charts have bars of equal width with gaps: a dual bar chart puts bars side by side to compare, and a composite bar chart stacks the parts in one bar. A pictogram needs a key, such as one symbol for $4$ people.`,
     R`Pie chart angle $= \dfrac{\text{frequency}}{\text{total}} \times 360^\circ$.`,
     R`A stem-and-leaf diagram keeps the data and shows its shape; always include a key.`,
     R`Correlation can be positive, negative or none; it does not show that one thing causes the other.`,
     R`Draw a line of best fit by eye through the middle of the points, and use it only within the data's range.`
   ], R`Estimating far outside the data (extrapolation) is unreliable.`);
   t('ig', 'stat', 'ig-cumfreq', 'Cumulative frequency', 'E9.6', '∑f', 'Drawing cumulative frequency diagrams and estimating the median, quartiles, percentiles and interquartile range from them.', [
+    R`A cumulative frequency table keeps a running total: each entry counts all the values up to that class's upper boundary, and the last entry is the total.`,
     R`Plot each cumulative frequency at the upper class boundary and join the points with a smooth curve.`,
     R`For $n$ values: the median is at $\frac n2$, the lower quartile at $\frac n4$, the upper quartile at $\frac{3n}{4}$.`,
     R`The 90th percentile is at $0.9n$.`,
