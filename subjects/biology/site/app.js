@@ -124,11 +124,14 @@ function vSub(l) {
   const sqs = sqOf(d, l.code), qs = qsOf(l), cards = (d.cards || []).filter(c => c.sub === l.code && eligible(c)).map(c => [c.front, c.back]);
   const marks = (x.marks || []).filter(m => extended() || !/\[Extended\]\s*$/.test(m[0]));
   const watch = x.watch || [];
-  const hasDia = artKeys.length || visuals.length || diags.length;
-  const names = [objs.length && 'What the syllabus says', ...secs.map(z => z.h || 'Notes'), hasDia && 'Diagrams', tables.length && 'Summary tables', watch.length && 'Watch out', marks.length && 'What earns the marks', sqs.length && 'Exam-style questions', qs.length && 'Quick questions', cards.length && 'Check yourself'].filter(Boolean);
+  const hasDia = artKeys.length || visuals.length || diags.length, inl = secs.length > 0;   // inl: the diagrams sit in the notes, by the section they show
+  const names = [objs.length && 'What the syllabus says', ...secs.map(z => z.h || 'Notes'), hasDia && !inl && 'Diagrams', tables.length && 'Summary tables', watch.length && 'Watch out', marks.length && 'What earns the marks', sqs.length && 'Exam-style questions', qs.length && 'Quick questions', cards.length && 'Check yourself'].filter(Boolean);
   let n = 0; const H = z => `<h2 id="sec-${++n}" data-secno="${n}"><i>${n}</i><span>${esc(z)}</span></h2>`;
   const done = !!S.read[l.id];
-  let visual = ''; try { visual = visuals.map(v => `<div class="bio-fig">${renderLessonVisual(v)}</div>`).join(''); } catch (e) { visual = ''; }
+  const vis = visuals.map(v => { try { return `<div class="bio-fig">${renderLessonVisual(v)}</div>`; } catch (e) { return ''; } }), visual = vis.join('');
+  // each diagram after the section of the notes it shows
+  const at = inl ? placeFigs(secs, [...visuals.map(v => String(v).replace(/^gis:/, '').replace(/[-+_]/g, ' ')), ...diags.map(dg => `${dg.title} ${dg.caption || ''}`)]) : [];
+  const figsAt = i => vis.filter((_, j) => at[j] === i).join('') + diags.map((dg, j) => (at[vis.length + j] === i ? diagramHtml(dg, j) : '')).join('');
   const labs = k === 0 ? BioLab.list.filter(z => z.topic === t.id) : [];
   view.innerHTML = `<div class="lecture" style="${hueOf(t)}"><aside class="rail side" aria-label="Lessons in this topic"><div class="rail-box panel"><h4>Topic ${t.n}</h4>${ls.map(z => `<a href="#${z.id}" class="${z === l ? 'is-on' : ''}${S.read[z.id] ? ' is-done' : ''}"><b>${num(z)}</b><span>${esc(z.title)}</span></a>`).join('')}<h4 style="margin-top:10px">Go to</h4><a href="#${t.id}" style="grid-template-columns:1fr">Topic ${t.n} overview</a><a href="#biology" style="grid-template-columns:1fr">All topics</a></div></aside>
     <article class="sheet">${crumbs([['#biology', 'Biology'], ['#' + t.id, t.n + ' ' + t.name], ['', l.code]])}${pager(prev, next, nextT, t, k, ls.length)}
@@ -137,8 +140,8 @@ function vSub(l) {
     ${first || lfilms.length ? '<div id="lessonFilm" class="lesson-films"></div>' : ''}${mods.map(m => `<div class="fig" data-fig="${m}"></div>`).join('')}
     <div class="notes sub-notes">
       ${objs.length ? `${H('What the syllabus says')}<div class="syl-box">${objs.map(o => `<div class="syl-obj"><span class="syl-id">${esc(o.id)}</span><span class="syl-tier ${o.tier}">${o.tier === 'core' ? 'Core' : 'Supplement'}</span><p>${esc(o.text)}</p></div>`).join('')}<p class="hm-note">From the Cambridge IGCSE Biology 0610 syllabus for 2026–2028. <a href="#coverage">See every objective</a>.</p></div>` : ''}
-      ${secs.map(z => `${H(z.h || 'Notes')}${z.tier === 'supplement' ? '<p class="sub-codes">Extended</p>' : ''}${z.html}`).join('')}
-      ${hasDia ? `${H('Diagrams')}${artKeys.length ? '<div class="bio-art-host" data-art aria-busy="true"><p class="hm-note">Loading the diagrams…</p></div>' : ''}${visual}${diags.map((dg, i) => diagramHtml(dg, i)).join('')}` : ''}
+      ${secs.map((z, i) => `${H(z.h || 'Notes')}${z.tier === 'supplement' ? '<p class="sub-codes">Extended</p>' : ''}${z.html}${figsAt(i)}<div class="bio-art-slot" data-slot="${i}"></div>`).join('')}
+      ${hasDia && !inl ? `${H('Diagrams')}${artKeys.length ? '<div class="bio-art-host" data-art aria-busy="true"><p class="hm-note">Loading the diagrams…</p></div>' : ''}${visual}${diags.map((dg, i) => diagramHtml(dg, i)).join('')}` : ''}
       ${tables.length ? `${H('Summary tables')}${tables.map(tableHtml).join('')}` : ''}
     </div>
     ${labs.map(z => `<a class="lab-link panel" href="#lab/${z.id}"><span class="live-dot">Practical</span><b>${esc(z.title)}</b><span>${esc(z.aim)}</span></a>`).join('')}
@@ -158,7 +161,10 @@ function vSub(l) {
   $$('[data-still]', view).forEach(cv => { cv._scene = diags[+cv.dataset.still]; cleanups.push(BioFilms.still(cv, cv._scene)); });
   deckWire(view, cards);
   $$('[data-fig]', view).forEach(el => Models.mount(el.dataset.fig, el));
-  if (artKeys.length) { const host = $('[data-art]', view); import('./art/index.js?v=1').then(m => m.get(artKeys).then(list => { if (host.isConnected) host.innerHTML = list.map(m.figure).join(''); })).then(() => host.removeAttribute('aria-busy'), () => { host.hidden = true; }); }
+  // (the slots are found now: if the student has moved on by the time the drawings arrive, they go nowhere)
+  const slots = $$('[data-slot]', view);
+  if (artKeys.length && inl) import('./art/index.js?v=1').then(m => m.get(artKeys).then(list => { const where = placeFigs(secs, list.map(a => `${a.title} ${a.caption || ''}`)); list.forEach((a, j) => { const slot = slots[where[j]]; if (slot && slot.isConnected) slot.insertAdjacentHTML('beforeend', m.figure(a)); }); })).catch(() => { });
+  else if (artKeys.length) { const host = $('[data-art]', view); import('./art/index.js?v=1').then(m => m.get(artKeys).then(list => { if (host.isConnected) host.innerHTML = list.map(m.figure).join(''); })).then(() => host.removeAttribute('aria-busy'), () => { host.hidden = true; }); }
   fillArt(view, artGet).catch(() => { });
   const msb = $('[data-mstest]', view); if (msb) msb.addEventListener('click', () => { const on = msb.getAttribute('aria-pressed') !== 'true'; msb.setAttribute('aria-pressed', String(on)); $('.ms', view).classList.toggle('is-test', on); $$('.ms dd', view).forEach(dd => dd.classList.remove('is-shown')); });
   const ms = $('.ms', view); if (ms) ms.addEventListener('click', e => { const dt = e.target.closest('div'); if (dt && ms.classList.contains('is-test')) $('dd', dt).classList.toggle('is-shown'); });
@@ -479,6 +485,21 @@ function deckWire(root, cards) {
   show();
 }
 function tableHtml(tb) { return `<figure class="bio-table${tb.headers.length >= 3 ? ' is-wide' : ''}"><figcaption><b>${esc(tb.title)}</b>${tb.tier === 'supplement' ? ' <span class="code-chip ext">Extended</span>' : ''}</figcaption><div class="scroll"><table><thead><tr>${tb.headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${tb.rows.map(r => `<tr>${r.map((c, i) => i ? `<td data-th="${esc(tb.headers[i] || '')}">${withTerms(String(c), '', new Set())}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>${tb.note ? `<p class="hm-note">${esc(tb.note)}</p>` : ''}</figure>`; }
+// where each diagram goes in a lesson's notes: after the section that shares most of its words (a heading counts three
+// times), and, when it shares none, spread evenly through the notes, so the drawings sit between the text they show
+const FIG_STOP = new Set('with that this from they them their have which into over than then when what where these those also each other some such only more most very been being were your about between diagram drawn shows labelled label'.split(' '));
+const figWords = s => (String(s).replace(/<[^>]+>/g, ' ').toLowerCase().match(/[a-z]{4,}/g) || []).map(w => w.replace(/(ies|es|s)$/, ''));
+function placeFigs(secs, texts) {
+  const S = secs.map(z => ({ h: new Set(figWords(z.h)), b: new Set(figWords(z.html)) })), out = [], loose = [];
+  texts.forEach((tx, j) => {
+    const ws = [...new Set(figWords(tx))].filter(w => !FIG_STOP.has(w));
+    let best = -1, top = 0;
+    S.forEach((z, i) => { const sc = ws.reduce((a, w) => a + (z.h.has(w) ? 3 : 0) + (z.b.has(w) ? 1 : 0), 0); if (sc > top) { top = sc; best = i; } });
+    out[j] = best; if (best < 0) loose.push(j);
+  });
+  loose.forEach((j, k) => { out[j] = Math.min(secs.length - 1, Math.floor((k + 0.5) * secs.length / loose.length)); });
+  return out;
+}
 function diagramHtml(dg, i) {
   const head = `<figcaption><b>${esc(dg.title)}</b>${dg.tier === 'supplement' ? ' <span class="code-chip ext">Extended</span>' : ''}<span>${esc(dg.caption || '')}</span></figcaption>`;
   if (dg.kind === 'gis') { let h = ''; try { h = renderLessonVisual('gis:' + dg.key); } catch (e) { } return h ? `<figure class="bio-fig gis-fig">${h}${head}</figure>` : ''; }

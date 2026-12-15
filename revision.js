@@ -1,7 +1,7 @@
 /* Fresh Planner · Revision schedule (the "Revision schedule" tab of planner.html).
    A student picks the subjects they sit (and, for each, how much work it needs, its own mock date and the papers they
    sit), their study time for each day of the week, any busy days or holidays, and when the mocks start. It builds a
-   day-by-day schedule of timed sessions: every syllabus topic (topics rated "stuck" twice), then past papers, shared
+   day-by-day schedule of timed sessions: every syllabus topic (more sessions for a subject that needs work or a topic rated "stuck", fewer for one the student is confident in), then past papers, shared
    fairly between subjects and finishing each subject by its own mock. Sessions are ticked off and rated, which updates
    the topic checklist; sessions can be moved, removed or added by hand, and "Rebuild" fits what is left into the days
    that remain, keeping everything done, moved or added. Goals for the week come from the schedule; students add their
@@ -39,8 +39,8 @@
   /* ---------- topics: the syllabus list plus the student's own ---------- */
   function topicsOf(sid) {
     const s = BY[sid]; if (!s) return [];
-    return s.topics.map((t, i) => { const [name, n] = t.split(' | '); return { id: `${sid}:${i}`, name, n: +n || 1 }; })
-      .concat((R.custom[sid] || []).map((c) => ({ id: c.id, name: c.name, n: 1, own: true })));
+    return s.topics.map((t, i) => { const [name, n] = t.split(' | '); return { id: `${sid}:${i}`, name, n: +n || 1, gone: (s.gone || []).includes(i) }; })
+      .filter((x) => !x.gone).concat((R.custom[sid] || []).map((c) => ({ id: c.id, name: c.name, n: 1, own: true })));
   }
   const topicName = (id) => { const t = topicsOf(id.split(':')[0]).find((x) => x.id === id); return t ? t.name : 'Topic'; };
   // the parts of a topic the student left out of their mocks in the setup (planner-start.js)
@@ -114,10 +114,13 @@
       const learn = [], more = [], end = endOf(sid);
       let tps = topicsOf(sid).filter((tp) => ![3, SKIP].includes(stateOf(tp.id)));
       if (st.order === 'weak') tps = tps.slice().sort((a, b) => rank[stateOf(a.id)] - rank[stateOf(b.id)]);
-      for (const tp of tps) {
-        const s = stateOf(tp.id), need = (s === 1 ? 2 : 1) * tp.n - (covered[tp.id] || 0);
-        for (let i = 0; i < need; i++) (i < tp.n ? learn : more).push({ k: i < tp.n ? 'topic' : 'more', t: [tp.id] });
-      }
+      // the ratings decide a topic's sessions (FreshSlots.topicPlan): the subject's and the topic's own, evened out by the
+      // subject's size, so a subject that needs work gets more than one the student is confident in
+      const pri = [1, 2, 3].includes(+st.subs[sid].pri) ? +st.subs[sid].pri : 2, n = topicsOf(sid).filter((x) => !x.own).length;
+      const items = tps.map((tp) => ({ id: tp.id, state: stateOf(tp.id), had: covered[tp.id] || 0 }));
+      const tpl = SL.topicPlan ? SL.topicPlan(pri, items, n) : { learn: items.filter((x) => !x.had).map((x) => [x.id]), more: [] };
+      tpl.learn.forEach((t) => learn.push({ k: 'topic', t }));
+      tpl.more.forEach((t) => more.push({ k: 'more', t }));
       const papers = [];
       (st.subs[sid].papers || []).forEach((pi) => { const p = BY[sid].papers[pi]; for (let i = papersHad[sid + '|' + p] || 0; i < 2; i++) papers.push({ k: 'paper', p, t: [] }); });
       const elig = slots.filter((d) => d < end).length;
@@ -126,8 +129,9 @@
     const T = slots.length;
     // each subject's room: its fair share of the slots before its own mock
     const want = (q) => q.learn.length + q.more.length + q.papers.length;
-    const tot = Q.reduce((a, q) => a + q.w * want(q), 0) || 1;
-    Q.forEach((q) => { q.share = Math.min(q.elig, Math.max(want(q) ? 1 : 0, Math.round(T * q.w * want(q) / tot))); });
+    // (the rating is already in what each subject wants, so it is not counted twice)
+    const tot = Q.reduce((a, q) => a + want(q), 0) || 1;
+    Q.forEach((q) => { q.share = Math.min(q.elig, Math.max(want(q) ? 1 : 0, Math.round(T * want(q) / tot))); });
     // shares that cannot be used (an early mock, little to do) go to the others
     let spareShare = T - Q.reduce((a, q) => a + q.share, 0);
     Q.forEach((q) => { if (q.share > want(q)) { spareShare += q.share - want(q); q.share = want(q); } });
@@ -139,13 +143,15 @@
       q.more = q.more.slice(0, Math.max(0, q.share - q.learn.length - q.papers.length));
       if (want(q) <= q.share) return;
       const keepP = Math.min(q.papers.length, Math.max(1, Math.floor(q.share / 4))); q.papers = q.papers.filter((p, i, a) => a.findIndex((x) => x.p === p.p) === i).slice(0, keepP);
-      const room = Math.max(1, q.share - q.papers.length - q.more.length), per = Math.ceil(q.learn.length / room), g = [];
-      for (let i = 0; i < q.learn.length; i += per) g.push({ k: 'topic', t: [...new Set(q.learn.slice(i, i + per).flatMap((x) => x.t))].slice(0, 6) });
+      // pair topics up evenly: the groups differ by at most one topic
+      const room = Math.min(q.learn.length, Math.max(1, q.share - q.papers.length - q.more.length)), g = [];
+      for (let k = 0, i = 0; k < room; k++) { const j = Math.round((k + 1) * q.learn.length / room); g.push({ k: 'topic', t: [...new Set(q.learn.slice(i, j).flatMap((x) => x.t))].slice(0, 6) }); i = j; }
       q.learn = g;
     });
     // time to spare: a review session for every few topics
     const free = Math.max(0, T - Q.reduce((a, q) => a + want(q), 0)), wsum = Q.reduce((a, x) => a + x.w, 0) || 1;
-    Q.forEach((q) => { const n = Math.min(Math.floor(free * q.w / wsum), Math.ceil(topicsOf(q.sid).length / 4), Math.max(0, q.elig - want(q))); q.review = Array.from({ length: Math.max(0, n) }, () => ({ k: 'review', t: [] })); });
+    // (at most 2, 4 or 6 by the subject's rating, not by the length of its topic list)
+    Q.forEach((q) => { const n = Math.min(Math.floor(free * q.w / wsum), { 1: 2, 2: 4, 3: 6 }[st.subs[q.sid].pri] || 4, Math.max(0, q.elig - want(q))); q.review = Array.from({ length: Math.max(0, n) }, () => ({ k: 'review', t: [] })); });
     // the queue: topics, second sessions spread through, past papers from about 55% of the way, reviews at the end
     Q.forEach((q) => {
       const items = q.learn.slice(), gap = q.more.length ? Math.max(2, Math.floor(items.length / q.more.length)) : 0;
@@ -262,7 +268,7 @@
         <p class="pl-note rv-tip rv-off">${(() => { const n = st.off.filter((d) => d >= t).length; return n ? `<b>${n} day${n === 1 ? '' : 's'}</b> marked as not free on your calendar.` : 'Away for a few days? Mark them on a calendar.'; })()} <button type="button" class="pl-chip" data-ps="days">Choose my free days</button></p></section>
       <section class="pl-card"><h2>4 · Your subjects</h2><p class="pl-note rv-tip">Tick each subject you sit. Set how much work it needs, its mock date if you know it (so it finishes in time) and the papers you sit.</p>
         <ul class="rv-subs">${SUBJ.map((s) => { const v = on[s.id]; return `<li class="rv-sub${v ? ' is-on' : ''}" style="--hue:${s.hue}">
-          <label class="rv-sub-name"><input type="checkbox" name="sub" value="${s.id}"${v ? ' checked' : ''}><span><b>${esc(s.name)}</b><small>${s.code} · ${s.topics.length} topics</small></span></label>
+          <label class="rv-sub-name"><input type="checkbox" name="sub" value="${s.id}"${v ? ' checked' : ''}><span><b>${esc(s.name)}</b><small>${s.code} · ${s.topics.length - (s.gone || []).length} topics</small></span></label>
           <div class="rv-sub-more"${v ? '' : ' hidden'}>
             <label>Needs<select name="pri-${s.id}">${[[3, 'Lots of work'], [2, 'Some work'], [1, 'Little work']].map(([k, l]) => `<option value="${k}"${((v || {}).pri || 2) === k ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
             <label>Its mock is on<input type="date" name="exam-${s.id}" value="${(v || {}).exam || ''}" min="${t}"></label>
@@ -294,7 +300,7 @@
     const s = readSetup(f), t = today(), start = s.from > t ? s.from : t, ks = Object.keys(s.subs);
     const last = ks.reduce((a, k) => (s.subs[k].exam > a ? s.subs[k].exam : a), s.mock); let slots = 0, days = 0;
     for (let d = start; d < last && days < 400; d = addDays(d, 1)) { const m = minutesOn(d, s); if (m) days++; slots += Math.floor((m + s.brk) / (s.len + s.brk)); }
-    const need = ks.reduce((a, k) => a + BY[k].topics.reduce((b, x) => b + (+x.split(' | ')[1] || 1), 0) + s.subs[k].papers.length * 2, 0);
+    const need = ks.reduce((a, k) => { const n = BY[k].topics.length - (BY[k].gone || []).length; return a + (SL.topicSessions ? SL.topicSessions(s.subs[k].pri, Array.from({ length: n }, (_, i) => ({ id: i, state: 0 })), n) : n) + s.subs[k].papers.length * 2; }, 0);
     out.innerHTML = !ks.length ? 'Tick at least one subject above.' : s.mock <= start ? 'Your mocks must be after the day you start.' :
       `<b>${slots} sessions</b> on ${days} study days (${fmtMin(slots * s.len)}) for ${ks.length} subject${ks.length === 1 ? '' : 's'}, which need about <b>${need}</b>. ${slots >= need ? `That covers every topic${slots > need ? `, with ${slots - need} left for review` : ''}.` : `That is ${need - slots} short, so some topics will be paired up. More time, or rating topics you know as “got it”, will help.`}`;
   }
@@ -355,7 +361,7 @@
     const subs = subsOn();
     if (!subs.length) return '<p class="pl-empty">Choose your subjects in <b>Set up</b> first.</p>';
     const L = { 0: 'Not started', 1: 'Stuck', 2: 'Nearly', 3: 'Got it', 4: 'Not in my mocks' };
-    return `<p class="pl-note rv-tip">Rate every topic. When you rebuild, <b>Stuck</b> topics get a second session, <b>Got it</b> topics are left out, and topics <b>not in your mocks</b> are skipped, so your time goes where it matters.</p>` + subs.map((sid) => {
+    return `<p class="pl-note rv-tip">Rate every topic. When you rebuild, <b>Stuck</b> topics get more sessions, <b>Got it</b> topics are left out, and topics <b>not in your mocks</b> are skipped, so your time goes where it matters.</p>` + subs.map((sid) => {
       const s = BY[sid], tps = topicsOf(sid), live = tps.filter((x) => stateOf(x.id) !== SKIP), n = live.filter((x) => stateOf(x.id) === 3).length, cov = new Set(R.plan.filter((x) => x.done && x.s === sid).flatMap((x) => x.t));
       const cnt = [3, 2, 1, 0, SKIP].map((v) => tps.filter((x) => stateOf(x.id) === v).length);
       return `<details class="pl-card rv-topics" style="--hue:${s.hue}"${subs.length === 1 || vTopics.open === sid ? ' open' : ''} data-sid="${sid}"><summary><span class="rv-dot"></span><b>${esc(s.name)}</b><span class="rv-mini">${cnt[0]} got it · ${cnt[1]} nearly · ${cnt[2]} stuck · ${cnt[3]} not started${cnt[4] ? ` · ${cnt[4]} skipped` : ''}</span><span class="rv-bar"><i style="width:${(n / Math.max(1, live.length) * 100).toFixed(0)}%"></i></span></summary>

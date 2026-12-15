@@ -23,7 +23,7 @@
   if (festive) TABS.unshift(XMAS); else TABS.push(XMAS);
   let tab = location.hash.slice(1);
   if (!TABS.some(([id]) => id === tab)) tab = TABS[0][0];
-  const RANK = {common: 0, rare: 1, epic: 2, legendary: 3};
+  const RANK = {common: 0, rare: 1, epic: 2, legendary: 3, divine: 4, secret: 5};
   const slotOrder = Object.fromEntries(shop.kinds.map((kind, i) => [kind, i]));
 
   let preview = null;      // the item being tried on
@@ -96,6 +96,30 @@
     "pet-ufo": '<path d="M14 26h12l5.500 11.500h-23Z" fill="#ffe98a" opacity=".55"/><path d="M12 18.500a8 8 0 0 1 16 0Z" fill="#9fe3f0"/><circle cx="20" cy="15" r="2.300" fill="#5cbf6e"/><ellipse cx="20" cy="21.500" rx="16" ry="5.500" fill="#8a9aa8"/><ellipse cx="20" cy="20.300" rx="16" ry="4.200" fill="#c9d3db"/><circle cx="9" cy="21.500" r="1.500" fill="#ffd84d"/><circle cx="20" cy="23.500" r="1.500" fill="#ff5a5f"/><circle cx="31" cy="21.500" r="1.500" fill="#5ad17a"/>',
   };
   const svg = inner => `<svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true">${inner}</svg>`;
+  // colours swapped for the recoloured hats and pets (summon: true in fresh-shop.js)
+  const SWAP = {
+    "pet-blackcat": {"#e89a3c": "#2b2d33", "#c4741c": "#17181c"}, "pet-wolf": {"#c8945c": "#9aa3ad", "#7a4f2a": "#5d6670"},
+    "pet-snowfox": {"#e8792f": "#eef3f8", "#d95f22": "#cfd9e4"}, "pet-redpanda": {"#1d2b26": "#6b2a14", "#f6f8fa": "#d9622b"},
+    "pet-icedragon": {"#5cbf6e": "#9fdcf5", "#3f9a5a": "#5fb3e0", "#f3c24b": "#ffffff"}, "pet-shadowdragon": {"#5cbf6e": "#3a3150", "#3f9a5a": "#17121f", "#f3c24b": "#b06bff"},
+    "pet-goldduck": {"#ffd84d": "#f2c230", "#f5c62e": "#c98a0c"}, "pet-cosmicowl": {"#a8743f": "#3a2b7a", "#8a5a2e": "#251a55", "#e8cfa4": "#ff9bf0"},
+    "hat-silvercrown": {"#e9b824": "#c9d3db"}, "hat-obsidiancrown": {"#e9b824": "#2a2633", "#d7262b": "#b06bff"},
+    "hat-whitetophat": {"#22282a": "#f4f1ea", "#c8282d": "#1c1f24"}, "hat-voidhalo": {"#e9b824": "#7a3cff", "#fff3c4": "#d9c4ff"},
+  };
+  // for the rarer set: which colours in each base picture are p1, p2, p3 (pets) or main, band, dark (hats)
+  const ROLES = {
+    "pet-cat": ["#e89a3c", "#c4741c"], "pet-dog": ["#c8945c", "#7a4f2a"], "pet-fox": ["#e8792f", "#d95f22", "#fdf6ea"],
+    "pet-dragon": ["#5cbf6e", "#3f9a5a", "#f3c24b"], "pet-owl": ["#a8743f", "#8a5a2e", "#f39a2b"], "pet-duck": ["#ffd84d", "#f5c62e", "#f39a2b"],
+    "pet-frog": ["#5cbf6e", "#3e8e41"], "pet-turtle": ["#8fd08a", "#3f9a5a"], "pet-penguin": ["#1f2a36", "#c8282d", "#f39a2b"],
+    "pet-unicorn": ["#fbf3fb", "#f08fb0", "#f6cb55", "#f8c7d8:1"], "pet-phoenix": ["#f2672e", "#ff9a2e", "#ffd23f"],
+    "hat-crown": ["#e9b824", "#d7262b"], "hat-wizard": ["#4b3a9c", "#f3c24b", "#3b2d7a"], "hat-tophat": ["#22282a", "#c8282d"],
+    "hat-diamond": ["#5fd3d6", "#c4f4f5", "#2ea3a8"], "hat-santa": ["#c8282d", "#f6f4ee"],
+  };
+  const swapOf = item => {
+    const pal = item.pal || item.hc;
+    if (!pal) return SWAP[item.id] || {};
+    return Object.fromEntries((ROLES[item.base] || []).map((c, i) => { const [hex, at] = c.split(":"); const k = at ? +at : i; return [hex, pal[k] || pal[0]]; }));
+  };
+  const recolour = (inner, id) => Object.entries(swapOf(shop.item(id))).reduce((t, [a, b]) => t.split(a).join(b), inner);
   function icon(item) {
     const c = shop.item(shop.read().equipped.colour).c;
     switch (item.kind) {
@@ -105,9 +129,13 @@
       case "face": return `<span class="fa shop-mini" data-motion="none" data-face="${item.id}" style="--fa-c:${c}"><b class="shop-mini-head"><b class="fa-face"><i class="fa-eye"></i><i class="fa-eye fa-eye-r"></i><i class="fa-mouth"></i></b></b></span>`;
       case "outfit": return `<span class="fa shop-mini" data-motion="none" data-outfit="${item.id}" style="--fa-c:${c}"><b class="shop-mini-arm"></b><b class="shop-mini-arm is-r"></b><b class="shop-mini-body"><b class="fa-of"></b></b></span>`;
       case "frame": return `<span class="fa shop-mini shop-mini-frame" data-motion="none" data-frame="${item.id}"></span>`;
-      default: return svg(ICON[item.id] || "");
+      // a Summon-box recolour: the shape it shares, in its own colours
+      default: return svg(ICON[item.id] || recolour(ICON[item.base] || "", item.id));
     }
   }
+
+  window.FreshShopIcons = {icon};   // the Summon page (summon.js) draws prizes with the same pictures
+  if (!grid) return;               // on the Summon page only the pictures are wanted
 
   // What gives a badge reward: "Gold · Lesson Learner" and how to get there
   function unlockInfo(item) {
@@ -158,7 +186,7 @@
     const theme = item.kind === "theme";
     const li = document.createElement("li");
     li.className = `shop-card r-${item.r}` + (worn ? " is-worn" : "") + (preview === item.id ? " is-trying" : "") +
-      (item.unlock && !owned ? " is-locked" : "") + (justGot === item.id ? " is-got" : "");
+      ((item.unlock || item.summon) && !owned ? " is-locked" : "") + (justGot === item.id ? " is-got" : "");
     const tryOn = document.createElement("button");
     tryOn.type = "button";
     tryOn.className = "shop-try";
@@ -168,12 +196,18 @@
     name.textContent = item.name;
     const price = document.createElement("small");
     const lock = item.unlock && unlockInfo(item);
-    price.textContent = owned ? (worn ? (theme ? "In use" : "Wearing") : "Owned") : lock ? lock.short : item.cost ? format.format(item.cost) + " points" : "Free";
+    price.textContent = owned ? (worn ? (theme ? "In use" : "Wearing") : "Owned") : lock ? lock.short : item.summon ? "Summon only" : item.cost ? format.format(item.cost) + " points" : "Free";
     if (lock && !owned) price.className = "shop-lock-name";
     tryOn.append(name, price);
     tryOn.addEventListener("click", () => tryItem(item.id));
     let action;
-    if (lock && !owned) {
+    if (item.summon && !owned) {
+      action = document.createElement("a");
+      action.className = "shop-act is-earn";
+      action.href = "summon.html";
+      action.textContent = "✦ From a Summon box";
+      action.setAttribute("aria-label", `${item.name}: only from a Summon box`);
+    } else if (lock && !owned) {
       action = document.createElement("a");
       action.className = "shop-act is-earn";
       action.href = "me.html#badge-" + lock.id;

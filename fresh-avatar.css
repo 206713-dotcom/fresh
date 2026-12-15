@@ -180,7 +180,7 @@
 .fa[data-hat="hat-wizard"] .fa-hat { --fc: #5b3aa6; }
 .fa[data-hat="hat-wizard"] .fa-band { --fc: #f3c24b; }
 .fa-stars { width: calc(var(--u) * 6); height: calc(var(--u) * 2.4); background: radial-gradient(circle, #f3c24b 40%, transparent 46%) 20% 30% / calc(var(--u) * .8) calc(var(--u) * .8) no-repeat, radial-gradient(circle, #f3c24b 40%, transparent 46%) 72% 70% / calc(var(--u) * .6) calc(var(--u) * .6) no-repeat, radial-gradient(circle, #fff 40%, transparent 46%) 50% 20% / calc(var(--u) * .45) calc(var(--u) * .45) no-repeat; }
-.fa[data-hat="hat-crown"] .fa-hat { --fc: #e9b824; }
+.fa[data-hat="hat-crown"] .fa-hat, .fa[data-hat="hat-silvercrown"] .fa-hat, .fa[data-hat="hat-obsidiancrown"] .fa-hat { --fc: #e9b824; }
 .fa[data-hat="hat-santa"] .fa-hat { --fc: #c8282d; }
 .fa-fur, .fa[data-hat="hat-santa"] .fa-pom { --fc: #f6f4ee; }
 .fa-antler { --fc: #8a5a2e; }
@@ -225,12 +225,12 @@
 /* ---------- 5. Pets ---------- */
 .fa-p1 { --fc: var(--p1); } .fa-p2 { --fc: var(--p2); } .fa-p3 { --fc: var(--p3); }
 .fa[data-pet="pet-bunny"] { --p1: #f5f1ea; --p2: #ffffff; }
-.fa[data-pet="pet-cat"] { --p1: #f0a04b; --p2: #d9822b; }
-.fa[data-pet="pet-dog"] { --p1: #d9b38c; --p2: #8a5a3b; --p3: #2a2a2a; }
+.fa[data-pet="pet-cat"], .fa[data-pet="pet-blackcat"] { --p1: #f0a04b; --p2: #d9822b; }
+.fa[data-pet="pet-dog"], .fa[data-pet="pet-wolf"] { --p1: #d9b38c; --p2: #8a5a3b; --p3: #2a2a2a; }
 .fa[data-pet="pet-robot"] { --p1: #b7c3cc; --p2: #6b7a86; --p3: #ff5a5f; }
-.fa[data-pet="pet-dragon"] { --p1: #46b59b; --p2: #2f8c78; --p3: #f6d37a; }
+.fa[data-pet="pet-dragon"], .fa[data-pet="pet-icedragon"], .fa[data-pet="pet-shadowdragon"] { --p1: #46b59b; --p2: #2f8c78; --p3: #f6d37a; }
 .fa[data-pet="pet-penguin"] { --p1: #262b33; --p2: #c8282d; --p3: #f5a623; }
-.fa[data-pet="pet-owl"] { --p1: #9a6b43; --p3: #f5a623; }
+.fa[data-pet="pet-owl"], .fa[data-pet="pet-cosmicowl"] { --p1: #9a6b43; --p3: #f5a623; }
 .fa-peyes {
   width: calc((var(--g) + var(--s)) * var(--u)); height: calc(var(--s) * var(--u));
   background:
@@ -238,7 +238,7 @@
     radial-gradient(circle closest-side, var(--ink) 85%, transparent) right / calc(var(--s) * var(--u)) 100% no-repeat;
 }
 .fa-belly { width: calc(var(--u) * 2.2); height: calc(var(--u) * 3); border-radius: 50%; background: #f6f4ee; }
-.fa[data-pet="pet-owl"] .fa-belly { width: calc(var(--u) * 2); height: calc(var(--u) * 2.2); background: #d8b48a; }
+.fa[data-pet="pet-owl"] .fa-belly, .fa[data-pet="pet-cosmicowl"] .fa-belly, .fa[data-pet="pet-snowowl"] .fa-belly { width: calc(var(--u) * 2); height: calc(var(--u) * 2.2); background: #d8b48a; }
 .fa-owleyes {
   width: calc(var(--u) * 2.8); height: calc(var(--u) * 1.3);
   background:
@@ -292,8 +292,8 @@
 /* ---------- added items: workshop gear, diamond set, golden wings, fox, panda, phoenix, new backdrops ---------- */
 .fa[data-hat="hat-hardhat"] .fa-hat { --fc: #f2c230; }
 .fa[data-hat="hat-hardhat"] .fa-dark { --fc: #d9a514; }
-.fa[data-hat="hat-tophat"] .fa-hat { --fc: #1c1f24; }
-.fa[data-hat="hat-tophat"] .fa-band { --fc: #b8282d; }
+.fa[data-hat="hat-tophat"] .fa-hat, .fa[data-hat="hat-whitetophat"] .fa-hat { --fc: #1c1f24; }
+.fa[data-hat="hat-tophat"] .fa-band, .fa[data-hat="hat-whitetophat"] .fa-band { --fc: #b8282d; }
 .fa[data-hat="hat-viking"] .fa-hat { --fc: #8e979e; }
 .fa[data-hat="hat-viking"] .fa-band, .fa[data-hat="hat-viking"] .fa-dark { --fc: #6b4a2b; }
 .fa-horn { --fc: #f3ead6; } .fa-horn.fa-tip { --fc: #d9cbb0; }
@@ -311,8 +311,8 @@
 .fa-goggles::before { left: 0; } .fa-goggles::after { right: 0; }
 .fa-gstrap { --fc: #26323a; }
 .fa-wing { --fc: #f3c84b; } .fa-wing.fa-wtip { --fc: #ffe08a; }
-.fa[data-pet="pet-fox"] { --p1: #e8742a; --p2: #c95b17; --p3: #fbf3e8; }
-.fa[data-pet="pet-panda"] { --p1: #1f2326; --p2: #1f2326; --p3: #f6f4ee; }
+.fa[data-pet="pet-fox"], .fa[data-pet="pet-snowfox"] { --p1: #e8742a; --p2: #c95b17; --p3: #fbf3e8; }
+.fa[data-pet="pet-panda"], .fa[data-pet="pet-redpanda"] { --p1: #1f2326; --p2: #1f2326; --p3: #f6f4ee; }
 .fa-patches { width: calc(var(--u) * 2.6); height: calc(var(--u) * 1.2); background: radial-gradient(circle at 25% 50%, #1f2326 0 32%, transparent 34%), radial-gradient(circle at 75% 50%, #1f2326 0 32%, transparent 34%); }
 .fa[data-pet="pet-phoenix"] { --p1: #e2462a; --p2: #f39c1f; --p3: #f8d34a; }
 .fa[data-frame="frame-blueprint"] { background: linear-gradient(#ffffff2e 1px, transparent 1px) 0 0 / 14px 14px, linear-gradient(90deg, #ffffff2e 1px, transparent 1px) 0 0 / 14px 14px, linear-gradient(#1f4fa8, #163b80); }
@@ -377,7 +377,7 @@
 /* pets */
 .fa[data-pet="pet-hamster"] { --p1: #e2a868; --p2: #fbf3e8; }
 .fa[data-pet="pet-frog"] { --p1: #5cb85c; --p2: #3e8e41; --p3: #2a2a2a; }
-.fa[data-pet="pet-duck"] { --p1: #ffd84d; --p3: #f08a24; }
+.fa[data-pet="pet-duck"], .fa[data-pet="pet-goldduck"] { --p1: #ffd84d; --p3: #f08a24; }
 .fa[data-pet="pet-turtle"] { --p1: #8fc46b; --p2: #6b4a2b; }
 .fa[data-pet="pet-unicorn"] { --p1: #f7f5fb; --p2: #f08fb0; --p3: #f2c230; }
 .fa[data-pet="pet-golddragon"] { --p1: #f2c230; --p2: #c99a12; --p3: #fff3b8; }
@@ -391,3 +391,82 @@
 .fa[data-frame="frame-code"] { background: repeating-linear-gradient(90deg, transparent 0 9px, #34e07a33 9px 11px), repeating-linear-gradient(transparent 0 6px, #0a1a10 6px 8px), linear-gradient(#03140a, #0b2a16); }
 .fa[data-frame="frame-vault"] { background: linear-gradient(transparent 55%, #00000026 55%) 0 0 / 30px 18px, linear-gradient(90deg, #f6d35c, #e0a21a 50%, #f6d35c) 0 0 / 30px 18px, #e0a21a; }
 .fa[data-frame="frame-supernova"] { background: radial-gradient(circle at 50% 38%, #fff 0 5%, #fff3b8 9%, transparent 26%), repeating-conic-gradient(from 0deg at 50% 38%, #ff8a2a33 0 6deg, transparent 6deg 14deg), radial-gradient(circle at 50% 38%, #ff5a8a 0, #8f5cf0 40%, #1a0b3a 72%), #1a0b3a; }
+
+/* ---------- 8. Summon-box recolours, backdrops and mutations ---------- */
+.fa[data-pet="pet-blackcat"] { --p1: #2b2d33; --p2: #17181c; }
+.fa[data-pet="pet-wolf"] { --p1: #9aa3ad; --p2: #5d6670; --p3: #1f2326; }
+.fa[data-pet="pet-snowfox"] { --p1: #f3f6fa; --p2: #d7e0ea; --p3: #ffffff; }
+.fa[data-pet="pet-redpanda"] { --p1: #6b2a14; --p2: #6b2a14; --p3: #d9622b; }
+.fa[data-pet="pet-icedragon"] { --p1: #9fdcf5; --p2: #5fb3e0; --p3: #ffffff; }
+.fa[data-pet="pet-shadowdragon"] { --p1: #2c2540; --p2: #17121f; --p3: #b06bff; }
+.fa[data-pet="pet-goldduck"] { --p1: #f2c230; --p3: #c98a0c; }
+.fa[data-pet="pet-cosmicowl"] { --p1: #3a2b7a; --p3: #ff9bf0; }
+.fa[data-hat="hat-silvercrown"] .fa-hat { --fc: #c9d3db; }
+.fa[data-hat="hat-obsidiancrown"] .fa-hat { --fc: #2a2633; }
+.fa[data-hat="hat-whitetophat"] .fa-hat { --fc: #f4f1ea; } .fa[data-hat="hat-whitetophat"] .fa-band { --fc: #1c1f24; }
+.fa[data-hat="hat-voidhalo"] .fa-halo { --fc: #7a3cff; }
+.fa[data-frame="frame-sakura"] { background: radial-gradient(circle, #ffd6e4 0 2px, transparent 3px) 0 0 / 27px 31px, radial-gradient(circle, #fff 0 1.4px, transparent 2.2px) 11px 13px / 37px 29px, radial-gradient(110% 35% at 50% 100%, #7aa35a 60%, transparent 61%), linear-gradient(#ffe8f0, #f9c4d6); }
+.fa[data-frame="frame-deepsea"] { background: radial-gradient(circle, #9fe8ff66 0 2px, transparent 3px) 0 0 / 23px 41px, radial-gradient(60% 40% at 50% 0%, #2a7bbf88, transparent 70%), linear-gradient(#0d3a63, #041629); }
+.fa[data-frame="frame-candyland"] { background: radial-gradient(circle at 20% 80%, #ff9ad5 0 10%, transparent 11%), radial-gradient(circle at 80% 75%, #9ad8ff 0 12%, transparent 13%), radial-gradient(110% 30% at 50% 100%, #fff2b8 60%, transparent 61%), linear-gradient(#ffd9f0, #d9f0ff); }
+.fa[data-frame="frame-sunsetbeach"] { background: radial-gradient(circle at 50% 62%, #fff3a8 0 9%, transparent 10%), linear-gradient(#ff8a5b 0 40%, #ffb36b 55%, #3aa7c9 62%, #1d7aa0 80%, #f0d59a 80%); }
+.fa[data-frame="frame-rainbow"] { background: radial-gradient(circle at 50% 110%, transparent 38%, #ff5f6d 38% 44%, #ffc371 44% 50%, #f9f871 50% 56%, #6ee7b7 56% 62%, #60a5fa 62% 68%, #a78bfa 68% 74%, transparent 74%), linear-gradient(#bfe7ff, #f2fbff); }
+.fa[data-frame="frame-nebula"] { background: radial-gradient(circle, #fff 0 1px, transparent 1.6px) 0 0 / 19px 23px, radial-gradient(45% 35% at 30% 40%, #ff5fd0aa, transparent 70%), radial-gradient(50% 40% at 72% 62%, #5f8cffaa, transparent 70%), linear-gradient(#0b0620, #1c0d3a); }
+.fa[data-frame="frame-thunder"] { background: linear-gradient(115deg, transparent 47%, #fff6b0 47.5% 49%, transparent 49.5%) 0 0 / 100% 60% no-repeat, radial-gradient(70% 40% at 50% 10%, #5b6478, transparent 70%), linear-gradient(#1e2433, #39445a); }
+.fa[data-frame="frame-heaven"] { background: repeating-conic-gradient(from 0deg at 50% 0%, #fff8d6 0 8deg, #ffe8a6 8deg 16deg), radial-gradient(90% 40% at 50% 100%, #ffffff 60%, transparent 61%); background-blend-mode: normal; }
+/* the rarer set: a hat recoloured by its palette (data-hat-c, --hc1 main, --hc2 band, --hc3 dark), and more backdrops */
+.fa[data-hat-c] .fa-hat { --fc: var(--hc1); } .fa[data-hat-c] .fa-pom { --fc: var(--hc2, #f6f4ee); } .fa[data-hat-c] .fa-band { --fc: var(--hc2, var(--hc1)); } .fa[data-hat-c] .fa-dark { --fc: var(--hc3, var(--hc1)); }
+.fa[data-frame="frame-lavaflow"] { background: radial-gradient(30% 22% at 50% 52%, #ffd23f, #ff5a1f 45%, transparent 70%), linear-gradient(170deg, transparent 58%, #3a1a12 58.5%) 0 0 / 50% 100% no-repeat, linear-gradient(190deg, transparent 58%, #3a1a12 58.5%) 100% 0 / 50% 100% no-repeat, linear-gradient(#2a0d08, #7a2410 55%, #1a0905); }
+.fa[data-frame="frame-moonlit"] { background: radial-gradient(circle at 70% 24%, #fffbe6 0 7%, #fffbe633 8%, transparent 14%), radial-gradient(circle, #fff 0 1px, transparent 1.6px) 0 0 / 21px 19px, linear-gradient(#0b1638 0 58%, #1b3566 58% 60%, #0e2147 60%); }
+.fa[data-frame="frame-polarlights"] { background: radial-gradient(60% 30% at 30% 28%, #5fe3c0aa, transparent 70%), radial-gradient(55% 28% at 70% 34%, #9b7bffaa, transparent 70%), radial-gradient(circle, #fff 0 1px, transparent 1.6px) 0 0 / 23px 17px, radial-gradient(120% 30% at 50% 100%, #e8f2ff 60%, transparent 61%), linear-gradient(#071428, #12304a); }
+.fa[data-frame="frame-cloudkingdom"] { background: radial-gradient(circle at 20% 78%, #fff 0 14%, transparent 15%), radial-gradient(circle at 42% 84%, #fff 0 16%, transparent 17%), radial-gradient(circle at 75% 80%, #fff 0 15%, transparent 16%), linear-gradient(90deg, transparent 44%, #f5e7b8 44% 56%, transparent 56%) 50% 30% / 40% 34% no-repeat, linear-gradient(#8fc8ff, #e4f3ff); }
+.fa[data-frame="frame-crystalcave"] { background: conic-gradient(from 200deg at 20% 100%, #b48cff 0 12deg, transparent 12deg), conic-gradient(from 160deg at 80% 100%, #6fe3ff 0 14deg, transparent 14deg), conic-gradient(from 175deg at 50% 100%, #ff9bf0 0 10deg, transparent 10deg), radial-gradient(60% 40% at 50% 60%, #6a3fd6aa, transparent 70%), linear-gradient(#120a2a, #2a1656); }
+.fa[data-frame="frame-eventhorizon"] { background: radial-gradient(circle at 50% 42%, #000 0 14%, #ffb04a 15%, #ff5ad0 19%, #5b2dd8 25%, transparent 40%), radial-gradient(circle, #fff 0 1px, transparent 1.6px) 0 0 / 19px 23px, linear-gradient(#05030c, #120828); }
+.fa[data-frame="frame-giftwrap"] { background: linear-gradient(90deg, transparent 45%, #f2c230 45% 55%, transparent 55%), linear-gradient(transparent 45%, #f2c230 45% 55%, transparent 55%), repeating-linear-gradient(45deg, #c8282d 0 14px, #e04848 14px 28px); }
+.fa[data-frame="frame-fireplace"] { background: radial-gradient(28% 20% at 50% 86%, #ffd23f, #ff7a1f 50%, transparent 75%), linear-gradient(transparent 70%, #2a1a12 70%) 50% 100% / 46% 34% no-repeat, linear-gradient(90deg, #8a3a2a 0 27%, transparent 27% 73%, #8a3a2a 73%) 0 100% / 100% 40% no-repeat, linear-gradient(#5a2a20 0 4%, #3a2a24 4%); }
+.fa[data-frame="frame-snowglobe"] { background: radial-gradient(circle, #fff 0 1.4px, transparent 2.2px) 0 0 / 17px 21px, radial-gradient(circle at 50% 46%, #bfe6ff55 0 46%, #ffffffaa 47% 48%, transparent 49%), radial-gradient(70% 18% at 50% 100%, #8a5a2e 60%, transparent 61%), linear-gradient(#1b3a6b, #4f86c6); }
+.fa[data-frame="frame-northpole"] { background: linear-gradient(90deg, transparent 47%, #c8282d 47% 49%, #fff 49% 51%, #c8282d 51% 53%, transparent 53%) 0 0 / 100% 72% no-repeat, radial-gradient(60% 28% at 30% 24%, #5fe3c0aa, transparent 70%), radial-gradient(circle, #fff 0 1px, transparent 1.6px) 0 0 / 23px 17px, radial-gradient(130% 34% at 50% 100%, #fff 60%, transparent 61%), linear-gradient(#071428, #1d3f6a); }
+.fa[data-aura]::before, .fa[data-aura]::after { content: ""; position: absolute; pointer-events: none; border-radius: 50%; }
+.fa[data-aura]::before { left: 50%; top: 46%; width: calc(var(--u) * 26); height: calc(var(--u) * 26); translate: -50% -50%; }
+.fa[data-aura]::after { inset: 4%; }
+.fa[data-aura="shiny"]::before { background: radial-gradient(closest-side, #ffffff70, #ffffff00); }
+.fa[data-aura="shiny"]::after, .fa[data-aura="golden"]::after, .fa[data-aura="frozen"]::after {
+  background: radial-gradient(circle, #fff 0 1.2px, transparent 2px) 12% 22% / 30% 34%, radial-gradient(circle, #fff 0 1px, transparent 1.8px) 64% 70% / 26% 30%;
+  animation: faTwinkle 2.2s ease-in-out infinite; }
+.fa[data-aura="frozen"]::before { background: radial-gradient(closest-side, #bfefffcc, #7fd3ff40 60%, #7fd3ff00); }
+.fa[data-aura="frozen"]::after { filter: hue-rotate(180deg) saturate(3); }
+.fa[data-aura="golden"]::before { background: radial-gradient(closest-side, #ffd75ecc, #ffb3003a 60%, #ffb30000); animation: faPulse 2.6s ease-in-out infinite; }
+.fa[data-aura="golden"]::after { filter: sepia(1) saturate(4) hue-rotate(-12deg) brightness(1.2); }
+.fa[data-aura="neon"]::before { background: radial-gradient(closest-side, transparent 62%, #ff3df2 66%, #3df2ff 72%, transparent 78%); filter: blur(calc(var(--u) * .4)); animation: faPulse 1.4s ease-in-out infinite, faSpin 5s linear infinite; }
+.fa[data-aura="rainbow"]::before { background: conic-gradient(from 0deg, #ff5f6d, #ffc371, #f9f871, #6ee7b7, #60a5fa, #a78bfa, #ff5f6d); filter: blur(calc(var(--u) * 2.2)); opacity: .75; animation: faSpin 6s linear infinite; }
+.fa[data-aura="inferno"]::before { top: 40%; background: radial-gradient(closest-side, #ffd36aee, #ff6a1fbb 45%, #c8140f55 70%, transparent); border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%; animation: faFlicker 1.1s ease-in-out infinite; }
+.fa[data-aura="inferno"]::after { background: radial-gradient(circle, #ffd36a 0 1.4px, transparent 2.2px) 30% 80% / 22% 26%; animation: faRise 1.6s linear infinite; }
+.fa[data-aura="galaxy"]::before { background: radial-gradient(circle, #fff 0 1px, transparent 1.6px) 0 0 / 17% 19%, radial-gradient(circle, #c9b8ff 0 1px, transparent 1.8px) 8% 10% / 23% 21%, radial-gradient(closest-side, #5b2dd8 0, #2a1466 55%, #2a146600); animation: faSpin 24s linear infinite; }
+.fa[data-aura="galaxy"]::after { background: radial-gradient(closest-side, transparent 72%, #b79cff55 80%, transparent 90%); animation: faPulse 3s ease-in-out infinite; }
+.fa[data-aura="celestial"]::before { width: calc(var(--u) * 30); height: calc(var(--u) * 30); background: repeating-conic-gradient(from 0deg, #fff7d1cc 0 6deg, transparent 6deg 18deg), radial-gradient(closest-side, #ffffffee, #bfe6ff88 50%, transparent 72%); -webkit-mask: radial-gradient(closest-side, #000 60%, transparent); mask: radial-gradient(closest-side, #000 60%, transparent); animation: faSpin 14s linear infinite; }
+.fa[data-aura="celestial"]::after { background: radial-gradient(circle, #fff 0 1.4px, transparent 2.2px) 12% 22% / 30% 34%, radial-gradient(circle, #ffe9a6 0 1.2px, transparent 2px) 64% 70% / 26% 30%; animation: faTwinkle 1.6s ease-in-out infinite; }
+.fa[data-aura="toxic"]::before { background: radial-gradient(closest-side, #b6ff3acc, #4fd12a55 55%, transparent); animation: faPulse 1.8s ease-in-out infinite; }
+.fa[data-aura="toxic"]::after { background: radial-gradient(circle, #d8ff6a 0 1.6px, transparent 2.4px) 30% 80% / 24% 26%; animation: faRise 2s linear infinite; }
+.fa[data-aura="festive"]::before { background: conic-gradient(from 0deg, #c8282d 0 25%, #2f9e4f 0 50%, #c8282d 0 75%, #2f9e4f 0); -webkit-mask: radial-gradient(closest-side, transparent 64%, #000 66% 74%, transparent 76%); mask: radial-gradient(closest-side, transparent 64%, #000 66% 74%, transparent 76%); animation: faSpin 8s linear infinite; }
+.fa[data-aura="festive"]::after { background: radial-gradient(circle, #fff 0 1.6px, transparent 2.4px) 12% 22% / 28% 30%, radial-gradient(circle, #ffd23f 0 1.2px, transparent 2px) 64% 70% / 26% 30%; animation: faTwinkle 1.4s ease-in-out infinite; }
+.fa[data-aura="electric"]::before { background: repeating-conic-gradient(from 0deg, #7fe9ff 0 3deg, transparent 3deg 28deg); -webkit-mask: radial-gradient(closest-side, #000 50%, transparent 72%); mask: radial-gradient(closest-side, #000 50%, transparent 72%); animation: faSpin 2.2s steps(6) infinite, faTwinkle .5s steps(2) infinite; }
+.fa[data-aura="electric"]::after { background: radial-gradient(closest-side, transparent 66%, #7fe9ffaa 72%, transparent 80%); animation: faPulse .9s ease-in-out infinite; }
+.fa[data-aura="crystal"]::before { background: conic-gradient(from 30deg, #c9f6ff, #e8d6ff, #ffffff, #b8f0ff, #f3dcff, #c9f6ff); clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%); opacity: .55; animation: faSpin 18s linear infinite; }
+.fa[data-aura="crystal"]::after { background: radial-gradient(circle, #fff 0 1.4px, transparent 2.2px) 12% 22% / 30% 34%; animation: faTwinkle 1.8s ease-in-out infinite; }
+.fa[data-aura="shadow"]::before { background: radial-gradient(closest-side, #000000cc, #1a0d2e88 55%, transparent); animation: faPulse 3.2s ease-in-out infinite; }
+.fa[data-aura="shadow"]::after { background: radial-gradient(circle, #8f6bff 0 1.2px, transparent 2px) 20% 70% / 26% 24%; animation: faRise 3s linear infinite; }
+.fa[data-aura="bloodmoon"]::before { width: calc(var(--u) * 28); height: calc(var(--u) * 28); background: radial-gradient(circle at 50% 50%, #ff4a3acc 0 40%, #8a0f1a99 56%, transparent 72%); animation: faPulse 2.4s ease-in-out infinite; }
+.fa[data-aura="bloodmoon"]::after { background: radial-gradient(closest-side, transparent 70%, #ff3a3a66 78%, transparent 88%); animation: faSpin 10s linear infinite; }
+.fa[data-aura="glitch"]::before { background: linear-gradient(transparent 0 20%, #ff3df277 20% 24%, transparent 24% 52%, #3df2ff77 52% 57%, transparent 57% 80%, #f2ff3d77 80% 83%, transparent 83%); border-radius: 12%; animation: faGlitch .6s steps(3) infinite; }
+.fa[data-aura="glitch"]::after { background: radial-gradient(closest-side, #3df2ff33, transparent 70%); animation: faGlitch .9s steps(2) infinite reverse; }
+.fa[data-aura="void"]::before { width: calc(var(--u) * 30); height: calc(var(--u) * 30); background: radial-gradient(circle, #000 0 30%, #5b2dd8 36%, #ff5ad055 46%, transparent 62%); animation: faPulse 2s ease-in-out infinite, faSpin 7s linear infinite; }
+.fa[data-aura="void"]::after { background: conic-gradient(from 0deg, transparent, #b48cff88, transparent 30%); border-radius: 50%; animation: faSpin 3s linear infinite; }
+.fa[data-aura="eternal"]::before { width: calc(var(--u) * 32); height: calc(var(--u) * 32); background: repeating-conic-gradient(from 0deg, #fff6c8cc 0 5deg, transparent 5deg 15deg), conic-gradient(from 0deg, #ff5f6d, #ffc371, #f9f871, #6ee7b7, #60a5fa, #a78bfa, #ff5f6d); -webkit-mask: radial-gradient(closest-side, #000 52%, transparent 74%); mask: radial-gradient(closest-side, #000 52%, transparent 74%); opacity: .8; animation: faSpin 9s linear infinite; }
+.fa[data-aura="eternal"]::after { background: radial-gradient(circle, #fff 0 1.6px, transparent 2.4px) 12% 22% / 22% 26%, radial-gradient(circle, #ffe9a6 0 1.4px, transparent 2.2px) 64% 70% / 20% 24%; animation: faTwinkle 1s ease-in-out infinite; }
+@keyframes faGlitch { 0%, 100% { margin: 0; } 33% { margin: calc(var(--u) * .3) 0 0 calc(var(--u) * -.6); } 66% { margin: calc(var(--u) * -.3) 0 0 calc(var(--u) * .6); } }
+@keyframes faTwinkle { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@keyframes faPulse { 0%, 100% { opacity: .65; scale: .94; } 50% { opacity: 1; scale: 1.04; } }
+@keyframes faSpin { to { rotate: 360deg; } }
+@keyframes faFlicker { 0%, 100% { scale: 1 1; opacity: .85; } 40% { scale: .96 1.06; opacity: 1; } 70% { scale: 1.03 .97; opacity: .9; } }
+@keyframes faRise { from { background-position: 30% 100%; opacity: 1; } to { background-position: 30% 0%; opacity: 0; } }
+.fa.fa-off[data-aura]::before, .fa.fa-off[data-aura]::after { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .fa[data-aura]::before, .fa[data-aura]::after { animation: none; } }

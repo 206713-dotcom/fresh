@@ -53,61 +53,78 @@ function declaration(rule, prop) {
   return m ? m[1].trim() : null;
 }
 
-/* The maps at the top of app.js, read straight out of the source so the test
- * tracks the real data rather than a copy that can drift. */
-function maps() {
+/* The site no longer keeps old->new renumbering maps: every content record
+ * carries its 0264 code, and a lesson owns the codes listed in its
+ * syllabusCodes (exact match first, else the longest parent prefix). Read
+ * codeOwner straight out of app.js so this test tracks the real rule. */
+function syllabusCodes() {
+  const out = new Set();
+  (function walk(node) {
+    if (Array.isArray(node)) return node.forEach(walk);
+    if (node && typeof node === 'object') {
+      if (node.topicCode) out.add(node.topicCode);
+      if (node.subtopicCode) out.add(node.subtopicCode);
+      Object.values(node).forEach(walk);
+    }
+  })(json('data/syllabus-static.json'));
+  return out;
+}
+function lessonList() {
+  const lessons = json('data/lessons.json');
+  return Object.values(lessons).flatMap((sec) => sec.lessons.map((l) => ({
+    id: l.id, num: l.id, codes: l.syllabusCodes
+  })));
+}
+function codeOwnerFromApp() {
   const src = read('learn/site/app.js');
-  const oldM = src.match(/const OLD = (\{[^;]*?\});/);
-  const sheetM = src.match(/const SHEET = Object\.assign\(\{\}, OLD, (\{[^;]*?\})\);/);
-  assert.ok(oldM && sheetM, 'app.js still defines the OLD and SHEET maps');
-  const OLD = new Function('return ' + oldM[1])();
-  const SHEET = Object.assign({}, OLD, new Function('return ' + sheetM[1])());
-  return { OLD, SHEET };
+  const start = src.indexOf('const codeOwner = ');
+  assert.ok(start > -1, 'app.js defines codeOwner');
+  const end = src.indexOf('\n  };', start);
+  assert.ok(end > start, 'codeOwner ends with a closing brace');
+  const expr = src.slice(src.indexOf('=', start) + 1, end + '\n  };'.length).replace(/;\s*$/, '');
+  return new Function('LESSONS', 'return (' + expr + ')')(lessonList());
 }
 
 /* ---------- 1. lesson numbers ---------- */
 test('every sheet block is labelled with a real 2027 lesson number', (t) => {
-  const { SHEET } = maps();
-  const lessons = json('data/lessons.json');
-  const nums = new Set();
-  Object.values(lessons).forEach((sec) => sec.lessons.forEach((l) => nums.add(l.id)));
-
-  // The inverse map the chapter-sheets tool uses: old code -> owning lesson.
-  const inverse = {};
-  Object.keys(SHEET).forEach((k) => SHEET[k].forEach((c) => { if (!inverse[c]) inverse[c] = k; }));
-
+  const codes = syllabusCodes();
+  const owner = codeOwnerFromApp();
   const blocks = json('data/one-page-sheets.json').flatMap((sh) => sh.blocks.map((b) => b.code));
   assert.ok(blocks.length > 20, 'the sheets data still has blocks');
+  assert.equal(new Set(blocks).size, blocks.length, 'no sheet number is printed twice');
   for (const code of blocks) {
-    assert.ok(inverse[code], `sheet block ${code} has no owning lesson, so it would print its old code`);
-    assert.ok(nums.has(inverse[code]), `sheet block ${code} maps to ${inverse[code]}, which is not a lesson`);
+    assert.ok(codes.has(code), `sheet block ${code} is not a 0264 syllabus code`);
+    assert.ok(owner(code), `sheet block ${code} has no owning lesson`);
   }
 
-  // The tool must use that map, never the block's own (old) code.
+  // Every view prints the block's own 0264 code; no renumbering map is left.
   const tools = read('learn/site/tools.js');
-  assert.match(tools, /window\.BizSheetLesson/, 'tools.js reads the old-code -> lesson map');
-  assert.doesNotMatch(tools, /Sheets\.block\(b,\s*b\.code\)/, 'a sheet block is still labelled with its old code');
-  assert.match(read('learn/site/app.js'), /window\.BizSheetLesson = SHEET_LESSON/, 'app.js publishes the map');
+  assert.match(tools, /Sheets\.block\(b,\s*b\.code\)/, 'tools.js labels each sheet with its own 0264 code');
+  assert.doesNotMatch(tools, /BizSheetLesson/, 'tools.js no longer remaps sheet numbers');
+  const app = read('learn/site/app.js');
+  assert.match(app, /Sheets\.block\(b,\s*b\.code\)/, 'app.js labels each sheet with its own 0264 code');
+  assert.doesNotMatch(app, /BizSheetLesson|const OLD = |const SHEET = /, 'the display-time renumbering maps are gone');
 });
 
 test('no glossary term falls back to its old syllabus code', (t) => {
-  const { OLD } = maps();
-  const lessons = json('data/lessons.json');
-  const owned = new Set();
-  Object.keys(OLD).forEach((lesson) => OLD[lesson].forEach((c) => owned.add(c)));
+  const codes = syllabusCodes();
+  const owner = codeOwnerFromApp();
 
-  // app.js prints L.num for a term with a home lesson, and g.syllabusRef (old
-  // numbering) only when there is none. Every term must have a home lesson.
+  // Every glossary term carries a real 0264 code with a home lesson, so the
+  // label it prints is already the 0264 one.
   const terms = json('data/glossary.json');
   const orphans = terms
-    .filter((g) => !owned.has(String(g.syllabusRef || '').split(' ')[0]))
+    .filter((g) => {
+      const code = String(g.syllabusRef || '').split(' ')[0];
+      return !codes.has(code) || !owner(code);
+    })
     .map((g) => g.term);
   assert.deepEqual(orphans, [], `terms that would print an old code: ${orphans.slice(0, 5).join(', ')}`);
 
-  // And the lesson-level labels use L.num, never the old code list.
+  // And the lesson-level labels use the block's own code, never a remap.
   const app = read('learn/site/app.js');
-  assert.doesNotMatch(app, /Sheets\.block\(b,\s*b\.code\)/, 'a lesson sheet block uses the old code');
-  assert.match(app, /Sheets\.block\(b, L\.num\)/, 'lesson sheet blocks are labelled L.num');
+  assert.doesNotMatch(app, /Sheets\.block\(b,\s*L\.num\)/, 'a lesson sheet block uses the lesson number instead of its 0264 code');
+  assert.match(app, /Sheets\.block\(b,\s*b\.code\)/, 'lesson sheet blocks are labelled with their 0264 code');
 });
 
 /* ---------- 2. Word drop footer ---------- */

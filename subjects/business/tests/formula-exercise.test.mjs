@@ -179,6 +179,48 @@ test('checking accepts the card’s ratio forms and rejects wrong values', { ski
   assert.equal(api.checkValue(C, '100,000'), false, 'table answers are in £000');
 });
 
+test('rounding tolerance follows the precision the student typed (d decimal places → ±0.5 × 10^-d)', { skip }, () => {
+  const h = sandboxWithExercise();
+  const api = h.window.BizFormulaExercise;
+  const m = api.compute(h.window.BizFormulas.EXERCISE, h.window.BizFormulas.FORMULAS);
+  const gap = letter => Array.from(m.gaps).find(g => g.letter === letter);
+  const I = gap('I'); // profit margin 16.4%
+  const J = gap('J'); // gross profit margin 41.8%
+  const K = gap('K'); // ROCE 32.5%
+  const L = gap('L'); // current ratio 1.71 : 1
+  const M = gap('M'); // acid test ratio 1.12 : 1
+  const C = gap('C'); // total assets 100 (£000)
+
+  /* A whole number (d = 0) may be off by up to 0.5: 42 passes against 41.8 and
+     16 passes against 16.4. */
+  assert.equal(api.checkValue(J, '42'), true, '42 passes against 41.8');
+  assert.equal(api.checkValue(I, '16'), true, '16 passes against 16.4');
+  assert.equal(api.checkValue(J, '41'), false, '41 is 0.8 from 41.8');
+  assert.equal(api.checkValue(J, '43'), false, '43 is a full unit out from 41.8');
+  assert.equal(api.checkValue(I, '17'), false, '17 is a full unit out from 16.4');
+
+  /* One decimal place (d = 1) tightens the tolerance to 0.05. */
+  assert.equal(api.checkValue(L, '1.7'), true, '1.7 passes against 1.71');
+  assert.equal(api.checkValue(M, '1.1'), true, '1.1 passes against 1.12');
+  assert.equal(api.checkValue(L, '1.8'), false, '1.8 is 0.1 from 1.71');
+  assert.equal(api.checkValue(M, '1.2'), false, '1.2 is 0.1 from 1.12');
+
+  /* ROCE: 51 is nowhere near 32.5 and is still rejected. */
+  assert.equal(api.checkValue(K, '51'), false, '51 fails against 32.5');
+  assert.equal(api.checkValue(K, '32.5'), true);
+
+  /* The same rule holds for money gaps: within half a unit at d = 0, but not a
+     full unit out, and more decimals are judged at their own precision. */
+  assert.equal(api.checkValue(C, '100'), true);
+  assert.equal(api.checkValue(C, '99'), false, '99 is a full unit out from 100');
+  assert.equal(api.checkValue(C, '100.4'), false, '100.4 typed to 1 dp is 0.4 from 100, tolerance 0.05');
+  assert.equal(api.checkValue(C, '100.0'), true);
+
+  /* The tolerance does not swallow a wrong value typed to more decimals. */
+  assert.equal(api.checkValue(I, '16.30'), false, '16.30 is 0.06 from 16.36');
+  assert.equal(api.checkValue(I, '16.36'), true, '16.36 is within 0.005 of the true 16.3636…');
+});
+
 /* ---------- 4. Mounted on the Formulas page, below card 17 ---------- */
 test('the Formulas page mounts the exercise after the 17th card, inside the page flow', { skip }, () => {
   const h = sandboxWithExercise();
@@ -213,7 +255,8 @@ test('the Formulas page mounts the exercise after the 17th card, inside the page
   assert.match(rowText('totalCurrentAssets'), /Total current assets.*Statement total/);
   assert.match(rowText('totalAssets'), /Total assets.*Statement total/);
   assert.match(rowText('totalLiabilities'), /Total liabilities.*Statement total/);
-  assert.match(rowText('netAssets'), /Total assets minus total liabilities.*Statement total/);
+  assert.match(rowText('netAssets'), /Total assets less total liabilities.*Statement total/);
+  assert.doesNotMatch(rowText('netAssets'), /Capital employed/, 'the net-assets row is not renamed Capital employed');
   assert.match(rowText('shareholdersEquity'), /Shareholders equity.*Statement total/);
   assert.match(exercise.querySelector('[data-fx-ratio="profit-margin"]').textContent, /13\s*Profit margin/);
   assert.match(exercise.querySelector('[data-fx-ratio="roce"]').textContent, /15\s*ROCE/);

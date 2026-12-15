@@ -221,7 +221,7 @@
         if (!group.length) continue;
         /* Originals first, then the syllabus point videos in chapter order —
            the same grouping/count labels as learn/site/app.js vFilms(). */
-        var topic = group.filter(function (v) { return !v.syl; });
+        var topic = group.filter(function (v) { return !v.syl; }).sort(chapterCompare);
         var syl = group.filter(function (v) { return !!v.syl; }).sort(chapterCompare);
         out.push('<div class="ecv-unit"><div class="ecv-unit-head"><h2>Unit ' + u + ': ' + esc(UNIT_TITLES[u]) + '</h2>' +
           '<span>' + group.length + ' videos</span></div><div class="ecv-grid">' +

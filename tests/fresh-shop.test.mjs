@@ -69,7 +69,7 @@ test('the catalogue: unique items, whole-number prices, a free default of every 
   }
   assert.deepEqual([...shop.kinds], ['colour', 'face', 'outfit', 'hat', 'extra', 'pet', 'frame', 'theme']);
   for (const kind of shop.kinds) {
-    assert.equal(shop.items.filter(i => i.kind === kind && i.cost === 0 && !i.unlock).length, 1, 'one free ' + kind);
+    assert.equal(shop.items.filter(i => i.kind === kind && i.cost === 0 && !i.unlock && !i.summon).length, 1, 'one free ' + kind);
     assert.ok(shop.items.filter(i => i.kind === kind && i.cost > 0).length >= 5, 'plenty of ' + kind + ' to buy');
   }
   for (const item of shop.items) assert.ok(item.r in shop.rarities, item.id + ' has a rarity');
@@ -77,6 +77,12 @@ test('the catalogue: unique items, whole-number prices, a free default of every 
   for (const kind of shop.kinds) if (kind !== 'theme') assert.ok(shop.items.some(i => i.kind === kind && i.xmas), 'Christmas ' + kind);
   assert.ok(shop.items.filter(i => i.kind === 'theme' && i.xmas).length >= 2, 'Christmas themes');
   assert.ok(shop.items.length >= 70, 'a big shop');
+  // Summon-box items are never sold or given free; a colour has its colour, a variant hat or pet points at a real shape
+  for (const item of shop.items.filter(i => i.summon)) {
+    assert.ok(item.cost === 0 && !item.unlock, item.id + ' is box-only');
+    if (item.kind === 'colour') assert.ok(item.c, item.id + ' has a colour');
+    if (item.base) assert.ok(shop.item(item.base) && shop.item(item.base).kind === item.kind, item.id + ' is based on a real ' + item.kind);
+  }
 });
 
 test('a new student owns and wears only the free defaults', () => {
@@ -110,6 +116,7 @@ test('buying fails without enough points, and never twice', async () => {
   assert.deepEqual({ ...(await shop.buy('extra-scarf')) }, { ok: false, reason: 'owned' });
   assert.equal(points.balance(), 20, 'paid once');
   assert.deepEqual({ ...(await shop.buy('hat-jetpack')) }, { ok: false, reason: 'unknown' });
+  assert.deepEqual({ ...(await shop.buy('colour-prism')) }, { ok: false, reason: 'locked' });   // box-only: never sold
 });
 
 test('only owned items can be worn, and the free one takes an item off', async () => {
@@ -169,8 +176,8 @@ test('fresh-themes.css: every rule waits for a worn theme, every theme is comple
   const css = read('fresh-themes.css').replace(/\/\*[\s\S]*?\*\//g, '');
   const { shop } = page();
   const listed = JSON.parse(/const themes = (\[[^\]]+\])/.exec(read('gis-points.js'))[1]);
-  const sold = shop.items.filter(i => i.kind === 'theme' && (i.cost || i.unlock)).map(i => i.id.replace('theme-', ''));
-  assert.deepEqual([...sold].sort(), [...listed].sort(), 'gis-points.js knows every theme the Shop sells or a badge gives');
+  const sold = shop.items.filter(i => i.kind === 'theme' && (i.cost || i.unlock || i.summon)).map(i => i.id.replace('theme-', ''));
+  assert.deepEqual([...sold].sort(), [...listed].sort(), 'gis-points.js knows every theme the Shop sells, a badge gives or a box holds');
   const vars = [...new Set(css.match(/--ft-[a-z0-9-]+(?=:)/g))];
   for (const t of listed) {
     const block = new RegExp(`html\\[data-fresh-theme="${t}"\\] \\{([^}]+)\\}`).exec(css);

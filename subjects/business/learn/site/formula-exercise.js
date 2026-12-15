@@ -11,7 +11,9 @@
  *   compute(def, formulas) – pure model: rows, totals, gaps, workings.
  *   mount(host, def, opts) – render into host and wire the controls; returns a
  *                            cleanup function.
- *   checkValue(gap, text)  – whether a typed answer is right for a gap.
+ *   checkValue(gap, text)  – whether a typed answer is right for a gap: accepts
+ *                            any value that rounds to the expected one at the
+ *                            precision the student typed (see decimalsTyped).
  *   parseAnswer(gap, text) – the number the student's text stands for.
  */
 (function () {
@@ -104,11 +106,36 @@
     return parseNumber(s);
   }
 
+  /* How many decimal places the student actually typed (d). A ratio typed as
+     "a : b" is read through its left-hand number, so that number's decimals
+     count. */
+  function decimalsTyped(gap, text) {
+    var s = String(text == null ? '' : text).trim();
+    if (!s) return 0;
+    if (gap && gap.kind === 'ratio') {
+      var compact = s.replace(/\s+/g, '');
+      var m = /^(-?(?:\d+\.?\d*|\.\d+)):(-?(?:\d+\.?\d*|\.\d+))$/.exec(compact);
+      if (m) s = m[1];
+    }
+    s = s.replace(/[,\s$£]/g, '').replace(/%/g, '');
+    var dot = s.indexOf('.');
+    return dot < 0 ? 0 : s.length - dot - 1;
+  }
+
+  /* Rounding tolerance: an answer is right when it rounds to the expected value
+     at the precision the student typed. With d decimal places typed, any answer
+     within 0.5 × 10^-d of the expected value is accepted (a small epsilon so
+     floating-point error never fails it). So 42 passes against 41.8, 16 against
+     16.4, 1.7 against 1.71 and 1.1 against 1.12; 51 still fails against 32.5,
+     and a whole number a full unit out is rejected. The same rule applies to
+     money, percentages and both ratios. */
   function checkValue(gap, text) {
     var v = parseAnswer(gap, text);
     if (!isFinite(v)) return false;
-    if (gap.kind === 'money') return Math.abs(v - gap.expected) <= (gap.tolerance || 1e-6);
-    return Math.abs(v - gap.expectedRounded) <= gap.tolerance + 1e-9;
+    var expected = typeof gap.expected === 'number' ? gap.expected : gap.expectedRounded;
+    var d = decimalsTyped(gap, text);
+    var tolerance = 0.5 * Math.pow(10, -d) + 1e-9;
+    return Math.abs(v - expected) <= tolerance;
   }
 
   /* ------------------------------------------------------------------ *
@@ -234,9 +261,9 @@
     };
     meta.netAssets = {
       id: 'netAssets',
-      label: 'Total assets minus total liabilities',
+      label: 'Total assets less total liabilities',
       values: totals.netAssets,
-      formula: 'Total assets minus total liabilities = Total assets − Total liabilities',
+      formula: 'Total assets less total liabilities = Total assets − Total liabilities',
       working: function (i) {
         return moneyWorking(totals.totalAssets[i]) + ' − ' + moneyWorking(totals.totalLiabilities[i]) + ' = ' + moneyWorking(totals.netAssets[i]);
       }

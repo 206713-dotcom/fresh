@@ -3,7 +3,8 @@
 // Buying goes through window.FreshPoints.transaction (gis-points.js), so the price leaves the shared balance and the
 // item is saved in one step. Some items are never sold: badges unlock them (fresh-badges.js).
 // The avatar is CSS 3D boxes and flat pieces (fresh-avatar.css): no libraries, no canvas.
-// window.FreshShop: items, slots, rarities, read(), buy(id), equip(id), avatar(host, look, options), cheer(host).
+// window.FreshShop: items, slots, rarities, read(), buy(id), equip(id), grant(wallet, ids), avatar(host, look, options), cheer(host).
+// Items marked summon come only from Summon boxes (summon.js), and mutations from them give the avatar an aura.
 (() => {
   "use strict";
   if (window.FreshShop) return;
@@ -17,7 +18,7 @@
     ["colour", "Colours"], ["face", "Faces"], ["outfit", "Outfits"], ["hat", "Hats"],
     ["extra", "Extras"], ["pet", "Pets"], ["frame", "Backdrops"], ["theme", "Themes"],
   ];
-  const RARITIES = {common: "Common", rare: "Rare", epic: "Epic", legendary: "Legendary"};
+  const RARITIES = {common: "Common", rare: "Rare", epic: "Epic", legendary: "Legendary", divine: "Divine", secret: "Secret"};
 
   // r: rarity. xmas: in the Christmas collection. unlock: "badge id:tier" for items a badge gives (never sold).
   const I = (id, name, cost, r, more) => ({id, kind: id.split("-")[0], name, cost, r, ...more});
@@ -42,6 +43,23 @@
     I("colour-lava", "Lava", 2500, "legendary", {c: "#e0451f"}),
     I("colour-platinum", "Platinum", 20000, "legendary", {c: "#c9d3db"}),
     I("colour-void", "Void", 250000, "legendary", {c: "#1a1530"}),
+    // only from a Summon box (summon.js): never sold
+    I("colour-mintchip", "Mint chip", 0, "common", {c: "#9fe0c4", summon: true}),
+    I("colour-bubblegum", "Bubblegum", 0, "common", {c: "#f49ac1", summon: true}),
+    I("colour-glacier", "Glacier", 0, "rare", {c: "#8fd3f4", summon: true}),
+    I("colour-toxic", "Toxic", 0, "rare", {c: "#9be22d", summon: true}),
+    I("colour-sakura", "Sakura", 0, "epic", {c: "#ffb7d0", summon: true}),
+    I("colour-nebula", "Nebula", 0, "epic", {c: "#6d4bd8", summon: true}),
+    I("colour-magma", "Magma", 0, "legendary", {c: "#ff5a1f", summon: true}),
+    I("colour-prism", "Prism", 0, "legendary", {c: "#f7f2ff", summon: true}),
+    I("colour-cottoncandy", "Cotton candy", 0, "common", {c: "#f7c6e0", summon: true}),
+    I("colour-moss", "Moss", 0, "common", {c: "#6b8f3a", summon: true}),
+    I("colour-lagoon", "Lagoon", 0, "rare", {c: "#20c4c8", summon: true}),
+    I("colour-ember", "Ember", 0, "rare", {c: "#ff7849", summon: true}),
+    I("colour-rosegold", "Rose gold", 0, "epic", {c: "#e8a598", summon: true}),
+    I("colour-twilight", "Twilight", 0, "epic", {c: "#4b3f8f", summon: true}),
+    I("colour-sunbeam", "Sunbeam", 0, "legendary", {c: "#ffd23f", summon: true}),
+    I("colour-celestial", "Celestial", 0, "divine", {c: "#bfe6ff", summon: true}),
     I("colour-snowman", "Snowman", 80, "rare", {c: "#dfe9f1", xmas: true}),
     I("colour-gingerbread", "Gingerbread", 80, "rare", {c: "#b06a34", xmas: true}),
 
@@ -170,10 +188,102 @@
     I("theme-frost", "Frosty Winter", 150, "rare", {xmas: true, sw: ["#1d3557", "#e6f1fa", "#9cc6e4"]}),
     I("theme-candy", "Candy Cane", 120, "rare", {xmas: true, sw: ["#7a1420", "#fff1f1", "#e34b4b"]}),
     I("theme-gold", "Golden Hour", 0, "legendary", {unlock: "badges:3", sw: ["#3a2a0a", "#fbe7b0", "#e0a21a"]}),
+
+    // more only from Summon boxes: recoloured hats and pets (base: the shape they share), backdrops and themes
+    I("hat-silvercrown", "Silver crown", 0, "epic", {summon: true, base: "hat-crown"}),
+    I("hat-obsidiancrown", "Obsidian crown", 0, "legendary", {summon: true, base: "hat-crown"}),
+    I("hat-whitetophat", "Ivory top hat", 0, "rare", {summon: true, base: "hat-tophat"}),
+    I("hat-voidhalo", "Void halo", 0, "divine", {summon: true, base: "hat-halo"}),
+    I("pet-blackcat", "Black cat", 0, "rare", {summon: true, base: "pet-cat"}),
+    I("pet-wolf", "Wolf", 0, "rare", {summon: true, base: "pet-dog"}),
+    I("pet-snowfox", "Snow fox", 0, "epic", {summon: true, base: "pet-fox"}),
+    I("pet-redpanda", "Red panda", 0, "epic", {summon: true, base: "pet-panda"}),
+    I("pet-icedragon", "Ice dragon", 0, "legendary", {summon: true, base: "pet-dragon"}),
+    I("pet-shadowdragon", "Shadow dragon", 0, "legendary", {summon: true, base: "pet-dragon"}),
+    I("pet-goldduck", "Golden duck", 0, "epic", {summon: true, base: "pet-duck"}),
+    I("pet-cosmicowl", "Cosmic owl", 0, "divine", {summon: true, base: "pet-owl"}),
+    I("frame-sakura", "Sakura grove", 0, "rare", {summon: true}),
+    I("frame-deepsea", "Deep sea", 0, "rare", {summon: true}),
+    I("frame-candyland", "Candyland", 0, "common", {summon: true}),
+    I("frame-sunsetbeach", "Sunset beach", 0, "epic", {summon: true}),
+    I("frame-rainbow", "Rainbow road", 0, "epic", {summon: true}),
+    I("frame-nebula", "Nebula", 0, "legendary", {summon: true}),
+    I("frame-thunder", "Thunderstorm", 0, "legendary", {summon: true}),
+    I("frame-heaven", "Heaven's gate", 0, "divine", {summon: true}),
+    I("theme-midnight", "Midnight", 0, "epic", {summon: true, sw: ["#0b1026", "#c9d4ff", "#7c8cff"]}),
+    I("theme-matcha", "Matcha", 0, "rare", {summon: true, sw: ["#1f2a14", "#e6f0c8", "#9cbf5a"]}),
+    I("theme-neon", "Neon", 0, "legendary", {summon: true, sw: ["#0a0614", "#f0e6ff", "#ff3df2"]}),
+
+    // the rarer Summon set: pal recolours a pet ([p1, p2, p3]) and hc a hat ([main, band]) on its base shape
+    I("colour-pearl", "Pearl", 0, "rare", {c: "#efe9dc", summon: true}),
+    I("colour-jade", "Jade", 0, "rare", {c: "#00a86b", summon: true}),
+    I("colour-bronze", "Bronze", 0, "rare", {c: "#b0753a", summon: true}),
+    I("colour-crimson", "Crimson", 0, "epic", {c: "#b3122e", summon: true}),
+    I("colour-ultraviolet", "Ultraviolet", 0, "epic", {c: "#7b2ff7", summon: true}),
+    I("colour-onyx", "Onyx", 0, "legendary", {c: "#24212c", summon: true}),
+    I("colour-aurora", "Aurora", 0, "legendary", {c: "#5fe3c0", summon: true}),
+    I("colour-hologram", "Hologram", 0, "legendary", {c: "#c6ecff", summon: true}),
+    I("colour-starlight", "Starlight", 0, "divine", {c: "#fff0b8", summon: true}),
+    I("colour-voidblack", "Void", 0, "divine", {c: "#0d0b16", summon: true}),
+    I("colour-singularity", "Singularity", 0, "secret", {c: "#3b0f5c", summon: true}),
+    I("colour-genesis", "Genesis", 0, "secret", {c: "#fffaf0", summon: true}),
+    I("pet-pinkfrog", "Pink frog", 0, "rare", {summon: true, base: "pet-frog", pal: ["#f49ac1", "#d9628f", "#2a2a2a"]}),
+    I("pet-arcticwolf", "Arctic wolf", 0, "epic", {summon: true, base: "pet-dog", pal: ["#eef2f6", "#b8c4cf", "#2a2a2a"]}),
+    I("pet-rubyduck", "Ruby duck", 0, "epic", {summon: true, base: "pet-duck", pal: ["#e0245e", "#a3123f", "#f5a623"]}),
+    I("pet-emperorpenguin", "Emperor penguin", 0, "epic", {summon: true, base: "pet-penguin", pal: ["#1f2a36", "#f2c230", "#f5a623"]}),
+    I("pet-ghostcat", "Ghost cat", 0, "epic", {summon: true, base: "pet-cat", pal: ["#e8ecff", "#b9c2ef"]}),
+    I("pet-rainbowunicorn", "Rainbow unicorn", 0, "legendary", {summon: true, base: "pet-unicorn", pal: ["#ffffff", "#a78bfa", "#60a5fa"]}),
+    I("pet-goldcat", "Golden cat", 0, "legendary", {summon: true, base: "pet-cat", pal: ["#f2c230", "#c98a0c"]}),
+    I("pet-firefox", "Fire fox", 0, "legendary", {summon: true, base: "pet-fox", pal: ["#ff4d1a", "#c22a00", "#ffd23f"]}),
+    I("pet-emeralddragon", "Emerald dragon", 0, "legendary", {summon: true, base: "pet-dragon", pal: ["#12b886", "#0b7a55", "#ffd84d"]}),
+    I("pet-snowowl", "Snowy owl", 0, "legendary", {summon: true, base: "pet-owl", pal: ["#f4f6fa", "#c9d2de", "#f5a623"]}),
+    I("pet-goldturtle", "Golden turtle", 0, "legendary", {summon: true, base: "pet-turtle", pal: ["#f2c230", "#8a5a06"]}),
+    I("pet-voiddragon", "Void dragon", 0, "divine", {summon: true, base: "pet-dragon", pal: ["#1a0f2e", "#090512", "#c06bff"]}),
+    I("pet-darkphoenix", "Dark phoenix", 0, "divine", {summon: true, base: "pet-phoenix", pal: ["#3a1460", "#7b2ff7", "#ff3df2"]}),
+    I("pet-shadowunicorn", "Shadow unicorn", 0, "divine", {summon: true, base: "pet-unicorn", pal: ["#2a2633", "#ff5fd0", "#f2c230"]}),
+    I("pet-icephoenix", "Ice phoenix", 0, "secret", {summon: true, base: "pet-phoenix", pal: ["#7fd3ff", "#c9f0ff", "#ffffff"]}),
+    I("pet-celestialdragon", "Celestial dragon", 0, "secret", {summon: true, base: "pet-dragon", pal: ["#f7f2ff", "#bfe6ff", "#ffd84d"]}),
+    I("hat-firewizard", "Fire wizard hat", 0, "epic", {summon: true, base: "hat-wizard", hc: ["#c22a00", "#ffd23f"]}),
+    I("hat-rubycrown", "Ruby crown", 0, "legendary", {summon: true, base: "hat-crown", hc: ["#c8102e", "#f2c230"]}),
+    I("hat-goldtophat", "Golden top hat", 0, "legendary", {summon: true, base: "hat-tophat", hc: ["#f2c230", "#1c1f24"]}),
+    I("hat-starwizard", "Starry wizard hat", 0, "legendary", {summon: true, base: "hat-wizard", hc: ["#0b1026", "#fff3c4"]}),
+    I("hat-diamondcrown", "Diamond crown", 0, "divine", {summon: true, base: "hat-crown", hc: ["#bff3f5", "#5fd3d6"]}),
+    I("hat-pinkdiamond", "Pink diamond", 0, "divine", {summon: true, base: "hat-diamond", hc: ["#ff6fa8", "#ffc2d8", "#d6336c"]}),
+    I("hat-voidcrown", "Void crown", 0, "secret", {summon: true, base: "hat-crown", hc: ["#160c26", "#b06bff"]}),
+    I("frame-lavaflow", "Lava flow", 0, "epic", {summon: true}),
+    I("frame-moonlit", "Moonlit lake", 0, "epic", {summon: true}),
+    I("frame-polarlights", "Northern lights", 0, "legendary", {summon: true}),
+    I("frame-cloudkingdom", "Cloud kingdom", 0, "legendary", {summon: true}),
+    I("frame-crystalcave", "Crystal cave", 0, "divine", {summon: true}),
+    I("frame-eventhorizon", "Event horizon", 0, "secret", {summon: true}),
+    // the Santa box (summon.js, limited to the festive season): its own set, never in the other boxes
+    I("colour-snowdrift", "Snowdrift", 0, "common", {c: "#f4f8ff", summon: true, santa: true, xmas: true}),
+    I("colour-hollyberry", "Holly berry", 0, "rare", {c: "#c4122f", summon: true, santa: true, xmas: true}),
+    I("colour-evergreen", "Evergreen", 0, "rare", {c: "#1f6b3a", summon: true, santa: true, xmas: true}),
+    I("colour-cinnamon", "Cinnamon", 0, "epic", {c: "#b8733a", summon: true, santa: true, xmas: true}),
+    I("colour-frostbite", "Frostbite", 0, "epic", {c: "#9fe8ff", summon: true, santa: true, xmas: true}),
+    I("colour-northstar", "North star", 0, "legendary", {c: "#fff2a8", summon: true, santa: true, xmas: true}),
+    I("colour-mistletoe", "Mistletoe", 0, "divine", {c: "#3fae5a", summon: true, santa: true, xmas: true}),
+    I("pet-gingercat", "Gingerbread cat", 0, "common", {base: "pet-cat", pal: ["#c98a4b", "#8a5a2e"], summon: true, santa: true, xmas: true}),
+    I("pet-reindeer", "Reindeer", 0, "rare", {base: "pet-dog", pal: ["#8a5a3b", "#5b3a22", "#c8282d"], summon: true, santa: true, xmas: true}),
+    I("pet-elfduck", "Elf duck", 0, "rare", {base: "pet-duck", pal: ["#2f9e4f", "#1f6b3a", "#c8282d"], summon: true, santa: true, xmas: true}),
+    I("pet-santapenguin", "Santa penguin", 0, "epic", {base: "pet-penguin", pal: ["#c8282d", "#f6f4ee", "#f2c230"], summon: true, santa: true, xmas: true}),
+    I("pet-frostdragon", "Frost dragon", 0, "legendary", {base: "pet-dragon", pal: ["#eef7ff", "#9fd8ff", "#c8282d"], summon: true, santa: true, xmas: true}),
+    I("pet-yulephoenix", "Yule phoenix", 0, "divine", {base: "pet-phoenix", pal: ["#c8102e", "#1f8a4c", "#ffd23f"], summon: true, santa: true, xmas: true}),
+    I("pet-northpoleunicorn", "North Pole unicorn", 0, "secret", {base: "pet-unicorn", pal: ["#ffffff", "#c8282d", "#2f9e4f"], summon: true, santa: true, xmas: true}),
+    I("hat-elfwizard", "Elf hat", 0, "rare", {base: "hat-wizard", hc: ["#2f9e4f", "#c8282d"], summon: true, santa: true, xmas: true}),
+    I("hat-hollycrown", "Holly crown", 0, "epic", {base: "hat-crown", hc: ["#1f6b3a", "#c8282d"], summon: true, santa: true, xmas: true}),
+    I("hat-frostsanta", "Frost Santa hat", 0, "epic", {base: "hat-santa", hc: ["#7fd3ff", "#ffffff"], summon: true, santa: true, xmas: true}),
+    I("hat-goldsanta", "Golden Santa hat", 0, "legendary", {base: "hat-santa", hc: ["#f2c230", "#fff6d8"], summon: true, santa: true, xmas: true}),
+    I("hat-midnightsanta", "Midnight Santa hat", 0, "secret", {base: "hat-santa", hc: ["#0b1026", "#fff3c4"], summon: true, santa: true, xmas: true}),
+    I("frame-giftwrap", "Gift wrap", 0, "common", {summon: true, santa: true, xmas: true}),
+    I("frame-fireplace", "Fireplace", 0, "rare", {summon: true, santa: true, xmas: true}),
+    I("frame-snowglobe", "Snow globe", 0, "legendary", {summon: true, santa: true, xmas: true}),
+    I("frame-northpole", "North Pole", 0, "divine", {summon: true, santa: true, xmas: true}),
   ];
   const byId = new Map(ITEMS.map(item => [item.id, item]));
   const KINDS = SLOTS.map(([kind]) => kind);
-  const FREE = ITEMS.filter(item => !item.cost && !item.unlock).map(item => item.id);
+  const FREE = ITEMS.filter(item => !item.cost && !item.unlock && !item.summon).map(item => item.id);
   const START = Object.fromEntries(KINDS.map(kind => [kind, ITEMS.find(item => item.kind === kind && FREE.includes(item.id)).id]));
 
   function read() {
@@ -200,7 +310,7 @@
     const item = byId.get(id);
     if (!item) return {ok: false, reason: "unknown"};
     if (read().owned.includes(id)) return {ok: false, reason: "owned"};
-    if (item.unlock) return {ok: false, reason: "locked"};
+    if (item.unlock || item.summon) return {ok: false, reason: "locked"};
     if (!window.FreshPoints) return {ok: false, reason: "storage"};
     let result;
     try {
@@ -218,6 +328,22 @@
     }
     if (result.ok) changed();
     return result;
+  }
+
+  // Give items inside one GIS Points transaction (Summon box prizes). Returns the ids that were new.
+  function grant(wallet, ids) {
+    const state = read(), fresh = [];
+    for (const id of [].concat(ids)) if (byId.has(id) && !state.owned.includes(id)) { state.owned.push(id); fresh.push(id); }
+    if (fresh.length) wallet.write(KEY, JSON.parse(save(state)));
+    return fresh;
+  }
+
+  // Mutations from Summon boxes (summon.js keeps them): the best one on anything worn makes the avatar glow
+  const AURAS = ["shiny", "frozen", "golden", "neon", "toxic", "festive", "rainbow", "electric", "inferno", "crystal", "galaxy", "shadow", "bloodmoon", "glitch", "celestial", "void", "eternal"];
+  function auraOf(worn) {
+    let m = {};
+    try { m = (JSON.parse(localStorage.getItem("fresh:summon:v1")) || {}).muts || {}; } catch {}
+    return Object.values(worn).reduce((best, id) => AURAS.indexOf(m[id]) > AURAS.indexOf(best) ? m[id] : best, "");
   }
 
   // Wear an owned item (or take it off by wearing the free one).
@@ -249,6 +375,7 @@
 
   // Head pieces are placed relative to the neck (0, -0.5, 0).
   const HATS = {
+    ...Object.fromEntries(ITEMS.filter(i => i.kind === "hat" && i.base).map(i => [i.id, () => HATS[i.base]()])),
     "hat-none": () => box("fa-stem", .6, 2, .6, 0, -9.9, 0) + box("fa-leaf", 3, .5, 1.6, 1.3, -10.9, 0, ";--rz:-22deg"),
     "hat-cap": () => box("fa-hat", 10.4, 2.6, 9.4, 0, -10.1, 0) + box("fa-hat fa-dark", 10.4, .6, 4.4, 0, -9.2, 6.4) + box("fa-hat fa-dark", 1.2, .6, 1.2, 0, -11.6, 0),
     "hat-beanie": () => box("fa-hat", 10.6, 4, 9.6, 0, -10.5, 0) + box("fa-hat fa-band", 10.8, 1.4, 9.8, 0, -9.1, 0) + box("fa-pom", 2.4, 2.4, 2.4, 0, -13.7, 0),
@@ -319,6 +446,7 @@
   // Pets stand on the ground beside the avatar; pieces are placed relative to their spot (8.8, 0, 0.6).
   const eyes = (y, z, gap, size = .55) => flat("fa-peyes", 0, y, z, "").replace('style="', `style="--g:${gap};--s:${size};`);
   const PETS = {
+    ...Object.fromEntries(ITEMS.filter(i => i.kind === "pet" && i.base).map(i => [i.id, () => PETS[i.base]()])),
     "pet-bunny": () => box("fa-p1", 2.8, 2.6, 3.2, 0, 7.6, 0) + box("fa-p1", 2.6, 2.4, 2.4, 0, 5.4, 1) +
       mirror(s => box("fa-p1 fa-ear", .7, 2.4, .5, s * .6, 3.1, 1)) + box("fa-p2", 1, 1, 1, 0, 7.4, -2) + eyes(5.3, 2.22, 1.3),
     "pet-cat": () => box("fa-p1", 3, 2.4, 4, 0, 7.7, 0) + box("fa-p1", 2.8, 2.4, 2.4, 0, 5.6, 1.8) +
@@ -382,7 +510,14 @@
       // no backdrop: the frame slot is what paints the tile, so it must not be set at all
       host.dataset[kind] = kind === "frame" && !backdrop ? "frame-none" : worn[kind];
     }
+    // a recolour with its own palette (pal, hc) is its base shape in those colours
+    const petItem = byId.get(worn.pet), hatItem = byId.get(worn.hat);
+    ["--p1", "--p2", "--p3"].forEach((v, i) => petItem && petItem.pal && petItem.pal[i] ? host.style.setProperty(v, petItem.pal[i]) : host.style.setProperty(v, ""));
+    if (hatItem && hatItem.hc) host.dataset.hatC = ""; else delete host.dataset.hatC;
+    ["--hc1", "--hc2", "--hc3"].forEach((v, i) => hatItem && hatItem.hc && hatItem.hc[i] ? host.style.setProperty(v, hatItem.hc[i]) : host.style.setProperty(v, ""));
     host.style.setProperty("--fa-c", colour.c);
+    const aura = options.aura !== undefined ? options.aura : auraOf(worn);
+    if (aura) host.dataset.aura = aura; else delete host.dataset.aura;
     host.setAttribute("role", "img");
     host.setAttribute("aria-label", options.label || describe(worn));
     const head = box("fa-head", 10, 9, 9, 0, -4.5, 0) +
@@ -465,7 +600,7 @@
     if (document.querySelector("link[data-fresh-avatar-css]")) return;
     const link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = new URL("fresh-avatar.css?v=5", home).href;
+    link.href = new URL("fresh-avatar.css?v=9", home).href;
     link.dataset.freshAvatarCss = "";
     document.head.append(link);
   }
@@ -478,7 +613,7 @@
 
   window.FreshShop = {
     key: KEY, changeEvent: EVENT, items: ITEMS, slots: SLOTS, kinds: KINDS, rarities: RARITIES, start: START,
-    item: id => byId.get(id), read, buy, equip, avatar, cheer, mountAll,
+    item: id => byId.get(id), read, buy, equip, grant, avatar, cheer, mountAll, auras: AURAS,
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountAll, {once: true});
   else mountAll();

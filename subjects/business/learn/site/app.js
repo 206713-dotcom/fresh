@@ -27,41 +27,46 @@
   const TOOLS = [['#practice', 'Paper 1 practice', '6,000 short-answer cases, marked here on your device by the local AI.'], ['#practice/p2', 'Paper 2 case studies', '3,000 full case studies with the longer analyse and evaluate questions, marked here.'], ['#tool/mocks', 'Mock exams', 'Timed Paper 1 and Paper 2 mocks.'], ['#tool/marker', 'AI marker', 'Paste any answer and get it marked against the Cambridge rules.'], ['#tool/checklist', 'Checklist', 'Rate every syllabus point and see what to revise next.'], ['#tool/boss', 'Boss battle', 'A revision game that uses the question bank.'], ['#tool/progress', 'Your progress', 'Saved answers, mock results and checklist ratings.'], ['#pastpapers', 'Verified past papers', 'Real Cambridge questions, mark schemes and links to the original PDFs.'], ['#diagnostic', 'Diagnostic test', '20-question placement test across all six sections. Shows your score, where to start, and your three weakest topics.']];
 
   /* ---------- which content belongs to which lesson ----------
-     The lessons, revision summaries, compare notes and syllabus points use the 2027 syllabus numbering. The
-     one-page sheets, concept videos, glossary and Sections 1–3 and 6 of the question bank use the earlier
-     numbering, so each lesson lists the topics it covers in that numbering too. */
-  const OLD = { '1.1': ['1.1', '1.2'], '1.2': ['1.3'], '1.3': ['1.4'], '1.4': ['1.5'], '2.1': ['2.3'], '2.2': ['2.2'], '2.3': ['2.4'], '2.4': ['2.1'], '3.1': ['3.1'], '3.2': ['3.2'], '3.3': ['3.3'], '3.4': ['3.4'], '4.1': ['4.1'], '4.2': [], '4.3': ['4.2'], '4.4': ['4.3', '4.4'], '5.1': ['5.1'], '5.2': ['5.2'], '5.3': ['5.3'], '5.4': ['5.4', '5.5'], '6.1': ['6.1'], '6.2': ['6.3'], '6.3': ['6.2'], '6.4': ['6.2'] };
-  const SHEET = Object.assign({}, OLD, { '3.3': ['3.3', '3.4', '3.5', '3.6'], '3.4': ['3.7'] });
-  /* The printable chapter-sheets tool lists blocks by their old code. Map each
-     old code to the lesson that owns it now, so that tool can label a page with
-     the 2027 number the rest of the site shows. First lesson wins where two
-     lessons share a code (old 6.2 is used by lessons 6.3 and 6.4). */
-  const SHEET_LESSON = {};
-  Object.keys(SHEET).forEach(k => SHEET[k].forEach(c => { if (!SHEET_LESSON[c]) SHEET_LESSON[c] = k; }));
-  window.BizSheetLesson = SHEET_LESSON;
-  const MCQ_NEW = { '4.1': ['4.1'], '4.2': ['4.2', '4.3'], '4.3': ['4.4'], '4.4': ['4.5', '4.6'], '5.1': ['5.1'], '5.2': ['5.2'], '5.3': ['5.3'], '5.4': ['5.4', '5.5'] };
-  const topic2 = c => c.split('.').slice(0, 2).join('.');
+     Every content record now carries its 0264 code; a lesson owns the records
+     whose code matches one of its syllabusCodes (an exact code wins over a
+     parent prefix). */
 
   let D = null, SECS = [], LESSONS = [], BY = {}, TOP = {}, GL = new Map(), GLID = {}, VIDEOS = null;
+  /* Which lesson owns a 0264 code: an exact syllabus code wins, otherwise the
+     longest matching parent code does. */
+  const codeOwner = code => {
+    const s = String(code || '');
+    const exact = LESSONS.find(L => (L.codes || []).includes(s));
+    if (exact) return exact.id;
+    let best = null;
+    for (const L of LESSONS) for (const c of (L.codes || [])) {
+      if (s.startsWith(c + '.') && (!best || c.length > best.c.length)) best = { id: L.id, c };
+    }
+    return best && best.id;
+  };
   function build(d) {
     D = d;
     d.glossary.forEach(g => { GLID[g.id] = g; const k = g.term.toLowerCase(); GL.set(k, g); GL.set(k.replace(/\s*\(.*\)$/, ''), g); });
     SECS = Object.values(d.lessons).map((s, i) => ({ i, n: s.code, title: s.title, short: s.shortTitle, desc: s.description, hash: 's' + s.code, lessons: [] }));
     Object.values(d.lessons).forEach((s, i) => s.lessons.forEach(l => {
       const T = SECS[i], codes2 = l.syllabusCodes.filter(c => c.split('.').length === 2), sub3 = l.syllabusCodes.filter(c => c.split('.').length === 3);
-      const L = { id: 'l' + l.id.replace('.', '-'), num: l.id, raw: l, sec: T, title: l.title, mins: l.minutes, codes: l.syllabusCodes, old: OLD[l.id] || [] };
-      L.sheets = d.sheets.flatMap(sh => sh.blocks).filter(b => (SHEET[l.id] || []).includes(b.code));
-      L.rev = d.rev.filter(r => codes2.includes(r.topic));
-      L.cmp = d.cmp.filter(c => codes2.includes(c.topic));
-      L.syl = d.syl.filter(p => codes2.includes(p.topicCode) || sub3.includes(p.subtopicCode));
-      L.cards = d.glossary.filter(g => L.old.includes(String(g.syllabusRef || '').split(' ')[0]));
-      const used = l.concepts.flatMap(c => [...String(c.text).matchAll(/\[\[(.+?)\]\]/g)].map(m => findTerm(m[1]))).filter(g => g && !L.cards.includes(g));
-      L.cards = [...new Set([...L.cards, ...used])];
-      L.mcqCodes = MCQ_NEW[l.id] || L.old;
+      const L = { id: 'l' + l.id.replace('.', '-'), num: l.id, raw: l, sec: T, title: l.title, mins: l.minutes, codes: l.syllabusCodes };
       L.blurb = l.objective;
       T.lessons.push(L); LESSONS.push(L); BY[L.id] = L;
     }));
     SECS.forEach(T => TOP[T.hash] = T);
+    const allSheets = d.sheets.flatMap(sh => sh.blocks);
+    LESSONS.forEach(L => {
+      const l = L.raw, codes2 = l.syllabusCodes.filter(c => c.split('.').length === 2), sub3 = l.syllabusCodes.filter(c => c.split('.').length === 3);
+      L.sheets = allSheets.filter(b => codeOwner(b.code) === L.id);
+      L.rev = d.rev.filter(r => codes2.includes(r.topic));
+      L.cmp = d.cmp.filter(c => codes2.includes(c.topic));
+      L.syl = d.syl.filter(p => codes2.includes(p.topicCode) || sub3.includes(p.subtopicCode));
+      L.cards = d.glossary.filter(g => codeOwner(String(g.syllabusRef || '').split(' ')[0]) === L.id);
+      const used = l.concepts.flatMap(c => [...String(c.text).matchAll(/\[\[(.+?)\]\]/g)].map(m => findTerm(m[1]))).filter(g => g && !L.cards.includes(g));
+      L.cards = [...new Set([...L.cards, ...used])];
+      L.mcqCodes = l.syllabusCodes;
+    });
   }
   const getJSON = f => fetch(DATA + f + '?v=biz-T3').then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
   const toVideo = (v, syl) => ({ id: v.video_id, code: v.chapter_code, unit: v.unit_number || +String(v.video_id).replace(/^VID_U(\d).*/, '$1'), title: v.video_title, chapter: v.chapter_title, secs: v.target_duration_sec, scenes: (v.scenes || []).map(s => s.on_screen_title).filter(Boolean), goals: v.learning_objectives || [], syl: !!syl });
@@ -93,7 +98,7 @@
     set('#hmVideoCount', (Models.count + V.length).toLocaleString('en-GB'));
   }).catch(() => { });
   const watch = v => `#films`;
-  const lessonVideos = (V, L) => V.filter(v => (L.old.includes(v.code) || L.old.some(c => String(v.code).startsWith(c + '.'))) && String(v.unit) === L.sec.n);
+  const lessonVideos = (V, L) => V.filter(v => codeOwner(v.code) === L.id);
 
   /* ---------- the question bank: one section file at a time, only when needed ---------- */
   const QB = {};
@@ -181,7 +186,7 @@
   const LAB = [['breakEven', 'Break-even', 'l4-3'], ['cashFlow', 'Cash flow', 'l5-2'], ['addedValue', 'Added value', 'l1-1'], ['plc', 'Product life cycle', 'l3-3'], ['income', 'Income statement', 'l5-3'], ['ratios', 'Ratios', 'l5-4'], ['scale', 'Economies of scale', 'l4-3'], ['cycle', 'Business cycle', 'l6-1'], ['exchange', 'Exchange rates', 'l6-2']];
   let homeBuilt = false, labAt = 0, hmQ = null, sheetAt = 0;
   function labMount() { const host = $('#hmFig'); if (!host) return; const [name, , lid] = LAB[labAt], L = BY[lid]; host.innerHTML = '<div></div>'; Models.mount(name, host.firstChild); $('#hmFigLink').innerHTML = L ? `This model lives in <a href="#${L.id}">${L.num} · ${esc(L.title)}</a>, with the notes that explain it.` : ''; $$('#hmLabTabs button').forEach((b, i) => b.classList.toggle('is-on', i === labAt)); }
-  function sheetMount() { const host = $('#hmSheet'); if (!host) return; const all = LESSONS.flatMap(L => L.sheets.map(b => [b, L])); const [b, L] = all[sheetAt % all.length]; host.innerHTML = window.Sheets.block(b, L.num); $('#hmSheetLink').innerHTML = `From <a href="#${L.id}">${L.num} · ${esc(L.title)}</a>`; }
+  function sheetMount() { const host = $('#hmSheet'); if (!host) return; const all = LESSONS.flatMap(L => L.sheets.map(b => [b, L])); const [b, L] = all[sheetAt % all.length]; host.innerHTML = window.Sheets.block(b, b.code); $('#hmSheetLink').innerHTML = `From <a href="#${L.id}">${L.num} · ${esc(L.title)}</a>`; }
   async function hmQuestion() {
     const box = $('#hmQ'); if (!box) return; box.innerHTML = '<p class="def-wait">Finding a question…</p>';
     try { const n = 1 + (Math.random() * 6 | 0), Q = mFilter(await loadSection(n)), q = Q[Math.random() * Q.length | 0]; hmQ = q;
@@ -311,7 +316,7 @@
       <div id="lessonFilms"></div>${Models.list(L.id).map(m => `<div class="fig" data-fig="${m}"></div>`).join('')}
       <div class="notes">
         ${l.concepts.map(c => `${H(c.lead)}<p>${rich(c.text)}</p>${c.note ? `<div class="call key"><span class="lbl">Remember</span>${esc(c.note)}</div>` : ''}`).join('')}
-        ${L.sheets.length ? `${H('On one page')}<div class="sheets">${L.sheets.map(b => window.Sheets.block(b, L.num)).join('')}</div>` : ''}
+        ${L.sheets.length ? `${H('On one page')}<div class="sheets">${L.sheets.map(b => window.Sheets.block(b, b.code)).join('')}</div>` : ''}
         ${L.rev.length ? `${H('Key points')}${L.rev.map(r => `<p class="sub-codes">${esc(r.topic)} · ${esc(r.title)}</p><div class="kp-grid">${r.points.map((p, i) => `<div class="kp"><b>${i + 1}</b><span>${esc(p)}</span></div>`).join('')}</div>`).join('')}` : ''}
         ${L.cmp.length ? `${H('Weigh it up')}<p>Exam answers that analyse and evaluate need both sides. Open any method to see its purpose, advantages and disadvantages.</p><div class="cmp-list">${L.cmp.map(cmpHtml).join('')}</div>` : ''}
         <div id="word-drop-container"></div>

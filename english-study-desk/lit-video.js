@@ -553,7 +553,7 @@ const LitVideo = (() => {
 
   function hub() {
     return `<header class="page-head vl-head"><p class="kicker">Watch · one video for every chapter and scene</p>
-      <p>Work through the novel and the play in order. Every video tells the story with illustrated scenes, then gives you the key points, a quotation to learn, questions to pause and think about, and an exam tip. Mark each one done as you go.</p></header>
+      <p>Work through the novel and the play in order. Each Hullabaloo chapter has a teacher talking you through it on the board (the illustrated story version is one tap away); the play's videos tell the story with illustrated scenes. All of them give you the key points, a quotation to learn, questions to pause and think about, and an exam tip. Mark each one done as you go.</p></header>
       ${TEXTS.filter(id => setTextGuides[id]).map(id => `<section class="vl-text"><h2><small>${bookName(id)}</small>${esc(setTextGuides[id].title)}</h2><p class="vl-text-more"><a href="#texts/${id}">Characters, themes and essays →</a></p>${heroView(id)}${pathView(id)}</section>`).join("")}`;
   }
 
@@ -592,9 +592,23 @@ const LitVideo = (() => {
     const box = document.querySelector("#page .vl-main");
     if (!box || location.hash.split("/")[1] !== id || Number(location.hash.split("/")[2]) !== n) return;
     if (current) current.stop();
-    current = player(box, v);
+    // Hullabaloo's chapters play the teacher's lesson film (course/films/hbc.json, the poetry films' tone);
+    // the illustrated story video stays one tap away as the Story version
+    const film = id === "hullabaloo" && typeof LitFilm === "object" ? await fetch("course/films/hbc.json?v=3").then(r => r.ok ? r.json() : null).then(d => d?.films?.["hbc-" + n], () => null) : null;
+    if (!box.isConnected) return;
+    const side = document.querySelector("#page .vl-side");
+    if (film) {
+      const story = () => { if (current) current.stop(); current = player(box, v); side.classList.remove("is-film"); if (meta) meta.textContent = was; };
+      const stop = LitFilm.mount(box, { id: "film-hbc-" + n, title: v.label + " · " + (setTextGuides[id].entries[n - 1]?.[1] || ""), sub: setTextGuides[id].title, kicker: "Hullabaloo", scenes: film.scenes });
+      current = { stop: () => { if (typeof stop === "function") stop(); }, play() {}, seek() {} };
+      side.classList.add("is-film");
+      const meta = document.querySelector("#page .vl-meta"), was = meta?.textContent;
+      if (meta) meta.textContent = "Lesson film · the teacher talks you through the chapter · " + v.questions + " questions after it";
+      side.insertAdjacentHTML("afterbegin", `<p class="vl-filmnote">A teacher talks you through the chapter. <button type="button" class="vl-story">Story version</button> tells it with the illustrated scenes instead.</p>`);
+      side.querySelector(".vl-story").addEventListener("click", e => { e.target.closest(".vl-filmnote").remove(); story(); });
+    } else current = player(box, v);
     const btns = [...document.querySelectorAll("#page .vl-side [data-ch]")];
-    btns.forEach(b => b.addEventListener("click", () => { current.seek(v.chapters[+b.dataset.ch].t0); box.scrollIntoView({behavior: "smooth", block: "start"}); }));
+    btns.forEach(b => b.addEventListener("click", () => { if (side.classList.contains("is-film")) return; current.seek(v.chapters[+b.dataset.ch].t0); box.scrollIntoView({behavior: "smooth", block: "start"}); }));
     box.addEventListener("vl-chapter", e => btns.forEach((b, k) => b.classList.toggle("is-on", k === e.detail)));
     const doneB = document.querySelector("#page [data-done]");
     const paint = () => { const done = setTextPathStore.read(id).done[v.key]; doneB.className = (done ? "secondary" : "primary") + " vl-done"; doneB.textContent = done ? "Done ✓" : "Mark " + unitName(id) + " done"; };

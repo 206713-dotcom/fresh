@@ -36,6 +36,33 @@
   // a day's sessions in the order of their slots
   const inOrder = (xs, at) => xs.slice().sort((a, b) => (at[a.id] ?? 1e9) - (at[b.id] ?? 1e9));
 
-  const api = { FIRST, LAST, STEP, SLOTS, isSlot, clock, say, times, place, inOrder };
+  /* How much time each topic gets, in sessions. The subject's rating sets it (1 Confident: half, 2 Getting there: one,
+     3 Need work: two), the topic's own rating doubles it (1 stuck) or halves it (2 nearly there; 0 is not
+     rated), and the subject's size evens subjects out: a long topic list (n topics) gets a little less per topic and a
+     short one a little more, so subjects rated the same get about the same time. Topics rated the same in a subject
+     always get the same time. */
+  const BASE = { 1: 0.5, 2: 1, 3: 2 }, BY_STATE = [1, 2, 0.5];
+  const scale = (n) => Math.min(1.6, Math.max(0.6, Math.sqrt(18 / Math.max(1, +n || 18))));
+  const per = (pri, state, n) => (BASE[pri] || 1) * (BY_STATE[state] ?? 1) * scale(n);
+  // a subject's topic sessions, in order. items: [{ id, state, had }] (had: sessions it already has). A topic gets its
+  // whole sessions to itself (the first to learn, the rest 'more'), and what is left over is a share of a session with
+  // other topics (up to four together): a first look if it had none of its own, a second look if it had.
+  function topicPlan(pri, items, n) {
+    const learn = [], more = [], g = { learn: { t: [], u: 0 }, more: { t: [], u: 0 } };
+    const flush = (k) => { if (g[k].t.length) (k === 'learn' ? learn : more).push(g[k].t); g[k] = { t: [], u: 0 }; };
+    for (const x of items || []) {
+      const u = Math.max(0, per(pri, x.state, n) - (+x.had || 0)), whole = Math.floor(u + 0.25), part = u - whole;   // three quarters of a session or more is a whole one
+      if (whole) { learn.push([x.id]); for (let i = 1; i < whole; i++) more.push([x.id]); }
+      if (part < 0.1) continue;
+      const k = whole ? 'more' : 'learn';
+      g[k].t.push(x.id); g[k].u += part;
+      if (g[k].u >= 0.999 || g[k].t.length >= 4) flush(k);
+    }
+    flush('learn'); flush('more');
+    return { learn, more };
+  }
+  const topicSessions = (pri, items, n) => { const p = topicPlan(pri, items, n); return p.learn.length + p.more.length; };
+
+  const api = { FIRST, LAST, STEP, SLOTS, isSlot, clock, say, times, place, inOrder, per, topicPlan, topicSessions };
   if (typeof module !== 'undefined') module.exports = api; else window.FreshSlots = api;
 })();
