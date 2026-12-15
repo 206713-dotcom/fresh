@@ -75,6 +75,8 @@
     () => arr(obj(read('fresh:igcse-cs:guided:v1')).redo).map(r => ({ sub: 'computer-science', text: '', topic: pretty(String(r.id || '').split(':')[1]), at: 0, href: 'subjects/igcse-cs/#/guided' })),
     // English: the Mistake notebook (notes the student keeps)
     () => arr(read('fresh-english-0500:mistakes')).filter(m => m && !m.resolved).map(m => ({ sub: 'first-language-english', text: plain(m.excerpt || m.next || m.feedback), topic: m.skill || '', at: 0, href: 'subjects/english-language.html#notebook' })),
+    // Literature: every multiple-choice question still wrong (english-study-desk/mistakes.js)
+    () => Object.values(obj(read('english-study-desk:mistakes'))).filter(m => m && m.q).map(m => ({ sub: 'literature-in-english', text: plain(m.q), topic: m.where || '', at: +m.at || 0, href: 'english-study-desk/index.html#mistakes' })),
     // History: quiz questions still wrong (a right answer deletes one)
     () => Object.values(obj(obj(read('fresh.history.0470.v1')).quizMistakes)).map(m => ({ sub: 'history', text: plain(m && m.question), topic: '', at: 0, href: 'subjects/history.html#history-quiz/missed' })),
     // Design & Technology: multiple choice questions whose last answer was wrong

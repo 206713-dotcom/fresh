@@ -208,7 +208,7 @@
     if (mFilter && !subs.includes(mFilter)) mFilter = '';
     const shown = MIS.filter(m => !mFilter || m.sub === mFilter).sort((a, b) => (b.at || 0) - (a.at || 0));
     const cap = mAll ? shown.length : 40;
-    if (!MIS.length) return `<section class="db-card"><h2>Mistakes</h2><p class="db-empty db-all-clear"><b>Nothing to fix.</b> Questions you get wrong on Fresh's subject sites show up here until you get them right.</p><p class="db-note">Kept by Mathematics, Physics, Chemistry, Biology, Computer Science, English, History, Design &amp; Technology, Music, Economics, Business, SAT, GCSE PE and Beyond.</p></section>`;
+    if (!MIS.length) return `<section class="db-card"><h2>Mistakes</h2><p class="db-empty db-all-clear"><b>Nothing to fix.</b> Questions you get wrong on Fresh's subject sites show up here until you get them right.</p><p class="db-note">Kept by Mathematics, Physics, Chemistry, Biology, Computer Science, English, Literature, History, Design &amp; Technology, Music, Economics, Business, SAT, GCSE PE and Beyond.</p></section>`;
     const groups = mFilter ? [mFilter] : subs;
     return `<section class="db-card db-mis" aria-labelledby="db-mis-h">
       <div class="db-card-top"><h2 id="db-mis-h">${fmtNum(MIS.length)} questions to get right</h2><span class="db-note">Answer one right on its site and it leaves this list.</span></div>

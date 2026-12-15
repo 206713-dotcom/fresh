@@ -444,3 +444,36 @@ body[data-edition="literature"] .fresh-ink-footer button:not(.fresh-ink-swatches
 }
 body[data-edition="literature"] .fresh-ink-footer button:not(.fresh-ink-swatches button):hover { border-color: var(--gallery-accent); color: var(--gallery-accent); }
 body[data-edition="literature"] .fresh-ink-footer button[aria-pressed="true"]:not(.fresh-ink-swatches button) { background: var(--gallery-action); border-color: var(--gallery-action); color: var(--gallery-action-ink, #fff); outline: 0; }
+
+/* phones: the exam-year picker wraps instead of pushing the Exam guide off the side of the screen */
+@media (max-width: 560px) {
+  .exam-choice, #page .exam-choice { white-space: normal; max-width: 100%; flex-wrap: wrap; }
+  .exam-choice select, #page .exam-choice select { width: auto; max-width: 100%; min-width: 0; }
+}
+
+/* Mistakes to fix (mistakes.js): every question still wrong, tried again in place */
+.lit-mis-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; max-width: 900px; margin-bottom: 1rem; }
+.lit-mis-count { margin: 0; color: var(--muted); }
+.lit-mis-count b { font: 600 1.6rem/1 var(--gallery-display, inherit); color: var(--gallery-accent); margin-right: .2rem; }
+.lit-mis-filter { display: flex; flex-wrap: wrap; gap: .4rem; }
+.lit-mis-filter button { min-height: 38px; padding: 0 .85rem; border-radius: 999px; font-size: .88rem; font-weight: 700; }
+.lit-mis-filter button span { opacity: .7; margin-left: .2rem; }
+.lit-mis-filter button[aria-pressed="true"] { background: var(--gallery-accent, #174e91); border-color: var(--gallery-accent, #174e91); color: #fff; }
+.lit-mis-list { display: grid; gap: .8rem; max-width: 900px; margin: 0; padding: 0; list-style: none; }
+.lit-mis { margin: 0; transition: opacity .3s ease; }
+.lit-mis.is-cleared { opacity: .55; }
+.lit-mis-meta { margin: 0 0 .5rem; color: var(--muted); font-size: .86rem; }
+.lit-mis-meta a { font-weight: 700; }
+.lit-mis fieldset { margin: 0; border: 0; padding: 0; }
+.lit-mis legend { padding: 0; margin-bottom: .6rem; font-weight: 700; line-height: 1.45; }
+.lit-mis-options { display: grid; gap: .45rem; }
+.lit-mis-option { width: 100%; min-height: 44px; padding: .6rem .85rem; border: 1px solid var(--line); border-radius: 10px; background: var(--paper, #fff); color: var(--ink); text-align: left; line-height: 1.4; }
+.lit-mis-option:hover:not(:disabled) { border-color: var(--blue, #2668be); }
+.lit-mis-option:disabled { cursor: default; }
+.lit-mis-option[data-result="correct"] { border-color: var(--gallery-correct, #16935a); background: var(--gallery-correct-bg, #e3f6ec); border-inline-start-width: 4px; font-weight: 700; }
+.lit-mis-option[data-result="incorrect"] { border-color: var(--gallery-missed, #cf4338); background: var(--gallery-missed-bg, #fdeceb); border-inline-start-width: 4px; }
+.lit-mis-hint { margin: .6rem 0 0; color: var(--muted); font-size: .88rem; }
+.lit-mis-out:empty { display: none; }
+.lit-mis-out { margin-top: .6rem; padding: .7rem .9rem; border-radius: 10px; background: var(--gallery-correct-bg, #eaf2fe); line-height: 1.5; }
+.lit-mis-out button { margin-top: .5rem; }
+.lit-mis-empty { max-width: 900px; }

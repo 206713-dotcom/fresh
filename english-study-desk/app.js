@@ -13,7 +13,7 @@ const icon = name => '<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[name]+
 const $ = selector => document.querySelector(selector);
 document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = icon(el.dataset.icon));
 
-const titles = {home:"Home",syllabus:"Exam guide",skills:"Skills",texts:"Set texts",lessons:"Lessons & study guides",practice:"Practice exercises",quotes:"Quote and line practice",mcq:"Multiple-choice practice",anthology:"Songs of Ourselves",poem:"Line by line",timed:"Writing practice",writing:"Writing help & samples",reference:"Essay reference",strategies:"Exam strategies",resources:"Resources & downloads",about:"About & contact",progress:"My progress",videos:"Video lessons",video:"Video lesson"};
+const titles = {home:"Home",syllabus:"Exam guide",skills:"Skills",texts:"Set texts",lessons:"Lessons & study guides",practice:"Practice exercises",quotes:"Quote and line practice",mcq:"Multiple-choice practice",anthology:"Songs of Ourselves",poem:"Line by line",timed:"Writing practice",writing:"Writing help & samples",reference:"Essay reference",strategies:"Exam strategies",resources:"Resources & downloads",about:"About & contact",progress:"My progress",mistakes:"Mistakes to fix",videos:"Video lessons",video:"Video lesson"};
 const key = "english-study-desk-v1";
 let saved = {lessons:[],scores:{},large:false,activity:{},examYear:2027};
 try { saved = {...saved,...JSON.parse(localStorage.getItem(key))}; } catch {}
@@ -146,6 +146,8 @@ function wireLessonCheck(id) {
     const item = items[at];
     const pick = Number(button.dataset.option);
     if (pick === item.answer) right++;
+    const les = lesson(id);
+    if (window.LitMistakes) LitMistakes.record({src:"lesson/"+id, where:"Lesson · "+(les ? les[2] : id), href:"#lesson/"+id, q:item.q, options:item.options, answer:item.answer, chosen:pick, why:item.why});
     host.querySelectorAll(".lesson-check-option").forEach((option,i)=>{
       option.disabled = true;
       if (i === item.answer) option.dataset.result = "correct";
@@ -198,7 +200,8 @@ function progress() {
   const quizzed = studied.filter(p=>mine[p.key].out);
   const average = quizzed.length ? Math.round(100*quizzed.reduce((sum,p)=>sum+mine[p.key].best/mine[p.key].out,0)/quizzed.length) : null;
   const stat = (value,label,href) => '<a class="review-stat" href="'+href+'"><b>'+value+'</b><span>'+label+'</span></a>';
-  const stats = '<div class="review-stats">'+stat(count+"/"+lessons.length,"lessons done","#lessons")+stat(studied.length+"/"+poems.length,"poems studied","#anthology")+
+  const toFix = window.LitMistakes ? LitMistakes.count() : 0;
+  const stats = '<div class="review-stats">'+stat(toFix,toFix===1?"mistake to fix":"mistakes to fix","#mistakes")+stat(count+"/"+lessons.length,"lessons done","#lessons")+stat(studied.length+"/"+poems.length,"poems studied","#anthology")+
     stat(quizzed.length,"poem quizzes taken","#anthology")+stat(average===null?"–":average+"%","average best poem quiz","#anthology")+'</div>';
   return stats+practicePanel+revisionPanel+recallPanel+poemPanel+panel("Lesson progress",'<p>'+count+' of '+lessons.length+' lessons completed.</p><progress aria-label="Completed lessons" max="'+lessons.length+'" value="'+count+'"></progress>'+ (count?list(saved.lessons.map(id=>lesson(id)).filter(Boolean).map(l=>link("#lesson/"+l[1],l[2]))):'<p><a href="#lessons">Choose a lesson to get started</a>.</p>'))+
     panel("Best quiz scores",list(categories.map(c=>link("#practice/"+c.id,c.title)+" · "+(saved.scores[c.id]===undefined?"Awaiting first attempt":saved.scores[c.id]+" / "+quizzes[c.id].length)))+'<p>'+(storageFailed?"Browser storage is unavailable. Progress will last for this session.":"Progress and study activity are stored in this browser.")+'</p><p>Lessons opened: '+(saved.activity.lessonViews||0)+' · Quizzes submitted: '+(saved.activity.quizSubmissions||0)+'</p>');
@@ -229,7 +232,8 @@ const descriptions = {
   strategies:"Make a revision plan and practise the decisions you will face under exam conditions.",
   resources:"Find official exam materials and print study resources for offline revision.",
   about:"English Study Desk is an independent revision site for students, teachers and families.",
-  progress:"Review your completed lessons and best quiz scores on this device."
+  progress:"Review your completed lessons and best quiz scores on this device.",
+  mistakes:"Every multiple-choice question you got wrong, in the quizzes, lesson checks and poem quizzes. Get one right and it leaves the list."
 };
 const views = {
   syllabus,
@@ -256,6 +260,7 @@ const views = {
   ])+'<p>'+download("revision-timetable.csv","Download the revision timetable")+'</p>'),
   resources,
   progress,
+  mistakes:() => '<div class="lit-mis-host"></div>',
   about:() => panel("About the study desk",'<p>English Study Desk was created as an independent, self-paced resource for Literature in English (0475). Cambridge International provides the official syllabus, specimen papers and mark schemes linked here.</p>')+panel("Share feedback",'<p>Prepare a feedback draft to share with a teacher or the person who gave you this site link.</p><p>Questions, ideas or a mistake to report? '+link("https://docs.google.com/forms/d/e/1FAIpQLSf57McBEJnYkM99qsrUHeWS54umPlMcRUQtXr7GAxyG388Tew/viewform","Send feedback with the Literature in English contact form")+'</p><p>'+link("https://www.youtube.com/@CambridgeInt","Cambridge International on YouTube")+'</p>')
 };
 
@@ -334,6 +339,7 @@ function render() {
     wireSetTextCoverage(sub);
   }
   if (route==="syllabus" || route==="anthology" || route==="texts") $("#page .exam-year").onchange = updateExamYear;
+  if (route==="mistakes" && window.LitMistakes) LitMistakes.wire($("#page"));
   if (route==="progress") $("#next-improvement").textContent = saved.improvement || "Save an improvement after reviewing a response.";
 }
 async function wireQuiz(category,questions = quizzes[category]) {
@@ -349,6 +355,10 @@ async function wireQuiz(category,questions = quizzes[category]) {
       const answer = answers.get("q"+i);
       const right = answer !== null && Number(answer) === correct;
       score += Number(right);
+      if (answer !== null && window.LitMistakes) {
+        const recall = category.startsWith("recall/"), topic = recall ? recallTopics[category.slice(7)] : null, cat = recall ? null : categories.find(c => c.id === category);
+        LitMistakes.record({src:category, where:(recall ? topic && topic.title : cat && cat.title)+" quiz", href:recall ? "#mcq/"+category.slice(7) : "#practice/"+category, q:questions[i][0], options:questions[i][1], answer:correct, chosen:Number(answer), why:explanation});
+      }
       const response = $("#feedback-"+i);
       response.dataset.result = right ? "correct" : "incorrect";
       response.textContent = (right ? "Correct. " : "Incorrect. Correct answer: "+options[correct]+" — ") + explanation;

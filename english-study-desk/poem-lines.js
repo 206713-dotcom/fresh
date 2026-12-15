@@ -356,6 +356,10 @@ async function wirePoemPractice(key, section) {
     const item = set[position];
     const picked = item.options[Number(choice.dataset.option)];
     if (picked.right) score++;
+    if (window.LitMistakes) {
+      const [setId, n] = key.split("/"), poem = typeof anthologySets === "object" && anthologySets[setId] ? anthologySets[setId].poems[Number(n)] : null;
+      LitMistakes.record({src: "poem/" + key, where: poem ? poem[1] + " · poem quiz" : "Poem quiz", href: "#poem/" + key, q: item.q, options: item.options.map(o => o.text), answer: item.options.findIndex(o => o.right), chosen: Number(choice.dataset.option), why: item.why});
+    }
     panels.mcq.querySelectorAll("[data-option]").forEach(button => {
       button.disabled = true;
       const option = item.options[Number(button.dataset.option)];
