@@ -241,6 +241,47 @@
     hasClaim: (subject, claim) => readWallet().claims.includes(subject + "/" + claim),
     subjects: subjects.map(([id, name]) => ({id, name}))
   };
+  // Summon mutations (summon.js) earn on every Fresh page, but only while the page is on screen and online, and only in
+  // one tab: the tab holding "fresh:summon:tab" (refreshed every 2 s, free once 6 s old). Earnings bank in
+  // "fresh:summon:v1" and are collected by hand on summon.html, at most DAILY a day and MAX points a second in all.
+  const mutations = (() => {
+    const KEY = "fresh:summon:v1", TAB = "fresh:summon:tab", DAILY = 400, MAX = .25, me = Math.random().toString(36).slice(2);
+    const rates = {shiny: .003, frozen: .006, golden: .01, neon: .015, rainbow: .025, inferno: .04, galaxy: .06, celestial: .15};
+    const day = () => new Date().toLocaleDateString("en-CA");
+    const read = () => { try { const s = JSON.parse(localStorage.getItem(KEY)); return s && typeof s === "object" ? s : null; } catch { return null; } };
+    const rate = st => Math.min(MAX, Object.values(st && st.muts || {}).reduce((a, m) => a + (rates[m] || 0), 0));
+    let last = Date.now(), where = "";
+    function tick() {
+      const now = Date.now(), dt = Math.min(3, Math.max(0, now - last) / 1000);
+      last = now;
+      const st = read(), r = rate(st);
+      if (!r) { where = ""; return; }
+      if (document.hidden) { where = "away"; return; }
+      if (!navigator.onLine) { where = "offline"; return; }
+      try {
+        const lock = JSON.parse(localStorage.getItem(TAB));
+        if (lock && lock.id !== me && now - lock.t < 6000) { where = "tab"; return; }
+        localStorage.setItem(TAB, JSON.stringify({id: me, t: now}));
+        where = "here";
+        const room = DAILY - (st.day === day() ? +st.got || 0 : 0), bank = +st.bank || 0;
+        if (bank >= room) return;
+        st.bank = Math.min(room, bank + r * dt);
+        localStorage.setItem(KEY, JSON.stringify(st));
+      } catch { where = ""; }
+    }
+    function letGo() { try { const l = JSON.parse(localStorage.getItem(TAB)); if (l && l.id === me) localStorage.removeItem(TAB); } catch {} }
+    if (window.top === window) {
+      let timer = setInterval(tick, 2000);
+      addEventListener("pagehide", letGo);
+      document.addEventListener("visibilitychange", () => {
+        clearInterval(timer);
+        if (document.hidden) letGo(); else { last = Date.now(); tick(); timer = setInterval(tick, 2000); }
+      });
+    }
+    return {rates, daily: DAILY, max: MAX, rate, where: () => where};
+  })();
+  window.FreshPoints.mutations = mutations;
+
   // Badges (fresh-badges.js) are checked whenever points change: the file is fetched the first time that happens
   let badgeScript = null, badgeTimer = 0;
   function checkBadges() {
