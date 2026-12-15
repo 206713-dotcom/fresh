@@ -243,9 +243,9 @@
   };
   // Summon mutations (summon.js) earn on every Fresh page, but only while the page is on screen and online, and only in
   // one tab: the tab holding "fresh:summon:tab" (refreshed every 2 s, free once 6 s old). Earnings bank in
-  // "fresh:summon:v1" and are collected by hand on summon.html, at most DAILY a day; every mutation adds its rate, with no limit a second.
+  // "fresh:summon:v1" and are collected by hand on summon.html; every mutation adds its rate, with no limit.
   const mutations = (() => {
-    const KEY = "fresh:summon:v1", TAB = "fresh:summon:tab", DAILY = 400, me = Math.random().toString(36).slice(2);
+    const KEY = "fresh:summon:v1", TAB = "fresh:summon:tab", me = Math.random().toString(36).slice(2);
     const rates = {shiny: .003, frozen: .006, golden: .01, neon: .015, toxic: .02, festive: .02, rainbow: .025, electric: .03, inferno: .04, crystal: .05, galaxy: .06, shadow: .07, bloodmoon: .09, glitch: .11, celestial: .15, void: .2, eternal: .25};
     const day = () => new Date().toLocaleDateString("en-CA");
     const read = () => { try { const s = JSON.parse(localStorage.getItem(KEY)); return s && typeof s === "object" ? s : null; } catch { return null; } };
@@ -263,9 +263,7 @@
         if (lock && lock.id !== me && now - lock.t < 6000) { where = "tab"; return; }
         localStorage.setItem(TAB, JSON.stringify({id: me, t: now}));
         where = "here";
-        const room = DAILY - (st.day === day() ? +st.got || 0 : 0), bank = +st.bank || 0;
-        if (bank >= room) return;
-        st.bank = Math.min(room, bank + r * dt);
+        st.bank = (+st.bank || 0) + r * dt;
         localStorage.setItem(KEY, JSON.stringify(st));
       } catch { where = ""; }
     }
@@ -278,7 +276,7 @@
         if (document.hidden) letGo(); else { last = Date.now(); tick(); timer = setInterval(tick, 2000); }
       });
     }
-    return {rates, daily: DAILY, rate, where: () => where};
+    return {rates, rate, where: () => where};
   })();
   window.FreshPoints.mutations = mutations;
 
