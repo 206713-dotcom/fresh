@@ -94,7 +94,10 @@ const LitFilm = (() => {
       const rr = ref ? ref.getBoundingClientRect() : null;
       const endsLine = !words.slice(at + want.length).some(w => Math.abs(w.getBoundingClientRect().top - span[0].getBoundingClientRect().top) < 4);
       const cands = [...(rr ? [[Math.max(x0, rr.right - b.left + W * .03), rr.top - b.top - H * .005]] : []), [x0, Math.max(y1, rb) + H * .05], [x0, y0 - nh - H * .035], [x0 + W * .1, Math.max(y1, rb) + H * .1], ...(endsLine ? [[block.right - b.left + W * .03, (y0 + y1) / 2 - nh / 2], [block.right - b.left + W * .03, y1 + H * .04]] : []), ...(endsLine ? [[W * .6, (y0 + y1) / 2]] : [])];
-      const [nx, ny] = cands.find(([x, y]) => free(x, y)) || cands[0];
+      // nothing free yet: try the space under the quotation, left to right, then lower down
+      for (const dy of [.05, .12, .19]) for (let k = 0; k < 6; k++) cands.push([W * (.04 + k * .15), Math.max(y1, rb) + H * dy]);
+      cands.push([x0, y0 - nh - H * .03], [x0, Math.max(y1, rb) + H * .03]);
+      const [nx, ny] = cands.map(([x, y]) => [Math.max(W * .03, Math.min(x, W * .97 - nw)), y]).find(([x, y]) => free(x, y)) || cands[0];
       n.style.left = (Math.min(nx, W * .97 - nw) / W * 100) + "%"; n.style.top = (Math.min(ny, H * .95 - nh) / H * 100) + "%";
       // a curved arrow from the label to the word
       const cx = Math.min(nx, W * .97 - nw), cy = Math.min(ny, H * .95 - nh);
@@ -194,7 +197,8 @@ const LitFilm = (() => {
     }
     function add(b, animate, measuring) {
       for (const it of b.add || []) {
-        if (it.mark) { if (!measuring) requestAnimationFrame(() => mark(board, it, animate && !reduced)); continue; }
+        // marks are measured once the quotation's typeface has loaded, so circles sit on their words
+        if (it.mark) { if (!measuring) { const sc = shownScene; (document.fonts?.ready || Promise.resolve()).then(() => requestAnimationFrame(() => { if (sc === shownScene) mark(board, it, animate && !reduced); })); } continue; }
         const z = board.querySelector(".fb-" + where(it));
         const wrap = document.createElement("div"); wrap.className = "fb-item" + (animate && !reduced ? " is-new" : ""); wrap.innerHTML = itemHtml(it);
         // a new quotation pushes the last one back, and an older one off the board
