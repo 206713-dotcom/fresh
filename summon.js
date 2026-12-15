@@ -122,6 +122,18 @@
     "5fc96ec6b7bd99474bf83e806d23d4ef411935890718cd8b1524ddf1e6e8abf0": {pts: 500},
     "3b4a76e799ffed0b438850e4dbf5fc716603bf1d8aed40cf43bb6fc137df34b9": {pts: 300},
     "60a146615587a17c50b5c46e593361b2786d5377b768973375c082c4f097a8f7": {box: "scholar"},
+    "6736f8e78a3d7f3ef4f70b5ab46c4a237abd2a9f0628d0856b21dd302fc8f812": {pts: 150},
+    "762d5d5b3576de522bbbc06a1a10293870ac876678de4e64493c25cc9b79d690": {pts: 250},
+    "12b312fef39c7c0e44e1ab77957ad8d40ca19dbaa6fcb81ac014a58fe6a2f7b4": {pts: 400},
+    "c1a1238693b16d0fc105dc7ab3ac21072908c010996c2336c368a44264e95e72": {pts: 300},
+    "87a4d2f8ed68d5cca5d06400d2a997fefd6423369edd8d026c045ea3bdcebb07": {pts: 350},
+    "f6118a479c3f329686a9f203b96df74c05138076ebdba8cf1651aae3289c71d8": {pts: 200},
+    "78de279a1f6414ddcbbb59f57d008ed679d0d18c95d0c815cb4ec95622c0ba11": {pts: 600},
+    "0bf7b1eb97caf6364f5337f49a82997c63c2cc9f25b53796de9321584cd5a7ab": {pts: 750},
+    "94f94177290bb5f01bdc0844915e79c4e1b377ee049d068ab88c2262b4beda38": {box: "lucky"},
+    "b042cdfb22a880e50f928734d93ff0fbad90777a422c264487d800d5fa0d2160": {box: "sprout"},
+    "d47a11b304d59c3590a69ff4193fab40e6fe98ac68fe6f4e14bd4b1716f1a617": {box: "royal"},
+    "d8aa636ee5f5b305ac376fed2d9ac3cfa5283f2deb4a67182c53220a067814b2": {pts: 1000},
   };
   const norm = code => String(code || "").toUpperCase().replace(/[\s-]+/g, "");
   async function hash(code) {
