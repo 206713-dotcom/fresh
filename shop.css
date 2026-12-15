@@ -257,3 +257,6 @@
 .shop-summon-text b { color: var(--cream); font: 700 clamp(1.4rem, 3vw, 1.9rem)/1 var(--display); letter-spacing: -.03em; } .shop-summon-text b em { color: #f6cb55; font-style: italic; font-weight: 500; }
 .shop-summon-text > span { color: var(--on-dark-2); font-size: .86rem; }
 @media (max-width: 520px) { .shop-summon .shop-feature-go { display: none; } }
+/* Divine: the rarest, only from Summon boxes */
+.shop-card.r-divine { --rc: #d6409f; --rb: #ffe3f4; border-color: #f2a8d6; background: linear-gradient(160deg, #fff, #fff4fb); }
+.r-divine .shop-icon { background: radial-gradient(90% 85% at 50% 108%, #fff 0 38%, transparent 72%), conic-gradient(from 0deg, #ffd6f0, #d6e4ff, #fff1c2, #d6fff0, #ffd6f0); }

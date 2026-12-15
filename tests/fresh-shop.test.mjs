@@ -77,8 +77,12 @@ test('the catalogue: unique items, whole-number prices, a free default of every 
   for (const kind of shop.kinds) if (kind !== 'theme') assert.ok(shop.items.some(i => i.kind === kind && i.xmas), 'Christmas ' + kind);
   assert.ok(shop.items.filter(i => i.kind === 'theme' && i.xmas).length >= 2, 'Christmas themes');
   assert.ok(shop.items.length >= 70, 'a big shop');
-  // Summon-box colours are never sold or given free
-  for (const item of shop.items.filter(i => i.summon)) assert.ok(item.kind === 'colour' && !item.unlock && item.c, item.id + ' is a box-only colour');
+  // Summon-box items are never sold or given free; a colour has its colour, a variant hat or pet points at a real shape
+  for (const item of shop.items.filter(i => i.summon)) {
+    assert.ok(item.cost === 0 && !item.unlock, item.id + ' is box-only');
+    if (item.kind === 'colour') assert.ok(item.c, item.id + ' has a colour');
+    if (item.base) assert.ok(shop.item(item.base) && shop.item(item.base).kind === item.kind, item.id + ' is based on a real ' + item.kind);
+  }
 });
 
 test('a new student owns and wears only the free defaults', () => {
@@ -172,8 +176,8 @@ test('fresh-themes.css: every rule waits for a worn theme, every theme is comple
   const css = read('fresh-themes.css').replace(/\/\*[\s\S]*?\*\//g, '');
   const { shop } = page();
   const listed = JSON.parse(/const themes = (\[[^\]]+\])/.exec(read('gis-points.js'))[1]);
-  const sold = shop.items.filter(i => i.kind === 'theme' && (i.cost || i.unlock)).map(i => i.id.replace('theme-', ''));
-  assert.deepEqual([...sold].sort(), [...listed].sort(), 'gis-points.js knows every theme the Shop sells or a badge gives');
+  const sold = shop.items.filter(i => i.kind === 'theme' && (i.cost || i.unlock || i.summon)).map(i => i.id.replace('theme-', ''));
+  assert.deepEqual([...sold].sort(), [...listed].sort(), 'gis-points.js knows every theme the Shop sells, a badge gives or a box holds');
   const vars = [...new Set(css.match(/--ft-[a-z0-9-]+(?=:)/g))];
   for (const t of listed) {
     const block = new RegExp(`html\\[data-fresh-theme="${t}"\\] \\{([^}]+)\\}`).exec(css);
