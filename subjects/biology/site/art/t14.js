@@ -346,4 +346,146 @@ ART['t14-feedback'] = (() => {
     lessons: ['lesson-t14-detail-feedback', 'lesson-gis-y11-thermoregulation']};
 })();
 
+/* ---------- tropisms ---------- */
+const GR = '#3f8a3a', DGR = '#2a6326', ROOT = '#a5835c';
+const leaves = (x, y, rot = 0) => `<g transform="translate(${f(x)} ${f(y)}) rotate(${rot})"><path d="M0 0C-6 -10 -20 -12 -24 -4C-16 2 -6 2 0 0Z" fill="#7cc36a" stroke="${DGR}" stroke-width="1.2"/><path d="M0 0C6 -10 20 -12 24 -4C16 2 6 2 0 0Z" fill="#7cc36a" stroke="${DGR}" stroke-width="1.2"/></g>`;
+ART['t14-tropisms'] = (() => {
+  const p = 't14-tr-';
+  let b = '';
+  const sun = (x, y) => `<circle cx="${x}" cy="${y}" r="12" fill="#f2b632"/>` + Array.from({length: 8}, (_, i) => { const a = i / 8 * 6.283; return `<path d="M${f(x + 16 * Math.cos(a))} ${f(y + 16 * Math.sin(a))}L${f(x + 23 * Math.cos(a))} ${f(y + 23 * Math.sin(a))}" stroke="#f2b632" stroke-width="2.4" stroke-linecap="round"/>`; }).join('');
+  b += H(120, 26, 'Light from one side') + H(360, 26, 'Laid on its side') + H(600, 26, 'On a clinostat');
+  b += `<path d="M240 16V340M480 16V340" stroke="#e3ece6" stroke-width="1.2"/>`;
+  // A: box with a slit
+  b += `<path d="M196 120V64H24V300H196V176" fill="url(#${p}box)" stroke="#9b7350" stroke-width="3" stroke-linejoin="round"/>`;
+  b += `<path d="M196 64H24V300H196" fill="none" stroke="#9b7350" stroke-width="3"/>`;
+  b += sun(222, 100) + A(230, 136, 172, 148, '#e9a91c', 2.2, 9) + A(230, 160, 172, 158, '#e9a91c', 2.2, 9);
+  b += `<path d="M70 262H150L142 296H78Z" fill="#c27a4c" stroke="#8a5a3a" stroke-width="1.5"/><path d="M72 262H148" stroke="#6b4a30" stroke-width="4"/>`;
+  for (const [x, h] of [[90, 0], [110, 6], [130, -4]]) { b += `<path d="M${x} 262C${x} 220 ${x + 4} 186 ${x + 36} ${160 + h}" fill="none" stroke="${GR}" stroke-width="4" stroke-linecap="round"/>` + leaves(x + 36, 160 + h, 60); }
+  b += N(120, 330, 'shoots grow towards light:', 'middle', {fill: INK}) + T(120, 348, 'positive phototropism', 'middle', {w: 600, size: 14});
+  // B: seedling on its side
+  b += `<ellipse cx="300" cy="188" rx="22" ry="15" fill="url(#${p}seed)" stroke="#8a6a3a" stroke-width="1.6"/>`;
+  b += `<path d="M318 182H368C396 182 404 160 404 120" fill="none" stroke="${GR}" stroke-width="4" stroke-linecap="round"/>` + leaves(404, 118, 0);
+  b += `<path d="M318 194H360C388 194 396 214 398 268" fill="none" stroke="${ROOT}" stroke-width="4" stroke-linecap="round"/><path d="M380 200l6 -5M388 210l7 -2M392 222l7 0M394 236l7 1M384 202l-3 7M392 216l-6 3" stroke="${ROOT}" stroke-width="1.2"/>`;
+  b += A(458, 96, 458, 150, '#5a6f8f', 2.4, 9) + T(452, 90, 'gravity', 'end', {size: 12.5, fill: '#5a6f8f', w: 600});
+  b += L(300, 96, 'middle', 402, 128, 'shoot grows up', {size: 13.5}) + L(300, 262, 'middle', 396, 252, 'root grows down', {size: 13.5});
+  b += N(360, 312, 'shoot: negative gravitropism', 'middle', {fill: INK}) + N(360, 330, 'root: positive gravitropism', 'middle', {fill: INK});
+  // C: clinostat
+  const cx = 600, cy = 172;
+  b += `<rect x="${cx - 14}" y="${cy + 70}" width="28" height="44" fill="#c9d3da" stroke="#7a8a94" stroke-width="1.4"/><rect x="${cx - 50}" y="${cy + 112}" width="100" height="16" rx="4" fill="#aeb9c1" stroke="#7a8a94" stroke-width="1.4"/>`;
+  b += `<circle cx="${cx}" cy="${cy}" r="76" fill="url(#${p}disc)" stroke="#7a8a94" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="6" fill="#7a8a94"/>`;
+  b += `<ellipse cx="${cx - 6}" cy="${cy}" rx="16" ry="11" fill="url(#${p}seed)" stroke="#8a6a3a" stroke-width="1.4"/>`;
+  b += `<path d="M${cx + 8} ${cy - 3}H${cx + 58}" stroke="${GR}" stroke-width="4" stroke-linecap="round"/>` + leaves(cx + 58, cy - 3, 90);
+  b += `<path d="M${cx - 20} ${cy + 2}H${cx - 66}" stroke="${ROOT}" stroke-width="4" stroke-linecap="round"/>`;
+  b += AQ(cx + 52, cy - 70, cx + 88, cy - 40, cx + 92, cy + 8, '#5a6f8f', 2.2, 9);
+  b += T(cx + 46, cy - 82, 'turns slowly', 'start', {size: 12.5, fill: '#5a6f8f', w: 600}).replace(`x="${cx + 46}"`, `x="${cx + 10}"`);
+  b += N(600, 312, 'gravity acts on all sides equally,', 'middle', {fill: INK}) + N(600, 330, 'so shoot and root grow straight:', 'middle', {fill: INK}) + T(600, 348, 'a control', 'middle', {w: 600, size: 14});
+  const defs = lin(p + 'box', '#fbf4ea', '#f1e2cc') + rad(p + 'seed', '#f6e2b8', '#d8b276') + rad(p + 'disc', '#f6f8fa', '#dde4e9', .45, .4, .8);
+  return {title: 'Phototropism and gravitropism', caption: 'A tropism is a growth response to the direction of a stimulus. Shoots grow towards light (positive phototropism) and away from gravity (negative gravitropism); roots grow towards gravity (positive gravitropism). On a clinostat, gravity acts on all sides, so seedlings grow straight: a control.',
+    svg: svg(364, 'Seedlings in a box lit through a slit on one side bending towards the light; a seedling laid on its side with the shoot curving up and the root curving down; a seedling on a slowly turning clinostat growing straight', defs, b),
+    lessons: ['lesson-gis-y10-auxins', 'lesson-t14-detail-hormones', 'lesson-t14']};
+})();
+
+/* ---------- auxin ---------- */
+ART['t14-auxin'] = (() => {
+  const p = 't14-au-';
+  let b = '';
+  const AUX = '#e07a1c';
+  const W = 40, n = 7, ch = 26, base = 330;
+  // straight shoot: two columns of cells with a domed tip
+  const straight = (x, dots) => {
+    let g = '';
+    for (let i = 0; i < n; i++) for (const s of [0, 1]) g += `<rect x="${x - W / 2 + s * W / 2}" y="${base - (i + 1) * ch}" width="${W / 2}" height="${ch}" fill="url(#${p}cell)" stroke="${DGR}" stroke-width="1"/>`;
+    const ty = base - n * ch;
+    g += `<path d="M${x - W / 2} ${ty}Q${x - W / 2} ${ty - 34} ${x} ${ty - 36}Q${x + W / 2} ${ty - 34} ${x + W / 2} ${ty}Z" fill="#b5e0a0" stroke="${DGR}" stroke-width="1.2"/>`;
+    for (const [dx, dy] of dots) g += `<circle cx="${x + dx}" cy="${dy}" r="3" fill="${AUX}"/>`;
+    return g;
+  };
+  const tipY = base - n * ch;
+  b += H(120, 26, '1  Auxin is made in the tip') + H(360, 26, '2  Light from one side') + H(600, 26, '3  The shoot bends');
+  b += `<path d="M240 16V430M480 16V430" stroke="#e3ece6" stroke-width="1.2"/>`;
+  // 1: even
+  const R = rng(3), even = [], shade = [];
+  for (let i = 0; i < 12; i++) even.push([(R() - .5) * 30, tipY - 24 + R() * 60 + i * 9]);
+  b += straight(120, even);
+  b += A(120, tipY + 30, 120, tipY + 120, AUX, 2, 9) + N(120, 368, 'auxin spreads down from the tip', 'middle', {fill: INK}) + N(120, 386, 'evenly: the shoot grows straight up', 'middle', {fill: INK});
+  b += [[96, 48], [120, 42], [144, 48]].map(([x, y]) => A(x, y, x, y + 22, '#e9a91c', 2, 8)).join('');
+  // 2: one-sided light, auxin on the shaded side
+  for (let i = 0; i < 14; i++) shade.push([-16 + R() * 12, tipY - 18 + R() * 40 + i * 9]);
+  b += straight(360, shade);
+  b += A(460, tipY - 20, 396, tipY - 20, '#e9a91c', 2.4, 9) + A(460, tipY + 10, 396, tipY + 10, '#e9a91c', 2.4, 9) + T(464, tipY - 30, 'light', 'end', {size: 12.5, fill: '#9a6a08', w: 600});
+  b += AQ(372, tipY - 22, 362, tipY - 40, 346, tipY - 22, AUX, 1.8, 7);
+  b += L(290, tipY + 90, 'end', 348, tipY + 80, 'shaded side', {size: 13.5, note: 'more auxin'});
+  b += N(360, 368, 'auxin moves to the shaded side,', 'middle', {fill: INK}) + N(360, 386, 'away from the light', 'middle', {fill: INK});
+  // 3: bent shoot, cells on the shaded side longer
+  const Cx = 600 + 150, Cy = base, Rc = 150, dth = .068;
+  const P = (r, th) => [Cx - r * Math.cos(th), Cy - r * Math.sin(th)];
+  let g3 = '';
+  for (let i = 0; i < n; i++) {
+    const t0 = i * dth, t1 = (i + 1) * dth;
+    const ro = Rc + W / 2, rm = Rc, ri = Rc - W / 2;
+    const q = (a, b2, c, d) => `<path d="M${a.map(f).join(' ')}L${b2.map(f).join(' ')}L${c.map(f).join(' ')}L${d.map(f).join(' ')}Z" fill="url(#${p}cell)" stroke="${DGR}" stroke-width="1"/>`;
+    g3 += q(P(ro, t0), P(ro, t1), P(rm, t1), P(rm, t0)) + q(P(rm, t0), P(rm, t1), P(ri, t1), P(ri, t0));
+  }
+  const tE = n * dth, [ax, ay] = P(Rc + W / 2, tE), [bx2, by2] = P(Rc - W / 2, tE), [mx, my] = P(Rc, tE);
+  const ux = -Math.sin(tE), uy = -Math.cos(tE);   // outward along the shoot at the tip
+  g3 += `<path d="M${f(ax)} ${f(ay)}Q${f(ax + ux * 34)} ${f(ay + uy * 34)} ${f(mx + ux * 36)} ${f(my + uy * 36)}Q${f(bx2 + ux * 34)} ${f(by2 + uy * 34)} ${f(bx2)} ${f(by2)}Z" fill="#b5e0a0" stroke="${DGR}" stroke-width="1.2"/>`;
+  // shift so the base sits at x = 600
+  b += `<g transform="translate(${f(600 - (Cx - Rc))} 0)">${g3}</g>`;
+  b += A(700, tipY - 60, 664, tipY - 50, '#e9a91c', 2.4, 9) + A(700, tipY - 30, 664, tipY - 22, '#e9a91c', 2.4, 9);
+  b += L(536, tipY + 120, 'end', 584, tipY + 140, 'longer cells', {size: 13.5, note: 'shaded side'});
+  b += N(600, 368, 'auxin makes cells on the shaded side', 'middle', {fill: INK}) + N(600, 386, 'elongate more, so the shoot bends', 'middle', {fill: INK}) + N(600, 404, 'towards the light', 'middle', {fill: INK});
+  b += N(360, 424, 'Auxin causes cell elongation, not cell division.', 'middle', {size: 12.5});
+  const defs = lin(p + 'cell', '#e8f6e0', '#c9e8b8');
+  return {title: 'How auxin bends a shoot (Extended)', caption: 'Auxin is made in the shoot tip and spreads down the shoot. When light comes from one side, auxin moves to the shaded side. Auxin stimulates cell elongation, so cells on the shaded side grow longer and the shoot bends towards the light, where its leaves can absorb more light for photosynthesis.',
+    svg: svg(436, 'Three shoot tips drawn as columns of cells: auxin made in the tip spreading evenly when lit from above; auxin moving to the shaded side when lit from one side; and the shoot bending towards the light because the cells on the shaded side have grown longer', defs, b),
+    lessons: ['lesson-gis-y10-auxins', 'lesson-t14-detail-feedback', 'lesson-t14-detail-hormones']};
+})();
+
+/* ---------- adrenaline ---------- */
+ART['t14-adrenaline'] = (() => {
+  const p = 't14-ad-';
+  let b = '';
+  // adrenal gland on a kidney
+  b += `<path d="M70 120C30 120 30 216 70 216C92 216 96 196 88 182Q82 168 88 154C96 140 92 120 70 120Z" fill="url(#${p}kid)" stroke="#7d2a22" stroke-width="2"/>`;
+  b += `<path d="M48 124C46 104 64 88 82 92C98 96 100 114 90 126C80 120 60 118 48 124Z" fill="url(#${p}adr)" stroke="#b8803a" stroke-width="1.8"/>`;
+  b += L(140, 70, 'start', 80, 100, 'adrenal gland', {size: 14, note: 'on top of each kidney'});
+  b += N(40, 238, 'kidney', 'start');
+  // blood vessel carrying adrenaline
+  b += tube('M96 150C150 150 170 150 200 150V420', RED, 12, '#9b2a22');
+  b += [[200, 190], [200, 250], [200, 310], [200, 370], [150, 150]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.5" fill="#f6e2a4"/>`).join('');
+  b += `<g transform="translate(186 300) rotate(-90)">${T(0, 0, 'adrenaline in the blood', 'middle', {size: 13, w: 600, fill: '#9b2a22'})}</g>`;
+  // targets
+  const card = (y, icon, t, n, ext) => `<rect x="224" y="${y - 30}" width="236" height="60" rx="14" fill="#fff" stroke="${ext ? '#efd29b' : '#cfe0d6'}" stroke-width="1.4"/>` + icon + T(290, y - 4, t, 'start', {w: 600, size: 14}) + N(290, y + 14, n, 'start', {size: 12.5}) + A(206, y, 222, y, '#9b2a22', 2, 7);
+  const heart = `<path d="M256 ${86 + 10}C246 ${86} 236 ${86 - 12} 244 ${86 - 18}C250 ${86 - 22} 256 ${86 - 16} 256 ${86 - 12}C256 ${86 - 16} 262 ${86 - 22} 268 ${86 - 18}C276 ${86 - 12} 266 ${86} 256 ${86 + 10}Z" fill="#e05a50" stroke="#9b2a22" stroke-width="1.2"/>`;
+  b += card(90, heart, 'heart rate rises', 'more blood to the muscles');
+  const lungs = `<path d="M252 164c-10 -2 -16 8 -16 20c0 8 6 10 14 6zM262 164c10 -2 16 8 16 20c0 8 -6 10 -14 6z" fill="#f4b3a7" stroke="#b4625c" stroke-width="1.2"/><path d="M257 152v12" stroke="#c7a99a" stroke-width="3"/>`;
+  b += card(176, lungs, 'breathing rate rises', 'more oxygen taken in');
+  const eye = `<path d="M240 262Q257 250 274 262Q257 274 240 262Z" fill="#fff" stroke="#6f8a9c" stroke-width="1.3"/><circle cx="257" cy="262" r="6" fill="#5a8fd0"/><circle cx="257" cy="262" r="4" fill="#11161c"/>`;
+  b += card(262, eye, 'pupils widen', 'more light enters the eyes');
+  const liver = `<path d="M240 342C246 330 272 330 278 338C280 344 268 352 252 356C244 358 238 350 240 342Z" fill="#a8453b" stroke="#6b2a1c" stroke-width="1.2"/>`;
+  b += card(348, liver, 'blood glucose rises', 'liver: glycogen → glucose (Extended)', true);
+  b += N(342, 410, 'more glucose and oxygen reach the muscles', 'middle', {fill: INK});
+  // nervous v hormonal
+  const tx = 482, cw = [74, 74, 74];
+  b += `<rect x="${tx}" y="20" width="222" height="396" rx="16" fill="#f7fbf8" stroke="#cfe0d6" stroke-width="1.2"/>`;
+  b += T(tx + 111, 46, 'Nerves and hormones', 'middle', {w: 600, size: 14.5});
+  const rows = [['', 'nervous', 'hormonal'], ['signal', 'electrical', 'chemical'], ['', 'impulses', 'hormones'], ['carried', 'along', 'in the'], ['', 'neurones', 'blood'], ['speed', 'very fast', 'slower'], ['lasts', 'short time', 'longer'], ['acts on', 'one precise', 'one or more'], ['', 'place', 'target organs']];
+  rows.forEach((r, i) => {
+    const y = 76 + i * 34 - (r[0] === '' && i > 0 ? 16 : 0) + (i > 0 ? 0 : 0);
+  });
+  let y = 78;
+  const groups = [[['', 'nervous', 'hormonal']], [['signal', 'electrical', 'chemicals:'], ['', 'impulses', 'hormones']], [['carried', 'along', 'in the'], ['', 'neurones', 'blood']], [['speed', 'very fast', 'slower']], [['lasts', 'a short time', 'longer']], [['acts on', 'one precise', 'one or more'], ['', 'place', 'target organs']]];
+  groups.forEach((gr, gi) => {
+    gr.forEach((r, k) => {
+      b += T(tx + 12, y + k * 16, r[0], 'start', {size: 12.5, w: 600, fill: NOTE}) + T(tx + 106, y + k * 16, r[1], 'middle', {size: gi === 0 ? 13.5 : 12.5, w: gi === 0 ? 600 : 500, fill: gi === 0 ? '#5d3f98' : INK}) + T(tx + 172, y + k * 16, r[2], 'middle', {size: gi === 0 ? 13.5 : 12.5, w: gi === 0 ? 600 : 500, fill: gi === 0 ? '#9b2a22' : INK});
+    });
+    y += gr.length * 16 + 26;
+    if (gi < groups.length - 1) b += `<path d="M${tx + 10} ${y - 20}H${tx + 212}" stroke="#e3ece6" stroke-width="1"/>`;
+  });
+  const defs = rad(p + 'kid', '#d9786d', '#9b3d33', .4, .35, .8) + rad(p + 'adr', '#fbe6b0', '#e6b860', .45, .4, .8);
+  return {title: 'Adrenaline: ready for action', caption: 'In a frightening or exciting situation the adrenal glands secrete adrenaline into the blood. It raises the heart rate and breathing rate and widens the pupils. Extended: it also raises the blood glucose concentration, so more glucose and oxygen reach the muscles for respiration. Hormones act more slowly than nerves but for longer.',
+    svg: svg(432, 'An adrenal gland on top of a kidney releasing adrenaline into the blood, which carries it to the heart, lungs, eyes and liver: heart rate and breathing rate rise, pupils widen and blood glucose rises; beside it, a comparison of nervous and hormonal control', defs, b),
+    lessons: ['lesson-gis-y11-hormones', 'lesson-t14-detail-hormones', 'lesson-t14']};
+})();
+
 export {ART};
