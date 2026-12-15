@@ -39,6 +39,38 @@ function item(f, it, lastQ) {
   err(f, `unknown item ${k.join(',')}`);
 }
 
+// Hullabaloo chapter films quote only their own chapter, and only these checked quotations (hullabaloo-practice.js
+// and the guide's chapter phrases): no lines borrowed from other chapters, as the poem films quote only their poem
+const HBC_QUOTES = {
+  1: ['the sticky humanness of things', 'cleanliness and order'], 2: ['carrying the world over his head'],
+  3: ['He is just taking the longer route.', 'government service'], 5: ['silence and space squeezed and warped'],
+  7: ['secret satisfaction'], 8: ['unfathomable bank accounts'], 10: ['such petty and mundane matters', 'the look of abstemiousness'],
+  12: ['another proclamation of Sampath’s authenticity'], 14: ['as peas from buckets'], 16: ['If only it would reach out and claim him instead.'],
+  19: ['this gigantic force'], 21: ['all he hoped he had left behind forever'], 22: ['waterfall cascaded down sylvan slopes'],
+  25: ['an undiscovered constellation of young stars']
+};
+const qn = s => norm(s).replace(/[’']/g, "'").replace(/[\s.]+$/, '');
+function hbcRules(f, id, film) {
+  const n = +id.split('-')[1], allowed = (HBC_QUOTES[n] || []).map(qn);
+  let qs = 0, marked = 0, pics = 0, exam = false;
+  film.scenes.forEach((s, i) => {
+    if (s.label === 'Exam question') exam = true;
+    const its = (s.beats || []).flatMap(b => b.add || []);
+    if (s.label && i < film.scenes.length - 1 && its.filter(x => !x.mark).length < 2) err(f, `scene ${i} "${s.label}": a board needs at least two things on it`);
+    for (const it of its) {
+      if (it.pic) pics++;
+      if (it.mark) marked++;
+      if (it.q === undefined) continue;
+      qs++;
+      if (it.ref !== `Chapter ${n}`) err(f, `scene ${i}: quotation ref must be "Chapter ${n}", not "${it.ref}"`);
+      if (!allowed.includes(qn(it.q))) err(f, `scene ${i}: "${it.q}" is not one of chapter ${n}'s checked quotations`);
+    }
+  });
+  if (allowed.length && !marked) err(f, `chapter ${n} has a checked quotation: write it on and mark it`);
+  if (!exam) err(f, 'needs an "Exam question" board, as the poem films have');
+  if (pics < 2) err(f, 'needs at least two chapter pictures (pic)');
+}
+
 // node check.mjs [file as topic.json]: check one file only (a draft), named by its topic
 const only = process.argv[2];
 for (const name of only ? [only.split('/').pop().replace(/^.*?(\w+)\.json$/, '$1.json')] : readdirSync(dir).filter(n => n.endsWith('.json')).sort()) {
@@ -72,7 +104,8 @@ for (const name of only ? [only.split('/').pop().replace(/^.*?(\w+)\.json$/, '$1
     if (ends !== 1 || !(last.beats || []).some(b => (b.add || []).some(x => x.end))) err(f, 'the last scene needs the end card');
     if (!lastSay.includes(SIGN)) err(f, 'the last beat must end with the sign-off');
     if (!xs) err(f, 'no common mistake (x)');
-    if (!marks) err(f, 'no marked quotation');
+    if (name === 'hbc.json') hbcRules(f, id, film);
+    else if (!marks) err(f, 'no marked quotation');
   }
   console.log(`${name}: ${bad === before ? 'ok' : 'errors above'} (${Object.keys(d.films).length} films)`);
 }

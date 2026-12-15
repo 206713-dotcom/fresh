@@ -1,6 +1,6 @@
-/* Lesson films for the Literature course, drawn like the Fresh physics films: a dark green board, handwriting
-   (Mynerve) written on as the voice reaches it, quotations with words circled and underlined, arrow chains,
-   crossed-out mistakes, a "Your turn" countdown and a gisfresh.me end card. Captions sit under the picture.
+/* Lesson films for the Literature course: a dark green board in clean, readable type (lit-film.css), each point
+   appearing as the voice reaches it, quotations on cards with words circled and underlined, arrow chains,
+   labelled mistakes, a "Your turn" countdown and a gisfresh.me end card. Captions sit under the picture.
    The voice is a recording (Kokoro am_fenrir, made by .lit-narration/ and kept on the literature-video-audio
    branch) when one matches the script; otherwise the device's English voice reads it.
    LitFilm.mount(host, {id, title, kicker, scenes}) returns a function that stops it.
@@ -42,7 +42,7 @@ const LitFilm = (() => {
     if (it.q) return `<div class="fb-quote">${quoteHtml(it)}</div>`;
     if (it.t) return `<p class="fb-t c-${it.c || "white"}" ${pace(it.t)}>${wds(it.t)}</p>`;
     if (it.chain) { let n = 0; const parts = it.chain.map((c, k) => { const h = (k ? `<span class="fb-arrow fb-wd" style="--i:${n++}">→</span> ` : "") + wds(c, n); n += plain(c).split(/\s+/).length; return h; }); return `<p class="fb-chain" ${pace(it.chain.join(" x "))}>${parts.join(" ")}</p>`; }
-    if (it.x) return `<p class="fb-x" ${pace(it.x)}>${wds(it.x)}<i class="fb-strike" style="--n:${plain(it.x).split(/\s+/).length}"></i></p>`;
+    if (it.x) return `<p class="fb-x" ${pace(it.x)}><span class="fb-xs" style="--n:${plain(it.x).split(/\s+/).length}">${wds(it.x)}</span></p>`;
     if (it.ok) return `<p class="fb-ok" ${pace(it.ok)}>${wds(it.ok)} <b class="fb-wd" style="--i:${plain(it.ok).split(/\s+/).length}">✓</b></p>`;
     if (it.ask) return `<div class="fb-ask"><p ${pace(it.ask)}>${wds(it.ask)}</p></div><div class="fb-ring" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" pathLength="1"/></svg><b></b></div>`;
     if (it.end) return `<p class="fb-endcard fb-write">gisfresh.me</p>`;
@@ -88,17 +88,18 @@ const LitFilm = (() => {
       board.querySelector(".fb-notes").append(n);
       const nr = n.getBoundingClientRect(), nw = nr.width, nh = nr.height;
       const block = (q.closest(".fb-card") || q).getBoundingClientRect();
-      const ref = q.parentElement.querySelector(".fb-ref"), rb = ref ? ref.getBoundingClientRect().bottom - b.top : y1;
-      const taken = [...board.querySelectorAll(".fb-item, .fb-label, .fb-note:not(:last-child)")].map(e => e.getBoundingClientRect()).map(r => ({ l: r.left - b.left, t: r.top - b.top, r: r.right - b.left, bt: r.bottom - b.top }));
+      const ref = (q.closest(".fb-quote") || q.parentElement).querySelector(".fb-ref"), rb = ref ? ref.getBoundingClientRect().bottom - b.top : y1;
+      const taken = [...board.querySelectorAll(".fb-r .fb-item, .fb-e .fb-item, .fb-c .fb-item > *, .fb-quote > *, .fb-label, .fb-note:not(:last-child)")].filter(e => !e.classList.contains("fb-quote")).map(e => e.getBoundingClientRect()).map(r => ({ l: r.left - b.left, t: r.top - b.top, r: r.right - b.left, bt: r.bottom - b.top }));
       const free = (x, y) => x >= W * .03 && y >= H * .115 && x + nw <= W * .97 && y + nh <= H * .95 && !taken.some(r => x < r.r && x + nw > r.l && y < r.bt && y + nh > r.t);
       const rr = ref ? ref.getBoundingClientRect() : null;
-      const cands = [[x0, Math.max(y1, rb) + H * .05], ...(rr ? [[Math.max(x0, rr.right - b.left + W * .04), rr.top - b.top]] : []), [x0, y0 - nh - H * .035], [x0 + W * .1, Math.max(y1, rb) + H * .1], [block.right - b.left + W * .03, (y0 + y1) / 2 - nh / 2], [block.right - b.left + W * .03, y1 + H * .04], [W * .6, (y0 + y1) / 2]];
+      const endsLine = !words.slice(at + want.length).some(w => Math.abs(w.getBoundingClientRect().top - span[0].getBoundingClientRect().top) < 4);
+      const cands = [...(rr ? [[Math.max(x0, rr.right - b.left + W * .03), rr.top - b.top - H * .005]] : []), [x0, Math.max(y1, rb) + H * .05], [x0, y0 - nh - H * .035], [x0 + W * .1, Math.max(y1, rb) + H * .1], ...(endsLine ? [[block.right - b.left + W * .03, (y0 + y1) / 2 - nh / 2], [block.right - b.left + W * .03, y1 + H * .04]] : []), ...(endsLine ? [[W * .6, (y0 + y1) / 2]] : [])];
       const [nx, ny] = cands.find(([x, y]) => free(x, y)) || cands[0];
       n.style.left = (Math.min(nx, W * .97 - nw) / W * 100) + "%"; n.style.top = (Math.min(ny, H * .95 - nh) / H * 100) + "%";
       // a curved arrow from the label to the word
       const cx = Math.min(nx, W * .97 - nw), cy = Math.min(ny, H * .95 - nh);
       let d;
-      if (cx > x1 && cy < y1 && cy + nh > y0) {   // label to the right: point left at the end of the word
+      if (endsLine && cx > x1 && cy < y1 && cy + nh > y0) {   // label to the right: point left at the end of the word
         const sx = cx - W * .008, sy = cy + nh / 2, ex = x1 + pad * 2.6, ey = (y0 + y1) / 2;
         d = `M${sx} ${sy} Q ${(sx + ex) / 2} ${ey - H * .04}, ${ex} ${ey} M${ex + W * .011} ${ey - W * .006} L${ex} ${ey} L${ex + W * .01} ${ey + W * .007}`;
       } else {
@@ -182,7 +183,7 @@ const LitFilm = (() => {
         for (let i = 0; i < 8; i++) {
           const fb = board.getBoundingClientRect(), lim = fb.bottom - fb.height * .04;
           const rc = [...zones[0].querySelectorAll(".fb-item")].map(e => e.getBoundingClientRect()), rr = [...zones[1].querySelectorAll(".fb-item")].map(e => e.getBoundingClientRect());
-          const hit = rc.some(c => rr.some(r => c.left < r.right && c.right > r.left && c.top < r.bottom && c.bottom > r.top - 4));
+          const hit = rc.some(c => rr.some(r => c.left < r.right && c.right > r.left && c.top < r.bottom && c.bottom > r.top - 4)) || rc.some((c, i) => i && c.top < rc[i - 1].bottom + 2);
           const over = hit || [...board.querySelectorAll(".fb-item")].some(el => { const r = el.getBoundingClientRect(); return r.bottom > lim || r.right > fb.right - fb.width * .02 || r.top < fb.top + fb.height * .12; });
           if (!over) break;
           f *= .88; board.style.setProperty("--fit", f.toFixed(3));

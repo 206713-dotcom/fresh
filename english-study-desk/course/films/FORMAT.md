@@ -1,7 +1,7 @@
 # Lesson films: scripts
 
-Every lesson in the Literature course has a film. It is drawn live on a dark green board in handwriting
-(lit-film.js) and narrated by one recorded voice (Kokoro `am_fenrir`, rendered by `.lit-narration/`).
+Every lesson in the Literature course has a film. It is drawn live on a dark green board in clean, readable type
+(lit-film.js; Linze asked for readable boards instead of handwriting, December 2026) and narrated by one recorded voice (Kokoro `am_fenrir`, rendered by `.lit-narration/`).
 This file is the script format and, more importantly, **the tone**. Run
 `node english-study-desk/course/films/check.mjs` after writing: it must print `all ok`.
 
@@ -70,7 +70,7 @@ A **scene** is one board; the board is wiped at the start of each scene.
 ```json
 { "label": "Your turn", "beats": [ BEAT, BEAT ] }
 ```
-`label` is the handwritten heading top left (yellow), e.g. "Follower", "The ploughman", "Example",
+`label` is the heading top left (yellow), e.g. "Follower", "The ploughman", "Example",
 "Your turn", "The big idea", "Exam question", "What you know now". Use "" for the hook and the ending.
 
 A **beat** is what the voice says while something is added to the board:
@@ -84,12 +84,12 @@ A **beat** is what the voice says while something is added to the board:
 ### Items
 | Item | What it draws |
 | --- | --- |
-| `{"big": "Follower"}` | big handwritten title, centre (hook and title boards) |
+| `{"big": "Follower"}` | big title, centre (hook and title boards) |
 | `{"icon": "plough"}` | a chalk line drawing, centre-left (see the list below) |
 | `{"q": "exact quotation", "ref": "line 4"}` | a quotation written on in white, centre |
 | `{"mark": "word", "how": "circle"}` | circles (`circle`, `underline` or `box`) that word in the last quotation |
 | `{"mark": "word", "how": "underline", "note": "a sailing ship"}` | …and writes a peach label beside it with an arrow |
-| `{"t": "line of handwriting", "c": "white"}` | a line in the right-hand column; `c` is white, yellow, green, peach or blue |
+| `{"t": "a short clear line", "c": "white"}` | a line in the right-hand column; `c` is white, yellow, green, peach or blue |
 | `{"chain": ["wing", "suggests", "a ship in full sail"]}` | an arrow chain, like "2 × r → ¼ of F" |
 | `{"x": "a weak thing students write"}` | written, then struck through in red |
 | `{"ok": "the better version"}` | written in green with a tick |
@@ -101,6 +101,12 @@ Icons: book, pen, door, heart, crown, clock, eye, house, tree, moon, sun, rain, 
 letter, bird, flower, boat, star, chain, bulb, mountain, plough, monkey, ring, crowd, mirror, road, fire,
 child, hand, wave, key.
 
+**Board text must make sense without the voice**: every `t`, `chain`, `x`, `ok`, `note` and `ask` is a short
+plain sentence or clear phrase a student understands on its own ("Through the child's eyes, the father is a
+ship.", not "full sail, An expert., Mapping"); at most about 10 words a line and 5 items a board. `x` shows
+labelled "Not this", `ok` labelled "Write this". Board text can change without recording again: the recording
+depends only on `say` and `secs`.
+
 Every film: a hook board ("" label, a `big` title or an icon), teaching boards, at least one quotation
 board with `mark`s, a common-mistake beat (`x` then `ok`), one or two `ask` boards (label "Your turn"),
 an exam-tip beat, a "What you know now" board, and a final board with `{"end": true}` whose last beat says
@@ -108,9 +114,10 @@ the sign-off above.
 
 ## Hullabaloo films (`films/hbc.json`)
 One film per chapter lesson (`hbc-1` to `hbc-25`), in the same tone as the poem films, with one to three
-`pic` boards from the chapter. The sources hold few exact quotations, so a film may quote another chapter
-as long as the `ref` names its real chapter ("Chapter 3"). The checker matches hbc quotations against the
-Hullabaloo files listed in `check.mjs` (`SOURCES`). The Videos tab plays these films on its Hullabaloo
+`pic` boards from the chapter (at least two). A chapter film quotes only its own chapter, with `ref`
+"Chapter N", and only the checked quotations in `HBC_QUOTES` in `check.mjs`; a chapter with none there teaches
+through its pictures and the analysis and borrows no other chapter's lines. Like the poem films, each has an
+"Exam question" board, and every board but the last has at least two things on it. The Videos tab plays these films on its Hullabaloo
 chapter pages (`#video/hullabaloo/<n>`), with the illustrated story video as the Story version.
 
 Check one file: `node english-study-desk/course/films/check.mjs english-study-desk/course/films/hbc.json`.
