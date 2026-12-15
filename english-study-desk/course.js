@@ -69,7 +69,7 @@ const LitCourse = (() => {
     const sections = [
       { h: "The poem in brief", b: [n.summary, ...(n.examFocus ? [{ key: n.examFocus }] : [])] },
       { h: "Context", b: [n.context] },
-      { h: "Form and structure", b: [n.form] },
+      { h: "Form and structure", b: [n.form, ...(o.figs || [])] },   // figs: how the poem moves, and its turn
       { h: "Line by line", lines: n.notes || [], b: [] },
       { h: "Themes", b: [{ table: [["Theme", "What the poem shows"], ...(n.themes || []).map(x => [x.name, x.desc])] }] },
     ];
@@ -240,7 +240,7 @@ const LitCourse = (() => {
     // the lesson film
     if (typeof LitFilm === "object") {
       const host = $("#lcFilm", root);
-      (l.topic === "hbc" ? Promise.resolve(null) : getJSON("course/films/" + l.topic + ".json?v=" + V).catch(() => null)).then(f => {   // hbc has no scripted films yet: built from its notes
+      getJSON("course/films/" + l.topic + ".json?v=" + V).catch(() => null).then(f => {
         if (!host.isConnected) return;
         const s = f?.films?.[l.id], stage = STAGE_OF[t.stage];
         cleanup.push(LitFilm.mount(host, s ? { id: "film-" + l.id, title: d.title || l.title, sub: d.poet || T[l.topic].name, kicker: `${stage.name} ${l.code}`, scenes: s.scenes } : filmOf(l, d)));
@@ -279,7 +279,7 @@ const LitCourse = (() => {
     return `<div class="lc-page">${crumbs([["#home", "Home"], ["", stage ? STAGE_OF[stage].name : "Course"]])}
       <header class="lc-head"><p class="lc-kicker">Cambridge IGCSE Literature in English 0475</p><h1 class="page-title" tabindex="-1">${stage ? esc(STAGE_OF[stage].name) : "The course"}</h1><p>${stage ? esc(STAGE_OF[stage].blurb) : `Every set poem, the novel and the play, and the skills for unseen texts and essays: ${total} lessons in ${ORDER.length} topics, each with a film, notes, an exam-style question and Check yourself.`} <b>${done} of ${total} lessons done.</b></p>
       <nav class="lc-stagepick" aria-label="Stages">${STAGES.map(s => `<a href="#course/${s.id}"${s.id === stage ? ' aria-current="page"' : ""}><i style="background:${s.dot}"></i><b>${esc(s.name)}</b><small>${s.topics.reduce((n, t) => n + T[t].lessons.length, 0)} lessons</small></a>`).join("")}</nav>
-      ${!stage || stage === "poetry" || stage === "prose" ? `<div class="lc-row lc-review">${!stage || stage === "poetry" ? '<a class="lc-btn" href="#poems">Review the set poems →</a>' : ""}${!stage || stage === "prose" ? '<a class="lc-btn' + (stage ? "" : " ghost") + '" href="#t/hbc">Hullabaloo chapter by chapter →</a>' : ""}</div>` : ""}
+      ${!stage || stage === "poetry" || stage === "prose" ? `<div class="lc-row lc-review">${!stage || stage === "poetry" ? '<a class="lc-btn" href="#poems">Review the set poems →</a>' : ""}${!stage || stage === "prose" ? '<a class="lc-btn' + (stage ? "" : " ghost") + '" href="#t/hbc">Hullabaloo chapter by chapter →</a><a class="lc-btn ghost" href="#novel">Review the whole novel →</a>' : ""}</div>` : ""}
       <p class="lc-small">Exam year: <b>${examYear()}</b>. Change it in the <a href="#syllabus">Exam guide</a>; topics not set for your year are greyed.</p></header>
       ${stageList(stage)}</div>`;
   }
@@ -319,7 +319,7 @@ const LitCourse = (() => {
     if (raw === "lesson" && LESSONS[sub]) { location.replace("#l/" + sub); return true; }
     if (raw === "lessons" || raw === "skills" && !sub) { location.replace("#course" + (raw === "skills" ? "/skills" : "")); return true; }
     if (raw === "skills" && sub) { location.replace("#course/" + ({ poetry: "poetry", prose: "prose", drama: "drama", unseen: "skills" }[sub] || "")); return true; }
-    if (!["course", "t", "l", "cards", "poems"].includes(raw)) return false;
+    if (!["course", "t", "l", "cards", "poems", "novel"].includes(raw)) return false;
     if (raw === "t" && !T[sub] || raw === "l" && !LESSONS[sub]) { location.replace("#course"); return true; }
     if (raw === "course" && sub && !STAGE_OF[sub]) { location.replace("#course"); return true; }
     const page = $("#page");
@@ -330,6 +330,7 @@ const LitCourse = (() => {
     if (raw === "t") { document.title = T[sub].name + " | Literature Desk"; page.innerHTML = topicHtml(sub); return true; }
     if (raw === "cards") { document.title = "Flashcards | Literature Desk"; cardsPage(page, sub); return true; }
     if (raw === "poems") { if (typeof LitPoems === "object") LitPoems.page(page, sub); return true; }
+    if (raw === "novel") { if (typeof LitNovel === "object") LitNovel.page(page); return true; }
     const l = LESSONS[sub];
     document.title = l.title + " | Literature Desk";
     page.innerHTML = `<div class="lc-lecture">${rail(l, T[l.topic])}<article class="lc-sheet"><p class="lc-small">Opening ${esc(l.code)} ${esc(l.title)}…</p></article></div>`;

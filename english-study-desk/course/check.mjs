@@ -75,6 +75,7 @@ for (const name of files) {
       exam(f, p.exam, ['poem']);
       pairs(f, 'links', p.links, 2, 1, 4); (p.links || []).forEach(l => { if (!existsSync(join(root, 'poem-notes', String(l[0]).replace('/', '-') + '.json'))) err(f, `link ${l[0]} is not a poem key`); });
       pairs(f, 'cards', p.cards, 2, 8, 12);
+      if (p.figs !== undefined) { if (!Array.isArray(p.figs) || p.figs.length < 1 || p.figs.length > 3) err(f, 'figs: 1–3 diagrams'); else p.figs.forEach((b, i) => b && b.fig ? fig(f, `figs ${i}`, b) : err(f, `figs ${i}: not a diagram`)); }
     }
   } else {
     if (!Array.isArray(d.lessons)) { err(name, 'lessons missing'); continue; }

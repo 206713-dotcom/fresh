@@ -94,6 +94,7 @@ A **beat** is what the voice says while something is added to the board:
 | `{"x": "a weak thing students write"}` | written, then struck through in red |
 | `{"ok": "the better version"}` | written in green with a tick |
 | `{"ask": "the question", "secs": 8}` | Your turn: the question and a countdown ring (`secs` 5–12 thinking time after this beat) |
+| `{"pic": [7, 2]}` | a Hullabaloo chapter picture (chapter 7, scene 0–3 of its storyboard in `set-text-storyboards.js`), pinned centre; the first one is also on the poster |
 | `{"end": true}` | the end card: gisfresh.me |
 
 Icons: book, pen, door, heart, crown, clock, eye, house, tree, moon, sun, rain, mask, curtain, scroll,
@@ -104,3 +105,12 @@ Every film: a hook board ("" label, a `big` title or an icon), teaching boards, 
 board with `mark`s, a common-mistake beat (`x` then `ok`), one or two `ask` boards (label "Your turn"),
 an exam-tip beat, a "What you know now" board, and a final board with `{"end": true}` whose last beat says
 the sign-off above.
+
+## Hullabaloo films (`films/hbc.json`)
+One film per chapter lesson (`hbc-1` to `hbc-25`), in the same tone as the poem films, with one to three
+`pic` boards from the chapter. The sources hold few exact quotations, so a film may quote another chapter
+as long as the `ref` names its real chapter ("Chapter 3"). The checker matches hbc quotations against the
+Hullabaloo files listed in `check.mjs` (`SOURCES`). The Videos tab plays these films on its Hullabaloo
+chapter pages (`#video/hullabaloo/<n>`), with the illustrated story video as the Story version.
+
+Check one file: `node english-study-desk/course/films/check.mjs english-study-desk/course/films/hbc.json`.

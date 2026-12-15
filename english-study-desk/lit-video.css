@@ -118,3 +118,7 @@ body[data-edition="literature"] .vl-topic-bar { position: absolute; left: 0; rig
 body[data-edition="literature"] .vl-topic-bar::after { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--seen) * 100%); background: var(--gallery-accent); }
 body[data-edition="literature"] #page .vl-path-intro { margin-top: 0; }
 :root[data-theme="dark"] body[data-edition="literature"] #page :is(.ps-topic.is-done small, .vl-q[data-answered="right"] .vl-q-why b) { color: #7fe0a6; }
+/* Hullabaloo chapters play the teacher's lesson film; the story's own chapter list waits for the Story version */
+body[data-edition="literature"] #page .vl-side.is-film h4, body[data-edition="literature"] #page .vl-side.is-film ol { display: none; }
+body[data-edition="literature"] #page .vl-filmnote { margin: 0 0 12px; font: 400 15px/1.45 var(--gallery-display, "Jost", sans-serif); color: var(--gallery-ink); }
+body[data-edition="literature"] #page .vl-story { display: inline; min-height: 0; padding: 0; border: 0; background: none; box-shadow: none; font: inherit; font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

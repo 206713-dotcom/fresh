@@ -79,11 +79,16 @@ overlay adds only what those files lack:
       "marks":    [["what earns the marks", "what it looks like"]],
       "exam": { "kind": "poem", "q": "…", "marks": 25, "plan": ["…"], "model": "…" },
       "links": [["volume-1/7", "how this poem connects to that one (theme or method)"]],
-      "cards": [["front", "back"]]
+      "cards": [["front", "back"]],
+      "figs": [{"fig": "flow", "title": "…", "steps": ["…"]}]
     }
   }
 }
 ```
+
+`figs` (optional, 1–3 `flow` or `contrast` diagrams as in section 1) shows how the poem moves: under
+Form and structure in the poem's lesson and as "How the poem moves" on Review the set poems (`#poems`).
+Quotations in them follow the rules below.
 
 ## Rules (accuracy first)
 - **Quotations must be exact** and must come from text already in this repo: the `cue` lines in

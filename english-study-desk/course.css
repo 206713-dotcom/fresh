@@ -296,3 +296,45 @@ body[data-lit-route="course"] #page .crumb { margin: 0; }
 .lp-bytheme span { display: flex; flex-wrap: wrap; gap: 6px; }
 .lp-bytheme a { padding: 4px 10px; border-radius: 999px; background: var(--gallery-field); border: 1px solid var(--gallery-line); color: var(--gallery-ink); text-decoration: none; font-size: 14px; }
 @media (max-width: 640px) { .lp-themes .lc-tablewrap { display: none; } .lp-bytheme { display: block; } }
+
+/* Review the novel (#novel) */
+.ln-parts { display: grid; gap: 14px; }
+.ln-part { border: 1px solid var(--gallery-line); border-radius: 16px; padding: 14px 16px; background: var(--gallery-field); }
+.ln-part h3 { margin: 0 0 4px; font: 600 1.1rem/1.3 Jost, system-ui, sans-serif; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.ln-part h3 span { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--gallery-action); }
+.ln-part h3 small { font-weight: 400; font-size: 13px; opacity: .7; }
+.ln-part > p { margin: 4px 0 10px; }
+.ln-part ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; }
+.ln-part li a { display: flex; gap: 8px; align-items: baseline; padding: 7px 10px; border-radius: 10px; background: var(--gallery-paper, #fff); border: 1px solid var(--gallery-line); color: var(--gallery-ink); text-decoration: none; font-size: 15px; line-height: 1.3; }
+.ln-part li a b { color: var(--gallery-action); min-width: 1.4em; }
+.ln-part li.is-done a { border-color: var(--gallery-action); }
+.ln-part li.is-done a::after { content: "✓"; margin-left: auto; color: var(--gallery-action); }
+.ln-map th, .ln-map td { padding: 6px 4px; text-align: center; } .ln-map td.lc-th { text-align: left; white-space: nowrap; padding: 6px 10px; }
+.ln-map th.ln-n a { color: inherit; text-decoration: none; } .ln-map td.is-alt { background: rgba(0, 0, 0, .035); }
+.ln-map th.is-alt { filter: brightness(.8); }
+.ln-map td.lc-th a { color: var(--gallery-ink); }
+.ln-steps { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 10px; }
+.ln-steps h4 { margin: 0 0 4px; }
+.ln-steps ul { margin: 0; padding-left: 18px; } .ln-steps li li { margin: 4px 0; }
+.ln-steps a { color: var(--gallery-ink); }
+.ln-cast ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ln-cast li { display: grid; grid-template-columns: 11em 1fr; gap: 10px; align-items: center; }
+.ln-cast li > b { font: 600 14px/1.2 Jost, system-ui, sans-serif; }
+.ln-track { display: grid; grid-template-columns: repeat(25, 1fr); gap: 2px; }
+.ln-track a { display: block; text-align: center; font-size: 11px; line-height: 22px; border-radius: 4px; color: transparent; background: rgba(0, 0, 0, .05); text-decoration: none; }
+.ln-track a.is-alt { background: rgba(0, 0, 0, .09); }
+.ln-cast .ln-track a.is-on { background: var(--gallery-action); color: #fff; }
+.ln-bank { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
+.ln-bank > li { display: grid; grid-template-columns: 3.4em 1fr; gap: 10px; padding: 10px 12px; border: 1px solid var(--gallery-line); border-radius: 12px; background: var(--gallery-field); }
+.ln-bank .ln-ch a { display: inline-block; font: 600 13px/1 Jost, system-ui, sans-serif; padding: 6px 7px; border-radius: 8px; background: var(--gallery-action); color: #fff; text-decoration: none; white-space: nowrap; }
+.ln-bank q { font-style: italic; font-size: 1.08rem; }
+.ln-bank small { display: block; margin-top: 2px; opacity: .75; }
+.ln-bank p { margin: 4px 0 0; }
+.ln-page.is-covered .ln-q { color: transparent; background: var(--gallery-line); border-radius: 6px; cursor: pointer; }
+.ln-page.is-covered .ln-q::before, .ln-page.is-covered .ln-q::after { color: transparent; }
+.ln-page.is-covered .ln-q.is-shown { color: inherit; background: none; }
+@media (max-width: 640px) {
+  .ln-map .lc-tablewrap { display: none; } .ln-map .lp-bytheme { display: block; }
+  .ln-cast li { grid-template-columns: 1fr; gap: 4px; }
+  .ln-track a { font-size: 9px; line-height: 18px; }
+}

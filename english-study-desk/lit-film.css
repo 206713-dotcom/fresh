@@ -159,3 +159,12 @@
 .lf2-ptext .lf2-ptitle, .lf2-ptext .lf2-psub { position: static; width: auto; }
 .lf2-ptext .lf2-ptitle { font-size: clamp(0px, 6.6cqw, 6.6cqw); line-height: 1.05; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 @media (max-width: 620px) { .lf2-ptext { top: 18%; width: 84%; } .lf2-ptext .lf2-ptitle { font-size: 10cqw; } .lf2-pobj { top: 58%; } }
+
+/* a scene from the chapter's illustrated film, pinned to the board like a photo */
+.fb-pic { width: calc(44cqw * var(--fit, 1)); align-self: flex-start; margin-left: calc(3cqw * var(--fit, 1)); transform: rotate(-1.2deg); }
+.fb-pic canvas { display: block; width: 100%; height: auto; border-radius: 6px; border: 3px solid rgba(255, 255, 255, .85); box-shadow: 0 6px 16px rgba(0, 0, 0, .35); background: #2b3a30; }
+.fb-item.is-new .fb-pic { animation: fbPop .7s cubic-bezier(.2, 1.4, .4, 1) both; }
+@media (max-width: 640px) { .fb-pic { width: calc(56cqw * var(--fit, 1)); } }
+@media (prefers-reduced-motion: reduce) { .fb-pic { animation: none !important; } }
+.lf2-pobj.fb-pic { width: 29cqw !important; top: 30%; right: 6%; transform: rotate(2deg); }
+@media (max-width: 620px) { .lf2-pobj.fb-pic { width: 44cqw !important; top: 60%; } }

@@ -38,6 +38,7 @@ const LitFilm = (() => {
   function itemHtml(it) {
     if (it.big) return `<div class="fb-big" ${pace(it.big)}>${wds(it.big)}</div><svg class="fb-swoosh" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 80 4, 180 4, 296 10" pathLength="1"/></svg>${sub ? `<p class="fb-sub fb-write">${esc(sub)}</p>` : ""}`;
     if (it.icon) return `<div class="fb-art">${icon(it.icon)}</div>`;
+    if (it.pic) return `<div class="fb-pic"><canvas width="640" height="320" data-fbpic="${+it.pic[0]}|${+it.pic[1]}" aria-hidden="true"></canvas></div>`;   // a scene from the chapter's illustrated film
     if (it.q) return `<div class="fb-quote">${quoteHtml(it)}</div>`;
     if (it.t) return `<p class="fb-t c-${it.c || "white"}" ${pace(it.t)}>${wds(it.t)}</p>`;
     if (it.chain) { let n = 0; const parts = it.chain.map((c, k) => { const h = (k ? `<span class="fb-arrow fb-wd" style="--i:${n++}">→</span> ` : "") + wds(c, n); n += plain(c).split(/\s+/).length; return h; }); return `<p class="fb-chain" ${pace(it.chain.join(" x "))}>${parts.join(" ")}</p>`; }
@@ -47,7 +48,15 @@ const LitFilm = (() => {
     if (it.end) return `<p class="fb-endcard fb-write">gisfresh.me</p>`;
     return "";
   }
-  const where = it => it.big || it.icon || it.q || it.ask ? "c" : it.end ? "e" : "r";
+  const where = it => it.big || it.icon || it.pic || it.q || it.ask ? "c" : it.end ? "e" : "r";
+  // pictures: painted with the novel's own art (set-text-art.js) and again as its picture packs arrive
+  let picsWaiting = false;
+  const paintPic = cv => { const [n, j] = cv.dataset.fbpic.split("|"); try { setTextArt.paint(cv, false, 2, 0.6, n, +j, 0.7, 0); } catch { /* waits for its pictures */ } };
+  function pics(root) {
+    if (typeof setTextArt !== "object") return;
+    root.querySelectorAll("[data-fbpic]").forEach(paintPic);
+    if (!picsWaiting) { picsWaiting = true; setTextArt.preload(false, () => document.querySelectorAll("[data-fbpic]").forEach(paintPic)); }
+  }
 
   // circle, underline or box a word of the last quotation, with an optional label and arrow
   function mark(board, it, animate) {
@@ -116,7 +125,7 @@ const LitFilm = (() => {
     host.innerHTML = `<div class="lf2">
       <div class="lf2-screen">
         <div class="fb" aria-hidden="true"><p class="fb-label"></p><div class="fb-c"></div><div class="fb-r"></div><div class="fb-e"></div><div class="fb-notes"></div><svg class="fb-ink"></svg></div>
-        <button type="button" class="lf2-poster" data-lf="start"><span class="fb-label">${esc(film.kicker || "")}</span><span class="lf2-ptext"><span class="lf2-ptitle">${esc(film.title)}</span>${film.sub ? `<span class="lf2-psub">${esc(film.sub)}</span>` : ""}</span>${(() => { const ic = S.flatMap(x => x.beats.flatMap(b => b.add || [])).find(x => x.icon); return ic ? `<span class="lf2-pobj fb-art">${icon(ic.icon)}</span>` : ""; })()}<span class="lf2-pmeta">${Math.max(1, Math.round(est / 60))} min · lesson film</span><span class="lf2-big" aria-hidden="true"><i></i></span><span class="lf2-sr">Play the lesson film: ${esc(film.title)}</span></button>
+        <button type="button" class="lf2-poster" data-lf="start"><span class="fb-label">${esc(film.kicker || "")}</span><span class="lf2-ptext"><span class="lf2-ptitle">${esc(film.title)}</span>${film.sub ? `<span class="lf2-psub">${esc(film.sub)}</span>` : ""}</span>${(() => { const all = S.flatMap(x => x.beats.flatMap(b => b.add || [])), pc = all.find(x => x.pic), ic = all.find(x => x.icon); return pc ? `<span class="lf2-pobj fb-pic">${itemHtml(pc).replace(/^<div class="fb-pic">|<\/div>$/g, "")}</span>` : ic ? `<span class="lf2-pobj fb-art">${icon(ic.icon)}</span>` : ""; })()}<span class="lf2-pmeta">${Math.max(1, Math.round(est / 60))} min · lesson film</span><span class="lf2-big" aria-hidden="true"><i></i></span><span class="lf2-sr">Play the lesson film: ${esc(film.title)}</span></button>
         <button type="button" class="lf2-tap" data-lf="play" aria-label="Pause" hidden></button>
       </div>
       <div class="lf2-bar" hidden>
@@ -128,6 +137,7 @@ const LitFilm = (() => {
         <button type="button" data-lf="rate" title="Speed">${rate}×</button>
       </div>
       <p class="lf2-cap" hidden aria-live="polite"></p><p class="lf2-src" hidden></p></div>`;
+    pics(host);   // the poster's chapter picture, if it has one
     const $ = q => host.querySelector(q), board = $(".fb"), capEl = $(".lf2-cap");
     const segs = [...host.querySelectorAll("[data-seg]")];
     const fmt = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
@@ -188,8 +198,9 @@ const LitFilm = (() => {
         const wrap = document.createElement("div"); wrap.className = "fb-item" + (animate && !reduced ? " is-new" : ""); wrap.innerHTML = itemHtml(it);
         // a new quotation pushes the last one back, and an older one off the board
         if (it.q) { const qs = [...z.querySelectorAll(".fb-item")].filter(x => x.querySelector(".fb-quote")); qs.slice(0, -1).forEach(x => x.remove()); qs.slice(-1).forEach(x => x.classList.add("is-old")); }
-        if (it.big || it.icon) z.querySelectorAll(".fb-item").forEach(x => x.querySelector(".fb-big,.fb-art") && x.remove());
+        if (it.big || it.icon || it.pic) z.querySelectorAll(".fb-item").forEach(x => x.querySelector(".fb-big,.fb-art,.fb-pic") && x.remove());
         z.append(wrap);
+        if (it.pic) pics(wrap);
       }
     }
     function ring(secs) {

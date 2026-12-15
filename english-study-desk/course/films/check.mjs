@@ -8,6 +8,14 @@ const ICONS = 'book pen door heart crown clock eye house tree moon sun rain mask
 const COLS = ['white', 'yellow', 'green', 'peach', 'blue'];
 const SIGN = 'There are free notes and loads more questions on Fresh at gisfresh.me. Thanks for watching, and I\'ll see you in the next one.';
 let bad = 0;
+// the chapters' illustrated scenes, for pic items: [chapter, scene]
+const root = join(dir, '..', '..');
+const SHOTS = (() => { let b; try { b = new Function('window', readFileSync(join(root, 'set-text-storyboards.js'), 'utf8') + '\nreturn setTextStoryboards;')({}); } catch { return {}; } const h = (b || {}).hullabaloo || {}; return Object.fromEntries(Object.entries(h).map(([k, v]) => [k, v.length])); })();
+// quotations in the Hullabaloo films must be exact, as in course/check.mjs
+const SOURCES = ['set-text-path-hullabaloo.js', 'set-text-guides.js', 'set-text-storyboards.js', 'lesson-extras.js', 'quote-practice.js', 'hullabaloo-practice.js', 'reading-notes.js', 'course/hb.json', 'course/hbs.json', 'course/hbc.json'];
+const norm = t => String(t).replace(/[‘’ʼ`]/g, "'").replace(/[“”]/g, '"').replace(/\\(.)/g, '$1').replace(/\s+/g, ' ').toLowerCase();
+const corpus = norm(SOURCES.map(n => { try { return readFileSync(join(root, n), 'utf8'); } catch { return ''; } }).join('\n'));
+const exact = (f, q) => String(q).split(/\s*(?:…|\.\.\.)\s*/).map(x => norm(x).replace(/^[\s'"]+|[\s'",.;:!?]+$/g, '')).filter(x => x.split(' ').length >= 2).forEach(x => { if (!corpus.includes(x)) err(f, `quotation not found in the sources: "${x}"`); });
 const err = (f, m) => { bad++; console.log(`  ${f}: ${m}`); };
 const str = v => typeof v === 'string' && v.trim().length > 0;
 
@@ -15,7 +23,7 @@ function item(f, it, lastQ) {
   const k = Object.keys(it || {});
   if (str(it.big)) return;
   if (it.icon !== undefined) { if (!ICONS.includes(it.icon)) err(f, `unknown icon ${it.icon}`); return; }
-  if (it.q !== undefined) { if (!str(it.q) || it.q.length > 140) err(f, 'quotation empty or too long'); return 'q'; }
+  if (it.q !== undefined) { if (!str(it.q) || it.q.length > 140) err(f, 'quotation empty or too long'); if (f.startsWith('hbc.json')) exact(f, it.q); return 'q'; }
   if (it.mark !== undefined) {
     if (!['circle', 'underline', 'box'].includes(it.how)) err(f, `mark.how ${it.how}`);
     if (!lastQ) err(f, `mark "${it.mark}" has no quotation on the board`);
@@ -26,13 +34,16 @@ function item(f, it, lastQ) {
   if (it.chain !== undefined) { if (!Array.isArray(it.chain) || it.chain.length < 2 || it.chain.length > 4 || !it.chain.every(str)) err(f, 'chain needs 2–4 texts'); return; }
   if (it.x !== undefined || it.ok !== undefined) { if (!str(it.x || it.ok)) err(f, 'empty x/ok'); return; }
   if (it.ask !== undefined) { if (!str(it.ask)) err(f, 'empty ask'); if (!(it.secs >= 5 && it.secs <= 12)) err(f, 'ask.secs 5–12'); return 'ask'; }
+  if (it.pic !== undefined) { const ok = Array.isArray(it.pic) && it.pic.length === 2 && it.pic.every(Number.isInteger) && SHOTS[it.pic[0]] && it.pic[1] >= 0 && it.pic[1] < SHOTS[it.pic[0]]; if (!ok) err(f, `pic ${JSON.stringify(it.pic)}: needs [chapter, scene] with a scene the chapter has`); return; }
   if (it.end === true) return 'end';
   err(f, `unknown item ${k.join(',')}`);
 }
 
-for (const name of readdirSync(dir).filter(n => n.endsWith('.json')).sort()) {
+// node check.mjs [file as topic.json]: check one file only (a draft), named by its topic
+const only = process.argv[2];
+for (const name of only ? [only.split('/').pop().replace(/^.*?(\w+)\.json$/, '$1.json')] : readdirSync(dir).filter(n => n.endsWith('.json')).sort()) {
   const before = bad;
-  let d; try { d = JSON.parse(readFileSync(join(dir, name), 'utf8')); } catch (e) { err(name, 'not valid JSON: ' + e.message); continue; }
+  let d; try { d = JSON.parse(readFileSync(only || join(dir, name), 'utf8')); } catch (e) { err(name, 'not valid JSON: ' + e.message); continue; }
   if (!d.films || typeof d.films !== 'object') { err(name, 'films missing'); continue; }
   for (const [id, film] of Object.entries(d.films)) {
     const f = `${name} ${id}`;
