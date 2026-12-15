@@ -166,7 +166,7 @@ main { display: block; }
 .lcard-foot { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-3); border-top: 1px solid var(--line-2); padding-top: 9px; font-variant-numeric: tabular-nums; }
 
 /* ---------- lecture ---------- */
-.lecture { display: grid; grid-template-columns: 250px minmax(0, 760px) 200px; gap: 26px; max-width: 1290px; margin: 0 auto; padding: 26px 24px 90px; align-items: start; }
+.lecture { display: grid; grid-template-columns: clamp(220px, 15vw, 280px) minmax(0, 1fr) clamp(190px, 12vw, 240px); gap: clamp(18px, 1.8vw, 32px); max-width: 1880px; margin: 0 auto; padding: 26px clamp(16px, 2.4vw, 40px) 90px; align-items: start; }
 .rail { position: sticky; top: calc(var(--bar) + 18px); max-height: calc(100vh - var(--bar) - 36px); overflow: auto; font-size: 14px; }
 .rail-box { padding: 14px 12px; display: grid; gap: 6px; }
 .rail h4 { font-size: 11.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); padding: 2px 8px 6px; }
@@ -292,7 +292,7 @@ main { display: block; }
 @media (max-width: 620px) {
   .tiles, .board, .cols-2, .opts, .tests { grid-template-columns: minmax(0, 1fr); } .stage-pick { grid-template-columns: repeat(2, 1fr); } .topic { grid-template-columns: 62px 1fr; } .topic-no b { font-size: 32px; }
   .page, .hub { padding-left: 16px; padding-right: 16px; } .ms > div { grid-template-columns: minmax(0, 1fr); } .formulas div { grid-template-columns: minmax(0, 1fr); gap: 6px; } .brand small { display: none; }
-  .notes { font-size: 17px; } .start-top { padding: 14px 16px; } .start h1 { font-size: 36px; } .dl div { grid-template-columns: 110px 1fr; }
+  .notes { font-size: 17px; } .sheet { padding: 24px 16px 30px; border-radius: 16px; } .start-top { padding: 14px 16px; } .start h1 { font-size: 36px; } .dl div { grid-template-columns: 110px 1fr; }
   .stage-pick { grid-template-columns: repeat(4, 1fr); gap: 6px; } .stage-pick a { padding: 10px 6px; justify-items: center; } .stage-pick i { display: none; } .stage-pick b { font-size: 13.5px; gap: 5px; white-space: nowrap; } .stage-pick b::before { width: 6px; height: 6px; }
   .start-copy { gap: 14px; } .start .lede { font-size: 16.5px; } .orb-name { font-size: 0; } .orb-name b { font-size: 18px; } .orb-key { display: none; } .start-foot { gap: 10px; } .start .btn { height: 42px; font-size: 15px; padding: 0 18px; }
 }
