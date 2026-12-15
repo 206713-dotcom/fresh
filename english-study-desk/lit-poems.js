@@ -32,11 +32,12 @@ const LitPoems = (() => {
     return poems.map(([poet, title], i) => { const key = `${set}/${i}`, n = notes[i] || {}, o = over.poems?.[key] || {}; return { i, key, v, poet, title: n.title || title, n, o, big: bigOf(n), lesson: `${v}-${i}` }; });
   }
 
+  const SCHOOL = "volume-1";   // the set GIS studies (Linze, December 2026)
   function head(set, sets, y) {
     const name = s => anthologySets[s].title || anthologySets[s].label || s;
     return `<header class="lc-head"><p class="lc-kicker">Paper 1 · Poetry · Songs of Ourselves</p><h1 class="page-title" tabindex="-1">Review the set poems</h1>
       <p>For ${y} exams Cambridge sets the poems below. You answer on <b>one</b> poem from the set your school studies, so know all fifteen: what each says, how it says it, and which others it links to.</p>
-      ${sets.length > 1 ? `<nav class="lp-sets" aria-label="Poem sets">${sets.map(s => `<a href="#poems/${s}"${s === set ? ' aria-current="page"' : ""}>${esc(name(s))}</a>`).join("")}</nav><p class="lc-small">Two sets are listed for ${y}. Ask your teacher which one your class studies.</p>` : ""}
+      ${sets.length > 1 ? `<nav class="lp-sets" aria-label="Poem sets">${sets.map(s => `<a href="#poems/${s}"${s === set ? ' aria-current="page"' : ""}>${esc(name(s))}${s === SCHOOL ? " · GIS" : ""}</a>`).join("")}</nav><p class="lc-small">${sets.includes(SCHOOL) ? `GIS studies ${esc(name(SCHOOL))}, the set with The Cockroach. The other set for ${y} is here too.` : `Two sets are listed for ${y}. Ask your teacher which one your class studies.`}</p>` : ""}
       ${sets.length ? "" : `<p class="lc-small">No set is listed for ${y}. Change the exam year in the <a href="#syllabus">Exam guide</a>.</p>`}</header>`;
   }
 
@@ -85,7 +86,7 @@ const LitPoems = (() => {
   }
 
   async function page(root, sub) {
-    const y = year(), sets = setsFor(y), set = SETS[sub] ? sub : sets[0] || "volume-1";
+    const y = year(), sets = setsFor(y), set = SETS[sub] ? sub : (sets.includes(SCHOOL) ? SCHOOL : sets[0]) || SCHOOL;
     document.title = "Review the set poems | Literature Desk";
     root.innerHTML = `<div class="lc-page lp-page"><p class="lc-small">Loading the poems…</p></div>`;
     const want = location.hash;
