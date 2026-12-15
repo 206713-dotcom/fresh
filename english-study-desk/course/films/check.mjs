@@ -1,0 +1,69 @@
+// Checks the lesson-film scripts against FORMAT.md. Run: node english-study-desk/course/films/check.mjs
+import { readFileSync, readdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const dir = dirname(fileURLToPath(import.meta.url));
+const ICONS = 'book pen door heart crown clock eye house tree moon sun rain mask curtain scroll letter bird flower boat star chain bulb mountain plough monkey ring crowd mirror road fire child hand wave key'.split(' ');
+const COLS = ['white', 'yellow', 'green', 'peach', 'blue'];
+const SIGN = 'There are free notes and loads more questions on Fresh at gisfresh.me. Thanks for watching, and I\'ll see you in the next one.';
+let bad = 0;
+const err = (f, m) => { bad++; console.log(`  ${f}: ${m}`); };
+const str = v => typeof v === 'string' && v.trim().length > 0;
+
+function item(f, it, lastQ) {
+  const k = Object.keys(it || {});
+  if (str(it.big)) return;
+  if (it.icon !== undefined) { if (!ICONS.includes(it.icon)) err(f, `unknown icon ${it.icon}`); return; }
+  if (it.q !== undefined) { if (!str(it.q) || it.q.length > 140) err(f, 'quotation empty or too long'); return 'q'; }
+  if (it.mark !== undefined) {
+    if (!['circle', 'underline', 'box'].includes(it.how)) err(f, `mark.how ${it.how}`);
+    if (!lastQ) err(f, `mark "${it.mark}" has no quotation on the board`);
+    else if (!lastQ.toLowerCase().includes(String(it.mark).toLowerCase())) err(f, `mark "${it.mark}" is not in "${lastQ}"`);
+    return;
+  }
+  if (it.t !== undefined) { if (!str(it.t)) err(f, 'empty t'); if (it.c && !COLS.includes(it.c)) err(f, `colour ${it.c}`); return; }
+  if (it.chain !== undefined) { if (!Array.isArray(it.chain) || it.chain.length < 2 || it.chain.length > 4 || !it.chain.every(str)) err(f, 'chain needs 2–4 texts'); return; }
+  if (it.x !== undefined || it.ok !== undefined) { if (!str(it.x || it.ok)) err(f, 'empty x/ok'); return; }
+  if (it.ask !== undefined) { if (!str(it.ask)) err(f, 'empty ask'); if (!(it.secs >= 5 && it.secs <= 12)) err(f, 'ask.secs 5–12'); return 'ask'; }
+  if (it.end === true) return 'end';
+  err(f, `unknown item ${k.join(',')}`);
+}
+
+for (const name of readdirSync(dir).filter(n => n.endsWith('.json')).sort()) {
+  const before = bad;
+  let d; try { d = JSON.parse(readFileSync(join(dir, name), 'utf8')); } catch (e) { err(name, 'not valid JSON: ' + e.message); continue; }
+  if (!d.films || typeof d.films !== 'object') { err(name, 'films missing'); continue; }
+  for (const [id, film] of Object.entries(d.films)) {
+    const f = `${name} ${id}`;
+    if (!Array.isArray(film.scenes) || film.scenes.length < 6) { err(f, 'needs at least 6 scenes'); continue; }
+    let words = 0, asks = 0, ends = 0, xs = 0, marks = 0;
+    film.scenes.forEach((s, i) => {
+      if (typeof s.label !== 'string') err(f, `scene ${i} label missing`);
+      if (!Array.isArray(s.beats) || s.beats.length < 1 || s.beats.length > 9) err(f, `scene ${i}: 1–9 beats`);
+      let lastQ = null, items = 0;
+      for (const b of s.beats || []) {
+        if (!str(b.say)) err(f, `scene ${i}: beat without say`);
+        if (/[<>{}$]|e\.g\.|\(/.test(b.say || '')) err(f, `scene ${i}: say has symbols or brackets: ${String(b.say).slice(0, 50)}`);
+        words += String(b.say || '').split(/\s+/).filter(Boolean).length;
+        for (const it of b.add || []) {
+          items++;
+          const r = item(`${f} scene ${i}`, it, lastQ);
+          if (r === 'q') lastQ = it.q; if (r === 'ask') asks++; if (r === 'end') ends++;
+          if (it.x) xs++; if (it.mark) marks++;
+        }
+      }
+      if (items > 8) err(f, `scene ${i}: ${items} items is too many for one board`);
+    });
+    const last = film.scenes[film.scenes.length - 1], lastSay = last.beats?.[last.beats.length - 1]?.say || '';
+    if (words < 650 || words > 1250) err(f, `${words} spoken words (want 750–1100)`);
+    if (asks < 1 || asks > 2) err(f, `${asks} Your turn questions (want 1–2)`);
+    if (ends !== 1 || !(last.beats || []).some(b => (b.add || []).some(x => x.end))) err(f, 'the last scene needs the end card');
+    if (!lastSay.includes(SIGN)) err(f, 'the last beat must end with the sign-off');
+    if (!xs) err(f, 'no common mistake (x)');
+    if (!marks) err(f, 'no marked quotation');
+  }
+  console.log(`${name}: ${bad === before ? 'ok' : 'errors above'} (${Object.keys(d.films).length} films)`);
+}
+console.log(bad ? `${bad} problem(s)` : 'all ok');
+process.exit(bad ? 1 : 0);

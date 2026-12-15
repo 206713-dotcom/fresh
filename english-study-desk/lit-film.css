@@ -1,0 +1,102 @@
+/* Lesson films: the Fresh film board (dark green ground, Mynerve handwriting, chalk marks). */
+@font-face { font-family: "Mynerve"; src: url("fonts/mynerve-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+.lf2 { margin: 0 0 8px; }
+.lf2-screen { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; container-type: inline-size; background: #06120f; color: #f4f4ee; user-select: none; }
+.fb, .lf2-poster { position: absolute; inset: 0; background:
+  radial-gradient(70% 55% at 78% 88%, rgba(44, 84, 86, .55), rgba(44, 84, 86, 0) 70%),
+  radial-gradient(120% 90% at 30% 10%, rgba(18, 44, 38, .9), rgba(6, 18, 15, 0) 70%),
+  linear-gradient(180deg, #04100d 0%, #0a1d1a 55%, #0f2626 100%); font-family: "Mynerve", "Comic Sans MS", cursive; }
+.fb { --sh: 0 .05em .03em rgba(0, 0, 0, .85), 0 0 .12em rgba(0, 0, 0, .6); }
+.fb-label, .lf2-poster .fb-label { position: absolute; left: 5.6%; top: 6.5%; margin: 0; font: 400 3.5cqw/1 "Mynerve", cursive; color: #f2c14e; text-shadow: var(--sh, 0 .05em .03em #000); letter-spacing: .01em; }
+.fb-lbl-in .fb-label { animation: fbWrite .7s linear both; }
+.fb-c { position: absolute; left: 5.6%; top: 18%; width: 52%; bottom: 8%; display: flex; flex-direction: column; justify-content: safe center; gap: 2.2cqw; }
+.fb-r { position: absolute; left: 61%; top: 17%; width: 35%; display: flex; flex-direction: column; gap: 1.3cqw; }
+.fb-wide .fb-r { left: 5.6%; width: 74%; top: 20%; gap: calc(1.6cqw * var(--fit, 1)); }
+.fb-wide .fb-r .fb-t { font-size: calc(3.1cqw * var(--fit, 1)); } .fb-wide .fb-r .fb-chain { font-size: calc(3.3cqw * var(--fit, 1)); }
+.fb-e { position: absolute; right: 5%; bottom: 7%; }
+.fb-notes { position: absolute; inset: 0; pointer-events: none; }
+.fb-ink { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.fb-ink path { fill: none; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 .15cqw .1cqw rgba(0, 0, 0, .6)); }
+.fb-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: fbDraw .7s ease-out forwards; } .fb-draw.fb-late { animation-delay: .55s; }
+.fb p { margin: 0; text-shadow: var(--sh); }
+.fb-write { animation: fbWrite var(--wt, .9s) linear both; }
+.fb-item:not(.is-new) .fb-write, .fb-item:not(.is-new) .fb-icon > *, .fb-item:not(.is-new) .fb-wd, .fb-item:not(.is-new) .fb-strike { animation: none; }
+.fb-wd { display: inline-block; }
+.fb-item.is-new .fb-wd { animation: fbWord .32s ease-out both; animation-delay: calc(var(--i) * var(--wd, .12s)); }
+@keyframes fbWord { from { opacity: 0; clip-path: inset(-25% 100% -25% 0); } to { opacity: 1; clip-path: inset(-25% -5% -25% 0); } }
+.fb-big { font: 400 calc(7cqw * var(--fit, 1))/1.05 "Mynerve", cursive; color: #f4f4ee; text-shadow: var(--sh); }
+.fb-art { position: relative; width: calc(19cqw * var(--fit, 1)); align-self: flex-start; margin-left: calc(4cqw * var(--fit, 1)); }
+.fb-icon { width: 100%; display: block; } .fb-icon > * { fill: none; stroke: #d6eadf; stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; filter: drop-shadow(0 .3cqw .25cqw rgba(0, 0, 0, .7)); }
+.fb-item.is-new .fb-icon > * { stroke-dashoffset: 1; animation: fbDraw 1.6s ease-out forwards; }
+.fb-shadow { display: block; width: 70%; height: 1.6cqw; margin: .4cqw auto 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0)); }
+.fb-quote { position: relative; }
+.fb-q { font: 400 calc(4.3cqw * var(--fit, 1))/1.42 "Mynerve", cursive; color: #f7f7f0; }
+.fb-q span { display: inline-block; }
+.fb-ref { display: inline-block; font-size: calc(2.1cqw * var(--fit, 1)); color: #f4a07a; margin-top: calc(.6cqw * var(--fit, 1)) !important; }
+.fb-item.is-old { opacity: .38; transform: scale(.82); transform-origin: left top; transition: opacity .4s, transform .4s; }
+.fb-item.is-old .fb-q { font-size: calc(3.2cqw * var(--fit, 1)); }
+.fb-t { font: 400 calc(2.55cqw * var(--fit, 1))/1.3 "Mynerve", cursive; }
+.c-white { color: #f4f4ee; } .c-yellow { color: #f2c14e; } .c-green { color: #c8f26a; } .c-peach { color: #f4a07a; } .c-blue { color: #8cc8ff; }
+.fb-chain { font: 400 calc(2.7cqw * var(--fit, 1))/1.3 "Mynerve", cursive; color: #c8f26a; } .fb-arrow { color: #f4f4ee; margin: 0 .9cqw; }
+.fb-x { position: relative; font: 400 calc(2.5cqw * var(--fit, 1))/1.3 "Mynerve", cursive; color: #f4f4ee; display: inline-block; align-self: flex-start; }
+.fb-strike { position: absolute; left: -2%; top: 52%; height: .3cqw; width: 104%; background: #ff5b4a; border-radius: 9px; transform: rotate(-2deg); transform-origin: left; box-shadow: 0 .1cqw .1cqw #000a; }
+.fb-item.is-new .fb-strike { animation: fbStrike .45s ease-out both; animation-delay: calc(var(--n, 6) * var(--wd, .12s) + .6s); }
+.fb-ok { font: 400 calc(2.5cqw * var(--fit, 1))/1.3 "Mynerve", cursive; color: #c8f26a; } .fb-ok b { font-weight: 400; color: #c8f26a; }
+.fb-ask p { font: 400 calc(3.5cqw * var(--fit, 1))/1.35 "Mynerve", cursive; color: #f4f4ee; }
+.fb-ring { position: absolute; left: 86%; top: 5%; width: 5.6cqw; height: 5.6cqw; opacity: 0; transition: opacity .3s; }
+.fb-ring.is-on { opacity: 1; } .fb-ring.is-done { opacity: 0; transition-delay: .6s; }
+.fb-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); } .fb-ring circle { fill: none; stroke: #f2c14e; stroke-width: 2.2; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.fb-ring.is-on circle { animation: fbRing var(--secs, 8s) linear forwards; }
+.fb-ring b { position: absolute; inset: 0; display: grid; place-items: center; font: 400 2.4cqw "Mynerve", cursive; color: #f4f4ee; }
+.fb-note { position: absolute; font: 400 calc(2.3cqw * var(--fit, 1))/1.2 "Mynerve", cursive; color: #f4a07a; max-width: 30%; }
+.fb-note.fb-late { animation-delay: .7s; }
+.fb-endcard { font: 400 calc(3cqw * var(--fit, 1)) "Mynerve", cursive; color: #f2c14e; border-bottom: calc(.25cqw * var(--fit, 1)) solid #f2c14e; padding-bottom: calc(.2cqw * var(--fit, 1)); }
+@keyframes fbWrite { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -2% -20% 0); } }
+@keyframes fbDraw { to { stroke-dashoffset: 0; } }
+@keyframes fbStrike { from { transform: rotate(-2deg) scaleX(0); } }
+@keyframes fbRing { to { stroke-dashoffset: 1; } }
+/* the poster: the film's first board, with a play button */
+.lf2-poster { border: 0; color: inherit; cursor: pointer; text-align: left; padding: 0; }
+.lf2-ptitle { position: absolute; left: 5.6%; top: 36%; width: 62%; font: 400 6.4cqw/1.05 "Mynerve", cursive; color: #f4f4ee; text-shadow: 0 .05em .03em #000; }
+.lf2-pmeta { position: absolute; left: 5.6%; bottom: 9%; font: 400 2.2cqw "Mynerve", cursive; color: #f4a07a; }
+.lf2-big { position: absolute; right: 9%; top: 50%; translate: 0 -50%; width: 11cqw; height: 11cqw; border-radius: 50%; border: .35cqw solid #f2c14e; display: grid; place-items: center; transition: scale .15s; }
+.lf2-big i { width: 0; height: 0; border-style: solid; border-width: 2.2cqw 0 2.2cqw 3.6cqw; border-color: transparent transparent transparent #f2c14e; margin-left: .8cqw; }
+.lf2-poster:hover .lf2-big { scale: 1.06; }
+.lf2-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.lf2-tap { position: absolute; inset: 0; background: none; border: 0; cursor: pointer; }
+/* controls and captions */
+.lf2-bar { display: flex; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.lf2-bar > button { min-width: 38px; height: 34px; padding: 0 10px; border-radius: 99px; border: 1px solid var(--gallery-line); background: var(--gallery-card); color: var(--gallery-ink); font: 600 13px Jost, system-ui, sans-serif; cursor: pointer; }
+.lf2-bar > button[aria-pressed="false"] { opacity: .55; }
+.lf2-pp i { display: block; width: 10px; height: 12px; margin: auto; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor; box-sizing: border-box; }
+.lf2-pp.is-playing i { border-width: 0 3.5px; border-color: currentColor; width: 10px; }
+.lf2-segs { flex: 1 1 160px; display: flex; gap: 3px; min-width: 120px; }
+.lf2-segs button { flex: 1; padding: 9px 0; border: 0; background: none; cursor: pointer; }
+.lf2-segs i { display: block; height: 5px; border-radius: 9px; background: var(--gallery-inset); overflow: hidden; } .lf2-segs b { display: block; height: 100%; width: 0; background: var(--gallery-accent); }
+.lf2-segs .is-past b { width: 100% !important; }
+.lf2-time { font: 500 12.5px Jost, system-ui, sans-serif; color: var(--gallery-muted); min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
+#page .lf2-cap { margin: 8px 0 0; padding: 10px 14px; border-radius: 12px; background: #0b1d1a; color: #f4f4ee; font: 400 16px/1.5 Jost, system-ui, sans-serif; min-height: 1.5em; }
+#page .lf2-src { margin: 4px 2px 0; font: 400 12.5px Jost, system-ui, sans-serif; color: var(--gallery-muted); }
+@media (max-width: 620px) { .lf2-screen { border-radius: 12px; } .lf2-time { display: none; } #page .lf2-cap { font-size: 15px; } }
+@media (prefers-reduced-motion: reduce) { .fb-wd, .fb-write, .fb-draw, .fb-icon > *, .fb-strike, .fb-lbl-in .fb-label { animation: none !important; stroke-dashoffset: 0 !important; } }
+/* the page styles every p in a serif: the board keeps its handwriting */
+#page .lf2 .fb, #page .lf2 .fb :is(p, span, b, div) { font-family: "Mynerve", "Comic Sans MS", cursive !important; }
+#page .lf2 .fb p { line-height: inherit; }
+#page .lf2 .fb-icon { width: 100% !important; height: auto !important; max-width: none; }
+#page .lf2 .fb-ink, #page .lf2 .fb-ring svg { max-width: none; }
+/* phones: a taller board, bigger handwriting, the notes under the picture */
+@media (max-width: 620px) {
+  .lf2-screen { aspect-ratio: 1 / 1; }
+  .fb-label, .lf2-poster .fb-label { font-size: 6cqw; top: 5%; }
+  .fb-c { top: 15%; bottom: auto; height: 44%; width: 89%; gap: 3cqw; }
+  .fb-r { left: 5.6%; top: 61%; width: 89%; gap: 1.6cqw; }
+  .fb-wide .fb-r { top: 18%; width: 89%; }
+  .fb-q { font-size: calc(6.6cqw * var(--fit, 1)); } .fb-item.is-old .fb-q { font-size: calc(4.6cqw * var(--fit, 1)); } .fb-ref { font-size: calc(3.6cqw * var(--fit, 1)); }
+  .fb-t, .fb-x, .fb-ok, .fb-wide .fb-r .fb-t { font-size: calc(4.6cqw * var(--fit, 1)); } .fb-chain, .fb-wide .fb-r .fb-chain { font-size: calc(4.8cqw * var(--fit, 1)); }
+  .fb-big { font-size: calc(11cqw * var(--fit, 1)); } .fb-art { width: calc(30cqw * var(--fit, 1)); } .fb-ask p { font-size: calc(5.6cqw * var(--fit, 1)); }
+  .fb-note { font-size: calc(4cqw * var(--fit, 1)); max-width: 60%; } .fb-endcard { font-size: calc(5.4cqw * var(--fit, 1)); }
+  .fb-ring { width: 10cqw; height: 10cqw; left: 84%; top: 4%; } .fb-ring b { font-size: 4.4cqw; }
+  .lf2-ptitle { font-size: 10cqw; width: 80%; top: 30%; } .lf2-pmeta { font-size: 4.2cqw; } .lf2-big { width: 18cqw; height: 18cqw; right: 8%; top: auto; bottom: 8%; translate: none; }
+  .lf2-big i { border-width: 3.6cqw 0 3.6cqw 6cqw; }
+  .lf2-bar { gap: 4px; flex-wrap: nowrap; } .lf2-bar > button { min-width: 32px; padding: 0 7px; font-size: 12px; } .lf2-segs { min-width: 60px; }
+}

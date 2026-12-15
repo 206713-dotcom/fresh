@@ -5,7 +5,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { KokoroTTS } from './deps/node_modules/kokoro-js/dist/kokoro.js';
 import { AutoTokenizer, env, RawAudio, StyleTextToSpeech2Model } from './deps/node_modules/@huggingface/transformers/dist/transformers.node.mjs';
-import { VOICE, SPEED, DTYPE } from './voice.mjs';
+import { voiceFor, DTYPE } from './voice.mjs';
 
 const LEAD = 0.12, BREATH = 0.28, TAIL = 0.6;
 env.allowRemoteModels = false;
@@ -20,7 +20,7 @@ const all = JSON.parse(readFileSync(new URL('./cues.json', import.meta.url), 'ut
 mkdirSync('out', { recursive: true });
 
 const SAY = [[/\bEgeus\b/g, 'Ee-jee-us'], [/\bTheseus\b/g, 'Thee-see-us'], [/\bThisbe\b/g, 'Thizbee'], [/\bShahkot\b/g, 'Shah-kot'], [/\bKulfi\b/g, 'Koolfee'],
-  [/\bCMO\b/g, 'C M O'], [/\bAmmaji\b/g, 'Ahm-maji'], [/\bDesai\b/g, 'Day-sigh'], [/[‘’“”]/g, ''], [/·/g, ','], [/\s*[—–]\s*/g, ', '], [/\s*\/\s*/g, ', '], [/\bvs\.?\s/g, 'versus ']];
+  [/\bCMO\b/g, 'C M O'], [/\bAmmaji\b/g, 'Ahm-maji'], [/\bDesai\b/g, 'Day-sigh'], [/\bBehn\b/g, 'Bain'], [/\bSzirtes\b/g, 'Seer-tesh'], [/\bMungoshi\b/g, 'Moon-go-shee'], [/\bChingono\b/g, 'Ching-go-no'], [/\bZimunya\b/g, 'Zee-moon-ya'], [/\bKolatkar\b/g, 'Ko-lat-kar'], [/\bChattarji\b/g, 'Chat-ar-jee'], [/\bAmadiume\b/g, 'Ah-mah-dee-oo-meh'], [/\bgisfresh\.me\b/g, 'G I S fresh dot me'], [/\bGIS\b/g, 'G I S'], [/[‘’“”]/g, ''], [/·/g, ','], [/\s*[—–]\s*/g, ', '], [/\s*\/\s*/g, ', '], [/\bvs\.?\s/g, 'versus ']];
 const say = s => SAY.reduce((t, [a, b]) => t.replace(a, b), s).replace(/\s+/g, ' ').trim();
 // the same sentence split as the player's captions
 const sentences = s => String(s).trim().split(/(?<=[.!?])\s+/).filter(Boolean);
@@ -33,11 +33,11 @@ function chunks(text) {   // a long sentence is read in pieces short enough for 
 }
 
 for (const id of process.argv.slice(2)) {
-  const { sig, cues } = all[id];
+  const { sig, cues } = all[id], { voice: VOICE, speed: SPEED } = voiceFor(id);
   let rate = 24000;
   const pieces = [], d = [], st = [], sp = [];
   const t0 = Date.now();
-  for (const [text, minS] of cues) {
+  for (const [text, minS, extra = 0] of cues) {
     const lead = Math.round(LEAD * rate), gap = Math.round(BREATH * rate);
     const clips = [], starts = [];
     let at = lead;
@@ -53,7 +53,7 @@ for (const id of process.argv.slice(2)) {
     }
     const spoke = at - gap;
     // questions keep their thinking time; everything else ends shortly after the voice
-    const total = Math.max(spoke + Math.round(TAIL * rate), Math.round((minS || 0) * rate));
+    const total = Math.max(spoke + Math.round((TAIL + extra) * rate), Math.round((minS || 0) * rate));
     const scene = new Float32Array(total);
     for (const [o, c] of clips) scene.set(c, o);
     pieces.push(scene); d.push(Math.round(total / rate * 1000) / 1000); st.push(starts); sp.push(Math.round(spoke / rate * 1000) / 1000);

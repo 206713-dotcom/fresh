@@ -73,7 +73,7 @@ const LitCourse = (() => {
     ];
     if (o.links?.length) sections.push({ h: "Connections", links: o.links, b: [] });
     const check = (quiz?.mcq || []).slice(0, 8).map(x => ({ q: x.q, o: x.options, a: x.answer, why: x.why }));
-    return { id: l.id, title: n.title || l.title, poet: n.poet || l.poet, key, first: o.first || n.summary, sections, quotes: o.quotes, mistakes: o.mistakes, marks: o.marks, exam: o.exam, check, cards: o.cards, short: quiz?.short };
+    return { id: l.id, title: n.title || l.title, poet: n.poet || l.poet, key, raw: n, first: o.first || n.summary, sections, quotes: o.quotes, mistakes: o.mistakes, marks: o.marks, exam: o.exam, check, cards: o.cards, short: quiz?.short };
   }
 
   /* ---------- rendering blocks ---------- */
@@ -88,10 +88,6 @@ const LitCourse = (() => {
     if (b.eg) return `<div class="lc-box lc-eg"><span>${esc(b.label || "Worked example")}</span><p>${inl(b.eg)}</p></div>`;
     if (b.q) return `<blockquote class="lc-quote"><p>${esc(b.q)}</p>${b.ref ? `<cite>${esc(b.ref)}</cite>` : ""}</blockquote>`;
     return "";
-  }
-  function linesHtml(lines, key) {
-    return `<ol class="lc-lines">${lines.map(x => `<li><p class="lc-cue"><span>Line${x.lines && x.lines[0] !== x.lines[1] ? "s " + x.lines.join("–") : " " + (x.lines || [""])[0]}</span>${esc(x.cue || "")}</p><p>${esc(x.meaning || "")}</p>${(x.methods || []).length ? `<ul class="lc-methods">${x.methods.map(m => `<li><b>${esc(m.name)}</b>${m.quote ? ` <q>${esc(m.quote)}</q>` : ""}${m.effect || m.desc ? " " + esc(m.effect || m.desc) : ""}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ol>
-      <p class="lc-more"><a href="#poem/${key}">Open the full line-by-line reader, with the poem's quiz →</a></p>`;
   }
   function linksHtml(links) {
     return `<ul class="lc-links">${links.map(([k, why]) => { const [set, i] = k.split("/"), p = anthologySets[set]?.poems[+i], t = ORDER.find(x => T[x].set === set); return p ? `<li><a href="#l/${t}-${i}"><b>${esc(p[1])}</b> <small>${esc(p[0])}</small></a><span>${inl(why)}</span></li>` : ""; }).join("")}</ul>`;
@@ -121,7 +117,7 @@ const LitCourse = (() => {
     const t = T[l.topic], stage = STAGE_OF[t.stage], s = st();
     const names = [], body = [];
     const sec = (name, html, extra = "") => { names.push(name); body.push(`<section class="lc-sec"${extra}><h2 data-secno="${names.length}"><span>${names.length}</span>${esc(name)}</h2>${html}</section>`); };
-    (d.sections || []).forEach(x => sec(x.h, x.lines ? linesHtml(x.lines, d.key) : x.links ? linksHtml(x.links) : x.b.map(block).join("")));
+    (d.sections || []).forEach(x => sec(x.h, x.lines ? `<div class="lc-reader"></div><p class="lc-more"><a href="#poem/${d.key}">Open the full poem page, with its quiz →</a></p>` : x.links ? linksHtml(x.links) : x.b.map(block).join("")));
     const vids = videosHtml(l);
     if (vids) sec(t.text === "hullabaloo" ? "Chapter videos" : "Scene videos", `<p>Each chapter is told with illustrated scenes and narration, then the key points, a quotation and questions to pause on.</p>${vids}`);
     if (d.quotes?.length) sec("Key quotations", `<div class="lc-tablewrap"><table class="lc-table lc-qt"><thead><tr><th>Quotation</th><th>${t.set ? "Method" : "Where"}</th><th>${t.set ? "Effect" : "What it shows"}</th></tr></thead><tbody>${d.quotes.map(([a, b, c]) => `<tr><td class="lc-th"><q>${esc(a)}</q></td><td>${inl(b)}</td><td>${inl(c)}</td></tr>`).join("")}</tbody></table></div>`);
@@ -224,30 +220,44 @@ const LitCourse = (() => {
       const links = $$(".lc-toc a", root), io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle("is-on", a.dataset.sec === en.target.dataset.secno)); }), { rootMargin: "-80px 0px -70% 0px" });
       $$("h2[data-secno]", root).forEach(h => io.observe(h)); cleanup.push(() => io.disconnect());
     }
+    // line by line, with the poem
+    const rd = $(".lc-reader", root);
+    if (rd && d.raw && typeof LitReader === "object") {
+      const mountReader = () => {
+        const site = typeof anthologyTexts === "object" ? anthologyTexts[d.key] : null, text = site?.text || d.raw.text || "";
+        const own = !text && typeof savedPoemText === "function" ? savedPoemText(d.key) : "";
+        const stop = LitReader.mount(rd, { key: d.key, data: d.raw, text, own, source: site?.source || d.raw.source || "", onOwn: v => { if (typeof savePoemText === "function") savePoemText(d.key, v); stop(); mountReader(); } });
+        cleanup.push(stop);
+      };
+      mountReader();
+    }
     // the lesson film
-    if (typeof LitFilm === "object") cleanup.push(LitFilm.mount($("#lcFilm", root), filmOf(l, d)));
+    if (typeof LitFilm === "object") {
+      const host = $("#lcFilm", root);
+      getJSON("course/films/" + l.topic + ".json?v=" + V).catch(() => null).then(f => {
+        if (!host.isConnected) return;
+        const s = f?.films?.[l.id], stage = STAGE_OF[t.stage];
+        cleanup.push(LitFilm.mount(host, s ? { id: "film-" + l.id, title: d.title || l.title, kicker: `${stage.name} ${l.code}`, scenes: s.scenes } : filmOf(l, d)));
+      });
+    }
   }
 
-  // the film: title, first look, each section's main points, quotations, marks, the question, a recap
+  // a film built from the notes, for a lesson whose script is not written yet (same board, the device's voice)
   function filmOf(l, d) {
     const t = T[l.topic], stage = STAGE_OF[t.stage], scenes = [];
-    const pts = b => typeof b === "string" ? [b] : b.ul || b.ol || (b.key ? [b.key] : b.tip ? [b.tip] : b.table ? b.table.slice(1).map(r => r.slice(0, 2).join(": ")) : b.eg ? [b.eg] : []);
-    const first = s => String(s).replace(/\*\*/g, "").split(/(?<=[.!?])\s+/)[0];
-    scenes.push({ k: "title", kicker: `${stage.name} ${l.code}`, h: d.title || l.title, sub: d.poet || t.name, say: `${d.title || l.title}${d.poet ? ", by " + d.poet : ""}. ${String(d.first).replace(/\*\*/g, "")}` });
+    const pl = s => String(s || "").replace(/\*\*/g, "");
+    const first = s => pl(s).split(/(?<=[.!?])\s+/)[0];
+    const pts = b => typeof b === "string" ? [b] : b.ul || b.ol || (b.key ? [b.key] : b.tip ? [b.tip] : b.eg ? [b.eg] : []);
+    scenes.push({ label: "", beats: [{ say: `${d.title || l.title}${d.poet ? ", by " + d.poet : ""}.`, add: [{ big: d.title || l.title }] }, { say: pl(d.first) }] });
     for (const x of d.sections || []) {
-      let items;
-      if (x.lines) items = x.lines.slice(0, 4).map(y => ({ q: y.cue || (y.methods || []).map(m => m.quote).filter(Boolean)[0] || "", p: first(y.meaning || "") }));
-      else if (x.links) items = x.links.slice(0, 3).map(([k, why]) => { const [set, i] = k.split("/"); return { p: (anthologySets[set]?.poems[+i]?.[1] || "") + ": " + first(why) }; });
-      else items = x.b.flatMap(pts).slice(0, 4).map(p => ({ p: first(p) }));
-      items = items.filter(y => y.p && y.p.length > 3);
-      if (!items.length) continue;
-      scenes.push({ k: x.lines ? "lines" : "points", h: x.h, items, say: x.h + ". " + items.map(y => (y.q ? y.q.replace(/[,;:]$/, "") + ". " : "") + y.p).join(" ") });
+      const items = x.lines ? x.lines.slice(0, 3).map(y => ({ q: y.cue || (y.methods || []).map(m => m.quote).filter(Boolean)[0], p: first(y.meaning) })) : x.links ? [] : x.b.flatMap(pts).slice(0, 3).map(p => ({ p: first(p) }));
+      const beats = items.filter(y => y.p).map(y => ({ say: (y.q ? y.q + ". " : "") + y.p, add: [y.q ? { q: y.q } : { t: y.p.length > 90 ? y.p.slice(0, 88).replace(/\s+\S*$/, "") + "…" : y.p, c: "white" }] }));
+      if (beats.length) scenes.push({ label: x.h, beats });
     }
-    (d.quotes || []).slice(0, 3).forEach(([q, m, e]) => scenes.push({ k: "quote", h: "A quotation to learn", q, m, p: first(e), say: `A quotation to learn. ${q}. ${String(m).replace(/\*\*/g, "")}. ${first(e)}` }));
-    if (d.marks?.length) { const items = d.marks.slice(0, 3).map(([a]) => ({ p: first(a) })); scenes.push({ k: "points", h: "What earns the marks", items, say: "What earns the marks. " + items.map(y => y.p).join(" ") }); }
-    if (d.exam) scenes.push({ k: "exam", h: "Try this question", q: d.exam.q, say: "Try this question. " + String(d.exam.q).replace(/\*\*/g, "") + " Pause the film and plan three points before you read on." });
-    scenes.push({ k: "end", h: "Now check yourself", sub: d.check?.length ? `${d.check.length} questions below` : "Read the notes below", say: "That is the lesson in brief. Now read the notes, and check yourself with the questions below." });
-    return { title: d.title || l.title, kicker: `${stage.name} ${l.code} · lesson film`, scenes };
+    (d.quotes || []).slice(0, 2).forEach(([q, m, e]) => scenes.push({ label: "A quotation to learn", beats: [{ say: `Have a look at this. ${q}.`, add: [{ q }] }, { say: `${pl(m)}. ${first(e)}`, add: [{ t: pl(m), c: "peach" }] }] }));
+    if (d.exam) scenes.push({ label: "Exam question", beats: [{ say: pl(d.exam.q) + " Pause the film and plan three points.", add: [{ ask: pl(d.exam.q), secs: 8 }] }] });
+    scenes.push({ label: "", beats: [{ say: "That's the lesson in brief. Now read the notes, and check yourself with the questions below.", add: [{ end: true }] }] });
+    return { title: d.title || l.title, kicker: `${stage.name} ${l.code}`, scenes };
   }
 
   /* ---------- pages ---------- */

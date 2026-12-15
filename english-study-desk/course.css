@@ -113,36 +113,6 @@ body[data-lit-route="course"] #page .crumb { margin: 0; }
 .lc-llist a { display: grid; grid-template-columns: 44px 1fr auto auto; gap: 8px; align-items: baseline; padding: 8px 4px; border-top: 1px solid var(--gallery-line); color: var(--gallery-ink); text-decoration: none; font: 400 15px/1.35 Jost, system-ui, sans-serif; }
 .lc-llist a:hover { color: var(--gallery-accent); } .lc-llist a > span:first-child { color: var(--gallery-accent); font-weight: 600; } .lc-llist small { color: var(--gallery-muted); } .lc-llist i { font-style: normal; color: var(--gallery-accent); } .lc-llist em { font-style: normal; font-size: 12.5px; color: var(--gallery-muted); }
 .lc-llist.lc-big { grid-template-columns: minmax(0, 1fr); margin-top: 18px; } .lc-llist.lc-big a { padding: 12px 6px; font-size: 16.5px; }
-/* lesson film */
-.lf { margin: 0 0 8px; }
-.lf-screen { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #10241a; color: #eef7ef; }
-.lf-poster { position: absolute; inset: 0; width: 100%; display: grid; align-content: end; justify-items: start; gap: 6px; padding: clamp(16px, 3vw, 34px); border: 0; background: radial-gradient(120% 90% at 80% 10%, #24503a 0%, #10241a 60%); color: inherit; text-align: left; cursor: pointer; }
-.lf-poster b { font: 400 clamp(22px, 3.2vw, 40px)/1.1 Jost, system-ui, sans-serif; max-width: 80%; } .lf-poster small { font: 400 14px Jost, system-ui, sans-serif; opacity: .75; }
-.lf-kick { font: 600 12px Jost, system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #f6c27a; }
-.lf-big { position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: #fbfefb; color: #10241a; font-size: 26px; padding-left: 5px; box-sizing: border-box; transition: scale .15s; }
-.lf-poster:hover .lf-big { scale: 1.06; } .lf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-.lf-stage { position: absolute; inset: 0; display: grid; padding: clamp(16px, 4vw, 48px); }
-.lf-scene { align-self: center; animation: lfIn .45s ease both; min-width: 0; }
-.lf-scene h3 { font: 400 clamp(20px, 2.6vw, 32px)/1.15 Jost, system-ui, sans-serif; margin: 0 0 14px; color: #fbfefb; }
-.lf-title h3 { font-size: clamp(26px, 4vw, 50px); } .lf-sub { font: 400 clamp(15px, 1.6vw, 20px) Jost, system-ui, sans-serif; opacity: .8; margin: 0; }
-.lf-points ul { list-style: none; padding: 0; margin: 0; display: grid; gap: clamp(6px, 1.2vw, 14px); }
-.lf-item { font: 400 clamp(14px, 1.7vw, 21px)/1.4 "Source Serif 4", Georgia, serif; opacity: .14; transform: translateY(6px); transition: opacity .5s, transform .5s; }
-.lf-points .lf-item { padding-left: 18px; position: relative; } .lf-points .lf-item::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: #f6c27a; }
-.lf-item.is-in { opacity: 1; transform: none; }
-.lf-cue { font: italic 400 clamp(18px, 2.6vw, 32px)/1.3 "Source Serif 4", Georgia, serif; color: #f6e7c7; margin: 0 0 12px; }
-.lf-mean { font: 400 clamp(14px, 1.6vw, 20px)/1.45 "Source Serif 4", Georgia, serif; margin: 0; opacity: .92; }
-.lf-dots { display: flex; gap: 6px; margin-top: 14px; } .lf-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, .25); } .lf-dots i.is-on { background: #f6c27a; }
-.lf-quote blockquote { margin: 0 0 14px; font: italic 400 clamp(20px, 3vw, 38px)/1.25 "Source Serif 4", Georgia, serif; color: #f6e7c7; }
-.lf-quote blockquote::before { content: "“"; } .lf-quote blockquote::after { content: "”"; }
-.lf-q { font: 400 clamp(17px, 2.2vw, 26px)/1.35 "Source Serif 4", Georgia, serif; margin: 0 0 12px; }
-@keyframes lfIn { from { opacity: 0; transform: translateY(8px); } }
-.lf-bar { display: flex; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
-.lf-bar > button { padding: 6px 12px; border-radius: 99px; border: 1px solid var(--gallery-line); background: var(--gallery-card); color: var(--gallery-ink); font: 500 13.5px Jost, system-ui, sans-serif; cursor: pointer; }
-.lf-segs { flex: 1 1 160px; display: flex; gap: 3px; min-width: 120px; }
-.lf-segs button { flex: 1; padding: 8px 0; border: 0; background: none; cursor: pointer; } .lf-segs i { display: block; height: 5px; border-radius: 9px; background: var(--gallery-inset); }
-.lf-segs .is-past i { background: var(--gallery-deep); } .lf-segs .is-on i { background: var(--gallery-accent); }
-#page .lf-cap { margin: 8px 0 0; padding: 10px 14px; border-radius: 12px; background: var(--gallery-field); font: 400 15.5px/1.5 Jost, system-ui, sans-serif; min-height: 1.5em; }
-@media (prefers-reduced-motion: reduce) { .lf-scene { animation: none; } .lf-item { transition: none; } }
 /* sizes */
 @media (max-width: 1180px) { .lc-lecture { grid-template-columns: 230px minmax(0, 1fr); } .lc-toc { display: none; } }
 @media (max-width: 900px) {
@@ -152,7 +122,6 @@ body[data-lit-route="course"] #page .crumb { margin: 0; }
 @media (max-width: 620px) {
   .lc-sheet { padding: 22px 16px 28px; border-radius: 16px; } .lc-opts { grid-template-columns: minmax(0, 1fr); } .lc-wo li, .lc-ms div { grid-template-columns: minmax(0, 1fr); }
   .lc-topic { grid-template-columns: 60px 1fr; } .lc-tno b { font-size: 30px; } .lc-nav { grid-template-columns: minmax(0, 1fr); } .lc-nav a:last-child { text-align: left; }
-  .lf-screen { aspect-ratio: 4 / 5; } .lf-bar > button[data-lf="voice"] { margin-left: auto; }
 }
 /* home: the four stages, like Quilio's stage picker */
 #history-home .stage-pick.lit-stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 640px; }

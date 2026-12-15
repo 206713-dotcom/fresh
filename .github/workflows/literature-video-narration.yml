@@ -1,8 +1,8 @@
-name: Render Literature video-lesson narration
+name: Render Literature video-lesson and lesson-film narration
 on:
   push:
     branches: [main, english-lit-poetry]
-    paths: ['.lit-narration/**', '.github/workflows/literature-video-narration.yml', 'english-study-desk/lit-video.js', 'english-study-desk/set-text-path*.js', 'english-study-desk/set-text-guides.js', 'english-study-desk/set-text-storyboards.js']
+    paths: ['.lit-narration/**', '.github/workflows/literature-video-narration.yml', 'english-study-desk/lit-video.js', 'english-study-desk/set-text-path*.js', 'english-study-desk/set-text-guides.js', 'english-study-desk/set-text-storyboards.js', 'english-study-desk/course/films/**']
   workflow_dispatch:
 concurrency:
   group: literature-video-narration
