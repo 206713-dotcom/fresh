@@ -417,7 +417,7 @@ ART['t14-auxin'] = (() => {
   b += L(290, tipY + 90, 'end', 348, tipY + 80, 'shaded side', {size: 13.5, note: 'more auxin'});
   b += N(360, 368, 'auxin moves to the shaded side,', 'middle', {fill: INK}) + N(360, 386, 'away from the light', 'middle', {fill: INK});
   // 3: bent shoot, cells on the shaded side longer
-  const Cx = 600 + 150, Cy = base, Rc = 150, dth = .068;
+  const Rc = 260, Cx = 560 + Rc, Cy = base, dth = ch / Rc;
   const P = (r, th) => [Cx - r * Math.cos(th), Cy - r * Math.sin(th)];
   let g3 = '';
   for (let i = 0; i < n; i++) {
@@ -427,12 +427,12 @@ ART['t14-auxin'] = (() => {
     g3 += q(P(ro, t0), P(ro, t1), P(rm, t1), P(rm, t0)) + q(P(rm, t0), P(rm, t1), P(ri, t1), P(ri, t0));
   }
   const tE = n * dth, [ax, ay] = P(Rc + W / 2, tE), [bx2, by2] = P(Rc - W / 2, tE), [mx, my] = P(Rc, tE);
-  const ux = -Math.sin(tE), uy = -Math.cos(tE);   // outward along the shoot at the tip
+  const ux = Math.sin(tE), uy = -Math.cos(tE);   // along the shoot at the tip
   g3 += `<path d="M${f(ax)} ${f(ay)}Q${f(ax + ux * 34)} ${f(ay + uy * 34)} ${f(mx + ux * 36)} ${f(my + uy * 36)}Q${f(bx2 + ux * 34)} ${f(by2 + uy * 34)} ${f(bx2)} ${f(by2)}Z" fill="#b5e0a0" stroke="${DGR}" stroke-width="1.2"/>`;
   // shift so the base sits at x = 600
-  b += `<g transform="translate(${f(600 - (Cx - Rc))} 0)">${g3}</g>`;
-  b += A(700, tipY - 60, 664, tipY - 50, '#e9a91c', 2.4, 9) + A(700, tipY - 30, 664, tipY - 22, '#e9a91c', 2.4, 9);
-  b += L(536, tipY + 120, 'end', 584, tipY + 140, 'longer cells', {size: 13.5, note: 'shaded side'});
+  b += g3;
+  b += A(706, 120, 662, 130, '#e9a91c', 2.4, 9) + A(706, 156, 662, 160, '#e9a91c', 2.4, 9) + T(704, 108, 'light', 'end', {size: 12.5, fill: '#9a6a08', w: 600});
+  b += L(530, 250, 'end', ...P(Rc + 14, .36), 'longer cells', {size: 13.5, note: 'shaded side'});
   b += N(600, 368, 'auxin makes cells on the shaded side', 'middle', {fill: INK}) + N(600, 386, 'elongate more, so the shoot bends', 'middle', {fill: INK}) + N(600, 404, 'towards the light', 'middle', {fill: INK});
   b += N(360, 424, 'Auxin causes cell elongation, not cell division.', 'middle', {size: 12.5});
   const defs = lin(p + 'cell', '#e8f6e0', '#c9e8b8');
