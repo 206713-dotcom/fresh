@@ -260,3 +260,6 @@
 /* Divine: the rarest, only from Summon boxes */
 .shop-card.r-divine { --rc: #d6409f; --rb: #ffe3f4; border-color: #f2a8d6; background: linear-gradient(160deg, #fff, #fff4fb); }
 .r-divine .shop-icon { background: radial-gradient(90% 85% at 50% 108%, #fff 0 38%, transparent 72%), conic-gradient(from 0deg, #ffd6f0, #d6e4ff, #fff1c2, #d6fff0, #ffd6f0); }
+.shop-card.r-secret { --rc: #5b2dd8; --rb: #ece4ff; border-color: #2b1a4d; box-shadow: 0 0 0 1px #2b1a4d; background: linear-gradient(160deg, #fff, #f1ecff); }
+.r-secret .shop-icon { background: radial-gradient(circle, #fff 0 1px, transparent 1.6px) 0 0 / 14px 16px, radial-gradient(circle at 50% 60%, #6a3fd6, #120828 72%); }
+.shop-card.r-secret .shop-rarity { color: #e6dcff; } .shop-card.r-secret .shop-rarity::before { background: #b48cff; }

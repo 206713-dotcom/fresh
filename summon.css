@@ -140,3 +140,43 @@ body.sm-lock { overflow: hidden; }
 .sm-code-list { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .3rem; font-size: .82rem; color: var(--on-dark-2, #c9d6cf); }
 .sm-code-list li { display: flex; justify-content: space-between; gap: .5rem; } .sm-code-list b { color: #fff6e6; letter-spacing: .06em; }
 .sm-box { min-width: 0; }
+/* the rarer set: Secret, and every prize's chance */
+.sm-odds .r-secret span { color: #2b1a4d; font-weight: 900; letter-spacing: .02em; }
+.sm-odds .r-secret { background: linear-gradient(90deg, #ece4ff, #f6f4ed); }
+.sm-reveal.best-secret { background: radial-gradient(circle, #fff 0 1px, transparent 1.6px) 0 0 / 23px 19px, radial-gradient(60% 50% at 50% 45%, #5b2dd8cc, #03020a 80%); }
+.sm-reveal.best-secret.is-open::before { background: radial-gradient(circle at 50% 45%, #000 0 6%, #ffb04a 8%, #ff5ad0 14%, #5b2dd8 22%, transparent 50%); }
+.sm-prize.r-secret { --rc: #5b2dd8; }
+.sm-prize.r-secret .sm-front { background: radial-gradient(circle, #fff 0 1px, transparent 1.6px) 0 0 / 14px 16px, linear-gradient(170deg, #2b1a4d, #120828); color: #f4f1ff; box-shadow: 0 0 0 2px #b48cff88, 0 0 50px -4px #7b2ff7, 0 18px 40px -16px #000c; }
+.sm-prize.r-secret .sm-front small { color: #d9ccff; } .sm-prize.r-secret .sm-r { color: #d9ccff; }
+.sm-box:nth-child(n+9) .sm-crate .sm-band { background: linear-gradient(90deg, #fff6, #fff 40%, #fff6); }
+.sm-all { font-size: .82rem; }
+.sm-all summary { cursor: pointer; font-weight: 700; color: var(--green, #203e32); padding: .2rem 0; }
+.sm-all-list { list-style: none; padding: 0; margin: .4rem 0 0; display: grid; gap: .1rem; max-height: 260px; overflow: auto; }
+.sm-all-list li { display: flex; justify-content: space-between; gap: .5rem; padding: .12rem .45rem; border-radius: .4rem; }
+.sm-all-list li:nth-child(even) { background: var(--paper, #f6f4ed); }
+.sm-all-list .sm-all-r { margin-top: .35rem; background: none !important; padding-left: 0; font-size: .78rem; }
+.sm-all-list .sm-all-r span { color: #6b7a72; }
+.sm-all-list .r-rare.sm-all-r b { color: #2f80d1; } .sm-all-list .r-epic.sm-all-r b { color: #8a4fd1; } .sm-all-list .r-legendary.sm-all-r b { color: #c98a0c; }
+.sm-all-list .r-divine.sm-all-r b { color: #b14ad1; } .sm-all-list .r-secret.sm-all-r b { color: #2b1a4d; }
+.sm-all-list .sm-tag { font-size: .7rem; }
+.sm-all-note { margin: .35rem 0 0; color: #6b7a72; font-size: .74rem; }
+/* the mutation line sits apart from the odds: it is a second roll, not part of the 100% */
+.sm-mutline { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 0 .5rem; padding: .35rem .5rem; border-radius: .5rem; border: 1px dashed #c9b6f0; background: linear-gradient(90deg, #f3ecff, #fff6dc); font-size: .83rem; }
+.sm-mutline span { font-weight: 700; color: #6b3fc4; } .sm-mutline small { grid-column: 1 / -1; color: #6b7a72; font-size: .72rem; }
+/* the Santa box */
+.sm-box.is-limited { border-color: #e9a1a1; box-shadow: 0 0 0 2px #fbe3e3; }
+.sm-limited { margin: 0; justify-self: start; padding: .15rem .55rem; border-radius: 999px; background: #c8282d; color: #fff; font: 800 .72rem var(--font, system-ui); letter-spacing: .04em; }
+.sm-box.is-limited .sm-crate .sm-band { background: linear-gradient(90deg, #fff7, #fff 40%, #fff7); }
+/* the new mutations */
+.sm-tag.m-toxic { background: #b6ff3a; color: #1a3a05; } .sm-tag.m-festive { background: repeating-linear-gradient(45deg, #c8282d 0 6px, #2f9e4f 6px 12px); color: #fff; }
+.sm-tag.m-electric { background: #0b2a3a; color: #7fe9ff; box-shadow: inset 0 0 0 1px #7fe9ff; } .sm-tag.m-crystal { background: linear-gradient(90deg, #c9f6ff, #f3dcff); }
+.sm-tag.m-shadow { background: #120a1f; color: #c9b8ff; } .sm-tag.m-bloodmoon { background: #8a0f1a; color: #ffd6d0; }
+.sm-tag.m-glitch { background: #111; color: #3df2ff; text-shadow: 1px 0 #ff3df2; } .sm-tag.m-void { background: #000; color: #b48cff; box-shadow: inset 0 0 0 1px #5b2dd8; }
+.sm-tag.m-eternal { background: linear-gradient(90deg, #ff5f6d, #ffc371, #f9f871, #6ee7b7, #60a5fa, #a78bfa); color: #1a1030; }
+.sm-prize.m-toxic .sm-pic { background: radial-gradient(circle, #e8ff9a, #6fd12a); } .sm-prize.m-festive .sm-pic { background: repeating-linear-gradient(45deg, #ffe3e3 0 8px, #e3f6e8 8px 16px); }
+.sm-prize.m-electric .sm-pic { background: #0b2a3a; box-shadow: 0 0 0 2px #7fe9ff, 0 0 16px #7fe9ff88; } .sm-prize.m-crystal .sm-pic { background: conic-gradient(#c9f6ff, #e8d6ff, #fff, #b8f0ff, #c9f6ff); }
+.sm-prize.m-shadow .sm-pic { background: radial-gradient(circle, #3a2a5a, #05030a); } .sm-prize.m-bloodmoon .sm-pic { background: radial-gradient(circle, #ff6a5a, #5a0610); }
+.sm-prize.m-glitch .sm-pic { background: linear-gradient(transparent 30%, #ff3df255 30% 36%, transparent 36% 64%, #3df2ff55 64% 70%, transparent 70%), #fff; }
+.sm-prize.m-void .sm-pic { background: radial-gradient(circle, #000 0 34%, #5b2dd8 44%, #140828 70%); }
+.sm-prize.m-eternal .sm-pic { background: conic-gradient(#ff5f6d, #ffc371, #f9f871, #6ee7b7, #60a5fa, #a78bfa, #ff5f6d); }
+.sm-prize.m-eternal .sm-front::after, .sm-prize.m-void .sm-front::after { background: conic-gradient(from 0deg, #ff5f6d, #ffc371, #f9f871, #6ee7b7, #60a5fa, #a78bfa, #ff5f6d); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; padding: 3px; }
