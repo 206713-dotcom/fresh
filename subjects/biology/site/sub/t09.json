@@ -1,0 +1,1476 @@
+{
+ "topic": "t09",
+ "subtopics": [
+  {
+   "code": "9.1",
+   "title": "Circulatory systems",
+   "from": [
+    "lesson-gis-y11-circulatory-systems",
+    "lesson-t09",
+    "lesson-t09-detail-double"
+   ],
+   "first": "A circulatory system is a system of blood vessels with a pump and valves that keep blood flowing one way. Fish have a single circulation; mammals have a double circulation, in which blood passes through the heart twice in each complete circuit, so it reaches the body at high pressure.",
+   "notes": [
+    "## Why large animals need a circulatory system",
+    "- In a large animal most cells are deep inside the body, far from the lungs and the gut. Diffusion over such distances is far too slow.",
+    "- A large animal also has a small surface area compared with its volume.",
+    "- A circulatory system carries blood to within a short distance of every cell, so diffusion is needed only for the last short step, between a capillary and the cells.",
+    "## What a circulatory system is",
+    "!def Circulatory system | A system of blood vessels with a pump and valves to ensure one-way flow of blood.",
+    "| Part | What it is | Job |",
+    "| Pump | The heart | Creates the pressure that moves blood |",
+    "| Blood vessels | Arteries, capillaries and veins | Carry blood to every tissue and back |",
+    "| Valves | In the heart and in veins | Prevent backflow, so blood flows one way |",
+    "!key Pump + vessels + valves = one-way flow of blood.",
+    "## Single circulation of a fish [Extended]",
+    "- Route: **heart → gills → body → heart**.",
+    "- Blood passes through the heart **once** in each complete circuit.",
+    "- The fish heart has one atrium and one ventricle. It pumps deoxygenated blood to the gills, where it picks up oxygen.",
+    "- Pressure falls a lot as blood passes through the narrow gill capillaries, so blood flows on to the body at **low pressure**.",
+    "## Double circulation of a mammal [Extended]",
+    "!def Double circulation | A circulation in which blood passes through the heart twice for each complete circuit of the body.",
+    "- **Pulmonary circulation:** the right side of the heart pumps deoxygenated blood to the **lungs**; oxygenated blood returns to the left side of the heart.",
+    "- **Systemic circulation:** the left side of the heart pumps oxygenated blood to the **rest of the body**; deoxygenated blood returns to the right side.",
+    "- Route: **heart → lungs → heart → body → heart**.",
+    "- The septum divides the mammal heart into two pumps, so it has four chambers: two atria and two ventricles.",
+    "| Feature | Fish (single) | Mammal (double) |",
+    "| Passes through heart per circuit | Once | Twice |",
+    "| Route | Heart, gills, body, heart | Heart, lungs, heart, body, heart |",
+    "| Chambers | One atrium, one ventricle | Two atria, two ventricles |",
+    "| Pressure of blood reaching body | Low (after the gills) | High (pumped again) |",
+    "## Advantages of a double circulation [Extended]",
+    "- After the lungs, blood **returns to the heart** and is **pumped again**, so it reaches the body at **high pressure** and flows **faster**.",
+    "- Oxygen and glucose are therefore delivered quickly to respiring cells, which suits the **high metabolic rate** of mammals, which keep a constant body temperature.",
+    "- Blood can be sent to the lungs at **lower pressure**, which avoids damaging the delicate lung capillaries.",
+    "- Oxygenated and deoxygenated blood are kept **separate**, so blood reaching the tissues carries as much oxygen as possible.",
+    "!warn Double circulation does not mean two hearts or that the heart beats twice. It means blood passes through the heart twice in one circuit."
+   ],
+   "watch": [
+    "Saying double circulation means two hearts, or the heart beating twice.",
+    "Forgetting the valves when describing a circulatory system: pump, vessels and valves.",
+    "Saying fish blood goes back to the heart after the gills. In a fish it goes straight on from the gills to the body."
+   ],
+   "marks": [
+    [
+     "Describe the circulatory system",
+     "system of **blood vessels** ; with a **pump** (heart) ; and **valves** ; to ensure **one-way flow** of blood"
+    ],
+    [
+     "Why valves are needed",
+     "prevent **backflow** ; keep flow **one-way**"
+    ],
+    [
+     "Describe the single circulation of a fish [Extended]",
+     "blood passes through the heart **once** per circuit ; heart → **gills** → **body** → heart"
+    ],
+    [
+     "Describe the double circulation of a mammal [Extended]",
+     "blood passes through the heart **twice** per circuit ; **pulmonary** circuit to the **lungs** ; **systemic** circuit to the **body**"
+    ],
+    [
+     "Which side of the heart pumps blood to the lungs [Extended]",
+     "the **right** side ; deoxygenated blood"
+    ],
+    [
+     "Advantage of double circulation: pressure [Extended]",
+     "blood **returns to the heart** after lungs ; **pumped again** ; **higher pressure** / faster flow to the body"
+    ],
+    [
+     "Advantage of double circulation: supply to cells [Extended]",
+     "**oxygen** and **glucose** delivered **quickly** ; for **respiration** / high **metabolic rate**"
+    ],
+    [
+     "Advantage of double circulation: lungs [Extended]",
+     "**lower pressure** to the lungs ; avoids **damage** to lung **capillaries**"
+    ],
+    [
+     "Advantage of separating the two sides [Extended]",
+     "oxygenated and deoxygenated blood **do not mix** ; blood to tissues has **maximum oxygen**"
+    ]
+   ]
+  },
+  {
+   "code": "9.2",
+   "title": "Heart",
+   "from": [
+    "lesson-gis-y11-heart",
+    "lesson-t09-detail-circulation",
+    "lesson-gis-y11-cardiac-cycle",
+    "lesson-gis-y11-chd",
+    "lesson-t09-detail-double"
+   ],
+   "first": "The heart is a muscular pump with four chambers, a septum, one-way valves and its own blood supply in the coronary arteries. Its activity can be monitored by ECG, pulse rate and the sounds of its valves, and its rate rises with physical activity. Blockage of the coronary arteries causes coronary heart disease.",
+   "notes": [
+    "## Structure of the heart",
+    "You must identify these in diagrams and images. The heart is drawn as if it faces you, so its left side is on the right of the page.",
+    "| Structure | Function |",
+    "| Muscular wall | Contracts to pump blood |",
+    "| Septum | Wall of muscle separating the left and right sides |",
+    "| Right atrium | Receives deoxygenated blood from the vena cava |",
+    "| Right ventricle | Pumps deoxygenated blood to the lungs in the pulmonary artery |",
+    "| Left atrium | Receives oxygenated blood from the pulmonary vein |",
+    "| Left ventricle | Pumps oxygenated blood to the body in the aorta |",
+    "| One-way valves | Prevent backflow of blood |",
+    "| Coronary arteries | On the surface of the heart; supply heart muscle with oxygen and glucose |",
+    "!key Blood is pumped away from the heart in **arteries** and returns to the heart in **veins**.",
+    "### The route through the heart",
+    "- vena cava → right atrium → right ventricle → pulmonary artery → lungs → pulmonary vein → left atrium → left ventricle → aorta → body",
+    "!warn Arteries are named for direction, not oxygen. The pulmonary artery carries deoxygenated blood away from the heart.",
+    "## Valves of the heart [Extended]",
+    "- **Atrioventricular valves** lie between each atrium and its ventricle. They close when the ventricles contract, so blood is not pushed back into the atria.",
+    "- **Semilunar valves** lie at the bases of the **aorta** and the **pulmonary artery**. They close when the ventricles relax, so blood cannot flow back from the arteries into the ventricles.",
+    "- On a diagram the atrioventricular valves are in the middle of the heart; the semilunar valves are at the top, where the arteries leave.",
+    "## Wall thickness [Extended]",
+    "- **Left ventricle thicker than right ventricle:** the left ventricle pumps blood at **higher pressure**, all the way round the **body**; the right ventricle pumps blood only to the nearby **lungs**, at lower pressure (which also protects the lung capillaries).",
+    "- **Ventricles thicker than atria:** ventricles pump blood **out of the heart** into arteries, which needs high pressure; atria only pump blood a short distance **into the ventricles**.",
+    "## The septum [Extended]",
+    "- The septum separates **oxygenated** blood in the left side from **deoxygenated** blood in the right side.",
+    "- Because the two do not mix, blood pumped to the body carries as much oxygen as possible, so cells receive enough oxygen for aerobic respiration.",
+    "## How the heart works [Extended]",
+    "- The **atria contract**, pushing blood through the open atrioventricular valves into the ventricles.",
+    "- The **ventricles contract**. The pressure closes the **atrioventricular valves** (preventing backflow into the atria) and opens the **semilunar valves**.",
+    "- Blood is forced out into the **aorta** and **pulmonary artery**.",
+    "- The ventricles **relax**; the **semilunar valves close**, stopping blood flowing back into the ventricles. The atria refill from the veins.",
+    "## Monitoring the heart",
+    "| Method | What it shows |",
+    "| ECG (electrocardiogram) | Electrical activity of the heart |",
+    "| Pulse rate | Number of beats per minute, felt where an artery is near the skin (wrist, neck) |",
+    "| Listening with a stethoscope | Sounds of the valves closing |",
+    "- Use two fingers, not the thumb, to feel a pulse. 18 beats in 15 seconds = 18 × 4 = 72 beats per minute.",
+    "- The two sounds in each beat are made by valves closing: atrioventricular valves first, then semilunar valves [Extended].",
+    "## Physical activity and heart rate",
+    "### Investigation",
+    "- Measure the resting pulse rate, then the rate immediately after a set activity (for example, stepping for 2 minutes), then every minute during recovery.",
+    "- Keep the type, duration and intensity of activity the same; use the same person; repeat and calculate a mean.",
+    "- Results: heart rate **increases** during activity and **gradually returns** to the resting rate afterwards. A fitter person usually has a lower resting rate and recovers faster.",
+    "- Percentage increase = (after − resting) ÷ resting × 100. For example (126 − 70) ÷ 70 × 100 = 80%.",
+    "### Explanation [Extended]",
+    "- Contracting muscles need more energy, so they **respire faster**.",
+    "- They need more **oxygen** and **glucose**, and produce more **carbon dioxide** that must be removed.",
+    "- The heart beats faster (and more strongly) to increase blood flow to the muscles.",
+    "- After vigorous exercise, the rate stays raised while lactic acid is carried to the liver and oxygen supplied to break it down (the oxygen debt).",
+    "## Coronary heart disease (CHD)",
+    "!def Coronary heart disease | Blockage of the coronary arteries, reducing the supply of oxygen to heart muscle.",
+    "- Fatty deposits (and blood clots) build up in the coronary arteries and narrow them.",
+    "- Less blood reaches part of the heart muscle, so it receives less **oxygen** and **glucose** for respiration.",
+    "- If the supply is cut off, the muscle cells can die: a heart attack.",
+    "### Risk factors",
+    "| Risk factor | Can it be changed? | Link to the disease |",
+    "| Diet high in saturated fat or salt | Yes | Fatty deposits; high blood pressure |",
+    "| Lack of exercise | Yes | Weight gain; higher blood pressure |",
+    "| Stress | Partly | Raises heart rate and blood pressure |",
+    "| Smoking | Yes | Damages artery lining; carbon monoxide reduces oxygen carried |",
+    "| Genetic predisposition | No | Inherited tendency |",
+    "| Age | No | Risk rises with age |",
+    "| Sex | No | Generally higher in males |",
+    "## Reducing the risk: diet and exercise",
+    "- **Diet:** eat less **saturated fat** (fewer fatty deposits in the coronary arteries) and less **salt** (lower blood pressure); eat more fibre, fruit and vegetables; avoid eating more energy than needed, so body mass stays healthy.",
+    "- **Exercise:** regular exercise strengthens the heart muscle, helps control **body mass** and lowers **blood pressure**.",
+    "- Diet and exercise lower risk but cannot remove the risk from age, sex or genetic predisposition.",
+    "!exam When data link a risk factor to CHD, describe the trend with figures, and remember that a correlation does not on its own prove cause."
+   ],
+   "watch": [
+    "Saying the left ventricle is thicker because it holds more blood. Both ventricles hold the same volume; the left pumps at higher pressure all round the body.",
+    "Mixing left and right on a diagram. The heart's left is on the right of the page.",
+    "Saying CHD is a blockage inside the chambers. It is a blockage of the coronary arteries that supply the heart muscle.",
+    "Saying the heart beats faster 'to make more energy'. Muscles respire faster; the heart delivers more oxygen and glucose and removes carbon dioxide.",
+    "Using percentage increase with the final value as the denominator. Divide by the starting value."
+   ],
+   "marks": [
+    [
+     "Where blood leaves and returns to the heart",
+     "pumped away in **arteries** ; returns in **veins**"
+    ],
+    [
+     "Three ways to monitor the heart",
+     "**ECG** ; **pulse rate** ; listening to **sounds of valves closing** (stethoscope)"
+    ],
+    [
+     "Effect of physical activity on heart rate",
+     "heart rate **increases** ; returns **gradually** to resting rate after"
+    ],
+    [
+     "Describe coronary heart disease",
+     "**blockage** of **coronary arteries** ; by fatty deposits / clot ; less **oxygen** to **heart muscle**"
+    ],
+    [
+     "Risk factors for CHD",
+     "**diet** (saturated fat / salt) ; **lack of exercise** ; **stress** ; **smoking** ; **genetic predisposition** ; **age** ; **sex**"
+    ],
+    [
+     "How diet reduces CHD risk",
+     "less **saturated fat** → fewer **fatty deposits** ; less **salt** → lower **blood pressure**"
+    ],
+    [
+     "How exercise reduces CHD risk",
+     "lowers **blood pressure** / **body mass** ; strengthens heart muscle"
+    ],
+    [
+     "Where the valves are [Extended]",
+     "**atrioventricular** valves between **atria and ventricles** ; **semilunar** valves at base of **aorta** and **pulmonary artery**"
+    ],
+    [
+     "Why the left ventricle wall is thicker than the right [Extended]",
+     "pumps blood **all round the body** / further ; at **higher pressure** ; right only to the **lungs**"
+    ],
+    [
+     "Why ventricles have thicker walls than atria [Extended]",
+     "ventricles pump blood **out of the heart** / into arteries ; at **higher pressure** ; atria only pump into **ventricles**"
+    ],
+    [
+     "Importance of the septum [Extended]",
+     "**separates oxygenated** and **deoxygenated** blood ; so they **do not mix** ; maximum oxygen to tissues"
+    ],
+    [
+     "How the heart pumps blood [Extended]",
+     "**atria contract** → blood into ventricles ; **ventricles contract** → **atrioventricular valves close** ; blood into arteries ; **semilunar valves close** to prevent backflow"
+    ],
+    [
+     "Explain why heart rate rises in exercise [Extended]",
+     "muscles **respire faster** ; need more **oxygen** and **glucose** ; remove more **carbon dioxide** ; faster **blood flow**"
+    ]
+   ]
+  },
+  {
+   "code": "9.3",
+   "title": "Blood vessels",
+   "from": [
+    "lesson-gis-y11-blood-vessels",
+    "lesson-t09-detail-circulation",
+    "lesson-t09"
+   ],
+   "first": "Arteries carry blood away from the heart at high pressure and have thick walls; veins bring it back at low pressure and have thin walls, a wide lumen and valves; capillaries, with walls one cell thick, exchange substances with the tissues. You must also name the main vessels of the heart, lungs and kidneys, and (Extended) of the liver.",
+   "notes": [
+    "## Arteries, veins and capillaries",
+    "The syllabus compares them by the relative **thickness of the wall**, the **diameter of the lumen** and the presence of **valves**.",
+    "!def Lumen | The space inside a tube such as a blood vessel.",
+    "| Feature | Artery | Vein | Capillary |",
+    "| Wall | Thick, with muscle and elastic tissue | Thin | One cell thick |",
+    "| Lumen | Narrow (relative to wall) | Wide | Very narrow, about one red blood cell wide |",
+    "| Valves | None (except at the heart) | Present | None |",
+    "| Blood pressure | High | Low | Falling |",
+    "| Direction | Away from the heart | Back to the heart | Between arteries and veins, through tissues |",
+    "- In a micrograph an artery looks round with a thick wall; a vein looks larger with a thinner wall and is often flattened; capillaries are tiny.",
+    "## Functions of capillaries",
+    "- Capillaries **exchange substances** between the blood and the tissues.",
+    "- They deliver **oxygen**, **glucose** and other nutrients to cells.",
+    "- They remove **carbon dioxide** and other wastes, such as urea, from cells.",
+    "## Main blood vessels",
+    "| Organ | Vessel | Carries blood |",
+    "| Heart | Vena cava | From the body to the right atrium (deoxygenated) |",
+    "| Heart | Aorta | From the left ventricle to the body (oxygenated) |",
+    "| Heart and lungs | Pulmonary artery | From the right ventricle to the lungs (deoxygenated) |",
+    "| Heart and lungs | Pulmonary vein | From the lungs to the left atrium (oxygenated) |",
+    "| Kidney | Renal artery | From the aorta to the kidney |",
+    "| Kidney | Renal vein | From the kidney to the vena cava |",
+    "- Blood in the renal vein has less urea than blood in the renal artery, because the kidney removes urea.",
+    "!warn The pulmonary artery is the only artery carrying deoxygenated blood and the pulmonary vein the only vein carrying oxygenated blood (in the adult).",
+    "## Structure and pressure in arteries and veins [Extended]",
+    "### Arteries",
+    "- Blood leaves the heart at **high pressure**, in surges.",
+    "- **Thick walls** withstand the high pressure without bursting.",
+    "- **Elastic tissue** stretches as each surge arrives and **recoils**, evening out the pressure and keeping blood flowing.",
+    "- **Muscle** in the wall, with a narrow lumen, helps maintain the high pressure.",
+    "### Veins",
+    "- Blood returns at **low pressure**, so thick walls are not needed: **thin walls**.",
+    "- A **wide lumen** reduces resistance to flow at low pressure.",
+    "- **Valves** prevent **backflow**, keeping flow towards the heart.",
+    "- Contraction of nearby skeletal muscles squeezes veins and helps push blood along.",
+    "## Structure of capillaries and their functions [Extended]",
+    "- Wall **one cell thick**: a **short diffusion distance** between blood and cells.",
+    "- **Very many** capillaries in a branching network: a **large surface area** for exchange, and every cell is close to a capillary.",
+    "- **Narrow lumen**: blood flows slowly past the cells, giving time for exchange, and red blood cells pass close to the wall.",
+    "- Walls are leaky, so some plasma passes out to bathe the cells (tissue fluid).",
+    "## Blood vessels of the liver [Extended]",
+    "| Vessel | Brings blood from | Takes blood to | Blood |",
+    "| Hepatic artery | Aorta | Liver | Oxygenated |",
+    "| Hepatic portal vein | Stomach and intestines (gut) | Liver | Rich in absorbed nutrients after a meal, low in oxygen |",
+    "| Hepatic veins | Liver | Vena cava | Deoxygenated |",
+    "- The hepatic portal vein carries blood between two organs, so the liver can process absorbed nutrients (for example store excess glucose as glycogen) before the blood reaches the rest of the body."
+   ],
+   "watch": [
+    "Saying arteries always carry oxygenated blood. Arteries carry blood away from the heart.",
+    "Saying capillaries have 'thin cell walls'. Animal cells have no cell walls: the capillary wall is one cell thick.",
+    "Saying veins have thick walls to stop backflow. Veins have thin walls; valves stop backflow.",
+    "Confusing the hepatic portal vein (gut to liver) with the hepatic veins (liver to vena cava)."
+   ],
+   "marks": [
+    [
+     "Structure of an artery",
+     "**thick** wall (muscle and elastic tissue) ; **narrow lumen** ; no valves"
+    ],
+    [
+     "Structure of a vein",
+     "**thin** wall ; **wide lumen** ; **valves**"
+    ],
+    [
+     "Structure of a capillary",
+     "wall **one cell thick** ; very narrow lumen"
+    ],
+    [
+     "Functions of capillaries",
+     "**exchange** of substances with **tissues** ; deliver **oxygen / glucose** ; remove **carbon dioxide / waste**"
+    ],
+    [
+     "Vessels to and from the heart",
+     "**vena cava** in to right atrium ; **aorta** out of left ventricle ; **pulmonary artery** out to lungs ; **pulmonary vein** in from lungs"
+    ],
+    [
+     "Vessels to and from the kidney",
+     "**renal artery** to kidney ; **renal vein** from kidney"
+    ],
+    [
+     "Explain artery structure and pressure [Extended]",
+     "**high pressure** ; **thick** wall withstands pressure ; **elastic** tissue **stretches and recoils** / evens out pressure"
+    ],
+    [
+     "Explain vein structure and pressure [Extended]",
+     "**low pressure** ; thin wall enough ; **wide lumen** reduces **resistance** ; **valves** prevent **backflow**"
+    ],
+    [
+     "Explain capillary structure and function [Extended]",
+     "**one cell thick** → **short diffusion distance** ; many / branching → **large surface area** ; narrow → blood flows **slowly** / close to cells"
+    ],
+    [
+     "Vessels of the liver [Extended]",
+     "**hepatic artery** in (oxygenated) ; **hepatic portal vein** in from **gut** ; **hepatic veins** out"
+    ]
+   ]
+  },
+  {
+   "code": "9.4",
+   "title": "Blood",
+   "from": [
+    "lesson-gis-y11-blood",
+    "lesson-t09-detail-double"
+   ],
+   "first": "Blood is made of red blood cells, white blood cells, platelets and plasma. Red blood cells carry oxygen using haemoglobin, white blood cells defend the body, platelets help blood to clot and plasma carries dissolved substances. Clotting stops blood loss and keeps pathogens out.",
+   "notes": [
+    "## Components of blood",
+    "Blood consists of **red blood cells**, **white blood cells**, **platelets** and **plasma**. When blood is spun, the cells sink below the plasma (about 55% plasma, 45% cells).",
+    "| Component | Key feature | Function |",
+    "| Red blood cells | No nucleus; contain haemoglobin; biconcave disc | Transport oxygen |",
+    "| White blood cells | Have a nucleus; larger, fewer | Phagocytosis and antibody production |",
+    "| Platelets | Tiny cell fragments | Blood clotting |",
+    "| Plasma | Liquid, mostly water | Transports blood cells, ions, nutrients, urea, hormones and carbon dioxide |",
+    "## Identifying red and white blood cells",
+    "- **Red blood cells:** by far the most numerous, small, **no nucleus**, paler in the centre (biconcave).",
+    "- **White blood cells:** fewer and larger, with a **nucleus** that stains dark.",
+    "- When identifying a cell, give the reason, for example 'white blood cell, because it has a nucleus'.",
+    "## Red blood cells and haemoglobin",
+    "- Red blood cells contain **haemoglobin**, a red protein.",
+    "- In the lungs, haemoglobin **combines with oxygen**; in respiring tissues it **releases** the oxygen.",
+    "- No nucleus leaves more room for haemoglobin; the biconcave shape gives a large surface area for oxygen to diffuse in and out.",
+    "!def Haemoglobin | The red protein in red blood cells that combines with oxygen.",
+    "## Plasma",
+    "Plasma is mostly water, so many substances dissolve in it. It transports:",
+    "- **blood cells**",
+    "- **ions**, for example sodium and chloride ions",
+    "- **nutrients**, such as glucose and amino acids, from the small intestine to cells",
+    "- **urea**, from the liver to the kidneys",
+    "- **hormones**, such as insulin, from glands to target organs",
+    "- **carbon dioxide**, from respiring cells to the lungs",
+    "!warn Oxygen is carried mainly by haemoglobin in red blood cells, not by the plasma.",
+    "## White blood cells",
+    "- White blood cells defend the body against pathogens by **phagocytosis** and **antibody production**.",
+    "### Phagocytes and lymphocytes [Extended]",
+    "| Feature | Phagocyte | Lymphocyte |",
+    "| Nucleus | Lobed | Large and round, fills most of the cell |",
+    "| Cytoplasm | More, often granular | Little |",
+    "| Function | Engulfs pathogens by phagocytosis, then digests them | Produces antibodies |",
+    "- Antibodies are **proteins**, not cells.",
+    "## Platelets and clotting",
+    "- Platelets are involved in **blood clotting** (Core: details are not required).",
+    "- Roles of clotting: **preventing blood loss** and **preventing the entry of pathogens** through a wound.",
+    "### The process of clotting [Extended]",
+    "!eq fibrinogen (soluble plasma protein) -> fibrin (insoluble protein fibres)",
+    "- At a wound, the soluble protein **fibrinogen** is converted into insoluble **fibrin**.",
+    "- Fibrin forms a **mesh** of fibres that **traps red blood cells** (and platelets), forming a clot that seals the wound; it dries to a scab.",
+    "!exam Say fibrin is insoluble and forms a mesh. 'The blood goes hard' gains no credit."
+   ],
+   "watch": [
+    "Saying red blood cells have a nucleus. Mature red blood cells have none.",
+    "Mixing up phagocytes and lymphocytes: phagocytes engulf; lymphocytes make antibodies.",
+    "Saying plasma carries most of the oxygen. Haemoglobin in red blood cells does.",
+    "Saying platelets are cells with nuclei. They are fragments of cells.",
+    "Saying fibrin is converted to fibrinogen. It is soluble fibrinogen that becomes insoluble fibrin."
+   ],
+   "marks": [
+    [
+     "Components of blood",
+     "**red blood cells** ; **white blood cells** ; **platelets** ; **plasma**"
+    ],
+    [
+     "How to tell a white blood cell from a red one",
+     "white cell has a **nucleus** ; larger ; red cell has **no nucleus**"
+    ],
+    [
+     "Function of red blood cells",
+     "transport **oxygen** ; **haemoglobin** **combines with oxygen** (in lungs) ; releases it in tissues"
+    ],
+    [
+     "Functions of white blood cells",
+     "**phagocytosis** ; **antibody production**"
+    ],
+    [
+     "Function of platelets",
+     "involved in blood **clotting**"
+    ],
+    [
+     "What plasma transports",
+     "**blood cells** ; **ions** ; **nutrients** ; **urea** ; **hormones** ; **carbon dioxide**"
+    ],
+    [
+     "Roles of blood clotting",
+     "prevents **blood loss** ; prevents **entry of pathogens**"
+    ],
+    [
+     "Identify a lymphocyte and a phagocyte [Extended]",
+     "lymphocyte: **large round nucleus** filling cell ; phagocyte: **lobed nucleus**"
+    ],
+    [
+     "Functions of lymphocytes and phagocytes [Extended]",
+     "lymphocytes produce **antibodies** ; phagocytes **engulf** pathogens by **phagocytosis**"
+    ],
+    [
+     "Describe clotting [Extended]",
+     "soluble **fibrinogen** converted to insoluble **fibrin** ; forms a **mesh** ; traps **red blood cells**"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "e-t09-01",
+   "tier": "core",
+   "subs": [
+    "9.2",
+    "9.3"
+   ],
+   "intro": "A doctor explains the structure of the heart to a patient.",
+   "figs": [
+    {
+     "id": "Fig. 1.1",
+     "kind": "art",
+     "key": "cs-B9.2",
+     "letters": {
+      "A": "left ventricle",
+      "B": "septum",
+      "C": "pulmonary artery",
+      "D": "vena cava"
+     },
+     "caption": "Fig. 1.1 shows a section through a human heart and the main blood vessels."
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)(i)",
+     "fig": "Fig. 1.1",
+     "stem": "Identify the structures labelled A, B, C and D on Fig. 1.1.",
+     "max": 4,
+     "rubric": [
+      "A left ventricle ;",
+      "B septum ;",
+      "C pulmonary artery ;",
+      "D vena cava ;"
+     ],
+     "explanation": "A is the left ventricle, B the septum, C the pulmonary artery and D the vena cava."
+    },
+    {
+     "label": "(a)(ii)",
+     "stem": "Vessel C is an artery and vessel D is a vein. State how arteries and veins differ in the direction in which they carry blood.",
+     "max": 1,
+     "rubric": [
+      "arteries carry blood away from the heart and veins return blood to the heart ;"
+     ],
+     "explanation": "Arteries carry blood away from the heart; veins carry blood back to the heart."
+    },
+    {
+     "label": "(b)",
+     "type": "mcq",
+     "stem": "Which is a way of monitoring the activity of the heart?",
+     "options": [
+      "counting breaths per minute",
+      "listening to the sounds of the valves closing",
+      "testing expired air with limewater",
+      "measuring the volume of each breath"
+     ],
+     "correct": 1,
+     "max": 1,
+     "explanation": "Heart activity can be monitored by ECG, pulse rate and listening to the sounds of the valves closing."
+    },
+    {
+     "label": "(c)",
+     "stem": "The patient has coronary heart disease. Describe coronary heart disease and suggest how it affects the heart muscle.",
+     "max": 3,
+     "rubric": [
+      "blockage / narrowing of coronary arteries ;",
+      "by fatty deposits / blood clot ;",
+      "less blood / oxygen / glucose reaches heart muscle ;",
+      "less respiration / muscle cells may die / heart attack ;",
+      "max 3"
+     ],
+     "explanation": "Coronary heart disease is the blockage of the coronary arteries by fatty deposits. Less blood reaches the heart muscle, so it receives less oxygen and glucose for respiration and the muscle cells may die, causing a heart attack."
+    },
+    {
+     "label": "(d)",
+     "stem": "The patient is 62, male, and his father had coronary heart disease. Discuss how changes to his diet and exercise could reduce his risk, and why they cannot remove it completely.",
+     "max": 4,
+     "rubric": [
+      "eat less saturated fat / fewer fatty deposits ;",
+      "eat less salt / lowers blood pressure ;",
+      "regular exercise lowers blood pressure / body mass / strengthens heart ;",
+      "age / sex / genetic predisposition cannot be changed ;",
+      "max 4"
+     ],
+     "explanation": "Eating less saturated fat reduces fatty deposits in the coronary arteries, and eating less salt lowers blood pressure. Regular exercise strengthens the heart and helps keep body mass and blood pressure down. However, his age, sex and genetic predisposition are risk factors that cannot be changed, so the risk cannot be removed completely."
+    }
+   ]
+  },
+  {
+   "id": "e-t09-02",
+   "tier": "core",
+   "subs": [
+    "9.2"
+   ],
+   "intro": "Two students, R and S, investigated the effect of physical activity on heart rate. Each sat still for 2 minutes, then ran on the spot from 2 to 5 minutes, then sat down again. Their heart rates were measured every minute.",
+   "figs": [
+    {
+     "id": "Fig. 2.1",
+     "kind": "graph",
+     "type": "line",
+     "caption": "Fig. 2.1 shows the results.",
+     "x": {
+      "label": "Time / minutes",
+      "min": 0,
+      "max": 12,
+      "step": 1
+     },
+     "y": {
+      "label": "Heart rate / beats per minute",
+      "min": 50,
+      "max": 170,
+      "step": 10
+     },
+     "series": [
+      {
+       "name": "Student R",
+       "points": [
+        [
+         0,
+         64
+        ],
+        [
+         1,
+         64
+        ],
+        [
+         2,
+         65
+        ],
+        [
+         3,
+         110
+        ],
+        [
+         4,
+         128
+        ],
+        [
+         5,
+         134
+        ],
+        [
+         6,
+         110
+        ],
+        [
+         7,
+         88
+        ],
+        [
+         8,
+         72
+        ],
+        [
+         9,
+         66
+        ],
+        [
+         10,
+         64
+        ],
+        [
+         11,
+         64
+        ],
+        [
+         12,
+         64
+        ]
+       ]
+      },
+      {
+       "name": "Student S",
+       "points": [
+        [
+         0,
+         78
+        ],
+        [
+         1,
+         78
+        ],
+        [
+         2,
+         79
+        ],
+        [
+         3,
+         130
+        ],
+        [
+         4,
+         150
+        ],
+        [
+         5,
+         158
+        ],
+        [
+         6,
+         145
+        ],
+        [
+         7,
+         128
+        ],
+        [
+         8,
+         112
+        ],
+        [
+         9,
+         100
+        ],
+        [
+         10,
+         90
+        ],
+        [
+         11,
+         84
+        ],
+        [
+         12,
+         80
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Before using a heart rate monitor, student R counted her pulse at the wrist. She counted 17 beats in 15 seconds. Calculate her heart rate in beats per minute.",
+     "max": 1,
+     "rubric": [
+      "68 (beats per minute) ;"
+     ],
+     "explanation": "17 × 4 = 68 beats per minute."
+    },
+    {
+     "label": "(b)",
+     "fig": "Fig. 2.1",
+     "stem": "Describe the changes in the heart rate of student S between 0 and 12 minutes. Use data from Fig. 2.1 in your answer.",
+     "max": 3,
+     "rubric": [
+      "steady / resting rate (about 78 beats per minute) at first ;",
+      "increases during exercise / from 2 to 5 minutes ;",
+      "to peak of 158 beats per minute at 5 minutes ;",
+      "decreases (gradually) after exercise ;",
+      "not back to resting rate / 80 beats per minute at 12 minutes ;",
+      "max 3"
+     ],
+     "explanation": "Student S had a resting rate of 78 beats per minute. During exercise it rose to a peak of 158 beats per minute at 5 minutes. After exercise it fell gradually, to 80 beats per minute at 12 minutes, not quite back to resting."
+    },
+    {
+     "label": "(c)",
+     "stem": "Calculate the percentage increase in the heart rate of student R from rest at 0 minutes to 5 minutes.",
+     "max": 2,
+     "rubric": [
+      "(134 − 64) ÷ 64 × 100 ;",
+      "109 (%) ; A 109.4"
+     ],
+     "explanation": "(134 − 64) ÷ 64 × 100 = 70 ÷ 64 × 100 = 109%."
+    },
+    {
+     "label": "(d)",
+     "stem": "Suggest which student is fitter. Give two reasons from Fig. 2.1.",
+     "max": 3,
+     "rubric": [
+      "student R ;",
+      "lower resting heart rate ;",
+      "lower maximum heart rate / smaller increase ;",
+      "returns to resting rate faster / by 10 minutes ;",
+      "max 3"
+     ],
+     "explanation": "Student R is fitter: her resting rate is lower (64 compared with 78 beats per minute), and her rate returned to resting by 10 minutes, while S had not recovered by 12 minutes."
+    },
+    {
+     "label": "(e)",
+     "stem": "State two variables that should be kept the same to make the comparison between the students fair.",
+     "max": 2,
+     "rubric": [
+      "type of exercise ;",
+      "intensity / speed of exercise ;",
+      "duration of exercise ;",
+      "timing of measurements / same method of measuring ;",
+      "max 2"
+     ],
+     "explanation": "Keep the type, duration and intensity of the exercise the same, and measure at the same times in the same way."
+    }
+   ]
+  },
+  {
+   "id": "e-t09-03",
+   "tier": "supplement",
+   "subs": [
+    "9.1",
+    "9.2"
+   ],
+   "intro": "Mammals have a double circulation and a four-chambered heart. Scientists measured the highest pressure reached in each chamber of the heart of a resting adult.",
+   "figs": [
+    {
+     "id": "Table 3.1",
+     "kind": "table",
+     "caption": "Table 3.1 shows the results.",
+     "headers": [
+      "Chamber",
+      "Highest pressure / kPa"
+     ],
+     "rows": [
+      [
+       "right atrium",
+       "0.8"
+      ],
+      [
+       "right ventricle",
+       "3.3"
+      ],
+      [
+       "left atrium",
+       "1.3"
+      ],
+      [
+       "left ventricle",
+       "16.0"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Describe what is meant by a double circulation.",
+     "max": 2,
+     "rubric": [
+      "blood passes through the heart twice ;",
+      "in one complete circuit (of the body) ;",
+      "pulmonary / to lungs and systemic / to body circuits ;",
+      "max 2"
+     ],
+     "explanation": "In a double circulation blood passes through the heart twice in each complete circuit of the body: once in the pulmonary circuit to the lungs and once in the systemic circuit to the body."
+    },
+    {
+     "label": "(b)",
+     "fig": "Table 3.1",
+     "stem": "Calculate how many times greater the highest pressure in the left ventricle is than in the right ventricle.",
+     "max": 1,
+     "rubric": [
+      "4.8 ; A 4.85 / 5"
+     ],
+     "explanation": "16.0 ÷ 3.3 = 4.8 times greater."
+    },
+    {
+     "label": "(c)",
+     "stem": "Explain the difference in pressure between the left ventricle and the right ventricle in terms of the thickness of their walls.",
+     "max": 3,
+     "rubric": [
+      "left ventricle has a thicker (muscle) wall ;",
+      "pumps blood all round the body / further ;",
+      "right ventricle pumps only to the lungs / short distance ;",
+      "lower pressure protects lung capillaries ;",
+      "max 3"
+     ],
+     "explanation": "The left ventricle has a thicker muscular wall, so it contracts with more force and produces a higher pressure, needed to pump blood all round the body. The right ventricle pumps blood only to the nearby lungs, and a lower pressure avoids damaging the lung capillaries."
+    },
+    {
+     "label": "(d)",
+     "stem": "Describe how the contraction of the heart muscle and the action of the valves move blood from the atria into the arteries.",
+     "max": 4,
+     "rubric": [
+      "atria contract, pushing blood into ventricles ;",
+      "ventricles contract ;",
+      "atrioventricular valves close, preventing backflow into atria ;",
+      "semilunar valves open, blood forced into aorta / pulmonary artery ;",
+      "semilunar valves close (when ventricles relax), preventing backflow into ventricles ;",
+      "max 4"
+     ],
+     "explanation": "The atria contract, pushing blood into the ventricles. Then the ventricles contract; the atrioventricular valves close, so blood does not go back into the atria, and the semilunar valves open so blood is forced into the aorta and pulmonary artery. When the ventricles relax, the semilunar valves close so blood cannot flow back into the ventricles."
+    },
+    {
+     "label": "(e)",
+     "stem": "Explain the importance of the septum.",
+     "max": 2,
+     "rubric": [
+      "separates oxygenated (left) and deoxygenated (right) blood ;",
+      "prevents mixing ;",
+      "so blood to the body carries maximum oxygen ;",
+      "max 2"
+     ],
+     "explanation": "The septum separates oxygenated blood in the left side from deoxygenated blood in the right side, so they do not mix and blood pumped to the body carries as much oxygen as possible."
+    },
+    {
+     "label": "(f)",
+     "stem": "A fish has a single circulation. Explain one advantage of a double circulation compared with the single circulation of a fish.",
+     "max": 2,
+     "rubric": [
+      "blood returns to heart after lungs and is pumped again ;",
+      "higher pressure / faster flow to the body ;",
+      "faster delivery of oxygen / glucose to cells / for high metabolic rate ;",
+      "max 2"
+     ],
+     "explanation": "In a mammal blood returns to the heart after the lungs and is pumped again, so it reaches the body at high pressure. Oxygen and glucose are delivered faster, supporting a high metabolic rate. In a fish, blood loses pressure in the gills and travels to the body at low pressure."
+    }
+   ]
+  },
+  {
+   "id": "e-t09-04",
+   "tier": "supplement",
+   "subs": [
+    "9.3"
+   ],
+   "intro": "A student examined sections of three blood vessels, X, Y and Z, under a microscope and measured them.",
+   "figs": [
+    {
+     "id": "Table 4.1",
+     "kind": "table",
+     "caption": "Table 4.1 shows the measurements.",
+     "headers": [
+      "Vessel",
+      "Thickness of wall / µm",
+      "Diameter of lumen / µm",
+      "Valves seen"
+     ],
+     "rows": [
+      [
+       "X",
+       "1",
+       "8",
+       "no"
+      ],
+      [
+       "Y",
+       "500",
+       "4000",
+       "yes"
+      ],
+      [
+       "Z",
+       "1000",
+       "2500",
+       "no"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Table 4.1",
+     "stem": "Identify vessels X, Y and Z. Give a reason from Table 4.1 for each.",
+     "max": 3,
+     "rubric": [
+      "X capillary, wall one cell thick / very narrow lumen ;",
+      "Y vein, valves / thin wall and wide lumen ;",
+      "Z artery, thick wall / narrow lumen / no valves ;"
+     ],
+     "explanation": "X is a capillary because its wall is about one cell thick and its lumen is very narrow. Y is a vein because it has valves and a thin wall with a wide lumen. Z is an artery because it has the thickest wall, a narrower lumen and no valves."
+    },
+    {
+     "label": "(b)",
+     "stem": "Explain how the structure of vessel Z is related to the pressure of the blood it carries.",
+     "max": 3,
+     "rubric": [
+      "carries blood at high pressure ;",
+      "thick wall withstands pressure / does not burst ;",
+      "elastic tissue stretches and recoils ;",
+      "evens out pressure / maintains flow ;",
+      "max 3"
+     ],
+     "explanation": "Arteries carry blood at high pressure. The thick wall withstands this pressure, and elastic tissue in the wall stretches as each surge arrives and recoils, evening out the pressure and keeping blood flowing."
+    },
+    {
+     "label": "(c)",
+     "stem": "Explain how the structure of vessel X is related to its function.",
+     "max": 3,
+     "rubric": [
+      "exchange of substances with tissues / cells ;",
+      "wall one cell thick, short diffusion distance ;",
+      "many capillaries / network, large surface area ;",
+      "narrow, blood flows slowly / close to cells ;",
+      "max 3"
+     ],
+     "explanation": "Capillaries exchange substances with the tissues. The wall is one cell thick, giving a short diffusion distance; there are very many capillaries, giving a large surface area close to every cell; and the narrow lumen makes blood flow slowly so there is time for exchange."
+    },
+    {
+     "label": "(d)",
+     "stem": "Name the blood vessel that carries blood from the small intestine to the liver, and the vessel that carries blood away from the liver.",
+     "max": 2,
+     "rubric": [
+      "hepatic portal vein ;",
+      "hepatic vein(s) ;"
+     ],
+     "explanation": "The hepatic portal vein carries blood from the small intestine to the liver; the hepatic veins carry blood away from the liver."
+    },
+    {
+     "label": "(e)",
+     "stem": "Name the blood vessel that carries blood from the kidney.",
+     "max": 1,
+     "rubric": [
+      "renal vein ;"
+     ],
+     "explanation": "The renal vein."
+    }
+   ]
+  },
+  {
+   "id": "e-t09-05",
+   "tier": "supplement",
+   "subs": [
+    "9.4"
+   ],
+   "intro": "A blood smear was stained and viewed with a light microscope.",
+   "figs": [
+    {
+     "id": "Fig. 5.1",
+     "kind": "art",
+     "key": "cs-B9.4",
+     "letters": {
+      "E": "red blood cell",
+      "F": "phagocyte",
+      "G": "lymphocyte"
+     },
+     "caption": "Fig. 5.1 shows the components of blood and three types of blood cell."
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Fig. 5.1",
+     "stem": "Identify cells E, F and G on Fig. 5.1.",
+     "max": 3,
+     "rubric": [
+      "E red blood cell ;",
+      "F phagocyte ;",
+      "G lymphocyte ;"
+     ],
+     "explanation": "E is a red blood cell, F a phagocyte (lobed nucleus) and G a lymphocyte (large round nucleus)."
+    },
+    {
+     "label": "(b)",
+     "stem": "State the functions of cells F and G.",
+     "max": 2,
+     "rubric": [
+      "F engulfs pathogens / phagocytosis ;",
+      "G produces antibodies ;"
+     ],
+     "explanation": "The phagocyte (F) engulfs pathogens by phagocytosis; the lymphocyte (G) produces antibodies."
+    },
+    {
+     "label": "(c)",
+     "stem": "A red blood cell has an actual diameter of 7.5 µm. In a photomicrograph the image of this cell is 30 mm across. Calculate the magnification of the photomicrograph.",
+     "max": 2,
+     "rubric": [
+      "30 mm = 30 000 µm / 30 000 ÷ 7.5 ;",
+      "× 4000 ;"
+     ],
+     "explanation": "30 mm = 30 000 µm. Magnification = image size ÷ actual size = 30 000 ÷ 7.5 = × 4000."
+    },
+    {
+     "label": "(d)",
+     "stem": "State the role of haemoglobin in red blood cells.",
+     "max": 2,
+     "rubric": [
+      "combines with oxygen ;",
+      "in the lungs ;",
+      "releases oxygen in respiring tissues ;",
+      "max 2"
+     ],
+     "explanation": "Haemoglobin combines with oxygen in the lungs and releases it in respiring tissues."
+    },
+    {
+     "label": "(e)",
+     "stem": "Describe the process of blood clotting and state its roles.",
+     "max": 4,
+     "rubric": [
+      "(soluble) fibrinogen converted to (insoluble) fibrin ;",
+      "fibrin forms a mesh ;",
+      "traps red blood cells / forms a clot ;",
+      "prevents blood loss ;",
+      "prevents entry of pathogens ;",
+      "max 4"
+     ],
+     "explanation": "Soluble fibrinogen is converted into insoluble fibrin, which forms a mesh that traps red blood cells to form a clot. Clotting prevents blood loss and stops pathogens entering through the wound."
+    }
+   ]
+  },
+  {
+   "id": "e-t09-06",
+   "tier": "core",
+   "subs": [
+    "9.2",
+    "9.4"
+   ],
+   "intro": "A health survey studied men aged 50 to 60. It recorded the number of cigarettes each man smoked per day and whether he developed coronary heart disease over 10 years.",
+   "figs": [
+    {
+     "id": "Fig. 6.1",
+     "kind": "graph",
+     "type": "bar",
+     "caption": "Fig. 6.1 shows the number of men per 1000 who developed coronary heart disease.",
+     "x": {
+      "label": "Cigarettes smoked per day",
+      "categories": [
+       "0",
+       "1–10",
+       "11–20",
+       "more than 20"
+      ]
+     },
+     "y": {
+      "label": "Men with coronary heart disease per 1000",
+      "min": 0,
+      "max": 60,
+      "step": 10
+     },
+     "series": [
+      {
+       "name": "Men with CHD",
+       "points": [
+        [
+         0,
+         14
+        ],
+        [
+         1,
+         24
+        ],
+        [
+         2,
+         37
+        ],
+        [
+         3,
+         52
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Fig. 6.1",
+     "stem": "Describe the relationship shown in Fig. 6.1. Use data in your answer.",
+     "max": 2,
+     "rubric": [
+      "as number of cigarettes increases, number of men with CHD increases ;",
+      "data quote, e.g. 14 per 1000 for non-smokers and 52 per 1000 for more than 20 per day ;"
+     ],
+     "explanation": "The more cigarettes smoked per day, the more men developed CHD: 14 per 1000 non-smokers compared with 52 per 1000 men smoking more than 20 a day."
+    },
+    {
+     "label": "(b)",
+     "stem": "Suggest why the survey only included men aged 50 to 60.",
+     "max": 2,
+     "rubric": [
+      "age is a risk factor ;",
+      "sex is a risk factor ;",
+      "so the effect of smoking alone is compared / fair comparison ;",
+      "max 2"
+     ],
+     "explanation": "Age and sex are risk factors for CHD, so using men of a similar age keeps these the same and allows the effect of smoking to be compared fairly."
+    },
+    {
+     "label": "(c)",
+     "stem": "Other than smoking, age and sex, state three risk factors for coronary heart disease.",
+     "max": 3,
+     "rubric": [
+      "diet (high in saturated fat / salt) ;",
+      "lack of exercise ;",
+      "stress ;",
+      "genetic predisposition ;",
+      "max 3"
+     ],
+     "explanation": "Diet high in saturated fat or salt, lack of exercise, stress and genetic predisposition."
+    },
+    {
+     "label": "(d)",
+     "stem": "List the four components of blood.",
+     "max": 2,
+     "rubric": [
+      "red blood cells, white blood cells ;",
+      "platelets, plasma ;"
+     ],
+     "explanation": "Red blood cells, white blood cells, platelets and plasma."
+    },
+    {
+     "label": "(e)",
+     "stem": "Carbon monoxide in tobacco smoke combines with haemoglobin. Suggest why this makes the heart work harder.",
+     "max": 2,
+     "rubric": [
+      "less oxygen carried by red blood cells / haemoglobin ;",
+      "heart must pump more blood / beat faster to supply tissues with oxygen ;"
+     ],
+     "explanation": "Haemoglobin combined with carbon monoxide cannot carry oxygen, so the blood carries less oxygen and the heart must pump faster to supply the tissues, including its own muscle."
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "sub": "9.1",
+   "tier": "core",
+   "front": "Circulatory system",
+   "back": "A system of blood vessels with a pump and valves to ensure one-way flow of blood"
+  },
+  {
+   "sub": "9.1",
+   "tier": "core",
+   "front": "Job of valves in the circulatory system",
+   "back": "Prevent backflow, keeping blood flowing one way"
+  },
+  {
+   "sub": "9.1",
+   "tier": "core",
+   "front": "The pump of the circulatory system",
+   "back": "The heart"
+  },
+  {
+   "sub": "9.1",
+   "tier": "supplement",
+   "front": "Single circulation route (fish)",
+   "back": "Heart → gills → body → heart"
+  },
+  {
+   "sub": "9.1",
+   "tier": "supplement",
+   "front": "Double circulation",
+   "back": "Blood passes through the heart twice in each complete circuit of the body"
+  },
+  {
+   "sub": "9.1",
+   "tier": "supplement",
+   "front": "Pulmonary circulation",
+   "back": "Right side of heart → lungs → left side of heart"
+  },
+  {
+   "sub": "9.1",
+   "tier": "supplement",
+   "front": "Systemic circulation",
+   "back": "Left side of heart → body → right side of heart"
+  },
+  {
+   "sub": "9.1",
+   "tier": "supplement",
+   "front": "Main advantage of double circulation",
+   "back": "Blood is pumped again after the lungs, so reaches the body at high pressure"
+  },
+  {
+   "sub": "9.1",
+   "tier": "supplement",
+   "front": "Why lower pressure to the lungs?",
+   "back": "Avoids damaging the delicate lung capillaries"
+  },
+  {
+   "sub": "9.1",
+   "tier": "supplement",
+   "front": "Number of chambers in a fish heart",
+   "back": "Two: one atrium, one ventricle"
+  },
+  {
+   "sub": "9.2",
+   "tier": "core",
+   "front": "Function of the septum",
+   "back": "Separates the left and right sides of the heart"
+  },
+  {
+   "sub": "9.2",
+   "tier": "core",
+   "front": "Function of the coronary arteries",
+   "back": "Supply heart muscle with oxygen and glucose"
+  },
+  {
+   "sub": "9.2",
+   "tier": "core",
+   "front": "Chamber receiving blood from the vena cava",
+   "back": "Right atrium"
+  },
+  {
+   "sub": "9.2",
+   "tier": "core",
+   "front": "Chamber pumping blood into the aorta",
+   "back": "Left ventricle"
+  },
+  {
+   "sub": "9.2",
+   "tier": "core",
+   "front": "Chamber pumping blood to the lungs",
+   "back": "Right ventricle"
+  },
+  {
+   "sub": "9.2",
+   "tier": "core",
+   "front": "ECG",
+   "back": "Electrocardiogram: a recording of the electrical activity of the heart"
+  },
+  {
+   "sub": "9.2",
+   "tier": "core",
+   "front": "Three ways to monitor heart activity",
+   "back": "ECG, pulse rate, listening to valves closing"
+  },
+  {
+   "sub": "9.2",
+   "tier": "core",
+   "front": "Pulse: 20 beats in 15 s",
+   "back": "80 beats per minute"
+  },
+  {
+   "sub": "9.2",
+   "tier": "core",
+   "front": "Effect of exercise on heart rate",
+   "back": "Increases; returns gradually to resting rate afterwards"
+  },
+  {
+   "sub": "9.2",
+   "tier": "core",
+   "front": "Coronary heart disease",
+   "back": "Blockage of the coronary arteries, reducing oxygen supply to heart muscle"
+  },
+  {
+   "sub": "9.2",
+   "tier": "core",
+   "front": "Risk factors for CHD",
+   "back": "Diet, lack of exercise, stress, smoking, genetic predisposition, age, sex"
+  },
+  {
+   "sub": "9.2",
+   "tier": "core",
+   "front": "CHD risk factors that cannot be changed",
+   "back": "Age, sex and genetic predisposition"
+  },
+  {
+   "sub": "9.2",
+   "tier": "core",
+   "front": "How exercise lowers CHD risk",
+   "back": "Lowers blood pressure and body mass; strengthens heart muscle"
+  },
+  {
+   "sub": "9.2",
+   "tier": "supplement",
+   "front": "Where are the semilunar valves?",
+   "back": "At the bases of the aorta and pulmonary artery"
+  },
+  {
+   "sub": "9.2",
+   "tier": "supplement",
+   "front": "Where are the atrioventricular valves?",
+   "back": "Between each atrium and its ventricle"
+  },
+  {
+   "sub": "9.2",
+   "tier": "supplement",
+   "front": "Why left ventricle wall is thickest",
+   "back": "Pumps blood at high pressure all round the body"
+  },
+  {
+   "sub": "9.2",
+   "tier": "supplement",
+   "front": "Why atria have thin walls",
+   "back": "They only pump blood a short distance into the ventricles"
+  },
+  {
+   "sub": "9.2",
+   "tier": "supplement",
+   "front": "Importance of the septum",
+   "back": "Stops oxygenated and deoxygenated blood mixing"
+  },
+  {
+   "sub": "9.2",
+   "tier": "supplement",
+   "front": "When ventricles contract, which valves close?",
+   "back": "Atrioventricular valves"
+  },
+  {
+   "sub": "9.2",
+   "tier": "supplement",
+   "front": "Why heart rate rises in exercise",
+   "back": "Muscles respire faster: need more oxygen and glucose, more CO₂ removed"
+  },
+  {
+   "sub": "9.3",
+   "tier": "core",
+   "front": "Artery",
+   "back": "Carries blood away from the heart; thick muscular, elastic wall; narrow lumen"
+  },
+  {
+   "sub": "9.3",
+   "tier": "core",
+   "front": "Vein",
+   "back": "Carries blood to the heart; thin wall, wide lumen, valves"
+  },
+  {
+   "sub": "9.3",
+   "tier": "core",
+   "front": "Capillary wall",
+   "back": "One cell thick"
+  },
+  {
+   "sub": "9.3",
+   "tier": "core",
+   "front": "Functions of capillaries",
+   "back": "Exchange substances with tissues: deliver oxygen and glucose, remove CO₂ and wastes"
+  },
+  {
+   "sub": "9.3",
+   "tier": "core",
+   "front": "Which vessels have valves?",
+   "back": "Veins"
+  },
+  {
+   "sub": "9.3",
+   "tier": "core",
+   "front": "Vessel from right ventricle to lungs",
+   "back": "Pulmonary artery (deoxygenated blood)"
+  },
+  {
+   "sub": "9.3",
+   "tier": "core",
+   "front": "Vessel from lungs to left atrium",
+   "back": "Pulmonary vein (oxygenated blood)"
+  },
+  {
+   "sub": "9.3",
+   "tier": "core",
+   "front": "Vessel carrying blood to the kidney",
+   "back": "Renal artery"
+  },
+  {
+   "sub": "9.3",
+   "tier": "core",
+   "front": "Vessel carrying blood away from the kidney",
+   "back": "Renal vein"
+  },
+  {
+   "sub": "9.3",
+   "tier": "core",
+   "front": "Lumen",
+   "back": "The space inside a blood vessel"
+  },
+  {
+   "sub": "9.3",
+   "tier": "supplement",
+   "front": "Why arteries have elastic walls",
+   "back": "Stretch and recoil, evening out high pressure"
+  },
+  {
+   "sub": "9.3",
+   "tier": "supplement",
+   "front": "Why veins have a wide lumen",
+   "back": "Less resistance to blood flow at low pressure"
+  },
+  {
+   "sub": "9.3",
+   "tier": "supplement",
+   "front": "Hepatic portal vein",
+   "back": "Carries blood from the gut to the liver"
+  },
+  {
+   "sub": "9.3",
+   "tier": "supplement",
+   "front": "Hepatic artery",
+   "back": "Brings oxygenated blood to the liver"
+  },
+  {
+   "sub": "9.3",
+   "tier": "supplement",
+   "front": "Hepatic veins",
+   "back": "Carry blood away from the liver to the vena cava"
+  },
+  {
+   "sub": "9.4",
+   "tier": "core",
+   "front": "Components of blood",
+   "back": "Red blood cells, white blood cells, platelets, plasma"
+  },
+  {
+   "sub": "9.4",
+   "tier": "core",
+   "front": "Haemoglobin",
+   "back": "Red protein in red blood cells that combines with oxygen"
+  },
+  {
+   "sub": "9.4",
+   "tier": "core",
+   "front": "Feature that identifies a white blood cell",
+   "back": "It has a nucleus"
+  },
+  {
+   "sub": "9.4",
+   "tier": "core",
+   "front": "Function of platelets",
+   "back": "Blood clotting"
+  },
+  {
+   "sub": "9.4",
+   "tier": "core",
+   "front": "Substances carried in plasma",
+   "back": "Blood cells, ions, nutrients, urea, hormones, carbon dioxide"
+  },
+  {
+   "sub": "9.4",
+   "tier": "core",
+   "front": "Roles of blood clotting",
+   "back": "Prevent blood loss and entry of pathogens"
+  },
+  {
+   "sub": "9.4",
+   "tier": "supplement",
+   "front": "Lymphocyte",
+   "back": "White blood cell with large round nucleus; produces antibodies"
+  },
+  {
+   "sub": "9.4",
+   "tier": "supplement",
+   "front": "Phagocyte",
+   "back": "White blood cell with lobed nucleus; engulfs pathogens by phagocytosis"
+  },
+  {
+   "sub": "9.4",
+   "tier": "supplement",
+   "front": "Fibrinogen",
+   "back": "Soluble plasma protein converted to fibrin in clotting"
+  },
+  {
+   "sub": "9.4",
+   "tier": "supplement",
+   "front": "Fibrin",
+   "back": "Insoluble protein fibres forming a mesh that traps blood cells"
+  }
+ ]
+}

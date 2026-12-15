@@ -1066,3 +1066,60 @@ html.rv-on.qpt-dock .rv { right: clamp(420px, 44vw, 760px); }
 
 /* a wrong answer points to the lesson that teaches it */
 .fb .fb-revise { display: inline-block; margin-top: 4px; font-family: var(--display); font-weight: 500; font-size: 14.5px; }
+
+/* drawn, labelled diagrams (site/art/): one card each, the drawing then its caption */
+.bio-art-host { display: grid; gap: 16px; margin: 6px 0 18px; }
+.bio-art { margin: 0; padding: 14px 14px 12px; border: 1px solid var(--line, #dfe7df); border-radius: 16px; background: #fff; }
+.bio-art-svg { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.bio-art-svg svg { display: block; width: 100%; min-width: 560px; height: auto; max-height: 520px; margin: 0 auto; }
+.bio-art figcaption { margin-top: 8px; font: 400 15px/1.5 var(--body); color: var(--ink2, #3d5a4c); }
+.bio-art figcaption b { font-family: var(--display); font-weight: 500; color: var(--ink, #132c27); margin-right: 4px; }
+@media (max-width: 640px) { .bio-art { padding: 10px 8px; } .bio-art-svg svg { min-width: 520px; } }
+
+/* ---------- subtopic lessons (site/sub/): notes in the Chemistry format ---------- */
+.sub-notes h3 { font: 600 17px var(--display); color: var(--ink); margin: 18px 0 6px; }
+.sub-notes ul { margin: 6px 0 12px; padding-left: 20px; } .sub-notes li { margin: 4px 0; line-height: 1.55; }
+.sub-notes strong, .ms strong, .sq strong { font-weight: 650; color: var(--ink); }
+.nt-table { margin: 10px 0 16px; } .nt-table table { width: 100%; border-collapse: collapse; font: 400 14.5px/1.45 var(--body); background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.nt-table th, .nt-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; } .nt-table thead th { background: #f3f6ef; font: 600 13px var(--display); color: var(--ink-2); }
+.nt-table tbody tr:last-child > * { border-bottom: 0; }
+.nt-eq { margin: 10px 0 14px; padding: 10px 14px; border-radius: 12px; background: #f6f9ee; border: 1px solid var(--line); font: 500 15.5px/1.5 var(--display); color: var(--ink); text-align: center; }
+/* What earns the marks: the wording mark schemes reward, with a mode that hides it */
+.ms { margin: 10px 0 0; display: grid; gap: 8px; }
+.ms > div { padding: 10px 14px; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
+.ms dt { font: 600 14.5px/1.4 var(--display); color: var(--ink); } .ms dd { margin: 4px 0 0; font: 400 14.5px/1.5 var(--body); color: var(--ink-2); }
+.ms.is-test > div { cursor: pointer; } .ms.is-test dd { filter: blur(6px); user-select: none; transition: filter .2s; } .ms.is-test dd.is-shown { filter: none; user-select: auto; }
+.ms.is-test > div::after { content: 'Tap to check'; display: block; margin-top: 4px; font: 500 11.5px var(--display); color: var(--ink-3); } .ms.is-test > div:has(dd.is-shown)::after { content: none; }
+[data-mstest][aria-pressed="true"] { background: var(--fresh, #203e32); color: #fff; border-color: transparent; }
+/* ---------- exam-style structured questions, set out like a 0610 paper ---------- */
+.sq-list { display: grid; gap: 18px; }
+.sq { padding: 0; overflow: hidden; }
+.sq-head { display: flex; gap: 10px; align-items: center; padding: 12px 16px; background: #f3f6ef; border-bottom: 1px solid var(--line); font: 500 13px var(--display); color: var(--ink-2); }
+.sq-head .sq-n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--fresh, #203e32); color: #fff; font: 600 14px var(--display); }
+.sq-head span { flex: 1; min-width: 0; } .sq-head i { font-style: normal; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.sq-body { padding: 14px 16px 16px; display: grid; gap: 12px; }
+.sq-intro, .sq-lead { margin: 0; font: 400 15.5px/1.6 var(--body); color: var(--ink); }
+.sq-total { margin: 0; text-align: right; font: 600 13.5px var(--display); color: var(--ink-2); }
+.sq .q { margin: 0; } .sq .q-top.sq-part p b { margin-right: 6px; } .sq .q-top.sq-part i { font-style: normal; font-weight: 600; }
+.sq-fig { margin: 2px 0; } .sq-fig figcaption { font: 400 14px/1.45 var(--body); color: var(--ink-2); margin-bottom: 8px; } .sq-fig figcaption b { color: var(--ink); margin-right: 4px; }
+.sq-table table { border-collapse: collapse; margin: 0 auto; background: #fff; font: 400 14.5px var(--body); }
+.sq-table th, .sq-table td { border: 1px solid #39443d; padding: 7px 14px; text-align: center; } .sq-table th { font: 600 13.5px var(--display); background: #fafbf8; }
+.sq-gw { max-width: 640px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 6px; }
+.sq-svg { display: block; width: 100%; height: auto; font: 400 12.5px var(--body); fill: #1b241f; }
+.sq-svg .gl { stroke: #dde3d8; stroke-width: 1; } .sq-svg .ax { stroke: #1b241f; stroke-width: 1.6; } .sq-svg .al { font: 600 13px var(--display); }
+.sq-svg .ln { fill: none; stroke: #1b241f; stroke-width: 1.8; } .sq-svg .pt > * { fill: #fff; stroke: #1b241f; stroke-width: 1.6; } .sq-svg .key .pt > * { fill: #fff; }
+.sq-svg .bar.s0 { fill: #4d6b5a; } .sq-svg .bar.s1 { fill: #c9d5c4; stroke: #1b241f; stroke-width: 1; } .sq-svg .bar.s2 { fill: #fff; stroke: #1b241f; stroke-width: 1.2; }
+.sq-artbox { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px; overflow-x: auto; }
+.sq-artbox svg { width: 100%; min-width: 520px; max-height: 480px; display: block; }
+.sq-artbox .sq-letter { font-weight: 700 !important; font-size: 17px !important; fill: #1b241f !important; }
+@media (max-width: 640px) { .sq-body { padding: 12px; } .sq-head { padding: 10px 12px; } .sq-table th, .sq-table td { padding: 6px 8px; } }
+/* wide things scroll inside their own box on phones, never the page */
+.nt-table, .sq-table .scroll { overflow-x: auto; max-width: 100%; }
+.bio-art { max-width: 100%; min-width: 0; } .bio-art-svg { overflow-x: auto; max-width: 100%; }
+@media (max-width: 640px) {
+  .sq-gw { overflow-x: auto; } .sq-svg { min-width: 480px; font-size: 15px; } .sq-svg .al { font-size: 15px; }
+  .nt-table table { min-width: 460px; }
+}
+/* a structured question's parts sit on the question's own sheet, not in boxes of their own */
+.sq .q.wq.panel, .sq .q.bq { background: none; border: 0; box-shadow: none; padding: 12px 0 0; border-top: 1px dashed var(--line); border-radius: 0; }
+.sq .q textarea { min-height: 96px; }

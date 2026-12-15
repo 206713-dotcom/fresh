@@ -1,0 +1,1281 @@
+{
+ "topic": "t06",
+ "subtopics": [
+  {
+   "code": "6.1",
+   "title": "Photosynthesis",
+   "from": [
+    "lesson-t06",
+    "lesson-t06-detail-photosynthesis",
+    "lesson-gis-y10-photosynthesis",
+    "lesson-t06-detail-investigations",
+    "lesson-t06-detail-limiting",
+    "lesson-gis-y10-limiting-factors"
+   ],
+   "first": "Photosynthesis is how plants use energy from light to make glucose from carbon dioxide and water, giving out oxygen. Chlorophyll in chloroplasts absorbs the light, and the glucose is used for respiration, storage, cell walls, transport and nectar. Its rate depends on light intensity, carbon dioxide concentration and temperature.",
+   "notes": [
+    "## What photosynthesis is",
+    "!def Photosynthesis | The process by which plants synthesise carbohydrates from raw materials using energy from light.",
+    "- The **raw materials** are **carbon dioxide** (from the air, entering the leaf through the stomata) and **water** (from the soil, carried to the leaf in the xylem).",
+    "- The products are **glucose**, a carbohydrate, and **oxygen**, which diffuses out of the leaf or is used in respiration.",
+    "- Photosynthesis happens in the **chloroplasts** of plant cells, mainly in the palisade mesophyll of leaves.",
+    "- Photosynthesis is how producers make organic nutrients. Almost every food chain starts with it.",
+    "## The equations",
+    "!eq carbon dioxide + water -> glucose + oxygen (in the presence of light and chlorophyll)",
+    "Write 'light' and 'chlorophyll' above or below the arrow: they are conditions, not reactants or products.",
+    "### Balanced chemical equation [Extended]",
+    "!eq 6CO₂ + 6H₂O -> C₆H₁₂O₆ + 6O₂ (light, chlorophyll)",
+    "- Check the balance: 6 carbon, 12 hydrogen and 18 oxygen atoms on each side. [Extended]",
+    "- Write C₆H₁₂O₆ for glucose and 6O₂ for oxygen gas, not 6O. [Extended]",
+    "## Chlorophyll",
+    "- **Chlorophyll** is a **green pigment** found in **chloroplasts**.",
+    "- Chlorophyll **transfers energy from light into energy in chemicals**, for the synthesis of carbohydrates.",
+    "- It absorbs mostly red and blue light and reflects green light, which is why leaves look green.",
+    "- The chemical energy stored in glucose is released later, when glucose is respired.",
+    "!warn Chlorophyll does not 'make' energy. It absorbs light energy and transfers it into chemical energy.",
+    "## Uses and storage of the carbohydrates made",
+    "The glucose made in photosynthesis is used in several ways.",
+    "| Carbohydrate | Use | Where |",
+    "| Glucose | used in **respiration** to provide energy | all living cells |",
+    "| Starch | an insoluble **energy store** | leaves, storage organs such as potato tubers |",
+    "| Cellulose | builds **cell walls** | growing cells |",
+    "| Sucrose | **transport** in the **phloem** | phloem sieve tubes |",
+    "| Nectar (sugary) | attracts **insects** for **pollination** | flowers |",
+    "- Starch is a good store because it is **insoluble**, so it does not affect osmosis in the cells.",
+    "- Glucose can also be combined with nitrogen from nitrate ions to make amino acids.",
+    "## Mineral ions: nitrate and magnesium",
+    "Plants absorb mineral ions from the soil through root hair cells. They are carried to the leaves in the xylem.",
+    "- **Nitrate ions** are needed for making **amino acids**, which are joined to make **proteins** (including enzymes). A plant short of nitrate grows poorly (stunted growth) because it cannot make enough protein for new cells.",
+    "- **Magnesium ions** are needed for making **chlorophyll**. A plant short of magnesium has **yellow leaves**, absorbs less light and makes less glucose.",
+    "!warn Mineral ions are not an energy source. All of a plant's energy comes from light, through photosynthesis.",
+    "## Investigating the need for chlorophyll, light and carbon dioxide",
+    "These investigations use the **starch test**: starch in a leaf is evidence that glucose was made by photosynthesis.",
+    "### De-starching",
+    "- Keep the plant in the **dark for about 48 hours** before the experiment. It cannot photosynthesise, so it uses up its stored starch.",
+    "- Test one leaf to check it contains no starch. Any starch found at the end must have been made during the experiment.",
+    "### Testing a leaf for starch",
+    "- **Boil** the leaf in water for about a minute: kills the cells, stops reactions and makes the cells permeable to iodine.",
+    "- Put the leaf in **hot ethanol**, heated in a **water bath** with **no flame** nearby (ethanol is flammable): removes the **chlorophyll** so the colour change can be seen.",
+    "- Dip the leaf in **warm water** to soften it (ethanol makes it brittle).",
+    "- Spread it on a white tile and add **iodine solution**: **blue-black** where starch is present, **orange-brown** where it is not.",
+    "### The three investigations and their controls",
+    "| Factor tested | How it is removed | Control | Result |",
+    "| Chlorophyll | white parts of a **variegated** leaf | green parts of the same leaf | only green parts blue-black |",
+    "| Light | **foil** or black paper strip over part of a leaf | uncovered part of the same leaf | covered part orange-brown |",
+    "| Carbon dioxide | leaf in a sealed bag with **soda lime** (absorbs CO₂) | identical bag without soda lime (or with water) | only control leaf blue-black |",
+    "!exam A control is identical except for the one factor being tested. It shows that the result is caused by that factor.",
+    "## Investigating the rate of photosynthesis",
+    "The rate can be measured with an aquatic plant such as pondweed, by counting **bubbles of oxygen** per minute or collecting the gas in an upturned measuring cylinder or a gas syringe and measuring its **volume per unit time**.",
+    "- **Light intensity**: change the distance of a lamp from the plant. Closer lamp, higher light intensity, more bubbles. Keep temperature constant with a beaker of water (heat filter) or LED lamp.",
+    "- **Carbon dioxide concentration**: use different concentrations of **sodium hydrogencarbonate** solution, which supplies dissolved CO₂. Keep light and temperature constant.",
+    "- **Temperature**: put the plant in water baths at different temperatures. Keep light and CO₂ constant.",
+    "- Leave the plant a few minutes to adjust to each new condition, then measure. Repeat and calculate a mean.",
+    "- Collecting the gas is more accurate than counting bubbles, because bubbles differ in size.",
+    "!eq rate = volume of oxygen ÷ time (e.g. cm³ per min)",
+    "### Results",
+    "- As **light intensity** increases, the rate increases, then **levels off**.",
+    "- As **carbon dioxide concentration** increases, the rate increases, then **levels off**.",
+    "- As **temperature** increases, the rate increases up to an **optimum**, then falls, because the **enzymes** that catalyse photosynthesis are **denatured**.",
+    "## Light, dark and gas exchange: hydrogencarbonate indicator",
+    "**Hydrogencarbonate indicator** shows changes in carbon dioxide concentration.",
+    "| CO₂ concentration | Indicator colour |",
+    "| Higher than in air | yellow |",
+    "| Same as in air | orange-red |",
+    "| Lower than in air | purple |",
+    "- Set up sealed tubes with the same volume of indicator and a similar piece of an **aquatic plant**. Put one in **bright light**, one in the **dark** (wrapped in foil), and a control tube with indicator but no plant.",
+    "- **Light**: the plant photosynthesises faster than it respires, so it takes in more CO₂ than it releases. CO₂ concentration falls: the indicator turns **purple**.",
+    "- **Dark**: no photosynthesis, but the plant still **respires**, releasing CO₂. CO₂ concentration rises: the indicator turns **yellow**.",
+    "- **Dim light**: photosynthesis and respiration may happen at the same rate, so there is no net change: the indicator stays **orange-red**.",
+    "- The control tube with no plant stays orange-red, showing that light alone does not change the indicator.",
+    "!warn Plants respire all the time, in light and in dark. In the light the CO₂ they release is used in photosynthesis.",
+    "## Limiting factors [Extended]",
+    "!def Limiting factor | Something present in the environment in such short supply that it restricts life processes.",
+    "- The rate of photosynthesis is limited by whichever factor is in **shortest supply**: **light intensity**, **carbon dioxide concentration** or **temperature**.",
+    "- On a graph, where the line is **rising**, the factor on the x-axis is **limiting**: increasing it increases the rate.",
+    "- Where the line **levels off** (plateau), the x-axis factor is **no longer limiting**; another factor is limiting.",
+    "- If raising a second factor (for example CO₂ from 0.04% to 0.1%) raises the plateau, that factor was limiting on the lower curve.",
+    "| Situation | Likely limiting factor |",
+    "| Dawn, dusk or shade | light intensity |",
+    "| Cold, bright day | temperature |",
+    "| Warm, bright day, or a sealed sunny glasshouse | carbon dioxide concentration |",
+    "- Growers raise crop yields in **glasshouses** by adding **heating**, **artificial light** and extra **carbon dioxide** (for example from burning paraffin), but only the limiting factor is worth increasing.",
+    "!warn On the plateau of a light-intensity graph, light is not the limiting factor. Name another factor, such as CO₂ concentration or temperature."
+   ],
+   "watch": [
+    "A plateau on a rate graph means the x-axis factor is no longer limiting: name a different factor.",
+    "Plants respire all the time, in the light and the dark; only photosynthesis stops in the dark.",
+    "The iodine test detects starch, not glucose: starch is evidence that glucose was made.",
+    "Do not confuse sodium hydrogencarbonate solution (a source of CO₂) with hydrogencarbonate indicator (shows CO₂ level).",
+    "Light and chlorophyll are conditions written by the arrow, not reactants."
+   ],
+   "marks": [
+    [
+     "Define photosynthesis",
+     "plants **synthesise carbohydrates** ; from **raw materials** ; using **energy from light**"
+    ],
+    [
+     "Word equation for photosynthesis",
+     "**carbon dioxide + water → glucose + oxygen** ; in the presence of **light** and **chlorophyll**"
+    ],
+    [
+     "What chlorophyll is and what it does",
+     "**green pigment** in **chloroplasts** ; **transfers energy from light** into **energy in chemicals** for making carbohydrates"
+    ],
+    [
+     "Uses of the carbohydrates made",
+     "**starch** as an energy store ; **cellulose** for cell walls ; **glucose** for respiration ; **sucrose** for transport in **phloem** ; **nectar** to attract insects"
+    ],
+    [
+     "Why plants need nitrate and magnesium ions",
+     "nitrate for making **amino acids** / proteins ; magnesium for making **chlorophyll**"
+    ],
+    [
+     "Why de-starch a plant first",
+     "kept in the **dark** (48 h) so stored starch is **used up** ; any starch found was **made during the experiment**"
+    ],
+    [
+     "Steps of the leaf starch test",
+     "**boil** in water ; **hot ethanol** (water bath, no flame) to **remove chlorophyll** ; soften in water ; **iodine** turns **blue-black** with starch"
+    ],
+    [
+     "Effect of light intensity / CO₂ on rate",
+     "rate **increases** as it increases ; then **levels off**"
+    ],
+    [
+     "Hydrogencarbonate indicator with pondweed in light and dark",
+     "light: photosynthesis faster than respiration, **CO₂ taken in**, **purple** ; dark: **respiration only**, **CO₂ released**, **yellow**"
+    ],
+    [
+     "Balanced equation for photosynthesis [Extended]",
+     "**6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂**"
+    ],
+    [
+     "Identify the limiting factor from a graph [Extended]",
+     "rising part: the **x-axis factor** is limiting ; plateau: **another factor** e.g. **CO₂ concentration** / **temperature** is limiting"
+    ],
+    [
+     "Explain why temperature affects the rate [Extended]",
+     "photosynthesis is controlled by **enzymes** ; above the optimum they are **denatured**"
+    ]
+   ]
+  },
+  {
+   "code": "6.2",
+   "title": "Leaf structure",
+   "from": [
+    "lesson-gis-y10-leaf-structure",
+    "lesson-t06-detail-investigations",
+    "lesson-t06-detail-photosynthesis"
+   ],
+   "first": "A leaf is an organ built for photosynthesis: broad to catch light, thin so gases diffuse a short distance. Each layer, from the waxy cuticle to the stomata in the lower epidermis, helps light, carbon dioxide and water reach the chloroplasts and the products leave.",
+   "notes": [
+    "## Leaf shape",
+    "Most leaves are adapted for photosynthesis by being **broad** and **thin**.",
+    "- A **large surface area** absorbs as much **light** as possible, and gives more surface for carbon dioxide to diffuse in.",
+    "- **Thin**: light reaches all the cells, and there is a **short diffusion distance** for carbon dioxide to reach the mesophyll cells and for oxygen to leave.",
+    "## Structures in a dicotyledonous leaf",
+    "From the upper surface to the lower surface, a cross-section shows:",
+    "- **Cuticle**: waxy, transparent layer on the upper epidermis.",
+    "- **Upper epidermis**: a single layer of thin, transparent cells with no chloroplasts.",
+    "- **Palisade mesophyll**: tall, column-shaped cells, tightly packed, with **many chloroplasts**.",
+    "- **Spongy mesophyll**: rounded, loosely packed cells with large **air spaces** between them.",
+    "- **Vascular bundles** (veins and midrib): **xylem**, usually towards the upper side, and **phloem**, usually towards the lower side.",
+    "- **Lower epidermis**: contains many **stomata**, each between a pair of **guard cells**.",
+    "- **Chloroplasts**: found in palisade and spongy mesophyll cells and in guard cells; they contain **chlorophyll**.",
+    "!exam Be able to identify each of these structures in diagrams and in photomicrographs.",
+    "## How each structure adapts the leaf for photosynthesis",
+    "| Structure | Feature | How it helps photosynthesis |",
+    "| Cuticle | waxy, waterproof, transparent | reduces water loss by evaporation; lets light through |",
+    "| Upper epidermis | thin, transparent, no chloroplasts | lets light pass through to the palisade mesophyll |",
+    "| Palisade mesophyll | near upper surface, tightly packed, many chloroplasts | absorbs the most light; most photosynthesis happens here |",
+    "| Chloroplasts | contain chlorophyll | absorb light energy and transfer it into chemical energy |",
+    "| Spongy mesophyll | loosely packed cells | large surface area for gas exchange |",
+    "| Air spaces | connect stomata to mesophyll cells | CO₂ diffuses to, and O₂ from, the cells |",
+    "| Stomata | pores, mainly in lower epidermis | CO₂ diffuses in; O₂ (and water vapour) diffuses out |",
+    "| Guard cells | open and close the stoma | control gas exchange and water loss |",
+    "| Xylem | in vascular bundles | brings water and mineral ions (e.g. magnesium, nitrate) to the leaf |",
+    "| Phloem | in vascular bundles | carries sucrose and amino acids away from the leaf |",
+    "## Gas exchange in the leaf",
+    "- In the light, mesophyll cells use carbon dioxide, so its concentration in the air spaces is lower than in the air outside.",
+    "- Carbon dioxide therefore **diffuses** into the leaf through open stomata, down its **concentration gradient**, then through the air spaces to the mesophyll cells.",
+    "- Oxygen made in photosynthesis diffuses out by the same route.",
+    "- Gases dissolve in the thin film of moisture on the mesophyll cell surfaces before diffusing into the cells.",
+    "## Stomata and guard cells",
+    "- Stomata are usually **open in the light**, letting CO₂ in for photosynthesis.",
+    "- They **close in the dark** or when the plant is short of water, reducing water loss but also stopping CO₂ uptake.",
+    "- Most stomata are on the **lower surface**, which is shaded and cooler, so less water is lost.",
+    "- Guard cells contain chloroplasts; the other cells of the epidermis do not.",
+    "!warn Stomata are pores; guard cells are the pair of cells around each pore. Stomata do not let oxygen in 'for photosynthesis': CO₂ goes in, O₂ comes out.",
+    "## Where the raw materials come from",
+    "- **Water**: absorbed by root hair cells, carried up in the **xylem**, enters the leaf through the vascular bundles and moves into mesophyll cells.",
+    "- **Carbon dioxide**: from the air, through the **stomata** and **air spaces**.",
+    "- **Light**: through the transparent cuticle and upper epidermis to the chloroplasts."
+   ],
+   "watch": [
+    "Stomata are mostly in the lower epidermis, not the upper.",
+    "Most photosynthesis happens in the palisade mesophyll; epidermal cells (other than guard cells) have no chloroplasts.",
+    "Xylem brings water and ions into the leaf; phloem carries sucrose away. Do not swap them.",
+    "'Thin leaf' needs a reason: short diffusion distance for gases, or light reaches all cells."
+   ],
+   "marks": [
+    [
+     "Why leaves have a large surface area",
+     "absorb **more light** ; more surface for **CO₂** to diffuse in"
+    ],
+    [
+     "Why leaves are thin",
+     "**short diffusion distance** for gases ; **light reaches all cells**"
+    ],
+    [
+     "Role of the waxy cuticle",
+     "**reduces water loss** ; is **transparent** so light passes through"
+    ],
+    [
+     "Role of the upper epidermis",
+     "**transparent** / no chloroplasts ; lets **light through** to the palisade"
+    ],
+    [
+     "Adaptations of the palisade mesophyll",
+     "**many chloroplasts** ; **near the upper surface** ; tightly packed ; to **absorb most light**"
+    ],
+    [
+     "Role of the spongy mesophyll and air spaces",
+     "**air spaces** ; **large surface area** for **gas exchange** ; CO₂ **diffuses** to cells"
+    ],
+    [
+     "Role of stomata and guard cells",
+     "**CO₂ diffuses in**, **O₂ diffuses out** ; **guard cells open and close** the stoma"
+    ],
+    [
+     "Roles of xylem and phloem in a leaf",
+     "xylem brings **water** and **mineral ions** ; phloem carries **sucrose** / amino acids **away**"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "e-t06-01",
+   "tier": "core",
+   "subs": [
+    "6.2"
+   ],
+   "intro": "Fig. 1.1 shows a section through part of a leaf of a dicotyledonous plant.",
+   "figs": [
+    {
+     "id": "Fig. 1.1",
+     "kind": "art",
+     "key": "cs-B6.2",
+     "letters": {
+      "A": "waxy cuticle",
+      "B": "palisade mesophyll",
+      "C": "spongy mesophyll",
+      "D": "xylem",
+      "E": "guard cell"
+     },
+     "caption": "Fig. 1.1 shows a section through a leaf."
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Fig. 1.1",
+     "stem": "Identify the structures labelled A, B, C and D.",
+     "max": 4,
+     "rubric": [
+      "A cuticle ;",
+      "B palisade mesophyll ;",
+      "C spongy mesophyll ;",
+      "D xylem ;"
+     ],
+     "explanation": "A is the waxy cuticle, B the palisade mesophyll, C the spongy mesophyll and D the xylem."
+    },
+    {
+     "label": "(b)",
+     "fig": "Fig. 1.1",
+     "stem": "Explain how the cells in layer B are adapted for photosynthesis.",
+     "max": 3,
+     "rubric": [
+      "many chloroplasts ;",
+      "contain chlorophyll to absorb light ;",
+      "near the upper surface / top of leaf so receive most light ;",
+      "tightly packed / column-shaped so many cells fit to absorb light ;",
+      "max 3"
+     ],
+     "explanation": "Palisade cells contain many chloroplasts with chlorophyll to absorb light. They are near the upper surface, where most light reaches, and are tightly packed so many cells can absorb light."
+    },
+    {
+     "label": "(c)",
+     "fig": "Fig. 1.1",
+     "stem": "Describe the role of cell E.",
+     "max": 2,
+     "rubric": [
+      "opens and closes the stoma / pore ;",
+      "controls gas exchange / entry of CO₂ / loss of water vapour ;"
+     ],
+     "explanation": "E is a guard cell. A pair of guard cells opens and closes the stoma, controlling the diffusion of carbon dioxide in and water vapour out."
+    },
+    {
+     "label": "(d)",
+     "stem": "Most leaves are thin. Explain why this is an advantage for photosynthesis.",
+     "max": 2,
+     "rubric": [
+      "short diffusion distance ;",
+      "for carbon dioxide (to reach mesophyll cells) / oxygen to leave ;",
+      "light reaches all cells ;",
+      "max 2"
+     ],
+     "explanation": "A thin leaf gives a short diffusion distance, so carbon dioxide quickly reaches the mesophyll cells, and light can reach all the cells."
+    },
+    {
+     "label": "(e)",
+     "type": "mcq",
+     "stem": "Which structure carries sucrose away from the leaf?",
+     "options": [
+      "xylem",
+      "phloem",
+      "stoma",
+      "cuticle"
+     ],
+     "correct": 1,
+     "max": 1,
+     "explanation": "Sucrose is transported in the phloem."
+    }
+   ]
+  },
+  {
+   "id": "e-t06-02",
+   "tier": "core",
+   "subs": [
+    "6.1"
+   ],
+   "intro": "A student investigated whether light and chlorophyll are needed for photosynthesis. A plant with variegated leaves (green and white areas) was kept in the dark for 48 hours. A strip of aluminium foil was then fixed across one leaf, and the plant was placed in bright light for 6 hours. The leaf was then tested for starch.",
+   "figs": [
+    {
+     "id": "Table 2.1",
+     "kind": "table",
+     "caption": "Table 2.1 shows the colour of four areas of the leaf after testing with iodine solution.",
+     "headers": [
+      "Area of leaf",
+      "Colour of leaf before test",
+      "Light",
+      "Colour with iodine"
+     ],
+     "rows": [
+      [
+       "W",
+       "green",
+       "uncovered",
+       "blue-black"
+      ],
+      [
+       "X",
+       "white",
+       "uncovered",
+       "orange-brown"
+      ],
+      [
+       "Y",
+       "green",
+       "covered by foil",
+       "orange-brown"
+      ],
+      [
+       "Z",
+       "white",
+       "covered by foil",
+       "orange-brown"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Explain why the plant was kept in the dark for 48 hours before the experiment.",
+     "max": 2,
+     "rubric": [
+      "to de-starch / remove starch from the leaves ;",
+      "(no photosynthesis so) starch used up ;",
+      "so any starch found was made during the experiment ;",
+      "max 2"
+     ],
+     "explanation": "In the dark the plant cannot photosynthesise and uses up its stored starch, so any starch found at the end must have been made during the experiment."
+    },
+    {
+     "label": "(b)",
+     "stem": "Describe how the student tested the leaf for starch.",
+     "max": 4,
+     "rubric": [
+      "boil leaf in water ;",
+      "place in (hot) ethanol to remove chlorophyll ;",
+      "heat ethanol in a water bath / no naked flame ;",
+      "rinse / soften in (warm) water ;",
+      "add iodine solution ;",
+      "max 4"
+     ],
+     "explanation": "Boil the leaf in water to kill the cells. Put it in hot ethanol, heated in a water bath with no flame nearby, to remove the chlorophyll. Dip it in warm water to soften it, spread it on a white tile and add iodine solution."
+    },
+    {
+     "label": "(c)(i)",
+     "fig": "Table 2.1",
+     "stem": "State which two areas should be compared to show that light is needed for photosynthesis.",
+     "max": 1,
+     "rubric": [
+      "W and Y ;"
+     ],
+     "explanation": "W and Y are both green; only the light differs."
+    },
+    {
+     "label": "(c)(ii)",
+     "fig": "Table 2.1",
+     "stem": "Explain what the results for areas W and X show.",
+     "max": 2,
+     "rubric": [
+      "chlorophyll is needed for photosynthesis ;",
+      "only green area / W (with chlorophyll) made starch ; white area / X has no chlorophyll so no starch ;"
+     ],
+     "explanation": "Only the green area W made starch; the white area X, which has no chlorophyll, did not. So chlorophyll is needed for photosynthesis."
+    },
+    {
+     "label": "(d)",
+     "stem": "Magnesium ions are absorbed from the soil. Explain why a plant short of magnesium ions makes less starch.",
+     "max": 2,
+     "rubric": [
+      "magnesium needed to make chlorophyll ;",
+      "less chlorophyll / yellow leaves so less light absorbed / less photosynthesis / less glucose made ;"
+     ],
+     "explanation": "Magnesium ions are needed to make chlorophyll. With less chlorophyll the leaves absorb less light, so less photosynthesis takes place and less glucose (and so starch) is made."
+    }
+   ]
+  },
+  {
+   "id": "e-t06-03",
+   "tier": "core",
+   "subs": [
+    "6.1"
+   ],
+   "intro": "A student placed a piece of pondweed in sodium hydrogencarbonate solution and counted the bubbles of gas it released in one minute with a lamp at different distances.",
+   "figs": [
+    {
+     "id": "Table 3.1",
+     "kind": "table",
+     "caption": "Table 3.1 shows the results.",
+     "headers": [
+      "Distance of lamp / cm",
+      "Bubbles per minute: trial 1",
+      "Bubbles per minute: trial 2",
+      "Bubbles per minute: trial 3",
+      "Mean bubbles per minute"
+     ],
+     "rows": [
+      [
+       "10",
+       "42",
+       "46",
+       "44",
+       "44"
+      ],
+      [
+       "20",
+       "30",
+       "27",
+       "30",
+       "29"
+      ],
+      [
+       "30",
+       "17",
+       "19",
+       "15",
+       ""
+      ],
+      [
+       "40",
+       "9",
+       "10",
+       "8",
+       "9"
+      ],
+      [
+       "50",
+       "5",
+       "4",
+       "6",
+       "5"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Name the gas in the bubbles.",
+     "max": 1,
+     "rubric": [
+      "oxygen ;"
+     ],
+     "explanation": "The gas is oxygen, a product of photosynthesis."
+    },
+    {
+     "label": "(b)(i)",
+     "fig": "Table 3.1",
+     "stem": "Calculate the mean number of bubbles per minute at 30 cm.",
+     "max": 1,
+     "rubric": [
+      "17 ;"
+     ],
+     "explanation": "(17 + 19 + 15) ÷ 3 = 51 ÷ 3 = 17 bubbles per minute."
+    },
+    {
+     "label": "(b)(ii)",
+     "fig": "Table 3.1",
+     "stem": "Describe the effect of the distance of the lamp on the rate of photosynthesis.",
+     "max": 2,
+     "rubric": [
+      "as distance increases, rate decreases / ORA ;",
+      "data quote e.g. 44 bubbles per minute at 10 cm and 5 bubbles per minute at 50 cm ;"
+     ],
+     "explanation": "As the lamp is moved further away the rate decreases, from a mean of 44 bubbles per minute at 10 cm to 5 bubbles per minute at 50 cm."
+    },
+    {
+     "label": "(c)",
+     "stem": "Explain why the student placed a beaker of water between the lamp and the pondweed.",
+     "max": 2,
+     "rubric": [
+      "absorbs heat (from lamp) / keeps temperature constant ;",
+      "temperature affects rate of photosynthesis / so only light intensity changes ;"
+     ],
+     "explanation": "The beaker of water absorbs heat from the lamp so the temperature stays the same. Temperature affects the rate, so only light intensity should change."
+    },
+    {
+     "label": "(d)",
+     "stem": "Suggest one way to make the measurement of the rate more accurate.",
+     "max": 1,
+     "rubric": [
+      "collect gas and measure volume (in a measuring cylinder / gas syringe) because bubbles differ in size ;",
+      "A leave pondweed to adjust to each distance before counting ;"
+     ],
+     "explanation": "Collect the gas in a gas syringe and measure its volume, because bubbles are not all the same size."
+    },
+    {
+     "label": "(e)",
+     "stem": "State why the pondweed was placed in sodium hydrogencarbonate solution.",
+     "max": 1,
+     "rubric": [
+      "supplies carbon dioxide (so CO₂ is not limiting) ;"
+     ],
+     "explanation": "Sodium hydrogencarbonate supplies dissolved carbon dioxide for photosynthesis."
+    },
+    {
+     "label": "(f)",
+     "stem": "State the word equation for photosynthesis.",
+     "max": 2,
+     "rubric": [
+      "carbon dioxide + water → glucose + oxygen ;",
+      "light and chlorophyll (shown as conditions) ;"
+     ],
+     "explanation": "carbon dioxide + water → glucose + oxygen, in the presence of light and chlorophyll."
+    }
+   ]
+  },
+  {
+   "id": "e-t06-04",
+   "tier": "supplement",
+   "subs": [
+    "6.1"
+   ],
+   "intro": "A grower measured the rate of photosynthesis of tomato plants in a glasshouse at different light intensities, at two carbon dioxide concentrations. The temperature was 20 °C throughout.",
+   "figs": [
+    {
+     "id": "Fig. 4.1",
+     "kind": "graph",
+     "type": "line",
+     "caption": "Fig. 4.1 shows the results.",
+     "x": {
+      "label": "Light intensity / arbitrary units",
+      "min": 0,
+      "max": 10,
+      "step": 1
+     },
+     "y": {
+      "label": "Rate of photosynthesis / arbitrary units",
+      "min": 0,
+      "max": 50,
+      "step": 5
+     },
+     "series": [
+      {
+       "name": "0.10% carbon dioxide",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         8
+        ],
+        [
+         2,
+         16
+        ],
+        [
+         3,
+         24
+        ],
+        [
+         4,
+         31
+        ],
+        [
+         5,
+         37
+        ],
+        [
+         6,
+         41
+        ],
+        [
+         7,
+         43
+        ],
+        [
+         8,
+         44
+        ],
+        [
+         9,
+         44
+        ],
+        [
+         10,
+         44
+        ]
+       ]
+      },
+      {
+       "name": "0.04% carbon dioxide",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         8
+        ],
+        [
+         2,
+         16
+        ],
+        [
+         3,
+         22
+        ],
+        [
+         4,
+         25
+        ],
+        [
+         5,
+         26
+        ],
+        [
+         6,
+         26
+        ],
+        [
+         7,
+         26
+        ],
+        [
+         8,
+         26
+        ],
+        [
+         9,
+         26
+        ],
+        [
+         10,
+         26
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "State the balanced chemical equation for photosynthesis.",
+     "max": 2,
+     "rubric": [
+      "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ ;",
+      "correct formulae ; correct balancing ;"
+     ],
+     "explanation": "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂"
+    },
+    {
+     "label": "(b)(i)",
+     "fig": "Fig. 4.1",
+     "stem": "Identify the factor limiting the rate of photosynthesis at a light intensity of 2 arbitrary units. Give a reason, using Fig. 4.1.",
+     "max": 2,
+     "rubric": [
+      "light intensity ;",
+      "rate increases as light intensity increases / both curves the same so increasing CO₂ has no effect ;"
+     ],
+     "explanation": "Light intensity is limiting: the rate rises as light intensity rises, and both lines are the same, so more carbon dioxide has no effect."
+    },
+    {
+     "label": "(b)(ii)",
+     "fig": "Fig. 4.1",
+     "stem": "Identify the factor limiting the rate at a light intensity of 8 arbitrary units for 0.04% carbon dioxide. Explain your answer.",
+     "max": 2,
+     "rubric": [
+      "carbon dioxide concentration ;",
+      "increasing light has no effect / curve levels off, but rate is higher at 0.10% CO₂ ;"
+     ],
+     "explanation": "Carbon dioxide concentration is limiting: increasing light intensity no longer raises the rate, but at 0.10% CO₂ the rate is higher (44 compared with 26 units)."
+    },
+    {
+     "label": "(b)(iii)",
+     "fig": "Fig. 4.1",
+     "stem": "Calculate the percentage increase in the maximum rate when the carbon dioxide concentration is raised from 0.04% to 0.10%.",
+     "max": 2,
+     "rubric": [
+      "(44 − 26) ÷ 26 × 100 ;",
+      "69 (%) / 69.2 ;"
+     ],
+     "explanation": "(44 − 26) ÷ 26 × 100 = 69.2%, about 69%."
+    },
+    {
+     "label": "(c)",
+     "fig": "Fig. 4.1",
+     "stem": "Suggest the factor limiting the rate at light intensity 9 for 0.10% carbon dioxide, and suggest how the grower could increase the rate further.",
+     "max": 2,
+     "rubric": [
+      "temperature ;",
+      "heat the glasshouse / raise temperature (towards the optimum) ;"
+     ],
+     "explanation": "Temperature is probably limiting, so heating the glasshouse towards the optimum temperature could raise the rate."
+    },
+    {
+     "label": "(d)",
+     "stem": "Explain why the grower would not increase the temperature of the glasshouse to 50 °C.",
+     "max": 2,
+     "rubric": [
+      "enzymes (controlling photosynthesis) denatured ;",
+      "rate decreases / falls ;",
+      "wasted cost of heating ;",
+      "max 2"
+     ],
+     "explanation": "At very high temperatures the enzymes that catalyse photosynthesis are denatured, so the rate would fall, and the heating would be a wasted cost."
+    }
+   ]
+  },
+  {
+   "id": "e-t06-05",
+   "tier": "core",
+   "subs": [
+    "6.1",
+    "6.2"
+   ],
+   "intro": "A student set up four sealed tubes, each containing 10 cm³ of hydrogencarbonate indicator solution, which was orange-red at the start. Tubes A, B and C each contained a similar piece of an aquatic plant.",
+   "figs": [
+    {
+     "id": "Table 5.1",
+     "kind": "table",
+     "caption": "Table 5.1 shows the conditions and the colour after 6 hours.",
+     "headers": [
+      "Tube",
+      "Contents",
+      "Conditions",
+      "Colour after 6 hours"
+     ],
+     "rows": [
+      [
+       "A",
+       "aquatic plant",
+       "bright light",
+       "purple"
+      ],
+      [
+       "B",
+       "aquatic plant",
+       "dim light",
+       "orange-red"
+      ],
+      [
+       "C",
+       "aquatic plant",
+       "dark (wrapped in foil)",
+       "yellow"
+      ],
+      [
+       "D",
+       "no plant",
+       "bright light",
+       "orange-red"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Table 5.1",
+     "stem": "Explain the colour in tube A.",
+     "max": 3,
+     "rubric": [
+      "photosynthesis (and respiration) occurs ;",
+      "rate of photosynthesis greater than respiration ;",
+      "carbon dioxide taken in / used / concentration decreases ;"
+     ],
+     "explanation": "In bright light the plant photosynthesises faster than it respires, so it takes in more carbon dioxide than it releases. The carbon dioxide concentration falls and the indicator turns purple."
+    },
+    {
+     "label": "(b)",
+     "fig": "Table 5.1",
+     "stem": "Explain the colour in tube C.",
+     "max": 3,
+     "rubric": [
+      "no photosynthesis in dark ;",
+      "plant still respires ;",
+      "releases carbon dioxide / CO₂ concentration increases ;"
+     ],
+     "explanation": "In the dark there is no photosynthesis, but the plant still respires and releases carbon dioxide. The carbon dioxide concentration rises, so the indicator turns yellow."
+    },
+    {
+     "label": "(c)",
+     "fig": "Table 5.1",
+     "stem": "Suggest why the indicator in tube B did not change colour.",
+     "max": 1,
+     "rubric": [
+      "rate of photosynthesis equals rate of respiration / CO₂ used = CO₂ released ;"
+     ],
+     "explanation": "In dim light photosynthesis and respiration happen at the same rate, so there is no net change in carbon dioxide."
+    },
+    {
+     "label": "(d)",
+     "fig": "Table 5.1",
+     "stem": "State the purpose of tube D.",
+     "max": 1,
+     "rubric": [
+      "control ; to show light alone / without plant does not change the indicator / the plant causes the change ;"
+     ],
+     "explanation": "Tube D is a control. It shows that light alone does not change the colour, so changes in A–C are caused by the plant."
+    },
+    {
+     "label": "(e)",
+     "stem": "In a land plant, carbon dioxide enters the leaf and reaches the palisade cells. Describe the route and the process by which it moves.",
+     "max": 3,
+     "rubric": [
+      "through stomata ;",
+      "into air spaces (in spongy mesophyll) ;",
+      "by diffusion ;",
+      "down a concentration gradient ;",
+      "max 3"
+     ],
+     "explanation": "Carbon dioxide diffuses through the open stomata into the air spaces of the spongy mesophyll, and then into the palisade cells, down its concentration gradient."
+    }
+   ]
+  },
+  {
+   "id": "e-t06-06",
+   "tier": "supplement",
+   "subs": [
+    "6.1",
+    "6.2"
+   ],
+   "intro": "Potato plants make glucose in their leaves and store starch in underground tubers. A farmer notices that some potato plants have pale, yellow leaves and small tubers.",
+   "figs": [
+    {
+     "id": "Fig. 6.1",
+     "kind": "art",
+     "key": "t06-glucose",
+     "letters": {
+      "A": "starch",
+      "B": "cellulose",
+      "C": "sucrose",
+      "D": "nectar"
+     },
+     "caption": "Fig. 6.1 shows some of the uses of the glucose made in a leaf."
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Fig. 6.1",
+     "stem": "Identify A, B, C and D, using these descriptions: an energy store; a substance that builds cell walls; the form in which carbohydrate is transported; a substance that attracts insects for pollination.",
+     "max": 4,
+     "rubric": [
+      "A starch ;",
+      "B cellulose ;",
+      "C sucrose ;",
+      "D nectar ;"
+     ],
+     "explanation": "A starch (energy store), B cellulose (cell walls), C sucrose (transport in phloem), D nectar (attracts insects)."
+    },
+    {
+     "label": "(b)",
+     "stem": "Name the tissue that carries sucrose from the leaves to the tubers.",
+     "max": 1,
+     "rubric": [
+      "phloem ;"
+     ],
+     "explanation": "Phloem."
+    },
+    {
+     "label": "(c)",
+     "stem": "Suggest and explain why the plants with yellow leaves produce small tubers.",
+     "max": 4,
+     "rubric": [
+      "lack of magnesium (ions) ;",
+      "less chlorophyll ;",
+      "less light absorbed / less photosynthesis ;",
+      "less glucose made, so less sucrose transported / less starch stored in tubers ;",
+      "A lack of nitrate: less protein / poor growth ;",
+      "max 4"
+     ],
+     "explanation": "The plants are probably short of magnesium ions, needed to make chlorophyll. With less chlorophyll, less light energy is absorbed and less photosynthesis takes place. Less glucose is made, so less sucrose is sent to the tubers and less starch is stored, giving small tubers."
+    },
+    {
+     "label": "(d)",
+     "stem": "Explain why plants also need nitrate ions to grow.",
+     "max": 2,
+     "rubric": [
+      "to make amino acids ;",
+      "to make proteins (for growth / new cells / enzymes) ;"
+     ],
+     "explanation": "Nitrate ions are needed to make amino acids, which are built into proteins for growth of new cells."
+    },
+    {
+     "label": "(e)",
+     "stem": "Explain why starch, rather than glucose, is the form in which carbohydrate is stored in tubers.",
+     "max": 2,
+     "rubric": [
+      "starch is insoluble ;",
+      "does not affect osmosis / water potential of cells / does not dissolve and move away ;"
+     ],
+     "explanation": "Starch is insoluble, so it does not affect osmosis in the storage cells and stays where it is stored."
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "sub": "6.1",
+   "tier": "core",
+   "front": "Photosynthesis (definition)",
+   "back": "The process by which plants synthesise carbohydrates from raw materials using energy from light."
+  },
+  {
+   "sub": "6.1",
+   "tier": "core",
+   "front": "Word equation for photosynthesis",
+   "back": "carbon dioxide + water → glucose + oxygen (light, chlorophyll)"
+  },
+  {
+   "sub": "6.1",
+   "tier": "supplement",
+   "front": "Balanced equation for photosynthesis",
+   "back": "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂"
+  },
+  {
+   "sub": "6.1",
+   "tier": "core",
+   "front": "Raw materials of photosynthesis",
+   "back": "Carbon dioxide and water"
+  },
+  {
+   "sub": "6.1",
+   "tier": "core",
+   "front": "Products of photosynthesis",
+   "back": "Glucose and oxygen"
+  },
+  {
+   "sub": "6.1",
+   "tier": "core",
+   "front": "Chlorophyll",
+   "back": "A green pigment found in chloroplasts"
+  },
+  {
+   "sub": "6.1",
+   "tier": "core",
+   "front": "Role of chlorophyll",
+   "back": "Transfers energy from light into energy in chemicals, for making carbohydrates"
+  },
+  {
+   "sub": "6.1",
+   "tier": "core",
+   "front": "Why leaves look green",
+   "back": "Chlorophyll reflects green light and absorbs mainly red and blue"
+  },
+  {
+   "sub": "6.1",
+   "tier": "core",
+   "front": "Glucose used for",
+   "back": "Respiration, to provide energy"
+  },
+  {
+   "sub": "6.1",
+   "tier": "core",
+   "front": "Starch is used as",
+   "back": "An insoluble energy store"
+  },
+  {
+   "sub": "6.1",
+   "tier": "core",
+   "front": "Cellulose is used to",
+   "back": "Build cell walls"
+  },
+  {
+   "sub": "6.1",
+   "tier": "core",
+   "front": "Sucrose is used for",
+   "back": "Transport in the phloem"
+  },
+  {
+   "sub": "6.1",
+   "tier": "core",
+   "front": "Nectar is used to",
+   "back": "Attract insects for pollination"
+  },
+  {
+   "sub": "6.1",
+   "tier": "core",
+   "front": "Nitrate ions are needed for",
+   "back": "Making amino acids (and so proteins)"
+  },
+  {
+   "sub": "6.1",
+   "tier": "core",
+   "front": "Magnesium ions are needed for",
+   "back": "Making chlorophyll"
+  },
+  {
+   "sub": "6.1",
+   "tier": "core",
+   "front": "Sign of magnesium deficiency",
+   "back": "Yellow leaves"
+  },
+  {
+   "sub": "6.1",
+   "tier": "core",
+   "front": "De-starching",
+   "back": "Keeping a plant in the dark for about 48 hours so its stored starch is used up"
+  },
+  {
+   "sub": "6.1",
+   "tier": "core",
+   "front": "Why boil a leaf in the starch test?",
+   "back": "Kills cells, stops reactions, lets iodine in"
+  },
+  {
+   "sub": "6.1",
+   "tier": "core",
+   "front": "Why warm a leaf in ethanol?",
+   "back": "Removes chlorophyll so the iodine colour can be seen"
+  },
+  {
+   "sub": "6.1",
+   "tier": "core",
+   "front": "Safety with ethanol",
+   "back": "Heat in a water bath, no naked flame: it is flammable"
+  },
+  {
+   "sub": "6.1",
+   "tier": "core",
+   "front": "Leaf area that stays orange-brown with iodine",
+   "back": "No starch present: no photosynthesis there"
+  },
+  {
+   "sub": "6.1",
+   "tier": "core",
+   "front": "Variegated leaf shows that",
+   "back": "Chlorophyll is needed: only green parts make starch"
+  },
+  {
+   "sub": "6.1",
+   "tier": "core",
+   "front": "Foil strip on a leaf shows that",
+   "back": "Light is needed: the covered part makes no starch"
+  },
+  {
+   "sub": "6.1",
+   "tier": "core",
+   "front": "Soda lime in the bag",
+   "back": "Absorbs carbon dioxide, showing CO₂ is needed"
+  },
+  {
+   "sub": "6.1",
+   "tier": "core",
+   "front": "Measuring rate with pondweed",
+   "back": "Count oxygen bubbles or measure gas volume per minute"
+  },
+  {
+   "sub": "6.1",
+   "tier": "core",
+   "front": "Changing light intensity in the pondweed experiment",
+   "back": "Move the lamp nearer or further away"
+  },
+  {
+   "sub": "6.1",
+   "tier": "core",
+   "front": "Sodium hydrogencarbonate solution",
+   "back": "Supplies dissolved carbon dioxide to aquatic plants"
+  },
+  {
+   "sub": "6.1",
+   "tier": "core",
+   "front": "Hydrogencarbonate indicator: high CO₂",
+   "back": "Yellow"
+  },
+  {
+   "sub": "6.1",
+   "tier": "core",
+   "front": "Hydrogencarbonate indicator: atmospheric CO₂",
+   "back": "Orange-red"
+  },
+  {
+   "sub": "6.1",
+   "tier": "core",
+   "front": "Hydrogencarbonate indicator: low CO₂",
+   "back": "Purple"
+  },
+  {
+   "sub": "6.1",
+   "tier": "core",
+   "front": "Aquatic plant in the dark, indicator turns",
+   "back": "Yellow: respiration only releases CO₂"
+  },
+  {
+   "sub": "6.1",
+   "tier": "core",
+   "front": "Effect of temperature on photosynthesis",
+   "back": "Rises to an optimum, then falls as enzymes denature"
+  },
+  {
+   "sub": "6.1",
+   "tier": "supplement",
+   "front": "Limiting factor",
+   "back": "Something present in the environment in such short supply that it restricts life processes"
+  },
+  {
+   "sub": "6.1",
+   "tier": "supplement",
+   "front": "Three limiting factors of photosynthesis",
+   "back": "Light intensity, carbon dioxide concentration, temperature"
+  },
+  {
+   "sub": "6.1",
+   "tier": "supplement",
+   "front": "Limiting factor at dawn",
+   "back": "Light intensity"
+  },
+  {
+   "sub": "6.1",
+   "tier": "supplement",
+   "front": "Limiting factor on a cold, bright day",
+   "back": "Temperature"
+  },
+  {
+   "sub": "6.1",
+   "tier": "supplement",
+   "front": "Plateau on a light-intensity graph means",
+   "back": "Light is no longer limiting; another factor is"
+  },
+  {
+   "sub": "6.1",
+   "tier": "supplement",
+   "front": "Glasshouse ways to raise yield",
+   "back": "Heating, artificial lighting, extra carbon dioxide"
+  },
+  {
+   "sub": "6.2",
+   "tier": "core",
+   "front": "Why leaves have a large surface area",
+   "back": "To absorb more light (and take in more CO₂)"
+  },
+  {
+   "sub": "6.2",
+   "tier": "core",
+   "front": "Why leaves are thin",
+   "back": "Short diffusion distance for gases; light reaches all cells"
+  },
+  {
+   "sub": "6.2",
+   "tier": "core",
+   "front": "Function of the cuticle",
+   "back": "Waxy layer that reduces water loss; transparent to light"
+  },
+  {
+   "sub": "6.2",
+   "tier": "core",
+   "front": "Upper epidermis",
+   "back": "Thin, transparent cells that let light reach the palisade"
+  },
+  {
+   "sub": "6.2",
+   "tier": "core",
+   "front": "Palisade mesophyll",
+   "back": "Tightly packed column cells near the top with many chloroplasts; most photosynthesis"
+  },
+  {
+   "sub": "6.2",
+   "tier": "core",
+   "front": "Spongy mesophyll",
+   "back": "Loosely packed cells with air spaces for gas exchange"
+  },
+  {
+   "sub": "6.2",
+   "tier": "core",
+   "front": "Function of air spaces in a leaf",
+   "back": "Let CO₂ diffuse to mesophyll cells and O₂ out"
+  },
+  {
+   "sub": "6.2",
+   "tier": "core",
+   "front": "Stomata",
+   "back": "Pores, mainly in the lower epidermis, for gas exchange"
+  },
+  {
+   "sub": "6.2",
+   "tier": "core",
+   "front": "Guard cells",
+   "back": "Pair of cells that open and close a stoma"
+  },
+  {
+   "sub": "6.2",
+   "tier": "core",
+   "front": "Xylem in a leaf",
+   "back": "Brings water and mineral ions"
+  },
+  {
+   "sub": "6.2",
+   "tier": "core",
+   "front": "Phloem in a leaf",
+   "back": "Carries sucrose and amino acids away"
+  },
+  {
+   "sub": "6.2",
+   "tier": "core",
+   "front": "Where are most stomata?",
+   "back": "In the lower epidermis"
+  },
+  {
+   "sub": "6.2",
+   "tier": "core",
+   "front": "Order of layers from the top of a leaf",
+   "back": "Cuticle, upper epidermis, palisade, spongy mesophyll, lower epidermis"
+  },
+  {
+   "sub": "6.2",
+   "tier": "core",
+   "front": "Vascular bundle",
+   "back": "Vein containing xylem and phloem"
+  }
+ ]
+}

@@ -1,0 +1,1342 @@
+{
+ "topic": "t03",
+ "subtopics": [
+  {
+   "code": "3.1",
+   "title": "Diffusion",
+   "from": [
+    "lesson-t03-detail-diffusion",
+    "lesson-gis-y10-diffusion",
+    "lesson-t03"
+   ],
+   "first": "Particles are always moving randomly, so they spread out from where they are crowded to where they are fewer. This net movement down a concentration gradient is diffusion. It needs no energy from respiration, and it moves gases and dissolved substances into and out of cells.",
+   "notes": [
+    "## What diffusion is",
+    "!def Diffusion | The net movement of particles from a region of their higher concentration to a region of their lower concentration (i.e. down a concentration gradient), as a result of their random movement.",
+    "- Particles move randomly in all directions. More particles move from the crowded region to the less crowded region than move back, so there is a **net** movement.",
+    "- A **concentration gradient** is a difference in concentration between two regions. The bigger the difference, the steeper the gradient.",
+    "- When concentrations become equal (equilibrium), particles still move randomly, but there is no net movement.",
+    "!key Diffusion: net movement, higher to lower concentration, down a concentration gradient, random movement.",
+    "## Where the energy comes from",
+    "The energy for diffusion comes from the **kinetic energy of random movement of molecules and ions**. Diffusion is **passive**: the cell does not use energy from respiration.",
+    "!warn Never say diffusion uses energy from respiration or ATP.",
+    "## Diffusion through the cell membrane",
+    "Some substances move **into and out of cells by diffusion through the cell membrane**, for example oxygen entering a respiring cell and carbon dioxide leaving it.",
+    "## Why diffusion matters in organisms",
+    "Diffusion of **gases** and **solutes** is essential to living organisms.",
+    "| Where | Substance | From | To |",
+    "| Alveoli in the lungs | oxygen | air in the alveoli | blood |",
+    "| Alveoli in the lungs | carbon dioxide | blood | air in the alveoli |",
+    "| Leaf, in the light | carbon dioxide | air, through stomata | mesophyll cells (used in photosynthesis) |",
+    "| Leaf, in the light | oxygen | mesophyll cells | air, through stomata |",
+    "| Small intestine | digested food, e.g. glucose | gut | blood |",
+    "| Body tissues | urea | cells | blood |",
+    "- In the dark, a leaf only respires, so oxygen diffuses in and carbon dioxide diffuses out. The direction always depends on where each gas is more concentrated.",
+    "- Organisms keep gradients steep: breathing brings fresh air to the alveoli and blood flow carries oxygen away; photosynthesis uses carbon dioxide so its concentration in the leaf stays low.",
+    "## Factors that affect the rate of diffusion",
+    "| Factor | Change that speeds diffusion | Reason |",
+    "| Surface area | larger | more particles can cross at the same time |",
+    "| Temperature | higher | particles have more kinetic energy, so move faster |",
+    "| Concentration gradient | steeper | bigger difference between movement in each direction |",
+    "| Distance | shorter | particles have less far to travel |",
+    "This is why exchange surfaces such as alveoli have a large surface area, a thin wall (short distance) and a good blood supply (steep gradient).",
+    "## Surface area to volume ratio",
+    "| Side of cube / cm | Surface area / cm² | Volume / cm³ | Surface area : volume |",
+    "| 1 | 6 | 1 | 6 : 1 |",
+    "| 2 | 24 | 8 | 3 : 1 |",
+    "| 3 | 54 | 27 | 2 : 1 |",
+    "A smaller cube has more surface for each unit of volume and its centre is closer to the surface, so substances diffuse through it faster. Large organisms cannot rely on diffusion alone, so they have exchange surfaces and transport systems.",
+    "## Investigating the factors",
+    "A typical investigation uses **agar cubes** containing an indicator (for example agar with phenolphthalein and alkali, which is pink and turns colourless as acid diffuses in).",
+    "- **Temperature**: place identical cubes in acid in water baths at, say, 20, 30, 40, 50 and 60 °C; time how long each takes to lose its colour.",
+    "- **Surface area / distance**: cut cubes of different sizes (1 cm, 2 cm, 3 cm) and place them in the same acid.",
+    "- **Concentration gradient**: use different concentrations of acid.",
+    "- Change **one** factor; keep the others the same (cube size, acid concentration and volume, temperature, how the end point is judged). Repeat and calculate a mean.",
+    "- A shorter time means a faster rate. Rate can be calculated as 1 ÷ time (for example 1 ÷ 40 s = 0.025 s⁻¹).",
+    "Other methods: a crystal of potassium manganate(VII) or a drop of food dye in water at different temperatures, timing how long the colour takes to spread."
+   ],
+   "watch": [
+    "Write 'net movement': particles move both ways, but more move down the gradient.",
+    "Diffusion is passive; its energy comes from the kinetic energy of the particles, not from respiration.",
+    "Higher temperature speeds diffusion because particles have more kinetic energy, not because they 'get excited'.",
+    "A shorter time for a colour change means a faster rate of diffusion."
+   ],
+   "marks": [
+    [
+     "Define diffusion",
+     "**net movement** of particles from a region of **higher concentration** to **lower concentration** ; **down a concentration gradient** ; as a result of **random movement**"
+    ],
+    [
+     "Source of energy for diffusion",
+     "**kinetic energy** of **random movement** of molecules and ions ; **not** from respiration"
+    ],
+    [
+     "How some substances enter and leave cells",
+     "by **diffusion** through the **cell membrane**"
+    ],
+    [
+     "Diffusion of gases in the lungs",
+     "**oxygen** diffuses from **alveoli into the blood** ; **carbon dioxide** from **blood into alveoli**"
+    ],
+    [
+     "Diffusion of carbon dioxide into a leaf",
+     "through the **stomata** ; down a **concentration gradient** ; CO₂ **used in photosynthesis**"
+    ],
+    [
+     "Diffusion of solutes in the body",
+     "**glucose / digested food** from **small intestine to blood** ; **urea** from **cells to blood**"
+    ],
+    [
+     "Four factors that increase the rate of diffusion",
+     "**larger surface area** ; **higher temperature** ; **steeper concentration gradient** ; **shorter distance**"
+    ],
+    [
+     "Why temperature increases the rate of diffusion",
+     "particles have **more kinetic energy** ; **move faster**"
+    ],
+    [
+     "Why a small agar cube changes colour first",
+     "**larger surface area to volume ratio** ; **shorter distance** to the centre"
+    ],
+    [
+     "Calculating a rate from a time",
+     "rate = **1 ÷ time** ; with **unit** (s⁻¹)"
+    ]
+   ]
+  },
+  {
+   "code": "3.2",
+   "title": "Osmosis",
+   "from": [
+    "lesson-t03-detail-osmosis-core",
+    "lesson-gis-y10-osmosis",
+    "lesson-osmosis",
+    "lesson-t03-detail-water-potential",
+    "lesson-t03"
+   ],
+   "first": "Water is the solvent of life. Osmosis is the special case of diffusion of water through a partially permeable membrane, such as a cell membrane. It explains why plant tissue gains or loses mass in different solutions and how plants stay upright. Extended students explain it using water potential.",
+   "notes": [
+    "## Water as a solvent",
+    "Many substances dissolve in water, and being dissolved lets them react and be moved around.",
+    "| Process | Role of water as a solvent |",
+    "| Digestion | enzymes and food molecules are dissolved; small soluble products can be absorbed into the blood |",
+    "| Excretion | urea and excess ions are dissolved in water and removed by the kidneys in urine |",
+    "| Transport | blood plasma carries dissolved glucose, ions, urea and carbon dioxide; xylem carries dissolved mineral ions; phloem carries dissolved sucrose and amino acids |",
+    "## Osmosis",
+    "!key Water diffuses through partially permeable membranes by osmosis.",
+    "- A **partially permeable membrane** lets small molecules such as water through but not larger molecules such as sugar.",
+    "- Water moves **into and out of cells by osmosis through the cell membrane**, which is partially permeable.",
+    "- Core wording: water moves from a **dilute solution** (more water) to a **more concentrated solution** (less water).",
+    "!warn Only water moves by osmosis. Never say sugar or salt moves by osmosis.",
+    "## Investigating osmosis with dialysis tubing",
+    "**Dialysis tubing** is a partially permeable membrane: water molecules pass through its tiny pores, but sugar molecules are too large.",
+    "- Fill a length of tubing with concentrated sugar solution, tie it, rinse and blot it, weigh it and place it in a beaker of water.",
+    "- After a set time, blot and reweigh. The tubing gains mass and becomes firm because water enters by osmosis.",
+    "- Version with a capillary tube: fix a narrow glass tube into the top of the tubing. The liquid rises up the tube as water enters; record the height every few minutes.",
+    "- Control: tubing filled with water shows no change, so the sugar solution causes the result.",
+    "| Tubing contains | Start mass / g | End mass / g | Change / g |",
+    "| Sugar solution | 10.0 | 11.2 | +1.2 |",
+    "| Water (control) | 10.0 | 10.0 | 0.0 |",
+    "## Plant tissue in different solutions",
+    "Cut equal-sized cylinders or strips of potato with a cork borer, blot and weigh them, then place each in a different sucrose (or salt) solution for the same time. Blot and reweigh.",
+    "- **Independent variable**: concentration of the solution. **Dependent variable**: percentage change in mass (or length).",
+    "- **Control variables**: same potato, same size of cylinder, same volume of solution, same time, same temperature, same blotting.",
+    "!eq percentage change -> (final mass − initial mass) ÷ initial mass × 100",
+    "- Percentage change is used because cylinders start with slightly different masses.",
+    "| Solution | Change in mass | Texture | Why |",
+    "| Water or dilute solution | gains mass | firm | water enters the cells by osmosis |",
+    "| Solution about as concentrated as the cells | no change | unchanged | no net movement of water |",
+    "| Concentrated solution | loses mass | soft, bends easily | water leaves the cells by osmosis |",
+    "On a graph of percentage change in mass against concentration, the point where the line crosses zero estimates the concentration of the potato cell contents.",
+    "## How water supports plants",
+    "Plants are supported by the **pressure of water inside the cells pressing outwards on the cell wall**. Water entering by osmosis fills the vacuole and pushes the cytoplasm against the wall, which is strong and resists, so the cell becomes firm.",
+    "- When a plant loses more water than it takes in, its cells lose this pressure and the plant **wilts**.",
+    "## Osmosis and water potential [Extended]",
+    "!def Osmosis | The net movement of water molecules from a region of higher water potential (dilute solution) to a region of lower water potential (concentrated solution), through a partially permeable membrane.",
+    "- **Water potential** describes the tendency of water to move out of a solution. Pure water has the highest water potential.",
+    "- Adding solute lowers the water potential: the more concentrated the solution, the lower its water potential.",
+    "- Water moves **down a water potential gradient**.",
+    "## Turgid, flaccid and plasmolysed [Extended]",
+    "| Solution outside the cell | Net water movement | State of the plant cell | Turgor pressure |",
+    "| Higher water potential (e.g. pure water) | into the cell | turgid | high |",
+    "| Same water potential | none | unchanged | unchanged |",
+    "| Slightly lower water potential | out of the cell | flaccid | low |",
+    "| Much lower water potential | out of the cell | plasmolysed | none |",
+    "!def Turgor pressure | The outward pressure of the cell contents (water in the vacuole) pushing against the cell wall.",
+    "- **Turgid**: the cell is swollen and firm, its contents pressed against the wall. The strong, inelastic wall resists expansion, so a plant cell does **not burst**.",
+    "- **Flaccid**: the cell has lost water and is soft because turgor pressure has fallen.",
+    "- **Plasmolysis**: so much water has left that the **cell membrane pulls away from the cell wall**. The gap fills with the outside solution because the wall is fully permeable.",
+    "## Water potential in the uptake and loss of water [Extended]",
+    "- **Root hair cells** contain dissolved sugars and ions, so their water potential is lower than that of soil water; water enters by osmosis, down the water potential gradient.",
+    "- Water moves from cell to cell across the root towards the xylem, from higher to lower water potential.",
+    "- If too much fertiliser or salt is added to the soil, the soil water potential falls below the root's, water leaves the roots by osmosis and the plant wilts.",
+    "- **Animal cells** have no wall. In pure water (higher water potential) a red blood cell gains water, swells and **bursts**; in a concentrated solution it loses water and **shrinks**. The water potential of blood plasma must therefore be kept constant, partly by the kidneys."
+   ],
+   "watch": [
+    "Osmosis is the movement of water only, through a partially permeable membrane.",
+    "Do not say water moves from a high to a low concentration of solution: it moves from a dilute to a concentrated solution (higher to lower water potential).",
+    "The cell membrane is partially permeable; the cell wall is fully permeable and does not control water movement.",
+    "Plant cells in water become turgid but do not burst; animal cells in water can burst.",
+    "Flaccid is not the same as plasmolysed: in plasmolysis the membrane has pulled away from the wall."
+   ],
+   "marks": [
+    [
+     "Water as a solvent in digestion, excretion and transport",
+     "digested products **dissolve** so can be **absorbed** ; **urea dissolved** in urine ; substances **transported dissolved** in **plasma / phloem / xylem**"
+    ],
+    [
+     "How water moves through partially permeable membranes",
+     "by **osmosis**"
+    ],
+    [
+     "Why dialysis tubing of sugar solution in water gains mass",
+     "**water enters** by **osmosis** ; from **dilute** to **concentrated** solution ; tubing **partially permeable** / sugar **too large** to pass"
+    ],
+    [
+     "Potato in concentrated sugar solution",
+     "**loses mass** ; becomes **soft / flaccid** ; water **leaves cells** by **osmosis**"
+    ],
+    [
+     "Percentage change in mass",
+     "**(final − initial) ÷ initial × 100** ; keep the **sign**"
+    ],
+    [
+     "Why percentage change is used",
+     "cylinders have **different starting masses** ; allows **fair comparison**"
+    ],
+    [
+     "How plants are supported",
+     "**pressure of water** inside cells **pressing outwards** on the **cell wall**"
+    ],
+    [
+     "Define osmosis [Extended]",
+     "**net movement of water molecules** ; from **higher water potential** (dilute) to **lower water potential** (concentrated) ; through a **partially permeable membrane**"
+    ],
+    [
+     "Plant cell in pure water [Extended]",
+     "water **enters by osmosis** ; vacuole **swells** ; **turgor pressure** builds against wall ; cell **turgid** ; wall **resists / does not burst**"
+    ],
+    [
+     "Plant cell in concentrated solution [Extended]",
+     "water **leaves by osmosis** ; cell **flaccid** ; membrane **pulls away from cell wall** ; **plasmolysis**"
+    ],
+    [
+     "Water uptake by root hair cells [Extended]",
+     "soil water has **higher water potential** than cell ; water enters by **osmosis** ; **down water potential gradient**"
+    ],
+    [
+     "Red blood cell in pure water [Extended]",
+     "water enters by osmosis ; **no cell wall** ; cell **swells and bursts**"
+    ]
+   ]
+  },
+  {
+   "code": "3.3",
+   "title": "Active transport",
+   "from": [
+    "lesson-t03-detail-active",
+    "lesson-gis-y10-active-transport",
+    "lesson-t03-detail-carriers",
+    "lesson-t03"
+   ],
+   "first": "Sometimes cells need to take in particles that are already more concentrated inside than outside. Diffusion cannot do this, so cells use active transport: protein carriers in the membrane move the particles against the concentration gradient, using energy from respiration.",
+   "notes": [
+    "## What active transport is",
+    "!def Active transport | The movement of particles through a cell membrane from a region of lower concentration to a region of higher concentration (i.e. against a concentration gradient), using energy from respiration.",
+    "!key Active transport goes against the concentration gradient and needs energy from respiration.",
+    "## Comparing the three processes",
+    "| Process | What moves | Direction | Energy from respiration? | Example |",
+    "| Diffusion | particles, e.g. gases and solutes | higher to lower concentration | no | oxygen into the blood |",
+    "| Osmosis | water, through a partially permeable membrane | dilute to concentrated solution | no | water into a root hair cell |",
+    "| Active transport | particles, e.g. mineral ions | lower to higher concentration | yes | nitrate ions into a root hair cell |",
+    "## Energy for active transport",
+    "- The energy comes from **respiration**, mostly aerobic respiration in **mitochondria**. Cells that carry out a lot of active transport, such as root hair cells, contain many mitochondria.",
+    "- Anything that reduces respiration reduces active transport: lack of oxygen (for example in waterlogged soil), low temperature, or a respiratory poison.",
+    "- Evidence that uptake is active: the cell keeps absorbing an ion when the concentration inside is already higher than outside, and uptake falls sharply when respiration is stopped.",
+    "## Protein carriers [Extended]",
+    "- **Protein carriers** in the cell membrane move molecules or ions across the membrane during active transport.",
+    "- Each carrier binds a particular ion or molecule; energy from respiration lets the carrier move it to the side of higher concentration.",
+    "- Different carriers move different substances, so a cell can take up one ion faster than another.",
+    "- A membrane has a limited number of carriers, so the rate of uptake levels off when all of them are working as fast as they can, even if more oxygen is supplied.",
+    "## Why active transport is important [Extended]",
+    "Active transport lets cells move molecules or ions across membranes **against a concentration gradient**, which diffusion cannot do.",
+    "### Ion uptake by root hairs",
+    "- Mineral ions such as **nitrate** are usually at a **lower concentration in soil water** than inside the root hair cell.",
+    "- So they must be absorbed **against the concentration gradient**, by active transport, using protein carriers and energy from respiration.",
+    "- Nitrate ions are needed to make amino acids and proteins; magnesium ions to make chlorophyll. Without active transport the plant could not get enough of them.",
+    "- At the same time, water enters the root hair cell by **osmosis**, not active transport.",
+    "### Other examples",
+    "- Cells lining the **small intestine** absorb glucose by active transport when little glucose is left in the gut.",
+    "- Nerve cells move ions across their membranes by active transport, needed for nerve impulses.",
+    "## Data on ion uptake",
+    "| Oxygen concentration / % | Rate of ion uptake / arbitrary units |",
+    "| 0 | 2 |",
+    "| 5 | 9 |",
+    "| 10 | 16 |",
+    "| 20 | 23 |",
+    "| 25 | 23 |",
+    "As oxygen increases, more aerobic respiration releases more energy, so uptake rises. It then levels off because another factor, such as the number of carrier proteins, becomes limiting.",
+    "!exam In an 'explain the importance' answer, link: low concentration in soil → higher inside cell → against gradient → protein carriers → energy from respiration → ions needed for proteins or chlorophyll."
+   ],
+   "watch": [
+    "Active transport moves particles from lower to higher concentration, against the gradient.",
+    "Say 'energy from respiration', not just 'energy'.",
+    "Root hair cells absorb water by osmosis and mineral ions by active transport; do not swap them.",
+    "The carriers are proteins in the cell membrane, not in the cell wall."
+   ],
+   "marks": [
+    [
+     "Define active transport",
+     "movement of particles **through a cell membrane** ; from **lower to higher concentration** / **against a concentration gradient** ; using **energy from respiration**"
+    ],
+    [
+     "Why cells doing active transport have many mitochondria",
+     "**aerobic respiration** in mitochondria ; **releases energy** for active transport"
+    ],
+    [
+     "Effect of lack of oxygen on ion uptake",
+     "**less aerobic respiration** ; **less energy** released ; **less active transport** / uptake"
+    ],
+    [
+     "Evidence that uptake is active",
+     "uptake continues **against the concentration gradient** ; uptake **stops / falls** when **respiration is prevented**"
+    ],
+    [
+     "How water and ions enter root hair cells",
+     "water by **osmosis** ; mineral ions by **active transport**"
+    ],
+    [
+     "Role of protein carriers [Extended]",
+     "**protein carriers** in the **membrane** ; **move molecules or ions** across the membrane"
+    ],
+    [
+     "Importance of active transport to root hairs [Extended]",
+     "ion concentration **lower in soil** than in cell ; ions moved **against gradient** ; diffusion **could not** do this"
+    ],
+    [
+     "Why plants need nitrate ions [Extended]",
+     "to make **amino acids** / **proteins**"
+    ],
+    [
+     "Why ion uptake levels off at high oxygen [Extended]",
+     "**number of carrier proteins** becomes **limiting** / carriers working at maximum rate"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "e-t03-01",
+   "tier": "core",
+   "subs": [
+    "3.1"
+   ],
+   "intro": "A student cut cubes of pink agar, each 1 cm along each side. The agar contained an indicator that turns colourless when acid diffuses into it. She placed one cube in dilute acid in each of five water baths at different temperatures and timed how long the cube took to become completely colourless.",
+   "figs": [
+    {
+     "id": "Fig. 1.1",
+     "kind": "graph",
+     "type": "line",
+     "caption": "Fig. 1.1 shows the mean time for the agar cubes to become colourless at each temperature.",
+     "x": {
+      "label": "Temperature / °C",
+      "min": 10,
+      "max": 70,
+      "step": 10
+     },
+     "y": {
+      "label": "Mean time to become colourless / s",
+      "min": 0,
+      "max": 200,
+      "step": 20
+     },
+     "series": [
+      {
+       "name": "1 cm agar cubes",
+       "points": [
+        [
+         20,
+         180
+        ],
+        [
+         30,
+         140
+        ],
+        [
+         40,
+         105
+        ],
+        [
+         50,
+         80
+        ],
+        [
+         60,
+         62
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Define the term diffusion.",
+     "max": 3,
+     "rubric": [
+      "net movement of particles ;",
+      "from a region of higher concentration to a region of lower concentration / down a concentration gradient ;",
+      "as a result of random movement ;"
+     ],
+     "explanation": "Diffusion is the net movement of particles from a region of their higher concentration to a region of their lower concentration, down a concentration gradient, as a result of their random movement."
+    },
+    {
+     "label": "(b)(i)",
+     "fig": "Fig. 1.1",
+     "stem": "Describe the effect of temperature on the time taken for the cubes to become colourless.",
+     "max": 2,
+     "rubric": [
+      "as temperature increases, time decreases ;",
+      "data quote with units, e.g. 180 s at 20 °C and 62 s at 60 °C ;",
+      "decrease becomes smaller at higher temperatures ;"
+     ],
+     "explanation": "As the temperature increases, the time taken decreases, from 180 s at 20 °C to 62 s at 60 °C. The time falls less steeply at higher temperatures."
+    },
+    {
+     "label": "(b)(ii)",
+     "stem": "Explain the effect of temperature on the rate of diffusion.",
+     "max": 2,
+     "rubric": [
+      "particles / acid molecules have more kinetic energy ;",
+      "move faster / diffuse into the agar faster ;"
+     ],
+     "explanation": "At higher temperatures the acid particles have more kinetic energy, so they move faster and diffuse into the agar more quickly, so the cube loses its colour sooner."
+    },
+    {
+     "label": "(c)",
+     "fig": "Fig. 1.1",
+     "stem": "The rate of diffusion can be calculated as 1 ÷ time. Calculate the rate at 40 °C. Give your answer to two significant figures.",
+     "max": 2,
+     "rubric": [
+      "1 ÷ 105 ;",
+      "0.0095 s⁻¹ / per second ;"
+     ],
+     "explanation": "Rate = 1 ÷ 105 = 0.009524, which is 0.0095 s⁻¹ to two significant figures."
+    },
+    {
+     "label": "(d)",
+     "stem": "State two variables that the student should have kept the same in this investigation.",
+     "max": 2,
+     "rubric": [
+      "size of agar cube ;",
+      "concentration of acid ;",
+      "volume of acid ;",
+      "same colour end point / judged against same background ;"
+     ],
+     "explanation": "She should keep the size of the agar cubes and the concentration (and volume) of the acid the same, so that only temperature affects the time."
+    },
+    {
+     "label": "(e)",
+     "stem": "State where the energy for diffusion comes from.",
+     "max": 1,
+     "rubric": [
+      "kinetic energy of (random) movement of molecules / ions / particles ;",
+      "R energy from respiration"
+     ],
+     "explanation": "The energy comes from the kinetic energy of the random movement of the molecules and ions; no energy from respiration is used."
+    }
+   ]
+  },
+  {
+   "id": "e-t03-02",
+   "tier": "core",
+   "subs": [
+    "3.1"
+   ],
+   "intro": "A student investigated the effect of size on diffusion. She cut cubes of coloured agar of three sizes and placed them in a solution that removes the colour as it diffuses in. Table 2.1 shows her results.",
+   "figs": [
+    {
+     "id": "Table 2.1",
+     "kind": "table",
+     "caption": "Table 2.1 shows the sizes of the cubes and the time taken for the colour to disappear completely.",
+     "headers": [
+      "Length of side / cm",
+      "Surface area / cm²",
+      "Volume / cm³",
+      "Surface area : volume",
+      "Time for colour to disappear / min"
+     ],
+     "rows": [
+      [
+       "1",
+       "6",
+       "1",
+       "6 : 1",
+       "4"
+      ],
+      [
+       "2",
+       "24",
+       "8",
+       "3 : 1",
+       "16"
+      ],
+      [
+       "3",
+       "",
+       "27",
+       "",
+       "36"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Table 2.1",
+     "stem": "Calculate the surface area and the surface area to volume ratio of the 3 cm cube.",
+     "max": 2,
+     "rubric": [
+      "surface area = 3 × 3 × 6 = 54 (cm²) ;",
+      "ratio 2 : 1 ;"
+     ],
+     "explanation": "Each face is 3 × 3 = 9 cm², and there are six faces, so the surface area is 54 cm². 54 : 27 = 2 : 1."
+    },
+    {
+     "label": "(b)",
+     "fig": "Table 2.1",
+     "stem": "Explain why the colour disappeared fastest from the 1 cm cube.",
+     "max": 3,
+     "rubric": [
+      "largest surface area to volume ratio ;",
+      "more surface for each unit of volume for particles to enter ;",
+      "shortest distance to the centre ;"
+     ],
+     "explanation": "The 1 cm cube has the largest surface area to volume ratio (6 : 1), so there is more surface for the solution to enter relative to the amount of agar, and its centre is only 0.5 cm from the surface, the shortest distance to travel."
+    },
+    {
+     "label": "(c)",
+     "stem": "Use the results to explain why large animals need specialised gas exchange surfaces such as lungs.",
+     "max": 2,
+     "rubric": [
+      "large animals have small surface area to volume ratio ;",
+      "distances to cells deep inside too great / diffusion too slow ;",
+      "exchange surface gives large surface area / short distance ;"
+     ],
+     "explanation": "A large animal has a small surface area to volume ratio, and many of its cells are far from the surface, so diffusion through the body surface alone would be too slow. Lungs provide a large surface area and a short diffusion distance."
+    },
+    {
+     "label": "(d)",
+     "stem": "Name two substances that move by diffusion in the human body, and state where each one moves from and to.",
+     "max": 4,
+     "rubric": [
+      "oxygen ;",
+      "from alveoli / air in lungs into blood ;",
+      "carbon dioxide ;",
+      "from blood into alveoli ;",
+      "A glucose / digested food from small intestine into blood ; A urea from cells into blood ;"
+     ],
+     "explanation": "Oxygen diffuses from the air in the alveoli into the blood. Carbon dioxide diffuses from the blood into the alveoli. (Also: glucose from the small intestine into the blood; urea from cells into the blood.)"
+    },
+    {
+     "label": "(e)",
+     "type": "mcq",
+     "stem": "Which change would increase the rate of diffusion into the agar cubes?",
+     "options": [
+      "a lower temperature",
+      "a more dilute solution outside the cubes",
+      "a steeper concentration gradient",
+      "larger cubes"
+     ],
+     "correct": 2,
+     "max": 1,
+     "explanation": "A steeper concentration gradient increases the rate of diffusion. The other three changes all slow it."
+    }
+   ]
+  },
+  {
+   "id": "e-t03-03",
+   "tier": "core",
+   "subs": [
+    "3.2"
+   ],
+   "intro": "A student filled a bag of dialysis tubing with concentrated sucrose solution and attached a narrow glass capillary tube to the top. She stood the bag in a beaker of distilled water and measured the height of liquid in the capillary tube every 5 minutes. She set up a second bag containing distilled water as a control.",
+   "figs": [
+    {
+     "id": "Fig. 3.1",
+     "kind": "graph",
+     "type": "line",
+     "caption": "Fig. 3.1 shows the height of liquid in the capillary tubes.",
+     "x": {
+      "label": "Time / min",
+      "min": 0,
+      "max": 30,
+      "step": 5
+     },
+     "y": {
+      "label": "Height of liquid / mm",
+      "min": 0,
+      "max": 40,
+      "step": 5
+     },
+     "series": [
+      {
+       "name": "Sucrose solution in bag",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         5,
+         8
+        ],
+        [
+         10,
+         15
+        ],
+        [
+         15,
+         21
+        ],
+        [
+         20,
+         26
+        ],
+        [
+         25,
+         30
+        ],
+        [
+         30,
+         33
+        ]
+       ]
+      },
+      {
+       "name": "Distilled water in bag (control)",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         5,
+         0
+        ],
+        [
+         10,
+         0
+        ],
+        [
+         15,
+         0
+        ],
+        [
+         20,
+         0
+        ],
+        [
+         25,
+         0
+        ],
+        [
+         30,
+         0
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Fig. 3.1",
+     "stem": "Explain why the liquid rose in the capillary tube attached to the bag of sucrose solution.",
+     "max": 3,
+     "rubric": [
+      "water moves into the bag by osmosis ;",
+      "from dilute solution / distilled water to concentrated (sucrose) solution ;",
+      "dialysis tubing is partially permeable ;",
+      "sucrose molecules too large to pass out ;"
+     ],
+     "explanation": "Water moved into the bag by osmosis, from the distilled water (dilute) to the concentrated sucrose solution, through the partially permeable dialysis tubing. Sucrose molecules are too large to pass out, so the volume inside increased and liquid was pushed up the capillary tube."
+    },
+    {
+     "label": "(b)",
+     "fig": "Fig. 3.1",
+     "stem": "Calculate the mean rate of rise of the liquid during the first 10 minutes.",
+     "max": 2,
+     "rubric": [
+      "15 ÷ 10 ;",
+      "1.5 mm per min ;"
+     ],
+     "explanation": "The liquid rose 15 mm in 10 minutes. Rate = 15 ÷ 10 = 1.5 mm per minute."
+    },
+    {
+     "label": "(c)",
+     "stem": "Explain the purpose of the control bag.",
+     "max": 2,
+     "rubric": [
+      "shows that the sucrose solution causes the rise ;",
+      "no concentration difference so no net water movement / no rise ;",
+      "shows tubing / apparatus alone does not cause the rise ;"
+     ],
+     "explanation": "The control bag contains distilled water, so there is no difference in concentration and no net movement of water; the liquid does not rise. This shows that the rise in the test bag is caused by the sucrose solution and not by the tubing or apparatus."
+    },
+    {
+     "label": "(d)",
+     "stem": "Water is an important solvent in organisms. Describe the role of water as a solvent in excretion and in transport.",
+     "max": 2,
+     "rubric": [
+      "excretion: urea / excess ions dissolved in water / removed in urine ;",
+      "transport: substances dissolved in (blood) plasma / phloem sap / xylem ;",
+      "named substance transported, e.g. glucose / sucrose / mineral ions ;"
+     ],
+     "explanation": "In excretion, urea and excess ions are dissolved in water and removed by the kidneys in urine. In transport, substances such as glucose, ions and carbon dioxide are carried dissolved in blood plasma, and sucrose is carried dissolved in phloem sap."
+    },
+    {
+     "label": "(e)",
+     "type": "mcq",
+     "stem": "Which statement about osmosis is correct?",
+     "options": [
+      "sucrose molecules move out of the bag by osmosis",
+      "water diffuses through a partially permeable membrane",
+      "osmosis needs energy from respiration",
+      "water moves from a concentrated to a dilute solution"
+     ],
+     "correct": 1,
+     "max": 1,
+     "explanation": "Osmosis is the diffusion of water through a partially permeable membrane, from a dilute to a concentrated solution. It does not use energy from respiration, and only water moves by osmosis."
+    }
+   ]
+  },
+  {
+   "id": "e-t03-04",
+   "tier": "core",
+   "subs": [
+    "3.2"
+   ],
+   "intro": "A student cut six cylinders from one potato, blotted them and found their masses. She placed each cylinder in a different concentration of sucrose solution for 2 hours, then blotted and reweighed them.",
+   "figs": [
+    {
+     "id": "Table 4.1",
+     "kind": "table",
+     "caption": "Table 4.1 shows her results.",
+     "headers": [
+      "Sucrose concentration / mol per dm³",
+      "Initial mass / g",
+      "Final mass / g",
+      "Change in mass / %"
+     ],
+     "rows": [
+      [
+       "0.0",
+       "2.50",
+       "2.85",
+       "+14.0"
+      ],
+      [
+       "0.2",
+       "2.48",
+       "2.63",
+       "+6.0"
+      ],
+      [
+       "0.4",
+       "2.52",
+       "2.47",
+       "−2.0"
+      ],
+      [
+       "0.6",
+       "2.50",
+       "2.28",
+       ""
+      ],
+      [
+       "0.8",
+       "2.46",
+       "2.10",
+       "−14.6"
+      ],
+      [
+       "1.0",
+       "2.54",
+       "2.08",
+       "−18.1"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Table 4.1",
+     "stem": "Calculate the percentage change in mass of the cylinder in 0.6 mol per dm³ sucrose solution.",
+     "max": 2,
+     "rubric": [
+      "(2.28 − 2.50) ÷ 2.50 × 100 ;",
+      "−8.8 (%) ;"
+     ],
+     "explanation": "Change = 2.28 − 2.50 = −0.22 g. Percentage change = −0.22 ÷ 2.50 × 100 = −8.8%."
+    },
+    {
+     "label": "(b)",
+     "stem": "Suggest why the student calculated percentage change in mass rather than change in mass.",
+     "max": 1,
+     "rubric": [
+      "cylinders had different initial masses / allows fair comparison ;"
+     ],
+     "explanation": "The cylinders did not all start with the same mass, so percentage change allows a fair comparison between them."
+    },
+    {
+     "label": "(c)",
+     "fig": "Table 4.1",
+     "stem": "Explain the result for the cylinder in 0.0 mol per dm³ (distilled water).",
+     "max": 3,
+     "rubric": [
+      "mass increased / gained 14% ;",
+      "water entered the cells by osmosis ;",
+      "water more dilute than cell contents / moved from dilute to concentrated solution ;",
+      "through partially permeable (cell) membranes ;"
+     ],
+     "explanation": "The cylinder gained 14% in mass. Distilled water is more dilute than the cell contents, so water moved into the potato cells by osmosis through their partially permeable membranes."
+    },
+    {
+     "label": "(d)",
+     "fig": "Table 4.1",
+     "stem": "Use the results to estimate the concentration of sucrose solution that would cause no change in mass. Give a reason for your answer.",
+     "max": 2,
+     "rubric": [
+      "between 0.2 and 0.4 mol per dm³ / about 0.35 mol per dm³ ;",
+      "mass changes from gain to loss between these concentrations / change in mass is zero here ;"
+     ],
+     "explanation": "About 0.35 mol per dm³ (between 0.2 and 0.4), because the cylinders gained mass at 0.2 and lost mass at 0.4, so the change in mass crosses zero between them."
+    },
+    {
+     "label": "(e)",
+     "stem": "The cylinders in 0.8 and 1.0 mol per dm³ sucrose solution were soft and bent easily. Plants that lose water in the same way wilt. State how plants are normally supported.",
+     "max": 2,
+     "rubric": [
+      "pressure of water inside the cells ;",
+      "pressing outwards on the cell wall ;"
+     ],
+     "explanation": "Plants are supported by the pressure of water inside their cells pressing outwards on the cell wall, which makes the cells firm."
+    },
+    {
+     "label": "(f)",
+     "stem": "Suggest two ways the student could improve the reliability of her results.",
+     "max": 2,
+     "rubric": [
+      "repeat each concentration and calculate a mean ;",
+      "blot each cylinder in the same way ;",
+      "cover tubes to stop evaporation ;",
+      "use a balance reading to more decimal places ;"
+     ],
+     "explanation": "She could repeat each concentration with several cylinders and calculate a mean, and blot each cylinder in exactly the same way so that surface liquid does not affect the mass."
+    }
+   ]
+  },
+  {
+   "id": "e-t03-05",
+   "tier": "supplement",
+   "subs": [
+    "3.2"
+   ],
+   "intro": "Fig. 5.1 shows water and solute molecules on either side of a membrane, and plant cells that have been placed in different solutions.",
+   "figs": [
+    {
+     "id": "Fig. 5.1",
+     "kind": "art",
+     "key": "cs-B3.2",
+     "letters": {
+      "A": "partially permeable membrane",
+      "B": "water molecule",
+      "C": "solute molecule"
+     },
+     "caption": "Fig. 5.1 shows osmosis across a membrane and three plant cells."
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Define osmosis in terms of water potential.",
+     "max": 3,
+     "rubric": [
+      "net movement of water molecules ;",
+      "from higher water potential to lower water potential / from dilute to concentrated solution ;",
+      "through a partially permeable membrane ;"
+     ],
+     "explanation": "Osmosis is the net movement of water molecules from a region of higher water potential (dilute solution) to a region of lower water potential (concentrated solution), through a partially permeable membrane."
+    },
+    {
+     "label": "(b)",
+     "fig": "Fig. 5.1",
+     "stem": "Identify A and explain why molecule C cannot cross it.",
+     "max": 2,
+     "rubric": [
+      "A partially permeable membrane ;",
+      "C / solute molecules are too large to pass through the pores ;"
+     ],
+     "explanation": "A is a partially permeable membrane. Solute molecules such as C are too large to pass through its pores, while the small water molecules can."
+    },
+    {
+     "label": "(c)",
+     "stem": "A plant cell is placed in pure water. Explain why it becomes turgid but does not burst.",
+     "max": 4,
+     "rubric": [
+      "pure water has higher water potential than cell contents ;",
+      "water enters by osmosis ;",
+      "vacuole / cytoplasm swells and presses on cell wall ;",
+      "turgor pressure increases ;",
+      "cell wall is strong / inelastic and resists expansion ;"
+     ],
+     "explanation": "Pure water has a higher water potential than the cell contents, so water enters by osmosis through the partially permeable membrane. The vacuole swells and presses the cytoplasm against the cell wall, building up turgor pressure. The strong, inelastic cell wall resists further expansion, so the cell becomes turgid but does not burst."
+    },
+    {
+     "label": "(d)",
+     "stem": "Describe and explain what happens to a plant cell placed in a very concentrated salt solution.",
+     "max": 3,
+     "rubric": [
+      "solution has lower water potential than cell ;",
+      "water leaves cell by osmosis ;",
+      "cell becomes flaccid / turgor pressure falls ;",
+      "membrane pulls away from cell wall / plasmolysis ;"
+     ],
+     "explanation": "The salt solution has a lower water potential than the cell, so water leaves by osmosis. Turgor pressure falls and the cell becomes flaccid; with further loss the cell membrane pulls away from the cell wall and the cell is plasmolysed."
+    },
+    {
+     "label": "(e)",
+     "stem": "A farmer adds far too much fertiliser to a field. Suggest why the crop plants wilt even though the soil is wet.",
+     "max": 2,
+     "rubric": [
+      "water potential of soil water falls / becomes lower than root cells ;",
+      "water leaves root (hair) cells by osmosis / cannot enter ;",
+      "cells lose turgor ;"
+     ],
+     "explanation": "The dissolved fertiliser lowers the water potential of the soil water below that of the root hair cells, so water leaves the roots by osmosis instead of entering. The cells lose turgor and the plant wilts."
+    }
+   ]
+  },
+  {
+   "id": "e-t03-06",
+   "tier": "supplement",
+   "subs": [
+    "3.3",
+    "3.1"
+   ],
+   "intro": "Scientists measured the uptake of potassium ions by barley roots in solutions bubbled with different concentrations of oxygen. In a second experiment, a substance that stops respiration was added. The concentration of potassium ions inside the root cells was always higher than in the solution.",
+   "figs": [
+    {
+     "id": "Fig. 6.1",
+     "kind": "graph",
+     "type": "line",
+     "caption": "Fig. 6.1 shows the rate of uptake of potassium ions.",
+     "x": {
+      "label": "Oxygen concentration / %",
+      "min": 0,
+      "max": 24,
+      "step": 4
+     },
+     "y": {
+      "label": "Rate of potassium ion uptake / arbitrary units",
+      "min": 0,
+      "max": 30,
+      "step": 5
+     },
+     "series": [
+      {
+       "name": "Roots",
+       "points": [
+        [
+         0,
+         3
+        ],
+        [
+         4,
+         10
+        ],
+        [
+         8,
+         17
+        ],
+        [
+         12,
+         22
+        ],
+        [
+         16,
+         25
+        ],
+        [
+         20,
+         26
+        ],
+        [
+         24,
+         26
+        ]
+       ]
+      },
+      {
+       "name": "Roots with respiration stopped",
+       "points": [
+        [
+         0,
+         3
+        ],
+        [
+         4,
+         3
+        ],
+        [
+         8,
+         3
+        ],
+        [
+         12,
+         3
+        ],
+        [
+         16,
+         3
+        ],
+        [
+         20,
+         3
+        ],
+        [
+         24,
+         3
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "Fig. 6.2",
+     "kind": "art",
+     "key": "cs-B3.3",
+     "letters": {
+      "A": "carrier protein",
+      "B": "mitochondrion",
+      "C": "membrane"
+     },
+     "caption": "Fig. 6.2 shows how a root hair cell takes in ions."
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Define active transport.",
+     "max": 3,
+     "rubric": [
+      "movement of particles through a cell membrane ;",
+      "from lower to higher concentration / against a concentration gradient ;",
+      "using energy from respiration ;"
+     ],
+     "explanation": "Active transport is the movement of particles through a cell membrane from a region of lower concentration to a region of higher concentration (against a concentration gradient), using energy from respiration."
+    },
+    {
+     "label": "(b)",
+     "fig": "Fig. 6.1",
+     "stem": "Explain the shape of the curve for roots between 0 % and 16 % oxygen.",
+     "max": 3,
+     "rubric": [
+      "uptake increases as oxygen increases ;",
+      "data quote, e.g. from 3 to 25 arbitrary units ;",
+      "more aerobic respiration ;",
+      "more energy released for active transport ;"
+     ],
+     "explanation": "Uptake increases from 3 to 25 arbitrary units as oxygen rises from 0 % to 16 %. More oxygen allows more aerobic respiration, which releases more energy for active transport of potassium ions."
+    },
+    {
+     "label": "(c)",
+     "fig": "Fig. 6.1",
+     "stem": "Suggest why the rate of uptake levels off above 20 % oxygen.",
+     "max": 1,
+     "rubric": [
+      "number of carrier proteins is limiting / all carriers working at maximum rate ;"
+     ],
+     "explanation": "All the carrier proteins in the membrane are already working at their maximum rate, so the number of carriers limits the rate and extra energy makes no difference."
+    },
+    {
+     "label": "(d)",
+     "stem": "Explain how the results show that potassium ions are taken up by active transport and not by diffusion.",
+     "max": 3,
+     "rubric": [
+      "ions taken up against concentration gradient / concentration higher inside cells ;",
+      "diffusion only moves particles down a gradient ;",
+      "uptake depends on oxygen / respiration ;",
+      "uptake (almost) stops when respiration stopped ;"
+     ],
+     "explanation": "The ions are taken up even though their concentration is higher inside the root cells, so they move against the concentration gradient, which diffusion cannot do. Uptake rises with oxygen and falls to a low level when respiration is stopped, showing it depends on energy from respiration."
+    },
+    {
+     "label": "(e)",
+     "fig": "Fig. 6.2",
+     "stem": "Identify structures A and B and state their roles in active transport.",
+     "max": 3,
+     "rubric": [
+      "A carrier protein ;",
+      "moves / carries the ion across the membrane ;",
+      "B mitochondrion, releases energy (by aerobic respiration) ;"
+     ],
+     "explanation": "A is a carrier protein in the membrane, which moves the ions across the membrane. B is a mitochondrion, which releases the energy needed by aerobic respiration."
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "sub": "3.1",
+   "tier": "core",
+   "front": "Diffusion (definition)",
+   "back": "Net movement of particles from higher to lower concentration, down a concentration gradient, as a result of random movement."
+  },
+  {
+   "sub": "3.1",
+   "tier": "core",
+   "front": "Energy source for diffusion",
+   "back": "Kinetic energy of the random movement of molecules and ions."
+  },
+  {
+   "sub": "3.1",
+   "tier": "core",
+   "front": "Does diffusion need energy from respiration?",
+   "back": "No: it is passive."
+  },
+  {
+   "sub": "3.1",
+   "tier": "core",
+   "front": "Concentration gradient",
+   "back": "A difference in concentration between two regions."
+  },
+  {
+   "sub": "3.1",
+   "tier": "core",
+   "front": "Direction oxygen diffuses in the alveoli",
+   "back": "From the air in the alveoli into the blood."
+  },
+  {
+   "sub": "3.1",
+   "tier": "core",
+   "front": "How CO₂ enters a leaf",
+   "back": "By diffusion through the stomata."
+  },
+  {
+   "sub": "3.1",
+   "tier": "core",
+   "front": "Example of a solute moving by diffusion",
+   "back": "Glucose from the small intestine into the blood (or urea from cells into blood)."
+  },
+  {
+   "sub": "3.1",
+   "tier": "core",
+   "front": "Four factors affecting rate of diffusion",
+   "back": "Surface area, temperature, concentration gradient, distance."
+  },
+  {
+   "sub": "3.1",
+   "tier": "core",
+   "front": "Effect of higher temperature on diffusion",
+   "back": "Faster: particles have more kinetic energy."
+  },
+  {
+   "sub": "3.1",
+   "tier": "core",
+   "front": "Surface area : volume of a 2 cm cube",
+   "back": "24 : 8 = 3 : 1."
+  },
+  {
+   "sub": "3.1",
+   "tier": "core",
+   "front": "Rate from a time of 50 s",
+   "back": "1 ÷ 50 = 0.02 s⁻¹."
+  },
+  {
+   "sub": "3.1",
+   "tier": "core",
+   "front": "Net movement at equilibrium",
+   "back": "None, though particles still move randomly."
+  },
+  {
+   "sub": "3.2",
+   "tier": "core",
+   "front": "Osmosis (core statement)",
+   "back": "Diffusion of water through a partially permeable membrane."
+  },
+  {
+   "sub": "3.2",
+   "tier": "core",
+   "front": "Partially permeable membrane",
+   "back": "Lets small molecules like water through but not larger ones like sugar."
+  },
+  {
+   "sub": "3.2",
+   "tier": "core",
+   "front": "Water as a solvent in excretion",
+   "back": "Urea and excess ions are removed dissolved in urine."
+  },
+  {
+   "sub": "3.2",
+   "tier": "core",
+   "front": "Water as a solvent in transport",
+   "back": "Substances are carried dissolved in blood plasma, xylem and phloem."
+  },
+  {
+   "sub": "3.2",
+   "tier": "core",
+   "front": "Dialysis tubing of sugar solution in water",
+   "back": "Gains mass: water enters by osmosis."
+  },
+  {
+   "sub": "3.2",
+   "tier": "core",
+   "front": "Potato cylinder in distilled water",
+   "back": "Gains mass and becomes firm."
+  },
+  {
+   "sub": "3.2",
+   "tier": "core",
+   "front": "Potato cylinder in concentrated sucrose",
+   "back": "Loses mass and becomes soft."
+  },
+  {
+   "sub": "3.2",
+   "tier": "core",
+   "front": "Percentage change in mass formula",
+   "back": "(final − initial) ÷ initial × 100."
+  },
+  {
+   "sub": "3.2",
+   "tier": "core",
+   "front": "How plants are supported",
+   "back": "Pressure of water inside cells pressing outwards on the cell wall."
+  },
+  {
+   "sub": "3.2",
+   "tier": "core",
+   "front": "Wilting",
+   "back": "Drooping when cells lose water and the pressure on their walls."
+  },
+  {
+   "sub": "3.2",
+   "tier": "supplement",
+   "front": "Osmosis (Extended definition)",
+   "back": "Net movement of water molecules from higher to lower water potential through a partially permeable membrane."
+  },
+  {
+   "sub": "3.2",
+   "tier": "supplement",
+   "front": "Which has higher water potential: dilute or concentrated solution?",
+   "back": "Dilute solution."
+  },
+  {
+   "sub": "3.2",
+   "tier": "supplement",
+   "front": "Turgor pressure",
+   "back": "Pressure of the cell contents pushing outwards on the cell wall."
+  },
+  {
+   "sub": "3.2",
+   "tier": "supplement",
+   "front": "Turgid",
+   "back": "A plant cell swollen and firm, contents pressed against the wall."
+  },
+  {
+   "sub": "3.2",
+   "tier": "supplement",
+   "front": "Flaccid",
+   "back": "A plant cell that has lost water and is soft."
+  },
+  {
+   "sub": "3.2",
+   "tier": "supplement",
+   "front": "Plasmolysis",
+   "back": "Cell membrane pulls away from the cell wall after much water loss."
+  },
+  {
+   "sub": "3.2",
+   "tier": "supplement",
+   "front": "Why plant cells do not burst in water",
+   "back": "The strong cell wall resists expansion."
+  },
+  {
+   "sub": "3.2",
+   "tier": "supplement",
+   "front": "Red blood cell in pure water",
+   "back": "Swells and bursts: no cell wall."
+  },
+  {
+   "sub": "3.2",
+   "tier": "supplement",
+   "front": "Why water enters root hair cells",
+   "back": "Soil water has a higher water potential than the cell sap."
+  },
+  {
+   "sub": "3.3",
+   "tier": "core",
+   "front": "Active transport (definition)",
+   "back": "Movement of particles through a cell membrane from lower to higher concentration, using energy from respiration."
+  },
+  {
+   "sub": "3.3",
+   "tier": "core",
+   "front": "Direction of active transport",
+   "back": "Against the concentration gradient: lower to higher."
+  },
+  {
+   "sub": "3.3",
+   "tier": "core",
+   "front": "Energy source for active transport",
+   "back": "Respiration."
+  },
+  {
+   "sub": "3.3",
+   "tier": "core",
+   "front": "Why root hair cells have many mitochondria",
+   "back": "To release energy for active transport of ions."
+  },
+  {
+   "sub": "3.3",
+   "tier": "core",
+   "front": "How do mineral ions enter root hair cells?",
+   "back": "By active transport."
+  },
+  {
+   "sub": "3.3",
+   "tier": "core",
+   "front": "Effect of waterlogged soil on ion uptake",
+   "back": "Less oxygen, less respiration, so less active transport."
+  },
+  {
+   "sub": "3.3",
+   "tier": "supplement",
+   "front": "What moves ions across the membrane in active transport?",
+   "back": "Protein carriers in the cell membrane."
+  },
+  {
+   "sub": "3.3",
+   "tier": "supplement",
+   "front": "Why root hairs need active transport",
+   "back": "Ion concentration in soil is lower than in the cell."
+  },
+  {
+   "sub": "3.3",
+   "tier": "supplement",
+   "front": "Use of nitrate ions in plants",
+   "back": "Making amino acids and proteins."
+  },
+  {
+   "sub": "3.3",
+   "tier": "supplement",
+   "front": "Active transport in the small intestine",
+   "back": "Absorbs glucose when little is left in the gut."
+  }
+ ]
+}

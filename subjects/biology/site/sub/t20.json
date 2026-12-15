@@ -1,0 +1,1541 @@
+{
+ "topic": "t20",
+ "subtopics": [
+  {
+   "code": "20.1",
+   "title": "Food supply",
+   "from": [
+    "lesson-gis-y10-food-supply",
+    "lesson-t20-detail-food-habitat",
+    "lesson-t20"
+   ],
+   "first": "Humans have greatly increased food production using machinery, chemicals and selective breeding. Growing one crop over huge areas and keeping animals intensively produce cheap food efficiently, but both have costs for wildlife, animal welfare and the environment.",
+   "notes": [
+    "## How humans have increased food production",
+    "The syllabus limits this to five methods. Link each to the reason it raises production.",
+    "| Method | What it does | How it increases production |",
+    "| Agricultural machinery | Ploughs, sows, sprays and harvests quickly | Larger areas of land can be used, and work is done more efficiently by fewer people |",
+    "| Chemical fertilisers | Supply mineral ions such as nitrate, phosphate and potassium | Improve yields: nitrate is used to make amino acids and proteins for growth |",
+    "| Insecticides | Kill insect pests | Less of the crop is eaten or damaged, improving quality and yield |",
+    "| Herbicides | Kill weeds | Reduce competition with weeds for light, water and mineral ions |",
+    "| Selective breeding | Breeds from the best crops and livestock over many generations | Improves production, e.g. higher-yield wheat, high-milk cattle |",
+    "!warn Herbicides kill weeds and insecticides kill insects. Fertilisers supply mineral ions; they are not food for the plant.",
+    "## Large-scale monocultures",
+    "!def Monoculture | A large area of land growing a single crop species.",
+    "### Advantages",
+    "- Efficient to plant, spray and harvest by **machine**.",
+    "- Crops are **uniform**, so growing conditions and harvesting can be matched to that one crop.",
+    "- **High yields** and **cheaper food**.",
+    "### Disadvantages",
+    "- **Biodiversity is reduced**: hedgerows and wild areas are often removed, leaving little food or shelter for other species.",
+    "- **Pests and diseases** that attack the crop **spread easily** from plant to plant, so more pesticides are used.",
+    "- Pesticides can kill harmless and useful insects, such as **pollinators**, as well as pests.",
+    "- Growing the same crop repeatedly removes the same **mineral ions** from the soil, so more fertiliser is needed; excess fertiliser can wash into rivers and cause **eutrophication**.",
+    "## Intensive livestock production",
+    "Large numbers of animals are kept in a small space, often indoors, with controlled feeding and temperature.",
+    "| Advantages | Disadvantages |",
+    "| Much meat, eggs or milk produced from little land | Poor animal welfare: little space, cannot behave naturally |",
+    "| Animals grow quickly: less energy lost in movement and keeping warm | Disease spreads quickly between animals kept close together |",
+    "| Food is cheaper | Antibiotics may be used heavily, leading to antibiotic-resistant bacteria |",
+    "| Conditions and feeding can be controlled | Concentrated waste can pollute water, causing eutrophication |",
+    "| | Large amounts of crops (and land) needed for feed; cattle release methane |",
+    "!key Feeding crops to livestock adds a trophic level, so much of the energy in the feed is lost; producing meat needs much more land than producing plant food with the same energy.",
+    "!exam \"Describe the advantages and disadvantages\" questions need both sides. Give specific points, not \"it is bad for the environment\"."
+   ],
+   "watch": [
+    "Mixing up herbicides (kill weeds) and insecticides (kill insect pests).",
+    "Saying fertilisers feed plants. They supply mineral ions such as nitrate, used to make proteins.",
+    "Giving only disadvantages when advantages and disadvantages are asked for."
+   ],
+   "marks": [
+    [
+     "How agricultural machinery increases food production",
+     "larger **areas of land** used ; more **efficient** / fewer workers"
+    ],
+    [
+     "How chemical fertilisers increase yield",
+     "supply **mineral ions** / **nitrate** ; to make **amino acids / proteins** for growth"
+    ],
+    [
+     "How insecticides increase yield",
+     "kill **insect pests** ; less crop **eaten / damaged** ; better **quality** and yield"
+    ],
+    [
+     "How herbicides increase yield",
+     "kill **weeds** ; less **competition** for **light, water, mineral ions**"
+    ],
+    [
+     "How selective breeding increases food production",
+     "select / breed crops and livestock with **high yield** / disease resistance ; over **many generations**"
+    ],
+    [
+     "Advantages of a large-scale monoculture",
+     "efficient use of **machinery** ; **high yield** ; **cheaper** food"
+    ],
+    [
+     "Disadvantages of a large-scale monoculture",
+     "**reduced biodiversity** ; **pests / disease spread** easily ; more **pesticides / fertiliser** ; soil **minerals depleted**"
+    ],
+    [
+     "Advantages of intensive livestock production",
+     "much food from **little land** ; **fast growth** / less energy lost ; **cheap** food"
+    ],
+    [
+     "Disadvantages of intensive livestock production",
+     "poor **welfare** ; **disease spreads** ; heavy **antibiotic** use / resistance ; **waste pollution** ; much **feed / land** needed"
+    ]
+   ]
+  },
+  {
+   "code": "20.2",
+   "title": "Habitat destruction",
+   "from": [
+    "lesson-t20-detail-food-habitat",
+    "lesson-gis-y10-food-supply",
+    "lesson-t20"
+   ],
+   "first": "People destroy habitats to make room for homes and farms, to extract resources and through pollution. Fewer habitats mean fewer species. Deforestation is the key example: it reduces biodiversity, can cause extinction, and leads to soil loss, flooding and more carbon dioxide in the air.",
+   "notes": [
+    "## Biodiversity",
+    "!def Biodiversity | The number of different species that live in an area.",
+    "- A tropical rainforest or a coral reef has high biodiversity; a wheat monoculture has low biodiversity.",
+    "## Reasons for habitat destruction",
+    "- **Increased area for housing, crop plant production and livestock production**: forests, grassland and wetlands are cleared.",
+    "- **Extraction of natural resources**: mining, quarrying, logging for timber, drilling for oil and gas.",
+    "- **Freshwater and marine pollution**: sewage, fertiliser, plastics and chemicals make rivers, lakes and seas unsuitable for the organisms living there.",
+    "| Reason | Example |",
+    "| Housing | Building on farmland or woodland |",
+    "| Crop production | Clearing forest for fields of oil palm or soya |",
+    "| Livestock production | Clearing land for cattle grazing |",
+    "| Extraction of natural resources | Mining, quarrying, logging |",
+    "| Freshwater and marine pollution | Sewage or fertiliser in rivers |",
+    "## Altering food chains and food webs",
+    "!key Through altering food webs and food chains, humans can have a negative impact on habitats.",
+    "- Removing a species (for example by overfishing or hunting) takes food from its predators and lets its prey increase.",
+    "- Introducing a species can add a predator or competitor that native species are not adapted to.",
+    "- Effects pass along several links, so many other species are affected.",
+    "## Deforestation",
+    "!def Deforestation | The removal of large areas of forest, for example for farming, building or timber.",
+    "The syllabus asks you to explain five undesirable effects.",
+    "| Effect | Explanation |",
+    "| Reducing biodiversity | Trees provide food, shelter and breeding sites; when they go, many species lose their habitat and food |",
+    "| Extinction | Species found only in that forest, which cannot move or survive elsewhere, die out for ever |",
+    "| Loss of soil | No roots to hold the soil and no leaves to shelter it from heavy rain, so it is washed or blown away (erosion); no leaf fall or decay, so mineral ions are not returned and soil becomes infertile |",
+    "| Flooding | Fewer roots take up water and less is transpired; less rain is intercepted, so more runs off into rivers, which also fill with eroded soil |",
+    "| Increase of carbon dioxide in the atmosphere | Fewer trees, so less carbon dioxide removed by photosynthesis; burning or decomposition of the wood releases carbon dioxide |",
+    "!exam Deforestation raises carbon dioxide for two reasons: less removed by photosynthesis, and more released by combustion or decomposition. Give both.",
+    "- More carbon dioxide adds to the enhanced greenhouse effect and climate change (see 20.3)."
+   ],
+   "watch": [
+    "Defining biodiversity as the number of organisms. It is the number of different species.",
+    "Giving only one reason why deforestation raises carbon dioxide. Give both less photosynthesis and more combustion or decay.",
+    "Listing effects of deforestation without explaining them, for example \"flooding\" without \"less water taken up by roots, more run-off\"."
+   ],
+   "marks": [
+    [
+     "Define biodiversity",
+     "the **number of different species** that live in an **area**"
+    ],
+    [
+     "Reasons for habitat destruction",
+     "land for **housing / crops / livestock** ; **extraction of natural resources** ; **freshwater and marine pollution**"
+    ],
+    [
+     "How altering food webs harms habitats",
+     "removing / adding a species ; changes **food** for others / **predators** or **competitors** ; populations of **other species** change"
+    ],
+    [
+     "Deforestation and biodiversity",
+     "loss of **habitat / food / shelter / breeding sites** ; **fewer species** / biodiversity falls"
+    ],
+    [
+     "Deforestation and extinction",
+     "species found **only there** / cannot move ; **die out**"
+    ],
+    [
+     "Deforestation and loss of soil",
+     "**no roots** to hold soil ; soil **washed / blown away** / erosion ; **mineral ions** not returned"
+    ],
+    [
+     "Deforestation and flooding",
+     "less water **taken up by roots** / transpired ; more **run-off** into rivers"
+    ],
+    [
+     "Deforestation and atmospheric carbon dioxide",
+     "fewer trees, **less photosynthesis** / less CO₂ removed ; **burning / decomposition** of trees **releases CO₂**"
+    ]
+   ]
+  },
+  {
+   "code": "20.3",
+   "title": "Pollution",
+   "from": [
+    "lesson-gis-y10-pollution-land-water",
+    "lesson-t20-detail-pollution",
+    "lesson-gis-y10-eutrophication",
+    "lesson-gis-y10-pollution-air",
+    "lesson-t20-detail-eutrophication"
+   ],
+   "first": "Sewage and fertiliser overload rivers and lakes with nutrients and remove their oxygen. Plastics that cannot be decomposed harm animals on land and in water for many years. Carbon dioxide and methane in the air enhance the greenhouse effect and drive climate change.",
+   "notes": [
+    "## Untreated sewage and excess fertiliser in water",
+    "### Untreated sewage",
+    "- Contains **organic matter** and mineral ions such as **nitrate and phosphate**.",
+    "- Bacteria feed on the organic matter and increase in number; their **aerobic respiration** uses up **dissolved oxygen**, so fish and other aquatic animals die.",
+    "- The extra ions cause rapid growth of **algae**.",
+    "- It contains **pathogens**, such as the bacterium that causes cholera, which spread disease to people who drink or wash in the water.",
+    "### Excess fertiliser",
+    "- If more is applied than crops can absorb, or just before heavy rain, the soluble ions (especially **nitrate**) are washed off fields into rivers and lakes.",
+    "- Algae and water plants grow rapidly and may block the light; when they die, decomposers use up the oxygen and fish die.",
+    "| Feature | Untreated sewage | Excess fertiliser |",
+    "| Adds mineral ions | Yes: nitrate and phosphate | Yes: nitrate and others |",
+    "| Adds organic matter | Yes | No |",
+    "| Adds pathogens | Yes | No |",
+    "| Usual source | Drains and outflows | Run-off from farmland |",
+    "- Downstream of a sewage outlet, bacteria numbers rise and dissolved oxygen falls; further downstream the organic matter is used up, oxygen dissolves back in and animals return.",
+    "## Non-biodegradable plastics",
+    "- Most plastics are **non-biodegradable**: decomposers cannot break them down, so they **persist** for a very long time and accumulate.",
+    "- Sunlight and wear break plastic into **microplastics**, which are still not decomposed.",
+    "### In aquatic ecosystems",
+    "- Turtles, seabirds, seals and fish become **entangled** in nets, rings and bags: injury, cannot feed, may drown.",
+    "- Animals **swallow** plastic, mistaking it for food: the gut is blocked or they feel full, so they **starve**.",
+    "- Microplastics are taken in by filter feeders and pass along **food chains**; plastics can release **toxic chemicals**.",
+    "### In terrestrial ecosystems",
+    "- Plastic waste fills **landfill sites**, using land that could be habitat.",
+    "- Litter **traps** animals or is **eaten** by birds and livestock.",
+    "- **Toxic chemicals** may leach into soil and groundwater; burning plastic releases toxic gases.",
+    "## Carbon dioxide and methane",
+    "| Gas | Main sources |",
+    "| Carbon dioxide | Combustion of fossil fuels (power stations, vehicles); deforestation (less photosynthesis, burning trees) |",
+    "| Methane | Cattle and other ruminants (microorganisms in their gut); flooded rice paddy fields; decomposition of waste in landfill sites |",
+    "## The enhanced greenhouse effect and climate change",
+    "- Radiation from the Sun warms the Earth's surface, which then emits **infrared radiation** (heat).",
+    "- **Greenhouse gases** such as carbon dioxide and methane **absorb** some of it and re-emit it, keeping the lower atmosphere warm. This natural greenhouse effect makes life possible.",
+    "- Human activities increase the concentrations of these gases, so **more heat is trapped**: the **enhanced greenhouse effect**. The mean temperature of the Earth rises (global warming).",
+    "- **Climate change** results: melting ice caps and glaciers, rising sea levels flooding coastal habitats, more extreme weather, droughts and floods, changes in where species can live, and possible extinction and lower crop yields.",
+    "!warn The greenhouse effect is not the same as the hole in the ozone layer. Greenhouse gases absorb heat; they do not reflect sunlight.",
+    "## Eutrophication [Extended]",
+    "Eutrophication is limited in the syllabus to this sequence. Every step is a marking point, in order:",
+    "- **Increased availability of nitrate and other ions** (from fertiliser run-off or sewage).",
+    "- **Increased growth of producers** (algae and water plants); an algal bloom blocks light, so plants below cannot photosynthesise and die.",
+    "- **Increased decomposition after death of producers.**",
+    "- **Increased aerobic respiration by decomposers** (bacteria), whose numbers rise.",
+    "- **Reduction in dissolved oxygen** in the water.",
+    "- **Death of organisms requiring dissolved oxygen in water**, such as fish, which adds more dead material.",
+    "!eq more nitrate and ions -> more producers -> producers die, more decomposition -> more aerobic respiration by decomposers -> less dissolved oxygen -> fish and other animals die",
+    "!warn It is the decomposers, respiring aerobically, that use up the oxygen. While alive and in light, algae release oxygen by photosynthesis."
+   ],
+   "watch": [
+    "Saying the algae use up the oxygen. The decomposers feeding on dead algae respire aerobically and use it up.",
+    "Saying fish die because fertiliser poisons them. They die from lack of dissolved oxygen.",
+    "Writing \"less air in the water\". Say dissolved oxygen.",
+    "Linking global warming to the ozone hole, or saying greenhouse gases reflect sunlight.",
+    "Saying plastics cause eutrophication. Plastics harm animals by entanglement, ingestion and toxins."
+   ],
+   "marks": [
+    [
+     "Effects of untreated sewage in a river",
+     "adds **organic matter** / nutrients ; **bacteria** increase and **respire** ; **dissolved oxygen** falls ; fish / animals **die** ; **pathogens** spread disease"
+    ],
+    [
+     "Effects of excess fertiliser in a lake",
+     "**nitrate** / ions washed in ; rapid **growth of algae** ; light blocked / plants die ; **decomposers** use **oxygen** ; fish die"
+    ],
+    [
+     "Why non-biodegradable plastics persist",
+     "not broken down by **decomposers** ; remain for a **very long time**"
+    ],
+    [
+     "Effects of plastics in aquatic ecosystems",
+     "animals **entangled** / drown ; plastic **swallowed**, gut blocked, **starve** ; **microplastics** pass along food chains"
+    ],
+    [
+     "Effects of plastics in terrestrial ecosystems",
+     "fill **landfill** ; litter **traps / is eaten** by animals ; **toxic chemicals** leach into soil"
+    ],
+    [
+     "Sources of carbon dioxide and methane",
+     "CO₂: **burning fossil fuels** / **deforestation** ; methane: **cattle** / **rice paddy fields** / **landfill**"
+    ],
+    [
+     "How greenhouse gases cause global warming",
+     "absorb / **trap infrared radiation** / heat ; **enhanced greenhouse effect** ; Earth's **mean temperature rises**"
+    ],
+    [
+     "Effects of climate change",
+     "**ice melts** / **sea levels rise** ; **extreme weather** / floods / droughts ; habitats change / species **extinct**"
+    ],
+    [
+     "Eutrophication sequence [Extended]",
+     "more **nitrate / ions** ; more **growth of producers** ; producers **die**, more **decomposition** ; more **aerobic respiration by decomposers** ; **dissolved oxygen** falls ; organisms needing oxygen **die**"
+    ],
+    [
+     "Why oxygen falls after, not during, an algal bloom [Extended]",
+     "living algae **photosynthesise** / release oxygen ; dead algae → **decomposers** increase ; their **aerobic respiration** uses oxygen"
+    ]
+   ]
+  },
+  {
+   "code": "20.4",
+   "title": "Conservation",
+   "from": [
+    "lesson-t20-detail-conservation",
+    "lesson-gis-y10-conservation",
+    "lesson-t20-detail-conservation-extended",
+    "lesson-gis-y11-ivf"
+   ],
+   "first": "A resource is sustainable if it is replaced as fast as it is used. Forests and fish stocks can be managed this way. Many species are endangered by human activity, and conservation uses monitoring, protection, education, captive breeding and seed banks to save them, while keeping their genetic variation.",
+   "notes": [
+    "## Sustainable resources",
+    "!def Sustainable resource | One which is produced as rapidly as it is removed from the environment so that it does not run out.",
+    "- Some resources can be conserved and managed sustainably; the syllabus names **forests** and **fish stocks**.",
+    "- Fossil fuels are not sustainable: they form over millions of years but are burned quickly.",
+    "!warn Sustainable does not mean not used. It means used no faster than it is replaced.",
+    "## Why organisms become endangered or extinct",
+    "A species is **endangered** when so few remain that it is at risk of extinction; it is **extinct** when no individuals remain.",
+    "| Cause | How it reduces the population |",
+    "| Climate change | Conditions change faster than species can adapt or move |",
+    "| Habitat destruction | Food, shelter and breeding sites lost |",
+    "| Hunting | Individuals killed faster than they are replaced |",
+    "| Overharvesting | Too many removed (e.g. fish, timber) for the population to recover by breeding |",
+    "| Pollution | Poisons organisms or makes habitats unsuitable |",
+    "| Introduced species | Prey on native species or compete with them for food and space |",
+    "## How endangered species can be conserved",
+    "- **Monitoring and protecting species and habitats**: counting populations regularly to see whether they rise or fall; laws against hunting or collecting; protected areas such as national parks and nature reserves where the habitat cannot be destroyed.",
+    "- **Education**: helps local people, visitors and consumers understand why the species and habitat matter and how their actions affect them.",
+    "- **Captive breeding programmes**: individuals are bred in zoos or breeding centres, protected from predators and hunters, to increase numbers and, where a protected habitat exists, release them into the wild.",
+    "- **Seed banks**: seeds of rare plants and crop varieties are stored cold and dry so they stay alive for many years; they can be grown if the species declines, and they keep genetic variation.",
+    "!key Protecting the habitat is usually the most important method, because it conserves every species living there and the food webs linking them.",
+    "## Conserving forests [Extended]",
+    "| Method | How it works |",
+    "| Education | People value forests and choose timber from managed sources |",
+    "| Protected areas | Felling is banned or limited in reserves and national parks |",
+    "| Quotas | Limit how much timber is felled, so it does not exceed regrowth |",
+    "| Replanting | Trees are planted to replace those felled |",
+    "## Conserving fish stocks [Extended]",
+    "| Method | How it works |",
+    "| Education | Fishers avoid young fish; shoppers buy sustainably caught fish |",
+    "| Closed seasons | No fishing during the breeding season, so fish can reproduce |",
+    "| Protected areas | No fishing in breeding grounds or nursery areas |",
+    "| Controlled net types and mesh size | A larger mesh lets young fish escape, grow and breed; some net types are banned because they catch other species |",
+    "| Quotas | Limit the mass or number of fish caught, so the catch does not exceed the rate of replacement |",
+    "| Monitoring | Surveys of fish populations to set quotas and check that the stock is recovering |",
+    "## Reasons for conservation programmes [Extended]",
+    "- **Maintaining or increasing biodiversity**.",
+    "- **Reducing extinction**: an extinct species, and its alleles, cannot be brought back.",
+    "- **Protecting vulnerable ecosystems**, such as coral reefs and wetlands.",
+    "- **Maintaining ecosystem functions**: **nutrient cycling**, which keeps soils fertile; and **resource provision**, including **food**, **drugs** (many medicines were first found in organisms, as penicillin in a fungus), **fuel** (wood) and **genes** (for example alleles for disease resistance in wild relatives of crops).",
+    "## Artificial insemination and IVF in captive breeding [Extended]",
+    "- **Artificial insemination (AI)**: semen is collected from a chosen male, can be frozen, stored and transported, and is placed into the female's reproductive tract at the right time in her cycle. Animals need not be moved, and a male unrelated to the female can be chosen, even after his death.",
+    "- **In vitro fertilisation (IVF)**: eggs are collected from a female (often after hormone treatment so several mature) and fertilised by sperm outside the body, in a dish. Embryos can be frozen or placed in the uterus of the same female or a **surrogate** female.",
+    "- Both let breeders choose parents so as to **keep genetic variation high** and produce offspring when animals will not mate naturally.",
+    "## Risks of a small population [Extended]",
+    "- When a population becomes very small, many alleles are lost because few individuals pass them on, and close relatives are more likely to breed. **Genetic variation is reduced.**",
+    "- With less variation, it is less likely that any individuals have features that let them survive a **new disease** or a **change in the environment**, so the species is **less able to adapt** and more likely to become extinct.",
+    "- Breeding between relatives makes it more likely that offspring inherit two copies of a harmful recessive allele.",
+    "!exam A species can still be at risk after its numbers recover, because its genetic variation may remain low."
+   ],
+   "watch": [
+    "Saying a smaller mesh conserves fish. A larger mesh lets young fish escape to breed.",
+    "Vague answers such as \"protect the animals\". Name the method: protected areas, quotas, closed seasons, captive breeding.",
+    "Thinking captive breeding alone solves the problem. Released animals need a protected habitat and the cause of decline removed.",
+    "Calling IVF cloning. IVF is fertilisation of an egg by sperm outside the body."
+   ],
+   "marks": [
+    [
+     "Define sustainable resource",
+     "produced **as rapidly as it is removed** from the environment ; so it **does not run out**"
+    ],
+    [
+     "Resources that can be managed sustainably",
+     "**forests** ; **fish stocks**"
+    ],
+    [
+     "Why organisms become endangered or extinct",
+     "**climate change** ; **habitat destruction** ; **hunting** ; **overharvesting** ; **pollution** ; **introduced species**"
+    ],
+    [
+     "Ways of conserving endangered species",
+     "**monitoring and protecting** species and **habitats** ; **education** ; **captive breeding** ; **seed banks**"
+    ],
+    [
+     "How a seed bank conserves plants",
+     "seeds **stored** (cold, dry) ; can be **grown** if species lost ; keeps **genetic variation**"
+    ],
+    [
+     "Conserving forests [Extended]",
+     "**education** ; **protected areas** ; **quotas** on felling ; **replanting**"
+    ],
+    [
+     "Conserving fish stocks [Extended]",
+     "**closed seasons** ; **protected areas** ; **net type / large mesh size** so **young fish escape** ; **quotas** ; **monitoring** ; **education**"
+    ],
+    [
+     "Reasons for conservation programmes [Extended]",
+     "maintain **biodiversity** ; reduce **extinction** ; protect **vulnerable ecosystems** ; maintain **nutrient cycling** ; **resource provision**: food, **drugs**, fuel, **genes**"
+    ],
+    [
+     "Artificial insemination in captive breeding [Extended]",
+     "**sperm / semen** from chosen male placed in **female** ; animals **need not be moved** / can use **unrelated** male"
+    ],
+    [
+     "IVF in captive breeding [Extended]",
+     "eggs fertilised **outside the body** ; **embryos** placed in female / **surrogate** ; more offspring"
+    ],
+    [
+     "Risks of a decreasing population size [Extended]",
+     "**reduced genetic variation** ; less able to **adapt** to **new disease** / environmental change ; more **inbreeding** / harmful recessive alleles"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "e-t20-01",
+   "tier": "core",
+   "subs": [
+    "20.1"
+   ],
+   "intro": "A farmer grew wheat in four fields of the same size and soil type. Different treatments were used in each field.",
+   "figs": [
+    {
+     "id": "Table 1.1",
+     "kind": "table",
+     "caption": "Table 1.1 shows the treatments and the yields.",
+     "headers": [
+      "Field",
+      "Fertiliser",
+      "Herbicide",
+      "Insecticide",
+      "Yield / tonnes per hectare"
+     ],
+     "rows": [
+      [
+       "1",
+       "no",
+       "no",
+       "no",
+       "2.4"
+      ],
+      [
+       "2",
+       "yes",
+       "no",
+       "no",
+       "4.8"
+      ],
+      [
+       "3",
+       "yes",
+       "yes",
+       "no",
+       "6.0"
+      ],
+      [
+       "4",
+       "yes",
+       "yes",
+       "yes",
+       "7.2"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Table 1.1",
+     "stem": "Calculate the percentage increase in yield in field 4 compared with field 1.",
+     "max": 2,
+     "rubric": [
+      "(7.2 − 2.4) ÷ 2.4 × 100 ;",
+      "200 (%) ;"
+     ],
+     "explanation": "(7.2 − 2.4) ÷ 2.4 × 100 = 200%."
+    },
+    {
+     "label": "(b)",
+     "fig": "Table 1.1",
+     "stem": "Explain how the fertiliser increased the yield of wheat.",
+     "max": 2,
+     "rubric": [
+      "supplies mineral ions / nitrate ;",
+      "used to make amino acids / proteins / for growth ;"
+     ],
+     "explanation": "Fertiliser supplies mineral ions such as nitrate, which the wheat uses to make amino acids and proteins for growth."
+    },
+    {
+     "label": "(c)",
+     "fig": "Table 1.1",
+     "stem": "Use Table 1.1 to explain the effect of using a herbicide.",
+     "max": 3,
+     "rubric": [
+      "yield increased from 4.8 to 6.0 tonnes per hectare ;",
+      "herbicide kills weeds ;",
+      "less competition for light / water / mineral ions ;"
+     ],
+     "explanation": "Adding herbicide raised the yield from 4.8 to 6.0 tonnes per hectare. The herbicide kills weeds, so the wheat has less competition for light, water and mineral ions."
+    },
+    {
+     "label": "(d)",
+     "stem": "The farmer grows only wheat over a very large area. Describe the advantages and disadvantages of large-scale monocultures like this.",
+     "max": 4,
+     "rubric": [
+      "advantage: efficient use of machinery / easy to plant and harvest ;",
+      "advantage: high yield / cheap food ;",
+      "disadvantage: reduced biodiversity / fewer habitats ;",
+      "disadvantage: pests / diseases spread easily ;",
+      "disadvantage: more pesticides / fertiliser needed / same minerals depleted ;",
+      "max 3 from one side"
+     ],
+     "explanation": "Advantages: machinery can plant, spray and harvest efficiently, giving high yields and cheap food. Disadvantages: biodiversity is reduced because there are few habitats for other species; pests and diseases spread easily through the crop, so more pesticides are needed; the same mineral ions are removed every year, so more fertiliser is used."
+    },
+    {
+     "label": "(e)",
+     "type": "mcq",
+     "stem": "Which method improves production by crop plants over many generations?",
+     "options": [
+      "adding fertiliser",
+      "selective breeding",
+      "spraying insecticide",
+      "using machinery"
+     ],
+     "correct": 1,
+     "max": 1,
+     "explanation": "Selective breeding improves the crop itself over many generations."
+    }
+   ]
+  },
+  {
+   "id": "e-t20-02",
+   "tier": "core",
+   "subs": [
+    "20.1",
+    "20.2"
+   ],
+   "intro": "Large areas of tropical forest in one country have been cleared to grow soya, which is used to feed chickens kept indoors in intensive units.",
+   "figs": [
+    {
+     "id": "Fig. 2.1",
+     "kind": "graph",
+     "type": "bar",
+     "caption": "Fig. 2.1 shows the forest cover in the country in different years.",
+     "x": {
+      "label": "Year",
+      "categories": [
+       "1990",
+       "2000",
+       "2010",
+       "2020"
+      ]
+     },
+     "y": {
+      "label": "Forest cover / % of land area",
+      "min": 0,
+      "max": 70,
+      "step": 10
+     },
+     "series": [
+      {
+       "name": "Forest cover",
+       "points": [
+        [
+         0,
+         62
+        ],
+        [
+         1,
+         54
+        ],
+        [
+         2,
+         45
+        ],
+        [
+         3,
+         38
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Fig. 2.1",
+     "stem": "Describe the change in forest cover shown in Fig. 2.1.",
+     "max": 2,
+     "rubric": [
+      "decreased ;",
+      "from 62% (1990) to 38% (2020) / by 24 percentage points ;"
+     ],
+     "explanation": "Forest cover decreased every decade, from 62% of the land area in 1990 to 38% in 2020."
+    },
+    {
+     "label": "(b)",
+     "stem": "State what is meant by biodiversity.",
+     "max": 1,
+     "rubric": [
+      "number of different species that live in an area ;"
+     ],
+     "explanation": "The number of different species that live in an area."
+    },
+    {
+     "label": "(c)",
+     "stem": "Explain how deforestation can lead to loss of soil and flooding.",
+     "max": 4,
+     "rubric": [
+      "no roots to hold / bind soil ;",
+      "soil washed / blown away / erosion ;",
+      "less water taken up by roots / less transpiration ;",
+      "more run-off (into rivers) ;",
+      "eroded soil fills rivers ;"
+     ],
+     "explanation": "Without roots to hold it, soil is washed away by rain or blown away. Fewer roots take up water and less is transpired, so more rainwater runs off into rivers, which may also fill with eroded soil, so flooding is more likely."
+    },
+    {
+     "label": "(d)",
+     "stem": "Explain why deforestation increases the concentration of carbon dioxide in the atmosphere.",
+     "max": 2,
+     "rubric": [
+      "fewer trees so less photosynthesis / less carbon dioxide removed ;",
+      "trees burned / decompose, releasing carbon dioxide ;"
+     ],
+     "explanation": "Fewer trees means less carbon dioxide is removed by photosynthesis, and burning or decomposition of the felled trees releases carbon dioxide."
+    },
+    {
+     "label": "(e)",
+     "stem": "Describe two disadvantages of keeping chickens in intensive units.",
+     "max": 2,
+     "rubric": [
+      "poor welfare / little space / cannot behave naturally ;",
+      "disease spreads quickly ;",
+      "heavy use of antibiotics / antibiotic resistance ;",
+      "waste pollutes water / eutrophication ;",
+      "large area of land / crops needed for feed ;"
+     ],
+     "explanation": "Disease spreads quickly between birds kept close together, so antibiotics may be overused, and the birds have poor welfare with little space."
+    }
+   ]
+  },
+  {
+   "id": "e-t20-03",
+   "tier": "core",
+   "subs": [
+    "20.3"
+   ],
+   "intro": "Untreated sewage was released into a river at point 0 m. Scientists measured the concentration of dissolved oxygen and the number of bacteria at different distances downstream.",
+   "figs": [
+    {
+     "id": "Fig. 3.1",
+     "kind": "graph",
+     "type": "line",
+     "caption": "Fig. 3.1 shows the results.",
+     "x": {
+      "label": "Distance downstream / m",
+      "min": 0,
+      "max": 1000,
+      "step": 100
+     },
+     "y": {
+      "label": "Value (see key)",
+      "min": 0,
+      "max": 12,
+      "step": 1
+     },
+     "series": [
+      {
+       "name": "Dissolved oxygen / mg per dm³",
+       "points": [
+        [
+         0,
+         9
+        ],
+        [
+         100,
+         6
+        ],
+        [
+         200,
+         3
+        ],
+        [
+         300,
+         2
+        ],
+        [
+         400,
+         2.5
+        ],
+        [
+         500,
+         4
+        ],
+        [
+         600,
+         6
+        ],
+        [
+         700,
+         7.5
+        ],
+        [
+         800,
+         8.5
+        ],
+        [
+         900,
+         9
+        ],
+        [
+         1000,
+         9
+        ]
+       ]
+      },
+      {
+       "name": "Bacteria / thousands per cm³",
+       "points": [
+        [
+         0,
+         1
+        ],
+        [
+         100,
+         6
+        ],
+        [
+         200,
+         10
+        ],
+        [
+         300,
+         11
+        ],
+        [
+         400,
+         9
+        ],
+        [
+         500,
+         6
+        ],
+        [
+         600,
+         4
+        ],
+        [
+         700,
+         2.5
+        ],
+        [
+         800,
+         1.5
+        ],
+        [
+         900,
+         1
+        ],
+        [
+         1000,
+         1
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Fig. 3.1",
+     "stem": "Describe the changes in dissolved oxygen concentration shown in Fig. 3.1.",
+     "max": 3,
+     "rubric": [
+      "decreases from 0 to 300 m ;",
+      "lowest at 300 m / 2 mg per dm³ ;",
+      "then increases / recovers to 9 mg per dm³ by 900 m ;"
+     ],
+     "explanation": "Dissolved oxygen fell from 9 mg per dm³ at 0 m to a minimum of 2 mg per dm³ at 300 m, then rose again, returning to 9 mg per dm³ by 900 m."
+    },
+    {
+     "label": "(b)",
+     "fig": "Fig. 3.1",
+     "stem": "Explain the relationship between the number of bacteria and the concentration of dissolved oxygen between 0 m and 300 m.",
+     "max": 3,
+     "rubric": [
+      "sewage provides organic matter / food for bacteria ;",
+      "bacteria multiply / increase ;",
+      "bacteria respire aerobically ;",
+      "use up dissolved oxygen ;"
+     ],
+     "explanation": "The sewage provides organic food, so the bacteria multiply. Their aerobic respiration uses up dissolved oxygen, so as bacteria increase, dissolved oxygen falls."
+    },
+    {
+     "label": "(c)",
+     "stem": "Suggest why few fish are found between 200 m and 400 m.",
+     "max": 1,
+     "rubric": [
+      "too little dissolved oxygen for (aerobic) respiration ;"
+     ],
+     "explanation": "The dissolved oxygen concentration is too low for the fish to respire aerobically."
+    },
+    {
+     "label": "(d)",
+     "stem": "State one other harmful effect of untreated sewage, apart from the effect on oxygen.",
+     "max": 1,
+     "rubric": [
+      "contains pathogens / spreads disease, e.g. cholera ;",
+      "adds nitrate / phosphate causing algal growth ;"
+     ],
+     "explanation": "Untreated sewage contains pathogens, such as the cholera bacterium, which spread disease to people."
+    },
+    {
+     "label": "(e)",
+     "stem": "Plastic bags were also found in the river. Describe the effects of non-biodegradable plastics on aquatic ecosystems.",
+     "max": 3,
+     "rubric": [
+      "not broken down by decomposers / persist ;",
+      "animals entangled / injured / drown ;",
+      "swallowed, block gut / animals starve ;",
+      "microplastics enter food chains / release toxic chemicals ;"
+     ],
+     "explanation": "Non-biodegradable plastics are not broken down by decomposers, so they persist. Animals become entangled and may drown, or swallow plastic, which blocks the gut so they starve. Microplastics pass along food chains and may release toxic chemicals."
+    }
+   ]
+  },
+  {
+   "id": "e-t20-04",
+   "tier": "supplement",
+   "subs": [
+    "20.3"
+   ],
+   "intro": "After heavy rain, fertiliser was washed from farmland into a lake. Scientists monitored the lake for 10 weeks.",
+   "figs": [
+    {
+     "id": "Fig. 4.1",
+     "kind": "graph",
+     "type": "line",
+     "caption": "Fig. 4.1 shows the algal cover of the lake surface and the dissolved oxygen concentration.",
+     "x": {
+      "label": "Time after the rain / weeks",
+      "min": 0,
+      "max": 10,
+      "step": 1
+     },
+     "y": {
+      "label": "Value (see key)",
+      "min": 0,
+      "max": 100,
+      "step": 10
+     },
+     "series": [
+      {
+       "name": "Algal cover / %",
+       "points": [
+        [
+         0,
+         5
+        ],
+        [
+         1,
+         15
+        ],
+        [
+         2,
+         40
+        ],
+        [
+         3,
+         75
+        ],
+        [
+         4,
+         85
+        ],
+        [
+         5,
+         60
+        ],
+        [
+         6,
+         30
+        ],
+        [
+         7,
+         15
+        ],
+        [
+         8,
+         10
+        ],
+        [
+         9,
+         8
+        ],
+        [
+         10,
+         6
+        ]
+       ]
+      },
+      {
+       "name": "Dissolved oxygen / % of maximum",
+       "points": [
+        [
+         0,
+         90
+        ],
+        [
+         1,
+         92
+        ],
+        [
+         2,
+         95
+        ],
+        [
+         3,
+         90
+        ],
+        [
+         4,
+         70
+        ],
+        [
+         5,
+         45
+        ],
+        [
+         6,
+         25
+        ],
+        [
+         7,
+         20
+        ],
+        [
+         8,
+         30
+        ],
+        [
+         9,
+         45
+        ],
+        [
+         10,
+         60
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Fig. 4.1",
+     "stem": "Explain why the algal cover increased between week 0 and week 4.",
+     "max": 2,
+     "rubric": [
+      "fertiliser adds nitrate / mineral ions ;",
+      "algae / producers grow (and reproduce) rapidly ;"
+     ],
+     "explanation": "The fertiliser increased the concentration of nitrate and other ions, so algae grew and reproduced rapidly."
+    },
+    {
+     "label": "(b)",
+     "fig": "Fig. 4.1",
+     "stem": "Dissolved oxygen did not fall until after week 3. Explain why it was high during weeks 1 to 3.",
+     "max": 1,
+     "rubric": [
+      "algae photosynthesise / release oxygen ;"
+     ],
+     "explanation": "The living algae photosynthesise and release oxygen into the water."
+    },
+    {
+     "label": "(c)",
+     "fig": "Fig. 4.1",
+     "stem": "Explain the fall in dissolved oxygen between week 4 and week 7.",
+     "max": 4,
+     "rubric": [
+      "algae / plants die (light blocked) ;",
+      "increased decomposition ;",
+      "decomposers / bacteria increase ;",
+      "increased aerobic respiration by decomposers ;",
+      "uses up dissolved oxygen ;"
+     ],
+     "explanation": "The algae, and plants shaded by them, died. The extra dead material led to more decomposition: decomposer bacteria increased and their aerobic respiration used up dissolved oxygen faster than it was replaced."
+    },
+    {
+     "label": "(d)",
+     "stem": "Predict the effect on fish in the lake between week 5 and week 8 and give a reason.",
+     "max": 2,
+     "rubric": [
+      "fish die ;",
+      "not enough dissolved oxygen for (aerobic) respiration ;"
+     ],
+     "explanation": "Many fish would die because there is too little dissolved oxygen for them to respire."
+    },
+    {
+     "label": "(e)",
+     "stem": "Farms are a source of methane. Explain how methane contributes to climate change.",
+     "max": 3,
+     "rubric": [
+      "(cattle / rice fields) release methane, a greenhouse gas ;",
+      "absorbs / traps infrared radiation / heat ;",
+      "enhanced greenhouse effect ;",
+      "mean temperature of Earth rises / global warming ;"
+     ],
+     "explanation": "Methane from cattle and rice paddy fields is a greenhouse gas. It absorbs infrared radiation emitted by the Earth, trapping heat. Higher concentrations cause an enhanced greenhouse effect, raising the Earth's mean temperature and causing climate change."
+    }
+   ]
+  },
+  {
+   "id": "e-t20-05",
+   "tier": "core",
+   "subs": [
+    "20.4"
+   ],
+   "intro": "The hawksbill turtle is an endangered sea turtle. It nests on tropical beaches and feeds on coral reefs.",
+   "figs": [
+    {
+     "id": "Table 5.1",
+     "kind": "table",
+     "caption": "Table 5.1 shows the number of hawksbill nests counted on one protected beach.",
+     "headers": [
+      "Year",
+      "Number of nests"
+     ],
+     "rows": [
+      [
+       "2004",
+       "120"
+      ],
+      [
+       "2008",
+       "95"
+      ],
+      [
+       "2012",
+       "140"
+      ],
+      [
+       "2016",
+       "210"
+      ],
+      [
+       "2020",
+       "260"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Explain why organisms such as the hawksbill turtle become endangered. Give three reasons.",
+     "max": 3,
+     "rubric": [
+      "hunting / killed for shells / eggs collected ;",
+      "habitat destruction, e.g. beaches built on / coral reefs damaged ;",
+      "pollution, e.g. plastics swallowed / entanglement ;",
+      "climate change / rising sea level floods nesting beaches ;",
+      "overharvesting ;",
+      "introduced species eat eggs ;"
+     ],
+     "explanation": "They are hunted for their shells and eggs; their nesting beaches and coral reefs are destroyed for building and by pollution; and they swallow or become entangled in plastics. Climate change and rising sea levels also flood nesting beaches."
+    },
+    {
+     "label": "(b)",
+     "fig": "Table 5.1",
+     "stem": "The beach became a protected area in 2008. Use Table 5.1 to describe the evidence that protection helped the turtles.",
+     "max": 2,
+     "rubric": [
+      "nests decreased before 2008 / from 120 to 95 ;",
+      "increased after 2008 to 260 by 2020 ;"
+     ],
+     "explanation": "Before protection the number of nests fell from 120 to 95; after 2008 it rose every survey to 260 in 2020."
+    },
+    {
+     "label": "(c)",
+     "fig": "Table 5.1",
+     "stem": "Calculate the percentage increase in the number of nests between 2008 and 2020.",
+     "max": 2,
+     "rubric": [
+      "(260 − 95) ÷ 95 × 100 ;",
+      "173.7 (%) A 174 ;"
+     ],
+     "explanation": "(260 − 95) ÷ 95 × 100 = 173.7%."
+    },
+    {
+     "label": "(d)",
+     "stem": "Describe how monitoring, education and captive breeding can help to conserve an endangered species.",
+     "max": 3,
+     "rubric": [
+      "monitoring: counting population to see if it is rising / falling / methods working ;",
+      "education: people understand / do not buy products / do not disturb nests ;",
+      "captive breeding: bred in zoos / centres, increase numbers, release into wild ;"
+     ],
+     "explanation": "Monitoring counts the population regularly to show whether it is rising or falling and whether conservation is working. Education helps people understand why the species matters, so they do not hunt it or buy its products. Captive breeding increases numbers in zoos or centres so animals can be released into protected habitats."
+    },
+    {
+     "label": "(e)",
+     "stem": "Define the term sustainable resource and name one resource that can be managed sustainably.",
+     "max": 2,
+     "rubric": [
+      "produced as rapidly as it is removed from the environment, so it does not run out ;",
+      "forests / fish stocks ;"
+     ],
+     "explanation": "A sustainable resource is one which is produced as rapidly as it is removed from the environment so that it does not run out, for example fish stocks."
+    },
+    {
+     "label": "(f)",
+     "type": "mcq",
+     "stem": "Which method conserves plant species rather than animals?",
+     "options": [
+      "captive breeding",
+      "closed seasons",
+      "seed banks",
+      "net mesh sizes"
+     ],
+     "correct": 2,
+     "max": 1,
+     "explanation": "Seed banks store seeds so plants can be grown again if a species declines."
+    }
+   ]
+  },
+  {
+   "id": "e-t20-06",
+   "tier": "supplement",
+   "subs": [
+    "20.4"
+   ],
+   "intro": "The stock of a species of cod in a sea area was overfished. A fishing quota and a minimum mesh size for nets were introduced in year 10.",
+   "figs": [
+    {
+     "id": "Fig. 6.1",
+     "kind": "graph",
+     "type": "line",
+     "caption": "Fig. 6.1 shows the estimated mass of adult cod in the sea area.",
+     "x": {
+      "label": "Time / years",
+      "min": 0,
+      "max": 24,
+      "step": 2
+     },
+     "y": {
+      "label": "Mass of adult cod / thousand tonnes",
+      "min": 0,
+      "max": 250,
+      "step": 25
+     },
+     "series": [
+      {
+       "name": "Adult cod",
+       "points": [
+        [
+         0,
+         220
+        ],
+        [
+         2,
+         190
+        ],
+        [
+         4,
+         150
+        ],
+        [
+         6,
+         110
+        ],
+        [
+         8,
+         75
+        ],
+        [
+         10,
+         55
+        ],
+        [
+         12,
+         60
+        ],
+        [
+         14,
+         80
+        ],
+        [
+         16,
+         105
+        ],
+        [
+         18,
+         125
+        ],
+        [
+         20,
+         140
+        ],
+        [
+         22,
+         150
+        ],
+        [
+         24,
+         155
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Fig. 6.1",
+     "stem": "Explain how a quota and a minimum mesh size help to conserve fish stocks.",
+     "max": 4,
+     "rubric": [
+      "quota limits mass / number of fish caught ;",
+      "so catch does not exceed rate of replacement / reproduction ;",
+      "larger mesh lets young / small fish escape ;",
+      "young fish grow and reach breeding age / reproduce ;"
+     ],
+     "explanation": "A quota limits the mass of fish that may be caught, so fewer are removed than are replaced by reproduction. A larger minimum mesh size lets young fish escape so they can grow and breed."
+    },
+    {
+     "label": "(b)",
+     "stem": "State two other methods that could be used to conserve the cod stock.",
+     "max": 2,
+     "rubric": [
+      "closed seasons (during breeding) ;",
+      "protected areas / no-fishing zones ;",
+      "monitoring (to set quotas) ;",
+      "education ;",
+      "controlled net types ;"
+     ],
+     "explanation": "Closed seasons during the breeding season, and protected areas where fishing is banned."
+    },
+    {
+     "label": "(c)",
+     "stem": "Even though numbers recover, scientists are concerned that the cod population fell to a small size. Explain the risks to a species when its population size decreases.",
+     "max": 3,
+     "rubric": [
+      "loss of alleles / reduced genetic variation ;",
+      "less able to adapt / fewer individuals with resistance ;",
+      "to new disease / environmental change ;",
+      "inbreeding / harmful recessive alleles expressed ;",
+      "more likely to become extinct ;"
+     ],
+     "explanation": "A small population loses alleles, so genetic variation is reduced. It is then less likely that any individuals can survive a new disease or a change in the environment, so the species is less able to adapt and more likely to become extinct."
+    },
+    {
+     "label": "(d)",
+     "stem": "Describe how artificial insemination is used in captive breeding programmes for endangered mammals.",
+     "max": 2,
+     "rubric": [
+      "sperm / semen collected from (chosen) male ;",
+      "placed into female's reproductive tract / uterus ;",
+      "can be frozen / transported, animals need not be moved ;",
+      "unrelated male chosen to keep genetic variation ;"
+     ],
+     "explanation": "Semen is collected from a chosen male, frozen and transported, and placed into the reproductive tract of a female, so an unrelated male can be used without moving the animals."
+    },
+    {
+     "label": "(e)",
+     "stem": "Describe two reasons for conservation programmes.",
+     "max": 2,
+     "rubric": [
+      "maintain / increase biodiversity ;",
+      "reduce extinction ;",
+      "protect vulnerable ecosystems ;",
+      "maintain nutrient cycling ;",
+      "resource provision: food / drugs / fuel / genes ;"
+     ],
+     "explanation": "To maintain biodiversity, and to maintain ecosystem functions such as providing food, drugs, fuel and genes."
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "sub": "20.1",
+   "tier": "core",
+   "front": "How agricultural machinery increases food production",
+   "back": "Larger areas of land can be farmed efficiently."
+  },
+  {
+   "sub": "20.1",
+   "tier": "core",
+   "front": "Purpose of chemical fertilisers",
+   "back": "Supply mineral ions such as nitrate to improve yields."
+  },
+  {
+   "sub": "20.1",
+   "tier": "core",
+   "front": "Purpose of insecticides",
+   "back": "Kill insect pests to improve quality and yield."
+  },
+  {
+   "sub": "20.1",
+   "tier": "core",
+   "front": "Purpose of herbicides",
+   "back": "Kill weeds to reduce competition with the crop."
+  },
+  {
+   "sub": "20.1",
+   "tier": "core",
+   "front": "Monoculture",
+   "back": "A large area of land growing a single crop species."
+  },
+  {
+   "sub": "20.1",
+   "tier": "core",
+   "front": "Advantages of large-scale monocultures",
+   "back": "Efficient machine use, high yields, cheaper food."
+  },
+  {
+   "sub": "20.1",
+   "tier": "core",
+   "front": "Disadvantages of large-scale monocultures",
+   "back": "Low biodiversity, pests and disease spread easily, more pesticide and fertiliser."
+  },
+  {
+   "sub": "20.1",
+   "tier": "core",
+   "front": "Intensive livestock production",
+   "back": "Many animals kept in a small space, often indoors, with controlled food and conditions."
+  },
+  {
+   "sub": "20.1",
+   "tier": "core",
+   "front": "Advantages of intensive livestock production",
+   "back": "Much food from little land; fast growth; cheap food."
+  },
+  {
+   "sub": "20.1",
+   "tier": "core",
+   "front": "Disadvantages of intensive livestock production",
+   "back": "Poor welfare, disease spreads, antibiotic overuse, waste pollution."
+  },
+  {
+   "sub": "20.2",
+   "tier": "core",
+   "front": "Biodiversity",
+   "back": "The number of different species that live in an area."
+  },
+  {
+   "sub": "20.2",
+   "tier": "core",
+   "front": "Three reasons for habitat destruction",
+   "back": "Land for housing, crops and livestock; extraction of natural resources; freshwater and marine pollution."
+  },
+  {
+   "sub": "20.2",
+   "tier": "core",
+   "front": "How altering food webs harms habitats",
+   "back": "Removing or adding a species changes food and predators for other species."
+  },
+  {
+   "sub": "20.2",
+   "tier": "core",
+   "front": "Five effects of deforestation",
+   "back": "Reduced biodiversity, extinction, loss of soil, flooding, more atmospheric CO₂."
+  },
+  {
+   "sub": "20.2",
+   "tier": "core",
+   "front": "Why deforestation causes loss of soil",
+   "back": "No roots to hold the soil, so it is washed or blown away."
+  },
+  {
+   "sub": "20.2",
+   "tier": "core",
+   "front": "Why deforestation causes flooding",
+   "back": "Less water taken up by roots, so more run-off into rivers."
+  },
+  {
+   "sub": "20.2",
+   "tier": "core",
+   "front": "Two reasons deforestation raises CO₂",
+   "back": "Less photosynthesis; burning or decay of trees releases CO₂."
+  },
+  {
+   "sub": "20.3",
+   "tier": "core",
+   "front": "Effect of untreated sewage on dissolved oxygen",
+   "back": "Bacteria feeding on it respire aerobically and use up dissolved oxygen."
+  },
+  {
+   "sub": "20.3",
+   "tier": "core",
+   "front": "Danger of untreated sewage to humans",
+   "back": "Contains pathogens, e.g. cholera bacteria."
+  },
+  {
+   "sub": "20.3",
+   "tier": "core",
+   "front": "Non-biodegradable",
+   "back": "Cannot be broken down by decomposers, so persists."
+  },
+  {
+   "sub": "20.3",
+   "tier": "core",
+   "front": "Effects of plastics on sea animals",
+   "back": "Entanglement and drowning; swallowed plastic blocks the gut so they starve."
+  },
+  {
+   "sub": "20.3",
+   "tier": "core",
+   "front": "Effects of plastics on land",
+   "back": "Fill landfill, trap or are eaten by animals, toxins leach into soil."
+  },
+  {
+   "sub": "20.3",
+   "tier": "core",
+   "front": "Sources of carbon dioxide pollution",
+   "back": "Combustion of fossil fuels; deforestation."
+  },
+  {
+   "sub": "20.3",
+   "tier": "core",
+   "front": "Sources of methane",
+   "back": "Cattle, rice paddy fields, landfill sites."
+  },
+  {
+   "sub": "20.3",
+   "tier": "core",
+   "front": "Enhanced greenhouse effect",
+   "back": "Extra heat trapped by increased greenhouse gases from human activity, raising Earth's temperature."
+  },
+  {
+   "sub": "20.3",
+   "tier": "core",
+   "front": "What greenhouse gases do to infrared radiation",
+   "back": "Absorb it and re-emit it, trapping heat in the atmosphere."
+  },
+  {
+   "sub": "20.3",
+   "tier": "core",
+   "front": "Effects of climate change",
+   "back": "Melting ice, rising sea levels, extreme weather, species move or become extinct."
+  },
+  {
+   "sub": "20.3",
+   "tier": "supplement",
+   "front": "Eutrophication: first two steps",
+   "back": "More nitrate and other ions; increased growth of producers."
+  },
+  {
+   "sub": "20.3",
+   "tier": "supplement",
+   "front": "Eutrophication: what uses up the oxygen",
+   "back": "Aerobic respiration by decomposers feeding on dead producers."
+  },
+  {
+   "sub": "20.3",
+   "tier": "supplement",
+   "front": "Eutrophication: final step",
+   "back": "Death of organisms requiring dissolved oxygen, such as fish."
+  },
+  {
+   "sub": "20.3",
+   "tier": "supplement",
+   "front": "Why plants below an algal bloom die",
+   "back": "The algae block light, so they cannot photosynthesise."
+  },
+  {
+   "sub": "20.4",
+   "tier": "core",
+   "front": "Sustainable resource",
+   "back": "One produced as rapidly as it is removed from the environment, so it does not run out."
+  },
+  {
+   "sub": "20.4",
+   "tier": "core",
+   "front": "Two resources that can be managed sustainably",
+   "back": "Forests and fish stocks."
+  },
+  {
+   "sub": "20.4",
+   "tier": "core",
+   "front": "Six causes of endangerment or extinction",
+   "back": "Climate change, habitat destruction, hunting, overharvesting, pollution, introduced species."
+  },
+  {
+   "sub": "20.4",
+   "tier": "core",
+   "front": "Four ways to conserve endangered species",
+   "back": "Monitoring and protecting species and habitats, education, captive breeding, seed banks."
+  },
+  {
+   "sub": "20.4",
+   "tier": "core",
+   "front": "Captive breeding programme",
+   "back": "Breeding an endangered species in zoos or centres to increase numbers and release it."
+  },
+  {
+   "sub": "20.4",
+   "tier": "core",
+   "front": "Seed bank",
+   "back": "Stores seeds cold and dry so plant species can be regrown if lost."
+  },
+  {
+   "sub": "20.4",
+   "tier": "supplement",
+   "front": "Four ways to conserve forests",
+   "back": "Education, protected areas, quotas, replanting."
+  },
+  {
+   "sub": "20.4",
+   "tier": "supplement",
+   "front": "Six ways to conserve fish stocks",
+   "back": "Education, closed seasons, protected areas, net type and mesh size, quotas, monitoring."
+  },
+  {
+   "sub": "20.4",
+   "tier": "supplement",
+   "front": "Closed season",
+   "back": "A period, usually the breeding season, when fishing is banned."
+  },
+  {
+   "sub": "20.4",
+   "tier": "supplement",
+   "front": "Why a larger net mesh conserves fish",
+   "back": "Young fish escape, grow and breed."
+  },
+  {
+   "sub": "20.4",
+   "tier": "supplement",
+   "front": "Fishing quota",
+   "back": "A limit on the mass or number of fish that may be caught."
+  },
+  {
+   "sub": "20.4",
+   "tier": "supplement",
+   "front": "Ecosystem functions conservation maintains",
+   "back": "Nutrient cycling and resource provision: food, drugs, fuel and genes."
+  },
+  {
+   "sub": "20.4",
+   "tier": "supplement",
+   "front": "Artificial insemination (AI)",
+   "back": "Sperm from a chosen male placed in a female's reproductive tract."
+  },
+  {
+   "sub": "20.4",
+   "tier": "supplement",
+   "front": "In vitro fertilisation (IVF)",
+   "back": "Eggs fertilised by sperm outside the body; embryos placed in a female."
+  },
+  {
+   "sub": "20.4",
+   "tier": "supplement",
+   "front": "Risk of a small population size",
+   "back": "Reduced genetic variation, so less able to adapt to disease or change."
+  }
+ ]
+}

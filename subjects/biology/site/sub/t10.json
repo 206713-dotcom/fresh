@@ -1,0 +1,1081 @@
+{
+ "topic": "t10",
+ "subtopics": [
+  {
+   "code": "10.1",
+   "title": "Diseases and immunity",
+   "from": [
+    "lesson-gis-y10-disease-intro",
+    "lesson-t10",
+    "lesson-t10-detail-defences",
+    "lesson-gis-y10-active-immunity",
+    "lesson-gis-y10-vaccination",
+    "lesson-t10-detail-immunity",
+    "lesson-gis-y10-cholera"
+   ],
+   "first": "Pathogens are disease-causing organisms that can pass from one host to another, directly or indirectly. The body keeps most of them out with skin, nose hairs, mucus and stomach acid, and white blood cells deal with those that get in; clean water, hygiene, waste disposal and sewage treatment stop them spreading. (Extended) Antibodies made by lymphocytes fit specific antigens, giving active immunity after infection or vaccination, while passive immunity is borrowed antibodies.",
+   "notes": [
+    "## Pathogens and transmissible diseases",
+    "!def Pathogen | A disease-causing organism.",
+    "!def Transmissible disease | A disease in which the pathogen can be passed from one host to another.",
+    "- Pathogens include bacteria (cholera), viruses (influenza, HIV), fungi (athlete's foot) and protoctists (malaria).",
+    "- Not all microorganisms are pathogens: many gut bacteria are harmless, and decomposers recycle nutrients.",
+    "- A disease not caused by a pathogen, such as scurvy (lack of vitamin C), cannot be passed on.",
+    "## How pathogens are transmitted",
+    "| Route | Direct or indirect | Example |",
+    "| Blood | Direct | HIV from a shared needle |",
+    "| Other body fluids | Direct | HIV during sexual intercourse |",
+    "| Contaminated surfaces | Indirect | Cold viruses on door handles |",
+    "| Contaminated food | Indirect | Salmonella bacteria |",
+    "| Animals | Indirect | Malaria carried by mosquitoes; houseflies carrying bacteria to food |",
+    "| Air | Indirect | Influenza in droplets from coughs and sneezes |",
+    "- **Direct** transmission: by direct contact, including through **blood** and other **body fluids**.",
+    "- **Indirect** transmission: from contaminated **surfaces**, **food**, **animals** and **air**.",
+    "## Body defences",
+    "| Defence | Type | How it protects |",
+    "| Skin | Mechanical barrier | A tough, continuous layer that blocks entry; clotting seals cuts |",
+    "| Hairs in the nose | Mechanical barrier | Filter larger particles and pathogens from the air |",
+    "| Mucus | Chemical barrier | Sticky; traps pathogens and dust in the nose and airways |",
+    "| Stomach acid | Chemical barrier | Hydrochloric acid kills pathogens in food and drink |",
+    "| White blood cells | Cells | Phagocytosis and antibody production |",
+    "!warn Skin does not kill pathogens; it is a barrier. Mucus traps; acid kills.",
+    "## Controlling the spread of disease",
+    "Each measure works by breaking a route of transmission.",
+    "| Measure | Why it is important |",
+    "| Clean water supply | Treated water is free of pathogens from faeces, such as the cholera bacterium |",
+    "| Hygienic food preparation | Washing hands and surfaces, cooking food thoroughly, keeping raw and cooked food apart and refrigerating food stop pathogens reaching or growing in food |",
+    "| Good personal hygiene | Washing hands with soap after using the toilet and before handling food removes pathogens before they are passed on |",
+    "| Waste disposal | Rotting rubbish attracts flies and rats that carry pathogens; collecting and disposing of it removes breeding sites |",
+    "| Sewage treatment | Removes pathogens from human waste before water is released, so faeces do not contaminate rivers, wells and drinking water (details of the stages are not required) |",
+    "- Refrigeration slows the reproduction of bacteria but does not kill them; thorough cooking kills most bacteria.",
+    "- Bacteria in warm food can double every 20 minutes or so: 100 bacteria become 6400 in 2 hours (six doublings).",
+    "!exam In a scenario, first identify the route (water, food, air, contact), then give a measure that blocks that route.",
+    "## Antigens and antibodies [Extended]",
+    "- Each pathogen has its own **antigens**, which have **specific shapes**. Antigens are usually on the pathogen's surface.",
+    "!def Antibodies | Proteins that bind to antigens, leading to direct destruction of pathogens or marking of pathogens for destruction by phagocytes.",
+    "- Antibodies are made by **lymphocytes**.",
+    "- **Specific antibodies have complementary shapes which fit specific antigens**, like a key in a lock. Each type of antibody fits only one antigen.",
+    "- So immunity to one pathogen (measles) gives no protection against a different one (chickenpox).",
+    "- Phagocytes engulf and digest pathogens marked by antibodies; phagocytes do not make antibodies.",
+    "!warn Antibodies are not antibiotics. Antibodies are proteins made by lymphocytes; antibiotics are drugs that kill bacteria.",
+    "## Active immunity [Extended]",
+    "!def Active immunity | Defence against a pathogen by antibody production in the body.",
+    "- Active immunity is gained **after an infection by a pathogen** or **by vaccination**.",
+    "- The person's own lymphocytes make antibodies and **memory cells**.",
+    "- It develops slowly, but is **long-term**.",
+    "### First and second responses",
+    "| Feature | First (primary) response | Second (secondary) response |",
+    "| Delay before antibodies appear | Several days | Much shorter |",
+    "| Peak antibody concentration | Lower | Much higher |",
+    "| How long antibodies stay high | Short time | Longer |",
+    "| Symptoms | Often develop | Usually none: pathogen destroyed first |",
+    "- Memory cells made in the first response let antibodies be made **faster** and in **larger amounts** if the same pathogen enters again.",
+    "## Vaccination [Extended]",
+    "- **Weakened pathogens or their antigens** are put into the body.",
+    "- The antigens stimulate an **immune response** by **lymphocytes**, which produce **antibodies**.",
+    "- **Memory cells** are produced that give **long-term immunity**.",
+    "- Later, if the real pathogen enters, memory cells give a fast, large secondary response, destroying it before it causes disease.",
+    "- Booster doses increase the number of memory cells and the level of antibodies.",
+    "!warn A vaccine contains antigens, not antibodies. The person makes their own antibodies.",
+    "### Vaccination and the spread of disease",
+    "- When a large proportion of a population is vaccinated, fewer people are **susceptible**, so an infected person is unlikely to pass the pathogen on: the chain of transmission is broken.",
+    "- This also protects people who cannot be vaccinated, such as very young babies.",
+    "- Vaccination programmes can greatly reduce cases; a worldwide programme led to the eradication of smallpox (declared 1980).",
+    "## Passive immunity [Extended]",
+    "!def Passive immunity | A short-term defence against a pathogen by antibodies acquired from another individual, including across the placenta and in breast milk.",
+    "- Antibodies can also be given by injection, for example antivenom.",
+    "- **Memory cells are not produced** in passive immunity, and the antibodies are gradually broken down, so protection is **short-term**.",
+    "- Protection is immediate, because the antibodies are ready-made.",
+    "### Breast-feeding",
+    "- A newborn baby's immune system is not yet fully developed and it has met few pathogens, so it makes few antibodies of its own.",
+    "- Antibodies in **breast milk** (and those that crossed the placenta) protect the baby against pathogens the mother has met, while its own immune system develops.",
+    "| Feature | Active immunity | Passive immunity |",
+    "| Antibodies made by | The person's own lymphocytes | Another individual |",
+    "| How gained | Infection or vaccination | Placenta, breast milk, injection |",
+    "| Memory cells | Produced | Not produced |",
+    "| Speed | Develops slowly | Immediate |",
+    "| Duration | Long-term | Short-term |",
+    "## Cholera [Extended]",
+    "- Cholera is a disease caused by a **bacterium** (Vibrio cholerae) which is transmitted in **contaminated water** (water containing faeces from infected people).",
+    "- The bacterium produces a **toxin**.",
+    "- The toxin causes **secretion of chloride ions** into the **small intestine**.",
+    "- This lowers the water potential of the gut contents, so water moves **out of the blood** into the gut by **osmosis**.",
+    "- The result is **diarrhoea**, **dehydration** and **loss of ions from the blood**; untreated, it can be fatal.",
+    "- Treatment: **oral rehydration therapy**, a drink of water, salts and glucose, replaces the water and ions lost.",
+    "- Prevention: sewage treatment, a clean (treated, boiled or chlorinated) water supply and hand washing break the cycle of transmission.",
+    "!warn Water moves from the blood into the gut, not into the blood; chloride ions are secreted into the small intestine, not absorbed."
+   ],
+   "watch": [
+    "Saying antibodies are cells, or that they 'remember' a pathogen. Antibodies are proteins; memory cells give long-term immunity.",
+    "Saying vaccines contain antibodies. They contain weakened pathogens or antigens.",
+    "Saying passive immunity is long-term. No memory cells are made, so it is short-term.",
+    "Saying skin kills pathogens. Skin is a barrier; stomach acid kills.",
+    "In cholera, saying water is absorbed into the blood. Water leaves the blood into the small intestine by osmosis."
+   ],
+   "marks": [
+    [
+     "Describe a pathogen",
+     "a **disease-causing organism**"
+    ],
+    [
+     "Describe a transmissible disease",
+     "disease in which the **pathogen** can be **passed from one host to another**"
+    ],
+    [
+     "Ways pathogens are transmitted",
+     "**direct contact** / through **blood** or **body fluids** ; **indirectly** from contaminated **surfaces** / **food** / **animals** / **air**"
+    ],
+    [
+     "Body defences",
+     "**skin** is a **barrier** ; **hairs in nose** filter ; **mucus traps** pathogens ; **stomach acid kills** pathogens ; **white blood cells** (phagocytosis / antibodies)"
+    ],
+    [
+     "Importance of clean water, sewage treatment and waste disposal",
+     "**removes / kills pathogens** (e.g. from **faeces**) ; stops **contamination** of drinking water ; fewer **flies / rats** carrying pathogens"
+    ],
+    [
+     "Importance of hygienic food preparation and personal hygiene",
+     "**wash hands** / surfaces removes pathogens ; **cook thoroughly** kills bacteria ; **refrigerate** slows reproduction ; separate **raw and cooked** food"
+    ],
+    [
+     "Describe antibodies [Extended]",
+     "**proteins** ; **bind to antigens** ; **direct destruction** of pathogens / **mark** pathogens for **phagocytes**"
+    ],
+    [
+     "Antigens and antibodies fit [Extended]",
+     "each pathogen has its own **antigens** with **specific shapes** ; antibodies have **complementary shapes** that fit **specific antigens**"
+    ],
+    [
+     "Active immunity [Extended]",
+     "defence by **antibody production in the body** ; gained after **infection** or by **vaccination** ; **memory cells** ; long-term"
+    ],
+    [
+     "Outline vaccination [Extended]",
+     "**weakened pathogens / antigens** put into body ; **lymphocytes** produce **antibodies** ; **memory cells** give **long-term immunity**"
+    ],
+    [
+     "Passive immunity and breast-feeding [Extended]",
+     "**antibodies from another individual** ; **placenta** / **breast milk** ; **short-term** ; **no memory cells** ; infant's own immune system **not developed**"
+    ],
+    [
+     "How cholera causes diarrhoea [Extended]",
+     "**bacterium** in **contaminated water** ; **toxin** ; **chloride ions secreted** into **small intestine** ; water moves into gut by **osmosis** ; **diarrhoea**, **dehydration**, **loss of ions** from blood"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "e-t10-01",
+   "tier": "core",
+   "subs": [
+    "10.1"
+   ],
+   "intro": "Influenza is a transmissible disease caused by a virus. It is spread in droplets when infected people cough and sneeze.",
+   "figs": [
+    {
+     "id": "Fig. 1.1",
+     "kind": "art",
+     "key": "cs-B10.1",
+     "letters": {},
+     "caption": "Fig. 1.1 shows some of the ways the body keeps pathogens out."
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)(i)",
+     "stem": "Describe what is meant by a pathogen.",
+     "max": 1,
+     "rubric": [
+      "disease-causing organism ;"
+     ],
+     "explanation": "A pathogen is a disease-causing organism."
+    },
+    {
+     "label": "(a)(ii)",
+     "stem": "Describe what is meant by a transmissible disease.",
+     "max": 1,
+     "rubric": [
+      "disease in which the pathogen can be passed from one host to another ;"
+     ],
+     "explanation": "A transmissible disease is one in which the pathogen can be passed from one host to another."
+    },
+    {
+     "label": "(b)",
+     "type": "mcq",
+     "stem": "Which is an example of direct transmission of a pathogen?",
+     "options": [
+      "eating food that has been touched by a housefly",
+      "touching a door handle used by an infected person",
+      "receiving blood from an infected person through a shared needle",
+      "breathing in droplets in the air"
+     ],
+     "correct": 2,
+     "max": 1,
+     "explanation": "Direct transmission is by direct contact, including through blood and other body fluids. The others are indirect: animals, surfaces and air."
+    },
+    {
+     "label": "(c)",
+     "fig": "Fig. 1.1",
+     "stem": "Describe how the nose and the stomach help to stop pathogens causing infection.",
+     "max": 3,
+     "rubric": [
+      "hairs in the nose filter / trap particles / pathogens ;",
+      "mucus traps pathogens ;",
+      "stomach acid / hydrochloric acid kills pathogens (in food or drink) ;"
+     ],
+     "explanation": "Hairs in the nose filter pathogens and particles from the air, and sticky mucus traps them. Hydrochloric acid in the stomach kills pathogens swallowed in food and drink."
+    },
+    {
+     "label": "(d)",
+     "stem": "Explain why the skin is described as a barrier and not as a defence that kills pathogens.",
+     "max": 2,
+     "rubric": [
+      "skin is a continuous / tough layer ;",
+      "stops pathogens entering / blocks entry ;",
+      "does not kill them / they stay outside ;",
+      "max 2"
+     ],
+     "explanation": "Skin is a tough, continuous layer that blocks pathogens from entering the body. It does not kill them; it simply keeps them out."
+    },
+    {
+     "label": "(e)",
+     "stem": "A school has an outbreak of influenza. Suggest two measures that would reduce the spread of influenza in the school, and explain how each works.",
+     "max": 4,
+     "rubric": [
+      "cover mouth / nose when coughing / sneezing (with tissue) ;",
+      "fewer droplets released into air ;",
+      "wash hands (with soap) ;",
+      "removes viruses picked up from surfaces / hands ;",
+      "ill pupils stay at home ;",
+      "fewer contacts with uninfected people ;",
+      "clean surfaces / door handles ;",
+      "max 4: measure + matching explanation"
+     ],
+     "explanation": "Covering coughs and sneezes with a tissue reduces the droplets released into the air. Washing hands with soap removes viruses picked up from surfaces before they reach the mouth or nose. (Also: ill pupils staying at home reduces contact.)"
+    }
+   ]
+  },
+  {
+   "id": "e-t10-02",
+   "tier": "core",
+   "subs": [
+    "10.1"
+   ],
+   "intro": "A cooked rice dish was left at room temperature. A food scientist estimated the number of bacteria in 1 g of the rice every hour.",
+   "figs": [
+    {
+     "id": "Table 2.1",
+     "kind": "table",
+     "caption": "Table 2.1 shows the results.",
+     "headers": [
+      "Time / hours",
+      "Number of bacteria per g"
+     ],
+     "rows": [
+      [
+       "0",
+       "200"
+      ],
+      [
+       "1",
+       "1 600"
+      ],
+      [
+       "2",
+       "12 800"
+      ],
+      [
+       "3",
+       "102 400"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Table 2.1",
+     "stem": "Calculate how many times the number of bacteria increased in each hour.",
+     "max": 1,
+     "rubric": [
+      "× 8 / eight times ;"
+     ],
+     "explanation": "1600 ÷ 200 = 8; each hour the number increases eight times."
+    },
+    {
+     "label": "(b)",
+     "stem": "Predict the number of bacteria per g after 4 hours if the pattern continues.",
+     "max": 1,
+     "rubric": [
+      "819 200 ;"
+     ],
+     "explanation": "102 400 × 8 = 819 200 bacteria per g."
+    },
+    {
+     "label": "(c)",
+     "stem": "Explain how storing the rice in a refrigerator, and then reheating it thoroughly, would make it safer to eat.",
+     "max": 3,
+     "rubric": [
+      "refrigerator / low temperature slows reproduction (of bacteria) ;",
+      "does not kill bacteria ;",
+      "reheating / cooking thoroughly kills bacteria / pathogens ;",
+      "max 3"
+     ],
+     "explanation": "Keeping the rice cold slows the reproduction of the bacteria, although it does not kill them. Reheating it thoroughly, so the centre is hot, kills most of the bacteria."
+    },
+    {
+     "label": "(d)",
+     "stem": "Explain the importance of good personal hygiene for people who prepare food.",
+     "max": 2,
+     "rubric": [
+      "washing hands (with soap) ;",
+      "after using toilet / before handling food ;",
+      "removes pathogens / stops pathogens getting into food ;",
+      "max 2"
+     ],
+     "explanation": "Washing hands with soap after using the toilet and before handling food removes pathogens, so they are not transferred into the food."
+    },
+    {
+     "label": "(e)",
+     "stem": "Explain why a town's waste disposal service helps to control the spread of disease.",
+     "max": 2,
+     "rubric": [
+      "rotting waste attracts flies / rats ;",
+      "which carry pathogens (to food / people) ;",
+      "removal reduces breeding sites / numbers of animals ;",
+      "max 2"
+     ],
+     "explanation": "Rotting rubbish attracts flies and rats, which can carry pathogens to food and people. Removing the waste reduces the numbers of these animals."
+    }
+   ]
+  },
+  {
+   "id": "e-t10-03",
+   "tier": "supplement",
+   "subs": [
+    "10.1"
+   ],
+   "intro": "White blood cells defend the body against pathogens.",
+   "figs": [
+    {
+     "id": "Fig. 3.1",
+     "kind": "art",
+     "key": "t10-antibodies",
+     "letters": {
+      "A": "lymphocyte",
+      "B": "antibody",
+      "C": "antigen"
+     },
+     "caption": "Fig. 3.1 shows a white blood cell, the molecules it makes and a pathogen."
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Fig. 3.1",
+     "stem": "Identify A, B and C on Fig. 3.1.",
+     "max": 3,
+     "rubric": [
+      "A lymphocyte ;",
+      "B antibody ;",
+      "C antigen ;"
+     ],
+     "explanation": "A is a lymphocyte, B an antibody and C an antigen."
+    },
+    {
+     "label": "(b)",
+     "stem": "Describe antibodies and how they help to destroy pathogens.",
+     "max": 3,
+     "rubric": [
+      "proteins ;",
+      "bind to antigens ;",
+      "(lead to) direct destruction of pathogens ;",
+      "mark pathogens for destruction by phagocytes ;",
+      "max 3"
+     ],
+     "explanation": "Antibodies are proteins that bind to antigens on a pathogen. This leads to the direct destruction of the pathogen, or marks it so that phagocytes recognise it and destroy it."
+    },
+    {
+     "label": "(c)",
+     "stem": "A person who is immune to measles is not immune to chickenpox. Explain why.",
+     "max": 3,
+     "rubric": [
+      "antigens on the two viruses / pathogens have different shapes ;",
+      "antibodies are specific ;",
+      "antibody has a complementary shape to only one antigen ;",
+      "measles antibodies / memory cells do not fit chickenpox antigens ;",
+      "max 3"
+     ],
+     "explanation": "Each pathogen has its own antigens with specific shapes. An antibody has a complementary shape that fits only one antigen, so antibodies (and memory cells) against measles do not fit chickenpox antigens."
+    },
+    {
+     "label": "(d)",
+     "stem": "Describe active immunity and state two ways it can be gained.",
+     "max": 3,
+     "rubric": [
+      "defence against a pathogen by antibody production in the body ;",
+      "after infection (by the pathogen) ;",
+      "by vaccination ;"
+     ],
+     "explanation": "Active immunity is defence against a pathogen by antibody production in the body. It is gained after an infection by the pathogen or by vaccination."
+    },
+    {
+     "label": "(e)",
+     "type": "mcq",
+     "stem": "Which cell engulfs pathogens marked by antibodies?",
+     "options": [
+      "lymphocyte",
+      "phagocyte",
+      "red blood cell",
+      "memory cell"
+     ],
+     "correct": 1,
+     "max": 1,
+     "explanation": "Phagocytes engulf and digest pathogens by phagocytosis."
+    }
+   ]
+  },
+  {
+   "id": "e-t10-04",
+   "tier": "supplement",
+   "subs": [
+    "10.1"
+   ],
+   "intro": "A girl was given a first dose of a vaccine on day 0 and a booster dose of the same vaccine on day 40. The concentration of the matching antibody in her blood was measured.",
+   "figs": [
+    {
+     "id": "Fig. 4.1",
+     "kind": "graph",
+     "type": "line",
+     "caption": "Fig. 4.1 shows the results.",
+     "x": {
+      "label": "Time / days",
+      "min": 0,
+      "max": 70,
+      "step": 10
+     },
+     "y": {
+      "label": "Antibody concentration / arbitrary units",
+      "min": 0,
+      "max": 100,
+      "step": 10
+     },
+     "series": [
+      {
+       "name": "Antibody",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         5,
+         2
+        ],
+        [
+         10,
+         10
+        ],
+        [
+         15,
+         18
+        ],
+        [
+         20,
+         16
+        ],
+        [
+         30,
+         8
+        ],
+        [
+         40,
+         5
+        ],
+        [
+         43,
+         40
+        ],
+        [
+         46,
+         80
+        ],
+        [
+         50,
+         90
+        ],
+        [
+         60,
+         82
+        ],
+        [
+         70,
+         74
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Outline the process of vaccination.",
+     "max": 3,
+     "rubric": [
+      "weakened pathogens / antigens put into the body ;",
+      "antigens stimulate an immune response by lymphocytes ;",
+      "lymphocytes produce antibodies ;",
+      "memory cells produced (giving long-term immunity) ;",
+      "max 3"
+     ],
+     "explanation": "Weakened pathogens or their antigens are put into the body. The antigens stimulate an immune response by lymphocytes, which produce antibodies, and memory cells are produced that give long-term immunity."
+    },
+    {
+     "label": "(b)",
+     "fig": "Fig. 4.1",
+     "stem": "Compare the response to the booster dose with the response to the first dose. Use data from Fig. 4.1.",
+     "max": 3,
+     "rubric": [
+      "booster: antibodies produced faster / shorter delay ;",
+      "booster: higher peak / 90 units compared with 18 units ;",
+      "booster: stays high for longer / 74 units at day 70 ;",
+      "max 3"
+     ],
+     "explanation": "After the booster, antibodies were made much faster (80 units within 6 days compared with a slow rise over 15 days), reached a much higher peak (90 units compared with 18 units) and stayed high for longer (74 units at day 70, whereas after the first dose they fell to 5 units by day 40)."
+    },
+    {
+     "label": "(c)",
+     "stem": "Explain the difference in the response to the booster dose.",
+     "max": 2,
+     "rubric": [
+      "memory cells produced after first dose ;",
+      "recognise antigen / allow faster, larger antibody production ;"
+     ],
+     "explanation": "The first dose produced memory cells. When the booster's antigens entered, these memory cells allowed antibodies to be produced faster and in larger amounts."
+    },
+    {
+     "label": "(d)",
+     "stem": "A student says the vaccine contains antibodies. Explain why this is wrong.",
+     "max": 2,
+     "rubric": [
+      "vaccine contains (weakened) pathogens / antigens ;",
+      "the person's own lymphocytes make the antibodies ;"
+     ],
+     "explanation": "The vaccine contains weakened pathogens or their antigens, not antibodies; the girl's own lymphocytes made the antibodies in response."
+    },
+    {
+     "label": "(e)",
+     "stem": "Explain the role of vaccination in controlling the spread of a disease in a population.",
+     "max": 3,
+     "rubric": [
+      "many / most people vaccinated so immune ;",
+      "fewer susceptible people / hosts ;",
+      "pathogen less likely to be passed on / chain of transmission broken ;",
+      "protects people who cannot be vaccinated ;",
+      "max 3"
+     ],
+     "explanation": "When most of a population is vaccinated, few people are susceptible. An infected person is unlikely to meet someone the pathogen can infect, so the chain of transmission is broken. This also protects those who cannot be vaccinated."
+    }
+   ]
+  },
+  {
+   "id": "e-t10-05",
+   "tier": "supplement",
+   "subs": [
+    "10.1"
+   ],
+   "intro": "A newborn baby has antibodies in its blood that crossed the placenta from its mother. The baby is breast-fed. Doctors measured the concentration of antibodies from the mother and antibodies made by the baby itself during the baby's first year.",
+   "figs": [
+    {
+     "id": "Fig. 5.1",
+     "kind": "graph",
+     "type": "line",
+     "caption": "Fig. 5.1 shows the results.",
+     "x": {
+      "label": "Age of baby / months",
+      "min": 0,
+      "max": 12,
+      "step": 2
+     },
+     "y": {
+      "label": "Antibody concentration / % of adult level",
+      "min": 0,
+      "max": 100,
+      "step": 10
+     },
+     "series": [
+      {
+       "name": "Antibodies from mother",
+       "points": [
+        [
+         0,
+         90
+        ],
+        [
+         2,
+         55
+        ],
+        [
+         4,
+         30
+        ],
+        [
+         6,
+         15
+        ],
+        [
+         8,
+         6
+        ],
+        [
+         10,
+         2
+        ],
+        [
+         12,
+         0
+        ]
+       ]
+      },
+      {
+       "name": "Antibodies made by baby",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         2,
+         8
+        ],
+        [
+         4,
+         18
+        ],
+        [
+         6,
+         30
+        ],
+        [
+         8,
+         42
+        ],
+        [
+         10,
+         52
+        ],
+        [
+         12,
+         60
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Explain what is meant by passive immunity.",
+     "max": 2,
+     "rubric": [
+      "short-term defence against a pathogen ;",
+      "by antibodies acquired from another individual ;"
+     ],
+     "explanation": "Passive immunity is a short-term defence against a pathogen by antibodies acquired from another individual, such as the mother."
+    },
+    {
+     "label": "(b)",
+     "fig": "Fig. 5.1",
+     "stem": "Use Fig. 5.1 to describe what happens to the antibodies from the mother, and explain why.",
+     "max": 3,
+     "rubric": [
+      "decrease / fall from 90% to 0% by 12 months ;",
+      "antibodies broken down ;",
+      "no memory cells produced (in passive immunity) ;",
+      "so no more antibodies made / protection short-term ;",
+      "max 3"
+     ],
+     "explanation": "The mother's antibodies fall from 90% of adult level at birth to 0% by 12 months. They are gradually broken down, and because passive immunity produces no memory cells, no new ones can be made."
+    },
+    {
+     "label": "(c)",
+     "stem": "State the age at which the concentration of antibodies made by the baby first becomes greater than that of antibodies from the mother.",
+     "max": 1,
+     "rubric": [
+      "5 months ; A between 4 and 6 months"
+     ],
+     "explanation": "At about 5 months: at 4 months the mother's antibodies (30%) are still higher than the baby's (18%), but by 6 months the baby's (30%) are higher than the mother's (15%)."
+    },
+    {
+     "label": "(d)",
+     "stem": "Explain the importance of breast-feeding for the development of passive immunity in infants.",
+     "max": 3,
+     "rubric": [
+      "breast milk contains antibodies ;",
+      "baby's immune system not fully developed / makes few antibodies ;",
+      "protects against pathogens (the mother has met) ;",
+      "until baby makes its own antibodies ;",
+      "max 3"
+     ],
+     "explanation": "Breast milk contains antibodies from the mother. A young baby's immune system is not fully developed, so it makes few antibodies of its own. Antibodies in milk protect it against pathogens until its own immune system can make enough."
+    },
+    {
+     "label": "(e)",
+     "stem": "Give two differences between passive immunity and active immunity.",
+     "max": 2,
+     "rubric": [
+      "passive: antibodies from another individual, active: own lymphocytes make antibodies ;",
+      "passive: no memory cells, active: memory cells ;",
+      "passive: short-term, active: long-term ;",
+      "passive: immediate, active: develops slowly ;",
+      "max 2"
+     ],
+     "explanation": "In passive immunity the antibodies come from another individual and no memory cells are made, so it is short-term; in active immunity the body's own lymphocytes make antibodies and memory cells, giving long-term protection."
+    }
+   ]
+  },
+  {
+   "id": "e-t10-06",
+   "tier": "supplement",
+   "subs": [
+    "10.1"
+   ],
+   "intro": "After a flood, many people in a town developed cholera.",
+   "figs": [
+    {
+     "id": "Fig. 6.1",
+     "kind": "art",
+     "key": "t10-cholera",
+     "letters": {
+      "A": "cholera bacterium",
+      "B": "toxin"
+     },
+     "caption": "Fig. 6.1 shows how cholera affects the small intestine."
+    },
+    {
+     "id": "Table 6.1",
+     "kind": "table",
+     "caption": "Table 6.1 shows the number of cholera cases in the town.",
+     "headers": [
+      "Year",
+      "Number of cholera cases"
+     ],
+     "rows": [
+      [
+       "year of the flood",
+       "640"
+      ],
+      [
+       "one year later, after sewage works repaired",
+       "96"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Describe how cholera is transmitted.",
+     "max": 2,
+     "rubric": [
+      "(caused by) a bacterium ;",
+      "in contaminated water / water containing faeces ;"
+     ],
+     "explanation": "Cholera is caused by a bacterium transmitted in water contaminated with faeces from infected people."
+    },
+    {
+     "label": "(b)",
+     "fig": "Fig. 6.1",
+     "stem": "Explain how structure B, produced by A, causes diarrhoea and dehydration.",
+     "max": 4,
+     "rubric": [
+      "toxin causes secretion of chloride ions ;",
+      "into the small intestine ;",
+      "water moves (out of blood) into gut by osmosis ;",
+      "diarrhoea / watery faeces ;",
+      "loss of water and ions from the blood / dehydration ;",
+      "max 4"
+     ],
+     "explanation": "The bacterium produces a toxin. The toxin causes chloride ions to be secreted into the small intestine, which lowers the water potential of the gut contents, so water moves out of the blood into the gut by osmosis. This causes diarrhoea, dehydration and loss of ions from the blood."
+    },
+    {
+     "label": "(c)",
+     "stem": "Patients are given oral rehydration therapy, a drink of water containing salts and glucose. Suggest why salts are included.",
+     "max": 1,
+     "rubric": [
+      "replace ions / salts lost (in diarrhoea / from the blood) ;"
+     ],
+     "explanation": "Salts replace the ions lost from the blood in the diarrhoea; water alone would not."
+    },
+    {
+     "label": "(d)",
+     "fig": "Table 6.1",
+     "stem": "Calculate the percentage decrease in cholera cases shown in Table 6.1.",
+     "max": 2,
+     "rubric": [
+      "(640 − 96) ÷ 640 × 100 ;",
+      "85 (%) ;"
+     ],
+     "explanation": "(640 − 96) ÷ 640 × 100 = 544 ÷ 640 × 100 = 85%."
+    },
+    {
+     "label": "(e)",
+     "stem": "Explain why repairing the sewage works reduced the number of cases.",
+     "max": 2,
+     "rubric": [
+      "sewage treatment removes / kills bacteria (in faeces) ;",
+      "drinking water no longer contaminated ;",
+      "transmission route broken ;",
+      "max 2"
+     ],
+     "explanation": "Sewage treatment removes the cholera bacteria from human waste before the water is released, so drinking water is no longer contaminated and the route of transmission is broken."
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "sub": "10.1",
+   "tier": "core",
+   "front": "Pathogen",
+   "back": "A disease-causing organism"
+  },
+  {
+   "sub": "10.1",
+   "tier": "core",
+   "front": "Transmissible disease",
+   "back": "A disease in which the pathogen can be passed from one host to another"
+  },
+  {
+   "sub": "10.1",
+   "tier": "core",
+   "front": "Direct transmission",
+   "back": "By direct contact, including through blood and other body fluids"
+  },
+  {
+   "sub": "10.1",
+   "tier": "core",
+   "front": "Indirect transmission routes",
+   "back": "Contaminated surfaces, food, animals and air"
+  },
+  {
+   "sub": "10.1",
+   "tier": "core",
+   "front": "Example of transmission by an animal",
+   "back": "Mosquitoes carrying malaria; houseflies carrying bacteria to food"
+  },
+  {
+   "sub": "10.1",
+   "tier": "core",
+   "front": "Skin as a defence",
+   "back": "Tough, continuous barrier that blocks pathogens entering"
+  },
+  {
+   "sub": "10.1",
+   "tier": "core",
+   "front": "Hairs in the nose",
+   "back": "Filter particles and pathogens from the air"
+  },
+  {
+   "sub": "10.1",
+   "tier": "core",
+   "front": "Mucus as a defence",
+   "back": "Sticky; traps pathogens and dust"
+  },
+  {
+   "sub": "10.1",
+   "tier": "core",
+   "front": "Stomach acid as a defence",
+   "back": "Kills pathogens in food and drink"
+  },
+  {
+   "sub": "10.1",
+   "tier": "core",
+   "front": "White blood cells as a defence",
+   "back": "Phagocytosis and antibody production"
+  },
+  {
+   "sub": "10.1",
+   "tier": "core",
+   "front": "Why a clean water supply matters",
+   "back": "Drinking water free of pathogens from faeces, e.g. cholera"
+  },
+  {
+   "sub": "10.1",
+   "tier": "core",
+   "front": "Why sewage treatment matters",
+   "back": "Removes pathogens from human waste before water is released"
+  },
+  {
+   "sub": "10.1",
+   "tier": "core",
+   "front": "Why waste disposal matters",
+   "back": "Rubbish attracts flies and rats that carry pathogens"
+  },
+  {
+   "sub": "10.1",
+   "tier": "core",
+   "front": "Effect of refrigeration on bacteria",
+   "back": "Slows reproduction; does not kill them"
+  },
+  {
+   "sub": "10.1",
+   "tier": "core",
+   "front": "Effect of thorough cooking on bacteria",
+   "back": "Kills most bacteria"
+  },
+  {
+   "sub": "10.1",
+   "tier": "core",
+   "front": "When to wash hands to stop disease spreading",
+   "back": "After using the toilet and before handling food"
+  },
+  {
+   "sub": "10.1",
+   "tier": "core",
+   "front": "Why keep raw and cooked food apart?",
+   "back": "Stops pathogens transferring from raw food to food that is eaten"
+  },
+  {
+   "sub": "10.1",
+   "tier": "core",
+   "front": "Example of a non-transmissible disease",
+   "back": "Scurvy (lack of vitamin C)"
+  },
+  {
+   "sub": "10.1",
+   "tier": "supplement",
+   "front": "Antigen",
+   "back": "Molecule with a specific shape on a pathogen; each pathogen has its own"
+  },
+  {
+   "sub": "10.1",
+   "tier": "supplement",
+   "front": "Antibodies",
+   "back": "Proteins that bind to antigens, destroying pathogens or marking them for phagocytes"
+  },
+  {
+   "sub": "10.1",
+   "tier": "supplement",
+   "front": "Which cells make antibodies?",
+   "back": "Lymphocytes"
+  },
+  {
+   "sub": "10.1",
+   "tier": "supplement",
+   "front": "Antibody and antigen shapes",
+   "back": "Specific antibodies have complementary shapes that fit specific antigens"
+  },
+  {
+   "sub": "10.1",
+   "tier": "supplement",
+   "front": "Active immunity",
+   "back": "Defence against a pathogen by antibody production in the body"
+  },
+  {
+   "sub": "10.1",
+   "tier": "supplement",
+   "front": "Two ways to gain active immunity",
+   "back": "Infection by the pathogen, or vaccination"
+  },
+  {
+   "sub": "10.1",
+   "tier": "supplement",
+   "front": "Memory cells",
+   "back": "Lymphocytes that stay after a response and give long-term immunity"
+  },
+  {
+   "sub": "10.1",
+   "tier": "supplement",
+   "front": "Secondary response vs primary",
+   "back": "Faster, more antibodies, lasts longer; usually no symptoms"
+  },
+  {
+   "sub": "10.1",
+   "tier": "supplement",
+   "front": "What a vaccine contains",
+   "back": "Weakened pathogens or their antigens (not antibodies)"
+  },
+  {
+   "sub": "10.1",
+   "tier": "supplement",
+   "front": "Steps of vaccination",
+   "back": "Antigens in → lymphocytes make antibodies → memory cells give long-term immunity"
+  },
+  {
+   "sub": "10.1",
+   "tier": "supplement",
+   "front": "Why vaccinate most of a population?",
+   "back": "Few susceptible hosts, so the pathogen cannot spread; protects the unvaccinated"
+  },
+  {
+   "sub": "10.1",
+   "tier": "supplement",
+   "front": "Purpose of a booster dose",
+   "back": "More memory cells and higher antibody levels"
+  },
+  {
+   "sub": "10.1",
+   "tier": "supplement",
+   "front": "Passive immunity",
+   "back": "Short-term defence by antibodies acquired from another individual"
+  },
+  {
+   "sub": "10.1",
+   "tier": "supplement",
+   "front": "Two natural routes for passive immunity",
+   "back": "Across the placenta and in breast milk"
+  },
+  {
+   "sub": "10.1",
+   "tier": "supplement",
+   "front": "Memory cells in passive immunity?",
+   "back": "Not produced, so protection is short-term"
+  },
+  {
+   "sub": "10.1",
+   "tier": "supplement",
+   "front": "Why breast-feeding helps infants",
+   "back": "Milk antibodies protect while the baby's own immune system develops"
+  },
+  {
+   "sub": "10.1",
+   "tier": "supplement",
+   "front": "Antibodies vs antibiotics",
+   "back": "Antibodies: proteins made by lymphocytes. Antibiotics: drugs that kill bacteria"
+  },
+  {
+   "sub": "10.1",
+   "tier": "supplement",
+   "front": "Cause of cholera",
+   "back": "A bacterium transmitted in contaminated water"
+  },
+  {
+   "sub": "10.1",
+   "tier": "supplement",
+   "front": "Effect of cholera toxin",
+   "back": "Chloride ions secreted into the small intestine"
+  },
+  {
+   "sub": "10.1",
+   "tier": "supplement",
+   "front": "Why water enters the gut in cholera",
+   "back": "Osmosis: gut water potential lowered by chloride ions"
+  },
+  {
+   "sub": "10.1",
+   "tier": "supplement",
+   "front": "Results of cholera",
+   "back": "Diarrhoea, dehydration, loss of ions from the blood"
+  },
+  {
+   "sub": "10.1",
+   "tier": "supplement",
+   "front": "Oral rehydration therapy",
+   "back": "Drink of water, salts and glucose replacing what is lost"
+  }
+ ]
+}

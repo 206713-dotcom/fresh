@@ -1,0 +1,1072 @@
+{
+ "topic": "t04",
+ "subtopics": [
+  {
+   "code": "4.1",
+   "title": "Biological molecules",
+   "from": [
+    "lesson-t04-detail-molecules",
+    "lesson-gis-y9-big-molecules",
+    "lesson-t04-detail-food-tests",
+    "lesson-gis-y9-food-tests-1",
+    "lesson-gis-y9-food-tests-2",
+    "lesson-gis-y9-vitamin-c",
+    "lesson-gis-y9-practical-skills",
+    "lesson-t04-detail-dna",
+    "lesson-t04"
+   ],
+   "first": "Living things are built from a few kinds of large molecule: carbohydrates, fats and proteins, each made by joining smaller molecules together. Simple chemical tests show which of them a food contains. Extended students also learn the structure of DNA, the molecule that carries genetic information.",
+   "notes": [
+    "## Elements in biological molecules",
+    "| Molecule | Carbon (C) | Hydrogen (H) | Oxygen (O) | Nitrogen (N) |",
+    "| Carbohydrates | yes | yes | yes | no |",
+    "| Fats and oils | yes | yes | yes | no |",
+    "| Proteins | yes | yes | yes | yes (and some contain sulfur, S) |",
+    "!key Carbohydrates and fats contain C, H and O only. Proteins also contain N, and some contain S.",
+    "Nitrogen is the element that distinguishes proteins in a list. This is why plants need nitrate ions from the soil to make amino acids.",
+    "## Large molecules from smaller molecules",
+    "Large molecules are made by joining many smaller molecules together. Digestion breaks them back down into these small units.",
+    "| Large molecule | Made from | Where found | Main role |",
+    "| Starch | glucose | plant cells, e.g. potato | energy store in plants |",
+    "| Glycogen | glucose | liver and muscle cells | energy store in animals |",
+    "| Cellulose | glucose | plant cell walls | strength and support |",
+    "| Proteins | amino acids | all cells | enzymes, antibodies, haemoglobin, structure |",
+    "| Fats and oils | fatty acids and glycerol | seeds, under the skin, membranes | energy store, insulation |",
+    "- Starch, glycogen and cellulose are all made from **glucose**; write 'glucose', not just 'sugar'.",
+    "- Proteins are chains of **amino acids** (about 20 kinds). The order of amino acids decides how the chain folds, and so the protein's shape and function.",
+    "- Fats and oils are made from **fatty acids and glycerol**: both must be named.",
+    "- Starch and glycogen are insoluble, so they store energy without affecting osmosis and stay where they are stored.",
+    "- Humans cannot digest cellulose; it passes through the gut as dietary fibre.",
+    "!warn Glycogen is stored in animals and starch in plants. Cellulose is not a store; it builds cell walls.",
+    "## The five food tests",
+    "| Nutrient | Reagent and method | Negative result | Positive result |",
+    "| Starch | add a few drops of iodine solution | stays orange-brown | blue-black |",
+    "| Reducing sugars | add Benedict's solution; heat in a water bath | stays blue | green, yellow, orange or brick-red |",
+    "| Protein | add biuret solution to a solution of the food | stays blue | purple (lilac) |",
+    "| Fats and oils | shake the food with ethanol, then pour into water | stays clear | cloudy white emulsion |",
+    "| Vitamin C | add the food solution drop by drop to blue DCPIP | stays blue | DCPIP decolourises (becomes colourless) |",
+    "!exam For full marks give the reagent, any heating step, and the colour change (starting and final colour). Back every conclusion with an observation.",
+    "## Iodine test for starch",
+    "- Add a few drops of iodine solution to the food, or drop it onto a cut surface such as a potato slice.",
+    "- Iodine solution is orange-brown. If starch is present it turns **blue-black**.",
+    "- Write 'blue-black', not just 'black'.",
+    "## Benedict's test for reducing sugars",
+    "- Add an equal volume of Benedict's solution (blue) to a solution of the food.",
+    "- **Heat** in a water bath (about 80 °C or boiling) for a few minutes. Without heating there is no colour change.",
+    "- Positive: blue → **green → yellow → orange → brick-red**, depending on how much reducing sugar is present.",
+    "- The colour is **semi-quantitative**: compare with standards made from glucose solutions of known concentration, tested with the same volumes, temperature and heating time.",
+    "- Glucose, fructose and maltose are reducing sugars. **Sucrose** is not, so a pure sucrose solution stays blue.",
+    "| Glucose concentration / % | Colour after heating |",
+    "| 0 | blue |",
+    "| 0.25 | green |",
+    "| 0.5 | yellow |",
+    "| 1 | orange |",
+    "| 2 | brick-red |",
+    "## Biuret test for protein",
+    "- Make a solution of the food (crush with water) and add biuret solution; shake and leave for a few minutes.",
+    "- Positive: blue → **purple** (lilac or violet). Negative: stays blue.",
+    "- The biuret test is **not** heated.",
+    "## Ethanol emulsion test for fats and oils",
+    "- Crush the food and shake it with **ethanol** in a dry test tube, so that any fat dissolves.",
+    "- Pour the ethanol into a test tube of **water**.",
+    "- Positive: a **cloudy white emulsion** forms. Negative: the liquid stays clear.",
+    "- Safety: ethanol is flammable, so keep it away from flames.",
+    "## DCPIP test for vitamin C",
+    "- Put a fixed volume (e.g. 1 cm³) of blue DCPIP solution in a test tube.",
+    "- Add the juice drop by drop from a syringe or pipette, shaking after each drop, until the blue colour disappears. Record the volume added.",
+    "- The **less juice needed** to decolourise the DCPIP, the **more vitamin C** it contains.",
+    "- Example: juice A needs 2.0 cm³ and juice B needs 5.0 cm³, so juice A has 5.0 ÷ 2.0 = 2.5 times the vitamin C concentration of juice B.",
+    "- Keep the same volume and concentration of DCPIP, the same shaking and the same end point (judged against a white tile). Vitamin C is destroyed by heating and by storage.",
+    "## Carrying out food tests fairly and safely",
+    "- Use the same volume of food sample and of reagent, and for Benedict's the same water-bath temperature and heating time.",
+    "- Test water as a **negative control** and a known sample as a positive control, so you can see the test works.",
+    "- Wear eye protection; heat Benedict's in a water bath, not a direct flame.",
+    "- Variables: the **independent** variable is what you change, the **dependent** variable is what you measure, and **control** variables are named things kept the same (e.g. 'volume of Benedict's solution', not 'same amounts').",
+    "- Tables: independent variable in the first column, units in the headings only. Repeat readings, leave out anomalous results and calculate a mean.",
+    "## DNA structure [Extended]",
+    "- A DNA molecule is made of **two strands coiled together** to form a **double helix**.",
+    "- Each strand contains chemicals called **bases**. There are four: A, T, C and G.",
+    "- **Bonds between pairs of bases** hold the two strands together.",
+    "- The bases always pair up in the same way: **A with T**, and **C with G**.",
+    "!key A pairs with T; C pairs with G. So in double-stranded DNA, %A = %T and %C = %G.",
+    "### Working with base pairing [Extended]",
+    "- To write the complementary strand, pair each base in turn: A C T G G A pairs with T G A C C T.",
+    "- If 24% of the bases in a DNA molecule are A, then 24% are T. The remaining 52% are split equally: C = 26% and G = 26%.",
+    "- If a molecule has 1000 bases and 300 are C, then 300 are G, leaving 400 shared equally: 200 A and 200 T.",
+    "- The order of bases carries the genetic information; a gene is a length of DNA that codes for a protein."
+   ],
+   "watch": [
+    "Only proteins contain nitrogen; carbohydrates and fats contain carbon, hydrogen and oxygen only.",
+    "Fats and oils are made from fatty acids and glycerol; name both.",
+    "Benedict's solution must be heated in a water bath; the biuret test is not heated.",
+    "Iodine turns blue-black (not just black); DCPIP becomes colourless (not white).",
+    "Sucrose is not a reducing sugar, so it gives a negative Benedict's test."
+   ],
+   "marks": [
+    [
+     "Elements in carbohydrates and fats",
+     "**carbon, hydrogen and oxygen** (C, H, O)"
+    ],
+    [
+     "Elements in proteins",
+     "**C, H, O** and **nitrogen** (N) ; some contain **sulfur**"
+    ],
+    [
+     "What starch, glycogen and cellulose are made from",
+     "**glucose**"
+    ],
+    [
+     "What proteins and fats are made from",
+     "proteins: **amino acids** ; fats and oils: **fatty acids and glycerol**"
+    ],
+    [
+     "Iodine test for starch",
+     "add **iodine solution** ; **orange-brown** to **blue-black**"
+    ],
+    [
+     "Benedict's test for reducing sugars",
+     "add **Benedict's solution** ; **heat** in a **water bath** ; **blue** to **brick-red** (via green, yellow, orange)"
+    ],
+    [
+     "Biuret test for protein",
+     "add **biuret** solution ; **blue** to **purple**"
+    ],
+    [
+     "Ethanol emulsion test for fats",
+     "shake with **ethanol** ; pour into **water** ; **cloudy white emulsion**"
+    ],
+    [
+     "DCPIP test for vitamin C",
+     "add juice **drop by drop** to DCPIP ; **blue** to **colourless** ; **less juice** needed = **more vitamin C**"
+    ],
+    [
+     "Control in a food test",
+     "test **water** instead of food / **negative control** ; same **volumes** of sample and reagent"
+    ],
+    [
+     "Structure of DNA [Extended]",
+     "**two strands** ; coiled into a **double helix** ; strands contain **bases** ; **bonds between pairs of bases** hold strands together"
+    ],
+    [
+     "Base pairing rule [Extended]",
+     "**A with T** ; **C with G**"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "e-t04-01",
+   "tier": "core",
+   "subs": [
+    "4.1"
+   ],
+   "intro": "Large biological molecules are built from smaller molecules joined together. Fig. 1.1 shows how some of these large molecules are built.",
+   "figs": [
+    {
+     "id": "Fig. 1.1",
+     "kind": "art",
+     "key": "t04-big-molecules",
+     "letters": {
+      "A": "glucose",
+      "B": "amino acids",
+      "C": "glycerol"
+     },
+     "caption": "Fig. 1.1 shows some small molecules, A, B and C, and the large molecules made from them."
+    },
+    {
+     "id": "Table 1.1",
+     "kind": "table",
+     "caption": "Table 1.1 shows the elements in three types of molecule. A tick (✓) shows the element is present.",
+     "headers": [
+      "Molecule",
+      "Carbon",
+      "Hydrogen",
+      "Oxygen",
+      "Nitrogen"
+     ],
+     "rows": [
+      [
+       "carbohydrate",
+       "✓",
+       "✓",
+       "✓",
+       ""
+      ],
+      [
+       "fat",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "protein",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Fig. 1.1",
+     "stem": "Identify the small molecules A, B and C.",
+     "max": 3,
+     "rubric": [
+      "A glucose ;",
+      "B amino acids ;",
+      "C glycerol ;"
+     ],
+     "explanation": "A is glucose, B is amino acids and C is glycerol."
+    },
+    {
+     "label": "(b)",
+     "stem": "Name three large molecules made from molecule A, and state one role of each.",
+     "max": 3,
+     "rubric": [
+      "starch, energy store in plants ;",
+      "glycogen, energy store in animals / liver / muscles ;",
+      "cellulose, (plant) cell walls / support ;"
+     ],
+     "explanation": "Starch is the energy store in plants; glycogen is the energy store in animals (in the liver and muscles); cellulose forms plant cell walls."
+    },
+    {
+     "label": "(c)",
+     "fig": "Table 1.1",
+     "stem": "Complete the rows for fat and protein in Table 1.1 by stating which elements are present in each.",
+     "max": 2,
+     "rubric": [
+      "fat: carbon, hydrogen and oxygen only ;",
+      "protein: carbon, hydrogen, oxygen and nitrogen ;"
+     ],
+     "explanation": "Fat contains carbon, hydrogen and oxygen only. Protein contains carbon, hydrogen, oxygen and nitrogen."
+    },
+    {
+     "label": "(d)",
+     "stem": "Crop plants grown in soil that lacks nitrate ions grow poorly. Use the information in Table 1.1 to suggest why.",
+     "max": 2,
+     "rubric": [
+      "proteins / amino acids contain nitrogen ;",
+      "nitrate is the source of nitrogen ;",
+      "cannot make (enough) protein for growth ;"
+     ],
+     "explanation": "Proteins and amino acids contain nitrogen, and plants get nitrogen from nitrate ions. Without nitrate they cannot make enough amino acids and proteins for growth."
+    },
+    {
+     "label": "(e)",
+     "type": "mcq",
+     "stem": "Which molecule is made from fatty acids and glycerol?",
+     "options": [
+      "cellulose",
+      "glycogen",
+      "oil",
+      "protein"
+     ],
+     "correct": 2,
+     "max": 1,
+     "explanation": "Fats and oils are made from fatty acids and glycerol."
+    }
+   ]
+  },
+  {
+   "id": "e-t04-02",
+   "tier": "core",
+   "subs": [
+    "4.1"
+   ],
+   "intro": "A student tested four foods, W, X, Y and Z, to find out which nutrients they contain. Table 2.1 shows her observations.",
+   "figs": [
+    {
+     "id": "Table 2.1",
+     "kind": "table",
+     "caption": "Table 2.1 shows the results of four food tests.",
+     "headers": [
+      "Food",
+      "Iodine solution",
+      "Benedict's solution (after heating)",
+      "Biuret solution",
+      "Ethanol emulsion test"
+     ],
+     "rows": [
+      [
+       "W",
+       "blue-black",
+       "blue",
+       "blue",
+       "clear"
+      ],
+      [
+       "X",
+       "orange-brown",
+       "brick-red",
+       "blue",
+       "clear"
+      ],
+      [
+       "Y",
+       "orange-brown",
+       "blue",
+       "purple",
+       "cloudy white"
+      ],
+      [
+       "Z",
+       "blue-black",
+       "green",
+       "purple",
+       "clear"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Table 2.1",
+     "stem": "State the nutrients present in foods X and Y.",
+     "max": 3,
+     "rubric": [
+      "X: reducing sugar ;",
+      "Y: protein ;",
+      "Y: fat / oil ;",
+      "R any extra nutrient stated"
+     ],
+     "explanation": "X contains reducing sugar only. Y contains protein and fat."
+    },
+    {
+     "label": "(b)",
+     "fig": "Table 2.1",
+     "stem": "Food Z gave a green colour with Benedict's solution. Compare the reducing sugar content of foods X and Z.",
+     "max": 1,
+     "rubric": [
+      "X contains more reducing sugar than Z / Z contains a little reducing sugar ;"
+     ],
+     "explanation": "Brick-red shows a higher concentration of reducing sugar than green, so X contains more reducing sugar than Z, which contains only a small amount."
+    },
+    {
+     "label": "(c)",
+     "stem": "Describe how the student carried out the Benedict's test.",
+     "max": 3,
+     "rubric": [
+      "make a solution of the food / crush with water ;",
+      "add (equal volume of) Benedict's solution ;",
+      "heat in a water bath / at about 80 °C ;",
+      "for a few minutes / observe colour ;"
+     ],
+     "explanation": "She crushed the food with water to make a solution, added an equal volume of Benedict's solution, and heated the tube in a water bath at about 80 °C for a few minutes before recording the colour."
+    },
+    {
+     "label": "(d)",
+     "stem": "Describe how the ethanol emulsion test is carried out, and state one safety precaution.",
+     "max": 3,
+     "rubric": [
+      "shake / mix food with ethanol ;",
+      "pour (ethanol) into water ;",
+      "cloudy white emulsion if fat present ;",
+      "keep ethanol away from flames / wear eye protection ;"
+     ],
+     "explanation": "The food is crushed and shaken with ethanol in a dry tube, then the ethanol is poured into a tube of water. A cloudy white emulsion shows fat is present. Ethanol is flammable, so it must be kept away from flames."
+    },
+    {
+     "label": "(e)",
+     "stem": "The student also tested water with each reagent. Explain why.",
+     "max": 1,
+     "rubric": [
+      "(negative) control to compare colours with / shows reagent alone does not change colour ;"
+     ],
+     "explanation": "Water is a negative control: it shows the colour of each reagent with no nutrient present, so changes in the food tests can be compared with it."
+    }
+   ]
+  },
+  {
+   "id": "e-t04-03",
+   "tier": "core",
+   "subs": [
+    "4.1"
+   ],
+   "intro": "A student made glucose solutions of known concentration and tested 2 cm³ of each with 2 cm³ of Benedict's solution in a water bath at 80 °C for 5 minutes. She then tested three sports drinks in the same way.",
+   "figs": [
+    {
+     "id": "Table 3.1",
+     "kind": "table",
+     "caption": "Table 3.1 shows the colours of the glucose standards and the drinks.",
+     "headers": [
+      "Solution",
+      "Glucose concentration / %",
+      "Colour after heating"
+     ],
+     "rows": [
+      [
+       "standard 1",
+       "0.0",
+       "blue"
+      ],
+      [
+       "standard 2",
+       "0.5",
+       "green"
+      ],
+      [
+       "standard 3",
+       "1.0",
+       "yellow"
+      ],
+      [
+       "standard 4",
+       "2.0",
+       "orange"
+      ],
+      [
+       "standard 5",
+       "4.0",
+       "brick-red"
+      ],
+      [
+       "drink P",
+       "",
+       "yellow"
+      ],
+      [
+       "drink Q",
+       "",
+       "brick-red"
+      ],
+      [
+       "drink R",
+       "",
+       "blue"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Table 3.1",
+     "stem": "Estimate the reducing sugar concentration of drink P.",
+     "max": 1,
+     "rubric": [
+      "about 1 % / between 0.5 and 2.0 % ;"
+     ],
+     "explanation": "Drink P gave the same yellow colour as the 1.0 % glucose standard, so its reducing sugar concentration is about 1 %."
+    },
+    {
+     "label": "(b)",
+     "stem": "Identify the independent variable and two control variables when the standards were tested.",
+     "max": 3,
+     "rubric": [
+      "independent: glucose concentration ;",
+      "volume of Benedict's solution / volume of glucose solution ;",
+      "temperature of water bath / heating time ;"
+     ],
+     "explanation": "The independent variable is the glucose concentration. Control variables include the volume of Benedict's solution, the volume of sample, the water-bath temperature (80 °C) and the heating time (5 minutes)."
+    },
+    {
+     "label": "(c)",
+     "fig": "Table 3.1",
+     "stem": "Drink R is labelled as containing sugar, but it stayed blue. Suggest why.",
+     "max": 2,
+     "rubric": [
+      "sugar is sucrose / non-reducing sugar ;",
+      "sucrose does not give a positive Benedict's test ;"
+     ],
+     "explanation": "Drink R probably contains sucrose, which is not a reducing sugar, so it does not change the colour of Benedict's solution."
+    },
+    {
+     "label": "(d)",
+     "stem": "Explain why this method only gives an estimate of the concentration of reducing sugar.",
+     "max": 2,
+     "rubric": [
+      "colour judged by eye / subjective ;",
+      "concentration could lie between two standards ;",
+      "standards are far apart / few standards ;"
+     ],
+     "explanation": "The colour is judged by eye, which is subjective, and a drink's concentration may lie anywhere between two standards, so the method is only semi-quantitative."
+    },
+    {
+     "label": "(e)",
+     "stem": "Suggest one improvement that would give a more precise estimate of the concentrations.",
+     "max": 1,
+     "rubric": [
+      "more standards / standards at smaller intervals ;",
+      "view against a white tile / same observer ;",
+      "use a colorimeter ;"
+     ],
+     "explanation": "Make more standards at smaller intervals of concentration, such as every 0.25 %, so the drinks can be matched more closely."
+    },
+    {
+     "label": "(f)",
+     "stem": "State the test the student could use to find out whether drink Q contains protein, and the result if protein is present.",
+     "max": 2,
+     "rubric": [
+      "biuret (test / solution) ;",
+      "blue to purple / lilac ;"
+     ],
+     "explanation": "Add biuret solution: the colour changes from blue to purple if protein is present."
+    }
+   ]
+  },
+  {
+   "id": "e-t04-04",
+   "tier": "core",
+   "subs": [
+    "4.1"
+   ],
+   "intro": "A student compared the vitamin C content of four fruit juices. She added each juice drop by drop to 1 cm³ of DCPIP solution until the blue colour disappeared, and repeated this three times for each juice.",
+   "figs": [
+    {
+     "id": "Table 4.1",
+     "kind": "table",
+     "caption": "Table 4.1 shows the volume of each juice needed to decolourise 1 cm³ of DCPIP.",
+     "headers": [
+      "Juice",
+      "Trial 1 / cm³",
+      "Trial 2 / cm³",
+      "Trial 3 / cm³",
+      "Mean / cm³"
+     ],
+     "rows": [
+      [
+       "orange",
+       "1.6",
+       "1.5",
+       "1.7",
+       "1.6"
+      ],
+      [
+       "apple",
+       "6.2",
+       "6.0",
+       "8.9",
+       ""
+      ],
+      [
+       "lemon",
+       "2.4",
+       "2.5",
+       "2.3",
+       "2.4"
+      ],
+      [
+       "grape",
+       "4.8",
+       "5.0",
+       "4.9",
+       "4.9"
+      ]
+     ]
+    },
+    {
+     "id": "Fig. 4.1",
+     "kind": "graph",
+     "type": "bar",
+     "caption": "Fig. 4.1 shows the mean volumes of three of the juices.",
+     "x": {
+      "label": "Juice",
+      "categories": [
+       "orange",
+       "lemon",
+       "grape"
+      ]
+     },
+     "y": {
+      "label": "Mean volume to decolourise DCPIP / cm³",
+      "min": 0,
+      "max": 6,
+      "step": 1
+     },
+     "series": [
+      {
+       "name": "Mean volume",
+       "points": [
+        [
+         0,
+         1.6
+        ],
+        [
+         1,
+         2.4
+        ],
+        [
+         2,
+         4.9
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Table 4.1",
+     "stem": "Identify the anomalous result for apple juice and calculate the mean of the remaining results.",
+     "max": 2,
+     "rubric": [
+      "8.9 (cm³) ;",
+      "(6.2 + 6.0) ÷ 2 = 6.1 (cm³) ;"
+     ],
+     "explanation": "8.9 cm³ is anomalous because it is much higher than the other two readings. The mean of the remaining results is (6.2 + 6.0) ÷ 2 = 6.1 cm³."
+    },
+    {
+     "label": "(b)",
+     "fig": "Fig. 4.1",
+     "stem": "State which juice contains the most vitamin C. Explain your answer.",
+     "max": 2,
+     "rubric": [
+      "orange ;",
+      "smallest volume needed to decolourise the DCPIP ;"
+     ],
+     "explanation": "Orange juice, because the smallest volume (1.6 cm³) was needed to decolourise the DCPIP, so it has the highest concentration of vitamin C."
+    },
+    {
+     "label": "(c)",
+     "fig": "Fig. 4.1",
+     "stem": "Calculate how many times more concentrated the vitamin C in lemon juice is than in grape juice. Give your answer to two significant figures.",
+     "max": 2,
+     "rubric": [
+      "4.9 ÷ 2.4 ;",
+      "2.0 (times) ;"
+     ],
+     "explanation": "Concentration is inversely related to the volume needed, so the ratio is 4.9 ÷ 2.4 = 2.04, which is 2.0 times to two significant figures."
+    },
+    {
+     "label": "(d)",
+     "stem": "State two variables that must be kept the same to make this a fair comparison.",
+     "max": 2,
+     "rubric": [
+      "volume of DCPIP ;",
+      "concentration of DCPIP ;",
+      "same end point / judged against a white tile ;",
+      "freshness / age of juice ;"
+     ],
+     "explanation": "The volume and the concentration of the DCPIP must be the same in every test (and the end point judged in the same way)."
+    },
+    {
+     "label": "(e)",
+     "stem": "The student boiled some orange juice for 10 minutes, cooled it and tested it again. Predict how the volume needed would change, and explain your prediction.",
+     "max": 2,
+     "rubric": [
+      "larger volume needed ;",
+      "vitamin C is destroyed by heating / less vitamin C remains ;"
+     ],
+     "explanation": "A larger volume of juice would be needed, because heating destroys vitamin C, so the boiled juice has a lower concentration of vitamin C."
+    }
+   ]
+  },
+  {
+   "id": "e-t04-05",
+   "tier": "supplement",
+   "subs": [
+    "4.1"
+   ],
+   "intro": "DNA is the molecule that carries genetic information. Fig. 5.1 shows part of a DNA molecule.",
+   "figs": [
+    {
+     "id": "Fig. 5.1",
+     "kind": "art",
+     "key": "t04-dna",
+     "letters": {
+      "A": "strand",
+      "B": "base"
+     },
+     "caption": "Fig. 5.1 shows the structure of DNA."
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Describe the structure of a DNA molecule.",
+     "max": 4,
+     "rubric": [
+      "two strands ;",
+      "coiled together / double helix ;",
+      "each strand contains bases ;",
+      "bonds between pairs of bases hold the strands together ;",
+      "A pairs with T and C pairs with G ;"
+     ],
+     "explanation": "DNA is made of two strands coiled together to form a double helix. Each strand contains chemicals called bases, and bonds between pairs of bases hold the strands together. The bases always pair the same way: A with T, and C with G."
+    },
+    {
+     "label": "(b)",
+     "stem": "One strand of a section of DNA has the base sequence G A T T C A G. State the sequence of bases on the other strand.",
+     "max": 2,
+     "rubric": [
+      "C T A A G T C ;;",
+      "one mark for four or more correct bases in order"
+     ],
+     "explanation": "Pairing each base in turn (G–C, A–T, T–A, T–A, C–G, A–T, G–C) gives C T A A G T C."
+    },
+    {
+     "label": "(c)",
+     "stem": "In a DNA molecule, 18% of the bases are T. Calculate the percentage of bases that are C. Show your working.",
+     "max": 3,
+     "rubric": [
+      "A = 18% (because A pairs with T) ;",
+      "C + G = 100 − 36 = 64% ;",
+      "C = 32% ;"
+     ],
+     "explanation": "A pairs with T, so A = 18% and A + T = 36%. C + G = 100 − 36 = 64%. C pairs with G, so C = 64 ÷ 2 = 32%."
+    },
+    {
+     "label": "(d)",
+     "stem": "A section of DNA contains 600 bases. 150 of them are adenine. Calculate the number of guanine bases.",
+     "max": 2,
+     "rubric": [
+      "T = 150 so A + T = 300 ;",
+      "G = (600 − 300) ÷ 2 = 150 ;"
+     ],
+     "explanation": "Adenine pairs with thymine, so there are 150 T and A + T = 300. That leaves 300 bases for C and G, which are equal, so there are 150 guanine bases."
+    },
+    {
+     "label": "(e)",
+     "type": "mcq",
+     "stem": "Which statement about DNA is correct?",
+     "options": [
+      "each strand has only two kinds of base",
+      "the bases A and C always pair together",
+      "bonds between pairs of bases hold the strands together",
+      "DNA has three strands coiled together"
+     ],
+     "correct": 2,
+     "max": 1,
+     "explanation": "Bonds between pairs of bases hold the two strands of the double helix together; A pairs with T and C with G."
+    }
+   ]
+  },
+  {
+   "id": "e-t04-06",
+   "tier": "core",
+   "subs": [
+    "4.1"
+   ],
+   "intro": "A student investigated whether a soup contains starch, protein and fat. She also wanted to compare starch in two kinds of bread.",
+   "figs": [
+    {
+     "id": "Table 6.1",
+     "kind": "table",
+     "caption": "Table 6.1 shows the mass of starch measured in three 10 g samples of each bread.",
+     "headers": [
+      "Bread",
+      "Sample 1 / g",
+      "Sample 2 / g",
+      "Sample 3 / g"
+     ],
+     "rows": [
+      [
+       "white",
+       "4.6",
+       "4.9",
+       "4.7"
+      ],
+      [
+       "wholemeal",
+       "4.1",
+       "3.9",
+       "4.2"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Describe how the student could test the soup for starch, and state the result if starch is present.",
+     "max": 2,
+     "rubric": [
+      "add (a few drops of) iodine solution ;",
+      "orange-brown to blue-black ;"
+     ],
+     "explanation": "Add a few drops of iodine solution to the soup. If starch is present the colour changes from orange-brown to blue-black."
+    },
+    {
+     "label": "(b)",
+     "stem": "The soup turned biuret solution purple. State what this shows and name the small molecules from which this nutrient is made.",
+     "max": 2,
+     "rubric": [
+      "protein present ;",
+      "amino acids ;"
+     ],
+     "explanation": "Purple shows that protein is present. Proteins are made from amino acids."
+    },
+    {
+     "label": "(c)",
+     "fig": "Table 6.1",
+     "stem": "Calculate the mean mass of starch in the white bread samples. Give your answer to one decimal place.",
+     "max": 2,
+     "rubric": [
+      "(4.6 + 4.9 + 4.7) ÷ 3 ;",
+      "4.7 g ;"
+     ],
+     "explanation": "Mean = (4.6 + 4.9 + 4.7) ÷ 3 = 14.2 ÷ 3 = 4.73, which is 4.7 g to one decimal place."
+    },
+    {
+     "label": "(d)",
+     "stem": "Explain why the student repeated each measurement three times.",
+     "max": 1,
+     "rubric": [
+      "to identify anomalous results / to calculate a (more reliable) mean ;"
+     ],
+     "explanation": "Repeating lets her spot anomalous results and calculate a mean, which makes the results more reliable."
+    },
+    {
+     "label": "(e)",
+     "stem": "Starch is a large molecule made from glucose. Explain why plants store carbohydrate as starch rather than as glucose.",
+     "max": 2,
+     "rubric": [
+      "starch is insoluble ;",
+      "does not affect osmosis / water potential of cells ;",
+      "stays where it is stored / does not diffuse away ;"
+     ],
+     "explanation": "Starch is insoluble, so it does not dissolve in the cell contents. It has little effect on osmosis and does not diffuse away, whereas stored glucose would draw water into the cells and could be lost."
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Elements in carbohydrates",
+   "back": "Carbon, hydrogen and oxygen."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Elements in fats and oils",
+   "back": "Carbon, hydrogen and oxygen."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Elements in proteins",
+   "back": "Carbon, hydrogen, oxygen and nitrogen (some also sulfur)."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Which element is only in proteins (of the three)?",
+   "back": "Nitrogen."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Starch is made from…",
+   "back": "Glucose."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Glycogen is made from…",
+   "back": "Glucose."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Cellulose is made from…",
+   "back": "Glucose."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Proteins are made from…",
+   "back": "Amino acids."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Fats and oils are made from…",
+   "back": "Fatty acids and glycerol."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Energy store in plants",
+   "back": "Starch."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Energy store in animals",
+   "back": "Glycogen, in the liver and muscles."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Role of cellulose",
+   "back": "Forms plant cell walls (strength and support)."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "What decides a protein's shape?",
+   "back": "The order of its amino acids."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Why store starch, not glucose?",
+   "back": "Starch is insoluble: no effect on osmosis."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Reagent to test for starch",
+   "back": "Iodine solution."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Positive iodine test",
+   "back": "Orange-brown to blue-black."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Reagent to test for reducing sugars",
+   "back": "Benedict's solution."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Extra step in the Benedict's test",
+   "back": "Heat in a water bath."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Positive Benedict's test (high sugar)",
+   "back": "Blue to brick-red."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Benedict's colour order",
+   "back": "Blue, green, yellow, orange, brick-red."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Is sucrose a reducing sugar?",
+   "back": "No: it stays blue with Benedict's."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Three reducing sugars",
+   "back": "Glucose, fructose, maltose."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Reagent to test for protein",
+   "back": "Biuret solution."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Positive biuret test",
+   "back": "Blue to purple."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Is the biuret test heated?",
+   "back": "No."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Test for fats and oils",
+   "back": "Ethanol emulsion test."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Positive ethanol emulsion test",
+   "back": "Cloudy white emulsion."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Safety in the emulsion test",
+   "back": "Ethanol is flammable: keep away from flames."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Reagent to test for vitamin C",
+   "back": "DCPIP."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Positive DCPIP test",
+   "back": "Blue DCPIP becomes colourless."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Less juice needed to decolourise DCPIP means…",
+   "back": "More vitamin C in the juice."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Effect of heating on vitamin C",
+   "back": "Destroys it."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Purpose of testing water in food tests",
+   "back": "Negative control: shows the result with no nutrient."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Independent variable",
+   "back": "The variable you change."
+  },
+  {
+   "sub": "4.1",
+   "tier": "core",
+   "front": "Dependent variable",
+   "back": "The variable you measure."
+  },
+  {
+   "sub": "4.1",
+   "tier": "supplement",
+   "front": "Shape of a DNA molecule",
+   "back": "A double helix: two strands coiled together."
+  },
+  {
+   "sub": "4.1",
+   "tier": "supplement",
+   "front": "What holds the two DNA strands together?",
+   "back": "Bonds between pairs of bases."
+  },
+  {
+   "sub": "4.1",
+   "tier": "supplement",
+   "front": "Base that pairs with A",
+   "back": "T."
+  },
+  {
+   "sub": "4.1",
+   "tier": "supplement",
+   "front": "Base that pairs with C",
+   "back": "G."
+  },
+  {
+   "sub": "4.1",
+   "tier": "supplement",
+   "front": "If 30% of DNA bases are A, what % are G?",
+   "back": "20%."
+  }
+ ]
+}

@@ -1,0 +1,1517 @@
+{
+ "topic": "t12",
+ "subtopics": [
+  {
+   "code": "12.1",
+   "title": "Respiration",
+   "from": [
+    "lesson-t12",
+    "lesson-t12-detail-respiration",
+    "lesson-gis-y10-aerobic-respiration"
+   ],
+   "first": "Every living cell needs a constant supply of energy. Respiration is the set of enzyme-controlled chemical reactions in cells that release energy from nutrient molecules such as glucose. This energy is used for everything an organism does, from contracting muscles to keeping warm.",
+   "notes": [
+    "## What respiration is",
+    "!def Respiration | The chemical reactions in cells that break down nutrient molecules and release energy for metabolism.",
+    "Respiration happens in **every living cell**, all the time, because every cell needs a continuous supply of energy. Plants, animals, fungi such as yeast and bacteria all respire.",
+    "Plants respire day and night. They photosynthesise only in the light, so in the dark a plant only respires and releases carbon dioxide.",
+    "Respiration is a series of chemical reactions, so it is **controlled by enzymes**. Anything that affects enzymes, such as temperature, affects the rate of respiration.",
+    "!warn Respiration is not breathing. Breathing (ventilation) moves air into and out of the lungs. Respiration is the chemical reactions inside cells that release energy.",
+    "## Energy is released, not made",
+    "Energy cannot be created. Respiration **releases** energy that was stored in nutrient molecules. Glucose is the main fuel, but fats and proteins can also be respired.",
+    "The energy in glucose came originally from light energy captured in photosynthesis, so the energy used by every organism in a food chain comes ultimately from the Sun.",
+    "Some of the energy released in respiration is lost as **heat**. Mammals and birds use this heat to keep their body temperature constant.",
+    "!key Respiration releases energy from nutrient molecules in all living cells. Never write that respiration makes or produces energy.",
+    "## Uses of energy in living organisms",
+    "The syllabus lists seven uses of the energy released by respiration. Learn all seven, with an example for each.",
+    "| Use of energy | Example |",
+    "| Muscle contraction | Moving the body, and the heart beating |",
+    "| Protein synthesis | Making enzymes and other proteins from amino acids |",
+    "| Cell division | Making new cells for growth and repair |",
+    "| Active transport | Root hair cells taking in mineral ions against a concentration gradient |",
+    "| Growth | An increase in the size and dry mass of an organism |",
+    "| Passage of nerve impulses | Messages carried along neurones |",
+    "| Maintaining a constant body temperature | Mammals and birds keeping warm |",
+    "These uses help explain unfamiliar situations. In waterlogged soil, roots are short of oxygen, so aerobic respiration in root cells slows down and root hair cells absorb fewer mineral ions by active transport.",
+    "## Investigating the effect of temperature on respiration in yeast",
+    "Yeast is a single-celled fungus. When it respires sugar it releases **carbon dioxide**, so the rate of carbon dioxide production can be used to measure the rate of respiration.",
+    "### Method",
+    "- Mix a fixed mass of yeast with a fixed volume and concentration of glucose (sugar) solution in a boiling tube.",
+    "- Fit a delivery tube from the boiling tube into a test tube of water, or connect it to a gas syringe.",
+    "- Place the boiling tube in a water bath at the first temperature, for example 20 °C, and check it with a thermometer.",
+    "- Leave the tube for several minutes so the mixture reaches the temperature of the water bath.",
+    "- Count the bubbles of carbon dioxide released in a fixed time, such as 2 minutes, or measure the volume of gas collected.",
+    "- Repeat at a range of at least five temperatures, such as 20, 30, 40, 50 and 60 °C, and repeat each temperature three times to calculate a mean.",
+    "### Variables",
+    "| Variable | In this investigation |",
+    "| Independent | Temperature of the water bath |",
+    "| Dependent | Rate of carbon dioxide production (bubbles or cm³ per minute) |",
+    "| Controlled | Mass and type of yeast, volume and concentration of sugar solution, time of each count |",
+    "| Control | A tube of sugar solution with no yeast, which should produce no gas |",
+    "### Typical results",
+    "| Temperature / °C | Mean rate / bubbles of carbon dioxide per minute |",
+    "| 10 | 3 |",
+    "| 20 | 8 |",
+    "| 30 | 18 |",
+    "| 40 | 24 |",
+    "| 50 | 9 |",
+    "| 60 | 0 |",
+    "The rate of respiration increases as temperature rises up to an **optimum**, here about 40 °C. Above the optimum the rate falls quickly, and at 60 °C no carbon dioxide is released.",
+    "### Explaining the results [Extended]",
+    "- As temperature increases towards the optimum, enzyme and substrate molecules gain **kinetic energy**, move faster and collide more often, so more **enzyme–substrate complexes** form and respiration is faster.",
+    "- Above the optimum, the enzymes that control respiration are **denatured**: the shape of the **active site** changes, so the substrate no longer fits and the rate falls.",
+    "- Denaturation by heat is permanent, so cooling the yeast again does not restore the rate.",
+    "### Improving the investigation",
+    "- Bubbles can be different sizes and are easily missed when they come quickly, so collecting the gas in a **gas syringe** or an upturned measuring cylinder of water gives a more accurate volume.",
+    "- Testing more temperatures close to the highest rate (for example every 2 °C between 34 °C and 46 °C) gives a more accurate optimum.",
+    "- Repeats let anomalous results be identified and left out of the mean, giving more reliable results.",
+    "## Calculating rates",
+    "A rate is the amount of product divided by the time taken. 48 bubbles in 2 minutes is 48 ÷ 2 = **24 bubbles per minute**.",
+    "If a gas syringe reads 3 cm³ after 1 minute and 15 cm³ after 5 minutes, the rate is (15 − 3) ÷ 4 = **3 cm³ per minute**.",
+    "Plot temperature (the independent variable) on the x-axis and rate on the y-axis. When describing a graph, give the trend and quote data with units."
+   ],
+   "watch": [
+    "Writing that respiration produces or makes energy. Energy is released from nutrient molecules.",
+    "Confusing respiration with breathing. Breathing is ventilation of the lungs; respiration happens in every cell.",
+    "Saying plants respire only at night. Plants respire all the time; at night they only respire.",
+    "Saying the yeast died at a high temperature. The enzymes are denatured; say the rate fell, and say no gas was produced only if the results show that."
+   ],
+   "marks": [
+    [
+     "Define respiration",
+     "the **chemical reactions** in **cells** ; that **break down nutrient molecules** ; and **release energy** for metabolism"
+    ],
+    [
+     "Uses of energy in living organisms",
+     "**muscle contraction** / **protein synthesis** / **cell division** / **active transport** / **growth** / passage of **nerve impulses** / maintaining a **constant body temperature**"
+    ],
+    [
+     "What respiration does with energy",
+     "**releases** energy (from glucose / nutrient molecules) ; R makes / produces energy"
+    ],
+    [
+     "How respiration differs from breathing",
+     "respiration is **chemical reactions in all cells** releasing energy ; breathing is **moving air into and out of the lungs** / ventilation"
+    ],
+    [
+     "Measuring the rate of respiration in yeast",
+     "count **bubbles** / measure **volume of carbon dioxide** ; released in a **fixed time**"
+    ],
+    [
+     "Variables to keep constant in the yeast investigation",
+     "same **mass of yeast** ; same **volume** and **concentration of sugar solution** ; same **time** of each count"
+    ],
+    [
+     "Making the yeast investigation reliable and accurate",
+     "**repeat** at each temperature and calculate a **mean** ; leave tubes to **reach the water-bath temperature** ; use a **gas syringe** instead of counting bubbles"
+    ],
+    [
+     "Effect of temperature on respiration in yeast",
+     "rate **increases** up to an **optimum** ; then **decreases** at higher temperatures ; **data quote with units**"
+    ],
+    [
+     "Why the rate increases up to the optimum [Extended]",
+     "molecules gain **kinetic energy** ; **more frequent (effective) collisions** ; more **enzyme–substrate complexes**"
+    ],
+    [
+     "Why the rate falls above the optimum [Extended]",
+     "enzymes **denatured** ; **active site** changes shape ; substrate **no longer fits** / fewer enzyme–substrate complexes"
+    ],
+    [
+     "Calculating a rate",
+     "**amount of product ÷ time** ; with **units**, e.g. bubbles per min / cm³ per min"
+    ]
+   ]
+  },
+  {
+   "code": "12.2",
+   "title": "Aerobic respiration",
+   "from": [
+    "lesson-gis-y10-aerobic-respiration",
+    "lesson-t12-detail-respiration",
+    "lesson-gis-y11-respiration-recap",
+    "lesson-t12-detail-oxygen-debt"
+   ],
+   "first": "Aerobic respiration uses oxygen to break glucose down completely to carbon dioxide and water. Because the breakdown is complete, it releases a large amount of energy from each glucose molecule. It is the normal way most cells respire.",
+   "notes": [
+    "## What aerobic respiration is",
+    "!def Aerobic respiration | The chemical reactions in cells that use oxygen to break down nutrient molecules to release energy.",
+    "Aerobic respiration continues as long as cells receive enough oxygen and glucose. Most cells respire aerobically almost all of the time.",
+    "In animal and plant cells, most of the reactions of aerobic respiration take place in the **mitochondria**. [Extended]",
+    "## The word equation",
+    "!eq glucose + oxygen -> carbon dioxide + water",
+    "- **Reactants**: glucose and oxygen.",
+    "- **Products**: carbon dioxide and water.",
+    "- Energy is released, but it is not a substance, so it is not written as a product in the equation.",
+    "!warn Oxygen is a reactant, not a product, and water is a product. Write glucose, not sugar or food, in the equation.",
+    "## The balanced chemical equation [Extended]",
+    "!eq C₆H₁₂O₆ + 6O₂ -> 6CO₂ + 6H₂O",
+    "A balanced equation has the same number of each type of atom on both sides. Both the correct formulae and the correct numbers in front (the 6s) are needed for full marks.",
+    "| Atom | Left side | Right side |",
+    "| Carbon | 6 | 6 |",
+    "| Hydrogen | 12 | 12 |",
+    "| Oxygen | 6 + 12 = 18 | 12 + 6 = 18 |",
+    "## Where the reactants come from and the products go",
+    "| Substance | Reactant or product | In a human | In a plant |",
+    "| Glucose | Reactant | Absorbed from digested carbohydrate in the small intestine, carried in the blood plasma | Made by photosynthesis |",
+    "| Oxygen | Reactant | Absorbed in the lungs, carried by haemoglobin in red blood cells | Diffuses in through stomata, or from air spaces in the soil for roots |",
+    "| Carbon dioxide | Product | Carried in the blood plasma to the lungs and breathed out | Diffuses out, or is used in photosynthesis in the light |",
+    "| Water | Product | Joins the water in the cell | Joins the water in the cell |",
+    "## Why aerobic respiration releases a lot of energy",
+    "In aerobic respiration glucose is broken down **completely** to carbon dioxide and water. These products contain very little usable chemical energy, so almost all the energy stored in the glucose is released.",
+    "This is why aerobic respiration releases much more energy per glucose molecule than anaerobic respiration (12.3).",
+    "## Aerobic respiration and photosynthesis",
+    "The word equation for aerobic respiration is the reverse of the word equation for photosynthesis, but the processes are not simply opposites.",
+    "| Feature | Aerobic respiration | Photosynthesis |",
+    "| Where | Every living cell | Only cells with chloroplasts |",
+    "| When | All the time | Only in the light |",
+    "| Energy | Releases energy from glucose | Stores light energy in glucose |",
+    "| Gases | Uses oxygen, releases carbon dioxide | Uses carbon dioxide, releases oxygen |",
+    "!key Aerobic respiration: glucose + oxygen → carbon dioxide + water, releasing a large amount of energy per glucose molecule."
+   ],
+   "watch": [
+    "Writing energy as a product in the word equation. Energy is released, but it is not a chemical product.",
+    "Putting oxygen on the wrong side, or forgetting water as a product.",
+    "Forgetting the 6s in the balanced equation, or writing CO2 as Co2 or O₂ as O.",
+    "Defining aerobic respiration without both ideas: using oxygen, and releasing energy from nutrient molecules."
+   ],
+   "marks": [
+    [
+     "Define aerobic respiration",
+     "the **chemical reactions in cells** ; that **use oxygen** ; to **break down nutrient molecules** ; to **release energy**"
+    ],
+    [
+     "Word equation for aerobic respiration",
+     "**glucose + oxygen** ; → **carbon dioxide + water** ; R energy as a product"
+    ],
+    [
+     "Reactants of aerobic respiration",
+     "**glucose** and **oxygen**"
+    ],
+    [
+     "Products of aerobic respiration",
+     "**carbon dioxide** and **water**"
+    ],
+    [
+     "Why aerobic respiration releases a lot of energy",
+     "glucose is **broken down completely** ; to **carbon dioxide and water**"
+    ],
+    [
+     "How carbon dioxide from respiration is removed in humans",
+     "diffuses into the **blood** ; carried (in **plasma**) to the **lungs** ; diffuses into the **alveoli** and is **breathed out**"
+    ],
+    [
+     "Balanced equation for aerobic respiration [Extended]",
+     "**C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O** ; correct **formulae** ; correct **balancing**"
+    ],
+    [
+     "Where most aerobic respiration happens in a cell [Extended]",
+     "**mitochondria**"
+    ]
+   ]
+  },
+  {
+   "code": "12.3",
+   "title": "Anaerobic respiration",
+   "from": [
+    "lesson-gis-y10-anaerobic-respiration",
+    "lesson-t12-detail-oxygen-debt",
+    "lesson-gis-y11-respiration-recap",
+    "lesson-t12-detail-respiration"
+   ],
+   "first": "When there is not enough oxygen, some cells can still release energy by anaerobic respiration. It breaks glucose down only partly, so it releases much less energy per glucose molecule. Yeast makes alcohol and carbon dioxide; human muscles make lactic acid, which leads to an oxygen debt.",
+   "notes": [
+    "## What anaerobic respiration is",
+    "!def Anaerobic respiration | The chemical reactions in cells that break down nutrient molecules to release energy without using oxygen.",
+    "Anaerobic respiration releases **much less energy per glucose molecule** than aerobic respiration.",
+    "Glucose is only **partly** broken down. The products, alcohol (ethanol) or lactic acid, still contain a lot of chemical energy. Ethanol, for example, burns well and is used as a fuel.",
+    "So an organism respiring anaerobically must break down far more glucose to release the same amount of energy.",
+    "!key Anaerobic respiration releases much less energy per glucose molecule than aerobic respiration, not no energy at all.",
+    "## Anaerobic respiration in yeast",
+    "Yeast respires anaerobically when oxygen is lacking. The products are alcohol (ethanol) and carbon dioxide.",
+    "!eq glucose -> alcohol + carbon dioxide",
+    "Balanced chemical equation: [Extended]",
+    "!eq C₆H₁₂O₆ -> 2C₂H₅OH + 2CO₂",
+    "Checking the balance: carbon 6 = 4 + 2; hydrogen 12 = 2 × 6; oxygen 6 = 2 + 4. Each ethanol molecule, C₂H₅OH, contains six hydrogen atoms. [Extended]",
+    "### Uses of anaerobic respiration in yeast",
+    "- **Bread-making**: yeast respires sugars in the dough and releases carbon dioxide, which forms bubbles that make the dough rise. Baking kills the yeast and evaporates the alcohol.",
+    "- **Alcoholic drinks**: the ethanol is the useful product.",
+    "- **Biofuel**: yeast ferments sugars from crops such as sugar cane or maize to make ethanol, which can be burned in vehicle engines.",
+    "## Anaerobic respiration in muscles",
+    "During **vigorous exercise**, such as a sprint, muscles need energy faster than the heart and lungs can supply oxygen for aerobic respiration alone. Muscle cells then also respire anaerobically.",
+    "!eq glucose -> lactic acid",
+    "- Muscle cells make **lactic acid only**: no carbon dioxide and no alcohol.",
+    "- Anaerobic respiration is added to aerobic respiration; it does not completely replace it.",
+    "- It lets intense activity continue for a short time, but it cannot be kept up for long.",
+    "## Comparing yeast and muscle",
+    "| Feature | Yeast | Muscle cells |",
+    "| Products | Alcohol (ethanol) and carbon dioxide | Lactic acid |",
+    "| Carbon dioxide made? | Yes | No |",
+    "| When it happens | When oxygen is lacking | During vigorous exercise |",
+    "| Energy per glucose | Much less than aerobic | Much less than aerobic |",
+    "| Use or effect | Bread, alcoholic drinks, biofuel | Short bursts of intense activity |",
+    "## Comparing aerobic and anaerobic respiration",
+    "| Feature | Aerobic | Anaerobic |",
+    "| Oxygen used | Yes | No |",
+    "| Breakdown of glucose | Complete | Partial |",
+    "| Energy per glucose molecule | Much more | Much less |",
+    "| Products in muscle | Carbon dioxide and water | Lactic acid |",
+    "| Products in yeast | Carbon dioxide and water | Alcohol and carbon dioxide |",
+    "## Lactic acid and the oxygen debt [Extended]",
+    "During vigorous exercise **lactic acid builds up in muscles and blood**. This causes an **oxygen debt**: extra oxygen is needed after exercise to break the lactic acid down.",
+    "!def Oxygen debt | The extra oxygen needed after vigorous exercise to break down the lactic acid that has built up in the muscles and blood. [Extended]",
+    "## How the oxygen debt is removed [Extended]",
+    "After exercise has stopped, three things continue until the lactic acid has gone:",
+    "- A **fast heart rate** continues, to transport lactic acid in the blood from the muscles to the liver.",
+    "- **Deeper and faster breathing** continues, to supply oxygen for the aerobic respiration of lactic acid.",
+    "- **Aerobic respiration of lactic acid in the liver** breaks it down.",
+    "| What continues after exercise | What it does |",
+    "| Fast heart rate | Transports lactic acid in the blood from the muscles to the liver |",
+    "| Deeper and faster breathing | Supplies oxygen for aerobic respiration of lactic acid |",
+    "| Aerobic respiration in the liver | Breaks down the lactic acid |",
+    "!warn Lactic acid is not breathed out and is not broken down in the lungs or the muscles. It is respired aerobically in the liver.",
+    "### Reading recovery graphs [Extended]",
+    "- Oxygen uptake rises when exercise starts and stays high during it. After exercise it stays **above the resting level** for some time before falling back: the extra oxygen taken in is the repayment of the oxygen debt.",
+    "- Blood lactic acid concentration rises during vigorous exercise and falls gradually during recovery as it is carried to the liver and broken down.",
+    "- Longer or more intense exercise usually gives a larger debt and a longer recovery.",
+    "!exam Explanations of recovery should include all three parts: fast heart rate (transport to the liver), deep and fast breathing (oxygen supply) and aerobic respiration of lactic acid in the liver."
+   ],
+   "watch": [
+    "Saying muscles produce carbon dioxide or alcohol in anaerobic respiration. Muscles make lactic acid only; yeast makes alcohol and carbon dioxide.",
+    "Saying anaerobic respiration releases no energy. It releases much less energy per glucose molecule.",
+    "Saying lactic acid is breathed out or broken down in the muscles or lungs. It is carried to the liver and respired aerobically there.",
+    "Forgetting the 2s in C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂."
+   ],
+   "marks": [
+    [
+     "Define anaerobic respiration",
+     "the **chemical reactions in cells** ; that **break down nutrient molecules** to **release energy** ; **without using oxygen**"
+    ],
+    [
+     "Energy from anaerobic compared with aerobic respiration",
+     "anaerobic releases **much less energy per glucose molecule** than aerobic"
+    ],
+    [
+     "Word equation for anaerobic respiration in yeast",
+     "**glucose → alcohol + carbon dioxide** ; A ethanol"
+    ],
+    [
+     "Word equation for anaerobic respiration in muscles",
+     "**glucose → lactic acid** ; R carbon dioxide as a product"
+    ],
+    [
+     "When muscles respire anaerobically",
+     "during **vigorous exercise** ; **oxygen cannot be supplied fast enough** for aerobic respiration alone"
+    ],
+    [
+     "Why bread dough rises",
+     "yeast **respires** (anaerobically) ; releases **carbon dioxide** ; **gas bubbles** make the dough **rise**"
+    ],
+    [
+     "Why anaerobic respiration releases less energy",
+     "glucose only **partly broken down** ; products (**alcohol / lactic acid**) **still contain energy**"
+    ],
+    [
+     "Balanced equation for anaerobic respiration in yeast [Extended]",
+     "**C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂**"
+    ],
+    [
+     "Cause of an oxygen debt [Extended]",
+     "**lactic acid builds up** in **muscles and blood** during **vigorous exercise**"
+    ],
+    [
+     "How the oxygen debt is removed [Extended]",
+     "**fast heart rate** continues ; **transports lactic acid** in the blood **from muscles to the liver** ; **deeper and faster breathing** continues ; **supplies oxygen** ; **aerobic respiration of lactic acid** in the **liver**"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "e-t12-01",
+   "tier": "core",
+   "subs": [
+    "12.1"
+   ],
+   "intro": "A student investigated the effect of temperature on respiration in yeast. Equal masses of yeast were mixed with 20 cm³ of sugar solution in boiling tubes. Each tube was placed in a water bath and connected by a delivery tube to a test tube of limewater, as in Fig. 1.1. After 5 minutes, the student counted the bubbles of gas released in 2 minutes. This was done three times at each temperature.",
+   "figs": [
+    {
+     "id": "Fig. 1.1",
+     "kind": "art",
+     "key": "t12-yeast",
+     "letters": {
+      "A": "water bath",
+      "B": "thermometer",
+      "C": "delivery tube"
+     },
+     "caption": "Fig. 1.1 shows the apparatus."
+    },
+    {
+     "id": "Table 1.1",
+     "kind": "table",
+     "caption": "Table 1.1 shows the student's results.",
+     "headers": [
+      "Temperature / °C",
+      "Bubbles in 2 min: trial 1",
+      "Bubbles in 2 min: trial 2",
+      "Bubbles in 2 min: trial 3",
+      "Mean rate / bubbles per min"
+     ],
+     "rows": [
+      [
+       "15",
+       "9",
+       "11",
+       "10",
+       "5.0"
+      ],
+      [
+       "25",
+       "21",
+       "23",
+       "35",
+       "11.0"
+      ],
+      [
+       "35",
+       "39",
+       "41",
+       "46",
+       "X"
+      ],
+      [
+       "45",
+       "30",
+       "28",
+       "32",
+       "15.0"
+      ],
+      [
+       "55",
+       "5",
+       "4",
+       "6",
+       "2.5"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)(i)",
+     "fig": "Fig. 1.1",
+     "stem": "Identify the apparatus labelled A and B on Fig. 1.1.",
+     "max": 2,
+     "rubric": [
+      "A water bath ;",
+      "B thermometer ;"
+     ],
+     "explanation": "A is a water bath, which keeps the yeast at the chosen temperature, and B is a thermometer."
+    },
+    {
+     "label": "(a)(ii)",
+     "stem": "The limewater turned milky. Name the gas released by the yeast.",
+     "max": 1,
+     "rubric": [
+      "carbon dioxide / CO₂ ;"
+     ],
+     "explanation": "The gas is carbon dioxide, a product of respiration in yeast, which turns limewater milky."
+    },
+    {
+     "label": "(a)(iii)",
+     "stem": "State the independent variable in this investigation and two variables that the student kept constant.",
+     "max": 3,
+     "rubric": [
+      "independent: temperature ;",
+      "any two from: mass of yeast / volume of sugar solution / concentration of sugar solution / type of sugar / type of yeast / time bubbles were counted for / time left to warm up ; ;",
+      "I amount of yeast unqualified for mass ; max 3"
+     ],
+     "explanation": "The independent variable is temperature. The mass of yeast and the volume of sugar solution (20 cm³) were kept the same; so was the time of each count, 2 minutes."
+    },
+    {
+     "label": "(b)(i)",
+     "fig": "Table 1.1",
+     "stem": "Calculate the mean rate, X, at 35 °C. Give your answer in bubbles per minute.",
+     "max": 2,
+     "rubric": [
+      "(39 + 41 + 46) ÷ 3 = 42 (bubbles in 2 min) ;",
+      "42 ÷ 2 = 21 (bubbles per min) ;",
+      "A 21.0 ; ecf from a wrong mean"
+     ],
+     "explanation": "Mean number of bubbles in 2 minutes = (39 + 41 + 46) ÷ 3 = 42. Rate = 42 ÷ 2 = 21 bubbles per minute."
+    },
+    {
+     "label": "(b)(ii)",
+     "fig": "Table 1.1",
+     "stem": "Identify the anomalous result in Table 1.1 and explain how the student dealt with it when calculating the mean rate at 25 °C.",
+     "max": 2,
+     "rubric": [
+      "35 (bubbles at 25 °C, trial 3) ;",
+      "it was left out of the mean / mean of 21 and 23 used ; A (21 + 23) ÷ 2 = 22, ÷ 2 = 11.0"
+     ],
+     "explanation": "The anomalous result is 35 bubbles in trial 3 at 25 °C, far higher than 21 and 23. The student left it out: (21 + 23) ÷ 2 = 22 bubbles in 2 minutes, which is 11.0 bubbles per minute."
+    },
+    {
+     "label": "(c)",
+     "fig": "Table 1.1",
+     "stem": "Describe the effect of temperature on the rate of respiration shown in Table 1.1.",
+     "max": 3,
+     "rubric": [
+      "rate increases from 15 °C to 35 °C ;",
+      "highest rate / optimum at (about) 35 °C ;",
+      "rate decreases above 35 °C / from 35 °C to 55 °C ;",
+      "data quote with units, e.g. 5.0 bubbles per min at 15 °C rising to 21 bubbles per min at 35 °C / falling to 2.5 bubbles per min at 55 °C ; max 3"
+     ],
+     "explanation": "As the temperature increases from 15 °C to 35 °C, the rate of respiration increases from 5.0 to 21 bubbles per minute. The highest rate is at 35 °C. Above 35 °C the rate decreases, to 15.0 bubbles per minute at 45 °C and 2.5 bubbles per minute at 55 °C."
+    },
+    {
+     "label": "(d)",
+     "stem": "Counting bubbles is not very accurate. Suggest one improvement to the method and explain why it would give more accurate results.",
+     "max": 2,
+     "rubric": [
+      "collect the gas in a gas syringe / upturned measuring cylinder of water ;",
+      "measures the volume of gas / bubbles may differ in size / bubbles may be missed when they come quickly ;",
+      "A test more temperatures between 35 °C and 45 °C ; to find the optimum more accurately ;"
+     ],
+     "explanation": "Collect the gas in a gas syringe and measure its volume. Bubbles can be different sizes and can be missed when they are released quickly, so a volume is more accurate than a count."
+    }
+   ]
+  },
+  {
+   "id": "e-t12-02",
+   "tier": "core",
+   "subs": [
+    "12.1",
+    "12.2"
+   ],
+   "intro": "A cyclist takes part in a 40 km race. Her leg muscles respire aerobically for most of the race.",
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Describe aerobic respiration.",
+     "max": 2,
+     "rubric": [
+      "chemical reactions in cells ;",
+      "use oxygen ;",
+      "break down nutrient molecules / glucose to release energy ; max 2"
+     ],
+     "explanation": "Aerobic respiration is the chemical reactions in cells that use oxygen to break down nutrient molecules, such as glucose, to release energy."
+    },
+    {
+     "label": "(b)",
+     "stem": "State the word equation for aerobic respiration.",
+     "max": 2,
+     "rubric": [
+      "glucose + oxygen (on the left) ;",
+      "carbon dioxide + water (on the right) ;",
+      "R energy as a product"
+     ],
+     "explanation": "glucose + oxygen → carbon dioxide + water"
+    },
+    {
+     "label": "(c)",
+     "type": "mcq",
+     "stem": "Which is not a use of the energy released by respiration in the cyclist's body?",
+     "options": [
+      "muscle contraction",
+      "protein synthesis",
+      "diffusion of oxygen into muscle cells",
+      "the passage of nerve impulses"
+     ],
+     "correct": 2,
+     "max": 1,
+     "explanation": "Diffusion is passive: it does not need energy from respiration. The other three are uses of energy listed in the syllabus."
+    },
+    {
+     "label": "(d)",
+     "stem": "State two uses of energy in the cyclist's body, other than muscle contraction.",
+     "max": 2,
+     "rubric": [
+      "one use from: protein synthesis / cell division / active transport / growth / passage of nerve impulses / maintaining a constant body temperature ;",
+      "a second, different use from the list ;"
+     ],
+     "explanation": "Two of: protein synthesis, cell division, active transport, growth, the passage of nerve impulses and maintaining a constant body temperature."
+    },
+    {
+     "label": "(e)",
+     "stem": "The cyclist's body temperature rises slightly during the race. Suggest why.",
+     "max": 2,
+     "rubric": [
+      "(leg) muscles respire faster / more respiration ;",
+      "some energy (released in respiration) is lost as heat ;"
+     ],
+     "explanation": "Her leg muscles respire faster to release energy for contraction. Some of the energy released by respiration is lost as heat, which warms the body."
+    },
+    {
+     "label": "(f)",
+     "stem": "Another student writes: 'Respiration is the same as breathing.' Explain why this statement is incorrect.",
+     "max": 2,
+     "rubric": [
+      "respiration is chemical reactions (in all cells) that release energy ;",
+      "breathing is moving air into and out of the lungs / ventilation ;"
+     ],
+     "explanation": "Respiration is the chemical reactions in every living cell that release energy from nutrient molecules. Breathing is the movement of air into and out of the lungs (ventilation), which supplies oxygen and removes carbon dioxide."
+    }
+   ]
+  },
+  {
+   "id": "e-t12-03",
+   "tier": "supplement",
+   "subs": [
+    "12.3"
+   ],
+   "intro": "An athlete rested for 5 minutes, ran very fast on a treadmill from 5 minutes to 15 minutes, and then rested again. Her oxygen uptake and the concentration of lactic acid in her blood were measured.",
+   "figs": [
+    {
+     "id": "Fig. 3.1",
+     "kind": "graph",
+     "type": "line",
+     "caption": "Fig. 3.1 shows the athlete's oxygen uptake.",
+     "x": {
+      "label": "Time / min",
+      "min": 0,
+      "max": 30,
+      "step": 5
+     },
+     "y": {
+      "label": "Oxygen uptake / dm³ per min",
+      "min": 0,
+      "max": 3.5,
+      "step": 0.5
+     },
+     "series": [
+      {
+       "name": "Oxygen uptake",
+       "points": [
+        [
+         0,
+         0.3
+        ],
+        [
+         2,
+         0.3
+        ],
+        [
+         5,
+         0.3
+        ],
+        [
+         6,
+         1.5
+        ],
+        [
+         7,
+         2.3
+        ],
+        [
+         8,
+         2.7
+        ],
+        [
+         10,
+         2.9
+        ],
+        [
+         12,
+         3.0
+        ],
+        [
+         15,
+         3.0
+        ],
+        [
+         16,
+         2.2
+        ],
+        [
+         17,
+         1.7
+        ],
+        [
+         18,
+         1.4
+        ],
+        [
+         20,
+         1.0
+        ],
+        [
+         22,
+         0.8
+        ],
+        [
+         24,
+         0.6
+        ],
+        [
+         26,
+         0.5
+        ],
+        [
+         28,
+         0.4
+        ],
+        [
+         30,
+         0.3
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "Fig. 3.2",
+     "kind": "graph",
+     "type": "line",
+     "caption": "Fig. 3.2 shows the concentration of lactic acid in the athlete's blood.",
+     "x": {
+      "label": "Time / min",
+      "min": 0,
+      "max": 30,
+      "step": 5
+     },
+     "y": {
+      "label": "Lactic acid / mmol per dm³",
+      "min": 0,
+      "max": 10,
+      "step": 2
+     },
+     "series": [
+      {
+       "name": "Lactic acid",
+       "points": [
+        [
+         0,
+         1.0
+        ],
+        [
+         5,
+         1.0
+        ],
+        [
+         8,
+         3.5
+        ],
+        [
+         10,
+         5.5
+        ],
+        [
+         12,
+         7.5
+        ],
+        [
+         15,
+         9.0
+        ],
+        [
+         17,
+         8.6
+        ],
+        [
+         20,
+         7.0
+        ],
+        [
+         22,
+         5.5
+        ],
+        [
+         24,
+         4.0
+        ],
+        [
+         26,
+         2.8
+        ],
+        [
+         28,
+         1.8
+        ],
+        [
+         30,
+         1.2
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)(i)",
+     "fig": "Fig. 3.1",
+     "stem": "Calculate the percentage increase in oxygen uptake between rest and 12 minutes.",
+     "max": 2,
+     "rubric": [
+      "(3.0 − 0.3) ÷ 0.3 × 100 ;",
+      "900 (%) ;"
+     ],
+     "explanation": "Increase = 3.0 − 0.3 = 2.7 dm³ per min. Percentage increase = 2.7 ÷ 0.3 × 100 = 900%."
+    },
+    {
+     "label": "(a)(ii)",
+     "stem": "State the word equation for anaerobic respiration in the athlete's muscles.",
+     "max": 1,
+     "rubric": [
+      "glucose → lactic acid ; R if carbon dioxide or energy shown as products"
+     ],
+     "explanation": "glucose → lactic acid"
+    },
+    {
+     "label": "(b)",
+     "fig": "Fig. 3.2",
+     "stem": "Describe the changes in the concentration of lactic acid shown in Fig. 3.2.",
+     "max": 3,
+     "rubric": [
+      "constant / steady at 1.0 mmol per dm³ during rest (0–5 min) ;",
+      "increases during exercise / from 5 to 15 min ;",
+      "peak / maximum of 9.0 mmol per dm³ at 15 min ;",
+      "decreases (gradually) after exercise / from 15 to 30 min ;",
+      "falls to 1.2 mmol per dm³ at 30 min / does not quite return to resting level ; max 3"
+     ],
+     "explanation": "Lactic acid stays at 1.0 mmol per dm³ during the first 5 minutes of rest. It increases during the run to a maximum of 9.0 mmol per dm³ at 15 minutes. After the run it decreases gradually, to 1.2 mmol per dm³ at 30 minutes."
+    },
+    {
+     "label": "(c)",
+     "stem": "Explain why the concentration of lactic acid increases between 5 minutes and 15 minutes.",
+     "max": 3,
+     "rubric": [
+      "muscles need a lot of energy / respire fast (during vigorous exercise) ;",
+      "oxygen cannot be supplied fast enough (by heart and lungs) for aerobic respiration alone ;",
+      "muscles (also) respire anaerobically ;",
+      "lactic acid is a product of anaerobic respiration / glucose → lactic acid ; lactic acid builds up in muscles and passes into the blood ; max 3"
+     ],
+     "explanation": "During the fast run the muscles need energy very quickly. The heart and lungs cannot supply oxygen fast enough for aerobic respiration to release all of it, so the muscle cells also respire anaerobically, producing lactic acid, which builds up in the muscles and passes into the blood."
+    },
+    {
+     "label": "(d)",
+     "fig": "Fig. 3.1",
+     "stem": "Explain why the athlete's oxygen uptake stays above the resting level between 15 minutes and 30 minutes.",
+     "max": 4,
+     "rubric": [
+      "(repaying the) oxygen debt ;",
+      "fast heart rate continues to transport lactic acid in the blood ;",
+      "from the muscles to the liver ;",
+      "deeper and faster breathing continues to supply (extra) oxygen ;",
+      "for aerobic respiration of lactic acid in the liver ; max 4",
+      "R lactic acid breathed out / broken down in the lungs"
+     ],
+     "explanation": "Lactic acid built up during the run, causing an oxygen debt. After the run the heart rate stays high to transport the lactic acid in the blood from the muscles to the liver. Breathing stays deeper and faster to supply the extra oxygen needed for the aerobic respiration of lactic acid in the liver. Oxygen uptake falls back to the resting level as the lactic acid is removed."
+    }
+   ]
+  },
+  {
+   "id": "e-t12-04",
+   "tier": "core",
+   "subs": [
+    "12.3",
+    "12.1"
+   ],
+   "intro": "A baker made bread dough from flour, sugar, water and yeast. She put 50 cm³ of dough into each of three measuring cylinders and measured the volume of the dough every 10 minutes.",
+   "figs": [
+    {
+     "id": "Fig. 4.1",
+     "kind": "graph",
+     "type": "line",
+     "caption": "Fig. 4.1 shows the volume of dough in each cylinder.",
+     "x": {
+      "label": "Time / min",
+      "min": 0,
+      "max": 60,
+      "step": 10
+     },
+     "y": {
+      "label": "Volume of dough / cm³",
+      "min": 40,
+      "max": 120,
+      "step": 10
+     },
+     "series": [
+      {
+       "name": "yeast, 30 °C",
+       "points": [
+        [
+         0,
+         50
+        ],
+        [
+         10,
+         54
+        ],
+        [
+         20,
+         62
+        ],
+        [
+         30,
+         74
+        ],
+        [
+         40,
+         88
+        ],
+        [
+         50,
+         100
+        ],
+        [
+         60,
+         108
+        ]
+       ]
+      },
+      {
+       "name": "yeast, 5 °C",
+       "points": [
+        [
+         0,
+         50
+        ],
+        [
+         10,
+         50
+        ],
+        [
+         20,
+         51
+        ],
+        [
+         30,
+         52
+        ],
+        [
+         40,
+         53
+        ],
+        [
+         50,
+         54
+        ],
+        [
+         60,
+         55
+        ]
+       ]
+      },
+      {
+       "name": "no yeast, 30 °C",
+       "points": [
+        [
+         0,
+         50
+        ],
+        [
+         10,
+         50
+        ],
+        [
+         20,
+         50
+        ],
+        [
+         30,
+         50
+        ],
+        [
+         40,
+         50
+        ],
+        [
+         50,
+         50
+        ],
+        [
+         60,
+         50
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)(i)",
+     "stem": "Name the gas that makes the dough rise.",
+     "max": 1,
+     "rubric": [
+      "carbon dioxide / CO₂ ;"
+     ],
+     "explanation": "Carbon dioxide, released by yeast as it respires."
+    },
+    {
+     "label": "(a)(ii)",
+     "stem": "State the word equation for anaerobic respiration in yeast.",
+     "max": 2,
+     "rubric": [
+      "glucose → ;",
+      "alcohol / ethanol + carbon dioxide ;"
+     ],
+     "explanation": "glucose → alcohol + carbon dioxide"
+    },
+    {
+     "label": "(b)",
+     "fig": "Fig. 4.1",
+     "stem": "Calculate the mean rate of increase in volume of the dough with yeast at 30 °C between 20 minutes and 50 minutes.",
+     "max": 2,
+     "rubric": [
+      "(100 − 62) ÷ 30 ;",
+      "1.3 cm³ per min ; A 1.27"
+     ],
+     "explanation": "Increase in volume = 100 − 62 = 38 cm³. Mean rate = 38 ÷ 30 = 1.3 cm³ per minute."
+    },
+    {
+     "label": "(c)",
+     "fig": "Fig. 4.1",
+     "stem": "Compare the results for the dough with yeast at 30 °C and the dough with yeast at 5 °C.",
+     "max": 2,
+     "rubric": [
+      "both increase in volume ;",
+      "dough at 30 °C increases more / faster ;",
+      "comparative data quote, e.g. 108 cm³ and 55 cm³ at 60 min ; max 2"
+     ],
+     "explanation": "Both doughs increase in volume, but the dough at 30 °C rises much more: it reaches 108 cm³ at 60 minutes, while the dough at 5 °C reaches only 55 cm³."
+    },
+    {
+     "label": "(d)",
+     "stem": "Explain the difference between the results at 30 °C and at 5 °C.",
+     "max": 2,
+     "rubric": [
+      "respiration is controlled by enzymes ;",
+      "at 5 °C enzymes work slowly / less kinetic energy / fewer collisions ;",
+      "so less carbon dioxide is released (per minute) at 5 °C ; max 2"
+     ],
+     "explanation": "Respiration is controlled by enzymes. At 5 °C the enzymes work slowly, so the yeast respires slowly and releases much less carbon dioxide, and the dough rises less."
+    },
+    {
+     "label": "(e)",
+     "stem": "Explain why the baker included a cylinder of dough with no yeast.",
+     "max": 1,
+     "rubric": [
+      "control / to show that the yeast causes the dough to rise / to show the increase is not caused by other ingredients or temperature ;"
+     ],
+     "explanation": "It is a control: it shows that the rise in volume is caused by the yeast, not by the other ingredients or the temperature."
+    },
+    {
+     "label": "(f)",
+     "stem": "State two ways in which anaerobic respiration in yeast differs from anaerobic respiration in human muscle cells.",
+     "max": 2,
+     "rubric": [
+      "yeast produces alcohol / ethanol, muscle produces lactic acid ;",
+      "yeast produces carbon dioxide, muscle does not ;"
+     ],
+     "explanation": "Yeast produces alcohol (ethanol) but muscle produces lactic acid. Yeast also produces carbon dioxide, but muscle cells produce no carbon dioxide."
+    }
+   ]
+  },
+  {
+   "id": "e-t12-05",
+   "tier": "supplement",
+   "subs": [
+    "12.2",
+    "12.3"
+   ],
+   "intro": "Cells can release energy from glucose by aerobic or anaerobic respiration. Fig. 5.1 shows the energy released from 1 g of glucose in three types of respiration.",
+   "figs": [
+    {
+     "id": "Fig. 5.1",
+     "kind": "graph",
+     "type": "bar",
+     "caption": "Fig. 5.1 shows the energy released from 1 g of glucose.",
+     "x": {
+      "label": "Type of respiration",
+      "categories": [
+       "Aerobic",
+       "Anaerobic in yeast",
+       "Anaerobic in muscle"
+      ]
+     },
+     "y": {
+      "label": "Energy released / kJ per g of glucose",
+      "min": 0,
+      "max": 18,
+      "step": 2
+     },
+     "series": [
+      {
+       "name": "Energy released",
+       "points": [
+        [
+         0,
+         16.0
+        ],
+        [
+         1,
+         1.3
+        ],
+        [
+         2,
+         1.1
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "State the balanced chemical equation for aerobic respiration.",
+     "max": 2,
+     "rubric": [
+      "C₆H₁₂O₆ + O₂ → CO₂ + H₂O with correct formulae ;",
+      "balanced: 6O₂, 6CO₂, 6H₂O ;"
+     ],
+     "explanation": "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O"
+    },
+    {
+     "label": "(b)",
+     "stem": "State the balanced chemical equation for anaerobic respiration in yeast.",
+     "max": 2,
+     "rubric": [
+      "C₆H₁₂O₆ → C₂H₅OH + CO₂ with correct formulae ;",
+      "balanced: 2C₂H₅OH + 2CO₂ ;"
+     ],
+     "explanation": "C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂"
+    },
+    {
+     "label": "(c)",
+     "fig": "Fig. 5.1",
+     "stem": "Calculate how many times more energy is released from 1 g of glucose by aerobic respiration than by anaerobic respiration in muscle.",
+     "max": 2,
+     "rubric": [
+      "16.0 ÷ 1.1 ;",
+      "14.5 (times) ; A 15 / 14.55"
+     ],
+     "explanation": "16.0 ÷ 1.1 = 14.5, so aerobic respiration releases about 14.5 times as much energy per gram of glucose."
+    },
+    {
+     "label": "(d)",
+     "stem": "Explain why anaerobic respiration releases much less energy from glucose than aerobic respiration.",
+     "max": 2,
+     "rubric": [
+      "(in anaerobic) glucose is only partly broken down ;",
+      "products / alcohol / lactic acid still contain (chemical) energy ;",
+      "in aerobic respiration glucose is broken down completely to carbon dioxide and water ; max 2"
+     ],
+     "explanation": "In anaerobic respiration glucose is only partly broken down, so its products, alcohol or lactic acid, still contain a lot of chemical energy. In aerobic respiration glucose is broken down completely to carbon dioxide and water."
+    },
+    {
+     "label": "(e)",
+     "stem": "Suggest why muscle cells use glucose much faster when they are respiring anaerobically.",
+     "max": 2,
+     "rubric": [
+      "less energy released per glucose molecule ;",
+      "so more glucose must be broken down to release the same amount of energy ;"
+     ],
+     "explanation": "Each glucose molecule releases much less energy in anaerobic respiration, so many more glucose molecules must be broken down to release the energy the muscle needs."
+    },
+    {
+     "label": "(f)",
+     "type": "mcq",
+     "stem": "Which statement about anaerobic respiration is correct?",
+     "options": [
+      "It uses oxygen and releases carbon dioxide in muscle.",
+      "It releases more energy per glucose molecule than aerobic respiration.",
+      "It releases energy without using oxygen.",
+      "It produces lactic acid in yeast."
+     ],
+     "correct": 2,
+     "max": 1,
+     "explanation": "Anaerobic respiration releases energy without using oxygen. Muscle cells make no carbon dioxide, it releases less energy than aerobic respiration, and yeast makes alcohol, not lactic acid."
+    }
+   ]
+  },
+  {
+   "id": "e-t12-06",
+   "tier": "core",
+   "subs": [
+    "12.1",
+    "12.2"
+   ],
+   "intro": "A student set up two vacuum flasks. Flask A contained germinating peas. Flask B contained the same mass of peas that had been boiled and cooled, then rinsed in disinfectant. A thermometer was placed in each flask and the openings were plugged with cotton wool.",
+   "figs": [
+    {
+     "id": "Table 6.1",
+     "kind": "table",
+     "caption": "Table 6.1 shows the temperature in each flask.",
+     "headers": [
+      "Time / days",
+      "Temperature in flask A / °C",
+      "Temperature in flask B / °C"
+     ],
+     "rows": [
+      [
+       "0",
+       "20.0",
+       "20.0"
+      ],
+      [
+       "1",
+       "22.5",
+       "20.0"
+      ],
+      [
+       "2",
+       "24.5",
+       "20.0"
+      ],
+      [
+       "3",
+       "26.0",
+       "20.0"
+      ],
+      [
+       "4",
+       "27.0",
+       "20.0"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Table 6.1",
+     "stem": "Calculate the increase in temperature in flask A over the 4 days.",
+     "max": 1,
+     "rubric": [
+      "7.0 °C ; A 7"
+     ],
+     "explanation": "27.0 − 20.0 = 7.0 °C."
+    },
+    {
+     "label": "(b)",
+     "stem": "Explain why the temperature in flask A increased.",
+     "max": 3,
+     "rubric": [
+      "(germinating) peas are respiring / respiration occurs in living cells ;",
+      "(respiration) releases energy ;",
+      "some energy is released / lost as heat ;",
+      "vacuum flask reduces heat loss ; max 3"
+     ],
+     "explanation": "The germinating peas are alive and respire. Respiration releases energy from glucose, and some of this energy is lost as heat. The vacuum flask reduces heat loss, so the temperature rises."
+    },
+    {
+     "label": "(c)",
+     "stem": "Explain why the temperature in flask B did not change.",
+     "max": 2,
+     "rubric": [
+      "boiled peas are dead / boiling denatured enzymes ;",
+      "no respiration so no heat released ;",
+      "disinfectant kills microorganisms so they do not respire ; max 2"
+     ],
+     "explanation": "Boiling killed the peas and denatured their enzymes, so they do not respire and release no heat. The disinfectant killed microorganisms on the peas, so they could not respire either."
+    },
+    {
+     "label": "(d)",
+     "stem": "Germinating peas need energy. State two uses of energy in a germinating seed.",
+     "max": 2,
+     "rubric": [
+      "one use from: cell division / growth / protein synthesis / active transport ;",
+      "a second, different use from the list ;"
+     ],
+     "explanation": "The germinating seed uses energy for cell division and growth, and for protein synthesis (making enzymes)."
+    },
+    {
+     "label": "(e)",
+     "type": "mcq",
+     "stem": "The cotton wool plug lets air into flask A. Which gas from the air do the peas need for aerobic respiration?",
+     "options": [
+      "carbon dioxide",
+      "nitrogen",
+      "oxygen",
+      "water vapour"
+     ],
+     "correct": 2,
+     "max": 1,
+     "explanation": "Aerobic respiration uses oxygen: glucose + oxygen → carbon dioxide + water."
+    },
+    {
+     "label": "(f)",
+     "stem": "Name the two products of aerobic respiration in the peas.",
+     "max": 2,
+     "rubric": [
+      "carbon dioxide ;",
+      "water ;",
+      "R energy"
+     ],
+     "explanation": "Carbon dioxide and water."
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "sub": "12.1",
+   "tier": "core",
+   "front": "Respiration (definition)",
+   "back": "The chemical reactions in cells that break down nutrient molecules and release energy for metabolism."
+  },
+  {
+   "sub": "12.1",
+   "tier": "core",
+   "front": "Where does respiration happen?",
+   "back": "In every living cell, all the time."
+  },
+  {
+   "sub": "12.1",
+   "tier": "core",
+   "front": "Does respiration make energy?",
+   "back": "No. It releases energy stored in nutrient molecules; energy cannot be created."
+  },
+  {
+   "sub": "12.1",
+   "tier": "core",
+   "front": "Respiration or breathing: which is a chemical reaction in cells?",
+   "back": "Respiration. Breathing is moving air into and out of the lungs."
+  },
+  {
+   "sub": "12.1",
+   "tier": "core",
+   "front": "What controls the reactions of respiration?",
+   "back": "Enzymes, so temperature affects the rate."
+  },
+  {
+   "sub": "12.1",
+   "tier": "core",
+   "front": "The seven uses of energy in living organisms",
+   "back": "Muscle contraction, protein synthesis, cell division, active transport, growth, nerve impulses, constant body temperature."
+  },
+  {
+   "sub": "12.1",
+   "tier": "core",
+   "front": "Energy use: making enzymes from amino acids",
+   "back": "Protein synthesis."
+  },
+  {
+   "sub": "12.1",
+   "tier": "core",
+   "front": "Energy use in root hair cells taking up ions",
+   "back": "Active transport against a concentration gradient."
+  },
+  {
+   "sub": "12.1",
+   "tier": "core",
+   "front": "Energy use that keeps mammals and birds warm",
+   "back": "Maintaining a constant body temperature: some energy is released as heat."
+  },
+  {
+   "sub": "12.1",
+   "tier": "core",
+   "front": "Do plants respire at night only?",
+   "back": "No. Plants respire all the time, day and night."
+  },
+  {
+   "sub": "12.1",
+   "tier": "core",
+   "front": "Gas measured to find the rate of respiration in yeast",
+   "back": "Carbon dioxide (bubbles counted or volume collected)."
+  },
+  {
+   "sub": "12.1",
+   "tier": "core",
+   "front": "Independent variable in the yeast temperature investigation",
+   "back": "Temperature of the water bath."
+  },
+  {
+   "sub": "12.1",
+   "tier": "core",
+   "front": "Controlled variables in the yeast investigation",
+   "back": "Mass of yeast, volume and concentration of sugar solution, time of each count."
+  },
+  {
+   "sub": "12.1",
+   "tier": "core",
+   "front": "Why leave the yeast tube in the water bath before counting?",
+   "back": "So the mixture reaches the temperature of the water bath."
+  },
+  {
+   "sub": "12.1",
+   "tier": "core",
+   "front": "More accurate than counting bubbles",
+   "back": "Collecting the gas in a gas syringe and measuring its volume."
+  },
+  {
+   "sub": "12.1",
+   "tier": "core",
+   "front": "Effect of temperature on yeast respiration",
+   "back": "Rate rises to an optimum, then falls at higher temperatures."
+  },
+  {
+   "sub": "12.1",
+   "tier": "supplement",
+   "front": "Why yeast respiration slows above the optimum",
+   "back": "Enzymes denatured: active site changes shape, substrate no longer fits."
+  },
+  {
+   "sub": "12.1",
+   "tier": "core",
+   "front": "Control tube in the yeast investigation",
+   "back": "Sugar solution with no yeast: no gas should be produced."
+  },
+  {
+   "sub": "12.1",
+   "tier": "core",
+   "front": "Rate from 48 bubbles in 2 minutes",
+   "back": "24 bubbles per minute."
+  },
+  {
+   "sub": "12.2",
+   "tier": "core",
+   "front": "Aerobic respiration (definition)",
+   "back": "The chemical reactions in cells that use oxygen to break down nutrient molecules to release energy."
+  },
+  {
+   "sub": "12.2",
+   "tier": "core",
+   "front": "Word equation for aerobic respiration",
+   "back": "glucose + oxygen → carbon dioxide + water"
+  },
+  {
+   "sub": "12.2",
+   "tier": "supplement",
+   "front": "Balanced equation for aerobic respiration",
+   "back": "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O"
+  },
+  {
+   "sub": "12.2",
+   "tier": "core",
+   "front": "Reactants of aerobic respiration",
+   "back": "Glucose and oxygen."
+  },
+  {
+   "sub": "12.2",
+   "tier": "core",
+   "front": "Products of aerobic respiration",
+   "back": "Carbon dioxide and water."
+  },
+  {
+   "sub": "12.2",
+   "tier": "core",
+   "front": "Why aerobic respiration releases a lot of energy",
+   "back": "Glucose is broken down completely to carbon dioxide and water."
+  },
+  {
+   "sub": "12.2",
+   "tier": "supplement",
+   "front": "Organelle where most aerobic respiration happens",
+   "back": "Mitochondria."
+  },
+  {
+   "sub": "12.2",
+   "tier": "core",
+   "front": "How carbon dioxide from respiration leaves a human",
+   "back": "Carried in blood plasma to the lungs, diffuses into alveoli, breathed out."
+  },
+  {
+   "sub": "12.2",
+   "tier": "core",
+   "front": "Respiration versus photosynthesis: which happens only in the light?",
+   "back": "Photosynthesis. Respiration happens all the time."
+  },
+  {
+   "sub": "12.2",
+   "tier": "supplement",
+   "front": "Number of oxygen atoms on each side of the aerobic equation",
+   "back": "18 on each side."
+  },
+  {
+   "sub": "12.3",
+   "tier": "core",
+   "front": "Anaerobic respiration (definition)",
+   "back": "The chemical reactions in cells that break down nutrient molecules to release energy without using oxygen."
+  },
+  {
+   "sub": "12.3",
+   "tier": "core",
+   "front": "Energy from anaerobic compared with aerobic respiration",
+   "back": "Anaerobic releases much less energy per glucose molecule."
+  },
+  {
+   "sub": "12.3",
+   "tier": "core",
+   "front": "Word equation for anaerobic respiration in yeast",
+   "back": "glucose → alcohol + carbon dioxide"
+  },
+  {
+   "sub": "12.3",
+   "tier": "core",
+   "front": "Word equation for anaerobic respiration in muscles",
+   "back": "glucose → lactic acid"
+  },
+  {
+   "sub": "12.3",
+   "tier": "supplement",
+   "front": "Balanced equation for anaerobic respiration in yeast",
+   "back": "C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂"
+  },
+  {
+   "sub": "12.3",
+   "tier": "core",
+   "front": "When do muscles respire anaerobically?",
+   "back": "During vigorous exercise, when oxygen cannot be supplied fast enough."
+  },
+  {
+   "sub": "12.3",
+   "tier": "core",
+   "front": "Do muscles make carbon dioxide in anaerobic respiration?",
+   "back": "No. Muscles make lactic acid only."
+  },
+  {
+   "sub": "12.3",
+   "tier": "core",
+   "front": "Why anaerobic respiration releases less energy",
+   "back": "Glucose is only partly broken down; the products still contain much energy."
+  },
+  {
+   "sub": "12.3",
+   "tier": "core",
+   "front": "Why bread dough rises",
+   "back": "Yeast respires sugar, releasing carbon dioxide; gas bubbles make the dough rise."
+  },
+  {
+   "sub": "12.3",
+   "tier": "core",
+   "front": "Useful product of yeast in brewing and biofuel",
+   "back": "Ethanol (alcohol)."
+  },
+  {
+   "sub": "12.3",
+   "tier": "supplement",
+   "front": "Oxygen debt",
+   "back": "The extra oxygen needed after vigorous exercise to break down lactic acid built up in muscles and blood."
+  },
+  {
+   "sub": "12.3",
+   "tier": "supplement",
+   "front": "Where lactic acid is broken down",
+   "back": "In the liver, by aerobic respiration."
+  },
+  {
+   "sub": "12.3",
+   "tier": "supplement",
+   "front": "Why heart rate stays high after exercise",
+   "back": "To transport lactic acid in the blood from the muscles to the liver."
+  },
+  {
+   "sub": "12.3",
+   "tier": "supplement",
+   "front": "Why breathing stays deep and fast after exercise",
+   "back": "To supply oxygen for the aerobic respiration of lactic acid in the liver."
+  },
+  {
+   "sub": "12.3",
+   "tier": "supplement",
+   "front": "Is lactic acid breathed out?",
+   "back": "No. It is respired aerobically in the liver."
+  },
+  {
+   "sub": "12.3",
+   "tier": "supplement",
+   "front": "Oxygen uptake after exercise on a graph",
+   "back": "Stays above resting level for a time: the oxygen debt being repaid."
+  }
+ ]
+}

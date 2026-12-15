@@ -1,0 +1,1713 @@
+{
+ "topic": "t14",
+ "subtopics": [
+  {
+   "code": "14.1",
+   "title": "Coordination and response",
+   "from": [
+    "lesson-gis-y11-nervous-system",
+    "lesson-gis-y11-reflex-synapse",
+    "lesson-t14",
+    "lesson-t14-detail-nerves",
+    "lesson-t14-detail-feedback"
+   ],
+   "first": "The nervous system lets the body respond quickly to changes. Electrical impulses travel along neurones from receptors to the central nervous system and out to effectors. Reflexes are automatic, rapid responses, and synapses pass impulses from one neurone to the next in one direction only.",
+   "notes": [
+    "## One model for every response",
+    "Almost every response follows the same pattern: **stimulus → receptor → coordinator → effector → response**.",
+    "- A **stimulus** is a change in the surroundings or inside the body.",
+    "- A **receptor** detects the stimulus.",
+    "- A **coordinator**, such as the brain or spinal cord, links the information to the right effector.",
+    "- An **effector**, a **muscle** or a **gland**, carries out the response.",
+    "Humans have two coordination systems: the **nervous system** (electrical impulses along neurones, fast) and the **endocrine system** (hormones in the blood, slower; see 14.3).",
+    "## The mammalian nervous system",
+    "**Electrical impulses travel along neurones.** A neurone is a nerve cell specialised to carry impulses; a **nerve** is a bundle of many neurones.",
+    "| Part | Made of | Role |",
+    "| Central nervous system (CNS) | Brain and spinal cord | Coordinates: links receptors to effectors |",
+    "| Peripheral nervous system (PNS) | Nerves outside the brain and spinal cord | Carries impulses to and from the CNS |",
+    "The **role of the nervous system** is the **coordination and regulation of body functions**. It links information from receptors to the correct effectors, so responses happen at the right time and place, and it regulates functions that keep going without conscious thought, such as breathing rate and heart rate.",
+    "If the spinal cord is badly damaged, impulses cannot pass the injury: sensory impulses from below it cannot reach the brain (loss of feeling) and motor impulses cannot reach muscles below it (loss of movement).",
+    "## Three types of neurone",
+    "| Neurone | Carries impulses | Where / how to identify it |",
+    "| Sensory | From a receptor to the CNS | Cell body part-way along the fibre, just outside the spinal cord |",
+    "| Relay | From the sensory neurone to the motor neurone | Short; entirely inside the CNS |",
+    "| Motor | From the CNS to an effector | Cell body at one end, inside the CNS; long fibre to a muscle or gland |",
+    "!def Neurone | A nerve cell, specialised to carry electrical impulses.",
+    "## The reflex arc",
+    "A **simple reflex arc** is the pathway of a reflex:",
+    "- **receptor**: detects the stimulus (for example temperature receptors in the skin)",
+    "- **sensory neurone**: carries impulses to the spinal cord",
+    "- **relay neurone**: passes impulses on inside the spinal cord",
+    "- **motor neurone**: carries impulses to the effector",
+    "- **effector**: a muscle contracts (or a gland secretes), giving the response",
+    "| Part of the arc | Hand touching a hot object |",
+    "| Stimulus | Heat from the hot object |",
+    "| Receptor | Temperature receptors in the skin |",
+    "| Sensory neurone | Carries impulses from the skin to the spinal cord |",
+    "| Relay neurone | Passes impulses on inside the spinal cord |",
+    "| Motor neurone | Carries impulses to the arm muscle |",
+    "| Effector | Arm muscle contracts |",
+    "| Response | Hand is pulled away |",
+    "## Reflex actions",
+    "!def Reflex action | A means of automatically and rapidly integrating and coordinating stimuli with the responses of effectors (muscles and glands).",
+    "- Reflexes are **automatic**: no conscious decision is needed, so they are fast enough to protect the body.",
+    "- Voluntary actions involve a conscious decision by the brain; they are slower and can vary.",
+    "- Examples: withdrawing the hand from a hot object, blinking, the pupil reflex, and salivating when food is in the mouth (the effector is a gland).",
+    "- In a withdrawal reflex, impulses also travel up the spinal cord to the brain, so you feel the pain, usually after the hand has moved.",
+    "## Synapses",
+    "!def Synapse | A junction between two neurones.",
+    "Neurones in a reflex arc do not touch: there is a synapse between each pair, so a three-neurone arc has two synapses in the spinal cord.",
+    "### Structure of a synapse [Extended]",
+    "- **Vesicles** containing **neurotransmitter** molecules in the end of the first neurone (often with many mitochondria)",
+    "- the **synaptic gap**, a very narrow space between the neurones",
+    "- **receptor proteins** on the membrane of the next neurone",
+    "### Events at a synapse [Extended]",
+    "- An impulse arrives and **stimulates the release of neurotransmitter** molecules from vesicles into the synaptic gap.",
+    "- The neurotransmitter molecules **diffuse across the gap**.",
+    "- They **bind with receptor proteins** on the next neurone; their shape fits the receptor.",
+    "- An **impulse is then stimulated** in the next neurone.",
+    "### Impulses travel one way [Extended]",
+    "**Synapses ensure that impulses travel in one direction only**: neurotransmitter is released only from the first neurone, and receptor proteins are present only on the next neurone.",
+    "!warn The impulse does not jump across the gap, and neurotransmitter is not carried in the blood. It diffuses across the synaptic gap."
+   ],
+   "watch": [
+    "Saying neurones carry messages or signals. Say electrical impulses travel along neurones.",
+    "Mixing up a nerve (a bundle of neurones) with a neurone (one cell).",
+    "Getting the reflex arc out of order. Receptor, sensory, relay, motor, effector.",
+    "Saying the impulse jumps across the synapse. Neurotransmitter diffuses across the gap and binds to receptor proteins."
+   ],
+   "marks": [
+    [
+     "What travels along neurones",
+     "**electrical impulses**"
+    ],
+    [
+     "Central nervous system",
+     "**brain** and **spinal cord**"
+    ],
+    [
+     "Peripheral nervous system",
+     "**nerves outside** the brain and spinal cord"
+    ],
+    [
+     "Role of the nervous system",
+     "**coordination** and **regulation** of **body functions**"
+    ],
+    [
+     "Order of a simple reflex arc",
+     "**receptor** ; **sensory neurone** ; **relay neurone** ; **motor neurone** ; **effector**"
+    ],
+    [
+     "Describe a reflex action",
+     "**automatically** and **rapidly** ; **integrating** and **coordinating stimuli** ; with **responses of effectors** (muscles and glands)"
+    ],
+    [
+     "Function of a motor neurone",
+     "carries impulses **from the CNS** to an **effector**"
+    ],
+    [
+     "Define a synapse",
+     "a **junction** between **two neurones**"
+    ],
+    [
+     "Structure of a synapse [Extended]",
+     "**vesicles** containing **neurotransmitter** ; **synaptic gap** ; **receptor proteins** (on the next neurone)"
+    ],
+    [
+     "Events at a synapse [Extended]",
+     "impulse stimulates **release of neurotransmitter** from vesicles ; neurotransmitter **diffuses across the gap** ; **binds with receptor proteins** ; **impulse stimulated in the next neurone**"
+    ],
+    [
+     "Why impulses cross synapses one way [Extended]",
+     "neurotransmitter **released only by the first neurone** ; **receptor proteins only on the next** neurone"
+    ]
+   ]
+  },
+  {
+   "code": "14.2",
+   "title": "Sense organs",
+   "from": [
+    "lesson-gis-y11-eye",
+    "lesson-gis-y11-pupil-accommodation",
+    "lesson-t14-detail-nerves",
+    "lesson-t14-detail-feedback"
+   ],
+   "first": "Sense organs are groups of receptor cells that respond to particular stimuli. The eye focuses light on to the retina, whose receptors send impulses to the brain. The pupil reflex controls how much light enters, and accommodation changes the shape of the lens to focus on near and distant objects.",
+   "notes": [
+    "## Sense organs",
+    "**Sense organs** are **groups of receptor cells** responding to **specific stimuli**: **light, sound, touch, temperature and chemicals**.",
+    "| Sense organ | Stimulus |",
+    "| Eye | Light |",
+    "| Ear | Sound |",
+    "| Skin | Touch and temperature |",
+    "| Tongue and nose | Chemicals |",
+    "When receptors are stimulated they start electrical impulses in sensory neurones, which carry them to the CNS.",
+    "## Structures of the eye",
+    "You must identify these in diagrams: **cornea, iris, pupil, lens, retina, optic nerve and blind spot**.",
+    "| Part | Function |",
+    "| Cornea | Transparent front of the eye; **refracts light** |",
+    "| Iris | Coloured ring of muscle; **controls how much light enters the pupil** |",
+    "| Pupil | The hole in the centre of the iris through which light enters |",
+    "| Lens | **Focuses light on to the retina** |",
+    "| Retina | **Contains light receptors**, some sensitive to light of **different colours** |",
+    "| Optic nerve | **Carries impulses to the brain** |",
+    "| Blind spot | Where the optic nerve leaves the eye; no light receptors |",
+    "Path of light: **cornea → pupil → lens → retina**. The optic nerve carries impulses, not light.",
+    "The cornea does most of the refracting; the lens adjusts the focus.",
+    "### The blind spot",
+    "There are no receptors where the optic nerve leaves the eye, so light falling there is not detected. You do not usually notice, because the two eyes see overlapping areas and the brain fills the gap.",
+    "## The pupil reflex",
+    "The pupil reflex is a reflex: stimulus = change in light intensity; receptors = light receptors in the retina; impulses go to the brain and back to the iris (the effector).",
+    "| Light intensity | Pupil diameter | Why it helps |",
+    "| Bright | Decreases (pupil narrows) | Less light enters, protecting the retina from damage |",
+    "| Dim | Increases (pupil widens) | More light enters so the retina can detect enough |",
+    "Graphs show pupil diameter falling as light intensity rises.",
+    "### Circular and radial muscles [Extended]",
+    "The iris has two sets of muscles that are **antagonistic**: when one contracts, the other relaxes.",
+    "| Light | Circular muscles | Radial muscles | Pupil |",
+    "| Bright | Contract | Relax | Narrows (constricts) |",
+    "| Dim | Relax | Contract | Widens (dilates) |",
+    "Circular muscles form rings round the pupil; radial muscles run outwards like spokes. Muscles can only pull, so two sets are needed to change the pupil in both directions.",
+    "## Accommodation [Extended]",
+    "!def Accommodation | Changing the shape of the lens to focus light from near or distant objects on to the retina. [Extended]",
+    "The **ciliary muscle** is a ring around the lens, attached to it by **suspensory ligaments**.",
+    "| Feature | Near object | Distant object |",
+    "| Ciliary muscles | Contract | Relax |",
+    "| Suspensory ligaments | Slacken (less tension) | Tighten (more tension) |",
+    "| Lens shape | Fatter, more rounded | Thinner |",
+    "| Refraction of light | More | Less |",
+    "Light from a near object is spreading out (diverging) when it reaches the eye, so it must be refracted more; light from a distant object is almost parallel.",
+    "!exam Give accommodation in order: ciliary muscles, then suspensory ligaments, then lens shape, then refraction.",
+    "## Rods and cones [Extended]",
+    "### Distribution",
+    "- **Cones** are packed most densely at the **fovea**, with fewer towards the edges of the retina.",
+    "- **Rods** are spread over the rest of the retina, most numerous outside the fovea; there are **no rods at the fovea**.",
+    "- There are **no rods or cones at the blind spot**.",
+    "### Function",
+    "| Feature | Rods | Cones |",
+    "| Sensitivity | **Greater sensitivity**: work in dim light | Need brighter light |",
+    "| Vision | **Night vision**, no colour | **Colour vision**: **three different kinds**, absorbing light of **different colours** |",
+    "| Where most numerous | Outside the fovea | At the fovea |",
+    "At dusk shapes are visible but colours fade, because only the rods are working.",
+    "### The fovea",
+    "The **fovea** is a small pit in the retina, almost directly opposite the lens. It has the most tightly packed cones and no rods, so it gives the **sharpest, most detailed colour vision**. It is in a different position from the blind spot."
+   ],
+   "watch": [
+    "Including the optic nerve in the path of light. Light goes cornea, pupil, lens, retina; the optic nerve carries impulses.",
+    "Reversing accommodation. For a near object the ciliary muscles contract and the suspensory ligaments slacken.",
+    "Writing 'the pupil muscles contract'. Name the circular or radial muscles.",
+    "Confusing ciliary muscles (focusing) with iris muscles (amount of light).",
+    "Putting rods at the fovea. The fovea has cones only."
+   ],
+   "marks": [
+    [
+     "Describe sense organs",
+     "**groups of receptor cells** ; responding to **specific stimuli** (light, sound, touch, temperature, chemicals)"
+    ],
+    [
+     "Function of the cornea",
+     "**refracts** light"
+    ],
+    [
+     "Function of the iris",
+     "**controls how much light enters** the pupil"
+    ],
+    [
+     "Function of the lens",
+     "**focuses** light **on to the retina**"
+    ],
+    [
+     "Function of the retina",
+     "contains **light receptors** ; some sensitive to **different colours**"
+    ],
+    [
+     "Function of the optic nerve",
+     "carries **impulses** to the **brain**"
+    ],
+    [
+     "Pupil reflex in bright light",
+     "pupil **diameter decreases** ; **less light** enters ; **protects the retina**"
+    ],
+    [
+     "Pupil reflex in bright light: muscles [Extended]",
+     "**circular muscles contract** ; **radial muscles relax** ; **antagonistic**"
+    ],
+    [
+     "Focusing on a near object [Extended]",
+     "**ciliary muscles contract** ; **suspensory ligaments slacken** ; lens **fatter / more rounded** ; light **refracted more**"
+    ],
+    [
+     "Focusing on a distant object [Extended]",
+     "**ciliary muscles relax** ; **suspensory ligaments tighten** ; lens **thinner** ; light **refracted less**"
+    ],
+    [
+     "Function of rods [Extended]",
+     "**more sensitive** to light ; **night vision**"
+    ],
+    [
+     "Function of cones [Extended]",
+     "**three kinds** ; absorb light of **different colours** ; **colour vision**"
+    ],
+    [
+     "Fovea: position and function [Extended]",
+     "part of retina **opposite the lens** ; **most cones** / no rods ; **sharpest / most detailed colour vision**"
+    ]
+   ]
+  },
+  {
+   "code": "14.3",
+   "title": "Hormones",
+   "from": [
+    "lesson-gis-y11-hormones",
+    "lesson-t14-detail-hormones",
+    "lesson-gis-y11-blood-glucose"
+   ],
+   "first": "Hormones are chemicals made by endocrine glands and carried by the blood to target organs. They act more slowly than nerve impulses but their effects last longer. Adrenaline prepares the body for 'fight or flight'.",
+   "notes": [
+    "## What a hormone is",
+    "!def Hormone | A chemical substance, produced by a gland and carried by the blood, which alters the activity of one or more specific target organs.",
+    "Insulin shows every part of the definition: it is a **chemical**, **produced by a gland** (the pancreas), **carried by the blood**, and it **alters the activity of target organs** so that blood glucose concentration decreases.",
+    "Hormones reach the whole body in the blood but affect only their **target organs**.",
+    "Endocrine glands secrete hormones **directly into the blood**. The pancreas also makes digestive enzymes, but these travel along a duct, so they are not hormones.",
+    "## Endocrine glands and their hormones",
+    "You must identify these glands in diagrams and state their hormones:",
+    "| Gland | Position | Hormone |",
+    "| Adrenal glands | On top of the kidneys | Adrenaline |",
+    "| Pancreas | Just below the stomach | Insulin (and glucagon [Extended]) |",
+    "| Testes | In the scrotum | Testosterone |",
+    "| Ovaries | Lower abdomen, either side of the uterus | Oestrogen |",
+    "- **Glucagon is also secreted by the pancreas.** [Extended]",
+    "- Testosterone and oestrogen control secondary sexual characteristics at puberty (Topic 16).",
+    "## Adrenaline: fight or flight",
+    "**Adrenaline** is the hormone secreted by the adrenal glands in **'fight or flight'** situations, such as a sudden fright or danger. Its effects:",
+    "- **increased breathing rate**: more oxygen is taken into the blood",
+    "- **increased heart rate**: blood carrying oxygen and glucose reaches the muscles faster",
+    "- **increased pupil diameter**: more light enters the eyes",
+    "### Adrenaline and metabolic activity [Extended]",
+    "Adrenaline helps control metabolic activity by:",
+    "- **increasing the blood glucose concentration**",
+    "- **increasing heart rate**",
+    "More glucose, delivered faster with more oxygen, means muscle cells can respire faster and release more energy for contraction.",
+    "## Nervous and hormonal control compared",
+    "The syllabus compares them in terms of **speed of action** and **duration of effect**.",
+    "| Feature | Nervous control | Hormonal control |",
+    "| Speed of action | Faster | Slower |",
+    "| Duration of effect | Shorter-lasting | Longer-lasting |",
+    "| Signal | Electrical impulses | Chemicals (hormones) |",
+    "| Carried | Along neurones | In the blood |",
+    "Many situations use both: in a fright, nerve impulses trigger the adrenal glands to release adrenaline.",
+    "!exam Pair both sides of each comparison: 'nervous control is faster than hormonal control' scores; 'nervous control is fast' alone may not."
+   ],
+   "watch": [
+    "Saying hormones travel along nerves. They are carried in the blood.",
+    "Giving a comparison with only one side. Say nervous is faster and shorter-lasting than hormonal.",
+    "Writing that adrenaline narrows the pupils. It increases pupil diameter.",
+    "Saying the adrenal glands are in the brain. They sit on top of the kidneys."
+   ],
+   "marks": [
+    [
+     "Describe a hormone",
+     "**chemical** substance ; **produced by a gland** ; **carried by the blood** ; **alters the activity** of **target organs**"
+    ],
+    [
+     "Gland that secretes adrenaline",
+     "**adrenal glands**"
+    ],
+    [
+     "Hormone secreted by the pancreas (Core)",
+     "**insulin**"
+    ],
+    [
+     "Hormone secreted by the testes",
+     "**testosterone**"
+    ],
+    [
+     "Hormone secreted by the ovaries",
+     "**oestrogen**"
+    ],
+    [
+     "Effects of adrenaline",
+     "**increased breathing rate** ; **increased heart rate** ; **increased pupil diameter**"
+    ],
+    [
+     "When adrenaline is secreted",
+     "in **fight or flight** situations / fright / danger"
+    ],
+    [
+     "Nervous compared with hormonal control",
+     "nervous is **faster** ; nervous effect is **shorter-lasting** ; hormonal **slower** and **longer-lasting**"
+    ],
+    [
+     "Second hormone from the pancreas [Extended]",
+     "**glucagon**"
+    ],
+    [
+     "Role of adrenaline in metabolic activity [Extended]",
+     "**increases blood glucose concentration** ; **increases heart rate** ; more glucose / oxygen to muscles for **respiration**"
+    ]
+   ]
+  },
+  {
+   "code": "14.4",
+   "title": "Homeostasis",
+   "from": [
+    "lesson-gis-y11-thermoregulation",
+    "lesson-gis-y11-blood-glucose",
+    "lesson-t14-detail-feedback",
+    "lesson-t14-detail-hormones",
+    "lesson-t14"
+   ],
+   "first": "Homeostasis keeps conditions inside the body steady so that cells and enzymes work well. Insulin lowers blood glucose. In Extended, negative feedback returns a condition to its set point: insulin and glucagon act on the liver to control blood glucose, and the skin and brain keep body temperature close to 37 °C.",
+   "notes": [
+    "## What homeostasis is",
+    "!def Homeostasis | The maintenance of a constant internal environment.",
+    "Conditions such as body temperature, blood glucose concentration and the water content of the blood are kept within narrow limits.",
+    "- Enzymes work best near 37 °C, so body temperature is kept close to this.",
+    "- Cells need a steady supply of glucose for respiration; the brain depends on it all the time.",
+    "- Steady water content stops cells gaining or losing too much water by osmosis (the kidneys, Topic 13).",
+    "## Insulin",
+    "**Insulin decreases blood glucose concentration.** It is secreted by the pancreas.",
+    "Blood glucose rises after a meal containing carbohydrate, as glucose is absorbed from the small intestine, and falls during exercise and long periods without food. On a graph, a rise after a meal followed by a fall back to normal shows insulin working.",
+    "## Negative feedback [Extended]",
+    "!def Negative feedback | A control mechanism in which a change away from the set point is detected and causes a response that returns the condition to the set point. [Extended]",
+    "- The **set point** is the normal level, such as 37 °C for body temperature.",
+    "- A change away from it is detected; effectors bring about a response in the **opposite direction**.",
+    "- As the level returns to the set point the response is reduced or switched off.",
+    "- So the level rises and falls a little around the set point; it is never perfectly constant.",
+    "## Control of blood glucose [Extended]",
+    "| Blood glucose | Hormone from the pancreas | Effect in the liver | Result |",
+    "| Too high (after a meal) | Insulin | Glucose converted to glycogen (stored) | Concentration decreases |",
+    "| Too low (exercise, fasting) | Glucagon | Glycogen converted to glucose, released into the blood | Concentration increases |",
+    "- The **pancreas** detects the change and secretes the hormone; the **liver** is the main effector.",
+    "- Insulin also makes cells such as muscle cells take up more glucose.",
+    "### Glucose, glycogen and glucagon",
+    "- **Glucose**: the sugar carried in the blood and used in respiration.",
+    "- **Glycogen**: the insoluble storage carbohydrate in the liver and muscles.",
+    "- **Glucagon**: a hormone from the pancreas.",
+    "## Type 1 diabetes [Extended]",
+    "In type 1 diabetes the pancreas does not make (enough) insulin, so blood glucose rises higher after a meal and stays high for longer.",
+    "Treatment:",
+    "- **insulin injections** (insulin is a protein, so it would be digested if swallowed)",
+    "- **regular monitoring of blood glucose concentration**",
+    "- **controlling the diet**, especially carbohydrate intake",
+    "- **planning exercise**, which lowers blood glucose",
+    "## The skin [Extended]",
+    "Identify in diagrams and images: **hairs, hair erector muscles, sweat glands, receptors, sensory neurones, blood vessels and fatty tissue**.",
+    "| Structure | Role in temperature control |",
+    "| Hairs | Trap a layer of insulating air when raised |",
+    "| Hair erector muscles | Contract to raise the hairs |",
+    "| Sweat glands | Secrete sweat on to the skin surface |",
+    "| Receptors | Detect temperature |",
+    "| Sensory neurones | Carry impulses from receptors to the brain |",
+    "| Blood vessels | Arterioles change blood flow to surface capillaries |",
+    "| Fatty tissue | Insulation under the skin |",
+    "## Controlling body temperature [Extended]",
+    "### The role of the brain",
+    "The **brain** monitors the temperature of the blood and receives impulses from skin temperature receptors. It compares the temperature with the set point (about 37 °C) and sends impulses to effectors.",
+    "### Too hot",
+    "- **Sweating**: sweat glands secrete sweat; water in the sweat **evaporates**, transferring heat energy from the skin.",
+    "- **Vasodilation**: arterioles supplying the skin surface capillaries **widen**, so more blood flows near the surface and more heat is lost by radiation.",
+    "- Hair erector muscles relax, so hairs lie flat.",
+    "### Too cold",
+    "- **Shivering**: muscles contract rapidly; respiration in them releases heat.",
+    "- **Vasoconstriction**: arterioles supplying the skin surface capillaries **narrow**, so less blood flows near the surface and less heat is lost.",
+    "- Hair erector muscles contract, raising the hairs to trap a layer of insulating air (most effective in furry mammals).",
+    "- **Insulation**: fatty tissue under the skin reduces heat loss at all times.",
+    "| Response | Too hot | Too cold |",
+    "| Skin arterioles | Vasodilation: widen | Vasoconstriction: narrow |",
+    "| Sweating | Increases | Decreases |",
+    "| Shivering | None | Muscles contract, releasing heat from respiration |",
+    "| Hairs | Lie flat | Raised, trapping air |",
+    "!warn Blood vessels do not move up or down in the skin, and capillaries do not widen. The arterioles supplying the capillaries widen or narrow.",
+    "!warn Sweat cools only when it evaporates. Sweat that drips off removes little heat."
+   ],
+   "watch": [
+    "Mixing up glucagon (a hormone), glycogen (a store) and glucose (a sugar).",
+    "Saying capillaries dilate or move nearer the skin. Arterioles supplying the skin capillaries widen or narrow.",
+    "Saying sweat itself is cold. It is the evaporation of sweat that transfers heat from the skin.",
+    "Saying insulin is taken as a tablet. It is a protein and would be digested, so it is injected."
+   ],
+   "marks": [
+    [
+     "Define homeostasis",
+     "the **maintenance** of a **constant internal environment**"
+    ],
+    [
+     "Effect of insulin",
+     "**decreases blood glucose concentration**"
+    ],
+    [
+     "Negative feedback [Extended]",
+     "change from the **set point** is **detected** ; response **returns** it **to the set point** / reverses the change"
+    ],
+    [
+     "Blood glucose too high [Extended]",
+     "pancreas secretes **insulin** ; liver converts **glucose to glycogen** ; blood glucose **decreases**"
+    ],
+    [
+     "Blood glucose too low [Extended]",
+     "pancreas secretes **glucagon** ; liver converts **glycogen to glucose** ; released into the blood"
+    ],
+    [
+     "Treatment of type 1 diabetes [Extended]",
+     "**insulin injections** ; **monitoring blood glucose** ; controlling **diet / carbohydrate intake** ; and **exercise**"
+    ],
+    [
+     "Structures in the skin [Extended]",
+     "**hairs** ; **hair erector muscles** ; **sweat glands** ; **receptors** ; **sensory neurones** ; **blood vessels** ; **fatty tissue**"
+    ],
+    [
+     "How sweating cools the body [Extended]",
+     "sweat **evaporates** ; **transfers heat** from the skin"
+    ],
+    [
+     "Vasodilation [Extended]",
+     "**arterioles** supplying skin **surface capillaries** **widen** ; **more blood** near surface ; **more heat lost**"
+    ],
+    [
+     "Vasoconstriction [Extended]",
+     "**arterioles** **narrow** ; **less blood** to surface capillaries ; **less heat lost**"
+    ],
+    [
+     "How shivering warms the body [Extended]",
+     "muscles **contract** rapidly ; **respiration** releases **heat**"
+    ],
+    [
+     "Role of the brain in temperature control [Extended]",
+     "**detects** / monitors blood temperature ; compares with **set point** ; sends **impulses to effectors**"
+    ]
+   ]
+  },
+  {
+   "code": "14.5",
+   "title": "Tropic responses",
+   "from": [
+    "lesson-gis-y10-auxins",
+    "lesson-t14-detail-hormones",
+    "lesson-t14-detail-feedback"
+   ],
+   "first": "Plants respond to stimuli by changing their direction of growth. Shoots grow towards light and away from gravity, and roots grow towards gravity. In Extended, these responses are controlled chemically by auxin, which makes cells elongate on one side.",
+   "notes": [
+    "## Tropisms",
+    "A **tropism** is a growth response of a plant towards or away from a stimulus. It is slow: it is measured over hours or days.",
+    "!def Gravitropism | A response in which parts of a plant grow towards or away from gravity.",
+    "!def Phototropism | A response in which parts of a plant grow towards or away from the direction of the light source.",
+    "A response is **positive** if the part grows **towards** the stimulus and **negative** if it grows **away** from it.",
+    "| Plant part | Response to light | Response to gravity |",
+    "| Shoot | Grows towards it: positive phototropism | Grows away: negative gravitropism |",
+    "| Root | Usually grows away: negative phototropism | Grows towards it: positive gravitropism |",
+    "These responses help the plant survive: shoots place leaves where they can absorb more light for photosynthesis; roots anchor the plant and grow into soil to absorb water and mineral ions.",
+    "## Investigating phototropism",
+    "- Grow seedlings of the same species and age in three boxes: one lit from one side, one lit evenly from above (control), one in darkness.",
+    "- Keep temperature, water supply and time the same.",
+    "- After a few days, draw the seedlings or measure the angle of bending with a protractor.",
+    "- Result: shoots lit from one side bend towards the light; shoots lit evenly grow straight up.",
+    "## Investigating gravitropism",
+    "- Lay seedlings on their side, some on a stationary support and some on a **clinostat**, a slowly rotating disc.",
+    "- On the clinostat gravity acts on all sides equally, so there is no one-sided gravity stimulus.",
+    "- Keep them in the dark so light has no effect, and use several seedlings in each group.",
+    "| Seedlings laid on their side | Root | Shoot |",
+    "| Stationary support | Curves downwards | Curves upwards |",
+    "| Rotating clinostat | Grows straight out sideways | Grows straight out sideways |",
+    "Seeds pinned in different directions on moist cotton wool in a dish also show roots always turning down and shoots up.",
+    "## Chemical control of plant growth [Extended]",
+    "Phototropism and gravitropism of a shoot are examples of the **chemical control of plant growth** by the plant hormone **auxin**.",
+    "!def Auxin | A plant hormone made in the shoot tip that stimulates cell elongation. [Extended]",
+    "### The role of auxin in a shoot [Extended]",
+    "- **Auxin is made in the shoot tip.**",
+    "- **Auxin diffuses through the plant from the shoot tip.**",
+    "- **Auxin is unequally distributed in response to light and gravity.**",
+    "- **Auxin stimulates cell elongation.**",
+    "### Phototropism of a shoot [Extended]",
+    "- Light comes from one side.",
+    "- Auxin collects on the **shaded side** of the shoot.",
+    "- Cells on the shaded side **elongate** more than cells on the lit side.",
+    "- The shoot bends **towards the light**.",
+    "### Gravitropism of a shoot [Extended]",
+    "- A shoot is laid on its side (in the dark).",
+    "- Gravity causes auxin to collect on the **lower side**.",
+    "- Cells on the lower side elongate more.",
+    "- The shoot curves **upwards, away from gravity**.",
+    "### Evidence from shoot tips [Extended]",
+    "| Treatment | Light | Result |",
+    "| Intact shoot | From one side | Bends towards the light |",
+    "| Tip removed | From one side | No bending: no source of auxin |",
+    "| Tip covered by an opaque cap | From one side | Grows straight up: the tip detects the direction of light |",
+    "| Tip placed on agar, agar placed on cut stump | Even | Growth resumes: a chemical passed from the tip into the agar |",
+    "!warn Auxin makes cells elongate, not divide. Light does not destroy auxin; auxin moves to the shaded side."
+   ],
+   "watch": [
+    "Saying auxin makes cells divide on the shaded side. It stimulates cell elongation.",
+    "Saying light destroys auxin. The mark scheme credits auxin moving to, or collecting on, the shaded side.",
+    "Describing a tropism as movement of the whole plant. It is a growth response of part of the plant.",
+    "Using 'phototropism' for a root growing downwards. That is positive gravitropism."
+   ],
+   "marks": [
+    [
+     "Describe gravitropism",
+     "parts of a plant **grow** ; **towards or away from gravity**"
+    ],
+    [
+     "Describe phototropism",
+     "parts of a plant **grow** ; **towards or away from** the **direction of the light source**"
+    ],
+    [
+     "Response of shoots",
+     "**positive phototropism** ; **negative gravitropism**"
+    ],
+    [
+     "Response of roots",
+     "**positive gravitropism**"
+    ],
+    [
+     "Using a clinostat",
+     "**rotates** seedlings ; gravity acts **equally on all sides** / removes one-sided gravity ; acts as a **control**"
+    ],
+    [
+     "Controlled variables in a tropism investigation",
+     "same **species / age** of seedling ; same **temperature** ; same **water** ; same **time**"
+    ],
+    [
+     "Where auxin is made [Extended]",
+     "in the **shoot tip**"
+    ],
+    [
+     "Role of auxin in a shoot [Extended]",
+     "made in **shoot tip** ; **diffuses** from the tip ; **unequally distributed** in response to light / gravity ; stimulates **cell elongation**"
+    ],
+    [
+     "Phototropism explained [Extended]",
+     "auxin collects on the **shaded side** ; cells there **elongate more** ; shoot **bends towards the light**"
+    ],
+    [
+     "Gravitropism of a shoot explained [Extended]",
+     "auxin collects on the **lower side** ; cells on lower side **elongate more** ; shoot **grows upwards**"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "e-t14-01",
+   "tier": "core",
+   "subs": [
+    "14.1"
+   ],
+   "intro": "A girl accidentally pricks her finger on a pin and pulls her hand away before she feels any pain. Fig. 1.1 shows the reflex arc involved.",
+   "figs": [
+    {
+     "id": "Fig. 1.1",
+     "kind": "art",
+     "key": "cs-B13.1",
+     "letters": {
+      "A": "receptor",
+      "B": "sensory neurone",
+      "C": "relay neurone",
+      "D": "motor neurone",
+      "E": "spinal cord"
+     },
+     "caption": "Fig. 1.1 shows a reflex arc."
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)(i)",
+     "fig": "Fig. 1.1",
+     "stem": "Identify structures A, B, C and D.",
+     "max": 4,
+     "rubric": [
+      "A receptor ;",
+      "B sensory neurone ;",
+      "C relay neurone ;",
+      "D motor neurone ;"
+     ],
+     "explanation": "A is a receptor (in the skin), B a sensory neurone, C a relay neurone and D a motor neurone."
+    },
+    {
+     "label": "(a)(ii)",
+     "fig": "Fig. 1.1",
+     "stem": "Structure E and the brain form the central nervous system. Name structure E.",
+     "max": 1,
+     "rubric": [
+      "spinal cord ;"
+     ],
+     "explanation": "E is the spinal cord."
+    },
+    {
+     "label": "(b)",
+     "stem": "Name the effector in this reflex and describe its response.",
+     "max": 2,
+     "rubric": [
+      "(arm) muscle ;",
+      "contracts (pulling the hand away) ;"
+     ],
+     "explanation": "The effector is a muscle in the arm, which contracts and pulls the hand away from the pin."
+    },
+    {
+     "label": "(c)",
+     "stem": "Describe a reflex action.",
+     "max": 2,
+     "rubric": [
+      "automatic / no conscious decision ;",
+      "rapid ;",
+      "coordinates stimulus with response of effectors / muscles and glands ; max 2"
+     ],
+     "explanation": "A reflex action is a means of automatically and rapidly integrating and coordinating stimuli with the responses of effectors (muscles and glands)."
+    },
+    {
+     "label": "(d)",
+     "stem": "Suggest why it is an advantage that this response does not need a conscious decision.",
+     "max": 2,
+     "rubric": [
+      "faster (response) ;",
+      "less damage / protects the body / reduces injury ;"
+     ],
+     "explanation": "With no conscious decision the response is faster, so the hand is moved before much damage is done."
+    },
+    {
+     "label": "(e)",
+     "type": "mcq",
+     "stem": "What is a synapse?",
+     "options": [
+      "a bundle of neurones",
+      "a junction between two neurones",
+      "the cell body of a neurone",
+      "a receptor in the skin"
+     ],
+     "correct": 1,
+     "max": 1,
+     "explanation": "A synapse is a junction between two neurones."
+    }
+   ]
+  },
+  {
+   "id": "e-t14-02",
+   "tier": "supplement",
+   "subs": [
+    "14.1"
+   ],
+   "intro": "Impulses pass from one neurone to the next across synapses. Some drugs act at synapses. Drug P has a shape similar to a neurotransmitter and binds to the receptor proteins, but it does not stimulate an impulse.",
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Describe the structure of a synapse.",
+     "max": 3,
+     "rubric": [
+      "vesicles ;",
+      "containing neurotransmitter (molecules) ;",
+      "synaptic gap ;",
+      "receptor proteins on the (membrane of the) next neurone ; max 3"
+     ],
+     "explanation": "The end of the first neurone contains vesicles of neurotransmitter molecules. There is a narrow synaptic gap, and the membrane of the next neurone has receptor proteins."
+    },
+    {
+     "label": "(b)",
+     "stem": "Describe the events at a synapse when an impulse arrives.",
+     "max": 4,
+     "rubric": [
+      "impulse stimulates release of neurotransmitter from vesicles ;",
+      "into the synaptic gap ;",
+      "neurotransmitter diffuses across the gap ;",
+      "binds with receptor proteins on the next neurone ;",
+      "impulse stimulated in the next neurone ; max 4",
+      "R impulse jumps the gap"
+     ],
+     "explanation": "The impulse stimulates the release of neurotransmitter molecules from vesicles into the synaptic gap. The neurotransmitter diffuses across the gap and binds with receptor proteins on the next neurone, and an impulse is then stimulated in the next neurone."
+    },
+    {
+     "label": "(c)",
+     "stem": "Suggest how drug P would affect transmission across the synapse.",
+     "max": 2,
+     "rubric": [
+      "fewer receptor proteins available for neurotransmitter / blocks receptors ;",
+      "fewer / no impulses stimulated in the next neurone ;"
+     ],
+     "explanation": "Drug P binds to the receptor proteins, so the neurotransmitter cannot bind to them. Fewer impulses, or none, are stimulated in the next neurone."
+    },
+    {
+     "label": "(d)",
+     "stem": "Explain why synapses ensure that impulses travel in one direction only.",
+     "max": 2,
+     "rubric": [
+      "neurotransmitter only released from the first neurone / vesicles only on one side ;",
+      "receptor proteins only on the next neurone ;"
+     ],
+     "explanation": "Only the first neurone has vesicles that release neurotransmitter, and only the next neurone has receptor proteins, so impulses can only pass one way."
+    },
+    {
+     "label": "(e)",
+     "stem": "State what is meant by the peripheral nervous system.",
+     "max": 1,
+     "rubric": [
+      "nerves outside the brain and spinal cord ;"
+     ],
+     "explanation": "The nerves outside the brain and spinal cord."
+    }
+   ]
+  },
+  {
+   "id": "e-t14-03",
+   "tier": "supplement",
+   "subs": [
+    "14.2"
+   ],
+   "intro": "A student measured the diameter of a volunteer's pupil at different light intensities.",
+   "figs": [
+    {
+     "id": "Fig. 3.1",
+     "kind": "graph",
+     "type": "line",
+     "caption": "Fig. 3.1 shows the results.",
+     "x": {
+      "label": "Light intensity / arbitrary units",
+      "min": 0,
+      "max": 100,
+      "step": 20
+     },
+     "y": {
+      "label": "Pupil diameter / mm",
+      "min": 0,
+      "max": 8,
+      "step": 1
+     },
+     "series": [
+      {
+       "name": "Pupil diameter",
+       "points": [
+        [
+         0,
+         7.0
+        ],
+        [
+         10,
+         6.4
+        ],
+        [
+         20,
+         5.6
+        ],
+        [
+         40,
+         4.2
+        ],
+        [
+         60,
+         3.2
+        ],
+        [
+         80,
+         2.6
+        ],
+        [
+         100,
+         2.4
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)(i)",
+     "fig": "Fig. 3.1",
+     "stem": "Calculate the percentage decrease in pupil diameter between light intensities of 0 and 100 arbitrary units.",
+     "max": 2,
+     "rubric": [
+      "(7.0 − 2.4) ÷ 7.0 × 100 ;",
+      "65.7 (%) ; A 66"
+     ],
+     "explanation": "Decrease = 7.0 − 2.4 = 4.6 mm. 4.6 ÷ 7.0 × 100 = 65.7%."
+    },
+    {
+     "label": "(a)(ii)",
+     "stem": "Explain the advantage of the change in pupil diameter as light intensity increases.",
+     "max": 2,
+     "rubric": [
+      "less light enters the eye ;",
+      "protects the retina / prevents damage to receptors ;"
+     ],
+     "explanation": "The smaller pupil lets less light into the eye, protecting the retina from damage."
+    },
+    {
+     "label": "(b)",
+     "stem": "Explain how the muscles of the iris cause the change in pupil diameter in bright light.",
+     "max": 3,
+     "rubric": [
+      "circular muscles contract ;",
+      "radial muscles relax ;",
+      "antagonistic ;",
+      "pupil narrows / constricts ; max 3"
+     ],
+     "explanation": "In bright light the circular muscles of the iris contract and the radial muscles relax. The two sets are antagonistic, so the pupil narrows."
+    },
+    {
+     "label": "(c)",
+     "stem": "The volunteer then looked up from a book to a tree far away. Explain how the eye changes to focus on the tree.",
+     "max": 4,
+     "rubric": [
+      "ciliary muscles relax ;",
+      "suspensory ligaments tighten / tension increases ;",
+      "lens becomes thinner / less rounded ;",
+      "light refracted less ;",
+      "focused on the retina ; max 4"
+     ],
+     "explanation": "The ciliary muscles relax, so the suspensory ligaments tighten and pull the lens thinner. The thinner lens refracts the light less, focusing the light from the distant tree on the retina."
+    },
+    {
+     "label": "(d)",
+     "stem": "In dim light the volunteer could see the shape of objects but not their colours. Explain why, using your knowledge of rods and cones.",
+     "max": 3,
+     "rubric": [
+      "rods are more sensitive to light / work in dim light ;",
+      "rods do not give colour vision / give night vision ;",
+      "cones need brighter light ;",
+      "three kinds of cones absorb different colours (for colour vision) ; max 3"
+     ],
+     "explanation": "Rods are more sensitive to light, so they work in dim light, but they do not give colour vision. Cones, of three kinds that absorb light of different colours, give colour vision but need brighter light, so in dim light colours cannot be seen."
+    }
+   ]
+  },
+  {
+   "id": "e-t14-04",
+   "tier": "core",
+   "subs": [
+    "14.2",
+    "14.3"
+   ],
+   "intro": "A runner is waiting for the start of a race. She hears the starting gun and her body reacts.",
+   "figs": [
+    {
+     "id": "Fig. 4.1",
+     "kind": "art",
+     "key": "cs-B13.2",
+     "letters": {
+      "A": "pancreas",
+      "B": "adrenal glands",
+      "C": "ovaries"
+     },
+     "caption": "Fig. 4.1 shows the position of some endocrine glands."
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Name the sense organ that detects the starting gun and the type of stimulus it detects.",
+     "max": 2,
+     "rubric": [
+      "ear ;",
+      "sound ;"
+     ],
+     "explanation": "The ear detects the stimulus, which is sound."
+    },
+    {
+     "label": "(b)(i)",
+     "fig": "Fig. 4.1",
+     "stem": "Identify glands A, B and C on Fig. 4.1.",
+     "max": 3,
+     "rubric": [
+      "A pancreas ;",
+      "B adrenal glands ;",
+      "C ovaries ;"
+     ],
+     "explanation": "A is the pancreas, B the adrenal glands and C the ovaries."
+    },
+    {
+     "label": "(b)(ii)",
+     "fig": "Fig. 4.1",
+     "stem": "Name the hormone secreted by gland C.",
+     "max": 1,
+     "rubric": [
+      "oestrogen ;"
+     ],
+     "explanation": "The ovaries secrete oestrogen."
+    },
+    {
+     "label": "(c)",
+     "stem": "Before the race the runner secretes adrenaline. State three effects of adrenaline on her body.",
+     "max": 3,
+     "rubric": [
+      "increased breathing rate ;",
+      "increased heart rate ;",
+      "increased pupil diameter / pupils widen ;"
+     ],
+     "explanation": "Adrenaline increases her breathing rate, her heart rate and her pupil diameter."
+    },
+    {
+     "label": "(d)",
+     "stem": "Compare nervous control with hormonal control in terms of speed of action and duration of effect.",
+     "max": 2,
+     "rubric": [
+      "nervous control is faster (than hormonal) ;",
+      "nervous control effects are shorter-lasting (than hormonal) / ORA ;"
+     ],
+     "explanation": "Nervous control acts faster than hormonal control, and its effects are shorter-lasting; hormonal control is slower but its effects last longer."
+    },
+    {
+     "label": "(e)",
+     "type": "mcq",
+     "stem": "Which part of the eye controls how much light enters?",
+     "options": [
+      "cornea",
+      "iris",
+      "lens",
+      "retina"
+     ],
+     "correct": 1,
+     "max": 1,
+     "explanation": "The iris controls how much light enters through the pupil."
+    }
+   ]
+  },
+  {
+   "id": "e-t14-05",
+   "tier": "supplement",
+   "subs": [
+    "14.3",
+    "14.4"
+   ],
+   "intro": "Two people each drank a solution containing 75 g of glucose at time 0. Person Y has untreated type 1 diabetes. Their blood glucose concentrations were measured for 3 hours.",
+   "figs": [
+    {
+     "id": "Fig. 5.1",
+     "kind": "graph",
+     "type": "line",
+     "caption": "Fig. 5.1 shows blood glucose concentration after the glucose drink.",
+     "x": {
+      "label": "Time / min",
+      "min": 0,
+      "max": 180,
+      "step": 30
+     },
+     "y": {
+      "label": "Blood glucose / mmol per dm³",
+      "min": 0,
+      "max": 16,
+      "step": 2
+     },
+     "series": [
+      {
+       "name": "Person X",
+       "points": [
+        [
+         0,
+         5.0
+        ],
+        [
+         30,
+         7.6
+        ],
+        [
+         60,
+         6.6
+        ],
+        [
+         90,
+         5.6
+        ],
+        [
+         120,
+         5.0
+        ],
+        [
+         150,
+         4.8
+        ],
+        [
+         180,
+         5.0
+        ]
+       ]
+      },
+      {
+       "name": "Person Y",
+       "points": [
+        [
+         0,
+         7.5
+        ],
+        [
+         30,
+         12.0
+        ],
+        [
+         60,
+         14.5
+        ],
+        [
+         90,
+         14.0
+        ],
+        [
+         120,
+         13.0
+        ],
+        [
+         150,
+         12.0
+        ],
+        [
+         180,
+         11.0
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Fig. 5.1",
+     "stem": "Compare the changes in blood glucose concentration of person X and person Y.",
+     "max": 3,
+     "rubric": [
+      "both increase after the drink ;",
+      "Y's increases more / peak higher: 14.5 compared with 7.6 mmol per dm³ ;",
+      "X peaks earlier: 30 min compared with 60 min ;",
+      "X returns to starting level / 5.0 by 120 min, Y stays high / still 11.0 at 180 min ; max 3"
+     ],
+     "explanation": "Both rise after the drink. Person Y's rises much higher, to 14.5 mmol per dm³ at 60 minutes, while person X peaks at 7.6 mmol per dm³ at 30 minutes. Person X is back to 5.0 mmol per dm³ by 120 minutes, but person Y is still at 11.0 mmol per dm³ at 180 minutes."
+    },
+    {
+     "label": "(b)",
+     "stem": "Explain how person X's blood glucose concentration returns to normal after 30 minutes.",
+     "max": 3,
+     "rubric": [
+      "pancreas (detects increase and) secretes insulin ;",
+      "liver converts glucose to glycogen ;",
+      "cells take up glucose ;",
+      "negative feedback / returns to set point ; max 3"
+     ],
+     "explanation": "The pancreas detects the high blood glucose and secretes insulin. Insulin makes the liver convert glucose into glycogen and cells take up glucose, so blood glucose falls back to the set point by negative feedback."
+    },
+    {
+     "label": "(c)",
+     "fig": "Fig. 5.1",
+     "stem": "At 150 minutes, person X's blood glucose falls slightly below its starting value and then rises. Explain how it is raised.",
+     "max": 2,
+     "rubric": [
+      "pancreas secretes glucagon ;",
+      "liver converts glycogen to glucose (released into blood) ;"
+     ],
+     "explanation": "The pancreas secretes glucagon, which makes the liver convert glycogen into glucose and release it into the blood."
+    },
+    {
+     "label": "(d)",
+     "stem": "Outline the treatment of type 1 diabetes.",
+     "max": 3,
+     "rubric": [
+      "insulin injections ;",
+      "monitoring blood glucose concentration ;",
+      "controlling diet / carbohydrate intake ;",
+      "(planning) exercise ; max 3"
+     ],
+     "explanation": "Type 1 diabetes is treated with insulin injections, regular monitoring of blood glucose concentration, and control of the diet, especially carbohydrate intake, together with planned exercise."
+    },
+    {
+     "label": "(e)",
+     "stem": "Adrenaline also affects blood glucose concentration. State the effect of adrenaline on blood glucose concentration and on heart rate.",
+     "max": 2,
+     "rubric": [
+      "increases blood glucose concentration ;",
+      "increases heart rate ;"
+     ],
+     "explanation": "Adrenaline increases blood glucose concentration and increases heart rate."
+    }
+   ]
+  },
+  {
+   "id": "e-t14-06",
+   "tier": "supplement",
+   "subs": [
+    "14.4"
+   ],
+   "intro": "A man cycled on an exercise bike in a warm room for 30 minutes, then rested. His core body temperature and the rate of blood flow to the skin of his arm were measured.",
+   "figs": [
+    {
+     "id": "Table 6.1",
+     "kind": "table",
+     "caption": "Table 6.1 shows the results.",
+     "headers": [
+      "Time / min",
+      "Core body temperature / °C",
+      "Blood flow to skin / cm³ per 100 g per min"
+     ],
+     "rows": [
+      [
+       "0",
+       "37.0",
+       "4"
+      ],
+      [
+       "10",
+       "37.4",
+       "9"
+      ],
+      [
+       "20",
+       "37.7",
+       "15"
+      ],
+      [
+       "30",
+       "37.8",
+       "18"
+      ],
+      [
+       "40",
+       "37.3",
+       "10"
+      ],
+      [
+       "50",
+       "37.0",
+       "5"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Table 6.1",
+     "stem": "Describe the relationship between core body temperature and blood flow to the skin.",
+     "max": 2,
+     "rubric": [
+      "as temperature rises, blood flow to skin increases / positive correlation ;",
+      "data quote, e.g. 37.0 °C with 4 cm³ per 100 g per min and 37.8 °C with 18 cm³ per 100 g per min ;"
+     ],
+     "explanation": "As core body temperature rises, blood flow to the skin increases: at 37.0 °C it is 4 cm³ per 100 g per min, and at 37.8 °C it is 18 cm³ per 100 g per min."
+    },
+    {
+     "label": "(b)",
+     "stem": "Explain why core body temperature rose during the exercise.",
+     "max": 2,
+     "rubric": [
+      "muscles respire faster ;",
+      "more heat released ;"
+     ],
+     "explanation": "His muscles respired faster to release energy for contraction, and respiration releases heat."
+    },
+    {
+     "label": "(c)",
+     "stem": "Explain how the change in blood flow to the skin helps return the body temperature to normal.",
+     "max": 3,
+     "rubric": [
+      "vasodilation ;",
+      "arterioles supplying skin (surface) capillaries widen ;",
+      "more blood flows near the skin surface ;",
+      "more heat lost (by radiation) ; max 3",
+      "R capillaries move / dilate"
+     ],
+     "explanation": "The arterioles supplying the skin surface capillaries widen (vasodilation), so more blood flows near the surface of the skin and more heat is lost to the surroundings."
+    },
+    {
+     "label": "(d)",
+     "stem": "Describe one other response that would help to cool the man, and explain how it works.",
+     "max": 2,
+     "rubric": [
+      "sweat glands secrete (more) sweat ;",
+      "sweat evaporates, transferring heat from the skin ;"
+     ],
+     "explanation": "His sweat glands secrete more sweat. The water in the sweat evaporates, transferring heat energy from the skin."
+    },
+    {
+     "label": "(e)",
+     "fig": "Table 6.1",
+     "stem": "Explain how the results after 30 minutes show negative feedback.",
+     "max": 3,
+     "rubric": [
+      "temperature rose above the set point / 37 °C ;",
+      "change detected by the brain ;",
+      "responses reverse the change / reduce temperature ;",
+      "blood flow decreases as temperature returns to 37.0 °C / responses switched off ; max 3"
+     ],
+     "explanation": "Body temperature rose above the set point of 37 °C. The brain detected this and caused responses that reversed the change. As the temperature returned to 37.0 °C, the responses were reduced: blood flow to the skin fell back to 5 cm³ per 100 g per min."
+    },
+    {
+     "label": "(f)",
+     "type": "mcq",
+     "stem": "Which skin structure helps reduce heat loss in cold conditions?",
+     "options": [
+      "sweat glands",
+      "fatty tissue",
+      "sensory neurones",
+      "receptors"
+     ],
+     "correct": 1,
+     "max": 1,
+     "explanation": "Fatty tissue under the skin is an insulator."
+    }
+   ]
+  },
+  {
+   "id": "e-t14-07",
+   "tier": "supplement",
+   "subs": [
+    "14.5"
+   ],
+   "intro": "A student investigated the growth of oat seedlings. Groups of ten seedlings were treated in different ways and kept for two days. The mean angle of bending was measured.",
+   "figs": [
+    {
+     "id": "Table 7.1",
+     "kind": "table",
+     "caption": "Table 7.1 shows the treatments and results.",
+     "headers": [
+      "Group",
+      "Treatment",
+      "Light",
+      "Mean angle of bending towards the light / degrees"
+     ],
+     "rows": [
+      [
+       "1",
+       "Shoot left intact",
+       "From one side",
+       "38"
+      ],
+      [
+       "2",
+       "Shoot left intact",
+       "From above, evenly",
+       "0"
+      ],
+      [
+       "3",
+       "Shoot tip removed",
+       "From one side",
+       "0"
+      ],
+      [
+       "4",
+       "Shoot tip covered with a foil cap",
+       "From one side",
+       "2"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Name the response shown by the seedlings in group 1.",
+     "max": 1,
+     "rubric": [
+      "(positive) phototropism ;"
+     ],
+     "explanation": "Positive phototropism: the shoots grew towards the light."
+    },
+    {
+     "label": "(b)",
+     "stem": "State two variables that should be kept the same for all four groups.",
+     "max": 2,
+     "rubric": [
+      "species / type / age of seedling ;",
+      "temperature ;",
+      "water supply ;",
+      "time / two days ; max 2"
+     ],
+     "explanation": "The species and age of the seedlings, the temperature, the water supply and the time (two days)."
+    },
+    {
+     "label": "(c)",
+     "fig": "Table 7.1",
+     "stem": "Explain the result for group 1.",
+     "max": 4,
+     "rubric": [
+      "auxin made in the shoot tip ;",
+      "diffuses (down) from the tip ;",
+      "auxin collects on the shaded side ;",
+      "stimulates cell elongation ;",
+      "shaded side grows longer / elongates more so shoot bends towards light ; max 4"
+     ],
+     "explanation": "Auxin is made in the shoot tip and diffuses down the shoot. With light from one side, auxin collects on the shaded side, where it stimulates cell elongation. The shaded side grows longer than the lit side, so the shoot bends towards the light."
+    },
+    {
+     "label": "(d)",
+     "fig": "Table 7.1",
+     "stem": "Use the results for groups 3 and 4 to explain what they show about the shoot tip.",
+     "max": 2,
+     "rubric": [
+      "tip needed for bending / tip is the source of auxin (group 3) ;",
+      "tip detects (the direction of) light (group 4) ;"
+     ],
+     "explanation": "Group 3 shows the tip is needed for bending, because it is the source of auxin. Group 4 shows the tip detects the direction of light: when it is covered there is almost no bending."
+    },
+    {
+     "label": "(e)",
+     "stem": "A seedling is laid on its side in the dark. Describe and explain the growth of its shoot.",
+     "max": 3,
+     "rubric": [
+      "shoot grows / curves upwards / negative gravitropism ;",
+      "auxin collects on the lower side ;",
+      "cells on lower side elongate more ; max 3"
+     ],
+     "explanation": "The shoot curves upwards, away from gravity: negative gravitropism. Gravity causes auxin to collect on the lower side, where cells elongate more than on the upper side."
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "sub": "14.1",
+   "tier": "core",
+   "front": "What travels along neurones?",
+   "back": "Electrical impulses."
+  },
+  {
+   "sub": "14.1",
+   "tier": "core",
+   "front": "Central nervous system (CNS)",
+   "back": "The brain and spinal cord."
+  },
+  {
+   "sub": "14.1",
+   "tier": "core",
+   "front": "Peripheral nervous system (PNS)",
+   "back": "The nerves outside the brain and spinal cord."
+  },
+  {
+   "sub": "14.1",
+   "tier": "core",
+   "front": "Role of the nervous system",
+   "back": "Coordination and regulation of body functions."
+  },
+  {
+   "sub": "14.1",
+   "tier": "core",
+   "front": "Sensory neurone",
+   "back": "Carries impulses from a receptor to the CNS."
+  },
+  {
+   "sub": "14.1",
+   "tier": "core",
+   "front": "Relay neurone",
+   "back": "Inside the CNS; passes impulses from a sensory neurone to a motor neurone."
+  },
+  {
+   "sub": "14.1",
+   "tier": "core",
+   "front": "Motor neurone",
+   "back": "Carries impulses from the CNS to an effector."
+  },
+  {
+   "sub": "14.1",
+   "tier": "core",
+   "front": "Reflex arc in order",
+   "back": "Receptor → sensory neurone → relay neurone → motor neurone → effector."
+  },
+  {
+   "sub": "14.1",
+   "tier": "core",
+   "front": "Reflex action",
+   "back": "A means of automatically and rapidly integrating and coordinating stimuli with the responses of effectors (muscles and glands)."
+  },
+  {
+   "sub": "14.1",
+   "tier": "core",
+   "front": "Synapse",
+   "back": "A junction between two neurones."
+  },
+  {
+   "sub": "14.1",
+   "tier": "supplement",
+   "front": "What vesicles at a synapse contain",
+   "back": "Neurotransmitter molecules."
+  },
+  {
+   "sub": "14.1",
+   "tier": "supplement",
+   "front": "How neurotransmitter crosses the synaptic gap",
+   "back": "By diffusion."
+  },
+  {
+   "sub": "14.1",
+   "tier": "supplement",
+   "front": "Where the receptor proteins at a synapse are",
+   "back": "On the membrane of the next neurone."
+  },
+  {
+   "sub": "14.1",
+   "tier": "supplement",
+   "front": "Why synapses make impulses travel one way",
+   "back": "Only the first neurone releases neurotransmitter; only the next has receptor proteins."
+  },
+  {
+   "sub": "14.2",
+   "tier": "core",
+   "front": "Sense organs",
+   "back": "Groups of receptor cells responding to specific stimuli: light, sound, touch, temperature, chemicals."
+  },
+  {
+   "sub": "14.2",
+   "tier": "core",
+   "front": "Function of the cornea",
+   "back": "Refracts light."
+  },
+  {
+   "sub": "14.2",
+   "tier": "core",
+   "front": "Function of the iris",
+   "back": "Controls how much light enters the pupil."
+  },
+  {
+   "sub": "14.2",
+   "tier": "core",
+   "front": "Function of the lens",
+   "back": "Focuses light on to the retina."
+  },
+  {
+   "sub": "14.2",
+   "tier": "core",
+   "front": "Function of the retina",
+   "back": "Contains light receptors, some sensitive to light of different colours."
+  },
+  {
+   "sub": "14.2",
+   "tier": "core",
+   "front": "Function of the optic nerve",
+   "back": "Carries impulses to the brain."
+  },
+  {
+   "sub": "14.2",
+   "tier": "core",
+   "front": "Blind spot",
+   "back": "Where the optic nerve leaves the eye; no light receptors."
+  },
+  {
+   "sub": "14.2",
+   "tier": "core",
+   "front": "Pupil in dim light",
+   "back": "Diameter increases, so more light enters."
+  },
+  {
+   "sub": "14.2",
+   "tier": "supplement",
+   "front": "Iris muscles in bright light",
+   "back": "Circular muscles contract, radial muscles relax: pupil narrows."
+  },
+  {
+   "sub": "14.2",
+   "tier": "supplement",
+   "front": "Ciliary muscles when focusing on a near object",
+   "back": "Contract; suspensory ligaments slacken; lens becomes fatter."
+  },
+  {
+   "sub": "14.2",
+   "tier": "supplement",
+   "front": "Lens shape for a distant object",
+   "back": "Thinner: ciliary muscles relax, suspensory ligaments tighten."
+  },
+  {
+   "sub": "14.2",
+   "tier": "supplement",
+   "front": "Rods",
+   "back": "More sensitive to light; give night vision; no colour."
+  },
+  {
+   "sub": "14.2",
+   "tier": "supplement",
+   "front": "Cones",
+   "back": "Three kinds, absorbing different colours of light; give colour vision."
+  },
+  {
+   "sub": "14.2",
+   "tier": "supplement",
+   "front": "Fovea",
+   "back": "Pit in the retina opposite the lens; most cones, no rods; sharpest colour vision."
+  },
+  {
+   "sub": "14.3",
+   "tier": "core",
+   "front": "Hormone",
+   "back": "A chemical substance, produced by a gland and carried by the blood, which alters the activity of one or more specific target organs."
+  },
+  {
+   "sub": "14.3",
+   "tier": "core",
+   "front": "Adrenal glands secrete…",
+   "back": "Adrenaline."
+  },
+  {
+   "sub": "14.3",
+   "tier": "core",
+   "front": "Pancreas secretes (Core)…",
+   "back": "Insulin."
+  },
+  {
+   "sub": "14.3",
+   "tier": "core",
+   "front": "Testes secrete…",
+   "back": "Testosterone."
+  },
+  {
+   "sub": "14.3",
+   "tier": "core",
+   "front": "Ovaries secrete…",
+   "back": "Oestrogen."
+  },
+  {
+   "sub": "14.3",
+   "tier": "core",
+   "front": "Effects of adrenaline",
+   "back": "Increased breathing rate, heart rate and pupil diameter."
+  },
+  {
+   "sub": "14.3",
+   "tier": "core",
+   "front": "Nervous control compared with hormonal: speed",
+   "back": "Nervous is faster."
+  },
+  {
+   "sub": "14.3",
+   "tier": "core",
+   "front": "Nervous control compared with hormonal: duration",
+   "back": "Nervous effects are shorter-lasting; hormonal effects last longer."
+  },
+  {
+   "sub": "14.3",
+   "tier": "supplement",
+   "front": "Glucagon is secreted by…",
+   "back": "The pancreas."
+  },
+  {
+   "sub": "14.3",
+   "tier": "supplement",
+   "front": "Adrenaline and metabolic activity",
+   "back": "Increases blood glucose concentration and heart rate."
+  },
+  {
+   "sub": "14.4",
+   "tier": "core",
+   "front": "Homeostasis",
+   "back": "The maintenance of a constant internal environment."
+  },
+  {
+   "sub": "14.4",
+   "tier": "core",
+   "front": "Effect of insulin on blood glucose",
+   "back": "Decreases blood glucose concentration."
+  },
+  {
+   "sub": "14.4",
+   "tier": "supplement",
+   "front": "Negative feedback",
+   "back": "A change from the set point is detected and a response returns it to the set point."
+  },
+  {
+   "sub": "14.4",
+   "tier": "supplement",
+   "front": "Liver's response to insulin",
+   "back": "Converts glucose to glycogen."
+  },
+  {
+   "sub": "14.4",
+   "tier": "supplement",
+   "front": "Liver's response to glucagon",
+   "back": "Converts glycogen to glucose and releases it into the blood."
+  },
+  {
+   "sub": "14.4",
+   "tier": "supplement",
+   "front": "Treatment of type 1 diabetes",
+   "back": "Insulin injections, monitoring blood glucose, controlling diet and exercise."
+  },
+  {
+   "sub": "14.4",
+   "tier": "supplement",
+   "front": "Why insulin is injected, not swallowed",
+   "back": "It is a protein and would be digested."
+  },
+  {
+   "sub": "14.4",
+   "tier": "supplement",
+   "front": "Vasodilation",
+   "back": "Arterioles supplying skin surface capillaries widen; more heat lost."
+  },
+  {
+   "sub": "14.4",
+   "tier": "supplement",
+   "front": "Vasoconstriction",
+   "back": "Arterioles supplying skin surface capillaries narrow; less heat lost."
+  },
+  {
+   "sub": "14.4",
+   "tier": "supplement",
+   "front": "How sweat cools the skin",
+   "back": "It evaporates, transferring heat from the skin."
+  },
+  {
+   "sub": "14.4",
+   "tier": "supplement",
+   "front": "Shivering",
+   "back": "Rapid muscle contractions; respiration releases heat."
+  },
+  {
+   "sub": "14.4",
+   "tier": "supplement",
+   "front": "Hair erector muscles in the cold",
+   "back": "Contract, raising hairs to trap insulating air."
+  },
+  {
+   "sub": "14.4",
+   "tier": "supplement",
+   "front": "Organ that monitors body temperature",
+   "back": "The brain."
+  },
+  {
+   "sub": "14.5",
+   "tier": "core",
+   "front": "Gravitropism",
+   "back": "A response in which parts of a plant grow towards or away from gravity."
+  },
+  {
+   "sub": "14.5",
+   "tier": "core",
+   "front": "Phototropism",
+   "back": "A response in which parts of a plant grow towards or away from the direction of the light source."
+  },
+  {
+   "sub": "14.5",
+   "tier": "core",
+   "front": "Shoot responses to light and gravity",
+   "back": "Positive phototropism; negative gravitropism."
+  },
+  {
+   "sub": "14.5",
+   "tier": "core",
+   "front": "Root response to gravity",
+   "back": "Positive gravitropism."
+  },
+  {
+   "sub": "14.5",
+   "tier": "core",
+   "front": "Clinostat",
+   "back": "A slowly rotating disc that removes the one-sided effect of gravity."
+  },
+  {
+   "sub": "14.5",
+   "tier": "supplement",
+   "front": "Auxin",
+   "back": "A plant hormone made in the shoot tip that stimulates cell elongation."
+  },
+  {
+   "sub": "14.5",
+   "tier": "supplement",
+   "front": "Where auxin collects in one-sided light",
+   "back": "On the shaded side of the shoot."
+  },
+  {
+   "sub": "14.5",
+   "tier": "supplement",
+   "front": "Where auxin collects in a horizontal shoot",
+   "back": "On the lower side."
+  },
+  {
+   "sub": "14.5",
+   "tier": "supplement",
+   "front": "Shoot with its tip removed in one-sided light",
+   "back": "Does not bend: no source of auxin."
+  }
+ ]
+}

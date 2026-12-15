@@ -1,0 +1,1511 @@
+{
+ "topic": "t17",
+ "subtopics": [
+  {
+   "code": "17.1",
+   "title": "Chromosomes, genes and proteins",
+   "from": [
+    "lesson-gis-y11-dna-protein",
+    "lesson-t17-detail-genes",
+    "lesson-t17-detail-extended-genetics"
+   ],
+   "first": "Chromosomes are made of DNA, and a gene is a length of that DNA coding for one protein. Proteins made from genes run the cell, and the X and Y chromosomes decide whether a baby is a boy or a girl.",
+   "notes": [
+    "## Chromosomes, DNA and genes",
+    "- **Chromosomes** are found in the nucleus. They are made of **DNA**, which contains genetic information in the form of **genes**.",
+    "- Each chromosome is one long DNA molecule carrying many genes along its length.",
+    "!def Gene | A length of DNA that codes for a protein.",
+    "!def Allele | An alternative form of a gene.",
+    "- Body cells have chromosomes in **pairs**: one of each pair came from the mother and one from the father.",
+    "- Both chromosomes of a pair carry the same genes in the same positions, but they may carry different alleles of a gene, for example B on one and b on the other.",
+    "- So each body cell has **two alleles** of each gene, while each gamete has only one.",
+    "| Term | Meaning | Example |",
+    "| Chromosome | Long DNA molecule carrying many genes | 46 in a human body cell |",
+    "| Gene | Length of DNA that codes for a protein | The ABO blood group gene |",
+    "| Allele | Alternative form of a gene | Iᴬ, Iᴮ or Iᵒ |",
+    "## Inheritance of sex",
+    "- Humans have one pair of **sex chromosomes**: females are **XX** and males are **XY**.",
+    "- Every egg cell carries an **X** chromosome.",
+    "- Half of the sperm carry an **X** and half carry a **Y**.",
+    "- So the sex of a child depends on whether the sperm that fertilises the egg carries an X or a Y.",
+    "| Gametes | Sperm: X | Sperm: Y |",
+    "| Egg: X | XX (girl) | XY (boy) |",
+    "| Egg: X | XX (girl) | XY (boy) |",
+    "- At each fertilisation there is a **1 in 2 (50%)** chance of a boy and a 50% chance of a girl.",
+    "!warn These are probabilities for each child. A family with three girls still has a 50% chance that the next child is a boy.",
+    "!exam For a sex inheritance diagram show: parental phenotypes (male, female), parental genotypes (XY, XX), gametes (X and Y; X and X), offspring genotypes and sexes, and the probability.",
+    "## From gene to protein shape [Extended]",
+    "- The **sequence of bases** in a gene determines the **sequence of amino acids** used to make a specific protein.",
+    "- Different sequences of amino acids make the protein chain fold into **different shapes**.",
+    "- The shape of a protein decides its function: for example, the shape of an enzyme's active site must be complementary to its substrate.",
+    "!key Base sequence → amino acid sequence → protein shape → function.",
+    "A change in the base sequence (a mutation) can change the amino acid sequence, and so the shape of the protein. An enzyme whose active site changes shape may no longer bind its substrate.",
+    "## How DNA controls the cell [Extended]",
+    "DNA controls cell function by controlling the production of proteins, including:",
+    "| Protein | Example | Job |",
+    "| Enzymes | Amylase; respiration enzymes | Catalyse reactions |",
+    "| Membrane carriers | Carrier proteins in active transport | Move substances across membranes |",
+    "| Receptors for neurotransmitters | Receptors at a synapse | Bind the neurotransmitter so an impulse starts in the next neurone |",
+    "## How a protein is made [Extended]",
+    "1. The gene coding for the protein **remains in the nucleus**.",
+    "2. A copy of the gene is made: **messenger RNA (mRNA)**. mRNA molecules are made in the nucleus.",
+    "3. The mRNA **moves out of the nucleus into the cytoplasm**.",
+    "4. The mRNA **passes through a ribosome**.",
+    "5. The **ribosome assembles amino acids** into a protein molecule.",
+    "6. The **specific sequence of amino acids is determined by the sequence of bases in the mRNA**.",
+    "!warn The gene (DNA) never leaves the nucleus; only its mRNA copy does. Details of transcription and translation are not required.",
+    "## Gene expression [Extended]",
+    "- Most body cells in an organism contain the **same genes**, because they were all made by mitosis from the zygote.",
+    "- However, many genes in a particular cell are **not expressed**, because the cell **only makes the specific proteins it needs**.",
+    "- Example: a salivary gland cell and a muscle cell have the same genes, but only the salivary gland cell expresses the gene for amylase.",
+    "- Differences in which genes are expressed allow cells to become specialised.",
+    "## Haploid and diploid nuclei [Extended]",
+    "!def Haploid nucleus | A nucleus containing a single set of chromosomes.",
+    "!def Diploid nucleus | A nucleus containing two sets of chromosomes.",
+    "- In a diploid cell there is a **pair of each type of chromosome**. A human diploid cell has **23 pairs** (46 chromosomes).",
+    "- A human haploid gamete has 23 chromosomes, one from each pair.",
+    "| Feature | Haploid | Diploid |",
+    "| Sets of chromosomes | One | Two |",
+    "| Human number | 23 | 46 (23 pairs) |",
+    "| Found in | Gametes | Body cells and the zygote |",
+    "Worked example: a fruit fly body cell has 8 chromosomes. Its gametes have 4, and its body cells have 4 pairs."
+   ],
+   "watch": [
+    "A gene is not a protein: it is a length of DNA that codes for one.",
+    "The gene never leaves the nucleus; the mRNA copy goes to the ribosome.",
+    "The father's sperm, not the mother's egg, decides the sex of the child.",
+    "Haploid means one set of chromosomes, not one chromosome.",
+    "Cells do not lose the genes they do not use: the genes are present but not expressed."
+   ],
+   "marks": [
+    [
+     "What chromosomes are made of",
+     "**DNA** ; containing genetic information as **genes**"
+    ],
+    [
+     "Define a gene",
+     "a **length of DNA** that **codes for a protein**"
+    ],
+    [
+     "Define an allele",
+     "an **alternative form** of a **gene**"
+    ],
+    [
+     "Sex chromosomes of males and females",
+     "female **XX** ; male **XY**"
+    ],
+    [
+     "Explain the inheritance of sex",
+     "all eggs carry **X** ; half of sperm carry **X**, half carry **Y** ; **sperm** determines sex ; **50%** chance of each"
+    ],
+    [
+     "How a gene determines a protein [Extended]",
+     "**sequence of bases** determines **sequence of amino acids**"
+    ],
+    [
+     "Why proteins have different shapes [Extended]",
+     "different **amino acid sequences** ; fold into **different shapes**"
+    ],
+    [
+     "How DNA controls cell function [Extended]",
+     "controls **production of proteins** ; e.g. **enzymes**, **membrane carriers**, **receptors** for neurotransmitters"
+    ],
+    [
+     "How a protein is made [Extended]",
+     "gene **stays in nucleus** ; **mRNA** copy made in nucleus ; mRNA moves to **cytoplasm** ; passes through **ribosome** ; ribosome **assembles amino acids** in order set by **mRNA bases**"
+    ],
+    [
+     "Why cells with the same genes make different proteins [Extended]",
+     "many genes **not expressed** ; cell makes only the **specific proteins it needs**"
+    ],
+    [
+     "Describe haploid and diploid nuclei [Extended]",
+     "haploid: **single set** of chromosomes ; diploid: **two sets**"
+    ],
+    [
+     "Chromosomes in a human diploid cell [Extended]",
+     "a **pair of each type** ; **23 pairs** / 46"
+    ]
+   ]
+  },
+  {
+   "code": "17.2",
+   "title": "Mitosis",
+   "from": [
+    "lesson-gis-y11-mitosis-meiosis",
+    "lesson-t17-detail-genes"
+   ],
+   "first": "Mitosis is the nuclear division that makes genetically identical cells. It is used whenever the new cells must carry exactly the same genetic information as the old ones: for growth, repair, replacement and asexual reproduction.",
+   "notes": [
+    "## What mitosis is [Extended]",
+    "!def Mitosis | Nuclear division giving rise to genetically identical cells.",
+    "- One parent cell divides to give **two daughter cells**.",
+    "- The daughter cells have the **same number and type of chromosomes** as the parent cell and as each other.",
+    "- A diploid human body cell (46 chromosomes) gives two diploid cells, each with 46.",
+    "Details of the stages of mitosis are not required.",
+    "## Copying the chromosomes [Extended]",
+    "1. Before mitosis, **exact replication** of each chromosome occurs, so each chromosome is made of two identical copies.",
+    "2. During mitosis, the **copies of each chromosome separate**, one going to each new nucleus.",
+    "3. This **maintains the chromosome number** in each daughter cell.",
+    "!key Replication before mitosis + separation of copies during mitosis = two identical cells with the same chromosome number.",
+    "The amount of DNA in a cell therefore doubles before mitosis and halves again when the cell divides.",
+    "## Roles of mitosis [Extended]",
+    "| Role | Example |",
+    "| Growth | Cells dividing at root and shoot tips (meristems); a baby growing |",
+    "| Repair of damaged tissues | A cut in the skin healing; a broken bone mending |",
+    "| Replacement of cells | New skin cells; new red blood cells made in the bone marrow |",
+    "| Asexual reproduction | A potato tuber growing into a new plant; binary fission-like division in single-celled organisms |",
+    "!exam When asked why cells made by mitosis are identical, refer to the chromosomes or genetic information being copied exactly, not just to the cells looking alike.",
+    "## Stem cells [Extended]",
+    "!def Stem cells | Unspecialised cells that divide by mitosis to produce daughter cells that can become specialised for specific functions.",
+    "- In humans, stem cells in the **bone marrow** divide to produce cells that become the different types of blood cell.",
+    "- Stem cells in an early embryo can become almost any type of cell.",
+    "- In plants, cells in the **meristems** at the root and shoot tips divide by mitosis, and the new cells then specialise.",
+    "## Mitosis summary [Extended]",
+    "| Feature | Mitosis |",
+    "| Type of division | Nuclear division |",
+    "| Number of daughter cells | Two |",
+    "| Chromosome number | Kept the same (diploid stays diploid) |",
+    "| Genetic make-up | Daughter cells genetically identical |",
+    "| Used for | Growth, repair, replacement, asexual reproduction |"
+   ],
+   "watch": [
+    "Mitosis does not make gametes in humans; meiosis does.",
+    "Mitosis does not halve the chromosome number: 46 gives 46.",
+    "Chromosomes are copied before mitosis, not after.",
+    "Stem cells are unspecialised; their daughter cells become specialised."
+   ],
+   "marks": [
+    [
+     "Describe mitosis [Extended]",
+     "**nuclear division** ; giving **genetically identical** cells"
+    ],
+    [
+     "Roles of mitosis [Extended]",
+     "**growth** ; **repair** of damaged tissues ; **replacement** of cells ; **asexual reproduction**"
+    ],
+    [
+     "What happens to chromosomes before mitosis [Extended]",
+     "**exact replication** / chromosomes **copied**"
+    ],
+    [
+     "What happens to chromosomes during mitosis [Extended]",
+     "**copies separate** ; **chromosome number maintained** in each daughter cell"
+    ],
+    [
+     "Chromosome number after mitosis of a human body cell [Extended]",
+     "**46** in each daughter cell / **diploid**"
+    ],
+    [
+     "Describe stem cells [Extended]",
+     "**unspecialised** cells ; divide by **mitosis** ; daughter cells can become **specialised**"
+    ],
+    [
+     "Example of stem cells [Extended]",
+     "**bone marrow** (making blood cells) / **meristems** in plants / embryo"
+    ]
+   ]
+  },
+  {
+   "code": "17.3",
+   "title": "Meiosis",
+   "from": [
+    "lesson-gis-y11-mitosis-meiosis"
+   ],
+   "first": "Meiosis is the reduction division that makes gametes. It halves the chromosome number from diploid to haploid and gives genetically different cells, which is why offspring of sexual reproduction vary.",
+   "notes": [
+    "## What meiosis is [Extended]",
+    "- **Meiosis is involved in the production of gametes.**",
+    "!def Meiosis | A reduction division in which the chromosome number is halved from diploid to haploid, resulting in genetically different cells.",
+    "- Each gamete receives **one chromosome from each pair**.",
+    "- In humans, a diploid cell with 46 chromosomes produces haploid gametes with 23 chromosomes.",
+    "- The cells produced are **genetically different** from each other (and from the parent cell).",
+    "Details of the stages of meiosis are not required.",
+    "## Where meiosis happens [Extended]",
+    "| Organism | Where | Gametes produced |",
+    "| Human male | Testes | Sperm |",
+    "| Human female | Ovaries | Egg cells |",
+    "| Flowering plant | Anthers | Pollen grains (male gametes) |",
+    "| Flowering plant | Ovules (in the ovary) | Female gametes |",
+    "## Why gametes must be haploid [Extended]",
+    "- At fertilisation two haploid nuclei fuse, so the zygote is diploid.",
+    "- This keeps the chromosome number **constant from generation to generation**.",
+    "- If gametes were diploid, the chromosome number would double every generation.",
+    "!eq diploid cell (46) -> meiosis -> haploid gametes (23); 23 + 23 -> fertilisation -> diploid zygote (46)",
+    "## Meiosis and variation [Extended]",
+    "- Which chromosome of each pair goes into a gamete varies, so gametes carry **different combinations of alleles**.",
+    "- Together with the **random fusion of gametes** at fertilisation, this produces genetic variation among offspring.",
+    "- Mutation is the other source of new genetic variation.",
+    "## Mitosis and meiosis compared [Extended]",
+    "| Feature | Mitosis | Meiosis |",
+    "| Type of division | Nuclear division | Reduction division |",
+    "| Chromosome number | Kept the same | Halved: diploid to haploid |",
+    "| Daughter cells | Genetically identical | Genetically different |",
+    "| Number of cells made | Two | Four |",
+    "| Used for | Growth, repair, replacement, asexual reproduction | Producing gametes |",
+    "| Where in humans | Throughout the body | Testes and ovaries only |",
+    "!key Meiosis: gametes, halved, different. Mitosis: body cells, same number, identical."
+   ],
+   "watch": [
+    "Meiosis is not used for growth or repair.",
+    "Meiosis halves the chromosome number; fertilisation restores it.",
+    "Do not swap the names: meiosis gives haploid, different cells; mitosis gives diploid, identical cells.",
+    "Gametes get one chromosome from each pair, not any 23 chromosomes."
+   ],
+   "marks": [
+    [
+     "Where meiosis is involved [Extended]",
+     "**production of gametes**"
+    ],
+    [
+     "Describe meiosis [Extended]",
+     "**reduction division** ; chromosome number **halved** ; **diploid to haploid** ; **genetically different** cells"
+    ],
+    [
+     "Human chromosome numbers in meiosis [Extended]",
+     "**46** in parent cell ; **23** in each gamete"
+    ],
+    [
+     "Where meiosis happens in humans and flowering plants [Extended]",
+     "**testes and ovaries** ; **anthers and ovules**"
+    ],
+    [
+     "Why gametes must be haploid [Extended]",
+     "**fertilisation** restores **diploid** number ; chromosome number **constant** between generations"
+    ],
+    [
+     "How meiosis causes variation [Extended]",
+     "gametes get **different combinations of alleles** / one of **each pair** at random"
+    ],
+    [
+     "Compare mitosis and meiosis [Extended]",
+     "mitosis **identical**, meiosis **different** ; mitosis **same number**, meiosis **halved**"
+    ]
+   ]
+  },
+  {
+   "code": "17.4",
+   "title": "Monohybrid inheritance",
+   "from": [
+    "lesson-gis-y11-genetic-diagrams",
+    "lesson-t17-detail-crosses",
+    "lesson-gis-y11-codominance",
+    "lesson-t17",
+    "lesson-t17-detail-extended-genetics",
+    "lesson-t17-detail-genes"
+   ],
+   "first": "Monohybrid inheritance follows one gene through a family. With the key terms (genotype, phenotype, dominant, recessive) and a genetic diagram you can predict the offspring of a cross, read a pedigree, and, at Extended, handle test crosses, codominance and sex linkage.",
+   "notes": [
+    "## Key terms",
+    "!def Inheritance | The transmission of genetic information from generation to generation.",
+    "!def Genotype | The genetic make-up of an organism in terms of the alleles present, for example Tt.",
+    "!def Phenotype | The observable features of an organism, for example tall.",
+    "!def Homozygous | Having two identical alleles of a particular gene, for example TT or tt.",
+    "!def Heterozygous | Having two different alleles of a particular gene, for example Tt.",
+    "!def Dominant allele | An allele that is expressed if it is present in the genotype.",
+    "!def Recessive allele | An allele that is only expressed when there is no dominant allele of the gene present in the genotype.",
+    "- Two **identical homozygous** individuals that breed together will be **pure-breeding**: all their offspring have the same genotype and phenotype.",
+    "- A **heterozygous** individual will **not be pure-breeding**: it can pass on either allele.",
+    "- TT and Tt plants have the same phenotype (tall). Only tt shows the recessive phenotype, so an organism with the recessive phenotype must be homozygous recessive.",
+    "!warn Dominant does not mean more common or better; it only means expressed when present.",
+    "## Setting out a genetic diagram",
+    "1. Choose a letter and define it, for example B = allele for brown fur, b = allele for white fur. Pick letters whose capital and small forms look different.",
+    "2. Write the parental phenotypes and genotypes.",
+    "3. Write the gametes, circled: a heterozygous parent makes two types (B and b); a homozygous parent makes one type.",
+    "4. Combine the gametes in a **Punnett square** to show all the possible offspring genotypes.",
+    "5. Give the offspring genotypes, phenotypes and the ratio or probability asked for.",
+    "| Gametes | B | b |",
+    "| B | BB brown | Bb brown |",
+    "| b | Bb brown | bb white |",
+    "Bb × Bb gives 1 BB : 2 Bb : 1 bb, a phenotypic ratio of **3 brown : 1 white**.",
+    "## Which cross gives which ratio",
+    "| Parents | Offspring genotypes | Phenotypic ratio |",
+    "| TT × tt | All Tt | All dominant |",
+    "| Tt × Tt | 1 TT : 2 Tt : 1 tt | 3 dominant : 1 recessive |",
+    "| Tt × tt | 1 Tt : 1 tt | 1 dominant : 1 recessive |",
+    "| TT × Tt | 1 TT : 1 Tt | All dominant |",
+    "- A ratio is a **probability** for each offspring: a 3 : 1 ratio means a 1 in 4 (25%) chance of the recessive phenotype each time.",
+    "- Fertilisation is random, so real numbers only match the ratio closely when there are many offspring. For example, 406 tall and 134 short is about 3.0 : 1.",
+    "Pure-breeding tall (TT) × pure-breeding short (tt) gives an F1 that is all Tt and tall. Crossing two F1 plants gives 3 tall : 1 short in the next generation: the recessive allele was carried, but not expressed, in the F1.",
+    "## Pedigree diagrams",
+    "- Squares are males, circles are females; shaded symbols are affected. A horizontal line joins parents and a vertical line leads to their children. Always read the key.",
+    "- If **two unaffected parents have an affected child**, the condition is caused by a **recessive allele** and both parents must be **heterozygous**.",
+    "- An affected person with a recessive condition is homozygous recessive (dd); each parent passed on one d allele.",
+    "- An unaffected child of two Dd parents could be DD or Dd, so its genotype cannot be certain from the diagram alone.",
+    "## Test cross [Extended]",
+    "An organism with the dominant phenotype could be homozygous (TT) or heterozygous (Tt). A **test cross** finds out which:",
+    "1. Cross the unknown organism with a **homozygous recessive** organism (tt), which shows the recessive phenotype.",
+    "2. If **all offspring show the dominant phenotype**, the unknown is probably **homozygous dominant** (TT × tt → all Tt).",
+    "3. If **any offspring show the recessive phenotype** (about half, 1 : 1), the unknown is **heterozygous** (Tt × tt → Tt and tt).",
+    "- Large numbers of offspring are needed: with only a few offspring, all dominant, a heterozygous parent cannot be ruled out.",
+    "## Codominance and ABO blood groups [Extended]",
+    "!def Codominance | A situation in which both alleles in heterozygous organisms contribute to the phenotype.",
+    "- The ABO blood group gene has three alleles: **Iᴬ**, **Iᴮ** and **Iᵒ**.",
+    "- Iᴬ and Iᴮ are **codominant**; both are **dominant to Iᵒ**.",
+    "| Blood group (phenotype) | Possible genotypes |",
+    "| A | IᴬIᴬ or IᴬIᵒ |",
+    "| B | IᴮIᴮ or IᴮIᵒ |",
+    "| AB | IᴬIᴮ |",
+    "| O | IᵒIᵒ |",
+    "Worked example: IᴬIᵒ (group A) × IᴮIᵒ (group B). Gametes Iᴬ, Iᵒ and Iᴮ, Iᵒ. Offspring IᴬIᴮ, IᴬIᵒ, IᴮIᵒ, IᵒIᵒ: groups AB, A, B and O, each with a probability of 1 in 4.",
+    "Another example: in some cattle, red-coat and white-coat alleles are codominant, so heterozygous cattle have both red and white hairs (roan). Roan × roan gives 1 red : 2 roan : 1 white.",
+    "## Sex linkage and red-green colour blindness [Extended]",
+    "!def Sex-linked characteristic | A feature in which the gene responsible is located on a sex chromosome, which makes the characteristic more common in one sex than in the other.",
+    "- **Red-green colour blindness** is an example of sex linkage. The allele is **recessive** and is carried on the **X chromosome**; the Y chromosome does not carry this gene.",
+    "- Write the alleles on the X: Xᴺ (normal vision), Xⁿ (colour blind). The Y has no allele.",
+    "| Genotype | Phenotype |",
+    "| XᴺXᴺ | Female, normal vision |",
+    "| XᴺXⁿ | Female, normal vision, carrier |",
+    "| XⁿXⁿ | Female, colour blind |",
+    "| XᴺY | Male, normal vision |",
+    "| XⁿY | Male, colour blind |",
+    "- A male has only one X, so **one recessive allele** makes him colour blind; a female needs two. So it is **more common in males**.",
+    "- Sons inherit their X from their mother, so a colour-blind father cannot pass the condition to his sons, but all his daughters receive his Xⁿ.",
+    "| Gametes | Father Xᴺ | Father Y |",
+    "| Mother Xᴺ | XᴺXᴺ girl, normal | XᴺY boy, normal |",
+    "| Mother Xⁿ | XᴺXⁿ girl, carrier | XⁿY boy, colour blind |",
+    "Carrier mother × normal father: each child has a 1 in 4 chance of being a colour-blind son; half of the sons are expected to be colour blind.",
+    "!exam In codominance and sex-linkage crosses, use the symbols given in the question and show parental genotypes, gametes, offspring genotypes and phenotypes."
+   ],
+   "watch": [
+    "A gamete carries one allele: write B or b, never Bb, as a gamete.",
+    "A 3 : 1 ratio is a probability, not a promise that every family of four has one recessive child.",
+    "A test cross uses a homozygous recessive partner, not another dominant one.",
+    "Codominance is both alleles expressed, not a blend; and no allele goes on the Y chromosome in colour blindness.",
+    "Give ratios with the phenotypes named, for example 3 tall : 1 short."
+   ],
+   "marks": [
+    [
+     "Describe inheritance",
+     "**transmission of genetic information** ; from **generation to generation**"
+    ],
+    [
+     "Describe genotype and phenotype",
+     "genotype: **genetic make-up** / **alleles present** ; phenotype: **observable features**"
+    ],
+    [
+     "Describe homozygous and heterozygous",
+     "homozygous: **two identical alleles** ; heterozygous: **two different alleles**"
+    ],
+    [
+     "Describe a dominant and a recessive allele",
+     "dominant: **expressed if present** ; recessive: expressed only when **no dominant allele** present"
+    ],
+    [
+     "Which individuals are pure-breeding",
+     "two **identical homozygous** individuals bred together ; **heterozygous** individuals are **not** pure-breeding"
+    ],
+    [
+     "Genetic diagram: what to show",
+     "**parental genotypes** ; **gametes** ; **offspring genotypes** (Punnett square) ; **offspring phenotypes** ; ratio"
+    ],
+    [
+     "Ratios from heterozygous × heterozygous and heterozygous × homozygous recessive",
+     "Tt × Tt **3 : 1** ; Tt × tt **1 : 1**"
+    ],
+    [
+     "Interpreting a pedigree: two unaffected parents with an affected child",
+     "allele is **recessive** ; both parents **heterozygous** ; child **homozygous recessive**"
+    ],
+    [
+     "Explain a test cross [Extended]",
+     "cross with **homozygous recessive** ; all offspring dominant → **homozygous** ; any recessive (1 : 1) → **heterozygous**"
+    ],
+    [
+     "Describe codominance [Extended]",
+     "**both alleles** in a **heterozygote** contribute to the **phenotype**"
+    ],
+    [
+     "ABO blood groups [Extended]",
+     "Iᴬ and Iᴮ **codominant** ; both **dominant to Iᵒ** ; IᴬIᴮ = **AB** ; IᵒIᵒ = **O**"
+    ],
+    [
+     "Describe a sex-linked characteristic [Extended]",
+     "gene on a **sex chromosome** ; **more common in one sex**"
+    ],
+    [
+     "Why red-green colour blindness is more common in males [Extended]",
+     "allele **recessive** on the **X chromosome** ; males have **one X** / **no allele on Y** ; one recessive allele is enough"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "e-t17-01",
+   "tier": "core",
+   "subs": [
+    "17.1"
+   ],
+   "intro": "Fig. 1.1 shows a human body cell and part of its genetic material.",
+   "figs": [
+    {
+     "id": "Fig. 1.1",
+     "kind": "art",
+     "key": "cs-B16.1",
+     "letters": {
+      "A": "nucleus",
+      "B": "gene"
+     },
+     "caption": "Fig. 1.1 shows a cell, a pair of chromosomes and part of a DNA molecule."
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)(i)",
+     "fig": "Fig. 1.1",
+     "stem": "Identify the structures labelled A and B on Fig. 1.1.",
+     "max": 2,
+     "rubric": [
+      "A nucleus ;",
+      "B gene ;"
+     ],
+     "explanation": "A is the nucleus and B is a gene, a short length of the DNA in a chromosome."
+    },
+    {
+     "label": "(a)(ii)",
+     "stem": "State what chromosomes are made of.",
+     "max": 1,
+     "rubric": [
+      "DNA ;"
+     ],
+     "explanation": "Chromosomes are made of DNA."
+    },
+    {
+     "label": "(b)",
+     "stem": "Define the term allele.",
+     "max": 1,
+     "rubric": [
+      "an alternative form of a gene ;"
+     ],
+     "explanation": "An allele is an alternative form of a gene."
+    },
+    {
+     "label": "(c)",
+     "stem": "A couple already have two daughters. Use a genetic diagram to explain how sex is inherited and state the probability that their next child will be a boy.",
+     "max": 5,
+     "rubric": [
+      "parental genotypes XX (mother) and XY (father) ;",
+      "gametes X (and X) from mother ; X and Y from father ;",
+      "offspring XX, XX, XY, XY / correct Punnett square ;",
+      "XX = girl and XY = boy ;",
+      "probability 0.5 / 50% / 1 in 2 ;",
+      "(each child is independent so) previous daughters do not change the probability ;"
+     ],
+     "explanation": "Mother XX, father XY. The mother's eggs all carry X; half of the father's sperm carry X and half carry Y. The offspring are XX, XX, XY and XY, so XX girls and XY boys are equally likely. The probability that the next child is a boy is 0.5 (50%); having two daughters already does not change this, because each fertilisation is a separate, random event."
+    },
+    {
+     "label": "(d)",
+     "type": "mcq",
+     "stem": "Which statement describes a gene?",
+     "options": [
+      "a protein that controls a characteristic",
+      "a length of DNA that codes for a protein",
+      "a pair of chromosomes",
+      "an alternative form of a chromosome"
+     ],
+     "correct": 1,
+     "max": 1,
+     "explanation": "A gene is a length of DNA that codes for a protein."
+    }
+   ]
+  },
+  {
+   "id": "e-t17-02",
+   "tier": "core",
+   "subs": [
+    "17.4"
+   ],
+   "intro": "In pea plants, the allele for green pods, G, is dominant to the allele for yellow pods, g. A student carried out three crosses.",
+   "figs": [
+    {
+     "id": "Table 2.1",
+     "kind": "table",
+     "caption": "Table 2.1 shows the results of the three crosses.",
+     "headers": [
+      "Cross",
+      "Parents",
+      "Number of offspring with green pods",
+      "Number of offspring with yellow pods"
+     ],
+     "rows": [
+      [
+       "1",
+       "pure-breeding green × pure-breeding yellow",
+       "412",
+       "0"
+      ],
+      [
+       "2",
+       "two offspring from cross 1",
+       "615",
+       "198"
+      ],
+      [
+       "3",
+       "green × yellow",
+       "203",
+       "197"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)(i)",
+     "stem": "Describe the term homozygous.",
+     "max": 1,
+     "rubric": [
+      "having two identical alleles (of a particular gene) ;"
+     ],
+     "explanation": "Homozygous means having two identical alleles of a particular gene."
+    },
+    {
+     "label": "(a)(ii)",
+     "fig": "Table 2.1",
+     "stem": "State the genotypes of the parents and of the offspring in cross 1.",
+     "max": 2,
+     "rubric": [
+      "parents GG and gg ;",
+      "offspring (all) Gg ;"
+     ],
+     "explanation": "The pure-breeding parents are homozygous, GG and gg, so all the offspring are Gg, and they all have green pods."
+    },
+    {
+     "label": "(b)(i)",
+     "fig": "Table 2.1",
+     "stem": "Calculate the ratio of green pods to yellow pods in cross 2. Give your answer to one decimal place in the form X : 1.",
+     "max": 2,
+     "rubric": [
+      "615 ÷ 198 / correct working ;",
+      "3.1 : 1 ;"
+     ],
+     "explanation": "615 ÷ 198 = 3.1, so the ratio is 3.1 : 1."
+    },
+    {
+     "label": "(b)(ii)",
+     "stem": "Use a genetic diagram to explain the results of cross 2.",
+     "max": 4,
+     "rubric": [
+      "parents Gg × Gg ;",
+      "gametes G and g from each parent ;",
+      "offspring GG, Gg, Gg, gg / correct Punnett square ;",
+      "GG and Gg green, gg yellow, so 3 green : 1 yellow ;",
+      "yellow pods reappear because the recessive allele was carried (not expressed) in the heterozygous parents ;"
+     ],
+     "explanation": "Both parents are Gg. Each produces gametes G and g. The Punnett square gives GG, Gg, Gg and gg. GG and Gg have green pods because G is dominant; gg has yellow pods. This gives an expected ratio of 3 green : 1 yellow, which matches the observed 3.1 : 1. Yellow pods reappear because the recessive allele was carried but not expressed in the heterozygous parents."
+    },
+    {
+     "label": "(c)",
+     "fig": "Table 2.1",
+     "stem": "Suggest the genotype of the green parent in cross 3. Explain your answer.",
+     "max": 2,
+     "rubric": [
+      "Gg / heterozygous ;",
+      "about half the offspring are yellow / 1 : 1 ratio, so it passed on g / yellow (gg) offspring need a g from each parent ;"
+     ],
+     "explanation": "The green parent is Gg. About half of the offspring (197 out of 400) have yellow pods, a 1 : 1 ratio. The yellow offspring are gg, so each must have received a g allele from the green parent as well as from the yellow parent."
+    }
+   ]
+  },
+  {
+   "id": "e-t17-03",
+   "tier": "core",
+   "subs": [
+    "17.4"
+   ],
+   "intro": "A family has an inherited condition. Table 3.1 describes the members of three generations of the family, as they would be shown on a pedigree diagram. The condition is controlled by one gene with two alleles, F and f.",
+   "figs": [
+    {
+     "id": "Table 3.1",
+     "kind": "table",
+     "caption": "Table 3.1 shows information about eight members of the family.",
+     "headers": [
+      "Person",
+      "Sex",
+      "Parents",
+      "Has the condition"
+     ],
+     "rows": [
+      [
+       "1",
+       "male",
+       "—",
+       "no"
+      ],
+      [
+       "2",
+       "female",
+       "—",
+       "no"
+      ],
+      [
+       "3",
+       "female",
+       "1 and 2",
+       "yes"
+      ],
+      [
+       "4",
+       "male",
+       "1 and 2",
+       "no"
+      ],
+      [
+       "5",
+       "male",
+       "1 and 2",
+       "no"
+      ],
+      [
+       "6",
+       "female",
+       "—",
+       "yes"
+      ],
+      [
+       "7",
+       "male",
+       "5 and 6",
+       "yes"
+      ],
+      [
+       "8",
+       "female",
+       "5 and 6",
+       "no"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Describe the term recessive allele.",
+     "max": 1,
+     "rubric": [
+      "an allele that is only expressed when there is no dominant allele (of the gene) present ;"
+     ],
+     "explanation": "A recessive allele is only expressed when there is no dominant allele of the gene present in the genotype."
+    },
+    {
+     "label": "(b)",
+     "fig": "Table 3.1",
+     "stem": "Explain how the information about persons 1, 2 and 3 shows that the condition is caused by a recessive allele.",
+     "max": 3,
+     "rubric": [
+      "1 and 2 do not have the condition but their child 3 does ;",
+      "so 1 and 2 must carry the allele without showing it ;",
+      "so 1 and 2 are heterozygous / Ff ;",
+      "3 is ff / received f from each parent ;"
+     ],
+     "explanation": "Persons 1 and 2 do not have the condition, but their daughter, person 3, does. So 1 and 2 must each carry an allele for the condition that is not expressed: they are heterozygous, Ff. Person 3 inherited f from each parent and is ff. An allele that is hidden in a heterozygote is recessive."
+    },
+    {
+     "label": "(c)(i)",
+     "fig": "Table 3.1",
+     "stem": "State the genotypes of persons 5 and 8. Explain your answers.",
+     "max": 3,
+     "rubric": [
+      "5 is Ff ;",
+      "because his child 7 has the condition / is ff, so 5 must have passed on an f ;",
+      "8 is Ff ;",
+      "because her mother 6 is ff, so she must have received an f, but she is unaffected so has F ;"
+     ],
+     "explanation": "Person 5 is Ff: he does not have the condition, so he has at least one F, but his son 7 is ff and must have received an f from him. Person 8 is Ff: her mother, 6, is ff and can only pass on f, but 8 does not have the condition, so she also has an F."
+    },
+    {
+     "label": "(c)(ii)",
+     "stem": "Persons 5 and 6 have another child. Use a genetic diagram to find the probability that this child will have the condition.",
+     "max": 3,
+     "rubric": [
+      "Ff × ff ;",
+      "gametes F and f ; and f ;",
+      "offspring Ff, Ff, ff, ff / correct Punnett square ;",
+      "probability 0.5 / 50% / 1 in 2 ;"
+     ],
+     "explanation": "Person 5 (Ff) makes gametes F and f; person 6 (ff) makes only f. The offspring are Ff, Ff, ff and ff, so the probability that the child has the condition is 0.5 (50%)."
+    },
+    {
+     "label": "(d)",
+     "stem": "State why person 4 might not be pure-breeding.",
+     "max": 1,
+     "rubric": [
+      "he could be heterozygous / Ff ; A he could carry f / the recessive allele"
+     ],
+     "explanation": "Person 4 could be Ff (his parents are both Ff), and a heterozygous individual is not pure-breeding."
+    }
+   ]
+  },
+  {
+   "id": "e-t17-04",
+   "tier": "supplement",
+   "subs": [
+    "17.1"
+   ],
+   "intro": "Cells in a salivary gland make the enzyme amylase. Amylase is a protein.",
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Explain how the gene for amylase controls the structure of the amylase molecule.",
+     "max": 3,
+     "rubric": [
+      "sequence of bases (in the gene) ;",
+      "determines the sequence of amino acids ;",
+      "which determines the shape (of the protein / active site) ;"
+     ],
+     "explanation": "The sequence of bases in the gene determines the sequence of amino acids in amylase. The sequence of amino acids decides how the protein folds and so gives it its specific shape, including the shape of its active site."
+    },
+    {
+     "label": "(b)",
+     "stem": "Explain how a salivary gland cell makes amylase.",
+     "max": 5,
+     "rubric": [
+      "gene remains in the nucleus ;",
+      "mRNA is a copy of the gene / mRNA made in the nucleus ;",
+      "mRNA moves (out of the nucleus) to the cytoplasm ;",
+      "mRNA passes through a ribosome ;",
+      "ribosome assembles amino acids into a protein ;",
+      "sequence of amino acids determined by sequence of bases in mRNA ;"
+     ],
+     "explanation": "The amylase gene stays in the nucleus, where a copy of it, mRNA, is made. The mRNA moves out of the nucleus into the cytoplasm and passes through a ribosome. The ribosome joins amino acids together into the amylase molecule, in the order set by the sequence of bases in the mRNA."
+    },
+    {
+     "label": "(c)",
+     "stem": "Muscle cells contain the gene for amylase but do not make amylase. Explain why.",
+     "max": 2,
+     "rubric": [
+      "the gene is not expressed (in muscle cells) ;",
+      "cells only make the (specific) proteins they need ;"
+     ],
+     "explanation": "Muscle cells contain the same genes as salivary gland cells, but the amylase gene is not expressed in them, because each cell only makes the specific proteins it needs."
+    },
+    {
+     "label": "(d)",
+     "stem": "A mutation changes the base sequence of the amylase gene. Suggest why the amylase made may no longer digest starch.",
+     "max": 3,
+     "rubric": [
+      "different sequence of amino acids ;",
+      "different shape / active site changes shape ;",
+      "starch / substrate no longer fits / not complementary to active site ;"
+     ],
+     "explanation": "The change in the base sequence can change the sequence of amino acids. The protein then folds into a different shape, so the active site changes and starch, the substrate, no longer fits it."
+    },
+    {
+     "label": "(e)",
+     "type": "mcq",
+     "stem": "Which of these is a protein whose production is controlled by DNA, and which binds neurotransmitters at a synapse?",
+     "options": [
+      "a membrane carrier",
+      "an enzyme",
+      "a receptor",
+      "an antibody"
+     ],
+     "correct": 2,
+     "max": 1,
+     "explanation": "Receptors for neurotransmitters are proteins whose production is controlled by DNA."
+    }
+   ]
+  },
+  {
+   "id": "e-t17-05",
+   "tier": "supplement",
+   "subs": [
+    "17.1",
+    "17.2",
+    "17.3"
+   ],
+   "intro": "Cells divide by mitosis or meiosis. Scientists measured the mass of DNA in a cell from an animal over 24 hours.",
+   "figs": [
+    {
+     "id": "Fig. 5.1",
+     "kind": "graph",
+     "type": "line",
+     "caption": "Fig. 5.1 shows the mass of DNA in one cell over 24 hours, as the cell prepared for and carried out mitosis.",
+     "x": {
+      "label": "Time / hours",
+      "min": 0,
+      "max": 24,
+      "step": 4
+     },
+     "y": {
+      "label": "Mass of DNA per cell / arbitrary units",
+      "min": 0,
+      "max": 25,
+      "step": 5
+     },
+     "series": [
+      {
+       "name": "DNA per cell",
+       "points": [
+        [
+         0,
+         10
+        ],
+        [
+         4,
+         10
+        ],
+        [
+         6,
+         10
+        ],
+        [
+         8,
+         14
+        ],
+        [
+         10,
+         18
+        ],
+        [
+         12,
+         20
+        ],
+        [
+         14,
+         20
+        ],
+        [
+         16,
+         20
+        ],
+        [
+         17,
+         10
+        ],
+        [
+         20,
+         10
+        ],
+        [
+         24,
+         10
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "Table 5.1",
+     "kind": "table",
+     "caption": "Table 5.1 shows the number of chromosomes in cells of four species.",
+     "headers": [
+      "Species",
+      "Number of chromosomes in a body cell",
+      "Number of chromosomes in a gamete"
+     ],
+     "rows": [
+      [
+       "human",
+       "46",
+       "23"
+      ],
+      [
+       "dog",
+       "78",
+       "P"
+      ],
+      [
+       "potato",
+       "48",
+       "Q"
+      ],
+      [
+       "fruit fly",
+       "R",
+       "4"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)(i)",
+     "fig": "Fig. 5.1",
+     "stem": "Using Fig. 5.1, explain the changes in the mass of DNA between 6 hours and 17 hours.",
+     "max": 3,
+     "rubric": [
+      "mass doubles / rises from 10 to 20 (arbitrary units) between 6 and 12 hours ;",
+      "chromosomes are replicated / copied (exactly) before mitosis ;",
+      "mass halves / falls to 10 at 17 hours ;",
+      "copies of chromosomes separate (into two cells) / cell divides ;"
+     ],
+     "explanation": "Between 6 and 12 hours the mass of DNA doubles from 10 to 20 units because each chromosome is replicated exactly before mitosis. At about 17 hours it halves to 10 units because, during mitosis, the copies of each chromosome separate and the cell divides into two."
+    },
+    {
+     "label": "(a)(ii)",
+     "stem": "State two roles of mitosis in an animal.",
+     "max": 2,
+     "rubric": [
+      "growth ;",
+      "repair of damaged tissues ;",
+      "replacement of cells ;"
+     ],
+     "explanation": "Mitosis is used for growth and for the repair of damaged tissues (also for the replacement of cells)."
+    },
+    {
+     "label": "(b)",
+     "fig": "Table 5.1",
+     "stem": "State the numbers that should replace P, Q and R in Table 5.1.",
+     "max": 2,
+     "rubric": [
+      "P 39 and Q 24 ;",
+      "R 8 ;"
+     ],
+     "explanation": "Gametes are haploid, with half the body cell number: P = 78 ÷ 2 = 39 and Q = 48 ÷ 2 = 24. Body cells are diploid, so R = 4 × 2 = 8."
+    },
+    {
+     "label": "(c)",
+     "stem": "Describe meiosis and state its role.",
+     "max": 3,
+     "rubric": [
+      "reduction division ;",
+      "chromosome number halved / diploid to haploid ;",
+      "produces genetically different cells ;",
+      "involved in production of gametes ;"
+     ],
+     "explanation": "Meiosis is a reduction division in which the chromosome number is halved from diploid to haploid, producing genetically different cells. It is involved in the production of gametes."
+    },
+    {
+     "label": "(d)",
+     "stem": "Describe stem cells.",
+     "max": 2,
+     "rubric": [
+      "unspecialised cells ;",
+      "divide by mitosis ;",
+      "daughter cells can become specialised (for specific functions) ;"
+     ],
+     "explanation": "Stem cells are unspecialised cells that divide by mitosis to produce daughter cells that can become specialised for specific functions."
+    }
+   ]
+  },
+  {
+   "id": "e-t17-06",
+   "tier": "supplement",
+   "subs": [
+    "17.4"
+   ],
+   "intro": "The ABO blood groups in humans are controlled by one gene with three alleles, Iᴬ, Iᴮ and Iᵒ.",
+   "figs": [
+    {
+     "id": "Table 6.1",
+     "kind": "table",
+     "caption": "Table 6.1 shows the blood groups of some members of a family.",
+     "headers": [
+      "Person",
+      "Blood group"
+     ],
+     "rows": [
+      [
+       "mother",
+       "A"
+      ],
+      [
+       "father",
+       "B"
+      ],
+      [
+       "first child",
+       "O"
+      ],
+      [
+       "second child",
+       "AB"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Describe codominance.",
+     "max": 1,
+     "rubric": [
+      "both alleles in a heterozygote contribute to the phenotype ;"
+     ],
+     "explanation": "Codominance is a situation in which both alleles in a heterozygous organism contribute to the phenotype."
+    },
+    {
+     "label": "(b)(i)",
+     "fig": "Table 6.1",
+     "stem": "State the genotypes of the mother and the father. Explain how the first child shows this.",
+     "max": 3,
+     "rubric": [
+      "mother IᴬIᵒ ;",
+      "father IᴮIᵒ ;",
+      "first child (group O) is IᵒIᵒ so received Iᵒ from each parent ;"
+     ],
+     "explanation": "The mother is IᴬIᵒ and the father is IᴮIᵒ. The first child has group O, which must be IᵒIᵒ, so each parent must have passed on an Iᵒ allele."
+    },
+    {
+     "label": "(b)(ii)",
+     "stem": "Use a genetic diagram to show the possible blood groups of the children of these parents, and state the probability that a child has blood group AB.",
+     "max": 4,
+     "rubric": [
+      "gametes Iᴬ and Iᵒ ; Iᴮ and Iᵒ ;",
+      "offspring IᴬIᴮ, IᴬIᵒ, IᴮIᵒ, IᵒIᵒ / correct Punnett square ;",
+      "phenotypes AB, A, B, O ;",
+      "probability of AB 0.25 / 25% / 1 in 4 ;"
+     ],
+     "explanation": "Mother's gametes Iᴬ and Iᵒ; father's gametes Iᴮ and Iᵒ. Offspring IᴬIᴮ (AB), IᴬIᵒ (A), IᴮIᵒ (B) and IᵒIᵒ (O). The probability of group AB is 1 in 4 (0.25)."
+    },
+    {
+     "label": "(b)(iii)",
+     "stem": "Explain why the second child has blood group AB.",
+     "max": 2,
+     "rubric": [
+      "genotype IᴬIᴮ / received Iᴬ from mother and Iᴮ from father ;",
+      "Iᴬ and Iᴮ are codominant so both are expressed ;"
+     ],
+     "explanation": "The second child is IᴬIᴮ, having received Iᴬ from the mother and Iᴮ from the father. Iᴬ and Iᴮ are codominant, so both contribute to the phenotype and the blood group is AB."
+    },
+    {
+     "label": "(c)",
+     "stem": "In some cattle, the alleles for red coat, Cᴿ, and white coat, Cᵂ, are codominant. Heterozygous cattle are roan, with both red and white hairs. Predict the phenotypic ratio of the offspring of two roan cattle.",
+     "max": 2,
+     "rubric": [
+      "CᴿCᵂ × CᴿCᵂ / offspring CᴿCᴿ, CᴿCᵂ, CᴿCᵂ, CᵂCᵂ ;",
+      "1 red : 2 roan : 1 white ;"
+     ],
+     "explanation": "Roan × roan is CᴿCᵂ × CᴿCᵂ, giving CᴿCᴿ, CᴿCᵂ, CᴿCᵂ and CᵂCᵂ. The phenotypic ratio is 1 red : 2 roan : 1 white."
+    }
+   ]
+  },
+  {
+   "id": "e-t17-07",
+   "tier": "supplement",
+   "subs": [
+    "17.4"
+   ],
+   "intro": "Red-green colour blindness is a sex-linked characteristic. The allele for normal colour vision, Xᴺ, is dominant to the allele for colour blindness, Xⁿ.",
+   "figs": [
+    {
+     "id": "Table 7.1",
+     "kind": "table",
+     "caption": "Table 7.1 shows the number of people with red-green colour blindness in a survey of 2000 adults.",
+     "headers": [
+      "Sex",
+      "Number surveyed",
+      "Number with red-green colour blindness"
+     ],
+     "rows": [
+      [
+       "male",
+       "1000",
+       "80"
+      ],
+      [
+       "female",
+       "1000",
+       "5"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Describe a sex-linked characteristic.",
+     "max": 2,
+     "rubric": [
+      "the gene is (located) on a sex chromosome / X chromosome ;",
+      "more common in one sex (than the other) ;"
+     ],
+     "explanation": "A sex-linked characteristic is a feature in which the gene responsible is located on a sex chromosome, which makes the characteristic more common in one sex than in the other."
+    },
+    {
+     "label": "(b)(i)",
+     "fig": "Table 7.1",
+     "stem": "Calculate the percentage of males in the survey with red-green colour blindness.",
+     "max": 1,
+     "rubric": [
+      "8 (%) ;"
+     ],
+     "explanation": "80 ÷ 1000 × 100 = 8%."
+    },
+    {
+     "label": "(b)(ii)",
+     "fig": "Table 7.1",
+     "stem": "Explain why red-green colour blindness is more common in males than in females.",
+     "max": 3,
+     "rubric": [
+      "the allele is (recessive and) on the X chromosome ;",
+      "males have only one X chromosome / Y has no allele for this gene ;",
+      "so one recessive allele causes colour blindness in males ;",
+      "females need two recessive alleles / XⁿXⁿ ; A females with one are carriers"
+     ],
+     "explanation": "The allele is recessive and carried on the X chromosome; the Y chromosome does not carry the gene. A male has only one X, so a single Xⁿ allele makes him colour blind (XⁿY). A female needs two recessive alleles (XⁿXⁿ); with one she is a carrier with normal vision."
+    },
+    {
+     "label": "(c)",
+     "stem": "A woman who is a carrier has children with a man who has normal colour vision. Use a genetic diagram to find the probability that their first child is a colour-blind son.",
+     "max": 4,
+     "rubric": [
+      "parents XᴺXⁿ × XᴺY ;",
+      "gametes Xᴺ and Xⁿ ; Xᴺ and Y ;",
+      "offspring XᴺXᴺ, XᴺXⁿ, XᴺY, XⁿY / correct Punnett square with phenotypes ;",
+      "probability 0.25 / 25% / 1 in 4 ;"
+     ],
+     "explanation": "Mother XᴺXⁿ, gametes Xᴺ and Xⁿ; father XᴺY, gametes Xᴺ and Y. The offspring are XᴺXᴺ (normal girl), XᴺXⁿ (carrier girl), XᴺY (normal boy) and XⁿY (colour-blind boy). The probability that a child is a colour-blind son is 1 in 4 (0.25)."
+    },
+    {
+     "label": "(d)",
+     "stem": "A breeder has a black dog. Black fur, B, is dominant to brown fur, b. Explain how a test cross could show whether the black dog is homozygous or heterozygous.",
+     "max": 4,
+     "rubric": [
+      "breed it with a brown / homozygous recessive (bb) dog ;",
+      "if all offspring are black, the dog is (probably) homozygous / BB ;",
+      "if any offspring are brown / about half brown (1 : 1), the dog is heterozygous / Bb ;",
+      "need large number of offspring (for a reliable conclusion) ;"
+     ],
+     "explanation": "The black dog is bred with a brown dog, which must be homozygous recessive (bb). If all the offspring are black, the black dog is probably homozygous (BB). If any of the offspring are brown, about half of them in a 1 : 1 ratio, the black dog must be heterozygous (Bb). A large number of offspring is needed before deciding it is homozygous."
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "sub": "17.1",
+   "tier": "core",
+   "front": "What chromosomes are made of",
+   "back": "DNA, containing genetic information in the form of genes."
+  },
+  {
+   "sub": "17.1",
+   "tier": "core",
+   "front": "Gene",
+   "back": "A length of DNA that codes for a protein."
+  },
+  {
+   "sub": "17.1",
+   "tier": "core",
+   "front": "Allele",
+   "back": "An alternative form of a gene."
+  },
+  {
+   "sub": "17.1",
+   "tier": "core",
+   "front": "Where chromosomes are found",
+   "back": "In the nucleus."
+  },
+  {
+   "sub": "17.1",
+   "tier": "core",
+   "front": "Sex chromosomes of a human female",
+   "back": "XX"
+  },
+  {
+   "sub": "17.1",
+   "tier": "core",
+   "front": "Sex chromosomes of a human male",
+   "back": "XY"
+  },
+  {
+   "sub": "17.1",
+   "tier": "core",
+   "front": "Sex chromosome carried by every egg",
+   "back": "X"
+  },
+  {
+   "sub": "17.1",
+   "tier": "core",
+   "front": "Which gamete decides the sex of a child?",
+   "back": "The sperm: half carry X, half carry Y."
+  },
+  {
+   "sub": "17.1",
+   "tier": "core",
+   "front": "Chance that a child is a boy",
+   "back": "1 in 2 (50%) at each fertilisation."
+  },
+  {
+   "sub": "17.1",
+   "tier": "supplement",
+   "front": "What the base sequence of a gene determines",
+   "back": "The sequence of amino acids in a specific protein."
+  },
+  {
+   "sub": "17.1",
+   "tier": "supplement",
+   "front": "Why proteins have different shapes",
+   "back": "Different sequences of amino acids."
+  },
+  {
+   "sub": "17.1",
+   "tier": "supplement",
+   "front": "Three kinds of protein through which DNA controls the cell",
+   "back": "Enzymes, membrane carriers, receptors for neurotransmitters."
+  },
+  {
+   "sub": "17.1",
+   "tier": "supplement",
+   "front": "mRNA",
+   "back": "Messenger RNA: a copy of a gene, made in the nucleus."
+  },
+  {
+   "sub": "17.1",
+   "tier": "supplement",
+   "front": "Where mRNA goes",
+   "back": "From the nucleus to the cytoplasm, through a ribosome."
+  },
+  {
+   "sub": "17.1",
+   "tier": "supplement",
+   "front": "Job of the ribosome",
+   "back": "Assembles amino acids into a protein in the order set by mRNA bases."
+  },
+  {
+   "sub": "17.1",
+   "tier": "supplement",
+   "front": "Does the gene leave the nucleus?",
+   "back": "No: the gene stays in the nucleus; only mRNA leaves."
+  },
+  {
+   "sub": "17.1",
+   "tier": "supplement",
+   "front": "Why cells with the same genes differ",
+   "back": "Many genes are not expressed; each cell makes only the proteins it needs."
+  },
+  {
+   "sub": "17.1",
+   "tier": "supplement",
+   "front": "Haploid nucleus",
+   "back": "A nucleus containing a single set of chromosomes."
+  },
+  {
+   "sub": "17.1",
+   "tier": "supplement",
+   "front": "Diploid nucleus",
+   "back": "A nucleus containing two sets of chromosomes."
+  },
+  {
+   "sub": "17.1",
+   "tier": "supplement",
+   "front": "Chromosome pairs in a human diploid cell",
+   "back": "23 pairs (46 chromosomes)."
+  },
+  {
+   "sub": "17.2",
+   "tier": "supplement",
+   "front": "Mitosis",
+   "back": "Nuclear division giving rise to genetically identical cells."
+  },
+  {
+   "sub": "17.2",
+   "tier": "supplement",
+   "front": "Four roles of mitosis",
+   "back": "Growth, repair of damaged tissues, replacement of cells, asexual reproduction."
+  },
+  {
+   "sub": "17.2",
+   "tier": "supplement",
+   "front": "What happens before mitosis",
+   "back": "Exact replication of chromosomes."
+  },
+  {
+   "sub": "17.2",
+   "tier": "supplement",
+   "front": "What happens to chromosome copies during mitosis",
+   "back": "They separate, keeping the chromosome number in each daughter cell."
+  },
+  {
+   "sub": "17.2",
+   "tier": "supplement",
+   "front": "Daughter cells from mitosis of a human body cell",
+   "back": "Two, each diploid with 46 chromosomes."
+  },
+  {
+   "sub": "17.2",
+   "tier": "supplement",
+   "front": "Stem cells",
+   "back": "Unspecialised cells that divide by mitosis to give daughter cells that can become specialised."
+  },
+  {
+   "sub": "17.2",
+   "tier": "supplement",
+   "front": "Stem cells that make blood cells",
+   "back": "In the bone marrow."
+  },
+  {
+   "sub": "17.2",
+   "tier": "supplement",
+   "front": "Where plant cells divide by mitosis",
+   "back": "Meristems at root and shoot tips."
+  },
+  {
+   "sub": "17.3",
+   "tier": "supplement",
+   "front": "Role of meiosis",
+   "back": "Production of gametes."
+  },
+  {
+   "sub": "17.3",
+   "tier": "supplement",
+   "front": "Meiosis",
+   "back": "Reduction division halving chromosome number from diploid to haploid, giving genetically different cells."
+  },
+  {
+   "sub": "17.3",
+   "tier": "supplement",
+   "front": "Where meiosis happens in humans",
+   "back": "Testes and ovaries."
+  },
+  {
+   "sub": "17.3",
+   "tier": "supplement",
+   "front": "Chromosomes in a human gamete",
+   "back": "23 (one from each pair)."
+  },
+  {
+   "sub": "17.3",
+   "tier": "supplement",
+   "front": "Why gametes are haploid",
+   "back": "So fertilisation restores the diploid number and it stays constant each generation."
+  },
+  {
+   "sub": "17.3",
+   "tier": "supplement",
+   "front": "Number of cells made by meiosis",
+   "back": "Four genetically different haploid cells."
+  },
+  {
+   "sub": "17.4",
+   "tier": "core",
+   "front": "Inheritance",
+   "back": "The transmission of genetic information from generation to generation."
+  },
+  {
+   "sub": "17.4",
+   "tier": "core",
+   "front": "Genotype",
+   "back": "The genetic make-up of an organism in terms of the alleles present."
+  },
+  {
+   "sub": "17.4",
+   "tier": "core",
+   "front": "Phenotype",
+   "back": "The observable features of an organism."
+  },
+  {
+   "sub": "17.4",
+   "tier": "core",
+   "front": "Homozygous",
+   "back": "Having two identical alleles of a particular gene."
+  },
+  {
+   "sub": "17.4",
+   "tier": "core",
+   "front": "Heterozygous",
+   "back": "Having two different alleles of a particular gene."
+  },
+  {
+   "sub": "17.4",
+   "tier": "core",
+   "front": "Dominant allele",
+   "back": "An allele that is expressed if it is present in the genotype."
+  },
+  {
+   "sub": "17.4",
+   "tier": "core",
+   "front": "Recessive allele",
+   "back": "An allele expressed only when no dominant allele of the gene is present."
+  },
+  {
+   "sub": "17.4",
+   "tier": "core",
+   "front": "Pure-breeding",
+   "back": "Two identical homozygous individuals that breed together; heterozygotes are not pure-breeding."
+  },
+  {
+   "sub": "17.4",
+   "tier": "core",
+   "front": "Phenotypic ratio: two heterozygous parents",
+   "back": "3 dominant : 1 recessive"
+  },
+  {
+   "sub": "17.4",
+   "tier": "core",
+   "front": "Phenotypic ratio: heterozygous × homozygous recessive",
+   "back": "1 dominant : 1 recessive"
+  },
+  {
+   "sub": "17.4",
+   "tier": "core",
+   "front": "Punnett square",
+   "back": "A grid combining gametes to show all possible offspring genotypes."
+  },
+  {
+   "sub": "17.4",
+   "tier": "core",
+   "front": "Pedigree: squares and circles",
+   "back": "Squares are males; circles are females; shaded means affected."
+  },
+  {
+   "sub": "17.4",
+   "tier": "core",
+   "front": "Two unaffected parents, affected child",
+   "back": "Condition is recessive; both parents heterozygous."
+  },
+  {
+   "sub": "17.4",
+   "tier": "supplement",
+   "front": "Test cross",
+   "back": "Cross the unknown dominant phenotype with a homozygous recessive individual."
+  },
+  {
+   "sub": "17.4",
+   "tier": "supplement",
+   "front": "Test cross result showing heterozygous",
+   "back": "Some offspring show the recessive phenotype (about 1 : 1)."
+  },
+  {
+   "sub": "17.4",
+   "tier": "supplement",
+   "front": "Codominance",
+   "back": "Both alleles in a heterozygote contribute to the phenotype."
+  },
+  {
+   "sub": "17.4",
+   "tier": "supplement",
+   "front": "Genotypes for blood group A",
+   "back": "IᴬIᴬ or IᴬIᵒ"
+  },
+  {
+   "sub": "17.4",
+   "tier": "supplement",
+   "front": "Genotype for blood group AB",
+   "back": "IᴬIᴮ"
+  },
+  {
+   "sub": "17.4",
+   "tier": "supplement",
+   "front": "Genotype for blood group O",
+   "back": "IᵒIᵒ"
+  },
+  {
+   "sub": "17.4",
+   "tier": "supplement",
+   "front": "Sex-linked characteristic",
+   "back": "Gene on a sex chromosome, making the feature more common in one sex."
+  },
+  {
+   "sub": "17.4",
+   "tier": "supplement",
+   "front": "Example of sex linkage",
+   "back": "Red-green colour blindness (recessive allele on the X chromosome)."
+  },
+  {
+   "sub": "17.4",
+   "tier": "supplement",
+   "front": "Genotype of a carrier of colour blindness",
+   "back": "XᴺXⁿ: a female with normal vision."
+  },
+  {
+   "sub": "17.4",
+   "tier": "supplement",
+   "front": "Can a colour-blind father pass it to his sons?",
+   "back": "No: sons get his Y chromosome, not his X."
+  }
+ ]
+}

@@ -133,9 +133,17 @@ export function createTools(ctx) {
   const attemptName = a => a.title || (a.paper ? `Paper ${a.paper} mini mock` : a.mode === 'paper6' ? 'Paper 6 practice paper' : a.mode === 'exam' ? 'Mini mock' : 'Practice session');
   const finished = S => (S.attempts || []).filter(a => a && a.submitted && Array.isArray(a.items)).sort((a, b) => b.submitted - a.submitted);
   const cloneQ = q => { const c = JSON.parse(JSON.stringify(q)); if (c.type === 'mcq' && Array.isArray(c.options)) c.options = shuffle(c.options); return c; };
+  // Papers 3 and 4 are built from whole structured questions (each counted at its total), split into parts when the mock starts
+  function sqPoolFor(n, topicId) {
+    const core = n === 3; let pool = (ctx.sqPool ? ctx.sqPool() : []).filter(q => !core || q.tier !== 'supplement');
+    if (topicId) pool = pool.filter(q => q.id.split('-')[1] === topicId);
+    return pool.map(q => ({ id: q.id, topicId: q.id.split('-')[1], max: ctx.sqMarks(q), whole: q }));
+  }
+  const expand = items => items.flatMap(x => x.whole ? ctx.sqPartsOf(x.whole) : [x]);
   function poolFor(n, topicId) {
+    if (PK(n) === 'theory') { const sq = sqPoolFor(n, topicId); if (sq.length) return sq; }
     const k = PK(n), core = n === 1 || n === 3;
-    let pool = k === 'practical' ? PQ.slice() : ctx.questions.filter(q => (k === 'mcq' ? q.type === 'mcq' : q.type !== 'mcq') && (!core || q.tier !== 'supplement'));
+    let pool = k === 'practical' ? PQ.slice() : ctx.questions.filter(q => !q.sq && (k === 'mcq' ? q.type === 'mcq' : q.type !== 'mcq') && (!core || q.tier !== 'supplement'));
     if (topicId) pool = pool.filter(q => q.topicId === topicId);
     return pool;
   }
@@ -234,7 +242,7 @@ export function createTools(ctx) {
     root.addEventListener('click', e => {
       const b = e.target.closest('#btLen button'); if (b) { st.size = +b.dataset.v; $$('#btLen button', root).forEach(x => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); }); preview(); return; }
       if (e.target.closest('#btStart')) {
-        const items = buildMock(poolFor(n, st.topic), st.size), marks = items.reduce((a, q) => a + q.max, 0);
+        const items = expand(buildMock(poolFor(n, st.topic), st.size)), marks = items.reduce((a, q) => a + q.max, 0);
         if (!items.length) { $('#btErr', root).textContent = 'There are no questions for that choice.'; return; }
         const t = TOPIC[st.topic];
         offerFirst(items, () => { if (root.isConnected && !startAttempt(items, { paper: n, title: `Paper ${n} mini mock${t ? ` · Topic ${t.n}` : ''}`, minutes: st.timed ? Math.max(1, Math.round(p.min * marks / p.marks)) : 0 })) $('#btErr', root).textContent = 'Your browser would not save the mock. Free some space, or export your progress in Settings.'; });
@@ -266,8 +274,9 @@ export function createTools(ctx) {
       <p class="sr" id="btAlert" role="status" aria-live="assertive"></p>
       <nav class="bt-qnav" aria-label="Questions">${a.items.map((q, i) => `<button type="button" data-goq="${i}" aria-label="Question ${i + 1}">${i + 1}</button>`).join('')}</nav>
       <div id="btConfirm" class="call warn bt-confirm" hidden></div>
-      <ol class="bt-mock bt-plain">${a.items.map((q, i) => `<li class="q bt-mq" id="mq-${i}" data-mq="${esc(q.id)}"><div class="q-top"><p><b>${i + 1}.</b> ${esc(q.stem)}</p><i>${plural(q.max, 'mark')}</i></div><p class="hm-note bt-qmeta">${tLabel(TOPIC[q.topicId])}${q.tier === 'supplement' ? ' · Extended' : ''}${q.skill && SKILL_NAMES[q.skill] ? ' · ' + SKILL_NAMES[q.skill] : ''}</p>${input(q, i)}<div class="wq-row"><button type="button" class="chip" data-flag aria-pressed="${a.flags.includes(q.id)}">${a.flags.includes(q.id) ? 'Flagged ⚑' : 'Flag to check later'}</button></div></li>`).join('')}</ol>
+      <ol class="bt-mock bt-plain">${a.items.map((q, i) => `${q.sq && (i === 0 || a.items[i - 1].sq !== q.sq) ? `<li class="bt-sqctx sq-body">${ctx.sqContext ? ctx.sqContext(q.sq) : ''}</li>` : ''}<li class="q bt-mq" id="mq-${i}" data-mq="${esc(q.id)}"><div class="q-top"><p><b>${i + 1}.</b> ${q.label ? `<b>${esc(q.label)}</b> ` : ''}${esc(q.stem)}</p><i>${plural(q.max, 'mark')}</i></div><p class="hm-note bt-qmeta">${tLabel(TOPIC[q.topicId])}${q.tier === 'supplement' ? ' · Extended' : ''}${q.skill && SKILL_NAMES[q.skill] ? ' · ' + SKILL_NAMES[q.skill] : ''}</p>${input(q, i)}<div class="wq-row"><button type="button" class="chip" data-flag aria-pressed="${a.flags.includes(q.id)}">${a.flags.includes(q.id) ? 'Flagged ⚑' : 'Flag to check later'}</button></div></li>`).join('')}</ol>
       <div class="hm-row bt-end"><button type="button" class="btn" data-finish>Hand in and mark ${ARROW}</button></div>`);
+    if (ctx.fillArt) ctx.fillArt(root);
     let tSave = 0, timer = 0, gone = false, warned = 0;
     const answered = () => a.items.filter(q => a.responses[q.id] != null && String(a.responses[q.id]).trim() !== '').length;
     const flush = () => { clearTimeout(tSave); if (gone) return; const S = L(), x = S.attempts.find(y => y.id === a.id); if (!x || x.submitted) return; x.responses = a.responses; x.flags = a.flags; save(S); };
@@ -306,9 +315,9 @@ export function createTools(ctx) {
       if (q.type === 'mcq' || q.type === 'numeric') {
         const good = m === q.max;
         const body = q.type === 'mcq' ? `<ul class="bt-ropts">${q.options.map((o, j) => `<li class="${o.id === q.correct ? 'is-right' : o.id === r ? 'is-wrong' : ''}"><span class="bt-letter" aria-hidden="true">${'ABCDEFGH'[j] || j + 1}</span><span>${esc(o.text)}</span>${o.id === q.correct ? '<em>Correct answer</em>' : o.id === r ? '<em>Your answer</em>' : ''}</li>`).join('')}</ul>` : `<p class="bt-ans">Your answer: <b>${blank ? 'none' : esc(r)}</b> · Correct answer: <b>${esc(q.correct)}</b></p>`;
-        return `<article class="q bt-rq ${good ? 'is-ok' : 'is-no'}" id="rq-${i}"><div class="q-top"><p><b>${i + 1}.</b> ${esc(q.stem)}</p><i>${Number(m) || 0} / ${Number(q.max) || 0}</i></div><p class="hm-note bt-qmeta">${tLabel(TOPIC[q.topicId])}</p>${body}<div class="fb ${good ? 'ok' : 'no'}"><b>${good ? 'Correct.' : blank ? 'Not answered.' : 'Not quite.'}</b> ${esc(q.explanation || '')}</div><p class="hm-note">${revise(q)}</p></article>`;
+        return `<article class="q bt-rq ${good ? 'is-ok' : 'is-no'}" id="rq-${i}"><div class="q-top"><p><b>${i + 1}.</b> ${q.label ? `<b>${esc(q.label)}</b> ` : ''}${esc(q.stem)}</p><i>${Number(m) || 0} / ${Number(q.max) || 0}</i></div><p class="hm-note bt-qmeta">${tLabel(TOPIC[q.topicId])}</p>${body}<div class="fb ${good ? 'ok' : 'no'}"><b>${good ? 'Correct.' : blank ? 'Not answered.' : 'Not quite.'}</b> ${esc(q.explanation || '')}</div><p class="hm-note">${revise(q)}</p></article>`;
       }
-      if (blank) return `<article class="q bt-rq is-no" id="rq-${i}"><div class="q-top"><p><b>${i + 1}.</b> ${esc(q.stem)}</p><i>0 / ${Number(q.max) || 0}</i></div><p class="hm-note bt-qmeta">${tLabel(TOPIC[q.topicId])}</p><div class="fb no"><b>Not answered.</b> The mark scheme looks for:</div><ul class="bt-points">${(q.rubric || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="hm-note">${revise(q)}</p></article>`;
+      if (blank) return `<article class="q bt-rq is-no" id="rq-${i}"><div class="q-top"><p><b>${i + 1}.</b> ${q.label ? `<b>${esc(q.label)}</b> ` : ''}${esc(q.stem)}</p><i>0 / ${Number(q.max) || 0}</i></div><p class="hm-note bt-qmeta">${tLabel(TOPIC[q.topicId])}</p><div class="fb no"><b>Not answered.</b> The mark scheme looks for:</div><ul class="bt-points">${(q.rubric || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="hm-note">${revise(q)}</p></article>`;
       return `<div class="bt-wr" id="rq-${i}" data-wr="${esc(q.id)}">${ctx.qHtml(q, i + 1)}<p class="bt-wstate" data-wstate aria-live="polite"></p><p class="hm-note">${revise(q)}</p></div>`;
     };
     const root = paint('exams', [['#exams', 'Exam centre'], ['', 'Results']], `${head(`Results · ${fmtDate(a.submitted)}${a.paper ? ` · Paper ${a.paper}` : ''}`, esc(attemptName(a)), 'Multiple choice and calculations are marked. Compare each written answer with the mark scheme, tick your points and save. If the AI marker is on this device, it does this for you. Your score updates as you go, and anything short of full marks goes into your mistakes notebook.')}
@@ -374,6 +383,11 @@ export function createTools(ctx) {
       <div class="filterbar"><input type="search" id="dgQ" placeholder="Find a diagram" aria-label="Find a diagram" autocomplete="off"><select id="dgT" class="pr-select" aria-label="Topic"><option value="">All topics</option>${tops.map(t => `<option value="${t.id}">${t.n} · ${esc(t.name)}</option>`).join('')}</select><span class="seg" role="group" aria-label="Show" id="dgF">${[['', 'All'], ['new', 'Not tried'], ['part', 'Not yet 100%'], ['full', '100%']].map(([v, n], i) => `<button type="button" data-v="${v}" class="${i ? '' : 'is-on'}" aria-pressed="${!i}">${n}</button>`).join('')}</span><span class="hm-note" id="dgN" aria-live="polite"></span></div>
       <p class="hm-note">${full} of ${list.length} labelled perfectly.</p>
       <div class="cards bt-dgrid">${list.map(d => { const t = TOPIC[d.topicId], r = rec[d.key], n = visibleLabels(d, ext()).length; return `<a class="lcard panel bt-dcard" href="${R('diagrams', d.key)}" style="${hue(t)}" data-key="${d.key}" data-t="${d.topicId}" data-s="${!r ? 'new' : r.best === 100 ? 'full' : 'part'}" data-q="${esc((d.name + ' ' + d.description + ' ' + (t ? t.name : '')).toLowerCase())}"><div class="bt-thumb" aria-hidden="true">${renderGisDiagram(d, { hidden: true, extended: ext() })}</div><div class="lcard-top"><span class="kicker">Topic ${t ? t.n : ''}</span>${d.tier === 'supplement' ? '<span class="code-chip ext">Extended</span>' : ''}${r ? `<span class="code-chip${r.best === 100 ? ' bt-full' : ''}">Best ${Number(r.best) || 0}%</span>` : ''}</div><h3>${esc(d.name)}</h3><div class="lcard-foot"><span>${plural(n, 'label')}</span><span>${esc(t ? t.name : '')}</span></div></a>`; }).join('')}</div>`);
+    // every drawn diagram (site/art/), by topic; a topic's drawings load when it is opened
+    if (ctx.artAll) { const sec = document.createElement('section'); sec.className = 'block bt-artgal'; sec.innerHTML = '<h2>All drawn diagrams</h2><p class="sub">Every diagram drawn for the course, the same ones the lessons use.</p><div class="qr-list"><p class="hm-note">Loading…</p></div>'; root.append(sec);
+      ctx.artAll().then(list => { const by = {}; list.forEach(a => { const l = BY[(a.lessons || [])[0]], tid = l ? l.topicId : ''; if (tid) (by[tid] = by[tid] || []).push(a); });
+        const box = sec.querySelector('.qr-list'); box.innerHTML = topics.filter(t => by[t.id]).map(t => `<details class="qr-topic" data-art-t="${t.id}" style="${hue(t)}"><summary><b>${t.n}</b><span>${esc(t.name)}</span><i>${plural(by[t.id].length, 'diagram')}</i></summary><div class="bio-art-host"></div></details>`).join('');
+        box.addEventListener('toggle', e => { const d = e.target; if (!d.open || d.dataset.done) return; d.dataset.done = '1'; d.querySelector('.bio-art-host').innerHTML = by[d.dataset.artT].map(ctx.artFigure).join(''); }, true); }).catch(() => { sec.hidden = true; }); }
     const f = { q: '', t: '', s: '' };
     const apply = () => { let n = 0; $$('.bt-dcard', root).forEach(c => { const show = (!f.q || c.dataset.q.includes(f.q)) && (!f.t || c.dataset.t === f.t) && (!f.s || c.dataset.s === f.s || (f.s === 'part' && c.dataset.s !== 'full')); c.hidden = !show; if (show) n++; }); $('#dgN', root).textContent = plural(n, 'diagram'); };
     $('#dgQ', root).addEventListener('input', e => { f.q = e.target.value.trim().toLowerCase(); apply(); });

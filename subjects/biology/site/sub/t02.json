@@ -1,0 +1,1059 @@
+{
+ "topic": "t02",
+ "subtopics": [
+  {
+   "code": "2.1",
+   "title": "Cell structure",
+   "from": [
+    "lesson-t02-detail-cells",
+    "lesson-gis-y10-cell-structure",
+    "lesson-t02",
+    "lesson-t02-detail-organisation",
+    "lesson-gis-y10-specialised-cells"
+   ],
+   "first": "All organisms are made of cells. Plant and animal cells share a nucleus, cytoplasm, cell membrane, ribosomes and mitochondria; plant cells add a cellulose cell wall, chloroplasts and a large permanent vacuole. Bacterial cells are smaller and simpler, with no nucleus. Cells specialise for particular jobs and are organised into tissues, organs and organ systems.",
+   "notes": [
+    "## Structures in plant and animal cells",
+    "Plant and animal cells both contain a **nucleus**, **cytoplasm**, a **cell membrane**, **ribosomes** and **mitochondria**. Plant cells also have a **cellulose cell wall**, **chloroplasts** (in green parts) and a **large permanent vacuole** containing cell sap.",
+    "| Structure | Animal cell | Plant cell |",
+    "| Cell membrane | yes | yes |",
+    "| Cytoplasm | yes | yes |",
+    "| Nucleus | yes | yes |",
+    "| Ribosomes | yes | yes |",
+    "| Mitochondria | yes | yes |",
+    "| Cell wall | no | yes, made of cellulose |",
+    "| Chloroplasts | no | yes, in green cells only |",
+    "| Vacuole | small, temporary ones only | large permanent vacuole with cell sap |",
+    "!warn Not every plant cell has chloroplasts: root hair cells and cells inside a potato are underground and have none.",
+    "## Functions of cell structures",
+    "| Structure | Function |",
+    "| Cell membrane | controls what enters and leaves the cell (it is partially permeable) |",
+    "| Cytoplasm | where most chemical reactions take place |",
+    "| Nucleus | contains the genetic material (DNA in chromosomes) that controls the activities of the cell |",
+    "| Ribosomes | site of protein synthesis |",
+    "| Mitochondria | site of aerobic respiration, which releases energy |",
+    "| Cell wall | made of cellulose in plants; gives strength and support, keeps the cell's shape and stops it bursting |",
+    "| Chloroplasts | contain chlorophyll; absorb light energy for photosynthesis |",
+    "| Large permanent vacuole | stores cell sap (a solution of sugars and salts); keeps the cell firm (turgid) |",
+    "- The cell wall is **fully permeable**: it does not control what enters. The **membrane** does.",
+    "- Mitochondria **release** energy by respiration; they do not make energy.",
+    "- A cell with many of one structure is suited to that job: muscle cells have many mitochondria; palisade cells many chloroplasts; enzyme-secreting cells many ribosomes.",
+    "## The bacterial cell",
+    "A bacterial cell has a **cell wall** (not made of cellulose), a **cell membrane**, **cytoplasm** and **ribosomes**, like other cells. Its genetic material is different:",
+    "- There is **no nucleus**. The DNA is a single **circular DNA** molecule lying free in the cytoplasm.",
+    "- Many bacteria also have **plasmids**: small rings of DNA carrying a few extra genes.",
+    "- Bacteria have no mitochondria and no chloroplasts, and are much smaller than plant and animal cells.",
+    "| Bacterial structure | Function |",
+    "| Cell wall | keeps the cell's shape and stops it bursting |",
+    "| Cell membrane | controls what enters and leaves |",
+    "| Cytoplasm | site of chemical reactions |",
+    "| Ribosomes | protein synthesis |",
+    "| Circular DNA | genes that control the cell |",
+    "| Plasmids | small rings of DNA with a few extra genes |",
+    "## Identifying cells in diagrams and images",
+    "- A regular, box-like outline with a thick wall, green chloroplasts and a large clear vacuole: a **plant cell**.",
+    "- An irregular outline with no wall and no large vacuole: an **animal cell**.",
+    "- A very small cell with a wall but no nucleus, often with plasmids drawn: a **bacterium**.",
+    "- The nucleus is a large, rounded body, often darkly stained. Ribosomes are too small to see with a light microscope; diagrams that show them come from electron microscopes.",
+    "## New cells come from existing cells",
+    "!key New cells are produced by division of existing cells.",
+    "Cell division lets an organism grow from a single fertilised egg, repair damaged tissue and replace worn-out cells. Bacteria divide to reproduce.",
+    "## Specialised cells",
+    "Cells in a multicellular organism are **specialised**: each type has **specific functions**, and its structure suits that function.",
+    "| Specialised cell | Function | Feature that helps |",
+    "| Ciliated cell | movement of mucus in the trachea and bronchi | cilia beat to sweep mucus (with trapped dust and pathogens) up to the throat |",
+    "| Root hair cell | absorption of water and mineral ions | long extension gives a large surface area |",
+    "| Palisade mesophyll cell | photosynthesis | packed with chloroplasts; near the upper surface of the leaf |",
+    "| Neurone | conduction of electrical impulses | long fibre (axon) carries impulses a long way |",
+    "| Red blood cell | transport of oxygen | contains haemoglobin; no nucleus |",
+    "| Sperm and egg cells (gametes) | reproduction | sperm swims with a flagellum; egg has energy stores |",
+    "!exam To explain an adaptation, link the feature to the function with 'so' or 'which': 'a large surface area, so more water and ions are absorbed'.",
+    "## Levels of organisation",
+    "!def Tissue | A group of cells with similar structures, working together to perform a shared function.",
+    "!def Organ | A structure made of a group of tissues, working together to perform specific functions.",
+    "!def Organ system | A group of organs with related functions, working together to perform body functions.",
+    "A **cell** is the basic unit of life and an **organism** is a whole living thing.",
+    "| Level | Animal example | Plant example |",
+    "| Cell | ciliated cell, neurone | palisade mesophyll cell |",
+    "| Tissue | ciliated lining of airways, nervous tissue | palisade mesophyll |",
+    "| Organ | trachea, brain, stomach | leaf |",
+    "| Organ system | gas exchange system, nervous system | shoot system |",
+    "| Organism | human | sunflower |",
+    "- A leaf is an organ: it contains epidermis, palisade mesophyll, spongy mesophyll, xylem and phloem working together for photosynthesis.",
+    "- The stomach is an organ: muscle tissue churns food and glandular tissue secretes digestive juice.",
+    "- A single red blood cell is a cell, not a tissue; the heart is an organ, not a tissue."
+   ],
+   "watch": [
+    "The cell membrane controls what enters and leaves; the cell wall does not (it is fully permeable).",
+    "Animal cells have no cell wall and no large permanent vacuole; not all plant cells have chloroplasts.",
+    "Bacteria contain DNA but have no nucleus; their DNA is a circular molecule plus plasmids.",
+    "Mitochondria release energy by aerobic respiration; they do not 'make' energy.",
+    "Do not confuse tissue and organ: the heart, leaf and brain are organs."
+   ],
+   "marks": [
+    [
+     "Structures in a plant cell but not an animal cell",
+     "**cellulose cell wall** ; **chloroplasts** ; **large permanent vacuole**"
+    ],
+    [
+     "Function of the cell membrane",
+     "**controls** what **enters and leaves** the cell"
+    ],
+    [
+     "Function of the nucleus",
+     "contains **genetic material / DNA / chromosomes** ; **controls** the cell's activities"
+    ],
+    [
+     "Function of mitochondria",
+     "site of **aerobic respiration** ; **releases energy**"
+    ],
+    [
+     "Function of ribosomes",
+     "site of **protein synthesis**"
+    ],
+    [
+     "Function of the cell wall",
+     "gives **strength / support** ; stops the cell **bursting**"
+    ],
+    [
+     "Function of chloroplasts and the vacuole",
+     "chloroplasts **absorb light** for **photosynthesis** ; vacuole stores **cell sap**, keeps cell **turgid / firm**"
+    ],
+    [
+     "Structure of a bacterial cell",
+     "**cell wall** ; membrane ; cytoplasm ; ribosomes ; **circular DNA** ; **plasmids** ; **no nucleus**"
+    ],
+    [
+     "Where new cells come from",
+     "**division** of **existing cells**"
+    ],
+    [
+     "Functions of ciliated, root hair and palisade cells",
+     "ciliated: **move mucus** in **trachea and bronchi** ; root hair: **absorption** ; palisade: **photosynthesis**"
+    ],
+    [
+     "Functions of neurones, red blood cells and gametes",
+     "neurones **conduct electrical impulses** ; red blood cells **transport oxygen** ; gametes **reproduction**"
+    ],
+    [
+     "Define tissue and organ",
+     "tissue: **group of cells** with **similar structures** working together for a **shared function** ; organ: **group of tissues** working together for **specific functions**"
+    ]
+   ]
+  },
+  {
+   "code": "2.2",
+   "title": "Size of specimens",
+   "from": [
+    "lesson-magnification",
+    "lesson-gis-y9-magnification",
+    "lesson-gis-y10-microscopes",
+    "lesson-gis-y9-drawing",
+    "lesson-t02-detail-units",
+    "lesson-t02-detail-organisation"
+   ],
+   "first": "Cells are too small to see without a microscope, so biologists work with magnified images and drawings. One formula links the image size, the actual size and the magnification. Extended students also convert between millimetres and micrometres.",
+   "notes": [
+    "## The magnification formula",
+    "!eq magnification -> image size ÷ actual size",
+    "- **Image size** is the length of the drawing or photograph, measured with a ruler, usually in millimetres.",
+    "- **Actual size** is the real length of the specimen.",
+    "- Both lengths must be in the **same unit** before you divide.",
+    "- Magnification has **no unit**: write it with a times sign, for example ×400.",
+    "!key Magnification = image size ÷ actual size. Same units on top and bottom; answer written as ×number.",
+    "## Rearranging the formula",
+    "| To find | Use | Example |",
+    "| Magnification | image size ÷ actual size | 40 mm ÷ 0.2 mm = ×200 |",
+    "| Actual size | image size ÷ magnification | 30 mm ÷ 150 = 0.2 mm |",
+    "| Image size | actual size × magnification | 0.05 mm × 400 = 20 mm |",
+    "Check your answer makes sense: if the magnification is more than 1, the image must be bigger than the real object.",
+    "## Calculating in millimetres",
+    "Set out every calculation in three lines: the formula, the numbers substituted (with units), and the answer (× for a magnification, a unit for a size).",
+    "- Worked example: a drawing of a cell is 45 mm long; the real cell is 0.15 mm long. Magnification = 45 ÷ 0.15 = ×300.",
+    "- Worked example: an image is 60 mm long at ×400. Actual size = 60 ÷ 400 = 0.15 mm.",
+    "- Measure along the line the question gives, from the zero mark of the ruler, to the nearest millimetre, and write the measurement in your working.",
+    "## Microscope and drawing magnification",
+    "- The total magnification of a light microscope = eyepiece magnification × objective magnification (×10 × ×40 = ×400).",
+    "- This is not the same as the magnification of your drawing, which you calculate from measurements.",
+    "- Using a light microscope: start with the lowest-power objective, focus with the coarse focus knob, then sharpen with the fine focus; move to higher power and refocus with the fine focus only.",
+    "- At higher power each cell looks bigger but fewer cells fit in the field of view.",
+    "- Stains make cells easier to see: iodine solution for plant cells such as onion epidermis; methylene blue for animal cells such as cheek cells.",
+    "## Biological drawings",
+    "- Use a sharp pencil and clear, continuous single lines; **no shading**.",
+    "- Make the drawing **large**, filling most of the space, with **correct proportions**.",
+    "- Draw only what you can see; label lines drawn with a ruler, touching the structure, not crossing.",
+    "- To find the magnification of your drawing, measure the same line on the drawing and on the specimen and divide: 96 mm ÷ 32 mm = ×3.",
+    "## Millimetres and micrometres [Extended]",
+    "!eq 1 mm -> 1000 µm",
+    "- To change millimetres to micrometres, **multiply by 1000**: 0.15 mm = 150 µm.",
+    "- To change micrometres to millimetres, **divide by 1000**: 80 µm = 0.080 mm.",
+    "- Most plant and animal cells are about 10–100 µm across; a red blood cell is about 7–8 µm; most bacteria are a few micrometres long.",
+    "| Millimetres (mm) | Micrometres (µm) | Typical object |",
+    "| 0.1 | 100 | human egg cell |",
+    "| 0.05 | 50 | a typical plant cell |",
+    "| 0.008 | 8 | red blood cell |",
+    "| 0.002 | 2 | a bacterium |",
+    "## Worked examples in micrometres [Extended]",
+    "- An image is 36 mm long and the real cell is 12 µm. Convert: 36 mm = 36 000 µm. Magnification = 36 000 ÷ 12 = ×3000.",
+    "- An image is 15 mm long at ×1500. Actual size = 15 ÷ 1500 = 0.01 mm = 10 µm.",
+    "- Scale bar: a bar labelled 50 µm measures 20 mm. 20 mm = 20 000 µm, so magnification = 20 000 ÷ 50 = ×400.",
+    "!warn If a bacterium comes out at 2 mm long or a cell at 0.06 µm, you have divided the wrong way round or missed a factor of 1000."
+   ],
+   "watch": [
+    "Do not divide the wrong way round: magnification is image size ÷ actual size, not actual ÷ image.",
+    "Convert both lengths to the same unit before dividing; never mix mm and µm in one division.",
+    "Magnification has no unit (×400, not 400 mm); an actual size always needs a unit.",
+    "1 mm = 1000 µm: multiply mm by 1000 to get µm, divide µm by 1000 to get mm."
+   ],
+   "marks": [
+    [
+     "Magnification formula",
+     "magnification = **image size ÷ actual size**"
+    ],
+    [
+     "Finding the actual size",
+     "actual size = **image size ÷ magnification**"
+    ],
+    [
+     "Calculation layout for full marks",
+     "**correct working** (formula and numbers) ; **answer** with **×** / correct **unit**"
+    ],
+    [
+     "Units before dividing",
+     "both measurements in the **same unit**"
+    ],
+    [
+     "Writing a magnification",
+     "**×** and a number, **no unit** (e.g. ×400)"
+    ],
+    [
+     "Total magnification of a light microscope",
+     "**eyepiece × objective** magnification"
+    ],
+    [
+     "Features of a good biological drawing",
+     "**clear continuous lines** ; **no shading** ; **large** ; **correct proportions**"
+    ],
+    [
+     "Converting millimetres to micrometres [Extended]",
+     "**1 mm = 1000 µm** ; **multiply by 1000**"
+    ],
+    [
+     "Converting micrometres to millimetres [Extended]",
+     "**divide by 1000**"
+    ],
+    [
+     "Magnification from a scale bar [Extended]",
+     "**measured bar length ÷ length it represents** ; in the **same unit**"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "e-t02-01",
+   "tier": "core",
+   "subs": [
+    "2.1"
+   ],
+   "intro": "Fig. 1.1 shows an animal cell and a plant cell as seen with an electron microscope.",
+   "figs": [
+    {
+     "id": "Fig. 1.1",
+     "kind": "art",
+     "key": "cs-B2.1",
+     "letters": {
+      "A": "nucleus",
+      "B": "cell membrane",
+      "C": "mitochondrion",
+      "D": "chloroplast",
+      "E": "cell wall",
+      "F": "vacuole"
+     },
+     "caption": "Fig. 1.1 shows an animal cell and a plant cell with structures labelled A to F."
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)(i)",
+     "fig": "Fig. 1.1",
+     "stem": "Identify structures A, C and E.",
+     "max": 3,
+     "rubric": [
+      "A nucleus ;",
+      "C mitochondrion ;",
+      "E cell wall ;"
+     ],
+     "explanation": "A is the nucleus, C is a mitochondrion and E is the cell wall."
+    },
+    {
+     "label": "(a)(ii)",
+     "fig": "Fig. 1.1",
+     "stem": "State the functions of structures B and D.",
+     "max": 2,
+     "rubric": [
+      "B controls what enters and leaves the cell ;",
+      "D absorbs light (energy) for photosynthesis / site of photosynthesis ;"
+     ],
+     "explanation": "B, the cell membrane, controls what enters and leaves the cell. D, the chloroplast, contains chlorophyll and absorbs light energy for photosynthesis."
+    },
+    {
+     "label": "(b)",
+     "stem": "A cell from the root of the same plant is examined. Suggest which of the labelled structures A to F would not be present. Explain your answer.",
+     "max": 2,
+     "rubric": [
+      "D / chloroplast(s) ;",
+      "roots are underground / receive no light so cannot photosynthesise ;"
+     ],
+     "explanation": "D, the chloroplasts, would be absent. Root cells grow underground where there is no light, so they do not photosynthesise and have no chloroplasts."
+    },
+    {
+     "label": "(c)",
+     "stem": "Muscle cells contain many more of structure C than most other cells. Suggest why.",
+     "max": 2,
+     "rubric": [
+      "mitochondria are the site of (aerobic) respiration ;",
+      "release (a lot of) energy ;",
+      "for (muscle) contraction ;"
+     ],
+     "explanation": "Mitochondria are the site of aerobic respiration, which releases energy. Muscle contraction needs a lot of energy, so muscle cells contain many mitochondria."
+    },
+    {
+     "label": "(d)",
+     "type": "mcq",
+     "stem": "Which structure is found in both plant and animal cells and is the site of protein synthesis?",
+     "options": [
+      "chloroplast",
+      "nucleus",
+      "ribosome",
+      "vacuole"
+     ],
+     "correct": 2,
+     "max": 1,
+     "explanation": "Ribosomes are found in all cells and are the site of protein synthesis."
+    }
+   ]
+  },
+  {
+   "id": "e-t02-02",
+   "tier": "core",
+   "subs": [
+    "2.1"
+   ],
+   "intro": "Bacteria are single-celled organisms. Fig. 2.1 shows a bacterial cell.",
+   "figs": [
+    {
+     "id": "Fig. 2.1",
+     "kind": "art",
+     "key": "t02-bacterium",
+     "letters": {
+      "A": "cell wall",
+      "B": "plasmid",
+      "C": "circular DNA",
+      "D": "ribosomes"
+     },
+     "caption": "Fig. 2.1 shows the structure of a bacterial cell."
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Fig. 2.1",
+     "stem": "Identify the structures labelled B and C.",
+     "max": 2,
+     "rubric": [
+      "B plasmid ;",
+      "C circular DNA / chromosome ;"
+     ],
+     "explanation": "B is a plasmid, a small ring of DNA. C is the circular DNA, the main genetic material."
+    },
+    {
+     "label": "(b)",
+     "stem": "Describe two ways in which the structure of the bacterial cell is different from a plant cell.",
+     "max": 2,
+     "rubric": [
+      "no nucleus / DNA free in the cytoplasm ;",
+      "DNA is circular / has plasmids ;",
+      "cell wall not made of cellulose ;",
+      "no chloroplasts / no mitochondria / no (large permanent) vacuole ;"
+     ],
+     "explanation": "The bacterium has no nucleus, so its DNA is a circular molecule (with plasmids) lying in the cytoplasm. Its cell wall is not made of cellulose, and it has no chloroplasts, mitochondria or large permanent vacuole."
+    },
+    {
+     "label": "(c)",
+     "fig": "Fig. 2.1",
+     "stem": "State the function of structure A.",
+     "max": 1,
+     "rubric": [
+      "keeps shape / gives support / stops the cell bursting ;"
+     ],
+     "explanation": "The cell wall keeps the cell's shape and stops it bursting."
+    },
+    {
+     "label": "(d)",
+     "stem": "A population of bacteria in a flask increased from 100 cells to 800 cells in 60 minutes. State how new bacterial cells are produced, and calculate how many times the population increased.",
+     "max": 3,
+     "rubric": [
+      "by division of existing cells ;",
+      "800 ÷ 100 ;",
+      "8 (times) ;"
+     ],
+     "explanation": "New cells are produced by division of existing cells. 800 ÷ 100 = 8, so the population increased eight times."
+    },
+    {
+     "label": "(e)",
+     "stem": "Ribosomes, D, are present in bacterial, plant and animal cells. Suggest why all cells need ribosomes.",
+     "max": 2,
+     "rubric": [
+      "ribosomes are the site of protein synthesis ;",
+      "all cells need proteins / enzymes ;",
+      "e.g. for growth / repair / reactions in cytoplasm ;"
+     ],
+     "explanation": "Ribosomes make proteins. Every cell needs proteins, such as enzymes to control its chemical reactions and proteins for growth and repair, so all cells have ribosomes."
+    }
+   ]
+  },
+  {
+   "id": "e-t02-03",
+   "tier": "core",
+   "subs": [
+    "2.1"
+   ],
+   "intro": "Multicellular organisms contain many types of specialised cell. Fig. 3.1 shows two specialised plant cells.",
+   "figs": [
+    {
+     "id": "Fig. 3.1",
+     "kind": "art",
+     "key": "t02-plant-cells",
+     "letters": {
+      "A": "root hair",
+      "B": "chloroplasts",
+      "C": "large vacuole"
+     },
+     "caption": "Fig. 3.1 shows a root hair cell and a palisade mesophyll cell."
+    },
+    {
+     "id": "Table 3.1",
+     "kind": "table",
+     "caption": "Table 3.1 lists some specialised cells.",
+     "headers": [
+      "Cell",
+      "Function"
+     ],
+     "rows": [
+      [
+       "ciliated cell",
+       ""
+      ],
+      [
+       "neurone",
+       ""
+      ],
+      [
+       "red blood cell",
+       ""
+      ],
+      [
+       "sperm cell",
+       ""
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Fig. 3.1",
+     "stem": "Explain how structure A helps the root hair cell to carry out its function.",
+     "max": 2,
+     "rubric": [
+      "(long extension gives) large surface area ;",
+      "for absorption of water and mineral ions ;"
+     ],
+     "explanation": "The root hair is a long, thin extension that gives the cell a large surface area, so more water and mineral ions can be absorbed from the soil."
+    },
+    {
+     "label": "(b)",
+     "fig": "Fig. 3.1",
+     "stem": "The palisade mesophyll cell has many of structure B. Explain why.",
+     "max": 2,
+     "rubric": [
+      "B are chloroplasts ;",
+      "absorb (more) light ;",
+      "for photosynthesis ;"
+     ],
+     "explanation": "B are chloroplasts. Having many chloroplasts lets the cell absorb as much light as possible for photosynthesis, its function."
+    },
+    {
+     "label": "(c)",
+     "fig": "Table 3.1",
+     "stem": "State the function of each cell in Table 3.1.",
+     "max": 4,
+     "rubric": [
+      "ciliated cell: movement of mucus (in trachea and bronchi) ;",
+      "neurone: conduction of electrical impulses ;",
+      "red blood cell: transport of oxygen ;",
+      "sperm cell: reproduction ;"
+     ],
+     "explanation": "Ciliated cells move mucus in the trachea and bronchi; neurones conduct electrical impulses; red blood cells transport oxygen; sperm cells are gametes used in reproduction."
+    },
+    {
+     "label": "(d)",
+     "stem": "Cigarette smoke stops the cilia on ciliated cells from beating. Suggest why smokers get more chest infections.",
+     "max": 2,
+     "rubric": [
+      "mucus (containing pathogens / dust) is not moved up / out of the airways ;",
+      "pathogens reach / stay in the lungs ;"
+     ],
+     "explanation": "If the cilia do not beat, mucus with trapped pathogens and dust is not swept up the trachea to the throat, so it stays in the airways and pathogens can reach the lungs and cause infection."
+    }
+   ]
+  },
+  {
+   "id": "e-t02-04",
+   "tier": "core",
+   "subs": [
+    "2.1"
+   ],
+   "intro": "Living organisms are organised in levels, from cells to whole organisms. Table 4.1 lists some structures from a human and a plant.",
+   "figs": [
+    {
+     "id": "Table 4.1",
+     "kind": "table",
+     "caption": "Table 4.1 shows some structures found in a human and in a sunflower.",
+     "headers": [
+      "Structure",
+      "Level of organisation"
+     ],
+     "rows": [
+      [
+       "brain",
+       ""
+      ],
+      [
+       "neurone",
+       ""
+      ],
+      [
+       "nervous system",
+       ""
+      ],
+      [
+       "palisade mesophyll",
+       ""
+      ],
+      [
+       "leaf",
+       ""
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Table 4.1",
+     "stem": "State the level of organisation of each structure in Table 4.1.",
+     "max": 3,
+     "rubric": [
+      "brain organ and leaf organ ;",
+      "neurone cell ;",
+      "nervous system organ system ;",
+      "palisade mesophyll tissue ;",
+      "max 3 (all five for 3 marks, three or four for 2, two for 1)"
+     ],
+     "explanation": "The brain and the leaf are organs; the neurone is a cell; the nervous system is an organ system; the palisade mesophyll is a tissue."
+    },
+    {
+     "label": "(b)",
+     "stem": "Define the term tissue.",
+     "max": 2,
+     "rubric": [
+      "group of cells with similar structures ;",
+      "working together to perform a shared function ;"
+     ],
+     "explanation": "A tissue is a group of cells with similar structures, working together to perform a shared function."
+    },
+    {
+     "label": "(c)",
+     "stem": "Explain why the leaf is described as an organ.",
+     "max": 2,
+     "rubric": [
+      "made of (several) different tissues ;",
+      "named example(s), e.g. epidermis / palisade mesophyll / xylem / phloem ;",
+      "working together to perform a specific function / photosynthesis ;"
+     ],
+     "explanation": "The leaf is made of several different tissues, such as epidermis, palisade mesophyll, xylem and phloem, which work together to perform specific functions such as photosynthesis."
+    },
+    {
+     "label": "(d)",
+     "type": "mcq",
+     "stem": "Which list is in order from smallest to largest level of organisation?",
+     "options": [
+      "cell → organ → tissue → organ system",
+      "tissue → cell → organ → organ system",
+      "cell → tissue → organ → organ system",
+      "organ → tissue → cell → organism"
+     ],
+     "correct": 2,
+     "max": 1,
+     "explanation": "Cells form tissues, tissues form organs, and organs form organ systems."
+    }
+   ]
+  },
+  {
+   "id": "e-t02-05",
+   "tier": "core",
+   "subs": [
+    "2.2",
+    "2.1"
+   ],
+   "intro": "A student used a light microscope to look at cells from the lining of her cheek. Fig. 5.1 shows the microscope.",
+   "figs": [
+    {
+     "id": "Fig. 5.1",
+     "kind": "art",
+     "key": "t02-microscope",
+     "letters": {
+      "A": "eyepiece lens",
+      "B": "objective lenses",
+      "C": "stage",
+      "D": "fine focus"
+     },
+     "caption": "Fig. 5.1 shows a light microscope."
+    },
+    {
+     "id": "Table 5.1",
+     "kind": "table",
+     "caption": "Table 5.1 shows the student's measurements of her drawing and of the real cells.",
+     "headers": [
+      "Cell",
+      "Length of cell on drawing / mm",
+      "Actual length of cell / mm"
+     ],
+     "rows": [
+      [
+       "1",
+       "72",
+       "0.060"
+      ],
+      [
+       "2",
+       "84",
+       ""
+      ],
+      [
+       "3",
+       "",
+       "0.055"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Fig. 5.1",
+     "stem": "Identify the parts labelled A and C.",
+     "max": 2,
+     "rubric": [
+      "A eyepiece (lens) ;",
+      "C stage ;"
+     ],
+     "explanation": "A is the eyepiece lens and C is the stage, where the slide is placed."
+    },
+    {
+     "label": "(b)",
+     "fig": "Fig. 5.1",
+     "stem": "The eyepiece lens is ×10 and the student used the ×40 objective lens. Calculate the total magnification of the microscope.",
+     "max": 1,
+     "rubric": [
+      "×400 ;"
+     ],
+     "explanation": "Total magnification = eyepiece × objective = 10 × 40 = ×400."
+    },
+    {
+     "label": "(c)(i)",
+     "fig": "Table 5.1",
+     "stem": "State the formula for magnification and use it to calculate the magnification of the drawing of cell 1.",
+     "max": 2,
+     "rubric": [
+      "magnification = image size ÷ actual size / 72 ÷ 0.060 ;",
+      "×1200 ;"
+     ],
+     "explanation": "Magnification = image size ÷ actual size = 72 ÷ 0.060 = ×1200."
+    },
+    {
+     "label": "(c)(ii)",
+     "fig": "Table 5.1",
+     "stem": "All three cells were drawn at the same magnification. Calculate the actual length of cell 2 and the length of cell 3 on the drawing.",
+     "max": 3,
+     "rubric": [
+      "actual size = image size ÷ magnification / 84 ÷ 1200 ;",
+      "cell 2 = 0.07 mm ;",
+      "cell 3 = 0.055 × 1200 = 66 mm ;",
+      "ecf from (c)(i)"
+     ],
+     "explanation": "Actual size = image size ÷ magnification, so cell 2 = 84 ÷ 1200 = 0.07 mm. Image size = actual size × magnification, so cell 3 is drawn 0.055 × 1200 = 66 mm long."
+    },
+    {
+     "label": "(d)",
+     "stem": "The cheek cells were stained with methylene blue. State two structures the student would see in each cheek cell, and one structure she would not see that would be present in a plant cell.",
+     "max": 3,
+     "rubric": [
+      "nucleus ;",
+      "cytoplasm / cell membrane ;",
+      "not seen: cell wall / chloroplast / large (permanent) vacuole ;"
+     ],
+     "explanation": "She would see the nucleus, the cytoplasm and the cell membrane. She would not see a cell wall, chloroplasts or a large permanent vacuole, which are found in plant cells but not in animal cells."
+    }
+   ]
+  },
+  {
+   "id": "e-t02-06",
+   "tier": "supplement",
+   "subs": [
+    "2.2",
+    "2.1"
+   ],
+   "intro": "A student looked at photomicrographs of cells. On the photomicrograph of a red blood cell, a scale bar labelled 5 µm measures 25 mm.",
+   "figs": [
+    {
+     "id": "Table 6.1",
+     "kind": "table",
+     "caption": "Table 6.1 shows measurements made on photomicrographs of three cells.",
+     "headers": [
+      "Cell",
+      "Image length / mm",
+      "Magnification",
+      "Actual length / µm"
+     ],
+     "rows": [
+      [
+       "red blood cell",
+       "38",
+       "×5000",
+       ""
+      ],
+      [
+       "bacterium",
+       "",
+       "×12 000",
+       "2.5"
+      ],
+      [
+       "palisade cell",
+       "48",
+       "",
+       "60"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Use the scale bar to calculate the magnification of the photomicrograph. Show your working.",
+     "max": 2,
+     "rubric": [
+      "25 mm = 25 000 µm ;",
+      "25 000 ÷ 5 = ×5000 ;"
+     ],
+     "explanation": "Convert the measured bar length to micrometres: 25 mm × 1000 = 25 000 µm. Magnification = 25 000 ÷ 5 = ×5000."
+    },
+    {
+     "label": "(b)",
+     "fig": "Table 6.1",
+     "stem": "Calculate the actual length of the red blood cell in micrometres.",
+     "max": 2,
+     "rubric": [
+      "38 ÷ 5000 = 0.0076 mm ;",
+      "× 1000 = 7.6 µm ;"
+     ],
+     "explanation": "Actual size = 38 ÷ 5000 = 0.0076 mm. 0.0076 mm × 1000 = 7.6 µm."
+    },
+    {
+     "label": "(c)",
+     "fig": "Table 6.1",
+     "stem": "Calculate the image length of the bacterium in millimetres.",
+     "max": 2,
+     "rubric": [
+      "2.5 × 12 000 = 30 000 µm ;",
+      "30 mm ;"
+     ],
+     "explanation": "Image size = actual size × magnification = 2.5 × 12 000 = 30 000 µm, which is 30 000 ÷ 1000 = 30 mm."
+    },
+    {
+     "label": "(d)",
+     "fig": "Table 6.1",
+     "stem": "Calculate the magnification of the image of the palisade cell.",
+     "max": 2,
+     "rubric": [
+      "48 mm = 48 000 µm ;",
+      "48 000 ÷ 60 = ×800 ;"
+     ],
+     "explanation": "Convert the image length: 48 mm = 48 000 µm. Magnification = 48 000 ÷ 60 = ×800."
+    },
+    {
+     "label": "(e)",
+     "stem": "A student calculated the actual length of the bacterium as 2.5 mm. Explain why this answer cannot be correct.",
+     "max": 2,
+     "rubric": [
+      "bacteria are a few micrometres long / much smaller than plant and animal cells ;",
+      "2.5 mm would be visible to the naked eye / far too large ;",
+      "error in converting units / factor of 1000 ;"
+     ],
+     "explanation": "Bacteria are only a few micrometres long, smaller than plant and animal cells, which are about 10–100 µm. 2.5 mm is 2500 µm, about a thousand times too large and visible to the naked eye, so the student has made a unit conversion error."
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "sub": "2.1",
+   "tier": "core",
+   "front": "Function of the cell membrane",
+   "back": "Controls what enters and leaves the cell."
+  },
+  {
+   "sub": "2.1",
+   "tier": "core",
+   "front": "Function of the nucleus",
+   "back": "Contains the genetic material (DNA) that controls the cell's activities."
+  },
+  {
+   "sub": "2.1",
+   "tier": "core",
+   "front": "Function of the cytoplasm",
+   "back": "Where most chemical reactions take place."
+  },
+  {
+   "sub": "2.1",
+   "tier": "core",
+   "front": "Function of ribosomes",
+   "back": "Site of protein synthesis."
+  },
+  {
+   "sub": "2.1",
+   "tier": "core",
+   "front": "Function of mitochondria",
+   "back": "Site of aerobic respiration, releasing energy."
+  },
+  {
+   "sub": "2.1",
+   "tier": "core",
+   "front": "Function of the cell wall",
+   "back": "Strength and support; stops the cell bursting."
+  },
+  {
+   "sub": "2.1",
+   "tier": "core",
+   "front": "Function of chloroplasts",
+   "back": "Absorb light for photosynthesis (contain chlorophyll)."
+  },
+  {
+   "sub": "2.1",
+   "tier": "core",
+   "front": "Large permanent vacuole",
+   "back": "Stores cell sap; keeps the plant cell firm (turgid)."
+  },
+  {
+   "sub": "2.1",
+   "tier": "core",
+   "front": "Three structures only in plant cells",
+   "back": "Cellulose cell wall, chloroplasts, large permanent vacuole."
+  },
+  {
+   "sub": "2.1",
+   "tier": "core",
+   "front": "Is the cell wall partially permeable?",
+   "back": "No, it is fully permeable; the membrane controls entry."
+  },
+  {
+   "sub": "2.1",
+   "tier": "core",
+   "front": "Where is DNA in a bacterium?",
+   "back": "A circular molecule free in the cytoplasm, plus plasmids; no nucleus."
+  },
+  {
+   "sub": "2.1",
+   "tier": "core",
+   "front": "Plasmid",
+   "back": "A small ring of DNA in a bacterial cell, carrying a few extra genes."
+  },
+  {
+   "sub": "2.1",
+   "tier": "core",
+   "front": "Structures of a bacterial cell",
+   "back": "Cell wall, membrane, cytoplasm, ribosomes, circular DNA, plasmids."
+  },
+  {
+   "sub": "2.1",
+   "tier": "core",
+   "front": "Why do root hair cells lack chloroplasts?",
+   "back": "They are underground, with no light for photosynthesis."
+  },
+  {
+   "sub": "2.1",
+   "tier": "core",
+   "front": "How are new cells produced?",
+   "back": "By division of existing cells."
+  },
+  {
+   "sub": "2.1",
+   "tier": "core",
+   "front": "Ciliated cell: function",
+   "back": "Movement of mucus in the trachea and bronchi."
+  },
+  {
+   "sub": "2.1",
+   "tier": "core",
+   "front": "Root hair cell: function",
+   "back": "Absorption of water and mineral ions."
+  },
+  {
+   "sub": "2.1",
+   "tier": "core",
+   "front": "Palisade mesophyll cell: function",
+   "back": "Photosynthesis."
+  },
+  {
+   "sub": "2.1",
+   "tier": "core",
+   "front": "Neurone: function",
+   "back": "Conduction of electrical impulses."
+  },
+  {
+   "sub": "2.1",
+   "tier": "core",
+   "front": "Red blood cell: function",
+   "back": "Transport of oxygen."
+  },
+  {
+   "sub": "2.1",
+   "tier": "core",
+   "front": "Sperm and egg cells: function",
+   "back": "Reproduction (they are gametes)."
+  },
+  {
+   "sub": "2.1",
+   "tier": "core",
+   "front": "Tissue (definition)",
+   "back": "A group of cells with similar structures, working together to perform a shared function."
+  },
+  {
+   "sub": "2.1",
+   "tier": "core",
+   "front": "Organ (definition)",
+   "back": "A structure made of a group of tissues, working together to perform specific functions."
+  },
+  {
+   "sub": "2.1",
+   "tier": "core",
+   "front": "Organ system (definition)",
+   "back": "A group of organs with related functions, working together to perform body functions."
+  },
+  {
+   "sub": "2.1",
+   "tier": "core",
+   "front": "Level of organisation of the brain",
+   "back": "Organ."
+  },
+  {
+   "sub": "2.1",
+   "tier": "core",
+   "front": "Why muscle cells have many mitochondria",
+   "back": "To release a lot of energy for contraction."
+  },
+  {
+   "sub": "2.2",
+   "tier": "core",
+   "front": "Magnification formula",
+   "back": "Magnification = image size ÷ actual size."
+  },
+  {
+   "sub": "2.2",
+   "tier": "core",
+   "front": "Actual size formula",
+   "back": "Actual size = image size ÷ magnification."
+  },
+  {
+   "sub": "2.2",
+   "tier": "core",
+   "front": "Image size formula",
+   "back": "Image size = actual size × magnification."
+  },
+  {
+   "sub": "2.2",
+   "tier": "core",
+   "front": "Unit of magnification",
+   "back": "None: write ×400."
+  },
+  {
+   "sub": "2.2",
+   "tier": "core",
+   "front": "Total magnification: ×10 eyepiece, ×40 objective",
+   "back": "×400."
+  },
+  {
+   "sub": "2.2",
+   "tier": "core",
+   "front": "Image 45 mm, actual 0.15 mm: magnification?",
+   "back": "×300."
+  },
+  {
+   "sub": "2.2",
+   "tier": "core",
+   "front": "Which focus knob is used at high power?",
+   "back": "Fine focus."
+  },
+  {
+   "sub": "2.2",
+   "tier": "core",
+   "front": "Stain for cheek cells",
+   "back": "Methylene blue."
+  },
+  {
+   "sub": "2.2",
+   "tier": "core",
+   "front": "Stain for onion epidermis cells",
+   "back": "Iodine solution."
+  },
+  {
+   "sub": "2.2",
+   "tier": "core",
+   "front": "Should a biological drawing be shaded?",
+   "back": "No: clear continuous lines, no shading."
+  },
+  {
+   "sub": "2.2",
+   "tier": "supplement",
+   "front": "Micrometres in 1 mm",
+   "back": "1000 µm."
+  },
+  {
+   "sub": "2.2",
+   "tier": "supplement",
+   "front": "Convert mm to µm",
+   "back": "Multiply by 1000."
+  },
+  {
+   "sub": "2.2",
+   "tier": "supplement",
+   "front": "0.08 mm in µm",
+   "back": "80 µm."
+  },
+  {
+   "sub": "2.2",
+   "tier": "supplement",
+   "front": "Typical size of a red blood cell",
+   "back": "About 7–8 µm across."
+  },
+  {
+   "sub": "2.2",
+   "tier": "supplement",
+   "front": "Magnification from a scale bar",
+   "back": "Measured bar length ÷ length it represents, in the same units."
+  }
+ ]
+}
