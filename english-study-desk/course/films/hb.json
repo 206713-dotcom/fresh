@@ -42,11 +42,11 @@
        "say": "Kulfi is pregnant, and she's so hungry she draws food all over the walls. Fruit, plants, animals. And Mr Chawla? He's reading baby-care books and enrolling the baby at school. Before it's even born.",
        "add": [
         {
-         "t": "Kulfi: draws food all over the walls",
+         "t": "Kulfi is so hungry she draws food on the walls.",
          "c": "peach"
         },
         {
-         "t": "Mr Chawla: enrols the unborn baby at school",
+         "t": "Mr Chawla enrols the baby at school before it is born.",
          "c": "blue"
         }
        ]
@@ -56,9 +56,9 @@
        "add": [
         {
          "chain": [
-          "rain, birth, crate",
-          "one coincidence",
-          "‘good fortune’"
+          "Rain, the birth and a crate arrive together",
+          "the town sees a sign",
+          "the baby is named ‘good fortune’"
          ]
         }
        ]
@@ -89,7 +89,7 @@
         {
          "mark": "sticky",
          "how": "circle",
-         "note": "it might cling to him"
+         "note": "mess that clings"
         }
        ]
       },
@@ -100,7 +100,7 @@
        "say": "And right beside it Desai gives him his favourite pairing, cleanliness and order. A tidy little phrase. Just like him.",
        "add": [
         {
-         "t": "‘cleanliness and order’",
+         "t": "He loves ‘cleanliness and order’.",
          "c": "yellow"
         }
        ]
@@ -144,7 +144,7 @@
        "say": "So his longing sounds near and hopeless at the same time. And look at where everyone is. His family is asleep below him, the planes are above him, and he's stuck in the middle.",
        "add": [
         {
-         "t": "family below, planes above, Sampath in between",
+         "t": "Family below, planes above: Sampath is stuck between.",
          "c": "peach"
         }
        ]
@@ -170,7 +170,7 @@
        "say": "Which single word makes his failure sound small? And why do you think she says it? Pause the video if you want some more time.",
        "add": [
         {
-         "ask": "Which word makes his failure sound small, and why does she say it?",
+         "ask": "Which word makes his failure sound small? Why does she say it?",
          "secs": 10
         }
        ]
@@ -181,7 +181,7 @@
         {
          "mark": "just",
          "how": "circle",
-         "note": "makes it small"
+         "note": "makes the failure sound tiny"
         }
        ]
       },
@@ -212,8 +212,9 @@
        "add": [
         {
          "chain": [
-          "private pleasure",
-          "public disgrace"
+          "A private moment of freedom",
+          "a public disgrace",
+          "he loses his job"
          ]
         }
        ]
@@ -284,7 +285,7 @@
        "say": "A sentence like this one can win you a mark, because it shows you're seeing the whole novel, not just the page in front of you.",
        "add": [
         {
-         "t": "The burst guava in Chapter 5 looks ahead to the tree in Chapter 6 and the marked fruit in Chapter 25.",
+         "t": "The burst guava in Chapter 5 looks ahead to the guava tree.",
          "c": "green"
         }
        ]
@@ -304,7 +305,7 @@
        "say": "First, Shahkot turns coincidence into a miracle, right from the day Sampath is born.",
        "add": [
         {
-         "t": "Coincidence becomes a miracle: ‘good fortune’",
+         "t": "Shahkot turns a coincidence into a miracle: ‘good fortune’.",
          "c": "yellow"
         }
        ]
@@ -313,7 +314,7 @@
        "say": "Second, Mr Chawla wants order and can't bear mess, and Desai makes that funny rather than evil.",
        "add": [
         {
-         "t": "Mr Chawla: ‘cleanliness and order’",
+         "t": "Mr Chawla loves ‘cleanliness and order’, and Desai makes it comic.",
          "c": "white"
         }
        ]
@@ -322,7 +323,7 @@
        "say": "Third, Sampath is trapped between the sleeping family and the passing planes, and Desai makes us feel it in our bodies.",
        "add": [
         {
-         "t": "Sampath: the room, the roof, ‘over his head’",
+         "t": "Sampath is trapped between his sleeping family and the planes.",
          "c": "white"
         }
        ]
@@ -331,7 +332,7 @@
        "say": "And fourth, the wedding turns a private moment of freedom into a public disgrace, and that's what sends him running.",
        "add": [
         {
-         "t": "The wedding: private freedom, public disgrace",
+         "t": "The wedding turns private freedom into public disgrace.",
          "c": "white"
         }
        ]
@@ -406,9 +407,9 @@
        "add": [
         {
          "chain": [
-          "prying questions",
-          "quiet branches",
-          "peace"
+          "Prying questions on the bus",
+          "quiet branches in the orchard",
+          "true peace"
          ]
         }
        ]
@@ -425,7 +426,7 @@
        "say": "Now, of course, his family find him. They beg him to come down. And Kulfi, remembering how shut in she once felt, tells her husband to let him be.",
        "add": [
         {
-         "t": "Kulfi: let him be",
+         "t": "Kulfi tells her husband to let him be.",
          "c": "peach"
         }
        ]
@@ -434,7 +435,7 @@
        "say": "So they try other things. A doctor declares him mad. A holy man suggests marriage, and then the bride falls out of the tree.",
        "add": [
         {
-         "t": "the doctor, the bride: each cure draws a bigger crowd",
+         "t": "The doctor and the bride only draw a bigger crowd.",
          "c": "white"
         }
        ]
@@ -450,8 +451,8 @@
        "add": [
         {
          "chain": [
-          "letters, Chapter 4",
-          "secrets, Chapter 7",
+          "Chapter 4: he reads the town's letters",
+          "Chapter 7: he repeats their secrets",
           "the crowd sees a miracle"
          ]
         }
@@ -491,7 +492,7 @@
         {
          "mark": "unfathomable",
          "how": "circle",
-         "note": "a word for mystery"
+         "note": "usually for deep mysteries"
         }
        ]
       },
@@ -502,7 +503,7 @@
        "say": "And they set him up properly. A cot, an umbrella, and a pulley to send up his food and his bath water. The tree is turning into a shop.",
        "add": [
         {
-         "t": "a cot, an umbrella, a pulley",
+         "t": "A cot, an umbrella and a pulley: the tree becomes a shop.",
          "c": "white"
         }
        ]
@@ -571,7 +572,7 @@
        "say": "And here's another one. Don't say Desai is mocking religion itself. She isn't. She's laughing at people who make money out of belief, and at a crowd that sees what it wants to see.",
        "add": [
         {
-         "t": "Satire of exploiting belief, not of faith",
+         "t": "Desai mocks making money from belief, not faith itself.",
          "c": "yellow"
         }
        ]
@@ -596,7 +597,7 @@
        "say": "And in Chapter Eleven Kulfi forages for strange birds, plants and roots, and cooks only for Sampath, testing new dishes on a chicken first. A spy from the Atheist Society smells the cooking and decides the secret of Sampath's power is in her pot.",
        "add": [
         {
-         "t": "the spy fixes on Kulfi's pot",
+         "t": "A spy thinks Sampath's power is in Kulfi's pot.",
          "c": "peach"
         }
        ]
@@ -633,7 +634,7 @@
        "say": "First, the tree gives Sampath real peace, and Desai shows it by contrast with the bus.",
        "add": [
         {
-         "t": "Chapter 6: real peace, by contrast",
+         "t": "Chapter 6: the tree gives Sampath real peace.",
          "c": "white"
         }
        ]
@@ -642,7 +643,7 @@
        "say": "Second, the miracle is dramatic irony, because we saw the letters.",
        "add": [
         {
-         "t": "Chapter 7: the letters make the miracle a joke",
+         "t": "Chapter 7: we know about the letters, so the miracle is a joke.",
          "c": "white"
         }
        ]
@@ -651,7 +652,7 @@
        "say": "Third, Mr Chawla turns his son into a business, and his language gives him away.",
        "add": [
         {
-         "t": "‘unfathomable bank accounts’",
+         "t": "Mr Chawla dreams of ‘unfathomable bank accounts’.",
          "c": "yellow"
         }
        ]
@@ -660,7 +661,7 @@
        "say": "And fourth, the business sells an image, not a life.",
        "add": [
         {
-         "t": "‘the look of abstemiousness’",
+         "t": "The business sells ‘the look of abstemiousness’.",
          "c": "yellow"
         }
        ]
@@ -737,7 +738,7 @@
         {
          "mark": "another",
          "how": "circle",
-         "note": "more proof of what they think"
+         "note": "yet more proof"
         }
        ]
       },
@@ -748,7 +749,7 @@
        "say": "Only Ammaji warns that they'll bring trouble. And she's right.",
        "add": [
         {
-         "t": "Ammaji: they will bring trouble",
+         "t": "Only Ammaji warns that the monkeys will bring trouble.",
          "c": "peach"
         }
        ]
@@ -771,10 +772,9 @@
        "add": [
         {
          "chain": [
-          "drink",
-          "rampage",
-          "raid",
-          "danger"
+          "The monkeys drink the rum",
+          "rampage through the orchard",
+          "raid bags and vehicles"
          ]
         }
        ]
@@ -802,7 +802,7 @@
        "say": "It sounds neat, but it's only half true. So when you write it, name where the drink came from.",
        "add": [
         {
-         "ok": "The rum came from a visitor's bag: humans brought the trouble."
+         "ok": "The rum came from a visitor's bag, so humans brought the trouble."
         }
        ]
       },
@@ -827,9 +827,9 @@
        "add": [
         {
          "chain": [
-          "living branches",
-          "concrete walls",
-          "the old trap"
+          "The tree gives air and height",
+          "concrete gives walls",
+          "the old trap again"
          ]
         }
        ]
@@ -852,7 +852,7 @@
         {
          "mark": "buckets",
          "how": "underline",
-         "note": "no shared measure"
+         "note": "can't even be compared"
         }
        ]
       }
@@ -865,7 +865,7 @@
        "say": "Now the town gets involved. The Chief Medical Officer reads about the monkeys over his morning tea, and what does he worry about first? His ulcers.",
        "add": [
         {
-         "t": "Chief Medical Officer: his ulcers",
+         "t": "The Chief Medical Officer worries about his ulcers.",
          "c": "white"
         }
        ]
@@ -874,7 +874,7 @@
        "say": "And the Brigadier only gets interested when he realises the monkeys might raid the army mess.",
        "add": [
         {
-         "t": "The Brigadier: the army mess",
+         "t": "The Brigadier worries about the army mess.",
          "c": "white"
         }
        ]
@@ -919,7 +919,7 @@
         {
          "mark": "claim him",
          "how": "underline",
-         "note": "nature acts on him"
+         "note": "the landscape acts on him"
         }
        ]
       },
@@ -963,7 +963,7 @@
        "say": "First, the believers read every event as proof.",
        "add": [
         {
-         "t": "‘another’: belief that only grows",
+         "t": "Believers treat every event as ‘another’ proof.",
          "c": "yellow"
         }
        ]
@@ -972,7 +972,7 @@
        "say": "Second, the chaos has a human cause, so nature and town are tangled.",
        "add": [
         {
-         "t": "the rum came from a visitor",
+         "t": "The chaos has a human cause: a visitor's rum.",
          "c": "white"
         }
        ]
@@ -981,7 +981,7 @@
        "say": "Third, the concrete hermitage would rebuild the trap Sampath fled.",
        "add": [
         {
-         "t": "branches or walls",
+         "t": "A concrete hermitage would rebuild the trap he fled.",
          "c": "white"
         }
        ]
@@ -990,7 +990,7 @@
        "say": "And fourth, every appetite here, for drink, love, money or food, starts a new complication.",
        "add": [
         {
-         "t": "every appetite makes trouble",
+         "t": "Every appetite, for drink, love, money or food, makes trouble.",
          "c": "white"
         }
        ]
@@ -1062,9 +1062,9 @@
        "add": [
         {
          "chain": [
-          "the same monkeys",
-          "a danger",
-          "sacred"
+          "The same monkeys",
+          "a danger to some",
+          "sacred to others"
          ]
         }
        ]
@@ -1089,7 +1089,7 @@
        "say": "Verma, a scientist, wants to kill the lead monkey and display its body as a warning.",
        "add": [
         {
-         "t": "Verma: kill the leader, display the body",
+         "t": "Verma: kill the leader and display its body.",
          "c": "white"
         }
        ]
@@ -1098,7 +1098,7 @@
        "say": "The Brigadier wants his soldiers to shoot them.",
        "add": [
         {
-         "t": "The Brigadier: shoot them",
+         "t": "The Brigadier: have his soldiers shoot them.",
          "c": "white"
         }
        ]
@@ -1107,7 +1107,7 @@
        "say": "The Chief Medical Officer wants the liquor licences taken away.",
        "add": [
         {
-         "t": "Chief Medical Officer: ban the licences",
+         "t": "Chief Medical Officer: take away the liquor licences.",
          "c": "white"
         }
        ]
@@ -1116,7 +1116,7 @@
        "say": "And the Superintendent of Police? He does nothing at all. He likes his quiet life in Shahkot.",
        "add": [
         {
-         "t": "Superintendent of Police: nothing",
+         "t": "Superintendent of Police: do nothing at all.",
          "c": "peach"
         }
        ]
@@ -1176,7 +1176,7 @@
         {
          "mark": "gigantic",
          "how": "underline",
-         "note": "bigger than the people in it"
+         "note": "bigger than any person in it"
         }
        ]
       },
@@ -1185,8 +1185,8 @@
        "add": [
         {
          "chain": [
-          "neat plans",
-          "unbearable noise"
+          "Tidy plans in the office",
+          "unbearable noise at the tree"
          ]
         }
        ]
@@ -1212,7 +1212,7 @@
        "say": "Alright. Switching to Sampath shows us the human cost of the plans. Up to that point we've been laughing at the officials. Then the viewpoint moves, and the laughter turns into sympathy.",
        "add": [
         {
-         "t": "satire turns into sympathy",
+         "t": "Laughter at the officials turns into sympathy for Sampath.",
          "c": "green"
         }
        ]
@@ -1243,7 +1243,7 @@
        "say": "In Chapter Twenty-one the Collector visits Sampath for a blessing, but protesters disrupt it. Meetings stall. Then Mr Chawla proposes catching every monkey at once and moving them to a distant forest. And the Collector approves.",
        "add": [
         {
-         "t": "the roundup is approved",
+         "t": "The Collector approves Mr Chawla's roundup.",
          "c": "yellow"
         }
        ]
@@ -1263,7 +1263,7 @@
         {
          "mark": "forever",
          "how": "circle",
-         "note": "how final it once felt"
+         "note": "his escape felt final"
         }
        ]
       }
@@ -1279,7 +1279,7 @@
        "say": "It shows the examiner you can see how Desai turns satire into sympathy, and that's what the top answers do.",
        "add": [
         {
-         "t": "End with Sampath: the human cost of the plans.",
+         "t": "End with Sampath: show the human cost of the plans.",
          "c": "green"
         }
        ]
@@ -1296,7 +1296,7 @@
        "say": "First, the same monkeys mean opposite things to different groups.",
        "add": [
         {
-         "t": "a danger and sacred",
+         "t": "The same monkeys are a danger to some, sacred to others.",
          "c": "white"
         }
        ]
@@ -1305,7 +1305,7 @@
        "say": "Second, each official's plan fits his own job and hopes of credit.",
        "add": [
         {
-         "t": "plans that reveal the planner",
+         "t": "Each plan fits the official's own job and hopes of credit.",
          "c": "white"
         }
        ]
@@ -1314,7 +1314,7 @@
        "say": "Third, Desai moves from the office to the tree, and the comedy turns into suffering.",
        "add": [
         {
-         "t": "‘this gigantic force’",
+         "t": "At the tree, the comedy turns into suffering.",
          "c": "yellow"
         }
        ]
@@ -1323,7 +1323,7 @@
        "say": "And fourth, Mr Chawla's roundup brings order to the town and takes away part of Sampath's refuge.",
        "add": [
         {
-         "t": "‘forever’ was too hopeful",
+         "t": "The roundup brings order but takes Sampath's monkeys.",
          "c": "yellow"
         }
        ]
@@ -1408,7 +1408,7 @@
         {
          "mark": "cascaded",
          "how": "underline",
-         "note": "flowing, smooth"
+         "note": "the words flow"
         }
        ]
       },
@@ -1433,8 +1433,8 @@
        "add": [
         {
          "chain": [
-          "Pinky: the road, excitement",
-          "Sampath: stillness, nature"
+          "Pinky wants the road and excitement",
+          "Sampath wants stillness and nature"
          ]
         }
        ]
@@ -1459,7 +1459,7 @@
        "say": "Then more roads are blocked by the Chief Medical Officer's belongings and by Verma's departing wife.",
        "add": [
         {
-         "t": "bundles, bedrolls, belongings, a wife",
+         "t": "Bedrolls, belongings and Verma's wife block the roads.",
          "c": "white"
         }
        ]
@@ -1468,7 +1468,7 @@
        "say": "Then the Brigadier spots a green pigeon he's always wanted, chases it with his net, and it escapes.",
        "add": [
         {
-         "t": "a green pigeon escapes the net",
+         "t": "The Brigadier chases a green pigeon, and it escapes.",
          "c": "peach"
         }
        ]
@@ -1478,9 +1478,9 @@
        "add": [
         {
          "chain": [
-          "household clutter",
-          "a pigeon",
-          "an ice-cream van"
+          "Clutter blocks the roads",
+          "a pigeon distracts the Brigadier",
+          "an ice-cream van gets in the way"
          ]
         }
        ]
@@ -1508,7 +1508,7 @@
        "say": "On his bed lies a huge guava with a mark like his birthmark, and Ammaji recognises it. Then the Cinema Monkey carries it off with the troop, and the crowd chases after them.",
        "add": [
         {
-         "t": "a guava with a mark like his birthmark",
+         "t": "On his bed: a guava marked like his birthmark.",
          "c": "yellow"
         }
        ]
@@ -1555,8 +1555,9 @@
        "add": [
         {
          "chain": [
-          "birthmark, Chapter 1",
-          "marked guava, Chapter 25"
+          "Chapter 1: a miracle birth and a birthmark",
+          "Chapter 25: a marked guava",
+          "the novel comes full circle"
          ]
         }
        ]
@@ -1570,7 +1571,7 @@
        "say": "Okay, your turn. Desai never tells us what happened to Sampath.",
        "add": [
         {
-         "ask": "Give two readings of what happened to Sampath, with one detail for each.",
+         "ask": "Give two readings of what happened to Sampath, with a detail for each.",
          "secs": 12
         }
        ]
@@ -1582,7 +1583,7 @@
        "say": "Alright. There are three good ones. Escape, because he gazed at those mountains in Chapter Twenty-two.",
        "add": [
         {
-         "t": "Escape: the mountains",
+         "t": "Escape: he gazed at the mountains in Chapter 22.",
          "c": "white"
         }
        ]
@@ -1591,7 +1592,7 @@
        "say": "Transformation, because the guava has meant freedom to him since it burst in his hands in Chapter Five.",
        "add": [
         {
-         "t": "Transformation: the guava",
+         "t": "Transformation: the guava has meant freedom since Chapter 5.",
          "c": "white"
         }
        ]
@@ -1600,7 +1601,7 @@
        "say": "And legend, because this town always turns coincidence into a story, right back to his birth.",
        "add": [
         {
-         "t": "Legend: the town makes a new story",
+         "t": "Legend: the town turns coincidence into a story again.",
          "c": "white"
         }
        ]
@@ -1641,7 +1642,7 @@
        "say": "First, the calm monkeys and the flowing mountains make us feel what Sampath is about to lose.",
        "add": [
         {
-         "t": "pathos: ‘sylvan slopes’",
+         "t": "The ‘sylvan slopes’ show what Sampath is about to lose.",
          "c": "yellow"
         }
        ]
@@ -1650,7 +1651,7 @@
        "say": "Second, the convoy is farce, and each delay shrinks official power.",
        "add": [
         {
-         "t": "bedrolls, a pigeon, a van",
+         "t": "The convoy is farce: each delay shrinks official power.",
          "c": "white"
         }
        ]
@@ -1659,7 +1660,7 @@
        "say": "Third, the spy lands in the pot he suspected.",
        "add": [
         {
-         "t": "comic justice",
+         "t": "The spy seems to land in the pot he suspected.",
          "c": "white"
         }
        ]
@@ -1668,7 +1669,7 @@
        "say": "And fourth, the marked guava echoes the birthmark and leaves the ending open.",
        "add": [
         {
-         "t": "escape, transformation or legend",
+         "t": "The marked guava leaves the ending open.",
          "c": "green"
         }
        ]
