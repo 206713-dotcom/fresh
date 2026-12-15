@@ -6,8 +6,9 @@
  * syllabus_videos.json (1.75 MB) just to draw a lesson's video strip. These
  * slices hold exactly the same view-model records that app.js's lessonVideos()
  * filter would produce, keyed by the lesson id the router uses (l1-1, ...).
- * Keep OLD and toVideo() in step with learn/site/app.js; the file is committed
- * so the static site needs no build step.
+ * Selection is keyed off each video's 0264 chapter_code and the lesson's
+ * syllabusCodes. Keep toVideo() in step with learn/site/app.js; the file is
+ * committed so the static site needs no build step.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,15 +18,19 @@ const dataDir = path.join(root, 'data');
 const sliceDir = path.join(dataDir, 'video-slices');
 const readJSON = f => JSON.parse(fs.readFileSync(path.join(dataDir, f), 'utf8'));
 
-/* Same topic numbering map as app.js: new lesson code -> old topic codes. */
-const OLD = {
-  '1.1': ['1.1', '1.2'], '1.2': ['1.3'], '1.3': ['1.4'], '1.4': ['1.5'],
-  '2.1': ['2.3'], '2.2': ['2.2'], '2.3': ['2.4'], '2.4': ['2.1'],
-  '3.1': ['3.1'], '3.2': ['3.2'], '3.3': ['3.3'], '3.4': ['3.4'],
-  '4.1': ['4.1'], '4.2': [], '4.3': ['4.2'], '4.4': ['4.3', '4.4'],
-  '5.1': ['5.1'], '5.2': ['5.2'], '5.3': ['5.3'], '5.4': ['5.4', '5.5'],
-  '6.1': ['6.1'], '6.2': ['6.3'], '6.3': ['6.2'], '6.4': ['6.2']
-};
+/* Which lesson owns a 0264 chapter code: an exact syllabus code wins, otherwise
+   the longest matching parent code does. Same rule as app.js. */
+function codeOwner(code, allLessons) {
+  const s = String(code || '');
+  const list = allLessons.flatMap(sec => sec.lessons);
+  const exact = list.find(l => (l.syllabusCodes || []).includes(s));
+  if (exact) return exact.id;
+  let best = null;
+  for (const l of list) for (const c of (l.syllabusCodes || [])) {
+    if (s.startsWith(c + '.') && (!best || c.length > best.c.length)) best = { id: l.id, c };
+  }
+  return best && best.id;
+}
 
 /* Same projection as app.js toVideo(); videoCard() only reads these fields. */
 const toVideo = (v, syl) => ({
@@ -60,8 +65,7 @@ let written = 0, entries = 0;
 for (const sec of Object.values(lessons)) {
   for (const l of sec.lessons) {
     const id = 'l' + l.id.replace('.', '-');
-    const old = OLD[l.id] || [];
-    const videos = V.filter(v => (old.includes(v.code) || old.some(c => String(v.code).startsWith(c + '.'))) && String(v.unit) === sec.code);
+    const videos = V.filter(v => codeOwner(v.code, Object.values(lessons)) === l.id);
     fs.writeFileSync(path.join(sliceDir, id + '.json'), JSON.stringify({ lesson: l.id, count: videos.length, videos }) + '\n');
     written++; entries += videos.length;
   }

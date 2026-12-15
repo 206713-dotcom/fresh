@@ -35,16 +35,25 @@ test('a lesson loads only its own committed video slice', () => {
     assert.ok(i > -1, label + ' is defined in app.js');
     return app.slice(app.indexOf('=', i) + 1, app.indexOf(';', i)).trim();
   };
-  const OLD = new Function('return ' + expr('OLD'))();
+  const ownerStart = app.indexOf('const codeOwner = ');
+  assert.ok(ownerStart > -1, 'codeOwner is defined in app.js');
+  const ownerEnd = app.indexOf('\n  };', ownerStart);
+  assert.ok(ownerEnd > ownerStart, 'codeOwner ends with a closing brace');
+  const ownerExpr = app.slice(app.indexOf('=', ownerStart) + 1, ownerEnd + '\n  };'.length).replace(/;\s*$/, '');
+  const lessonsJson = json('lessons.json');
+  const lessonList = Object.values(lessonsJson).flatMap(sec => sec.lessons.map(l => ({
+    id: 'l' + l.id.replace('.', '-'), num: l.id, codes: l.syllabusCodes
+  })));
+  const codeOwner = new Function('LESSONS', 'return (' + ownerExpr + ')')(lessonList);
   const toVideo = new Function('return ' + expr('toVideo'))();
-  const lessonVideos = new Function('return ' + expr('lessonVideos'))();
+  const lessonVideos = new Function('codeOwner', 'return ' + expr('lessonVideos'))(codeOwner);
   const manifest = json('videos_manifest.json'), syllabus = json('syllabus_videos.json');
   const V = [...manifest.videos.map(v => toVideo(v, false)), ...syllabus.videos.map(v => toVideo(v, true))];
   let lessons = 0;
-  for (const sec of Object.values(json('lessons.json'))) {
+  for (const sec of Object.values(lessonsJson)) {
     for (const l of sec.lessons) {
       const id = 'l' + l.id.replace('.', '-');
-      const L = { id, num: l.id, old: OLD[l.id] || [], sec: { n: sec.code } };
+      const L = { id, num: l.id, codes: l.syllabusCodes, sec: { n: sec.code } };
       const expected = lessonVideos(V, L);
       const slice = json('video-slices/' + id + '.json');
       assert.equal(slice.lesson, l.id);
@@ -78,7 +87,7 @@ test('service worker takes over immediately and never serves a stale HTML shell'
   assert.ok(htmlTag, 'learn/index.html must tag sw-register.js with a biz-SW version');
   assert.ok(jsTag, 'sw-register.js must register ../sw.js with a biz-SW version');
   assert.equal(jsTag[1], htmlTag[1], 'the biz-SW tag in sw-register.js must match learn/index.html');
-  assert.match(html, /<script defer src="site\/app\.js\?v=mint-5"/);
+  assert.match(html, /<script defer src="site\/app\.js\?v=mint-6"/);
   assert.ok(html.includes('site/sw-register.js?v=' + htmlTag[1]), 'html uses the current biz-SW tag');
   assert.ok(registerJs.includes('../sw.js?v=' + jsTag[1]), 'sw-register.js uses the current biz-SW tag');
 });
